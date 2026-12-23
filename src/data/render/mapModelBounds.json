@@ -17719,12 +17719,12 @@
     "min": [
       -1.8,
       0,
-      -1.0
+      -1
     ],
     "max": [
       1.8,
       2.7,
-      1.0
+      1
     ],
     "materials": [
       "mat_cable",
@@ -17746,12 +17746,12 @@
     "min": [
       -1.8,
       0,
-      -1.0
+      -1
     ],
     "max": [
       1.8,
       2.7,
-      1.0
+      1
     ],
     "materials": [
       "mat_cable",
@@ -17771,12 +17771,12 @@
     "min": [
       -1.8,
       0,
-      -1.0
+      -1
     ],
     "max": [
       1.8,
       2.7,
-      1.0
+      1
     ],
     "materials": [
       "mat_cable",
@@ -17899,12 +17899,12 @@
   },
   "met_radio_rack": {
     "min": [
-      -1.0,
+      -1,
       0,
       -0.45
     ],
     "max": [
-      1.0,
+      1,
       2.2,
       0.45
     ],
@@ -17928,12 +17928,12 @@
   },
   "met_talent_terminal": {
     "min": [
-      -1.0,
+      -1,
       0,
       -0.4
     ],
     "max": [
-      1.0,
+      1,
       2.5,
       0.4
     ],
@@ -17954,12 +17954,12 @@
   },
   "met_bar_counter": {
     "min": [
-      -2.0,
+      -2,
       0,
       -0.5
     ],
     "max": [
-      2.0,
+      2,
       1.12,
       0.5
     ],
@@ -18433,12 +18433,12 @@
   },
   "met_hero_sign": {
     "min": [
-      -7.0,
+      -7,
       0,
       -0.5
     ],
     "max": [
-      7.0,
+      7,
       5,
       0.5
     ],
@@ -18455,12 +18455,12 @@
   },
   "met_lantern_garland": {
     "min": [
-      -6.0,
+      -6,
       0,
       -0.3
     ],
     "max": [
-      6.0,
+      6,
       1.8,
       0.3
     ],
@@ -18585,12 +18585,12 @@
   },
   "met_bar_stage": {
     "min": [
-      -2.0,
+      -2,
       0,
       -1.1
     ],
     "max": [
-      2.0,
+      2,
       2.6,
       1.1
     ],
@@ -26429,7 +26429,7 @@
   "run24_cage": {
     "min": [
       -2.175,
-      0.0,
+      0,
       -2.175
     ],
     "max": [
@@ -26464,8 +26464,8 @@
   "run24_wall": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -26482,8 +26482,8 @@
   "run24_wall_slat": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -26501,8 +26501,8 @@
   "run24_wall_niche": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -26522,8 +26522,8 @@
   "run24_wall_tall": {
     "min": [
       -1.5,
-      -0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -26539,8 +26539,8 @@
   "run24_sconce": {
     "min": [
       -0.225,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       0.225,
@@ -26572,7 +26572,7 @@
   "run24_bars": {
     "min": [
       -1.485,
-      0.0,
+      0,
       -0.1
     ],
     "max": [
@@ -26589,7 +26589,7 @@
   "run24_curtain": {
     "min": [
       -0.75,
-      0.0,
+      0,
       -0.049
     ],
     "max": [
@@ -26605,7 +26605,7 @@
   "run24_butler": {
     "min": [
       -0.95,
-      0.0,
+      0,
       -0.453
     ],
     "max": [
@@ -26643,7 +26643,7 @@
   "run24_rail": {
     "min": [
       -0.535,
-      0.0,
+      0,
       -0.06
     ],
     "max": [
@@ -27245,7 +27245,7 @@
   "run25_trap": {
     "min": [
       -0.84,
-      0.0,
+      0,
       -0.967
     ],
     "max": [
@@ -27268,8 +27268,8 @@
   "run25_wall_lab": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -27290,8 +27290,8 @@
   "run25_wall_pipes": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -27311,8 +27311,8 @@
   "run25_wall_specimen": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -27339,7 +27339,7 @@
   "run25_wall_broken": {
     "min": [
       -1.5,
-      0.0,
+      0,
       -0.081
     ],
     "max": [
@@ -27363,7 +27363,7 @@
   "run25_pod_crane": {
     "min": [
       -1.09,
-      0.0,
+      0,
       -1.09
     ],
     "max": [
@@ -27387,12 +27387,12 @@
   },
   "run25_catwalk": {
     "min": [
-      -1.0,
+      -1,
       -0.21,
       -0.85
     ],
     "max": [
-      1.0,
+      1,
       1.115,
       0.84
     ],
@@ -27422,7 +27422,7 @@
   "run24_chandelier": {
     "min": [
       -1.41,
-      0.0,
+      0,
       -1.41
     ],
     "max": [
@@ -27441,7 +27441,7 @@
     "min": [
       -0.655,
       -0.005,
-      -0.0
+      0
     ],
     "max": [
       0.655,
@@ -27487,7 +27487,7 @@
   "run5_pond": {
     "min": [
       -2.94,
-      0.0,
+      0,
       -2.94
     ],
     "max": [
@@ -27511,7 +27511,7 @@
   "run5_planter_a": {
     "min": [
       -1.2,
-      0.0,
+      0,
       -1.293
     ],
     "max": [
@@ -27533,7 +27533,7 @@
   "run5_planter_b": {
     "min": [
       -1.237,
-      0.0,
+      0,
       -1.201
     ],
     "max": [
@@ -27555,7 +27555,7 @@
   "run5_sky_garden": {
     "min": [
       -1.792,
-      0.0,
+      0,
       -1.801
     ],
     "max": [
@@ -27599,8 +27599,8 @@
   "run23_wall_jars": {
     "min": [
       -1.5,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.5,
@@ -27624,8 +27624,8 @@
   "run23_wall_cloth": {
     "min": [
       -1.45,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.45,
@@ -27647,8 +27647,8 @@
   "run23_wall_radio": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -27674,8 +27674,8 @@
   "run23_wall_shrine": {
     "min": [
       -1.487,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.487,
@@ -27697,7 +27697,7 @@
   "run6_kettle": {
     "min": [
       -1.9,
-      0.0,
+      0,
       -1.9
     ],
     "max": [
@@ -27738,8 +27738,8 @@
   "run6_wall_shutter": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -27762,7 +27762,7 @@
   "run6_wall_lantern": {
     "min": [
       -1.5,
-      0.0,
+      0,
       0.005
     ],
     "max": [
@@ -27784,8 +27784,8 @@
   "run6_wall_parts": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -27809,8 +27809,8 @@
   "run6_wall_fish": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -27832,8 +27832,8 @@
   "run6_wall_tea": {
     "min": [
       -1.49,
-      -0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -28678,7 +28678,7 @@
   "run9_clock": {
     "min": [
       -1.8,
-      0.0,
+      0,
       -1.8
     ],
     "max": [
@@ -28781,8 +28781,8 @@
   "run9_wall_phones": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -28806,8 +28806,8 @@
   "run9_wall_news": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -28830,8 +28830,8 @@
   "run9_wall_board": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -28852,8 +28852,8 @@
   "run9_wall_lockers": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -28901,7 +28901,7 @@
   "run10_load": {
     "min": [
       -1.45,
-      0.0,
+      0,
       -0.915
     ],
     "max": [
@@ -28939,7 +28939,7 @@
   "run10_wall_bunk": {
     "min": [
       -1.52,
-      0.0,
+      0,
       0.003
     ],
     "max": [
@@ -28967,7 +28967,7 @@
   "run10_wall_lockers": {
     "min": [
       -1.455,
-      0.0,
+      0,
       -0.016
     ],
     "max": [
@@ -28990,7 +28990,7 @@
   "run10_wall_pipes": {
     "min": [
       -1.45,
-      0.0,
+      0,
       -0.017
     ],
     "max": [
@@ -29039,8 +29039,8 @@
   "run10_wall_altar": {
     "min": [
       -1.402,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.402,
@@ -29061,7 +29061,7 @@
   "run4_pendulum": {
     "min": [
       -1.02,
-      0.0,
+      0,
       -1.02
     ],
     "max": [
@@ -29079,7 +29079,7 @@
   "run4_dial": {
     "min": [
       -2.629,
-      0.0,
+      0,
       -2.629
     ],
     "max": [
@@ -29098,8 +29098,8 @@
   "run4_wall_trophy": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -29119,8 +29119,8 @@
   "run4_wall_relief": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29141,8 +29141,8 @@
   "run4_wall_green": {
     "min": [
       -1.501,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.566,
@@ -29163,8 +29163,8 @@
   "run4_wall_library": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29187,8 +29187,8 @@
   "run4_wall_bar": {
     "min": [
       -1.48,
-      -0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -29214,13 +29214,13 @@
   "run7_panther": {
     "min": [
       -1.358,
-      0.0,
+      0,
       -2.004
     ],
     "max": [
       1.25,
       2.06,
-      2.0
+      2
     ],
     "materials": [
       "mat_bio_stone",
@@ -29232,7 +29232,7 @@
   "run7_pine": {
     "min": [
       -2.142,
-      0.0,
+      0,
       -1.621
     ],
     "max": [
@@ -29254,7 +29254,7 @@
   "run7_wall_shoji": {
     "min": [
       -1.495,
-      0.0,
+      0,
       0.015
     ],
     "max": [
@@ -29275,8 +29275,8 @@
   "run7_wall_armor": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29298,8 +29298,8 @@
   "run7_wall_wine": {
     "min": [
       -1.499,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.499,
@@ -29320,8 +29320,8 @@
   "run7_wall_scroll": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29344,8 +29344,8 @@
   "run7_wall_trophies": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -29366,7 +29366,7 @@
   "run8_segment": {
     "min": [
       -1.45,
-      0.0,
+      0,
       -0.95
     ],
     "max": [
@@ -29407,8 +29407,8 @@
   "run8_wall_tiles": {
     "min": [
       -1.49,
-      -0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29427,8 +29427,8 @@
   "run8_wall_coolant": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29449,8 +29449,8 @@
   "run8_wall_console": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -29474,8 +29474,8 @@
   "run8_wall_coils": {
     "min": [
       -1.49,
-      -0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29497,8 +29497,8 @@
   "run8_wall_suits": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -29544,7 +29544,7 @@
   "boss2_hand": {
     "min": [
       -1.665,
-      0.0,
+      0,
       -1.26
     ],
     "max": [
@@ -29570,7 +29570,7 @@
     ],
     "max": [
       1.38,
-      14.0,
+      14,
       1.38
     ],
     "materials": [
@@ -29603,12 +29603,12 @@
   },
   "boss2_ribs": {
     "min": [
-      -8.0,
+      -8,
       -0.032,
       -3.687
     ],
     "max": [
-      8.0,
+      8,
       9.506,
       3.687
     ],
@@ -29625,8 +29625,8 @@
   "boss2_wall_parts": {
     "min": [
       -1.49,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.49,
@@ -29691,8 +29691,8 @@
   "run9_wall_alcove": {
     "min": [
       -1.52,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.52,
@@ -29713,7 +29713,7 @@
   "run9_planter": {
     "min": [
       -1.276,
-      0.0,
+      0,
       -1.276
     ],
     "max": [
@@ -29736,7 +29736,7 @@
   "run9_kiosk": {
     "min": [
       -1.284,
-      0.0,
+      0,
       -1.284
     ],
     "max": [
@@ -29759,7 +29759,7 @@
   "run9_tram": {
     "min": [
       -2.7,
-      0.0,
+      0,
       -1.1
     ],
     "max": [
@@ -29998,8 +29998,8 @@
   "run5_mod_aquarium": {
     "min": [
       -1.495,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.495,
@@ -30025,8 +30025,8 @@
   "run5_mod_herbarium": {
     "min": [
       -1.495,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.495,
@@ -30053,8 +30053,8 @@
   "run5_mod_capsules": {
     "min": [
       -1.495,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.495,
@@ -30079,8 +30079,8 @@
   "run5_mod_spine": {
     "min": [
       -1.495,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.495,
@@ -30102,7 +30102,7 @@
   "run5_bench": {
     "min": [
       -1.49,
-      0.0,
+      0,
       -1.565
     ],
     "max": [
@@ -30173,8 +30173,8 @@
   "run24_wall_flat": {
     "min": [
       -1.48,
-      -0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -30198,8 +30198,8 @@
   "run24_wall_gym": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -30221,7 +30221,7 @@
   "run24_wall_tech": {
     "min": [
       -1.48,
-      0.0,
+      0,
       -0.158
     ],
     "max": [
@@ -30245,8 +30245,8 @@
   "run24_wall_files": {
     "min": [
       -1.48,
-      0.0,
-      -0.0
+      0,
+      0
     ],
     "max": [
       1.48,
@@ -30268,7 +30268,7 @@
   "run25_tank_sleeper": {
     "min": [
       -0.75,
-      0.0,
+      0,
       -0.787
     ],
     "max": [
@@ -30289,7 +30289,7 @@
   "run25_tank_bloom": {
     "min": [
       -0.75,
-      0.0,
+      0,
       -0.787
     ],
     "max": [
@@ -30315,7 +30315,7 @@
   "run25_tank_jelly": {
     "min": [
       -0.75,
-      0.0,
+      0,
       -0.787
     ],
     "max": [
@@ -30333,6 +30333,319 @@
       "mat_neon_blue",
       "mat_neon_green",
       "mat_neon_violet"
+    ]
+  },
+  "brk_arming_gantry": {
+    "min": [
+      -4.8,
+      0,
+      -2.6
+    ],
+    "max": [
+      4.8,
+      7.6,
+      2.6
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_yellow",
+      "mat_cable",
+      "mat_hivis",
+      "mat_light_white",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rubber"
+    ]
+  },
+  "brk_band": {
+    "min": [
+      -1.7,
+      0,
+      -0.7478
+    ],
+    "max": [
+      1.7,
+      1.9,
+      0.75
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_wood"
+    ]
+  },
+  "brk_bunk_fort": {
+    "min": [
+      -0.55,
+      0,
+      -1.1
+    ],
+    "max": [
+      0.55,
+      2.6,
+      1.1
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_wood"
+    ]
+  },
+  "brk_ceiling_rig": {
+    "min": [
+      -2,
+      -0.55,
+      -0.9
+    ],
+    "max": [
+      2.0001,
+      0,
+      0.9
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal"
+    ]
+  },
+  "brk_facade_a": {
+    "min": [
+      -2.1,
+      0,
+      -0.35
+    ],
+    "max": [
+      2.1,
+      3.5,
+      0.35
+    ],
+    "materials": [
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_plaster",
+      "mat_wood"
+    ]
+  },
+  "brk_facade_b": {
+    "min": [
+      -2.1,
+      0,
+      -0.45
+    ],
+    "max": [
+      2.1,
+      3.5,
+      0.45
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_fabric",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_wood"
+    ]
+  },
+  "brk_field_kitchen": {
+    "min": [
+      -1.5,
+      0,
+      -0.85
+    ],
+    "max": [
+      1.5,
+      2.5,
+      0.85
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_wood"
+    ]
+  },
+  "brk_kit_wall": {
+    "min": [
+      -1.6,
+      0,
+      0
+    ],
+    "max": [
+      1.6,
+      2.3,
+      0.42
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_light_white",
+      "mat_metal",
+      "mat_rubber",
+      "mat_wood"
+    ]
+  },
+  "brk_pipe_wall": {
+    "min": [
+      -2,
+      0,
+      0
+    ],
+    "max": [
+      2,
+      1.5,
+      0.32
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_yellow",
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster"
+    ]
+  },
+  "brk_shell_loader": {
+    "min": [
+      -1.9,
+      0,
+      -0.6
+    ],
+    "max": [
+      1.9,
+      1.7,
+      0.6
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_yellow",
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_rubber"
+    ]
+  },
+  "brk_trophy_wall": {
+    "min": [
+      -1.7,
+      0,
+      0
+    ],
+    "max": [
+      1.7,
+      2.4,
+      0.5
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_wood"
+    ]
+  },
+  "brk_war_table": {
+    "min": [
+      -2.2,
+      0,
+      -1.3
+    ],
+    "max": [
+      2.2,
+      1.25,
+      1.3
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cable",
+      "mat_lacquer",
+      "mat_light_white",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "brk_watch_booth": {
+    "min": [
+      -1.3,
+      0,
+      -1.1
+    ],
+    "max": [
+      1.3,
+      2.8,
+      1.1
+    ],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_brk_yellow",
+      "mat_cable",
+      "mat_hivis",
+      "mat_light_white",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_rubber"
     ]
   }
 }

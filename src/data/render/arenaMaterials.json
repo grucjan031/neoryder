@@ -2852,5 +2852,98 @@
     "metalness": 0,
     "bump": 0.25,
     "wetness": 0.2
+  },
+  "mall_wallpaper": {
+    "texture": "met_deco_wallpaper",
+    "scale": 0.45,
+    "tint": "#ffffff",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.1,
+    "wetness": 0,
+    "albedo": 1.3,
+    "wash": "#d8c4d8"
+  },
+  "mall_slat": {
+    "texture": "off_wood_slat_wall",
+    "scale": 0.5,
+    "tint": "#d8a878",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0,
+    "albedo": 1.5,
+    "wash": "#ffc48c"
+  },
+  "brk_hall_panel": {
+    "texture": "brk_hall_panel",
+    "scale": 0.36,
+    "tint": "#e4e6ee",
+    "roughness": 0.92,
+    "metalness": 0.05,
+    "bump": 0.5,
+    "wetness": 0,
+    "albedo": 1.2
+  },
+  "brk_parade_floor": {
+    "texture": "brk_parade_floor",
+    "scale": 0.25,
+    "tint": "#dcdce0",
+    "roughness": 0.55,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.2,
+    "albedo": 1.1
+  },
+  "brk_mess_wall": {
+    "texture": "brk_mess_wall",
+    "scale": 0.4,
+    "tint": "#dcd6cc",
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0,
+    "albedo": 1.0
+  },
+  "brk_dorm_wall": {
+    "texture": "brk_dorm_wall",
+    "scale": 0.36,
+    "tint": "#e2e0e6",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0,
+    "albedo": 1.1
+  },
+  "brk_range_foam": {
+    "texture": "brk_range_foam",
+    "scale": 0.4,
+    "tint": "#e2e2e2",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.6,
+    "wetness": 0,
+    "albedo": 1.2
+  },
+  "brk_gym_wall": {
+    "texture": "brk_gym_wall",
+    "scale": 0.36,
+    "tint": "#dcdad4",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0,
+    "albedo": 1.0
+  },
+  "brk_dorm_wall_sand": {
+    "texture": "brk_dorm_wall",
+    "scale": 0.36,
+    "tint": "#e2e0e6",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0,
+    "albedo": 1.7,
+    "wash": "#ffd79a"
   }
 }
