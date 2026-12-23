@@ -32,3 +32,7 @@ Opuszczony, zdemolowany blok o trzech kondygnacjach (parter i dwa piętra, y = 0
 `_run20Life.mjs`: tabela `STORIES` (temat pokoju: modele, światło, strefy wolne), `MURALS` i mechanizmy `piano` (pianino spada
 przez dziurę z 2. na 1. piętro), `floor-fuses` (światło 1. piętra), `kitchen-gas` (kuchenka z butlą) i `toy-chest` (zapasy).
 Lampy mają `visibleFrom` z zakresem wysokości piętra poza klatką i okolicą dziur. Ocena własna po zmianach: 8,6/10.
+
+Druga dogrywka (23 grudnia 2026): Pełne tekstury tynku, tapet i parkietu; każda kondygnacja ma tynk innego koloru
+(zielony, niebieski, ochra: `STOREY_PLASTER`). Zawaliska odsunięte od drzwi o 35 cm, więcej gratów w najpustszych
+pokojach.

@@ -8,18 +8,18 @@ const overhead = { ceiling: true, walkable: false };
 
 /** Okładzina ścian (materiał, wysokość) i listwa neonu pod stropem: [kolor, strony]. */
 const STYLE = {
-  entry: ['off_wood_slat_wall', 3.0, 'amber', 'w', 'nsw'],
-  security: ['mtr_navy', 2.9, 'blue', 'we'],
-  briefing: ['mtr_navy', 2.9, 'violet', 'ns'],
+  entry: ['mall_slat', 3.0, 'amber', 'w', 'nsw'],
+  security: ['cmd_wall_navy', 2.9, 'blue', 'we'],
+  briefing: ['cmd_wall_navy', 2.9, 'violet', 'ns'],
   monitoring: ['vlt_emerald', 2.9, 'green', 'ns'],
-  planning: ['off_wood_slat_wall', 2.9, 'amber', 'ns'],
-  commander: ['off_wood_slat_wall', 3.4, 'amber', 'ns', 'nse'],
-  operators: ['mtr_navy', 2.9, 'blue', 'ns'],
-  guard: ['brk_sand', 2.8, 'amber', 'we'],
-  citymon: ['mtr_navy', 3.0, 'violet', 'we'],
+  planning: ['mall_slat', 2.9, 'amber', 'ns'],
+  commander: ['mall_slat', 3.4, 'amber', 'ns', 'nse'],
+  operators: ['cmd_wall_navy', 2.9, 'blue', 'ns'],
+  guard: ['run7_bunker', 2.8, 'amber', 'we'],
+  citymon: ['cmd_wall_navy', 3.0, 'violet', 'we'],
   servers: ['vlt_dark', 3.0, 'violet', 'we'],
   comms: ['vlt_emerald', 3.0, 'green', 'we'],
-  archive: ['off_wood_slat_wall', 3.0, 'amber', 'we'],
+  archive: ['mall_slat', 3.0, 'amber', 'we'],
 };
 
 function lining(
@@ -92,7 +92,43 @@ function lining(
   }
 }
 
-export function life(k, { ROOMS, OPENINGS, light, YB }) {
+/** Środki dużych sal: wyspa wyposażenia zgodna z funkcją zamiast pustej posadzki. Wokół zostaje co najmniej 1,2 m. */
+function islands(k, put, YB) {
+  for (const [model, x, y, z, yaw = 0] of [
+    // Hol: recepcja, przed nią bramki kontroli.
+    ['off_reception_desk', 0, 0, 16.4, 0],
+    // Monitoring i planowanie: stanowiska oraz makieta miasta.
+    ['lab_security_desk', -15.2, 0, 2.6, Q],
+    ['brk_war_table', -25.4, 0, -12, 0],
+    ['off_desk_pod', -19, 0, -18.4, 0],
+    ['off_lounge_sofa', -12.4, 0, 15.6, Q],
+    // Operatorzy i gabinet.
+    ['off_desk_pod', 20, 0, 4.4, 0],
+    ['off_desk_pod', 14, 0, 1.6, Q],
+    ['res_holo_globe_stand', 21, 0, 14, 0],
+    // Zbrojownia: ring, ściana treningowa, amunicja.
+    ['brk_ring', 25, 0, -17, Q],
+    ['lab_prototype_weapon_rack', 17, 0, -9.4, 0],
+    ['lab_prototype_weapon_rack', 17, 0, -10.6, PI],
+    ['brk_ammo_3', 18.4, 0, -18.4, 0],
+    ['brk_ammo_3', 19.5, 0, -18.4, 0],
+    // Dół: łączność, monitoring miasta, serwery, archiwum.
+    ['lab_x51_coil', 18, YB, -16, 0],
+    ['fus_quantum_server_rack', 25.4, YB, -15.95, 0],
+    ['fus_quantum_server_rack', 25.4, YB, -17.05, PI],
+    ['lab_briefing_holotable', -14.6, YB, -13.6, Q],
+    ['brk_war_table', -25.4, YB, -15.9, 0],
+    ['vlt_card_catalog', 13.4, YB, 1, 0],
+    ['vlt_card_catalog', 13.4, YB, -0.1, PI],
+    ['vlt_reading_desk', 13.4, YB, -4.5, Q],
+    ['lab_mainframe_console', -17, YB, -0.6, Q],
+    ['lab_mainframe_console', -20, YB, -0.6, -Q],
+  ])
+    put(k, model, x, y, z, yaw);
+}
+
+export function life(k, { ROOMS, OPENINGS, light, YB, put }) {
+  islands(k, put, YB);
   for (const [room, style] of Object.entries(STYLE))
     lining(k, room, style, { ROOMS, OPENINGS, light });
 

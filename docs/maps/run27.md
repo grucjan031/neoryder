@@ -45,3 +45,6 @@ Ocena własna po rundzie 2: 8,5/10. Słabsze: łaty desek w korytarzach z bliska
 - Mechanizmy: zrzut dzwonu (dwie dźwignie na portalu), Kamień rażący cały krąg, światła sali, fundusz sekty w ukrytej komorze.
 - Ocena: bezsensy 1,8; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,9.
 - Do poprawy: 12 punktów bez trasy wroga (za kasą foyer, między fotelami); archiwum i korytarze są ciemne.
+
+Druga dogrywka (23 grudnia 2026): Adamaszek, okopcony tynk, boazeria i parkiet pokazują pełną teksturę. Mocniejsze
+lampy w korytarzach i foyer, gobeliny Kręgu.

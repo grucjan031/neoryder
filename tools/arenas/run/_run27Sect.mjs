@@ -16,7 +16,7 @@ export const START_X = 0, EXIT_X = 15;
 const H = 3.6, HS = 7.5, TOP = 8.2, DOOR = 2.7;
 const BX = 20, BZ = 20;
 const BOARDS = 'ech_boards', PAPER = 'ech_wallpaper', PARQ = 'ech_parquet', SOOT = 'ech_plaster_soot';
-const TILE = 'pst_floor_tile', OLDWOOD = 'pst_floor_wood', CEIL = 'pst_ceiling';
+const TILE = 'pst_floor_tile', OLDWOOD = 'pst_floor_oak', CEIL = 'pst_ceiling';
 /** Pomieszczenia z tapetą nad boazerią (okładzina ścian `lining`). */
 const LINED = new Set(['foyer', 'mirror', 'dorm', 'archive', 'plan', 'kitchen', 'sanct']);
 const LINE = 0.035;
@@ -375,8 +375,10 @@ function corridor(k, room, x0, x1) {
     put(k, 'blk_coat_rack', band(0.3), 0, 19.3, Q);
     wallDecal(k, room, inner, 2.4, 1.55, 'ech_recruit', 0.9, 1.2, { lit: true });
   }
-  bulb(k, cx, 15.6, WARM, 2.6, 7, H, { pattern: 'buzz', strength: 0.3 });
-  bulb(k, cx, 5.2, CANDLE, 2.4, 6.5);
+  bulb(k, cx, 15.6, WARM, 6, 9, H, { pattern: 'buzz', strength: 0.3 });
+  bulb(k, cx, 9.8, west ? VIOLET : AMBER, 5, 8);
+  bulb(k, cx, 3.6, CANDLE, 6, 8.5);
+  wallDecal(k, room, outer, 7.2, 1.95, 'run27_tapestry_echo', 1.35, 2.4, { lit: true });
 }
 
 /* ───────────── foyer ───────────── */
@@ -402,8 +404,10 @@ function foyer(k) {
   against(k, room, 'w', 2.4, 'blk_frame', { collide: false, y: 1.6 });
   against(k, room, 'n', -3.6, 'vlt_sconce', { collide: false, y: 3.1 });
   against(k, room, 'n', 3.6, 'vlt_sconce', { collide: false, y: 3.1 });
-  pendant(k, 0, 5.2, CANDLE, 4, 8.5);
-  light(k, 0, 3.0, 0.6, VIOLET, 3, 6);
+  pendant(k, -2.6, 5.2, CANDLE, 8, 9);
+  pendant(k, 2.6, 5.2, CANDLE, 8, 9);
+  light(k, 0, 3.0, 0.6, VIOLET, 5, 7);
+  for (const z of [4.9, 6.6]) wallDecal(k, room, 'w', z === 4.9 ? 8.9 : 0.9, 2.1, 'run27_tapestry_echo', 1.1, 1.96, { lit: true });
   k.neon('karaoke', -5.79, 2.75, 8.2, 1.8, 0.9, Q, COLOR.violet, { pattern: 'fail', strength: 0.5 });
 }
 

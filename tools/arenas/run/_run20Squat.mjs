@@ -22,9 +22,9 @@ export const Y = [0, 3.6, 7.2];
 const TOP = 10.8;
 const DOOR_H = 2.3;
 const SILL_DROP = 0.02;
-const CONC = 'pst_floor_concrete',
+const CONC = 'pst_floor_slab',
   TILE = 'pst_floor_tile',
-  WOOD = 'pst_floor_wood',
+  WOOD = 'pst_floor_oak',
   PLASTER = 'pst_wall_plaster',
   BRICK = 'pst_wall_brick',
   PAPER = 'pst_wallpaper',
@@ -44,6 +44,7 @@ const ROOMS = {
     NX.slice(1).map((x1, i) => [`n${i + 1}`, [NX[i], x1, -12, -2.4]]),
   ),
 };
+const STOREY_PLASTER = [PLASTER, 'pst_plaster_blue', 'pst_plaster_ochre'];
 const OUTER = { x: 24, z: 12 };
 /** Lico ściany pomieszczenia: osie wewnętrzne cofnięte o pół grubości muru, zewnętrzne bez zmian. */
 function face(room) {
@@ -76,9 +77,13 @@ const FLOORS = [
 
 /** Zawaliska: dziury w stropie kondygnacji `lv` (rzut). `ramp`: rumowisko prowadzi z dołu na górę. */
 const HOLES = [
-  { lv: 1, r: [10, 14.8, -11.2, -3.6], ramp: { x: 12.4, z0: -10.6, z1: -3.6 } },
+  {
+    lv: 1,
+    r: [10, 14.8, -11.55, -3.95],
+    ramp: { x: 12.4, z0: -10.95, z1: -3.95 },
+  },
   { lv: 1, r: [-13.3, -10.7, -8.5, -5.5] },
-  { lv: 2, r: [17.6, 22.4, 3.6, 11.2], ramp: { x: 20, z0: 10.6, z1: 3.6 } },
+  { lv: 2, r: [17.6, 22.4, 3.95, 11.55], ramp: { x: 20, z0: 10.95, z1: 3.95 } },
   { lv: 2, r: [-5.6, -2.4, -9, -6] },
 ];
 
@@ -273,7 +278,18 @@ function shell(k) {
       Y[d.lv] - SILL_DROP,
       Y[d.lv] + d.h,
     ]);
-    segmentedWall(k, axis, at, a, b, 0, TOP, m, [...cuts, ...extra], t);
+    // Tynk innego koloru na każdej kondygnacji: od razu widać, na którym piętrze się stoi.
+    const all = [...cuts, ...extra];
+    if (m !== PLASTER)
+      return void segmentedWall(k, axis, at, a, b, 0, TOP, m, all, t);
+    const edges = [0, Y[1] - 0.2, Y[2] - 0.2, TOP];
+    STOREY_PLASTER.forEach((mat, lv) => {
+      const [y0, y1] = [edges[lv], edges[lv + 1]];
+      const band = all
+        .filter((c) => c[2] < y1 && c[3] > y0)
+        .map((c) => [c[0], c[1], Math.max(c[2], y0), Math.min(c[3], y1)]);
+      segmentedWall(k, axis, at, a, b, y0, y1, mat, band, t);
+    });
   };
   for (const s of [-1, 1]) {
     wall('x', s * 12.3, -24.6, 24.6, PLASTER, 0.6);
@@ -790,9 +806,9 @@ function corridors(k) {
 function rooms(k) {
   const W = [];
   // ── Parter ──
-  W.push(...scatter(k, 's1', 0, 1, { big: 1, small: 3, graffiti: 2 }));
+  W.push(...scatter(k, 's1', 0, 1, { big: 2, small: 3, graffiti: 2 }));
   scatter(k, 's2', 0, 2, { big: 2, small: 4 });
-  scatter(k, 's3', 0, 3, { big: 2, small: 5 });
+  scatter(k, 's3', 0, 3, { big: 3, small: 5 });
   scatter(k, 's4', 0, 4, { big: 1, small: 3 });
   // N1: obóz przy beczce, dwóch gada, jeden śpi.
   {
@@ -801,7 +817,7 @@ function rooms(k) {
     t.push(squatter(k, 'talk', -18.6, 0, -7.6, -1.2, null));
     t.push(squatter(k, 'sleep', -22.4, 0, -10.6, Q));
     k.deco('pst_bottles', -19, 0, -10.6, 0.4);
-    scatter(k, 'n1', 0, 5, { big: 1, small: 2, taken: t });
+    scatter(k, 'n1', 0, 5, { big: 2, small: 2, taken: t });
   }
   scatter(k, 'n2', 0, 6, {
     big: 1,
@@ -819,7 +835,7 @@ function rooms(k) {
     taken: [squatter(k, 'slump', 6.9, 0, -11.2, PI)],
   });
   scatter(k, 'n5', 0, 9, { big: 1, small: 2, taken: [[10, 16, -12, -2.4]] });
-  scatter(k, 'n6', 0, 10, { big: 2, small: 3, taken: [[18, 22, -12, -9]] });
+  scatter(k, 'n6', 0, 10, { big: 3, small: 3, taken: [[18, 22, -12, -9]] });
   // Nisza pod biegiem B: legowisko na końcu.
   squatter(k, 'slump', -23.3, 0, 3.8, Q);
   k.deco('pst_bottles_b', -21.6, 0, 5.0, 1); // obok legowiska, nie na kartonie
@@ -834,7 +850,7 @@ function rooms(k) {
     t.push(squatter(k, 'slump', -17.0, Y[1], -11.2, PI));
     k.deco('pst_bottles', -21, Y[1], -8.4, 2);
     t.push([-21.8, -20.2, -9.2, -7.6]); // losowe graty omijają butelki
-    scatter(k, 'n1', 1, 11, { big: 1, small: 2, taken: t });
+    scatter(k, 'n1', 1, 11, { big: 2, small: 2, taken: t });
   }
   scatter(k, 'n2', 1, 12, { big: 1, small: 2 });
   scatter(k, 'n3', 1, 13, { big: 2, small: 4 });
@@ -850,14 +866,14 @@ function rooms(k) {
     put(k, 'pst_arcade', 22.6, Y[1], -11.4, 0);
     t.push([21.6, 23.8, -11.8, -9]);
     t.push(squatter(k, 'slump', 22.6, Y[1], -9.6, PI));
-    scatter(k, 'n6', 1, 16, { big: 1, small: 2, taken: t });
+    scatter(k, 'n6', 1, 16, { big: 2, small: 2, taken: t });
   }
   {
     const t = [camp(k, -7, Y[1], 8, 2)];
     t.push(squatter(k, 'talk', -8.4, Y[1], 7.0, 2.3, null));
     t.push(squatter(k, 'talk', -5.6, Y[1], 9.2, -0.7, null));
     t.push(squatter(k, 'sleep', -10.6, Y[1], 10.6, 0));
-    scatter(k, 's1', 1, 17, { big: 1, small: 2, taken: t });
+    scatter(k, 's1', 1, 17, { big: 2, small: 2, taken: t });
   }
   scatter(k, 's2', 1, 18, {
     big: 2,
@@ -895,15 +911,15 @@ function rooms(k) {
     small: 3,
     taken: [squatter(k, 'slump', 15.2, Y[2], -11.2, PI)],
   });
-  scatter(k, 'n6', 2, 25, { big: 2, small: 3 });
+  scatter(k, 'n6', 2, 25, { big: 3, small: 3 });
   for (const room of ['n2', 's1']) wallpaper(k, room, 2);
-  scatter(k, 's1', 2, 26, { big: 1, small: 3 });
+  scatter(k, 's1', 2, 26, { big: 2, small: 3 });
   scatter(k, 's2', 2, 27, {
     big: 2,
     small: 4,
     taken: [squatter(k, 'sleep', 6.4, Y[2], 10.4, -Q)],
   });
-  scatter(k, 's3', 2, 28, { big: 1, small: 3 });
+  scatter(k, 's3', 2, 28, { big: 2, small: 3 });
   scatter(k, 's4', 2, 29, {
     windows: false,
     big: 0,
@@ -953,6 +969,7 @@ function wc(k, lv, duck) {
     strength: 0.5,
   });
   decal(k, 'pst_graffiti_b', -17.2, y + 1.6, 8.23, 2.4, 1.2, 0);
+  for (const x of [-22.4, -14.2]) hangBulb(k, x, lv, 10, LIGHT.warm, 4.5, 6);
 }
 
 function halina(k) {
@@ -1008,7 +1025,14 @@ function roomLamps(k) {
             z < z1 - 1 &&
             !hits(gaps, x, z, 0.7, 0.7),
         );
-      if (!spot) return;
+      // Dziura w stropie zajmuje środek: żarówka wisi przy ścianie, żeby pokój za rampą nie był czarny.
+      if (!spot) {
+        const x = [x0 + 0.9, x1 - 0.9].find(
+          (v) => !hits(gaps, v, cz, 0.5, 0.5),
+        );
+        if (x !== undefined) hangBulb(k, x, lv, cz, LIGHT.warm, 7, 8);
+        return;
+      }
       hangBulb(k, spot[0], lv, spot[1], tones[(i + lv) % 3], 5.5, 7);
     });
   }

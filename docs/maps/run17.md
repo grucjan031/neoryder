@@ -35,3 +35,7 @@ prawdziwej karcie graficznej i przebieg walki nie były sprawdzane.
 `_run17Life.mjs`: boazerie, neony, reliefy, skrytka (x 22,4…27,4; z 17,4…20) i mechanizmy `core-surge` (wyładowanie pod rdzeniem),
 `cold-room` (mróz w serwerowni), `vault-lasers` i `zero-exhibit` (lasery i zapasy w Depozycie 0), `archivist-globe` (przesuwny regał),
 `archivist-stash`, `archive-lights`. Podłoga skrytki jest celowo nieosiągalna do czasu obrócenia globusa. Ocena własna: 8,8/10.
+
+Druga dogrywka (23 grudnia 2026): Kamień, stal i boazeria pokazują teraz pełną teksturę (`albedo` w
+`arenaMaterials.json`); wcześniej był to płaski szary odcień. Hole i boki krypty dostały sarkofagi, katalogi i
+postumenty.

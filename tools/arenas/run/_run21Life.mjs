@@ -71,6 +71,29 @@ export function life(k, { apartments, put, decal }) {
   k.deco('blk_bags', 15.2, 0, -6.6, 0.5);
   k.deco('blk_radiator', 15.75, 0.18, -2.5, -Q);
 
+  // Końce korytarza i klatki: murale sąsiadów na dotąd gołych ścianach, każdy z własną lampką.
+  for (const [texture, x, z, w, h, yaw, tone] of [
+    ['met_mural_market', -15.785, 0, 2.5, 1.25, Q, COLOR.amber],
+    ['run2_mural_koi', 15.785, 0, 2.4, 1.35, -Q, COLOR.warm],
+    ['run20_mural_fox', 15.785, -4.4, 2.7, 1.52, -Q, COLOR.warm],
+    ['met_mural_exodus', -15.785, 3.4, 2.6, 1.3, Q, COLOR.warm],
+  ]) {
+    decal(k, texture, x, 1.75, z, w, h, yaw);
+    const n = Math.sign(x);
+    box(
+      k,
+      x - n * 0.03,
+      1.8 + h / 2,
+      z,
+      0.06,
+      0.05,
+      w * 0.7,
+      'light_panel',
+      overhead,
+    );
+    k.light(x - n * 0.9, 2.3, z, tone, 5, 5, { floorY: 0, groundGlow: false });
+  }
+
   k.arena.roomMeta({
     mechanisms: [
       {

@@ -8,20 +8,23 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 
 | Mapa  | Uwagi z obchodu                                                                                         | Wrogowie                                                     | Przed | Po  | Elementy interaktywne                                                                             | Stan          |
 | ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ----- | --- | ------------------------------------------------------------------------------------------------- | ------------- |
-| run2  | piętra jednakowo granatowe, gołe ściany tylnych korytarzy, puste podesty, strzałka podłogowa do wejścia | 531 → 0                                                      | 6,5   | 8,5 | rzeźba Nova (zrzut, dwie dźwignie), wyłącznik światła, otwierany sklep z zapasami                 | etap 2 gotowy |
+| run2  | piętra jednakowo granatowe, gołe ściany tylnych korytarzy, puste podesty, strzałka podłogowa do wejścia | 531 → 0                                                      | 6,5   | 8,3 | rzeźba Nova (zrzut, dwie dźwignie), wyłącznik światła, otwierany sklep z zapasami                 | etap 2 gotowy |
 | run18 | spójne koszary, ale monotonna oliwka i beton, zero neonów, puste narożniki, płaska siłownia             | 143 → 0                                                      | 7,0   | 8,5 | silnik na wciągarce, zasilanie garnizonu, para w łaźni, butle z gazem w kuchni, skrytka zbrojowni | etap 2 gotowy |
-| run20 | duże puste pokoje, szare kratki na ścianach, graffiti na oknach, dwa pokoje bez tras wrogów             | 442 → 0                                                      | 7,0   | 8,6 | pianino nad dziurą (dwie dźwignie), kuchenka z butlą, bezpieczniki piętra, skrzynia zabawek       | etap 2 gotowy |
-| run17 | świetny rdzeń i oko na podłodze; puste ściany w galerii dolnej, wąskie szczeliny za schodami            | 252 → 0                                                      | 7,5   | 8,8 | wyładowanie rdzenia, mróz w serwerowni, lasery Depozytu 0, regał skrytki, światła archiwum        | etap 2 gotowy |
-| run21 | mieszkania dobre; końce korytarza gołe, mało neonu                                                      | 1 → 0                                                        | 7,5   | 8,6 | kuchenka z butlą, para, bezpieczniki, podłoga w 74, lodówka                                       | etap 2 gotowy |
-| run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja                       | 17 → 0                                                       | 7,8   | 8,6 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem                        | etap 2 gotowy |
-| run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe                    | 181 → 0                                                      | 7,8   | 8,7 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA                       | etap 2 gotowy |
+| run20 | duże puste pokoje, szare kratki na ścianach, graffiti na oknach, dwa pokoje bez tras wrogów             | 442 → 0                                                      | 7,0   | 8,5 | pianino nad dziurą (dwie dźwignie), kuchenka z butlą, bezpieczniki piętra, skrzynia zabawek       | etap 2 gotowy |
+| run17 | świetny rdzeń i oko na podłodze; puste ściany w galerii dolnej, wąskie szczeliny za schodami            | 252 → 0                                                      | 7,5   | 8,6 | wyładowanie rdzenia, mróz w serwerowni, lasery Depozytu 0, regał skrytki, światła archiwum        | etap 2 gotowy |
+| run21 | mieszkania dobre; końce korytarza gołe, mało neonu                                                      | 1 → 0                                                        | 7,5   | 8,3 | kuchenka z butlą, para, bezpieczniki, podłoga w 74, lodówka                                       | etap 2 gotowy |
+| run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja                       | 17 → 0                                                       | 7,8   | 8,7 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem                        | etap 2 gotowy |
+| run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe                    | 181 → 0                                                      | 7,8   | 8,6 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA                       | etap 2 gotowy |
 | run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach                                                       | 119 → 0                                                      | 8,3   | 9,0 | jezioro pod prądem, mgła chłodząca, tryb nocny, wisząca wyspa ogrodu                              | etap 2 gotowy |
-| run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 0                                                       | 8,5   | 9,0 | Dzwon Echa, Kamień, światła sali, fundusz sekty                                                   | etap 2 gotowy |
+| run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 0                                                       | 8,5   | 8,8 | Dzwon Echa, Kamień, światła sali, fundusz sekty                                                   | etap 2 gotowy |
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | – → Kane stał bezczynnie, gdy gracz był na skale: naprawione | 8,0   | 8,5 | – (dzika przyroda)                                                                                | etap 2 gotowy |
 | boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | – → zatrzymanie gry na 4 s przy rozszczepieniu: naprawione   | 8,0   | 8,4 | stalaktyty do zestrzelenia, prąd w kałuży, agregat                                                | etap 2 gotowy |
 
-**Następny krok:** druga dogrywka (23 grudnia): boss5, boss6, run2 i run18 gotowe. Teraz obchód z losowych punktów
-(`mapTour --probe … --wait 2500`) map run17, run19–run22, run26, run27: poprawić puste i czarne miejsca, potem raport.
+**Następny krok:** brak rozpoczętej pracy. Oceny po drugiej dogrywce (23 grudnia) pochodzą z obchodu z losowych punktów
+(`mapTour --probe … --wait 2500`), nie z wybranych kadrów; wcześniejsze były zawyżone. Główna przyczyna „gołych” ścian:
+materiał bez pola `albedo` pokazuje teksturę tylko jako słaby detal na płaskim kolorze. Jeśli mapa wygląda pusto, najpierw
+sprawdź to pole. Pomysły na dalej: stopnie na biegach schodów i posadzka parteru run2, sala apelowa run18 jaśniejsza po
+bokach, piąte mieszkanie w run21.
 
 ## Stan bazy elementów interaktywnych
 
@@ -35,7 +38,7 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 
 ## Etap 2: zmiany i oceny po
 
-### run2: 6,5 → 8,5
+### run2: 6,5 → 8,3
 
 - Każda kondygnacja ma własną posadzkę (kamień, terazzo, szachownica) i kolor listwy atrium (bursztyn, fiolet).
 - Rzeźba „Nova” nad fontanną (model własny), trzy murale i plakaty na pustych ścianach, spocznikach i bokach schodów.
@@ -46,7 +49,7 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
   w 60 s). Ławki dosunięte do donic, ławka mostka L2 po drugiej stronie: 0 punktów, także z podwójnym skokiem i zrywem.
 - Dogrywka: podwójny skok ze zrywem z poręczy mostka L2 wynosił gracza przez świetlik na dach i poza mapę; świetlik ma kolizję.
 - Druga dogrywka: tył parteru i piętro L2 były prawie czarne także po rozjarzeniu lamp. Motyw `mall`, jaśniejsza tapeta,
-  słupy z lameli z neonowym kapitelem, lampy z tyłu. Ocena 8,5 jest uczciwa dopiero teraz (wcześniej ok. 7,8).
+  słupy z lameli z neonowym kapitelem, lampy z tyłu. Wcześniej uczciwie ok. 7,8, teraz 8,3.
 
 ### run18: 7,0 → 8,5
 
@@ -60,7 +63,7 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Ocena po przebudowie, z 20 losowych punktów: 8,5. Do 9 brakuje: mniejszych pustych posadzek w kuchni i pralni,
   jaśniejszych ścian bocznych hali.
 
-### run20: 7,0 → 8,6
+### run20: 7,0 → 8,5
 
 - Błędy: kratka odpływu używana jako „plama” na ścianach (48 szarych prostokątów), graffiti na zabitych oknach,
   zawalisko na drugim piętrze z miejscem bez tras wrogów (zamurowane), ciemne korytarze przez lampy innych pięter w puli świateł.
@@ -68,31 +71,38 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
   biblioteka i pokój dzieci. Murale lisa i oczu.
 - Ocena: bezsensy 1,8; detal 1,6; nastrój 1,8; czytelność 1,7; charakter 1,7.
 - Do 9 brakuje: gęstszego wyposażenia pokoju startowego i dwóch pustych pokoi parteru.
+- Druga dogrywka: Pełne tekstury tynku, tapet i parkietu; każda kondygnacja ma tynk innego koloru (zielony, niebieski,
+  ochra: `STOREY_PLASTER`). Zawaliska odsunięte od drzwi o 35 cm, więcej gratów w najpustszych pokojach.
 
-### run17: 7,5 → 8,8
+### run17: 7,5 → 8,6
 
 - Szmaragdowa boazeria z mosiądzem w archiwum i na galerii, fioletowy neon obrysowuje dziedziniec krypty, reliefy strażników
   zamiast gołego muru za schodami, każda strefa ma własny kolor listwy.
 - Skrytka archiwistki: globus w gabinecie odsuwa regał. Klatka laserowa wokół gabloty w Depozycie 0.
 - Ocena: bezsensy 1,8; detal 1,7; nastrój 1,8; czytelność 1,7; charakter 1,8.
 - Do 9 brakuje: wyposażenia środka krypty i cieplejszego światła w archiwum głównym.
+- Druga dogrywka: Kamień, stal i boazeria pokazują teraz pełną teksturę (`albedo` w `arenaMaterials.json`); wcześniej
+  był to płaski szary odcień. Hole i boki krypty dostały sarkofagi, katalogi i postumenty.
 
-### run21: 7,5 → 8,6
+### run21: 7,5 → 8,3
 
 - Każde mieszkanie ma kolor widoczny z korytarza (listwa nad drzwiami i w sypialni), klatka i wyjście dostały mural dziedzińca.
 - Kuchenka z butlą przy wyjściu, zawór ogrzewania w korytarzu, bezpieczniki piętra, przeciążona podłoga w 74, lodówka z zapasami.
 - Ocena: bezsensy 1,8; detal 1,7; nastrój 1,8; czytelność 1,6; charakter 1,7.
 - Do 9 brakuje: dostępnego piątego mieszkania albo widoku przez balkon, bo mapa jest najmniejsza z całej puli.
+- Druga dogrywka: Pełne tekstury lamperii i tapet oraz cztery murale z lampkami na gołych końcach korytarza i klatek.
 
-### run22: 7,8 → 8,6
+### run22: 7,8 → 8,7
 
 - Okładziny i neon pod stropem w ośmiu pomieszczeniach zamiast powtarzanego betonu w pasy.
 - Trzy wielkie murale frachtu w hali i na placu, fioletowe i bursztynowe linie pod dachem.
 - Mechanizmy: zrzut kontenera z suwnicy (`crane-drop`), wyłącznik świateł hali, zawór pary w technicznym, wyładowanie skrzyni ISKRA, zapas w skrzyni „TOP SECRET”.
 - Drzwi startu i wyjścia bez szpar (`openingPad: 0`).
 - Dogrywka: wnęki za wózkiem widłowym, regałem, biurkiem dyrektora i kontenerem zamknięte albo poszerzone.
+- Druga dogrywka: Pełne tekstury betonu, blach i posadzek; okładziny `cmd_wall_navy`, `cmd_wall_lit`, `run7_bunker`
+  zamiast gładkich farb.
 
-### run26: 7,8 → 8,7
+### run26: 7,8 → 8,6
 
 - Każde pomieszczenie ma własną okładzinę i neon; wcześniej wszystkie ściany były szare i miały białe plamy światła.
 - Plamy: `cmd_wall_black` ma roughness 0,88 (wspólny z run22 i run24), a punkty światła zeszły 1,15 m pod strop. Skutek uboczny: 72 zgłoszenia `lampWithoutFixture` poziomu info, bo oprawa jest dalej niż 0,6 m.
@@ -101,6 +111,8 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
   Fotele dosunięte do pulpitów o 0,3 m, wszystkie rzędy są połączone.
 - Główny ekran sali dowodzenia: panorama miasta `run26_wall_city`.
 - Mechanizmy: zgaszenie sali dowodzenia, przeciążenie holostołu, gaszenie halonem w serwerowni (strefa mrozu), lasery w wejściu do archiwum z wyłącznikiem, teczka ISKRA z zapasem.
+- Druga dogrywka: Pełne tekstury ścian, posadzek i sufitów zamiast gładkich barw. Wyspy wyposażenia na środku dużych
+  sal (`islands()`): recepcja, makiety miasta, ring, cewka, serwery, katalogi.
 
 ### run19: 8,3 → 9,0
 
@@ -112,7 +124,7 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Dogrywka: gracz oparty o skośną ścianę kopuły był poza zasięgiem wrogów (nawigacja liczy obrócone bryły obwiednią);
   ściana składa się teraz ze 144 krótkich odcinków. Dach śluzy pozwalał wyjść poza kopułę: zamknięty kolizją do 14 m.
 
-### run27: 8,5 → 9,0
+### run27: 8,5 → 8,8
 
 - Błąd wyglądu: „odpadnięta tapeta” była gładkim prostokątem i wyglądała jak pusta tablica; teraz postrzępione ubytki z tynkiem i listwami (`run27_peel_*`, proceduralne).
 - Dzwon Echa nad sceną (własny model), gobeliny Kręgu na bokach sanktuarium.
@@ -120,6 +132,8 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Ocena: bezsensy 1,8; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,9.
 - Dogrywka: przejście między rzędami foteli, za kasą foyer i przy materacach poszerzone; po posłaniu strażnika da się chodzić.
 - Do poprawy: archiwum i korytarze są ciemne.
+- Druga dogrywka: Adamaszek, okopcony tynk, boazeria i parkiet pokazują pełną teksturę. Mocniejsze lampy w korytarzach
+  i foyer, gobeliny Kręgu.
 
 ### boss5: ocena 8,0 → 8,5
 

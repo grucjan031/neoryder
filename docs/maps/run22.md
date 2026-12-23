@@ -42,3 +42,6 @@ Ciepła biel lamp hali w plamach, pomarańczowe (bursztynowe) pulsujące świat�
 - Mechanizmy: zrzut kontenera z suwnicy (`crane-drop`), wyłącznik świateł hali, zawór pary w technicznym, wyładowanie skrzyni ISKRA, zapas w skrzyni „TOP SECRET”.
 - Drzwi startu i wyjścia bez szpar (`openingPad: 0`).
 - Znane: probe wskazuje 9 punktów bez nawigacji wrogów, w wąskich miejscach za meblami i kontenerami. Zostawione.
+
+Druga dogrywka (23 grudnia 2026): Pełne tekstury betonu, blach i posadzek; okładziny `cmd_wall_navy`, `cmd_wall_lit`,
+`run7_bunker` zamiast gładkich farb.
