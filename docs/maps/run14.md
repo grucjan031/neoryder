@@ -248,6 +248,7 @@ Ocena przed: 7,5 po ponownym obejrzeniu (wszystko w jednym granacie, puste naro�
 - **Wieża nadzoru** (`pr_tower`, 12,6 m) zamiast niskiej dyżurki: kabina strażników i mechaniczne Oko nad blokiem. Dookoła kabiny biegnie pomost na Y 4,8 z trzema kładkami: do obu klatek schodowych i do galerii północnej. To nowa, krótka i odsłonięta trasa przez środek mapy.
 - **Kolor kondygnacji:** parter zielony, galeria 01 w ochrze, galeria 02 fioletowa (lamperie, słupy, czoła galerii, wnętrza cel).
 - **Dwanaście pomieszczeń w narożnikach** z szyldami: depozyt, łaźnia, sanitariat, pralnia; czytelnia, siłownia, izba chorych, sanitariat; warsztat, kaplica lojalności, sala resocjalizacji, skład straży.
+- Pokoje na wszystkich kondygnacjach mają lamperię na czterech ścianach (sanitariaty kafel do 2,2 m), rury i koryto kabli oraz wyposażenie ścian pod funkcję: ściana ekranów w resocjalizacji, tablica narzędzi w warsztacie, mównica i trzy rzędy ławek w kaplicy, worek i lustro w siłowni, parawan i apteka w izbie chorych.
 - **Murale** firmy i rysunki więźniów, emblemat Oka na posadzce holu.
 - Cele, więźniowie, cela 19, schody, spawny i zagrożenia bez zmian. Stożki lamp usunięte.
 
