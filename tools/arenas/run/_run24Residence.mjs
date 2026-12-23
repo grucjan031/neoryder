@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
 import { box, deck, segmentedWall, spans } from './_run3Kit.mjs';
 import { glassFacade } from './_run4Kit.mjs';
+import { dressWalls, obstacles } from './_mapWallKit.mjs';
 
 const BOUNDS = JSON.parse(readFileSync(new URL('../../../src/data/render/mapModelBounds.json', import.meta.url), 'utf8'));
 const DECOR = JSON.parse(readFileSync(new URL('../../../src/world/decorBounds.json', import.meta.url), 'utf8'));
@@ -332,8 +333,8 @@ function hall(k) {
   k.light(3.0, GALLERY + 1.3, -4.9, WARM, 7, 6, { floorY: GALLERY });
   k.light(-6.8, GALLERY + 1.7, 0.6, COLOR.violet, 5, 6, { floorY: GALLERY });
   // Parter: narożne loże zwrócone ku klatce, donice, posągi.
-  put(k, 'dc_sofa_u', 5.4, 0, 6.4, PI);
-  put(k, 'dc_lounge_table', 5.4, 0, 4.9, 0);
+  put(k, 'dc_sofa_u', 6.05, 0, 6.45, PI);
+  put(k, 'dc_lounge_table', 6.05, 0, 4.75, 0);
   put(k, 'res_luxury_sofa_l', -5.3, 0, 6.5, PI);
   put(k, 'res_bonsai_pedestal', 6.7, 0, 3.4, 0);
   put(k, 'res_abstract_sculpture', -6.9, 0, -2.0, Q);
@@ -470,8 +471,12 @@ function smallFlat(k) {
   windows(k, 'n', [-7.2, 7.2]);
   light(k, -2.6, 1.5, -7.0, COLOR.violet, 9, 7);
   k.light(4.6, 1.2, -18.8, COLOR.blue, 7, 5, { floorY: 0 });
-  ceilingLight(k, 3.4, -12.2, H, WARM, 8, 7.5, { pattern: 'buzz', strength: 0.25 });
-  k.light(-7.0, 1.5, -18.6, WARM, 5, 5, { floorY: 0 });
+  ceilingLight(k, 3.4, -12.2, H, WARM, 16, 10, { pattern: 'buzz', strength: 0.25 });
+  k.light(-6.0, 1.8, -16.6, WARM, 13, 8.5, { floorY: 0 });
+  // Regał z życiem lokatora dzieli kawalerkę na sypialnię i kuchnię.
+  put(k, 'run24_wall_flat', -2.9, 0, -14.6, Q);
+  put(k, 'run24_wall_flat', -2.94, 0, -14.6, -Q);
+  rug(k, 3.4, -12.6, 4.6, 3.2);
   swallowCam(k, 'small', 's', -0.9);
   npc(k, 'luxResident', 1.6, -18.7, PI);
 }
@@ -575,18 +580,19 @@ function gym(k) {
     box(k, x, 0.3, -5.8, w, 0.06, 0.05, 'vlt_brass', still);
   }
   for (const z of [-4.6, 6.6]) k.deco('blm_neon_tube_green', -18.19, 0, z, -Q);
-  decal(k, 'lux_monitoring', -18.19, 2.3, 1, 2.0, 1.12, -Q);
+  decal(k, 'lux_monitoring', -24, 3.22, 7.81, 1.2, 0.6, PI);
   put(k, 'res_ottoman', -19.6, 0, 1.6, 0.2);
   put(k, 'blk_fridge', -18.75, 0, 7.4, PI);
   k.deco('blk_mat', -25.6, 0, -2.4, 0.1);
   k.deco('blk_mat', -21, 0, 4.2, 1.5);
   k.deco('blk_bags', -19.2, 0, -5, 0.4);
-  k.deco('blk_wastebasket', -20.2, 0, 7.5, 0);
+  k.deco('blk_wastebasket', -22.3, 0, 7.5, 0);
   k.deco('blk_mug', -19.6, 0.44, 1.6, 0);
   ceilingLight(k, -26.4, -1.6, H, '#d9ffcf', 8, 8);
-  ceilingLight(k, -22, 4.6, H, '#d9ffcf', 6, 7);
+  ceilingLight(k, -22, 4.6, H, '#d9ffcf', 14, 9.5);
   light(k, -19.4, 1.6, -4.4, COLOR.green, 7, 6);
   fixtureGrid(k, ROOMS.gym, 2, 2, 3);
+  wallArt(k, 'gym', 's', -20.7, 1.95, 'run24_mural', 3.0, 2.0);
   swallowCam(k, 'gym', 's', -23.4);
 }
 
@@ -661,7 +667,7 @@ function tech(k) {
   for (const [z, y] of [[14.9, 1.5], [15.7, 1.9], [16.3, 1.4]]) wallAt(k, 'tech', 'w', z, y, 'run24_swallow_cam', 0.05);
   k.deco('blk_fire_cabinet', -8.22, 1.2, 11.6, -Q);
   k.deco('blk_wastebasket', -9.0, 0, 15.6, 0);
-  ceilingLight(k, -13, 12, H, '#cfe0ff', 7, 7.5, { pattern: 'buzz', strength: 0.3 });
+  ceilingLight(k, -13, 12, H, '#cfe0ff', 15, 10, { pattern: 'buzz', strength: 0.3 });
   light(k, -16.6, 1.6, 12.0, COLOR.green, 9, 6.5);
   light(k, -11, 1.8, 17.2, COLOR.amber, 7, 5.5);
   k.fx('steam', -14, 0.6, 19.4, 0.4);
@@ -702,18 +708,20 @@ function admin(k) {
   put(k, 'off_office_chair', 21.4, 0, 17.2, 0.4);
   put(k, 'blk_desk', 26.4, 0, 15.4, PI);
   put(k, 'off_office_chair', 26.4, 0, 14.2, 0.3);
-  put(k, 'off_office_planter', 25.6, 0, 19.3, PI);
-  decal(k, 'lux_surveillance_doc', 18.19, 1.4, 17.6, 0.36, 0.48, Q);
-  against(k, 'admin', 's', 23.6, 'off_office_printer');
+  decal(k, 'lux_surveillance_doc', 18.19, 1.4, 13.1, 0.36, 0.48, Q);
+  against(k, 'admin', 's', 23.3, 'off_office_printer');
   against(k, 'admin', 's', 28.6, 'off_coffee_machine');
   against(k, 'admin', 'w', 11.6, 'off_whiteboard_wall', { collide: false, y: 0.9 });
   k.deco('blk_wastebasket', 27.8, 0, 14.4, 0);
   k.deco('run24_debris', 21.6, 0.012, 13.6, 0.9);
   k.deco('blk_papers', 24.4, 0, 16.4, 0.7);
-  ceilingLight(k, 24, 15.4, H, '#d6e2ff', 7, 8);
+  ceilingLight(k, 24, 15.4, H, '#d6e2ff', 16, 10);
   light(k, 22, 1.8, 9.4, COLOR.blue, 9, 6);
   light(k, 26.4, 1.8, 9.4, COLOR.green, 7, 5.5);
   windows(k, 'e', [], [13.5]);
+  // Tablica podglądu pięter na południowej ścianie.
+  decal(k, 'lux_monitoring', 25.9, 2.3, 19.97, 3.9, 2.18, PI);
+  k.light(25.9, 2.2, 18.4, COLOR.violet, 9, 6.5, { floorY: 0 });
   for (const x of [19.4, 28.8]) swallowCam(k, 'admin', 'n', x, 2.6);
   npc(k, 'luxResident', 28.6, 11.0, PI + 0.5, 'cowering');
 }
@@ -754,6 +762,23 @@ function mechanisms(k) {
   });
 }
 
+// Kawalerka, siłownia, zaplecze i biuro: moduły ścian w miejscach, które zostały wolne po umeblowaniu.
+function dressRooms(k) {
+  const seen = obstacles(k);
+  for (const [id, modules, opts] of [
+    ['small', ['run24_wall_flat'], { limit: 3 }],
+    ['gym', ['run24_wall_gym'], { skip: 'n' }],
+    ['tech', ['run24_wall_tech'], {}],
+    ['admin', ['run24_wall_files'], {}],
+    ['reno', ['run24_wall_tech'], { limit: 1 }],
+  ]) {
+    const n = dressWalls(k, { r: ROOMS[id].r, inset: 0.19 }, modules, {
+      width: 2.96, height: 3.2, depth: 0.55, pitch: 3.05, reach: 0.14, seen, ...opts,
+    });
+    if (process.env.MAP_DEBUG) console.log(id, n);
+  }
+}
+
 export function build(k) {
   mechanisms(k);
   fixtures.length = 0;
@@ -764,4 +789,5 @@ export function build(k) {
     [28.6, 4.95], [-27.85, 12.1], [-9.4, 16.8], [28.6, 9.6], [-6.85, 18.6], [10.4, -3.9],
   ])
     k.hideSpots.push(vec(x, 0, z));
+  dressRooms(k);
 }

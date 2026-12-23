@@ -4,7 +4,7 @@ Cel: etap 1 = weryfikacja i naprawa wszystkich 33 map, etap 2 = ulepszanie od na
 
 **Podział od 18:25 (22 XII):** agent A (ten plik): boss2, run4–run10, run23–run25 i wspólny kod (nawigacja, drzwi, sonda gracza, reguły QA). Agent B: `ulepszanie-map-plan-b.md`, agent C (także elementy interaktywne): `ulepszanie-map-plan-c.md`. Wiersze cudzych map poniżej to stan z chwili podziału; aktualne są w plikach B i C.
 
-**Stan na 2026-12-23, 02:50:** etap 1 map agenta A zrobiony. Etap 2 zrobiony: boss2, run4–run10 i run23; run24 i run25 czekają na drugi przegląd zdjęć.
+**Stan na 2026-12-23, 03:40:** etap 1 i etap 2 zrobione dla wszystkich map agenta A.
 
 ## Tabela map
 
@@ -41,8 +41,8 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run21 | – | – | 1 → 1 | | | do obejrzenia | |
 | run22 | – | – | 17 → 9 | | | do obejrzenia | |
 | run23 | pułapka przy totemie; slumsy (15–19; 10–19) bez tras wrogów; rzadkie boczne sale, jednolity brąz, neon ISKRA w stronę czerwieni | totem przesunięty; sonda: 0 pułapek | 86 → 46 | 6,5 | 8,6 | etap 2 gotowy: „Złoty Sum”, mozaika, dywany; sonda bez azyli, FPS bez obciążenia do pomiaru | f5bd39a9 |
-| run24 | 3 pułapki za donicami i lampą; białe gołe ściany, jednolite jasne światło, brak nocnego klimatu | meble przesunięte | 69 → 20 | 5,5 | 8 wst. | etap 2: przebudowa i mechanizmy; drugi przegląd zdjęć | 9256d87d |
-| run25 | 2 pułapki (stojak na próbki, palma); powtarzalne rozciągnięte panele, puste sale, klockowe ściany roślin; dobre: tuby, dżungla | meble przesunięte | 44 → 21 | 6 | 8 wst. | etap 2: przebudowa „organizm matka”; drugi przegląd zdjęć | 9256d87d |
+| run24 | 3 pułapki za donicami i lampą; białe gołe ściany, jednolite jasne światło, brak nocnego klimatu | meble przesunięte | 69 → 20 | 5,5 | 8,6 | etap 2 gotowy: „Złota klatka”, żyrandol, skrytka, wyłącznik domu, zabudowa zaplecza | 9256d87d + commit „run24 i run25” |
+| run25 | 2 pułapki (stojak na próbki, palma); powtarzalne rozciągnięte panele, puste sale, klockowe ściany roślin; dobre: tuby, dżungla | meble przesunięte | 44 → 21 | 6 | 8,7 | etap 2 gotowy: „organizm matka”, azot, kapsuła z suwnicy, zbiorniki z widocznymi okazami | 9256d87d + commit „run24 i run25” |
 | run26 | – | – | 181 → 13 | | | do obejrzenia | |
 | run27 | – | – | 83 → 12 | 8,5 wst. | | do obejrzenia | |
 
@@ -56,7 +56,7 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 ## Następny krok (agent A)
 
-1. run24, run25: drugi przegląd zdjęć i ocena; pomiar FPS run23 bez obciążenia.
+1. Pomiar FPS run23 bez obciążenia, pełne testy końcowe, graf graphify, sprzątnięcie `neoryder-a-test`.
 2. Drobne azyle, które zostały: run4 (foyer x −5,7…−4,2, z 15,6…17,8; róg x 23, z −41).
 
 ## Dziennik
