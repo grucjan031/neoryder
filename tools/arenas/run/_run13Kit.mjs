@@ -84,7 +84,7 @@ function doorWall(k, z, halfWidth, height, facing) {
     halfWidth,
     0,
     height,
-    'metal',
+    'oc_wall',
     [[-2, 2, 0, 3]],
     0.4,
   );
@@ -186,20 +186,20 @@ export function shell(k) {
     const side = Math.sign(z);
     box(k, 0, -0.15, z + side * 0.5, 4.4, 0.3, 1, 'metal', { walkable: true });
     for (const x of [-2.1, 2.1])
-      box(k, x, 1.5, z + side * 0.5, 0.2, 3, 1, 'metal');
-    box(k, 0, 1.5, z + side * 0.95, 4, 3, 0.1, 'metal');
-    box(k, 0, 3.1, z + side * 0.5, 4.4, 0.2, 1, 'metal', { ceiling: true });
+      box(k, x, 1.5, z + side * 0.5, 0.2, 3, 1, 'oc_wall');
+    box(k, 0, 1.5, z + side * 0.95, 4, 3, 0.1, 'oc_wall');
+    box(k, 0, 3.1, z + side * 0.5, 4.4, 0.2, 1, 'oc_wall', { ceiling: true });
   }
 
   // Pełna ściana portalu łączącego hol z tunelem: pilastry, lamperia i podświetlany fryz.
-  segmentedWall(k, 'x', 12, -16, 16, 0, 9, 'metal', [[-4, 4, 0, 6.6]], 0.3);
+  segmentedWall(k, 'x', 12, -16, 16, 0, 9, 'oc_wall', [[-4, 4, 0, 6.6]], 0.3);
   for (const s of [-1, 1]) {
     box(k, s * 4.26, 3.35, 12.22, 0.48, 6.7, 0.52, 'res_nero_marble');
     box(k, s * 3.97, 3.25, 12.48, 0.06, 6.4, 0.08, 'light_panel');
     box(k, s * 4.52, 3.35, 12.46, 0.05, 6.6, 0.05, 'hivis');
     box(k, s * 10.2, 0.55, 12.21, 11.1, 1.1, 0.12, 'res_nero_marble');
     box(k, s * 10.2, 1.13, 12.26, 11.1, 0.045, 0.06, 'hivis');
-    for (const x of [7.5, 11.2, 14.6]) {
+    for (const x of [7.1, 13.8]) {
       box(k, s * x, 4.5, 12.25, 0.2, 9, 0.16, 'trim');
       box(k, s * x, 0.46, 12.35, 0.06, 0.46, 0.05, 'neon_amber');
     }

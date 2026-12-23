@@ -1,7 +1,20 @@
 // Mapa run10 „Skład 7”: oprawa — ogniska, rozbite lampy, snopy światła, graffiti, decale, zrzuty kontrolne.
 // Plik z prefiksem `_` nie jest generatorem.
-import { box, vec, rng, dims, HOLES, COLUMN_X, ROOF_Y, Z0, Z1, X0, X1 } from './_run10Kit.mjs';
-import { FIRES, put, mountFlatDecor } from './_run10Zones.mjs';
+import {
+  box,
+  vec,
+  rng,
+  dims,
+  HOLES,
+  COLUMN_X,
+  ROOF_Y,
+  Z0,
+  Z1,
+  X0,
+  X1,
+} from './_run10Kit.mjs';
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
+import { FIRES, keepsConnected, put, mountFlatDecor } from './_run10Zones.mjs';
 
 const FIRE_COLORS = ['#ff9a3c', '#ffa63f', '#ffb347', '#ff9f3a'];
 const PI = Math.PI;
@@ -14,7 +27,8 @@ function look(name, x, z, floorY, tx, ty, tz) {
     z,
     floorY,
     yaw: (Math.atan2(x - tx, z - tz) * 180) / PI,
-    pitch: (Math.atan2(ty - floorY - 1.65, Math.hypot(x - tx, z - tz)) * 180) / PI,
+    pitch:
+      (Math.atan2(ty - floorY - 1.65, Math.hypot(x - tx, z - tz)) * 180) / PI,
   };
 }
 export const shots = [
@@ -53,14 +67,40 @@ export function fires(c) {
       scale: kind === 'barrel' ? 1.7 : 2.5,
       rate: kind === 'barrel' ? 30 : 42,
     });
-    k.arena.light(vec(x, y + height, z), color, power, kind === 'barrel' ? 17 : 17.5, {
-      groundGlow: false,
-      floorY: y,
-      flicker: { pattern: 'fire' },
-    });
+    k.arena.light(
+      vec(x, y + height, z),
+      color,
+      power,
+      kind === 'barrel' ? 21 : 22,
+      {
+        groundGlow: false,
+        floorY: y,
+        flicker: { pattern: 'fire' },
+      },
+    );
     // Plama sadzy i popiół wokół paleniska, bliżej i dalej.
-    k.decal('ab_soot_scorch', x, y + 0.016, z, 4.2, 4.2, (i * 1.3) % 6.28, 'floor', 0.85);
-    k.decal('ab_ash_circle', x + 0.4, y + 0.013, z - 0.3, 2.4, 2.4, (i * 2.1) % 6.28, 'floor', 0.8);
+    k.decal(
+      'ab_soot_scorch',
+      x,
+      y + 0.016,
+      z,
+      4.2,
+      4.2,
+      (i * 1.3) % 6.28,
+      'floor',
+      0.85,
+    );
+    k.decal(
+      'ab_ash_circle',
+      x + 0.4,
+      y + 0.013,
+      z - 0.3,
+      2.4,
+      2.4,
+      (i * 2.1) % 6.28,
+      'floor',
+      0.8,
+    );
   });
   // Jedno słabe światło kapliczki (świece) bez dodatkowych ognisk.
   k.arena.light(vec(27.9, 1.4, -34.6), '#ffb347', 9, 6.5, {
@@ -89,14 +129,22 @@ export function lamps(c) {
     if (i % 7 === 5) return; // przerwy: lampy zerwane i wyniesione
     const yaw = rnd() < 0.5 ? 0 : PI / 2;
     const hanging = dangling.has(i);
-    const model = hanging ? 'ab_ceiling_lamp_dangling' : 'ab_ceiling_lamp_broken';
+    const model = hanging
+      ? 'ab_ceiling_lamp_dangling'
+      : 'ab_ceiling_lamp_broken';
     const angle = hanging ? yaw + rnd() * 0.5 : yaw;
     const d = dims(model);
     const centerX = d.cx * Math.cos(angle) + d.cz * Math.sin(angle);
-    const halfX = (d.w * Math.abs(Math.cos(angle)) + d.d * Math.abs(Math.sin(angle))) / 2;
+    const halfX =
+      (d.w * Math.abs(Math.cos(angle)) + d.d * Math.abs(Math.sin(angle))) / 2;
     const clearance = 0.75 + halfX + 0.02; // głowica słupa i 2 cm luzu
-    const column = COLUMN_X.find((cx) => Math.abs(cx - x - centerX) < clearance);
-    const lampX = column === undefined ? x : column + (x < column ? -clearance : clearance) - centerX;
+    const column = COLUMN_X.find(
+      (cx) => Math.abs(cx - x - centerX) < clearance,
+    );
+    const lampX =
+      column === undefined
+        ? x
+        : column + (x < column ? -clearance : clearance) - centerX;
     if (hanging) {
       k.deco(model, lampX, 10.91, z, angle);
       if (hung++ % 4 === 1) k.fx('sparks', lampX + 0.15, 6.7, z, 0.1);
@@ -104,7 +152,17 @@ export function lamps(c) {
     // Szkło pod lampą na posadzce, co trzecia.
     if (n % 3 === 0 && glass < 12) {
       glass++;
-      k.decal('ab_glass_shards', lampX, 0.011, z, 2.6, 2.6, rnd() * 6.28, 'floor', 0.9);
+      k.decal(
+        'ab_glass_shards',
+        lampX,
+        0.011,
+        z,
+        2.6,
+        2.6,
+        rnd() * 6.28,
+        'floor',
+        0.9,
+      );
     }
     n++;
   });
@@ -124,12 +182,44 @@ export function shafts(c) {
     k.fx('drip', h.x + 0.4, 12.6, h.z - 0.2, 0.9);
     k.fx('drip', h.x - 0.8, 12.6, h.z + 0.7, 0.6);
     const flip = i % 2;
-    k.decal(flip ? 'puddle2' : 'puddle1', h.x, 0.02, h.z, 5.2, 5.2, i * 1.1, 'floor', 0.6);
-    k.decal('puddle1', h.x + 1.7, 0.02, h.z + 1.4, 2.2, 2.2, i * 2, 'floor', 0.55);
-    k.decal('oil_stain', h.x - 2.4, 0.012, h.z + 0.6, 1.8, 1.8, 0.7, 'floor', 0.5);
+    k.decal(
+      flip ? 'puddle2' : 'puddle1',
+      h.x,
+      0.02,
+      h.z,
+      5.2,
+      5.2,
+      i * 1.1,
+      'floor',
+      0.6,
+    );
+    k.decal(
+      'puddle1',
+      h.x + 1.7,
+      0.02,
+      h.z + 1.4,
+      2.2,
+      2.2,
+      i * 2,
+      'floor',
+      0.55,
+    );
+    k.decal(
+      'oil_stain',
+      h.x - 2.4,
+      0.012,
+      h.z + 0.6,
+      1.8,
+      1.8,
+      0.7,
+      'floor',
+      0.5,
+    );
     // Zerwana lampa na kablu w snopie: sylwetka w zimnym świetle.
     const lampZ = h.z + 0.9;
-    const truss = [-36, -24, -12, 0, 12, 24, 36].reduce((a, b) => (Math.abs(b - lampZ) < Math.abs(a - lampZ) ? b : a));
+    const truss = [-36, -24, -12, 0, 12, 24, 36].reduce((a, b) =>
+      Math.abs(b - lampZ) < Math.abs(a - lampZ) ? b : a,
+    );
     // Belka-wspornik od kratownicy do zawiesia lampy (dekoracja musi mieć styk z konstrukcją).
     if (Math.abs(truss - lampZ) > 0.3)
       box(
@@ -150,7 +240,17 @@ export function shafts(c) {
 
 /** Naklejka pionowa: ściana o normalnej `nx, nz` w punkcie (x, y, z). */
 function wallDecal(k, texture, x, y, z, w, h, yaw, o = 0.03, opacity = 1) {
-  k.decal(texture, x + Math.sin(yaw) * o, y, z + Math.cos(yaw) * o, w, h, yaw, 'wall', opacity);
+  k.decal(
+    texture,
+    x + Math.sin(yaw) * o,
+    y,
+    z + Math.cos(yaw) * o,
+    w,
+    h,
+    yaw,
+    'wall',
+    opacity,
+  );
 }
 
 /** Płyta pod napisem (tynk na łacie): dzięki niej każda naklejka leży w całości na jednej bryle. */
@@ -159,8 +259,8 @@ function backing(k, x, y, z, w, h, yaw) {
   const t = 0.05;
   const sx = Math.sign(Math.sin(yaw)),
     sz = Math.sign(Math.cos(yaw));
-  if (faceX) box(k, x + sx * t / 2, y, z, t, h, w, 'concrete');
-  else box(k, x, y, z + sz * t / 2, w, h, t, 'concrete');
+  if (faceX) box(k, x + (sx * t) / 2, y, z, t, h, w, 'concrete');
+  else box(k, x, y, z + (sz * t) / 2, w, h, t, 'concrete');
 }
 
 export function graffiti(c) {
@@ -197,7 +297,17 @@ export function graffiti(c) {
   const col = (tex, x, z, side, w, h, y) => {
     const height = side > 0 ? y + 1 : y;
     box(k, x, height, z + side * 0.35, w + 0.12, h + 0.12, 0.16, 'metal');
-    wallDecal(k, tex, x, height, z + side * 0.43, w, h, side > 0 ? N : S, 0.006);
+    wallDecal(
+      k,
+      tex,
+      x,
+      height,
+      z + side * 0.43,
+      w,
+      h,
+      side > 0 ? N : S,
+      0.006,
+    );
   };
   col('ab_graffiti_pusto', 0, 0, 1, 0.9, 1.35, 1.75);
   col('ab_graffiti_pusto', 0, 12, -1, 0.9, 1.35, 1.75);
@@ -241,7 +351,18 @@ export function wear(c) {
     ['x', Z1 - 0.3, PI, 15, 8.24, 'met_rust_drips', 1.8, 3.2],
   ];
   for (const [axis, at, yaw, along, top, tex, w, h] of drips)
-    wallDecal(k, tex, axis === 'x' ? along : at, top - h / 2, axis === 'x' ? at : along, w, h, yaw, 0.04, 1);
+    wallDecal(
+      k,
+      tex,
+      axis === 'x' ? along : at,
+      top - h / 2,
+      axis === 'x' ? at : along,
+      w,
+      h,
+      yaw,
+      0.04,
+      1,
+    );
   // Plakaty i naklejki na wysokości oczu.
   for (const [tex, x, z, yaw, w, h, y] of [
     ['poster_torn1', 4.4, Z1 - 0.3, PI, 1.0, 1.0, 1.5],
@@ -312,7 +433,10 @@ export function exitSign(c) {
   box(k, 14, 5.3, z, 1.2, 0.04, 0.05, 'neon_green');
   // Strzałka mieści się na osobnej płycie przykręconej do nadproża.
   box(k, 12.3, 5.75, z, 0.92, 0.52, 0.08, 'machine');
-  k.neon('arrow', 12.3, 5.75, z + 0.046, 0.8, 0.4, 0, '#6dff4a', { pattern: 'fail', periodS: 7 });
+  k.neon('arrow', 12.3, 5.75, z + 0.046, 0.8, 0.4, 0, '#6dff4a', {
+    pattern: 'fail',
+    periodS: 7,
+  });
   // Oprawa wysunięta na wsporniku daje zielone światło bez wtapiania plamy w ścianę.
   const lampZ = Z0 + 1.93;
   box(k, 14, 6.09, (z + lampZ) / 2, 0.1, 0.1, lampZ - z, 'machine');
@@ -346,23 +470,32 @@ export function gates(c) {
     guides(x, 1.2, curtainZ);
     if (model.endsWith('_broken')) {
       for (const side of [-1, 1])
-        box(k, x + side * 1.67, 2.425, curtainZ, 1.44, 2.45, 0.07, 'metal', { visible: false });
+        box(k, x + side * 1.67, 2.425, curtainZ, 1.44, 2.45, 0.07, 'metal', {
+          visible: false,
+        });
       box(k, x, 4.785, curtainZ, 4.78, 2.27, 0.07, 'metal', { visible: false });
     } else {
       box(k, x, 3.56, curtainZ, 4.78, 4.72, 0.07, 'metal', { visible: false });
     }
   }
-  for (const [x, edge, side] of [[0, Z1, -1], [14, Z0, 1]]) {
+  for (const [x, edge, side] of [
+    [0, Z1, -1],
+    [14, Z0, 1],
+  ]) {
     const z = edge + side * 0.52;
     k.deco('ab_shutter_door_half', x, 0, z, side > 0 ? 0 : PI);
     guides(x, 0, z);
     box(k, x, 3.61, z, 4.78, 2.22, 0.071, 'metal', { visible: false });
     // Zamknięty przedsionek za drzwiami rozgrywki.
-    box(k, x, -0.5, edge - side * 0.9, 4.5, 1, 1.8, 'concrete_raw_cast', { walkable: true });
+    box(k, x, -0.5, edge - side * 0.9, 4.5, 1, 1.8, 'concrete_raw_cast', {
+      walkable: true,
+    });
     for (const dx of [-2.125, 2.125])
       box(k, x + dx, 1.7, edge - side * 0.9, 0.25, 3.4, 1.8, 'corrugated');
     spanGate(k, x, 0, 3.4, edge - side * 1.7, 0.2);
-    box(k, x, 3.5, edge - side * 0.9, 4.5, 0.2, 1.8, 'corrugated', { ceiling: true });
+    box(k, x, 3.5, edge - side * 0.9, 4.5, 0.2, 1.8, 'corrugated', {
+      ceiling: true,
+    });
   }
 }
 
@@ -372,19 +505,27 @@ function spanGate(k, x, bottom, top, z, depth) {
 
 /** Warstwy w miejscach przecięć różnią się o co najmniej 2 mm. */
 function layerFloorDecals(decals) {
-  const floor = decals.filter((d) => d.surface === 'floor')
+  const floor = decals
+    .filter((d) => d.surface === 'floor')
     .sort((a, b) => a.position.y - b.position.y);
   const footprints = floor.map((d) => {
     const c = Math.abs(Math.cos(d.yaw));
     const s = Math.abs(Math.sin(d.yaw));
-    return { x: (c * d.size.w + s * d.size.h) / 2, z: (s * d.size.w + c * d.size.h) / 2 };
+    return {
+      x: (c * d.size.w + s * d.size.h) / 2,
+      z: (s * d.size.w + c * d.size.h) / 2,
+    };
   });
   for (const [i, d] of floor.entries())
     for (let j = 0; j < i; j++) {
       const other = floor[j];
-      if (Math.abs(d.position.x - other.position.x) < footprints[i].x + footprints[j].x &&
-          Math.abs(d.position.z - other.position.z) < footprints[i].z + footprints[j].z &&
-          d.position.y < other.position.y + 0.002)
+      if (
+        Math.abs(d.position.x - other.position.x) <
+          footprints[i].x + footprints[j].x &&
+        Math.abs(d.position.z - other.position.z) <
+          footprints[i].z + footprints[j].z &&
+        d.position.y < other.position.y + 0.002
+      )
         d.position.y = other.position.y + 0.002;
     }
 }
@@ -415,9 +556,22 @@ export function fillWalls(c) {
   const room = k.arena.toRoom();
   const items = [
     ...k.decals.filter((d) => d.surface === 'wall').map((d) => d.position),
-    ...room.blocks.filter((b) => b.model && b.model !== 'wh_hall_column').map((b) => b.position),
+    ...room.blocks
+      .filter((b) => b.model && b.model !== 'wh_hall_column')
+      .map((b) => b.position),
+    ...room.decor
+      .filter((d) => d.model.startsWith('run10_wall_'))
+      .map((d) => ({ ...d.position, y: 1.5 })),
   ];
-  const picks = ['poster_torn1', 'graffiti_tag1', 'sticker_cluster', 'poster_torn3', 'graffiti_tag2', 'poster_torn2', 'graffiti_tag3'];
+  const picks = [
+    'poster_torn1',
+    'graffiti_tag1',
+    'sticker_cluster',
+    'poster_torn3',
+    'graffiti_tag2',
+    'poster_torn2',
+    'graffiti_tag3',
+  ];
   let n = 0;
   for (const [axis, at, yaw, from, to] of [
     ['z', X0 + 0.3, PI / 2, -42, 42],
@@ -429,7 +583,9 @@ export function fillWalls(c) {
       const has = items.some((p) => {
         const along = axis === 'z' ? p.z : p.x;
         const dist = Math.abs((axis === 'z' ? p.x : p.z) - at);
-        return along >= a && along < a + 6 && dist < 2.5 && p.y >= 0.5 && p.y <= 3.2;
+        return (
+          along >= a && along < a + 6 && dist < 2.5 && p.y >= 0.5 && p.y <= 3.2
+        );
       });
       if (has) continue;
       // Środek między żebrami (co 6 m), nie na rogu przejścia.
@@ -451,7 +607,18 @@ export function fillWalls(c) {
     }
   // Zewnętrzne ściany biura na antresoli.
   wallDecal(k, 'poster_torn1', -21, 5.5, -33.9, 1.0, 1.0, 0, 0.03, 0.92);
-  wallDecal(k, 'graffiti_tag2', -19.9, 5.4, -35.6, 1.1, 1.1, PI / 2, 0.03, 0.92);
+  wallDecal(
+    k,
+    'graffiti_tag2',
+    -19.9,
+    5.4,
+    -35.6,
+    1.1,
+    1.1,
+    PI / 2,
+    0.03,
+    0.92,
+  );
 }
 
 /** Dym wiszący nad obozowiskiem i pod dachem oraz gęstsze zużycie posadzki (pęknięcia, olej, szkło). */
@@ -468,11 +635,24 @@ export function weathering(c) {
     [-20, 3.2, -30, 1.8, 2],
   ])
     k.ambientFx.push({ kind: 'smoke', position: vec(x, y, z), scale, rate });
-  const spot = () => [+(-27 + rnd() * 54).toFixed(2), +(-39 + rnd() * 78).toFixed(2)];
+  const spot = () => [
+    +(-27 + rnd() * 54).toFixed(2),
+    +(-39 + rnd() * 78).toFixed(2),
+  ];
   for (let i = 0; i < 26; i++) {
     const [x, z] = spot();
     const size = 2.6 + (rnd() + rnd()) * 0.8;
-    k.decal('crack_floor', x, 0.0125, z, size, size, rnd() * 6.28, 'floor', 0.9);
+    k.decal(
+      'crack_floor',
+      x,
+      0.0125,
+      z,
+      size,
+      size,
+      rnd() * 6.28,
+      'floor',
+      0.9,
+    );
   }
   for (let i = 0; i < 10; i++) {
     const [x, z] = spot();
@@ -482,8 +662,109 @@ export function weathering(c) {
   for (let i = 0; i < 16; i++) {
     const [x, z] = spot();
     const size = 1.6 + (rnd() + rnd()) * 0.7;
-    k.decal('ab_glass_shards', x, 0.0115, z, size, size, rnd() * 6.28, 'floor', 0.9);
+    k.decal(
+      'ab_glass_shards',
+      x,
+      0.0115,
+      z,
+      size,
+      size,
+      rnd() * 6.28,
+      'floor',
+      0.9,
+    );
   }
+}
+
+/** Ćma ze złomu nad obozowiskiem, plandeka z jej znakiem nad wejściem i suwnica nad przejściem do doków. */
+export const CRANE = { x: 10, z: 17 };
+function moth(c) {
+  const { k } = c;
+  k.deco('run10_moth', 0, 9.86, 6, 0);
+  // Plandeka wisi na linkach z kratownicy z = 24, twarzą do wejścia.
+  box(k, 5, 7.6, 24.5, 7.6, 5.1, 0.06, 'fabric', { walkable: false });
+  for (const x of [1.4, 5, 8.6])
+    box(k, x, 10.545, 24.5, 0.04, 0.79, 0.04, 'metal', { walkable: false });
+  box(k, 5, 11, 24.36, 7.6, 0.12, 0.42, 'metal', { ceiling: true });
+  wallArt(k, 'run10_mural', 5, 7.6, 24.54, 7.35, 4.9, 0);
+  k.deco('run10_trolley', CRANE.x, 9.755, CRANE.z, PI / 2);
+}
+
+/** Zabudowa ścian przez mieszkańców hali: prycze, szafki, rury, palety i ołtarzyki Ćmy. */
+function squats(c) {
+  const { k } = c;
+  // Drobny złom sprzed ścian ustępuje zabudowie.
+  const scrap =
+    /^(ab_debris_pile|ab_crate_broken|ab_shopping_cart|city_trash_bags|met_rubble_pile|ab_roof_sheet_fallen|city_crates)$/;
+  k.arena.mapGeometry((blocks, decor) => ({
+    blocks: blocks.filter(
+      (b) =>
+        !scrap.test(b.model ?? '') ||
+        b.position.y - b.size.y / 2 > 0.1 ||
+        Math.min(
+          X1 - Math.abs(b.position.x) - b.size.x / 2,
+          Z1 - Math.abs(b.position.z) - b.size.z / 2,
+        ) > 1.6,
+    ),
+    decor,
+  }));
+  // Zwykłe plakaty nie blokują zabudowy: te, które zasłoni, znikają.
+  const paper = k.decals.filter((d) =>
+    /^(poster_torn|sticker_)/.test(d.texture),
+  );
+  k.decals.splice(
+    0,
+    k.decals.length,
+    ...k.decals.filter((d) => !paper.includes(d)),
+  );
+  const seen = obstacles(k);
+  // Kapliczka i podesty przedsionków zostają odsłonięte.
+  for (const r of [
+    [23, 30, -41, -25.5],
+    [-4, 4, 38, 42],
+    [10, 18, -42, -38],
+  ])
+    seen.things.push({ x0: r[0], x1: r[1], z0: r[2], z1: r[3], y0: 0, y1: 4 });
+  const before = k.arena.toRoom().decor.length;
+  const all = [
+    'run10_wall_bunk',
+    'run10_wall_pipes',
+    'run10_wall_lockers',
+    'run10_wall_altar',
+    'run10_wall_pallets',
+  ];
+  const n = dressWalls(k, { r: [X0, X1, Z0, Z1], inset: 0.3 }, all, {
+    width: 3.1,
+    height: 3.3,
+    depth: 0.8,
+    pitch: 4,
+    clearance: 0.4,
+    seen,
+    limit: 16,
+    accept: (r) =>
+      keepsConnected(c, { minX: r.x0, maxX: r.x1, minZ: r.z0, maxZ: r.z1 }),
+  });
+  const placed = k.arena.toRoom().decor.slice(before);
+  k.decals.push(
+    ...paper.filter((d) =>
+      placed.every(
+        (m) =>
+          Math.hypot(m.position.x - d.position.x, m.position.z - d.position.z) >
+          2.2,
+      ),
+    ),
+  );
+  for (const d of placed) {
+    const along = Math.abs(Math.sin(d.yaw)) > 0.5;
+    const [hx, hz] = along ? [0.95, 1.65] : [1.65, 0.95];
+    c.p.reserve({
+      minX: d.position.x - hx,
+      maxX: d.position.x + hx,
+      minZ: d.position.z - hz,
+      maxZ: d.position.z + hz,
+    });
+  }
+  return n;
 }
 
 export function dress(c) {
@@ -495,6 +776,8 @@ export function dress(c) {
   weathering(c);
   exitSign(c);
   gates(c);
+  moth(c);
+  squats(c);
   fillWalls(c);
   mountFlatDecor(c);
   layerFloorDecals(c.k.decals);

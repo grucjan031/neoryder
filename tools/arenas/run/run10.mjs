@@ -1,7 +1,7 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createCtx, furnish, reach, ZONES } from './_run10Zones.mjs';
-import { dress, shots } from './_run10Dress.mjs';
+import { CRANE, dress, shots } from './_run10Dress.mjs';
 export { shots } from './_run10Dress.mjs';
 
 /** Spawny: [x, z, y]; ≥ 2 na strefę, zasłonięte od startu i bramy wejściowej. */
@@ -17,7 +17,7 @@ const SPAWNS = [
   [21.05, 9.7],
   [22.6, 7.2],
   [17.3, -15.25],
-  [9.9, -13.15],
+  [5, -23.2],
   [-5.05, -4.05],
   [-3.9, 3.05],
   [-20, -30],
@@ -30,6 +30,7 @@ export default function generate() {
   const k = createRunRoom({
     id: 'run10',
     name: 'Opuszczona hala „Skład 7”',
+    theme: 'mothDepot',
     weather: 'abandonedHall',
     bounds: R(-30, 30, -42, 42),
     startX: 0,
@@ -42,11 +43,30 @@ export default function generate() {
   // Skrzynia przy słupie domykała za przewróconym regałem kieszeń bez wyjścia; odsuwamy ją dopiero
   // po rozstawieniu reszty, żeby nie przelosować całej hali.
   k.arena.mapGeometry((blocks, decor) => {
-    const crate = blocks.find((b) => b.model === 'city_crates' && b.position.x === -17.9 && b.position.z === -11.7);
+    const crate = blocks.find(
+      (b) =>
+        b.model === 'city_crates' &&
+        b.position.x === -17.9 &&
+        b.position.z === -11.7,
+    );
     if (!crate) throw new Error('Brak skrzyni przy słupie B2.');
     crate.position.z = -10.8;
-    return { blocks, decor };
+    // Blacha i skrzynia zamykały studnię między leżącym regałem a słupem B3.
+    const well = (b) =>
+      /^(ab_roof_sheet_fallen|city_crates)$/.test(b.model ?? '') &&
+      Math.hypot(b.position.x + 10, b.position.z + 14.4) < 1.6;
+    return { blocks: blocks.filter((b) => !well(b)), decor };
   });
+  // Brama wyjścia: gruz nie zwęża przejścia.
+  k.arena.mapGeometry((blocks, decor) => ({
+    blocks: blocks.filter(
+      (b) =>
+        !b.model?.startsWith('ab_debris') ||
+        Math.abs(b.position.x - 14) > 3.4 ||
+        b.position.z > -38,
+    ),
+    decor,
+  }));
   const stats = dress(c);
   const { seen } = reach(c);
   const cellOk = (x, z, y) =>
@@ -78,10 +98,95 @@ export default function generate() {
   });
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
   k.hazards.push(
-    { id: 'forklift-fuel', kind: 'explosive_barrel', position: { x: 7.25, y: 0, z: 22.5 } },
-    { id: 'container-fuel', kind: 'explosive_barrel', position: { x: -6.5, y: 0, z: -26.25 } },
-    { id: 'office-rack-arc', kind: 'electric_field', position: { x: -26.75, y: 5.2, z: -37.6 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.8, offS: 2.4 } },
+    {
+      id: 'forklift-fuel',
+      kind: 'explosive_barrel',
+      position: { x: 7.25, y: 0, z: 22.5 },
+    },
+    {
+      id: 'container-fuel',
+      kind: 'explosive_barrel',
+      position: { x: -6.5, y: 0, z: -26.25 },
+    },
+    {
+      id: 'office-rack-arc',
+      kind: 'electric_field',
+      position: { x: -26.75, y: 5.2, z: -37.6 },
+      size: { x: 2.2, y: 2, z: 2.2 },
+      cycle: { onS: 2.8, offS: 2.4 },
+    },
   );
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        // Dźwignia na słupie zwalnia hak suwnicy nad przejściem z doków do niskiego składu.
+        id: 'crane-hook',
+        prompt: 'craneHook',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(9.77, 1.5, 24.36),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(CRANE.x, 5.9, CRANE.z),
+            to: vec(CRANE.x, 1.18, CRANE.z),
+            size: vec(3, 2.35, 1.83),
+            model: 'run10_load',
+            ropeTopY: 8.1,
+            shockM: 3.6,
+          },
+        ],
+      },
+      {
+        // Prąd z agregatu obozu w skrzydła ze złomu: iskry sypią się na całe obozowisko.
+        id: 'wake-moth',
+        prompt: 'wakeMoth',
+        mode: 'repeat',
+        holdS: 4,
+        cooldownS: 28,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(-0.23, 1.5, 12.36),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'electric',
+            position: vec(0, 1.2, 5),
+            size: vec(11, 2.4, 6.5),
+            durationS: 4,
+          },
+        ],
+      },
+      {
+        // Szafka kierownika na antresoli.
+        id: 'manager-stash',
+        prompt: 'search',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'none',
+            position: vec(-28.55, 5.3, -37.3),
+            yaw: Math.PI / 2,
+            size: vec(0.9, 1.4, 0.4),
+          },
+        ],
+        effects: [{ kind: 'supply', heal: true, energy: true }],
+      },
+    ],
+  });
   k.finish({
     points: [
       ['A', 0, 0, 3],
@@ -105,5 +210,7 @@ export default function generate() {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   generate().write(
-    fileURLToPath(new URL('../../../src/data/rooms/run10.json', import.meta.url)),
+    fileURLToPath(
+      new URL('../../../src/data/rooms/run10.json', import.meta.url),
+    ),
   );

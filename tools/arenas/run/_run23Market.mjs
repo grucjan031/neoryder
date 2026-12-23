@@ -22,16 +22,19 @@ const Q = Math.PI / 2,
 const still = { walkable: false },
   hidden = { visible: false, walkable: false };
 
+import { dressWalls, obstacles } from './_mapWallKit.mjs';
+
 export const START_X = -21,
   EXIT_X = -5;
 const HALL_H = 7.5,
   LOW_H = 3.8;
-const WET = 'blm_floor_wet',
-  PLATE = 'blm_floor_plate',
-  TILE = 'blm_wall_tile',
-  BRICK = 'blm_wall_brick',
-  SCRAP = 'blm_wall_scrap',
-  ROOF = 'blm_ceiling';
+const WET = 'run23_floor',
+  PLATE = 'run23_plate',
+  TILE = 'run23_tile',
+  BRICK = 'run23_brick',
+  SCRAP = 'run23_scrap',
+  STARS = 'run23_wall',
+  ROOF = 'run23_ceiling';
 
 export const ROOMS = {
   market: { r: [-14, 14, -8, 10], h: HALL_H, floor: WET, name: 'Hala targowa' },
@@ -134,13 +137,13 @@ const WALLS = [
   ['z', 14, -22, -8, LOW_H, BRICK],
   ['z', 14, 10, 22, LOW_H, SCRAP],
   ['x', -12, -28, -14, LOW_H, SCRAP],
-  ['x', 0, -28, -14, LOW_H, TILE],
+  ['x', 0, -28, -14, LOW_H, STARS],
   ['x', 12, -28, -14, LOW_H, BRICK],
-  ['x', -12, 14, 28, LOW_H, BRICK],
+  ['x', -12, 14, 28, LOW_H, STARS],
   ['x', 0, 14, 28, LOW_H, SCRAP],
-  ['x', 12, 14, 28, LOW_H, TILE],
+  ['x', 12, 14, 28, LOW_H, STARS],
   ['z', 4, -22, -8, LOW_H, SCRAP],
-  ['z', 4, 10, 22, LOW_H, TILE],
+  ['z', 4, 10, 22, LOW_H, STARS],
 ];
 
 function wall(k, [axis, at, a, b, h, material]) {
@@ -224,7 +227,7 @@ function decal(
   const folder =
     texture === 'blm_hero_file'
       ? 'screens'
-      : /^(blm|trm)_/.test(texture)
+      : /^(blm|trm|run23)_/.test(texture)
         ? 'posters'
         : undefined;
   k.decals.push({
@@ -329,6 +332,7 @@ function shell(k) {
 
 /* ───────────── hala targowa ───────────── */
 
+const FISH_Z = 4.6;
 function market(k) {
   // Łukowe żebra starej komory tunelu i filary pośrodku.
   for (const x of [-10, -3.5, 3.5, 10]) {
@@ -379,9 +383,9 @@ function market(k) {
   put(k, 'bw_stn_vending', 13.3, 0, 3.3, -Q);
   put(k, 'trm_crate_secure', 13.1, 0, -4.6, -Q);
   put(k, 'trm_pallet_wrapped', -13.0, 0, 9.1, 0.2);
-  put(k, 'ab_shopping_cart', 3.0, 0, 3.4, 0.5);
+  put(k, 'ab_shopping_cart', 8.6, 0, -0.8, 0.5);
   put(k, 'mall_promo_stand', -8.2, 0, -3.6, 0.3);
-  k.deco('ab_cardboard_scatter', 2.6, 0, 5.8, 0.6);
+  k.deco('ab_cardboard_scatter', 5.8, 0, 6.4, 0.6);
   k.deco('city_trash_bags', -9.2, 0, 9.0, 0.4);
   k.deco('city_trash_bags', 7.0, 0, 9.0, 2.4); // obok drzwi (x 7,8…10,2), nie w nich
   k.deco('ab_cardboard_scatter', -8.6, 0, 7.2, 2.1);
@@ -456,7 +460,7 @@ function market(k) {
   sign(12.2, 7.45, -1, 'bar_24h', 1.8, 0.6, 'amber', 0.2);
   k.holo('holo_implant', -3.5, 4.6, -2.05, 1.6, 1.6, 0, COLOR.blue);
   k.holo('holo_android', 3.5, 4.6, 4.05, 1.6, 1.6, PI, COLOR.green);
-  wallNeon(k, 'market', 'n', -7.2, 5.6, 'iskra', 2.4, 1, COLOR.violet, 0.5);
+  wallNeon(k, 'market', 'n', -7.2, 5.6, 'iskra', 2.4, 1, COLOR.green, 0.5);
   wallDecal(k, 'market', 'w', 6.2, 4.6, 'blm_system_lying', 6, 3);
   wallDecal(k, 'market', 'e', -4.5, 5.4, 'blm_no_gods', 7, 3.5);
   wallDecal(k, 'market', 's', 0, 4.8, 'blm_tag_a', 5, 2.5);
@@ -468,7 +472,9 @@ function market(k) {
   });
   pendant(k, 9.5, -3.4, HALL_H, 3.7, 'blue', 8, 8);
   pendant(k, -10.8, 5.2, HALL_H, 3.7, 'amber', 8, 8);
-  pendant(k, 1.2, 6.2, HALL_H, 3.7, 'warm', 8, 9);
+  // Złoty Sum: lampion patrona bazaru wisi w osi hali między filarami.
+  k.light(0, 4.3, FISH_Z, COLOR.amber, 30, 14, { floorY: 0, priority: 8 });
+  k.light(2.4, 6.4, FISH_Z, COLOR.amber, 14, 9, { priority: 4 });
   pendant(k, 9.0, 5.4, HALL_H, 3.7, 'violet', 9, 8, {
     pattern: 'buzz',
     strength: 0.3,
@@ -497,7 +503,7 @@ function market(k) {
   npc(k, 'blmClient', 6.5, -2.0, -1.5);
   npc(k, 'blmClient', 5, -4.4, 0.4);
   npc(k, 'blmSmuggler', 11.0, 5.6, -2.3);
-  npc(k, 'blmSmuggler', -7.6, 4.4, 0.4);
+  npc(k, 'blmSmuggler', -8.0, 4.0, 0.4);
   npc(k, 'blmClient', -5.6, -1.6, 1.4);
   npc(k, 'blmClient', 8.9, -3.4, -2.6);
   npc(k, 'blmClient', -2.4, 6.0, 0.6);
@@ -662,7 +668,7 @@ function hacker(k) {
   ]);
   pendant(k, -21, -17.4, LOW_H, 0.9, 'violet', 4, 6);
   pendant(k, -26, -14.4, LOW_H, 0.9, 'green', 3, 5);
-  npc(k, 'blmHacker', -24, -19.4, PI);
+  npc(k, 'blmHacker', -24, -18.9, PI);
 }
 
 function storage(k) {
@@ -845,9 +851,9 @@ function repair(k) {
   box(k, toolWall.x, 1.1, 6, 0.5, 2.2, 3.4, 'metal', hidden);
   against(k, 'repair', 's', 24.4, 'bw_targ_parts_stall');
   put(k, 'trm_tool_cart', 22, 0, 4, 0.4);
-  put(k, 'city_generator', 17.4, 0, 10.4, 0);
+  put(k, 'city_generator', 17.4, 0, 11.25, 0);
   put(k, 'blm_crt_stack', 26.4, 0, 3.4, -Q);
-  put(k, 'junk_tire_pile', 17.2, 0, 2.2, 0.3);
+  put(k, 'junk_tire_pile', 17.2, 0, 1.75, 0.3);
   k.deco('blk_robot', 20, 0, 7.4, 0.6);
   against(k, 'repair', 'n', 19.4, 'blm_tech_shelf_b');
   against(k, 'repair', 'w', 10.4, 'blm_implant_bench');
@@ -876,11 +882,12 @@ function beds(k) {
   for (const [x, z, m, yaw] of [
     [16.2, 15, 'blm_cot', 0],
     [18.4, 15, 'blm_cot_b', 0],
-    [26.4, 20.2, 'blm_cot', Q],
+    [26.4, 19.2, 'blm_cot', Q],
     [26.4, 16.8, 'blm_cot_b', Q],
   ])
     put(k, m, x, 0, z, yaw);
-  put(k, 'ab_tarp_shelter', 21.6, 0, 19.6, 0);
+  put(k, 'ab_tarp_shelter', 21.6, 0, 20.35, 0);
+  put(k, 'trm_pallet_wrapped', 26.6, 0, 20.95, 0);
   put(k, 'pst_can_fire', 22.8, 0, 14.8, 0);
   k.fx('fire', 22.8, 1.05, 14.8, 0.5);
   light(k, 22.8, 1.6, 14.8, '#ffae1a', 5, 6, {
@@ -890,8 +897,7 @@ function beds(k) {
   k.deco('pst_bottles_b', 19.6, 0, 16.4, 0.3);
   for (const [x, z, m, yaw] of [
     [16.2, 17.6, 'blm_cot', 0],
-    [19.8, 21, 'pst_cardboard_bed', Q],
-    [24.6, 21, 'blm_cot_b', Q],
+    [23.9, 13.2, 'blm_cot_b', Q],
   ])
     put(k, m, x, 0, z, yaw);
   k.deco('blm_cable_drape', 21, LOW_H, 17, 0);
@@ -900,7 +906,6 @@ function beds(k) {
   put(k, 'brk_laundry_cart', 25.2, 0, 14.2, 0.3);
   against(k, 'beds', 'w', 20.4, 'mall_clothes_rack');
   put(k, 'blk_floor_lamp', 19.4, 0, 13.9, 0);
-  put(k, 'mall_trash_bin', 27.3, 0, 21.45, 0);
   k.deco('blk_bags', 24.4, 0, 18.2, 0.5);
   wallDecal(k, 'beds', 'w', 14.7, 1.8, 'blm_tag_a', 2.6, 1.3);
   wallNeon(k, 'beds', 'n', 25.2, 2.8, 'hotel', 1.8, 0.6, COLOR.amber, 0.3);
@@ -1010,7 +1015,7 @@ function bar(k) {
     pattern: 'buzz',
     strength: 0.2,
   });
-  npc(k, 'blmTrader', -6, 21.1, PI);
+  npc(k, 'blmTrader', -6, 21.36, PI);
   npc(k, 'blmSmuggler', -6.8, 18.4, 0, undefined);
   npc(k, 'blmClient', -10.6, 13.0, 0.2);
   npc(k, 'blmClient', -10.6, 15.0, PI);
@@ -1033,6 +1038,16 @@ export function build(k) {
   beds(k);
   tunnel(k);
   bar(k);
+  // Sum patrona nad halą i dywany przemytników w suchych pokojach.
+  decal(k, 'run23_mural', 0.6, 5.4, -7.785, 4.8, 3.2);
+  for (const [x, z, yaw] of [
+    [21, -17, 0],
+    [21, 17, Q],
+    [-21, 6, Q],
+    [-21, -17, 0],
+  ])
+    decal(k, 'run23_rug', x, 0.012, z, 4.5, 3, yaw, 'floor', 1);
+  mechanisms(k);
   // Brud podziemia: zacieki, tagi i oleiste plamy (każdy w innym pokoju, poza otworami drzwiowymi).
   const grime = [
     ['electronics', 'oil_stain'],
@@ -1094,18 +1109,134 @@ export function build(k) {
     );
   }
   for (const [x, z] of [
-    [-26.6, -10.6],
-    [-26.6, 1.4],
-    [-15.4, -20.6],
+    [-26.6, -10.35],
+    [-26.6, 1.65],
+    [-15.9, -20.35],
     [-12.6, -20.6],
-    [5.4, -20.6],
-    [15.4, -13.4],
-    [26.6, -1.4],
-    [15.4, 1.4],
-    [26.6, 10.6],
+    [5.9, -20.6],
+    [15, -14.2],
+    [26.6, -2.15],
+    [15, 2.6],
+    [26.85, 10.6],
     [5.4, 20.6],
-    [-12.6, 20.6],
+    [-11.85, 20.6],
     [-26.6, 20.6],
   ])
     k.hideSpots.push(vec(x, 0, z));
+}
+
+/** Zabudowa ścian; po wstawieniu spawnów i zagrożeń, żeby moduły ich nie zasłoniły. */
+export function cladding(k) {
+  // Gołe ściany zabudowują stoiska: zielarz, kobierce, radiowiec, kapliczka Sum.
+  const JARS = 'run23_wall_jars',
+    CLOTH = 'run23_wall_cloth',
+    RADIO = 'run23_wall_radio',
+    SHRINE = 'run23_wall_shrine';
+  const seen = obstacles(k);
+  // Wolne pole przed każdym przejściem (moduł w narożniku nie zwęża drzwi).
+  for (const { axis, at, c, w } of OPENINGS) {
+    const u = w / 2 + 0.1;
+    seen.things.push(
+      axis === 'x'
+        ? { x0: c - u, x1: c + u, z0: at - 1.3, z1: at + 1.3, y0: 0, y1: 3 }
+        : { x0: at - 1.3, x1: at + 1.3, z0: c - u, z1: c + u, y0: 0, y1: 3 },
+    );
+  }
+  for (const [id, modules, limit] of [
+    ['market', [CLOTH, JARS, RADIO, SHRINE], 6],
+    ['electronics', [RADIO], 3],
+    ['implants', [JARS], 3],
+    ['entry', [SHRINE, CLOTH], 2],
+    ['hacker', [RADIO], 3],
+    ['storage', [CLOTH, RADIO, JARS], 5],
+    ['backroom', [JARS, CLOTH], 3],
+    ['hidden', [RADIO, JARS], 3],
+    ['arms', [CLOTH, RADIO], 3],
+    ['repair', [RADIO, JARS], 3],
+    ['beds', [CLOTH, SHRINE], 4],
+    ['tunnel', [SHRINE, CLOTH], 2],
+    ['bar', [JARS, CLOTH], 4],
+  ])
+    dressWalls(
+      k,
+      {
+        r: ROOMS[id].r,
+        inset: Object.fromEntries([...'nswe'].map((e) => [e, half(id, e)])),
+      },
+      modules,
+      { height: 3.12, pitch: 3.6, limit, seen },
+    );
+}
+
+function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        // Kołowrót przy straganie z herbatą zwalnia lampion patrona.
+        id: 'golden-catfish',
+        prompt: 'dropLoad',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(3.5, 1.4, 4.93),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(0, 5.3, FISH_Z),
+            to: vec(0, 0.98, FISH_Z),
+            size: vec(5.8, 1.92, 1.6),
+            model: 'run23_catfish',
+            ropeTopY: HALL_H,
+            shockM: 3.4,
+          },
+        ],
+      },
+      {
+        // Zawór w tunelu serwisowym: para zalewa przejście do hali.
+        id: 'tunnel-steam',
+        prompt: 'steam',
+        mode: 'repeat',
+        holdS: 5,
+        cooldownS: 24,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'valve',
+            position: vec(13.8, 1.4, 13),
+            yaw: -Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'steam',
+            position: vec(9, 1, 14.5),
+            size: vec(8, 2, 7),
+            durationS: 5,
+          },
+        ],
+      },
+      {
+        // Skrytka przemytników: klapa w ukrytym pomieszczeniu.
+        id: 'smuggler-stash',
+        prompt: 'search',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'button',
+            position: vec(20.6, 1.35, -21.98),
+            yaw: 0,
+          },
+        ],
+        effects: [{ kind: 'supply', heal: true, energy: true }],
+      },
+    ],
+  });
 }

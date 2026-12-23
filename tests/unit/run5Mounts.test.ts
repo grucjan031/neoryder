@@ -61,7 +61,7 @@ it('cały szyld lub decal ścienny leży przed widoczną, nieprzezroczystą bry�
   }
 });
 it('każde źródło światła ma widoczną oprawę i poziom posadzki', () => {
-  expect(room.lights).toHaveLength(64);
+  expect(room.lights).toHaveLength(74);
   const panels = room
     .decor!.filter((d) => d.model === 'bw_ceiling_panel')
     .map((d) => d.position);
@@ -88,7 +88,7 @@ it('każde źródło światła ma widoczną oprawę i poziom posadzki', () => {
     (b) =>
       !b.ceiling &&
       !b.walkable &&
-      ((b.material === 'med_wall_panel' &&
+      ((b.material === 'run5_wall' &&
         b.size.y >= 3.6 &&
         Math.min(b.size.x, b.size.z) <= 0.41) ||
         (b.material === 'glass_clear' && b.size.y >= 1.9)),
@@ -111,14 +111,20 @@ it('każde źródło światła ma widoczną oprawę i poziom posadzki', () => {
         ) ||
           room.decor!.some(
             (d) =>
-              d.model === 'bw_planter_bio' &&
-              Math.abs(l.position.y - d.position.y - 0.5) < 0.001 &&
-              Math.abs(
+              // Lampiony drzewa helisy świecą w promieniu korony.
+              (d.model === 'run5_helix_tree' &&
                 Math.hypot(
                   l.position.x - d.position.x,
                   l.position.z - d.position.z,
-                ) - 1.076,
-              ) < 0.04,
+                ) < 3.6) ||
+              (/^run5_planter_/.test(d.model) &&
+                Math.abs(l.position.y - d.position.y - 0.5) < 0.001 &&
+                Math.abs(
+                  Math.hypot(
+                    l.position.x - d.position.x,
+                    l.position.z - d.position.z,
+                  ) - 1.076,
+                ) < 0.04),
           ),
         JSON.stringify(l),
       ).toBe(true);

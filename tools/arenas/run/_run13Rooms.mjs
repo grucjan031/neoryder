@@ -111,16 +111,13 @@ export function furnish(k) {
     for (const y of [0.62, 1.28, 1.92]) {
       box(k, x, y, 35.1, 2.02, 0.07, 0.72, 'off_wood_slat_wall');
       for (let i = -1; i <= 1; i++) {
-        box(
-          k,
-          x + i * 0.54,
-          y + 0.155,
-          34.88,
-          0.28,
-          0.24,
-          0.18,
-          i ? 'hivis' : 'lacquer',
-        );
+        // Pluszowe ryby: tułów, ogon, płetwa i jasne oko.
+        const at = x + i * 0.54,
+          tone = ['hivis', 'fabric', 'lacquer'][(i + 4 + Math.round(y * 2)) % 3];
+        box(k, at, y + 0.15, 34.88, 0.24, 0.15, 0.16, tone);
+        box(k, at + 0.17, y + 0.17, 34.88, 0.1, 0.27, 0.04, tone);
+        box(k, at - 0.02, y + 0.255, 34.88, 0.12, 0.07, 0.05, tone);
+        box(k, at - 0.08, y + 0.18, 34.792, 0.05, 0.05, 0.02, 'light_panel');
       }
     }
   }

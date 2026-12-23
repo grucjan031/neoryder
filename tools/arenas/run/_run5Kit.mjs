@@ -10,6 +10,7 @@ import {
   COLOR,
   spans,
 } from './_run3Kit.mjs';
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 export const rooms = [
   ['Rejestracja', 'rejestracja', R(-10, 10, 20, 34), 4.8, 'warm'],
   ['Apteka i chłodnia', 'apteka', R(-28, -10, 20, 34), 4.8, 'green'],
@@ -20,9 +21,29 @@ export const rooms = [
   ['Oddział regeneracji', 'regeneracja', R(10, 28, -8, 6), 4.8, 'green'],
   ['Ogród Helixy', 'atrium', R(-28, 28, -38, -8), 10, 'blue'],
 ];
-const panel = 'med_wall_panel';
-const floor = 'med_resin_floor';
-const stone = 'med_atrium_terrazzo';
+const panel = 'run5_wall';
+const floor = 'run5_floor';
+// Barwa okładziny oddziału (hol i blok zostają kremowe).
+const tone = [
+  null,
+  'run5_wall_mint',
+  'run5_wall_honey',
+  'run5_wall_night',
+  null,
+  'run5_wall_violet',
+  'run5_wall_mint',
+];
+// Lamperia w barwie oddziału: każde skrzydło poznać od progu.
+const dado = [
+  'res_dark_walnut',
+  'brk_mint',
+  'brk_mint',
+  'mtr_navy',
+  'brk_mint',
+  'bio_petal',
+  'bio_leaf_dark',
+];
+const stone = 'run5_garden';
 export function detail(k, x, y, z, w, h, d, material, opts = {}) {
   return box(k, x, y, z, w, h, d, material, opts);
 }
@@ -139,11 +160,24 @@ export function interiors(k, p) {
           mat,
         );
       };
+      if (tone[i]) {
+        for (const [lo, hi] of spans(a + 0.2, b - 0.2, cuts))
+          strip((lo + hi) / 2, h / 2, hi - lo, h, 0.006, tone[i]);
+        for (const [lo, hi] of cuts.filter(([lo, hi]) => lo > a && hi < b))
+          strip(
+            (lo + hi) / 2,
+            (3.72 + h) / 2,
+            hi - lo,
+            h - 3.72,
+            0.006,
+            tone[i],
+          );
+      }
       for (const [lo, hi] of spans(a + 0.27, b - 0.27, gaps)) {
         const c = (lo + hi) / 2;
         strip(c, 0.05, hi - lo, 0.1, 0.06, 'rubber');
-        strip(c, 0.6, hi - lo, 1, 0.04, 'plaster');
-        strip(c, 1.14, hi - lo, 0.08, 0.08, 'trim');
+        strip(c, 0.6, hi - lo, 1, 0.04, dado[i]);
+        strip(c, 1.14, hi - lo, 0.08, 0.08, 'vlt_brass');
         for (const pc of centers(a, b).filter(
           (v) => v > lo + 0.125 && v < hi - 0.125,
         )) {
@@ -209,7 +243,7 @@ export function interiors(k, p) {
     const lit = [];
     const distance = ([x, z]) =>
       Math.min(...lit.map(([lx, lz]) => Math.hypot(x - lx, z - lz)));
-    for (let n = 0; n < [4, 3, 4, 3, 6, 3, 3][i] && candidates.length; n++) {
+    for (let n = 0; n < [4, 4, 7, 4, 7, 3, 3][i] && candidates.length; n++) {
       if (lit.length) candidates.sort((a, b) => distance(b) - distance(a));
       const spot = candidates.shift();
       lit.push(spot);
@@ -218,9 +252,9 @@ export function interiors(k, p) {
         h - 0.8,
         spot[1],
         COLOR.warm,
-        [27, 24, 29, 17, 47, 25, 25][i],
+        [17, 22, 26, 16, 26, 20, 22][i],
         16,
-        { floorY: 0, groundGlow: false },
+        { floorY: 0, groundGlow: false, priority: 4 },
       );
     }
   }
@@ -307,7 +341,7 @@ function direction(k, x, z, turn, side, id, y = 4.12) {
 export function shell(k) {
   for (const [, , r, h] of rooms) {
     deck(k, r, 0, h === 10 ? stone : floor, 1);
-    ceilingSlab(k, r, h, panel);
+    ceilingSlab(k, r, h, 'run5_ceiling');
     k.rainShelters.push({
       position: vec(
         (r.minX + r.maxX) / 2,
@@ -403,7 +437,7 @@ function closedRamp(k, from, to, width, material = 'tread_plate') {
     from: { ...from, y: from.y - 0.4 },
     to: { ...to, y: to.y - 0.4 },
     width,
-    material,
+    material: 'res_dark_walnut',
     thickness: Math.max(from.y, to.y) / cosine,
   });
   for (const block of support.blocks) block.walkable = false;
@@ -470,4 +504,77 @@ export function atrium(k, p) {
   // Wkładki świetlne wzdłuż mostu (bez nowych źródeł światła).
   for (const x of [-1.7, 1.7])
     box(k, x, 4.405, -21.5, 0.06, 0.01, 18.6, 'neon_amber', { walkable: true });
+}
+
+/** Moduły na gołych ścianach oddziałów, murale i ławy z lampą-grzybem w ogrodzie. */
+export function cladding(k) {
+  for (const [x, z] of [
+    [13.5, -13.8],
+    [21.6, -20.3],
+    [-21.6, -20.3],
+  ]) {
+    k.deco('run5_bench', x, 0, z, x);
+    for (const [w, d, h] of [
+      [2.7, 1.9, 0.45],
+      [1.9, 2.7, 0.45],
+      [0.36, 0.36, 1.9],
+    ])
+      box(k, x, h / 2, z, w, h, d, 'metal', { visible: false });
+  }
+  wallArt(k, 'run5_mural', 0, 7.35, -37.78, 4.5, 3, 0);
+  const seen = obstacles(k);
+  // Szerszy zapas przy kryjówkach i spawnach: kapsuła musi się tam zmieścić.
+  for (const s of [...k.hideSpots, ...k.arena.toRoom().spawnPoints]) {
+    const q = s.position ?? s;
+    seen.things.push({
+      x0: q.x - 0.75,
+      x1: q.x + 0.75,
+      z0: q.z - 0.75,
+      z1: q.z + 0.75,
+      y0: q.y,
+      y1: q.y + 2,
+    });
+  }
+  for (const [x, z, t] of portals) {
+    const [hx, hz] = t ? [1.6, 2.75] : [2.75, 1.6];
+    seen.things.push({
+      x0: x - hx,
+      x1: x + hx,
+      z0: z - hz,
+      z1: z + hz,
+      y0: 0,
+      y1: 3.4,
+    });
+  }
+  const [FISH, HERBS, VIALS, SPINE] = [
+    'aquarium',
+    'herbarium',
+    'capsules',
+    'spine',
+  ].map((id) => 'run5_mod_' + id);
+  for (const [i, modules, limit, y = 0] of [
+    [0, [FISH, HERBS], 4],
+    [1, [VIALS, HERBS], 5],
+    [2, [SPINE, HERBS, VIALS], 6],
+    [3, [SPINE, VIALS], 5],
+    [4, [VIALS, SPINE], 5],
+    [5, [SPINE, FISH], 5],
+    [6, [FISH, HERBS], 5],
+    [7, [FISH, SPINE, HERBS], 6],
+    [7, [HERBS, SPINE], 5, 4.4],
+  ]) {
+    const r = rooms[i][2];
+    dressWalls(
+      k,
+      { r: [r.minX, r.maxX, r.minZ, r.maxZ], inset: 0.29, y },
+      modules,
+      {
+        height: 3.3,
+        pitch: 4,
+        limit,
+        seen,
+        reach: 0.15,
+      },
+    );
+  }
 }

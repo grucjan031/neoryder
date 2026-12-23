@@ -419,13 +419,24 @@ export function dress(k) {
 
   // Oświetlenie punktowe (8 źródeł przy oprawach): zasięgi dobrane tak, by nie dawać białych plam na szkle akwariów.
   k.light(0, 8.5, 24, '#fff1d6', 24, 15.2, { groundGlow: false, floorY: 0 });
-  k.light(-7.8, 1.5, 29.9, '#fff1d6', 14, 5.5, { groundGlow: false, floorY: 0 });
-  k.light(7.8, 1.5, 29.9, '#fff1d6', 14, 5.5, { groundGlow: false, floorY: 0 });
+  k.light(-7.8, 1.5, 30.3, '#fff1d6', 9, 5.5, { groundGlow: false, floorY: 0 });
+  k.light(7.8, 1.5, 30.3, '#fff1d6', 9, 5.5, { groundGlow: false, floorY: 0 });
   k.light(0, 3.1, 35.0, '#ffae1a', 13, 5.4, { groundGlow: false, floorY: 0 });
   k.light(0, 6.4, 12.7, '#fff1d6', 14, 2.5, { groundGlow: false, floorY: 0 });
   k.light(-1.6, 1.36, 2.87, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
   k.light(1.6, 1.36, -9.13, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
   k.light(-1.6, 1.36, -23.13, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
+
+  // Mural przekroju oceanu nad tablicą wycieczki.
+  box(k, -10, 5.35, 35.74, 9.2, 4.7, 0.1, 'hivis');
+  k.decals.push({
+    texture: 'oc_mural_depth',
+    position: vec(-10, 5.35, 35.68),
+    size: { w: 9, h: 4.5 },
+    surface: 'wall',
+    yaw: Math.PI,
+    opacity: 1,
+  });
 
   // Trzy odkrycia narracyjne: odwołana wycieczka, darczyńca i niepokorny rekin nr 19.
   for (const [x,y,w] of [[-8.2,2.1,3.3],[9,3.85,2.9]])

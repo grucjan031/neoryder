@@ -131,6 +131,21 @@ function canyonMaglevViaduct(k, x, deckY, trainZ, dirZ) {
 }
 
 export function dress(k) {
+  // Freski Auli po obu stronach fryzu: droga na szczyt i cena egzaminu.
+  for (const [name, x] of [
+    ['founders', -10.4],
+    ['exam', 11.4],
+  ]) {
+    box(k, x, 6.35, 20.2, 7.5, 3.8, 0.12, 'hivis');
+    k.decals.push({
+      texture: `ak_mural_${name}`,
+      surface: 'wall',
+      position: vec(x, 6.35, 20.27),
+      size: { w: 7.2, h: 3.6 },
+      yaw: 0,
+      opacity: 1,
+    });
+  }
   // 1. OŚWIETLENIE WNĘTRZ: oprawy kasetonowe `res_chandelier_linear`, zero przepalonych plam na suficie!
   // Galeria klas (60 m): oprawy i ciepłe światła punktowe rozłożone równomiernie.
   for (const z of [15, 3, -9, -21, -33, -37]) {
@@ -262,7 +277,7 @@ export function dress(k) {
   ]) {
     for (const side of [-1, 1]) {
       const rot = vec(0, 0, side * 0.33);
-      box(k, side * 1.05, y, z, 2.22, 0.14, 0.44, 'res_dark_walnut', {
+      box(k, side * 1.05, y, z, 2.22, 0.14, 0.44, 'ak_walnut', {
         rotation: rot,
       });
       box(k, side * 1.05, y - 0.08, z, 2.2, 0.04, 0.045, 'neon_amber', {

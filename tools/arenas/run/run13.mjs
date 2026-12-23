@@ -5,11 +5,70 @@ import { furnish } from './_run13Rooms.mjs';
 import { dress } from './_run13Dress.mjs';
 export { shots } from './_run13Dress.mjs';
 
+/** Pokaz nocny w holu, awaryjny zrzut zimnej wody w tunelu i zapas ze sklepiku. */
+function mechanisms() {
+  const at = (look, x, y, z, yaw, size) => ({
+    kind: 'switch',
+    look,
+    position: vec(x, y, z),
+    yaw,
+    ...(size && { size }),
+  });
+  return [
+    {
+      id: 'night-show',
+      prompt: 'nightShow',
+      promptOn: 'nightShowOff',
+      mode: 'toggle',
+      triggers: [at('button', -6.85, 1.72, 29.635, 0)],
+      effects: [
+        {
+          kind: 'lights',
+          area: { x0: -16, x1: 16, z0: 12, z1: 36 },
+          y0: -0.5,
+          y1: 9,
+          stun: true,
+        },
+      ],
+    },
+    {
+      id: 'cold-flush',
+      prompt: 'coldFlush',
+      mode: 'repeat',
+      cooldownS: 20,
+      triggers: [
+        at('valve', -1.35, 1.72, 2.61, 0),
+        at('valve', -1.6, 1.72, -24.61, Math.PI),
+      ],
+      effects: [
+        {
+          kind: 'zone',
+          element: 'frost',
+          position: vec(0, 1.3, -11),
+          size: vec(7.4, 2.6, 13),
+          durationS: 6,
+        },
+      ],
+    },
+    {
+      id: 'gift-shop',
+      prompt: 'search',
+      mode: 'once',
+      triggers: [at('none', 8.9, 1.3, 34.7, Math.PI, vec(2, 1.6, 0.4))],
+      effects: [
+        { kind: 'supply', heal: true, energy: true },
+        { kind: 'message', text: 'supply' },
+      ],
+    },
+  ];
+}
+
 export default function generate() {
   const k = createRunRoom({
     id: 'run13',
     name: 'Oceanarium Nereida — po godzinach',
     weather: 'oceanarium',
+    theme: 'nereida',
     bounds: R(-16, 16, -40, 36),
     startX: 0,
     exitX: 0,
@@ -17,6 +76,7 @@ export default function generate() {
   shell(k);
   furnish(k);
   dress(k);
+  k.arena.roomMeta({ mechanisms: mechanisms() });
   for (const [x, z] of [
     [-8, 15.5],
     [8, 15.5],

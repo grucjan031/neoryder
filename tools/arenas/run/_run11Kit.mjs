@@ -129,7 +129,7 @@ function glazing(k, x, a, b, height, inwardSign) {
   const z = (a + b) / 2,
     length = b - a;
   // Cokół z czarnego marmuru Nero + mosiężny gzyms + pośrednia listwa świetlna (odsunięta od lica, bez z-fightingu).
-  box(k, x + inwardSign * 0.08, 0.27, z, 0.44, 0.54, length, 'res_nero_marble');
+  box(k, x + inwardSign * 0.08, 0.27, z, 0.44, 0.54, length, 'ak_marble');
   box(k, x + inwardSign * 0.14, 0.56, z, 0.36, 0.035, length, 'hivis');
   box(
     k,
@@ -179,7 +179,7 @@ function glazing(k, x, a, b, height, inwardSign) {
     0.36,
     0.44,
     length,
-    'res_dark_walnut',
+    'ak_walnut',
   );
   box(
     k,
@@ -206,7 +206,7 @@ function portal(k, axis, at, center, width, height, accent) {
       0.22,
       height,
       0.58,
-      'res_nero_marble',
+      'ak_marble',
     );
     part(
       side * (width / 2 + 0.25),
@@ -225,7 +225,7 @@ function portal(k, axis, at, center, width, height, accent) {
       accent,
     );
   }
-  part(0, height + 0.12, width + 0.5, 0.26, 0.58, 'res_nero_marble');
+  part(0, height + 0.12, width + 0.5, 0.26, 0.58, 'ak_marble');
   part(0, height + 0.26, width + 0.54, 0.045, 0.62, 'hivis');
   part(0, height + 0.01, width + 0.06, 0.035, 0.52, accent);
 }
@@ -238,7 +238,7 @@ function classCeiling(k, c) {
   addRainShelter(k, rect, h);
   const coveMat = cold ? 'neon_blue' : 'light_panel';
   const accentMat = cold ? 'light_white' : 'neon_' + accent;
-  const beamMat = cold ? 'metal' : 'res_dark_walnut';
+  const beamMat = cold ? 'metal' : 'ak_walnut';
   const trimMat = cold ? 'trim' : 'hivis';
   const opts = { ceiling: true, walkable: false };
 
@@ -286,13 +286,21 @@ function classCeiling(k, c) {
 /** Marmurowa lamperia, mosiężne listwy i tafle ciemnego szkła wewnątrz każdej klasy. */
 function classInteriorWalls(k, c) {
   const { z, cold, index } = c;
-  const dadoMat = 'res_nero_marble';
+  const dadoMat = 'ak_marble';
   const trimMat = cold ? 'metal' : 'hivis';
-  const displayMat = [0, 2, 4].includes(index)
-    ? cold
-      ? 'metal'
-      : 'res_dark_walnut'
-    : 'glass';
+  const displayMat = cold ? 'metal' : 'ak_board';
+  // Kreda na tablicach ćwiczeń: zdania pisane za karę i lekcje bez pytań.
+  const chalk = (row, x) =>
+    k.decals.push({
+      texture: `ak_kreda_${row}`,
+      surface: 'wall',
+      position: vec(x, 2.35, z + 5.8),
+      size: { w: 2.9, h: 2.05 },
+      yaw: PI,
+      opacity: 0.92,
+    });
+  if (!cold) chalk(index, 7.2);
+  if (index === 0) chalk(4, 14.8);
   // Ściana północna (tablicowa, Z = z - 6, lico wewnętrzne z - 5.88).
   box(k, 11, 0.44, z - 5.83, 13.6, 0.88, 0.09, dadoMat);
   box(k, 11, 0.9, z - 5.81, 13.6, 0.04, 0.11, trimMat);
@@ -310,9 +318,9 @@ function classInteriorWalls(k, c) {
     box(k, gx, 2.35, z + 5.84, 3.2, 2.3, 0.05, displayMat);
     box(k, gx, 3.52, z + 5.82, 3.28, 0.045, 0.07, trimMat);
   }
-  for (const px of [11.0]) {
-    deco(k, 'off_acoustic_wall_panel', px, 1.15, z + 5.87, PI);
-  }
+  // W salach 02, 03 i 05 środek ściany zajmuje wystawa.
+  if (index === 0 || index === 3)
+    deco(k, 'off_acoustic_wall_panel', 11, 1.15, z + 5.87, PI);
 
   // Ściana zachodnia wewnątrz klasy (X = 4, lico wewnętrzne 4.12, poza otworem z+1 .. z+4.6).
   for (const [a, b] of spans(z - 5.8, z + 5.8, [[z + 0.85, z + 4.75]])) {
@@ -345,23 +353,23 @@ export function shell(k) {
   floorInlay(
     hall,
     [
-      [R(-16, -12.2, 20, 40), 'res_nero_marble'],
+      [R(-16, -12.2, 20, 40), 'ak_marble'],
       [R(-12.2, -12.12, 20, 40), 'hivis'],
       [R(12.12, 12.2, 20, 40), 'hivis'],
-      [R(12.2, 18, 20, 40), 'res_nero_marble'],
-      [R(-14.2, -8.2, 29.6, 36.0), 'res_plush_carpet'],
-      [R(8.2, 14.2, 29.6, 36.0), 'res_plush_carpet'],
+      [R(12.2, 18, 20, 40), 'ak_marble'],
+      [R(-14.2, -8.2, 29.6, 36.0), 'ak_carpet'],
+      [R(8.2, 14.2, 29.6, 36.0), 'ak_carpet'],
     ],
-    'off_polished_granite',
+    'ak_parquet',
   );
 
   // Galeria klas: marmur po bokach, polerowany granit na osi i mosiężne żyły dylatacyjne.
   for (const [left, right, finish] of [
-    [-4, -2.58, 'res_nero_marble'],
+    [-4, -2.58, 'ak_marble'],
     [-2.58, -2.52, 'hivis'],
-    [-2.52, 2.52, 'off_polished_granite'],
+    [-2.52, 2.52, 'ak_parquet'],
     [2.52, 2.58, 'hivis'],
-    [2.58, 4, 'res_nero_marble'],
+    [2.58, 4, 'ak_marble'],
   ]) {
     deck(k, R(left, right, gallery.minZ, gallery.maxZ), 0, finish, 0.55);
   }
@@ -372,8 +380,8 @@ export function shell(k) {
       floorInlay(
         rect,
         [
-          [R(4, 5.8, z - 6, z + 6), 'res_nero_marble'],
-          [R(10.1, 12.7, z - 2.5, z + 0.1), 'res_nero_marble'],
+          [R(4, 5.8, z - 6, z + 6), 'ak_marble'],
+          [R(10.1, 12.7, z - 2.5, z + 0.1), 'ak_marble'],
         ],
         'lab_bunker_concrete',
       );
@@ -381,11 +389,11 @@ export function shell(k) {
       floorInlay(
         rect,
         [
-          [R(4, 5.85, z - 6, z + 6), 'res_nero_marble'],
+          [R(4, 5.85, z - 6, z + 6), 'ak_marble'],
           [R(5.85, 5.91, z - 6, z + 6), 'hivis'],
-          [R(6.8, 16.0, z - 3.6, z + 4.4), 'res_plush_carpet'],
+          [R(6.8, 16.0, z - 3.6, z + 4.4), 'ak_carpet'],
         ],
-        'off_carpet_tile',
+        'ak_stone',
       );
     }
   }
@@ -395,7 +403,7 @@ export function shell(k) {
   addRainShelter(k, hall, 8.6);
   const hallCeilOpts = { ceiling: true, walkable: false };
   for (const x of [-14.2, -8.5, -3.2, 3.2, 8.5, 14.2]) {
-    box(k, x, 8.32, 30, 0.36, 0.56, 19.8, 'res_dark_walnut', hallCeilOpts);
+    box(k, x, 8.32, 30, 0.36, 0.56, 19.8, 'ak_walnut', hallCeilOpts);
     box(k, x, 8.03, 30, 0.09, 0.035, 19.6, 'hivis', hallCeilOpts);
     box(
       k,
@@ -410,7 +418,7 @@ export function shell(k) {
     );
   }
   for (const z of [20.3, 25, 30, 35, 39.7]) {
-    box(k, 1, 8.36, z, 33.6, 0.48, 0.34, 'res_dark_walnut', hallCeilOpts);
+    box(k, 1, 8.36, z, 33.6, 0.48, 0.34, 'ak_walnut', hallCeilOpts);
     box(k, 1, 8.11, z, 33.2, 0.035, 0.08, 'hivis', hallCeilOpts);
   }
   for (const x of [-11.3, -5.8, 0, 5.8, 11.3]) {
@@ -442,7 +450,7 @@ export function shell(k) {
       1.1,
       0.36,
       59.8,
-      'res_dark_walnut',
+      'ak_walnut',
       galCeilOpts,
     );
     box(k, s * 2.78, 4.43, -10, 0.06, 0.035, 59.6, 'hivis', galCeilOpts);
@@ -450,7 +458,7 @@ export function shell(k) {
     box(k, s * 2.66, 4.71, -10, 0.12, 0.055, 59.2, 'light_panel', galCeilOpts);
   }
   for (let z = -38; z <= 19; z += 3) {
-    box(k, 0, 4.65, z, 5.6, 0.3, 0.26, 'res_dark_walnut', galCeilOpts);
+    box(k, 0, 4.65, z, 5.6, 0.3, 0.26, 'ak_walnut', galCeilOpts);
     box(k, 0, 4.49, z, 5.5, 0.03, 0.06, 'hivis', galCeilOpts);
     // Co drugi kaseton ma ciepłe rozświetlenie poprzeczne eliminujące ciemny sufit w perspektywie.
     if ((z + 38) % 6 === 0) {
@@ -466,7 +474,7 @@ export function shell(k) {
   }
 
   // 5. Główne ściany konstrukcyjne i portale.
-  const wall = (axis, at, a, b, h, holes = [], mat = 'off_wood_slat_wall') =>
+  const wall = (axis, at, a, b, h, holes = [], mat = 'ak_slat') =>
     segmentedWall(k, axis, at, a, b, 0, h, mat, holes, 0.24);
 
   wall('x', 40, -16, 18, 8.6, [[-2, 2, 0, 3]]);
@@ -485,7 +493,7 @@ export function shell(k) {
     )) {
       const mid = (a + b) / 2,
         len = b - a;
-      box(k, mid, 0.62, zFace, len, 1.24, 0.09, 'res_nero_marble');
+      box(k, mid, 0.62, zFace, len, 1.24, 0.09, 'ak_marble');
       box(k, mid, 1.26, zFace + sign * 0.02, len, 0.045, 0.11, 'hivis');
       box(k, mid, 4.28, zFace + sign * 0.02, len, 0.06, 0.1, 'hivis');
       box(
@@ -522,8 +530,8 @@ export function shell(k) {
 
   // Bogata architektura lewej (zachodniej) strony korytarza (X = -4): kolumny z marmuru, orzecha i mosiądzu co 6 m.
   for (let z = -37; z <= 17; z += 6) {
-    box(k, -3.72, 2.25, z, 0.44, 4.5, 0.54, 'res_nero_marble');
-    box(k, -3.48, 2.25, z, 0.06, 4.35, 0.42, 'res_dark_walnut');
+    box(k, -3.72, 2.25, z, 0.44, 4.5, 0.54, 'ak_marble');
+    box(k, -3.48, 2.25, z, 0.06, 4.35, 0.42, 'ak_walnut');
     box(k, -3.43, 2.25, z, 0.03, 4.2, 0.06, 'hivis');
     box(k, -3.49, 2.25, z + 0.25, 0.035, 3.6, 0.04, 'light_panel');
     box(k, -3.49, 2.25, z - 0.25, 0.035, 3.6, 0.04, 'light_panel');
@@ -552,7 +560,7 @@ export function shell(k) {
     ])) {
       const mid = (a + b) / 2,
         len = b - a;
-      box(k, 3.84, 0.46, mid, 0.09, 0.92, len, 'res_nero_marble');
+      box(k, 3.84, 0.46, mid, 0.09, 0.92, len, 'ak_marble');
       box(k, 3.82, 0.94, mid, 0.11, 0.04, len, 'hivis');
     }
 
@@ -561,7 +569,7 @@ export function shell(k) {
       box(k, 3.82, 1.42, z - 2.7 + side * 0.54, 0.14, 2.84, 1.04, 'glass');
       box(k, 3.73, 1.35, z - 2.7 + side * 0.11, 0.05, 0.52, 0.045, 'hivis');
     }
-    box(k, 3.78, 2.89, z - 2.7, 0.22, 0.12, 2.28, 'res_nero_marble');
+    box(k, 3.78, 2.89, z - 2.7, 0.22, 0.12, 2.28, 'ak_marble');
     box(k, 3.74, 2.96, z - 2.7, 0.24, 0.035, 2.32, 'hivis');
     box(
       k,

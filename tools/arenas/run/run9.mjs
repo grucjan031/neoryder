@@ -1,14 +1,15 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
-import { shell, upper, rooms } from './_run9Kit.mjs';
-import { furnish } from './_run9Rooms.mjs';
+import { shell, upper, rooms, cladding } from './_run9Kit.mjs';
+import { furnish, mechanisms } from './_run9Rooms.mjs';
 import { dress } from './_run9Dress.mjs';
 export { shots } from './_run9Dress.mjs';
 export default function generate() {
   const k = createRunRoom({
     id: 'run9',
     name: 'Stacja maglevu „Bulwar Północny”',
+    theme: 'bulwarStation',
     weather: 'bulwarStationNight',
     bounds: R(-30, 30, -39, 35),
     startX: 0,
@@ -29,11 +30,11 @@ export default function generate() {
   furnish(k, p);
   dress(k);
   for (const [x, z, y = 0] of [
-    [-8.1, 23.3],
+    [-8.35, 23.55],
     [-26, 12],
     [-14, 27],
-    [12, 12],
-    [28.5, 27],
+    [11.75, 12],
+    [28.2, 26.7],
     [-6, 0],
     [6, 11],
     [18, -9],
@@ -80,12 +81,38 @@ export default function generate() {
     })),
   });
   // Podróżni: automat biletowy, kolejka do kasy, bar mleczny; kryjówki automatyczne.
-  k.civilians.push({ id: 'metroCommuter', position: { x: -7, y: 0, z: 30.75 }, yaw: 0 });
-  k.civilians.push({ id: 'metroCommuter', position: { x: 8.3, y: 0, z: 25.9 }, yaw: 1.57 });
-  k.civilians.push({ id: 'metroTalker', position: { x: -28.9, y: 0, z: 17.7 }, yaw: 3.14 });
-  k.civilians.push({ id: 'metroTalker', position: { x: -23, y: 0, z: 23.7 }, yaw: 3.14 });
-  k.civilians.push({ id: 'metroCommuter', position: { x: -17, y: 0, z: 17.7 }, yaw: 3.14 });
-  k.civilians.push({ id: 'metroCommuter', position: { x: -21.3, y: 0, z: 10 }, yaw: -1.57 });
+  k.civilians.push({
+    id: 'metroCommuter',
+    position: { x: -7, y: 0, z: 30.75 },
+    yaw: 0,
+  });
+  k.civilians.push({
+    id: 'metroCommuter',
+    position: { x: 8.3, y: 0, z: 25.9 },
+    yaw: 1.57,
+  });
+  k.civilians.push({
+    id: 'metroTalker',
+    position: { x: -28.9, y: 0, z: 17.7 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'metroTalker',
+    position: { x: -23, y: 0, z: 23.7 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'metroCommuter',
+    position: { x: -17, y: 0, z: 17.7 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'metroCommuter',
+    position: { x: -21.3, y: 0, z: 10 },
+    yaw: -1.57,
+  });
+  mechanisms(k);
+  cladding(k);
   k.finish({
     points: [
       ['A', 0, 0, 8],

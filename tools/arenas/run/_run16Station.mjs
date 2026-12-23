@@ -2,6 +2,7 @@
 // Północ = −Z (wyjście), południe = +Z (wejście). Tory biegną wzdłuż X.
 // Hale biletowe na y = 0, perony na y = −5, torowisko na y = −6,1.
 import { COLOR, R, vec } from './_runKit.mjs';
+import { life } from './_run16Life.mjs';
 import { box, createPlacer, deck, segmentedWall } from './_run3Kit.mjs';
 
 const Q = Math.PI / 2;
@@ -208,13 +209,11 @@ function backRoom(k, s) {
   for (const e of [-1, 1])
     segmentedWall(k, 'z', e * 8.2, Math.min(s * z0, s * z1), Math.max(s * z0, s * z1), P, top, PANEL, [], 0.4);
   k.solid(strip(s, -8, 8, z0, z1), top, top + 0.3, 'mtr_ceiling', overhead);
-  for (const x of [-4, 4]) box(k, x, top - 0.03, s * 17.4, 3, 0.06, 0.3, 'light_panel', overhead);
   for (const x of [-5, 5]) {
     // Stalowe ościeże drzwi.
     for (const e of [-1, 1]) box(k, x + e * 1.02, P + 1.3, s * 14.2, 0.06, 2.6, 0.5, 'mtr_steel', still);
     box(k, x, P + 2.62, s * 14.2, 2.1, 0.06, 0.5, 'mtr_steel', still);
     sign(k, s > 0 ? 'mtr_sign_control' : 'mtr_sign_power', x, P + 3, s * 13.94, 1.9, s > 0 ? PI : 0);
-    k.light(x, top - 0.4, s * 17.4, s > 0 ? COLOR.warm : COLOR.amber, 8, 7, { floorY: P });
   }
 }
 
@@ -269,10 +268,11 @@ function concourses(k, placer) {
     box(k, x, 2.05, z, along ? 0.1 : w + 0.2, w / 2 + 0.2, along ? w + 0.2 : 0.1, 'mtr_black', still);
     poster(k, tex, x + Math.sin(yaw) * 0.06, 2.05, z + Math.cos(yaw) * 0.06, w, w / 2, yaw);
   };
-  for (const e of [-1, 1]) glass('mtr_wall_cool', e * 7.6, -26.95, 5.6, 0);
+  glass('mtr_mosaic_port', -7.6, -26.95, 6.2, 0);
+  glass('mtr_wall_cool_name', 7.6, -26.95, 6.2, 0);
   glass('mtr_wall_cool_name', -9.9, -14.49, 5, PI);
   glass('mtr_wall_cool', 10, -14.49, 5, PI);
-  glass('mtr_wall_warm', 11.6, 14.49, 5.6, 0);
+  glass('mtr_mosaic_sun', 11.55, 14.49, 6.6, 0);
   glass('mtr_wall_warm', -15.95, 17.2, 4.2, Q);
   // Cokół i żółta linia prowadząca wokół hal.
   const trim = (x0, x1, z0, z1) => {
@@ -321,8 +321,8 @@ function concourses(k, placer) {
   bin(k, -6, 0, -26.7, 0);
   bin(k, 4.6, 0, 27.7, PI);
   for (const [x, z] of [
-    [-5, -24.2],
-    [5, -24.2],
+    [-3.7, -26.3],
+    [3.7, -26.3],
   ])
     placer.prop('off_office_planter', x, z, 0, 0);
   sign(k, 'mtr_sign_exit', 0, 3.75, -26.94, 3, 0);
@@ -332,10 +332,10 @@ function concourses(k, placer) {
     for (const z of [-17.4, -20.8, -24.2]) k.deco('mtr_lamp_low', x * 0.9, LOW, z);
   }
   for (const x of [-9, 0, 9]) {
-    k.light(x, 2.8, 23, COLOR.warm, 20, 11, { floorY: 0 });
-    k.light(x, 2.8, -20.5, COLOR.warm, 20, 10, { floorY: 0 });
+    k.light(x, 2.1, 23, COLOR.warm, 18, 12, { floorY: 0 });
+    k.light(x, 2.1, -20.5, COLOR.warm, 18, 11, { floorY: 0 });
   }
-  k.light(0, 2.8, 16.6, COLOR.warm, 16, 9, { floorY: 0 });
+  k.light(0, 2.1, 16.6, COLOR.warm, 13, 9, { floorY: 0 });
   // Wejście do hal: świetlna rama otworu.
   for (const s of sides) {
     const z = s * 13.97;
@@ -356,7 +356,7 @@ function bin(k, x, y, z, yaw) {
   hit(k, x, y, z, 1.06, 0.94, 0.4);
 }
 
-function platforms(k, placer) {
+function platforms(k) {
   const ads = ['mtr_ad_nereida', 'mtr_ad_puls', 'mtr_ad_helixa', 'mtr_ad_ramen'];
   let ad = 0;
   for (const s of sides) {
@@ -409,20 +409,6 @@ function platforms(k, placer) {
     poster(k, 'mtr_map', 0, P + 2.3, s * 13.985, 3.2, 1.6, yaw);
   }
   k.light(0, 3.4, 0, COLOR.warm, 22, 14, { floorY: 0 });
-
-  // Dyspozytura: pulpit przodem do ściany monitorów.
-  k.deco('res_cctv_monitor_wall', 0, P + 0.7, 20.26, PI);
-  k.deco('mtr_control_desk', 0, P, 18.4, PI);
-  hit(k, 0, P, 18.4, 3, 1.1, 1);
-  for (const x of [-0.8, 0.8]) placer.prop('off_office_chair', x, 17.3, P, 0);
-  placer.prop('lab_locker_bank', -7.6, 18.2, P, 1);
-  placer.prop('off_filing_cabinet', 7.6, 18.2, P, -1);
-  poster(k, 'mtr_map', -7.985, P + 1.9, 16, 2, 1, Q);
-  poster(k, 'mtr_map', 5.2, P + 1.9, 20.385, 3.2, 1.6, PI);
-  // Rozdzielnia.
-  for (const x of [-3, 0, 3]) placer.prop('wh_server_rack', x, -19.8, P, 0);
-  placer.prop('fus_pulse_transformer', -6.6, -18.8, P, 0);
-  placer.prop('fus_pulse_transformer', 6.6, -18.8, P, 0);
 }
 
 function eggs(k) {
@@ -495,7 +481,8 @@ export function build(k) {
   const placer = createPlacer(k);
   hall(k);
   concourses(k, placer);
-  platforms(k, placer);
+  platforms(k);
+  life(k, placer);
   eggs(k);
   passengers(k);
 }
