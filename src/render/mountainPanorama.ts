@@ -376,7 +376,7 @@ export class MountainPanorama extends Group {
     const tufts: Part[] = [];
     for (let i = 0; tufts.length < t.grassTufts && i < t.grassTufts * 3; i++) {
       const angle = rng.float(0, Math.PI * 2);
-      const r = Math.sqrt(rng.next()) * rimRadius(angle, t.wallApothemM + 3.5);
+      const r = Math.sqrt(rng.next()) * rimRadius(angle, t.rimApothemM);
       const x = Math.sin(angle) * r,
         z = -Math.cos(angle) * r;
       const relief = groundHeight(x, z) - domeHeight(x, z);

@@ -575,6 +575,9 @@ export const tuning = {
     domeWallDropM: 0.2,
     rimApothemM: 30,
     domeRimDropM: 2.2,
+    /** Poszarpany skraj: wysokość garbów i skalnych zębów na krawędzi oraz ich zanik na zboczu. */
+    rimCragM: 1.9,
+    rimCragFadeM: 7,
     microReliefM: 0.13,
     groundRings: 90,
     groundSegments: 320,
