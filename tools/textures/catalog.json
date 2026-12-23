@@ -6740,5 +6740,125 @@
     "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
     "prompt": "Proceduralne: tools/textures/run27Peel.py",
     "set": "mapyC"
+  },
+  {
+    "id": "brk_hall_panel",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana hali: żebrowane płyty pancerne",
+    "subject": "armoured military hangar wall made of large vertical ribbed steel plates painted deep petrol navy and slate blue, raised ribs, rows of bolts, welded seams, thin faded amber warning lines, scratches and chipped paint",
+    "prompt": "Use case: stylized-concept. Asset type: seamless game surface texture brk_hall_panel. Primary request: armoured military hangar wall made of large vertical ribbed steel plates painted deep petrol navy and slate blue, raised ribs, rows of bolts, welded seams, thin faded amber warning lines, scratches and chipped paint. Orthographic front-on for walls or top-down for floors, seamless 1024x1024 full bleed, tileable on both axes, flat even light, stylized comic neon-noir painted shapes with clear mid-size detail. No perspective, no objects, no text, no letters, no numbers, no frame, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "run18"
+  },
+  {
+    "id": "brk_parade_floor",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Posadzka placu apelowego",
+    "subject": "polished parade hall floor of large square slabs alternating charcoal and warm grey terrazzo with thin brass inlay lines, boot scuffs and faint tyre marks",
+    "prompt": "Use case: stylized-concept. Asset type: seamless game surface texture brk_parade_floor. Primary request: polished parade hall floor of large square slabs alternating charcoal and warm grey terrazzo with thin brass inlay lines, boot scuffs and faint tyre marks. Orthographic front-on for walls or top-down for floors, seamless 1024x1024 full bleed, tileable on both axes, flat even light, stylized comic neon-noir painted shapes with clear mid-size detail. No perspective, no objects, no text, no letters, no numbers, no frame, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "run18"
+  },
+  {
+    "id": "brk_mess_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Drewniana boazeria kantyny",
+    "subject": "cosy canteen wall of honey coloured vertical timber boards with cream painted horizontal band and dark battens, knots and worn varnish",
+    "prompt": "Use case: stylized-concept. Asset type: seamless game surface texture brk_mess_wall. Primary request: cosy canteen wall of honey coloured vertical timber boards with cream painted horizontal band and dark battens, knots and worn varnish. Orthographic front-on for walls or top-down for floors, seamless 1024x1024 full bleed, tileable on both axes, flat even light, stylized comic neon-noir painted shapes with clear mid-size detail. No perspective, no objects, no text, no letters, no numbers, no frame, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "run18"
+  },
+  {
+    "id": "brk_dorm_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Pomalowany tynk sypialni",
+    "subject": "painted plaster wall of an old barrack dormitory in dusty indigo violet, hand painted lighter geometric chevron band, scratched tally marks, strips of masking tape, peeling flakes showing cream plaster",
+    "prompt": "Use case: stylized-concept. Asset type: seamless game surface texture brk_dorm_wall. Primary request: painted plaster wall of an old barrack dormitory in dusty indigo violet, hand painted lighter geometric chevron band, scratched tally marks, strips of masking tape, peeling flakes showing cream plaster. Orthographic front-on for walls or top-down for floors, seamless 1024x1024 full bleed, tileable on both axes, flat even light, stylized comic neon-noir painted shapes with clear mid-size detail. No perspective, no objects, no text, no letters, no numbers, no frame, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "run18"
+  },
+  {
+    "id": "brk_range_foam",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Panele akustyczne strzelnicy",
+    "subject": "acoustic shooting range wall panels: grid of dark graphite pyramid foam wedges in steel frames with some ochre yellow panels, few bullet pocks",
+    "prompt": "Use case: stylized-concept. Asset type: seamless game surface texture brk_range_foam. Primary request: acoustic shooting range wall panels: grid of dark graphite pyramid foam wedges in steel frames with some ochre yellow panels, few bullet pocks. Orthographic front-on for walls or top-down for floors, seamless 1024x1024 full bleed, tileable on both axes, flat even light, stylized comic neon-noir painted shapes with clear mid-size detail. No perspective, no objects, no text, no letters, no numbers, no frame, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "run18"
+  },
+  {
+    "id": "brk_gym_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Supergrafika siłowni",
+    "subject": "painted brick gym wall with bold diagonal supergraphic stripes in ochre, cream and charcoal, worn sporty look, visible brick relief",
+    "prompt": "Use case: stylized-concept. Asset type: seamless game surface texture brk_gym_wall. Primary request: painted brick gym wall with bold diagonal supergraphic stripes in ochre, cream and charcoal, worn sporty look, visible brick relief. Orthographic front-on for walls or top-down for floors, seamless 1024x1024 full bleed, tileable on both axes, flat even light, stylized comic neon-noir painted shapes with clear mid-size detail. No perspective, no objects, no text, no letters, no numbers, no frame, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "run18"
+  },
+  {
+    "id": "run18_mural_march",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural: wymarsz kolosów",
+    "subject": "Heroic military mural, landscape 16:9: a column of huge two-legged combat walking machines striding through a rainy city street at night, searchlights cutting diagonal amber beams, small soldiers with visors marching between the legs, banners flying, low dramatic angle.",
+    "prompt": "Heroic military mural, landscape 16:9: a column of huge two-legged combat walking machines striding through a rainy city street at night, searchlights cutting diagonal amber beams, small soldiers with visors marching between the legs, banners flying, low dramatic angle. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "run18"
+  },
+  {
+    "id": "run18_facade_street",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Malowana ulica na torze ćwiczeń",
+    "subject": "Theatre backdrop painted on plywood boards, landscape 16:9: a narrow rainy metropolitan alley seen straight on, closed noodle shop with striped awning, stairs, fire escape, round window, puddles, plain wooden silhouette dummies in the doorways, visible plywood seams and bullet holes.",
+    "prompt": "Theatre backdrop painted on plywood boards, landscape 16:9: a narrow rainy metropolitan alley seen straight on, closed noodle shop with striped awning, stairs, fire escape, round window, puddles, plain wooden silhouette dummies in the doorways, visible plywood seams and bullet holes. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "run18"
+  },
+  {
+    "id": "run18_portrait_colonel",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Portret dowódcy z kotem",
+    "subject": "Pompous oil portrait turned into comic style, portrait 3:4: stern elderly garrison commander in dark olive dress uniform with amber epaulettes, monocle visor, holding a fluffy grumpy cream cat wearing a tiny officer cap, dramatic curtain behind.",
+    "prompt": "Pompous oil portrait turned into comic style, portrait 3:4: stern elderly garrison commander in dark olive dress uniform with amber epaulettes, monocle visor, holding a fluffy grumpy cream cat wearing a tiny officer cap, dramatic curtain behind. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "run18"
+  },
+  {
+    "id": "run18_mural_feast",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural kantyny: uczta garnizonu",
+    "subject": "Humorous canteen mural, landscape 16:9: giant cook with a ladle like a sceptre standing over a cauldron of glowing green pea soup, a queue of tired soldiers with bowls bowing like pilgrims, steam forming clouds shaped like tanks.",
+    "prompt": "Humorous canteen mural, landscape 16:9: giant cook with a ladle like a sceptre standing over a cauldron of glowing green pea soup, a queue of tired soldiers with bowls bowing like pilgrims, steam forming clouds shaped like tanks. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "run18"
+  },
+  {
+    "id": "run18_city_plan",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Plan operacji: dzielnica z lotu ptaka",
+    "subject": "Tactical top-down aerial map of a dense riverside city district at night, landscape 16:9: dark navy blocks with thin royal blue outlines, amber metro line crossing diagonally with round station markers, green target rings around one old station, violet approach arrows, dotted sectors.",
+    "prompt": "Tactical top-down aerial map of a dense riverside city district at night, landscape 16:9: dark navy blocks with thin royal blue outlines, amber metro line crossing diagonally with round station markers, green target rings around one old station, violet approach arrows, dotted sectors. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "run18"
+  },
+  {
+    "id": "run18_mural_medic",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural ambulatorium",
+    "subject": "Calm infirmary mural, landscape 16:9: gigantic gentle robot medic hands bandaging a small armoured soldier sitting on a stool, medicinal leaves and round pills floating like planets, soft leaf green and cream background.",
+    "prompt": "Calm infirmary mural, landscape 16:9: gigantic gentle robot medic hands bandaging a small armoured soldier sitting on a stool, medicinal leaves and round pills floating like planets, soft leaf green and cream background. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "run18"
   }
 ]

@@ -30,7 +30,9 @@ const STONE = 'mall_stone_floor';
 const INLAY = 'mall_terrazzo_inlay';
 /** Posadzki pięter: każda kondygnacja ma własny kolor. */
 const UPPER = { 1: 'blk_floor_terrazzo', 2: 'met_checker_floor' };
-const WALLS = 'met_deco_wallpaper';
+const WALLS = 'mall_wallpaper';
+/** Drewniane lamele słupów i boków schodów: ciepły kontrast do tapety zamiast gołego granatu. */
+const SLAT = 'mall_slat';
 const CEIL = 'mall_acoustic_ceiling';
 const SLOPE = Math.atan2(5.2, 10.4);
 const FILL_STEP = 0.5;
@@ -205,7 +207,7 @@ function closedFlight(k, x, from, to, base) {
     from: vec(x, from.y, from.z),
     to: vec(x, to.y, to.z),
     width: 2,
-    material: 'tread_plate',
+    material: 'mtr_rubber',
   });
   const rx = ramp.rotation.x;
   const railHeight = 1.1;
@@ -233,7 +235,7 @@ function closedFlight(k, x, from, to, base) {
     k.arena.block({
       size: vec(1.98, top - base, Math.abs(dz)),
       position: vec(x, (top + base) / 2, zc),
-      material: 'concrete',
+      material: SLAT,
       walkable: false,
     });
   }
@@ -254,7 +256,7 @@ function stairwell(k, s) {
       R(Math.min(s * 14, s * 18), Math.max(s * 14, s * 18), -25, -23.2),
       y === 2.6 ? 0 : 5.2,
       y - SLAB,
-      'concrete',
+      SLAT,
       { walkable: false },
     );
   for (const y of [2.6, 7.8])
@@ -264,6 +266,26 @@ function stairwell(k, s) {
       y,
       STONE,
     );
+}
+
+/** Cokół i świecący kapitel słupa na każdej kondygnacji. */
+function capitals(k, x, z) {
+  for (const level of [0, 1, 2]) {
+    const y = LEVELS[level];
+    box(k, x, y + 0.14, z, 1.12, 0.28, 1.12, 'mtr_black', { walkable: false });
+    box(
+      k,
+      x,
+      y + 3.55,
+      z,
+      1.1,
+      0.1,
+      1.1,
+      level === 1 ? 'neon_violet' : 'neon_amber',
+      { walkable: false },
+    );
+    box(k, x, y + 3.72, z, 1.16, 0.2, 1.16, 'mtr_black', { walkable: false });
+  }
 }
 
 function circulation(k, placer) {
@@ -300,11 +322,13 @@ function circulation(k, placer) {
   // Słupy konstrukcyjne atrium.
   for (const s of [-1, 1])
     for (const z of [-18, -9, 0, 9, 18]) {
-      box(k, s * 12, ROOF / 2, z, 1, ROOF, 1, 'concrete');
+      box(k, s * 12, ROOF / 2, z, 1, ROOF, 1, SLAT);
+      capitals(k, s * 12, z);
       placer.reserve(R(s * 12 - 0.5, s * 12 + 0.5, z - 0.5, z + 0.5), 0);
     }
   // Oś wejście → fontanna zostaje otwarta; podparcie stoi z boku atrium.
-  box(k, -8, ROOF / 2, 18, 1, ROOF, 1, 'concrete');
+  box(k, -8, ROOF / 2, 18, 1, ROOF, 1, SLAT);
+  capitals(k, -8, 18);
   placer.reserve(R(-8.5, -7.5, 17.5, 18.5), 0);
   // Winda panoramiczna przy północnym brzegu atrium (kabina zatrzymana między L1 a L2).
   k.deco('mall_elevator', 0, 0, -16.22, 0, 15.6 / 15.8);
@@ -394,6 +418,7 @@ export default function generate() {
     id: 'run2',
     name: 'Galeria handlowa Atrium Nova',
     weather: 'mallAfterHours',
+    theme: 'mall',
     bounds: R(-25.5, 25.5, -32.5, 31.6),
     startX: 0,
     exitX: 0,

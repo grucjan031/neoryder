@@ -20,9 +20,8 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | – → Kane stał bezczynnie, gdy gracz był na skale: naprawione | 8,0   | 8,5 | – (dzika przyroda)                                                                                | etap 2 gotowy |
 | boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | – → zatrzymanie gry na 4 s przy rozszczepieniu: naprawione   | 8,0   | 8,4 | stalaktyty do zestrzelenia, prąd w kałuży, agregat                                                | etap 2 gotowy |
 
-**Następny krok:** druga dogrywka po surowym obchodzie z losowych punktów (23 grudnia): boss5 i boss6 poprawione; teraz
-run18 (prawdziwy etap 2: `_run18Refit.mjs`, tekstury `run18-prompts.json`, modele `run18_koszary.py`), potem run2
-(ostatnie piętro, tył parteru, białe plamy), przegląd run17, run19–run22, run26, run27.
+**Następny krok:** druga dogrywka (23 grudnia): boss5, boss6, run2 i run18 gotowe. Teraz obchód z losowych punktów
+(`mapTour --probe … --wait 2500`) map run17, run19–run22, run26, run27: poprawić puste i czarne miejsca, potem raport.
 
 ## Stan bazy elementów interaktywnych
 
@@ -46,6 +45,8 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Dogrywka: 8 punktów bez trasy wroga było prawdziwym bezpiecznym miejscem (wrogowie stali na punktach startu, 0 trafień
   w 60 s). Ławki dosunięte do donic, ławka mostka L2 po drugiej stronie: 0 punktów, także z podwójnym skokiem i zrywem.
 - Dogrywka: podwójny skok ze zrywem z poręczy mostka L2 wynosił gracza przez świetlik na dach i poza mapę; świetlik ma kolizję.
+- Druga dogrywka: tył parteru i piętro L2 były prawie czarne także po rozjarzeniu lamp. Motyw `mall`, jaśniejsza tapeta,
+  słupy z lameli z neonowym kapitelem, lampy z tyłu. Ocena 8,5 jest uczciwa dopiero teraz (wcześniej ok. 7,8).
 
 ### run18: 7,0 → 8,5
 
@@ -53,7 +54,11 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Silnik transportera na szynach suwnicy (własny model) do zrzucenia, para w łaźni, wybuch butli w kuchni, skrytka i zasilanie.
 - Ocena: bezsensy 1,8; detal 1,7; nastrój 1,8; czytelność 1,7; charakter 1,5.
 - Dogrywka: ring w siłowni bliżej bieżni, bez szczeliny niedostępnej dla wrogów.
-- Do 9 brakuje: większej różnorodności sal sypialnych i detalu w długich korytarzach.
+- Druga dogrywka: ocena 8,5 była zawyżona (koordynator: 7–7,5, słusznie). Prawdziwa przebudowa „Garnizon 7, noc przed
+  wymarszem”: kolos w suwnicy uzbrajania jako punkt centralny, osobne ściany, posadzka i sufit w każdej z 15 sal, 13 nowych
+  modeli i 12 tekstur, osłony z wyposażenia, światło spod kloszy. Szczegóły: [run18.md](run18.md).
+- Ocena po przebudowie, z 20 losowych punktów: 8,5. Do 9 brakuje: mniejszych pustych posadzek w kuchni i pralni,
+  jaśniejszych ścian bocznych hali.
 
 ### run20: 7,0 → 8,6
 

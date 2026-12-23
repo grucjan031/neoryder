@@ -771,6 +771,16 @@ function lights(k) {
     [15, 1, -3, C.amber, { pattern: 'pulse', periodS: 2.4 }],
     [-15, 2, -3, C.warm],
     [15, 2, 9, C.amber, { pattern: 'pulse', periodS: 2.4 }],
+    // Tył parteru i ostatnie piętro: bez tych opraw były tu niemal czarne płaszczyzny.
+    [-6, 0, -21.5, C.warm],
+    [6, 0, -21.5, C.warm],
+    [-6, 1, -21.5, C.warm],
+    [6, 1, -21.5, C.warm],
+    [-6, 2, -21.5, C.violet],
+    [6, 2, -21.5, C.warm],
+    [-15, 2, 9, C.warm],
+    [15, 2, -9, C.warm],
+    [-2, 2, 21.5, C.warm],
   ]) {
     const y0 = LEVELS[level];
     const top = level === 2 ? ROOF : y0 + STORY - 0.14;

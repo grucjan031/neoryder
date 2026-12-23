@@ -6988,5 +6988,125 @@
     "dominantColor": "#635851",
     "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
     "bytes": 130680
+  },
+  {
+    "id": "brk_hall_panel",
+    "category": "surfaces",
+    "path": "surfaces/brk_hall_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#122138",
+    "description": "Ściana hali: żebrowane płyty pancerne",
+    "bytes": 1098416
+  },
+  {
+    "id": "brk_parade_floor",
+    "category": "surfaces",
+    "path": "surfaces/brk_parade_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2a2a2a",
+    "description": "Posadzka placu apelowego",
+    "bytes": 169562
+  },
+  {
+    "id": "brk_mess_wall",
+    "category": "surfaces",
+    "path": "surfaces/brk_mess_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d98a08",
+    "description": "Drewniana boazeria kantyny",
+    "bytes": 1278848
+  },
+  {
+    "id": "brk_dorm_wall",
+    "category": "surfaces",
+    "path": "surfaces/brk_dorm_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#4c4c84",
+    "description": "Pomalowany tynk sypialni",
+    "bytes": 111956
+  },
+  {
+    "id": "brk_range_foam",
+    "category": "surfaces",
+    "path": "surfaces/brk_range_foam.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#252526",
+    "description": "Panele akustyczne strzelnicy",
+    "bytes": 156326
+  },
+  {
+    "id": "brk_gym_wall",
+    "category": "surfaces",
+    "path": "surfaces/brk_gym_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#f9dcab",
+    "description": "Supergrafika siłowni",
+    "bytes": 1503992
+  },
+  {
+    "id": "run18_mural_march",
+    "category": "posters",
+    "path": "posters/run18_mural_march.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#060c24",
+    "description": "Mural: wymarsz kolosów",
+    "bytes": 1299756
+  },
+  {
+    "id": "run18_facade_street",
+    "category": "posters",
+    "path": "posters/run18_facade_street.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#0b1747",
+    "description": "Malowana ulica na torze ćwiczeń",
+    "bytes": 1265164
+  },
+  {
+    "id": "run18_portrait_colonel",
+    "category": "posters",
+    "path": "posters/run18_portrait_colonel.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#02092b",
+    "description": "Portret dowódcy z kotem",
+    "bytes": 864566
+  },
+  {
+    "id": "run18_mural_feast",
+    "category": "posters",
+    "path": "posters/run18_mural_feast.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#080a24",
+    "description": "Mural kantyny: uczta garnizonu",
+    "bytes": 1112686
+  },
+  {
+    "id": "run18_city_plan",
+    "category": "posters",
+    "path": "posters/run18_city_plan.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#030828",
+    "description": "Plan operacji: dzielnica z lotu ptaka",
+    "bytes": 1669746
+  },
+  {
+    "id": "run18_mural_medic",
+    "category": "posters",
+    "path": "posters/run18_mural_medic.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#f6d9b3",
+    "description": "Mural ambulatorium",
+    "bytes": 1011082
   }
 ]

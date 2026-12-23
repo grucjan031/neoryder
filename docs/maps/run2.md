@@ -766,3 +766,7 @@ podniesienia rolety.
 
 Poprawki po sondzie gracza: szkło świetlika ma kolizję (podwójny skok ze zrywem wynosił na dach), a między donicą i ławką
 zostaje najwyżej 0,55 m, żeby gracz nie wszedł tam, gdzie wróg nie dojdzie (`tests/unit/mapSafeSpots.test.ts`).
+
+Druga dogrywka (23 grudnia 2026): motyw `mall` (cieplejsze światło otoczenia niż `neonStreet`), jaśniejsza tapeta `mall_wallpaper`,
+słupy z drewnianych lameli z cokołem i neonowym kapitelem w kolorze kondygnacji, dodatkowe lampy z tyłu parteru i na L2.
+Wcześniej te miejsca były niemal czarne. Znana wada: biegi schodów są gładkimi rampami bez stopni.
