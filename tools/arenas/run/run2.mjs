@@ -159,6 +159,8 @@ function escalator(k, x, yLow, zLow, zHigh) {
     visible: false,
   });
   const ramp = run.blocks[0];
+  // Pociski zatrzymuje siatka schodów ruchomych (szkło poręczy zostaje przezroczyste dla oka, nie dla kul).
+  ramp.bullets = false;
   const rx = ramp.rotation.x;
   const normal = { y: Math.cos(rx), z: Math.sin(rx) };
   const centre = {
@@ -176,6 +178,7 @@ function escalator(k, x, yLow, zLow, zHigh) {
       rotation: { ...ramp.rotation },
       material: 'metal',
       visible: false,
+      bullets: false,
     });
   for (const [end, direction] of [
     [from, -1],
@@ -186,6 +189,7 @@ function escalator(k, x, yLow, zLow, zHigh) {
       box(k, x + side * 1.1, end.y + 0.48, z, 0.2, 0.96, 0.6, 'metal', {
         visible: false,
         walkable: false,
+        bullets: false,
       });
   }
   deco(

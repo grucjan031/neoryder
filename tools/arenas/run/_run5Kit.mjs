@@ -11,6 +11,7 @@ import {
   spans,
 } from './_run3Kit.mjs';
 import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
+import { reserveWallPrints } from './_snapWalls.mjs';
 export const rooms = [
   ['Rejestracja', 'rejestracja', R(-10, 10, 20, 34), 4.8, 'warm'],
   ['Apteka i chłodnia', 'apteka', R(-28, -10, 20, 34), 4.8, 'green'],
@@ -522,7 +523,7 @@ export function cladding(k) {
       box(k, x, h / 2, z, w, h, d, 'metal', { visible: false });
   }
   wallArt(k, 'run5_mural', 0, 7.35, -37.78, 4.5, 3, 0);
-  const seen = obstacles(k);
+  const seen = reserveWallPrints(k, obstacles(k));
   // Szerszy zapas przy kryjówkach i spawnach: kapsuła musi się tam zmieścić.
   for (const s of [...k.hideSpots, ...k.arena.toRoom().spawnPoints]) {
     const q = s.position ?? s;

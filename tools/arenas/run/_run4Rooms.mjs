@@ -259,7 +259,6 @@ function buildRoomR3(k, p) {
   p.prop('off_office_planter', 14.2, 3.5, Y_L0, 0);
   p.prop('off_office_planter', 19.0, 6.0, Y_L0, 0);
   p.prop('off_office_printer', 14.8, 6.2, Y_L0, 0);
-  p.prop('off_filing_cabinet', 11.2, 5.8, Y_L0, 1);
 
   p.prop('off_acoustic_wall_panel', 13.9, 10.2, Y_L0, 1);
   p.prop('off_filing_cabinet', 14.25, 12.8, Y_L0, 1);
@@ -284,7 +283,6 @@ function buildRoomR3(k, p) {
   // Ściana wideo notowań giełdowych i panele na ścianie zachodniej R3 (X = +10.2).
   // Między portalem (z = 3) a zabudową schodów (z = 7) jest 4 m ściany.
   deco(k, 'off_conf_screen_wall', 10.2, 0.9, 5, Q, 0.92);
-  deco(k, 'off_whiteboard_wall', 10.2, 1.05, 27.5, Q);
   deco(k, 'city_ad_screen', 10.2, 1.2, 20.8, Q);
   deco(k, 'wh_wall_terminal', 10.2, 1.2, 19.35, Q);
   box(k, 10.24, 3.65, 14.0, 0.08, 0.08, 30.8, 'light_panel', {
@@ -479,7 +477,7 @@ function buildRoomR4(k, p) {
   p.prop('off_office_planter', -13.5, 6.4, Y_L1, 0);
   p.prop('off_office_planter', -11.8, -5.5, Y_L1, 1);
   p.prop('off_office_planter', -28.8, -9.5, Y_L1, 1);
-  p.prop('off_filing_cabinet', -13.5, -10.8, Y_L1, 0);
+  p.prop('off_filing_cabinet', -28.2, -11.3, Y_L1, 0);
 
   deco(k, 'off_conf_screen_wall', -15.5, Y_L1 + 0.9, -11.8, 0);
   deco(k, 'off_whiteboard_wall', -25.0, Y_L1 + 1.05, -11.8, 0);
@@ -715,7 +713,7 @@ function buildRoomR10(k, p) {
   p.prop('off_lounge_sofa', -15.0, -39.5, Y_L2, 0);
   p.prop('off_lounge_sofa', -15.0, -30.5, Y_L2, 2);
   p.prop('mall_kurogane_display', -22.2, -35.0, Y_L2, 1);
-  p.prop('lab_classified_cabinet', -11.2, -29.2, Y_L2, 2);
+  p.prop('lab_classified_cabinet', -11.7, -29.2, Y_L2, 2);
   p.prop('off_office_planter', -9.2, -39.5, Y_L2, 0);
   p.prop('off_office_planter', -9.2, -30.5, Y_L2, 0);
   p.prop('off_office_planter', -21.2, -39.8, Y_L2, 0);

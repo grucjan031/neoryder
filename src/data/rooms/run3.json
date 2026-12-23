@@ -17759,12 +17759,12 @@
       "kind": "neon",
       "position": {
         "x": -18,
-        "y": 4.24,
+        "y": 4.18,
         "z": 14.21
       },
       "size": {
-        "h": 0.85,
-        "w": 1.7
+        "h": 0.72,
+        "w": 1.44
       },
       "texture": "lab_black_archive",
       "tint": "#fff1d6",
@@ -17775,12 +17775,12 @@
       "kind": "neon",
       "position": {
         "x": 18,
-        "y": 4.24,
+        "y": 4.18,
         "z": 14.21
       },
       "size": {
-        "h": 0.85,
-        "w": 1.7
+        "h": 0.72,
+        "w": 1.44
       },
       "texture": "lab_prototype_armory",
       "tint": "#8a5cff",

@@ -139,7 +139,8 @@ export function snapToWalls(k, { skip = [], keep = [] } = {}) {
         continue;
       const yaw = item.rotation?.y ?? item.yaw ?? 0;
       const back = [-Math.sin(yaw), -Math.cos(yaw)];
-      const axis = Math.abs(back[0]) > 0.99 ? 0 : Math.abs(back[1]) > 0.99 ? 2 : -1;
+      const axis =
+        Math.abs(back[0]) > 0.99 ? 0 : Math.abs(back[1]) > 0.99 ? 2 : -1;
       if (axis < 0) continue;
       const sign = Math.sign(back[axis / 2]);
       const side = 2 - axis;
@@ -167,9 +168,13 @@ export function snapToWalls(k, { skip = [], keep = [] } = {}) {
       );
       const front = Math.min(
         Infinity,
-        ...walls.map(({ box: b }) =>
-          sign > 0 ? box.min[axis] - b.max[axis] : b.min[axis] - box.max[axis],
-        ).filter((d) => d > -0.05),
+        ...walls
+          .map(({ box: b }) =>
+            sign > 0
+              ? box.min[axis] - b.max[axis]
+              : b.min[axis] - box.max[axis],
+          )
+          .filter((d) => d > -0.05),
       );
       if (front < 0.9)
         log(
@@ -244,4 +249,27 @@ export function snapToWalls(k, { skip = [], keep = [] } = {}) {
     }
     return { blocks, decor };
   });
+}
+
+/**
+ * Dopisuje do `seen` (z `obstacles()`) naklejki i szyldy ścienne z głębokością modułu boazerii.
+ * `obstacles()` daje im 10 cm, więc moduł odsunięty od ściany potrafił stanąć przed plakatem.
+ */
+export function reserveWallPrints(k, seen, depth = 0.8) {
+  for (const d of [...k.decals, ...k.signs]) {
+    if (d.surface === 'floor' || !d.size || d.kind === 'holo') continue;
+    const { x, y, z } = d.position;
+    const flat = Math.abs(Math.sin(d.yaw ?? 0)) < 0.5;
+    const hx = (flat ? d.size.w : depth) / 2,
+      hz = (flat ? depth : d.size.w) / 2;
+    seen.things.push({
+      x0: x - hx,
+      x1: x + hx,
+      y0: y - d.size.h / 2,
+      y1: y + d.size.h / 2,
+      z0: z - hz,
+      z1: z + hz,
+    });
+  }
+  return seen;
 }

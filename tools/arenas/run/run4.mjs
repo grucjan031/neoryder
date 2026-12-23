@@ -4,6 +4,7 @@
 // Projekt: docs/maps/run4.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run4Rooms.mjs';
 import { SPAWNS, dress, mechanisms, panelling } from './_run4Dress.mjs';
 import {
@@ -525,6 +526,7 @@ export default function generate() {
   });
   mechanisms(k);
   panelling(k);
+  snapToWalls(k);
   k.finish({
     points: [
       ['A', 0, Y_L0, 2],

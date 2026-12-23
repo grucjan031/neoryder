@@ -1238,7 +1238,7 @@ function fittings(k) {
   ])
     box(k, x, h / 2, z, w, h, d, 'metal', { visible: false, walkable: false });
   poster(k, 'robot', 12.6, 5.3, 13.73, Math.PI, 1.8);
-  poster(k, 'helmet', 13.6, 2.2, -37.98, 0);
+  poster(k, 'helmet', 13.0, 2.2, -37.98, 0);
 }
 
 /** Świetliki: chłodna poświata nocy tnie bursztyn lamp wysokiego składowania. */

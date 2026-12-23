@@ -180,16 +180,17 @@ function groundFloor(k, p) {
   // Ośmioboczna misa (1 m) i smukła rzeźba: jedno pudło stawiało niewidzialną ścianę nad wodą.
   const ring = 2.65,
     basin = 0.97,
-    ghost = { visible: false, walkable: false };
-  p.prop('mall_fountain', 0, 0, 0, 0, { size: vec(6.4, basin, ring), position: vec(0, basin / 2, 0) });
-  box(k, 0, basin / 2, 0, ring, basin, 6.4, 'metal', ghost);
-  for (const turn of [-1, 1])
+    // Pociski zatrzymuje siatka fontanny; te bryły są tylko dla ciał.
+    ghost = { visible: false, walkable: false, bullets: false };
+  p.prop('mall_fountain', 0, 0, 0, 0, {
+    size: vec(2, dims('mall_fountain').h, 2),
+  });
+  for (const turn of [0, 1, 2, 3])
     box(k, 0, basin / 2, 0, 6.4, basin, ring, 'metal', {
       ...ghost,
       rotation: vec(0, (turn * PI) / 4, 0),
     });
   box(k, 0, 1.5, 0, 2.9, 1.1, 2.9, 'metal', ghost);
-  box(k, 0, 2.7, 0, 2, 1.4, 2, 'metal', ghost);
   p.prop('mall_bench', 0, -5.2);
   p.prop('mall_bench', 0, 5.2);
   p.prop('mall_bench', 5.2, 0, 0, 1);

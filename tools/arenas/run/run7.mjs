@@ -5,6 +5,7 @@
 // Projekt: docs/maps/run7.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run7Rooms.mjs';
 import { SPAWNS, dress, garden, mechanisms, panelling } from './_run7Dress.mjs';
 import {
@@ -548,6 +549,7 @@ export default function generate() {
   garden(k, placer);
   mechanisms(k);
   panelling(k);
+  snapToWalls(k);
   k.finish({
     points: [
       ['A', 0, Y_L0, -6],

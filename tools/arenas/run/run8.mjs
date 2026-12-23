@@ -7,6 +7,7 @@
 // Projekt: docs/maps/run8.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run8Rooms.mjs';
 import {
   CIVILIANS,
@@ -525,6 +526,7 @@ export default function generate() {
   helios(k);
   mechanisms(k);
   panelling(k);
+  snapToWalls(k);
   k.finish({
     points: [
       ['A', 0, Y_L0, 14],

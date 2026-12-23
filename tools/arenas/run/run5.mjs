@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 import { createPlacer } from './_run3Kit.mjs';
 import { atrium, cladding, interiors, rooms, shell } from './_run5Kit.mjs';
 import { furnish } from './_run5Rooms.mjs';
@@ -108,6 +109,7 @@ export default function generate() {
     })),
   });
   cladding(k);
+  snapToWalls(k);
   k.finish({
     points: [
       ['A', 0, 0, 12],
