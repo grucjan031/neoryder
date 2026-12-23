@@ -337,7 +337,6 @@ export function studio(k) {
     hull(k, x, 0, z, 0.6, 2.4, 0.6);
   }
   k.deco('tv_crane', 4.3, 0, -3.4, -2.4);
-  hull(k, 4.3, 0, -3.4, 1.4, 1.3, 1.4);
   prop(k, 'tv_monitor_cart', -6.2, -8.6, 0, 2);
   curtains(k, [
     [-17.74, -15.2, 1],
@@ -435,7 +434,6 @@ export function technical(k) {
   prop(k, 'mall_clothes_rack_amber', 8.58, 17.0, 0, 1);
   prop(k, 'lab_locker_bank', 17.64, 8.1, 0, -1);
   prop(k, 'bw_stn_luggage_cart', 14, 15.6, 0, 0.5);
-  deco(k, 'off_acoustic_wall_panel', 17.74, 0.7, 11, -Q);
   prop(k, 'off_executive_desk', 11.3, 5.4);
   // Plakaty nad stanowiskiem wydania oraz kuframi ekipy.
   show(k, 'quiz', 10.35, 2.42, 4.4, 0, 1.8);

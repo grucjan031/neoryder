@@ -76,9 +76,9 @@ export const SET_PIECES = [
  */
 export const CIVILIANS = [
   // C1: R2 Hala Reaktora — Zachód (y = 0.00 m)
-  { id: 'scientist', position: vec(-10.5, Y_L0, 0.0), yaw: 0.0 },
+  { id: 'scientist', position: vec(-11.0, Y_L0, 1.3), yaw: 0.0 },
   // C2: R2 Hala Reaktora — Wschód (y = 0.00 m)
-  { id: 'scientist', position: vec(10.5, Y_L0, 0.0), yaw: 3.14 },
+  { id: 'scientist', position: vec(11.0, Y_L0, 1.3), yaw: 3.14 },
   // C3: R4 Laboratorium Plazmy — N (y = 0.00 m)
   { id: 'scientist', position: vec(-29.0, Y_L0, -15.0), yaw: 1.57 },
   // C4: R4 Laboratorium Plazmy — S (y = 0.00 m)
@@ -268,10 +268,11 @@ function decalsAndEasterEggs(k) {
     '#ffffff',
     0.75,
   );
-  // 2. Żółto-czarne pasy ostrzegawcze wokół podstawy Tokamaka (R = 9.7 m oraz R = 15.5 m) w Hali Reaktora R2 oraz w R4, R5 i R6.
+  // 2. Żółto-czarne pasy ostrzegawcze wokół podstawy Tokamaka (R = 10.7 m oraz R = 15.5 m) w Hali Reaktora R2 oraz w R4, R5 i R6.
   for (let i = 0; i < 8; i++) {
+    if (i % 4 === 2) continue; // tu stoją słupki reaktora
     const a = (i * PI) / 4;
-    const r = 9.75;
+    const r = 10.7;
     mark(
       k,
       'fus_floor_magnetic_hazard',
@@ -521,29 +522,32 @@ function signage(k) {
   const neon = (texture, x, y, z, w, yaw) =>
     k.neon(texture, x, y, z, w, w / 2, yaw, '#ffffff', 0);
 
+  // Szyldy mieszczą się między ościeżnicą (3,6 m) a spodem galerii (4,4 m); większe wchodziły w płytę.
   // R1 / R2: nad Portalem Głównym do Hali Reaktora (Z = +22, X = 0)
   neon('fus_helios_reactor_hall', 0, Y_L0 + 4.12, 22.22, 1.16, 0);
-  neon('fus_helios_reactor_hall', 0, Y_L0 + 4.27, 21.78, 1.8, PI);
+  neon('fus_helios_reactor_hall', 0, Y_L0 + 4.2, 21.78, 1.5, PI);
 
   // R3 Sterownia Główna (nad portalami z Galerii Północnej G1-N, Z = -22, y = +4.8 m)
-  neon('fus_main_control_room', -18.0, Y_G1 + 4.25, -21.78, 1.72, 0);
-  neon('fus_main_control_room', 3.0, Y_G1 + 4.25, -21.78, 1.72, 0);
+  neon('fus_main_control_room', -18.0, Y_G1 + 4.2, -21.78, 1.5, 0);
+  neon('fus_main_control_room', 3.0, Y_G1 + 4.2, -21.78, 1.5, 0);
 
+  // R4–R7: galeria G1 (spód 4,4 m) biegnie wzdłuż tej samej ściany co portale, więc szyld musi zmieścić
+  // się między nadprożem (3,8 m) a jej spodem; szeroki 1,5 m wchodziłby w płytę galerii.
   // R4 Laboratorium Fizyki Plazmy (X = -22, nad portalami Z = -14 i Z = -3)
-  neon('fus_plasma_lab', -21.78, Y_L0 + 4.29, -14.0, 1.88, Q);
-  neon('fus_plasma_lab', -21.78, Y_L0 + 4.29, -3.0, 1.88, Q);
+  neon('fus_plasma_lab', -21.78, Y_L0 + 4.085, -14.0, 1.1, Q);
+  neon('fus_plasma_lab', -21.78, Y_L0 + 4.085, -3.0, 1.1, Q);
 
   // R5 Magazyn Paliwa Fuzyjnego Deuter / Tryt (X = -22, nad portalami Z = +5 i Z = +15)
-  neon('fus_fuel_storage_dt', -21.78, Y_L0 + 4.29, 5.0, 1.88, Q);
-  neon('fus_fuel_storage_dt', -21.78, Y_L0 + 4.29, 15.0, 1.88, Q);
+  neon('fus_fuel_storage_dt', -21.78, Y_L0 + 4.085, 5.0, 1.1, Q);
+  neon('fus_fuel_storage_dt', -21.78, Y_L0 + 4.085, 15.0, 1.1, Q);
 
   // R6 Hala Turbin i Wymienników Ciepła (X = +22, nad portalami Z = +3 i Z = +15)
-  neon('fus_turbine_exchanger_hall', 21.78, Y_L0 + 4.29, 3.0, 1.88, -Q);
-  neon('fus_turbine_exchanger_hall', 21.78, Y_L0 + 4.29, 15.0, 1.88, -Q);
+  neon('fus_turbine_exchanger_hall', 21.78, Y_L0 + 4.085, 3.0, 1.1, -Q);
+  neon('fus_turbine_exchanger_hall', 21.78, Y_L0 + 4.085, 15.0, 1.1, -Q);
 
   // R7 Serwerownia Diagnostyczna (X = +22, nad portalem Z = -14) oraz R8 Biuro Kierownika Naukowego (Z = -22, X = +17)
-  neon('fus_quantum_diagnostics', 21.78, Y_L0 + 4.29, -14.0, 1.88, -Q);
-  neon('fus_quantum_diagnostics', 17.0, Y_G1 + 4.25, -21.78, 1.72, 0);
+  neon('fus_quantum_diagnostics', 21.78, Y_L0 + 4.085, -14.0, 1.1, -Q);
+  neon('fus_quantum_diagnostics', 17.0, Y_G1 + 4.2, -21.78, 1.5, 0);
 
   // Portal wyjścia ewakuacyjnego EXIT na północnej ścianie Sterowni Głównej R3 (X = -8.0, Y = +8.25, Z = -35.76).
   k.neon('arrow', -8, Y_G1 + 3.65, -35.78, 1.56, 0.78, 0, C.green, 0);

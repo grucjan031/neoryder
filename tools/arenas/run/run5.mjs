@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { createPlacer } from './_run3Kit.mjs';
 import { atrium, cladding, interiors, rooms, shell } from './_run5Kit.mjs';
@@ -110,6 +111,7 @@ export default function generate() {
   });
   cladding(k);
   snapToWalls(k);
+  fitBodies(k, { decor: ['run5_bench'] });
   k.finish({
     points: [
       ['A', 0, 0, 12],

@@ -7,6 +7,7 @@
 // Projekt: docs/maps/run8.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run8Rooms.mjs';
 import {
@@ -176,10 +177,10 @@ function structure(k, placer) {
     [-2, 2, Y_L0, Y_L0 + 3.2],
   ]);
   // Obudowa wnęki wejściowej entry.
-  solid(k, R(-2.4, -2, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
+  solid(k, R(-2.4, -1.99, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
     walkable: false,
   });
-  solid(k, R(2, 2.4, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
+  solid(k, R(1.99, 2.4, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
     walkable: false,
   });
   solid(k, R(-2.4, 2.4, 37, 37.4), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
@@ -527,6 +528,7 @@ export default function generate() {
   mechanisms(k);
   panelling(k);
   snapToWalls(k);
+  fitBodies(k, { decor: ['fus_telemetry_screen_wall', 'city_pipe_run'] });
   k.finish({
     points: [
       ['A', 0, Y_L0, 14],

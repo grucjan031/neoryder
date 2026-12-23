@@ -369,7 +369,7 @@ export function wear(c) {
     ['poster_torn1', 4.4, Z1 - 0.3, PI, 1.0, 1.0, 1.5],
     ['poster_torn2', X0 + 0.3, 27, PI / 2, 1.0, 1.0, 1.5],
     ['poster_torn3', X1 - 0.3, 21, -PI / 2, 1.0, 1.0, 1.5],
-    ['sticker_cluster', X0 + 0.3, -15, PI / 2, 0.9, 0.9, 1.5],
+    ['sticker_cluster', X0 + 0.3, -20.5, PI / 2, 0.9, 0.9, 1.5],
     ['poster_torn2', X1 - 0.3, 15, -PI / 2, 1.0, 1.0, 1.5],
     ['poster_torn1', 9, Z0 + 0.3, 0, 1.0, 1.0, 1.5],
     ['sticker_cluster', X1 - 0.3, -21, -PI / 2, 0.9, 0.9, 1.5],
@@ -591,6 +591,8 @@ export function fillWalls(c) {
       if (has) continue;
       // Środek między żebrami (co 6 m), nie na rogu przejścia.
       const mid = a + 3;
+      // Biegi schodów na antresolę zasłaniają ten odcinek.
+      if (axis === 'z' && at < 0 && mid === -15) continue;
       if (axis === 'x' && Math.abs(mid) < 4) continue;
       if (axis === 'x' && at < 0 && Math.abs(mid - 14) < 4) continue;
       wallDecal(

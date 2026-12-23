@@ -11,6 +11,7 @@ import {
 } from './_run6Kit.mjs';
 import { furnish, mechanisms } from './_run6Rooms.mjs';
 import { dress, city } from './_run6Dress.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 export { shots } from './_run6Dress.mjs';
 const WARM_LIGHT = '#fff1d6';
 // Ciepła baza świeci słabo i żarowo: mocna, prawie biała przepalała strop i posadzkę w białe owale.
@@ -98,6 +99,7 @@ export default function generate() {
       size: vec(4, 3, 1),
     })),
   });
+  fitBodies(k);
   k.finish({
     points: [
       ['A', 0, 0, 9.4],

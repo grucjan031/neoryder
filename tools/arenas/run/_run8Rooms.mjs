@@ -31,9 +31,9 @@ import {
 
 /**
  * Kolizja podstawy Tokamaka „Kurogane Helios-IV” w centrum Hali Reaktora R2 (§4.3 docs/maps/run8.md):
- * 1) Dolny cokół dywertora (y = 0.00..2.40 m, walkable: false): styczne segmenty postumentu.
- * 2) Centralna kolumna solenoidu (y = 2.40..9.60 m, walkable: false, visible: false):
- *    pionowy rdzeń `4.8 × 7.2 × 4.8 m` na `(0, 6.0, 0)`.
+ * 1) widoczny postument pod komorą (y = 0.00..2.40 m, r ≤ 6.5 m),
+ * 2) ukryte bryły ciał według wymiarów `FusionReactor`: fundament i dolny pierścień, cewki, komora,
+ *    solenoid i 6 słupków. Pociski zatrzymuje siatka `reactorShape`.
  */
 export function buildReactorBaseCollider(k, p) {
   p.reserve(R(-6.15, 6.15, -2.6, 2.6), Y_L0);
@@ -60,11 +60,38 @@ export function buildReactorBaseCollider(k, p) {
       }
   };
   tier(1.2, 2.4, [12, 8.6, 5], [2.5, 4.3, 6], MAT_SHIELD);
-  tier(0.12, 0.24, [12.24, 8.84, 5.16], [2.58, 4.42, 6.12], 'hazard');
-  box(k, 0, 6.0, 0, 4.8, 7.2, 4.8, MAT_SHIELD, {
-    visible: false,
-    walkable: false,
-  });
+  const body = (x, y0, y1, z, w, d, yaw) =>
+    box(k, x, (y0 + y1) / 2, z, w, y1 - y0, d, 'metal', {
+      visible: false,
+      walkable: false,
+      bullets: false,
+      rotation: { x: 0, y: yaw, z: 0 },
+    });
+  /** Walec z obróconych pudełek: `n` par ścianek stycznych do okręgu `r`. */
+  const drum = (r, y0, y1, n) => {
+    for (let i = 0; i < n; i++)
+      body(0, y0, y1, 0, 2 * r, 2 * r * Math.tan(PI / (2 * n)), (i * PI) / n);
+  };
+  /** Walec z osiowych pudełek: przy posadzce nawigacja wrogów bierze z obróconych brył ich obwiednię. */
+  const plinth = (r, y0, y1, n) => {
+    for (let i = 0; i < n; i++) {
+      const a = ((i + 0.5) * PI) / (2 * n);
+      body(0, y0, y1, 0, 2 * r * Math.cos(a), 2 * r * Math.sin(a), 0);
+    }
+  };
+  plinth(9.7, 0, 0.8, 13);
+  plinth(9.3, 0.8, 1.6, 9);
+  drum(7.55, 3.35, 6.5, 8);
+  drum(1.85, 2.4, 9.8, 4);
+  for (let i = 0; i < 6; i++) body(0, 1.6, 2.9, 0, 16.4, 0.8, (i * PI) / 6);
+  for (let i = 0; i < 12; i++) {
+    const a = (i * PI) / 6;
+    body(8.45 * Math.cos(a), 2.9, 7, -8.45 * Math.sin(a), 0.8, 0.8, a);
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = (i * PI) / 3;
+    body(10.3 * Math.cos(a), 0, 2, 10.3 * Math.sin(a), 1.05, 1.05, -a);
+  }
 }
 
 /** R1 — Szatnia i Śluza Dekontaminacyjna (L0, X ∈ [-12, 12], Z ∈ [22, 36], y = 0.0 m). */
@@ -106,19 +133,13 @@ function buildRoomR2(k, p) {
   // 1. Kolizja cokołu i solenoidu Tokamaka w (0, 0, 0) wraz z pasami ostrzegawczymi.
   buildReactorBaseCollider(k, p);
 
-  // 2. Bezpośrednie otoczenie podstawy reaktora (R = 6.4..8.5 m):
-  // 4 Transformatory Impulsowe `fus_pulse_transformer` (2.4 × 2.2 × 2.0 m) przy północnej i południowej podstawie cokołu
+  // 2. Otoczenie fundamentu reaktora (promień 9,6 m, słupki do 10,9 m):
+  // 4 Transformatory Impulsowe `fus_pulse_transformer` (2.4 × 2.2 × 2.0 m) przed fundamentem od północy i południa
   // (zostawiają 5.2 m czystej osi widoku X ∈ [-2.6, +2.6] ze spawnu R1 na Tokamak!)
-  p.prop('fus_pulse_transformer', -3.8, -7.2, Y_L0, 0);
-  p.prop('fus_pulse_transformer', 3.8, -7.2, Y_L0, 0);
-  p.prop('fus_pulse_transformer', -3.8, 7.2, Y_L0, 2);
-  p.prop('fus_pulse_transformer', 3.8, 7.2, Y_L0, 2);
-
-  // 4 Pancerne Skrzynie Rozdzielcze `fus_junction_box` (1.6 × 1.15 × 0.85 m) przy zachodniej i wschodniej podstawie cokołu.
-  p.prop('fus_junction_box', -7.4, -1.8, Y_L0, 1);
-  p.prop('fus_junction_box', -7.4, 1.8, Y_L0, 1);
-  p.prop('fus_junction_box', 7.4, -1.8, Y_L0, -1);
-  p.prop('fus_junction_box', 7.4, 1.8, Y_L0, -1);
+  p.prop('fus_pulse_transformer', -3.8, -11.2, Y_L0, 0);
+  p.prop('fus_pulse_transformer', 3.8, -11.2, Y_L0, 0);
+  p.prop('fus_pulse_transformer', -3.8, 11.2, Y_L0, 2);
+  p.prop('fus_pulse_transformer', 3.8, 11.2, Y_L0, 2);
 
   // 3. 8 tematycznych skupisk osłon na posadzce głównej L0 (y = 0.00 m) między wejściami a Tokamakiem:
   // --- Skupiska #1 (SW) i #2 (SE) przed portalami z R1/R5/R6 (poza spawnami #1 (-8,0,14) i #2 (8,0,14)): ---
@@ -158,16 +179,16 @@ function buildRoomR2(k, p) {
   p.prop('fus_diagnostic_console', 12.0, -0.8, Y_L0, -1);
   p.prop('fus_junction_box', -12.1, -3.75, Y_L0, 1);
   p.prop('fus_junction_box', 12.1, -3.75, Y_L0, -1);
-  p.prop('res_instrument_trolley', -9.2, -3.5, Y_L0, 0);
-  p.prop('res_instrument_trolley', 9.2, -3.5, Y_L0, 0);
+  p.prop('res_instrument_trolley', -10.7, -5.4, Y_L0, 0);
+  p.prop('res_instrument_trolley', 10.7, -5.4, Y_L0, 0);
   p.prop('fus_diagnostic_console', 0.0, -11.5, Y_L0, 0);
   p.prop('fus_diagnostic_console', 0.0, 11.5, Y_L0, 2);
 
   // --- Skupiska #7 (NW) i #8 (NE) przed Rampami #3/#4 i portalami do R4/R7 (poza spawnami #5 (-8,0,-13) i #6 (8,0,-13)): ---
   p.prop('fus_cryopump_unit', -10.8, -10.2, Y_L0, 0);
   p.prop('fus_cryopump_unit', 10.8, -10.2, Y_L0, 0);
-  p.prop('fus_junction_box', -4.2, -13.2, Y_L0, 1);
-  p.prop('fus_junction_box', 4.2, -13.2, Y_L0, -1);
+  p.prop('fus_junction_box', -4.2, -14.2, Y_L0, 1);
+  p.prop('fus_junction_box', 4.2, -14.2, Y_L0, -1);
   p.prop('fus_junction_box', -12.2, -15.0, Y_L0, 2);
   p.prop('fus_junction_box', 12.2, -15.0, Y_L0, 2);
   p.prop('fus_catwalk_railing', -11.2, -16.2, Y_L0, 0);
@@ -251,12 +272,11 @@ function buildRoomR2(k, p) {
   for (const x of [-13.5, -6.5, 0.0, 6.5, 13.5]) {
     overheadCableTray(k, x, 4.4, -20.6, 0, 0);
   }
-  for (const z of [-13.5, -6.0, 1.5]) {
-    overheadCableTray(k, -20.6, 4.4, z, Q, 0);
-    overheadCableTray(k, 20.6, 4.4, z, Q, 0);
-  }
+  // Koryta omijają portale, żeby nie zasłaniać szyldów sal.
+  for (const z of [-17.8, -8.5, 1.0]) overheadCableTray(k, -20.6, 4.4, z, Q, 0);
+  for (const z of [-17.8, -9.0, -1.5]) overheadCableTray(k, 20.6, 4.4, z, Q, 0);
 
-  for (const x of [-13.0, -5.0, 5.0, 13.0]) {
+  for (const x of [-13.0, -5.0, 7.0, 13.1]) {
     overheadCableTray(k, x, 9.2, -20.55, 0, 0);
   }
   for (const z of [-13.5, -5.0, 2.0]) {
@@ -299,7 +319,7 @@ function buildRoomR3(k, p) {
   // osłaniające kryjówki HS-05 (-20.5, 4.8, -34.5) w narożniku NW oraz HS-08 (4.5, 4.8, -34.5) w narożniku NE.
   p.prop('fus_quantum_server_rack', -20.8, -31.2, Y_G1, 1);
   p.prop('res_security_console', -20.5, -26.4, Y_G1, 1);
-  p.prop('lab_cryo_server_rack', -21.0, -23.4, Y_G1, 1);
+  p.prop('lab_cryo_server_rack', -21.0, -24.09, Y_G1, 1);
   p.prop('fus_quantum_server_rack', 3.6, -32.2, Y_G1, 0);
   p.prop('off_office_server_rack', 0.8, -34.8, Y_G1, 0);
   p.prop('fus_junction_box', -16.0, -34.6, Y_G1, 0);
@@ -346,7 +366,7 @@ function buildRoomR4(k, p) {
   p.prop('lab_centrifuge_bench', -26.2, -16.8, Y_L0, 0);
   p.prop('bw_lab_analyzer_bench', -28.0, -13.2, Y_L0, 0);
   p.prop('res_instrument_trolley', -24.8, -13.0, Y_L0, 1);
-  p.prop('lab_cryo_server_rack', -36.9, -7.2, Y_L0, 1);
+  p.prop('lab_cryo_server_rack', -36.9, -8.5, Y_L0, 1);
   p.prop('fus_diagnostic_console', -28.0, -4.4, Y_L0, 0);
   p.prop('lab_mainframe_console', -25.2, -2.0, Y_L0, 2);
   p.prop('lab_chem_fume_hood', -34.2, -0.95, Y_L0, 2);
@@ -447,7 +467,7 @@ function buildRoomR6(k, p) {
   // (w tym zachodni i południowo-zachodni kadr 07-corner-se wokół spawnu #9 (26, 0, 15)!):
   p.prop('fus_pulse_transformer', 24.3, 20.7, Y_L0, 2);
   p.prop('city_generator', 28.0, 17.6, Y_L0, 2);
-  p.prop('fus_cryopump_unit', 24.2, 11.2, Y_L0, 1);
+  p.prop('fus_cryopump_unit', 24.6, 11.2, Y_L0, 1);
   p.prop('fus_cryopump_unit', 34.5, -1.8, Y_L0, 0);
   p.prop('fus_capacitor_bank', 25.2, -2.2, Y_L0, 0);
   p.prop('lab_mainframe_console', 24.8, 7.8, Y_L0, 1);
@@ -553,7 +573,7 @@ function buildRoomR8(k, p) {
   p.prop('off_lounge_sofa', 20.2, -25.8, Y_G1, -1);
   p.prop('res_lounge_armchair', 20.2, -28.2, Y_G1, -1);
   p.prop('res_coffee_table_marble', 18.0, -25.8, Y_G1, 1);
-  p.prop('res_ficus_planter', 7.4, -23.5, Y_G1, 0);
+  p.prop('res_ficus_planter', 6.8, -22.85, Y_G1, 0);
   p.prop('fus_wall_power_busbar', 21.52, -33.4, Y_G1, -1);
 
   // 4. Tablica Schematu Zasilania Sztucznych Implantów Rezonansu `fus_whiteboard_equations` (3.2 × 1.75 × 0.18 m)

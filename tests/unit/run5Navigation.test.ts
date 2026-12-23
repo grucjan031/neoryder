@@ -102,8 +102,10 @@ it('na posadzce nie ma pustego kwadratu większego niż 8 m', () => {
       (b) =>
         !b.walkable &&
         !b.ceiling &&
-        b.visible !== false &&
-        b.size.y >= 0.8 &&
+        // Bryły z `fitBodies` dzielą model na warstwy, więc liczy się tylko ich wierzch.
+        (b.bullets === false
+          ? b.position.y + b.size.y / 2 > 0.8
+          : b.visible !== false && b.size.y >= 0.8) &&
         b.position.y - b.size.y / 2 <= 1.2 &&
         b.position.y + b.size.y / 2 > 0.8,
     )

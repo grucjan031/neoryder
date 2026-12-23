@@ -100,7 +100,7 @@ function train(k, p) {
       // Drzwi peronowe do wysokości dachu składu: niższą szybę dało się przeskoczyć i wypaść na tor.
       box(k, (hi + lo) / 2, 2.25, z, hi - lo, 2.3, 0.08, 'glass_clear');
       for (let x = lo; x < hi; x += 3)
-        box(k, Math.min(x + 0.04, hi - 0.04), 2.25, z, 0.08, 2.3, 0.14, 'trim');
+        box(k, Math.min(x + 0.05, hi - 0.05), 2.25, z, 0.08, 2.3, 0.14, 'trim');
       const side = z === -30 ? -1 : 1;
       box(
         k,
@@ -145,6 +145,7 @@ function train(k, p) {
     // Z dachu wagonu dało się przeskoczyć szybę i wypaść z tunelu poza mapę.
     box(k, Math.sign(x) * 30, 6.7, -27, 0.3, 6.6, 6, 'metal', {
       visible: false,
+      bullets: false,
     });
   }
 }
@@ -421,10 +422,17 @@ export function furnish(k, p) {
     [-28, -10, 1],
     [-28, -5, 1],
     [-28, 1, 1],
-    [-25, -12],
+    [-24.3, -12],
     [-16, -12],
     [-11.55, -12.6],
   ]);
+  // Szpara za kapsułami: gracz spadał w nią z góry i nie mógł wyjść.
+  for (const z of [-10, -5, 1])
+    box(k, -29.46, 1.3, z, 0.72, 2.6, 2.4, 'metal', {
+      visible: false,
+      walkable: false,
+      bullets: false,
+    });
   row(
     'waiting_seats',
     [-23, -17, -12.5].flatMap((x) =>
