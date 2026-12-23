@@ -51,7 +51,9 @@
     "turbineSteam": "Upuść parę z turbin",
     "moriCoffee": "Przeszukaj regał doktora Moriego",
     "pendulum": "Zerwij linę wahadła",
-    "lasersOn": "Włącz lasery"
+    "lasersOn": "Włącz lasery",
+    "pool": "Puść prąd w kałużę",
+    "generator": "Zgaś agregat"
   },
   "messages": {
     "vaneSafe": "Sejf Vane’a: kod 0451. Pułkownik czyta klasykę.",

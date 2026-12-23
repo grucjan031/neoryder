@@ -51,7 +51,9 @@
     "turbineSteam": "Release turbine steam",
     "moriCoffee": "Search Dr Mori’s shelf",
     "pendulum": "Snap the pendulum cable",
-    "lasersOn": "Turn lasers on"
+    "lasersOn": "Turn lasers on",
+    "pool": "Electrify the pool",
+    "generator": "Kill the generator"
   },
   "messages": {
     "vaneSafe": "Vane’s safe: code 0451. The Colonel reads the classics.",

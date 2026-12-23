@@ -56,6 +56,15 @@ const copy = (s: EnemySnapshot): EnemySnapshot => ({
 type DashPattern = Extract<BossPattern, { kind: 'dash' }>;
 type BlinkPattern = Extract<BossPattern, { kind: 'blink' }>;
 type LineKind = 'deflect' | 'knocked' | 'parried';
+/** Wzorce sięgające celu na skale albo pomoście (`approach.highM`): bez nich byłoby tam bezpiecznie. */
+const HIGH_PATTERNS: ReadonlySet<BossPattern['kind']> = new Set([
+  'fan',
+  'summon',
+  'rain',
+  'blink',
+  'throw',
+  'split',
+]);
 type DuelKind = 'combo' | 'dash' | 'blink' | 'rain' | 'spin' | 'throw' | 'swap';
 
 type BossMinion = Pick<Enemy, 'id' | 'removed'> & {
@@ -504,12 +513,7 @@ export class Boss implements Enemy {
         distance > (pattern.maxRangeM ?? Infinity)
       )
         return false;
-      if (
-        this.targetHigh() &&
-        pattern.kind !== 'fan' &&
-        pattern.kind !== 'summon'
-      )
-        return false;
+      if (this.targetHigh() && !HIGH_PATTERNS.has(pattern.kind)) return false;
     }
     if (pattern.kind === 'gridHack') return this.teleportMarkers().length > 0;
     if (pattern.kind === 'summon' || pattern.kind === 'swarm')

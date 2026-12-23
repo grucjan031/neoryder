@@ -11,7 +11,6 @@ import {
   Material,
   Mesh,
   MeshBasicMaterial,
-  PointLight,
   RingGeometry,
   SkinnedMesh,
   SphereGeometry,
@@ -21,6 +20,7 @@ import {
 import type { AnimationAction, Object3D } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { EventBus } from '../core/events';
+import { reserveSteadyLights, SteadyLight } from './steadyLights';
 import { tuning } from '../core/tuning';
 import type { BossPattern } from '../enemies/enemySchema';
 import { loadEnemyModel } from '../enemies/enemyView';
@@ -85,7 +85,7 @@ function mapTime(t: number, anchors: readonly (readonly [number, number])[]) {
 class BladeRig {
   readonly blade = new Group();
   readonly trail: Mesh<BufferGeometry, MeshBasicMaterial>;
-  private readonly light: PointLight;
+  private readonly light: SteadyLight;
   private readonly base: Vector3[] = [];
   private readonly tip: Vector3[] = [];
   private level = 0;
@@ -135,9 +135,7 @@ class BladeRig {
       mesh.name = name;
       this.blade.add(mesh);
     }
-    this.light = new PointLight(k.bladeColor, 0, k.bladeLightRangeM, 2);
-    this.light.position.y = 0.4;
-    this.blade.add(this.light);
+    this.light = new SteadyLight(k.bladeColor, k.bladeLightRangeM);
     this.blade.visible = false;
 
     const geometry = own(new BufferGeometry());
@@ -175,7 +173,17 @@ class BladeRig {
     this.flash = 1;
   }
 
-  update(dt: number, lit: boolean, shown: boolean, swinging: boolean): void {
+  release(): void {
+    this.light.release();
+  }
+
+  update(
+    dt: number,
+    lit: boolean,
+    shown: boolean,
+    swinging: boolean,
+    scene: Object3D | null,
+  ): void {
     const k = tuning.render.twin;
     const rate = dt / k.bladeIgniteS;
     this.level = Math.max(0, Math.min(1, this.level + (lit ? rate : -rate)));
@@ -187,10 +195,15 @@ class BladeRig {
       k.bladeLengthM * this.level,
       1 + this.flash * 0.6,
     );
-    this.light.intensity = this.blade.visible
-      ? k.bladeLightIntensity * this.level * flicker * (1 + this.flash)
-      : 0;
     this.blade.updateWorldMatrix(true, false);
+    this.light.update(
+      scene,
+      this.blade,
+      0.4,
+      this.blade.visible
+        ? k.bladeLightIntensity * this.level * flicker * (1 + this.flash)
+        : 0,
+    );
     const base = this.v.set(0, 0.12, 0).applyMatrix4(this.blade.matrixWorld);
     const tip = this.w.set(0, 1, 0).applyMatrix4(this.blade.matrixWorld);
     const lastTip = this.tip[0];
@@ -625,8 +638,11 @@ export class TwinView {
       s.state !== 'dead' && s.duel?.kind === 'throw' && s.state === 'swing';
     const both = p?.kind === 'throw' && p.count >= 2;
     const swinging = s.state === 'swing';
-    this.left.update(dt, lit, !hidden && !(thrown && both), swinging);
-    this.right.update(dt, lit, !hidden && !thrown, swinging);
+    const scene = this.root.parent;
+    // Dwa ostrza bossa i dwa jego połowy: komplet świateł od pierwszej klatki.
+    if (scene && !this.echo) reserveSteadyLights(scene, 4);
+    this.left.update(dt, lit, !hidden && !(thrown && both), swinging, scene);
+    this.right.update(dt, lit, !hidden && !thrown, swinging, scene);
   }
 
   private renderGhosts(s: EnemySnapshot, dt: number): void {
@@ -808,6 +824,8 @@ export class TwinView {
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
     this.mixer?.stopAllAction();
+    this.left.release();
+    this.right.release();
     this.marks.dispose();
     for (const g of this.ghosts) g.root.removeFromParent();
     for (const m of this.fadeMaterials) m.dispose();

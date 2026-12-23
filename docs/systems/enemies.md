@@ -908,8 +908,9 @@ model `enemy_goliat.glb` z `tools/models/goliat.py`.
 
 - Ciosy i kule (`friendlyFire`) ranią też żołnierzy, a ogień ich podpala.
 - `boss.escort`: obstawa od początku walki. `boss.approach`: bieg do celu między wzorcami, omija
-  przeszkody. Gdy cel stoi wyżej niż `highM` (pomost), boss odchodzi na `retreatM` i tylko rzuca
-  ogniem albo wzywa wsparcie.
+  przeszkody. Gdy cel stoi wyżej niż `highM` (pomost, szczyt skały), boss odchodzi na `retreatM`
+  i używa tylko wzorców, które tam sięgają: `fan`, `summon`, `rain`, `blink`, `throw`, `split`.
+  Każda faza bossa z `highM` musi mieć co najmniej jeden z nich (`bossDuelRooms.test.ts`).
 - `minRangeM`/`maxRangeM` ograniczają odległość, z której wzorzec może się zacząć.
 
 ## Kontrola modeli CC0 w 30 sekund
