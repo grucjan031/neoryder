@@ -568,6 +568,29 @@ function vip(k) {
       'dc_velvet_upholstery',
       { walkable: false },
     );
+    // Oprawa pikowanej ściany: mosiężne pilastry, listwa i ciepła linia światła nad kanapą.
+    for (const dz of [-3.7, -1.85, 1.85, 3.7])
+      box(
+        k,
+        19.67,
+        VIP_Y + roomH / 2,
+        mid + dz,
+        0.06,
+        roomH,
+        0.09,
+        'vlt_brass',
+        {
+          walkable: false,
+        },
+      );
+    for (const [h, mat] of [
+      [1.32, 'vlt_brass'],
+      [2.95, 'vlt_brass'],
+      [2.88, 'neon_amber'],
+    ])
+      box(k, 19.67, VIP_Y + h, mid, 0.05, 0.05, 7.6, mat, { walkable: false });
+    k.deco('dc_cocktail_table', 14.4, VIP_Y, mid - 2.9);
+    hit(k, 14.4, VIP_Y, mid - 2.9, 0.8, 1.1, 0.8);
     // Strop loży z fioletową linią.
     box(
       k,
@@ -651,6 +674,23 @@ function vip(k) {
   k.deco('dc_sound_wave', 16.4, VIP_Y + 0.7, -13.85, 0);
   k.deco('res_wall_art_triptych', 16.4, VIP_Y + 1.1, 3.74, 0);
   k.deco('res_wall_art_triptych', 16.4, VIP_Y + 1.1, -5.74, Math.PI);
+  // Loża środkowa: prywatny bar naprzeciw akwarium.
+  k.deco('dc_back_bar', 16.6, VIP_Y, 3.09, Math.PI);
+  hit(k, 16.6, VIP_Y, 3.09, 4, 3.3, 0.52);
+  box(k, 16.2, VIP_Y + 0.52, 1.95, 2.8, 1.04, 0.5, 'dc_black_lacquer');
+  box(k, 16.2, VIP_Y + 1.07, 1.95, 3, 0.06, 0.66, 'res_nero_marble', {
+    walkable: false,
+  });
+  box(k, 16.2, VIP_Y + 0.12, 1.69, 2.8, 0.04, 0.02, 'neon_amber', {
+    walkable: false,
+  });
+  k.deco('dc_bar_clutter', 16.6, VIP_Y + 1.1, 1.95);
+  for (const x of [15.3, 16.2, 17.1]) k.deco('dc_bar_stool', x, VIP_Y, 1.35);
+  k.light(16.2, VIP_Y + 2.3, 1.5, COLOR.warm, 13, 5.5, {
+    floorY: VIP_Y,
+    groundGlow: false,
+    visibleFrom: { x0: 8, x1: 20, z0: -7, z1: 5 },
+  });
   // Światła lóż: ciepłe w 1 i 3, fioletowe w 2.
   for (const [{ z0, z1 }, c] of VIP_ROOMS.map((r, i) => [
     r,
@@ -829,7 +869,33 @@ function backstage(k) {
   hit(k, 19.4, 0, -22.9, 1.08, 1.65, 2.4);
   k.deco('brk_uniform_shelf', 11.6, 0, -19.95, Math.PI);
   hit(k, 11.6, 0, -19.95, 2.4, 2.1, 0.58);
-  k.light(15, 2.8, -22.6, COLOR.amber, 24, 9, { floorY: 0 });
+  // Zaplecze baru i sprzętu: alkohol i kartony pod ścianą, warsztat techniczny, zapas nagłośnienia.
+  k.deco('dc_bottle_shelf', 15.1, 0, -25.76);
+  hit(k, 15.1, 0, -25.76, 4, 2.43, 0.42);
+  k.deco('trm_parcel_shelf', 10.48, 0, -22, Q);
+  hit(k, 10.48, 0, -22, 0.6, 2.2, 2.42);
+  k.deco('kz_tool_wall', 18, 1.35, -19.89, Math.PI, 0.9);
+  k.deco('brk_fridge', 17.05, 0, -20.1, Math.PI);
+  hit(k, 17.05, 0, -20.1, 1.4, 2.1, 0.86);
+  k.deco('dc_speaker', 10.75, 0, -25.4, 0.6);
+  hit(k, 10.75, 0, -25.4, 1.2, 2.4, 1.2);
+  k.deco('trm_floor_frame', 14.6, 0.004, -22.6);
+  k.deco('trm_tool_cart', 14.6, 0, -22.6, 0.5);
+  hit(k, 14.6, 0, -22.6, 0.8, 1.06, 0.7);
+  k.deco('trm_duct', 13, LOW_H, -23.6);
+  k.deco('trm_duct', 17, LOW_H, -23.6);
+  for (const [x, z, w, d] of [
+    [15, -25.97, 9.7, 0.05],
+    [19.97, -22.75, 0.05, 6.2],
+    [10.18, -22.75, 0.05, 6.2],
+  ]) {
+    box(k, x, 0.6, z, w, 1.2, d, 'dc_black_lacquer', { walkable: false });
+    box(k, x, 1.22, z, w + 0.02, 0.05, d + 0.02, 'neon_amber', {
+      walkable: false,
+    });
+  }
+  box(k, 15, LOW_H - 0.04, -21.8, 3.6, 0.06, 0.24, 'light_panel', overhead);
+  k.light(15, 2.8, -21.8, COLOR.warm, 30, 9, { floorY: 0 });
 
   // Korytarz do wyjścia: niskie osłony i oświetlenie.
   for (const [x, z] of [
