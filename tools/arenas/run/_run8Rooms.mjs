@@ -336,6 +336,8 @@ function buildRoomR4(k, p) {
   p.prop('fus_plasma_test_chamber', -35.4, -17.5, Y_L0, 1);
   p.prop('fus_plasma_test_chamber', -35.4, -3.8, Y_L0, 1);
   p.prop('fus_plasma_test_chamber', -26.2, -20.5, Y_L0, 0);
+  // Zapasowy segment torusa na stojaku montażowym.
+  p.prop('run8_segment', -25.6, -6.7, Y_L0, 1);
   p.prop('lab_anomaly_containment_pod', -24.6, -10.4, Y_L0, 0);
 
   // Stoły laboratoryjne z oscyloskopami `lab_centrifuge_bench`, analizator `bw_lab_analyzer_bench`, wózek `res_instrument_trolley`,
@@ -443,7 +445,7 @@ function buildRoomR6(k, p) {
 
   // Bogata aparatura energetyczna, kriopompy, bank kondensatorów, agregat, konsole i palety wypełniające Halę Turbin
   // (w tym zachodni i południowo-zachodni kadr 07-corner-se wokół spawnu #9 (26, 0, 15)!):
-  p.prop('fus_pulse_transformer', 25.4, 20.0, Y_L0, 2);
+  p.prop('fus_pulse_transformer', 24.3, 20.7, Y_L0, 2);
   p.prop('city_generator', 28.0, 17.6, Y_L0, 2);
   p.prop('fus_cryopump_unit', 24.2, 11.2, Y_L0, 1);
   p.prop('fus_cryopump_unit', 34.5, -1.8, Y_L0, 0);
@@ -501,7 +503,7 @@ function buildRoomR7(k, p) {
   p.prop('fus_junction_box', 35.2, -14.4, Y_L0, -1);
   p.prop('fus_wall_power_busbar', 30.0, -21.52, Y_L0, 0);
   p.prop('fus_wall_power_busbar', 37.52, -10.2, Y_L0, -1);
-  p.prop('fus_wall_pipe_manifold', 35.0, -4.48, Y_L0, 2);
+  p.prop('fus_wall_pipe_manifold', 35.75, -4.48, Y_L0, 2);
   p.prop('fus_shield_wall_panel', 25.5, -21.58, Y_L0, 0);
   deco(k, 'fus_telemetry_screen_wall', 37.66, Y_L0 + 1.1, -14.75, -Q);
   deco(k, 'fus_telemetry_screen_wall', 25.0, Y_L0 + 1.1, -4.35, Math.PI);

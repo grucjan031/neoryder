@@ -26,14 +26,17 @@ export const SLAB = 0.4;
 export const WALL_T = 0.4;
 
 /** Materiały wykończeniowe luksusowej rezydencji Pułkownika Kurogane Arms (F-03, §4.3.A). */
-export const MAT_CONCRETE = 'res_arch_concrete';
-export const MAT_WALNUT = 'res_dark_walnut';
-export const MAT_MARBLE = 'res_nero_marble';
-export const MAT_CARPET = 'res_plush_carpet';
+export const MAT_CONCRETE = 'run7_concrete';
+export const MAT_WALNUT = 'run7_floor';
+export const MAT_MARBLE = 'run7_stone';
+export const MAT_CARPET = 'run7_carpet';
+export const MAT_SHOJI = 'run7_wall'; // Papierowe ściany z bambusem w salonach
+export const MAT_JADE = 'run7_jade'; // Jadeitowy marmur basenu i spa
+export const MAT_TATAMI = 'run7_tatami'; // Maty w sypialni i bibliotece
 export const MAT_GLASS = 'glass_clear';
-export const MAT_BUNKER = 'lab_bunker_concrete';
+export const MAT_BUNKER = 'run7_bunker';
 export const MAT_GRANITE = 'off_polished_granite';
-export const MAT_WOOD_SLAT = 'off_wood_slat_wall';
+export const MAT_WOOD_SLAT = 'run7_slat';
 export const MAT_CEIL = MAT_CONCRETE;
 export const MAT_INLAY = 'mall_terrazzo_inlay';
 export const MAT_GRATING = 'steel_grating';
@@ -109,8 +112,8 @@ export function deck(k, rect, y, material, thickness = SLAB, opts = {}) {
 }
 
 /** Cienki dywan z orzechową bordiurą, bez stopnia na trasie ruchu. */
-export function rug(k, x, z, y, w, d) {
-  box(k, x, y - 0.013, z, w, 0.04, d, MAT_CARPET, { walkable: true });
+export function rug(k, x, z, y, w, d, material = MAT_CARPET) {
+  box(k, x, y - 0.013, z, w, 0.04, d, material, { walkable: true });
   for (const side of [-1, 1]) {
     box(
       k,
@@ -509,7 +512,7 @@ function wallFinishes(k, axis, at, a, b, y, thickness) {
           ? MAT_WOOD_SLAT
           : stone
             ? MAT_MARBLE
-            : MAT_WALNUT;
+            : MAT_SHOJI;
       const strip = (from, to, height, h, depth, material, offset = 0) =>
         box(
           k,
@@ -527,7 +530,8 @@ function wallFinishes(k, axis, at, a, b, y, thickness) {
       // Ciemna wnęka i cofnięta ciepła listwa nad panelami na wysokości oczu.
       strip(lo, hi, 3.26, 0.16, 0.06, 'trim');
       strip(lo + 0.06, hi - 0.06, 3.24, 0.035, 0.025, 'light_panel', 0.034);
-      const pitch = technical ? 1.8 : stone ? 2.0 : 1.2;
+      // Papierowe ściany mają własne słupki w teksturze.
+      const pitch = technical ? 1.8 : stone ? 2.0 : 99;
       for (let c = lo + 0.12; c < hi - 0.08; c += pitch)
         strip(
           c - 0.025,

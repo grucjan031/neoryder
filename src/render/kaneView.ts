@@ -13,7 +13,6 @@ import {
   Material,
   Mesh,
   MeshBasicMaterial,
-  PointLight,
   RingGeometry,
   SkinnedMesh,
   SphereGeometry,
@@ -23,6 +22,7 @@ import {
 import type { AnimationAction, Object3D } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { EventBus } from '../core/events';
+import { SteadyLight } from './steadyLights';
 import { tuning } from '../core/tuning';
 import type { BossPattern } from '../enemies/enemySchema';
 import { loadEnemyModel } from '../enemies/enemyView';
@@ -95,7 +95,7 @@ export class KaneView {
   private playing?: { name: string; action: AnimationAction };
   private handL?: Object3D;
   private readonly blade = new Group();
-  private readonly bladeLight: PointLight;
+  private readonly bladeLight: SteadyLight;
   private bladeLevel = 0;
   private bladeFlash = 0;
   private aliveS = 0;
@@ -179,9 +179,7 @@ export class KaneView {
       mesh.name = 'kane_blade';
       this.blade.add(mesh);
     }
-    this.bladeLight = new PointLight(k.bladeColor, 0, k.bladeLightRangeM, 2);
-    this.bladeLight.position.y = 0.55;
-    this.blade.add(this.bladeLight);
+    this.bladeLight = new SteadyLight(k.bladeColor, k.bladeLightRangeM);
     this.blade.visible = false;
 
     const trailGeometry = own(new BufferGeometry());
@@ -559,14 +557,19 @@ export class KaneView {
       k.bladeLengthM * this.bladeLevel,
       1 + this.bladeFlash * 0.6,
     );
-    this.bladeLight.intensity = this.blade.visible
-      ? k.bladeLightIntensity *
-        this.bladeLevel *
-        flicker *
-        (1 + this.bladeFlash)
-      : 0;
-    // Smuga: ostatnie położenia nasady i czubka klingi.
     this.blade.updateWorldMatrix(true, false);
+    this.bladeLight.update(
+      this.root.parent,
+      this.blade,
+      0.55,
+      this.blade.visible
+        ? k.bladeLightIntensity *
+            this.bladeLevel *
+            flicker *
+            (1 + this.bladeFlash)
+        : 0,
+    );
+    // Smuga: ostatnie położenia nasady i czubka klingi.
     const base = this.v.set(0, 0.12, 0).applyMatrix4(this.blade.matrixWorld);
     const tip = this.w.set(0, 1, 0).applyMatrix4(this.blade.matrixWorld);
     const lastTip = this.trailTip[0];
@@ -820,6 +823,7 @@ export class KaneView {
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
     this.mixer?.stopAllAction();
+    this.bladeLight.release();
     this.marks.dispose();
     for (const g of this.ghosts) g.root.removeFromParent();
     for (const m of this.dissolve ?? []) m.dispose();

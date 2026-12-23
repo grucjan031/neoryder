@@ -180,6 +180,11 @@ function buildRoomR2(k, p) {
   // Ciągły pas zieleni zamyka ślepe zatoki między biurkami a oknem.
   for (const z of [-0.6, 5.5, 8.45, 11.4, 17.5, 23.4, 25.9, 28.4])
     p.prop('off_office_planter', -28.8, z, Y_L0, 1);
+  // Ława parapetowa wypełnia szczelinę między zielenią a szybą.
+  box(k, -29.45, 0.23, 14, 0.7, 0.44, 30.4, 'wood', { walkable: true });
+  box(k, -29.45, 7.2, -11.45, 0.6, 4.76, 0.7, MAT_WOOD_SLAT, {
+    walkable: false,
+  });
   // Szafy tylko tam, gdzie aleja przy ścianie ma >= 1.6 m (rząd biurek zostawia ~1.2 m).
   p.prop('off_filing_cabinet', -10.8, 28.0, Y_L0, -1);
 

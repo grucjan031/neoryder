@@ -45,10 +45,21 @@
     "nightShowOff": "End the night show",
     "coldFlush": "Flush the cold filter water",
     "choir": "Play the choir at full volume",
+    "poolCurrent": "Send current through the pool",
+    "vaneSafe": "Slide the Colonel’s bookshelf",
+    "plasmaVent": "Vent excess plasma",
+    "turbineSteam": "Release turbine steam",
+    "moriCoffee": "Search Dr Mori’s shelf",
+    "magnetDrop": "Cut the electromagnet",
+    "ribCurrent": "Send current through the ribs",
     "pendulum": "Snap the pendulum cable",
-    "lasersOn": "Turn lasers on"
+    "lasersOn": "Turn lasers on",
+    "pool": "Electrify the pool",
+    "generator": "Kill the generator"
   },
   "messages": {
+    "vaneSafe": "Vane’s safe: code 0451. The Colonel reads the classics.",
+    "moriCoffee": "Dr Mori’s flask: “Coffee stronger than my reactor”",
     "supply": "Stash found",
     "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”",
     "dataCore": "Data core captured",

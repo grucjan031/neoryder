@@ -3,8 +3,16 @@
 Status: **Projekt referencyjny jakości (wzorzec 8+/10) + specyfikacja proceduralnego Reaktora Fuzyjnego (`fusionReactor.ts`), systemu NPC-naukowców (`civilians`), 8 pomieszczeń z 2-poziomową galerią hali głównej, 30 modeli `fus_*`, 22 tekstur i generatora**  
 Docelowy plik danych mapy: `src/data/rooms/run8.json` (generator: `tools/arenas/run/run8.mjs` + moduły pomocnicze `_run8Kit.mjs`, `_run8Rooms.mjs`, `_run8Dress.mjs`)  
 Zestaw modeli Blender: `tools/blender/sets/kurogane_fusion.py` → `public/assets/models/city/fus_*.glb`  
-Motyw i pogoda: `src/data/themes/kuroganeFusion.json`, `src/data/weather/kuroganeFusionPlant.json`  
+Motyw i pogoda: `src/data/themes/heliosHeart.json`, `src/data/weather/kuroganeFusionPlant.json`  
 Kierunek artystyczny: **Neon Noir** (`AGENTS.md`, `docs/adr/0006-neon-noir.md`)
+
+## 0. Przebudowa z grudnia 2026: „Serce Heliosa”
+
+- Elektrownia dostała ciepły retrofuturyzm zamiast granatu: sześciokątne płyty w bieli, graficie i ochrze (`run8_wall`) na ścianach reaktora, sterowni, laboratorium, serwerowni i biura, gładki beton, motyw `heliosHeart`.
+- Nad tokamakiem wisi złote słońce (`run8_sun`). Na ścianach północnej i południowej hali są ekrany ze schematem torusa (`run8_diagram`), a w laboratorium stoi zapasowy segment (`run8_segment`).
+- Moduły `run8_wall_*` (kombinezony, chłodziwo, cewki, pulpity, kafle) wypełniają ściany pokoi i obu galerii (`panelling` w `_run8Dress.mjs`).
+- Mechanizmy: **zrzut plazmy** (dźwignia w sterowni i druga przy portalu, ogień po północnej i południowej stronie reaktora), **para z turbin** (zawór w hali turbin) i **termos doktora Moriego** (regał w biurze, zdrowie i energia).
+- Transformator w hali turbin stoi przy ścianie i nie tworzy kąta bez dojścia dla wrogów.
 
 ---
 

@@ -284,37 +284,5 @@ def bell(r):
     rod(r,"chain",(0,2.66,0),(0,3.0,0),.05,STEEL,6)
 
 
-# --- boss6: jaskinia ---
-ROCK = "mat_cave_rock"
-
-
-@model("cave_stalactite_drop",3000,(.5,.05,1))
-def stalactite(r):
-    # Kępa stalaktytów, która spada: czubki w dół (y = 0), podstawa na y = 4,2.
-    import random
-    rng = random.Random(6)
-    def fang(x,z,tip,top,radius,mat=ROCK,sides=7):
-        levels = 5
-        rings = []
-        for k in range(levels+1):
-            t = k/levels
-            q = radius*(.04+.96*t**1.35)
-            rings.append([(x+q*cos(tau*i/sides)*rng.uniform(.86,1.12),tip+(top-tip)*t,
-                           z+q*sin(tau*i/sides)*rng.uniform(.86,1.12)) for i in range(sides)])
-        verts = [p for ring in rings for p in ring]
-        faces = [(k*sides+i,k*sides+(i+1)%sides,(k+1)*sides+(i+1)%sides,(k+1)*sides+i)
-                 for k in range(levels) for i in range(sides)]
-        faces += [tuple(range(sides)),tuple(levels*sides+i for i in range(sides))]
-        surface(r,"fang",verts,faces,mat)
-    fang(0,0,0,4.2,.95)
-    for i,(d,tip,q) in enumerate(((.8,1.3,.5),(.85,1.9,.45),(.75,.9,.48),(.9,2.3,.4),(.8,1.6,.46))):
-        a = tau*i/5+.3
-        fang(d*cos(a),d*sin(a),tip,4.2,q)
-    for i in range(4):
-        a = tau*i/4+.9
-        o = (.55*cos(a),2.6+.2*i,.55*sin(a))
-        shard(r,o,(cos(a),-.7,sin(a)),0,.25,.8,.11,AMBER if i%2 else VIOLET,5)
-
-
 if __name__=="__main__":
     H.main()

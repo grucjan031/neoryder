@@ -6,12 +6,14 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { buildRooms } from './_run7Rooms.mjs';
-import { SPAWNS, dress } from './_run7Dress.mjs';
+import { SPAWNS, dress, garden, mechanisms, panelling } from './_run7Dress.mjs';
 import {
   MAT_BUNKER,
   MAT_CEIL,
   MAT_CONCRETE,
+  MAT_JADE,
   MAT_MARBLE,
+  MAT_TATAMI,
   MAT_WALNUT,
   R,
   ROOMS,
@@ -57,19 +59,19 @@ function structure(k, placer) {
   deck(k, ROOMS.R3, Y_L0, MAT_WALNUT, 0.6);
   deck(k, ROOMS.R4, Y_L0, MAT_MARBLE, 0.6);
   // Posadzka Krytego Basenu R5 (X ∈ [16, 30], Z ∈ [-18, 4]) wycięta wokół niecki basenu R(20, 26, -14, 0).
-  deck(k, R(16, 20, -18, 4), Y_L0, MAT_MARBLE, 0.6);
-  deck(k, R(26, 30, -18, 4), Y_L0, MAT_MARBLE, 0.6);
-  deck(k, R(20, 26, -18, -14), Y_L0, MAT_MARBLE, 0.6);
-  deck(k, R(20, 26, 0, 4), Y_L0, MAT_MARBLE, 0.6);
+  deck(k, R(16, 20, -18, 4), Y_L0, MAT_JADE, 0.6);
+  deck(k, R(26, 30, -18, 4), Y_L0, MAT_JADE, 0.6);
+  deck(k, R(20, 26, -18, -14), Y_L0, MAT_JADE, 0.6);
+  deck(k, R(20, 26, 0, 4), Y_L0, MAT_JADE, 0.6);
   deck(k, ROOMS.R6, Y_L0, MAT_CONCRETE, 0.6);
   deck(k, ROOMS.R7, Y_L0, MAT_CONCRETE, 0.6);
 
   // 2. Piętro i Antresola Salonu (L1, y = +4.80 m, płyta +4.40..+4.80 m).
   deck(k, ROOMS.R8, Y_L1, MAT_WALNUT);
-  deck(k, ROOMS.R9, Y_L1, MAT_WALNUT);
+  deck(k, ROOMS.R9, Y_L1, MAT_TATAMI);
   deck(k, ROOMS.R10, Y_L1, MAT_MARBLE);
-  deck(k, ROOMS.R11, Y_L1, MAT_WALNUT);
-  deck(k, ROOMS.R12, Y_L1, MAT_MARBLE);
+  deck(k, ROOMS.R11, Y_L1, MAT_TATAMI);
+  deck(k, ROOMS.R12, Y_L1, MAT_JADE);
 
   // Antresola Dwukondygnacyjnego Salonu R2-M (y = +4.80 m) z otworami nad Klatkami #3 i #4 (X ∈ [±12.0, ±15.2], Z ∈ [-14.8, -1.8]):
   deck(k, ROOMS.R2_MEZZ_N, Y_L1, MAT_WALNUT);
@@ -484,7 +486,7 @@ export default function generate() {
     id: 'run7',
     name: 'Rezydencja Pułkownika Kurogane Arms — Willa Kuroyama',
     weather: 'kuroganeForestResidence',
-    theme: 'kuroganeResidence',
+    theme: 'blackPanther',
     bounds: R(-30, 30, -43, 33),
     startX: -3.2,
     exitX: 19,
@@ -543,6 +545,9 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, y, z));
   }
 
+  garden(k, placer);
+  mechanisms(k);
+  panelling(k);
   k.finish({
     points: [
       ['A', 0, Y_L0, -6],

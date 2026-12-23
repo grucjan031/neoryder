@@ -280,7 +280,7 @@ it('run7: wszystkie 31 modeli drugiej partii jest użyte, a obce meble i skrzyni
   ]);
   expect(
     [...models].filter(
-      (m) => m && !m.startsWith('res_') && !infrastructure.has(m),
+      (m) => m && !/^(res|run7)_/.test(m) && !infrastructure.has(m),
     ),
   ).toEqual([]);
   const chairs = room.blocks.filter((b) => b.model === 'res_dining_chair');

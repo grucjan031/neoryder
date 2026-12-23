@@ -4,6 +4,23 @@ Status: **Projekt referencyjny jakości (wzorzec 8+/10) + specyfikacja modułu t
 Docelowy plik danych mapy: `src/data/rooms/run7.json` (generator: `tools/arenas/run/run7.mjs` + moduły pomocnicze `_run7Kit.mjs`, `_run7Rooms.mjs`, `_run7Dress.mjs`)  
 Kierunek artystyczny: **Neon Noir** (`AGENTS.md`, `docs/adr/0006-neon-noir.md`)
 
+**Wersja r3 „Czarna Pantera” (grudzień 2026).** Rezydencja ma styl nowoczesnego
+domu japońskiego: papierowe ściany z bambusem (`run7_wall`), jasny kamień,
+seledynowy marmur basenu i spa, maty w sypialni i bibliotece, motyw `blackPanther`.
+
+- Punkt centralny salonu to kamienna pantera (`run7_panther`) przed rozstawionym
+  złotym parawanem `run7_byobu`. Sosny w misach (`run7_pine`) stoją w salonie,
+  w spa i na dachu piwnicy, który widać z galerii.
+- Wnęki, zbroje, maski i regały z winem (`run7_wall_*`) zajmują wolne odcinki
+  pełnych ścian (`panelling` w `_run7Dress.mjs`).
+- Mechanizmy: **prąd w basenie** (bezpiecznik na zachodniej ścianie, strefa na
+  całej niecce, odnawia się) i **sejf Pułkownika** za regałem obok tablicy
+  „Iskra” (przycisk, zdrowie i energia).
+- Narożniki galerii, hol, zbrojownia i sypialnia nie mają już miejsc bez dojścia
+  dla wrogów większych niż pojedyncze meble.
+
+Opis poniżej dotyczy układu i detali, które zostały z wersji r2.
+
 **Wersja r2.** Rezydencja należy do puli walk i elit Kurogane. Sufity części
 mieszkalnej mają beton architektoniczny, a oba biegi schodów salonowych —
 bursztynowe listwy LED. W scenie

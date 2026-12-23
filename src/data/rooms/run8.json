@@ -142,7 +142,7 @@
   },
   "blocks": [
     {
-      "material": "fus_reactor_floor",
+      "material": "run8_floor",
       "position": {
         "x": 0,
         "y": -0.3,
@@ -156,7 +156,7 @@
       "walkable": true
     },
     {
-      "material": "fus_reactor_floor",
+      "material": "run8_floor",
       "position": {
         "x": 0,
         "y": -0.3,
@@ -170,7 +170,7 @@
       "walkable": true
     },
     {
-      "material": "fus_reactor_floor",
+      "material": "run8_floor",
       "position": {
         "x": -30,
         "y": -0.3,
@@ -184,7 +184,7 @@
       "walkable": true
     },
     {
-      "material": "fus_reactor_floor",
+      "material": "run8_floor",
       "position": {
         "x": -30,
         "y": -0.3,
@@ -198,7 +198,7 @@
       "walkable": true
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_floor",
       "position": {
         "x": 30,
         "y": -0.3,
@@ -212,7 +212,7 @@
       "walkable": true
     },
     {
-      "material": "fus_control_tile",
+      "material": "run8_tile",
       "position": {
         "x": 30,
         "y": -0.3,
@@ -240,7 +240,7 @@
       "walkable": true
     },
     {
-      "material": "fus_control_tile",
+      "material": "run8_tile",
       "position": {
         "x": -8,
         "y": 4.6,
@@ -254,7 +254,7 @@
       "walkable": true
     },
     {
-      "material": "fus_control_tile",
+      "material": "run8_tile",
       "position": {
         "x": 14,
         "y": 4.6,
@@ -441,7 +441,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 5,
@@ -456,7 +456,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -7.2,
         "y": 4.62,
@@ -471,7 +471,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -2.4000000000000004,
         "y": 4.62,
@@ -486,7 +486,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 2.4000000000000004,
         "y": 4.62,
@@ -501,7 +501,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 7.199999999999999,
         "y": 4.62,
@@ -666,7 +666,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 4.62,
@@ -681,7 +681,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -11.8,
         "y": 4.62,
@@ -726,7 +726,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 4.62,
@@ -741,7 +741,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 11.8,
         "y": 4.62,
@@ -846,7 +846,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 3.8,
@@ -861,7 +861,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 19.4,
@@ -876,7 +876,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -13.2,
         "y": 19.02,
@@ -891,7 +891,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -4.399999999999999,
         "y": 19.02,
@@ -906,7 +906,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 4.399999999999999,
         "y": 19.02,
@@ -921,7 +921,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 13.200000000000003,
         "y": 19.02,
@@ -1236,7 +1236,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 19.02,
@@ -1251,7 +1251,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -21.8,
         "y": 19.02,
@@ -1296,7 +1296,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 19.02,
@@ -1311,7 +1311,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 21.8,
         "y": 19.02,
@@ -1626,7 +1626,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -8,
         "y": 9.8,
@@ -1641,7 +1641,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -17.333333333333332,
         "y": 9.42,
@@ -1656,7 +1656,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -12.666666666666666,
         "y": 9.42,
@@ -1671,7 +1671,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -8,
         "y": 9.42,
@@ -1686,7 +1686,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -3.333333333333332,
         "y": 9.42,
@@ -1701,7 +1701,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 1.3333333333333321,
         "y": 9.42,
@@ -1896,7 +1896,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -8,
         "y": 9.42,
@@ -1911,7 +1911,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -21.8,
         "y": 9.42,
@@ -1956,7 +1956,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -8,
         "y": 9.42,
@@ -1971,7 +1971,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 5.8,
         "y": 9.42,
@@ -2016,7 +2016,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -8,
         "y": 8.600000000000001,
@@ -2031,7 +2031,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 5.8,
@@ -2046,7 +2046,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -34,
         "y": 5.42,
@@ -2061,7 +2061,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 5.42,
@@ -2076,7 +2076,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -26,
         "y": 5.42,
@@ -2331,7 +2331,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 5.42,
@@ -2346,7 +2346,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -37.8,
         "y": 5.42,
@@ -2391,7 +2391,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 5.42,
@@ -2406,7 +2406,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -22.2,
         "y": 5.42,
@@ -2451,7 +2451,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 7.4,
@@ -2466,7 +2466,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -34,
         "y": 7.0200000000000005,
@@ -2481,7 +2481,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 7.0200000000000005,
@@ -2496,7 +2496,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -26,
         "y": 7.0200000000000005,
@@ -2751,7 +2751,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 7.0200000000000005,
@@ -2766,7 +2766,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -37.8,
         "y": 7.0200000000000005,
@@ -2811,7 +2811,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 7.0200000000000005,
@@ -2826,7 +2826,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -22.2,
         "y": 7.0200000000000005,
@@ -2871,7 +2871,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 8.2,
@@ -2886,7 +2886,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 26,
         "y": 7.82,
@@ -2901,7 +2901,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 7.82,
@@ -2916,7 +2916,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 34,
         "y": 7.82,
@@ -3231,7 +3231,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 7.82,
@@ -3246,7 +3246,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 22.2,
         "y": 7.82,
@@ -3291,7 +3291,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 7.82,
@@ -3306,7 +3306,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 37.8,
         "y": 7.82,
@@ -3351,7 +3351,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 5.8,
@@ -3366,7 +3366,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 26,
         "y": 5.42,
@@ -3381,7 +3381,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 5.42,
@@ -3396,7 +3396,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 34,
         "y": 5.42,
@@ -3591,7 +3591,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 5.42,
@@ -3606,7 +3606,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 22.2,
         "y": 5.42,
@@ -3651,7 +3651,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 5.42,
@@ -3666,7 +3666,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 37.8,
         "y": 5.42,
@@ -3711,7 +3711,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 14,
         "y": 9.8,
@@ -3726,7 +3726,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 10,
         "y": 9.42,
@@ -3741,7 +3741,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 14,
         "y": 9.42,
@@ -3756,7 +3756,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 18,
         "y": 9.42,
@@ -3891,7 +3891,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 14,
         "y": 9.42,
@@ -3906,7 +3906,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 6.2,
         "y": 9.42,
@@ -3951,7 +3951,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 14,
         "y": 9.42,
@@ -3966,7 +3966,7 @@
     },
     {
       "ceiling": true,
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 21.8,
         "y": 9.42,
@@ -4010,7 +4010,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -7,
         "y": 2.4,
@@ -4024,7 +4024,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 4,
@@ -4038,7 +4038,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 7,
         "y": 2.4,
@@ -4052,7 +4052,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -2.2,
         "y": 1.8,
@@ -4066,7 +4066,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 2.2,
         "y": 1.8,
@@ -4080,7 +4080,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 1.8,
@@ -4094,7 +4094,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -12,
         "y": 2.4,
@@ -4108,7 +4108,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 12,
         "y": 2.4,
@@ -4122,7 +4122,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -17,
         "y": 9.6,
@@ -4136,7 +4136,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 17,
         "y": 9.6,
@@ -4150,7 +4150,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -8,
         "y": 2.4,
@@ -4164,7 +4164,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 4.3,
@@ -4178,7 +4178,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 8,
         "y": 2.4,
@@ -4192,7 +4192,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 12,
@@ -4206,7 +4206,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 2.8,
@@ -4220,7 +4220,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 4.699999999999999,
@@ -4234,7 +4234,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 2.8,
@@ -4248,7 +4248,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 5,
@@ -4262,7 +4262,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 2.8,
@@ -4276,7 +4276,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 4.699999999999999,
@@ -4290,7 +4290,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 2.8,
@@ -4379,7 +4379,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 0.525,
@@ -4484,7 +4484,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -22,
         "y": 12.399999999999999,
@@ -4498,7 +4498,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 3.6,
@@ -4512,7 +4512,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 5.5,
@@ -4526,7 +4526,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 3.6,
@@ -4540,7 +4540,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 5.5,
@@ -4554,7 +4554,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 3.6,
@@ -4718,7 +4718,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -22,
         "y": 13.2,
@@ -4732,7 +4732,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -30,
         "y": 2.8,
@@ -4746,7 +4746,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -38,
         "y": 2.8,
@@ -4760,7 +4760,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -35,
         "y": 2.8,
@@ -4774,7 +4774,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -30,
         "y": 4.699999999999999,
@@ -4788,7 +4788,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -25,
         "y": 2.8,
@@ -4877,7 +4877,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -30,
         "y": 6.4,
@@ -4891,7 +4891,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": -38,
         "y": 3.6,
@@ -4905,7 +4905,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": -30,
         "y": 3.6,
@@ -4919,7 +4919,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 2.8,
@@ -4933,7 +4933,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 4.699999999999999,
@@ -4947,7 +4947,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 2.8,
@@ -4961,7 +4961,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 5,
@@ -4975,7 +4975,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 2.8,
@@ -5064,7 +5064,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 0.525,
@@ -5094,7 +5094,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 22,
         "y": 12.399999999999999,
@@ -5108,7 +5108,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 4,
@@ -5122,7 +5122,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 5.9,
@@ -5136,7 +5136,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 4,
@@ -5150,7 +5150,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 5.9,
@@ -5164,7 +5164,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 4,
@@ -5328,7 +5328,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 22,
         "y": 13.6,
@@ -5342,7 +5342,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 30,
         "y": 2.8,
@@ -5356,7 +5356,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 38,
         "y": 2.8,
@@ -5370,7 +5370,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 25,
         "y": 2.8,
@@ -5384,7 +5384,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 4.699999999999999,
@@ -5398,7 +5398,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 35,
         "y": 2.8,
@@ -5487,7 +5487,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 6.8,
@@ -5501,7 +5501,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 38,
         "y": 4,
@@ -5515,7 +5515,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 30,
         "y": 4,
@@ -5529,7 +5529,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 2.1999999999999997,
@@ -5543,7 +5543,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -21,
         "y": 7.199999999999999,
@@ -5557,7 +5557,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -18,
         "y": 9.1,
@@ -5571,7 +5571,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -15.5,
         "y": 7.199999999999999,
@@ -5585,7 +5585,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -7.5,
         "y": 9.399999999999999,
@@ -5599,7 +5599,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0.5,
         "y": 7.199999999999999,
@@ -5613,7 +5613,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 3,
         "y": 9.1,
@@ -5627,7 +5627,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6.5,
         "y": 7.199999999999999,
@@ -5641,7 +5641,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 10.5,
         "y": 9.399999999999999,
@@ -5655,7 +5655,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 14,
         "y": 7.199999999999999,
@@ -5669,7 +5669,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 17,
         "y": 9.1,
@@ -5683,7 +5683,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 20.5,
         "y": 7.199999999999999,
@@ -5772,7 +5772,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -12.5,
         "y": 5.325,
@@ -5802,7 +5802,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -7.5,
         "y": 5.325,
@@ -5832,7 +5832,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -2.5,
         "y": 5.325,
@@ -5937,7 +5937,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 10.5,
         "y": 5.325,
@@ -6042,7 +6042,7 @@
       "walkable": false
     },
     {
-      "material": "fus_reactor_concrete",
+      "material": "run8_concrete",
       "position": {
         "x": 0,
         "y": 14.399999999999999,
@@ -6056,7 +6056,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -16,
         "y": 7.199999999999999,
@@ -6070,7 +6070,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -8,
         "y": 8.8,
@@ -6084,7 +6084,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 7.199999999999999,
@@ -6098,7 +6098,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -10.2,
         "y": 6.6,
@@ -6112,7 +6112,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -5.8,
         "y": 6.6,
@@ -6140,7 +6140,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 14,
         "y": 7.199999999999999,
@@ -6154,7 +6154,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -22,
         "y": 7.199999999999999,
@@ -6168,7 +6168,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 22,
         "y": 7.199999999999999,
@@ -6182,7 +6182,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6,
         "y": 7.199999999999999,
@@ -6196,7 +6196,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6,
         "y": 9.1,
@@ -6210,7 +6210,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6,
         "y": 7.199999999999999,
@@ -6224,7 +6224,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6,
         "y": 5.324999999999999,
@@ -6238,7 +6238,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6,
         "y": 9,
@@ -6252,7 +6252,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 6,
         "y": 7.199999999999999,
@@ -8244,7 +8244,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 10.65,
@@ -9194,7 +9194,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 1.2,
@@ -9208,7 +9208,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 1.2,
@@ -9222,7 +9222,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 1.2,
@@ -9236,7 +9236,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 1.2,
@@ -9250,7 +9250,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 1.2,
@@ -9334,7 +9334,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 6,
@@ -11209,7 +11209,7 @@
       }
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": -9,
         "y": 2.15,
@@ -11224,7 +11224,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 0,
         "y": 2.15,
@@ -11239,7 +11239,7 @@
       "walkable": false
     },
     {
-      "material": "fus_shield_panel",
+      "material": "run8_wall",
       "position": {
         "x": 9,
         "y": 2.15,
@@ -12251,6 +12251,26 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "run8_segment",
+      "position": {
+        "x": -25.6,
+        "y": 2.275,
+        "z": -6.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 3.189,
+        "y": 4.55,
+        "z": 1.9
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "lab_anomaly_containment_pod",
       "position": {
         "x": -24.6,
@@ -13249,9 +13269,9 @@
       "material": "metal",
       "model": "fus_pulse_transformer",
       "position": {
-        "x": 25.4,
+        "x": 24.3,
         "y": 1.1,
-        "z": 20
+        "z": 20.7
       },
       "rotation": {
         "x": 0,
@@ -14004,7 +14024,7 @@
       "material": "metal",
       "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 35,
+        "x": 35.75,
         "y": 1.8,
         "z": -4.48
       },
@@ -14941,7 +14961,7 @@
       "position": {
         "x": -0.7999999999999999,
         "y": 18.715,
-        "z": 0
+        "z": 4.4
       },
       "size": {
         "x": 0.08,
@@ -14956,7 +14976,7 @@
       "position": {
         "x": 0.7999999999999999,
         "y": 18.715,
-        "z": 0
+        "z": 4.4
       },
       "size": {
         "x": 0.08,
@@ -15714,6 +15734,651 @@
         "z": 0.08
       },
       "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 18.4,
+        "z": 0
+      },
+      "size": {
+        "x": 0.12,
+        "y": 1.6,
+        "z": 0.12
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -9.99,
+        "y": 1.6,
+        "z": 22.43
+      },
+      "size": {
+        "x": 2.92,
+        "y": 3.2,
+        "z": 0.45
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 7.779999999999999,
+        "y": 1.6,
+        "z": 22.476
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.542
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -20.24,
+        "y": 1.6,
+        "z": -21.427000000000003
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.736
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.03,
+        "y": 1.6,
+        "z": -21.595000000000002
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -19.74,
+        "y": 1.6,
+        "z": 21.427000000000003
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.736
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 19.28,
+        "y": 1.6,
+        "z": 21.595000000000002
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.595000000000002,
+        "y": 6.4,
+        "z": -20.24
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.520000000000003,
+        "y": 6.4,
+        "z": -0.7899999999999991
+      },
+      "size": {
+        "x": 0.55,
+        "y": 3.2,
+        "z": 2.92
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.524,
+        "y": 6.4,
+        "z": 3.410000000000001
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.595000000000002,
+        "y": 6.4,
+        "z": 18.61
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -19.99,
+        "y": 6.4,
+        "z": 21.520000000000003
+      },
+      "size": {
+        "x": 2.92,
+        "y": 3.2,
+        "z": 0.55
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.71,
+        "y": 6.4,
+        "z": 21.524
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.542
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.595000000000002,
+        "y": 6.4,
+        "z": -20.24
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.520000000000003,
+        "y": 6.4,
+        "z": -0.7899999999999991
+      },
+      "size": {
+        "x": 0.55,
+        "y": 3.2,
+        "z": 2.92
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.524,
+        "y": 6.4,
+        "z": 3.410000000000001
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.595000000000002,
+        "y": 6.4,
+        "z": 18.61
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -19.99,
+        "y": 11.2,
+        "z": -21.524
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.542
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -13.589999999999998,
+        "y": 11.2,
+        "z": -21.595000000000002
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -7.189999999999998,
+        "y": 11.2,
+        "z": -21.524
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.542
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 7.210000000000003,
+        "y": 11.2,
+        "z": -21.595000000000002
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 13.610000000000003,
+        "y": 11.2,
+        "z": -21.524
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.542
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20.010000000000005,
+        "y": 11.2,
+        "z": -21.595000000000002
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.524,
+        "y": 11.2,
+        "z": -19.49
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.595000000000002,
+        "y": 11.2,
+        "z": -13.089999999999998
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.524,
+        "y": 11.2,
+        "z": -6.689999999999998
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.595000000000002,
+        "y": 11.2,
+        "z": -0.28999999999999737
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.524,
+        "y": 11.2,
+        "z": -19.49
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.595000000000002,
+        "y": 11.2,
+        "z": -13.089999999999998
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.524,
+        "y": 11.2,
+        "z": -6.689999999999998
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.595000000000002,
+        "y": 11.2,
+        "z": -0.28999999999999737
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 3.0100000000000016,
+        "y": 6.4,
+        "z": -35.52
+      },
+      "size": {
+        "x": 2.92,
+        "y": 3.2,
+        "z": 0.55
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -37.595,
+        "y": 1.6,
+        "z": -19.99
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -37.57,
+        "y": 1.6,
+        "z": -2.719999999999999
+      },
+      "size": {
+        "x": 0.45,
+        "y": 3.2,
+        "z": 2.92
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -35.99,
+        "y": 1.6,
+        "z": 0.573
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.736
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -35.99,
+        "y": 1.6,
+        "z": 21.57
+      },
+      "size": {
+        "x": 2.92,
+        "y": 3.2,
+        "z": 0.45
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -32.97,
+        "y": 1.6,
+        "z": 21.427000000000003
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.736
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -37.57,
+        "y": 1.6,
+        "z": 18.759999999999998
+      },
+      "size": {
+        "x": 0.45,
+        "y": 3.2,
+        "z": 2.92
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 24.51,
+        "y": 1.6,
+        "z": -3.427
+      },
+      "size": {
+        "x": 2.94,
+        "y": 3.2,
+        "z": 0.736
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 34.28,
+        "y": 1.6,
+        "z": -3.52
+      },
+      "size": {
+        "x": 2.92,
+        "y": 3.2,
+        "z": 0.55
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 37.595,
+        "y": 1.6,
+        "z": -19.99
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 37.52,
+        "y": 1.6,
+        "z": -6.469999999999999
+      },
+      "size": {
+        "x": 0.55,
+        "y": 3.2,
+        "z": 2.92
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.524,
+        "y": 6.4,
+        "z": -25.990000000000002
+      },
+      "size": {
+        "x": 0.542,
+        "y": 3.2,
+        "z": 2.94
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "civilians": [
@@ -16297,6 +16962,38 @@
       "texture": "mall_exit_stencil",
       "tint": "#6dff4a",
       "yaw": 0
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": 0,
+        "y": 14.2,
+        "z": -21.77
+      },
+      "size": {
+        "h": 6.3,
+        "w": 11.2
+      },
+      "surface": "wall",
+      "texture": "run8_diagram",
+      "textureFolder": "screens",
+      "yaw": 0
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 21.77
+      },
+      "size": {
+        "h": 6.3,
+        "w": 11.2
+      },
+      "surface": "wall",
+      "texture": "run8_diagram",
+      "textureFolder": "screens",
+      "yaw": 3.141592653589793
     }
   ],
   "decor": [
@@ -17425,7 +18122,7 @@
       "position": {
         "x": 0,
         "y": 18.02,
-        "z": 0
+        "z": 4.4
       },
       "scale": 0.6,
       "yaw": 0
@@ -17679,6 +18376,393 @@
       },
       "scale": 0.6,
       "yaw": 0
+    },
+    {
+      "model": "run8_sun",
+      "position": {
+        "x": 0,
+        "y": 17.5,
+        "z": 0
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_suits",
+      "position": {
+        "x": -9.99,
+        "y": 0,
+        "z": 22.205
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 7.779999999999999,
+        "y": 0,
+        "z": 22.205
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": {
+        "x": -20.24,
+        "y": 0,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 17.03,
+        "y": 0,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": {
+        "x": -19.74,
+        "y": 0,
+        "z": 21.795
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 19.28,
+        "y": 0,
+        "z": 21.795
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 21.795,
+        "y": 4.8,
+        "z": -20.24
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_console",
+      "position": {
+        "x": 21.795,
+        "y": 4.8,
+        "z": -0.7899999999999991
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 21.795,
+        "y": 4.8,
+        "z": 3.410000000000001
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 21.795,
+        "y": 4.8,
+        "z": 18.61
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_console",
+      "position": {
+        "x": -19.99,
+        "y": 4.8,
+        "z": 21.795
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 17.71,
+        "y": 4.8,
+        "z": 21.795
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": -21.795,
+        "y": 4.8,
+        "z": -20.24
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_console",
+      "position": {
+        "x": -21.795,
+        "y": 4.8,
+        "z": -0.7899999999999991
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": -21.795,
+        "y": 4.8,
+        "z": 3.410000000000001
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": -21.795,
+        "y": 4.8,
+        "z": 18.61
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": -19.99,
+        "y": 9.6,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": -13.589999999999998,
+        "y": 9.6,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": -7.189999999999998,
+        "y": 9.6,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 7.210000000000003,
+        "y": 9.6,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 13.610000000000003,
+        "y": 9.6,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 20.010000000000005,
+        "y": 9.6,
+        "z": -21.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 21.795,
+        "y": 9.6,
+        "z": -19.49
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 21.795,
+        "y": 9.6,
+        "z": -13.089999999999998
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 21.795,
+        "y": 9.6,
+        "z": -6.689999999999998
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 21.795,
+        "y": 9.6,
+        "z": -0.28999999999999737
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": -21.795,
+        "y": 9.6,
+        "z": -19.49
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": -21.795,
+        "y": 9.6,
+        "z": -13.089999999999998
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": -21.795,
+        "y": 9.6,
+        "z": -6.689999999999998
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": -21.795,
+        "y": 9.6,
+        "z": -0.28999999999999737
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_console",
+      "position": {
+        "x": 3.0100000000000016,
+        "y": 4.8,
+        "z": -35.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": -37.795,
+        "y": 0,
+        "z": -19.99
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_suits",
+      "position": {
+        "x": -37.795,
+        "y": 0,
+        "z": -2.719999999999999
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": {
+        "x": -35.99,
+        "y": 0,
+        "z": 0.20500000000000002
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_suits",
+      "position": {
+        "x": -35.99,
+        "y": 0,
+        "z": 21.795
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": {
+        "x": -32.97,
+        "y": 0,
+        "z": 21.795
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "run8_wall_suits",
+      "position": {
+        "x": -37.795,
+        "y": 0,
+        "z": 18.759999999999998
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": {
+        "x": 24.51,
+        "y": 0,
+        "z": -3.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_console",
+      "position": {
+        "x": 34.28,
+        "y": 0,
+        "z": -3.795
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": {
+        "x": 37.795,
+        "y": 0,
+        "z": -19.99
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_console",
+      "position": {
+        "x": 37.795,
+        "y": 0,
+        "z": -6.469999999999999
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run8_wall_tiles",
+      "position": {
+        "x": 21.795,
+        "y": 4.8,
+        "z": -25.990000000000002
+      },
+      "yaw": -1.5707963267948966
     }
   ],
   "director": {
@@ -18037,7 +19121,7 @@
       "position": {
         "x": 0,
         "y": 17.9,
-        "z": 0
+        "z": 4.4
       },
       "range": 26
     },
@@ -18247,6 +19331,138 @@
     }
   ],
   "maxAlive": 10,
+  "mechanisms": [
+    {
+      "cooldownS": 25,
+      "effects": [
+        {
+          "durationS": 4,
+          "element": "fire",
+          "kind": "zone",
+          "position": {
+            "x": 0,
+            "y": 1,
+            "z": 9.6
+          },
+          "size": {
+            "x": 16,
+            "y": 2,
+            "z": 3.4
+          }
+        },
+        {
+          "durationS": 4,
+          "element": "fire",
+          "kind": "zone",
+          "position": {
+            "x": 0,
+            "y": 1,
+            "z": -9.6
+          },
+          "size": {
+            "x": 16,
+            "y": 2,
+            "z": 3.4
+          }
+        }
+      ],
+      "holdS": 4,
+      "id": "plasma-vent",
+      "mode": "repeat",
+      "prompt": "plasmaVent",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "lever",
+          "position": {
+            "x": 0.5,
+            "y": 6.199999999999999,
+            "z": -22.225
+          },
+          "yaw": 3.141592653589793
+        },
+        {
+          "kind": "switch",
+          "look": "lever",
+          "position": {
+            "x": -5.05,
+            "y": 1.4,
+            "z": 21.78
+          },
+          "yaw": 3.141592653589793
+        }
+      ]
+    },
+    {
+      "cooldownS": 18,
+      "effects": [
+        {
+          "durationS": 4,
+          "element": "steam",
+          "kind": "zone",
+          "position": {
+            "x": 27.4,
+            "y": 1,
+            "z": 9
+          },
+          "size": {
+            "x": 8,
+            "y": 2,
+            "z": 5
+          }
+        }
+      ],
+      "holdS": 4,
+      "id": "turbine-steam",
+      "mode": "repeat",
+      "prompt": "turbineSteam",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "valve",
+          "position": {
+            "x": 22.22,
+            "y": 1.3,
+            "z": 12.7
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "energy": true,
+          "heal": true,
+          "kind": "supply"
+        },
+        {
+          "kind": "message",
+          "text": "moriCoffee"
+        }
+      ],
+      "id": "mori-coffee",
+      "mode": "once",
+      "prompt": "moriCoffee",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": 8.5,
+            "y": 5.9,
+            "z": -35.3
+          },
+          "size": {
+            "x": 1.9,
+            "y": 2.2,
+            "z": 0.6
+          },
+          "yaw": 0
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 10,
   "name": "Elektrownia Fuzyjna Kurogane Arms — Kompleks Helios-IV",
   "playerSpawn": {
@@ -18680,7 +19896,7 @@
       "z": -6
     }
   ],
-  "theme": "kuroganeFusion",
+  "theme": "heliosHeart",
   "type": "combat",
   "weather": "kuroganeFusionPlant"
 }
