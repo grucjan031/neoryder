@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { box, deck, ceilingSlab, segmentedWall } from './_run3Kit.mjs';
 import { lobby, studio, technical, plaque } from './_run12Set.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 
 export const shots = [
   { name: 'hol', x: -8, z: 16.7, yaw: -14, pitch: 6, fov: 76 },
@@ -262,6 +263,7 @@ export default function generate() {
       position: { x: -11.4, y: 0, z: -2.5 },
     },
   );
+  fitBodies(k, { decor: ['res_cctv_monitor_wall', 'tv_anchor_desk'] });
   k.finish({
     zones: [
       ['Hol', R(-18, 8, 4, 19), 'interior'],

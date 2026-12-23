@@ -170,7 +170,10 @@ it('mocuje cały decal ścienny do widocznej ściany lub płyty opartej na konst
           if (
             b.model !== 'wh_hall_column' ||
             b.rotation ||
-            gap(plate.position, b) > 0.1
+            Math.hypot(
+              plate.position.x - b.position.x,
+              plate.position.z - b.position.z,
+            ) > 0.8
           )
             return false;
           // Półka słupa jest węższa od AABB. Sprawdź kontakt z siatką GLB w pasie mocowania.

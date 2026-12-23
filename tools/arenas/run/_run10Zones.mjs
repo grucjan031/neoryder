@@ -495,7 +495,7 @@ export function h2(c) {
     must(c, 'ab_rack_tall_toppled', x, z, { turn: 1 });
   // Osłony po bokach rampy, żeby przy leżącym regale nie powstał pusty kwadrat.
   put(c, 'city_crates', -12.4, -10.8, { turn: 1 });
-  put(c, 'city_crates', -17.9, -11.7, { turn: 0 });
+  put(c, 'city_crates', -17.9, -12.4, { turn: 0 });
   put(c, 'city_crates', -12.6, -23.4, { turn: 2 });
   put(c, 'city_crates', -18.6, -22.6, { turn: 1 });
   // Zniszczenia obok stojących regałów: niskie uszkodzone regały, rozbite skrzynie i gruz.

@@ -13,12 +13,12 @@ const drainPositions = {
 export const eggs = [
   ['zupa', -25.16, 1.6, 8.55, 1.2, 1.8, 1, { baseY: 0 }],
   ['pokaz', 4.2, 1.6, -11.9, 1.2, 1.8, 1, { baseY: 0 }],
-  ['list_gonczy', 3.41, 1.6, 33.67, 1.2, 1.8, 2, { depth: 0.15 }],
+  ['list_gonczy', 3.41, 1.95, 33.67, 1.2, 1.8, 2, { depth: 0.15 }],
   ['nadia', 14, 0.55, 25.38, 0.45, 0.45, 2],
   ['cennik', -23.21, 1.6, -10, 1.2, 1.8, 1, { baseY: 0 }],
   ['origami', -17.34, 0.72, -20.2, 0.45, 0.45, null],
   ['herbata', -17, 1.6, -31.42, 0.96, 0.48, 0, { baseY: 0 }],
-  ['kamienna', 17.65, 1.6, -37.7, 1.1, 0.55, 0, { depth: 0.13 }],
+  ['kamienna', 17.65, 2.1, -37.7, 1.1, 0.55, 0, { depth: 0.13 }],
   ['dyplom', 29.69, 1.6, -4, 1.2, 1.2, -1, { depth: 0.13 }],
   ['ulotka', -7.65, 1.6, 17.79, 1.2, 1.8, 2, { depth: 0.14 }],
   ['kot', -7.8, 1.6, 23.53, 0.94, 0.47, 0, { baseY: 0 }],
@@ -260,14 +260,16 @@ export function dress(k, p) {
       ];
       k.deco('city_vent_grate', grateX, 0, grateZ);
     }
-    if (i !== 7)
+    // W hali środkowej róg jest ciaśniejszy (słup): mniejszy plakat. W gabinecie róg zajmuje ściana szuflad i moduł części.
+    const tight = r.minZ === -14;
+    if (i !== 7 && r.minX + r.minZ !== -44)
       panel(
         k,
         r.minX + 0.34,
         2.05,
-        r.minZ + 2,
-        2.5,
-        1.22,
+        r.minZ + (tight ? 0.9 : 2),
+        tight ? 1.3 : 2.5,
+        tight ? 0.63 : 1.22,
         1,
         'targ_poster_wall',
         { depth: 0.16 },

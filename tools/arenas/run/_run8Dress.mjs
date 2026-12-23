@@ -76,9 +76,9 @@ export const SET_PIECES = [
  */
 export const CIVILIANS = [
   // C1: R2 Hala Reaktora — Zachód (y = 0.00 m)
-  { id: 'scientist', position: vec(-10.5, Y_L0, 0.0), yaw: 0.0 },
+  { id: 'scientist', position: vec(-11.0, Y_L0, 1.3), yaw: 0.0 },
   // C2: R2 Hala Reaktora — Wschód (y = 0.00 m)
-  { id: 'scientist', position: vec(10.5, Y_L0, 0.0), yaw: 3.14 },
+  { id: 'scientist', position: vec(11.0, Y_L0, 1.3), yaw: 3.14 },
   // C3: R4 Laboratorium Plazmy — N (y = 0.00 m)
   { id: 'scientist', position: vec(-29.0, Y_L0, -15.0), yaw: 1.57 },
   // C4: R4 Laboratorium Plazmy — S (y = 0.00 m)
@@ -268,10 +268,11 @@ function decalsAndEasterEggs(k) {
     '#ffffff',
     0.75,
   );
-  // 2. Żółto-czarne pasy ostrzegawcze wokół podstawy Tokamaka (R = 9.7 m oraz R = 15.5 m) w Hali Reaktora R2 oraz w R4, R5 i R6.
+  // 2. Żółto-czarne pasy ostrzegawcze wokół podstawy Tokamaka (R = 10.7 m oraz R = 15.5 m) w Hali Reaktora R2 oraz w R4, R5 i R6.
   for (let i = 0; i < 8; i++) {
+    if (i % 4 === 2) continue; // tu stoją słupki reaktora
     const a = (i * PI) / 4;
-    const r = 9.75;
+    const r = 10.7;
     mark(
       k,
       'fus_floor_magnetic_hazard',

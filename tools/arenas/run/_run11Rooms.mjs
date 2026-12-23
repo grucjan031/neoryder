@@ -257,13 +257,26 @@ function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false, base
 function commonClassSignage(k, c) {
   const { index, z } = c;
   // Tabliczka przy otwartym portalu i przy zamkniętej sali ćwiczeń.
-  panel(k, 'ak_tablice', index, 10, 3.76, 2.05, z + 0.32, 1.62, 0.405, -1);
+  // Nad tryptykiem, który wisi na tym samym odcinku ściany.
+  panel(k, 'ak_tablice', index, 10, 3.76, 3.0, z + 0.32, 1.62, 0.405, -1);
   panel(k, 'ak_tablice', 5, 10, 3.72, 2.38, z - 2.7, 1.5, 0.375, -1);
   // Podwieszony semafor numeru sali w korytarzu.
   box(k, 2.85, 4.13, z + 4.88, 0.045, 1.34, 0.045, 'hivis');
   panel(k, 'ak_tablice', index, 10, 2.85, 3.52, z + 4.96, 1.96, 0.49);
   // Afisz stypendialny przy oknie na ścianie północnej.
-  panel(k, 'ak_afisze', 1 + (index % 2), 3, 16.25, 2.42, z - 5.74, 1.5, 2.25);
+  // W salach 04 i 05 stoi pod nim wysoki mebel, więc afisz wisi wyżej.
+  const above = index >= 3;
+  panel(
+    k,
+    'ak_afisze',
+    1 + (index % 2),
+    3,
+    16.25,
+    above ? 3.5 : 2.42,
+    z - 5.74,
+    above ? 1.2 : 1.5,
+    above ? 1.8 : 2.25,
+  );
 }
 
 /** Przyścienny regał segregatorów i odznak; bryły mają kolizję, próg zaczyna się dalej na Z + 0.85. */

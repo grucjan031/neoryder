@@ -435,7 +435,6 @@ export function technical(k) {
   prop(k, 'mall_clothes_rack_amber', 8.58, 17.0, 0, 1);
   prop(k, 'lab_locker_bank', 17.64, 8.1, 0, -1);
   prop(k, 'bw_stn_luggage_cart', 14, 15.6, 0, 0.5);
-  deco(k, 'off_acoustic_wall_panel', 17.74, 0.7, 11, -Q);
   prop(k, 'off_executive_desk', 11.3, 5.4);
   // Plakaty nad stanowiskiem wydania oraz kuframi ekipy.
   show(k, 'quiz', 10.35, 2.42, 4.4, 0, 1.8);

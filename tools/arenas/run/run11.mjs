@@ -1,6 +1,7 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { carveOpening } from './_carve.mjs';
 import { createRunRoom, R, vec } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { classes, gallery, hall, shell } from './_run11Kit.mjs';
 import { furnish } from './_run11Rooms.mjs';
@@ -189,6 +190,7 @@ export default function generate() {
   k.civilians.push({ id: 'cmdClerk', position: vec(-11.3, 0, 31.2), yaw: 0 });
   k.civilians.push({ id: 'cmdOfficer', position: vec(11.3, 0, 31.2), yaw: 0 });
   snapToWalls(k);
+  fitBodies(k);
   k.finish({
     zones: [
       ['Aula', hall, 'open'],

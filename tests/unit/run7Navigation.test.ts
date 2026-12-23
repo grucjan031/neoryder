@@ -180,10 +180,12 @@ it('run7: kapsuła mieści się na starcie i we wszystkich 20 punktach spawnu', 
 it('run7: osłony w salonie nie zostawiają pustego kwadratu większego niż 8 m', () => {
   const covers = room.blocks.filter(
     (b) =>
-      b.visible !== false &&
+      // Bryły z `fitBodies` dzielą model na warstwy, więc liczy się tylko ich wierzch.
+      (b.bullets === false
+        ? b.position.y + b.size.y / 2 > 0.8
+        : b.visible !== false && b.size.y >= 0.8) &&
       !b.walkable &&
       !b.ceiling &&
-      b.size.y >= 0.8 &&
       b.position.y - b.size.y / 2 >= -0.5 &&
       b.position.y - b.size.y / 2 <= 1.2,
   );

@@ -72,6 +72,13 @@ const portals = [
   [20, -14, 0, 4, 'peron1', 'kontrola'],
   [14, -38, 0, 4, 'winda', 'peron2'],
 ];
+// Plakaty, przed którymi stoją meble: przesunięcie wzdłuż ściany. Klucz: płaszczyzna, strona, środek odcinka.
+const POSTER_SHIFT = {
+  '34,-1,20': -3,
+  '30,-1,-4': 1.5,
+  '-14,1,-26': -1.94,
+  '-30,1,-4': -3.5,
+};
 export function roof(k, r, h, mat = 'run9_ceiling') {
   ceilingSlab(k, r, h, mat, 0.2);
   k.rainShelters.push({
@@ -198,12 +205,13 @@ function walls(k, key, r, h, color) {
         (key !== 'kasy' || mid < 0)
       ) {
         const yaw = (turn + (side < 0 ? 2 : 0)) * Q;
-        strip(mid, 1.99, 1.7, 0.94, 0.08, 'metal', 0.28);
+        const spot = mid + (POSTER_SHIFT[`${at},${side},${Math.round(mid)}`] ?? 0);
+        strip(spot, 1.99, 1.7, 0.94, 0.08, 'metal', 0.28);
         k.decal(
           'stn_poster_wall',
-          turn ? at + side * 0.37 : mid,
+          turn ? at + side * 0.37 : spot,
           1.99,
-          turn ? mid : at + side * 0.37,
+          turn ? spot : at + side * 0.37,
           1.58,
           0.82,
           yaw,
@@ -295,8 +303,9 @@ export function shell(k) {
       k.neon(
         'stn_sign_' + (side > 0 ? plus : minus),
         x + Math.sin(yaw) * 0.29,
-        3.62,
-        z + Math.cos(yaw) * 0.29,
+        // Rama windy zasłania belkę, więc jej szyld wisi na ścianie nad ramą.
+        plus === 'winda' && side > 0 ? 4.7 : 3.62,
+        z + Math.cos(yaw) * (plus === 'winda' && side > 0 ? 0.21 : 0.29),
         side < 0 && minus === 'stacja' ? 1.8 : 1,
         side < 0 && minus === 'stacja' ? 0.45 : 0.5,
         yaw,

@@ -7,6 +7,7 @@
 // Projekt: docs/maps/run8.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run8Rooms.mjs';
 import {
@@ -527,6 +528,7 @@ export default function generate() {
   mechanisms(k);
   panelling(k);
   snapToWalls(k);
+  fitBodies(k, { decor: ['fus_telemetry_screen_wall', 'city_pipe_run'] });
   k.finish({
     points: [
       ['A', 0, Y_L0, 14],

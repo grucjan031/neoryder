@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { createPlacer } from './_run3Kit.mjs';
 import { shell, upper, rooms, cladding } from './_run9Kit.mjs';
@@ -115,6 +116,7 @@ export default function generate() {
   mechanisms(k);
   cladding(k);
   snapToWalls(k);
+  fitBodies(k, { decor: ['bw_freight_lift_frame'] });
   k.finish({
     points: [
       ['A', 0, 0, 8],

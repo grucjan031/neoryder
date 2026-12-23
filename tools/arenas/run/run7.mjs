@@ -5,6 +5,7 @@
 // Projekt: docs/maps/run7.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run7Rooms.mjs';
 import { SPAWNS, dress, garden, mechanisms, panelling } from './_run7Dress.mjs';
@@ -550,6 +551,7 @@ export default function generate() {
   mechanisms(k);
   panelling(k);
   snapToWalls(k);
+  fitBodies(k, { decor: ['res_cctv_monitor_wall', 'city_shutter'] });
   k.finish({
     points: [
       ['A', 0, Y_L0, -6],

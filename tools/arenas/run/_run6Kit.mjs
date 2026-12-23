@@ -327,13 +327,15 @@ export function shell(k) {
       [1, a],
       [-1, b],
     ]) {
-      const gate = z === 34,
+      // Szyld bramy od strony hali wisi na ścianie: rama stoi za nią, na zewnątrz.
+      const inner = z === 34 && side < 0;
+      const gate = z === 34 && !inner,
         lift = z === -38;
       const yaw = (t + (side < 0 ? 2 : 0)) * Q,
-        offset = gate ? 0.15 : lift ? 0.57 : 0.27;
-      const y = gate ? 4.88 : lift ? 3.77 : 3.61,
-        width = gate ? 4.9 : 1.56,
-        height = gate ? 0.92 : 0.36;
+        offset = gate ? 0.15 : lift ? 0.57 : inner ? 0.225 : 0.27;
+      const y = gate ? 4.88 : inner ? 4.5 : lift ? 3.77 : 3.61,
+        width = gate ? 4.9 : inner ? 3.2 : 1.56,
+        height = gate ? 0.92 : inner ? 0.6 : 0.36;
       const depth = gate ? 0.3 : lift ? 0.28 : 0.09;
       const px =
           x + Math.sin(yaw) * (lift ? offset - (depth - 0.09) / 2 : offset),

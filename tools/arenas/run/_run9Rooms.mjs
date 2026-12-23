@@ -100,7 +100,7 @@ function train(k, p) {
       // Drzwi peronowe do wysokości dachu składu: niższą szybę dało się przeskoczyć i wypaść na tor.
       box(k, (hi + lo) / 2, 2.25, z, hi - lo, 2.3, 0.08, 'glass_clear');
       for (let x = lo; x < hi; x += 3)
-        box(k, Math.min(x + 0.04, hi - 0.04), 2.25, z, 0.08, 2.3, 0.14, 'trim');
+        box(k, Math.min(x + 0.05, hi - 0.05), 2.25, z, 0.08, 2.3, 0.14, 'trim');
       const side = z === -30 ? -1 : 1;
       box(
         k,
@@ -145,6 +145,7 @@ function train(k, p) {
     // Z dachu wagonu dało się przeskoczyć szybę i wypaść z tunelu poza mapę.
     box(k, Math.sign(x) * 30, 6.7, -27, 0.3, 6.6, 6, 'metal', {
       visible: false,
+      bullets: false,
     });
   }
 }
