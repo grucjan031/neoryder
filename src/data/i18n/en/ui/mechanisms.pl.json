@@ -29,7 +29,9 @@
     "anomaly": "Overload the anomaly cage",
     "shockFloor": "Electrify the floor",
     "echoBell": "Cut the Echo Bell loose",
-    "echoStone": "Wake the Stone"
+    "echoStone": "Wake the Stone",
+    "thirdRail": "Energize the third rail",
+    "vending": "Shake the vending machine"
   },
   "messages": {
     "supply": "Stash found",

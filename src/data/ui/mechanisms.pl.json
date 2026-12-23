@@ -29,7 +29,9 @@
     "anomaly": "Przeciąż klatkę anomalii",
     "shockFloor": "Włącz podłogę porażeniową",
     "echoBell": "Zerwij linę Dzwonu Echa",
-    "echoStone": "Obudź Kamień"
+    "echoStone": "Obudź Kamień",
+    "thirdRail": "Podaj napięcie na trzecią szynę",
+    "vending": "Potrząśnij automatem"
   },
   "messages": {
     "supply": "Zapas odnaleziony",
