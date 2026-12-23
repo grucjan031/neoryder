@@ -27615,7 +27615,7 @@
         "h": 2.6,
         "w": 5.2
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#3d7bff",
       "yaw": -1.5707963267948966
     },

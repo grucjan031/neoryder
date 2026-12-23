@@ -217,6 +217,10 @@ export const tuning = {
     flySpeedMps: 55,
     elevated: {
       minDropM: 100,
+      /** Miasto w dole: od jakiej części zasięgu gaśnie we mgle, odstęp ulic i siła świateł. */
+      groundFadeStart: 0.42,
+      groundStreetPitchM: 26,
+      groundLightStrength: 0.85,
       towerCount: 8,
       towerNearM: 56,
       towerFarM: 115,

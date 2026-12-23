@@ -5,6 +5,7 @@ import {
   Mesh,
   PerspectiveCamera,
   Scene,
+  ShaderMaterial,
   Vector3,
 } from 'three';
 import { tuning } from '../../src/core/tuning';
@@ -183,6 +184,12 @@ describe('żywe miasto (wysoko położone mapy)', () => {
     expect(ground.position.y).toBeCloseTo(
       envelope.bounds.min.y - 180 - tuning.horizon.groundOffsetM,
     );
+    // Brzeg miasta w dole gaśnie przed końcem płaszczyzny i przed `far`: żadnej prostej krawędzi pod horyzontem.
+    const { fadeRange } = (ground.material as ShaderMaterial).uniforms;
+    const end = (fadeRange!.value as { y: number }).y;
+    expect(end).toBeGreaterThan(100);
+    expect(end).toBeLessThan(ground.scale.x);
+    expect(Math.hypot(end, 180)).toBeLessThan(camera.far);
     atmo.dispose();
   });
 

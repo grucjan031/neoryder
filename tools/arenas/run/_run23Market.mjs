@@ -460,7 +460,7 @@ function market(k) {
   sign(12.2, 7.45, -1, 'bar_24h', 1.8, 0.6, 'amber', 0.2);
   k.holo('holo_implant', -3.5, 4.6, -2.05, 1.6, 1.6, 0, COLOR.blue);
   k.holo('holo_android', 3.5, 4.6, 4.05, 1.6, 1.6, PI, COLOR.green);
-  wallNeon(k, 'market', 'n', -7.2, 5.6, 'iskra', 2.4, 1, COLOR.green, 0.5);
+  wallNeon(k, 'market', 'n', -7.2, 5.6, 'iskra_mono', 2.4, 1, COLOR.green, 0.5);
   wallDecal(k, 'market', 'w', 6.2, 4.6, 'blm_system_lying', 6, 3);
   wallDecal(k, 'market', 'e', -4.5, 5.4, 'blm_no_gods', 7, 3.5);
   wallDecal(k, 'market', 's', 0, 4.8, 'blm_tag_a', 5, 2.5);
@@ -652,7 +652,7 @@ function hacker(k) {
   k.deco('pst_crt', -21.4, 0.95, -14.6, 0.2);
   wallDecal(k, 'hacker', 'n', -20.4, 1.5, 'blm_hero_file', 1.4, 0.88);
   wallDecal(k, 'hacker', 'e', -19.6, 2.4, 'blm_iskra_lives', 1.4, 0.7);
-  wallNeon(k, 'hacker', 'w', -22, 2.9, 'iskra', 1.8, 0.7, COLOR.violet, 0.3);
+  wallNeon(k, 'hacker', 'w', -22, 2.9, 'iskra_mono', 1.8, 0.7, COLOR.violet, 0.3);
   k.deco('blm_cable_drape_b', -21, LOW_H, -17, 0);
   for (const [x, z] of [
     [-22.4, -16.4],
@@ -789,7 +789,7 @@ function hiddenRoom(k) {
   put(k, 'blk_floor_lamp', 18.2, 0, -20.4, 0);
   put(k, 'trm_pallet_wrapped', 16.0, 0, -20.2, 0.1);
   wallDecal(k, 'hidden', 'n', 17.6, 1.8, 'blm_wanted', 1.2, 1.6);
-  wallNeon(k, 'hidden', 'e', -17, 2.6, 'iskra', 1.6, 0.7, COLOR.violet, 0.1);
+  wallNeon(k, 'hidden', 'e', -17, 2.6, 'iskra_mono', 1.6, 0.7, COLOR.violet, 0.1);
   wallDecal(k, 'hidden', 'w', -14.8, 1.6, 'blm_iskra_lives', 1.4, 0.7);
   ceilingRow(k, 'hidden', [
     [20, -19.4, 'violet', 3],

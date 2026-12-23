@@ -368,8 +368,9 @@ function decalsAndEasterEggs(k) {
 function signage(k) {
   const neon = (texture, x, y, z, w, yaw) =>
     k.neon(texture, x, y, z, w, w / 2, yaw, '#ffffff', 0);
-  const amberNeon = (texture, x, y, z, w, yaw) =>
-    k.neon(texture, x, y, z, w, w / 2, yaw, '#ffb84a', 0);
+  // Fioletowe litery pod bursztynowym odcieniem robiły się czerwone, więc szyld ma ciepłą biel.
+  const warmNeon = (texture, x, y, z, w, yaw) =>
+    k.neon(texture, x, y, z, w, w / 2, yaw, '#fff1d6', 0);
 
   // Pełna płyta łączy lico z okładziną także nad rowkami i przerwami tryptyku.
   const plated = (texture, x, y, z, w, yaw, thickness, tint = '#ffffff') => {
@@ -427,8 +428,8 @@ function signage(k) {
 
   neon('res_colonel_office', 0, Y_L1 + 4.2, -17.86, 2.2, 0);
   neon('res_colonel_office', 0, Y_L1 + 4.2, -18.14, 2.2, PI);
-  amberNeon('res_trophy_sanctuary', 11.8, Y_L1 + 4.2, -24.0, 2.2, -Q);
-  amberNeon('res_trophy_sanctuary', 14.0, Y_L1 + 4.2, -17.86, 2.2, 0);
+  warmNeon('res_trophy_sanctuary', 11.8, Y_L1 + 4.2, -24.0, 2.2, -Q);
+  warmNeon('res_trophy_sanctuary', 14.0, Y_L1 + 4.2, -17.86, 2.2, 0);
   plated(
     'res_art_neon_forest',
     12.29,
