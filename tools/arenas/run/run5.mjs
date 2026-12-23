@@ -3,7 +3,13 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
 import { atrium, cladding, interiors, rooms, shell } from './_run5Kit.mjs';
 import { furnish } from './_run5Rooms.mjs';
-import { city, dress, greenery, mechanisms } from './_run5Dress.mjs';
+import {
+  city,
+  dress,
+  floorCover,
+  greenery,
+  mechanisms,
+} from './_run5Dress.mjs';
 export { shots } from './_run5Dress.mjs';
 
 export default function generate() {
@@ -84,6 +90,7 @@ export default function generate() {
   for (const [x, z, y] of spawns)
     if (!y) p.reserve(R(x - 0.9, x + 0.9, z - 0.9, z + 0.9));
   greenery(k, p, rooms);
+  floorCover(k, p, rooms);
   for (const [x, z, y = 0] of spawns) {
     k.arena.floorSpawn(vec(x, y, z));
   }
