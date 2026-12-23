@@ -27,7 +27,11 @@ import type {
 } from '../world/aquariumSchema';
 import { gradientMap } from './materials';
 import { aquariumNoise, aquariumPose } from './aquariumMotion';
-import { aquariumAnimal, aquariumSandDepth, habitatGeometry } from './aquariumModels';
+import {
+  aquariumAnimal,
+  aquariumSandDepth,
+  habitatGeometry,
+} from './aquariumModels';
 
 interface ShoalView {
   tank: AquariumDefinition;
@@ -145,7 +149,20 @@ export class AquariumView {
           }`,
       }),
     );
-    shell.userData.noOutline = true;
+    // Woda jest nieprzezroczysta: jednolita normalna zakrywa obrys geometrii za zbiornikiem,
+    // a nie rysuje krawędzi samej powłoki.
+    const shellNormals = new MeshNormalMaterial({
+      side: BackSide,
+      toneMapped: false,
+    });
+    shellNormals.customProgramCacheKey = () => 'aqShellNormal';
+    shellNormals.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader
+        .replace('normalize( normal ) * 0.5 + 0.5', 'vec3( 0.5, 0.5, 1.0 )')
+        .replace('gl_FragColor.a = 1.0;', 'gl_FragColor.a = 0.0;');
+    };
+    this.materials.add(shellNormals);
+    shell.material.userData.normalMaterial = shellNormals;
     shell.position.set(p.x, p.y, p.z);
 
     if (tank.floorCausticsY !== undefined) {
@@ -223,7 +240,8 @@ export class AquariumView {
         emissive: '#42546c',
         emissiveIntensity: 0.18,
       });
-      const habitatHeader = 'uniform float aquariumTime; attribute float aquariumSway;';
+      const habitatHeader =
+        'uniform float aquariumTime; attribute float aquariumSway;';
       const habitatDeform = /* glsl */ `
         transformed.x += aquariumSway * sin(position.z * 1.4 + position.y * 2.1 + aquariumTime * 1.65);
         transformed.z += aquariumSway * 0.65 * cos(position.x * 1.3 + position.y * 1.9 + aquariumTime * 1.35);
@@ -285,7 +303,8 @@ export class AquariumView {
         opacity: jelly ? 0.78 : 1,
         depthWrite: !jelly,
       });
-      const header = 'uniform float aquariumTime; attribute float aquariumPhase;';
+      const header =
+        'uniform float aquariumTime; attribute float aquariumPhase;';
       const beat = `(aquariumTime * ${(shoal.tailBeatHz * Math.PI * 2).toFixed(5)} + aquariumPhase)`;
       const amplitude = shoal.tailAmplitude.toFixed(5);
       const deformation = jelly
@@ -512,7 +531,10 @@ export class AquariumView {
           tank.position.z +
             Math.max(
               -tank.size.z / 2 + 0.25,
-              Math.min(tank.size.z / 2 - 0.25, anchorZ + jitterZ + wobble * 0.7),
+              Math.min(
+                tank.size.z / 2 - 0.25,
+                anchorZ + jitterZ + wobble * 0.7,
+              ),
             ),
         );
         d.quaternion.identity();

@@ -115,3 +115,9 @@ Modele: `node tools/arenas/run/_run12Models.mjs`. Plakaty i kadry programów: `p
 ### Słabe miejsca
 
 Reżyserka ma od 23 XII drugą ścianę podglądu i wygłuszenie, magazyn plakaty programów; nadal są skromniejsze od studia. Nad lampami studia widać jaśniejszą plamę na suficie.
+
+### Dogrywka 2 (23 XII 2026)
+
+- Serwerownia: panele techniczne zamiast tynku, neutralne światło, zieleń tylko w akcentach.
+- Magazyn dekoracji: regały, wózek z monitorem, reflektor, kufry, rusztowanie, lamperia i pola odkładcze.
+- Trybuna: dwa rzędy siedzisk, środkowy stopień jest przejściem i spocznikiem bocznych ramp. Wcześniej gracz stojący na oparciach był poza trasą wrogów. Nawigacja łączy powierzchnie tylko na końcach ramp, więc nie wolno zastępować spocznika jedną długą rampą.

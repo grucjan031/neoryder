@@ -214,10 +214,17 @@ function bleachers(k) {
   const { x0, x1, z0, tier, rise, aisle } = STANDS;
   for (let i = 0; i < 4; i++) {
     const y = rise * (i + 1),
-      a = z0 + tier * i,
-      b = i === 3 ? 3.75 : a + tier;
+      // Krawędzie zgrane z siatką nawigacji 0,5 m: na drugim stopniu mieści się kapsuła wroga.
+      a = z0 + tier * i - (i === 1 ? 0.1 : 0),
+      b = i === 3 ? 3.75 : z0 + tier * (i + 1) - (i === 0 ? 0.1 : 0);
     k.solid(
-      { minX: x0 + aisle, maxX: x1 - aisle, minZ: a, maxZ: b },
+      // Drugi stopień biegnie przez całą szerokość: spocznik ramp, z którego wróg wchodzi między rzędy.
+      {
+        minX: i === 1 ? x0 : x0 + aisle,
+        maxX: i === 1 ? x1 : x1 - aisle,
+        minZ: a,
+        maxZ: b,
+      },
       0,
       y,
       'tv_studio_floor',
@@ -234,8 +241,10 @@ function bleachers(k) {
       i % 2 ? 'neon_blue' : 'neon_amber',
       { walkable: false },
     );
-    if (i < 3)
-      for (const x of [-6.7, -3.3]) prop(k, 'tv_seat_row', x, a + 0.62, y, 2);
+    // Środkowy stopień bez siedzisk: przejście ≥ 1 m między rzędami.
+    if (i === 0 || i === 2)
+      for (const x of [-6.7, -3.3])
+        prop(k, 'tv_seat_row', x, a + (i ? 0.66 : 0.35), y, 2);
     // Schodkowa obudowa boków.
     for (const x of [x0 - 0.06, x1 + 0.06])
       box(
@@ -250,9 +259,16 @@ function bleachers(k) {
         { walkable: false },
       );
   }
-  const top = z0 + tier * 3;
+  const landing = [z0 + tier - 0.1, z0 + tier * 2];
+  const top = z0 + tier * 3 + 0.3;
   for (const x of [x0 + aisle / 2, x1 - aisle / 2]) {
-    k.ramp(vec(x, 0, -1.9), vec(x, rise * 4, top), aisle, 'tv_carpet');
+    k.ramp(vec(x, 0, -1.9), vec(x, rise * 2, landing[0]), aisle, 'tv_carpet');
+    k.ramp(
+      vec(x, rise * 2, landing[1]),
+      vec(x, rise * 4, top),
+      aisle,
+      'tv_carpet',
+    );
     k.solid(
       { minX: x - aisle / 2, maxX: x + aisle / 2, minZ: top, maxZ: 3.75 },
       0,

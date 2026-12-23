@@ -140,8 +140,9 @@ export function livingTanks() {
     tanks.push({
       id: side < 0 ? 'jelly-west' : 'migration-east',
       seed: 1330 + side,
-      position: vec(side * 10, 3.3, -14),
-      size: vec(12, 6.6, 52),
+      // Koniec wody tuż przed ścianą hali (lico z = 11,85): w toni nie widać gołej płyty.
+      position: vec(side * 10, 3.3, -14.1),
+      size: vec(12, 6.6, 51.8),
       waterColor: side < 0 ? '#243451' : '#163744',
       sandColor: '#42546c',
       habitatCount: 196,

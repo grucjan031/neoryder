@@ -638,6 +638,18 @@ function buildRoomB2(k, p) {
   deco(k, 'wh_wall_terminal', -26.0, Y_BASEMENT + 1.2, -10.22, PI);
   wallPipeRun(k, -26.0, Y_BASEMENT, -25.8, 0, 0.72);
   deco(k, 'city_ac_unit', -31.78, Y_BASEMENT + 2.8, -18.0, Q);
+  // Narożnik przy drzwiach 07: jasne panele kafla, umywalki i prysznic oczu.
+  for (const [x, z, w, d] of [
+    [-31.78, -10.72, 0.04, 1],
+    [-26, -10.21, 11.5, 0.02],
+  ]) {
+    box(k, x, Y_BASEMENT + 1.1, z, w, 2.2, d, 'tv_backstage_wall', {
+      walkable: false,
+    });
+    box(k, x, Y_BASEMENT + 2.24, z, w + 0.03, 0.07, d + 0.03, 'hivis', {
+      walkable: false,
+    });
+  }
 }
 
 /** B3 — Podziemne Zaplecze Serwerowe „Krypta Danych” (X ∈ [20, 32], Z ∈ [-26, -10], y = -5.2 m). */

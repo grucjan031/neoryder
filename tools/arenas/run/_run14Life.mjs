@@ -420,7 +420,7 @@ function rooms(k) {
   });
   make('21', 2, 1, 1, (r) => {
     r.lay('met_memorial_altar', 21, 0, 23.3, r.yaw.back, 0.6);
-    for (const w of [19.2, 20.3, 21.4]) r.at('met_canteen_bench', 21.4, w, 0);
+    for (const w of [19.3, 20.4]) r.at('met_canteen_bench', 21.4, w, 0);
     r.poster('pr_mural_eye', 'back', 21, 2.4, 3.6, 2.4);
     r.poster('pr_mural_time', 'side', 20.6, 2.6, 2.7, 1.8);
     r.poster('pr_rules', 'inner', 20.8, 2.5, 2.2, 1.4);

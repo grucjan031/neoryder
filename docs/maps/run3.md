@@ -591,3 +591,8 @@ Modele: `node tools/arenas/run/_run3Models.mjs`. Materiały mapy mają przedrost
 ### Słabe miejsca
 
 Meble laboratoryjne mają ciemnogranatowe tyły, przez co z bliska zlewają się ze sobą. Strop sali kokonów rozjaśniono 23 XII materiałem `x51_ceiling`, bez nowych świateł.
+
+### Dogrywka 2 (23 XII 2026)
+
+- Dół rampy (18; −43): lamperia techniczna, kolektor, hydrant, terminal, skrzynka i lampa na linkach.
+- Szatnia B2: jasna lamperia z listwą i światło przy drzwiach 07.

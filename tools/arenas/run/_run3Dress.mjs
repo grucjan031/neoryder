@@ -1159,8 +1159,49 @@ function deadEnds(k) {
   });
 }
 
+/** Dół rampy B1 w narożniku (18; −43): kolektor, instalacja, znak piętra i własna lampa. */
+function rampFoot(k) {
+  const y = Y_BASEMENT;
+  const still = { walkable: false };
+  box(k, 17.8, y + 0.7, -43.77, 4.1, 1.4, 0.06, 'machine', still);
+  box(k, 17.8, y + 1.43, -43.76, 4.1, 0.07, 0.1, 'hivis', still);
+  box(k, 19.77, y + 0.7, -42.9, 0.06, 1.4, 1.7, 'machine', still);
+  box(k, 19.76, y + 1.43, -42.9, 0.1, 0.07, 1.7, 'hivis', still);
+  deco(k, 'brk_pipe_wall', 17.8, y + 2.7, -43.8, 0);
+  deco(k, 'kz_hose_reel', 16.6, y + 0.9, -43.74, 0);
+  deco(k, 'wh_wall_terminal', 18.2, y + 1.05, -43.74, 0);
+  deco(k, 'fus_junction_box', 19.2, y, -43.3, 0, 0.7);
+  box(k, 19.2, y + 0.4, -43.3, 1.1, 0.8, 0.6, 'metal', {
+    visible: false,
+    walkable: false,
+  });
+  // Lampa na dwóch linkach, 1,9 m od ściany.
+  ceilingStrip(k, 17.8, y + 4.2, -42.1);
+  for (const x of [17.3, 18.3])
+    for (const h of [-0.1, 1.7, 3.5])
+      box(k, x, h, -42.1, 0.03, 1.8, 0.03, 'metal', still);
+  box(k, 17.8, y + 2.55, -43.72, 1.6, 0.12, 0.14, 'light_panel', still);
+  k.light(17.8, y + 2.9, -42.1, C.warm, 15, 7.5, {
+    floorY: y,
+    groundGlow: false,
+    priority: 1.5,
+    visibleFrom: { x0: 8, x1: 20, z0: -44, z1: -30 },
+  });
+}
+
+/** Szatnia B2: światło nad drzwiami 07, żeby granatowy kafel nie ginął w czerni. */
+function lockerCorner(k) {
+  k.light(-29, Y_BASEMENT + 2.9, -13.7, C.warm, 13, 7, {
+    floorY: Y_BASEMENT,
+    groundGlow: false,
+    visibleFrom: { x0: -32, x1: -20, z0: -20, z1: -10 },
+  });
+}
+
 export function dress(k, placer) {
   deadEnds(k);
+  rampFoot(k);
+  lockerCorner(k);
   crates(k, placer);
   hazards(k, placer);
   crane(k, placer);

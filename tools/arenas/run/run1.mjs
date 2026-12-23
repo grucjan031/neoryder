@@ -1171,7 +1171,7 @@ function fittings(k) {
   k.deco('kz_hose_reel', 28, 4.7, 12.8, -quarter);
   // Ściana warsztatu nad antresolą.
   k.deco('wh_wall_run', -16, 3.35, -8, 0, 0.72);
-  poster(k, 'helmet', -18.6, 4.6, -7.98, 0);
+  poster(k, 'helmet', -12.1, 4.6, -7.98, 0);
   for (const z of [4.6, -10.4]) {
     run(28, 3.6, z, 3);
     box(k, 27.86, 5.1, z, 0.3, 3, 7.8, 'metal', {

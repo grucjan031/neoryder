@@ -23448,7 +23448,7 @@
       "position": {
         "x": 21.4,
         "y": 9.84,
-        "z": 19.2
+        "z": 19.3
       },
       "size": {
         "x": 3,
@@ -23463,22 +23463,7 @@
       "position": {
         "x": 21.4,
         "y": 9.84,
-        "z": 20.3
-      },
-      "size": {
-        "x": 3,
-        "y": 0.48,
-        "z": 0.5
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "met_canteen_bench",
-      "position": {
-        "x": 21.4,
-        "y": 9.84,
-        "z": 21.4
+        "z": 20.4
       },
       "size": {
         "x": 3,

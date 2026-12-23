@@ -265,3 +265,7 @@ Mural: `python tools/textures/run11life.py <katalog z obrazami>`.
 ### Słabe miejsca
 
 Tunel jest prosty i ma tylko trzy osłony; ciemna guma posadzki zostaje, żeby świeciły zbiorniki.
+
+### Dogrywka 2 (23 XII 2026)
+
+Tył ściany hali nie jest już widoczny z tunelu: woda kończy się tuż przed nim (z = 11,8), a powłoka zbiornika (`aquariumView.ts`) zakrywa obrys geometrii stojącej za wodą.

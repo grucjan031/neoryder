@@ -598,3 +598,9 @@ Sprawdzenie w 30 s: `?scene=room-test&room=run1&debug=1`, `tp 6 -2 0 6`, `mechan
 ### Słabe miejsca
 
 Wschodnia ściana pod galerią ma od 23 XII instalacje, wentylatory, plakaty BHP i trzy lampy, które działają tylko dla gracza w tym pasie. Śluza ma przy lampie jasny odblask na stropie.
+
+### Dogrywka 2 (23 XII 2026)
+
+- Bez miejsc, z których gracz strzela bezkarnie: klatka depozytowa ma 4 m, przy podnośniku stoją dwa kontenery jeden na drugim, regał leży płasko, a strefa paletyzatora ma pełne wygrodzenie.
+- Skrzynie przy starcie to zwykły ładunek magazynu (zamiast jasnych, niszczonych). STOP czyta się idąc do bramy, K-09 idąc w głąb śluzy.
+- Galeria wschodnia i ściana nad warsztatem dostały regał części, hydrant, instalację i plakat.

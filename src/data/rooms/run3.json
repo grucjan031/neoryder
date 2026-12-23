@@ -11776,6 +11776,62 @@
       "walkable": false
     },
     {
+      "material": "tv_backstage_wall",
+      "position": {
+        "x": -31.78,
+        "y": -4.1,
+        "z": -10.72
+      },
+      "size": {
+        "x": 0.04,
+        "y": 2.2,
+        "z": 1
+      },
+      "walkable": false
+    },
+    {
+      "material": "hivis",
+      "position": {
+        "x": -31.78,
+        "y": -2.96,
+        "z": -10.72
+      },
+      "size": {
+        "x": 0.07,
+        "y": 0.07,
+        "z": 1.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "tv_backstage_wall",
+      "position": {
+        "x": -26,
+        "y": -4.1,
+        "z": -10.21
+      },
+      "size": {
+        "x": 11.5,
+        "y": 2.2,
+        "z": 0.02
+      },
+      "walkable": false
+    },
+    {
+      "material": "hivis",
+      "position": {
+        "x": -26,
+        "y": -2.96,
+        "z": -10.21
+      },
+      "size": {
+        "x": 11.53,
+        "y": 0.07,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
       "instance": true,
       "material": "metal",
       "model": "lab_cryo_server_rack",
@@ -12359,6 +12415,175 @@
         "x": 4.7,
         "y": 0.12,
         "z": 0.12
+      },
+      "walkable": false
+    },
+    {
+      "material": "machine",
+      "position": {
+        "x": 17.8,
+        "y": -4.5,
+        "z": -43.77
+      },
+      "size": {
+        "x": 4.1,
+        "y": 1.4,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "hivis",
+      "position": {
+        "x": 17.8,
+        "y": -3.7700000000000005,
+        "z": -43.76
+      },
+      "size": {
+        "x": 4.1,
+        "y": 0.07,
+        "z": 0.1
+      },
+      "walkable": false
+    },
+    {
+      "material": "machine",
+      "position": {
+        "x": 19.77,
+        "y": -4.5,
+        "z": -42.9
+      },
+      "size": {
+        "x": 0.06,
+        "y": 1.4,
+        "z": 1.7
+      },
+      "walkable": false
+    },
+    {
+      "material": "hivis",
+      "position": {
+        "x": 19.76,
+        "y": -3.7700000000000005,
+        "z": -42.9
+      },
+      "size": {
+        "x": 0.1,
+        "y": 0.07,
+        "z": 1.7
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 19.2,
+        "y": -4.8,
+        "z": -43.3
+      },
+      "size": {
+        "x": 1.1,
+        "y": 0.8,
+        "z": 0.6
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.3,
+        "y": -0.1,
+        "z": -42.1
+      },
+      "size": {
+        "x": 0.03,
+        "y": 1.8,
+        "z": 0.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.3,
+        "y": 1.7,
+        "z": -42.1
+      },
+      "size": {
+        "x": 0.03,
+        "y": 1.8,
+        "z": 0.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.3,
+        "y": 3.5,
+        "z": -42.1
+      },
+      "size": {
+        "x": 0.03,
+        "y": 1.8,
+        "z": 0.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 18.3,
+        "y": -0.1,
+        "z": -42.1
+      },
+      "size": {
+        "x": 0.03,
+        "y": 1.8,
+        "z": 0.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 18.3,
+        "y": 1.7,
+        "z": -42.1
+      },
+      "size": {
+        "x": 0.03,
+        "y": 1.8,
+        "z": 0.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 18.3,
+        "y": 3.5,
+        "z": -42.1
+      },
+      "size": {
+        "x": 0.03,
+        "y": 1.8,
+        "z": 0.03
+      },
+      "walkable": false
+    },
+    {
+      "material": "light_panel",
+      "position": {
+        "x": 17.8,
+        "y": -2.6500000000000004,
+        "z": -43.72
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.12,
+        "z": 0.14
       },
       "walkable": false
     },
@@ -15770,6 +15995,52 @@
       "yaw": 3.141592653589793
     },
     {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 17.8,
+        "y": -2.5,
+        "z": -43.8
+      },
+      "yaw": 0
+    },
+    {
+      "model": "kz_hose_reel",
+      "position": {
+        "x": 16.6,
+        "y": -4.3,
+        "z": -43.74
+      },
+      "yaw": 0
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": {
+        "x": 18.2,
+        "y": -4.15,
+        "z": -43.74
+      },
+      "yaw": 0
+    },
+    {
+      "model": "fus_junction_box",
+      "position": {
+        "x": 19.2,
+        "y": -5.2,
+        "z": -43.3
+      },
+      "scale": 0.7,
+      "yaw": 0
+    },
+    {
+      "model": "lab_ceiling_strip",
+      "position": {
+        "x": 17.8,
+        "y": -1.35,
+        "z": -42.1
+      },
+      "yaw": 0
+    },
+    {
       "model": "lab_ceiling_strip",
       "position": {
         "x": 2.42,
@@ -16208,6 +16479,43 @@
   ],
   "id": "run3",
   "lights": [
+    {
+      "color": "#fff1d6",
+      "floorY": -5.2,
+      "groundGlow": false,
+      "intensity": 15,
+      "position": {
+        "x": 17.8,
+        "y": -2.3000000000000003,
+        "z": -42.1
+      },
+      "priority": 1.5,
+      "range": 7.5,
+      "visibleFrom": {
+        "x0": 8,
+        "x1": 20,
+        "z0": -44,
+        "z1": -30
+      }
+    },
+    {
+      "color": "#fff1d6",
+      "floorY": -5.2,
+      "groundGlow": false,
+      "intensity": 13,
+      "position": {
+        "x": -29,
+        "y": -2.3000000000000003,
+        "z": -13.7
+      },
+      "range": 7,
+      "visibleFrom": {
+        "x0": -32,
+        "x1": -20,
+        "z0": -20,
+        "z1": -10
+      }
+    },
     {
       "color": "#fff1d6",
       "floorY": 0,
