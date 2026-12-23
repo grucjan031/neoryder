@@ -40,7 +40,11 @@
     "wakeMoth": "Obudź Ćmę",
     "shockFloor": "Włącz podłogę porażeniową",
     "thirdRail": "Podaj napięcie na trzecią szynę",
-    "vending": "Potrząśnij automatem"
+    "vending": "Potrząśnij automatem",
+    "nightShow": "Włącz pokaz nocny",
+    "nightShowOff": "Zakończ pokaz nocny",
+    "coldFlush": "Zrzuć zimną wodę z filtrów",
+    "choir": "Puść chór na pełną głośność"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

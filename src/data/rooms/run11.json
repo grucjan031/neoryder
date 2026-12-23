@@ -133,7 +133,7 @@
   },
   "blocks": [
     {
-      "material": "off_polished_granite",
+      "material": "ak_parquet",
       "position": {
         "x": 0,
         "y": -0.275,
@@ -147,7 +147,7 @@
       "walkable": true
     },
     {
-      "material": "off_polished_granite",
+      "material": "ak_parquet",
       "position": {
         "x": 10.16,
         "y": -0.275,
@@ -161,7 +161,7 @@
       "walkable": true
     },
     {
-      "material": "off_polished_granite",
+      "material": "ak_parquet",
       "position": {
         "x": 10.16,
         "y": -0.275,
@@ -175,7 +175,7 @@
       "walkable": true
     },
     {
-      "material": "off_polished_granite",
+      "material": "ak_parquet",
       "position": {
         "x": -10.16,
         "y": -0.275,
@@ -189,7 +189,7 @@
       "walkable": true
     },
     {
-      "material": "off_polished_granite",
+      "material": "ak_parquet",
       "position": {
         "x": -10.16,
         "y": -0.275,
@@ -203,7 +203,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -15.1,
         "y": -0.275,
@@ -217,7 +217,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -13.2,
         "y": -0.275,
@@ -231,7 +231,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -13.2,
         "y": -0.275,
@@ -301,7 +301,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.1,
         "y": -0.275,
@@ -315,7 +315,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.2,
         "y": -0.275,
@@ -329,7 +329,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.2,
         "y": -0.275,
@@ -343,7 +343,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": -11.2,
         "y": -0.275,
@@ -357,7 +357,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.2,
         "y": -0.275,
@@ -371,7 +371,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.29,
         "y": -0.275,
@@ -399,7 +399,7 @@
       "walkable": true
     },
     {
-      "material": "off_polished_granite",
+      "material": "ak_parquet",
       "position": {
         "x": 0,
         "y": -0.275,
@@ -427,7 +427,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.29,
         "y": -0.275,
@@ -441,7 +441,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 6.355,
         "y": -0.275,
@@ -455,7 +455,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 17,
         "y": -0.275,
@@ -469,7 +469,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -483,7 +483,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -497,7 +497,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.925,
         "y": -0.275,
@@ -525,7 +525,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -539,7 +539,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 6.355,
         "y": -0.275,
@@ -553,7 +553,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 17,
         "y": -0.275,
@@ -567,7 +567,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -581,7 +581,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -595,7 +595,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.925,
         "y": -0.275,
@@ -623,7 +623,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -637,7 +637,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 6.355,
         "y": -0.275,
@@ -651,7 +651,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 17,
         "y": -0.275,
@@ -665,7 +665,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -679,7 +679,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -693,7 +693,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.925,
         "y": -0.275,
@@ -721,7 +721,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -735,7 +735,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 6.355,
         "y": -0.275,
@@ -749,7 +749,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 17,
         "y": -0.275,
@@ -763,7 +763,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -777,7 +777,7 @@
       "walkable": true
     },
     {
-      "material": "off_carpet_tile",
+      "material": "ak_stone",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -791,7 +791,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.925,
         "y": -0.275,
@@ -819,7 +819,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.4,
         "y": -0.275,
@@ -889,7 +889,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.9,
         "y": -0.275,
@@ -903,7 +903,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11.399999999999999,
         "y": -0.275,
@@ -933,7 +933,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -14.2,
         "y": 8.32,
@@ -978,7 +978,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -8.5,
         "y": 8.32,
@@ -1023,7 +1023,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.2,
         "y": 8.32,
@@ -1068,7 +1068,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 3.2,
         "y": 8.32,
@@ -1113,7 +1113,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.5,
         "y": 8.32,
@@ -1158,7 +1158,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 8.32,
@@ -1203,7 +1203,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1,
         "y": 8.36,
@@ -1233,7 +1233,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1,
         "y": 8.36,
@@ -1263,7 +1263,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1,
         "y": 8.36,
@@ -1293,7 +1293,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1,
         "y": 8.36,
@@ -1323,7 +1323,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1,
         "y": 8.36,
@@ -1668,7 +1668,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.35,
         "y": 4.62,
@@ -1713,7 +1713,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 3.35,
         "y": 4.62,
@@ -1758,7 +1758,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -1818,7 +1818,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -1848,7 +1848,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -1908,7 +1908,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -1938,7 +1938,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -1998,7 +1998,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2028,7 +2028,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2088,7 +2088,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2118,7 +2118,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2178,7 +2178,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2208,7 +2208,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2268,7 +2268,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2298,7 +2298,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2358,7 +2358,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2388,7 +2388,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2448,7 +2448,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2478,7 +2478,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2538,7 +2538,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2568,7 +2568,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2628,7 +2628,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 0,
         "y": 4.65,
@@ -2673,7 +2673,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -2718,7 +2718,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 4.66,
@@ -2763,7 +2763,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -2808,7 +2808,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.740000000000002,
         "y": 4.66,
@@ -2853,7 +2853,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.5,
         "y": 4.6499999999999995,
@@ -2883,7 +2883,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.5,
         "y": 4.6499999999999995,
@@ -2913,7 +2913,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -2928,7 +2928,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -2943,7 +2943,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -3003,7 +3003,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -3018,7 +3018,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -3033,7 +3033,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -3227,7 +3227,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.59,
         "y": 0.44,
@@ -3240,7 +3240,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -3266,7 +3266,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 5.85,
         "y": 2.45,
@@ -3318,7 +3318,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11,
         "y": 0.44,
@@ -3344,7 +3344,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 7.2,
         "y": 2.35,
@@ -3370,7 +3370,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 14.8,
         "y": 2.35,
@@ -3396,7 +3396,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -3422,7 +3422,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 4.16,
         "y": 2.35,
@@ -3448,7 +3448,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -3490,7 +3490,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -3535,7 +3535,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 4.66,
@@ -3580,7 +3580,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -3625,7 +3625,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.740000000000002,
         "y": 4.66,
@@ -3670,7 +3670,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.5,
         "y": 4.6499999999999995,
@@ -3700,7 +3700,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.5,
         "y": 4.6499999999999995,
@@ -3730,7 +3730,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -3745,7 +3745,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -3760,7 +3760,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -3820,7 +3820,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -3835,7 +3835,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -3850,7 +3850,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -4044,7 +4044,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.59,
         "y": 0.44,
@@ -4057,7 +4057,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -4083,7 +4083,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 5.85,
         "y": 2.45,
@@ -4135,7 +4135,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.566,
         "y": 0.44,
@@ -4148,7 +4148,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -4174,7 +4174,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 7.2,
         "y": 2.35,
@@ -4200,7 +4200,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 14.09,
         "y": 2.35,
@@ -4226,7 +4226,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -4252,7 +4252,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 4.16,
         "y": 2.35,
@@ -4278,7 +4278,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -4320,7 +4320,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -4365,7 +4365,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 4.66,
@@ -4410,7 +4410,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -4455,7 +4455,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.740000000000002,
         "y": 4.66,
@@ -4500,7 +4500,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.5,
         "y": 4.6499999999999995,
@@ -4530,7 +4530,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.5,
         "y": 4.6499999999999995,
@@ -4560,7 +4560,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -4575,7 +4575,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -4590,7 +4590,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -4650,7 +4650,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -4665,7 +4665,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -4680,7 +4680,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -4874,7 +4874,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.59,
         "y": 0.44,
@@ -4887,7 +4887,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -4913,7 +4913,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 5.85,
         "y": 2.45,
@@ -4965,7 +4965,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.566,
         "y": 0.44,
@@ -4978,7 +4978,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -5004,7 +5004,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 7.2,
         "y": 2.35,
@@ -5030,7 +5030,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 14.09,
         "y": 2.35,
@@ -5056,7 +5056,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -5082,7 +5082,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_board",
       "position": {
         "x": 4.16,
         "y": 2.35,
@@ -5108,7 +5108,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -5150,7 +5150,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -5195,7 +5195,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 4.66,
@@ -5240,7 +5240,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.66,
@@ -5285,7 +5285,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.740000000000002,
         "y": 4.66,
@@ -5330,7 +5330,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.5,
         "y": 4.6499999999999995,
@@ -5360,7 +5360,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.5,
         "y": 4.6499999999999995,
@@ -5390,7 +5390,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -5405,7 +5405,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -5420,7 +5420,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -5480,7 +5480,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.4399999999999995,
         "y": 4.6499999999999995,
@@ -5495,7 +5495,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11,
         "y": 4.6499999999999995,
@@ -5510,7 +5510,7 @@
     },
     {
       "ceiling": true,
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.56,
         "y": 4.6499999999999995,
@@ -5704,7 +5704,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11,
         "y": 0.44,
@@ -5730,7 +5730,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 5.85,
         "y": 2.45,
@@ -5769,7 +5769,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 16.15,
         "y": 2.45,
@@ -5808,7 +5808,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.566,
         "y": 0.44,
@@ -5821,7 +5821,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -5847,7 +5847,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 7.2,
         "y": 2.35,
@@ -5873,7 +5873,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 14.09,
         "y": 2.35,
@@ -5899,7 +5899,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -5925,7 +5925,7 @@
       }
     },
     {
-      "material": "glass",
+      "material": "ak_board",
       "position": {
         "x": 4.16,
         "y": 2.35,
@@ -5951,7 +5951,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -6532,7 +6532,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11,
         "y": 0.44,
@@ -6636,7 +6636,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11,
         "y": 0.44,
@@ -6714,7 +6714,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -6766,7 +6766,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.17,
         "y": 0.44,
@@ -6792,7 +6792,7 @@
       }
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": -9,
         "y": 4.3,
@@ -6806,7 +6806,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 0,
         "y": 5.8,
@@ -6820,7 +6820,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 10,
         "y": 4.3,
@@ -6834,7 +6834,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": -9.7,
         "y": 4.3,
@@ -6848,7 +6848,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 0,
         "y": 6.375,
@@ -6862,7 +6862,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 10.7,
         "y": 4.3,
@@ -6876,7 +6876,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": -3,
         "y": 2.4,
@@ -6890,7 +6890,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 0,
         "y": 3.9,
@@ -6904,7 +6904,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 10,
         "y": 2.4,
@@ -6918,7 +6918,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -9.1,
         "y": 0.62,
@@ -6970,7 +6970,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 10.1,
         "y": 0.62,
@@ -7022,7 +7022,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -9.799999999999999,
         "y": 0.62,
@@ -7074,7 +7074,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 10.799999999999999,
         "y": 0.62,
@@ -7126,7 +7126,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -2.12,
         "y": 1.5,
@@ -7165,7 +7165,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 2.12,
         "y": 1.5,
@@ -7204,7 +7204,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 0,
         "y": 3.12,
@@ -7243,7 +7243,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.52,
         "y": 2.075,
@@ -7282,7 +7282,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.52,
         "y": 2.075,
@@ -7321,7 +7321,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 0,
         "y": 4.2700000000000005,
@@ -7360,7 +7360,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -2.12,
         "y": 1.5,
@@ -7399,7 +7399,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 2.12,
         "y": 1.5,
@@ -7438,7 +7438,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 0,
         "y": 3.12,
@@ -7611,7 +7611,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -15.92,
         "y": 0.27,
@@ -7767,7 +7767,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -15.92,
         "y": 8.379999999999999,
@@ -7793,7 +7793,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 17.92,
         "y": 0.27,
@@ -7949,7 +7949,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.92,
         "y": 8.379999999999999,
@@ -7975,7 +7975,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.92,
         "y": 0.27,
@@ -8391,7 +8391,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.92,
         "y": 4.58,
@@ -8417,7 +8417,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8430,7 +8430,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8482,7 +8482,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8495,7 +8495,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8547,7 +8547,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8560,7 +8560,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8612,7 +8612,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8625,7 +8625,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8677,7 +8677,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8690,7 +8690,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8742,7 +8742,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8755,7 +8755,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8807,7 +8807,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8820,7 +8820,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8872,7 +8872,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8885,7 +8885,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -8937,7 +8937,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -8950,7 +8950,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -9002,7 +9002,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.72,
         "y": 2.25,
@@ -9015,7 +9015,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.25,
@@ -9067,7 +9067,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 17.92,
         "y": 0.27,
@@ -9171,7 +9171,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.92,
         "y": 4.58,
@@ -9197,7 +9197,7 @@
       }
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 9.5,
         "y": 2.4,
@@ -9211,7 +9211,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 17.7,
         "y": 2.4,
@@ -9225,7 +9225,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -9239,7 +9239,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 16.2,
         "y": 3.8499999999999996,
@@ -9253,7 +9253,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -9267,7 +9267,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 3.95,
@@ -9281,7 +9281,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -9295,7 +9295,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -9334,7 +9334,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -9373,7 +9373,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 3.22,
@@ -9412,7 +9412,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -9438,7 +9438,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -9464,7 +9464,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -9542,7 +9542,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.78,
         "y": 2.89,
@@ -9581,7 +9581,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 17.92,
         "y": 0.27,
@@ -9685,7 +9685,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.92,
         "y": 4.58,
@@ -9711,7 +9711,7 @@
       }
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 9.5,
         "y": 2.4,
@@ -9725,7 +9725,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 17.7,
         "y": 2.4,
@@ -9739,7 +9739,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -9753,7 +9753,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 16.2,
         "y": 3.8499999999999996,
@@ -9767,7 +9767,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -9781,7 +9781,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 3.95,
@@ -9795,7 +9795,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -9809,7 +9809,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -9848,7 +9848,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -9887,7 +9887,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 3.22,
@@ -9926,7 +9926,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -9952,7 +9952,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -9978,7 +9978,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -10056,7 +10056,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.78,
         "y": 2.89,
@@ -10095,7 +10095,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 17.92,
         "y": 0.27,
@@ -10199,7 +10199,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.92,
         "y": 4.58,
@@ -10225,7 +10225,7 @@
       }
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 9.5,
         "y": 2.4,
@@ -10239,7 +10239,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 17.7,
         "y": 2.4,
@@ -10253,7 +10253,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 16.2,
         "y": 0.04,
@@ -10267,7 +10267,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 16.2,
         "y": 3.8499999999999996,
@@ -10281,7 +10281,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -10295,7 +10295,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 3.95,
@@ -10309,7 +10309,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -10323,7 +10323,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -10362,7 +10362,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -10401,7 +10401,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 3.22,
@@ -10440,7 +10440,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -10466,7 +10466,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -10492,7 +10492,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -10570,7 +10570,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.78,
         "y": 2.89,
@@ -10609,7 +10609,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 17.92,
         "y": 0.27,
@@ -10713,7 +10713,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.92,
         "y": 4.58,
@@ -10739,7 +10739,7 @@
       }
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 11,
         "y": 2.4,
@@ -10753,7 +10753,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -10767,7 +10767,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 3.95,
@@ -10781,7 +10781,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -10795,7 +10795,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -10834,7 +10834,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -10873,7 +10873,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 3.22,
@@ -10912,7 +10912,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -10938,7 +10938,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -10964,7 +10964,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -11042,7 +11042,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.78,
         "y": 2.89,
@@ -11081,7 +11081,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 17.92,
         "y": 0.27,
@@ -11185,7 +11185,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 17.92,
         "y": 4.58,
@@ -11211,7 +11211,7 @@
       }
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -11225,7 +11225,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 3.95,
@@ -11239,7 +11239,7 @@
       "walkable": false
     },
     {
-      "material": "off_wood_slat_wall",
+      "material": "ak_slat",
       "position": {
         "x": 4,
         "y": 2.4,
@@ -11253,7 +11253,7 @@
       "walkable": false
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -11292,7 +11292,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 1.55,
@@ -11331,7 +11331,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4,
         "y": 3.22,
@@ -11370,7 +11370,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -11396,7 +11396,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -11422,7 +11422,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.84,
         "y": 0.46,
@@ -11500,7 +11500,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 3.78,
         "y": 2.89,
@@ -11734,7 +11734,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.25,
         "y": 1.67,
@@ -11747,7 +11747,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 1.67,
@@ -11760,7 +11760,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 1.67,
@@ -11773,7 +11773,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 0.08,
@@ -11799,7 +11799,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 0.88,
@@ -11825,7 +11825,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 1.68,
@@ -11851,7 +11851,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 2.48,
@@ -11877,7 +11877,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 3.3,
@@ -12111,7 +12111,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.38,
         "y": 2.55,
@@ -12150,7 +12150,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.38,
         "y": 2.55,
@@ -12189,7 +12189,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.25,
         "y": 1.67,
@@ -12202,7 +12202,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 1.67,
@@ -12215,7 +12215,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.26,
         "y": 1.67,
@@ -12228,7 +12228,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 0.08,
@@ -12254,7 +12254,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 0.88,
@@ -12280,7 +12280,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 1.68,
@@ -12306,7 +12306,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 2.48,
@@ -12332,7 +12332,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.36,
         "y": 3.3,
@@ -12722,7 +12722,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.38,
         "y": 2.55,
@@ -12761,7 +12761,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 4.38,
         "y": 2.55,
@@ -12865,7 +12865,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11.3,
         "y": 0.11,
@@ -12891,7 +12891,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11.3,
         "y": 0.78,
@@ -12917,7 +12917,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11.3,
         "y": 1.41,
@@ -12982,7 +12982,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.220000000000001,
         "y": 0.37,
@@ -13008,7 +13008,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.58,
         "y": 0.37,
@@ -13034,7 +13034,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.4,
         "y": 0.4,
@@ -13047,7 +13047,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.4,
         "y": 0.765,
@@ -13151,7 +13151,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.280000000000001,
         "y": 0.912,
@@ -13229,7 +13229,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.26,
         "y": 0.865,
@@ -13255,7 +13255,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.54,
         "y": 0.912,
@@ -13294,7 +13294,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.880000000000001,
         "y": 0.28,
@@ -13307,7 +13307,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.470000000000001,
         "y": 0.51,
@@ -13320,7 +13320,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.290000000000001,
         "y": 0.51,
@@ -13346,7 +13346,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.880000000000001,
         "y": 0.5,
@@ -13516,7 +13516,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.82,
         "y": 0.24,
@@ -13594,7 +13594,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.02,
         "y": 0.37,
@@ -13620,7 +13620,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.379999999999999,
         "y": 0.37,
@@ -13646,7 +13646,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 0.4,
@@ -13659,7 +13659,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 0.765,
@@ -13789,7 +13789,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.059999999999999,
         "y": 0.865,
@@ -13815,7 +13815,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.339999999999998,
         "y": 0.912,
@@ -14024,7 +14024,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.220000000000001,
         "y": 0.37,
@@ -14050,7 +14050,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.58,
         "y": 0.37,
@@ -14076,7 +14076,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.4,
         "y": 0.4,
@@ -14089,7 +14089,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.4,
         "y": 0.765,
@@ -14167,7 +14167,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.02,
         "y": 0.865,
@@ -14193,7 +14193,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.300000000000001,
         "y": 0.912,
@@ -14297,7 +14297,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.52,
         "y": 0.912,
@@ -14480,7 +14480,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.02,
         "y": 0.37,
@@ -14506,7 +14506,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.379999999999999,
         "y": 0.37,
@@ -14532,7 +14532,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 0.4,
@@ -14545,7 +14545,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 0.765,
@@ -14623,7 +14623,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.82,
         "y": 0.865,
@@ -14727,7 +14727,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.319999999999999,
         "y": 0.912,
@@ -14910,7 +14910,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.220000000000001,
         "y": 0.37,
@@ -14936,7 +14936,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.58,
         "y": 0.37,
@@ -14962,7 +14962,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.4,
         "y": 0.4,
@@ -14975,7 +14975,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.4,
         "y": 0.765,
@@ -15079,7 +15079,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.280000000000001,
         "y": 0.912,
@@ -15131,7 +15131,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.26,
         "y": 0.865,
@@ -15157,7 +15157,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.54,
         "y": 0.912,
@@ -15366,7 +15366,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.02,
         "y": 0.37,
@@ -15392,7 +15392,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.379999999999999,
         "y": 0.37,
@@ -15418,7 +15418,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 0.4,
@@ -15431,7 +15431,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.2,
         "y": 0.765,
@@ -15561,7 +15561,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.059999999999999,
         "y": 0.865,
@@ -15587,7 +15587,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.339999999999998,
         "y": 0.912,
@@ -15718,7 +15718,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 12.84,
         "y": 0.24,
@@ -15913,7 +15913,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.15,
         "y": 2.68,
@@ -16423,6 +16423,26 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "met_wall_radiator",
+      "position": {
+        "x": 11.2,
+        "y": 0.45,
+        "z": 7.66
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.9,
+        "z": 0.25
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "res_recording_console",
       "position": {
         "x": 11.4,
@@ -16561,7 +16581,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.9399999999999995,
         "y": 0.22,
@@ -16600,7 +16620,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.459999999999999,
         "y": 0.22,
@@ -16626,7 +16646,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.7,
         "y": 2.02,
@@ -16704,7 +16724,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.78,
         "y": 0.34,
@@ -16717,7 +16737,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.78,
         "y": 0.69,
@@ -16743,7 +16763,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.78,
         "y": 0.24,
@@ -16854,7 +16874,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.34,
         "y": 0.22,
@@ -16893,7 +16913,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.86,
         "y": 0.22,
@@ -16919,7 +16939,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.1,
         "y": 2.02,
@@ -16997,7 +17017,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.02,
         "y": 0.34,
@@ -17010,7 +17030,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.02,
         "y": 0.69,
@@ -17069,7 +17089,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.9399999999999995,
         "y": 0.22,
@@ -17108,7 +17128,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.459999999999999,
         "y": 0.22,
@@ -17134,7 +17154,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.7,
         "y": 2.02,
@@ -17212,7 +17232,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.78,
         "y": 0.34,
@@ -17225,7 +17245,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 9.78,
         "y": 0.69,
@@ -17362,7 +17382,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.34,
         "y": 0.22,
@@ -17401,7 +17421,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.86,
         "y": 0.22,
@@ -17427,7 +17447,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.1,
         "y": 2.02,
@@ -17505,7 +17525,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.02,
         "y": 0.34,
@@ -17518,7 +17538,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.02,
         "y": 0.69,
@@ -17909,7 +17929,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.5,
         "y": 0.42,
@@ -18091,7 +18111,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.1,
         "y": 0.42,
@@ -18325,33 +18345,7 @@
       }
     },
     {
-      "material": "hivis",
-      "position": {
-        "x": 11.4,
-        "y": 2.25,
-        "z": -4.235
-      },
-      "size": {
-        "x": 2.92,
-        "y": 2.08,
-        "z": 0.15
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 11.4,
-        "y": 2.25,
-        "z": -4.2780000000000005
-      },
-      "size": {
-        "x": 2.84,
-        "y": 2,
-        "z": 0.075
-      }
-    },
-    {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.6,
         "y": 0.18,
@@ -18412,7 +18406,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11.4,
         "y": 0.42,
@@ -18425,7 +18419,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11.4,
         "y": 0.86,
@@ -18529,7 +18523,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 10.65,
         "y": 1.135,
@@ -18568,7 +18562,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 12.450000000000001,
         "y": 1.105,
@@ -18620,7 +18614,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 12.620000000000001,
         "y": 1.175,
@@ -18646,7 +18640,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.4,
         "y": 0.37,
@@ -18672,7 +18666,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.4,
         "y": 0.37,
@@ -18698,7 +18692,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.0600000000000005,
         "y": 0.4,
@@ -18711,7 +18705,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.4,
         "y": 0.765,
@@ -19011,7 +19005,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.4,
         "y": 0.37,
@@ -19037,7 +19031,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.4,
         "y": 0.37,
@@ -19063,7 +19057,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.74,
         "y": 0.4,
@@ -19076,7 +19070,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.4,
         "y": 0.765,
@@ -19324,7 +19318,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 8.52,
         "y": 0.37,
@@ -19350,7 +19344,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 10.879999999999999,
         "y": 0.37,
@@ -19376,7 +19370,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.7,
         "y": 0.4,
@@ -19389,7 +19383,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.7,
         "y": 0.765,
@@ -19493,7 +19487,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.58,
         "y": 0.912,
@@ -19545,7 +19539,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 10.559999999999999,
         "y": 0.865,
@@ -19728,7 +19722,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11.059999999999999,
         "y": 0.24,
@@ -19806,7 +19800,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 12.120000000000001,
         "y": 0.37,
@@ -19832,7 +19826,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 14.48,
         "y": 0.37,
@@ -19858,7 +19852,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.3,
         "y": 0.4,
@@ -19871,7 +19865,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.3,
         "y": 0.765,
@@ -19949,7 +19943,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 12.920000000000002,
         "y": 0.865,
@@ -20053,7 +20047,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.42,
         "y": 0.912,
@@ -20288,7 +20282,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 4.2,
         "y": 1.46,
@@ -20535,7 +20529,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.99,
         "y": 2.3899999999999997,
@@ -20561,7 +20555,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.470000000000001,
         "y": 2.17,
@@ -20587,7 +20581,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.95,
         "y": 1.95,
@@ -20613,7 +20607,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.81,
         "y": 2.3899999999999997,
@@ -20639,7 +20633,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.33,
         "y": 2.17,
@@ -20665,7 +20659,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.850000000000001,
         "y": 1.95,
@@ -20678,7 +20672,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11.4,
         "y": 0.09,
@@ -20706,7 +20700,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 11.4,
         "y": 0.24,
@@ -20732,7 +20726,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11.4,
         "y": 1.32,
@@ -20844,7 +20838,7 @@
       }
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 8.35,
         "y": 0.1,
@@ -20858,7 +20852,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 7.074999999999999,
         "y": 0.2,
@@ -20900,7 +20894,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.4,
         "y": 0.1,
@@ -20914,7 +20908,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 11.4,
         "y": 0.2,
@@ -20956,7 +20950,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 14.375,
         "y": 0.1,
@@ -20970,7 +20964,7 @@
       "walkable": true
     },
     {
-      "material": "res_plush_carpet",
+      "material": "ak_carpet",
       "position": {
         "x": 15.575,
         "y": 0.2,
@@ -21012,7 +21006,7 @@
       "walkable": true
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.45,
         "y": 0.8400000000000001,
@@ -21025,7 +21019,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.45,
         "y": 1.3,
@@ -21201,7 +21195,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 6.9,
         "y": 0.64,
@@ -21279,7 +21273,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 7.45,
         "y": 0.8400000000000001,
@@ -21292,7 +21286,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.45,
         "y": 1.3,
@@ -21468,7 +21462,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 10.3,
         "y": 0.8400000000000001,
@@ -21481,7 +21475,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 10.3,
         "y": 1.3,
@@ -21683,7 +21677,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 12.5,
         "y": 0.8400000000000001,
@@ -21696,7 +21690,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 12.5,
         "y": 1.3,
@@ -21872,7 +21866,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.2,
         "y": 0.8400000000000001,
@@ -21885,7 +21879,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.2,
         "y": 1.3,
@@ -22061,7 +22055,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.75,
         "y": 0.64,
@@ -22139,7 +22133,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.2,
         "y": 0.8400000000000001,
@@ -22152,7 +22146,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.2,
         "y": 1.3,
@@ -22302,7 +22296,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.55,
         "y": 1.18,
@@ -22341,7 +22335,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 10.4,
         "y": 1.18,
@@ -22380,7 +22374,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 12.4,
         "y": 1.18,
@@ -22419,7 +22413,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.25,
         "y": 1.18,
@@ -23134,7 +23128,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.35,
         "y": 0.48,
@@ -23287,7 +23281,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 7.92,
         "y": 0.37,
@@ -23300,7 +23294,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 10.28,
         "y": 0.37,
@@ -23313,7 +23307,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.1,
         "y": 0.42,
@@ -23326,7 +23320,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.1,
         "y": 0.765,
@@ -23391,7 +23385,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.74,
         "y": 0.8600000000000001,
@@ -23417,7 +23411,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 8.02,
         "y": 0.907,
@@ -23521,7 +23515,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 10.2,
         "y": 0.907,
@@ -23534,7 +23528,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.1,
         "y": 0.57,
@@ -23547,7 +23541,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.1,
         "y": 0.54,
@@ -23795,7 +23789,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.120000000000001,
         "y": 0.37,
@@ -23821,7 +23815,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.48,
         "y": 0.37,
@@ -23847,7 +23841,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.3,
         "y": 0.4,
@@ -23860,7 +23854,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.3,
         "y": 0.765,
@@ -23938,7 +23932,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.920000000000002,
         "y": 0.865,
@@ -23964,7 +23958,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.200000000000001,
         "y": 0.912,
@@ -24277,7 +24271,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 14.5,
         "y": 0.11,
@@ -24291,7 +24285,7 @@
       "walkable": true
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.120000000000001,
         "y": 0.59,
@@ -24317,7 +24311,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 15.48,
         "y": 0.59,
@@ -24343,7 +24337,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.3,
         "y": 0.62,
@@ -24356,7 +24350,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.3,
         "y": 0.985,
@@ -24486,7 +24480,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 15.16,
         "y": 1.085,
@@ -24512,7 +24506,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.44,
         "y": 1.1320000000000001,
@@ -24643,7 +24637,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 12.940000000000001,
         "y": 0.45999999999999996,
@@ -24736,7 +24730,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -6,
         "y": 1.02,
@@ -25067,7 +25061,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -13.8,
         "y": 2.5,
@@ -25106,7 +25100,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -14.56,
         "y": 6.67,
@@ -25142,7 +25136,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -13.040000000000001,
         "y": 6.67,
@@ -25178,7 +25172,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -13.8,
         "y": 2.5,
@@ -25217,7 +25211,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -14.56,
         "y": 6.67,
@@ -25253,7 +25247,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -13.040000000000001,
         "y": 6.67,
@@ -25289,7 +25283,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -13.8,
         "y": 2.5,
@@ -25328,7 +25322,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -14.56,
         "y": 6.67,
@@ -25364,7 +25358,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -13.040000000000001,
         "y": 6.67,
@@ -25415,7 +25409,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 6,
         "y": 1.02,
@@ -25605,7 +25599,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 11.540000000000001,
         "y": 0.6200000000000001,
@@ -25631,7 +25625,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 10.82,
         "y": 0.667,
@@ -25670,7 +25664,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 9.3,
         "y": 0.24,
@@ -25798,7 +25792,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.8,
         "y": 2.5,
@@ -25837,7 +25831,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.040000000000001,
         "y": 6.67,
@@ -25873,7 +25867,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.56,
         "y": 6.67,
@@ -25909,7 +25903,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.8,
         "y": 2.5,
@@ -25948,7 +25942,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.040000000000001,
         "y": 6.67,
@@ -25984,7 +25978,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.56,
         "y": 6.67,
@@ -26020,7 +26014,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 13.8,
         "y": 2.5,
@@ -26059,7 +26053,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 13.040000000000001,
         "y": 6.67,
@@ -26095,7 +26089,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 14.56,
         "y": 6.67,
@@ -26211,7 +26205,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": 12.8,
         "y": 0.46,
@@ -26237,7 +26231,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 12.8,
         "y": 1.85,
@@ -26546,7 +26540,7 @@
       }
     },
     {
-      "material": "res_nero_marble",
+      "material": "ak_marble",
       "position": {
         "x": -3.48,
         "y": 0.08,
@@ -26559,7 +26553,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.7,
         "y": 1.24,
@@ -26572,7 +26566,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.48,
         "y": 2.38,
@@ -26598,7 +26592,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.46,
         "y": 1.22,
@@ -26637,7 +26631,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.46,
         "y": 1.22,
@@ -27112,7 +27106,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -3.12,
         "y": 0.24,
@@ -27216,7 +27210,33 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "hivis",
+      "position": {
+        "x": -10.4,
+        "y": 6.35,
+        "z": 20.2
+      },
+      "size": {
+        "x": 7.5,
+        "y": 3.8,
+        "z": 0.12
+      }
+    },
+    {
+      "material": "hivis",
+      "position": {
+        "x": 11.4,
+        "y": 6.35,
+        "z": 20.2
+      },
+      "size": {
+        "x": 7.5,
+        "y": 3.8,
+        "z": 0.12
+      }
+    },
+    {
+      "material": "ak_walnut",
       "position": {
         "x": -1.05,
         "y": 7.25,
@@ -27265,7 +27285,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1.05,
         "y": 7.25,
@@ -27314,7 +27334,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -1.05,
         "y": 7.25,
@@ -27363,7 +27383,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1.05,
         "y": 7.25,
@@ -27412,7 +27432,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": -1.05,
         "y": 7.25,
@@ -27461,7 +27481,7 @@
       }
     },
     {
-      "material": "res_dark_walnut",
+      "material": "ak_walnut",
       "position": {
         "x": 1.05,
         "y": 7.25,
@@ -31790,6 +31810,81 @@
   ],
   "decals": [
     {
+      "opacity": 0.92,
+      "position": {
+        "x": 7.2,
+        "y": 2.35,
+        "z": 19.8
+      },
+      "size": {
+        "h": 2.05,
+        "w": 2.9
+      },
+      "surface": "wall",
+      "texture": "ak_kreda_0",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 0.92,
+      "position": {
+        "x": 14.8,
+        "y": 2.35,
+        "z": 19.8
+      },
+      "size": {
+        "h": 2.05,
+        "w": 2.9
+      },
+      "surface": "wall",
+      "texture": "ak_kreda_4",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 0.92,
+      "position": {
+        "x": 7.2,
+        "y": 2.35,
+        "z": 7.8
+      },
+      "size": {
+        "h": 2.05,
+        "w": 2.9
+      },
+      "surface": "wall",
+      "texture": "ak_kreda_1",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 0.92,
+      "position": {
+        "x": 7.2,
+        "y": 2.35,
+        "z": -4.2
+      },
+      "size": {
+        "h": 2.05,
+        "w": 2.9
+      },
+      "surface": "wall",
+      "texture": "ak_kreda_2",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 0.92,
+      "position": {
+        "x": 7.2,
+        "y": 2.35,
+        "z": -16.2
+      },
+      "size": {
+        "h": 2.05,
+        "w": 2.9
+      },
+      "surface": "wall",
+      "texture": "ak_kreda_3",
+      "yaw": 3.141592653589793
+    },
+    {
       "opacity": 1,
       "position": {
         "x": 3.76,
@@ -32547,25 +32642,6 @@
         0.6
       ],
       "yaw": 0
-    },
-    {
-      "opacity": 1,
-      "position": {
-        "x": 11.4,
-        "y": 2.25,
-        "z": -4.32
-      },
-      "size": {
-        "h": 1.96,
-        "w": 2.8
-      },
-      "surface": "wall",
-      "texture": "ak_wystawa",
-      "textureBand": [
-        0.4,
-        0.6
-      ],
-      "yaw": 3.141592653589793
     },
     {
       "opacity": 1,
@@ -33672,6 +33748,36 @@
       "yaw": 0
     },
     {
+      "opacity": 1,
+      "position": {
+        "x": -10.4,
+        "y": 6.35,
+        "z": 20.27
+      },
+      "size": {
+        "h": 3.6,
+        "w": 7.2
+      },
+      "surface": "wall",
+      "texture": "ak_mural_founders",
+      "yaw": 0
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": 11.4,
+        "y": 6.35,
+        "z": 20.27
+      },
+      "size": {
+        "h": 3.6,
+        "w": 7.2
+      },
+      "surface": "wall",
+      "texture": "ak_mural_exam",
+      "yaw": 0
+    },
+    {
       "opacity": 0.28,
       "position": {
         "x": 17.93,
@@ -34062,34 +34168,7 @@
       "position": {
         "x": 11,
         "y": 1.15,
-        "z": 7.87
-      },
-      "yaw": 3.141592653589793
-    },
-    {
-      "model": "off_acoustic_wall_panel",
-      "position": {
-        "x": 11,
-        "y": 1.15,
-        "z": -4.13
-      },
-      "yaw": 3.141592653589793
-    },
-    {
-      "model": "off_acoustic_wall_panel",
-      "position": {
-        "x": 11,
-        "y": 1.15,
         "z": -16.13
-      },
-      "yaw": 3.141592653589793
-    },
-    {
-      "model": "off_acoustic_wall_panel",
-      "position": {
-        "x": 11,
-        "y": 1.15,
-        "z": -28.13
       },
       "yaw": 3.141592653589793
     },
@@ -34965,6 +35044,127 @@
     }
   ],
   "maxAlive": 8,
+  "mechanisms": [
+    {
+      "cooldownS": 25,
+      "effects": [
+        {
+          "damage": 70,
+          "kind": "blast",
+          "position": {
+            "x": 8,
+            "y": 1,
+            "z": -20.8
+          },
+          "radiusM": 4.2
+        },
+        {
+          "damage": 70,
+          "kind": "blast",
+          "position": {
+            "x": 11.4,
+            "y": 1,
+            "z": -23.6
+          },
+          "radiusM": 4.2
+        },
+        {
+          "damage": 70,
+          "kind": "blast",
+          "position": {
+            "x": 14.8,
+            "y": 1,
+            "z": -20.8
+          },
+          "radiusM": 4.2
+        },
+        {
+          "cue": "jukebox",
+          "kind": "cue",
+          "position": {
+            "x": 11.4,
+            "y": 1.5,
+            "z": -22
+          }
+        }
+      ],
+      "id": "choir-blast",
+      "mode": "repeat",
+      "prompt": "choir",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "button",
+          "position": {
+            "x": 3.7,
+            "y": 1.35,
+            "z": -22.4
+          },
+          "yaw": -1.5707963267948966
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "action": "off",
+          "ids": [
+            "calibration-booth-arc",
+            "surveillance-console-arc"
+          ],
+          "kind": "hazards"
+        }
+      ],
+      "id": "correction-power",
+      "mode": "toggle",
+      "prompt": "power",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "breaker",
+          "position": {
+            "x": 4.24,
+            "y": 1.4,
+            "z": -34.1
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "energy": true,
+          "heal": true,
+          "kind": "supply"
+        },
+        {
+          "kind": "message",
+          "text": "supply"
+        }
+      ],
+      "id": "locker-19",
+      "mode": "once",
+      "prompt": "search",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": -3.2,
+            "y": 1.3,
+            "z": -15
+          },
+          "size": {
+            "x": 1,
+            "y": 1.7,
+            "z": 0.4
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 10,
   "name": "Akademia Kurogane — piętro 64",
   "panoramaDropM": 180,
@@ -35534,7 +35734,7 @@
       "z": -32.5
     }
   ],
-  "theme": "neonStreet",
+  "theme": "academy",
   "type": "combat",
   "weather": "kuroganeOfficeTower"
 }

@@ -153,3 +153,26 @@ Audyt po poprawkach: `node tools/levels/mapAudit.mjs run11 run13` bez błędów 
 ## Przegląd wizualny (2026-12-04)
 
 Zrzuty `tools/screens/mapInspector.mjs --shots-only` (14 arkuszy 2×2: hol, korytarz skrzydła, wejście do kontraktu; `artifacts/qa1204/before/run11/`). Brak widocznego z-fightingu, dziur, wiszących lub przenikających się obiektów, rozciągniętych decali i szyldów. Ciemne, pełne słupy w holu są zamierzone (kolumny). Poprawek nie było. Poza kadrem zostały sale boczne poza osią kroku 9 m.
+
+## Przebudowa z 23 XII 2026
+
+Ocena przed: 7,8 po ponownym obejrzeniu (niemal czarne sale, granatowa posadzka, puste ciemne tafle na ścianach). Ocena po: **9**.
+
+- Motyw `academy` i materiały `ak_*`: klepka w jodełkę, orzech, butelkowy marmur, mosiądz. Mapa ma własny kolor zamiast wspólnego granatu.
+- Puste tafle szkła zastąpiły tablice szkolne z napisami kredą („Dziękuję firmie za…”, „Nie będę pytać dlaczego.”).
+- Dwa freski w Auli: droga na szczyt (jedno dziecko ogląda się na papierowy samolot) i cena egzaminu.
+- Usunięta zdublowana plansza „Nasze dzielnice” w sali 03 i panele akustyczne schowane za wystawami.
+
+Tekstury: `python tools/textures/run11life.py <katalog z obrazami>`.
+
+### Mechanizmy
+
+| Id                 | Wyzwalacz                                             | Skutek                                                                      |
+| ------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------- |
+| `choir-blast`      | przycisk w galerii przy sali 04 (3,7; −22,4)          | trzy fale dźwięku na podestach chóru; odnawia się 25 s                      |
+| `correction-power` | rozdzielnica w sali 05 (4,24; −34,1)                  | wyłącza i włącza łuki prądu w salach 02 i 05                                |
+| `locker-19`        | otwarta szafka nr 19 w galerii (−3,2; −15)            | jednorazowy zapas zdrowia i energii                                         |
+
+### Słabe miejsca
+
+Sufity sal są ciemne; w sali 05 celowo zostaje surowa, zimna podłoga.

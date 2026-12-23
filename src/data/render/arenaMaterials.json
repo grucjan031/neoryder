@@ -2615,5 +2615,77 @@
     "metalness": 0,
     "bump": 0.25,
     "wetness": 0.15
+  },
+  "ak_walnut": {
+    "texture": "res_dark_walnut",
+    "tint": "#80573a",
+    "scale": 0.45,
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0.4,
+    "wetness": 0.2
+  },
+  "ak_slat": {
+    "texture": "off_wood_slat_wall",
+    "tint": "#94704e",
+    "scale": 0.5,
+    "roughness": 0.6,
+    "metalness": 0.05,
+    "bump": 0.5,
+    "wetness": 0.05
+  },
+  "ak_marble": {
+    "texture": "res_nero_marble",
+    "tint": "#3f6a55",
+    "scale": 0.38,
+    "roughness": 0.25,
+    "metalness": 0.1,
+    "bump": 0.22,
+    "wetness": 0.45
+  },
+  "ak_parquet": {
+    "texture": "ak_parquet",
+    "tint": "#a38d78",
+    "scale": 0.55,
+    "roughness": 0.4,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0.35
+  },
+  "ak_stone": {
+    "texture": "blk_floor_terrazzo",
+    "tint": "#a99f8c",
+    "scale": 0.35,
+    "roughness": 0.35,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.4
+  },
+  "ak_carpet": {
+    "texture": "off_carpet_tile",
+    "tint": "#4f6f5e",
+    "scale": 0.6,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0
+  },
+  "ak_board": {
+    "texture": "pst_wall_plaster",
+    "tint": "#2f5a48",
+    "scale": 0.3,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0
+  },
+  "oc_wall": {
+    "texture": "blm_wall_tile",
+    "tint": "#5b8088",
+    "scale": 0.4,
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0.25,
+    "wetness": 0.2
   }
 }

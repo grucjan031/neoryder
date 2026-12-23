@@ -73,6 +73,7 @@ export type SurfaceTexture =
   | 'ech_boards'
   | 'ech_wallpaper'
   | 'ech_parquet'
+  | 'ak_parquet'
   | 'ech_plaster_soot'
   | 'met_checker_floor'
   | 'met_oil_paint'

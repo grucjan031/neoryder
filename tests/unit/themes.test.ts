@@ -38,6 +38,7 @@ afterEach(() => {
 
 it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () => {
   expect([...themeDefinitions.keys()].sort()).toEqual([
+    'academy',
     'barracks',
     'bioLab',
     'biosphere',
@@ -59,6 +60,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'metroStation',
     'mothDepot',
     'neonStreet',
+    'nereida',
     'panopticon',
     'pulsClub',
     'scrapyard',
