@@ -19,7 +19,7 @@ i kadry z `mapTour`. Poprawki są w generatorach `tools/arenas/run/`.
 - Modele ażurowe i okrągłe (`wh_pallet_rack` 0,65 m, kokony 0,45–0,5 m, kiosk 0,6 m, donice fikusów 0,46 m) zatrzymują gracza pudełkiem
   trochę szerszym od siatki. Pociski lecą według siatki. Gracz nie ma po co wchodzić między półki regału.
 - Leżące regały `ab_rack_tall_toppled` w run10 mają między skrajnymi półkami pełną bryłę (do 0,6 m powietrza): w otwarte od góry
-  kieszenie gracz wpadałby bez wyjścia. Słupy hali w run10 mają pełne pudełko (do 0,46 m): węższe wpuszczało gracza na regały, gdzie wróg nie dojdzie.
+  kieszenie gracz wpadałby bez wyjścia. Słupy hali w run10 mają pełne pudełko (do 0,7 m): węższe wpuszczało gracza na regały, gdzie wróg nie dojdzie.
 - `mall_kiosk` w run2 (0,6 m): powietrze jest tylko pod dachem budki, nad ladą.
 - `tv_skyline_flat`, moduły ścienne i ekrany: różnica kształtu pocisku do 0,2 m.
 - run8: pierścienie reaktora się obracają, więc audyt pokazuje tam przestrzał 0,28 m względem pozy startowej.
