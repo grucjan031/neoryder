@@ -37,7 +37,10 @@
     "echoBell": "Cut the Echo Bell loose",
     "echoStone": "Wake the Stone",
     "craneHook": "Release the crane hook",
-    "wakeMoth": "Wake the Moth"
+    "wakeMoth": "Wake the Moth",
+    "shockFloor": "Electrify the floor",
+    "thirdRail": "Energize the third rail",
+    "vending": "Shake the vending machine"
   },
   "messages": {
     "supply": "Stash found",

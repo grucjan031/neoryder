@@ -52,3 +52,27 @@ Motyw i pogoda `metroStation`. Znak stacji jest własny, bez logo prawdziwego pr
 | Ściana pod antresolą, peron 2 | Ksero: „potem zapytać pana Henryka (nie ma go)”. |
 | Bok pawilonu z zapiekankami | Menu: „Kurogane XXL” i polecenie Bajta. |
 | Schemat linii | Linia 1 nieczynna od stacji Kamienna. |
+
+## Przebudowa z 23 XII 2026
+
+Ocena przed: 8,3 (szare, puste pokoje za peronami, powtarzalne panele). Ocena po: **8,9**.
+
+- **Mozaiki** z kostek: słońce w zenicie nad miastem (hala południowa) i nocny port (hala północna).
+- **Emblemat linii 2** na posadzce obu hal; bursztynowe i błękitne pasy z grotami prowadzą do biegów właściwego peronu.
+- **Dyspozytura** z granatową lamperią, kącikiem zmiany, aneksem i regałami rzeczy znalezionych („odbiór tylko z dowodem i dobrym alibi”).
+- **Rozdzielnia 750 V** z rzędem szaf, mostkiem kablowym i żółtą strefą zagrożenia.
+- Jaśniejsze tło hal, lampy bez białych plam nad pokojami obsługi.
+
+Układ: `_run16Life.mjs`; tekstury: `python tools/textures/run16life.py <katalog z mozaikami>`.
+
+### Mechanizmy
+
+| Id               | Wyzwalacz                                           | Skutek                                                                                    |
+| ---------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `third-rail`     | rozdzielnica w dyspozyturze albo w rozdzielni       | prąd przez 4 s na torach i za żółtą linią obu peronów (x ±22); odnawia się 22 s          |
+| `station-lights` | dźwignia w dyspozyturze                             | gasi i zapala światła peronów; zgaszenie ogłusza wrogów między ścianami peronów           |
+| `vending`        | automaty w hali północnej (12,1; −25,2)             | jednorazowy zapas zdrowia i energii                                                       |
+
+### Słabe miejsca
+
+Środki hal są celowo puste (przejście tłumu). Tory pozostają miejscem bez tras wrogów: karą są pociąg i trzecia szyna.

@@ -240,3 +240,27 @@ i `inmates time 13` pozwalają porównać ruch niezależnie od czasu klatki.
   do wykonania poza tym sandboxem.
 - Pełnych `npm run check` i `npm run e2e` nie uruchamiano zgodnie z briefem;
   odbiór i review Architekta pozostają otwarte.
+
+## Przebudowa z 23 XII 2026 (ma pierwszeństwo przed opisem powyżej)
+
+Ocena przed: 7,5 po ponownym obejrzeniu (wszystko w jednym granacie, puste narożniki galerii, dyżurka jak pudełko). Ocena po: **9**.
+
+- **Wieża nadzoru** (`pr_tower`, 12,6 m) zamiast niskiej dyżurki: kabina strażników i mechaniczne Oko nad blokiem. Dookoła kabiny biegnie pomost na Y 4,8 z trzema kładkami: do obu klatek schodowych i do galerii północnej. To nowa, krótka i odsłonięta trasa przez środek mapy.
+- **Kolor kondygnacji:** parter zielony, galeria 01 w ochrze, galeria 02 fioletowa (lamperie, słupy, czoła galerii, wnętrza cel).
+- **Dwanaście pomieszczeń w narożnikach** z szyldami: depozyt, łaźnia, sanitariat, pralnia; czytelnia, siłownia, izba chorych, sanitariat; warsztat, kaplica lojalności, sala resocjalizacji, skład straży.
+- **Murale** firmy i rysunki więźniów, emblemat Oka na posadzce holu.
+- Cele, więźniowie, cela 19, schody, spawny i zagrożenia bez zmian. Stożki lamp usunięte.
+
+Modele: `tools/blender/sets/pr_heroes.py` (astra). Szyldy, emblemat i murale: `python tools/textures/run14rooms.py <katalog z obrazami>`. Układ: `_run14Life.mjs`.
+
+### Mechanizmy
+
+| Id               | Wyzwalacz                                                                      | Skutek                                                                    |
+| ---------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `shock-floor`    | rozdzielnica na pomoście wieży albo na module przy wejściu (−14,4; 18,7)       | posadzka atrium razi prądem 3,5 s (16 × 22 m); odnawia się 20 s           |
+| `transport-cage` | dźwignia na pomoście albo przy wejściu (14,4; 18,7), albo strzał w wciągarkę   | klatka transportowa spada na emblemat Oka i zostaje jako osłona           |
+| `guard-locker`   | szafki w składzie straży, galeria 02 (23; −20,6)                               | jednorazowy zapas zdrowia i energii                                       |
+
+### Słabe miejsca
+
+Dolna część wieży jest ciemna. Środek galerii bocznych poza osłonami pozostaje pusty, żeby nie zwężać przejść.

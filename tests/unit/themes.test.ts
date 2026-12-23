@@ -59,6 +59,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'metroStation',
     'mothDepot',
     'neonStreet',
+    'panopticon',
     'pulsClub',
     'scrapyard',
     'sectHideout',

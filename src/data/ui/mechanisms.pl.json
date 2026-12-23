@@ -37,7 +37,10 @@
     "echoBell": "Zerwij linę Dzwonu Echa",
     "echoStone": "Obudź Kamień",
     "craneHook": "Zwolnij hak suwnicy",
-    "wakeMoth": "Obudź Ćmę"
+    "wakeMoth": "Obudź Ćmę",
+    "shockFloor": "Włącz podłogę porażeniową",
+    "thirdRail": "Podaj napięcie na trzecią szynę",
+    "vending": "Potrząśnij automatem"
   },
   "messages": {
     "supply": "Zapas odnaleziony",
