@@ -597,4 +597,4 @@ Sprawdzenie w 30 s: `?scene=room-test&room=run1&debug=1`, `tp 6 -2 0 6`, `mechan
 
 ### Słabe miejsca
 
-Wschodnia ściana pod galerią jest nadal długa i dość jednolita. Śluza ma przy lampie jasny odblask na stropie.
+Wschodnia ściana pod galerią ma od 23 XII instalacje, wentylatory, plakaty BHP i trzy lampy, które działają tylko dla gracza w tym pasie. Śluza ma przy lampie jasny odblask na stropie.

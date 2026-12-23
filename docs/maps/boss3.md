@@ -20,7 +20,7 @@ Hala 60 × 52 m, strop 12 m, wejście od południa (+Z).
 - **Środek:** krąg pola prób pod robotem chirurgicznym, sześć żelbetowych filarów 2,4 m. Filar
   zatrzymuje szarżę i ogłusza bossa.
 - **Południe:** pomost na 4,6 m z dwoma biegami schodów i sterownią; pod nim sala zabiegowa
-  (ciepłe światło) i analityka (błękit). GOLIAT mieści się pod pomostem. Przy zachodnich schodach
+  (ciepłe światło) i analityka (błękit) z trzema małymi zbiornikami młodych klonów (te same `gol_tank_*`, skala 0,41). GOLIAT mieści się pod pomostem. Przy zachodnich schodach
   stoi uprząż transportowa olbrzyma (`gol_cradle`).
 - Dziewięcioro naukowców (`scientist`) reaguje jak inni cywile i ucieka do `hideSpots`.
 

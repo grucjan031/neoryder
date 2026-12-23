@@ -513,8 +513,12 @@ function southBays(k, placer) {
   placer.prop('brc_sample_rack', -X + 0.5, 23, 0, 1);
   placer.prop('bw_lab_analyzer_bench', 20.8, 22.3, 0, 0);
   placer.prop('bw_lab_analyzer_bench', 20.8, 21.4, 0, 2);
-  for (const z of [21.2, 23, 24.8])
-    placer.prop('brc_tank_humanoid', X - 0.9, z, 0, 3);
+  // Młode klony pod pomostem. Szkło zostaje w modelu, kolizja obejmuje korpus bez węży.
+  for (const [i, z] of [21.2, 23, 24.8].entries()) {
+    const x = X - 0.9;
+    k.deco(['gol_tank_a', 'gol_tank_c', 'gol_tank_b'][i], x, 0, z, -Q, 0.41);
+    box(k, x, 1.2, z, 1.44, 2.4, 1.44, 'glass_clear', hidden);
+  }
   for (const x of [-25, -15, 0, 15, 25]) {
     box(k, x, GALLERY - 0.62, 22.8, 2.6, 0.08, 0.4, 'light_panel', still);
   }

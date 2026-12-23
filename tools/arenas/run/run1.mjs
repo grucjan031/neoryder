@@ -1183,6 +1183,32 @@ function fittings(k) {
       walkable: false,
     });
   }
+  // Instalacje pod galerią kończą się przed ładowarkami wózków.
+  for (const z of [-9.6, -3, 10.1]) {
+    k.deco('wh_wall_run', 28, 0.1, z, -quarter, 0.8);
+    box(k, 27.8, 1.57, z, 0.4, 2.94, 6.4, 'metal', {
+      visible: false,
+      walkable: false,
+    });
+    k.deco('wh_ceiling_lamp', 26, 2.85, z);
+    // Światło należy do pasa pod galerią: z hali nie zabiera miejsca innym lampom.
+    k.light(26, 2.1, z, COLOR.warm, 22, 11, {
+      floorY: 0,
+      cone: false,
+      groundGlow: false,
+      priority: 2,
+      visibleFrom: { x0: 20.5, x1: 28.4, z0: -21, z1: 13.7 },
+    });
+  }
+  // Żebra blachy pocięłyby plakat, dlatego wisi na płycie.
+  for (const [id, z] of [
+    ['helmet', -14.6],
+    ['hands', 6.1],
+  ]) {
+    box(k, 27.86, 1.9, z, 0.1, 1.75, 1.25, 'machine', { walkable: false });
+    poster(k, id, 27.8, 1.9, z, -quarter);
+  }
+  prop(k, 'wh_weapon_case_stack', 27.1, -17.4, 0, 1);
   // Paletyzator PP-4 między liniami sortowania.
   k.deco('wh_palletizer', 2.2, 0, -31.1);
   for (const [x, z, w, h, d] of [

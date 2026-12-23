@@ -590,4 +590,4 @@ Modele: `node tools/arenas/run/_run3Models.mjs`. Materiały mapy mają przedrost
 
 ### Słabe miejsca
 
-Meble laboratoryjne mają ciemnogranatowe tyły, przez co z bliska zlewają się ze sobą. Strop sali kokonów pozostaje bardzo ciemny.
+Meble laboratoryjne mają ciemnogranatowe tyły, przez co z bliska zlewają się ze sobą. Strop sali kokonów rozjaśniono 23 XII materiałem `x51_ceiling`, bez nowych świateł.

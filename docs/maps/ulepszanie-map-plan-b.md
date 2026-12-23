@@ -41,11 +41,12 @@ boss3 → run1 → run12 → run15 → boss1 → run3 → run14 → run16 → bo
 
 Bez pełnego vitest i e2e (robi je koordynator) i bez zmian w bazie mechanizmów (C). Po każdej mapie: testy mapy, `map:qa`, scalenie origin/main, push.
 
-- [ ] boss3: `brc_tank_humanoid` ×3 przy (29,1; 21,2…24,8), `boss3.mjs` l. 517; sprawdzić z bliska, czy woda zasłania okaz. Jeśli tak: własny zbiornik z przezroczystym szkłem (wzór: `run25_tank_*` z 5469c89e), innym okazem i obudową niż w run25.
-- [ ] run1: długa wschodnia ściana pod galerią.
-- [ ] run3: ciemny strop sali kokonów.
-- [ ] run12: reżyserka i magazyn.
-- [ ] run15: ciemne brzegi sali.
+- [x] boss3: zamiast trzech zbiorników stały gołe skrzynie, bo na liście `CITY_MODEL_PREFIXES` brakowało `brc_` (to samo dotyczyło lodówki i stojaka próbek). Prefiks dopisany, zbiorniki zastąpione małymi `gol_tank_*` z widocznymi klonami.
+- [x] run1: instalacje, wentylatory, plakaty na płytach, skrzynie i trzy lampy z `visibleFrom` tylko pod galerią.
+- [x] run3: jaśniejszy `x51_ceiling`; dodatkowe światła Codexa wycofane, bo zabierały miejsca w puli.
+- [x] run12: druga ściana podglądu, wygłuszenie, trzy plakaty w magazynie.
+- [x] run15: cztery światła brzegów z priorytetem, każde tylko w swojej połowie; jaśniejsze `dc_hall_wall` i `dc_ceiling`.
+- Uwaga do zrzutów: `mapTour --wait 700` łapie kadr przed rozjarzeniem świateł; do oceny jasności używać `--wait 2500`.
 - [ ] Mechanizmy prawdziwym [E] lub strzałem: run11 `choir-blast`, `locker-19`; run13 `night-show`, `cold-flush` (2 zawory), `gift-shop`; run14 `shock-floor` (2), `transport-cage` (2 dźwignie), `guard-locker`; run16 `third-rail` (2), `station-lights`, `vending`. Już sprawdzone: run11 `correction-power`, run14 `transport-cage` strzałem.
 
-Następny krok: zrzuty „przed” pięciu miejsc, potem boss3.
+Następny krok: mechanizmy prawdziwym [E], potem raport.
