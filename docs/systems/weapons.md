@@ -251,7 +251,7 @@ go ponownie w oknie. Komenda `overheat` pozwala powtórzyć próbę bez serii st
 
 ## Wspólny ProjectileSystem
 
-Pociski obu drużyn, rykoszety, laser i przeskoki Łukomiotu korzystają z maski `World | BulletBlocker`. Obrys dekoracji powstaje ze środka i rozmiaru lokalnej bryły modelu GLB, skali instancji i obrotu wokół osi Y. Statyczne obrysy mapy dzielą jedno ciało Rapiera. Minimalna grubość wynosi 3 cm. Pole `blocksBullets` pozwala zmienić zachowanie instancji. Zwykłe sensory świata przepuszczają strzały. Zarejestrowane hurtboxy celów misji przyjmują trafienia.
+Pociski obu drużyn, rykoszety, laser i przeskoki Łukomiotu korzystają z maski `World | BulletBlocker`. Kształt dekoracji i bloków z modelem o stałej skali to zbiór pudełek wypalony z siatki GLB (`src/world/decorShapes.json`, `node tools/maps/bakeDecorShapes.mjs [model…]`), więc strzał obok modelu, pod blatem lub przez kratę leci dalej. Liście, płatki i woda nie zatrzymują kul. Statyczne kształty mapy dzielą jedno ciało Rapiera. Pole `blocksBullets` pozwala zmienić zachowanie instancji. Bryła bloku pod takim modelem i ukryty blok wypełniony w co najmniej połowie widocznym obiektem zatrzymują tylko ciała (`bodyOnlyBlocks`); pole `bullets` bloku to ręczny wyjątek. Zwykłe sensory świata przepuszczają strzały. Zarejestrowane hurtboxy celów misji przyjmują trafienia.
 
 Konstruktor przyjmuje `(world, entities, hurtboxes, damage, bus, tuning)`.
 System jest wspólny dla gracza, AI i parowania. `spawn(spec)` zwraca nowy

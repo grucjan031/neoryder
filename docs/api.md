@@ -6,8 +6,11 @@ Pole `zone` w hurtboksie określa głowę, klatkę piersiową, miednicę lub ko�
 
 ## Kolizja oprawy ze strzałami
 
-`addBulletBlockers(world, decor, minThickness)` tworzy statyczne obrysy materiałów
-z danych modelu i transformacji instancji. Grupa `BulletBlocker` przyjmuje
+`addBulletBlockers(world, decor, minThickness, pieces?, signs?, bodyOnly?)` tworzy statyczne
+kształty z `decorShapes.json` (pudełka wypalone z siatek GLB) i transformacji instancji.
+`bodyOnlyBlocks(blocks, decor)` wskazuje bloki, które zatrzymują ciała, ale nie pociski;
+sceny przekazują ten zbiór do `blockCollider` i `addBulletBlockers`. Pole `bullets`
+w bloku pokoju to ręczny wyjątek od tej reguły. Grupa `BulletBlocker` przyjmuje
 zapytania obu drużyn pocisków. Promienie linii strzału AI używają grupy pocisku.
 Instancja może nadpisać klasyfikację modelu polem `blocksBullets`.
 

@@ -90,6 +90,8 @@ export const roomBlockSchema = z.object({
   /** false = skrzynia `crate` / `crate_small` zostaje statyczną bryłą (domyślnie zniszczalna). */
   destructible: z.boolean().optional(),
   visible: z.boolean().optional(),
+  /** Wyjątek od reguły `bodyOnlyBlocks`: czy bryła bloku zatrzymuje pociski (ciała zawsze). */
+  bullets: z.boolean().optional(),
   ceiling: z.boolean().optional(),
 });
 
