@@ -54,7 +54,6 @@ describe('dane osiągnięć (S4b-01)', () => {
     expect([...icons].sort()).toEqual([...ACHIEVEMENT_ICONS].sort());
     for (const def of achievementDefinitions.values()) {
       expect(def.reward.data ?? 0).toBeGreaterThanOrEqual(0);
-      expect(def.reward.cores ?? 0).toBeGreaterThanOrEqual(0);
       expect(icons.has(def.icon)).toBe(true);
       if (def.kind === 'counter')
         expect(ACHIEVEMENT_COUNTERS).toContain(def.counter);

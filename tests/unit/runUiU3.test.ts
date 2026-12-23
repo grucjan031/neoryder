@@ -162,7 +162,7 @@ describe('podsumowanie i ekrany runu', () => {
           threatLevel: 0,
         } as unknown as NonNullable<RunScreenView['summary']>,
         meta: {
-          rewards: { xp: 10, data: 5, cores: 1 },
+          rewards: { xp: 10, data: 15 },
           levelBefore: 1,
           levelAfter: 1,
           threatUnlocked: false,

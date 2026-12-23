@@ -25,8 +25,8 @@ Gracz nie wie jeszcze, czym są wymienione w kontraktach „Akord” i „kamert
 - **Warunki porażki:**
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem stałego postępu i powtórka misji).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Wyłączenie chłodzenia zapasowego* (zniszczenie dwóch zaworów ciśnieniowych w hali formowania w Warstwie 3, co ogranicza wsparcie wentylacji/wieżyczek przy podejściu) — nagroda: +15 Danych.
-  - *Księga kadr* (zgranie lokalnego rejestru zmian z biura nadzorcy w Warstwie 6 przed wejściem na arenę bossa) — nagroda: +20 Danych.
+  - *Wyłączenie chłodzenia zapasowego* (zniszczenie dwóch zaworów ciśnieniowych w hali formowania w Warstwie 3, co ogranicza wsparcie wentylacji/wieżyczek przy podejściu) — nagroda: +15 NOX.
+  - *Księga kadr* (zgranie lokalnego rejestru zmian z biura nadzorcy w Warstwie 6 przed wejściem na arenę bossa) — nagroda: +20 NOX.
 
 ## Mapa
 
@@ -150,7 +150,7 @@ Gracz nie wie jeszcze, czym są wymienione w kontraktach „Akord” i „kamert
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 150 Danych oraz 3 Rdzenie za ukończenie finału Aktu I (oraz do 35 Danych z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
+  - 180 NOX za ukończenie finału Aktu I (oraz do 35 NOX z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
   - Odblokowanie wyższego progu ulepszeń broni, ostrza plazmowego i implantów w warsztacie Miry (przejście na poziom II kampanii).
 - **Zmiany w kryjówce:**
   - Na tablicy misji mapa sektora **Huty** zostaje przekreślona, a obok niej pojawiają się plany **Bulwaru** i **Tarasa**.

@@ -117,7 +117,7 @@ it('wiąże przelot, dwie fale zasadzki, dowódcę i obie premie', () => {
   );
   expect(mission.bonuses).toMatchObject([
     { until: 'punkt-a', reward: { data: 20 } },
-    { withinS: 10, reward: { cores: 1 } },
+    { withinS: 10, reward: { data: 10 } },
   ]);
 });
 it('Tomasz znika dopiero po powrocie z Hut', () => {
@@ -253,9 +253,9 @@ it('śmierć dowódcy upuszcza tablet podczas starcia, a wznowiony zapis zachowu
       .poll(async () => (await store.loadMeta())?.meta.campaign.completed)
       .toContain(level.id);
     const result = (await store.loadMeta())!.meta;
-    expect(result.cores - meta.cores).toBe(3 + rewards.rewards.coresVictory);
+
     expect(result.data - meta.data).toBe(
-      165 +
+      195 +
         rewards.rewards.dataVictory +
         (result.stats.kills - meta.stats.kills) * rewards.rewards.dataPerKill,
     );

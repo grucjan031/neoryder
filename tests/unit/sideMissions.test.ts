@@ -182,9 +182,6 @@ it.each(contracts)(
       expect(saved.data - meta.state.data).toBe(
         mission.rewards.firstClear.data,
       );
-      expect(saved.cores - meta.state.cores).toBe(
-        mission.rewards.firstClear.cores ?? 0,
-      );
     } finally {
       scene.dispose();
     }

@@ -29,7 +29,7 @@ describe('balans meta (F4-11)', () => {
   });
 
   // Górna granica 4 → 5: wariant A (2026-12-15) obniżył ceny sześciu karabinów ×0,4.
-  it('po 5 runach 2–5 zakupów w warsztacie (Dane i Rdzenie)', () => {
+  it('po 5 runach 2–5 zakupów w warsztacie (NOX)', () => {
     expect(sim.purchases).toBeGreaterThanOrEqual(2);
     expect(sim.purchases).toBeLessThanOrEqual(5);
   });
@@ -49,7 +49,7 @@ describe('balans meta (F4-11)', () => {
     expect(table.map((row) => row.level)).toEqual([0, 1, 2, 3]);
     table.forEach((row, i) => {
       expect(row.victory.xp).toBeGreaterThan(row.deathLayer5.xp);
-      expect(row.victory.cores).toBeGreaterThan(row.deathLayer5.cores);
+      expect(row.victory.data).toBeGreaterThan(row.deathLayer5.data);
       if (i > 0) {
         const prev = table[i - 1]!;
         expect(row.victory.data).toBeGreaterThan(prev.victory.data);

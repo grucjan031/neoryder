@@ -27,7 +27,7 @@ test('Nocny karbon można przymierzyć, kupić i zachować po przeładowaniu', a
     'data-skin',
     'nocny-karbon',
   );
-  await tile.getByRole('button', { name: 'Kup — 120 Danych' }).click();
+  await tile.getByRole('button', { name: 'Kup — 120 NOX' }).click();
   await page.locator('dialog.ui-modal .ui-button--primary').click();
   await tile.getByRole('button', { name: 'Załóż', exact: true }).click();
   await expect(

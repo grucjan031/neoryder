@@ -12,7 +12,7 @@ Język jest wybierany podczas uruchamiania. Parametr `?lang=en` albo `?lang=pl` 
 | ----------------------- | ---------------------- |
 | Rezonans / Rezonanci    | Resonance / Resonants  |
 | ostrze plazmowe         | plasma blade           |
-| Dane / Rdzenie          | Data / Cores           |
+| NOX (nieodmienne)       | NOX                    |
 | Kryjówka                | Hideout                |
 | Ostrze / Moc / Strzelec | Blade / Power / Gunner |
 | Na czas                 | Time Trial             |

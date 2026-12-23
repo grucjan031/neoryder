@@ -356,7 +356,7 @@ it('ładuje cele, spotkania, eskortę i checkpointy w kolejności scenariusza', 
     number: 18,
     act: 3,
     requires: ['m17-przerwa-w-dostawie'],
-    rewards: { firstClear: { data: 110, cores: 2 } },
+    rewards: { firstClear: { data: 130 } },
   });
   expect(
     mission.objectives

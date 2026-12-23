@@ -223,7 +223,7 @@
       "lines": [
         {
           "speaker": "szron",
-          "text": "Próbka w torbie, a na radiu cisza. Dwadzieścia Danych dla ciebie."
+          "text": "Próbka w torbie, a na radiu cisza. Dwadzieścia NOX dla ciebie."
         }
       ]
     },
@@ -330,8 +330,7 @@
   ],
   "rewards": {
     "firstClear": {
-      "data": 90,
-      "cores": 1
+      "data": 100
     }
   }
 }

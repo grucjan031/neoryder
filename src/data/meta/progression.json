@@ -3,7 +3,6 @@
   "starter": {
     "xp": 0,
     "data": 0,
-    "cores": 0,
     "talents": [],
     "unlocks": [
       "blade:plasmaBlade",
@@ -35,8 +34,7 @@
     "dataPerKill": 1,
     "dataPerHeadshotKill": 2,
     "xpPerHeadshotKill": 3,
-    "dataVictory": 30,
-    "coresPerElite": 1,
-    "coresVictory": 3
+    "dataPerElite": 10,
+    "dataVictory": 60
   }
 }

@@ -184,13 +184,12 @@ export function computeRunRewards(
       (summary.headshotKills ?? 0) * rules.dataPerHeadshotKill +
       Math.round(
         (summary.roomsCleared * rules.dataPerRoom +
+          summary.elitesCleared * rules.dataPerElite +
           summary.kills * rules.dataPerKill +
           (victory ? rules.dataVictory : 0)) *
           mult,
-      ),
-    cores:
-      summary.elitesCleared * rules.coresPerElite +
-      (victory ? rules.coresVictory + threatLevel.victoryCores : 0),
+      ) +
+      (victory ? threatLevel.victoryData : 0),
   };
 }
 
@@ -220,7 +219,7 @@ export const defaultMetaRules: MetaRules = {
 /** Naszywka zdobyta przy rozliczeniu: id i jednorazowa nagroda już doliczona do waluty. */
 export interface AchievementUnlock {
   id: string;
-  reward: { data: number; cores: number };
+  reward: { data: number };
 }
 
 export interface ApplyRunResult {
@@ -313,7 +312,6 @@ export class MetaManager {
         : null;
     if (reward) {
       this.current.data += reward.data;
-      this.current.cores += reward.cores;
       if (medal === 'gold')
         for (const unlock of this.addAchievementProgress({
           counters: { speedrun_gold: 1 },
@@ -342,7 +340,6 @@ export class MetaManager {
       return false;
     this.current.weekly.lastClaimedWeek = week;
     this.current.data += weeklyRules.reward.data;
-    this.current.cores += weeklyRules.reward.cores;
     return true;
   }
 
@@ -468,7 +465,7 @@ export class MetaManager {
   }
 
   /**
-   * Odbiera kartę z wyboru po runie: broń i dodatek trafiają do odblokowań, XP i Dane do walut.
+   * Odbiera kartę z wyboru po runie: broń i dodatek trafiają do odblokowań, XP i NOX do salda.
    * Idempotentne: brak czekającego wyboru tego runu zwraca `null` bez zmian; nieznana karta to błąd.
    */
   claimRunRewardCard(runId: string, cardId: string): RewardCard | null {
@@ -639,7 +636,7 @@ export class MetaManager {
     if (s.appliedRunIds.includes(runId))
       return {
         applied: false,
-        rewards: { xp: 0, data: 0, cores: 0 },
+        rewards: { xp: 0, data: 0 },
         levelBefore,
         levelAfter: levelBefore,
         threatUnlocked: false,
@@ -656,7 +653,7 @@ export class MetaManager {
     const rewards =
       mission?.kind === 'side' ||
       (linearMission && (!victory || !summary.missionCompleted))
-        ? { xp: 0, data: 0, cores: 0 }
+        ? { xp: 0, data: 0 }
         : computeRunRewards(summary, entry, this.rules.progression.rewards);
     if (victory && summary.missionCompleted && summary.missionId) {
       if (!mission) throw new Error(`Nieznana misja: ${summary.missionId}`);
@@ -666,14 +663,12 @@ export class MetaManager {
           : s.campaign.completed;
       if (!completed.includes(mission.id)) {
         rewards.data += mission.rewards.firstClear.data;
-        rewards.cores += mission.rewards.firstClear.cores ?? 0;
         completed.push(mission.id);
       }
       s.campaign.pendingDebrief = mission.id;
     }
     s.xp += rewards.xp;
     s.data += rewards.data;
-    s.cores += rewards.cores;
     s.stats.runs += 1;
     if (victory) {
       s.stats.victories += 1;
@@ -828,12 +823,8 @@ export class MetaManager {
       if (!met) continue;
       state.unlocked.push(def.id);
       this.grantItems(def);
-      const reward = {
-        data: def.reward.data ?? 0,
-        cores: def.reward.cores ?? 0,
-      };
+      const reward = { data: def.reward.data ?? 0 };
       this.current.data += reward.data;
-      this.current.cores += reward.cores;
       unlocks.push({ id: def.id, reward });
     }
     return unlocks;
@@ -890,9 +881,7 @@ export class MetaManager {
     const key = `allyGear:${gearId}`;
     if (this.isUnlocked(key)) throw new Error(copy.unlocked);
     if (this.current.data < cost.data) throw new Error(copy.data);
-    if (this.current.cores < cost.cores) throw new Error(copy.cores);
     this.current.data -= cost.data;
-    this.current.cores -= cost.cores;
     this.current.unlocks.push(key);
     this.events?.emit('unlock_purchased', { id: key });
     this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
@@ -978,12 +967,9 @@ export class MetaManager {
     }
     if (def.minLevel !== undefined && this.level < def.minLevel)
       throw new Error(format(copy.level, { n: def.minLevel }));
-    const data = def.cost.data ?? 0;
-    const cores = def.cost.cores ?? 0;
+    const { data } = def.cost;
     if (this.current.data < data) throw new Error(copy.data);
-    if (this.current.cores < cores) throw new Error(copy.cores);
     this.current.data -= data;
-    this.current.cores -= cores;
     this.current.unlocks.push(id);
     if (id.startsWith('module:')) this.removeUnlockedModulesFromOffers();
     if (id === 'drone:base') {
@@ -1236,11 +1222,6 @@ export class MetaManager {
   debugAddData(amount: number): void {
     this.validateDebugAmount(amount);
     this.current.data += Math.max(0, Math.floor(amount));
-  }
-
-  debugAddCores(amount: number): void {
-    this.validateDebugAmount(amount);
-    this.current.cores += Math.max(0, Math.floor(amount));
   }
 
   private validateDebugAmount(amount: number): void {

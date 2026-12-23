@@ -141,7 +141,6 @@ describe('Run i kampania', () => {
     expect(first.rewards).toEqual({
       ...ordinary,
       data: ordinary.data + mission.rewards.firstClear.data,
-      cores: ordinary.cores + (mission.rewards.firstClear.cores ?? 0),
     });
     expect(second.rewards).toEqual(ordinary);
     expect(meta.state.campaign).toEqual({

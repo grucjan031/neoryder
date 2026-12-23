@@ -34,7 +34,7 @@ type MissionState = {
   completedEncounters: string[];
   openGates: string[];
 };
-type FirstClear = { data: number; cores?: number };
+type FirstClear = { data: number };
 
 // Start misji i powrót do kryjówki przeładowują stronę; odpytanie w trakcie
 // nawigacji zwraca undefined zamiast wyjątku.
@@ -501,19 +501,18 @@ function expectRewards(
     xp: rules.xpVictory,
     data:
       rules.dataVictory + kills * rules.dataPerKill + (firstClear?.data ?? 0),
-    cores: rules.coresVictory + (firstClear?.cores ?? 0),
   });
   const badges = achievements.filter(
     (badge) =>
       after.achievements.unlocked.includes(badge.id) &&
       !before.achievements.unlocked.includes(badge.id),
   );
-  const badgeSum = (key: 'data' | 'cores') =>
+  const badgeSum = (key: 'data') =>
     badges.reduce((sum, badge) => sum + (badge.reward[key] ?? 0), 0);
   expect(after.stats.kills - before.stats.kills).toBe(kills);
   expect(after.xp - before.xp).toBe(run.xp);
   expect(after.data - before.data).toBe(run.data + badgeSum('data'));
-  expect(after.cores - before.cores).toBe(run.cores + badgeSum('cores'));
+
   expect(after.appliedRunIds).toHaveLength(before.appliedRunIds.length + 1);
   expect(new Set(after.appliedRunIds).size).toBe(after.appliedRunIds.length);
   return { run, badges: badges.map((badge) => badge.id) };
@@ -777,7 +776,7 @@ test('S10-02: całe demo na jednym zapisie', async ({
               kills,
             ),
             kills,
-            stan: { xp: after.xp, data: after.data, cores: after.cores },
+            stan: { xp: after.xp, data: after.data },
           };
           meta = after;
         });

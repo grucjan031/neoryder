@@ -95,11 +95,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 function costLabel(row: Pick<UnlockRow, 'cost'>): string {
-  const parts: string[] = [];
-  if (row.cost.data > 0) parts.push(`${row.cost.data} ${text.currency.data}`);
-  if (row.cost.cores > 0)
-    parts.push(`${row.cost.cores} ${text.currency.cores}`);
-  return parts.join(' + ');
+  return row.cost.data > 0 ? `${row.cost.data} ${text.currency.data}` : '';
 }
 
 const TREND_MARK = {
@@ -242,8 +238,6 @@ export const createWorkshopPanel: HubPanelFactory = (
         return fill(text.unlocks.requiredLevel, { level: row.minLevel ?? 1 });
       case 'data':
         return text.unlocks.notEnough.data;
-      case 'cores':
-        return text.unlocks.notEnough.cores;
       case 'owned':
       case 'buyable':
         return null;
@@ -270,11 +264,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     change: () => void,
   ): Promise<void> => {
     if (busy || disposed) return;
-    const { data, cores } = ctx.manager.state;
-    const left = [
-      `${data - row.cost.data} ${text.currency.data}`,
-      `${cores - row.cost.cores} ${text.currency.cores}`,
-    ].join(', ');
+    const left = `${ctx.manager.state.data - row.cost.data} ${text.currency.data}`;
     const confirmed = await uiConfirm({
       title: fill(text.shop.confirm.title, { name: row.name }),
       message: fill(text.shop.confirm.message, {
@@ -330,9 +320,9 @@ export const createWorkshopPanel: HubPanelFactory = (
     return section;
   };
 
-  /** Stan zasobów: Dane, Rdzenie i poziom (odczyt przy zakupach). */
+  /** Stan zasobów: NOX i poziom (odczyt przy zakupach). */
   const renderStats = (): HTMLElement => {
-    const { data, cores } = ctx.manager.state;
+    const { data } = ctx.manager.state;
     const box = el('div', 'workshop__stats-box');
     const stat = (label: string, value: number, key: string) => {
       const item = el('span', 'workshop__stat');
@@ -343,7 +333,6 @@ export const createWorkshopPanel: HubPanelFactory = (
     };
     box.append(
       stat(text.header.data, data, 'data'),
-      stat(text.header.cores, cores, 'cores'),
       stat(text.header.level, ctx.manager.level, 'level'),
     );
     return box;
@@ -653,12 +642,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       const skin = skinDefinitions.get(id)!;
       if (owned.has('skin:' + id)) return [0, 0];
       const source = skinSource(id);
-      if (source.kind === 'shop')
-        return [
-          1,
-          (source.unlock.cost.data ?? 0) +
-            (source.unlock.cost.cores ?? 0) * 100,
-        ];
+      if (source.kind === 'shop') return [1, source.unlock.cost.data];
       return [skin.rarity === 'mistrzowski' ? 3 : 2, 0];
     };
     const ordered = [...skinDefinitions.values()]
@@ -714,9 +698,7 @@ export const createWorkshopPanel: HubPanelFactory = (
         const row = rows.find((row) => row.id === 'skin:' + id);
         action.disabled = true;
         if (source.kind === 'shop' && row) {
-          action.textContent = row.cost.cores
-            ? fill(text.skins.buyCores, { n: row.cost.cores })
-            : fill(text.skins.buyData, { n: row.cost.data });
+          action.textContent = fill(text.skins.buyData, { n: row.cost.data });
           action.disabled = row.status !== 'buyable';
           hint = purchaseLabel(row) ?? hint;
           action.onclick = () => void buy(row.id);
@@ -857,7 +839,6 @@ export const createWorkshopPanel: HubPanelFactory = (
       case 'achievement':
       case 'level':
       case 'data':
-      case 'cores':
         return purchaseLabel(card.row) ?? '';
       case 'slots':
         return fill(text.shop.blocked.slots, {

@@ -7,10 +7,7 @@ import feedbackLoopData from '../data/cores/feedbackLoop.json';
 const common = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
-  cost: z.object({
-    data: z.number().int().nonnegative(),
-    cores: z.number().int().nonnegative(),
-  }),
+  cost: z.object({ data: z.number().int().nonnegative() }).strict(),
   achievement: z.string().min(1).optional(),
 });
 const positive = z.number().positive();

@@ -26,8 +26,8 @@ Helixa nie ratuje rozstrojonych — wysłała uzbrojoną ekipę czyszczącą w m
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem postępu i powtórka misji).
   - Śmierć całej grupy cywilów podczas próby wyprowadzenia (jeśli zginą wszyscy uratowani z danej grupy, punkt ewakuacji nie zostaje zaliczony).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Wyprowadzenie wszystkich cywilów bez strat* (zero ofiar wśród cywilów we wszystkich trzech grupach) — nagroda: +25 Danych i +1 Rdzeń (propozycja do strojenia).
-  - *Zabezpieczenie czytnika medycznego dowódcy ekipy czyszczącej* (krótka interakcja przy ciele dowódcy w Skrzydle C przed wejściem do windy) — nagroda: +20 Danych (propozycja do strojenia).
+  - *Wyprowadzenie wszystkich cywilów bez strat* (zero ofiar wśród cywilów we wszystkich trzech grupach) — nagroda: +35 NOX (propozycja do strojenia).
+  - *Zabezpieczenie czytnika medycznego dowódcy ekipy czyszczącej* (krótka interakcja przy ciele dowódcy w Skrzydle C przed wejściem do windy) — nagroda: +20 NOX (propozycja do strojenia).
 
 ## Mapa
 
@@ -126,7 +126,7 @@ Helixa nie ratuje rozstrojonych — wysłała uzbrojoną ekipę czyszczącą w m
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 100 Danych oraz 1 Rdzeń za ukończenie misji (plus do 20 Danych z celu pobocznego oraz +25 Danych i +1 Rdzeń za bezbłędną ewakuację wszystkich cywilów).
+  - 110 NOX za ukończenie misji (plus do 20 NOX z celu pobocznego oraz +35 NOX za bezbłędną ewakuację wszystkich cywilów).
   - Wpis do bazy taktycznej Bajta o zachowaniu rozstrojonych oraz składzie aerozolu ekipy czyszczącej Helixa.
 - **Zmiany w kryjówce:**
   - Łóżko z aparaturą w kąciku łączności stoi już puste; **Ida** chodzi po stacji Kamienna i siada przy ciepłej beczce razem ze Starym Tomaszem.

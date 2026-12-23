@@ -26,8 +26,8 @@ Wolan ostrzega przed skutkami ubocznymi: z tych samych transformatorów ciągną
   - Śmierć Kuriera.
   - Przekroczenie okna czasowego po wyłączeniu pierwszej podstacji — sieć przełącza obciążenie na linie awaryjne i zamyka grodzie transformatorów (powrót do kryjówki z zachowaniem stałego postępu).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Odpięcie kondensatorów buforowych przed wyłączeniem drugiej podstacji* (krótka interakcja w pokoju podejścia — spowalnia narastanie obciążenia o 20 s) — nagroda: +25 Danych.
-  - *Wyłączenie wszystkich trzech podstacji z zapasem co najmniej 60 s na liczniku* — nagroda: +30 Danych.
+  - *Odpięcie kondensatorów buforowych przed wyłączeniem drugiej podstacji* (krótka interakcja w pokoju podejścia — spowalnia narastanie obciążenia o 20 s) — nagroda: +25 NOX.
+  - *Wyłączenie wszystkich trzech podstacji z zapasem co najmniej 60 s na liczniku* — nagroda: +30 NOX.
 
 ## Mapa
 
@@ -137,7 +137,7 @@ Wolan ostrzega przed skutkami ubocznymi: z tych samych transformatorów ciągną
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 100 Danych i 2 Rdzenie za ukończenie misji (plus do 55 Danych z celów opcjonalnych).
+  - 120 NOX za ukończenie misji (plus do 55 NOX z celów opcjonalnych).
   - Odblokowanie modyfikacji zwiększającej odporność na obrażenia od wyładowań/przeciążeń albo skracającej czas interakcji technicznych.
 - **Zmiany w kryjówce:**
   - Kamienna przechodzi na słabsze oświetlenie awaryjne (część lamp przygaszona, głośniejsza praca lokalnych akumulatorów); beczka pozostaje zimna.

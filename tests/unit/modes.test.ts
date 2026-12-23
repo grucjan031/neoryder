@@ -60,8 +60,7 @@ describe('Na czas', () => {
       rank: null,
       reward: null,
     });
-    expect(meta.state.data - state.data).toBe(70);
-    expect(meta.state.cores - state.cores).toBe(1);
+    expect(meta.state.data - state.data).toBe(80);
     expect(meta.state.speedrun[id]?.history.map((r) => r.s)).toEqual([
       t.gold - 2,
       t.gold - 1,
@@ -114,8 +113,7 @@ describe('Wyzwanie tygodnia', () => {
     expect(meta.claimWeekly('2020-W53', goal + 1)).toBe(false);
     expect(meta.claimWeekly('2021-W01', next)).toBe(true);
     expect(meta.claimWeekly('2020-W53', goal)).toBe(false);
-    expect(meta.state.data - state.data).toBe(120);
-    expect(meta.state.cores - state.cores).toBe(4);
+    expect(meta.state.data - state.data).toBe(160);
   });
   it('ogranicza ranking do dziesięciu wyników osobno dla każdego tygodnia', async () => {
     const save = createMemorySaveStore().endless!;

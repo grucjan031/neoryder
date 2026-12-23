@@ -64,7 +64,7 @@ export interface RewardCardView {
   name: string;
   description: string;
   detail?: string;
-  /** Duża liczba na karcie (XP, Dane). */
+  /** Duża liczba na karcie (XP, NOX). */
   amount?: string;
   /** Fragment legendy: pozycja w siatce (rysowany kontur puzzla zamiast podglądu). */
   fragment?: { legendId: string; index: number };

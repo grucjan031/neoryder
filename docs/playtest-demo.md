@@ -34,7 +34,7 @@ Tester startuje z menu głównego i sam decyduje, co kliknąć.
 | 6   | Pierwsza walka               | Czy widzi zapowiedzi ataków (czerwień, bursztyn dla ciosu bez bloku), czy wie, skąd dostaje obrażenia | Wygrywa pierwsze starcie albo rozumie, dlaczego przegrał   |
 | 7   | Wyposażenie i synergie       | Czy zmienia broń/moc, czy zauważa synergie i talenty                                                  | Choć jedna świadoma zmiana buildu                          |
 | 8   | Śmierć (jeśli nastąpi)       | Czy czyta przyczynę i wskazówkę, co klika potem                                                       | Umie powiedzieć, co zrobi inaczej                          |
-| 9   | Powrót do kryjówki           | Czy rozumie Dane, Rdzenie i punkty talentów (podpowiedzi na pasku), czy wydaje punkty                 | Wydaje coś bez pytania                                     |
+| 9   | Powrót do kryjówki           | Czy rozumie NOX i punkty talentów (podpowiedzi na pasku), czy wydaje punkty                 | Wydaje coś bez pytania                                     |
 | 10  | Decyzja o kolejnej próbie    | Czy sam zaczyna kolejny run / misję                                                                   | Gra dalej bez zachęty                                      |
 
 ## Pytania końcowe (1–5 i jedno zdanie)
@@ -42,7 +42,7 @@ Tester startuje z menu głównego i sam decyduje, co kliknąć.
 1. Jak szybko wiedziałeś, co masz robić? (samouczek, kryjówka, misja)
 2. Czy walka była czytelna — widziałeś, skąd idzie zagrożenie?
 3. Czy czułeś różnicę między Ostrzem, Rezonansem i Strzelcem?
-4. Czy rozumiałeś, za co dostajesz Dane, Rdzenie i punkty talentów i na co je wydać?
+4. Czy rozumiałeś, za co dostajesz NOX i punkty talentów i na co je wydać?
 5. Co było najbardziej frustrujące? Co najfajniejsze?
 6. Zagrałbyś jeszcze raz teraz, bez proszenia? (tak / może / nie)
 

@@ -44,11 +44,10 @@ export const rifles = [
 ].map((id) => 'weapon:' + id);
 export const profiles = ['Strzelec', 'Kolekcjoner', 'Ostrze/Moc'] as const;
 type Profile = (typeof profiles)[number];
-type Wallet = { data: number; cores: number };
-const wallet = (): Wallet => ({ data: 0, cores: 0 });
+type Wallet = { data: number };
+const wallet = (): Wallet => ({ data: 0 });
 function add(to: Wallet, amount: Wallet) {
   to.data += amount.data;
-  to.cores += amount.cores;
 }
 const talents = [...talentTrees.values()]
   .flatMap((t) => t.nodes)
@@ -80,8 +79,7 @@ function priority(profile: Profile, id: string) {
     return 1;
   return 0;
 }
-const price = ({ cost }: UnlockDefinition) =>
-  (cost.data ?? 0) + (cost.cores ?? 0);
+const price = ({ cost }: UnlockDefinition) => cost.data;
 const modules = [...droneModules.values()];
 const sets = modules
   .filter((m) => m.slot === 'core')
@@ -167,7 +165,6 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     owned: number;
     bought: string[];
     data: number;
-    cores: number;
     blocked: string;
   }[] = [];
   const cards: string[] = [];
@@ -194,33 +191,24 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
       const next = available.find(
         (x) =>
           priority(profile, x.id) === priority(profile, available[0]!.id) &&
-          (x.cost.data ?? 0) <= balance.data &&
-          (x.cost.cores ?? 0) <= balance.cores,
+          x.cost.data <= balance.data,
       );
       if (!next) {
         const target = available[0];
-        if (target)
-          blocked = [
-            (target.cost.data ?? 0) > balance.data ? 'D' : '',
-            (target.cost.cores ?? 0) > balance.cores ? 'R' : '',
-          ].join('');
+        if (target) blocked = 'NOX';
         break;
       }
       meta.buyUnlock(next.id);
       bought.push(next.id);
       if (rifles.includes(next.id)) marks.first ??= hours;
-      const cost = { data: next.cost.data ?? 0, cores: next.cost.cores ?? 0 };
-      add(spent, cost);
+      add(spent, next.cost);
       balance = meta.state;
     }
     // Obejmuje też naszywki za pierwszy zakup i złoty medal.
     for (const id of balance.achievements.unlocked) {
       if (before.has(id)) continue;
       const { reward } = achievementDefinitions.get(id)!;
-      add(income.achievement, {
-        data: reward.data ?? 0,
-        cores: reward.cores ?? 0,
-      });
+      add(income.achievement, { data: reward.data ?? 0 });
     }
     const has = (id: string) => meta.isUnlocked(id);
     const owned = shop.filter((x) => has(x.id)).length;
@@ -238,7 +226,6 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
       owned,
       bought,
       data: balance.data,
-      cores: balance.cores,
       blocked: blocked || (owned < shop.length ? 'warunek' : ''),
     });
   }

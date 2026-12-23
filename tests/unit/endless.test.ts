@@ -262,7 +262,7 @@ it('arena tygodnia nakłada oba mutatory na pierwszą falę i wypłaca nagrodę 
   await vi.waitFor(() =>
     expect(scene.query('endless')).toMatchObject({ settlement: 'saved' }),
   );
-  expect((await store.loadMeta())?.meta).toMatchObject({ data: 60, cores: 2 });
+  expect((await store.loadMeta())?.meta).toMatchObject({ data: 80 });
   expect((await store.endless!.loadBest(weekly.key))?.wave).toBe(weekly.goal);
 });
 it('po trzeciej fali wybór implantu zatrzymuje czas, a walka kontynuuje numerację i mutator', async () => {
@@ -325,7 +325,6 @@ it('śmierć rozlicza próbę jeden raz, aktualizuje rekord i pozwala zagrać od
   expect(meta?.meta).toMatchObject({
     xp: 50,
     data: 10,
-    cores: 0,
     appliedRunIds: [expect.any(String)],
   });
   document.querySelector<HTMLButtonElement>('[data-action=retry]')!.click();

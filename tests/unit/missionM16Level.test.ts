@@ -47,7 +47,7 @@ it('ładuje liniową trasę po M15 i łączy cele z siedmioma sekcjami', () => {
     act: 3,
     requires: ['m15-kamienna'],
     level: id,
-    rewards: { firstClear: { data: 95, cores: 2 } },
+    rewards: { firstClear: { data: 115 } },
   });
   expect(level).toMatchObject({
     theme: 'neonStreet',

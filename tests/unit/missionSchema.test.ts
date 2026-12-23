@@ -54,7 +54,7 @@ describe('Dane misji', () => {
         expect(enemyDefinitions.has(group.enemy)).toBe(true);
       }
     }
-    expect(mission.rewards.firstClear).toEqual({ data: 95, cores: 1 });
+    expect(mission.rewards.firstClear).toEqual({ data: 105 });
     expect(mission.splashAct).toBe(1);
   });
   it.each([-1, 0, 1.01, Infinity])(

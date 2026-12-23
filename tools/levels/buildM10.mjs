@@ -711,7 +711,7 @@ write(`src/data/missions/${ID}.json`, {
     message('objective:transfer:done', radio.slice(15, 17)),
     message('enterSection:szyb', radio.slice(17)),
   ],
-  rewards: { firstClear: { data: 120, cores: 2 } },
+  rewards: { firstClear: { data: 140 } },
 });
 console.log(
   `M10: ${level.sections.length} sekcji, ${level.encounters.length} spotkań, ${level.blocks.length} bloków, ${level.lights.length} świateł.`,

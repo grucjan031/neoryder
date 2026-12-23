@@ -274,7 +274,6 @@ describe('czytelność opisów danych', () => {
   it('waluty mają spójne etykiety i porada używa aktualnego limitu modułów', () => {
     expect(hud.credits).toBe(runText.credits);
     expect(workshop.currency.data).toBe(meta.summary.data);
-    expect(workshop.currency.cores).toBe(meta.summary.cores);
     expect(
       tips.tips.find((tip) => tip.text.startsWith('Broń ma '))?.text,
     ).toContain(`${progression.moduleSlotsPerWeapon} miejsca`);

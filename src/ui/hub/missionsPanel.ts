@@ -1,5 +1,5 @@
 import copy from '../../data/ui/gameplay.pl.json';
-import { format, plural } from '../../core/i18n';
+import { format } from '../../core/i18n';
 import { z } from 'zod';
 import { weeklyChallenge, currentWeek, weeklyRules } from '../../world/weekly';
 import { raceTime } from '../../world/speedrun';
@@ -39,7 +39,6 @@ const text = z
     firstClear: z.object({
       reward: z.string(),
       claimed: z.string(),
-      cores: z.object({ one: z.string(), few: z.string(), many: z.string() }),
     }),
     groups: z.object({
       story: z.string(),
@@ -68,11 +67,7 @@ const text = z
       baseline: z.string(),
       reward: z.string(),
       baseReward: z.string(),
-      victoryCores: z.object({
-        one: z.string(),
-        few: z.string(),
-        many: z.string(),
-      }),
+      victoryData: z.string(),
       saveError: z.string(),
     }),
     seed: z.object({ label: z.string(), placeholder: z.string() }),
@@ -84,10 +79,6 @@ const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
 const percent = (fraction: number): number => Math.round(fraction * 100);
-
-function coresText(count: number, forms = text.threat.victoryCores): string {
-  return format(plural(count, forms), { count });
-}
 
 /** Seed runu z kryjówki: czysto interfejsowy (symulacja dostaje go przez URL), więc nie przechodzi przez `Rng`. */
 function defaultRunSeed(): string {
@@ -113,7 +104,8 @@ function detailLines(level: ThreatLevel): string[] {
       ? text.threat.baseReward
       : fill(text.threat.reward, { percent: percent(level.rewardMult - 1) }),
   ];
-  if (level.victoryCores > 0) lines.push(coresText(level.victoryCores));
+  if (level.victoryData > 0)
+    lines.push(fill(text.threat.victoryData, { count: level.victoryData }));
   return lines;
 }
 
@@ -194,10 +186,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ? text.firstClear.claimed
         : fill(text.firstClear.reward, {
             data: mission.rewards.firstClear.data,
-          }) +
-          (mission.rewards.firstClear.cores
-            ? coresText(mission.rewards.firstClear.cores, text.firstClear.cores)
-            : '');
+          });
   };
 
   const heading = el(
@@ -288,10 +277,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     .sort((a, b) => a.number - b.number)
     .map((mission) => {
       const reward = mission.level
-        ? fill(text.cardReward, { data: mission.rewards.firstClear.data }) +
-          (mission.rewards.firstClear.cores
-            ? coresText(mission.rewards.firstClear.cores, text.firstClear.cores)
-            : '')
+        ? fill(text.cardReward, { data: mission.rewards.firstClear.data })
         : undefined;
       const parts = card(
         mission.id,
@@ -421,7 +407,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       loadout: loadoutDefinitions.get(challenge.loadout)?.name ?? copy.any,
       n: challenge.goal,
       data: weeklyRules.reward.data,
-      cores: weeklyRules.reward.cores,
     }),
   );
   weekly.button.dataset.mode = 'weekly';

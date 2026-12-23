@@ -21,8 +21,7 @@
     "unlocksPurchase": "Pozwala kupić: {item}"
   },
   "reward": {
-    "data": "{n} Danych",
-    "cores": { "one": "{n} Rdzeń", "few": "{n} Rdzenie", "many": "{n} Rdzeni" },
+    "data": "{n} NOX",
     "join": " i "
   },
   "toast": { "prefix": "Naszywka" },

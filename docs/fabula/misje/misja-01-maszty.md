@@ -26,8 +26,8 @@ Gracz nie wie jeszcze, dlaczego zbrojeniówka inwestuje w wyłapywanie Rezonant�
   - Śmierć Kuriera (standardowy powrót do kryjówki z zachowaniem stałego postępu i powtórka misji).
   - Opcjonalny warunek do strojenia na wyższym progu trudności: przekroczenie okna czasowego przed porannym dostrojeniem o 06:00.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Zgranie logów konserwacyjnych przy drugim maszcie* (krótka interakcja przy skrzynce kablowej przed odpaleniem ładunku) — nagroda: +15 Danych oraz notatka o częstotliwości dostaw z Tarasu (propozycja do strojenia).
-  - *Czyste wyjście po trzeciej detonacji* (wejście do włazu ewakuacyjnego w ciągu 35 s od wybuchu trzeciego masztu — propozycja do strojenia) — nagroda: +20 Danych.
+  - *Zgranie logów konserwacyjnych przy drugim maszcie* (krótka interakcja przy skrzynce kablowej przed odpaleniem ładunku) — nagroda: +15 NOX oraz notatka o częstotliwości dostaw z Tarasu (propozycja do strojenia).
+  - *Czyste wyjście po trzeciej detonacji* (wejście do włazu ewakuacyjnego w ciągu 35 s od wybuchu trzeciego masztu — propozycja do strojenia) — nagroda: +20 NOX.
 
 ## Mapa
 
@@ -143,7 +143,7 @@ Gracz nie wie jeszcze, dlaczego zbrojeniówka inwestuje w wyłapywanie Rezonant�
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 60 Danych za ukończenie misji (oraz do 35 Danych z celów opcjonalnych); Kredyty z pokojów działają jak w zwykłym runie.
+  - 60 NOX za ukończenie misji (oraz do 35 NOX z celów opcjonalnych); Kredyty z pokojów działają jak w zwykłym runie.
   - 1 losowy moduł lub schemat ulepszenia z początkowej puli warsztatu Miry.
 - **Zmiany w kryjówce:**
   - Brak zmian przestrzennych na stacji Kamienna po Misji 01 (pierwsze stałe zmiany zaczynają się po Misji 02).

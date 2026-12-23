@@ -120,7 +120,6 @@ const metaText = z
       rewards: z.string(),
       xp: z.string(),
       data: z.string(),
-      cores: z.string(),
       levelUp: z.string(),
       threatUnlocked: z.string(),
       backToHub: z.string(),
@@ -723,7 +722,6 @@ export class HtmlRunScreens implements RunScreens {
     const rows: [string, string, number][] = [
       ['xp', metaText.xp, meta.rewards.xp],
       ['data', metaText.data, meta.rewards.data],
-      ['cores', metaText.cores, meta.rewards.cores],
     ];
     for (const [key, label, value] of rows) {
       const row = document.createElement('p');
@@ -772,7 +770,6 @@ export class HtmlRunScreens implements RunScreens {
       const label = document.createElement('span');
       const reward = rewardLabel({
         ...(unlock.reward.data ? { data: unlock.reward.data } : {}),
-        ...(unlock.reward.cores ? { cores: unlock.reward.cores } : {}),
       });
       label.textContent = fill(
         reward

@@ -46,8 +46,7 @@
     "factory": "Factory",
     "equip": "Equip",
     "equipped": "Equipped",
-    "buyData": "Buy — {n} Data",
-    "buyCores": "Buy — {n} Cores",
+    "buyData": "Buy — {n} NOX",
     "achievement": "Patch reward: {title}",
     "preview": "Preview: {name}",
     "rarity": {
@@ -70,8 +69,7 @@
     "buy": "Buy",
     "requiredLevel": "Requires level {level}",
     "notEnough": {
-      "data": "Insufficient Data",
-      "cores": "Insufficient Cores"
+      "data": "Not enough NOX"
     },
     "groups": {
       "weapon": "Weapons",
@@ -84,13 +82,11 @@
     }
   },
   "header": {
-    "data": "Data",
-    "cores": "Cores",
+    "data": "NOX",
     "level": "Level"
   },
   "currency": {
-    "data": "Data",
-    "cores": "Cores"
+    "data": "NOX"
   },
   "preview": {
     "title": "Weapon preview",

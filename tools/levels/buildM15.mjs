@@ -390,9 +390,9 @@ const mission = {
       label: o.label,
       objective: o.id,
       until: o.id === 'odnoga' ? 'antresola' : 'lacznosc',
-      reward: o.id === 'odnoga' ? { cores: 1 } : { data: 10 },
+      reward: o.id === 'odnoga' ? { data: 10 } : { data: 10 },
     })),
-  rewards: { firstClear: { data: 155, cores: 2 } },
+  rewards: { firstClear: { data: 175 } },
 };
 const files = new Map([
   ['levels/' + id, level],

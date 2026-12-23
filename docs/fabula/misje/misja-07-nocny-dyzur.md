@@ -27,8 +27,8 @@ Mira wciąż zakłada, że jej młodszy brat Tymon został zgarnięty przez obł
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem stałego postępu i powtórka misji).
   - Wykrycie w fazie zwiadu **nie kończy** misji — uruchamia alarm, zamyka część rolet i przestawia przychodnię oraz targ w tryb pościgu.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Ciche przejście do magazynu* (dotarcie do kapsuły z próbką Akordu bez uruchomienia alarmu w hali przychodni) — nagroda: +20 Danych (propozycja do strojenia).
-  - *Zgranie harmonogramu transportów chłodziwa* (dodatkowa interakcja przy terminalu w magazynie przed wyjściem na targ) — nagroda: +15 Danych i skrócony czas namierzania przy następnych wejściach na Bulwar (propozycja do strojenia).
+  - *Ciche przejście do magazynu* (dotarcie do kapsuły z próbką Akordu bez uruchomienia alarmu w hali przychodni) — nagroda: +20 NOX (propozycja do strojenia).
+  - *Zgranie harmonogramu transportów chłodziwa* (dodatkowa interakcja przy terminalu w magazynie przed wyjściem na targ) — nagroda: +15 NOX i skrócony czas namierzania przy następnych wejściach na Bulwar (propozycja do strojenia).
 
 ## Mapa
 
@@ -138,7 +138,7 @@ Mira wciąż zakłada, że jej młodszy brat Tymon został zgarnięty przez obł
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 90 Danych oraz 1 Rdzeń za ukończenie misji (plus do 35 Danych za cele dodatkowe).
+  - 100 NOX za ukończenie misji (plus do 35 NOX za cele dodatkowe).
   - Odblokowanie informacji o kontrakcie Tymona w aktach kryjówki oraz podstawowych danych o konstrukcji Akordu u Wolan.
 - **Zmiany w kryjówce:**
   - Mira przez kolejną dobę przesiaduje przy biurku Bajta lub na krawędzi wagonu-warsztatu, przeglądając kopię rejestru; jej kwestie w bazie stają się bardziej napięte i krótkie.

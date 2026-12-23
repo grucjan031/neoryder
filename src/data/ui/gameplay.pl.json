@@ -13,12 +13,12 @@
   "space": "Spacja",
   "mouse": "mysz",
   "expedition": "Wyprawa",
-  "bonusData": "{mark} {label} · +{data} Danych",
+  "bonusData": "{mark} {label} · +{data} NOX",
   "sceneLabel": "Scena NEORYDER",
   "weekly": "Wyzwanie tygodnia",
   "weeklyIntro": "Wyzwanie tygodnia · Przetrwaj {n} fal · {mutators}",
   "claimed": "Nagroda odebrana",
   "any": "Dowolny",
-  "weeklyGoal": "{mutators} · Ekwipunek: {loadout} · Przetrwaj {n} fal · {data} Danych + {cores} Rdzenie",
+  "weeklyGoal": "{mutators} · Ekwipunek: {loadout} · Przetrwaj {n} fal · {data} NOX",
   "mapTests": "Testy map"
 }

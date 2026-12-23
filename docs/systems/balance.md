@@ -252,7 +252,7 @@ potem id) i odblokowania (wg sumy kosztu, potem id). Bramka: poziom po 5 runach 
 zakupy odblokowań, pierwszy run daje co najmniej 1 poziom, żaden run więcej niż 3. Wynik:
 poziom 7, 4 zakupy. Formuły nagród, krzywa poziomów i poziomy zagrożenia: `docs/systems/meta.md`.
 Raport zawiera też tabelę nagród za typowe zwycięstwo i śmierć w warstwie 5 na poziomach
-zagrożenia 0–3 (`rewardMult`: 1; 1,15; 1,3; 1,45; Rdzenie za zwycięstwo +`victoryCores`).
+zagrożenia 0–3 (`rewardMult`: 1; 1,15; 1,3; 1,45; NOX za zwycięstwo +`victoryData`).
 Trudność (`src/data/difficulty.json`: easy, normal, hard, nightmare) nie jest częścią żadnej
 z tych symulacji; opisuje ją `docs/systems/difficulty.md`.
 

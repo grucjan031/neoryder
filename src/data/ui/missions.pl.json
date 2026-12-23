@@ -9,13 +9,8 @@
       "description": "Na estakadach nad Niecką ochroniarze w sterylnych maskach patrolują nocne targi i bezpłatne przychodnie Helixy. Walki są tu trudniejsze, ale za zwycięstwo dostajesz więcej Kredytów."
     },
     "firstClear": {
-      "reward": "Nagroda za pierwsze ukończenie: +{data} Danych",
-      "claimed": "Nagroda za pierwsze ukończenie odebrana",
-      "cores": {
-        "one": ", +{count} Rdzeń",
-        "few": ", +{count} Rdzenie",
-        "many": ", +{count} Rdzeni"
-      }
+      "reward": "Nagroda za pierwsze ukończenie: +{data} NOX",
+      "claimed": "Nagroda za pierwsze ukończenie odebrana"
     },
     "groups": {
       "side": "ZLECENIA",
@@ -29,7 +24,7 @@
       "mode": "Tryb areny",
       "run": "Run"
     },
-    "cardReward": "Nagroda: +{data} Danych",
+    "cardReward": "Nagroda: +{data} NOX",
     "threatBadge": "Zagrożenie {level}",
     "boardLabel": "Tablica misji",
     "detailsLabel": "Szczegóły wyboru",
@@ -47,11 +42,7 @@
       "baseline": "Bez modyfikatorów wrogów",
       "reward": "Nagrody +{percent}%",
       "baseReward": "Nagrody bez premii",
-      "victoryCores": {
-        "one": "+{count} Rdzeń za zwycięstwo",
-        "few": "+{count} Rdzenie za zwycięstwo",
-        "many": "+{count} Rdzeni za zwycięstwo"
-      },
+      "victoryData": "+{count} NOX za zwycięstwo",
       "saveError": "Nie można zapisać wyboru."
     },
     "seed": {
@@ -61,15 +52,13 @@
     "start": "Rozpocznij run"
   },
   "bar": {
-    "dataHelp": "Dane zdobywasz za ukończone pokoje, zabitych wrogów i zwycięstwo (więcej na wyższym Poziomie zagrożenia). Wydajesz je w Warsztacie na trwałe odblokowania.",
-    "coresHelp": "Rdzenie zdobywasz za elity i zwycięstwo. Wydajesz je w Warsztacie na rzadsze odblokowania.",
+    "dataHelp": "NOX to podziemna kryptowaluta, której korporacje nie potrafią namierzyć. Zarabiasz ją za pokoje, wrogów, elity i zwycięstwo (więcej na wyższym Poziomie zagrożenia). Wydajesz ją w Warsztacie na trwałe odblokowania.",
     "freePointsHelp": "Punkty talentów zdobywasz za awans poziomu. Wydajesz je w Terminalu drzewek.",
     "label": "Postęp meta",
     "level": "Poziom {level}",
     "xp": "{current} / {next} XP",
     "xpMax": "MAX",
-    "data": "Dane",
-    "cores": "Rdzenie",
+    "data": "NOX",
     "freePoints": "Punkty talentów: {count}"
   }
 }

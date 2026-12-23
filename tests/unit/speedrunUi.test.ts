@@ -65,7 +65,7 @@ it.each([
         previousS,
         medal: failed ? null : 'gold',
         history: failed ? [] : [{ s, date: '2026-01-01T10:00:00.000Z' }],
-        reward: previousS === null ? { data: 40, cores: 1 } : null,
+        reward: previousS === null ? { data: 50 } : null,
         rank: failed ? null : 1,
         failure: failed ? label : undefined,
       },

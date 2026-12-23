@@ -21,17 +21,14 @@ describe('Ekonomia warsztatu R28', () => {
       short.rows.flatMap((x) => x.bought).length,
     );
     const end = sim.rows.at(-1)!;
-    for (const currency of ['data', 'cores'] as const) {
+    for (const currency of ['data'] as const) {
       expect(
         Object.values(sim.income).reduce((sum, x) => sum + x[currency], 0),
       ).toBe(end[currency] + sim.spent[currency]);
     }
     expect(
       sim.rows.every(
-        (row, i) =>
-          row.owned >= (sim.rows[i - 1]?.owned ?? 0) &&
-          row.data >= 0 &&
-          row.cores >= 0,
+        (row, i) => row.owned >= (sim.rows[i - 1]?.owned ?? 0) && row.data >= 0,
       ),
     ).toBe(true);
     expect(sim.cards).toHaveLength(
@@ -47,13 +44,8 @@ describe('Ekonomia warsztatu R28', () => {
   it('bez misji, kart i dodatkowych zdarzeń zachowuje każdy krok F4', () => {
     const f4 = simulateTypicalRuns();
     const sim = simulateEconomy('Kolekcjoner', { f4: true, runs: 5 });
-    expect(sim.rows.map((x) => [x.level, x.bought, x.data, x.cores])).toEqual(
-      f4.rows.map((x) => [
-        x.levelAfter,
-        x.unlocksBought,
-        x.dataAfter,
-        x.coresAfter,
-      ]),
+    expect(sim.rows.map((x) => [x.level, x.bought, x.data])).toEqual(
+      f4.rows.map((x) => [x.levelAfter, x.unlocksBought, x.dataAfter]),
     );
   });
   it('same środki nie wystarczą do zakupu rdzeni za osiągnięcia', () => {

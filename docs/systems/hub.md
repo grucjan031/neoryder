@@ -551,8 +551,8 @@ zadaniach.”, przycisk „Przejdź na poligon” → `?scene=arena` (tylko `are
 bez powtórzeń). Stacja z panelem pokazuje tytuł (bez opisu), panel, „Zamknij” i podpowiedź „Esc zamyka okno. Spójrz na stację i naciśnij E,
 by otworzyć ją ponownie.”; fokus trafia na pierwszy przycisk panelu (zaślepki: pierwszy przycisk). Nawigacja zachowuje `?debug=1`
 (i tryb lite FX). Teksty: `src/data/ui/meta.pl.json`, sekcja `hub` (tytuły: „Terminal drzewek”, „Warsztat”, „Tablica misji”, „Poligon”, „Ściana trofeów”;
-opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na Ostrze, Rezonans, Strzelca i Hybrydy.”, warsztat — „Dane i Rdzenie płacą
-za trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie.”, misje — „Tu wybierzesz sektor i Poziom zagrożenia,
+opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na Ostrze, Rezonans, Strzelca i Hybrydy.”, warsztat — „Za NOX kupisz
+trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie.”, misje — „Tu wybierzesz sektor i Poziom zagrożenia,
 a stąd wyruszysz na run.”, poligon — „Tunel prowadzi na poligon treningowy: fale wrogów bez stawki.”).
 Wygląd: pełnoekranowa warstwa (`z-index 100`, rozmycie tła 4 px, ciemny radialny gradient `rgba(4,8,16,.72)` → `rgba(2,4,9,.94)`), panel
 wyśrodkowany o szerokości `min(620px, 100%)` (z panelem stacji `min(1040px, 100%)`), maks. wysokość 90% okna, tytuł wielkimi literami
@@ -611,7 +611,7 @@ trybie debug (`?debug=1` albo `npm run dev`). Bez `?scene=` gra zawsze pokazuje 
   (stan meta), `query('savePending')` (zapis z ekranu kryjówki w toku), `query('achievements')` (stan naszywek), `query('level')` (poziom, XP, `talentPoints`, `freePoints`),
   `query('hubChatter')` (bieżąca linia podsłuchanej rozmowy albo `null`), `query('hubNpcVisible')` (liczba NPC w kadrze),
   `query('hubFauna')`, `query('hubKidsCat')`, `query('hubPower')`, `query('hubAmbience')`, `query('hubArrival')`, `query('horizon')`;
-- komendy meta (`registerMetaCommands`): `meta state|xp|data|cores|threat|unlock all|reset`; `meta threat <n>` ustawia
+- komendy meta (`registerMetaCommands`): `meta state|xp|data|threat|unlock all|reset`; `meta threat <n>` ustawia
   `threat.max` (odblokowanie kolejnych Poziomów zagrożenia bez grania); po każdej komendzie pasek i panel się odświeżają;
 - `hub campaign <missionId...|clear>`, `hub arrive mission <missionId>` — patrz „Kryjówka po misjach”;
 - `hub map` — przełącza plan stacji, `query('hubMap')` → `{ open }`;
@@ -721,14 +721,14 @@ Ze strefy stacji: `hub tp <x> <z>` z `query('stations')` i `hub look <stacja>` �
 Nagłówek „Naszywki Iskry”, licznik „Zdobyte: X z Y” (`role=status`), wstęp („Naszywki to pamiątki z runów. Każda daje jednorazową nagrodę, a niektóre
 pozwalają kupić rzadkie odblokowania w warsztacie.”), potem sekcje kategorii „Walka”, „Ścieżki”, „Misje i tryby”, „Progres” z siatką kart. Karta: ikona
 (`createAchievementIcon`), tytuł, opis; niezdobyta (`data-state="missing"`, szara) pokazuje dodatkowo podpowiedź (`hint`); licznikowa — pasek postępu
-(`progressbar`) i „current / target”; zawsze „Nagroda: 10 Danych i 1 Rdzeń” (odmiana Rdzeń/Rdzenie/Rdzeni) albo „Nagroda: sama naszywka”; jeśli
+(`progressbar`) i „current / target”; zawsze „Nagroda: 10 NOX” (nazwa nieodmienna) albo „Nagroda: sama naszywka”; jeśli
 `unlocks.json` wiąże z nią zakup (`requiresAchievement`) — „Pozwala kupić: <przedmiot>”. Karty są fokusowalne (roving tabindex, strzałki, Home/End);
 zdobyte świecą bursztynem. Odświeżenie przebudowuje DOM, zachowując fokus karty po `id`.
 
 ### Warsztat
 
 `createWorkshopPanel` (`src/ui/hub/workshopPanel.ts`, kontrakt `HubPanel`) to samodzielny panel stacji `workshop` (tytuł „Warsztat”);
-podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje Dane, Rdzenie i poziom gracza.
+podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje NOX i poziom gracza.
 
 - **Arsenał (zakładka `weapon`, dawniej „Bronie”):** na górze pasek slotów 1/2/3 (`loadoutSlots`: numer klawisza, nazwa slotu,
   przedmiot albo „Pusty slot” z przerywaną ramką, kategoria broni); kafelek wybiera przedmiot ze slotu, pusty — pierwszą broń
@@ -741,9 +741,9 @@ podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje Dane, Rdzenie 
   z ekwipunku” (ostatniej broni palnej nie da się odłożyć). Ostrzy nie ma już w zakładce Odblokowania.
 
 - **Odblokowania:** lista pogrupowana (Bronie, Moce, Ostrza, Sloty, Moduły — grupa pojawia się, gdy ma wiersze) wg `unlocks.json`; w grupie
-  posiadane (w tym startowe spoza listy zakupów) na początku. Wiersz: nazwa, cena („140 Dane”, „50 Dane + 1 Rdzenie” — liczba i nazwa waluty
-  z `currency`) i stan: „Posiadane”, „Wymaga naszywki: <tytuł>” (z ikoną kłódki), „Wymagany poziom N”, „Za mało Danych” / „Za mało Rdzeni”
-  (kolejność sprawdzeń jak w `buyUnlock`: naszywka, poziom, Dane, Rdzenie) albo aktywny przycisk „Kup”. Niedostępny przycisk ma `disabled`.
+  posiadane (w tym startowe spoza listy zakupów) na początku. Wiersz: nazwa, cena („140 NOX” — liczba i nazwa waluty
+  z `currency`) i stan: „Posiadane”, „Wymaga naszywki: <tytuł>” (z ikoną kłódki), „Wymagany poziom N”, „Za mało NOX”
+  (kolejność sprawdzeń jak w `buyUnlock`: naszywka, poziom, NOX) albo aktywny przycisk „Kup”. Niedostępny przycisk ma `disabled`.
   Kup → `buyUnlock` → `ctx.save()` → odświeżenie. Id odblokowań mają postać `<rodzaj>:<klucz>` (`weapon:`, `power:`, `blade:`, `slot:`, `module:`).
 - **Ekwipunek:** sekcja „Ekwipunek” zawiera kolejno:
   - „Podgląd broni”: obracany podgląd 3D wybranej broni z założonymi modułami (`WeaponPreview`, canvas 360 × 220 px, kamera FOV 28°, widok 3/4 z lekkim
@@ -805,8 +805,8 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
   nic nie zmienia ani nie zapisuje. Poziom `max` (gdy `> 0`) ma znacznik „zalecany”. Wybór → `selectThreat` →
   `ctx.save()` → odświeżenie; błąd trafia do linii `role="status"` („Nie można zapisać wyboru.” gdy brak komunikatu).
 - Opis wybranego poziomu: „Wrogowie +X% zdrowia, +Y% obrażeń, +Z% liczebności” (z `enemyHealth`, `enemyDamage`,
-  `budgetMult − 1`; poziom bez modyfikatorów: „Bez modyfikatorów wrogów”), „Nagrody +N%” (`rewardMult − 1`; przy 1: „Nagrody bez premii”) i „+K Rdzeń/Rdzenie/Rdzeni za
-  zwycięstwo” (`victoryCores`, tylko gdy `> 0`).
+  `budgetMult − 1`; poziom bez modyfikatorów: „Bez modyfikatorów wrogów”), „Nagrody +N%” (`rewardMult − 1`; przy 1: „Nagrody bez premii”) i „+K NOX za
+  zwycięstwo” (`victoryData`, tylko gdy `> 0`).
 - Pole opcjonalnego seeda („Seed (opcjonalnie)”, placeholder „losowy”) i przycisk startu → `navigate('?' + params)`, gdzie `loadout=meta`,
   `scene` = `mission` (wybrana misja ma `level`) albo `run`, `seed` = wpisany albo losowy (jeśli wybrano tryb areny i seed pusty — brak `seed`),
   `mission=<id>` dla misji, `mode=<id>` dla trybu; host dokleja `debug=1`. Losowy seed to 4 liczby hex z `crypto.getRandomValues` połączone `-`
@@ -818,11 +818,11 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
 `src/ui/hub/metaBar.ts` (+ `metaBar.css`), `createMetaBar(manager, bus)`: stała belka w lewym górnym rogu ekranu kryjówki (`.meta-bar`,
 `position: fixed; top: 26px; left: 32px` — `108px` przy `data-debug="true"`, żeby ominąć panel debug; `pointer-events: none`, `z-index 101`, nad nakładką stacji):
 blok tożsamości (nadpis „ISKRA // OPERATOR”, „Poziom L” `600 32px` w cyanie `#00e5ff`, pasek doświadczenia 4 px z podpisem „xp / następny XP” albo „MAX”
-i pełnym paskiem na limicie poziomu), „Dane” (ikona `#ffae1a`, wartość `#ffe1a3`), „Rdzenie” (ikona i wartość `#fff1d6`) i
+i pełnym paskiem na limicie poziomu), „NOX” (ikona monety `icon_nox.svg`) i
 „Punkty talentów: N” (szare, wyróżnione bursztynem `#ffcf77` z pulsowaniem krycia, gdy `> 0`; pulsowanie wyłączone przy `prefers-reduced-motion`).
 Bloki są lekko obrócone w perspektywie (`rotateY(10deg)`). Odświeża się po zdarzeniach `meta_rewards`, `level_up`, `talents_changed`,
 `unlock_purchased`, `loadout_changed`, `threat_selected` oraz po każdej komendzie meta (te nie zawsze emitują zdarzenia). Scena tworzy pasek, gdy sama
-tworzy nakładki (opcja `metaBar` pozwala to zmienić). Teksty: `missions.pl.json`, sekcja `bar` (`label`, `level`, `xp`, `xpMax`, `data`, `cores`,
+tworzy nakładki (opcja `metaBar` pozwala to zmienić). Teksty: `missions.pl.json`, sekcja `bar` (`label`, `level`, `xp`, `xpMax`, `data`,
 `freePoints`), nadpis z `hud.pl.json` (`microOperator`). Testy: `tests/unit/metaBar.test.ts`.
 
 Waluty i punkty mają `tabindex="0"` oraz `aria-describedby` wskazujące własny
@@ -1241,7 +1241,7 @@ Kamera sprawdza kolejno kąty +70°, −70°, +50°, −50°, +100° i −100° 
 
 ### Rdzenie
 
-W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 240 Danych i 6 Rdzeni. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń mocy oraz jeden kupiony rdzeń ostrza, gdy założone ostrze ma w danych włączone ulepszenia. Przy ostrzu plazmowym gniazdo pokazuje „Ostrze podstawowe nie przyjmuje ulepszeń”. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Przy odczycie tych zapisów niezgodny rdzeń ostrza jest zdejmowany. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
+W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 390 NOX. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń mocy oraz jeden kupiony rdzeń ostrza, gdy założone ostrze ma w danych włączone ulepszenia. Przy ostrzu plazmowym gniazdo pokazuje „Ostrze podstawowe nie przyjmuje ulepszeń”. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Przy odczycie tych zapisów niezgodny rdzeń ostrza jest zdejmowany. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
 
 ### Bloki i trasy na galerii
 

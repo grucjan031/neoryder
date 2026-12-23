@@ -2042,7 +2042,7 @@ export const HUB_STATION_IDS = ['talents', 'workshop', 'missions', 'arena'] as c
 export type HubStationId = (typeof HUB_STATION_IDS)[number];
 
 interface LoadoutChoice { blade: string; weapons: string[]; powers: string[]; modules: Record<string, string[]> }
-interface RunRewards { xp: number; data: number; cores: number }
+interface RunRewards { xp: number; data: number }
 interface MetaRunRecord {
   runId: string;          // `${seed}:${startedAtMs}`
   outcome: RunOutcome;
@@ -2052,7 +2052,7 @@ interface MetaRunRecord {
   rewards: RunRewards;
 }
 interface MetaState {
-  xp: number; data: number; cores: number;
+  xp: number; data: number; /* NOX */
   talents: string[];      // kupione węzły drzewek
   unlocks: string[];      // 'weapon:<id>' | 'power:<id>' | 'blade:<id>' | 'slot:<weapon2|weapon3|power2>'
   loadout: LoadoutChoice;
@@ -2075,14 +2075,14 @@ interface DefinitionPatch {
 
 | Plik | Eksport | Dane |
 | --- | --- | --- |
-| `progressionSchema.ts` | `progressionSchema`, `loadProgression(data)`, `progression`, `createStarterMetaState(starter?)`, `rewardRulesSchema`, `RewardRules` | `src/data/meta/progression.json`: `starter` (bez historii: xp 0, data, cores, talents, unlocks, loadout, threat), `levels.xpToNext` (długość = limit poziomu − 1; start: 19 progów dla limitu 20), `rewards` (`xpPerRoom`, `xpPerElite`, `xpVictory`, `dataPerRoom`, `dataPerKill`, `dataVictory`, `coresPerElite`, `coresVictory`) |
-| `unlocksSchema.ts` | `unlocksSchema`, `unlockIdSchema`, `loadUnlockDefinitions(data)`, `unlockDefinitions` (`Map` po id) | `src/data/meta/unlocks.json`: tablica `{ id, cost: { data?, cores? }, minLevel? }` |
-| `threatSchema.ts` | `threatSchema`, `loadThreatLevels(data)`, `threatLevels` | `src/data/meta/threat.json`: tablica poziomów 0–10 `{ level, name, enemyHealth, enemyDamage, budgetMult, rewardMult, victoryCores }` |
+| `progressionSchema.ts` | `progressionSchema`, `loadProgression(data)`, `progression`, `createStarterMetaState(starter?)`, `rewardRulesSchema`, `RewardRules` | `src/data/meta/progression.json`: `starter` (bez historii: xp 0, data, talents, unlocks, loadout, threat), `levels.xpToNext` (długość = limit poziomu − 1; start: 19 progów dla limitu 20), `rewards` (`xpPerRoom`, `xpPerElite`, `xpVictory`, `dataPerRoom`, `dataPerElite`, `dataPerKill`, `dataVictory`) |
+| `unlocksSchema.ts` | `unlocksSchema`, `unlockIdSchema`, `loadUnlockDefinitions(data)`, `unlockDefinitions` (`Map` po id) | `src/data/meta/unlocks.json`: tablica `{ id, cost: { data }, minLevel? }` |
+| `threatSchema.ts` | `threatSchema`, `loadThreatLevels(data)`, `threatLevels` | `src/data/meta/threat.json`: tablica poziomów 0–10 `{ level, name, enemyHealth, enemyDamage, budgetMult, rewardMult, victoryData }` |
 | `talentSchema.ts` | `talentTreeSchema`, `talentNodeSchema`, `loadTalentTrees(data[])`, `talentTrees` (z `src/data/talents/*.json`, na razie puste) | `src/data/talents/*.json` (zadanie 04) |
 | `patchSchema.ts` | `definitionPatchSchema`, `loadDefinitionPatch` | — |
 | `metaStateSchema.ts` | `metaStateSchema` (strukturalna walidacja zapisu) | — |
 
-- `unlockIdSchema` wymaga formatu `weapon:<id>`, `power:<id>`, `blade:<id>` (id istnieje w `weaponDefinitions` / `powerDefinitions` / `bladeDefinitions`) albo `slot:power2` (dawne `slot:weapon2|weapon3` zostają tylko w starych zapisach, `LEGACY_SLOT_UNLOCKS`); `unlocksSchema` odrzuca duplikaty, koszt bez Danych i Rdzeni oraz wartości ujemne.
+- `unlockIdSchema` wymaga formatu `weapon:<id>`, `power:<id>`, `blade:<id>` (id istnieje w `weaponDefinitions` / `powerDefinitions` / `bladeDefinitions`) albo `slot:power2` (dawne `slot:weapon2|weapon3` zostają tylko w starych zapisach, `LEGACY_SLOT_UNLOCKS`); `unlocksSchema` odrzuca duplikaty, koszt bez `data` oraz wartości ujemne.
 - `threatSchema`: poziomy kolejne od 0 bez luk; poziom 0 jest neutralny (`enemyHealth` 0, `enemyDamage` 0, `budgetMult` 1, `rewardMult` 1). `enemyHealth` i `enemyDamage` to ułamki (0.1 = +10%).
 - `talentTreeSchema`: `tier` 1–4, `cost` 1–3, `tierThresholds` długości 4 i niemalejące, id węzłów unikalne; `effects.modifiers` i `effects.triggers` reużywają `implantModifierSchema` i `implantTriggerSchema`, `effects.patches` to `definitionPatchSchema`. `loadTalentTrees` sprawdza unikalność id w całym komplecie i istnienie węzłów z `requires`; działa na pustym zbiorze.
 - `definitionPatchSchema`: `op` ∈ `set | add | mul`, `target` z prefiksem `weapon:` / `power:` / `blade:`, `add` i `mul` tylko z liczbą skończoną.
@@ -2325,7 +2325,7 @@ saveMetaManager(store: SaveStore, manager: MetaManager, now?: () => number): Pro
 // src/ui/metaCommands.ts — komendy debug meta dla dowolnej sceny
 registerMetaCommands(host: { register(name, help, run): () => void } | undefined, manager: MetaManager, store: SaveStore):
   { dispose(): void; settled(): Promise<void> };
-// host = ctx.commands. Komendy: `meta state`, `meta xp <n>`, `meta data <n>`, `meta cores <n>`, `meta threat <n>`, `meta unlock all`,
+// host = ctx.commands. Komendy: `meta state`, `meta xp <n>`, `meta data <n>`, `meta threat <n>`, `meta unlock all`,
 // `meta reset`; każda zmiana zapisuje meta (settled() czeka na zapisy).
 
 // RunScene (src/scenes/run.ts)
@@ -3011,7 +3011,7 @@ czas transmisji, okres ochronny i limit jednoczesnej awarii. Symulacja
 `damage(nodeId, amount)` przyjmuje trafienia. Zgłasza standardowe sygnały
 celu i `uplink:<nodeId>:down|up`. Spotkania posiłków używają kluczy
 `<cel>:<indeks>`. Pole `interact.optional` wyłącza cel z wymaganej kolejności.
-Premie `objectiveDone` i `uplinkStable` przyznają Dane lub Rdzenie.
+Premie `objectiveDone` i `uplinkStable` przyznają NOX.
 
 | Pole celu `uplink` | Znaczenie |
 | --- | --- |
@@ -3025,7 +3025,7 @@ Premie `objectiveDone` i `uplinkStable` przyznają Dane lub Rdzenie.
 Przy pierwszym wyłączeniu host zgłasza też `uplink:*:down` do radia i wskazówek.
 Premia `objectiveDone` sprawdza opcjonalny `objective` w chwili ukończenia
 `until`. Premia `uplinkStable` przepada po przekroczeniu `maxDown` równoczesnych
-awarii wskazanego nadajnika. Obie korzystają z `reward: { data?, cores? }`.
+awarii wskazanego nadajnika. Obie korzystają z `reward: { data }`.
 
 ## Okno procedur i niecki
 

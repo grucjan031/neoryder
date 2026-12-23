@@ -46,7 +46,6 @@ function patchBonus(meta: NonNullable<RunScreenView['meta']>) {
   const unlocks = meta.achievements ?? [];
   return {
     data: unlocks.reduce((sum, unlock) => sum + unlock.reward.data, 0),
-    cores: unlocks.reduce((sum, unlock) => sum + unlock.reward.cores, 0),
   };
 }
 
@@ -316,22 +315,21 @@ it.each([
     expect(saved.data).toBe(
       meta.state.data + view.rewards.data + patchBonus(view).data,
     );
-    expect(saved.cores).toBe(
-      meta.state.cores + view.rewards.cores + patchBonus(view).cores,
-    );
+
     expect(saved.stats.runs).toBe(1);
     expect(saved.lastRuns[0]).toMatchObject({ outcome, threatLevel: 2 });
     expect(save.state).toBeNull();
   },
 );
 
-it('zwycięstwo daje Rdzenie, a koniec tego samego runu drugi raz nie podwaja nagród', async () => {
+it('zwycięstwo daje NOX, a koniec tego samego runu drugi raz nie podwaja nagród', async () => {
   const store = createMemorySaveStore();
   const first = await setup('seed=m5&loadout=meta', { store });
   const snapshot = first.scene.query('runState') as RunState;
   first.commands.execute('run end win');
   await first.scene.whenReady();
-  expect(first.screens.view.meta!.rewards.cores).toBeGreaterThan(0);
+
+  expect(first.screens.view.meta!.rewards.data).toBeGreaterThan(0);
   const afterFirst = (await store.loadMeta())!.meta;
   expect(afterFirst.appliedRunIds).toEqual([runIdOf(snapshot)]);
   first.scene.dispose();
@@ -410,7 +408,7 @@ it('ponowienie po naprawie zapisu: nagroda na dysku raz, zapis runu usunięty, k
   const starter = createStarterMetaState();
   const bonus = patchBonus(screens.view.meta!);
   expect(saved.data).toBe(starter.data + rewards.data + bonus.data);
-  expect(saved.cores).toBe(starter.cores + rewards.cores + bonus.cores);
+
   expect(saved.stats.runs).toBe(1);
   expect(saved.appliedRunIds).toHaveLength(1);
 });
@@ -463,9 +461,13 @@ it('odświeżenie po błędzie (continue=1 na tym samym zapisie) rozlicza run ra
   expect(second.screens.view.summary?.outcome).toBe('victory');
   expect(second.screens.view.rewardError).toBeNull();
   const rewards = second.screens.view.meta!.rewards;
-  expect(rewards.cores).toBeGreaterThan(0);
+  expect(rewards.data).toBeGreaterThan(0);
   const saved = (await store.loadMeta())!.meta;
-  expect(saved.cores).toBe(createStarterMetaState().cores + rewards.cores);
+  expect(saved.data).toBe(
+    createStarterMetaState().data +
+      rewards.data +
+      patchBonus(second.screens.view.meta!).data,
+  );
   expect(saved.stats.runs).toBe(1);
   expect(save.state).toBeNull();
   // Kolejne odświeżenie nie ma już czego rozliczać ani wznawiać.
@@ -483,6 +485,7 @@ it('zakończony run, którego nagroda jest już na dysku, nie nalicza się drugi
   const snapshot = first.scene.query('runState') as RunState;
   first.commands.execute('run end win');
   await first.scene.whenReady();
+  expect(first.screens.view.meta!.rewards.data).toBeGreaterThan(0);
   const afterFirst = (await store.loadMeta())!.meta;
   first.scene.dispose();
   // Zapis meta się udał, ale clearRun nie zdążył (np. zamknięta karta).
@@ -644,10 +647,10 @@ it('komendy meta zmieniają i zapisują stan', async () => {
   const handle = registerMetaCommands(commands, manager, store);
   expect(commands.execute('meta xp 120')).toContain('Poziom 2');
   commands.execute('meta data 50');
-  commands.execute('meta cores 4');
+  commands.execute('meta data 100');
   await handle.settled();
   let saved = (await store.loadMeta())!.meta;
-  expect(saved).toMatchObject({ xp: 120, data: 50, cores: 4 });
+  expect(saved).toMatchObject({ xp: 120, data: 150 });
   expect(JSON.parse(commands.execute('meta state'))).toMatchObject({
     xp: 120,
   });

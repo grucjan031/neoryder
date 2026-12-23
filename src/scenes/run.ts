@@ -651,10 +651,7 @@ export class RunScene implements Scene {
         const def = achievementDefinitions.get(id);
         return {
           id,
-          reward: {
-            data: def?.reward.data ?? 0,
-            cores: def?.reward.cores ?? 0,
-          },
+          reward: { data: def?.reward.data ?? 0 },
         };
       }),
       levelBefore: level,

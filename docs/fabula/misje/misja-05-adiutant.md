@@ -26,8 +26,8 @@ Gracz nie zna jeszcze szczegółów wspólnej służby Szrona i Brandta sprzed d
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem stałego postępu i powtórka misji).
   - Ucieczka Wirskiej — przekroczenie licznika czasu na którymkolwiek z odcinków pościgu (lub po wejściu na lądowisko przed przybyciem Kuriera).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Górą szybciej* (pokonanie co najmniej dwóch etapów pościgu przy użyciu skrótów wysokościowych dla podwójnego skoku, dasha lub ślizgu bez otwierania głównych śluz) — nagroda: +20 Danych.
-  - *Walizka łącznościowa* (przejęcie zapasowego szyfratora porzuconego przez uciekający oddział na punkcie przesiadkowym w Warstwie 5) — nagroda: +15 Danych.
+  - *Górą szybciej* (pokonanie co najmniej dwóch etapów pościgu przy użyciu skrótów wysokościowych dla podwójnego skoku, dasha lub ślizgu bez otwierania głównych śluz) — nagroda: +20 NOX.
+  - *Walizka łącznościowa* (przejęcie zapasowego szyfratora porzuconego przez uciekający oddział na punkcie przesiadkowym w Warstwie 5) — nagroda: +15 NOX.
 
 ## Mapa
 
@@ -126,7 +126,7 @@ Gracz nie zna jeszcze szczegółów wspólnej służby Szrona i Brandta sprzed d
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 115 Danych oraz 1 Rdzeń za ukończenie misji (oraz do 35 Danych z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
+  - 125 NOX za ukończenie misji (oraz do 35 NOX z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
   - Odblokowanie ulepszenia mobilności (dash/skok) lub karabinu precyzyjnego w warsztacie Miry.
 - **Zmiany w kryjówce:**
   - Przy biurku Bajta pojawia się fizyczna karta dostępu Kurogane w czytniku deszyfrującym.

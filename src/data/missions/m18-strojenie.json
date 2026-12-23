@@ -329,5 +329,5 @@
       "reward": { "data": 25 }
     }
   ],
-  "rewards": { "firstClear": { "data": 110, "cores": 2 } }
+  "rewards": { "firstClear": { "data": 130 } }
 }

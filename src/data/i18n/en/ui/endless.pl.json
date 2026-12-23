@@ -22,7 +22,7 @@
   "savePending": "Saving score…",
   "saveError": "Could not save the score or reward.",
   "saveRetry": "Retry save",
-  "reward": "Reward · {xp} XP · {data} Data",
+  "reward": "Reward · {xp} XP · {data} NOX",
   "debugResult": "Practice attempt · unranked",
   "retry": "Try again",
   "build": "Change loadout"

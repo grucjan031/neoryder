@@ -807,7 +807,7 @@ write('src/data/missions/' + id + '.json', {
       label: 'Utrzymaj dwa czynne węzły',
       objective: 'transmisja',
       maxDown: 1,
-      reward: { cores: 1 },
+      reward: { data: 10 },
     },
   ],
   briefing: [b[0], b[1], b[4]],
@@ -834,7 +834,7 @@ write('src/data/missions/' + id + '.json', {
       text: 'Przytrzymaj [E] — napraw węzeł',
     },
   ],
-  rewards: { firstClear: { data: 95, cores: 1 } },
+  rewards: { firstClear: { data: 105 } },
 });
 for (const [path, data] of output) {
   const json = await format(JSON.stringify(data), { parser: 'json' });

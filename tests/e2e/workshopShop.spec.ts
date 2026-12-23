@@ -31,7 +31,7 @@ test('warsztat: kup broń i holo, załóż, podgląd i broń z modułem w runie'
   await page.addStyleTag({ content: '.lil-gui { display: none !important; }' });
   await command(page, 'meta xp 5000');
   await command(page, 'meta data 2000');
-  await command(page, 'meta cores 20');
+  await command(page, 'meta data 500');
   await command(page, 'hub open workshop');
   const panel = page.locator('.hub-screen .workshop');
   await expect(panel).toBeVisible();

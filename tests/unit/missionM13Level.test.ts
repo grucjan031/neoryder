@@ -204,7 +204,7 @@ it('pilnuje oprawy, mocy i położenia opraw w każdej sekcji', () => {
   ]);
   expect(mission.bonuses?.map((b) => b.reward)).toEqual([
     { data: 25 },
-    { cores: 1 },
+    { data: 10 },
   ]);
 });
 it('diody kapsuł mają jeden bufor instancji, a ekran wskazuje przerwanie i wygaszenie', () => {
@@ -396,11 +396,9 @@ it.each([false, true])(
       const result = (await store.loadMeta())!.meta;
       expect(result.data - meta.data).toBe(
         rewards.rewards.dataVictory +
-          165 +
+          185 +
+          (interrupted ? 0 : 10) +
           (result.stats.kills - meta.stats.kills) * rewards.rewards.dataPerKill,
-      );
-      expect(result.cores - meta.cores).toBe(
-        rewards.rewards.coresVictory + (interrupted ? 2 : 3),
       );
     } finally {
       scene.dispose();

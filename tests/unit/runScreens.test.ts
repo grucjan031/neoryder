@@ -353,7 +353,7 @@ it('podsumowanie pokazuje nagrody meta, awans poziomu i odblokowany Poziom zagro
     {
       ...summaryView,
       meta: {
-        rewards: { xp: 120, data: 45, cores: 4 },
+        rewards: { xp: 120, data: 85 },
         levelBefore: 3,
         levelAfter: 4,
         threatUnlocked: true,
@@ -363,8 +363,7 @@ it('podsumowanie pokazuje nagrody meta, awans poziomu i odblokowany Poziom zagro
   );
   const rewards = document.querySelector('[data-testid="run-meta-rewards"]')!;
   expect(rewards.textContent).toContain('Doświadczenie: +120');
-  expect(rewards.textContent).toContain('Dane: +45');
-  expect(rewards.textContent).toContain('Rdzenie: +4');
+  expect(rewards.textContent).toContain('NOX: +85');
   expect(rewards.textContent).toContain('Poziom 3 → 4');
   expect(rewards.textContent).toContain('Odblokowano Poziom zagrożenia 3');
   const buttons =
@@ -385,7 +384,7 @@ it('podsumowanie bez awansu i odblokowania nie pokazuje tych wierszy, a bez meta
     {
       ...summaryView,
       meta: {
-        rewards: { xp: 10, data: 5, cores: 0 },
+        rewards: { xp: 10, data: 5 },
         levelBefore: 2,
         levelAfter: 2,
         threatUnlocked: false,

@@ -31,7 +31,7 @@ test('obrona Kamiennej, ewakuacja i powrót na zalaną stację', async ({
   await expect
     .poll(() => query('meta'), { timeout: LOAD_TIMEOUT })
     .toBeTruthy();
-  type Meta = { data: number; cores: number; stats: { kills: number } };
+  type Meta = { data: number; stats: { kills: number } };
   const before = (await query('meta')) as Meta;
   await command('hub open missions');
   const choice = page.locator('[data-mission="m15-kamienna"]');
@@ -75,9 +75,9 @@ test('obrona Kamiennej, ewakuacja i powrót na zalaną stację', async ({
       campaign: { completed: expect.arrayContaining(['m15-kamienna']) },
     });
   const after = (await query('meta')) as Meta;
-  expect(after.cores - before.cores).toBe(2 + rewards.rewards.coresVictory);
+
   expect(after.data - before.data).toBe(
-    155 +
+    175 +
       rewards.rewards.dataVictory +
       (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
   );

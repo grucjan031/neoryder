@@ -123,7 +123,7 @@ test('warsztat i run: slot 4 w Arsenale, ikona gadżetu z pierścieniem w HUD', 
   await page.addStyleTag({ content: '.lil-gui { display: none !important; }' });
   await command(page, 'meta xp 5000');
   await command(page, 'meta data 2000');
-  await command(page, 'meta cores 20');
+  await command(page, 'meta data 500');
   await command(page, 'hub open workshop');
   await expect(page.locator('.hub-screen .workshop')).toBeVisible();
   await page.locator('[data-action="tab"][data-tab="weapon"]').click();

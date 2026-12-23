@@ -372,7 +372,7 @@ Tryb jest dostępny dla misji z progami medali w `src/data/modes/speedrun.json`.
 
 Na tablicy ukończona misja dostaje drugi przycisk w swoim kafelku. Przycisk pokazuje najlepszy czas i odznakę medalu. Próba startuje od zera, pomija odprawę, podpowiedzi misji i oczekiwanie na radio przy wyjściu. Licznik sumuje kroki symulacji po zastosowaniu skali czasu. Pauza zatrzymuje zegar. Znaczniki trasy nadal obsługują skrypty poziomu. Śmierć lub niepowodzenie celu kończy próbę. Zapis kampanii pozostaje dostępny po powrocie.
 
-Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy daje nagrodę za medal tej próby (brąz 10 Danych, srebro 20, złoto 40 i Rdzeń). Bezpośrednie złoto daje 40 Danych i Rdzeń. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
+Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy daje nagrodę za medal tej próby (brąz 10 NOX, srebro 20, złoto 50). Bezpośrednie złoto daje 50 NOX. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
 
 ### Progi w sekundach
 
@@ -403,7 +403,7 @@ Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 n
 
 ## Wyzwanie tygodnia
 
-Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 60 Danych i 2 Rdzenie. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
+Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 80 NOX. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
 
 ## Debug
 

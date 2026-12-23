@@ -34,7 +34,7 @@
     "counter": "parry_success",
     "target": 150,
     "reward": {
-      "cores": 1
+      "data": 10
     },
     "icon": "mirror"
   },
@@ -100,7 +100,7 @@
     "category": "walka",
     "kind": "flag",
     "reward": {
-      "cores": 2,
+      "data": 20,
       "unlocks": ["skin:zloty-chrom"]
     },
     "icon": "aegis"
@@ -155,7 +155,7 @@
     "category": "sciezki",
     "kind": "flag",
     "reward": {
-      "cores": 2
+      "data": 20
     },
     "icon": "crown"
   },
@@ -167,7 +167,7 @@
     "category": "sciezki",
     "kind": "flag",
     "reward": {
-      "cores": 2
+      "data": 20
     },
     "icon": "crown"
   },
@@ -179,7 +179,7 @@
     "category": "sciezki",
     "kind": "flag",
     "reward": {
-      "cores": 2
+      "data": 20
     },
     "icon": "crown"
   },
@@ -215,7 +215,7 @@
     "category": "misje",
     "kind": "flag",
     "reward": {
-      "cores": 2
+      "data": 20
     },
     "icon": "foundry"
   },
@@ -239,7 +239,7 @@
     "category": "misje",
     "kind": "flag",
     "reward": {
-      "cores": 1
+      "data": 10
     },
     "icon": "triad"
   },
@@ -275,7 +275,7 @@
     "category": "progres",
     "kind": "flag",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:kurtyna-brandta"]
     },
     "icon": "target"
@@ -288,7 +288,7 @@
     "category": "progres",
     "kind": "flag",
     "reward": {
-      "cores": 2
+      "data": 20
     },
     "icon": "alert"
   },
@@ -302,7 +302,7 @@
     "counter": "victories",
     "target": 5,
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:zar-hut"]
     },
     "icon": "chevrons"
@@ -311,7 +311,7 @@
     "id": "pierwszy-zakup",
     "title": "Pierwszy zakup",
     "description": "Kup pierwsze odblokowanie w warsztacie.",
-    "hint": "Wydaj Dane w warsztacie w kryjówce.",
+    "hint": "Wydaj NOX w warsztacie w kryjówce.",
     "category": "progres",
     "kind": "flag",
     "reward": {},
@@ -325,7 +325,7 @@
     "category": "progres",
     "kind": "flag",
     "reward": {
-      "cores": 2
+      "data": 20
     },
     "icon": "level"
   },
@@ -340,7 +340,7 @@
     "hint": "Wybierz broń „Blaster” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-blaster"]
     }
   },
@@ -355,7 +355,7 @@
     "hint": "Wybierz broń „Pistolet” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-pistol"]
     }
   },
@@ -370,7 +370,7 @@
     "hint": "Wybierz broń „Karabin” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-rifle"]
     }
   },
@@ -385,7 +385,7 @@
     "hint": "Wybierz broń „Rozpraszacz” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-scatter"]
     }
   },
@@ -400,7 +400,7 @@
     "hint": "Wybierz broń „Snajperka” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-sniper"]
     }
   },
@@ -415,7 +415,7 @@
     "hint": "Wybierz broń „Laser ciągły” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-beam"]
     }
   },
@@ -430,7 +430,7 @@
     "hint": "Wybierz broń „Granat EMP” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-emp"]
     }
   },
@@ -445,7 +445,7 @@
     "hint": "Wybierz broń „Rewolwer” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-revolver"]
     }
   },
@@ -460,7 +460,7 @@
     "hint": "Wybierz broń „Pistolet maszynowy” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-smg"]
     }
   },
@@ -475,7 +475,7 @@
     "hint": "Zadaj kończące trafienie bronią „Łukomiot”.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-arc-caster"]
     }
   },
@@ -490,7 +490,7 @@
     "hint": "Zadaj kończące trafienie bronią „Granatnik kasetowy”.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-cluster-launcher"]
     }
   },
@@ -505,7 +505,7 @@
     "hint": "Wybierz broń „Kusza magnetyczna” i zadawaj nią kończące trafienia.",
     "icon": "gun",
     "reward": {
-      "cores": 1,
+      "data": 10,
       "unlocks": ["skin:mistrz-crossbow"]
     }
   },

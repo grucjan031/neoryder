@@ -59,7 +59,7 @@ const shot = (weaponId: string, modules: string[] = []): Shot => {
 function rich(): MetaManager {
   const manager = new MetaManager(createStarterMetaState());
   manager.debugAddData(10_000);
-  manager.debugAddCores(100);
+  manager.debugAddData(2500);
   manager.debugAddXp(1_000_000);
   return manager;
 }
@@ -128,7 +128,7 @@ describe('nowe dodatki: dane i zgodność', () => {
       expect(unlock.cost.data, id).toBeGreaterThan(0);
       expect(unlock.minLevel, id).toBeGreaterThanOrEqual(2);
     }
-    expect(unlockDefinitions.get('module:pulseCell')!.cost.cores).toBe(2);
+    expect(unlockDefinitions.get('module:pulseCell')!.cost.data).toBe(280);
   });
 });
 
@@ -305,30 +305,28 @@ describe('arkusze Łukomiotu i granatników', () => {
 });
 
 describe('zakupy w warsztacie', () => {
-  it('broń kosztuje Dane (droższa także Rdzenie) i wymaga poziomu', () => {
+  it('broń kosztuje NOX i wymaga poziomu', () => {
     const fresh = new MetaManager(createStarterMetaState());
-    expect(() => fresh.buyUnlock('weapon:rifle')).toThrow('Za mało Danych');
+    expect(() => fresh.buyUnlock('weapon:rifle')).toThrow('Za mało NOX');
     fresh.debugAddData(1000);
     expect(() => fresh.buyUnlock('weapon:sniper')).toThrow('Wymagany poziom 3');
-    // XP wpisane w stan: bez nagród za poziomy, które dałyby Rdzenie.
+    // XP wpisane w stan: bez nagród za poziomy, które dałyby NOX.
     const poor = new MetaManager({
       ...createStarterMetaState(),
       xp: 400,
-      data: 1000,
+      data: 189,
     });
     expect(poor.level).toBeGreaterThanOrEqual(3);
-    expect(() => poor.buyUnlock('weapon:sniper')).toThrow('Za mało Rdzeni');
-    expect(poor.state.data).toBe(1000);
-    poor.debugAddCores(2);
+    expect(() => poor.buyUnlock('weapon:sniper')).toThrow('Za mało NOX');
+    expect(poor.state.data).toBe(189);
+    poor.debugAddData(1);
     poor.buyUnlock('weapon:sniper');
-    expect(poor.state.data).toBe(860);
-    expect(poor.state.cores).toBe(0);
+    expect(poor.state.data).toBe(0);
     expect(poor.isUnlocked('weapon:sniper')).toBe(true);
     expect(() => poor.buyUnlock('weapon:sniper')).toThrow('Już odblokowane');
-    expect(poor.state.data).toBe(860);
+    expect(poor.state.data).toBe(0);
     expect(unlockDefinitions.get('weapon:beam')!.cost).toEqual({
-      data: 180,
-      cores: 4,
+      data: 280,
     });
   });
 
@@ -459,7 +457,7 @@ describe('stan sklepu', () => {
     expect(shopCard(manager, 'module:holo', 'blaster')!.blocked).toBe('data');
     expect(shopCard(manager, 'weapon:sniper')!.blocked).toBe('data');
     manager.debugAddData(1000);
-    expect(shopCard(manager, 'weapon:sniper')!.blocked).toBe('cores');
+    expect(shopCard(manager, 'weapon:sniper')!.blocked).toBeNull();
     expect(shopCard(manager, 'module:holo', 'blaster')!.blocked).toBeNull();
     manager.buyUnlock('module:holo');
     manager.buyUnlock('weapon:rifle');
@@ -723,7 +721,7 @@ describe('panel sklepu', () => {
     expect(q('[data-testid="weapon-preview"]').dataset.weapon).toBe('rifle');
     const action = () => q<HTMLButtonElement>('[data-action="card"]');
     expect(action().dataset.cardAction).toBe('buy');
-    expect(q('.workshop__card-state').textContent).toBe('Cena: 32 Dane');
+    expect(q('.workshop__card-state').textContent).toBe('Cena: 32 NOX');
     action().click();
     await confirmModal();
     expect(manager.isUnlocked('weapon:rifle')).toBe(true);
@@ -767,7 +765,7 @@ describe('panel sklepu', () => {
     expect(q('[data-blocked]').textContent).toBe('Wymagany poziom 2');
     expect(isDisabled(q('[data-action="card"]'))).toBe(true);
     q('[data-unlock="weapon:rifle"]').click();
-    expect(q('[data-blocked]').textContent).toBe('Za mało Danych');
+    expect(q('[data-blocked]').textContent).toBe('Za mało NOX');
     q<HTMLButtonElement>('[data-action="card"]').click();
     expect(document.querySelector('dialog.ui-modal')).toBeNull();
     expect(spy).not.toHaveBeenCalled();

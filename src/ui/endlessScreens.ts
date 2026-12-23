@@ -1,5 +1,3 @@
-import copy from '../data/ui/rewards.pl.json';
-import { format } from '../core/i18n';
 import { z } from 'zod';
 import type {
   BoardResult,
@@ -246,14 +244,6 @@ export class EndlessScreens {
           }),
         ),
       );
-      if (result.rewards.cores)
-        box.append(
-          el(
-            'p',
-            undefined,
-            format(copy.cores, { cores: result.rewards.cores }),
-          ),
-        );
       this.panel.append(box);
     }
     const retry = this.button(text.retry, actions.retry, 'retry');

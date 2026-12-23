@@ -22,8 +22,8 @@
     "m20-cisza": { "gold": 70, "silver": 95, "bronze": 125 }
   },
   "rewards": {
-    "bronze": { "data": 10, "cores": 0 },
-    "silver": { "data": 20, "cores": 0 },
-    "gold": { "data": 40, "cores": 1 }
+    "bronze": { "data": 10 },
+    "silver": { "data": 20 },
+    "gold": { "data": 50 }
   }
 }

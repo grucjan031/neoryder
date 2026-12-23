@@ -39,22 +39,19 @@ function make(bus?: EventBus) {
   return new MetaManager(createStarterMetaState(), bus);
 }
 
-describe.each(['debugAddXp', 'debugAddData', 'debugAddCores'] as const)(
-  '%s',
-  (method) => {
-    it.each([NaN, Infinity, -Infinity, -1])(
-      'odrzuca %s bez zmiany stanu',
-      (amount) => {
-        const meta = make();
-        const before = meta.serialize();
-        expect(() => meta[method](amount)).toThrow(
-          'Wartość musi być skończoną liczbą ≥ 0.',
-        );
-        expect(meta.serialize()).toEqual(before);
-      },
-    );
-  },
-);
+describe.each(['debugAddXp', 'debugAddData'] as const)('%s', (method) => {
+  it.each([NaN, Infinity, -Infinity, -1])(
+    'odrzuca %s bez zmiany stanu',
+    (amount) => {
+      const meta = make();
+      const before = meta.serialize();
+      expect(() => meta[method](amount)).toThrow(
+        'Wartość musi być skończoną liczbą ≥ 0.',
+      );
+      expect(meta.serialize()).toEqual(before);
+    },
+  );
+});
 
 describe('levelFromXp', () => {
   it('poziom 1 przy 0 XP i progi', () => {
@@ -90,8 +87,7 @@ describe('computeRunRewards', () => {
     const death = computeRunRewards(summary(), threat[0]!, rules);
     expect(death).toEqual({
       xp: 3 * rules.xpPerRoom + rules.xpPerElite,
-      data: 3 * rules.dataPerRoom + 10 * rules.dataPerKill,
-      cores: rules.coresPerElite,
+      data: 3 * rules.dataPerRoom + rules.dataPerElite + 10 * rules.dataPerKill,
     });
     const t = threat[1]!;
     const win = computeRunRewards(summary({ outcome: 'victory' }), t, rules);
@@ -103,12 +99,12 @@ describe('computeRunRewards', () => {
     );
     expect(win.data).toBe(
       Math.round(
-        (3 * rules.dataPerRoom + 10 * rules.dataPerKill + rules.dataVictory) *
+        (3 * rules.dataPerRoom +
+          rules.dataPerElite +
+          10 * rules.dataPerKill +
+          rules.dataVictory) *
           t.rewardMult,
-      ),
-    );
-    expect(win.cores).toBe(
-      rules.coresPerElite + rules.coresVictory + t.victoryCores,
+      ) + t.victoryData,
     );
   });
   it('runIdOf', () => {
@@ -297,7 +293,7 @@ describe('MetaManager zakupy i ekwipunek', () => {
       { id: 'ricochet', currency: 'data', cost: 160, minLevel: 3 },
       { id: 'pierce', currency: 'data', cost: 180, minLevel: 4 },
       { id: 'incendiary', currency: 'data', cost: 200, minLevel: 4 },
-      { id: 'superconductor', currency: 'cores', cost: 6, minLevel: 5 },
+      { id: 'superconductor', currency: 'data', cost: 240, minLevel: 5 },
     ] as const;
     for (const { id, currency, cost, minLevel } of cases) {
       const meta = make();
@@ -315,11 +311,8 @@ describe('MetaManager zakupy i ekwipunek', () => {
       meta.debugAddXp(requiredXp - 1);
       expect(() => meta.buyUnlock(unlockId)).toThrow(`poziom ${minLevel}`);
       meta.debugAddXp(1);
-      expect(() => meta.buyUnlock(unlockId)).toThrow(
-        currency === 'data' ? 'Danych' : 'Rdzeni',
-      );
-      if (currency === 'data') meta.debugAddData(cost);
-      else meta.debugAddCores(cost);
+      expect(() => meta.buyUnlock(unlockId)).toThrow('NOX');
+      meta.debugAddData(cost);
       meta.buyUnlock(unlockId);
       expect(meta.state[currency]).toBe(0);
       expect(meta.isUnlocked(unlockId)).toBe(true);
@@ -332,7 +325,6 @@ describe('MetaManager zakupy i ekwipunek', () => {
     );
     expect(def).toBeDefined();
     meta.debugAddData(1_000_000);
-    meta.debugAddCores(1_000_000);
     expect(() => meta.buyUnlock(def!.id)).toThrow();
     const poor = make();
     const cheap = [...defaultMetaRules.unlocks.values()].find(
@@ -353,11 +345,9 @@ describe('MetaManager zakupy i ekwipunek', () => {
       (u) => (u.minLevel ?? 1) <= 1 && !meta.isUnlocked(u.id),
     )!;
     meta.debugAddData(1_000_000);
-    meta.debugAddCores(1_000_000);
     meta.buyUnlock(def.id);
     expect(meta.isUnlocked(def.id)).toBe(true);
     expect(meta.state.data).toBe(1_000_000 - (def.cost.data ?? 0));
-    expect(meta.state.cores).toBe(1_000_000 - (def.cost.cores ?? 0));
     expect(bought).toEqual([def.id]);
     expect(() => meta.buyUnlock(def.id)).toThrow();
     expect(() => meta.buyUnlock('weapon:nie-ma')).toThrow();
@@ -593,9 +583,6 @@ describe('applyRun: misja liniowa (D6)', () => {
     expect(ordinary.data).toBeGreaterThan(0);
     expect(meta.state.xp - before.xp).toBe(ordinary.xp);
     expect(meta.state.data - before.data).toBeGreaterThanOrEqual(ordinary.data);
-    expect(meta.state.cores - before.cores).toBeGreaterThanOrEqual(
-      ordinary.cores,
-    );
     expect(meta.state.lastRuns[0]?.rewards).toEqual(ordinary);
     expect(meta.state.campaign.completed).toEqual(['m01-maszty']);
     expect(second.threatUnlocked).toBe(false);
@@ -612,7 +599,7 @@ describe('applyRun: misja liniowa (D6)', () => {
           { ...linear, outcome, missionCompleted: false },
           `failed-${outcome}`,
         );
-        expect(failed.rewards).toEqual({ xp: 0, data: 0, cores: 0 });
+        expect(failed.rewards).toEqual({ xp: 0, data: 0 });
       }
       expect(meta.state.campaign.completed).toEqual(
         completed ? ['m01-maszty'] : [],

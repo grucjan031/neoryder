@@ -29,8 +29,8 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
   - Śmierć Kuriera (standardowy powrót do kryjówki i powtórka finałowego runu).
   - Przerwanie transferu w Fazie 2 nie kończy misji natychmiast, lecz zatrzymuje pasek postępu wgrywania do momentu oczyszczenia strefy przy konsoli przez Kuriera.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - _Ukończenie Fazy 2 bez resetu konsoli wgrywania przez drony-hakery_ — nagroda: +40 Danych.
-  - _Zniszczenie wszystkich czterech wieżyczek obwodowych w Fazie 1 przed przejściem do wgrywania dysonansu_ — nagroda: +30 Danych.
+  - _Ukończenie Fazy 2 bez resetu konsoli wgrywania przez drony-hakery_ — nagroda: +40 NOX.
+  - _Zniszczenie wszystkich czterech wieżyczek obwodowych w Fazie 1 przed przejściem do wgrywania dysonansu_ — nagroda: +30 NOX.
 
 ## Mapa
 
@@ -134,7 +134,7 @@ _(Ida podchodzi powoli do zimnej, osmalonej beczki Tomasza na peronie B. Wyciąg
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 150 Danych oraz 5 Rdzeni za ukończenie finału kampanii (plus do 70 Danych z celów opcjonalnych).
+  - 200 NOX za ukończenie finału kampanii (plus do 70 NOX z celów opcjonalnych).
   - Odblokowanie trybu **freeplay** (powtarzalnych zleceń na tablicy misji w różnych sektorach i poziomach trudności).
 - **Zmiany w kryjówce (epilog):**
   - **Ogień w beczce Tomasza znów płonie** (zapalony przez Idę).

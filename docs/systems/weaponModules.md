@@ -26,12 +26,12 @@ jej przypisania modułów.
 
 ## Moduły startowe
 
-| Id               | Nazwa         | Działanie                                                        | Odblokowanie                                    | Tryby broni                     |
-| ---------------- | ------------- | ---------------------------------------------------------------- | ----------------------------------------------- | ------------------------------- |
-| `ricochet`       | Rykoszet      | Jedno odbicie od geometrii świata                                | 160 Danych, poziom 3                            | projectile, spread, pierce, lob |
-| `pierce`         | Przebicie     | `pierceCount +1`: jeden dodatkowy cel, zachowany `pierceFalloff` | 180 Danych, poziom 4                            | projectile, spread, pierce      |
-| `incendiary`     | Podpalenie    | Dopisuje `burning` na 3 s do statusów trafienia                  | 200 Danych, poziom 4                            | wszystkie                       |
-| `superconductor` | Nadprzewodnik | Prędkość pocisku +20%, ciepło na strzał −15%                     | 6 Rdzeni, poziom 5, osiągnięcie `reka-strzelca` | projectile, spread, pierce, lob |
+| Id               | Nazwa         | Działanie                                                        | Odblokowanie                                   | Tryby broni                     |
+| ---------------- | ------------- | ---------------------------------------------------------------- | ---------------------------------------------- | ------------------------------- |
+| `ricochet`       | Rykoszet      | Jedno odbicie od geometrii świata                                | 160 NOX, poziom 3                              | projectile, spread, pierce, lob |
+| `pierce`         | Przebicie     | `pierceCount +1`: jeden dodatkowy cel, zachowany `pierceFalloff` | 180 NOX, poziom 4                              | projectile, spread, pierce      |
+| `incendiary`     | Podpalenie    | Dopisuje `burning` na 3 s do statusów trafienia                  | 200 NOX, poziom 4                              | wszystkie                       |
+| `superconductor` | Nadprzewodnik | Prędkość pocisku +20%, ciepło na strzał −15%                     | 240 NOX, poziom 5, osiągnięcie `reka-strzelca` | projectile, spread, pierce, lob |
 
 Nadprzewodnik używa wariantu awaryjnego ustalonego w briefie. Istniejący
 `DamageSystem` nie ma warunku obrażeń zależnego od statusu celu. Efekty
@@ -194,7 +194,7 @@ Warsztat (`workshopPanel.ts`, `workshopState.ts`) ma zakładki „Bronie” i �
 wybiera przedmiot, karta pokazuje cenę, opis, zgodność i porównanie statystyk przed/po
 (obrażenia, szybkostrzelność, DPS, rozrzut, odrzut, ciepło) liczone z `moddedWeapon()`
 (`src/progression/moddedWeapon.ts`, definicja po łatkach modułów). Akcje: Kup / Załóż / Zdejmij;
-niedostępne pozycje pokazują powód (poziom, Dane, Rdzenie, naszywka, brak zgodnej broni,
+niedostępne pozycje pokazują powód (poziom, NOX, naszywka, brak zgodnej broni,
 limit slotów, pełny ekwipunek). Kupno idzie przez `MetaManager.buyUnlock`; bronie mają wpisy
 `weapon:<id>` w `unlocks.json` (bez zmiany zapisu, stare odblokowania zostają). Broń trafia do
 slotu 2 (główna) albo 3 (podręczna, z perkiem także druga główna) i wypiera jego
@@ -204,14 +204,14 @@ Nowy slot `grip` (podwieszenie pod lufą) obok `muzzle`, `cell`, `optic`; limit
 `moduleSlotsPerWeapon` bez zmian. Nowe pola broni (łatane przez moduły): `recoilScale`
 (odrzut FPP), `hipSpreadScale` (rozrzut bez celowania), `heatCapacityScale`.
 
-| Dodatek                | Slot   | Efekt                                               | Cena                         |
-| ---------------------- | ------ | --------------------------------------------------- | ---------------------------- |
-| Chwyt przedni          | grip   | odrzut ×0,7, szybkostrzelność ×1,08                 | 150 Dane, poz. 2             |
-| Celownik laserowy      | grip   | rozrzut bez celowania ×0,4, zielona kropka          | 170 Dane, poz. 3             |
-| Kompensator            | muzzle | odrzut ×0,5, rozrzut ×0,8                           | 170 Dane, poz. 3             |
-| Celownik holograficzny | optic  | 1×, czas wejścia ×0,75, rozrzut w celowaniu ×0,45   | 190 Dane, poz. 4             |
-| Rozszerzone ogniwo     | cell   | pojemność cieplna ×1,3                              | 200 Dane, poz. 4             |
-| Ogniwo impulsowe       | cell   | obrażenia ×1,4, szybkostrzelność ×0,7, ciepło ×1,25 | 230 Dane + 2 Rdzenie, poz. 5 |
+| Dodatek                | Slot   | Efekt                                               | Cena            |
+| ---------------------- | ------ | --------------------------------------------------- | --------------- |
+| Chwyt przedni          | grip   | odrzut ×0,7, szybkostrzelność ×1,08                 | 150 NOX, poz. 2 |
+| Celownik laserowy      | grip   | rozrzut bez celowania ×0,4, zielona kropka          | 170 NOX, poz. 3 |
+| Kompensator            | muzzle | odrzut ×0,5, rozrzut ×0,8                           | 170 NOX, poz. 3 |
+| Celownik holograficzny | optic  | 1×, czas wejścia ×0,75, rozrzut w celowaniu ×0,45   | 190 NOX, poz. 4 |
+| Rozszerzone ogniwo     | cell   | pojemność cieplna ×1,3                              | 200 NOX, poz. 4 |
+| Ogniwo impulsowe       | cell   | obrażenia ×1,4, szybkostrzelność ×0,7, ciepło ×1,25 | 280 NOX, poz. 5 |
 
 Wygląd: nowe kształty w `weaponModuleVisuals.ts` (ramka holo ze znakiem w bursztynie,
 laser z kropką, kompensator, chwyt, ogniwa). Testy: `workshopShop.test.ts`, e2e
@@ -219,16 +219,16 @@ laser z kropką, kompensator, chwyt, ogniwa). Testy: `workshopShop.test.ts`, e2e
 
 ### Dodatki specjalistyczne
 
-| Moduł                                  | Efekt                                                                                                                                | Tryby broni                     | Zakup                                   |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- | --------------------------------------- |
-| Tłumik (`suppressor`)                  | Odrzut −20%, rozrzut −15%, ciepło na strzał −10%, prędkość pocisku −10%.                                                             | projectile, spread, pierce      | poz. 2, 150 Danych                      |
-| Dławik (`choke`)                       | Rozrzut ×0,55, czas lotu pocisków ×1,4.                                                                                              | spread                          | poz. 2, 140 Danych                      |
-| Radiator (`radiator`)                  | Ciepło na strzał −20%, obrażenia bezpośrednie −8%.                                                                                   | projectile, spread, pierce, lob | poz. 3, 170 Danych                      |
-| Chwyt stabilizujący (`stabilizer`)     | Odrzut −45%, rozrzut −10%, szybkostrzelność −5%.                                                                                     | projectile, spread, pierce      | poz. 3, 180 Danych                      |
-| Ogniwo bębnowe (`drumCell`)            | Pojemność cieplna ×1,6, szybkostrzelność −8%.                                                                                        | projectile, spread, pierce, lob | poz. 4, 210 Danych                      |
-| Celownik pryzmatyczny (`prism`)        | Powiększenie 2,5×, czas wejścia w celowanie ×1,15, rozrzut podczas celowania ×0,35.                                                  | projectile, pierce, beam        | poz. 4, 200 Danych                      |
-| Ogniwo przeciążeniowe (`overloadCell`) | Przeciążenie na 4 s, do 3 ładunków: cel otrzymuje +25% obrażeń za ładunek, przy 3 — ogłuszenie i wyładowanie. Ciepło na strzał +15%. | projectile, spread, pierce      | poz. 4, 3 Rdzenie, naszywka `rezonator` |
-| Ogniwo paraliżujące (`stunCell`)       | Ogłuszenie na 0,4 s, szybkostrzelność −15%.                                                                                          | pierce, lob                     | poz. 5, 4 Rdzenie, naszywka `egzekutor` |
+| Moduł                                  | Efekt                                                                                                                                | Tryby broni                     | Zakup                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- | ------------------------------------- |
+| Tłumik (`suppressor`)                  | Odrzut −20%, rozrzut −15%, ciepło na strzał −10%, prędkość pocisku −10%.                                                             | projectile, spread, pierce      | poz. 2, 150 NOX                       |
+| Dławik (`choke`)                       | Rozrzut ×0,55, czas lotu pocisków ×1,4.                                                                                              | spread                          | poz. 2, 140 NOX                       |
+| Radiator (`radiator`)                  | Ciepło na strzał −20%, obrażenia bezpośrednie −8%.                                                                                   | projectile, spread, pierce, lob | poz. 3, 170 NOX                       |
+| Chwyt stabilizujący (`stabilizer`)     | Odrzut −45%, rozrzut −10%, szybkostrzelność −5%.                                                                                     | projectile, spread, pierce      | poz. 3, 180 NOX                       |
+| Ogniwo bębnowe (`drumCell`)            | Pojemność cieplna ×1,6, szybkostrzelność −8%.                                                                                        | projectile, spread, pierce, lob | poz. 4, 210 NOX                       |
+| Celownik pryzmatyczny (`prism`)        | Powiększenie 2,5×, czas wejścia w celowanie ×1,15, rozrzut podczas celowania ×0,35.                                                  | projectile, pierce, beam        | poz. 4, 200 NOX                       |
+| Ogniwo przeciążeniowe (`overloadCell`) | Przeciążenie na 4 s, do 3 ładunków: cel otrzymuje +25% obrażeń za ładunek, przy 3 — ogłuszenie i wyładowanie. Ciepło na strzał +15%. | projectile, spread, pierce      | poz. 4, 180 NOX, naszywka `rezonator` |
+| Ogniwo paraliżujące (`stunCell`)       | Ogłuszenie na 0,4 s, szybkostrzelność −15%.                                                                                          | pierce, lob                     | poz. 5, 200 NOX, naszywka `egzekutor` |
 
 Na EMP ogłuszenie trafia do listy statusów wybuchu obok bazowego przeciążenia. Radiator skaluje obrażenia kontaktowe pocisku EMP. Wiązka ciągła korzysta z pola widzenia i czasu wejścia pryzmatu, a jej tryb strzału pomija rozrzut.
 
@@ -244,13 +244,13 @@ o `powiększenie^−0,8` (`tuning.player.aim.magnificationSensitivityExp`), jeś
 ustawia własnej `aimSensitivityScale`. Luneta od 4× (`tuning.player.aim.scopeVignette`)
 przyciemnia obraz wokół okularu (`src/render/scopeVignette.ts`, nakładka DOM pod HUD-em).
 
-| Moduł (`id`)                 | Powiększenie | Wejście w ADS | Rozrzut w ADS | Tryby / kategorie                     | Odblokowanie       |
-| ---------------------------- | ------------ | ------------- | ------------- | ------------------------------------- | ------------------ |
-| Kolimator (`collimator`)     | 1×           | ×0,6          | ×0,6          | wszystkie poza pierce                 | 140 Danych, poz. 2 |
-| Holo (`holo`)                | 1×           | ×0,75         | ×0,45         | projectile, spread                    | 190 Danych, poz. 4 |
-| Pryzmat (`prism`)            | 2,5×         | ×1,15         | ×0,35         | projectile, pierce, beam              | 200 Danych, poz. 4 |
-| Luneta 4× (`scope`)          | 4×           | ×1,4          | ×0,25         | projectile, beam                      | 220 Danych, poz. 5 |
-| Luneta snajperska (`scope8`) | 8×           | ×1,8          | ×0,15         | tylko `weaponIds`: SVD-30 i snajperka | 240 Danych, poz. 6 |
+| Moduł (`id`)                 | Powiększenie | Wejście w ADS | Rozrzut w ADS | Tryby / kategorie                     | Odblokowanie    |
+| ---------------------------- | ------------ | ------------- | ------------- | ------------------------------------- | --------------- |
+| Kolimator (`collimator`)     | 1×           | ×0,6          | ×0,6          | wszystkie poza pierce                 | 140 NOX, poz. 2 |
+| Holo (`holo`)                | 1×           | ×0,75         | ×0,45         | projectile, spread                    | 190 NOX, poz. 4 |
+| Pryzmat (`prism`)            | 2,5×         | ×1,15         | ×0,35         | projectile, pierce, beam              | 200 NOX, poz. 4 |
+| Luneta 4× (`scope`)          | 4×           | ×1,4          | ×0,25         | projectile, beam                      | 220 NOX, poz. 5 |
+| Luneta snajperska (`scope8`) | 8×           | ×1,8          | ×0,15         | tylko `weaponIds`: SVD-30 i snajperka | 240 NOX, poz. 6 |
 
 Luneta ma tubę z obiektywem rosnącym z powiększeniem (`visual.magnification`), pierścienie
 montażowe na szynie i siatkę (pierścień z kreskami) w bursztynie. Statystyka „Przybliżenie w celowaniu”
@@ -274,4 +274,4 @@ energia = energy (arc, beam), granatnik = launcher, pistolet = pistol, rewolwer 
 
 ## Dodatki gadżetów (B-Z4)
 
-Moduły z `weaponKinds: ["stun"]` (Paralizator) i `["emp"]` (ER-7) pasują tylko do gadżetów; moduły bez `weaponKinds` nie pasują do kategorii `gadget` (`moduleFitsWeapon`). Łatki używają pól `chargeCooldownS`, `damage`, `stun.durationS`, `rangeM`, `chain.*`, `radiusM`, `coneDeg`, `jam.*` (`set`/`add`/`append`). Sloty: kondensator i Przeciążenie cewki dzielą `cell`, Wzmacniacz pola i Szybkie ładowanie dzielą `cell`. Ceny 140–240 Danych w `unlocks.json`; broń: `stunner` 220 Danych (poziom 3), `empPistol` 260 Danych (poziom 4).
+Moduły z `weaponKinds: ["stun"]` (Paralizator) i `["emp"]` (ER-7) pasują tylko do gadżetów; moduły bez `weaponKinds` nie pasują do kategorii `gadget` (`moduleFitsWeapon`). Łatki używają pól `chargeCooldownS`, `damage`, `stun.durationS`, `rangeM`, `chain.*`, `radiusM`, `coneDeg`, `jam.*` (`set`/`add`/`append`). Sloty: kondensator i Przeciążenie cewki dzielą `cell`, Wzmacniacz pola i Szybkie ładowanie dzielą `cell`. Ceny 140–240 NOX w `unlocks.json`; broń: `stunner` 220 NOX (poziom 3), `empPistol` 260 NOX (poziom 4).

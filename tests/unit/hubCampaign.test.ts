@@ -393,7 +393,7 @@ it('hubArrivalContext dodaje missionId tylko dla zwycięstwa z ukończonej misji
       elapsedS: 1,
       layerReached: 1,
       threatLevel: 0,
-      rewards: { xp: 0, data: 0, cores: 0 },
+      rewards: { xp: 0, data: 0 },
     },
   ];
   expect(hubArrivalContext(meta, null)?.missionId).toBeUndefined();

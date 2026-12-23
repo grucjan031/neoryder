@@ -27,8 +27,8 @@ Szron zatwierdza pierwsze wyjście Iskry powyżej estakad Bulwaru, na poziom Tar
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem postępu i powtórka misji).
   - Przerwanie pobierania nie kończy misji porażką, ale cofa postęp transferu do ostatniego progu kontrolnego i wymaga ponownej obrony serwera.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Wyłączenie przekaźnika snajperskiego na pasażu pod kopułą* (krótka interakcja przy panelu łączności w Warstwie 2, osłabiająca koordynację snajperów na dalszych piętrach) — nagroda: +20 Danych (propozycja do strojenia).
-  - *Zabezpieczenie fizycznej kasety rezerwowej z bocznej szafy archiwum* (przed zniszczeniem głównego rdzenia w Warstwie 6) — nagroda: +20 Danych i +1 Rdzeń (propozycja do strojenia).
+  - *Wyłączenie przekaźnika snajperskiego na pasażu pod kopułą* (krótka interakcja przy panelu łączności w Warstwie 2, osłabiająca koordynację snajperów na dalszych piętrach) — nagroda: +20 NOX (propozycja do strojenia).
+  - *Zabezpieczenie fizycznej kasety rezerwowej z bocznej szafy archiwum* (przed zniszczeniem głównego rdzenia w Warstwie 6) — nagroda: +30 NOX (propozycja do strojenia).
 
 ## Mapa
 
@@ -140,7 +140,7 @@ Szron zatwierdza pierwsze wyjście Iskry powyżej estakad Bulwaru, na poziom Tar
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 120 Danych oraz 2 Rdzenie za ukończenie misji (plus do 40 Danych i +1 Rdzeń z celów dodatkowych).
+  - 140 NOX za ukończenie misji (plus do 50 NOX z celów dodatkowych).
   - Odblokowanie badań Wolan nad bezpiecznym rozstrojeniem Akordu (postęp fabularny prowadzący do zaprojektowania dysonansu w Akcie III).
 - **Zmiany w kryjówce:**
   - **Wolan** pracuje odtąd samotnie w swoim kącie przy stole badawczym; inne postacie w bazie wyraźnie jej unikają i pojawiają się nowe kwestie o winie i współodpowiedzialności.

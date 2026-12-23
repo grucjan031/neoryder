@@ -2674,24 +2674,46 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 Symulacja 5 typowych runów nowego gracza na Poziomie zagrożenia 0 (`src/balance/metaSim.ts`, `tests/unit/metaBalance.test.ts`). **Wynik: poziom 7, 5 zakupów w warsztacie** (cel bramki F4: poziom 5–8, 2–5 zakupów, pierwszy run co najmniej 1 poziom, żaden run więcej niż 3 poziomy).
 
-Model runu: stała ścieżka przez sektor Kurogane Arms (warstwy: walka, walka, walka, elita, sklep, elita, odpoczynek, boss). `roomsCleared` to wszystkie ukończone węzły (tak liczy `RunManager`: także sklep i odpoczynek, a przy zwycięstwie boss), więc śmierć w warstwie L daje L − 1 pokoi, a zwycięstwo 8. `elitesCleared`: 0, 1, 1, 2. Zabójstwa: 6 na pokój walki, 10 na elitę, boss 1 + 4 pomocników. `elapsedS`: suma `expectedDurationS` ukończonych pokoi. Po każdym runie gracz kupuje zachłannie talenty (najtańszy dostępny węzeł, remis: id) za wszystkie wolne punkty oraz odblokowania (najtańsze dostępne, Dane i Rdzenie), dopóki go stać.
+Model runu: stała ścieżka przez sektor Kurogane Arms (warstwy: walka, walka, walka, elita, sklep, elita, odpoczynek, boss). `roomsCleared` to wszystkie ukończone węzły (tak liczy `RunManager`: także sklep i odpoczynek, a przy zwycięstwie boss), więc śmierć w warstwie L daje L − 1 pokoi, a zwycięstwo 8. `elitesCleared`: 0, 1, 1, 2. Zabójstwa: 6 na pokój walki, 10 na elitę, boss 1 + 4 pomocników. `elapsedS`: suma `expectedDurationS` ukończonych pokoi. Po każdym runie gracz kupuje zachłannie talenty (najtańszy dostępny węzeł, remis: id) za wszystkie wolne punkty oraz odblokowania (najtańsze dostępne), dopóki go stać.
 
-| Run                    | Pokoje | Elity | Zabójstwa | Czas (s) |  XP | Dane | Rdzenie | Poziom po runie | Talenty kupione | Zakupy w warsztacie      | Dane po zakupach | Rdzenie po zakupach |
-| ---------------------- | -----: | ----: | --------: | -------: | --: | ---: | ------: | --------------: | --------------: | ------------------------ | ---------------: | ------------------: |
-| 1. Śmierć w warstwie 3 |      2 |     0 |        12 |      300 |  50 |   22 |       0 |               2 |               1 | —                        |               22 |                   0 |
-| 2. Śmierć w warstwie 5 |      4 |     1 |        28 |      660 | 140 |   48 |       1 |               3 |               1 | weapon:rifle             |               38 |                   1 |
-| 3. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 |  113 |       5 |               5 |               2 | weapon:ar19, power:grab  |                7 |                   6 |
-| 4. Śmierć w warstwie 6 |      5 |     1 |        28 |      720 | 165 |   53 |       1 |               6 |               1 | —                        |               60 |                   7 |
-| 5. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 |  113 |       5 |               7 |               1 | slot:power2, weapon:ak94 |               77 |                   4 |
+| Run                    | Pokoje | Elity | Zabójstwa | Czas (s) |  XP | NOX | Poziom po runie | Talenty kupione | Zakupy w warsztacie     | NOX po zakupach |
+| ---------------------- | -----: | ----: | --------: | -------: | --: | --: | --------------: | --------------: | ----------------------- | --------------: |
+| 1. Śmierć w warstwie 3 |      2 |     0 |        12 |      300 |  50 |  22 |               2 |               1 | —                       |              22 |
+| 2. Śmierć w warstwie 5 |      4 |     1 |        28 |      660 | 140 |  58 |               3 |               1 | weapon:rifle            |              48 |
+| 3. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 | 163 |               5 |               2 | weapon:ar19, power:grab |              67 |
+| 4. Śmierć w warstwie 6 |      5 |     1 |        28 |      720 | 165 |  63 |               6 |               1 | weapon:ak94             |              34 |
+| 5. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 | 163 |               7 |               1 | power:shockwave         |              97 |
 
-Nagrody za typowe zwycięstwo i śmierć w warstwie 5 na Poziomach zagrożenia 0–3 (Rdzenie nie mnożą się przez `rewardMult`, zwycięstwo dolicza `victoryCores`):
+Nagrody za typowe zwycięstwo i śmierć w warstwie 5 na Poziomach zagrożenia 0–3 (zwycięstwo dolicza `victoryData` poza `rewardMult`):
 
-| Poziom zagrożenia | `rewardMult` | Zwycięstwo: XP | Dane | Rdzenie | Śmierć w warstwie 5: XP | Dane | Rdzenie |
-| ----------------: | -----------: | -------------: | ---: | ------: | ----------------------: | ---: | ------: |
-|                 0 |            1 |            330 |  113 |       5 |                     140 |   48 |       1 |
-|                 1 |         1.15 |            379 |  130 |       6 |                     161 |   55 |       1 |
-|                 2 |          1.3 |            429 |  147 |       6 |                     182 |   62 |       1 |
-|                 3 |         1.45 |            479 |  164 |       6 |                     203 |   70 |       1 |
+| Poziom zagrożenia | `rewardMult` | Zwycięstwo: XP | NOX | Śmierć w warstwie 5: XP | NOX |
+| ----------------: | -----------: | -------------: | --: | ----------------------: | --: |
+|                 0 |            1 |            330 | 163 |                     140 |  58 |
+|                 1 |         1.15 |            379 | 197 |                     161 |  67 |
+|                 2 |          1.3 |            429 | 222 |                     182 |  75 |
+|                 3 |         1.45 |            479 | 246 |                     203 |  84 |
+
+## Dzielnice runów (R5d)
+
+Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to średnia suma kosztów wrogów z faktycznego planera fal dla 100 seedów r5d-0…99, na bazowym poziomie zagrożenia. Wspólny boss jest pominięty w presji.
+
+| Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
+| ------------------------ | ----------------: | -----: | -------------------: |
+| Kurogane Arms            |              1275 |  47.48 |                    5 |
+| Bulwar · Helixa Dynamics |              1275 |  56.12 |                    6 |
+
+Wzrost presji na Bulwarze wynosi 18.2%.
+
+## Dzielnice runów (R5d)
+
+Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to średnia suma kosztów wrogów z faktycznego planera fal dla 100 seedów r5d-0…99, na bazowym poziomie zagrożenia. Wspólny boss jest pominięty w presji.
+
+| Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
+| ------------------------ | ----------------: | -----: | -------------------: |
+| Kurogane Arms            |              1275 |  47.48 |                    5 |
+| Bulwar · Helixa Dynamics |              1275 |  56.12 |                    6 |
+
+Wzrost presji na Bulwarze wynosi 18.2%.
 
 ## Dzielnice runów (R5d)
 

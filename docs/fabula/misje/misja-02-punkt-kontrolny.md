@@ -26,8 +26,8 @@ Gracz nie wie jeszcze, dokąd dokładnie trafiają ludzie wywożeni z Niecki ani
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem trwałego postępu i powtórka misji).
   - Śmierć Nadii Korsak w trakcie przejścia z kontenera do bramy ewakuacyjnej.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Pełna ewakuacja* (wszyscy zatrzymani z trzech kontenerów docierają żywi za bramę zachodnią) — nagroda: +20 Danych (propozycja do strojenia).
-  - *Rejestr skanów* (zgranie dysku z przenośnego stanowiska kontrolnego Helixa przed wyjściem z placu) — nagroda: +15 Danych oraz wykaz numerów seryjnych badanych implantów.
+  - *Pełna ewakuacja* (wszyscy zatrzymani z trzech kontenerów docierają żywi za bramę zachodnią) — nagroda: +20 NOX (propozycja do strojenia).
+  - *Rejestr skanów* (zgranie dysku z przenośnego stanowiska kontrolnego Helixa przed wyjściem z placu) — nagroda: +15 NOX oraz wykaz numerów seryjnych badanych implantów.
 
 ## Mapa
 
@@ -128,7 +128,7 @@ Gracz nie wie jeszcze, dokąd dokładnie trafiają ludzie wywożeni z Niecki ani
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 80 Danych oraz 1 Rdzeń za ukończenie misji (oraz do 35 Danych z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
+  - 90 NOX za ukończenie misji (oraz do 35 NOX z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
   - Odblokowanie kolejnej puli podstawowych schematów w warsztacie Miry.
 - **Zmiany w kryjówce:**
   - Przy biurku Bajta aktywuje się boczny terminal łączności, z którego w przerwach między misjami odzywa się Nadia Korsak z raportami z Bulwaru.

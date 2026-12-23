@@ -251,7 +251,7 @@ it('M04: pełny poziom, Szron, osiem celów, dialogi, nagrody i następna misja'
   expect(missionDefinitions.get('m05-adiutant')!.requires).toEqual([ID]);
   expect(mission.briefing.length).toBeLessThanOrEqual(3);
   expect(mission.debrief.length).toBeLessThanOrEqual(6);
-  expect(mission.rewards.firstClear).toEqual({ data: 110, cores: 1 });
+  expect(mission.rewards.firstClear).toEqual({ data: 120 });
   expect(mission.radio.flatMap((event) => event.lines)).toContainEqual({
     speaker: 'ida',
     text: '...Która godzina?',

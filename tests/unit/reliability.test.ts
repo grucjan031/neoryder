@@ -55,8 +55,7 @@ function fixtures(version: number) {
   const meta = createStarterMetaState();
   meta.xp = 123;
   meta.data = 45;
-  meta.cores = 2;
-  const historicalMeta: Record<string, unknown> = { ...meta };
+  const historicalMeta: Record<string, unknown> = { ...meta, cores: 2 };
   if (version < 10) {
     delete historicalMeta.legendFragments;
     delete historicalMeta.legendPity;
@@ -114,9 +113,7 @@ describe('Niezawodność zapisu', () => {
         },
       });
       expect(meta?.meta).toMatchObject(
-        version >= 3
-          ? { xp: 123, data: 45, cores: 2 }
-          : createStarterMetaState(),
+        version >= 3 ? { xp: 123, data: 95 } : createStarterMetaState(),
       );
       const run = await db.store.loadRun();
       if (version === 1)
@@ -136,7 +133,7 @@ describe('Niezawodność zapisu', () => {
     delete meta.pendingRewardChoice;
     await db.put('meta', { saveVersion: 7, createdAt: 5, updatedAt: 6, meta });
     const loaded = await db.store.loadMeta();
-    expect(loaded?.saveVersion).toBe(10);
+    expect(loaded?.saveVersion).toBe(SAVE_VERSION);
     expect(loaded?.meta.pendingRewardChoice).toBeNull();
     expect(loaded?.meta.legendFragments).toEqual({});
     expect(loaded?.meta.legendPity).toBe(0);
@@ -161,7 +158,7 @@ describe('Niezawodność zapisu', () => {
     delete meta.legendPity;
     await db.put('meta', { saveVersion: 9, createdAt: 5, updatedAt: 6, meta });
     const loaded = await db.store.loadMeta();
-    expect(loaded?.saveVersion).toBe(10);
+    expect(loaded?.saveVersion).toBe(SAVE_VERSION);
     expect(loaded?.meta.legendFragments).toEqual({});
     expect(loaded?.meta.legendPity).toBe(0);
     expect(loaded?.meta.xp).toBe(77);

@@ -30,7 +30,7 @@ test('Śluza — lasery, zalanie, trzy grodzie i trwałe rozliczenie', async ({
   await command(page, 'hub open missions');
   const choice = page.locator('[data-mission="m12-sluza"]');
   await expect(choice).toBeEnabled();
-  const before = (await query(page, 'meta')) as { data: number; cores: number };
+  const before = (await query(page, 'meta')) as { data: number };
   await choice.click();
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
@@ -95,6 +95,5 @@ test('Śluza — lasery, zalanie, trzy grodzie i trwałe rozliczenie', async ({
       campaign: { completed: expect.arrayContaining(['m12-sluza']) },
     });
   const after = (await query(page, 'meta')) as typeof before;
-  expect(after.data - before.data).toBe(progression.rewards.dataVictory + 115);
-  expect(after.cores - before.cores).toBe(progression.rewards.coresVictory + 1);
+  expect(after.data - before.data).toBe(progression.rewards.dataVictory + 125);
 });

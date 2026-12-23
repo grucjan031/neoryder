@@ -29,7 +29,7 @@ const amount = (args: readonly string[]): number | null => {
 
 /**
  * Komendy debug meta-progresu (ADR 0007 pkt 11): `meta state`, `meta xp <n>`, `meta data <n>`,
- * `meta cores <n>`, `meta threat <n>`, `meta unlock all`, `meta reset`, `achievement grant <id>`. Każda zmiana zapisuje meta przez `SaveStore`.
+ * `meta threat <n>`, `meta unlock all`, `meta reset`, `achievement grant <id>`. Każda zmiana zapisuje meta przez `SaveStore`.
  * `host` to `ctx.commands` sceny (może być `undefined` poza trybem debug).
  */
 export function registerMetaCommands(
@@ -51,7 +51,7 @@ export function registerMetaCommands(
   };
   const summary = (): string => {
     const s = manager.state;
-    return `Poziom ${manager.level} · XP ${s.xp} · Dane ${s.data} · Rdzenie ${s.cores}`;
+    return `Poziom ${manager.level} · XP ${s.xp} · NOX ${s.data}`;
   };
   const register = (
     name: string,
@@ -71,8 +71,7 @@ export function registerMetaCommands(
     });
   for (const [name, label, apply] of [
     ['xp', 'Doświadczenie', (n: number) => manager.debugAddXp(n)],
-    ['data', 'Dane', (n: number) => manager.debugAddData(n)],
-    ['cores', 'Rdzenie', (n: number) => manager.debugAddCores(n)],
+    ['data', 'NOX', (n: number) => manager.debugAddData(n)],
   ] as const)
     register(`meta ${name}`, `meta ${name} <n> — dodaj ${label}`, (args) => {
       const n = amount(args);

@@ -271,5 +271,5 @@
       "text": "Jeśli zamknął sieć z zewnątrz, to znaczy, że szuka naszego dojścia. Przygotujcie się — zanim otworzy się okno na Taras, musimy zobaczyć, co ma na serwerach w swojej bazie."
     }
   ],
-  "rewards": { "firstClear": { "data": 110, "cores": 1 } }
+  "rewards": { "firstClear": { "data": 120 } }
 }

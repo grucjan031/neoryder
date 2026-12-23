@@ -493,9 +493,9 @@
       "kind": "noInterrupt",
       "label": "Nieprzerwane wygaszanie",
       "objectives": ["skrzydlo-wsch", "skrzydlo-zach", "skrzydlo-pln"],
-      "reward": { "cores": 1 }
+      "reward": { "data": 10 }
     }
   ],
-  "rewards": { "firstClear": { "data": 140, "cores": 2 } },
+  "rewards": { "firstClear": { "data": 160 } },
   "splashAct": 3
 }

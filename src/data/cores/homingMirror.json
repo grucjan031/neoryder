@@ -5,6 +5,6 @@
   "description": "Sparowany pocisk kieruje się ku najbliższemu wrogowi przed graczem i zadaje mu podwójne obrażenia.",
   "coneDegrees": 60,
   "damageScale": 2,
-  "cost": { "data": 240, "cores": 6 },
+  "cost": { "data": 390 },
   "achievement": "odbicie-mistrza"
 }

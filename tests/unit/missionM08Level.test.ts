@@ -113,7 +113,7 @@ it('M08 wymaga M07, ma pięć sekcji, trzy grupy 3+3+4 i Szrona od startu', () =
     for (const wave of levelWaves.get(entry.wave)!.waves)
       for (const group of wave.groups)
         expect(mission.enemies).toContain(group.enemy);
-  expect(mission.rewards.firstClear).toEqual({ data: 100, cores: 1 });
+  expect(mission.rewards.firstClear).toEqual({ data: 110 });
 });
 
 it('brak M07 blokuje misję; śluza wymaga pokonania osłony, exit wszystkich grup i obrony', async () => {

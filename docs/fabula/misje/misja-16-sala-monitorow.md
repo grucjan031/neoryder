@@ -25,8 +25,8 @@ Nadia Korsak ustaliła przez dawnych znajomych kurierów, kiedy na tylną rampę
 - **Warunki porażki:**
   - Śmierć Kuriera lub utrata przytomności Bajta (propozycja do strojenia: w strefie skradania Bajt trzyma się za osłonami za graczem, a w razie alarmu chowa się we wnęce technicznej, dopóki Kurier nie oczyści przejścia).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Pełne przejście bez wywołania alarmu* (brak wykrycia przez drony-kamery do momentu zakończenia pobierania) — nagroda: +35 Danych.
-  - *Odpięcie przekaźnika nagrań w archiwum taśm* (krótka interakcja w Warstwie 3, która wymazuje z pamięci lokalnej zapis wjazdu z rampy) — nagroda: +20 Danych.
+  - *Pełne przejście bez wywołania alarmu* (brak wykrycia przez drony-kamery do momentu zakończenia pobierania) — nagroda: +35 NOX.
+  - *Odpięcie przekaźnika nagrań w archiwum taśm* (krótka interakcja w Warstwie 3, która wymazuje z pamięci lokalnej zapis wjazdu z rampy) — nagroda: +20 NOX.
 
 ## Mapa
 
@@ -143,7 +143,7 @@ Nadia Korsak ustaliła przez dawnych znajomych kurierów, kiedy na tylną rampę
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 95 Danych oraz 2 Rdzenie za ukończenie misji (plus do 55 Danych z celów opcjonalnych).
+  - 115 NOX za ukończenie misji (plus do 55 NOX z celów opcjonalnych).
   - Odblokowanie schematu ulepszenia ocalałego z warsztatu (lub zniżki na modyfikację skradania/zasięgu wykrywania w sklepie runu).
 - **Zmiany w kryjówce:**
   - Na biurku Bajta pojawiają się rozłożone schematy przekroju Masztu oraz odliczanie do aktywacji Chóru (3 dni).

@@ -1,7 +1,3 @@
 {
-  "coreOne": " · +{n} Core",
-  "coreFew": " · +{n} Cores",
-  "coreMany": " · +{n} Cores",
-  "cores": "Cores · +{cores}",
-  "timeReward": "{reward} · +{data} Data"
+  "timeReward": "{reward} · +{data} NOX"
 }

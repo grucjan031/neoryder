@@ -626,10 +626,10 @@ files.set('missions/' + id, {
       kind: 'noInterrupt',
       label: 'Nieprzerwane wygaszanie',
       objectives: wings.map((r) => r[0]),
-      reward: { cores: 1 },
+      reward: { data: 10 },
     },
   ],
-  rewards: { firstClear: { data: 140, cores: 2 } },
+  rewards: { firstClear: { data: 160 } },
   splashAct: 3,
 });
 for (const [path, data] of files)

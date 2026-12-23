@@ -30,7 +30,7 @@
   "savePending": "Zapisywanie wyniku…",
   "saveError": "Nie udało się zapisać wyniku lub nagrody.",
   "saveRetry": "Ponów zapis",
-  "reward": "Nagroda · {xp} XP · {data} Danych",
+  "reward": "Nagroda · {xp} XP · {data} NOX",
   "debugResult": "Próba treningowa · wynik poza rekordem",
   "retry": "Jeszcze raz",
   "build": "Zmień ekwipunek"

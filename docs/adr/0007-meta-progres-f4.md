@@ -1,5 +1,7 @@
 # ADR 0007 — Meta-progres i kryjówka (F4)
 
+> **Zmiana 2026-12-23:** Rdzenie usunięte, Dane przemianowane na **NOX** (identyfikator `data` bez zmian). Zapis v11 zamienia 1 Rdzeń na 25 NOX. Aktualne zasady: `docs/systems/meta.md`; opisy obu walut poniżej są historyczne.
+
 Status: **Przyjęta do realizacji (2026-11-15)** — człowiek zaakceptował bramkę F3 i polecił start F4. Kontrakty trafią do `docs/api.md` („Kontrakty F4”, zadanie F4-01 w `docs/issues/F4/README.md`).
 Data: 2026-11-15
 

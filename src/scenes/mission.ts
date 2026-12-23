@@ -2968,24 +2968,16 @@ export class MissionScene implements Scene {
       };
       const result = meta.applyRun(summary, this.snapshot.attemptId);
       const bonuses = (this.definition.bonuses ?? []).map((b) => ({
-        label: b.reward.cores
-          ? format(copy.core, { label: b.label, cores: b.reward.cores })
-          : b.label,
+        label: b.label,
         done: this.runtime.bonusStates[b.id] === 'done',
-        data:
-          this.runtime.bonusStates[b.id] === 'done' ? (b.reward.data ?? 0) : 0,
-        cores:
-          this.runtime.bonusStates[b.id] === 'done' ? (b.reward.cores ?? 0) : 0,
+        data: this.runtime.bonusStates[b.id] === 'done' ? b.reward.data : 0,
       }));
       const extra = bonuses.reduce((sum, b) => sum + b.data, 0);
-      const cores = bonuses.reduce((sum, b) => sum + b.cores, 0);
       let settled = meta;
-      if (result.applied && (extra > 0 || cores > 0)) {
+      if (result.applied && extra > 0) {
         const state = meta.serialize();
         state.data += extra;
         state.lastRuns[0]!.rewards.data += extra;
-        state.cores += cores;
-        state.lastRuns[0]!.rewards.cores += cores;
         settled = MetaManager.restore(state);
       }
       await saveMetaManager(this.store, settled);

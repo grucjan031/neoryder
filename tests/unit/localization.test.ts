@@ -56,12 +56,29 @@ test('odmiana PL/EN i podstawianie wartości', () => {
     'many',
   ]);
   setLanguageForTests('en');
-  expect(plural(1, { one: 'Core', other: 'Cores' })).toBe('Core');
-  expect(plural(2, { one: 'Core', other: 'Cores' })).toBe('Cores');
-  expect(format('{n} {thing} ({n})', { n: 2, thing: 'Cores' })).toBe(
-    '2 Cores (2)',
+  expect(plural(1, { one: 'Item', other: 'Items' })).toBe('Item');
+  expect(plural(2, { one: 'Item', other: 'Items' })).toBe('Items');
+  expect(format('{n} {thing} ({n})', { n: 2, thing: 'Items' })).toBe(
+    '2 Items (2)',
   );
 });
+
+test.each(['pl', 'en'] as const)(
+  'NOX jest nieodmienne w języku %s',
+  async (language) => {
+    vi.resetModules();
+    const i18n = await import('../../src/core/i18n');
+    try {
+      i18n.setLanguageForTests(language);
+      const { rewardLabel } = await import('../../src/ui/achievementText');
+      for (const data of [1, 2, 5, 12, 22, 125])
+        expect(rewardLabel({ data })).toBe(`${data} NOX`);
+      expect(rewardLabel({ data: 0 })).toBe('');
+    } finally {
+      i18n.setLanguageForTests('pl');
+    }
+  },
+);
 test('wtyczka ładuje nakładkę podczas importu JSON', async () => {
   vi.resetModules();
   const i18n = await import('../../src/core/i18n');

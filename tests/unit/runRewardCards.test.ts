@@ -315,7 +315,7 @@ describe('nagroda po runie w MetaManager', () => {
   it('broń z dropu nie jest do kupienia', () => {
     const meta = new MetaManager(createStarterMetaState());
     meta.debugAddData(100000);
-    meta.debugAddCores(100000);
+    meta.debugAddData(2500000);
     meta.debugAddXp(100000);
     for (const id of DROPS)
       expect(() => meta.buyUnlock(`weapon:${id}`)).toThrow(/nagrody po runie/);

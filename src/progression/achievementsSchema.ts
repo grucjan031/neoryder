@@ -98,7 +98,6 @@ const amount = z.number().int().min(0);
 export const achievementRewardSchema = z
   .object({
     data: amount.optional(),
-    cores: amount.optional(),
     unlocks: z.array(unlockIdSchema).optional(),
   })
   .strict();

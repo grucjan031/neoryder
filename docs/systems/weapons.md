@@ -24,7 +24,7 @@ podręcznej) dopuszcza dopiero perk `dualPrimary` z talentu **Podwójny arsenał
 (`gunnerDualPrimary`). Zapis jest normalizowany: bronie główne przed podręczną,
 więc `weapons[0]` to slot 2, gdy jest broń główna. Sama broń główna zawsze leży
 w slocie 2. Nowa gra zaczyna bez broni głównej (slot 2 pusty, w slocie 3 Blaster);
-pierwszą broń główną kupuje się w warsztacie (Karabin od poziomu 1, 80 Danych).
+pierwszą broń główną kupuje się w warsztacie (Karabin od poziomu 1, 32 NOX).
 Nowa broń = nowy plik danych z `category`; nowa kategoria = wpis w
 `weaponCategories.json` i nazwa w `workshop.pl.json` → `arsenal.categories`.
 

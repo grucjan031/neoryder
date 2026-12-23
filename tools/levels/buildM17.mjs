@@ -799,7 +799,7 @@ files.set('missions/' + id, {
       reward: { data: 30 },
     },
   ],
-  rewards: { firstClear: { data: 100, cores: 2 } },
+  rewards: { firstClear: { data: 120 } },
 });
 for (const s of level.sections)
   if (rails.includes(s.id)) s.radio = 'firstStation';

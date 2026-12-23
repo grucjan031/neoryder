@@ -34,7 +34,7 @@ const gearSchema = z
     name: z.string().min(1),
     description: z.string().min(1),
     allowed: z.array(z.string().refine((id) => allyDefinitions.has(id))).min(1),
-    cost: z.object({ data: count, cores: count }).strict(),
+    cost: z.object({ data: count }).strict(),
     modifiers: z.array(modifier),
     reviveAfterS: z.number().positive().optional(),
   })

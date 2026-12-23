@@ -39,7 +39,7 @@ Każda decyzja musi wspierać co najmniej jeden filar.
 
 ### Meta (godziny)
 1. Poziom postaci daje punkty talentów do drzewek (Ostrze / Moc / Strzelec + węzły hybrydowe).
-2. Waluty: **Dane** (trwała, zakupy w warsztacie) i **Rdzenie** (rzadka, odblokowania).
+2. Waluta trwała: **NOX** (podziemna kryptowaluta, wszystkie zakupy w warsztacie).
 3. Odblokowania nowych broni i mocy w puli runu.
 4. **Poziom zagrożenia** rośnie razem z siłą gracza i daje lepsze nagrody.
 
@@ -136,8 +136,7 @@ Od F2 koordynacja grupy: flankowanie, ostrzał zaporowy. Czytelność: wróg zaw
 | Poziom postaci | Tak | Punkty talentów |
 | Drzewka (Ostrze / Moc / Strzelec + hybrydy) | Tak | Nowa umiejętność, wariant mocy |
 | Odblokowania | Tak | Nowa broń w puli, nowa moc |
-| Waluta Dane | Tak | Zakupy w warsztacie |
-| Rdzenie | Tak | Odblokowania rzadkie |
+| Waluta NOX | Tak | Zakupy w warsztacie |
 | Implanty | Nie (per run) | +30% obrażeń przy pełnej energii |
 | Moduły znalezione w runie | Nie, chyba że wydobyte | Rykoszet do blastera |
 

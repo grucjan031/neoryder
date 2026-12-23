@@ -75,9 +75,11 @@ describe('skiny broni', () => {
       damage: { melee: 0, power: 0, gun: 150, other: 0 },
       achievements: { counters: { kills_blaster: 150 }, flags: [] },
     };
+    const result = manager.applyRun(summary, 'skin:1');
     manager.applyRun(summary, 'skin:1');
-    manager.applyRun(summary, 'skin:1');
-    expect(manager.state.cores).toBe(createStarterMetaState().cores + 1);
+    expect(manager.state.data).toBe(
+      createStarterMetaState().data + result.rewards.data + 10,
+    );
     expect(
       manager.state.unlocks.filter((id) => id === 'skin:mistrz-blaster'),
     ).toHaveLength(1);
@@ -119,7 +121,7 @@ describe('skiny broni', () => {
       expect(achievementDefinitions.get(skin.id)).toMatchObject({
         counter: 'kills_' + skin.weapons[0],
         target: 150,
-        reward: { cores: 1, unlocks: ['skin:' + skin.id] },
+        reward: { data: 10, unlocks: ['skin:' + skin.id] },
       });
     }
   });

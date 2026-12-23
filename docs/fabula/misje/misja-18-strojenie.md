@@ -26,8 +26,8 @@ Wśród przywiezionych na plac akordowców jest Tymon, zabrany podczas nalotu na
   - Śmierć Kuriera.
   - Śmiertelne trafienie Tymona nie następuje (układ nie pozwala na zadanie śmiertelnego ciosu po spadku zdrowia do progu 10% — do strojenia), lecz celowe lub przypadkowe zaatakowanie nieruchomych cywilów obniża reputację i wywołuje ostrzeżenie radiowe (cywile nie stanowią celu i są chronieni przed ogniem gracza albo blokują ścieżkę jako żywe przeszkody, które trzeba omijać).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Wykonanie pięciu perfekcyjnych parowań zgranych ataków w rytmie Chóru* — nagroda: +25 Danych.
-  - *Zniszczenie trzech bocznych wzmacniaczy kablowych w Warstwie 5 przed wejściem na plac główny* (osłabia siłę impulsu na arenie finałowej) — nagroda: +30 Danych.
+  - *Wykonanie pięciu perfekcyjnych parowań zgranych ataków w rytmie Chóru* — nagroda: +25 NOX.
+  - *Zniszczenie trzech bocznych wzmacniaczy kablowych w Warstwie 5 przed wejściem na plac główny* (osłabia siłę impulsu na arenie finałowej) — nagroda: +30 NOX.
 
 ## Mapa
 
@@ -131,7 +131,7 @@ Wśród przywiezionych na plac akordowców jest Tymon, zabrany podczas nalotu na
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 110 Danych oraz 2 Rdzenie za ukończenie misji (plus do 55 Danych z celów opcjonalnych).
+  - 130 NOX za ukończenie misji (plus do 55 NOX z celów opcjonalnych).
   - Odblokowanie modyfikacji nagradzającej parowanie w oknie rytmicznym (krótki zastrzyk energii Rezonansu albo wydłużenie okna Skupienia po czystym parowaniu).
 - **Zmiany w kryjówce:**
   - **Tymon wraca na Kamienną** — nie siedzi już w zamkniętym magazynie pod antresolą, tylko razem z Mirą w wagonie-warsztacie.

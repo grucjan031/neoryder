@@ -142,7 +142,7 @@ describe('audio S7-02 clarity', () => {
     });
     bus.emit('meta_rewards', {
       runId: 'run',
-      rewards: { xp: 10, data: 1, cores: 0 },
+      rewards: { xp: 10, data: 1 },
       levelBefore: 1,
       levelAfter: 1,
     });

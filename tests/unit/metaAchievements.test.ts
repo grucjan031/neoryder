@@ -69,12 +69,12 @@ describe('MetaManager: naszywki Iskry', () => {
     const meta = make(bus);
     const first = meta.applyRun(withProgress({ dash_used: 150 }), 'r1');
     expect(first.achievements).toEqual([
-      { id: 'szybki-krok', reward: { data: 0, cores: 0 } },
+      { id: 'szybki-krok', reward: { data: 0 } },
     ]);
     const before = meta.state;
     const second = meta.applyRun(withProgress({ dash_used: 100 }), 'r2');
     expect(second.achievements).toEqual([
-      { id: 'akrobata', reward: { data: 15, cores: 0 } },
+      { id: 'akrobata', reward: { data: 15 } },
     ]);
     expect(meta.state.data).toBe(before.data + 15 + second.rewards.data);
     expect(meta.state.achievements.unlocked).toEqual([
@@ -87,7 +87,7 @@ describe('MetaManager: naszywki Iskry', () => {
     expect(unlocked).toEqual(['szybki-krok', 'akrobata']);
   });
 
-  it('flagi odblokowują i dodają Rdzenie; nieznane flagi i liczniki są ignorowane', () => {
+  it('flagi odblokowują i dodają NOX; nieznane flagi i liczniki są ignorowane', () => {
     const meta = make();
     const counters = JSON.parse(
       '{"__proto__": 5, "nie_ma_takiego": 3, "parry_success": 3}',
@@ -97,13 +97,13 @@ describe('MetaManager: naszywki Iskry', () => {
       'r1',
     );
     expect(result.achievements).toEqual([
-      { id: 'bez-zadrasniecia', reward: { data: 0, cores: 2 } },
+      { id: 'bez-zadrasniecia', reward: { data: 20 } },
     ]);
     expect(meta.state.achievements.counters).toEqual({
       parry_success: 3,
       runs_ended: 1,
     });
-    expect(meta.state.cores).toBe(result.rewards.cores + 2);
+    expect(meta.state.data).toBe(result.rewards.data + 20);
   });
 
   it('ponowienie zapisu tego samego runu nie dubluje liczników ani nagród (także po odświeżeniu)', () => {
@@ -148,7 +148,7 @@ describe('MetaManager: naszywki Iskry', () => {
     const viaXp = make();
     viaXp.debugAddXp(3000);
     expect(viaXp.hasAchievement('poziom-10')).toBe(true);
-    expect(viaXp.state.cores).toBe(2);
+    expect(viaXp.state.data).toBe(20);
   });
 
   it('pierwszy zakup w warsztacie daje nagrodę jednorazowo', () => {
@@ -163,12 +163,12 @@ describe('MetaManager: naszywki Iskry', () => {
 
   it('bramka: odblokowanie wymagające naszywki nie kupi się bez niej', () => {
     const meta = make();
-    meta.debugAddCores(100);
+    meta.debugAddData(2500);
     meta.debugAddXp(5000);
     expect(() => meta.buyUnlock('power:focus')).toThrow(
       'Wymagana naszywka: Głos Rezonansu.',
     );
-    expect(meta.state.cores).toBe(102);
+    expect(meta.state.data).toBe(2520);
     meta.debugGrantAchievement('glos-rezonansu');
     meta.buyUnlock('power:focus');
     expect(meta.isUnlocked('power:focus')).toBe(true);
@@ -183,7 +183,7 @@ describe('MetaManager: naszywki Iskry', () => {
   it('ukryte ostrza są pomijane przez zakup i masowe odblokowanie', () => {
     const meta = make();
     meta.debugAddData(5000);
-    meta.debugAddCores(100);
+    meta.debugAddData(2500);
     meta.debugAddXp(5000);
     meta.debugUnlockAll();
     meta.debugGrantAchievement('taniec-ostrza');
@@ -223,7 +223,7 @@ describe('MetaManager: naszywki Iskry', () => {
       'r1',
     );
     expect(result.achievements).toEqual([
-      { id: 'pierwsze-zwyciestwo', reward: { data: 0, cores: 0 } },
+      { id: 'pierwsze-zwyciestwo', reward: { data: 0 } },
     ]);
     expect(meta.state.achievements.counters).toEqual({
       runs_ended: 1,

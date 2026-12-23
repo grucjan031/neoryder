@@ -6,5 +6,5 @@
   "casts": 3,
   "delay": 0.5,
   "strength": 0.5,
-  "cost": { "data": 240, "cores": 6 }
+  "cost": { "data": 390 }
 }

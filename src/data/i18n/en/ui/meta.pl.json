@@ -12,7 +12,7 @@
       },
       "workshop": {
         "title": "Workshop",
-        "description": "Spend Data and Cores on permanent weapons, powers, blades, equipment slots and modules. Prices appear at checkout."
+        "description": "Spend NOX on permanent weapons, powers, blades, equipment slots and modules. Prices appear at checkout."
       },
       "missions": {
         "title": "Mission board",
@@ -56,8 +56,7 @@
   "summary": {
     "rewards": "Run rewards",
     "xp": "Experience",
-    "data": "Data",
-    "cores": "Cores",
+    "data": "NOX",
     "levelUp": "Level up: {from} → {to}",
     "threatUnlocked": "Threat level {level} unlocked",
     "backToHub": "Return to hideout"

@@ -24,22 +24,22 @@ w oliwkowym żakiecie, z kasztanowymi włosami do żuchwy.
 
 Po M19 Kurier dociera do hali Korony. Pierwszy oddział blokuje dostęp do portu.
 Cztery wieżyczki mają osobne spotkanie. Zniszczenie ich przed podłączeniem
-nośnika daje 30 Danych. Przytrzymanie E przez 1,5 s podłącza nośnik. W czasie
+nośnika daje 30 NOX. Przytrzymanie E przez 1,5 s podłącza nośnik. W czasie
 zagłuszenia działają ostrze i broń. Bajt potrzebuje 28 sekund połączenia w
 promieniu 4 m. Haker przy porcie zatrzymuje postęp. Po wyzerowaniu HP portu
 przytrzymanie E przywraca połączenie bez utraty przesłanej części.
-Transfer bez resetu daje 40 dodatkowych Danych. Po śmierci próba liczy się od punktu kontrolnego. Początek zagłuszenia kończy aktywne moce, upuszcza obiekt chwytu i kasuje wciśnięcia z hitstopu. Stacja serwisowa przejmuje drugi slot mocy w swoim zasięgu.
+Transfer bez resetu daje 40 dodatkowych NOX. Po śmierci próba liczy się od punktu kontrolnego. Początek zagłuszenia kończy aktywne moce, upuszcza obiekt chwytu i kasuje wciśnięcia z hitstopu. Stacja serwisowa przejmuje drugi slot mocy w swoim zasięgu.
 
 Dysonans kończy takt oddziału. Co 0,4 s gaśnie kolejna wieżyczka. Rdzeń traci
 osłonę i opada w zasięg ostrza. Jego zniszczenie wyłącza pola elektryczne
-i otwiera biuro. Podejście do biurka rozpoczyna transmisję. Rozmowa odbywa się w zadaszonym gabinecie z panoramiczną szybą. Sarnecki siedzi przy lampce biurkowej. Misja rozlicza 150 Danych i 5 Rdzeni po opróżnieniu radia lub upływie 60 s od rozpoczęcia transmisji. Wpis M20 w `campaign.completed` oznacza ukończenie kampanii.
+i otwiera biuro. Podejście do biurka rozpoczyna transmisję. Rozmowa odbywa się w zadaszonym gabinecie z panoramiczną szybą. Sarnecki siedzi przy lampce biurkowej. Misja rozlicza 200 NOX po opróżnieniu radia lub upływie 60 s od rozpoczęcia transmisji. Wpis M20 w `campaign.completed` oznacza ukończenie kampanii.
 Na Kamiennej Ida jest przy beczce Tomasza, a przy tablicy pojawia się epilog.
 
 ## M11 — Nadajnik
 
 Po Archiwum tablica odblokowuje dachy Bulwaru. Bufor na łączniku jest opcjonalny.
 Przed startem wydłuża osłonę z 20 do 35 s. Obejście wykonane przed końcem
-transmisji daje 20 Danych. Konsola wymaga 2 s przytrzymania E. Przesył trwa
+transmisji daje 20 NOX. Konsola wymaga 2 s przytrzymania E. Przesył trwa
 210 s przy trzech węzłach. Przy dwóch działa z szybkością 70%, przy jednym
 40%, a przy trzech awariach zatrzymuje się. Ponad 20 s jednoczesnej awarii
 kończy próbę. Naprawa wymaga 2 s ciągłej interakcji w promieniu 2 m.
@@ -52,7 +52,7 @@ Przy 35% i 70% zapisuje się punkt powrotu. Po wznowieniu węzły mają pełne H
 a spotkania uruchomione na danym progu mogą wystartować ponownie.
 Wcześniejsza utrata premii pozostaje zapisana z checkpointem. Za utrzymanie
 co najmniej dwóch węzłów gracz dostaje Rdzeń. Pierwsze ukończenie daje
-dodatkowo 95 Danych i Rdzeń. Komendy diagnostyczne to `uplink status`,
+dodatkowo 105 NOX. Komendy diagnostyczne to `uplink status`,
 `uplink down <id>` i `uplink skip <0-1>`.
 
 ## M09 — Brat
@@ -60,7 +60,7 @@ dodatkowo 95 Danych i Rdzeń. Komendy diagnostyczne to `uplink status`,
 Akt II, liniowy Bulwar, Nadia od początku. Trzy kwestie odprawy, sześć debriefu,
 reszta odprawy i dialogi misji na wyzwalaczach sekcji, checkpointów, spotkań
 i celów. Nagranie pokazu cytuje Bajt. Scenariusz nie ma osobnego interludium.
-Pierwsze ukończenie: 110 Danych i 2 Rdzenie. Tymczasowe `requires` to M07:
+Pierwsze ukończenie: 130 NOX. Tymczasowe `requires` to M07:
 M08 powstaje w osobnym worktree, a walidator odrzuca brakującą definicję.
 Przy integracji M08 zmienić wymaganie na `m08-kwarantanna` oraz asercję M09
 i przygotowanie kampanii w `missionM09.spec.ts`.
@@ -90,7 +90,7 @@ animacja transportu oraz zmiany wystroju kryjówki pozostają poza tą wersją.
 Misja liniowa aktu II na Tarasie: `sluza` (`interact`, 2 s), `transfer`
 (`defend`: podłączenie 2 s, pobieranie 30 s, promień 6 m, fale przy 10/50%),
 `rdzen` (`sabotage`, 3 s + zapalnik 5 s), `exit` (3 s po pokonaniu blokady).
-Pierwsze ukończenie: 120 Danych i 2 Rdzenie. Trzy kwestie odprawy, sześć
+Pierwsze ukończenie: 140 NOX. Trzy kwestie odprawy, sześć
 debriefu, bez interludium (scenariusz nie przewiduje osobnego). Pozostała
 odprawa i dialogi są w radiu sekcji, checkpointów i celów; ujawnienie autorstwa
 Wolan pada przy 50% transferu. Nie ma fizycznej drużyny, Bajt prowadzi radiowo.
@@ -207,7 +207,7 @@ obejmuje premię za zwycięstwo i Dane za zabójstwa gracza. Misja zwiększa lic
 sojuszników i usunięcia wrogów bez kredytu gracza nie zwiększają licznika.
 Licznik próby zostaje po odrodzeniu, zapisuje się z checkpointem i jest
 wczytywany przy wznowieniu. Starszy zapis bez `kills` zaczyna od zera.
-Bonus `firstClear` dla M01 to 60 Danych. Misja
+Bonus `firstClear` dla M01 to 60 NOX. Misja
 liniowa nigdy nie odblokowuje kolejnego Poziomu zagrożenia. Podsumowanie prowadzi do kryjówki
 z jednorazowym debriefem. Błąd zapisu jest widoczny w HUD; „Ponów zapis” i komenda
 `mission retry` ponawiają zapis lub rozliczenie.
@@ -240,7 +240,7 @@ Wybuch (`sabotage`): zdarzenie `explosion` w punkcie celu (+0,5 m w górę) i ob
 
 **Tuning:** `tuning.mission`: `zoneRadiusM` 1,6, `pickupRadiusM` 1, `radioMinS` 3, `radioCharsPerS` 16 (tempo czytania dla radia i auto), `radioPageChars` 90, `radioCalmDelayS` 1,5, `radioStoryMaxWaitS` 20, `radioStoryReadFraction` 0,6, `dialoguePageChars` 150, `dialogueCharsPerS` 60, `dialogueAutoMinS` 2, `mastPulseHz` 0,5, `mastFusePulseHz` 2, `mastEmissionMin` 1,5, `mastEmissionMax` 4. `tuning.level`: `maxAlive` 12, `staticCellSizeM` 24, `respawnDelayS` 1,2.
 
-**Dane misji:** `m01-maszty` (nr 1, akt 1, `level: m01-maszty`, bez `requires`, firstClear 60 Danych; wrogowie `assaulter`, `gunner`, `turret`), `m02-punkt-kontrolny` (nr 2, wymaga M01, firstClear 80 Danych + 1 Rdzeń; debiut `executor`), `m03-list-przewozowy` (nr 3, wymaga M02, firstClear 95 Danych + 1 Rdzeń, `splashAct` 1; dodatkowo `shielder`, `drone`), `m06-odlewnia` (nr 6, `level: m06-odlewnia`, wymaga M05, 150 Danych + 3 Rdzenie, `splashAct` 2; wrogów określają fale poziomu, w tym `sniper`, `executor` i boss `securityChief`). Wszystkie mają 7 warstw.
+**Dane misji:** `m01-maszty` (nr 1, akt 1, `level: m01-maszty`, bez `requires`, firstClear 60 NOX; wrogowie `assaulter`, `gunner`, `turret`), `m02-punkt-kontrolny` (nr 2, wymaga M01, firstClear 90 NOX; debiut `executor`), `m03-list-przewozowy` (nr 3, wymaga M02, firstClear 105 NOX, `splashAct` 1; dodatkowo `shielder`, `drone`), `m06-odlewnia` (nr 6, `level: m06-odlewnia`, wymaga M05, 180 NOX, `splashAct` 2; wrogów określają fale poziomu, w tym `sniper`, `executor` i boss `securityChief`). Wszystkie mają 7 warstw.
 
 ## M02 — uwolnienie kurierów
 
@@ -284,9 +284,9 @@ M03 „List przewozowy” odblokowuje ukończenie M01 (M02 poza demem). W grze j
 
 Opcjonalne `defend.waves: { atProgress: number; wave: string }[]` uruchamia posiłki dokładnie raz przy przekroczeniu progu (0 < próg ≤ 1). Radio obsługuje `objective:<id>:progress:<0-100>` (całkowity procent), `started` po podłączeniu, `paused` przy pierwszym wyjściu po podłączeniu i `done` przy końcu transferu. Progi już osiągnięte nie powtarzają się po odtworzeniu postępu. HUD rozróżnia podłączanie, procent transferu i „TRANSFER WSTRZYMANY — wróć do strefy”. Dopiero osobny cel `exit` odblokowany przez terminal kończy misję.
 
-M03: podłączenie 2 s, transfer 90 s, promień 6 m, fale przy 25/55/85%, radio w połowie i przy 90%. Brama po przeciwnej stronie od wejścia wymaga 2 s. Pierwsze ukończenie: 95 Danych i 1 Rdzeń. `campaign complete <id>` jest komendą debug: oznacza ukończenie bez nagród i debriefu, zapisuje kampanię. Od wersji liniowej M03 ma `level: m03-list-przewozowy` (mapa i przebieg: `docs/systems/levels.md`, sekcja „M03”); pola `typeWeights` i `roomPools` usunięto, `layers` i `fixedNodes` zostają, bo wymaga ich schemat misji (jak w M01). Fale transferu startują jako spotkania poziomu z `reinforcementFor: terminal:<indeks>`. Sprawdzenie: `?scene=mission&mission=m03-list-przewozowy&debug=1` po ukończeniu M01 i M02 (`campaign complete m01-maszty`, `campaign complete m02-punkt-kontrolny` w `?scene=run&debug=1`), `objective done terminal`, następnie `objective done exit`.
+M03: podłączenie 2 s, transfer 90 s, promień 6 m, fale przy 25/55/85%, radio w połowie i przy 90%. Brama po przeciwnej stronie od wejścia wymaga 2 s. Pierwsze ukończenie: 105 NOX. `campaign complete <id>` jest komendą debug: oznacza ukończenie bez nagród i debriefu, zapisuje kampanię. Od wersji liniowej M03 ma `level: m03-list-przewozowy` (mapa i przebieg: `docs/systems/levels.md`, sekcja „M03”); pola `typeWeights` i `roomPools` usunięto, `layers` i `fixedNodes` zostają, bo wymaga ich schemat misji (jak w M01). Fale transferu startują jako spotkania poziomu z `reinforcementFor: terminal:<indeks>`. Sprawdzenie: `?scene=mission&mission=m03-list-przewozowy&debug=1` po ukończeniu M01 i M02 (`campaign complete m01-maszty`, `campaign complete m02-punkt-kontrolny` w `?scene=run&debug=1`), `objective done terminal`, następnie `objective done exit`.
 
-M06 „Odlewnia” wymaga M05 i jest poziomem liniowym (`levels.md`, sekcja „M06 — Odlewnia”); wariant runowy został usunięty. Z pól runu zostały tylko te, których wymaga schemat: `layers: 7` i jeden węzeł finałowy (warstwa 7, `bossRoom`) z celami `brandt`, `server`, `exit`; `typeWeights`, `roomPools`, `enemies` i osłony węzłów zniknęły. Pozycje celów w danych misji są zastępowane przez `objectivePositions` poziomu. Pierwsze ukończenie: 150 Danych i 3 Rdzenie, splashAct 2. Kwestie zachowują tekst źródłowy, także odniesienia do pominiętych misji i opcjonalnych celów; odprawa ma trzy z nich, reszta pada w radiu. Radio `enterNode:3|6|7` wyzwalają odcinki poziomu (hala formowania, przedpokój, arena).
+M06 „Odlewnia” wymaga M05 i jest poziomem liniowym (`levels.md`, sekcja „M06 — Odlewnia”); wariant runowy został usunięty. Z pól runu zostały tylko te, których wymaga schemat: `layers: 7` i jeden węzeł finałowy (warstwa 7, `bossRoom`) z celami `brandt`, `server`, `exit`; `typeWeights`, `roomPools`, `enemies` i osłony węzłów zniknęły. Pozycje celów w danych misji są zastępowane przez `objectivePositions` poziomu. Pierwsze ukończenie: 180 NOX, splashAct 2. Kwestie zachowują tekst źródłowy, także odniesienia do pominiętych misji i opcjonalnych celów; odprawa ma trzy z nich, reszta pada w radiu. Radio `enterNode:3|6|7` wyzwalają odcinki poziomu (hala formowania, przedpokój, arena).
 
 Opcjonalne `interlude: { title, lines: DialogueLine[] }` wyświetla się przed odprawą M03 i M06: przerywnik zastępuje wydarzenia misji, których nie ma w grze; usuwamy go, gdy brakująca misja powstanie.
 
@@ -306,7 +306,7 @@ Pięć celów `interact` usuwa barykadę, wyłącza laser, przestawia dwie zwrot
 i usuwa wózki. Potem `killBoss` (Egzekutor), nowy `escortPayload` i osobny `exit`.
 `escortPayload` nie postępuje od obecności gracza w strefie: kończy go host dopiero
 po statusie `RailPayload.arrived`. Zniszczenie wagonu kończy próbę bez nagród.
-Pierwsze ukończenie daje 110 Danych i 1 Rdzeń. Szczegóły checkpointów i trasy:
+Pierwsze ukończenie daje 120 NOX. Szczegóły checkpointów i trasy:
 `levels.md`, sekcja M04. Opcjonalne premie scenariusza, zmiany wystroju kryjówki
 pozostają poza zakresem M04. Po dodaniu M05 przerywnik M06 opisuje kartę zdobytą przez Kuriera po rozbiciu eskorty Wirskiej.
 
@@ -329,7 +329,7 @@ przy rogatce, uruchamia jej falę i ustawia gracza z boku toru.
 
 Kolejność kampanii: M04 → M05 → M06. M05 to pościg solo po dachach i estakadach
 Hut; trzy kwestie odprawy, radio na starcie, w sekcjach, spotkaniach i celach,
-sześć kwestii debriefu, bez interludium. Pierwsze ukończenie: 115 Danych i 1 Rdzeń.
+sześć kwestii debriefu, bez interludium. Pierwsze ukończenie: 125 NOX.
 Karta jest dostępna dopiero po snajperach i eskorcie, Wirska nie jest celem walki.
 Jej wypowiedzi są oznaczonymi cytatami przekazywanymi przez Bajta (bez rozszerzania
 listy podpisów UI). M06 wymaga M05; jego przerywnik potwierdza zdobycie karty
@@ -355,14 +355,14 @@ Mapa i sprawdzenie w 30 sekund: `levels.md`, sekcja M05.
 i przerywnik M06 (obejmuje też pominiętą M05) pozostają poza zakresem tej zmiany.
 
 M07 „Nocny dyżur” (akt II, `splashAct` 2) wymaga M06 i jest poziomem liniowym
-(`levels.md`, sekcja M07): `m07-nocny-dyzur`, firstClear 90 Danych i 1 Rdzeń, bez
+(`levels.md`, sekcja M07): `m07-nocny-dyzur`, firstClear 100 NOX, bez
 interludium. Cele: `krata` (`interact`), `kapsula` (`pickup`, `spawnAfter: krata`), `serwer`
 (`defend`, 8 s) i `exit`. Odprawa ma trzy kwestie, debrief sześć; pozostałe kwestie
 odprawy i radia padają na wyzwalaczach poziomu (`checkpoint:`, `enterSection:`,
 `objective:`, `encounter:`), dosłownie ze scenariusza (`missionBriefing.test.ts`).
 Patrole hali i magazynu meldują wykrycie grupie `przychodnia`. Przy 60% transferu serwer wymusza alarm tej samej grupy. Meldunek odblokowuje pościg i wieżyczkę. Ucieczka po serwerze nie ma limitu czasu.
 
-Cel dodatkowy „Ciche przejście do magazynu” rozstrzyga się przy pierwszym alarmie albo podniesieniu kapsuły. Zdobyty bonus jest bezpieczny podczas transferu. Każda zwycięska próba z zaliczonym bonusem daje 20 Danych. To premia za wykonanie opcjonalnego zadania w danej próbie. Pierwsze zwycięstwo daje dodatkowo zwykłe 90 Danych i Rdzeń. Identyfikator próby chroni oba składniki przed podwójną wypłatą.
+Cel dodatkowy „Ciche przejście do magazynu” rozstrzyga się przy pierwszym alarmie albo podniesieniu kapsuły. Zdobyty bonus jest bezpieczny podczas transferu. Każda zwycięska próba z zaliczonym bonusem daje 20 NOX. To premia za wykonanie opcjonalnego zadania w danej próbie. Pierwsze zwycięstwo daje dodatkowo zwykłe 100 NOX. Identyfikator próby chroni oba składniki przed podwójną wypłatą.
 
 W M07 checkpoint obejmuje jednocześnie cele, ukończone starcia, `raisedAlarms` i `bonusStates`. Śmierć odtwarza ten zestaw i pozycje początkowe patroli. Brak nowych pól w starym zapisie oznacza pustą listę zgłoszeń i brak przyznanej premii.
 Sprawdzenie: po `campaign complete` M01–M04 i M06 otwórz
@@ -373,7 +373,7 @@ Sprawdzenie: po `campaign complete` M01–M04 i M06 otwórz
 Misja liniowa aktu II wymaga wyłącznie ukończonej M07 (`m07-nocny-dyzur`).
 Trzy krótkie kwestie odprawy i sześć kwestii debriefu pochodzą ze scenariusza;
 reszta odprawy oraz całe radio trafiają na wyzwalacze sekcji, spotkań i celów.
-Scenariusz nie przewiduje osobnego interludium. FirstClear: 100 Danych i 1 Rdzeń.
+Scenariusz nie przewiduje osobnego interludium. FirstClear: 110 NOX.
 
 Kolejność: `sluza-a` → `grupa-a` → `sluza-b` → `grupa-b` → `sluza-c` →
 `grupa-c` → `ewakuacja` → `exit`. Każda śluza to `interact` 2 s po pokonaniu
@@ -438,33 +438,33 @@ Po „Nadajniku” Kurier wchodzi pod Taras. Okno procedur trwa 600 sekund symul
 
 Po starcie są cztery punkty kontrolne: przed komorą A, po pierwszym zaworze, przed komorą B oraz po trzecim zaworze. Zapisują stan celów, premii i pozostały czas. Pole zegara jest opcjonalne w obecnej wersji zapisu. Odcięcia skrzynek wynikają z odtworzonych celów. Strefa radiowa przy pustej obudowie uruchamia rozmowę o przeniesieniu zaworu.
 
-Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 s, potem Kurier wycofuje się do wyjścia przy wejściu do łącznika. Pierwsze ukończenie daje 95 Danych i 1 Rdzeń oprócz zwykłej nagrody zwycięstwa. Trzeci zawór rozlicza dodatkowe 20 Danych za terminal i 1 Rdzeń za przejście komór A oraz B bez kontaktu z płynem. Osadnik nie uczestniczy w tej premii.
+Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 s, potem Kurier wycofuje się do wyjścia przy wejściu do łącznika. Pierwsze ukończenie daje 105 NOX oprócz zwykłej nagrody zwycięstwa. Trzeci zawór rozlicza dodatkowe 20 NOX za terminal i 10 NOX za przejście komór A oraz B bez kontaktu z płynem. Osadnik nie uczestniczy w tej premii.
 
 ## Kamerton — finał aktu II
 
 Po ukończeniu Śluzy gracz wgrywa skrypt w trzech skrzydłach. Interakcję trzeba przytrzymać nieprzerwanie przez 2,5 s. Potem 15-sekundowa stabilizacja działa również po odejściu. Sekunda nieprzerwanej obecności jednego wroga w promieniu 2,5 m cofa postęp o połowę. Wygaszanie wznawia się po oczyszczeniu stanowiska. Kapsuły przechodzą na zieleń, a pobliscy wrogowie (25 m) otrzymują przez 20 s mnożnik `damageTaken` ×1,5. Przerwania zapisują się w próbie, również przed następnym checkpointem.
 
-Za Lind, dokumenty i ewakuację przysługuje 140 Danych i 2 Rdzenie pierwszego ukończenia. Rejestr ze sterowni przed pokonaniem Lind dodaje 25 Danych. Trzy wygaszenia bez przerwania dodają 1 Rdzeń. Ukończenie ustawia planszę aktu III. Polecenia debug to `shutdown status`, `shutdown interrupt <id>` i `shutdown done <id>`. Polecenie `mission hala` wygasza pozostałe skrzydła i przenosi do punktu przed halą.
+Za Lind, dokumenty i ewakuację przysługuje 160 NOX pierwszego ukończenia. Rejestr ze sterowni przed pokonaniem Lind dodaje 25 NOX. Trzy wygaszenia bez przerwania dodają 10 NOX. Ukończenie ustawia planszę aktu III. Polecenia debug to `shutdown status`, `shutdown interrupt <id>` i `shutdown done <id>`. Polecenie `mission hala` wygasza pozostałe skrzydła i przenosi do punktu przed halą.
 
 ## M14 „Palacz”
 
-M13 wyświetla planszę aktu III. M14 otwiera się po „Kamertonie”. Przekaźnik przy bramie wymaga 1,5 s, po czym na kładce zaczyna działać 30-sekundowy cel `defend` z promieniem 6,25 m obejmującym także schody. Przy 30% postępu pojawia się jeden dron obserwacyjny. Skanuje plac i podejmuje walkę po wykryciu gracza. Bajt odzywa się przy 66%. Rozbrojenie czujnika przed końcem czuwania daje 20 Danych.
+M13 wyświetla planszę aktu III. M14 otwiera się po „Kamertonie”. Przekaźnik przy bramie wymaga 1,5 s, po czym na kładce zaczyna działać 30-sekundowy cel `defend` z promieniem 6,25 m obejmującym także schody. Przy 30% postępu pojawia się jeden dron obserwacyjny. Skanuje plac i podejmuje walkę po wykryciu gracza. Bajt odzywa się przy 66%. Rozbrojenie czujnika przed końcem czuwania daje 20 NOX.
 
-Impuls na rozjeździe uruchamia dwie fale zasadzki. Po ich odparciu przychodzi dowódca z eskortą. Od śmierci dowódcy gracz ma 20 s na podniesienie tabletu i 10 s na zdobycie dodatkowego Rdzenia. Zegar zatrzymuje się po przejęciu. Pierwsze ukończenie daje 145 Danych i 2 Rdzenie. Tomasz opuszcza peron B. Symulacja ucieczki dowódcy pozostaje w backlogu.
+Impuls na rozjeździe uruchamia dwie fale zasadzki. Po ich odparciu przychodzi dowódca z eskortą. Od śmierci dowódcy gracz ma 20 s na podniesienie tabletu i 10 s na zdobycie dodatkowych 10 NOX. Zegar zatrzymuje się po przejęciu. Pierwsze ukończenie daje 165 NOX. Tomasz opuszcza peron B. Symulacja ucieczki dowódcy pozostaje w backlogu.
 
 Do sprawdzenia na scenie `?scene=mission&mission=m14-palacz&debug=1` służą `tablet status`, `tablet drop` i `tablet wipe <s>`. Ostatnia komenda ustawia czas pozostały do wyczyszczenia.
 
 ### M15 — Kamienna
 
-Po „Palaczu” tablica otwiera obronę stacji. Obecność przy schodach przez 75 s pozwala ewakuować kamertony. Obecność przy terminalu przez 35 s pozwala Bajtowi spalić dyski. Opuszczenie którejkolwiek strefy wstrzymuje jej zegar. Ładunek w odnodze daje dodatkowy Rdzeń, a każda z dwóch skrzyń w wagonie 10 Danych. Premie zamykają się wraz z końcem odpowiedniego etapu.
+Po „Palaczu” tablica otwiera obronę stacji. Obecność przy schodach przez 75 s pozwala ewakuować kamertony. Obecność przy terminalu przez 35 s pozwala Bajtowi spalić dyski. Opuszczenie którejkolwiek strefy wstrzymuje jej zegar. Ładunek w odnodze daje dodatkowe 10 NOX, a każda z dwóch skrzyń w wagonie 10 NOX. Premie zamykają się wraz z końcem odpowiedniego etapu.
 
 Terminal Bajta pokazuje procent wytrzymałości. Przy połowie HP Bajt ostrzega przez radio. Zniszczenie terminalu ponawia etap łączności. Każda próba zaczyna się z pełnym HP terminalu i od nowa odlicza obronę. Końcowa wysokość wody pochodzi z `floodFinale.surfaceY` poziomu.
 
-Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 72 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 155 Danych i 2 Rdzenie. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.
+Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 72 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 175 NOX. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.
 
 ## M16 — Sala monitorów
 
-Po obronie Kamiennej Kurier eskortuje Bajta przez budynek Orbis. Na stanowisku pobieranie zajmuje 25 sekund wspólnej obecności. Przy szybie Bajt musi być w promieniu 4 m od Kuriera. Śmierć eskortowanego przywraca checkpoint. Pierwsze ukończenie daje 95 Danych i 2 Rdzenie. Skrytka Nadii daje 10 Danych, archiwum taśm 20, a ciche wejście do końca pobierania 35. W kryjówce na biurku pojawiają się plany i odliczanie do uruchomienia Chóru.
+Po obronie Kamiennej Kurier eskortuje Bajta przez budynek Orbis. Na stanowisku pobieranie zajmuje 25 sekund wspólnej obecności. Przy szybie Bajt musi być w promieniu 4 m od Kuriera. Śmierć eskortowanego przywraca checkpoint. Pierwsze ukończenie daje 115 NOX. Skrytka Nadii daje 10 NOX, archiwum taśm 20, a ciche wejście do końca pobierania 35. W kryjówce na biurku pojawiają się plany i odliczanie do uruchomienia Chóru.
 
 W scenie `?scene=mission&mission=m16-sala-monitorow&debug=1` można sprawdzić pięć etapów przez `mission stage <1-5>`, stan grup przez `alarm state` oraz eskortę przez `escort state` i `escort tp`.
 
@@ -472,7 +472,7 @@ Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne 
 
 ### M17 — Przerwa w dostawie
 
-Trzy szyny można opuścić w dowolnej kolejności. Zamek puszcza po pokonaniu elity hali, także gdy jej wsparcie pozostaje przy życiu. Pierwsza szyna daje 390 s na pozostałe i zasila łuki. Skrzynka w węźle działa między pierwszą a drugą szyną (+20 s, +25 Danych). Trzecia zatrzymuje zegar i uruchamia zaciemnienie. Zapas co najmniej minuty daje +30 Danych. Śmierć przywraca ostatni zapis po szynie, wygaśnięcie czasu przywraca start bez zegara.
+Trzy szyny można opuścić w dowolnej kolejności. Zamek puszcza po pokonaniu elity hali, także gdy jej wsparcie pozostaje przy życiu. Pierwsza szyna daje 390 s na pozostałe i zasila łuki. Skrzynka w węźle działa między pierwszą a drugą szyną (+20 s, +25 NOX). Trzecia zatrzymuje zegar i uruchamia zaciemnienie. Zapas co najmniej minuty daje +30 NOX. Śmierć przywraca ostatni zapis po szynie, wygaśnięcie czasu przywraca start bez zegara.
 
 Zapis po każdej szynie obsługuje wszystkie sześć kolejności. Przy śmierci zegar zachowuje mniejszy z czasów checkpointu i chwili śmierci. Odpięcie kondensatorów zapisuje jednorazową premię. Wygaśnięcie cofa cele i spotkania do początku, zachowując zabójstwa i czas próby. Przy zablokowanej dźwigni HUD wskazuje obstawę. Wróg poniżej `tuning.level.killPlaneY` otrzymuje obrażenia `#hazard` bez kredytu gracza.
 
@@ -480,9 +480,9 @@ W maszynowni tamy za dźwignią T-3 jest ciemna tablica synoptyczna. Białe lini
 
 ### M18 — Strojenie
 
-Po wyłączeniu podstacji Kurier wraca na Bulwar. Przechodzi przez targ i węzeł kablowy na plac z wozem transmisyjnym. Spotkania z polem `chorus` korzystają ze wspólnego zegara. Rozjaśnienie na pół taktu przed pulsem zapowiada atak. Metronom słychać w sektorze zsynchronizowanego spotkania lub w obecności żywego członka oddziału. Pierścienie przekaźnika pokazują takt także w oddali. Do następnego pulsu liczą się parowania ciosów i pocisków od wrogów, którzy właśnie rozpoczęli atak. Trzecie wyzwala kwestię Bajta, a piąte daje 25 Danych. Odłączenie wszystkich trzech wzmacniaczy przed wejściem na plac daje 30 Danych i zmienia okres pulsu na placu z 2,4 na 3,0 s. Liczebność kręgu, węzła i obstawy skaluje trudność kampanii. Osobne spotkanie pojmania zachowuje jednego Tymona na każdym poziomie trudności.
+Po wyłączeniu podstacji Kurier wraca na Bulwar. Przechodzi przez targ i węzeł kablowy na plac z wozem transmisyjnym. Spotkania z polem `chorus` korzystają ze wspólnego zegara. Rozjaśnienie na pół taktu przed pulsem zapowiada atak. Metronom słychać w sektorze zsynchronizowanego spotkania lub w obecności żywego członka oddziału. Pierścienie przekaźnika pokazują takt także w oddali. Do następnego pulsu liczą się parowania ciosów i pocisków od wrogów, którzy właśnie rozpoczęli atak. Trzecie wyzwala kwestię Bajta, a piąte daje 25 NOX. Odłączenie wszystkich trzech wzmacniaczy przed wejściem na plac daje 30 NOX i zmienia okres pulsu na placu z 2,4 na 3,0 s. Liczebność kręgu, węzła i obstawy skaluje trudność kampanii. Osobne spotkanie pojmania zachowuje jednego Tymona na każdym poziomie trudności.
 
-Tymon przy 10% zdrowia osuwa się na kolana. Kurier ma 12 s na zniszczenie odsłoniętego rdzenia przekaźnika. Po upływie okna wraca osłona, a Tymon odzyskuje 30% maksymalnego zdrowia i wznawia walkę. Zniszczenie rdzenia przerywa synchronizację. Winda kończy misję, gdy Tymon dotrze na odległość do 4 m od Kuriera. Pierwsze ukończenie daje 110 Danych i 2 Rdzenie.
+Tymon przy 10% zdrowia osuwa się na kolana. Kurier ma 12 s na zniszczenie odsłoniętego rdzenia przekaźnika. Po upływie okna wraca osłona, a Tymon odzyskuje 30% maksymalnego zdrowia i wznawia walkę. Zniszczenie rdzenia przerywa synchronizację. Winda kończy misję, gdy Tymon dotrze na odległość do 4 m od Kuriera. Pierwsze ukończenie daje 130 NOX.
 
 Scena `?scene=mission&mission=m18-strojenie&debug=1` udostępnia pięć punktów kontrolnych przez `mission stage <1-5>`. Stan zegara można odczytać przez `chorus state`, odsłonić rdzeń przez `relay open` i przenieść eskortę do Kuriera przez `escort tp`.
 
@@ -492,7 +492,7 @@ Po powrocie na Kamienną Tymon siedzi na ławce w wagonie Miry przy stole z kubk
 
 Trzy kody Tymona otwierają drogę z Hut do Korony. Konsola przyjmuje trafienia hakerów przydzielonych do danego szybu. Przy 0 HP wyciąg staje. Przytrzymanie interakcji przy ekranie przez 2 s przywraca 50% HP. Nagroda za napęd wymaga co najmniej 75% na obu górnych przystankach. Druga premia wymaga oczyszczenia trzech balkonów przed ukończeniem celu na kratownicy. Stan premii trafia do zapisu po dojeździe.
 
-W połowie trzeciej jazdy hamulec puszcza. Po opadnięciu o 4 m w 0,6 s i zatrzymaniu na 1,5 s platforma rusza z 60% poprzedniej prędkości. Śluza otwiera się po pokonaniu straży. Pierwsze zwycięstwo daje 120 Danych i 3 Rdzenie, a premie kolejne 30 i 25 Danych.
+W połowie trzeciej jazdy hamulec puszcza. Po opadnięciu o 4 m w 0,6 s i zatrzymaniu na 1,5 s platforma rusza z 60% poprzedniej prędkości. Śluza otwiera się po pokonaniu straży. Pierwsze zwycięstwo daje 150 NOX, a premie kolejne 30 i 25 NOX.
 
 W M19 dane premii wskazują windy albo spotkanie oraz cel graniczny. Restart przejmuje interakcję. Wróg ginie po zejściu ponad 6 m poniżej własnej ostatniej podłogi. Odrzut Kuriera daje kredyt przez 3 s. Karę za upadek gracza nalicza system obrażeń z uwzględnieniem trybu god. Po przyjeździe do Korony odzywają się Ida i Bajt. Nadia mówi przy rozpoczęciu dwusekundowej interakcji ze śluzą. Po krótkim celu wyjścia podsumowanie czeka do końca radia.
 

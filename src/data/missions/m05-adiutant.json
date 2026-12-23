@@ -248,5 +248,5 @@
       ]
     }
   ],
-  "rewards": { "firstClear": { "data": 115, "cores": 1 } }
+  "rewards": { "firstClear": { "data": 125 } }
 }

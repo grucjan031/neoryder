@@ -27,8 +27,8 @@ Kurier i Iskra wiedzą już o roli Kurogane w łapankach i o metodzie Helixa. Ni
   - Śmierć Kuriera.
   - Spadek integralności głównego masztu do 0% wskutek jednoczesnego przeciążenia wszystkich trzech węzłów utrzymującego się przez ponad 20 s (propozycja do strojenia).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Obejście lokalnego bufora reklamowego przed startem transmisji* (krótka interakcja przy skrzynce kablowej w warstwie 3 wydłuża czysty czas nadawania o 15 s przed pierwszą falą — propozycja do strojenia) — nagroda: +20 Danych.
-  - *Utrzymanie co najmniej dwóch węzłów aktywnych przez całą transmisję* (ani razu nie spadną dwa naraz) — nagroda: +1 Rdzeń.
+  - *Obejście lokalnego bufora reklamowego przed startem transmisji* (krótka interakcja przy skrzynce kablowej w warstwie 3 wydłuża czysty czas nadawania o 15 s przed pierwszą falą — propozycja do strojenia) — nagroda: +20 NOX.
+  - *Utrzymanie co najmniej dwóch węzłów aktywnych przez całą transmisję* (ani razu nie spadną dwa naraz) — nagroda: +10 NOX.
 
 ## Mapa
 
@@ -141,7 +141,7 @@ Kurier i Iskra wiedzą już o roli Kurogane w łapankach i o metodzie Helixa. Ni
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia):**
-  - 95 Danych oraz 1 Rdzeń za ukończenie misji (plus do +20 Danych i +1 Rdzeń za cele opcjonalne).
+  - 105 NOX za ukończenie misji (plus do +30 NOX za cele opcjonalne).
   - Odblokowanie ulepszenia wykrywania lub szybszej interakcji przy terminalach w warsztacie Miry (opcjonalny schemat wsparcia).
 - **Zmiany w kryjówce:**
   - Brak zmian przestrzennych na stacji Kamienna.

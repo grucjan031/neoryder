@@ -27,7 +27,7 @@ it('M06: kontrakt danych misji liniowej — poziom, wymagania, nagrody i bez pó
   expect(mission.level).toBe('m06-odlewnia');
   expect(mission.requires).toEqual(['m05-adiutant']);
   expect(mission.splashAct).toBe(2);
-  expect(mission.rewards.firstClear).toEqual({ data: 150, cores: 3 });
+  expect(mission.rewards.firstClear).toEqual({ data: 180 });
   // Schemat misji wymaga węzła finałowego z celami; reszta sekwencji pokoi zniknęła.
   expect(mission.fixedNodes).toEqual([
     {

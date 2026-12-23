@@ -62,7 +62,7 @@ test('Zakup i założenie rdzenia w warsztacie przechodzi na strzelnicę', async
   await open(page, 'hub');
   await page.addStyleTag({ content: '.lil-gui { display: none !important }' });
   await command(page, 'meta data 240');
-  await command(page, 'meta cores 6');
+  await command(page, 'meta data 150');
   await command(page, 'hub open workshop');
   await page.locator('[data-action="tab"][data-tab="unlocks"]').click();
   for (const id of ['slashWave', 'homingMirror'])

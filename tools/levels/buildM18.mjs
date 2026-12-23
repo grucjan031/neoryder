@@ -677,7 +677,7 @@ files.set('missions/' + id, {
       reward: { data: 25 },
     },
   ],
-  rewards: { firstClear: { data: 110, cores: 2 } },
+  rewards: { firstClear: { data: 130 } },
 });
 files.set('levels/' + id, level);
 for (const [file, data] of files)

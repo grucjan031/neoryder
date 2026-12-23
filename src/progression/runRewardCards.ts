@@ -19,7 +19,7 @@ export const runRewardsConfigSchema = z
     cardCount: z.number().int().min(1).max(6),
     /** Wagi rodzajów kart z puli; rodzaj bez kandydatów jest pomijany. */
     weights: z.object({ weapon: weight, module: weight }).strict(),
-    /** Zapas (XP albo Dane) w kolejności użycia, gdy pula broni i dodatków jest za mała. */
+    /** Zapas (XP albo NOX) w kolejności użycia, gdy pula broni i dodatków jest za mała. */
     stock: z
       .array(z.object({ kind: z.enum(['xp', 'data']), amount }).strict())
       .min(1),

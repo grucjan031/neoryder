@@ -30,7 +30,6 @@ test('Kamerton — trzy konsole, Lind i ewakuacja', async ({ page }) => {
   await expect(choice).toBeEnabled();
   const before = (await query(page, 'meta')) as {
     data: number;
-    cores: number;
     stats: { kills: number };
   };
   await choice.click();
@@ -96,9 +95,8 @@ test('Kamerton — trzy konsole, Lind i ewakuacja', async ({ page }) => {
   const after = (await query(page, 'meta')) as typeof before;
   expect(after.data - before.data).toBe(
     progression.rewards.dataVictory +
-      165 +
+      185 +
       (after.stats.kills - before.stats.kills) *
         progression.rewards.dataPerKill,
   );
-  expect(after.cores - before.cores).toBe(progression.rewards.coresVictory + 2);
 });

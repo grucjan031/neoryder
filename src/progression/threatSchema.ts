@@ -13,7 +13,8 @@ export const threatLevelSchema = z
     enemyDamage: nonnegative,
     budgetMult: z.number().finite().positive(),
     rewardMult: z.number().finite().positive(),
-    victoryCores: z.number().int().min(0),
+    /** Premia NOX za zwycięstwo, poza `rewardMult`. */
+    victoryData: z.number().int().min(0),
   })
   .strict();
 export type ThreatLevel = z.infer<typeof threatLevelSchema>;

@@ -110,7 +110,7 @@ it('waliduje trasę od fundamentu do śluzy, nagrody, kolory i budżet źródeł
     expect(lift.phase).toBe('arrived');
   }
   expect(mission.requires).toEqual(['m18-strojenie']);
-  expect(mission.rewards.firstClear).toMatchObject({ data: 120, cores: 3 });
+  expect(mission.rewards.firstClear).toMatchObject({ data: 150 });
   expect(level.lights!.length + 2).toBeLessThanOrEqual(50);
   expect(auditMap(level).filter((issue) => issue.severity === 'error')).toEqual(
     [],

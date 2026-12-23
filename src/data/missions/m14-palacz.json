@@ -338,8 +338,8 @@
       "label": "Przejęcie w 10 sekund",
       "objective": "tablet",
       "withinS": 10,
-      "reward": { "cores": 1 }
+      "reward": { "data": 10 }
     }
   ],
-  "rewards": { "firstClear": { "data": 145, "cores": 2 } }
+  "rewards": { "firstClear": { "data": 165 } }
 }

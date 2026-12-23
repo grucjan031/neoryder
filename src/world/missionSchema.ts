@@ -22,9 +22,7 @@ const checkpoints = z
   .array(z.number().gt(0).lt(1))
   .refine((values) => values.every((value, i) => !i || value > values[i - 1]!))
   .optional();
-const bonusReward = z
-  .object({ data: count.optional(), cores: count.optional() })
-  .refine((r) => r.data !== undefined || r.cores !== undefined);
+const bonusReward = z.object({ data: count }).strict();
 export const dialogueLineSchema = z.object({
   speaker: z.enum([
     'lena',
@@ -437,7 +435,7 @@ export const missionSchema = z
       )
       .optional(),
     rewards: z.object({
-      firstClear: z.object({ data: count, cores: count.optional() }),
+      firstClear: z.object({ data: count }).strict(),
     }),
     splashAct: z
       .union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)])

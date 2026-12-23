@@ -8,7 +8,6 @@ const command = (page: Page, line: string) =>
   page.evaluate((k) => window.__neoryder?.command(k), line);
 interface Meta {
   data: number;
-  cores: number;
   stats: { kills: number };
 }
 async function launch(page: Page) {
@@ -119,9 +118,9 @@ test('Palacz — zasadzka, przejęcie rozkazu i nagrody na Kamiennej', async ({
       campaign: { completed: expect.arrayContaining(['m14-palacz']) },
     });
   const after = (await query(page, 'meta')) as Meta;
-  expect(after.cores - before.cores).toBe(3 + progression.rewards.coresVictory);
+
   expect(after.data - before.data).toBe(
-    165 +
+    195 +
       progression.rewards.dataVictory +
       (after.stats.kills - before.stats.kills) *
         progression.rewards.dataPerKill,

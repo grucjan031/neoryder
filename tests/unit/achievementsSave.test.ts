@@ -55,8 +55,8 @@ function legacyMeta() {
 }
 
 describe('zapis v5: osiągnięcia', () => {
-  it('SAVE_VERSION to 10 (v5 naszywki, v6 checkpoint misji, v7 wydobycie modułu, v8 dron, v9 nagroda po runie, v10 Klaser legend)', () => {
-    expect(SAVE_VERSION).toBe(10);
+  it('SAVE_VERSION to 11 (v11 NOX, v5 naszywki, v6 checkpoint misji, v7 wydobycie modułu, v8 dron, v9 nagroda po runie, v10 Klaser legend)', () => {
+    expect(SAVE_VERSION).toBe(11);
   });
 
   it('migruje meta v4 -> v5: puste osiągnięcia, reszta nietknięta', async () => {
@@ -71,8 +71,7 @@ describe('zapis v5: osiągnięcia', () => {
       saveVersion: SAVE_VERSION,
       createdAt: 1,
       meta: {
-        data: 321,
-        cores: 4,
+        data: 421,
         xp: 99,
         appliedRunIds: ['old-run'],
         achievements: { unlocked: [], counters: {} },
@@ -98,7 +97,7 @@ describe('zapis v5: osiągnięcia', () => {
     expect(saved).toMatchObject({
       saveVersion: SAVE_VERSION,
       meta: {
-        data: 321,
+        data: 421,
         campaign: { completed: [], pendingDebrief: null },
         achievements: { unlocked: [], counters: {} },
       },
@@ -177,7 +176,7 @@ describe('zapis v5: osiągnięcia', () => {
       ].sort(),
     );
     // Sama naszywka: waluty nietknięte.
-    expect(saved.meta).toMatchObject({ data: 321, cores: 4, xp: 3000 });
+    expect(saved.meta).toMatchObject({ data: 421, xp: 3000 });
   });
 
   it('zapis runu v4 z zakończeniem bez achievements czyta się w v5, a z achievements zachowuje je', async () => {

@@ -26,8 +26,8 @@ Gracz nie wie jeszcze, kogo dokładnie wiezie w środku ani czym jest biała apa
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem stałego postępu i powtórka misji).
   - Zniszczenie wagonu lub rozbicie agregatu kontenera klasy K (wytrzymałość spada do 0).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Czysta blacha* (wagon dociera na końcowy rozjazd z wytrzymałością powyżej 70% — propozycja do strojenia) — nagroda: +25 Danych.
-  - *Szybki rozjazd* (obie zwrotnice awaryjne przestawione tak, aby skład nie stał przed zaporą dłużej niż 10 s łącznie — propozycja do strojenia) — nagroda: +15 Danych.
+  - *Czysta blacha* (wagon dociera na końcowy rozjazd z wytrzymałością powyżej 70% — propozycja do strojenia) — nagroda: +25 NOX.
+  - *Szybki rozjazd* (obie zwrotnice awaryjne przestawione tak, aby skład nie stał przed zaporą dłużej niż 10 s łącznie — propozycja do strojenia) — nagroda: +15 NOX.
 
 ## Mapa
 
@@ -131,7 +131,7 @@ Gracz nie wie jeszcze, kogo dokładnie wiezie w środku ani czym jest biała apa
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 110 Danych oraz 1 Rdzeń za ukończenie misji (oraz do 40 Danych z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
+  - 120 NOX za ukończenie misji (oraz do 40 NOX z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w ramach bieżącego runu.
   - Odblokowanie ulepszenia pojemności lub mocy Rezonansu w warsztacie Miry.
 - **Zmiany w kryjówce:**
   - W kąciku łączności na stacji Kamienna pojawia się łóżko polowe z białą aparaturą i nieprzytomną Idą; doktor Helena Wolan przenosi tam część swojego stanowiska i obserwuje parametry pacjentki (pozostaje tam aż do Misji 08).

@@ -103,7 +103,7 @@ it('M02 ma pięć sekcji, trzy cele, Egzekutora, zachodni exit i Nadię po drugi
   expect(mission.objectives.filter((o) => o.kind === 'interact')).toHaveLength(
     3,
   );
-  expect(mission.rewards.firstClear).toEqual({ data: 80, cores: 1 });
+  expect(mission.rewards.firstClear).toEqual({ data: 90 });
   expect(level.sections.map((s) => s.id)).toEqual([
     'kordon',
     'bocznica',

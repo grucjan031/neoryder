@@ -749,7 +749,7 @@ files.set('missions/' + id, {
       label: 'Bez kontaktu ze sterylizantem',
       hazards: ['flood-a', 'flood-b'],
       until: 'grodz-3',
-      reward: { cores: 1 },
+      reward: { data: 10 },
     },
   ],
   briefing: lines('### Odprawa'),
@@ -784,7 +784,7 @@ files.set('missions/' + id, {
       text: 'Po bursztynowym błysku wskocz na rury.',
     },
   ],
-  rewards: { firstClear: { data: 95, cores: 1 } },
+  rewards: { firstClear: { data: 105 } },
 });
 files.set('levels/' + id, level);
 for (const [path, data] of files) {

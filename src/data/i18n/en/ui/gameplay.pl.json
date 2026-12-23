@@ -13,12 +13,12 @@
   "space": "Space",
   "mouse": "mouse",
   "expedition": "Run",
-  "bonusData": "{mark} {label} · +{data} Data",
+  "bonusData": "{mark} {label} · +{data} NOX",
   "sceneLabel": "NEORYDER scene",
   "weekly": "Weekly Challenge",
   "weeklyIntro": "Weekly Challenge · Survive {n} waves · {mutators}",
   "claimed": "Reward claimed",
   "any": "Any",
-  "weeklyGoal": "{mutators} · Loadout: {loadout} · Survive {n} waves · {data} Data + {cores} Cores",
+  "weeklyGoal": "{mutators} · Loadout: {loadout} · Survive {n} waves · {data} NOX",
   "mapTests": "Map tests"
 }

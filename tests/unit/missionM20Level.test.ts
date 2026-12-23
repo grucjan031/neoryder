@@ -79,7 +79,7 @@ it('waliduje układ, barwy architektury, łuki, nagrody i kolejność faz', () =
   expect(level.lights!.length + 2).toBeLessThanOrEqual(50);
   for (const p of [...level.lights!, ...level.displayPanels!])
     expect(['#fff1d6', '#3d70fa', '#6dff4a', palette.enemy]).toContain(p.color);
-  expect(mission.rewards.firstClear).toEqual({ data: 150, cores: 5 });
+  expect(mission.rewards.firstClear).toEqual({ data: 200 });
   expect(mission.requires).toEqual(['m19-pion']);
   expect(mission.bonuses?.map((b) => b.reward.data)).toEqual([30, 40]);
   const fields = level.hazards!.filter((h) => h.kind === 'electric_field');

@@ -26,8 +26,8 @@ Stacja jest pełna ludzi, których trudno szybko wyprowadzić: na antresoli leż
   - Śmierć Kuriera.
   - Zniszczenie punktów ewakuacji przed zakończeniem odliczania danego etapu (np. wdarcie się wroga na górną antresolę podczas wyprowadzania kamertonów albo przerwanie czyszczenia terminala Bajta w kąciku łączności).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - _Ocalenie dwóch skrzyń z narzędziami i modułami z Kuźni Miry_ (przeniesienie lub zabezpieczenie zamka przed ogniem w etapie 2) — nagroda: +20 Danych.
-  - _Zawalenie bocznej odnogi w tunelu przy wejściu na poligon_ (użycie ładunku z warsztatu w etapie 1 spowalnia napływ posiłków w etapach 3–4) — nagroda: +1 Rdzeń.
+  - _Ocalenie dwóch skrzyń z narzędziami i modułami z Kuźni Miry_ (przeniesienie lub zabezpieczenie zamka przed ogniem w etapie 2) — nagroda: +20 NOX.
+  - _Zawalenie bocznej odnogi w tunelu przy wejściu na poligon_ (użycie ładunku z warsztatu w etapie 1 spowalnia napływ posiłków w etapach 3–4) — nagroda: +10 NOX.
 
 ## Mapa
 
@@ -135,7 +135,7 @@ _(Woda wypełnia całą nieckę torów i sięga dolnej krawędzi peronu B; beczk
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia):**
-  - 155 Danych oraz 2 Rdzenie za przetrwanie obrony i ewakuację (plus do +20 Danych i +1 Rdzeń za cele opcjonalne).
+  - 175 NOX za przetrwanie obrony i ewakuację (plus do +30 NOX za cele opcjonalne).
 - **Zmiany w kryjówce (trwałe, kluczowe dla Aktu III):**
   - **Niecka torów** i dolna część **peronu B** pozostają zalane wodą (widoczna linia wody, odcięte dolne dojścia do tuneli).
   - **Beczka z ogniem Tomasza** jest zimna i zalana aż do końca kampanii (do epilogu po M20, kiedy Ida zapali w niej ogień na nowo).

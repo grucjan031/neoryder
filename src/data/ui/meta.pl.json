@@ -12,7 +12,7 @@
       },
       "workshop": {
         "title": "Warsztat",
-        "description": "Dane i Rdzenie płacą za trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie."
+        "description": "Za NOX kupisz trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie."
       },
       "missions": {
         "title": "Tablica misji",
@@ -56,8 +56,7 @@
   "summary": {
     "rewards": "Nagrody za run",
     "xp": "Doświadczenie",
-    "data": "Dane",
-    "cores": "Rdzenie",
+    "data": "NOX",
     "levelUp": "Awans: Poziom {from} → {to}",
     "threatUnlocked": "Odblokowano Poziom zagrożenia {level}",
     "backToHub": "Wróć do kryjówki"

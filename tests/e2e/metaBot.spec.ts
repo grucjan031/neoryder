@@ -113,8 +113,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
   await expect.poll(() => query('screen')).toBe('summary');
   const rewards = page.getByTestId('run-meta-rewards');
   await expect(rewards).toContainText('Doświadczenie');
-  await expect(rewards).toContainText('Dane');
-  await expect(rewards).toContainText('Rdzenie');
+  await expect(rewards).toContainText('NOX');
   await shot('04-podsumowanie');
   await expect.poll(() => query('savePending')).toBe(false);
 

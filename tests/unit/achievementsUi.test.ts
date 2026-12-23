@@ -74,7 +74,7 @@ describe('panel Naszywki Iskry', () => {
       '10 / 25',
     );
     expect(missing.querySelector('.achv-card__reward')!.textContent).toContain(
-      '20 Danych',
+      '20 NOX',
     );
     expect(
       card(panel.root, 'seria').querySelector('[role="progressbar"]'),
@@ -157,7 +157,7 @@ describe('panel Naszywki Iskry', () => {
 describe('warsztat: bramka naszywki', () => {
   it('wiersz z wymaganą naszywką ma status achievement, kłódkę i nazwę osiągnięcia', () => {
     const meta = manager();
-    meta.debugAddCores(100);
+    meta.debugAddData(2500);
     meta.debugAddXp(5000);
     const row = unlockRows(meta).find((r) => r.id === 'power:focus')!;
     expect(row.status).toBe('achievement');
@@ -250,13 +250,13 @@ describe('podsumowanie runu', () => {
       {
         ...base,
         meta: {
-          rewards: { xp: 1, data: 1, cores: 0 },
+          rewards: { xp: 1, data: 1 },
           levelBefore: 1,
           levelAfter: 1,
           threatUnlocked: false,
           achievements: [
-            { id: 'pierwsze-zwyciestwo', reward: { data: 20, cores: 0 } },
-            { id: 'upadek-brandta', reward: { data: 0, cores: 1 } },
+            { id: 'pierwsze-zwyciestwo', reward: { data: 20 } },
+            { id: 'upadek-brandta', reward: { data: 10 } },
           ],
         },
       },
@@ -264,14 +264,14 @@ describe('podsumowanie runu', () => {
     );
     const box = document.querySelector('[data-testid="run-achievements"]')!;
     expect(box.textContent).toContain('Nowe naszywki Iskry');
-    expect(box.textContent).toContain('Pierwsze zwycięstwo — 20 Danych');
-    expect(box.textContent).toContain('Upadek Brandta — 1 Rdzeń');
+    expect(box.textContent).toContain('Pierwsze zwycięstwo — 20 NOX');
+    expect(box.textContent).toContain('Upadek Brandta — 10 NOX');
     expect(box.querySelectorAll('svg')).toHaveLength(2);
     screens.show(
       {
         ...base,
         meta: {
-          rewards: { xp: 1, data: 1, cores: 0 },
+          rewards: { xp: 1, data: 1 },
           levelBefore: 1,
           levelAfter: 1,
           threatUnlocked: false,
@@ -286,11 +286,11 @@ describe('podsumowanie runu', () => {
 });
 
 describe('etykiety nagród', () => {
-  it('odmiana Rdzeni i łączenie nagród', () => {
-    expect(rewardLabel({ data: 10 })).toBe('10 Danych');
-    expect(rewardLabel({ cores: 1 })).toBe('1 Rdzeń');
-    expect(rewardLabel({ cores: 2 })).toBe('2 Rdzenie');
-    expect(rewardLabel({ cores: 5 })).toBe('5 Rdzeni');
-    expect(rewardLabel({ data: 5, cores: 12 })).toBe('5 Danych i 12 Rdzeni');
+  it('nieodmienne NOX w etykietach nagród', () => {
+    expect(rewardLabel({ data: 1 })).toBe('1 NOX');
+    expect(rewardLabel({ data: 2 })).toBe('2 NOX');
+    expect(rewardLabel({ data: 20 })).toBe('20 NOX');
+    expect(rewardLabel({ data: 50 })).toBe('50 NOX');
+    expect(rewardLabel({ data: 125 })).toBe('125 NOX');
   });
 });

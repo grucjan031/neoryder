@@ -938,10 +938,10 @@ files.set('missions/' + id, {
       label: 'Przejęcie w 10 sekund',
       objective: 'tablet',
       withinS: 10,
-      reward: { cores: 1 },
+      reward: { data: 10 },
     },
   ],
-  rewards: { firstClear: { data: 145, cores: 2 } },
+  rewards: { firstClear: { data: 165 } },
 });
 files.set('levels/' + id, level);
 for (const [file, data] of files) {

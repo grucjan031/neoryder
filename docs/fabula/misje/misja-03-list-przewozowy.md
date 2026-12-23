@@ -25,8 +25,8 @@ Gracz nie wie jeszcze, co kryje się pod kodem „klasa K”, czy transportowani
 - **Warunki porażki:**
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem stałego postępu i powtórka misji).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Kontrola ramp bocznych* (zeskanowanie dwóch manifestów paletowych na podestach Magazynu 9 przed uruchomieniem głównego terminala) — nagroda: +15 Danych.
-  - *Bez przestoju* (czas łączny poza strefą terminala od momentu startu transferu nie przekracza 15 s — propozycja do strojenia) — nagroda: +25 Danych.
+  - *Kontrola ramp bocznych* (zeskanowanie dwóch manifestów paletowych na podestach Magazynu 9 przed uruchomieniem głównego terminala) — nagroda: +15 NOX.
+  - *Bez przestoju* (czas łączny poza strefą terminala od momentu startu transferu nie przekracza 15 s — propozycja do strojenia) — nagroda: +25 NOX.
 
 ## Mapa
 
@@ -131,7 +131,7 @@ Gracz nie wie jeszcze, co kryje się pod kodem „klasa K”, czy transportowani
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 95 Danych oraz 1 Rdzeń za ukończenie misji (oraz do 40 Danych z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w trakcie bieżącego runu.
+  - 105 NOX za ukończenie misji (oraz do 40 NOX z celów opcjonalnych); Kredyty z pokojów działają wyłącznie w trakcie bieżącego runu.
   - Dostęp do kolejnych ulepszeń broni dystansowej lub implantów defensywnych przeciw tarczom w warsztacie Miry.
 - **Zmiany w kryjówce:**
   - Na tablicy taktycznej przy peronie B pojawia się schemat linii kolejowej Huty–Taras oraz zaznaczona godzina odjazdu najbliższego kontenera klasy K.

@@ -1,5 +1,5 @@
 import copy from '../data/ui/rewards.pl.json';
-import { format, plural } from '../core/i18n';
+import { format } from '../core/i18n';
 import type { MetaManager } from '../progression/meta';
 import text from '../data/ui/speedrun.pl.json';
 import { medals, raceTime, speedrun, type Medal } from '../world/speedrun';
@@ -101,23 +101,13 @@ export function showRaceSummary(
     );
   }
   if (result.reward) {
-    const { data, cores } = result.reward;
+    const { data } = result.reward;
     const reward = el('div', 'run-screen__rewards');
     reward.append(
       el(
         'p',
         undefined,
-        format(copy.timeReward, { reward: text.reward, data }) +
-          (cores
-            ? format(
-                plural(cores, {
-                  one: copy.coreOne,
-                  few: copy.coreFew,
-                  many: copy.coreMany,
-                }),
-                { n: cores },
-              )
-            : ''),
+        format(copy.timeReward, { reward: text.reward, data }),
       ),
     );
     body.append(reward);

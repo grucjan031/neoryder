@@ -118,11 +118,9 @@ it.each([false, true])(
         .poll(async () => (await store.loadMeta())?.meta.campaign.completed)
         .toContain(raw.id);
       const result = (await store.loadMeta())!.meta;
-      expect(result.cores - meta.cores).toBe(
-        progression.rewards.coresVictory + (buffered ? 1 : 2),
-      );
+
       expect(result.data - meta.data).toBe(
-        progression.rewards.dataVictory + 95 + (buffered ? 20 : 0),
+        progression.rewards.dataVictory + 105 + (buffered ? 20 : 10),
       );
       expect(scene.query('mission')).toMatchObject({
         bonusStates: {
@@ -186,7 +184,7 @@ it('łączy sześć sekcji i trzy osiągalne na siatce węzły', () => {
 });
 it('odblokowanie, premie i opcjonalny bufor', () => {
   expect(mission.requires).toEqual(['m10-archiwum']);
-  expect(mission.rewards.firstClear).toEqual({ data: 95, cores: 1 });
+  expect(mission.rewards.firstClear).toEqual({ data: 105 });
   expect(mission.bonuses).toEqual([
     expect.objectContaining({
       kind: 'objectiveDone',
@@ -197,7 +195,7 @@ it('odblokowanie, premie i opcjonalny bufor', () => {
     expect.objectContaining({
       kind: 'uplinkStable',
       maxDown: 1,
-      reward: { cores: 1 },
+      reward: { data: 10 },
     }),
   ]);
   const bad = structuredClone(mission);

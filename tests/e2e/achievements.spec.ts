@@ -119,7 +119,7 @@ test('naszywki: komenda debug achievement grant odblokowuje kłódkę w warsztac
   await page.evaluate(() => {
     const game = window.__neoryder;
     game?.command('meta xp 5000');
-    game?.command('meta cores 50');
+    game?.command('meta data 1250');
     game?.command('hub open workshop');
   });
   const unlocksTab = page.locator('[data-action=tab][data-tab=unlocks]');

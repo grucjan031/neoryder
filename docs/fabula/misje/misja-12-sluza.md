@@ -26,8 +26,8 @@ Gracz nie zna jeszcze skali zakupów Orbis Grid ani nazwy projektu „Chór” (
   - Śmierć Kuriera (od ognia ochrony, laserów lub środka sterylizującego w zalanych nieckach).
   - Wygaśnięcie zegara okna zmiany procedur przed otwarciem trzeciej grodzi ciśnieniowej.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Zgranie grafiku dyżurów z terminala dozowania* (warstwa 4 lub 5, przed końcem zegara) — nagroda: +20 Danych oraz wcześniejszy wgląd w obsadę skrzydeł w Misji 13.
-  - *Przejście obu komór dekontaminacyjnych bez dotknięcia rozlanego sterylizantu* — nagroda: +1 Rdzeń.
+  - *Zgranie grafiku dyżurów z terminala dozowania* (warstwa 4 lub 5, przed końcem zegara) — nagroda: +20 NOX oraz wcześniejszy wgląd w obsadę skrzydeł w Misji 13.
+  - *Przejście obu komór dekontaminacyjnych bez dotknięcia rozlanego sterylizantu* — nagroda: +10 NOX.
 
 ## Mapa
 
@@ -134,7 +134,7 @@ Gracz nie zna jeszcze skali zakupów Orbis Grid ani nazwy projektu „Chór” (
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia):**
-  - 95 Danych oraz 1 Rdzeń za ukończenie misji (plus do +20 Danych i +1 Rdzeń za cele opcjonalne).
+  - 105 NOX za ukończenie misji (plus do +30 NOX za cele opcjonalne).
   - Odblokowanie modyfikacji odporności środowiskowej / krótszego czasu odnowienia dasha w warsztacie Miry (opcjonalnie).
 - **Zmiany w kryjówce:**
   - Brak zmian przestrzennych na stacji Kamienna; na stole przy tablicy misji pojawiają się rozłożone schematy oczyszczalni i szkic trzech skrzydeł Zakładu Kalibracji.

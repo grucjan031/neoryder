@@ -50,7 +50,7 @@ it('pokazuje obok waluty nazwę nagrody przedmiotowej', () => {
     const reward = panel.root.querySelector(
       '[data-id="zwierciadlo"] .achv-card__reward',
     );
-    expect(reward?.textContent).toContain('20 Danych');
+    expect(reward?.textContent).toContain('20 NOX');
     expect(reward?.textContent).toContain('Skin: Zwierciadło');
   } finally {
     panel.dispose();

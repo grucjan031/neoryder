@@ -50,7 +50,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 10;
+export const SAVE_VERSION = 11;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -222,6 +222,19 @@ const legacyRunV1Schema = z.object({
 const recordSchema = z.record(z.string(), z.unknown());
 const identity: Migration = (data) => ({ ...data });
 
+/** Kurs, po którym v11 zamienia wycofane Rdzenie na NOX; równy kursowi przeliczenia cen w warsztacie. */
+const NOX_PER_CORE = 25;
+
+/** Dolicza dawne `cores` do `data` i usuwa pole. */
+function coresToNox(wallet: Record<string, unknown>): Record<string, unknown> {
+  const { cores, ...rest } = wallet;
+  const amount = count.catch(0);
+  return {
+    ...rest,
+    data: amount.parse(rest.data) + amount.parse(cores) * NOX_PER_CORE,
+  };
+}
+
 /**
  * Meta 2→3: gracz z F3 nie miał meta-progresu, więc zaczyna od stanu startowego z danych.
  * Meta 4→5: dodaje puste `achievements` (naszywki Iskry); reszta zapisu nietknięta.
@@ -282,6 +295,24 @@ const metaMigrations: readonly Migration[] = [
       legendPity: 0,
     },
   }),
+  // Meta 10→11: Rdzenie znikają, saldo i historia nagród przechodzą na NOX.
+  (data) => {
+    const meta = coresToNox(recordSchema.parse(data.meta));
+    return {
+      ...data,
+      meta: {
+        ...meta,
+        lastRuns: z
+          .array(recordSchema)
+          .catch([])
+          .parse(meta.lastRuns)
+          .map((run) => ({
+            ...run,
+            rewards: coresToNox(recordSchema.parse(run.rewards)),
+          })),
+      },
+    };
+  },
 ];
 
 /** Run 2→3: dopisuje ekwipunek z presetu `loadoutId`, talenty i Poziom zagrożenia; nieznany preset = zapis nieczytelny. */
@@ -316,6 +347,7 @@ const runMigrations: readonly Migration[] = [
   identity,
   identity,
   identity,
+  identity,
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -324,6 +356,7 @@ missionMigrations[6] = identity;
 missionMigrations[7] = identity;
 missionMigrations[8] = identity;
 missionMigrations[9] = identity;
+missionMigrations[10] = identity;
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);

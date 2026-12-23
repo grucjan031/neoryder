@@ -6,7 +6,6 @@ export const medals = ['gold', 'silver', 'bronze'] as const;
 export type Medal = (typeof medals)[number];
 export const modeReward = z.strictObject({
   data: z.int().nonnegative(),
-  cores: z.int().nonnegative(),
 });
 export const speedrun = z
   .strictObject({

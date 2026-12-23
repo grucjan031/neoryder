@@ -158,7 +158,7 @@ it('ma kolejność celów, fale i dialogi obrony stacji', () => {
       ?.speaker,
   ).toBe('szron');
   expect(mission.bonuses?.map((b) => b.reward)).toEqual([
-    { cores: 1 },
+    { data: 10 },
     { data: 10 },
     { data: 10 },
   ]);
@@ -734,8 +734,8 @@ it('otwarcie zastawki usuwa obsadę torów bez kredytu, rani gracza i zapisuje z
     expect(commands.execute('flood now')).toBe('Misja nieaktywna.');
     await scene['saving'];
     expect(await store.loadMission!()).toEqual(saved);
-    expect((await store.loadMeta())!.meta.cores).toBeGreaterThanOrEqual(
-      meta.cores + 2,
+    expect((await store.loadMeta())!.meta.data).toBeGreaterThanOrEqual(
+      meta.data + 175,
     );
   } finally {
     scene.dispose();

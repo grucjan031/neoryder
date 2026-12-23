@@ -37,8 +37,8 @@ export type LoadoutChoiceInput = Omit<LoadoutChoice, 'skins'> &
 
 export interface RunRewards {
   xp: number;
+  /** NOX. */
   data: number;
-  cores: number;
 }
 
 export interface MetaRunRecord {
@@ -98,10 +98,8 @@ export interface MetaState {
   campaign: { completed: string[]; pendingDebrief: string | null };
   /** Łączne doświadczenie; poziom wynika z krzywej w danych. */
   xp: number;
-  /** Dane. */
+  /** NOX — jedyna trwała waluta (id `data` ze starszych wersji). */
   data: number;
-  /** Rdzenie. */
-  cores: number;
   /** Kupione węzły drzewek. */
   talents: string[];
   /** `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:<id>` | `module:<id>` | `core:<id>`. */

@@ -1,4 +1,4 @@
-/* Stały nagłówek kryjówki: poziom, doświadczenie, waluty, wolne punkty talentów.
+/* Stały nagłówek kryjówki: poziom, doświadczenie, NOX, wolne punkty talentów.
    Ekrany stacji zaczynają się pod nim (`--meta-bar-h`, ustawiane przez `:root.has-meta-bar`). */
 :root.has-meta-bar {
   --meta-bar-h: 3.25rem;
@@ -64,7 +64,7 @@
   font-size: var(--fs-12);
   letter-spacing: 0.08em;
 }
-/* Prawa strona: waluty i punkty (pierwszy element po tożsamości dostaje margines auto). */
+/* Prawa strona: NOX i punkty (pierwszy element po tożsamości dostaje margines auto). */
 .meta-bar__help {
   position: relative;
   pointer-events: auto;
@@ -118,11 +118,7 @@
   width: 1.4rem;
   height: 1.4rem;
   background: var(--c-accent);
-  mask: url('/assets/ui/hud/icon_data.webp') center / contain no-repeat;
-}
-.meta-bar__stat[data-stat='cores']::before {
-  background: var(--c-text);
-  mask-image: url('/assets/ui/hud/icon_cores.webp');
+  mask: url('/assets/ui/hud/icon_nox.svg') center / contain no-repeat;
 }
 .meta-bar__stat-label {
   color: var(--c-text-muted);
@@ -133,9 +129,6 @@
 .meta-bar__stat-value {
   color: var(--c-accent-strong);
   font: 700 var(--fs-20) / 1 var(--font-display);
-}
-.meta-bar__stat[data-stat='cores'] .meta-bar__stat-value {
-  color: var(--c-text);
 }
 .meta-bar__free {
   display: inline-flex;

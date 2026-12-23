@@ -26,8 +26,8 @@ Szron nie chce urządzać polowania na czarownice wśród trzydziestu ludzi na s
   - Śmierć Kuriera.
   - Ucieczka dowódcy oddziału z Punktu B lub pełne wyczyszczenie tabletu po jego pokonaniu (okno ok. 20 s na podniesienie upuszczonego tabletu — propozycja do strojenia).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Rozbrojenie czujnika lokalizacyjnego przy przepompowni* (Punkt A — drobna bojka z dronem zwiadowczym przed końcem nasłuchu) — nagroda: +20 Danych.
-  - *Przejęcie tabletu dowódcy w ciągu 10 s od jego pokonania* — nagroda: +1 Rdzeń.
+  - *Rozbrojenie czujnika lokalizacyjnego przy przepompowni* (Punkt A — drobna bojka z dronem zwiadowczym przed końcem nasłuchu) — nagroda: +20 NOX.
+  - *Przejęcie tabletu dowódcy w ciągu 10 s od jego pokonania* — nagroda: +10 NOX.
 
 ## Mapa
 
@@ -128,7 +128,7 @@ Szron nie chce urządzać polowania na czarownice wśród trzydziestu ludzi na s
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia):**
-  - 145 Danych oraz 2 Rdzenie za ukończenie misji (plus do +20 Danych i +1 Rdzeń za cele opcjonalne).
+  - 165 NOX za ukończenie misji (plus do +30 NOX za cele opcjonalne).
 - **Zmiany w kryjówce:**
   - Tomasz znika z miejsca przy beczce z ogniem na peronie B — zostaje zamknięty w dyżurce za barem do świtu; beczka powoli dogasa bez dokładania drewna.
   - Atmosfera na stacji jest napięta i ciężka; przed świtem nikt nie idzie spać poza rannymi na antresoli.

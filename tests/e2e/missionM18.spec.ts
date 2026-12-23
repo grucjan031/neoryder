@@ -15,7 +15,7 @@ test('Strojenie — rdzeń na wozie, ewakuacja Tymona i odprawa na Kamiennej', a
       .catch(() => undefined);
   const command = (line: string) =>
     page.evaluate((k) => window.__neoryder?.command(k), line);
-  type Meta = { data: number; cores: number; stats: { kills: number } };
+  type Meta = { data: number; stats: { kills: number } };
   await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {
       const style = document.createElement('style');
@@ -125,9 +125,9 @@ test('Strojenie — rdzeń na wozie, ewakuacja Tymona i odprawa na Kamiennej', a
       ]),
     );
   expect(await command('hub talk tymon')).toMatch(/^Tymon: /);
-  expect(after.cores - before.cores).toBe(2 + progression.rewards.coresVictory);
+
   expect(after.data - before.data).toBe(
-    110 +
+    130 +
       progression.rewards.dataVictory +
       (after.stats.kills - before.stats.kills) *
         progression.rewards.dataPerKill,

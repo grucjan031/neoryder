@@ -162,7 +162,7 @@ Osiem faz od fundamentów do demo na Steam, ok. 9–12 miesięcy przy 15–20 h 
 
 ### F4 — Meta-progres i kryjówka
 
-- **Progresja:** trwały poziom postaci, 3 drzewka + węzły hybrydowe, waluta trwała (Dane) i rzadka (Rdzenie), odblokowania broni i mocy.
+- **Progresja:** trwały poziom postaci, 3 drzewka + węzły hybrydowe, waluta trwała (NOX), odblokowania broni i mocy.
 - **Zapis:** meta-progres zapisywany po każdym runie, migracje wersji.
 - **Świat/UI:** kryjówka ruchu oporu jako grywalny hub: terminal drzewek, warsztat modułów, tablica misji.
 - **Balans:** „Poziom zagrożenia” — trudność rośnie razem z siłą gracza i daje lepsze nagrody.

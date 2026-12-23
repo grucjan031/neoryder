@@ -27,8 +27,7 @@ test('run z kryjówki: ekwipunek z meta, zwycięstwo zapisuje nagrody i pokazuje
   await expect.poll(() => query('screen')).toBe('summary');
   const rewards = page.getByTestId('run-meta-rewards');
   await expect(rewards).toContainText('Doświadczenie: +50');
-  await expect(rewards).toContainText('Dane: +30');
-  await expect(rewards).toContainText('Rdzenie: +3');
+  await expect(rewards).toContainText('NOX: +60');
   await expect(rewards).toContainText('Poziom 1 → 2');
   await expect(
     page.getByRole('button', { name: 'Wróć do kryjówki' }),
@@ -45,8 +44,7 @@ test('run z kryjówki: ekwipunek z meta, zwycięstwo zapisuje nagrody i pokazuje
     .toBe('map');
   expect(await query('meta')).toMatchObject({
     xp: 90,
-    data: 30,
-    cores: 3,
+    data: 60,
     stats: { runs: 1, victories: 1 },
   });
 

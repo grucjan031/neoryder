@@ -9,13 +9,8 @@
       "description": "Above Niecka, masked security patrols the night markets and Helixa’s free clinics. Fights are tougher here and victories earn more Credits."
     },
     "firstClear": {
-      "reward": "First clear: +{data} Data",
-      "claimed": "First-clear reward claimed",
-      "cores": {
-        "one": ", +{count} Core",
-        "few": ", +{count} Cores",
-        "many": ", +{count} Cores"
-      }
+      "reward": "First clear: +{data} NOX",
+      "claimed": "First-clear reward claimed"
     },
     "groups": {
       "side": "CONTRACTS",
@@ -29,7 +24,7 @@
       "mode": "Arena mode",
       "run": "Run"
     },
-    "cardReward": "Reward: +{data} Data",
+    "cardReward": "Reward: +{data} NOX",
     "threatBadge": "Threat {level}",
     "boardLabel": "Mission board",
     "detailsLabel": "Selection details",
@@ -47,11 +42,7 @@
       "baseline": "No enemy modifiers",
       "reward": "Rewards +{percent}%",
       "baseReward": "Base rewards",
-      "victoryCores": {
-        "one": "+{count} Core for victory",
-        "few": "+{count} Cores for victory",
-        "many": "+{count} Cores for victory"
-      },
+      "victoryData": "+{count} NOX for victory",
       "saveError": "Could not save selection."
     },
     "seed": {
@@ -61,15 +52,13 @@
     "start": "Start run"
   },
   "bar": {
-    "dataHelp": "Earn Data by clearing rooms, defeating enemies and winning runs. Higher threat levels pay more. Spend Data on permanent workshop unlocks.",
-    "coresHelp": "Defeat elites and win runs to earn Cores. Spend them on rarer workshop unlocks.",
+    "dataHelp": "NOX is an underground cryptocurrency the corporations can't trace. Earn it from rooms, enemies, elites and victories (more at higher threat levels). Spend it on permanent workshop unlocks.",
     "freePointsHelp": "Level up to earn talent points. Spend them at the talent terminal.",
     "label": "Progression",
     "level": "Level {level}",
     "xp": "{current} / {next} XP",
     "xpMax": "MAX",
-    "data": "Data",
-    "cores": "Cores",
+    "data": "NOX",
     "freePoints": "Talent points: {count}"
   }
 }

@@ -471,7 +471,7 @@ write(`src/data/missions/${ID}.json`, {
     event('objective:grupa-c:done', radio.slice(12, 13)),
     event('objective:ewakuacja:done', radio.slice(13)),
   ],
-  rewards: { firstClear: { data: 100, cores: 1 } },
+  rewards: { firstClear: { data: 110 } },
 });
 console.log(
   `M08: ${level.sections.length} sekcji, ${level.encounters.length} spotkań, ${level.blocks.length} bloków.`,

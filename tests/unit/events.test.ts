@@ -243,7 +243,7 @@ describe('EventBus', () => {
       received.push({ type: 'hub_station_opened', payload }),
     );
 
-    const rewards = { xp: 130, data: 110, cores: 1 };
+    const rewards = { xp: 130, data: 120 };
     const loadout = {
       blade: 'plasmaBlade',
       weapons: ['blaster'],

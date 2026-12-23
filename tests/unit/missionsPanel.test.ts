@@ -81,34 +81,29 @@ it('blokada pokazuje tytuł wymaganej misji (bez numeracji), a nieznany wymóg z
   expect(button.textContent).not.toContain(required.id);
 });
 
-it.each([
-  [undefined, ''],
-  [0, ''],
-  [1, ', +1 Rdzeń'],
-  [2, ', +2 Rdzenie'],
-  [5, ', +5 Rdzeni'],
-  [12, ', +12 Rdzeni'],
-  [22, ', +22 Rdzenie'],
-] as const)('nagroda pierwszego ukończenia: rdzenie %s', (cores, suffix) => {
-  const original = missionDefinitions.get('m01-maszty')!;
-  vi.spyOn(missionDefinitions, 'values').mockImplementation(() =>
-    [{ ...original, rewards: { firstClear: { data: 123, cores } } }].values(),
-  );
-  HTMLElement.prototype.scrollIntoView ??= () => {};
-  const { panel } = setup();
-  panel.root
-    .querySelector<HTMLButtonElement>('[data-mission="m01-maszty"]')!
-    .click();
-  const reward = panel.root.querySelector<HTMLElement>('[data-first-clear]')!;
-  expect(reward.hidden).toBe(false);
-  expect(reward.textContent).toBe(
-    `Nagroda za pierwsze ukończenie: +123 Danych${suffix}`,
-  );
-  panel.root
-    .querySelector<HTMLButtonElement>('[data-mission-briefing] > button')!
-    .click();
-  expect(reward.hidden).toBe(true);
-});
+it.each([0, 1, 2, 5, 12, 22, 123])(
+  'nagroda pierwszego ukończenia: %i NOX',
+  (data) => {
+    const original = missionDefinitions.get('m01-maszty')!;
+    vi.spyOn(missionDefinitions, 'values').mockImplementation(() =>
+      [{ ...original, rewards: { firstClear: { data } } }].values(),
+    );
+    HTMLElement.prototype.scrollIntoView ??= () => {};
+    const { panel } = setup();
+    panel.root
+      .querySelector<HTMLButtonElement>('[data-mission="m01-maszty"]')!
+      .click();
+    const reward = panel.root.querySelector<HTMLElement>('[data-first-clear]')!;
+    expect(reward.hidden).toBe(false);
+    expect(reward.textContent).toBe(
+      `Nagroda za pierwsze ukończenie: +${data} NOX`,
+    );
+    panel.root
+      .querySelector<HTMLButtonElement>('[data-mission-briefing] > button')!
+      .click();
+    expect(reward.hidden).toBe(true);
+  },
+);
 
 it('ukrywa nagłówek poziomów po wyborze misji i przywraca po powrocie', () => {
   HTMLElement.prototype.scrollIntoView ??= () => {};
@@ -177,7 +172,9 @@ it('wybór dostępnego poziomu zapisuje threat.selected, zapisuje meta i odświe
   expect(details.textContent).toContain(
     `Nagrody +${Math.round((threat.rewardMult - 1) * 100)}%`,
   );
-  expect(details.textContent).toContain('1 Rdzeń za zwycięstwo');
+  expect(details.textContent).toContain(
+    `+${threat.victoryData} NOX za zwycięstwo`,
+  );
   await vi.waitFor(() =>
     expect(level(2).getAttribute('aria-pressed')).toBe('true'),
   );

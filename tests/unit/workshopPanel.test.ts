@@ -34,7 +34,6 @@ it('oferuje rdzenie ostrza tylko dla odblokowanego, widocznego i ulepszalnego os
 it('blokuje bezpośredni zakup rdzenia ostrza i zachowuje stary zakup bez zwrotu', () => {
   const state = createStarterMetaState();
   state.data = 1000;
-  state.cores = 100;
   state.unlocks.push('core:homingMirror');
   const manager = MetaManager.restore(state);
   expect(() => manager.buyUnlock('core:slashWave')).toThrow(
@@ -42,7 +41,7 @@ it('blokuje bezpośredni zakup rdzenia ostrza i zachowuje stary zakup bez zwrotu
   );
   expect(manager.isUnlocked('core:slashWave')).toBe(false);
   expect(manager.isUnlocked('core:homingMirror')).toBe(true);
-  expect(manager.state).toMatchObject({ data: 1000, cores: 100 });
+  expect(manager.state).toMatchObject({ data: 1000 });
 });
 
 const panels: HubPanel[] = [];
@@ -196,7 +195,7 @@ describe('workshopState', () => {
       'Moduł nie pasuje do slotu.',
     );
   });
-  it('statusy wierszy: posiadane, poziom, Dane, Rdzenie, do kupienia', () => {
+  it('statusy wierszy: posiadane, poziom, NOX, do kupienia', () => {
     const manager = new MetaManager(createStarterMetaState());
     let rows = unlockRows(manager);
     const find = (id: string) => rows.find((r) => r.id === id)!;
@@ -209,11 +208,13 @@ describe('workshopState', () => {
     expect(find('weapon:scatter').minLevel).toBe(2);
     manager.debugAddXp(1_000_000);
     rows = unlockRows(manager);
-    expect(find('slot:power2').status).toBe('cores');
-    manager.debugAddCores(100);
-    expect(
-      unlockRows(manager).find((r) => r.id === 'slot:power2')!.status,
-    ).toBe('buyable');
+    const poor = new MetaManager({ ...manager.state, data: 199 });
+    rows = unlockRows(poor);
+    expect(find('slot:power2').status).toBe('data');
+    poor.debugAddData(1);
+    expect(unlockRows(poor).find((r) => r.id === 'slot:power2')!.status).toBe(
+      'buyable',
+    );
   });
 
   it('grupy: Bronie, Moce, Ostrza, Sloty; startowe posiadane na początku', () => {
@@ -409,8 +410,7 @@ describe('createWorkshopPanel', () => {
   });
   it('kupuje rdzeń mocy, zakłada go i pozwala go zdjąć', async () => {
     const { manager, panel, save } = setup((m) => {
-      m.debugAddData(240);
-      m.debugAddCores(6);
+      m.debugAddData(390);
       m.debugGrantAchievement('pierwszy-zakup');
     });
     const trigger = () =>
@@ -431,7 +431,7 @@ describe('createWorkshopPanel', () => {
     expect(offer.textContent).toContain('GEN II');
     offer.querySelector('button')!.click();
     await confirmModal();
-    expect(manager.state).toMatchObject({ data: 0, cores: 0 });
+    expect(manager.state).toMatchObject({ data: 0 });
     trigger().click();
     select('echo')!.click();
     await flush();
@@ -443,16 +443,12 @@ describe('createWorkshopPanel', () => {
     expect(manager.loadout().cores).toEqual({});
   });
 
-  it('pokazuje Dane, Rdzenie i poziom w nagłówku', () => {
+  it('pokazuje NOX i poziom w nagłówku', () => {
     const { root } = setup((m) => {
       m.debugAddData(42);
-      m.debugAddCores(7);
     }).panel;
     expect(root.querySelector('[data-stat="data"] strong')!.textContent).toBe(
       '42',
-    );
-    expect(root.querySelector('[data-stat="cores"] strong')!.textContent).toBe(
-      '7',
     );
     expect(root.querySelector('[data-stat="level"] strong')!.textContent).toBe(
       '1',
@@ -465,10 +461,10 @@ describe('createWorkshopPanel', () => {
     const poor = openCard(panel.root, 'weapon:rifle');
     expect(isDisabled(poor)).toBe(true);
     expect(row(panel.root, 'weapon:rifle').textContent).toContain(
-      'Za mało Danych',
+      'Za mało NOX',
     );
     poor.click();
-    expect(status(panel.root)).toBe('Za mało Danych');
+    expect(status(panel.root)).toBe('Za mało NOX');
     manager.debugAddData(1000);
     panel.refresh();
     const lowLevel = openCard(panel.root, 'weapon:scatter');
@@ -500,7 +496,7 @@ describe('createWorkshopPanel', () => {
     expect(save).not.toHaveBeenCalled();
     openCard(panel.root, 'weapon:rifle').click();
     expect(document.querySelector('dialog.ui-modal')!.textContent).toContain(
-      'Cena: 32 Dane',
+      'Cena: 32 NOX',
     );
     await confirmModal();
     expect(manager.state.data).toBe(68);
@@ -577,11 +573,11 @@ describe('createWorkshopPanel', () => {
   it('błąd zakupu i błąd setLoadout trafiają do linii statusu bez zmiany stanu', async () => {
     const { manager, save, panel } = setup((m) => m.debugAddData(500));
     vi.spyOn(manager, 'buyUnlock').mockImplementation(() => {
-      throw new Error('Za mało Danych.');
+      throw new Error('Za mało NOX.');
     });
     openCard(panel.root, 'weapon:rifle').click();
     await confirmModal();
-    expect(status(panel.root)).toBe('Za mało Danych.');
+    expect(status(panel.root)).toBe('Za mało NOX.');
     expect(save).not.toHaveBeenCalled();
 
     manager.debugUnlockAll();

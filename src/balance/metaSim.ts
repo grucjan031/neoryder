@@ -93,7 +93,6 @@ export interface MetaSimRow {
   talentsBought: string[];
   unlocksBought: string[];
   dataAfter: number;
-  coresAfter: number;
 }
 
 export interface MetaSimResult {
@@ -103,8 +102,7 @@ export interface MetaSimResult {
   levelsPerRun: number[];
 }
 
-const totalCost = (cost: { data?: number; cores?: number }) =>
-  (cost.data ?? 0) + (cost.cores ?? 0);
+const totalCost = (cost: { data: number }) => cost.data;
 
 /** Zachłannie kupuje, dopóki `buy` się udaje; kandydaci posortowani, pierwszy udany zakup restartuje pętlę. */
 function buyGreedy(
@@ -166,7 +164,6 @@ export function simulateTypicalRuns(
       talentsBought,
       unlocksBought,
       dataAfter: meta.state.data,
-      coresAfter: meta.state.cores,
     });
   });
   return {
@@ -208,8 +205,7 @@ export function threatRewardTable(
   });
 }
 
-const rewardCells = (rewards: RunRewards) =>
-  `${rewards.xp} | ${rewards.data} | ${rewards.cores}`;
+const rewardCells = (rewards: RunRewards) => `${rewards.xp} | ${rewards.data}`;
 
 export function renderMetaSection(
   sim: MetaSimResult = simulateTypicalRuns(),
@@ -221,19 +217,19 @@ export function renderMetaSection(
     '',
     `Symulacja 5 typowych runów nowego gracza na Poziomie zagrożenia 0 (\`src/balance/metaSim.ts\`, \`tests/unit/metaBalance.test.ts\`). **Wynik: poziom ${sim.finalLevel}, ${sim.purchases} zakupów w warsztacie** (cel bramki F4: poziom 5–8, 2–5 zakupów, pierwszy run co najmniej 1 poziom, żaden run więcej niż 3 poziomy).`,
     '',
-    'Model runu: stała ścieżka przez sektor Kurogane Arms (warstwy: walka, walka, walka, elita, sklep, elita, odpoczynek, boss). `roomsCleared` to wszystkie ukończone węzły (tak liczy `RunManager`: także sklep i odpoczynek, a przy zwycięstwie boss), więc śmierć w warstwie L daje L − 1 pokoi, a zwycięstwo 8. `elitesCleared`: 0, 1, 1, 2. Zabójstwa: 6 na pokój walki, 10 na elitę, boss 1 + 4 pomocników. `elapsedS`: suma `expectedDurationS` ukończonych pokoi. Po każdym runie gracz kupuje zachłannie talenty (najtańszy dostępny węzeł, remis: id) za wszystkie wolne punkty oraz odblokowania (najtańsze dostępne, Dane i Rdzenie), dopóki go stać.',
+    'Model runu: stała ścieżka przez sektor Kurogane Arms (warstwy: walka, walka, walka, elita, sklep, elita, odpoczynek, boss). `roomsCleared` to wszystkie ukończone węzły (tak liczy `RunManager`: także sklep i odpoczynek, a przy zwycięstwie boss), więc śmierć w warstwie L daje L − 1 pokoi, a zwycięstwo 8. `elitesCleared`: 0, 1, 1, 2. Zabójstwa: 6 na pokój walki, 10 na elitę, boss 1 + 4 pomocników. `elapsedS`: suma `expectedDurationS` ukończonych pokoi. Po każdym runie gracz kupuje zachłannie talenty (najtańszy dostępny węzeł, remis: id) za wszystkie wolne punkty oraz odblokowania (najtańsze dostępne), dopóki go stać.',
     '',
-    '| Run | Pokoje | Elity | Zabójstwa | Czas (s) | XP | Dane | Rdzenie | Poziom po runie | Talenty kupione | Zakupy w warsztacie | Dane po zakupach | Rdzenie po zakupach |',
-    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |',
+    '| Run | Pokoje | Elity | Zabójstwa | Czas (s) | XP | NOX | Poziom po runie | Talenty kupione | Zakupy w warsztacie | NOX po zakupach |',
+    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |',
     ...sim.rows.map(
       (row, i) =>
-        `| ${i + 1}. ${row.name} | ${row.summary.roomsCleared} | ${row.summary.elitesCleared} | ${row.summary.kills} | ${row.summary.elapsedS} | ${rewardCells(row.rewards)} | ${row.levelAfter} | ${row.talentsBought.length} | ${list(row.unlocksBought)} | ${row.dataAfter} | ${row.coresAfter} |`,
+        `| ${i + 1}. ${row.name} | ${row.summary.roomsCleared} | ${row.summary.elitesCleared} | ${row.summary.kills} | ${row.summary.elapsedS} | ${rewardCells(row.rewards)} | ${row.levelAfter} | ${row.talentsBought.length} | ${list(row.unlocksBought)} | ${row.dataAfter} |`,
     ),
     '',
-    'Nagrody za typowe zwycięstwo i śmierć w warstwie 5 na Poziomach zagrożenia 0–3 (Rdzenie nie mnożą się przez `rewardMult`, zwycięstwo dolicza `victoryCores`):',
+    'Nagrody za typowe zwycięstwo i śmierć w warstwie 5 na Poziomach zagrożenia 0–3 (zwycięstwo dolicza `victoryData` poza `rewardMult`):',
     '',
-    '| Poziom zagrożenia | `rewardMult` | Zwycięstwo: XP | Dane | Rdzenie | Śmierć w warstwie 5: XP | Dane | Rdzenie |',
-    '| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    '| Poziom zagrożenia | `rewardMult` | Zwycięstwo: XP | NOX | Śmierć w warstwie 5: XP | NOX |',
+    '| ---: | ---: | ---: | ---: | ---: | ---: |',
     ...threatRows.map(
       (row) =>
         `| ${row.level} | ${defaultMetaRules.threat[row.level]!.rewardMult} | ${rewardCells(row.victory)} | ${rewardCells(row.deathLayer5)} |`,

@@ -13,7 +13,6 @@ export const starterSchema = z
   .object({
     xp: z.literal(0),
     data: count,
-    cores: count,
     talents: z.array(z.string().min(1)),
     unlocks: z.array(unlockIdSchema),
     loadout: loadoutChoiceSchema,
@@ -64,9 +63,8 @@ export const rewardRulesSchema = z
     dataPerKill: count,
     dataPerHeadshotKill: count,
     xpPerHeadshotKill: count,
+    dataPerElite: count,
     dataVictory: count,
-    coresPerElite: count,
-    coresVictory: count,
   })
   .strict();
 export type RewardRules = z.infer<typeof rewardRulesSchema>;
@@ -110,7 +108,6 @@ export function createStarterMetaState(
     weekly: { lastClaimedWeek: null },
     allies: {},
     data: starter.data,
-    cores: starter.cores,
     talents: [...starter.talents],
     unlocks: [...starter.unlocks],
     pendingExtractions: [],

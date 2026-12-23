@@ -103,7 +103,6 @@ export const workshopText = z
       equip: z.string(),
       equipped: z.string(),
       buyData: z.string(),
-      buyCores: z.string(),
       achievement: z.string(),
       preview: z.string(),
       rarity: z.object({
@@ -125,7 +124,7 @@ export const workshopText = z
       owned: z.string(),
       buy: z.string(),
       requiredLevel: z.string(),
-      notEnough: z.object({ data: z.string(), cores: z.string() }),
+      notEnough: z.object({ data: z.string() }),
       groups: z.object({
         weapon: z.string(),
         power: z.string(),
@@ -138,10 +137,9 @@ export const workshopText = z
     }),
     header: z.object({
       data: z.string(),
-      cores: z.string(),
       level: z.string(),
     }),
-    currency: z.object({ data: z.string(), cores: z.string() }),
+    currency: z.object({ data: z.string() }),
     preview: z.object({
       title: z.string(),
       unavailable: z.string(),
@@ -341,7 +339,7 @@ export type MetaView = Pick<
 >;
 
 export type RowStatus =
-  'owned' | 'buyable' | 'drop' | 'achievement' | 'level' | 'data' | 'cores';
+  'owned' | 'buyable' | 'drop' | 'achievement' | 'level' | 'data';
 
 export interface UnlockRow {
   gen?: 1 | 2;
@@ -349,7 +347,7 @@ export interface UnlockRow {
   id: string;
   kind: ItemKind;
   name: string;
-  cost: { data: number; cores: number };
+  cost: { data: number };
   minLevel: number | undefined;
   /** Id i tytuł naszywki, której brakuje do zakupu (status `achievement`). */
   requires?: { id: string; title: string };
@@ -385,12 +383,11 @@ export function itemName(kind: ItemKind, key: string): string {
   }
 }
 
-/** Kolejność sprawdzeń jak w `MetaManager.buyUnlock`: naszywka, poziom, Dane, Rdzenie. */
+/** Kolejność sprawdzeń jak w `MetaManager.buyUnlock`: naszywka, poziom, NOX. */
 export function rowStatus(
   state: {
     level: number;
     data: number;
-    cores: number;
     owned: boolean;
     achievementMissing?: boolean;
   },
@@ -400,8 +397,7 @@ export function rowStatus(
   if (!def) return 'level';
   if (state.achievementMissing) return 'achievement';
   if (def.minLevel !== undefined && state.level < def.minLevel) return 'level';
-  if (state.data < (def.cost.data ?? 0)) return 'data';
-  if (state.cores < (def.cost.cores ?? 0)) return 'cores';
+  if (state.data < def.cost.data) return 'data';
   return 'buyable';
 }
 
@@ -410,49 +406,50 @@ export function unlockRows(
   view: MetaView,
   defs: ReadonlyMap<string, UnlockDefinition> = unlockDefinitions,
 ): UnlockRow[] {
-  const { data, cores, unlocks, achievements } = view.state;
+  const { data, unlocks, achievements } = view.state;
   const ids = [...defs.keys()];
   for (const id of unlocks)
     if (!defs.has(id) && !LEGACY_SLOT_UNLOCKS.includes(id)) ids.push(id);
-  return ids.filter((id) => isWorkshopOffer(id, unlocks)).map((id) => {
-    const def = defs.get(id);
-    const { kind, key } = splitId(id);
-    const required = def?.requiresAchievement;
-    const missing =
-      required !== undefined && !achievements.unlocked.includes(required);
-    return {
-      id,
-      kind,
-      ...(kind === 'core'
-        ? {
-            gen: 2 as const,
-            description: coreDefinitions.get(key)?.description,
-          }
-        : {}),
-      ...(kind === 'module' ? { gen: moduleDefinitions.get(key)?.gen } : {}),
-      name: itemName(kind, key),
-      cost: { data: def?.cost.data ?? 0, cores: def?.cost.cores ?? 0 },
-      minLevel: def?.minLevel,
-      ...(required !== undefined && missing
-        ? {
-            requires: {
-              id: required,
-              title: achievementDefinitions.get(required)?.title ?? required,
-            },
-          }
-        : {}),
-      status: rowStatus(
-        {
-          level: view.level,
-          data,
-          cores,
-          owned: view.isUnlocked(id),
-          achievementMissing: missing,
-        },
-        def,
-      ),
-    };
-  });
+  return ids
+    .filter((id) => isWorkshopOffer(id, unlocks))
+    .map((id) => {
+      const def = defs.get(id);
+      const { kind, key } = splitId(id);
+      const required = def?.requiresAchievement;
+      const missing =
+        required !== undefined && !achievements.unlocked.includes(required);
+      return {
+        id,
+        kind,
+        ...(kind === 'core'
+          ? {
+              gen: 2 as const,
+              description: coreDefinitions.get(key)?.description,
+            }
+          : {}),
+        ...(kind === 'module' ? { gen: moduleDefinitions.get(key)?.gen } : {}),
+        name: itemName(kind, key),
+        cost: { data: def?.cost.data ?? 0 },
+        minLevel: def?.minLevel,
+        ...(required !== undefined && missing
+          ? {
+              requires: {
+                id: required,
+                title: achievementDefinitions.get(required)?.title ?? required,
+              },
+            }
+          : {}),
+        status: rowStatus(
+          {
+            level: view.level,
+            data,
+            owned: view.isUnlocked(id),
+            achievementMissing: missing,
+          },
+          def,
+        ),
+      };
+    });
 }
 
 /** Grupy w kolejności Bronie, Moce, Ostrza, Sloty; w grupie posiadane startowe na początku. */
@@ -1108,8 +1105,7 @@ export function squadCards(state: MetaState) {
             ownerId && ownerId !== def.id
               ? allyDefinitions.get(ownerId)?.name
               : undefined,
-          affordable:
-            state.data >= item.cost.data && state.cores >= item.cost.cores,
+          affordable: state.data >= item.cost.data,
         };
       });
     return {
@@ -1285,7 +1281,7 @@ function arsenalRows(view: MetaView): ShopRow[] {
       name: def.name,
       equipped: false,
       status: 'drop',
-      cost: { data: 0, cores: 0 },
+      cost: { data: 0 },
       minLevel: undefined,
     });
   }
@@ -1338,7 +1334,6 @@ export type ShopBlock =
   | 'achievement'
   | 'level'
   | 'data'
-  | 'cores'
   | 'unfit'
   | 'slots'
   | 'full'

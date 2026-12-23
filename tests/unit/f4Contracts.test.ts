@@ -58,7 +58,7 @@ const threat = (level: number, overrides: Record<string, unknown> = {}) => ({
   enemyDamage: level === 0 ? 0 : 0.05 * level,
   budgetMult: level === 0 ? 1 : 1 + 0.1 * level,
   rewardMult: level === 0 ? 1 : 1 + 0.15 * level,
-  victoryCores: level === 0 ? 0 : 1,
+  victoryData: level === 0 ? 0 : 10,
   ...overrides,
 });
 
@@ -72,7 +72,6 @@ describe('dane meta F4 przechodzą schematy', () => {
     expect(data.starter).toMatchObject({
       xp: 0,
       data: 0,
-      cores: 0,
       talents: [],
       threat: { max: 0, selected: 0 },
       loadout: {
@@ -137,9 +136,9 @@ describe('dane meta F4 przechodzą schematy', () => {
     // Sloty broni 1/2/3 są stałe; dawnych slotów broni nie ma w sklepie.
     expect(loaded.has('slot:weapon2')).toBe(false);
     expect(loaded.has('slot:weapon3')).toBe(false);
-    expect(loaded.get('slot:power2')?.cost.cores).toBeGreaterThan(0);
-    expect(loaded.get('power:focus')?.cost.cores).toBeGreaterThan(0);
-    expect(loaded.get('blade:staffBlade')?.cost.cores).toBeGreaterThan(0);
+    expect(loaded.get('slot:power2')?.cost.data).toBeGreaterThan(0);
+    expect(loaded.get('power:focus')?.cost.data).toBeGreaterThan(0);
+    expect(loaded.get('blade:staffBlade')?.cost.data).toBeGreaterThan(0);
     const rifles = new Map<string, [number, number]>([
       ['weapon:rifle', [32, 1]],
       ['weapon:ar19', [64, 3]],
@@ -154,11 +153,35 @@ describe('dane meta F4 przechodzą schematy', () => {
         cost: { data: price },
         minLevel: level,
       });
+    const convertedPrices: Record<string, number> = {
+      'droneModule:designator': 245,
+      'droneModule:stream': 225,
+      'droneModule:armor': 285,
+      'module:superconductor': 240,
+      'module:pulseCell': 280,
+      'module:overloadCell': 180,
+      'module:stunCell': 200,
+      'weapon:sniper': 190,
+      'weapon:beam': 280,
+      'weapon:crossbow': 220,
+      'weapon:arcCaster': 315,
+      'weapon:clusterLauncher': 315,
+      'module:splitter': 390,
+      'module:overloadCapacitor': 390,
+      'module:stickyCharge': 390,
+      'power:focus': 300,
+      'blade:staffBlade': 350,
+      'slot:power2': 200,
+      'skin:biala-ceramika': 200,
+    };
     for (const unlock of loaded.values()) {
       expect(unlock.minLevel).toBeGreaterThanOrEqual(1);
       if (!rifles.has(unlock.id))
         expect(unlock.minLevel).toBeLessThanOrEqual(6);
-      if (unlock.cost.data !== undefined && !unlock.id.startsWith('slot:')) {
+      const convertedPrice = convertedPrices[unlock.id];
+      if (convertedPrice !== undefined) {
+        expect(unlock.cost).toEqual({ data: convertedPrice });
+      } else if (!unlock.id.startsWith('slot:')) {
         if (!rifles.has(unlock.id))
           expect(unlock.cost.data).toBeGreaterThanOrEqual(80);
         expect(unlock.cost.data).toBeLessThanOrEqual(
@@ -191,7 +214,7 @@ describe('dane meta F4 przechodzą schematy', () => {
       enemyDamage: 0.05,
       budgetMult: 1.1,
       rewardMult: 1.15,
-      victoryCores: 1,
+      victoryData: 10,
     });
     for (let i = 1; i < threatLevels.length; i++) {
       const prev = threatLevels[i - 1]!;
@@ -224,7 +247,7 @@ describe('schematy odrzucają błędne przykłady', () => {
       loadUnlockDefinitions([{ ...ok, cost: { data: -5 } }]),
     ).toThrow();
     expect(() =>
-      loadUnlockDefinitions([{ ...ok, cost: { cores: -1 } }]),
+      loadUnlockDefinitions([{ ...ok, cost: { data: 1, unknown: 1 } }]),
     ).toThrow();
   });
 
@@ -365,7 +388,7 @@ describe('schematy odrzucają błędne przykłady', () => {
       elapsedS: 1,
       layerReached: 1,
       threatLevel: 0,
-      rewards: { xp: 1, data: 1, cores: 0 },
+      rewards: { xp: 1, data: 1 },
     };
     const tooMany: MetaState = {
       ...base,

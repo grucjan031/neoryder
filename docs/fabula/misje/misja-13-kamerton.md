@@ -25,8 +25,8 @@ Na miejscu dowodzi doktor Agata Lind, dawna uczennica Wolan. Traktuje kamertony 
 - **Warunki porażki:**
   - Śmierć Kuriera.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Zgranie rejestru zakupów ze sterowni nad centralną halą* (przed rozpoczęciem walki z Lind lub tuż po otwarciu antresoli serwisowej) — nagroda: +25 Danych.
-  - *Ukończenie wygaszania w trzech skrzydłach bez przerwania procedury przy żadnej konsoli* (brak przejęcia konsoli przez przeciwnika podczas 15 s stabilizacji) — nagroda: +1 Rdzeń.
+  - *Zgranie rejestru zakupów ze sterowni nad centralną halą* (przed rozpoczęciem walki z Lind lub tuż po otwarciu antresoli serwisowej) — nagroda: +25 NOX.
+  - *Ukończenie wygaszania w trzech skrzydłach bez przerwania procedury przy żadnej konsoli* (brak przejęcia konsoli przez przeciwnika podczas 15 s stabilizacji) — nagroda: +10 NOX.
 
 ## Mapa
 
@@ -142,7 +142,7 @@ Na miejscu dowodzi doktor Agata Lind, dawna uczennica Wolan. Traktuje kamertony 
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia):**
-  - 140 Danych oraz 2 Rdzenie za ukończenie finału Aktu II (plus do +25 Danych i +1 Rdzeń za cele opcjonalne).
+  - 160 NOX za ukończenie finału Aktu II (plus do +35 NOX za cele opcjonalne).
   - Odblokowanie ulepszeń wyższych poziomów mocy Rezonansu w warsztacie Miry (opcjonalny schemat z puli Aktu III).
 - **Zmiany w kryjówce:**
   - Trwała zmiana środowiskowa zgodnie z kanonem: na **antresoli** pojawiają się prycze z uwolnionymi kamertonami; Wolan krąży między nimi a swoim terminalem, inni mieszkańcy kryjówki zmieniają ton wobec niej z wrogiego na ostrożnie roboczy.

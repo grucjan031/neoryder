@@ -11,7 +11,7 @@ describe('nowe bronie w katalogu i progresji', () => {
   it.each([
     { id: 'revolver', model: 'revolver', cost: { data: 160 }, minLevel: 3 },
     { id: 'smg', model: 'smg', cost: { data: 130 }, minLevel: 2 },
-    { id: 'crossbow', model: 'mag_crossbow', cost: { cores: 5 }, minLevel: 5 },
+    { id: 'crossbow', model: 'mag_crossbow', cost: { data: 220 }, minLevel: 5 },
   ])(
     '$id ma model, odblokowanie i własny skin za mistrzostwo',
     ({ id, model, cost, minLevel }) => {
@@ -27,7 +27,7 @@ describe('nowe bronie w katalogu i progresji', () => {
         kind: 'counter',
         counter: 'kills_' + id,
         target: 150,
-        reward: { cores: 1, unlocks: ['skin:' + mastery] },
+        reward: { data: 10, unlocks: ['skin:' + mastery] },
       });
       const skin = skinDefinitions.get(mastery)!;
       expect(skin.weapons).toEqual([id]);

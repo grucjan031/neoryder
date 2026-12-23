@@ -38,7 +38,6 @@ export const loadoutChoiceSchema = z
 export const runRewardsSchema = z.object({
   xp: count,
   data: count,
-  cores: count,
 });
 
 export const metaRunRecordSchema = z.object({
@@ -137,7 +136,6 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     }),
     xp: count,
     data: count,
-    cores: count,
     talents: ids,
     drone: droneSelectionSchema.nullable().default(null),
     unlocks: ids,

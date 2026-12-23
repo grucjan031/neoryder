@@ -411,11 +411,9 @@ it('w stałym kroku pobiera plany przez 25 s, wychodzi szybem i rozlicza ciche w
     const after = (await store.loadMeta())!.meta;
     expect(after.campaign.completed).toContain(missionId);
     expect(after.data - before.data).toBe(
-      95 + 35 + progression.rewards.dataVictory,
+      115 + 35 + progression.rewards.dataVictory,
     );
-    expect(after.cores - before.cores).toBe(
-      2 + progression.rewards.coresVictory,
-    );
+
     expect(await store.loadMission!()).toBeNull();
   } finally {
     scene.dispose();

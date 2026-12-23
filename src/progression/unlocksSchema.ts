@@ -43,13 +43,8 @@ const costAmount = z.number().int().min(0);
 export const unlockSchema = z
   .object({
     id: unlockIdSchema,
-    cost: z
-      .object({ data: costAmount.optional(), cores: costAmount.optional() })
-      .strict()
-      .refine(
-        (cost) => cost.data !== undefined || cost.cores !== undefined,
-        'Koszt wymaga Danych lub Rdzeni.',
-      ),
+    /** Cena w NOX. */
+    cost: z.object({ data: costAmount }).strict(),
     minLevel: z.number().int().min(1).optional(),
     /** Id osiągnięcia, bez którego odblokowania nie da się kupić (S4b-01). */
     requiresAchievement: z.string().min(1).optional(),

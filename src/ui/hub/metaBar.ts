@@ -12,10 +12,8 @@ const text = z
     xp: z.string(),
     xpMax: z.string(),
     data: z.string(),
-    cores: z.string(),
     freePoints: z.string(),
     dataHelp: z.string(),
-    coresHelp: z.string(),
     freePointsHelp: z.string(),
   })
   .parse(textData.bar);
@@ -52,7 +50,7 @@ function span(className: string, content = ''): HTMLSpanElement {
   return node;
 }
 
-/** Stała belka u góry kryjówki: poziom, pasek doświadczenia, Dane, Rdzenie, wolne punkty. */
+/** Stała belka u góry kryjówki: poziom, pasek doświadczenia, NOX, wolne punkty. */
 export function createMetaBar(
   manager: MetaManager,
   bus: EventBus,
@@ -78,19 +76,13 @@ export function createMetaBar(
   xp.append(track, xpText);
   const data = span('meta-bar__stat');
   data.dataset.stat = 'data';
-  const cores = span('meta-bar__stat');
-  cores.dataset.stat = 'cores';
   const dataLabel = span('meta-bar__stat-label', `${text.data}: `);
   const dataValue = span('meta-bar__stat-value');
   data.append(dataLabel, dataValue);
-  const coresLabel = span('meta-bar__stat-label', `${text.cores}: `);
-  const coresValue = span('meta-bar__stat-value');
-  cores.append(coresLabel, coresValue);
   const free = span('meta-bar__free');
   const stats = [];
   for (const [node, help] of [
     [data, text.dataHelp],
-    [cores, text.coresHelp],
     [free, text.freePointsHelp],
   ] as const) {
     const wrapper = span('meta-bar__help');
@@ -113,7 +105,7 @@ export function createMetaBar(
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
   const arrivalState = manager.state;
   const earnedCurrency = arrivalState.lastRuns.some(
-    ({ rewards }) => rewards.data > 0 || rewards.cores > 0,
+    ({ rewards }) => rewards.data > 0,
   );
   let hintShown = currencyHintShownInSession;
   try {
@@ -122,16 +114,13 @@ export function createMetaBar(
     // Przy niedostępnym storage zachowujemy flagę w bieżącej sesji.
   }
   if (arrivalState.stats.runs > 0 && earnedCurrency && !hintShown) {
-    const hint = span(
-      'meta-bar__currency-hint',
-      `${text.dataHelp} ${text.coresHelp}`,
-    );
+    const hint = span('meta-bar__currency-hint', text.dataHelp);
     root.append(hint);
     currencyHintShownInSession = true;
     try {
       localStorage.setItem(CURRENCY_HINT_KEY, '1');
     } catch {
-      // Brak zapisu nie blokuje objaśnienia walut.
+      // Brak zapisu nie blokuje objaśnienia waluty.
     }
     hintTimer = setTimeout(() => hint.remove(), CURRENCY_HINT_MS);
   }
@@ -148,12 +137,10 @@ export function createMetaBar(
         ? text.xpMax
         : fill(text.xp, { current: progress.xpIntoLevel, next });
     dataValue.textContent = String(state.data);
-    coresValue.textContent = String(state.cores);
     const points = manager.freePoints;
     free.textContent = fill(text.freePoints, { count: points });
     free.dataset.active = String(points > 0);
     data.setAttribute('aria-label', `${data.textContent}. ${text.dataHelp}`);
-    cores.setAttribute('aria-label', `${cores.textContent}. ${text.coresHelp}`);
     free.setAttribute(
       'aria-label',
       `${free.textContent}. ${text.freePointsHelp}`,

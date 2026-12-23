@@ -26,8 +26,8 @@ Szron uważa akcję za zbędne ryzyko dla całego zespołu: pojmanie jednego żo
   - Śmierć Kuriera (powrót do kryjówki z zachowaniem postępu i powtórka misji).
   - Śmierć Tymona (zbyt silne obrażenia po przekroczeniu progu obezwładnienia lub brak założenia opaski w oknie czasowym, gdy implant zaczyna się przeciążać).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Odcięcie wzmacniaczy projekcji na placu* (zniszczenie dwóch masztów holograficznych zakłócających łączność przed walką z Tymonem) — nagroda: +20 Danych (propozycja do strojenia).
-  - *Ochrona cywilnych techników obsługi placu* (brak ofiar po stronie nieuzbrojonego personelu technicznego w bocznych budkach podczas strzelaniny) — nagroda: +20 Danych i +1 Rdzeń (propozycja do strojenia).
+  - *Odcięcie wzmacniaczy projekcji na placu* (zniszczenie dwóch masztów holograficznych zakłócających łączność przed walką z Tymonem) — nagroda: +20 NOX (propozycja do strojenia).
+  - *Ochrona cywilnych techników obsługi placu* (brak ofiar po stronie nieuzbrojonego personelu technicznego w bocznych budkach podczas strzelaniny) — nagroda: +30 NOX (propozycja do strojenia).
 
 ## Mapa
 
@@ -132,7 +132,7 @@ Szron uważa akcję za zbędne ryzyko dla całego zespołu: pojmanie jednego żo
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 110 Danych oraz 2 Rdzenie za ukończenie misji (plus do 40 Danych i +1 Rdzeń za cele opcjonalne).
+  - 130 NOX za ukończenie misji (plus do 50 NOX za cele opcjonalne).
   - Odblokowanie dostępu do obserwacji zaawansowanych wariantów Akordu w zapisach Bajta.
 - **Zmiany w kryjówce:**
   - **Tymon** trafia do zamkniętego magazynu pod antresolą; **Mira** przenosi swój stołek pod drzwi magazynu i spędza tam większość czasu między misjami.

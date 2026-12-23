@@ -349,8 +349,7 @@
   ],
   "rewards": {
     "firstClear": {
-      "data": 95,
-      "cores": 1
+      "data": 105
     }
   }
 }

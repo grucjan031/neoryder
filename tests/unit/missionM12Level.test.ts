@@ -178,7 +178,7 @@ it('spełnia budżety oprawy, bez zastrzeżeń audytu i z prześwitem nad świat
 });
 it('zachowuje dialogi scenariusza i oba warunki premii', () => {
   expect(mission.requires).toEqual(['m11-nadajnik']);
-  expect(mission.rewards.firstClear).toEqual({ data: 95, cores: 1 });
+  expect(mission.rewards.firstClear).toEqual({ data: 105 });
   expect(mission.bonuses).toMatchObject([
     {
       kind: 'objectiveDone',
@@ -190,7 +190,7 @@ it('zachowuje dialogi scenariusza i oba warunki premii', () => {
       kind: 'noHazardContact',
       hazards: ['flood-a', 'flood-b'],
       until: 'grodz-3',
-      reward: { cores: 1 },
+      reward: { data: 10 },
     },
   ]);
   const source = readFileSync(
@@ -402,11 +402,9 @@ it.each([false, true])(
         .poll(async () => (await store.loadMeta())?.meta.campaign.completed)
         .toContain(raw.id);
       const result = (await store.loadMeta())!.meta;
-      expect(result.cores - meta.cores).toBe(
-        progression.rewards.coresVictory + (wet ? 1 : 2),
-      );
+
       expect(result.data - meta.data).toBe(
-        progression.rewards.dataVictory + 95 + (wet ? 20 : 0),
+        progression.rewards.dataVictory + 105 + (wet ? 20 : 10),
       );
     } finally {
       scene.dispose();

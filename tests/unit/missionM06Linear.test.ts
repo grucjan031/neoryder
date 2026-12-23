@@ -385,8 +385,7 @@ it('pełne przejście pieszo: bramy, arena Brandta z zamkniętymi wrotami, serwe
   await vi.waitFor(() => expect(scene.query('screen')).toBe('summary'));
   const saved = (await store.loadMeta())!.meta;
   expect(saved.campaign.completed).toContain(ID);
-  expect(saved.data - before.data).toBeGreaterThanOrEqual(150);
-  expect(saved.cores - before.cores).toBeGreaterThanOrEqual(3);
+  expect(saved.data - before.data).toBeGreaterThanOrEqual(180);
   expect(await store.loadMission!()).toBeNull();
 });
 

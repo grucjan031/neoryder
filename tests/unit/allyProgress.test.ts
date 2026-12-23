@@ -16,7 +16,6 @@ const szron = allyDefinitions.get('szron')!;
 function richMeta() {
   const state = createStarterMetaState();
   state.data = 1000;
-  state.cores = 10;
   state.campaign.completed.push(nadia.unlock!.mission);
   return new MetaManager(state);
 }

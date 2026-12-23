@@ -8,7 +8,7 @@
 - **Trzy ścieżki rozwoju i swobodne hybrydy** — wybieraj spośród 3 wariantów ostrza, 7 broni palnych, 6 mocy Rezonansu, 44 tymczasowych implantów i 14 synergii, które zmieniają sposób prowadzenia walki.
 - **Wyprawy przez sektor Kurogane Arms** — przemierzaj generowane z ziarna (seed) mapy warstw złożone z pokoi walki, elit, sklepów oraz miejsc odpoczynku i zmierz się z bossem sektora, Dyrektorem Ochrony Oskarem Brandtem.
 - **Misje fabularne i tryby areny** — rozegraj trzy misje pierwszego aktu kampanii („Maszty”, „List przewozowy”, „Odlewnia”) albo wypróbuj trzy tryby areny („Przejęcie”, „Szturm”, „Kradzież rdzenia”) na siedmiu dużych mapach; podstawy poznasz na 11-krokowym Poligonie Iskry.
-- **Kryjówka na stacji Kamienna i trwały postęp** — między wyprawami zwiedzaj tętniącą życiem stację metra, rozmawiaj z 23 mieszkańcami, wydawaj Dane i Rdzenie w Warsztacie (z podglądem 3D i modułami broni), rozwijaj 4 drzewka talentów, zdobywaj 26 Naszywek Iskry i odblokowuj kolejne z 11 poziomów zagrożenia.
+- **Kryjówka na stacji Kamienna i trwały postęp** — między wyprawami zwiedzaj tętniącą życiem stację metra, rozmawiaj z 23 mieszkańcami, wydawaj NOX w Warsztacie (z podglądem 3D i modułami broni), rozwijaj 4 drzewka talentów, zdobywaj 26 Naszywek Iskry i odblokowuj kolejne z 11 poziomów zagrożenia.
 - **Czytelny styl Neon Noir i opcje komfortu** — wyraźne rozróżnienie zagrożeń (czerwoni wrogowie, cyjanowe ostrze, magenta Rezonansu), dynamiczna muzyka reagująca na walkę, trzy profile jakości grafiki, pełna zmiana klawiszy oraz przełącznik ograniczający błyski ekranu.
 
 ## Wymagania

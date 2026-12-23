@@ -367,7 +367,7 @@
       "label": "Zawal boczną odnogę",
       "objective": "odnoga",
       "until": "antresola",
-      "reward": { "cores": 1 }
+      "reward": { "data": 10 }
     },
     {
       "kind": "objectiveDone",
@@ -386,5 +386,5 @@
       "reward": { "data": 10 }
     }
   ],
-  "rewards": { "firstClear": { "data": 155, "cores": 2 } }
+  "rewards": { "firstClear": { "data": 175 } }
 }

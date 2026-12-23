@@ -21,12 +21,7 @@
     "unlocksPurchase": "Unlocks purchase: {item}"
   },
   "reward": {
-    "data": "{n} Data",
-    "cores": {
-      "one": "{n} Core",
-      "few": "{n} Cores",
-      "many": "{n} Cores"
-    },
+    "data": "{n} NOX",
     "join": " and "
   },
   "toast": {

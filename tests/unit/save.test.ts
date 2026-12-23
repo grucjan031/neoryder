@@ -381,11 +381,75 @@ describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
 });
 
 describe('zapis v3: meta-progres F4', () => {
+  it('migruje v10 do v11: przelicza portfel i historię na NOX, zachowując rdzenie GEN II', async () => {
+    const name = databaseName();
+    const state = createStarterMetaState();
+    state.unlocks.push('core:echo');
+    state.loadout.cores = { power: 'echo' };
+    state.savedBuilds = [
+      { id: 1, name: 'Echo', loadout: structuredClone(state.loadout) },
+    ];
+    const legacy = {
+      ...state,
+      data: 120,
+      cores: 4,
+      lastRuns: [
+        {
+          runId: 'v10:1',
+          outcome: 'victory' as const,
+          elapsedS: 300,
+          layerReached: 8,
+          threatLevel: 0,
+          rewards: { xp: 340, data: 45, cores: 2 },
+        },
+        {
+          runId: 'v10:2',
+          outcome: 'death' as const,
+          elapsedS: 10,
+          layerReached: 1,
+          threatLevel: 0,
+          rewards: { xp: 25, data: 5, cores: 0 },
+        },
+      ],
+    };
+    await rawSave(name, 'meta', {
+      saveVersion: 10,
+      createdAt: 100,
+      updatedAt: 200,
+      meta: legacy,
+    });
+    const store = createIndexedDbSaveStore(name);
+    const loaded = (await store.loadMetaStrict!())!;
+    expect(loaded).toEqual({
+      saveVersion: 11,
+      createdAt: 100,
+      updatedAt: 200,
+      meta: {
+        ...state,
+        data: 220,
+        lastRuns: legacy.lastRuns.map((record, i) => ({
+          ...record,
+          rewards: { xp: record.rewards.xp, data: i === 0 ? 95 : 5 },
+        })),
+      },
+    });
+    expect(loaded.meta).not.toHaveProperty('cores');
+    for (const record of loaded.meta.lastRuns)
+      expect(record.rewards).not.toHaveProperty('cores');
+    expect(loaded.meta.loadout.cores).toEqual({ power: 'echo' });
+    expect(loaded.meta.savedBuilds?.[0]?.loadout.cores).toEqual({
+      power: 'echo',
+    });
+    await store.saveMeta(loaded);
+    expect(await store.loadMetaStrict!()).toEqual(loaded);
+    const saved = await rawRead(name, 'meta');
+    expect(saved).toEqual(loaded);
+  });
+
   const progressed = (): MetaSave => {
     const state = createStarterMetaState();
     state.xp = 340;
-    state.data = 120;
-    state.cores = 2;
+    state.data = 170;
     state.talents = ['bladeRoot'];
     state.unlocks.push('weapon:rifle');
     state.threat = { max: 2, selected: 1 };
@@ -403,7 +467,7 @@ describe('zapis v3: meta-progres F4', () => {
         elapsedS: 812.5,
         layerReached: 8,
         threatLevel: 1,
-        rewards: { xp: 340, data: 120, cores: 2 },
+        rewards: { xp: 340, data: 170 },
       },
     ];
     state.appliedRunIds = ['seed:300'];

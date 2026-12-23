@@ -27,7 +27,7 @@ test('Pion — od kodów Masztu przez hamulec Idy do odprawy na peronie', async 
   await expect
     .poll(() => query('meta'), { timeout: LOAD_TIMEOUT })
     .toBeTruthy();
-  type Meta = { cores: number; data: number };
+  type Meta = { data: number };
   const before = (await query('meta')) as Meta;
   await command('hub open missions');
   const choice = page.locator('[data-mission="m19-pion"]');
@@ -98,9 +98,9 @@ test('Pion — od kodów Masztu przez hamulec Idy do odprawy na peronie', async 
       campaign: { completed: expect.arrayContaining(['m19-pion']) },
     });
   const after = (await query('meta')) as Meta;
-  expect(after.cores - before.cores).toBe(3 + progression.rewards.coresVictory);
+
   expect(after.data - before.data).toBeGreaterThanOrEqual(
-    120 + progression.rewards.dataVictory,
+    150 + progression.rewards.dataVictory,
   );
   await expect
     .poll(() => query('npcs'))

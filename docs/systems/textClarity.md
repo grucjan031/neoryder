@@ -5,13 +5,11 @@
 Przewodnik z `meta.pl.json.hub.guide` nazywa stację i dla pierwszej wizyty
 objaśnia wybór misji. Tablica misji rozwija wymagania do numerów i tytułów
 z definicji misji; tylko nieznana definicja pozostawia id. Po wyborze misji
-z poziomem pokazuje `rewards.firstClear`: Dane oraz opcjonalne Rdzenie
-z odmianą one/few/many. Ukończona misja pokazuje informację o odebraniu nagrody.
+z poziomem pokazuje `rewards.firstClear` w NOX (nazwa nieodmienna). Ukończona misja pokazuje informację o odebraniu nagrody.
 Teksty nagrody są w `missions.pl.json.missions.firstClear`.
 
-Objaśnienia paska meta nie zawierają stałych kwot: Dane są za ukończone pokoje,
-zabitych wrogów i zwycięstwo, z mnożnikiem Poziomu zagrożenia; Rdzenie za elity
-i zwycięstwo. Obie waluty służą trwałym odblokowaniom w Warsztacie. Punkty
+Objaśnienia paska meta nie zawierają stałych kwot: NOX jest za ukończone pokoje,
+zabitych wrogów, elity i zwycięstwo, z mnożnikiem Poziomu zagrożenia. Służy trwałym odblokowaniom w Warsztacie. Punkty
 talentów pochodzą z awansu i są wydawane w Terminalu drzewek. Źródłem reguł
 jest `computeRunRewards` i `talentPoints` w `src/progression/meta.ts`.
 
@@ -29,7 +27,7 @@ najdłuższy opis ma ok. 130 znaków. Opisy zawierają liczby z danych mocy i sy
 (koszt energii, odnowienie, zasięg, obrażenia) zapisane po polsku z przecinkiem
 dziesiętnym.
 
-Nazwy: Kredyty (sklep wyprawy, przepadają po jej końcu), Dane i Rdzenie
+Nazwy: Kredyty (sklep wyprawy, przepadają po jej końcu), NOX
 (trwałe odblokowania w warsztacie), punkty talentów (rozwój drzewek).
 Doskok zastępuje mieszane „dash/zryw”; Rezonans zastępuje skrót „REZ”.
 

@@ -7,7 +7,7 @@ strzałkę i odległość u góry na środku, pod paskiem meta. Teksty i tytuły
 pochodzą z `meta.pl.json`; reguły celu i ukrywania opisuje `hub.md`.
 Nie przechwytuje wskaźnika, strzałka dekoracyjna ma `aria-hidden`.
 
-Dane, Rdzenie i punkty talentów na pasku meta mają własne dymki z objaśnieniem
+NOX i punkty talentów na pasku meta mają własne dymki z objaśnieniem
 (hover i fokus klawiatury, `tabindex="0"`, `aria-describedby`). Gdy stacja jest
 otwarta, pasek leży nad jej warstwą. Szczegóły i jednorazowe objaśnienie po
 pierwszym runie: `hub.md`. Teksty są w `missions.pl.json.bar`.
@@ -183,9 +183,9 @@ Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.web
   `100vw − 100px`, `rotateY(10deg)` grup): oddzielne grupy w lewej górze, bez pełnej belki.
   Tożsamość (210 px, 170 px poniżej 900 px): „ISKRA // OPERATOR” 9 px, „POZIOM n” 32 px cyan, kreskowy
   pasek XP 4 px (cyan na `#00e5ff20`) i tekst „x / y XP” (11 px, `#a0b8c6`; na
-  maks. poziomie „MAX”). Obok Dane (ikona bursztyn `#ffae1a`, wartość 28 px `#ffe1a3`,
-  podkreślenie bursztyn) i Rdzenie (ikona magenta `#ff2bd6`, wartość `#ffb6f3`) z
-  etykietami 9 px „Dane:”/„Rdzenie:”. Wolne punkty: „Punkty talentów: n” (12 px; `#92a8b8`, a
+  maks. poziomie „MAX”). Obok NOX (ikona bursztyn `#ffae1a`, wartość 28 px `#ffe1a3`,
+  podkreślenie bursztyn) z
+  etykietą 9 px „NOX:”. Wolne punkty: „Punkty talentów: n” (12 px; `#92a8b8`, a
   przy n > 0 kolor `#ffcf77` i pulsowanie do krycia 0,55 w 1,6 s, romb pełny).
   Pasek odświeża się po zdarzeniach `meta_rewards`, `level_up`, `talents_changed`,
   `unlock_purchased`, `loadout_changed`, `threat_selected`.

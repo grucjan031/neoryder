@@ -8,5 +8,5 @@
   "width": 1.6,
   "damageScale": 0.6,
   "cooldown": 1.2,
-  "cost": { "data": 240, "cores": 6 }
+  "cost": { "data": 390 }
 }

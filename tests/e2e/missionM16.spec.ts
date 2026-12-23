@@ -15,7 +15,7 @@ test('Sala monitorów — eskorta, transfer planów i powrót na Kamienną', asy
       .catch(() => undefined);
   const command = (line: string) =>
     page.evaluate((k) => window.__neoryder?.command(k), line);
-  type Meta = { data: number; cores: number; stats: { kills: number } };
+  type Meta = { data: number; stats: { kills: number } };
   // Panel lil-gui w trybie debug zasłania przycisk startu misji.
   await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {
@@ -83,9 +83,9 @@ test('Sala monitorów — eskorta, transfer planów i powrót na Kamienną', asy
       campaign: { completed: expect.arrayContaining(['m16-sala-monitorow']) },
     });
   const after = (await query('meta')) as Meta;
-  expect(after.cores - before.cores).toBe(2 + rewards.rewards.coresVictory);
+
   expect(after.data - before.data).toBe(
-    95 +
+    115 +
       35 +
       rewards.rewards.dataVictory +
       (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,

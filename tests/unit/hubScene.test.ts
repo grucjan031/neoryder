@@ -855,7 +855,7 @@ it.each(['victory', 'death'] as const)(
         elapsedS: 10,
         layerReached: 1,
         threatLevel: 0,
-        rewards: { xp: 0, data: 0, cores: 0 },
+        rewards: { xp: 0, data: 0 },
       },
     ];
     await saveMetaManager(metaStore, new MetaManager(meta));

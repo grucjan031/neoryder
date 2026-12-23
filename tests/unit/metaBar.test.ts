@@ -18,7 +18,6 @@ it('objaśnia waluty i punkty dymkiem dostępnym z klawiatury', () => {
   bar.refresh();
   for (const [selector, help] of [
     ['[data-stat=data]', textData.bar.dataHelp],
-    ['[data-stat=cores]', textData.bar.coresHelp],
     ['.meta-bar__free', textData.bar.freePointsHelp],
   ]) {
     const node = bar.root.querySelector<HTMLElement>(selector!)!;
@@ -52,7 +51,7 @@ function setup(state = createStarterMetaState()) {
   return { bus, manager, bar, text };
 }
 
-function rewardedState(data: number, cores: number) {
+function rewardedState(data: number) {
   const state = createStarterMetaState();
   state.stats.runs = 1;
   state.lastRuns = [
@@ -62,54 +61,51 @@ function rewardedState(data: number, cores: number) {
       elapsedS: 10,
       layerReached: 1,
       threatLevel: 0,
-      rewards: { xp: 0, data, cores },
+      rewards: { xp: 0, data },
     },
   ];
   return state;
 }
 
-it.each([
-  [1, 0],
-  [0, 1],
-])('pokazuje objaśnienie raz na 6 s po nagrodzie %i/%i', (data, cores) => {
-  vi.useFakeTimers();
-  const state = rewardedState(data!, cores!);
-  const { bar } = setup(state);
-  const hint = bar.root.querySelector('.meta-bar__currency-hint')!;
-  expect(hint.textContent).toContain(textData.bar.dataHelp);
-  expect(hint.textContent).toContain(textData.bar.coresHelp);
-  expect(localStorage.getItem('neoryder.ui.currencyHint')).toBe('1');
-  vi.advanceTimersByTime(5999);
-  expect(hint.isConnected).toBe(true);
-  vi.advanceTimersByTime(1);
-  expect(hint.isConnected).toBe(false);
-  bar.refresh();
-  expect(bar.root.querySelector('.meta-bar__currency-hint')).toBeNull();
-  expect(
-    setup(state).bar.root.querySelector('.meta-bar__currency-hint'),
-  ).toBeNull();
-});
+it.each([1, 10])(
+  'pokazuje objaśnienie raz na 6 s po nagrodzie %i NOX',
+  (data) => {
+    vi.useFakeTimers();
+    const state = rewardedState(data);
+    const { bar } = setup(state);
+    const hint = bar.root.querySelector('.meta-bar__currency-hint')!;
+    expect(hint.textContent).toContain(textData.bar.dataHelp);
+    expect(localStorage.getItem('neoryder.ui.currencyHint')).toBe('1');
+    vi.advanceTimersByTime(5999);
+    expect(hint.isConnected).toBe(true);
+    vi.advanceTimersByTime(1);
+    expect(hint.isConnected).toBe(false);
+    bar.refresh();
+    expect(bar.root.querySelector('.meta-bar__currency-hint')).toBeNull();
+    expect(
+      setup(state).bar.root.querySelector('.meta-bar__currency-hint'),
+    ).toBeNull();
+  },
+);
 
 it('nie pokazuje objaśnienia przed runem ani po runie bez nagrody walutowej', () => {
   expect(setup().bar.root.querySelector('.meta-bar__currency-hint')).toBeNull();
   expect(
-    setup(rewardedState(0, 0)).bar.root.querySelector(
-      '.meta-bar__currency-hint',
-    ),
+    setup(rewardedState(0)).bar.root.querySelector('.meta-bar__currency-hint'),
   ).toBeNull();
   expect(localStorage.getItem('neoryder.ui.currencyHint')).toBeNull();
 });
 
 it('dispose usuwa timer objaśnienia', () => {
   vi.useFakeTimers();
-  const { bar } = setup(rewardedState(1, 0));
+  const { bar } = setup(rewardedState(1));
   const withHint = vi.getTimerCount();
   expect(withHint).toBeGreaterThan(0);
   bar.dispose();
   expect(vi.getTimerCount()).toBe(withHint - 1);
 });
 
-it('pokazuje poziom, doświadczenie, Dane, Rdzenie i wolne punkty ze stanu meta', () => {
+it('pokazuje poziom, doświadczenie, NOX i wolne punkty ze stanu meta', () => {
   const { manager, bar, text } = setup();
   expect(text('.meta-bar__operator')).toBe('ISKRA // OPERATOR');
   expect(bar.root.dataset.debug).toBe('true');
@@ -117,8 +113,7 @@ it('pokazuje poziom, doświadczenie, Dane, Rdzenie i wolne punkty ze stanu meta'
   expect(text('.meta-bar__xp-text')).toBe(
     `0 / ${manager.xpProgress.xpForNext} XP`,
   );
-  expect(text('[data-stat=data]')).toBe(`Dane: ${manager.state.data}`);
-  expect(text('[data-stat=cores]')).toBe(`Rdzenie: ${manager.state.cores}`);
+  expect(text('[data-stat=data]')).toBe(`NOX: ${manager.state.data}`);
   expect(text('.meta-bar__free')).toBe(
     `Punkty talentów: ${manager.freePoints}`,
   );
@@ -150,13 +145,11 @@ it('na limicie poziomu pokazuje MAX i pełny pasek', () => {
   ).toBe('100%');
 });
 
-it('refresh() czyta Dane i Rdzenie, a dispose zdejmuje nasłuch i DOM', () => {
+it('refresh() czyta NOX, a dispose zdejmuje nasłuch i DOM', () => {
   const { bus, manager, bar, text } = setup();
   manager.debugAddData(42);
-  manager.debugAddCores(3);
   bar.refresh();
-  expect(text('[data-stat=data]')).toBe('Dane: 42');
-  expect(text('[data-stat=cores]')).toBe('Rdzenie: 3');
+  expect(text('[data-stat=data]')).toBe('NOX: 42');
   bar.dispose();
   active.pop();
   expect(document.querySelector('.meta-bar')).toBeNull();

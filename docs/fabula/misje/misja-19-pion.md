@@ -26,8 +26,8 @@ Ida schodzi razem z Kurierem w okolice dolnej hali fundamentów w Hutach. Choć 
   - Śmierć Kuriera (upadek w przepaść szybu lub z kratownicy cofa gracza z utratą części zdrowia na krawędź platformy, dopóki ma punkty życia; zejście zdrowia do zera oznacza porażkę runu).
   - Przeciążenie i zniszczenie konsoli napędu windy w trakcie fazy jazdy (platforma ma własną wytrzymałość systemu sterowania w Fazie 1 i 2; w Fazie 3 hamulec przejmuje Ida).
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Utrzymanie integralności pierwszej i drugiej platformy powyżej 75% wytrzymałości* — nagroda: +30 Danych.
-  - *Zrzucenie lub zestrzelenie trzech snajperów z wież bocznych podczas przejścia zewnętrznego (Warstwa 5)* — nagroda: +25 Danych.
+  - *Utrzymanie integralności pierwszej i drugiej platformy powyżej 75% wytrzymałości* — nagroda: +30 NOX.
+  - *Zrzucenie lub zestrzelenie trzech snajperów z wież bocznych podczas przejścia zewnętrznego (Warstwa 5)* — nagroda: +25 NOX.
 
 ## Mapa
 
@@ -125,7 +125,7 @@ Ida schodzi razem z Kurierem w okolice dolnej hali fundamentów w Hutach. Choć 
 ## Nagrody i konsekwencje
 
 - **Propozycje nagród (do strojenia w F5):**
-  - 120 Danych oraz 3 Rdzenie za ukończenie misji (plus do 55 Danych z celów opcjonalnych).
+  - 150 NOX za ukończenie misji (plus do 55 NOX z celów opcjonalnych).
   - Odblokowanie ulepszenia stabilności lub kosztu użycia mocy w powietrzu / podczas parowania strzałów snajperskich.
 - **Zmiany w kryjówce:**
   - Ida wraca z fundamentów Hut zmęczona, ale przytomna; siedzi na peronie A i nie towarzyszy już w kolejnej misji terenowej, szykując siły.

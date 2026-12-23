@@ -136,7 +136,6 @@ test('M01: debug start, checkpoint, śmierć, wznowienie i jednokrotny bonus', a
   const ordinary = {
     xp: progression.rewards.xpVictory,
     data: progression.rewards.dataVictory + progression.rewards.dataPerKill,
-    cores: progression.rewards.coresVictory,
   };
   // Naszywki Iskry mogą dodać własną nagrodę poza zwykłymi nagrodami i firstClear.
   await expect

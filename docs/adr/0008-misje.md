@@ -38,7 +38,7 @@ interface MissionDefinition {
   briefing: DialogueLine[];
   debrief: DialogueLine[];
   radio: { trigger: RadioTrigger; lines: DialogueLine[] }[];
-  rewards: { firstClear: { data: number; cores?: number } };
+  rewards: { firstClear: { data: number } };
   splashAct?: 1 | 2 | 3 | 4; // akt splashy odblokowany po ukończeniu
 }
 interface DialogueLine {

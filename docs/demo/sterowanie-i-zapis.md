@@ -39,7 +39,7 @@ Gra zapisuje postępy **automatycznie i lokalnie w Twojej przeglądarce** — ni
 ### Co i gdzie jest zapisywane
 
 1. **Baza przeglądarki (IndexedDB)** przechowuje oddzielnie trzy rodzaje danych:
-   - **Postęp stały:** poziom postaci, doświadczenie, waluty (Dane i Rdzenie), wykupione talenty, odblokowania w warsztacie, ustawiony ekwipunek i moduły, odblokowany i wybrany Poziom zagrożenia, statystyki, ukończone misje fabularne oraz zdobyte Naszywki Iskry.
+   - **Postęp stały:** poziom postaci, doświadczenie, waluta (NOX), wykupione talenty, odblokowania w warsztacie, ustawiony ekwipunek i moduły, odblokowany i wybrany Poziom zagrożenia, statystyki, ukończone misje fabularne oraz zdobyte Naszywki Iskry.
    - **Bieżący run:** aktywna mapa sektora, ziarno (seed), zdrowie, kredyty, implanty i stan rozliczenia nagrody po zakończeniu runu. Zapis następuje automatycznie przy wejściu na mapę sektora, zdobyciu implantu, zakupie w sklepie, zmianie liczby kredytów oraz na końcu runu.
    - **Punkt kontrolny misji:** w misjach liniowych zapisuje ostatnio osiągnięty punkt kontrolny oraz ukończone cele.
 2. **Pamięć lokalna (`localStorage`)** przechowuje Twoje ustawienia: przypisania klawiszy, czułość myszy, odwrócenie osi Y, pole widzenia (FOV), głośność, jakość grafiki, wstrząsy kamery, błyski ekranu oraz poziom trudności.

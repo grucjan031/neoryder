@@ -46,8 +46,7 @@
     "factory": "Fabryczny",
     "equip": "Załóż",
     "equipped": "Założony",
-    "buyData": "Kup — {n} Danych",
-    "buyCores": "Kup — {n} Rdzenie",
+    "buyData": "Kup — {n} NOX",
     "achievement": "Za naszywkę: {title}",
     "preview": "Przymierz: {name}",
     "rarity": {
@@ -70,8 +69,7 @@
     "buy": "Kup",
     "requiredLevel": "Wymagany poziom {level}",
     "notEnough": {
-      "data": "Za mało Danych",
-      "cores": "Za mało Rdzeni"
+      "data": "Za mało NOX"
     },
     "groups": {
       "weapon": "Bronie",
@@ -84,13 +82,11 @@
     }
   },
   "header": {
-    "data": "Dane",
-    "cores": "Rdzenie",
+    "data": "NOX",
     "level": "Poziom"
   },
   "currency": {
-    "data": "Dane",
-    "cores": "Rdzenie"
+    "data": "NOX"
   },
   "preview": {
     "title": "Podgląd broni",
