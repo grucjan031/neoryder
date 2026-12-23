@@ -2,11 +2,13 @@
 // tekstury, Tablica Śledcza „Iskra”, 12 Easter Eggów, 5 zagrożeń środowiskowych,
 // szyldy, oświetlenie i 20 punktów spawnu na 3 kondygnacjach.
 import { Box3, Euler, Matrix4, Ray, Vector3 } from 'three';
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 import {
   COLOR,
   PI,
   Q,
   R,
+  ROOMS,
   Y_B,
   Y_L0,
   Y_L1,
@@ -127,7 +129,7 @@ function decalsAndEasterEggs(k) {
   // Monogramy podłogowe `res_kurogane_villa_crest` w Holu R1, Salonie R2, Biurze R8 i Winiarni R14.
   for (const [x, y, z, size] of [
     [0, Y_L0, 10.8, 2.6],
-    [-2.0, Y_L0, -11.5, 2.8],
+    [0, Y_L0, 1.6, 2.8],
     [0, Y_L1, -22.2, 2.4],
     [0, Y_B, 21.0, 2.4],
   ]) {
@@ -387,11 +389,29 @@ function signage(k) {
   };
   const artwork = (x, y, z, w, yaw, depth) =>
     plated('res_art_neon_forest', x, y, z, w, yaw, depth);
+  // Złoty parawan z panterami (3:2) na pełnej płycie.
+  const byobu = (x, y, z, yaw, w, thickness) => {
+    const h = (w * 2) / 3,
+      s = Math.sin(yaw),
+      c = Math.cos(yaw);
+    box(
+      k,
+      x - (s * thickness) / 2,
+      y,
+      z - (c * thickness) / 2,
+      Math.abs(c) * (w + 0.12) + Math.abs(s) * thickness,
+      h + 0.12,
+      Math.abs(s) * (w + 0.12) + Math.abs(c) * thickness,
+      'trim',
+      { walkable: false },
+    );
+    wallArt(k, 'run7_byobu', x, y, z, w, h, yaw);
+  };
   neon('res_villa_kuroyama', 0, Y_L0 + 4.15, 4.2, 2.4, 0);
   neon('res_villa_kuroyama', 0, Y_L0 + 4.15, 3.8, 2.4, PI);
-  artwork(-7.5, Y_L0 + 2.34, 3.512, 2.8, PI, 0.034);
+  byobu(-7.5, Y_L0 + 2.34, 3.512, PI, 3.0, 0.034);
   artwork(7.5, Y_L0 + 2.34, 3.512, 2.8, PI, 0.034);
-  artwork(-16.488, Y_L0 + 2.3, -3.5, 2.6, -Q, 0.044);
+  byobu(-16.488, Y_L0 + 2.1, -3.5, -Q, 3.3, 0.044);
   artwork(-9.69, Y_L0 + 2.15, 6.0, 2.4, Q, 0.069);
   artwork(-20.5, Y_L1 + 2.15, -30.335, 2.8, PI, 0.094);
   neon('res_winter_pool', 12.0, Y_L1 + 3.62, -30.2, 2.1, PI);
@@ -505,7 +525,8 @@ function lights(k) {
   for (const entry of [
     [-4, 11, 4.8, C.warm, 18, 13],
     [-9.5, -13, 9.6, C.amber, 18, 13],
-    [0, -16.3, 4.4, C.blue, 18, 14],
+    [-1.2, -10.6, 9.6, C.warm, 34, 13],
+    [3.4, -16.3, 4.4, C.blue, 18, 14],
     [-23, -12, 4.8, C.warm, 18, 13],
     [23, -7, 4.8, C.blue, 22, 15],
     [23, -15, 4.8, C.green, 16, 12],
@@ -555,4 +576,158 @@ export function dress(k, placer) {
   decalsAndEasterEggs(k);
   signage(k);
   lights(k);
+}
+
+/** Kamienna pantera w salonie oraz sosny w salonie, pawilonie basenu i na dachu piwnicy. */
+export function garden(k, p) {
+  const [px, pz] = [-1.2, -12.7];
+  p.reserve(R(px - 1.3, px + 1.3, pz - 2, pz + 2), Y_L0);
+  k.deco('run7_panther', px, Y_L0, pz, 0);
+  box(k, px, 0.42, pz, 2.4, 0.84, 3.7, 'concrete', {
+    visible: false,
+    walkable: false,
+  });
+  box(k, px, 1.45, pz, 0.9, 1.2, 3.2, 'concrete', {
+    visible: false,
+    walkable: false,
+  });
+  // Rozstawiony złoty parawan za panterą: widać go od progu salonu.
+  p.reserve(R(px - 2.7, px + 2.7, -15.4, -14.9), Y_L0);
+  box(k, px, 1.75, -15.15, 5.1, 3.44, 0.16, 'trim', { walkable: false });
+  wallArt(k, 'run7_byobu', px, 1.8, -15.07, 4.8, 3.2, 0);
+  wallArt(k, 'run7_byobu', px, 1.8, -15.23, 4.8, 3.2, PI);
+  for (const side of [-1, 1]) {
+    box(k, px + side * 1.9, 0.08, -13.4, 0.9, 0.12, 0.2, 'light_panel', {
+      walkable: false,
+    });
+  }
+  const pine = (x, y, z, yaw, scale = 1) => {
+    p.reserve(R(x - scale, x + scale, z - scale, z + scale), y);
+    k.deco('run7_pine', x, y, z, yaw, scale);
+    box(
+      k,
+      x,
+      y + 0.3 * scale,
+      z,
+      1.9 * scale,
+      0.6 * scale,
+      1.9 * scale,
+      'concrete',
+      {
+        visible: false,
+        walkable: false,
+      },
+    );
+    box(k, x, y + 1.5 * scale, z, 0.5 * scale, 2 * scale, 0.5 * scale, 'wood', {
+      visible: false,
+      walkable: false,
+    });
+  };
+  pine(4.6, Y_L0, -1.4, 0.6, 0.8);
+  pine(14, Y_L1, -35.4, 2.4, 0.9);
+  // Ogród na dachu piwnicy widać z holu, klatek i galerii.
+  for (const [x, z, yaw, s] of [
+    [-13.5, 20.5, 0.4, 1.25],
+    [13.5, 21, 2.2, 1.25],
+    [-3, 27.5, 1.2, 1.1],
+    [3.2, 21.5, 3.4, 1],
+    [-21, 27, 2.9, 1.3],
+    [21, 27.5, 5, 1.3],
+  ])
+    k.deco('run7_pine', x, 0.4, z, yaw, s);
+}
+
+/** Prąd w basenie i skrytka Pułkownika za regałem obok tablicy śledczej. */
+export function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        id: 'pool-current',
+        prompt: 'poolCurrent',
+        mode: 'repeat',
+        holdS: 5,
+        cooldownS: 20,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(16.335, Y_L0 + 1.4, -10.6),
+            yaw: Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'electric',
+            position: vec(23, Y_L0 + 0.5, -7),
+            size: vec(5.6, 1.6, 13.4),
+            durationS: 5,
+          },
+        ],
+      },
+      {
+        id: 'vane-safe',
+        prompt: 'vaneSafe',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'button',
+            position: vec(2.05, Y_L1 + 1.4, -29.74),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            from: vec(3.4, Y_L1 + 1.11, -29.2),
+            to: vec(4.8, Y_L1 + 1.11, -29.2),
+            size: vec(1.9, 2.22, 0.5),
+            model: 'res_decor_shelf',
+            moveS: 1.4,
+          },
+          { kind: 'supply', heal: true, energy: true },
+          { kind: 'message', text: 'vaneSafe' },
+        ],
+      },
+    ],
+  });
+}
+
+/** Wnęki tokonoma, zbroje, trofea i regały z winem na wolnych odcinkach pełnych ścian. */
+export function panelling(k) {
+  const seen = obstacles(k);
+  const names = (...ids) => ids.map((n) => `run7_wall_${n}`);
+  for (const [id, y, modules, skip = ''] of [
+    ['R1', Y_L0, names('scroll', 'armor')],
+    ['R2', Y_L0, names('armor', 'scroll', 'shoji')],
+    ['R3', Y_L0, names('wine', 'shoji')],
+    ['R4', Y_L0, names('wine')],
+    ['R5', Y_L0, names('shoji')],
+    ['R6', Y_L0, names('trophies')],
+    ['R7', Y_L0, names('armor')],
+    ['R8', Y_L1, names('trophies', 'scroll', 'armor')],
+    ['R9', Y_L1, names('scroll', 'shoji')],
+    ['R10', Y_L1, names('trophies', 'armor')],
+    ['R11', Y_L1, names('shoji', 'scroll')],
+    ['R12', Y_L1, names('shoji')],
+    ['R14', Y_B, names('wine'), 's'],
+    ['R15', Y_B, names('armor')],
+  ]) {
+    const { minX, maxX, minZ, maxZ } = ROOMS[id];
+    const n = dressWalls(
+      k,
+      { r: [minX, maxX, minZ, maxZ], y, inset: 0.34 },
+      modules,
+      {
+        width: 3.02,
+        height: 3.3,
+        depth: 0.55,
+        skip,
+        seen,
+        reach: 0.3,
+      },
+    );
+    if (process.env.MAP_DEBUG) console.log(id, n);
+  }
 }

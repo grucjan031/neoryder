@@ -22,6 +22,8 @@ Wysokie piętro Kurogane Arms w nocnej blokadzie. Budynek chroni lokatorów tak 
 | Techniczne | x −18…−8, z 8…20 | 3,6 m | serwery, agregat, gniazdo dronów i zapasowe jaskółki |
 | Biuro OKO DOMOWE | x 18…30, z 8…20 | 3,6 m | ściana ekranów, konsola, dokumenty |
 
+**Moduły zaplecza:** kawalerka, siłownia, pomieszczenie techniczne, biuro i remont mają własne zabudowy ścian (`run24_wall_flat`, `_gym`, `_tech`, `_files`; funkcja `dressRooms`). Dwa moduły `run24_wall_flat` plecami do siebie dzielą kawalerkę na sypialnię i kuchnię.
+
 ## Elementy interaktywne
 | id | Gdzie | Działanie |
 |---|---|---|

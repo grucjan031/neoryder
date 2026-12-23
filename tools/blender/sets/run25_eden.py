@@ -306,5 +306,77 @@ def run25_steps(r):
         rod(r, "porecz", (-run/2, rise+.52, z), (run/2, .52, z), .018, STEEL, 6)
 
 
+def tank(r, glow):
+    # Wspólna obudowa zbiornika: cokół, pierścienie światła, przezroczysty walec i pokrywa z przewodami.
+    form(r, "cokol", 0, 0, [(0, .74, .74, 0), (.12, .75, .75, 0), (.42, .7, .7, 0), (.5, .62, .62, 0)], FRAME, 20)
+    form(r, "pokrywa", 0, 0, [(3.02, .62, .62, 0), (3.1, .72, .72, 0), (3.34, .74, .74, 0), (3.44, .5, .5, 0)], FRAME, 20)
+    for y in (.5, 3.0):
+        wire(r, ringpts(0, y, 0, .62, n=28), .035, glow, 6)
+        rod(r, "lampa", (0, y+(.005 if y < 1 else -.02), 0), (0, y+(.02 if y < 1 else -.005), 0), .5, glow, 20)
+    form(r, "szklo", 0, 0, [(.5, .6, .6, 0), (3.02, .6, .6, 0)], GLASS, 24)
+    for i in range(4):
+        a = tau*i/4+pi/4
+        rod(r, "slupek", (.66*cos(a), .4, .66*sin(a)), (.66*cos(a), 3.1, .66*sin(a)), .035, STEEL, 7)
+    box(r, "panel", 0, .26, .74, .4, .2, .05, STEEL, .02)
+    box(r, "ekran", 0, .27, .77, .3, .1, .01, glow)
+    for s in (-1, 1):
+        wire(r, [(s*.3, 3.4, -.1), (s*.36, 3.52, -.3), (s*.2, 3.5, -.6), (s*.3, 3.1, -.74)], .05, STEEL, 7)
+    for i in range(9):
+        a, y = i*2.4, .8+.24*i
+        rod(r, "babel", (.42*cos(a), y, .42*sin(a)), (.42*cos(a), y+.04, .42*sin(a)), .025, WHITE, 6)
+
+
+@model(9000, (.4, .15, 1))
+def run25_tank_sleeper(r):
+    # Śpiący humanoid zawieszony w płynie, skulony, podpięty do pokrywy, z pędami na ramionach.
+    tank(r, AMBER)
+    skin, vein = "mat_bio_white", "mat_bio_leaf_lime"
+    form(r, "tors", 0, 0, [(1.42, .15, .12, 0), (1.62, .17, .13, 0), (1.95, .23, .15, 0), (2.1, .2, .12, 0), (2.18, .08, .08, 0)], skin, 12)
+    form(r, "glowa", 0, .07, [(2.16, .08, .09, 0), (2.26, .13, .15, 0), (2.42, .14, .17, 0), (2.54, .06, .08, 0)], skin, 12)
+    for s in (-1, 1):
+        wire(r, [(s*.2, 2.04, 0), (s*.32, 1.76, .1), (s*.16, 1.56, .3), (s*.03, 1.66, .34)], .055, skin, 8)
+        wire(r, [(s*.09, 1.46, 0), (s*.17, 1.3, .32), (s*.13, .98, .1), (s*.11, .84, .22)], .075, skin, 8)
+        wire(r, [(s*.2, 2.06, .02), (s*.34, 1.9, .14), (s*.26, 1.62, .28)], .014, vein, 5)
+        rod(r, "oko", (s*.055, 2.33, .2), (s*.055, 2.33, .235), .02, AMBER, 7)
+        wire(r, [(s*.05, 2.5, .02), (s*.16, 2.72, -.06), (s*.1, 3.0, 0)], .022, STEEL, 6)
+    for i in range(5):
+        wire(r, [(0, 1.5+i*.13, -.12), (.1*(-1)**i, 1.55+i*.13, -.26), (.2*(-1)**i, 1.7+i*.14, -.3)], .016, vein, 5)
+
+
+@model(9000, (.4, .15, 1))
+def run25_tank_bloom(r):
+    # Kwiat wyhodowany w płynie: skręcona łodyga, liście, kielich z pręcikami i korzenie.
+    tank(r, GREEN)
+    stem = [(0, .52, 0), (.12, .9, .05), (-.1, 1.3, .08), (.08, 1.7, -.05), (0, 2.1, 0)]
+    wire(r, stem, .06, "mat_bio_leaf_dark", 8)
+    for i in range(6):
+        a = i*1.1
+        wire(r, [(0, .6, 0), (.25*cos(a), .7, .25*sin(a)), (.42*cos(a), .54, .42*sin(a))], .028, "mat_bio_trunk", 6)
+    for i in range(8):
+        a, y = i*2.4, .85+i*.15
+        wire(r, [(0, y, 0), (.2*cos(a), y+.12, .2*sin(a)), (.44*cos(a), y-.02, .44*sin(a))], .018, "mat_bio_leaf_dark", 5)
+        form(r, "lisc", .34*cos(a), .34*sin(a), [(y-.02, .04, .03, 0), (y+.07, .13, .05, 0), (y+.2, .02, .02, 0)], ("mat_bio_leaf", "mat_bio_leaf_lime")[i % 2], 8)
+    for i in range(7):
+        a = tau*i/7
+        wire(r, [(.03*cos(a), 2.1, .03*sin(a)), (.22*cos(a), 2.24, .22*sin(a)), (.4*cos(a), 2.52, .4*sin(a)), (.46*cos(a), 2.44, .46*sin(a))], .06, "mat_bio_petal", 6)
+        wire(r, [(0, 2.12, 0), (.1*cos(a+.4), 2.4, .1*sin(a+.4)), (.16*cos(a+.4), 2.62, .16*sin(a+.4))], .014, "mat_bio_petal_gold", 5)
+        rod(r, "pylnik", (.16*cos(a+.4), 2.6, .16*sin(a+.4)), (.16*cos(a+.4), 2.67, .16*sin(a+.4)), .035, AMBER, 7)
+    form(r, "serce", 0, 0, [(2.08, .1, .1, 0), (2.2, .13, .13, 0), (2.34, .04, .04, 0)], AMBER, 10)
+
+
+@model(9000, (.4, .15, 1))
+def run25_tank_jelly(r):
+    # Kolonia dzwonów z długimi parzydełkami.
+    tank(r, BLUE)
+    for n, (x, z, y, q, m, core) in enumerate((( -.08, .05, 2.3, .34, "mat_bio_petal", VIOLET), (.2, -.12, 1.55, .24, "mat_bio_leaf_blue", GREEN), (-.22, .14, 1.05, .18, "mat_bio_petal", BLUE))):
+        form(r, "dzwon", x, z, [(y, q, q, 0), (y+q*.3, q*1.02, q*1.02, 0), (y+q*.75, q*.78, q*.78, 0), (y+q*1.05, q*.3, q*.3, 0)], m, 16)
+        form(r, "jadro", x, z, [(y-.05, q*.3, q*.3, 0), (y, q*.5, q*.5, 0), (y+.03, q*.2, q*.2, 0)], core, 10)
+        wire(r, ringpts(x, y, z, q, n=20), .014, core, 5)
+        for i in range(9):
+            a = tau*i/9+n
+            long = q*(1.5+.7*(i % 3))
+            wire(r, [(x+q*.8*cos(a), y, z+q*.8*sin(a)), (x+q*.6*cos(a+.5), y-long*.35, z+q*.6*sin(a+.5)), (x+q*.8*cos(a+.2), y-long*.7, z+q*.8*sin(a+.2)), (x+q*.5*cos(a+.6), y-long, z+q*.5*sin(a+.6))], .011, m if i % 2 else core, 4)
+
+
 if __name__ == "__main__":
     main("run25")

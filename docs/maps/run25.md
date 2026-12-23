@@ -5,6 +5,8 @@ Tajny kompleks Kurogane Arms do eksperymentów na organizmach żywych, częścio
 ## Pomysł po przebudowie (XII 2026): organizm matka
 Pośrodku holu stoi rozsadzony zbiornik, z którego wyrósł **organizm matka** (`run25_heart`): bulwiasty pień ze świecącymi strąkami, mięsożerny kwiat pod stropem i korzenie przelewające się przez cokół. Od niego rozchodzi się zieleń: moduły ścian laboratoriów są całe, potem rozerwane od środka (`run25_wall_broken`), a szklarnia ma żywe ściany z mchu i paproci. Zestaw modeli: `tools/blender/sets/run25_eden.py`; tekstury `run25_*`: `tools/textures/mapA.py`.
 
+**Zbiorniki:** `run25_tank_sleeper` (śpiący humanoid), `run25_tank_bloom` (kwiat w płynie) i `run25_tank_jelly` (kolonia dzwonów) mają przezroczyste szkło. Zastąpiły `brc_tank*`, których nieprzezroczysta woda zasłaniała okazy.
+
 ## Elementy interaktywne
 | id | Gdzie | Działanie |
 |---|---|---|

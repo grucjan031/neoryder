@@ -81,17 +81,17 @@ def boss2_magnet(r):
 
 @model(4000, (.6, .4, 1))
 def boss2_wreck(r):
-    # Prasowany wrak pod magnesem: środek bryły w (0;0;0), 3,6 × 1,5 × 1,9 m.
-    chunk(r, "nadwozie", (0, -.2, 0), (3.6, .75, 1.8), (0, 0, 3), OLIVE)
-    loft(r, "kabina", [[(-1.0, .15, z), (.9, .15, z), (.55, .72, z*.85), (-.65, .68, z*.85)] for z in (-.82, .82)], INK)
+    # Prasowany wrak pod magnesem: spód bryły w y = 0, 3,6 × 1,5 × 1,9 m.
+    chunk(r, "nadwozie", (0, .6, 0), (3.6, .75, 1.8), (0, 0, 3), OLIVE)
+    loft(r, "kabina", [[(-1.0, .95, z), (.9, .95, z), (.55, 1.52, z*.85), (-.65, 1.48, z*.85)] for z in (-.82, .82)], INK)
     for x in (-1.15, 1.15):
         for s in SIDES:
-            rod(r, "kolo", (x, -.45, s*.72), (x, -.45, s*.95), .34, INK, 12)
-            rod(r, "felga", (x, -.45, s*.95), (x, -.45, s*.965), .18, STEEL, 10)
+            rod(r, "kolo", (x, .35, s*.72), (x, .35, s*.95), .34, INK, 12)
+            rod(r, "felga", (x, .35, s*.95), (x, .35, s*.965), .18, STEEL, 10)
     for s in SIDES:
-        box(r, "lampa", 1.8, -.1, s*.6, .06, .16, .3, AMBER)
-        beam(r, "pas", (-1.7, -.02, s*.915), (1.7, .08, s*.915), .1, .02, BRASS)
-    chunk(r, "maska", (1.25, .22, .1), (1.0, .05, 1.5), (0, 6, 16), SAND)
+        box(r, "lampa", 1.8, .7, s*.6, .06, .16, .3, AMBER)
+        beam(r, "pas", (-1.7, .78, s*.915), (1.7, .88, s*.915), .1, .02, BRASS)
+    chunk(r, "maska", (1.25, 1.02, .1), (1.0, .05, 1.5), (0, 6, 16), SAND)
 
 
 @model(9000, (.3, .2, 1))

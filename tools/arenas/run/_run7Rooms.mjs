@@ -9,6 +9,7 @@ import {
   MAT_BUNKER,
   MAT_CONCRETE,
   MAT_MARBLE,
+  MAT_TATAMI,
   MAT_WALNUT,
   PI,
   Q,
@@ -96,9 +97,8 @@ function buildRoomR1(k, p) {
   p.prop('res_ficus_planter', -9.1, 13.6, Y_L0, 1);
 
   // Wschodnia strefa konsoli wejściowej i foyer (poza wejściem R7 Z ∈ [8, 12] i Klatką #2 X ∈ [5.2, 8.4], Z = 16).
-  p.prop('res_coat_closet', 7.6, 4.7, Y_L0, 0);
-  p.prop('res_foyer_console', 7.6, 6.7, Y_L0);
-  p.prop('res_decor_shelf', 9.4, 5.4, Y_L0, -1);
+  p.prop('res_coat_closet', 8.85, 4.7, Y_L0, 0);
+  p.prop('res_foyer_console', 9.35, 6.3, Y_L0, -1);
   p.prop('res_abstract_sculpture', 7.7, 12.7, Y_L0);
   p.prop('res_bonsai_pedestal', 5.2, 6.5, Y_L0, 0);
   p.prop('res_lounge_armchair', 3.6, 11.6, Y_L0, -1);
@@ -136,12 +136,10 @@ function buildRoomR2(k, p) {
   // Wschodnia sekcja wypoczynkowa naprzeciw kominka (poza spawnem #2 (8, 0, -5)).
   p.prop('res_lounge_armchair', 4.6, -5.0, Y_L0, -1);
   p.prop('res_lounge_armchair', 4.6, -8.2, Y_L0, 0);
-  p.prop('res_bonsai_pedestal', 4.6, -1.6, Y_L0, 0);
 
   // 3. Strefa muzyczna NW przy przeszkleniu na las: Fortepian Holograficzny `res_grand_piano_holo`
   // (X = -6.2, Z = -13.8 — poza spawnem #3 (-10, 0, -15)).
   p.prop('res_grand_piano_holo', -6.2, -13.8, Y_L0, 0);
-  p.prop('res_bonsai_pedestal', -1.5, -13.5, Y_L0, 0);
   p.prop('res_ficus_planter', -10.2, -11.5, Y_L0, 0);
 
   // 4. Strefa Barku Whisky i Cygar NE (poza spawnem #4 (9, 0, -14)):
@@ -154,6 +152,7 @@ function buildRoomR2(k, p) {
   p.prop('res_side_table', -9.2, -6.8, Y_L0);
   arcLamp(k, p, -10.4, -8.5, Y_L0, 1);
   p.prop('res_wine_rack_wall', 9.2, -10.85, Y_L0, 0);
+  p.prop('res_abstract_sculpture', 10.8, -4.6, Y_L0);
   p.prop('res_ficus_planter', 5.2, -14.2, Y_L0, 0);
 
   // 5. Zabudowa pod spocznikami i wyższymi biegami Klatek Schodowych #3 i #4 (Z ∈ [-9.8, -5.0], wys. 1.9 m)
@@ -189,10 +188,11 @@ function buildRoomR2(k, p) {
   p.prop('res_side_table', 8.2, -17.2, Y_L1);
   deco(k, 'res_table_lamp', 8.2, Y_L1 + 0.57, -17.2);
 
-  p.prop('res_lounge_armchair', -13.0, 2.8, Y_L1, 2);
-  p.prop('res_coffee_table_marble', -11.2, 1.0, Y_L1, 1);
-  p.prop('res_lounge_armchair', 13.0, 2.8, Y_L1, 2);
-  p.prop('res_coffee_table_marble', 11.2, 1.0, Y_L1, -1);
+  // Narożniki galerii zostają otwarte, żeby wrogowie mogli dojść do balustrady.
+  for (const side of [-1, 1]) {
+    p.prop('res_lounge_armchair', side * 15.05, 2.9, Y_L1, 2);
+    p.prop('res_ficus_planter', side * 15.1, 0.9, Y_L1, 0);
+  }
 
   // 7. Oprawy sufitowe pod wysokim stropem Salonu (y = 9.60 m) i pod płytą Antresoli (y = 4.40 m).
   for (const x of [-5.0, 5.0]) chandelierLinear(k, x, Y_SALON_CEIL, -7, 0);
@@ -246,7 +246,7 @@ function buildRoomR4(k, p) {
 
   // Ciągi zabudowy kuchennej, ekspresy i zielnik hydroponiczny przy oknie NW.
   p.prop('res_kitchen_cabinet_bank', -28.9, -11.5, Y_L0, 1);
-  p.prop('res_kitchen_cabinet_bank', -16.7, -8.8, Y_L0, -1);
+  p.prop('res_kitchen_cabinet_bank', -16.7, -9.8, Y_L0, -1);
   p.prop('res_dining_credenza', -19.2, -6.8, Y_L0, 2);
   p.prop('res_ficus_planter', -26.8, -16.8, Y_L0, 0);
   box(k, -26.8, Y_L0 + 2.4, -17.1, 2.6, 0.08, 0.16, 'neon_green', {
@@ -346,6 +346,9 @@ function buildRoomR7(k, p) {
   p.prop('res_security_console', 13.6, 13.4, Y_L0, 2);
   p.prop('res_coat_closet', 14.9, 4.8, Y_L0);
 
+  // Maty ćwiczebne straży na środku pokoju.
+  rug(k, 17.6, 10, Y_L0, 9.6, 4.2, MAT_TATAMI);
+
   // Pylony emitera bramki laserowej `guardroom-armory-laser` (X = 24.0, Z: 6.0 -> 14.0).
   for (const z of [5.75, 14.25]) {
     p.reserve(R(23.75, 24.25, z - 0.25, z + 0.25), Y_L0);
@@ -362,7 +365,7 @@ function buildRoomR7(k, p) {
   p.prop('res_tactical_gun_cabinet', 28.8, 10.0, Y_L0, -1);
   p.prop('res_tactical_gun_cabinet', 28.8, 12.8, Y_L0, -1);
   p.prop('res_tactical_gun_cabinet', 26.8, 14.8, Y_L0, 2);
-  p.prop('res_drone_charging_dock', 26.8, 5.4, Y_L0);
+  p.prop('res_drone_charging_dock', 28.7, 5.2, Y_L0);
 
   // Ściana monitorów CCTV `res_cctv_monitor_wall` na południowej ścianie R7 (Z = +15.78).
   deco(k, 'res_cctv_monitor_wall', 18.0, Y_L0 + 0.65, 15.61, PI);
@@ -405,7 +408,12 @@ function buildRoomR8(k, p) {
   // 4. Wschodnia strefa odpraw taktycznych i tajnych akt (X ∈ [3.5, 10.5]):
   p.prop('res_holo_globe_stand', 6.5, -23.5, Y_L1, 0);
   p.prop('res_trophy_case_tall', 9.2, -18.65, Y_L1, 2);
-  p.prop('res_decor_shelf', 3.4, -29.2, Y_L1);
+  // Regał ze skrytką za plecami przesuwa mechanizm `vane-safe`.
+  p.reserve(R(2.4, 5.8, -29.5, -28.9), Y_L1);
+  box(k, 3.4, Y_L1 + 1.3, -29.66, 1.0, 1.0, 0.2, 'metal', { walkable: false });
+  box(k, 3.4, Y_L1 + 1.3, -29.54, 0.34, 0.34, 0.05, 'neon_amber', {
+    walkable: false,
+  });
   p.prop('res_tactical_gun_cabinet', 10.8, -28.0, Y_L1, -1);
   p.prop('res_lounge_armchair', 6.5, -20.2, Y_L1, 2);
   p.prop('res_ficus_planter', 10.4, -21.2, Y_L1, 0);
@@ -508,7 +516,6 @@ function buildRoomR11(k, p) {
 
   // Narożnik wypoczynkowy NW przy panoramicznym oknie na las i lądowisko drona H-06.
   p.prop('res_luxury_sofa_l', -20.8, -35.5, Y_L1, 1);
-  p.prop('res_coffee_table_marble', -18.2, -35.5, Y_L1, 1);
   p.prop('res_bonsai_pedestal', -21.5, -40.2, Y_L1, 0);
   p.prop('res_ficus_planter', -22.2, -31.5, Y_L1, 0);
   rug(k, -20.5, -37.5, Y_L1, 5.0, 6.6);
@@ -531,6 +538,8 @@ function buildRoomR11(k, p) {
   p.prop('res_wardrobe_glass', 0.3, -30.76, Y_L1, 2);
   p.prop('res_luxury_watch_case', -8.8, -35.5, Y_L1, 1);
   p.prop('res_ottoman', -4.2, -36.0, Y_L1);
+  p.prop('res_abstract_sculpture', -6.4, -40.2, Y_L1);
+  p.prop('res_bonsai_pedestal', -1.6, -40.4, Y_L1, 0);
 
   p.reserve(R(1.25, 1.75, -37.4, -34.6), Y_L1);
   box(k, 1.5, Y_L1 + 1.4, -36.0, 0.36, 2.8, 2.6, MAT_WALNUT, {
@@ -557,7 +566,6 @@ function buildRoomR12(k, p) {
   k.fx('steam', 14.0, Y_L1 + 0.9, -39.2, 0.7);
   p.prop('res_marble_vanity', 12.0, -30.65, Y_L1, 2);
 
-  waistDivider(k, p, 14.0, Y_L1, -35.5, 2.6, 0.38);
   p.prop('res_pool_lounger', 8.2, -39.2, Y_L1, 0);
   p.prop('res_pool_lounger', 19.6, -39.2, Y_L1, 0);
   p.prop('res_ficus_planter', 22.2, -36.5, Y_L1, -1);
@@ -649,6 +657,8 @@ function buildRoomR14(k, p) {
   for (const sx of [-1, 1]) {
     p.prop('res_wine_barrel_rack', sx * 4.3, 27.2, Y_B, sx < 0 ? 1 : -1);
   }
+  p.prop('res_side_table', -3.7, 20.4, Y_B);
+  p.prop('res_ottoman', -2.7, 20.3, Y_B);
   p.reserve(R(-8.4, -5.2, 21.5, 26.2), Y_B);
   p.reserve(R(5.2, 8.4, 21.5, 26.2), Y_B);
 

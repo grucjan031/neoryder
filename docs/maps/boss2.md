@@ -6,6 +6,14 @@ Test: `?scene=room-test&room=boss2&debug=1`, w konsoli `god`, `boss respawn`,
 `boss pattern fan|slam|summon|swarm|malfunction`, `boss phase 2|3`.
 Zrzuty do oceny: `node tools/screens/boss2Shots.mjs` → `artifacts/maps/boss2/`.
 
+## Przebudowa z grudnia 2026: „Cmentarz Kolosa”
+
+- Za północnym murem leży głowa pierwszego mecha Kurogane (`boss2_head`, skala 2,1), a Złomiarz stoi w jego klatce żebrowej (`boss2_ribs`, dawniej prosta bramownica). Przy północno-zachodnim narożniku z ziemi sterczy dłoń ściskająca wrak (`boss2_hand`).
+- Motyw `scrapyard` ma teraz rdzawą łunę zamiast fioletowego mroku; mapa trzyma się limitu 64 świateł.
+- Mechanizmy: **elektromagnes** (dźwignia przy wejściu, raz: wrak spada na środek areny, ogłusza okolicę i zostaje jako osłona) i **prąd w żebrach** (rozdzielnia na zachód od żeber, 4 s, odnowienie 28 s).
+- Mur zdobią regały z częściami (`boss2_wall_parts`) i baner złomowiska; suwnica z magnesem spina arenę od zachodu do wschodu.
+- Sprawdzone w grze: trzy fazy z osłoną fazową, wzorce fan, slam, swarm i malfunction, śmierć bossa i komunikat końca walki.
+
 ## Koncepcja
 
 Stare złomowisko Kurogane Arms nocą w deszczu. Pole walki 44 × 44 m otacza ściana z bel
