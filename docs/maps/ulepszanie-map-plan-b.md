@@ -47,6 +47,6 @@ Bez pełnego vitest i e2e (robi je koordynator) i bez zmian w bazie mechanizmów
 - [x] run12: druga ściana podglądu, wygłuszenie, trzy plakaty w magazynie.
 - [x] run15: cztery światła brzegów z priorytetem, każde tylko w swojej połowie; jaśniejsze `dc_hall_wall` i `dc_ceiling`.
 - Uwaga do zrzutów: `mapTour --wait 700` łapie kadr przed rozjarzeniem świateł; do oceny jasności używać `--wait 2500`.
-- [ ] Mechanizmy prawdziwym [E] lub strzałem: run11 `choir-blast`, `locker-19`; run13 `night-show`, `cold-flush` (2 zawory), `gift-shop`; run14 `shock-floor` (2), `transport-cage` (2 dźwignie), `guard-locker`; run16 `third-rail` (2), `station-lights`, `vending`. Już sprawdzone: run11 `correction-power`, run14 `transport-cage` strzałem.
+- [x] Mechanizmy po zmianie bazy C, prawdziwym E z miejsca gracza (`tp` 1,5 m przed przełącznik, świeże wejście na mapę): każdy przełącznik na run11, run13, run14, run16, a także boss1, boss3, run1, run3, run12, run15 reaguje. `guest-bar` (run12) to niska konsola: trzeba spojrzeć w dół na blat. Strzał w wciągarkę na run14 zrzuca klatkę. Rozłącznik run11 od tyłu: bez podpowiedzi i bez działania.
 
-Następny krok: mechanizmy prawdziwym [E], potem raport.
+Dogrywka zakończona; pełny vitest i e2e na końcowej wersji robi koordynator.
