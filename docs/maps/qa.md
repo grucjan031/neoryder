@@ -46,7 +46,7 @@ Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapi
 
 `node tools/maps/collisionAudit.mjs <id...> --probe <katalog z playerProbe --out> [--out katalog] [--top 25]` (skrót `npm run audit:collisions -- <id>`) porównuje fizykę gry z tym, co widać: trójkąty GLB, widoczne bloki, reaktor i mechanizmy. Promienie wychodzą z oczu gracza w miejscach, do których doszła sonda.
 
-- **Strzał zablokowany w powietrzu:** kula staje dalej niż 0,15 m od widocznej powierzchni. `UKRYTY` oznacza blok bez modelu lub większy od niego: popraw go w generatorze albo ustaw `bullets: false`. `kształt …` to przybliżenie siatki modelu; do ok. 0,3 m jest dopuszczalne.
+- **Strzał zablokowany w powietrzu:** kula staje dalej niż 0,15 m od widocznej powierzchni. `UKRYTY` oznacza blok bez modelu lub większy od niego: popraw go w generatorze albo ustaw `bullets: false`. `kształt …` to przybliżenie siatki modelu; do ok. 0,3 m jest dopuszczalne (duże skosy i łuki mają własną, uproszczoną siatkę).
 - **Przestrzał przez widoczny model:** brak kształtu lub `blocksBullets: false`. Zawsze błąd, poza liśćmi, wodą i światłem.
 - **Gracz wchodzi w model:** duża dekoracja bez bloku kolizji. Dodaj blok `visible: false` dopasowany do modelu.
 - **Niewidzialna ściana dla ciała:** kapsuła staje dalej niż 0,35 m od widocznej powierzchni. Dopuszczalna przy granicy mapy i przy okrągłych lub ażurowych modelach.

@@ -171,7 +171,7 @@ export function reactorShape(
   for (const i of [-1, 0, 1])
     ring(
       t.majorRadiusM + r + 0.55,
-      0.15,
+      0.28, // z zapasem na moduły obracające się na pierścieniu
       t.chamberHeightM + i * (h - 0.25),
       32,
       4,
