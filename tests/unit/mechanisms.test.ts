@@ -4,7 +4,11 @@ import type { GameEvents, Team } from '../../src/core/events';
 import { EntityRegistry } from '../../src/core/entities';
 import { tuning } from '../../src/core/tuning';
 import { DamageSystem, Health, Hurtboxes } from '../../src/combat/damage';
-import { initPhysics } from '../../src/physics';
+import {
+  CollisionGroup,
+  initPhysics,
+  interactionGroups,
+} from '../../src/physics';
 import { MechanismSystem } from '../../src/world/mechanisms';
 import type { HazardTarget } from '../../src/world/hazards';
 import { loadRoom, roomSchema } from '../../src/world/roomSchema';
@@ -187,6 +191,40 @@ describe('użycie i tryby', () => {
     s.step(0.1);
     expect(s.system.focus(eye, at(0, 0, -1), 2.6)).toBeNull();
     expect(s.system.use('m')).toBe(false);
+  });
+
+  it('ściana zasłania przełącznik, a bryła, w której jest osadzony, tylko od tyłu', () => {
+    const wall = (s: ReturnType<typeof setup>, p: number[], h: number[]) => {
+      s.world.createCollider(
+        rapier.ColliderDesc.cuboid(h[0]!, h[1]!, h[2]!)
+          .setTranslation(p[0]!, p[1]!, p[2]!)
+          .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
+      );
+      s.world.step();
+    };
+    const effects = [{ kind: 'message' as const, text: 'supply' }];
+    // Dźwignia na licu ściany o grubości 0,3 m: bryła celowania wystaje z drugiej strony.
+    const plate = setup([mech(effects)]);
+    wall(plate, [0, 1.5, 4.85], [3, 1.5, 0.15]);
+    expect(plate.system.focus(at(0, 1.3, 7), at(0, 0, -1), 2)?.id).toBe('m');
+    expect(plate.system.focus(at(0, 1.3, 3), at(0, 0, 1), 1.7)).toBeNull();
+    // Cienka ściana działowa tuż obok dźwigni: z sąsiedniego pokoju nie działa.
+    wall(plate, [0.2, 1.5, 6.5], [0.02, 1.5, 1.5]);
+    expect(plate.system.focus(at(1.8, 1.3, 5.2), at(-1), 1.58)).toBeNull();
+    // Skrytka (`none`) w środku skrzyni: skrzynia jej nie zasłania, z żadnej strony.
+    const stash = setup([
+      mech(effects, {
+        triggers: [{ ...lever, look: 'none', size: at(1.2, 1.2, 1.2) }],
+      }),
+    ]);
+    wall(stash, [0, 1.3, 5], [0.5, 0.5, 0.5]);
+    for (const side of [1, -1])
+      expect(
+        stash.system.focus(at(0, 1.3, 5 + 2 * side), at(0, 0, -side), 1.5)?.id,
+      ).toBe('m');
+    // Ściana za skrzynią już ją zasłania.
+    wall(stash, [0, 1.5, 4.4], [3, 1.5, 0.05]);
+    expect(stash.system.focus(at(0, 1.3, 3), at(0, 0, 1), 2)).toBeNull();
   });
 
   it('toggle przesuwa drzwi tam i z powrotem i zmienia podpowiedź', () => {

@@ -163,8 +163,8 @@ arena.roomMeta({
         {
           kind: 'switch',
           look: 'button',
-          position: vec(-14, 4.3, -6.98),
-          yaw: 0,
+          position: vec(-14, 4.3, -7.32),
+          yaw: Math.PI,
         },
       ],
       effects: [

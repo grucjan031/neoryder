@@ -1581,6 +1581,8 @@ export const tuning = {
     reachM: 2.6,
     focusSizeM: 0.55,
     focusPaddingM: 0.12,
+    /** Tyle przed płytką kończy się sprawdzanie, czy ściana nie zasłania przełącznika. */
+    switchClearM: 0.05,
     /** Zapowiedź groźnego skutku i domyślne odnowienie. */
     warnS: 0.9,
     cooldownS: 12,

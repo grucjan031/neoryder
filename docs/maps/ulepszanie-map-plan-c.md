@@ -27,6 +27,9 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 Na `main` od e95aa798 (kod: b6649656, 65c032c4). Testy: `tests/unit/mechanisms.test.ts` (14), e2e roomScene, hazards,
 mainMenu i hub 26/26 przed scaleniem. W przeglądarce sprawdzone na poligonie: zrzut ładunku, para, wyłącznik światła,
 roleta, platforma z graczem, wybuch zbiornika; w run2: zrzut rzeźby, roleta z wejściem do sklepu i skrzynia zapasów.
+Dogrywka: przełączników nie da się już użyć przez ścianę (bryła celowania wystawała za cienkie ściany; zgłoszone w run11,
+dotyczyło większości map). Przegląd 129 przełączników na 32 mapach: od przodu działają wszystkie; zawór w run6 i górny
+przycisk poligonu stały przodem do przeszkody i zostały przestawione.
 Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 
 ## Etap 2: zmiany i oceny po
