@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).with_name('_bodyShapes.json')
 CELL = 0.1
 SLABS = [0.05, 0.6, 1.2, 1.95, 2.6, 3.4]  # granice warstw: kostki, uda, głowa; wyżej nadproża i głowice
+# Parasol ławki zaczyna się niżej niż granica warstwy, a pod nim jest sam słup.
+MODEL_SLABS = {'run5_bench': [0.05, 0.6, 1.8]}
 TYPES = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
@@ -123,11 +125,12 @@ def within(points, box):
 
 
 def bake(model):
+    slabs = MODEL_SLABS.get(model, SLABS)
     points = sample(triangles(model))
     bottom = points[:, 1].min()
     points = points - [0, bottom, 0]
     top = points[:, 1].max()
-    edges = [e for e in SLABS if e < top - 0.05] + [top + 1e-6]
+    edges = [e for e in slabs if e < top - 0.05] + [top + 1e-6]
     layers = []
     for y0, y1 in zip(edges, edges[1:]):
         inside = points[(points[:, 1] >= y0) & (points[:, 1] <= y1)]
@@ -151,7 +154,7 @@ def bake(model):
             # Bryła kończy się na siatce, nie na brzegu komórki.
             x0, x1 = max(box[0], part[:, 0].min()), min(box[2], part[:, 0].max())
             z0, z1 = max(box[1], part[:, 2].min()), min(box[3], part[:, 2].max())
-            low = 0 if y0 <= SLABS[0] else y0 if y0 < 1.9 else part[:, 1].min()
+            low = 0 if y0 <= slabs[0] else y0 if y0 < 1.7 else part[:, 1].min()
             if x1 - x0 < 0.08 or z1 - z0 < 0.08:
                 x0, x1, z0, z1 = x0 - 0.04, x1 + 0.04, z0 - 0.04, z1 + 0.04
             boxes.append([round(float(v), 3) for v in (x0, low, z0, x1, part[:, 1].max(), z1)])

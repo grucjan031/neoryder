@@ -4054,12 +4054,12 @@
     {
       "material": "run8_concrete",
       "position": {
-        "x": -2.2,
+        "x": -2.195,
         "y": 1.8,
         "z": 36.6
       },
       "size": {
-        "x": 0.3999999999999999,
+        "x": 0.4099999999999999,
         "y": 3.6,
         "z": 1.2000000000000028
       },
@@ -4068,12 +4068,12 @@
     {
       "material": "run8_concrete",
       "position": {
-        "x": 2.2,
+        "x": 2.195,
         "y": 1.8,
         "z": 36.6
       },
       "size": {
-        "x": 0.3999999999999999,
+        "x": 0.4099999999999999,
         "y": 3.6,
         "z": 1.2000000000000028
       },
@@ -13016,9 +13016,9 @@
       "material": "metal",
       "model": "lab_cryo_server_rack",
       "position": {
-        "x": -21.29,
+        "x": -21.045,
         "y": 6,
-        "z": -23.4
+        "z": -24.09
       },
       "rotation": {
         "x": 0,
@@ -13411,9 +13411,9 @@
       "material": "metal",
       "model": "lab_cryo_server_rack",
       "position": {
-        "x": -37.114999999999995,
+        "x": -36.9,
         "y": 1.2,
-        "z": -7.2
+        "z": -8.5
       },
       "rotation": {
         "x": 0,
@@ -14362,7 +14362,7 @@
       "material": "metal",
       "model": "fus_cryopump_unit",
       "position": {
-        "x": 24.2,
+        "x": 24.6,
         "y": 1.3,
         "z": 11.2
       },
@@ -15468,9 +15468,9 @@
       "material": "metal",
       "model": "res_ficus_planter",
       "position": {
-        "x": 7.4,
+        "x": 6.8,
         "y": 5.096,
-        "z": -23.5
+        "z": -22.85
       },
       "size": {
         "x": 0.6,
@@ -19636,9 +19636,9 @@
       "bullets": false,
       "material": "metal",
       "position": {
-        "x": 7.4365,
+        "x": 6.8365,
         "y": 5.096,
-        "z": -23.498
+        "z": -22.848
       },
       "size": {
         "x": 0.673,
@@ -19652,9 +19652,9 @@
       "bullets": false,
       "material": "metal",
       "position": {
-        "x": 7.0745,
+        "x": 6.4745,
         "y": 5.0655,
-        "z": -23.4985
+        "z": -22.8485
       },
       "size": {
         "x": 0.131,
@@ -19668,9 +19668,9 @@
       "bullets": false,
       "material": "metal",
       "position": {
-        "x": 7.4495,
+        "x": 6.8495,
         "y": 6.05,
-        "z": -23.401
+        "z": -22.751
       },
       "size": {
         "x": 1.095,
@@ -19684,9 +19684,9 @@
       "bullets": false,
       "material": "metal",
       "position": {
-        "x": 7.4475,
+        "x": 6.8475,
         "y": 5.9845,
-        "z": -23.9995
+        "z": -23.3495
       },
       "size": {
         "x": 0.493,
@@ -19700,9 +19700,9 @@
       "bullets": false,
       "material": "metal",
       "position": {
-        "x": 6.8375,
+        "x": 6.2375,
         "y": 5.629,
-        "z": -23.3065
+        "z": -22.6565
       },
       "size": {
         "x": 0.125,
@@ -21784,17 +21784,7 @@
       "position": {
         "x": -20.6,
         "y": 3.5500000000000003,
-        "z": -13.5
-      },
-      "scale": 1,
-      "yaw": 1.5707963267948966
-    },
-    {
-      "model": "fus_overhead_cable_tray",
-      "position": {
-        "x": 20.6,
-        "y": 3.5500000000000003,
-        "z": -13.5
+        "z": -17.8
       },
       "scale": 1,
       "yaw": 1.5707963267948966
@@ -21804,17 +21794,7 @@
       "position": {
         "x": -20.6,
         "y": 3.5500000000000003,
-        "z": -6
-      },
-      "scale": 1,
-      "yaw": 1.5707963267948966
-    },
-    {
-      "model": "fus_overhead_cable_tray",
-      "position": {
-        "x": 20.6,
-        "y": 3.5500000000000003,
-        "z": -6
+        "z": -8.5
       },
       "scale": 1,
       "yaw": 1.5707963267948966
@@ -21824,7 +21804,7 @@
       "position": {
         "x": -20.6,
         "y": 3.5500000000000003,
-        "z": 1.5
+        "z": 1
       },
       "scale": 1,
       "yaw": 1.5707963267948966
@@ -21834,7 +21814,27 @@
       "position": {
         "x": 20.6,
         "y": 3.5500000000000003,
-        "z": 1.5
+        "z": -17.8
+      },
+      "scale": 1,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "fus_overhead_cable_tray",
+      "position": {
+        "x": 20.6,
+        "y": 3.5500000000000003,
+        "z": -9
+      },
+      "scale": 1,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "fus_overhead_cable_tray",
+      "position": {
+        "x": 20.6,
+        "y": 3.5500000000000003,
+        "z": -1.5
       },
       "scale": 1,
       "yaw": 1.5707963267948966
@@ -21862,7 +21862,7 @@
     {
       "model": "fus_overhead_cable_tray",
       "position": {
-        "x": 5,
+        "x": 7,
         "y": 8.35,
         "z": -20.55
       },
@@ -21872,7 +21872,7 @@
     {
       "model": "fus_overhead_cable_tray",
       "position": {
-        "x": 13,
+        "x": 13.1,
         "y": 8.35,
         "z": -20.55
       },
@@ -23950,12 +23950,12 @@
       "kind": "neon",
       "position": {
         "x": 0,
-        "y": 4.27,
+        "y": 4.2,
         "z": 21.78
       },
       "size": {
-        "h": 0.9,
-        "w": 1.8
+        "h": 0.75,
+        "w": 1.5
       },
       "texture": "fus_helios_reactor_hall",
       "tint": "#ffffff",
@@ -23966,12 +23966,12 @@
       "kind": "neon",
       "position": {
         "x": -18,
-        "y": 9.05,
+        "y": 9,
         "z": -21.78
       },
       "size": {
-        "h": 0.86,
-        "w": 1.72
+        "h": 0.75,
+        "w": 1.5
       },
       "texture": "fus_main_control_room",
       "tint": "#ffffff",
@@ -23982,12 +23982,12 @@
       "kind": "neon",
       "position": {
         "x": 3,
-        "y": 9.05,
+        "y": 9,
         "z": -21.78
       },
       "size": {
-        "h": 0.86,
-        "w": 1.72
+        "h": 0.75,
+        "w": 1.5
       },
       "texture": "fus_main_control_room",
       "tint": "#ffffff",
@@ -23998,12 +23998,12 @@
       "kind": "neon",
       "position": {
         "x": -21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": -14
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_plasma_lab",
       "tint": "#ffffff",
@@ -24014,12 +24014,12 @@
       "kind": "neon",
       "position": {
         "x": -21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": -3
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_plasma_lab",
       "tint": "#ffffff",
@@ -24030,12 +24030,12 @@
       "kind": "neon",
       "position": {
         "x": -21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": 5
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_fuel_storage_dt",
       "tint": "#ffffff",
@@ -24046,12 +24046,12 @@
       "kind": "neon",
       "position": {
         "x": -21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": 15
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_fuel_storage_dt",
       "tint": "#ffffff",
@@ -24062,12 +24062,12 @@
       "kind": "neon",
       "position": {
         "x": 21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": 3
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_turbine_exchanger_hall",
       "tint": "#ffffff",
@@ -24078,12 +24078,12 @@
       "kind": "neon",
       "position": {
         "x": 21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": 15
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_turbine_exchanger_hall",
       "tint": "#ffffff",
@@ -24094,12 +24094,12 @@
       "kind": "neon",
       "position": {
         "x": 21.78,
-        "y": 4.29,
+        "y": 4.085,
         "z": -14
       },
       "size": {
-        "h": 0.94,
-        "w": 1.88
+        "h": 0.55,
+        "w": 1.1
       },
       "texture": "fus_quantum_diagnostics",
       "tint": "#ffffff",
@@ -24110,12 +24110,12 @@
       "kind": "neon",
       "position": {
         "x": 17,
-        "y": 9.05,
+        "y": 9,
         "z": -21.78
       },
       "size": {
-        "h": 0.86,
-        "w": 1.72
+        "h": 0.75,
+        "w": 1.5
       },
       "texture": "fus_quantum_diagnostics",
       "tint": "#ffffff",

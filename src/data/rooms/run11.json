@@ -24846,7 +24846,7 @@
       "model": "res_luxury_sofa_l",
       "position": {
         "x": -11.3,
-        "y": 0.475,
+        "y": 0.05,
         "z": 35.4
       },
       "rotation": {
@@ -24855,9 +24855,9 @@
         "z": 0
       },
       "size": {
-        "x": 3.8,
-        "y": 0.95,
-        "z": 2.4
+        "x": 0.1,
+        "y": 0.1,
+        "z": 0.1
       }
     },
     {
@@ -25525,7 +25525,7 @@
       "model": "res_luxury_sofa_l",
       "position": {
         "x": 11.3,
-        "y": 0.475,
+        "y": 0.05,
         "z": 35.4
       },
       "rotation": {
@@ -25534,9 +25534,9 @@
         "z": 0
       },
       "size": {
-        "x": 3.8,
-        "y": 0.95,
-        "z": 2.4
+        "x": 0.1,
+        "y": 0.1,
+        "z": 0.1
       }
     },
     {
@@ -32961,6 +32961,48 @@
       "bullets": false,
       "material": "metal",
       "position": {
+        "x": -11.3,
+        "y": 0.475,
+        "z": 36
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 3.8,
+        "y": 0.95,
+        "z": 1.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -10.06,
+        "y": 0.323,
+        "z": 34.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.32,
+        "y": 0.646,
+        "z": 1.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
         "x": -13.72,
         "y": 0.293,
         "z": 35.7745
@@ -33249,6 +33291,48 @@
         "x": 0.447,
         "y": 0.989,
         "z": 0.119
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": 11.3,
+        "y": 0.475,
+        "z": 36
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 3.8,
+        "y": 0.95,
+        "z": 1.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": 12.54,
+        "y": 0.323,
+        "z": 34.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.32,
+        "y": 0.646,
+        "z": 1.2
       },
       "visible": false,
       "walkable": false

@@ -1,7 +1,7 @@
 import { box, dims, Q, R, vec } from './_run3Kit.mjs';
 import { detail, monitor, outline } from './_run5Kit.mjs';
 
-function roundCollider(k, x, y, z, diameter, height) {
+function roundCollider(k, x, y, z, diameter, height, extra = {}) {
   // Cztery wpisane prostokąty wypełniają okrąg bez kolizji w pustych narożnikach.
   const width = diameter * Math.cos(Math.PI / 8);
   const depth = diameter * Math.sin(Math.PI / 8);
@@ -9,6 +9,7 @@ function roundCollider(k, x, y, z, diameter, height) {
     box(k, x, y + height / 2, z, width, height, depth, 'metal', {
       rotation: vec(0, (i * Q) / 2, 0),
       visible: false,
+      ...extra,
     });
 }
 
@@ -429,7 +430,8 @@ export function furnish(k, p) {
     );
     // Płytka woda do brodzenia: niższa krawędź niż próg nawigacji, więc sadzawka nie jest azylem.
     roundCollider(k, 14 * s, 0, -23, 5.8, 0.18);
-    roundCollider(k, 14 * s, 0.18, -23, 2.5, 7.64);
+    // Strzały zatrzymuje siatka drzewa; walec jest tylko dla ciała.
+    roundCollider(k, 14 * s, 0.18, -23, 2.5, 7.64, { bullets: false });
     for (const [x, z] of [
       [6, -16],
       [21, -16],

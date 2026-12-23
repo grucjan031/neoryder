@@ -379,11 +379,13 @@ Tokamak **„Kurogane Helios-IV”** ma średnicę zewnętrzną toru **`14.0 m`*
 ### 4.3. Kolizja podstawy w generatorze `run8.mjs` (`blocks[]`)
 
 Aby Tokamak miał solidną fizykę Rapiera i działał jako centralna osłona dla gracza oraz wrogów, a jednocześnie **nie kolidował z rozgrywką ponad niezbędny obrys cokołu** (nie blokował skoków na galeriach ani rzutów przez górną strefę hali):
-1. **Dolny cokół dywertora (`y = 0.00..2.40 m`, `walkable: false`):** generator `run8.mjs` wstawia w `(0, 0, 0)` układ 3 krzyżujących się bloków ośmiokątnego postumentu wpisanych w okrąg `R = 6.0 m`:
-   - blok `12.0 × 2.4 × 5.0 m` (`material: "fus_shield_panel"`),
-   - blok `5.0 × 2.4 × 12.0 m` (`material: "fus_shield_panel"`),
-   - blok przekątniowy `8.6 × 2.4 × 8.6 m` (`material: "fus_reactor_concrete"`).
-2. **Centralna kolumna solenoidu (`y = 2.40..9.60 m`, `walkable: false`):** w samym środku `(0, 6.0, 0)` stoi pojedynczy pionowy blok rdzenia `4.8 × 7.2 × 4.8 m` (`visible: false`), który zatrzymuje pociski strzelane na przestrzał przez środek torusa na wysokości galerii `G1`/`G2`, ale zostawia **cały zewnętrzny torus cewek i wirujących pierścieni (`R = 2.4..7.0 m` na `y > 2.40 m`) wolny od bloków kolizji**, dzięki czemu gracz ma pełną swobodę ruchu wokół podstawy i czyste linie celowania między galeriami!
+Buduje ją `buildReactorBaseCollider` w `_run8Rooms.mjs`. Widoczny rdzeń cokołu to schodkowy ośmiobok 12 × 12 m z `fus_shield_panel`
+(0–2,4 m). Resztę modelu opisują ukryte bryły tylko dla ciał; strzały zatrzymuje siatka reaktora:
+
+1. **Cokół:** promień 9,7 m do wysokości 0,8 m i 9,3 m do 1,6 m. Bryły są osiowe, bo nawigacja bierze z obróconych ich obwiednię.
+2. **Komora próżniowa:** walec o promieniu 7,55 m na wysokości 3,35–6,5 m.
+3. **Solenoid:** walec o promieniu 1,85 m.
+4. **Cewki:** żebra i 12 nóg oraz 6 słupków na promieniu 10,3 m.
 
 ### 4.4. Decyzja projektowa: Reaktor jako czysta dekoracja i twarda osłona (BEZ hazardu wokół podstawy) — uzasadnienie
 

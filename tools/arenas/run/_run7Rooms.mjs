@@ -223,7 +223,7 @@ function buildRoomR3(k, p) {
   // Wschodnia strefa bufetowa i kredens (X ∈ [-20.5, -16.8], poza bramą R3<->R2 na Z ∈ [-1, 3]).
   p.prop('res_dining_credenza', -18.6, -4.8, Y_L0);
   waistDivider(k, p, -19.5, Y_L0, -2.2, 2.4, 0.38);
-  p.prop('res_ficus_planter', -28.4, 2.8, Y_L0, 0);
+  p.prop('res_ficus_planter', -29.2, 3.05, Y_L0, 0);
   p.prop('res_ficus_planter', -18.8, 3.0, Y_L0, 0);
 
   // Obraz ścienny i oprawy sufitowe w Jadalni R3.

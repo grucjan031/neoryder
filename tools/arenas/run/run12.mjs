@@ -101,24 +101,26 @@ function shell(k) {
     segmentedWall(k, 'x', z, 8.2, 18, 0, 3.9, 'tv_backstage_wall', [
       [14.8, 17.4, 0, 2.9],
     ]);
+  // `openingPad: 0` niżej w `createRunRoom` zwęża otwór w murze do szerokości drzwi (4 m), więc wnęka
+  // liczy się od połowy 2,0 m, nie 2,4 m jak przy domyślnym zapasie – inaczej ściana zjadała jej boki.
   for (const [x, z, facing] of [
     [-5, 19, -1],
     [-15, -19, 1],
   ]) {
     const farZ = z - facing * 2.8;
-    const recess = R(x - 2.4, x + 2.4, Math.min(z, farZ), Math.max(z, farZ));
+    const recess = R(x - 2.0, x + 2.0, Math.min(z, farZ), Math.max(z, farZ));
     deck(k, recess, 0, 'tread_plate');
     const jambZ = z - facing * 0.5;
     ceilingSlab(
       k,
-      R(x - 2.4, x + 2.4, Math.min(jambZ, farZ), Math.max(jambZ, farZ)),
+      R(x - 2.0, x + 2.0, Math.min(jambZ, farZ), Math.max(jambZ, farZ)),
       3.35,
       'machine',
     );
     for (const side of [-1, 1]) {
       box(
         k,
-        x + side * 2.35,
+        x + side * 1.94,
         1.675,
         (farZ + z) / 2,
         0.12,
@@ -126,10 +128,10 @@ function shell(k) {
         2.8,
         'container_graphite',
       );
-      box(k, x + side * 2.17, 1.59, z, 0.26, 3.18, 0.7, 'machine');
+      box(k, x + side * 1.77, 1.59, z, 0.26, 3.18, 0.7, 'machine');
       box(
         k,
-        x + side * 2.17,
+        x + side * 1.77,
         1.64,
         z + facing * 0.37,
         0.075,
@@ -138,9 +140,9 @@ function shell(k) {
         'neon_amber',
       );
       // Dwa skrzydła w głębi wnęki, za objętością przejścia.
-      box(k, x + side * 1.13, 1.68, farZ, 2.24, 3.36, 0.24, 'container_navy');
+      box(k, x + side * 0.94, 1.68, farZ, 1.86, 3.36, 0.24, 'container_navy');
     }
-    box(k, x, 3.29, z, 4.65, 0.22, 0.7, 'machine');
+    box(k, x, 3.29, z, 3.86, 0.22, 0.7, 'machine');
   }
   plaque(k, 'exit', -15, 3.97, -18.91, 4, 1);
 }
@@ -263,7 +265,9 @@ export default function generate() {
       position: { x: -11.4, y: 0, z: -2.5 },
     },
   );
-  fitBodies(k, { decor: ['res_cctv_monitor_wall', 'tv_anchor_desk'] });
+  fitBodies(k, {
+    decor: ['res_cctv_monitor_wall', 'tv_anchor_desk', 'tv_crane'],
+  });
   k.finish({
     zones: [
       ['Hol', R(-18, 8, 4, 19), 'interior'],

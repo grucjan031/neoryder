@@ -379,6 +379,7 @@ export function mechanisms(k) {
   k.deco('run4_dial', x, Y_L0, z, 0, dialScale);
   // Tarcza jest niskim podestem: wchodzą na nią i gracz, i wrogowie.
   // Bryły zaczynają się 1 cm nad posadzką, bo siatka walidatora 1 m uznaje niski stopień za ścianę.
+  // Strzały zatrzymuje siatka tarczy.
   for (const [w, d] of [
     [4.2, 2.2],
     [2.2, 4.2],
@@ -387,6 +388,7 @@ export function mechanisms(k) {
     box(k, x, (top + 0.01) / 2, z, w, top - 0.01, d, 'trim', {
       visible: false,
       walkable: true,
+      bullets: false,
     });
   k.arena.roomMeta({
     mechanisms: [

@@ -495,7 +495,7 @@ export function h2(c) {
     must(c, 'ab_rack_tall_toppled', x, z, { turn: 1 });
   // Osłony po bokach rampy, żeby przy leżącym regale nie powstał pusty kwadrat.
   put(c, 'city_crates', -12.4, -10.8, { turn: 1 });
-  put(c, 'city_crates', -17.9, -12.4, { turn: 0 });
+  put(c, 'city_crates', -17.9, -11.7, { turn: 0 });
   put(c, 'city_crates', -12.6, -23.4, { turn: 2 });
   put(c, 'city_crates', -18.6, -22.6, { turn: 1 });
   // Zniszczenia obok stojących regałów: niskie uszkodzone regały, rozbite skrzynie i gruz.
@@ -516,7 +516,7 @@ export function h2(c) {
         turn: i % 4,
       });
     });
-  // Oparty regał w alei C–D: kolizje wzdłuż ram i półek z siatki GLB.
+  // Oparty regał w alei C–D: kolizje ciała wzdłuż ram i półek; pociski zatrzymuje siatka GLB.
   const lean = dims('ab_rack_tall_leaning');
   const lx = -6.34,
     lz = -9;
@@ -535,7 +535,11 @@ export function h2(c) {
       thickness,
       depth,
       'metal',
-      { rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)), visible: false },
+      {
+        rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)),
+        visible: false,
+        bullets: false,
+      },
     );
   for (const z of [-2.4, 0, 2.4]) {
     rackBeam(-2.87, 0.89, 1.72, 7.42, z, 0.12, 0.12);
@@ -559,6 +563,7 @@ export function h2(c) {
       box(k, lx + x, y, lz, 0.15, 0.085, 4.8, 'metal', {
         rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)),
         visible: false,
+        bullets: false,
       });
   }
   for (const z of [0.62, 0.85, 1.32, 1.55])
@@ -869,7 +874,7 @@ export function h6(c) {
         h,
         depth,
         'metal',
-        { rotation: vec(0, yaw + angle, 0), visible: false },
+        { rotation: vec(0, yaw + angle, 0), visible: false, bullets: false },
       );
     proxy(0, 2.48, 0, 3, 0.059, 0.063);
     for (const side of [-1, 1]) {

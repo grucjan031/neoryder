@@ -57,6 +57,13 @@ export default function generate() {
     const well = (b) =>
       /^(ab_roof_sheet_fallen|city_crates)$/.test(b.model ?? '') &&
       Math.hypot(b.position.x + 10, b.position.z + 14.4) < 1.6;
+    // Wózek stał w miejscu, na które spada ładunek suwnicy.
+    for (const b of blocks)
+      if (
+        b.model === 'ab_shopping_cart' &&
+        Math.hypot(b.position.x - 10, b.position.z - 17) < 2
+      )
+        b.position.z = 19.4;
     return { blocks: blocks.filter((b) => !well(b)), decor };
   });
   // Brama wyjścia: gruz nie zwęża przejścia.

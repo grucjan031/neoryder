@@ -422,10 +422,17 @@ export function furnish(k, p) {
     [-28, -10, 1],
     [-28, -5, 1],
     [-28, 1, 1],
-    [-25, -12],
+    [-24.3, -12],
     [-16, -12],
     [-11.55, -12.6],
   ]);
+  // Szpara za kapsułami: gracz spadał w nią z góry i nie mógł wyjść.
+  for (const z of [-10, -5, 1])
+    box(k, -29.46, 1.3, z, 0.72, 2.6, 2.4, 'metal', {
+      visible: false,
+      walkable: false,
+      bullets: false,
+    });
   row(
     'waiting_seats',
     [-23, -17, -12.5].flatMap((x) =>

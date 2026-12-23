@@ -17677,6 +17677,7 @@
       "walkable": false
     },
     {
+      "bullets": false,
       "material": "trim",
       "position": {
         "x": 0,
@@ -17692,6 +17693,7 @@
       "walkable": true
     },
     {
+      "bullets": false,
       "material": "trim",
       "position": {
         "x": 0,
@@ -17707,6 +17709,7 @@
       "walkable": true
     },
     {
+      "bullets": false,
       "material": "trim",
       "position": {
         "x": 0,

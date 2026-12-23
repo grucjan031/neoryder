@@ -272,12 +272,11 @@ function buildRoomR2(k, p) {
   for (const x of [-13.5, -6.5, 0.0, 6.5, 13.5]) {
     overheadCableTray(k, x, 4.4, -20.6, 0, 0);
   }
-  for (const z of [-13.5, -6.0, 1.5]) {
-    overheadCableTray(k, -20.6, 4.4, z, Q, 0);
-    overheadCableTray(k, 20.6, 4.4, z, Q, 0);
-  }
+  // Koryta omijają portale, żeby nie zasłaniać szyldów sal.
+  for (const z of [-17.8, -8.5, 1.0]) overheadCableTray(k, -20.6, 4.4, z, Q, 0);
+  for (const z of [-17.8, -9.0, -1.5]) overheadCableTray(k, 20.6, 4.4, z, Q, 0);
 
-  for (const x of [-13.0, -5.0, 5.0, 13.0]) {
+  for (const x of [-13.0, -5.0, 7.0, 13.1]) {
     overheadCableTray(k, x, 9.2, -20.55, 0, 0);
   }
   for (const z of [-13.5, -5.0, 2.0]) {
@@ -320,7 +319,7 @@ function buildRoomR3(k, p) {
   // osłaniające kryjówki HS-05 (-20.5, 4.8, -34.5) w narożniku NW oraz HS-08 (4.5, 4.8, -34.5) w narożniku NE.
   p.prop('fus_quantum_server_rack', -20.8, -31.2, Y_G1, 1);
   p.prop('res_security_console', -20.5, -26.4, Y_G1, 1);
-  p.prop('lab_cryo_server_rack', -21.0, -23.4, Y_G1, 1);
+  p.prop('lab_cryo_server_rack', -21.0, -24.09, Y_G1, 1);
   p.prop('fus_quantum_server_rack', 3.6, -32.2, Y_G1, 0);
   p.prop('off_office_server_rack', 0.8, -34.8, Y_G1, 0);
   p.prop('fus_junction_box', -16.0, -34.6, Y_G1, 0);
@@ -367,7 +366,7 @@ function buildRoomR4(k, p) {
   p.prop('lab_centrifuge_bench', -26.2, -16.8, Y_L0, 0);
   p.prop('bw_lab_analyzer_bench', -28.0, -13.2, Y_L0, 0);
   p.prop('res_instrument_trolley', -24.8, -13.0, Y_L0, 1);
-  p.prop('lab_cryo_server_rack', -36.9, -7.2, Y_L0, 1);
+  p.prop('lab_cryo_server_rack', -36.9, -8.5, Y_L0, 1);
   p.prop('fus_diagnostic_console', -28.0, -4.4, Y_L0, 0);
   p.prop('lab_mainframe_console', -25.2, -2.0, Y_L0, 2);
   p.prop('lab_chem_fume_hood', -34.2, -0.95, Y_L0, 2);
@@ -468,7 +467,7 @@ function buildRoomR6(k, p) {
   // (w tym zachodni i południowo-zachodni kadr 07-corner-se wokół spawnu #9 (26, 0, 15)!):
   p.prop('fus_pulse_transformer', 24.3, 20.7, Y_L0, 2);
   p.prop('city_generator', 28.0, 17.6, Y_L0, 2);
-  p.prop('fus_cryopump_unit', 24.2, 11.2, Y_L0, 1);
+  p.prop('fus_cryopump_unit', 24.6, 11.2, Y_L0, 1);
   p.prop('fus_cryopump_unit', 34.5, -1.8, Y_L0, 0);
   p.prop('fus_capacitor_bank', 25.2, -2.2, Y_L0, 0);
   p.prop('lab_mainframe_console', 24.8, 7.8, Y_L0, 1);
@@ -574,7 +573,7 @@ function buildRoomR8(k, p) {
   p.prop('off_lounge_sofa', 20.2, -25.8, Y_G1, -1);
   p.prop('res_lounge_armchair', 20.2, -28.2, Y_G1, -1);
   p.prop('res_coffee_table_marble', 18.0, -25.8, Y_G1, 1);
-  p.prop('res_ficus_planter', 7.4, -23.5, Y_G1, 0);
+  p.prop('res_ficus_planter', 6.8, -22.85, Y_G1, 0);
   p.prop('fus_wall_power_busbar', 21.52, -33.4, Y_G1, -1);
 
   // 4. Tablica Schematu Zasilania Sztucznych Implantów Rezonansu `fus_whiteboard_equations` (3.2 × 1.75 × 0.18 m)

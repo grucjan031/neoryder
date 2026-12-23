@@ -205,7 +205,8 @@ function walls(k, key, r, h, color) {
         (key !== 'kasy' || mid < 0)
       ) {
         const yaw = (turn + (side < 0 ? 2 : 0)) * Q;
-        const spot = mid + (POSTER_SHIFT[`${at},${side},${Math.round(mid)}`] ?? 0);
+        const spot =
+          mid + (POSTER_SHIFT[`${at},${side},${Math.round(mid)}`] ?? 0);
         strip(spot, 1.99, 1.7, 0.94, 0.08, 'metal', 0.28);
         k.decal(
           'stn_poster_wall',
@@ -303,9 +304,9 @@ export function shell(k) {
       k.neon(
         'stn_sign_' + (side > 0 ? plus : minus),
         x + Math.sin(yaw) * 0.29,
-        // Rama windy zasłania belkę, więc jej szyld wisi na ścianie nad ramą.
-        plus === 'winda' && side > 0 ? 4.7 : 3.62,
-        z + Math.cos(yaw) * (plus === 'winda' && side > 0 ? 0.21 : 0.29),
+        // Rama windy zasłania belkę, więc jej szyld wisi na licu ramy.
+        plus === 'winda' && side > 0 ? 3.77 : 3.62,
+        z + Math.cos(yaw) * (plus === 'winda' && side > 0 ? 1.462 : 0.29),
         side < 0 && minus === 'stacja' ? 1.8 : 1,
         side < 0 && minus === 'stacja' ? 0.45 : 0.5,
         yaw,
@@ -347,6 +348,8 @@ export function shell(k) {
   }
   box(k, 0, 8.24, -14, 4.3, 0.45, 0.52, 'metal');
   k.deco('bw_freight_lift_frame', 14, 0, -37.16);
+  // Płyta szyldu windy przykręcona do lica ramy.
+  box(k, 14, 3.77, -36.61, 1.06, 0.56, 0.12, 'metal');
 }
 export function upper(k) {
   for (const r of [

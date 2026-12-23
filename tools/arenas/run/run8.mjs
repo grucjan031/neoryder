@@ -177,10 +177,10 @@ function structure(k, placer) {
     [-2, 2, Y_L0, Y_L0 + 3.2],
   ]);
   // Obudowa wnęki wejściowej entry.
-  solid(k, R(-2.4, -2, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
+  solid(k, R(-2.4, -1.99, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
     walkable: false,
   });
-  solid(k, R(2, 2.4, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
+  solid(k, R(1.99, 2.4, 36, 37.2), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
     walkable: false,
   });
   solid(k, R(-2.4, 2.4, 37, 37.4), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {

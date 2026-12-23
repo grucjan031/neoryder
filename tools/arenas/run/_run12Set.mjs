@@ -337,7 +337,6 @@ export function studio(k) {
     hull(k, x, 0, z, 0.6, 2.4, 0.6);
   }
   k.deco('tv_crane', 4.3, 0, -3.4, -2.4);
-  hull(k, 4.3, 0, -3.4, 1.4, 1.3, 1.4);
   prop(k, 'tv_monitor_cart', -6.2, -8.6, 0, 2);
   curtains(k, [
     [-17.74, -15.2, 1],
