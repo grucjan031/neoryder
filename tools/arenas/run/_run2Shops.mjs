@@ -9,6 +9,7 @@ import {
   dims,
   fitSign,
   makeFrame,
+  securityFixture,
   solid,
   storyH,
   vec,
@@ -422,10 +423,20 @@ function front(k, def) {
     for (const [a, b] of [
       [m - 3, m - 2],
       [m + 2, m + 3],
-    ])
+    ]) {
       solid(k, f.rect(0.5, WALL, a, b), y0, y0 + storyH(def.level), 'lacquer', {
         walkable: false,
       });
+      // Pilaster witryny: bez tej bryły gracz wchodził w model.
+      solid(k, f.rect(0, 0.5, a, b), y0, y0 + 3.6, 'metal', {
+        visible: false,
+        walkable: false,
+      });
+    }
+    solid(k, f.rect(0, 0.5, m - 3, m + 3), y0 + 3.6, y0 + 4.6, 'metal', {
+      visible: false,
+      walkable: false,
+    });
     solid(
       k,
       f.rect(0.5, WALL, m - 2, m + 2),
@@ -888,7 +899,7 @@ export const SHOPS = [
       S.B(3.6, 4.0, -0.5, 0.5, 0, 0.9, 'lacquer');
       S.B(3.65, 3.95, -0.4, 0.4, 0.9, 1.5, 'glass_clear');
       S.B(3.7, 3.9, -0.3, 0.3, 0.9, 1.1, 'neon_violet');
-      S.neon('mall_opening', BACK - 0.08, 0, 3.0, 1.0, 1.5, 0, C.warm, 0);
+      S.neon('mall_opening', BACK - 0.08, 0, 2.35, 1.0, 1.5, 0, C.warm, 0);
     },
   },
   {
@@ -996,7 +1007,7 @@ function bays(k, placer) {
       );
     }
     const fix = f.at(0, 4.2);
-    deco(k, 'mall_security_fixture', fix.x, f.y0 + 1.1, fix.z, f.front);
+    securityFixture(k, fix.x, f.y0 + 1.1, fix.z, f.front);
   }
 }
 
