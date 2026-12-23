@@ -575,7 +575,6 @@ export class HubScene implements Scene {
       this.layout.decor,
       ctx.tuning.physics.bulletBlockerMinThicknessM,
       this.layout.setPieces,
-      this.layout.blocks,
       this.layout.signs,
     );
     await loadDecor(staticDecor, this.layout.decor, this.loadModels);

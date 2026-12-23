@@ -1,4 +1,4 @@
-import { addBulletBlockers } from '../world/bulletBlockers';
+import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
 import {
   addBlockVisual,
   blockCollider,
@@ -593,7 +593,13 @@ export class RoomScene implements Scene {
       doors: this.layout.doors.map((door) => door.position),
       deferActivation: true,
     });
-    await this.buildLayout();
+    const bodyOnly = bodyOnlyBlocks(
+      this.layout.blocks,
+      this.layout.decor?.filter(
+        (def) => !isElevatorPortalDecor(def, this.layout.elevators),
+      ),
+    );
+    await this.buildLayout(bodyOnly);
     if (this.disposed) return;
     const decor = new Group();
     decor.name = 'static-decor';
@@ -617,8 +623,8 @@ export class RoomScene implements Scene {
       ),
       ctx.tuning.physics.bulletBlockerMinThicknessM,
       this.layout.setPieces,
-      this.layout.blocks,
       this.layout.signs,
+      bodyOnly,
     );
     this.pendingScatter = scatterDecor;
     if (this.disposed) return;
@@ -1472,7 +1478,9 @@ export class RoomScene implements Scene {
     this.retryPuzzle();
   }
 
-  private async buildLayout(): Promise<void> {
+  private async buildLayout(
+    bodyOnly: ReadonlySet<RoomDefinition['blocks'][number]> = new Set(),
+  ): Promise<void> {
     const blocks = new Group();
     blocks.name = 'static-blocks';
     const models = new Group();
@@ -1490,8 +1498,8 @@ export class RoomScene implements Scene {
       }
     >();
     await Promise.all(
-      this.layout.blocks.map(
-        async ({
+      this.layout.blocks.map(async (block) => {
+        const {
           size,
           position,
           model,
@@ -1502,76 +1510,82 @@ export class RoomScene implements Scene {
           destructible,
           walkable,
           ceiling,
-        }) => {
-          if (
-            this.props?.claim({
-              size,
-              position,
-              ...(rotation ? { rotation } : {}),
-              ...(model ? { model } : {}),
-              ...(destructible !== undefined ? { destructible } : {}),
-              ...(walkable !== undefined ? { walkable } : {}),
-              ...(instance !== undefined ? { instance } : {}),
-              ...(visible !== undefined ? { visible } : {}),
-            })
-          ) {
-            const kind = model as PropKind;
-            propCapacity[kind] = (propCapacity[kind] ?? 0) + 1;
-            return;
-          }
-          const quaternion = blockQuaternion(rotation);
-          this.world.createCollider(
-            blockCollider(this.rapier.ColliderDesc, size, position, quaternion),
+        } = block;
+        if (
+          this.props?.claim({
+            size,
+            position,
+            ...(rotation ? { rotation } : {}),
+            ...(model ? { model } : {}),
+            ...(destructible !== undefined ? { destructible } : {}),
+            ...(walkable !== undefined ? { walkable } : {}),
+            ...(instance !== undefined ? { instance } : {}),
+            ...(visible !== undefined ? { visible } : {}),
+          })
+        ) {
+          const kind = model as PropKind;
+          propCapacity[kind] = (propCapacity[kind] ?? 0) + 1;
+          return;
+        }
+        const quaternion = blockQuaternion(rotation);
+        this.world.createCollider(
+          blockCollider(
+            this.rapier.ColliderDesc,
+            size,
+            position,
+            quaternion,
+            false,
+            bodyOnly.has(block),
+          ),
+        );
+        if (visible === false) return;
+        if (
+          instance &&
+          this.staticWorld &&
+          !ceiling &&
+          model !== 'wall_segment'
+        ) {
+          const cell = this.layout.arena!.batchCellM;
+          const material = blockMaterial ?? 'world';
+          const budget = this.ctx.tuning.arena.batchTriangleBudget;
+          const cellKey = budget
+            ? ''
+            : `${Math.floor(position.x / cell)},${Math.floor(position.z / cell)}:`;
+          const key = `${cellKey}${model ?? ''}:${material}:${size.x},${size.y},${size.z}`;
+          const group = instances.get(key) ?? {
+            size,
+            material,
+            model,
+            matrices: [],
+          };
+          group.matrices.push(
+            new Matrix4().compose(
+              new Vector3(position.x, position.y, position.z),
+              quaternion,
+              new Vector3(1, 1, 1),
+            ),
           );
-          if (visible === false) return;
-          if (
-            instance &&
-            this.staticWorld &&
-            !ceiling &&
-            model !== 'wall_segment'
-          ) {
-            const cell = this.layout.arena!.batchCellM;
-            const material = blockMaterial ?? 'world';
-            const budget = this.ctx.tuning.arena.batchTriangleBudget;
-            const cellKey = budget
-              ? ''
-              : `${Math.floor(position.x / cell)},${Math.floor(position.z / cell)}:`;
-            const key = `${cellKey}${model ?? ''}:${material}:${size.x},${size.y},${size.z}`;
-            const group = instances.get(key) ?? {
-              size,
-              material,
-              model,
-              matrices: [],
-            };
-            group.matrices.push(
-              new Matrix4().compose(
-                new Vector3(position.x, position.y, position.z),
-                quaternion,
-                new Vector3(1, 1, 1),
-              ),
-            );
-            instances.set(key, group);
-            return;
-          }
-          await addBlockVisual(
-            {
-              size,
-              position,
-              model,
-              rotation: quaternion,
-              surface:
-                blockMaterial ??
-                (model?.startsWith('crate') ? 'interactive' : 'world'),
-              modelMaterial: blockMaterial,
-            },
-            ceiling ? ceilings : blocks,
-            ceiling ? ceilings : models,
-            this.geometries,
-            this.loadModels,
-            () => this.disposed,
-          );
-        },
-      ),
+          instances.set(key, group);
+          return;
+        }
+        await addBlockVisual(
+          {
+            size,
+            position,
+            model,
+            rotation: quaternion,
+            surface:
+              blockMaterial ??
+              (model?.startsWith('crate') ? 'interactive' : 'world'),
+            modelMaterial: blockMaterial,
+          },
+          ceiling ? ceilings : blocks,
+          ceiling ? ceilings : models,
+          this.geometries,
+          this.loadModels,
+          () => this.disposed,
+        );
+      }),
     );
     if (this.props && this.props.aliveCount > 0) {
       const templates: Partial<

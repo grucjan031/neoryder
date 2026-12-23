@@ -3133,6 +3133,14 @@
     "albedo": 1.15,
     "wash": "#e6dcc8"
   },
+  "run1_wall_sheet": {
+    "texture": "corrugated",
+    "scale": 0.5,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 1.4,
+    "wetness": 0
+  },
   "run1_hall_floor": {
     "texture": "turbine_hall_floor",
     "tint": "#4a554c",

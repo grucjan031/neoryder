@@ -433,7 +433,7 @@ it('casts arena beams against the first world collider or enemy hurtbox, excludi
   );
   const { scene, commands, bus } = await setup();
   scene.step(SIM_DT, firing);
-  expect((scene.query('beam') as Weapon['beam'])?.to.z).toBeCloseTo(-18.75, 2); // wiązka staje na dekoracji przy ścianie (BulletBlocker)
+  expect((scene.query('beam') as Weapon['beam'])?.to.z).toBeCloseTo(-18.845, 2); // wiązka staje na licu siatki dekoracji przy ścianie (decorShapes)
   commands.execute('spawn assaulter 1');
   scene.step(SIM_DT, idle);
   const damage = vi.fn();

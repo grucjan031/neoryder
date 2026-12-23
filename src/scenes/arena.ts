@@ -1,4 +1,8 @@
-import { addBulletBlockers } from '../world/bulletBlockers';
+import {
+  addBulletBlockers,
+  blockGroups,
+  bodyOnlyBlocks,
+} from '../world/bulletBlockers';
 import copy from '../data/ui/gameplay.pl.json';
 import { format } from '../core/i18n';
 import { padAimTargets } from './padAimTargets';
@@ -476,7 +480,8 @@ export class Arena implements Scene {
       tuning: ctx.tuning,
       deferActivation: true,
     });
-    await this.buildLayout();
+    const bodyOnly = bodyOnlyBlocks(layout.blocks, layout.decor);
+    await this.buildLayout(bodyOnly);
     if (this.disposed) return;
     const decor = new Group();
     decor.name = 'static-decor';
@@ -486,8 +491,8 @@ export class Arena implements Scene {
       layout.decor,
       ctx.tuning.physics.bulletBlockerMinThicknessM,
       layout.setPieces,
-      layout.blocks,
       layout.signs,
+      bodyOnly,
     );
     await loadDecor(decor, layout.decor, this.loadModels);
     if (this.disposed) return;
@@ -975,7 +980,9 @@ export class Arena implements Scene {
 
   // ----------------------------------------------------------------- budowa
 
-  private async buildLayout(): Promise<void> {
+  private async buildLayout(
+    bodyOnly: ReadonlySet<(typeof layout.blocks)[number]> = new Set(),
+  ): Promise<void> {
     const blocks = new Group();
     blocks.name = 'static-blocks';
     const models = new Group();
@@ -983,59 +990,56 @@ export class Arena implements Scene {
     this.root.add(blocks, models);
     const propCapacity: Partial<Record<PropKind, number>> = {};
     await Promise.all(
-      layout.blocks.map(
-        async ({ size, position, model, material: blockMaterial }) => {
-          if (
-            this.props?.claim({
-              size,
-              position,
-              ...(model ? { model } : {}),
-            })
-          ) {
-            const kind = model as PropKind;
-            propCapacity[kind] = (propCapacity[kind] ?? 0) + 1;
-            return;
-          }
-          this.world.createCollider(
-            this.rapier.ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2)
-              .setTranslation(position.x, position.y, position.z)
-              .setCollisionGroups(
-                interactionGroups(CollisionGroup.World, 0xffff),
-              ),
-          );
-          const geometry = new BoxGeometry(size.x, size.y, size.z);
-          this.geometries.add(geometry);
-          const material =
-            blockMaterial ??
-            (model?.startsWith('crate') ? 'interactive' : 'world');
-          const fallback = new Mesh(geometry, getMaterial(material));
-          fallback.position.set(position.x, position.y, position.z);
-          blocks.add(fallback);
-          const file = isCityModelFile(model)
-            ? model
-            : model
-              ? MODEL_FILES[model]
-              : undefined;
-          if (!file || !this.loadModels) return;
-          try {
-            // Ten sam montaż co w pokojach (cache szablonów + placeBlockModel).
-            const scene = isCityModelFile(file)
-              ? await cloneCityModel(file)
-              : await cloneRoomModel(file);
-            if (!scene || this.disposed) return;
-            if (blockMaterial && !isCityModelFile(file))
-              scene.traverse((node) => {
-                if (node instanceof Mesh)
-                  node.material = getMaterial(blockMaterial);
-              });
-            placeBlockModel(scene, file, size, position);
-            blocks.remove(fallback);
-            models.add(scene);
-          } catch {
-            // Bryła zastępcza zostaje (ten sam collider).
-          }
-        },
-      ),
+      layout.blocks.map(async (block) => {
+        const { size, position, model, material: blockMaterial } = block;
+        if (
+          this.props?.claim({
+            size,
+            position,
+            ...(model ? { model } : {}),
+          })
+        ) {
+          const kind = model as PropKind;
+          propCapacity[kind] = (propCapacity[kind] ?? 0) + 1;
+          return;
+        }
+        this.world.createCollider(
+          this.rapier.ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2)
+            .setTranslation(position.x, position.y, position.z)
+            .setCollisionGroups(blockGroups(bodyOnly.has(block))),
+        );
+        const geometry = new BoxGeometry(size.x, size.y, size.z);
+        this.geometries.add(geometry);
+        const material =
+          blockMaterial ??
+          (model?.startsWith('crate') ? 'interactive' : 'world');
+        const fallback = new Mesh(geometry, getMaterial(material));
+        fallback.position.set(position.x, position.y, position.z);
+        blocks.add(fallback);
+        const file = isCityModelFile(model)
+          ? model
+          : model
+            ? MODEL_FILES[model]
+            : undefined;
+        if (!file || !this.loadModels) return;
+        try {
+          // Ten sam montaż co w pokojach (cache szablonów + placeBlockModel).
+          const scene = isCityModelFile(file)
+            ? await cloneCityModel(file)
+            : await cloneRoomModel(file);
+          if (!scene || this.disposed) return;
+          if (blockMaterial && !isCityModelFile(file))
+            scene.traverse((node) => {
+              if (node instanceof Mesh)
+                node.material = getMaterial(blockMaterial);
+            });
+          placeBlockModel(scene, file, size, position);
+          blocks.remove(fallback);
+          models.add(scene);
+        } catch {
+          // Bryła zastępcza zostaje (ten sam collider).
+        }
+      }),
     );
     if (this.disposed) return;
     if (this.props && this.props.aliveCount > 0) {
