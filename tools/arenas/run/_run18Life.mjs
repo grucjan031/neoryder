@@ -36,23 +36,10 @@ function cove(k, r, color, sides) {
   if (sides.includes('s')) bar((x0 + x1) / 2, z1 - 0.1, x1 - x0 - 0.8, 0.06);
   if (sides.includes('w')) bar(x0 + 0.1, (z0 + z1) / 2, 0.06, z1 - z0 - 0.8);
   if (sides.includes('e')) bar(x1 - 0.1, (z0 + z1) / 2, 0.06, z1 - z0 - 0.8);
-  // Światło tuż pod listwą na dłuższej ścianie barwi mur i strop.
-  const along = sides.includes('n');
-  const at = along
-    ? [
-        [x0 + (x1 - x0) * 0.3, z0 + 1.1],
-        [x0 + (x1 - x0) * 0.7, z1 - 1.1],
-      ]
-    : [
-        [x0 + 1.1, z0 + (z1 - z0) * 0.3],
-        [x1 - 1.1, z0 + (z1 - z0) * 0.7],
-      ];
-  for (const [x, z] of at)
-    k.light(x, 3.3, z, COLOR[color], 11, 8.5, { floorY: 0, groundGlow: false });
 }
 
 /** Wielki mural w stalowej ramie z listwą światła. */
-function mural(k, x, y, z, w, yaw) {
+function mural(k, x, y, z, w, yaw, texture = 'run18_mural_garrison') {
   const h = (w * 9) / 16;
   const turned = Math.abs(Math.sin(yaw)) > 0.5;
   const n = [Math.sin(yaw), Math.cos(yaw)];
@@ -74,7 +61,7 @@ function mural(k, x, y, z, w, yaw) {
   }
   part(0, h / 2 + 0.16, w * 0.9, 0.05, 0.08, 'light_panel');
   k.decals.push({
-    texture: 'run18_mural_garrison',
+    texture,
     textureFolder: 'posters',
     surface: 'wall',
     position: vec(x + n[0] * 0.03, y, z + n[1] * 0.03),
@@ -115,11 +102,10 @@ export function life(k, { ROOMS, against, onWall }) {
 
   // Sale: murale i dosunięte zakamarki.
   mural(k, -36, 2.55, 6, 3.6, Q);
-  mural(k, 36, 2.55, 8.4, 3.6, -Q);
+  mural(k, 36, 2.45, 7, 5.4, -Q, 'run18_mural_feast');
   mural(k, -23.6, 3, 16.2, 3, 0);
-  against(k, 'brk_ammo_3', 'mess', 'e', 11);
+  against(k, 'brk_ammo_3', 'mess', 'e', 11.1);
   against(k, 'brk_lockers', 'mess', 'e', 2.4);
-  against(k, 'brk_ammo_3', 'office', 'n', 35);
   against(k, 'brk_footlocker', 'laundry', 'w', 28.6, 27.4);
   against(k, 'brk_ammo_2', 'dormA', 'w', 10.9);
   against(k, 'brk_ammo_3', 'gym', 'e', -10.6);

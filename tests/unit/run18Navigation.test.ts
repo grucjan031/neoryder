@@ -31,7 +31,8 @@ it('posiłki, wyjście i każde pomieszczenie są osiągalne', () => {
     [-18.6, -24],
     [-13, -26],
     [14, -19],
-    [24, -23],
+    [27, -20.5],
+    [-16, 1.5],
   ] as const)
     reach(x, 0, z);
 });

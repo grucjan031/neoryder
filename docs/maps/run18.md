@@ -29,3 +29,20 @@ prawdziwej karcie graficznej i przebieg walki nie były sprawdzane.
 `_run18Life.mjs`: neony stref, murale, godła, narożniki i mechanizmy `engine-hoist` (zrzut silnika), `garrison-power`,
 `shower-steam`, `kitchen-gas` (cel do rozstrzelania) i `armory-stash`. Modele `brk_engine`, `brk_neon_crest`, `brk_gas_rack`:
 `tools/blender/sets/mapy_c.py`. Ocena własna po zmianach: 8,5/10.
+
+## Garnizon 7, noc przed wymarszem (druga przebudowa, 23 grudnia 2026)
+
+Powód: puste posadzki, gołe ściany z pustaków i jedna oliwka w całej mapie. Układ ścian, role i liczba fal bez zmian.
+
+- **Punkt centralny:** w hali stoi kolos (`wh_walker`) w suwnicy uzbrajania (`brk_arming_gantry`), na wprost wejścia. Wokół niego
+  transporter w naprawie, podajnik pocisków, amunicja i instrumenty orkiestry. Te przedmioty są osłonami.
+- **Sale:** każda ma w tabeli `ROOMS` własną okładzinę do stropu (`wall`), posadzkę (`floor`) i podsufitkę (`ceil`).
+  Wartownia: budka i zapora z worków. Sypialnia A: starzy żołnierze, stół do kart. Sypialnia B: rekruci, forty z prycz.
+  Stołówka: kuchnia polowa, mural uczty, lampiony. Strzelnica: ulica z fasad ze sklejki. Odprawa: makieta dzielnicy.
+  Gabinet: muzeum łupów, fortepian, bar.
+- **Korytarze i sufity:** tablice ekwipunku, rury z zaworami, murale, kanały i koryta kablowe (`brk_ceiling_rig`).
+- **Światło:** lampy wiszą 0,95 m pod stropem, a źródło jest pod kloszem (`lamp()`), więc strop nie ma białych plam.
+- **Poprawione przy okazji:** otwór sypialni A leżał na osi ściany działowej z siłownią i był zasłonięty; przesunięty na z = 1,5.
+  Dach transportera był miejscem poza zasięgiem wrogów; nad pojazdem wisi teraz silnik, a bryła sięga stropu.
+
+Modele: `tools/blender/sets/run18_koszary.py`. Tekstury: `tools/textures/mapyC.py --run18` i `run18-prompts.json`.

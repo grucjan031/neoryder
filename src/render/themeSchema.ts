@@ -16,6 +16,7 @@ export const themeSchema = z.object({
       outlineFarNormal: unit,
       outlineColor: color,
       celStrength: unit,
+      celSoftness: unit,
     })
     .partial()
     .strict()
@@ -108,6 +109,9 @@ export const themeSchema = z.object({
       ),
       celBands: nonnegative.optional(),
       celStrength: unit.optional(),
+      celSoftness: unit.optional(),
+      celSoftLow: unit.optional(),
+      celSoftHigh: unit.optional(),
       hatchStrength: unit.optional(),
       hatchThreshold: unit.optional(),
       hatchSpacing: nonnegative.optional(),
