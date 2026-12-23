@@ -79,6 +79,11 @@ export function fitBodies(k, { skip = [], decor = [] } = {}) {
           bottom,
           b.position.z,
           b.rotation?.y ?? 0,
+        ).map((body) =>
+          // Po wierzchu bloku `walkable` chodzą też wrogowie; wąskie kratownice zostają przeszkodą.
+          b.walkable && Math.min(body.size.x, body.size.z) > 1
+            ? { ...body, walkable: true }
+            : body,
         ),
       );
       if (FIXED_SIZE.test(b.model)) {

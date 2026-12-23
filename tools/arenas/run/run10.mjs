@@ -64,6 +64,13 @@ export default function generate() {
         Math.hypot(b.position.x - 10, b.position.z - 17) < 2
       )
         b.position.z = 19.4;
+    // Blacha zagradzała koniec leżącego regału: gracz się tam mieścił, wrogowie nie.
+    for (const b of blocks)
+      if (
+        b.model === 'ab_roof_sheet_fallen' &&
+        Math.hypot(b.position.x + 19.16, b.position.z - 9.65) < 0.5
+      )
+        b.position.z += 1.5;
     return { blocks: blocks.filter((b) => !well(b)), decor };
   });
   // Brama wyjścia: gruz nie zwęża przejścia.

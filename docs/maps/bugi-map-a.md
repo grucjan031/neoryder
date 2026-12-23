@@ -18,12 +18,12 @@ i kadry z `mapTour`. Poprawki są w generatorach `tools/arenas/run/`.
 
 - Modele ażurowe i okrągłe (`wh_pallet_rack` 0,65 m, kokony 0,45–0,5 m, kiosk 0,6 m, donice fikusów 0,46 m) zatrzymują gracza pudełkiem
   trochę szerszym od siatki. Pociski lecą według siatki. Gracz nie ma po co wchodzić między półki regału.
-- Leżące regały `ab_rack_tall_toppled` w run10 zatrzymują gracza pełnym pudełkiem (około 1 m powietrza między półkami), bo po ich
-  wierzchu się chodzi. Słupy hali w run10 mają pełne pudełko (do 0,46 m): węższe wpuszczało gracza na regały, gdzie wróg nie dojdzie.
+- Leżące regały `ab_rack_tall_toppled` w run10 mają między skrajnymi półkami pełną bryłę (do 0,6 m powietrza): w otwarte od góry
+  kieszenie gracz wpadałby bez wyjścia. Słupy hali w run10 mają pełne pudełko (do 0,46 m): węższe wpuszczało gracza na regały, gdzie wróg nie dojdzie.
 - `mall_kiosk` w run2 (0,6 m): powietrze jest tylko pod dachem budki, nad ladą.
 - `tv_skyline_flat`, moduły ścienne i ekrany: różnica kształtu pocisku do 0,2 m.
 - run8: pierścienie reaktora się obracają, więc audyt pokazuje tam przestrzał 0,28 m względem pozy startowej.
-- run9: pas podłogi w zamkniętym lewym wagonie jest niedostępny celowo.
+- run9: podłoga z ≈ −27, x −26…−13 (36 punktów sondy) to wnętrze zamkniętego lewego wagonu; jest niedostępna celowo.
 - `wh_walker` w run1: kształt pocisku odstaje do 0,41 m od siatki (uproszczona siatka).
 
 ## run1
@@ -117,11 +117,15 @@ Zostaje: cztery naklejki i ekrany zasłonięte meblem w 12–21%.
 
 ## run10
 
-| Miejsce                             | Błąd                                          | Poprawka                              |
-| ----------------------------------- | --------------------------------------------- | ------------------------------------- |
-| Oparty regał, rozdarta siatka       | ukryte belki zatrzymywały strzały 0,75 m obok | belki tylko dla ciała, strzały siatka |
-| Naklejki przy schodach (−29,7; −15) | naklejka w całości za stopniami               | pod graffiti, z −20,5                 |
-| Namiot, wózek widłowy, kładka       | niewidzialna ściana do 1 m                    | `fitBodies`                           |
+| Miejsce                             | Błąd                                                                                     | Poprawka                                                 |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Oparty regał, rozdarta siatka       | ukryte belki zatrzymywały strzały 0,75 m obok                                            | belki tylko dla ciała, strzały siatka                    |
+| Naklejki przy schodach (−29,7; −15) | naklejka w całości za stopniami                                                          | pod graffiti, z −20,5                                    |
+| Namiot, wózek widłowy, kładka       | niewidzialna ściana do 1 m                                                               | `fitBodies`                                              |
+| Leżące regały                       | niewidzialna ściana do 1,1 m przy otwartych końcach                                      | bryły według siatki: środek i trzy kratownice na końcach |
+| Oparty regał (−6,3; −9)             | półki i deski w kolizji miały odwrotny skos (do 0,7 m od modelu), gracz wchodził w półkę | skos zgodny z modelem                                    |
+| Blacha (−19,2; 9,7)                 | zagradzała koniec leżącego regału przed wrogami                                          | odsunięta o 1,5 m                                        |
+| Wózek (10,5; 16,5)                  | stał w miejscu, na które spada ładunek suwnicy                                           | przesunięty na z 19,4                                    |
 
 ## run11
 

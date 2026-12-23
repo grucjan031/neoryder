@@ -12,6 +12,15 @@ CELL = 0.1
 SLABS = [0.05, 0.6, 1.2, 1.95, 2.6, 3.4]  # granice warstw: kostki, uda, głowa; wyżej nadproża i głowice
 # Parasol ławki zaczyna się niżej niż granica warstwy, a pod nim jest sam słup.
 MODEL_SLABS = {'run5_bench': [0.05, 0.6, 1.8]}
+# Leżący regał: między skrajnymi półkami bryła pełna (w otwarte od góry kieszenie gracz by wpadał i nie wyszedł),
+# a wystające końce to trzy kratownice wzdłuż regału.
+MANUAL = {
+    'ab_rack_tall_toppled': [[-2.85, 0, -2.495, 3.6, 1.62, 2.495]] + [
+        [x0, 0, z0, x1, 1.62, z1]
+        for x0, x1 in ((-4.0, -2.85), (3.6, 4.0))
+        for z0, z1 in ((-2.495, -2.35), (-0.1, 0.1), (2.27, 2.495))
+    ],
+}
 TYPES = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
@@ -164,7 +173,7 @@ def bake(model):
 if __name__ == '__main__':
     data = json.loads(OUT.read_text('utf8')) if OUT.exists() else {}
     for name in sys.argv[1:]:
-        data[name] = bake(name)
+        data[name] = MANUAL.get(name) or bake(name)
         print(name, len(data[name]), flush=True)
     lines = ',\n'.join(f'  {json.dumps(k)}: {json.dumps(data[k])}' for k in sorted(data))
     OUT.write_text('{\n' + lines + '\n}\n', 'utf8', newline='\n')
