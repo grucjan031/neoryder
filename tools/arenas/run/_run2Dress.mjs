@@ -14,6 +14,7 @@ import {
   fitSign,
   landingRects,
   prop,
+  securityFixture,
   solid,
   textureAspect,
   vec,
@@ -176,7 +177,20 @@ function facades(k, p) {
 
 /** Rekwizyty parteru: fontanna, ławki, kioski, ekspozycja samochodu, wyspy wypoczynkowe. */
 function groundFloor(k, p) {
-  p.prop('mall_fountain', 0, 0);
+  // Ośmioboczna misa (1 m) i smukła rzeźba: jedno pudło stawiało niewidzialną ścianę nad wodą.
+  const ring = 2.65,
+    basin = 0.97,
+    // Pociski zatrzymuje siatka fontanny; te bryły są tylko dla ciał.
+    ghost = { visible: false, walkable: false, bullets: false };
+  p.prop('mall_fountain', 0, 0, 0, 0, {
+    size: vec(2, dims('mall_fountain').h, 2),
+  });
+  for (const turn of [0, 1, 2, 3])
+    box(k, 0, basin / 2, 0, 6.4, basin, ring, 'metal', {
+      ...ghost,
+      rotation: vec(0, (turn * PI) / 4, 0),
+    });
+  box(k, 0, 1.5, 0, 2.9, 1.1, 2.9, 'metal', ghost);
   p.prop('mall_bench', 0, -5.2);
   p.prop('mall_bench', 0, 5.2);
   p.prop('mall_bench', 5.2, 0, 0, 1);
@@ -398,7 +412,7 @@ function hazards(k, p) {
       kind: 'laser_gate',
       id: 'south-security-cordon',
       from: vec(-4.5, 0.85, 16.5),
-      to: vec(4.5, 0.85, 16.5),
+      to: vec(2.75, 0.85, 16.5),
       cycle: { onS: 2.6, offS: 1.8 },
     },
     {
@@ -419,7 +433,8 @@ function hazards(k, p) {
       position: vec(-2.9, 0, -15.5),
     },
   );
-  for (const x of [-5, 5]) {
+  // Kordon kończy się przed schodami ESC-1: słupek nie może stać w ich biegu.
+  for (const x of [-5, 3.25]) {
     box(k, x, 0.6, 16.5, 0.2, 1.2, 0.2, 'machine', { walkable: false });
     box(k, x, 1.26, 16.5, 0.24, 0.12, 0.24, 'neon_amber', { walkable: false });
     p.reserve(R(x - 0.2, x + 0.2, 16.3, 16.7), 0);
@@ -435,7 +450,7 @@ function hazards(k, p) {
   });
   k.fx('sparks', -7.5, 0.9, -0.8, 1.2);
   mark(k, 'floor_hazard', -7.5, 0.01, -0.8, 3.0, 3.8, 0, C.amber, 0.6);
-  tiledMark(k, 'floor_hazard', 0, 0.007, 16.5, 10.6, 0.9, 0, C.amber, 0.6);
+  tiledMark(k, 'floor_hazard', -0.95, 0.007, 16.5, 8.6, 0.9, 0, C.amber, 0.6);
 }
 
 /** Wejście główne za startem i wyjście ewakuacyjne na północy. */
@@ -488,7 +503,7 @@ function gates(k) {
   k.neon('arrow', 0, 3.9, -24.9, 2.6, 1.0, 0, C.green, 0);
   box(k, 0, 3.55, -25.4, 5.0, 0.12, 0.3, 'neon_green', { walkable: false });
   k.light(0, 2.8, -27.75, C.green, 28, 13, { floorY: 0 });
-  deco(k, 'mall_security_fixture', -3.2, 1.1, -25, Q * 0);
+  securityFixture(k, -3.2, 1.1, -25, 0);
   for (const z of [-21, -17.5, 8, 13.5, 19])
     mark(k, 'floor_arrow', 0, 0.01, z, 1.4, 1.6, 0, C.green, 0.55);
   mark(k, 'mall_exit_stencil', 0, 0.01, -24.2, 2.2, 2.2, 0, C.warm, 0.85);
@@ -519,7 +534,7 @@ function floorMarks(k) {
     [-3.2, 13, 0.2],
     [2.5, 8, -0.3],
     [-2, -7, 0.5],
-    [6.8, -11, -0.4],
+    [5, -11.4, -0.4],
   ]) {
     mark(k, 'puddle2', x, 0.007, z, 3.2, 1.8, yaw, '#8fa5c8', 0.48);
     mark(
@@ -604,10 +619,12 @@ function floorMarks(k) {
       C.warm,
       0.6,
     );
-    for (const s of [-1, 1])
-      box(k, x + s * 1.3, y + 0.5, z, 0.08, 1.0, 0.08, 'hivis', {
-        walkable: false,
-      });
+    // Podesty L2 są węższe niż rozstaw słupków i mają własne balustrady.
+    if (y < LEVELS[2])
+      for (const s of [-1, 1])
+        box(k, x + s * 1.3, y + 0.5, z, 0.08, 1.0, 0.08, 'hivis', {
+          walkable: false,
+        });
   }
   for (const x of [-17, 17])
     for (const y of LEVELS)
@@ -753,11 +770,11 @@ function lights(k) {
     // Listwy na spodach balkonów podkreślają krawędzie i oświetlają wizualnie stropy.
     if (level < 2) {
       for (const s of [-1, 1])
-        box(k, s * 12.65, top - 0.12, 0, 0.1, 0.035, 35.6, 'light_panel', {
+        box(k, s * 12.65, top - 0.018, 0, 0.1, 0.035, 35.6, 'light_panel', {
           walkable: false,
         });
       for (const z of [-18.65, 18.65])
-        box(k, 0, top - 0.12, z, 22.5, 0.035, 0.1, 'light_panel', {
+        box(k, 0, top - 0.018, z, 22.5, 0.035, 0.1, 'light_panel', {
           walkable: false,
         });
     }
@@ -799,7 +816,7 @@ function signage(k) {
     [-8, -1, 'mall_new_collection'],
     [8, -1, 'mall_sale'],
   ]) {
-    box(k, x, 9.0, z, 1.3, 1.95, 0.08, 'lacquer', { walkable: false });
+    box(k, x, 9.0, z, 1.3, 1.95, 0.05, 'lacquer', { walkable: false });
     for (const dx of [-0.5, 0.5])
       box(k, x + dx, 12.8, z, 0.025, 5.6, 0.025, 'metal', { walkable: false });
     for (const yaw of [0, PI])
@@ -818,11 +835,11 @@ function signage(k) {
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level];
     for (const s of [-1, 1]) {
-      box(k, s * 11.48, y + 2.5, 9, 0.04, 0.96, 1.9, 'trim');
+      box(k, s * 11.48, y + 2.95, 9, 0.04, 0.96, 1.9, 'trim');
       k.neon(
         `floor_l${level}`,
         s * 11.445,
-        y + 2.5,
+        y + 2.95,
         9,
         1.8,
         0.9,
@@ -832,7 +849,7 @@ function signage(k) {
       );
       k.neon(
         `floor_l${level}`,
-        s * 14.5,
+        s * 16.3,
         y + 2.6,
         24.92,
         2.0,
@@ -849,7 +866,8 @@ function signage(k) {
         k.neon(
           'mall_new_collection',
           x,
-          y + 0.6,
+          // Na słupie szyld wisi nad cokołem.
+          y + (x < 0 ? 0.9 : 0.6),
           face + 0.015,
           0.7,
           1.05,
@@ -885,6 +903,37 @@ export const SPAWNS = [
   [12, 10.4, -20],
 ];
 
+/** Usuwa kafle pasa dotykowego przykryte automatem, cokołem słupa albo podestem wystawy. */
+function hideCoveredStrips(k) {
+  const { blocks } = k.arena.toRoom();
+  const covered = ({ position: p, size, yaw }) => {
+    const turned = Math.abs(Math.sin(yaw)) > 0.5;
+    const hw = (turned ? size.h : size.w) / 2,
+      hd = (turned ? size.w : size.h) / 2;
+    return blocks.some((b) => {
+      const quarter = Math.abs(Math.sin(b.rotation?.y ?? 0)) > 0.5;
+      const bw = (quarter ? b.size.z : b.size.x) / 2,
+        bd = (quarter ? b.size.x : b.size.z) / 2;
+      return (
+        !b.rotation?.x &&
+        b.position.y - b.size.y / 2 < p.y + 0.3 &&
+        b.position.y + b.size.y / 2 > p.y + 0.02 &&
+        Math.min(p.x + hw, b.position.x + bw) >
+          Math.max(p.x - hw, b.position.x - bw) + 0.05 &&
+        Math.min(p.z + hd, b.position.z + bd) >
+          Math.max(p.z - hd, b.position.z - bd) + 0.05
+      );
+    });
+  };
+  k.decals.splice(
+    0,
+    k.decals.length,
+    ...k.decals.filter(
+      (d) => d.texture !== 'mall_tactile_strip' || !covered(d),
+    ),
+  );
+}
+
 export function dress(k, placer) {
   facades(k, placer);
   groundFloor(k, placer);
@@ -905,9 +954,8 @@ export function dress(k, placer) {
       [12, 9],
     ]) {
       const s = Math.sign(x);
-      deco(
+      securityFixture(
         k,
-        'mall_security_fixture',
         x - s * 0.5,
         LEVELS[level] + 1.1,
         z,
@@ -917,5 +965,6 @@ export function dress(k, placer) {
   // Deszcz tylko nad świetlikiem: wnętrze galerii osłonięte do 15,8 m.
   k.rainShelters.push({ position: vec(0, 7.4, -3), size: vec(54, 18.4, 70) });
   k.arena.roomMeta({ weatherFloorY: 17.3 });
+  hideCoveredStrips(k);
   void solid;
 }

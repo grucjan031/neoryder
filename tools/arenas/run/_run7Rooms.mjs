@@ -319,10 +319,10 @@ function buildRoomR6(k, p) {
   // Kolumna szybkiego ładowania EV (X = -24.2, Z = +13.5).
   p.prop('res_ev_charger_pillar', -24.2, 13.5, Y_L0);
   p.prop('res_drone_charging_dock', -28.2, 10.5, Y_L0, 1);
-  p.prop('res_tactical_gun_cabinet', -28.5, 13.8, Y_L0, 1);
+  p.prop('res_tactical_gun_cabinet', -10.7, 14.4, Y_L0, -1);
   p.prop('res_instrument_trolley', -16.2, 15.3, Y_L0, 2);
   p.prop('res_instrument_trolley', -14.4, 15.3, Y_L0, 2);
-  p.prop('res_coat_closet', -11.3, 14.5, Y_L0, -1);
+  p.prop('res_coat_closet', -12.45, 15.3, Y_L0, 2);
 
   deco(k, 'city_shutter', -29.75, Y_L0, 8.2, Q);
   deco(k, 'city_shutter', -29.75, Y_L0, 12.8, Q);
@@ -693,11 +693,11 @@ function buildRoomR15(k, p) {
   // Stół taktyczny z hologramem sektora i dok dronów patrolowych — bunkier nie może mieć pustej posadzki.
   p.prop('res_holo_globe_stand', 13.8, 20.6, Y_B, 0);
   p.prop('res_drone_charging_dock', 12.4, 27.6, Y_B, 1);
-  p.prop('res_coat_closet', 26.6, 26.6, Y_B, -1);
+  p.prop('res_coat_closet', 26.6, 24.0, Y_B, -1);
   deco(k, 'city_ac_unit', 24.0, Y_B + 3.42, 16.2, 0);
   deco(k, 'city_pipe_run', 27.74, Y_B, 29.0, -Q, 0.72);
-  deco(k, 'wh_wall_terminal', 10.22, Y_B + 1.2, 24.0, Q);
-  deco(k, 'mall_security_fixture', 16.2, Y_B + 1.25, 31.78, PI);
+  deco(k, 'wh_wall_terminal', 10.22, Y_B + 1.2, 21.7, Q);
+  deco(k, 'mall_security_fixture', 13.6, Y_B + 1.25, 31.78, PI);
 
   for (const x of [14.0, 19.0, 24.0]) {
     recessedLedStrip(k, x, Y_B_CEIL, 19.5, 0);

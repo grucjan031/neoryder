@@ -10,6 +10,7 @@ import {
   COLOR,
 } from './_run3Kit.mjs';
 import { dressWalls, obstacles } from './_mapWallKit.mjs';
+import { reserveWallPrints } from './_snapWalls.mjs';
 
 // Barwa glazury każdej strefy: jasna hala i kasy, ochra pasażu, kobalt bagażu i peronów, mech, śliwka.
 const WALL = {
@@ -487,7 +488,7 @@ export function upper(k) {
 
 /** Gołe ściany zabudowują nisze, budki, saloniki, tablice i skrytki; portale zostają wolne. */
 export function cladding(k) {
-  const seen = obstacles(k);
+  const seen = reserveWallPrints(k, obstacles(k));
   for (const [x, z, t, w] of portals) {
     const u = w / 2 + 0.35;
     const [hx, hz] = t ? [1.6, u] : [u, 1.6];

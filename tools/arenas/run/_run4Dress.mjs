@@ -254,13 +254,14 @@ function signage(k) {
 
   // Szyby i doj?cia do schod?w. Wysokie szyldy windy pozostawiaj? widoczne
   // drzwi, a tablice pi?ter wisz? obok nich.
-  for (const [y, z, yaw, floor] of [
-    [Y_L0 + 4.02, -12.05, 0, 'off_floor_60'],
-    [Y_L1 + 4.02, -12.05, 0, 'off_floor_61'],
-    [Y_L2 + 4.2, -16.092, PI, 'off_floor_62'],
+  // Dwa niższe piętra: płyta podestu zaczyna się 4,4 m nad podłogą, szyld musi się pod nią zmieścić.
+  for (const [y, z, yaw, floor, w] of [
+    [Y_L0 + 3.94, -12.05, 0, 'off_floor_60', 1.76],
+    [Y_L1 + 3.94, -12.05, 0, 'off_floor_61', 1.76],
+    [Y_L2 + 4.2, -16.092, PI, 'off_floor_62', 2.4],
   ]) {
-    neon('off_elevator_sign', 0, y, z, 2.4, yaw);
-    neon(floor, Math.cos(yaw) * -2.95, y, z, 2.05, yaw);
+    neon('off_elevator_sign', 0, y, z, w, yaw);
+    neon(floor, Math.cos(yaw) * -2.95, y, z, Math.min(w, 2.05), yaw);
   }
 
   neon('off_floor_60', -9.77, Y_L0 + 2.55, 4.25, 2.1, Q);
@@ -274,8 +275,8 @@ function signage(k) {
   neon('off_conf_vanguard', 9.79, Y_L1 + 4.2, 2.0, 2.2, -Q);
   neon('off_sky_lounge', -20.0, Y_L1 + 4.2, -11.77, 2.2, 0);
   neon('off_it_repro', 20.0, Y_L1 + 4.2, -11.77, 2.2, 0);
-  neon('off_sky_lounge', -9.77, Y_L1 + 4.2, -19.0, 2.2, Q);
-  neon('off_it_repro', 9.77, Y_L1 + 4.2, -19.0, 2.2, -Q);
+  neon('off_sky_lounge', -9.77, Y_L1 + 4.0, -19.0, 1.5, Q);
+  neon('off_it_repro', 9.77, Y_L1 + 4.0, -19.0, 1.5, -Q);
   neon('off_boardroom', 0, Y_L2 + 4.2, -27.77, 2.2, 0);
   neon('off_boardroom', 0, Y_L2 + 4.2, -28.23, 2.2, PI);
 
