@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build } from './_run19Biosphere.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 export { shots } from './_run19Biosphere.mjs';
 
 export default function generate() {
@@ -76,6 +77,7 @@ export default function generate() {
     bio_banana: [[-0.14, 0.14, 0, 1.9, -0.14, 0.14]],
     bio_palm_low: [[-0.26, 0.26, 0, 1.8, -0.26, 0.26]],
   });
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, metro, P } from './_run16Station.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 export { shots } from './_run16Station.mjs';
 
 export default function generate() {
@@ -58,6 +59,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

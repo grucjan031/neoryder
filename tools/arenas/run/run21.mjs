@@ -3,6 +3,7 @@ import { carveOpening } from './_carve.mjs';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run21Block.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 export { shots } from './_run21Block.mjs';
 
 export default function generate() {
@@ -23,6 +24,7 @@ export default function generate() {
   k.arena.arenaMeta({ batchCellM: 8, navigationCellM: .5, navigationClearanceM: .35, navigationHeadroomM: 2.2 });
   k.arena.roomMeta({ panoramaDropM: 21 });
   bodyBlocks(k.arena);
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

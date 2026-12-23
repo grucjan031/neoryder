@@ -138,7 +138,7 @@ function decal(k, texture, x, y, z, w, h, yaw = 0, surface = 'wall', opacity = 1
   k.decals.push({ texture, ...(folder ? { textureFolder: folder } : {}), surface, position: vec(x, y, z), yaw, size: { w, h }, opacity });
 }
 function wallDecal(k, room, side, along, y, texture, w, h) {
-  const [x0, x1, z0, z1] = ROOMS[room].r, f = faceOffset(room, side) + (CLAD[room].modules && !CLAD[room].skip?.includes(side) && y < H ? (w < 0.36 ? 0.1 : 0.27) : 0.07);
+  const [x0, x1, z0, z1] = ROOMS[room].r, f = faceOffset(room, side) + (CLAD[room].modules && !CLAD[room].skip?.includes(side) && y < H ? (w < 0.36 ? 0.1 : 0.27) : texture === 'bio_nature_way' ? 0.13 : 0.07); // malunek przed listwą, która cięła napis
   const [x, z, yaw] = { n: [along, z0 + f, 0], s: [along, z1 - f, PI], w: [x0 + f, along, Q], e: [x1 - f, along, -Q] }[side];
   decal(k, texture, x, y, z, w, h, yaw);
   // Ramka na wspornikach: plansza nie wisi przed okładziną.
@@ -342,7 +342,7 @@ function storage(k) {
   k.deco('brc_fungus_b', 12, 0, 14.6, 0.6);
   wallDeco(k, 'storage', 'e', 10.4, 'run25_vines_low_a');
   wallDecal(k, 'storage', 'e', 12.6, 1.9, 'bio_hazard_sign', 0.9, 0.6);
-  wallDecal(k, 'storage', 'n', 10.4, 1.6, 'bio_project_eden', 0.36, 0.48);
+  wallDecal(k, 'storage', 's', 10.4, 1.6, 'bio_project_eden', 0.36, 0.48);
   alarm(k, 12, H - 0.3, 9);
   strip(k, 12, 15, H, 'x', '#eef4ff', 3, 6, { pattern: 'buzz', strength: 0.3 });
 }
@@ -376,7 +376,7 @@ function tech(k) {
   wallDeco(k, 'tech', 's', -26.8, 'run25_vines_low_b');
   hang(k, -24, -1, H, 0.3);
   hang(k, -19, 3, H, 1.2);
-  wallDecal(k, 'tech', 'e', -3, 2, 'bio_hazard_sign', 0.9, 0.6);
+  wallDecal(k, 'tech', 'e', -3, 2.75, 'bio_hazard_sign', 0.9, 0.6);
   strip(k, -22, 1, H, 'z', '#cfe0ff', 4, 7, { pattern: 'buzz', strength: 0.35 });
   k.fx('sparks', -18.4, 1.4, 6.2, 0.4);
   against(k, 'tech', 'e', -3, 'lab_hazmat_suit_rack');

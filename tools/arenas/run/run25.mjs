@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run25Lab.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -44,7 +45,20 @@ export default function generate() {
     navigationClearanceM: 0.4,
     navigationHeadroomM: 2.2,
   });
-  bodyBlocks(k.arena);
+  // Plansza w ramie nie zasłania gabloty z okazem: pod ramą stoi zwykły moduł laboratoryjny.
+  k.arena.mapGeometry((blocks, decor) => {
+    const frames = blocks.filter((b) => b.material === 'bio_frame' && b.size.y > 0.5 && b.size.y < 2 && Math.max(b.size.x, b.size.z) > 0.9);
+    for (const d of decor)
+      if (d.model === 'run25_wall_specimen' && frames.some((b) => Math.abs(b.position.x - d.position.x) < (Math.sin(d.yaw) ** 2 > 0.5 ? 0.4 : 1.9) && Math.abs(b.position.z - d.position.z) < (Math.sin(d.yaw) ** 2 > 0.5 ? 1.9 : 0.4)))
+        d.model = 'run25_wall_lab';
+    return { blocks, decor };
+  });
+  const arm = [[-2.87, -2.13], [2.13, 2.87]];
+  bodyBlocks(k.arena, {
+    lab_ceiling_manifold: arm.flatMap(([x0, x1]) => [[-2.62, -1.88], [1.88, 2.62]].map(([z0, z1]) => [x0, x1, 0, 5.2, z0, z1])),
+    run25_heart: [[-2.8, -2.2, 0, 0.6, -0.6, 0.8], [2.2, 2.7, 0, 0.6, -0.6, 0.6], [-2.1, 2.1, 0, 0.9, -1.6, 1.5]],
+  });
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

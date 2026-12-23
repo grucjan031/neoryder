@@ -34,6 +34,9 @@ const SOLID = {
   cave_work_lamp_single: [[-0.3, 0.3, 0, 2.1, -0.3, 0.3]],
   res_garage_tool_wall: true,
   blk_walker: true,
+  res_cctv_monitor_wall: true,
+  lab_corkboard_evidence: true,
+  off_whiteboard_wall: true,
 };
 
 /** Udział rzutu bryły (4×4 punkty na 0,3 m nad spodem) leżący już w bryłach mapy. */

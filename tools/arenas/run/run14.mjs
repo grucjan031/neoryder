@@ -5,6 +5,7 @@ import { furnish } from './_run14Rooms.mjs';
 import { life } from './_run14Life.mjs';
 import { dress } from './_run14Dress.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 export { shots } from './_run14Dress.mjs';
 
 export default function generate() {
@@ -79,6 +80,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

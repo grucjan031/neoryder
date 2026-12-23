@@ -632,7 +632,7 @@ function hall(k) {
   // Drugi zespół napędowy wisi nad transporterem; bryła do stropu, bo dach pojazdu był miejscem poza zasięgiem wrogów.
   k.deco('brk_engine', -7.9, 4.6, 4.8, Q);
   box(k, -7.9, HALL - 0.32, 4.8, 0.5, 0.3, 0.5, DARK, overhead);
-  box(k, -7.9, (3.7 + HALL) / 2, 4.8, 3.1, HALL - 3.7, 7.1, 'metal', hidden);
+  box(k, -7.9, (3.7 + HALL) / 2, 4.8, 3.1, HALL - 3.7, 7.1, 'metal', { ...hidden, bullets: false });
   put(k, 'trm_tool_cart', -5.4, 0, 6.6, 0);
   put(k, 'brk_ammo_2', -9.4, 0, -2.4, Q);
   put(k, 'brk_shell_loader', 7.6, 0, -2.6, 0);

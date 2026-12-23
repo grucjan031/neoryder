@@ -3,6 +3,7 @@ import { createRunRoom } from './_runKit.mjs';
 import { shell, furnish, dress, FLOOR, HALL_H } from './_run15Club.mjs';
 import { R, vec } from './_runKit.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 export { shots } from './_run15Club.mjs';
 
 /** Zrzut kuli na parkiet i zasłona CO2: oba sterowane z sali. */
@@ -164,6 +165,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

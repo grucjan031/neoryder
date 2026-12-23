@@ -1,0 +1,237 @@
+// Dopasowanie bloków ciała do siatki modelu: jedna obwiednia mebla o nieregularnym kształcie stawia
+// graczowi niewidzialną ścianę nawet metr od modelu. Modele z listy dostają zamiast niej kilka brył
+// policzonych z trójkątów GLB. Bryły leżą zawsze wewnątrz starej obwiedni, więc niczego nie zamykają.
+import { existsSync, readFileSync } from 'node:fs';
+import { MODEL_DIR, glbTriangles } from '../../maps/glbTriangles.mjs';
+
+const bounds = JSON.parse(
+  readFileSync(new URL('../../../src/data/render/mapModelBounds.json', import.meta.url), 'utf8'),
+);
+
+const CELL = 0.1;
+/** Przerwa w pionie, przez którą przechodzi gracz (kapsuła ma ok. 1,8 m). */
+const WALK_GAP = 1.75;
+/** Szerokość kapsuły gracza z zapasem. */
+const BODY = 0.65;
+const MAX_BOXES = 8;
+/** Pokrycie, przy którym bryła zostaje bez zmian, oraz pokrycie kończące podział. */
+const TIGHT = 0.86;
+const DONE = 0.95;
+/** Modele, przy których audyt kolizji pokazał powietrze szersze niż ok. 0,55 m wewnątrz obwiedni. */
+const LOOSE = new Set(
+  `ab_tarp_shelter bio_bamboo bio_banana bio_banana_low bio_bush_blue bio_palm_low blm_crt_stack
+  blm_crt_stack_b blm_hacker_desk blm_implant_bench brc_plant_low brc_plant_tall_b brk_apc brk_band
+  brk_bench_press brk_field_kitchen brk_med_bed brk_ring brk_servery bw_calibration_chair
+  bw_surgical_robot bw_targ_implant_chair bw_targ_parts_stall bw_targ_stool_set bw_targ_tarp_canopy
+  bw_targ_tea_counter cave_work_lamp_single city_antenna city_market_stall_canopy
+  city_market_stall_canopy_violet dc_sofa_u junk_tire_pile lab_anomaly_containment_pod
+  lab_bio_scanner_gate lab_centrifuge_bench lab_cocoon_tall lab_cocoon_tall_cryo lux_treadmill
+  lux_weight_bench mall_clothes_rack met_ticket_booth mtr_portal_wall off_security_turnstile pst_throne
+  res_arc_floor_lamp res_armor_display_stand res_drone_charging_dock res_grand_piano_holo
+  res_holo_globe_stand res_lounge_armchair res_master_bed_king res_security_console run25_trap
+  trm_agv_lift trm_sort_table vlt_scanner wh_conveyor_scanner wh_forklift wh_walker`.split(/\s+/),
+);
+
+const cache = new Map();
+function points(model) {
+  if (!cache.has(model)) {
+    const out = [];
+    const t = existsSync(`${MODEL_DIR}${model}.glb`) ? glbTriangles(model) : [];
+    for (let i = 0; i < t.length; i += 9) {
+      const e1 = [t[i + 3] - t[i], t[i + 4] - t[i + 1], t[i + 5] - t[i + 2]];
+      const e2 = [t[i + 6] - t[i], t[i + 7] - t[i + 1], t[i + 8] - t[i + 2]];
+      const longest = Math.max(
+        Math.hypot(...e1),
+        Math.hypot(...e2),
+        Math.hypot(e1[0] - e2[0], e1[1] - e2[1], e1[2] - e2[2]),
+      );
+      const n = Math.min(Math.max(Math.ceil(longest / 0.06), 1), 160);
+      for (let a = 0; a <= n; a++)
+        for (let b = 0; a + b <= n; b++)
+          out.push(
+            t[i] + (e1[0] * a + e2[0] * b) / n,
+            t[i + 1] + (e1[1] * a + e2[1] * b) / n,
+            t[i + 2] + (e1[2] * a + e2[2] * b) / n,
+          );
+    }
+    cache.set(model, out);
+  }
+  return cache.get(model);
+}
+
+function worldPoints(d) {
+  const p = points(d.model);
+  const s = d.scale ?? 1, cos = Math.cos(d.yaw ?? 0), sin = Math.sin(d.yaw ?? 0);
+  const out = new Float64Array(p.length);
+  for (let i = 0; i < p.length; i += 3) {
+    out[i] = d.position.x + (p[i] * cos + p[i + 2] * sin) * s;
+    out[i + 1] = d.position.y + p[i + 1] * s;
+    out[i + 2] = d.position.z + (p[i + 2] * cos - p[i] * sin) * s;
+  }
+  return out;
+}
+
+function worldBox(d) {
+  const { min, max } = bounds[d.model];
+  const s = d.scale ?? 1, c = Math.cos(d.yaw ?? 0), n = Math.sin(d.yaw ?? 0);
+  const hx = ((max[0] - min[0]) / 2) * s, hz = ((max[2] - min[2]) / 2) * s;
+  const mx = ((max[0] + min[0]) / 2) * s, mz = ((max[2] + min[2]) / 2) * s;
+  const x = d.position.x + mx * c + mz * n, z = d.position.z + mz * c - mx * n;
+  const rx = Math.abs(hx * c) + Math.abs(hz * n), rz = Math.abs(hx * n) + Math.abs(hz * c);
+  return [x - rx, x + rx, d.position.y + min[1] * s, d.position.y + max[1] * s, z - rz, z + rz];
+}
+
+/** Blok jest obwiednią modelu; przy skręconym modelu generatory zwężają blok do rzutu mebla. */
+function sameBox(B, box, d) {
+  const turns = (d.yaw ?? 0) / (Math.PI / 2);
+  const tol = Math.abs(turns - Math.round(turns)) < 1e-3 ? 0.16 : 0.4;
+  return [0, 1, 4, 5].every((a) => Math.abs(B[a] - box[a]) <= tol) && B[2] < box[3] - 0.1 && B[3] > box[2] + 0.1;
+}
+
+/** Największy prostokąt komórek, w którym każda ma co najmniej `h` niepokrytej wysokości. */
+function bestRect(tops, done, nx, nz, levels) {
+  let best;
+  for (const h of levels) {
+    const run = new Int32Array(nx);
+    for (let z = 0; z < nz; z++) {
+      for (let x = 0; x < nx; x++) run[x] = tops[z * nx + x] >= h - 1e-6 ? run[x] + 1 : 0;
+      for (let x0 = 0; x0 < nx; x0++) {
+        let depth = Infinity;
+        for (let x1 = x0; x1 < nx; x1++) {
+          depth = Math.min(depth, run[x1]);
+          if (!depth) break;
+          let gain = 0;
+          for (let zz = z - depth + 1; zz <= z; zz++)
+            for (let x = x0; x <= x1; x++) gain += Math.max(h - done[zz * nx + x], 0);
+          if (!best || gain > best.gain) best = { gain, h, x0, x1, z0: z - depth + 1, z1: z };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/**
+ * Wnęki, do których kapsuła nie dojdzie z zewnątrz (wnętrze szklanego zbiornika, szpary między nogami),
+ * dostają wysokość otaczających ścianek: gracz nie może w nich utknąć, a brył jest mniej.
+ */
+function fillPockets(low, nx, nz, w, d) {
+  const free = (x, z) => {
+    for (let j = z; j < z + d; j++)
+      for (let i = x; i < x + w; i++)
+        if (i >= 0 && j >= 0 && i < nx && j < nz && low[j * nx + i] > 0.45) return false;
+    return true;
+  };
+  const X = nx + w + 1, Z = nz + d + 1;
+  const seen = new Uint8Array(X * Z), open = new Uint8Array(nx * nz);
+  const queue = [[0, 0]];
+  seen[0] = 1;
+  while (queue.length) {
+    const [a, b] = queue.pop();
+    const x = a - w, z = b - d;
+    for (let j = Math.max(z, 0); j < Math.min(z + d, nz); j++)
+      for (let i = Math.max(x, 0); i < Math.min(x + w, nx); i++) open[j * nx + i] = 1;
+    for (const [p, q] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]])
+      if (p >= 0 && q >= 0 && p < X && q < Z && !seen[q * X + p] && free(p - w, q - d)) {
+        seen[q * X + p] = 1;
+        queue.push([p, q]);
+      }
+  }
+  const old = low.slice();
+  for (let z = 0; z < nz; z++)
+    for (let x = 0; x < nx; x++) {
+      if (open[z * nx + x]) continue;
+      const side = [0, 0, 0, 0];
+      for (let i = 0; i <= x; i++) side[0] = Math.max(side[0], old[z * nx + i]);
+      for (let i = x; i < nx; i++) side[1] = Math.max(side[1], old[z * nx + i]);
+      for (let j = 0; j <= z; j++) side[2] = Math.max(side[2], old[j * nx + x]);
+      for (let j = z; j < nz; j++) side[3] = Math.max(side[3], old[j * nx + x]);
+      low[z * nx + x] = Math.max(old[z * nx + x], Math.min(...side));
+    }
+}
+
+/** Bryły [x0, x1, y0, y1, z0, z1] wpisane w obwiednię `B` i obejmujące punkty modelu. */
+function split(cloud, B) {
+  const nx = Math.max(Math.round((B[1] - B[0]) / CELL), 1), nz = Math.max(Math.round((B[5] - B[4]) / CELL), 1);
+  const dx = (B[1] - B[0]) / nx, dz = (B[5] - B[4]) / nz;
+  const cells = Array.from({ length: nx * nz }, () => []);
+  for (let i = 0; i < cloud.length; i += 3) {
+    const x = Math.floor((cloud[i] - B[0]) / dx), z = Math.floor((cloud[i + 2] - B[4]) / dz);
+    const y = cloud[i + 1];
+    if (x < 0 || z < 0 || x >= nx || z >= nz || y < B[2] - 0.02 || y > B[3] + 0.02) continue;
+    cells[z * nx + x].push(y);
+  }
+  // Warstwa przy ziemi: słup od spodu obwiedni do pierwszej przerwy, w której mieści się gracz.
+  const low = new Float64Array(nx * nz), high = [];
+  cells.forEach((ys, i) => {
+    ys.sort((a, b) => a - b);
+    let y = B[2], k = 0;
+    while (k < ys.length && ys[k] - y < WALK_GAP) y = Math.max(y, ys[k++]);
+    low[i] = Math.min(y, B[3]) - B[2];
+    if (low[i] < 0.12) low[i] = 0;
+    if (k < ys.length) high.push([i, ys[k], ys[ys.length - 1]]);
+  });
+  fillPockets(low, nx, nz, Math.ceil(BODY / dx), Math.ceil(BODY / dz));
+  const boxes = [];
+  const cover = (tops, y0) => {
+    const total = tops.reduce((a, b) => a + b, 0);
+    const levels = [...new Set([...tops].filter((h) => h > 0).map((h) => Math.floor(h / 0.12) * 0.12))].filter((h) => h > 0);
+    const done = new Float64Array(tops.length);
+    let covered = 0;
+    while (levels.length && boxes.length < MAX_BOXES && covered < total * DONE) {
+      const r = bestRect(tops, done, nx, nz, levels);
+      if (!r || r.gain < 0.18) break;
+      let top = Infinity;
+      for (let z = r.z0; z <= r.z1; z++)
+        for (let x = r.x0; x <= r.x1; x++) {
+          done[z * nx + x] = Math.max(done[z * nx + x], r.h);
+          top = Math.min(top, tops[z * nx + x]);
+        }
+      covered += r.gain;
+      boxes.push([B[0] + r.x0 * dx, B[0] + (r.x1 + 1) * dx, y0, y0 + top, B[4] + r.z0 * dz, B[4] + (r.z1 + 1) * dz]);
+    }
+  };
+  const full = nx * nz * (B[3] - B[2]);
+  const fill = low.reduce((a, b) => a + b, 0) / full;
+  cover(low, B[2]);
+  // Nadwieszenia (ramiona, belki, daszki) wyżej niż gracz: osobne bryły od ich spodu.
+  if (high.length) {
+    const y0 = Math.min(...high.map((h) => h[1]));
+    const tops = new Float64Array(nx * nz);
+    for (const [i, , y1] of high) tops[i] = y1 - y0;
+    cover(tops, y0);
+  }
+  return { boxes, fill };
+}
+
+const round = (v) => +v.toFixed(3);
+
+/**
+ * Zmienia tylko niewidoczne, nieobrócone bloki o rzucie równym rzutowi modelu. `keep(decor)`: sztuki,
+ * które zostają przy pełnej obwiedni (np. ruchome cele mechanizmów).
+ */
+export function fitBodies(arena, keep = () => false) {
+  arena.mapGeometry((blocks, decor) => {
+    const bodies = decor.filter((d) => LOOSE.has(d.model) && bounds[d.model] && !keep(d));
+    const out = [];
+    for (const b of blocks) {
+      const p = b.position, s = b.size;
+      const B = [p.x - s.x / 2, p.x + s.x / 2, p.y - s.y / 2, p.y + s.y / 2, p.z - s.z / 2, p.z + s.z / 2];
+      const plain = b.visible === false && b.walkable !== true && !b.model && !b.rotation;
+      const hit = plain && bodies.find((d) => sameBox(B, worldBox(d), d));
+      const cut = hit && split(worldPoints(hit), B);
+      if (!cut || !cut.boxes.length || cut.fill > TIGHT) {
+        out.push(b);
+        continue;
+      }
+      for (const q of cut.boxes)
+        out.push({
+          ...b,
+          position: { x: round((q[0] + q[1]) / 2), y: round((q[2] + q[3]) / 2), z: round((q[4] + q[5]) / 2) },
+          size: { x: round(q[1] - q[0]), y: round(q[3] - q[2]), z: round(q[5] - q[4]) },
+        });
+    }
+    return { blocks: out, decor };
+  });
+  return arena;
+}

@@ -7827,14 +7827,14 @@
     {
       "material": "metal",
       "position": {
-        "x": -28.6,
+        "x": -28.796,
         "y": 1.05,
-        "z": 8
+        "z": 8.149
       },
       "size": {
-        "x": 1.08,
+        "x": 0.687,
         "y": 2.1,
-        "z": 2.48
+        "z": 1.786
       },
       "visible": false,
       "walkable": false
@@ -7843,12 +7843,42 @@
       "material": "metal",
       "position": {
         "x": -28.6,
+        "y": 0.44,
+        "z": 8
+      },
+      "size": {
+        "x": 1.08,
+        "y": 0.88,
+        "z": 2.48
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -28.796,
         "y": 1.05,
+        "z": 14.149
+      },
+      "size": {
+        "x": 0.687,
+        "y": 2.1,
+        "z": 1.786
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -28.6,
+        "y": 0.44,
         "z": 14
       },
       "size": {
         "x": 1.08,
-        "y": 2.1,
+        "y": 0.88,
         "z": 2.48
       },
       "visible": false,

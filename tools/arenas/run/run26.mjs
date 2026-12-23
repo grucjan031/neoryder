@@ -3,6 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, EXIT_X, START_X, ROOMS, YB } from './_run26Command.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -56,6 +57,7 @@ export default function generate() {
     }),
   );
   bodyBlocks(k.arena);
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
