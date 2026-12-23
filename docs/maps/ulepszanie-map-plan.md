@@ -56,8 +56,13 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 ## Następny krok (agent A)
 
-1. Graf graphify i sprzątnięcie `neoryder-a-test`; FPS przy wejściu w walce: run23 59, boss2, run24 i run25 60.
-2. Drobne azyle, które zostały: run4 (foyer x −5,7…−4,2, z 15,6…17,8; róg x 23, z −41).
+Dogrywka od koordynatora (bez pełnego vitest i e2e, zrobi je koordynator):
+
+1. [ ] run8: sonda po poprawce kolektora, pułapka (37,4; −4,6).
+2. [ ] run4: azyle: foyer za fotelami (x −5,7…−4,2, z 15,6…17,8), róg x 23, z −41 za meblem przy (22,2; −40,2).
+3. [ ] run5: wypełnić puste posadzki osłonami wynikającymi z miejsca, nowa ocena ze zrzutów.
+4. [ ] boss2: spokojniejszy mur z bel, prawdziwe usterki z ostrzeżeń map:qa, obejrzeć przywołanie robotów (`boss pattern summon`).
+5. [ ] Testy map, map:qa, scalenie, push, graf graphify, krótki raport.
 
 ## Dziennik
 
