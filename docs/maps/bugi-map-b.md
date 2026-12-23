@@ -30,6 +30,8 @@ Stan pracy z grudnia 2026. Gałąź `bugi-map-b`, worktree `neoryder-mapy-c`. Ma
 | run26 | radar w stropie (−10,2, −19,4) i za ścianą monitorów (−26, −5,8), napis za okładziną (−22, 3,9), ekran za szafą (9,8, 9,4), gablota w ścianie (29,6, 21), kubki i lampa nad blatem |
 | run27 | brak tekstury dokumentu (−12, −9,8), graffiti za zabitymi oknami, sigile za gobelinami, neon na gobelinie, łaty desek na plakatach, płaty tapety za regałami, naczynia do 0,28 m nad blatem, lampa nad pulpitem 0,47 m, wiszące oprawy bez kabla |
 
+Pułapki (gracz spadający z góry nie mógł wyjść): run23 kąt (27,6, 12,6) za siedzącym lokatorem, run25 kieszeń (2,1, −19,1) za dwiema kapsułami → lokator odsunięty, kieszeń zamknięta bryłą ciała.
+
 Postacie i punkty: mieszkaniec run21, trzej pracownicy run22, badacz run25 i dwaj operatorzy run26 stali w bryłach mebli → przestawieni; spawny run22 (20, 0) i run26 (22, −3) odsunięte od mebli; kryjówki run27 wyjęte ze ścian.
 
 ## Stan końcowy audytu

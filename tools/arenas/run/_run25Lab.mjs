@@ -571,6 +571,8 @@ function growth(k) {
     ['lab_cocoon_breached', 11.4], ['lab_cocoon_tall', 13.8], ['lab_cocoon_tall_cryo', 16.3],
   ];
   for (const [m, x] of row) put(k, m, x, 0, -18.2, 0);
+  // Za tą parą kapsuł gracz spadający z góry zostawał w kieszeni bez wyjścia.
+  box(k, 2.25, 2.04, -19.02, 2.1, 4.08, 1.24, 'metal', { ...hidden, bullets: false });
   for (const x of [18.8, 20.2]) put(k, 'lab_cocoon_incubator', x, 0, -18.6, 0);
   for (const [m, x] of [['lab_cocoon_tall', 23], ['lab_cocoon_tall_cryo', 24.9]]) put(k, m, x, 0, -18.2, 0);
   catwalk(k);

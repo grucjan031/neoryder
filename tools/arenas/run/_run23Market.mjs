@@ -932,7 +932,7 @@ function beds(k) {
   npc(k, 'blmClient', 18.4, 16.6, 0.8, 'cowering');
   k.deco('ab_mattress_camp', 16.6, 0, 20.75, 0.2);
   npc(k, 'squatterSleeper', 16.6, 20.75, 0.2);
-  npc(k, 'squatterSlumped', 27.0, 13.2, -Q);
+  npc(k, 'squatterSlumped', 27.0, 14.1, -Q);
 }
 
 function tunnel(k) {
