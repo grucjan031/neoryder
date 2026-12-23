@@ -667,10 +667,6 @@ function hall(k) {
   sign(k, 'brk_sign_exit', 'hall', 'n', 0, 5.4, 3.6);
 }
 
-function tubes(k, xs, zs, model = 'brk_tube') {
-  for (const x of xs) for (const z of zs) k.deco(model, x, LOW, z);
-}
-
 function corridors(k) {
   for (const [room, z, s] of [
     ['southCorridor', 14, 1],
