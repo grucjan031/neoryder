@@ -9,6 +9,12 @@ const SHAPES = JSON.parse(
 /** Rdzeń bloku nie może wystawać z siatki, a blok musi mieć dodatni rozmiar. */
 const CORE_MIN = 0.1;
 
+/**
+ * Rodziny o stałych proporcjach: blok z takim modelem musi mieć jego wymiary (test roomBlockModelFit),
+ * więc zamiast zmniejszać blok, zamieniamy go na dekorację z samymi bryłami ukrytymi.
+ */
+const FIXED_SIZE = /^(city|mall|bw)_/;
+
 const round = (v) => Math.round(v * 1e4) / 1e4;
 
 /** Największe pudełko o środku w osi modelu, które mieści się w jednej z brył stojących na ziemi. */
@@ -59,13 +65,13 @@ function bodies(shape, x, y, z, yaw, scale = 1) {
  */
 export function fitBodies(k, { skip = [], decor = [] } = {}) {
   const added = [];
-  k.arena.mapGeometry((blocks, props) => {
-    for (const b of blocks) {
+  k.arena.mapGeometry((all, props) => {
+    const own = [];
+    const blocks = all.filter((b) => {
       const shape = SHAPES[b.model];
       if (!shape || skip.includes(b.model) || b.rotation?.x || b.rotation?.z)
-        continue;
+        return true;
       const bottom = b.position.y - b.size.y / 2;
-      const core = coreOf(shape);
       added.push(
         ...bodies(
           shape,
@@ -75,9 +81,19 @@ export function fitBodies(k, { skip = [], decor = [] } = {}) {
           b.rotation?.y ?? 0,
         ),
       );
+      if (FIXED_SIZE.test(b.model)) {
+        own.push({
+          model: b.model,
+          position: { ...b.position, y: round(bottom) },
+          yaw: b.rotation?.y ?? 0,
+        });
+        return false;
+      }
+      const core = coreOf(shape);
       b.size = { ...core };
       b.position = { ...b.position, y: round(bottom + core.y / 2) };
-    }
+      return true;
+    });
     for (const d of [...props, ...(k.decor ?? [])])
       if (decor.includes(d.model)) {
         const shape = SHAPES[d.model];
@@ -85,7 +101,7 @@ export function fitBodies(k, { skip = [], decor = [] } = {}) {
         const p = d.position;
         added.push(...bodies(shape, p.x, p.y, p.z, d.yaw ?? 0, d.scale ?? 1));
       }
-    return { blocks, decor: props };
+    return { blocks, decor: [...props, ...own] };
   });
   for (const b of added) k.arena.block(b);
   return added.length;

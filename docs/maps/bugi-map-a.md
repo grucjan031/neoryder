@@ -120,7 +120,7 @@ Zostaje: cztery naklejki i ekrany zasłonięte meblem w 12–21%.
 | Miejsce                             | Błąd                                          | Poprawka                              |
 | ----------------------------------- | --------------------------------------------- | ------------------------------------- |
 | Oparty regał, rozdarta siatka       | ukryte belki zatrzymywały strzały 0,75 m obok | belki tylko dla ciała, strzały siatka |
-| Naklejki przy schodach (−29,7; −15) | naklejka w całości za stopniami               | przesunięta na z −20,5                |
+| Naklejki przy schodach (−29,7; −15) | naklejka w całości za stopniami               | pod graffiti, z −20,5                 |
 | Namiot, wózek widłowy, kładka       | niewidzialna ściana do 1 m                    | `fitBodies`                           |
 
 ## run11
