@@ -91,8 +91,8 @@ it('kapsuła mieści się na starcie i przy każdym spawnie', () => {
 });
 it('na posadzce nie ma pustego kwadratu większego niż 8 m', () => {
   const ornaments = room.decor!.flatMap(({ model, position }) => {
-    if (model === 'bw_planter_bio') return [{ ...position, radius: 1.2 }];
-    if (model === 'bw_helix_sculpture') return [{ ...position, radius: 1.5 }];
+    if (/^run5_planter_/.test(model)) return [{ ...position, radius: 1.2 }];
+    if (model === 'run5_pond') return [{ ...position, radius: 2.9 }];
     if (model === 'bw_surgical_robot')
       return [{ ...position, x: position.x + 0.32, radius: 0.48 }];
     return [];

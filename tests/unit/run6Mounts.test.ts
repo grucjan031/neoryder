@@ -117,6 +117,15 @@ it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
           Math.hypot(l.position.x - d.position.x, l.position.z - d.position.z) <
             0.02 && Math.abs(l.position.y - d.position.y) < 0.3,
       ) ||
+        // Lampiony Wielkiego Czajnika wiszą na jego słupach.
+        room.decor!.some(
+          (d) =>
+            d.model === 'run6_kettle' &&
+            Math.hypot(
+              l.position.x - d.position.x,
+              l.position.z - d.position.z,
+            ) < 2.7,
+        ) ||
         stageSpots.some(
           (p) => p.distanceTo(new Vector3().copy(l.position)) < 0.4,
         ) ||

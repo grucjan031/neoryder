@@ -215,8 +215,58 @@ const luxuryKinds = [
 ] as const;
 
 /** Przebudowa map z XII 2026: własne okładziny run24, run25 (tools/textures/mapA.py). */
-const overhaulTextures = ['run24_wallpaper', 'run24_ceiling'] as const;
-const overhaulKinds = [...overhaulTextures, 'run24_parquet'] as const;
+const overhaulTextures = [
+  'run10_green',
+  'run10_lime',
+  'run9_tile',
+  'run8_wall',
+  'run7_wall',
+  'run4_wall',
+  'run10_brick',
+  'run23_wall',
+  'run6_awning',
+  'run6_wall',
+  'run5_floor',
+  'run5_wall',
+  'run25_moss',
+  'run25_wall',
+  'run24_wallpaper',
+  'run24_ceiling',
+] as const;
+const overhaulKinds = [
+  ...overhaulTextures,
+  'run4_ceiling',
+  'run4_granite',
+  'run4_carpet_plum',
+  'run4_carpet',
+  'run5_ceiling',
+  'run5_wall_violet',
+  'run5_wall_night',
+  'run5_wall_honey',
+  'run5_wall_mint',
+  'run9_plaster',
+  'run9_ceiling',
+  'run9_platform',
+  'run9_floor',
+  'run9_tile_plum',
+  'run9_tile_moss',
+  'run9_tile_blue',
+  'run9_tile_ochre',
+  'run6_ceiling',
+  'run6_mint',
+  'run6_tin',
+  'run6_floor',
+  'run6_tile',
+  'run6_plank',
+  'run23_ceiling',
+  'run23_plate',
+  'run23_floor',
+  'run23_scrap',
+  'run23_brick',
+  'run23_tile',
+  'run5_garden',
+  'run24_parquet',
+] as const;
 
 const marketKinds = [
   'blm_floor_wet',
@@ -523,6 +573,7 @@ const portLooks = z
         ...medKinds,
         ...stnKinds,
         ...targKinds,
+        'corrugated',
         'asphalt',
         ...constructionPowerKinds,
         ...portRailKinds,
@@ -543,6 +594,11 @@ const portLooks = z
       flat: z.literal(true).optional(),
       /** Pełne barwy tekstury × mnożnik (tapety, wzory); `tint` zostaje tylko przy wyłączonym detalu. */
       albedo: z.number().positive().optional(),
+      /** Tylko z `albedo`: barwa mnożąca teksturę, żeby jedna tekstura dawała różne kolory pomieszczeń. */
+      wash: z
+        .string()
+        .regex(/^#[\da-f]{6}$/i)
+        .optional(),
       /** Listowie: bez tuszu konturu. */
       foliage: z.literal(true).optional(),
       /** Barwa wierzchołków modelu (COLOR_0) mnoży teksturę: cieniowanie wnęk i zacieki powłoki jaskini (boss6). */
@@ -877,6 +933,9 @@ export function createUrbanMaterial(
   const scale = glsl(config.scale);
   // Kafel tekstury ma 1024 px: relief gaśnie, gdy piksel ekranu obejmuje kilka tekseli.
   const albedo = 'albedo' in config ? (config.albedo as number) : 0;
+  const wash = new Color(
+    ('wash' in config && (config.wash as string)) || '#ffffff',
+  );
   const texelsPerPixel = glsl(config.scale * 1024);
   material.onBeforeCompile = (shader) => {
     worldPositionShader(shader);
@@ -928,7 +987,7 @@ export function createUrbanMaterial(
           if (grimeReady > 0.5) dirt = texture2D(grimeMap,vCityWorld.xy*0.25).r;
           ${
             albedo
-              ? `diffuseColor.rgb = mix(diffuseColor.rgb, tex * ${glsl(albedo)}, surfaceReady) * (0.85+dirt*0.15);`
+              ? `diffuseColor.rgb = mix(diffuseColor.rgb, tex * vec3(${glsl(wash.r * albedo)}, ${glsl(wash.g * albedo)}, ${glsl(wash.b * albedo)}), surfaceReady) * (0.85+dirt*0.15);`
               : 'diffuseColor.rgb *= mix(vec3(0.82+grain*0.18),vec3(0.5)+tex*0.9,surfaceReady)*(0.85+dirt*0.15);'
           }
           ${

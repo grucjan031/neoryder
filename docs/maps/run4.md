@@ -6,6 +6,14 @@ Kierunek artystyczny: **Neon Noir** (`AGENTS.md`, `docs/adr/0006-neon-noir.md`)
 
 ---
 
+## 0. Przebudowa z grudnia 2026: „Czarna Góra”
+
+- Biurowiec Kurogane ma własny styl art déco: heban z mosiężnym wachlarzem na ścianach (`run4_wall`), czarny marmur, turkusowe i śliwkowe wykładziny, kasetony w ciepłym drewnie, motyw `blackMountain`. Mural `run4_mural` (czarna wieża nad falami) wita przed Gabinetem Zarządu.
+- W pustce atrium wisi **wahadło** (`run4_pendulum`) nad mosiężną tarczą (`run4_dial`, 0; −2). Tarcza to niski podest, na który wchodzą gracz i wrogowie.
+- Boazeria (`run4_wall_*`): gabloty, reliefy gór, zielone ściany, biblioteki z drabinką i bary. Seryjne panele i terminale zostają tylko tam, gdzie boazeria się nie zmieściła (`panelling` w `_run4Dress.mjs`).
+- Mechanizmy: **lina wahadła** (dźwignia na boku schodów w atrium, kula spada na tarczę) i **pulpit ochrony** za ladą recepcji (wyłącza i włącza obie bramki laserowe).
+- Ślepe zatoki między biurkami a oknami zamyka pas zieleni; zaplecze recepcji ma wolne wejście.
+
 ## 1. Analiza silnika i nauczki z `run1`–`run3`
 
 ### 1.1. Co już działa w silniku i jak `run4` z tego korzysta

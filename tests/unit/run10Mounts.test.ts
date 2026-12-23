@@ -123,7 +123,8 @@ it('mocuje cały decal ścienny do widocznej ściany lub płyty opartej na konst
     (b) =>
       b.material === 'corrugated' ||
       b.material === 'rust' ||
-      b.material === 'smog_soot_wall',
+      b.material === 'run10_green' ||
+      b.material === 'run10_lime',
   );
   for (const d of room.decals!.filter((decal) => decal.surface === 'wall')) {
     const normal = new Vector3(Math.sin(d.yaw), 0, Math.cos(d.yaw));
@@ -136,6 +137,17 @@ it('mocuje cały decal ścienny do widocznej ściany lub płyty opartej na konst
       if ((d.position[axis] - front) * side < -0.001) return false;
       if (plate.size[axis] >= 0.2 - 1e-6 && walls.includes(plate)) return true;
       const back = front - side * plate.size[axis];
+      // Plandeka z Ćmą wisi na linkach pod kratownicą.
+      if (d.texture === 'run10_mural')
+        return [1.4, 5, 8.6].every((x) =>
+          blocks.some(
+            (b) =>
+              b.material === 'metal' &&
+              Math.abs(b.position.x - x) < 0.01 &&
+              gap({ x, y: plate.position.y + plate.size.y / 2, z: back }, b) <
+                0.05,
+          ),
+        );
       // Próbki przy krawędziach płyty pozwalają oprzeć ją na sąsiednich pasach tej samej ściany.
       const againstWall = [-0.49, 0, 0.49].every((u) =>
         [-0.49, 0, 0.49].every((v) => {

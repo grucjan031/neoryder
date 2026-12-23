@@ -12,6 +12,15 @@ Pod płytą estakady Bulwaru, między filarami, od trzydziestu lat stoi targ, kt
 
 Jeden styl: **ciasny, ciepły, prowizoryczny targ azjatycko-słowiański pod betonem.** Drewno, plandeki, blacha falista, plastikowe skrzynki, papierowe lampiony, para z garów, mokry bruk odbijający neony. Zero sterylności (to kontrast do run5). Technologia jest używana, połatana, z drugiej ręki.
 
+### 1.1. Przebudowa z grudnia 2026: „Wielki Czajnik”
+
+- Sercem placu jest **Wielki Czajnik** (`run6_kettle`, 5,2 m, x −1,4, z 13,2): miedź na palenisku, para z dziobka, słupy z lampionami. Widać go od bramy i z obu galerii. Punkt A przesunięto na (0; 9,4).
+- Dopracowanie 23 XII: łatane deski w kratę na ścianach bramy i herbaciarni (`run6_wall`), pasiaste płachty pod wysokimi stropami (`run6_awning`, `canopies`), smok na muralach nad sceną i garkuchniami (`run6_mural`), motyw `lanternMarket` z jaśniejszymi meblami i spodami ramp.
+- Strefy mają własne barwy (`run6_wall`, `run6_plank`, `run6_tile`, `run6_mint`, `run6_tin`, `run6_floor`, `run6_ceiling`): drewno w bramie, garkuchniach i herbaciarni, kobaltowe kafle w hali rybnej, mięta w gabinecie, fioletowa blacha w pasażu i doku. Pole `wash` w `arenaMaterials.json` barwi wspólną teksturę bez nowego pliku.
+- Gołe ściany i galerie zabudowują moduły `run6_wall_shutter`, `_lantern`, `_parts`, `_fish`, `_tea` (`cladding()` w `_run6Kit.mjs`).
+- Elementy interaktywne: `great-kettle` (zawór na słupie galerii, x −9,1, z 11) zalewa środek placu parą, odnawia się po 26 s; `tuna-hook` (dźwignia przy wejściu do hali, x 10,3, z 19) zrzuca trzymetrowego tuńczyka, który ogłusza wrogów i zostaje jako osłona; `no-questions-kit` (dozownik na ladzie gabinetu) wydaje jednorazowy zapas.
+- Modele: `tools/blender/sets/run6_targ.py`.
+
 ## 2. Układ
 
 Metry świata. `+X` wschód, `+Z` południe (wejście), `−Z` północ (wyjście). Posadzka `y = 0`. Poziom górny `y = 4.2` (dachy kramów, pomosty, antresola herbaciarni). Granice na liczbach całkowitych. Obrys `X ∈ [−30, 30]`, `Z ∈ [−38, 34]` (60 × 72 m).

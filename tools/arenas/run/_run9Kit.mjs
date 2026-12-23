@@ -9,6 +9,19 @@ import {
   Q,
   COLOR,
 } from './_run3Kit.mjs';
+import { dressWalls, obstacles } from './_mapWallKit.mjs';
+
+// Barwa glazury każdej strefy: jasna hala i kasy, ochra pasażu, kobalt bagażu i peronów, mech, śliwka.
+const WALL = {
+  kasy: 'run9_tile',
+  hala: 'run9_tile',
+  pasaz: 'run9_tile_ochre',
+  bagaz: 'run9_tile_blue',
+  kontrola: 'run9_tile_moss',
+  poczekalnia: 'run9_tile_plum',
+  peron1: 'run9_tile_blue',
+  peron2: 'run9_tile_blue',
+};
 
 export const rooms = [
   ['Hala biletowa', 'kasy', R(-10, 10, 22, 34), 6, 'amber', 'interior'],
@@ -58,7 +71,7 @@ const portals = [
   [20, -14, 0, 4, 'peron1', 'kontrola'],
   [14, -38, 0, 4, 'winda', 'peron2'],
 ];
-export function roof(k, r, h, mat = 'roof_tar') {
+export function roof(k, r, h, mat = 'run9_ceiling') {
   ceilingSlab(k, r, h, mat, 0.2);
   k.rainShelters.push({
     position: vec((r.minX + r.maxX) / 2, h / 2, (r.minZ + r.maxZ) / 2),
@@ -99,7 +112,7 @@ function walls(k, key, r, h, color) {
         b,
         0,
         key === 'hala' ? 4.5 : h,
-        'stn_wall_tiles',
+        WALL[key],
         holes.filter((o) => key !== 'hala' || o[2] < 4.5),
         0.18,
       );
@@ -112,7 +125,7 @@ function walls(k, key, r, h, color) {
         b,
         4.5,
         h,
-        'concrete',
+        'run9_plaster',
         holes.filter((o) => o[3] > 4.5),
         0.18,
       );
@@ -137,7 +150,14 @@ function walls(k, key, r, h, color) {
       if (key === 'hala') {
         const trimLo = turn ? lo : Math.max(lo, r.minX + 0.34);
         const trimHi = turn ? hi : Math.min(hi, r.maxX - 0.34);
-        strip((trimLo + trimHi) / 2, 8.6, trimHi - trimLo, 0.22, 0.16, 'concrete');
+        strip(
+          (trimLo + trimHi) / 2,
+          8.6,
+          trimHi - trimLo,
+          0.22,
+          0.16,
+          'mtr_navy',
+        );
       }
       if (key !== 'hala' && !edge) {
         const trimLo = turn ? lo : Math.max(lo, r.minX + 0.25);
@@ -153,13 +173,14 @@ function walls(k, key, r, h, color) {
       }
       if (edge) continue;
       if (key === 'hala') {
-        strip(mid, 0.7, hi - lo, 1.4, 0.06, 'stn_wall_tiles');
+        strip(mid, 0.7, hi - lo, 1.4, 0.06, 'mtr_navy');
+        strip(mid, 1.43, hi - lo, 0.06, 0.08, 'vlt_brass');
       } else if (key === 'kasy') {
         strip(mid, 1.27, hi - lo, 0.08, 0.065, 'metal');
       } else {
         strip(mid, 0.12, hi - lo, 0.24, 0.06, 'metal');
-        strip(mid, 0.74, hi - lo, 1, 0.04, 'stn_wall_tiles');
-        strip(mid, 1.27, hi - lo, 0.08, 0.065, 'metal');
+        strip(mid, 0.74, hi - lo, 1, 0.04, 'mtr_navy');
+        strip(mid, 1.27, hi - lo, 0.08, 0.065, 'vlt_brass');
       }
       for (let c = lo + 0.3; c < hi - 0.1; c += 4)
         if (
@@ -168,7 +189,7 @@ function walls(k, key, r, h, color) {
           )
         )
           if (key === 'hala')
-            strip(c, (4.5 + h) / 2, 0.16, h - 4.5, 0.12, 'concrete');
+            strip(c, (4.5 + h) / 2, 0.16, h - 4.5, 0.12, 'mtr_navy');
           else strip(c, h / 2, 0.13, h, 0.08, 'trim');
       if (
         hi - lo > 6 &&
@@ -195,9 +216,7 @@ function walls(k, key, r, h, color) {
 export function shell(k) {
   for (const [, key, zone, h, color] of rooms) {
     const r = key === 'peron2' ? R(-30, 30, -38, -30) : zone;
-    const floor = key.startsWith('peron')
-      ? 'stn_platform_tiles'
-      : 'stn_terrazzo';
+    const floor = key.startsWith('peron') ? 'run9_platform' : 'run9_floor';
     if (key === 'hala') {
       for (const slab of [
         [-10, 10, -14, 17.7],
@@ -216,13 +235,15 @@ export function shell(k) {
         [-3, -1, 2, 6, 1],
         [1, 3, 2, 6, 1],
       ])
-        roof(k, R(a, b, c, d), h, glass ? 'glass_clear' : 'concrete');
+        roof(k, R(a, b, c, d), h, glass ? 'glass_clear' : 'run9_ceiling');
       for (const z of [-10, 2, 6, 18])
         for (const [lo, hi] of spans(-2.94, 2.94, [
           [-1.06, -0.94],
           [0.94, 1.06],
         ]))
-          box(k, (lo + hi) / 2, h - 0.08, z, hi - lo, 0.16, 0.12, 'metal', { ceiling: true });
+          box(k, (lo + hi) / 2, h - 0.08, z, hi - lo, 0.16, 0.12, 'metal', {
+            ceiling: true,
+          });
       for (const x of [-3, -1, 1, 3])
         box(k, x, h - 0.08, 4, 0.12, 0.16, 28, 'metal', { ceiling: true });
     } else {
@@ -325,7 +346,7 @@ export function upper(k) {
     [7, 10, -11, 17.7],
     [-2, 2, -36, -14],
   ])
-    deck(k, R(...r), 4.8, r[2] < -14 ? 'stn_terrazzo' : 'concrete', 0.28);
+    deck(k, R(...r), 4.8, 'run9_floor', 0.28);
   // Listwy tuż pod licem, poprzeczne oprawy na spodzie trzech skrzydeł galerii.
   for (const [alongZ, edge, start, end] of [
     [true, -7, -11, 16],
@@ -374,12 +395,12 @@ export function upper(k) {
   ]) {
     const from = vec(...a),
       to = vec(...b);
-    k.p.ramp({ from, to, width: 3, material: 'stn_terrazzo' });
+    k.p.ramp({ from, to, width: 3, material: 'run9_floor' });
     const alongZ = from.x === to.x,
       angle = Math.atan2(4.8, 10);
     for (const s of [-1, 1])
       for (const [dy, h, mat] of [
-        [0.53, 1, alongZ ? 'concrete' : 'glass_clear'],
+        [0.53, 1, alongZ ? 'mtr_navy' : 'glass_clear'],
         [1.06, 0.09, 'trim'],
       ]) {
         box(
@@ -420,7 +441,7 @@ export function upper(k) {
         : [[a, b]];
     for (const [from, to] of segments)
       for (const [y, h, mat] of [
-        [5.33, 1.06, (t ? a : at) < -14 ? 'glass_clear' : 'concrete'],
+        [5.33, 1.06, (t ? a : at) < -14 ? 'glass_clear' : 'mtr_navy'],
         [5.88, 0.1, 'trim'],
       ])
         box(
@@ -439,8 +460,7 @@ export function upper(k) {
     for (const [lo, hi] of spans(-33, -20.5, [[-24.14, -23.86]]))
       box(k, x, 6.275, (lo + hi) / 2, 0.09, 0.69, hi - lo, 'glass_clear');
   // Nad torem kładka jest szklanym tunelem: przez niższą szybę dało się wyskoczyć na dachy.
-  for (const x of [-2, 2])
-    box(k, x, 7.36, -27, 0.09, 1.48, 6, 'glass_clear');
+  for (const x of [-2, 2]) box(k, x, 7.36, -27, 0.09, 1.48, 6, 'glass_clear');
   box(k, 0, 8.12, -27, 4.3, 0.08, 6, 'glass_clear');
   // Dwustronna bramownica na granicy peronów, nad odkrytym przęsłem.
   for (const side of [-1, 1]) {
@@ -463,4 +483,47 @@ export function upper(k) {
   box(k, 7.11, 3.88, 19, 0.18, 7.76, 2.96, 'metal');
   box(k, 8.5, 3.88, 20.4, 2.6, 7.76, 0.18, 'metal');
   box(k, 9.875, 3.88, 19, 0.15, 7.76, 2.96, 'metal');
+}
+
+/** Gołe ściany zabudowują nisze, budki, saloniki, tablice i skrytki; portale zostają wolne. */
+export function cladding(k) {
+  const seen = obstacles(k);
+  for (const [x, z, t, w] of portals) {
+    const u = w / 2 + 0.35;
+    const [hx, hz] = t ? [1.6, u] : [u, 1.6];
+    seen.things.push({
+      x0: x - hx,
+      x1: x + hx,
+      z0: z - hz,
+      z1: z + hz,
+      y0: 0,
+      y1: 3.4,
+    });
+  }
+  const [NICHE, PHONES, NEWS, BOARD, LOCKERS] = [
+    'alcove',
+    'phones',
+    'news',
+    'board',
+    'lockers',
+  ].map((id) => 'run9_wall_' + id);
+  for (const [key, modules, limit, y = 0] of [
+    ['kasy', [BOARD, NEWS, PHONES], 6],
+    ['pasaz', [NEWS, NICHE, PHONES], 9],
+    ['bagaz', [LOCKERS, LOCKERS, NICHE], 9],
+    ['hala', [NICHE, BOARD, PHONES], 8],
+    ['kontrola', [NICHE, LOCKERS], 6],
+    ['poczekalnia', [NICHE, PHONES, NEWS], 7],
+    ['peron1', [NICHE, NEWS, BOARD, PHONES], 10],
+    ['peron2', [NICHE, BOARD, LOCKERS], 9],
+    ['hala', [NICHE, BOARD], 8, 4.8],
+  ]) {
+    const r = rooms.find((room) => room[1] === key)[2];
+    dressWalls(
+      k,
+      { r: [r.minX, r.maxX, r.minZ, r.maxZ], inset: 0.27, y },
+      modules,
+      { height: 3.5, pitch: 3.6, limit, seen, reach: 0.14 },
+    );
+  }
 }

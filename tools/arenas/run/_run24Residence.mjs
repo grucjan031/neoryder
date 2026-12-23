@@ -264,8 +264,10 @@ function lobby(k) {
   k.deco('lux_suitcase', 14.9, 0, 11.6, 1.0);
   k.deco('blk_bags', -2.2, 0, 10.2, 1.9);
   k.deco('blk_shoes', 4.6, 0, 18.9, 1.1);
-  for (const [x, p] of [[0, 9], [7.2, 9], [14, 6]]) ringLamp(k, x, 14, LOBBY_H, p, 9.5);
+  for (const [x, p] of [[7.2, 9], [14, 6]]) ringLamp(k, x, 14, LOBBY_H, p, 9.5);
   k.light(-6.6, 2.0, 9.4, COLOR.blue, 5, 5, { floorY: 0 });
+  fixtures.push([0, 14]);
+  k.light(0, 3.1, 14, WARM, 14, 10, { floorY: 0, priority: 8 });
   sconce(k, 'lobby', 's', -7.0);
   sconce(k, 'lobby', 's', 2.6);
   sconce(k, 'lobby', 's', 6.4);
@@ -314,18 +316,18 @@ function hall(k) {
   rail(k, 'z', -5.2, -3.0, 5.0, GALLERY);
   rail(k, 'x', 5.0, -7.85, -5.2, GALLERY);
   const up = { y: GALLERY };
-  for (const x of [-4.6, 4.9]) against(k, 'hall', 'n', x, 'res_bookshelf_wall', up);
+  against(k, 'hall', 'n', -4.6, 'res_bookshelf_wall', up);
   against(k, 'hall', 'n', -7.0, 'blk_floor_lamp', up);
   wallArt(k, 'hall', 'n', 0, 5.55, 'run24_mural', 4.2, 2.8);
   put(k, 'res_lounge_armchair', 1.9, GALLERY, -4.9, 0.4);
-  put(k, 'res_side_table', 3.0, GALLERY, -5.2, 0);
-  k.deco('res_table_lamp', 3.0, GALLERY + 0.57, -5.2, 0);
+  put(k, 'res_side_table', 0, GALLERY, -5.2, 0);
+  k.deco('res_table_lamp', 0, GALLERY + 0.57, -5.2, 0);
   put(k, 'res_lounge_armchair', -1.9, GALLERY, -4.9, -0.4);
   against(k, 'hall', 'w', -1.2, 'res_decor_shelf', up);
   against(k, 'hall', 'w', 2.4, 'res_foyer_console', up);
   portrait(k, 'run24_portrait', 'hall', 'w', 2.4, 5.9, 1.2, 1.6);
   put(k, 'res_holo_globe_stand', -6.7, GALLERY, 4.0, 0);
-  against(k, 'hall', 'e', -4.4, 'res_tactical_gun_cabinet', up);
+  wallAt(k, 'hall', 'n', 3.97, GALLERY + 0.6, 'run24_safe', 0.13);
   rug(k, 0, -4.4, 4.2, 2.2, 0, GALLERY + 0.012);
   k.light(3.0, GALLERY + 1.3, -4.9, WARM, 7, 6, { floorY: GALLERY });
   k.light(-6.8, GALLERY + 1.7, 0.6, COLOR.violet, 5, 6, { floorY: GALLERY });
@@ -693,7 +695,7 @@ function admin(k) {
   put(k, 'res_security_console', 24, 0, 11.4, 0);
   against(k, 'admin', 'n', 22.0, 'res_cctv_monitor_wall', { collide: false });
   against(k, 'admin', 'n', 26.2, 'res_cctv_monitor_wall', { collide: false });
-  decal(k, 'lux_monitoring', 24.1, 3.0, 8.22, 2.0, 1.1, 0);
+  decal(k, 'lux_monitoring', 24.4, 3.0, 8.22, 2.0, 1.1, 0);
   put(k, 'off_office_chair', 24, 0, 12.8, PI);
   against(k, 'admin', 'e', 17, 'off_filing_cabinet');
   put(k, 'blk_desk', 21.4, 0, 18.4, PI);
@@ -716,7 +718,44 @@ function admin(k) {
   npc(k, 'luxResident', 28.6, 11.0, PI + 0.5, 'cowering');
 }
 
+/* ───────────── elementy interaktywne ───────────── */
+
+function mechanisms(k) {
+  const shelf = bounds('res_bookshelf_wall');
+  const depth = shelf.max[2] - shelf.min[2], tall = shelf.max[1];
+  const back = -6 + 0.15 + 0.15 + 0.12 + depth / 2; // przed skrytką
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        // Żyrandol recepcji: spada na środek holu wejściowego i zostaje jako osłona.
+        id: 'chandelier', prompt: 'chandelier', mode: 'once',
+        triggers: [{ kind: 'switch', look: 'lever', position: vec(3.7, 1.35, 8.3), yaw: 0 }],
+        effects: [
+          { kind: 'mover', motion: 'drop', from: vec(0, 3.85, 14), to: vec(0, 0.76, 14), size: vec(2.8, 1.5, 2.8), model: 'run24_chandelier', ropeTopY: LOBBY_H, shockM: 3.2 },
+          { kind: 'lights', area: { x0: -1, x1: 1, z0: 13, z1: 15 }, stun: false },
+        ],
+      },
+      {
+        // Biblioteka antresoli: regał odsłania skrytkę założyciela.
+        id: 'founder-stash', prompt: 'bookcase', mode: 'once',
+        triggers: [{ kind: 'switch', look: 'button', position: vec(2.7, GALLERY + 1.35, -5.7), yaw: 0 }],
+        effects: [
+          { kind: 'mover', from: vec(4.9, GALLERY + tall / 2, back), to: vec(6.2, GALLERY + tall / 2, back), size: vec(shelf.max[0] - shelf.min[0], tall, depth), model: 'res_bookshelf_wall', moveS: 1.6 },
+          { kind: 'supply', heal: true, energy: true },
+        ],
+      },
+      {
+        // Biuro OKO DOMOWE: główny wyłącznik holu i korytarza.
+        id: 'house-eye', prompt: 'lightsOff', promptOn: 'lightsOn', mode: 'toggle',
+        triggers: [{ kind: 'switch', look: 'breaker', position: vec(18.2, 1.35, 13), yaw: Q }],
+        effects: [{ kind: 'lights', area: { x0: -8, x1: 18, z0: -6, z1: 20 } }],
+      },
+    ],
+  });
+}
+
 export function build(k) {
+  mechanisms(k);
   fixtures.length = 0;
   shell(k);
   for (const room of [lobby, hall, luxApartment, smallFlat, familyFlat, renovation, gym, commons, recreation, tech, corridor, admin]) room(k);

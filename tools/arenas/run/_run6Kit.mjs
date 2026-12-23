@@ -9,6 +9,7 @@ import {
   Q,
   COLOR,
 } from './_run3Kit.mjs';
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 export const rooms = [
   [
     'Brama targu',
@@ -16,7 +17,7 @@ export const rooms = [
     R(-10, 10, 22, 34),
     5.5,
     'amber',
-    'facade',
+    'run6_wall',
     'interior',
   ],
   [
@@ -25,17 +26,25 @@ export const rooms = [
     R(-30, -10, 6, 34),
     9,
     'amber',
-    'targ_wood_planks',
+    'run6_plank',
     'dense',
   ],
-  ['Hala rybna', 'ryby', R(10, 30, 6, 34), 5.2, 'blue', 'metal', 'interior'],
+  [
+    'Hala rybna',
+    'ryby',
+    R(10, 30, 6, 34),
+    5.2,
+    'blue',
+    'run6_tile',
+    'interior',
+  ],
   [
     'Pasaż części',
     'czesci',
     R(-30, -10, -14, 6),
     4.8,
     'violet',
-    'facade',
+    'run6_tin',
     'dense',
   ],
   [
@@ -44,7 +53,7 @@ export const rooms = [
     R(10, 30, -14, 6),
     4.2,
     'green',
-    'med_wall_panel',
+    'run6_mint',
     'interior',
   ],
   [
@@ -62,10 +71,18 @@ export const rooms = [
     R(-30, -4, -38, -14),
     7.6,
     'warm',
-    'formwork_plywood',
+    'run6_wall',
     'high',
   ],
-  ['Dok maglevu', 'dostawy', R(-4, 30, -38, -14), 10, 'blue', 'metal', 'open'],
+  [
+    'Dok maglevu',
+    'dostawy',
+    R(-4, 30, -38, -14),
+    10,
+    'blue',
+    'run6_tin',
+    'open',
+  ],
 ];
 // Barwa świecącej listwy pod stropem każdej strefy (plac zostaje bez listwy).
 const BAND = [
@@ -211,7 +228,7 @@ export function roof(k, r, h, mat) {
       r.maxX - r.minX,
       0.18,
       0.18,
-      mat === 'roof_tar' && h > 7 ? 'wood' : 'metal',
+      mat === 'run6_ceiling' && h > 7 ? 'wood' : 'metal',
       { ceiling: true },
     );
 }
@@ -221,11 +238,7 @@ export function shell(k) {
       k,
       r,
       0,
-      i === 6
-        ? 'targ_wood_planks'
-        : [2, 4].includes(i)
-          ? 'targ_fish_tiles'
-          : 'targ_wet_pavers',
+      i === 6 ? 'run6_plank' : [2, 4].includes(i) ? 'run6_tile' : 'run6_floor',
       1,
     );
     if (i === 5)
@@ -234,10 +247,10 @@ export function shell(k) {
         [-1, 1],
         [3, 10],
       ])
-        roof(k, R(a, b, -14, 22), 10, 'concrete');
-    else if (i === 7) roof(k, R(-4, 24, -38, -14), 10, 'concrete');
+        roof(k, R(a, b, -14, 22), 10, 'run6_ceiling');
+    else if (i === 7) roof(k, R(-4, 24, -38, -14), 10, 'run6_ceiling');
     // Stropy ciemne i matowe: na jasnym oprawy zostawiały białe owalne plamy.
-    else roof(k, r, h, i === 1 ? 'concrete' : 'roof_tar');
+    else roof(k, r, h, 'run6_ceiling');
     for (const [axis, at, a, b, side] of [
       ['x', r.minZ, r.minX, r.maxX, 1],
       ['x', r.maxZ, r.minX, r.maxX, -1],
@@ -260,7 +273,7 @@ export function shell(k) {
           if (lo >= a && hi <= b) holes.push([lo, hi, 3.85, 7.5]);
       if (axis === 'z' && at === -4) holes.push([-18.2, -14, 4.15, 7.5]);
       // Każda strefa ma własne lico mieszczące się po jej stronie granicy.
-      const facing = [1, 6].includes(i) && axis === 'x' ? 'metal' : mat;
+      const facing = [1, 6].includes(i) && axis === 'x' ? 'run6_plank' : mat;
       segmentedWall(k, axis, at + side * 0.09, a, b, 0, h, facing, holes, 0.18);
       const strip = (c, y, len, height, d, m) =>
         box(
@@ -368,7 +381,7 @@ export function shell(k) {
         Math.max(z, z + s * tunnel),
       ),
       0,
-      'targ_wet_pavers',
+      'run6_floor',
       1,
     );
     const height = entry ? 6.05 : 4.4;
@@ -381,7 +394,7 @@ export function shell(k) {
         Math.max(z, z + s * tunnel),
       ),
       height,
-      'roof_tar',
+      'run6_ceiling',
     );
     box(k, x, height / 2, z + s * (tunnel + 0.14), 4.8, height, 0.28, 'metal');
     for (const sign of [-1, 1])
@@ -403,7 +416,7 @@ export function shell(k) {
           k,
           R(Math.min(outerX, tunnelX), Math.max(outerX, tunnelX), z, z + 1.05),
           0,
-          'targ_wet_pavers',
+          'run6_floor',
           1,
           { walkable: false },
         );
@@ -426,7 +439,7 @@ export function upper(k) {
   ];
   for (const r of decks)
     // Pomosty z desek: na stalowej kracie oprawy placu zostawiały białe odbicia.
-    deck(k, R(...r), 4.2, 'targ_wood_planks', 0.28);
+    deck(k, R(...r), 4.2, 'run6_plank', 0.28);
   for (const [a, b, w, opts] of [
     [[-28, 0, -16], [-28, 4.2, -26], 3.2, { closed: true }],
     [[27.5, 0, -16], [17.5, 4.2, -16], 3.2, { posts: [18.6, 25.6] }],
@@ -468,8 +481,101 @@ export function upper(k) {
         opts,
       );
     beam((a + b) / 2, 4.68, b - a, 0.96, 0.09, 'wood');
-    beam((a + b) / 2, 5.2, b - a - 0.04, 0.085, 0.12, 'targ_wood_planks');
+    beam((a + b) / 2, 5.2, b - a - 0.04, 0.085, 0.12, 'run6_plank');
   }
   for (const x of [-9.25, 9.25])
     for (const z of [-12, 2, 11]) box(k, x, 1.96, z, 0.28, 3.92, 0.28, 'metal');
+}
+
+const JARS = 'run6_wall_tea',
+  STALL = 'run6_wall_shutter',
+  LAMPS = 'run6_wall_lantern',
+  PARTS = 'run6_wall_parts',
+  FISH = 'run6_wall_fish';
+/** Zabudowa gołych ścian straganami; wywołaj po meblach, planszach i spawnach. */
+export function cladding(k) {
+  const seen = obstacles(k);
+  for (const [x, z, t, w] of portals) {
+    const u = w / 2 + 0.3;
+    const [hx, hz] = t ? [1.6, u] : [u, 1.6];
+    seen.things.push({
+      x0: x - hx,
+      x1: x + hx,
+      z0: z - hz,
+      z1: z + hz,
+      y0: 0,
+      y1: 3.4,
+    });
+  }
+  for (const [i, modules, limit, y = 0] of [
+    [0, [LAMPS, STALL], 6],
+    [1, [STALL, LAMPS, JARS], 12],
+    [2, [FISH], 9],
+    [3, [PARTS, STALL], 9],
+    [4, [PARTS, JARS], 8],
+    [5, [STALL, LAMPS], 9],
+    [6, [LAMPS, JARS], 10],
+    [7, [STALL, FISH], 7],
+    // Galerie nad placem i antresola herbaciarni.
+    [5, [LAMPS, STALL, JARS], 12, 4.2],
+    [6, [JARS, LAMPS], 6, 4.2],
+  ]) {
+    const r = rooms[i][2];
+    dressWalls(
+      k,
+      { r: [r.minX, r.maxX, r.minZ, r.maxZ], inset: 0.25, y },
+      modules,
+      { height: 3.12, pitch: 3.3, limit, seen },
+    );
+  }
+}
+
+/** Pasiaste płachty rozpięte pod wysokimi stropami i smok nad sceną oraz nad garkuchniami. */
+export function canopies(k) {
+  const sail = (x, y, z, w, d, along, drop) => {
+    const slope = Math.atan2(drop, w / 2);
+    const half = Math.hypot(w / 2, drop);
+    for (const s of [-1, 1])
+      box(
+        k,
+        along ? x : x + (s * w) / 4,
+        y - drop / 2,
+        along ? z + (s * w) / 4 : z,
+        along ? d : half,
+        0.03,
+        along ? half : d,
+        'run6_awning',
+        {
+          ceiling: true,
+          walkable: false,
+          rotation: along ? vec(s * slope, 0, 0) : vec(0, 0, -s * slope),
+        },
+      );
+    for (const s of [-1, 1])
+      box(
+        k,
+        along ? x : x + (s * w) / 2,
+        y - drop,
+        along ? z + (s * w) / 2 : z,
+        along ? d + 0.3 : 0.06,
+        0.06,
+        along ? 0.06 : d + 0.3,
+        'wood',
+        { ceiling: true, walkable: false },
+      );
+  };
+  for (const [z, y] of [
+    [10.5, 8],
+    [17.5, 7.6],
+    [24.5, 8],
+    [31, 7.6],
+  ])
+    for (const x of [-25, -15]) sail(x, y, z, 4.6, 6.8, true, 0.8);
+  for (const z of [-9, 5, 17])
+    for (const s of [-1, 1]) sail(s * 6.6, 9.4, z, 4.4, 6, false, 0.9);
+  // Murale wiszą na ramach przed pilastrami.
+  box(k, 0.3, 7.1, -13.74, 7.4, 5, 0.16, 'wood', { walkable: false });
+  wallArt(k, 'run6_mural', 0.3, 7.1, -13.65, 7.2, 4.8, 0);
+  box(k, -29.74, 6.4, 20, 0.16, 5, 7.4, 'wood', { walkable: false });
+  wallArt(k, 'run6_mural', -29.65, 6.4, 20, 7.2, 4.8, Q);
 }

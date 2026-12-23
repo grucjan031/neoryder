@@ -147,7 +147,7 @@ describe('pogoda z danych', () => {
     const warehouse = weatherDefinitions.get('kuroganeWarehouse')!;
     expect(profile.precipitation.kind).toBe('none');
     expect(profile.lightning.enabled).toBe(false);
-    expect(profile.fog.color).toBe('#1a2236');
+    expect(profile.fog.color).toBe('#26304c');
     expect(profile.dust.density).toBeGreaterThan(warehouse.dust.density);
     expect(profile.fog.heightM).toBeLessThan(warehouse.fog.heightM);
     expect(profile.lighting!.hemiIntensity).toBeLessThan(

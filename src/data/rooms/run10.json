@@ -4329,7 +4329,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -27,
         "y": 1.1,
@@ -4355,7 +4355,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -21,
         "y": 1.1,
@@ -4368,7 +4368,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -21,
         "y": 7.6,
@@ -4381,7 +4381,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -15,
         "y": 1.1,
@@ -4407,7 +4407,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -9,
         "y": 1.1,
@@ -4420,7 +4420,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -9,
         "y": 7.6,
@@ -4433,7 +4433,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -3,
         "y": 1.1,
@@ -4459,7 +4459,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 3,
         "y": 1.1,
@@ -4472,7 +4472,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 3,
         "y": 7.6,
@@ -4485,7 +4485,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 9,
         "y": 1.1,
@@ -4511,7 +4511,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 17,
         "y": 1.1,
@@ -4524,7 +4524,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 17,
         "y": 7.6,
@@ -4537,7 +4537,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 14,
         "y": 8.2,
@@ -4550,7 +4550,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 21,
         "y": 1.1,
@@ -4576,7 +4576,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 27,
         "y": 1.1,
@@ -4589,7 +4589,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 27,
         "y": 7.6,
@@ -4758,7 +4758,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -27,
         "y": 1.1,
@@ -4771,7 +4771,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -27,
         "y": 7.6,
@@ -4784,7 +4784,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -21,
         "y": 1.1,
@@ -4810,7 +4810,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -15,
         "y": 1.1,
@@ -4823,7 +4823,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -15,
         "y": 7.6,
@@ -4836,7 +4836,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -9,
         "y": 1.1,
@@ -4862,7 +4862,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -4,
         "y": 1.1,
@@ -4875,7 +4875,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -4,
         "y": 7.6,
@@ -4888,7 +4888,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -1,
         "y": 8.2,
@@ -4901,7 +4901,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 4,
         "y": 1.1,
@@ -4940,7 +4940,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 9,
         "y": 1.1,
@@ -4953,7 +4953,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 9,
         "y": 7.6,
@@ -4966,7 +4966,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 15,
         "y": 1.1,
@@ -4992,7 +4992,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 21,
         "y": 1.1,
@@ -5005,7 +5005,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 21,
         "y": 7.6,
@@ -5018,7 +5018,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 27,
         "y": 1.1,
@@ -5200,7 +5200,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5226,7 +5226,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5239,7 +5239,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5252,7 +5252,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5278,7 +5278,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5291,7 +5291,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5304,7 +5304,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5330,7 +5330,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5343,7 +5343,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5356,7 +5356,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5382,7 +5382,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5395,7 +5395,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5408,7 +5408,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5434,7 +5434,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5447,7 +5447,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5460,7 +5460,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5486,7 +5486,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5499,7 +5499,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5512,7 +5512,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5538,7 +5538,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": -29.85,
         "y": 1.1,
@@ -5551,7 +5551,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": -29.85,
         "y": 7.6,
@@ -5759,7 +5759,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5772,7 +5772,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -5785,7 +5785,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5811,7 +5811,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5824,7 +5824,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -5837,7 +5837,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5863,7 +5863,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5876,7 +5876,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -5889,7 +5889,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5915,7 +5915,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5928,7 +5928,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -5941,7 +5941,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5967,7 +5967,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -5980,7 +5980,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -5993,7 +5993,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -6019,7 +6019,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -6032,7 +6032,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -6045,7 +6045,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -6071,7 +6071,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -6084,7 +6084,7 @@
       }
     },
     {
-      "material": "rust",
+      "material": "run10_lime",
       "position": {
         "x": 29.85,
         "y": 7.6,
@@ -6097,7 +6097,7 @@
       }
     },
     {
-      "material": "smog_soot_wall",
+      "material": "run10_green",
       "position": {
         "x": 29.85,
         "y": 1.1,
@@ -9831,12 +9831,12 @@
       "position": {
         "x": -29,
         "y": 4.075,
-        "z": -1.75
+        "z": -0.95
       },
       "size": {
         "x": 2,
         "y": 0.25,
-        "z": 3.5
+        "z": 1.9
       },
       "walkable": true
     },
@@ -10226,12 +10226,12 @@
       "position": {
         "x": -28,
         "y": 5.25,
-        "z": -1.75
+        "z": -0.95
       },
       "size": {
         "x": 0.05,
         "y": 0.06,
-        "z": 3.5
+        "z": 1.9
       }
     },
     {
@@ -10239,12 +10239,12 @@
       "position": {
         "x": -28,
         "y": 4.75,
-        "z": -1.75
+        "z": -0.95
       },
       "size": {
         "x": 0.05,
         "y": 0.05,
-        "z": 3.5
+        "z": 1.9
       }
     },
     {
@@ -10252,12 +10252,12 @@
       "position": {
         "x": -28,
         "y": 4.26,
-        "z": -1.75
+        "z": -0.95
       },
       "size": {
         "x": 0.05,
         "y": 0.12,
-        "z": 3.5
+        "z": 1.9
       }
     },
     {
@@ -10265,20 +10265,7 @@
       "position": {
         "x": -28,
         "y": 4.8100000000000005,
-        "z": -3.5
-      },
-      "size": {
-        "x": 0.1,
-        "y": 0.98,
-        "z": 0.1
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -28,
-        "y": 4.8100000000000005,
-        "z": -1.75
+        "z": -1.9
       },
       "size": {
         "x": 0.1,
@@ -10304,7 +10291,7 @@
       "position": {
         "x": -29,
         "y": 5.25,
-        "z": -3.5
+        "z": -1.9
       },
       "size": {
         "x": 2,
@@ -10317,7 +10304,7 @@
       "position": {
         "x": -29,
         "y": 4.75,
-        "z": -3.5
+        "z": -1.9
       },
       "size": {
         "x": 2,
@@ -10330,7 +10317,7 @@
       "position": {
         "x": -29,
         "y": 4.26,
-        "z": -3.5
+        "z": -1.9
       },
       "size": {
         "x": 2,
@@ -10343,7 +10330,7 @@
       "position": {
         "x": -30,
         "y": 4.8100000000000005,
-        "z": -3.5
+        "z": -1.9
       },
       "size": {
         "x": 0.1,
@@ -10365,6 +10352,39 @@
         "y": 1.8434,
         "z": 5.7574
       }
+    },
+    {
+      "material": "scaffold_planks",
+      "position": {
+        "x": -28.02,
+        "y": 1.865,
+        "z": -6.165
+      },
+      "size": {
+        "x": 2.6799999999999997,
+        "y": 0.040000000000000036,
+        "z": 4.869999999999999
+      },
+      "walkable": true
+    },
+    {
+      "material": "scaffold_planks",
+      "position": {
+        "x": -28.2,
+        "y": 0.8988318062835872,
+        "z": -2.064353415726461
+      },
+      "rotation": {
+        "x": 0.5087298243155534,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "x": 1.8,
+        "y": 0.1,
+        "z": 3.8700936681170908
+      },
+      "walkable": true
     },
     {
       "material": "boardwalk_planks",
@@ -12457,21 +12477,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": -28.6,
-        "y": 0.795,
-        "z": -28.6
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "ab_crate_broken",
       "position": {
         "x": -22.2,
@@ -12611,26 +12616,6 @@
       "rotation": {
         "x": 0,
         "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": -17.39,
-        "y": 0.36,
-        "z": -40.42
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
         "z": 0
       },
       "size": {
@@ -13038,84 +13023,6 @@
       "material": "metal",
       "position": {
         "x": -16.3,
-        "y": 2.23,
-        "z": -12.5
-      },
-      "size": {
-        "x": 0.1,
-        "y": 0.98,
-        "z": 0.1
-      }
-    },
-    {
-      "material": "trim",
-      "position": {
-        "x": -13.7,
-        "y": 2.67,
-        "z": -14.99
-      },
-      "size": {
-        "x": 0.05,
-        "y": 0.06,
-        "z": 4.98
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -13.7,
-        "y": 2.17,
-        "z": -14.99
-      },
-      "size": {
-        "x": 0.05,
-        "y": 0.05,
-        "z": 4.98
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -13.7,
-        "y": 1.6800000000000002,
-        "z": -14.99
-      },
-      "size": {
-        "x": 0.05,
-        "y": 0.12,
-        "z": 4.98
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -13.7,
-        "y": 2.23,
-        "z": -17.48
-      },
-      "size": {
-        "x": 0.1,
-        "y": 0.98,
-        "z": 0.1
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -13.7,
-        "y": 2.23,
-        "z": -14.99
-      },
-      "size": {
-        "x": 0.1,
-        "y": 0.98,
-        "z": 0.1
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -13.7,
         "y": 2.23,
         "z": -12.5
       },
@@ -14593,26 +14500,6 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": -9.03,
-        "y": 0.795,
-        "z": -13.38
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
         "x": -7.09,
         "y": 0.795,
         "z": -21.5
@@ -14688,39 +14575,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": -28.62,
-        "y": 0.36,
-        "z": 8.3
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
         "x": -26.81,
         "y": 0.36,
         "z": 16.94
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": -28.6,
-        "y": 0.36,
-        "z": 12.57
       },
       "size": {
         "x": 1.538,
@@ -14771,46 +14628,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "city_trash_bags",
-      "position": {
-        "x": -28.6,
-        "y": 0.322,
-        "z": 13.89
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1126,
-        "y": 0.644,
-        "z": 0.9222
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": -28.53,
-        "y": 0.5245,
-        "z": -2.7
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "ab_shopping_cart",
       "position": {
         "x": -27.11,
@@ -14826,26 +14643,6 @@
         "x": 0.543,
         "y": 1.049,
         "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_roof_sheet_fallen",
-      "position": {
-        "x": -4.71,
-        "y": 0.2226,
-        "z": 8.56
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1596,
-        "y": 0.4452,
-        "z": 2.4422
       }
     },
     {
@@ -15163,328 +14960,8 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 6.28,
-        "y": 0.36,
-        "z": 4.6
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 21.94,
-        "y": 0.36,
-        "z": -2.84
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 27.86,
-        "y": 0.36,
-        "z": 0.17
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 4.24,
-        "y": 0.36,
-        "z": -2.74
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 20.48,
-        "y": 0.36,
-        "z": -17.57
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 4.32,
-        "y": 0.36,
-        "z": -6.29
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 20.1,
-        "y": 0.36,
-        "z": -3.64
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 8.61,
-        "y": 0.36,
-        "z": 9.29
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 4.89,
-        "y": 0.36,
-        "z": 0.44
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 17.53,
-        "y": 0.36,
-        "z": -3.32
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 22.19,
-        "y": 0.36,
-        "z": 2.12
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 26.84,
-        "y": 0.36,
-        "z": -11.33
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 21.7,
-        "y": 0.795,
-        "z": -11.73
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 25.78,
-        "y": 0.795,
-        "z": -22.95
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 7.75,
-        "y": 0.795,
-        "z": 7.03
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 22.06,
-        "y": 0.795,
-        "z": 0.68
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 20.15,
-        "y": 0.795,
-        "z": -15.37
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
         "x": 8.39,
-        "y": 0.795,
+        "y": 0.36,
         "z": -4.36
       },
       "rotation": {
@@ -15493,18 +14970,18 @@
         "z": 0
       },
       "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
       }
     },
     {
       "instance": true,
       "material": "metal",
-      "model": "city_crates",
+      "model": "ab_crate_broken",
       "position": {
         "x": 24.47,
-        "y": 0.795,
+        "y": 0.36,
         "z": -9.33
       },
       "rotation": {
@@ -15513,6 +14990,221 @@
         "z": 0
       },
       "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 2.64,
+        "y": 0.36,
+        "z": 15.86
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 19.29,
+        "y": 0.36,
+        "z": -13.14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 22.35,
+        "y": 0.36,
+        "z": -7.76
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 12.06,
+        "y": 0.36,
+        "z": 6.06
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 11.22,
+        "y": 0.36,
+        "z": 3.66
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 7.11,
+        "y": 0.36,
+        "z": 6.73
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 9,
+        "y": 0.36,
+        "z": -1.39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 2.5,
+        "y": 0.36,
+        "z": -16.64
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 21.8,
+        "y": 0.36,
+        "z": -19.09
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 3.95,
+        "y": 0.36,
+        "z": -4.07
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 27.33,
+        "y": 0.795,
+        "z": 1.53
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
         "x": 1.212,
         "y": 1.59,
         "z": 1.256
@@ -15523,9 +15215,29 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 2.64,
+        "x": 6.57,
         "y": 0.795,
-        "z": 15.86
+        "z": 10.95
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 5.07,
+        "y": 0.795,
+        "z": 7.63
       },
       "rotation": {
         "x": 0,
@@ -15541,230 +15253,10 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 19.29,
-        "y": 0.5245,
-        "z": -13.14
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 22.35,
-        "y": 0.5245,
-        "z": -7.76
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 12.06,
-        "y": 0.5245,
-        "z": 6.06
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 11.22,
-        "y": 0.5245,
-        "z": 3.66
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 7.89,
-        "y": 0.5245,
-        "z": -5.59
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_trash_bags",
-      "position": {
-        "x": 9,
-        "y": 0.322,
-        "z": -1.39
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1126,
-        "y": 0.644,
-        "z": 0.9222
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_trash_bags",
-      "position": {
-        "x": 2.5,
-        "y": 0.322,
-        "z": -16.64
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1126,
-        "y": 0.644,
-        "z": 0.9222
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_trash_bags",
-      "position": {
-        "x": 3.95,
-        "y": 0.322,
-        "z": -4.07
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1126,
-        "y": 0.644,
-        "z": 0.9222
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_trash_bags",
-      "position": {
-        "x": 27.33,
-        "y": 0.322,
-        "z": 1.53
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1126,
-        "y": 0.644,
-        "z": 0.9222
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "met_rubble_pile",
-      "position": {
-        "x": 6.57,
-        "y": 0.2795,
-        "z": 10.95
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.252,
-        "y": 0.559,
-        "z": 1.434
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "met_rubble_pile",
-      "position": {
-        "x": 5.07,
-        "y": 0.2795,
-        "z": 7.63
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.252,
-        "y": 0.559,
-        "z": 1.434
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "met_rubble_pile",
+      "model": "city_crates",
       "position": {
         "x": 12.39,
-        "y": 0.2795,
+        "y": 0.795,
         "z": -10.29
       },
       "rotation": {
@@ -15773,6 +15265,241 @@
         "z": 0
       },
       "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 2.79,
+        "y": 0.795,
+        "z": 6.95
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 8.37,
+        "y": 0.795,
+        "z": 9.01
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 20.34,
+        "y": 0.795,
+        "z": -7.12
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 22.95,
+        "y": 0.795,
+        "z": -3.33
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_shopping_cart",
+      "position": {
+        "x": 4.79,
+        "y": 0.5245,
+        "z": -11.31
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_shopping_cart",
+      "position": {
+        "x": 26.34,
+        "y": 0.5245,
+        "z": 0.62
+      },
+      "size": {
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_shopping_cart",
+      "position": {
+        "x": 13.35,
+        "y": 0.5245,
+        "z": -5.14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_shopping_cart",
+      "position": {
+        "x": 10.45,
+        "y": 0.5245,
+        "z": 16.45
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_shopping_cart",
+      "position": {
+        "x": 26.37,
+        "y": 0.5245,
+        "z": 7.71
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_trash_bags",
+      "position": {
+        "x": 20.29,
+        "y": 0.322,
+        "z": 2
+      },
+      "size": {
+        "x": 1.1126,
+        "y": 0.644,
+        "z": 0.9222
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_trash_bags",
+      "position": {
+        "x": 18.78,
+        "y": 0.322,
+        "z": -15.11
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.1126,
+        "y": 0.644,
+        "z": 0.9222
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_trash_bags",
+      "position": {
+        "x": 6.1,
+        "y": 0.322,
+        "z": -4.61
+      },
+      "size": {
+        "x": 1.1126,
+        "y": 0.644,
+        "z": 0.9222
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "met_rubble_pile",
+      "position": {
+        "x": 1.8,
+        "y": 0.2795,
+        "z": -7.39
+      },
+      "size": {
         "x": 2.252,
         "y": 0.559,
         "z": 1.434
@@ -15783,14 +15510,9 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": 2.79,
+        "x": 8.14,
         "y": 0.2795,
-        "z": 6.95
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
+        "z": 0.44
       },
       "size": {
         "x": 2.252,
@@ -15801,56 +15523,31 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_debris_pile",
+      "model": "met_rubble_pile",
       "position": {
-        "x": 26.81,
-        "y": 0.3395,
-        "z": 9.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
+        "x": 22.1,
+        "y": 0.2795,
+        "z": -6.25
       },
       "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
+        "x": 2.252,
+        "y": 0.559,
+        "z": 1.434
       }
     },
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_debris_pile",
+      "model": "met_rubble_pile",
       "position": {
-        "x": 28.45,
-        "y": 0.3395,
-        "z": -7.12
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
+        "x": 12.4,
+        "y": 0.2795,
+        "z": 15.15
       },
       "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_debris_pile",
-      "position": {
-        "x": 27.09,
-        "y": 0.3395,
-        "z": 16.45
-      },
-      "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
+        "x": 2.252,
+        "y": 0.559,
+        "z": 1.434
       }
     },
     {
@@ -15858,13 +15555,13 @@
       "material": "metal",
       "model": "city_dumpster",
       "position": {
-        "x": 27.63,
+        "x": 28.66,
         "y": 0.665,
-        "z": -19.35
+        "z": -19.37
       },
       "rotation": {
         "x": 0,
-        "y": 4.71238898038469,
+        "y": 1.5707963267948966,
         "z": 0
       },
       "size": {
@@ -15878,9 +15575,9 @@
       "material": "metal",
       "model": "city_dumpster",
       "position": {
-        "x": 28.44,
+        "x": 28.26,
         "y": 0.665,
-        "z": 2
+        "z": 15.64
       },
       "rotation": {
         "x": 0,
@@ -15898,9 +15595,9 @@
       "material": "metal",
       "model": "wh_weapon_case_stack",
       "position": {
-        "x": 11.84,
+        "x": 8.78,
         "y": 0.55,
-        "z": -17.39
+        "z": -13.41
       },
       "rotation": {
         "x": 0,
@@ -15918,9 +15615,14 @@
       "material": "metal",
       "model": "wh_weapon_case_stack",
       "position": {
-        "x": 5.31,
+        "x": 3.83,
         "y": 0.55,
-        "z": -9.06
+        "z": -16.11
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
       },
       "size": {
         "x": 1.6,
@@ -15933,9 +15635,14 @@
       "material": "metal",
       "model": "wh_weapon_case_stack",
       "position": {
-        "x": 6.49,
+        "x": 6.02,
         "y": 0.55,
-        "z": -7.74
+        "z": -8.77
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
       },
       "size": {
         "x": 1.6,
@@ -15948,29 +15655,9 @@
       "material": "metal",
       "model": "ab_roof_sheet_fallen",
       "position": {
-        "x": 15.21,
+        "x": 21.41,
         "y": 0.2226,
-        "z": 2.88
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1596,
-        "y": 0.4452,
-        "z": 2.4422
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_roof_sheet_fallen",
-      "position": {
-        "x": 18.3,
-        "y": 0.2226,
-        "z": -7.18
+        "z": -1.74
       },
       "size": {
         "x": 1.1596,
@@ -16023,6 +15710,26 @@
       "material": "metal",
       "model": "ab_mattress_camp",
       "position": {
+        "x": -5.6,
+        "y": 0.1935,
+        "z": 5.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3016,
+        "y": 0.387,
+        "z": 2.187
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_mattress_camp",
+      "position": {
         "x": 0,
         "y": 0.1935,
         "z": -3.3
@@ -16038,13 +15745,13 @@
       "material": "metal",
       "model": "ab_shopping_cart",
       "position": {
-        "x": -4.6,
+        "x": 4.4,
         "y": 0.5245,
-        "z": 4.4
+        "z": 4.2
       },
       "rotation": {
         "x": 0,
-        "y": 1.5707963267948966,
+        "y": 4.71238898038469,
         "z": 0
       },
       "size": {
@@ -16254,26 +15961,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "city_trash_bags",
-      "position": {
-        "x": 9,
-        "y": 0.322,
-        "z": 6.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1126,
-        "y": 0.644,
-        "z": 0.9222
-      }
-    },
-    {
       "material": "trim",
       "position": {
         "x": -5.23,
@@ -16486,9 +16173,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 6.04,
+        "x": -0.76,
         "y": 0.36,
-        "z": -3.5
+        "z": 5.62
       },
       "rotation": {
         "x": 0,
@@ -16506,13 +16193,13 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 0.94,
+        "x": -2.78,
         "y": 0.36,
-        "z": 10.36
+        "z": 6.76
       },
       "rotation": {
         "x": 0,
-        "y": 3.141592653589793,
+        "y": 1.5707963267948966,
         "z": 0
       },
       "size": {
@@ -16526,14 +16213,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 3.64,
+        "x": -3.33,
         "y": 0.36,
-        "z": 10.94
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
+        "z": -2.99
       },
       "size": {
         "x": 1.538,
@@ -17734,9 +17416,14 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 21.04,
+        "x": 3.3,
         "y": 0.36,
-        "z": -33.06
+        "z": -32.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
       },
       "size": {
         "x": 1.538,
@@ -17749,9 +17436,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 22.62,
+        "x": 7.25,
         "y": 0.36,
-        "z": -31.03
+        "z": -33.74
       },
       "rotation": {
         "x": 0,
@@ -17769,9 +17456,44 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 2.04,
+        "x": 12.5,
         "y": 0.36,
-        "z": -25.99
+        "z": -35.81
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 12.08,
+        "y": 0.36,
+        "z": -32.54
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 1.65,
+        "y": 0.36,
+        "z": -36.34
       },
       "rotation": {
         "x": 0,
@@ -17787,41 +17509,16 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_crate_broken",
+      "model": "city_crates",
       "position": {
-        "x": 10.32,
-        "y": 0.36,
-        "z": -38.26
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
+        "x": 20.34,
+        "y": 0.795,
+        "z": -29.56
       },
       "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 12.66,
-        "y": 0.36,
-        "z": -35.51
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
       }
     },
     {
@@ -17829,9 +17526,9 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 12.47,
+        "x": 4.74,
         "y": 0.795,
-        "z": -25.26
+        "z": -25.25
       },
       "rotation": {
         "x": 0,
@@ -17849,33 +17546,13 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 8.25,
+        "x": 5.36,
         "y": 0.795,
-        "z": -25.14
+        "z": -31.08
       },
       "rotation": {
         "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 17.99,
-        "y": 0.795,
-        "z": -33.18
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
+        "y": 3.141592653589793,
         "z": 0
       },
       "size": {
@@ -17889,9 +17566,14 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": 6.35,
+        "x": 22.4,
         "y": 0.2795,
-        "z": -29.01
+        "z": -38.95
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
       },
       "size": {
         "x": 2.252,
@@ -17904,33 +17586,33 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": 13.76,
+        "x": 6.71,
         "y": 0.2795,
-        "z": -30.7
+        "z": -29.99
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 2.252,
+        "y": 0.559,
+        "z": 1.434
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "met_rubble_pile",
+      "position": {
+        "x": 10.58,
+        "y": 0.2795,
+        "z": -33.68
       },
       "rotation": {
         "x": 0,
         "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.252,
-        "y": 0.559,
-        "z": 1.434
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "met_rubble_pile",
-      "position": {
-        "x": 22.52,
-        "y": 0.2795,
-        "z": -28.38
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
         "z": 0
       },
       "size": {
@@ -17957,31 +17639,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": -3.5,
-        "y": 0.795,
-        "z": -35
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": -11,
+        "x": -10.5,
         "y": 0.36,
-        "z": 37.9
+        "z": 34.5
       },
       "rotation": {
         "x": 0,
@@ -17999,9 +17661,9 @@
       "material": "metal",
       "model": "ab_debris_pile",
       "position": {
-        "x": -2,
+        "x": 13,
         "y": 0.3395,
-        "z": 38.5
+        "z": -26
       },
       "rotation": {
         "x": 0,
@@ -18019,9 +17681,9 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": -0.5,
+        "x": -4.4,
         "y": 0.2795,
-        "z": -10.4
+        "z": -35
       },
       "rotation": {
         "x": 0,
@@ -18039,7 +17701,102 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 8.5,
+        "x": -5,
+        "y": 0.36,
+        "z": 38.5
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_debris_pile",
+      "position": {
+        "x": 7.5,
+        "y": 0.3395,
+        "z": 37.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 20.5,
+        "y": 0.795,
+        "z": 10.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": -20,
+        "y": 0.36,
+        "z": 37.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "met_rubble_pile",
+      "position": {
+        "x": 1,
+        "y": 0.2795,
+        "z": 38.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 2.252,
+        "y": 0.559,
+        "z": 1.434
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 13,
         "y": 0.36,
         "z": 37.9
       },
@@ -18052,11 +17809,31 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "ab_debris_pile",
+      "position": {
+        "x": -2,
+        "y": 0.3395,
+        "z": -30.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "ab_shopping_cart",
       "position": {
-        "x": -20,
+        "x": 25.9,
         "y": 0.5245,
-        "z": 37.9
+        "z": 32.5
       },
       "rotation": {
         "x": 0,
@@ -18074,9 +17851,9 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 25.5,
+        "x": -0.5,
         "y": 0.795,
-        "z": 31.5
+        "z": -13.1
       },
       "rotation": {
         "x": 0,
@@ -18092,16 +17869,21 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_roof_sheet_fallen",
+      "model": "ab_debris_pile",
       "position": {
-        "x": 17.5,
-        "y": 0.2226,
-        "z": -26
+        "x": -2,
+        "y": 0.3395,
+        "z": -39.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
       },
       "size": {
-        "x": 1.1596,
-        "y": 0.4452,
-        "z": 2.4422
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
       }
     },
     {
@@ -18111,12 +17893,7 @@
       "position": {
         "x": 18.4,
         "y": 0.36,
-        "z": 11.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
+        "z": -24.5
       },
       "size": {
         "x": 1.538,
@@ -18129,29 +17906,9 @@
       "material": "metal",
       "model": "ab_debris_pile",
       "position": {
-        "x": 10,
+        "x": -0.5,
         "y": 0.3395,
-        "z": 14.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_debris_pile",
-      "position": {
-        "x": -8,
-        "y": 0.3395,
-        "z": 34
+        "z": 28
       },
       "rotation": {
         "x": 0,
@@ -18169,9 +17926,9 @@
       "material": "metal",
       "model": "ab_shopping_cart",
       "position": {
-        "x": -5,
+        "x": -14,
         "y": 0.5245,
-        "z": -39.5
+        "z": 37.9
       },
       "rotation": {
         "x": 0,
@@ -18189,9 +17946,9 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": -2,
+        "x": 13,
         "y": 0.795,
-        "z": -30.5
+        "z": 28
       },
       "rotation": {
         "x": 0,
@@ -18202,41 +17959,6 @@
         "x": 1.212,
         "y": 1.59,
         "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_roof_sheet_fallen",
-      "position": {
-        "x": -0.5,
-        "y": 0.2226,
-        "z": 28
-      },
-      "size": {
-        "x": 1.1596,
-        "y": 0.4452,
-        "z": 2.4422
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_debris_pile",
-      "position": {
-        "x": 13,
-        "y": 0.3395,
-        "z": 28
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
       }
     },
     {
@@ -18247,41 +17969,6 @@
         "x": 20.5,
         "y": 0.36,
         "z": 37.9
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 13,
-        "y": 0.795,
-        "z": 37.9
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": -5.5,
-        "y": 0.36,
-        "z": 39.5
       },
       "rotation": {
         "x": 0,
@@ -18297,11 +17984,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_debris_pile",
+      "model": "ab_shopping_cart",
       "position": {
-        "x": 1.9,
-        "y": 0.3395,
-        "z": 38.5
+        "x": -20,
+        "y": 0.5245,
+        "z": -17
       },
       "rotation": {
         "x": 0,
@@ -18309,9 +17996,24 @@
         "z": 0
       },
       "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_roof_sheet_fallen",
+      "position": {
+        "x": -8,
+        "y": 0.2226,
+        "z": 19
+      },
+      "size": {
+        "x": 1.1596,
+        "y": 0.4452,
+        "z": 2.4422
       }
     },
     {
@@ -18319,9 +18021,9 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": -20,
+        "x": 16,
         "y": 0.2795,
-        "z": -17
+        "z": 31
       },
       "rotation": {
         "x": 0,
@@ -18337,11 +18039,66 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "ab_crate_broken",
+      "position": {
+        "x": 0.1,
+        "y": 0.36,
+        "z": -26
+      },
+      "size": {
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": -7,
+        "y": 0.795,
+        "z": -5.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "ab_debris_pile",
       "position": {
-        "x": -8,
+        "x": 2.5,
         "y": 0.3395,
-        "z": 19
+        "z": 11.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_debris_pile",
+      "position": {
+        "x": 7.5,
+        "y": 0.3395,
+        "z": -24
       },
       "rotation": {
         "x": 0,
@@ -18357,226 +18114,56 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_shopping_cart",
+      "model": "ab_debris_pile",
       "position": {
-        "x": -0.5,
-        "y": 0.5245,
+        "x": 15,
+        "y": 0.3395,
+        "z": 3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_roof_sheet_fallen",
+      "position": {
+        "x": -1,
+        "y": 0.2226,
+        "z": -8.5
+      },
+      "size": {
+        "x": 1.1596,
+        "y": 0.4452,
+        "z": 2.4422
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "met_rubble_pile",
+      "position": {
+        "x": -6.5,
+        "y": 0.2795,
         "z": -39.5
       },
       "rotation": {
         "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": 7,
-        "y": 0.795,
-        "z": 17.5
-      },
-      "rotation": {
-        "x": 0,
         "y": 4.71238898038469,
         "z": 0
       },
       "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_roof_sheet_fallen",
-      "position": {
-        "x": 16,
-        "y": 0.2226,
-        "z": 30.4
-      },
-      "size": {
-        "x": 1.1596,
-        "y": 0.4452,
-        "z": 2.4422
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 20.5,
-        "y": 0.36,
-        "z": -22.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "city_crates",
-      "position": {
-        "x": -15.5,
-        "y": 0.795,
-        "z": 37.9
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 1.212,
-        "y": 1.59,
-        "z": 1.256
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_roof_sheet_fallen",
-      "position": {
-        "x": -27.5,
-        "y": 0.2226,
-        "z": -36.5
-      },
-      "size": {
-        "x": 1.1596,
-        "y": 0.4452,
-        "z": 2.4422
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": -8,
-        "y": 0.36,
-        "z": -35.6
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_debris_pile",
-      "position": {
-        "x": -12.5,
-        "y": 0.3395,
-        "z": 34
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 7,
-        "y": 0.5245,
-        "z": -17
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": 10,
-        "y": 0.36,
-        "z": -32
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": -24.5,
-        "y": 0.36,
-        "z": -29.6
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": -8,
-        "y": 0.5245,
-        "z": -5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
+        "x": 2.252,
+        "y": 0.559,
+        "z": 1.434
       }
     },
     {
@@ -18597,21 +18184,41 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_shopping_cart",
+      "model": "ab_debris_pile",
       "position": {
         "x": -20,
-        "y": 0.5245,
-        "z": -35
+        "y": 0.3395,
+        "z": -34.4
       },
       "rotation": {
         "x": 0,
-        "y": 3.141592653589793,
+        "y": 1.5707963267948966,
         "z": 0
       },
       "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": -8,
+        "y": 0.795,
+        "z": 31
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
       }
     },
     {
@@ -18634,9 +18241,9 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": 13.5,
+        "x": 14.5,
         "y": 0.2795,
-        "z": 10.5
+        "z": 11.5
       },
       "rotation": {
         "x": 0,
@@ -18654,9 +18261,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 23.5,
+        "x": -23,
         "y": 0.36,
-        "z": 10.9
+        "z": 25
       },
       "size": {
         "x": 1.538,
@@ -18667,41 +18274,21 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_shopping_cart",
+      "model": "ab_debris_pile",
       "position": {
-        "x": 11.5,
-        "y": 0.5245,
-        "z": -6.5
+        "x": 7,
+        "y": 0.3395,
+        "z": 19
       },
       "rotation": {
         "x": 0,
-        "y": 3.141592653589793,
+        "y": 1.5707963267948966,
         "z": 0
       },
       "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 20.5,
-        "y": 0.5245,
-        "z": 8.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
       }
     },
     {
@@ -18709,9 +18296,9 @@
       "material": "metal",
       "model": "ab_roof_sheet_fallen",
       "position": {
-        "x": -23,
+        "x": -27.5,
         "y": 0.2226,
-        "z": 25
+        "z": 20.5
       },
       "size": {
         "x": 1.1596,
@@ -18724,9 +18311,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": -27.5,
+        "x": 19,
         "y": 0.36,
-        "z": 20.5
+        "z": 7
       },
       "rotation": {
         "x": 0,
@@ -18764,9 +18351,9 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": -0.5,
+        "x": -8,
         "y": 0.2795,
-        "z": -14
+        "z": -35.6
       },
       "rotation": {
         "x": 0,
@@ -18782,31 +18369,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": 18.4,
-        "y": 0.5245,
-        "z": 16
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 1,
+        "x": 18,
         "y": 0.795,
-        "z": -34.4
+        "z": 13.5
       },
       "rotation": {
         "x": 0,
@@ -18822,36 +18389,16 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_debris_pile",
+      "model": "ab_roof_sheet_fallen",
       "position": {
-        "x": -1.4,
-        "y": 0.3395,
+        "x": 7,
+        "y": 0.2226,
         "z": 14.5
       },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
       "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_crate_broken",
-      "position": {
-        "x": -17,
-        "y": 0.36,
-        "z": 23.5
-      },
-      "size": {
-        "x": 1.538,
-        "y": 0.72,
-        "z": 1.2628
+        "x": 1.1596,
+        "y": 0.4452,
+        "z": 2.4422
       }
     },
     {
@@ -18859,9 +18406,9 @@
       "material": "metal",
       "model": "ab_shopping_cart",
       "position": {
-        "x": -7.5,
+        "x": -1.4,
         "y": 0.5245,
-        "z": -12
+        "z": 14.5
       },
       "rotation": {
         "x": 0,
@@ -18879,9 +18426,9 @@
       "material": "metal",
       "model": "ab_roof_sheet_fallen",
       "position": {
-        "x": 23.5,
+        "x": 22,
         "y": 0.2226,
-        "z": 19
+        "z": -23
       },
       "size": {
         "x": 1.1596,
@@ -18894,9 +18441,14 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": -13.5,
+        "x": -17,
         "y": 0.36,
-        "z": -33
+        "z": 23.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
       },
       "size": {
         "x": 1.538,
@@ -18907,11 +18459,91 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "ab_debris_pile",
+      "position": {
+        "x": 21.5,
+        "y": 0.3395,
+        "z": 17
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "met_rubble_pile",
+      "position": {
+        "x": -1.4,
+        "y": 0.2795,
+        "z": -17
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 2.252,
+        "y": 0.559,
+        "z": 1.434
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_debris_pile",
+      "position": {
+        "x": 16.5,
+        "y": 0.3395,
+        "z": -33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3486,
+        "y": 0.679,
+        "z": 1.6294
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "ab_shopping_cart",
       "position": {
-        "x": 2.5,
+        "x": 16,
         "y": 0.5245,
-        "z": 31
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 0.543,
+        "y": 1.049,
+        "z": 1.0072
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "ab_shopping_cart",
+      "position": {
+        "x": -7,
+        "y": 0.5245,
+        "z": 2
       },
       "rotation": {
         "x": 0,
@@ -18929,9 +18561,9 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": -0.5,
+        "x": 2.5,
         "y": 0.795,
-        "z": -18.5
+        "z": 31
       },
       "rotation": {
         "x": 0,
@@ -18971,7 +18603,7 @@
       "position": {
         "x": -6.5,
         "y": 0.2795,
-        "z": 31
+        "z": 34
       },
       "rotation": {
         "x": 0,
@@ -18987,41 +18619,16 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_debris_pile",
+      "model": "ab_crate_broken",
       "position": {
-        "x": -5,
-        "y": 0.3395,
-        "z": 35.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
+        "x": -2,
+        "y": 0.36,
+        "z": 37
       },
       "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "ab_shopping_cart",
-      "position": {
-        "x": -1.1,
-        "y": 0.5245,
-        "z": 35.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.543,
-        "y": 1.049,
-        "z": 1.0072
+        "x": 1.538,
+        "y": 0.72,
+        "z": 1.2628
       }
     },
     {
@@ -19029,9 +18636,9 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 2.5,
+        "x": 10,
         "y": 0.795,
-        "z": -12.5
+        "z": 29.5
       },
       "rotation": {
         "x": 0,
@@ -19049,9 +18656,9 @@
       "material": "metal",
       "model": "ab_crate_broken",
       "position": {
-        "x": 10,
+        "x": 11.5,
         "y": 0.36,
-        "z": 29.5
+        "z": -23
       },
       "rotation": {
         "x": 0,
@@ -19069,9 +18676,9 @@
       "material": "metal",
       "model": "ab_debris_pile",
       "position": {
-        "x": 20,
+        "x": 13.9,
         "y": 0.3395,
-        "z": -28
+        "z": -29
       },
       "rotation": {
         "x": 0,
@@ -19089,9 +18696,9 @@
       "material": "metal",
       "model": "met_rubble_pile",
       "position": {
-        "x": 20,
+        "x": 19,
         "y": 0.2795,
-        "z": 6.5
+        "z": 29.5
       },
       "rotation": {
         "x": 0,
@@ -19107,31 +18714,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "ab_debris_pile",
-      "position": {
-        "x": 1,
-        "y": 0.3395,
-        "z": -6.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.3486,
-        "y": 0.679,
-        "z": 1.6294
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": -3.5,
+        "x": 10,
         "y": 0.795,
-        "z": -26
+        "z": -8
       },
       "rotation": {
         "x": 0,
@@ -19149,9 +18736,9 @@
       "material": "metal",
       "model": "city_dumpster",
       "position": {
-        "x": -14,
+        "x": -14.25,
         "y": 0.665,
-        "z": 30
+        "z": 29.75
       },
       "size": {
         "x": 1.97,
@@ -19164,13 +18751,33 @@
       "material": "metal",
       "model": "city_crates",
       "position": {
-        "x": 7.58,
+        "x": 10.25,
         "y": 0.795,
-        "z": -31.5
+        "z": -25.75
       },
       "rotation": {
         "x": 0,
         "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.212,
+        "y": 1.59,
+        "z": 1.256
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "city_crates",
+      "position": {
+        "x": 15.25,
+        "y": 0.795,
+        "z": -27.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
         "z": 0
       },
       "size": {
@@ -20049,6 +19656,211 @@
         "y": 0.2,
         "z": 1.8
       }
+    },
+    {
+      "material": "fabric",
+      "position": {
+        "x": 5,
+        "y": 7.6,
+        "z": 24.5
+      },
+      "size": {
+        "x": 7.6,
+        "y": 5.1,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 1.4,
+        "y": 10.545,
+        "z": 24.5
+      },
+      "size": {
+        "x": 0.04,
+        "y": 0.79,
+        "z": 0.04
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 5,
+        "y": 10.545,
+        "z": 24.5
+      },
+      "size": {
+        "x": 0.04,
+        "y": 0.79,
+        "z": 0.04
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 8.6,
+        "y": 10.545,
+        "z": 24.5
+      },
+      "size": {
+        "x": 0.04,
+        "y": 0.79,
+        "z": 0.04
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "metal",
+      "position": {
+        "x": 5,
+        "y": 11,
+        "z": 24.36
+      },
+      "size": {
+        "x": 7.6,
+        "y": 0.12,
+        "z": 0.42
+      }
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -22.099999999999998,
+        "y": 1.62,
+        "z": -41.305
+      },
+      "size": {
+        "x": 3,
+        "y": 3.24,
+        "z": 0.78
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -4.099999999999998,
+        "y": 1.6,
+        "z": -41.4535
+      },
+      "size": {
+        "x": 2.86,
+        "y": 3.2,
+        "z": 0.483
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 29.315,
+        "y": 1.245,
+        "z": -22.10000000000001
+      },
+      "size": {
+        "x": 0.76,
+        "y": 2.49,
+        "z": 2.87
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 29.41,
+        "y": 1.55,
+        "z": -10.100000000000009
+      },
+      "size": {
+        "x": 0.57,
+        "y": 3.1,
+        "z": 2.764
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 29.429000000000002,
+        "y": 1.53,
+        "z": 19.89999999999999
+      },
+      "size": {
+        "x": 0.532,
+        "y": 3.06,
+        "z": 2.82
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -29.305,
+        "y": 1.62,
+        "z": -39.85000000000001
+      },
+      "size": {
+        "x": 0.78,
+        "y": 3.24,
+        "z": 3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -29.453500000000002,
+        "y": 1.6,
+        "z": -28.10000000000001
+      },
+      "size": {
+        "x": 0.483,
+        "y": 3.2,
+        "z": 2.86
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -29.315,
+        "y": 1.245,
+        "z": 20.64999999999999
+      },
+      "size": {
+        "x": 0.76,
+        "y": 2.49,
+        "z": 2.87
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -29.41,
+        "y": 1.55,
+        "z": 25.89999999999999
+      },
+      "size": {
+        "x": 0.57,
+        "y": 3.1,
+        "z": 2.764
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "decals": [
@@ -21535,118 +21347,6 @@
       "lit": true,
       "opacity": 0.9,
       "position": {
-        "x": 4.4,
-        "y": 1.5,
-        "z": 41.67
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "poster_torn1",
-      "yaw": 3.141592653589793
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
-        "x": -29.669999999999998,
-        "y": 1.5,
-        "z": 27
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "poster_torn2",
-      "yaw": 1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
-        "x": 29.669999999999998,
-        "y": 1.5,
-        "z": 21
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "poster_torn3",
-      "yaw": -1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
-        "x": -29.669999999999998,
-        "y": 1.5,
-        "z": -15
-      },
-      "size": {
-        "h": 0.9,
-        "w": 0.9
-      },
-      "surface": "wall",
-      "texture": "sticker_cluster",
-      "yaw": 1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
-        "x": 29.669999999999998,
-        "y": 1.5,
-        "z": 15
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "poster_torn2",
-      "yaw": -1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
-        "x": 9,
-        "y": 1.5,
-        "z": -41.67
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "poster_torn1",
-      "yaw": 0
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
-        "x": 29.669999999999998,
-        "y": 1.5,
-        "z": -21
-      },
-      "size": {
-        "h": 0.9,
-        "w": 0.9
-      },
-      "surface": "wall",
-      "texture": "sticker_cluster",
-      "yaw": -1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.9,
-      "position": {
         "x": -24,
         "y": 0.012,
         "z": 30
@@ -22995,11 +22695,92 @@
     },
     {
       "lit": true,
+      "opacity": 1,
+      "position": {
+        "x": 5,
+        "y": 7.6,
+        "z": 24.54
+      },
+      "size": {
+        "h": 4.9,
+        "w": 7.35
+      },
+      "surface": "wall",
+      "texture": "run10_mural",
+      "textureFolder": "posters",
+      "yaw": 0
+    },
+    {
+      "lit": true,
+      "opacity": 0.9,
+      "position": {
+        "x": 4.4,
+        "y": 1.5,
+        "z": 41.67
+      },
+      "size": {
+        "h": 1,
+        "w": 1
+      },
+      "surface": "wall",
+      "texture": "poster_torn1",
+      "yaw": 3.141592653589793
+    },
+    {
+      "lit": true,
+      "opacity": 0.9,
+      "position": {
+        "x": -29.669999999999998,
+        "y": 1.5,
+        "z": -15
+      },
+      "size": {
+        "h": 0.9,
+        "w": 0.9
+      },
+      "surface": "wall",
+      "texture": "sticker_cluster",
+      "yaw": 1.5707963267948966
+    },
+    {
+      "lit": true,
+      "opacity": 0.9,
+      "position": {
+        "x": 29.669999999999998,
+        "y": 1.5,
+        "z": 15
+      },
+      "size": {
+        "h": 1,
+        "w": 1
+      },
+      "surface": "wall",
+      "texture": "poster_torn2",
+      "yaw": -1.5707963267948966
+    },
+    {
+      "lit": true,
+      "opacity": 0.9,
+      "position": {
+        "x": 9,
+        "y": 1.5,
+        "z": -41.67
+      },
+      "size": {
+        "h": 1,
+        "w": 1
+      },
+      "surface": "wall",
+      "texture": "poster_torn1",
+      "yaw": 0
+    },
+    {
+      "lit": true,
       "opacity": 0.92,
       "position": {
         "x": -29.669999999999998,
         "y": 1.51,
-        "z": -39
+        "z": -3
       },
       "size": {
         "h": 1,
@@ -23029,24 +22810,8 @@
       "lit": true,
       "opacity": 0.92,
       "position": {
-        "x": -29.669999999999998,
-        "y": 1.45,
-        "z": 21
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "sticker_cluster",
-      "yaw": 1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.92,
-      "position": {
         "x": 29.669999999999998,
-        "y": 1.51,
+        "y": 1.45,
         "z": -39
       },
       "size": {
@@ -23054,40 +22819,8 @@
         "w": 1
       },
       "surface": "wall",
-      "texture": "poster_torn3",
+      "texture": "sticker_cluster",
       "yaw": -1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.92,
-      "position": {
-        "x": 29.669999999999998,
-        "y": 1.5699999999999998,
-        "z": -9
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "graffiti_tag2",
-      "yaw": -1.5707963267948966
-    },
-    {
-      "lit": true,
-      "opacity": 0.92,
-      "position": {
-        "x": -21,
-        "y": 1.45,
-        "z": -41.67
-      },
-      "size": {
-        "h": 1,
-        "w": 1
-      },
-      "surface": "wall",
-      "texture": "poster_torn2",
-      "yaw": 0
     },
     {
       "lit": true,
@@ -23102,7 +22835,7 @@
         "w": 1
       },
       "surface": "wall",
-      "texture": "graffiti_tag3",
+      "texture": "poster_torn3",
       "yaw": 0
     },
     {
@@ -23118,7 +22851,7 @@
         "w": 1
       },
       "surface": "wall",
-      "texture": "poster_torn1",
+      "texture": "graffiti_tag2",
       "yaw": 3.141592653589793
     },
     {
@@ -23552,6 +23285,105 @@
       "yaw": 0
     },
     {
+      "model": "run10_moth",
+      "position": {
+        "x": 0,
+        "y": 9.86,
+        "z": 6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run10_trolley",
+      "position": {
+        "x": 10,
+        "y": 9.755,
+        "z": 17
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run10_wall_bunk",
+      "position": {
+        "x": -22.099999999999998,
+        "y": 0,
+        "z": -41.695
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run10_wall_pipes",
+      "position": {
+        "x": -4.099999999999998,
+        "y": 0,
+        "z": -41.695
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run10_wall_lockers",
+      "position": {
+        "x": 29.695,
+        "y": 0,
+        "z": -22.10000000000001
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run10_wall_altar",
+      "position": {
+        "x": 29.695,
+        "y": 0,
+        "z": -10.100000000000009
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run10_wall_pallets",
+      "position": {
+        "x": 29.695,
+        "y": 0,
+        "z": 19.89999999999999
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "run10_wall_bunk",
+      "position": {
+        "x": -29.695,
+        "y": 0,
+        "z": -39.85000000000001
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run10_wall_pipes",
+      "position": {
+        "x": -29.695,
+        "y": 0,
+        "z": -28.10000000000001
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run10_wall_lockers",
+      "position": {
+        "x": -29.695,
+        "y": 0,
+        "z": 20.64999999999999
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "run10_wall_altar",
+      "position": {
+        "x": -29.695,
+        "y": 0,
+        "z": 25.89999999999999
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
       "model": "ab_cardboard_scatter",
       "position": {
         "x": 22.99,
@@ -23572,6 +23404,15 @@
     {
       "model": "ab_cardboard_scatter",
       "position": {
+        "x": 15.51,
+        "y": 0,
+        "z": 28.03
+      },
+      "yaw": 1.02
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
         "x": 26.9,
         "y": 0,
         "z": 26.76
@@ -23586,15 +23427,6 @@
         "z": 21.99
       },
       "yaw": 2.71
-    },
-    {
-      "model": "ab_cardboard_scatter",
-      "position": {
-        "x": 18.71,
-        "y": 0,
-        "z": 28.83
-      },
-      "yaw": 3.6
     },
     {
       "model": "ab_cardboard_scatter",
@@ -23644,6 +23476,15 @@
     {
       "model": "ab_cardboard_scatter",
       "position": {
+        "x": -25.96,
+        "y": 0,
+        "z": -28.54
+      },
+      "yaw": 4.94
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
         "x": -24.61,
         "y": 4.2,
         "z": -35.77
@@ -23662,155 +23503,254 @@
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": -19.25,
+        "x": -5.21,
         "y": 0,
-        "z": -19.69
+        "z": -5.3
       },
-      "yaw": 0.9
+      "yaw": 1.48
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 27.87,
+        "x": 2.47,
         "y": 0,
-        "z": -13.86
+        "z": 4.73
       },
-      "yaw": 4.37
+      "yaw": 1.07
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 15.96,
+        "x": 5.54,
         "y": 0,
-        "z": -8.32
+        "z": 0.42999999999999994
       },
-      "yaw": 6.11
+      "yaw": 2.04
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 0.73,
+        "x": 10.39,
         "y": 0,
-        "z": 5.07
+        "z": -19.86
       },
-      "yaw": 4.71
+      "yaw": 2.32
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 26.38,
+        "x": 22.74,
         "y": 0,
-        "z": 11.71
+        "z": 2.9299999999999997
       },
-      "yaw": 0.62
+      "yaw": 3.15
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 13.36,
+        "x": 10.64,
         "y": 0,
-        "z": 13.53
+        "z": -17.15
       },
-      "yaw": 0.28
+      "yaw": 4.8
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 2.77,
+        "x": 28.1,
         "y": 0,
-        "z": 13.19
+        "z": -16.45
       },
-      "yaw": 5.48
+      "yaw": 4.29
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": -5.81,
+        "x": 18.87,
         "y": 0,
-        "z": -3.72
+        "z": -4.7
       },
-      "yaw": 2.48
+      "yaw": 0.3
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 11.15,
+        "x": -5.48,
         "y": 0,
-        "z": -29.6
+        "z": -1.9100000000000001
       },
-      "yaw": 2.41
+      "yaw": 1.01
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 26.91,
+        "x": 7.09,
         "y": 0,
-        "z": -28.91
+        "z": -27.28
       },
-      "yaw": 2.12
+      "yaw": 3.79
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 24.27,
+        "x": 25.89,
         "y": 0,
-        "z": -39.69
+        "z": -36.67
       },
-      "yaw": 0.94
+      "yaw": 1.01
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 26.94,
+        "x": 24.79,
         "y": 0,
-        "z": -38.79
+        "z": -30.12
       },
-      "yaw": 3.56
+      "yaw": 2.81
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 25.02,
+        "x": 2.61,
         "y": 0,
-        "z": -31.93
+        "z": -13.4
       },
-      "yaw": 5.67
+      "yaw": 0.29
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -24.75,
+        "y": 0,
+        "z": 37.42
+      },
+      "yaw": 0.22
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -10.69,
+        "y": 0,
+        "z": 31.88
+      },
+      "yaw": 4.49
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": 3.69,
+        "y": 0,
+        "z": 18.39
+      },
+      "yaw": 4.72
     },
     {
       "model": "ab_roof_sheet_fallen",
       "position": {
-        "x": -0.84,
+        "x": -19.12,
         "y": 0,
-        "z": -27.54
+        "z": 28.61
       },
-      "yaw": 1.87
+      "yaw": 1.8
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 23.36,
+        "x": 8.21,
         "y": 0,
-        "z": -24.02
+        "z": 21.45
       },
-      "yaw": 4.17
+      "yaw": 1.49
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 8.51,
+        "x": 23.44,
         "y": 0,
-        "z": 21.64
+        "z": 20
       },
-      "yaw": 1.46
+      "yaw": 0.86
     },
     {
       "model": "ab_cardboard_scatter",
       "position": {
-        "x": 13.45,
+        "x": 12.69,
         "y": 0,
-        "z": 25
+        "z": -1.62
       },
-      "yaw": 4.83
+      "yaw": 3.68
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": 21.04,
+        "y": 0,
+        "z": -16.8
+      },
+      "yaw": 5.08
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": 12.94,
+        "y": 0,
+        "z": -8.04
+      },
+      "yaw": 0.87
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -14.7,
+        "y": 0,
+        "z": 32.75
+      },
+      "yaw": 4.46
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -24.44,
+        "y": 0,
+        "z": 27.34
+      },
+      "yaw": 4.07
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": 7.44,
+        "y": 0,
+        "z": 4.58
+      },
+      "yaw": 0.82
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -2.5,
+        "y": 0,
+        "z": 28.78
+      },
+      "yaw": 1.44
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -6.05,
+        "y": 0,
+        "z": 31.12
+      },
+      "yaw": 5.19
+    },
+    {
+      "model": "ab_cardboard_scatter",
+      "position": {
+        "x": -3.29,
+        "y": 0,
+        "z": 26.33
+      },
+      "yaw": 3.69
     }
   ],
   "director": {
@@ -23914,7 +23854,7 @@
         "y": 1.5,
         "z": 27.5
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffa63f",
@@ -23929,7 +23869,7 @@
         "y": 1.5,
         "z": 33.2
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffb347",
@@ -23944,7 +23884,7 @@
         "y": 1.45,
         "z": -2.4
       },
-      "range": 17.5
+      "range": 22
     },
     {
       "color": "#ff9f3a",
@@ -23959,7 +23899,7 @@
         "y": 1.5,
         "z": 5.4
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ff9a3c",
@@ -23974,7 +23914,7 @@
         "y": 1.5,
         "z": 5.5
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffa63f",
@@ -23989,7 +23929,7 @@
         "y": 1.45,
         "z": -15
       },
-      "range": 17.5
+      "range": 22
     },
     {
       "color": "#ffb347",
@@ -24004,7 +23944,7 @@
         "y": 1.5,
         "z": 2.6
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ff9f3a",
@@ -24019,7 +23959,7 @@
         "y": 1.5,
         "z": 2.6
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ff9a3c",
@@ -24034,7 +23974,7 @@
         "y": 1.5,
         "z": 7.4
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffa63f",
@@ -24049,7 +23989,7 @@
         "y": 1.5,
         "z": -31.5
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffb347",
@@ -24064,7 +24004,7 @@
         "y": 5.7,
         "z": -38.5
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ff9f3a",
@@ -24079,7 +24019,7 @@
         "y": 1.5,
         "z": -32
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ff9a3c",
@@ -24094,7 +24034,7 @@
         "y": 1.5,
         "z": -14
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffa63f",
@@ -24109,7 +24049,7 @@
         "y": 1.5,
         "z": -33.4
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffb347",
@@ -24124,7 +24064,7 @@
         "y": 1.5,
         "z": -36.4
       },
-      "range": 17
+      "range": 21
     },
     {
       "color": "#ffb347",
@@ -24158,6 +24098,114 @@
     }
   ],
   "maxAlive": 10,
+  "mechanisms": [
+    {
+      "effects": [
+        {
+          "from": {
+            "x": 10,
+            "y": 5.9,
+            "z": 17
+          },
+          "kind": "mover",
+          "model": "run10_load",
+          "motion": "drop",
+          "ropeTopY": 8.1,
+          "shockM": 3.6,
+          "size": {
+            "x": 3,
+            "y": 2.35,
+            "z": 1.83
+          },
+          "to": {
+            "x": 10,
+            "y": 1.18,
+            "z": 17
+          }
+        }
+      ],
+      "id": "crane-hook",
+      "mode": "once",
+      "prompt": "craneHook",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "lever",
+          "position": {
+            "x": 9.77,
+            "y": 1.5,
+            "z": 24.36
+          },
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "cooldownS": 28,
+      "effects": [
+        {
+          "durationS": 4,
+          "element": "electric",
+          "kind": "zone",
+          "position": {
+            "x": 0,
+            "y": 1.2,
+            "z": 5
+          },
+          "size": {
+            "x": 11,
+            "y": 2.4,
+            "z": 6.5
+          }
+        }
+      ],
+      "holdS": 4,
+      "id": "wake-moth",
+      "mode": "repeat",
+      "prompt": "wakeMoth",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "breaker",
+          "position": {
+            "x": -0.23,
+            "y": 1.5,
+            "z": 12.36
+          },
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "energy": true,
+          "heal": true,
+          "kind": "supply"
+        }
+      ],
+      "id": "manager-stash",
+      "mode": "once",
+      "prompt": "search",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": -28.55,
+            "y": 5.3,
+            "z": -37.3
+          },
+          "size": {
+            "x": 0.9,
+            "y": 1.4,
+            "z": 0.4
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 10,
   "name": "Opuszczona hala „Skład 7”",
   "playerSpawn": {
@@ -24279,8 +24327,8 @@
       "z": -15.25
     },
     {
-      "x": 9.9,
-      "z": -13.15
+      "x": 5,
+      "z": -23.2
     },
     {
       "x": -5.05,
@@ -24308,7 +24356,7 @@
       "z": -35.5
     }
   ],
-  "theme": "neonStreet",
+  "theme": "mothDepot",
   "type": "combat",
   "weather": "abandonedHall"
 }

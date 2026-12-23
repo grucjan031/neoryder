@@ -161,7 +161,7 @@ function lighting(k) {
         y - 0.12,
         z,
         COLOR[accent],
-        key === 'kontrola' ? 19 * 0.45 : key === 'hala' ? 42 : 19,
+        key === 'kontrola' ? 16 : key === 'hala' ? 42 : 28,
         10,
         {
           groundGlow: false,
@@ -174,7 +174,7 @@ function lighting(k) {
       const rodBottom = lampBottom + 1.4;
       const options = { groundGlow: false, floorY: 0 };
       // Druga lampa wisi za zegarem, poza jego obrysem.
-      for (const z of [-8, -1.6, 8, 16]) {
+      for (const z of [-8, 18]) {
         prop(k, 'bw_stn_pendant_lamp', 0, z, lampBottom);
         box(k, 0, (rodBottom + h) / 2, z, 0.045, h - rodBottom, 0.045, 'metal');
         k.light(0, lampBottom - 0.12, z, WARM_TINT, 115, 26, options);
@@ -186,7 +186,7 @@ function lighting(k) {
       }
       continue;
     }
-    const basePower = platform ? 14.4 : 8;
+    const basePower = platform ? 24 : 22;
     for (let j = 0; j < 6; j++) {
       const columnX = r.minX + ((r.maxX - r.minX) * ((j % 3) + 1)) / 4;
       // Środkowa kolumna omija kładkę i bieg rampy na danym peronie.
@@ -216,8 +216,17 @@ function lighting(k) {
       floorY: 4.8,
     });
   }
-  box(k, 0, 5.97, 0, 0.55, 0.06, 0.55, 'light_panel');
-  k.light(0, 5.81, 0, WARM_TINT, 16, 13, { groundGlow: false, floorY: 0 });
+  // Kule zegara i obręcz żurawi: dwa główne światła hali.
+  k.light(0, 3.5, 1.9, WARM_TINT, 60, 16, {
+    groundGlow: false,
+    floorY: 0,
+    priority: 4,
+  });
+  k.light(0, 10.7, 11.5, WARM_TINT, 130, 22, {
+    groundGlow: false,
+    floorY: 0,
+    priority: 4,
+  });
 }
 function screen(k, x, y, z, w, h, t, texture, stand = false) {
   const yaw = t * Q;

@@ -146,7 +146,13 @@ export function furnish(k, p) {
     p.prop('bw_' + name, x, z, y, turn);
   const planter = (x, z, turn = 0) => {
     p.reserve(R(x - 1.2, x + 1.2, z - 1.2, z + 1.2));
-    k.deco('bw_planter_bio', x, 0, z, turn * Q);
+    k.deco(
+      Math.round(x + z) % 2 ? 'run5_planter_a' : 'run5_planter_b',
+      x,
+      0,
+      z,
+      turn * Q,
+    );
     roundCollider(k, x, 0, z, 2.4, 0.67);
   };
   // Cztery automaty: nadruki i obudowy mogą się scalić z materiałami statyki.
@@ -411,11 +417,18 @@ export function furnish(k, p) {
   );
   prop('lab_analyzer_bench', 26, -6.8);
   for (const s of [-1, 1]) {
-    box(k, 14 * s, 0.27, -23, 3.4, 0.54, 3.4, 'trim');
-    p.reserve(R(14 * s - 1.5, 14 * s + 1.5, -24.5, -21.5), 0.54);
-    k.deco('bw_helix_sculpture', 14 * s, 0.54, -23);
-    roundCollider(k, 14 * s, 0.54, -23, 3, 0.9);
-    box(k, 14 * s, 4.99, -23, 0.2, 7.1, 0.2, 'metal', { visible: false });
+    // Drzewo podwójnej helisy w sadzawce: znak przychodni i osłona ogrodu.
+    p.reserve(R(14 * s - 3, 14 * s + 3, -26, -20), 0.42);
+    k.deco('run5_pond', 14 * s, 0, -23);
+    k.deco('run5_helix_tree', 14 * s, 0.2, -23, s < 0 ? 0 : 2.2);
+    k.arena.qaIgnore(
+      'modelInModel',
+      'run5_helix_tree',
+      { x: 14 * s, z: -23 },
+      'Drzewo rośnie na wyspie w środku sadzawki.',
+    );
+    roundCollider(k, 14 * s, 0, -23, 5.8, 0.42);
+    roundCollider(k, 14 * s, 0.42, -23, 2.5, 7.4);
     for (const [x, z] of [
       [6, -16],
       [21, -16],
@@ -426,13 +439,13 @@ export function furnish(k, p) {
     ])
       planter(s * x, z, (x + 3 + (s > 0 ? 1 : 0)) % 4);
     for (const [x, z] of [
-      [4.5, -24],
+      [4.5, -21.6],
       [4.5, -29.4],
       [4.5, -18.8],
     ])
       prop('implant_showcase', s * x, z);
     prop('info_totem', s * 19, -11.8);
-    prop('info_totem', s * 11, -26);
+    prop('info_totem', s * 9, -30);
     prop('waiting_seats', s * 9.8, -17.8, 2);
     prop('waiting_seats', s * 18, -27.3, 1);
     for (const [x, z] of [
@@ -455,5 +468,5 @@ export function furnish(k, p) {
       seat(k, x - 0.85, z);
       detail(k, x - 0.2, 0.89, z, 0.12, 0.14, 0.12, 'plaster');
     }
-  monitor(k, 14, 1.6, -21.293, 0.9, 0.9, 0, 'med_floor_helix_logo', true);
+  monitor(k, 14, 1.6, -19.4, 0.9, 0.9, 0, 'med_floor_helix_logo', true);
 }

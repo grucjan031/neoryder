@@ -38,7 +38,8 @@ export const ZONES = [
   ['Kapliczka i wyłamana klatka', 'h6', R(0, 30, -42, -24), 'dense'],
 ];
 export function zoneOf(x, z) {
-  const inside = (r) => x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ;
+  const inside = (r) =>
+    x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ;
   for (const id of ['h1', 'h5', 'h6', 'h4', 'h2', 'h3']) {
     const zone = ZONES.find((s) => s[1] === id);
     if (inside(zone[2])) return id;
@@ -92,7 +93,8 @@ export function createCtx(k) {
 }
 function footprintOf(b) {
   const yaw = b.rotation?.y ?? 0;
-  const quarter = !b.rotation?.x && !b.rotation?.z && Math.abs(Math.cos(yaw)) < 1e-5;
+  const quarter =
+    !b.rotation?.x && !b.rotation?.z && Math.abs(Math.cos(yaw)) < 1e-5;
   const w = quarter ? b.size.z : b.size.x,
     d = quarter ? b.size.x : b.size.z;
   return {
@@ -104,9 +106,22 @@ function footprintOf(b) {
 }
 function cellsOf(r) {
   const out = [];
-  for (let ix = Math.max(0, Math.floor(r.minX + 30)); ix < Math.min(GW, Math.ceil(r.maxX + 30)); ix++)
-    for (let iz = Math.max(0, Math.floor(r.minZ + 42)); iz < Math.min(GH, Math.ceil(r.maxZ + 42)); iz++)
-      if (r.minX < ix - 30 + 1 && r.maxX > ix - 30 && r.minZ < iz - 42 + 1 && r.maxZ > iz - 42)
+  for (
+    let ix = Math.max(0, Math.floor(r.minX + 30));
+    ix < Math.min(GW, Math.ceil(r.maxX + 30));
+    ix++
+  )
+    for (
+      let iz = Math.max(0, Math.floor(r.minZ + 42));
+      iz < Math.min(GH, Math.ceil(r.maxZ + 42));
+      iz++
+    )
+      if (
+        r.minX < ix - 30 + 1 &&
+        r.maxX > ix - 30 &&
+        r.minZ < iz - 42 + 1 &&
+        r.maxZ > iz - 42
+      )
         out.push(iz * GW + ix);
   return out;
 }
@@ -122,7 +137,12 @@ export function reach(c, grid = c.grid) {
     const cur = q[i];
     const ix = cur % GW,
       iz = (cur - ix) / GW;
-    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    for (const [dx, dz] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
       const nx = ix + dx,
         nz = iz + dz;
       if (nx < 0 || nz < 0 || nx >= GW || nz >= GH) continue;
@@ -135,7 +155,7 @@ export function reach(c, grid = c.grid) {
   return { seen, count: q.length };
 }
 /** Czy kandydat nie odcina żadnego dotąd osiągalnego obszaru siatki 1 m? */
-function keepsConnected(c, rect) {
+export function keepsConnected(c, rect) {
   const before = reach(c);
   const cells = cellsOf(rect);
   const trial = c.grid.slice();
@@ -155,13 +175,18 @@ const inRect = (r, x, z, pad = 0) =>
 export function put(c, model, x, z, { y = 0, turn = 0, material } = {}) {
   if (c.keep.some((r) => inRect(r, x, z))) return null;
   // Wokół punktów kamer (zrzuty, start) nic nie leży w promieniu 3 m, chyba że to konstrukcja.
-  if (!CRITICAL.has(model) && c.avoid?.some(([ax, az]) => Math.hypot(ax - x, az - z) < 3)) return null;
+  if (
+    !CRITICAL.has(model) &&
+    c.avoid?.some(([ax, az]) => Math.hypot(ax - x, az - z) < 3)
+  )
+    return null;
   const d = dims(model);
   const odd = turn % 2 !== 0;
   const hx = (odd ? d.d : d.w) / 2,
     hz = (odd ? d.w : d.d) / 2;
   const rect = R(x - hx, x + hx, z - hz, z + hz);
-  if (rect.minX < -FX || rect.maxX > FX || rect.minZ < -FZ || rect.maxZ > FZ) return null;
+  if (rect.minX < -FX || rect.maxX > FX || rect.minZ < -FZ || rect.maxZ > FZ)
+    return null;
   if (y === 0 && !keepsConnected(c, rect)) return null;
   try {
     return c.p.prop(model, x, z, y, turn, material ? { material } : {});
@@ -183,7 +208,8 @@ const CRITICAL = new Set([
 export function must(c, model, x, z, o = {}) {
   const b = put(c, model, x, z, o);
   if (!b) {
-    if (CRITICAL.has(model)) throw new Error(`Brak miejsca na ${model} (${x}, ${z})`);
+    if (CRITICAL.has(model))
+      throw new Error(`Brak miejsca na ${model} (${x}, ${z})`);
     console.warn(`pominięto ${model} (${x}, ${z})`);
   }
   return b;
@@ -196,30 +222,64 @@ function flat(c, model, x, z, yaw = 0, y = 0) {
 /** Sprawdza obrócone obrysy po ustawieniu wszystkich przeszkód i płyt posadzki. */
 export function mountFlatDecor(c) {
   const solids = c.all.map((b) =>
-    new Box3().setFromCenterAndSize(new Vector3(), new Vector3().copy(b.size))
-      .applyMatrix4(new Matrix4().makeRotationFromEuler(new Euler(b.rotation?.x, b.rotation?.y, b.rotation?.z)))
-      .translate(new Vector3().copy(b.position)));
-  const slabs = c.all.flatMap((b, i) => b.walkable && !b.rotation ? [solids[i]] : []);
+    new Box3()
+      .setFromCenterAndSize(new Vector3(), new Vector3().copy(b.size))
+      .applyMatrix4(
+        new Matrix4().makeRotationFromEuler(
+          new Euler(b.rotation?.x, b.rotation?.y, b.rotation?.z),
+        ),
+      )
+      .translate(new Vector3().copy(b.position)),
+  );
+  const slabs = c.all.flatMap((b, i) =>
+    b.walkable && !b.rotation ? [solids[i]] : [],
+  );
   const decorBounds = (model, x, y, z, yaw, scale = 1) => {
     const d = dims(model);
     return new Box3(
       new Vector3(d.cx - d.w / 2, d.y0, d.cz - d.d / 2).multiplyScalar(scale),
-      new Vector3(d.cx + d.w / 2, d.y0 + d.h, d.cz + d.d / 2).multiplyScalar(scale),
-    ).applyMatrix4(new Matrix4().makeRotationY(yaw)).translate(new Vector3(x, y, z));
+      new Vector3(d.cx + d.w / 2, d.y0 + d.h, d.cz + d.d / 2).multiplyScalar(
+        scale,
+      ),
+    )
+      .applyMatrix4(new Matrix4().makeRotationY(yaw))
+      .translate(new Vector3(x, y, z));
   };
-  const placed = c.k.arena.toRoom().decor.map(({ model, position: { x, y, z }, yaw, scale }) =>
-    decorBounds(model, x, y, z, yaw, scale),
-  );
-  for (const {model, x, y, z, yaw} of c.flatDecor) {
+  const placed = c.k.arena
+    .toRoom()
+    .decor.map(({ model, position: { x, y, z }, yaw, scale }) =>
+      decorBounds(model, x, y, z, yaw, scale),
+    );
+  for (const { model, x, y, z, yaw } of c.flatDecor) {
     const bounds = decorBounds(model, x, y, z, yaw);
-    for (const [dx, dz] of [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    for (const [dx, dz] of [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+      [0, -1],
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ]) {
       const candidate = bounds.clone().translate(new Vector3(dx, 0, dz));
-      const supported = slabs.some(({ min, max }) => Math.abs(max.y - candidate.min.y) < 0.001 &&
-        min.x <= candidate.min.x && max.x >= candidate.max.x && min.z <= candidate.min.z && max.z >= candidate.max.z);
+      const supported = slabs.some(
+        ({ min, max }) =>
+          Math.abs(max.y - candidate.min.y) < 0.001 &&
+          min.x <= candidate.min.x &&
+          max.x >= candidate.max.x &&
+          min.z <= candidate.min.z &&
+          max.z >= candidate.max.z,
+      );
       // Dolna płaszczyzna dekoracji może stykać się z posadzką.
       const interior = candidate.clone().expandByScalar(-0.002);
-      if (!supported || solids.some((solid) => solid.intersectsBox(interior)) ||
-          placed.some((other) => other.intersectsBox(interior))) continue;
+      if (
+        !supported ||
+        solids.some((solid) => solid.intersectsBox(interior)) ||
+        placed.some((other) => other.intersectsBox(interior))
+      )
+        continue;
       c.k.deco(model, x + dx, y, z + dz, yaw);
       placed.push(candidate);
       break;
@@ -231,7 +291,13 @@ export function reserve(c, x0, x1, z0, z1, y = 0) {
   c.p.reserve(R(x0, x1, z0, z1), y);
 }
 /** Losowe rozmieszczenie `n` sztuk modelu w prostokącie. */
-export function scatter(c, rect, model, n, { y = 0, turns = [0, 1, 2, 3], tries = 40 } = {}) {
+export function scatter(
+  c,
+  rect,
+  model,
+  n,
+  { y = 0, turns = [0, 1, 2, 3], tries = 40 } = {},
+) {
   let placed = 0;
   for (let i = 0; i < n * tries && placed < n; i++) {
     const x = rect.minX + c.rnd() * (rect.maxX - rect.minX);
@@ -246,7 +312,14 @@ export function scatterFlat(c, rect, model, n, y = 0) {
   for (let i = 0; i < n; i++) {
     const x = rect.minX + c.rnd() * (rect.maxX - rect.minX);
     const z = rect.minZ + c.rnd() * (rect.maxZ - rect.minZ);
-    flat(c, model, +x.toFixed(2), +z.toFixed(2), +(c.rnd() * Math.PI * 2).toFixed(2), y);
+    flat(
+      c,
+      model,
+      +x.toFixed(2),
+      +z.toFixed(2),
+      +(c.rnd() * Math.PI * 2).toFixed(2),
+      y,
+    );
   }
 }
 
@@ -256,7 +329,9 @@ export function shell(c) {
   const { k } = c;
   floor(k);
   roof(k);
-  for (const z of [...COLUMN_Z, -42 + 0.3, 42 - 0.3].filter((z) => Math.abs(z) < 40 || true))
+  for (const z of [...COLUMN_Z, -42 + 0.3, 42 - 0.3].filter(
+    (z) => Math.abs(z) < 40 || true,
+  ))
     truss(k, z);
   // Ściany.
   hallWall(k, 'x', Z0, 1, [[12, 16, 3.4]], { trimGaps: [[11.5, 16.5]] });
@@ -274,7 +349,8 @@ export function shell(c) {
       // Zasłania fabryczną żółtą tabliczkę „04” modelu: brudna sadzowa łata na licu.
       box(k, x - 0.23, 1.58, z + 0.32, 0.53, 0.76, 0.08, 'machine');
     }
-  for (const x of COLUMN_X) box(k, x, 10.1, 0, 0.5, 0.45, 82, 'machine', { ceiling: true });
+  for (const x of COLUMN_X)
+    box(k, x, 10.1, 0, 0.5, 0.45, 82, 'machine', { ceiling: true });
 }
 
 // ---------------------------------------------------------------- H1
@@ -289,8 +365,21 @@ export function h1(c) {
   ]) {
     deck(k, r, 1.2, 'concrete', 1.2);
     reserve(c, r.minX, r.maxX, r.minZ, r.maxZ);
-    stairsSolid(k, { x: stairX, z: 40.2, dx: dirX, width: 2.4, top: 1.2, material: 'tread_plate' });
-    reserve(c, Math.min(stairX, stairX + dirX * 1.9), Math.max(stairX, stairX + dirX * 1.9), 39, 41.4);
+    stairsSolid(k, {
+      x: stairX,
+      z: 40.2,
+      dx: dirX,
+      width: 2.4,
+      top: 1.2,
+      material: 'tread_plate',
+    });
+    reserve(
+      c,
+      Math.min(stairX, stairX + dirX * 1.9),
+      Math.max(stairX, stairX + dirX * 1.9),
+      39,
+      41.4,
+    );
     k.p.ramp({
       from: vec(rampX, 1.2, 38.7),
       to: vec(rampX, 0, 31.5),
@@ -381,11 +470,20 @@ export function h2(c) {
   const top1 = must(c, 'ab_rack_tall_toppled', -15, -15);
   top1.walkable = true;
   // Wrapper bloków trzyma oryginał, więc znacznik `walkable` (to nie osłona) trzeba dopisać także tam.
-  c.all.findLast((b) => b.model === 'ab_rack_tall_toppled' && b.position.x === -15 && b.position.z === -15).walkable = true;
-  // Blacha i poręcze wyznaczają ciąg od rampy do stanowiska na przewróconym regale.
+  c.all.findLast(
+    (b) =>
+      b.model === 'ab_rack_tall_toppled' &&
+      b.position.x === -15 &&
+      b.position.z === -15,
+  ).walkable = true;
+  // Blacha wyznacza ciąg od rampy do stanowiska; od wschodu bez poręczy, żeby wrogowie weszli na cały regał.
   deck(k, R(-16.3, -13.7, -17.48, -12.5), 1.62, 'corrugated', 0.06);
-  for (const x of [-16.3, -13.7]) railing(k, 'z', x, -17.48, -12.5, 1.62);
-  railing(k, 'x', -17.48, -16.3, -13.7, 1.62, { skipStart: true, skipEnd: true });
+  // Zachodnia poręcz odcina skok na sąsiednie leżące regały.
+  railing(k, 'z', -16.3, -17.48, -12.5, 1.62);
+  railing(k, 'x', -17.48, -16.3, -13.7, 1.62, {
+    skipStart: true,
+    skipEnd: true,
+  });
   // Regały, które runęły wzdłuż rzędu (dwa moduły = 8 m): leżą na posadzce jako osłony 1,6 m.
   for (const [x, z] of [
     [-23.4, -20.1],
@@ -405,21 +503,40 @@ export function h2(c) {
     zs.forEach((z, i) => {
       if (i % 2) return;
       const side = RACK_ROWS[row] < -15 ? 1 : -1;
-      put(c, i % 4 === 0 ? 'ab_rack_low_damaged' : 'ab_crate_broken', RACK_ROWS[row] + side * 1.9, z, {
-        turn: i % 3,
+      put(
+        c,
+        i % 4 === 0 ? 'ab_rack_low_damaged' : 'ab_crate_broken',
+        RACK_ROWS[row] + side * 1.9,
+        z,
+        {
+          turn: i % 3,
+        },
+      );
+      put(c, 'ab_debris_pile', RACK_ROWS[row] - side * 1.9, z + 1.2, {
+        turn: i % 4,
       });
-      put(c, 'ab_debris_pile', RACK_ROWS[row] - side * 1.9, z + 1.2, { turn: i % 4 });
     });
   // Oparty regał w alei C–D: kolizje wzdłuż ram i półek z siatki GLB.
   const lean = dims('ab_rack_tall_leaning');
   const lx = -6.34,
     lz = -9;
-  c.p.reserve(R(lx - lean.w / 2, lx + lean.w / 2, lz - lean.d / 2, lz + lean.d / 2), 0);
+  c.p.reserve(
+    R(lx - lean.w / 2, lx + lean.w / 2, lz - lean.d / 2, lz + lean.d / 2),
+    0,
+  );
   k.deco('ab_rack_tall_leaning', lx, 0, lz, 0);
   const rackBeam = (x0, y0, x1, y1, z, thickness, depth) =>
-    box(k, lx + (x0 + x1) / 2, (y0 + y1) / 2, lz + z,
-      Math.hypot(x1 - x0, y1 - y0), thickness, depth, 'metal',
-      { rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)), visible: false });
+    box(
+      k,
+      lx + (x0 + x1) / 2,
+      (y0 + y1) / 2,
+      lz + z,
+      Math.hypot(x1 - x0, y1 - y0),
+      thickness,
+      depth,
+      'metal',
+      { rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)), visible: false },
+    );
   for (const z of [-2.4, 0, 2.4]) {
     rackBeam(-2.87, 0.89, 1.72, 7.42, z, 0.12, 0.12);
     rackBeam(-1.69, 0.06, 2.9, 6.59, z, 0.12, 0.12);
@@ -428,14 +545,17 @@ export function h2(c) {
     rackBeam(1.44, 4.46, 1.68, 7.36, z, 0.09, 0.08);
   }
   for (const [x0, y0, x1, y1] of [
-    [-2.12, 1.10, -0.99, 1.89],
-    [-0.51, 3.40, 0.62, 4.19],
+    [-2.12, 1.1, -0.99, 1.89],
+    [-0.51, 3.4, 0.62, 4.19],
     [1.37, 6.08, 2.5, 6.87],
   ]) {
     for (const z of [-1.825, -0.915, 0, 1.155, 1.92])
       rackBeam(x0, y0, x1, y1, z, 0.1, 0.095);
     // Trawersy wzdłuż Z zamykają krawędzie półek, pozostawiając wolny środek tunelu.
-    for (const [x, y] of [[x0 + 0.015, y0 + 0.015], [x1 + 0.015, y1 + 0.015]])
+    for (const [x, y] of [
+      [x0 + 0.015, y0 + 0.015],
+      [x1 + 0.015, y1 + 0.015],
+    ])
       box(k, lx + x, y, lz, 0.15, 0.085, 4.8, 'metal', {
         rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)),
         visible: false,
@@ -454,7 +574,9 @@ export function h2(c) {
   reserve(c, -16.3, -13.7, -12.5, -3.4);
   scatter(c, R(-25.2, -20.8, -23, 17), 'city_crates', 6);
   scatter(c, R(-25.2, -20.8, -23, 17), 'ab_crate_broken', 6);
-  scatter(c, R(-25.2, -20.8, -23, 17), 'ab_rack_low_damaged', 2, { turns: [0] });
+  scatter(c, R(-25.2, -20.8, -23, 17), 'ab_rack_low_damaged', 2, {
+    turns: [0],
+  });
   scatter(c, R(-19.2, -10.8, -24, 17), 'ab_crate_broken', 7);
   scatter(c, R(-19.2, -10.8, -24, 17), 'ab_debris_pile', 3);
   scatter(c, R(-19.2, -10.8, -24, 17), 'city_crates', 3);
@@ -478,7 +600,12 @@ export function h3(c) {
       const gap = i % 5 === 3;
       if (!gap) {
         const toppled = (i + (x > 20 ? 1 : 0)) % 2 === 0;
-        put(c, toppled ? 'ab_rack_low_toppled' : 'ab_rack_low_damaged', x, z + 1.8);
+        put(
+          c,
+          toppled ? 'ab_rack_low_toppled' : 'ab_rack_low_damaged',
+          x,
+          z + 1.8,
+        );
       }
       z += gap ? 3.2 : 4.15;
       i++;
@@ -579,9 +706,23 @@ export function h5(c) {
       c.p.reserve(R(x - 0.5, x + 0.5, z - 0.5, z + 0.5), 0);
     }
   // Schody: z południa (od H4) i od wschodu (od H6).
-  stairsSolid(k, { x: -16, z: -20.6, dz: -1, width: 2.2, top: 4.2, guards: [-1, 1] });
+  stairsSolid(k, {
+    x: -16,
+    z: -20.6,
+    dz: -1,
+    width: 2.2,
+    top: 4.2,
+    guards: [-1, 1],
+  });
   reserve(c, -17.3, -14.7, -27, -20.5);
-  stairsSolid(k, { x: -5.6, z: -33, dx: -1, width: 2.4, top: 4.2, guards: [-1, 1] });
+  stairsSolid(k, {
+    x: -5.6,
+    z: -33,
+    dx: -1,
+    width: 2.4,
+    top: 4.2,
+    guards: [-1, 1],
+  });
   reserve(c, -12, -5.5, -34.4, -31.6);
   // Balustrady: południowa krawędź (z przerwą na schody i pomost), wschodnia (z przerwą na schody).
   railing(k, 'x', -27, -28, -17.2, 4.2);
@@ -614,10 +755,16 @@ export function h5(c) {
     [-23.4, -21.8, 4.2, 6.5],
   ]);
   wallSpan('z', -20, -41.9, -34, [[-40.6, -37.4, 5.2, 6.5]]);
-  span(k, -29.9, -19.9, 7.2, 7.45, -41.9, -33.9, 'corrugated', { ceiling: true });
+  span(k, -29.9, -19.9, 7.2, 7.45, -41.9, -33.9, 'corrugated', {
+    ceiling: true,
+  });
   // Wysoki fartuch blachy osłania nieużytkowy dach od strony tarasu.
-  span(k, -29.9, -19.9, 7.45, 9.0, -34.1, -33.9, 'corrugated', { ceiling: true });
-  span(k, -20.1, -19.9, 7.45, 9.0, -41.9, -34.1, 'corrugated', { ceiling: true });
+  span(k, -29.9, -19.9, 7.45, 9.0, -34.1, -33.9, 'corrugated', {
+    ceiling: true,
+  });
+  span(k, -20.1, -19.9, 7.45, 9.0, -41.9, -34.1, 'corrugated', {
+    ceiling: true,
+  });
   // Wyposażenie biura (poziom 4,2).
   for (const [m, x, z, t] of [
     ['off_executive_desk', -26.5, -40.6, 2],
@@ -672,14 +819,24 @@ export function catwalk(c) {
   stairsSolid(k, { x: -29, z: -9.6, dz: -1, width: 2, top: 4.2, guards: [-1] });
   reserve(c, -30, -28, -16, -9.5);
   railing(k, 'z', -28, -26.9, -16, 4.2);
-  // Południowy odcinek: z = −3,5 … 0 i zejście na południe.
-  deck(k, R(-30, -28, -3.5, 0), 4.2, 'scaffold_planks', 0.25);
+  // Południowy odcinek: z = −1,9 … 0 i zejście na południe.
+  deck(k, R(-30, -28, -1.9, 0), 4.2, 'scaffold_planks', 0.25);
   stairsSolid(k, { x: -29, z: 6.4, dz: -1, width: 2, top: 4.2, guards: [-1] });
   reserve(c, -30, -28, 0, 6.5);
-  railing(k, 'z', -28, -3.5, 0, 4.2);
-  railing(k, 'x', -3.5, -30, -28, 4.2, { skipEnd: true });
+  railing(k, 'z', -28, -1.9, 0, 4.2);
+  railing(k, 'x', -1.9, -30, -28, 4.2, { skipEnd: true });
   // Zawalony środek leży na posadzce.
   must(c, 'ab_catwalk_collapsed', -28.02, -6.6, { turn: 0 });
+  // Deski na wraku i zsunięty podest: na stos wejdzie też wróg, więc nie jest bezpieczną półką.
+  deck(k, R(-29.36, -26.68, -8.6, -3.73), 1.885, 'scaffold_planks', 0.04);
+  k.p.ramp({
+    from: vec(-28.2, 0, -0.35),
+    to: vec(-28.2, 1.885, -3.73),
+    width: 1.8,
+    material: 'scaffold_planks',
+    thickness: 0.1,
+  });
+  reserve(c, -29.1, -27.3, -3.73, -0.35);
 }
 
 // ---------------------------------------------------------------- H6
@@ -786,7 +943,12 @@ function emptiest(c) {
     )
     .map((b) => {
       const f = footprintOf(b);
-      return { x: (f.minX + f.maxX) / 2, z: (f.minZ + f.maxZ) / 2, hx: (f.maxX - f.minX) / 2, hz: (f.maxZ - f.minZ) / 2 };
+      return {
+        x: (f.minX + f.maxX) / 2,
+        z: (f.minZ + f.maxZ) / 2,
+        hx: (f.maxX - f.minX) / 2,
+        hz: (f.maxZ - f.minZ) / 2,
+      };
     });
   let prev = new Uint16Array(121);
   let best = [0, 0, 0];
@@ -795,13 +957,23 @@ function emptiest(c) {
     for (let i = 1; i <= 120; i++) {
       const x = -30 + (i - 0.5) * 0.5,
         z = -42 + (j + 0.5) * 0.5;
-      if (covers.some((b) => Math.abs(x - b.x) <= b.hx + 0.2 && Math.abs(z - b.z) <= b.hz + 0.2)) continue;
+      if (
+        covers.some(
+          (b) =>
+            Math.abs(x - b.x) <= b.hx + 0.2 && Math.abs(z - b.z) <= b.hz + 0.2,
+        )
+      )
+        continue;
       row[i] = 1 + Math.min(row[i - 1], prev[i], prev[i - 1]);
       if (row[i] > best[2]) best = [x, z, row[i]];
     }
     prev = row;
   }
-  return [best[0] - (best[2] * 0.5) / 2 + 0.25, best[1] - (best[2] * 0.5) / 2 + 0.25, best[2] * 0.5];
+  return [
+    best[0] - (best[2] * 0.5) / 2 + 0.25,
+    best[1] - (best[2] * 0.5) / 2 + 0.25,
+    best[2] * 0.5,
+  ];
 }
 /** Dokłada osłony w największych pustych kwadratach, aż żaden nie przekroczy 8 m. */
 export function fillHoles(c) {
@@ -811,17 +983,32 @@ export function fillHoles(c) {
     let placed = false;
     const offsets = [[0, 0]];
     for (let r = 0.5; r <= 5.5; r += 0.5)
-      for (let a = 0; a < 12; a++) offsets.push([r * Math.cos((a * Math.PI) / 6), r * Math.sin((a * Math.PI) / 6)]);
-    for (const model of [n % 3 === 0 ? 'city_dumpster' : 'city_crates', 'city_crates', 'ab_rack_low_damaged']) {
+      for (let a = 0; a < 12; a++)
+        offsets.push([
+          r * Math.cos((a * Math.PI) / 6),
+          r * Math.sin((a * Math.PI) / 6),
+        ]);
+    for (const model of [
+      n % 3 === 0 ? 'city_dumpster' : 'city_crates',
+      'city_crates',
+      'ab_rack_low_damaged',
+    ]) {
       for (const [dx, dz] of offsets) {
-        if (put(c, model, +(cx + dx).toFixed(2), +(cz + dz).toFixed(2), { turn: n % 4 })) {
+        if (
+          put(c, model, +(cx + dx).toFixed(2), +(cz + dz).toFixed(2), {
+            turn: n % 4,
+          })
+        ) {
           placed = true;
           break;
         }
       }
       if (placed) break;
     }
-    if (!placed) throw new Error(`Pusty kwadrat ${side} m przy (${cx}, ${cz}) bez miejsca na osłonę`);
+    if (!placed)
+      throw new Error(
+        `Pusty kwadrat ${side} m przy (${cx}, ${cz}) bez miejsca na osłonę`,
+      );
   }
   return 40;
 }
@@ -848,7 +1035,16 @@ export function fillBare(c, radius = 3.3) {
   };
   for (const b of solid) touch(b.position.x, b.position.z);
   for (const [x, z] of CAGE_PANELS) touch(x, z);
-  const kinds = ['ab_crate_broken', 'ab_debris_pile', 'ab_shopping_cart', 'city_crates', 'ab_roof_sheet_fallen', 'ab_crate_broken', 'ab_debris_pile', 'met_rubble_pile'];
+  const kinds = [
+    'ab_crate_broken',
+    'ab_debris_pile',
+    'ab_shopping_cart',
+    'city_crates',
+    'ab_roof_sheet_fallen',
+    'ab_crate_broken',
+    'ab_debris_pile',
+    'met_rubble_pile',
+  ];
   let placed = 0;
   for (let n = 0; n < 600; n++) {
     let best = null;
@@ -856,8 +1052,18 @@ export function fillBare(c, radius = 3.3) {
     if (!best || best.d <= radius) break;
     const model = kinds[n % kinds.length];
     let b = null;
-    for (const [dx, dz] of [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6], [1.0, 1.0], [-1.0, -1.0]]) {
-      b = put(c, model, +(best.x + dx).toFixed(2), +(best.z + dz).toFixed(2), { turn: n % 4 });
+    for (const [dx, dz] of [
+      [0, 0],
+      [0.6, 0],
+      [-0.6, 0],
+      [0, 0.6],
+      [0, -0.6],
+      [1.0, 1.0],
+      [-1.0, -1.0],
+    ]) {
+      b = put(c, model, +(best.x + dx).toFixed(2), +(best.z + dz).toFixed(2), {
+        turn: n % 4,
+      });
       if (b) break;
     }
     if (b) {
@@ -869,7 +1075,17 @@ export function fillBare(c, radius = 3.3) {
   for (let i = 0; i < 70; i++) {
     const x = -27 + c.rnd() * 54,
       z = -39 + c.rnd() * 78;
-    if (c.p.free(x, z, 0, 0.9) && !c.avoid?.some(([ax, az]) => Math.hypot(ax - x, az - z) < 3)) flat(c, i % 5 === 0 ? 'ab_roof_sheet_fallen' : 'ab_cardboard_scatter', +x.toFixed(2), +z.toFixed(2), +(c.rnd() * 6.28).toFixed(2));
+    if (
+      c.p.free(x, z, 0, 0.9) &&
+      !c.avoid?.some(([ax, az]) => Math.hypot(ax - x, az - z) < 3)
+    )
+      flat(
+        c,
+        i % 5 === 0 ? 'ab_roof_sheet_fallen' : 'ab_cardboard_scatter',
+        +x.toFixed(2),
+        +z.toFixed(2),
+        +(c.rnd() * 6.28).toFixed(2),
+      );
   }
   return placed;
 }

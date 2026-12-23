@@ -80,8 +80,7 @@ function buildRoomR1(k, p) {
   // Środkowy prześwit X ∈ [-1.55, +1.55] (>= 3.1 m) zostawia czystą oś widoku 01-spawn na Atrium i windę!
   p.prop('off_reception_desk', -5.2, 13.8, Y_L0, 0);
   p.prop('off_reception_desk', 5.2, 13.8, Y_L0, 0);
-  for (const x of [-6.2, -4.2, 4.2, 6.2])
-    p.prop('off_office_chair', x, 12.3, Y_L0, 0);
+  for (const x of [-6.2, 6.2]) p.prop('off_office_chair', x, 12.3, Y_L0, 0);
 
   for (const sx of [-1, 1]) {
     const wx = sx * 5.2;
@@ -178,7 +177,8 @@ function buildRoomR2(k, p) {
   p.prop('off_office_planter', -20.2, 23.4, Y_L0, 0);
 
   // Przy zachodniej szklanej fasadzie (X = -28.8) i ścianie wschodniej (X = -10.8): donice i szafy na akta.
-  for (const z of [-0.6, 5.5, 11.4, 17.5, 23.4, 28.4])
+  // Ciągły pas zieleni zamyka ślepe zatoki między biurkami a oknem.
+  for (const z of [-0.6, 5.5, 8.45, 11.4, 17.5, 23.4, 25.9, 28.4])
     p.prop('off_office_planter', -28.8, z, Y_L0, 1);
   // Szafy tylko tam, gdzie aleja przy ścianie ma >= 1.6 m (rząd biurek zostawia ~1.2 m).
   p.prop('off_filing_cabinet', -10.8, 28.0, Y_L0, -1);
@@ -223,8 +223,12 @@ function buildRoomR3(k, p) {
     box(k, x, 0.6, 14.0, 0.24, 1.2, 0.24, 'machine', { walkable: false });
     box(k, x, 1.26, 14.0, 0.28, 0.12, 0.28, 'neon_amber', { walkable: false });
   }
-  k.arena.qaIgnore('modelInPassage', undefined, { x: 14.8, y: 0.6, z: 14.0 },
-    'Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.');
+  k.arena.qaIgnore(
+    'modelInPassage',
+    undefined,
+    { x: 14.8, y: 0.6, z: 14.0 },
+    'Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.',
+  );
 
   // 10 wysp analityków giełdowych `off_desk_pod` (40 stanowisk) z fotelami wzdłuż okna wschodniego i południowego
   // (poza spawnami (16,0,21) i (25,0,7), z zachowaniem alei >= 2.1 m).
@@ -273,6 +277,7 @@ function buildRoomR3(k, p) {
   p.prop('off_office_planter', 25.8, 14.2, Y_L0, 0);
   p.prop('off_lounge_sofa', 28.6, 14.2, Y_L0, -1);
   p.prop('off_acoustic_wall_panel', 29.3, 17.2, Y_L0, -1);
+  p.prop('off_office_planter', 28.72, 17.2, Y_L0, -1);
   p.prop('mall_kurogane_display', 28.6, 20.2, Y_L0, -1);
   p.prop('off_lounge_sofa', 25.8, 26.8, Y_L0, 2);
   p.prop('off_office_planter', 25.8, 28.4, Y_L0, 0);
@@ -390,8 +395,12 @@ function buildAtriumA0(k, p) {
   // Osłony na wysokości pasa (`waistDivider`) co ~6–8 m po obu bokach Atrium A0.
   waistDivider(k, p, -7.5, Y_L0, 5.3, 2.2, 0.32);
   waistDivider(k, p, -4.9, Y_L0, -8.6, 2.2, 0.32);
-  k.arena.qaIgnore('modelInPassage', undefined, { x: -4.9, y: 0.08, z: -8.6 },
-    'Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.');
+  k.arena.qaIgnore(
+    'modelInPassage',
+    undefined,
+    { x: -4.9, y: 0.08, z: -8.6 },
+    'Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.',
+  );
   waistDivider(k, p, 5.2, Y_L0, -3.8, 2.2, 0.32);
 
   // Poziom L1 Atrium (y = 4.8 m): donice i ławki na Mostkach L1 oraz strefa wypoczynkowa w Północnej Galerii L1.

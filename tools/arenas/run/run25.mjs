@@ -16,8 +16,8 @@ export default function generate() {
   });
   build(k);
   for (const [x, z] of [
-    [-3, 8], [3, 2], [-22, 12], [-10, 11], [12, 13], [22, 13], [-21, 2], [-12, 0],
-    [12, 1], [22, -3], [-18, -15], [-10, -10], [4, -12], [16, -15], [24, -12], [-2, -14],
+    [-4.4, 8.35], [3.4, 0.6], [-22, 12], [-10, 11], [12, 13], [22, 13], [-21, 2], [-12, 0],
+    [13.6, -0.4], [22, -3], [-18, -15], [-10, -10], [4, -12], [16, -15], [24, -12], [-2, -14],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
@@ -29,9 +29,9 @@ export default function generate() {
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [
-      ['A', 0, 0, 6],
+      ['A', 0, 0, 11.4],
       ['B', -16, 0, -12],
-      ['C', 10, 0, -12],
+      ['C', 13, 0, -14.6],
     ],
     maxAlive: 8,
     minSpawnDistance: 8,

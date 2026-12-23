@@ -1,7 +1,9 @@
 // Oprawa wizualna biurowca: tekstury, zagro?enia, skrzynie,
 // szyldy, światła i 18 punktów spawnu mapy run4 (Wieżowiec Korporacyjny Kurogane Arms — Piętra 60–62).
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 import {
   COLOR,
+  ROOMS,
   PI,
   Q,
   R,
@@ -301,7 +303,7 @@ function lights(k) {
       fixtureBottom - 0.12,
       z,
       color,
-      Math.round(intensity * 0.8),
+      Math.round(intensity * 1.15),
       range,
       {
         floorY,
@@ -365,4 +367,152 @@ export function dress(k, placer) {
   decals(k);
   signage(k);
   lights(k);
+}
+
+/** Wahadło nad mosiężną tarczą w pustce atrium: „Czarna Góra” odmierza czas zarządu. */
+const PENDULUM = { x: 0, z: -2, dialScale: 0.85, hangY: 2.56 };
+
+export function mechanisms(k) {
+  const { x, z, dialScale, hangY } = PENDULUM;
+  const top = 0.5 * dialScale;
+  k.deco('run4_dial', x, Y_L0, z, 0, dialScale);
+  // Tarcza jest niskim podestem: wchodzą na nią i gracz, i wrogowie.
+  // Bryły zaczynają się 1 cm nad posadzką, bo siatka walidatora 1 m uznaje niski stopień za ścianę.
+  for (const [w, d] of [
+    [4.2, 2.2],
+    [2.2, 4.2],
+    [3.4, 3.4],
+  ])
+    box(k, x, (top + 0.01) / 2, z, w, top - 0.01, d, 'trim', {
+      visible: false,
+      walkable: true,
+    });
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        // Dźwignia na boku schodów zwalnia linę wahadła.
+        id: 'pendulum',
+        prompt: 'pendulum',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(-2.37, 1.4, -5.6),
+            yaw: Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(x, hangY + 1.02, z),
+            to: vec(x, top + 1.02, z),
+            size: vec(2.04, 2.04, 2.04),
+            model: 'run4_pendulum',
+            shockM: 4.2,
+          },
+        ],
+      },
+      {
+        // Pulpit ochrony za ladą recepcji steruje bramkami laserowymi na 60. i 62. piętrze.
+        id: 'security-desk',
+        prompt: 'lasersOff',
+        promptOn: 'lasersOn',
+        mode: 'toggle',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'button',
+            position: vec(7.12, 1.4, 11.17),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'hazards',
+            ids: ['panorama-security-laser', 'boardroom-vault-laser'],
+            action: 'off',
+          },
+        ],
+      },
+    ],
+  });
+}
+
+/** Boazeria zarządu: gabloty, reliefy, zielone ściany, biblioteka i bar na pełnych ścianach. */
+export function panelling(k) {
+  // Seryjne panele, tablice i terminale ustępują boazerii; wracają tam, gdzie nic ich nie zastąpiło.
+  const serial =
+    /^(off_acoustic_wall_panel|off_whiteboard_wall|wh_wall_terminal|mall_security_fixture)$/;
+  const spare = [];
+  k.arena.mapGeometry((blocks, decor) => {
+    for (const d of decor)
+      if (serial.test(d.model) && Math.abs(d.position.y % Y_L1) > 0.4)
+        spare.push(d);
+    return { blocks, decor: decor.filter((d) => !spare.includes(d)) };
+  });
+  const seen = obstacles(k);
+  const [TROPHY, RELIEF, GREEN, LIBRARY, BAR] = [
+    'trophy',
+    'relief',
+    'green',
+    'library',
+    'bar',
+  ].map((n) => `run4_wall_${n}`);
+  const mural = (x, y, z, w, yaw) => {
+    wallArt(k, 'run4_mural', x, y, z, w, (w * 2) / 3, yaw);
+    const flat = Math.abs(Math.sin(yaw)) < 0.5;
+    seen.things.push({
+      x0: x - (flat ? w / 2 : 0.3),
+      x1: x + (flat ? w / 2 : 0.3),
+      z0: z - (flat ? 0.3 : w / 2),
+      z1: z + (flat ? 0.3 : w / 2),
+      y0: y - w / 3,
+      y1: y + w / 3,
+    });
+  };
+  for (const s of [-1, 1]) mural(s * 6.5, Y_L2 + 2.4, -27.785, 5.7, 0);
+  const rect = (r) => [r.minX, r.maxX, r.minZ, r.maxZ];
+  let placed = 0;
+  for (const [id, y, modules, limit] of [
+    ['R1', Y_L0, [GREEN, TROPHY, RELIEF], 6],
+    ['R2', Y_L0, [LIBRARY, GREEN, RELIEF], 5],
+    ['R3', Y_L0, [RELIEF, GREEN, TROPHY], 5],
+    ['R4', Y_L1, [LIBRARY, TROPHY], 4],
+    ['R5', Y_L1, [GREEN, RELIEF], 4],
+    ['R6', Y_L1, [BAR, GREEN], 4],
+    ['R7', Y_L1, [RELIEF], 3],
+    ['R9_FOYER', Y_L2, [TROPHY, GREEN], 4],
+    ['R8', Y_L2, [LIBRARY, TROPHY], 3],
+    ['R9_EAST', Y_L2, [LIBRARY, BAR], 3],
+    ['R10', Y_L2, [LIBRARY, BAR, TROPHY, RELIEF], 6],
+  ]) {
+    const n = dressWalls(k, { r: rect(ROOMS[id]), y, inset: 0.2 }, modules, {
+      height: 3.3,
+      depth: 0.66,
+      pitch: 3.4,
+      limit,
+      seen,
+      reach: 0.15,
+    });
+    placed += n;
+    if (process.env.MAP_DEBUG) console.log(id, n);
+  }
+  const modules = k.arena
+    .toRoom()
+    .decor.filter((d) => d.model.startsWith('run4_wall_'));
+  for (const d of spare)
+    if (
+      modules.every(
+        (m) =>
+          Math.abs(m.position.y - d.position.y) > 3 ||
+          Math.hypot(m.position.x - d.position.x, m.position.z - d.position.z) >
+            3.1,
+      ) &&
+      // Pod muralami zostaje wolne tło.
+      !(d.position.y > Y_L2 && Math.abs(d.position.x) < 12)
+    )
+      k.deco(d.model, d.position.x, d.position.y, d.position.z, d.yaw, d.scale);
+  return placed;
 }
