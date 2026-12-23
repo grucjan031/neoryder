@@ -12829,6 +12829,19 @@
       }
     },
     {
+      "material": "container_graphite",
+      "position": {
+        "x": 27.99,
+        "y": 1.74,
+        "z": -32.4
+      },
+      "size": {
+        "x": 0.78,
+        "y": 3.48,
+        "z": 10.3
+      }
+    },
+    {
       "material": "light_panel",
       "position": {
         "x": 26.4,
