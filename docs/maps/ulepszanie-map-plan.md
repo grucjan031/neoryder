@@ -61,7 +61,7 @@ Dogrywka od koordynatora (bez pełnego vitest i e2e, zrobi je koordynator):
 1. [x] run8: sonda czysta, 0 pułapek i 0 azyli.
 2. [x] run4: oba azyle usunięte, przy okazji trzeci (za biurkami przy szybie południowej); sonda 0 pułapek i 0 azyli.
 3. [x] run5: nosze, parawany i wyspy sterylizacji (`floorCover`), godło w posadzce, sadzawki do brodzenia; sonda 0 azyli, map:qa 0 ostrzeżeń, ocena 8,7.
-4. [ ] boss2: spokojniejszy mur z bel, prawdziwe usterki z ostrzeżeń map:qa, obejrzeć przywołanie robotów (`boss pattern summon`).
+4. [x] boss2: spokojniejszy mur (ciemne bele u dołu, grafitowe pasy), siatki, ognisko, worki i pachołki nie wchodzą w modele, spawn robota za żebrem; przywołanie obejrzane w grze, sonda 0 pułapek. Zostało 13 ostrzeżeń map:qa: hałdy tła leżące na sobie za murem oraz obwiednia żeber, które są puste w środku.
 5. [ ] Testy map, map:qa, scalenie, push, graf graphify, krótki raport.
 
 ## Dziennik
