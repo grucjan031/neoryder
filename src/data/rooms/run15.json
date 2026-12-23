@@ -70,7 +70,7 @@
       "walkable": true
     },
     {
-      "material": "dc_rubber_floor_dark",
+      "material": "dc_service_floor",
       "position": {
         "x": 0,
         "y": -0.225,
@@ -84,7 +84,7 @@
       "walkable": true
     },
     {
-      "material": "dc_rubber_floor_dark",
+      "material": "dc_service_floor",
       "position": {
         "x": 5,
         "y": -0.225,

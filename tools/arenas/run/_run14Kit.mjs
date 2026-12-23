@@ -98,7 +98,7 @@ function stairs(k, s) {
 }
 
 export function shell(k) {
-  deck(k, R(-24, 24, -24, 24), 0, 'pr_floor', 0.45);
+  deck(k, R(-24, 24, -24, 24), 0, 'pr_deck', 0.45);
   for (const y of floors) {
     if (y) {
       for (const s of [-1, 1]) {

@@ -1246,7 +1246,7 @@
       }
     },
     {
-      "material": "power_quay_floor",
+      "material": "run1_quay_floor",
       "position": {
         "x": -1.375,
         "y": -0.5,
@@ -1260,7 +1260,7 @@
       "walkable": true
     },
     {
-      "material": "power_quay_floor",
+      "material": "run1_quay_floor",
       "position": {
         "x": 8.925,
         "y": -0.5,
@@ -1274,7 +1274,7 @@
       "walkable": true
     },
     {
-      "material": "power_quay_floor",
+      "material": "run1_quay_floor",
       "position": {
         "x": 4.55,
         "y": -0.5,
@@ -1288,7 +1288,7 @@
       "walkable": true
     },
     {
-      "material": "power_quay_floor",
+      "material": "run1_quay_floor",
       "position": {
         "x": 4.55,
         "y": -0.5,
@@ -1302,7 +1302,7 @@
       "walkable": true
     },
     {
-      "material": "power_quay_floor",
+      "material": "run1_quay_floor",
       "position": {
         "x": 4.55,
         "y": -0.5,
@@ -2735,7 +2735,7 @@
       }
     },
     {
-      "material": "turbine_hall_floor",
+      "material": "run1_hall_floor",
       "position": {
         "x": -16,
         "y": -0.5,
@@ -2749,7 +2749,7 @@
       "walkable": true
     },
     {
-      "material": "turbine_hall_floor",
+      "material": "run1_hall_floor",
       "position": {
         "x": -16,
         "y": -0.5,
@@ -2763,7 +2763,7 @@
       "walkable": true
     },
     {
-      "material": "turbine_hall_floor",
+      "material": "run1_hall_floor",
       "position": {
         "x": -21.5,
         "y": -0.5,
@@ -2777,7 +2777,7 @@
       "walkable": true
     },
     {
-      "material": "turbine_hall_floor",
+      "material": "run1_hall_floor",
       "position": {
         "x": -10.5,
         "y": -0.5,
@@ -3718,7 +3718,7 @@
       }
     },
     {
-      "material": "turbine_hall_floor",
+      "material": "run1_hall_floor",
       "position": {
         "x": -3,
         "y": -0.5,
@@ -3746,7 +3746,7 @@
       "walkable": true
     },
     {
-      "material": "turbine_hall_floor",
+      "material": "run1_hall_floor",
       "position": {
         "x": 19.195,
         "y": -0.5,
@@ -20371,7 +20371,7 @@
       "cone": false,
       "floorY": 0,
       "groundGlow": false,
-      "intensity": 130.20000000000002,
+      "intensity": 52.7,
       "position": {
         "x": 2.5,
         "y": 6.58,
@@ -20384,7 +20384,7 @@
       "cone": false,
       "floorY": 0,
       "groundGlow": false,
-      "intensity": 130.20000000000002,
+      "intensity": 52.7,
       "position": {
         "x": 22.2,
         "y": 6.58,

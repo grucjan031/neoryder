@@ -238,7 +238,7 @@ function corner(k, placer, number, level, sx, sz, dressRoom) {
     5.5,
     0.016,
     5.5,
-    number[1] === '1' || number[1] === '2' ? 'pr_tile' : 'pr_floor',
+    number[1] === '1' || number[1] === '2' ? 'pr_tile' : 'pr_deck',
     still,
   );
   if (level < 2)

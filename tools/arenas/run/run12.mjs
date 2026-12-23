@@ -72,7 +72,7 @@ function shell(k) {
   for (const [rect, mat, h] of [
     [lobbyFloor, 'tv_lobby_floor', 6.3],
     [studioFloor, 'tv_studio_floor', 6.3],
-    [R(8, 18, -19, 19), 'off_carpet_tile', 3.9],
+    [R(8, 18, -19, 19), 'tv_tech_floor', 3.9],
   ]) {
     deck(k, rect, 0, mat);
     ceilingSlab(k, rect, h, 'tv_ceiling');

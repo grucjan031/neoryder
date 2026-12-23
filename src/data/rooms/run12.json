@@ -100,7 +100,7 @@
       "walkable": false
     },
     {
-      "material": "off_carpet_tile",
+      "material": "tv_tech_floor",
       "position": {
         "x": 13,
         "y": -0.2,

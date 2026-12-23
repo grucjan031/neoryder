@@ -24,17 +24,17 @@ export const WALL_T = 0.4;
 
 /** Materiały powierzchniowe laboratorium (F-03). */
 export const MAT_EPOXY = 'x51_floor';
-export const MAT_BUNKER = 'lab_bunker_concrete';
+export const MAT_BUNKER = 'x51_concrete';
 export const MAT_CLEAN = 'x51_wall';
 export const MAT_CEILING = 'x51_ceiling';
 export const MAT_ARCHIVE_WALL = 'x51_archive_wall';
 export const MAT_ARCHIVE_FLOOR = 'x51_archive_floor';
-export const MAT_TILE = 'x51_tile_floor';
+export const MAT_TILE = 'x51_tile_lit';
 export const MAT_INLAY = 'mall_terrazzo_inlay';
 export const MAT_HAZARD = 'hazard_stripes_worn';
 export const MAT_GRATING = 'steel_grating';
-export const MAT_TURBINE = 'turbine_hall_floor';
-export const MAT_SERVER = 'power_quay_floor';
+export const MAT_TURBINE = 'run1_hall_floor';
+export const MAT_SERVER = 'run1_quay_floor';
 
 /** Prostokąty 8 pomieszczeń zgodnie z tabelą §3.2 docs/maps/run3.md. */
 export const ROOMS = {

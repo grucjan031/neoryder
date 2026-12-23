@@ -42,7 +42,7 @@
   },
   "blocks": [
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": 0,
         "y": -0.225,
@@ -19793,7 +19793,7 @@
       "walkable": false
     },
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": -20.96,
         "y": 0.008,
@@ -20935,7 +20935,7 @@
       "walkable": false
     },
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": 20.96,
         "y": 0.008,
@@ -21381,7 +21381,7 @@
       "walkable": false
     },
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": -20.96,
         "y": 4.808,
@@ -22629,7 +22629,7 @@
       "walkable": false
     },
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": 20.96,
         "y": 4.808,
@@ -23028,7 +23028,7 @@
       "walkable": false
     },
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": -20.96,
         "y": 9.607999999999999,
@@ -24155,7 +24155,7 @@
       "walkable": false
     },
     {
-      "material": "pr_floor",
+      "material": "pr_deck",
       "position": {
         "x": 20.96,
         "y": 9.607999999999999,

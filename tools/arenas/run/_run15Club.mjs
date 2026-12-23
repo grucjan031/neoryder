@@ -34,8 +34,8 @@ export function shell(k) {
   // Posadzki: foyer (dywan), sala (granit), zaplecze (guma), parkiet podniesiony o 6 cm.
   deck(k, R(-20, 20, 17, 26), 0, 'dc_foyer_carpet', 0.45);
   deck(k, R(-20, 20, -16, 17), 0, 'off_polished_granite', 0.45);
-  deck(k, R(-20, 20, -19.5, -16), 0, 'dc_rubber_floor_dark', 0.45);
-  deck(k, R(-10, 20, -26, -19.5), 0, 'dc_rubber_floor_dark', 0.45);
+  deck(k, R(-20, 20, -19.5, -16), 0, 'dc_service_floor', 0.45);
+  deck(k, R(-10, 20, -26, -19.5), 0, 'dc_service_floor', 0.45);
   deck(k, R(-20, -10, -26, -19.5), 0, 'tiles_wall', 0.45);
   deck(k, FLOOR, 0.06, 'dc_dancefloor_tile', 0.1);
   // Rama parkietu: stalowa listwa i fioletowa linia świetlna.

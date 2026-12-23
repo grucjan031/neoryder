@@ -382,7 +382,7 @@ function power(k) {
     R(left, right, back, 30),
     R(left + band, right - band, front + band, back - band),
   ])
-    floor(k, rect, 'power_quay_floor');
+    floor(k, rect, 'run1_quay_floor');
   for (const rect of [
     R(left, right, front, front + band),
     R(left, right, back - band, back),
@@ -474,7 +474,7 @@ function calibration(k) {
     R(-24, -19, -2, 0),
     R(-13, -8, -2, 0),
   ])
-    floor(k, rect, 'turbine_hall_floor');
+    floor(k, rect, 'run1_hall_floor');
   floor(k, R(-19, -13, -2, 0), 'steel_grating');
   roof(k, workshop, 6.4);
   wall(k, 'z', -24.5, -8, 14, 6.4, 'tiles_wall', [], 1);
@@ -1251,9 +1251,9 @@ function dispatch(k) {
   floor(k, R(8, 12, -39, -38), 'tread_plate');
   doorLanding(k, 10, -38.5, -1);
   for (const [left, right, mat] of [
-    [-8, 2, 'turbine_hall_floor'],
+    [-8, 2, 'run1_hall_floor'],
     [2, 10, 'concrete'],
-    [10, 28.39, 'turbine_hall_floor'],
+    [10, 28.39, 'run1_hall_floor'],
   ])
     floor(k, R(left, right, -16, 14), mat);
   roof(k, R(-8, 28.39, -38, 14), 12.5);
@@ -1392,7 +1392,7 @@ function dispatch(k) {
     lamp(k, 6, 11.38, z, COLOR.warm, 58, 24, 0, undefined, 6);
   for (const x of [2.5, 22.2]) {
     box(k, x, 8.65, -36.5, 0.3, 0.24, 3, 'machine', { ceiling: true });
-    lamp(k, x, 8.53, -35.4, COLOR.warm, 42, 16);
+    lamp(k, x, 8.53, -35.4, COLOR.warm, 17, 16);
   }
   for (const x of [5.5, 15.75]) {
     box(k, x, 5.53, -3.5, 1.85, 0.12, 0.64, 'machine');
