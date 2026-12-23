@@ -1208,7 +1208,7 @@ function mechanisms(k) {
           {
             kind: 'switch',
             look: 'valve',
-            position: vec(13.8, 1.4, 13),
+            position: vec(13.8, 1.4, 15.1),
             yaw: -Q,
           },
         ],
