@@ -112,22 +112,20 @@ it('mocuje lampy przy źródłach i oddziela je w poziomie od ścian', () => {
   const fixtures = [
     ...flats
       .filter(
-        (b) =>
-          b.material === 'light_panel' ||
-          b.material?.startsWith('neon_'),
+        (b) => b.material === 'light_panel' || b.material?.startsWith('neon_'),
       )
       .map(box),
-    // Bryły fontanny są ciaśniejsze od modelu, więc lampy sprawdzamy względem jego obrysu.
-    ...room.blocks
-      .filter((b) => b.model === 'mall_fountain')
-      .map((b) => box({ ...b, size: { x: 6.4, y: 3.8, z: 6.4 } })),
     ...room
-      .decor!.filter(
-        (d) => d.model === 'mall_ceiling_panel' || d.model === 'mall_elevator',
+      .decor!.filter((d) =>
+        ['mall_ceiling_panel', 'mall_elevator', 'mall_fountain'].includes(
+          d.model,
+        ),
       )
       .map((d) => {
         const { min, max } =
-          bounds[d.model as 'mall_ceiling_panel' | 'mall_elevator'];
+          bounds[
+            d.model as 'mall_ceiling_panel' | 'mall_elevator' | 'mall_fountain'
+          ];
         const [ax, ay, az] = min as [number, number, number];
         const [bx, by, bz] = max as [number, number, number];
         const scale = d.scale ?? 1;

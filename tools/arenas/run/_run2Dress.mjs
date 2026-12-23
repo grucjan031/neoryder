@@ -182,9 +182,9 @@ function groundFloor(k, p) {
     basin = 0.97,
     // Pociski zatrzymuje siatka fontanny; te bryły są tylko dla ciał.
     ghost = { visible: false, walkable: false, bullets: false };
-  p.prop('mall_fountain', 0, 0, 0, 0, {
-    size: vec(2, dims('mall_fountain').h, 2),
-  });
+  k.deco('mall_fountain', 0, 0, 0, 0);
+  const spout = dims('mall_fountain').h;
+  box(k, 0, spout / 2, 0, 2, spout, 2, 'metal', ghost);
   for (const turn of [0, 1, 2, 3])
     box(k, 0, basin / 2, 0, 6.4, basin, ring, 'metal', {
       ...ghost,

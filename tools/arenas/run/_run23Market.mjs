@@ -1072,7 +1072,7 @@ export function build(k) {
     ['arms', 'ab_graffiti_eyes', 'e', -2.4, 1.2],
     ['repair', 'ab_soot_scorch', 'w', 2, 1.1],
     ['beds', 'ab_graffiti_hands', 'e', 14.6, 1.4],
-    ['tunnel', 'ab_graffiti_spiral', 'e', 15.5, 1.95],
+    ['tunnel', 'ab_graffiti_spiral', 'e', 13.6, 1.95],
     ['bar', 'ab_graffiti_tally', 's', 2.2, 1.1],
   ];
   for (const [id, t, side, along, y] of grime) {
