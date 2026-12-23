@@ -19,17 +19,19 @@ const TIGHT = 0.86;
 const DONE = 0.95;
 /** Modele, przy których audyt kolizji pokazał powietrze szersze niż ok. 0,55 m wewnątrz obwiedni. */
 const LOOSE = new Set(
-  `ab_tarp_shelter bio_bamboo bio_banana bio_banana_low bio_bush_blue bio_palm_low blm_crt_stack
-  blm_crt_stack_b blm_hacker_desk blm_implant_bench brc_plant_low brc_plant_tall_b brk_apc brk_band
-  brk_bench_press brk_field_kitchen brk_med_bed brk_ring brk_servery bw_calibration_chair
-  bw_surgical_robot bw_targ_implant_chair bw_targ_parts_stall bw_targ_stool_set bw_targ_tarp_canopy
-  bw_targ_tea_counter cave_work_lamp_single city_antenna city_market_stall_canopy
-  city_market_stall_canopy_violet dc_sofa_u junk_tire_pile lab_anomaly_containment_pod
-  lab_bio_scanner_gate lab_centrifuge_bench lab_cocoon_tall lab_cocoon_tall_cryo lux_treadmill
-  lux_weight_bench mall_clothes_rack met_ticket_booth mtr_portal_wall off_security_turnstile pst_throne
-  res_arc_floor_lamp res_armor_display_stand res_drone_charging_dock res_grand_piano_holo
-  res_holo_globe_stand res_lounge_armchair res_master_bed_king res_security_console run25_trap
-  trm_agv_lift trm_sort_table vlt_scanner wh_conveyor_scanner wh_forklift wh_walker`.split(/\s+/),
+  `ab_tarp_shelter bio_bamboo bio_banana bio_banana_low bio_bush_blue bio_palm_low blk_sleep_pod
+  blm_crt_stack blm_crt_stack_b blm_hacker_desk blm_implant_bench brc_plant_low brc_plant_low_b
+  brc_plant_tall_b brc_tank_broken brk_apc brk_band brk_bench_press brk_field_kitchen brk_med_bed
+  brk_range_booth brk_ring brk_servery bw_calibration_chair bw_stn_suitcase_pile bw_surgical_robot
+  bw_targ_implant_chair bw_targ_noodle_cart bw_targ_parts_stall bw_targ_stool_set bw_targ_tarp_canopy
+  bw_targ_tea_counter cave_case_stack cave_work_lamp_single city_antenna city_market_stall_canopy
+  city_market_stall_canopy_violet city_stall dc_sofa_u junk_tire_pile lab_anomaly_containment_pod
+  lab_bio_scanner_gate lab_centrifuge_bench lab_cocoon_breached lab_cocoon_tall lab_cocoon_tall_cryo
+  lab_decon_shower lux_treadmill lux_weight_bench mall_clothes_rack met_ticket_booth met_toilet_stalls
+  mtr_portal_wall off_security_turnstile pst_sofa pst_throne res_arc_floor_lamp res_armor_display_stand
+  res_drone_charging_dock res_foyer_console res_grand_piano_holo res_holo_globe_stand res_lounge_armchair
+  res_luxury_sofa_l res_master_bed_king res_security_console run25_trap trm_agv_lift trm_sort_table
+  vlt_scanner wh_conveyor_scanner wh_forklift wh_walker`.split(/\s+/),
 );
 
 const cache = new Map();
@@ -81,11 +83,18 @@ function worldBox(d) {
   return [x - rx, x + rx, d.position.y + min[1] * s, d.position.y + max[1] * s, z - rz, z + rz];
 }
 
-/** Blok jest obwiednią modelu; przy skręconym modelu generatory zwężają blok do rzutu mebla. */
-function sameBox(B, box, d) {
+const skewed = (d) => {
   const turns = (d.yaw ?? 0) / (Math.PI / 2);
-  const tol = Math.abs(turns - Math.round(turns)) < 1e-3 ? 0.16 : 0.4;
-  return [0, 1, 4, 5].every((a) => Math.abs(B[a] - box[a]) <= tol) && B[2] < box[3] - 0.1 && B[3] > box[2] + 0.1;
+  return Math.abs(turns - Math.round(turns)) > 1e-3;
+};
+/** Blok jest obwiednią modelu. Przy skręconym modelu generatory dają bryłę jak bez skrętu: liczy się środek. */
+function sameBox(B, box, d) {
+  if (B[2] >= box[3] - 0.1 || B[3] <= box[2] + 0.1) return false;
+  if (!skewed(d)) return [0, 1, 4, 5].every((a) => Math.abs(B[a] - box[a]) <= (box[1] - box[0] > 5 ? 0.45 : 0.16));
+  const size = Math.max(B[1] - B[0], B[5] - B[4]), span = Math.max(box[1] - box[0], box[5] - box[4]);
+  return (
+    Math.abs(B[0] + B[1] - box[0] - box[1]) < 0.7 && Math.abs(B[4] + B[5] - box[4] - box[5]) < 0.7 && size > span * 0.6
+  );
 }
 
 /** Największy prostokąt komórek, w którym każda ma co najmniej `h` niepokrytej wysokości. */
@@ -205,6 +214,26 @@ function split(cloud, B) {
 }
 
 const round = (v) => +v.toFixed(3);
+const boxOf = (base, q) => ({
+  ...base,
+  position: { x: round((q[0] + q[1]) / 2), y: round((q[2] + q[3]) / 2), z: round((q[4] + q[5]) / 2) },
+  size: { x: round(q[1] - q[0]), y: round(q[3] - q[2]), z: round(q[5] - q[4]) },
+});
+/** Blok z modelem o stałej skali jako dekoracja w tym samym miejscu. */
+function asDecor(b) {
+  const { min, max } = bounds[b.model];
+  const yaw = b.rotation?.y ?? 0;
+  const mx = (min[0] + max[0]) / 2, mz = (min[2] + max[2]) / 2;
+  return {
+    model: b.model,
+    position: {
+      x: round(b.position.x - mx * Math.cos(yaw) - mz * Math.sin(yaw)),
+      y: round(b.position.y - (min[1] + max[1]) / 2),
+      z: round(b.position.z - mz * Math.cos(yaw) + mx * Math.sin(yaw)),
+    },
+    yaw,
+  };
+}
 
 /**
  * Zmienia tylko niewidoczne, nieobrócone bloki o rzucie równym rzutowi modelu. `keep(decor)`: sztuki,
@@ -213,25 +242,46 @@ const round = (v) => +v.toFixed(3);
 export function fitBodies(arena, keep = () => false) {
   arena.mapGeometry((blocks, decor) => {
     const bodies = decor.filter((d) => LOOSE.has(d.model) && bounds[d.model] && !keep(d));
-    const out = [];
+    const out = [], models = [];
     for (const b of blocks) {
       const p = b.position, s = b.size;
       const B = [p.x - s.x / 2, p.x + s.x / 2, p.y - s.y / 2, p.y + s.y / 2, p.z - s.z / 2, p.z + s.z / 2];
+      if (b.model && b.instance && LOOSE.has(b.model)) {
+        const own = asDecor(b);
+        const parts = split(worldPoints(own), worldBox(own));
+        if (parts.boxes.length && parts.fill <= TIGHT) {
+          models.push(own);
+          const base = { material: b.material, visible: false, walkable: false };
+          out.push(...parts.boxes.map((q) => boxOf(base, q)));
+          continue;
+        }
+      }
       const plain = b.visible === false && b.walkable !== true && !b.model && !b.rotation;
       const hit = plain && bodies.find((d) => sameBox(B, worldBox(d), d));
+      if (hit && skewed(hit)) {
+        // Rzut skręconego modelu zamiast bryły nieskręconej: narożniki mebla też mają ciało.
+        const w = worldBox(hit);
+        for (const a of [0, 1, 4, 5]) B[a] = w[a];
+      }
       const cut = hit && split(worldPoints(hit), B);
+      if (hit && !worldPoints(hit).length) {
+        // Same liście: pień zamiast pełnej obwiedni, a kule lecą przez liście.
+        const trunk = (v) => round(Math.min(v, 0.5));
+        out.push({
+          ...b,
+          position: { ...b.position, x: hit.position.x, z: hit.position.z },
+          size: { x: trunk(s.x), y: s.y, z: trunk(s.z) },
+          bullets: false,
+        });
+        continue;
+      }
       if (!cut || !cut.boxes.length || cut.fill > TIGHT) {
         out.push(b);
         continue;
       }
-      for (const q of cut.boxes)
-        out.push({
-          ...b,
-          position: { x: round((q[0] + q[1]) / 2), y: round((q[2] + q[3]) / 2), z: round((q[4] + q[5]) / 2) },
-          size: { x: round(q[1] - q[0]), y: round(q[3] - q[2]), z: round(q[5] - q[4]) },
-        });
+      out.push(...cut.boxes.map((q) => boxOf(b, q)));
     }
-    return { blocks: out, decor };
+    return { blocks: out, decor: [...decor, ...models] };
   });
   return arena;
 }

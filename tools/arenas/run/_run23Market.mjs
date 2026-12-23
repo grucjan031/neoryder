@@ -390,7 +390,7 @@ function market(k) {
   k.deco('city_trash_bags', 7.0, 0, 9.0, 2.4); // obok drzwi (x 7,8…10,2), nie w nich
   k.deco('ab_cardboard_scatter', -8.6, 0, 7.2, 2.1);
   k.deco('pst_bottles', -1.2, 0.91, -3.5, 0.3);
-  k.deco('pst_bottles_b', 7.8, 1.1, 3.0, 1.1);
+  k.deco('pst_bottles_b', 7.8, 0.93, 3.0, 1.1);
   // Sufit: kable, girlandy lampionów i lampy; wszystko mocowane do żeber.
   for (const [x, z, m] of [
     [-6, -1, 'blm_cable_drape'],
@@ -410,10 +410,10 @@ function market(k) {
   for (const x of [-10, 10]) k.deco('city_lantern_string', x, 6.68, 1, Q);
   k.deco('city_cable_span', 0, 6.6, 0.6, Q);
   for (const [x, z] of [
-    [-3.5, -3],
-    [3.5, -3],
-    [-3.5, 5.6],
-    [3.5, 5.6],
+    [-4.4, -3],
+    [4.4, -3],
+    [-4.4, 5.6],
+    [4.4, 5.6],
     [-10, 1],
     [10, 1],
   ])
@@ -539,7 +539,7 @@ function electronics(k) {
   put(k, 'ab_shopping_cart', -24.6, 0, -4.4, 0.3);
   put(k, 'trm_tool_cart', -21.8, 0, -0.8, 0.2);
   k.deco('pst_bottles', -16.4, 1.27, -5.0, 0.5);
-  wallDecal(k, 'electronics', 'e', -9.5, 2.1, 'blm_tag_a', 2.6, 1.3);
+  wallDecal(k, 'electronics', 'e', -9.5, 3.07, 'blm_tag_a', 2.4, 1.2);
   wallNeon(
     k,
     'electronics',
@@ -603,8 +603,16 @@ function implants(k) {
 }
 
 function entry(k) {
-  k.deco('pst_flight', -24.4, 0, 18.6, Q);
-  box(k, -24.4, 1.9, 15, 2.6, 3.8, 7.4, 'metal', hidden);
+  // Dawne zejście z ulicy: stopa od strony wejścia, klapa w stropie zamknięta.
+  // (Wcześniej stopa schodów wchodziła w ścianę do sąsiedniego pokoju.)
+  k.deco('pst_flight', -24.4, 0, 12.25, -Q);
+  for (let i = 1; i <= 20; i++) {
+    const top = 0.18 * i;
+    const low = Math.max(top - 0.4, 0);
+    box(k, -24.4, (top + low) / 2, 19.28 - 0.36 * i, 2.4, top - low, 0.36, 'metal', { visible: false });
+  }
+  box(k, -24.4, LOW_H - 0.04, 13.2, 2.5, 0.08, 1.9, 'metal', still);
+  for (const s of [-1, 1]) box(k, -24.4 + s * 1.2, LOW_H - 0.1, 13.2, 0.12, 0.12, 1.9, 'neon_amber', still);
   put(k, 'pst_can_fire', -17, 0, 20.6, 0);
   light(k, -17, 1.6, 20.6, '#ffae1a', 6, 6, {
     pattern: 'fire',
@@ -615,7 +623,7 @@ function entry(k) {
   against(k, 'entry', 'n', -16.5, 'city_vending');
   against(k, 'entry', 'n', -15.3, 'bw_stn_vending');
   against(k, 'entry', 'n', -18.6, 'trm_parcel_shelf');
-  put(k, 'city_crates', -24.2, 0, 20.8, 0.3);
+  put(k, 'city_crates', -26.9, 0, 16.4, 0.15);
   put(k, 'trm_crate_secure', -26.9, 0, 13.6, 0);
   against(k, 'entry', 'e', 19.6, 'mall_bench');
   against(k, 'entry', 's', -18.4, 'bw_targ_shrine');
@@ -649,10 +657,10 @@ function hacker(k) {
   against(k, 'hacker', 's', -23.6, 'lab_cryo_server_rack');
   put(k, 'ab_shopping_cart', -26.6, 0, -17.2, 0.5);
   put(k, 'mall_trash_bin', -15.6, 0, -13.4, -0.4);
-  k.deco('pst_crt', -21.4, 0.95, -14.6, 0.2);
+  k.deco('pst_crt', -21.4, 0.82, -14.6, 0.2);
   wallDecal(k, 'hacker', 'n', -20.4, 1.5, 'blm_hero_file', 1.4, 0.88);
   wallDecal(k, 'hacker', 'e', -19.6, 2.4, 'blm_iskra_lives', 1.4, 0.7);
-  wallNeon(k, 'hacker', 'w', -22, 2.9, 'iskra_mono', 1.8, 0.7, COLOR.violet, 0.3);
+  wallNeon(k, 'hacker', 'w', -20.6, 2.9, 'iskra_mono', 1.8, 0.7, COLOR.violet, 0.3);
   k.deco('blm_cable_drape_b', -21, LOW_H, -17, 0);
   for (const [x, z] of [
     [-22.4, -16.4],
@@ -739,7 +747,7 @@ function backroom(k) {
   wallDecal(k, 'backroom', 'w', -12, 1.8, 'blm_price_board', 1, 1);
   put(k, 'trm_crate_secure', 11, 0, -20.6, 0.1);
   against(k, 'backroom', 'w', -19.2, 'off_filing_cabinet');
-  k.deco('pst_bottles', 8.4, 0.95, -15, 0.2);
+  k.deco('pst_bottles', 8.4, 0.81, -15, 0.2);
   put(k, 'res_tv_acoustic_wall', 9, 0, -21.6, 0);
   // Zaplecze handlarzy: stolik do kart, lodówka, regał z butelkami, stołki.
   put(k, 'blm_bar_table_b', 11.6, 0, -11.8, 0);
@@ -752,7 +760,7 @@ function backroom(k) {
   against(k, 'backroom', 'e', -12.6, 'blk_fridge');
   against(k, 'backroom', 'w', -9.6, 'dc_bottle_shelf');
   put(k, 'brk_footlocker', 5.6, 0, -12.4, 0.2);
-  k.deco('blk_table_lamp', 9.2, 0.95, -15.8, 0);
+  k.deco('blk_table_lamp', 9.2, 0.81, -15.8, 0);
   wallNeon(k, 'backroom', 'w', -17.4, 2.8, 'sake', 1.4, 0.5, COLOR.amber, 0.25);
   ceilingRow(k, 'backroom', [
     [8.6, -18.4, 'amber', 3],
@@ -784,7 +792,7 @@ function hiddenRoom(k) {
   against(k, 'hidden', 's', 17.9, 'blm_tech_shelf_b');
   against(k, 'hidden', 's', 26.4, 'trm_parcel_shelf');
   against(k, 'hidden', 'w', -21.2, 'blm_neon_tube_violet', { collide: false });
-  k.deco('blk_table_lamp', 20, 0.96, -17, 0);
+  k.deco('blk_table_lamp', 20, 0.82, -17, 0);
   put(k, 'brk_footlocker', 25.2, 0, -19.6, 0);
   put(k, 'blk_floor_lamp', 18.2, 0, -20.4, 0);
   put(k, 'trm_pallet_wrapped', 16.0, 0, -20.2, 0.1);
@@ -1051,15 +1059,15 @@ export function build(k) {
   // Brud podziemia: zacieki, tagi i oleiste plamy (każdy w innym pokoju, poza otworami drzwiowymi).
   const grime = [
     ['electronics', 'oil_stain'],
-    ['implants', 'ab_graffiti_eyes', 'e', 2.6, 1.3],
+    ['implants', 'ab_graffiti_eyes', 'e', 2.6, 2.3],
     ['hacker', 'ab_graffiti_spiral', 'w', -19.6, 1.2],
     ['storage', 'ab_graffiti_tally', 'e', -12, 1.2],
     ['backroom', 'ab_soot_scorch', 'e', -11.6, 1.0],
-    ['hidden', 'ab_graffiti_hands', 'e', -20, 1.4],
+    ['hidden', 'ab_graffiti_hands', 'e', -18.7, 1.4],
     ['arms', 'ab_graffiti_eyes', 'e', -2.4, 1.2],
     ['repair', 'ab_soot_scorch', 'w', 2, 1.1],
     ['beds', 'ab_graffiti_hands', 'e', 14.6, 1.4],
-    ['tunnel', 'ab_graffiti_spiral', 'e', 14, 1.2],
+    ['tunnel', 'ab_graffiti_spiral', 'e', 15.5, 1.95],
     ['bar', 'ab_graffiti_tally', 's', 2.2, 1.1],
   ];
   for (const [id, t, side, along, y] of grime) {

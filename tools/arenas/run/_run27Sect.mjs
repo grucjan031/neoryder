@@ -36,6 +36,7 @@ const TEX = {
   ech_whiteboard: ['posters', 'res_iskra_investigation_board', 'decals'],
   ech_sigil: ['posters', 'ab_ash_circle', 'decals'],
   ech_keep_out: ['posters', 'ab_graffiti_nie_schodz', 'decals'],
+  lux_surveillance_doc: ['posters', 'lux_surveillance_doc', 'posters'],
   ech_screen_feeds: ['screens', 'lux_monitoring', 'screens'],
 };
 const FOLDER = /^(screen_|lux_monitoring|cmd_city_map)/;
@@ -290,7 +291,7 @@ function gate(k) {
   against(k, room, 'w', 12.4, 'vlt_deposit');
   k.deco('blk_papers', -5.1, 0, 14.6, 0.4);
   for (let i = 0; i < 6; i++) box(k, -5.25 + (i % 2) * 0.05, 0.03 + i * 0.045, 14.0 + (i % 3) * 0.04, 0.34, 0.04, 0.24, 'light_white', { walkable: false });
-  floorDecal(k, 'off_scattered_contracts', -4.6, 14.4, 1.4, 1.0, 0.3, 0.9);
+  floorDecal(k, 'off_scattered_contracts', -4.2, 13.5, 1.4, 1.0, 0.3, 0.9);
   decal(k, 'ech_kane_note', -5.29, 1.35, 13.0, 0.7, 0.35, Q, 'wall', 1, true);
   // Zawalona klatka schodowa na górę, zabita deskami.
   put(k, 'pst_rubble_heap', 4.2, 0, 12.2, 0.4);
@@ -315,11 +316,10 @@ function gate(k) {
   // Tablica z dykty przybita na deski: naklejka ma jedno płaskie podłoże.
   k.arena.block({ position: vec(0, 1.45, 10.135), size: vec(2.4, 1.3, 0.03), material: BOARDS, walkable: false });
   decal(k, 'ech_keep_out', 0, 1.45, 10.16, 2.2, 1.1, 0, 'wall', 1, true);
-  wallDecal(k, room, 's', -4.2, 1.9, 'pst_graffiti_a', 2.4, 1.2);
-  wallDecal(k, room, 's', 4.0, 2.1, 'pst_graffiti_c', 2.0, 1.0);
+  // Na ścianie południowej są oba zabite okna: graffiti chowało się za deskami i zostaje tylko na wschodzie.
   wallDecal(k, room, 'w', 18.0, 1.6, 'poster_torn2', 1.0, 1.4);
-  wallDecal(k, room, 'e', 12.5, 1.7, 'pst_graffiti_b', 2.0, 1.0);
-  wallDecal(k, room, 'e', 18.5, 1.8, 'ab_graffiti_oni_sluchaja', 1.8, 1.2);
+  wallDecal(k, room, 'e', 13.0, 1.98, 'pst_graffiti_b', 1.5, 0.75);
+  wallDecal(k, room, 'e', 18.85, 1.55, 'ab_graffiti_oni_sluchaja', 1.8, 1.2);
   floorDecal(k, 'crack_floor', -1.2, 16.4, 3, 3, 0.5, 0.7);
   floorDecal(k, 'puddle2', 1.6, 17.6, 2.2, 1.6, 0, 0.6);
   boardedWindow(k, room, 's', -3.6, { glow: true });
@@ -408,7 +408,7 @@ function foyer(k) {
   pendant(k, 2.6, 5.2, CANDLE, 8, 9);
   light(k, 0, 3.0, 0.6, VIOLET, 5, 7);
   for (const z of [4.9, 6.6]) wallDecal(k, room, 'w', z === 4.9 ? 8.9 : 0.9, 2.1, 'run27_tapestry_echo', 1.1, 1.96, { lit: true });
-  k.neon('karaoke', -5.79, 2.75, 8.2, 1.8, 0.9, Q, COLOR.violet, { pattern: 'fail', strength: 0.5 });
+  k.neon('karaoke', -5.79, 2.75, 7.2, 1.8, 0.9, Q, COLOR.violet, { pattern: 'fail', strength: 0.5 });
 }
 
 /* ───────────── sanktuarium ───────────── */
@@ -440,7 +440,7 @@ function sanctuary(k) {
   light(k, 0, STAGE.top + 2.3, -19.3, CANDLE, 3, 5, { floorY: STAGE.top });
   for (const s of [-1, 1]) {
     box(k, s * 3.4, STAGE.top + 2.7, -19.8, 1.4, 4.6, 0.06, 'fabric', still);
-    wallDecal(k, room, 'n', s * 3.4, STAGE.top + 3.1, 'ech_sigil', 1.2, 1.2, { back: 0.11 });
+    wallDecal(k, room, 'n', s * 3.4, STAGE.top + 3.1, 'ech_sigil', 1.2, 1.2, { back: 0.24 });
     box(k, s * 5.6, STAGE.top + 0.02, -18.4, 0.6, 0.04, 0.6, 'wood', { walkable: true });
     candles(k, s * 5.6, -18.4, 0, { y: STAGE.top + 0.04, power: 3.2, range: 7 });
   }
@@ -487,7 +487,7 @@ function sanctuary(k) {
     }
   }
   // Sztandary i plakaty na ścianach bocznych, świece przy wejściach.
-  for (const [side, along] of [['w', -8.6], ['e', -8.6], ['w', -2.4], ['e', -2.4]]) wallDecal(k, room, side, along, 2.2, 'ech_sigil', 1.0, 1.0, { lit: true });
+  for (const [side, along] of [['w', -2.4], ['e', -2.4]]) wallDecal(k, room, side, along, 2.2, 'ech_sigil', 1.0, 1.0, { lit: true });
   wallDecal(k, room, 'w', -15.6, 2.1, 'ech_iskra_crossed', 2.0, 1.0, { lit: true });
   wallDecal(k, room, 'e', -15.6, 2.1, 'ech_kurogane_target', 1.5, 1.5, { lit: true });
   for (const x of [-3.2, 3.2]) candles(k, x, -0.75, PI, { lamp: false });
@@ -517,11 +517,11 @@ function planning(k) {
     put(k, 'res_dining_chair', x, 0, -14.1, PI);
   }
   k.deco('blk_papers', -15.4, 1.06, -15.7, 0.3);
-  k.deco('blk_pizza', -13.4, 1.06, -15.4, 0.2);
-  k.deco('blk_pizza', -13.4, 1.19, -15.4, 0.5);
-  k.deco('blk_mug', -16.2, 1.06, -15.2, 0);
-  k.deco('blk_mug', -14.0, 1.06, -16.0, 1.2);
-  k.deco('blk_table_lamp', -17.0, 1.06, -15.9, 0);
+  k.deco('blk_pizza', -13.4, 0.82, -15.4, 0.2);
+  k.deco('blk_pizza', -13.4, 0.95, -15.4, 0.5);
+  k.deco('blk_mug', -16.2, 0.815, -15.2, 0);
+  k.deco('blk_mug', -14.0, 0.815, -16.0, 1.2);
+  k.deco('blk_table_lamp', -17.0, 0.815, -15.9, 0);
   light(k, -17.0, 1.7, -15.9, CANDLE, 2.6, 5);
   wallDecal(k, room, 'n', -14.6, 2.05, 'ech_world_plan', 4.0, 2.0, { lit: true, back: 0.06 });
   box(k, -14.6, 2.05, -19.93, 4.2, 2.2, 0.04, 'wood', still);
@@ -553,7 +553,7 @@ function surveillance(k) {
   put(k, 'off_office_chair', -18.4, 0, -8.4, PI);
   for (const [x, z, yaw] of [[-17.6, -4.4, Q], [-17.6, -6.8, Q]]) put(k, 'pst_crt', x, 0, z, yaw);
   put(k, 'brk_prep_table', -13.0, 0, -4.6, Q);
-  k.deco('blk_radio', -13.0, 1.2, -4.0, -Q);
+  k.deco('blk_radio', -13.0, 1.01, -4.0, -Q);
   k.deco('blk_headset', -12.9, 1.2, -5.0, 0.4);
   k.deco('blk_mug', -13.1, 1.2, -5.5, 0);
   put(k, 'brk_chair', -14.0, 0, -4.6, Q);
@@ -579,24 +579,24 @@ function kitchen(k) {
   against(k, room, 'n', -16.8, 'blk_fridge');
   against(k, room, 'n', -12.6, 'blk_kitchen');
   against(k, room, 'n', -11.0, 'pst_sink');
-  wallDecal(k, room, 'n', -16.8, 1.4, 'ech_rota', 0.6, 0.8, { back: 0.77, lit: true });
-  wallDecal(k, room, 'n', -11.0, 1.6, 'ech_rota', 0.9, 1.2, { lit: true });
+  wallDecal(k, room, 'n', -16.8, 1.4, 'ech_rota', 0.5, 0.67, { back: 0.77, lit: true });
+  wallDecal(k, room, 'n', -11.25, 1.6, 'ech_rota', 0.9, 1.2, { lit: true });
   // Wieża brudnych talerzy i garnków przy zlewie.
   for (let i = 0; i < 9; i++) box(k, -12.7 + (i % 2) * 0.02, 1.215 + i * 0.03, 0.55, 0.32, 0.025, 0.32, 'light_white', { walkable: false });
-  k.deco('blk_pot', -13.5, 1.205, 0.52, 0.2);
-  k.deco('blk_pot', -18.2, 1.205, 0.5, 0.2);
-  k.deco('blk_pot', -18.9, 1.205, 0.52, 1.1);
-  k.deco('blk_mug', -17.7, 1.205, 0.45, 0);
+  k.deco('blk_pot', -13.5, 0.93, 0.52, 0.2);
+  k.deco('blk_pot', -18.2, 0.93, 0.5, 0.2);
+  k.deco('blk_pot', -18.9, 0.93, 0.52, 1.1);
+  k.deco('blk_mug', -17.7, 0.925, 0.45, 0);
   put(k, 'brk_mess_table', -15.2, 0, 5.2, 0);
   for (const [x, z, yaw] of [[-16.4, 4.0, 0], [-14.0, 4.0, 0], [-16.4, 6.4, PI], [-14.0, 6.4, PI]]) put(k, 'blk_dining_chair', x, 0, z, yaw);
-  for (const [x, y, z] of [[-15.6, 0.92, 5.2], [-15.6, 1.05, 5.2], [-15.6, 1.18, 5.2]]) k.deco('blk_pizza', x, y, z, 0.3);
-  k.deco('blk_pot', -14.4, 0.92, 5.4, 0);
-  k.deco('blk_mug', -14.0, 0.92, 4.9, 0);
-  k.deco('blk_mug', -16.6, 0.92, 5.5, 2);
+  for (const [x, y, z] of [[-15.6, 0.785, 5.2], [-15.6, 0.915, 5.2], [-15.6, 1.045, 5.2]]) k.deco('blk_pizza', x, y, z, 0.3);
+  k.deco('blk_pot', -14.4, 0.785, 5.4, 0);
+  k.deco('blk_mug', -14.0, 0.785, 4.9, 0);
+  k.deco('blk_mug', -16.6, 0.785, 5.5, 2);
   // Stos pudełek po pizzy pod ścianą i worki śmieci.
   for (let i = 0; i < 7; i++) k.deco('blk_pizza', -19.45, i * 0.129, 8.7 + (i % 2) * 0.03, i * 0.2);
   for (let i = 0; i < 4; i++) k.deco('blk_pizza', -18.9, i * 0.129, 9.35, i * 0.4);
-  put(k, 'city_trash_bags', -10.6, 0, 1.0, 0.6);
+  put(k, 'city_trash_bags', -11.25, 0, 1.0, 0.6);
   put(k, 'blk_wastebasket', -11.0, 0, 2.4, 0);
   against(k, room, 'w', 3.4, 'blk_wall_shelf', { collide: false, y: 1.5 });
   against(k, room, 'w', 5.8, 'blk_wall_clock', { collide: false, y: 2.2 });
@@ -668,7 +668,7 @@ function archive(k) {
   put(k, 'vlt_reading_desk', 17.4, 0, -12.6, 0);
   put(k, 'vlt_chair', 17.4, 0, -11.5, PI);
   k.deco('blk_papers', 17.2, 1.28, -12.7, 0.2);
-  k.deco('blk_table_lamp', 18.4, 1.28, -12.8, 0);
+  k.deco('blk_table_lamp', 18.4, 0.815, -12.8, 0);
   light(k, 18.4, 1.9, -12.8, CANDLE, 3, 5.5);
   for (const [x, z] of [[10.5, -18.6], [10.5, -14.4], [19.3, -14.6]]) put(k, 'lux_boxes', x, 0, z, Q);
   wallDecal(k, room, 's', 18.2, 1.9, 'ech_manifesto', 0.9, 1.2, { lit: true });
@@ -676,7 +676,7 @@ function archive(k) {
   k.deco('vlt_rug', 15.0, 0, -14.4, Q, 0.6);
   pendant(k, 15.0, -15.6, CANDLE, 4, 8);
   light(k, 15.0, 2.4, -19.2, VIOLET, 2.4, 5);
-  k.deco('vlt_sconce', 19.82, 2.4, -11.6, -Q);
+  k.deco('vlt_sconce', 19.95, 2.4, -11.6, -Q);
 }
 
 function mirrorRoom(k) {
@@ -714,7 +714,7 @@ function dorm(k) {
   const room = 'dorm';
   // Sypialnia: materace w rzędzie, piętrowe łóżka, suszarka z szatami, budziki, świeczki.
   for (const z of [1.75, 4.4, 7.2]) put(k, 'pst_mattress', 18.8, 0, z, Q);
-  put(k, 'brk_bunk_messy', 11.0, 0, 8.6, 0);
+  put(k, 'brk_bunk_messy', 11.3, 0, 8.6, 0);
   put(k, 'blk_bunk', 13.2, 0, 8.6, 0);
   put(k, 'blk_drying_rack', 12.4, 0, 9.45, 0);
   put(k, 'dc_coat_rack', 14.6, 0, 0.6, 0);
@@ -751,7 +751,7 @@ function dorm(k) {
   candles(k, 12.6, 0.62, 0, { lamp: false });
   k.deco('blk_schoolbag', 10.95, 0, 1.1, 0.5);
   k.deco('blk_papers', 18.6, 0.25, 4.0, 0.7);
-  k.deco('blk_headset', 18.9, 0.25, 4.7, 2.0);
+  k.deco('blk_headset', 18.9, 0.17, 4.7, 2.0);
   k.deco('blk_cans', 12.3, 0, 7.5, 0.3);
   put(k, 'blk_basket', 16.4, 0, 9.4, 0.2);
   for (const z of [1.6, 7.2]) against(k, room, 'e', z, 'blk_frame', { collide: false, y: 1.15 });
@@ -922,13 +922,19 @@ function wallPatches(k, key, count = 2) {
       const n = 3 + Math.floor(rnd() * 3);
       const vertical = rnd() < 0.5;
       const at = w.face + w.n * (0.02 + (i % 2) * 0.01);
+      // Łata nie zakrywa plakatu, graffiti ani szyldu na tej samej ścianie (losowanie bez zmian).
+      const taken = k.decals.some((q) => {
+        if (q.surface !== 'wall') return false;
+        const [along0, across] = w.axis === 'x' ? [q.position.x, q.position.z] : [q.position.z, q.position.x];
+        return Math.abs(across - w.face) < 0.2 && Math.abs(along0 - c) < q.size.w / 2 + 0.85 && Math.abs(q.position.y - y - 0.4) < q.size.h / 2 + 0.75;
+      });
       for (let j = 0; j < n; j++) {
         const along = vertical ? c + (j - n / 2) * 0.21 : c + (rnd() - 0.5) * 0.1;
         const yy = vertical ? y + 0.4 : y + j * 0.21;
         const len = vertical ? 1.0 + rnd() * 0.5 : 1.1 + rnd() * 0.5;
         const tilt = vertical ? Q + (rnd() - 0.5) * 0.08 : (rnd() - 0.5) * 0.06;
         const [x, z] = w.axis === 'x' ? [along, at] : [at, along];
-        plank(k, x, yy, z, len, w.axis, w.axis === 'x' ? tilt : -tilt);
+        if (!taken) plank(k, x, yy, z, len, w.axis, w.axis === 'x' ? tilt : -tilt);
       }
     }
   }

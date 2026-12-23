@@ -311,7 +311,7 @@ function furniture(k) {
 /** Drzewa z pniem kolizyjnym, potem podszyt coraz niższych roślin; układ z hashu, bez losowości. */
 function jungle(k, taken) {
   const grow = (salt, tries, models, opts) => {
-    const { space, path, sky = 0, trunk = 0, scale = [0.85, 1.2], max } = opts;
+    const { space, path, sky = 0, trunk = 0, soft = false, scale = [0.85, 1.2], max } = opts;
     let count = 0;
     for (let i = 0; i < tries && count < max; i++) {
       const r = Math.sqrt(hash(i, salt)) * (EDGE - 0.5);
@@ -332,7 +332,10 @@ function jungle(k, taken) {
         +(hash(i, salt + 11) * TAU).toFixed(2),
         +size.toFixed(2),
       );
-      if (trunk) box(k, x, 2, z, trunk, 4, trunk, 'metal', hidden);
+      if (trunk) box(k, x, 2, z, trunk, 4, trunk, 'metal', {
+          ...hidden,
+          ...(soft ? { bullets: false } : {}),
+        });
       taken.push([x, z, space]);
       count++;
     }
@@ -348,7 +351,8 @@ function jungle(k, taken) {
     space: 1.1,
     path: 1,
     sky: 1.6,
-    trunk: 0.9,
+    trunk: 0.8,
+    soft: true,
     max: 9,
   });
   grow(3, 500, ['bio_rock_a', 'bio_rock_b'], {

@@ -475,10 +475,10 @@ function apartments(k) {
   decal(k, 'met_ad_bryzolyk', 4.215, 1.75, -2.35, 0.6, 0.6, Q);
   // 73: pokój dziecka oraz rysunek plasmaBlade na lodówce.
   // Odsunięte od okna: `carveOpening` usuwał model stojący w świetle okna, a zostawiał sam blok kolizji.
-  put(k, 'blk_bunk', -11, 0, 7.205 - 0.42, PI);
+  put(k, 'blk_bunk', -8.38, 0, 6.8, PI);
   against(k, 'family', 'e', 3.35, 'blk_sofa');
   k.deco('blk_robot', -8, 0, 4.65, 0.3);
-  k.deco('blk_toys', -9, 0, 7.5, 0.4);
+  k.deco('blk_toys', -10.6, 0, 7.4, 0.4);
   k.deco('blk_toys', -9.5, 0, 4.6, 1.5);
   // Lodówka na zachodniej ścianie patrzy w +X.
   decal(
@@ -495,7 +495,7 @@ function apartments(k) {
     [0.17, 0.33],
   );
   // 74: kompaktowe białe moduły pracownika korporacji, rozbity panel sterowania.
-  put(k, 'blk_sleep_pod', 5.29, 0, 7.02, Q);
+  put(k, 'blk_sleep_pod', 5.08, 0, 7.1, 0);
   against(k, 'smart', 'e', 3.85, 'blk_desk');
   against(k, 'smart', 'e', 2.65, 'blk_control_panel', 1.35, false);
   box(k, 6.9, 1.5, 8.27, 1.3, 0.035, 0.03, 'neon_violet', still);
@@ -629,7 +629,7 @@ function domesticDetails(k) {
     // Półka bez zasłaniania okna: na ścianie zachodniej sypialni, gdzie nie ma łóżka piętrowego ani kapsuły.
     if (id === 'gamer' || id === 'elders')
       against(k, id, 'w', s * 7.2, 'blk_wall_shelf', 1.8, false);
-    k.deco('blk_laundry', x - 0.9, 0, s * 7.85, 0.7);
+    k.deco('blk_laundry', id === 'family' ? -11.3 : x - 0.9, 0, s * 7.85, 0.7);
     // Obok, nie w drzwiach do pokoju (x + 1…x + 3); u seniorów między drzwiami a akwarium.
     k.deco('blk_wastebasket', x + (id === 'elders' ? -0.7 : 0.3), 0, s * 4.85);
     k.deco('blk_papers', x + 0.6, 0, s * 4.35, -0.6);
@@ -689,7 +689,7 @@ function domesticDetails(k) {
   put(k, 'blk_kids_table', -6.3, 0, 3.9);
   k.deco('blk_schoolbag', -10.4, 0, 1.95, PI - 0.4);
   put(k, 'blk_drying_rack', -6.2, 0, 2.4);
-  atBathWall(k, APARTMENTS[2], 7.3, 'blk_toy_chest');
+  against(k, 'family', 'w', 6.7, 'blk_toy_chest');
   put(k, 'blk_stroller', -10.0, 0, 0.9, Q);
   // 74: spokojniejsza geometria, rolety, mundur korporacyjny i spakowana walizka.
   k.deco('blk_rug_mat', 8, 0, 4.1, Q);

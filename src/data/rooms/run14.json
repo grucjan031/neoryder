@@ -20599,19 +20599,124 @@
       "walkable": false
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "met_toilet_stalls",
       "position": {
-        "x": -20,
-        "y": 1.05,
+        "x": -19.4,
+        "y": 1.01,
         "z": -22.92
       },
       "size": {
-        "x": 2.6,
-        "y": 2.1,
+        "x": 1.4,
+        "y": 2.019,
         "z": 1.4
-      }
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -20.75,
+        "y": 0.902,
+        "z": -23.42
+      },
+      "size": {
+        "x": 1.1,
+        "y": 1.804,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.15,
+        "y": 0.857,
+        "z": -23.02
+      },
+      "size": {
+        "x": 0.3,
+        "y": 1.714,
+        "z": 1.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -20.2,
+        "y": 0.537,
+        "z": -23.12
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.074,
+        "z": 1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21.2,
+        "y": 1.01,
+        "z": -22.92
+      },
+      "size": {
+        "x": 0.2,
+        "y": 2.019,
+        "z": 1.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -20.65,
+        "y": 0.219,
+        "z": -23.22
+      },
+      "size": {
+        "x": 0.5,
+        "y": 0.438,
+        "z": 0.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -20,
+        "y": 1.045,
+        "z": -23.57
+      },
+      "size": {
+        "x": 2.6,
+        "y": 2.09,
+        "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -19.4,
+        "y": 1.05,
+        "z": -22.32
+      },
+      "size": {
+        "x": 1.4,
+        "y": 2.1,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "instance": true,
@@ -21879,39 +21984,184 @@
       }
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "lux_weight_bench",
       "position": {
         "x": 21,
-        "y": 5.415,
-        "z": 20.4
+        "y": 5.075,
+        "z": 20.45
+      },
+      "size": {
+        "x": 0.4,
+        "y": 0.55,
+        "z": 1.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21,
+        "y": 5.333,
+        "z": 19.8
       },
       "size": {
         "x": 1.6,
-        "y": 1.23,
-        "z": 1.5
-      }
+        "y": 1.065,
+        "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "lux_treadmill",
       "position": {
-        "x": 22.77,
-        "y": 5.4969,
-        "z": 22.6
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
+        "x": 20.3,
+        "y": 5.389,
+        "z": 19.85
       },
       "size": {
-        "x": 0.8,
-        "y": 1.3938,
-        "z": 1.9
-      }
+        "x": 0.2,
+        "y": 1.177,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.7,
+        "y": 5.389,
+        "z": 19.85
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.177,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20.4,
+        "y": 5.375,
+        "z": 19.85
+      },
+      "size": {
+        "x": 0.4,
+        "y": 1.15,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.5,
+        "y": 5.375,
+        "z": 19.85
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.15,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20.3,
+        "y": 5.403,
+        "z": 19.8
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.207,
+        "z": 0.3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 21.7,
+        "y": 5.403,
+        "z": 19.8
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.207,
+        "z": 0.3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 23.57,
+        "y": 5.475,
+        "z": 22.6
+      },
+      "size": {
+        "x": 0.3,
+        "y": 1.35,
+        "z": 0.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 22.62,
+        "y": 4.9,
+        "z": 22.6
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.2,
+        "z": 0.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 23.17,
+        "y": 5.32,
+        "z": 22.25
+      },
+      "size": {
+        "x": 0.5,
+        "y": 1.04,
+        "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 23.17,
+        "y": 5.32,
+        "z": 22.95
+      },
+      "size": {
+        "x": 0.5,
+        "y": 1.04,
+        "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "instance": true,
@@ -22658,19 +22908,124 @@
       "walkable": false
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "met_toilet_stalls",
       "position": {
-        "x": 20,
-        "y": 5.85,
+        "x": 20.6,
+        "y": 5.81,
         "z": -22.92
       },
       "size": {
-        "x": 2.6,
-        "y": 2.1,
+        "x": 1.4,
+        "y": 2.019,
         "z": 1.4
-      }
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 19.25,
+        "y": 5.702,
+        "z": -23.42
+      },
+      "size": {
+        "x": 1.1,
+        "y": 1.804,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 18.85,
+        "y": 5.657,
+        "z": -23.02
+      },
+      "size": {
+        "x": 0.3,
+        "y": 1.714,
+        "z": 1.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 19.8,
+        "y": 5.337,
+        "z": -23.12
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.074,
+        "z": 1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 18.8,
+        "y": 5.81,
+        "z": -22.92
+      },
+      "size": {
+        "x": 0.2,
+        "y": 2.019,
+        "z": 1.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 19.35,
+        "y": 5.019,
+        "z": -23.22
+      },
+      "size": {
+        "x": 0.5,
+        "y": 0.438,
+        "z": 0.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20,
+        "y": 5.845,
+        "z": -23.57
+      },
+      "size": {
+        "x": 2.6,
+        "y": 2.09,
+        "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20.6,
+        "y": 5.85,
+        "z": -22.32
+      },
+      "size": {
+        "x": 1.4,
+        "y": 2.1,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "instance": true,
@@ -23042,24 +23397,34 @@
       "walkable": false
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "trm_sort_table",
       "position": {
         "x": -21,
-        "y": 10.65,
+        "y": 10.082,
         "z": 22.9
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
       },
       "size": {
         "x": 5,
-        "y": 2.1,
+        "y": 0.965,
         "z": 1.09
-      }
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -21,
+        "y": 10.65,
+        "z": 22.95
+      },
+      "size": {
+        "x": 1.4,
+        "y": 2.1,
+        "z": 0.991
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "instance": true,
@@ -23800,24 +24165,109 @@
       "walkable": false
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "blm_implant_bench",
       "position": {
         "x": -23.32,
-        "y": 10.41805,
+        "y": 10.05,
         "z": -21
       },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
+      "size": {
+        "x": 0.8,
+        "y": 0.9,
+        "z": 2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -23.27,
+        "y": 10.324,
+        "z": -21.5
       },
       "size": {
-        "x": 2,
-        "y": 1.6361,
-        "z": 0.8
-      }
+        "x": 0.3,
+        "y": 1.448,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -23.62,
+        "y": 10.293,
+        "z": -21.65
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.387,
+        "z": 0.3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -23.32,
+        "y": 10.099,
+        "z": -21.05
+      },
+      "size": {
+        "x": 0.2,
+        "y": 0.998,
+        "z": 1.3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -23.52,
+        "y": 10.329,
+        "z": -21.6
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.458,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -23.32,
+        "y": 10.416,
+        "z": -21.6
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.633,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -23.62,
+        "y": 10.35,
+        "z": -21.7
+      },
+      "size": {
+        "x": 0.2,
+        "y": 1.5,
+        "z": 0.2
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "material": "container_graphite",
@@ -24767,6 +25217,36 @@
         "x": 0.4,
         "y": 1.87,
         "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -20.5,
+        "y": 11.95,
+        "z": -23.575
+      },
+      "size": {
+        "x": 4,
+        "y": 2.4,
+        "z": 0.25
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20.2,
+        "y": 11.95,
+        "z": -18.18
+      },
+      "size": {
+        "x": 2.4,
+        "y": 1.5,
+        "z": 0.14
       },
       "visible": false,
       "walkable": false
@@ -30979,6 +31459,60 @@
       },
       "scale": 1,
       "yaw": 3.141592653589793
+    },
+    {
+      "model": "met_toilet_stalls",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -22.92
+      },
+      "yaw": 0
+    },
+    {
+      "model": "lux_weight_bench",
+      "position": {
+        "x": 21,
+        "y": 4.8,
+        "z": 20.55
+      },
+      "yaw": 0
+    },
+    {
+      "model": "lux_treadmill",
+      "position": {
+        "x": 22.72,
+        "y": 4.8,
+        "z": 22.6
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "met_toilet_stalls",
+      "position": {
+        "x": 20,
+        "y": 4.8,
+        "z": -22.92
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_sort_table",
+      "position": {
+        "x": -21,
+        "y": 9.6,
+        "z": 22.895
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "blm_implant_bench",
+      "position": {
+        "x": -23.32,
+        "y": 9.6,
+        "z": -21
+      },
+      "yaw": 1.5707963267948966
     }
   ],
   "director": {

@@ -403,7 +403,7 @@ function security(k) {
   against(k, 'security', 'e', 6.5, 'lab_locker_bank');
   put(k, 'mall_bench', -6.3, 0, 11.2, PI);
   k.neon('lab_checkpoint', 0, 3.4, 4.17, 2, 1, 0, COLOR.amber, 0.08);
-  wallDecal(k, 'security', 'e', 9.4, 2.1, 'lux_monitoring', 1.6, 0.9);
+  wallDecal(k, 'security', 'e', 9.4, 2.62, 'lux_monitoring', 1.6, 0.9);
   wallDecal(k, 'security', 'w', 10.6, 2.0, 'trm_top_secret', 1.6, 0.8);
   strip(k, 0, 7, H, 0, 'x', WHITE, 5, 9);
   light(k, -7.8, 1.6, 6.6, BLUE, 3, 5, 0, { pattern: 'buzz', strength: 0.2 });
@@ -587,7 +587,7 @@ function monitoring(k) {
   for (const z of [-2.5, 6.1]) npc(k, 'cmdOperator', -24.5, 0, z, -Q);
   put(k, 'off_office_chair', -24.5, 0, 1.8, -Q);
   wallDecal(k, room, 'e', 6.4, 1.7, 'cmd_wanted_hero', 1.2, 1.6);
-  wallDecal(k, room, 'n', -26, 2.0, 'screen_res_radar', 1.4, 1.4);
+  wallDecal(k, room, 'n', -26, 3.2, 'screen_res_radar', 1.3, 1.3);
   wallDecal(k, room, 's', -16, 2.0, 'lux_monitoring', 2.0, 1.13);
   light(k, -28.4, 1.6, 2, BLUE, 4, 8, 0);
   light(k, -22, 1.8, 2, BLUE, 3, 7, 0, { pattern: 'buzz', strength: 0.2 });
@@ -626,7 +626,7 @@ function commander(k) {
   // Monitory biurka (lokalne +Z) patrzą na fotel dowódcy; fotel przodem do blatu.
   put(k, 'res_colonel_desk', 25, 0, 16, Q);
   put(k, 'off_office_chair', 26.6, 0, 16, -Q);
-  against(k, room, 'e', 21.2, 'res_trophy_case_tall');
+  against(k, room, 'e', 20.75, 'res_trophy_case_tall');
   against(k, room, 'e', 11.6, 'res_wardrobe_glass');
   against(k, room, 's', 15, 'res_bookshelf_wall');
   against(k, room, 's', 19, 'res_bookshelf_wall');
@@ -733,7 +733,7 @@ function citymon(k) {
   ])
     k.holo(tex, x, YB + 2.1, z, 1.8, 0.9, yaw, COLOR.blue);
   wallDecal(k, room, 'w', -15, YB + 2.0, 'cmd_city_map', 6.4, 3.6);
-  wallDecal(k, room, 'e', -19.4, -1.4, 'screen_res_radar', 1.8, 1.8);
+  wallDecal(k, room, 'e', -19.4, -1.9, 'screen_res_radar', 1.8, 1.8);
   wallDecal(k, room, 's', -26, -2.0, 'screen_status', 2.6, 1.3);
   for (const x of [-26, -14])
     strip(k, x, -14, CB, YB, 'z', '#9db4ff', 3, 8, undefined, 'neon_blue');
@@ -756,7 +756,7 @@ function servers(k) {
   }
   for (const x of [-26, -20, -14])
     put(k, 'trm_control_cabinet', x, YB, -2.6, Q);
-  decal(k, 'cmd_they_know', -22, YB + 0.55, 3.985, 1.2, 0.6, PI);
+  decal(k, 'cmd_they_know', -22, YB + 0.55, 3.838, 1.2, 0.6, PI);
   wallDecal(k, room, 'w', -3, YB + 2.2, 'screen_fus_grid', 1.6, 1.6);
   for (const x of [-26, -20, -14])
     strip(
@@ -815,7 +815,7 @@ function archive(k) {
   against(k, room, 'e', 2.8, 'lab_classified_cabinet');
   put(k, 'blm_plan_table', 26.4, YB, -2.6, Q);
   put(k, 'off_office_chair', 25.0, YB, -2.6, Q);
-  decal(k, 'cmd_iskra_message', 26.3, YB + 0.96, -2.2, 0.4, 0.4, 0.6, 'floor');
+  decal(k, 'cmd_iskra_message', 26.3, YB + 0.8, -2.2, 0.4, 0.4, 0.6, 'floor');
   wallDecal(k, room, 'e', -5.4, YB + 2.2, 'cmd_broken_chains', 1.2, 1.6);
   wallDecal(k, room, 'n', 25, YB + 1.8, 'trm_top_secret', 1.6, 0.8);
   light(k, 24.4, YB + 1.4, -2.6, AMBER, 2.5, 5, YB, {
@@ -976,14 +976,14 @@ function dress2(k) {
   against(k, 'planning', 'e', -21, 'mall_trash_bin');
   against(k, 'planning', 'w', -20, 'off_coffee_machine');
   k.deco('blk_papers', -13.8, 1.06, -17.6, 0.3);
-  k.deco('blk_mug', -14.2, 1.06, -16.2, 0);
-  k.deco('blk_mug', -13.3, 1.06, -18.8, 1);
+  k.deco('blk_mug', -14.2, 0.82, -16.2, 0);
+  k.deco('blk_mug', -13.3, 0.82, -18.8, 1);
   // Biuro: ciepła biel i złoto, lampa biurkowa, dokument na ścianie za biurkiem.
   decal(k, 'cmd_broken_chains', 29.985, 1.9, 18.6, 1.2, 1.6, -Q);
   wallLed(k, 29.95, 2.85, 18.6, 'z', 1.4, 'neon_amber');
   light(k, 29.2, 2.7, 18.6, GOLD, 4, 4.5, 0);
   wallLed(k, 29.95, 3.75, 16, 'z', 8.6, 'neon_amber');
-  k.deco('res_table_lamp', 25.1, 1.15, 14.9, 0);
+  k.deco('res_table_lamp', 25.1, 1.03, 14.9, 0);
   light(k, 25.1, 1.9, 14.9, GOLD, 3, 4.5, 0);
   put(k, 'res_ficus_planter', 27.8, 0, 21.0, 0);
   against(k, 'commander', 'n', 29, 'off_filing_cabinet');

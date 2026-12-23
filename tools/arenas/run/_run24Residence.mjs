@@ -516,7 +516,7 @@ function familyFlat(k) {
   k.deco('blk_bags', 23.4, 0, -12.6, 0.5);
   k.deco('run24_debris', 11.2, 0.012, -9.4, 0.5);
   put(k, 'lux_desk_terminal', 9.0, 0, -8.8, Q);
-  decal(k, 'lux_evac_alert', 9.32, 1.35, -8.8, 0.42, 0.24, Q);
+  decal(k, 'lux_evac_alert', 8.96, 1.35, -8.8, 0.42, 0.24, Q);
   windows(k, 'n', [11.4, 15.9, 20.4, 23.2], [18.0]);
   windows(k, 'e', [-6.9, -17.6], [-10.5]);
   ringLamp(k, 14, -13.4, H, 14, 10);

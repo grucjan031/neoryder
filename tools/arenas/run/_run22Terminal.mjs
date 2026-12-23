@@ -553,16 +553,8 @@ function control(k) {
       y: 1.0,
       collide: false,
     });
-    wallDecal(
-      k,
-      'control',
-      'w',
-      z,
-      1.55,
-      z === 13.2 ? 'trm_screen_manifest' : 'trm_screen_alert',
-      0.95,
-      0.6,
-    );
+    // Obraz na ekranie terminala, nie na ścianie za jego obudową.
+    decal(k, z === 13.2 ? 'trm_screen_manifest' : 'trm_screen_alert', -11.56, 1.55, z, 0.95, 0.6, Q);
   }
   wallDecal(k, 'control', 's', -3, 2.7, 'trm_kurogane_stencil', 3.2, 1.6);
   wallSign(k, 'control', 's', -8.6, 3.05, 'stn_sign_bagaz', 1.7, COLOR.green);
@@ -657,7 +649,7 @@ function secret(k) {
     [33.6, 19.8],
   ])
     put(k, 'trm_crate_bio', x, 0, z, PI);
-  decal(k, 'trm_biological', 33.6, 0.55, 20.69, 1, 0.5, PI);
+  decal(k, 'trm_biological', 33.6, 0.55, 19.27, 1, 0.5, PI);
   put(k, 'trm_crate_secure', 34.2, 0, 15, -Q);
   put(k, 'trm_crate_secure', 34.2, 1.0, 15, -Q);
   decal(k, 'trm_top_secret', 33.69, 0.55, 15, 1, 0.5, -Q);
@@ -672,7 +664,7 @@ function secret(k) {
   light(k, 27, 5, 16, COLOR.warm, 6, 9, 0, { pattern: 'buzz', strength: 0.25 });
   light(k, 33, 5, 16, COLOR.amber, 4, 8);
   ceiling(k, 'secret', [[30, 12.5]], 'fus_highbay_light_strip');
-  decal(k, 'trm_manifest', 25.5, 1.27, 13.1, 0.3, 0.4, -Q, 'floor', 1);
+  decal(k, 'trm_manifest', 25.5, 0.95, 13.1, 0.3, 0.4, -Q, 'floor', 1);
   // Zabezpieczone szafy i skrzynie z bronią przy ścianach; fioletowy pas LED nad stanowiskiem ISKRA.
   for (const x of [26, 35])
     against(k, 'secret', 'n', x, 'lab_classified_cabinet');
@@ -824,7 +816,7 @@ function tech(k) {
   put(k, 'trm_tool_cart', -14, 0, -14.6, -0.3);
   wallSign(k, 'tech', 'n', -17.6, 3.45, 'off_it_repro', 2.0, COLOR.blue);
   // Ukryta wiadomość nisko przy rogu, widoczna dla uważnego gracza.
-  decal(k, 'trm_evil_corp', -22.4, 0.45, -23.985, 0.9, 0.34, 0);
+  decal(k, 'trm_evil_corp', -22.4, 2.75, -23.985, 0.9, 0.34, 0);
   light(k, -15, 3.75, -14, COLOR.warm, 6, 8, 0, {
     pattern: 'fail',
     strength: 0.5,
@@ -896,8 +888,8 @@ function office(k) {
   // Gabinet kierownika transportu: biurko przodem do drzwi z warsztatu, kącik wypoczynkowy, regały i trofea. Akcent: fiolet.
   put(k, 'off_executive_desk', -31, 0, 5, PI);
   put(k, 'off_office_chair', -31, 0, 6.6, PI);
-  decal(k, 'trm_manifest', -30.6, 1.16, 4.9, 0.3, 0.4, 0.2, 'floor', 1);
-  k.deco('res_table_lamp', -32.1, 1.15, 5.0, 0.4);
+  decal(k, 'trm_manifest', -30.6, 0.9, 4.9, 0.3, 0.4, 0.2, 'floor', 1);
+  k.deco('res_table_lamp', -32.1, 0.89, 5.0, 0.4);
   against(k, 'office', 's', -34, 'res_decor_shelf');
   against(k, 'office', 's', -26.9, 'res_bookshelf_wall');
   against(k, 'office', 'n', -30, 'mall_kurogane_display');
