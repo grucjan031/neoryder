@@ -14,6 +14,9 @@ import {
   SET_PIECES,
   SPAWNS,
   dress,
+  helios,
+  mechanisms,
+  panelling,
 } from './_run8Dress.mjs';
 import {
   MAT_CEIL,
@@ -58,20 +61,20 @@ function structure(k, placer) {
   deck(k, ROOMS.R2, Y_L0, MAT_FLOOR, 0.6);
   deck(k, ROOMS.R4, Y_L0, MAT_FLOOR, 0.6);
   deck(k, ROOMS.R5, Y_L0, MAT_FLOOR, 0.6);
-  deck(k, ROOMS.R6, Y_L0, MAT_CONCRETE, 0.6);
+  deck(k, ROOMS.R6, Y_L0, MAT_FLOOR, 0.6);
   deck(k, ROOMS.R7, Y_L0, MAT_TILE, 0.6);
   // Próg wnęki drzwi wejściowych entry (południe R1: X ∈ [-2, 2], Z ∈ [36, 37]).
-  deck(k, R(-2, 2, 36, 37), Y_L0, MAT_FLOOR, 0.6);
+  deck(k, R(-2, 2, 36, 37), Y_L0, 'fus_reactor_floor', 0.6);
 
   // 2. Posadzki Poziomu Galerii 1 (G1, y = +4.80 m, płyta +4.40..+4.80 m):
   // Pomieszczenia na poziomie G1 — dokładnie 1 monolityczny blok posadzki na pokój (R3 i R8):
   deck(k, ROOMS.R3, Y_G1, MAT_TILE, SLAB);
   deck(k, ROOMS.R8, Y_G1, MAT_TILE, SLAB);
   // Próg wnęki drzwi wyjściowych exit (północ R3: X ∈ [-10, -6], Z ∈ [-37, -36]).
-  deck(k, R(-10, -6, -37, -36), Y_G1, MAT_TILE, SLAB);
+  deck(k, R(-10, -6, -37, -36), Y_G1, 'fus_control_tile', SLAB);
 
   // Podbudowa konstrukcyjna i kanały kablowe pod R3 i R8 (§3.3.A: Z ∈ [-36, -22], y = -0.60..+4.40 m).
-  solid(k, R(-22, 22, -36, -22.2), -0.6, Y_G1 - SLAB, MAT_CONCRETE, {
+  solid(k, R(-22, 22, -36, -22.2), -0.6, Y_G1 - SLAB, 'fus_reactor_concrete', {
     walkable: false,
   });
 
@@ -168,7 +171,7 @@ function structure(k, placer) {
 
   // 5. Ściany zewnętrzne i działowe (§3.2–3.5 docs/maps/run8.md):
   // --- R1 Szatnia i Śluza Dekontaminacyjna (X ∈ [-12, 12], Z ∈ [22, 36], y = 0..4.8 m) ---
-  segmentedWall(k, 'x', 36, -12, 12, Y_L0, Y_R1_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'x', 36, -12, 12, Y_L0, Y_R1_CEIL, MAT_SHIELD, [
     [-2, 2, Y_L0, Y_L0 + 3.2],
   ]);
   // Obudowa wnęki wejściowej entry.
@@ -181,8 +184,8 @@ function structure(k, placer) {
   solid(k, R(-2.4, 2.4, 37, 37.4), Y_L0, Y_L0 + 3.6, MAT_CONCRETE, {
     walkable: false,
   });
-  segmentedWall(k, 'z', -12, 22, 36, Y_L0, Y_R1_CEIL, MAT_CONCRETE);
-  segmentedWall(k, 'z', 12, 22, 36, Y_L0, Y_R1_CEIL, MAT_CONCRETE);
+  segmentedWall(k, 'z', -12, 22, 36, Y_L0, Y_R1_CEIL, MAT_SHIELD);
+  segmentedWall(k, 'z', 12, 22, 36, Y_L0, Y_R1_CEIL, MAT_SHIELD);
 
   // Ściana południowa Hali Reaktora R2 (Z = +22, X ∈ [-22, 22]):
   // Boczne skrzydła ściany poza obrysem R1 (X ∈ [-22, -12] i [12, 22], y = 0..19.2 m):
@@ -190,14 +193,14 @@ function structure(k, placer) {
   segmentedWall(k, 'x', 22, 12, 22, Y_L0, Y_HALL_CEIL, MAT_CONCRETE);
   // Odcinek wspólny R1 <-> R2 (X ∈ [-12, 12]): 8-metrowy Portal Główny [-4, 4] z bezpośrednim widokiem na Tokamak.
   // Bez śluz bocznych: za nimi (Z ∈ [18.4, 21.6]) wznoszą się rampy #1 i #2, otwór wychodził w bok biegu.
-  segmentedWall(k, 'x', 22, -12, 12, Y_L0, Y_R1_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'x', 22, -12, 12, Y_L0, Y_R1_CEIL, MAT_SHIELD, [
     [-4, 4, Y_L0, Y_L0 + 3.8],
   ]);
   segmentedWall(k, 'x', 22, -12, 12, Y_R1_CEIL, Y_HALL_CEIL, MAT_CONCRETE);
 
   // --- Ściana zachodnia Hali Reaktora R2 (X = -22, Z ∈ [-22, 22]) ---
   // Styk R2 <-> R4 (Z ∈ [-22, 0], y = 0..5.6 m): 2 portale [-16, -12] i [-5, -1] + okno badawcze [-11, -6].
-  segmentedWall(k, 'z', -22, -22, 0, Y_L0, Y_R4_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'z', -22, -22, 0, Y_L0, Y_R4_CEIL, MAT_SHIELD, [
     [-16, -12, Y_L0, Y_L0 + 3.8],
     [-11, -6, Y_L0, Y_L0 + 4.4],
     [-5, -1, Y_L0, Y_L0 + 3.8],
@@ -208,7 +211,7 @@ function structure(k, placer) {
   segmentedWall(k, 'z', -22, -22, 0, Y_R4_CEIL, Y_HALL_CEIL, MAT_CONCRETE);
 
   // Styk R2 <-> R5 (Z ∈ [0, 22], y = 0..7.2 m): 2 portale [3, 7] i [13, 17].
-  segmentedWall(k, 'z', -22, 0, 22, Y_L0, Y_R5_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'z', -22, 0, 22, Y_L0, Y_R5_CEIL, MAT_SHIELD, [
     [3, 7, Y_L0, Y_L0 + 3.8],
     [13, 17, Y_L0, Y_L0 + 3.8],
   ]);
@@ -217,15 +220,15 @@ function structure(k, placer) {
   segmentedWall(k, 'z', -22, 0, 22, Y_R5_CEIL, Y_HALL_CEIL, MAT_CONCRETE);
 
   // --- Mury zewnętrzne i działowe skrzydła zachodniego (R4 i R5, X ∈ [-38, -22]) ---
-  segmentedWall(k, 'x', -22, -38, -22, Y_L0, Y_R4_CEIL, MAT_CONCRETE);
-  segmentedWall(k, 'z', -38, -22, 0, Y_L0, Y_R4_CEIL, MAT_CONCRETE);
-  segmentedWall(k, 'x', 0, -38, -22, Y_L0, Y_R4_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'x', -22, -38, -22, Y_L0, Y_R4_CEIL, MAT_SHIELD);
+  segmentedWall(k, 'z', -38, -22, 0, Y_L0, Y_R4_CEIL, MAT_SHIELD);
+  segmentedWall(k, 'x', 0, -38, -22, Y_L0, Y_R4_CEIL, MAT_SHIELD, [
     [-32, -28, Y_L0, Y_L0 + 3.8],
   ]);
   blastDoorFrame(k, placer, -30, Y_L0, 0, 0);
   segmentedWall(k, 'x', 0, -38, -22, Y_R4_CEIL, Y_R5_CEIL, MAT_CONCRETE);
   segmentedWall(k, 'z', -38, 0, 22, Y_L0, Y_R5_CEIL, MAT_CONCRETE);
-  segmentedWall(k, 'x', 22, -38, -22, Y_L0, Y_R5_CEIL, MAT_CONCRETE);
+  segmentedWall(k, 'x', 22, -38, -22, Y_L0, Y_R5_CEIL, MAT_SHIELD);
 
   // --- Ściana wschodnia Hali Reaktora R2 (X = +22, Z ∈ [-22, 22]) ---
   // Styk R2 <-> R7 (Z ∈ [-22, -4], y = 0..5.6 m): portal [-16, -12] + okno diagnostyczne [-10.5, -5.5].
@@ -238,7 +241,7 @@ function structure(k, placer) {
   segmentedWall(k, 'z', 22, -22, -4, Y_R7_CEIL, Y_HALL_CEIL, MAT_CONCRETE);
 
   // Styk R2 <-> R6 (Z ∈ [-4, 22], y = 0..8.0 m): 2 portale [1, 5] i [13, 17].
-  segmentedWall(k, 'z', 22, -4, 22, Y_L0, Y_R6_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'z', 22, -4, 22, Y_L0, Y_R6_CEIL, MAT_SHIELD, [
     [1, 5, Y_L0, Y_L0 + 3.8],
     [13, 17, Y_L0, Y_L0 + 3.8],
   ]);
@@ -295,7 +298,7 @@ function structure(k, placer) {
   solid(k, R(-6, -5.6, -37.2, -36), Y_G1, Y_G1 + 3.6, MAT_SHIELD, {
     walkable: false,
   });
-  solid(k, R(-10.4, -5.6, -37.4, -37), Y_G1, Y_G1 + 3.6, MAT_SHIELD, {
+  solid(k, R(-10.4, -5.6, -37.4, -37), Y_G1, Y_G1 + 3.6, 'fus_shield_panel', {
     walkable: false,
   });
   segmentedWall(k, 'x', -36, 6, 22, Y_G1, Y_G1_CEIL, MAT_SHIELD);
@@ -455,7 +458,7 @@ export default function generate() {
     id: 'run8',
     name: 'Elektrownia Fuzyjna Kurogane Arms — Kompleks Helios-IV',
     weather: 'kuroganeFusionPlant',
-    theme: 'kuroganeFusion',
+    theme: 'heliosHeart',
     bounds: R(-38, 38, -37, 37),
     startX: 0,
     exitX: -8,
@@ -519,6 +522,9 @@ export default function generate() {
       );
   }
 
+  helios(k);
+  mechanisms(k);
+  panelling(k);
   k.finish({
     points: [
       ['A', 0, Y_L0, 14],

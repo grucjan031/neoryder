@@ -4,11 +4,13 @@
 // - 18 punktów spawnu wrogów na 3 poziomach wysokości (`y = 0.0, +4.8, +9.6 m`),
 // - 4 zagrożenia środowiskowe (`hazards[]`),
 // - 12 Easter Eggów (`EE-01..EE-12`), szyldy (`signs[]`), skrzynie (`crate`/`crate_small`) i 24 źródła światła (`lights[]`).
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 import {
   COLOR,
   PI,
   Q,
   R,
+  ROOMS,
   Y_G1,
   Y_G2,
   Y_L0,
@@ -584,7 +586,7 @@ function lights(k) {
   lamp(-19.4, 8.5, -2, 9.2, C.amber, 36, 17, Y_G1, Q, false);
   lamp(19.4, 8.5, -2, 9.2, C.amber, 36, 17, Y_G1, Q, false);
   lamp(0, 17.9, -20.1, Y_HALL_CEIL, C.warm, 38, 18, Y_G2, 0, false);
-  lamp(0, 17.9, 0, Y_HALL_CEIL, C.warm, 50, 26, Y_L0, 0, false);
+  lamp(0, 17.9, 4.4, Y_HALL_CEIL, C.warm, 50, 26, Y_L0, 0, false);
   for (const x of [-15, 15])
     for (const z of [-11, -1, 11, 16]) fixture(x, 17.9, z, Y_HALL_CEIL);
   // R1, R3 i skrzydła boczne: każda lampa pod płytą własnej strefy.
@@ -613,4 +615,140 @@ export function dress(k, placer) {
   decalsAndEasterEggs(k);
   signage(k);
   lights(k);
+}
+
+/** Złote słońce nad reaktorem, wycinek cewki w magazynie i wielkie ekrany hali. */
+export function helios(k) {
+  k.deco('run8_sun', 0, 17.5, 0);
+  box(k, 0, 18.4, 0, 0.12, 1.6, 0.12, 'metal', {
+    ceiling: true,
+    walkable: false,
+  });
+  wallArt(k, 'run8_diagram', 0, 14.2, -21.77, 11.2, 6.3, 0, 'screens');
+  wallArt(k, 'run8_diagram', 0, 11.4, 21.77, 11.2, 6.3, PI, 'screens');
+}
+
+/** Zrzut plazmy ze sterowni, zawór pary w hali turbin i ekspres doktora Moriego. */
+export function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        id: 'plasma-vent',
+        prompt: 'plasmaVent',
+        mode: 'repeat',
+        holdS: 4,
+        cooldownS: 25,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(0.5, Y_G1 + 1.4, -22.225),
+            yaw: PI,
+          },
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(-5.05, Y_L0 + 1.4, 21.78),
+            yaw: PI,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'fire',
+            position: vec(0, Y_L0 + 1, 9.6),
+            size: vec(16, 2, 3.4),
+            durationS: 4,
+          },
+          {
+            kind: 'zone',
+            element: 'fire',
+            position: vec(0, Y_L0 + 1, -9.6),
+            size: vec(16, 2, 3.4),
+            durationS: 4,
+          },
+        ],
+      },
+      {
+        id: 'turbine-steam',
+        prompt: 'turbineSteam',
+        mode: 'repeat',
+        holdS: 4,
+        cooldownS: 18,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'valve',
+            position: vec(22.22, Y_L0 + 1.3, 12.7),
+            yaw: Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'steam',
+            position: vec(27.4, Y_L0 + 1, 9),
+            size: vec(8, 2, 5),
+            durationS: 4,
+          },
+        ],
+      },
+      {
+        id: 'mori-coffee',
+        prompt: 'moriCoffee',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'none',
+            position: vec(8.5, Y_G1 + 1.1, -35.3),
+            yaw: 0,
+            size: vec(1.9, 2.2, 0.6),
+          },
+        ],
+        effects: [
+          { kind: 'supply', heal: true, energy: true },
+          { kind: 'message', text: 'moriCoffee' },
+        ],
+      },
+    ],
+  });
+}
+
+/** Moduły ścienne elektrowni na wolnych odcinkach pokoi i galerii. */
+export function panelling(k) {
+  const seen = obstacles(k);
+  const names = (...ids) => ids.map((n) => `run8_wall_${n}`);
+  // Tylko tam, gdzie przed ścianą jest pomost, a nie pustka hali.
+  const onG1 = (r) =>
+    r.z1 < 5.9 || (r.z0 > 16 && Math.min(Math.abs(r.x0), Math.abs(r.x1)) > 16);
+  const onG2 = (r) => r.z1 < 5.9;
+  for (const [id, y, modules, pitch = 3.02, accept] of [
+    ['R1', Y_L0, names('suits', 'tiles')],
+    ['R2', Y_L0, names('coolant', 'coils')],
+    ['R2', Y_G1, names('coils', 'console', 'tiles'), 4.2, onG1],
+    ['R2', Y_G2, names('tiles', 'coils'), 6.4, onG2],
+    ['R3', Y_G1, names('console', 'suits')],
+    ['R4', Y_L0, names('coils', 'suits')],
+    ['R5', Y_L0, names('coolant', 'suits')],
+    ['R6', Y_L0, names('coolant', 'console')],
+    ['R7', Y_L0, names('coils', 'console')],
+    ['R8', Y_G1, names('tiles', 'console')],
+  ]) {
+    const { minX, maxX, minZ, maxZ } = ROOMS[id];
+    const n = dressWalls(
+      k,
+      { r: [minX, maxX, minZ, maxZ], y, inset: 0.2 },
+      modules,
+      {
+        width: 3.02,
+        height: 3.3,
+        depth: 0.6,
+        seen,
+        pitch,
+        ...(accept && { accept }),
+      },
+    );
+    if (process.env.MAP_DEBUG) console.log(id, y, n);
+  }
 }

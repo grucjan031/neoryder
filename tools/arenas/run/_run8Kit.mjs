@@ -25,10 +25,10 @@ export const Y_HALL_CEIL = 19.2; // R2 Główna Hala Reaktora Fuzyjnego (H = 19.
 export const SLAB = 0.4;
 export const WALL_T = 0.4;
 
-export const MAT_FLOOR = 'fus_reactor_floor';
-export const MAT_CONCRETE = 'fus_reactor_concrete';
-export const MAT_SHIELD = 'fus_shield_panel';
-export const MAT_TILE = 'fus_control_tile';
+export const MAT_FLOOR = 'run8_floor';
+export const MAT_CONCRETE = 'run8_concrete';
+export const MAT_SHIELD = 'run8_wall';
+export const MAT_TILE = 'run8_tile';
 export const MAT_GLASS = 'glass_clear';
 export const MAT_GRATING = 'steel_grating';
 export const MAT_CEIL = MAT_CONCRETE;
@@ -242,10 +242,20 @@ export function cofferedCeilingSlab(
             mountZ = beamZ + (mountZ < beamZ ? -0.19 : 0.19);
         }
         for (const side of [-1, 1])
-          box(k, x + side * 2.6, yBottom - 0.18, mountZ, 0.12, 0.36, 0.12, 'metal', {
-            ceiling: true,
-            walkable: false,
-          });
+          box(
+            k,
+            x + side * 2.6,
+            yBottom - 0.18,
+            mountZ,
+            0.12,
+            0.36,
+            0.12,
+            'metal',
+            {
+              ceiling: true,
+              walkable: false,
+            },
+          );
       }
     }
   }

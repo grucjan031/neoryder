@@ -61,12 +61,12 @@
   },
   "auditIgnore": [
     {
-      "path": "blocks[744]",
+      "path": "blocks[746]",
       "reason": "Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.",
       "rule": "modelInPassage"
     },
     {
-      "path": "blocks[892]",
+      "path": "blocks[894]",
       "reason": "Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.",
       "rule": "modelInPassage"
     }
@@ -11263,6 +11263,34 @@
       }
     },
     {
+      "material": "wood",
+      "position": {
+        "x": -29.45,
+        "y": 0.23,
+        "z": 14
+      },
+      "size": {
+        "x": 0.7,
+        "y": 0.44,
+        "z": 30.4
+      },
+      "walkable": true
+    },
+    {
+      "material": "run4_wall",
+      "position": {
+        "x": -29.45,
+        "y": 7.2,
+        "z": -11.45
+      },
+      "size": {
+        "x": 0.6,
+        "y": 4.76,
+        "z": 0.7
+      },
+      "walkable": false
+    },
+    {
       "instance": true,
       "material": "metal",
       "model": "off_filing_cabinet",
@@ -17866,7 +17894,7 @@
     {
       "material": "metal",
       "position": {
-        "x": -27.75,
+        "x": -27.5,
         "y": 6.415,
         "z": -11.474
       },
@@ -17881,7 +17909,7 @@
     {
       "material": "metal",
       "position": {
-        "x": -24.35,
+        "x": -24.1,
         "y": 6.4,
         "z": -11.635
       },
@@ -21353,7 +21381,7 @@
     {
       "model": "run4_wall_library",
       "position": {
-        "x": -27.75,
+        "x": -27.5,
         "y": 4.8,
         "z": -11.795
       },
@@ -21362,7 +21390,7 @@
     {
       "model": "run4_wall_trophy",
       "position": {
-        "x": -24.35,
+        "x": -24.1,
         "y": 4.8,
         "z": -11.795
       },
