@@ -503,7 +503,7 @@ function buildRoomR7(k, p) {
   p.prop('fus_junction_box', 35.2, -14.4, Y_L0, -1);
   p.prop('fus_wall_power_busbar', 30.0, -21.52, Y_L0, 0);
   p.prop('fus_wall_power_busbar', 37.52, -10.2, Y_L0, -1);
-  p.prop('fus_wall_pipe_manifold', 35.0, -4.48, Y_L0, 2);
+  p.prop('fus_wall_pipe_manifold', 35.75, -4.48, Y_L0, 2);
   p.prop('fus_shield_wall_panel', 25.5, -21.58, Y_L0, 0);
   deco(k, 'fus_telemetry_screen_wall', 37.66, Y_L0 + 1.1, -14.75, -Q);
   deco(k, 'fus_telemetry_screen_wall', 25.0, Y_L0 + 1.1, -4.35, Math.PI);

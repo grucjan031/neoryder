@@ -1,5 +1,6 @@
 /**
- * boss2 — „Złomowisko Kurogane Arms”: stare złomowisko w deszczu, arena Złomiarza.
+ * boss2 — „Cmentarz Kolosa”: złomowisko Kurogane Arms w deszczu, arena Złomiarza.
+ * Boss budzi się w klatce żebrowej starego Kolosa, którego głowa patrzy zza północnego muru.
  * node tools/arenas/run/boss2.mjs  → src/data/rooms/boss2.json (deterministycznie, seed „boss2”).
  *
  * Układ (+z = południe, wejście gracza; −z = północ, dok serwisowy mecha):
@@ -196,24 +197,46 @@ export default function generate() {
     }
   }
   // Przeładowarka z elektromagnesem trzymającym auto nad północną hałdą.
-  prop('junk_magnet_crane', -15, -30, Math.PI / 2, 1.25);
-  light(-2, 7, -30, '#ffae1a', 18, 16);
-  light(-1, 2, -27, '#8a5cff', 10, 10);
-  ambientFx.push({ kind: 'sparks', position: v(-1, 3.5, -30), rate: 0.6 });
+  prop('junk_magnet_crane', -29, -22, Math.PI * 0.2, 1.25);
 
-  // --- Dok serwisowy mecha (północ, środek): rama bramownicy, łańcuchy, oznakowanie.
-  for (const x of [-4.2, 4.2]) {
-    block(0.8, 7, 0.8, x, 3.5, -12.5, 'junk_rust_plate');
-    block(1.4, 0.4, 1.4, x, 0.2, -12.5, 'concrete_raw_cast');
-  }
-  block(9.2, 0.8, 1.0, 0, 7.2, -12.5, 'junk_rust_plate');
-  block(7.6, 0.25, 0.3, 0, 6.65, -12.5, 'hazard_stripes_worn');
-  // Zerwane łańcuchy podtrzymujące mecha.
+  // --- Szczątki Kolosa: żebra nad stanowiskiem mecha, głowa za murem, dłoń z wrakiem.
+  const [RX, RZ] = [0, -11];
+  decor.push({ model: 'boss2_ribs', position: v(RX, 0, RZ), yaw: 0 });
+  for (const side of [-1, 1])
+    for (const dz of [-2.6, 0, 2.6]) {
+      block(1.1, 2.6, 1, RX + side * 7.5, 1.3, RZ + dz, undefined, {
+        visible: false,
+      });
+      block(1.1, 2.6, 0.9, RX + side * 6.7, 3.9, RZ + dz, undefined, {
+        visible: false,
+      });
+    }
+  // Zerwane łańcuchy, na których wisiał mech.
   for (const [x, len] of [
-    [-1.8, 2.2],
-    [1.8, 1.4],
+    [-1.8, 3.2],
+    [1.8, 2.1],
   ])
-    block(0.1, len, 0.1, x, 6.8 - len / 2, -12.5, 'junk_rust_plate');
+    block(0.1, len, 0.1, x, 9 - len / 2, RZ, 'junk_rust_plate');
+  decor.push({
+    model: 'boss2_head',
+    position: v(0, 6.6, -34),
+    yaw: 0,
+    scale: 2.1,
+  });
+  block(21, 7.4, 9, 0, 3, -32.5, 'junk_crushed_bale');
+  light(3, 14, -20.5, '#ffd2a0', 120, 30);
+  light(-4.5, 17.5, -23, '#ffae1a', 26, 14);
+  const [hx, hz] = [-16.2, -14.6];
+  decor.push({ model: 'boss2_hand', position: v(hx, 0, hz), yaw: 0.75 });
+  block(2.7, 3, 2.7, hx, 1.5, hz, undefined, {
+    rotation: v(0, 0.75, 0),
+    visible: false,
+  });
+  block(4, 3, 3.4, hx + 0.6, 4.4, hz + 0.6, undefined, {
+    rotation: v(0, 0.75, 0),
+    visible: false,
+  });
+  light(-13.4, 5, -11.6, '#ffd2a0', 16, 11);
   decals.push({
     texture: 'floor_hazard',
     position: v(0, 0.065, -10),
@@ -222,13 +245,13 @@ export default function generate() {
     surface: 'floor',
     opacity: 0.55,
   });
-  prop('city_generator', -6.4, -13.2, 0.2);
-  prop('city_generator', 6.4, -13.4, -0.3);
+  prop('city_generator', -4.6, -13.8, 0.2);
+  prop('city_generator', 4.6, -14, -0.3);
   light(0, 6.2, -11, '#ffae1a', 18, 14);
   signs.push({
     kind: 'holo',
     texture: 'holo_kurogane',
-    position: v(0, 9.6, -12.9),
+    position: v(13, 8.2, -12.6),
     size: { w: 6, h: 3 },
     yaw: 0,
     tint: '#8a5cff',
@@ -243,8 +266,6 @@ export default function generate() {
     position: v(-12.4, 2.17, -9),
     yaw: r2(0.7),
   });
-  prop('dock_half_sunken_car', -16.5, -14, -0.7);
-  prop('ab_debris_pile', -9.5, -13.5, 0.3);
   // NE: prasa do aut — podstawa, kolumny, głowica, gotowa bela.
   prop('junk_car_crusher', 13, -11, 0);
   prop('junk_bale_a', 9, -7.3, 0.25);
@@ -280,7 +301,7 @@ export default function generate() {
   // Środek: niskie osłony z dwóch sprasowanych aut (przerwy na ostrzał ciężkimi pociskami).
   for (const [x, z, yaw] of [
     [-4.5, 1.5, 0.4],
-    [5, -1.5, -0.5],
+    [0.4, -1.3, -0.5],
     [0, 6.5, 0.1],
   ]) {
     decor.push({
@@ -327,9 +348,8 @@ export default function generate() {
   }
   ambientFx.push({ kind: 'sparks', position: v(-18.4, 5.3, 9.2), rate: 0.5 });
   // Chłodne światło księżyca zza północnej hałdy i zielona poświata generatorów.
-  light(0, 14, -26, '#3d7bff', 20, 40);
-  light(-6.4, 1.6, -12, '#6dff4a', 5, 5);
-  light(6.4, 1.6, -12, '#6dff4a', 5, 5);
+  light(-4.6, 1.6, -12.6, '#6dff4a', 6, 6);
+  light(4.6, 1.6, -12.8, '#6dff4a', 6, 6);
 
   // --- Wraki starszych mechów Kurogane (cmentarzysko „braci” Złomiarza).
   prop('junk_mech_hulk_fallen', -11, 5.5, 0.7);
@@ -337,7 +357,6 @@ export default function generate() {
   // Klęczący olbrzym za północno-wschodnim murem, przodem do areny (sylwetka nad belami).
   prop('junk_mech_hulk_kneel', 26, -28, -Math.PI * 0.78, 2.1);
   light(22, 12, -24, '#ffae1a', 22, 18);
-  light(24, 5, -22, '#8a5cff', 14, 12);
   ambientFx.push({ kind: 'sparks', position: v(26, 9, -27), rate: 0.5 });
   ambientFx.push({ kind: 'smoke', position: v(26, 7, -28), rate: 1 });
 
@@ -367,10 +386,49 @@ export default function generate() {
     light(bx, 1.7, bz, '#ff9a2e', 8, 7);
   }
 
+  // --- Suwnica z elektromagnesem: belka nad areną, wrak spada na środek pola walki.
+  const [mx, mz] = [5.4, -1.9];
+  for (const x of [-24.4, 24.4])
+    block(0.9, 21.4, 0.9, x, 10.7, mz, 'junk_rust_plate');
+  block(49.7, 0.9, 0.9, 0, 21.3, mz, 'junk_rust_plate');
+  for (const x of [-16, -8, 8, 16])
+    block(0.3, 0.2, 0.3, x, 20.75, mz, 'neon_amber');
+  decor.push({
+    model: 'boss2_magnet',
+    position: v(mx, 9.4, mz),
+    yaw: 0,
+    scale: 0.83,
+  });
+  light(mx, 7, mz + 1.6, '#ffae1a', 16, 12);
+  // Słupki sterownicze: dźwignia magnesu przy wejściu i rozdzielnia przy żebrach.
+  const post = (x, z) => {
+    block(0.6, 2, 0.3, x, 1, z, 'junk_rust_plate');
+    block(0.7, 0.1, 0.4, x, 2.05, z, 'neon_amber');
+  };
+  post(3.9, 16.4);
+  post(-10.2, -6.4);
+  // Baner złomowiska na wschodnim murze.
+  for (const z of [-0.6, 5.4])
+    block(0.3, 10.6, 0.3, 23.4, 5.3, z + 1.6, 'junk_rust_plate');
+  block(0.16, 5, 7.5, 23.1, 8, 4, 'junk_rust_plate');
+  decals.push({
+    texture: 'boss2_banner',
+    textureFolder: 'posters',
+    surface: 'wall',
+    position: v(23.01, 8, 4),
+    yaw: r2(-Math.PI / 2),
+    size: { w: 7.2, h: 4.8 },
+    opacity: 1,
+  });
+  light(20.4, 8.4, 4, '#ffd2a0', 18, 11);
+
   // --- Gęsty drobny złom na ziemi (omija osłony, spawny i tor ostrzału w osi areny).
   const keepClear = [
     [0, 18, 3],
     [0, -9, 4.5],
+    [mx, mz, 2.6],
+    [3.9, 17.4, 1.2],
+    [-10.2, -5.4, 1.2],
     ...[
       [-17, -2],
       [17, -6],
@@ -499,13 +557,13 @@ export default function generate() {
     light(x, 6.2, z, '#ffd2a0', 12, 11);
 
   // --- Wieża z wraków przy zachodnim murze (punkt orientacyjny).
-  prop('junk_car_stack', -19.6, -9, Math.PI / 2);
+  prop('junk_car_stack', -20.6, -9, Math.PI / 2);
   decor.push({
     model: 'junk_car_stack',
-    position: v(-19.6, 2.17, -9.1),
+    position: v(-20.6, 2.17, -9.1),
     yaw: r2(Math.PI / 2 + 0.12),
   });
-  block(2.3, 4.4, 4.3, -19.6, 2.2, -9, undefined, { visible: false });
+  block(2.8, 4.4, 4.7, -20.55, 2.2, -9, undefined, { visible: false });
 
   // --- Kolorowe stosy kontenerów za murem (barwa i sylwetka tła).
   const containerMats = [
@@ -519,8 +577,8 @@ export default function generate() {
     [-27, 4, Math.PI / 2 + 0.1, 2],
     [27, -2, Math.PI / 2, 3],
     [27, 14, Math.PI / 2 - 0.08, 2],
-    [-10, -27, 0.05, 2],
-    [12, -27, -0.06, 3],
+    [-15.5, -27, 0.05, 2],
+    [15.5, -27, -0.06, 3],
   ])
     for (let l = 0; l < n; l++)
       block(
@@ -565,23 +623,17 @@ export default function generate() {
     light(x, 8.4, z, '#ffd9a0', 16, 13);
   // Chłodny kontur muru i bossa od tyłu: bryły odcinają się od nieba.
   for (const [x, z] of [
-    [0, -27],
     [-27, -4],
     [27, -4],
     [-27, 14],
     [27, 14],
   ])
     light(x, 9, z, '#3d7bff', 18, 22);
-  light(0, 5, -15, '#3d7bff', 16, 12);
-  light(-11, 2.2, 7.5, '#ffae1a', 5, 7);
   // Punktowe światło na dużych stosach i wrakach (czytelne bryły zamiast czarnych plam).
   light(-12.5, 4, -6.5, '#cfdcff', 12, 9);
   light(-17.2, 5, -9, '#ffae1a', 12, 9);
-  light(-11, 3.5, 3, '#cfdcff', 6, 8);
   // Chłodny zalew muru od środka areny, na wysokości bel.
   for (const [x, z] of [
-    [-8, -18],
-    [8, -18],
     [-18, -2],
     [-18, 12],
     [18, -2],
@@ -608,11 +660,40 @@ export default function generate() {
     light(x, 1.9, z, '#ffb45c', 15, 12);
   }
 
+  // --- Regały z częściami przy murze, tam gdzie zostało miejsce.
+  const parts = { w: 3.1, d: 0.5, at: HALF - 0.28 };
+  const racks = [];
+  for (const [axis, sign] of [
+    ['x', 1],
+    ['z', -1],
+    ['z', 1],
+    ['x', -1],
+  ])
+    for (let t = -17.5; t <= 17.5; t += 0.5) {
+      const [x, z] = axis === 'x' ? [t, sign * parts.at] : [sign * parts.at, t];
+      const ax = axis === 'x' ? parts.w / 2 : parts.d;
+      const az = axis === 'x' ? parts.d : parts.w / 2;
+      if (racks.some(([a, b]) => Math.hypot(a - x, b - z) < 11)) continue;
+      const blocked = blocks.some((b) => {
+        if (b.position.y - b.size.y / 2 > 3 || b.size.x > 30) return false;
+        const p = b.position;
+        // Rama i bele muru są za regałem.
+        if (Math.max(Math.abs(p.x), Math.abs(p.z)) > HALF - 0.2) return false;
+        const h = Math.hypot(b.size.x, b.size.z) / 2;
+        return Math.abs(p.x - x) < ax + h && Math.abs(p.z - z) < az + h;
+      });
+      if (blocked || (axis === 'x' && sign > 0 && Math.abs(t) < 5.5)) continue;
+      racks.push([x, z]);
+      prop(
+        'boss2_wall_parts',
+        x,
+        z,
+        axis === 'x' ? (sign > 0 ? Math.PI : 0) : (-sign * Math.PI) / 2,
+      );
+    }
+  if (process.env.MAP_DEBUG) console.log('regały', racks.length);
+
   // --- Neonowe akcenty: pasy na prasie, belce doku i budce złomiarza.
-  block(7.6, 0.07, 0.07, 0, 6.48, -12.33, 'neon_violet');
-  block(0.07, 6.2, 0.07, -3.78, 3.3, -12.08, 'neon_violet');
-  block(0.07, 6.2, 0.07, 3.78, 3.3, -12.08, 'neon_violet');
-  light(0, 5.5, -11.6, '#8a5cff', 10, 12);
   block(2.6, 0.08, 0.08, -15, 2.5, 14.15, 'neon_green');
   light(-15, 2.3, 13.6, '#6dff4a', 7, 7);
 
@@ -717,7 +798,7 @@ export default function generate() {
 
   return {
     id: 'boss2',
-    name: 'Złomowisko Kurogane Arms',
+    name: 'Cmentarz Kolosa — Złomowisko Kurogane Arms',
     type: 'boss',
     theme: 'scrapyard',
     doorLook: 'shutter',
@@ -748,6 +829,56 @@ export default function generate() {
       },
     ],
     props: [{ kind: 'bossSpawn', position: v(0, 0, -9) }],
+    mechanisms: [
+      {
+        id: 'magnet-drop',
+        prompt: 'magnetDrop',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: v(3.9, 1.35, 16.56),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: v(mx, 7.1, mz),
+            to: v(mx, 0.81, mz),
+            size: v(3.6, 1.5, 1.9),
+            model: 'boss2_wreck',
+            shockM: 4,
+          },
+        ],
+      },
+      {
+        id: 'rib-current',
+        prompt: 'ribCurrent',
+        mode: 'repeat',
+        holdS: 4,
+        cooldownS: 28,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: v(-10.2, 1.35, -6.24),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'electric',
+            position: v(RX, 1, RZ),
+            size: v(13, 2, 8),
+            durationS: 4,
+          },
+        ],
+      },
+    ],
     director: {
       attackTokens: 3,
       shotTokens: 3,

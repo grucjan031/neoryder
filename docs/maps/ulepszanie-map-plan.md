@@ -4,7 +4,7 @@ Cel: etap 1 = weryfikacja i naprawa wszystkich 33 map, etap 2 = ulepszanie od na
 
 **Podział od 18:25 (22 XII):** agent A (ten plik): boss2, run4–run10, run23–run25 i wspólny kod (nawigacja, drzwi, sonda gracza, reguły QA). Agent B: `ulepszanie-map-plan-b.md`, agent C (także elementy interaktywne): `ulepszanie-map-plan-c.md`. Wiersze cudzych map poniżej to stan z chwili podziału; aktualne są w plikach B i C.
 
-**Stan na 2026-12-23, 02:05:** etap 1 map agenta A zrobiony. Etap 2 zrobiony: run4–run10 i run23; run24 i run25 czekają na drugi przegląd zdjęć; do zrobienia boss2.
+**Stan na 2026-12-23, 02:50:** etap 1 map agenta A zrobiony. Etap 2 zrobiony: boss2, run4–run10 i run23; run24 i run25 czekają na drugi przegląd zdjęć.
 
 ## Tabela map
 
@@ -13,7 +13,7 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | Mapa | Znalezione | Naprawione (lokalnie) | Wrogowie | Ocena przed | Ocena po | Status | Hash |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | boss1 | brak generatora (JSON ręczny), 24× kolizja bez siatki (info QA) | – | – | 7,5 wst. | | do obejrzenia, fazy | |
-| boss2 | wyjście po belach nad bramą poza arenę i upadek w pustkę; środek i dok do wzmocnienia | niewidoczna granica 18 m i zamknięta luka nad bramą; sonda: 0 upadków | – | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| boss2 | wyjście po belach nad bramą poza arenę i upadek w pustkę; środek i dok do wzmocnienia | niewidoczna granica 18 m i zamknięta luka nad bramą; sonda: 0 upadków | – | 7,5 | 8,8 | etap 2 gotowy: „Cmentarz Kolosa” (głowa, żebra i dłoń kolosa, magnes z wrakiem, prąd w żebrach) | commit „boss2 Cmentarz Kolosa” |
 | boss3 | płaskie szaroniebieskie światło, gołe ściany, podłoga i sufit | – | – | 6 wst. | | etap 2: mocna przebudowa | |
 | boss4 | – | – | – | 8,5 wst. | | fazy do sprawdzenia | |
 | boss5 | ciemne pudło drzwi na zboczu | `doorLook: none` do ustawienia | – | | | w toku | |
@@ -56,9 +56,8 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 ## Następny krok (agent A)
 
-1. boss2 „Cmentarz Kolosa”: modele gotowe w `tools/blender/sets/boss2_kolos.py`, do wstawienia przez generator razem z banerem i mechanizmem magnesu; potem fazy bossa i koniec walki.
-2. run24, run25: drugi przegląd zdjęć i ocena; pomiar FPS run23 bez obciążenia.
-3. Drobne azyle, które zostały: run4 (foyer x −5,7…−4,2, z 15,6…17,8; róg x 23, z −41).
+1. run24, run25: drugi przegląd zdjęć i ocena; pomiar FPS run23 bez obciążenia.
+2. Drobne azyle, które zostały: run4 (foyer x −5,7…−4,2, z 15,6…17,8; róg x 23, z −41).
 
 ## Dziennik
 
@@ -68,3 +67,4 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 - 2026-12-23 01:00: pełny vitest 6943/6943, arenaPerf 18/18, e2e:smoke 45/45 dla 69793755. run10 „Ćma”: 463 testy mapy i wspólne zielone, map:qa 0 błędów i 0 ostrzeżeń.
 - 2026-12-23 01:30: run4 „Czarna Góra”: 148 testów mapy i wspólnych zielonych, map:qa 0 błędów i 1 ostrzeżenie (pusty obszar 12; 9,5; −36), wahadło uruchomione w grze.
 - 2026-12-23 02:05: pełny vitest dla e647582f: 6942 zielone, 1 przekroczony czas pod obciążeniem (arenaRooftops, osobno zielony); arenaPerf 18/18. run7 i run8: testy map zielone, map:qa 0 błędów, mechanizmy uruchomione w grze.
+- 2026-12-23 02:50: boss2 przebudowany; walka przejrzana w grze od pierwszej fazy do śmierci bossa.

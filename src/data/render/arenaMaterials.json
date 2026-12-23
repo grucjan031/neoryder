@@ -561,13 +561,14 @@
     "texture": "dc_mirror_tiles"
   },
   "junk_ground": {
-    "tint": "#26282d",
+    "texture": "junk_ground",
     "scale": 0.45,
+    "tint": "#3a3632",
+    "albedo": 1.8,
     "roughness": 0.92,
     "metalness": 0.05,
     "bump": 1.4,
-    "wetness": 0.95,
-    "texture": "junk_ground"
+    "wetness": 0.9
   },
   "junk_crushed_bale": {
     "tint": "#8a8478",
