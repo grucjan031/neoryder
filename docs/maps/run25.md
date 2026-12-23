@@ -19,7 +19,7 @@ Pomost technologiczny (y 3,2 m, południowa ściana sali hodowli) ma dwa biegi s
 ## Układ (X na wschód, Z na południe)
 | Pomieszczenie | Rzut | Wysokość | Treść |
 |---|---|---|---|
-| Główny hol laboratoryjny | x −8…8, z −6…20 | 6,5 m | organizm matka pośrodku, bramka skanera biologicznego, stanowisko ochrony, dwa zbiorniki hodowlane, ekrany wzrostu, szyld EDEN, „NATURE ALWAYS FINDS A WAY” |
+| Główny hol laboratoryjny | x −8…8, z −6…20 | 6,5 m | organizm matka pośrodku, bramka skanera biologicznego, stanowisko ochrony, dwa zbiorniki hodowlane, ekrany wzrostu, szyld EDEN, „NATURE ALWAYS FINDS A WAY”; przy wejściu śluza (`entryZone`): pas białych płytek z herbem Kurogane prowadzący przez bramkę, natryski, kombinezony ochronne, szafki, plansze nad drzwiami, korzenie i pnącza |
 | Laboratorium biologii komórkowej | x −28…−16, z 8…20 | 3,8 m | stanowiska z mikroskopami, dygestorium, wirówki, lodówka próbek |
 | Pokój badaczy | x −16…−8, z 8…20 | 3,8 m | biurko, kanapa, tablica, szafki, notatka „WE WERE NEVER SUPPOSED TO CREATE LIFE”, raport o próbach z magazynu (run3) |
 | Magazyn substancji | x 8…16, z 8…20 | 3,8 m | stojaki kriokontenerów, skrzynie BIOLOGICAL, szafa tajnych akt, dokument PROJECT EDEN |

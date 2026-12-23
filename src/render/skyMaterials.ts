@@ -586,6 +586,74 @@ export function createAdMaterial(
   return material;
 }
 
+// --- Dno miasta pod mapą na wysokości: siatka ulic rozpływająca się we mgle -----
+
+const cityGroundVertex = /* glsl */ `
+  varying vec3 vWorld;
+  void main() {
+    vWorld = (modelMatrix * vec4(position, 1.0)).xyz;
+    gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0);
+  }
+`;
+
+const cityGroundFragment = /* glsl */ `
+  ${paletteGlsl}
+  uniform vec3 groundColor;
+  uniform vec2 center;
+  uniform vec2 fadeRange;
+  uniform float streetPitchM;
+  uniform float lightStrength;
+  varying vec3 vWorld;
+  // Linia o stałej jasności: poniżej piksela rozlewa się zamiast migotać.
+  float street(float coord, float pitch, float halfWidth) {
+    float d = abs(fract(coord / pitch + 0.5) - 0.5) * pitch;
+    float w = max(halfWidth, fwidth(coord));
+    return (1.0 - smoothstep(w * 0.4, w, d)) * halfWidth / w;
+  }
+  void main() {
+    vec2 p = vWorld.xz - center;
+    float fade = 1.0 - smoothstep(fadeRange.x, fadeRange.y, length(p));
+    // Ulice lekko skręcone względem mapy, żeby siatka nie biegła równo z oknami.
+    vec2 q = mat2(0.94, 0.34, -0.34, 0.94) * p;
+    float avenues = max(street(q.x, streetPitchM * 3.0, 5.0), street(q.y, streetPitchM * 3.0, 5.0));
+    float lanes = max(street(q.x, streetPitchM, 2.0), street(q.y, streetPitchM, 2.0));
+    vec2 block = floor(q / streetPitchM);
+    float district = hash12(floor(block / 3.0) + 11.0);
+    vec3 col = groundColor * (0.6 + 0.5 * hash12(block));
+    col += palette[0] * (avenues * 0.5 + lanes * 0.16 * (0.4 + district)) * lightStrength;
+    // Dachy kwartałów: pojedyncze światła, wygaszane, gdy są drobniejsze od piksela.
+    vec2 roof = q / (streetPitchM / 7.0);
+    vec2 roofId = floor(roof);
+    float dotFade = 1.0 - smoothstep(0.35, 0.9, max(fwidth(roof.x), fwidth(roof.y)));
+    float lamp = step(0.86, hash12(roofId)) * (1.0 - smoothstep(0.1, 0.24, length(fract(roof) - 0.5)));
+    float tint = hash12(roofId + 5.0);
+    vec3 lampColor = tint < 0.55 ? palette[1] : (tint < 0.8 ? palette[0] : (tint < 0.92 ? palette[2] : palette[4]));
+    col += lampColor * lamp * dotFade * lightStrength;
+    gl_FragColor = vec4(col, fade);
+    #include <colorspace_fragment>
+  }
+`;
+
+/** Miasto w dole dla map na wysokości: bez zapisu głębi, brzeg przechodzi w niebo (żadnej prostej krawędzi). */
+export function createCityGroundMaterial(): ShaderMaterial {
+  return new ShaderMaterial({
+    name: 'city_ground',
+    uniforms: {
+      palette: { value: SKY_PALETTE.map((c) => new Color(c)) },
+      groundColor: { value: new Color() },
+      center: { value: new Vector2() },
+      fadeRange: { value: new Vector2(0, 1) },
+      streetPitchM: { value: 1 },
+      lightStrength: { value: 0 },
+    },
+    vertexShader: cityGroundVertex,
+    fragmentShader: cityGroundFragment,
+    toneMapped: false,
+    transparent: true,
+    depthWrite: false,
+  });
+}
+
 // --- Niebo: łuna miasta i chmury podświetlone od dołu -----------------------
 
 const skyVertex = /* glsl */ `

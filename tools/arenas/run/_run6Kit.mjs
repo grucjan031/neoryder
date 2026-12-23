@@ -530,6 +530,46 @@ export function cladding(k) {
   }
 }
 
+/** Ściany nad galeriami placu: deskowanie w ramie, listwa światła i plakaty zamiast gołego betonu. */
+export function galleryWalls(k) {
+  // Bez plansz `targ_ee_*`: każda z nich jest jednym ukrytym smaczkiem w hali.
+  const art = {
+    '-1': [
+      ['targ_poster_wall', -10, 6.75, 4.6, 2.24],
+      ['cloth', -4, 6.75, 2.8, 2.3],
+      ['targ_menu_board', 0, 6.75, 1.5, 2.25],
+      ['targ_tarp_pattern', 3.6, 6.9, 2.7, 2.7],
+      ['targ_screen_show', 7, 6.75, 1.5, 2.25],
+      ['cloth', 12, 6.75, 4, 2.3],
+    ],
+    1: [
+      ['cloth', -10, 6.75, 4, 2.3],
+      ['targ_poster_wall', -4, 6.75, 4.6, 2.24],
+      ['targ_screen_show', 0.4, 6.75, 1.5, 2.25],
+      ['targ_menu_board', 3.6, 6.75, 1.5, 2.25],
+      ['targ_tarp_pattern', 7, 6.9, 2.7, 2.7],
+      ['targ_poster_wall', 12, 6.75, 4.6, 2.24],
+    ],
+  };
+  for (const s of [-1, 1]) {
+    // Jeden ciąg: pas nad przejściem w dole też był goły.
+    for (const [a, b] of [[-13.7, 15.9]]) {
+      const mid = (a + b) / 2,
+        len = b - a;
+      box(k, s * 9.77, 6.8, mid, 0.1, 3.1, len, 'run6_wall');
+      for (const y of [5.28, 8.4])
+        box(k, s * 9.75, y, mid, 0.16, 0.16, len, 'wood');
+      for (const z of [a, b])
+        box(k, s * 9.75, 6.84, z, 0.16, 3.28, 0.16, 'wood');
+      box(k, s * 9.655, 8.4, mid, 0.03, 0.05, len - 0.3, 'neon_amber');
+    }
+    for (const [texture, z, y, w, h] of art[s])
+      if (texture === 'cloth')
+        box(k, s * 9.68, y, z, 0.05, h, w, 'run6_awning');
+      else panel(k, s * 9.58, y, z, w, h, s > 0 ? 3 : 1, texture);
+  }
+}
+
 /** Pasiaste płachty rozpięte pod wysokimi stropami i smok nad sceną oraz nad garkuchniami. */
 export function canopies(k) {
   const sail = (x, y, z, w, d, along, drop) => {

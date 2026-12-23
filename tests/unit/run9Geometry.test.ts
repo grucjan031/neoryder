@@ -19,7 +19,7 @@ it('run9: zachowuje proporcje oznakowania windy, ostrzeżeń i szyldów stacji',
       d.texture === 'floor_hazard' ? 1 : 2,
     );
   const signs = room.signs!.filter((s) =>
-    ['stn_sign_stacja', 'hotel', 'implants', 'iskra'].includes(s.texture),
+    ['stn_sign_stacja', 'hotel', 'implants', 'iskra_mono'].includes(s.texture),
   );
   expect(signs).toHaveLength(4);
   for (const sign of signs)

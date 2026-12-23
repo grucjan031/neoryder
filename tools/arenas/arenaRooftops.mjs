@@ -1335,7 +1335,7 @@ const NEON = [
   ['repair', LIGHT.green],
   ['warsztat', LIGHT.amber],
   ['open', LIGHT.green],
-  ['iskra', LIGHT.violet],
+  ['iskra_mono', LIGHT.violet],
   ['bar_24h', LIGHT.blue],
   ['cocktail', LIGHT.violet],
   ['implants', LIGHT.blue],
@@ -1816,7 +1816,7 @@ function northWestDress(w) {
   ])
     light(w, x, y, z, c, undefined, 30, 16);
   sign(w, 'hotel', -110, 6.4, -55.85, 0, 4, 2, LIGHT.blue);
-  sign(w, 'iskra', -79.85, 6.5, -84, TURN, 4, 2, LIGHT.violet);
+  sign(w, 'iskra_mono', -79.85, 6.5, -84, TURN, 4, 2, LIGHT.violet);
 }
 
 function northMiddleDress(w) {

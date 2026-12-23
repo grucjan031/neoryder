@@ -4691,7 +4691,7 @@
         "h": 6.5,
         "w": 13
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#3d7bff",
       "yaw": 0
     },
@@ -4723,7 +4723,7 @@
         "h": 6,
         "w": 12
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": -1.5707963267948966
     },
@@ -4976,7 +4976,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 0
     },
@@ -5024,7 +5024,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 0
     },
@@ -5072,7 +5072,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 3.141592653589793
     },
@@ -5104,7 +5104,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 3.141592653589793
     },
@@ -5152,7 +5152,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 3.141592653589793
     },
@@ -5216,7 +5216,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 1.5707963267948966
     },
@@ -5264,7 +5264,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 1.5707963267948966
     },
@@ -5312,7 +5312,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": 1.5707963267948966
     },
@@ -5376,7 +5376,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": -1.5707963267948966
     },
@@ -5424,7 +5424,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": -1.5707963267948966
     },
@@ -5472,7 +5472,7 @@
         "h": 1.2,
         "w": 2.4
       },
-      "texture": "iskra",
+      "texture": "iskra_mono",
       "tint": "#8a5cff",
       "yaw": -1.5707963267948966
     },

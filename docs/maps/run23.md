@@ -42,3 +42,6 @@ Dopracowanie 23 XII: gwiaździsta mozaika na ścianach suchych pokojów i baru (
 
 ## NPC
 `blmTrader` (handlarze za ladami), `blmClient` (klienci), `blmSmuggler` (przemytnicy), `blmMechanic` (mechanicy), `blmHacker` (hakerzy) oraz bezdomni `squatter*` w noclegowni i tunelu. Ponad 20 osób w kilkunastu wariantach ubrań; przy alarmie uciekają do `hideSpots`.
+
+## Neony
+Barwne szyldy ISKRA używają tekstury `iskra_mono` (białe litery). Dwubarwna `iskra` ma bursztynowe litery, które pod fioletowym odcieniem robiły się różowoczerwone, a te barwy są zakazane w otoczeniu (ADR 0006).
