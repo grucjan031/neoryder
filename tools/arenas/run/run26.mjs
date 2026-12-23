@@ -4,6 +4,7 @@ import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, EXIT_X, START_X, ROOMS, YB } from './_run26Command.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -29,6 +30,7 @@ export default function generate() {
     { id: 'armory-charge', kind: 'explosive_barrel', position: { x: 13.6, y: 0, z: -20.58 } },
     { id: 'monitoring-rack-arc', kind: 'electric_field', position: { x: -24, y: 1, z: 8.58 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

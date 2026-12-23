@@ -4,6 +4,7 @@ import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, L } from './_run17Vault.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run17Vault.mjs';
 
 export default function generate() {
@@ -36,6 +37,7 @@ export default function generate() {
   k.hazards.push(
     { id: 'server-aisle-arc', kind: 'electric_field', position: { x: -12.45, y: -5, z: 6.2 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.6 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: [
       ['Śluza', R(-6, 6, 20.2, 30), 'interior'],

@@ -6,6 +6,7 @@ import { life } from './_run14Life.mjs';
 import { dress } from './_run14Dress.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run14Dress.mjs';
 
 export default function generate() {
@@ -59,6 +60,7 @@ export default function generate() {
       position: { x: -5.8, y: 0, z: -10 },
     },
   );
+  snapToWalls(k);
   k.finish({
     zones: [
       ['Atrium', R(-12, 12, -18, 18), 'open'],

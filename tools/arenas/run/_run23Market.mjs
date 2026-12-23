@@ -606,10 +606,15 @@ function entry(k) {
   // Dawne zejście z ulicy: stopa od strony wejścia, klapa w stropie zamknięta.
   // (Wcześniej stopa schodów wchodziła w ścianę do sąsiedniego pokoju.)
   k.deco('pst_flight', -24.4, 0, 12.25, -Q);
-  for (let i = 1; i <= 20; i++) {
-    const top = 0.18 * i;
+  // Pół stopnia modelu na bryłę: nawigacja wrogów nie wchodzi na uskok ponad 0,35 m w promieniu ciała.
+  for (let i = 1; i <= 40; i++) {
+    const top = 0.09 * i;
     const low = Math.max(top - 0.4, 0);
-    box(k, -24.4, (top + low) / 2, 19.28 - 0.36 * i, 2.4, top - low, 0.36, 'metal', { visible: false });
+    box(k, -24.4, (top + low) / 2, 19.37 - 0.18 * i, 2.4, top - low, 0.18, 'metal', {
+      visible: false,
+      walkable: true,
+      bullets: false,
+    });
   }
   box(k, -24.4, LOW_H - 0.04, 13.2, 2.5, 0.08, 1.9, 'metal', still);
   for (const s of [-1, 1]) box(k, -24.4 + s * 1.2, LOW_H - 0.1, 13.2, 0.12, 0.12, 1.9, 'neon_amber', still);
@@ -623,7 +628,7 @@ function entry(k) {
   against(k, 'entry', 'n', -16.5, 'city_vending');
   against(k, 'entry', 'n', -15.3, 'bw_stn_vending');
   against(k, 'entry', 'n', -18.6, 'trm_parcel_shelf');
-  put(k, 'city_crates', -26.9, 0, 16.4, 0.15);
+  put(k, 'city_crates', -15.2, 0, 20.9, 0.15);
   put(k, 'trm_crate_secure', -26.9, 0, 13.6, 0);
   against(k, 'entry', 'e', 19.6, 'mall_bench');
   against(k, 'entry', 's', -18.4, 'bw_targ_shrine');

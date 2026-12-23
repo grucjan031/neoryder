@@ -3,6 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, cladding, EXIT_X, START_X, ROOMS } from './_run23Market.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -31,6 +32,7 @@ export default function generate() {
     { id: 'tunnel-fuel', kind: 'explosive_barrel', position: { x: -23.85, y: 0, z: -13.72 } },
   );
   cladding(k);
+  snapToWalls(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

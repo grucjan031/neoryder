@@ -4,6 +4,7 @@ import { shell, furnish, dress, FLOOR, HALL_H } from './_run15Club.mjs';
 import { R, vec } from './_runKit.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run15Club.mjs';
 
 /** Zrzut kuli na parkiet i zasłona CO2: oba sterowane z sali. */
@@ -143,6 +144,7 @@ export default function generate() {
     },
   );
   k.arena.roomMeta({ mechanisms: mechanisms() });
+  snapToWalls(k);
   k.finish({
     zones: [
       ['Foyer', R(-20, 20, 17, 26), 'interior'],

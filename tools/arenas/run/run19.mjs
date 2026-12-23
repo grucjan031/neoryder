@@ -3,6 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build } from './_run19Biosphere.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run19Biosphere.mjs';
 
 export default function generate() {
@@ -37,6 +38,7 @@ export default function generate() {
     { id: 'pod-irrigation-arc', kind: 'electric_field', position: { x: 3.26, y: 1, z: -25.17 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.6 } },
     { id: 'pod-irrigation-arc-w', kind: 'electric_field', position: { x: -20.6, y: 1, z: -15.53 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: [
       ['Aleja wejściowa', R(-12, 12, 12, 36), 'open'],

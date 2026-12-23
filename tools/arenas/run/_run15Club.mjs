@@ -616,6 +616,7 @@ function vip(k) {
     );
     // Kanapa U (otwarta do szyby) i stolik.
     k.deco('dc_sofa_u', 18.3, VIP_Y, mid, -Q);
+    // Siedzisko do wysokości oparcia: ciaśniejsza bryła robiła na kanapie azyl niedostępny dla wrogów.
     hit(k, 18.75, VIP_Y, mid, 1.5, 0.96, 3.2);
     hit(k, 17.6, VIP_Y, mid - 1.25, 1.0, 0.7, 0.7);
     hit(k, 17.6, VIP_Y, mid + 1.25, 1.0, 0.7, 0.7);
