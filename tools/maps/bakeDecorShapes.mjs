@@ -15,6 +15,14 @@ const BUDGETS = [12, 24, 48, 120];
 const LAST_BUDGET_FROM = 0.12;
 /** Tyle promieni „obok modelu” może trafić w kształt; powyżej próbujemy większego budżetu. */
 const FALSE_HITS = 0.06;
+/** Pudełko dalej niż tyle od siatki widać już jako kulę zatrzymaną w powietrzu. */
+const GAP_M = 0.2;
+/** Od takiego udziału promieni model (skosy, łuki) dostaje własną siatkę zamiast pudełek. */
+const GAP_SHARE = 0.02;
+const MAX_EXACT_TRIANGLES = 6000;
+/** Zaokrąglenie wierzchołków dokładnej siatki (3, 5, 7,5 i 10 cm): rośnie, aż siatka zmieści się w limicie. */
+const EXACT_GRIDS = [6, 10, 15, 20];
+const EXACT_TARGET_TRIANGLES = 1200;
 const RAYS = 1000;
 
 function trimeshWorld(points) {
@@ -50,6 +58,7 @@ function error(mesh, boxes, min, max) {
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let blocked = 0;
   let leaked = 0;
+  let far02 = 0;
   const far = Math.hypot(...max.map((v, k) => v - min[k])) + 1;
   for (let i = 0; i < RAYS; i++) {
     const p = min.map((v, k) => v + (max[k] - v) * rnd());
@@ -68,9 +77,52 @@ function error(mesh, boxes, min, max) {
     const baked = shape.castRay(ray, far * 2, true);
     if (!real && baked) blocked++;
     if (real && !baked) leaked++;
+    if (baked && baked.timeOfImpact < (real?.timeOfImpact ?? far * 2) - GAP_M) {
+      const at = ray.pointAt(baked.timeOfImpact);
+      const near = mesh.projectPoint(at, false)?.point;
+      if (
+        near &&
+        Math.hypot(near.x - at.x, near.y - at.y, near.z - at.z) > GAP_M
+      )
+        far02++;
+    }
   }
   shape.free();
-  return { blocked: blocked / RAYS, leaked: leaked / RAYS };
+  return { blocked: blocked / RAYS, leaked: leaked / RAYS, gap: far02 / RAYS };
+}
+
+/** Siatka modelu ze scalonymi wierzchołkami: `v` w jednostkach zapisu, `f` po trzy indeksy. */
+function exactMesh(tri) {
+  let mesh;
+  for (const grid of EXACT_GRIDS) {
+    mesh = weldedMesh(tri, grid);
+    if (mesh.f.length / 3 <= EXACT_TARGET_TRIANGLES) break;
+  }
+  return mesh;
+}
+function weldedMesh(tri, grid) {
+  const index = new Map();
+  const v = [];
+  const f = [];
+  const known = new Set();
+  for (let t = 0; t < tri.length; t += 9) {
+    const face = [0, 3, 6].map((o) => {
+      const p = [0, 1, 2].map(
+        (k) => Math.round(tri[t + o + k] / UNIT_M / grid) * grid,
+      );
+      const key = p.join();
+      if (!index.has(key)) {
+        index.set(key, v.length / 3);
+        v.push(...p);
+      }
+      return index.get(key);
+    });
+    const key = [...face].sort((a, b) => a - b).join();
+    if (new Set(face).size < 3 || known.has(key)) continue;
+    known.add(key);
+    f.push(...face);
+  }
+  return { v, f };
 }
 
 function bake(model) {
@@ -102,6 +154,8 @@ function bake(model) {
     }
   }
   mesh.free();
+  if (best.gap >= GAP_SHARE && tri.length / 9 <= MAX_EXACT_TRIANGLES)
+    return { model, exact: true, blocked: 0, leaked: 0, boxes: exactMesh(tri) };
   return {
     ...best,
     boxes: best.boxes.map((b) => b.map((v) => Math.round(v / UNIT_M))),
@@ -153,7 +207,11 @@ if (!isMainThread) {
     .sort()
     .map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(shapes[k])}`);
   writeFileSync(OUT, `{\n${lines.join(',\n')}\n}\n`);
-  const count = results.reduce((n, r) => n + r.boxes.length, 0);
+  const exact = results.filter((r) => r.exact);
+  console.log(
+    `Dokładne siatki: ${exact.length}, ${exact.reduce((n, r) => n + r.boxes.f.length / 3, 0)} trójkątów.`,
+  );
+  const count = results.reduce((n, r) => n + (r.boxes.length ?? 0), 0);
   console.log(
     `${results.length} modeli, ${count} pudełek, średnio ${(count / results.length).toFixed(1)}.`,
   );

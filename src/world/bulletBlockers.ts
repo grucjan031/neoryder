@@ -25,10 +25,19 @@ const groups = interactionGroups(
   CollisionGroup.PlayerProjectile | CollisionGroup.EnemyProjectile,
 );
 
-/** Pudełka modelu w układzie modelu, w jednostkach 5 mm: [minX, minY, minZ, maxX, maxY, maxZ]. */
-const shapes = shapesJson as unknown as Readonly<
-  Record<string, readonly (readonly number[])[]>
->;
+/**
+ * Kształt w układzie modelu, w jednostkach 5 mm: pudełka [minX, minY, minZ, maxX, maxY, maxZ]
+ * albo, dla dużych skosów i łuków, siatka (`v`: wierzchołki, `f`: trójkąty).
+ */
+type Shape =
+  | readonly (readonly number[])[]
+  | { readonly v: readonly number[]; readonly f: readonly number[] };
+const shapes = shapesJson as unknown as Readonly<Record<string, Shape>>;
+const isMesh = (
+  shape: Shape,
+): shape is Extract<Shape, { v: readonly number[] }> => 'v' in shape;
+const isSolid = (shape: Shape | undefined): shape is Shape =>
+  !!shape && (isMesh(shape) ? shape.f.length > 0 : shape.length > 0);
 const SHAPE_UNIT_M = 0.005;
 /** Tyle objętości ukrytego bloku musi zajmować widoczna bryła, żeby to ona zatrzymywała pociski. */
 const COVERED_FRACTION = 0.5;
@@ -45,11 +54,22 @@ function shapeDescriptor(
   rotation: { x: number; y: number; z: number; w: number },
   scale = 1,
 ): ColliderDesc | undefined {
-  const boxes = shapes[model];
-  if (!boxes?.length) return;
+  const shape = shapes[model];
+  if (!isSolid(shape)) return;
+  const unit = SHAPE_UNIT_M * scale;
+  const place = (points: Float32Array, faces: Uint32Array) =>
+    ColliderDesc.trimesh(points, faces)
+      .setTranslation(position.x, position.y, position.z)
+      .setRotation(rotation)
+      .setCollisionGroups(groups);
+  if (isMesh(shape))
+    return place(
+      Float32Array.from(shape.v, (n) => n * unit),
+      Uint32Array.from(shape.f),
+    );
+  const boxes = shape;
   const points = new Float32Array(boxes.length * 24);
   const faces = new Uint32Array(boxes.length * 36);
-  const unit = SHAPE_UNIT_M * scale;
   boxes.forEach((box, b) => {
     for (let corner = 0; corner < 8; corner++) {
       const o = (b * 8 + corner) * 3;
@@ -58,10 +78,7 @@ function shapeDescriptor(
     }
     BOX_FACES.forEach((v, i) => (faces[b * 36 + i] = b * 8 + v));
   });
-  return ColliderDesc.trimesh(points, faces)
-    .setTranslation(position.x, position.y, position.z)
-    .setRotation(rotation)
-    .setCollisionGroups(groups);
+  return place(points, faces);
 }
 const yawRotation = (yaw = 0) => ({
   x: 0,
@@ -70,11 +87,17 @@ const yawRotation = (yaw = 0) => ({
   w: Math.cos(yaw / 2),
 });
 function shapeBounds(def: DecorDef) {
-  const boxes = shapes[def.model];
-  if (!boxes?.length) return;
+  const shape = shapes[def.model];
+  if (!isSolid(shape)) return;
   const unit = SHAPE_UNIT_M * (def.scale ?? 1);
-  const min = [0, 1, 2].map((k) => Math.min(...boxes.map((b) => b[k]!)) * unit);
-  const max = [3, 4, 5].map((k) => Math.max(...boxes.map((b) => b[k]!)) * unit);
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  const grow = (v: number, k: number) => {
+    min[k] = Math.min(min[k]!, v * unit);
+    max[k] = Math.max(max[k]!, v * unit);
+  };
+  if (isMesh(shape)) shape.v.forEach((v, i) => grow(v, i % 3));
+  else for (const box of shape) box.forEach((v, i) => grow(v, i % 3));
   const [x, y, z] = min.map((v, k) => (v + max[k]!) / 2) as [
     number,
     number,
@@ -109,7 +132,7 @@ const hasShape = (block: ShotBlock) =>
   block.visible !== false &&
   !!block.model &&
   !STRETCHED.has(block.model) &&
-  !!shapes[block.model]?.length;
+  isSolid(shapes[block.model]);
 
 /**
  * Bloki, które zatrzymują ciała, ale nie pociski: rekwizyty o stałej skali (pociski zatrzymuje
