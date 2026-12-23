@@ -209,8 +209,8 @@ function hall(k) {
   put(k, 'lab_security_desk', -5, 0, 11, -Q);
   put(k, 'off_office_chair', -6.2, 0, 11, Q);
   heart(k);
-  put(k, 'brc_tank_blue', 6.6, 0, 5.4, 0);
-  put(k, 'brc_tank', -6.6, 0, 5.4, 0);
+  put(k, 'run25_tank_jelly', 6.6, 0, 5.4, 0);
+  put(k, 'run25_tank_bloom', -6.6, 0, 5.4, 0);
   put(k, 'run25_trap', 6.2, 0, 17.8, PI);
   put(k, 'brc_plant_low', -6, 0, 17.4, 1);
   put(k, 'brc_robot_broken', 2.6, 0, -2.4, 0.6);
@@ -218,7 +218,7 @@ function hall(k) {
   against(k, 'hall', 'e', 10.2, 'off_lounge_sofa');
   against(k, 'hall', 'e', 12.3, 'blk_plant');
   against(k, 'hall', 'w', 8.2, 'bw_info_totem');
-  put(k, 'run25_trap', 5.8, 0, -3.6, 2.6);
+  put(k, 'run25_trap', 6.45, 0, -4.3, PI);
   k.deco('brc_fungus', -4.6, 0, -1.6, 0.8);
   wallDeco(k, 'hall', 'n', 5.4, 'run25_vines_a');
   for (const z of [4, 12]) box(k, 0, BIG - 0.5, z, 15.6, 0.3, 0.3, 'bio_frame', { ceiling: true, walkable: false });
@@ -376,7 +376,7 @@ function observation(k) {
   against(k, 'observation', 'w', -2.3, 'off_office_server_rack');
   put(k, 'blk_plant', 15.45, 0, 7.45, 0);
   // Obiekt ISKRA: zbiornik obserwacyjny na środku, przed konsolą.
-  put(k, 'brc_tank_humanoid', 12, 0, 2.6, PI);
+  put(k, 'run25_tank_sleeper', 12, 0, 2.6, PI);
   light(k, 12, 1.6, 1.4, '#8a5cff', 8, 6);
   wallDecal(k, 'observation', 'e', -3, 1.7, 'bio_iskra_terminal', 1.6, 0.9);
   wallDecal(k, 'observation', 'w', -4.3, 1.6, 'bio_growth_monitor', 1, 0.56);
@@ -395,7 +395,7 @@ function genetics(k) {
   against(k, 'genetics', 'e', 4.6, 'lab_chem_fume_hood');
   against(k, 'genetics', 's', 18.8, 'lab_centrifuge_bench');
   against(k, 'genetics', 's', 26, 'bw_sample_fridge');
-  put(k, 'brc_tank_empty', 18, 0, 6, 0);
+  put(k, 'run25_tank_bloom', 18, 0, 6, 0);
   put(k, 'brc_plant_low_b', 26.4, 0, -3.6, 0.4);
   put(k, 'brc_sample_rack_b', 27.5, 0, 6.85, -Q);
   put(k, 'bw_med_cart', 18.4, 0, -3.4, 0.6);
@@ -537,9 +537,9 @@ function growth(k) {
   for (const x of [18.8, 20.2]) put(k, 'lab_cocoon_incubator', x, 0, -18.6, 0);
   for (const [m, x] of [['lab_cocoon_tall', 23], ['lab_cocoon_tall_cryo', 24.9]]) put(k, m, x, 0, -17.8, 0);
   catwalk(k);
-  put(k, 'brc_tank_humanoid', 23.8, 0, -9.7, 0);
-  put(k, 'brc_tank_blue', 1.6, 0, -8.4, 0);
-  put(k, 'brc_tank_empty', 4.8, 0, -10, 0);
+  put(k, 'run25_tank_sleeper', 23.8, 0, -9.7, 0);
+  put(k, 'run25_tank_jelly', 1.6, 0, -8.4, 0);
+  put(k, 'run25_tank_bloom', 4.8, 0, -10, 0);
   put(k, 'brc_tank_broken', 17.4, 0, -9.6, 0.4);
   put(k, 'lab_anomaly_containment_pod', 15, 0, -11.6, 0.3);
   put(k, 'brc_robot_broken', 5.4, 0, -14.2, 2.1);

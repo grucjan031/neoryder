@@ -4949,13 +4949,13 @@
       "material": "metal",
       "position": {
         "x": 6.6,
-        "y": 1.7479,
-        "z": 5.407500000000001
+        "y": 1.784,
+        "z": 5.394
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -4964,13 +4964,13 @@
       "material": "metal",
       "position": {
         "x": -6.6,
-        "y": 1.7479,
-        "z": 5.407500000000001
+        "y": 1.784,
+        "z": 5.394
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -5068,14 +5068,14 @@
     {
       "material": "metal",
       "position": {
-        "x": 5.761890843063952,
+        "x": 6.3580000000000005,
         "y": 1.3715,
-        "z": -3.7151203377237216
+        "z": -4.379
       },
       "size": {
-        "x": 2.092,
+        "x": 1.8639999999999999,
         "y": 2.743,
-        "z": 1.8639999999999999
+        "z": 2.092
       },
       "visible": false,
       "walkable": false
@@ -6614,13 +6614,13 @@
       "material": "metal",
       "position": {
         "x": 12,
-        "y": 1.7479,
-        "z": 2.5925000000000002
+        "y": 1.784,
+        "z": 2.606
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -6792,13 +6792,13 @@
       "material": "metal",
       "position": {
         "x": 18,
-        "y": 1.7479,
-        "z": 6.0075
+        "y": 1.784,
+        "z": 5.994
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -7840,13 +7840,13 @@
       "material": "metal",
       "position": {
         "x": 23.8,
-        "y": 1.7479,
-        "z": -9.692499999999999
+        "y": 1.784,
+        "z": -9.706
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -7855,13 +7855,13 @@
       "material": "metal",
       "position": {
         "x": 1.6,
-        "y": 1.7479,
-        "z": -8.3925
+        "y": 1.784,
+        "z": -8.406
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -7870,13 +7870,13 @@
       "material": "metal",
       "position": {
         "x": 4.8,
-        "y": 1.7479,
-        "z": -9.9925
+        "y": 1.784,
+        "z": -10.006
       },
       "size": {
         "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
+        "y": 3.568,
+        "z": 1.562
       },
       "visible": false,
       "walkable": false
@@ -11144,7 +11144,7 @@
       "yaw": 0
     },
     {
-      "model": "brc_tank_blue",
+      "model": "run25_tank_jelly",
       "position": {
         "x": 6.6,
         "y": 0,
@@ -11153,7 +11153,7 @@
       "yaw": 0
     },
     {
-      "model": "brc_tank",
+      "model": "run25_tank_bloom",
       "position": {
         "x": -6.6,
         "y": 0,
@@ -11227,11 +11227,11 @@
     {
       "model": "run25_trap",
       "position": {
-        "x": 5.8,
+        "x": 6.45,
         "y": 0,
-        "z": -3.6
+        "z": -4.3
       },
-      "yaw": 2.6
+      "yaw": 3.141592653589793
     },
     {
       "model": "brc_fungus",
@@ -12044,7 +12044,7 @@
       "yaw": 0
     },
     {
-      "model": "brc_tank_humanoid",
+      "model": "run25_tank_sleeper",
       "position": {
         "x": 12,
         "y": 0,
@@ -12134,7 +12134,7 @@
       "yaw": 3.141592653589793
     },
     {
-      "model": "brc_tank_empty",
+      "model": "run25_tank_bloom",
       "position": {
         "x": 18,
         "y": 0,
@@ -12710,7 +12710,7 @@
       "yaw": 1.5707963267948966
     },
     {
-      "model": "brc_tank_humanoid",
+      "model": "run25_tank_sleeper",
       "position": {
         "x": 23.8,
         "y": 0,
@@ -12719,7 +12719,7 @@
       "yaw": 0
     },
     {
-      "model": "brc_tank_blue",
+      "model": "run25_tank_jelly",
       "position": {
         "x": 1.6,
         "y": 0,
@@ -12728,7 +12728,7 @@
       "yaw": 0
     },
     {
-      "model": "brc_tank_empty",
+      "model": "run25_tank_bloom",
       "position": {
         "x": 4.8,
         "y": 0,

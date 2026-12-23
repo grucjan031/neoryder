@@ -370,5 +370,125 @@ def run24_safe(r):
         box(r, "krzyz", -.2, .17, .098, w, h, .01, GREEN)
 
 
+@model(9000, (.3, .2, 1))
+def run24_wall_flat(r):
+    # Ściana kawalerki: półki z życiem lokatora, suszące się rzeczy, rower i mapa ucieczki.
+    box(r, "tyl", 0, 1.6, .02, 2.96, 3.2, .04, WOOD)
+    for y in (1.95, 2.5):
+        box(r, "polka", -.62, y, .2, 1.6, .05, .34, WALNUT)
+    x = -1.36
+    for i in range(12):
+        w, h = .07+.03*(i % 3), .26+.05*(i*7 % 4)
+        box(r, "ksiazka", x+w/2, 1.98+h/2, .2, w, h, .22, (VELVET, BRASS, LINEN, SILK, HIVIS)[i % 5])
+        x += w+.012
+    for i, m in enumerate((LINEN, HIVIS, VELVET)):
+        form(r, "garnek", -1.2+i*.42, .2, [(2.53, .13, .13, 0), (2.76, .14, .14, 0), (2.8, .09, .09, 0)], m, 12)
+    # Rower na haku.
+    for cx in (-1.0, .02):
+        wire(r, ringpts(cx, .95, .2, .4, "z", 20), .035, RUBBER, 6)
+        wire(r, ringpts(cx, .95, .2, .35, "z", 16), .014, METAL, 4)
+        for a in range(6):
+            b = a*pi/6
+            wire(r, [(cx-.35*cos(b), .95-.35*sin(b), .2), (cx+.35*cos(b), .95+.35*sin(b), .2)], .006, METAL, 3)
+    for a, b in (((-1.0, .95), (-.72, 1.4)), ((-.72, 1.4), (-.18, 1.42)), ((-.72, 1.4), (-.5, .92)), ((-.5, .92), (-.18, 1.42)), ((-.18, 1.42), (.02, .95)), ((-1.0, .95), (-.5, .92))):
+        wire(r, [(*a, .2), (*b, .2)], .028, HIVIS, 7)
+    box(r, "siodlo", -.76, 1.47, .2, .26, .05, .12, RUBBER, .02)
+    wire(r, [(-.18, 1.42, .2), (-.14, 1.58, .2), (-.02, 1.58, .34)], .02, METAL, 6)
+    # Sznur z praniem i mapa ucieczki.
+    wire(r, [(.42, 2.86, .2), (.95, 2.76, .22), (1.44, 2.86, .2)], .01, METAL, 4)
+    for i, m in enumerate((LINEN, VELVET, HIVIS)):
+        x = .62+i*.33
+        box(r, "pranie", x, 2.5-.04*(i % 2), .21, .27, .52, .03, m, .012)
+    box(r, "korek", .93, 1.5, .06, 1.0, 1.1, .04, BRASS)
+    for i in range(9):
+        x, y = .57+(i % 3)*.36, 1.14+(i//3)*.36
+        box(r, "notatka", x, y, .09, .24, .26, .01, (LINEN, SILK, LINEN, WHITE)[i % 4])
+    wire(r, [(.57, 1.2, .1), (.93, 1.56, .11), (1.29, 1.24, .1), (.93, 1.92, .11), (.57, 1.56, .1)], .008, VIOLET, 4)
+    box(r, "komoda", .93, .4, .24, 1.05, .8, .44, WALNUT, .02)
+    for y in (.24, .56):
+        box(r, "szuflada", .93, y, .47, .92, .26, .02, WOOD, .01)
+        rod(r, "galka", (.93, y, .48), (.93, y, .51), .03, BRASS, 10)
+
+
+@model(8000, (.3, .2, 1))
+def run24_wall_gym(r):
+    # Drabinka gimnastyczna, odważniki, ręczniki i worek na lince.
+    box(r, "tyl", 0, 1.6, .02, 2.96, 3.2, .04, WALNUT)
+    for x in (-1.38, -.3):
+        box(r, "slup", x, 1.55, .14, .08, 3.0, .2, WOOD, .01)
+    for i in range(11):
+        rod(r, "szczebel", (-1.36, .3+i*.26, .2), (-.32, .3+i*.26, .2), .028, WOOD, 10)
+    for k, y in enumerate((.62, 1.2)):
+        box(r, "regal", .74, y, .22, 1.36, .05, .38, INK)
+        for i in range(4):
+            x, q = .24+i*.33, .1+.012*i
+            form(r, "odwaznik", x, .24, [(y+.03, q, q, 0), (y+.03+q, q*1.25, q*1.25, 0), (y+.03+q*2, q*.6, q*.6, 0)], (NERO, BRASS, GREEN, SILK)[(i+k) % 4], 12)
+            wire(r, [(x-q*.7, y+.03+q*1.8, .24), (x-q*.5, y+.08+q*3, .24), (x+q*.5, y+.08+q*3, .24), (x+q*.7, y+.03+q*1.8, .24)], .018, NERO, 6)
+    rod(r, "drazek", (.1, 2.42, .2), (1.4, 2.42, .2), .025, BRASS, 8)
+    for i, m in enumerate((LINEN, VELVET, LINEN)):
+        box(r, "recznik", .34+i*.4, 2.12, .24, .32, .62, .05, m, .02)
+        box(r, "pasek", .34+i*.4, 1.9, .27, .32, .05, .01, GREEN if i != 1 else BRASS)
+    for i in range(4):
+        rod(r, "mata", (.28+i*.3, .13, .1), (.28+i*.3, .13, .4), .12, (VELVET, SILK, BRASS, VELVET)[i], 14)
+    box(r, "swiatlo", 0, 3.1, .1, 2.8, .05, .08, GREEN)
+
+
+@model(9000, (.3, .2, 1))
+def run24_wall_tech(r):
+    # Rozdzielnia domu: liczniki, bezpieczniki, szpule i półka zapasowych jaskółek-kamer.
+    box(r, "tyl", 0, 1.6, .02, 2.96, 3.2, .04, INK)
+    for i, x in enumerate((-1.08, -.42)):
+        box(r, "szafa", x, 1.5, .16, .6, 1.9, .26, SILK, .02)
+        for j in range(4):
+            box(r, "rzad", x, .86+j*.4, .3, .5, .24, .02, INK)
+            for q in range(6):
+                box(r, "bezpiecznik", x-.2+q*.08, .86+j*.4+(.03 if (q+j+i) % 4 else -.03), .325, .045, .11, .03, LINEN if (q+j+i) % 4 else AMBER)
+        rod(r, "licznik", (x, 2.62, .1), (x, 2.62, .24), .2, LINEN, 16)
+        rod(r, "tarcza", (x, 2.62, .24), (x, 2.62, .25), .15, (GREEN, AMBER)[i], 16)
+        for d in (-.12, 0, .12):
+            wire(r, [(x+d, .55, .16), (x+d*1.4, .3, .18), (x+d, .04, .16)], .022, (BRASS, VELVET, RUBBER)[int(d*8.4+1)], 6)
+    for k, y in enumerate((.5, 1.18, 1.86, 2.54)):
+        box(r, "polka", .74, y, .22, 1.36, .05, .38, METAL)
+        if k == 0:
+            for i in range(3):
+                rod(r, "szpula", (.32+i*.42, y+.2, .08), (.32+i*.42, y+.2, .36), .17, (BRASS, VELVET, GREEN)[i], 14)
+                rod(r, "kolnierz", (.32+i*.42, y+.2, .36), (.32+i*.42, y+.2, .39), .19, INK, 14)
+        elif k == 3:
+            for i in range(4):
+                box(r, "pudlo", .24+i*.33, y+.14, .22, .28, .22, .3, (LINEN, BRASS)[i % 2], .01)
+        else:
+            for i in range(3):
+                swallow(r, .34+i*.4, y+.2, .24, .42, .35*(i-1), BRASS, GREEN if (i+k) % 2 else AMBER, .55)
+    box(r, "swiatlo", 0, 3.1, .1, 2.8, .05, .08, WHITE)
+
+
+@model(8000, (.3, .2, 1))
+def run24_wall_files(r):
+    # Kartoteka lokatorów: mosiężne szuflady, zdjęcia z kamer i nitki powiązań.
+    box(r, "tyl", 0, 1.6, .02, 2.96, 3.2, .04, WALNUT)
+    box(r, "szafa", 0, .62, .22, 2.9, 1.2, .4, SILK, .02)
+    for j in range(3):
+        for i in range(6):
+            x, y = -1.2+i*.48, .24+j*.38
+            out = .1 if (i, j) in ((1, 2), (4, 1)) else 0
+            box(r, "szuflada", x, y, .43+out/2, .43, .32, .03+out, INK, .01)
+            box(r, "etykieta", x, y+.05, .452+out, .22, .1, .01, LINEN)
+            box(r, "uchwyt", x, y-.07, .462+out, .16, .03, .03, BRASS)
+            if out:
+                for q in range(3):
+                    box(r, "teczka", x-.1+q*.1, y+.19, .4+out/2, .02, .1, .2, (LINEN, HIVIS, LINEN)[q])
+    pins = []
+    for j in range(3):
+        for i in range(6):
+            x, y = -1.18+i*.47+.04*((i+j) % 2), 1.62+j*.5+.03*((i*3+j) % 3)
+            box(r, "ramka", x, y, .06, .34, .38, .03, BRASS if (i, j) == (3, 1) else INK)
+            box(r, "zdjecie", x, y+.03, .08, .28, .26, .01, (SILK, VELVET, LINEN)[(i+2*j) % 3])
+            form(r, "glowa", x, .09, [(y-.06, .08, .012, 0), (y-.01, .035, .012, 0), (y+.03, .055, .015, 0), (y+.1, .045, .012, 0)], (LINEN, INK, WALNUT)[(i+j) % 3], 10)
+            pins.append((x, y+.18, .1))
+    for a, b in ((0, 7), (7, 9), (9, 16), (9, 4), (12, 9), (9, 5), (1, 9)):
+        wire(r, [pins[a], pins[b]], .007, AMBER, 4)
+    box(r, "swiatlo", 0, 3.12, .16, 2.8, .05, .1, WHITE)
+
+
 if __name__ == "__main__":
     main("run24")
