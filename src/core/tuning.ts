@@ -575,6 +575,9 @@ export const tuning = {
     domeWallDropM: 0.2,
     rimApothemM: 30,
     domeRimDropM: 2.2,
+    /** Poszarpany skraj: wysokość garbów i skalnych zębów na krawędzi oraz ich zanik na zboczu. */
+    rimCragM: 1.9,
+    rimCragFadeM: 7,
     microReliefM: 0.13,
     groundRings: 90,
     groundSegments: 320,
@@ -600,6 +603,9 @@ export const tuning = {
     cloudSeaSpeed: 0.0045,
     cloudSeaFadeStartM: 4600,
     cloudSeaBandM: 18,
+    /** Zamglony horyzont: szerokość pasa (°) i krycie, które chowa prostą krawędź morza chmur w obrazie nieba. */
+    horizonHazeDeg: 2.4,
+    horizonHaze: 0.94,
     /** Pasma mgły (billboardy `summit/cloud`). */
     clouds: 70,
     cloudMinM: 30,
@@ -636,7 +642,7 @@ export const tuning = {
     cloudTop: '#8e9bb0',
     cloudShadow: '#1d2533',
     rock: '#55606e',
-    grass: '#4e5640',
+    grass: '#6c7b66',
     snow: '#c9d3e2',
     townGlow: '#ffae1a',
     townGlowStrength: 0.55,
@@ -1578,6 +1584,8 @@ export const tuning = {
     reachM: 2.6,
     focusSizeM: 0.55,
     focusPaddingM: 0.12,
+    /** Tyle przed płytką kończy się sprawdzanie, czy ściana nie zasłania przełącznika. */
+    switchClearM: 0.05,
     /** Zapowiedź groźnego skutku i domyślne odnowienie. */
     warnS: 0.9,
     cooldownS: 12,

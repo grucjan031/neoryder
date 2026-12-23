@@ -64,13 +64,16 @@ function shell(k) {
   });
   for (const m of ['bio_ground', 'bio_paths', 'bio_dome', 'bio_plinth'])
     k.deco(m, 0, 0, 0);
-  // Krąg kolizji przed cokołem sfery.
-  const n = 48;
+  // Krąg kolizji przed cokołem sfery: wyżej, niż sięga podwójny skok ze zrywem z kładki, słupów i koron.
+  const top = 14;
+  // Krótkie odcinki: nawigacja liczy obrócone bryły obwiednią, więc przy długich gracz oparty
+  // o skośną ścianę był poza zasięgiem wrogów.
+  const n = 144;
   for (let i = 0; i < n; i++) {
     const a = ((i + 0.5) / n) * TAU;
-    const [x, z] = [Math.sin(a) * (EDGE + 0.5), Math.cos(a) * (EDGE + 0.5)];
+    const [x, z] = [Math.sin(a) * (EDGE + 0.2), Math.cos(a) * (EDGE + 0.2)];
     if (Math.abs(x) < GATE.halfWidth - 2) continue;
-    box(k, x, 4, z, 4.4, 8, 1, 'metal', {
+    box(k, x, top / 2, z, 1.5, top, 0.4, 'metal', {
       ...hidden,
       rotation: vec(0, a, 0),
     });
@@ -90,6 +93,14 @@ function shell(k) {
       k.solid(R(...x(2, 2.2), ...z(35.4, 36)), 0, 3.4, 'metal', hidden);
     }
     k.solid(R(-2.2, 2.2, ...z(GATE.z, 36)), 3.4, GATE.height, 'metal', hidden);
+    // Szyba kopuły nad śluzą: bez niej gracz wychodził dachem śluzy poza sferę.
+    k.solid(
+      R(-GATE.halfWidth, GATE.halfWidth, ...z(GATE.z, GATE.z + 0.4)),
+      GATE.height,
+      top,
+      'metal',
+      hidden,
+    );
     k.decals.push({
       texture: s > 0 ? 'bio_sign_eden' : 'bio_sign_exit',
       textureFolder: 'posters',
@@ -125,8 +136,9 @@ function shell(k) {
 function lake(k) {
   k.deco('bio_pond', POND.x, 0, POND.z);
   k.deco('bio_giant_tree', TREE.x, 0.3, TREE.z);
-  for (const a of [0, PI / 4])
-    box(k, TREE.x, 0.3, TREE.z, 5.4, 0.6, 5.4, 'metal', {
+  // Ośmiokąt z czterech pasów: obwiednia obróconej bryły nie wystaje poza donicę (nawigacja wrogów).
+  for (const a of [0, PI / 4, PI / 2, (3 * PI) / 4])
+    box(k, TREE.x, 0.3, TREE.z, 5.4, 0.6, 2.24, 'metal', {
       ...hidden,
       ...(a ? { rotation: vec(0, a, 0) } : {}),
     });

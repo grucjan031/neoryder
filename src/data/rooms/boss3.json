@@ -3580,64 +3580,49 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "brc_tank_humanoid",
+      "material": "glass_clear",
       "position": {
         "x": 29.1,
-        "y": 1.7479,
+        "y": 1.2,
         "z": 21.2
       },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
       "size": {
-        "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
-      }
+        "x": 1.44,
+        "y": 2.4,
+        "z": 1.44
+      },
+      "visible": false,
+      "walkable": false
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "brc_tank_humanoid",
+      "material": "glass_clear",
       "position": {
         "x": 29.1,
-        "y": 1.7479,
+        "y": 1.2,
         "z": 23
       },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
       "size": {
-        "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
-      }
+        "x": 1.44,
+        "y": 2.4,
+        "z": 1.44
+      },
+      "visible": false,
+      "walkable": false
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "brc_tank_humanoid",
+      "material": "glass_clear",
       "position": {
         "x": 29.1,
-        "y": 1.7479,
+        "y": 1.2,
         "z": 24.8
       },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
       "size": {
-        "x": 1.5,
-        "y": 3.4958,
-        "z": 1.5150000000000001
-      }
+        "x": 1.44,
+        "y": 2.4,
+        "z": 1.44
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "material": "light_panel",
@@ -5620,6 +5605,36 @@
         "z": 22.8
       },
       "yaw": 0
+    },
+    {
+      "model": "gol_tank_a",
+      "position": {
+        "x": 29.1,
+        "y": 0,
+        "z": 21.2
+      },
+      "scale": 0.41,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_tank_c",
+      "position": {
+        "x": 29.1,
+        "y": 0,
+        "z": 23
+      },
+      "scale": 0.41,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_tank_b",
+      "position": {
+        "x": 29.1,
+        "y": 0,
+        "z": 24.8
+      },
+      "scale": 0.41,
+      "yaw": -1.5707963267948966
     }
   ],
   "director": {

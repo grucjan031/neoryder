@@ -30,4 +30,5 @@ prawdziwej karcie graficznej i przebieg walki nie były sprawdzane.
 - Tablice miały puste rewersy widoczne z wejścia; dwa terraria stały w lampach wzrostowych.
 - Mechanizmy: jezioro pod prądem (dwie szafki), mgła chłodząca nad zachodnim kręgiem, tryb nocny, wisząca wyspa ogrodu do zrzucenia.
 - Ocena: bezsensy 1,9; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,8.
-- Do poprawy: przy samym cokole (r ≈ 31,2 m) jest 35 punktów, do których wróg nie dochodzi środkiem ciała, tylko na wyciągnięcie ręki.
+- Kolizja kopuły: 144 krótkie odcinki do 14 m i zamknięcie nad śluzami. Długie skośne bryły robiły przy ścianie miejsca
+  poza zasięgiem wrogów, a dach śluzy pozwalał wyjść poza kopułę podwójnym skokiem ze zrywem.

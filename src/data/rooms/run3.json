@@ -16362,49 +16362,49 @@
       "color": "#6dff4a",
       "floorY": -5.2,
       "groundGlow": false,
-      "intensity": 22,
+      "intensity": 28,
       "position": {
         "x": -10,
         "y": 3.81,
         "z": -13.75
       },
-      "range": 14
+      "range": 16
     },
     {
       "color": "#ffae1a",
       "floorY": -5.2,
       "groundGlow": false,
-      "intensity": 22,
+      "intensity": 28,
       "position": {
         "x": 10,
         "y": 3.81,
         "z": -13.75
       },
-      "range": 14
+      "range": 16
     },
     {
       "color": "#6dff4a",
       "floorY": -5.2,
       "groundGlow": false,
-      "intensity": 22,
+      "intensity": 28,
       "position": {
         "x": -10,
         "y": 3.81,
         "z": -25.75
       },
-      "range": 14
+      "range": 16
     },
     {
       "color": "#ffae1a",
       "floorY": -5.2,
       "groundGlow": false,
-      "intensity": 22,
+      "intensity": 28,
       "position": {
         "x": 10,
         "y": 3.81,
         "z": -25.75
       },
-      "range": 14
+      "range": 16
     },
     {
       "color": "#fff1d6",

@@ -667,8 +667,8 @@ function middleRooms(k) {
   against(k, 'brk_dumbbells', 'gym', 'n', -21.4, -18.8);
   against(k, 'brk_treadmill', 'gym', 's', -34.9, -33.5, -32.1, -30.7, -29.3);
   for (const x of [-21.4, -19.2, -17]) put(k, 'brk_punch_bag', x, LOW, -2.6);
-  put(k, 'brk_ring', -31, 0, -6.1, 0);
-  k.deco('brk_tube_low', -31, LOW, -6.1);
+  put(k, 'brk_ring', -31, 0, -5.9, 0);
+  k.deco('brk_tube_low', -31, LOW, -5.9);
   for (const x of [-21.6, -19.2, -16.8]) k.deco('brk_mat', x, 0, -7, 0);
   light(k, -21, 2.3, -2.4, COLOR.amber, 8, 7);
   box(k, -35.9, 1.75, -5.8, 0.2, 2.3, 6, DARK, still);

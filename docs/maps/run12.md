@@ -114,4 +114,4 @@ Modele: `node tools/arenas/run/_run12Models.mjs`. Plakaty i kadry programów: `p
 
 ### Słabe miejsca
 
-Reżyserka i magazyn są skromniejsze od studia. Nad lampami studia widać jaśniejszą plamę na suficie.
+Reżyserka ma od 23 XII drugą ścianę podglądu i wygłuszenie, magazyn plakaty programów; nadal są skromniejsze od studia. Nad lampami studia widać jaśniejszą plamę na suficie.

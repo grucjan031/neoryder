@@ -264,7 +264,7 @@ function yard(k) {
   // Dwie kolumny kontenerów 40' wzdłuż Z, alejka x 28,2…31,8 wolna; przerwa przy otworze z hali.
   const tint = ['olive', 'ochre', 'navy', 'ochre'];
   for (const [x, z, n, len, c] of [
-    [27, -17, 3, 40, 1], [27, 4, 2, 20, 2], [33, -6, 2, 40, 3], [33, -20, 3, 20, 0], [33, 6, 1, 20, 1],
+    [27, -17, 3, 40, 1], [27, 4, 2, 20, 2], [33, -6, 2, 40, 3], [33, -20, 3, 20, 0], [33, 5.7, 1, 20, 1],
   ])
     for (let j = 0; j < n; j++) put(k, `port_container_${len}_${tint[(c + j) % 4]}`, x, j * 2.59, z, Q);
   decal(k, 'trm_we_deliver', 28.24, 3.9, -17, 8, 2, Q);
@@ -337,7 +337,7 @@ function storage(k) {
   decal(k, 'trm_top_secret', 21.4, 0.55, 12.71, 1, 0.5, 0);
   put(k, 'trm_crate_secure', 7.8, 0, 22.4, Q);
   decal(k, 'trm_top_secret', 8.31, 0.55, 22.4, 1, 0.5, Q);
-  put(k, 'wh_forklift', 13, 0, 21.8, PI);
+  put(k, 'wh_forklift', 13, 0, 21.55, PI);
   put(k, 'trm_crate_long', 20.2, 0, 19.8, Q);
   for (const x of [9, 15, 21]) {
     k.deco(x === 15 ? 'trm_highbay_amber' : 'trm_highbay', x, STORE_H, 15.7, 0);
@@ -376,7 +376,7 @@ function secret(k) {
   ceiling(k, 'secret', [[30, 12.5]], 'fus_highbay_light_strip');
   decal(k, 'trm_manifest', 25.5, 1.27, 13.1, 0.3, 0.4, -Q, 'floor', 1);
   // Zabezpieczone szafy i skrzynie z bronią przy ścianach; fioletowy pas LED nad stanowiskiem ISKRA.
-  for (const x of [26, 34.4]) against(k, 'secret', 'n', x, 'lab_classified_cabinet');
+  for (const x of [26, 35]) against(k, 'secret', 'n', x, 'lab_classified_cabinet');
   against(k, 'secret', 'e', 11.9, 'wh_weapon_case_stack');
   k.deco('trm_led_bar_violet', 30, STORE_H, 21, 0);
   ceiling(k, 'secret', [[26, 18]], 'fus_highbay_light_strip', Q);
@@ -506,7 +506,7 @@ function workshop(k) {
   accent(k, 'workshop', 'amber', -27, -12, Q, { power: 6, range: 8 });
   k.fx('sparks', -32, 1.5, -17.4, 0.6);
   against(k, 'workshop', 'e', -21.4, 'bw_lab_analyzer_bench');
-  against(k, 'workshop', 'n', -33.4, 'trm_parcel_shelf_b');
+  against(k, 'workshop', 'n', -33.7, 'trm_parcel_shelf_b');
   against(k, 'workshop', 'w', -6.2, 'trm_crate_long');
   put(k, 'brk_footlocker', -34.6, 0, -8.2, Q);
   put(k, 'ab_crate_broken', -27.2, 0, -20.6, 0.4);
@@ -543,13 +543,13 @@ function office(k) {
   wallSign(k, 'office', 'n', -30, 3.35, 'targ_sign_gabinet', 2.2, COLOR.violet);
   against(k, 'office', 'n', -34.4, 'off_filing_cabinet');
   against(k, 'office', 'n', -26, 'off_filing_cabinet');
-  put(k, 'off_office_chair', -31.8, 0, 3.3, 0.3);
-  put(k, 'off_office_chair', -30.2, 0, 3.3, -0.3);
-  for (const x of [-31.8, -30.2])
+  put(k, 'off_office_chair', -32.0, 0, 3.42, 0.3);
+  put(k, 'off_office_chair', -30.0, 0, 3.42, -0.3);
+  for (const x of [-32.0, -30.0])
     k.arena.qaIgnore(
       'seatWrongSide',
       'off_office_chair',
-      { x, z: 3.3 },
+      { x, z: 3.42 },
       'Krzesło dla interesanta po stronie gości biurka dyrektora, przodem do blatu; fotel dyrektora stoi po stronie użytkownika (z 6,6).',
     );
   put(k, 'blk_plant', -35.4, 0, 9.3, 0);

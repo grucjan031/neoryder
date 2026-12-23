@@ -854,8 +854,8 @@ function lights(k) {
   // Wskaźnik na poprzecznej belce kolektora, tuż przed świecącym licem.
   const cocoonLight = { floorY: Y_BASEMENT, groundGlow: false };
   for (const z of [-13.75, -25.75]) {
-    k.light(-10, 3.81, z, C.green, 22, 14, cocoonLight);
-    k.light(10, 3.81, z, C.amber, 22, 14, cocoonLight);
+    k.light(-10, 3.81, z, C.green, 28, 16, cocoonLight);
+    k.light(10, 3.81, z, C.amber, 28, 16, cocoonLight);
   }
   // Słabe lampy przy ścianach bocznych: podświetlają strop i boczne aleje B1 (bez przepaleń).
   for (const z of [-8, -18, -28, -32]) {

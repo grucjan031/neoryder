@@ -66,6 +66,7 @@ Mechanizmy (`tools/arenas/run/_boss6Life.mjs`):
 - `pool-shock`: dźwignia na skrzynce przy bazie albo przy warsztacie puszcza prąd w kałużę pod szczeliną (4 s).
 - `camp-generator`: rozłącznik na agregacie gasi światła jaskini na 6 s i ogłusza Twina.
 
-Światło: girlanda nad środkiem (natężenie 30, `priority` 7) jest głównym światłem pola walki, taśmy LED 18 zamiast 30.
+Światło: girlanda nad środkiem (natężenie 30, `priority` 7) jest głównym światłem pola walki, taśmy LED świecą 4,2 m od
+skały z siłą 15 (biała) i 20 (bursztyn), bo bliżej przepalały ścianę w białe łaty.
 Światła ostrzy Twina i jego połowy pochodzą z puli `src/render/steadyLights.ts` (4 od pierwszej klatki).
 Przebieg walki pilnuje `tests/unit/bossDuelRooms.test.ts`.

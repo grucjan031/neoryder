@@ -98,4 +98,4 @@ Punkt A przesunięto na (0; −4,5), bo kula ląduje na (0; 1).
 
 ### Słabe miejsca
 
-Krawędzie sali poza parkietem są ciemne. Nad lampami foyer widać jasny krąg na suficie.
+Brzegi sali doświetlają od 23 XII cztery światła, każde tylko w swojej połowie; pas przy scenie pozostaje najciemniejszy. Nad lampami foyer widać jasny krąg na suficie.

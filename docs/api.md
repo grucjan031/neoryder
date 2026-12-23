@@ -3312,7 +3312,8 @@ Tarcze idą przez `DamageSystem.addGuard` (pochłaniają obrażenia gracza, nie 
 Dane: opcjonalne `RoomDefinition.mechanisms` (`mechanismSchema`, `src/world/mechanismSchema.ts`). Opis pól i zasad:
 [systems/mechanisms.md](systems/mechanisms.md).
 
-- `MechanismSystem` (`src/world/mechanisms.ts`): `focus(eye, dir, maxM)` → `{ id, prompt } | null`, `use(id, source?)`,
+- `MechanismSystem` (`src/world/mechanisms.ts`): `focus(eye, dir, maxM)` → `{ id, prompt } | null`
+  (pomija przełączniki za ścianą i płytki oglądane od tyłu), `use(id, source?)`,
   `step(dt)` przed krokiem gracza, `platforms(): MovingPlatform[]`, `hazardDisabled(id)`, `darkAreas()`, `state()`, `dispose()`.
   Scena podaje `targets`, `push`, `detonate` i `supply`.
 - `mechanismObstacles(mechanisms)`: bloki dla nawigacji (spoczynek i pozycja końcowa części ruchomych).

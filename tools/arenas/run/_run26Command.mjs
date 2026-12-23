@@ -209,7 +209,7 @@ function command(k) {
     cols.forEach((x) => {
       put(k, kinds[i % 2], x, t.top, z0 + 1.0, 0);
       if (crew.has(`${i}:${x}`)) npc(k, 'cmdOperator', x, t.top, z0 + 2.5, PI);
-      else put(k, 'off_office_chair', x, t.top, z0 + 2.5, PI);
+      else put(k, 'off_office_chair', x, t.top, z0 + 2.2, PI);
     });
   });
   // Środek: podwyższony podest z holostołem i hologramem; globusy po bokach.
@@ -285,8 +285,8 @@ function planning(k) {
   put(k, 'lab_briefing_holotable', -20, 0, -14, 0);
   for (const [tex, x, z, yaw] of [['oc_telemetry', -20, -12.9, 0], ['oc_telemetry', -20, -15.1, PI], ['holo_kurogane', -18.9, -14, Q], ['holo_kurogane', -21.1, -14, -Q]])
     k.holo(tex, x, 2.3, z, 2.0, 1.0, yaw, COLOR.blue);
-  put(k, 'off_conference_table', -13.8, 0, -17.6, Q);
-  for (const z of [-19.6, -17.6, -15.6]) put(k, 'off_office_chair', -12.0, 0, z, -Q);
+  put(k, 'off_conference_table', -13.8, 0, -17.35, Q);
+  for (const z of [-19.35, -17.35, -15.35]) put(k, 'off_office_chair', -12.0, 0, z, -Q);
   against(k, room, 's', -26, 'off_whiteboard_wall', { collide: false });
   against(k, room, 's', -14, 'off_whiteboard_wall', { collide: false });
   put(k, 'blm_plan_table', -26.6, 0, -19.2, 0.0);
@@ -480,7 +480,7 @@ function dress(k) {
   strip(k, -26, -2, H, 0, 'z', '#8dffa0', 3, 9, undefined, 'neon_green');
   strip(k, -26, 5, H, 0, 'z', '#8dffa0', 3, 9, undefined, 'neon_green');
   strip(k, -15, -3, H, 0, 'z', '#8dffa0', 3, 9, undefined, 'neon_green');
-  put(k, 'off_lounge_sofa', -15, 0, 8.8, PI);
+  put(k, 'off_lounge_sofa', -15, 0, 9.28, PI);
   put(k, 'res_side_table', -12.7, 0, 8.9, 0);
   // Planowanie.
   put(k, 'res_holo_globe_stand', -12.2, 0, -7.6, 0);
@@ -497,7 +497,7 @@ function dress(k) {
   strip(k, 25, 12.6, H, 0, 'x', WARM, 4, 9);
   // Operatorzy i zbrojownia.
   against(k, 'operators', 'n', 11.5, 'off_office_planter');
-  against(k, 'operators', 'n', 27, 'off_office_planter');
+  put(k, 'off_office_planter', 27, 0, -5.2, 0); // odstęp od biurka 0,65 m: za wąski, żeby gracz schował się tam przed wrogami
   put(k, 'brk_bench_press', 14.6, 0, -15.8, Q);
   put(k, 'brk_dumbbells', 12.2, 0, -12.9, 0);
   against(k, 'guard', 'n', 24.1, 'brk_rifle_rack');

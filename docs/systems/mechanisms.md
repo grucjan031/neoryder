@@ -53,6 +53,9 @@ Walidator sprawdza id zagrożeń, zgodność trybu ze skutkami i to, czy ruchoma
 
 - Gracz dostaje od mechanizmów `playerDamageFraction` obrażeń; strefy i wybuchy nie rozróżniają stron.
 - Groźny skutek zawsze poprzedza zapowiedź: pulsujący bursztynowy obrys na podłodze i sygnał dźwiękowy.
+- Przełącznik działa tylko bez ściany między graczem a nim. Bryła, w której jest osadzony (ściana, szafa, skrzynia), go
+  nie zasłania, ale płytki (`look` inne niż `none`) używa się wyłącznie od przodu (`yaw`). Dlatego przed płytką musi być
+  miejsce dla gracza: słup zastawiony straganem daje przełącznik nie do użycia.
 - Klawisz interakcji dzieli wejście z Mocą 2: gdy celownik wskazuje gotowy przełącznik, moc nie wychodzi.
 - **Nawigacja wrogów** traktuje obie pozycje części ruchomej jako przeszkody (`mechanismObstacles`):
   zadziałanie nigdy nie odcina im trasy, ale też nigdy nie przejdą przez otwarte przejście. Dlatego roletą

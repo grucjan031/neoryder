@@ -57,6 +57,29 @@ export function octagonDistance(x: number, z: number): number {
 }
 
 /**
+ * Poszarpany skraj szczytu za ścianą areny: garby, skalne zęby i wyrwy, żeby krawędź nie była prostą linią na tle chmur.
+ * Rośnie od ściany do krawędzi siatki murawy i gaśnie na zboczu (`outsideM` = odległość za krawędzią).
+ */
+export function rimRelief(x: number, z: number, outsideM = 0): number {
+  const t = tuning.mountain;
+  const q = octagonDistance(x, z);
+  const f = Math.min(
+    1,
+    Math.max(0, (q - t.wallApothemM) / (t.rimApothemM - t.wallApothemM)),
+  );
+  const hump = mountainNoise(x / 6.5 + 3, z / 6.5 - 8, 2);
+  const tooth = 1 - Math.abs(mountainNoise(x / 2.1 - 4, z / 2.1 + 6, 2)) * 2.4;
+  return (
+    t.rimCragM *
+    (0.75 * hump + 0.45 * tooth) *
+    f *
+    f *
+    (3 - 2 * f) *
+    Math.exp(-outsideM / t.rimCragFadeM)
+  );
+}
+
+/**
  * Kopuła szczytu bez mikrorzeźby: płasko do `domeStartM`, potem łagodnie do `domeWallDropM` przy ścianie areny
  * i stromiej do `domeRimDropM` na krawędzi siatki (za ścianą). Kolizja zostaje płaska.
  */
@@ -74,7 +97,11 @@ export function domeHeight(x: number, z: number): number {
     1,
     (q - t.wallApothemM) / (t.rimApothemM - t.wallApothemM),
   );
-  return inner - (t.domeRimDropM - t.domeWallDropM) * Math.pow(f, 1.5);
+  return (
+    inner -
+    (t.domeRimDropM - t.domeWallDropM) * Math.pow(f, 1.5) +
+    rimRelief(x, z)
+  );
 }
 
 /** Wysokość murawy szczytu (siatka wizualna): kopuła + kępy i zagłębienia, wygaszane ku krawędzi. */
@@ -127,5 +154,8 @@ export function summitHeight(
     mountainNoise(x / 60, z / 60) *
     Math.min(1, d / 30) *
     (1 + d / 400);
-  return Math.max(t.cloudSeaY - 140, shoulder + rough);
+  return Math.max(
+    t.cloudSeaY - 140,
+    shoulder + rough + rimRelief(dx, dz, d),
+  );
 }

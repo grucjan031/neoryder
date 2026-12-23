@@ -139,8 +139,9 @@ export function mechanisms(k) {
           {
             kind: 'switch',
             look: 'valve',
-            position: vec(-9.11, 1.4, 11),
-            yaw: Q,
+            // Przejście między straganami; od strony placu słup zasłania stragan.
+            position: vec(-9.25, 1.4, 10.86),
+            yaw: Math.PI,
           },
         ],
         effects: [

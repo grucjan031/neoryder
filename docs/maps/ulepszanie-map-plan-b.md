@@ -36,3 +36,17 @@ boss3 → run1 → run12 → run15 → boss1 → run3 → run14 → run16 → bo
 - 2026-12-23: bossy potwierdzone ponownie na f8bfb7c5: boss1, boss3, boss4 przechodzą fazy I–III (`boss phase`), po śmierci bossa arena przechodzi w stan końcowy i nie zostają wrogowie. Sondy gracza wszystkich 11 map bez upadków i pułapek; na run1 wypełniona szczelina za przenośnikiem (27,99; −32,4). Zostają celowo: tory run16, stanie na oparciach foteli (run12) i na zawalonym regale (run1). Następny krok: pełny vitest, e2e:smoke, FPS pod `ciezkie`, M15 i Kryjówka, raport.
 - 2026-12-23: run14: cel zrzutu klatki obejmuje teraz wciągarkę (0; 13,38; 12,5); wcześniej zasłaniała go klatka i strzał nie działał. Prawdziwy strzał sprawdzony w grze na run14 i run3. Scalone origin/main (e647582f), bramka jedenastu map: 0 błędów, 359/359.
 - 2026-12-23: kontrole końcowe na 344e59e3 (pod `ciezkie`): pełny vitest 6956 zielonych, 5 czerwonych pomiarów czasu `arenaPerf` (areny spoza części B; powtórzone osobno 18/18), e2e:smoke 45/45, `missionM15` zielona, Kryjówka startuje bez błędów. FPS bez limitu odświeżania, 1920×1080, po 16–20 kadrów na mapę (najniższy / średni): boss1 449/571, boss3 92/185, boss4 300/563, run1 94/165, run3 114/193, run11 91/156, run12 126/206, run13 206/291, run14 88/113, run15 122/177, run16 69/97. Po scaleniu a70aa852: `map:qa` 0 błędów na 11 mapach, testy 435/435, gra startuje na każdej. Część B zakończona.
+
+## Dogrywka (23 XII 2026, zlecenie koordynatora)
+
+Bez pełnego vitest i e2e (robi je koordynator) i bez zmian w bazie mechanizmów (C). Po każdej mapie: testy mapy, `map:qa`, scalenie origin/main, push.
+
+- [x] boss3: zamiast trzech zbiorników stały gołe skrzynie, bo na liście `CITY_MODEL_PREFIXES` brakowało `brc_` (to samo dotyczyło lodówki i stojaka próbek). Prefiks dopisany, zbiorniki zastąpione małymi `gol_tank_*` z widocznymi klonami.
+- [x] run1: instalacje, wentylatory, plakaty na płytach, skrzynie i trzy lampy z `visibleFrom` tylko pod galerią.
+- [x] run3: jaśniejszy `x51_ceiling`; dodatkowe światła Codexa wycofane, bo zabierały miejsca w puli.
+- [x] run12: druga ściana podglądu, wygłuszenie, trzy plakaty w magazynie.
+- [x] run15: cztery światła brzegów z priorytetem, każde tylko w swojej połowie; jaśniejsze `dc_hall_wall` i `dc_ceiling`.
+- Uwaga do zrzutów: `mapTour --wait 700` łapie kadr przed rozjarzeniem świateł; do oceny jasności używać `--wait 2500`.
+- [ ] Mechanizmy prawdziwym [E] lub strzałem: run11 `choir-blast`, `locker-19`; run13 `night-show`, `cold-flush` (2 zawory), `gift-shop`; run14 `shock-floor` (2), `transport-cage` (2 dźwignie), `guard-locker`; run16 `third-rail` (2), `station-lights`, `vending`. Już sprawdzone: run11 `correction-power`, run14 `transport-cage` strzałem.
+
+Następny krok: mechanizmy prawdziwym [E], potem raport.

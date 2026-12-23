@@ -1,6 +1,7 @@
 import {
   Ball,
   ColliderDesc,
+  Ray,
   RigidBodyDesc,
   type Collider,
   type RigidBody,
@@ -270,7 +271,10 @@ export class MechanismSystem {
     );
   }
 
-  /** Najbliższy przełącznik pod celownikiem; ściany sprawdza scena długością `maxM`. */
+  /**
+   * Najbliższy przełącznik pod celownikiem. Ścianę na linii wzroku sprawdza scena długością `maxM`;
+   * bryła celowania wystaje jednak za cienką ścianę, więc sam przełącznik musi być odsłonięty (`exposed`).
+   */
   focus(
     eye: Vec3,
     dir: Vec3,
@@ -289,11 +293,58 @@ export class MechanismSystem {
           this.o.tuning.focusPaddingM,
         );
         if (hit === null || hit > distance) continue;
+        if (!this.exposed(trigger, eye, dir, hit)) continue;
         distance = hit;
         best = { id: def.id, prompt: (on && def.promptOn) || def.prompt };
       }
     }
     return best;
+  }
+
+  /**
+   * Czy między wskazanym miejscem bryły celowania a przełącznikiem nie ma ściany. Bryła, w której
+   * przełącznik jest osadzony (ściana, szafa), go nie zasłania, ale płytki używa się tylko od przodu.
+   */
+  private exposed(
+    trigger: Extract<MechanismTrigger, { kind: 'switch' }>,
+    eye: Vec3,
+    dir: Vec3,
+    hitM: number,
+  ): boolean {
+    const { world, tuning } = this.o;
+    const { position: p, yaw } = trigger;
+    const plate = trigger.look !== 'none';
+    const nx = Math.sin(yaw),
+      nz = Math.cos(yaw);
+    if (plate && (eye.x - p.x) * nx + (eye.z - p.z) * nz <= 0) return false;
+    const gap = tuning.switchClearM;
+    const from = {
+      x: eye.x + dir.x * hitM,
+      y: eye.y + dir.y * hitM,
+      z: eye.z + dir.z * hitM,
+    };
+    const to = {
+      x: p.x + (plate ? nx * gap : 0) - from.x,
+      y: p.y - from.y,
+      z: p.z + (plate ? nz * gap : 0) - from.z,
+    };
+    const length = Math.hypot(to.x, to.y, to.z);
+    if (length <= gap) return true;
+    const groups = interactionGroups(
+      CollisionGroup.Enemy,
+      CollisionGroup.World,
+    );
+    const hit = world.castRay(
+      new Ray(from, { x: to.x / length, y: to.y / length, z: to.z / length }),
+      length - gap,
+      true,
+      undefined,
+      groups,
+      undefined,
+      undefined,
+      (collider) => !collider.containsPoint(p),
+    );
+    return hit === null;
   }
 
   /** Użycie przełącznika (klawisz interakcji, debug). false = mechanizm nie jest gotowy. */

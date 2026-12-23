@@ -29,7 +29,9 @@ Dane: `src/data/rooms/boss5.json`, generowane przez `node tools/arenas/run/boss5
 - pasma mgły: wokół i pod szczytem, przelewające się przez krawędź na arenę oraz niskie smugi nad polem walki,
 - megamiasto w jednym kierunku (`cityYawDeg`): dwa pasy z tekstur `summit/city*` (paralaksa), kłęby chmur u
   podnóża, łuna,
-- kopuła nieba: tekstura nieba, gwiazdy i ostra tarcza księżyca w shaderze; `skyGradient` motywu = 0.
+- kopuła nieba: tekstura nieba, gwiazdy i ostra tarcza księżyca w shaderze; `skyGradient` motywu = 0,
+- pas mgły na horyzoncie (`horizonHaze`, `horizonHazeDeg`) wspólny dla nieba i morza chmur: chowa prostą krawędź
+  siatki chmur, ku miastu rzednie.
 
 ## Tekstury
 
@@ -49,3 +51,5 @@ magenta) nie występują w otoczeniu.
 - Kane dosięga gracza także na szczytach skał: teleportem w każdej fazie, kulami w fazach 1–2, deszczem kolców w fazie 3.
 - Światło ostrza bierze się z puli o stałej liczbie świateł (`src/render/steadyLights.ts`), bez przycięć przy zniknięciu.
 - `tests/unit/bossDuelRooms.test.ts`: wszystkie fazy i wzorce na prawdziwej arenie, granice, koniec walki.
+- Skraj szczytu za ścianą jest poszarpany: `rimRelief` w `mountainLayout.ts` (`tuning.mountain.rimCragM`, `rimCragFadeM`),
+  lustro w generatorze (`DOME.crag`), a na krawędzi stoją nieregularne gromady skał, śniegu i kosodrzewiny.

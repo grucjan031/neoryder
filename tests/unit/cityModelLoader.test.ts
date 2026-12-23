@@ -88,6 +88,7 @@ it('rozpoznaje pliki modeli miasta po prefiksach wszystkich zestawów', () => {
     'roof_vent',
     'dock_crane',
     'wh_catwalk',
+    'brc_sample_rack',
   ])
     expect(isCityModelFile(name), name).toBe(true);
   for (const name of ['crate_small', 'wall_panel', 'portal', ''])
