@@ -13567,21 +13567,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "bw_targ_implant_chair",
-      "position": {
-        "x": 15,
-        "y": 0.3,
-        "z": -9
-      },
-      "size": {
-        "x": 0.8,
-        "y": 0.6,
-        "z": 1.788
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "bw_targ_curtain_screen",
       "position": {
         "x": 16.7,
@@ -13602,21 +13587,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "bw_targ_implant_chair",
-      "position": {
-        "x": 15,
-        "y": 0.3,
-        "z": -1
-      },
-      "size": {
-        "x": 0.8,
-        "y": 0.6,
-        "z": 1.788
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "bw_targ_curtain_screen",
       "position": {
         "x": 16.7,
@@ -13632,21 +13602,6 @@
         "x": 2.4,
         "y": 2.1,
         "z": 0.3
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_targ_implant_chair",
-      "position": {
-        "x": 24,
-        "y": 0.3,
-        "z": -9
-      },
-      "size": {
-        "x": 0.8,
-        "y": 0.6,
-        "z": 1.788
       }
     },
     {
@@ -13667,21 +13622,6 @@
         "x": 2.4,
         "y": 2.1,
         "z": 0.3
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_targ_implant_chair",
-      "position": {
-        "x": 24,
-        "y": 0.3,
-        "z": -1
-      },
-      "size": {
-        "x": 0.8,
-        "y": 0.6,
-        "z": 1.788
       }
     },
     {
@@ -33382,6 +33322,42 @@
         "z": -30.150000000000002
       },
       "yaw": -1.5707963267948966
+    },
+    {
+      "model": "bw_targ_implant_chair",
+      "position": {
+        "x": 15,
+        "y": 0,
+        "z": -9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_targ_implant_chair",
+      "position": {
+        "x": 15,
+        "y": 0,
+        "z": -1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_targ_implant_chair",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": -9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_targ_implant_chair",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": -1
+      },
+      "yaw": 0
     }
   ],
   "director": {

@@ -106,7 +106,7 @@
   },
   "auditIgnore": [
     {
-      "path": "blocks[965]",
+      "path": "blocks[957]",
       "reason": "Wózek celowo przewrócony na bok: ślad szamotaniny w laboratorium, oparty kołem na posadzce.",
       "rule": "tiltedModel"
     },
@@ -10072,21 +10072,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_resonance_scanner",
-      "position": {
-        "x": -19,
-        "y": 0.294,
-        "z": 13
-      },
-      "size": {
-        "x": 0.65,
-        "y": 0.588,
-        "z": 0.598
-      }
-    },
-    {
       "material": "glass_clear",
       "position": {
         "x": -23,
@@ -12065,41 +12050,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_kamerton_cradle",
-      "position": {
-        "x": -19,
-        "y": 0.295,
-        "z": -1
-      },
-      "size": {
-        "x": 2.398,
-        "y": 0.59,
-        "z": 2.2
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": -23,
-        "y": 0.2995,
-        "z": -3
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
-    },
-    {
       "material": "rubber",
       "position": {
         "x": -21.265,
@@ -12156,26 +12106,6 @@
       "walkable": true
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": -23,
-        "y": 0.2995,
-        "z": 1.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
-    },
-    {
       "material": "rubber",
       "position": {
         "x": -21.265,
@@ -12230,26 +12160,6 @@
         "z": 2.48
       },
       "walkable": true
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": -19,
-        "y": 0.2995,
-        "z": 3.7
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
     },
     {
       "material": "rubber",
@@ -12280,26 +12190,6 @@
       "walkable": true
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": -15,
-        "y": 0.2995,
-        "z": 1.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
-    },
-    {
       "material": "rubber",
       "position": {
         "x": -16.814999999999998,
@@ -12356,26 +12246,6 @@
       "walkable": true
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": -15,
-        "y": 0.2995,
-        "z": -3
-      },
-      "rotation": {
-        "x": 0,
-        "y": 4.71238898038469,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
-    },
-    {
       "material": "rubber",
       "position": {
         "x": -16.814999999999998,
@@ -12430,21 +12300,6 @@
         "z": 1.92
       },
       "walkable": true
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": -19,
-        "y": 0.2995,
-        "z": -5.6
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
     },
     {
       "material": "rubber",
@@ -38704,6 +38559,78 @@
         "z": -8.295
       },
       "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_resonance_scanner",
+      "position": {
+        "x": -19,
+        "y": 0,
+        "z": 13
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_kamerton_cradle",
+      "position": {
+        "x": -19,
+        "y": 0,
+        "z": -1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": -3
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": 1.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": -19,
+        "y": 0,
+        "z": 3.7
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": -15,
+        "y": 0,
+        "z": 1.4
+      },
+      "yaw": 4.71238898038469
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": -15,
+        "y": 0,
+        "z": -3
+      },
+      "yaw": 4.71238898038469
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": -19,
+        "y": 0,
+        "z": -5.6
+      },
+      "yaw": 0
     }
   ],
   "director": {

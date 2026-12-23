@@ -16548,26 +16548,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": 8.7,
-        "y": 0.2995,
-        "z": 0.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
-    },
-    {
       "material": "glass_clear",
       "position": {
         "x": 7.9399999999999995,
@@ -16841,26 +16821,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": 14.1,
-        "y": 0.2995,
-        "z": 0.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
-      }
-    },
-    {
       "material": "glass_clear",
       "position": {
         "x": 13.34,
@@ -17053,26 +17013,6 @@
         "x": 0.36,
         "y": 0.024,
         "z": 0.22
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": 8.7,
-        "y": 0.2995,
-        "z": 4.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
       }
     },
     {
@@ -17346,26 +17286,6 @@
         "x": 0.16,
         "y": 0.05,
         "z": 0.04
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_calibration_chair",
-      "position": {
-        "x": 14.1,
-        "y": 0.2995,
-        "z": 4.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.792,
-        "y": 0.599,
-        "z": 1.982
       }
     },
     {
@@ -36641,6 +36561,42 @@
         "z": 32.4
       },
       "yaw": 0
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": 8.7,
+        "y": 0,
+        "z": 0.8
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": 14.1,
+        "y": 0,
+        "z": 0.8
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": 8.7,
+        "y": 0,
+        "z": 4.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_calibration_chair",
+      "position": {
+        "x": 14.1,
+        "y": 0,
+        "z": 4.2
+      },
+      "yaw": 3.141592653589793
     }
   ],
   "director": {

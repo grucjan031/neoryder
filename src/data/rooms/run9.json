@@ -9937,126 +9937,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -23,
-        "y": 0.295,
-        "z": 10
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -23,
-        "y": 0.295,
-        "z": 16
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -23,
-        "y": 0.295,
-        "z": 22
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -23,
-        "y": 0.295,
-        "z": 28
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -17,
-        "y": 0.295,
-        "z": 10
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -17,
-        "y": 0.295,
-        "z": 16
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -17,
-        "y": 0.295,
-        "z": 22
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": -17,
-        "y": 0.295,
-        "z": 28
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "bw_stn_kiosk",
       "position": {
         "x": -27,
@@ -12336,126 +12216,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": -26,
-        "y": 0.5975,
-        "z": -16.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": -16,
-        "y": 0.5975,
-        "z": -16.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": -8,
-        "y": 0.5975,
-        "z": -16.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": 8,
-        "y": 0.5975,
-        "z": -16.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": 16,
-        "y": 0.5975,
-        "z": -16.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": 26,
-        "y": 0.5975,
-        "z": -16.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "bw_stn_platform_pylon",
       "position": {
         "x": -23.85,
@@ -12571,66 +12331,6 @@
         "x": 0.9,
         "y": 3.4,
         "z": 0.5
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": -24,
-        "y": 0.5975,
-        "z": -32
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": -15,
-        "y": 0.5975,
-        "z": -32
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": 16,
-        "y": 0.5975,
-        "z": -32
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_platform_bench",
-      "position": {
-        "x": 25,
-        "y": 0.5975,
-        "z": -32
-      },
-      "size": {
-        "x": 2.798,
-        "y": 1.195,
-        "z": 0.6
       }
     },
     {
@@ -27182,6 +26882,168 @@
         "z": 13.27
       },
       "yaw": -1.5707963267948966
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": 10
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": 16
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": 22
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": 28
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -17,
+        "y": 0,
+        "z": 10
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -17,
+        "y": 0,
+        "z": 16
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -17,
+        "y": 0,
+        "z": 22
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": -17,
+        "y": 0,
+        "z": 28
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -16.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -16.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -16.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -16.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": 16,
+        "y": 0,
+        "z": -16.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": 26,
+        "y": 0,
+        "z": -16.2
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -32
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": -15,
+        "y": 0,
+        "z": -32
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": 16,
+        "y": 0,
+        "z": -32
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_platform_bench",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": -32
+      },
+      "yaw": 0
     }
   ],
   "director": {

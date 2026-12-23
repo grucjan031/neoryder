@@ -1262,21 +1262,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "bw_stn_bar_table",
-      "position": {
-        "x": 5.4,
-        "y": 0.295,
-        "z": 12.2
-      },
-      "size": {
-        "x": 1.58,
-        "y": 0.59,
-        "z": 0.4
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "off_office_planter",
       "position": {
         "x": -14.4,
@@ -9942,6 +9927,15 @@
         "x": 14.6,
         "y": 0.004,
         "z": 8.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": {
+        "x": 5.4,
+        "y": 0,
+        "z": 12.2
       },
       "yaw": 0
     }
