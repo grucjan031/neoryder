@@ -3,6 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run24Residence.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -28,6 +29,8 @@ export default function generate() {
     { id: 'renovation-solvent', kind: 'explosive_barrel', position: { x: 24, y: 0, z: 5.8 } },
     { id: 'renovation-paint', kind: 'explosive_barrel', position: { x: 26.68, y: 0, z: 3.08 } },
   );
+  // Zabudowa kuchni stoi przy oknie z zasłoną: dosunięta wchodziła w tkaninę.
+  snapToWalls(k, { keep: [[25.6, -19.3]] });
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

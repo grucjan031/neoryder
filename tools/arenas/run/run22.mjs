@@ -3,6 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run22Terminal.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run22Terminal.mjs';
 
 export default function generate() {
@@ -19,7 +20,7 @@ export default function generate() {
   });
   build(k);
   for (const [x, z] of [
-    [-6, -10], [4, -2], [2, -21], [14, -17], [20, 0], [-2, 7], [12, 7],
+    [-6, -10], [4, -2], [2, -21], [14, -17], [20, 1.2], [-2, 7], [12, 7],
     [30, -18], [30, -6], [30, 4], [10, 15.7], [18, 19.8], [-3, 16.8],
     [-30, -14], [-18, -14], [-18, 3], [-27.5, 0.5], [-30, 16],
   ])
@@ -30,6 +31,7 @@ export default function generate() {
     { id: 'generator-fuel', kind: 'explosive_barrel', position: { x: -20.4, y: 0, z: -12.4 } },
     { id: 'junction-arc-w', kind: 'electric_field', position: { x: -31.2, y: 1, z: -21.8 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

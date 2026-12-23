@@ -19,10 +19,10 @@ const TIGHT = 0.86;
 const DONE = 0.95;
 /** Modele, przy których audyt kolizji pokazał powietrze szersze niż ok. 0,55 m wewnątrz obwiedni. */
 const LOOSE = new Set(
-  `ab_tarp_shelter bio_bamboo bio_banana bio_banana_low bio_bush_blue bio_palm_low blk_sleep_pod
+  `ab_tarp_shelter bio_bamboo bio_banana bio_banana_low bio_bush_blue bio_flowers_gold bio_flowers_violet bio_flowers_blue bio_flowers_amber bio_palm_low blk_sleep_pod
   blm_crt_stack blm_crt_stack_b blm_hacker_desk blm_implant_bench brc_plant_low brc_plant_low_b
   brc_plant_tall_b brc_tank_broken brk_apc brk_band brk_bench_press brk_field_kitchen brk_med_bed
-  brk_range_booth brk_ring brk_servery bw_calibration_chair bw_stn_suitcase_pile bw_surgical_robot
+  brk_range_booth brk_ring brk_servery brk_stall_ajar bw_calibration_chair bw_stn_suitcase_pile bw_surgical_robot
   bw_targ_implant_chair bw_targ_noodle_cart bw_targ_parts_stall bw_targ_stool_set bw_targ_tarp_canopy
   bw_targ_tea_counter cave_case_stack cave_work_lamp_single city_antenna city_market_stall_canopy
   city_market_stall_canopy_violet city_stall dc_sofa_u junk_tire_pile lab_anomaly_containment_pod
@@ -33,6 +33,17 @@ const LOOSE = new Set(
   res_luxury_sofa_l res_master_bed_king res_security_console run25_trap trm_agv_lift trm_sort_table
   vlt_scanner wh_conveyor_scanner wh_forklift wh_walker`.split(/\s+/),
 );
+
+/** Duże modele z własną siatką pocisków: ich ukryte bryły zatrzymują tylko ciała. */
+const SHELLS = new Set([
+  'bio_dome',
+  'brk_arming_gantry',
+  'lab_ceiling_manifold',
+  'pr_tower',
+  'run24_cage',
+  'run25_heart',
+  'vlt_core',
+]);
 
 const cache = new Map();
 function points(model) {
@@ -281,7 +292,18 @@ export function fitBodies(arena, keep = () => false) {
       }
       out.push(...cut.boxes.map((q) => boxOf(b, q)));
     }
-    return { blocks: out, decor: [...decor, ...models] };
+    const shells = decor.filter((d) => SHELLS.has(d.model)).map(worldBox);
+    const inShell = ({ position: p, size: s }) =>
+      shells.some((w) => {
+        const part = (c, len, a) => Math.max(Math.min(c + len / 2, w[a + 1]) - Math.max(c - len / 2, w[a]), 0) / len;
+        return part(p.x, s.x, 0) * part(p.y, s.y, 2) * part(p.z, s.z, 4) >= 0.5;
+      });
+    return {
+      blocks: out.map((b) =>
+        b.visible === false && !b.walkable && b.bullets === undefined && inShell(b) ? { ...b, bullets: false } : b,
+      ),
+      decor: [...decor, ...models],
+    };
   });
   return arena;
 }

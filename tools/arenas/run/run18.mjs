@@ -4,6 +4,7 @@ import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build } from './_run18Barracks.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run18Barracks.mjs';
 
 export default function generate() {
@@ -40,6 +41,7 @@ export default function generate() {
     { id: 'range-ammo', kind: 'explosive_barrel', position: { x: 3.35, y: 0, z: -29.39 } },
     { id: 'laundry-arc', kind: 'electric_field', position: { x: 33.75, y: 1, z: 17.85 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.4 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: [
       ['Wartownia', R(-36, 36, 12, 30), 'interior'],

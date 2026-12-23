@@ -4,6 +4,7 @@ import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, EXIT_X, START_X, ROOMS, YB } from './_run26Command.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -20,7 +21,7 @@ export default function generate() {
   build(k);
   for (const [x, y, z] of [
     [-7, 0, 7], [7, 0, 7.5], [-14, 0, 16], [-14, 0, -1], [-23, 0, -9.5], [20, 0, 2], [14, 0, 20], [14, 0, -12], [20, 0, -8],
-    [-7, YB, -19], [8.6, YB, -18], [-25, YB, -13], [-23, YB, -1], [20, YB, -13], [22, YB, -3], [-7.5, YB, -20.5],
+    [-7, YB, -19], [8.6, YB, -18], [-25, YB, -13], [-23, YB, -1], [20, YB, -13], [21.2, YB, -3], [-7.5, YB, -20.5],
   ])
     k.arena.floorSpawn(vec(x, y, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
@@ -29,6 +30,7 @@ export default function generate() {
     { id: 'armory-charge', kind: 'explosive_barrel', position: { x: 13.6, y: 0, z: -20.58 } },
     { id: 'monitoring-rack-arc', kind: 'electric_field', position: { x: -24, y: 1, z: 8.58 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

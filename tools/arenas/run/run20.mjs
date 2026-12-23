@@ -4,6 +4,7 @@ import { build, EXIT_X, START_X, Y } from './_run20Squat.mjs';
 import { tidyWallDecals } from './_run20Decals.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 export { shots } from './_run20Squat.mjs';
 
 export default function generate() {
@@ -45,6 +46,7 @@ export default function generate() {
     { id: 'torn-cable-arc', kind: 'electric_field', position: { x: 22.66, y: 1, z: 4.85 }, size: { x: 1.8, y: 2, z: 1.8 }, cycle: { onS: 2.4, offS: 2.8 } },
   );
   tidyWallDecals(k);
+  snapToWalls(k);
   k.finish({
     zones: [
       ['Klatka schodowa', R(-24, -12, 2.4, 12), 'interior'],

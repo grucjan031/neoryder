@@ -3,6 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run25Lab.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -28,6 +29,7 @@ export default function generate() {
     { id: 'ruptured-culture', kind: 'explosive_barrel', position: { x: 19.25, y: 0, z: 5.76 } },
     { id: 'generator-fuel', kind: 'explosive_barrel', position: { x: -18.4, y: 0, z: 4.95 } },
   );
+  snapToWalls(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [
@@ -45,12 +47,21 @@ export default function generate() {
     navigationClearanceM: 0.4,
     navigationHeadroomM: 2.2,
   });
-  // Plansza w ramie nie zasłania gabloty z okazem: pod ramą stoi zwykły moduł laboratoryjny.
+  // Pod planszą, monitorem i za wysokim meblem stoi zwykły moduł laboratoryjny: gablota z okazem,
+  // rury albo wyłom zasłaniały planszę lub przenikały mebel.
   k.arena.mapGeometry((blocks, decor) => {
-    const frames = blocks.filter((b) => b.material === 'bio_frame' && b.size.y > 0.5 && b.size.y < 2 && Math.max(b.size.x, b.size.z) > 0.9);
-    for (const d of decor)
-      if (d.model === 'run25_wall_specimen' && frames.some((b) => Math.abs(b.position.x - d.position.x) < (Math.sin(d.yaw) ** 2 > 0.5 ? 0.4 : 1.9) && Math.abs(b.position.z - d.position.z) < (Math.sin(d.yaw) ** 2 > 0.5 ? 1.9 : 0.4)))
-        d.model = 'run25_wall_lab';
+    const flat = [
+      ...blocks.filter((b) => b.material === 'bio_frame' && b.size.y > 0.5 && b.size.y < 2 && Math.max(b.size.x, b.size.z) > 0.9),
+      ...k.decals.filter((q) => q.surface === 'wall'),
+    ];
+    const tall = decor.filter((d) => /^(lab_(locker_bank|hazmat_suit_rack|chem_fume_hood|cryo_server_rack|classified_cabinet)|bw_sample_fridge|trm_parcel_shelf)/.test(d.model));
+    for (const d of decor) {
+      if (!/^run25_wall_(specimen|pipes|broken)$/.test(d.model)) continue;
+      const side = Math.sin(d.yaw) ** 2 > 0.5;
+      const near = (o, along, out) =>
+        Math.abs(o.position.x - d.position.x) < (side ? out : along) && Math.abs(o.position.z - d.position.z) < (side ? along : out);
+      if (flat.some((o) => near(o, 1.9, 0.4)) || tall.some((o) => near(o, 1.6, 0.9))) d.model = 'run25_wall_lab';
+    }
     return { blocks, decor };
   });
   const arm = [[-2.87, -2.13], [2.13, 2.87]];

@@ -5,6 +5,7 @@ import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run27Sect.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 
 const BOUNDS = JSON.parse(readFileSync(new URL('../../../src/data/render/mapModelBounds.json', import.meta.url), 'utf8'));
 /** Czy mebel do 0,7 m od ściany zasłania ponad 18% naklejki. */
@@ -48,6 +49,7 @@ export default function generate() {
   // Płaty odpadłej tapety losują się po ustawieniu mebli: te za regałem, ramą albo neonem znikają.
   const furniture = k.arena.toRoom().decor;
   k.decals.splice(0, k.decals.length, ...k.decals.filter((q) => !/^run27_peel/.test(q.texture) || !covered(q, furniture)));
+  snapToWalls(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [
