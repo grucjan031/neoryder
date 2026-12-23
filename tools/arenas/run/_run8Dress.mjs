@@ -26,6 +26,7 @@ import {
   suspend,
   vec,
 } from './_run8Kit.mjs';
+import { reserveWallPrints } from './_snapWalls.mjs';
 
 const C = COLOR;
 
@@ -717,7 +718,7 @@ export function mechanisms(k) {
 
 /** Moduły ścienne elektrowni na wolnych odcinkach pokoi i galerii. */
 export function panelling(k) {
-  const seen = obstacles(k);
+  const seen = reserveWallPrints(k, obstacles(k));
   const names = (...ids) => ids.map((n) => `run8_wall_${n}`);
   // Tylko tam, gdzie przed ścianą jest pomost, a nie pustka hali.
   const onG1 = (r) =>

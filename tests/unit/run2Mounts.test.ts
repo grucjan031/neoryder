@@ -113,11 +113,14 @@ it('mocuje lampy przy źródłach i oddziela je w poziomie od ścian', () => {
     ...flats
       .filter(
         (b) =>
-          b.model === 'mall_fountain' ||
           b.material === 'light_panel' ||
           b.material?.startsWith('neon_'),
       )
       .map(box),
+    // Bryły fontanny są ciaśniejsze od modelu, więc lampy sprawdzamy względem jego obrysu.
+    ...room.blocks
+      .filter((b) => b.model === 'mall_fountain')
+      .map((b) => box({ ...b, size: { x: 6.4, y: 3.8, z: 6.4 } })),
     ...room
       .decor!.filter(
         (d) => d.model === 'mall_ceiling_panel' || d.model === 'mall_elevator',

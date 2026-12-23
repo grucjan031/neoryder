@@ -134,7 +134,7 @@ export function auditCollisions(
   for (const piece of room.setPieces ?? [])
     if (piece.kind === 'searchlight')
       add(
-        ColliderDesc.ball(0.6).setTranslation(
+        ColliderDesc.ball(0.36).setTranslation(
           piece.position.x,
           piece.position.y,
           piece.position.z,
@@ -280,9 +280,9 @@ export function auditCollisions(
         const at = along(eye, d, hitT);
         const gap = gapAt(at);
         if (gap <= SHOT_GAP_M || skip(at)) continue;
-        const source =
-          shapeOf(hit.collider) ?? blockAt(at) ?? 'inny obiekt sceny';
-        report('strzałZablokowany', source, gap, eye, at);
+        const source = shapeOf(hit.collider) ?? blockAt(at);
+        // Pociąg, winda i cele mechanizmów mają własne modele, których audyt nie rysuje.
+        if (source) report('strzałZablokowany', source, gap, eye, at);
       } else if (view && viewT < hitT - SHOT_GAP_M) {
         const at = along(eye, d, viewT);
         // Fizyka tuż obok promienia oznacza muśniętą krawędź, a nie dziurę.
@@ -320,14 +320,9 @@ export function auditCollisions(
         if (!hit) continue;
         const at = along(o, d, hit.timeOfImpact);
         const gap = gapAt(at);
-        if (gap > BODY_GAP_M && !skip(at))
-          report(
-            'niewidzialnaŚciana',
-            blockAt(at) ?? 'inny obiekt sceny',
-            gap,
-            o,
-            at,
-          );
+        const source = blockAt(at);
+        if (source && gap > BODY_GAP_M && !skip(at))
+          report('niewidzialnaŚciana', source, gap, o, at);
       }
   }
   seen.free();

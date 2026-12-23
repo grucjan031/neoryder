@@ -9,6 +9,7 @@ import {
   dims,
   fitSign,
   makeFrame,
+  securityFixture,
   solid,
   storyH,
   vec,
@@ -422,10 +423,20 @@ function front(k, def) {
     for (const [a, b] of [
       [m - 3, m - 2],
       [m + 2, m + 3],
-    ])
+    ]) {
       solid(k, f.rect(0.5, WALL, a, b), y0, y0 + storyH(def.level), 'lacquer', {
         walkable: false,
       });
+      // Pilaster witryny: bez tej bryły gracz wchodził w model.
+      solid(k, f.rect(0, 0.5, a, b), y0, y0 + 3.6, 'metal', {
+        visible: false,
+        walkable: false,
+      });
+    }
+    solid(k, f.rect(0, 0.5, m - 3, m + 3), y0 + 3.6, y0 + 4.6, 'metal', {
+      visible: false,
+      walkable: false,
+    });
     solid(
       k,
       f.rect(0.5, WALL, m - 2, m + 2),
@@ -473,18 +484,6 @@ export const SHOPS = [
       S.B(5.3, BACK, -1.1, 1.1, 0, 2.3, 'wood');
       S.B(5.2, 5.3, -1.0, 1.0, 0.1, 2.1, 'fabric');
       S.B(5.3, 5.38, -1.1, 1.1, 2.3, 2.4, 'neon_amber');
-      S.neon(
-        'mall_new_collection',
-        BACK - 0.08,
-        -3.6,
-        2.8,
-        1.0,
-        1.5,
-        0,
-        C.warm,
-        0,
-      );
-      S.neon('mall_sale', BACK - 0.08, 3.6, 2.8, 1.0, 1.5, 0, C.warm, 0);
     },
   },
   {
@@ -888,7 +887,7 @@ export const SHOPS = [
       S.B(3.6, 4.0, -0.5, 0.5, 0, 0.9, 'lacquer');
       S.B(3.65, 3.95, -0.4, 0.4, 0.9, 1.5, 'glass_clear');
       S.B(3.7, 3.9, -0.3, 0.3, 0.9, 1.1, 'neon_violet');
-      S.neon('mall_opening', BACK - 0.08, 0, 3.0, 1.0, 1.5, 0, C.warm, 0);
+      S.neon('mall_opening', BACK - 0.08, 0, 2.1, 1.0, 1.5, 0, C.warm, 0);
     },
   },
   {
@@ -983,7 +982,7 @@ function bays(k, placer) {
   ];
   for (const [side, level, c] of list) {
     const f = makeFrame(side, level, c);
-    const door = f.at(-0.12, 0);
+    const door = f.at(0, 0);
     deco(k, 'city_door', door.x, f.y0, door.z, f.front);
     for (const v of [-2.6, 2.6]) {
       const p = f.at(-0.5, v);
@@ -996,7 +995,7 @@ function bays(k, placer) {
       );
     }
     const fix = f.at(0, 4.2);
-    deco(k, 'mall_security_fixture', fix.x, f.y0 + 1.1, fix.z, f.front);
+    securityFixture(k, fix.x, f.y0 + 1.1, fix.z, f.front);
   }
 }
 

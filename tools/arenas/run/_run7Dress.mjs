@@ -17,6 +17,7 @@ import {
   ceilingCovePanel,
   vec,
 } from './_run7Kit.mjs';
+import { reserveWallPrints } from './_snapWalls.mjs';
 
 const C = COLOR;
 
@@ -419,7 +420,7 @@ function signage(k) {
   plated('res_wine_cellar', 0, Y_B + 2.2, 31.72, 2.5, PI, 0.039);
 
   // Środki szyldów mieszczą cały obraz 2:1 pomiędzy dolną i górną krawędzią nadproża.
-  neon('res_winter_pool', 15.8, Y_L0 + 4.2, 1.0, 2.2, -Q);
+  neon('res_winter_pool', 15.8, Y_L0 + 3.99, 1.0, 1.5, -Q);
   neon('res_winter_pool', 23.0, Y_L0 + 4.2, 3.8, 2.2, PI);
   neon('res_armored_garage', -9.8, Y_L0 + 4.2, 10.0, 2.2, Q);
   neon('res_armored_garage', -12.0, Y_L0 + 4.2, 4.2, 2.2, 0);
@@ -697,7 +698,9 @@ export function mechanisms(k) {
 
 /** Wnęki tokonoma, zbroje, trofea i regały z winem na wolnych odcinkach pełnych ścian. */
 export function panelling(k) {
-  const seen = obstacles(k);
+  const seen = reserveWallPrints(k, obstacles(k));
+  // Ściana za sauną: moduł byłby widoczny tylko przez półmetrową szparę.
+  seen.things.push({ x0: 19.7, x1: 22.7, y0: Y_L1, y1: Y_L1 + 3, z0: -33.4, z1: -30 });
   const names = (...ids) => ids.map((n) => `run7_wall_${n}`);
   for (const [id, y, modules, skip = ''] of [
     ['R1', Y_L0, names('scroll', 'armor')],

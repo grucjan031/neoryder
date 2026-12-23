@@ -15,6 +15,7 @@ import {
 } from './_run10Kit.mjs';
 import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 import { FIRES, keepsConnected, put, mountFlatDecor } from './_run10Zones.mjs';
+import { reserveWallPrints } from './_snapWalls.mjs';
 
 const FIRE_COLORS = ['#ff9a3c', '#ffa63f', '#ffb347', '#ff9f3a'];
 const PI = Math.PI;
@@ -717,7 +718,7 @@ function squats(c) {
     k.decals.length,
     ...k.decals.filter((d) => !paper.includes(d)),
   );
-  const seen = obstacles(k);
+  const seen = reserveWallPrints(k, obstacles(k));
   // Kapliczka i podesty przedsionków zostają odsłonięte.
   for (const r of [
     [23, 30, -41, -25.5],

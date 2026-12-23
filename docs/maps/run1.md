@@ -604,3 +604,9 @@ Wschodnia ściana pod galerią ma od 23 XII instalacje, wentylatory, plakaty BHP
 - Bez miejsc, z których gracz strzela bezkarnie: klatka depozytowa ma 4 m, przy podnośniku stoją dwa kontenery jeden na drugim, regał leży płasko, a strefa paletyzatora ma pełne wygrodzenie.
 - Skrzynie przy starcie to zwykły ładunek magazynu (zamiast jasnych, niszczonych). STOP czyta się idąc do bramy, K-09 idąc w głąb śluzy.
 - Galeria wschodnia i ściana nad warsztatem dostały regał części, hydrant, instalację i plakat.
+
+### Przegląd błędów (23 XII 2026)
+
+- Mostki między regałami nie mają już ekranów z siatki ani szkła: niewidzialna szyba nie pozwalała z nich zeskoczyć.
+- Ściany hali mają teksturę `run1_wall_sheet` zamiast proceduralnych fałd, bryły kolizji są dopasowane do modeli.
+- Pełna lista poprawek i świadome wyjątki: `docs/maps/bugi-map-a.md`.

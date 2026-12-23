@@ -35,8 +35,9 @@ const WALLS = 'mall_wallpaper';
 const SLAT = 'mall_slat';
 const CEIL = 'mall_acoustic_ceiling';
 const SLOPE = Math.atan2(5.2, 10.4);
-const FILL_STEP = 0.5;
-const FILL_LIFT = 0.15;
+/** Stopnie klatek: 0,26 m wzniosu na 0,52 m głębokości; komórka nawigacji (0,5 m) nie przeskakuje dwóch naraz. */
+const STEP_RISE = 0.26;
+const STEP_SLAB = 0.3;
 
 export const shots = [];
 
@@ -124,8 +125,8 @@ function structure(k) {
   for (const x of [-2.9, 2.9]) box(k, x, 1.2, -32, 1, 4.4, 1, WALLS);
   deck(k, R(-2.4, 2.4, -31.8, -25), 0, INLAY, 1);
   solid(k, R(-12.5, 12.5, -32.5, -31.5), STORY, ROOF, 'plaster');
-  solid(k, R(-12.5, -12, -31.5, -25), STORY, ROOF, 'plaster');
-  solid(k, R(12, 12.5, -31.5, -25), STORY, ROOF, 'plaster');
+  solid(k, R(-12.5, -12.02, -31.5, -25), STORY, ROOF, 'plaster');
+  solid(k, R(12.02, 12.5, -31.5, -25), STORY, ROOF, 'plaster');
   // Przedsionek wejścia: ciemna wnęka ze szkłem, neonami ulicy i zamkniętym skrzydłem drzwi gry.
   solid(k, R(-3.4, -2.4, 26, 31.6), -1, 3.6, WALLS);
   solid(k, R(2.4, 3.4, 26, 31.6), -1, 3.6, WALLS);
@@ -158,6 +159,8 @@ function escalator(k, x, yLow, zLow, zHigh) {
     visible: false,
   });
   const ramp = run.blocks[0];
+  // Pociski zatrzymuje siatka schodów ruchomych (szkło poręczy zostaje przezroczyste dla oka, nie dla kul).
+  ramp.bullets = false;
   const rx = ramp.rotation.x;
   const normal = { y: Math.cos(rx), z: Math.sin(rx) };
   const centre = {
@@ -175,6 +178,7 @@ function escalator(k, x, yLow, zLow, zHigh) {
       rotation: { ...ramp.rotation },
       material: 'metal',
       visible: false,
+      bullets: false,
     });
   for (const [end, direction] of [
     [from, -1],
@@ -185,60 +189,73 @@ function escalator(k, x, yLow, zLow, zHigh) {
       box(k, x + side * 1.1, end.y + 0.48, z, 0.2, 0.96, 0.6, 'metal', {
         visible: false,
         walkable: false,
+        bullets: false,
       });
   }
   deco(
     k,
     'mall_escalator',
     x,
-    yLow,
+    // Płyty grzebieni leżą tuż nad posadzką, żeby nie migotały.
+    yLow + 0.006,
     (zLow + zHigh) / 2,
     zHigh < zLow ? 0 : Math.PI,
   );
 }
 
-/** Bieg schodów z wypełnionym spodem (kolumny co 0,5 m ukryte w płycie), bez ukośnego, ciemnego pustego klina. */
+/** Bieg schodów ze stopniami do pełnej posadzki, bez ukośnego, ciemnego pustego klina pod spodem. */
 function closedFlight(k, x, from, to, base) {
   const run = Math.abs(to.z - from.z),
-    slope = (to.y - from.y) / (to.z - from.z);
-  const {
-    blocks: [ramp],
-  } = k.p.ramp({
-    from: vec(x, from.y, from.z),
-    to: vec(x, to.y, to.z),
-    width: 2,
-    material: 'mtr_rubber',
-  });
-  const rx = ramp.rotation.x;
+    dir = Math.sign(to.z - from.z),
+    rise = to.y - from.y;
+  const count = Math.round(rise / STEP_RISE);
+  const depth = run / count,
+    stepRise = rise / count;
+  for (let i = 0; i < count; i++) {
+    const top = from.y + stepRise * (i + 1),
+      z = from.z + dir * depth * (i + 0.5);
+    box(k, x, top - STEP_SLAB / 2, z, 2, STEP_SLAB, depth, 'mtr_rubber', {
+      walkable: true,
+    });
+    // Jasna krawędź: stopień widać też z góry i w półmroku klatki.
+    box(
+      k,
+      x,
+      top - 0.031,
+      z - dir * (depth / 2 + 0.004),
+      1.94,
+      0.06,
+      0.02,
+      'hivis',
+      // Chodliwa i 1 mm pod wierzchem stopnia: inaczej nawigacja widzi w niej przeszkodę.
+      { walkable: true },
+    );
+    if (top - STEP_SLAB - base > 0.05)
+      box(
+        k,
+        x,
+        (top - STEP_SLAB + base) / 2,
+        z,
+        1.98,
+        top - STEP_SLAB - base,
+        depth,
+        SLAT,
+        { walkable: false },
+      );
+  }
+  const rx = -dir * Math.atan2(rise, run);
   const railHeight = 1.1;
   const side = Math.abs(x) === 17 ? Math.sign(x) : -Math.sign(x);
   k.arena.block({
-    size: vec(0.12, railHeight, ramp.size.z),
+    size: vec(0.12, railHeight, Math.hypot(run, rise)),
     position: vec(
       x - side * 0.94,
       (from.y + to.y) / 2 + (Math.cos(rx) * railHeight) / 2,
       (from.z + to.z) / 2 + (Math.sin(rx) * railHeight) / 2,
     ),
-    rotation: { ...ramp.rotation },
+    rotation: vec(rx, 0, 0),
     material: 'glass_clear',
   });
-  const n = Math.ceil(run / FILL_STEP);
-  const dz = (to.z - from.z) / n;
-  for (let i = 0; i < n; i++) {
-    const zc = from.z + dz * (i + 0.5);
-    const edgeLow = Math.min(
-      from.y + slope * (zc - Math.abs(dz) / 2 - from.z),
-      from.y + slope * (zc + Math.abs(dz) / 2 - from.z),
-    );
-    const top = edgeLow - 0.4 + FILL_LIFT;
-    if (top - base < 0.05) continue;
-    k.arena.block({
-      size: vec(1.98, top - base, Math.abs(dz)),
-      position: vec(x, (top + base) / 2, zc),
-      material: SLAT,
-      walkable: false,
-    });
-  }
 }
 
 function stairwell(k, s) {

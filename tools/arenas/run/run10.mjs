@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 import { createCtx, furnish, reach, ZONES } from './_run10Zones.mjs';
 import { CRANE, dress, shots } from './_run10Dress.mjs';
 export { shots } from './_run10Dress.mjs';
@@ -187,6 +188,7 @@ export default function generate() {
       },
     ],
   });
+  snapToWalls(k);
   k.finish({
     points: [
       ['A', 0, 0, 3],

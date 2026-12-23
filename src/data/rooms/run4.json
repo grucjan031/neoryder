@@ -61,7 +61,7 @@
   },
   "auditIgnore": [
     {
-      "path": "blocks[890]",
+      "path": "blocks[889]",
       "reason": "Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.",
       "rule": "modelInPassage"
     }
@@ -8978,7 +8978,7 @@
       "position": {
         "x": 5.4,
         "y": 0.475,
-        "z": 28.75
+        "z": 29.270000000000003
       },
       "rotation": {
         "x": 0,
@@ -9194,7 +9194,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": 8.9,
+        "x": 9.11,
         "y": 0.475,
         "z": 17.2
       },
@@ -10949,7 +10949,7 @@
       "position": {
         "x": -20.2,
         "y": 0.775,
-        "z": 29
+        "z": 29.37
       },
       "rotation": {
         "x": 0,
@@ -10969,7 +10969,7 @@
       "position": {
         "x": -14.2,
         "y": 0.775,
-        "z": 29
+        "z": 29.37
       },
       "rotation": {
         "x": 0,
@@ -11260,7 +11260,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": -10.8,
+        "x": -10.584999999999999,
         "y": 1.05,
         "z": 28
       },
@@ -12488,26 +12488,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 11.2,
-        "y": 1.05,
-        "z": 5.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": 13.9,
@@ -12532,7 +12512,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": 14.25,
+        "x": 14.010000000000002,
         "y": 1.05,
         "z": 12.8
       },
@@ -12552,7 +12532,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": 14.25,
+        "x": 14.010000000000002,
         "y": 1.05,
         "z": 15.2
       },
@@ -12627,7 +12607,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": 11.2,
+        "x": 10.584999999999999,
         "y": 1.05,
         "z": 27.8
       },
@@ -12722,7 +12702,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": 28.6,
+        "x": 29.270000000000003,
         "y": 0.475,
         "z": 14.2
       },
@@ -14809,9 +14789,9 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": -13.5,
+        "x": -28.2,
         "y": 5.85,
-        "z": -10.8
+        "z": -11.415000000000001
       },
       "size": {
         "x": 1.8,
@@ -15519,7 +15499,7 @@
       "position": {
         "x": -25,
         "y": 5.8,
-        "z": -23
+        "z": -23.387833333333333
       },
       "size": {
         "x": 1.014,
@@ -15534,7 +15514,7 @@
       "position": {
         "x": -26.5,
         "y": 5.8,
-        "z": -23
+        "z": -23.387833333333333
       },
       "size": {
         "x": 1.014,
@@ -16244,7 +16224,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": -22.8,
+        "x": -23.535,
         "y": 10.65,
         "z": -18.5
       },
@@ -16560,7 +16540,7 @@
       "position": {
         "x": -8.6,
         "y": 10.375,
-        "z": -26.8
+        "z": -27.365
       },
       "size": {
         "x": 1.4,
@@ -16575,7 +16555,7 @@
       "position": {
         "x": 8.6,
         "y": 10.25,
-        "z": -26.8
+        "z": -27.365
       },
       "size": {
         "x": 1.6,
@@ -16700,7 +16680,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": 22.8,
+        "x": 23.535,
         "y": 10.65,
         "z": -18.5
       },
@@ -17162,9 +17142,9 @@
       "material": "metal",
       "model": "lab_classified_cabinet",
       "position": {
-        "x": -11.2,
+        "x": -11.7,
         "y": 10.7,
-        "z": -29.2
+        "z": -28.635
       },
       "rotation": {
         "x": 0,
@@ -17460,7 +17440,7 @@
       "position": {
         "x": 21.15,
         "y": 10.7,
-        "z": -41.3
+        "z": -41.37
       },
       "size": {
         "x": 1.6,
@@ -17834,7 +17814,7 @@
     {
       "material": "metal",
       "position": {
-        "x": -27.5,
+        "x": -25.75,
         "y": 6.415,
         "z": -11.474
       },
@@ -17842,21 +17822,6 @@
         "x": 2.94,
         "y": 3.23,
         "z": 0.642
-      },
-      "visible": false,
-      "walkable": false
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -24.1,
-        "y": 6.4,
-        "z": -11.635
-      },
-      "size": {
-        "x": 2.92,
-        "y": 3.2,
-        "z": 0.32
       },
       "visible": false,
       "walkable": false
@@ -21321,16 +21286,7 @@
     {
       "model": "run4_wall_library",
       "position": {
-        "x": -27.5,
-        "y": 4.8,
-        "z": -11.795
-      },
-      "yaw": 0
-    },
-    {
-      "model": "run4_wall_trophy",
-      "position": {
-        "x": -24.1,
+        "x": -25.75,
         "y": 4.8,
         "z": -11.795
       },
@@ -21450,15 +21406,6 @@
         "x": -9.8,
         "y": 1.2,
         "z": 17
-      },
-      "yaw": 1.5707963267948966
-    },
-    {
-      "model": "off_whiteboard_wall",
-      "position": {
-        "x": 10.2,
-        "y": 1.05,
-        "z": 27.5
       },
       "yaw": 1.5707963267948966
     },
@@ -22292,12 +22239,12 @@
       "kind": "neon",
       "position": {
         "x": 0,
-        "y": 4.02,
+        "y": 3.94,
         "z": -12.05
       },
       "size": {
-        "h": 1.2,
-        "w": 2.4
+        "h": 0.88,
+        "w": 1.76
       },
       "texture": "off_elevator_sign",
       "tint": "#ffffff",
@@ -22308,12 +22255,12 @@
       "kind": "neon",
       "position": {
         "x": -2.95,
-        "y": 4.02,
+        "y": 3.94,
         "z": -12.05
       },
       "size": {
-        "h": 1.025,
-        "w": 2.05
+        "h": 0.88,
+        "w": 1.76
       },
       "texture": "off_floor_60",
       "tint": "#ffffff",
@@ -22324,12 +22271,12 @@
       "kind": "neon",
       "position": {
         "x": 0,
-        "y": 8.82,
+        "y": 8.74,
         "z": -12.05
       },
       "size": {
-        "h": 1.2,
-        "w": 2.4
+        "h": 0.88,
+        "w": 1.76
       },
       "texture": "off_elevator_sign",
       "tint": "#ffffff",
@@ -22340,12 +22287,12 @@
       "kind": "neon",
       "position": {
         "x": -2.95,
-        "y": 8.82,
+        "y": 8.74,
         "z": -12.05
       },
       "size": {
-        "h": 1.025,
-        "w": 2.05
+        "h": 0.88,
+        "w": 1.76
       },
       "texture": "off_floor_61",
       "tint": "#ffffff",
@@ -22548,12 +22495,12 @@
       "kind": "neon",
       "position": {
         "x": -9.77,
-        "y": 9,
+        "y": 8.8,
         "z": -19
       },
       "size": {
-        "h": 1.1,
-        "w": 2.2
+        "h": 0.75,
+        "w": 1.5
       },
       "texture": "off_sky_lounge",
       "tint": "#ffffff",
@@ -22564,12 +22511,12 @@
       "kind": "neon",
       "position": {
         "x": 9.77,
-        "y": 9,
+        "y": 8.8,
         "z": -19
       },
       "size": {
-        "h": 1.1,
-        "w": 2.2
+        "h": 0.75,
+        "w": 1.5
       },
       "texture": "off_it_repro",
       "tint": "#ffffff",

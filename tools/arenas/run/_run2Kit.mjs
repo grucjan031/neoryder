@@ -139,6 +139,24 @@ export function deco(k, model, x, y, z, yaw = 0) {
   return k.deco(model, x, y, z, yaw);
 }
 
+/** Szafka bezpieczeństwa na ścianie lub słupie; bryła zatrzymuje gracza przed wejściem w model. */
+export function securityFixture(k, x, y, z, yaw) {
+  const d = dims('mall_security_fixture');
+  const sideways = Math.abs(Math.sin(yaw)) > 0.5;
+  deco(k, 'mall_security_fixture', x, y, z, yaw);
+  box(
+    k,
+    x + Math.sin(yaw) * d.cz,
+    y + d.y0 + d.h / 2,
+    z + Math.cos(yaw) * d.cz,
+    sideways ? d.d : d.w,
+    d.h,
+    sideways ? d.w : d.d,
+    'metal',
+    { visible: false, walkable: false },
+  );
+}
+
 /**
  * Szklana balustrada na odcinku [a, b] wzdłuż osi (`x`: z = at; `z`: x = at).
  * Pełne moduły 4 m to model `mall_glass_rail`; reszta to tafla `glass_clear` z poręczą i cokołem.
