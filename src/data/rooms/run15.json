@@ -3635,6 +3635,119 @@
       "walkable": false
     },
     {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": -13.7
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": -11.85
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": -8.15
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": -6.3
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 1.77,
+        "z": -10
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 3.4000000000000004,
+        "z": -10
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 19.67,
+        "y": 3.33,
+        "z": -10
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 14.4,
+        "y": 1,
+        "z": -12.9
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.1,
+        "z": 0.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
       "ceiling": true,
       "material": "dc_black_lacquer",
       "position": {
@@ -3881,6 +3994,119 @@
         "y": 3.6,
         "z": 8
       },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": -4.7
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": -2.85
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": 0.8500000000000001
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": 2.7
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 1.77,
+        "z": -1
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 3.4000000000000004,
+        "z": -1
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 19.67,
+        "y": 3.33,
+        "z": -1
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 14.4,
+        "y": 1,
+        "z": -3.9
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.1,
+        "z": 0.8
+      },
+      "visible": false,
       "walkable": false
     },
     {
@@ -4133,6 +4359,119 @@
       "walkable": false
     },
     {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": 4.3
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": 6.15
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": 9.85
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 2.25,
+        "z": 11.7
+      },
+      "size": {
+        "x": 0.06,
+        "y": 3.6,
+        "z": 0.09
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 1.77,
+        "z": 8
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "vlt_brass",
+      "position": {
+        "x": 19.67,
+        "y": 3.4000000000000004,
+        "z": 8
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 19.67,
+        "y": 3.33,
+        "z": 8
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 7.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 14.4,
+        "y": 1,
+        "z": 5.1
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.1,
+        "z": 0.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
       "ceiling": true,
       "material": "dc_black_lacquer",
       "position": {
@@ -4335,6 +4674,62 @@
         "z": 0.5
       },
       "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 16.6,
+        "y": 2.1,
+        "z": 3.09
+      },
+      "size": {
+        "x": 4,
+        "y": 3.3,
+        "z": 0.52
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "dc_black_lacquer",
+      "position": {
+        "x": 16.2,
+        "y": 0.97,
+        "z": 1.95
+      },
+      "size": {
+        "x": 2.8,
+        "y": 1.04,
+        "z": 0.5
+      }
+    },
+    {
+      "material": "res_nero_marble",
+      "position": {
+        "x": 16.2,
+        "y": 1.52,
+        "z": 1.95
+      },
+      "size": {
+        "x": 3,
+        "y": 0.06,
+        "z": 0.66
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 16.2,
+        "y": 0.5700000000000001,
+        "z": 1.69
+      },
+      "size": {
+        "x": 2.8,
+        "y": 0.04,
+        "z": 0.02
+      },
       "walkable": false
     },
     {
@@ -5166,6 +5561,180 @@
         "z": 0.58
       },
       "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 15.1,
+        "y": 1.215,
+        "z": -25.76
+      },
+      "size": {
+        "x": 4,
+        "y": 2.43,
+        "z": 0.42
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 10.48,
+        "y": 1.1,
+        "z": -22
+      },
+      "size": {
+        "x": 0.6,
+        "y": 2.2,
+        "z": 2.42
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.05,
+        "y": 1.05,
+        "z": -20.1
+      },
+      "size": {
+        "x": 1.4,
+        "y": 2.1,
+        "z": 0.86
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 10.75,
+        "y": 1.2,
+        "z": -25.4
+      },
+      "size": {
+        "x": 1.2,
+        "y": 2.4,
+        "z": 1.2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 14.6,
+        "y": 0.53,
+        "z": -22.6
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.06,
+        "z": 0.7
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "dc_black_lacquer",
+      "position": {
+        "x": 15,
+        "y": 0.6,
+        "z": -25.97
+      },
+      "size": {
+        "x": 9.7,
+        "y": 1.2,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 15,
+        "y": 1.22,
+        "z": -25.97
+      },
+      "size": {
+        "x": 9.719999999999999,
+        "y": 0.05,
+        "z": 0.07
+      },
+      "walkable": false
+    },
+    {
+      "material": "dc_black_lacquer",
+      "position": {
+        "x": 19.97,
+        "y": 0.6,
+        "z": -22.75
+      },
+      "size": {
+        "x": 0.05,
+        "y": 1.2,
+        "z": 6.2
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 19.97,
+        "y": 1.22,
+        "z": -22.75
+      },
+      "size": {
+        "x": 0.07,
+        "y": 0.05,
+        "z": 6.22
+      },
+      "walkable": false
+    },
+    {
+      "material": "dc_black_lacquer",
+      "position": {
+        "x": 10.18,
+        "y": 0.6,
+        "z": -22.75
+      },
+      "size": {
+        "x": 0.05,
+        "y": 1.2,
+        "z": 6.2
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 10.18,
+        "y": 1.22,
+        "z": -22.75
+      },
+      "size": {
+        "x": 0.07,
+        "y": 0.05,
+        "z": 6.22
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "light_panel",
+      "position": {
+        "x": 15,
+        "y": 4.16,
+        "z": -21.8
+      },
+      "size": {
+        "x": 3.6,
+        "y": 0.06,
+        "z": 0.24
+      },
       "walkable": false
     },
     {
@@ -6419,6 +6988,15 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "dc_cocktail_table",
+      "position": {
+        "x": 14.4,
+        "y": 0.45,
+        "z": -12.9
+      },
+      "yaw": 0
+    },
+    {
       "model": "dc_sofa_u",
       "position": {
         "x": 18.3,
@@ -6473,6 +7051,15 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "dc_cocktail_table",
+      "position": {
+        "x": 14.4,
+        "y": 0.45,
+        "z": -3.9
+      },
+      "yaw": 0
+    },
+    {
       "model": "dc_sofa_u",
       "position": {
         "x": 18.3,
@@ -6525,6 +7112,15 @@
         "z": 0.8999999999999999
       },
       "yaw": 1.5707963267948966
+    },
+    {
+      "model": "dc_cocktail_table",
+      "position": {
+        "x": 14.4,
+        "y": 0.45,
+        "z": 5.1
+      },
+      "yaw": 0
     },
     {
       "model": "dc_sofa_u",
@@ -6664,6 +7260,51 @@
         "z": -5.74
       },
       "yaw": 3.141592653589793
+    },
+    {
+      "model": "dc_back_bar",
+      "position": {
+        "x": 16.6,
+        "y": 0.45,
+        "z": 3.09
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "dc_bar_clutter",
+      "position": {
+        "x": 16.6,
+        "y": 1.55,
+        "z": 1.95
+      },
+      "yaw": 0
+    },
+    {
+      "model": "dc_bar_stool",
+      "position": {
+        "x": 15.3,
+        "y": 0.45,
+        "z": 1.35
+      },
+      "yaw": 0
+    },
+    {
+      "model": "dc_bar_stool",
+      "position": {
+        "x": 16.2,
+        "y": 0.45,
+        "z": 1.35
+      },
+      "yaw": 0
+    },
+    {
+      "model": "dc_bar_stool",
+      "position": {
+        "x": 17.1,
+        "y": 0.45,
+        "z": 1.35
+      },
+      "yaw": 0
     },
     {
       "model": "dc_cloak_rack",
@@ -6898,6 +7539,88 @@
         "z": -19.95
       },
       "yaw": 3.141592653589793
+    },
+    {
+      "model": "dc_bottle_shelf",
+      "position": {
+        "x": 15.1,
+        "y": 0,
+        "z": -25.76
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": {
+        "x": 10.48,
+        "y": 0,
+        "z": -22
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "kz_tool_wall",
+      "position": {
+        "x": 18,
+        "y": 1.35,
+        "z": -19.89
+      },
+      "scale": 0.9,
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "brk_fridge",
+      "position": {
+        "x": 17.05,
+        "y": 0,
+        "z": -20.1
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "dc_speaker",
+      "position": {
+        "x": 10.75,
+        "y": 0,
+        "z": -25.4
+      },
+      "yaw": 0.6
+    },
+    {
+      "model": "trm_floor_frame",
+      "position": {
+        "x": 14.6,
+        "y": 0.004,
+        "z": -22.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_tool_cart",
+      "position": {
+        "x": 14.6,
+        "y": 0,
+        "z": -22.6
+      },
+      "yaw": 0.5
+    },
+    {
+      "model": "trm_duct",
+      "position": {
+        "x": 13,
+        "y": 4.2,
+        "z": -23.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_duct",
+      "position": {
+        "x": 17,
+        "y": 4.2,
+        "z": -23.6
+      },
+      "yaw": 0
     },
     {
       "model": "dc_flight_case",
@@ -7466,6 +8189,24 @@
     {
       "color": "#fff1d6",
       "floorY": 0.45,
+      "groundGlow": false,
+      "intensity": 13,
+      "position": {
+        "x": 16.2,
+        "y": 2.75,
+        "z": 1.5
+      },
+      "range": 5.5,
+      "visibleFrom": {
+        "x0": 8,
+        "x1": 20,
+        "z0": -7,
+        "z1": 5
+      }
+    },
+    {
+      "color": "#fff1d6",
+      "floorY": 0.45,
       "groundGlow": true,
       "intensity": 30,
       "position": {
@@ -7554,13 +8295,13 @@
       "range": 9
     },
     {
-      "color": "#ffae1a",
+      "color": "#fff1d6",
       "floorY": 0,
-      "intensity": 24,
+      "intensity": 30,
       "position": {
         "x": 15,
         "y": 2.8,
-        "z": -22.6
+        "z": -21.8
       },
       "range": 9
     },

@@ -615,7 +615,7 @@ function cloakRack() {
 /** Żyrandol loży: dziewięć szklanych rur na mosiężnej tarczy; zaczep u góry. */
 function vipLamp() {
   const k = kit();
-  k.cyl(BRASS, 0, -0.03, 0, 0.42, 0.06, {}, 28);
+  k.cyl(DARK, 0, -0.03, 0, 0.42, 0.06, {}, 28);
   for (let i = 0; i < 7; i++) {
     const a = i * 2.4,
       r = i ? 0.14 + i * 0.03 : 0;
