@@ -31,7 +31,11 @@
     "echoBell": "Cut the Echo Bell loose",
     "echoStone": "Wake the Stone",
     "thirdRail": "Energize the third rail",
-    "vending": "Shake the vending machine"
+    "vending": "Shake the vending machine",
+    "nightShow": "Start the night show",
+    "nightShowOff": "End the night show",
+    "coldFlush": "Flush the cold filter water",
+    "choir": "Play the choir at full volume"
   },
   "messages": {
     "supply": "Stash found",

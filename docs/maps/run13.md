@@ -243,3 +243,25 @@ Audyt po poprawkach: `node tools/levels/mapAudit.mjs run11 run13` bez błędów 
 ## Przegląd wizualny (2026-12-04)
 
 Zrzuty `tools/screens/mapInspector.mjs --shots-only` (7 arkuszy 2×2, oś główna `z = 30 … 6,8`; `artifacts/qa1204/before/run13/`). Skały, rośliny i fauna zbiorników mieszczą się w szybach, stoją na piasku i mają naturalną skalę; nie widać z-fightingu, dziur ani rozciągniętych szyldów. Szkielet wieloryba i dźwigary stropu bez przenikań. Poprawek nie było. Poza kadrem zostały boczne alkowy (nie ma ich na osi głównej).
+
+## Dopracowanie z 23 XII 2026
+
+Ocena przed: 8,7. Ocena po: **9**.
+
+- Motyw `nereida` i ściany `oc_wall` (morskie płytki) zamiast prawie czarnych paneli.
+- Pilastry przy portalu przesunięte: nie zasłaniają już tablicy „Strażnik głębin”.
+- Mural przekroju oceanu na ścianie wejścia, pluszowe ryby na półkach sklepiku, ciemniejsze światło kas.
+
+Mural: `python tools/textures/run11life.py <katalog z obrazami>`.
+
+### Mechanizmy
+
+| Id           | Wyzwalacz                                              | Skutek                                                                 |
+| ------------ | ------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `night-show` | przycisk na ladzie kasy (−6,85; 29,6)                  | gasi i zapala hol; zgaszenie ogłusza wrogów, świecą tylko akwaria      |
+| `cold-flush` | zawory na szafach filtrów (−1,35; 2,6) i (−1,6; −24,6) | mróz w tunelu od z −17,5 do −4,5 przez 6 s; odnawia się 20 s           |
+| `gift-shop`  | środkowa półka sklepiku (8,9; 34,7)                    | jednorazowy zapas zdrowia i energii                                    |
+
+### Słabe miejsca
+
+Tunel jest prosty i ma tylko trzy osłony; ciemna guma posadzki zostaje, żeby świeciły zbiorniki.
