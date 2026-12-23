@@ -742,7 +742,8 @@ function citymon(k) {
     pattern: 'pulse',
     strength: 0.2,
   });
-  for (const x of [-26, -14]) npc(k, 'cmdOperator', x, YB, -16.6, PI);
+  npc(k, 'cmdOperator', -26, YB, -14.1, PI); // przed stołem, nie w blacie
+  npc(k, 'cmdOperator', -14, YB, -16.6, PI);
   npc(k, 'cmdOfficer', -17.6, YB, -11.4, Q);
 }
 
@@ -777,7 +778,7 @@ function servers(k) {
     strength: 0.35,
   });
   k.fx('steam', -29, YB + 0.4, -6.4, 0.3);
-  npc(k, 'cmdOperator', -17, YB, 0.2, PI);
+  npc(k, 'cmdOperator', -17, YB, 1.3, PI);
 }
 
 function comms(k) {

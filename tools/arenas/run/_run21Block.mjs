@@ -714,7 +714,7 @@ function residents(k) {
     ['dead', 8.6, 4.5, 2.5],
     ['dead', 10.15, 7.05, 0.4],
     ['cowering', 6.8, -6.9, 2.8],
-    ['cowering', -8.8, 6.4, 1.8],
+    ['cowering', -10.6, 6.3, 1.8],
     ['cowering', -6.6, 6.5, -1.5],
     ['cowering', -9.2, 2.1, -0.8],
     ['cowering', 7.1, 7.5, -2.5],

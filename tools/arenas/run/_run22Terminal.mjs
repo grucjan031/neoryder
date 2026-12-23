@@ -583,7 +583,7 @@ function control(k) {
   accent(k, 'control', 'green', -5, 16.7, 0);
   worker(k, 'terminalWorker', -5, 13.1, 0.1);
   worker(k, 'terminalWorker', -6.5, 20.4, PI);
-  worker(k, 'terminalWorker', 3.6, 15.3, 2.5);
+  worker(k, 'terminalWorker', 3.4, 16.2, 2.5);
 }
 
 /* ───────────── magazyn sprzętu ───────────── */
@@ -722,7 +722,7 @@ function checkpoint(k) {
     [-14.2, 19.2],
   ]);
   accent(k, 'checkpoint', 'blue', -18, 16.5, 0);
-  worker(k, 'terminalGuard', -13.6, 12.2, -Q);
+  worker(k, 'terminalGuard', -14.3, 13.2, -Q);
   worker(k, 'terminalGuard', -19.6, 17.6, 0.6);
 }
 
@@ -774,7 +774,7 @@ function operators(k) {
     [-14.6, 8.6],
   ]);
   accent(k, 'operators', 'green', -14.4, 3.4, Q);
-  worker(k, 'terminalWorker', -15.8, 5.2, -Q);
+  worker(k, 'terminalWorker', -15.6, 4.0, -Q);
   worker(k, 'terminalWorker', -20.2, 2, 1.2);
 }
 

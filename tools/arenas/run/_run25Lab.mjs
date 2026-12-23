@@ -362,7 +362,7 @@ function quarantine(k) {
   hang(k, 20, 13, H, 0.5);
   for (const x of [18.6, 25.4]) alarm(k, x, H - 0.3, 14);
   alarm(k, 22, H - 0.3, 18);
-  npc(k, 'scientist', 19.4, 18.6, Q, 'dead');
+  npc(k, 'scientist', 19.4, 17.4, Q, 'dead');
   npc(k, 'scientist', 26.6, 10.4, -2.4, 'cowering');
 }
 

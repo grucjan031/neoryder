@@ -30,6 +30,15 @@ Stan pracy z grudnia 2026. Gałąź `bugi-map-b`, worktree `neoryder-mapy-c`. Ma
 | run26 | radar w stropie (−10,2, −19,4) i za ścianą monitorów (−26, −5,8), napis za okładziną (−22, 3,9), ekran za szafą (9,8, 9,4), gablota w ścianie (29,6, 21), kubki i lampa nad blatem |
 | run27 | brak tekstury dokumentu (−12, −9,8), graffiti za zabitymi oknami, sigile za gobelinami, neon na gobelinie, łaty desek na plakatach, płaty tapety za regałami, naczynia do 0,28 m nad blatem, lampa nad pulpitem 0,47 m, wiszące oprawy bez kabla |
 
+Postacie i punkty: mieszkaniec run21, trzej pracownicy run22, badacz run25 i dwaj operatorzy run26 stali w bryłach mebli → przestawieni; spawny run22 (20, 0) i run26 (22, −3) odsunięte od mebli; kryjówki run27 wyjęte ze ścian.
+
+## Stan końcowy audytu
+
+`map:qa` 0 błędów na 14 mapach. Bez uwag powyżej 0,66 m dla ciała i 0,3 m dla kul: run21, run22, run26, run27. Zostaje:
+
+- run14 `pr_tower` i run18 `wh_walker`, `brk_apc`, `brk_arming_gantry`, run24 `run24_cage`, `run24_stair`: uproszczony kształt pocisków (`src/world/decorShapes.json`) różni się od siatki o 0,1–0,4 m, a na `brk_apc` audyt podał raz 1,44 m (2 trafienia).
+- Miejsca niedostępne dla nawigacji wrogów: run20 (9, −10) i (17, −7) na piętrze 7,2 m, run24 (29, −4,5), run23 (−12, 1) — po kilka komórek 0,5 m.
+
 ## Świadome wyjątki
 
 - Drobiazgi do ok. 0,6 m, przedmioty na blatach, liście, zasłony, folie, siatki i płaskie elementy ścienne cieńsze niż 0,25 m nie mają kolizji.
