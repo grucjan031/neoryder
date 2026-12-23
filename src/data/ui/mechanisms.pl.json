@@ -35,7 +35,9 @@
     "shock": "Uruchom impuls defibrylatora",
     "anomaly": "Przeciąż klatkę anomalii",
     "echoBell": "Zerwij linę Dzwonu Echa",
-    "echoStone": "Obudź Kamień"
+    "echoStone": "Obudź Kamień",
+    "craneHook": "Zwolnij hak suwnicy",
+    "wakeMoth": "Obudź Ćmę"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

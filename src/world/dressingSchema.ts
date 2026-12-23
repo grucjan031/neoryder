@@ -213,6 +213,8 @@ export const BLOCK_MATERIALS = [
   'lux_wood_floor',
   'lux_wall_fabric',
   'run24_wallpaper',
+  'run10_green',
+  'run10_lime',
   'run5_ceiling',
   'run5_wall_violet',
   'run5_wall_night',

@@ -74,14 +74,22 @@ function cut(a, b, gaps) {
 /**
  * Jedna ściana hali. `axis` = 'x' (biegnie wzdłuż X na z = at) albo 'z'.
  * `side`: kierunek do wnętrza hali (+1 / −1). `holes`: [od, do, wysokość] przejść od posadzki.
- * Dolne 2,2 m to beton, wyżej naprzemiennie blacha falista i rdza w modułach 3 m, żebra co 6 m.
+ * Dolne 2,2 m to malowana cegła, wyżej naprzemiennie cegła i blacha falista w modułach 6 m, żebra co 6 m.
  */
-export function hallWall(k, axis, at, side, holes = [], { skipRibs = [], trimGaps = [] } = {}) {
+export function hallWall(
+  k,
+  axis,
+  at,
+  side,
+  holes = [],
+  { skipRibs = [], trimGaps = [] } = {},
+) {
   const a = axis === 'x' ? X0 : Z0,
     b = axis === 'x' ? X1 : Z1;
   const put = (lo, hi, y0, y1, material, depth = WALL_T, off = 0) => {
     const c = at + side * (depth / 2 + off);
-    if (axis === 'x') span(k, lo, hi, y0, y1, c - depth / 2, c + depth / 2, material);
+    if (axis === 'x')
+      span(k, lo, hi, y0, y1, c - depth / 2, c + depth / 2, material);
     else span(k, c - depth / 2, c + depth / 2, y0, y1, lo, hi, material);
   };
   const door = holes.map(([lo, hi]) => [lo, hi]);
@@ -90,16 +98,17 @@ export function hallWall(k, axis, at, side, holes = [], { skipRibs = [], trimGap
   for (let i = 0; i < n; i++) {
     const lo = a + i * 6,
       hi = lo + 6;
-    const material = (i + (Math.round(at) > 0 ? 1 : 0)) % 2 ? 'rust' : 'corrugated';
+    const material =
+      (i + (Math.round(at) > 0 ? 1 : 0)) % 2 ? 'run10_lime' : 'corrugated';
     for (const [s0, s1] of cut(lo, hi, door)) {
-      put(s0, s1, 0, 2.2, 'smog_soot_wall');
+      put(s0, s1, 0, 2.2, 'run10_green');
       put(s0, s1, 2.2, 13, material);
     }
     for (const [g0, g1, h] of holes)
       if (g1 > lo && g0 < hi) {
         const s0 = Math.max(g0, lo),
           s1 = Math.min(g1, hi);
-        if (h < 2.2) put(s0, s1, h, 2.2, 'smog_soot_wall');
+        if (h < 2.2) put(s0, s1, h, 2.2, 'run10_green');
         put(s0, s1, Math.max(h, 2.2), 13, material);
       }
   }
@@ -140,16 +149,42 @@ export function roof(k) {
     const zlo = zs[i - 1],
       zhi = zs[i],
       mid = (zlo + zhi) / 2;
-    const gaps = holes.filter((h) => h[2] < mid && h[3] > mid).map((h) => [h[0], h[1]]);
+    const gaps = holes
+      .filter((h) => h[2] < mid && h[3] > mid)
+      .map((h) => [h[0], h[1]]);
     for (const [lo, hi] of cut(X0, X1, gaps))
       ceilingSlab(k, R(lo, hi, zlo, zhi), ROOF_Y, 'roof_tar', 0.25);
   }
   // Krawędzie otworów: zgięta blacha i obrzeże.
   for (const [x0, x1, z0, z1] of holes) {
-    span(k, x0 - 0.15, x1 + 0.15, ROOF_Y - 0.12, ROOF_Y, z0 - 0.15, z0, 'rust', { ceiling: true });
-    span(k, x0 - 0.15, x1 + 0.15, ROOF_Y - 0.12, ROOF_Y, z1, z1 + 0.15, 'rust', { ceiling: true });
-    span(k, x0 - 0.15, x0, ROOF_Y - 0.12, ROOF_Y, z0, z1, 'rust', { ceiling: true });
-    span(k, x1, x1 + 0.15, ROOF_Y - 0.12, ROOF_Y, z0, z1, 'rust', { ceiling: true });
+    span(
+      k,
+      x0 - 0.15,
+      x1 + 0.15,
+      ROOF_Y - 0.12,
+      ROOF_Y,
+      z0 - 0.15,
+      z0,
+      'rust',
+      { ceiling: true },
+    );
+    span(
+      k,
+      x0 - 0.15,
+      x1 + 0.15,
+      ROOF_Y - 0.12,
+      ROOF_Y,
+      z1,
+      z1 + 0.15,
+      'rust',
+      { ceiling: true },
+    );
+    span(k, x0 - 0.15, x0, ROOF_Y - 0.12, ROOF_Y, z0, z1, 'rust', {
+      ceiling: true,
+    });
+    span(k, x1, x1 + 0.15, ROOF_Y - 0.12, ROOF_Y, z0, z1, 'rust', {
+      ceiling: true,
+    });
   }
 }
 
@@ -180,7 +215,17 @@ export function truss(k, z, opts = {}) {
  */
 export function stairsSolid(
   k,
-  { x, z, dx = 0, dz = 0, width, top, material = 'tread_plate', rise = 0.21, guards = [] },
+  {
+    x,
+    z,
+    dx = 0,
+    dz = 0,
+    width,
+    top,
+    material = 'tread_plate',
+    rise = 0.21,
+    guards = [],
+  },
 ) {
   const count = Math.ceil(top / rise);
   const stepH = top / count;
@@ -210,13 +255,33 @@ export function stairsSolid(
     const edgeZ = z + dx * (width / 2 - 0.06) * side;
     const angle = Math.atan2(top, run);
     const railLength = Math.hypot(run, top);
-    for (const [height, thickness] of [[1.03, 0.07], [0.48, 0.24]])
-      box(k, edgeX + dx * run / 2, top / 2 + height, edgeZ + dz * run / 2,
-        dx ? railLength : 0.07, thickness, dz ? railLength : 0.07, 'trim',
-        { rotation: vec(-dz * angle, 0, dx * angle) });
+    for (const [height, thickness] of [
+      [1.03, 0.07],
+      [0.48, 0.24],
+    ])
+      box(
+        k,
+        edgeX + (dx * run) / 2,
+        top / 2 + height,
+        edgeZ + (dz * run) / 2,
+        dx ? railLength : 0.07,
+        thickness,
+        dz ? railLength : 0.07,
+        'trim',
+        { rotation: vec(-dz * angle, 0, dx * angle) },
+      );
     for (let i = 0; i < count; i += 4) {
       const t = (i + 0.5) * depth;
-      box(k, edgeX + dx * t, (i + 1) * stepH + 0.48, edgeZ + dz * t, 0.08, 0.96, 0.08, 'metal');
+      box(
+        k,
+        edgeX + dx * t,
+        (i + 1) * stepH + 0.48,
+        edgeZ + dz * t,
+        0.08,
+        0.96,
+        0.08,
+        'metal',
+      );
     }
   }
   return { run, blocks, count };

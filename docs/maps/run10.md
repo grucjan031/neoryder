@@ -14,6 +14,14 @@ Dawny skład wysokiego składowania Kurogane, zamknięty po pożarze i bankructw
 
 Nastrój: **mrok, rdza, ząb czasu.** Lampy pod dachem są rozbite i martwe (część zwisa na jednym kablu). **Jedyne ciepłe światło to ogniska w beczkach i z palet.** Przez trzy dziury w dachu wpada zimny, słaby blask nocy i kapie woda do kałuż. Między ogniskami jest naprawdę ciemno — gracz przechodzi od światła do światła.
 
+### 1.1. Przebudowa z grudnia 2026: „Ćma”
+
+- Znakiem hali jest **Ćma** (`run10_moth`, rozpiętość 11,7 m): mieszkańcy zespawali ją ze znaków drogowych, zębatek i butelek i powiesili nad trzema ogniskami obozu (0; 6). Jej znak wita gracza na plandece nad wejściem (`run10_mural`, z 24,5).
+- Ściany: lamperia ze złuszczonej zielonej cegły (`run10_green`), wyżej bielona cegła (`run10_lime`) na przemian z blachą; motyw `mothDepot`, rzadsza mgła i jaśniejsze tło. Ogniska nadal są jedynymi lampami, ale między nimi widać bryły.
+- Zabudowa ścian: prycza, szafki, rury, palety i ołtarzyki Ćmy (`run10_wall_*`). Drobny złom sprzed ścian ustępuje zabudowie.
+- Mechanizmy: **hak suwnicy** (dźwignia na słupie (10; 24), zrzut palety z silnikiem na przejście (10; 17)), **Ćma pod prądem** (rozdzielnia na słupie (0; 12), iskry na całe obozowisko, odnawia się), **szafka kierownika** na antresoli (zapas).
+- Leżący regał i wrak pomostu mają zejścia dla wrogów (deski, podest), więc nie są bezpiecznymi półkami. Południowy odcinek pomostu kończy się na z = −1,9.
+
 ## 2. Układ
 
 Metry świata. `+X` wschód, `+Z` południe (wejście), `−Z` północ (wyjście). Posadzka `y = 0`. Obrys hali `X ∈ [−30, 30]`, `Z ∈ [−42, 42]` (60 × 84 m, ~5000 m²). Dach 13 m (kratownice na 11–13 m), siatka słupów `wh_hall_column` co 10 m w X (`X = −20, −10, 0, 10, 20`) i co 12 m w Z.

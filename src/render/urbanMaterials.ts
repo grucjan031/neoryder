@@ -201,6 +201,8 @@ const luxuryKinds = [
 
 /** Przebudowa map z XII 2026: własne okładziny run24, run25 (tools/textures/mapA.py). */
 const overhaulTextures = [
+  'run10_green',
+  'run10_lime',
   'run9_tile',
   'run8_wall',
   'run7_wall',

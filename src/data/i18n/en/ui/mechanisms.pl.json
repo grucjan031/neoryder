@@ -35,7 +35,9 @@
     "shock": "Fire the defibrillator pulse",
     "anomaly": "Overload the anomaly cage",
     "echoBell": "Cut the Echo Bell loose",
-    "echoStone": "Wake the Stone"
+    "echoStone": "Wake the Stone",
+    "craneHook": "Release the crane hook",
+    "wakeMoth": "Wake the Moth"
   },
   "messages": {
     "supply": "Stash found",

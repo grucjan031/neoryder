@@ -57,6 +57,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'lanternMarket',
     'luxuryResidence',
     'metroStation',
+    'mothDepot',
     'neonStreet',
     'pulsClub',
     'scrapyard',

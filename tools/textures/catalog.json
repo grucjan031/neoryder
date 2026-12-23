@@ -6612,6 +6612,26 @@
     "set": "mapA"
   },
   {
+    "id": "run10_green",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Zielona lamperia Składu 7 (wycinek run10_brick)",
+    "subject": "Abandoned warehouse wall: old large bricks once painted cream above and bottle green below, paint peeling in big flakes, rain streaks, exposed warm brown brick ",
+    "prompt": "Abandoned warehouse wall: old large bricks once painted cream above and bottle green below, paint peeling in big flakes, rain streaks, exposed warm brown brick patches.",
+    "set": "mapA"
+  },
+  {
+    "id": "run10_lime",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Bielona cegła Składu 7 (wycinek run10_brick)",
+    "subject": "Abandoned warehouse wall: old large bricks once painted cream above and bottle green below, paint peeling in big flakes, rain streaks, exposed warm brown brick ",
+    "prompt": "Abandoned warehouse wall: old large bricks once painted cream above and bottle green below, paint peeling in big flakes, rain streaks, exposed warm brown brick patches.",
+    "set": "mapA"
+  },
+  {
     "id": "run10_mural",
     "category": "posters",
     "width": 1536,

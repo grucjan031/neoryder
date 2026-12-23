@@ -178,9 +178,9 @@ it('wchodzi na antresolę obojgiem schodów i dochodzi do obu końców pomostu',
   reach(point(-16, -27.6, 4.2), point(-29, -17, 4.2));
   reach(point(-29, -12), point(-29, -17, 4.2));
   // Południowy odcinek jest ślepy: wejście tylko schodami od południa.
-  reach(point(-29, 3), point(-29, -2, 4.2));
+  reach(point(-29, 3), point(-29, -1.4, 4.2));
   // Zawalenie: pomiędzy odcinkami nie ma przejścia na wysokości pomostu.
-  const direct = nav.path(point(-29, -17, 4.2), point(-29, -2, 4.2));
+  const direct = nav.path(point(-29, -17, 4.2), point(-29, -1.4, 4.2));
   expect(direct.every((p) => Math.abs(p.y - 4.2) > 0.001 || p.z < -10 || p.z > -4) ).toBe(true);
 });
 it('prowadzi tunelem pod opartym regałem i na leżący regał', () => {
@@ -238,7 +238,7 @@ it('prowadzi kapsułę gracza przez progi, rampy, schody i tunel', async () => {
       [point(-16, -19.2), point(-16, -27.6, 4.2)],
       [point(-4.5, -33), point(-13, -33, 4.2)],
       [point(-29, -9.1), point(-29, -17, 4.2)],
-      [point(-29, 6.7), point(-29, -2, 4.2)],
+      [point(-29, 6.7), point(-29, -1.4, 4.2)],
       [point(-5.2, -14), point(-5.2, -4)],
       [point(-15, -6.6), point(-15, -15, 1.62)],
     ] as const) {

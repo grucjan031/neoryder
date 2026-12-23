@@ -17,12 +17,12 @@
     "gustPeriodS": 11
   },
   "fog": {
-    "color": "#1a2236",
-    "density": 0.065,
+    "color": "#26304c",
+    "density": 0.045,
     "heightM": 3.6,
-    "strength": 0.76,
-    "nearM": 4,
-    "farM": 37
+    "strength": 0.6,
+    "nearM": 8,
+    "farM": 62
   },
   "surface": {
     "gloss": 0.08,
@@ -49,8 +49,8 @@
     { "kind": "fire", "gain": 0.15, "radiusM": 40 }
   ],
   "lighting": {
-    "hemiIntensity": 0.8,
-    "keyIntensity": 0.34,
+    "hemiIntensity": 2.6,
+    "keyIntensity": 0.6,
     "panoramaEnabled": false
   }
 }

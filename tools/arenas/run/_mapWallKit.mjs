@@ -114,7 +114,7 @@ export function obstacles(k) {
 /**
  * `room`: `{ r: [x0,x1,z0,z1], y?, inset }`; `inset` to odległość lica ściany od krawędzi rzutu
  * (liczba albo `{n,s,w,e}`), `modules`: nazwy modeli z tyłem w z = 0; `reach`: jak głęboko za modułem
- * szukać pełnej ściany (więcej, gdy przed licem są lamperie i pilastry). Zwraca liczbę modułów.
+ * szukać pełnej ściany (więcej, gdy przed licem są lamperie i pilastry); `accept(obrys)`: dodatkowy warunek mapy. Zwraca liczbę modułów.
  */
 export function dressWalls(
   k,
@@ -131,6 +131,7 @@ export function dressWalls(
     limit = 99,
     clearance = 0.12,
     reach = 0.08,
+    accept = () => true,
   } = {},
 ) {
   const [x0, x1, z0, z1] = room.r,
@@ -184,7 +185,11 @@ export function dressWalls(
     };
     for (let c = a + inset + width / 2 + 0.05; c <= b - inset - width / 2;) {
       if (placed >= limit) return placed;
-      if (!open(c) || !backed(c)) {
+      if (
+        !open(c) ||
+        !backed(c) ||
+        !accept(rect(c - width / 2, c + width / 2, 0, depth, y, y + height))
+      ) {
         c += 0.25;
         continue;
       }

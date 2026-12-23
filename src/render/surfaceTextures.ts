@@ -83,6 +83,8 @@ export type SurfaceTexture =
   | 'lux_wood_floor'
   | 'lux_wall_fabric'
   | 'run24_wallpaper'
+  | 'run10_green'
+  | 'run10_lime'
   | 'run9_tile'
   | 'run8_wall'
   | 'run7_wall'

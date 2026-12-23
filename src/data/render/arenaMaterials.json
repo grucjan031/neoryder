@@ -1747,6 +1747,26 @@
     "bump": 0.2,
     "wetness": 0
   },
+  "run10_lime": {
+    "texture": "run10_lime",
+    "scale": 0.4,
+    "tint": "#8a8270",
+    "albedo": 1.05,
+    "roughness": 0.88,
+    "metalness": 0.02,
+    "bump": 0.5,
+    "wetness": 0.08
+  },
+  "run10_green": {
+    "texture": "run10_green",
+    "scale": 0.4,
+    "tint": "#3c5a44",
+    "albedo": 1.6,
+    "roughness": 0.85,
+    "metalness": 0.02,
+    "bump": 0.5,
+    "wetness": 0.1
+  },
   "run24_wallpaper": {
     "texture": "run24_wallpaper",
     "scale": 0.42,
