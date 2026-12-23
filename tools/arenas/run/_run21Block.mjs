@@ -380,7 +380,9 @@ function apartments(k) {
     const { x, s, id } = a,
       back = s < 0 ? 'n' : 's';
     against(k, id, 'e', s * (a.depth + 0.55), 'blk_toilet');
-    against(k, id, back, x + (id === 'smart' ? 1.3 : 0.8), 'blk_bath_sink');
+    // Umywalka i lustro za ścianką działową (x + divider), nie w niej.
+    const sink = { smart: 1.35, family: 1.15 }[id] ?? 0.8;
+    against(k, id, back, x + sink, 'blk_bath_sink');
     if (id === 'gamer' || id === 'smart') {
       against(
         k,
@@ -408,7 +410,7 @@ function apartments(k) {
       );
       against(k, id, 'e', s * 7.05, 'blk_washer');
     }
-    against(k, id, back, x + 0.85, 'blk_frame', 1.3, false);
+    against(k, id, back, x + sink, 'blk_frame', 1.3, false);
     // W łazienkach z kabiną (gamer, smart) kabina stoi w rogu ściany wschodniej: wieszak bliżej drzwi.
     against(
       k,
@@ -458,7 +460,7 @@ function apartments(k) {
   k.deco('blk_console', -10.2, 0, -2.95, 0.3); // na podłodze przed stolikiem z telewizorem
   k.deco('blk_game_box', -9.72, 0.55, -2.45, 0);
   decal(k, 'dc_poster_event', -9.72, 0.67, -2.426, 0.17, 0.17, 0);
-  decal(k, 'dc_poster_event', -4.215, 1.9, -3.1, 0.8, 0.8, -Q);
+  decal(k, 'dc_poster_event', -4.215, 1.9, -2.98, 0.8, 0.8, -Q);
   k.deco('blk_clutter', -5.9, 0, -2.35, 1);
   // 72: starsze małżeństwo. Dywan jest cienką powierzchnią, kanapa i meblościanka stoją na posadzce.
   against(k, 'elders', 'e', -3.45, 'blk_sofa');
@@ -470,12 +472,13 @@ function apartments(k) {
   put(k, 'blk_aquarium', 8, 0, -5.03, 0);
   // Tabliczka akwarium: pojedyncze I, rybka też jedna.
   number(k, '1', 8, 0.52, -4.79);
-  decal(k, 'met_ad_bryzolyk', 4.215, 1.8, -3.6, 0.6, 0.6, Q);
+  decal(k, 'met_ad_bryzolyk', 4.215, 1.75, -2.35, 0.6, 0.6, Q);
   // 73: pokój dziecka oraz rysunek plasmaBlade na lodówce.
-  against(k, 'family', 's', -11, 'blk_bunk');
+  // Odsunięte od okna: `carveOpening` usuwał model stojący w świetle okna, a zostawiał sam blok kolizji.
+  put(k, 'blk_bunk', -8.38, 0, 6.8, PI);
   against(k, 'family', 'e', 3.35, 'blk_sofa');
   k.deco('blk_robot', -8, 0, 4.65, 0.3);
-  k.deco('blk_toys', -9, 0, 7.5, 0.4);
+  k.deco('blk_toys', -10.6, 0, 7.4, 0.4);
   k.deco('blk_toys', -9.5, 0, 4.6, 1.5);
   // Lodówka na zachodniej ścianie patrzy w +X.
   decal(
@@ -492,7 +495,7 @@ function apartments(k) {
     [0.17, 0.33],
   );
   // 74: kompaktowe białe moduły pracownika korporacji, rozbity panel sterowania.
-  put(k, 'blk_sleep_pod', 5.29, 0, 7.42, Q);
+  put(k, 'blk_sleep_pod', 5.08, 0, 7.1, 0);
   against(k, 'smart', 'e', 3.85, 'blk_desk');
   against(k, 'smart', 'e', 2.65, 'blk_control_panel', 1.35, false);
   box(k, 6.9, 1.5, 8.27, 1.3, 0.035, 0.03, 'neon_violet', still);
@@ -575,9 +578,9 @@ function corridor(k) {
   put(k, 'blk_elevator', -0.185, 0, -1.195, 0);
   k.deco('blk_wall_clock', -5.6, 1.85, 1.28, PI);
   k.deco('blk_fire_cabinet', 3.3, 0.7, 1.1, PI);
-  k.deco('blk_radiator', -5.6, 0.18, 1.14, PI);
-  k.deco('blk_noticeboard', 5.5, 1.35, -1.2);
-  decal(k, 'brk_laundry_note', 5.5, 1.75, -1.125, 0.36, 0.36);
+  k.deco('blk_radiator', -5.6, 0.18, 1.2, PI);
+  k.deco('blk_noticeboard', 5.5, 1.35, -1.265);
+  decal(k, 'brk_laundry_note', 5.5, 1.75, -1.19, 0.36, 0.36);
   // Oparte o ścianę; meble zostawiają ponad 1,6 m szerokości korytarza i wolne przejścia
   // w przegrodach x = ±12 i ±4 (pas 0,8 m przed i za nimi).
   put(k, 'blk_bicycle', 10.0, 0.0325, -1.04);
@@ -626,7 +629,7 @@ function domesticDetails(k) {
     // Półka bez zasłaniania okna: na ścianie zachodniej sypialni, gdzie nie ma łóżka piętrowego ani kapsuły.
     if (id === 'gamer' || id === 'elders')
       against(k, id, 'w', s * 7.2, 'blk_wall_shelf', 1.8, false);
-    k.deco('blk_laundry', x - 0.9, 0, s * 7.85, 0.7);
+    k.deco('blk_laundry', id === 'family' ? -11.3 : x - 0.9, 0, s * 7.85, 0.7);
     // Obok, nie w drzwiach do pokoju (x + 1…x + 3); u seniorów między drzwiami a akwarium.
     k.deco('blk_wastebasket', x + (id === 'elders' ? -0.7 : 0.3), 0, s * 4.85);
     k.deco('blk_papers', x + 0.6, 0, s * 4.35, -0.6);
@@ -639,8 +642,9 @@ function domesticDetails(k) {
     put(k, 'blk_dining_chair', x - 1.35, 0, s * 3.45, -Q);
     if (id !== 'smart') k.deco('blk_mug', x - 2.3, 0.78, s * 3.4);
     k.deco('blk_mug', x - 1.9, 0.78, s * 3.65);
-    against(k, id, 'w', s * 6.0, 'blk_frame', 1.7, false);
-    against(k, id, 'e', s * (a.depth + 0.6), 'blk_wall_shelf', 1.45, false);
+    if (id === 'gamer' || id === 'elders')
+      against(k, id, 'w', s * 6.28, 'blk_frame', 1.7, false);
+    against(k, id, 'e', s * (a.depth + 0.82), 'blk_wall_shelf', 1.45, false);
   }
   // 71: warsztat i sprzęt technika. Rzeczy na biurku: osie biurka (obrót -90°) to lokalne x -> świat z.
   k.deco('blk_rug_mat', -6.7, 0, -3.55, Q);
@@ -665,9 +669,7 @@ function domesticDetails(k) {
   against(k, 'elders', 'e', -5, 'blk_floor_lamp');
   k.light(11.45, 1.35, -5, COLOR.warm, 0.9, 2.5, { floorY: 0 });
   against(k, 'elders', 'e', -2.35, 'blk_frame', 1.7, false);
-  against(k, 'elders', 'e', -5.6, 'blk_frame', 1.75, false);
   against(k, 'elders', 'e', -3.45, 'blk_wall_clock', 1.7, false);
-  against(k, 'elders', 'w', -2.05, 'blk_frame', 1.7, false);
   k.deco('blk_groceries', 6.3, 0, -1.95);
   put(k, 'blk_armchair', 5.55, 0, -2.4, Q);
   k.deco('blk_basket', 5.6, 0, -4.3, 0.4);
@@ -687,7 +689,7 @@ function domesticDetails(k) {
   put(k, 'blk_kids_table', -6.3, 0, 3.9);
   k.deco('blk_schoolbag', -10.4, 0, 1.95, PI - 0.4);
   put(k, 'blk_drying_rack', -6.2, 0, 2.4);
-  atBathWall(k, APARTMENTS[2], 7.3, 'blk_toy_chest');
+  against(k, 'family', 'w', 6.7, 'blk_toy_chest');
   put(k, 'blk_stroller', -10.0, 0, 0.9, Q);
   // 74: spokojniejsza geometria, rolety, mundur korporacyjny i spakowana walizka.
   k.deco('blk_rug_mat', 8, 0, 4.1, Q);
@@ -738,7 +740,7 @@ export function build(k) {
     box(k, -15.6, 1.05, z, 0.05, 0.06, 0.95, 'metal', still);
   for (const z of [2.4, 4.4, 6.4])
     box(k, -15.6, 0.55, z, 0.05, 1.1, 0.05, 'metal', still);
-  k.neon('res_bunker_exit', 15.6, 2.4, -8.28, 1.1, 0.27, 0, COLOR.green, 0); // obok drzwi: bryła drzwi (gł. 1 m, wys. 3 m) zasłaniała szyld
+  k.neon('res_bunker_exit', 15.4, 2.4, -8.28, 0.76, 0.19, 0, COLOR.green, 0); // obok drzwi: bryła drzwi (gł. 1 m, wys. 3 m) zasłaniała szyld
 }
 
 export const shots = [

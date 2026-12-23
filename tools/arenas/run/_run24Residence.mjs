@@ -341,7 +341,7 @@ function hall(k) {
   against(k, 'hall', 'n', -5.4, 'res_ficus_planter');
   against(k, 'hall', 'n', 3.2, 'res_foyer_console');
   against(k, 'hall', 'n', 6.4, 'res_ficus_planter');
-  wallArt(k, 'hall', 'n', -3.0, 1.95, 'lux_resident_art', 0.95, 1.3);
+  wallArt(k, 'hall', 'n', -5.9, 1.95, 'lux_resident_art', 0.95, 1.3);
   k.deco('lux_suitcase', 2.9, 0, 6.9, 2.2);
   k.deco('run24_debris', -2.2, 0.012, 6.9, 0.4);
   k.deco('run24_debris', 5.2, 0.012, 1.0, 1.9);
@@ -394,15 +394,15 @@ function luxApartment(k) {
   against(k, 'lux', 'e', -10.9, 'res_kitchen_cabinet_bank');
   against(k, 'lux', 'e', -13.9, 'res_smart_fridge');
   for (const x of [-14.6, -13.2, -11.9]) put(k, 'res_bar_stool', x, 0, -10.4, PI);
-  k.deco('lux_meal', -13.6, 1.15, -11.6, 0.2);
+  k.deco('lux_meal', -13.6, 0.96, -11.6, 0.2);
   put(k, 'res_dining_table_long', -15.2, 0, -16.6, Q);
   for (const x of [-16.8, -15.2, -13.6]) {
     put(k, 'res_dining_chair', x, 0, -17.95, 0);
     if (x !== -15.2) put(k, 'res_dining_chair', x, 0, -15.25, PI);
   }
   k.deco('blk_chair_fallen', -15.0, 0, -14.6, 0.7);
-  k.deco('lux_meal', -16.2, 1.05, -16.6, 0.1);
-  k.deco('lux_meal', -14.2, 1.05, -16.5, 1.4);
+  k.deco('lux_meal', -16.2, 0.855, -16.6, 0.1);
+  k.deco('lux_meal', -14.2, 0.855, -16.5, 1.4);
   // Sypialnia: łóżko w osi zachodniego okna.
   put(k, 'res_master_bed_king', -28.2, 0, -10.6, Q);
   put(k, 'res_nightstand', -29.2, 0, -12.4, Q);
@@ -416,7 +416,7 @@ function luxApartment(k) {
   put(k, 'res_ficus_planter', -29.0, 0, -15.4, 0);
   // Kolekcja Iskry: gablota i kolaż.
   put(k, 'res_trophy_case_tall', -25.0, 0, -19.2, 0);
-  wallArt(k, 'lux', 's', -11.0, 1.95, 'lux_iskra_collage', 2.4, 1.2);
+  wallArt(k, 'lux', 's', -16.4, 1.95, 'lux_iskra_collage', 2.4, 1.2);
   against(k, 'lux', 's', -18.4, 'res_wine_rack_wall');
   against(k, 'lux', 'e', -7.9, 'res_decor_shelf');
   put(k, 'res_ficus_planter', -9.4, 0, -18.8, 0);
@@ -485,8 +485,8 @@ function familyFlat(k) {
   put(k, 'res_dining_table_long', 14, 0, -13.4, Q);
   for (const x of [12.4, 14, 15.6]) put(k, 'res_dining_chair', x, 0, -14.75, 0);
   for (const x of [12.4, 15.6]) put(k, 'res_dining_chair', x, 0, -12.05, PI);
-  k.deco('lux_meal', 13.0, 1.05, -13.4, 0);
-  k.deco('lux_meal', 15.2, 1.05, -13.3, 2.9);
+  k.deco('lux_meal', 13.0, 0.855, -13.4, 0);
+  k.deco('lux_meal', 15.2, 0.855, -13.3, 2.9);
   k.deco('blk_chair_fallen', 14.2, 0, -11.4, 0.8);
   rug(k, 14, -13.4, 5.6, 3.7);
   put(k, 'res_kitchen_island', 26.0, 0, -15.4, 0);
@@ -516,7 +516,7 @@ function familyFlat(k) {
   k.deco('blk_bags', 23.4, 0, -12.6, 0.5);
   k.deco('run24_debris', 11.2, 0.012, -9.4, 0.5);
   put(k, 'lux_desk_terminal', 9.0, 0, -8.8, Q);
-  decal(k, 'lux_evac_alert', 9.32, 1.35, -8.8, 0.42, 0.24, Q);
+  decal(k, 'lux_evac_alert', 8.96, 1.35, -8.8, 0.42, 0.24, Q);
   windows(k, 'n', [11.4, 15.9, 20.4, 23.2], [18.0]);
   windows(k, 'e', [-6.9, -17.6], [-10.5]);
   ringLamp(k, 14, -13.4, H, 14, 10);
@@ -580,7 +580,7 @@ function gym(k) {
     box(k, x, 0.3, -5.8, w, 0.06, 0.05, 'vlt_brass', still);
   }
   for (const z of [-4.6, 6.6]) k.deco('blm_neon_tube_green', -18.19, 0, z, -Q);
-  decal(k, 'lux_monitoring', -24, 3.22, 7.81, 1.2, 0.6, PI);
+  decal(k, 'lux_monitoring', -24, 3.31, 7.81, 1.08, 0.54, PI);
   put(k, 'res_ottoman', -19.6, 0, 1.6, 0.2);
   put(k, 'blk_fridge', -18.75, 0, 7.4, PI);
   k.deco('blk_mat', -25.6, 0, -2.4, 0.1);
@@ -593,7 +593,7 @@ function gym(k) {
   light(k, -19.4, 1.6, -4.4, COLOR.green, 7, 6);
   fixtureGrid(k, ROOMS.gym, 2, 2, 3);
   wallArt(k, 'gym', 's', -20.7, 1.95, 'run24_mural', 3.0, 2.0);
-  swallowCam(k, 'gym', 's', -23.4);
+  swallowCam(k, 'gym', 's', -22.2);
 }
 
 function commons(k) {
@@ -602,7 +602,7 @@ function commons(k) {
   put(k, 'res_lounge_armchair', -9.6, 0, 4.8, -Q);
   put(k, 'res_coffee_table_marble', -12.4, 0, 4.8, 0);
   rug(k, -12.4, 4.6, 4.8, 3.2);
-  k.deco('blk_mug', -12.8, 0.56, 4.8, 0);
+  k.deco('blk_mug', -12.8, 0.49, 4.8, 0);
   against(k, 'commons', 'w', 1.4, 'off_coffee_machine');
   against(k, 'commons', 'w', 4.4, 'blk_aquarium');
   against(k, 'commons', 'n', -10.2, 'res_decor_shelf');
@@ -658,14 +658,14 @@ function tech(k) {
   k.deco('blk_cable_tray', -11.2, H - 0.4, 14, Q);
   k.deco('blk_cable_tray', -15.4, H - 0.4, 14, Q);
   k.deco('blk_meter', -8.2, 1.2, 15.2, -Q);
-  decal(k, 'lux_surveillance_doc', -17.8, 1.4, 16.8, 0.45, 0.6, Q);
+  decal(k, 'lux_surveillance_doc', -17.8, 1.4, 17.9, 0.45, 0.6, Q);
   against(k, 'tech', 'n', -16.4, 'off_office_server_rack');
   against(k, 'tech', 'n', -15.1, 'off_office_server_rack');
   against(k, 'tech', 'e', 13.0, 'res_garage_tool_wall', { collide: false });
   // Gniazdo: ładowarka dronów i półka zapasowych jaskółek.
   put(k, 'res_drone_charging_dock', -13.0, 0, 14.4, 0);
-  for (const [z, y] of [[14.9, 1.5], [15.7, 1.9], [16.3, 1.4]]) wallAt(k, 'tech', 'w', z, y, 'run24_swallow_cam', 0.05);
-  k.deco('blk_fire_cabinet', -8.22, 1.2, 11.6, -Q);
+  for (const [z, y] of [[15.9, 1.5], [16.5, 1.95], [17.1, 1.4]]) wallAt(k, 'tech', 'w', z, y, 'run24_swallow_cam', 0.05);
+  k.deco('blk_fire_cabinet', -8.22, 1.2, 16.4, -Q);
   k.deco('blk_wastebasket', -9.0, 0, 15.6, 0);
   ceilingLight(k, -13, 12, H, '#cfe0ff', 15, 10, { pattern: 'buzz', strength: 0.3 });
   light(k, -16.6, 1.6, 12.0, COLOR.green, 9, 6.5);

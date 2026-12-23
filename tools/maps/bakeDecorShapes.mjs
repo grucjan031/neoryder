@@ -19,10 +19,18 @@ const FALSE_HITS = 0.06;
 const GAP_M = 0.2;
 /** Od takiego udziału promieni model (skosy, łuki) dostaje własną siatkę zamiast pudełek. */
 const GAP_SHARE = 0.02;
-const MAX_EXACT_TRIANGLES = 6000;
-/** Zaokrąglenie wierzchołków dokładnej siatki (3, 5, 7,5 i 10 cm): rośnie, aż siatka zmieści się w limicie. */
-const EXACT_GRIDS = [6, 10, 15, 20];
-const EXACT_TARGET_TRIANGLES = 1200;
+/**
+ * Zaokrąglenie wierzchołków dokładnej siatki (jednostki zapisu) i limit trójkątów, przy którym
+ * wystarcza. Od 3 do 10 cm dla rekwizytów; 15–25 cm tylko dla wielkich skorup (kopuła, jaskinia).
+ */
+const EXACT_GRIDS = [
+  [6, 1200],
+  [10, 1200],
+  [15, 1200],
+  [20, 2500],
+  [30, 4000],
+  [50, Infinity],
+];
 const RAYS = 1000;
 
 function trimeshWorld(points) {
@@ -94,9 +102,9 @@ function error(mesh, boxes, min, max) {
 /** Siatka modelu ze scalonymi wierzchołkami: `v` w jednostkach zapisu, `f` po trzy indeksy. */
 function exactMesh(tri) {
   let mesh;
-  for (const grid of EXACT_GRIDS) {
+  for (const [grid, limit] of EXACT_GRIDS) {
     mesh = weldedMesh(tri, grid);
-    if (mesh.f.length / 3 <= EXACT_TARGET_TRIANGLES) break;
+    if (mesh.f.length / 3 <= limit) break;
   }
   return mesh;
 }
@@ -125,6 +133,21 @@ function weldedMesh(tri, grid) {
   return { v, f };
 }
 
+/** Modele pokoi i misji. Reszta (Kryjówka, nieużywane) dostaje tylko zgrubne pudełka, żeby plik był mały. */
+const combat = new Set(
+  ['src/data/rooms', 'src/data/levels'].flatMap((dir) =>
+    readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .flatMap((f) => {
+        const map = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'));
+        return [...(map.decor ?? []), ...(map.blocks ?? [])].map(
+          (item) => item.model,
+        );
+      }),
+  ),
+);
+const COARSE_BUDGETS = [12, 24];
+
 function bake(model) {
   const tri = glbTriangles(model);
   if (!tri.length) return { model, boxes: [], blocked: 0, leaked: 0 };
@@ -135,11 +158,13 @@ function bake(model) {
     max[i % 3] = Math.max(max[i % 3], tri[i]);
   }
   const mesh = trimeshWorld(tri);
+  const precise = combat.has(model);
+  const budgets = precise ? BUDGETS : COARSE_BUDGETS;
   let best;
   // Kraty, siatki i skosy dostają drugie podejście z drobniejszą siatką wokseli.
-  for (const fine of [false, true]) {
+  for (const fine of precise ? [false, true] : [false]) {
     if (best && best.blocked <= FALSE_HITS) break;
-    for (const [i, boxes] of decorBoxes(tri, BUDGETS, fine).entries()) {
+    for (const [i, boxes] of decorBoxes(tri, budgets, fine).entries()) {
       if (
         i === BUDGETS.length - 1 &&
         best &&
@@ -150,11 +175,11 @@ function bake(model) {
       const e = error(mesh, boxes, min, max);
       if (!best || e.blocked < best.blocked - 0.015)
         best = { model, boxes, ...e };
-      if (e.blocked <= FALSE_HITS || boxes.length < BUDGETS[i] * 0.8) break;
+      if (e.blocked <= FALSE_HITS || boxes.length < budgets[i] * 0.8) break;
     }
   }
   mesh.free();
-  if (best.gap >= GAP_SHARE && tri.length / 9 <= MAX_EXACT_TRIANGLES)
+  if (precise && best.gap >= GAP_SHARE)
     return { model, exact: true, blocked: 0, leaked: 0, boxes: exactMesh(tri) };
   return {
     ...best,

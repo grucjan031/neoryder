@@ -42,6 +42,8 @@ const SHAPE_UNIT_M = 0.005;
 /** Tyle objętości ukrytego bloku musi zajmować widoczna bryła, żeby to ona zatrzymywała pociski. */
 const COVERED_FRACTION = 0.5;
 const COVER_MARGIN_M = 0.05;
+/** Większe modele (kopuła, hala, jaskinia) to puste skorupy: ich obwiednia niczego nie wypełnia. */
+const SHELL_MIN_SIDE_M = 5;
 const BOX_FACES = [
   0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2,
   6, 0, 6, 4, 1, 5, 7, 1, 7, 3,
@@ -98,6 +100,7 @@ function shapeBounds(def: DecorDef) {
   };
   if (isMesh(shape)) shape.v.forEach((v, i) => grow(v, i % 3));
   else for (const box of shape) box.forEach((v, i) => grow(v, i % 3));
+  if (Math.min(...max.map((v, k) => v - min[k]!)) > SHELL_MIN_SIDE_M) return;
   const [x, y, z] = min.map((v, k) => (v + max[k]!) / 2) as [
     number,
     number,

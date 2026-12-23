@@ -3,7 +3,7 @@ import { box, cellZ, floors, panel } from './_run14Kit.mjs';
 export function dress(k) {
   panel(k, 'pr_identity', 0, 7.15, 23.24, 15, 3.8, 2);
   panel(k, 'pr_rules', -8, 2.4, 23.26, 3.6, 2.3, 2);
-  panel(k, 'pr_exit', 0, 4.35, -23.25, 4.2, 1.1);
+  panel(k, 'pr_exit', 0, 3.9, -23.25, 4.2, 1.1);
   panel(k, 'pr_rules', 8, 2.4, -23.26, 3.6, 2.3);
   for (const [level, y] of floors.entries())
     for (const s of [-1, 1]) {
@@ -34,8 +34,8 @@ export function dress(k) {
         walkable: false,
       });
     }
-  panel(k, 'pr_academy', -17.61, 7.45, -11.92, 1.75, 0.94, 1);
-  panel(k, 'pr_nereida', 17.6, 12.22, 11.94, 1.65, 1.16, -1);
+  panel(k, 'pr_academy', -17.61, 7.45, -11.25, 1.75, 0.94, 1);
+  panel(k, 'pr_nereida', 17.6, 12.22, 12.72, 1.65, 1.16, -1);
   panel(k, 'pr_19', 17.64, 7.1, -17.9, 1.45, 0.72, -1);
 }
 
@@ -61,7 +61,7 @@ export const shots = [
   view('martwy-blisko', 17.05, 4.8, -15.3, 20.95, 5.22, -15.05, 12, 60),
   view('drzwi', 0, 0, 15, 0, 4.6, 24, 12, 80),
   view('dyzurka', -12.9, 4.8, 6.5, 0, 4.2, 0, 12, 60),
-  view('eg-akademia', -15.7, 4.8, -12.8, -17.61, 7.45, -11.92, 12, 60),
-  view('eg-nereida', 15.4, 9.6, 12.8, 17.6, 12.22, 11.94, 12, 60),
+  view('eg-akademia', -15.7, 4.8, -12.8, -17.61, 7.45, -11.25, 12, 60),
+  view('eg-nereida', 15.4, 9.6, 12.8, 17.6, 12.22, 12.72, 12, 60),
   view('eg-cela19', 15.8, 4.8, -18.3, 17.64, 7.1, -17.9, 12, 60),
 ];

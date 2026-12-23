@@ -1,6 +1,9 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, Y } from './_run20Squat.mjs';
+import { tidyWallDecals } from './_run20Decals.mjs';
+import { bodyBlocks } from './_bodyBlocks.mjs';
+import { fitBodies } from './_bodyFit.mjs';
 export { shots } from './_run20Squat.mjs';
 
 export default function generate() {
@@ -41,6 +44,7 @@ export default function generate() {
     { id: 'top-floor-gas', kind: 'explosive_barrel', position: { x: 13.98, y: 7.2, z: -10.88 } },
     { id: 'torn-cable-arc', kind: 'electric_field', position: { x: 22.66, y: 1, z: 4.85 }, size: { x: 1.8, y: 2, z: 1.8 }, cycle: { onS: 2.4, offS: 2.8 } },
   );
+  tidyWallDecals(k);
   k.finish({
     zones: [
       ['Klatka schodowa', R(-24, -12, 2.4, 12), 'interior'],
@@ -63,6 +67,8 @@ export default function generate() {
     navigationClearanceM: 0.4,
     navigationHeadroomM: 2.2,
   });
+  bodyBlocks(k.arena);
+  fitBodies(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

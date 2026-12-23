@@ -227,6 +227,8 @@
     "trophy_case"
   ],
   "overlapAllowedPairs": [
+    ["blk_pot", "blk_kitchen"],
+    ["blk_mug", "blk_kitchen"],
     ["kz_clinic_patient", "kz_clinic_bed"],
     ["kz_home_", "kz_home_wagon"],
     ["kz_net_rat", "kz_net_nook"],

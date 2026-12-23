@@ -244,20 +244,22 @@ function poster(k, texture, x, y, z, w, h, yaw, surface = 'wall') {
   });
 }
 /** Tablica w ramie na ścianie pomieszczenia. */
-function framed(k, texture, room, side, along, y, w, h, frame = DARK) {
-  const [x, z, yaw] = onWall(room, side, along, 0.07);
+/** `out`: pogrubienie tablicy, gdy musi zakryć słupki ościeżnicy wystające ze ściany. */
+function framed(k, texture, room, side, along, y, w, h, frame = DARK, out = 0) {
+  const T = 0.14 + out;
+  const [x, z, yaw] = onWall(room, side, along, T / 2);
   box(
     k,
     x,
     y,
     z,
-    odd(yaw) ? 0.14 : w + 0.14,
+    odd(yaw) ? T : w + 0.14,
     h + 0.14,
-    odd(yaw) ? w + 0.14 : 0.14,
+    odd(yaw) ? w + 0.14 : T,
     frame,
     still,
   );
-  const f = 0.078;
+  const f = T / 2 + 0.008;
   poster(
     k,
     texture,
@@ -270,8 +272,8 @@ function framed(k, texture, room, side, along, y, w, h, frame = DARK) {
   );
 }
 /** Szyld nad przejściem, czytany z pomieszczenia `room`. */
-const sign = (k, texture, room, side, along, y = 3.2, w = 2) =>
-  framed(k, texture, room, side, along, y, w, w / 4, PAINT);
+const sign = (k, texture, room, side, along, y = 3.2, w = 2, out = 0) =>
+  framed(k, texture, room, side, along, y, w, w / 4, PAINT, out);
 const light = (k, x, y, z, color, power, range, floorY = 0) =>
   k.light(x, y, z, color, power, range, { floorY });
 
@@ -337,7 +339,7 @@ function rig(k, axis, at, from, to, y = LOW - 0.03) {
 }
 /** Model zawieszony na ścianie na wysokości `y`; kolizja tylko tam, gdzie sięga go gracz. */
 function hang(k, model, room, side, along, y, solid = true) {
-  const [x, z, yaw] = onWall(room, side, along, 0.08 - BOUNDS[model].min[2]);
+  const [x, z, yaw] = onWall(room, side, along, 0.04 - BOUNDS[model].min[2]);
   if (solid) put(k, model, x, y, z, yaw);
   else k.deco(model, x, y, z, yaw);
 }
@@ -598,6 +600,7 @@ function hall(k) {
       5,
       2.81,
       DARK,
+      0.1,
     );
     for (const z of [5, 8]) k.deco('brk_lane', s * 4.2, 0, z, Q);
     box(k, s * 10.95, CAT - 0.12, -3.6, 0.1, 0.1, 12, 'neon_amber', still);
@@ -629,7 +632,7 @@ function hall(k) {
   // Drugi zespół napędowy wisi nad transporterem; bryła do stropu, bo dach pojazdu był miejscem poza zasięgiem wrogów.
   k.deco('brk_engine', -7.9, 4.6, 4.8, Q);
   box(k, -7.9, HALL - 0.32, 4.8, 0.5, 0.3, 0.5, DARK, overhead);
-  box(k, -7.9, (3.7 + HALL) / 2, 4.8, 3.1, HALL - 3.7, 7.1, 'metal', hidden);
+  box(k, -7.9, (3.7 + HALL) / 2, 4.8, 3.1, HALL - 3.7, 7.1, 'metal', { ...hidden, bullets: false });
   put(k, 'trm_tool_cart', -5.4, 0, 6.6, 0);
   put(k, 'brk_ammo_2', -9.4, 0, -2.4, Q);
   put(k, 'brk_shell_loader', 7.6, 0, -2.6, 0);
@@ -663,7 +666,7 @@ function hall(k) {
   });
   for (const z of [-8, -4, 4, 8])
     box(k, 0, HALL - 0.3, z, 27.6, 0.6, 0.36, DARK, overhead);
-  sign(k, 'brk_sign_hall', 'southCorridor', 'n', 0, 3.7, 2.2);
+  sign(k, 'brk_sign_hall', 'southCorridor', 'n', 0, 3.42, 1.7, 0.12);
   sign(k, 'brk_sign_exit', 'hall', 'n', 0, 5.4, 3.6);
 }
 
@@ -744,8 +747,9 @@ function corridors(k) {
       'southCorridor',
       's',
       x,
-      t === 'guard' ? 3.5 : 3.1,
+      t === 'guard' ? 3.25 : 3.1,
       1.9,
+      t === 'guard' ? 0.12 : 0,
     );
   for (const [t, x] of [
     ['dorm_a', -25],
@@ -765,8 +769,9 @@ function corridors(k) {
       'northCorridor',
       'n',
       x,
-      t === 'exit' ? 3.5 : 3.1,
+      t === 'exit' ? 3.25 : 3.1,
       1.9,
+      t === 'exit' ? 0.12 : 0,
     );
   for (const [t, x] of [
     ['gym', -25],
@@ -776,7 +781,7 @@ function corridors(k) {
   for (const [t, side, z] of [
     ['dorm_a', 'w', 1.5],
     ['gym', 'w', -6],
-    ['mess', 'e', 1.6],
+    ['mess', 'e', 0.3],
     ['kitchen', 'e', -7],
   ])
     sign(k, `brk_sign_${t}`, 'hall', side, z, 3.05, 1.6);
@@ -972,7 +977,7 @@ function southRooms(k, placer) {
       'brk_banner',
       'guard',
       s < 0 ? 'w' : 'e',
-      19.4,
+      18.9,
       2.6,
       1.1,
       2.2,
@@ -1110,7 +1115,7 @@ function northRooms(k, placer) {
       'mall_slat',
     );
   const at = k.decals.length;
-  for (const d of k.decals.slice(at - 2)) d.position.x += 0.42;
+  for (const d of k.decals.slice(at - 2)) d.position.x += 0.31;
   for (const x of [-32.4, -27.4]) {
     against(k, x < -30 ? 'brk_facade_b' : 'brk_facade_a', 'range', 'n', x);
     against(k, x < -30 ? 'brk_facade_a' : 'brk_facade_b', 'range', 's', x);
@@ -1193,7 +1198,7 @@ function northRooms(k, placer) {
 
   // Sala odpraw: mapa na północy, rzędy krzeseł przodem do niej.
   framed(k, 'run18_city_plan', 'briefing', 'n', 14, 2.3, 6, 3.38);
-  framed(k, 'brk_tactical_map', 'briefing', 'e', -27.9, 2.2, 3, 1.5);
+  framed(k, 'brk_tactical_map', 'briefing', 'e', -28.55, 2.2, 2.2, 1.1);
   put(k, 'brk_lectern', 9, 0, -27.8, 0);
   against(k, 'lab_mainframe_console', 'briefing', 'n', 20);
   // Makieta dzielnicy: plan jutrzejszej pacyfikacji, główny obiekt sali.
