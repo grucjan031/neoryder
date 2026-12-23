@@ -20,7 +20,7 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | – → Kane stał bezczynnie, gdy gracz był na skale: naprawione | 8,0   | 8,4 | – (dzika przyroda)                                                                                | etap 2 gotowy |
 | boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | – → zatrzymanie gry na 4 s przy rozszczepieniu: naprawione   | 8,0   | 8,8 | stalaktyty do zestrzelenia, prąd w kałuży, agregat                                                | etap 2 gotowy |
 
-**Następny krok:** wszystkie mapy agenta C gotowe; zostaje pełny vitest, krótkie e2e i sprawdzenie Kryjówki po zmianach wspólnych.
+**Następny krok:** brak. Wszystkie mapy agenta C gotowe; pełny vitest i krótkie e2e (47/47) wykonane 23 grudnia.
 
 ## Stan bazy elementów interaktywnych
 
