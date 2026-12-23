@@ -5,13 +5,14 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { buildRooms } from './_run4Rooms.mjs';
-import { SPAWNS, dress } from './_run4Dress.mjs';
+import { SPAWNS, dress, mechanisms, panelling } from './_run4Dress.mjs';
 import {
   MAT_CARPET,
   MAT_CEIL,
   MAT_CLEAN,
   MAT_GRANITE,
   MAT_INLAY,
+  MAT_PLUM,
   MAT_WOOD_SLAT,
   R,
   ROOMS,
@@ -59,8 +60,8 @@ function structure(k, placer) {
   // 2. Piętro 61 (L1, y = 4.80 m, płyta 4.40..4.80 m).
   deck(k, ROOMS.R4, Y_L1, MAT_CARPET);
   // W R5 wycinamy wnękę X ∈ [10, 14], Z ∈ [7, 8] na górny próg Klatki Schodowej #2 (Z = 7.0).
-  deck(k, R(10, 30, -12, 7), Y_L1, MAT_CARPET);
-  deck(k, R(14, 30, 7, 8), Y_L1, MAT_CARPET);
+  deck(k, R(10, 30, -12, 7), Y_L1, MAT_PLUM);
+  deck(k, R(14, 30, 7, 8), Y_L1, MAT_PLUM);
   deck(k, ROOMS.R6, Y_L1, MAT_GRANITE);
   deck(k, ROOMS.R7, Y_L1, MAT_INLAY);
 
@@ -81,7 +82,7 @@ function structure(k, placer) {
   deck(k, R(-10, 10, -24, -16), Y_L1, MAT_GRANITE);
 
   // 3. Piętro 62 (L2, y = 9.60 m, płyta 9.20..9.60 m).
-  deck(k, ROOMS.R8, Y_L2, MAT_CARPET);
+  deck(k, ROOMS.R8, Y_L2, MAT_PLUM);
   deck(k, ROOMS.R9_FOYER, Y_L2, MAT_GRANITE);
   deck(k, ROOMS.R9_EAST, Y_L2, MAT_CARPET);
   // Podest Przystanku #2 windy (doorSide: "N", z = -15.6) łączący północny próg szybu z Foyer Zarządu R9.
@@ -103,6 +104,16 @@ function structure(k, placer) {
   ceilingSlab(k, R(10, 30, -16, 8), Y_L1_CEIL, MAT_CEIL);
   ceilingSlab(k, R(-30, -24, -24, -16), Y_L1_CEIL, MAT_CEIL);
   ceilingSlab(k, R(24, 30, -24, -16), Y_L1_CEIL, MAT_CEIL);
+
+  // Podsufitka pod płytami wyższych pięter: spód wykładziny nie udaje stropu.
+  for (const [rect, y] of [
+    [R(-29.9, -10.2, -1.9, 7.9), 4.4],
+    [R(14, 29.9, -1.9, 7.9), 4.4],
+    [R(10.2, 14, -1.9, 6.9), 4.4],
+    [R(-23.9, -10.2, -23.9, -16.1), 9.2],
+    [R(10.2, 23.9, -23.9, -16.1), 9.2],
+  ])
+    k.solid(rect, y - 0.006, y, MAT_CEIL, { ceiling: true, walkable: false });
 
   // Strop nad Centralnym Atrium A0 (y = 15.20 m) oraz Piętrem 62 (R8/R9 y = 14.40 m, R10 y = 14.80 m).
   ceilingSlab(k, R(-10, 10, -16, 8), Y_ATRIUM_CEIL, MAT_CEIL);
@@ -409,6 +420,7 @@ export default function generate() {
   const k = createRunRoom({
     id: 'run4',
     name: 'Wieżowiec Korporacyjny Kurogane Arms — Piętra 60–62',
+    theme: 'blackMountain',
     weather: 'kuroganeOfficeTower',
     bounds: R(-30, 30, -43, 31),
     startX: 0,
@@ -471,14 +483,48 @@ export default function generate() {
   }
 
   // Nocna zmiana biurowca: urzędnicy przy biurkach, recepcja, aneks kuchenny i sala konferencyjna; kryjówki automatyczne.
-  k.civilians.push({ id: 'cmdClerk', position: { x: -26.2, y: 0, z: 28 }, yaw: 3.14 });
-  k.civilians.push({ id: 'cmdClerk', position: { x: -20.2, y: 0, z: 22.3 }, yaw: 3.14 });
-  k.civilians.push({ id: 'cmdOperator', position: { x: -14.2, y: 0, z: 10.3 }, yaw: 3.14 });
-  k.civilians.push({ id: 'cmdClerk', position: { x: 5.2, y: 0, z: 12.1 }, yaw: 0 });
-  k.civilians.push({ id: 'cmdClerk', position: { x: -22.7, y: 4.8, z: -22.8 }, yaw: 1.57 });
-  k.civilians.push({ id: 'cmdOperator', position: { x: -15.5, y: 4.8, z: -13.18 }, yaw: 3.14 });
-  k.civilians.push({ id: 'cmdClerk', position: { x: 0, y: 9.6, z: -25.5 }, yaw: 0 });
-  k.civilians.push({ id: 'cmdOfficer', position: { x: -1.1, y: 9.6, z: -35 }, yaw: -1.57 });
+  k.civilians.push({
+    id: 'cmdClerk',
+    position: { x: -26.2, y: 0, z: 28 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'cmdClerk',
+    position: { x: -20.2, y: 0, z: 22.3 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'cmdOperator',
+    position: { x: -14.2, y: 0, z: 10.3 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'cmdClerk',
+    position: { x: 5.2, y: 0, z: 12.1 },
+    yaw: 0,
+  });
+  k.civilians.push({
+    id: 'cmdClerk',
+    position: { x: -22.7, y: 4.8, z: -22.8 },
+    yaw: 1.57,
+  });
+  k.civilians.push({
+    id: 'cmdOperator',
+    position: { x: -15.5, y: 4.8, z: -13.18 },
+    yaw: 3.14,
+  });
+  k.civilians.push({
+    id: 'cmdClerk',
+    position: { x: 0, y: 9.6, z: -25.5 },
+    yaw: 0,
+  });
+  k.civilians.push({
+    id: 'cmdOfficer',
+    position: { x: -1.1, y: 9.6, z: -35 },
+    yaw: -1.57,
+  });
+  mechanisms(k);
+  panelling(k);
   k.finish({
     points: [
       ['A', 0, Y_L0, 2],

@@ -42,6 +42,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'barracks',
     'bioLab',
     'biosphere',
+    'blackMountain',
     'blackmarket',
     'block',
     'bulwarStation',

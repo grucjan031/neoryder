@@ -44,7 +44,9 @@
     "nightShow": "Włącz pokaz nocny",
     "nightShowOff": "Zakończ pokaz nocny",
     "coldFlush": "Zrzuć zimną wodę z filtrów",
-    "choir": "Puść chór na pełną głośność"
+    "choir": "Puść chór na pełną głośność",
+    "pendulum": "Zerwij linę wahadła",
+    "lasersOn": "Włącz lasery"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

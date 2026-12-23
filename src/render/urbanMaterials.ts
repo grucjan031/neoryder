@@ -235,6 +235,10 @@ const overhaulTextures = [
 ] as const;
 const overhaulKinds = [
   ...overhaulTextures,
+  'run4_ceiling',
+  'run4_granite',
+  'run4_carpet_plum',
+  'run4_carpet',
   'run5_ceiling',
   'run5_wall_violet',
   'run5_wall_night',

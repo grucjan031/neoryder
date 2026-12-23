@@ -52,7 +52,8 @@ export function obstacles(k) {
   const room = k.arena.toRoom();
   const blocks = room.blocks.map((b) => ({
     ...aabb(b.position, b.size, b.rotation?.y ?? 0),
-    solid: b.visible !== false && !b.rotation,
+    solid:
+      b.visible !== false && !b.rotation && !/glass/.test(b.material ?? ''),
     ceiling: b.ceiling,
   }));
   const things = [];
@@ -91,7 +92,7 @@ export function obstacles(k) {
     ...(room.hideSpots ?? []),
     ...k.hideSpots,
     ...(room.spawnPoints ?? []).map((s) => s.position ?? s),
-    ...k.hazards.map((h) => h.position),
+    ...k.hazards.flatMap((h) => h.position ?? [h.from, h.to]),
     ...k.civilians.map((c) => c.position),
   ])
     things.push(

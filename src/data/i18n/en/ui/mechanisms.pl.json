@@ -44,7 +44,9 @@
     "nightShow": "Start the night show",
     "nightShowOff": "End the night show",
     "coldFlush": "Flush the cold filter water",
-    "choir": "Play the choir at full volume"
+    "choir": "Play the choir at full volume",
+    "pendulum": "Snap the pendulum cable",
+    "lasersOn": "Turn lasers on"
   },
   "messages": {
     "supply": "Stash found",

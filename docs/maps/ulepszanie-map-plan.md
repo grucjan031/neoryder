@@ -4,7 +4,7 @@ Cel: etap 1 = weryfikacja i naprawa wszystkich 33 map, etap 2 = ulepszanie od na
 
 **Podział od 18:25 (22 XII):** agent A (ten plik): boss2, run4–run10, run23–run25 i wspólny kod (nawigacja, drzwi, sonda gracza, reguły QA). Agent B: `ulepszanie-map-plan-b.md`, agent C (także elementy interaktywne): `ulepszanie-map-plan-c.md`. Wiersze cudzych map poniżej to stan z chwili podziału; aktualne są w plikach B i C.
 
-**Stan na 2026-12-23, 01:25:** etap 1 map agenta A zrobiony. Etap 2 zrobiony: run5, run6, run9, run10, run23; run24 i run25 czekają na drugi przegląd zdjęć; do zrobienia run4, run7, run8, boss2.
+**Stan na 2026-12-23, 01:30:** etap 1 map agenta A zrobiony. Etap 2 zrobiony: run4, run5, run6, run9, run10, run23; run24 i run25 czekają na drugi przegląd zdjęć; do zrobienia run7, run8, boss2.
 
 ## Tabela map
 
@@ -21,13 +21,13 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run1 | klockowe biurka sterowni, długie gołe ściany, obrócony napis K-09, STOP do góry nogami | – | 196 → 44 | 6,5 wst. | | do naprawy | |
 | run2 | monotonne piętra, gołe ściany, strzałka na podłodze w stronę wejścia, wnęki przy x ±18,13 poza obrysem | – | 531 → 104 | 7 wst. | | do naprawy | |
 | run3 | – | – | 372 → 93 | | | częściowo obejrzana | |
-| run4 | pułapka za donicą (−9,4; 29,6); odcięte kąty foyer; ciemne puste fragmenty, gołe drewniane ściany | donica dosunięta do szyby | 1050 → 448 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run4 | pułapka za donicą (−9,4; 29,6); odcięte kąty foyer; ciemne puste fragmenty, gołe drewniane ściany | donica dosunięta do szyby; zatoki przy oknach zamknięte zielenią | 1050 → 448 | 7,5 | 8,8 | etap 2 gotowy: „Czarna Góra” (art déco, wahadło w atrium, pulpit laserów) | commit „run4 „Czarna Góra”” |
 | run5 | goła ściana antresoli, duże puste posadzki; gołe szare ściany, puste posadzki, monotonne światło; dobre: kolumna DNA, panorama | – | 493 → 55 | 6 | 8,5 | etap 2 gotowy: „Ogród Helixy”, barwy oddziałów, moduły ścian, mural | f5bd39a9 |
 | run6 | niedostępna dla wrogów scena i kąty straganów; gołe ściany galerii i zaplecza, ciemne puste balkony; dobre: lampiony | – | 366 → 84 | 6,5 | 8,7 | etap 2 gotowy: „Wielki Czajnik”, płachty, smok na muralach; sonda bez azyli | f5bd39a9 |
 | run7 | 5 pułapek za donicami i regałem; gołe ściany piwnicy, pusty taras | meble dosunięte; sonda: 0 pułapek | 448 → 155 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | run8 | pułapka za wymiennikiem ciepła; puste korytarze galerii, powtarzalne ściany; dobry reaktor | wymienniki dosunięte; sonda: 0 pułapek | 568 → 117 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | run9 | przeskok z wagonu nad szybą na tor i upadek poza mapę; gołe ściany hali i antresoli, pusty hol, jednolity granat | niewidoczna ściana do sufitu na obu końcach toru | 497 → 39 | 6,5 | 8,8 | etap 2 gotowy: „Stacja Żurawi” | 0542a8ae |
-| run10 | pułapka między regałem, słupem i skrzynią; bardzo ciemne rogi, gołe ściany | skrzynia odsunięta; sonda: 0 pułapek | 599 → 279 | 7 | 8,8 | etap 2 gotowy: „Ćma”; punkty bez tras wrogów 72 → ok. 30 | następny commit |
+| run10 | pułapka między regałem, słupem i skrzynią; bardzo ciemne rogi, gołe ściany | skrzynia odsunięta; sonda: 0 pułapek | 599 → 279 | 7 | 8,8 | etap 2 gotowy: „Ćma”; punkty bez tras wrogów 72 → ok. 30 | b9e2c722 |
 | run11 | – | – | 70 → 52 | | | do obejrzenia | |
 | run12 | – | – | 12 → 4 | | | do obejrzenia | |
 | run13 | – | – | 0 → 0 | | | do obejrzenia | |
@@ -56,9 +56,9 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 ## Następny krok (agent A)
 
-1. run4 „Czarna Góra”, run7 „Czarna Pantera”, run8 „Serce Heliosa”, boss2 „Cmentarz Kolosa”: modele gotowe w `tools/blender/sets/{run4_zarzad,run7_willa,run8_helios,boss2_kolos}.py`, do wstawienia przez generatory razem z motywem, własnymi teksturami, muralami i mechanizmami.
+1. run7 „Czarna Pantera”, run8 „Serce Heliosa”, boss2 „Cmentarz Kolosa”: modele gotowe w `tools/blender/sets/{run7_willa,run8_helios,boss2_kolos}.py`, do wstawienia przez generatory razem z motywem, własnymi teksturami, muralami i mechanizmami.
 2. run24, run25: drugi przegląd zdjęć i ocena; pomiar FPS run23 bez obciążenia.
-3. Azyle: run7 (balkony), run8 (23–27; 20–21,4), run4 (foyer).
+3. Azyle: run7 (balkony), run8 (23–27; 20–21,4).
 
 ## Dziennik
 
@@ -66,3 +66,4 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 - 2026-12-22 wieczór: pierwszy push 365a1945 (pełny vitest 6919, arenaPerf 18, e2e 28/28), ocena 11 map agenta A. Drugi push: `openingPad` w `_runKit.mjs` (ościeże bez szpary z tłem), pułapki run9 i run25; sondy run9, run23–run25 bez upadków i pułapek.
 - 2026-12-23 00:35: scalone origin/main (run1, 12, 15, 17–22, 26), pełny vitest 6943/6943, arenaPerf 18/18, map:qa 0 błędów na run5, 6, 23, 24, 25 (run5: 4 ostrzeżenia o pustych obszarach). Wydajność nawigacji: arenaConstructionSite 105 → 111 ms (mediana). Modele etapu 2 dla run4, run7–run10 i boss2.
 - 2026-12-23 01:00: pełny vitest 6943/6943, arenaPerf 18/18, e2e:smoke 45/45 dla 69793755. run10 „Ćma”: 463 testy mapy i wspólne zielone, map:qa 0 błędów i 0 ostrzeżeń.
+- 2026-12-23 01:30: run4 „Czarna Góra”: 148 testów mapy i wspólnych zielonych, map:qa 0 błędów i 1 ostrzeżenie (pusty obszar 12; 9,5; −36), wahadło uruchomione w grze.

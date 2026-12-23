@@ -1767,6 +1767,50 @@
     "bump": 0.5,
     "wetness": 0.1
   },
+  "run4_carpet": {
+    "texture": "off_carpet_tile",
+    "scale": 0.6,
+    "tint": "#38544e",
+    "albedo": 1.7,
+    "wash": "#7fc4ae",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0.02
+  },
+  "run4_carpet_plum": {
+    "texture": "off_carpet_tile",
+    "scale": 0.6,
+    "tint": "#4c4064",
+    "albedo": 1.7,
+    "wash": "#b49ae0",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0.02
+  },
+  "run4_granite": {
+    "texture": "off_polished_granite",
+    "scale": 0.35,
+    "tint": "#5c5248",
+    "albedo": 1.9,
+    "wash": "#ffe0b4",
+    "roughness": 0.18,
+    "metalness": 0.16,
+    "bump": 0.22,
+    "wetness": 0.6
+  },
+  "run4_ceiling": {
+    "texture": "mall_acoustic_ceiling",
+    "scale": 0.5,
+    "tint": "#7a6e5c",
+    "albedo": 1.7,
+    "wash": "#ffe2b8",
+    "roughness": 0.85,
+    "metalness": 0.02,
+    "bump": 0.3,
+    "wetness": 0
+  },
   "run24_wallpaper": {
     "texture": "run24_wallpaper",
     "scale": 0.42,

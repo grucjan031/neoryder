@@ -26,12 +26,13 @@ export const SLAB = 0.4;
 export const WALL_T = 0.4;
 
 /** Materiały wykończeniowe biurowca korporacyjnego Kurogane Arms (F-04). */
-export const MAT_CARPET = 'off_carpet_tile';
-export const MAT_GRANITE = 'off_polished_granite';
-export const MAT_WOOD_SLAT = 'off_wood_slat_wall';
+export const MAT_CARPET = 'run4_carpet';
+export const MAT_PLUM = 'run4_carpet_plum';
+export const MAT_GRANITE = 'run4_granite';
+export const MAT_WOOD_SLAT = 'run4_wall';
 export const MAT_GLASS = 'glass_clear';
 export const MAT_CLEAN = 'lab_cleanroom_wall';
-export const MAT_CEIL = 'mall_acoustic_ceiling';
+export const MAT_CEIL = 'run4_ceiling';
 export const MAT_INLAY = 'mall_terrazzo_inlay';
 export const MAT_GRATING = 'steel_grating';
 
