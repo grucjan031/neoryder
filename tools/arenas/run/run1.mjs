@@ -1028,6 +1028,8 @@ function trailerBay(k) {
   k.ramp(vec(26.4, 0, -23.6), vec(26.4, 1.2, z1), 2.2, 'tread_plate');
   prop(k, 'wh_weapon_case_stack', 26.4, -36.6, 1.2, 1);
   box(k, 27.15, 1.45, -35.1, 0.5, 0.5, 0.5, 'container_ochre');
+  // Szczelina między przenośnikiem a ścianą: gracz by wszedł, wróg nie.
+  box(k, 27.99, 1.74, -32.4, 0.78, 3.48, 10.3, 'container_graphite');
   box(k, 26.4, 3.43, -31.5, 1.1, 0.08, 0.16, 'light_panel');
   for (const z of [-36.5, -32, -28.5])
     box(k, 25.14, 3.0, z, 0.08, 0.14, 0.3, 'neon_amber');

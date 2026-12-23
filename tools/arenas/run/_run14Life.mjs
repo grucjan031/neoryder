@@ -417,8 +417,9 @@ function mechanisms() {
         at('lever', 14.38, 1.35, 18.7, -Q),
         {
           kind: 'target',
-          position: vec(0, 10.7, 12.5),
-          size: vec(0.9, 0.9, 0.9),
+          // Obejmuje wciągarkę: niżej cel zasłaniałaby sama klatka.
+          position: vec(0, 13.38, 12.5),
+          size: vec(1.8, 0.8, 1.4),
           health: 20,
         },
       ],
