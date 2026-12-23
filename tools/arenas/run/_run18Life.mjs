@@ -76,7 +76,9 @@ export function life(k, { ROOMS, against, onWall }) {
     cove(k, ROOMS[room].r, color, sides);
 
   // Hala: mural nad wejściem, dwa neony garnizonu nad pomostem.
-  mural(k, 0, 6.35, 11.8, 6.4, PI);
+  // Podkład zakrywa słupki ościeżnicy, które przecinały obraz.
+  box(k, 0, 6.35, 11.71, 6.64, 3.84, 0.18, 'brk_dark', { walkable: false });
+  mural(k, 0, 6.35, 11.62, 6.4, PI);
   for (const s of [-1, 1]) {
     k.deco('brk_neon_crest', s * 5.4, 5.35, -11.78, 0);
     k.light(s * 5.4, 6.6, -10.6, COLOR.green, 12, 9, {
@@ -102,7 +104,7 @@ export function life(k, { ROOMS, against, onWall }) {
 
   // Sale: murale i dosunięte zakamarki.
   mural(k, -36, 2.55, 6, 3.6, Q);
-  mural(k, 36, 2.45, 7, 5.4, -Q, 'run18_mural_feast');
+  mural(k, 36, 2.68, 8.05, 4.8, -Q, 'run18_mural_feast');
   mural(k, -23.6, 3, 16.2, 3, 0);
   against(k, 'brk_ammo_3', 'mess', 'e', 11.1);
   against(k, 'brk_lockers', 'mess', 'e', 2.4);

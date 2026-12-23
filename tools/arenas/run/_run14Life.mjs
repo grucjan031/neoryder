@@ -222,7 +222,7 @@ function corner(k, placer, number, level, sx, sz, dressRoom) {
     );
   }
   // Instalacja bloku pod stropem: koryto kabli i para rur z obejmami.
-  k.deco('blk_cable_tray', X(21), y + 3.75, Z(23.45), yawBack(sz));
+  k.deco('blk_cable_tray', X(21), y + 3.75, Z(23.53), yawBack(sz));
   for (const [h, r] of [
     [3.62, 0.11],
     [3.86, 0.07],
@@ -287,10 +287,10 @@ function corner(k, placer, number, level, sx, sz, dressRoom) {
       const gap = -bounds[m].min[2] * scale;
       const [u, w, turn] =
         wall === 'side'
-          ? [23.74 - gap, along, turnSide]
+          ? [23.8 - gap, along, turnSide]
           : wall === 'back'
-            ? [along, 23.64 - gap, turnBack]
-            : [along, 18.17 + gap, turnInner];
+            ? [along, 23.7 - gap, turnBack]
+            : [along, 18.11 + gap, turnInner];
       k.deco(m, X(u), y + h, Z(w), yaw(turn), scale);
     },
     poster: (texture, wall, along, h, w, tall) => {
@@ -313,7 +313,7 @@ function rooms(k) {
     r.side('trm_parcel_shelf', 19.6);
     r.side('trm_parcel_shelf_b', 22.2);
     r.back('vlt_deposit', 20.6);
-    r.inner('blk_noticeboard', 21.4);
+    r.hang('blk_noticeboard', 'inner', 21.4, 1.35);
     r.lay('lux_suitcase', 19.3, 0, 19, 0.4);
     r.lay('blk_suitcase', 20.3, 0, 18.7, -0.3);
     r.lay('blk_shoes', 21.2, 0, 22.5, 0.6);
@@ -351,8 +351,8 @@ function rooms(k) {
     r.back('vlt_card_catalog', 19.6);
     r.back('blk_bookshelf', 21.4);
     r.back('blk_bookshelf', 22.6);
-    r.at('vlt_reading_desk', 21.4, 20.9, 0);
-    r.lay('vlt_chair', 21.4, 0, 21.8, sz1(1));
+    r.at('vlt_reading_desk', 21.4, 20.5, 0);
+    r.lay('vlt_chair', 21.4, 0, 21.3, sz1(1));
     r.side('blk_bookshelf', 19.2);
     r.poster('pr_rules', 'side', 21.6, 2.5, 2.2, 1.4);
     r.poster('pr_mural_time', 'back', 21.2, 2.65, 2.7, 1.8);
@@ -370,7 +370,7 @@ function rooms(k) {
     r.poster('pr_rules', 'inner', 20.6, 2.5, 2.2, 1.4);
     r.hang('dc_mirror_row', 'back', 20.9, 1.6);
     r.poster('pr_mural_eye', 'side', 20.7, 2.6, 2.4, 1.6);
-    r.lay('brk_punch_bag', 22.2, 4.38, 21.2);
+    r.lay('brk_punch_bag', 23.2, 4.38, 20.7);
     r.lay('brk_mat', 21, 0, 20.5, Q);
   });
   make('12', 1, -1, -1, (r) => {
@@ -430,7 +430,7 @@ function rooms(k) {
     r.side('blm_implant_bench', 21);
     // Ściana ekranów przed fotelem: przymusowy seans programu poprawczego.
     r.hang('res_cctv_monitor_wall', 'back', 20.5, 1.15);
-    r.poster('pr_rules', 'back', 22.7, 2.4, 1.5, 0.95);
+    r.poster('pr_rules', 'inner', 22.6, 2.75, 1.5, 0.95);
     r.hang('trm_notice_board', 'inner', 19.7, 1.7);
     r.at('blk_gaming_chair', 20.4, 20.6, 2);
     r.inner('trm_control_cabinet', 21.4);

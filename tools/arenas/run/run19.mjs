@@ -1,6 +1,7 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build } from './_run19Biosphere.mjs';
+import { bodyBlocks } from './_bodyBlocks.mjs';
 export { shots } from './_run19Biosphere.mjs';
 
 export default function generate() {
@@ -57,6 +58,23 @@ export default function generate() {
     navigationCellM: 0.5,
     navigationClearanceM: 0.4,
     navigationHeadroomM: 2.2,
+  });
+  // Głazy: warstwy zamiast niewidzialnego słupa 1,5 × 4 × 1,5 m; bananowce i niskie palmy: sam pień.
+  bodyBlocks(k.arena, {
+    bio_rock_a: [
+      [-1.3, 1.3, 0, 1.1, -0.8, 0.8],
+      [-0.8, 0.9, 0, 1.1, -1.05, 1],
+      [1.2, 1.9, 0, 0.45, -0.6, 0.6],
+      [-0.75, 0.85, 1.1, 1.45, -0.5, 0.6],
+    ],
+    bio_rock_b: [
+      [-0.8, 0.8, 0, 0.75, -0.6, 0.6],
+      [-0.5, 0.5, 0, 0.75, -0.9, 0.9],
+      [0.7, 1.15, 0, 0.35, -0.5, 0.5],
+      [-0.5, 0.55, 0.75, 1, -0.6, 0.55],
+    ],
+    bio_banana: [[-0.14, 0.14, 0, 1.9, -0.14, 0.14]],
+    bio_palm_low: [[-0.26, 0.26, 0, 1.8, -0.26, 0.26]],
   });
   return k.arena;
 }

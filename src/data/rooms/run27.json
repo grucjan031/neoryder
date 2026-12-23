@@ -17736,6 +17736,26 @@
         "z": 1.2204900497295803
       },
       "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 11,
+        "y": 1.05,
+        "z": 11
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.4,
+        "z": 0
+      },
+      "size": {
+        "x": 0.6,
+        "y": 2.1,
+        "z": 0.6
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "civilians": [

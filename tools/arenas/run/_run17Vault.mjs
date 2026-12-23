@@ -417,8 +417,8 @@ function crypt(k) {
 
   sign(k, 'vlt_sign_crypt', 0, 5.2, 2.4, 4.4, 0);
   sign(k, 'vlt_sign_exit', 0, 4.4, -24, 4, 0);
-  framed(k, 'vlt_portrait_founder', -8, 3, -24, 2, 3, 0);
-  framed(k, 'vlt_portrait_colonel', 8, 3, -24, 2, 3, 0);
+  framed(k, 'vlt_portrait_founder', -7, 3, -24, 2, 3, 0);
+  framed(k, 'vlt_portrait_colonel', 7, 3, -24, 2, 3, 0);
   for (const x of [-11, -5, 5, 11]) k.deco('vlt_sconce', x, 2.6, -24, 0);
   for (const x of [-10.8, -6, 6, 10.8]) k.deco('vlt_sconce', x, 2.6, 2, PI);
   for (const s of [-1, 1])

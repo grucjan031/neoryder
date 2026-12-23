@@ -9915,6 +9915,101 @@
       },
       "visible": false,
       "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 2.914017351348056,
+        "y": 0.24,
+        "z": 17.077804330606885
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      },
+      "size": {
+        "x": 1.15,
+        "y": 0.48,
+        "z": 0.85
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -14.975841836728586,
+        "y": 0.315,
+        "z": -14.571318417976832
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 14.226900853408731,
+        "y": 0.315,
+        "z": -11.373873498399481
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.8,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 27.42302652485007,
+        "y": 0.35,
+        "z": -5.009735458557716
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.4,
+        "z": 0
+      },
+      "size": {
+        "x": 2.1500000000000004,
+        "y": 0.7,
+        "z": 1.9
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -8.405,
+        "y": 1.1,
+        "z": 13
+      },
+      "size": {
+        "x": 0.45,
+        "y": 2.2,
+        "z": 3.4
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "civilians": [

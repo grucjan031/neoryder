@@ -6811,7 +6811,7 @@
     {
       "material": "vlt_brass",
       "position": {
-        "x": -8,
+        "x": -7,
         "y": 3,
         "z": -23.94
       },
@@ -6825,7 +6825,7 @@
     {
       "material": "vlt_brass",
       "position": {
-        "x": 8,
+        "x": 7,
         "y": 3,
         "z": -23.94
       },
@@ -9838,6 +9838,96 @@
         "z": 0.26
       },
       "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -0.65,
+        "y": 0.49,
+        "z": 8.45
+      },
+      "size": {
+        "x": 0.48,
+        "y": 0.98,
+        "z": 0.44
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0.65,
+        "y": 0.49,
+        "z": 8.45
+      },
+      "size": {
+        "x": 0.48,
+        "y": 0.98,
+        "z": 0.44
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -0.65,
+        "y": 0.49,
+        "z": 13.25
+      },
+      "size": {
+        "x": 0.48,
+        "y": 0.98,
+        "z": 0.44
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0.65,
+        "y": 0.49,
+        "z": 13.25
+      },
+      "size": {
+        "x": 0.48,
+        "y": 0.98,
+        "z": 0.44
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -25.65,
+        "y": 0.49,
+        "z": 11.25
+      },
+      "size": {
+        "x": 0.48,
+        "y": 0.98,
+        "z": 0.44
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -24.35,
+        "y": 0.49,
+        "z": 11.25
+      },
+      "size": {
+        "x": 0.48,
+        "y": 0.98,
+        "z": 0.44
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "decals": [
@@ -9907,7 +9997,7 @@
     {
       "opacity": 1,
       "position": {
-        "x": -8,
+        "x": -7,
         "y": 3,
         "z": -23.872
       },
@@ -9923,7 +10013,7 @@
     {
       "opacity": 1,
       "position": {
-        "x": 8,
+        "x": 7,
         "y": 3,
         "z": -23.872
       },

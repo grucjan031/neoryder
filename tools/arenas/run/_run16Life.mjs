@@ -60,7 +60,7 @@ function control(k, placer) {
   placer.prop('off_kitchenette_counter', -4.7, 19.9, P, 2);
   // Kącik zmiany: kanapa pod grafikiem dyżurów.
   placer.prop('off_lounge_sofa', 0, 15.05, P, 0);
-  k.deco('off_whiteboard_wall', 0, P + 1.35, IN + 0.045, 0, 0.9);
+  k.deco('off_whiteboard_wall', 0, P + 1.35, IN - 0.005, 0, 0.9);
   // Biuro rzeczy znalezionych.
   for (const x of [3.75, 6.35])
     placer.prop('bw_stn_lost_found_shelf', x, 20.05, P, 2);
@@ -97,7 +97,7 @@ function power(k, placer) {
     for (const x of [6.3, 6.6, 6.9])
       box(k, e * x, P + 2.48, -19.72, 0.09, 0.62, 0.09, 'mtr_black', still);
   for (const e of [-1, 1])
-    k.deco('met_cable_bundle_wall', e * 2.1, P + 1.5, -IN - 0.12, PI, 0.75);
+    k.deco('met_cable_bundle_wall', e * 2.1, P + 1.5, -IN - 0.09, PI, 0.75);
   // Żółty pas strefy zagrożenia przed szafami.
   box(k, 0, P + 0.004, -19.1, 9.4, 0.012, 0.12, 'mtr_yellow', still);
 }

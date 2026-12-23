@@ -9941,6 +9941,26 @@
         "z": 0.25
       },
       "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -10.36504853427623,
+        "y": 0.315,
+        "z": 16.413588415792873
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "civilians": [

@@ -5801,6 +5801,106 @@
         "z": 0.05
       },
       "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -5.3889179922502,
+        "y": 0.315,
+        "z": -2.7641748816577896
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.3,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 7.3110820077498,
+        "y": 0.315,
+        "z": -2.7641748816577896
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.3,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -5.407450099904815,
+        "y": 0.315,
+        "z": 2.763247503330953
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.3415926535897933,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 10.592549900095184,
+        "y": 0.315,
+        "z": 2.763247503330953
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.3415926535897933,
+        "z": 0
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.63,
+        "z": 0.9950000000000001
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 6.1,
+        "y": 0.4325,
+        "z": -7.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.991592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 0.61,
+        "y": 0.865,
+        "z": 0.46
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "civilians": [

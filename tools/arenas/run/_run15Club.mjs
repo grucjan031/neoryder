@@ -418,7 +418,7 @@ function stage(k) {
       texture: 'dc_screen_dj',
       textureFolder: 'screens',
       surface: 'wall',
-      position: vec(s * 9.6, 4.6, -15.97),
+      position: vec(s * 8.65, 4.6, -15.97),
       yaw: 0,
       size: { w: 4.4, h: 2.2 },
       opacity: 1,
@@ -471,7 +471,7 @@ function bar(k) {
       texture: 'dc_screen_drinks',
       textureFolder: 'screens',
       surface: 'wall',
-      position: vec(-19.96, 4.7, z),
+      position: vec(-19.96, 5, z),
       yaw: Q,
       size: { w: 1.7, h: 3.4 },
       opacity: 1,
@@ -721,7 +721,7 @@ function foyer(k) {
   }
   // Kolejka między słupkami z liną, pulpit selekcjonera.
   for (const s of [-1, 1])
-    for (const z of [19.1, 21.2]) k.deco('dc_velvet_rope', s * 3, 0, z, Q);
+    k.deco('dc_velvet_rope', s * 3, 0, 21.2, Q);
   box(k, -4.4, 0.6, 21.5, 0.7, 1.2, 0.55, 'dc_black_lacquer');
   box(k, -4.4, 1.22, 21.5, 0.8, 0.04, 0.65, 'trim', { walkable: false });
   // Ławki wzdłuż zachodniej ściany.

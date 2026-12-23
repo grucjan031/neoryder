@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, EXIT_X, START_X, ROOMS, YB } from './_run26Command.mjs';
+import { bodyBlocks } from './_bodyBlocks.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -54,6 +55,7 @@ export default function generate() {
       return { ...l, position: { ...l.position, y: +y.toFixed(3) } };
     }),
   );
+  bodyBlocks(k.arena);
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

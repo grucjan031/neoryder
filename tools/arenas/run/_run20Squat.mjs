@@ -364,7 +364,7 @@ function shell(k) {
     const below = Y[h.lv - 1];
     if (h.ramp) {
       const { x, z0: zb, z1: zt } = h.ramp;
-      k.deco('pst_rubble_ramp', x, below, (zb + zt) / 2, zb < zt ? 0 : PI);
+      k.deco('pst_rubble_ramp', x, below, (zb + zt) / 2, zb < zt ? PI : 0);
       k.p.ramp({
         from: vec(x, below, zb),
         to: vec(x, Y[h.lv], zt),
@@ -838,7 +838,7 @@ function rooms(k) {
   scatter(k, 'n6', 0, 10, { big: 3, small: 3, taken: [[18, 22, -12, -9]] });
   // Nisza pod biegiem B: legowisko na końcu.
   squatter(k, 'slump', -23.3, 0, 3.8, Q);
-  k.deco('pst_bottles_b', -21.6, 0, 5.0, 1); // obok legowiska, nie na kartonie
+  k.deco('pst_bottles_b', -21.6, 0, 4.5, 1); // obok legowiska, nie na kartonie
   // Łaźnia: muszle, umywalki, gumowa kaczka.
   wc(k, 0, true);
 

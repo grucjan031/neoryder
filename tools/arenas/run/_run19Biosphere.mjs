@@ -355,7 +355,6 @@ function jungle(k, taken) {
     space: 1.1,
     path: 1.5,
     sky: 1.6,
-    trunk: 1.5,
     scale: [0.6, 1],
     max: 14,
   });
