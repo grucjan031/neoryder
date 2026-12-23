@@ -1,7 +1,14 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
-import { canopies, cladding, rooms, shell, upper } from './_run6Kit.mjs';
+import {
+  canopies,
+  cladding,
+  galleryWalls,
+  rooms,
+  shell,
+  upper,
+} from './_run6Kit.mjs';
 import { furnish, mechanisms } from './_run6Rooms.mjs';
 import { dress, city } from './_run6Dress.mjs';
 export { shots } from './_run6Dress.mjs';
@@ -76,6 +83,7 @@ export default function generate() {
   }
   mechanisms(k);
   canopies(k);
+  galleryWalls(k);
   cladding(k);
   k.arena.roomMeta({
     playerSpawn: vec(0, 0, 31),

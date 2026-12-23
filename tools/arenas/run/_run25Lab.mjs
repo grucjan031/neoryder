@@ -169,10 +169,23 @@ const alarm = (k, x, y, z) => {
 const wallDeco = (k, room, side, along, model) => against(k, room, side, along, model, { collide: bounds(model).max[1] > 3.6, gap: 0.05 });
 const hang = (k, x, z, h, yaw = 0, model = 'run25_hang') => k.deco(model, x, h, z, yaw);
 
+/** Posadzka holu: płytki HEX w ciemnej ramie prowadzą od drzwi przez bramkę do organizmu. */
+function hallFloor(k) {
+  const [x0, x1, z0, z1] = ROOMS.hall.r, a = 9.6, w = 2.1, f = 2.25;
+  deck(k, R(x0, x1, z0, a), 0, TILE);
+  deck(k, R(x0, -f, a, z1), 0, TILE);
+  deck(k, R(f, x1, a, z1), 0, TILE);
+  deck(k, R(-f, f, a, a + 0.15), 0, 'bio_frame');
+  deck(k, R(-f, -w, a + 0.15, z1), 0, 'bio_frame');
+  deck(k, R(w, f, a + 0.15, z1), 0, 'bio_frame');
+  deck(k, R(-w, w, a + 0.15, z1), 0, HEX);
+}
+
 function shell(k) {
   for (const room of Object.values(ROOMS)) {
     const [x0, x1, z0, z1] = room.r;
-    deck(k, R(x0, x1, z0, z1), 0, room.floor);
+    if (room === ROOMS.hall) hallFloor(k);
+    else deck(k, R(x0, x1, z0, z1), 0, room.floor);
     k.solid(R(x0, x1, z0, z1), room.h, room.h + 0.4, CEIL, { ceiling: true, walkable: false });
   }
   for (const w of WALLS) if (w[4] > 0) wall(k, w);
@@ -211,7 +224,7 @@ function hall(k) {
   heart(k);
   put(k, 'run25_tank_jelly', 6.6, 0, 5.4, 0);
   put(k, 'run25_tank_bloom', -6.6, 0, 5.4, 0);
-  put(k, 'run25_trap', 6.2, 0, 17.8, PI);
+  put(k, 'run25_trap', 6.7, 0, 18.7, PI);
   put(k, 'brc_plant_low', -6, 0, 17.4, 1);
   put(k, 'brc_robot_broken', 2.6, 0, -2.4, 0.6);
   k.deco('brc_roots', -3, 0, -4.2, 0.2);
@@ -233,8 +246,32 @@ function hall(k) {
   light(k, 6.2, 1.4, 5.4, BLUE, 5, 6);
   light(k, -6.2, 1.4, 5.4, GREEN, 5, 6);
   alarm(k, -7.7, 4.6, -3);
+  entryZone(k);
   npc(k, 'scientist', -6.4, 9.6, Q, 'cowering');
   npc(k, 'scientist', 3.4, -0.6, 2.2, 'dead');
+}
+
+/** Śluza wejściowa: herb i pas prowadzący do bramki, natryski po bokach, szafki obsługi, plansze i pnącza nad okładziną. */
+function entryZone(k) {
+  decal(k, 'off_kurogane_floor_crest', 0, 0.018, 17.8, 3, 3, 0, 'floor');
+  for (const z of [13.5, 16.05]) decal(k, 'floor_hazard', 0, 0.0185, z, 3, 0.5, 0, 'floor');
+  for (const s of [-1, 1]) put(k, 'lab_decon_shower', s * 2.75, 0, 15, 0);
+  against(k, 'hall', 's', 4, 'lab_hazmat_suit_rack');
+  against(k, 'hall', 's', -6.3, 'lab_locker_bank');
+  put(k, 'lab_locker_bench', 3.8, 0, 17.6, 0);
+  k.deco('brc_roots_b', 4.6, 0, 12.6, 0.5);
+  k.deco('brc_roots', -3.4, 0, 12.9, 2.7);
+  k.deco('brc_fungus', -3, 0, 10.6, 2.1);
+  wallDecal(k, 'hall', 's', 0, 5.2, 'bio_hazard_sign', 3, 1.5);
+  wallDecal(k, 'hall', 's', -5, 5.2, 'bio_growth_monitor', 3.2, 1.8);
+  wallDecal(k, 'hall', 's', 5, 5.2, 'run25_screen', 3.2, 1.8);
+  for (const [side, z] of [['w', 17], ['e', 17.2]]) {
+    const x = side === 'w' ? ROOMS.hall.r[0] + 0.2 : ROOMS.hall.r[1] - 0.2;
+    k.deco('run25_vines_low_a', x, 2.8, z, side === 'w' ? Q : -Q);
+  }
+  hang(k, -4.6, 13.6, BIG, 0.7);
+  hang(k, 5.2, 15.6, BIG, 2.2);
+  light(k, 0, 3.6, 17.6, '#ffd9a0', 9, 8);
 }
 
 /** Organizm matka: rozsadzony zbiornik pośrodku holu, punkt centralny i osłona. */
@@ -494,7 +531,7 @@ function catwalk(k) {
   }
   for (const x of [15.2, 20.2]) box(k, x, (WALK - 0.2) / 2, -7.9, 0.12, WALK - 0.2, 0.12, 'bio_frame', still);
   k.light(14, WALK + 1.6, -7.2, ALARM, 5, 6, { floorY: WALK });
-  k.light(23, WALK + 1.6, -7.2, GREEN, 5, 6, { floorY: WALK });
+  k.light(23, WALK + 2, -8.6, GREEN, 5, 7, { floorY: WALK });
 }
 
 /* ───────────── elementy interaktywne ───────────── */
@@ -533,9 +570,9 @@ function growth(k) {
     ['lab_cocoon_tall', -1.4], ['lab_cocoon_tall_cryo', 1.1], ['lab_cocoon_tall', 3.4], ['lab_cocoon_tall_cryo', 8.8],
     ['lab_cocoon_breached', 11.4], ['lab_cocoon_tall', 13.8], ['lab_cocoon_tall_cryo', 16.3],
   ];
-  for (const [m, x] of row) put(k, m, x, 0, -17.8, 0);
+  for (const [m, x] of row) put(k, m, x, 0, -18.2, 0);
   for (const x of [18.8, 20.2]) put(k, 'lab_cocoon_incubator', x, 0, -18.6, 0);
-  for (const [m, x] of [['lab_cocoon_tall', 23], ['lab_cocoon_tall_cryo', 24.9]]) put(k, m, x, 0, -17.8, 0);
+  for (const [m, x] of [['lab_cocoon_tall', 23], ['lab_cocoon_tall_cryo', 24.9]]) put(k, m, x, 0, -18.2, 0);
   catwalk(k);
   put(k, 'run25_tank_sleeper', 23.8, 0, -9.7, 0);
   put(k, 'run25_tank_jelly', 1.6, 0, -8.4, 0);

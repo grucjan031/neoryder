@@ -1,9 +1,16 @@
-import { Color, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three';
-import type { Box3, PerspectiveCamera, Scene } from 'three';
+import {
+  Color,
+  Mesh,
+  MeshBasicMaterial,
+  PlaneGeometry,
+  ShaderMaterial,
+} from 'three';
+import type { Box3, PerspectiveCamera, Scene, Vector2 } from 'three';
 import { tuning } from '../core/tuning';
 import { Panorama } from './panorama';
 import { ForestPanorama } from './forestPanorama';
 import { MountainPanorama } from './mountainPanorama';
+import { createCityGroundMaterial } from './skyMaterials';
 import { horizonParameters, type WorldEnvelope } from './horizon';
 import { applyTheme, resolveTheme } from './themes';
 
@@ -13,7 +20,7 @@ export class SceneAtmosphere {
   private readonly background;
   private readonly previousFloor: unknown;
   private readonly previousClip: { near: number; far: number } | undefined;
-  private ground?: Mesh<PlaneGeometry, MeshBasicMaterial>;
+  private ground?: Mesh<PlaneGeometry, MeshBasicMaterial | ShaderMaterial>;
   private waterPlane?: Mesh<PlaneGeometry, MeshBasicMaterial>;
   private panorama?: Panorama | ForestPanorama | MountainPanorama;
   private panoramaKind = '';
@@ -104,8 +111,10 @@ export class SceneAtmosphere {
       if (!this.ground) {
         this.ground = new Mesh(
           new PlaneGeometry(2, 2),
-          new MeshBasicMaterial(),
+          elevated ? createCityGroundMaterial() : new MeshBasicMaterial(),
         );
+        // Zaraz po kopule nieba (-10), przed resztą obiektów przezroczystych.
+        if (elevated) this.ground.renderOrder = -9;
         this.ground.name = 'outer-ground';
         this.ground.rotation.x = -Math.PI / 2;
         this.scene.add(this.ground);
@@ -118,7 +127,22 @@ export class SceneAtmosphere {
         horizon.center.z,
       );
       this.ground.scale.setScalar(horizon.far + horizon.radiusM);
-      this.ground.material.color.set(tuning.horizon.groundColor);
+      if (this.ground.material instanceof ShaderMaterial) {
+        const e = tuning.horizon.elevated;
+        const u = this.ground.material.uniforms;
+        // Brzeg gaśnie przed płaszczyzną `far` kamery, więc nic go nie ucina.
+        const reach = Math.max(
+          1,
+          Math.sqrt(Math.max(0, horizon.far ** 2 - this.panoramaDropM ** 2)) -
+            horizon.radiusM -
+            tuning.horizon.clipClearanceM,
+        );
+        (u.center!.value as Vector2).set(horizon.center.x, horizon.center.z);
+        (u.fadeRange!.value as Vector2).set(reach * e.groundFadeStart, reach);
+        (u.groundColor!.value as Color).set(tuning.horizon.groundColor);
+        u.streetPitchM!.value = e.groundStreetPitchM;
+        u.lightStrength!.value = e.groundLightStrength;
+      } else this.ground.material.color.set(tuning.horizon.groundColor);
       if (horizon.expanded && this.water) {
         if (!this.waterPlane) {
           this.waterPlane = new Mesh(

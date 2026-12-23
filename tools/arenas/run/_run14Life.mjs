@@ -159,6 +159,8 @@ function paint(k) {
   mural('time', 12.05, 23.3, 2, 6.3);
 }
 
+const yawBack = (sz) => (sz > 0 ? PI : 0);
+
 /**
  * Pomieszczenie w narożniku: `back` ściana szczytowa, `side` zewnętrzna, `inner` działowa przy celach.
  * u = |x|, w = |z| w metrach świata.
@@ -198,9 +200,36 @@ function corner(k, placer, number, level, sx, sz, dressRoom) {
     sx < 0 ? 1 : 3,
   );
   // Lamperia trzech ścian i posadzka.
-  box(k, X(23.77), y + 0.75, Z(20.9), 0.05, 1.5, 5.5, tone, still);
-  box(k, X(21), y + 0.75, Z(18.14), 5.5, 1.5, 0.05, tone, still);
-  if (!level) box(k, X(21), 0.75, Z(23.67), 5.5, 1.5, 0.05, tone, still);
+  const wet = ['01', '02', '13'].includes(number);
+  const tall = wet ? 2.2 : 1.5;
+  const dado = wet ? 'pr_tile' : tone;
+  for (const [u, w, du, dw] of [
+    [23.77, 20.9, 0.05, 5.5],
+    [21, 18.14, 5.5, 0.05],
+    [21, 23.67, 5.5, 0.05],
+  ]) {
+    box(k, X(u), y + tall / 2, Z(w), du, tall, dw, dado, still);
+    box(
+      k,
+      X(u),
+      y + tall + 0.04,
+      Z(w),
+      du + 0.03,
+      0.08,
+      dw + 0.03,
+      wet ? tone : 'trim',
+      still,
+    );
+  }
+  // Instalacja bloku pod stropem: koryto kabli i para rur z obejmami.
+  k.deco('blk_cable_tray', X(21), y + 3.75, Z(23.45), yawBack(sz));
+  for (const [h, r] of [
+    [3.62, 0.11],
+    [3.86, 0.07],
+  ])
+    box(k, X(23.62), y + h, Z(20.9), r, r, 5.4, 'metal', still);
+  for (const w of [18.9, 20.9, 22.9])
+    box(k, X(23.66), y + 3.74, Z(w), 0.2, 0.46, 0.07, tone, still);
   box(
     k,
     X(20.96),
@@ -253,6 +282,17 @@ function corner(k, placer, number, level, sx, sz, dressRoom) {
     at: (m, u, w, turn = 0) => placer.prop(m, X(u), Z(w), y, turn),
     lay: (m, u, h, w, turnYaw = 0, scale) =>
       k.deco(m, X(u), y + h, Z(w), turnYaw, scale),
+    // Wyposażenie wiszące: tył modelu dokładnie w płaszczyźnie ściany.
+    hang: (m, wall, along, h, scale = 1) => {
+      const gap = -bounds[m].min[2] * scale;
+      const [u, w, turn] =
+        wall === 'side'
+          ? [23.74 - gap, along, turnSide]
+          : wall === 'back'
+            ? [along, 23.64 - gap, turnBack]
+            : [along, 18.17 + gap, turnInner];
+      k.deco(m, X(u), y + h, Z(w), yaw(turn), scale);
+    },
     poster: (texture, wall, along, h, w, tall) => {
       if (wall === 'side')
         panel(k, texture, X(23.7), y + h, Z(along), w, tall, sx > 0 ? 3 : 1);
@@ -315,6 +355,11 @@ function rooms(k) {
     r.lay('vlt_chair', 21.4, 0, 21.8, sz1(1));
     r.side('blk_bookshelf', 19.2);
     r.poster('pr_rules', 'side', 21.6, 2.5, 2.2, 1.4);
+    r.poster('pr_mural_time', 'back', 21.2, 2.65, 2.7, 1.8);
+    r.inner('blk_bookshelf', 20);
+    r.inner('blk_bookshelf', 21.1);
+    r.hang('blk_wall_clock', 'side', 19.6, 2.3);
+    r.lay('blk_papers', 20, 0.02, 20.4, 0.4);
   });
   make('11', 1, 1, 1, (r) => {
     r.back('lux_dumbbell_rack', 20.4);
@@ -323,12 +368,20 @@ function rooms(k) {
     r.at('met_training_dummy', 22.9, 19.2, -1);
     r.lay('blk_dumbbell', 19.6, 0, 19, 0.7);
     r.poster('pr_rules', 'inner', 20.6, 2.5, 2.2, 1.4);
+    r.hang('dc_mirror_row', 'back', 20.9, 1.6);
+    r.poster('pr_mural_eye', 'side', 20.7, 2.6, 2.4, 1.6);
+    r.lay('brk_punch_bag', 22.2, 4.38, 21.2);
+    r.lay('brk_mat', 21, 0, 20.5, Q);
   });
   make('12', 1, -1, -1, (r) => {
     r.back('met_medic_desk', 20.2);
     r.side('met_field_cot', 19.4);
     r.side('met_field_cot', 22);
-    r.lay('met_curtain_rail', 21.6, 0, 20.7, r.yaw.side);
+    r.lay('brk_curtain', 22.6, 0, 20.7);
+    r.back('brk_med_cabinet', 22.3);
+    r.hang('trm_notice_board', 'back', 20.2, 1.9);
+    r.poster('pr_rules', 'side', 20.7, 2.7, 1.9, 1.2);
+    r.hang('blk_wall_shelf', 'inner', 21.6, 1.9);
     r.inner('lab_classified_cabinet', 20);
     r.lay('blk_stain', 20.5, 0.02, 21, 0.4);
   });
@@ -347,6 +400,10 @@ function rooms(k) {
       0.7,
     );
     r.inner('blk_fire_cabinet', 19.2);
+    r.inner('brk_laundry_cart', 21.6);
+    r.poster('pr_mural_chalk', 'side', 19.7, 2.9, 1.9, 1.27);
+    r.poster('pr_rules', 'inner', 20.9, 2.95, 1.9, 1.2);
+    r.hang('blk_towel_rail', 'inner', 20.4, 1.4);
   });
 
   // Galeria 02.
@@ -357,16 +414,24 @@ function rooms(k) {
     r.inner('trm_pallet_wrapped_b', 21.2);
     r.at('trm_tool_cart', 19.2, 21, 1);
     r.poster('pr_mural_chalk', 'back', 21, 2.8, 2.4, 1.6);
+    r.hang('kz_tool_wall', 'inner', 20.8, 1.55, 0.85);
+    r.hang('blk_wall_clock', 'side', 21.8, 2.5);
+    r.hang('brk_pipe_wall', 'side', 22, 0.4, 0.75);
   });
   make('21', 2, 1, 1, (r) => {
     r.lay('met_memorial_altar', 21, 0, 23.3, r.yaw.back, 0.6);
-    for (const w of [19.3, 20.4]) r.at('met_canteen_bench', 21.4, w, 0);
+    for (const w of [19.2, 20.3, 21.4]) r.at('met_canteen_bench', 21.4, w, 0);
     r.poster('pr_mural_eye', 'back', 21, 2.4, 3.6, 2.4);
+    r.poster('pr_mural_time', 'side', 20.6, 2.6, 2.7, 1.8);
+    r.poster('pr_rules', 'inner', 20.8, 2.5, 2.2, 1.4);
+    r.at('brk_lectern', 19.1, 22.7, 2);
   });
   make('22', 2, -1, -1, (r) => {
     r.side('blm_implant_bench', 21);
-    r.back('lux_holo_screen_violet', 19.4);
-    r.back('lux_holo_screen_violet', 21.2);
+    // Ściana ekranów przed fotelem: przymusowy seans programu poprawczego.
+    r.hang('res_cctv_monitor_wall', 'back', 20.5, 1.15);
+    r.poster('pr_rules', 'back', 22.7, 2.4, 1.5, 0.95);
+    r.hang('trm_notice_board', 'inner', 19.7, 1.7);
     r.at('blk_gaming_chair', 20.4, 20.6, 2);
     r.inner('trm_control_cabinet', 21.4);
     r.poster('pr_mural_time', 'side', 19.4, 2.6, 2, 1.33);
@@ -375,7 +440,11 @@ function rooms(k) {
     r.side('lab_locker_bank', 20.6);
     r.back('trm_crate_long', 20.4);
     r.inner('trm_crate_secure', 19.8);
-    r.lay('blm_weapon_wall', 20.9, 1.35, 23.6, r.yaw.back);
+    r.lay('blm_weapon_wall', 20.9, 1.2, 23.6, r.yaw.back);
+    r.poster('pr_rules', 'side', 20.6, 2.95, 1.9, 1.2);
+    r.inner('blk_uniform_stand', 21.5);
+    r.back('blk_uniform_stand', 22.5);
+    r.hang('off_whiteboard_wall', 'inner', 20.2, 1.6);
   });
 }
 const sz1 = (s) => (s > 0 ? PI : 0);

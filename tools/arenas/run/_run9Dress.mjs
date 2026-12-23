@@ -325,7 +325,7 @@ export function dress(k) {
         'holo_helixa',
         'implants',
         'holo_drink',
-        'iskra',
+        'iskra_mono',
         'holo_koi',
       ][i],
       position: vec(x - Math.sign(x) * (w / 2 + 0.02), h - 16, z),

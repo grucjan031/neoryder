@@ -352,7 +352,7 @@ export function dress(k) {
       d: 15,
       top: 27,
       accent: 'violet',
-      neonTex: 'iskra',
+      neonTex: 'iskra_mono',
       neonTint: COLOR.violet,
       flickerPattern: 'fail',
       holoTex: 'holo_android',

@@ -158,7 +158,7 @@ export function dress(k, p) {
         .map((b) => topAt(b, x, z))
         .filter((top) => top !== undefined && top < y),
     );
-  const lightPower = [46, 60, 68, 47, 51, 85, 150, 85];
+  const lightPower = [46, 60, 68, 47, 51, 85, 105, 85];
   for (const [i, [, , r, h]] of rooms.entries()) {
     const warmHall = [0, 1, 6].includes(i);
     const xs = i === 6 ? 8 : i === 0 ? 2 : warmHall ? 4 : 3,
@@ -212,11 +212,15 @@ export function dress(k, p) {
           box(k, x, y, z, 1.44, 0.07, 0.28, 'light_panel', { ceiling: true });
         }
         const lightY = y - (warmHall ? 0.16 : 0.36);
-        if (powered && lit++ % (i === 6 ? 1 : i === 4 ? 2 : 3) === 0)
-          k.light(x, lightY, z, COLOR.warm, lightPower[i], 16, {
+        if (powered && lit++ % (i === 6 ? 1 : i === 4 ? 2 : 3) === 0) {
+          const floorY = floorBelow(x, lightY, z);
+          // Lampion 2 m nad deskami antresoli świeci słabiej niż nad halą, inaczej wypala podłogę i strop.
+          const power = i === 6 && floorY > 4 ? 46 : lightPower[i];
+          k.light(x, lightY, z, COLOR.warm, power, 16, {
             groundGlow: false,
-            floorY: floorBelow(x, lightY, z),
+            floorY,
           });
+        }
       }
     // Niskie skrzynie kupieckie z listwami i pokrywą, wzdłuż tylnych ścian.
     const outer = i === 7 ? r.minZ + 0.95 : r.maxZ - 0.95;
@@ -494,7 +498,7 @@ export function city(k) {
       'holo_helixa',
       'implants',
       'holo_drink',
-      'iskra',
+      'iskra_mono',
       'holo_koi',
     ][i];
     k.signs.push({

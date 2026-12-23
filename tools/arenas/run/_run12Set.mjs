@@ -369,6 +369,21 @@ export function technical(k) {
     deco(k, 'fus_overhead_cable_tray', x, 2.95, -13.35, Q);
   for (const x of [9.6, 16.4]) prop(k, 'fus_junction_box', x, -18.45);
   k.light(13, 1.4, -17.2, COLOR.green, 16, 6);
+  // Panele techniczne zamiast tynku i zielone listwy statusu między szafami.
+  for (const [x, z, w, d] of [
+    [17.96, -13, 0.08, 11.7],
+    [8.24, -15.65, 0.08, 6.4],
+    [8.24, -8.4, 0.08, 2.3],
+    [13.1, -18.96, 9.6, 0.08],
+  ])
+    box(k, x, 1.94, z, w, 3.86, d, 'x51_wall', { walkable: false });
+  for (const x of [8.31, 17.89])
+    for (const z of [-16, -13.35])
+      box(k, x, 1.5, z, 0.05, 2.6, 0.07, 'neon_green', { walkable: false });
+  box(k, 17.89, 1.5, -10.75, 0.05, 2.6, 0.07, 'neon_green', {
+    walkable: false,
+  });
+  deco(k, 'trm_notice_board', 17.9, 1.3, -8, -Q);
   const position = vec(13, 1.86, -18.6);
   frame(k, 13, 1.86, -18.6, 1.65, 0.83);
   k.decal('tv_patch', 13, 1.86, -18.6, 1.65, 0.83, 0, 'wall', 1);
@@ -411,17 +426,32 @@ export function technical(k) {
   show(k, 'morning', 12.2, 2.42, 4.4, 0, 1.8);
   show(k, 'weather', 17.77, 2.42, 13.9, -1, 1.8);
   plaque(k, 'store', 13, 2.84, 18.84, 4.1, 1.025, 2);
+  // Skład dekoracji: regał z rekwizytami na środku, sprzęt z planu, lamperia i pola odkładcze.
+  prop(k, 'trm_parcel_shelf', 12.9, 13.15);
+  prop(k, 'trm_parcel_shelf_b', 12.9, 12.5, 0, 2);
+  prop(k, 'trm_parcel_shelf', 17.66, 10.75, 0, -1);
+  prop(k, 'tv_monitor_cart', 8.8, 11.2, 0, 1);
+  prop(k, 'tv_spotlight', 9.25, 5.75);
+  prop(k, 'dc_flight_case', 16.9, 16.75, 0, 1);
+  deco(k, 'lux_paint_cans', 11.1, 0, 12.9, 0.3);
+  deco(k, 'trm_floor_frame', 14, 0.004, 15.6);
+  deco(k, 'trm_floor_frame', 14.6, 0.004, 8.4);
+  prop(k, 'lux_scaffold', 14.6, 8.4);
+  for (const [x, z, w, d] of [
+    [17.965, 11.6, 0.07, 14.7],
+    [8.235, 5.6, 0.07, 2.7],
+    [8.235, 14.45, 0.07, 8.8],
+    [13.1, 18.965, 9.6, 0.07],
+  ]) {
+    box(k, x, 0.62, z, w, 1.24, d, 'tv_backstage_wall', { walkable: false });
+    box(k, x, 1.27, z, w + 0.03, 0.06, d + (d < 1 ? 0.03 : 0), 'hivis', {
+      walkable: false,
+    });
+  }
   for (const z of [-14.1, -9.1, -2, 7.2, 14.4]) {
     box(k, 13, 3.8, z, 4.9, 0.18, 0.32, 'machine', overhead);
     box(k, 13, 3.69, z, 4.65, 0.038, 0.23, 'light_panel', overhead);
-    k.light(
-      13,
-      2.5,
-      z,
-      z < -7 ? COLOR.green : COLOR.warm,
-      z < -7 ? 34 : 52,
-      11,
-    );
+    k.light(13, 2.5, z, COLOR.warm, z < -7 ? 30 : z > 4 ? 38 : 52, 11);
   }
   return { position, size: vec(1.75, 0.96, 0.18) };
 }

@@ -64,6 +64,15 @@ Dogrywka od koordynatora (bez pełnego vitest i e2e, zrobi je koordynator):
 4. [x] boss2: spokojniejszy mur (ciemne bele u dołu, grafitowe pasy), siatki, ognisko, worki i pachołki nie wchodzą w modele, spawn robota za żebrem; przywołanie obejrzane w grze, sonda 0 pułapek. Zostało 13 ostrzeżeń map:qa: hałdy tła leżące na sobie za murem oraz obwiednia żeber, które są puste w środku.
 5. [x] Testy map (362 zielone), map:qa 0 błędów, scalenie, push i graf. Zawór pary run23 przesunięty na wolny odcinek ściany (zasłaniały go skrzynie). Pełny vitest i e2e robi koordynator.
 
+Druga dogrywka (po obchodzie koordynatora):
+
+1. [x] Poszarpane plamy pod lampami: przyczyna w pasmowaniu cieni kompozycji (`celBands`), naprawione wspólnie przez `celSoftness`; Kryjówka bez zmian.
+2. [x] Krawędź pod horyzontem na mapach na wysokości (run4, run11, run24): miasto w dole rozpływa się we mgle.
+3. [x] run4: gablota i szafa na akta stoją plecami do szyby, bez czarnej ściany w szczelinie.
+4. [x] run6: słabsze lampiony nad antresolą, zabudowane ściany nad galeriami.
+5. [x] Neon ISKRA: `iskra_mono` na run6, run9, run11, run23, eliteCourtyard i arenaRooftops; szyld Sanktuarium na run7 w ciepłej bieli.
+6. [x] run25: śluza wejściowa w holu; zamknięte dwa azyle (narożnik wejścia, za kapsułami w sali hodowli).
+
 ## Dziennik
 
 - 2026-12-22: `map:qa` wszystkich map; sonda gracza dla 33 map; nowe drzwi; naprawa ucieczek (boss2, run9) i pułapek (run4, 7, 8, 10, 23, 24, 25); przebudowa siatki nawigacji. Testy nawigacji: ostatni przebieg 257/258, jedyny błąd to próg w `run5Navigation`, zmieniony później i jeszcze nieuruchomiony ponownie. Limit 5h Codexa 94%, reset ok. 18:20.

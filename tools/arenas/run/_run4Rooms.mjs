@@ -739,9 +739,10 @@ function buildRoomR10(k, p) {
   p.prop('lab_prototype_weapon_rack', 22.4, -33.0, Y_L2, -1);
   p.prop('lab_prototype_weapon_rack', 22.4, -37.0, Y_L2, -1);
   p.prop('off_office_planter', 15.0, -39.2, Y_L2, 0);
-  p.prop('mall_kurogane_display', 18.6, -40.2, Y_L2, 0);
+  // Tyłem do szyby: ze szczeliny przy oknie nie widać czarnych pleców mebli.
+  p.prop('mall_kurogane_display', 18.6, -41.25, Y_L2, 0);
   p.prop('mall_kurogane_display', 19.5, -29.8, Y_L2, 2);
-  p.prop('lab_classified_cabinet', 21.15, -40.2, Y_L2, 0);
+  p.prop('lab_classified_cabinet', 21.15, -41.3, Y_L2, 0);
 
   // Wielkoformatowe ekrany strategiczne i panele akustyczne na południowej ścianie R10 (Z = -28.2).
   deco(k, 'off_conf_screen_wall', -8.5, Y_L2 + 0.9, -28.2, PI);

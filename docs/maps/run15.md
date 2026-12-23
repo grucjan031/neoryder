@@ -99,3 +99,7 @@ Punkt A przesunięto na (0; −4,5), bo kula ląduje na (0; 1).
 ### Słabe miejsca
 
 Brzegi sali doświetlają od 23 XII cztery światła, każde tylko w swojej połowie; pas przy scenie pozostaje najciemniejszy. Nad lampami foyer widać jasny krąg na suficie.
+
+### Dogrywka 2 (23 XII 2026)
+
+Loża VIP 2 ma prywatny bar naprzeciw akwarium, wszystkie loże mosiężną oprawę pikowanej ściany i stolik koktajlowy. Talerz lampy w loży jest grafitowy (mosiądz pod fioletowym światłem wyglądał na różowy). Magazyn to zaplecze baru i sprzętu: regał z alkoholem, kartony, lodówka, narzędzia, zapasowa kolumna.

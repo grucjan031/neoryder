@@ -27,7 +27,7 @@ export default function generate() {
   track(k);
   const { arena, p } = k;
   const sets = wallSets({
-    neons: ['implants', 'hotel', 'iskra'],
+    neons: ['implants', 'hotel', 'iskra_mono'],
     colors: [COLOR.blue, COLOR.warm, COLOR.violet],
     decals: ['poster_torn1', 'sticker_cluster', 'poster_torn3'],
     top: 6,
@@ -41,9 +41,9 @@ export default function generate() {
   // Wieża biurowa (landmark): 24 × 18 m w rzucie, 40 m wysokości, ekran na elewacji południowej.
   const TOWER = R(26, 42, -52, -34);
   k.mass(TOWER, 40, 'facade');
-  k.faceNeon(TOWER, 'S', 8, 26, 'iskra', 13, 6.5, COLOR.blue, 0.1);
+  k.faceNeon(TOWER, 'S', 8, 26, 'iskra_mono', 13, 6.5, COLOR.blue, 0.1);
   k.faceNeon(TOWER, 'S', 8, 14, 'implants', 8, 4, COLOR.warm, 0.2);
-  k.faceNeon(TOWER, 'W', 9, 26, 'iskra', 12, 6, COLOR.violet, 0.15);
+  k.faceNeon(TOWER, 'W', 9, 26, 'iskra_mono', 12, 6, COLOR.violet, 0.15);
   k.holo('holo_kurogane', 34, 34, -32.8, 12, 7, 0, COLOR.warm);
   for (const [x, y, z, c] of [
     [34, 26, -28, COLOR.blue],

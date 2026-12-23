@@ -336,15 +336,11 @@ function security(k) {
     prop(k, 'wh_weapon_case_stack', x, z);
   prop(k, 'city_barrier', -13.2, 24.2);
   prop(k, 'city_barrier', -20.4, 24.6);
-  crates(k, 'crate', [
-    [-18, 24.1],
-    [-16.8, 19.4],
-  ]);
-  crates(k, 'crate_small', [
-    [-17.55, 22.2],
-    [-17.9, 22.8],
-    [-11.9, 26.15],
-  ]);
+  // Ładunek śluzy: skrzynie zbrojeniowe w barwach magazynu, bez jasnych skrzyń do rozbicia.
+  prop(k, 'trm_crate_bio', -18, 24.1);
+  prop(k, 'kz_loot_crates', -16.8, 19.4);
+  prop(k, 'kz_loot_crates', -17.7, 22.4, 0, 1);
+  prop(k, 'kz_loot_crates', -11.9, 25.7);
   k.deco('wh_wall_terminal', -10.6, 1.15, 17.019);
   prop(k, 'city_holo_projector', -11.5, 21.5);
   k.holo('holo_kurogane', -11.5, 1.45, 21.5, 1.8, 1.8, 0, COLOR.amber);
@@ -365,10 +361,10 @@ function security(k) {
   for (const x of [-18.1, -12.85])
     mark(k, 'floor_lane_line', x, 24.25, 9, 0.5, quarter, COLOR.amber);
   mark(k, 'floor_pallet_bay', -20.2, 20.6, 3.2, 2.8, 0, COLOR.amber);
-  mark(k, 'floor_sector_k09', -20.2, 26.6, 3.2, 1.55);
+  mark(k, 'floor_sector_k09', -20.2, 26.6, 3.2, 1.55, quarter);
   mark(k, 'floor_arrow', -16, 24.8, 1.65, 1.8, 0, '#b4a58b');
   mark(k, 'floor_arrow', -7.4, 20, 1.8, 1.8, -quarter, '#a7aab0');
-  mark(k, 'floor_stop', -15, 28.9, 3.5, 0.9, 0, COLOR.amber);
+  mark(k, 'floor_stop', -15, 28.9, 3.5, 0.9, Math.PI, COLOR.amber);
   mark(k, 'manhole', -21.5, 17.3, 1.1, 1.1);
 }
 
@@ -837,8 +833,10 @@ function belt(k, x0, x1, z, cases = []) {
     len > 3.1 ? 'wh_belt_long' : len > 2.4 ? 'wh_belt' : 'wh_belt_short';
   k.deco(model, mid, 0, z);
   box(k, mid, 0.45, z, len, 0.9, 1.1, 'metal', { visible: false });
-  for (const [x, mat] of cases)
-    box(k, x, 1.14, z, 0.5, 0.5, 0.5, mat, { model: 'crate_small' });
+  for (const [x, mat] of cases) {
+    box(k, x, 1.14, z, 0.5, 0.5, 0.5, mat);
+    box(k, x, 1.405, z, 0.52, 0.03, 0.12, 'hivis', { walkable: false });
+  }
 }
 
 // Slim post lamp: the arm and the visible lamp head carry the light.
@@ -954,13 +952,15 @@ function depositCage(k) {
     x1 = 18.2,
     z0 = -38,
     z1 = -31.6;
-  mesh(k, 'z', x0, z0, z1, [[-35.9, -34]]);
-  mesh(k, 'z', x1, z0, z1);
-  mesh(k, 'x', z1, x0, x1, [[16, 17.6]], 2.5, false);
+  // Dach powyżej skoku z balustrady podnośnika: niżej gracz stałby na nim poza zasięgiem wrogów.
+  const h = 4;
+  mesh(k, 'z', x0, z0, z1, [[-35.9, -34]], h);
+  mesh(k, 'z', x1, z0, z1, [], h);
+  mesh(k, 'x', z1, x0, x1, [[16, 17.6]], h, false);
   box(
     k,
     (x0 + x1) / 2,
-    2.63,
+    h + 0.13,
     (z0 + z1) / 2,
     x1 - x0,
     0.06,
@@ -981,8 +981,8 @@ function depositCage(k) {
     model: 'crate_small',
     material: 'container_graphite',
   });
-  box(k, 16.6, 2.58, -34.8, 1.1, 0.06, 0.16, 'light_panel');
-  k.light(16.6, 2.4, -34.8, COLOR.amber, 3, 5, {
+  box(k, 16.6, h + 0.08, -34.8, 1.1, 0.06, 0.16, 'light_panel');
+  k.light(16.6, h - 0.1, -34.8, COLOR.amber, 7, 7, {
     floorY: 0,
     cone: false,
     groundGlow: false,
@@ -996,6 +996,8 @@ function containerYard(k) {
   prop(k, 'port_container_20_olive', 20, -34.9, 0, 1);
   prop(k, 'port_container_20_graphite', 20, -28.8, 0, 1);
   prop(k, 'port_container_20_ochre', 20, -34.9, 2.591, 1);
+  // Drugi poziom także tu: z podnośnika dałoby się wskoczyć na dach i strzelać bezkarnie.
+  prop(k, 'port_container_20_navy', 20, -28.8, 2.591, 1);
   lamp(k, 23.8, 11.38, -31, COLOR.warm, 40, 20);
   mark(k, 'floor_lane_line', 23.9, -31.5, 11, 0.5, quarter, COLOR.amber);
   mark(k, 'floor_hazard', 23.9, -25.3, 2.4, 0.6, 0);
@@ -1054,7 +1056,7 @@ function scissorLift(k) {
   rail(k, 'x', -29.12, 15.1, 18.1, 1.6);
   rail(k, 'x', -27.08, 15.1, 18.1, 1.6);
   rail(k, 'z', 18.12, -29.1, -27.1, 1.6);
-  prop(k, 'wh_weapon_case_stack', 17.3, -28.1, 1.6, 0);
+  prop(k, 'kz_loot_crates', 17.5, -28.5, 1.6);
   box(k, 15.6, 2.35, -29.05, 0.1, 1.5, 0.1, 'machine');
   box(k, 15.6, 3.2, -29.05, 0.22, 0.22, 0.22, 'neon_amber');
   k.light(15.6, 3.2, -28.9, COLOR.amber, 14, 7, {
@@ -1066,35 +1068,23 @@ function scissorLift(k) {
   mark(k, 'floor_hazard', 16.6, -25.9, 4.2, 0.6, 0);
 }
 
-// A rack frame leans on a crate stack; its load is strewn across the floor.
+// A toppled rack; its load is strewn across the floor.
 function spilledRack(k) {
-  for (const [z, mat, h, d] of [
-    [-24.0, 'container_graphite', 0.12, 1.2],
-    [-24.8, 'metal', 0.1, 0.1],
-    [-23.2, 'metal', 0.1, 0.1],
-  ])
-    box(k, 17.6, 1.0, z, 4.2, h, d, mat, { rotation: vec(0, 0, 0.49) });
-  for (const [y, z] of [
-    [0.5, -24],
-    [1.5, -24],
-    [0.5, -22.7],
-  ])
-    k.arena.block({
-      position: vec(20, y, z),
-      size: vec(1, 1, 1),
-      model: 'crate',
-      material: 'container_graphite',
-    });
+  // Regał leży płasko: wejdzie na niego i gracz, i wróg.
+  k.arena.block({
+    position: vec(17.6, 0.55, -23.8),
+    size: vec(2.4, 1.1, 3.4),
+    rotation: vec(0, quarter, 0),
+    model: 'ab_rack_low_toppled',
+    material: 'metal',
+    instance: true,
+  });
+  prop(k, 'trm_crate_secure', 20.2, -23.6, 0, 1);
   crates(k, 'crate_small', [
-    [16.1, -23.2],
-    [16.8, -24.9],
-    [17.5, -22.5],
-    [17.2, -25.75],
-    [15.5, -24.3],
-    [19, -22.5],
+    [15.2, -23.2],
+    [19, -22.3],
   ]);
-  prop(k, 'wh_weapon_case_stack', 16.3, -26.2, 0, 1);
-  prop(k, 'city_crates', 18.1, -25.55);
+  prop(k, 'trm_crate_long', 16.4, -26.1);
   mark(k, 'oil_stain', 17.4, -24.2, 3.4, 2.2);
   mark(k, 'crack_floor', 18, -23, 2.6, 1.3);
   mark(k, 'floor_hazard', 17.5, -21.5, 6, 0.6, 0);
@@ -1176,6 +1166,12 @@ function fittings(k) {
     visible: false,
     walkable: false,
   });
+  // Koniec wschodniej galerii: podręczny magazyn i hydrant.
+  prop(k, 'kz_parts_shelf', 26.7, 13.42, 3.6, 2);
+  k.deco('kz_hose_reel', 28, 4.7, 12.8, -quarter);
+  // Ściana warsztatu nad antresolą.
+  k.deco('wh_wall_run', -16, 3.35, -8, 0, 0.72);
+  poster(k, 'helmet', -18.6, 4.6, -7.98, 0);
   for (const z of [4.6, -10.4]) {
     run(28, 3.6, z, 3);
     box(k, 27.86, 5.1, z, 0.3, 3, 7.8, 'metal', {
@@ -1211,6 +1207,11 @@ function fittings(k) {
   prop(k, 'wh_weapon_case_stack', 27.1, -17.4, 0, 1);
   // Paletyzator PP-4 między liniami sortowania.
   k.deco('wh_palletizer', 2.2, 0, -31.1);
+  // Osłona strefy robota domyka szczeliny przy taśmach: gracz by się w nich schował przed wrogami.
+  mesh(k, 'x', -28.68, 0, 4.4, [], 1.8);
+  mesh(k, 'z', 0, -30.4, -28.68, [], 1.8, false);
+  mesh(k, 'z', 4.4, -29.9, -28.68, [], 1.8, false);
+  box(k, 2.2, 0.5, -33.46, 4.5, 1, 0.66, 'machine');
   for (const [x, z, w, h, d] of [
     [2.2, -31.4, 1.9, 4, 2],
     [0.85, -29.75, 1.4, 1.6, 0.9],

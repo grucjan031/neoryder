@@ -9216,8 +9216,8 @@
     ]
   },
   "met_stall_food": {
-    "min": [-1.8, 0, -1.0],
-    "max": [1.8, 2.7, 1.0],
+    "min": [-1.8, 0, -1],
+    "max": [1.8, 2.7, 1],
     "materials": [
       "mat_cable",
       "mat_fabric",
@@ -9235,8 +9235,8 @@
     ]
   },
   "met_stall_parts": {
-    "min": [-1.8, 0, -1.0],
-    "max": [1.8, 2.7, 1.0],
+    "min": [-1.8, 0, -1],
+    "max": [1.8, 2.7, 1],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9252,8 +9252,8 @@
     ]
   },
   "met_stall_cloth": {
-    "min": [-1.8, 0, -1.0],
-    "max": [1.8, 2.7, 1.0],
+    "min": [-1.8, 0, -1],
+    "max": [1.8, 2.7, 1],
     "materials": [
       "mat_cable",
       "mat_fabric",
@@ -9342,8 +9342,8 @@
     ]
   },
   "met_radio_rack": {
-    "min": [-1.0, 0, -0.45],
-    "max": [1.0, 2.2, 0.45],
+    "min": [-1, 0, -0.45],
+    "max": [1, 2.2, 0.45],
     "materials": [
       "mat_cable",
       "mat_glass",
@@ -9363,8 +9363,8 @@
     ]
   },
   "met_talent_terminal": {
-    "min": [-1.0, 0, -0.4],
-    "max": [1.0, 2.5, 0.4],
+    "min": [-1, 0, -0.4],
+    "max": [1, 2.5, 0.4],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9381,8 +9381,8 @@
     ]
   },
   "met_bar_counter": {
-    "min": [-2.0, 0, -0.5],
-    "max": [2.0, 1.12, 0.5],
+    "min": [-2, 0, -0.5],
+    "max": [2, 1.12, 0.5],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9700,8 +9700,8 @@
     ]
   },
   "met_hero_sign": {
-    "min": [-7.0, 0, -0.5],
-    "max": [7.0, 5, 0.5],
+    "min": [-7, 0, -0.5],
+    "max": [7, 5, 0.5],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9714,8 +9714,8 @@
     ]
   },
   "met_lantern_garland": {
-    "min": [-6.0, 0, -0.3],
-    "max": [6.0, 1.8, 0.3],
+    "min": [-6, 0, -0.3],
+    "max": [6, 1.8, 0.3],
     "materials": [
       "mat_fabric",
       "mat_hivis",
@@ -9804,8 +9804,8 @@
     ]
   },
   "met_bar_stage": {
-    "min": [-2.0, 0, -1.1],
-    "max": [2.0, 2.6, 1.1],
+    "min": [-2, 0, -1.1],
+    "max": [2, 2.6, 1.1],
     "materials": [
       "mat_cable",
       "mat_fabric",
@@ -14844,7 +14844,7 @@
     ]
   },
   "run24_cage": {
-    "min": [-2.175, 0.0, -2.175],
+    "min": [-2.175, 0, -2.175],
     "max": [2.175, 5.92, 2.549],
     "materials": [
       "mat_neon_amber",
@@ -14860,7 +14860,7 @@
     "materials": ["mat_neon_amber", "mat_vlt_brass"]
   },
   "run24_wall": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.6, 0.15],
     "materials": [
       "mat_res_dark_walnut",
@@ -14870,7 +14870,7 @@
     ]
   },
   "run24_wall_slat": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.6, 0.15],
     "materials": [
       "mat_neon_amber",
@@ -14881,7 +14881,7 @@
     ]
   },
   "run24_wall_niche": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.6, 0.21],
     "materials": [
       "mat_blk_white",
@@ -14894,12 +14894,12 @@
     ]
   },
   "run24_wall_tall": {
-    "min": [-1.5, -0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.45, 0.15],
     "materials": ["mat_res_dark_walnut", "mat_run24_wallpaper", "mat_vlt_brass"]
   },
   "run24_sconce": {
-    "min": [-0.225, 0.0, -0.0],
+    "min": [-0.225, 0, 0],
     "max": [0.225, 0.541, 0.14],
     "materials": ["mat_light_white", "mat_neon_amber", "mat_vlt_brass"]
   },
@@ -14909,17 +14909,17 @@
     "materials": ["mat_light_white", "mat_vlt_brass"]
   },
   "run24_bars": {
-    "min": [-1.485, 0.0, -0.1],
+    "min": [-1.485, 0, -0.1],
     "max": [1.485, 3.51, 0.115],
     "materials": ["mat_neon_amber", "mat_res_dark_walnut", "mat_vlt_brass"]
   },
   "run24_curtain": {
-    "min": [-0.75, 0.0, -0.049],
+    "min": [-0.75, 0, -0.049],
     "max": [0.75, 3.47, 0.249],
     "materials": ["mat_blk_violet", "mat_vlt_brass"]
   },
   "run24_butler": {
-    "min": [-0.95, 0.0, -0.453],
+    "min": [-0.95, 0, -0.453],
     "max": [0.8, 0.484, 1.298],
     "materials": [
       "mat_blk_white",
@@ -14941,7 +14941,7 @@
     ]
   },
   "run24_rail": {
-    "min": [-0.535, 0.0, -0.06],
+    "min": [-0.535, 0, -0.06],
     "max": [0.5, 1.095, 0.06],
     "materials": ["mat_res_dark_walnut", "mat_vlt_brass"]
   },
@@ -15283,7 +15283,7 @@
     ]
   },
   "run25_trap": {
-    "min": [-0.84, 0.0, -0.967],
+    "min": [-0.84, 0, -0.967],
     "max": [1.024, 2.743, 1.125],
     "materials": [
       "mat_bio_leaf",
@@ -15298,7 +15298,7 @@
     ]
   },
   "run25_wall_lab": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.8, 0.135],
     "materials": [
       "mat_bio_frame",
@@ -15312,7 +15312,7 @@
     ]
   },
   "run25_wall_pipes": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.8, 0.352],
     "materials": [
       "mat_bio_frame",
@@ -15325,7 +15325,7 @@
     ]
   },
   "run25_wall_specimen": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.8, 0.235],
     "materials": [
       "mat_bio_frame",
@@ -15345,7 +15345,7 @@
     ]
   },
   "run25_wall_broken": {
-    "min": [-1.5, 0.0, -0.081],
+    "min": [-1.5, 0, -0.081],
     "max": [1.5, 3.8, 0.52],
     "materials": [
       "mat_bio_bark",
@@ -15361,7 +15361,7 @@
     ]
   },
   "run25_pod_crane": {
-    "min": [-1.09, 0.0, -1.09],
+    "min": [-1.09, 0, -1.09],
     "max": [1.09, 2.428, 1.09],
     "materials": [
       "mat_bio_frame",
@@ -15378,8 +15378,8 @@
     ]
   },
   "run25_catwalk": {
-    "min": [-1.0, -0.21, -0.85],
-    "max": [1.0, 1.115, 0.84],
+    "min": [-1, -0.21, -0.85],
+    "max": [1, 1.115, 0.84],
     "materials": ["mat_bio_frame", "mat_hivis", "mat_mtr_steel"]
   },
   "run25_steps": {
@@ -15388,7 +15388,7 @@
     "materials": ["mat_bio_frame", "mat_hivis", "mat_mtr_steel"]
   },
   "run24_chandelier": {
-    "min": [-1.41, 0.0, -1.41],
+    "min": [-1.41, 0, -1.41],
     "max": [1.41, 1.5, 1.41],
     "materials": [
       "mat_glass_clear",
@@ -15398,7 +15398,7 @@
     ]
   },
   "run24_safe": {
-    "min": [-0.655, -0.005, -0.0],
+    "min": [-0.655, -0.005, 0],
     "max": [0.655, 1.405, 0.103],
     "materials": [
       "mat_blk_violet",
@@ -15429,7 +15429,7 @@
     ]
   },
   "run5_pond": {
-    "min": [-2.94, 0.0, -2.94],
+    "min": [-2.94, 0, -2.94],
     "max": [2.94, 0.56, 2.94],
     "materials": [
       "mat_bio_leaf",
@@ -15445,7 +15445,7 @@
     ]
   },
   "run5_planter_a": {
-    "min": [-1.2, 0.0, -1.293],
+    "min": [-1.2, 0, -1.293],
     "max": [1.239, 1.943, 1.2],
     "materials": [
       "mat_bio_leaf",
@@ -15459,7 +15459,7 @@
     ]
   },
   "run5_planter_b": {
-    "min": [-1.237, 0.0, -1.201],
+    "min": [-1.237, 0, -1.201],
     "max": [1.279, 2.016, 1.234],
     "materials": [
       "mat_bio_leaf",
@@ -15473,7 +15473,7 @@
     ]
   },
   "run5_sky_garden": {
-    "min": [-1.792, 0.0, -1.801],
+    "min": [-1.792, 0, -1.801],
     "max": [1.792, 2.62, 1.801],
     "materials": [
       "mat_bio_bark",
@@ -15501,7 +15501,7 @@
     ]
   },
   "run23_wall_jars": {
-    "min": [-1.5, 0.0, -0.0],
+    "min": [-1.5, 0, 0],
     "max": [1.5, 3.1, 0.37],
     "materials": [
       "mat_bio_petal_gold",
@@ -15518,7 +15518,7 @@
     ]
   },
   "run23_wall_cloth": {
-    "min": [-1.45, 0.0, -0.0],
+    "min": [-1.45, 0, 0],
     "max": [1.45, 3.015, 0.39],
     "materials": [
       "mat_bio_petal",
@@ -15533,7 +15533,7 @@
     ]
   },
   "run23_wall_radio": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.1, 0.355],
     "materials": [
       "mat_bio_petal_gold",
@@ -15552,7 +15552,7 @@
     ]
   },
   "run23_wall_shrine": {
-    "min": [-1.487, 0.0, -0.0],
+    "min": [-1.487, 0, 0],
     "max": [1.487, 3.115, 0.38],
     "materials": [
       "mat_bio_petal",
@@ -15567,7 +15567,7 @@
     ]
   },
   "run6_kettle": {
-    "min": [-1.9, 0.0, -1.9],
+    "min": [-1.9, 0, -1.9],
     "max": [2.497, 5.235, 1.9],
     "materials": [
       "mat_bio_petal_gold",
@@ -15592,7 +15592,7 @@
     ]
   },
   "run6_wall_shutter": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.1, 0.39],
     "materials": [
       "mat_bio_petal_gold",
@@ -15608,7 +15608,7 @@
     ]
   },
   "run6_wall_lantern": {
-    "min": [-1.5, 0.0, 0.005],
+    "min": [-1.5, 0, 0.005],
     "max": [1.5, 3.1, 0.402],
     "materials": [
       "mat_bio_petal_gold",
@@ -15622,7 +15622,7 @@
     ]
   },
   "run6_wall_parts": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.1, 0.39],
     "materials": [
       "mat_bio_petal_gold",
@@ -15639,7 +15639,7 @@
     ]
   },
   "run6_wall_fish": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.1, 0.39],
     "materials": [
       "mat_bio_petal_gold",
@@ -15654,7 +15654,7 @@
     ]
   },
   "run6_wall_tea": {
-    "min": [-1.49, -0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.1, 0.372],
     "materials": [
       "mat_bio_petal_gold",
@@ -16167,7 +16167,7 @@
     ]
   },
   "run9_clock": {
-    "min": [-1.8, 0.0, -1.8],
+    "min": [-1.8, 0, -1.8],
     "max": [1.8, 6.504, 1.8],
     "materials": [
       "mat_light_white",
@@ -16226,7 +16226,7 @@
     ]
   },
   "run9_wall_phones": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.39],
     "materials": [
       "mat_blk_violet",
@@ -16243,7 +16243,7 @@
     ]
   },
   "run9_wall_news": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.39],
     "materials": [
       "mat_blk_violet",
@@ -16259,7 +16259,7 @@
     ]
   },
   "run9_wall_board": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.32, 0.393],
     "materials": [
       "mat_light_white",
@@ -16273,7 +16273,7 @@
     ]
   },
   "run9_wall_lockers": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.06, 0.48],
     "materials": [
       "mat_blk_violet",
@@ -16306,7 +16306,7 @@
     ]
   },
   "run10_load": {
-    "min": [-1.45, 0.0, -0.915],
+    "min": [-1.45, 0, -0.915],
     "max": [1.56, 2.348, 0.915],
     "materials": [
       "mat_hivis",
@@ -16323,7 +16323,7 @@
     "materials": ["mat_hivis", "mat_mtr_black", "mat_mtr_steel", "mat_rust"]
   },
   "run10_wall_bunk": {
-    "min": [-1.52, 0.0, 0.003],
+    "min": [-1.52, 0, 0.003],
     "max": [1.52, 3.24, 0.78],
     "materials": [
       "mat_blk_violet",
@@ -16343,7 +16343,7 @@
     ]
   },
   "run10_wall_lockers": {
-    "min": [-1.455, 0.0, -0.016],
+    "min": [-1.455, 0, -0.016],
     "max": [1.455, 2.49, 0.76],
     "materials": [
       "mat_brk_olive",
@@ -16358,7 +16358,7 @@
     ]
   },
   "run10_wall_pipes": {
-    "min": [-1.45, 0.0, -0.017],
+    "min": [-1.45, 0, -0.017],
     "max": [1.45, 3.2, 0.483],
     "materials": [
       "mat_brk_olive",
@@ -16391,7 +16391,7 @@
     ]
   },
   "run10_wall_altar": {
-    "min": [-1.402, 0.0, -0.0],
+    "min": [-1.402, 0, 0],
     "max": [1.402, 3.1, 0.57],
     "materials": [
       "mat_blk_violet",
@@ -16405,7 +16405,7 @@
     ]
   },
   "run4_pendulum": {
-    "min": [-1.02, 0.0, -1.02],
+    "min": [-1.02, 0, -1.02],
     "max": [1.02, 12.62, 1.02],
     "materials": [
       "mat_mtr_black",
@@ -16415,7 +16415,7 @@
     ]
   },
   "run4_dial": {
-    "min": [-2.629, 0.0, -2.629],
+    "min": [-2.629, 0, -2.629],
     "max": [2.629, 0.5, 2.629],
     "materials": [
       "mat_mtr_black",
@@ -16426,7 +16426,7 @@
     ]
   },
   "run4_wall_trophy": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.32],
     "materials": [
       "mat_glass_clear",
@@ -16439,7 +16439,7 @@
     ]
   },
   "run4_wall_relief": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.38],
     "materials": [
       "mat_mtr_black",
@@ -16453,7 +16453,7 @@
     ]
   },
   "run4_wall_green": {
-    "min": [-1.501, 0.0, -0.0],
+    "min": [-1.501, 0, 0],
     "max": [1.566, 3.2, 0.37],
     "materials": [
       "mat_bio_leaf",
@@ -16467,7 +16467,7 @@
     ]
   },
   "run4_wall_library": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.23, 0.642],
     "materials": [
       "mat_blk_violet",
@@ -16483,7 +16483,7 @@
     ]
   },
   "run4_wall_bar": {
-    "min": [-1.48, -0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.42],
     "materials": [
       "mat_blk_violet",
@@ -16502,8 +16502,8 @@
     ]
   },
   "run7_panther": {
-    "min": [-1.358, 0.0, -2.004],
-    "max": [1.25, 2.06, 2.0],
+    "min": [-1.358, 0, -2.004],
+    "max": [1.25, 2.06, 2],
     "materials": [
       "mat_bio_stone",
       "mat_mtr_black",
@@ -16512,7 +16512,7 @@
     ]
   },
   "run7_pine": {
-    "min": [-2.142, 0.0, -1.621],
+    "min": [-2.142, 0, -1.621],
     "max": [1.949, 4.32, 1.719],
     "materials": [
       "mat_bio_bark",
@@ -16526,7 +16526,7 @@
     ]
   },
   "run7_wall_shoji": {
-    "min": [-1.495, 0.0, 0.015],
+    "min": [-1.495, 0, 0.015],
     "max": [1.495, 3.2, 0.27],
     "materials": [
       "mat_bio_leaf",
@@ -16539,7 +16539,7 @@
     ]
   },
   "run7_wall_armor": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.55],
     "materials": [
       "mat_blk_violet",
@@ -16554,7 +16554,7 @@
     ]
   },
   "run7_wall_wine": {
-    "min": [-1.499, 0.0, -0.0],
+    "min": [-1.499, 0, 0],
     "max": [1.499, 3.2, 0.52],
     "materials": [
       "mat_brk_sand",
@@ -16568,7 +16568,7 @@
     ]
   },
   "run7_wall_scroll": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.5],
     "materials": [
       "mat_bio_bark",
@@ -16584,7 +16584,7 @@
     ]
   },
   "run7_wall_trophies": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.461],
     "materials": [
       "mat_blk_violet",
@@ -16598,7 +16598,7 @@
     ]
   },
   "run8_segment": {
-    "min": [-1.45, 0.0, -0.95],
+    "min": [-1.45, 0, -0.95],
     "max": [1.739, 4.55, 0.95],
     "materials": [
       "mat_brk_sand",
@@ -16623,7 +16623,7 @@
     ]
   },
   "run8_wall_tiles": {
-    "min": [-1.49, -0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.542],
     "materials": [
       "mat_brk_sand",
@@ -16635,7 +16635,7 @@
     ]
   },
   "run8_wall_coolant": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.736],
     "materials": [
       "mat_blk_violet",
@@ -16649,7 +16649,7 @@
     ]
   },
   "run8_wall_console": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.55],
     "materials": [
       "mat_brk_olive",
@@ -16666,7 +16666,7 @@
     ]
   },
   "run8_wall_coils": {
-    "min": [-1.49, -0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.4],
     "materials": [
       "mat_blk_violet",
@@ -16681,7 +16681,7 @@
     ]
   },
   "run8_wall_suits": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.45],
     "materials": [
       "mat_brk_olive",
@@ -16712,7 +16712,7 @@
     ]
   },
   "boss2_hand": {
-    "min": [-1.665, 0.0, -1.26],
+    "min": [-1.665, 0, -1.26],
     "max": [2.691, 5.915, 2.681],
     "materials": [
       "mat_blk_violet",
@@ -16726,7 +16726,7 @@
   },
   "boss2_magnet": {
     "min": [-1.38, -1.6, -1.38],
-    "max": [1.38, 14.0, 1.38],
+    "max": [1.38, 14, 1.38],
     "materials": [
       "mat_hivis",
       "mat_mtr_black",
@@ -16748,8 +16748,8 @@
     ]
   },
   "boss2_ribs": {
-    "min": [-8.0, -0.032, -3.687],
-    "max": [8.0, 9.506, 3.687],
+    "min": [-8, -0.032, -3.687],
+    "max": [8, 9.506, 3.687],
     "materials": [
       "mat_blk_violet",
       "mat_brk_olive",
@@ -16761,7 +16761,7 @@
     ]
   },
   "boss2_wall_parts": {
-    "min": [-1.49, 0.0, -0.0],
+    "min": [-1.49, 0, 0],
     "max": [1.49, 3.2, 0.425],
     "materials": [
       "mat_blk_violet",
@@ -16803,7 +16803,7 @@
     ]
   },
   "run9_wall_alcove": {
-    "min": [-1.52, 0.0, -0.0],
+    "min": [-1.52, 0, 0],
     "max": [1.52, 3.56, 0.39],
     "materials": [
       "mat_mtr_black",
@@ -16817,7 +16817,7 @@
     ]
   },
   "run9_planter": {
-    "min": [-1.276, 0.0, -1.276],
+    "min": [-1.276, 0, -1.276],
     "max": [1.276, 3.35, 1.276],
     "materials": [
       "mat_bio_bark",
@@ -16832,7 +16832,7 @@
     ]
   },
   "run9_kiosk": {
-    "min": [-1.284, 0.0, -1.284],
+    "min": [-1.284, 0, -1.284],
     "max": [1.284, 3.02, 1.284],
     "materials": [
       "mat_blk_violet",
@@ -16847,7 +16847,7 @@
     ]
   },
   "run9_tram": {
-    "min": [-2.7, 0.0, -1.1],
+    "min": [-2.7, 0, -1.1],
     "max": [2.7, 3.049, 1.1],
     "materials": [
       "mat_blk_violet",
@@ -16982,7 +16982,7 @@
     ]
   },
   "run5_mod_aquarium": {
-    "min": [-1.495, 0.0, -0.0],
+    "min": [-1.495, 0, 0],
     "max": [1.495, 3.2, 0.41],
     "materials": [
       "mat_bio_leaf",
@@ -17001,7 +17001,7 @@
     ]
   },
   "run5_mod_herbarium": {
-    "min": [-1.495, 0.0, -0.0],
+    "min": [-1.495, 0, 0],
     "max": [1.495, 3.2, 0.39],
     "materials": [
       "mat_bio_leaf",
@@ -17021,7 +17021,7 @@
     ]
   },
   "run5_mod_capsules": {
-    "min": [-1.495, 0.0, -0.0],
+    "min": [-1.495, 0, 0],
     "max": [1.495, 3.2, 0.426],
     "materials": [
       "mat_bio_leaf",
@@ -17039,7 +17039,7 @@
     ]
   },
   "run5_mod_spine": {
-    "min": [-1.495, 0.0, -0.0],
+    "min": [-1.495, 0, 0],
     "max": [1.495, 3.2, 0.42],
     "materials": [
       "mat_bio_leaf",
@@ -17054,7 +17054,7 @@
     ]
   },
   "run5_bench": {
-    "min": [-1.49, 0.0, -1.565],
+    "min": [-1.49, 0, -1.565],
     "max": [1.431, 2.52, 1.33],
     "materials": [
       "mat_bio_leaf",
@@ -17101,7 +17101,7 @@
     ]
   },
   "run24_wall_flat": {
-    "min": [-1.48, -0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.51],
     "materials": [
       "mat_blk_violet",
@@ -17118,7 +17118,7 @@
     ]
   },
   "run24_wall_gym": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.41],
     "materials": [
       "mat_blk_violet",
@@ -17133,7 +17133,7 @@
     ]
   },
   "run24_wall_tech": {
-    "min": [-1.48, 0.0, -0.158],
+    "min": [-1.48, 0, -0.158],
     "max": [1.48, 3.2, 0.45],
     "materials": [
       "mat_blk_violet",
@@ -17149,7 +17149,7 @@
     ]
   },
   "run24_wall_files": {
-    "min": [-1.48, 0.0, -0.0],
+    "min": [-1.48, 0, 0],
     "max": [1.48, 3.2, 0.577],
     "materials": [
       "mat_blk_violet",
@@ -17164,7 +17164,7 @@
     ]
   },
   "run25_tank_sleeper": {
-    "min": [-0.75, 0.0, -0.787],
+    "min": [-0.75, 0, -0.787],
     "max": [0.75, 3.568, 0.775],
     "materials": [
       "mat_bio_frame",
@@ -17177,7 +17177,7 @@
     ]
   },
   "run25_tank_bloom": {
-    "min": [-0.75, 0.0, -0.787],
+    "min": [-0.75, 0, -0.787],
     "max": [0.75, 3.568, 0.775],
     "materials": [
       "mat_bio_frame",
@@ -17195,7 +17195,7 @@
     ]
   },
   "run25_tank_jelly": {
-    "min": [-0.75, 0.0, -0.787],
+    "min": [-0.75, 0, -0.787],
     "max": [0.75, 3.568, 0.775],
     "materials": [
       "mat_bio_frame",
@@ -17210,7 +17210,7 @@
     ]
   },
   "run5_gurney": {
-    "min": [-0.624, 0.0, -1.1],
+    "min": [-0.624, 0, -1.1],
     "max": [0.755, 2.095, 1.1],
     "materials": [
       "mat_blk_violet",
@@ -17224,7 +17224,7 @@
     ]
   },
   "run5_island": {
-    "min": [-1.18, 0.0, -1.18],
+    "min": [-1.18, 0, -1.18],
     "max": [1.18, 2.44, 1.18],
     "materials": [
       "mat_bio_leaf",
@@ -17244,7 +17244,7 @@
     ]
   },
   "run5_curtain": {
-    "min": [-1.62, 0.0, -0.472],
+    "min": [-1.62, 0, -0.472],
     "max": [1.62, 2.11, 0.535],
     "materials": [
       "mat_bio_leaf_dark",
