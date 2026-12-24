@@ -29,7 +29,7 @@ import { BloomPass } from './bloom';
 import { FrameScene } from './frameScene';
 import { getQuality, getResolutionScale } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
-import { surfaceTexture } from './surfaceTextures';
+import { surfaceTexture, texturesSettled } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
 import { syncMaterials } from './materials';
 import { hasFoliage, hideNoOutline } from './noOutline';
@@ -1299,6 +1299,7 @@ export class StylePipeline {
       }
       await Promise.all(pending);
     }
+    await texturesSettled();
     if (cancelled()) return;
     const restoreScene = disableCulling(scene);
     const samples: Object3D[] = [];

@@ -245,6 +245,8 @@ export interface TextureEntry {
   ready: { value: number };
 }
 const entries = new Map<string, TextureEntry>();
+/** Tekstury w drodze: pobieranie i dekodowanie. */
+const pending = new Set<Promise<void>>();
 const readyListeners = new Map<string, Array<(texture: Texture) => void>>();
 // Lista z Vite pozwala pominąć żądanie brakującego pliku (bez błędów HTTP w konsoli).
 const available = new Set(
@@ -288,7 +290,7 @@ export function assetTexture(
       readyListeners.delete(key);
       return entry;
     }
-    void fetch(path)
+    const loading = fetch(path)
       .then(async (response) => {
         if (
           !response.ok ||
@@ -313,8 +315,20 @@ export function assetTexture(
         readyListeners.delete(key);
         console.warn(`Brak tekstury ${path}; użyto wzoru zastępczego.`);
       });
+    trackTexture(loading);
   }
   return entry;
+}
+
+/** Dolicza pobieranie do rozgrzewki. */
+export function trackTexture(loading: Promise<void>): void {
+  pending.add(loading);
+  void loading.finally(() => pending.delete(loading));
+}
+
+/** Zamówione dotąd tekstury są zdekodowane (albo zgłosiły brak). Rozgrzewka wysyła je przed startem gry. */
+export async function texturesSettled(): Promise<void> {
+  await Promise.all(pending);
 }
 
 export function surfaceTexture(name: SurfaceTexture): TextureEntry {
