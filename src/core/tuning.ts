@@ -1557,6 +1557,48 @@ export const tuning = {
     pushHitstopMs: 40,
     pushShake: 0.35,
     barrierFlashS: 0.12,
+    /** Luz między kapsułą a ścianą przy teleportach (m). */
+    teleportSkinM: 0.05,
+    /** Wstrząs przy wybuchach spelli i krótki przy rzuceniu. */
+    burstShake: 0.4,
+    burstShakeS: 0.3,
+    castShake: 0.12,
+    castShakeS: 0.14,
+    burstHitstopMs: 35,
+    /** Wybuch spella słabnie do tego ułamka na brzegu promienia. */
+    burstEdgeScale: 0.6,
+    /** Prąd czasowy: próbkowanie śladu, czas przelotu i skok uznany za obcy teleport. */
+    rewindSampleS: 0.1,
+    rewindTravelS: 0.34,
+    rewindBreakM: 12,
+    /** Skok fazowy: krok sprawdzania, wysokość przeszkody do przeskoczenia, spadek i minimum. */
+    phaseSweepM: 0.2,
+    phaseHopM: 1.2,
+    phaseHopStepM: 0.3,
+    phaseMaxDropM: 6,
+    phaseMinM: 1,
+    /** Przywołańcy: wejście i wyjście przez szczelinę, wysokość piersi, stopień, utknięcie. */
+    summonEnterS: 0.4,
+    summonExitS: 0.45,
+    summonChestM: 0.7,
+    summonStepM: 0.6,
+    summonDropM: 8,
+    summonFallMps: 14,
+    summonStuckS: 0.8,
+    summonStuckM: 0.35,
+    summonTurnRadS: 14,
+    summonFollowM: 2.6,
+    summonRetargetS: 0.2,
+    summonHitReachM: 2.4,
+    /** Najdłuższe oczekiwanie wilka przed skokiem (napięcie mięśni). */
+    wolfCrouchS: 0.12,
+    wolfRecoverS: 0.22,
+    wolfLeapHeightM: 0.9,
+    /** Kwantowi pomocnicy: rozstaw szczelin i czas ciosu. */
+    quantumSpreadM: 1.5,
+    quantumStrikeS: 0.16,
+    /** Udział bossa w Więzi i studni. */
+    bossShareScale: 0.4,
   },
   /** Nieskończona strefa. Skład fal w src/data/modes/endless.json. */
   endless: {

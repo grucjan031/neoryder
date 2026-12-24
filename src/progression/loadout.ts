@@ -62,7 +62,7 @@ export const loadoutSchema = z
         z.string().refine((id) => powerDefinitions.has(id), 'Nieznana moc'),
       )
       .min(1)
-      .max(2)
+      .max(3)
       .refine(uniqueIds, 'Powtórzone id mocy'),
     tags: z.array(z.string().startsWith('#')),
     bladeSkin: z.string().optional(),

@@ -1,0 +1,78 @@
+{
+  "id": "quantumAllies",
+  "name": "Kwantowi pomocnicy",
+  "summary": "Rezonanci z innych światów szarżują na trafionych wrogów.",
+  "icon": "powers/quantumAllies",
+  "kind": "quantumAllies",
+  "cost": 55,
+  "cooldownS": 20,
+  "durationS": 3,
+  "count": 3,
+  "markRangeM": 18,
+  "markConeDeg": 70,
+  "speedMps": 26,
+  "damage": 32,
+  "knockback": 6,
+  "recoverS": 0.32,
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Na 3 s wzywa 3 rezonantów. Każda szarża zadaje 32 obrażenia.",
+      "patches": []
+    },
+    {
+      "description": "Wzywa 4 rezonantów, a na końcu każdy rozpada się w fali za 30 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "finale",
+          "value": {
+            "radiusM": 2.6,
+            "damage": 30,
+            "knockback": 7
+          }
+        }
+      ]
+    },
+    {
+      "description": "Wzywa 5 rezonantów na 4 s. Szarżują częściej, zadają 40 obrażeń, a fala na końcu 45 i ogłusza na 0,8 s.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "count",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "path": "damage",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "path": "recoverS",
+          "value": 0.24
+        },
+        {
+          "op": "set",
+          "path": "finale",
+          "value": {
+            "radiusM": 3,
+            "damage": 45,
+            "knockback": 9,
+            "stunS": 0.8
+          }
+        }
+      ]
+    }
+  ]
+}

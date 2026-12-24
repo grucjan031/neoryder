@@ -1,3 +1,4 @@
+import type { PowerLevels } from '../combat/powers/powerSchema';
 import { moduleDefinitions } from '../progression/moduleSchema';
 import { allyDefinitions } from '../allies/allySchema';
 import { allyStats } from '../allies/progression';
@@ -75,6 +76,8 @@ export interface NewRunOptions {
   loadout?: Loadout;
   /** Id kupionych talentów; domyślnie brak. */
   talents?: readonly string[];
+  /** Poziomy spelli z kryjówki; domyślnie wszystkie 1. */
+  powerLevels?: PowerLevels;
   /** Poziom zagrożenia; domyślnie 0. */
   threatLevel?: number;
   /** Id członków drużyny gracza (już sprawdzone przez wołającego); domyślnie brak. */
@@ -329,6 +332,9 @@ export class RunManager {
       loadoutId,
       loadout: structuredClone(loadout),
       talents,
+      ...(options.powerLevels
+        ? { powerLevels: { ...options.powerLevels } }
+        : {}),
       threatLevel,
       startedAtMs: this.now(),
       elapsedS: 0,

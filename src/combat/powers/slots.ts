@@ -5,6 +5,9 @@ import { BarrierPower } from './barrier';
 import { createPowerFromDefinition, powerDefinitions } from './registry';
 import type { PowerDefinition } from './powerSchema';
 
+/** Akcje wejścia kolejnych slotów mocy. */
+export const POWER_ACTIONS = ['power', 'power2', 'power3'] as const;
+
 export class PowerSlots {
   private readonly slots: readonly (Power | null)[];
   private readonly corePowers: PowerBase[];
@@ -32,7 +35,7 @@ export class PowerSlots {
 
   constructor(slots: readonly (Power | null)[], barrier?: BarrierPower) {
     this.barrier = barrier;
-    this.slots = slots.slice(0, 2);
+    this.slots = slots.slice(0, POWER_ACTIONS.length);
     this.corePowers = this.slots.filter(
       (p): p is PowerBase => p instanceof PowerBase,
     );
@@ -121,7 +124,7 @@ export class PowerSlots {
     }
     if (this.barrier?.active && !this.slots.includes(this.barrier))
       this.barrier.step(dt, { pressed: false, held: false, released: false });
-    for (const [slot, action] of (['power', 'power2'] as const).entries()) {
+    for (const [slot, action] of POWER_ACTIONS.entries()) {
       const powerInput = {
         pressed: input.pressed.has(action),
         held: input.held.has(action),

@@ -1,0 +1,68 @@
+{
+  "id": "spectralArmor",
+  "name": "Widmowy pancerz",
+  "summary": "Przez kilka sekund widmowe płyty przyjmują ciosy za Ciebie.",
+  "icon": "powers/spectralArmor",
+  "kind": "spectralArmor",
+  "cost": 30,
+  "cooldownS": 14,
+  "durationS": 5,
+  "reduction": 0.5,
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Przez 5 s otrzymujesz o 50% mniej obrażeń.",
+      "patches": []
+    },
+    {
+      "description": "Trwa 6 s i pochłania 60%. Kto uderzy Cię wręcz, sam dostaje 25 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "reduction",
+          "value": 0.6
+        },
+        {
+          "op": "set",
+          "path": "thorns",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "description": "Trwa 7 s i pochłania 65%. Śmiertelny cios zostawia 1 zdrowia, a pancerz pęka falą za 60 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "reduction",
+          "value": 0.65
+        },
+        {
+          "op": "set",
+          "path": "thorns",
+          "value": 35
+        },
+        {
+          "op": "set",
+          "path": "lastStand",
+          "value": {
+            "radiusM": 5,
+            "damage": 60,
+            "knockback": 14,
+            "stunS": 1
+          }
+        }
+      ]
+    }
+  ]
+}

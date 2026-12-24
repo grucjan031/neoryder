@@ -1,0 +1,71 @@
+{
+  "id": "spectralDaggers",
+  "name": "Widmowe sztylety",
+  "summary": "Wachlarz widmowych ostrzy, po których wrogowie krwawią.",
+  "icon": "powers/spectralDaggers",
+  "kind": "spectralDaggers",
+  "cost": 18,
+  "cooldownS": 2,
+  "count": 5,
+  "fanDeg": 26,
+  "speed": 38,
+  "rangeM": 22,
+  "damage": 13,
+  "pierce": 1,
+  "bleed": {
+    "durationS": 4,
+    "stacks": 1
+  },
+  "tags": ["#power", "#spell", "#dagger"],
+  "levels": [
+    {
+      "description": "5 sztyletów po 13 obrażeń. Każdy nakłada krwawienie na 4 s.",
+      "patches": []
+    },
+    {
+      "description": "7 sztyletów, które przebijają jednego wroga i lecą dalej.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "count",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "fanDeg",
+          "value": 32
+        },
+        {
+          "op": "set",
+          "path": "pierce",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "description": "9 sztyletów. Po chwili wracają do dłoni i tną po raz drugi wszystko na drodze.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "count",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "fanDeg",
+          "value": 38
+        },
+        {
+          "op": "set",
+          "path": "pierce",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "returnAfterS",
+          "value": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,64 @@
 {
   "id": "focus",
   "name": "Skupienie",
+  "summary": "Świat zwalnia, a Ty poruszasz się normalnie.",
+  "icon": "powers/focus",
   "kind": "focus",
   "cost": 20,
   "cooldownS": 4,
   "durationS": 3,
   "worldScale": 0.3,
   "drainPerS": 15,
-  "tags": ["#power"]
+  "tags": ["#power"],
+  "levels": [
+    {
+      "description": "Świat zwalnia do 30% na 3 s. Pobiera 15 energii na sekundę.",
+      "patches": []
+    },
+    {
+      "description": "Świat zwalnia do 24%. Każde zabójstwo przedłuża Skupienie o 0,6 s.",
+      "patches": [
+        {
+          "op": "set",
+          "path": "worldScale",
+          "value": 0.24
+        },
+        {
+          "op": "set",
+          "path": "killExtendS",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "description": "Trwa 4 s. Gdy czas wraca do normy, fala o promieniu 6 m zadaje 40 obrażeń i ogłusza na 1 s.",
+      "patches": [
+        {
+          "op": "set",
+          "path": "worldScale",
+          "value": 0.24
+        },
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "killExtendS",
+          "value": 0.6
+        },
+        {
+          "op": "set",
+          "path": "release",
+          "value": {
+            "radiusM": 6,
+            "damage": 40,
+            "knockback": 8,
+            "stunS": 1
+          }
+        }
+      ]
+    }
+  ]
 }

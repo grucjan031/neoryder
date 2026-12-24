@@ -188,6 +188,19 @@ export class ProjectileSystem {
     if (p) p.remainingS = remainingS;
   }
 
+  /** Właściciel lecącego pocisku albo `null`. */
+  ownerOf(id: EntityId): EntityId | null {
+    return this.pool.find((entry) => entry.id === id)?.owner ?? null;
+  }
+
+  /** Gasi pocisk bez wybuchu i trafienia (Bariera, studnia); `false`, gdy już go nie ma. */
+  dissolve(id: EntityId): boolean {
+    const p = this.pool.find((entry) => entry.id === id);
+    if (!p) return false;
+    this.release(p);
+    return true;
+  }
+
   spawn(spec: ProjectileSpec): EntityId {
     const dir = normalized(spec.dir);
     const slot =

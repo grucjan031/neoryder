@@ -16,6 +16,8 @@ export interface StatusQuery {
   stacks(target: EntityId, status: string): number;
   /** Pozostały czas w sekundach, 0 gdy brak. */
   remaining(target: EntityId, status: string): number;
+  /** Zdejmuje wszystkie statusy celu (Leczenie poziomu 2). */
+  clear?(target: EntityId): void;
 }
 
 export interface StatusDeps {

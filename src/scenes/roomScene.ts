@@ -242,6 +242,7 @@ export type RoomCombatState = Pick<
   | 'loadout'
   | 'echoCharge'
   | 'talents'
+  | 'powerLevels'
   | 'threatLevel'
   | 'credits'
   | 'implants'
@@ -491,11 +492,15 @@ export class RoomScene implements Scene {
     this.node = { ...node, next: [...node.next] };
     // Łatki: talenty (po id węzła), moduły (po slotach), opcje sceny.
     this.initialTalentIds = [...new Set(run.talents)];
-    this.resolved = resolveLoadout(run.loadout, [
-      ...resolveTalents(this.initialTalentIds).patches,
-      ...modulePatches(run.loadout),
-      ...(options.patches ?? []),
-    ]);
+    this.resolved = resolveLoadout(
+      run.loadout,
+      [
+        ...resolveTalents(this.initialTalentIds).patches,
+        ...modulePatches(run.loadout),
+        ...(options.patches ?? []),
+      ],
+      run.powerLevels,
+    );
     this.loadout = run.loadout;
     this.loadModels = options.loadModels ?? true;
     this.implantDefs = options.implantDefinitions ?? implantDefinitions;

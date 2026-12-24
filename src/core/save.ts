@@ -50,7 +50,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 11;
+export const SAVE_VERSION = 12;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -224,6 +224,8 @@ const identity: Migration = (data) => ({ ...data });
 
 /** Kurs, po którym v11 zamienia wycofane Rdzenie na NOX; równy kursowi przeliczenia cen w warsztacie. */
 const NOX_PER_CORE = 25;
+/** Cena dawnego drugiego slotu mocy w warsztacie; v12 daje go każdemu i zwraca NOX. */
+const POWER_SLOT_REFUND = 200;
 
 /** Dolicza dawne `cores` do `data` i usuwa pole. */
 function coresToNox(wallet: Record<string, unknown>): Record<string, unknown> {
@@ -313,6 +315,21 @@ const metaMigrations: readonly Migration[] = [
       },
     };
   },
+  // Meta 11→12: poziomy spelli (posiadane moce zostają na 1), drugi slot mocy bez zakupu.
+  (data) => {
+    const meta = recordSchema.parse(data.meta);
+    const unlocks = z.array(z.string()).catch([]).parse(meta.unlocks);
+    const refund = unlocks.includes('slot:power2') ? POWER_SLOT_REFUND : 0;
+    return {
+      ...data,
+      meta: {
+        ...meta,
+        data: count.catch(0).parse(meta.data) + refund,
+        unlocks: unlocks.filter((id) => id !== 'slot:power2'),
+        powerLevels: {},
+      },
+    };
+  },
 ];
 
 /** Run 2→3: dopisuje ekwipunek z presetu `loadoutId`, talenty i Poziom zagrożenia; nieznany preset = zapis nieczytelny. */
@@ -348,6 +365,7 @@ const runMigrations: readonly Migration[] = [
   identity,
   identity,
   identity,
+  identity,
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -357,6 +375,7 @@ missionMigrations[7] = identity;
 missionMigrations[8] = identity;
 missionMigrations[9] = identity;
 missionMigrations[10] = identity;
+missionMigrations[11] = identity;
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);

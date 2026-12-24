@@ -1081,6 +1081,7 @@ export class MissionScene implements Scene {
       credits: 0,
       loadout: this.snapshot.loadout,
       talents: this.snapshot.talents,
+      powerLevels: this.snapshot.powerLevels,
       implants: this.snapshot.implants,
       threatLevel: this.snapshot.threatLevel,
     };

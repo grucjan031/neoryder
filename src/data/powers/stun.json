@@ -1,0 +1,75 @@
+{
+  "id": "stun",
+  "name": "Ogłuszenie",
+  "summary": "Impuls w stożku wyłącza wrogów na kilka sekund.",
+  "icon": "powers/stun",
+  "kind": "stun",
+  "cost": 30,
+  "cooldownS": 8,
+  "rangeM": 9,
+  "coneDeg": 70,
+  "damage": 8,
+  "stunS": 2.2,
+  "bossStunS": 0.5,
+  "tags": ["#power", "#spell", "#elektrycznosc"],
+  "levels": [
+    {
+      "description": "Ogłusza na 2,2 s w stożku 70° do 9 m. Bossowie chwieją się przez 0,5 s.",
+      "patches": []
+    },
+    {
+      "description": "Zasięg 11 m i 2,8 s ogłuszenia. Trafieni są odsłonięci: przez 5 s dostają 15% więcej obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "rangeM",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "stunS",
+          "value": 0.6
+        },
+        {
+          "op": "set",
+          "path": "exposedS",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "description": "Zasięg 13 m i 3,2 s ogłuszenia. Na końcu każdy trafiony wyładowuje się na sąsiadów: 25 obrażeń i 1 s ogłuszenia w promieniu 3,5 m.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "rangeM",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "path": "stunS",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "bossStunS",
+          "value": 0.8
+        },
+        {
+          "op": "set",
+          "path": "exposedS",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "aftershock",
+          "value": {
+            "radiusM": 3.5,
+            "damage": 25,
+            "stunS": 1
+          }
+        }
+      ]
+    }
+  ]
+}

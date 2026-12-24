@@ -409,7 +409,13 @@ export function unlockRows(
   const { data, unlocks, achievements } = view.state;
   const ids = [...defs.keys()];
   for (const id of unlocks)
-    if (!defs.has(id) && !LEGACY_SLOT_UNLOCKS.includes(id)) ids.push(id);
+    // Spelle sprzedaje mentor, warsztat tylko obsadza sloty.
+    if (
+      !defs.has(id) &&
+      !id.startsWith('power:') &&
+      !LEGACY_SLOT_UNLOCKS.includes(id)
+    )
+      ids.push(id);
   return ids
     .filter((id) => isWorkshopOffer(id, unlocks))
     .map((id) => {

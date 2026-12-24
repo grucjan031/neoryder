@@ -3,7 +3,7 @@ import type { EntityId } from '../../core/events';
 import type { Vec3 } from '../../core/math';
 import { dot, normalize, scale, sub } from '../../core/math';
 import type { GrabContact, GrabTarget } from './grabTypes';
-import { PowerBase } from './power';
+import { SpellPower } from './spellBase';
 import type { PowerInput } from './power';
 import type { GrabPowerDefinition } from './powerSchema';
 
@@ -30,7 +30,7 @@ export interface GrabBeam {
 
 const epsilon = 1e-6;
 
-export class GrabPower extends PowerBase<GrabPowerDefinition> {
+export class GrabPower extends SpellPower<GrabPowerDefinition> {
   private selected: GrabTarget | null = null;
   private held: Captured | null = null;
   private heldS = 0;
@@ -59,7 +59,7 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
     )
       this.pendingRelease = true;
     // Wciśnięcie i puszczenie w hitstopie nadal wykonuje jeden chwyt i rzut.
-    super.step(dt, input);
+    super.step(dt, input, worldDt);
     if (dt > 0 && this.pendingRelease) {
       this.pendingRelease = false;
       if (this.held) this.release(true);
@@ -318,6 +318,8 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
         point: contact.point,
         dir: normalize(velocity),
       });
+    if (this.def.impactBurst)
+      this.burst(contact.point, this.def.impactBurst, flight.strength);
   }
 
   private restore(captured: Captured): void {
