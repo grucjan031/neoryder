@@ -14,7 +14,9 @@ import type { WebGLRenderer } from 'three';
 import { tuning } from '../../src/core/tuning';
 import {
   createRenderPipeline,
+  INK_TILE_MARGIN_PX,
   inkAt,
+  inkReachPx,
   outlineFadeAt,
   planeDepthDelta,
   SKY_BACKGROUND_ORDER,
@@ -276,7 +278,8 @@ it('przekazuje strojenie tuszu do obu przebiegów i zachowuje osobny dawny tusz 
   tuning.render.skyGradient = 0;
   tuning.render.inkMinScale = 0.2;
   pipeline.render(new Scene(), new PerspectiveCamera());
-  expect(passes).toHaveLength(2);
+  // krawędzie, mapa kafli (dwa przebiegi), kompozycja
+  expect(passes).toHaveLength(4);
   expect(targets[0]?.texture.type).toBe(HalfFloatType);
   const keys = [
     'inkWidth',
@@ -292,10 +295,11 @@ it('przekazuje strojenie tuszu do obu przebiegów i zachowuje osobny dawny tusz 
     'inkViewmodelWidth',
     'inkViewmodelMaxRadiusPx',
   ] as const;
-  for (const pass of passes)
+  for (const pass of [passes[0]!, passes[3]!])
     for (const key of keys)
       expect(pass.uniforms[key]?.value).toBe(tuning.render[key]);
-  const composite = passes[1]!;
+  const composite = passes[3]!;
+  expect(composite.uniforms.inkTilesActive?.value).toBe(true);
   expect(composite.fragmentShader).toContain('if (viewmodelInk)');
   expect(composite.fragmentShader).toContain(
     'inkViewmodelWidth * mix(1.0, inkNearScale, inkNear)',
@@ -303,6 +307,16 @@ it('przekazuje strojenie tuszu do obu przebiegów i zachowuje osobny dawny tusz 
   expect(composite.uniforms.inkViewmodelWidth?.value).toBe(2.2);
   expect(composite.uniforms.inkViewmodelMaxRadiusPx?.value).toBe(1.2);
   pipeline.dispose();
+});
+
+it('zakładka kafli tuszu mieści najdalszą próbkę każdego wyglądu', () => {
+  for (const preset of ['a', 'b', 'c']) {
+    applyLookPreset(`?look=${preset}`);
+    expect(inkReachPx(tuning.render)).toBeLessThanOrEqual(INK_TILE_MARGIN_PX);
+  }
+  expect(inkReachPx({ ...tuning.render, inkWidth: 20 })).toBeGreaterThan(
+    INK_TILE_MARGIN_PX,
+  );
 });
 
 it('look=off zachowuje dawny kontur i nie uruchamia przebiegu tuszu', () => {
