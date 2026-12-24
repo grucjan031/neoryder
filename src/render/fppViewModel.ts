@@ -33,6 +33,8 @@ export type FppViewModelFrame = {
   visible?: boolean;
   /** Celowanie 0–1: broń wyrównuje przyrządy do osi kamery. */
   aim?: number;
+  /** Moc trzyma cel (Chwyt): lewa ręka zostaje wyciągnięta. */
+  holding?: boolean;
 } & (
   | { held: 'gun'; blade?: BladeView }
   | { held: 'blade' | HeldItemView; blade: BladeView }
@@ -147,6 +149,7 @@ export class FppViewModel {
     this.blade.root.visible &&= visible && shown === 'blade';
     this.blaster.root.visible = visible && shown === 'gun';
     this.blaster.place(handMatrix, frameDt, aim);
+    this.offhand.sustain(frame.holding ?? false);
     this.offhand.place(
       handMatrix,
       frameDt,

@@ -29,7 +29,7 @@ import type { Loadout } from '../progression/loadout';
 import { synergyDefinitions } from '../progression/synergies';
 import { echo } from '../progression/coreDefinitions';
 
-type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'> & {
+export type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'> & {
   /** Poziomy spelli z runu; brak = 1. */
   powerLevels?: PowerLevels;
 };

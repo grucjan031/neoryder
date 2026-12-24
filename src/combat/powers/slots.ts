@@ -106,6 +106,11 @@ export class PowerSlots {
     this.emitCharge();
   }
 
+  /** Moce w slotach po kolei; ta sama tablica co klatkę (render nie alokuje). */
+  get all(): readonly (Power | null)[] {
+    return this.slots;
+  }
+
   get(slot: number): Power | null {
     return this.slots[slot] ?? null;
   }

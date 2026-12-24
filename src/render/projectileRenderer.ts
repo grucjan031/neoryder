@@ -176,6 +176,11 @@ export class ProjectileRenderer {
     this.system.forEachActive((id, pos) => this.previous.set(id, { ...pos }));
   }
 
+  /** Pozycja z poprzedniego kroku (interpolacja pocisków spelli). */
+  previousOf(id: EntityId): Vec3 | undefined {
+    return this.previous.get(id);
+  }
+
   render(alpha: number): void {
     this.player.count = 0;
     this.enemy.count = 0;
@@ -184,7 +189,8 @@ export class ProjectileRenderer {
     this.frame++;
     this.time += 1 / 60;
     this.system.forEachActive(
-      (id, pos, dir, team, visualScale, fireball, thrownBlade) => {
+      (id, pos, dir, team, visualScale, fireball, thrownBlade, spell) => {
+        if (spell) return;
         const mesh = team === 'player' ? this.player : this.enemy;
         const previous = this.previous.get(id) ?? pos;
         this.transform.position.set(

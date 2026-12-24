@@ -197,6 +197,10 @@ import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
 import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
+import { SUMMON_KINDS } from '../combat/powers/registry';
+import { SpellFx } from '../render/spells/spellFx';
+import { createPowerWorld } from '../physics/powerWorld';
+import type { PowerWorld } from '../combat/powers/powerWorld';
 import { ExplosionRenderer } from '../render/explosionRenderer';
 import { startWeaponIndex, type Loadout } from '../progression/loadout';
 import { resolveLoadout } from '../progression/patches';
@@ -210,6 +214,7 @@ import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { Hud } from '../ui/hud';
+import type { HudLoadout } from '../ui/hud';
 import { DebrisSystem } from '../vfx/debris';
 import { DebrisRenderer } from '../vfx/debrisRenderer';
 import { EnemyShatter } from '../vfx/enemyShatter';
@@ -341,9 +346,9 @@ export class RoomScene implements Scene {
   private executeTarget: EntityId | null = null;
   private heldItem!: HeldItem;
   private readonly flyingBlade = new FlyingBlade();
-  private powers!: PowerSlots;
-  private readonly loadout: Loadout;
-  private readonly resolved: ResolvedLoadout;
+  protected powers!: PowerSlots;
+  private loadout: Loadout;
+  private resolved: ResolvedLoadout;
   private readonly initialTalentIds: string[];
   private talentSystem!: TalentSystem;
   private weapons: Weapon[] = [];
@@ -355,6 +360,8 @@ export class RoomScene implements Scene {
   private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
+  private spellFx!: SpellFx;
+  private powerWorld!: PowerWorld;
   private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats(playerDefaults);
@@ -362,7 +369,6 @@ export class RoomScene implements Scene {
   private fppView!: FppViewModel;
   private readonly views = new Map<EntityId, EnemyViewLike>();
   private readonly seenEnemyIds = new Set<EntityId>();
-  private readonly powerPair: ReturnType<PowerSlots['get']>[] = [];
   protected readonly root = new Group();
   private readonly lights = createStyleLights();
   private atmosphere?: SceneAtmosphere;
@@ -445,7 +451,7 @@ export class RoomScene implements Scene {
   private puzzle?: GrabPuzzle;
   private puzzleGrab?: GrabPhysics;
   private puzzleView?: GrabPuzzleView;
-  private puzzleBeam?: GrabRenderer;
+  private grabBeam?: GrabRenderer;
   private puzzleHud?: PuzzleHud;
   protected squad!: AllySquad;
   private readonly allyProgress: SceneAllyProgress;
@@ -796,6 +802,26 @@ export class RoomScene implements Scene {
     this.root.add(this.barrierView.root);
     this.lightningView = new LightningRenderer(ctx.tuning, ctx.bus, playerId);
     this.root.add(this.lightningView.root);
+    this.powerWorld = createPowerWorld({
+      world: this.world,
+      player: this.player,
+      tuning: this.ctx.tuning,
+      navigation: () => this.allyNavigation(),
+    });
+    this.spellFx = new SpellFx({
+      tuning: this.ctx.tuning,
+      bus: this.ctx.bus,
+      owner: playerId,
+      projectiles: this.projectiles,
+      previousOf: (id) => this.projectileView.previousOf(id),
+      floorAt: (point) => this.powerWorld.ground(point, 6),
+      positionOf: (id) => {
+        const p = this.enemyPosition(id);
+        return p && { ...p, y: p.y + 1 };
+      },
+      loadModels: this.loadModels,
+    });
+    this.root.add(this.spellFx.root);
 
     this.manager = new EnemyManager(
       ctx,
@@ -1066,7 +1092,7 @@ export class RoomScene implements Scene {
           return sources;
         },
         threatOrigin: () => this.player.getState().position,
-        loadout: this.loadout,
+        loadout: this.hudLoadout(),
         totalWaves: this.waves.waves.length,
         ...(this.options.linearMission
           ? { deathScreen: false, showWaves: false }
@@ -1195,7 +1221,10 @@ export class RoomScene implements Scene {
         weaponModelOf(id),
       tuning: ctx.tuning,
     });
-    await this.fppView.load(this.loadModels);
+    await Promise.all([
+      this.fppView.load(this.loadModels),
+      this.spellFx.load(this.powers.all),
+    ]);
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -1452,10 +1481,6 @@ export class RoomScene implements Scene {
     const withGrab = this.resolved.powers.some(
       (power) => power.kind === 'grab',
     );
-    if (withGrab) {
-      this.puzzleBeam = new GrabRenderer(this.ctx.tuning);
-      this.root.add(this.puzzleBeam.root);
-    }
     if (typeof document !== 'undefined')
       this.puzzleHud = new PuzzleHud(
         definition.kind,
@@ -2065,7 +2090,19 @@ export class RoomScene implements Scene {
     return this.weapons[this.weaponSlot]!;
   }
 
+  /** Ekwipunek dla HUD z zamrożonymi poziomami spelli. */
+  private hudLoadout(): HudLoadout {
+    return { ...this.loadout, powerLevels: this.run.powerLevels };
+  }
+
   private createEquipment(): void {
+    if (
+      !this.grabBeam &&
+      this.resolved.powers.some(({ kind }) => kind === 'grab')
+    ) {
+      this.grabBeam = new GrabRenderer(this.ctx.tuning);
+      this.root.add(this.grabBeam.root);
+    }
     this.powers?.reset();
     this.powers = PowerSlots.fromDefinitions(this.resolved.powers, {
       owner: this.player.id,
@@ -2094,10 +2131,20 @@ export class RoomScene implements Scene {
         return list;
       },
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
-      grab: this.puzzleGrab,
+      world: this.powerWorld,
+      kindOf: (id) => this.entities.kind(id),
+      friends: () => this.squad?.standing() ?? [],
+      grab:
+        this.puzzleGrab ??
+        new GrabPhysics(this.world, this.entities, () =>
+          this.manager.grabTargets(),
+        ),
     });
     this.weaponSlot = startWeaponIndex(this.loadout);
     sceneCores(this.ctx).bind(this.blade, this.powers);
+    // Siatka chodzenia dla przywołańców powstaje przed walką, nie przy pierwszym rzuceniu.
+    if (this.resolved.powers.some(({ kind }) => SUMMON_KINDS.has(kind)))
+      this.allyNavigation();
     this.weapons = this.resolved.weapons.map((definition) =>
       this.createWeapon(definition),
     );
@@ -2135,6 +2182,35 @@ export class RoomScene implements Scene {
       },
       definition,
     );
+  }
+
+  /** Sala prób: pełna energia bez czekania. */
+  protected refillEnergy(): void {
+    if (this.energy.current < this.energy.max) this.energy.set(this.energy.max);
+  }
+
+  /** Sala prób: poniżej progu zdrowie wraca do pełna. */
+  protected keepAlive(minimum: number): void {
+    if (this.health.current >= minimum) return;
+    this.health.reset();
+    this.emitHealth();
+  }
+
+  /** Sala prób: wymienia spelle w slotach bez przeładowania pokoju. */
+  protected async equipSpells(
+    ids: readonly string[],
+    levels: NonNullable<RunState['powerLevels']>,
+  ): Promise<void> {
+    this.run.powerLevels = { ...levels };
+    this.loadout = { ...this.loadout, powers: [...ids] };
+    const { powers } = resolveLoadout(this.loadout, [], levels);
+    this.resolved = { ...this.resolved, powers };
+    const slot = this.weaponSlot;
+    this.createEquipment();
+    this.weaponSlot = slot;
+    this.spellFx.clear();
+    this.hud?.setLoadout(this.hudLoadout());
+    await this.spellFx.load(this.powers.all);
   }
 
   protected equipRangeWeapon(id: string): string {
@@ -2411,7 +2487,7 @@ export class RoomScene implements Scene {
       usingTerminal || reviving || this.focusedButton
         ? withoutAction(input, 'power2')
         : input,
-      this.puzzle ? dt : undefined,
+      dt,
     );
     if (this.squad.size > 0)
       this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
@@ -2602,6 +2678,7 @@ export class RoomScene implements Scene {
     this.world.gravity.y = this.ctx.tuning.physics.gravity;
     this.world.timestep = dt;
     this.world.step();
+    this.manager.captureControlled();
     this.civilians?.captureRagdolls(dt);
     this.props?.step(dt);
     if (this.scatter) {
@@ -2843,13 +2920,11 @@ export class RoomScene implements Scene {
     this.barrierView.advance(frameDt);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
-    const powers = this.powerPair;
-    powers[0] = this.powers.get(0);
-    powers[1] = this.powers.get(1);
-    const grab = this.puzzleBeam
+    const powers = this.powers.all;
+    const grab = this.grabBeam
       ? powers.find((power) => power instanceof GrabPower)
       : undefined;
-    this.puzzleBeam?.advance(frameDt);
+    this.grabBeam?.advance(frameDt);
     if (!camera) {
       this.dressing?.render(frameDt, undefined);
       this.beamView.advance(frameDt);
@@ -2858,7 +2933,8 @@ export class RoomScene implements Scene {
       this.legendaryView.advance(frameDt);
       this.beamView.render(this.weapon.beam);
       this.lightningView.render(powers);
-      this.puzzleBeam?.render(grab?.beam ?? null, alpha);
+      this.spellFx.render(powers, alpha, frameDt);
+      this.grabBeam?.render(grab?.beam ?? null, alpha);
       return;
     }
     const playerState = this.player.getState();
@@ -2919,6 +2995,7 @@ export class RoomScene implements Scene {
       horizontalSpeed: Math.hypot(velocity.x, velocity.z),
       visible: !cameraOverride && this.state === 'playing',
       aim: this.heldItem.aim,
+      holding: !!grab?.active,
     });
     this.beamView.advance(frameDt);
     this.stunView.advance(frameDt);
@@ -2930,7 +3007,8 @@ export class RoomScene implements Scene {
       camera.position,
     );
     this.lightningView.render(powers, camera);
-    this.puzzleBeam?.render(grab?.beam ?? null, alpha, camera);
+    this.spellFx.render(powers, alpha, frameDt, camera);
+    this.grabBeam?.render(grab?.beam ?? null, alpha, camera);
   }
 
   // ----------------------------------------------------------------- śmierć i reset
@@ -2940,6 +3018,7 @@ export class RoomScene implements Scene {
     this.victoryHold = true;
     this.director.stop();
     for (const director of this.reinforcements) director.stop();
+    this.powers.reset();
     this.singularities?.dispose();
     this.projectiles.dispose();
     this.statuses.reset();
@@ -2981,7 +3060,7 @@ export class RoomScene implements Scene {
     this.powers.reset();
     this.weapon.cool(0);
     this.director.stop();
-    if (this.assault || this.heist) this.hud?.setLoadout(this.loadout);
+    if (this.assault || this.heist) this.hud?.setLoadout(this.hudLoadout());
     if (
       !this.assault &&
       !this.heist &&
@@ -3003,7 +3082,7 @@ export class RoomScene implements Scene {
     this.selectWeapon(startWeaponIndex(this.loadout));
     this.health.reset();
     this.registerPlayer();
-    this.hud?.setLoadout(this.loadout);
+    this.hud?.setLoadout(this.hudLoadout());
     this.energy.set(this.energy.max);
     this.player.stamina.set(this.player.stamina.max);
     const spawn = this.heist
@@ -3318,11 +3397,12 @@ export class RoomScene implements Scene {
     held?: 'blade' | 'gun';
   }): void {
     this.director.stop();
+    this.powers.reset();
+    this.spellFx.clear();
     this.manager.despawnAll();
     this.statuses.reset();
     this.singularities?.dispose();
     this.projectiles.dispose();
-    this.powers.reset();
     this.blade.reset();
     for (const weapon of this.weapons) weapon.reset();
     this.cleared = false;
@@ -3344,7 +3424,7 @@ export class RoomScene implements Scene {
         source: 'debug:god',
       });
     this.health.reset();
-    this.hud?.setLoadout(this.loadout);
+    this.hud?.setLoadout(this.hudLoadout());
     this.energy.set(this.energy.max);
     this.player.stamina.set(this.player.stamina.max);
     if (options.position) {
@@ -4261,13 +4341,14 @@ export class RoomScene implements Scene {
     this.powers?.reset();
     this.puzzle?.dispose();
     this.puzzleView?.dispose();
-    this.puzzleBeam?.dispose();
+    this.grabBeam?.dispose();
     this.puzzleHud?.dispose();
     this.beamView?.dispose();
     this.stunView?.dispose();
     this.empView?.dispose();
     this.legendaryView?.dispose();
     this.lightningView?.dispose();
+    this.spellFx?.dispose();
     this.explosionView?.dispose();
     this.bossFx?.dispose();
     this.shatter?.dispose();

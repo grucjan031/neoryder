@@ -27,6 +27,12 @@ export {
   powerDefinitions,
 } from './definitions';
 
+/** Moce z przywołańcami: scena szykuje im siatkę chodzenia przed walką. */
+export const SUMMON_KINDS: ReadonlySet<string> = new Set([
+  'spectralWolf',
+  'quantumAllies',
+]);
+
 const factories = new Map<string, PowerFactory>();
 
 export function registerPowerKind(kind: string, factory: PowerFactory): void {

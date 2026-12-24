@@ -886,7 +886,6 @@ export const tuning = {
     swapDropM: 0.8,
     swapAngle: -0.8,
     castS: 0.35,
-    castOutFraction: 0.22,
     castGlow: 3,
     swayAmount: 0.35,
     swayMax: 0.055,

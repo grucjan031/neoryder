@@ -319,7 +319,7 @@ describe('FPP items and offhand', () => {
     bus.emit('power_used', { user: 2, power: 'push' });
     left.place(
       identity,
-      tuning.hands.castS * tuning.hands.castOutFraction,
+      tuning.hands.castS * 0.22,
       'blade',
       false,
     );
@@ -327,7 +327,7 @@ describe('FPP items and offhand', () => {
     bus.emit('power_used', { user: 1, power: 'push' });
     left.place(
       identity,
-      tuning.hands.castS * tuning.hands.castOutFraction,
+      tuning.hands.castS * 0.22,
       'blade',
       false,
     );
@@ -356,7 +356,7 @@ describe('FPP items and offhand', () => {
     closeMatrix(left.root.matrix, supported);
     left.place(
       identity,
-      tuning.hands.castS * tuning.hands.castOutFraction,
+      tuning.hands.castS * 0.22,
       'gun',
       false,
       support,
@@ -364,7 +364,7 @@ describe('FPP items and offhand', () => {
     expect(left.root.matrix.equals(supported)).toBe(false);
     left.place(
       identity,
-      tuning.hands.castS * (1 - tuning.hands.castOutFraction),
+      tuning.hands.castS * (1 - 0.22),
       'gun',
       false,
       support,
@@ -394,7 +394,7 @@ describe('FPP items and offhand', () => {
     bus.emit('power_used', { user: 1, power: 'push' });
     left.place(
       identity,
-      tuning.hands.castS * tuning.hands.castOutFraction,
+      tuning.hands.castS * 0.22,
       'blade',
       false,
     );

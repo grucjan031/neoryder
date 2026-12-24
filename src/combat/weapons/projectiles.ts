@@ -188,6 +188,11 @@ export class ProjectileSystem {
     if (p) p.remainingS = remainingS;
   }
 
+  /** Znaczniki lecącego pocisku (wygląd spella). */
+  tagsOf(id: EntityId): readonly string[] {
+    return this.pool.find((entry) => entry.id === id)?.tags ?? [];
+  }
+
   /** Właściciel lecącego pocisku albo `null`. */
   ownerOf(id: EntityId): EntityId | null {
     return this.pool.find((entry) => entry.id === id)?.owner ?? null;
@@ -779,6 +784,8 @@ export class ProjectileSystem {
       fireball: boolean,
       /** Rzucone ostrze plazmowe (`#blade_throw`) rysowane jako wirująca klinga. */
       thrownBlade: boolean,
+      /** Pocisk spella (`#spell`), który rysuje `SpellFx`. */
+      spell: boolean,
     ) => void,
   ): void {
     for (const p of this.pool)
@@ -791,6 +798,7 @@ export class ProjectileSystem {
           p.visualScale,
           !!p.explode && p.tags.includes('#fire') && p.tags.includes('#heavy'),
           p.tags.includes('#blade_throw'),
+          p.tags.includes('#spell'),
         );
   }
 

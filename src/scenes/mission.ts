@@ -59,6 +59,7 @@ import type { GameContext } from '../core/context';
 import { hashSeed } from '../core/rng';
 import { EventBus, type EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
+import { POWER_ACTIONS } from '../combat/powers/slots';
 import type { RunSummary } from '../core/runTypes';
 import { MetaManager } from '../progression/meta';
 import { Rng } from '../core/rng';
@@ -4376,7 +4377,7 @@ class CiszaRoom extends MissionRoom {
     this.syncSuppression(office && !wasInOffice);
     let filtered = atStation ? withoutAction(input, 'power2') : input;
     if (this.suppressed || office)
-      filtered = withoutAction(withoutAction(filtered, 'power'), 'power2');
+      filtered = POWER_ACTIONS.reduce<InputSnapshot>(withoutAction, filtered);
     if (office)
       filtered = withoutAction(
         withoutAction(withoutAction(filtered, 'attack'), 'bladeThrow'),
