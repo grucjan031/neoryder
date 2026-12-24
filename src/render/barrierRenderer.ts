@@ -66,7 +66,10 @@ export class BarrierRenderer {
       power.active && power.remaining < ENDING_S && loadSettings().flashes
         ? 1
         : 0;
+    // Po rozłożeniu siatka blednie, żeby nie przesłaniać walki; uderzenia nadal ją rozjaśniają.
+    const settled = 1 - 0.45 * Math.min(1, Math.max(0, this.age - 0.5) / 0.5);
     u.uOpacity!.value =
+      settled *
       this.tuning.vfx.barrierLatticeOpacity *
       this.fade *
       (getLiteFx() ? 0.7 : 1);

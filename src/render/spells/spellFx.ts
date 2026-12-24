@@ -105,8 +105,103 @@ const PATCHES = 3;
 const PLATES = 12;
 const WELLS = 2;
 const TRAIL_POINTS = 56;
+/** Pocisk rysowany wylatuje z dłoni i na tej drodze schodzi na prawdziwy tor. */
+const HAND_OFFSET_M = 0.5;
+const HAND_BLEND_M = 7;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const AXIS = new Vector3(0, 0, 1);
+
+const UP: Vec3 = { x: 0, y: 1, z: 0 };
+/** Iskry sypane co klatkę: stałe obiekty, zmienne pola ustawia miejsce użycia. */
+const SPARK = {
+  daggerTrail: {
+    speed: 1,
+    lifeS: 0.26,
+    sizeM: 0.05,
+    color: SPELL_COLOR.hot,
+    dir: UP,
+    spread: 0.03,
+    stretch: 16,
+  },
+  flameTrail: {
+    speed: 2.4,
+    lifeS: 0.5,
+    sizeM: 0.2,
+    color: SPELL_COLOR.flame,
+    dir: UP,
+    spread: 0.3,
+    drag: 2,
+    stretch: 0.12,
+    jitterM: 0.1,
+  },
+  fireSpark: {
+    speed: 1.5,
+    lifeS: 0.6,
+    sizeM: 0.05,
+    color: SPELL_COLOR.hot,
+    dir: UP,
+    spread: 0.5,
+    jitterM: 0.2,
+  },
+  burning: {
+    speed: 1.6,
+    lifeS: 1,
+    sizeM: 0.035,
+    color: SPELL_COLOR.flame,
+    dir: UP,
+    spread: 0.2,
+    gravity: -0.6,
+    jitterM: 1,
+  },
+  inflow: {
+    speed: 6,
+    lifeS: 0.42,
+    sizeM: 0.05,
+    color: SPELL_COLOR.hot as Color,
+    dir: UP,
+    spread: 0.02,
+  },
+  mist: {
+    speed: 0.8,
+    lifeS: 0.55,
+    sizeM: 0.06,
+    color: SPELL_COLOR.hot,
+    jitterM: 0.5,
+    stretch: 0.2,
+  },
+  rush: {
+    speed: 0.6,
+    lifeS: 0.3,
+    sizeM: 0.09,
+    color: SPELL_COLOR.hot,
+    jitterM: 0.45,
+    stretch: 0.3,
+  },
+  bond: {
+    speed: 0.7,
+    lifeS: 0.5,
+    sizeM: 0.07,
+    color: SPELL_COLOR.hot,
+    jitterM: 0.35,
+    stretch: 0,
+  },
+  charge: {
+    speed: 0.5,
+    lifeS: 0.25,
+    sizeM: 0.08,
+    color: SPELL_COLOR.pale,
+    stretch: 0,
+  },
+  helix: {
+    speed: 1.5,
+    lifeS: 1.1,
+    sizeM: 0.1,
+    color: SPELL_COLOR.hot as Color,
+    dir: UP,
+    spread: 0.05,
+    stretch: 0.5,
+  },
+};
 
 function flagged<T extends Mesh>(mesh: T, name: string): T {
   mesh.name = `spell-${name}`;
@@ -223,7 +318,10 @@ export class SpellFx {
   private readonly off: (() => void)[] = [];
   private readonly o = new Object3D();
   private readonly v = new Vector3();
+  private readonly spot = new Vector3();
+  private readonly back = new Vector3();
   private readonly eye = new Vector3();
+  private readonly hand = new Vector3();
   private readonly emitted = new Color();
   private time = 0;
   private dt = 0;
@@ -233,6 +331,7 @@ export class SpellFx {
   private veilPeak = 0;
   private armor = 0;
   private armorBreak = 0;
+  private armorAge = 0;
   private trailFade = 0;
   private wellAge = 0;
   private stepFrom: Vec3 | null = null;
@@ -679,7 +778,7 @@ export class SpellFx {
       puff.velocity.multiplyScalar(reach);
       puff.age = -Math.random() * 0.05;
       puff.life = 0.42 + Math.random() * 0.22;
-      puff.size = radius * (0.2 + Math.random() * 0.12);
+      puff.size = radius * (0.17 + Math.random() * 0.1);
     }
   }
 
@@ -804,7 +903,12 @@ export class SpellFx {
     const dt = (this.dt = frameStep(frameDt));
     this.time += dt;
     this.trickle += dt;
-    if (camera) this.eye.setFromMatrixPosition(camera.matrixWorld);
+    if (camera) {
+      this.eye.setFromMatrixPosition(camera.matrixWorld);
+      // Dłoń rzucająca: w lewo i w dół od oka.
+      this.hand.set(-0.42, -0.34, 0).transformDirection(camera.matrixWorld);
+      this.hand.multiplyScalar(HAND_OFFSET_M);
+    }
     const flash = this.flashes ? 1 : 0.45;
     this.stepSlots(this.shells, flash);
     this.stepSlots(this.rings, flash);
@@ -900,6 +1004,10 @@ export class SpellFx {
     }
   }
 
+  private at(x: number, y: number, z: number): Vector3 {
+    return this.spot.set(x, y, z);
+  }
+
   private renderProjectiles(
     powers: readonly (Power | null)[],
     alpha: number,
@@ -917,19 +1025,15 @@ export class SpellFx {
           from.y + (pos.y - from.y) * alpha,
           from.z + (pos.z - from.z) * alpha,
         );
+        const near = 1 - o.position.distanceTo(this.eye) / HAND_BLEND_M;
+        if (near > 0) o.position.addScaledVector(this.hand, near);
         const tags = projectiles.tagsOf(id);
         if (tags.includes(DAGGER_TAG)) {
           this.addDagger(dir, 1);
-          if (emit)
-            this.particles.emit(o.position, 1, {
-              speed: 0.5,
-              lifeS: 0.22,
-              sizeM: 0.045,
-              color: SPELL_COLOR.hot,
-              dir,
-              spread: 0.1,
-              stretch: 6,
-            });
+          if (emit) {
+            SPARK.daggerTrail.dir = dir;
+            this.particles.emit(o.position, 1, SPARK.daggerTrail);
+          }
           return;
         }
         if (this.fireballs.count >= FIREBALLS) return;
@@ -940,28 +1044,17 @@ export class SpellFx {
         o.updateMatrix();
         this.fireballs.setMatrixAt(this.fireballs.count++, o.matrix);
         if (!emit) return;
-        const back = { x: -dir.x, y: -dir.y + 0.25, z: -dir.z };
-        this.particles.emit(o.position, ember ? 1 : 3, {
-          speed: 2.4,
-          lifeS: ember ? 0.3 : 0.5,
-          sizeM: size * 0.75,
-          color: SPELL_COLOR.flame,
-          dir: back,
-          spread: 0.3,
-          drag: 2,
-          stretch: 0.12,
-          jitterM: size * 0.5,
-        });
-        if (!ember)
-          this.particles.emit(o.position, 1, {
-            speed: 1.5,
-            lifeS: 0.6,
-            sizeM: 0.05,
-            color: SPELL_COLOR.hot,
-            dir: back,
-            spread: 0.5,
-            jitterM: 0.2,
-          });
+        const trail = SPARK.flameTrail;
+        trail.dir = SPARK.fireSpark.dir = this.back.set(
+          -dir.x,
+          0.25 - dir.y,
+          -dir.z,
+        );
+        trail.lifeS = ember ? 0.3 : 0.5;
+        trail.sizeM = size * 0.75;
+        trail.jitterM = size * 0.5;
+        this.particles.emit(o.position, ember ? 1 : 3, SPARK.flameTrail);
+        if (!ember) this.particles.emit(o.position, 1, SPARK.fireSpark);
       },
     );
     for (const power of powers)
@@ -997,7 +1090,7 @@ export class SpellFx {
       AXIS,
       this.v.set(dir.x, dir.y, dir.z).normalize(),
     );
-    o.scale.setScalar(scale * 1.9);
+    o.scale.setScalar(scale * 2.3);
     o.updateMatrix();
     this.daggers.setMatrixAt(this.daggers.count++, o.matrix);
   }
@@ -1032,21 +1125,14 @@ export class SpellFx {
           patch.point.z + Math.sin(a) * r,
         );
         this.o.quaternion.identity();
-        this.o.scale.set(0.6 * grow + 0.01, height + 0.01, 1);
+        this.o.scale.set(0.95 * grow + 0.01, height + 0.01, 1);
         this.o.updateMatrix();
         this.flames.setMatrixAt(this.flames.count++, this.o.matrix);
       }
-      if (this.trickle >= 0.05)
-        this.particles.emit(patch.point, 2, {
-          speed: 1.6,
-          lifeS: 1,
-          sizeM: 0.035,
-          color: SPELL_COLOR.flame,
-          dir: { x: 0, y: 1, z: 0 },
-          spread: 0.2,
-          jitterM: patch.radiusM * 0.8,
-          gravity: -0.6,
-        });
+      if (this.trickle >= 0.05) {
+        SPARK.burning.jitterM = patch.radiusM * 0.8;
+        this.particles.emit(patch.point, 2, SPARK.burning);
+      }
     });
     this.flames.visible = this.flames.count > 0;
     this.flames.instanceMatrix.needsUpdate = this.flames.visible;
@@ -1089,21 +1175,21 @@ export class SpellFx {
         const lift = (Math.random() - 0.4) * 1.6;
         const x = Math.cos(a);
         const z = Math.sin(a);
+        SPARK.inflow.speed = r * 2.6;
+        SPARK.inflow.color = i ? SPELL_COLOR.hot : SPELL_COLOR.pale;
+        SPARK.inflow.dir = this.back.set(
+          -x + z * 0.45,
+          -lift / r,
+          -z - x * 0.45,
+        );
         this.particles.emit(
-          {
-            x: well.position.x + x * r,
-            y: well.position.y + lift,
-            z: well.position.z + z * r,
-          },
+          this.at(
+            well.position.x + x * r,
+            well.position.y + lift,
+            well.position.z + z * r,
+          ),
           1,
-          {
-            speed: r * 2.6,
-            lifeS: 0.42,
-            sizeM: 0.05,
-            color: i ? SPELL_COLOR.hot : SPELL_COLOR.pale,
-            dir: { x: -x + z * 0.45, y: -lift / r, z: -z - x * 0.45 },
-            spread: 0.02,
-          },
+          SPARK.inflow,
         );
       }
     });
@@ -1123,20 +1209,13 @@ export class SpellFx {
       figure.update(wolf, alpha, this.dt, leapS);
       if (this.trickle >= 0.05 && wolf.speed > 3)
         this.particles.emit(
-          {
-            x: figure.root.position.x,
-            y: figure.root.position.y + 0.7,
-            z: figure.root.position.z,
-          },
+          this.at(
+            figure.root.position.x,
+            figure.root.position.y + 0.7,
+            figure.root.position.z,
+          ),
           2,
-          {
-            speed: 0.8,
-            lifeS: 0.55,
-            sizeM: 0.06,
-            color: SPELL_COLOR.hot,
-            jitterM: 0.5,
-            stretch: 0.2,
-          },
+          SPARK.mist,
         );
     });
   }
@@ -1161,20 +1240,13 @@ export class SpellFx {
       figure.update(ally, alpha, this.dt, recoverS);
       if (this.trickle >= 0.016 && ally.state === 'leap')
         this.particles.emit(
-          {
-            x: figure.root.position.x,
-            y: figure.root.position.y + 1,
-            z: figure.root.position.z,
-          },
+          this.at(
+            figure.root.position.x,
+            figure.root.position.y + 1,
+            figure.root.position.z,
+          ),
           2,
-          {
-            speed: 0.6,
-            lifeS: 0.3,
-            sizeM: 0.09,
-            color: SPELL_COLOR.hot,
-            jitterM: 0.45,
-            stretch: 0.3,
-          },
+          SPARK.rush,
         );
     });
   }
@@ -1287,14 +1359,7 @@ export class SpellFx {
     }
     if (this.trickle >= 0.05)
       for (const link of links)
-        this.particles.emit(link.position, 1, {
-          speed: 0.7,
-          lifeS: 0.5,
-          sizeM: 0.07,
-          color: SPELL_COLOR.hot,
-          jitterM: 0.35,
-          stretch: 0,
-        });
+        this.particles.emit(link.position, 1, SPARK.bond);
   }
 
   private chargeSparks(power: StunPower): void {
@@ -1303,19 +1368,13 @@ export class SpellFx {
       const a = this.time * 9 + index;
       for (let i = 0; i < 2; i++)
         this.particles.emit(
-          {
-            x: position.x + Math.cos(a + i * Math.PI) * 0.45,
-            y: position.y + 0.75,
-            z: position.z + Math.sin(a + i * Math.PI) * 0.45,
-          },
+          this.at(
+            position.x + Math.cos(a + i * Math.PI) * 0.45,
+            position.y + 0.75,
+            position.z + Math.sin(a + i * Math.PI) * 0.45,
+          ),
           1,
-          {
-            speed: 0.5,
-            lifeS: 0.25,
-            sizeM: 0.08,
-            color: SPELL_COLOR.pale,
-            stretch: 0,
-          },
+          SPARK.charge,
         );
     });
   }
@@ -1325,22 +1384,15 @@ export class SpellFx {
     if (!camera || this.trickle < 0.05) return;
     for (let i = 0; i < 2; i++) {
       const a = this.time * 4.2 + i * Math.PI;
+      SPARK.helix.color = i ? SPELL_COLOR.pale : SPELL_COLOR.hot;
       this.particles.emit(
-        {
-          x: this.eye.x + Math.cos(a) * 0.95,
-          y: this.eye.y - 1.05,
-          z: this.eye.z + Math.sin(a) * 0.95,
-        },
+        this.at(
+          this.eye.x + Math.cos(a) * 0.95,
+          this.eye.y - 1.05,
+          this.eye.z + Math.sin(a) * 0.95,
+        ),
         1,
-        {
-          speed: 1.5,
-          lifeS: 1.1,
-          sizeM: 0.05,
-          color: i ? SPELL_COLOR.pale : SPELL_COLOR.hot,
-          dir: { x: 0, y: 1, z: 0 },
-          spread: 0.05,
-          stretch: 0.5,
-        },
+        SPARK.helix,
       );
     }
   }
@@ -1351,6 +1403,7 @@ export class SpellFx {
     flash: number,
   ): void {
     const active = !!power?.active;
+    this.armorAge = active ? this.armorAge + this.dt : 0;
     this.armor +=
       ((active ? 1 : 0) - this.armor) * (1 - Math.exp(-this.dt * 11));
     this.armorBreak = Math.max(0, this.armorBreak - this.dt * 1.8);
@@ -1385,7 +1438,7 @@ export class SpellFx {
         left * (0.1 + row * 0.35) + burst * left * 2,
       );
       this.o.scale.setScalar(
-        h * (0.2 + ((i * 5) % 3) * 0.045) * (0.6 + settle * 0.4),
+        h * (0.125 + ((i * 5) % 3) * 0.03) * (0.6 + settle * 0.4),
       );
       this.o.updateMatrix();
       this.plates.setMatrixAt(i, this.o.matrix);
@@ -1397,8 +1450,11 @@ export class SpellFx {
     // Ostatnia sekunda miga: pancerz zaraz zniknie.
     const ending =
       active && power.remaining < 1 && Math.sin(this.time * 22) < 0 ? 0.45 : 1;
+    // Po założeniu płyty bledną; trafienie znów je rozjaśnia.
+    const calm = 1 - 0.6 * Math.min(1, Math.max(0, this.armorAge - 0.6) / 0.6);
     u.uAmount!.value =
       Math.min(1, amount) *
+      Math.max(calm, Math.min(1, (power?.flash ?? 0) + this.armorBreak)) *
       ending *
       (this.armorBreak > 0 ? this.armorBreak : 1);
     u.uFlash!.value =

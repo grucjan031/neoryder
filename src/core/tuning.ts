@@ -2428,9 +2428,9 @@ export const tuning = {
     barrierLatticeCells: 7,
     grabBeamColor: '#00e5ff',
     grabBeamOpacity: 0.85,
-    grabHandSideM: 0.25,
-    grabHandDownM: 0.2,
-    grabHandForwardM: 0.35,
+    grabHandSideM: -0.23,
+    grabHandDownM: 0.17,
+    grabHandForwardM: 0.5,
     /** Poświata Chwytu (magenta Rezonansu wokół cyan rdzenia): kolor, promień rurki (m), krycie, kula przy celu (m). */
     grabGlowColor: '#ff2bd6',
     grabGlowRadiusM: 0.055,

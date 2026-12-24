@@ -275,9 +275,9 @@ export function floorMaterial(): ShaderMaterial {
           float f = ridge(vec3(w * 1.5, uTime * 0.35));
           float g = vnoise(vec3(w * 3.1, uTime * 0.8));
           float edge = 1.0 - smoothstep(0.72 + g * 0.2, 0.98, r);
-          a = edge * (0.22 + f * 0.75);
+          a = edge * (0.16 + f * 0.55);
           c = mix(uHot, uFlame, smoothstep(0.25, 0.7, f));
-          c = mix(c, uPale, smoothstep(0.82, 1.0, f) * 0.8);
+          c = mix(c, uPale, smoothstep(0.9, 1.0, f) * 0.6);
         } else {
           // Dysk studni: spirala zwija się do środka.
           float s = ang * 3.0 / 6.2831853 + log(r + 0.02) * 1.9 + uTime * 1.7;
@@ -324,8 +324,8 @@ export function fireballMaterial(): ShaderMaterial {
         float f = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
         float n = ridge(vP * 3.6 + vec3(0.0, -uTime * 3.0, uTime));
         vec3 c = mix(uHot, uFlame, smoothstep(0.1, 0.62, f + n * 0.25));
-        c = mix(c, uPale * 1.25, smoothstep(0.62, 0.98, f * 0.8 + n * 0.35));
-        gl_FragColor = vec4(c * 1.25, smoothstep(0.02, 0.4, f + n * 0.3));
+        c = mix(c, uPale, smoothstep(0.86, 1.12, f * 0.8 + n * 0.35));
+        gl_FragColor = vec4(c * 1.1, smoothstep(0.02, 0.4, f + n * 0.3));
       }
     `,
   });
@@ -360,7 +360,7 @@ export function flameMaterial(): ShaderMaterial {
       void main() {
         float x = abs(vUv.x - 0.5) * 2.0;
         float n = vnoise(vec3(vUv.x * 3.5, vUv.y * 2.6 - uTime * 2.4, vSeed * 40.0));
-        float body = 1.0 - smoothstep(0.1, 0.75, x + vUv.y * 0.72 + (n - 0.5) * 0.85);
+        float body = 1.0 - smoothstep(0.35, 0.8, x * 0.9 + vUv.y * 0.68 + (n - 0.5) * 0.9);
         body *= smoothstep(0.0, 0.12, vUv.y);
         vec3 c = mix(uFlame, uHot, smoothstep(0.35, 0.95, vUv.y));
         c = mix(c, uPale, smoothstep(0.6, 1.0, body) * (1.0 - vUv.y));
@@ -473,7 +473,7 @@ export function particleMaterial(): ShaderMaterial {
         float speed = length(v);
         vec2 along = speed > 1e-3 ? v / speed : vec2(0.0, 1.0);
         vec2 across = vec2(-along.y, along.x);
-        float stretch = 1.0 + min(speed * iVelocity.w, 9.0);
+        float stretch = 1.0 + min(speed * iVelocity.w, 16.0);
         // Iskra tuż przy oku maleje, żeby nie zasłaniała celu.
         float size = iPosition.w * clamp(-mv.z / 3.0, 0.12, 1.0);
         mv.xy += (along * position.y * stretch + across * position.x) * size;
@@ -561,7 +561,7 @@ export function domeMaterial(): ShaderMaterial {
           hit += (wave * 0.9 + (1.0 - smoothstep(0.0, 0.28, d)) * r.w * 1.4) * r.w;
         }
         float lead = exp(-abs(rise - 0.5) * 6.0) * step(uGrow, 0.99);
-        float a = 0.022 + lines * (0.1 + hit * 0.85 + sweep * 0.25 + foot * 0.4) + rim * 0.05 + foot * 0.12
+        float a = 0.012 + lines * (0.1 + hit * 0.85 + sweep * 0.25 + foot * 0.4) + rim * 0.03 + foot * 0.1
           + hit * 0.24 + lead * 0.6;
         // Odbijająca kopuła ma drugą, drobniejszą siatkę.
         a += uReflect * hexLine(m.xz * 2.0 + m.yy) * 0.05;
@@ -612,8 +612,9 @@ export function veilMaterial(): ShaderMaterial {
           a = (streak * 0.95 + ring * 0.22) * smoothstep(0.5, 1.25, r) + edge * 0.16;
           c = mix(uHot, uPale, streak);
         } else if (uLook < 1.5) {
-          a = edge * (0.5 + 0.2 * vnoise(vec3(p * 3.0, uTime * uMotion)));
-          c = mix(uPale, uHot, 0.35);
+          float drift = vnoise(vec3(p.x * 4.0, p.y * 2.2 - uTime * 1.6 * uMotion, uTime * 0.3 * uMotion));
+          a = edge * (0.12 + 0.42 * smoothstep(0.35, 0.8, drift));
+          c = mix(uPale, uHot, 0.55);
         } else if (uLook < 2.5) {
           float streak = pow(vnoise(vec3(ang * 14.0, 2.0, floor(uTime * 30.0) * uMotion)), 5.0);
           a = streak * smoothstep(0.55, 1.3, r) * 1.3 + edge * 0.12;
