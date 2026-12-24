@@ -82,7 +82,15 @@ function shapeDescriptor(
   });
   return place(points, faces);
 }
-const yawRotation = (yaw = 0) => ({
+/** Kształt pocisków modelu w układzie ruchomego ciała (`shuttles.ts`). */
+export const movingShape = (model: string, scale = 1) =>
+  shapeDescriptor(
+    model,
+    { x: 0, y: 0, z: 0 },
+    { x: 0, y: 0, z: 0, w: 1 },
+    scale,
+  );
+export const yawRotation = (yaw = 0) => ({
   x: 0,
   y: Math.sin(yaw / 2),
   z: 0,
@@ -318,7 +326,10 @@ export function addBulletBlockers(
   for (const def of pieces ?? []) {
     if (!(def.blocksBullets ?? pieceDefaults[def.kind])) continue;
     const p = def.position;
-    if (def.kind === 'departureBoard')
+    // Pierścień wokół osi obrotu wygląda tak samo pod każdym kątem, więc wystarcza kształt nieruchomy.
+    if (def.kind === 'spinner')
+      add(shapeDescriptor(def.model, p, yawRotation(def.yaw), def.scale));
+    if (def.kind === 'departureBoard' || def.kind === 'voiceScreen')
       add(
         boxDescriptor(
           p,

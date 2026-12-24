@@ -1,4 +1,5 @@
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
+import { ShuttleBlockers } from '../world/shuttles';
 import {
   addBlockVisual,
   blockCollider,
@@ -96,6 +97,7 @@ import { GrabPuzzleView } from '../render/grabPuzzleView';
 import { PuzzleHud } from '../ui/puzzleHud';
 import { puzzleText } from '../ui/puzzleText';
 import { CityDressing } from '../render/city/dressing';
+import { bindModelVoice } from '../render/city/modelVoice';
 import { cloneCityModel, loadDecor } from '../render/cityModels';
 import {
   batchInstancedTemplate,
@@ -383,6 +385,7 @@ export class RoomScene implements Scene {
   private readonly lights = createStyleLights();
   private atmosphere?: SceneAtmosphere;
   private dressing?: CityDressing;
+  private shuttles?: ShuttleBlockers;
   private simulationVoid?: SimulationVoid;
   private risers?: RiserField;
   private simulationBossHp = NaN;
@@ -645,6 +648,7 @@ export class RoomScene implements Scene {
       this.layout.signs,
       bodyOnly,
     );
+    this.shuttles = new ShuttleBlockers(this.world, this.layout.setPieces);
     this.pendingScatter = scatterDecor;
     if (this.disposed) return;
     if (this.staticWorld)
@@ -1301,6 +1305,12 @@ export class RoomScene implements Scene {
       ctx.bus,
       ctx.rng.fork('waves'),
     );
+    if (this.dressing?.voiced)
+      this.off.push(
+        ...bindModelVoice(ctx.bus, playerId, (topic) =>
+          this.dressing?.say(topic),
+        ),
+      );
     this.off.push(
       ctx.bus.on('wave_cleared', ({ wave }) => {
         // Po fali wracają sojusznicy, którzy nie doczekali podniesienia.
@@ -2425,6 +2435,7 @@ export class RoomScene implements Scene {
 
   step(dt: number, input: InputSnapshot, wind?: PlayerWind): void {
     this.dressing?.step(dt);
+    this.shuttles?.step(dt);
     this.previous = this.player.getState();
     if (this.state === 'dead') {
       this.civilians?.step(dt, null);

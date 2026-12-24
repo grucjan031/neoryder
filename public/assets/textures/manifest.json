@@ -7778,5 +7778,295 @@
     "dominantColor": "#19191c",
     "description": "Tablica wyników autodromu",
     "bytes": 42746
+  },
+  {
+    "id": "run31_floor",
+    "category": "surfaces",
+    "path": "surfaces/run31_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#acb4b8",
+    "description": "Podłoga podniesiona z kratkami nawiewu",
+    "bytes": 30604
+  },
+  {
+    "id": "run31_concrete",
+    "category": "surfaces",
+    "path": "surfaces/run31_concrete.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a9a69b",
+    "description": "Beton szalunkowy",
+    "bytes": 15844
+  },
+  {
+    "id": "run31_wall",
+    "category": "surfaces",
+    "path": "surfaces/run31_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c8c5b8",
+    "description": "Ściana techniczna z szałwiową lamperią",
+    "bytes": 16858
+  },
+  {
+    "id": "run31_office",
+    "category": "surfaces",
+    "path": "surfaces/run31_office.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d3c8ad",
+    "description": "Ściana pokojów dla ludzi",
+    "bytes": 13154
+  },
+  {
+    "id": "run31_carpet",
+    "category": "surfaces",
+    "path": "surfaces/run31_carpet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#282a55",
+    "description": "Wykładzina w litery",
+    "bytes": 70356
+  },
+  {
+    "id": "run31_lino",
+    "category": "surfaces",
+    "path": "surfaces/run31_lino.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c8a765",
+    "description": "Linoleum pokoju socjalnego",
+    "bytes": 19540
+  },
+  {
+    "id": "run31_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/run31_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#4a546a",
+    "description": "Sufit kasetonowy",
+    "bytes": 46692
+  },
+  {
+    "id": "run31_deck",
+    "category": "surfaces",
+    "path": "surfaces/run31_deck.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#57627b",
+    "description": "Blacha pomostów",
+    "bytes": 100144
+  },
+  {
+    "id": "run31_welcome",
+    "category": "posters",
+    "path": "posters/run31_welcome.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#1a2040",
+    "description": "Plakat: Wieszcz wie",
+    "bytes": 46798
+  },
+  {
+    "id": "run31_rules",
+    "category": "posters",
+    "path": "posters/run31_rules.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e4d9b8",
+    "description": "Zasady hali",
+    "bytes": 53686
+  },
+  {
+    "id": "run31_employee",
+    "category": "posters",
+    "path": "posters/run31_employee.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#5a4889",
+    "description": "Pracownik miesiąca",
+    "bytes": 30074
+  },
+  {
+    "id": "run31_resonants",
+    "category": "posters",
+    "path": "posters/run31_resonants.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#d6cbac",
+    "description": "Spis treści Zbioru R",
+    "bytes": 58878
+  },
+  {
+    "id": "run31_board",
+    "category": "posters",
+    "path": "posters/run31_board.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#e7e5d8",
+    "description": "Tablica: jak zrobić rezonanta",
+    "bytes": 77256
+  },
+  {
+    "id": "run31_plan",
+    "category": "posters",
+    "path": "posters/run31_plan.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#1b2647",
+    "description": "Plan obiektu",
+    "bytes": 44862
+  },
+  {
+    "id": "run31_sign_wieszcz",
+    "category": "signs",
+    "path": "signs/run31_sign_wieszcz.webp",
+    "width": 1536,
+    "height": 512,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: Wieszcz",
+    "bytes": 21128
+  },
+  {
+    "id": "run31_sign_ocen",
+    "category": "signs",
+    "path": "signs/run31_sign_ocen.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#241902",
+    "description": "Neon: Dział Ocen",
+    "bytes": 16582
+  },
+  {
+    "id": "run31_sign_tasmy",
+    "category": "signs",
+    "path": "signs/run31_sign_tasmy.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#130c24",
+    "description": "Neon: Taśmoteka",
+    "bytes": 17030
+  },
+  {
+    "id": "run31_sign_olej",
+    "category": "signs",
+    "path": "signs/run31_sign_olej.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#0d2109",
+    "description": "Neon: Chłodzenie",
+    "bytes": 15466
+  },
+  {
+    "id": "run31_sign_prad",
+    "category": "signs",
+    "path": "signs/run31_sign_prad.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#241803",
+    "description": "Neon: Zasilanie",
+    "bytes": 16544
+  },
+  {
+    "id": "run31_sign_serwis",
+    "category": "signs",
+    "path": "signs/run31_sign_serwis.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091327",
+    "description": "Neon: Serwis",
+    "bytes": 16942
+  },
+  {
+    "id": "run31_sign_kawa",
+    "category": "signs",
+    "path": "signs/run31_sign_kawa.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#0d2109",
+    "description": "Neon: pokój socjalny",
+    "bytes": 17332
+  },
+  {
+    "id": "run31_sign_sterownia",
+    "category": "signs",
+    "path": "signs/run31_sign_sterownia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091327",
+    "description": "Neon: Sterownia",
+    "bytes": 15150
+  },
+  {
+    "id": "run31_sign_studnia",
+    "category": "signs",
+    "path": "signs/run31_sign_studnia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#130d23",
+    "description": "Neon: Studnia rdzenia",
+    "bytes": 13834
+  },
+  {
+    "id": "screen_run31",
+    "category": "screens",
+    "path": "screens/screen_run31.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany centrum danych „Wieszcz”",
+    "bytes": 527588
+  },
+  {
+    "id": "screen_run31_words",
+    "category": "screens",
+    "path": "screens/screen_run31_words.webp",
+    "width": 2048,
+    "height": 1024,
+    "dominantColor": "#0d1120",
+    "description": "Pierścienie słów rdzenia",
+    "bytes": 245306
+  },
+  {
+    "id": "screen_run31_tokens",
+    "category": "screens",
+    "path": "screens/screen_run31_tokens.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#190f3c",
+    "description": "Strumień tokenów rdzenia",
+    "bytes": 105082
+  },
+  {
+    "id": "screen_run31_leds",
+    "category": "screens",
+    "path": "screens/screen_run31_leds.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#06022a",
+    "description": "Diody szaf serwerowych",
+    "bytes": 54256
+  },
+  {
+    "id": "label_run31",
+    "category": "labels",
+    "path": "labels/label_run31.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#bf8a2c",
+    "description": "Naklejki i tablice centrum danych „Wieszcz”",
+    "bytes": 242482
+  },
+  {
+    "id": "run31_holo_oczy",
+    "category": "holo",
+    "path": "holo/run31_holo_oczy.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#fff6e5",
+    "description": "Hologram: oczy Wieszcza",
+    "bytes": 7854
   }
 ]

@@ -99,6 +99,35 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
         .min(1),
     })
     .strict(),
+  // Model jeżdżący po szynie między dwoma punktami z postojem na końcach; kolizję pocisków ma ruchomą.
+  z
+    .object({
+      kind: z.literal('shuttle'),
+      blocksBullets: z.boolean().optional(),
+      model: textureId,
+      position: vec3,
+      to: vec3,
+      yaw: finite.optional(),
+      scale: positive.optional(),
+      /** Czas przejazdu tam i z powrotem razem z postojami. */
+      periodS: positive,
+      /** Udział czasu spędzany na postojach. */
+      holdShare: unit.optional(),
+      /** Przystanki po drodze (równe odcinki); brak = tylko końce. */
+      stops: z.number().int().min(1).max(12).optional(),
+      phase: unit.optional(),
+    })
+    .strict(),
+  // Ekran, na którym „mówi” model językowy: tekst płynie token po tokenie i odpowiada na zdarzenia walki.
+  z
+    .object({
+      kind: z.literal('voiceScreen'),
+      blocksBullets: z.boolean().optional(),
+      position: vec3,
+      yaw: finite.optional(),
+      size: size2,
+    })
+    .strict(),
   // Obracany model miasta (koło, karuzela, ruletka); kolizję i oś daje statyczna reszta układu.
   z
     .object({
@@ -146,6 +175,8 @@ export const pieceDefaults: Record<SetPieceDefinition['kind'], boolean> = {
   waterSurface: false,
   spinner: false,
   mirror: false,
+  shuttle: true,
+  voiceScreen: true,
 };
 
 /** Materiał bloku układu; `world` = dotychczasowy materiał świata. */
@@ -394,6 +425,20 @@ export const BLOCK_MATERIALS = [
   'run30_mosaic',
   'run30_pool',
   'run30_vault',
+  'run31_floor',
+  'run31_concrete',
+  'run31_wall',
+  'run31_office',
+  'run31_carpet',
+  'run31_lino',
+  'run31_ceiling',
+  'run31_deck',
+  'run31_sage',
+  'run31_graphite',
+  'run31_ivory',
+  'run31_plum',
+  'run31_ochre',
+  'run31_royal',
   'run28_gold',
   'run28_felt',
   'run29_ochre',

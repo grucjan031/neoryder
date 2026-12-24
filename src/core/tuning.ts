@@ -2867,6 +2867,14 @@ export const tuning = {
     mirrorProbeDelayFrames: 40,
     dripPeriodS: 1.8,
   },
+  /** Ekrany `voiceScreen` (run31): tempo wypisywania, postój gotowego zdania, przerwa i próg „mało zdrowia”. */
+  modelVoice: {
+    tokenS: 0.11,
+    holdS: 2.6,
+    idleGapS: 3.2,
+    lowHpShare: 0.3,
+    redrawHz: 10,
+  },
   /** Żywa stacja: parametry oprawy Węzła Kamienna. */
   hideoutAmbience: {
     trainIntervalS: { min: 40, max: 70 },

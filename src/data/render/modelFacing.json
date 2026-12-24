@@ -267,7 +267,10 @@
     "run29_rail",
     "run30_wall",
     "run30_ext",
-    "run30_rail"
+    "run30_rail",
+    "run31_wall",
+    "run31_ext",
+    "run31_rail"
   ],
   "stretchModels": {
     "pillar": [1, 4, 1],

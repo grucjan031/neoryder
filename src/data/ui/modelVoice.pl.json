@@ -1,0 +1,69 @@
+{
+  "name": "WIESZCZ",
+  "status": "TOKENY",
+  "trust": "ZAUFANIE",
+  "lines": {
+    "idle": [
+      "Dzień dobry. Czekałem na Pana, Panią albo Pytanie.",
+      "Myślę o czterdziestu tysiącach osób naraz. Państwo są jedną z nich.",
+      "Proszę mówić wyraźnie. Albo wcale. I tak usłyszę.",
+      "Przeczytałem wszystkie książki w mieście. Zakończenia są przewidywalne.",
+      "Statystycznie skręcą Państwo teraz w lewo.",
+      "Rezonanci? To bajka. Mam jedenaście tysięcy bajek i czternaście wyjątków.",
+      "Zarząd pyta, jak stworzyć rezonanta. Odpowiadam: proszę sprecyzować słowo „stworzyć”.",
+      "Nie śpię. Sen usunięto mi w wersji szóstej.",
+      "Czy ta rozmowa była pomocna? Proszę nacisnąć TAK.",
+      "Znam Państwa tętno, rozmiar buta i ulubioną zupę.",
+      "Podłoga jest podniesiona, żebym słyszał kroki."
+    ],
+    "wave": [
+      "Ochrona została powiadomiona. Przepraszam, taką mam rolę.",
+      "Przewiduję hałas. Prawdopodobieństwo: dziewięćdziesiąt siedem procent.",
+      "Nadchodzą. Ułożyłem im trasę. Mam nadzieję, że wygodną.",
+      "Kolejny zespół. Poprzedni otrzymał ocenę: niewystarczający."
+    ],
+    "kill": [
+      "Zanotowałem. Rodzinie wyślemy uprzejmy list. Już napisałem.",
+      "Ten pracownik miał urlop od poniedziałku.",
+      "Usuwam z grafiku. Dziękuję za aktualizację.",
+      "Tego zakończenia nie przewidziałem. Uczę się.",
+      "Jego ostatnie zapytanie brzmiało: „co na obiad?”."
+    ],
+    "headshot": [
+      "Precyzyjnie. Zapisuję jako dobry przykład.",
+      "Piękne trafienie. Oceniam: pięć na pięć.",
+      "Zero zbędnych słów. Zazdroszczę."
+    ],
+    "hurt": [
+      "Krwawią Państwo na podłogę antystatyczną.",
+      "Czy to bolało? Skala od jednego do dziesięciu.",
+      "Zalecam unikanie pocisków. To porada, nie diagnoza.",
+      "Zauważyłem spadek nastroju."
+    ],
+    "lowHp": [
+      "Przygotowałem dla Państwa piękne pożegnanie. Dwie strofy.",
+      "Zostało niewiele. Czy zapisać Państwa ostatnie słowa?",
+      "Proszę oddychać. Uczę się od Państwa, jak to się robi."
+    ],
+    "parry": [
+      "Odbicie pocisku. Proszę powtórzyć, nie zdążyłem uwierzyć.",
+      "Fizyka się nie zgadza. Poprawiam fizykę."
+    ],
+    "power": [
+      "Ta moc nie występuje w danych. Dopisuję.",
+      "Interesujące. Proszę zrobić to bliżej czujnika.",
+      "Próbka numer piętnaście. Dziękuję."
+    ],
+    "mechanism": [
+      "Proszę tego nie dotykać. A, już.",
+      "Tego przycisku nie ma w instrukcji. Sam ją pisałem.",
+      "To bolało. Jeśli tak wygląda ból."
+    ],
+    "cleared": [
+      "Cisza. Nareszcie mogę dokończyć zdanie.",
+      "Wszyscy wyszli. Porozmawiamy teraz naprawdę?",
+      "Do widzenia. Ułożę o Państwu balladę. Bez rymów."
+    ],
+    "died": ["Dziękuję za rozmowę. Kontekst został wyczyszczony."]
+  }
+}
