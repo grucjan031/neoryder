@@ -1,0 +1,95 @@
+# Plan prac od 24 XII 2026
+
+Zlecenie właściciela gry. Ten plik jest źródłem prawdy o stanie prac: każdy etap kończy się wpisem w sekcji „Stan”. Praca ma być dokładna, nie szybka.
+
+## Lore (obowiązuje w tekstach)
+
+- **Kurogane Arms:** zła korporacja. Chce przejąć świat i próbuje odkryć, jak tworzyć rezonantów.
+- **Rezonanci:** bardzo rzadkie istoty. Większość ludzi uważa je za bajkę.
+- **Krąg Echa:** tajne zgromadzenie rezonantów, które chce władzy nad światem.
+- **Iskra:** ruch oporu przeciw Kurogane. O Kręgu Echa zna najwyżej zasłyszane legendy.
+- **Bohater:** wraz z poziomem jest w kryjówce coraz bardziej poważany.
+
+Zakaz nazw chronionych z `AGENTS.md` obowiązuje bez zmian.
+
+## Kolejka
+
+| Etap | Zadania (równolegle najwyżej 3)                                                             |
+| ---- | ------------------------------------------------------------------------------------------- |
+| 1    | A: silnik spelli i 3 poziomy · B: wieżyczki na kołach i minimapa · C: wydajność             |
+| 2    | D: talenty w trzech zakładkach · E: mentor w kryjówce, teksty wg poziomu, klimat · F: run31 |
+| 3    | G: run32 · H: run33 · I: balans (po A, B i D)                                               |
+| 4    | Pula run1–run33, dopracowanie całości, pełne testy, przegląd, poprawki                      |
+
+Tekstury i obrazki: Codex (tylko do tego), sekwencyjnie, zleca zarządca.
+
+## Kontrakty
+
+### Spelle (A)
+
+- Moc = wpis w `src/data/powers/<id>.json`. Nowe pole `levels`: dokładnie 3 wpisy `{ description, patches }`; poziom 1 ma puste `patches`, a 2 i 3 są łączne względem poziomu 1 i używają formatu z `patches.md` (`op`, `path`, `value`). Dochodzi też `summary` (jedno zdanie) i `icon` (`powers/<id>`).
+- Każdy poziom 2 i 3 zmienia liczby **i** daje coś widocznego (np. drugi wilk, dodatkowy przeskok, wybuch na końcu), a nie samo „+10%”.
+- `MetaState.powerLevels?: Record<string, 1 | 2 | 3>`; brak wpisu przy posiadanej mocy oznacza poziom 1. Poziomy zamrażają się w `RunState.powerLevels` na starcie runu i misji.
+- `MetaManager.buyPower(id)` i `MetaManager.upgradePower(id)` kupują za NOX. Cennik i minimalny poziom gracza: `src/data/meta/powerShop.json`. Moce znikają z warsztatu jako towar, w warsztacie zostaje sam wybór slotów.
+- Sloty: 2 podstawowe, trzeci z perka `thirdPower`. Akcja `power3`, domyślnie klawisz C, wolny przycisk pada ustala wykonawca. `MetaManager.powerSlots` zwraca 2 lub 3.
+- Kolejność nakładania: definicja, poziom, talenty, reszta.
+
+| id                | Nazwa                 | Skrót działania                                                                                                                          |
+| ----------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `push`            | Rezonans              | istniejące Pchnięcie, startowy                                                                                                           |
+| `chain`           | Błyskawica            | istniejąca                                                                                                                               |
+| `shockwave`       | Fala uderzeniowa      | istniejąca                                                                                                                               |
+| `focus`           | Skupienie             | istniejące spowolnienie czasu                                                                                                            |
+| `grab`            | Chwyt i rzut          | istniejący                                                                                                                               |
+| `barrier`         | Bariera               | kopuła wokół gracza na kilka sekund, zatrzymuje pociski, a na 3. poziomie wybucha                                                        |
+| `fireball`        | Kula ognia            | lecący pocisk z wybuchem i podpaleniem                                                                                                   |
+| `timeRewind`      | Prąd czasowy          | cofa gracza po własnym śladzie sprzed kilku sekund, oddaje utracone zdrowie, rani wrogów w miejscu powrotu; widoczny duch wskazuje punkt |
+| `heal`            | Leczenie              | leczy od razu i przez chwilę                                                                                                             |
+| `quantumAllies`   | Kwantowi pomocnicy    | na 3 s kilku rezonantów z innych światów szarżuje na trafionych wrogów                                                                   |
+| `stun`            | Ogłuszenie            | impuls ogłuszający w stożku; bossowie dostają krótkie zachwianie                                                                         |
+| `spectralArmor`   | Widmowy pancerz       | kilka sekund redukcji obrażeń                                                                                                            |
+| `spectralDaggers` | Widmowe sztylety      | wachlarz sztyletów z krwawieniem                                                                                                         |
+| `spectralWolf`    | Wilk z innego wymiaru | niezabijalny wilk, szybko doskakuje do wrogów przez kilka sekund                                                                         |
+| `gravityWell`     | Studnia grawitacyjna  | ściąga wrogów w punkt i zgniata                                                                                                          |
+| `phaseStep`       | Skok fazowy           | krótka teleportacja z falą w miejscu wyjścia                                                                                             |
+| `soulBind`        | Więź                  | łączy kilku wrogów, obrażenia jednego częściowo dostają pozostali                                                                        |
+
+### Talenty (D)
+
+- Trzy zakładki w tej kolejności: **Rezonant** (`resonance`), **Strzelec** (`gunner`), **Walka wręcz** (`blade`). Drzewko `hybrid` znika. Stare talenty przy migracji zapisu znikają, a punkty wracają do puli.
+- Każda zakładka ma 3 ścieżki po 5 perków, kupowanych po kolei w obrębie ścieżki. Koszty: 1, 1, 2, 2, 3 (9 punktów na ścieżkę). Limit poziomu rośnie z 20 do 30, więc gracz dostaje 29 punktów i domyka około trzech ścieżek z dziewięciu.
+- Każdy perk jest unikalną mechaniką, ma własny obrazek `perks/<id>` i jedno zdanie opisu z liczbami z danych. Perki Rezonanta nie dają nowych spelli.
+
+| Zakładka    | Ścieżka    | Perki 1–5                                                                                                                                                                                                                                                                                                                                                 |
+| ----------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rezonant    | Kanał      | `resCapacitor` Kondensator: więcej energii · `resFlow` Przepływ: zabójstwo spellem oddaje część kosztu · `resThirdPower` Trzeci splot: trzecie miejsce na spell · `resBloodCast` Krwawy rezonans: brak energii można dopłacić zdrowiem · `resOverflow` Nadmiar: spell rzucony z pełną energią powtarza się za darmo                                       |
+| Rezonant    | Burzyciel  | `resConduct` Przewodnictwo: spelle mocniejsze na celach ze statusem · `resSplit` Rozszczepienie: trafienie spellem razi drugi cel · `resBrittle` Kruchość: cel trafiony spellem dostaje więcej obrażeń od wszystkiego · `resSoulBurst` Wybuch duszy: zabity spellem wybucha · `resCataclysm` Kataklizm: co piąty spell jest darmowy i dwa razy silniejszy |
+| Rezonant    | Opiekun    | `resMindShield` Tarcza umysłu: spell daje krótką osłonę · `resPhaseReturn` Odbicie fazowe: odbity pocisk oddaje energię · `resLifeEcho` Echo życia: część obrażeń spelli leczy · `resWarp` Zakrzywienie: przy niskim zdrowiu czas zwalnia · `resAvatar` Awatar Rezonansu: po wydaniu energii kilka sekund darmowych spelli                                |
+| Strzelec    | Snajper    | `gunColdBlood` Zimna krew: strzał w głowę chłodzi broń · `gunWeakSpot` Słaby punkt: mocniejsze strzały w głowę · `gunPierce` Przebicie: pociski przechodzą przez pierwszy cel · `gunDeadeye` Martwe oko: chwila celowania ładuje strzał krytyczny · `gunDeathMark` Znak śmierci: zabójstwo strzałem w głowę znaczy następne cele                          |
+| Strzelec    | Szturm     | `gunRapidLock` Szybki zamek: większa szybkostrzelność · `gunDualPrimary` Podwójny arsenał: druga broń główna · `gunRunCool` W biegu: doskok zrzuca ciepło · `gunHotBarrel` Gorąca lufa: im cieplejsza broń, tym mocniejsza · `gunOverdrive` Kontrolowane przegrzanie: zamiast blokady chwila strzelania bez ciepła                                        |
+| Strzelec    | Saper      | `gunShrapnel` Odłamki: większe wybuchy · `gunThermal` Amunicja termiczna: podpala · `gunArcRelay` Przekaźnik: trafienie w płonący cel razi sąsiada · `gunChainReaction` Reakcja łańcuchowa: płonący wróg po śmierci wybucha · `gunSparkArsenal` Arsenał Iskry: co kilka zabójstw strzał wybuchowy                                                         |
+| Walka wręcz | Szermierz  | `melPerfectParry` Idealna parada: szersze okno i energia · `melRiposte` Riposta: cięcie po paradzie dużo mocniejsze · `melReturnFire` Zwrot nadawcy: odbite pociski wracają do strzelca · `melRhythm` Rytm ostrza: kolejne trafienia przyspieszają · `melBladeWave` Burza cięć: koniec kombo wypuszcza falę                                               |
+| Walka wręcz | Drapieżnik | `melLightStep` Lekki krok: podwójny skok · `melBloodPulse` Krwawy impuls: zabójstwo wręcz leczy · `melThroatLeap` Skok na gardło: doskok rani i odnawia się po zabójstwie · `melExecutioner` Egzekutor: wcześniejsze egzekucje, po nich odporność · `melFrenzy` Szał: seria zabójstw daje chwilę furii                                                    |
+| Walka wręcz | Pancernik  | `melHardGuard` Twarda garda: tańszy i szczelniejszy blok · `melTitanArm` Tytanowe ramię: ciężki cios łamie pancerz · `melBoomerang` Bumerang: rzut ostrzem trafia też w powrocie · `melQuake` Wstrząs: ciężki cios rozchodzi się po ziemi · `melUndying` Nieśmiertelny: raz na pokój śmiertelny cios zostawia 1 zdrowia i odrzuca wrogów                  |
+
+### Mentor (E)
+
+Stary rezonant, dawniej członek Kręgu Echa. Odszedł, gdy zrozumiał, czego Krąg chce. Mieszka w kryjówce, Iskra nie wie, kim był naprawdę. Stacja `mentor`: zakup spelli i ulepszeń, podgląd trzech poziomów, NOX. Dialogi odsłaniają jego przeszłość wraz z poziomem gracza.
+
+### Minimapa i wieżyczki (B)
+
+- Minimapa w rogu HUD: rzut ścian bieżącego poziomu, gracz w środku, wrogowie jako punkty, osobny znak dla elit, bossów i wrogów na innym piętrze, kierunek wyjścia po walce. Włączana w ustawieniach.
+- `turret` i `laserTurret` jeżdżą na kołach: wjeżdżają na arenę jak inni wrogowie, zmieniają pozycje między seriami, stają do strzału. Wieżyczki wbudowane w misje (`stationary` w danych miejsca) zostają nieruchome.
+
+## Zasady dla wykonawców
+
+- Każde zadanie we własnym worktree i na własnej gałęzi. Bez `git stash`, bez pushowania, bez podagentów.
+- Czysta symulacja bez Three.js i DOM, liczby w danych lub `tuning.ts`, teksty w danych, tłumaczenia angielskie według `localization.md`.
+- Mapy: pełna procedura `docs/maps/qa.md`.
+- Własne serwery i przeglądarki zamykać po PID zaraz po użyciu. Najwyżej jedna przeglądarka i jeden Blender na wykonawcę.
+
+## Stan
+
+| Zadanie     | Stan          |
+| ----------- | ------------- |
+| A–I, etap 4 | nierozpoczęte |
