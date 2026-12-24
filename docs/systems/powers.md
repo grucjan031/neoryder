@@ -256,7 +256,7 @@ Komenda debug `power <slot 1|2> <id>` wstawia dowolną moc z rejestru do wskazan
 2. F rzuca. Panel u góry pokazuje nazwę, poziom i jego opis.
 3. Konsola: `spell <id> [poziom]`, `spell level <1–3>`, `spell cast`, `spell foes <rodzaj>`, `spell hurt [n]` (do Leczenia i Prądu czasowego), `spell free`, `spell demo`.
 
-W całej grze: `power buy|upgrade <id>`, `power level <id> <1–3>`, `power equip <slot 1–3> <id>`.
+W całej grze: `power buy|upgrade <id>`, `power level <id> <1–3>`, `power equip <id> [id] [id]`.
 
 ## Testy
 
