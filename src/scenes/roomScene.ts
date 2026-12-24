@@ -3421,6 +3421,7 @@ export class RoomScene implements Scene {
     held?: 'blade' | 'gun';
   }): void {
     this.director.stop();
+    this.perks.reset();
     this.powers.reset();
     this.spellFx.clear();
     this.manager.despawnAll();
