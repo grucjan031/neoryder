@@ -159,11 +159,11 @@ describe('warsztat: bramka naszywki', () => {
     const meta = manager();
     meta.debugAddData(2500);
     meta.debugAddXp(5000);
-    const row = unlockRows(meta).find((r) => r.id === 'power:focus')!;
+    const row = unlockRows(meta).find((r) => r.id === 'module:superconductor')!;
     expect(row.status).toBe('achievement');
     expect(row.requires).toEqual({
-      id: 'glos-rezonansu',
-      title: 'Głos Rezonansu',
+      id: 'reka-strzelca',
+      title: 'Ręka strzelca',
     });
     const panel = mount(
       createWorkshopPanel({
@@ -174,15 +174,15 @@ describe('warsztat: bramka naszywki', () => {
       }),
     );
     const node = panel.root.querySelector<HTMLElement>(
-      '[data-unlock="power:focus"]',
+      '[data-unlock="module:superconductor"]',
     )!;
     expect(node.dataset.status).toBe('achievement');
     expect(node.querySelector('.achv-lock')).not.toBeNull();
-    expect(node.textContent).toContain('Wymaga naszywki: Głos Rezonansu');
-    meta.debugGrantAchievement('glos-rezonansu');
+    expect(node.textContent).toContain('Wymaga naszywki: Ręka strzelca');
+    meta.debugGrantAchievement('reka-strzelca');
     panel.refresh();
     const unlocked = panel.root.querySelector<HTMLElement>(
-      '[data-unlock="power:focus"]',
+      '[data-unlock="module:superconductor"]',
     )!;
     expect(unlocked.dataset.status).toBe('buyable');
     expect(unlocked.querySelector('.achv-lock')).toBeNull();

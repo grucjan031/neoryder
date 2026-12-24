@@ -113,7 +113,10 @@ describe('Niezawodność zapisu', () => {
         },
       });
       expect(meta?.meta).toMatchObject(
-        version >= 3 ? { xp: 123, data: 95 } : createStarterMetaState(),
+        version >= 3
+          ? // Rdzenie portfela (2) przelicza na NOX dopiero migracja 10→11.
+            { xp: 123, data: version >= 11 ? 45 : 95 }
+          : createStarterMetaState(),
       );
       const run = await db.store.loadRun();
       if (version === 1)

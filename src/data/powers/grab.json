@@ -1,6 +1,8 @@
 {
   "id": "grab",
   "name": "Chwyt i rzut",
+  "summary": "Unosisz wroga lub przedmiot i ciskasz nim w innych.",
+  "icon": "powers/grab",
   "kind": "grab",
   "cost": 20,
   "cooldownS": 1.5,
@@ -15,5 +17,60 @@
   "impactDamage": 35,
   "landingNormalY": 0.5,
   "landingSpeedMps": 1,
-  "tags": ["#power", "#grab"]
+  "tags": ["#power", "#grab"],
+  "levels": [
+    {
+      "description": "Chwyta cele do 100 kg z 12 m. Zderzenie zadaje 35 obrażeń.",
+      "patches": []
+    },
+    {
+      "description": "Rzut jest szybszy, a w miejscu zderzenia fala o promieniu 3 m zadaje 25 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "throwSpeed",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "impactBurst",
+          "value": {
+            "radiusM": 3,
+            "damage": 25,
+            "knockback": 8
+          }
+        }
+      ]
+    },
+    {
+      "description": "Chwyta cele do 160 kg i trzyma je za połowę energii. Fala zderzenia sięga 4 m, zadaje 45 obrażeń i ogłusza na 1,2 s.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "throwSpeed",
+          "value": 6
+        },
+        {
+          "op": "add",
+          "path": "maxMassKg",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "path": "drainPerS",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "impactBurst",
+          "value": {
+            "radiusM": 4,
+            "damage": 45,
+            "knockback": 11,
+            "stunS": 1.2
+          }
+        }
+      ]
+    }
+  ]
 }

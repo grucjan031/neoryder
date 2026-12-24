@@ -923,7 +923,6 @@ export const tuning = {
     swapDropM: 0.8,
     swapAngle: -0.8,
     castS: 0.35,
-    castOutFraction: 0.22,
     castGlow: 3,
     swayAmount: 0.35,
     swayMax: 0.055,
@@ -1594,6 +1593,50 @@ export const tuning = {
     pushHitstopMs: 40,
     pushShake: 0.35,
     barrierFlashS: 0.12,
+    /** Luz między kapsułą a ścianą przy teleportach (m). */
+    teleportSkinM: 0.05,
+    /** Wstrząs przy wybuchach spelli i krótki przy rzuceniu. */
+    burstShake: 0.4,
+    burstShakeS: 0.3,
+    castShake: 0.12,
+    castShakeS: 0.14,
+    burstHitstopMs: 35,
+    /** Wybuch spella słabnie do tego ułamka na brzegu promienia. */
+    burstEdgeScale: 0.6,
+    /** Prąd czasowy: próbkowanie śladu, czas przelotu i skok uznany za obcy teleport. */
+    rewindSampleS: 0.1,
+    rewindTravelS: 0.34,
+    rewindBreakM: 12,
+    /** Skok fazowy: krok sprawdzania, wysokość przeszkody do przeskoczenia, spadek i minimum. */
+    phaseSweepM: 0.2,
+    phaseHopM: 1.2,
+    phaseHopStepM: 0.3,
+    phaseMaxDropM: 6,
+    phaseMinM: 1,
+    /** Przywołańcy: wejście i wyjście przez szczelinę, wysokość piersi, stopień, utknięcie. */
+    summonEnterS: 0.4,
+    summonExitS: 0.45,
+    summonChestM: 0.7,
+    summonStepM: 0.6,
+    summonDropM: 8,
+    summonFallMps: 14,
+    summonStuckS: 0.8,
+    summonStuckM: 0.35,
+    summonTurnRadS: 14,
+    summonFollowM: 2.6,
+    summonRetargetS: 0.2,
+    summonHitReachM: 2.4,
+    /** Ułamek obrażeń przywołańców zadawany bossom: seria szarż nie kasuje walki. */
+    summonBossScale: 0.5,
+    /** Najdłuższe oczekiwanie wilka przed skokiem (napięcie mięśni). */
+    wolfCrouchS: 0.12,
+    wolfRecoverS: 0.22,
+    wolfLeapHeightM: 0.55,
+    /** Kwantowi pomocnicy: rozstaw szczelin i czas ciosu. */
+    quantumSpreadM: 1.5,
+    quantumStrikeS: 0.16,
+    /** Udział bossa w Więzi i studni. */
+    bossShareScale: 0.4,
   },
   /** Nieskończona strefa. Skład fal w src/data/modes/endless.json. */
   endless: {
@@ -2475,21 +2518,14 @@ export const tuning = {
     threatRadiusM: 22,
     threatHalfAngleDeg: 40,
     threatMaxIndicators: 4,
-    barrierRadiusM: 1.25,
-    barrierHeightM: 1.1,
-    barrierDistanceM: 0.9,
-    barrierSegments: 32,
-    barrierOpacity: 0.12,
-    barrierFlashOpacity: 0.55,
     /** Siatka heksów Rezonansu na Barierze: kolor, krycie, gęstość (komórki na metr). */
-    barrierLatticeColor: '#ff2bd6',
     barrierLatticeOpacity: 0.75,
     barrierLatticeCells: 7,
     grabBeamColor: '#00e5ff',
     grabBeamOpacity: 0.85,
-    grabHandSideM: 0.25,
-    grabHandDownM: 0.2,
-    grabHandForwardM: 0.35,
+    grabHandSideM: -0.23,
+    grabHandDownM: 0.17,
+    grabHandForwardM: 0.5,
     /** Poświata Chwytu (magenta Rezonansu wokół cyan rdzenia): kolor, promień rurki (m), krycie, kula przy celu (m). */
     grabGlowColor: '#ff2bd6',
     grabGlowRadiusM: 0.055,

@@ -1,6 +1,8 @@
 {
   "id": "shockwave",
   "name": "Fala uderzeniowa",
+  "summary": "Pierścień wokół Ciebie odrzuca wszystkich, którzy podeszli za blisko.",
+  "icon": "powers/shockwave",
   "kind": "cone",
   "cost": 40,
   "cooldownS": 1.5,
@@ -12,5 +14,74 @@
   "wallSlamDamage": 20,
   "wallSlamRange": 2.5,
   "shakeDurationS": 0.25,
-  "tags": ["#power"]
+  "tags": ["#power"],
+  "levels": [
+    {
+      "description": "Odrzuca wrogów w promieniu 4 m i zadaje 10 obrażeń.",
+      "patches": []
+    },
+    {
+      "description": "Promień 5,5 m i 20 obrażeń. Po chwili przechodzi drugi pierścień o sile 60%.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "range",
+          "value": 1.5
+        },
+        {
+          "op": "add",
+          "path": "damage",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "path": "echoWaves",
+          "value": {
+            "count": 1,
+            "delayS": 0.3,
+            "strength": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "description": "Promień 7 m i 30 obrażeń. Fala wybija wrogów w powietrze i ogłusza na 1 s, a drugi pierścień dobija tych, którzy wstają.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "range",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "path": "damage",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "path": "knockbackLift",
+          "value": 0.7
+        },
+        {
+          "op": "set",
+          "path": "statuses",
+          "value": [
+            {
+              "id": "stunned",
+              "durationS": 1
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "echoWaves",
+          "value": {
+            "count": 1,
+            "delayS": 0.45,
+            "strength": 0.6
+          }
+        }
+      ]
+    }
+  ]
 }

@@ -205,6 +205,8 @@ function numericValues(value: unknown): number[] {
     'falloff',
     'worldScale',
     'damageTakenPerStack',
+    'share',
+    'reduction',
   ]) {
     if (typeof item[key] === 'number') values.push(item[key] * 100);
   }

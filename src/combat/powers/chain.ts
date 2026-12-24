@@ -2,19 +2,21 @@ import type { EntityId } from '../../core/events';
 import { ImplantSystem } from '../../progression/implants';
 import type { Vec3 } from '../../core/math';
 import { dot, normalize, scale, sub } from '../../core/math';
-import { PowerBase } from './power';
+import { SpellPower } from './spellBase';
 import type { ChainPowerDefinition } from './powerSchema';
 import type { PushTarget } from './push';
 
 export interface ChainArc {
   readonly points: readonly Vec3[];
   ageS: number;
+  /** Gałąź z pierwszego celu: nie zaczyna się w dłoni. */
+  readonly fork?: boolean;
 }
 
 const epsilon = 1e-6;
 
 /** Błyskawica Rezonansu (F2-07): pierwszy cel w stożku celowania, przeskoki po najbliższych w jumpRangeM. */
-export class ChainPower extends PowerBase<ChainPowerDefinition> {
+export class ChainPower extends SpellPower<ChainPowerDefinition> {
   private readonly activeArcs: ChainArc[] = [];
 
   get arcs(): readonly ChainArc[] {
@@ -50,28 +52,39 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
 
     this.dealHit(origin, first, 0, forward, strength);
 
-    let current = first;
     const chain = ImplantSystem.chainStats(
       this.deps.damage.stats?.(this.deps.owner),
     );
     const jumps = this.def.jumps + (chain?.get('extraJumps') ?? 0);
-    for (let jump = 1; jump <= jumps; jump++) {
-      const next = this.findNextTarget(current.position, visited);
-      if (!next) break;
-      visited.add(next.id);
-      points.push({ ...next.position });
-      this.dealHit(
-        current.position,
-        next,
-        jump,
-        forward,
-        strength,
-        chain?.get('damage') ?? 1,
-      );
-      current = next;
+    let last = first;
+    // Gałąź 0 to główny łańcuch; kolejne (poziomy 2 i 3) wychodzą z pierwszego celu.
+    for (let fork = 0; fork <= (this.def.forks ?? 0); fork++) {
+      const branch = fork === 0 ? points : [{ ...first.position }];
+      let current = first;
+      for (let jump = 1; jump <= jumps; jump++) {
+        const next = this.findNextTarget(current.position, visited);
+        if (!next) break;
+        visited.add(next.id);
+        branch.push({ ...next.position });
+        this.dealHit(
+          current.position,
+          next,
+          jump,
+          forward,
+          strength,
+          chain?.get('damage') ?? 1,
+        );
+        current = next;
+      }
+      if (fork === 0) last = current;
+      if (branch.length > 1)
+        this.activeArcs.push({
+          points: branch,
+          ageS: 0,
+          ...(fork > 0 ? { fork: true } : {}),
+        });
     }
-
-    this.activeArcs.push({ points, ageS: 0 });
+    if (this.def.finale) this.burst(last.position, this.def.finale, strength);
     return visited.size;
   }
 

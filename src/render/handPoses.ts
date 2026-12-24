@@ -46,6 +46,9 @@ export const handPosesSchema = z.strictObject({
     relaxed: poseSchema,
     open: poseSchema,
     fist: poseSchema,
+    // Gesty spelli (src/data/hands/spellGestures.json).
+    claw: poseSchema,
+    point: poseSchema,
     gripBlade: poseSchema,
     gripGun: poseSchema,
     gripGunFire: poseSchema,

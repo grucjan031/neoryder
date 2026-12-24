@@ -160,7 +160,7 @@ it('migruje v4→v5 bez utraty kampanii, wyposażenia i aktywnego zwykłego runu
     saveVersion: SAVE_VERSION,
     createdAt: 1,
     updatedAt: 2,
-    meta,
+    meta: { ...meta, powerLevels: {} },
   });
   expect(await store.loadRun()).toEqual({
     saveVersion: SAVE_VERSION,

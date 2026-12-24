@@ -26,6 +26,8 @@ export const pushDefinition = loadPush(pushData);
 export interface PushTarget {
   id: EntityId;
   physical?: boolean;
+  /** Cywile i inni postronni: spelle same ich nie wybierają. */
+  neutral?: boolean;
   /** Środek celu (zwykle tułów). */
   position: Vec3;
 }

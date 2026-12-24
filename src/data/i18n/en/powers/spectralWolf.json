@@ -1,0 +1,15 @@
+{
+  "name": "Wolf from Another Dimension",
+  "summary": "An indestructible wolf hunts your enemies for a few seconds.",
+  "levels": [
+    {
+      "description": "The wolf hunts for 8 s. Each leap deals 34 damage."
+    },
+    {
+      "description": "Two wolves step out of the rift, and their fangs cause bleeding for 4 s."
+    },
+    {
+      "description": "Two wolves for 11 s. They leap from 10 m, and each landing sends out a 2.5 m wave for 18 damage."
+    }
+  ]
+}

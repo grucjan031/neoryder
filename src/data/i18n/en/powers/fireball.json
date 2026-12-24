@@ -1,0 +1,15 @@
+{
+  "name": "Fireball",
+  "summary": "A heavy fireball that explodes and ignites everything around.",
+  "levels": [
+    {
+      "description": "25 on hit, 45 from the blast within 3 m, and burning for 4 s."
+    },
+    {
+      "description": "3.8 m radius. The blast leaves a burning patch dealing 14 damage per second for 4 s."
+    },
+    {
+      "description": "4.4 m radius and 60 damage. The blast throws 5 embers, each exploding for 25."
+    }
+  ]
+}

@@ -552,6 +552,70 @@
   mask: url('/assets/ui/hud/icon_power.webp') center / contain no-repeat;
   opacity: calc(1 - var(--cd, 0) * 0.8);
 }
+/* Ikona spella (wygląd wspólny: powerIcon.css). */
+.hud__power:has(.hud__power-icon)::before {
+  visibility: hidden;
+}
+.hud__power-icon {
+  position: absolute;
+  top: 13px;
+  left: 18px;
+  z-index: 1;
+  opacity: calc(1 - var(--cd, 0) * 0.75);
+}
+.hud__power-icon[data-kind='image'] {
+  top: 1px;
+  left: 7px;
+  width: 54px;
+  height: 56px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.hud__power-level {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  transform: translateY(-7px);
+}
+.hud__power-level i {
+  width: 8px;
+  height: 3px;
+  background: #1c2b36;
+  outline: 1px solid #0a131a;
+}
+.hud__power-level i.is-on {
+  background: var(--c-resonance);
+}
+.hud__power[data-state='active'] .hud__power-face {
+  background: conic-gradient(
+    var(--c-resonance) calc(var(--active, 1) * 360deg),
+    color-mix(in srgb, var(--c-resonance) 18%, transparent) 0
+  );
+}
+.hud__power[data-state='active'] .hud__power-face::before {
+  inset: 3px;
+  background: #2a0a26d9;
+}
+.hud__power[data-state='active'] .hud__power-face::after {
+  display: none;
+}
+.hud__power[data-state='active'] .hud__power-icon {
+  opacity: 0.45;
+}
+.hud__power[data-state='paused'] .hud__power-cooldown {
+  opacity: 0.55;
+}
+.hud__power[data-state='paused'] .hud__power-face::after {
+  background: repeating-linear-gradient(
+    -45deg,
+    #020914db 0 5px,
+    #020914a0 5px 9px
+  );
+}
 .hud__power-key {
   position: absolute;
   top: -4px;
@@ -602,6 +666,10 @@
   text-align: center;
   font-size: 18px;
   font-weight: 600;
+}
+.hud__power[data-state='holding'] .hud__power-cooldown {
+  top: 25px;
+  font-size: 11px;
 }
 .hud__power--dim,
 .hud__power--empty {

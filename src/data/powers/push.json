@@ -1,6 +1,8 @@
 {
   "id": "push",
-  "name": "Pchnięcie Rezonansu",
+  "name": "Rezonans",
+  "summary": "Stożkowa fala, która rani wrogów i ciska nimi o ściany.",
+  "icon": "powers/push",
   "kind": "cone",
   "cost": 10,
   "cooldownS": 0.6,
@@ -12,5 +14,69 @@
   "wallSlamDamage": 30,
   "wallSlamRange": 3.5,
   "shakeDurationS": 0.25,
-  "tags": ["#power"]
+  "tags": ["#power"],
+  "levels": [
+    {
+      "description": "Fala w stożku 70° na 7 m: 35 obrażeń i mocny odrzut.",
+      "patches": []
+    },
+    {
+      "description": "Zasięg rośnie do 8,5 m. Za falą biegnie druga, o połowę słabsza.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "range",
+          "value": 1.5
+        },
+        {
+          "op": "set",
+          "path": "echoWaves",
+          "value": {
+            "count": 1,
+            "delayS": 0.28,
+            "strength": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "description": "Stożek poszerza się do 95°, a odrzut o 6. Druga fala uderza z siłą 75%, a trafieni są odsłonięci przez 4 s.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "range",
+          "value": 1.5
+        },
+        {
+          "op": "set",
+          "path": "coneAngleDeg",
+          "value": 95
+        },
+        {
+          "op": "add",
+          "path": "knockback",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "echoWaves",
+          "value": {
+            "count": 1,
+            "delayS": 0.28,
+            "strength": 0.75
+          }
+        },
+        {
+          "op": "set",
+          "path": "statuses",
+          "value": [
+            {
+              "id": "exposed",
+              "durationS": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

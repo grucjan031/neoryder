@@ -1,12 +1,17 @@
-import { PowerBase } from './power';
+import { SpellPower } from './spellBase';
 import type { PowerInput } from './power';
 import type { FocusPowerDefinition } from './powerSchema';
 
-export class FocusPower extends PowerBase<FocusPowerDefinition> {
+/** Fala przy końcu osiąga pełną siłę po tylu sekundach Skupienia. */
+const FULL_RELEASE_S = 1.5;
+
+export class FocusPower extends SpellPower<FocusPowerDefinition> {
   private remainingS = 0;
   private freeTailS = 0;
   private echoOnly = false;
   private stopQueued = false;
+  private elapsedS = 0;
+  private offKill: (() => void) | null = null;
 
   override get active(): boolean {
     return this.remainingS > 0;
@@ -20,9 +25,13 @@ export class FocusPower extends PowerBase<FocusPowerDefinition> {
     return super.use();
   }
 
-  override step(dt: number, input: PowerInput): void {
+  override step(dt: number, input: PowerInput, worldDt = dt): void {
     if (input.pressed && this.active) this.stopQueued = true;
-    super.step(dt, { ...input, pressed: input.pressed && !this.stopQueued });
+    super.step(
+      dt,
+      { ...input, pressed: input.pressed && !this.stopQueued },
+      worldDt,
+    );
     if (dt > 0 && this.stopQueued) {
       this.stopQueued = false;
       if (this.active) this.end();
@@ -35,11 +44,26 @@ export class FocusPower extends PowerBase<FocusPowerDefinition> {
 
   protected override activate(): number {
     this.remainingS = this.def.durationS;
+    this.elapsedS = 0;
+    this.emitFocus();
+    const { killExtendS } = this.def;
+    if (killExtendS)
+      this.offKill ??= this.deps.bus.on('enemy_killed', ({ killer }) => {
+        if (killer !== this.deps.owner || !this.active) return;
+        this.remainingS += killExtendS;
+        // Przedłużenie jest premią: nie pobiera energii.
+        this.freeTailS += killExtendS;
+        this.emitFocus();
+      });
+    return 0;
+  }
+
+  private emitFocus(): void {
     this.deps.bus.emit('focus', {
       worldScale: this.def.worldScale,
-      durationS: this.def.durationS,
+      durationS: this.remainingS,
     });
-    return 0;
+    this.emitActive(this.remainingS);
   }
 
   override repeat(strength: number): void {
@@ -47,15 +71,13 @@ export class FocusPower extends PowerBase<FocusPowerDefinition> {
     this.echoOnly = !this.active;
     this.remainingS += duration;
     this.freeTailS += duration;
-    this.deps.bus.emit('focus', {
-      worldScale: this.def.worldScale,
-      durationS: this.remainingS,
-    });
+    this.emitFocus();
   }
 
   protected override stepEffect(dt: number): void {
     if (!this.active) return;
     const elapsed = Math.min(dt, this.remainingS);
+    this.elapsedS += elapsed;
     const paid = Math.min(
       elapsed,
       Math.max(0, this.remainingS - this.freeTailS),
@@ -85,9 +107,19 @@ export class FocusPower extends PowerBase<FocusPowerDefinition> {
     if (!this.echoOnly) this.startCooldown();
     this.echoOnly = false;
     this.emitEnd();
+    if (this.def.release && !this.ownerDead)
+      // Przerwane od razu Skupienie nie zebrało siły na falę.
+      this.burst(
+        this.deps.aim().origin,
+        this.def.release,
+        Math.min(1, this.elapsedS / FULL_RELEASE_S),
+      );
   }
 
   private emitEnd(): void {
+    this.offKill?.();
+    this.offKill = null;
+    this.emitActive(0);
     this.deps.bus.emit('focus', {
       worldScale: this.def.worldScale,
       durationS: 0,

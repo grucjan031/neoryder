@@ -1,11 +1,67 @@
 {
   "id": "barrier",
   "name": "Bariera",
+  "summary": "Kopuła wokół Ciebie zatrzymuje wrogie pociski, a Ty możesz z niej strzelać.",
+  "icon": "powers/barrier",
   "kind": "barrier",
-  "cost": 20,
-  "cooldownS": 4,
-  "durationS": 2,
-  "arcDeg": 160,
-  "costPerReflect": 5,
-  "tags": ["#power"]
+  "cost": 30,
+  "cooldownS": 11,
+  "durationS": 3.5,
+  "radiusM": 2.4,
+  "arcDeg": 360,
+  "reflect": false,
+  "costPerReflect": 0,
+  "tags": ["#power"],
+  "levels": [
+    {
+      "description": "Przez 3,5 s kopuła o promieniu 2,4 m gasi wrogie pociski.",
+      "patches": []
+    },
+    {
+      "description": "Trwa 4,5 s i odbija pociski prosto w strzelców.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "reflect",
+          "value": true
+        }
+      ]
+    },
+    {
+      "description": "Trwa 5 s, a na końcu wybucha w promieniu 6 m za 40 obrażeń, plus 6 za każdy zatrzymany pocisk (do +60).",
+      "patches": [
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 1.5
+        },
+        {
+          "op": "add",
+          "path": "radiusM",
+          "value": 0.3
+        },
+        {
+          "op": "set",
+          "path": "reflect",
+          "value": true
+        },
+        {
+          "op": "set",
+          "path": "burst",
+          "value": {
+            "radiusM": 6,
+            "damage": 40,
+            "knockback": 14,
+            "perBlocked": 6,
+            "maxBonus": 60
+          }
+        }
+      ]
+    }
+  ]
 }

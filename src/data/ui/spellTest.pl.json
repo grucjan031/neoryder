@@ -1,0 +1,24 @@
+{
+  "title": "Sala prób spelli",
+  "level": "Poziom {level}",
+  "keys": "PageUp / PageDown: spell · Insert: poziom · Delete: przeciwnicy · End: pokaz",
+  "demo": "Pokaz: rzuca sam na poziomach 1–3",
+  "helpSpell": "spell <id> [1|2|3] — wybierz spell i poziom; spell — lista",
+  "helpLevel": "spell level <1|2|3> — poziom wybranego spella",
+  "helpCast": "spell cast — rzuć wybrany spell",
+  "helpFoes": "spell foes <dummies|live|crowd|boss|none> — przeciwnicy",
+  "helpHurt": "spell hurt <obrażenia> — zrań gracza (Leczenie, Prąd czasowy)",
+  "helpFree": "spell free — darmowe spelle bez odnowienia: włącz albo wyłącz",
+  "helpDemo": "spell demo — sam rzuca kolejne poziomy co kilka sekund",
+  "unknown": "Nieznany spell. Dostępne: {ids}",
+  "foes": {
+    "dummies": "manekiny",
+    "live": "żywi wrogowie",
+    "crowd": "tłum",
+    "boss": "boss",
+    "none": "pusto"
+  },
+  "on": "włączone",
+  "off": "wyłączone",
+  "hurt": "Zadano {amount} obrażeń."
+}

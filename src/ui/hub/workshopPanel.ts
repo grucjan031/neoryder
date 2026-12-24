@@ -71,6 +71,7 @@ type Category =
   | 'klaser';
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
+import { createPowerIcon } from '../powerIcon';
 import { createLockIcon } from '../achievementIcons';
 import {
   PREVIEW_HEIGHT,
@@ -1180,6 +1181,18 @@ export const createWorkshopPanel: HubPanelFactory = (
     for (const option of options) {
       const item = el('li', 'workshop__row workshop__row--choice');
       const button = toggleButton(option.name, option.order);
+      button.classList.add('workshop__choice--power');
+      const info = el('span', 'workshop__power-info');
+      info.append(
+        button.firstElementChild!,
+        el(
+          'span',
+          'workshop__power-level',
+          fill(text.equipment.powerLevel, { n: option.level }),
+        ),
+        el('span', 'workshop__power-summary', option.description),
+      );
+      button.prepend(createPowerIcon(option.key), info);
       button.dataset.action = 'toggle';
       button.dataset.part = part;
       button.dataset.item = option.key;

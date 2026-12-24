@@ -78,6 +78,7 @@ interface EventFacts {
   telegraphKind?: string;
   weapon?: string;
   power?: string;
+  effect?: string;
   positiveDelta?: boolean;
   point?: Vec3 | null;
 }
@@ -491,6 +492,15 @@ export class AudioSystem {
         const e = p as GameEvents['power_used'];
         return { actor: e.user, power: e.power };
       }
+      case 'power_effect': {
+        const e = p as GameEvents['power_effect'];
+        return {
+          actor: e.user,
+          power: e.power,
+          effect: e.effect,
+          point: e.point,
+        };
+      }
       case 'power_denied':
         return { actor: (p as GameEvents['power_denied']).user };
       case 'dash_used':
@@ -538,6 +548,7 @@ export class AudioSystem {
       return false;
     if (when.weapon !== undefined && f.weapon !== when.weapon) return false;
     if (when.power !== undefined && f.power !== when.power) return false;
+    if (when.effect !== undefined && f.effect !== when.effect) return false;
     if (when.channel !== undefined && f.channel !== when.channel) return false;
     if (when.phase !== undefined && f.phase !== when.phase) return false;
     if (when.kind !== undefined && f.kind !== when.kind) return false;

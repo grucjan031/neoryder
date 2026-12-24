@@ -1,0 +1,76 @@
+{
+  "id": "fireball",
+  "name": "Kula ognia",
+  "summary": "Ciężka kula ognia wybucha i podpala wszystko dookoła.",
+  "icon": "powers/fireball",
+  "kind": "fireball",
+  "cost": 25,
+  "cooldownS": 3,
+  "speed": 24,
+  "gravity": 3,
+  "lifetimeS": 2.4,
+  "directDamage": 25,
+  "radiusM": 3,
+  "damage": 45,
+  "burnS": 4,
+  "tags": ["#power", "#spell", "#fire"],
+  "levels": [
+    {
+      "description": "25 obrażeń od trafienia, 45 od wybuchu w promieniu 3 m i podpalenie na 4 s.",
+      "patches": []
+    },
+    {
+      "description": "Promień 3,8 m. Wybuch zostawia płonącą plamę, która przez 4 s zadaje 14 obrażeń na sekundę.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "radiusM",
+          "value": 0.8
+        },
+        {
+          "op": "set",
+          "path": "patch",
+          "value": {
+            "radiusM": 2.6,
+            "durationS": 4,
+            "dps": 14
+          }
+        }
+      ]
+    },
+    {
+      "description": "Promień 4,4 m i 60 obrażeń. Z wybuchu wylatuje 5 żarzących się odłamków, z których każdy wybucha za 25.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "radiusM",
+          "value": 1.4
+        },
+        {
+          "op": "add",
+          "path": "damage",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "path": "patch",
+          "value": {
+            "radiusM": 3.2,
+            "durationS": 5,
+            "dps": 16
+          }
+        },
+        {
+          "op": "set",
+          "path": "embers",
+          "value": {
+            "count": 5,
+            "radiusM": 2,
+            "damage": 25,
+            "speed": 7
+          }
+        }
+      ]
+    }
+  ]
+}

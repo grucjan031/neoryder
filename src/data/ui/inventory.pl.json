@@ -13,6 +13,8 @@
   "synergies": "Synergie",
   "noSynergies": "Brak aktywnych synergii.",
   "powers": "Moce",
+  "powerLevel": "Poziom {n}",
+  "powerStats": "Koszt: {cost} energii. Odnowienie: {cooldown} s.",
   "weapons": "Broń i moduły",
   "noModules": "bez modułów",
   "blade": "Ostrze",

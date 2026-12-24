@@ -64,6 +64,8 @@ export interface ProjectileSpec {
   visualScale?: number;
   explode?: {
     enemiesOnly?: boolean;
+    /** Ściana między wybuchem a celem chroni (spelle); wybuchy broni ją ignorują. */
+    wallsShield?: boolean;
     cluster?: Extract<WeaponDefinition, { fireMode: 'lob' }>['cluster'];
     radiusM: number;
     damage: number;
@@ -186,6 +188,24 @@ export class ProjectileSystem {
   setRemainingS(id: EntityId, remainingS: number): void {
     const p = this.pool.find((entry) => entry.id === id);
     if (p) p.remainingS = remainingS;
+  }
+
+  /** Znaczniki lecącego pocisku (wygląd spella). */
+  tagsOf(id: EntityId): readonly string[] {
+    return this.pool.find((entry) => entry.id === id)?.tags ?? [];
+  }
+
+  /** Właściciel lecącego pocisku albo `null`. */
+  ownerOf(id: EntityId): EntityId | null {
+    return this.pool.find((entry) => entry.id === id)?.owner ?? null;
+  }
+
+  /** Gasi pocisk bez wybuchu i trafienia (Bariera, studnia); `false`, gdy już go nie ma. */
+  dissolve(id: EntityId): boolean {
+    const p = this.pool.find((entry) => entry.id === id);
+    if (!p) return false;
+    this.release(p);
+    return true;
   }
 
   spawn(spec: ProjectileSpec): EntityId {
@@ -766,6 +786,8 @@ export class ProjectileSystem {
       fireball: boolean,
       /** Rzucone ostrze plazmowe (`#blade_throw`) rysowane jako wirująca klinga. */
       thrownBlade: boolean,
+      /** Pocisk spella (`#spell`), który rysuje `SpellFx`. */
+      spell: boolean,
     ) => void,
   ): void {
     for (const p of this.pool)
@@ -778,6 +800,7 @@ export class ProjectileSystem {
           p.visualScale,
           !!p.explode && p.tags.includes('#fire') && p.tags.includes('#heavy'),
           p.tags.includes('#blade_throw'),
+          p.tags.includes('#spell'),
         );
   }
 
@@ -829,6 +852,9 @@ export class ProjectileSystem {
         (explosion.enemiesOnly && this.entities.team(box.entity) !== 'enemy')
       )
         continue;
+      const cover =
+        explosion.wallsShield && this.world.getCollider(box.colliderHandle);
+      if (cover && this.wallBetween(point, cover.translation())) continue;
       this.damage.deal(box.entity, {
         source: owner,
         weaponId,

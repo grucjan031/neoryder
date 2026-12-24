@@ -1,11 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest';
-import {
-  Mesh,
-  MeshBasicMaterial,
-  PerspectiveCamera,
-  Scene as ThreeScene,
-} from 'three';
+import { Mesh, PerspectiveCamera, Scene as ThreeScene } from 'three';
 import { EventBus } from '../../src/core/events';
 import { FeelSystem } from '../../src/core/feel';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
@@ -80,13 +75,7 @@ it.each([false, true])(
       );
       const shields: Mesh[] = [];
       three.traverse((node) => {
-        if (
-          node instanceof Mesh &&
-          node.geometry.type === 'CylinderGeometry' &&
-          node.material instanceof MeshBasicMaterial &&
-          node.material.transparent &&
-          node.material.color.getHexString() === '00e5ff'
-        )
+        if (node instanceof Mesh && node.name === 'barrier-dome')
           shields.push(node);
       });
       expect(shields).toHaveLength(1);
@@ -105,7 +94,7 @@ it.each([false, true])(
         feel.update(SIM_DT);
       expect(loop.timeScale).toBe(1);
       expect(feel.focusActive).toBe(false);
-      scene.render(1);
+      for (let i = 0; i < 30; i++) scene.render(1, 1 / 60);
       expect(shields[0]?.parent?.visible).toBe(false);
     } finally {
       scene.dispose();

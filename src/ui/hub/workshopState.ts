@@ -152,6 +152,7 @@ export const workshopText = z
       powers: z.string(),
       counter: z.string(),
       slotOrder: z.string(),
+      powerLevel: z.string(),
       fullHint: z.string(),
       lastHint: z.string(),
       coreSlots: z.object({ blade: z.string(), power: z.string() }),
@@ -333,6 +334,7 @@ export type MetaView = Pick<
   | 'level'
   | 'dualPrimary'
   | 'powerSlots'
+  | 'powerLevel'
   | 'moduleSlotsPerWeapon'
   | 'isUnlocked'
   | 'state'
@@ -409,7 +411,13 @@ export function unlockRows(
   const { data, unlocks, achievements } = view.state;
   const ids = [...defs.keys()];
   for (const id of unlocks)
-    if (!defs.has(id) && !LEGACY_SLOT_UNLOCKS.includes(id)) ids.push(id);
+    // Spelle sprzedaje mentor, warsztat tylko obsadza sloty.
+    if (
+      !defs.has(id) &&
+      !id.startsWith('power:') &&
+      !LEGACY_SLOT_UNLOCKS.includes(id)
+    )
+      ids.push(id);
   return ids
     .filter((id) => isWorkshopOffer(id, unlocks))
     .map((id) => {
@@ -492,6 +500,9 @@ export interface ChoiceOption {
   order: number | null;
   /** `full` (limit slotów), `last` (ostatnia pozycja) albo `null` (zmiana dozwolona). */
   blocked: 'full' | 'last' | null;
+  /** Poziom spella (1–3). */
+  level: number;
+  description: string;
 }
 
 /** Slot broni palnej w ekwipunku: klawisz, zawartość i bronie, które można do niego włożyć. */
@@ -547,6 +558,8 @@ function choiceOptions(
         selected: isSelected,
         order: isSelected ? index + 1 : null,
         blocked,
+        level: view.powerLevel(key) || 1,
+        description: powerDefinitions.get(key)?.summary ?? '',
       };
     });
 }

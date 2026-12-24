@@ -463,6 +463,7 @@ export class RunScene implements Scene {
           arenaId,
           loadout: this.meta.loadout(),
           talents: meta.talents,
+          powerLevels: this.meta.runPowerLevels(),
           threatLevel: meta.threat.selected,
           baseMaxHealth: playerData.maxHealth,
           allyProgress: meta.allies,

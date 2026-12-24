@@ -1,0 +1,85 @@
+{
+  "id": "timeRewind",
+  "name": "Prąd czasowy",
+  "summary": "Cofasz się po własnym śladzie i odzyskujesz zdrowie utracone po drodze.",
+  "icon": "powers/timeRewind",
+  "kind": "timeRewind",
+  "cost": 40,
+  "cooldownS": 16,
+  "rewindS": 3,
+  "restoreFraction": 1,
+  "maxRestore": 40,
+  "arrival": {
+    "radiusM": 3.5,
+    "damage": 45,
+    "knockback": 10
+  },
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Cofa o 3 s, oddaje do 40 zdrowia utraconego w tym czasie i rani wrogów wokół punktu powrotu za 45.",
+      "patches": []
+    },
+    {
+      "description": "Cofa o 4 s i oddaje do 60 zdrowia. W miejscu odejścia zostaje echo, które wybucha za 60 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "rewindS",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "path": "maxRestore",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "path": "departure",
+          "value": {
+            "radiusM": 3.5,
+            "damage": 60,
+            "knockback": 8
+          }
+        }
+      ]
+    },
+    {
+      "description": "Cofa o 5 s i oddaje całe utracone zdrowie. Ślad tnie każdego wroga na drodze za 50 obrażeń, a fala powrotu ogłusza na 1 s.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "rewindS",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "maxRestore",
+          "value": 1000
+        },
+        {
+          "op": "set",
+          "path": "departure",
+          "value": {
+            "radiusM": 4,
+            "damage": 70,
+            "knockback": 8
+          }
+        },
+        {
+          "op": "set",
+          "path": "arrival.stunS",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "trail",
+          "value": {
+            "damage": 50,
+            "widthM": 1.4
+          }
+        }
+      ]
+    }
+  ]
+}

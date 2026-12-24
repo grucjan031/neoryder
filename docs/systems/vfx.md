@@ -210,17 +210,17 @@ emituje `ProjectileSystem`, także przy rykoszecie) i `prop_destroyed` (rozbita 
 wzdłuż normalnej na `worldChipLifetimeS`. Zero ciał Rapiera; losowanie tylko z własnego
 RNG puli (nie z `ctx.rng`).
 
-| Parametr (`tuning.vfx`)  | Wartość | Opis                                              |
-| ------------------------ | ------- | ------------------------------------------------- |
-| `debrisWallRestitution`  | 0.3     | Restytucja normalna odbicia od ściany             |
-| `debrisWallFriction`     | 0.8     | Mnożnik składowej stycznej po odbiciu             |
-| `barrelDebrisCount`      | 18      | Odłamki blachy przy wybuchu beczki                |
-| `barrelDebrisStrength`   | 11      | Prędkość wyrzutu, m/s                             |
-| `barrelDebrisSize`       | 0.16    | Rozmiar, m                                        |
-| `worldChipCount`         | 3       | Okruchy na trafienie pocisku w świat              |
-| `worldChipStrength`      | 4.5     | Prędkość okruchów, m/s                            |
-| `worldChipSize`          | 0.065   | Rozmiar okruchu, m                                |
-| `worldChipLifetimeS`     | 0.9     | Czas życia okruchów, s                            |
+| Parametr (`tuning.vfx`) | Wartość | Opis                                  |
+| ----------------------- | ------- | ------------------------------------- |
+| `debrisWallRestitution` | 0.3     | Restytucja normalna odbicia od ściany |
+| `debrisWallFriction`    | 0.8     | Mnożnik składowej stycznej po odbiciu |
+| `barrelDebrisCount`     | 18      | Odłamki blachy przy wybuchu beczki    |
+| `barrelDebrisStrength`  | 11      | Prędkość wyrzutu, m/s                 |
+| `barrelDebrisSize`      | 0.16    | Rozmiar, m                            |
+| `worldChipCount`        | 3       | Okruchy na trafienie pocisku w świat  |
+| `worldChipStrength`     | 4.5     | Prędkość okruchów, m/s                |
+| `worldChipSize`         | 0.065   | Rozmiar okruchu, m                    |
+| `worldChipLifetimeS`    | 0.9     | Czas życia okruchów, s                |
 
 Komenda `shatterProp <crate|barrel|wall>` w `debris-test` pokazuje paletę;
 w `?scene=room-test&room=combatWarehouse` strzał w ścianę i `hazard detonate` dają ten sam efekt w grze.
@@ -391,13 +391,21 @@ Nowe liczby są w `tuning.vfx` (panel lil-gui); istniejące wartości bez zmian.
   12 segmentów o promieniu `grabGlowRadiusM` 0,055 m × `(1 + 0,12 sin(18 t))`, barwa `grabGlowColor`
   `#ff2bd6`, rdzeń `#ffd6f5`, krycie `grabGlowOpacity` 1,1, pasy płyną od celu do dłoni; kula
   (ikosfera) o promieniu `grabOrbM` 0,2 m × `(1 + 0,18 sin(11 t))`, addytywna, barwa × 0,55; `renderOrder` 18.
-- **Bariera.** Cyan płat zostaje; nad nim magentowa siatka heksów z ramą,
-  skanem i falą przy odbiciu (`barrierLattice*`). Płat to fragment bocznej powierzchni walca (kąt łuku z
-  definicji mocy, promień `barrierRadiusM` 1,25 m, wysokość `barrierHeightM` 1,1 m, 32 segmenty) 0,9 m
-  (`barrierDistanceM`) przed kamerą; kolor `render.player` (cyan), krycie `barrierOpacity` 0,12 do
-  `barrierFlashOpacity` 0,55 w czasie błysku odbicia. Siatka: `barrierLatticeColor` `#ff2bd6`, krycie
-  0,75, 7 komórek na metr, ramka płata, skan w górę (0,6 cyklu/s) i pierścieniowa fala odbicia z jasnym
-  `#ffd6f5`; `renderOrder` 1, z bloomem.
+- **Bariera.** Magentowa kopuła z siatką komórek wokół gracza (`BarrierRenderer`, `domeMaterial`):
+  rozkłada się od dołu w 0,35 s, potem blednie, żeby nie zasłaniać walki, i faluje w miejscu
+  trafienia (do 6 fal). Od poziomu 2 ma jaśniejsze krawędzie. Ostatnie 0,9 s miga (bez błysków:
+  stałe krycie). Strojenie: `barrierLatticeCells`, `barrierLatticeOpacity`.
+- **Spelle (`SpellFx`, `src/render/spells/`).** Słucha `power_effect` gracza i czyta stan mocy.
+  - Pule: cząstki (`spellParticles.ts`), zasłona ekranu, powłoki, pierścienie, ognie, plamy, sztylety,
+    wstęgi (`spellRibbon.ts`), studnie, płyty pancerza, szczeliny i postacie (`spellFigures.ts`).
+    `load(powers)` wstawia do sceny tylko pule wyposażonych spelli i ich modele, przed rozgrzewką
+    shaderów. Nie ma alokacji co klatkę ani świateł punktowych.
+  - Modele: `spectral_wolf.glb` i `spectral_resonant.glb` (`tools/blender/spectral.py`). Wilka animuje
+    `wolfPose.ts` (bieg, przysiad, skok, lądowanie), rezonantów poza szarży i cięcia.
+  - Sylwetki: Kula to ciężka bryła ognia, Sztylety wachlarz ostrzy, Studnia ciemny rdzeń z dyskiem,
+    Prąd czasowy ślad i duch w punkcie powrotu, Więź nici, Pancerz krążące płyty, Leczenie puls serca.
+  - Ustawienia: wyłączone błyski zdejmują zasłony i miganie, ograniczony ruch wstrząsy, wirowanie
+    i smugi. Informacja (zasięg, czas, punkt powrotu) zostaje.
 - **Statusy.** Podpalenie: wąskie języki ognia przy powierzchni bryły zamiast
   rombów nad głową. Przeciążenie: łuk to zygzak 3 cienkich odcinków (połowa
   częstości łuków, ~1,5× dawnej liczby instancji, pula bez zmian).
@@ -437,7 +445,7 @@ Wartości domyślne grup, które nie mają własnej sekcji powyżej (czytają je
 | Telegraf ciężkiego ciosu i zagrożenia | `heavyTelegraphColor` `#ffd27a`, `heavyTelegraphEndColor` `#fff4dc`, `heavyTelegraphEndFraction` 0,3, `heavyTelegraphPulseMultiplier` 2, `threatRadiusM` 22, `threatHalfAngleDeg` 40, `threatMaxIndicators` 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Klinga FPP (`fppBladeFx.ts`)          | `bladeCoreFrac` 0,07, `bladeInnerFrac` 0,3, `bladeOuterFrac` 0,44, `bladeOuterOpacity` 0,85 (granice stref jako ułamek półszerokości quada poświaty), `bladeBands` 4, `bladeBandWidth` 0,35, `bladeBandSwell` 0,02, `bladeBandSpeed` 1,4 (pasm/s), `bladeBandSpeedCalm` 0,15 (przy wyłączonych błyskach), `bladeBandSlashBoost` 2,5; barwy: rdzeń `#e8feff`, wnętrze `#1ef2ff`, otoczka `#00d2f0`, pasma ≈ `#7ff8ff` (liniowo (0,212; 0,94; 1)), flara `#7ff4ff`                                                                                                                                                                                                                                                                        |
 | Błyskawica Rezonansu                  | `lightningCoreWidthM` 0,035, `lightningGlowWidthM` 0,16, `lightningGlowOpacity` 0,55, `lightningCoreColor` `#ffe3ff` (poświata w kolorze `power`, magenta), `lightningStrikeFrac` 0,3, `lightningFlickerHz` 30, `lightningFlickerAmount` 0,35, `lightningBranchChance` 0,3, `lightningBranchLengthM` 0,6, `lightningImpactSizeM` 0,35, `lightningMaxArcs` 8, punkt dłoni `lightningHandSideM` −0,22, `lightningHandDownM` 0,2, `lightningHandForwardM` 0,4, zwężanie bliżej niż `lightningNearTaperM` 2 do ułamka `lightningNearMinScale` 0,2                                                                                                                                                                                           |
-| Przewrócenie wroga (`enemyKnockdown`) | Upadek 0,22 s do 86°, odbicie 0,07 m. Kip-up 0,62 s. Do 32% nogi dochodzą do 125° w biodrach i 35° w kolanach, korzeń do 120° i 0,22 m. Do 36% zatrzymanie. Do 60% wybicie do 25°, biodra −20°, łuk pleców 35°. Lot po paraboli do 0,75 m. Kontakt przy 80% (korzeń −14°, biodra 75°, kolana 95°), 16 czerwonych iskier. Do 100% powrót do pozy bojowej z przeregulowaniem 4%. |
+| Przewrócenie wroga (`enemyKnockdown`) | Upadek 0,22 s do 86°, odbicie 0,07 m. Kip-up 0,62 s. Do 32% nogi dochodzą do 125° w biodrach i 35° w kolanach, korzeń do 120° i 0,22 m. Do 36% zatrzymanie. Do 60% wybicie do 25°, biodra −20°, łuk pleców 35°. Lot po paraboli do 0,75 m. Kontakt przy 80% (korzeń −14°, biodra 75°, kolana 95°), 16 czerwonych iskier. Do 100% powrót do pozy bojowej z przeregulowaniem 4%.                                                                                                                                                                                                                                                                                                                                                          |
 | Prezentacja bossa                     | `bossIntroS` 1,7, `bossIntroDim` 0,3, `bossWakeAtS` 0,55, `bossWaveRadiusM` 16, `bossWaveS` 0,9, `bossPhaseTint` 0,2, `bossPhaseFlash` 1,7, `bossPhaseShake` 0,35, `bossPhaseShakeS` 0,35, `bossGlowRadiusM` 3,4, `bossAuraRadiusM` 1,25, `bossFanLengthM` 14, `bossDeathFxS` 1,7, `bossDeathShake` 0,7, `bossDeathShakeS` 0,5, `bossDeathSlowmo` 0,3, `bossDeathSlowmoS` 0,6, `bossVictoryHoldS` 1,8, `bossNoFlashFlare` 0,3                                                                                                                                                                                                                                                                                                           |
 | Barwy bossa                           | `bossColor` `#ff4a1c` (szkarłat ku pomarańczy), `bossHotColor` `#ffd2c4`, `bossShadeColor` `#ff4a00`, `bossWaveEdgeColor` `#ff8a3c`; telegraf z bliska: `bossTelegraphNearM` 1,8, `bossTelegraphFarM` 6,5, `bossTelegraphNearFill` 0,2, `bossTelegraphNearEdge` 0,55                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `bossArena`                           | `summonRadiusM` 3,2, `shieldRadiusM` 2,8, `phaseEchoRadius` 0,6, `phaseEchoTime` 0,8, `phaseEchoDelayS` 0,14, `phaseEchoStrength` 0,6, `deathCoreWave` {0,35; 0,3; 0; 1,2}, `deathWave` {1,15; 1,25; 0,18; 1}, `deathEchoWave` {1,15; 1,7; 0,5; 0,5} (promień, czas, opóźnienie, siła), `deathColumnRadiusM` 1,5, `deathColumnHeightM` 34, `minionColumnRadiusM` 0,9, `minionColumnHeightM` 9, `minionColumnS` 0,7, `deathSparks` {burst 0 s/46, ember 0,16 s/34, fade 0,42 s/22}, `deathGlowS` 0,9, `slamWaveS` 0,28, `slamWaveStrength` 1,3, `waveShadeStrength` 1, `waveShadeCover` 2,5, `zoneShadeCover` 2,5, `glowShadeCover` 2,5, `shadeMargin` 0,25, `waveShadeMargin` 0,3, `airWarmth` 0,8, `glowWarmth` 0,8, `airShadeCover` 2 |

@@ -87,6 +87,47 @@ export function registerMetaCommands(
     persist();
     return `Odblokowania: ${manager.state.unlocks.length}`;
   });
+  const powerCommand = (
+    name: string,
+    help: string,
+    run: (args: string[]) => string | null,
+  ): void =>
+    register(`power ${name}`, `power ${name} ${help}`, (args) => {
+      let result: string | null;
+      try {
+        result = run(args);
+      } catch (error) {
+        return error instanceof Error ? error.message : String(error);
+      }
+      if (result === null) return `Użycie: power ${name} ${help}`;
+      persist();
+      return result;
+    });
+  // Zastępuje stację mentora do czasu jej powstania.
+  powerCommand('buy', '<id> — kup spell za NOX', ([id, ...rest]) => {
+    if (!id || rest.length) return null;
+    manager.buyPower(id);
+    return `Kupiono: ${id} · ${summary()}`;
+  });
+  powerCommand('upgrade', '<id> — ulepsz spell za NOX', ([id, ...rest]) => {
+    if (!id || rest.length) return null;
+    return `${id}: poziom ${manager.upgradePower(id)} · ${summary()}`;
+  });
+  powerCommand(
+    'level',
+    '<id> <1|2|3> — ustaw poziom spella bez opłaty',
+    ([id, value, ...rest]) => {
+      const level = ([1, 2, 3] as const).find((n) => String(n) === value);
+      if (!id || !level || rest.length) return null;
+      manager.debugSetPowerLevel(id, level);
+      return `${id}: poziom ${level}`;
+    },
+  );
+  powerCommand('equip', '<id> [id] [id] — obsadź sloty mocy', (ids) => {
+    if (!ids.length) return null;
+    manager.setLoadout({ ...manager.state.loadout, powers: ids });
+    return `Moce: ${ids.join(', ')}`;
+  });
   register(
     'meta threat',
     'meta threat <n> — ustaw najwyższy dostępny Poziom zagrożenia',

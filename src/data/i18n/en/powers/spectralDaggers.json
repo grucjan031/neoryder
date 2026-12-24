@@ -1,0 +1,15 @@
+{
+  "name": "Spectral Daggers",
+  "summary": "A fan of spectral blades that leaves enemies bleeding.",
+  "levels": [
+    {
+      "description": "5 daggers for 13 damage each. Every hit bleeds for 4 s."
+    },
+    {
+      "description": "7 daggers that pierce one enemy and keep flying."
+    },
+    {
+      "description": "9 daggers. After a moment they return to your hand, cutting everything on the way again."
+    }
+  ]
+}

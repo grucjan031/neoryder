@@ -6,6 +6,7 @@
   "unlocked": "Already unlocked.",
   "data": "Not enough NOX.",
   "hideoutLevel": "Requires hideout level {n}.",
+  "powerMaxed": "This spell is already at its highest level.",
   "purchase": "Buy the item first.",
   "weapon": "weapon",
   "power": "power",

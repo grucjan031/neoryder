@@ -14,6 +14,7 @@ import type { EntityId, EventBus } from '../core/events';
 import type { Tuning } from '../core/tuning';
 import { frameStep } from './frameClock';
 import { getLiteFx } from './fxMode';
+import { WarmShow } from './warmShow';
 
 /** Moc stożkowa widziana przez render: tylko odczyt definicji. */
 interface ConeLike {
@@ -123,11 +124,12 @@ export class ResonanceWaveFx {
   private readonly waves: Wave[] = [];
   /** Identyfikatory mocy użytych od ostatniej klatki z kamerą. */
   private readonly pending = new Set<string>();
-  private readonly off: (() => void) | null;
+  private readonly off: (() => void)[] = [];
   private readonly ringGeometry = new RingGeometry(0.02, 1, 48, 1);
   private readonly capGeometries = new Map<number, SphereGeometry>();
   /** Czas klatek zebrany przez `advance` od ostatniego `update` (s). */
   private stepS = 0;
+  private readonly warm = new WarmShow();
   private readonly forward = new Vector3();
   private readonly quat = new Quaternion();
 
@@ -137,10 +139,17 @@ export class ResonanceWaveFx {
     owner?: EntityId,
   ) {
     this.root.name = 'resonance-waves';
-    this.off =
-      bus?.on('power_used', ({ power, user }) => {
-        if (owner === undefined || user === owner) this.pending.add(power);
-      }) ?? null;
+    if (bus)
+      this.off.push(
+        bus.on('power_used', ({ power, user }) => {
+          if (owner === undefined || user === owner) this.pending.add(power);
+        }),
+        // Kolejne fale z poziomu 3 (`echoWaves`).
+        bus.on('power_effect', ({ power, user, effect }) => {
+          if (effect === 'pulse' && (owner === undefined || user === owner))
+            this.pending.add(power);
+        }),
+      );
     for (let i = 0; i < SLOTS; i++) {
       const caps = Array.from({ length: RIPPLES }, () => {
         const cap = new Mesh(
@@ -172,6 +181,7 @@ export class ResonanceWaveFx {
         geometryAngle: 70,
       });
     }
+    if (!getLiteFx()) this.warm.show(this.root);
   }
 
   private capGeometry(angleDeg: number): SphereGeometry {
@@ -200,6 +210,10 @@ export class ResonanceWaveFx {
     }
     const dt = this.stepS;
     this.stepS = 0;
+    if (this.warm.active) {
+      if (dt <= 0) return;
+      this.warm.hide();
+    }
     if (camera && this.pending.size > 0) {
       for (const item of powers) {
         if (isCone(item) && this.pending.has(item.def.id))
@@ -285,7 +299,7 @@ export class ResonanceWaveFx {
   }
 
   dispose(): void {
-    this.off?.();
+    for (const off of this.off.splice(0)) off();
     this.pending.clear();
     for (const wave of this.waves) {
       for (const cap of wave.caps) cap.material.dispose();

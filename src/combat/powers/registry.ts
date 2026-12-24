@@ -3,6 +3,17 @@ import { BarrierPower } from './barrier';
 import { FocusPower } from './focus';
 import { ConePower } from './cone';
 import { GrabPower } from './grab';
+import { FireballPower } from './fireball';
+import { TimeRewindPower } from './timeRewind';
+import { HealPower } from './heal';
+import { QuantumAlliesPower } from './quantumAllies';
+import { StunPower } from './stun';
+import { SpectralArmorPower } from './spectralArmor';
+import { SpectralDaggersPower } from './spectralDaggers';
+import { SpectralWolfPower } from './spectralWolf';
+import { GravityWellPower } from './gravityWell';
+import { PhaseStepPower } from './phaseStep';
+import { SoulBindPower } from './soulBind';
 import type { Power, PowerDeps, PowerFactory } from './power';
 import { powerDefinitions } from './definitions';
 import type { PowerDefinition } from './powerSchema';
@@ -15,6 +26,12 @@ export {
   loadPowerDefinitions,
   powerDefinitions,
 } from './definitions';
+
+/** Moce z przywołańcami: scena szykuje im siatkę chodzenia przed walką. */
+export const SUMMON_KINDS: ReadonlySet<string> = new Set([
+  'spectralWolf',
+  'quantumAllies',
+]);
 
 const factories = new Map<string, PowerFactory>();
 
@@ -69,3 +86,39 @@ registerPowerKind('grab', (def, deps) => {
     throw new Error(`Nieprawidłowy mechanizm chwytu: ${def.kind}`);
   return new GrabPower(def, deps);
 });
+
+/** Rejestruje rodzaj z definicją zawężoną po `kind`. */
+function registerSpell<Kind extends PowerDefinition['kind']>(
+  kind: Kind,
+  create: (
+    def: Extract<PowerDefinition, { kind: Kind }>,
+    deps: PowerDeps,
+  ) => Power,
+): void {
+  registerPowerKind(kind, (def, deps) => {
+    if (def.kind !== kind)
+      throw new Error(`Nieprawidłowy mechanizm mocy ${kind}: ${def.kind}`);
+    return create(def as Extract<PowerDefinition, { kind: Kind }>, deps);
+  });
+}
+
+registerSpell('fireball', (def, deps) => new FireballPower(def, deps));
+registerSpell('timeRewind', (def, deps) => new TimeRewindPower(def, deps));
+registerSpell('heal', (def, deps) => new HealPower(def, deps));
+registerSpell(
+  'quantumAllies',
+  (def, deps) => new QuantumAlliesPower(def, deps),
+);
+registerSpell('stun', (def, deps) => new StunPower(def, deps));
+registerSpell(
+  'spectralArmor',
+  (def, deps) => new SpectralArmorPower(def, deps),
+);
+registerSpell(
+  'spectralDaggers',
+  (def, deps) => new SpectralDaggersPower(def, deps),
+);
+registerSpell('spectralWolf', (def, deps) => new SpectralWolfPower(def, deps));
+registerSpell('gravityWell', (def, deps) => new GravityWellPower(def, deps));
+registerSpell('phaseStep', (def, deps) => new PhaseStepPower(def, deps));
+registerSpell('soulBind', (def, deps) => new SoulBindPower(def, deps));

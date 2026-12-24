@@ -26,6 +26,7 @@
     "balance:speedrun": "node src/balance/runSpeedrun.mjs",
     "balance:freeplay": "node src/balance/runFreeplay.mjs",
     "balance:economy": "node src/balance/runEconomy.mjs",
+    "balance:spells": "node src/balance/runSpells.mjs",
     "balance:weapons": "node src/balance/runWeapons.mjs",
     "bench:ai": "node tools/perf/ai.mjs",
     "review:changed": "node tools/review/changed.mjs",

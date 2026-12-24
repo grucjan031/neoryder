@@ -23,6 +23,25 @@ export interface InputDevice {
 /** Mapa wszystkich zdarzeń gry. Nowe zdarzenia dopisuje Architekt po zatwierdzeniu w docs/api.md. */
 type ConquestPointId = 'A' | 'B' | 'C' | 'D' | 'E';
 
+/** Rodzaje chwil w `power_effect`; opis w `docs/systems/powers.md`. */
+export type PowerEffectKind =
+  | 'burst'
+  | 'hit'
+  | 'mark'
+  | 'pulse'
+  | 'riftOpen'
+  | 'riftClose'
+  | 'leap'
+  | 'depart'
+  | 'arrive'
+  | 'open'
+  | 'collapse'
+  | 'swallow'
+  | 'block'
+  | 'break'
+  | 'return'
+  | 'end';
+
 export interface GameEvents {
   mission_cue: { kind: 'reinforcement' | 'countdown' | 'fuse'; point?: Vec3 };
   replay_diverged: { step: number; expected: number; actual: number | null };
@@ -122,6 +141,19 @@ export interface GameEvents {
   power_echo_charge: { user: EntityId; charge: number | null; total: number };
   power_cooldown: { power: string; user: EntityId; cooldownS: number };
   power_released: { power: string; user: EntityId };
+  /** Moc działa jeszcze `remainingS` (HUD); 0 = koniec. */
+  power_active: { power: string; user: EntityId; remainingS: number };
+  /** Odnowienie stanęło lub ruszyło (Leczenie odnawia się tylko w walce). */
+  power_cooldown_paused: { power: string; user: EntityId; paused: boolean };
+  /** Chwila działania mocy dla obrazu i dźwięku; nie zmienia rozgrywki. */
+  power_effect: {
+    power: string;
+    user: EntityId;
+    effect: PowerEffectKind;
+    point: Vec3;
+    dir?: Vec3;
+    radiusM?: number;
+  };
   resonance_push: {
     origin: Vec3;
     forward: Vec3;
@@ -203,7 +235,14 @@ export interface GameEvents {
   power_denied: {
     power: string;
     user: EntityId;
-    reason: 'no_energy' | 'cooldown' | 'too_heavy' | 'out_of_range' | 'jammed';
+    reason:
+      | 'no_energy'
+      | 'cooldown'
+      | 'too_heavy'
+      | 'out_of_range'
+      | 'jammed'
+      | 'full_health'
+      | 'no_space';
   };
   // F1 — wrogowie (#08)
   enemy_telegraph: {
@@ -346,6 +385,8 @@ export interface GameEvents {
   level_up: { level: number };
   talents_changed: { talents: readonly string[] };
   unlock_purchased: { id: string };
+  /** Spell ulepszony u mentora. */
+  power_upgraded: { power: string; level: 2 | 3 };
   /** Kupiony stopień placówki kryjówki i poziom kryjówki po zakupie. */
   hideout_upgraded: { facility: string; tier: number; level: number };
   /** Wypłacony dochód pasywny kryjówki (NOX). */

@@ -1,0 +1,77 @@
+{
+  "id": "phaseStep",
+  "name": "Skok fazowy",
+  "summary": "Znikasz i pojawiasz się kilka metrów dalej razem z falą uderzeniową.",
+  "icon": "powers/phaseStep",
+  "kind": "phaseStep",
+  "cost": 20,
+  "cooldownS": 4,
+  "distanceM": 7,
+  "arrival": {
+    "radiusM": 3,
+    "damage": 22,
+    "knockback": 9
+  },
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Przenosi o 7 m. Fala w miejscu wyjścia zadaje 22 obrażenia.",
+      "patches": []
+    },
+    {
+      "description": "Przenosi o 9 m. W miejscu startu zostaje odbicie, które po 0,7 s wybucha za 40 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "distanceM",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "echo",
+          "value": {
+            "delayS": 0.7,
+            "radiusM": 3.2,
+            "damage": 40,
+            "knockback": 8
+          }
+        }
+      ]
+    },
+    {
+      "description": "Fala wyjścia ogłusza na 0,8 s, a w ciągu 2,5 s możesz skoczyć drugi raz za darmo.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "distanceM",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "arrival",
+          "value": {
+            "radiusM": 3.6,
+            "damage": 32,
+            "knockback": 10,
+            "stunS": 0.8
+          }
+        },
+        {
+          "op": "set",
+          "path": "echo",
+          "value": {
+            "delayS": 0.7,
+            "radiusM": 3.6,
+            "damage": 50,
+            "knockback": 8
+          }
+        },
+        {
+          "op": "set",
+          "path": "secondStepS",
+          "value": 2.5
+        }
+      ]
+    }
+  ]
+}

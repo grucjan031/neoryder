@@ -102,7 +102,7 @@ przechodzą 1:1).
 - Strzał gracza ma osobny dźwięk dla każdej broni (`when.weapon` = id broni: `shot_pistol`, `shot_revolver`,
   `shot_rifle`, `shot_smg`, `shot_scatter`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
   `shot_grenade` dla `clusterLauncher`, `emp`), a moc — dla każdej mocy (`when.power`: `power_grab`,
-  `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`). Broń lub moc bez własnej reguły gra
+  `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`, `spell_<id>` dla nowych spelli). Broń lub moc bez własnej reguły gra
   `blasterShot` / `push`. Egzekucja gra `execute`.
 - Bez próbek (syntezą): `bagHit`, `squadOpen` i wszystkie zapowiedzi wrogów. Nagrania `telegraph_*`,
   `telegraphAim_1` i `telegraphHeavy_1` są odłączone: były ciche, a najgłośniejsze dopiero pod koniec, więc
@@ -114,46 +114,47 @@ przechodzą 1:1).
 
 Kolejność w tabeli = kolejność sprawdzania w `sfx.json` dla danego zdarzenia.
 
-| Zdarzenie                       | Warunek (`when`)                                  | Dźwięk                                        | Co gracz rozpoznaje                                          |
-| ------------------------------- | ------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------ |
-| `enemy_drive`                   | `kind: roll` / `brake`                            | `turretRoll` / `turretBrake`                  | Wieżyczka jedzie albo hamuje przed strzałem (przestrzenny)   |
-| `enemy_telegraph`               | `telegraphKind: heavy`                            | `telegraphHeavy`                              | Cios przebijający blok — trzeba uskoczyć                     |
-| `enemy_telegraph`               | `telegraphKind: aim`                              | `telegraphAim`                                | Celowanie przed strzałem (strzelec, dron, wachlarz)          |
-| `enemy_telegraph`               | pozostałe znane rodzaje                           | według rodzaju, patrz S1                      | Osobne sygnały mechanik i ataków bossa                       |
-| `enemy_telegraph`               | `swing` lub brak dopasowania                      | `telegraph`                                   | Zwykły cios lub nieznany rodzaj                              |
-| `health_changed`                | aktor = gracz, `lowHealthRising`                  | `lowHealth`                                   | Niskie zdrowie (<25%), jednorazowo                           |
-| `currency_changed`              | `positiveDelta`                                   | `pickup`                                      | Przyrost waluty; wydatki i delta 0 są ciche                  |
-| `implant_acquired`              | —                                                 | `pickup`                                      | Zdobycie lub ulepszenie implantu                             |
-| `meta_rewards`                  | —                                                 | `runReward`                                   | Rozliczenie nagrody runu, także po śmierci                   |
-| `explosion`                     | —                                                 | `explosion`                                   | Wybuch (niezależnie od koloru VFX); nieprzestrzenny          |
-| `execute_performed`             | —                                                 | `hitHeavy`                                    | Wykończenie                                                  |
-| `damage_dealt`                  | cel = gracz                                       | `playerHurt`                                  | Otrzymanie obrażeń                                           |
-| `damage_dealt`                  | `killed`                                          | `kill`                                        | Zabójstwo (ma pierwszeństwo przed typem trafienia)           |
-| `damage_dealt`                  | tag `#wall`                                       | `wallSlam`                                    | Uderzenie w ścianę                                           |
-| `damage_dealt`                  | tag `#heavy`                                      | `hitHeavy`                                    | Ciężkie trafienie                                            |
-| `damage_dealt`                  | tag `#melee` lub `#power`                         | `hitLight`                                    | Trafienie wręcz / mocą                                       |
-| `damage_dealt`                  | tag `#gun`                                        | `hitGun`                                      | Trafienie z broni                                            |
-| `melee_swing`                   | aktor = gracz                                     | `swing`                                       | Zamach ostrzem                                               |
-| `melee_blocked`                 | —                                                 | `block`                                       | Zwykły blok (niski dwuton)                                   |
-| `parry_success`                 | —                                                 | `parry`                                       | Udane odbicie (jasne „dzyń”)                                 |
-| `weapon_fired`                  | aktor = gracz                                     | `blasterShot`                                 | Strzał gracza                                                |
-| `projectile_spawned`            | `team: enemy`                                     | `enemyShot`                                   | Strzał wroga                                                 |
-| `heat_changed`                  | `overheatRising`                                  | `overheat`                                    | Broń przegrzana (zbocze false → true)                        |
-| `heat_changed`                  | aktor = gracz, `heatWarningRising`                | `heatWarning`                                 | Zbliżające się przegrzanie (>=75%)                           |
-| `power_used`                    | aktor = gracz                                     | `push`                                        | Użycie mocy                                                  |
-| `power_denied`                  | aktor = gracz                                     | `denied`                                      | Odmowa użycia mocy                                           |
-| `player_landed`                 | `minSpeed: 7` (m/s)                               | `land`                                        | Twarde lądowanie                                             |
-| `dash_used`                     | aktor = gracz                                     | `dash`                                        | Unik                                                         |
-| `wave_started` / `wave_cleared` | —                                                 | `waveStart` / `waveCleared`                   | Początek / koniec fali (tonalne arpeggia)                    |
-| `hub_prop_used`                 | `kind: bag`                                       | `bagHit`                                      | Uderzenie w worek (jukebox/noodles/radio: cisza)             |
-| `hub_night_train`               | `kind: joint` / `stop`                            | `hub_draisine_joint` / `hub_draisine_stop`    | Nocna drezyna: stuk na złączu szyn, hamulec                  |
-| `hub_ferry`                     | `kind: pole\|dock\|winch\|crate`                  | `hub_ferry_*`                                 | Poranna łódź: drąg, dobicie z dzwonkiem, wciągarka, skrzynka |
-| `hub_concert`                   | `phase: end`                                      | `hub_applause`                                | Oklaski po piosence Jarka                                    |
-| `hub_toy`                       | `kind: cue\|click\|cushion\|pocket\|boat\|guitar` | `hub_pool_*`, `hub_boat_splash`, `hub_guitar` | Zabawki kryjówki; gitara losuje jeden z sześciu akordów      |
-| `hub_toy`                       | `kind: throw\|stick\|clang`                       | `hub_knife_*`                                 | Noże w filar: świst, wbicie w deskę, brzęk po pudle          |
-| `hub_toy`                       | `kind: bell`                                      | `hub_bell`                                    | Dzwonek przy bramie i odpowiedź z drugiej strony             |
-| `hub_favor`                     | `phase: start\|step\|done`                        | `hub_favor_note` / `hub_favor_done`           | Drobne sprawy: nowa notatka, załatwione                      |
-| `hub_fauna_sound`               | `faunaKind: meow` / `rat`                         | `hub_meow` / `hub_rat`                        | Kryjówka: rzadkie miau / cichy pisk, przestrzennie w `point` |
+| Zdarzenie                       | Warunek (`when`)                                  | Dźwięk                                        | Co gracz rozpoznaje                                           |
+| ------------------------------- | ------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| `enemy_drive`                   | `kind: roll` / `brake`                            | `turretRoll` / `turretBrake`                  | Wieżyczka jedzie albo hamuje przed strzałem (przestrzenny)    |
+| `enemy_telegraph`               | `telegraphKind: heavy`                            | `telegraphHeavy`                              | Cios przebijający blok — trzeba uskoczyć                      |
+| `enemy_telegraph`               | `telegraphKind: aim`                              | `telegraphAim`                                | Celowanie przed strzałem (strzelec, dron, wachlarz)           |
+| `enemy_telegraph`               | pozostałe znane rodzaje                           | według rodzaju, patrz S1                      | Osobne sygnały mechanik i ataków bossa                        |
+| `enemy_telegraph`               | `swing` lub brak dopasowania                      | `telegraph`                                   | Zwykły cios lub nieznany rodzaj                               |
+| `health_changed`                | aktor = gracz, `lowHealthRising`                  | `lowHealth`                                   | Niskie zdrowie (<25%), jednorazowo                            |
+| `currency_changed`              | `positiveDelta`                                   | `pickup`                                      | Przyrost waluty; wydatki i delta 0 są ciche                   |
+| `implant_acquired`              | —                                                 | `pickup`                                      | Zdobycie lub ulepszenie implantu                              |
+| `meta_rewards`                  | —                                                 | `runReward`                                   | Rozliczenie nagrody runu, także po śmierci                    |
+| `explosion`                     | —                                                 | `explosion`                                   | Wybuch (niezależnie od koloru VFX); nieprzestrzenny           |
+| `execute_performed`             | —                                                 | `hitHeavy`                                    | Wykończenie                                                   |
+| `damage_dealt`                  | cel = gracz                                       | `playerHurt`                                  | Otrzymanie obrażeń                                            |
+| `damage_dealt`                  | `killed`                                          | `kill`                                        | Zabójstwo (ma pierwszeństwo przed typem trafienia)            |
+| `damage_dealt`                  | tag `#wall`                                       | `wallSlam`                                    | Uderzenie w ścianę                                            |
+| `damage_dealt`                  | tag `#heavy`                                      | `hitHeavy`                                    | Ciężkie trafienie                                             |
+| `damage_dealt`                  | tag `#melee` lub `#power`                         | `hitLight`                                    | Trafienie wręcz / mocą                                        |
+| `damage_dealt`                  | tag `#gun`                                        | `hitGun`                                      | Trafienie z broni                                             |
+| `melee_swing`                   | aktor = gracz                                     | `swing`                                       | Zamach ostrzem                                                |
+| `melee_blocked`                 | —                                                 | `block`                                       | Zwykły blok (niski dwuton)                                    |
+| `parry_success`                 | —                                                 | `parry`                                       | Udane odbicie (jasne „dzyń”)                                  |
+| `weapon_fired`                  | aktor = gracz                                     | `blasterShot`                                 | Strzał gracza                                                 |
+| `projectile_spawned`            | `team: enemy`                                     | `enemyShot`                                   | Strzał wroga                                                  |
+| `heat_changed`                  | `overheatRising`                                  | `overheat`                                    | Broń przegrzana (zbocze false → true)                         |
+| `heat_changed`                  | aktor = gracz, `heatWarningRising`                | `heatWarning`                                 | Zbliżające się przegrzanie (>=75%)                            |
+| `power_used`                    | aktor = gracz                                     | `push`                                        | Użycie mocy                                                   |
+| `power_effect`                  | aktor = gracz, `effect` i opcjonalnie `power`     | `spell_*`                                     | Chwile działania spella: wybuch, szczelina, trafienie, zapaść |
+| `power_denied`                  | aktor = gracz                                     | `denied`                                      | Odmowa użycia mocy                                            |
+| `player_landed`                 | `minSpeed: 7` (m/s)                               | `land`                                        | Twarde lądowanie                                              |
+| `dash_used`                     | aktor = gracz                                     | `dash`                                        | Unik                                                          |
+| `wave_started` / `wave_cleared` | —                                                 | `waveStart` / `waveCleared`                   | Początek / koniec fali (tonalne arpeggia)                     |
+| `hub_prop_used`                 | `kind: bag`                                       | `bagHit`                                      | Uderzenie w worek (jukebox/noodles/radio: cisza)              |
+| `hub_night_train`               | `kind: joint` / `stop`                            | `hub_draisine_joint` / `hub_draisine_stop`    | Nocna drezyna: stuk na złączu szyn, hamulec                   |
+| `hub_ferry`                     | `kind: pole\|dock\|winch\|crate`                  | `hub_ferry_*`                                 | Poranna łódź: drąg, dobicie z dzwonkiem, wciągarka, skrzynka  |
+| `hub_concert`                   | `phase: end`                                      | `hub_applause`                                | Oklaski po piosence Jarka                                     |
+| `hub_toy`                       | `kind: cue\|click\|cushion\|pocket\|boat\|guitar` | `hub_pool_*`, `hub_boat_splash`, `hub_guitar` | Zabawki kryjówki; gitara losuje jeden z sześciu akordów       |
+| `hub_toy`                       | `kind: throw\|stick\|clang`                       | `hub_knife_*`                                 | Noże w filar: świst, wbicie w deskę, brzęk po pudle           |
+| `hub_toy`                       | `kind: bell`                                      | `hub_bell`                                    | Dzwonek przy bramie i odpowiedź z drugiej strony              |
+| `hub_favor`                     | `phase: start\|step\|done`                        | `hub_favor_note` / `hub_favor_done`           | Drobne sprawy: nowa notatka, załatwione                       |
+| `hub_fauna_sound`               | `faunaKind: meow` / `rat`                         | `hub_meow` / `hub_rat`                        | Kryjówka: rzadkie miau / cichy pisk, przestrzennie w `point`  |
 
 Uwagi:
 

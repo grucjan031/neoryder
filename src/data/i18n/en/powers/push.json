@@ -1,3 +1,15 @@
 {
-  "name": "Resonance Push"
+  "name": "Resonance",
+  "summary": "A cone-shaped wave that hurts enemies and slams them into walls.",
+  "levels": [
+    {
+      "description": "A 70° wave reaching 7 m: 35 damage and a strong knockback."
+    },
+    {
+      "description": "Range grows to 8.5 m. A second wave follows at half strength."
+    },
+    {
+      "description": "The cone widens to 95° and knockback rises by 6. The second wave hits at 75% strength and exposes enemies for 4 s."
+    }
+  ]
 }

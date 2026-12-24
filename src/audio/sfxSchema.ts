@@ -34,6 +34,7 @@ export const SFX_EVENTS = [
   'meta_rewards',
   'power_used',
   'power_denied',
+  'power_effect',
   'player_landed',
   'dash_used',
   'enemy_telegraph',
@@ -156,8 +157,10 @@ const whenSchema = z
     telegraphKind: z.string().optional(),
     /** weapon_fired: id broni. */
     weapon: z.string().optional(),
-    /** power_used: id mocy. */
+    /** power_used, power_effect: id mocy. */
     power: z.string().optional(),
+    /** power_effect: chwila działania mocy. */
+    effect: z.string().optional(),
     positiveDelta: z.boolean().optional(),
   })
   .strict();

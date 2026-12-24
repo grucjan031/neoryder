@@ -5,22 +5,26 @@ import { tuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
 import { HandRig } from './handRig';
 import type { HandPose } from './handPoses';
+import { spellGestures } from './spellGestures';
+import type { SpellGesture } from './spellGestures';
 
 // Układ kamery, metry i radiany YXZ: spoczynek poza dolną krawędzią kadru; gest wnętrzem dłoni do przodu.
 const REST = {
   pos: new Vector3(-0.31, -0.8, -0.38),
   rot: new Euler(0.15, -0.18, -0.2, 'YXZ'),
 };
-const CAST = {
-  pos: new Vector3(-0.2, -0.2, -0.5),
-  rot: new Euler(1.25, 0.1, -0.12, 'YXZ'),
-};
+/** Moc bez własnego gestu dostaje pchnięcie. */
+const DEFAULT = spellGestures.get('push')!;
+/** Ramię wchodzi w kadr i z niego schodzi w tym ułamku gestu. */
+const RAISE = 0.6;
 
 export class FppOffhand {
   readonly rig = new HandRig('L');
   readonly root = this.rig.root;
   private elapsed = Infinity;
   private enabled = false;
+  private gesture: SpellGesture = DEFAULT;
+  private sustained = false;
   private readonly off: () => void;
   private readonly base = new Matrix4();
   private readonly cast = new Matrix4();
@@ -30,15 +34,25 @@ export class FppOffhand {
   private readonly castPosition = new Vector3();
   private readonly castQuaternion = new Quaternion();
   private readonly castScale = new Vector3();
+  private readonly from = new Vector3();
+  private readonly turn = new Quaternion();
+  private readonly euler = new Euler(0, 0, 0, 'YXZ');
 
   constructor(
     bus: EventBus,
     owner: EntityId,
     private readonly t: Pick<Tuning, 'hands'> = tuning,
   ) {
-    this.off = bus.on('power_used', ({ user }) => {
-      if (user === owner && this.enabled) this.elapsed = 0;
+    this.off = bus.on('power_used', ({ user, power }) => {
+      if (user !== owner || !this.enabled) return;
+      this.gesture = spellGestures.get(power) ?? DEFAULT;
+      this.elapsed = 0;
     });
+  }
+
+  /** Czy moc wciąż trzyma cel: gest `sustain` nie opada, dopóki trwa. */
+  sustain(holding: boolean): void {
+    this.sustained = holding;
   }
 
   load(loadModels = true): Promise<void> {
@@ -57,22 +71,32 @@ export class FppOffhand {
     if (!this.enabled) this.elapsed = Infinity;
     this.elapsed += Math.max(0, frameDt);
     const h = this.t.hands;
-    const active = this.elapsed < h.castS;
+    const g = this.gesture;
+    const durationS = Math.max(Number.EPSILON, h.castS * g.scale);
+    if (this.sustained && g.sustain)
+      this.elapsed = Math.min(this.elapsed, durationS * g.outAt);
+    const t = this.elapsed / durationS;
+    const active = t < 1;
     this.root.visible =
       this.enabled && ((shown === 'gun' && support !== null) || active);
-    const t = active ? this.elapsed / Math.max(h.castS, Number.EPSILON) : 1;
-    const peak = Math.max(
-      Number.EPSILON,
-      Math.min(1 - Number.EPSILON, h.castOutFraction),
+    // Szybkie wejście ręki i łagodniejszy powrót; zerowa prędkość na szczycie.
+    const raise = g.windEnd * RAISE;
+    const amount = !active
+      ? 0
+      : t < raise
+        ? 1 - (1 - t / raise) ** 2
+        : t < g.holdUntil
+          ? 1
+          : (1 - (t - g.holdUntil) / (1 - g.holdUntil)) ** 2;
+    const throwing = Math.min(
+      1,
+      Math.max(0, (t - g.windEnd) / (g.outAt - g.windEnd)),
     );
-    // Szybkie wysunięcie i łagodniejszy powrót; zerowa prędkość na szczycie.
-    const amount = active
-      ? t < peak
-        ? 1 - (1 - t / peak) ** 2
-        : (1 - (t - peak) / (1 - peak)) ** 2
-      : 0;
+    const k = 1 - (1 - throwing) ** 3;
     const basePose = shown === 'gun' ? supportPose : 'relaxed';
-    this.rig.setPose(basePose, 'open', amount);
+    if (t < g.windEnd) this.rig.setPose(basePose, g.wind.pose, amount);
+    else if (t < g.holdUntil) this.rig.setPose(g.wind.pose, g.out.pose, k);
+    else this.rig.setPose(basePose, g.out.pose, amount);
     if (shown === 'gun' && support) {
       this.base
         .copy(support)
@@ -83,9 +107,15 @@ export class FppOffhand {
         .compose(REST.pos, this.quaternion, this.scale)
         .premultiply(camera);
     }
-    this.quaternion.setFromEuler(CAST.rot);
+    const { wind, out } = g;
+    this.from.set(...wind.pos).lerp(this.castPosition.set(...out.pos), k);
+    this.quaternion.setFromEuler(this.euler.set(...wind.rot));
+    this.quaternion.slerp(
+      this.turn.setFromEuler(this.euler.set(...out.rot)),
+      k,
+    );
     this.cast
-      .compose(CAST.pos, this.quaternion, this.scale)
+      .compose(this.from, this.quaternion, this.scale.set(1, 1, 1))
       .premultiply(camera);
     this.base.decompose(this.position, this.quaternion, this.scale);
     this.cast.decompose(this.castPosition, this.castQuaternion, this.castScale);
@@ -93,7 +123,8 @@ export class FppOffhand {
     this.quaternion.slerp(this.castQuaternion, amount);
     this.root.matrix.compose(this.position, this.quaternion, this.scale);
     this.root.matrixWorldNeedsUpdate = true;
-    this.rig.setGlow(amount, h.castGlow);
+    // Rdzeń w dłoni rozpala się przy wyrzucie, w zamachu tylko tli.
+    this.rig.setGlow(amount * (0.35 + 0.65 * k), h.castGlow);
   }
 
   dispose(): void {

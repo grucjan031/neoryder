@@ -36,7 +36,7 @@ describe('Ekonomia warsztatu R28', () => {
     );
     expect(sim.rows.filter((x) => x.session === 'story')).toHaveLength(20);
     expect(sim.rows.filter((x) => x.session === 'side')).toHaveLength(6);
-    expect(sim.total).toBe(75);
+    expect(sim.total).toBe(120);
     expect(sim.missing).toEqual([]);
     expect(sim.marks.path).toBeGreaterThanOrEqual(sim.marks.drone!);
     expect(sim.marks.all).toBeGreaterThanOrEqual(sim.marks.half!);
@@ -51,6 +51,6 @@ describe('Ekonomia warsztatu R28', () => {
   it('same środki nie wystarczą do zakupu rdzeni za osiągnięcia', () => {
     expect(
       simulateEconomy('Strzelec', { specialist: true }).missing.sort(),
-    ).toEqual(['core:feedbackLoop', 'power:focus']);
+    ).toEqual(['core:feedbackLoop']);
   });
 });

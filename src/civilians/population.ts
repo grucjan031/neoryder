@@ -446,13 +446,19 @@ export class CivilianPopulation {
   forEachPose(cb: (civilian: Civilian) => void): void {
     for (const { civilian } of this.members) cb(civilian);
   }
-  targets(): { id: EntityId; position: Vec3; physical: true }[] {
+  targets(): {
+    id: EntityId;
+    position: Vec3;
+    physical: true;
+    neutral: true;
+  }[] {
     const t = this.host.ctx.tuning.civilians;
     return this.members
       .filter((m) => m.civilian.current.state !== 'dead')
       .map(({ civilian }) => ({
         id: civilian.current.id,
         physical: true,
+        neutral: true,
         position: {
           ...civilian.current.position,
           y:

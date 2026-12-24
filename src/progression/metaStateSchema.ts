@@ -1,5 +1,6 @@
 import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
+import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { hideoutStateSchema } from './hideout';
 import { coreSlotsSchema } from './coreDefinitions';
 import { moduleDefinitions, moduleLootSchema } from './moduleSchema';
@@ -22,7 +23,7 @@ export const loadoutChoiceSchema = z
     weapons: ids.min(1).max(3),
     startHeld: z.enum(['blade', 'gun']).optional(),
     startWeapon: z.string().optional(),
-    powers: ids.min(1).max(2),
+    powers: ids.min(1).max(3),
     skins: z.record(z.string(), z.string()).default({}),
     cores: coreSlotsSchema,
     modules: z.record(z.string().min(1), ids).default({}),
@@ -141,6 +142,8 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     talents: ids,
     drone: droneSelectionSchema.nullable().default(null),
     unlocks: ids,
+    // Uszkodzone poziomy spelli wracają do 1, reszta zapisu zostaje.
+    powerLevels: powerLevelsSchema.optional().catch(undefined),
     pendingExtractions: z
       .array(
         z.object({

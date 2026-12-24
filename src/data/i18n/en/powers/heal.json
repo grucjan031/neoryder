@@ -1,0 +1,15 @@
+{
+  "name": "Heal",
+  "summary": "Closes wounds at once and keeps mending for a while. Recharges only in combat.",
+  "levels": [
+    {
+      "description": "18 health at once and 17 over 5 s. The cooldown only runs in combat."
+    },
+    {
+      "description": "25 health at once and 20 over 5 s. Clears negative effects, and allies within 7 m get half the healing."
+    },
+    {
+      "description": "32 health at once and 28 over 5 s. Each heartbeat pushes back enemies within 4 m and deals 12 damage."
+    }
+  ]
+}

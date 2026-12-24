@@ -12,6 +12,7 @@ import {
   SAVE_VERSION,
   saveSettings,
 } from '../../src/core/save';
+import { MetaManager } from '../../src/progression/meta';
 import type { MetaSave, RunSave, SaveStore } from '../../src/core/save';
 import { RunManager } from '../../src/world/run';
 import { generateSectorMap } from '../../src/world/sectorMap';
@@ -245,6 +246,12 @@ describe.each([
   });
 });
 
+/** Migracja 11→12 dopisuje puste poziomy spelli do starszych zapisów. */
+const migrated = <T extends { meta: object }>(save: T): T => ({
+  ...save,
+  meta: { ...save.meta, powerLevels: {} },
+});
+
 describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
   it('migruje meta v7 bez przyznawania drona', async () => {
     const name = databaseName();
@@ -254,7 +261,7 @@ describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
     expect(await createIndexedDbSaveStore(name).loadMeta()).toEqual({
       ...meta,
       saveVersion: SAVE_VERSION,
-      meta: { ...old.meta, drone: null },
+      meta: { ...old.meta, drone: null, powerLevels: {} },
     });
   });
   it('odczytuje dane przez inną instancję i migruje meta z wersji 0 oraz 1 bez zmian', async () => {
@@ -265,7 +272,9 @@ describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
       createdAt: 100,
       updatedAt: 200,
     });
-    expect(await createIndexedDbSaveStore(name0).loadMeta()).toEqual(meta);
+    expect(await createIndexedDbSaveStore(name0).loadMeta()).toEqual(
+      migrated(meta),
+    );
 
     const name1 = databaseName();
     await rawSave(name1, 'meta', {
@@ -273,7 +282,9 @@ describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
       createdAt: 100,
       updatedAt: 200,
     });
-    expect(await createIndexedDbSaveStore(name1).loadMeta()).toEqual(meta);
+    expect(await createIndexedDbSaveStore(name1).loadMeta()).toEqual(
+      migrated(meta),
+    );
 
     await createIndexedDbSaveStore(name1).saveRun(run);
     expect(await createIndexedDbSaveStore(name1).loadRun()).toEqual(run);
@@ -296,7 +307,7 @@ describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
 
     const store = createIndexedDbSaveStore(name);
     expect(await store.loadRun()).toBeNull();
-    expect(await store.loadMeta()).toEqual(meta);
+    expect(await store.loadMeta()).toEqual(migrated(meta));
     expect(warning).not.toHaveBeenCalled();
 
     // Po migracji v1 -> null można normalnie zapisać lub wyczyścić run v2
@@ -381,7 +392,7 @@ describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
 });
 
 describe('zapis v3: meta-progres F4', () => {
-  it('migruje v10 do v11: przelicza portfel i historię na NOX, zachowując rdzenie GEN II', async () => {
+  it('migruje v10 do bieżącej: przelicza portfel i historię na NOX, zachowując rdzenie GEN II', async () => {
     const name = databaseName();
     const state = createStarterMetaState();
     state.unlocks.push('core:echo');
@@ -421,11 +432,12 @@ describe('zapis v3: meta-progres F4', () => {
     const store = createIndexedDbSaveStore(name);
     const loaded = (await store.loadMetaStrict!())!;
     expect(loaded).toEqual({
-      saveVersion: 11,
+      saveVersion: SAVE_VERSION,
       createdAt: 100,
       updatedAt: 200,
       meta: {
         ...state,
+        powerLevels: {},
         data: 220,
         lastRuns: legacy.lastRuns.map((record, i) => ({
           ...record,
@@ -445,6 +457,44 @@ describe('zapis v3: meta-progres F4', () => {
     const saved = await rawRead(name, 'meta');
     expect(saved).toEqual(loaded);
   });
+
+  it.each([
+    [['weapon:blaster', 'power:push', 'power:grab', 'slot:power2'], 200],
+    [['weapon:blaster', 'power:push', 'power:grab'], 0],
+  ])(
+    'migruje v11 do v12: moce zostają na poziomie 1, zwrot za drugi slot (%j → +%i)',
+    async (unlocks, refund) => {
+      const name = databaseName();
+      const state = createStarterMetaState();
+      state.data = 40;
+      state.unlocks.push(
+        ...unlocks.filter((id) => !state.unlocks.includes(id)),
+      );
+      state.loadout.powers = ['push', 'grab'];
+      state.savedBuilds = [
+        { id: 1, name: 'Moc', loadout: structuredClone(state.loadout) },
+      ];
+      await rawSave(name, 'meta', {
+        saveVersion: 11,
+        createdAt: 100,
+        updatedAt: 200,
+        meta: state,
+      });
+      const { meta: loaded } =
+        (await createIndexedDbSaveStore(name).loadMetaStrict!())!;
+      expect(loaded).toEqual({
+        ...state,
+        data: 40 + refund,
+        unlocks: state.unlocks.filter((id) => id !== 'slot:power2'),
+        powerLevels: {},
+      });
+      const manager = new MetaManager(loaded);
+      expect(manager.powerSlots).toBe(2);
+      expect(manager.powerLevel('grab')).toBe(1);
+      expect(manager.powerLevel('fireball')).toBe(0);
+      expect(manager.state.loadout.powers).toEqual(['push', 'grab']);
+    },
+  );
 
   const progressed = (): MetaSave => {
     const state = createStarterMetaState();
@@ -510,7 +560,7 @@ describe('zapis v3: meta-progres F4', () => {
       saveVersion: SAVE_VERSION,
       createdAt: 100,
       updatedAt: 200,
-      meta: createStarterMetaState(),
+      meta: { ...createStarterMetaState(), powerLevels: {} },
     });
     expect(loaded?.meta.unlocks).toEqual([
       'blade:plasmaBlade',

@@ -6,7 +6,7 @@ import { definitionPatchSchema } from './patchSchema';
 const treeIdSchema = z.enum(TREE_IDS);
 
 /** Perki zmieniające zasady ekwipunku w warsztacie (nie działają w symulacji runu). */
-export const TALENT_PERKS = ['dualPrimary'] as const;
+export const TALENT_PERKS = ['dualPrimary', 'thirdPower'] as const;
 export type TalentPerk = (typeof TALENT_PERKS)[number];
 
 export const talentEffectsSchema = z
