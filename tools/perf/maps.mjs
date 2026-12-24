@@ -218,6 +218,26 @@ function instrument() {
   }
 }
 
+/**
+ * Identyfikatory Three.js losują z tego samego `Math.random` co cząsteczki. Build z inną liczbą obiektów
+ * miałby więc inne iskry i krople; osobny strumień zostawia w różnicy tylko prawdziwe zmiany obrazu.
+ */
+async function separateUuids(context) {
+  await context.addInitScript(() => {
+    let seed = 54321;
+    globalThis.uuidRandom = () =>
+      (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  });
+  await context.route('**/assets/*.js', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /Math\.random\(\)\*4294967295/g,
+      '(globalThis.uuidRandom??Math.random)()*4294967295',
+    );
+    await route.fulfill({ response, body });
+  });
+}
+
 async function open(browser, base, map, controlled) {
   const context = await browser.newContext({
     viewport: { width, height },
@@ -231,6 +251,7 @@ async function open(browser, base, map, controlled) {
       JSON.stringify({ quality, autoResolution: false }),
     );
   }, values.quality);
+  if (controlled) await separateUuids(context);
   const page = await context.newPage();
   page.setDefaultTimeout(120_000);
   const errors = [];
