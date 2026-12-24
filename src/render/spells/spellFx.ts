@@ -203,6 +203,21 @@ const SPARK = {
   },
 };
 
+/** Moce z własnym obrazem poza `SpellFx`, dopóki poziom nie doda im wybuchu lub fali. */
+const PLAIN = new Set<PowerDefinition['kind']>([
+  'cone',
+  'chain',
+  'focus',
+  'grab',
+]);
+
+function usesCommonFx(def: PowerDefinition): boolean {
+  return (
+    !PLAIN.has(def.kind) ||
+    ['echoWaves', 'finale', 'release', 'impactBurst'].some((key) => key in def)
+  );
+}
+
 function flagged<T extends Mesh>(mesh: T, name: string): T {
   mesh.name = `spell-${name}`;
   mesh.frustumCulled = false;
@@ -345,7 +360,6 @@ export class SpellFx {
       name: string,
     ): Slot => {
       const mesh = flagged(new Mesh(geometry, material), name);
-      this.root.add(mesh);
       return {
         mesh,
         age: 1,
@@ -365,7 +379,6 @@ export class SpellFx {
     this.rifts = Array.from({ length: RIFTS }, () => {
       const mesh = flagged(new Mesh(this.riftGeometry, riftMaterial()), 'rift');
       mesh.renderOrder = 2;
-      this.root.add(mesh);
       return { mesh, age: 1, life: 0 };
     });
     this.fireballs = instanced(
@@ -398,7 +411,6 @@ export class SpellFx {
       disc.material.uniforms.uLook!.value = LOOK.spiral;
       group.add(core, lens, disc);
       group.visible = false;
-      this.root.add(group);
       return { group, core, lens, disc };
     });
     this.plates = instanced(
@@ -413,17 +425,6 @@ export class SpellFx {
       'veil',
     );
     this.veil.renderOrder = 21;
-    this.root.add(
-      this.particles.mesh,
-      this.fireballs,
-      this.flames,
-      ...this.patches,
-      this.daggers,
-      this.trail.mesh,
-      ...this.strands.map(({ mesh }) => mesh),
-      this.plates,
-      this.veil,
-    );
     this.root.name = 'spell-fx';
     this.root.visible = !getLiteFx();
     const { bus, owner } = options;
@@ -437,8 +438,33 @@ export class SpellFx {
     );
   }
 
-  /** Dociąga modele tylko dla wyposażonych mocy; wołać przed rozgrzewką shaderów. */
+  /** Do sceny trafiają tylko pule wyposażonych spelli; reszta nie obciąża przejścia drzewa. */
+  private attach(powers: readonly (Power | null)[]): void {
+    const kinds = new Set(powers.map((power) => power?.def.kind));
+    const add = (...meshes: Object3D[]) => {
+      for (const mesh of meshes) if (!mesh.parent) this.root.add(mesh);
+    };
+    if (powers.some((power) => power && usesCommonFx(power.def)))
+      add(
+        this.particles.mesh,
+        this.veil,
+        ...[...this.shells, ...this.rings].map(({ mesh }) => mesh),
+      );
+    if (kinds.has('fireball'))
+      add(this.fireballs, this.flames, ...this.patches);
+    if (kinds.has('spectralDaggers')) add(this.daggers);
+    if (kinds.has('timeRewind')) add(this.trail.mesh);
+    if (kinds.has('soulBind')) add(...this.strands.map(({ mesh }) => mesh));
+    if (kinds.has('phaseStep')) add(this.strands[STRANDS - 1]!.mesh);
+    if (kinds.has('gravityWell')) add(...this.wells.map(({ group }) => group));
+    if (kinds.has('spectralArmor')) add(this.plates);
+    if (kinds.has('spectralWolf') || kinds.has('quantumAllies'))
+      add(...this.rifts.map(({ mesh }) => mesh));
+  }
+
+  /** Wstawia pule i modele wyposażonych mocy; wołać przed rozgrzewką shaderów. */
   async load(powers: readonly (Power | null)[]): Promise<void> {
+    this.attach(powers);
     if (
       this.options.loadModels === false ||
       typeof window === 'undefined' ||

@@ -64,6 +64,8 @@ export interface ProjectileSpec {
   visualScale?: number;
   explode?: {
     enemiesOnly?: boolean;
+    /** Ściana między wybuchem a celem chroni (spelle); wybuchy broni ją ignorują. */
+    wallsShield?: boolean;
     cluster?: Extract<WeaponDefinition, { fireMode: 'lob' }>['cluster'];
     radiusM: number;
     damage: number;
@@ -850,6 +852,9 @@ export class ProjectileSystem {
         (explosion.enemiesOnly && this.entities.team(box.entity) !== 'enemy')
       )
         continue;
+      const cover =
+        explosion.wallsShield && this.world.getCollider(box.colliderHandle);
+      if (cover && this.wallBetween(point, cover.translation())) continue;
       this.damage.deal(box.entity, {
         source: owner,
         weaponId,

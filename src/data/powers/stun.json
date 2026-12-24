@@ -38,7 +38,7 @@
       ]
     },
     {
-      "description": "Zasięg 13 m i 3,2 s ogłuszenia. Na końcu każdy trafiony wyładowuje się na sąsiadów: 25 obrażeń i 1 s ogłuszenia w promieniu 3,5 m.",
+      "description": "Zasięg 13 m i 3,2 s ogłuszenia. Na końcu każdy trafiony wyładowuje się na sąsiadów: 18 obrażeń i 1 s ogłuszenia w promieniu 3,5 m.",
       "patches": [
         {
           "op": "add",
@@ -65,7 +65,7 @@
           "path": "aftershock",
           "value": {
             "radiusM": 3.5,
-            "damage": 25,
+            "damage": 18,
             "stunS": 1
           }
         }

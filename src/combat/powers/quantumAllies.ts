@@ -154,7 +154,7 @@ export class QuantumAlliesPower extends SpellPower<QuantumAlliesPowerDefinition>
         if (!target) return;
         const dealt = this.strike(
           target,
-          this.def.damage * this.strength,
+          this.def.damage * this.strength * this.summonShare(target.id),
           ally.from,
           { knockback: this.def.knockback },
         );

@@ -14,7 +14,7 @@
     "spectralArmor": "Przez 5 s otrzymujesz o 50% mniej obrażeń. Koszt: 30 energii. Odnowienie: 14 s.",
     "spectralDaggers": "5 sztyletów po 13 obrażeń; każdy wywołuje krwawienie na 4 s. Koszt: 18 energii. Odnowienie: 2 s.",
     "spectralWolf": "Niezniszczalny wilk poluje przez 8 s; doskok zadaje 34 obrażenia. Koszt: 50 energii. Odnowienie: 24 s.",
-    "gravityWell": "Przez 2,6 s ściąga wrogów z promienia 5 m i zadaje im 16 obrażeń na sekundę. Koszt: 45 energii. Odnowienie: 13 s.",
+    "gravityWell": "Przez 2,6 s ściąga wrogów z promienia 5 m i zadaje im 22 obrażenia na sekundę. Koszt: 45 energii. Odnowienie: 13 s.",
     "phaseStep": "Przenosi o 7 m, a fala wyjścia zadaje 22 obrażenia. Koszt: 20 energii. Odnowienie: 4 s.",
     "soulBind": "Wiąże do 3 wrogów na 6 s; każdy dostaje 40% obrażeń pozostałych. Koszt: 30 energii. Odnowienie: 12 s."
   },

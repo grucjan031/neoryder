@@ -157,7 +157,7 @@ describe('MetaManager: naszywki Iskry', () => {
     meta.buyUnlock('weapon:rifle');
     expect(meta.hasAchievement('pierwszy-zakup')).toBe(true);
     expect(meta.state.data).toBe(500 - 32);
-    meta.buyUnlock('power:grab');
+    meta.buyPower('grab');
     expect(meta.state.data).toBe(500 - 32 - 80);
   });
 

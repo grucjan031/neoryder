@@ -9,7 +9,7 @@
       "description": "11 m range and a 2.8 s stun. Enemies hit are exposed and take 15% more damage for 5 s."
     },
     {
-      "description": "13 m range and a 3.2 s stun. Each enemy then discharges into its neighbours: 25 damage and a 1 s stun within 3.5 m."
+      "description": "13 m range and a 3.2 s stun. Each enemy then discharges into its neighbours: 18 damage and a 1 s stun within 3.5 m."
     }
   ]
 }

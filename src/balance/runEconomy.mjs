@@ -42,9 +42,9 @@ await withBalanceModule(
     ];
     table(headers, results.map(milestone));
     lines.push(
-      `Warsztat obejmuje ${results[0].total} dostępnych pozycji z unlockDefinitions, w tym skórki i rdzenie mocy. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.`,
+      `Katalog obejmuje ${results[0].total} pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.`,
       '',
-      `**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po ${fmt(last(specialist).hours)} h ma ${last(specialist).owned}/${specialist.total} pozycji i ${last(specialist).data} NOX. Brakuje ${specialist.missing.join(', ')}. Potrzeba zwycięstwa z przewagą mocy, 120 zabójstw mocami. Sama korekta cen nie wystarczy.`,
+      `**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po ${fmt(last(specialist).hours)} h ma ${last(specialist).owned}/${specialist.total} pozycji i ${last(specialist).data} NOX. Brakuje ${specialist.missing.join(', ')}. Potrzeba zwycięstwa z przewagą mocy. Sama korekta cen nie wystarczy.`,
       '',
       '## Dochód i ograniczenia',
       '',
@@ -121,6 +121,10 @@ await withBalanceModule(
     );
 
     lines.push(
+      '## Spelle i poziomy, 2026-12-24',
+      '',
+      'Moce zniknęły z warsztatu. Mentor sprzedaje każdy spell raz i dwa razy go ulepsza (src/data/meta/powerShop.json). To główny cel dla nadwyżki NOX, która wcześniej rosła bez zastosowania. Najtańsze spelle kosztują tyle co karabin, najmocniejsze wymagają poziomu gracza 10–13, a trzecie poziomy 4–18. Skupienie nie wymaga już naszywki. Drugi slot mocy jest darmowy, a gracze, którzy go kupili, dostali zwrot 200 NOX. Profil Ostrze/Moc kończy najpierw wszystkie spelle z poziomami, dlatego pierwszy karabin kupuje dopiero po nich.',
+      '',
       '## Jedna waluta NOX, 2026-12-23',
       '',
       'NOX zastępuje Dane i Rdzenie. Ceny i salda w zapisach przeliczono po 25 NOX za Rdzeń, nagrody po 10 NOX. Przedmioty kosztujące wcześniej same Rdzenie: Skupienie 300, ostrze dwustronne 350, drugi slot mocy 200 (kurs 25), a kusza 220, nadprzewodnik 240, ogniwo przeciążeniowe 180, ogniwo ogłuszające 200 i skórka biała ceramika 200 (ustawione ręcznie, żeby nie odstawały od podobnych pozycji). Poniższe wpisy z 15 i 16 grudnia opisują stan sprzed tej zmiany.',
@@ -142,7 +146,7 @@ await withBalanceModule(
       `- Po każdym runie jedna misja w kolejności ID (20 fabularnych, potem 6 pobocznych). Jedno udane przejście, czas normal z docs/bot-misje.json ×${fmt(s.human)}, dla pobocznych zastępczo czas wspólnego poziomu. Szacunek ${s.killsPerMinute} zabójstw/min, zero pokoi i elit jak w scenie misji. Bez bonusów opcjonalnych. Następnie osobna próba Na czas po każdym z kolejnych 20 runów, ten sam czas co w fabule, wyłącznie rozliczenie medalu.`,
       `- Co ${s.arenaEvery} runów freeplay do fali ${s.freeplayWave} (endlessRewardRooms), po pierwszym także jedno udane wyzwanie ${s.week}. Szacunek ${s.waveS} s/falę. Sesje dodatkowe wliczają się do czasu.`,
       '- MetaManager.applyRun i claimRunRewardCard obsługują wybór po runie i freeplay. Priorytet ma brakująca broń drop, potem NOX, moduł, w końcu pierwsza pozostała karta. Brak gwarancji oferty NOX. Talenty jak w F4. Zakupy po każdej sesji, z kontrolą poziomu, osiągnięć i bazy drona.',
-      '- Kolekcjoner wybiera najtańszą osiągalną pozycję według ceny, przy remisie według ID. Strzelec oszczędza kolejno na karabiny, moduły broni, drona z modułami i resztę. Ostrze/Moc zaczyna od dostępnych ostrzy, mocy, slotu i rdzeni. W grupie obowiązuje reguła kolekcjonera. Pomijam pozycje z niespełnionym warunkiem.',
+      '- Kolekcjoner wybiera najtańszą osiągalną pozycję według ceny, przy remisie według ID. Strzelec oszczędza kolejno na karabiny, moduły broni, drona z modułami i resztę. Ostrze/Moc zaczyna od dostępnych ostrzy, spelli i rdzeni. W grupie obowiązuje reguła kolekcjonera. Pomijam pozycje z niespełnionym warunkiem.',
       `- Kontrola F4 bez misji, kart, skórek i dodatkowych zdarzeń daje poziom ${last(f4).level}. Liczba zakupów wynosi ${f4.rows.flatMap((x) => x.bought).length} i przekracza dawny cel 2–4. Pełny scenariusz od pierwszego runu dolicza karty i aktywności, więc jego pierwszych pięć runów ma inny budżet.`,
     );
     await writeFormatted('docs/balance-ekonomia.md', lines.join('\n') + '\n');

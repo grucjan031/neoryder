@@ -34,6 +34,11 @@ export abstract class SpellPower<
     return this.deps.kindOf?.(id) === BOSS_KIND;
   }
 
+  /** Bossowie dostają od przywołańców ułamek obrażeń. */
+  protected summonShare(id: EntityId): number {
+    return this.isBoss(id) ? this.deps.tuning.powers.summonBossScale : 1;
+  }
+
   /** Czy ściana dzieli dwa punkty. */
   protected blocked(from: Vec3, to: Vec3): boolean {
     const length = distance(from, to);

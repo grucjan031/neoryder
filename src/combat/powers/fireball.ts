@@ -65,6 +65,8 @@ export class FireballPower extends SpellPower<FireballPowerDefinition> {
       powerId: def.id,
       tags: [...def.tags, FIREBALL_TAG],
       explode: {
+        enemiesOnly: true,
+        wallsShield: true,
         radiusM: def.radiusM,
         damage: def.damage * strength,
         tags: [...def.tags, FIREBALL_TAG],
@@ -122,6 +124,8 @@ export class FireballPower extends SpellPower<FireballPowerDefinition> {
           powerId: this.def.id,
           tags: [...this.def.tags, EMBER_TAG],
           explode: {
+            enemiesOnly: true,
+            wallsShield: true,
             radiusM: embers.radiusM,
             damage: embers.damage,
             tags: [...this.def.tags, EMBER_TAG],

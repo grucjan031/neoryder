@@ -1589,6 +1589,8 @@ export const tuning = {
     summonFollowM: 2.6,
     summonRetargetS: 0.2,
     summonHitReachM: 2.4,
+    /** Ułamek obrażeń przywołańców zadawany bossom: seria szarż nie kasuje walki. */
+    summonBossScale: 0.5,
     /** Najdłuższe oczekiwanie wilka przed skokiem (napięcie mięśni). */
     wolfCrouchS: 0.12,
     wolfRecoverS: 0.22,

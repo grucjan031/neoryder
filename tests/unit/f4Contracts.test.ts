@@ -102,7 +102,7 @@ describe('dane meta F4 przechodzą schematy', () => {
     expect(createStarterMetaState().unlocks).toHaveLength(4);
   });
 
-  it('unlocks.json: wszystkie bronie, moce, ostrza i sloty poza startowymi', () => {
+  it('unlocks.json: wszystkie bronie, ostrza i sloty poza startowymi', () => {
     const loaded = loadUnlockDefinitions(unlocksRaw);
     expect(
       [...unlockDefinitions.keys()].filter((id) => !id.startsWith('core:')),
@@ -114,9 +114,7 @@ describe('dane meta F4 przechodzą schematy', () => {
           (weapon) => weapon.source !== 'drop' && weapon.source !== 'legendary',
         )
         .map((weapon) => `weapon:${weapon.id}`),
-      ...[...powerDefinitions.keys()].map((id) => `power:${id}`),
       ...[...bladeDefinitions.keys()].map((id) => `blade:${id}`),
-      'slot:power2',
       'drone:base',
       ...[...droneModules.keys()].map((id) => 'droneModule:' + id),
       ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
@@ -136,8 +134,12 @@ describe('dane meta F4 przechodzą schematy', () => {
     // Sloty broni 1/2/3 są stałe; dawnych slotów broni nie ma w sklepie.
     expect(loaded.has('slot:weapon2')).toBe(false);
     expect(loaded.has('slot:weapon3')).toBe(false);
-    expect(loaded.get('slot:power2')?.cost.data).toBeGreaterThan(0);
-    expect(loaded.get('power:focus')?.cost.data).toBeGreaterThan(0);
+    // Spelle i ich poziomy sprzedaje mentor (powerShop.json), a dwa sloty są od początku.
+    expect([...powerShop.keys()].sort()).toEqual(
+      [...powerDefinitions.keys()].sort(),
+    );
+    expect(powerShop.get('focus')!.price).toBeGreaterThan(0);
+    expect(loaded.has('slot:power2')).toBe(false);
     expect(loaded.get('blade:staffBlade')?.cost.data).toBeGreaterThan(0);
     const rifles = new Map<string, [number, number]>([
       ['weapon:rifle', [32, 1]],
@@ -169,9 +171,7 @@ describe('dane meta F4 przechodzą schematy', () => {
       'module:splitter': 390,
       'module:overloadCapacitor': 390,
       'module:stickyCharge': 390,
-      'power:focus': 300,
       'blade:staffBlade': 350,
-      'slot:power2': 200,
       'skin:biala-ceramika': 200,
     };
     for (const unlock of loaded.values()) {

@@ -14,7 +14,7 @@
     "spectralArmor": "Take 50% less damage for 5 s. Costs 30 energy. Cooldown 14 s.",
     "spectralDaggers": "Throws 5 daggers for 13 damage each; every hit bleeds for 4 s. Costs 18 energy. Cooldown 2 s.",
     "spectralWolf": "An invulnerable wolf hunts for 8 s; each leap deals 34 damage. Costs 50 energy. Cooldown 24 s.",
-    "gravityWell": "Pulls in enemies within 5 m for 2.6 s and deals 16 damage per second. Costs 45 energy. Cooldown 13 s.",
+    "gravityWell": "Pulls in enemies within 5 m for 2.6 s and deals 22 damage per second. Costs 45 energy. Cooldown 13 s.",
     "phaseStep": "Blinks you 7 m; the exit wave deals 22 damage. Costs 20 energy. Cooldown 4 s.",
     "soulBind": "Links up to 3 enemies for 6 s; each takes 40% of the others' damage. Costs 30 energy. Cooldown 12 s."
   },

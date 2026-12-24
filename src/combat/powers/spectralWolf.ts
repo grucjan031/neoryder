@@ -280,20 +280,25 @@ export class SpectralWolfPower extends SpellPower<SpectralWolfPowerDefinition> {
     wolf.enter('strike');
     const jaws = { ...wolf.position, y: wolf.position.y + summonChestM };
     if (target && distance(jaws, target.position) <= summonHitReachM) {
-      const dealt = this.strike(target, def.damage, wolf.from, {
-        knockback: def.knockback,
-        ...(def.bleed
-          ? {
-              statuses: [
-                {
-                  id: 'bleeding',
-                  durationS: def.bleed.durationS,
-                  stacks: def.bleed.stacks,
-                },
-              ],
-            }
-          : {}),
-      });
+      const dealt = this.strike(
+        target,
+        def.damage * this.summonShare(target.id),
+        wolf.from,
+        {
+          knockback: def.knockback,
+          ...(def.bleed
+            ? {
+                statuses: [
+                  {
+                    id: 'bleeding',
+                    durationS: def.bleed.durationS,
+                    stacks: def.bleed.stacks,
+                  },
+                ],
+              }
+            : {}),
+        },
+      );
       if (dealt > 0)
         this.emitEffect('hit', target.position, { dir: direction(wolf.yaw) });
     }

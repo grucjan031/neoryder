@@ -13,7 +13,7 @@
   "speedMps": 26,
   "damage": 32,
   "knockback": 6,
-  "recoverS": 0.32,
+  "recoverS": 0.6,
   "tags": ["#power", "#spell"],
   "levels": [
     {
@@ -60,7 +60,7 @@
         {
           "op": "set",
           "path": "recoverS",
-          "value": 0.24
+          "value": 0.42
         },
         {
           "op": "set",

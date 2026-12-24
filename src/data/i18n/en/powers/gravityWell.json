@@ -3,13 +3,13 @@
   "summary": "Drags enemies into a single point and crushes them.",
   "levels": [
     {
-      "description": "Pulls in enemies within 5 m for 2.6 s and deals 16 damage per second."
+      "description": "Pulls in enemies within 5 m for 2.6 s and deals 22 damage per second."
     },
     {
-      "description": "6 m radius. The well collapses at the end and bursts for 45 damage."
+      "description": "6 m radius. The well collapses at the end and bursts for 55 damage."
     },
     {
-      "description": "7 m radius for 3.4 s. Swallows enemy shots, each adding 8 to the collapse (70 damage)."
+      "description": "7 m radius for 3.4 s. Swallows enemy shots, each adding 8 to the collapse (80 damage)."
     }
   ]
 }

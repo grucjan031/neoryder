@@ -11,15 +11,15 @@
   "radiusM": 5,
   "pull": 5,
   "tickHz": 8,
-  "crushDps": 16,
+  "crushDps": 22,
   "tags": ["#power", "#spell"],
   "levels": [
     {
-      "description": "Przez 2,6 s ściąga wrogów z promienia 5 m i zadaje 16 obrażeń na sekundę.",
+      "description": "Przez 2,6 s ściąga wrogów z promienia 5 m i zadaje 22 obrażenia na sekundę.",
       "patches": []
     },
     {
-      "description": "Promień 6 m. Na końcu studnia zapada się i wybucha za 45 obrażeń.",
+      "description": "Promień 6 m. Na końcu studnia zapada się i wybucha za 55 obrażeń.",
       "patches": [
         {
           "op": "add",
@@ -31,14 +31,14 @@
           "path": "collapse",
           "value": {
             "radiusM": 3.5,
-            "damage": 45,
+            "damage": 55,
             "knockback": 12
           }
         }
       ]
     },
     {
-      "description": "Promień 7 m przez 3,4 s. Pochłania wrogie pociski, a każdy wzmacnia zapaść (70 obrażeń) o 8.",
+      "description": "Promień 7 m przez 3,4 s. Pochłania wrogie pociski, a każdy wzmacnia zapaść (80 obrażeń) o 8.",
       "patches": [
         {
           "op": "add",
@@ -60,7 +60,7 @@
           "path": "collapse",
           "value": {
             "radiusM": 4.5,
-            "damage": 70,
+            "damage": 80,
             "knockback": 15
           }
         },
