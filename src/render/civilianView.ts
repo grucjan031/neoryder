@@ -21,6 +21,7 @@ import type { Motion } from '../civilians/rigPose';
 import type { RagdollPose } from '../civilians/ragdoll';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
+import { mergeBody } from './npcBody';
 
 /** Kości dziedziczą ruch segmentów względem pozy z chwili trafienia. */
 export class CivilianView {
@@ -28,7 +29,8 @@ export class CivilianView {
   private readonly body = new Group();
   private readonly actions = new Map<string, AnimationAction>();
   private readonly materials: Material[] = [];
-  private readonly skins: SkinnedMesh[] = [];
+  private skins: SkinnedMesh[] = [];
+  private merged?: SkinnedMesh;
   private readonly fallback: Mesh;
   private mixer?: AnimationMixer;
   private bindings?: ({ bone: Object3D; initial: Quaternion } | undefined)[];
@@ -100,6 +102,11 @@ export class CivilianView {
       }
     });
     for (const node of unused) node.removeFromParent();
+    const merged = mergeBody(instance);
+    if (merged) {
+      this.merged = merged;
+      this.skins = [merged];
+    }
     this.fallback.visible = false;
     this.frozen = undefined;
     this.bindings = undefined;
@@ -189,7 +196,8 @@ export class CivilianView {
       }
       if (doll.frozen) this.frozen = doll;
     }
-    for (const skin of this.skins) skin.skeleton.update();
+    // Ragdoll może odjechać od korzenia dalej, niż sięga stała kula postaci.
+    if (this.merged) this.merged.frustumCulled = !doll;
   }
 
   dispose(): void {
@@ -199,6 +207,7 @@ export class CivilianView {
     for (const skeleton of new Set(this.skins.map((skin) => skin.skeleton)))
       skeleton.dispose();
     for (const material of this.materials) material.dispose();
+    this.merged?.geometry.dispose();
     this.fallback.geometry.dispose();
     this.root.removeFromParent();
     this.root.clear();

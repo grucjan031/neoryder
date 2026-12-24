@@ -57,7 +57,7 @@ it('spacer po klinice wyświetla personel i symuluje cywili przy zatrzymanych fa
     await vi.waitFor(() => {
       const coats: SkinnedMesh[] = [];
       three.traverseVisible((node) => {
-        if (node instanceof SkinnedMesh && node.name.startsWith('top_coat'))
+        if (node instanceof SkinnedMesh && node.name.includes('top_coat'))
           coats.push(node);
       });
       expect(coats.length).toBeGreaterThanOrEqual(6);
@@ -80,7 +80,7 @@ it('spacer po klinice wyświetla personel i symuluje cywili przy zatrzymanych fa
     walk.render(alpha, SIM_DT);
     const matches: boolean[] = [];
     three.traverseVisible((node) => {
-      if (!(node instanceof SkinnedMesh) || !node.name.startsWith('top_coat'))
+      if (!(node instanceof SkinnedMesh) || !node.name.includes('top_coat'))
         return;
       matches.push(
         [

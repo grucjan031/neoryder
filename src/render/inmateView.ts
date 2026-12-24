@@ -19,6 +19,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { InmateDefinition } from '../world/inmateSchema';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
+import { mergeBody } from './npcBody';
 import type { Vec3 } from '../core/math';
 import { inmatePose, inmateReaction } from './inmateMotion';
 
@@ -78,7 +79,7 @@ interface View {
   alarmUntil: number;
   weight: number;
   pausedS: number;
-  skins: SkinnedMesh[];
+  skins: readonly SkinnedMesh[];
   adjustedBones: { bone: Object3D; sampled: Quaternion }[];
 }
 
@@ -180,6 +181,8 @@ export class InmateView {
         number.updateMatrixWorld();
         chest.attach(number);
       }
+      const merged = mergeBody(body);
+      if (merged) this.details.add(merged.geometry);
       const mixer = new AnimationMixer(body);
       const clip = clips.find(
         (clip) => clip.name === inmatePose(def, 0, this.seed).clip,
@@ -208,7 +211,7 @@ export class InmateView {
         alarmUntil: 0,
         weight: 0,
         pausedS: 0,
-        skins,
+        skins: merged ? [merged] : skins,
         adjustedBones,
       });
     }
@@ -274,7 +277,6 @@ export class InmateView {
         if (head) head.rotation.x += 0.28 * (1 - view.weight);
       }
       root.updateMatrixWorld(true);
-      for (const skin of view.skins) skin.skeleton.update();
     }
   }
 
