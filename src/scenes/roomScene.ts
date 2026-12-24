@@ -158,7 +158,7 @@ import {
 import { cloneRoomModel } from './roomModels';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { Boss } from '../enemies/boss';
-import { EnemyManager } from '../enemies/manager';
+import { EnemyManager, type SpawnOptions } from '../enemies/manager';
 import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
@@ -1373,11 +1373,16 @@ export class RoomScene implements Scene {
         if (!origin) continue;
         for (let i = 0; i < guard.count; i++) {
           const angle = Math.PI / 2 + (i * Math.PI * 2) / guard.count;
-          this.spawnEnemy(guard.enemy, {
-            x: origin.x + Math.cos(angle) * guard.radiusM,
-            y: origin.y,
-            z: origin.z + Math.sin(angle) * guard.radiusM,
-          });
+          this.spawnEnemy(
+            guard.enemy,
+            {
+              x: origin.x + Math.cos(angle) * guard.radiusM,
+              y: origin.y,
+              z: origin.z + Math.sin(angle) * guard.radiusM,
+            },
+            undefined,
+            guard.mounted ? { mounted: true } : undefined,
+          );
         }
       }
     }
@@ -1996,6 +2001,7 @@ export class RoomScene implements Scene {
     kind: string,
     position: Vec3,
     stealth?: StealthSpawn,
+    options?: SpawnOptions,
   ): EntityId | null {
     if (
       this.aliveEnemies() >=
@@ -2007,7 +2013,7 @@ export class RoomScene implements Scene {
       if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies)
         return null;
     }
-    return this.manager.spawn(kind, position, stealth).id;
+    return this.manager.spawn(kind, position, stealth, options).id;
   }
 
   private spawnBoss(enemyId: string): void {
@@ -3357,13 +3363,14 @@ export class RoomScene implements Scene {
     modifiers: readonly import('../core/stats').StatModifier[] = [],
     healthFraction = 1,
     stealth?: StealthSpawn,
+    options?: SpawnOptions,
   ): EntityId | null {
     this.manager.setSpawnModifiers([
       ...this.baseSpawnModifiers(),
       ...modifiers,
     ]);
     try {
-      const id = this.spawnEnemy(kind, position, stealth);
+      const id = this.spawnEnemy(kind, position, stealth, options);
       // Gniazdo roju nie ma własnego zdrowia — mają je dopiero jego kule.
       const health = id === null ? undefined : this.damage.health(id);
       if (id !== null && health) {

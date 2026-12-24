@@ -10,6 +10,7 @@ import { EnemyBody } from './enemyBody';
 import type { EnemyDefinition } from './enemySchema';
 import { turnToward } from './locomotion';
 import { attackRate } from './supportAura';
+import { WheelDrive } from './wheelDrive';
 import { clearWorld } from './tactics';
 import type {
   Enemy,
@@ -25,7 +26,8 @@ const copy = (s: EnemySnapshot): EnemySnapshot => ({
 });
 
 /**
- * Wieżyczka laserowa (B-Z18): stała kopuła z ciągłą wiązką. Gdy widzi gracza w zasięgu, pokazuje cienką
+ * Wieżyczka laserowa (B-Z18): kopuła z ciągłą wiązką, na kołach (`drive`) albo na stałym stanowisku
+ * (`stationary`). Zapowiedź zaczyna dopiero, gdy podwozie stoi; w przegrzaniu zmienia stanowisko. Gdy widzi gracza w zasięgu, pokazuje cienką
  * linię celowniczą (`telegraphS`), potem włącza wiązkę na wysokości `beam.heightM`, która obraca się
  * najwyżej `sweepDegS` w stronę punktu celowania spóźnionego o `aimLagS`. Wiązka rani tylko gdy dotyka
  * kapsuły gracza (kucnięcie i ślizg pod nią = 0 obrażeń). Po `onS` ciągłej pracy przegrzewa się na
@@ -39,6 +41,10 @@ export class BeamTurret implements Enemy {
   previous: EnemySnapshot;
   current: EnemySnapshot;
   removed = false;
+  moveGoal?: Vec3;
+  moveGoalFinal?: boolean;
+  routeToPlayer?: boolean;
+  private readonly wheels?: WheelDrive;
   private readonly beam: NonNullable<EnemyDefinition['beam']>;
   private readonly body: EnemyBody;
   private readonly off: (() => void)[] = [];
@@ -75,6 +81,15 @@ export class BeamTurret implements Enemy {
       position,
       definition,
     );
+    if (definition.drive)
+      this.wheels = new WheelDrive(
+        this.id,
+        ctx,
+        deps,
+        this.body,
+        ctx.rng.fork('drive'),
+        definition,
+      );
     this.current = {
       position: { ...position },
       yaw: 0,
@@ -211,25 +226,31 @@ export class BeamTurret implements Enemy {
         y: lens.y,
         z: target.position.z,
       });
+    const ready = seen && (this.wheels?.settled ?? true);
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
-        this.transition(seen ? 'aim' : 'idle');
+        this.transition(ready ? 'aim' : 'idle');
     } else if (s.state === 'idle') {
-      if (seen) this.transition('aim');
+      if (ready) this.transition('aim');
     } else if (s.state === 'aim') {
       if (!target || distance > beam.rangeM) this.transition('idle');
       else if (s.stateTimeS + epsilon >= this.definition.telegraphS)
         this.transition('burst');
     } else if (s.state === 'burst') {
-      if (s.stateTimeS + epsilon >= beam.onS) this.transition('cooldown');
+      if (s.stateTimeS + epsilon >= beam.onS) {
+        this.transition('cooldown');
+        this.wheels?.relocate();
+      }
     } else if (s.state === 'cooldown') {
       if (
         s.stateTimeS + epsilon >=
         this.definition.cooldownS / attackRate(this.stats)
       )
-        this.transition(seen ? 'aim' : 'idle');
+        this.transition(ready ? 'aim' : 'idle');
     }
     // Punkt celowania dogania gracza z opóźnieniem; kopuła obraca się najwyżej `sweepDegS`.
+    if (this.wheels)
+      this.stepWheels(dt, target?.position ?? null, seen, distance);
     const turning = s.state === 'aim' || s.state === 'burst';
     if (turning && target) {
       const now = { x: target.position.x, y: 0, z: target.position.z };
@@ -259,6 +280,48 @@ export class BeamTurret implements Enemy {
     } else s.aim = undefined;
     if (s.state === 'burst' && target) this.burn(dt, target);
     this.publish();
+  }
+
+  /** Jazda między cyklami wiązki; kopuła w marszu patrzy na cel, a bez niego przed siebie. */
+  private stepWheels(
+    dt: number,
+    target: Vec3 | null,
+    seen: boolean,
+    distance: number,
+  ): void {
+    const s = this.current;
+    const guided =
+      this.moveGoal &&
+      (this.routeToPlayer
+        ? !!target
+        : !target || distance > this.ctx.tuning.modes.conquest.detectRangeM)
+        ? this.moveGoal
+        : null;
+    const movement = this.wheels!.step(dt, {
+      target,
+      los: seen,
+      inRange: distance <= this.beam.rangeM,
+      distance,
+      route: guided ?? target,
+      guided: !!guided,
+      via: !!guided && this.moveGoalFinal === false,
+      hold: s.state === 'aim' || s.state === 'burst' || s.state === 'stunned',
+      speed: this.stats.get('moveSpeed'),
+      eyeM: this.beam.heightM,
+    });
+    s.position = movement.position;
+    s.speed = movement.distance / dt;
+    s.distance += movement.distance;
+    s.chassis = this.wheels!.snapshot();
+    if (s.state === 'idle' || s.state === 'cooldown')
+      s.yaw = turnToward(
+        s.yaw,
+        seen && target
+          ? Math.atan2(target.x - s.position.x, target.z - s.position.z)
+          : s.chassis.yaw,
+        this.definition.turnRateDegS,
+        dt,
+      );
   }
 
   /** Tik obrażeń co `tickS`, gdy wiązka dotyka kapsuły celu (nie szybciej niż okno nietykalności gracza). */

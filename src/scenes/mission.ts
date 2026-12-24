@@ -25,6 +25,7 @@ import { ChorusCoreView } from '../render/chorusCoreView';
 import { Chorus } from '../world/chorus';
 import { ChorusView } from '../render/chorusView';
 import { Boss } from '../enemies/boss';
+import { MountPosts } from '../enemies/mountPosts';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { HitSparks, HIT_SPARK_RED } from '../vfx/hitSparks';
 import { HitSparksRenderer } from '../vfx/fxRenderer';
@@ -93,7 +94,8 @@ import {
   MissionCountdown,
   type MissionObjectives,
 } from '../world/missionObjectives';
-import { WaveDirector } from '../world/waves';
+import { combatDifficulty } from '../world/difficulty';
+import { scaledCount, WaveDirector } from '../world/waves';
 import { preserveLiteFx } from '../render/fxMode';
 import {
   loadMetaManagerStrict,
@@ -135,12 +137,27 @@ class MissionRuntime extends LevelRuntime {
   }
 }
 
+type LevelEncounter = LevelDefinition['encounters'][number];
+const postKey = (encounter: string, enemy: string, index: number): string =>
+  `${encounter}:${enemy}:${index}`;
+/** Stała wieżyczka patrzy w środek strefy, której pilnuje. */
+const postYaw = ({ zone }: LevelEncounter, at: Vec3): number =>
+  Math.atan2(zone.position.x - at.x, zone.position.z - at.z);
+
 class MissionRoom extends RoomScene {
   private readonly merged = new Set<BufferGeometry>();
   protected override rechargesGadgetsOverTime(): boolean {
     return true;
   }
   private blackout?: BlackoutView;
+  private posts?: MountPosts;
+  mountPosts(loadModels: boolean): MountPosts {
+    if (!this.posts) {
+      this.posts = new MountPosts(this.rapier, this.world, loadModels);
+      this.root.add(this.posts.root);
+    }
+    return this.posts;
+  }
   configureBlackout(level: LevelDefinition, restored: boolean) {
     this.blackout = new BlackoutView(level, this.root, restored);
   }
@@ -160,6 +177,7 @@ class MissionRoom extends RoomScene {
     frameDt?: number,
     cameraOverride?: CameraPose,
   ) {
+    this.posts?.render();
     super.render(alpha, frameDt, cameraOverride);
     this.blackout?.syncAmbient();
   }
@@ -212,6 +230,7 @@ class MissionRoom extends RoomScene {
     });
   }
   override dispose() {
+    this.posts?.clear();
     this.blackout?.dispose();
     for (const geo of this.merged) geo.dispose();
     super.dispose();
@@ -1582,6 +1601,7 @@ export class MissionScene implements Scene {
     this.state = 'playing';
     this.ready = true;
     this.updateGates();
+    this.resetMountPosts();
     this.persist();
     this.signal('runStart');
     if (this.radio) {
@@ -2070,6 +2090,41 @@ export class MissionScene implements Scene {
     this.persist();
   }
 
+  /** Uśpione wieżyczki spotkań, które jeszcze nie ruszyły; po wczytaniu punktu kontrolnego od nowa. */
+  private resetMountPosts(): void {
+    if (this.options.peaceful || !(this.room instanceof MissionRoom)) return;
+    const posts = this.room.mountPosts(this.options.loadModels ?? true);
+    posts.clear();
+    const difficulty = combatDifficulty(this.ctx.bus);
+    for (const encounter of this.level.encounters) {
+      if (this.runtime.completed.has(encounter.id)) continue;
+      const waves = levelWaves.get(encounter.wave)!.waves;
+      const fixed = encounter.id === this.level.chorusCore?.turrets;
+      for (const enemy of encounter.mounted ?? []) {
+        const positions = encounter.deployment![enemy]!;
+        const count = waves
+          .flatMap((wave) => wave.groups)
+          .filter((group) => group.enemy === enemy)
+          .reduce(
+            (sum, group) =>
+              sum +
+              (fixed ? group.count : scaledCount(group.count, difficulty)),
+            0,
+          );
+        positions
+          .slice(0, count)
+          .forEach((position, index) =>
+            posts.place(
+              postKey(encounter.id, enemy, index),
+              enemy,
+              position,
+              postYaw(encounter, position),
+            ),
+          );
+      }
+    }
+  }
+
   private startEncounter(id: string): void {
     if (this.options.peaceful) return;
     if (this.active.has(id) || this.runtime.completed.has(id)) return;
@@ -2158,6 +2213,7 @@ export class MissionScene implements Scene {
             ? stations?.[index % (stations.length || 1)]
             : stations?.[0];
           const deployment = positions?.[index % positions.length];
+          const mounted = encounter.mounted?.includes(enemy) ?? false;
           const spawn =
             deployment ??
             (station
@@ -2200,7 +2256,19 @@ export class MissionScene implements Scene {
                     ],
                 }
               : undefined,
+            mounted && deployment
+              ? { mounted: true, yaw: postYaw(encounter, deployment) }
+              : undefined,
           );
+          if (
+            id !== null &&
+            mounted &&
+            positions &&
+            this.room instanceof MissionRoom
+          )
+            this.room
+              .mountPosts(this.options.loadModels ?? true)
+              .remove(postKey(encounter.id, enemy, index % positions.length));
           if (id !== null && this.room instanceof CiszaRoom)
             this.room.join(id, enemy, encounter);
           if (id !== null && encounter.chorus) {
@@ -2410,6 +2478,7 @@ export class MissionScene implements Scene {
     this.failureMessage = undefined;
     this.state = 'playing';
     this.updateGates();
+    this.resetMountPosts();
     this.persist();
   }
 

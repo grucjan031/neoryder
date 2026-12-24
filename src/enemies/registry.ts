@@ -14,12 +14,26 @@ import { enemySchema } from './enemySchema';
 import type { EnemyDefinition } from './enemySchema';
 import type { Enemy, EnemyDependencies } from './types';
 
+/** Stanowisko stałe: te same dane bez podwozia, z modelem `drive.mountModel`. */
+export function mountedDefinition(
+  base: EnemyDefinition | undefined,
+  mounted: boolean | undefined,
+): EnemyDefinition | undefined {
+  if (!base?.drive || !mounted) return base;
+  const { drive, ...rest } = base;
+  return {
+    ...rest,
+    stationary: true,
+    ...(drive.mountModel ? { model: drive.mountModel } : {}),
+  };
+}
+
 /** Czasy i rozrzut są kopią danych; HP/obrażenia przechodzą przez Stats managera. */
 function definitionFor(
   id: string,
   deps: EnemyDependencies,
 ): EnemyDefinition | undefined {
-  const base = enemyDefinitions.get(id);
+  const base = mountedDefinition(enemyDefinitions.get(id), deps.mounted);
   const profile = deps.difficulty;
   if (!base || !profile) return base;
   const definition = structuredClone(base);

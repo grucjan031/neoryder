@@ -2098,6 +2098,65 @@ export const tuning = {
     },
   },
   enemies: {
+    /**
+     * Podwozia wieżyczek jezdnych (src/enemies/wheelDrive.ts); prędkości, dystanse i progi terenu są w danych
+     * wroga (`drive`). `reverseM`/`reverseRad` kiedy cofa zamiast zawracać, `pivotRad` od tej odchyłki skręca
+     * w miejscu, `probeM` rozstaw prób terenu, `wallM` od tej wysokości przeszkoda to ściana, `barredS`
+     * przerwa przed kolejną próbą nieprzejezdnej trasy, `passageM` wolne przejście obok zaparkowanego
+     * podwozia, `narrowPenalty` kara za stanowisko w wąskim gardle, `yieldS` po tylu sekundach ustępuje
+     * napierającemu wrogowi, `stuckS`/`stuckLimit` wykrywanie zaklinowania, `pitchRad` przechył przy pełnym
+     * hamowaniu, `soundM` droga między odgłosami jazdy.
+     */
+    wheels: {
+      arriveM: 0.2,
+      restMps: 0.05,
+      slipFrac: 0.35,
+      crawlMps: 1,
+      reverseM: 3.2,
+      reverseRad: 2,
+      pivotRad: 0.95,
+      probeM: 0.5,
+      probes: 3,
+      probeUpM: 1.4,
+      stepSlackM: 0.04,
+      nudgeM: 0.3,
+      wallM: 0.5,
+      slopeDropM: 0.9,
+      flatRad: 0.08,
+      slopeScale: 0.62,
+      steepS: 0.35,
+      barredS: 5,
+      roamS: 3,
+      retreatRetryS: 5,
+      lookAheadM: 1.5,
+      detourS: 0.35,
+      levelM: 1.2,
+      levelStepM: 0.12,
+      bumperM: 0.12,
+      trafficM: 0.7,
+      separateMps: 0.9,
+      yieldS: 0.6,
+      progressM: 0.3,
+      progressRad: 0.35,
+      stuckS: 1,
+      stuckLimit: 3,
+      backOffS: 0.55,
+      backOffScale: 0.6,
+      backOffTurnRad: 1.4,
+      postSamples: 14,
+      postChecks: 4,
+      postTimeScale: 1.6,
+      postGraceS: 1.2,
+      spacingM: 2.4,
+      passageM: 0.95,
+      passageHeightM: 0.5,
+      narrowPenalty: 6,
+      pitchRad: 0.085,
+      springHz: 1.9,
+      springDamping: 0.45,
+      gradeS: 0.12,
+      soundM: 0.9,
+    },
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
     /**
      * Pociski wrogów z kontrolą gracza (B-Z14: granat, moździerz, rakieta, mina; src/enemies/ordnance.ts).

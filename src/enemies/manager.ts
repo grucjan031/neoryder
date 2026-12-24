@@ -46,6 +46,13 @@ export interface EnemyManagerOptions {
   hunt?: boolean;
 }
 
+export interface SpawnOptions {
+  /** Stanowisko stałe zamiast podwozia (pole `mounted` spotkania lub straży). */
+  mounted?: boolean;
+  /** Początkowy kierunek patrzenia (rad). */
+  yaw?: number;
+}
+
 export class EnemyManager {
   readonly medicFog: MedicFog;
   readonly ordnance: OrdnanceSystem;
@@ -196,7 +203,12 @@ export class EnemyManager {
   forceAlarm(groupId: string): void {
     this.stealth?.force(groupId);
   }
-  spawn(id: string, position: Vec3, stealth?: StealthSpawn): Enemy {
+  spawn(
+    id: string,
+    position: Vec3,
+    stealth?: StealthSpawn,
+    options: SpawnOptions = {},
+  ): Enemy {
     const rng = this.ctx.rng.fork(`spawn:${this.sequence++}`);
     // Z `getTargetFor` każdy wróg pyta o własny cel; dyrektor nadal ustawia szyk wokół `getTarget`.
     const pick = this.deps.getTargetFor;
@@ -262,7 +274,10 @@ export class EnemyManager {
             : null,
       };
     }
+    if (options.mounted) localDeps = { ...localDeps, mounted: true };
     const enemy = createEnemy({ ...this.ctx, rng }, localDeps, id, position);
+    if (options.yaw !== undefined)
+      enemy.current.yaw = enemy.previous.yaw = options.yaw;
     if (perception) {
       enemy.perception = perception;
       this.stealth ??= new StealthEncounter(this.ctx, this.deps, (id) =>

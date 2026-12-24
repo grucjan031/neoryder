@@ -1,4 +1,7 @@
 import { Gunner } from './gunner';
 
-/** Stacjonarny wariant strzelca; ograniczony obrót steruje też kierunkiem pocisków. */
+/**
+ * Wieżyczka: strzelec, którego pociski lecą tam, gdzie patrzy głowica. Z `drive` jeździ na kołach
+ * (src/enemies/wheelDrive.ts), ze `stationary` stoi na zamocowanym stanowisku.
+ */
 export class Turret extends Gunner {}

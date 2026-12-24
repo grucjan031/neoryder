@@ -15,7 +15,9 @@ import { getMaterial } from '../render/materials';
 import { tuning } from '../core/tuning';
 import { AimLaser } from './aimLaser';
 import { deathPose } from './enemyDeath';
-import type { Enemy } from './types';
+import { loadEnemyModel } from './enemyView';
+import { RoverChassis } from './roverChassis';
+import type { Enemy, EnemyVisual } from './types';
 
 type Kind = 'enemy' | 'enemyDark' | 'enemyGlow' | 'helixShell';
 
@@ -547,7 +549,8 @@ export class SentinelMechView {
 }
 
 /**
- * Wieżyczka laserowa (B-Z18): trzy nogi, kolumna i biała kopuła Helixy z dużą soczewką. Głowica obraca się
+ * Wieżyczka laserowa (B-Z18): trzy nogi (stanowisko stałe) albo podwozie z modelu `enemy_laser_rover`
+ * (`drive`), kolumna i biała kopuła Helixy z dużą soczewką. Głowica obraca się
  * wraz z kierunkiem wiązki. Zapowiedź to cienka czerwona linia, wiązka — jasny walec (rdzeń i poświata)
  * na wysokości soczewki, do pierwszej przeszkody; soczewka rozżarza się z nagrzaniem i stygnie w przerwie.
  */
@@ -564,18 +567,27 @@ export class LaserTurretView {
   private readonly cool = new Color(0x2a0c08);
   private readonly hot = new Color(0xff5030);
   private readonly lensZ = 0.36;
+  /** Nogi, kolumna i kopuła z prymitywów; znikają po wczytaniu modelu z podwoziem. */
+  private readonly stand: Object3D[] = [];
+  private chassis: RoverChassis | null = null;
+  private disposed = false;
 
-  constructor(private readonly enemy: Enemy) {
+  constructor(
+    private readonly enemy: EnemyVisual,
+    loadModels = true,
+  ) {
     const p = this.parts;
     const def = enemy.definition;
     const height = def.beam?.heightM ?? 1.1;
     this.root.add(this.head);
     // Podstawa: trzy nogi i kolumna.
-    p.mesh(new CylinderGeometry(0.16, 0.2, 0.7, 8), 'enemyDark', this.root, [
-      0,
-      height * 0.45,
-      0,
-    ]);
+    this.stand.push(
+      p.mesh(new CylinderGeometry(0.16, 0.2, 0.7, 8), 'enemyDark', this.root, [
+        0,
+        height * 0.45,
+        0,
+      ]),
+    );
     for (let i = 0; i < 3; i++) {
       const angle = (i / 3) * TWO_PI + Math.PI / 6;
       const leg = p.mesh(
@@ -589,26 +601,33 @@ export class LaserTurretView {
         new Vector3(Math.sin(angle) * 0.7, 0, Math.cos(angle) * 0.7),
         0.07,
       );
-      p.mesh(new SphereGeometry(0.07, 6, 4), 'enemyDark', this.root, [
-        Math.sin(angle) * 0.7,
-        0.03,
-        Math.cos(angle) * 0.7,
-      ]);
+      this.stand.push(
+        leg,
+        p.mesh(new SphereGeometry(0.07, 6, 4), 'enemyDark', this.root, [
+          Math.sin(angle) * 0.7,
+          0.03,
+          Math.cos(angle) * 0.7,
+        ]),
+      );
     }
     // Głowica: kopuła, pierścień i soczewka (+Z).
     this.head.position.y = height;
-    p.mesh(
-      new SphereGeometry(0.42, 14, 10),
-      'helixShell',
-      this.head,
-      [0, 0, -0.04],
-    );
-    p.mesh(
+    const housing = p.mesh(
       new CylinderGeometry(0.3, 0.34, 0.14, 14),
       'enemyDark',
       this.head,
       [0, 0, 0.3],
-    ).rotation.x = Math.PI / 2;
+    );
+    housing.rotation.x = Math.PI / 2;
+    this.stand.push(
+      housing,
+      p.mesh(
+        new SphereGeometry(0.42, 14, 10),
+        'helixShell',
+        this.head,
+        [0, 0, -0.04],
+      ),
+    );
     this.ringMaterial = p.basic(0x2a0c08);
     p.glow(
       new TorusGeometry(0.29, 0.035, 6, 22),
@@ -645,6 +664,26 @@ export class LaserTurretView {
       this.beam,
     );
     for (const mesh of [this.core, this.aura, this.line]) mesh.visible = false;
+    if (loadModels && def.drive && def.model)
+      void loadEnemyModel(def.model).then((source) => {
+        if (source && !this.disposed) this.useRover(source.clone(true), height);
+      });
+  }
+
+  private useRover(model: Object3D, height: number): void {
+    const head = model.getObjectByName('turret_head');
+    const chassis = RoverChassis.from(
+      model,
+      this.enemy.definition.drive!.wheelRadiusM,
+    );
+    if (!head || !chassis) return;
+    for (const part of this.stand) part.removeFromParent();
+    this.chassis = chassis;
+    this.root.add(chassis.root);
+    // Soczewka i wiązka zostają z kodu; bryła głowicy ma pivot na ziemi, a ten widok na wysokości soczewki.
+    head.position.y = -height;
+    this.head.add(head);
+    chassis.headMount.add(this.head);
   }
 
   render(alpha: number): void {
@@ -658,7 +697,10 @@ export class LaserTurretView {
       lerp(a.position.z, b.position.z, t),
     );
     const delta = Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw));
-    this.head.rotation.y = a.yaw + delta * t;
+    const yaw = a.yaw + delta * t;
+    if (this.chassis && b.chassis)
+      this.chassis.render(a.chassis ?? b.chassis, b.chassis, t, this.head, yaw);
+    else this.head.rotation.y = yaw;
     this.root.visible = !enemy.removed;
     const beam = b.machine?.beam;
     const length = Math.max(0.1, (beam?.lengthM ?? 0) - this.lensZ);
@@ -677,9 +719,13 @@ export class LaserTurretView {
     const glow = this.cool.clone().lerp(this.hot, on || warning ? 1 : heat);
     this.lensMaterial.color.copy(glow);
     this.ringMaterial.color.copy(glow);
+    if (enemy.dormant)
+      for (const material of [this.lensMaterial, this.ringMaterial])
+        material.color.setHex(0x1a1416);
   }
 
   dispose(): void {
+    this.disposed = true;
     this.root.removeFromParent();
     this.root.clear();
     this.parts.dispose();

@@ -1016,6 +1016,31 @@ export const splitOnDeathFields = z.object({
   arcDeg: positive.max(360),
   radiusM: nonnegative,
 });
+/**
+ * Podwozie wieżyczki jezdnej (src/enemies/wheelDrive.ts). Prędkość to `moveSpeed`; `standoffM` pasmo odległości
+ * od celu, `relocateM` długość przejazdu między seriami, `minTargetM` bliżej odjeżdża, `settleS` postój przed
+ * zapowiedzią strzału, `maxStepM` i `maxSlopeDeg` najtrudniejszy teren. `mountModel` to model stanowiska
+ * stałego (bez podwozia) dla spotkań z polem `mounted`.
+ */
+export const driveFields = z
+  .object({
+    accelMps2: positive,
+    brakeMps2: positive,
+    turnDegS: positive,
+    trackM: positive,
+    wheelRadiusM: positive,
+    minTargetM: nonnegative,
+    standoffM: z.tuple([positive, positive]),
+    relocateM: z.tuple([positive, positive]),
+    settleS: nonnegative,
+    maxStepM: positive,
+    maxSlopeDeg: positive.max(45),
+    mountModel: z.string().min(1).optional(),
+  })
+  .refine(
+    (d) => d.standoffM[0] < d.standoffM[1] && d.relocateM[0] < d.relocateM[1],
+    'Pasma podwozia wymagają dolnej granicy mniejszej od górnej.',
+  );
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
   'gunner',
@@ -1062,6 +1087,7 @@ export const enemySchema = z
       })
       .optional(),
     stationary: z.boolean().optional(),
+    drive: driveFields.optional(),
     damageTakenScale: z
       .object({
         ranged: positive.optional(),
@@ -1190,6 +1216,8 @@ export const enemySchema = z
         height: positive,
         halfHeight: positive,
         radius: positive,
+        /** Promień kolizji ruchu, gdy węższy od trafianego korpusu (podwozia w przejściach); domyślnie `radius`. */
+        moveRadius: positive.optional(),
         centerY: positive,
         headY: positive,
         headRadius: positive,
@@ -1258,7 +1286,7 @@ export const enemySchema = z
   .superRefine((definition, ctx) => {
     if (
       definition.kind === 'turret' &&
-      (!definition.stationary ||
+      (!!definition.stationary === !!definition.drive ||
         definition.grabbable !== false ||
         definition.knockbackResist !== 1)
     )
@@ -1266,7 +1294,17 @@ export const enemySchema = z
         code: 'custom',
         path: ['stationary'],
         message:
-          'Wieżyczka wymaga stationary, grabbable false i knockbackResist 1.',
+          'Wieżyczka wymaga stationary albo drive, grabbable false i knockbackResist 1.',
+      });
+    if (
+      definition.drive &&
+      definition.kind !== 'turret' &&
+      definition.kind !== 'beamTurret'
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['drive'],
+        message: 'Podwozie jest dostępne tylko dla wieżyczek.',
       });
     if (
       definition.kind === 'medic' &&
@@ -1632,7 +1670,7 @@ export const enemySchema = z
       definition.kind === 'beamTurret' &&
       (!definition.beam ||
         !definition.body ||
-        !definition.stationary ||
+        !!definition.stationary === !!definition.drive ||
         definition.grabbable !== false ||
         definition.knockbackResist !== 1)
     )
@@ -1640,7 +1678,7 @@ export const enemySchema = z
         code: 'custom',
         path: ['beam'],
         message:
-          'Wieżyczka laserowa wymaga beam, body, stationary, grabbable false i knockbackResist 1.',
+          'Wieżyczka laserowa wymaga beam, body, stationary albo drive, grabbable false i knockbackResist 1.',
       });
     if (definition.beam && definition.kind !== 'beamTurret')
       ctx.addIssue({

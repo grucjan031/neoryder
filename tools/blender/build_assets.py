@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import enemies_v2
 import kane
 import summit_nature
+import turret_rover
 import twin
 import weapons_v2
 
@@ -1006,7 +1007,13 @@ def build_enemy_turret():
     part("collar", bm_prism(hr * 0.3, r * 0.62, r * 0.8, sides=8, top_at_origin=False,
                             offset=(0, 0, column_top - hr * 0.02), rot_deg=22.5), DARK, root)
 
-    # --- głowica (obrót wokół pionu w kodzie)
+    turret_head(root)
+    return root
+
+
+def turret_head(root):
+    """Głowica z lufami i okiem, wspólna dla stanowiska stałego i wieżyczki jezdnej (obrót w kodzie)."""
+    hr, my = TURRET_HR, TURRET_MUZZLE_Y
     head = node("turret_head", root, (0, 0, 0), size=0.2)
     body_y = -FWD * hr * 0.1  # obudowa lekko cofnięta, lufy wystają z przodu
     part("head", bm_box(hr * 1.75, hr * 1.85, hr * 1.05, center=(0, body_y, my), taper_top=(0.86, 0.88),
@@ -1059,7 +1066,7 @@ def build_enemy_turret():
          loc=(eye_at[0], eye_at[1] - FWD * 0.012, eye_at[2]))
     part("eye", bm_prism(0.03, hr * 0.25, hr * 0.27, sides=10, axis="Y", top_at_origin=False), GLOW, head, loc=eye_at)
     node("muzzle", head, (0, FWD * muzzle, my))
-    return root
+    return head
 
 
 # --------------------------------------------------------------------------- player weapons
@@ -5732,6 +5739,7 @@ def main() -> None:
         "enemy_turret": build_enemy_turret,
         "plasma_blade": build_plasma_blade,
         **enemies_v2.builders(sys.modules[__name__]),
+        **turret_rover.builders(sys.modules[__name__]),
         **weapons_v2.builders(sys.modules[__name__]),
         "scatter": build_scatter,
         "sniper_rifle": build_sniper_rifle,

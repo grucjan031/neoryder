@@ -1,7 +1,7 @@
 import { CylinderGeometry, Mesh, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { getMaterial } from '../render/materials';
-import type { Enemy } from './types';
+import type { EnemyVisual } from './types';
 
 /** Linia w lokalnym układzie obrotowej głowicy lub drona. */
 export class AimLaser {
@@ -11,7 +11,7 @@ export class AimLaser {
   private readonly up = new Vector3(0, 1, 0);
 
   constructor(
-    private readonly enemy: Enemy,
+    private readonly enemy: EnemyVisual,
     radius: number,
   ) {
     this.mesh = new Mesh(
@@ -39,7 +39,7 @@ export class AimLaser {
       return;
     }
     // Wieżyczka pokazuje faktyczny kierunek głowicy, nie cel poza jej kątem obrotu.
-    if (definition.stationary)
+    if (definition.stationary || definition.drive)
       this.end.set(0, this.end.y, Math.hypot(this.end.x, this.end.z));
     this.mesh.position.copy(this.from).addScaledVector(this.end, 0.5);
     this.mesh.quaternion.setFromUnitVectors(this.up, this.end.normalize());
