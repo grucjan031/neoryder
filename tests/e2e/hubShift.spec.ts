@@ -76,6 +76,14 @@ const SPOTS: Record<string, [number, number, number?]> = {
   look_laundry: [1.2, -10.2],
   look_courier: [-26, 8.4],
   look_lesson: [25.8, 8.35],
+  look_stock_book: [-22.2, -15.7],
+  look_armoury: [-26, -18.7],
+  look_jars: [-18.7, -16],
+  look_barrels: [-17.4, -17.6],
+  look_who_sleeps: [8.6, -18.3],
+  look_stove: [18.2, -20.4],
+  look_basins: [20.4, -16.1],
+  look_letter: [15.05, -17.6],
 };
 
 test('każdy ślad mieszkańców da się obejrzeć klawiszem E', async ({ page }) => {
