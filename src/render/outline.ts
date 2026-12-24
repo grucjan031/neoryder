@@ -27,7 +27,7 @@ import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
 import { BloomPass } from './bloom';
 import { FrameScene } from './frameScene';
-import { getQuality } from './quality';
+import { getQuality, getResolutionScale } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
 import { surfaceTexture } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
@@ -1088,7 +1088,9 @@ export class StylePipeline {
     uniforms.vignetteRadius.value = t.vignetteRadius;
     uniforms.vignetteSoftness.value = t.vignetteSoftness;
     uniforms.inkNearScale.value = t.inkNearScale;
-    uniforms.inkWidth.value = t.inkWidth;
+    // Szerokości w pikselach idą za skalą rozdzielczości, żeby kreska na ekranie nie grubiała.
+    const pixels = getResolutionScale();
+    uniforms.inkWidth.value = t.inkWidth * pixels;
     uniforms.inkRefDistanceM.value = t.inkRefDistanceM;
     uniforms.inkMinScale.value = t.inkMinScale;
     uniforms.inkDilationMinPx.value = t.inkDilationMinPx;
@@ -1097,8 +1099,8 @@ export class StylePipeline {
     uniforms.inkNormalScale.value = t.inkNormalScale;
     uniforms.inkNormalFadeNearM.value = t.inkNormalFadeNearM;
     uniforms.inkNormalFadeFarM.value = t.inkNormalFadeFarM;
-    uniforms.inkViewmodelWidth.value = t.inkViewmodelWidth;
-    uniforms.inkViewmodelMaxRadiusPx.value = t.inkViewmodelMaxRadiusPx;
+    uniforms.inkViewmodelWidth.value = t.inkViewmodelWidth * pixels;
+    uniforms.inkViewmodelMaxRadiusPx.value = t.inkViewmodelMaxRadiusPx * pixels;
     uniforms.celBands.value = t.celBands;
     uniforms.celStrength.value = t.celStrength;
     uniforms.celSoftness.value = t.celSoftness;
@@ -1106,7 +1108,7 @@ export class StylePipeline {
     uniforms.celSoftHigh.value = t.celSoftHigh;
     uniforms.hatchStrength.value = t.hatchStrength;
     uniforms.hatchThreshold.value = t.hatchThreshold;
-    uniforms.hatchSpacing.value = t.hatchSpacing;
+    uniforms.hatchSpacing.value = t.hatchSpacing * pixels;
     uniforms.paintStrength.value = t.paintStrength;
     const impulse = postFxOn && this.postFxState.active;
 

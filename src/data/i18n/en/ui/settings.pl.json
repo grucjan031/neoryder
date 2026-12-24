@@ -31,6 +31,8 @@
   "autoReplayHint": "Store the last three attempts so a bug can be replayed.",
   "quality": "Graphics quality",
   "qualityHint": "Quality changes take effect immediately.",
+  "autoResolution": "Automatic resolution",
+  "autoResolutionHint": "Lowers the picture resolution when the frame rate drops. Text and interface stay sharp.",
   "masterVolume": "Master volume",
   "sfxVolume": "Sound effects",
   "musicVolume": "Music",

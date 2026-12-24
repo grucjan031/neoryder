@@ -66,6 +66,7 @@ describe('Settings Z6', () => {
       expect(loadSettings(localStorage)).toEqual({
         accessibility,
         autoReplay: true,
+        autoResolution: true,
         mouseSensitivity: expectedSensitivity,
         fov: expectedFov,
         masterVolume: 0.4,
@@ -158,6 +159,7 @@ describe('Settings Z6', () => {
     expect(loadSettings(localStorage)).toEqual({
       accessibility,
       autoReplay: true,
+      autoResolution: true,
       mouseSensitivity: 2,
       fov: 80,
       masterVolume: 0.4,
@@ -203,6 +205,7 @@ describe('Settings Z6', () => {
     expect(loadSettings(localStorage)).toEqual({
       accessibility,
       autoReplay: true,
+      autoResolution: true,
       mouseSensitivity: 3,
       fov: 60,
       masterVolume: 0.2,

@@ -31,6 +31,8 @@
   "missionHintsHint": "Pokazuj krótkie instrukcje przy pierwszym spotkaniu z mechaniką.",
   "quality": "Jakość grafiki",
   "qualityHint": "Zmiany jakości są stosowane na bieżąco.",
+  "autoResolution": "Automatyczna rozdzielczość",
+  "autoResolutionHint": "Gdy brakuje klatek, gra zmniejsza rozdzielczość obrazu. Napisy i interfejs pozostają ostre.",
   "masterVolume": "Głośność główna",
   "sfxVolume": "Efekty dźwiękowe",
   "musicVolume": "Muzyka",

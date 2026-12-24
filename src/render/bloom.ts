@@ -18,7 +18,7 @@ import type {
   WebGLRenderer,
 } from 'three';
 import { tuning } from '../core/tuning';
-import { getQuality } from './quality';
+import { getQuality, getResolutionScale } from './quality';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
 import { drawKind, eachVisible } from './frameScene';
 import { renderWithViewmodel, VIEWMODEL_LAYER } from './viewmodelLayer';
@@ -294,7 +294,8 @@ export class BloomPass {
     } finally {
       frameProfiler?.end();
     }
-    const radius = tuning.render.bloomRadius;
+    // Poświata na ekranie ma stałą szerokość także przy obniżonej rozdzielczości.
+    const radius = tuning.render.bloomRadius * getResolutionScale();
     const texel = (
       target: WebGLRenderTarget,
       scale: number,

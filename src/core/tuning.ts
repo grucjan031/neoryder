@@ -437,6 +437,28 @@ export const tuning = {
       shadows: 0,
     },
   },
+  /**
+   * Automatyczna rozdzielczość obrazu 3D (ustawienie gracza). Skala schodzi, gdy średnia klatka z okna
+   * przekracza `slowFactor` budżetu `targetFps`; wraca po `raiseAfterS` sekund płynnej gry, a po nieudanej
+   * próbie czeka dwa razy dłużej (do `raiseMaxS`). `minGain` = część spodziewanego zysku, bez której
+   * `blindDrops` kolejnych obniżeń jest cofane na `blockS` sekund (ogranicza procesor, nie karta).
+   */
+  autoResolution: {
+    targetFps: 60,
+    slowFactor: 1.12,
+    minScale: 0.5,
+    step: 0.1,
+    maxDrop: 0.2,
+    windowS: 1,
+    minSamples: 10,
+    startDelayS: 2,
+    settleS: 0.4,
+    raiseAfterS: 8,
+    raiseMaxS: 120,
+    minGain: 0.25,
+    blindDrops: 2,
+    blockS: 45,
+  },
   /** Oprawa miasta: wyłącznie render, metry i sekundy. Limity pul ustalane przy tworzeniu. */
   weather: {
     flakeNearM: 1.5,
