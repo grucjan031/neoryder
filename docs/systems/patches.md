@@ -1,6 +1,6 @@
 # Łatki definicji i ResolvedLoadout — F4-03
 
-Talenty zmieniają działanie broni, mocy i ostrzy przez **łatki danych** stosowane do kopii definicji przy starcie pokoju (ADR 0007 pkt 5). Nowy wariant to dane (łatka w węźle talentu), nie nowy kod. Kod: `src/progression/patches.ts`; schemat łatki: `src/progression/patchSchema.ts`; typ `DefinitionPatch`: `src/core/metaTypes.ts`.
+Poziomy spelli i moduły broni zmieniają działanie broni, mocy i ostrzy przez **łatki danych** stosowane do kopii definicji przy starcie pokoju (ADR 0007 pkt 5). Nowy wariant to dane, nie nowy kod. Talenty nie używają łatek: ich perki to osobne mechaniki (`talents.md`). Kod: `src/progression/patches.ts`; schemat łatki: `src/progression/patchSchema.ts`; typ `DefinitionPatch`: `src/core/metaTypes.ts`.
 
 ## Format łatki
 
@@ -15,7 +15,7 @@ Talenty zmieniają działanie broni, mocy i ostrzy przez **łatki danych** stoso
 | `path`   | segmenty rozdzielone kropką; segment liczbowy indeksuje tablicę                                               |
 | `value`  | liczba skończona dla `add`/`mul`; tablica dla `append`; dowolny JSON dla `set`                                |
 
-`target` ma postać `weapon:<id>` / `power:<id>` / `blade:<id>` (id niepuste), a `path` jest niepustym tekstem. Schemat łatki (`definitionPatchSchema`) odrzuca `add`/`mul` z wartością inną niż liczba skończona i `append` z wartością inną niż tablica. Łatki w danych węzłów talentów (`effects.patches`) i modułów broni (`patches`; w module bez `target`, bo cel wynika z broni, do której moduł jest zamontowany) przechodzą ten schemat przy ładowaniu.
+`target` ma postać `weapon:<id>` / `power:<id>` / `blade:<id>` (id niepuste), a `path` jest niepustym tekstem. Schemat łatki (`definitionPatchSchema`) odrzuca `add`/`mul` z wartością inną niż liczba skończona i `append` z wartością inną niż tablica. Łatki w danych poziomów spelli (`levels[n].patches`) i modułów broni (`patches`; w module bez `target`, bo cel wynika z broni, do której moduł jest zamontowany) przechodzą ten schemat przy ładowaniu.
 
 ## Ścieżki
 
@@ -31,7 +31,7 @@ Talenty zmieniają działanie broni, mocy i ostrzy przez **łatki danych** stoso
 2. `add` i `mul` działają tylko na istniejącej liczbie; inaczej błąd „pole nie jest liczbą” lub „nieznana ścieżka”. Rodzic ścieżki musi istnieć i być obiektem lub tablicą, inaczej „nieznana ścieżka”.
 3. `set` ustawia istniejące pole albo pole dopuszczone przez schemat. Po walidacji wartość pod ścieżką musi istnieć i być równa (porównanie głębokie JSON) ustawionej. Zod usuwa nieznane klucze, więc `set` na polu spoza schematu daje błąd „nieznana ścieżka”. Wartość, którą schemat przekształca (np. dopisuje pola domyślne), też daje błąd („schemat zmienił ustawioną wartość”). To samo sprawdzenie dotyczy `append` (porównanie całej tablicy po dopisaniu). `append` na istniejącym polu, które nie jest tablicą, daje błąd „pole nie jest tablicą”.
 4. Po **każdej** łatce wynik przechodzi ponownie przez schemat zod definicji (`bladeSchema`, `weaponSchema`, `powerSchema`), a wynik walidacji staje się definicją dla następnej łatki. Np. `mul jumps 1.5` łamie `int()` i daje błąd.
-5. Kolejność: łatki są stosowane w kolejności tablicy. W `RoomScene` tablica to: łatki talentów (`resolveTalents`: węzły w kolejności posortowanych id, w węźle wg tablicy `effects.patches`; powtórzone id liczą się raz), potem łatki modułów broni (`modulePatches`: broń po broni wg ekwipunku, w broni moduły wg slotów `muzzle`, `cell`, `optic`, każdy cel `weapon:<id broni>`; moduły przechodzą wcześniej `sanitizeModules`), na końcu `options.patches`. `set` po `add` na tej samej ścieżce wygrywa i odwrotnie.
+5. Kolejność: łatki są stosowane w kolejności tablicy. W `RoomScene` tablica to: łatki modułów broni (`modulePatches`: broń po broni wg ekwipunku, w broni moduły wg slotów `muzzle`, `cell`, `optic`, każdy cel `weapon:<id broni>`; moduły przechodzą wcześniej `sanitizeModules`), na końcu `options.patches`. `set` po `add` na tej samej ścieżce wygrywa i odwrotnie.
 6. Błąd ma postać `${label}: łatka ${target} ${op} ${path}: powód`. Błąd łatki to błąd danych wykryty testem, nie cicha zmiana.
 7. Wartości z `tuning.ts` (okno parowania, hitstop) nie są łatkowane.
 
@@ -39,11 +39,11 @@ Poziom spella to też łatki (`levels[n].patches` w pliku mocy), stosowane jako 
 
 ## resolveLoadout
 
-`resolveLoadout(loadout, patches)` zwraca `ResolvedLoadout { loadout, blade, weapons, powers }`: definicje z globalnych map w kolejności ekwipunku plus łatki. Łatki na przedmioty spoza ekwipunku są pomijane (talent może łatać broń, której gracz nie ma w tym runie). Nieznany prefiks celu jest błędem nawet dla przedmiotu spoza ekwipunku. Nieznane id w ekwipunku daje `Nieznany ekwipunek: <id>`. W `resolveLoadout` label błędu to cel łatki (np. `power:chain`).
+`resolveLoadout(loadout, patches)` zwraca `ResolvedLoadout { loadout, blade, weapons, powers }`: definicje z globalnych map w kolejności ekwipunku plus łatki. Łatki na przedmioty spoza ekwipunku są pomijane (łatka może dotyczyć broni, której gracz nie ma w tym runie). Nieznany prefiks celu jest błędem nawet dla przedmiotu spoza ekwipunku. Nieznane id w ekwipunku daje `Nieznany ekwipunek: <id>`. W `resolveLoadout` label błędu to cel łatki (np. `power:chain`).
 
 ## Użycie w grze
 
-- `RoomScene` (łatki z talentów i modułów runu oraz `options.patches`, domyślnie brak) buduje ostrze, bronie i moce z `ResolvedLoadout`: moc przez `createPowerFromDefinition`, broń z definicji, ostrze z `resolved.blade`. `query('resolvedLoadout')` zwraca użyte definicje (debug, testy).
+- `RoomScene` (łatki z modułów runu oraz `options.patches`, domyślnie brak) buduje ostrze, bronie i moce z `ResolvedLoadout`: moc przez `createPowerFromDefinition`, broń z definicji, ostrze z `resolved.blade`. `query('resolvedLoadout')` zwraca użyte definicje (debug, testy).
 - `Arena` używa `resolveLoadout(preset, [])`; zachowanie bez zmian. Nadpisanie ostrza (`?blade=`, ekran buildu) nadal wygrywa (`withBladeOverride`).
 - Symulator balansu (`src/balance/`) czyta definicje wprost z map i nie jest łatkowany.
 

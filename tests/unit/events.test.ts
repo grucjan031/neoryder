@@ -257,7 +257,7 @@ describe('EventBus', () => {
       levelAfter: 2,
     });
     bus.emit('level_up', { level: 2 });
-    bus.emit('talents_changed', { talents: ['bladeRoot'] });
+    bus.emit('talents_changed', { talents: ['melPerfectParry'] });
     bus.emit('unlock_purchased', { id: 'weapon:rifle' });
     bus.emit('loadout_changed', { loadout });
     bus.emit('threat_selected', { level: 1 });
@@ -269,7 +269,7 @@ describe('EventBus', () => {
         payload: { runId: 'seed:1', rewards, levelBefore: 1, levelAfter: 2 },
       },
       { type: 'level_up', payload: { level: 2 } },
-      { type: 'talents_changed', payload: { talents: ['bladeRoot'] } },
+      { type: 'talents_changed', payload: { talents: ['melPerfectParry'] } },
       { type: 'unlock_purchased', payload: { id: 'weapon:rifle' } },
       { type: 'loadout_changed', payload: { loadout } },
       { type: 'threat_selected', payload: { level: 1 } },

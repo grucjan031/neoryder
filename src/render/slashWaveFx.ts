@@ -15,7 +15,6 @@ import {
 import type { BladeView } from '../combat/melee/plasmaBlade';
 import type { Tuning } from '../core/tuning';
 import bladeGlow from '../data/render/bladeGlow.json';
-import { slashWave } from '../progression/coreDefinitions';
 import { fppGlowMaterial, fppImpactMaterial, markGlow } from './fppMaterials';
 
 const CENTER_HEIGHT_M = 0.35;
@@ -137,9 +136,9 @@ export class SlashWaveFx {
     const remaining = atWall
       ? wave.remainingM
       : MathUtils.lerp(wave.previousRemainingM, wave.remainingM, alpha);
-    const distance = slashWave.range - remaining;
+    const distance = wave.rangeM - remaining;
     const rangeOpacity = MathUtils.clamp(
-      remaining / (slashWave.range * RANGE_FADE),
+      remaining / (wave.rangeM * RANGE_FADE),
       0,
       1,
     );

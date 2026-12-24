@@ -1,60 +1,102 @@
 {
-  "name": "Resonance",
-  "nodes": [
+  "name": "Resonant",
+  "summary": "Spells, energy and a shielded mind",
+  "paths": [
     {
-      "id": "resonanceSquadCharge",
-      "name": "Shared Circuit",
-      "description": "Ally kills grant 8 energy. Cooldown 1 s."
+      "id": "channel",
+      "name": "Channel",
+      "summary": "More energy, more spells",
+      "perks": [
+        {
+          "id": "resCapacitor",
+          "name": "Capacitor",
+          "description": "Maximum energy rises by {energy}."
+        },
+        {
+          "id": "resFlow",
+          "name": "Flow",
+          "description": "A spell kill refunds {refund%} of its cost, never more than you paid."
+        },
+        {
+          "id": "resThirdPower",
+          "name": "Third Weave",
+          "description": "Opens a third spell slot in your loadout."
+        },
+        {
+          "id": "resBloodCast",
+          "name": "Blood Resonance",
+          "description": "When energy runs short, each missing point costs {healthPerEnergy} health. This never takes you below {minHealth} health."
+        },
+        {
+          "id": "resOverflow",
+          "name": "Overflow",
+          "description": "A spell cast at full energy repeats for free at {strength%} strength."
+        }
+      ]
     },
     {
-      "id": "resonanceArcReach",
-      "name": "Long Arc",
-      "description": "Lightning jumps 1 m farther and deals 10% more damage."
+      "id": "breaker",
+      "name": "Breaker",
+      "summary": "Spells spread through the whole pack",
+      "perks": [
+        {
+          "id": "resConduct",
+          "name": "Conduction",
+          "description": "Spells deal {damage%} more damage to targets with any status."
+        },
+        {
+          "id": "resSplit",
+          "name": "Split",
+          "description": "A spell hit arcs to the nearest enemy within {rangeM} m for {damage%} of the damage dealt."
+        },
+        {
+          "id": "resBrittle",
+          "name": "Brittle",
+          "description": "Targets hit by a spell take {bonus%} more damage from every source for {durationS} s."
+        },
+        {
+          "id": "resSoulBurst",
+          "name": "Soul Burst",
+          "description": "Enemies killed by a spell explode for {damage} damage within {radiusM} m."
+        },
+        {
+          "id": "resCataclysm",
+          "name": "Cataclysm",
+          "description": "Every {casts}th spell is free and has {strength%} strength."
+        }
+      ]
     },
     {
-      "id": "resonanceRoot",
-      "name": "Resonance Core",
-      "description": "Unlock Resonance style. All powers cost 15% less energy to cast. Upkeep stays the same."
-    },
-    {
-      "id": "resonanceChainSplit",
-      "name": "Lightning: Fork",
-      "description": "Lightning gains one jump, +2 m jump range and +20% damage."
-    },
-    {
-      "id": "resonanceKineticWave",
-      "name": "Push and Shockwave: Kinetic Resonance",
-      "description": "Resonance Push and Shockwave gain +25% wall impact damage and +2 m range."
-    },
-    {
-      "id": "resonanceCapacitor",
-      "name": "Synaptic Capacitor",
-      "description": "Max energy +25, energy regeneration +3/s."
-    },
-    {
-      "id": "resonanceBarrierFocus",
-      "name": "Barrier and Focus: Stabilization",
-      "description": "Barrier and Focus last 1 s longer. The dome grows by 0.5 m."
-    },
-    {
-      "id": "resonanceGrabThrow",
-      "name": "Grip and Throw: Overload",
-      "description": "Mass limit +50 kg, impact damage +30%. Start with 25 extra Credits."
-    },
-    {
-      "id": "resonanceArcConduct",
-      "name": "Storm Conduction",
-      "description": "Electrical hits arc up to 5.5 m for 45% damage and grant +10% damage for 3 s. Cooldown 1.5 s."
-    },
-    {
-      "id": "resonanceFluxReturn",
-      "name": "Phase Reflection",
-      "description": "Damage +12%, max health +15. Deflecting a shot grants 8 energy and removes 20 heat. Cooldown 1 s."
-    },
-    {
-      "id": "resonanceAllyBarrier",
-      "name": "Squad Barrier",
-      "description": "If an ally goes down within 6 m, gain a barrier for 3 s. Cooldown 20 s."
+      "id": "keeper",
+      "name": "Keeper",
+      "summary": "Resonance protects and heals",
+      "perks": [
+        {
+          "id": "resMindShield",
+          "name": "Mind Shield",
+          "description": "Every spell shields you: you take {reduction%} less damage for {durationS} s."
+        },
+        {
+          "id": "resPhaseReturn",
+          "name": "Phase Return",
+          "description": "Every reflected projectile restores {energy} energy."
+        },
+        {
+          "id": "resLifeEcho",
+          "name": "Life Echo",
+          "description": "{share%} of spell damage returns as health, up to {maxPerS} per second."
+        },
+        {
+          "id": "resWarp",
+          "name": "Warp",
+          "description": "When health drops below {healthFraction%}, the world slows to {worldScale%} for {durationS} s. Cooldown {cooldownS} s."
+        },
+        {
+          "id": "resAvatar",
+          "name": "Resonance Avatar",
+          "description": "After you spend {energy} energy on spells, casting is free for {durationS} s."
+        }
+      ]
     }
   ]
 }

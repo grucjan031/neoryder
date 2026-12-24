@@ -1,0 +1,26 @@
+{
+  "title": "Sala prób perków",
+  "on": "WŁĄCZONY",
+  "off": "wyłączony",
+  "keys": "PageUp / PageDown: perk · Insert: włącz lub wyłącz · Home: wyłącz wszystkie · Delete: przeciwnicy",
+  "active": "Włączone: {n}",
+  "helpPerk": "perk <id>|<ścieżka>|<zakładka>|all — włącz lub wyłącz perki na żywo; bez nazwy: lista",
+  "helpNone": "perk none — wyłącz wszystkie",
+  "helpFoes": "perk foes <dummies|live|crowd|boss|none> — przeciwnicy",
+  "helpHurt": "perk hurt <obrażenia> — zrań gracza",
+  "helpEnergy": "perk energy <wartość> — ustaw energię",
+  "helpFree": "perk free — odnawianie energii i zdrowia: włącz albo wyłącz",
+  "unknown": "Nieznany perk. Dostępne: {ids}",
+  "foes": {
+    "dummies": "manekiny",
+    "live": "żywi wrogowie",
+    "crowd": "tłum",
+    "boss": "boss",
+    "none": "pusto"
+  },
+  "free": "Odnawianie energii i zdrowia: {state}",
+  "enabled": "włączone",
+  "disabled": "wyłączone",
+  "hurt": "Zadano {amount} obrażeń.",
+  "energy": "Energia: {amount}."
+}

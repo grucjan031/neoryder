@@ -24,6 +24,7 @@ import {
 import { gadgetOf, gunSlotsOf } from '../combat/weapons/weaponSlots';
 import type { CoolingPhase } from '../combat/weapons/weapon';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
+import { PerkHud } from './perkHud';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
 import type { Loadout } from '../progression/loadout';
 import { synergyDefinitions } from '../progression/synergies';
@@ -46,6 +47,8 @@ interface HudOptions {
   /** F2-17: drugi przycisk na ekranie śmierci — powrót do wyboru buildu. */
   onChangeBuild?: () => void;
   loadout?: HudLoadout;
+  /** Czy gracza stać na spell o tym koszcie (perki talentów); bez pola: energia ≥ koszt. */
+  affords?(cost: number): boolean;
   /** Liczba fal do napisu „FALA 3 / 12”; bez niej pokazywany jest sam numer. */
   totalWaves?: number;
   waveCaption?(wave: number): string;
@@ -358,6 +361,7 @@ export class Hud {
   private shownAngle = 0;
   private previousFocus: HTMLElement | null = null;
   private readonly runHud: RunHud;
+  private readonly perkHud: PerkHud;
   private disposed = false;
 
   constructor(
@@ -470,7 +474,9 @@ export class Hud {
       actions,
     );
     this.runHud = new RunHud(bus, opts.run);
+    this.perkHud = new PerkHud(bus, opts.playerId);
     this.root.append(
+      this.perkHud.node,
       this.runHud.node,
       this.lowHealth,
       this.damage.node,
@@ -502,6 +508,8 @@ export class Hud {
       }),
       bus.on('health_changed', ({ id, current, max }) => {
         if (id !== opts.playerId) return;
+        // Perk `resBloodCast` płaci zdrowiem, więc od niego też zależy, na co gracza stać.
+        this.refreshDim();
         const ratio = health.update(current, max);
         if (ratio === undefined) return;
         const low = current > 0 && ratio <= LOW_HEALTH;
@@ -704,6 +712,7 @@ export class Hud {
         this.setRemaining(0);
         this.showBanner(text.waveCleared, true);
       }),
+      bus.on('perk_triggered', () => this.refreshDim()),
       bus.on('synergy_triggered', ({ synergy, user }) => {
         if (user !== opts.playerId) return;
         setText(
@@ -885,6 +894,7 @@ export class Hud {
     if (this.disposed) return;
     this.refreshFlashes();
     if (!(dt > 0)) return;
+    this.perkHud.step(dt);
     for (const slot of this.powerSlots) {
       if (slot.active > 0) {
         slot.active = Math.max(0, slot.active - dt);
@@ -1041,9 +1051,13 @@ export class Hud {
     this.refreshDim();
   }
 
+  private affords(cost: number): boolean {
+    return this.opts.affords?.(cost) ?? this.energy >= cost;
+  }
+
   private refreshDim(): void {
     for (const slot of this.powerSlots) {
-      const dim = slot.id !== '' && (this.jammed || this.energy < slot.cost);
+      const dim = slot.id !== '' && (this.jammed || !this.affords(slot.cost));
       slot.node.classList.toggle(
         'hud__power--jammed',
         this.jammed && slot.id !== '',
@@ -1164,6 +1178,7 @@ export class Hud {
     this.changeBuildButton.removeEventListener('click', this.changeBuild);
     this.crosshairTicks.removeEventListener('animationend', this.endFire);
     this.runHud.dispose();
+    this.perkHud.dispose();
     this.denial.dispose();
     this.damage.dispose();
     this.damageDir.dispose();

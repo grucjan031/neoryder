@@ -62,9 +62,9 @@ export class BarrierPower extends SpellPower<BarrierPowerDefinition> {
     );
   }
 
-  protected override activate(): number {
+  protected override activate(strength = 1): number {
     this.blockedShots = 0;
-    this.deploy(this.def.durationS);
+    this.deploy(this.def.durationS * strength);
     this.emitEffect('open', this.center(), { radiusM: this.def.radiusM });
     return 0;
   }
@@ -73,10 +73,6 @@ export class BarrierPower extends SpellPower<BarrierPowerDefinition> {
     const extra = this.def.durationS * strength;
     this.deploy(this.remainingS + extra);
     this.freeTailS += extra;
-  }
-
-  grant(durationS: number): void {
-    this.deploy(durationS);
   }
 
   deploy(durationS: number): void {

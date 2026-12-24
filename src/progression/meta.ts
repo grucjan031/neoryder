@@ -52,8 +52,8 @@ import {
 import { createStarterMetaState, progression } from './progressionSchema';
 import type { ProgressionData, RewardRules } from './progressionSchema';
 import { metaStateSchema } from './metaStateSchema';
-import { talentTrees } from './talentSchema';
-import type { TalentNode, TalentTree } from './talentSchema';
+import { talentIndex } from './talentSchema';
+import type { TalentPlace } from './talentSchema';
 import { threatLevels } from './threatSchema';
 import type { ThreatLevel } from './threatSchema';
 import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
@@ -203,12 +203,10 @@ export function computeRunRewards(
   };
 }
 
-function findTalentNode(id: string): { tree: TalentTree; node: TalentNode } {
-  for (const tree of talentTrees.values()) {
-    const node = tree.nodes.find((candidate) => candidate.id === id);
-    if (node) return { tree, node };
-  }
-  throw new Error(format(copy.unknownTalent, { id }));
+function findTalent(id: string): TalentPlace {
+  const place = talentIndex.get(id);
+  if (!place) throw new Error(format(copy.unknownTalent, { id }));
+  return place;
 }
 
 export interface MetaRules {
@@ -369,11 +367,8 @@ export class MetaManager {
   }
 
   get spentPoints(): number {
-    const costs = new Map<string, number>();
-    for (const tree of talentTrees.values())
-      for (const node of tree.nodes) costs.set(node.id, node.cost);
     return this.current.talents.reduce(
-      (sum, id) => sum + (costs.get(id) ?? 0),
+      (sum, id) => sum + (talentIndex.get(id)?.node.cost ?? 0),
       0,
     );
   }
@@ -382,24 +377,19 @@ export class MetaManager {
     return this.talentPoints - this.spentPoints;
   }
 
-  /** Punkty wydane w drzewku (suma `cost` kupionych węzłów tego drzewka). */
+  /** Punkty wydane w zakładce (suma `cost` kupionych perków). */
   spentInTree(tree: TreeId): number {
-    const nodes = talentTrees.get(tree)?.nodes ?? [];
-    return nodes
-      .filter((node) => this.current.talents.includes(node.id))
-      .reduce((sum, node) => sum + node.cost, 0);
+    return this.current.talents.reduce((sum, id) => {
+      const place = talentIndex.get(id);
+      return sum + (place?.tree.tree === tree ? place.node.cost : 0);
+    }, 0);
   }
 
-  /** Perk z kupionego węzła talentu (np. `dualPrimary` — druga broń główna w slocie 3). */
+  /** Zasada ekwipunku z kupionego perka (np. `dualPrimary` — druga broń główna w slocie 3). */
   hasPerk(perk: TalentPerk): boolean {
-    for (const tree of talentTrees.values())
-      for (const node of tree.nodes)
-        if (
-          node.effects.perks?.includes(perk) &&
-          this.current.talents.includes(node.id)
-        )
-          return true;
-    return false;
+    return this.current.talents.some((id) =>
+      talentIndex.get(id)?.node.effects.perks?.includes(perk),
+    );
   }
 
   get dualPrimary(): boolean {
@@ -444,7 +434,7 @@ export class MetaManager {
       .filter((id) => weaponCategoryOf(id) !== undefined);
   }
 
-  /** Dwa sloty mocy ma każdy; trzeci daje perk `thirdPower` z drzewka Rezonansu. */
+  /** Dwa sloty mocy ma każdy; trzeci daje perk `thirdPower` z zakładki Rezonant. */
   get powerSlots(): number {
     return 2 + (this.hasPerk('thirdPower') ? 1 : 0);
   }
@@ -1275,34 +1265,14 @@ export class MetaManager {
     this.events?.emit('threat_selected', { level });
   }
 
-  /**
-   * Kupuje węzeł talentu: wolne punkty, wszystkie `requires`, próg drzewka
-   * (`tierThresholds[tier - 1]`) i `requiresTreePoints` (punkty wydane w danym drzewku).
-   */
+  /** Kupuje perk: poprzedni w ścieżce musi być kupiony, a wolnych punktów wystarczyć na koszt. */
   buyTalent(id: string): void {
-    const { tree, node } = findTalentNode(id);
+    const { node, previous } = findTalent(id);
     if (this.current.talents.includes(id)) throw new Error(copy.bought);
+    if (previous && !this.current.talents.includes(previous.id))
+      throw new Error(format(copy.prerequisite, { required: previous.name }));
     if (this.freePoints < node.cost)
       throw new Error(format(copy.talentPoints, { cost: node.cost }));
-    for (const required of node.requires)
-      if (!this.current.talents.includes(required))
-        throw new Error(format(copy.prerequisite, { required }));
-    const threshold = tree.tierThresholds[node.tier - 1] ?? 0;
-    if (this.spentInTree(tree.tree) < threshold)
-      throw new Error(
-        format(copy.tier, { threshold, tree: tree.name, tier: node.tier }),
-      );
-    for (const [requiredTree, points] of Object.entries(
-      node.requiresTreePoints ?? {},
-    )) {
-      if (this.spentInTree(requiredTree as TreeId) < points)
-        throw new Error(
-          format(copy.points, {
-            points,
-            tree: talentTrees.get(requiredTree as TreeId)?.name ?? requiredTree,
-          }),
-        );
-    }
     this.current.talents.push(id);
     this.events?.emit('talents_changed', {
       talents: [...this.current.talents],
@@ -1337,9 +1307,9 @@ export class MetaManager {
     this.events?.emit('achievement_unlocked', { id });
   }
 
-  /** Dodaje talent bez kosztu i bez sprawdzania progów (konsola debug). */
+  /** Dodaje talent bez kosztu i bez sprawdzania kolejności (konsola debug). */
   debugGrantTalent(id: string): void {
-    findTalentNode(id);
+    findTalent(id);
     if (this.current.talents.includes(id)) return;
     this.current.talents.push(id);
     this.events?.emit('talents_changed', {

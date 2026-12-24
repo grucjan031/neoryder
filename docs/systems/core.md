@@ -209,7 +209,7 @@ point|null, dir|null, knockback, killed, statuses?}`, `enemy_killed {id, killer|
   `melee_parried {defender, attacker, point}`, `melee_blocked {defender, attacker|null, amount}`, `execute_performed
 {attacker, target, point}`, `enemy_executable {id, ready}`, `enemy_telegraph {id, kind, durationS}`, `enemy_stunned {id, durationS}`,
   `status_applied {target, status, stacks, durationS, source|null}`, `status_expired {target, status}`,
-  `projectile_spawned {id, owner, team}`, `projectile_reflected {id, newOwner}`, `weapon_fired {weapon, owner}`,
+  `projectile_spawned {id, owner, team}`, `projectile_reflected {id, newOwner, previousOwner?}`, `weapon_fired {weapon, owner}`,
   `weapon_switched {owner, weapon, slot}`, `held_item_changed {owner, held, weapon|null}`, `heat_changed {id, current, max, overheated}`,
   `blade_thrown {owner}`, `blade_returned {owner}`, `synergy_triggered {synergy, user}`.
 - Gracz: `health_changed {id, current, max}`, `player_died {id, cause?}`, `player_jumped {id, double}`, `player_landed {id, speed}`,

@@ -7,8 +7,8 @@
     },
     "stations": {
       "talents": {
-        "title": "Terminal drzewek",
-        "description": "Punkty talentów zdobywasz przy awansie. Wydasz je na Ostrze, Rezonans, Strzelca i Hybrydy."
+        "title": "Terminal talentów",
+        "description": "Punkty talentów zdobywasz przy awansie. Wydasz je na perki Rezonanta, Strzelca i Walki wręcz."
       },
       "workshop": {
         "title": "Warsztat",

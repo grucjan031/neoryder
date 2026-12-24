@@ -103,7 +103,35 @@ export class DamageSystem {
 
   unregister(id: EntityId): void {
     this.targets.delete(id);
+    this.lastStands.delete(id);
     this.weakPoints.delete(id);
+  }
+
+  private readonly lastStands = new Map<
+    EntityId,
+    (info: DamageInfo) => boolean
+  >();
+
+  /**
+   * Ostatnia deska ratunku celu: pytana o trafienie, które naprawdę by zabiło (po obronie,
+   * odpornościach i premiach). `true` zostawia celowi 1 punkt zdrowia.
+   */
+  setLastStand(
+    target: EntityId,
+    survives: ((info: DamageInfo) => boolean) | null,
+  ): void {
+    if (survives) this.lastStands.set(target, survives);
+    else this.lastStands.delete(target);
+  }
+
+  /** Mnożnik odporności celu na rodzaj obrażeń z tagów (dane wroga, faza bossa). */
+  resistance(id: EntityId, tags: readonly string[]): number {
+    const scales = this.targets.get(id)?.opts.damageTakenScale;
+    if (!scales) return 1;
+    if (tags.includes('#melee')) return scales.melee ?? 1;
+    if (tags.includes('#power')) return scales.power ?? 1;
+    if (tags.includes('#gun')) return scales.ranged ?? 1;
+    return 1;
   }
 
   health(id: EntityId): Health | undefined {
@@ -191,13 +219,7 @@ export class DamageSystem {
     const unblocked = modifiers.filter((mod) => mod.source !== BLOCK_SOURCE);
     const takenNoBlock = computeStat(1, unblocked);
     const taken = bypassBlock ? takenNoBlock : computeStat(1, modifiers);
-    const scales = entry.opts.damageTakenScale;
-    let scale = 1;
-    if (scales) {
-      if (info.tags.includes('#melee')) scale = scales.melee ?? 1;
-      else if (info.tags.includes('#power')) scale = scales.power ?? 1;
-      else if (info.tags.includes('#gun')) scale = scales.ranged ?? 1;
-    }
+    const scale = this.resistance(target, info.tags);
     const weakMultiplier = this.weakPoints.get(target)?.(info);
     const weak = weakMultiplier !== undefined && weakMultiplier > 0;
     let base =
@@ -221,7 +243,10 @@ export class DamageSystem {
       for (const modifier of this.outgoingModifiers.get(info.source) ?? [])
         base *= modifier(target, info);
     }
-    const dealt = entry.health.apply({ amount: base * taken });
+    let amount = base * taken;
+    if (amount >= entry.health.current && this.lastStands.get(target)?.(info))
+      amount = Math.max(0, entry.health.current - 1);
+    const dealt = entry.health.apply({ amount });
     if (dealt <= 0) return 0;
     const blocked = Math.max(0, base * (takenNoBlock - taken));
 

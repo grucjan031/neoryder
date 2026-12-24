@@ -224,7 +224,11 @@ describe('projectile pool with real Rapier', () => {
     });
     system.reflect(id, player, 'player', spec.dir);
     expect(entities.team(id)).toBe('player');
-    expect(reflected).toHaveBeenCalledExactlyOnceWith({ id, newOwner: player });
+    expect(reflected).toHaveBeenCalledExactlyOnceWith({
+      id,
+      newOwner: player,
+      previousOwner: enemy,
+    });
     system.step(0.1);
     expect(playerHealth.current).toBe(80);
     expect(enemyHealth.current).toBe(80);

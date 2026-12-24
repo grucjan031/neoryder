@@ -260,7 +260,7 @@ test('hub: spojrzenie w zasięgu pokazuje podpowiedź, E otwiera, Esc zamyka bez
   expect(await query(page, 'hubStation')).toBeNull();
   await page.keyboard.press('KeyE');
   await expect(
-    page.getByRole('heading', { name: 'Terminal drzewek' }),
+    page.getByRole('heading', { name: 'Terminal talentów' }),
   ).toBeVisible();
   expect(await query(page, 'hubStation')).toBe('talents');
   await expect(prompt).toBeHidden();

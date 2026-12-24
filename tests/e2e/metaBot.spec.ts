@@ -181,7 +181,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
   }
   await shot('07-warsztat');
 
-  // Terminal drzewek: zakup korzenia (pierwszy dostępny węzeł).
+  // Terminal talentów: zakup pierwszego perka (pierwszy dostępny węzeł).
   await page.keyboard.press('Escape'); // przycisk „Zamknij” bywa pod panelem debug lil-gui
   await command('hub open talents');
   const panel = page.locator('.hub-screen .talents-panel');

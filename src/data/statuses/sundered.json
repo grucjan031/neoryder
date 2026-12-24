@@ -1,0 +1,7 @@
+{
+  "id": "sundered",
+  "name": "Pęknięty pancerz",
+  "tags": [],
+  "maxStacks": 1,
+  "damageTakenPerStack": 0.25
+}

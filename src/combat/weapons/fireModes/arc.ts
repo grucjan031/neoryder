@@ -10,6 +10,7 @@ export function fireArc(
   owner: EntityId,
   deps: WeaponDeps,
   headshotMultiplier: number,
+  damageScale = 1,
 ) {
   const hit = deps.castBeam!(aim.origin, aim.dir, def.rangeM);
   const points = [{ ...aim.origin }, { ...hit.point }];
@@ -32,6 +33,7 @@ export function fireArc(
       source: owner,
       amount:
         def.damage *
+        damageScale *
         (!jump && hit.headshot ? headshotMultiplier : 1) *
         (1 - def.chainFalloff) ** jump *
         (jump ? (chain?.get('damage') ?? 1) : 1),

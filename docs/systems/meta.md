@@ -10,7 +10,7 @@ Stan startowy (`createStarterMetaState`, dane `progression.json.starter`): 0 XP,
 
 ## Poziom i punkty talentów
 
-`levelFromXp(xp, xpToNext)` → `{ level, xpIntoLevel, xpForNext }`. Poziom 1 przy 0 XP; `xpToNext[n - 1]` to XP z poziomu n na n + 1; limit poziomu = `xpToNext.length + 1` = 20. Krzywa (`progression.json.levels.xpToNext`, niemalejąca): 50, 115, 130, 150, 175, 200, 230, 265, 305, 350, 405, 465, 535, 615, 710, 815, 935, 1075, 1240. Na limicie `xpForNext` = `null`, a XP nadal się sumuje. `talentPoints(level) = level - 1`; `freePoints = talentPoints - spentPoints`, gdzie `spentPoints` to suma `cost` kupionych węzłów wg drzewek (nieznany id = 0).
+`levelFromXp(xp, xpToNext)` → `{ level, xpIntoLevel, xpForNext }`. Poziom 1 przy 0 XP; `xpToNext[n - 1]` to XP z poziomu n na n + 1; limit poziomu = `xpToNext.length + 1` = 30. Krzywa (`progression.json.levels.xpToNext`, niemalejąca): 50, 115, 130, 150, 175, 200, 230, 265, 305, 350, 405, 465, 535, 615, 710, 815, 935, 1075, 1240, 1290, 1340, 1390, 1440, 1490, 1540, 1590, 1640, 1690, 1740. Od poziomu 20 każdy kolejny kosztuje tylko o 50 XP więcej, więc ostatnie punkty są osiągalne bez stromej końcówki. Na limicie `xpForNext` = `null`, a XP nadal się sumuje. `talentPoints(level) = level - 1`; `freePoints = talentPoints - spentPoints`, gdzie `spentPoints` to suma `cost` kupionych perków (nieznany id = 0).
 
 ## Nagrody za run
 
@@ -83,17 +83,15 @@ Po każdym rozliczonym runie (zwycięstwo i śmierć; nie misje fabularne i poli
 
 ## Łatki definicji
 
-Format, kolejność i błędy łatek: `docs/systems/patches.md`. Łatki pochodzą z talentów (`effects.patches`) i z modułów broni.
+Format, kolejność i błędy łatek: `docs/systems/patches.md`. Łatki pochodzą z poziomów spelli i z modułów broni.
 
 ## Talenty
 
-Pełny opis (drzewka, progi, lista węzłów, działanie w pokoju): `docs/systems/talents.md`.
+Zakładki, lista perków, działanie w walce i zasady zakupu: `docs/systems/talents.md`.
 
-- `buyTalent(id)`: węzeł istnieje i nie jest kupiony, `freePoints >= cost`, wszystkie `requires` kupione, punkty wydane w drzewku węzła (`spentInTree`) ≥ `tierThresholds[tier - 1]`, każde `requiresTreePoints[drzewko]` spełnione. Błąd to `Error` z polskim komunikatem; sukces emituje `talents_changed`.
-- `resetTalents()`: darmowy, pełny; czyści listę (punkty wracają do puli) i emituje `talents_changed`.
-- `spentInTree(drzewko)`: suma `cost` kupionych węzłów drzewka. `spentPoints` to suma po wszystkich drzewkach (łącznie z hybrydami).
-- `debugGrantTalent(id)`: bez kosztu i bez progów (konsola debug).
-- Talenty zamraża `RunManager.newRun` w `RunState.talents`; w pokoju działają przez `TalentSystem` (`src/progression/talents.ts`).
+- `buyTalent(id)`, `resetTalents()`, `spentInTree(zakładka)`, `debugGrantTalent(id)`: podpisy w `docs/api.md`.
+- Talenty zamraża `RunManager.newRun` w `RunState.talents`, a misja w punkcie kontrolnym.
+- Zapis v13: stare talenty z czterech drzewek znikają, a ich punkty wracają do puli.
 
 ## Zapis i integracja z runem (F4-06)
 

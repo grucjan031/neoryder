@@ -103,7 +103,7 @@ export function registerMetaCommands(
       persist();
       return result;
     });
-  // Zastępuje stację mentora do czasu jej powstania.
+  // Skróty do sprawdzania spelli bez wizyty u mentora (stacja `mentor`).
   powerCommand('buy', '<id> — kup spell za NOX', ([id, ...rest]) => {
     if (!id || rest.length) return null;
     manager.buyPower(id);

@@ -1,329 +1,194 @@
 {
   "tree": "gunner",
   "name": "Strzelec",
-  "tierThresholds": [0, 1, 4, 7],
-  "nodes": [
+  "summary": "Celność, tempo ognia i wybuchy",
+  "paths": [
     {
-      "id": "gunnerGenCooling",
-      "name": "Radiator drugiej generacji",
-      "description": "Łukomiot i granatnik kasetowy wytwarzają o 15% mniej ciepła na strzał.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["gunnerCryoChamber"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:arcCaster",
-            "path": "heatPerShot",
-            "value": 0.85,
-            "op": "mul"
+      "id": "sniper",
+      "name": "Snajper",
+      "summary": "Każdy strzał w głowę się liczy",
+      "perks": [
+        {
+          "id": "gunColdBlood",
+          "name": "Zimna krew",
+          "description": "Strzał w głowę zdejmuje z broni {heatShare%} ciepła tego strzału.",
+          "cost": 1,
+          "params": {
+            "heatShare": 1.5
           },
-          {
-            "target": "weapon:clusterLauncher",
-            "path": "heatPerShot",
-            "value": 0.85,
-            "op": "mul"
+          "effects": {
+            "tags": ["#build_gunner"]
           }
-        ]
-      }
-    },
-    {
-      "id": "gunnerClusterPayload",
-      "name": "Ładunek odłamkowy",
-      "description": "Wybuch główny granatnika kasetowego i jego ładunki zadają o 15% więcej obrażeń.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["gunnerCryoChamber"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:clusterLauncher",
-            "path": "explosionDamage",
-            "value": 1.15,
-            "op": "mul"
-          },
-          {
-            "target": "weapon:clusterLauncher",
-            "path": "cluster.damage",
-            "value": 1.15,
-            "op": "mul"
+        },
+        {
+          "id": "gunWeakSpot",
+          "name": "Słaby punkt",
+          "description": "Strzały w głowę zadają o {damage%} więcej obrażeń.",
+          "cost": 1,
+          "params": {
+            "damage": 0.25
           }
-        ]
-      }
-    },
-    {
-      "id": "gunnerArcRelay",
-      "name": "Przekaźnik łukowy",
-      "description": "Łukomiot trafia 1 dodatkowy cel i szuka następnego celu o 1 m dalej.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["gunnerSniperBeam"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:arcCaster",
-            "path": "chainCount",
-            "value": 1,
-            "op": "add"
-          },
-          {
-            "target": "weapon:arcCaster",
-            "path": "chainRadiusM",
-            "value": 1,
-            "op": "add"
+        },
+        {
+          "id": "gunPierce",
+          "name": "Przebicie",
+          "description": "Pociski przechodzą przez pierwszy cel i ranią następny. Pociski, które same nie przebijają, tracą przy tym {falloff%} obrażeń.",
+          "cost": 2,
+          "params": {
+            "targets": 1,
+            "falloff": 0.3
           }
-        ]
-      }
-    },
-    {
-      "id": "gunnerRoot",
-      "name": "Rdzeń Strzelca",
-      "description": "Odblokowuje styl Strzelca i zmniejsza nagrzewanie wszystkich broni palnych o 15%.",
-      "tier": 1,
-      "cost": 1,
-      "requires": [],
-      "effects": {
-        "tags": ["#build_gunner"],
-        "patches": [
-          {
-            "target": "weapon:blaster",
-            "op": "mul",
-            "path": "heatPerShot",
-            "value": 0.85
-          },
-          {
-            "target": "weapon:pistol",
-            "op": "mul",
-            "path": "heatPerShot",
-            "value": 0.85
-          },
-          {
-            "target": "weapon:rifle",
-            "op": "mul",
-            "path": "heatPerShot",
-            "value": 0.85
-          },
-          {
-            "target": "weapon:scatter",
-            "op": "mul",
-            "path": "heatPerShot",
-            "value": 0.85
-          },
-          {
-            "target": "weapon:sniper",
-            "op": "mul",
-            "path": "heatPerShot",
-            "value": 0.85
-          },
-          {
-            "target": "weapon:emp",
-            "op": "mul",
-            "path": "heatPerShot",
-            "value": 0.85
-          },
-          {
-            "target": "weapon:beam",
-            "op": "mul",
-            "path": "heatPerS",
-            "value": 0.85
+        },
+        {
+          "id": "gunDeadeye",
+          "name": "Martwe oko",
+          "description": "Celowanie przez {chargeS} s bez strzału ładuje strzał krytyczny: +{damage%} obrażeń.",
+          "cost": 2,
+          "params": {
+            "chargeS": 1,
+            "damage": 0.75
           }
-        ]
-      }
-    },
-    {
-      "id": "gunnerDualPrimary",
-      "name": "Podwójny arsenał",
-      "description": "Slot broni podręcznej może zamiast niej przyjąć drugą broń główną, np. karabin i snajperkę naraz.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["gunnerRoot"],
-      "effects": {
-        "perks": ["dualPrimary"]
-      }
-    },
-    {
-      "id": "gunnerScatterChoke",
-      "name": "Rozpraszacz: ciasny czok",
-      "description": "Rozpraszacz wystrzeliwuje o 2 śruciny więcej i zawęża rozrzut o 2°.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["gunnerRoot"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:scatter",
-            "op": "add",
-            "path": "pellets",
-            "value": 2
-          },
-          {
-            "target": "weapon:scatter",
-            "op": "add",
-            "path": "spreadDeg",
-            "value": -2
+        },
+        {
+          "id": "gunDeathMark",
+          "name": "Znak śmierci",
+          "description": "Zabójstwo strzałem w głowę znaczy {targets} najbliższych wrogów w promieniu {rangeM} m: przez {durationS} s dostają o {bonus%} więcej obrażeń.",
+          "cost": 3,
+          "params": {
+            "targets": 3,
+            "rangeM": 18,
+            "durationS": 6,
+            "bonus": 0.2
           }
-        ]
-      }
+        }
+      ]
     },
     {
-      "id": "gunnerRapidCaliber",
-      "name": "Blaster, Pistolet i Karabin: szybki zamek",
-      "description": "Zwiększa szybkostrzelność Blastera, Pistoletu i Karabinu o 20% oraz obrażenia Blastera o 15%.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["gunnerRoot"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:blaster",
-            "op": "mul",
-            "path": "fireRateHz",
-            "value": 1.2
+      "id": "assault",
+      "name": "Szturm",
+      "summary": "Tempo, ciepło i ruch",
+      "perks": [
+        {
+          "id": "gunRapidLock",
+          "name": "Szybki zamek",
+          "description": "Broń palna strzela o {attackSpeed%} szybciej.",
+          "cost": 1,
+          "params": {
+            "attackSpeed": 0.12
           },
-          {
-            "target": "weapon:pistol",
-            "op": "mul",
-            "path": "fireRateHz",
-            "value": 1.2
-          },
-          {
-            "target": "weapon:rifle",
-            "op": "mul",
-            "path": "fireRateHz",
-            "value": 1.2
-          },
-          {
-            "target": "weapon:blaster",
-            "op": "mul",
-            "path": "damage",
-            "value": 1.15
+          "effects": {
+            "tags": ["#build_gunner"]
           }
-        ]
-      }
-    },
-    {
-      "id": "gunnerCryoChamber",
-      "name": "Komora kriogeniczna",
-      "description": "Zwiększa pojemność cieplną broni o 25 pkt oraz tempo chłodzenia o 20%.",
-      "tier": 2,
-      "cost": 1,
-      "requires": ["gunnerRoot"],
-      "effects": {
-        "modifiers": [
-          { "stat": "heatCapacity", "type": "flat", "value": 25 },
-          { "stat": "coolingRate", "type": "percent", "value": 0.2 }
-        ]
-      }
-    },
-    {
-      "id": "gunnerSniperBeam",
-      "name": "Snajperka i Laser ciągły: przebicie",
-      "description": "Snajperka: +1 przebity cel, spadek obrażeń na cel mniejszy o 10 punktów procentowych. Laser ciągły: +4 m zasięgu.",
-      "tier": 3,
-      "cost": 2,
-      "requires": ["gunnerRapidCaliber"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:sniper",
-            "op": "add",
-            "path": "pierceCount",
-            "value": 1
-          },
-          {
-            "target": "weapon:sniper",
-            "op": "add",
-            "path": "pierceFalloff",
-            "value": -0.1
-          },
-          { "target": "weapon:beam", "op": "add", "path": "rangeM", "value": 4 }
-        ]
-      }
-    },
-    {
-      "id": "gunnerEmpIncendiary",
-      "name": "Granat EMP: wyładowanie wtórne",
-      "description": "Granat EMP: promień +1,5 m, +1 ładunek Przeciążenia. Na start wyprawy: +35 Kredytów.",
-      "tier": 3,
-      "cost": 2,
-      "requires": ["gunnerScatterChoke"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:emp",
-            "op": "add",
-            "path": "radiusM",
-            "value": 1.5
-          },
-          {
-            "target": "weapon:emp",
-            "op": "add",
-            "path": "statuses.0.stacks",
-            "value": 1
+        },
+        {
+          "id": "gunDualPrimary",
+          "name": "Podwójny arsenał",
+          "description": "Slot broni podręcznej przyjmuje drugą broń główną.",
+          "cost": 1,
+          "effects": {
+            "perks": ["dualPrimary"]
           }
-        ],
-        "runStart": { "credits": 35 }
-      }
+        },
+        {
+          "id": "gunRunCool",
+          "name": "W biegu",
+          "description": "Doskok zrzuca {heatShare%} pojemności cieplnej broni.",
+          "cost": 2,
+          "params": {
+            "heatShare": 0.3
+          }
+        },
+        {
+          "id": "gunHotBarrel",
+          "name": "Gorąca lufa",
+          "description": "Im cieplejsza broń, tym mocniejsza: do +{damage%} obrażeń przy pełnym cieple.",
+          "cost": 2,
+          "params": {
+            "damage": 0.3
+          }
+        },
+        {
+          "id": "gunOverdrive",
+          "name": "Kontrolowane przegrzanie",
+          "description": "Zamiast blokady po przegrzaniu strzelasz {durationS} s bez nagrzewania, a broń schodzi do {endHeat%} ciepła. Odnowienie {cooldownS} s.",
+          "cost": 3,
+          "params": {
+            "durationS": 3,
+            "endHeat": 0.5,
+            "cooldownS": 12
+          }
+        }
+      ]
     },
     {
-      "id": "gunnerIncendiaryRounds",
-      "name": "Pistolet i Karabin: amunicja termiczna",
-      "description": "Pistolet i Karabin podpalają na 3 s. Zabójstwo bronią palną usuwa 25 ciepła; odnowienie 1 s.",
-      "tier": 4,
-      "cost": 3,
-      "requires": ["gunnerSniperBeam"],
-      "effects": {
-        "patches": [
-          {
-            "target": "weapon:pistol",
-            "op": "set",
-            "path": "statuses",
-            "value": [{ "id": "burning", "durationS": 3, "stacks": 1 }]
+      "id": "sapper",
+      "name": "Saper",
+      "summary": "Ogień, iskry i wybuchy",
+      "perks": [
+        {
+          "id": "gunShrapnel",
+          "name": "Odłamki",
+          "description": "Twoje wybuchy mają o {radius%} większy promień i zadają o {damage%} więcej obrażeń.",
+          "cost": 1,
+          "params": {
+            "radius": 0.3,
+            "damage": 0.2
           },
-          {
-            "target": "weapon:rifle",
-            "op": "set",
-            "path": "statuses",
-            "value": [{ "id": "burning", "durationS": 3, "stacks": 1 }]
-          }
-        ],
-        "triggers": [
-          {
-            "when": { "event": "enemy_killed", "tagsAny": ["#gun"] },
-            "effects": [{ "kind": "cool_weapon", "amount": 25 }],
-            "cooldownS": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "gunnerHeadhunter",
-      "name": "Zimna precyzja",
-      "description": "Stale +12% obrażeń i +15 maks. zdrowia. Trafienie bronią palną: +25% chłodzenia na 3 s; odnowienie 2 s.",
-      "tier": 4,
-      "cost": 3,
-      "requires": ["gunnerCryoChamber"],
-      "effects": {
-        "modifiers": [
-          { "stat": "damage", "type": "percent", "value": 0.12 },
-          { "stat": "maxHealth", "type": "flat", "value": 15 }
-        ],
-        "triggers": [
-          {
-            "when": { "event": "damage_dealt", "tagsAny": ["#gun"] },
-            "effects": [
+          "effects": {
+            "tags": ["#build_gunner"],
+            "modifiers": [
               {
-                "kind": "stat_modifier_timed",
-                "stat": "coolingRate",
+                "stat": "explosionRadius",
                 "type": "percent",
-                "value": 0.25,
-                "durationS": 3
+                "param": "radius"
               }
-            ],
-            "cooldownS": 2
+            ]
           }
-        ]
-      }
+        },
+        {
+          "id": "gunThermal",
+          "name": "Amunicja termiczna",
+          "description": "Trafienie z broni palnej podpala cel na {durationS} s.",
+          "cost": 1,
+          "params": {
+            "durationS": 2.5
+          }
+        },
+        {
+          "id": "gunArcRelay",
+          "name": "Przekaźnik",
+          "description": "Trafienie z broni w płonący cel razi najbliższego wroga w promieniu {rangeM} m za {damage%} zadanych obrażeń.",
+          "cost": 2,
+          "params": {
+            "damage": 0.45,
+            "rangeM": 7,
+            "cooldownS": 0.4
+          }
+        },
+        {
+          "id": "gunChainReaction",
+          "name": "Reakcja łańcuchowa",
+          "description": "Płonący wróg po śmierci wybucha: {damage} obrażeń w promieniu {radiusM} m i podpalenie na {burnS} s.",
+          "cost": 2,
+          "params": {
+            "damage": 40,
+            "radiusM": 4,
+            "burnS": 3,
+            "delayS": 0.15
+          }
+        },
+        {
+          "id": "gunSparkArsenal",
+          "name": "Arsenał Iskry",
+          "description": "Co {kills}. zabójstwo z broni ładuje strzał wybuchowy: {damage} obrażeń w promieniu {radiusM} m.",
+          "cost": 3,
+          "params": {
+            "kills": 4,
+            "damage": 70,
+            "radiusM": 4
+          }
+        }
+      ]
     }
   ]
 }

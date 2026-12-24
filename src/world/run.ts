@@ -293,11 +293,14 @@ export class RunManager {
     const loadout = options.loadout ?? loadoutDefinitions.get(loadoutId);
     if (!loadout) throw new Error(`Nieznany ekwipunek: ${loadoutId}`);
     const talents = [...new Set(options.talents ?? [])];
-    const resolvedTalents = resolveTalents(talents);
     const baseMaxHealth = options.baseMaxHealth ?? this.initialHp;
-    const healthStats = new Stats({ maxHealth: baseMaxHealth });
-    for (const modifier of resolvedTalents.modifiers)
-      if (modifier.stat === 'maxHealth') healthStats.add(modifier);
+    // Run zaczyna się z pełnym zdrowiem i energią, liczonymi z talentami.
+    const startStats = new Stats({
+      maxHealth: baseMaxHealth,
+      maxEnergy: this.initialEnergy,
+    });
+    for (const modifier of resolveTalents(talents).modifiers)
+      startStats.add(modifier);
     const squad: SquadMemberState[] = [...new Set(options.squad ?? [])].flatMap(
       (id) => {
         const definition = allyDefinitions.get(id);
@@ -341,9 +344,9 @@ export class RunManager {
       map,
       currentNodeId: null,
       visited: [],
-      hp: healthStats.get('maxHealth'),
-      energy: this.initialEnergy,
-      credits: resolvedTalents.runStartCredits,
+      hp: startStats.get('maxHealth'),
+      energy: startStats.get('maxEnergy'),
+      credits: 0,
       ...(squad.length ? { squad } : {}),
       implants: [],
       stats: {
