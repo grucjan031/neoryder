@@ -7339,5 +7339,35 @@
     "subject": "lettering exactly 'KOTŁOWNIA' in amber neon with a valve wheel outline",
     "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'KOTŁOWNIA' in amber neon with a valve wheel outline. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
     "set": "run30"
+  },
+  {
+    "id": "screen_run30",
+    "category": "screens",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”",
+    "subject": "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
+  },
+  {
+    "id": "run30_holo_zuraw",
+    "category": "holo",
+    "width": 1024,
+    "height": 768,
+    "description": "Hologram: żuraw wzlatujący z pary",
+    "subject": "Hologram: żuraw wzlatujący z pary",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
+  },
+  {
+    "id": "run30_holo_herbata",
+    "category": "holo",
+    "width": 512,
+    "height": 1024,
+    "description": "Hologram: karta herbat",
+    "subject": "Hologram: karta herbat",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
   }
 ]

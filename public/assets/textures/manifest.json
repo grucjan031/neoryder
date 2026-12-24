@@ -7578,5 +7578,35 @@
     "dominantColor": "#fefbe3",
     "description": "Szyld kotłowni",
     "bytes": 91488
+  },
+  {
+    "id": "screen_run30",
+    "category": "screens",
+    "path": "screens/screen_run30.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”",
+    "bytes": 164262
+  },
+  {
+    "id": "run30_holo_zuraw",
+    "category": "holo",
+    "path": "holo/run30_holo_zuraw.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#0b1a49",
+    "description": "Hologram: żuraw wzlatujący z pary",
+    "bytes": 100182
+  },
+  {
+    "id": "run30_holo_herbata",
+    "category": "holo",
+    "path": "holo/run30_holo_herbata.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#271600",
+    "description": "Hologram: karta herbat",
+    "bytes": 37516
   }
 ]
