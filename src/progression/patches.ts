@@ -4,6 +4,7 @@ import { repairBladeLoadout } from './loadout';
 import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import { powerDefinitions, powerSchema } from '../combat/powers/registry';
 import type { PowerDefinition } from '../combat/powers/registry';
+import type { PowerLevel, PowerLevels } from '../combat/powers/powerSchema';
 import {
   weaponDefinitions,
   weaponSchema,
@@ -184,13 +185,31 @@ function resolveOne<T extends object>(
   );
 }
 
+/** Definicja mocy na danym poziomie; poziom 1 to ten sam obiekt co w danych. */
+export function powerAtLevel(id: string, level: PowerLevel): PowerDefinition {
+  const definition = powerDefinitions.get(id);
+  if (!definition) throw new Error(`Nieznany ekwipunek: ${id}`);
+  const target = `power:${id}` as const;
+  return applyPatches(
+    definition,
+    powerSchema,
+    (definition.levels?.[level - 1]?.patches ?? []).map((patch) => ({
+      ...patch,
+      target,
+    })),
+    `${target} poziom ${level}`,
+  );
+}
+
 /**
  * Definicje ekwipunku z globalnych map plus łatki (kolejność łatek zgodnie z tablicą).
+ * Kolejność mocy: definicja, poziom spella, dopiero potem łatki talentów.
  * Łatki na przedmioty spoza ekwipunku są pomijane; nieznany prefiks celu to błąd.
  */
 export function resolveLoadout(
   input: Loadout,
   patches: readonly DefinitionPatch[],
+  powerLevels: PowerLevels = {},
 ): ResolvedLoadout {
   for (const patch of patches) splitTarget(patch);
   const loadout = repairBladeLoadout(input);
@@ -206,8 +225,14 @@ export function resolveLoadout(
     weapons: loadout.weapons.map((id) =>
       resolveOne('weapon', id, weaponDefinitions, weaponSchema, patches),
     ),
-    powers: loadout.powers.map((id) =>
-      resolveOne('power', id, powerDefinitions, powerSchema, patches),
-    ),
+    powers: loadout.powers.map((id) => {
+      const target = `power:${id}`;
+      return applyPatches(
+        powerAtLevel(id, powerLevels[id] ?? 1),
+        powerSchema,
+        patches.filter((patch) => patch.target === target),
+        target,
+      );
+    }),
   };
 }

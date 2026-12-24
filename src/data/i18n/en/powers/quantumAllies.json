@@ -1,0 +1,15 @@
+{
+  "name": "Quantum Allies",
+  "summary": "Resonants from other worlds charge the enemies you mark.",
+  "levels": [
+    {
+      "description": "Calls 3 Resonants for 3 s. Each charge deals 32 damage."
+    },
+    {
+      "description": "Calls 4 Resonants, and each breaks apart at the end in a wave for 30 damage."
+    },
+    {
+      "description": "Calls 5 Resonants for 4 s. They charge more often for 40 damage, and the final wave deals 45 and stuns for 0.8 s."
+    }
+  ]
+}

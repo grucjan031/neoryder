@@ -18,6 +18,7 @@ import type { GrabBeam } from '../combat/powers/grab';
 import type { Tuning } from '../core/tuning';
 import { frameStep } from './frameClock';
 import { getLiteFx } from './fxMode';
+import { WarmShow } from './warmShow';
 
 const UP = new Vector3(0, 1, 0);
 
@@ -90,6 +91,7 @@ export class GrabRenderer {
     toneMapped: false,
   });
   private readonly orb = new Mesh(this.orbGeometry, this.orbMaterial);
+  private readonly warm = new WarmShow();
   private time = 0;
 
   constructor(private readonly tuning: Tuning) {
@@ -111,6 +113,7 @@ export class GrabRenderer {
       mesh.renderOrder = 18;
       this.line.add(mesh);
     }
+    if (!getLiteFx()) this.warm.show(this.root);
   }
 
   /** Zegar animacji: czas klatki (s), nie zegar ścienny. */
@@ -123,6 +126,10 @@ export class GrabRenderer {
     alpha: number,
     camera?: Camera,
   ): void {
+    if (this.warm.active) {
+      if (this.time <= 0) return;
+      this.warm.hide();
+    }
     this.line.visible = beam !== null;
     if (!beam) return;
     const t = this.tuning.vfx;

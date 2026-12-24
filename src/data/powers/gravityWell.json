@@ -1,0 +1,75 @@
+{
+  "id": "gravityWell",
+  "name": "Studnia grawitacyjna",
+  "summary": "Ściąga wrogów w jeden punkt i miażdży ich.",
+  "icon": "powers/gravityWell",
+  "kind": "gravityWell",
+  "cost": 45,
+  "cooldownS": 13,
+  "durationS": 2.6,
+  "rangeM": 16,
+  "radiusM": 5,
+  "pull": 5,
+  "tickHz": 8,
+  "crushDps": 22,
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Przez 2,6 s ściąga wrogów z promienia 5 m i zadaje 22 obrażenia na sekundę.",
+      "patches": []
+    },
+    {
+      "description": "Promień 6 m. Na końcu studnia zapada się i wybucha za 55 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "radiusM",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "collapse",
+          "value": {
+            "radiusM": 3.5,
+            "damage": 55,
+            "knockback": 12
+          }
+        }
+      ]
+    },
+    {
+      "description": "Promień 7 m przez 3,4 s. Pochłania wrogie pociski, a każdy wzmacnia zapaść (80 obrażeń) o 8.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "radiusM",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 0.8
+        },
+        {
+          "op": "add",
+          "path": "crushDps",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "collapse",
+          "value": {
+            "radiusM": 4.5,
+            "damage": 80,
+            "knockback": 15
+          }
+        },
+        {
+          "op": "set",
+          "path": "swallowDamage",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bleeding",
+  "name": "Krwawienie",
+  "tags": ["#bleeding"],
+  "maxStacks": 5,
+  "tick": {
+    "intervalS": 0.5,
+    "damage": 1.5
+  }
+}

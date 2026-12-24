@@ -3,7 +3,10 @@ import { DamageSystem, Health, Hurtboxes } from '../../src/combat/damage';
 import { BarrierPower } from '../../src/combat/powers/barrier';
 import { PlayerEnergy } from '../../src/combat/powers/energy';
 import type { PowerInput } from '../../src/combat/powers/power';
-import { createPower, loadPower } from '../../src/combat/powers/registry';
+import {
+  createPowerFromDefinition,
+  loadPower,
+} from '../../src/combat/powers/registry';
 import { ProjectileSystem } from '../../src/combat/weapons/projectiles';
 import { EntityRegistry } from '../../src/core/entities';
 import { EventBus } from '../../src/core/events';
@@ -11,7 +14,7 @@ import type { Vec3 } from '../../src/core/math';
 import { SIM_DT } from '../../src/core/loop';
 import { Stats } from '../../src/core/stats';
 import { tuning } from '../../src/core/tuning';
-import data from '../../src/data/powers/barrier.json';
+import raw from '../../src/data/powers/barrier.json';
 import {
   CollisionGroup,
   initPhysics,
@@ -19,6 +22,14 @@ import {
 } from '../../src/physics';
 import { BarrierRenderer } from '../../src/render/barrierRenderer';
 
+/** Łuk z płatnym odbiciem: warianty danych, których nie używa dzisiejsza kopuła. */
+const data = {
+  ...raw,
+  durationS: 2,
+  arcDeg: 160,
+  reflect: true,
+  costPerReflect: 5,
+};
 const idle: PowerInput = { pressed: false, held: false, released: false };
 const press: PowerInput = { ...idle, pressed: true, held: true };
 let rapier: Awaited<ReturnType<typeof initPhysics>>;
@@ -78,7 +89,7 @@ function setup(shooterPos: Vec3 = { x: 2, y: 1, z: -6 }) {
     };
   });
   let targets = [{ id: shooter.id, position: shooterPos }];
-  const power = createPower('barrier', {
+  const power = createPowerFromDefinition(loadPower(data), {
     owner: player.id,
     bus,
     damage,
@@ -209,7 +220,6 @@ describe('Bariera — rzeczywiste pociski Rapier', () => {
   it('waliduje dane i odbija z przodu do strzelca jako pocisk gracza, pobierając energię', () => {
     const c = setup();
     expect(c.power).toBeInstanceOf(BarrierPower);
-    expect(c.power.def).toEqual(data);
     for (const patch of [
       { arcDeg: 0 },
       { arcDeg: 361 },
@@ -220,7 +230,7 @@ describe('Bariera — rzeczywiste pociski Rapier', () => {
     c.power.step(SIM_DT, press);
     expect(c.energy.current).toBe(100 - data.cost);
     const id = c.fire();
-    c.run(0.7);
+    while (c.reflected.mock.calls.length === 0) c.run(SIM_DT);
     expect(c.reflected).toHaveBeenCalledExactlyOnceWith({
       id,
       newOwner: c.player.id,
@@ -341,7 +351,7 @@ describe('Bariera — rzeczywiste pociski Rapier', () => {
     expect(c.reflected).toHaveBeenCalledTimes(1);
   });
 
-  it('renderer czyta stan, pokazuje cyjanowy płat i błysk, znika przy końcu', () => {
+  it('renderer czyta stan, rozkłada kopułę wokół gracza, faluje po trafieniu i gaśnie', () => {
     const c = setup();
     const renderer = new BarrierRenderer(tuning);
     cleanup.push(() => renderer.dispose());
@@ -358,20 +368,28 @@ describe('Bariera — rzeczywiste pociski Rapier', () => {
     renderer.render(c.power, pose);
     expect(renderer.root.visible).toBe(true);
     const mesh = renderer.root.children[0] as import('three').Mesh<
-      import('three').CylinderGeometry,
-      import('three').MeshBasicMaterial
+      import('three').SphereGeometry,
+      import('three').ShaderMaterial
     >;
-    expect(mesh.material.color.getHexString()).toBe('00e5ff');
-    expect(mesh.material.opacity).toBe(tuning.vfx.barrierOpacity);
+    expect(mesh.scale.x).toBe(data.radiusM);
+    expect(renderer.root.position.y).toBeCloseTo(
+      1 - tuning.player.eyeHeight + tuning.player.capsuleHeight / 2,
+    );
+    const ripples = mesh.material.uniforms.uRipples!
+      .value as import('three').Vector4[];
+    expect(ripples.every(({ w }) => w === 0)).toBe(true);
     c.fire();
     c.run(0.7);
     const flash = c.power.reflectionFlashS;
     renderer.render(c.power, pose);
-    expect(mesh.material.opacity).toBeGreaterThan(tuning.vfx.barrierOpacity);
+    expect(ripples[0]!.w).toBeGreaterThan(0);
     renderer.render(c.power, pose);
     expect(c.power.reflectionFlashS).toBe(flash);
     c.power.reset();
-    renderer.render(c.power, pose);
+    for (let i = 0; i < 30; i++) {
+      renderer.advance(1 / 60);
+      renderer.render(c.power, pose);
+    }
     expect(renderer.root.visible).toBe(false);
   });
 });

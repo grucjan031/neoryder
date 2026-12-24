@@ -1,0 +1,240 @@
+{
+  "push": {
+    "price": 0,
+    "minLevel": 1,
+    "upgrades": [
+      {
+        "price": 80,
+        "minLevel": 1
+      },
+      {
+        "price": 220,
+        "minLevel": 4
+      }
+    ]
+  },
+  "grab": {
+    "price": 80,
+    "minLevel": 1,
+    "upgrades": [
+      {
+        "price": 80,
+        "minLevel": 2
+      },
+      {
+        "price": 220,
+        "minLevel": 5
+      }
+    ]
+  },
+  "shockwave": {
+    "price": 100,
+    "minLevel": 2,
+    "upgrades": [
+      {
+        "price": 120,
+        "minLevel": 4
+      },
+      {
+        "price": 280,
+        "minLevel": 7
+      }
+    ]
+  },
+  "stun": {
+    "price": 120,
+    "minLevel": 2,
+    "upgrades": [
+      {
+        "price": 120,
+        "minLevel": 4
+      },
+      {
+        "price": 280,
+        "minLevel": 7
+      }
+    ]
+  },
+  "chain": {
+    "price": 140,
+    "minLevel": 3,
+    "upgrades": [
+      {
+        "price": 140,
+        "minLevel": 5
+      },
+      {
+        "price": 320,
+        "minLevel": 8
+      }
+    ]
+  },
+  "fireball": {
+    "price": 160,
+    "minLevel": 3,
+    "upgrades": [
+      {
+        "price": 160,
+        "minLevel": 5
+      },
+      {
+        "price": 360,
+        "minLevel": 8
+      }
+    ]
+  },
+  "spectralDaggers": {
+    "price": 180,
+    "minLevel": 4,
+    "upgrades": [
+      {
+        "price": 160,
+        "minLevel": 6
+      },
+      {
+        "price": 360,
+        "minLevel": 9
+      }
+    ]
+  },
+  "barrier": {
+    "price": 180,
+    "minLevel": 4,
+    "upgrades": [
+      {
+        "price": 180,
+        "minLevel": 6
+      },
+      {
+        "price": 400,
+        "minLevel": 9
+      }
+    ]
+  },
+  "phaseStep": {
+    "price": 200,
+    "minLevel": 5,
+    "upgrades": [
+      {
+        "price": 180,
+        "minLevel": 7
+      },
+      {
+        "price": 400,
+        "minLevel": 10
+      }
+    ]
+  },
+  "heal": {
+    "price": 240,
+    "minLevel": 6,
+    "upgrades": [
+      {
+        "price": 220,
+        "minLevel": 8
+      },
+      {
+        "price": 480,
+        "minLevel": 11
+      }
+    ]
+  },
+  "spectralArmor": {
+    "price": 240,
+    "minLevel": 6,
+    "upgrades": [
+      {
+        "price": 200,
+        "minLevel": 8
+      },
+      {
+        "price": 440,
+        "minLevel": 11
+      }
+    ]
+  },
+  "focus": {
+    "price": 300,
+    "minLevel": 7,
+    "upgrades": [
+      {
+        "price": 220,
+        "minLevel": 9
+      },
+      {
+        "price": 480,
+        "minLevel": 12
+      }
+    ]
+  },
+  "soulBind": {
+    "price": 320,
+    "minLevel": 8,
+    "upgrades": [
+      {
+        "price": 240,
+        "minLevel": 10
+      },
+      {
+        "price": 520,
+        "minLevel": 13
+      }
+    ]
+  },
+  "spectralWolf": {
+    "price": 420,
+    "minLevel": 10,
+    "upgrades": [
+      {
+        "price": 300,
+        "minLevel": 12
+      },
+      {
+        "price": 650,
+        "minLevel": 15
+      }
+    ]
+  },
+  "gravityWell": {
+    "price": 460,
+    "minLevel": 11,
+    "upgrades": [
+      {
+        "price": 320,
+        "minLevel": 13
+      },
+      {
+        "price": 700,
+        "minLevel": 16
+      }
+    ]
+  },
+  "timeRewind": {
+    "price": 520,
+    "minLevel": 12,
+    "upgrades": [
+      {
+        "price": 350,
+        "minLevel": 14
+      },
+      {
+        "price": 750,
+        "minLevel": 17
+      }
+    ]
+  },
+  "quantumAllies": {
+    "price": 560,
+    "minLevel": 13,
+    "upgrades": [
+      {
+        "price": 380,
+        "minLevel": 15
+      },
+      {
+        "price": 800,
+        "minLevel": 18
+      }
+    ]
+  }
+}

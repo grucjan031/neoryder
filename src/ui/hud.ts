@@ -1,3 +1,7 @@
+import { POWER_ACTIONS } from '../combat/powers/slots';
+import type { PowerLevels } from '../combat/powers/powerSchema';
+import { powerAtLevel } from '../progression/patches';
+import { createPowerIcon } from './powerIcon';
 import type { EntityId, EventBus } from '../core/events';
 import { loadSettings } from '../core/save';
 import { playUiSound } from '../audio/uiSounds';
@@ -25,7 +29,10 @@ import type { Loadout } from '../progression/loadout';
 import { synergyDefinitions } from '../progression/synergies';
 import { echo } from '../progression/coreDefinitions';
 
-type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'>;
+export type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'> & {
+  /** Poziomy spelli z runu; brak = 1. */
+  powerLevels?: PowerLevels;
+};
 
 interface HudOptions {
   sectorId?: string;
@@ -329,6 +336,10 @@ export class Hud {
     cost: number;
     total: number;
     remaining: number;
+    /** Czas działania efektu (tarcza, wilk, pancerz); 0 = nie działa. */
+    active: number;
+    activeTotal: number;
+    paused: boolean;
     cd: string;
     node: HTMLElement;
     value: HTMLElement;
@@ -576,6 +587,24 @@ export class Hud {
           this.showCooldown(slot);
         }
       }),
+      bus.on('power_active', ({ user, power, remainingS }) => {
+        if (user !== opts.playerId) return;
+        for (const slot of this.powerSlots) {
+          if (slot.id !== power) continue;
+          slot.activeTotal =
+            remainingS > slot.active ? remainingS : slot.activeTotal;
+          slot.active = remainingS;
+          this.showCooldown(slot);
+        }
+      }),
+      bus.on('power_cooldown_paused', ({ user, power, paused }) => {
+        if (user !== opts.playerId) return;
+        for (const slot of this.powerSlots) {
+          if (slot.id !== power) continue;
+          slot.paused = paused;
+          this.showCooldown(slot);
+        }
+      }),
       // F2-09: Chwyt nie ma odnowienia w trakcie trzymania; odnowienie pokaże power_cooldown po puszczeniu.
       bus.on('power_used', ({ user, power }) => {
         if (user !== opts.playerId) return;
@@ -585,6 +614,7 @@ export class Hud {
           slot.remaining = 0;
           this.setCooldownFill(slot, 0);
           setText(slot.value, text.holding);
+          slot.node.dataset.state = 'holding';
         }
       }),
       bus.on('power_denied', ({ user, power, reason }) => {
@@ -597,6 +627,8 @@ export class Hud {
             jammed: text.jammed,
             too_heavy: text.tooHeavy,
             out_of_range: text.outOfRange,
+            full_health: text.fullHealth,
+            no_space: text.noSpace,
           }[reason],
         );
         this.denial.show();
@@ -764,20 +796,37 @@ export class Hud {
     this.slots.hidden = this.slotCount <= 1;
     this.activeSlot = -1;
     this.setActiveSlot(0);
-    for (const [index, key] of ['power', 'power2'].entries()) {
-      const def = powerDefinitions.get(loadout.powers[index] ?? '');
+    for (const [index, key] of POWER_ACTIONS.entries()) {
+      const id = loadout.powers[index] ?? '';
+      // Trzeci slot pojawia się dopiero z perkiem, więc pusty nie zajmuje miejsca.
+      if (index === 2 && !id) continue;
+      const level = loadout.powerLevels?.[id] ?? 1;
+      const def = powerDefinitions.has(id)
+        ? powerAtLevel(id, level)
+        : undefined;
       const node = element('div', 'hud__power');
       if (!def) node.classList.add('hud__power--empty');
       const value = element('span', 'hud__power-cooldown', '');
       const denial = createFlash('hud__power-denial');
       node.append(
         element('span', 'hud__power-face'),
+        ...(def ? [createPowerIcon(def.id, 'hud__power-icon')] : []),
         setInputGlyph(element('kbd', 'hud__power-key'), key),
         element('span', 'hud__power-name', def?.name ?? text.empty),
         element('span', 'hud__power-jammed', text.jammed),
         value,
         denial.node,
       );
+      if (def) {
+        const pips = element('span', 'hud__power-level');
+        pips.setAttribute(
+          'aria-label',
+          text.powerLevel.replace('{n}', String(level)),
+        );
+        for (let i = 1; i <= 3; i++)
+          pips.append(element('i', i <= level ? 'is-on' : ''));
+        node.append(pips);
+      }
       node.style.setProperty('--cd', '0');
       this.powers.append(node);
       this.powerSlots.push({
@@ -785,6 +834,9 @@ export class Hud {
         cost: def?.cost ?? 0,
         total: 0,
         remaining: 0,
+        active: 0,
+        activeTotal: 0,
+        paused: false,
         cd: '0',
         node,
         value,
@@ -834,7 +886,11 @@ export class Hud {
     this.refreshFlashes();
     if (!(dt > 0)) return;
     for (const slot of this.powerSlots) {
-      if (!(slot.remaining > 0)) continue;
+      if (slot.active > 0) {
+        slot.active = Math.max(0, slot.active - dt);
+        this.showCooldown(slot);
+      }
+      if (!(slot.remaining > 0) || slot.paused) continue;
       slot.remaining = Math.max(0, slot.remaining - dt);
       if (slot.remaining < Number.EPSILON * 16) slot.remaining = 0;
       this.showCooldown(slot);
@@ -1018,10 +1074,31 @@ export class Hud {
   }
 
   private showCooldown(slot: (typeof this.powerSlots)[number]): void {
-    setText(
-      slot.value,
-      slot.remaining > 0 ? `${slot.remaining.toFixed(1)} ${text.seconds}` : '',
-    );
+    // Działający efekt ma pierwszeństwo przed odnowieniem: gracz pyta najpierw, ile jeszcze ma osłony.
+    const active = slot.active > 0;
+    const shown = active ? slot.active : slot.remaining;
+    setText(slot.value, shown > 0 ? `${shown.toFixed(1)} ${text.seconds}` : '');
+    const state = active
+      ? 'active'
+      : slot.remaining <= 0
+        ? 'ready'
+        : slot.paused
+          ? 'paused'
+          : 'cooling';
+    if (slot.node.dataset.state !== state) {
+      slot.node.dataset.state = state;
+      slot.node.title =
+        state === 'active'
+          ? text.powerActive
+          : state === 'paused'
+            ? text.powerPaused
+            : '';
+    }
+    if (active)
+      slot.node.style.setProperty(
+        '--active',
+        (slot.active / Math.max(slot.activeTotal, 1e-6)).toFixed(2),
+      );
     this.setCooldownFill(
       slot,
       slot.remaining > 0 && slot.total > 0

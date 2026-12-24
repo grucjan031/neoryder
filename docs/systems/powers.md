@@ -1,19 +1,68 @@
-# Rezonans — moce i energia (F1 #11, F2-05–09)
+# Rezonans — spelle i energia
 
 Właściciel: Moce. Kod: `src/combat/powers/`, dane: `src/data/powers/*.json`, sceny: `?scene=push-test` (dwa sloty, ściana, `StatusSystem`, łuki błyskawicy) i `?scene=melee-test` (Pchnięcie z F1).
 
 ## Rejestr i wspólna baza
 
-- `powerSchema.ts`: `powerSchema` to unia zod po `kind` (`cone`, `chain`, `focus`, `barrier`, `grab`). `registry.ts` eksportuje schemat i typ `PowerDefinition`; ładuje wszystkie `src/data/powers/*.json` przez `import.meta.glob` i waliduje je przy starcie. Nieznany `kind`, błędne parametry i powtórzone `id` kończą się błędem.
+- `powerSchema.ts`: `powerSchema` to unia zod po `kind` (17 mocy, 16 rodzajów: `push` i `shockwave` dzielą `cone`). `registry.ts` eksportuje schemat i typ `PowerDefinition`; ładuje wszystkie `src/data/powers/*.json` przez `import.meta.glob` i waliduje je przy starcie. Nieznany `kind`, błędne parametry i powtórzone `id` kończą się błędem.
 - `registerPowerKind(kind, factory)` rejestruje mechanizm raz; ponowna rejestracja tego samego rodzaju kończy się błędem. `createPower(id, deps)` tworzy osobny stan mocy przez fabrykę, a nieznane `id` zgłasza błędem. Nowy wariant istniejącego rodzaju wymaga wyłącznie nowego JSON-a. Nowy rodzaj wymaga gałęzi unii i jednej fabryki.
 - `Power` udostępnia `def`, `cooldownRemaining`, `active`, `step(dt, input)` i `reset()`. `PowerInput` niesie `pressed`, `held`, `released` konkretnej akcji. `PowerDeps` zawiera `owner`, `bus`, `tuning`, `damage`, wspólną energię, `aim()` (`{ origin, dir }`), `targets()`, `castWall(origin, dir, maxDistance): number | null` (odległość do ściany albo `null`) oraz opcjonalne: `projectiles` (wymagane przez Barierę), `grab` (`GrabPhysics`, wymagane przez Chwyt) i `statuses` (zapytanie o `jammed`). Skupienie komunikuje skalę czasu zdarzeniem `focus`; scena przekazuje mocą `ctx.feel.playerDt(dt)`.
 - `PowerBase` jako jedyna obsługuje koszt przez `PlayerEnergy.spend`, odnowienie `cooldownS`, odmowę `power_denied` i zdarzenie `power_used` przy udanym użyciu. Kolejność `use()`: (1) status `jammed` na właścicielu (`deps.statuses.has(owner, 'jammed')`) → `power_denied { reason: 'jammed' }`; (2) trwające odnowienie → `reason: 'cooldown'`; (3) hak `protected canActivate(): boolean` (domyślnie `true`; moce mogą w nim same emitować odmowę, np. Chwyt, albo odmówić po cichu, np. Błyskawica); (4) koszt, brak energii → `reason: 'no_energy'`; (5) jeśli `cooldownOnActivation` (domyślnie tak), start odnowienia i `power_cooldown { power, user, cooldownS }`; (6) `power_used { power, user }` i `activate()`. Nieudana próba nie zużywa energii. Samo trzymanie nie ponawia użycia. Kolejność `step(dt, input)` (przy `dt > 0`): odjęcie `dt` od odnowienia → `stepEffect(dt)` → wykonanie zakolejkowanego wciśnięcia. `Power.step` przyjmuje opcjonalny trzeci argument `worldDt` (czas świata, `PowerSlots` przekazuje go dalej); używa go tylko Chwyt (loty).
+- `SpellPower` (`spellBase.ts`) dodaje do bazy to, czego potrzebują spelle: `hostiles()` (żywi wrogowie bez cywili), `inCone`, `blocked` (ściana), `strike`, `burst` (wybuch z osłoną ścian i spadkiem do `burstEdgeScale` na brzegu), `emitEffect`, `summonShare` i `ownerDead`. Podklasa pisze `activate`, `stepEffect(dtGracza)`, `stepWorld(dtŚwiata)` i `resetEffect`.
 - Wciśnięcie przy `dt = 0` trafia do kolejki, wykonywanej raz w pierwszym kroku z `dt > 0`. Hitstop zatrzymuje odnowienie i efekt (także lot do ściany). `reset()` usuwa kolejkę, odnowienie i stan efektu; nie uzupełnia energii.
 - `ConePower` zawiera wyłącznie efekt stożka i uderzeń w ścianę. Pchnięcie i Fala korzystają z tej samej klasy, `active = false` (efekt natychmiastowy). `ResonancePush` zachowuje konstruktor, `step(dt, InputSnapshot)`, `use(): number | null` i `reset()` z F1. Jego `loadPush` nadal ogranicza kąt do 180° dla zgodności; ogólny rejestr przyjmuje do 360°.
 
-## Dwa sloty
+## Spelle i poziomy
 
-`PowerSlots` przyjmuje do dwóch mocy lub `null`: slot 0 dostaje `power` (F), slot 1 `power2` (E). Każdy krok przekazuje osobne `pressed/held/released`, również w hitstopie. Pusty slot nic nie robi, `get` poza zakresem zwraca `null`. Obie moce dzielą energię gracza, ale mają osobne odnowienia. `reset()` resetuje obie moce.
+| Spell                                  | Energia / odnowienie | Poziom 1                                                                    | Poziom 2                                                                                                              | Poziom 3                                                                                                                           | Cena NOX (poziom gracza): zakup / 2 / 3 |
+| -------------------------------------- | -------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `push` (Rezonans)                      | 10 / 0,6 s           | Stożkowa fala, która rani wrogów i ciska nimi o ściany.                     | Zasięg rośnie do 8,5 m. Za falą biegnie druga, o połowę słabsza.                                                      | Stożek poszerza się do 95°, a odrzut o 6. Druga fala uderza z siłą 75%, a trafieni są odsłonięci przez 4 s.                        | 0 (1) / 80 (1) / 220 (4)                |
+| `grab` (Chwyt i rzut)                  | 20 / 1,5 s           | Unosisz wroga lub przedmiot i ciskasz nim w innych.                         | Rzut jest szybszy, a w miejscu zderzenia fala o promieniu 3 m zadaje 25 obrażeń.                                      | Chwyta cele do 160 kg i trzyma je za połowę energii. Fala zderzenia sięga 4 m, zadaje 45 obrażeń i ogłusza na 1,2 s.               | 80 (1) / 80 (2) / 220 (5)               |
+| `shockwave` (Fala uderzeniowa)         | 40 / 1,5 s           | Pierścień wokół Ciebie odrzuca wszystkich, którzy podeszli za blisko.       | Promień 5,5 m i 20 obrażeń. Po chwili przechodzi drugi pierścień o sile 60%.                                          | Promień 7 m i 30 obrażeń. Fala wybija wrogów w powietrze i ogłusza na 1 s, a drugi pierścień dobija tych, którzy wstają.           | 100 (2) / 120 (4) / 280 (7)             |
+| `stun` (Ogłuszenie)                    | 30 / 8 s             | Impuls w stożku wyłącza wrogów na kilka sekund.                             | Zasięg 11 m i 2,8 s ogłuszenia. Trafieni są odsłonięci: przez 5 s dostają 15% więcej obrażeń.                         | Zasięg 13 m i 3,2 s ogłuszenia. Na końcu każdy trafiony wyładowuje się na sąsiadów: 18 obrażeń i 1 s ogłuszenia w promieniu 3,5 m. | 120 (2) / 120 (4) / 280 (7)             |
+| `chain` (Błyskawica)                   | 10 / 0,4 s           | Wyładowanie, które przeskakuje z celu na cel i przeciąża wrogów.            | Piorun rozwidla się w pierwszym celu: druga gałąź szuka własnych ofiar. Przeskok sięga 6 m.                           | Dwie dodatkowe gałęzie, a ostatni cel wybucha w promieniu 3 m za 35 obrażeń.                                                       | 140 (3) / 140 (5) / 320 (8)             |
+| `fireball` (Kula ognia)                | 25 / 3 s             | Ciężka kula ognia wybucha i podpala wszystko dookoła.                       | Promień 3,8 m. Wybuch zostawia płonącą plamę, która przez 4 s zadaje 14 obrażeń na sekundę.                           | Promień 4,4 m i 60 obrażeń. Z wybuchu wylatuje 5 żarzących się odłamków, z których każdy wybucha za 25.                            | 160 (3) / 160 (5) / 360 (8)             |
+| `spectralDaggers` (Widmowe sztylety)   | 18 / 2 s             | Wachlarz widmowych ostrzy, po których wrogowie krwawią.                     | 7 sztyletów, które przebijają jednego wroga i lecą dalej.                                                             | 9 sztyletów. Po chwili wracają do dłoni i tną po raz drugi wszystko na drodze.                                                     | 180 (4) / 160 (6) / 360 (9)             |
+| `barrier` (Bariera)                    | 30 / 11 s            | Kopuła wokół Ciebie zatrzymuje wrogie pociski, a Ty możesz z niej strzelać. | Trwa 4,5 s i odbija pociski prosto w strzelców.                                                                       | Trwa 5 s, a na końcu wybucha w promieniu 6 m za 40 obrażeń, plus 6 za każdy zatrzymany pocisk (do +60).                            | 180 (4) / 180 (6) / 400 (9)             |
+| `phaseStep` (Skok fazowy)              | 20 / 4 s             | Znikasz i pojawiasz się kilka metrów dalej razem z falą uderzeniową.        | Przenosi o 9 m. W miejscu startu zostaje odbicie, które po 0,7 s wybucha za 40 obrażeń.                               | Fala wyjścia ogłusza na 0,8 s, a w ciągu 2,5 s możesz skoczyć drugi raz za darmo.                                                  | 200 (5) / 180 (7) / 400 (10)            |
+| `heal` (Leczenie)                      | 50 / 24 s            | Zamyka rany od razu i jeszcze przez chwilę. Odnawia się tylko w walce.      | 25 zdrowia od razu i 20 w ciągu 5 s. Zdejmuje negatywne efekty, a sojusznicy w promieniu 7 m dostają połowę leczenia. | 32 zdrowia od razu i 28 w ciągu 5 s. Każde uderzenie serca odpycha wrogów w promieniu 4 m i zadaje im 12 obrażeń.                  | 240 (6) / 220 (8) / 480 (11)            |
+| `spectralArmor` (Widmowy pancerz)      | 30 / 14 s            | Przez kilka sekund widmowe płyty przyjmują ciosy za Ciebie.                 | Trwa 6 s i pochłania 60%. Kto uderzy Cię wręcz, sam dostaje 25 obrażeń.                                               | Trwa 7 s i pochłania 65%. Śmiertelny cios zostawia 1 zdrowia, a pancerz pęka falą za 60 obrażeń.                                   | 240 (6) / 200 (8) / 440 (11)            |
+| `focus` (Skupienie)                    | 20 / 4 s             | Świat zwalnia, a Ty poruszasz się normalnie.                                | Świat zwalnia do 24%. Każde zabójstwo przedłuża Skupienie o 0,6 s.                                                    | Trwa 4 s. Gdy czas wraca do normy, fala o promieniu 6 m zadaje 40 obrażeń i ogłusza na 1 s.                                        | 300 (7) / 220 (9) / 480 (12)            |
+| `soulBind` (Więź)                      | 30 / 12 s            | Łączy kilku wrogów: rana jednego boli pozostałych.                          | Wiąże do 5 wrogów na 7 s z udziałem 50% i spowalnia ich na 3 s.                                                       | Wiąże do 6 wrogów na 8 s z udziałem 60%. Śmierć powiązanego zadaje pozostałym 45 obrażeń.                                          | 320 (8) / 240 (10) / 520 (13)           |
+| `spectralWolf` (Wilk z innego wymiaru) | 50 / 24 s            | Niezniszczalny wilk przez kilka sekund poluje na Twoich wrogów.             | Ze szczeliny wychodzą dwa wilki, a ich kły wywołują krwawienie na 4 s.                                                | Dwa wilki przez 11 s. Doskakują z 10 m, a lądowanie wzbudza falę za 18 obrażeń w promieniu 2,5 m.                                  | 420 (10) / 300 (12) / 650 (15)          |
+| `gravityWell` (Studnia grawitacyjna)   | 45 / 13 s            | Ściąga wrogów w jeden punkt i miażdży ich.                                  | Promień 6 m. Na końcu studnia zapada się i wybucha za 55 obrażeń.                                                     | Promień 7 m przez 3,4 s. Pochłania wrogie pociski, a każdy wzmacnia zapaść (80 obrażeń) o 8.                                       | 460 (11) / 320 (13) / 700 (16)          |
+| `timeRewind` (Prąd czasowy)            | 40 / 16 s            | Cofasz się po własnym śladzie i odzyskujesz zdrowie utracone po drodze.     | Cofa o 4 s i oddaje do 60 zdrowia. W miejscu odejścia zostaje echo, które wybucha za 60 obrażeń.                      | Cofa o 5 s i oddaje całe utracone zdrowie. Ślad tnie każdego wroga na drodze za 50 obrażeń, a fala powrotu ogłusza na 1 s.         | 520 (12) / 350 (14) / 750 (17)          |
+| `quantumAllies` (Kwantowi pomocnicy)   | 55 / 20 s            | Rezonanci z innych światów szarżują na trafionych wrogów.                   | Wzywa 4 rezonantów, a na końcu każdy rozpada się w fali za 30 obrażeń.                                                | Wzywa 5 rezonantów na 4 s. Szarżują częściej, zadają 40 obrażeń, a fala na końcu 45 i ogłusza na 0,8 s.                            | 560 (13) / 380 (15) / 800 (18)          |
+
+- Dane: `src/data/powers/<id>.json`. `levels` ma dokładnie trzy wpisy `{ description, patches }`. Poziom 1 jest pusty, a łatki poziomów 2 i 3 liczą się zawsze od poziomu 1 (format: `patches.md`). `summary` to jedno zdanie do list, `icon` to `powers/<id>`.
+- Kolejność: definicja → poziom (`powerAtLevel(id, level)`) → talenty → reszta łatek. Poziomy są zamrażane na starcie runu i misji (`RunState.powerLevels`, rekord misji), więc zakup w kryjówce nie zmienia trwającego runu.
+- Zakup i ulepszanie: `meta.md`, sekcja „Spelle mentora”. Siła spelli według poziomu: `npm run balance:spells` → `docs/balance-spelle.md`.
+- Ikona: plik `public/assets/ui/<icon>.webp`. Vite sprawdza przy starcie, które pliki istnieją (`__POWER_ICONS__`). Bez pliku `createPowerIcon` rysuje symbol zastępczy z `src/ui/powerIcon.ts`; po dodaniu obrazka wystarczy ponowne uruchomienie lub build.
+
+### Zasady wspólne
+
+- Spelle nie ranią cywili (`neutral`). Wyjątkiem są pociski rzucone wprost w cywila: Kula ognia i Sztylety, tak jak strzał z broni. Sam wybuch Kuli cywila omija.
+- Ściana chroni przed każdym wybuchem i stożkiem spella, także przed wybuchem Kuli ognia (`explode.wallsShield`).
+- Boss: Ogłuszenie skrócone do `bossStunS`, udział w Więzi i ciąg Studni × `bossShareScale` (0,4), obrażenia przywołańców × `summonBossScale` (0,5).
+- Śmierć gracza kończy efekt. `reset()` i koniec pokoju zdejmują osłony, przechwytywanie pocisków, subskrypcje i przywołańców.
+- Efekty na graczu biegną w czasie gracza, a studnia, wilk, pomocnicy, ładunki i odbicia w czasie świata, więc Skupienie je spowalnia.
+- Odmowy bez kosztu: `out_of_range` (brak celu), `full_health` (Leczenie), `no_space` (Skok, Prąd czasowy).
+
+### Wybrane mechaniki
+
+- **Leczenie** nie jest darmową regeneracją: kosztuje 50 energii, a odnowienie biegnie tylko przez `combatWindowS` od ostatnich obrażeń zadanych wrogowi lub otrzymanych od wroga. Po oczyszczeniu pokoju licznik stoi (`power_cooldown_paused`, na HUD znak pauzy).
+- **Prąd czasowy** zapisuje własny ślad co 0,1 s i cofa gracza po nim. Każdy odcinek jest sprawdzany na dzisiejszej geometrii, więc trasa kończy się przed zamkniętymi drzwiami. Teleport dalszy niż `rewindBreakM` (winda, nowy etap) urywa ślad. Wraca tylko gracz: pokój, wrogowie, cele i misja zostają. Oddaje różnicę do najwyższego zdrowia na trasie, najwyżej `maxRestore`.
+- **Skok fazowy** sprawdza kapsułę co 0,2 m, przeskakuje przeszkody do 1,2 m i wymaga podłogi najwyżej 6 m niżej.
+- **Bariera** to kopuła z każdej strony. Gasi pociski i zatrzymuje laser, ale przepuszcza ciosy wręcz, ciężkie ataki obszarowe i zagrożenia pokoju. Pola `arcDeg` i `costPerReflect` pozwalają nadal opisać łuk z płatnym odbiciem.
+- **Wilk i pomocnicy** nie mają hurtboxów ani kolizji z graczem. Chodzą po siatce nawigacji pokoju, a po utknięciu wchodzą w nową szczelinę obok celu.
+- **Więź** przenosi faktycznie zadane obrażenia z tagiem `#soulbind`, który nie przenosi się dalej.
+- **Studnia i Kula ognia** kładą się na podłodze pod punktem trafienia.
+
+## Trzy sloty
+
+`PowerSlots` przyjmuje do trzech mocy lub `null`: slot 0 to `power` (F), slot 1 `power2` (E), slot 2 `power3` (C, na padzie wciśnięcie prawej gałki). Każdy krok przekazuje osobne `pressed/held/released`, również w hitstopie. Pusty slot nic nie robi, `get` poza zakresem zwraca `null`. Moce dzielą energię gracza, ale mają osobne odnowienia. `reset()` resetuje wszystkie.
+
+Dwa sloty ma każdy. Trzeci odblokowuje perk `thirdPower` (`MetaManager.powerSlots`).
 
 ## Energia (`PlayerEnergy`)
 
@@ -199,7 +248,19 @@ Komenda debug `power <slot 1|2> <id>` wstawia dowolną moc z rejestru do wskazan
 2. Użyj debug `reset`, naciśnij E i obróć się: wszystkie pobliskie manekiny, także dwa z tyłu, dostają obrażenia i odrzut. Energia spada o 40; natychmiastowe ponowne E jest odrzucone z powodu odnowienia.
 3. Wpisz `power 1 chain`, `reset` i naciśnij F patrząc w środkowego manekina: łuk Błyskawicy trafia środkowego manekina i przeskakuje po sąsiednich (łącznie 4 cele ze spadkiem obrażeń i nałożeniem `overload`), a magenta zygzak zanika po 0,32 s. Odwróć wzrok w bok (poza stożek) i naciśnij F — brak strzału i brak kosztu energii. Trzykrotne trafienie grupy (`energy 100` między strzałami) dobija do 3 stosów `overload` i wyzwala wyładowanie. Na `?scene=arena&loadout=resonance` (build Moc) naciśnij F przy wrogu przed sobą: łuk wychodzi z lewej dłoni, rośnie wzdłuż łańcucha, błyska przy trafionych celach i zanika w 0,32 s.
 
+## Scena `spell-test` — kontrola każdego spella w 30 sekund
+
+`?scene=spell-test&debug=1` (parametry `spell`, `level`, `foes`, `demo=1`). Energia i odnowienie są darmowe (`spell free` wyłącza).
+
+1. PageUp i PageDown zmieniają spell, Insert poziom, Delete przeciwników (manekiny, żywi, tłum, boss, nikt), End włącza pokaz: co kilka sekund rzut na kolejnym poziomie.
+2. F rzuca. Panel u góry pokazuje nazwę, poziom i jego opis.
+3. Konsola: `spell <id> [poziom]`, `spell level <1–3>`, `spell cast`, `spell foes <rodzaj>`, `spell hurt [n]` (do Leczenia i Prądu czasowego), `spell free`, `spell demo`.
+
+W całej grze: `power buy|upgrade <id>`, `power level <id> <1–3>`, `power equip <id> [id] [id]`.
+
 ## Testy
+
+`spells.test.ts` sprawdza każdy spell na każdym poziomie w `SpellLab` (prawdziwy Rapier, pociski i statusy): ściany, brak celu, bossów, cywili, reset, śmierć w trakcie i powtarzalność. `spellScene.test.ts` puszcza każdy spell w prawdziwym pokoju z żywymi wrogami i sprawdza gest, symbol oraz dźwięk. `powerShop.test.ts` sprawdza zakup, ulepszanie, sloty i zamrożenie poziomów.
 
 F2-06 i F2-08: `focusPower.test.ts` sprawdza start, koszt, odpływ według
 `playerDt`, wygaśnięcie, wcześniejsze wyłączenie, brak energii, odnowienie od
@@ -208,8 +269,8 @@ pokrywają dystans gracza, powrót czasu i limit `SIM_DT × 2` bez powielania ic
 asercji. `focusWorld.test.ts` uzupełnia je o rzeczywisty ruch wroga i pocisku
 Rapier (0,3 dystansu w sekundę) oraz hitstop w `GameLoop`; pomiar poziomego
 ruchu izoluje skalę czasu przez wyłączenie docisku kapsuły do podłoża.
-`barrierPower.test.ts` obejmuje rzeczywiste odbicie do strzelca, właściciela
-i drużynę gracza, tył, energię, odpinanie interceptora, ignorowanie kolejnego
+`barrierPower.test.ts` używa jawnej definicji łuku z płatnym odbiciem i obejmuje
+rzeczywiste odbicie do strzelca, właściciela i drużynę gracza, tył, energię, odpinanie interceptora, ignorowanie kolejnego
 wciśnięcia, wybuch obszarowy i odczyt stanu przez renderer.
 `barrierTest.test.ts` sprawdza scenę, klawisze F/E, reset i sprzątanie.
 
@@ -217,9 +278,9 @@ wciśnięcia, wybuch obszarowy i odczyt stanu przez renderer.
 
 ## Rdzenie
 
-W Wyposażeniu można założyć jeden rdzeń mocy. Echo liczy udane aktywacje obu slotów. Po trzeciej trzy kropki na HUD świecą do powtórzenia mocy po 0,5 s czasu gracza. Hitstop zatrzymuje odliczanie. Powtórzenie nie zużywa energii, nie nalicza kolejnej aktywacji i nie uruchamia odnowienia.
+W Wyposażeniu można założyć jeden rdzeń mocy. Echo liczy udane aktywacje wszystkich slotów. Po trzeciej trzy kropki na HUD świecą do powtórzenia mocy po 0,5 s czasu gracza. Hitstop zatrzymuje odliczanie. Powtórzenie nie zużywa energii, nie nalicza kolejnej aktywacji i nie uruchamia odnowienia.
 
-Pchnięcie i Fala powtarzają stożek z połową obrażeń i odrzutu, a Błyskawica ponownie wybiera cele i zadaje połowę obrażeń. Echo Skupienia i Bariery dodaje bezpłatny czas działania równy połowie bazowego. Echo Chwytu rzuca dostępnym obiektem w kierunku celowania z połową obrażeń uderzenia. Drugi chwyt omija obiekt już trzymany. Jeden lub dwa ładunki przechodzą do kolejnego pokoju runu i jego zapisu. Zaplanowane powtórzenie dotyczy wyłącznie bieżącego pokoju.
+Pchnięcie i Fala powtarzają stożek z połową obrażeń i odrzutu, a Błyskawica ponownie wybiera cele i zadaje połowę obrażeń. Echo Skupienia, Bariery i Pancerza dodaje bezpłatny czas działania równy połowie bazowego. Echo Leczenia oddaje połowę porcji natychmiastowej, a Skoku i Prądu czasowego powtarza samą falę. Echo Chwytu rzuca dostępnym obiektem w kierunku celowania z połową obrażeń uderzenia. Drugi chwyt omija obiekt już trzymany. Jeden lub dwa ładunki przechodzą do kolejnego pokoju runu i jego zapisu. Zaplanowane powtórzenie dotyczy wyłącznie bieżącego pokoju.
 
 Pętla zwrotna zwraca za każdego zabitego mocą wroga połowę kosztu jej aktywacji i odejmuje sekundę od jej pozostałego odnowienia. Zabójstwo z opóźnionego uderzenia w ścianę, rzutu lub odbicia Barierą zachowuje identyfikator mocy. Zwrot uwzględnia koszt po modyfikacjach wyposażenia i pojemność puli energii.
 
@@ -253,37 +314,19 @@ mocy pozostaje bez zmian.
 `FeelSystem` pozostaje właścicielem skali czasu i płynnego powrotu świata;
 sceny przekazują graczowi i mocom `playerDt`, a wrogom i pociskom czas świata.
 
-## Bariera (`barrier.json`, `kind: 'barrier'`, F2-08)
+## Bariera (`barrier.json`, `kind: 'barrier'`)
 
-Parametry startowe: `cost = 20`, `durationS = 2`, `arcDeg = 160`,
-`costPerReflect = 5`, `cooldownS = 4` (od aktywacji). Ponowne wciśnięcie
-aktywnej Bariery nic nie robi i nie pobiera kosztu.
+Kopuła o promieniu `radiusM` wokół gracza na `durationS` (czas gracza). Ponowne
+wciśnięcie aktywnej Bariery nic nie robi i nie pobiera kosztu. Odnowienie biegnie od aktywacji.
 
-Aktywacja (po koszcie `cost` i starcie odnowienia) ustawia `durationS` i dołącza interceptor; licznik czasu maleje o czas gracza, a blask odbicia (`reflectionFlashS`, ustawiany na `barrierFlashS` przy każdym odbiciu) o ten sam `dt`. Przy końcu mocy (czas, brak energii na odbicie, reset) blask jest zerowany.
-Trafienie musi pochodzić od drużyny `enemy`,
-mieć cel równy graczowi oraz mieścić się w przednim łuku 3D: kąt między
-kierunkiem patrzenia i `-hit.dir` ≤ `arcDeg / 2`. Po pobraniu kosztu odbicia
-`reflect` kieruje pocisk do bieżącej pozycji strzelca z `targets()`; scena
-podaje środek tułowia z danych modelu. Jeśli strzelca już nie ma, pocisk wraca
-przeciwnie do kierunku lotu. Nowy właściciel to gracz, drużyna `player`,
-prędkość i obrażenia bez mnożników. Odbicie emituje `projectile_reflected`.
-Pocisk z tyłu trafia normalnie. Brak energii na odbicie wyłącza Barierę,
-odpina interceptor i przepuszcza to samo trafienie. Koniec czasu i reset też
-odpinają interceptor. Promienie ciągłe i wybuchy obszarowe omijają ten kanał.
-
-`BarrierRenderer` w `src/render/` czyta wyłącznie `active` i
-`reflectionFlashS`, pokazując cyjanowy płat przed kamerą. Geometria i
-przezroczystość są strojone przez `tuning.vfx.barrier*`, czas błysku przez
-`tuning.powers.barrierFlashS`; wszystkie wartości są w lil-gui. Render nie
-odlicza czasu ani nie zmienia mocy.
-
-`AiTest.render` wybiera aktywną Barierę z dowolnego slotu (F lub E).
-`push-test` przekazuje `projectiles` do fabryk; komenda `power <1|2> barrier`
-działa, a błąd tworzenia nieobsługiwanej mocy zwraca komunikat i zachowuje slot.
-Testy Bariery obejmują również kąt boczny 90°, dokładną granicę `arcDeg/2`,
-wektor odbicia bez strzelca oraz odnowienie czasu życia i historii trafień
-przez `ProjectileSystem.reflect`. Reset `barrier-test` kończy Skupienie,
-a kolejne `feel.update` przywracają skalę świata do 1.
+- Interceptor `ProjectileSystem` łapie trafienia w gracza, a `sweep()` pociski, które
+  wleciały pod kopułę i lecą do środka. Poziom 1 gasi pocisk (`dissolve`), poziom 2 i 3
+  odbijają go do bieżącej pozycji strzelca (`reflect`), a gdy strzelca nie ma, w kierunku nadlotu.
+- Laser zatrzymuje osłona w `DamageSystem` (poza `PIERCE_BLOCK_TAG` i `#hazard`).
+- Poziom 3 na końcu wybucha: `burst.damage` + `perBlocked` za każdy zatrzymany pocisk, najwyżej `maxBonus`.
+- `grant(s)` (sojusznik, synergia) i `repeat` (rdzeń Echo) dodają bezpłatny czas.
+- `ripples` niesie ślady uderzeń, a `BarrierRenderer` rysuje kopułę: rozkłada się w 0,35 s,
+  faluje w miejscu trafienia, miga przez ostatnie 0,9 s i rozszerza się, gasnąc.
 
 ## Scena `barrier-test` — kontrola obu mocy w 30 sekund
 
@@ -297,13 +340,12 @@ uzupełnia energię; dostępne są również `god` i `spawn` sceny AI. Query:
    gracz reaguje normalnie, przeciwnicy i ich pociski zwalniają. Ponowne F
    kończy efekt; zwróć uwagę na płynny powrót świata i odpływ energii.
 2. Ustaw `energy 100`, patrz na Strzelców i naciśnij E tuż przed dolotem salwy.
-   Cyjanowy płat błyska przy odbiciu, pociski wracają do strzelców i mogą ich
-   zranić. Kolejne E nie odnawia czasu osłony. Po dwóch sekundach osłona znika.
-3. Odwróć się plecami podczas działania: pociski trafiają normalnie. Ustaw
-   `energy 0` podczas aktywnej osłony: następny przedni pocisk ją wyłącza i
-   trafia gracza. W razie potrzeby użyj `god` do obserwacji i resetu sceny.
+   Kopuła faluje w miejscach trafień, a pociski gasną. Kolejne E nie odnawia
+   czasu osłony. Przed końcem kopuła miga.
+3. Odwróć się plecami podczas działania: kopuła zatrzymuje pociski z każdej strony.
+   Szturmowiec z bliska nadal rani. W razie potrzeby użyj `god`.
 
-Do oceny przez człowieka: czytelność przedniego łuku, widoczność błysku bez
+Do oceny przez człowieka: czytelność kopuły, widoczność fal bez
 zasłaniania celów, możliwość uników podczas Skupienia i tempo wydawania
 wspólnej energii przy obu mocach. E2E uruchamia koordynator (ograniczenie
 Playwright EPERM w sandboxie workera).

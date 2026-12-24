@@ -93,7 +93,7 @@ it('komenda power wymienia wybrany slot, sprawdza argumenty i sprząta się z ko
   expect(scene.query('powerSlots')).toEqual(['shockwave', 'shockwave']);
   scene.step(SIM_DT, first);
   expect(scene.query('dummyHp')).toEqual([90, 90, 90, 90, 90]);
-  expect(commands.execute('power 2 push')).toContain('Pchnięcie');
+  expect(commands.execute('power 2 push')).toContain('Rezonans');
   expect(scene.query('powerSlots')).toEqual(['shockwave', 'push']);
   expect(scene.query('powerCooldowns')).toEqual([1.5, 0]);
   scene.step(0, first);
@@ -126,7 +126,7 @@ it('komenda power obsługuje Barierę i zwraca komunikat po błędzie fabryki be
   expect(commands.execute('power 1 barrier')).toContain('Bariera');
   expect(scene.query('powerSlots')).toEqual(['barrier', 'shockwave']);
   scene.step(SIM_DT, first);
-  expect(scene.query('energy')).toBe(80);
+  expect(scene.query('energy')).toBe(70);
   const factory = vi.spyOn(powers, 'createPower').mockImplementationOnce(() => {
     throw new Error('Brak zależności sceny.');
   });

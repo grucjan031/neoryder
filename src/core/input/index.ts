@@ -25,6 +25,7 @@ export const actionSchema = z.enum([
   'coolWeapon',
   'power',
   'power2',
+  'power3',
   'weapon1',
   'weapon2',
   'weapon3',

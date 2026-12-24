@@ -99,6 +99,13 @@ export class AllySquad {
   private hit: OrderHit = null;
   private readonly env: AllyEnvironment;
 
+  /** Stojący towarzysze (Leczenie obejmuje drużynę). */
+  standing(): { id: EntityId; position: Vec3 }[] {
+    return this.members
+      .filter(({ ally }) => !ally.down)
+      .map(({ ally }) => ({ id: ally.entity, position: ally.center() }));
+  }
+
   constructor(private readonly host: SquadHost) {
     const { bus } = host.ctx;
     this.env = {
@@ -677,7 +684,7 @@ export class AllySquad {
       const def = powerDefinitions.get('barrier');
       if (def?.kind !== 'barrier' || !h.aim || !h.energy) return false;
       this.fieldBarrier ??= new BarrierPower(
-        { ...def, costPerReflect: 0 },
+        { ...def, reflect: true, costPerReflect: 0 },
         {
           owner: h.leader().id,
           bus: h.ctx.bus,

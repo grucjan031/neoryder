@@ -1,0 +1,24 @@
+{
+  "title": "Spell trial room",
+  "level": "Level {level}",
+  "keys": "PageUp / PageDown: spell · Insert: level · Delete: enemies · End: demo",
+  "demo": "Demo: casts levels 1–3 by itself",
+  "helpSpell": "spell <id> [1|2|3] — choose a spell and level; spell — list",
+  "helpLevel": "spell level <1|2|3> — level of the chosen spell",
+  "helpCast": "spell cast — cast the chosen spell",
+  "helpFoes": "spell foes <dummies|live|crowd|boss|none> — enemies",
+  "helpHurt": "spell hurt <damage> — wound the player (Heal, Time Current)",
+  "helpFree": "spell free — free spells without cooldown: toggle",
+  "helpDemo": "spell demo — casts successive levels every few seconds",
+  "unknown": "Unknown spell. Available: {ids}",
+  "foes": {
+    "dummies": "dummies",
+    "live": "live enemies",
+    "crowd": "crowd",
+    "boss": "boss",
+    "none": "empty"
+  },
+  "on": "on",
+  "off": "off",
+  "hurt": "Dealt {amount} damage."
+}

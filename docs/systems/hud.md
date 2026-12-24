@@ -138,7 +138,7 @@ Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.web
   Dla dobytego blastera napis pokazuje fazę aktywnego chłodzenia. W idealnym oknie
   zmienia się w cyanowy komunikat „[G] Chłodź teraz” z aktualnie przypisanym klawiszem.
   Wynik próby pokazuje „Blokada skrócona” albo „Blokada wydłużona”.
-- **Moce:** dwa sloty (klawisze „F” i „E”, `powerKeys`) w rzędzie z odstępem 16 px (10 px
+- **Moce:** dwa sloty (klawisze „F” i „E”), a z perkiem `thirdPower` trzeci („C”) w rzędzie z odstępem 16 px (10 px
   poniżej 1000 px) pod mikrotekstem „REZONANS // MOCE”. Slot 68 px: sześciokąt 56×58 px
   (wierzchołki 25%/75% góra i dół, tło `#ff2bd61c`, wewnętrzna płytka `#07152280`),
   ikona Rezonansu 30 px magenta (krycie `1 − 0,8 × --cd`), okrągły znacznik klawisza 19 px
@@ -146,7 +146,9 @@ Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.web
   radialne zaciemnienie (`conic-gradient`, `#020914db`), sekundy odnowienia 18 px na środku
   oraz nazwa mocy 10 px pod spodem. Slot bez mocy ma krycie 0,4 i nazwę „—”. Brak energii
   lub zagłuszenie (`status_applied` `jammed` na graczu) przygasza slot (krycie 0,4);
-  zagłuszenie dodatkowo pokazuje „ZAGŁUSZONE” pod nazwą.
+  zagłuszenie dodatkowo pokazuje „ZAGŁUSZONE” pod nazwą. Kropki pod ikoną to poziom spella.
+  Aktywna moc (`power_active`) pokazuje pozostały czas działania, a wstrzymane odnowienie
+  Leczenia (`power_cooldown_paused`) znak pauzy.
 - **Fale i komunikaty:** `.hud__wave` (góra, środek, `top: 25px`, min. 220 px):
   nad tekstem mikrotekst „SEKTOR KUROGANE // FALA”, tekst „FALA n / N” 25 px, otoczony
   poziomymi liniami 65 px z gradientem cyan, pod nim „Wrogowie k” 10 px (`#b2c7d2`).

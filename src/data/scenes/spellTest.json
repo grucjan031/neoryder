@@ -1,0 +1,233 @@
+{
+  "room": {
+    "id": "spellTest",
+    "name": "Sala pr\u00f3b spelli",
+    "type": "combat",
+    "theme": "neonStreet",
+    "weather": "indoorIndustrial",
+    "playerSpawn": { "x": 0, "y": 0, "z": -0.5 },
+    "blocks": [
+      {
+        "position": { "x": 0, "y": -0.5, "z": -10 },
+        "size": { "x": 30, "y": 1, "z": 38 },
+        "material": "concrete"
+      },
+      {
+        "position": { "x": -15, "y": 3.5, "z": -10 },
+        "size": { "x": 1, "y": 7, "z": 38 },
+        "material": "concrete"
+      },
+      {
+        "position": { "x": 15, "y": 3.5, "z": -10 },
+        "size": { "x": 1, "y": 7, "z": 38 },
+        "material": "concrete"
+      },
+      {
+        "position": { "x": 0, "y": 3.5, "z": -29 },
+        "size": { "x": 30, "y": 7, "z": 1 },
+        "material": "concrete"
+      },
+      {
+        "position": { "x": 0, "y": 3.5, "z": 9 },
+        "size": { "x": 30, "y": 7, "z": 1 },
+        "material": "concrete"
+      },
+      {
+        "position": { "x": 0, "y": 7, "z": -10 },
+        "size": { "x": 30, "y": 0.4, "z": 38 },
+        "material": "concrete"
+      },
+      {
+        "position": { "x": -6, "y": 1.6, "z": -9 },
+        "size": { "x": 1.2, "y": 3.2, "z": 1.2 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": 6, "y": 1.6, "z": -9 },
+        "size": { "x": 1.2, "y": 3.2, "z": 1.2 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": -8.5, "y": 0.55, "z": -15 },
+        "size": { "x": 4, "y": 1.1, "z": 0.5 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": 8.5, "y": 0.55, "z": -15 },
+        "size": { "x": 4, "y": 1.1, "z": 0.5 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": 0, "y": 2, "z": -22 },
+        "size": { "x": 7, "y": 4, "z": 0.6 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": 11.5, "y": 0.5, "z": 1 },
+        "size": { "x": 5, "y": 1, "z": 6 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": 8.6, "y": 0.25, "z": 1 },
+        "size": { "x": 0.8, "y": 0.5, "z": 6 },
+        "material": "metal"
+      },
+      {
+        "position": { "x": 0, "y": 0.012, "z": -5 },
+        "size": { "x": 18, "y": 0.024, "z": 0.1 },
+        "material": "met_platform_edge_strip"
+      },
+      {
+        "position": { "x": 0, "y": 0.012, "z": -10 },
+        "size": { "x": 18, "y": 0.024, "z": 0.1 },
+        "material": "met_platform_edge_strip"
+      },
+      {
+        "position": { "x": 0, "y": 0.012, "z": -15 },
+        "size": { "x": 18, "y": 0.024, "z": 0.1 },
+        "material": "met_platform_edge_strip"
+      },
+      {
+        "position": { "x": 0, "y": 0.012, "z": -20 },
+        "size": { "x": 18, "y": 0.024, "z": 0.1 },
+        "material": "met_platform_edge_strip"
+      },
+      {
+        "position": { "x": -9, "y": 6.7, "z": -14 },
+        "size": { "x": 0.5, "y": 0.08, "z": 10 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": -9, "y": 6.7, "z": 2 },
+        "size": { "x": 0.5, "y": 0.08, "z": 6 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": 0, "y": 6.7, "z": -14 },
+        "size": { "x": 0.5, "y": 0.08, "z": 10 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": 0, "y": 6.7, "z": 2 },
+        "size": { "x": 0.5, "y": 0.08, "z": 6 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": 9, "y": 6.7, "z": -14 },
+        "size": { "x": 0.5, "y": 0.08, "z": 10 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": 9, "y": 6.7, "z": 2 },
+        "size": { "x": 0.5, "y": 0.08, "z": 6 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": -14.44, "y": 2.6, "z": -10 },
+        "size": { "x": 0.06, "y": 0.12, "z": 30 },
+        "material": "light_white"
+      },
+      {
+        "position": { "x": 14.44, "y": 2.6, "z": -10 },
+        "size": { "x": 0.06, "y": 0.12, "z": 30 },
+        "material": "light_white"
+      }
+    ],
+    "spawnPoints": [
+      { "x": -3, "y": 0, "z": -9 },
+      { "x": 3, "y": 0, "z": -9 },
+      { "x": 0, "y": 0, "z": -12 },
+      { "x": -5, "y": 0, "z": -18 },
+      { "x": 5, "y": 0, "z": -18 }
+    ],
+    "doors": [
+      {
+        "id": "entry",
+        "role": "entry",
+        "position": { "x": 0, "y": 1.5, "z": 8.4 },
+        "size": { "x": 2, "y": 3, "z": 0.2 }
+      },
+      {
+        "id": "exit",
+        "role": "exit",
+        "position": { "x": -11, "y": 1.5, "z": -28.4 },
+        "size": { "x": 2, "y": 3, "z": 0.2 }
+      }
+    ],
+    "lights": [
+      {
+        "position": { "x": -5, "y": 6, "z": -6 },
+        "color": "#ffd59b",
+        "intensity": 38,
+        "range": 18,
+        "groundGlow": false
+      },
+      {
+        "position": { "x": 5, "y": 6, "z": -6 },
+        "color": "#ffd59b",
+        "intensity": 38,
+        "range": 18,
+        "groundGlow": false
+      },
+      {
+        "position": { "x": 0, "y": 6, "z": -16 },
+        "color": "#ffd59b",
+        "intensity": 38,
+        "range": 18,
+        "groundGlow": false
+      },
+      {
+        "position": { "x": 0, "y": 5, "z": 3 },
+        "color": "#ffd59b",
+        "intensity": 38,
+        "range": 18,
+        "groundGlow": false
+      },
+      {
+        "position": { "x": -12, "y": 3.4, "z": -20 },
+        "color": "#3d7bff",
+        "intensity": 29,
+        "range": 18,
+        "groundGlow": false
+      },
+      {
+        "position": { "x": 12, "y": 3.4, "z": -20 },
+        "color": "#3d7bff",
+        "intensity": 29,
+        "range": 18,
+        "groundGlow": false
+      }
+    ]
+  },
+  "dummies": [
+    { "enemy": "gunner", "x": 0, "z": -6 },
+    { "enemy": "assaulter", "x": -2, "z": -7.2 },
+    { "enemy": "gunner", "x": 2, "z": -7.2 },
+    { "enemy": "shielder", "x": 0.4, "z": -10.5 },
+    { "enemy": "heavyGunner", "x": 4.2, "z": -12 }
+  ],
+  "live": [
+    { "enemy": "gunner", "x": -4, "z": -13 },
+    { "enemy": "assaulter", "x": 0, "z": -14 },
+    { "enemy": "gunner", "x": 4, "z": -13 },
+    { "enemy": "drone", "x": 0, "z": -17 },
+    { "enemy": "assaulter", "x": 5, "z": -19 }
+  ],
+  "crowd": [
+    { "enemy": "assaulter", "x": -4.5, "z": -7 },
+    { "enemy": "gunner", "x": -1.5, "z": -7 },
+    { "enemy": "shotgunner", "x": 1.5, "z": -7 },
+    { "enemy": "assaulter", "x": 4.5, "z": -7 },
+    { "enemy": "gunner", "x": -4.5, "z": -10 },
+    { "enemy": "shotgunner", "x": -1.5, "z": -10 },
+    { "enemy": "assaulter", "x": 1.5, "z": -10 },
+    { "enemy": "gunner", "x": 4.5, "z": -10 },
+    { "enemy": "shotgunner", "x": -4.5, "z": -13 },
+    { "enemy": "assaulter", "x": -1.5, "z": -13 },
+    { "enemy": "gunner", "x": 1.5, "z": -13 },
+    { "enemy": "shotgunner", "x": 4.5, "z": -13 }
+  ],
+  "boss": "securityChief",
+  "dummyHealth": 40,
+  "demoPeriodS": 5
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Soul Bind",
+  "summary": "Links several enemies: a wound to one hurts the rest.",
+  "levels": [
+    {
+      "description": "Links up to 3 enemies for 6 s. Each takes 40% of the others' damage."
+    },
+    {
+      "description": "Links up to 5 enemies for 7 s at 50% and slows them for 3 s."
+    },
+    {
+      "description": "Links up to 6 enemies for 8 s at 60%. When one dies, the others take 45 damage."
+    }
+  ]
+}

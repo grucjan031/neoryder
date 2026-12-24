@@ -13,6 +13,8 @@
   "synergies": "Synergies",
   "noSynergies": "No active synergies.",
   "powers": "Powers",
+  "powerLevel": "Level {n}",
+  "powerStats": "Costs {cost} energy. Cooldown {cooldown} s.",
   "weapons": "Weapons and modules",
   "noModules": "no modules",
   "blade": "Blade",

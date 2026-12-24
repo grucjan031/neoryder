@@ -1,0 +1,85 @@
+{
+  "id": "spectralWolf",
+  "name": "Wilk z innego wymiaru",
+  "summary": "Niezniszczalny wilk przez kilka sekund poluje na Twoich wrogów.",
+  "icon": "powers/spectralWolf",
+  "kind": "spectralWolf",
+  "cost": 50,
+  "cooldownS": 24,
+  "durationS": 8,
+  "count": 1,
+  "speedMps": 12,
+  "seekRangeM": 22,
+  "leapRangeM": 8,
+  "leapS": 0.3,
+  "leapCooldownS": 0.75,
+  "damage": 34,
+  "knockback": 5,
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Wilk poluje przez 8 s. Każdy doskok zadaje 34 obrażenia.",
+      "patches": []
+    },
+    {
+      "description": "Ze szczeliny wychodzą dwa wilki, a ich kły wywołują krwawienie na 4 s.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "bleed",
+          "value": {
+            "durationS": 4,
+            "stacks": 1
+          }
+        }
+      ]
+    },
+    {
+      "description": "Dwa wilki przez 11 s. Doskakują z 10 m, a lądowanie wzbudza falę za 18 obrażeń w promieniu 2,5 m.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "count",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "path": "leapRangeM",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "damage",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "path": "bleed",
+          "value": {
+            "durationS": 4,
+            "stacks": 2
+          }
+        },
+        {
+          "op": "set",
+          "path": "shock",
+          "value": {
+            "radiusM": 2.5,
+            "damage": 18,
+            "knockback": 6
+          }
+        }
+      ]
+    }
+  ]
+}

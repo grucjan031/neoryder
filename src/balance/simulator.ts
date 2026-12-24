@@ -164,6 +164,23 @@ export const enemyDefinitions = new Map(
     .map((def) => [def.id, def]),
 );
 
+/** Bez obrażeń albo mierzone osobno na fizyce (`spellBalance.ts`). */
+const SEPARATE_POWERS: ReadonlySet<string> = new Set([
+  'focus',
+  'barrier',
+  'fireball',
+  'timeRewind',
+  'heal',
+  'quantumAllies',
+  'stun',
+  'spectralArmor',
+  'spectralDaggers',
+  'spectralWolf',
+  'gravityWell',
+  'phaseStep',
+  'soulBind',
+]);
+
 export function damagingPowerIds(
   ids: readonly string[],
   warnings: string[],
@@ -181,7 +198,7 @@ export function damagingPowerIds(
       case 'chain':
         return def.damage > 0;
       default: {
-        if (kind !== 'focus' && kind !== 'barrier')
+        if (!SEPARATE_POWERS.has(kind))
           warnings.push(
             `Pominięto nieobsługiwany rodzaj mocy: ${kind} (${id}).`,
           );

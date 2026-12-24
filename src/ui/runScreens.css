@@ -889,6 +889,18 @@
   font: 600 var(--fs-12) / 1.2 var(--font-display);
   letter-spacing: 0.14em;
 }
+.run-inventory__item--power {
+  --rarity: #ff7ae6;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: var(--sp-3);
+}
+.run-inventory__icon {
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 44px;
+  height: 44px;
+}
 .run-inventory__item p,
 .run-inventory__empty {
   margin: var(--sp-1) 0 0;

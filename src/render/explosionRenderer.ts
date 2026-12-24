@@ -204,6 +204,8 @@ export class ExplosionRenderer {
       this.prewarmFrames = 0;
     }
     this.off = bus.on('explosion', ({ point, radiusM, tags }) => {
+      // Wybuchy spelli rysuje `SpellFx`.
+      if (tags.includes('#spell')) return;
       const slot =
         this.pool.find(
           (p) => !p.mesh.visible && !p.core.visible && !p.ring.visible,

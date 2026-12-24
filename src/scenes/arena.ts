@@ -120,6 +120,13 @@ import { LightningRenderer } from '../render/lightningRenderer';
 import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { ExplosionRenderer } from '../render/explosionRenderer';
+import { SUMMON_KINDS } from '../combat/powers/registry';
+import { GrabPower } from '../combat/powers/grab';
+import { GrabPhysics } from '../physics/grabPhysics';
+import { GrabRenderer } from '../render/grabRenderer';
+import { SpellFx } from '../render/spells/spellFx';
+import { createPowerWorld } from '../physics/powerWorld';
+import type { PowerWorld } from '../combat/powers/powerWorld';
 import { loadoutDefinitions, startWeaponIndex } from '../progression/loadout';
 import type { Loadout } from '../progression/loadout';
 import { resolveLoadout } from '../progression/patches';
@@ -279,6 +286,9 @@ export class Arena implements Scene {
   private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
+  private spellFx!: SpellFx;
+  private powerWorld!: PowerWorld;
+  private grabBeam?: GrabRenderer;
   private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats({
@@ -308,7 +318,6 @@ export class Arena implements Scene {
   private fppView!: FppViewModel;
   private readonly views = new Map<EntityId, EnemyViewLike>();
   private readonly seenEnemyIds = new Set<EntityId>();
-  private readonly powerPair: ReturnType<PowerSlots['get']>[] = [];
   private disposed = false;
   private readonly root = new Group();
   private readonly lights = createStyleLights();
@@ -566,6 +575,26 @@ export class Arena implements Scene {
     this.root.add(this.barrierView.root);
     this.lightningView = new LightningRenderer(ctx.tuning, ctx.bus, playerId);
     this.root.add(this.lightningView.root);
+    this.powerWorld = createPowerWorld({
+      world: this.world,
+      player: this.player,
+      tuning: this.ctx.tuning,
+      navigation: () => this.allyNavigation(),
+    });
+    this.spellFx = new SpellFx({
+      tuning: this.ctx.tuning,
+      bus: this.ctx.bus,
+      owner: playerId,
+      projectiles: this.projectiles,
+      previousOf: (id) => this.projectileView.previousOf(id),
+      floorAt: (point) => this.powerWorld.ground(point, 6),
+      positionOf: (id) => {
+        const p = this.enemyPosition(id);
+        return p && { ...p, y: p.y + 1 };
+      },
+      loadModels: this.loadModels,
+    });
+    this.root.add(this.spellFx.root);
 
     this.manager = new EnemyManager(
       ctx,
@@ -791,7 +820,11 @@ export class Arena implements Scene {
       modelOf: weaponModelOf,
       tuning: ctx.tuning,
     });
-    await this.fppView.load(this.loadModels);
+    await Promise.all([
+      this.fppView.load(this.loadModels),
+      this.spellFx.load(this.powers.all),
+    ]);
+    if (this.powers.barrier) this.barrierView.prepare();
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -890,7 +923,7 @@ export class Arena implements Scene {
     this.world.step();
     if (choosing) this.enterBuildSelect();
     else if (!this.peaceful) this.director.start();
-    this.render(1);
+    this.render(1, 0);
   }
 
   private initEndless(): void {
@@ -1171,6 +1204,13 @@ export class Arena implements Scene {
   }
 
   private createEquipment(): void {
+    if (
+      !this.grabBeam &&
+      this.resolved.powers.some(({ kind }) => kind === 'grab')
+    ) {
+      this.grabBeam = new GrabRenderer(this.ctx.tuning);
+      this.root.add(this.grabBeam.root);
+    }
     this.powers?.reset();
     this.powers = PowerSlots.fromDefinitions(this.resolved.powers, {
       owner: this.player.id,
@@ -1198,9 +1238,18 @@ export class Arena implements Scene {
         return list;
       },
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      world: this.powerWorld,
+      kindOf: (id) => this.entities.kind(id),
+      friends: () => this.squad?.standing() ?? [],
+      grab: new GrabPhysics(this.world, this.entities, () =>
+        this.manager.grabTargets(),
+      ),
     });
     this.weaponSlot = startWeaponIndex(this.loadout);
     sceneCores(this.ctx).bind(this.blade, this.powers);
+    // Siatka chodzenia dla przywołańców powstaje przed walką, nie przy pierwszym rzuceniu.
+    if (this.resolved.powers.some(({ kind }) => SUMMON_KINDS.has(kind)))
+      this.allyNavigation();
     this.weapons = this.resolved.weapons.map(
       (definition) =>
         new Weapon(
@@ -1442,7 +1491,11 @@ export class Arena implements Scene {
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     const reviving = this.squad.reviveCandidate() !== null;
-    this.powers.step(pdt, reviving ? withoutAction(input, 'power2') : input);
+    this.powers.step(
+      pdt,
+      reviving ? withoutAction(input, 'power2') : input,
+      dt,
+    );
     if (this.squad.size > 0)
       this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
     if (!(dt > 0)) {
@@ -1477,6 +1530,7 @@ export class Arena implements Scene {
     this.world.gravity.y = this.player.gravity;
     this.world.timestep = dt;
     this.world.step();
+    this.manager.captureControlled();
     this.props?.step(dt);
     this.projectiles.step(dt);
     this.singularities.step(dt);
@@ -1564,9 +1618,11 @@ export class Arena implements Scene {
     this.barrierView.advance(frameDt);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
-    const powers = this.powerPair;
-    powers[0] = this.powers.get(0);
-    powers[1] = this.powers.get(1);
+    const powers = this.powers.all;
+    const grab = this.grabBeam
+      ? powers.find((power) => power instanceof GrabPower)
+      : undefined;
+    this.grabBeam?.advance(frameDt);
     if (!camera) {
       this.dressing?.render(frameDt, undefined);
       this.beamView.advance(frameDt);
@@ -1575,6 +1631,8 @@ export class Arena implements Scene {
       this.legendaryView.advance(frameDt);
       this.beamView.render(this.weapon.beam);
       this.lightningView.render(powers);
+      this.grabBeam?.render(grab?.beam ?? null, alpha);
+      this.spellFx.render(powers, alpha, frameDt);
       return;
     }
     const playerState = this.player.getState();
@@ -1635,6 +1693,7 @@ export class Arena implements Scene {
       horizontalSpeed: Math.hypot(velocity.x, velocity.z),
       visible: !cameraOverride && this.state === 'playing',
       aim: this.heldItem.aim,
+      holding: !!grab?.active,
     });
     this.beamView.advance(frameDt);
     this.stunView.advance(frameDt);
@@ -1646,6 +1705,8 @@ export class Arena implements Scene {
       camera.position,
     );
     this.lightningView.render(powers, camera);
+    this.grabBeam?.render(grab?.beam ?? null, alpha, camera);
+    this.spellFx.render(powers, alpha, frameDt, camera);
   }
 
   // ----------------------------------------------------------------- śmierć i reset
@@ -1846,6 +1907,8 @@ export class Arena implements Scene {
     this.hitSparks.clear();
     this.applyBlade();
     this.createEquipment();
+    this.spellFx.clear();
+    void this.spellFx.load(this.powers.all);
     this.synergies.reset();
     this.synergies.setTags(this.loadout.tags);
     this.buildSelect?.hide();
@@ -2540,6 +2603,8 @@ export class Arena implements Scene {
     this.empView?.dispose();
     this.legendaryView?.dispose();
     this.lightningView?.dispose();
+    this.spellFx?.dispose();
+    this.grabBeam?.dispose();
     this.explosionView?.dispose();
     this.shatter?.dispose();
     this.propView?.dispose();

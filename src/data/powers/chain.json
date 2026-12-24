@@ -1,6 +1,8 @@
 {
   "id": "chain",
   "name": "Błyskawica",
+  "summary": "Wyładowanie, które przeskakuje z celu na cel i przeciąża wrogów.",
+  "icon": "powers/chain",
   "kind": "chain",
   "cost": 10,
   "cooldownS": 0.4,
@@ -11,10 +13,60 @@
   "damage": 60,
   "falloff": 0.25,
   "tags": ["#power", "#elektrycznosc"],
-  "statuses": [{ "id": "overload", "durationS": 4, "stacks": 1 }],
+  "statuses": [
+    {
+      "id": "overload",
+      "durationS": 4,
+      "stacks": 1
+    }
+  ],
   "vfx": {
     "arcLifeS": 0.32,
     "jitterM": 0.12,
     "segments": 6
-  }
+  },
+  "levels": [
+    {
+      "description": "60 obrażeń, 3 przeskoki do 5 m. Każdy kolejny cel dostaje o 25% mniej.",
+      "patches": []
+    },
+    {
+      "description": "Piorun rozwidla się w pierwszym celu: druga gałąź szuka własnych ofiar. Przeskok sięga 6 m.",
+      "patches": [
+        {
+          "op": "set",
+          "path": "forks",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "path": "jumpRangeM",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "description": "Dwie dodatkowe gałęzie, a ostatni cel wybucha w promieniu 3 m za 35 obrażeń.",
+      "patches": [
+        {
+          "op": "set",
+          "path": "forks",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "jumpRangeM",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": "finale",
+          "value": {
+            "radiusM": 3,
+            "damage": 35
+          }
+        }
+      ]
+    }
+  ]
 }

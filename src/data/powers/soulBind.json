@@ -1,0 +1,77 @@
+{
+  "id": "soulBind",
+  "name": "Więź",
+  "summary": "Łączy kilku wrogów: rana jednego boli pozostałych.",
+  "icon": "powers/soulBind",
+  "kind": "soulBind",
+  "cost": 30,
+  "cooldownS": 12,
+  "durationS": 6,
+  "rangeM": 16,
+  "coneDeg": 50,
+  "linkRangeM": 8,
+  "maxTargets": 3,
+  "share": 0.4,
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "Wiąże do 3 wrogów na 6 s. Każdy dostaje 40% obrażeń pozostałych.",
+      "patches": []
+    },
+    {
+      "description": "Wiąże do 5 wrogów na 7 s z udziałem 50% i spowalnia ich na 3 s.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "path": "maxTargets",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "share",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "path": "slowS",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "description": "Wiąże do 6 wrogów na 8 s z udziałem 60%. Śmierć powiązanego zadaje pozostałym 45 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "durationS",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "maxTargets",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "path": "share",
+          "value": 0.6
+        },
+        {
+          "op": "set",
+          "path": "slowS",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "path": "deathDamage",
+          "value": 45
+        }
+      ]
+    }
+  ]
+}

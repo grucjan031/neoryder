@@ -1,3 +1,4 @@
+import type { PowerLevels } from '../combat/powers/powerSchema';
 import type { RunOutcome } from './runTypes';
 import type {
   TalentEffects,
@@ -106,6 +107,8 @@ export interface MetaState {
   talents: string[];
   /** `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:<id>` | `module:<id>` | `core:<id>`. */
   unlocks: string[];
+  /** Poziomy spelli; brak wpisu posiadanej mocy = poziom 1. */
+  powerLevels?: PowerLevels;
   pendingExtractions: { runId: string; moduleIds: string[] }[];
   /** Nagroda po runie (wybór 1 z 3 kart) czekająca na odebranie; brak pola = nic nie czeka. */
   pendingRewardChoice?: PendingRewardChoice | null;

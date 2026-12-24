@@ -8,6 +8,7 @@ import { achievementDefinitions } from '../progression/achievementsSchema';
 import type { RunSummary } from '../core/runTypes';
 import { defaultMetaRules, MetaManager } from '../progression/meta';
 import { createStarterMetaState } from '../progression/progressionSchema';
+import { nextPowerPrice, powerShop } from '../progression/powerShop';
 import { talentTrees } from '../progression/talentSchema';
 import {
   isWorkshopOffer,
@@ -79,7 +80,11 @@ function priority(profile: Profile, id: string) {
     return 1;
   return 0;
 }
-const price = ({ cost }: UnlockDefinition) => cost.data;
+type Offer = Pick<
+  UnlockDefinition,
+  'id' | 'cost' | 'minLevel' | 'requiresAchievement'
+>;
+const price = ({ cost }: Offer) => cost.data;
 const modules = [...droneModules.values()];
 const sets = modules
   .filter((m) => m.slot === 'core')
@@ -133,16 +138,33 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     ...defaultMetaRules,
     unlocks,
   });
+  const order = (a: Offer, b: Offer) =>
+    priority(profile, a.id) - priority(profile, b.id) ||
+    price(a) - price(b) ||
+    a.id.localeCompare(b.id);
   const catalog = [...unlocks.values()]
     .filter((x) => !f4 || !x.id.startsWith('skin:'))
-    .sort(
-      (a, b) =>
-        priority(profile, a.id) - priority(profile, b.id) ||
-        price(a) - price(b) ||
-        a.id.localeCompare(b.id),
-    );
+    .sort(order);
   const offers = (owned: readonly string[]) =>
     catalog.filter((x) => isWorkshopOffer(x.id, owned));
+  // Mentor: każdy spell to trzy kolejne pozycje (zakup i dwa ulepszenia).
+  const spells = f4 ? [] : [...powerShop.keys()];
+  const spellSteps = 3 * spells.length;
+  const ownedSteps = () =>
+    spells.reduce((sum, id) => sum + meta.powerLevel(id), 0);
+  const nextSpells = (): Offer[] =>
+    spells.flatMap((id) => {
+      const offer = nextPowerPrice(powerShop.get(id)!, meta.powerLevel(id));
+      return offer
+        ? [
+            {
+              id: `power:${id}`,
+              cost: { data: offer.price },
+              minLevel: offer.minLevel,
+            },
+          ]
+        : [];
+    });
   let shop = offers(meta.state.unlocks);
   const income = {
     run: wallet(),
@@ -180,14 +202,16 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     let blocked = '';
     while (true) {
       shop = offers(balance.unlocks);
-      const available = shop.filter(
+      const spellOffers = nextSpells();
+      const items: Offer[] = shop.filter((x) => !meta.isUnlocked(x.id));
+      const available = [...items, ...spellOffers].filter(
         (x) =>
-          !meta.isUnlocked(x.id) &&
           meta.level >= (x.minLevel ?? 1) &&
           (!x.requiresAchievement ||
             meta.hasAchievement(x.requiresAchievement)) &&
           (!x.id.startsWith('droneModule:') || meta.isUnlocked('drone:base')),
       );
+      if (spells.length) available.sort(order);
       const next = available.find(
         (x) =>
           priority(profile, x.id) === priority(profile, available[0]!.id) &&
@@ -198,7 +222,10 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
         if (target) blocked = 'NOX';
         break;
       }
-      meta.buyUnlock(next.id);
+      const spell = next.id.startsWith('power:') ? next.id.slice(6) : null;
+      if (!spell) meta.buyUnlock(next.id);
+      else if (meta.powerLevel(spell)) meta.upgradePower(spell);
+      else meta.buyPower(spell);
       bought.push(next.id);
       if (rifles.includes(next.id)) marks.first ??= hours;
       add(spent, next.cost);
@@ -211,14 +238,15 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
       add(income.achievement, { data: reward.data ?? 0 });
     }
     const has = (id: string) => meta.isUnlocked(id);
-    const owned = shop.filter((x) => has(x.id)).length;
+    const owned = shop.filter((x) => has(x.id)).length + ownedSteps();
+    const total = shop.length + spellSteps;
     if (rifles.every(has)) marks.six ??= hours;
     if (has('drone:base')) {
       marks.drone ??= hours;
       if (!marks.path && sets.some((set) => set.every(has))) marks.path = hours;
     }
-    if (owned >= shop.length / 2) marks.half ??= hours;
-    if (owned === shop.length) marks.all ??= hours;
+    if (owned >= total / 2) marks.half ??= hours;
+    if (owned === total) marks.all ??= hours;
     rows.push({
       hours,
       session,
@@ -226,7 +254,7 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
       owned,
       bought,
       data: balance.data,
-      blocked: blocked || (owned < shop.length ? 'warunek' : ''),
+      blocked: blocked || (owned < total ? 'warunek' : ''),
     });
   }
 
@@ -340,7 +368,10 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     income,
     spent,
     cards,
-    total: shop.length,
-    missing: shop.filter((x) => !meta.isUnlocked(x.id)).map((x) => x.id),
+    total: shop.length + spellSteps,
+    missing: [
+      ...shop.filter((x) => !meta.isUnlocked(x.id)).map((x) => x.id),
+      ...nextSpells().map(({ id }) => id),
+    ],
   };
 }
