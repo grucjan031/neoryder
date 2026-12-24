@@ -1518,8 +1518,12 @@ export class RoomScene implements Scene {
     if (this.manualEncounter) this.director.stop();
     if (this.health.dead) this.onPlayerDied();
     this.render(1, 0);
-    for (const fx of [this.hazardView, this.bossFx])
-      if (fx) new WarmShow().show(fx.root);
+    for (const fx of [
+      this.hazardView?.root,
+      this.bossFx?.root,
+      this.perks.fxRoot,
+    ])
+      if (fx) new WarmShow().show(fx);
     this.root.visible = true;
     this.initDone = true;
   }
