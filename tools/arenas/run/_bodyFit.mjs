@@ -31,7 +31,9 @@ const LOOSE = new Set(
   mtr_portal_wall off_security_turnstile pst_sofa pst_throne res_arc_floor_lamp res_armor_display_stand
   res_drone_charging_dock res_foyer_console res_grand_piano_holo res_holo_globe_stand res_lounge_armchair
   res_luxury_sofa_l res_master_bed_king res_security_console run25_trap trm_agv_lift trm_sort_table
-  vlt_scanner wh_conveyor_scanner wh_forklift wh_walker`.split(/\s+/),
+  vlt_scanner wh_conveyor_scanner wh_forklift wh_walker
+  run29_ticket run29_wagon run29_bumper_a run29_bumper_b run29_bumper_c run29_photo run29_tree run29_spook_car
+  run29_control run29_striker run29_ghost run29_gondola_13 run29_horse_a run29_horse_b run29_horse_c`.split(/\s+/),
 );
 
 /** Duże modele z własną siatką pocisków: ich ukryte bryły zatrzymują tylko ciała. */

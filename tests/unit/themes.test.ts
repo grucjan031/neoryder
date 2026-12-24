@@ -48,6 +48,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'block',
     'bulwarStation',
     'cave',
+    'cometPark',
     'commandCenter',
     'dataVault',
     'goliatLab',

@@ -1,0 +1,75 @@
+{
+  "id": "cometPark",
+  "title": "Mżawka nad Kometą",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0.34,
+    "speed": 15,
+    "color": "#8a92b8",
+    "opacity": 0.22,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 0.8,
+      "z": 0.4
+    },
+    "strength": 1.9,
+    "gustStrength": 0.4,
+    "gustPeriodS": 9
+  },
+  "fog": {
+    "color": "#1c1836",
+    "density": 0.007,
+    "heightM": 8,
+    "strength": 0.34,
+    "nearM": 38,
+    "farM": 170
+  },
+  "surface": {
+    "gloss": 0.42,
+    "reflections": 0.95,
+    "puddles": 0.75
+  },
+  "lighting": {
+    "hemiIntensity": 3.5,
+    "keyIntensity": 1.1,
+    "panoramaEnabled": true
+  },
+  "sky": {
+    "horizonColor": "#33265a"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0,
+    "sizeM": 0.12,
+    "opacity": 0,
+    "color": "#8991a0",
+    "lifeS": 8
+  },
+  "ambience": [
+    {
+      "kind": "rain",
+      "gain": 0.2,
+      "radiusM": 100
+    },
+    {
+      "kind": "wind",
+      "gain": 0.12,
+      "radiusM": 100
+    },
+    {
+      "kind": "generator",
+      "gain": 0.05,
+      "radiusM": 90
+    }
+  ]
+}

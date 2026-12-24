@@ -1,0 +1,150 @@
+{
+  "set": "run30",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "run30_tile",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Kafle szmaragdowe",
+      "subject": "glazed handmade bathhouse wall tiles, small rectangular bricks in running bond, deep bottle-green with varied glaze tones, cream grout, a few hairline cracks an",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: glazed handmade bathhouse wall tiles, small rectangular bricks in running bond, deep bottle-green with varied glaze tones, cream grout, a few hairline cracks and chipped corners, soft gloss. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_tile_warm",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Kafle miodowe",
+      "subject": "glazed handmade hammam wall tiles, eight-point star and cross pattern in honey ochre, cream and a little dark brown, uneven glaze, fine dark grout",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: glazed handmade hammam wall tiles, eight-point star and cross pattern in honey ochre, cream and a little dark brown, uneven glaze, fine dark grout. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_mosaic",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Mozaika posadzki",
+      "subject": "roman bathhouse floor mosaic of tiny square tesserae, cream ground with a repeating dark-green wave scroll and small ochre fish-scale rosettes, some tesserae mi",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: roman bathhouse floor mosaic of tiny square tesserae, cream ground with a repeating dark-green wave scroll and small ochre fish-scale rosettes, some tesserae missing, damp. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_pool",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Mozaika niecki",
+      "subject": "swimming pool basin mosaic of tiny square glass tiles, mixed royal blue and navy tones with scattered gold tiles, white grout, faint limescale",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: swimming pool basin mosaic of tiny square glass tiles, mixed royal blue and navy tones with scattered gold tiles, white grout, faint limescale. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_vault",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Sklepienie",
+      "subject": "painted plaster bathhouse vault, dark indigo with gold stars in a regular grid, thin cream ribs dividing it into square coffers, damp stains and flaking plaster",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: painted plaster bathhouse vault, dark indigo with gold stars in a regular grid, thin cream ribs dividing it into square coffers, damp stains and flaking plaster at the edges. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_hero",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mozaika główna: Para",
+      "subject": "monumental socialist-modernist wall mosaic of small tesserae: a giant calm woman's face in profile exhaling steam that turns into swirling white herons, sun of ",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1536x1024 canvas edge to edge, no mockup, no wall behind, no watermark: monumental socialist-modernist wall mosaic of small tesserae: a giant calm woman's face in profile exhaling steam that turns into swirling white herons, sun of gold tiles on the left, blue moon on the right, waves at the bottom, bottle green, ochre, cream, royal blue, no text. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_hot",
+      "category": "posters",
+      "width": 1024,
+      "height": 1024,
+      "description": "Mozaika Ciepło",
+      "subject": "round wall mosaic medallion filling a square canvas, golden sun face with closed eyes, ochre and cream tesserae, corners filled with dark green tesserae, word a",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1024x1024 canvas edge to edge, no mockup, no wall behind, no watermark: round wall mosaic medallion filling a square canvas, golden sun face with closed eyes, ochre and cream tesserae, corners filled with dark green tesserae, word at the bottom exactly 'CIEPŁO'. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_cold",
+      "category": "posters",
+      "width": 1024,
+      "height": 1024,
+      "description": "Mozaika Zimno",
+      "subject": "round wall mosaic medallion filling a square canvas, royal blue crescent moon face with closed eyes and snow crystals, navy and cream tesserae, corners filled w",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1024x1024 canvas edge to edge, no mockup, no wall behind, no watermark: round wall mosaic medallion filling a square canvas, royal blue crescent moon face with closed eyes and snow crystals, navy and cream tesserae, corners filled with dark green tesserae, word at the bottom exactly 'ZIMNO'. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_rules",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Regulamin łaźni",
+      "subject": "white enamel bathhouse notice with bottle-green lettering and chipped edges, title exactly 'ŁAŹNIA PARA — REGULAMIN', lines exactly '1. Broń do skrytki.' '2. Ur",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: white enamel bathhouse notice with bottle-green lettering and chipped edges, title exactly 'ŁAŹNIA PARA — REGULAMIN', lines exactly '1. Broń do skrytki.' '2. Urazy do skrytki.' '3. Klapki obowiązkowe.' '4. Nie skakać na bombę.'. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_truce",
+      "category": "posters",
+      "width": 1024,
+      "height": 768,
+      "description": "Rozejm",
+      "subject": "old parchment treaty in the owner's office, many different gang seals in amber, green and violet wax, title exactly 'ROZEJM PARY', line exactly 'W wodzie wszysc",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1024x768 canvas edge to edge, no mockup, no wall behind, no watermark: old parchment treaty in the owner's office, many different gang seals in amber, green and violet wax, title exactly 'ROZEJM PARY', line exactly 'W wodzie wszyscy jesteśmy goli', one corner torn off. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_price",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Cennik",
+      "subject": "wooden price board with cream painted lettering, title exactly 'CENNIK', lines exactly 'KĄPIEL 12' 'SAUNA 15' 'MASAŻ 30' 'MILCZENIE 100', small towel ornament",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: wooden price board with cream painted lettering, title exactly 'CENNIK', lines exactly 'KĄPIEL 12' 'SAUNA 15' 'MASAŻ 30' 'MILCZENIE 100', small towel ornament. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_laundry",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Kartka z pralni",
+      "subject": "yellowed handwritten note taped to a wall, exactly 'Kto oddał togę z dziurą po kuli — odbiór w piątek. Dziury nie zaszywamy.', small drawing of a towel on a lin",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: yellowed handwritten note taped to a wall, exactly 'Kto oddał togę z dziurą po kuli — odbiór w piątek. Dziury nie zaszywamy.', small drawing of a towel on a line. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_sign_para",
+      "category": "signs",
+      "width": 1536,
+      "height": 768,
+      "description": "Szyld łaźni",
+      "subject": "elegant 1960s lettering exactly 'PARA' in warm white neon with three rising steam wave lines in amber above and a blue water line below",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1536x768: elegant 1960s lettering exactly 'PARA' in warm white neon with three rising steam wave lines in amber above and a blue water line below. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_sign_sauna",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld saun",
+      "subject": "lettering exactly 'SAUNY' in amber neon with a small flame-shaped steam swirl",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'SAUNY' in amber neon with a small flame-shaped steam swirl. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_sign_szatnia",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld szatni",
+      "subject": "lettering exactly 'SZATNIA' in green neon with a coat hanger outline in warm white",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'SZATNIA' in green neon with a coat hanger outline in warm white. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run30_sign_kotlownia",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld kotłowni",
+      "subject": "lettering exactly 'KOTŁOWNIA' in amber neon with a valve wheel outline",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'KOTŁOWNIA' in amber neon with a valve wheel outline. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    }
+  ]
+}

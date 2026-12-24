@@ -2689,6 +2689,11 @@ export const tuning = {
     waveSpeed: 1.2,
     /** Jasność odbić tafli z `reflectBox` (hala kryjówki). */
     waterReflectStrength: 0.9,
+    /** Krzywe zwierciadła (`mirror`): jasność odbicia, wygięcie tafli, zasięg i zwłoka jednorazowej sondy. */
+    mirrorStrength: 0.85,
+    mirrorWarp: 0.05,
+    mirrorProbeRangeM: 9,
+    mirrorProbeDelayFrames: 40,
     dripPeriodS: 1.8,
   },
   /** Żywa stacja: parametry oprawy Węzła Kamienna. */

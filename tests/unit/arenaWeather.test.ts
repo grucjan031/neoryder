@@ -104,6 +104,7 @@ describe('pogoda z danych', () => {
       'caveDamp',
       'clearNight',
       'club',
+      'cometPark',
       'commandCenter',
       'dataVault',
       'drizzleWind',

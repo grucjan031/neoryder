@@ -70,6 +70,28 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       reflectBox: z.object({ min: vec3, max: vec3 }).strict().optional(),
     })
     .strict(),
+  // Pionowe tafle luster ze wspólną sondą w `position`; odbicie jest statyczne i nie pokazuje postaci.
+  z
+    .object({
+      kind: z.literal('mirror'),
+      blocksBullets: z.boolean().optional(),
+      position: vec3,
+      reflectBox: z.object({ min: vec3, max: vec3 }).strict(),
+      panes: z
+        .array(
+          z
+            .object({
+              position: vec3,
+              /** Lico tafli: 0 = +Z. */
+              yaw: finite,
+              w: positive,
+              h: positive,
+            })
+            .strict(),
+        )
+        .min(1),
+    })
+    .strict(),
   // Obracany model miasta (koło, karuzela, ruletka); kolizję i oś daje statyczna reszta układu.
   z
     .object({
@@ -116,6 +138,7 @@ export const pieceDefaults: Record<SetPieceDefinition['kind'], boolean> = {
   lightShaft: false,
   waterSurface: false,
   spinner: false,
+  mirror: false,
 };
 
 /** Materiał bloku układu; `world` = dotychczasowy materiał świata. */

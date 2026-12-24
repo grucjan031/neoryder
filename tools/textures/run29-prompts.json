@@ -1,0 +1,159 @@
+{
+  "set": "run29",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "run29_ground",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Asfalt lunaparku",
+      "subject": "cracked wet amusement-park asphalt, dark blue-grey, faded painted ochre and dusty-violet stars and swirls worn by feet, tiny confetti scraps, damp darker patche",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: cracked wet amusement-park asphalt, dark blue-grey, faded painted ochre and dusty-violet stars and swirls worn by feet, tiny confetti scraps, damp darker patches, weeds in cracks. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_stripes",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Płótno w pasy",
+      "subject": "weathered circus tent canvas with wide vertical stripes alternating dirty cream and deep violet, stitched seams, water stains, mildew at places, fabric weave",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: weathered circus tent canvas with wide vertical stripes alternating dirty cream and deep violet, stitched seams, water stains, mildew at places, fabric weave. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_boards",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Malowane deski budek",
+      "subject": "old fairground booth boards, vertical wooden planks with thick chipped bottle-green paint, traces of older ochre paint, a thin faded cream line pattern, nail he",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: old fairground booth boards, vertical wooden planks with thick chipped bottle-green paint, traces of older ochre paint, a thin faded cream line pattern, nail heads. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_rounding",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Panele karuzeli",
+      "subject": "ornate vintage carousel rounding panels in a 2x2 repeat, deep navy lacquer with carved gold scrolls, small round mirrors and painted golden comets, aged and sli",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: ornate vintage carousel rounding panels in a 2x2 repeat, deep navy lacquer with carved gold scrolls, small round mirrors and painted golden comets, aged and slightly chipped. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_spook",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Sklejka tunelu strachu",
+      "subject": "black-violet painted plywood wall of a ghost train, glowing-green and ochre hand-painted stars, bats and bare crooked trees in a loose repeat, brush strokes, sc",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: black-violet painted plywood wall of a ghost train, glowing-green and ochre hand-painted stars, bats and bare crooked trees in a loose repeat, brush strokes, scuffs, plywood joints. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_track",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Blacha toru samochodzików",
+      "subject": "dodgem floor of large square steel plates, dark graphite, bolted joints, black rubber skid arcs, faded ochre checker paint remains, polished worn trails",
+      "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: dodgem floor of large square steel plates, dark graphite, bolted joints, black rubber skid arcs, faded ochre checker paint remains, polished worn trails. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_poster_park",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Afisz lunaparku",
+      "subject": "vintage faded amusement park poster peeling at corners: a comet racing around a ferris wheel over a night city, title exactly 'LUNAPARK KOMETA', subtitle exactl",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: vintage faded amusement park poster peeling at corners: a comet racing around a ferris wheel over a night city, title exactly 'LUNAPARK KOMETA', subtitle exactly 'OSTATNI SEZON', violet, amber, cream, green. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mural: kometa nad młynem",
+      "subject": "large weathered painted fairground mural: a smiling golden comet with a long flowing violet and amber tail flying over a ferris wheel, carousel horses with gree",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1536x1024 canvas edge to edge, no mockup, no wall behind, no watermark: large weathered painted fairground mural: a smiling golden comet with a long flowing violet and amber tail flying over a ferris wheel, carousel horses with green manes galloping on clouds, cracked paint, navy night sky, no text. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_fortune",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Szyld wróżki",
+      "subject": "fairground fortune-teller booth sign: painted open palm with an amber eye, moon phases, violet drapery, title exactly 'WRÓŻKA ZENOBIA', bottom line exactly 'WIE",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: fairground fortune-teller booth sign: painted open palm with an amber eye, moon phases, violet drapery, title exactly 'WRÓŻKA ZENOBIA', bottom line exactly 'WIEM, ŻE TU JESTEŚ'. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_targets",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Tło strzelnicy",
+      "subject": "shooting gallery painted backdrop: navy sky, rolling green hills, rows of numbered cream and ochre round bullseye targets, tin ducks on a wave line, bullet dent",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1536x1024 canvas edge to edge, no mockup, no wall behind, no watermark: shooting gallery painted backdrop: navy sky, rolling green hills, rows of numbered cream and ochre round bullseye targets, tin ducks on a wave line, bullet dents, no text except numbers. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_map",
+      "category": "posters",
+      "width": 1024,
+      "height": 768,
+      "description": "Plan lunaparku",
+      "subject": "illustrated isometric cartoon amusement park map on aged cream paper: ferris wheel, carousel, dodgems hall, ghost tunnel with giant mask, coaster loop, food sta",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1024x768 canvas edge to edge, no mockup, no wall behind, no watermark: illustrated isometric cartoon amusement park map on aged cream paper: ferris wheel, carousel, dodgems hall, ghost tunnel with giant mask, coaster loop, food stalls; title exactly 'PLAN LUNAPARKU KOMETA'; a green handwritten scribble exactly 'nie wsiadaj do nr 13'. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_notice",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Nakaz zamknięcia",
+      "subject": "official closure notice on wrinkled cream paper stapled, stamp in violet ink, title exactly 'OBIEKT ZAMKNIĘTY', below exactly 'Teren przejmuje Kurogane Arms', h",
+      "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: official closure notice on wrinkled cream paper stapled, stamp in violet ink, title exactly 'OBIEKT ZAMKNIĘTY', below exactly 'Teren przejmuje Kurogane Arms', handwritten green note exactly 'karuzela nie wie o tym'. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_sign_kometa",
+      "category": "signs",
+      "width": 1536,
+      "height": 768,
+      "description": "Szyld bramy",
+      "subject": "huge fairground gate sign, chunky marquee letters exactly 'KOMETA' in amber bulbs, a violet comet with a long blue tail sweeping behind the letters",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1536x768: huge fairground gate sign, chunky marquee letters exactly 'KOMETA' in amber bulbs, a violet comet with a long blue tail sweeping behind the letters. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_sign_strzelnica",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld strzelnicy",
+      "subject": "lettering exactly 'STRZELNICA' in green neon with an amber bullseye target and a duck outline",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'STRZELNICA' in green neon with an amber bullseye target and a duck outline. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_sign_autodrom",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld autodromu",
+      "subject": "lettering exactly 'AUTODROM' in blue neon with an amber bumper car outline and lightning bolts",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'AUTODROM' in blue neon with an amber bumper car outline and lightning bolts. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_sign_strach",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld tunelu strachu",
+      "subject": "dripping spooky lettering exactly 'TUNEL STRACHU' in violet neon with a small green ghost",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: dripping spooky lettering exactly 'TUNEL STRACHU' in violet neon with a small green ghost. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    },
+    {
+      "id": "run29_sign_wata",
+      "category": "signs",
+      "width": 1024,
+      "height": 512,
+      "description": "Szyld waty cukrowej",
+      "subject": "lettering exactly 'WATA CUKROWA' in warm white neon with a violet candy floss cloud on an amber stick",
+      "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'WATA CUKROWA' in warm white neon with a violet candy floss cloud on an amber stick. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere."
+    }
+  ]
+}

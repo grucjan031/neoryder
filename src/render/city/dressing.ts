@@ -33,6 +33,7 @@ import { FusionReactor } from '../fusionReactor';
 import { Searchlight } from './searchlight';
 import { DepartureBoard } from './departureBoard';
 import { LightShaft } from './lightShaft';
+import { Mirror } from './mirror';
 import { Spinner } from './spinner';
 import { WaterSurface } from './waterSurface';
 import { loadSettings } from '../../core/save';
@@ -96,7 +97,7 @@ export function lightSpotFloors(
 export class CityDressing {
   private readonly reactors: FusionReactor[] = [];
   private readonly metroPieces: (
-    DepartureBoard | LightShaft | WaterSurface | Searchlight | Spinner
+    DepartureBoard | LightShaft | WaterSurface | Searchlight | Spinner | Mirror
   )[] = [];
   private renderTimeS = 0;
   private readonly signs?: SignRenderer;
@@ -144,7 +145,9 @@ export class CityDressing {
                 ? new Searchlight(def)
                 : def.kind === 'spinner'
                   ? new Spinner(def)
-                  : new WaterSurface(def);
+                  : def.kind === 'mirror'
+                    ? new Mirror(def)
+                    : new WaterSurface(def);
         this.metroPieces.push(piece);
         roots.push(piece.root);
       }

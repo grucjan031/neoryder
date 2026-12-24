@@ -261,7 +261,10 @@
     "decon_shower",
     "secret_shelf",
     "run28_wall",
-    "run28_ext_"
+    "run28_ext_",
+    "run29_facade",
+    "run29_fence",
+    "run29_rail"
   ],
   "stretchModels": {
     "pillar": [1, 4, 1],
