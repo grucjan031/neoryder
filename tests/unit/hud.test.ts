@@ -461,7 +461,8 @@ describe('Hud', () => {
     try {
       power.step(SIM_DT, { pressed: true, held: true, released: false });
       hud.step(1);
-      expect(query('.hud__power-cooldown').textContent).toBe('');
+      // Aktywna moc pokazuje pozostały czas działania, a nie odnowienie.
+      expect(query('.hud__power-cooldown').textContent).toBe('2.0 s');
       power.step(power.def.kind === 'focus' ? power.def.durationS : 0, {
         pressed: false,
         held: false,

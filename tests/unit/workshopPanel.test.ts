@@ -208,30 +208,26 @@ describe('workshopState', () => {
     expect(find('weapon:scatter').minLevel).toBe(2);
     manager.debugAddXp(1_000_000);
     rows = unlockRows(manager);
-    const poor = new MetaManager({ ...manager.state, data: 199 });
+    const poor = new MetaManager({ ...manager.state, data: 31 });
     rows = unlockRows(poor);
-    expect(find('slot:power2').status).toBe('data');
+    expect(find('weapon:rifle').status).toBe('data');
     poor.debugAddData(1);
-    expect(unlockRows(poor).find((r) => r.id === 'slot:power2')!.status).toBe(
+    expect(unlockRows(poor).find((r) => r.id === 'weapon:rifle')!.status).toBe(
       'buyable',
     );
   });
 
-  it('grupy: Bronie, Moce, Ostrza, Sloty; startowe posiadane na początku', () => {
+  it('grupy: Bronie, Ostrza, Moduły, Rdzenie; spelle i sloty nie są towarem warsztatu', () => {
     const groups = groupRows(
       unlockRows(new MetaManager(createStarterMetaState())),
     );
     expect(groups.map((g) => g.kind)).toEqual([
       'weapon',
-      'power',
       'blade',
-      'slot',
       'module',
       'core',
     ]);
     expect(groups[0]!.rows[0]!.status).toBe('owned');
-    // Sloty broni 1/2/3 są stałe: w grupie Sloty został tylko drugi slot mocy.
-    expect(groups[3]!.rows.map((r) => r.name)).toEqual(['Drugi slot mocy']);
   });
 
   it('toggleSelection: limit slotów i ostatnia pozycja', () => {
@@ -516,7 +512,7 @@ describe('createWorkshopPanel', () => {
       m.debugAddData(10_000);
       m.debugAddXp(1_000_000);
       m.buyUnlock('weapon:rifle');
-      m.buyUnlock('power:grab');
+      m.buyPower('grab');
     });
     panel.refresh();
     const spy = vi.spyOn(manager, 'setLoadout');
@@ -610,14 +606,13 @@ describe('createWorkshopPanel', () => {
     ).toContain('Ostrze podstawowe nie przyjmuje ulepszeń');
   });
 
-  it('nazwy ostrzy i slotów pochodzą z tekstów', () => {
+  it('nazwy ostrzy pochodzą z tekstów, a spelli i ich slotów nie ma w sprzedaży', () => {
     const { panel } = setup();
     expect(row(panel.root, 'blade:plasmaBlade').textContent).toContain(
       'Ostrze plazmowe',
     );
-    expect(row(panel.root, 'slot:power2').textContent).toContain(
-      'Drugi slot mocy',
-    );
+    expect(panel.root.querySelector('[data-unlock^="power:"]')).toBeNull();
+    expect(panel.root.querySelector('[data-unlock^="slot:"]')).toBeNull();
   });
 
   it('bez WebGL (jsdom) podgląd się nie tworzy, a panel działa i niesie atrybuty', () => {

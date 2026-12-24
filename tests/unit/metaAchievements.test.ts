@@ -165,13 +165,13 @@ describe('MetaManager: naszywki Iskry', () => {
     const meta = make();
     meta.debugAddData(2500);
     meta.debugAddXp(5000);
-    expect(() => meta.buyUnlock('power:focus')).toThrow(
-      'Wymagana naszywka: Głos Rezonansu.',
+    expect(() => meta.buyUnlock('module:overloadCell')).toThrow(
+      'Wymagana naszywka: Rezonator.',
     );
     expect(meta.state.data).toBe(2520);
-    meta.debugGrantAchievement('glos-rezonansu');
-    meta.buyUnlock('power:focus');
-    expect(meta.isUnlocked('power:focus')).toBe(true);
+    meta.debugGrantAchievement('rezonator');
+    meta.buyUnlock('module:overloadCell');
+    expect(meta.isUnlocked('module:overloadCell')).toBe(true);
     for (const [item, achievement] of [
       ['module:superconductor', 'reka-strzelca'],
     ] as const) {

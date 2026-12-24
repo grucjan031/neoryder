@@ -24,6 +24,7 @@ import {
   loadUnlockDefinitions,
   unlockDefinitions,
 } from '../../src/progression/unlocksSchema';
+import { powerShop } from '../../src/progression/powerShop';
 import { bladeDefinitions } from '../../src/combat/melee/bladeSchema';
 import { powerDefinitions } from '../../src/combat/powers/registry';
 import { weaponDefinitions } from '../../src/combat/weapons/weaponSchema';

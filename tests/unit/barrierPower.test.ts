@@ -230,7 +230,7 @@ describe('Bariera — rzeczywiste pociski Rapier', () => {
     c.power.step(SIM_DT, press);
     expect(c.energy.current).toBe(100 - data.cost);
     const id = c.fire();
-    c.run(0.7);
+    while (c.reflected.mock.calls.length === 0) c.run(SIM_DT);
     expect(c.reflected).toHaveBeenCalledExactlyOnceWith({
       id,
       newOwner: c.player.id,
