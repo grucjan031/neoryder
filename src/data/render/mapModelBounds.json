@@ -17923,20 +17923,25 @@
       "mat_dc_mirror_tiles",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_rounding"
     ]
   },
   "run29_carousel_top": {
-    "min": [-6.471, 4.267, -6.193],
-    "max": [6.478, 8.11, 6.193],
+    "min": [-6.471, 4.206, -6.193],
+    "max": [6.478, 8.77, 6.193],
     "materials": [
       "mat_blk_violet",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
       "mat_run28_gold",
-      "mat_run29_rounding"
+      "mat_run29_rounding",
+      "mat_screen_run29_rim",
+      "mat_vlt_dark"
     ]
   },
   "run29_horse_a": {
@@ -17976,32 +17981,33 @@
     ]
   },
   "run29_wheel": {
-    "min": [-9.27, -9.27, -1.5],
-    "max": [9.27, 9.27, 1.5],
+    "min": [-9.29, -9.29, -1.5],
+    "max": [9.29, 9.29, 1.5],
     "materials": [
       "mat_blk_violet",
       "mat_light_white",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_blue",
       "mat_neon_violet",
       "mat_run28_gold",
       "mat_run29_rounding"
     ]
   },
   "run29_gondola_a": {
-    "min": [-0.95, -2.15, -0.85],
-    "max": [0.95, -0.06, 0.85],
+    "min": [-0.985, -2.15, -0.881],
+    "max": [0.984, -0.06, 0.881],
     "materials": [
       "mat_blk_violet",
       "mat_mtr_white",
-      "mat_neon_amber",
+      "mat_neon_violet",
       "mat_run28_gold",
       "mat_vlt_dark"
     ]
   },
   "run29_gondola_b": {
-    "min": [-0.95, -2.15, -0.85],
-    "max": [0.95, -0.06, 0.85],
+    "min": [-0.985, -2.15, -0.881],
+    "max": [0.984, -0.06, 0.881],
     "materials": [
       "mat_blk_violet",
       "mat_mtr_white",
@@ -18012,15 +18018,15 @@
     ]
   },
   "run29_gondola_c": {
-    "min": [-0.95, -2.15, -0.85],
-    "max": [0.95, -0.06, 0.85],
+    "min": [-0.985, -2.15, -0.881],
+    "max": [0.984, -0.06, 0.881],
     "materials": [
+      "mat_light_white",
+      "mat_mtr_navy",
       "mat_mtr_white",
-      "mat_neon_amber",
       "mat_run28_gold",
       "mat_run29_ochre",
-      "mat_vlt_dark",
-      "mat_vlt_emerald"
+      "mat_vlt_dark"
     ]
   },
   "run29_gondola_13": {
@@ -18036,24 +18042,27 @@
   },
   "run29_wheel_frame": {
     "min": [-5.87, -11.6, -3.21],
-    "max": [5.87, 0.62, 3.35],
+    "max": [5.87, 0.62, 3.37],
     "materials": [
       "mat_blk_violet",
       "mat_concrete",
       "mat_metal",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
       "mat_run28_gold",
-      "mat_vlt_emerald"
+      "mat_vlt_dark"
     ]
   },
   "run29_ship": {
-    "min": [-5.399, -6.891, -1.5],
+    "min": [-5.399, -6.896, -1.5],
     "max": [5.399, 0.26, 1.5],
     "materials": [
       "mat_blk_violet",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_blue",
       "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
@@ -18066,22 +18075,23 @@
     "max": [3.87, 1.25, 2.75],
     "materials": [
       "mat_concrete",
-      "mat_metal",
       "mat_mtr_navy",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
       "mat_rubber",
-      "mat_run28_gold"
+      "mat_run28_gold",
+      "mat_vlt_dark"
     ]
   },
   "run29_bumper_a": {
-    "min": [-0.57, 0.05, -1.08],
-    "max": [0.57, 3.115, 0.88],
+    "min": [-0.601, 0.0, -0.92],
+    "max": [0.601, 1.224, 0.92],
     "materials": [
       "mat_blk_violet",
-      "mat_metal",
       "mat_mtr_white",
-      "mat_neon_amber",
+      "mat_neon_violet",
       "mat_rubber",
       "mat_run28_gold",
       "mat_run29_ochre",
@@ -18089,13 +18099,13 @@
     ]
   },
   "run29_bumper_b": {
-    "min": [-0.57, 0.05, -1.08],
-    "max": [0.57, 3.115, 0.88],
+    "min": [-0.601, 0.0, -1.08],
+    "max": [0.601, 3.115, 0.92],
     "materials": [
-      "mat_light_white",
       "mat_metal",
       "mat_mtr_navy",
       "mat_mtr_white",
+      "mat_neon_amber",
       "mat_rubber",
       "mat_run28_gold",
       "mat_run29_ochre",
@@ -18103,16 +18113,15 @@
     ]
   },
   "run29_bumper_c": {
-    "min": [-0.57, 0.05, -1.08],
-    "max": [0.57, 3.115, 0.88],
+    "min": [-0.601, 0.0, -0.92],
+    "max": [0.601, 1.224, 0.92],
     "materials": [
-      "mat_light_white",
-      "mat_metal",
+      "mat_mtr_navy",
       "mat_mtr_white",
+      "mat_neon_blue",
       "mat_rubber",
       "mat_run28_gold",
-      "mat_vlt_dark",
-      "mat_vlt_emerald"
+      "mat_vlt_dark"
     ]
   },
   "run29_column": {
@@ -18132,6 +18141,7 @@
     "materials": [
       "mat_blk_violet",
       "mat_light_white",
+      "mat_metal",
       "mat_mtr_navy",
       "mat_mtr_white",
       "mat_neon_amber",
@@ -18142,7 +18152,8 @@
       "mat_run29_boards",
       "mat_run29_ochre",
       "mat_run29_rounding",
-      "mat_trim"
+      "mat_trim",
+      "mat_vlt_dark"
     ]
   },
   "run29_ticket": {
@@ -18152,12 +18163,17 @@
       "mat_blk_violet",
       "mat_glass_clear",
       "mat_light_white",
+      "mat_mtr_navy",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_boards",
-      "mat_run29_rounding"
+      "mat_run29_ochre",
+      "mat_run29_rounding",
+      "mat_screen_run29_ticket",
+      "mat_vlt_dark"
     ]
   },
   "run29_stall_shoot": {
@@ -18166,10 +18182,11 @@
     "materials": [
       "mat_blk_violet",
       "mat_light_white",
-      "mat_metal",
       "mat_mtr_navy",
       "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_boards",
@@ -18189,6 +18206,7 @@
       "mat_neon_amber",
       "mat_neon_blue",
       "mat_neon_green",
+      "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_boards",
@@ -18213,12 +18231,14 @@
     "max": [2.55, 3.599, 1.724],
     "materials": [
       "mat_blk_violet",
+      "mat_mtr_white",
       "mat_neon_amber",
       "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_boards",
-      "mat_run29_ochre"
+      "mat_run29_ochre",
+      "mat_vlt_dark"
     ]
   },
   "run29_striker": {
@@ -18227,13 +18247,14 @@
     "materials": [
       "mat_blk_violet",
       "mat_metal",
-      "mat_mtr_white",
       "mat_neon_amber",
+      "mat_neon_green",
       "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_rubber",
       "mat_run28_gold",
       "mat_run29_rounding",
+      "mat_vlt_dark",
       "mat_vlt_emerald"
     ]
   },
@@ -18313,9 +18334,9 @@
     "min": [-0.689, 0.0, -1.167],
     "max": [0.689, 1.464, 1.28],
     "materials": [
-      "mat_metal",
       "mat_mtr_navy",
       "mat_neon_amber",
+      "mat_neon_blue",
       "mat_neon_violet",
       "mat_run28_gold",
       "mat_run29_ochre",
@@ -18346,37 +18367,43 @@
   },
   "run29_queue_rail": {
     "min": [-1.0, 0.0, -0.095],
-    "max": [1.0, 1.13, 0.095],
+    "max": [1.0, 1.1, 0.095],
     "materials": [
       "mat_blk_violet",
       "mat_metal",
       "mat_mtr_white",
-      "mat_run28_gold",
-      "mat_run29_ochre"
+      "mat_neon_violet",
+      "mat_run28_gold"
     ]
   },
   "run29_lamp": {
-    "min": [-0.634, 0.0, -0.71],
-    "max": [0.646, 4.26, 0.461],
+    "min": [-0.721, 0.0, -0.809],
+    "max": [0.735, 4.26, 0.537],
     "materials": [
       "mat_light_white",
       "mat_mtr_navy",
       "mat_neon_amber",
+      "mat_neon_violet",
       "mat_run28_gold"
     ]
   },
   "run29_cotton": {
-    "min": [-0.95, -0.015, -0.62],
+    "min": [-0.95, 0.0, -0.62],
     "max": [0.95, 2.55, 0.62],
     "materials": [
       "mat_blk_violet",
       "mat_blk_white",
       "mat_metal",
       "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_ochre",
-      "mat_run29_rounding"
+      "mat_run29_rounding",
+      "mat_screen_run29_smile",
+      "mat_vlt_dark"
     ]
   },
   "run29_photo": {
@@ -18410,32 +18437,36 @@
   },
   "run29_control": {
     "min": [-1.225, 0.0, -1.225],
-    "max": [1.212, 3.42, 1.244],
+    "max": [1.212, 3.56, 1.244],
     "materials": [
       "mat_blk_violet",
       "mat_glass_clear",
       "mat_light_white",
       "mat_metal",
       "mat_neon_amber",
+      "mat_neon_blue",
       "mat_neon_green",
       "mat_neon_violet",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_boards",
       "mat_run29_ochre",
-      "mat_run29_rounding"
+      "mat_run29_rounding",
+      "mat_vlt_dark"
     ]
   },
   "run29_facade": {
     "min": [-1.5, 0.0, -0.0],
-    "max": [1.5, 4.2, 0.198],
+    "max": [1.5, 4.2, 0.207],
     "materials": [
       "mat_light_white",
+      "mat_metal",
       "mat_neon_amber",
       "mat_res_dark_walnut",
       "mat_run28_gold",
       "mat_run29_boards",
-      "mat_run29_rounding"
+      "mat_run29_rounding",
+      "mat_vlt_dark"
     ]
   },
   "run29_facade_window": {
@@ -18477,13 +18508,13 @@
   },
   "run29_queue_rail_short": {
     "min": [-0.75, 0.0, -0.095],
-    "max": [0.75, 1.13, 0.095],
+    "max": [0.75, 1.1, 0.095],
     "materials": [
       "mat_blk_violet",
       "mat_metal",
       "mat_mtr_white",
-      "mat_run28_gold",
-      "mat_run29_ochre"
+      "mat_neon_violet",
+      "mat_run28_gold"
     ]
   },
   "run30_dome": {
@@ -19089,6 +19120,155 @@
       "mat_run28_gold",
       "mat_run30_copper",
       "mat_run30_tile",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_horse_mech": {
+    "min": [-0.231, -0.25, -1.03],
+    "max": [0.231, 4.6, 1.194],
+    "materials": [
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_horse_half": {
+    "min": [-0.26, -0.25, -1.03],
+    "max": [0.26, 4.6, 1.216],
+    "materials": [
+      "mat_mtr_navy",
+      "mat_mtr_white",
+      "mat_neon_violet",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_scoreboard": {
+    "min": [-2.8, 0.0, -0.02],
+    "max": [2.8, 3.71, 0.32],
+    "materials": [
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_run28_gold",
+      "mat_screen_run29_scores",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_reader": {
+    "min": [-0.25, 0.0, -0.25],
+    "max": [0.25, 1.355, 0.25],
+    "materials": [
+      "mat_blk_violet",
+      "mat_mtr_white",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_run28_gold",
+      "mat_screen_run29_reader",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_zenobia": {
+    "min": [-0.625, 0.0, -0.0],
+    "max": [0.625, 1.726, 0.505],
+    "materials": [
+      "mat_blk_violet",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_run29_ochre",
+      "mat_run29_rounding",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_ghost_rig": {
+    "min": [-0.645, 0.0, -0.475],
+    "max": [0.476, 0.456, 0.436],
+    "materials": [
+      "mat_metal",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_run28_gold",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_mascot": {
+    "min": [-0.647, 0.0, -0.381],
+    "max": [0.807, 2.56, 0.403],
+    "materials": [
+      "mat_blk_violet",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_run28_gold",
+      "mat_run29_ochre",
+      "mat_screen_run29_smile",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_mascot_broken": {
+    "min": [-0.687, -0.009, -0.405],
+    "max": [0.939, 1.815, 0.92],
+    "materials": [
+      "mat_blk_violet",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_run28_gold",
+      "mat_run29_ochre",
+      "mat_screen_run29_oops",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_sentry": {
+    "min": [-0.286, 0.0, -0.23],
+    "max": [0.513, 4.34, 0.738],
+    "materials": ["mat_mtr_white", "mat_neon_blue", "mat_vlt_dark"]
+  },
+  "run29_charger": {
+    "min": [-0.544, 0.0, -0.86],
+    "max": [0.544, 1.54, 0.544],
+    "materials": [
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_run28_gold",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_battery": {
+    "min": [-1.3, 0.0, -0.5],
+    "max": [1.308, 2.147, 0.56],
+    "materials": [
+      "mat_metal",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_run29_ochre",
+      "mat_vlt_dark"
+    ]
+  },
+  "run29_parasol": {
+    "min": [-1.4, 0.9, -1.4],
+    "max": [1.4, 2.99, 1.4],
+    "materials": [
+      "mat_blk_violet",
+      "mat_light_white",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_run28_gold",
       "mat_vlt_dark"
     ]
   }

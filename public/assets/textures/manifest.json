@@ -7578,5 +7578,95 @@
     "dominantColor": "#fefbe3",
     "description": "Szyld kotłowni",
     "bytes": 91488
+  },
+  {
+    "id": "run29_holo_comet",
+    "category": "holo",
+    "path": "holo/run29_holo_comet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#18151a",
+    "description": "Hologram komety nad bramą lunaparku",
+    "bytes": 95758
+  },
+  {
+    "id": "run29_holo_ghost",
+    "category": "holo",
+    "path": "holo/run29_holo_ghost.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#3a422f",
+    "description": "Hologram ducha z tunelu strachu",
+    "bytes": 50988
+  },
+  {
+    "id": "run29_holo_duck",
+    "category": "holo",
+    "path": "holo/run29_holo_duck.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#2b2c0d",
+    "description": "Holograficzny cel strzelnicy: kaczka",
+    "bytes": 48220
+  },
+  {
+    "id": "screen_run29_rim",
+    "category": "screens",
+    "path": "screens/screen_run29_rim.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#171515",
+    "description": "Ekran obwodowy karuzeli",
+    "bytes": 25826
+  },
+  {
+    "id": "screen_run29_ticket",
+    "category": "screens",
+    "path": "screens/screen_run29_ticket.webp",
+    "width": 576,
+    "height": 576,
+    "dominantColor": "#322818",
+    "description": "Ekran kasy biletowej",
+    "bytes": 71308
+  },
+  {
+    "id": "screen_run29_reader",
+    "category": "screens",
+    "path": "screens/screen_run29_reader.webp",
+    "width": 384,
+    "height": 384,
+    "dominantColor": "#18180e",
+    "description": "Ekran czytnika opasek",
+    "bytes": 17762
+  },
+  {
+    "id": "screen_run29_smile",
+    "category": "screens",
+    "path": "screens/screen_run29_smile.webp",
+    "width": 480,
+    "height": 240,
+    "dominantColor": "#150f04",
+    "description": "Twarz robota obsługi",
+    "bytes": 9100
+  },
+  {
+    "id": "screen_run29_oops",
+    "category": "screens",
+    "path": "screens/screen_run29_oops.webp",
+    "width": 480,
+    "height": 240,
+    "dominantColor": "#110e0f",
+    "description": "Twarz zepsutej maskotki",
+    "bytes": 10838
+  },
+  {
+    "id": "screen_run29_scores",
+    "category": "screens",
+    "path": "screens/screen_run29_scores.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#19191c",
+    "description": "Tablica wyników autodromu",
+    "bytes": 42746
   }
 ]
