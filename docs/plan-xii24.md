@@ -100,10 +100,11 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 ## Stan
 
-| Zadanie                     | Stan                                                                                                                                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A spelle                    | w toku, gałąź `spelle`, worktree `neoryder-run28`                                                                                                 |
-| B wieżyczki i minimapa      | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                                                                                     |
-| C wydajność                 | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                              |
-| Obrazki perków i spelli     | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py` |
-| D, E, F, G, H, I, J, etap 4 | czeka                                                                                                                                             |
+| Zadanie                  | Stan                                                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A spelle                 | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower` |
+| B wieżyczki i minimapa   | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                                                                                            |
+| C wydajność              | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
+| Obrazki perków i spelli  | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
+| D talenty                | w toku, gałąź `talenty`, worktree `neoryder-run28`                                                                                                       |
+| E, F, G, H, I, J, etap 4 | czeka                                                                                                                                                    |
