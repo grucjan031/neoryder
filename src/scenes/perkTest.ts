@@ -154,7 +154,7 @@ export class PerkTest extends RoomScene {
     this.panel = document.createElement('aside');
     this.panel.dataset.testid = 'perk-test';
     this.panel.style.cssText =
-      'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;max-width:46rem;padding:10px 16px;background:rgb(9 11 17 / 78%);color:#f1ecf5;font:14px/1.45 system-ui,sans-serif;text-align:center;border-radius:6px;pointer-events:none';
+      'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;width:max-content;max-width:min(60rem,92vw);padding:10px 16px;background:rgb(9 11 17 / 78%);color:#f1ecf5;font:14px/1.45 system-ui,sans-serif;text-align:center;border-radius:6px;pointer-events:none';
     document.body.append(this.panel);
     const onKey = (event: KeyboardEvent) => {
       const step = { PageUp: -1, PageDown: 1 }[event.code];
