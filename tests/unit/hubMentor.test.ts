@@ -140,7 +140,7 @@ describe('czerpnia', () => {
       ...(home.route?.points ?? []),
       ...shiftData.shifts.flatMap(({ npcs }) => {
         const own = (
-          npcs as Record<string, { position?: typeof home.position }>
+          npcs as unknown as Record<string, { position?: typeof home.position }>
         )[mentorTexts.npc];
         return own?.position ? [own.position] : [];
       }),

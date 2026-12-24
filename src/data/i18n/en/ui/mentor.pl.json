@@ -54,8 +54,8 @@
     "tryMessage": "You'll try {name} at level {n}. Then you'll come back here with your loadout unchanged.",
     "try": "Try it"
   },
-  "bought": "{name} is yours.",
-  "boughtSlot": "{name} is yours, placed in slot {n}.",
+  "bought": "New spell: {name}.",
+  "boughtSlot": "New spell: {name}, already in slot {n}.",
   "upgraded": "{name}: level {n}.",
   "saveError": "Couldn't save. Please try again.",
   "retry": "Save again",

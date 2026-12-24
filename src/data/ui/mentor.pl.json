@@ -54,8 +54,8 @@
     "tryMessage": "Spróbujesz spella {name} na poziomie {n}. Potem wrócisz tutaj, a ekwipunek zostanie bez zmian.",
     "try": "Spróbuj"
   },
-  "bought": "{name} jest Twój.",
-  "boughtSlot": "{name} jest Twój i trafił do slotu {n}.",
+  "bought": "Nowy spell: {name}.",
+  "boughtSlot": "Nowy spell: {name}, już w slocie {n}.",
   "upgraded": "{name}: poziom {n}.",
   "saveError": "Nie udało się zapisać. Spróbuj jeszcze raz.",
   "retry": "Zapisz ponownie",
