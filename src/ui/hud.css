@@ -667,6 +667,10 @@
   font-size: 18px;
   font-weight: 600;
 }
+.hud__power[data-state='holding'] .hud__power-cooldown {
+  top: 25px;
+  font-size: 11px;
+}
 .hud__power--dim,
 .hud__power--empty {
   opacity: 0.4;

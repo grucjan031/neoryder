@@ -6,6 +6,7 @@ import type { Tuning } from '../core/tuning';
 import type { CameraPose } from '../player/fpsCamera';
 import { frameStep } from './frameClock';
 import { getLiteFx } from './fxMode';
+import { WarmShow } from './warmShow';
 import { DOME_RIPPLES, domeMaterial } from './spells/spellMaterials';
 
 const GROW_S = 0.35;
@@ -21,6 +22,7 @@ export class BarrierRenderer {
     new SphereGeometry(1, 64, 40),
     this.material,
   );
+  private readonly warm = new WarmShow();
   private time = 0;
   private age = 0;
   private fade = 0;
@@ -36,6 +38,11 @@ export class BarrierRenderer {
     this.root.visible = false;
   }
 
+  /** Odsłania kopułę na czas rozgrzewki shaderów; tylko gdy gracz ma Barierę. */
+  prepare(): void {
+    this.warm.show(this.root);
+  }
+
   /** Zegar animacji: czas klatki (s), nie zegar ścienny. */
   advance(frameDt: number): void {
     this.lastStep = frameStep(frameDt);
@@ -43,6 +50,10 @@ export class BarrierRenderer {
   }
 
   render(power: BarrierPower, pose: CameraPose): void {
+    if (this.warm.active) {
+      if (this.lastStep <= 0) return;
+      this.warm.hide();
+    }
     if (power.active) {
       if (this.fade <= 0) this.age = 0;
       this.age += this.lastStep;

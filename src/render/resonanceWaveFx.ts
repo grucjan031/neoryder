@@ -14,6 +14,7 @@ import type { EntityId, EventBus } from '../core/events';
 import type { Tuning } from '../core/tuning';
 import { frameStep } from './frameClock';
 import { getLiteFx } from './fxMode';
+import { WarmShow } from './warmShow';
 
 /** Moc stożkowa widziana przez render: tylko odczyt definicji. */
 interface ConeLike {
@@ -128,6 +129,7 @@ export class ResonanceWaveFx {
   private readonly capGeometries = new Map<number, SphereGeometry>();
   /** Czas klatek zebrany przez `advance` od ostatniego `update` (s). */
   private stepS = 0;
+  private readonly warm = new WarmShow();
   private readonly forward = new Vector3();
   private readonly quat = new Quaternion();
 
@@ -179,6 +181,7 @@ export class ResonanceWaveFx {
         geometryAngle: 70,
       });
     }
+    if (!getLiteFx()) this.warm.show(this.root);
   }
 
   private capGeometry(angleDeg: number): SphereGeometry {
@@ -207,6 +210,10 @@ export class ResonanceWaveFx {
     }
     const dt = this.stepS;
     this.stepS = 0;
+    if (this.warm.active) {
+      if (dt <= 0) return;
+      this.warm.hide();
+    }
     if (camera && this.pending.size > 0) {
       for (const item of powers) {
         if (isCone(item) && this.pending.has(item.def.id))

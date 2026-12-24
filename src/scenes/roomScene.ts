@@ -1225,6 +1225,7 @@ export class RoomScene implements Scene {
       this.fppView.load(this.loadModels),
       this.spellFx.load(this.powers.all),
     ]);
+    if (this.powers.barrier) this.barrierView.prepare();
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -1460,7 +1461,7 @@ export class RoomScene implements Scene {
       this.director.start();
     if (this.manualEncounter) this.director.stop();
     if (this.health.dead) this.onPlayerDied();
-    this.render(1);
+    this.render(1, 0);
     this.initDone = true;
   }
 

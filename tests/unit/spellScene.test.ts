@@ -7,6 +7,7 @@ import type { Action, InputSnapshot } from '../../src/core/input';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
 import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
+import { setRenderWarmUp } from '../../src/render/renderWarmUp';
 import { spellGestures } from '../../src/render/spellGestures';
 import { SpellTest } from '../../src/scenes/spellTest';
 import { CommandRegistry } from '../../src/ui/debugCommands';
@@ -36,6 +37,7 @@ async function setup(query: string) {
   const bus = new EventBus();
   const commands = new CommandRegistry();
   const three = new ThreeScene();
+  const camera = new PerspectiveCamera();
   await scene.init(
     {
       bus,
@@ -44,14 +46,14 @@ async function setup(query: string) {
       loop: new GameLoop({ step() {}, render() {} }),
       tuning: structuredClone(tuning),
       debug: true,
+      camera,
     },
     three,
   );
-  const camera = new PerspectiveCamera();
   const run = (seconds: number, input = idle) => {
     for (let t = 0; t < seconds - 1e-6; t += SIM_DT) {
       scene.step(SIM_DT, t === 0 ? input : idle);
-      scene.render(0.5, SIM_DT, camera);
+      scene.render(0.5, SIM_DT);
     }
   };
   return { scene, bus, commands, three, run };
@@ -97,6 +99,31 @@ describe('sala prób spelli', () => {
     const well = await setup('spell=gravityWell&level=1');
     expect(names(fxRoot(well.three))).not.toEqual(fireNames);
   });
+
+  it.each(['fireball', 'barrier', 'grab', 'push', 'gravityWell'])(
+    '%s: pule są widoczne na czas rozgrzewki i znikają w pierwszej klatce gry',
+    async (id) => {
+      setRenderWarmUp(() => Promise.resolve());
+      try {
+        const c = await setup(`spell=${id}&level=3&foes=none`);
+        const shown = () => {
+          let count = 0;
+          for (const name of ['spell-fx', 'resonance-waves', 'grab-beam'])
+            c.three.getObjectByName(name)?.traverseVisible((node) => {
+              if ('isMesh' in node) count++;
+            });
+          if (c.three.getObjectByName('barrier-dome')?.parent?.visible) count++;
+          return count;
+        };
+        c.scene.render(1, 0);
+        expect(shown()).toBeGreaterThan(id === 'barrier' ? 0 : 1);
+        c.run(0.1);
+        expect(shown()).toBe(0);
+      } finally {
+        setRenderWarmUp(undefined);
+      }
+    },
+  );
 
   it('komendy wybierają spell, poziom i przeciwników', async () => {
     const c = await setup('spell=push');

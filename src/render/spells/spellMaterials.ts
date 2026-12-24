@@ -358,13 +358,19 @@ export function flameMaterial(): ShaderMaterial {
       varying float vSeed;
       ${noise}
       void main() {
-        float x = abs(vUv.x - 0.5) * 2.0;
-        float n = vnoise(vec3(vUv.x * 3.5, vUv.y * 2.6 - uTime * 2.4, vSeed * 40.0));
-        float body = 1.0 - smoothstep(0.35, 0.8, x * 0.9 + vUv.y * 0.68 + (n - 0.5) * 0.9);
-        body *= smoothstep(0.0, 0.12, vUv.y);
-        vec3 c = mix(uFlame, uHot, smoothstep(0.35, 0.95, vUv.y));
-        c = mix(c, uPale, smoothstep(0.6, 1.0, body) * (1.0 - vUv.y));
-        gl_FragColor = vec4(c, body * 0.85);
+        // Język ognia: brzuch przy ziemi, wijący się czubek i poszarpany brzeg.
+        float y = vUv.y;
+        float sway = vnoise(vec3(y * 2.2 - uTime * 1.9, vSeed * 40.0, uTime * 0.6)) - 0.5;
+        float x = (vUv.x - 0.5) * 2.0 + sway * y * 1.5;
+        float lick = vnoise(vec3(x * 3.0, y * 3.4 - uTime * 2.8, vSeed * 17.0)) - 0.5;
+        float width = 0.6 * pow(1.0 - y, 0.8) * smoothstep(-0.15, 0.25, y);
+        float d = abs(x) - width + lick * (0.2 + y * 0.5);
+        float body = smoothstep(0.1, -0.08, d);
+        float core = smoothstep(-0.12, -0.42, d) * (1.0 - y);
+        vec3 c = mix(uHot, uFlame, smoothstep(0.04, -0.1, d));
+        c = mix(c, uPale, core * 0.75);
+        body *= smoothstep(0.0, 0.14, y) * smoothstep(1.0, 0.8, y);
+        gl_FragColor = vec4(c, body * 0.8);
       }
     `,
   });

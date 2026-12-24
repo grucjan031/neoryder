@@ -45,6 +45,7 @@ import { loadSettings } from '../../core/save';
 import type { Tuning } from '../../core/tuning';
 import { frameStep } from '../frameClock';
 import { getLiteFx } from '../fxMode';
+import { WarmShow } from '../warmShow';
 import { ResonantFigure, WolfFigure, loadSpellModel } from './spellFigures';
 import {
   LOOK,
@@ -309,6 +310,7 @@ export class SpellFx {
   private nextPuff = 0;
   private readonly fire = fireballMaterial();
   private readonly fireballs: InstancedMesh;
+  private readonly warm = new WarmShow();
   private readonly flame = flameMaterial();
   private readonly flames: InstancedMesh;
   private readonly patches: Mesh<BufferGeometry, ShaderMaterial>[];
@@ -464,7 +466,13 @@ export class SpellFx {
 
   /** Wstawia pule i modele wyposażonych mocy; wołać przed rozgrzewką shaderów. */
   async load(powers: readonly (Power | null)[]): Promise<void> {
+    this.warm.hide();
     this.attach(powers);
+    await this.loadFigures(powers);
+    if (!this.disposed && !getLiteFx()) this.warm.show(this.root);
+  }
+
+  private async loadFigures(powers: readonly (Power | null)[]): Promise<void> {
     if (
       this.options.loadModels === false ||
       typeof window === 'undefined' ||
@@ -925,6 +933,11 @@ export class SpellFx {
     if (getLiteFx()) {
       this.root.visible = false;
       return;
+    }
+    // Przed pierwszą klatką gry (dt = 0) pule zostają odsłonięte dla rozgrzewki.
+    if (this.warm.active) {
+      if (!(frameDt > 0)) return;
+      this.warm.hide();
     }
     const dt = (this.dt = frameStep(frameDt));
     this.time += dt;
@@ -1510,6 +1523,7 @@ export class SpellFx {
     this.veilAge = this.veilLife;
     this.armor = this.armorBreak = this.trailFade = 0;
     this.stepAge = 1;
+    if (this.warm.active) this.warm.show(this.root);
   }
 
   dispose(): void {

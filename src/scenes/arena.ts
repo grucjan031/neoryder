@@ -824,6 +824,7 @@ export class Arena implements Scene {
       this.fppView.load(this.loadModels),
       this.spellFx.load(this.powers.all),
     ]);
+    if (this.powers.barrier) this.barrierView.prepare();
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -922,7 +923,7 @@ export class Arena implements Scene {
     this.world.step();
     if (choosing) this.enterBuildSelect();
     else if (!this.peaceful) this.director.start();
-    this.render(1);
+    this.render(1, 0);
   }
 
   private initEndless(): void {

@@ -614,6 +614,7 @@ export class Hud {
           slot.remaining = 0;
           this.setCooldownFill(slot, 0);
           setText(slot.value, text.holding);
+          slot.node.dataset.state = 'holding';
         }
       }),
       bus.on('power_denied', ({ user, power, reason }) => {
