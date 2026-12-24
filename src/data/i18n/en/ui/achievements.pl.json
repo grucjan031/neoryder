@@ -1,6 +1,5 @@
 {
   "panel": {
-    "tabsLabel": "Talent terminal",
     "tabAchievements": "Iskra patches",
     "heading": "Iskra patches",
     "count": "Earned: {done} of {total}",

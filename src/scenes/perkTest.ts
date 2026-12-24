@@ -3,6 +3,7 @@ import type { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
 import type { InputSnapshot } from '../core/input';
 import labels from '../data/ui/perkTest.pl.json';
+import { implantDefinitions } from '../progression/implants';
 import { powerDefinitions } from '../combat/powers/registry';
 import { talentIndex, talentTrees } from '../progression/talentSchema';
 import { describeTalent, resolveTalents } from '../progression/talents';
@@ -64,11 +65,16 @@ export class PerkTest extends RoomScene {
     const powerLevels: Record<string, 2 | 3> = {};
     if (level === '2' || level === '3')
       for (const id of powers) powerLevels[id] = level === '3' ? 3 : 2;
+    const implants = params.get('implants') ?? '';
     super(
       room,
       {
         ...run,
         talents: active,
+        implants:
+          implants === 'all'
+            ? [...implantDefinitions.keys()]
+            : implants.split(',').filter((id) => implantDefinitions.has(id)),
         powerLevels,
         loadout: {
           ...run.loadout,

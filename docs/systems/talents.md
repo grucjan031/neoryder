@@ -133,6 +133,7 @@ Szczegóły, których nie ma w opisach:
 | `foes`            | `dummies`, `live`, `crowd`, `boss`, `none`               |
 | `held`            | `gun` zaczyna z bronią palną                             |
 | `spells`, `level` | do trzech spelli po przecinku i ich poziom 1–3           |
+| `implants`        | id implantów po przecinku albo `all`                     |
 
 Klawisze: PageUp i PageDown wybierają perk, Insert go włącza lub wyłącza, Home wyłącza wszystkie, Delete zmienia wrogów. Konsola: `perk <id|ścieżka|zakładka|all>`, `perk none`, `perk foes <rodzaj>`, `perk hurt [ile]`, `perk energy <ile>`, `perk free`. W każdym pokoju działa `talent <id>`, `talent all` i `talent reset`; `query('talents')` zwraca aktywne perki.
 

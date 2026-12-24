@@ -196,12 +196,16 @@ describe('liczniki między pokojami', () => {
 
 describe('komplet perków w prawdziwej walce', () => {
   it.each([
-    ['blade', '40 s losowego wejścia'],
-    ['gun', '40 s losowego wejścia'],
+    ['blade', 'bez implantów', ''],
+    ['gun', 'bez implantów', ''],
+    ['blade', 'z kompletem implantów i synergii', 'all'],
+    ['gun', 'z kompletem implantów i synergii', 'all'],
   ])(
-    'broń startowa %s: %s bez błędu i bez złych liczb',
-    async (held) => {
-      const r = await rig(ALL, { foes: 'live', held });
+    'broń startowa %s, %s: 40 s losowego wejścia bez błędu i bez złych liczb',
+    async (held, _name, implants) => {
+      const r = await rig(ALL, { foes: 'live', held, implants });
+      let synergies = 0;
+      r.bus.on('synergy_triggered', () => synergies++);
       const rng = new Rng(`perk-soak-${held}`);
       const actions: Action[] = [
         'attack',
@@ -244,6 +248,7 @@ describe('komplet perków w prawdziwej walce', () => {
       }
       expect(r.hits.length).toBeGreaterThan(10);
       expect(r.hits.every(({ amount }) => Number.isFinite(amount))).toBe(true);
+      if (implants) expect(synergies).toBeGreaterThan(0);
     },
     60000,
   );
