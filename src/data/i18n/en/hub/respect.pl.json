@@ -1,0 +1,1160 @@
+{
+  "tiers": [
+    {
+      "id": "obcy",
+      "title": "Someone from outside",
+      "caption": "Nobody on the platform knows you yet."
+    },
+    {
+      "id": "swoj",
+      "title": "One of our own",
+      "caption": "People no longer go quiet when you walk in."
+    },
+    {
+      "id": "uznanie",
+      "title": "Safe hands",
+      "caption": "At Kamienna they talk about you over soup."
+    },
+    {
+      "id": "podziw",
+      "title": "Hope of the platform",
+      "caption": "When you come back, someone always leaves a light on."
+    },
+    {
+      "id": "filar",
+      "title": "Pillar of Kamienna",
+      "caption": "Newcomers ask about you before they ask for directions."
+    },
+    {
+      "id": "legenda",
+      "title": "Legend of Iskra",
+      "caption": "Up top, people who have never been down here tell stories about you."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mira",
+      "lines": {
+        "obcy": "I don't know you. Stay off the vise until I do.",
+        "swoj": "There's a thirteen spanner on the third hook. Take it without asking. Return it without asking too.",
+        "uznanie": "I don't lend my spanners. Here. Two days.",
+        "podziw": "I made you a grip that fits your hand. Tuesday's scrap. Stop looking at it like that.",
+        "filar": "When I'm short of a part, I say it's for you. They find it within the hour.",
+        "legenda": "Someone up top is selling screws, supposedly from your blade. They're from my bucket. I know the thread."
+      }
+    },
+    {
+      "id": "wolan",
+      "lines": {
+        "obcy": "Please sit. No name needed, I'll write a number. It's safer that way.",
+        "swoj": "I write “Courier” now instead of a number. Somebody else got number fourteen.",
+        "uznanie": "Seven readings above what I considered the upper limit. I moved the limit.",
+        "podziw": "The notebook is full. I started another one just for these readings. Please don't tell Mira it's her paper.",
+        "filar": "The young ones ask if it hurts. I refer them to the table. It calms them down. Me, less so.",
+        "legenda": "For twenty years they told me I was studying fairy tales. Please hold still, I'm taking a fairy tale's pulse."
+      }
+    },
+    {
+      "id": "szron",
+      "lines": {
+        "obcy": "Name, sector, who vouched for you. Then tea.",
+        "swoj": "Report received. Your hook on the board: fourteen. Don't lose it.",
+        "uznanie": "You get the harder door. The easy ones go to people still learning.",
+        "podziw": "I show your routes at briefings. I've stopped drawing anyone else's.",
+        "filar": "If I'm not at the board one day, the chalk is on the left. People will listen.",
+        "legenda": "Three cells from Huty asked if you exist. I confirmed. They didn't believe me. They're up on the mezzanine. Take a walk down the platform."
+      }
+    },
+    {
+      "id": "bajt",
+      "lines": {
+        "obcy": "Login? Kidding. Not kidding. Who let you in?",
+        "swoj": "I gave you access to the fridge. Read-only.",
+        "uznanie": "Kurogane has a folder on you. Four pages. I've got one. It stings a bit.",
+        "podziw": "The folder is up to a hundred and twelve pages. I wrote three of them. You can fly, by the way.",
+        "filar": "I changed the master password to your code name. Don't tell any... damn, I just did.",
+        "legenda": "There's a wallpaper of you going round the Orbis network. Someone in their own security made it. Half the floor uses it."
+      }
+    },
+    {
+      "id": "tomasz",
+      "lines": {
+        "obcy": "A new face by the barrel. The left stool wobbles, take the right one.",
+        "swoj": "Ah, there you are. I saved you the spot out of the draught.",
+        "uznanie": "The young ones ask what Huty is like. I tell them: ask the Courier, my news is old.",
+        "podziw": "I've filled a second page about you in the chronicle. Piotr had one and a half.",
+        "filar": "They go quiet round the barrel when you walk up. In my day they did that for Piotr.",
+        "legenda": "Forty years I've told stories about people who are gone. For once I can tell one about someone sitting here."
+      }
+    },
+    {
+      "id": "hela",
+      "lines": {
+        "obcy": "New belly. The chipped bowl is for newcomers. Bring it back clean.",
+        "swoj": "A bowl without a chip. There. Don't spread it around.",
+        "uznanie": "Seconds. I didn't ask if you wanted any.",
+        "podziw": "Kuba asked why you get meat. I said it's turnip. Eat with your back to him.",
+        "filar": "I named a soup after you. Turnip, pepper and something that blew up in the pot.",
+        "legenda": "A woman came from Bulwar to touch your spoon. I gave her Bajt's. She cried anyway."
+      }
+    },
+    {
+      "id": "jarek",
+      "lines": {
+        "obcy": "I've heard about you. No, I haven't. Give me a minute and I'll make something up.",
+        "swoj": "I told people on Bulwar that I know you. What? Now I do.",
+        "uznanie": "You didn't hear it from me, but they say you walk through walls. ...Fine, you did.",
+        "podziw": "I made up that you're three metres tall. On Thursday someone corrected me: three twenty.",
+        "filar": "I've stopped making things up about you. It comes out weaker than the truth and people pull faces.",
+        "legenda": "I wrote a verse. Well, it's Piotr's tune, but the verse is about you. Ewa didn't leave, so it's good."
+      }
+    },
+    {
+      "id": "ewa",
+      "lines": {
+        "obcy": "You're heavy on the heel. I'll remember that.",
+        "swoj": "I know your tracks now. Left heel, lighter. Good.",
+        "uznanie": "You take point. I'll watch the sides.",
+        "podziw": "I followed your trail in Huty. Half a day. Never found the end.",
+        "filar": "I show newcomers your tracks. I say: like this. That's enough.",
+        "legenda": "Someone scratched your mark on the laundry roof. I checked. Strange shoes. A child's."
+      }
+    },
+    {
+      "id": "lena",
+      "lines": {
+        "obcy": "Shh, I'm going on air. Don't say your name, the mike picks up from five metres.",
+        "swoj": "I sent you greetings on air. No name. I said: the person in the wet coat.",
+        "uznanie": "Three letters came. Two for you. One from someone asking me to speak slower.",
+        "podziw": "When I say “Courier” on air, they turn their radios down up top. To listen longer without the neighbour hearing.",
+        "filar": "I leave six seconds of silence after your code name. Nobody thought we'd been taken.",
+        "legenda": "Forty people, I used to say. They counted from the roof today. Seven thousand. I need to sit down."
+      }
+    },
+    {
+      "id": "zofia",
+      "lines": {
+        "obcy": "Sleeve up. Blood type? You don't know. Of course.",
+        "swoj": "Your chart has a cover now. Don't get used to it.",
+        "uznanie": "Even stitches. They come out on Friday. Show up, don't make me look for you.",
+        "podziw": "Witek asks how you do it. I told him you sleep and eat. For his own good.",
+        "filar": "I keep a separate thread for you. Green. It may as well look nice.",
+        "legenda": "The wounded from up top ask for the cot next to yours. I don't take reservations. Third from the door is free. Always."
+      }
+    },
+    {
+      "id": "teo",
+      "lines": {
+        "obcy": "Ticket? Force of habit. All aboard, we'll leave one day.",
+        "swoj": "You're regular. Eighteen ten, give or take half a minute.",
+        "uznanie": "I put you in the timetable. Line without a number, departures on request.",
+        "podziw": "You don't lend out a service cap. Try it on. Quick, while nobody's looking.",
+        "filar": "Unit 4407 has a new plate by the third door. Your code name. The door has stopped jamming.",
+        "legenda": "For you I'd hold the doors. Two minutes. Three. First time I've said that out loud."
+      }
+    },
+    {
+      "id": "iga",
+      "lines": {
+        "obcy": "Don't touch anything. Basia doesn't like strangers.",
+        "swoj": "Basia hums quieter when you come in. You can lean on the wall. The dry one.",
+        "uznanie": "Here's a key to the switchboard. It kicks like the right-hand pump, but it's yours.",
+        "podziw": "The right-hand pump finally has a name. Guess who it's after. Kicks too.",
+        "filar": "I keep a separate fuse for you. The whole hall can go dark, your lamp won't.",
+        "legenda": "Someone at the substation left me an open cabinet and a note: “for the Courier”. Brand new copper, sweetheart, brand new!"
+      }
+    },
+    {
+      "id": "marek",
+      "lines": {
+        "obcy": "No credit for newcomers. None for regulars either. Seven.",
+        "swoj": "For you, eight. I mean six. Wrong price list.",
+        "uznanie": "Someone asked how much for your signature. I said forty. Sign here, here and here.",
+        "podziw": "Stand by my stall a while. Takings jump thirty percent. Ten of it's yours. Five.",
+        "filar": "Take it. Free. ...Don't make me say it again, I'm dizzy.",
+        "legenda": "They offered two thousand for a casing from your gun. I refused. Write down the date."
+      }
+    },
+    {
+      "id": "grzes",
+      "lines": {
+        "obcy": "Password? Whisper it. ...That's not the password, but it's a nice one. Come in.",
+        "swoj": "I know you by your steps. So does Zenek. He doesn't knock.",
+        "uznanie": "I asked Zenek about you. He knocked twice. Twice is good. I think.",
+        "podziw": "When you leave, I count to a thousand. Then start over. Four times today.",
+        "filar": "When you're coming back, I point the searchlight down the tunnel. The captain says I'm wasting power. Then he asks for a wider beam.",
+        "legenda": "Someone left a candle outside the gate with your code name on a card. Zenek hasn't blown it out."
+      }
+    },
+    {
+      "id": "rudy",
+      "lines": {
+        "obcy": "Sit where you like. The one on the end is taken. Don't ask.",
+        "swoj": "Your glass is third from the left. I remembered. Professional habit.",
+        "uznanie": "Two men from up top asked about you. I heard nothing and I said nothing. That counts as a service.",
+        "podziw": "The jukebox goes quiet when you walk in. I kicked it, no use. It's respect or a loose contact.",
+        "filar": "You don't pay. The rest think you pay double. Let's keep it that way.",
+        "legenda": "I'd rename the bar, but neon costs. For now there's a drink. Three people sang after it."
+      }
+    },
+    {
+      "id": "nina",
+      "lines": {
+        "obcy": "Anything to declare? From your face, yes. Go on, I'm off duty.",
+        "swoj": "Duty for our own is zero. Congratulations, I searched you while you were at your soup.",
+        "uznanie": "Your portrait is up at the border. The nose is wrong. I didn't correct them.",
+        "podziw": "I'm smuggling postcards of your shadow. Two hundred in the lining. That's why the coat's so heavy.",
+        "filar": "I told the customs woman it was for you. She didn't open the case. There was nothing in it but wellies.",
+        "legenda": "Mum called from the other side. She's heard of you. First time she didn't ask when I'm going back to the office."
+      }
+    },
+    {
+      "id": "witek",
+      "lines": {
+        "obcy": "The bag is free. The mat isn't. Bag first.",
+        "swoj": "Good footwork. The left hand's asleep, but the feet are good.",
+        "uznanie": "You're teaching today. I'll hold Zdzisiek. ...Easy!",
+        "podziw": "I'm practising your dodge. Zofia says that's why I'm limping. I'm not limping.",
+        "filar": "I use your moves as a warm-up. Two of them had to sit down. Beautiful.",
+        "legenda": "Forty volunteers for one mat. I promised you'd come and watch. Come and watch, eh?"
+      }
+    },
+    {
+      "id": "kuba",
+      "lines": {
+        "obcy": "I didn't drop anything. Who are you? Never mind, that crate was already cracked.",
+        "swoj": "I bet you'd come back. It isn't gambling. It's trust with odds.",
+        "uznanie": "Nobody will bet against you any more. You're ruining the market.",
+        "podziw": "I carry your crate separately. Both hands. Look, not a scratch. That scratch was there.",
+        "filar": "I paid off half my debt with a photo of you. It shows your elbow. They took it.",
+        "legenda": "Odds on you coming back: one to one. Nobody makes a thing. Everyone plays."
+      }
+    },
+    {
+      "id": "pawel",
+      "lines": {
+        "obcy": "Unknown person, quantity: one. No luggage. Please proceed.",
+        "swoj": "Known person, quantity: one. No entry required. I made an entry.",
+        "uznanie": "The captain wants your returns reported separately. I made a column. With a ruler.",
+        "podziw": "The column's full. I glued in another page. The captain didn't correct a single comma.",
+        "filar": "In an alarm I'm to ask the captain or you. I have it in writing. I carry it with me.",
+        "legenda": "Report: one hat in the canal, containing a card, “long live the Courier”. No owner found inside."
+      }
+    },
+    {
+      "id": "ola",
+      "lines": {
+        "obcy": "Got a ticket? No? Then you're a ghost. Ghosts stand at the back.",
+        "swoj": "You can come into the fort. Shoes stay outside.",
+        "uznanie": "When we play, I'm you. Staś is everyone else.",
+        "podziw": "Mrs Irena will give me her cap when I'm big. I said I'd take it, but I'll be a Courier in a cap.",
+        "filar": "The kids up top don't believe I know you. Wave to them through the grating. One hand will do.",
+        "legenda": "The ticket inspector came out of the water and saluted you. I saw it. Staś had his eyes shut, but he saw it too."
+      }
+    },
+    {
+      "id": "stas",
+      "lines": {
+        "obcy": "Stay back. I'm a drone. Bzzz. A guard one.",
+        "swoj": "You're on my list of friends. The cat's on it too.",
+        "uznanie": "When you come, the drones switch off. Bzzz... click. See?",
+        "podziw": "I made you a medal. From a bottle cap. The back still says orangeade.",
+        "filar": "I walk down the middle of the footbridge now. I pretend you're behind me.",
+        "legenda": "Mr Paweł says they'll teach about you at school. I'll say I've got your button. Have you got a button?"
+      }
+    },
+    {
+      "id": "bogna",
+      "lines": {
+        "obcy": "Left pocket: a hole. Right pocket: same. Leave the coat till tomorrow.",
+        "swoj": "You get a brass button. I have four of those. Don't lose it.",
+        "uznanie": "I find little notes in your pockets now. I don't read them. One was from Olek.",
+        "podziw": "They want a coat like yours. That's twenty people. I'm out of navy.",
+        "filar": "The offcuts from your sleeve went into the guards' armbands. They came and asked.",
+        "legenda": "I'm sewing a flag. Out of your old lining. The captain pretends not to know, and brought me the thread."
+      }
+    },
+    {
+      "id": "feliks",
+      "lines": {
+        "obcy": "Size. Stand. ...Worn.",
+        "swoj": "Heel: better.",
+        "uznanie": "Yours I do now. The rest wait.",
+        "podziw": "Nine stitches to the inch. For you.",
+        "filar": "They came to see the last. Yours. I let them. From a distance.",
+        "legenda": "Sit. I'll tie them."
+      }
+    },
+    {
+      "id": "kaja",
+      "lines": {
+        "obcy": "Stand on the right. It smokes on the left.",
+        "swoj": "Pine for kindling. Your turn to feed it.",
+        "uznanie": "Here's your spot and a piece of oak. An hour. Sit all of it.",
+        "podziw": "I don't burn your reports. The captain said I could.",
+        "filar": "When you go out, I add wood. You're back before it burns down. Last time: three birches.",
+        "legenda": "They brought you a card. Cardboard, nine minutes' burning. I hung it up."
+      }
+    },
+    {
+      "id": "bruno",
+      "lines": {
+        "obcy": "SOMEONE NEW! Sorry. Someone new. Quiet, I know.",
+        "swoj": "Come on, I'll introduce you to number seventeen! It's a set of points. I don't introduce just anyone!",
+        "uznanie": "I greased the track for when you head out! Not a squeak! I squeak, the track doesn't!",
+        "podziw": "I named a sleeper after you! Oak! Best one on the section!",
+        "filar": "The lads from Huty asked if you push the handcar with me. I said yes. Will you? Just once?",
+        "legenda": "THEY'VE HEARD OF YOU IN THE MINE! Underground! They haven't heard of Tuesday down there!"
+      }
+    },
+    {
+      "id": "irena",
+      "lines": {
+        "obcy": "The person without a ticket is requested to... Sorry. Good day. Do sit down.",
+        "swoj": "Latecomers used to sit on this bench. And now you. I'll move over.",
+        "uznanie": "I announce you when you come in. Quietly. “Now arriving at platform one.” Sorry.",
+        "podziw": "Yesterday they stepped back from the edge before I asked. They were looking to see if you were back.",
+        "filar": "The rules mention a seat of honour by the window. I have never given it to anyone. Please.",
+        "legenda": "The Courier is now arriving at platform one, please rise. This time I'm not sorry."
+      }
+    },
+    {
+      "id": "olek",
+      "lines": {
+        "obcy": "A courier too? I do downstairs, you do up. No, other way round. OK, got to run.",
+        "swoj": "I'll give you a shortcut. Through the laundry. Two minutes less, but you smell of starch.",
+        "uznanie": "I timed your route. Four ten. I do four thirty, out of breath.",
+        "podziw": "I get tips when I say I know you. Three already! One in turnip.",
+        "filar": "Every courier up top double-knots the left boot. Because you do. Check!",
+        "legenda": "They give me letters with no address, just “for the Courier”. All for you. I need a cart!"
+      }
+    },
+    {
+      "id": "lucja",
+      "lines": {
+        "obcy": "Child, when was this last washed? Don't tell me. Take it off.",
+        "swoj": "Yours hangs with the family, third line. Dry by six.",
+        "uznanie": "Four pairs of socks and every one matches. My sons never managed that, child.",
+        "podziw": "I'm starching your collar, child. The captain saw it and went to fix his own.",
+        "filar": "The women from up top sent soap, only for you. Lavender. Too bad, child, you're going to smell nice.",
+        "legenda": "I have five sons and a Courier, child. Out of the six, only the Courier comes home for supper."
+      }
+    },
+    {
+      "id": "tadek",
+      "lines": {
+        "obcy": "New face, last one in stock! Torch? It shines one way.",
+        "swoj": "For you, the second to last. I don't show it to anyone.",
+        "uznanie": "Genuine Courier bullet casing! ...Oh, it's you. Ten percent?",
+        "podziw": "I've got a figurine of you. Last one. It was the last one yesterday too. They sell.",
+        "filar": "I accepted a complaint, first in my life. Said the figurine doesn't look like you. I refunded half.",
+        "legenda": "A brick touched by your own hand! Genuine! ...Touch it, will you? So far it isn't."
+      }
+    },
+    {
+      "id": "wiesia",
+      "lines": {
+        "obcy": "Entry: two fourteen. New person. Wet shoes. Move along, I'm writing.",
+        "swoj": "You have your own page in the notebook. You used to share one with the cat.",
+        "uznanie": "Your departures and returns match to the minute. I can't write that about the captain.",
+        "podziw": "Third night running, someone up top lights a lamp when you come back. Fourth floor, left window.",
+        "filar": "Nineteen windows now. They light up one by one as you walk. Nobody asked me, so I'm saying it.",
+        "legenda": "Four forty. The whole estate, window after window. The notebook ran out, so I just watched."
+      }
+    },
+    {
+      "id": "rygiel",
+      "lines": {
+        "obcy": "Signature. In full. I don't know you, so in full.",
+        "swoj": "Initials will do.",
+        "uznanie": "Take it from the second shelf. I'd already written down that you would.",
+        "podziw": "Third shelf, behind the crate. Nobody knows about it. It isn't in the book either.",
+        "filar": "Don't sign. ...Don't look at me like that, it's new to me too.",
+        "legenda": "A crate came for you from Huty. No receipt. Tins. The missing one came back too."
+      }
+    },
+    {
+      "id": "kordon",
+      "lines": {
+        "obcy": "Halt. Armband? None. Then I ask: who for?",
+        "swoj": "Skip the armband if you like. I know the face.",
+        "uznanie": "With you, I say good day first. Kuba's offended.",
+        "podziw": "I open when I hear you in the tunnel. Grzesiek whispers it's too early. I open anyway.",
+        "filar": "I tell new guards: this person always gets through. No questions, no password.",
+        "legenda": "I stand to attention once a year, for the captain. Today makes twice."
+      }
+    },
+    {
+      "id": "zawias",
+      "lines": {
+        "obcy": "The earpiece says someone came in. That's you. I can see your hands. Good.",
+        "swoj": "I heard your steps and didn't raise the rifle. For me that's a lot.",
+        "uznanie": "They're asking over the air who made such a mess yesterday. I know. Nobody can hear me, that's all.",
+        "podziw": "The gate moved. I didn't count to three. I know your knock.",
+        "filar": "They change the password when you go into the city. Then again. I manage to write down both.",
+        "legenda": "An order went out on their channel: do not engage. It was about you. I recorded it, I play it on my break."
+      }
+    },
+    {
+      "id": "flara",
+      "lines": {
+        "obcy": "I've had an eye on you since the door. No offence. Walk slowly.",
+        "swoj": "You look familiar from up here now. I took my finger off the trigger.",
+        "uznanie": "The kids wave when you come in. They only ever waved at the cat.",
+        "podziw": "When you cross the hall, people make way. From up here it looks like the wake behind a boat.",
+        "filar": "At dawn, instead of “nothing”, Wraith asked “coming back?”. She meant you.",
+        "legenda": "A hundred and seven people came to watch you return. I counted. The portal went unwatched for a minute, don't tell the captain."
+      }
+    },
+    {
+      "id": "cwiek",
+      "lines": {
+        "obcy": "New person, new boots. Adding them to the count.",
+        "swoj": "Your boots stand fifth from the stove. When they're gone, I know you're working.",
+        "uznanie": "When I walk with you, it comes to a hundred and eighteen steps. Good stride.",
+        "podziw": "Ola says the ticket inspector is afraid of you. I logged it as a lead.",
+        "filar": "Grandad used to say people breathe slower around a good fireman. Walk through the dormitory, will you? They can't sleep.",
+        "legenda": "I hung Grandad's helmet next to your coat. It'll be happy there."
+      }
+    },
+    {
+      "id": "flanela",
+      "lines": {
+        "obcy": "Third from the end is free. Shoes by the door, tell me the rest once you're dry.",
+        "swoj": "You've got your own blanket now. Green stripes. The other one itched.",
+        "uznanie": "Nobody sits on your bunk. Pickaxe did once and moved himself.",
+        "podziw": "I'm knitting you a scarf. Everyone wants to add a stitch. Lena too. Crooked.",
+        "filar": "Newcomers ask which bunk is yours. I say the next one along. They sleep better for it.",
+        "legenda": "The scarf is eight metres long and nobody wants to finish it. Wrap it round twice, dear, and round the cat as well."
+      }
+    },
+    {
+      "id": "pestka",
+      "lines": {
+        "obcy": "Please don't sit on the book. That's chapter seven.",
+        "swoj": "I'll lend you volume two. Nit ate volume one.",
+        "uznanie": "I've started a story. The main character has your coat. Coincidence.",
+        "podziw": "I've got the last page done and I'm not telling you. Nobody dies. That's all you get.",
+        "filar": "They're copying my story out by hand. Up top there's a version where you can cook.",
+        "legenda": "Somebody printed it. With a cover! Three hundred copies. They want an autograph. Yours, though."
+      }
+    },
+    {
+      "id": "zmora",
+      "lines": {
+        "obcy": "Don't stand behind me. At night only the wall stands behind me.",
+        "swoj": "I can hear you and I'm not reaching under the pillow. Appreciate it.",
+        "uznanie": "At night I ask who goes there. You don't have to answer.",
+        "podziw": "Flare and I tell each other “nothing”. Then we talk about you for half an hour.",
+        "filar": "I leave a light for you at the end of the tunnel. Ruins my night vision. So be it.",
+        "legenda": "They came to the gate at night and wanted nothing. Just to see where you live. I gave them a minute."
+      }
+    },
+    {
+      "id": "kilof",
+      "lines": {
+        "obcy": "Head! Beam. I never see it, but my forehead remembers.",
+        "swoj": "You're allowed to wake me. Elbow, not water.",
+        "uznanie": "I'm digging you a passage behind the laundry. One shoulder wide so far.",
+        "podziw": "I named a gallery after you. Props every half metre. The others get one per metre.",
+        "filar": "The lads below knock on the roof when you walk above. Three times. Best wishes.",
+        "legenda": "They dug through to us from the far side of the city. Four months. Shook your hand, they said, that's all they want."
+      }
+    },
+    {
+      "id": "mgla",
+      "lines": {
+        "obcy": "Quieter. I'm asleep standing up.",
+        "swoj": "I changed the note. Wake me for pancakes, or when you're back.",
+        "uznanie": "I fell asleep on your route and woke up at the end. Smooth route.",
+        "podziw": "I dreamt I was carrying your mail. In the morning my back hurt.",
+        "filar": "At checkpoints they wave me through because my cap's like yours. You don't have a cap. I don't correct them.",
+        "legenda": "I wasn't asleep. I waited for you to walk by. Right, off to bed."
+      }
+    },
+    {
+      "id": "stempel",
+      "lines": {
+        "obcy": "Hand. Stamp: “Turnip, class II”. Newcomers start at second.",
+        "swoj": "I'm stamping you up to first class. Please don't wash till tomorrow.",
+        "uznanie": "I cut a new stamp: “Ours”. One stamp, one recipient.",
+        "podziw": "In eighteen years I let one person through unchecked. You make two.",
+        "filar": "The guards want you to stamp their hands yourself. Ink's on the right.",
+        "legenda": "I've never let anyone hold my ticket punch. Here. Careful, it bites."
+      }
+    },
+    {
+      "id": "huk",
+      "lines": {
+        "obcy": "I walk, I stand, I walk. Just don't startle me or I'll drop it.",
+        "swoj": "You can walk with me. Just not in step, it confuses the counter.",
+        "uznanie": "The hackers made a step ranking. You're first and you don't even have a counter.",
+        "podziw": "When I remember you'll be back soon, I don't drop things. Third week now!",
+        "filar": "The lads want nicknames like yours. I say: first you have to drop something.",
+        "legenda": "The step medal is yours. The hackers re-engraved it. Two typos, but from emotion."
+      }
+    },
+    {
+      "id": "jaskolka",
+      "lines": {
+        "obcy": "I know three of your steps. The fourth was different. I don't like that.",
+        "swoj": "Fifth, sixth, seventh. Good. You may walk.",
+        "uznanie": "Your target is up at the range. It covers mine. I hung it there on purpose.",
+        "podziw": "Kurogane pays snipers for your description. I sold them three. All of Kuba.",
+        "filar": "I keep an eye on both tunnels. The one you come back through is in my schedule.",
+        "legenda": "Their marksman saw you in his scope and put the rifle down. I bought it cheap."
+      }
+    },
+    {
+      "id": "ida",
+      "lines": {
+        "obcy": "I don't know your voice. I know your hum.",
+        "swoj": "When you come in, the fire plays lower.",
+        "uznanie": "They asked if you're like me. I said louder.",
+        "podziw": "I've remembered your voice. The first one since I can remember anything.",
+        "filar": "People breathe evenly around you. It sounds like one room.",
+        "legenda": "I tell the ones from the next room about you. I don't know if they hear. I tell them."
+      }
+    },
+    {
+      "id": "tymon",
+      "lines": {
+        "obcy": "Mira says I should trust you. Give me a moment.",
+        "swoj": "When you come in, I stop counting the exits.",
+        "uznanie": "My implant shows a warning when you're near. I turned it off. The warning. You can't turn off the implant.",
+        "podziw": "Mira hums when you come back. She hasn't since she was ten. Don't tell her.",
+        "filar": "Your code name is on the wall in the clinics down there. Where the cameras don't reach.",
+        "legenda": "They used to ask me in there who would come for me. I know the answer now. Nobody asks any more."
+      }
+    },
+    {
+      "id": "szpula",
+      "lines": {
+        "swoj": "I looked you up in three databases. You're not in any. Welcome home.",
+        "podziw": "Kurogane pays for information about you. I sold them a turnip recipe. Two hundred.",
+        "legenda": "They changed “password1”. Now it's your code name and a one."
+      }
+    },
+    {
+      "id": "klin",
+      "lines": {
+        "swoj": "I called them pretending to be you. They hung up. Went better than being tech support.",
+        "podziw": "I ring and say I'm looking for the Courier. They tell me which places they're afraid to go.",
+        "legenda": "Someone from their side rang. Me! Asked if we're hiring."
+      }
+    },
+    {
+      "id": "mrowka",
+      "lines": {
+        "swoj": "You've got your own dot on the map. Amber. I chose it myself.",
+        "podziw": "Your dot moves and theirs scatter. I watch it in the evenings.",
+        "legenda": "Their security department woke up, saw your dot and switched off the light."
+      }
+    },
+    {
+      "id": "tuba",
+      "lines": {
+        "swoj": "Dear listeners, and in the studio... No, don't say anything. You have a beautiful silence.",
+        "podziw": "I run a serial about you. I always stop mid-jump. I get threatening letters.",
+        "legenda": "Weather for ever: rain. Today, for the first time, I added: bright spells. Eleven people rang in."
+      }
+    },
+    {
+      "id": "korba",
+      "lines": {
+        "swoj": "You walk so quietly you don't move the needle. Cough.",
+        "podziw": "When Tuba talks about you, the needle hits amber. I checked the hairdryer.",
+        "legenda": "I recorded the hall as you walk in. Third tape. You can hear them putting down their spoons."
+      }
+    },
+    {
+      "id": "balbina",
+      "lines": {
+        "swoj": "I know you from the show! You're quieter in person.",
+        "podziw": "I write to my sister that I see you around. She doesn't believe it. She wants a button.",
+        "legenda": "My sister's here. She's sitting on her suitcase, too shy to come closer. Could you walk past?"
+      }
+    },
+    {
+      "id": "cewka",
+      "lines": {
+        "swoj": "You can dry your boots by number three. Bruno has number two.",
+        "podziw": "Number three runs hotter when you come back. I have a graph. Well, maybe it's the season.",
+        "legenda": "One rig mines just for you. Number three. Do praise her, please."
+      }
+    },
+    {
+      "id": "sroka",
+      "lines": {
+        "swoj": "A drone brought me your glove. Here. I stitched the finger.",
+        "podziw": "I sent a drone along your route. It came back with a flower in its claw.",
+        "legenda": "Pigeons carry your letters now. That one drone was right all along."
+      }
+    },
+    {
+      "id": "lotka",
+      "lines": {
+        "swoj": "From forty metres I can tell it's you: you go round puddles on the left.",
+        "podziw": "I've flown the rooftops on your route. A hundred and one seconds. Magpie says it doesn't count.",
+        "legenda": "On four rooftops there are tiles laid out in your mark. You can't see it from the street."
+      }
+    },
+    {
+      "id": "garda",
+      "lines": {
+        "swoj": "A good crate has no label. Yours says “turnip”.",
+        "podziw": "Your code name on a crate opens every checkpoint. From the inside. Their own security.",
+        "legenda": "I sold them sights and threw in your poster. They paid more for the poster."
+      }
+    },
+    {
+      "id": "trop",
+      "lines": {
+        "swoj": "There's room on the rack. Sixty kilos, the rest runs alongside.",
+        "podziw": "At the checkpoint they asked if I know you. I said I was carrying turnip. They saluted the turnip.",
+        "legenda": "A stranger pushed me uphill yesterday. All the way to Huty. Said it was for you."
+      }
+    },
+    {
+      "id": "echo",
+      "lines": {
+        "swoj": "I'm not hanging your photo. This wall is for people who talk too much.",
+        "podziw": "For a month now all the strings have been bending your way. I had to move the vice-president.",
+        "legenda": "The Kurogane board has one photo on its own wall. Blurred. I bought a print. Here you are."
+      }
+    },
+    {
+      "id": "szyfr",
+      "lines": {
+        "swoj": "On paper you don't exist. Professionally, that's a compliment.",
+        "podziw": "The chairman cancelled his accordion. Second Thursday running. I checked the dates, it's because of you.",
+        "legenda": "They put up a building just to hide from you. No windows. They forgot the doors too."
+      }
+    },
+    {
+      "id": "cisza",
+      "lines": {
+        "swoj": "… Footsteps. Yours. Good.",
+        "podziw": "Board meeting. Forty minutes about you. The pastries were left untouched.",
+        "legenda": "Your code name came up. Then a minute of silence. The best one I have on tape."
+      }
+    }
+  ],
+  "greets": [
+    {
+      "id": "grzes_obcy",
+      "text": "Who's that? ...Who's that?"
+    },
+    {
+      "id": "hela_obcy",
+      "text": "Wipe your shoes!"
+    },
+    {
+      "id": "marek_obcy",
+      "text": "You can look. Touching costs."
+    },
+    {
+      "id": "pawel_obcy",
+      "text": "Unknown person on the footbridge. Noted."
+    },
+    {
+      "id": "irena_obcy",
+      "text": "Please don't stand on the line. Sorry."
+    },
+    {
+      "id": "rygiel_obcy",
+      "text": "Stores need a signature."
+    },
+    {
+      "id": "kordon_obcy",
+      "text": "No armband? Hm."
+    },
+    {
+      "id": "flara_obcy",
+      "text": "I see you."
+    },
+    {
+      "id": "tadek_obcy",
+      "text": "Fresh eyes! Step up, step up!"
+    },
+    {
+      "id": "ola_obcy",
+      "text": "Staś, someone without a ticket!"
+    },
+    {
+      "id": "cwiek_obcy",
+      "text": "Good evening. We haven't met yet."
+    },
+    {
+      "id": "zawias_obcy",
+      "text": "Slowly. Hands where I can see them."
+    },
+    {
+      "id": "stempel_obcy",
+      "text": "Hand out for the stamp."
+    },
+    {
+      "id": "grzes_swoj",
+      "text": "Oh, it's you. Go on through."
+    },
+    {
+      "id": "hela_swoj",
+      "text": "There's soup. Sit if you like."
+    },
+    {
+      "id": "marek_swoj",
+      "text": "Looking's free for friends."
+    },
+    {
+      "id": "pawel_swoj",
+      "text": "Evening. Water level unchanged."
+    },
+    {
+      "id": "irena_swoj",
+      "text": "Good day, track's clear."
+    },
+    {
+      "id": "rygiel_swoj",
+      "text": "Hi. Everything's counted."
+    },
+    {
+      "id": "kordon_swoj",
+      "text": "One of ours."
+    },
+    {
+      "id": "flara_swoj",
+      "text": "All clear, go ahead."
+    },
+    {
+      "id": "tadek_swoj",
+      "text": "Ah, a regular! Almost."
+    },
+    {
+      "id": "ola_swoj",
+      "text": "Hi! We're jumping on the dry bits!"
+    },
+    {
+      "id": "cwiek_swoj",
+      "text": "Hi. Dry boots? Good."
+    },
+    {
+      "id": "zawias_swoj",
+      "text": "I can hear it's you."
+    },
+    {
+      "id": "stempel_swoj",
+      "text": "First class goes through."
+    },
+    {
+      "id": "grzes_uznanie",
+      "text": "Zenek! The Courier's back! ...Whisper, I know."
+    },
+    {
+      "id": "hela_uznanie",
+      "text": "I saved you the bottom of the pot. It's thicker there."
+    },
+    {
+      "id": "kuba_uznanie",
+      "text": "Make way, make way, Courier coming through!"
+    },
+    {
+      "id": "pawel_uznanie",
+      "text": "Return logged. Good work."
+    },
+    {
+      "id": "bruno_uznanie",
+      "text": "Oh! Hi! HI!"
+    },
+    {
+      "id": "rygiel_uznanie",
+      "text": "I put something aside for you."
+    },
+    {
+      "id": "kordon_uznanie",
+      "text": "Good to have you back."
+    },
+    {
+      "id": "flara_uznanie",
+      "text": "It's calmer down there already."
+    },
+    {
+      "id": "olek_uznanie",
+      "text": "What time did you make?! OK, tell me later!"
+    },
+    {
+      "id": "witek_uznanie",
+      "text": "The feet! I see those feet! Good!"
+    },
+    {
+      "id": "cwiek_uznanie",
+      "text": "I'd know your step through a wall."
+    },
+    {
+      "id": "zawias_uznanie",
+      "text": "They're talking about you again. In the earpiece."
+    },
+    {
+      "id": "stempel_uznanie",
+      "text": "No check for this one."
+    },
+    {
+      "id": "grzes_podziw",
+      "text": "Searchlight on the tunnel! The Courier's coming!"
+    },
+    {
+      "id": "hela_podziw",
+      "text": "People, shift up at the counter."
+    },
+    {
+      "id": "jarek_podziw",
+      "text": "That's who I was telling you about! I hardly made any of it up."
+    },
+    {
+      "id": "ola_podziw",
+      "text": "Staś, look! Don't stare!"
+    },
+    {
+      "id": "bruno_podziw",
+      "text": "All greased up! For you!"
+    },
+    {
+      "id": "kordon_podziw",
+      "text": "Gate's open. For you, always."
+    },
+    {
+      "id": "flara_podziw",
+      "text": "Everyone's watching. Walk tall."
+    },
+    {
+      "id": "rygiel_podziw",
+      "text": "No signature. Go."
+    },
+    {
+      "id": "irena_podziw",
+      "text": "Please make way. Yes. Thank you."
+    },
+    {
+      "id": "marek_podziw",
+      "text": "Stand here a moment. Just stand."
+    },
+    {
+      "id": "cwiek_podziw",
+      "text": "They waited up for you in the dormitory."
+    },
+    {
+      "id": "zawias_podziw",
+      "text": "The city heard you today. So did I."
+    },
+    {
+      "id": "stempel_podziw",
+      "text": "Let them through. It's the Courier."
+    },
+    {
+      "id": "szron_filar",
+      "text": "There's a place free at the board. Yours."
+    },
+    {
+      "id": "grzes_filar",
+      "text": "Zenek stopped knocking. Out of respect."
+    },
+    {
+      "id": "kordon_filar",
+      "text": "Guard reports all quiet."
+    },
+    {
+      "id": "flara_filar",
+      "text": "Now I can breathe normally."
+    },
+    {
+      "id": "pawel_filar",
+      "text": "Report's ready. The captain says you get it first."
+    },
+    {
+      "id": "hela_filar",
+      "text": "Nobody's eating. We waited."
+    },
+    {
+      "id": "lucja_filar",
+      "text": "Child, you're back. Now I can go to bed."
+    },
+    {
+      "id": "rygiel_filar",
+      "text": "Key's where it always is."
+    },
+    {
+      "id": "witek_filar",
+      "text": "Stand up straight! The Courier's watching!"
+    },
+    {
+      "id": "tadek_filar",
+      "text": "For you, the first one in stock. The first!"
+    },
+    {
+      "id": "cwiek_filar",
+      "text": "The kids are asleep. I told them you're here."
+    },
+    {
+      "id": "zawias_filar",
+      "text": "You come back quietly. It isn't quiet up top."
+    },
+    {
+      "id": "stempel_filar",
+      "text": "Honorary stamp. No ink."
+    },
+    {
+      "id": "kordon_legenda",
+      "text": "Attention."
+    },
+    {
+      "id": "grzes_legenda",
+      "text": "Here they come. Quiet, everyone. Here they come."
+    },
+    {
+      "id": "ola_legenda",
+      "text": "We know each other! See? I told you!"
+    },
+    {
+      "id": "irena_legenda",
+      "text": "The Courier, platform one."
+    },
+    {
+      "id": "hela_legenda",
+      "text": "On your feet. Not you. Them."
+    },
+    {
+      "id": "bruno_legenda",
+      "text": "Good day... I can only be this quiet around you."
+    },
+    {
+      "id": "flara_legenda",
+      "text": "I took off my armband and waved it. You can't see that from there, so I'm telling you."
+    },
+    {
+      "id": "rygiel_legenda",
+      "text": "The stores are yours. I just do the counting."
+    },
+    {
+      "id": "jarek_legenda",
+      "text": "I've nothing to add. First time ever."
+    },
+    {
+      "id": "teo_legenda",
+      "text": "On time. It goes in the timetable for good."
+    },
+    {
+      "id": "cwiek_legenda",
+      "text": "The whole dormitory got up. Nobody told them to."
+    },
+    {
+      "id": "zawias_legenda",
+      "text": "It's gone quiet beyond the gate. They know you're back."
+    },
+    {
+      "id": "stempel_legenda",
+      "text": "Eighteen years I waited for a passenger like this."
+    }
+  ],
+  "conversations": [
+    {
+      "id": "respect_wager",
+      "lines": [
+        {
+          "text": "New face. What'll you give me that they last till Friday?"
+        },
+        {
+          "text": "I don't bet on people. I'll bet a torch."
+        },
+        {
+          "text": "The torch is broken."
+        },
+        {
+          "text": "Then the odds are even."
+        }
+      ]
+    },
+    {
+      "id": "respect_wall",
+      "lines": [
+        {
+          "text": "Standing by the wall. Same as everyone on the first night."
+        },
+        {
+          "text": "I stood by the wall for a week! They were painting!"
+        },
+        {
+          "text": "Put some pine on, it's draughty over there."
+        }
+      ]
+    },
+    {
+      "id": "respect_folded",
+      "lines": [
+        {
+          "text": "The Courier's coat came in folded. Folded, Bogna!"
+        },
+        {
+          "text": "Pockets empty. One ticket from 4407."
+        },
+        {
+          "text": "Iron the ticket and put it back."
+        }
+      ]
+    },
+    {
+      "id": "respect_water",
+      "lines": [
+        {
+          "text": "What does the Courier drink?"
+        },
+        {
+          "text": "Water. Leaves the money under the glass. I saw nothing."
+        },
+        {
+          "text": "For water? That's honest. Suspicious."
+        }
+      ]
+    },
+    {
+      "id": "respect_sand",
+      "lines": [
+        {
+          "text": "Sand from the Courier's boots! Last jar!"
+        },
+        {
+          "text": "That's sand from the punching bag."
+        },
+        {
+          "text": "The Courier hits it! Same sand!"
+        },
+        {
+          "text": "...How much?"
+        }
+      ]
+    },
+    {
+      "id": "respect_huty",
+      "lines": [
+        {
+          "text": "In Huty they ask who goes out from here at night and comes back before breakfast!"
+        },
+        {
+          "text": "What do you say?"
+        },
+        {
+          "text": "That it's us! All of us! In shifts!"
+        },
+        {
+          "text": "Good answer. Quieter."
+        }
+      ]
+    },
+    {
+      "id": "respect_hearts",
+      "lines": [
+        {
+          "text": "Do I play music or say the Courier's on the way back?"
+        },
+        {
+          "text": "Say it. They listen at Orbis too. The whole night shift."
+        },
+        {
+          "text": "To track us down?"
+        },
+        {
+          "text": "One of them clicks the heart every evening."
+        }
+      ]
+    },
+    {
+      "id": "respect_play",
+      "lines": [
+        {
+          "text": "I'm the Courier and you're all of Kurogane."
+        },
+        {
+          "text": "All of it? On my own?"
+        },
+        {
+          "text": "The Courier goes alone too."
+        },
+        {
+          "text": "Then I want to be Węgielek."
+        }
+      ]
+    },
+    {
+      "id": "respect_badge",
+      "lines": [
+        {
+          "text": "They want badges of the Courier. Three districts."
+        },
+        {
+          "text": "So what do you sew?"
+        },
+        {
+          "text": "The coat from behind. The face stays with us."
+        }
+      ]
+    },
+    {
+      "id": "respect_bread",
+      "lines": [
+        {
+          "text": "There's bread on the trail. In a cloth."
+        },
+        {
+          "text": "A trap? They say Orbis poisons bread. Well, I say it."
+        },
+        {
+          "text": "That route. Only one person walks it."
+        },
+        {
+          "text": "...Even I couldn't have made up anything better."
+        }
+      ]
+    },
+    {
+      "id": "respect_mug",
+      "lines": [
+        {
+          "text": "I've nothing left of the Courier's. All sold."
+        },
+        {
+          "text": "I have a mug."
+        },
+        {
+          "text": "How much?"
+        },
+        {
+          "text": "Not for sale."
+        },
+        {
+          "text": "...And you won't add a price?"
+        },
+        {
+          "text": "No."
+        }
+      ]
+    },
+    {
+      "id": "respect_first_night",
+      "lines": [
+        {
+          "text": "Remember who stood by that wall the first night?"
+        },
+        {
+          "text": "I do! You told me to put pine on!"
+        },
+        {
+          "text": "I put oak on."
+        },
+        {
+          "text": "You said pine!"
+        },
+        {
+          "text": "I said."
+        }
+      ]
+    }
+  ]
+}

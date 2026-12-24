@@ -3357,6 +3357,8 @@ export const tuning = {
     builtRemarkRadiusM: 12,
     guardGreetM: 2.6,
     guardGreetPauseS: 25,
+    /** Ilu mieszkańców rzuci w przejściu słowo o graczu w czasie jednej wizyty. */
+    respectGreetsPerVisit: 5,
     /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */
     hideoutIncomeTickS: 30,
     hideoutReportMinAwayMin: 10,

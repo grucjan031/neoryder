@@ -1,0 +1,194 @@
+{
+  "stages": [
+    {
+      "id": "stroiciel",
+      "title": "The tuner",
+      "memories": [
+        "Hook the door. Good. Seweryn. As far as the platform knows, I tune pianos. Let's leave it at that.",
+        "Your hands are humming. Softly, somewhere round an A. The rest of the station thinks it's the transformer.",
+        "I'll teach you a few things. I take NOX. When I taught for free, nobody practised."
+      ],
+      "idle": [
+        "Don't sit on the kettle. It's hanging a little lower than usual today.",
+        "Lena says Bajt's fan hums a G flat. Bajt says F sharp. It's the same key. Nobody has told them.",
+        "Nettle tea. The cup is the best part of it."
+      ]
+    },
+    {
+      "id": "krople",
+      "title": "Hanging drops",
+      "memories": [
+        "Those drops have been hanging since Tuesday. I hold them for practice. If they fall, I've nodded off.",
+        "I first stopped the rain when I was seven. My mother told me to let go of it and wash my hands.",
+        "I tell the captain it's the damp. He nods. He never asked a second time."
+      ],
+      "idle": [
+        "The pebble on the left keeps stealing the right one's place. Since morning. I stay out of it.",
+        "Put your hand on the soundboard. Now stamp your foot. Feel that? The station is a hundred and two and still in tune."
+      ]
+    },
+    {
+      "id": "teatr",
+      "title": "The old theatre",
+      "memories": [
+        "There used to be twelve of us, sitting in an old theatre. The curtain still smelled of face powder.",
+        "I tuned a bell there. Two tons of bronze, and a whisper would wake it. People without surnames came to listen.",
+        "I had embroidery on my back. I unpicked it with a letter knife. Łucja saw the holes and gave me thread. She didn't ask."
+      ],
+      "idle": [
+        "They made black tea at the theatre. Strong, with sugar lumps. That's the one thing I miss.",
+        "It's dripping faster today. It's pouring up top, and I'm as old as I am."
+      ]
+    },
+    {
+      "id": "krag",
+      "title": "The seventh chair",
+      "memories": [
+        "They call themselves the Circle of Echo. On the platform it's a story to scare children. Let it stay one.",
+        "My chair was seventh from the door. There are nail marks on the armrests. Mine.",
+        "It began because we didn't want to hide. For two years it was a good home."
+      ],
+      "idle": [
+        "If anyone asks whether you hear a hum in your head, you have a migraine. Say it. A migraine.",
+        "They don't shout. They pour you tea and ask how you've been sleeping. That's when you leave."
+      ]
+    },
+    {
+      "id": "uczen",
+      "title": "The pupil",
+      "memories": [
+        "I taught Kane from the age of nine. In the first lesson he put out a candle and asked what else could be put out.",
+        "His ear was better than mine. He could hear who was afraid of him. Those he seated closest.",
+        "I told Adela he'd grow out of it. He was fourteen then, and wearing my old coat."
+      ],
+      "idle": [
+        "Your sleeves are wet. He never rolled his up either.",
+        "If Kane starts talking to you, don't answer. He only listens to your breathing."
+      ]
+    },
+    {
+      "id": "kamien",
+      "title": "The nineteenth of November",
+      "memories": [
+        "Twin's name was Antoni. One Antoni. They sat him too close to the Stone and two of him stood up.",
+        "Hanka was seventeen and sang in a choir. After that evening she could no longer hear her own voice.",
+        "I was the one who put her name down for that evening. With my own pen. The nineteenth of November."
+      ],
+      "idle": [
+        "Kurogane builds itself resonants out of people. That lot did the same, only by candlelight.",
+        "Hanka sent a card. No signature. She drew a note. I keep it behind the mirror."
+      ]
+    },
+    {
+      "id": "dzwon",
+      "title": "A quarter tone",
+      "memories": [
+        "On my last night I retuned the bell. Down a quarter tone. They've been ringing it for nineteen years and nobody has heard it.",
+        "That's why their great summons doesn't work. Kane is looking for someone to blame. It was the file. It's in that drawer.",
+        "I tuned hotel pianos for eight years. Then I found this shaft. When Iskra arrived, the kettle was already on."
+      ],
+      "idle": [
+        "If you ever stand under that bell, don't correct it.",
+        "I dreamt last night that someone heard it. I got up and checked the hook on the door."
+      ]
+    },
+    {
+      "id": "adela",
+      "title": "Adela's key",
+      "memories": [
+        "There's a portrait of the founder in their library. Adela. The key round her neck opens this piano.",
+        "We founded the Circle together, the two of us. There was a second portrait. I hear it's in the cellar, facing the wall.",
+        "I'll tell Szron myself. Tomorrow. I've been saying tomorrow for eleven years. Will you come with me?"
+      ],
+      "idle": [
+        "I've nothing left to teach you. Come for tea.",
+        "I opened the lid without the key yesterday. I could always do that. I played three bars."
+      ]
+    }
+  ],
+  "spells": {
+    "push": {
+      "buy": "You already know how to push. I'll just show you where your elbows are.",
+      "master": "It went through the wall, didn't it? Listen to the glasses rattling out on the platform."
+    },
+    "grab": {
+      "buy": "Grab it by the centre of gravity. I once caught a wardrobe by its door. I ended up with a door.",
+      "master": "Your grip is steadier than mine. Put the wardrobe down."
+    },
+    "shockwave": {
+      "buy": "Feet wide apart. And I beg you, away from my cups.",
+      "master": "Two cups. Cheap, for a third lesson."
+    },
+    "stun": {
+      "buy": "There's a sound that makes legs forget whose they are. The neighbour's dog taught it to me.",
+      "master": "There was a rat running under the floor. It stopped. Good. It'll be all right in a moment."
+    },
+    "chain": {
+      "buy": "Lightning is fond of metal. Take the keys out of your pocket if you're fond of them.",
+      "master": "Smell that? That's what it's like after a storm. At the theatre we used to open the windows."
+    },
+    "fireball": {
+      "buy": "Hold the fire away from you until it's round. These eyebrows took a year to grow back.",
+      "master": "Not up your sleeve! ...Good. Kaja will want to know what we're burning."
+    },
+    "spectralDaggers": {
+      "buy": "Fingers as for a scale. Five notes, five blades. The thumb doesn't throw.",
+      "master": "They come back to your hand. Mine always went back to the curtain."
+    },
+    "barrier": {
+      "buy": "Breathe in. As long as you hold it, the rain stays outside.",
+      "master": "Now let the breath out all at once. There. The drops are all over the walls."
+    },
+    "phaseStep": {
+      "buy": "First check what's standing where you want to stand. I once checked afterwards.",
+      "master": "I didn't hear you. Nineteen years I've been listening for footsteps, and I didn't hear you."
+    },
+    "heal": {
+      "buy": "Lay your hand down and wait for the two pulses to meet. Don't tell Zofia where you got it.",
+      "master": "My left knee got some of that too. By accident, I know. Thank you."
+    },
+    "spectralArmor": {
+      "buy": "Someone used to wear these plates. I don't know who. Thank them when you're done.",
+      "master": "The one in the armour nodded to you. He never nodded to me."
+    },
+    "focus": {
+      "buy": "Listen more closely and the seconds will spread apart. Eat something afterwards, or you'll feel dizzy.",
+      "master": "You can see the drop before it falls. I've never been further than that myself."
+    },
+    "soulBind": {
+      "buy": "They taught this one at the theatre. You tie them with a single string and pluck it once. Once, do you hear?",
+      "master": "Kane tied them tighter. He never learned to let go. You have."
+    },
+    "spectralWolf": {
+      "buy": "It'll come in sideways, from the left. Don't stroke it. And leave it room in the doorway.",
+      "master": "It brought a friend. That never happened to me. It must like the way you smell."
+    },
+    "gravityWell": {
+      "buy": "Pick a point and convince everything around it that that way is down. My mirror still believes it.",
+      "master": "The mirror fell down. At last. It's been crooked for eight years."
+    },
+    "timeRewind": {
+      "buy": "You'll go back along your own tracks. Three seconds. I once tried to take back a whole night, and that's how I got this eye.",
+      "master": "Five seconds. I asked for one night. Five seconds is a fair price."
+    },
+    "quantumAllies": {
+      "buy": "The ones who come took another road. One of mine still wears the embroidery. Don't ask them anything.",
+      "master": "Five of them. I counted twice. The one at the end smiled at me."
+    }
+  },
+  "upgrade": [
+    "Once more. From the left this time.",
+    "Hear how much fuller it sounds? The piano in the corner heard it too.",
+    "Good. The second lesson always hurts the wrist. It'll be gone by morning.",
+    "Don't rush the ending. Let it ring.",
+    "Yes. Leave it in your fingers till tomorrow."
+  ],
+  "poor": [
+    "You're short of NOX. No matter, I've got nettles for three years.",
+    "Count it again. I'll wait, the water isn't boiling yet anyway."
+  ],
+  "low": [
+    "It's too soon for that. I've seen what's left of a pair of hands when it's too soon.",
+    "Walk the city first. That's not something I can stir into your tea."
+  ]
+}

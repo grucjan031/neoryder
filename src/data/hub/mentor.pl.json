@@ -1,0 +1,203 @@
+{
+  "npc": "seweryn",
+  "stages": [
+    {
+      "id": "stroiciel",
+      "minLevel": 1,
+      "title": "Stroiciel",
+      "memories": [
+        "Drzwi na haczyk. Dobrze. Seweryn. Dla ludzi z peronu stroję pianina i niech tak zostanie.",
+        "Twoje ręce brzęczą. Cicho, gdzieś koło A. Reszta stacji bierze to za transformator.",
+        "Nauczę cię kilku rzeczy. Biorę NOX. Kiedy uczyłem za darmo, nikt nie ćwiczył."
+      ],
+      "idle": [
+        "Nie siadaj na czajniku. Wisi dziś trochę niżej niż zwykle.",
+        "Lena mówi, że wentylator Bajta gra ges. Bajt, że fis. To ten sam klawisz, tylko nikt im nie powiedział.",
+        "Herbata z pokrzywy. Filiżanka jest z tego wszystkiego najlepsza."
+      ]
+    },
+    {
+      "id": "krople",
+      "minLevel": 4,
+      "title": "Wiszące krople",
+      "memories": [
+        "Te krople wiszą od wtorku. Trzymam je dla wprawy. Jak spadną, to znaczy, że zasnąłem.",
+        "Pierwszy raz zatrzymałem deszcz, mając siedem lat. Matka kazała mi go puścić i umyć ręce.",
+        "Kapitanowi mówię, że to wilgoć. Kiwa głową. Drugi raz nie zapytał."
+      ],
+      "idle": [
+        "Kamyk z lewej podkrada miejsce temu z prawej. Od rana. Nie wtrącam się.",
+        "Połóż rękę na pudle rezonansowym. Teraz tupnij. Czujesz? Stacja ma sto dwa lata i trzyma strój."
+      ]
+    },
+    {
+      "id": "teatr",
+      "minLevel": 8,
+      "title": "Stary teatr",
+      "memories": [
+        "Siadało nas kiedyś dwanaścioro w starym teatrze. Kurtyna pachniała jeszcze pudrem.",
+        "Stroiłem tam dzwon. Dwie tony brązu, a budził się od szeptu. Przychodzili go słuchać ludzie bez nazwisk.",
+        "Na plecach miałem haft. Wyprułem go nożykiem do kopert. Łucja zobaczyła dziurki i dała mi nici. Nie zapytała."
+      ],
+      "idle": [
+        "W teatrze parzyli czarną. Mocną, z cukrem w kostkach. Tego jednego mi szkoda.",
+        "Dziś kapie szybciej. Na górze leje, a ja mam lat, ile mam."
+      ]
+    },
+    {
+      "id": "krag",
+      "minLevel": 12,
+      "title": "Siódme krzesło",
+      "memories": [
+        "Nazwali się Krąg Echa. Na peronie znają to z bajki, którą się straszy dzieci. Niech zostanie bajką.",
+        "Moje krzesło stało siódme od wejścia. Na poręczach są ślady po paznokciach. Moje.",
+        "Zaczęło się od tego, że nie chcieliśmy się chować. Przez dwa lata to był dobry dom."
+      ],
+      "idle": [
+        "Jak ktoś spyta, czy słyszysz szum w głowie, masz migrenę. Powtórz. Migrenę.",
+        "Tamci nie krzyczą. Częstują herbatą i pytają, jak ci się śpi. Wtedy wychodź."
+      ]
+    },
+    {
+      "id": "uczen",
+      "minLevel": 16,
+      "title": "Uczeń",
+      "memories": [
+        "Kane'a uczyłem, odkąd miał dziewięć lat. Na pierwszej lekcji zgasił świecę i spytał, co jeszcze można zgasić.",
+        "Miał lepszy słuch ode mnie. Słyszał, kto się go boi. Tych sadzał najbliżej.",
+        "Mówiłem Adeli, że z tego wyrośnie. Miał wtedy czternaście lat i mój stary płaszcz."
+      ],
+      "idle": [
+        "Rękawy masz mokre. On też nigdy nie podwijał.",
+        "Jeśli Kane zacznie do ciebie mówić, nie odpowiadaj. On słucha tylko oddechu."
+      ]
+    },
+    {
+      "id": "kamien",
+      "minLevel": 20,
+      "title": "Dziewiętnasty listopada",
+      "memories": [
+        "Twin miał na imię Antoni. Jeden Antoni. Posadzili go za blisko Kamienia i wstało dwóch.",
+        "Hanka miała siedemnaście lat i śpiewała w chórze. Po tamtym wieczorze przestała słyszeć własny głos.",
+        "Na tamten wieczór zapisałem ją ja. Swoim piórem. Dziewiętnastego listopada."
+      ],
+      "idle": [
+        "Kurogane buduje sobie rezonantów z ludzi. Tamci robili to samo, tylko przy świecach.",
+        "Hanka przysłała kartkę. Bez podpisu. Narysowała nutę. Trzymam ją za lustrem."
+      ]
+    },
+    {
+      "id": "dzwon",
+      "minLevel": 25,
+      "title": "Ćwierć tonu",
+      "memories": [
+        "Ostatniej nocy przestroiłem dzwon. O ćwierć tonu w dół. Biją w niego dziewiętnaście lat i nikt tego nie usłyszał.",
+        "Dlatego ich wielkie wezwanie nie działa. Kane szuka winnego między ludźmi. A winny jest pilnik. Leży w tamtej szufladzie.",
+        "Osiem lat stroiłem pianina po hotelach. Potem znalazłem ten szyb. Kiedy przyszła Iskra, woda już wrzała."
+      ],
+      "idle": [
+        "Jeśli kiedyś staniesz pod tym dzwonem, nie poprawiaj go.",
+        "Dziś mi się śniło, że ktoś usłyszał. Wstałem i sprawdziłem haczyk w drzwiach."
+      ]
+    },
+    {
+      "id": "adela",
+      "minLevel": 30,
+      "title": "Klucz Adeli",
+      "memories": [
+        "W ich bibliotece wisi portret założycielki. Adela. Klucz, który ma na szyi, otwiera to pianino.",
+        "Zakładaliśmy Krąg we dwoje. Był drugi portret. Podobno stoi w piwnicy, twarzą do ściany.",
+        "Szronowi powiem sam. Jutro. Od jedenastu lat mówię: jutro. Pójdziesz ze mną?"
+      ],
+      "idle": [
+        "Nie mam cię już czego uczyć. Przychodź na herbatę.",
+        "Otworzyłem wczoraj klapę bez klucza. Umiałem to zawsze. Zagrałem trzy takty."
+      ]
+    }
+  ],
+  "spells": {
+    "push": {
+      "buy": "Pchać już umiesz. Pokażę ci tylko, gdzie masz łokcie.",
+      "master": "Poszło przez ścianę, prawda? Posłuchaj, jak na peronie brzęczą szkła."
+    },
+    "grab": {
+      "buy": "Chwytaj za środek ciężaru. Złapałem kiedyś szafę za drzwiczki. Zostały mi drzwiczki.",
+      "master": "Trzymasz pewniej ode mnie. Odstaw szafę."
+    },
+    "shockwave": {
+      "buy": "Stań szeroko. I błagam, z dala od moich filiżanek.",
+      "master": "Dwie filiżanki. Tanio, jak na trzecią lekcję."
+    },
+    "stun": {
+      "buy": "Jest taki dźwięk, od którego nogi zapominają, czyje są. Nauczył mnie go pies sąsiada.",
+      "master": "Szczur przebiegał pod podłogą i przestał. Dobrze. Zaraz mu przejdzie."
+    },
+    "chain": {
+      "buy": "Błyskawica lubi metal. Wyjmij z kieszeni klucze, jeśli je lubisz.",
+      "master": "Czujesz? Tak pachnie po burzy. W teatrze otwierało się potem okna."
+    },
+    "fireball": {
+      "buy": "Trzymaj ogień od siebie, aż będzie okrągły. Te brwi odrastały mi rok.",
+      "master": "Nie w rękaw! ...Dobrze. Kaja spyta, czym palimy."
+    },
+    "spectralDaggers": {
+      "buy": "Palce jak do pasażu. Pięć nut, pięć ostrzy. Kciuk nie rzuca.",
+      "master": "Wracają ci do ręki. Moje zawsze wracały do kurtyny."
+    },
+    "barrier": {
+      "buy": "Zrób wdech. Dopóki go trzymasz, deszcz zostaje na zewnątrz.",
+      "master": "Teraz wypuść powietrze jednym ruchem. O. Krople poszły po ścianach."
+    },
+    "phaseStep": {
+      "buy": "Najpierw sprawdź, co stoi tam, gdzie chcesz stanąć. Ja raz sprawdziłem potem.",
+      "master": "Nie usłyszałem cię. Dziewiętnaście lat nasłuchuję kroków i nie usłyszałem."
+    },
+    "heal": {
+      "buy": "Połóż rękę i poczekaj, aż oba tętna się zejdą. Zofii nie mów, skąd to masz.",
+      "master": "Moje lewe kolano też skorzystało. Wiem, że niechcący. Dziękuję."
+    },
+    "spectralArmor": {
+      "buy": "Ktoś te płyty kiedyś nosił. Nie wiem kto. Podziękuj mu, jak skończysz.",
+      "master": "Ten w zbroi skinął ci głową. Mnie nigdy nie skinął."
+    },
+    "focus": {
+      "buy": "Słuchaj gęściej, a sekundy się rozsuną. Potem coś zjedz, bo zakręci ci się w głowie.",
+      "master": "Widzisz kroplę, zanim się oderwie. Dalej sam nie byłem."
+    },
+    "soulBind": {
+      "buy": "Tego uczyli w teatrze. Wiążesz ich jedną struną i szarpiesz raz. Raz, słyszysz?",
+      "master": "Kane wiązał mocniej. Nie umiał puścić. Ty umiesz."
+    },
+    "spectralWolf": {
+      "buy": "Przyjdzie bokiem, od lewej. Nie głaszcz go. I zostaw mu miejsce w drzwiach.",
+      "master": "Przyprowadził drugiego. Mnie się to nie zdarzyło. Chyba mu ładnie pachniesz."
+    },
+    "gravityWell": {
+      "buy": "Wybierz punkt i wmów wszystkiemu dookoła, że tam jest dół. Moje lustro wciąż w to wierzy.",
+      "master": "Lustro spadło. Nareszcie. Osiem lat wisiało krzywo."
+    },
+    "timeRewind": {
+      "buy": "Wrócisz po własnych śladach. Trzy sekundy. Ja chciałem raz cofnąć całą noc i od tego mam to oko.",
+      "master": "Pięć sekund. Ja prosiłem o jedną noc. Pięć sekund to uczciwa cena."
+    },
+    "quantumAllies": {
+      "buy": "Przyjdą tacy, którzy poszli gdzie indziej. Jeden z moich nosi jeszcze haft. O nic ich nie pytaj.",
+      "master": "Pięcioro. Liczyłem dwa razy. Tamten na końcu się do mnie uśmiechnął."
+    }
+  },
+  "upgrade": [
+    "Jeszcze raz. Teraz od lewej strony.",
+    "Słyszysz, że brzmi pełniej? Pianino w kącie też usłyszało.",
+    "Dobrze. Po drugiej lekcji boli nadgarstek. Przejdzie do rana.",
+    "Nie spiesz się z końcówką. Niech wybrzmi.",
+    "Tak. Zostaw to w palcach do jutra."
+  ],
+  "poor": [
+    "Brakuje NOX. Nie szkodzi, pokrzywy mam na trzy lata.",
+    "Policz jeszcze raz. Poczekam, i tak woda jeszcze nie wrze."
+  ],
+  "low": [
+    "Na to za wcześnie. Widziałem, co zostaje z rąk, kiedy jest za wcześnie.",
+    "Najpierw pochodź po mieście. Tego nie dosypię ci do herbaty."
+  ]
+}

@@ -12,7 +12,7 @@
       },
       "workshop": {
         "title": "Workshop",
-        "description": "Spend NOX on permanent weapons, powers, blades, equipment slots and modules. Prices appear at checkout."
+        "description": "Spend NOX on permanent weapons, blades, equipment slots and modules. Seweryn teaches spells."
       },
       "missions": {
         "title": "Mission board",
@@ -33,6 +33,10 @@
       "upgrades": {
         "title": "Kamienna model",
         "description": "Plans for expanding the hideout. Every new crew takes over a bay in the west wing and earns NOX, even while you are away."
+      },
+      "mentor": {
+        "title": "Lessons with Seweryn",
+        "description": "The old tuner in the intake shaft teaches spells for NOX. Each one has three levels."
       }
     },
     "placeholder": "Temporary screen. The full station will be available in a future update.",

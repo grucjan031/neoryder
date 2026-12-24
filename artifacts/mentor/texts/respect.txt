@@ -1,0 +1,517 @@
+@tiers
+obcy|1|Ktoś z zewnątrz|Someone from outside|Na peronie jeszcze nikt Cię nie zna.|Nobody on the platform knows you yet.
+swoj|5|Ktoś swój|One of our own|Ludzie przestali milknąć, kiedy wchodzisz.|People no longer go quiet when you walk in.
+uznanie|10|Pewne ręce|Safe hands|Na Kamiennej mówi się o Tobie przy zupie.|At Kamienna they talk about you over soup.
+podziw|15|Nadzieja peronu|Hope of the platform|Kiedy wracasz, ktoś zawsze zapala Ci światło.|When you come back, someone always leaves a light on.
+filar|20|Filar Kamiennej|Pillar of Kamienna|Nowi pytają o Ciebie, zanim zapytają o drogę.|Newcomers ask about you before they ask for directions.
+legenda|26|Legenda Iskry|Legend of Iskra|Na górze opowiadają o Tobie ludzie, którzy nigdy tu nie zeszli.|Up top, people who have never been down here tell stories about you.
+@npc mira
+Nie znam cię. Do imadła nie podchodź, póki cię nie znam.|I don't know you. Stay off the vise until I do.
+Na trzecim haku wisi klucz trzynastka. Możesz brać bez pytania. Oddawać też.|There's a thirteen spanner on the third hook. Take it without asking. Return it without asking too.
+Kluczy nikomu nie pożyczam. Masz. Dwa dni.|I don't lend my spanners. Here. Two days.
+Zrobiłam ci rękojeść pod dłoń. Z wtorkowych resztek. Nie oglądaj jej tak.|I made you a grip that fits your hand. Tuesday's scrap. Stop looking at it like that.
+Jak czegoś mi brakuje, mówię teraz, że to dla ciebie. Znajdują w godzinę.|When I'm short of a part, I say it's for you. They find it within the hour.
+Na górze ktoś sprzedaje śrubki, że niby z twojego ostrza. Z mojego wiadra są. Poznałam gwint.|Someone up top is selling screws, supposedly from your blade. They're from my bucket. I know the thread.
+@npc wolan
+Proszę usiąść. Nazwisko zbędne, wpiszę numer. Tak będzie bezpieczniej.|Please sit. No name needed, I'll write a number. It's safer that way.
+Zamiast numeru wpisuję już „Kurier”. Numer czternaście dostał kto inny.|I write “Courier” now instead of a number. Somebody else got number fourteen.
+Siedem wyników powyżej tego, co uznawałam za górną granicę. Przesunęłam granicę.|Seven readings above what I considered the upper limit. I moved the limit.
+Zeszyt się skończył. Drugi założyłam tylko na te pomiary. Proszę nie mówić Mirze, że to jej papier.|The notebook is full. I started another one just for these readings. Please don't tell Mira it's her paper.
+Młodsi pytają, czy to boli. Odsyłam ich do tabeli. Tabela ich uspokaja, mnie mniej.|The young ones ask if it hurts. I refer them to the table. It calms them down. Me, less so.
+Dwadzieścia lat słyszałam, że badam bajki. Proszę się nie ruszać, właśnie mierzę bajce puls.|For twenty years they told me I was studying fairy tales. Please hold still, I'm taking a fairy tale's pulse.
+@npc szron
+Nazwisko, sektor, kto poręczył. Potem herbata.|Name, sector, who vouched for you. Then tea.
+Meldunek przyjęty. Twój haczyk na tablicy: czternasty. Nie gubić.|Report received. Your hook on the board: fourteen. Don't lose it.
+Daję ci trudniejsze drzwi. Łatwe biorą ci, którzy się uczą.|You get the harder door. The easy ones go to people still learning.
+Na odprawie pokazuję twoje trasy. Cudzych już nie rysuję.|I show your routes at briefings. I've stopped drawing anyone else's.
+Jak mnie zabraknie przy tablicy, kreda leży po lewej. Ludzie posłuchają.|If I'm not at the board one day, the chalk is on the left. People will listen.
+Trzy komórki z Hut pytały, czy istniejesz. Potwierdziłem. Nie uwierzyli. Siedzą na antresoli, przejdź się po peronie.|Three cells from Huty asked if you exist. I confirmed. They didn't believe me. They're up on the mezzanine. Take a walk down the platform.
+@npc bajt
+Login? Żartuję. Nie żartuję. Kto cię wpuścił?|Login? Kidding. Not kidding. Who let you in?
+Dałem ci uprawnienia do lodówki. Tylko odczyt.|I gave you access to the fridge. Read-only.
+Kurogane ma o tobie folder. Cztery strony. O mnie jedną. Trochę mnie to gryzie.|Kurogane has a folder on you. Four pages. I've got one. It stings a bit.
+Folder ma sto dwanaście stron. Trzy dopisałem ja. Umiesz latać, jakby co.|The folder is up to a hundred and twelve pages. I wrote three of them. You can fly, by the way.
+Zmieniłem hasło główne na twój pseudonim. Nikomu nie... cholera, właśnie powiedziałem.|I changed the master password to your code name. Don't tell any... damn, I just did.
+W sieci Orbisu krąży tapeta z tobą. Zrobił ją ktoś z ich ochrony. Ma ją pół piętra.|There's a wallpaper of you going round the Orbis network. Someone in their own security made it. Half the floor uses it.
+@npc tomasz
+Nowa twarz przy beczce. Stołek po lewej się kiwa, weź prawy.|A new face by the barrel. The left stool wobbles, take the right one.
+O, jesteś. Zostawiłem ci miejsce, gdzie nie ciągnie od drzwi.|Ah, there you are. I saved you the spot out of the draught.
+Młodzi pytają, jak jest w Hutach. Mówię im: pytajcie Kuriera, ja mam stare wiadomości.|The young ones ask what Huty is like. I tell them: ask the Courier, my news is old.
+Zapisałem ci w kronice drugą stronę. Piotr miał półtorej.|I've filled a second page about you in the chronicle. Piotr had one and a half.
+Przy beczce cichną, jak podchodzisz. Za moich czasów cichli przy Piotrze.|They go quiet round the barrel when you walk up. In my day they did that for Piotr.
+Czterdzieści lat opowiadam o ludziach, których już nie ma. Raz mogę o kimś, kto siedzi obok.|Forty years I've told stories about people who are gone. For once I can tell one about someone sitting here.
+@npc hela
+Nowy brzuch. Miska z wyszczerbieniem jest dla nowych. Oddać czystą.|New belly. The chipped bowl is for newcomers. Bring it back clean.
+Miska bez wyszczerbienia. No. Nie rozgłaszaj.|A bowl without a chip. There. Don't spread it around.
+Dokładka. Nie pytałam, czy chcesz.|Seconds. I didn't ask if you wanted any.
+Kuba pytał, czemu dostajesz mięso. Powiedziałam, że to rzepa. Jedz tyłem do niego.|Kuba asked why you get meat. I said it's turnip. Eat with your back to him.
+Nazwałam po tobie zupę. Rzepa, pieprz i coś, co wybuchło w garnku.|I named a soup after you. Turnip, pepper and something that blew up in the pot.
+Przyszła kobieta z Bulwaru dotknąć twojej łyżki. Dałam jej łyżkę Bajta. I tak płakała.|A woman came from Bulwar to touch your spoon. I gave her Bajt's. She cried anyway.
+@npc jarek
+Słyszałem o tobie. Nie, nie słyszałem. Ale zaraz coś wymyślę.|I've heard about you. No, I haven't. Give me a minute and I'll make something up.
+Powiedziałem na Bulwarze, że cię znam. No co, teraz znam.|I told people on Bulwar that I know you. What? Now I do.
+Nie ode mnie to masz, ale mówią, że przechodzisz przez ściany. ...Dobra, ode mnie.|You didn't hear it from me, but they say you walk through walls. ...Fine, you did.
+Zmyśliłem, że masz trzy metry. W czwartek ktoś mnie poprawił, że trzy dwadzieścia.|I made up that you're three metres tall. On Thursday someone corrected me: three twenty.
+Przestałem o tobie zmyślać. Wychodzi słabiej niż prawda i ludzie się krzywią.|I've stopped making things up about you. It comes out weaker than the truth and people pull faces.
+Napisałem zwrotkę. Znaczy melodia Piotra, ale zwrotka o tobie. Ewa nie wyszła, czyli dobra.|I wrote a verse. Well, it's Piotr's tune, but the verse is about you. Ewa didn't leave, so it's good.
+@npc ewa
+Stawiasz ciężko piętę. Zapamiętam.|You're heavy on the heel. I'll remember that.
+Twój ślad już znam. Lewa pięta lżej. Dobrze.|I know your tracks now. Left heel, lighter. Good.
+Idziesz przodem. Ja patrzę na boki.|You take point. I'll watch the sides.
+Byłam na twoim szlaku w Hutach. Pół dnia. Końca nie znalazłam.|I followed your trail in Huty. Half a day. Never found the end.
+Nowym pokazuję twoje ślady. Mówię: tak. Więcej nie trzeba.|I show newcomers your tracks. I say: like this. That's enough.
+Na dachu pralni ktoś wydrapał twój znak. Sprawdziłam. Obce buty, dziecięce.|Someone scratched your mark on the laundry roof. I checked. Strange shoes. A child's.
+@npc lena
+Ciii, wchodzę na antenę. Nie mów, jak się nazywasz, mikrofon łapie z pięciu metrów.|Shh, I'm going on air. Don't say your name, the mike picks up from five metres.
+Pozdrowiłam cię na antenie. Bez imienia. Powiedziałam: ta osoba w mokrym płaszczu.|I sent you greetings on air. No name. I said: the person in the wet coat.
+Przyszły trzy listy. Dwa do ciebie. Jeden od kogoś, kto prosi, żebym mówiła wolniej.|Three letters came. Two for you. One from someone asking me to speak slower.
+Jak mówię na antenie „Kurier”, na górze ściszają radia. Żeby słuchać dłużej i żeby sąsiad nie usłyszał.|When I say “Courier” on air, they turn their radios down up top. To listen longer without the neighbour hearing.
+Robię sześć sekund ciszy po twoim pseudonimie. Nikt nie pomyślał, że nas wzięli.|I leave six seconds of silence after your code name. Nobody thought we'd been taken.
+Czterdzieści osób, mówiłam. Policzyli to dziś z dachu. Siedem tysięcy. Muszę usiąść.|Forty people, I used to say. They counted from the roof today. Seven thousand. I need to sit down.
+@npc zofia
+Rękaw do góry. Grupa krwi? Nie wiesz. Oczywiście.|Sleeve up. Blood type? You don't know. Of course.
+Twoja karta ma już okładkę. Nie przyzwyczajaj się.|Your chart has a cover now. Don't get used to it.
+Szwy równe. Zdejmę w piątek. Przyjdź, nie każ mi szukać.|Even stitches. They come out on Friday. Show up, don't make me look for you.
+Witek pyta, jak ty to robisz. Powiedziałam, że śpisz i jesz. Dla jego dobra.|Witek asks how you do it. I told him you sleep and eat. For his own good.
+Trzymam dla ciebie osobną nić. Zieloną. Niech chociaż ładnie wygląda.|I keep a separate thread for you. Green. It may as well look nice.
+Ranni z góry proszą o pryczę obok twojej. Rezerwacji nie prowadzę. Trzecia od drzwi jest wolna, zawsze.|The wounded from up top ask for the cot next to yours. I don't take reservations. Third from the door is free. Always.
+@npc teo
+Bilet? Odruch. Proszę wsiadać, kiedyś ruszymy.|Ticket? Force of habit. All aboard, we'll leave one day.
+Przychodzisz równo. Osiemnasta dziesięć, co do pół minuty.|You're regular. Eighteen ten, give or take half a minute.
+Wpisałem cię do rozkładu. Linia bez numeru, odjazdy na żądanie.|I put you in the timetable. Line without a number, departures on request.
+Czapki służbowej się nie pożycza. Przymierz. Szybko, póki nikt nie patrzy.|You don't lend out a service cap. Try it on. Quick, while nobody's looking.
+Skład 4407 ma nową tabliczkę przy trzecich drzwiach. Twój pseudonim. Drzwi przestały się zacinać.|Unit 4407 has a new plate by the third door. Your code name. The door has stopped jamming.
+Tobie przytrzymałbym drzwi. Dwie minuty. Trzy. Pierwszy raz mówię to głośno.|For you I'd hold the doors. Two minutes. Three. First time I've said that out loud.
+@npc iga
+Niczego nie dotykaj. Basia nie lubi obcych.|Don't touch anything. Basia doesn't like strangers.
+Basia ciszej buczy, jak wchodzisz. Możesz się oprzeć o ścianę. O tę suchą.|Basia hums quieter when you come in. You can lean on the wall. The dry one.
+Masz klucz do rozdzielni. Kopie jak prawa pompa, ale jest twój.|Here's a key to the switchboard. It kicks like the right-hand pump, but it's yours.
+Prawa pompa dostała wreszcie imię. Zgadnij, po kim. Też kopie.|The right-hand pump finally has a name. Guess who it's after. Kicks too.
+Trzymam dla ciebie osobny bezpiecznik. Cała hala może zgasnąć, twoja lampka nie.|I keep a separate fuse for you. The whole hall can go dark, your lamp won't.
+Na podstacji ktoś od nich zostawił mi otwartą szafę i kartkę „dla Kuriera”. Nowiutka miedź, malutka, nowiutka!|Someone at the substation left me an open cabinet and a note: “for the Courier”. Brand new copper, sweetheart, brand new!
+@npc marek
+Nowym nie daję na kredyt. Starym też nie. Siedem.|No credit for newcomers. None for regulars either. Seven.
+Dla ciebie osiem. Znaczy sześć. Pomyliłem cenniki.|For you, eight. I mean six. Wrong price list.
+Ktoś pytał, ile za twój podpis. Powiedziałem: czterdzieści. Podpisz tu, tu i tu.|Someone asked how much for your signature. I said forty. Sign here, here and here.
+Postój przy straganie. Utarg skacze o trzydzieści procent. Dziesięć twoje. Pięć.|Stand by my stall a while. Takings jump thirty percent. Ten of it's yours. Five.
+Bierz. Za darmo. ...Nie każ mi tego powtarzać, kręci mi się w głowie.|Take it. Free. ...Don't make me say it again, I'm dizzy.
+Dawali dwa tysiące za łuskę z twojej broni. Odmówiłem. Zapisz datę.|They offered two thousand for a casing from your gun. I refused. Write down the date.
+@npc grzes
+Hasło? Szeptem. ...To nie jest hasło, ale ładne. Wchodź.|Password? Whisper it. ...That's not the password, but it's a nice one. Come in.
+Ciebie poznaję po krokach. Zenek też. Nie stuka.|I know you by your steps. So does Zenek. He doesn't knock.
+Spytałem Zenka o ciebie. Stuknął dwa razy. Dwa to dobrze. Chyba.|I asked Zenek about you. He knocked twice. Twice is good. I think.
+Jak wychodzisz, liczę do tysiąca. Potem od nowa. Dziś wyszło cztery razy.|When you leave, I count to a thousand. Then start over. Four times today.
+Jak wracasz, puszczam reflektor na tunel. Kapitan mówi, że marnuję prąd. I prosi o szerszy snop.|When you're coming back, I point the searchlight down the tunnel. The captain says I'm wasting power. Then he asks for a wider beam.
+Ktoś postawił za bramą świeczkę i kartkę z twoim pseudonimem. Zenek jej nie zdmuchnął.|Someone left a candle outside the gate with your code name on a card. Zenek hasn't blown it out.
+@npc rudy
+Siadaj, gdzie chcesz. Ten z brzegu jest zajęty. Nie pytaj.|Sit where you like. The one on the end is taken. Don't ask.
+Twoja szklanka stoi trzecia od lewej. Zapamiętałem. Zawodowe.|Your glass is third from the left. I remembered. Professional habit.
+Pytali o ciebie dwaj z góry. Nic nie słyszałem i nic nie powiedziałem. To już usługa.|Two men from up top asked about you. I heard nothing and I said nothing. That counts as a service.
+Jak wchodzisz, szafa cichnie. Kopnąłem ją, nie pomogło. Szacunek albo styk.|The jukebox goes quiet when you walk in. I kicked it, no use. It's respect or a loose contact.
+Nie płacisz. Reszta myśli, że płacisz podwójnie, i niech tak zostanie.|You don't pay. The rest think you pay double. Let's keep it that way.
+Zmieniłbym nazwę baru, ale neon kosztuje. Na razie jest drink. Trzy osoby po nim śpiewały.|I'd rename the bar, but neon costs. For now there's a drink. Three people sang after it.
+@npc nina
+Coś do oclenia? Po minie widzę, że tak. Przechodź, mam wolne.|Anything to declare? From your face, yes. Go on, I'm off duty.
+Dla swoich cło wynosi zero. Gratuluję, sprawdziłam cię przy zupie.|Duty for our own is zero. Congratulations, I searched you while you were at your soup.
+Na granicy wisi twój portret. Nos się nie zgadza. Nie prostowałam.|Your portrait is up at the border. The nose is wrong. I didn't correct them.
+Szmugluję pocztówki z twoim cieniem. Dwieście sztuk w podszewce. Dlatego płaszcz taki ciężki.|I'm smuggling postcards of your shadow. Two hundred in the lining. That's why the coat's so heavy.
+Powiedziałam celniczce, że to dla ciebie. Walizki nie otworzyła. A w środku były tylko kalosze.|I told the customs woman it was for you. She didn't open the case. There was nothing in it but wellies.
+Mama dzwoniła z drugiej strony. Słyszała o tobie. Pierwszy raz nie pytała, kiedy wrócę do biura.|Mum called from the other side. She's heard of you. First time she didn't ask when I'm going back to the office.
+@npc witek
+Worek jest wolny. Mata nie. Najpierw worek.|The bag is free. The mat isn't. Bag first.
+Dobra praca nóg. Lewa ręka śpi, ale nogi dobre.|Good footwork. The left hand's asleep, but the feet are good.
+Dziś uczysz ty. Ja potrzymam Zdziśka. ...Lżej!|You're teaching today. I'll hold Zdzisiek. ...Easy!
+Ćwiczę twój unik. Zofia mówi, że przez to kuleję. Nie kuleję.|I'm practising your dodge. Zofia says that's why I'm limping. I'm not limping.
+Daję twoje ruchy jako rozgrzewkę. Dwóch musiało usiąść. Piękna sprawa.|I use your moves as a warm-up. Two of them had to sit down. Beautiful.
+Czterdziestu chętnych na jedną matę. Obiecałem, że przyjdziesz popatrzeć. Przyjdź popatrzeć, co?|Forty volunteers for one mat. I promised you'd come and watch. Come and watch, eh?
+@npc kuba
+Nic nie upuściłem. A ty kto? Dobra, nieważne, ta skrzynia była już pęknięta.|I didn't drop anything. Who are you? Never mind, that crate was already cracked.
+Postawiłem, że wrócisz. To nie hazard. To zaufanie z kursem.|I bet you'd come back. It isn't gambling. It's trust with odds.
+Nikt już nie chce stawiać przeciwko tobie. Psujesz rynek.|Nobody will bet against you any more. You're ruining the market.
+Twoją skrzynię niosę osobno. Obiema rękami. Zobacz, ani rysy. Ta rysa była.|I carry your crate separately. Both hands. Look, not a scratch. That scratch was there.
+Pół długu spłaciłem twoim zdjęciem. Widać na nim łokieć. Wzięli.|I paid off half my debt with a photo of you. It shows your elbow. They took it.
+Kurs na twój powrót: jeden do jednego. Nikt nie zarabia. Wszyscy grają.|Odds on you coming back: one to one. Nobody makes a thing. Everyone plays.
+@npc pawel
+Osoba nieznana, sztuk jeden. Bagażu brak. Proszę przejść.|Unknown person, quantity: one. No luggage. Please proceed.
+Osoba znana, sztuk jeden. Nie wymaga wpisu. Wpisałem.|Known person, quantity: one. No entry required. I made an entry.
+Kapitan kazał zgłaszać twoje powroty osobno. Zrobiłem rubrykę. Linijką.|The captain wants your returns reported separately. I made a column. With a ruler.
+Rubryka się skończyła. Dokleiłem kartkę. Kapitan nie poprawił ani jednego przecinka.|The column's full. I glued in another page. The captain didn't correct a single comma.
+W razie alarmu mam pytać kapitana albo ciebie. Dostałem to na piśmie. Noszę przy sobie.|In an alarm I'm to ask the captain or you. I have it in writing. I carry it with me.
+Meldunek: w kanale kapelusz, w nim kartka „niech żyje Kurier”. Właściciela w środku nie stwierdzono.|Report: one hat in the canal, containing a card, “long live the Courier”. No owner found inside.
+@npc ola
+Masz bilet? Nie? To jesteś duchem. Duchy stoją z tyłu.|Got a ticket? No? Then you're a ghost. Ghosts stand at the back.
+Możesz wejść do fortu. Buty zostają na zewnątrz.|You can come into the fort. Shoes stay outside.
+W zabawie ja jestem tobą. Staś jest całą resztą.|When we play, I'm you. Staś is everyone else.
+Pani Irena da mi czapkę, jak dorosnę. Powiedziałam, że wezmę, ale będę Kurierem w czapce.|Mrs Irena will give me her cap when I'm big. I said I'd take it, but I'll be a Courier in a cap.
+Dzieci z góry nie wierzą, że cię znam. Pomachaj im przez kratę. Jedną ręką wystarczy.|The kids up top don't believe I know you. Wave to them through the grating. One hand will do.
+Kontroler wyszedł z wody i ci zasalutował. Widziałam. Staś miał zamknięte oczy, ale też widział.|The ticket inspector came out of the water and saluted you. I saw it. Staś had his eyes shut, but he saw it too.
+@npc stas
+Nie podchodź. Jestem dronem. Bzzz. Strażniczym.|Stay back. I'm a drone. Bzzz. A guard one.
+Mam cię na liście swoich. Jest tam jeszcze kot.|You're on my list of friends. The cat's on it too.
+Jak przychodzisz, drony się wyłączają. Bzzz... pstryk. Widzisz?|When you come, the drones switch off. Bzzz... click. See?
+Zrobiłem ci medal. Z kapsla. Z tyłu jest oranżada.|I made you a medal. From a bottle cap. The back still says orangeade.
+Chodzę już środkiem kładki. Udaję, że idziesz z tyłu.|I walk down the middle of the footbridge now. I pretend you're behind me.
+Pan Paweł mówi, że będą o tobie uczyć w szkole. To ja powiem, że mam twój guzik. Masz guzik?|Mr Paweł says they'll teach about you at school. I'll say I've got your button. Have you got a button?
+@npc bogna
+Kieszeń lewa: dziura. Kieszeń prawa: też. Zostaw płaszcz do jutra.|Left pocket: a hole. Right pocket: same. Leave the coat till tomorrow.
+Dostajesz guzik mosiężny. Takich mam cztery. Nie zgub.|You get a brass button. I have four of those. Don't lose it.
+W twoich kieszeniach znajduję teraz liściki. Nie czytam. Jeden był od Olka.|I find little notes in your pockets now. I don't read them. One was from Olek.
+Chcą taki płaszcz jak twój. Dwudziesta osoba. Skończył mi się granat.|They want a coat like yours. That's twenty people. I'm out of navy.
+Ścinki z twojego rękawa poszły na opaski warty. Sami przyszli poprosić.|The offcuts from your sleeve went into the guards' armbands. They came and asked.
+Szyję flagę. Z twojej starej podszewki. Kapitan udaje, że nie wie, a przyniósł nici.|I'm sewing a flag. Out of your old lining. The captain pretends not to know, and brought me the thread.
+@npc feliks
+Rozmiar. Stań. ...Znoszone.|Size. Stand. ...Worn.
+Pięta: lepiej.|Heel: better.
+Twoje robię. Reszta czeka.|Yours I do now. The rest wait.
+Dziewięć ściegów na cal. Dla ciebie.|Nine stitches to the inch. For you.
+Przyszli zobaczyć kopyto. Twoje. Pozwoliłem. Z daleka.|They came to see the last. Yours. I let them. From a distance.
+Siadaj. Ja zawiążę.|Sit. I'll tie them.
+@npc kaja
+Stań z prawej. Z lewej dymi.|Stand on the right. It smokes on the left.
+Sosna na rozpałkę. Twoja kolej dołożyć.|Pine for kindling. Your turn to feed it.
+Masz tu miejsce i kawałek dębu. Godzina. Siedź całą.|Here's your spot and a piece of oak. An hour. Sit all of it.
+Twoich raportów nie palę. Kapitan mówił, że można.|I don't burn your reports. The captain said I could.
+Jak wychodzisz, dokładam. Wracasz, zanim dogaśnie. Ostatnio: trzy brzozy.|When you go out, I add wood. You're back before it burns down. Last time: three birches.
+Przynieśli ci laurkę. Tektura, dziewięć minut palenia. Powiesiłam.|They brought you a card. Cardboard, nine minutes' burning. I hung it up.
+@npc bruno
+KTOŚ NOWY! Przepraszam. Ktoś nowy. Cicho, wiem.|SOMEONE NEW! Sorry. Someone new. Quiet, I know.
+Chodź, przedstawię cię siedemnastce! To rozjazd. Nie każdego przedstawiam!|Come on, I'll introduce you to number seventeen! It's a set of points. I don't introduce just anyone!
+Nasmarowałem tor na twoje wyjścia! Ani piśnie! Ja piszczę, tor nie!|I greased the track for when you head out! Not a squeak! I squeak, the track doesn't!
+Nazwałem po tobie podkład! Dębowy! Najlepszy na odcinku!|I named a sleeper after you! Oak! Best one on the section!
+Chłopaki z Hut pytali, czy pchasz ze mną drezynę. Powiedziałem, że tak. Popchniesz? Raz?|The lads from Huty asked if you push the handcar with me. I said yes. Will you? Just once?
+SŁYSZELI O TOBIE W KOPALNI! Pod ziemią! Tam o wtorku nie słyszeli!|THEY'VE HEARD OF YOU IN THE MINE! Underground! They haven't heard of Tuesday down there!
+@npc irena
+Osoba bez biletu proszona jest o... Przepraszam. Dzień dobry. Proszę usiąść.|The person without a ticket is requested to... Sorry. Good day. Do sit down.
+Na tej ławce siadali spóźnieni. I ty. Posunę się.|Latecomers used to sit on this bench. And now you. I'll move over.
+Zapowiadam cię, jak wchodzisz. Po cichu. „Wjeżdża na tor pierwszy”. Przepraszam.|I announce you when you come in. Quietly. “Now arriving at platform one.” Sorry.
+Wczoraj odsunęli się od krawędzi, zanim poprosiłam. Patrzyli, czy wracasz.|Yesterday they stepped back from the edge before I asked. They were looking to see if you were back.
+W regulaminie jest miejsce honorowe przy oknie. Nigdy nikomu go nie dałam. Proszę.|The rules mention a seat of honour by the window. I have never given it to anyone. Please.
+Kurier wjeżdża na tor pierwszy, proszę wstać z miejsc. Tym razem nie przepraszam.|The Courier is now arriving at platform one, please rise. This time I'm not sorry.
+@npc olek
+Też kurier? To ja mam dół, ty górę. Nie, odwrotnie. Dobra, lecę.|A courier too? I do downstairs, you do up. No, other way round. OK, got to run.
+Zdradzę ci skrót. Przez pralnię. Dwie minuty mniej, ale pachniesz krochmalem.|I'll give you a shortcut. Through the laundry. Two minutes less, but you smell of starch.
+Zmierzyłem twoją trasę. Cztery dziesięć. Ja mam cztery trzydzieści i zadyszkę.|I timed your route. Four ten. I do four thirty, out of breath.
+Dostaję napiwki, jak mówię, że cię znam. Już trzy! Jeden w rzepie.|I get tips when I say I know you. Three already! One in turnip.
+Na górze każdy kurier wiąże lewy but podwójnie. Bo ty tak wiążesz. Sprawdź!|Every courier up top double-knots the left boot. Because you do. Check!
+Dają mi listy bez adresu, samo „dla Kuriera”. I wszystkie do ciebie. Muszę wziąć wózek!|They give me letters with no address, just “for the Courier”. All for you. I need a cart!
+@npc lucja
+Dziecko, kiedy to było prane? Nie mów. Zdejmuj.|Child, when was this last washed? Don't tell me. Take it off.
+Twoje wisi z rodziną, trzeci sznurek. Suche będzie na szóstą.|Yours hangs with the family, third line. Dry by six.
+Cztery pary skarpet i wszystkie do pary. Moi synowie tak nie umieli, dziecko.|Four pairs of socks and every one matches. My sons never managed that, child.
+Krochmalę ci kołnierzyk, dziecko. Kapitan zobaczył i poszedł poprawić swój.|I'm starching your collar, child. The captain saw it and went to fix his own.
+Kobiety z góry przysłały mydło, żeby tylko dla ciebie. Lawenda. Trudno, dziecko, będziesz pachnieć.|The women from up top sent soap, only for you. Lavender. Too bad, child, you're going to smell nice.
+Pięciu synów mam i Kuriera, dziecko. Z całej szóstki jeden Kurier wraca na kolację.|I have five sons and a Courier, child. Out of the six, only the Courier comes home for supper.
+@npc tadek
+Nowa twarz, ostatnia sztuka! Latarka? Świeci w jedną stronę.|New face, last one in stock! Torch? It shines one way.
+Dla ciebie przedostatnia sztuka. Nikomu jej nie pokazuję.|For you, the second to last. I don't show it to anyone.
+Autentyczna łuska po Kurierze! ...A, to ty. Dziesięć procent?|Genuine Courier bullet casing! ...Oh, it's you. Ten percent?
+Mam figurkę z tobą. Ostatnia. Wczoraj też była ostatnia. Schodzą.|I've got a figurine of you. Last one. It was the last one yesterday too. They sell.
+Reklamację przyjąłem, pierwszą w życiu. Że figurka niepodobna. Oddałem pół.|I accepted a complaint, first in my life. Said the figurine doesn't look like you. I refunded half.
+Cegła, której dotknęła twoja ręka! Autentyk! ...Dotknij, co? Bo na razie nie jest.|A brick touched by your own hand! Genuine! ...Touch it, will you? So far it isn't.
+@npc wiesia
+Wejście: druga czternaście. Osoba nowa. Buty mokre. Proszę iść dalej, piszę.|Entry: two fourteen. New person. Wet shoes. Move along, I'm writing.
+Masz w notesie własną stronę. Dotąd była wspólna z kotem.|You have your own page in the notebook. You used to share one with the cat.
+Twoje wyjścia i powroty zgadzają się co do minuty. O kapitanie tego nie napiszę.|Your departures and returns match to the minute. I can't write that about the captain.
+Trzecią noc ktoś na górze zapala lampę, kiedy wracasz. Czwarte piętro, lewe okno.|Third night running, someone up top lights a lamp when you come back. Fourth floor, left window.
+Okien jest dziewiętnaście. Zapalają po kolei, jak idziesz. Nikt mnie nie pytał, to mówię.|Nineteen windows now. They light up one by one as you walk. Nobody asked me, so I'm saying it.
+Czwarta czterdzieści. Całe osiedle, okno po oknie. Notes się skończył, więc patrzyłam bez notesu.|Four forty. The whole estate, window after window. The notebook ran out, so I just watched.
+@npc rygiel
+Podpis. Pełny. Nie znam cię, więc pełny.|Signature. In full. I don't know you, so in full.
+Wystarczą inicjały.|Initials will do.
+Weź sobie z drugiej półki. Zapisałem wcześniej, że weźmiesz.|Take it from the second shelf. I'd already written down that you would.
+Trzecia półka, za skrzynią. Nikt o niej nie wie. W zeszycie też jej nie ma.|Third shelf, behind the crate. Nobody knows about it. It isn't in the book either.
+Nie podpisuj. ...Nie patrz tak, dla mnie to też nowość.|Don't sign. ...Don't look at me like that, it's new to me too.
+Z Hut przyszła skrzynia dla ciebie. Bez pokwitowania. Konserwy. Ta jedna brakująca też wróciła.|A crate came for you from Huty. No receipt. Tins. The missing one came back too.
+@npc kordon
+Stój. Opaska? Nie ma. To pytam: do kogo?|Halt. Armband? None. Then I ask: who for?
+Opaski nie noś, jak nie chcesz. Znam twarz.|Skip the armband if you like. I know the face.
+Przy tobie mówię „dzień dobry” pierwszy. Kuba jest obrażony.|With you, I say good day first. Kuba's offended.
+Otwieram, jak słyszę cię w tunelu. Grzesiek szepcze, że za wcześnie. Otwieram.|I open when I hear you in the tunnel. Grzesiek whispers it's too early. I open anyway.
+Nowym na warcie mówię: ta osoba przechodzi zawsze. Bez pytania i bez hasła.|I tell new guards: this person always gets through. No questions, no password.
+Na baczność staję raz w roku, dla kapitana. Dziś wyszedł drugi raz.|I stand to attention once a year, for the captain. Today makes twice.
+@npc zawias
+Słuchawka mówi, że ktoś wszedł. Czyli ty. Ręce widzę. Dobrze.|The earpiece says someone came in. That's you. I can see your hands. Good.
+Słyszałem twoje kroki i nie podniosłem karabinu. U mnie to dużo.|I heard your steps and didn't raise the rifle. For me that's a lot.
+W eterze pytają, kto im wczoraj narobił bałaganu. Wiem. Tylko nikt mnie nie słyszy.|They're asking over the air who made such a mess yesterday. I know. Nobody can hear me, that's all.
+Brama drgnęła. Nie liczyłem do trzech. Znam twoje pukanie.|The gate moved. I didn't count to three. I know your knock.
+Zmieniają hasło, jak wychodzisz w miasto. Potem drugi raz. Zdążam zapisać oba.|They change the password when you go into the city. Then again. I manage to write down both.
+Na ich kanale padł rozkaz: nie wchodzić w kontakt. Chodziło o ciebie. Nagrałem, puszczam sobie w przerwie.|An order went out on their channel: do not engage. It was about you. I recorded it, I play it on my break.
+@npc flara
+Mam cię na oku od progu. Bez urazy. Idź powoli.|I've had an eye on you since the door. No offence. Walk slowly.
+Z góry wyglądasz już znajomo. Zdjęłam palec ze spustu.|You look familiar from up here now. I took my finger off the trigger.
+Dzieci machają, jak wchodzisz. Dotąd machały tylko kotu.|The kids wave when you come in. They only ever waved at the cat.
+Jak idziesz przez halę, ludzie robią przejście. Z góry wygląda to jak woda za łódką.|When you cross the hall, people make way. From up here it looks like the wake behind a boat.
+O świcie Zmora zamiast „nic” spytała „wraca?”. Chodziło o ciebie.|At dawn, instead of “nothing”, Wraith asked “coming back?”. She meant you.
+Sto siedem osób przyszło popatrzeć, jak wracasz. Policzyłam. Portal stał minutę bez oka, nie mów kapitanowi.|A hundred and seven people came to watch you return. I counted. The portal went unwatched for a minute, don't tell the captain.
+@npc cwiek
+Nowa osoba, nowe buty. Dopisuję do liczenia.|New person, new boots. Adding them to the count.
+Twoje buty stoją piąte od pieca. Jak ich nie ma, wiem, że pracujesz.|Your boots stand fifth from the stove. When they're gone, I know you're working.
+Jak idę z tobą, wychodzi sto osiemnaście kroków. Dobry krok.|When I walk with you, it comes to a hundred and eighteen steps. Good stride.
+Ola mówi, że kontroler się ciebie boi. Wpisałem to jako trop.|Ola says the ticket inspector is afraid of you. I logged it as a lead.
+Dziadek mówił, że przy dobrym strażaku ludzie wolniej oddychają. Przejdź się po sypialni, co? Nie mogą zasnąć.|Grandad used to say people breathe slower around a good fireman. Walk through the dormitory, will you? They can't sleep.
+Powiesiłem kask dziadka obok twojego płaszcza. Tam mu będzie dobrze.|I hung Grandad's helmet next to your coat. It'll be happy there.
+@npc flanela
+Wolna jest trzecia od końca. Buty przy drzwiach, resztę opowiesz, jak wyschniesz.|Third from the end is free. Shoes by the door, tell me the rest once you're dry.
+Masz już swój koc. W zielone pasy. Tamten gryzł.|You've got your own blanket now. Green stripes. The other one itched.
+Nikt nie siada na twojej pryczy. Kilof raz usiadł i sam się przeniósł.|Nobody sits on your bunk. Pickaxe did once and moved himself.
+Robię ci szalik. Każdy chce dorobić po oczku. Lena też. Krzywo.|I'm knitting you a scarf. Everyone wants to add a stitch. Lena too. Crooked.
+Nowi pytają, która prycza jest twoja. Mówię, że ta obok. Śpią od tego lepiej.|Newcomers ask which bunk is yours. I say the next one along. They sleep better for it.
+Szalik ma osiem metrów i nikt nie chce kończyć. Owiniesz się dwa razy, kochanie, i jeszcze kota.|The scarf is eight metres long and nobody wants to finish it. Wrap it round twice, dear, and round the cat as well.
+@npc pestka
+Nie siadaj na książce, proszę. To rozdział siódmy.|Please don't sit on the book. That's chapter seven.
+Pożyczę ci drugi tom. Pierwszy zjadł Nit.|I'll lend you volume two. Nit ate volume one.
+Zaczęłam opowiadanie. Główna postać ma twój płaszcz. Przypadek.|I've started a story. The main character has your coat. Coincidence.
+Ostatnią stronę mam gotową i ci nie powiem. Nikt nie umiera. Dalej nie powiem.|I've got the last page done and I'm not telling you. Nobody dies. That's all you get.
+Przepisują moje opowiadanie ręcznie. Na górze jest wersja, w której umiesz gotować.|They're copying my story out by hand. Up top there's a version where you can cook.
+Ktoś to wydrukował. Z okładką! Trzysta sztuk. Pytają o autograf, tylko że twój.|Somebody printed it. With a cover! Three hundred copies. They want an autograph. Yours, though.
+@npc zmora
+Nie stój za mną. Nocą za mną stoi tylko ściana.|Don't stand behind me. At night only the wall stands behind me.
+Słyszę cię i nie sięgam pod poduszkę. Doceń.|I can hear you and I'm not reaching under the pillow. Appreciate it.
+Nocą pytam „kto idzie”. Ty nie musisz odpowiadać.|At night I ask who goes there. You don't have to answer.
+Z Flarą mówimy sobie „nic”. A potem pół godziny o tobie.|Flare and I tell each other “nothing”. Then we talk about you for half an hour.
+Zostawiam ci światło na końcu tunelu. Psuje mi wzrok na całą noc. Trudno.|I leave a light for you at the end of the tunnel. Ruins my night vision. So be it.
+Przyszli w nocy pod bramę i niczego nie chcieli. Zobaczyć, gdzie mieszkasz. Dałam im minutę.|They came to the gate at night and wanted nothing. Just to see where you live. I gave them a minute.
+@npc kilof
+Głowa! Belka. Ja jej nie widzę, ale czoło pamięta.|Head! Beam. I never see it, but my forehead remembers.
+Możesz mnie budzić. Łokciem, nie wodą.|You're allowed to wake me. Elbow, not water.
+Kopię ci przejście za pralnią. Na razie na jeden bark.|I'm digging you a passage behind the laundry. One shoulder wide so far.
+Chodnik nazwałem po tobie. Stempluję co pół metra, inne co metr.|I named a gallery after you. Props every half metre. The others get one per metre.
+Chłopy z dołu pukają w strop, jak idziesz górą. Trzy razy. Z życzeniami.|The lads below knock on the roof when you walk above. Three times. Best wishes.
+Dokopali się do nas z drugiego końca miasta. Cztery miesiące. Chcieli ci rękę uścisnąć i poszli.|They dug through to us from the far side of the city. Four months. Shook your hand, they said, that's all they want.
+@npc mgla
+Ciszej. Śpię na stojąco.|Quieter. I'm asleep standing up.
+Zmieniłam kartkę. Budzić, jak będą naleśniki albo jak wrócisz.|I changed the note. Wake me for pancakes, or when you're back.
+Zasnęłam na twojej trasie i obudziłam się na końcu. Równa trasa.|I fell asleep on your route and woke up at the end. Smooth route.
+Śniło mi się, że niosę za tobą pocztę. Rano bolały mnie plecy.|I dreamt I was carrying your mail. In the morning my back hurt.
+Na bramkach mówią mi „przechodź”, bo mam czapkę jak ty. Nie masz czapki. Nie prostuję.|At checkpoints they wave me through because my cap's like yours. You don't have a cap. I don't correct them.
+Nie spałam. Czekałam, aż przejdziesz. Dobra, idę spać.|I wasn't asleep. I waited for you to walk by. Right, off to bed.
+@npc stempel
+Dłoń. Pieczątka „Rzepa, kl. II”. Nowi zaczynają od drugiej.|Hand. Stamp: “Turnip, class II”. Newcomers start at second.
+Przebijam cię na klasę pierwszą. Proszę nie myć do jutra.|I'm stamping you up to first class. Please don't wash till tomorrow.
+Wyciąłem nową pieczątkę: „Swój”. Jedna sztuka, jeden odbiorca.|I cut a new stamp: “Ours”. One stamp, one recipient.
+Przez osiemnaście lat raz przepuściłem kogoś bez kontroli. Ty jesteś drugi raz.|In eighteen years I let one person through unchecked. You make two.
+Warta prosi, żebyś przybijał im pieczątki ty. Tusz stoi po prawej.|The guards want you to stamp their hands yourself. Ink's on the right.
+Kasownika nikomu nie dałem do ręki. Potrzymaj. Ostrożnie, gryzie.|I've never let anyone hold my ticket punch. Here. Careful, it bites.
+@npc huk
+Idę, stoję, idę. Tylko mnie nie strasz, bo upuszczę.|I walk, I stand, I walk. Just don't startle me or I'll drop it.
+Możesz iść obok. Tylko nie w nogę, bo licznik się gubi.|You can walk with me. Just not in step, it confuses the counter.
+Hakerzy zrobili ranking kroków. Masz pierwsze miejsce i nawet nie masz licznika.|The hackers made a step ranking. You're first and you don't even have a counter.
+Jak pomyślę, że zaraz wrócisz, to nie upuszczam. Trzeci tydzień!|When I remember you'll be back soon, I don't drop things. Third week now!
+Chłopaki chcą takich ksyw jak twoja. Mówię: najpierw trzeba coś upuścić.|The lads want nicknames like yours. I say: first you have to drop something.
+Oddaję ci medal za kroki. Hakerzy przegrawerowali. Dwa błędy, ale ze wzruszenia.|The step medal is yours. The hackers re-engraved it. Two typos, but from emotion.
+@npc jaskolka
+Znam już trzy twoje kroki. Czwarty był inny. Nie lubię tego.|I know three of your steps. The fourth was different. I don't like that.
+Piąty, szósty, siódmy. Dobrze. Możesz chodzić.|Fifth, sixth, seventh. Good. You may walk.
+Na strzelnicy wisi twoja tarcza. Zasłania moją. Specjalnie ją tam powiesiłam.|Your target is up at the range. It covers mine. I hung it there on purpose.
+Kurogane płaci snajperom za twój opis. Sprzedałam im trzy. Wszystkie Kuby.|Kurogane pays snipers for your description. I sold them three. All of Kuba.
+Oba tunele mam na oku. Ten, którym wracasz, mam w planie zajęć.|I keep an eye on both tunnels. The one you come back through is in my schedule.
+Ich strzelec zobaczył cię w lunecie i odłożył karabin. Odkupiłam tanio.|Their marksman saw you in his scope and put the rifle down. I bought it cheap.
+@npc ida
+Nie znam twojego głosu. Znam twój szum.|I don't know your voice. I know your hum.
+Kiedy wchodzisz, ogień gra niżej.|When you come in, the fire plays lower.
+Pytali, czy jesteś jak ja. Powiedziałam, że głośniej.|They asked if you're like me. I said louder.
+Zapamiętałam twój głos. Pierwszy, odkąd pamiętam cokolwiek.|I've remembered your voice. The first one since I can remember anything.
+Ludzie przy tobie oddychają równo. Słychać to jak jedną salę.|People breathe evenly around you. It sounds like one room.
+Opowiadam o tobie tym z sali obok. Nie wiem, czy słyszą. Opowiadam.|I tell the ones from the next room about you. I don't know if they hear. I tell them.
+@npc tymon
+Mira mówi, że mam ci ufać. Daj mi chwilę.|Mira says I should trust you. Give me a moment.
+Jak wchodzisz, przestaję liczyć wyjścia.|When you come in, I stop counting the exits.
+Implant wyświetla przy tobie ostrzeżenie. Wyłączyłem. Ostrzeżenie, implantu się nie da.|My implant shows a warning when you're near. I turned it off. The warning. You can't turn off the implant.
+Mira nuci, jak wracasz. Nie nuciła, odkąd miała dziesięć lat. Nic jej nie mów.|Mira hums when you come back. She hasn't since she was ten. Don't tell her.
+W przychodniach na dole masz swój pseudonim na ścianie. Tam, gdzie nie sięgają kamery.|Your code name is on the wall in the clinics down there. Where the cameras don't reach.
+Pytali mnie tam, kto po mnie przyjdzie. Teraz znam odpowiedź. Nikt już nie pyta.|They used to ask me in there who would come for me. I know the answer now. Nobody asks any more.
+@npc3 szpula
+Sprawdziłem cię w trzech bazach. W żadnej cię nie ma. Witaj w domu.|I looked you up in three databases. You're not in any. Welcome home.
+Kurogane płaci za informacje o tobie. Sprzedałem im przepis na rzepę. Za dwieście.|Kurogane pays for information about you. I sold them a turnip recipe. Two hundred.
+Zmienili „hasło1”. Teraz jest twój pseudonim i jedynka.|They changed “password1”. Now it's your code name and a one.
+@npc3 klin
+Zadzwoniłem do nich jako ty. Rozłączyli się. Poszło lepiej niż jako dział techniczny.|I called them pretending to be you. They hung up. Went better than being tech support.
+Dzwonię i mówię, że szukam Kuriera. Sami podają, gdzie boją się chodzić.|I ring and say I'm looking for the Courier. They tell me which places they're afraid to go.
+Zadzwonił ktoś od nich. Do mnie! Pytał, czy przyjmujemy.|Someone from their side rang. Me! Asked if we're hiring.
+@npc3 mrowka
+Masz na mapie własną kropkę. Bursztynową. Sama wybierałam.|You've got your own dot on the map. Amber. I chose it myself.
+Twoja kropka rusza, a ich kropki rozchodzą się na boki. Oglądam to sobie wieczorem.|Your dot moves and theirs scatter. I watch it in the evenings.
+Ich dział bezpieczeństwa się obudził, zobaczył twoją kropkę i zgasił światło.|Their security department woke up, saw your dot and switched off the light.
+@npc3 tuba
+Drodzy słuchacze, a w studiu... Nie, nie mów nic. Pięknie milczysz.|Dear listeners, and in the studio... No, don't say anything. You have a beautiful silence.
+Mam o tobie audycję w odcinkach. Kończę zawsze w połowie skoku. Przychodzą listy z pogróżkami.|I run a serial about you. I always stop mid-jump. I get threatening letters.
+Pogoda na zawsze: deszcz. Dziś pierwszy raz dodałem: przejaśnienia. Zadzwoniło jedenaście osób.|Weather for ever: rain. Today, for the first time, I added: bright spells. Eleven people rang in.
+@npc3 korba
+Chodzisz tak cicho, że nie ruszasz wskaźnika. Kaszlnij.|You walk so quietly you don't move the needle. Cough.
+Jak Tuba mówi o tobie, wskaźnik wchodzi na bursztyn. Suszarkę sprawdzałem.|When Tuba talks about you, the needle hits amber. I checked the hairdryer.
+Nagrałem halę, kiedy wchodzisz. Trzecia taśma. Słychać, jak odstawiają łyżki.|I recorded the hall as you walk in. Third tape. You can hear them putting down their spoons.
+@npc3 balbina
+Znam cię z audycji! Na żywo mówisz jakoś ciszej.|I know you from the show! You're quieter in person.
+Piszę siostrze, że cię widuję. Nie wierzy. Prosi o guzik.|I write to my sister that I see you around. She doesn't believe it. She wants a button.
+Siostra przyjechała. Siedzi na walizce i nie śmie podejść. Przejdziesz obok?|My sister's here. She's sitting on her suitcase, too shy to come closer. Could you walk past?
+@npc3 cewka
+Możesz suszyć buty przy trójce. Bruno ma dwójkę.|You can dry your boots by number three. Bruno has number two.
+Trójka grzeje mocniej, jak wracasz. Mam wykres. No, może to pora roku.|Number three runs hotter when you come back. I have a graph. Well, maybe it's the season.
+Jedna koparka kopie tylko na ciebie. Trójka. Pochwal ją, proszę.|One rig mines just for you. Number three. Do praise her, please.
+@npc3 sroka
+Dron przyniósł mi twoją rękawiczkę. Oddaję. Palec zszyłam.|A drone brought me your glove. Here. I stitched the finger.
+Puściłam drona twoją trasą. Wrócił z kwiatkiem w chwytaku.|I sent a drone along your route. It came back with a flower in its claw.
+Gołębie noszą teraz listy do ciebie. Ten jeden dron miał rację od początku.|Pigeons carry your letters now. That one drone was right all along.
+@npc3 lotka
+Z czterdziestu metrów poznaję cię po tym, że omijasz kałuże od lewej.|From forty metres I can tell it's you: you go round puddles on the left.
+Dachy na twojej trasie mam oblatane. Sto jeden sekund. Sroka mówi, że się nie liczy.|I've flown the rooftops on your route. A hundred and one seconds. Magpie says it doesn't count.
+Na czterech dachach leżą dachówki ułożone w twój znak. Z ulicy tego nie widać.|On four rooftops there are tiles laid out in your mark. You can't see it from the street.
+@npc3 garda
+Dobra skrzynia nie ma napisu. Twoja ma napis „rzepa”.|A good crate has no label. Yours says “turnip”.
+Twój pseudonim na skrzyni otwiera każdą bramkę. Od środka. Ich własna ochrona.|Your code name on a crate opens every checkpoint. From the inside. Their own security.
+Sprzedałam im celowniki i dorzuciłam twój plakat. Za plakat dali więcej.|I sold them sights and threw in your poster. They paid more for the poster.
+@npc3 trop
+Na bagażniku jest miejsce. Sześćdziesiąt kilo, reszta biegnie obok.|There's room on the rack. Sixty kilos, the rest runs alongside.
+Na posterunku spytali, czy cię znam. Powiedziałem, że wiozę rzepę. Zasalutowali rzepie.|At the checkpoint they asked if I know you. I said I was carrying turnip. They saluted the turnip.
+Pod górę pchał mnie wczoraj ktoś obcy. Do samych Hut. Powiedział, że to za ciebie.|A stranger pushed me uphill yesterday. All the way to Huty. Said it was for you.
+@npc3 echo
+Twojego zdjęcia nie wieszam. Tu wiszą ci, którzy mówią za dużo.|I'm not hanging your photo. This wall is for people who talk too much.
+Od miesiąca wszystkie sznurki skręcają w twoją stronę. Musiałam przesunąć wiceprezesa.|For a month now all the strings have been bending your way. I had to move the vice-president.
+Zarząd Kurogane ma na swojej tablicy jedno zdjęcie. Rozmazane. Kupiłam odbitkę, proszę.|The Kurogane board has one photo on its own wall. Blurred. I bought a print. Here you are.
+@npc3 szyfr
+W dokumentach nie istniejesz. Zawodowo to pochwała.|On paper you don't exist. Professionally, that's a compliment.
+Prezes odwołał akordeon. Drugi czwartek. Sprawdziłem daty, to przez ciebie.|The chairman cancelled his accordion. Second Thursday running. I checked the dates, it's because of you.
+Postawili budynek tylko po to, żeby się przed tobą schować. Bez okien. O drzwiach też zapomnieli.|They put up a building just to hide from you. No windows. They forgot the doors too.
+@npc3 cisza
+… Kroki. Twoje. Dobrze.|… Footsteps. Yours. Good.
+Zebranie zarządu. Czterdzieści minut o tobie. Ciastka zostały.|Board meeting. Forty minutes about you. The pastries were left untouched.
+Padł twój pseudonim. Potem minuta ciszy. Najlepsza, jaką mam na taśmie.|Your code name came up. Then a minute of silence. The best one I have on tape.
+@greets
+obcy|grzes|Kto to? ...Kto to?|Who's that? ...Who's that?
+obcy|hela|Buty wytrzeć!|Wipe your shoes!
+obcy|marek|Oglądać można. Dotykać za opłatą.|You can look. Touching costs.
+obcy|pawel|Osoba nieznana na kładce. Zapisuję.|Unknown person on the footbridge. Noted.
+obcy|irena|Proszę nie stać na linii. Przepraszam.|Please don't stand on the line. Sorry.
+obcy|rygiel|Do magazynu z podpisem.|Stores need a signature.
+obcy|kordon|Bez opaski? Hm.|No armband? Hm.
+obcy|flara|Widzę cię.|I see you.
+obcy|tadek|Nowe oczy! Zapraszam, zapraszam!|Fresh eyes! Step up, step up!
+obcy|ola|Staś, ktoś bez biletu!|Staś, someone without a ticket!
+obcy|cwiek|Dobry wieczór. Jeszcze się nie znamy.|Good evening. We haven't met yet.
+obcy|zawias|Powoli. Ręce na wierzchu.|Slowly. Hands where I can see them.
+obcy|stempel|Proszę dłoń do pieczątki.|Hand out for the stamp.
+swoj|grzes|A, to ty. Przechodź.|Oh, it's you. Go on through.
+swoj|hela|Zupa jest. Siadaj, jak chcesz.|There's soup. Sit if you like.
+swoj|marek|Dla znajomych oglądanie gratis.|Looking's free for friends.
+swoj|pawel|Dobry. Stan wody bez zmian.|Evening. Water level unchanged.
+swoj|irena|Dzień dobry, tor wolny.|Good day, track's clear.
+swoj|rygiel|Cześć. Wszystko policzone.|Hi. Everything's counted.
+swoj|kordon|Swój.|One of ours.
+swoj|flara|Czysto, możesz iść.|All clear, go ahead.
+swoj|tadek|O, stały klient! Prawie.|Ah, a regular! Almost.
+swoj|ola|Cześć! Skaczemy po suchym!|Hi! We're jumping on the dry bits!
+swoj|cwiek|Cześć. Buty suche? Dobrze.|Hi. Dry boots? Good.
+swoj|zawias|Słyszę, że to ty.|I can hear it's you.
+swoj|stempel|Klasa pierwsza przechodzi.|First class goes through.
+uznanie|grzes|Zenek! Kurier wraca! ...Szeptem, wiem.|Zenek! The Courier's back! ...Whisper, I know.
+uznanie|hela|Zostawiłam ci z dna garnka. Tam gęściej.|I saved you the bottom of the pot. It's thicker there.
+uznanie|kuba|Z drogi, z drogi, Kurier idzie!|Make way, make way, Courier coming through!
+uznanie|pawel|Powrót odnotowany. Dobra robota.|Return logged. Good work.
+uznanie|bruno|O! Cześć! CZEŚĆ!|Oh! Hi! HI!
+uznanie|rygiel|Odłożyłem coś dla ciebie.|I put something aside for you.
+uznanie|kordon|Dobrze, że jesteś.|Good to have you back.
+uznanie|flara|Od razu spokojniej na dole.|It's calmer down there already.
+uznanie|olek|Jaki czas?! Dobra, potem powiesz!|What time did you make?! OK, tell me later!
+uznanie|witek|Nogi! Widzę te nogi! Dobrze!|The feet! I see those feet! Good!
+uznanie|cwiek|Twój krok poznam przez ścianę.|I'd know your step through a wall.
+uznanie|zawias|Znowu o tobie mówią. W słuchawce.|They're talking about you again. In the earpiece.
+uznanie|stempel|Ta osoba bez kontroli.|No check for this one.
+podziw|grzes|Reflektor na tunel! Kurier wraca!|Searchlight on the tunnel! The Courier's coming!
+podziw|hela|Ludzie, przesunąć się przy ladzie.|People, shift up at the counter.
+podziw|jarek|To o tej osobie mówiłem! Prawie nie zmyślałem.|That's who I was telling you about! I hardly made any of it up.
+podziw|ola|Staś, patrz! Nie patrz tak!|Staś, look! Don't stare!
+podziw|bruno|Wszystko nasmarowane! Dla ciebie!|All greased up! For you!
+podziw|kordon|Brama otwarta. Dla ciebie zawsze.|Gate's open. For you, always.
+podziw|flara|Wszyscy patrzą. Idź prosto.|Everyone's watching. Walk tall.
+podziw|rygiel|Bez podpisu. Idź.|No signature. Go.
+podziw|irena|Proszę zrobić przejście. Tak. Dziękuję.|Please make way. Yes. Thank you.
+podziw|marek|Postój przy mnie chwilę. Tylko postój.|Stand here a moment. Just stand.
+podziw|cwiek|W sypialni czekali, aż wrócisz.|They waited up for you in the dormitory.
+podziw|zawias|Miasto cię dziś słyszało. Ja też.|The city heard you today. So did I.
+podziw|stempel|Proszę przepuścić. To Kurier.|Let them through. It's the Courier.
+filar|szron|Miejsce przy tablicy jest wolne. Twoje.|There's a place free at the board. Yours.
+filar|grzes|Zenek przestał stukać. Z szacunku.|Zenek stopped knocking. Out of respect.
+filar|kordon|Warta melduje spokój.|Guard reports all quiet.
+filar|flara|Dopiero teraz oddycham normalnie.|Now I can breathe normally.
+filar|pawel|Raport gotowy. Kapitan mówi, że najpierw tobie.|Report's ready. The captain says you get it first.
+filar|hela|Nikt nie je. Czekaliśmy.|Nobody's eating. We waited.
+filar|lucja|Dziecko, jesteś. No to mogę iść spać.|Child, you're back. Now I can go to bed.
+filar|rygiel|Klucz tam, gdzie zawsze.|Key's where it always is.
+filar|witek|Prosto stać! Kurier patrzy!|Stand up straight! The Courier's watching!
+filar|tadek|Dla ciebie pierwsza sztuka. Pierwsza!|For you, the first one in stock. The first!
+filar|cwiek|Dzieci śpią. Powiedziałem im, że jesteś.|The kids are asleep. I told them you're here.
+filar|zawias|Wracasz po cichu. Na górze cicho nie jest.|You come back quietly. It isn't quiet up top.
+filar|stempel|Pieczątka honorowa. Bez tuszu.|Honorary stamp. No ink.
+legenda|kordon|Baczność.|Attention.
+legenda|grzes|Idzie. Cicho wszyscy. Idzie.|Here they come. Quiet, everyone. Here they come.
+legenda|ola|Znamy się! Widzicie? Mówiłam!|We know each other! See? I told you!
+legenda|irena|Kurier na torze pierwszym.|The Courier, platform one.
+legenda|hela|Wstać. Nie ty. Oni.|On your feet. Not you. Them.
+legenda|bruno|Dzień dobry... Tak cicho umiem tylko przy tobie.|Good day... I can only be this quiet around you.
+legenda|flara|Zdjęłam opaskę i pomachałam. Stąd nie widać, to mówię.|I took off my armband and waved it. You can't see that from there, so I'm telling you.
+legenda|rygiel|Magazyn jest twój. Ja tu tylko liczę.|The stores are yours. I just do the counting.
+legenda|jarek|Nie mam nic do dodania. Pierwszy raz.|I've nothing to add. First time ever.
+legenda|teo|Punktualnie. Zapisuję do rozkładu na stałe.|On time. It goes in the timetable for good.
+legenda|cwiek|Sypialnia wstała. Nikt nie kazał.|The whole dormitory got up. Nobody told them to.
+legenda|zawias|Za bramą ucichło. Wiedzą, że wracasz.|It's gone quiet beyond the gate. They know you're back.
+legenda|stempel|Osiemnaście lat czekałem na takiego pasażera.|Eighteen years I waited for a passenger like this.
+@talks
+obcy respect_wager
+marek|Nowa osoba. Ile dajesz, że zostanie do piątku?|New face. What'll you give me that they last till Friday?
+tadek|Ludzi nie obstawiam. Latarkę obstawię.|I don't bet on people. I'll bet a torch.
+marek|Latarka jest zepsuta.|The torch is broken.
+tadek|No to szanse równe.|Then the odds are even.
+obcy respect_wall
+kaja|Stoi przy ścianie. Jak każdy pierwszej nocy.|Standing by the wall. Same as everyone on the first night.
+bruno|Ja stałem przy ścianie tydzień! Bo malowali!|I stood by the wall for a week! They were painting!
+kaja|Dołóż sosnę, bo tam ciągnie.|Put some pine on, it's draughty over there.
+swoj respect_folded
+lucja|Płaszcz od Kuriera przyszedł złożony. Złożony, Bogna!|The Courier's coat came in folded. Folded, Bogna!
+bogna|Kieszenie puste. Jeden bilet z 4407.|Pockets empty. One ticket from 4407.
+lucja|Bilet wyprasuj i włóż z powrotem.|Iron the ticket and put it back.
+swoj respect_water
+nina|Co pije Kurier?|What does the Courier drink?
+rudy|Wodę. Zostawia zapłatę pod szklanką. Nic nie widziałem.|Water. Leaves the money under the glass. I saw nothing.
+nina|Za wodę? Uczciwe to jakieś. Podejrzane.|For water? That's honest. Suspicious.
+uznanie respect_sand
+tadek|Piasek spod butów Kuriera! Ostatni słoik!|Sand from the Courier's boots! Last jar!
+marek|To jest piasek z worka treningowego.|That's sand from the punching bag.
+tadek|Kurier w niego bije! Ten sam piasek!|The Courier hits it! Same sand!
+marek|...Po ile?|...How much?
+uznanie respect_huty
+bruno|W Hutach pytają, kto od nas wychodzi w nocy i wraca przed śniadaniem!|In Huty they ask who goes out from here at night and comes back before breakfast!
+kaja|I co mówisz?|What do you say?
+bruno|Że my! Wszyscy! Na zmianę!|That it's us! All of us! In shifts!
+kaja|Dobrze mówisz. Ciszej.|Good answer. Quieter.
+podziw respect_hearts
+lena|Puścić muzykę czy powiedzieć, że Kurier wraca?|Do I play music or say the Courier's on the way back?
+bajt|Powiedz. W Orbisie też słuchają. Cała nocna zmiana.|Say it. They listen at Orbis too. The whole night shift.
+lena|Żeby nas namierzyć?|To track us down?
+bajt|Jeden co wieczór klika serduszko.|One of them clicks the heart every evening.
+podziw respect_play
+ola|Ja jestem Kurierem, a ty całym Kurogane.|I'm the Courier and you're all of Kurogane.
+stas|Całym? Sam?|All of it? On my own?
+ola|Kurier też chodzi w pojedynkę.|The Courier goes alone too.
+stas|To ja chcę być Węgielkiem.|Then I want to be Węgielek.
+filar respect_badge
+bogna|Proszą o naszywki z Kurierem. Trzy dzielnice.|They want badges of the Courier. Three districts.
+lucja|I co wyszywasz?|So what do you sew?
+bogna|Płaszcz od tyłu. Twarz zostaje u nas.|The coat from behind. The face stays with us.
+filar respect_bread
+ewa|Na szlaku leży chleb. W ścierce.|There's bread on the trail. In a cloth.
+jarek|Pułapka? Mówią, że Orbis zatruwa pieczywo. No, ja mówię.|A trap? They say Orbis poisons bread. Well, I say it.
+ewa|Ta trasa. Chodzi nią jedna osoba.|That route. Only one person walks it.
+jarek|...To nawet ja bym tego lepiej nie zmyślił.|...Even I couldn't have made up anything better.
+legenda respect_mug
+tadek|Nie mam już nic po Kurierze. Wszystko poszło.|I've nothing left of the Courier's. All sold.
+marek|Ja mam kubek.|I have a mug.
+tadek|Ile?|How much?
+marek|Nie na sprzedaż.|Not for sale.
+tadek|...I żadnej ceny nie dodasz?|...And you won't add a price?
+marek|Nie.|No.
+legenda respect_first_night
+kaja|Pamiętasz, kto stał pierwszej nocy przy tamtej ścianie?|Remember who stood by that wall the first night?
+bruno|Pamiętam! Kazałaś dołożyć sosnę!|I do! You told me to put pine on!
+kaja|Dołożyłam dębu.|I put oak on.
+bruno|Mówiłaś, że sosna!|You said pine!
+kaja|Mówiłam.|I said.

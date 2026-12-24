@@ -12,7 +12,7 @@
       },
       "workshop": {
         "title": "Warsztat",
-        "description": "Za NOX kupisz trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie."
+        "description": "Za NOX kupisz trwałe odblokowania broni, ostrzy, miejsc ekwipunku i modułów. Spelli uczy Seweryn."
       },
       "missions": {
         "title": "Tablica misji",
@@ -33,6 +33,10 @@
       "upgrades": {
         "title": "Makieta Kamiennej",
         "description": "Plan rozbudowy kryjówki. Każda nowa ekipa zajmuje salę w skrzydle zachodnim i zarabia NOX, także gdy Cię nie ma."
+      },
+      "mentor": {
+        "title": "Nauka u Seweryna",
+        "description": "Stary stroiciel z czerpni uczy spelli za NOX. Każdy ma trzy poziomy."
       }
     },
     "placeholder": "Ekran tymczasowy — pełna wersja trafi do kryjówki w kolejnych zadaniach.",

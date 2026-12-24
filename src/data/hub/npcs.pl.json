@@ -2048,6 +2048,66 @@
         "[Widać tylko czapkę i kartkę: „Budzić, jak skończy się wojna albo jak będą naleśniki”.]",
         "[Naciąga koc na nos i odwraca się do ściany.]"
       ]
+    },
+    {
+      "id": "seweryn",
+      "name": "Seweryn",
+      "role": "Stroiciel",
+      "lines": [
+        "Wentylator w Kuźni gra dziś gis. Wczoraj grał g. Powiedz Idze, że łożysko.",
+        "Pianino jest zamknięte. Klucz ma ktoś, kto go nie odda. Kurz ścieram codziennie.",
+        "Kto tam? ...Nikt, tylko powietrze ruszyło. Myślałem, że niosą pocztę.",
+        "Tą kratą wciągali kiedyś powietrze dla całej linii. Teraz wciąga głównie gołębie.",
+        "Teo gwiżdże hejnał o pół tonu za nisko. Od lat. Nie powiem mu, bo przestanie.",
+        "Czajnik wrze na e. Jak zagwiżdże f, to już kamień."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Ciszej z tymi butami. Szyb wszystko powtarza. ...Dobry wieczór."
+        ],
+        "victory": [
+          "Wracasz o ćwierć tonu niżej. To ze zmęczenia. Siadaj, zalałem dwa kubki.",
+          "Słyszałem przez szyb, jak wracasz. Rytm dobry. Prawa dłoń do okładu."
+        ],
+        "death": [
+          "Spadły wszystkie krople naraz. Wtedy wiedziałem. Nie rób mi tego przed herbatą.",
+          "Zofia cię zszyła, reszta wróci sama. Tylko nie dziś. Dziś nic nie podnoś, nawet łyżki."
+        ],
+        "afterMission": {
+          "m13-kamerton": [
+            "Kamertonami nazwali ludzi. Zdjąłem swój z szyi. Założę, jak zapomnę."
+          ],
+          "m20-cisza": [
+            "Wczoraj w nocy pierwszy raz od lat nic nie brzęczało. Wyłączyłem czajnik i słuchałem do rana."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "after": "m04-ladunek-klasy-k",
+          "lines": [
+            "Ta z peronu, Ida, słyszy ogień jako melodię. Ma rację, to walc. Nie mówiłem jej, skąd wiem."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Nosiłem na antresolę koce. Jeden z tych chłopców nucił przez sen a razkreślne. Równo jak widelec."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Tamtej nocy trzymałem wodę w szybie. Siedem minut. Potem już tylko ręce mi się trzęsły. Nikomu nie mów, że mogło być osiem."
+          ]
+        },
+        {
+          "after": "m18-strojenie",
+          "lines": [
+            "Chór. Ładna nazwa na coś, co śpiewa jedną nutę cudzymi gardłami."
+          ]
+        }
+      ]
     }
   ],
   "conversations": [

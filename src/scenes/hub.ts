@@ -184,6 +184,7 @@ import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
 import { format } from '../core/i18n';
 import { createUpgradesPanel } from '../ui/hub/upgradesPanel';
+import { createMentorPanel } from '../ui/hub/mentorPanel';
 import { showHideoutReport, showHideoutToast } from '../ui/hub/hideoutReport';
 import { takeIdleTime } from '../ui/idleClockHost';
 import {
@@ -206,6 +207,21 @@ import type {
   HubScreenDef,
 } from '../world/hubExpansion';
 import { hubRoomAt } from '../world/hubRooms';
+import {
+  MENTOR_RECORD,
+  applyMentorTexts,
+  memoryHeard,
+  mentorTexts,
+} from '../world/hubMentor';
+import {
+  RESPECT_RECORD,
+  applyRespectTexts,
+  hubRespect,
+  respectGreets,
+  respectLine,
+  respectRecord,
+  respectTier,
+} from '../world/hubRespect';
 import { HubExpansionView } from './hubExpansionView';
 import { HubFauna } from './hubFauna';
 import { KIDS_CAT_CONVERSATION, KidsCatEncounter } from '../world/hubKidsCat';
@@ -242,6 +258,7 @@ const DEFAULT_PANELS: HubPanelRegistry = {
   workshop: createWorkshopPanel,
   trophies: createTrophiesPanel,
   upgrades: createUpgradesPanel,
+  mentor: createMentorPanel,
 };
 
 const META_EVENTS = [
@@ -249,6 +266,7 @@ const META_EVENTS = [
   'level_up',
   'talents_changed',
   'unlock_purchased',
+  'power_upgraded',
   'loadout_changed',
   'threat_selected',
   'hideout_upgraded',
@@ -314,6 +332,9 @@ export class HubScene implements Scene {
   /** Strażnicy, którzy już się odezwali w czasie tej wizyty, i przerwa do następnego (s). */
   private readonly greeted = new Set<string>();
   private greetPauseS = 0;
+  /** Słowa rzucane w przejściu w bieżącym progu poważania i ile ich jeszcze padnie w tej wizycie. */
+  private greetLines: { npc: string; text: string }[] = [];
+  private greetsLeft = 0;
   private lastSave: Promise<void> = Promise.resolve();
   /** Zapisy meta-progresu z ekranów kryjówki, które jeszcze trwają (zapytanie `savePending`). */
   private pendingSaves = 0;
@@ -573,9 +594,28 @@ export class HubScene implements Scene {
       this.layout,
       this.shift,
     );
+    // Układy testowe mają własnych mieszkańców i nie znają poziomu gracza.
+    if (this.layout.id === 'hideout') {
+      const { level } = this.meta;
+      const records = this.meta.state.hubRecords ?? {};
+      this.npcTexts = applyMentorTexts(
+        applyRespectTexts(
+          this.npcTexts,
+          this.layout.npcs ?? [],
+          level,
+          records,
+        ),
+        level,
+        records[MENTOR_RECORD] ?? 0,
+      );
+      this.greetLines = respectGreets(respectTier(level));
+      this.greetsLeft = ctx.tuning.hub.respectGreetsPerVisit;
+    }
     if (this.layout.id === 'hideout' && this.screensOption === undefined)
       this.shiftUi = new HubShiftUi(
-        this.revealCaption() ?? hubShiftTexts.get(this.shift)!,
+        this.revealCaption() ??
+          this.respectCaption() ??
+          hubShiftTexts.get(this.shift)!,
       );
     if (this.screensOption === undefined)
       this.chatterUi = new HubChatterUi(this.layout.npcs ?? [], this.npcTexts);
@@ -770,6 +810,7 @@ export class HubScene implements Scene {
     );
     this.entities.bindCollider(this.playerId, this.player.colliderHandle);
     this.wakeInBed();
+    this.startAtStation();
     this.previous = this.player.getState();
     this.fpsCamera = new FpsCamera(ctx.tuning, this.playerId, ctx.bus);
     if (ctx.camera && this.loadModels) {
@@ -935,6 +976,37 @@ export class HubScene implements Scene {
         .filter(Boolean)
         .join(' · '),
     };
+  }
+
+  /** Napis przy pierwszym wejściu z nowym progiem poważania; obcego nikt nie zapowiada. */
+  private respectCaption(): { clock: string; caption: string } | null {
+    const tier = respectTier(this.meta.level);
+    if (tier <= (this.meta.state.hubRecords?.[RESPECT_RECORD] ?? 0))
+      return null;
+    this.meta.setHubRecord(RESPECT_RECORD, tier);
+    this.storeMeta('Zapis progu poważania');
+    const { title, caption } = hubRespect.tiers[tier]!;
+    return { clock: title, caption };
+  }
+
+  private storeMeta(what: string): void {
+    if (!this.metaStore) return;
+    this.lastSave = saveMetaManager(this.metaStore, this.meta);
+    this.lastSave.catch((error: unknown) => console.error(what, error));
+  }
+
+  /** Zapamiętuje usłyszane wspomnienie mentora i kwestię o graczu, żeby nie wracały jako nowe. */
+  private rememberLine({ id, line }: NpcLine): void {
+    const { level } = this.meta;
+    const records = this.meta.state.hubRecords ?? {};
+    const own = respectLine(id, respectTier(level));
+    const [key, value] =
+      id === mentorTexts.npc
+        ? [MENTOR_RECORD, memoryHeard(level, line)]
+        : [respectRecord(id), own?.text === line ? own.tier + 1 : null];
+    if (value === null || value <= (records[key] ?? 0)) return;
+    this.meta.setHubRecord(key, value);
+    this.storeMeta('Zapis rozmowy');
   }
 
   /** Raport po dłuższej nieobecności, krótki komunikat po samej wyprawie. */
@@ -1421,6 +1493,20 @@ export class HubScene implements Scene {
     const { x, y, z } = wake.position;
     this.player.teleport({ x, y: this.spawnPosition().y + y, z });
     this.pendingLook = { yaw: (wake.yawDeg * Math.PI) / 180, pitch: 0 };
+  }
+
+  /** Powrót z próby spella (`?at=<id stacji>`): gracz staje przy stacji, twarzą do niej. */
+  private startAtStation(): void {
+    const id = this.params.get('at');
+    const station = this.layout.stations.find((entry) => entry.id === id);
+    if (!station) return;
+    const { x, z } = station.position;
+    const { position: focus } = station.focus;
+    this.player.teleport({ ...this.spawnPosition(), x, z });
+    this.pendingLook = {
+      yaw: Math.atan2(x - focus.x, z - focus.z),
+      pitch: 0,
+    };
   }
 
   private spawnLook(): { yaw: number; pitch: number } | null {
@@ -1922,6 +2008,26 @@ export class HubScene implements Scene {
     }
     this.greetPauseS -= dt;
     if (this.greetPauseS > 0) return;
+    if (this.greetLines.length && this.greetsLeft > 0) {
+      const npc = this.sayNearby(
+        'respect',
+        this.greetLines.filter(
+          ({ npc }) =>
+            !this.greeted.has(npc) &&
+            Math.abs(
+              (this.npcById.get(npc)?.position.y ?? Infinity) - player.y,
+            ) < 2,
+        ),
+        t.guardGreetM,
+        player,
+      );
+      if (npc) {
+        this.greeted.add(npc);
+        this.greetsLeft--;
+        this.greetPauseS = t.guardGreetPauseS;
+        return;
+      }
+    }
     const guard = this.npcStates.find(
       ({ def, position }) =>
         def.rifle !== undefined &&
@@ -2149,6 +2255,7 @@ export class HubScene implements Scene {
     if ((offer || reaction) && state) state.awake = true;
     this.ctx.bus.emit('hub_npc_talk', { npc: id, text: line.line });
     this.dialogUi?.show(line);
+    if (this.layout.id === 'hideout') this.rememberLine(line);
     return line;
   }
 
@@ -2269,6 +2376,18 @@ export class HubScene implements Scene {
     radiusM: number,
     player: Vec3,
   ): boolean {
+    return (
+      this.sayNearby(kind, this.hubEvents[kind], radiusM, player) !== null
+    );
+  }
+
+  /** Zwraca mieszkańca, który się odezwał, albo `null`, gdy nikogo nie ma lub trwa rozmowa. */
+  private sayNearby(
+    conversation: string,
+    comments: readonly { npc: string; text: string }[],
+    radiusM: number,
+    player: Vec3,
+  ): string | null {
     const blocked =
       this.talk !== null ||
       this.chatter.line !== null ||
@@ -2276,7 +2395,7 @@ export class HubScene implements Scene {
       this.stations.opened !== null ||
       this.hubMap?.isOpen === true;
     const comment = pickDipComment(
-      this.hubEvents[kind],
+      comments,
       this.npcStates
         .filter(({ def }) => !def.asleep)
         .map(({ def, position }) => ({ id: def.id, position })),
@@ -2285,13 +2404,13 @@ export class HubScene implements Scene {
       this.dipRng,
       blocked,
     );
-    if (!comment) return false;
+    if (!comment) return null;
     this.chatter.say({
-      conversation: kind,
+      conversation,
       npc: comment.npc,
       text: comment.text,
     });
-    return true;
+    return comment.npc;
   }
 
   /** Dymek znika po `npcLineS` s albo gdy gracz odejdzie od NPC. */
