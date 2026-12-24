@@ -73,6 +73,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'sectHideout',
     'simulation',
     'squat',
+    'steamBaths',
     'summit',
     'terminal',
     'vektorium',

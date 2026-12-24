@@ -24,6 +24,8 @@ export const bounds = (model) => {
 
 /**
  * `cfg`: `rooms` {id: {r:[x0,x1,z0,z1], y, h, floor, ceil, wall, name}}, `walls` [[oś, położenie, od, do, y0, y1, materiał?]],
+ * `backing` podkład pod pojedynczym modułem (bez niego audyt bierze przerwę między pasami za przejście),
+ * `dado` (id) => {low, band}: lamperia i pas na szerokich pasach między modułami zamiast gładkiej ramy,
  * `openings` [{axis, at, c, w, y, h, sill}], `core`/`frame`/`inlay` materiały ściany, opasek i listew, `thickness`.
  */
 export function placeKit(k, cfg) {
@@ -35,6 +37,8 @@ export function placeKit(k, cfg) {
     frame,
     inlay,
     thickness = 0.3,
+    backing = false,
+    dado,
   } = cfg;
   const half = thickness / 2;
   const cutsOf = (axis, at, a, b, y0, y1) =>
@@ -192,30 +196,51 @@ export function placeKit(k, cfg) {
           axis === 'x' ? v - u : 0.06,
           high,
           axis === 'x' ? 0.06 : v - u,
-          frame,
+          dado ? room.wall : frame,
           still,
         );
-        // Szerszy odcinek dostaje ramkę i wypełnienie w materiale ściany.
-        if (v - u > 0.5 && room.wall)
+        // Szerszy odcinek dostaje ramkę i wypełnienie w materiale ściany albo lamperię jak w modułach.
+        const plate = (y, w, tall, d, mat) => {
+          const mm = inner + (sign * d) / 2;
+          box(
+            k,
+            axis === 'x' ? c : mm,
+            y,
+            axis === 'x' ? mm : c,
+            axis === 'x' ? w : d,
+            tall,
+            axis === 'x' ? d : w,
+            mat,
+            still,
+          );
+        };
+        const wide = v - u;
+        if (dado) {
+          const { low, band } = dado(id);
+          plate(y0 + 0.105, wide - 0.028, 0.19, 0.092, frame);
+          plate(y0 + 0.82, wide - 0.036, 1.24, 0.075, low);
+          plate(y0 + 1.56, wide - 0.044, 0.22, 0.085, band);
+          for (const y of [1.44, 1.68])
+            plate(y0 + y, wide - 0.012, 0.035, 0.115, inlay);
+          plate(y0 + high - 0.14, wide - 0.02, 0.16, 0.12, room.wall);
+          if (wide > 0.5) {
+            const mid = (1.86 + high - 0.38) / 2,
+              tall = high - 0.38 - 1.86;
+            plate(y0 + mid, wide - 0.26, tall, 0.072, inlay);
+            plate(y0 + mid, wide - 0.34, tall - 0.08, 0.08, room.wall);
+          }
+        } else if (wide > 0.5 && room.wall)
           for (const [d, cut, mat] of [
             [0.075, 0.13, inlay],
             [0.09, 0.17, room.wall],
-          ]) {
-            const mm = inner + (sign * d) / 2,
-              w = v - u - 2 * cut,
-              tall = high - 0.3 - 2 * cut;
-            box(
-              k,
-              axis === 'x' ? c : mm,
+          ])
+            plate(
               y0 + high / 2 + 0.05,
-              axis === 'x' ? mm : c,
-              axis === 'x' ? w : d,
-              tall,
-              axis === 'x' ? d : w,
+              wide - 2 * cut,
+              high - 0.3 - 2 * cut,
+              d,
               mat,
-              still,
             );
-          }
       };
       for (const [u, v] of spans(
         a + half,
@@ -226,6 +251,21 @@ export function placeKit(k, cfg) {
         const rest = (v - u - count * unit) / 2;
         strip(u, u + rest);
         strip(v - rest, v);
+        if (backing && count === 1) {
+          const c = (u + v) / 2,
+            m = inner + sign * 0.018;
+          box(
+            k,
+            axis === 'x' ? c : m,
+            y0 + high / 2,
+            axis === 'x' ? m : c,
+            axis === 'x' ? unit : 0.028,
+            high,
+            axis === 'x' ? 0.028 : unit,
+            room.wall,
+            still,
+          );
+        }
         for (let i = 0; i < count; i++) {
           const c = u + rest + unit * (i + 0.5);
           k.deco(

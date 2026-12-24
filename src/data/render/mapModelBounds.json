@@ -18485,5 +18485,611 @@
       "mat_run28_gold",
       "mat_run29_ochre"
     ]
+  },
+  "run30_dome": {
+    "min": [-11.164, -0.213, -10.65],
+    "max": [11.164, 3.75, 10.65],
+    "materials": [
+      "mat_light_white",
+      "mat_mtr_navy",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_tile",
+      "mat_run30_vault"
+    ]
+  },
+  "run30_column": {
+    "min": [-0.432, 0.0, -0.43],
+    "max": [0.432, 3.58, 0.43],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_pool",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_column_warm": {
+    "min": [-0.432, 0.0, -0.43],
+    "max": [0.432, 3.58, 0.43],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_run30_pool"
+    ]
+  },
+  "run30_wall_cold": {
+    "min": [-1.53, 0.0, -0.0],
+    "max": [1.53, 3.6, 0.145],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_tile"
+    ]
+  },
+  "run30_wall_cold_arch": {
+    "min": [-1.53, 0.0, -0.0],
+    "max": [1.53, 3.6, 0.145],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_pool",
+      "mat_run30_tile",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_wall_cold_lamp": {
+    "min": [-1.53, 0.0, -0.0],
+    "max": [1.53, 3.6, 0.358],
+    "materials": [
+      "mat_light_white",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_tile",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_wall_warm": {
+    "min": [-1.53, 0.0, -0.0],
+    "max": [1.53, 3.6, 0.145],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_tile_warm"
+    ]
+  },
+  "run30_wall_warm_arch": {
+    "min": [-1.53, 0.0, -0.0],
+    "max": [1.53, 3.6, 0.145],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_pool",
+      "mat_run30_tile_warm"
+    ]
+  },
+  "run30_wall_warm_lamp": {
+    "min": [-1.53, 0.0, -0.0],
+    "max": [1.53, 3.6, 0.358],
+    "materials": [
+      "mat_light_white",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_tile_warm",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_ext_window": {
+    "min": [-1.5, 0.0, -0.0],
+    "max": [1.5, 4.0, 0.32],
+    "materials": [
+      "mat_neon_amber",
+      "mat_res_dark_walnut",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_tile"
+    ]
+  },
+  "run30_ext_panel": {
+    "min": [-1.5, 0.0, -0.0],
+    "max": [1.5, 4.0, 0.32],
+    "materials": [
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_run30_pool",
+      "mat_run30_tile"
+    ]
+  },
+  "run30_portal": {
+    "min": [-2.242, 0.0, -0.05],
+    "max": [2.242, 5.11, 1.027],
+    "materials": [
+      "mat_light_white",
+      "mat_neon_amber",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_pool",
+      "mat_run30_tile",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_rail": {
+    "min": [-1.0, -0.0, -0.055],
+    "max": [1.0, 1.105, 0.055],
+    "materials": [
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_chandelier": {
+    "min": [-1.228, -2.1, -1.228],
+    "max": [1.228, 0.0, 1.228],
+    "materials": [
+      "mat_light_white",
+      "mat_neon_blue",
+      "mat_run28_gold",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_pendant": {
+    "min": [-0.222, -0.75, -0.22],
+    "max": [0.222, 0.0, 0.22],
+    "materials": ["mat_light_white", "mat_vlt_brass"]
+  },
+  "run30_fountain": {
+    "min": [-2.11, 0.0, -1.86],
+    "max": [1.86, 4.344, 1.86],
+    "materials": [
+      "mat_light_white",
+      "mat_neon_blue",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_plunge": {
+    "min": [-1.33, 0.0, -1.33],
+    "max": [1.33, 1.127, 1.66],
+    "materials": [
+      "mat_blk_white",
+      "mat_glass_clear",
+      "mat_neon_blue",
+      "mat_run30_cream",
+      "mat_run30_pool",
+      "mat_run30_tile",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_hotpool": {
+    "min": [-2.62, 0.0, -2.62],
+    "max": [2.62, 1.059, 2.62],
+    "materials": [
+      "mat_light_white",
+      "mat_lux_marble_light",
+      "mat_run30_copper",
+      "mat_run30_tile_warm",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_ladder": {
+    "min": [-0.283, -1.1, -0.374],
+    "max": [0.285, 0.942, 0.18],
+    "materials": ["mat_run30_cream", "mat_vlt_brass"]
+  },
+  "run30_duck": {
+    "min": [-0.28, -0.08, -0.406],
+    "max": [0.28, 0.704, 0.39],
+    "materials": ["mat_run28_gold", "mat_run29_ochre", "mat_vlt_dark"]
+  },
+  "run30_bench": {
+    "min": [-1.0, 0.0, -0.28],
+    "max": [1.0, 0.52, 0.28],
+    "materials": [
+      "mat_lux_marble_light",
+      "mat_run28_gold",
+      "mat_run30_tile",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_basin": {
+    "min": [-0.578, 0.0, -0.0],
+    "max": [0.585, 1.721, 0.78],
+    "materials": [
+      "mat_blk_violet",
+      "mat_lux_marble_light",
+      "mat_neon_blue",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_run30_mosaic",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_showers": {
+    "min": [-1.532, 0.0, -0.0],
+    "max": [1.533, 2.5, 1.0],
+    "materials": [
+      "mat_light_white",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_run30_cream",
+      "mat_run30_pool",
+      "mat_run30_tile",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_bucket": {
+    "min": [-0.65, 0.0, -0.55],
+    "max": [0.65, 2.578, 0.55],
+    "materials": [
+      "mat_res_dark_walnut",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_run30_tile",
+      "mat_run6_plank",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_reception": {
+    "min": [-2.2, 0.0, -0.4],
+    "max": [2.2, 1.69, 0.4],
+    "materials": [
+      "mat_blk_violet",
+      "mat_blk_white",
+      "mat_light_white",
+      "mat_lux_marble_light",
+      "mat_res_dark_walnut",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_mosaic",
+      "mat_run30_tile",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_keyboard": {
+    "min": [-1.56, 0.0, -0.01],
+    "max": [1.56, 1.77, 0.216],
+    "materials": [
+      "mat_blk_white",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_vlt_brass",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_turnstile": {
+    "min": [-0.67, 0.0, -0.3],
+    "max": [0.67, 1.059, 0.302],
+    "materials": ["mat_run28_gold", "mat_run30_tile", "mat_vlt_brass"]
+  },
+  "run30_towels": {
+    "min": [-0.805, 0.0, -0.0],
+    "max": [0.805, 1.9, 0.4],
+    "materials": [
+      "mat_blk_violet",
+      "mat_blk_white",
+      "mat_res_dark_walnut",
+      "mat_run30_cream",
+      "mat_run6_plank",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_sauna_bench": {
+    "min": [-1.5, 0.0, -0.918],
+    "max": [1.5, 1.4, 0.835],
+    "materials": [
+      "mat_blk_violet",
+      "mat_neon_amber",
+      "mat_res_dark_walnut",
+      "mat_run6_plank"
+    ]
+  },
+  "run30_stove": {
+    "min": [-0.65, 0.0, -0.56],
+    "max": [0.65, 2.6, 0.577],
+    "materials": [
+      "mat_canal_stone_wall",
+      "mat_concrete",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_res_nero_marble",
+      "mat_run30_copper",
+      "mat_run6_plank",
+      "mat_vlt_dark"
+    ]
+  },
+  "run30_pail": {
+    "min": [-0.199, 0.0, -0.199],
+    "max": [0.27, 0.529, 0.199],
+    "materials": ["mat_run30_copper", "mat_run6_plank", "mat_vlt_brass"]
+  },
+  "run30_washer": {
+    "min": [-0.78, 0.0, -0.67],
+    "max": [0.78, 2.4, 0.69],
+    "materials": [
+      "mat_light_white",
+      "mat_mtr_steel",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_vlt_brass",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_drum": {
+    "min": [-0.5, -0.5, -0.029],
+    "max": [0.5, 0.5, 0.049],
+    "materials": [
+      "mat_blk_violet",
+      "mat_blk_white",
+      "mat_mtr_steel",
+      "mat_run30_cream",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_mangle": {
+    "min": [-1.2, 0.0, -0.97],
+    "max": [1.52, 1.414, 0.535],
+    "materials": [
+      "mat_blk_white",
+      "mat_mtr_steel",
+      "mat_res_dark_walnut",
+      "mat_run30_copper",
+      "mat_run6_plank",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_sheets": {
+    "min": [-2.2, 0.0, -0.2],
+    "max": [2.2, 2.4, 0.2],
+    "materials": [
+      "mat_blk_violet",
+      "mat_blk_white",
+      "mat_mtr_steel",
+      "mat_run6_plank",
+      "mat_vlt_dark"
+    ]
+  },
+  "run30_cart": {
+    "min": [-0.63, 0.0, -0.43],
+    "max": [0.617, 1.029, 0.425],
+    "materials": [
+      "mat_blk_violet",
+      "mat_blk_white",
+      "mat_mtr_steel",
+      "mat_rubber",
+      "mat_run30_cream",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_boiler": {
+    "min": [-2.62, 0.0, -1.3],
+    "max": [2.62, 4.0, 1.79],
+    "materials": [
+      "mat_light_white",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_res_dark_walnut",
+      "mat_res_nero_marble",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_vlt_brass",
+      "mat_vlt_dark"
+    ]
+  },
+  "run30_manifold": {
+    "min": [-1.478, 0.0, 0.01],
+    "max": [1.45, 3.0, 0.524],
+    "materials": [
+      "mat_light_white",
+      "mat_mtr_steel",
+      "mat_run29_ochre",
+      "mat_run30_copper",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_coal": {
+    "min": [-0.9, 0.0, -0.61],
+    "max": [1.017, 1.515, 0.61],
+    "materials": [
+      "mat_mtr_steel",
+      "mat_res_dark_walnut",
+      "mat_res_nero_marble",
+      "mat_run6_plank",
+      "mat_vlt_dark"
+    ]
+  },
+  "run30_massage": {
+    "min": [-1.05, 0.0, -0.42],
+    "max": [1.05, 0.93, 0.42],
+    "materials": [
+      "mat_blk_violet",
+      "mat_blk_white",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_samovar": {
+    "min": [-0.66, 0.0, -0.66],
+    "max": [0.66, 1.43, 0.66],
+    "materials": [
+      "mat_neon_amber",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_divan": {
+    "min": [-1.117, 0.0, -0.45],
+    "max": [1.117, 0.87, 0.465],
+    "materials": [
+      "mat_blk_violet",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_run29_ochre",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_screen": {
+    "min": [-1.079, 0.0, -0.21],
+    "max": [1.079, 1.92, 0.21],
+    "materials": [
+      "mat_mtr_navy",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_urn": {
+    "min": [-0.479, 0.0, -0.711],
+    "max": [0.561, 1.869, 0.672],
+    "materials": ["mat_bio_leaf", "mat_run28_gold", "mat_run30_pool"]
+  },
+  "run30_clock": {
+    "min": [-0.75, -0.75, -0.0],
+    "max": [0.75, 0.75, 0.16],
+    "materials": [
+      "mat_light_white",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_vlt_dark"
+    ]
+  },
+  "run30_barber_chair": {
+    "min": [-0.385, 0.0, -0.465],
+    "max": [0.385, 1.437, 0.68],
+    "materials": ["mat_res_dark_walnut", "mat_vlt_brass", "mat_vlt_emerald"]
+  },
+  "run30_barber_pole": {
+    "min": [-0.13, 0.0, -0.13],
+    "max": [0.13, 1.14, 0.13],
+    "materials": [
+      "mat_light_white",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_run28_gold",
+      "mat_vlt_brass"
+    ]
+  },
+  "run30_vanity": {
+    "min": [-0.84, 0.0, -0.01],
+    "max": [0.84, 2.32, 0.57],
+    "materials": [
+      "mat_glass_clear",
+      "mat_light_white",
+      "mat_lux_marble_light",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_res_dark_walnut",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_vlt_brass",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_tub": {
+    "min": [-1.56, -0.003, -1.56],
+    "max": [1.56, 1.276, 2.13],
+    "materials": [
+      "mat_res_dark_walnut",
+      "mat_run6_plank",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_cat": {
+    "min": [-0.315, 0.0, -0.197],
+    "max": [0.265, 0.25, 0.265],
+    "materials": [
+      "mat_blk_white",
+      "mat_neon_amber",
+      "mat_run28_gold",
+      "mat_vlt_dark"
+    ]
+  },
+  "run30_chimney": {
+    "min": [-0.85, 0.0, -0.85],
+    "max": [0.85, 5.0, 0.85],
+    "materials": [
+      "mat_canal_stone_wall",
+      "mat_mtr_steel",
+      "mat_run30_copper",
+      "mat_run30_tile"
+    ]
+  },
+  "run30_lockers": {
+    "min": [-1.09, 0.0, -0.3],
+    "max": [1.09, 2.06, 0.3],
+    "materials": [
+      "mat_res_dark_walnut",
+      "mat_res_nero_marble",
+      "mat_vlt_brass",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_lockers_open": {
+    "min": [-1.09, 0.0, -0.3],
+    "max": [1.09, 2.06, 0.726],
+    "materials": [
+      "mat_blk_violet",
+      "mat_res_dark_walnut",
+      "mat_res_nero_marble",
+      "mat_vlt_brass",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_lamp": {
+    "min": [-0.677, 0.0, -0.28],
+    "max": [0.677, 4.08, 0.28],
+    "materials": [
+      "mat_light_white",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_tile",
+      "mat_vlt_dark"
+    ]
   }
 }

@@ -1,4 +1,5 @@
 import {
+  CircleGeometry,
   CubeCamera,
   Group,
   HalfFloatType,
@@ -72,6 +73,11 @@ export class WaterSurface {
     const box = def.reflectBox;
     if (box) {
       this.material.color.set(0x0b1a20);
+      this.material.metalness = 0;
+    }
+    if (def.tint) {
+      this.material.color.set(def.tint).multiplyScalar(0.35);
+      this.material.emissive.set(def.tint);
       this.material.metalness = 0;
     }
     this.material.customProgramCacheKey = () =>
@@ -158,7 +164,9 @@ export class WaterSurface {
     };
     const shape = def.shoreM
       ? shoreGeometry(def.size.x, def.size.z, def.shoreM)
-      : new PlaneGeometry(def.size.x, def.size.z);
+      : def.round
+        ? new CircleGeometry(0.5, 48).scale(def.size.x, def.size.z, 1)
+        : new PlaneGeometry(def.size.x, def.size.z);
     const mesh = new Mesh(shape.rotateX(-Math.PI / 2), this.material);
     // Raz, w przebiegu koloru, zapamiętaj rzeczywiste sklepienie i światła nad wodą.
     mesh.onBeforeRender = (renderer, scene, camera, _geometry, material) => {
@@ -204,6 +212,7 @@ export class WaterSurface {
     this.period.value = Math.max(0.1, t.dripPeriodS);
     this.reflect.value = t.waterReflectStrength;
     this.material.roughness = t.waterRoughness;
+    this.material.emissiveIntensity = t.waterTintGlow;
   }
 
   dispose(): void {

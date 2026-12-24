@@ -68,6 +68,13 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       shoreM: positive.optional(),
       /** Prostopadłościan wnętrza (świat): odbicia z poprawną perspektywą zamiast mapy otoczenia. */
       reflectBox: z.object({ min: vec3, max: vec3 }).strict().optional(),
+      /** Barwa podświetlonej wody w niecce; bez niej tafla jest prawie czarna. */
+      tint: z
+        .string()
+        .regex(/^#[0-9a-f]{6}$/i)
+        .optional(),
+      /** Tafla eliptyczna wpisana w `size` (okrągłe misy i balie). */
+      round: z.boolean().optional(),
     })
     .strict(),
   // Pionowe tafle luster ze wspólną sondą w `position`; odbicie jest statyczne i nie pokazuje postaci.

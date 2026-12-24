@@ -2982,7 +2982,7 @@ Snapshot wroga udostępnia widokowi tryb ruchu `chimeraMode` (skradanie, sprint,
 | --- | --- | --- |
 | `departureBoard` | `position` w środku tablicy, `size: {w,h}` | opcjonalne `rows: string[]` i `yaw` w radianach, przód +Z |
 | `lightShaft` | `position` na środku górnej krawędzi, `size: {x,y,z}` do podłogi | `color` (#fff1d6 lub #3d7bff), dodatnie `intensity` |
-| `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę; `shoreM` (nieregularny brzeg), `reflectBox: {min,max}` (odbicia wnętrza) |
+| `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę; `shoreM` (nieregularny brzeg), `reflectBox: {min,max}` (odbicia wnętrza), `tint: #rrggbb` (barwa podświetlonej wody w niecce, siła `tuning.setPieces.waterTintGlow`; bez niej tafla jest prawie czarna), `round` (tafla eliptyczna wpisana w `size`) |
 | `fusionReactor` | `position` na środku podstawy | opcjonalne `yaw` i `scale` |
 
 Blok kryjówki przyjmuje `rotation: Vec3` (kąty Eulera XYZ w radianach). Obrót działa wokół środka bloku na model, bryłę zastępczą i kolizję. Starsze `yaw` to dodatkowy obrót samego modelu wokół lokalnej osi Y. Znacznik `ceiling` przypisuje geometrię do grupy audytu `room-ceilings`. Poza poziomem wejścia pozycje i trasy stojących NPC wymagają poziomej podpory `walkable: true`.

@@ -2689,6 +2689,8 @@ export const tuning = {
     waveSpeed: 1.2,
     /** Jasność odbić tafli z `reflectBox` (hala kryjówki). */
     waterReflectStrength: 0.9,
+    /** Podświetlenie wody w niecce z barwą `tint`. */
+    waterTintGlow: 0.3,
     /** Krzywe zwierciadła (`mirror`): jasność odbicia, wygięcie tafli, zasięg i zwłoka jednorazowej sondy. */
     mirrorStrength: 0.85,
     mirrorWarp: 0.05,
