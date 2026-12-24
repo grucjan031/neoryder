@@ -95,6 +95,7 @@ import { cloneCityModel, loadDecor } from '../render/cityModels';
 import {
   batchInstancedTemplate,
   batchStaticGeometry,
+  freezeStatic,
   partitionByTriangles,
 } from '../render/staticBatch';
 import { FppViewModel } from '../render/fppViewModel';
@@ -628,12 +629,13 @@ export class RoomScene implements Scene {
     );
     this.pendingScatter = scatterDecor;
     if (this.disposed) return;
-    if (this.staticWorld)
+    if (this.staticWorld) {
       batchStaticGeometry(this.staticWorld, this.geometries, {
         cellSize: this.layout.arena!.batchCellM,
         triangleBudget: ctx.tuning.arena.batchTriangleBudget,
       });
-    else
+      freezeStatic(this.staticWorld);
+    } else
       batchStaticGeometry(decor, this.geometries, {
         cellSize: this.options.staticCellSize,
         triangleBudget: this.options.staticTriangleBudget,

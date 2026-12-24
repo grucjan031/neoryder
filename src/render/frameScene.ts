@@ -1,5 +1,11 @@
-import { Frustum, Matrix4, Skeleton } from 'three';
-import type { Camera, Object3D, Scene, SkinnedMesh } from 'three';
+import {
+  AdditiveBlending,
+  DoubleSide,
+  Frustum,
+  Matrix4,
+  Skeleton,
+} from 'three';
+import type { Camera, Material, Object3D, Scene, SkinnedMesh } from 'three';
 import { VIEWMODEL_LAYER, enableViewmodelLights } from './viewmodelLayer';
 import type { PassLists } from './viewmodelLayer';
 
@@ -17,6 +23,28 @@ type Kind = Object3D & {
   instanceColor?: unknown;
   morphTargetInfluences?: unknown[];
 };
+
+/**
+ * Dodawanie światła bez zapisu głębi nie zależy od kolejności stron, a dwie strony w osobnych
+ * przebiegach (domyślne w Three.js) to dwa wywołania i dwa wyszukania programu na obiekt.
+ */
+function drawBothSidesAtOnce(object: Object3D): void {
+  const { material } = object as { material?: Material | Material[] };
+  if (!material) return;
+  if (Array.isArray(material)) material.forEach(singlePass);
+  else singlePass(material);
+}
+
+function singlePass(material: Material): void {
+  if (
+    material.side === DoubleSide &&
+    !material.forceSinglePass &&
+    material.transparent &&
+    material.blending === AdditiveBlending &&
+    !material.depthWrite
+  )
+    material.forceSinglePass = true;
+}
 
 let rendering = false;
 let frame = 0;
@@ -84,6 +112,7 @@ export class FrameScene {
     frame++;
     rendering = true;
     if (!flat) {
+      scene.traverse(drawBothSidesAtOnce);
       for (const child of scene.children) this.shared(child);
       return;
     }
@@ -115,6 +144,7 @@ export class FrameScene {
     const node = object as Kind;
     const { children } = node;
     if (node.isMesh || node.isSprite || node.isPoints || node.isLine) {
+      drawBothSidesAtOnce(node);
       if (node.isSkinnedMesh) {
         const { skeleton } = object as SkinnedMesh;
         if (skeleton && skeleton.update !== updateOncePerFrame)

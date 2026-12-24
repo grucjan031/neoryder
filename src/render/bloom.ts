@@ -355,17 +355,29 @@ export class BloomPass {
   }
 
   private maskMaterial(source: Material, kind: number): Material {
-    return emissionOf(source) ?? this.occluder(kind);
+    const emission = emissionOf(source);
+    if (!emission) return this.occluder(kind);
+    // Płaszczyzna odcięcia odbić zmienia program: wspólny materiał kompilowałby klucz dwa razy na klatkę.
+    return this.reflection ? this.variantOf(emission) : emission;
   }
 
   private selectiveMaterial(source: Material): Material {
     const emission = emissionOf(source);
     if (!source.visible || !emission) return this.omitted;
+    const variant = this.variantOf(emission);
+    variant.depthTest = true;
+    variant.depthWrite = false;
+    return variant;
+  }
+
+  /** Bliźniak materiału emisji dla tej maski; co klatkę czyta stan źródła. */
+  private variantOf(emission: Material): Material {
     let cached = this.variants.get(emission);
     if (!cached) {
       const variant = emission.clone();
       variant.onBeforeCompile = (shader, renderer) => {
         emission.onBeforeCompile.call(variant, shader, renderer);
+        if (this.reflection) return;
         shader.uniforms = { ...shader.uniforms, ...this.depthUniforms };
         shader.fragmentShader =
           depthDeclarations +
@@ -375,7 +387,8 @@ export class BloomPass {
           );
       };
       variant.customProgramCacheKey = () =>
-        emission.customProgramCacheKey() + ':colorDepthBloom';
+        emission.customProgramCacheKey() +
+        (this.reflection ? '' : ':colorDepthBloom');
       const release = (): void => {
         variant.dispose();
         this.variants.delete(emission);
@@ -403,8 +416,6 @@ export class BloomPass {
       variant.needsUpdate = true;
       cached.version = emission.version;
     }
-    variant.depthTest = true;
-    variant.depthWrite = false;
     return variant;
   }
 
