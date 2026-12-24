@@ -154,6 +154,7 @@ function fixture() {
     },
     getClearColor: (out: Color) => out.set('#123456'),
     getClearAlpha: () => 1,
+    setOpaqueSort: () => undefined,
     setClearColor: vi.fn(),
     render: vi.fn((_scene: Scene) => {
       void _scene;
