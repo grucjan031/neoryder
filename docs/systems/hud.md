@@ -376,9 +376,12 @@ Tarcza w lewym górnym rogu (`src/ui/minimap.ts`), w runie, arenach, misjach i w
 Znika po śmierci gracza i w widoku swobodnej kamery.
 
 - **Rzut:** `MinimapPlan` (`src/world/minimapPlan.ts`) wykrywa piętra z powierzchni podłóg i dzieli bryły pokoju na podłogi,
-  niskie osłony i ściany przecięte 1,3 m nad podłogą. Rysunek piętra powstaje raz i trafia na osobne płótno; klatka tylko je
+  niskie osłony i ściany przecięte 1,3 m nad podłogą. Rysunki pięter powstają raz, przy pierwszym pokazaniu, na osobnych płótnach; klatka tylko je
   obraca i stawia znaki. Piętro wybiera wysokość stóp, z histerezą na schodach. Zamknięte wrota misji to bursztynowe kreski.
-- **Zasięg:** 20 m, na dużych arenach i w misjach 38 m. Znak spoza zasięgu stoi na krawędzi ze strzałką.
+- **Koszt:** ok. 0,07 ms na klatkę (run30, run28, arenaRailYard; 1920×1080), najwyżej 0,5 ms. Pilnuj trzech rzeczy: nie ustawiaj
+  `ctx.font` w klatce (wymusza przeliczenie stylów, skoki 4 ms), nie zmieniaj wymiaru płótna bez potrzeby i nie chowaj
+  tarczy przez `display: none` (przeglądarka zwalnia płótno, powrót kosztuje ok. 40 ms).
+- **Zasięg:** 20 m, a na planszach dłuższych niż 130 m (duże areny, większość misji) 38 m. Znak spoza zasięgu stoi na krawędzi ze strzałką.
 - **Znaki:** wróg koło, elita romb, boss korona (czerwone), sojusznik zielony kwadrat, cel bursztynowy pierścień,
   wyjście po oczyszczeniu jasna brama, gracz grot cyan. Inne piętro: pusty znak z daszkiem nad (wyżej) lub pod (niżej).
 - **Reguła ukrywania** (`revealed`): bez martwych, Cienia i Mignięcia, gdy są niewidoczne, i bossa w teleporcie. Strażnicy

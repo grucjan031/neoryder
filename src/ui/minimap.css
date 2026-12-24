@@ -10,8 +10,10 @@
   pointer-events: none;
   filter: drop-shadow(0 0 6px rgb(0 0 0 / 55%));
 }
+/* Bez display: none: przeglądarka zwalnia wtedy płótno, a ponowne pokazanie kosztuje ok. 40 ms. */
 .minimap[hidden] {
-  display: none;
+  display: block;
+  visibility: hidden;
 }
 .minimap canvas {
   display: block;

@@ -113,6 +113,9 @@ export class Minimap {
   private readonly config: Tuning['ui']['minimap'];
   private plan?: MinimapPlan;
   private readonly rasters = new Map<number, HTMLCanvasElement>();
+  /** Obręcz z podziałką i litera północy; rysowane przy zmianie rozmiaru, nie co klatkę. */
+  private readonly ring = document.createElement('canvas');
+  private readonly north = document.createElement('canvas');
   private rasterScale = 1;
   private level = -1;
   private radiusM: number;
@@ -185,7 +188,11 @@ export class Minimap {
       this.config.rasterPxPerM,
       this.config.rasterMaxPx / longest,
     );
-    return (this.plan = plan);
+    this.plan = plan;
+    // Rysunek pięter i pierwsze przesłanie do GPU przy starcie, nie na schodach w walce.
+    for (let level = 0; level < plan.levels.length; level++)
+      this.ctx?.drawImage(this.raster(plan, level), 0, 0, 1, 1);
+    return plan;
   }
 
   private resize(size: keyof Tuning['ui']['minimap']['sizePx']): void {
@@ -196,14 +203,19 @@ export class Minimap {
     );
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.root.dataset.size = size;
-    this.canvas.width = this.canvas.height = Math.round(this.sizePx * this.dpr);
+    const px = Math.round(this.sizePx * this.dpr);
+    // Nadanie szerokości kasuje płótno i kosztuje dziesiątki ms, więc tylko przy zmianie.
+    if (this.canvas.width !== px) {
+      this.canvas.width = this.canvas.height = px;
+      this.paintFrame(this.sizePx / 2 - 5);
+    }
     const html = document.documentElement;
     html.dataset.minimap = 'on';
     html.style.setProperty('--minimap-size', `${this.sizePx}px`);
   }
 
-  private raster(plan: MinimapPlan): HTMLCanvasElement {
-    const cached = this.rasters.get(this.level);
+  private raster(plan: MinimapPlan, level: number): HTMLCanvasElement {
+    const cached = this.rasters.get(level);
     if (cached) return cached;
     const canvas = document.createElement('canvas');
     const { minX, minZ, maxX, maxZ } = plan.bounds;
@@ -213,9 +225,9 @@ export class Minimap {
     const ctx = canvas.getContext('2d');
     if (ctx) {
       ctx.setTransform(s, 0, 0, s, -minX * s, -minZ * s);
-      paintFloor(ctx, plan.floor(this.level));
+      paintFloor(ctx, plan.floor(level));
     }
-    this.rasters.set(this.level, canvas);
+    this.rasters.set(level, canvas);
     return canvas;
   }
 
@@ -248,7 +260,13 @@ export class Minimap {
     ctx.translate(-view.x, -view.z);
     const { minX, minZ, maxX, maxZ } = plan.bounds;
     ctx.globalAlpha = 0.92;
-    ctx.drawImage(this.raster(plan), minX, minZ, maxX - minX, maxZ - minZ);
+    ctx.drawImage(
+      this.raster(plan, this.level),
+      minX,
+      minZ,
+      maxX - minX,
+      maxZ - minZ,
+    );
     ctx.globalAlpha = 1;
     if (this.host.gates) {
       ctx.strokeStyle = MARK.goal;
@@ -266,7 +284,13 @@ export class Minimap {
       }
     }
     ctx.restore();
-    this.frame(ctx, disc, yaw);
+    ctx.save();
+    ctx.rotate(yaw);
+    ctx.drawImage(this.ring, -half, -half, this.sizePx, this.sizePx);
+    ctx.translate(0, -disc + 1);
+    ctx.rotate(-yaw);
+    ctx.drawImage(this.north, -8, -8, 16, 16);
+    ctx.restore();
     for (const list of this.queue.values()) list.length = 0;
     this.host.marks(this.add);
     const r = Math.max(4, half * 0.05);
@@ -301,37 +325,41 @@ export class Minimap {
     ctx.restore();
   }
 
-  /** Obręcz wizjera: pierścień, podziałka stron świata i północ. */
-  private frame(
-    ctx: CanvasRenderingContext2D,
-    disc: number,
-    yaw: number,
-  ): void {
-    ctx.save();
-    ctx.rotate(yaw);
-    ctx.strokeStyle = '#c8d6e2b0';
-    ctx.lineWidth = 1.25;
-    ctx.beginPath();
-    ctx.arc(0, 0, disc, 0, TAU);
+  /**
+   * Obręcz wizjera: pierścień, podziałka stron świata i północ. Poza klatką, bo samo `ctx.font`
+   * wymusza przeliczenie stylów dokumentu, gdy HUD zmienił się w tej klatce.
+   */
+  private paintFrame(disc: number): void {
+    const sheet = (canvas: HTMLCanvasElement, size: number) => {
+      canvas.width = canvas.height = Math.round(size * this.dpr);
+      const ctx = canvas.getContext('2d');
+      const center = (size / 2) * this.dpr;
+      ctx?.setTransform(this.dpr, 0, 0, this.dpr, center, center);
+      return ctx;
+    };
+    const ring = sheet(this.ring, this.sizePx);
+    const north = sheet(this.north, 16);
+    if (!ring || !north) return;
+    ring.strokeStyle = '#c8d6e2b0';
+    ring.lineWidth = 1.25;
+    ring.beginPath();
+    ring.arc(0, 0, disc, 0, TAU);
     for (let i = 0; i < 24; i++) {
       const a = (i / 24) * TAU,
         inner = disc - (i % 6 ? 3 : 7);
-      ctx.moveTo(Math.sin(a) * inner, -Math.cos(a) * inner);
-      ctx.lineTo(Math.sin(a) * disc, -Math.cos(a) * disc);
+      ring.moveTo(Math.sin(a) * inner, -Math.cos(a) * inner);
+      ring.lineTo(Math.sin(a) * disc, -Math.cos(a) * disc);
     }
-    ctx.stroke();
-    ctx.translate(0, -disc + 1);
-    ctx.rotate(-yaw);
-    ctx.beginPath();
-    ctx.arc(0, 0, 7, 0, TAU);
-    ctx.fillStyle = MARK.ink;
-    ctx.fill();
-    ctx.fillStyle = MARK.exit;
-    ctx.font = "700 11px Rajdhani, 'Segoe UI', sans-serif";
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('N', 0, 0.5);
-    ctx.restore();
+    ring.stroke();
+    north.beginPath();
+    north.arc(0, 0, 7, 0, TAU);
+    north.fillStyle = MARK.ink;
+    north.fill();
+    north.fillStyle = MARK.exit;
+    north.font = "700 11px Rajdhani, 'Segoe UI', sans-serif";
+    north.textAlign = 'center';
+    north.textBaseline = 'middle';
+    north.fillText('N', 0, 0.5);
   }
 
   private outline(
@@ -377,8 +405,8 @@ export class Minimap {
     }
     traceMark(ctx, kind, r);
     this.outline(ctx, color, floor !== 0);
-    if (floor) {
-      // Daszek nad znakiem: wyżej; pod znakiem: niżej.
+    if (floor && !place.outside) {
+      // Daszek nad znakiem: wyżej; pod znakiem: niżej. Na krawędzi zostaje pusty znak i strzałka.
       const y = floor > 0 ? -r * 1.7 : r * 1.7;
       ctx.beginPath();
       ctx.moveTo(-r, y);

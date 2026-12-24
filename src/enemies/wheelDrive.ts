@@ -175,7 +175,11 @@ export class WheelDrive {
       (to.x - from.x) * Math.sin(this.yaw) +
       (to.z - from.z) * Math.cos(this.yaw);
     // Przed ścianą koła nie mielą na pełnych obrotach: zostaje najwyżej prędkość pełzania.
-    if (Math.abs(along / dt) < Math.abs(this.velocity) * t.slipFrac)
+    // Na schodach zostaje pęd, bo pełzając, podwozie zsuwa się z krawędzi stopnia.
+    if (
+      !this.sloped &&
+      Math.abs(along / dt) < Math.abs(this.velocity) * t.slipFrac
+    )
       this.velocity =
         Math.sign(this.velocity) *
         Math.min(Math.abs(this.velocity), t.crawlMps);
