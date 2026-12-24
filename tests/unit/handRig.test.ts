@@ -317,20 +317,10 @@ describe('FPP items and offhand', () => {
     expect(left.root.visible).toBe(false);
     const rest = left.root.matrix.clone();
     bus.emit('power_used', { user: 2, power: 'push' });
-    left.place(
-      identity,
-      tuning.hands.castS * 0.22,
-      'blade',
-      false,
-    );
+    left.place(identity, tuning.hands.castS * 0.22, 'blade', false);
     closeMatrix(left.root.matrix, rest);
     bus.emit('power_used', { user: 1, power: 'push' });
-    left.place(
-      identity,
-      tuning.hands.castS * 0.22,
-      'blade',
-      false,
-    );
+    left.place(identity, tuning.hands.castS * 0.22, 'blade', false);
     expect(left.root.matrix.elements[14]).toBeLessThan(rest.elements[14]!);
     left.place(identity, tuning.hands.castS, 'blade', false);
     closeMatrix(left.root.matrix, rest);
@@ -354,13 +344,7 @@ describe('FPP items and offhand', () => {
     bus.emit('power_used', { user: 1, power: 'push' });
     left.place(identity, 0, 'gun', false, support);
     closeMatrix(left.root.matrix, supported);
-    left.place(
-      identity,
-      tuning.hands.castS * 0.22,
-      'gun',
-      false,
-      support,
-    );
+    left.place(identity, tuning.hands.castS * 0.22, 'gun', false, support);
     expect(left.root.matrix.equals(supported)).toBe(false);
     left.place(
       identity,
@@ -392,12 +376,7 @@ describe('FPP items and offhand', () => {
     );
     left.place(identity, 0, 'blade', false);
     bus.emit('power_used', { user: 1, power: 'push' });
-    left.place(
-      identity,
-      tuning.hands.castS * 0.22,
-      'blade',
-      false,
-    );
+    left.place(identity, tuning.hands.castS * 0.22, 'blade', false);
     expect(getMaterial('power').color.equals(original)).toBe(true);
     expect(
       material instanceof MeshBasicMaterial && material.color.equals(original),
