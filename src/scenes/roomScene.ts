@@ -292,6 +292,8 @@ export interface RoomSceneOptions {
   manualEncounter?: boolean;
   hideCredits?: boolean;
   loadModels?: boolean;
+  /** Wrogowie spoza fal pokoju (spotkania misji), których modele ma objąć rozgrzewka. */
+  expectedEnemies?: readonly string[];
   /** Ekran śmierci ma przycisk „Jeszcze raz” (sceny testowe zagadki; w runie śmierć kończy bieg). */
   retry?: boolean;
   implantDefinitions?: ReadonlyMap<string, ImplantDefinition>;
@@ -1272,6 +1274,7 @@ export class RoomScene implements Scene {
         await enemyWarmUp([
           ...this.waves.waves.flatMap((w) => w.groups.map((g) => g.enemy)),
           ...(this.layout.bossEnemy ? [this.layout.bossEnemy] : []),
+          ...(this.options.expectedEnemies ?? []),
         ]),
       );
     await Promise.all([

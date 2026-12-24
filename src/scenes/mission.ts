@@ -1209,6 +1209,13 @@ export class MissionScene implements Scene {
         savedAllies: this.snapshot.squad,
         manualEncounter: true,
         loadModels: this.options.loadModels ?? true,
+        ...(!this.options.peaceful && {
+          expectedEnemies: this.level.encounters.flatMap((encounter) =>
+            levelWaves
+              .get(encounter.wave)!
+              .waves.flatMap((wave) => wave.groups.map(({ enemy }) => enemy)),
+          ),
+        }),
         staticCellSize: ctx.tuning.level.staticCellSizeM,
         staticTriangleBudget: ctx.tuning.arena.batchTriangleBudget,
         linearMission: {
