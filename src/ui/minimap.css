@@ -1,0 +1,32 @@
+/* Minimapa: tarcza w lewym górnym rogu. Panele trybów i celów misji schodzą pod nią przez
+   --hud-top; w niskim oknie stają obok (--hud-left), żeby nie dotknąć drużyny i zdrowia. */
+.minimap {
+  position: fixed;
+  top: clamp(16px, 2vh, 28px);
+  left: clamp(26px, 3vw, 58px);
+  z-index: var(--z-hud-panel);
+  width: var(--minimap-size);
+  height: var(--minimap-size);
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgb(0 0 0 / 55%));
+}
+.minimap[hidden] {
+  display: none;
+}
+.minimap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:root[data-minimap='on'] {
+  --hud-top: calc(clamp(16px, 2vh, 28px) + var(--minimap-size) + 14px);
+}
+:root[data-minimap='on'] .achv-toast {
+  top: calc(clamp(16px, 2vh, 28px) + var(--minimap-size) + 14px);
+}
+@media (max-height: 859px) {
+  :root[data-minimap='on'] {
+    --hud-top: 90px;
+    --hud-left: calc(clamp(26px, 3vw, 58px) + var(--minimap-size) + 14px);
+  }
+}

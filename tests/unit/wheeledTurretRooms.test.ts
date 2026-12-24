@@ -18,14 +18,18 @@ import { roomDefinitions } from '../../src/world/rooms';
 import { loadWaves } from '../../src/world/waves';
 import wavesData from '../../src/data/waves/roomTest.json';
 
-/**
- * Prawdziwe pokoje runu: wieżyczki jeżdżą kilka minut za przestawianym graczem i nie mogą utknąć.
- * Dłuższy pomiar: `TURRET_SIM_S=180 TURRET_SIM_ROOMS=run1,run9 npx vitest run tests/unit/wheeledTurretRooms.test.ts`.
- */
-const seconds = Number(process.env.TURRET_SIM_S ?? 45);
-const rooms = (
-  process.env.TURRET_SIM_ROOMS ?? 'run1,run9,run21,run28,arenaContainerPort'
-).split(',');
+/** Prawdziwe pokoje: wieżyczki jeżdżą za przestawianym graczem i nie mogą utknąć ani spaść. */
+const SECONDS = 45;
+const rooms = [
+  'run1',
+  'run6',
+  'run9',
+  'run21',
+  'run26',
+  'run28',
+  'run30',
+  'arenaContainerPort',
+];
 const MOVE_PLAYER_S = 15;
 const STALL_S = 12;
 
@@ -119,10 +123,9 @@ it.each(rooms)(
         worstStallS: 0,
         at: null as Vec3 | null,
         shotSpots: [] as Vec3[],
-        sloped: 0,
       }));
       let moveS = 0;
-      const steps = Math.round(seconds / SIM_DT);
+      const steps = Math.round(SECONDS / SIM_DT);
       for (let i = 0; i < steps; i++) {
         moveS -= SIM_DT;
         if (moveS <= 0) {
@@ -138,8 +141,6 @@ it.each(rooms)(
           const { position: p, state } = e.current;
           s.travelM += e.current.speed * SIM_DT;
           s.lowest = Math.min(s.lowest, p.y);
-          if (Math.abs(e.current.chassis?.grade ?? 0) > 0.15)
-            s.sloped += SIM_DT;
           if (
             state === 'aim' &&
             !s.shotSpots.some((q) => Math.hypot(q.x - p.x, q.z - p.z) < 1)
@@ -164,25 +165,19 @@ it.each(rooms)(
       }
       const report = enemies.map((e, k) => {
         const s = stats[k]!;
-        const drive = (e as unknown as { wheels?: { recoveries: number } })
-          .wheels;
         return {
           kind: s.kind,
           alive: !e.removed,
           travel: Math.round(s.travelM),
           aims: aims.get(e.id) ?? 0,
           spots: s.shotSpots.length,
-          recoveries: drive?.recoveries ?? 0,
           stall: Number(s.worstStallS.toFixed(1)),
           at: s.at
             ? [s.at.x, s.at.y, s.at.z].map((n) => Number(n.toFixed(1)))
             : null,
-          slopeS: Number(s.sloped.toFixed(1)),
           lowest: Number(s.lowest.toFixed(2)),
         };
       });
-      if (process.env.TURRET_SIM_S)
-        console.log(id, report.map((r) => JSON.stringify(r)).join('\n  '));
       const floor = Math.min(...spots.map((p) => p.y)) - 1;
       for (const r of report.slice(0, 3)) {
         if (!r.alive) continue;
@@ -190,7 +185,10 @@ it.each(rooms)(
         expect(r.travel, `${r.kind} nie jeździ`).toBeGreaterThan(3);
         expect(r.stall, `${r.kind} utknęła ${r.at}`).toBeLessThan(STALL_S);
       }
-      expect(report.some((r) => r.aims > 0)).toBe(true);
+      expect(
+        report.slice(0, 3).reduce((sum, r) => sum + r.spots, 0),
+        'wieżyczki nie strzelają z różnych stanowisk',
+      ).toBeGreaterThan(1);
     } finally {
       scene.dispose();
     }

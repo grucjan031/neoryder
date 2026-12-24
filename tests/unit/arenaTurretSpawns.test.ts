@@ -59,7 +59,9 @@ it.each(waves.spawnPoints)(
     for (let i = 0; i < 360 && fired.mock.calls.length === 0; i++)
       scene.step(SIM_DT, idle);
     expect(fired).toHaveBeenCalled();
-    expect(turret.current.position).toEqual({ x, y: 0, z });
+    // Jezdna wieżyczka staje do strzału na podłodze areny, niekoniecznie w punkcie spawnu.
+    expect(turret.current.position.y).toBeCloseTo(0, 1);
+    expect(turret.current.speed).toBeLessThan(0.1);
   },
 );
 

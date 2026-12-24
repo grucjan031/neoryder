@@ -24,6 +24,7 @@
         {
           "enemy": "turret",
           "count": 1,
+          "mounted": true,
           "nearObjective": "mast-1",
           "radiusM": 3
         }
@@ -38,6 +39,7 @@
         {
           "enemy": "turret",
           "count": 1,
+          "mounted": true,
           "nearObjective": "mast-2",
           "radiusM": 3
         }
@@ -52,6 +54,7 @@
         {
           "enemy": "turret",
           "count": 2,
+          "mounted": true,
           "nearObjective": "mast-3",
           "radiusM": 3
         }

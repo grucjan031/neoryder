@@ -11,7 +11,7 @@ import { Rng } from '../../src/core/rng';
 import { Stats } from '../../src/core/stats';
 import { SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
-import { EnemyManager } from '../../src/enemies/manager';
+import { EnemyManager, type SpawnOptions } from '../../src/enemies/manager';
 import { enemySchema } from '../../src/enemies/enemySchema';
 import { createEnemyView } from '../../src/enemies/views';
 import {
@@ -36,12 +36,17 @@ afterEach(() => {
   for (const dispose of cleanup.splice(0).reverse()) dispose();
 });
 
-function setup(kind = 'turret') {
+function setup(kind = 'turret', options: SpawnOptions = {}) {
   const bus = new EventBus();
   const entities = new EntityRegistry(bus);
   const damage = new DamageSystem(bus, entities);
   const hurtboxes = new Hurtboxes();
   const world = new rapier.World({ x: 0, y: -20, z: 0 });
+  world.createCollider(
+    ColliderDesc.cuboid(30, 0.5, 30)
+      .setTranslation(0, -0.5, 0)
+      .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
+  );
   const player = entities.create('player', 'player');
   const stats = new Stats({ maxHealth: 100, maxEnergy: 100 });
   damage.register(player, new Health(() => 100), { stats });
@@ -81,7 +86,7 @@ function setup(kind = 'turret') {
       getTarget: () => ({ id: player, position: target }),
     },
   );
-  const enemy = manager.spawn(kind, { x: 0, y: 0, z: -9 });
+  const enemy = manager.spawn(kind, { x: 0, y: 0, z: -9 }, undefined, options);
   const energy = new PlayerEnergy(player, stats, bus, tuning);
   const deps = {
     owner: player,
@@ -142,7 +147,7 @@ function setup(kind = 'turret') {
 
 describe('Z16 — Wieżyczka', () => {
   it('can be finished at low health without moving its fixed body', () => {
-    const c = setup();
+    const c = setup('turret', { mounted: true });
     c.damage.deal(c.enemy.id, {
       source: c.player,
       amount: turret.maxHealth - 1,
@@ -169,8 +174,8 @@ describe('Z16 — Wieżyczka', () => {
     expect(c.enemy.current.position).toEqual({ x: 0, y: 0, z: -9 });
     execute.dispose();
   });
-  it('stays at the spawn point after knockback and separation, rejects Grab', () => {
-    const c = setup();
+  it('na stanowisku stoi mimo odrzutu i separacji, odrzuca Grab', () => {
+    const c = setup('turret', { mounted: true });
     c.manager.spawn('assaulter', { x: 0, y: 0, z: -9 });
     const before = { ...c.enemy.current.position };
     c.damage.deal(c.enemy.id, {
@@ -379,9 +384,12 @@ describe('Z16 — dane i widoki', () => {
   it('validates both definitions and rejects incomplete archetypes', () => {
     expect(enemySchema.parse(turret).threatCost).toBe(3);
     expect(enemySchema.parse(hacker).threatCost).toBe(2.5);
-    expect(
-      enemySchema.safeParse({ ...turret, stationary: false }).success,
-    ).toBe(false);
+    expect(enemySchema.safeParse({ ...turret, drive: undefined }).success).toBe(
+      false,
+    );
+    expect(enemySchema.safeParse({ ...turret, stationary: true }).success).toBe(
+      false,
+    );
     expect(enemySchema.safeParse({ ...hacker, hack: undefined }).success).toBe(
       false,
     );

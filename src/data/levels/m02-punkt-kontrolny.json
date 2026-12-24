@@ -3531,6 +3531,13 @@
     },
     {
       "id": "rampa",
+      "deployment": {
+        "turret": [
+          { "x": 136.5, "y": 0, "z": -5.5 },
+          { "x": 136.5, "y": 0, "z": 5.5 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": {
@@ -3663,6 +3670,13 @@
     },
     {
       "id": "oslona-suwnicy",
+      "deployment": {
+        "turret": [
+          { "x": 40, "y": 0, "z": -5 },
+          { "x": 40, "y": 0, "z": 7.5 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": {

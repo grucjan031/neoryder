@@ -56,7 +56,8 @@ interface EventFacts {
     | GameEvents['hub_prop_used']['kind']
     | GameEvents['hub_night_train']['kind']
     | GameEvents['hub_ferry']['kind']
-    | GameEvents['hub_toy']['kind'];
+    | GameEvents['hub_toy']['kind']
+    | GameEvents['enemy_drive']['cue'];
   channel?: GameEvents['radio_line']['channel'];
   phase?:
     | GameEvents['radio_line']['phase']
@@ -417,6 +418,10 @@ export class AudioSystem {
       case 'enemy_footstep': {
         const e = p as GameEvents['enemy_footstep'];
         return { actor: e.id, point: e.point };
+      }
+      case 'enemy_drive': {
+        const e = p as GameEvents['enemy_drive'];
+        return { kind: e.cue, actor: e.id, point: e.point };
       }
       case 'currency_changed':
         return {

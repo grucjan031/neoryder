@@ -611,6 +611,7 @@ describe('settings', () => {
       flashes: true,
       cameraTilt: true,
       missionHints: true,
+      minimap: { enabled: true, size: 'medium', rotate: true },
       seenMissionHints: {},
       quality: 'medium',
       bindings: {},

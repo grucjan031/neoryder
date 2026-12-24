@@ -368,11 +368,16 @@ it('po śmierci w transferze wznawia przy porcie z dostępnym Rezonansem', async
     room.teleportPlayer({ x: 0, y: 0, z: 0 }, 0);
     tick(96, true);
     expect(room.objectiveModel()!.objectives.nosnik).toBe('done');
-    room['damage'].deal(room.playerId, {
-      source: null,
-      amount: 99999,
-      tags: ['#hazard'],
-    });
+    // Stałe wieżyczki strzelają od razu, więc cios może trafić w nietykalność po ich trafieniu.
+    for (let i = 0; i < 30 && scene['state'] !== 'respawning'; i++) {
+      room['damage'].deal(room.playerId, {
+        source: null,
+        amount: 99999,
+        tags: ['#hazard'],
+      });
+      tick(1);
+    }
+    expect(scene['state']).toBe('respawning');
     tick(Math.ceil(tuning.level.respawnDelayS / SIM_DT) + 4);
     expect(scene.query('mission')).toMatchObject({
       checkpointId: 'port',

@@ -2407,6 +2407,18 @@
   "encounters": [
     {
       "id": "anteny",
+      "deployment": {
+        "turret": [
+          { "x": -60, "y": 0, "z": -3 },
+          { "x": -51, "y": 0, "z": -4 },
+          { "x": -57, "y": 0, "z": -2.5 }
+        ],
+        "laserTurret": [
+          { "x": -52.5, "y": 0, "z": -1.5 },
+          { "x": -66, "y": 0, "z": 1 }
+        ]
+      },
+      "mounted": ["turret", "laserTurret"],
       "zone": {
         "kind": "box",
         "position": { "x": -58.5, "y": 5, "z": 0 },
@@ -2445,6 +2457,7 @@
     },
     {
       "id": "szyny",
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": { "x": 0, "y": 5, "z": 0 },

@@ -397,6 +397,43 @@ export const tuning = {
     splashMetaTimeoutMs: 400,
     /** Rozgrzewka renderu (kompilacja shaderów za ekranem ładowania) trwa najwyżej tyle (ms); potem gra startuje bez niej. */
     renderWarmUpTimeoutMs: 10000,
+    minimap: {
+      /** Średnica tarczy (px) i mnożnik dla niskiego okna (wysokość poniżej `lowWindowPx`). */
+      sizePx: { small: 160, medium: 200, large: 250 },
+      lowWindowPx: 860,
+      lowWindowScale: 0.88,
+      /** Promień widoku (m): zwykły pokój i duża arena (dłuższy bok rzutu od `largeM`). */
+      radiusM: 20,
+      largeRadiusM: 38,
+      largeM: 130,
+      /** Krawędź znaków jako ułamek promienia; różnica wysokości uznana za inne piętro (m). */
+      edge: 0.86,
+      storeyM: 2.1,
+      /** Raster piętra: gęstość (px/m) i najdłuższy bok (px). */
+      rasterPxPerM: 9,
+      rasterMaxPx: 2048,
+      plan: {
+        /** Wykrywanie pięter: kubełek wysokości, odstęp (m), najmniejsza powierzchnia (m²), histereza (m). */
+        binM: 0.2,
+        levelGapM: 2.3,
+        levelAreaM2: 14,
+        levelHoldM: 0.7,
+        /** Różnica wysokości podłogi: ten sam poziom, najwyższy podest, najgłębsze obniżenie (m). */
+        sameM: 0.5,
+        raiseM: 2.6,
+        lowerM: 2.6,
+        /** Cięcie ścian i próg osłon nad podłogą (m). */
+        cutM: 1.3,
+        coverM: 0.4,
+        /** Pomijane drobiazgi: cieńsze niż `thinM` i krótsze niż `shortM` (m). */
+        thinM: 0.12,
+        shortM: 0.6,
+        /** Podłoga w poziomie bez `walkable`: najgrubsza płyta i najkrótszy bok (m). */
+        slabM: 1,
+        slabSideM: 1.5,
+        marginM: 4,
+      },
+    },
   },
   /** Ograniczenia oprawy nakładane na motyw; pixelRatio=0 zachowuje DPR urządzenia. */
   quality: {
@@ -2104,7 +2141,8 @@ export const tuning = {
      * w miejscu, `probeM` rozstaw prób terenu, `wallM` od tej wysokości przeszkoda to ściana, `barredS`
      * przerwa przed kolejną próbą nieprzejezdnej trasy, `passageM` wolne przejście obok zaparkowanego
      * podwozia, `narrowPenalty` kara za stanowisko w wąskim gardle, `yieldS` po tylu sekundach ustępuje
-     * napierającemu wrogowi, `stuckS`/`stuckLimit` wykrywanie zaklinowania, `pitchRad` przechył przy pełnym
+     * napierającemu wrogowi, `contactS` jak długo musi widzieć cel, zanim stanie, `jamS`/`jamScale` przeciskanie się w zatorze,
+     * `stuckS`/`stuckLimit` wykrywanie zaklinowania, `pitchRad` przechył przy pełnym
      * hamowaniu, `soundM` droga między odgłosami jazdy.
      */
     wheels: {
@@ -2136,6 +2174,9 @@ export const tuning = {
       trafficM: 0.7,
       separateMps: 0.9,
       yieldS: 0.6,
+      contactS: 0.3,
+      jamS: 1.2,
+      jamScale: 0.45,
       progressM: 0.3,
       progressRad: 0.35,
       stuckS: 1,

@@ -92,6 +92,9 @@
   "denied": {
     "text": "Power unavailable"
   },
+  "turretRoll": {
+    "text": "Turret on wheels"
+  },
   "enemyStep": {
     "text": "Enemy footsteps"
   },

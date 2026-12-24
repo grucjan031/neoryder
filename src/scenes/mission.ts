@@ -64,6 +64,7 @@ import type { RunSummary } from '../core/runTypes';
 import { MetaManager } from '../progression/meta';
 import { Rng } from '../core/rng';
 import { SIM_DT } from '../core/loop';
+import { openGoals } from '../ui/minimapMarks';
 import { MissionHints } from '../world/missionHints';
 import type { HintEvent } from '../world/missionSchema';
 import { MissionHintPanel } from '../ui/missionHints';
@@ -138,8 +139,9 @@ class MissionRuntime extends LevelRuntime {
 }
 
 type LevelEncounter = LevelDefinition['encounters'][number];
-const postKey = (encounter: string, enemy: string, index: number): string =>
-  `${encounter}:${enemy}:${index}`;
+/** Stanowisko należy do miejsca: dwa spotkania mogą korzystać z tego samego. */
+const postKey = (enemy: string, { x, y, z }: Vec3): string =>
+  `${enemy}@${x},${y},${z}`;
 /** Stała wieżyczka patrzy w środek strefy, której pilnuje. */
 const postYaw = ({ zone }: LevelEncounter, at: Vec3): number =>
   Math.atan2(zone.position.x - at.x, zone.position.z - at.z);
@@ -1533,6 +1535,10 @@ export class MissionScene implements Scene {
     }
     for (const id of this.snapshot.completedEncounters)
       this.room.allyDependencyDone('encounter', id);
+    this.room.minimapGoalSource = () => {
+      const model = this.room?.objectiveModel();
+      return model ? openGoals(this.directionModel(model)) : [];
+    };
     if (typeof document !== 'undefined')
       this.direction = new MissionDirection(() => {
         if (this.state === 'failed') this.failPayload();
@@ -2113,9 +2119,9 @@ export class MissionScene implements Scene {
           );
         positions
           .slice(0, count)
-          .forEach((position, index) =>
+          .forEach((position) =>
             posts.place(
-              postKey(encounter.id, enemy, index),
+              postKey(enemy, position),
               enemy,
               position,
               postYaw(encounter, position),
@@ -2263,12 +2269,12 @@ export class MissionScene implements Scene {
           if (
             id !== null &&
             mounted &&
-            positions &&
+            deployment &&
             this.room instanceof MissionRoom
           )
             this.room
               .mountPosts(this.options.loadModels ?? true)
-              .remove(postKey(encounter.id, enemy, index % positions.length));
+              .remove(postKey(enemy, deployment));
           if (id !== null && this.room instanceof CiszaRoom)
             this.room.join(id, enemy, encounter);
           if (id !== null && encounter.chorus) {
@@ -2340,6 +2346,16 @@ export class MissionScene implements Scene {
             }
           : {}),
         playerPosition: () => this.room!.playerSnapshot().position,
+        selectSpawn: (points, minM, rng) =>
+          this.room!.selectHiddenSpawn(
+            points.map(({ x, y, z }) => ({
+              x,
+              y: encounter.spawnHeightM ?? y ?? 0,
+              z,
+            })),
+            minM,
+            rng,
+          ),
         // Boss oraz obsadzone stanowiska patrolu mają stałą liczebność.
         ...(encounter.id === this.level.chorusCore?.turrets ||
         encounter.bossFor ||

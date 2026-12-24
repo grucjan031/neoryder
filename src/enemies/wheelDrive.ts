@@ -72,6 +72,8 @@ export class WheelDrive {
   private barredS = 0;
   private steepS = 0;
   private crowdS = 0;
+  private jamS = 0;
+  private contactS = 0;
   private backOffS = 0;
   private backOffTurn = 1;
   private stuckS = 0;
@@ -142,7 +144,10 @@ export class WheelDrive {
       'detourS',
     ] as const)
       this[key] = Math.max(0, this[key] - dt);
-    this.engaged = !!input.target && input.los && input.inRange;
+    // Na skraju zasłony linia strzału migocze: staje dopiero, gdy widzi cel przez chwilę.
+    const contact = !!input.target && input.los && input.inRange;
+    this.contactS = contact ? this.contactS + dt : 0;
+    this.engaged = contact && (this.engaged || this.contactS >= t.contactS);
     const goal = input.hold ? null : this.plan(dt, from, input);
     const before = this.velocity;
     const oldYaw = this.yaw;
@@ -281,7 +286,7 @@ export class WheelDrive {
         want = (this.reversing ? 1 : -1) * input.speed * t.backOffScale;
       } else {
         if (goal !== this.post && (!input.guided || this.detour !== 0))
-          heading = this.around(from, heading, gap);
+          heading = this.around(from, heading, gap, input);
         const delta = Math.abs(angleDelta(this.yaw, heading));
         this.reversing =
           gap < t.reverseM &&
@@ -310,7 +315,10 @@ export class WheelDrive {
         this.steepS = 0;
         if (terrain === 'slope') want *= t.slopeScale;
       }
-      want *= this.traffic(from, course);
+      const flow = this.traffic(from, course);
+      // Zator z wrogiem, który też nie ustępuje: po chwili powoli przeciska się obok.
+      this.jamS = flow < 0.1 ? this.jamS + dt : Math.max(0, this.jamS - dt);
+      want *= this.jamS > t.jamS ? Math.max(flow, t.jamScale) : flow;
     }
     const rate =
       Math.abs(want) > Math.abs(this.velocity) && want * this.velocity >= 0
@@ -416,8 +424,16 @@ export class WheelDrive {
     return hit ? probeUpM - hit.timeOfImpact : null;
   }
 
-  /** Bez nawigacji (misje liniowe) albo po zaklinowaniu: najbliższy wolny kierunek do celu. */
-  private around(from: Vec3, heading: number, gap: number): number {
+  /**
+   * Bez nawigacji (misje liniowe) albo po zaklinowaniu: najbliższy wolny kierunek do celu. Bez trasy
+   * nigdy nie zawraca od celu; gdy droga jest zamknięta, zostaje w okolicy i próbuje później.
+   */
+  private around(
+    from: Vec3,
+    heading: number,
+    gap: number,
+    input: DriveInput,
+  ): number {
     const t = this.ctx.tuning.enemies.wheels;
     if (this.detourS > 0) return heading + this.detour;
     this.detourS = t.detourS;
@@ -430,12 +446,13 @@ export class WheelDrive {
       return heading;
     }
     const side = Math.sign(this.detour) || (this.rng.chance(0.5) ? 1 : -1);
-    for (const offset of DETOURS)
+    for (const offset of input.guided ? DETOURS : DETOURS.slice(0, 3))
       for (const s of [side, -side])
         if (free(heading + offset * s)) {
           this.detour = offset * s;
           return heading + this.detour;
         }
+    if (!input.guided) this.bar(from, input);
     return heading;
   }
 
@@ -452,7 +469,9 @@ export class WheelDrive {
       const side = Math.abs(x * Math.cos(course) - z * Math.sin(course));
       const reach =
         this.radius + (other.definition.body?.radius ?? 0) + t.bumperM;
-      if (ahead <= 0 || side >= reach || ahead >= reach + t.trafficM) continue;
+      // Stykający się sąsiad blokuje tylko jazdę wprost na niego, nie odjazd w bok.
+      if (ahead <= side || side >= reach || ahead >= reach + t.trafficM)
+        continue;
       scale = Math.min(scale, Math.max(0, (ahead - reach) / t.trafficM));
     }
     return scale;

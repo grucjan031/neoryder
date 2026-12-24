@@ -7820,6 +7820,13 @@
     },
     {
       "id": "Wieze",
+      "deployment": {
+        "turret": [
+          { "x": 131, "y": 0, "z": -4 },
+          { "x": 131, "y": 0, "z": 4 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": { "x": 140, "y": 3, "z": 0 },
@@ -7831,6 +7838,13 @@
     },
     {
       "id": "Wieza-wschodnia",
+      "deployment": {
+        "turret": [
+          { "x": 149, "y": 0, "z": -4 },
+          { "x": 149, "y": 0, "z": 4 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": { "x": 140, "y": 3, "z": 0 },

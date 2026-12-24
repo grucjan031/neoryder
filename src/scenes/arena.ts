@@ -135,6 +135,8 @@ import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { BuildSelect } from '../ui/buildSelect';
 import { Hud } from '../ui/hud';
+import { Minimap } from '../ui/minimap';
+import { addUnitMarks } from '../ui/minimapMarks';
 import {
   EndlessScreens,
   endlessRecordLabel,
@@ -152,6 +154,7 @@ import { enemyBody } from '../vfx/enemyBody';
 import { HitSparks } from '../vfx/hitSparks';
 import { HitSparksRenderer, StatusVfxRenderer } from '../vfx/fxRenderer';
 import { StatusVfx } from '../vfx/statusVfx';
+import { outOfView, pickHiddenSpawn } from '../world/arenaSpawns';
 import { loadWaves, WaveDirector } from '../world/waves';
 import type { WavesDefinition } from '../world/waves';
 import { AllySquad } from '../allies/squad';
@@ -323,6 +326,8 @@ export class Arena implements Scene {
   private god = false;
   private kills = 0;
   private hud?: Hud;
+  private minimap?: Minimap;
+  private minimapAlpha = 1;
   private debris!: DebrisSystem;
   private debrisView!: DebrisRenderer;
   private shatter!: EnemyShatter;
@@ -685,6 +690,15 @@ export class Arena implements Scene {
           implants: this.implants?.ids(),
         }),
       );
+    if (typeof document !== 'undefined')
+      this.minimap = new Minimap(
+        {
+          layout,
+          marks: (add) =>
+            addUnitMarks(add, this.manager, this.squad, this.minimapAlpha),
+        },
+        ctx.tuning,
+      );
     this.player.stamina.set(this.player.stamina.max);
     this.energy = new PlayerEnergy(
       playerId,
@@ -850,6 +864,27 @@ export class Arena implements Scene {
       {
         spawn: (enemy, position) => this.spawnEnemy(enemy, position),
         playerPosition: () => this.player.getState().position,
+        selectSpawn: (points, minM, rng) => {
+          const player = this.player.getState();
+          const camera = this.ctx.camera;
+          return pickHiddenSpawn(
+            points.map(({ x, y, z }) => ({ x, y: y ?? 0, z })),
+            player.position,
+            minM,
+            outOfView(
+              {
+                ...this.aim(),
+                yaw: player.yaw,
+                pitch: player.pitch,
+                fovDeg: camera?.fov ?? ctx.tuning.camera.fov,
+                aspect: camera?.aspect ?? 1,
+              },
+              ctx.tuning.arena.waveSpawnSightHeightM,
+              (origin, dir, length) => this.castWall(origin, dir, length),
+            ),
+            rng,
+          );
+        },
         ...(this.infinite
           ? {
               endlessWave: (wave: number, countScale: number) => {
@@ -1622,6 +1657,20 @@ export class Arena implements Scene {
       camera.rotation.copy(cameraOverride.rotation);
     }
     this.hud?.setViewYaw(pose.yaw);
+    if (this.minimap) {
+      this.minimapAlpha = alpha;
+      const from = this.previous.position,
+        to = playerState.position;
+      this.minimap.render(
+        {
+          x: from.x + (to.x - from.x) * alpha,
+          y: to.y - playerState.height / 2,
+          z: from.z + (to.z - from.z) * alpha,
+          yaw: pose.yaw,
+        },
+        !cameraOverride && this.state === 'playing',
+      );
+    }
     if (Math.abs(camera.fov - pose.fov) > 1e-3) {
       camera.fov = pose.fov;
       camera.updateProjectionMatrix();
@@ -2530,6 +2579,7 @@ export class Arena implements Scene {
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.minimap?.dispose();
     this.inventory?.dispose();
     this.buildSelect?.dispose();
     this.endlessScreens?.dispose();
