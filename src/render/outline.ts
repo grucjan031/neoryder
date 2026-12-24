@@ -733,6 +733,25 @@ function disableCulling(scene: Scene): () => void {
   };
 }
 
+/** Na czas rozgrzewki próbek: rysują się tylko one i światła, reszta sceny traci warstwy. */
+function showOnly(scene: Scene, samples: readonly Object3D[]): () => void {
+  const hidden = new Map<Object3D, number>();
+  const visit = (object: Object3D): void => {
+    if (samples.includes(object)) return;
+    if (!('isLight' in object)) {
+      hidden.set(object, object.layers.mask);
+      object.layers.mask = 0;
+    }
+    for (const child of object.children) visit(child);
+  };
+  visit(scene);
+  for (const sample of samples) sample.visible = true;
+  return () => {
+    for (const [object, mask] of hidden) object.layers.mask = mask;
+    for (const sample of samples) sample.visible = false;
+  };
+}
+
 const AQUARIUM_RESCAN_FRAMES = 60;
 
 const inkTileTarget = (): WebGLRenderTarget =>
@@ -1302,18 +1321,23 @@ export class StylePipeline {
     }
     await texturesSettled();
     if (cancelled()) return;
-    const restoreScene = disableCulling(scene);
     const samples: Object3D[] = [];
     scene.traverse((object) => {
-      if (object.userData.warmUpOnly !== true) return;
-      object.visible = true;
-      samples.push(object);
+      if (object.userData.warmUpOnly === true) samples.push(object);
     });
+    const restoreScene = disableCulling(scene);
     try {
       this.render(scene, camera, 0);
+      if (!samples.length) return;
+      // Dopiero teraz: woda i lustra w pierwszym przebiegu robią zdjęcie otoczenia, bez próbek.
+      const restoreLayers = showOnly(scene, samples);
+      try {
+        this.render(scene, camera, 0);
+      } finally {
+        restoreLayers();
+      }
     } finally {
       for (const sample of samples) {
-        sample.visible = false;
         // Próbek nikt już nie narysuje; pozy kości na karcie są tylko dla żywych postaci.
         sample.traverse((node) => {
           if (node instanceof SkinnedMesh) node.skeleton.dispose();

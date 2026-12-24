@@ -220,7 +220,7 @@ it('ciężkie kroki areny (scalanie statyki, nawigacja) kończą się w init(), 
 
 it('próbki warmUpOnly są widoczne tylko podczas rozgrzewki i nie zostawiają szkieletów na karcie', async () => {
   const f = fixture();
-  const { scene } = sceneWithMeshes();
+  const { scene, meshes } = sceneWithMeshes();
   const sample = new Group();
   sample.visible = false;
   sample.userData.warmUpOnly = true;
@@ -232,13 +232,18 @@ it('próbki warmUpOnly są widoczne tylko podczas rozgrzewki i nie zostawiają s
   sample.add(skin);
   scene.add(sample);
   const shown: boolean[] = [];
+  const worldLayers: number[] = [];
   f.renderer.render.mockImplementation(() => {
     shown.push(sample.visible);
+    worldLayers.push(meshes[0]!.layers.mask);
   });
   try {
     await f.pipeline.warmUp(scene, new PerspectiveCamera());
-    expect(shown.length).toBeGreaterThan(0);
-    expect(shown.every(Boolean)).toBe(true);
+    // Najpierw scena bez próbek (sondy wody i luster robią wtedy zdjęcie), potem same próbki.
+    expect(shown[0]).toBe(false);
+    expect(shown.at(-1)).toBe(true);
+    expect(worldLayers.at(-1)).toBe(0);
+    expect(meshes.map((mesh) => mesh.layers.mask)).toEqual([1, 1]);
     expect(sample.visible).toBe(false);
     expect(release).toHaveBeenCalled();
   } finally {
