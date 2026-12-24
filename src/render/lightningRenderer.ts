@@ -20,6 +20,7 @@ import { ResonanceWaveFx } from './resonanceWaveFx';
 export interface LightningArc {
   readonly points: readonly Vec3[];
   readonly ageS: number;
+  readonly fork?: boolean;
 }
 
 export interface LightningVfx {
@@ -277,7 +278,8 @@ export class LightningRenderer {
       chain[i * 3 + 1] = point.y;
       chain[i * 3 + 2] = point.z;
     }
-    if (this.camera) {
+    // Odnoga (`fork`) wyrasta z trafionego wroga, nie z dłoni.
+    if (this.camera && !arc.fork) {
       chain[0] = this.hand.x;
       chain[1] = this.hand.y;
       chain[2] = this.hand.z;

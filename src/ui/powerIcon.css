@@ -1,0 +1,14 @@
+/* Ikona spella: gotowy obrazek albo znak zastępczy w kolorze Rezonansu. */
+.power-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+}
+.power-icon[data-kind='glyph'] {
+  background: #ffc4f4;
+  mask: var(--icon) center / contain no-repeat;
+}
+.power-icon[data-kind='image'] {
+  background: var(--icon) center / cover no-repeat;
+}

@@ -2,6 +2,7 @@ import type { EntityId } from '../../core/events';
 import type { Vec3 } from '../../core/math';
 import { directionInCone, normalize } from '../../core/math';
 import { PowerBase } from './power';
+import type { StatusApplication } from '../damage/types';
 import type { ConePowerDefinition } from './powerSchema';
 
 interface PendingSlam {
@@ -14,16 +15,48 @@ interface PendingSlam {
 
 export class ConePower extends PowerBase<ConePowerDefinition> {
   private readonly pending: PendingSlam[] = [];
+  private readonly echoes: { delayS: number; strength: number }[] = [];
 
   protected override stepEffect(dt: number): void {
     this.stepSlams(dt);
+    for (let i = this.echoes.length - 1; i >= 0; i--) {
+      const echo = this.echoes[i]!;
+      echo.delayS -= dt;
+      if (echo.delayS > 1e-9) continue;
+      this.echoes.splice(i, 1);
+      this.emitEffect('pulse', this.deps.aim().origin, {
+        radiusM: this.def.range,
+      });
+      this.wave(echo.strength);
+    }
   }
 
   protected override resetEffect(): void {
     this.pending.length = 0;
+    this.echoes.length = 0;
   }
 
   protected override activate(strength = 1): number {
+    const { echoWaves } = this.def;
+    for (let i = 1; i <= (echoWaves?.count ?? 0); i++)
+      this.echoes.push({
+        delayS: echoWaves!.delayS * i,
+        strength: strength * echoWaves!.strength ** i,
+      });
+    return this.wave(strength);
+  }
+
+  private statusesFor(id: EntityId): readonly StatusApplication[] | undefined {
+    const { statuses } = this.def;
+    if (!statuses || this.deps.kindOf?.(id) !== 'boss') return statuses;
+    const scale = this.deps.tuning.powers.bossShareScale;
+    return statuses.map((status) => ({
+      ...status,
+      durationS: status.durationS * scale,
+    }));
+  }
+
+  private wave(strength: number): number {
     const { owner } = this.deps;
     const knockback = this.def.knockback * strength;
     this.deps.bus.emit('camera_shake', {
@@ -68,6 +101,7 @@ export class ConePower extends PowerBase<ConePowerDefinition> {
         point: target.position,
         dir: push,
         knockback,
+        ...(this.def.statuses ? { statuses: this.statusesFor(target.id) } : {}),
       });
       if (
         dealt <= 0 &&

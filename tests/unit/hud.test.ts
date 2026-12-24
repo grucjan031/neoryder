@@ -372,7 +372,7 @@ describe('Hud', () => {
     });
     expect(query('.hud__weapon-name').textContent).toBe('M417N');
     expect(root.querySelectorAll('.hud__power-name')[0]?.textContent).toBe(
-      'Pchnięcie Rezonansu',
+      'Rezonans',
     );
     expect(root.querySelectorAll('.hud__power-name')[1]?.textContent).toBe('—');
     bus.emit('weapon_switched', { owner: 2, weapon: 'sniper', slot: 2 });
@@ -461,7 +461,8 @@ describe('Hud', () => {
     try {
       power.step(SIM_DT, { pressed: true, held: true, released: false });
       hud.step(1);
-      expect(query('.hud__power-cooldown').textContent).toBe('');
+      // Aktywna moc pokazuje pozostały czas działania, a nie odnowienie.
+      expect(query('.hud__power-cooldown').textContent).toBe('2.0 s');
       power.step(power.def.kind === 'focus' ? power.def.durationS : 0, {
         pressed: false,
         held: false,

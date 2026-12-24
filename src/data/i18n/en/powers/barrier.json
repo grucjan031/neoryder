@@ -1,3 +1,15 @@
 {
-  "name": "Barrier"
+  "name": "Barrier",
+  "summary": "A dome around you stops enemy shots while you can still fire out.",
+  "levels": [
+    {
+      "description": "A 2.4 m dome absorbs enemy shots for 3.5 s."
+    },
+    {
+      "description": "Lasts 4.5 s and sends shots straight back at the shooters."
+    },
+    {
+      "description": "Lasts 5 s, then bursts within 6 m for 40 damage, plus 6 per stopped shot (up to +60)."
+    }
+  ]
 }

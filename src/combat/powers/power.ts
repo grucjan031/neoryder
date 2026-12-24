@@ -1,4 +1,4 @@
-import type { EntityId, EventBus } from '../../core/events';
+import type { EntityId, EventBus, PowerEffectKind } from '../../core/events';
 import type { Vec3 } from '../../core/math';
 import type { Tuning } from '../../core/tuning';
 import type { DamageSystem } from '../damage';
@@ -8,6 +8,7 @@ import type { PowerDefinition } from './powerSchema';
 import type { PushTarget } from './push';
 import type { GrabPhysics } from '../../physics/grabPhysics';
 import type { StatusQuery } from '../status/statusSystem';
+import type { PowerWorld } from './powerWorld';
 
 export interface PowerInput {
   pressed: boolean;
@@ -36,6 +37,12 @@ export interface PowerDeps {
   projectiles?: ProjectileSystem;
   grab?: GrabPhysics;
   statuses?: StatusQuery;
+  /** Ruch gracza i nawigacja pokoju: teleporty, przywołańcy, punkt studni. */
+  world?: PowerWorld;
+  /** Rodzaj encji, np. `boss` (krótsze ogłuszenie). */
+  kindOf?(id: EntityId): string | undefined;
+  /** Żywi sojusznicy gracza (Leczenie). */
+  friends?(): readonly { id: EntityId; position: Vec3 }[];
 }
 
 export type PowerFactory = (def: PowerDefinition, deps: PowerDeps) => Power;
@@ -65,11 +72,13 @@ export abstract class PowerBase<
     return false;
   }
 
-  step(dt: number, input: PowerInput): void {
+  step(dt: number, input: PowerInput, worldDt = dt): void {
     if (input.pressed) this.queued = true;
     if (!(dt > 0)) return;
-    this.cooldownS = Math.max(0, this.cooldownS - dt);
+    if (this.cooldownS > 0 && this.cooldownRuns(dt))
+      this.cooldownS = Math.max(0, this.cooldownS - dt);
     this.stepEffect(dt, input);
+    if (worldDt > 0) this.stepWorld(worldDt);
     if (this.queued) {
       this.queued = false;
       this.use();
@@ -132,6 +141,53 @@ export abstract class PowerBase<
 
   protected canActivate(): boolean {
     return true;
+  }
+
+  /** Czy odnowienie biegnie w tym kroku (Leczenie: tylko w walce). */
+  protected cooldownRuns(dt: number): boolean {
+    return dt >= 0;
+  }
+
+  /** Efekty żyjące w czasie świata (przywołańcy, studnia), wolniejsze w Skupieniu. */
+  protected stepWorld(worldDt: number): void {
+    void worldDt;
+  }
+
+  protected deny(reason: 'out_of_range' | 'full_health' | 'no_space'): false {
+    this.deps.bus.emit('power_denied', {
+      power: this.def.id,
+      user: this.deps.owner,
+      reason,
+    });
+    return false;
+  }
+
+  /** Czas trwania na HUD; 0 = koniec. */
+  protected emitActive(remainingS: number): void {
+    this.deps.bus.emit('power_active', {
+      power: this.def.id,
+      user: this.deps.owner,
+      remainingS,
+    });
+  }
+
+  /** Chwila warta obrazu i dźwięku. */
+  protected emitEffect(
+    effect: PowerEffectKind,
+    point: Vec3,
+    extra: { dir?: Vec3; radiusM?: number } = {},
+  ): void {
+    this.deps.bus.emit('power_effect', {
+      power: this.def.id,
+      user: this.deps.owner,
+      effect,
+      point: { ...point },
+      ...extra,
+    });
+  }
+
+  protected shake(intensity: number, durationS: number): void {
+    this.deps.bus.emit('camera_shake', { intensity, durationS, dir: null });
   }
 
   protected get cooldownOnActivation(): boolean {

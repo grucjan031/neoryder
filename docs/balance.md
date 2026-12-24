@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-15. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-24. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -16,6 +16,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 - Półautomat ponawia wciśnięcie tak szybko, jak pozwala cooldown (zwolnienie spustu bez przesuwania zegarów przez cool(0)). Combo lekkie buforuje kolejne kliknięcia. Ciężki atak to rzeczywiste przytrzymanie i puszczenie po naładowaniu; zawiera poprzedzający go lekki cios wynikający z PlasmaBlade.
 - Czas od wejścia do symulacji do końca kroku ostatniego zabójstwa; pierwsze natychmiastowe trafienie ma TTK 1/60 s, nigdy 0. To czas symulacji, bez pauz prezentacyjnego hitstopu i slowmo. DPS = faktycznie zdjęte HP / czas do końca starcia (bez overkill); przy ∞ DPS = zdjęte HP / pełny limit.
 - Ostrze: lepszy TTK combo lub ciężkiego z loadout blade. Strzelec: najlepsza pojedyncza broń loadout gunner, bez przełączania podczas walki. Moc: wszystkie ofensywne moce loadout resonance, oba sloty ponawiane w każdym kroku ze wspólną energią; sprawdzane wszystkie stałe priorytety slotów i wybierany najlepszy wynik dla wroga (osobno dla paczki i dla pojedynczego celu).
+- Spelle z pociskami, przywołańcami i obszarem mierzy osobno `npm run balance:spells` ([wyniki](balance-spelle.md)).
 - Moce bez obrażeń pomijane; nieobsługiwany rodzaj mocy pomijany z ostrzeżeniem. Błędy walidacji danych gry nadal przerywają ładowanie.
 - Wariant przy ścianie (0 m za celem, wall-slam w następnym kroku) jest informacyjny: nagroda za grę pozycyjną, nie część bramki. Ma osobną medianę.
 
@@ -1417,59 +1418,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Błyskawica (chain)                       | tunnelRat      |   0.017 |   1560.000 |             1.683 |            77.228 |
 | Błyskawica (chain)                       | turret         |   0.433 |    161.538 |             3.767 |            92.920 |
 | Błyskawica (chain)                       | warden         |   0.017 |   2700.000 |             1.683 |           133.663 |
-| Pchnięcie Rezonansu (push)               | absorber       |   0.617 |    103.784 |             5.417 |            59.077 |
-| Pchnięcie Rezonansu (push)               | assaulter      |   0.617 |     97.297 |             5.417 |            55.385 |
-| Pchnięcie Rezonansu (push)               | bastion        |   0.617 |    113.514 |             5.417 |            64.615 |
-| Pchnięcie Rezonansu (push)               | bladeDancer    |   0.617 |     68.108 |             5.417 |            38.769 |
-| Pchnięcie Rezonansu (push)               | blinker        |   0.617 |     68.108 |             5.417 |            38.769 |
-| Pchnięcie Rezonansu (push)               | bombDrone      |   0.017 |   1200.000 |             2.417 |            41.379 |
-| Pchnięcie Rezonansu (push)               | bomber         |   0.617 |     64.865 |             5.417 |            36.923 |
-| Pchnięcie Rezonansu (push)               | broodMother    |   1.217 |     65.753 |            17.433 |            22.945 |
-| Pchnięcie Rezonansu (push)               | caller         |   0.617 |     64.865 |             5.417 |            36.923 |
-| Pchnięcie Rezonansu (push)               | carapace       |   1.817 |     66.055 |            29.433 |            20.385 |
-| Pchnięcie Rezonansu (push)               | chainer        |   0.617 |    100.541 |             5.417 |            57.231 |
-| Pchnięcie Rezonansu (push)               | chimera        |   3.617 |     60.829 |            65.433 |            16.811 |
-| Pchnięcie Rezonansu (push)               | colossus       |   1.217 |     73.973 |            17.433 |            25.813 |
-| Pchnięcie Rezonansu (push)               | crawler        |   0.017 |   1080.000 |             2.417 |            37.241 |
-| Pchnięcie Rezonansu (push)               | crusher        |   1.217 |     69.863 |            17.433 |            24.379 |
-| Pchnięcie Rezonansu (push)               | drone          |   0.017 |   1080.000 |             2.417 |            37.241 |
-| Pchnięcie Rezonansu (push)               | engineer       |   0.617 |     89.189 |             5.417 |            50.769 |
-| Pchnięcie Rezonansu (push)               | engineerTurret |   0.617 |     64.865 |             5.417 |            36.923 |
-| Pchnięcie Rezonansu (push)               | executor       |   3.617 |     60.829 |            65.433 |            16.811 |
-| Pchnięcie Rezonansu (push)               | flamer         |   0.617 |     97.297 |             5.417 |            55.385 |
-| Pchnięcie Rezonansu (push)               | grenadier      |   0.617 |     89.189 |             5.417 |            50.769 |
-| Pchnięcie Rezonansu (push)               | gunner         |   0.617 |     72.973 |             5.417 |            41.538 |
-| Pchnięcie Rezonansu (push)               | hacker         |   0.017 |   1440.000 |             2.417 |            49.655 |
-| Pchnięcie Rezonansu (push)               | heavyGunner    |   1.217 |     65.753 |            17.433 |            22.945 |
-| Pchnięcie Rezonansu (push)               | helixGuard     |   1.217 |     59.178 |            17.433 |            20.650 |
-| Pchnięcie Rezonansu (push)               | helixMedic     |   0.017 |   1920.000 |             2.417 |            66.207 |
-| Pchnięcie Rezonansu (push)               | hunter         |   0.617 |     77.838 |             5.417 |            44.308 |
-| Pchnięcie Rezonansu (push)               | illusionist    |   0.617 |     89.189 |             5.417 |            50.769 |
-| Pchnięcie Rezonansu (push)               | jammer         |   0.617 |     89.189 |             5.417 |            50.769 |
-| Pchnięcie Rezonansu (push)               | laserTurret    |   1.217 |     65.753 |            17.433 |            22.945 |
-| Pchnięcie Rezonansu (push)               | leaper         |   0.617 |     71.351 |             5.417 |            40.615 |
-| Pchnięcie Rezonansu (push)               | minelayer      |   0.617 |     68.108 |             5.417 |            38.769 |
-| Pchnięcie Rezonansu (push)               | monk           |   0.617 |     74.595 |             5.417 |            42.462 |
-| Pchnięcie Rezonansu (push)               | mortarman      |   0.617 |     81.081 |             5.417 |            46.154 |
-| Pchnięcie Rezonansu (push)               | netter         |   0.617 |     77.838 |             5.417 |            44.308 |
-| Pchnięcie Rezonansu (push)               | pistolero      |   0.017 |   1800.000 |             2.417 |            62.069 |
-| Pchnięcie Rezonansu (push)               | poisoner       |   0.017 |   1920.000 |             2.417 |            66.207 |
-| Pchnięcie Rezonansu (push)               | ram            |   1.217 |     82.192 |            17.433 |            28.681 |
-| Pchnięcie Rezonansu (push)               | rocketeer      |   0.617 |    113.514 |             5.417 |            64.615 |
-| Pchnięcie Rezonansu (push)               | rozstrojony    |   0.617 |     72.973 |             5.417 |            41.538 |
-| Pchnięcie Rezonansu (push)               | sentinelMech   |   3.617 |     62.212 |            65.433 |            17.193 |
-| Pchnięcie Rezonansu (push)               | shade          |   0.617 |     81.081 |             5.417 |            46.154 |
-| Pchnięcie Rezonansu (push)               | shieldDrone    |   0.017 |   1800.000 |             2.417 |            62.069 |
-| Pchnięcie Rezonansu (push)               | shielder       |   1.217 |     73.973 |            17.433 |            25.813 |
-| Pchnięcie Rezonansu (push)               | shotgunner     |   0.617 |     84.324 |             5.417 |            48.000 |
-| Pchnięcie Rezonansu (push)               | signaler       |   0.617 |     64.865 |             5.417 |            36.923 |
-| Pchnięcie Rezonansu (push)               | sniper         |   0.017 |   2100.000 |             2.417 |            72.414 |
-| Pchnięcie Rezonansu (push)               | spider         |   0.617 |     89.189 |             5.417 |            50.769 |
-| Pchnięcie Rezonansu (push)               | spotter        |   0.617 |     61.622 |             5.417 |            35.077 |
-| Pchnięcie Rezonansu (push)               | swarmNest      |   0.617 |     68.108 |             5.417 |            38.769 |
-| Pchnięcie Rezonansu (push)               | tunnelRat      |   0.017 |   1560.000 |             2.417 |            53.793 |
-| Pchnięcie Rezonansu (push)               | turret         |   0.617 |    113.514 |             5.417 |            64.615 |
-| Pchnięcie Rezonansu (push)               | warden         |   0.617 |     72.973 |             5.417 |            41.538 |
+| Rezonans (push)                          | absorber       |   0.617 |    103.784 |             5.417 |            59.077 |
+| Rezonans (push)                          | assaulter      |   0.617 |     97.297 |             5.417 |            55.385 |
+| Rezonans (push)                          | bastion        |   0.617 |    113.514 |             5.417 |            64.615 |
+| Rezonans (push)                          | bladeDancer    |   0.617 |     68.108 |             5.417 |            38.769 |
+| Rezonans (push)                          | blinker        |   0.617 |     68.108 |             5.417 |            38.769 |
+| Rezonans (push)                          | bombDrone      |   0.017 |   1200.000 |             2.417 |            41.379 |
+| Rezonans (push)                          | bomber         |   0.617 |     64.865 |             5.417 |            36.923 |
+| Rezonans (push)                          | broodMother    |   1.217 |     65.753 |            17.433 |            22.945 |
+| Rezonans (push)                          | caller         |   0.617 |     64.865 |             5.417 |            36.923 |
+| Rezonans (push)                          | carapace       |   1.817 |     66.055 |            29.433 |            20.385 |
+| Rezonans (push)                          | chainer        |   0.617 |    100.541 |             5.417 |            57.231 |
+| Rezonans (push)                          | chimera        |   3.617 |     60.829 |            65.433 |            16.811 |
+| Rezonans (push)                          | colossus       |   1.217 |     73.973 |            17.433 |            25.813 |
+| Rezonans (push)                          | crawler        |   0.017 |   1080.000 |             2.417 |            37.241 |
+| Rezonans (push)                          | crusher        |   1.217 |     69.863 |            17.433 |            24.379 |
+| Rezonans (push)                          | drone          |   0.017 |   1080.000 |             2.417 |            37.241 |
+| Rezonans (push)                          | engineer       |   0.617 |     89.189 |             5.417 |            50.769 |
+| Rezonans (push)                          | engineerTurret |   0.617 |     64.865 |             5.417 |            36.923 |
+| Rezonans (push)                          | executor       |   3.617 |     60.829 |            65.433 |            16.811 |
+| Rezonans (push)                          | flamer         |   0.617 |     97.297 |             5.417 |            55.385 |
+| Rezonans (push)                          | grenadier      |   0.617 |     89.189 |             5.417 |            50.769 |
+| Rezonans (push)                          | gunner         |   0.617 |     72.973 |             5.417 |            41.538 |
+| Rezonans (push)                          | hacker         |   0.017 |   1440.000 |             2.417 |            49.655 |
+| Rezonans (push)                          | heavyGunner    |   1.217 |     65.753 |            17.433 |            22.945 |
+| Rezonans (push)                          | helixGuard     |   1.217 |     59.178 |            17.433 |            20.650 |
+| Rezonans (push)                          | helixMedic     |   0.017 |   1920.000 |             2.417 |            66.207 |
+| Rezonans (push)                          | hunter         |   0.617 |     77.838 |             5.417 |            44.308 |
+| Rezonans (push)                          | illusionist    |   0.617 |     89.189 |             5.417 |            50.769 |
+| Rezonans (push)                          | jammer         |   0.617 |     89.189 |             5.417 |            50.769 |
+| Rezonans (push)                          | laserTurret    |   1.217 |     65.753 |            17.433 |            22.945 |
+| Rezonans (push)                          | leaper         |   0.617 |     71.351 |             5.417 |            40.615 |
+| Rezonans (push)                          | minelayer      |   0.617 |     68.108 |             5.417 |            38.769 |
+| Rezonans (push)                          | monk           |   0.617 |     74.595 |             5.417 |            42.462 |
+| Rezonans (push)                          | mortarman      |   0.617 |     81.081 |             5.417 |            46.154 |
+| Rezonans (push)                          | netter         |   0.617 |     77.838 |             5.417 |            44.308 |
+| Rezonans (push)                          | pistolero      |   0.017 |   1800.000 |             2.417 |            62.069 |
+| Rezonans (push)                          | poisoner       |   0.017 |   1920.000 |             2.417 |            66.207 |
+| Rezonans (push)                          | ram            |   1.217 |     82.192 |            17.433 |            28.681 |
+| Rezonans (push)                          | rocketeer      |   0.617 |    113.514 |             5.417 |            64.615 |
+| Rezonans (push)                          | rozstrojony    |   0.617 |     72.973 |             5.417 |            41.538 |
+| Rezonans (push)                          | sentinelMech   |   3.617 |     62.212 |            65.433 |            17.193 |
+| Rezonans (push)                          | shade          |   0.617 |     81.081 |             5.417 |            46.154 |
+| Rezonans (push)                          | shieldDrone    |   0.017 |   1800.000 |             2.417 |            62.069 |
+| Rezonans (push)                          | shielder       |   1.217 |     73.973 |            17.433 |            25.813 |
+| Rezonans (push)                          | shotgunner     |   0.617 |     84.324 |             5.417 |            48.000 |
+| Rezonans (push)                          | signaler       |   0.617 |     64.865 |             5.417 |            36.923 |
+| Rezonans (push)                          | sniper         |   0.017 |   2100.000 |             2.417 |            72.414 |
+| Rezonans (push)                          | spider         |   0.617 |     89.189 |             5.417 |            50.769 |
+| Rezonans (push)                          | spotter        |   0.617 |     61.622 |             5.417 |            35.077 |
+| Rezonans (push)                          | swarmNest      |   0.617 |     68.108 |             5.417 |            38.769 |
+| Rezonans (push)                          | tunnelRat      |   0.017 |   1560.000 |             2.417 |            53.793 |
+| Rezonans (push)                          | turret         |   0.617 |    113.514 |             5.417 |            64.615 |
+| Rezonans (push)                          | warden         |   0.617 |     72.973 |             5.417 |            41.538 |
 | Fala uderzeniowa (shockwave)             | absorber       |  18.750 |      3.413 |           119.550 |             2.677 |
 | Fala uderzeniowa (shockwave)             | assaulter      |  15.150 |      3.960 |           101.550 |             2.954 |
 | Fala uderzeniowa (shockwave)             | bastion        |  18.750 |      3.733 |           119.550 |             2.928 |
@@ -1915,59 +1916,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Błyskawica (chain)           | tunnelRat      |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | turret         |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | warden         |       ∞ |      0.000 |                 ∞ |             0.000 |
-| Pchnięcie Rezonansu (push)   | absorber       |   0.033 |   1920.000 |             2.433 |           131.507 |
-| Pchnięcie Rezonansu (push)   | assaulter      |   0.033 |   1800.000 |             2.433 |           123.288 |
-| Pchnięcie Rezonansu (push)   | bastion        |   0.617 |    113.514 |             5.417 |            64.615 |
-| Pchnięcie Rezonansu (push)   | bladeDancer    |   0.033 |   1260.000 |             2.433 |            86.301 |
-| Pchnięcie Rezonansu (push)   | blinker        |   0.033 |   1260.000 |             2.433 |            86.301 |
-| Pchnięcie Rezonansu (push)   | bombDrone      |   0.017 |   1200.000 |             2.417 |            41.379 |
-| Pchnięcie Rezonansu (push)   | bomber         |   0.033 |   1200.000 |             2.433 |            82.192 |
-| Pchnięcie Rezonansu (push)   | broodMother    |   0.617 |    129.730 |             5.417 |            73.846 |
-| Pchnięcie Rezonansu (push)   | caller         |   0.033 |   1200.000 |             2.433 |            82.192 |
-| Pchnięcie Rezonansu (push)   | carapace       |   0.633 |    189.474 |             5.433 |           110.429 |
-| Pchnięcie Rezonansu (push)   | chainer        |   0.033 |   1860.000 |             2.433 |           127.397 |
-| Pchnięcie Rezonansu (push)   | chimera        |   1.817 |    121.101 |            29.433 |            37.373 |
-| Pchnięcie Rezonansu (push)   | colossus       |   0.617 |    145.946 |             5.417 |            83.077 |
-| Pchnięcie Rezonansu (push)   | crawler        |   0.017 |   1080.000 |             2.417 |            37.241 |
-| Pchnięcie Rezonansu (push)   | crusher        |   0.617 |    137.838 |             5.417 |            78.462 |
-| Pchnięcie Rezonansu (push)   | drone          |   0.017 |   1080.000 |             2.417 |            37.241 |
-| Pchnięcie Rezonansu (push)   | engineer       |   0.033 |   1650.000 |             2.433 |           113.014 |
-| Pchnięcie Rezonansu (push)   | engineerTurret |   0.033 |   1200.000 |             2.433 |            82.192 |
-| Pchnięcie Rezonansu (push)   | executor       |   1.817 |    121.101 |            29.433 |            37.373 |
-| Pchnięcie Rezonansu (push)   | flamer         |   0.033 |   1800.000 |             2.433 |           123.288 |
-| Pchnięcie Rezonansu (push)   | grenadier      |   0.033 |   1650.000 |             2.433 |           113.014 |
-| Pchnięcie Rezonansu (push)   | gunner         |   0.033 |   1350.000 |             2.433 |            92.466 |
-| Pchnięcie Rezonansu (push)   | hacker         |   0.017 |   1440.000 |             2.417 |            49.655 |
-| Pchnięcie Rezonansu (push)   | heavyGunner    |   0.617 |    129.730 |             5.417 |            73.846 |
-| Pchnięcie Rezonansu (push)   | helixGuard     |   0.617 |    116.757 |             5.417 |            66.462 |
-| Pchnięcie Rezonansu (push)   | helixMedic     |   0.017 |   1920.000 |             2.417 |            66.207 |
-| Pchnięcie Rezonansu (push)   | hunter         |   0.033 |   1440.000 |             2.433 |            98.630 |
-| Pchnięcie Rezonansu (push)   | illusionist    |   0.033 |   1650.000 |             2.433 |           113.014 |
-| Pchnięcie Rezonansu (push)   | jammer         |   0.033 |   1650.000 |             2.433 |           113.014 |
-| Pchnięcie Rezonansu (push)   | laserTurret    |   0.617 |    129.730 |             5.417 |            73.846 |
-| Pchnięcie Rezonansu (push)   | leaper         |   0.033 |   1320.000 |             2.433 |            90.411 |
-| Pchnięcie Rezonansu (push)   | minelayer      |   0.033 |   1260.000 |             2.433 |            86.301 |
-| Pchnięcie Rezonansu (push)   | monk           |   0.033 |   1380.000 |             2.433 |            94.521 |
-| Pchnięcie Rezonansu (push)   | mortarman      |   0.033 |   1500.000 |             2.433 |           102.740 |
-| Pchnięcie Rezonansu (push)   | netter         |   0.033 |   1440.000 |             2.433 |            98.630 |
-| Pchnięcie Rezonansu (push)   | pistolero      |   0.017 |   1800.000 |             2.417 |            62.069 |
-| Pchnięcie Rezonansu (push)   | poisoner       |   0.017 |   1920.000 |             2.417 |            66.207 |
-| Pchnięcie Rezonansu (push)   | ram            |   0.617 |    162.162 |             5.417 |            92.308 |
-| Pchnięcie Rezonansu (push)   | rocketeer      |   0.617 |    113.514 |             5.417 |            64.615 |
-| Pchnięcie Rezonansu (push)   | rozstrojony    |   0.033 |   1350.000 |             2.433 |            92.466 |
-| Pchnięcie Rezonansu (push)   | sentinelMech   |   1.817 |    123.853 |            29.433 |            38.222 |
-| Pchnięcie Rezonansu (push)   | shade          |   0.033 |   1500.000 |             2.433 |           102.740 |
-| Pchnięcie Rezonansu (push)   | shieldDrone    |   0.017 |   1800.000 |             2.417 |            62.069 |
-| Pchnięcie Rezonansu (push)   | shielder       |   0.617 |    145.946 |             5.417 |            83.077 |
-| Pchnięcie Rezonansu (push)   | shotgunner     |   0.033 |   1560.000 |             2.433 |           106.849 |
-| Pchnięcie Rezonansu (push)   | signaler       |   0.033 |   1200.000 |             2.433 |            82.192 |
-| Pchnięcie Rezonansu (push)   | sniper         |   0.017 |   2100.000 |             2.417 |            72.414 |
-| Pchnięcie Rezonansu (push)   | spider         |   0.033 |   1650.000 |             2.433 |           113.014 |
-| Pchnięcie Rezonansu (push)   | spotter        |   0.033 |   1140.000 |             2.433 |            78.082 |
-| Pchnięcie Rezonansu (push)   | swarmNest      |   0.033 |   1260.000 |             2.433 |            86.301 |
-| Pchnięcie Rezonansu (push)   | tunnelRat      |   0.017 |   1560.000 |             2.417 |            53.793 |
-| Pchnięcie Rezonansu (push)   | turret         |   0.617 |    113.514 |             5.417 |            64.615 |
-| Pchnięcie Rezonansu (push)   | warden         |   0.033 |   1350.000 |             2.433 |            92.466 |
+| Rezonans (push)              | absorber       |   0.033 |   1920.000 |             2.433 |           131.507 |
+| Rezonans (push)              | assaulter      |   0.033 |   1800.000 |             2.433 |           123.288 |
+| Rezonans (push)              | bastion        |   0.617 |    113.514 |             5.417 |            64.615 |
+| Rezonans (push)              | bladeDancer    |   0.033 |   1260.000 |             2.433 |            86.301 |
+| Rezonans (push)              | blinker        |   0.033 |   1260.000 |             2.433 |            86.301 |
+| Rezonans (push)              | bombDrone      |   0.017 |   1200.000 |             2.417 |            41.379 |
+| Rezonans (push)              | bomber         |   0.033 |   1200.000 |             2.433 |            82.192 |
+| Rezonans (push)              | broodMother    |   0.617 |    129.730 |             5.417 |            73.846 |
+| Rezonans (push)              | caller         |   0.033 |   1200.000 |             2.433 |            82.192 |
+| Rezonans (push)              | carapace       |   0.633 |    189.474 |             5.433 |           110.429 |
+| Rezonans (push)              | chainer        |   0.033 |   1860.000 |             2.433 |           127.397 |
+| Rezonans (push)              | chimera        |   1.817 |    121.101 |            29.433 |            37.373 |
+| Rezonans (push)              | colossus       |   0.617 |    145.946 |             5.417 |            83.077 |
+| Rezonans (push)              | crawler        |   0.017 |   1080.000 |             2.417 |            37.241 |
+| Rezonans (push)              | crusher        |   0.617 |    137.838 |             5.417 |            78.462 |
+| Rezonans (push)              | drone          |   0.017 |   1080.000 |             2.417 |            37.241 |
+| Rezonans (push)              | engineer       |   0.033 |   1650.000 |             2.433 |           113.014 |
+| Rezonans (push)              | engineerTurret |   0.033 |   1200.000 |             2.433 |            82.192 |
+| Rezonans (push)              | executor       |   1.817 |    121.101 |            29.433 |            37.373 |
+| Rezonans (push)              | flamer         |   0.033 |   1800.000 |             2.433 |           123.288 |
+| Rezonans (push)              | grenadier      |   0.033 |   1650.000 |             2.433 |           113.014 |
+| Rezonans (push)              | gunner         |   0.033 |   1350.000 |             2.433 |            92.466 |
+| Rezonans (push)              | hacker         |   0.017 |   1440.000 |             2.417 |            49.655 |
+| Rezonans (push)              | heavyGunner    |   0.617 |    129.730 |             5.417 |            73.846 |
+| Rezonans (push)              | helixGuard     |   0.617 |    116.757 |             5.417 |            66.462 |
+| Rezonans (push)              | helixMedic     |   0.017 |   1920.000 |             2.417 |            66.207 |
+| Rezonans (push)              | hunter         |   0.033 |   1440.000 |             2.433 |            98.630 |
+| Rezonans (push)              | illusionist    |   0.033 |   1650.000 |             2.433 |           113.014 |
+| Rezonans (push)              | jammer         |   0.033 |   1650.000 |             2.433 |           113.014 |
+| Rezonans (push)              | laserTurret    |   0.617 |    129.730 |             5.417 |            73.846 |
+| Rezonans (push)              | leaper         |   0.033 |   1320.000 |             2.433 |            90.411 |
+| Rezonans (push)              | minelayer      |   0.033 |   1260.000 |             2.433 |            86.301 |
+| Rezonans (push)              | monk           |   0.033 |   1380.000 |             2.433 |            94.521 |
+| Rezonans (push)              | mortarman      |   0.033 |   1500.000 |             2.433 |           102.740 |
+| Rezonans (push)              | netter         |   0.033 |   1440.000 |             2.433 |            98.630 |
+| Rezonans (push)              | pistolero      |   0.017 |   1800.000 |             2.417 |            62.069 |
+| Rezonans (push)              | poisoner       |   0.017 |   1920.000 |             2.417 |            66.207 |
+| Rezonans (push)              | ram            |   0.617 |    162.162 |             5.417 |            92.308 |
+| Rezonans (push)              | rocketeer      |   0.617 |    113.514 |             5.417 |            64.615 |
+| Rezonans (push)              | rozstrojony    |   0.033 |   1350.000 |             2.433 |            92.466 |
+| Rezonans (push)              | sentinelMech   |   1.817 |    123.853 |            29.433 |            38.222 |
+| Rezonans (push)              | shade          |   0.033 |   1500.000 |             2.433 |           102.740 |
+| Rezonans (push)              | shieldDrone    |   0.017 |   1800.000 |             2.417 |            62.069 |
+| Rezonans (push)              | shielder       |   0.617 |    145.946 |             5.417 |            83.077 |
+| Rezonans (push)              | shotgunner     |   0.033 |   1560.000 |             2.433 |           106.849 |
+| Rezonans (push)              | signaler       |   0.033 |   1200.000 |             2.433 |            82.192 |
+| Rezonans (push)              | sniper         |   0.017 |   2100.000 |             2.417 |            72.414 |
+| Rezonans (push)              | spider         |   0.033 |   1650.000 |             2.433 |           113.014 |
+| Rezonans (push)              | spotter        |   0.033 |   1140.000 |             2.433 |            78.082 |
+| Rezonans (push)              | swarmNest      |   0.033 |   1260.000 |             2.433 |            86.301 |
+| Rezonans (push)              | tunnelRat      |   0.017 |   1560.000 |             2.417 |            53.793 |
+| Rezonans (push)              | turret         |   0.617 |    113.514 |             5.417 |            64.615 |
+| Rezonans (push)              | warden         |   0.033 |   1350.000 |             2.433 |            92.466 |
 | Fala uderzeniowa (shockwave) | absorber       |   4.350 |     14.713 |            47.550 |             6.730 |
 | Fala uderzeniowa (shockwave) | assaulter      |   1.550 |     38.710 |            29.567 |            10.147 |
 | Fala uderzeniowa (shockwave) | bastion        |   4.350 |     16.092 |            47.550 |             7.361 |
@@ -2300,17 +2301,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Błyskawica (chain)                       | securityChief   |  15.783 |     57.022 | 1 (0.000) → 2 (1.683) → 3 (6.183)    |
 | Błyskawica (chain)                       | twin            |  39.783 |     40.218 | 1 (0.000) → 2 (2.933) → 3 (20.583)   |
 | Błyskawica (chain)                       | twin_echo       |   2.100 |    180.952 | 1 (0.000)                            |
-| Pchnięcie Rezonansu (push)               | goliat          |  84.633 |     17.133 | 1 (0.000) → 2 (17.433) → 3 (51.033)  |
-| Pchnięcie Rezonansu (push)               | infernex        |  89.433 |     16.772 | 1 (0.000) → 2 (17.433) → 3 (53.433)  |
-| Pchnięcie Rezonansu (push)               | kane            | 113.433 |     14.987 | 1 (0.000) → 2 (27.033) → 3 (70.233)  |
-| Pchnięcie Rezonansu (push)               | lind            |       ∞ |     14.389 | 1 (0.000) → 2 (53.433) → 3 (127.833) |
-| Pchnięcie Rezonansu (push)               | orbisDirector   |  32.033 |     22.477 | 1 (0.000) → 2 (4.217) → 3 (22.233)   |
-| Pchnięcie Rezonansu (push)               | orbisStrikeLead |  30.833 |     22.216 | 1 (0.000)                            |
-| Pchnięcie Rezonansu (push)               | paragon         |  55.433 |     19.844 | 1 (0.000) → 2 (7.833) → 3 (31.433)   |
-| Pchnięcie Rezonansu (push)               | scrapMech       |  65.433 |     19.868 | 1 (0.000) → 2 (12.633) → 3 (39.033)  |
-| Pchnięcie Rezonansu (push)               | securityChief   |  60.633 |     14.843 | 1 (0.000) → 2 (4.817) → 3 (27.033)   |
-| Pchnięcie Rezonansu (push)               | twin            |  99.033 |     16.156 | 1 (0.000) → 2 (22.233) → 3 (60.633)  |
-| Pchnięcie Rezonansu (push)               | twin_echo       |   7.833 |     48.511 | 1 (0.000)                            |
+| Rezonans (push)                          | goliat          |  84.633 |     17.133 | 1 (0.000) → 2 (17.433) → 3 (51.033)  |
+| Rezonans (push)                          | infernex        |  89.433 |     16.772 | 1 (0.000) → 2 (17.433) → 3 (53.433)  |
+| Rezonans (push)                          | kane            | 113.433 |     14.987 | 1 (0.000) → 2 (27.033) → 3 (70.233)  |
+| Rezonans (push)                          | lind            |       ∞ |     14.389 | 1 (0.000) → 2 (53.433) → 3 (127.833) |
+| Rezonans (push)                          | orbisDirector   |  32.033 |     22.477 | 1 (0.000) → 2 (4.217) → 3 (22.233)   |
+| Rezonans (push)                          | orbisStrikeLead |  30.833 |     22.216 | 1 (0.000)                            |
+| Rezonans (push)                          | paragon         |  55.433 |     19.844 | 1 (0.000) → 2 (7.833) → 3 (31.433)   |
+| Rezonans (push)                          | scrapMech       |  65.433 |     19.868 | 1 (0.000) → 2 (12.633) → 3 (39.033)  |
+| Rezonans (push)                          | securityChief   |  60.633 |     14.843 | 1 (0.000) → 2 (4.817) → 3 (27.033)   |
+| Rezonans (push)                          | twin            |  99.033 |     16.156 | 1 (0.000) → 2 (22.233) → 3 (60.633)  |
+| Rezonans (push)                          | twin_echo       |   7.833 |     48.511 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | goliat          |       ∞ |      2.917 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | infernex        |       ∞ |      2.917 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | kane            |       ∞ |      2.667 | 1 (0.000)                            |
@@ -2619,17 +2620,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Błyskawica (chain)                       | securityChief   |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | twin            |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | twin_echo       |       ∞ |      0.000 | 1 (0.000)                            |
-| Pchnięcie Rezonansu (push)               | goliat          |  41.433 |     34.996 | 1 (0.000) → 2 (4.233) → 3 (22.233)   |
-| Pchnięcie Rezonansu (push)               | infernex        |  41.450 |     36.188 | 1 (0.000) → 2 (4.233) → 3 (22.250)   |
-| Pchnięcie Rezonansu (push)               | kane            |  51.050 |     33.301 | 1 (0.000) → 2 (7.850) → 3 (29.450)   |
-| Pchnięcie Rezonansu (push)               | lind            |  79.850 |     32.561 | 1 (0.000) → 2 (15.033) → 3 (51.033)  |
-| Pchnięcie Rezonansu (push)               | orbisDirector   |  15.033 |     47.894 | 1 (0.000) → 2 (1.833) → 3 (7.000)    |
-| Pchnięcie Rezonansu (push)               | orbisStrikeLead |   9.233 |     74.188 | 1 (0.000)                            |
-| Pchnięcie Rezonansu (push)               | paragon         |  27.033 |     40.691 | 1 (0.000) → 2 (3.033) → 3 (12.650)   |
-| Pchnięcie Rezonansu (push)               | scrapMech       |  31.833 |     40.838 | 1 (0.000) → 2 (3.617) → 3 (17.433)   |
-| Pchnięcie Rezonansu (push)               | securityChief   |  22.233 |     40.480 | 1 (0.000) → 2 (2.433) → 3 (7.850)    |
-| Pchnięcie Rezonansu (push)               | twin            |  53.433 |     29.944 | 1 (0.000) → 2 (5.417) → 3 (31.833)   |
-| Pchnięcie Rezonansu (push)               | twin_echo       |   3.033 |    125.275 | 1 (0.000)                            |
+| Rezonans (push)                          | goliat          |  41.433 |     34.996 | 1 (0.000) → 2 (4.233) → 3 (22.233)   |
+| Rezonans (push)                          | infernex        |  41.450 |     36.188 | 1 (0.000) → 2 (4.233) → 3 (22.250)   |
+| Rezonans (push)                          | kane            |  51.050 |     33.301 | 1 (0.000) → 2 (7.850) → 3 (29.450)   |
+| Rezonans (push)                          | lind            |  79.850 |     32.561 | 1 (0.000) → 2 (15.033) → 3 (51.033)  |
+| Rezonans (push)                          | orbisDirector   |  15.033 |     47.894 | 1 (0.000) → 2 (1.833) → 3 (7.000)    |
+| Rezonans (push)                          | orbisStrikeLead |   9.233 |     74.188 | 1 (0.000)                            |
+| Rezonans (push)                          | paragon         |  27.033 |     40.691 | 1 (0.000) → 2 (3.033) → 3 (12.650)   |
+| Rezonans (push)                          | scrapMech       |  31.833 |     40.838 | 1 (0.000) → 2 (3.617) → 3 (17.433)   |
+| Rezonans (push)                          | securityChief   |  22.233 |     40.480 | 1 (0.000) → 2 (2.433) → 3 (7.850)    |
+| Rezonans (push)                          | twin            |  53.433 |     29.944 | 1 (0.000) → 2 (5.417) → 3 (31.833)   |
+| Rezonans (push)                          | twin_echo       |   3.033 |    125.275 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | goliat          |       ∞ |      8.596 | 1 (0.000) → 2 (54.767) → 3 (112.367) |
 | Fala uderzeniowa (shockwave)             | infernex        |       ∞ |      8.625 | 1 (0.000) → 2 (54.767) → 3 (115.967) |
 | Fala uderzeniowa (shockwave)             | kane            |       ∞ |      8.067 | 1 (0.000) → 2 (69.150)               |
@@ -2676,13 +2677,13 @@ Symulacja 5 typowych runów nowego gracza na Poziomie zagrożenia 0 (`src/balanc
 
 Model runu: stała ścieżka przez sektor Kurogane Arms (warstwy: walka, walka, walka, elita, sklep, elita, odpoczynek, boss). `roomsCleared` to wszystkie ukończone węzły (tak liczy `RunManager`: także sklep i odpoczynek, a przy zwycięstwie boss), więc śmierć w warstwie L daje L − 1 pokoi, a zwycięstwo 8. `elitesCleared`: 0, 1, 1, 2. Zabójstwa: 6 na pokój walki, 10 na elitę, boss 1 + 4 pomocników. `elapsedS`: suma `expectedDurationS` ukończonych pokoi. Po każdym runie gracz kupuje zachłannie talenty (najtańszy dostępny węzeł, remis: id) za wszystkie wolne punkty oraz odblokowania (najtańsze dostępne), dopóki go stać.
 
-| Run                    | Pokoje | Elity | Zabójstwa | Czas (s) |  XP | NOX | Poziom po runie | Talenty kupione | Zakupy w warsztacie     | NOX po zakupach |
-| ---------------------- | -----: | ----: | --------: | -------: | --: | --: | --------------: | --------------: | ----------------------- | --------------: |
-| 1. Śmierć w warstwie 3 |      2 |     0 |        12 |      300 |  50 |  22 |               2 |               1 | —                       |              22 |
-| 2. Śmierć w warstwie 5 |      4 |     1 |        28 |      660 | 140 |  58 |               3 |               1 | weapon:rifle            |              48 |
-| 3. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 | 163 |               5 |               2 | weapon:ar19, power:grab |              67 |
-| 4. Śmierć w warstwie 6 |      5 |     1 |        28 |      720 | 165 |  63 |               6 |               1 | weapon:ak94             |              34 |
-| 5. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 | 163 |               7 |               1 | power:shockwave         |              97 |
+| Run                    | Pokoje | Elity | Zabójstwa | Czas (s) |  XP | NOX | Poziom po runie | Talenty kupione | Zakupy w warsztacie      | NOX po zakupach |
+| ---------------------- | -----: | ----: | --------: | -------: | --: | --: | --------------: | --------------: | ------------------------ | --------------: |
+| 1. Śmierć w warstwie 3 |      2 |     0 |        12 |      300 |  50 |  22 |               2 |               1 | —                        |              22 |
+| 2. Śmierć w warstwie 5 |      4 |     1 |        28 |      660 | 140 |  58 |               3 |               1 | weapon:rifle             |              48 |
+| 3. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 | 163 |               5 |               2 | weapon:ar19, weapon:ak94 |              51 |
+| 4. Śmierć w warstwie 6 |      5 |     1 |        28 |      720 | 165 |  63 |               6 |               1 | weapon:scatter           |              14 |
+| 5. Zwycięstwo          |      8 |     2 |        43 |     1275 | 330 | 163 |               7 |               1 | weapon:augA9             |              57 |
 
 Nagrody za typowe zwycięstwo i śmierć w warstwie 5 na Poziomach zagrożenia 0–3 (zwycięstwo dolicza `victoryData` poza `rewardMult`):
 

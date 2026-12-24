@@ -313,9 +313,13 @@ RoomScene korzysta z tego samego gestu mocy, zamiany i kołysania co Arena.
 | ---------------------------------------------------- | ------------------------------------------------------------------------- |
 | `swapS`, `swapBufferS`                               | Dotychczasowe zegary symulacji, 0,24 / 0,4 s                              |
 | `swapDropM`, `swapAngle`                             | Opad i pochylenie przy zamianie, 0,8 m / −0,8 rad                         |
-| `castS`, `castOutFraction`, `castGlow`               | Gest 0,35 s, szczyt przy 22% czasu, przyrost jasności ×3                  |
+| `castS`, `castGlow`                                  | Bazowy czas gestu 0,35 s, przyrost jasności ×3                            |
 | `swayAmount`, `swayMax`, `swayReturn`                | Reakcja na obrót, limit w radianach, sztywność powrotu                    |
 | `bobAmount`, `bobFrequency`, `bobSpeed`, `bobReturn` | Amplituda w m, faza na metr ruchu, prędkość pełnej amplitudy, wygładzanie |
+
+Każdy spell ma własny gest lewej ręki w `src/data/hands/spellGestures.json` (`src/render/spellGestures.ts`):
+zamach i wyrzut z pozycją, obrotem i pozą palców, mnożnik czasu `scale` oraz fazy `windEnd`, `outAt`,
+`holdUntil`. `sustain` trzyma rękę wyciągniętą, dopóki Chwyt trzyma cel. Moc bez wpisu dostaje gest `push`.
 
 Spoczynkowa pozycja ostrza i jego chwyt są w `src/data/hands/bladeGrip.json`.
 Pozostałe pozy walki są na górze `fppBlade.ts`, pozy broni i wolnej dłoni

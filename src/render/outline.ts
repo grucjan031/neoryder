@@ -733,11 +733,21 @@ function disableCulling(scene: Scene): () => void {
   };
 }
 
+/** Ukryte obiekty, które rozgrzewka ma raz pokazać: modele wrogów i pule efektów. */
+function warmUpSamples(scene: Scene): Object3D[] {
+  const samples: Object3D[] = [];
+  scene.traverse((object) => {
+    if (object.userData.warmUpOnly === true) samples.push(object);
+  });
+  return samples;
+}
+
 /** Na czas rozgrzewki próbek: rysują się tylko one i światła, reszta sceny traci warstwy. */
 function showOnly(scene: Scene, samples: readonly Object3D[]): () => void {
+  const shown = new Set(samples);
   const hidden = new Map<Object3D, number>();
   const visit = (object: Object3D): void => {
-    if (samples.includes(object)) return;
+    if (shown.has(object)) return;
     if (!('isLight' in object)) {
       hidden.set(object, object.layers.mask);
       object.layers.mask = 0;
@@ -1309,22 +1319,23 @@ export class StylePipeline {
         pending.push(renderer.compileAsync(target, viewCamera));
       };
       const restoreScene = disableCulling(scene);
+      // Kompilacja niczego nie rysuje, a maski i przebieg normalnych pomijają ukryte obiekty.
+      const samples = warmUpSamples(scene);
+      for (const sample of samples) sample.visible = true;
       this.warming = true;
       try {
         this.render(scene, camera, 0);
       } finally {
         this.warming = false;
         renderer.render = draw;
+        for (const sample of samples) sample.visible = false;
         restoreScene();
       }
       await Promise.all(pending);
     }
     await texturesSettled();
     if (cancelled()) return;
-    const samples: Object3D[] = [];
-    scene.traverse((object) => {
-      if (object.userData.warmUpOnly === true) samples.push(object);
-    });
+    const samples = warmUpSamples(scene);
     const restoreScene = disableCulling(scene);
     try {
       this.render(scene, camera, 0);
@@ -1338,7 +1349,8 @@ export class StylePipeline {
       }
     } finally {
       for (const sample of samples) {
-        // Próbek nikt już nie narysuje; pozy kości na karcie są tylko dla żywych postaci.
+        delete sample.userData.warmUpOnly;
+        // Pozy kości na karcie są tylko dla żywych postaci; użyta próbka policzy je od nowa.
         sample.traverse((node) => {
           if (node instanceof SkinnedMesh) node.skeleton.dispose();
         });

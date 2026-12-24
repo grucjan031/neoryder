@@ -1,0 +1,15 @@
+{
+  "name": "Stun",
+  "summary": "A cone-shaped impulse that shuts enemies down for a few seconds.",
+  "levels": [
+    {
+      "description": "Stuns for 2.2 s in a 70° cone up to 9 m. Bosses stagger for 0.5 s."
+    },
+    {
+      "description": "11 m range and a 2.8 s stun. Enemies hit are exposed and take 15% more damage for 5 s."
+    },
+    {
+      "description": "13 m range and a 3.2 s stun. Each enemy then discharges into its neighbours: 18 damage and a 1 s stun within 3.5 m."
+    }
+  ]
+}

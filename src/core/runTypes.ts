@@ -1,3 +1,4 @@
+import type { PowerLevels } from '../combat/powers/powerSchema';
 import type { ModeId } from '../world/modeSchema';
 import type { Rng } from './rng';
 import type { Loadout } from '../progression/loadout';
@@ -53,6 +54,8 @@ export interface RunState {
   loadout: Loadout;
   /** Id talentów zamrożone na start runu. */
   talents: string[];
+  /** Poziomy spelli zamrożone na start runu; brak = wszystkie 1. */
+  powerLevels?: PowerLevels;
   /** Poziom zagrożenia zamrożony na start runu (0 = F3). */
   threatLevel: number;
   startedAtMs: number;

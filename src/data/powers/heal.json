@@ -1,0 +1,86 @@
+{
+  "id": "heal",
+  "name": "Leczenie",
+  "summary": "Zamyka rany od razu i jeszcze przez chwilę. Odnawia się tylko w walce.",
+  "icon": "powers/heal",
+  "kind": "heal",
+  "cost": 50,
+  "cooldownS": 24,
+  "instant": 18,
+  "overTime": 17,
+  "durationS": 5,
+  "combatWindowS": 6,
+  "tags": ["#power", "#spell"],
+  "levels": [
+    {
+      "description": "18 zdrowia od razu i 17 w ciągu 5 s. Odnowienie biegnie tylko podczas walki.",
+      "patches": []
+    },
+    {
+      "description": "25 zdrowia od razu i 20 w ciągu 5 s. Zdejmuje negatywne efekty, a sojusznicy w promieniu 7 m dostają połowę leczenia.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "instant",
+          "value": 7
+        },
+        {
+          "op": "add",
+          "path": "overTime",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "path": "cleanse",
+          "value": true
+        },
+        {
+          "op": "set",
+          "path": "allies",
+          "value": {
+            "radiusM": 7,
+            "fraction": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "description": "32 zdrowia od razu i 28 w ciągu 5 s. Każde uderzenie serca odpycha wrogów w promieniu 4 m i zadaje im 12 obrażeń.",
+      "patches": [
+        {
+          "op": "add",
+          "path": "instant",
+          "value": 14
+        },
+        {
+          "op": "add",
+          "path": "overTime",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "path": "cleanse",
+          "value": true
+        },
+        {
+          "op": "set",
+          "path": "allies",
+          "value": {
+            "radiusM": 7,
+            "fraction": 0.5
+          }
+        },
+        {
+          "op": "set",
+          "path": "pulse",
+          "value": {
+            "radiusM": 4,
+            "damage": 12,
+            "knockback": 9,
+            "intervalS": 1
+          }
+        }
+      ]
+    }
+  ]
+}

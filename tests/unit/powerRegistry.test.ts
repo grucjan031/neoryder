@@ -81,10 +81,21 @@ describe('rejestr mocy', () => {
     expect([...powerDefinitions.keys()].sort()).toEqual([
       'barrier',
       'chain',
+      'fireball',
       'focus',
       'grab',
+      'gravityWell',
+      'heal',
+      'phaseStep',
       'push',
+      'quantumAllies',
       'shockwave',
+      'soulBind',
+      'spectralArmor',
+      'spectralDaggers',
+      'spectralWolf',
+      'stun',
+      'timeRewind',
     ]);
     expect(powerDefinitions.get('push')).toEqual(pushData);
     expect(powerDefinitions.get('shockwave')).toEqual(shockwaveData);

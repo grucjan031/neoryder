@@ -87,7 +87,6 @@ describe('dane osiągnięć (S4b-01)', () => {
       'blade:staffBlade': 'taniec-ostrza',
       'module:stickyCharge': 'mistrz-emp',
       'weapon:crossbow': 'droga-strzelca',
-      'power:focus': 'glos-rezonansu',
       'module:superconductor': 'reka-strzelca',
       'module:overloadCell': 'rezonator',
       'module:stunCell': 'egzekutor',

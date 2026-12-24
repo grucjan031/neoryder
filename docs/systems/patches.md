@@ -35,6 +35,8 @@ Talenty zmieniają działanie broni, mocy i ostrzy przez **łatki danych** stoso
 6. Błąd ma postać `${label}: łatka ${target} ${op} ${path}: powód`. Błąd łatki to błąd danych wykryty testem, nie cicha zmiana.
 7. Wartości z `tuning.ts` (okno parowania, hitstop) nie są łatkowane.
 
+Poziom spella to też łatki (`levels[n].patches` w pliku mocy), stosowane jako pierwsze: `resolveLoadout(loadout, patches, powerLevels)`.
+
 ## resolveLoadout
 
 `resolveLoadout(loadout, patches)` zwraca `ResolvedLoadout { loadout, blade, weapons, powers }`: definicje z globalnych map w kolejności ekwipunku plus łatki. Łatki na przedmioty spoza ekwipunku są pomijane (talent może łatać broń, której gracz nie ma w tym runie). Nieznany prefiks celu jest błędem nawet dla przedmiotu spoza ekwipunku. Nieznane id w ekwipunku daje `Nieznany ekwipunek: <id>`. W `resolveLoadout` label błędu to cel łatki (np. `power:chain`).

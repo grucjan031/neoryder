@@ -1,11 +1,22 @@
 {
   "powers": {
-    "barrier": "Deflects shots in a 160° arc for 2 s. Costs 20 energy plus 5 per deflection. Cooldown 4 s.",
+    "barrier": "A 2.4 m dome absorbs enemy shots for 3.5 s while you fire out freely. Costs 30 energy. Cooldown 11 s.",
     "chain": "Deals 60 damage at up to 14 m. Jumps three times within 5 m, losing 25% damage per jump. Overload lasts 4 s. Costs 10 energy. Cooldown 0.4 s.",
     "focus": "Slows the world to 30% speed for up to 3 s. Costs 20 energy plus 15/s. Cooldown 4 s.",
     "grab": "Hold up to 100 kg within 12 m for up to 5 s. Throw for 35 impact damage. Costs 20 energy plus 12/s. Cooldown 1.5 s.",
     "push": "Push enemies in a 70° cone up to 7 m for 35 damage, plus 30 on wall impact. Costs 10 energy. Cooldown 0.6 s.",
-    "shockwave": "Push enemies within 4 m for 10 damage, plus 20 on wall impact. Costs 40 energy. Cooldown 1.5 s."
+    "shockwave": "Push enemies within 4 m for 10 damage, plus 20 on wall impact. Costs 40 energy. Cooldown 1.5 s.",
+    "fireball": "Deals 25 on hit and 45 within 3 m, then burns for 4 s. Costs 25 energy. Cooldown 3 s.",
+    "timeRewind": "Rewinds you 3 s, restores up to 40 lost health and hits enemies for 45. Costs 40 energy. Cooldown 16 s.",
+    "heal": "Restores 18 health at once and 17 over 5 s. Recharges only in combat. Costs 50 energy. Cooldown 24 s.",
+    "quantumAllies": "3 Resonants charge your enemies for 3 s, dealing 32 per strike. Costs 55 energy. Cooldown 20 s.",
+    "stun": "Stuns for 2.2 s in a 70° cone up to 9 m; bosses for 0.5 s. Costs 30 energy. Cooldown 8 s.",
+    "spectralArmor": "Take 50% less damage for 5 s. Costs 30 energy. Cooldown 14 s.",
+    "spectralDaggers": "Throws 5 daggers for 13 damage each; every hit bleeds for 4 s. Costs 18 energy. Cooldown 2 s.",
+    "spectralWolf": "An invulnerable wolf hunts for 8 s; each leap deals 34 damage. Costs 50 energy. Cooldown 24 s.",
+    "gravityWell": "Pulls in enemies within 5 m for 2.6 s and deals 22 damage per second. Costs 45 energy. Cooldown 13 s.",
+    "phaseStep": "Blinks you 7 m; the exit wave deals 22 damage. Costs 20 energy. Cooldown 4 s.",
+    "soulBind": "Links up to 3 enemies for 6 s; each takes 40% of the others' damage. Costs 30 energy. Cooldown 12 s."
   },
   "synergies": {
     "stormBringer": "Gunner and Resonance styles. Electrical hits arc to another target within 6 m for full hit damage once per second.",
@@ -36,6 +47,7 @@
     "overload": "Each stack increases damage taken by 25%. At three stacks, discharge to stun for 1.5 s and deal 12 damage to other targets within 4 m.",
     "jammed": "Prevents new Resonance casts. Active powers continue. Duration depends on the source.",
     "stunned": "Interrupts the enemy and prevents further attacks while active. Duration depends on the source.",
-    "slowed": "Movement ×0.65 and 1 damage every 0.25 s while in syringe mist. Leave the cloud to clear it."
+    "slowed": "Movement ×0.65 and 1 damage every 0.25 s while in syringe mist. Leave the cloud to clear it.",
+    "bleeding": "Deals 1.5 damage every 0.5 s per stack, up to 5 stacks."
   }
 }

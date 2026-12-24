@@ -93,6 +93,8 @@ import {
   weaponLoadoutIssue,
 } from '../combat/weapons/weaponSlots';
 import type { TalentPerk } from './talentSchema';
+import type { PowerLevel, PowerLevels } from '../combat/powers/powerSchema';
+import { nextPowerPrice, powerShop, type PowerShopEntry } from './powerShop';
 
 import {
   skinDefinitions,
@@ -215,6 +217,8 @@ export interface MetaRules {
   threat: readonly ThreatLevel[];
   /** Definicje osiągnięć; brak = dane gry (`achievements.json`). */
   achievements?: ReadonlyMap<string, AchievementDefinition>;
+  /** Cennik spelli; brak = dane gry (`powerShop.json`). */
+  powers?: ReadonlyMap<string, PowerShopEntry>;
 }
 
 export const defaultMetaRules: MetaRules = {
@@ -275,6 +279,7 @@ export class MetaManager {
     for (const id of this.current.achievements.unlocked)
       this.grantItems(this.achievementRules.get(id));
     this.repairWeapons();
+    this.repairPowers();
     const skins = this.current.loadout.skins ?? {};
     this.current.loadout.skins = Object.fromEntries(
       Object.entries(skins).filter(([weapon, id]) =>
@@ -439,8 +444,74 @@ export class MetaManager {
       .filter((id) => weaponCategoryOf(id) !== undefined);
   }
 
+  /** Dwa sloty mocy ma każdy; trzeci daje perk `thirdPower` z drzewka Rezonansu. */
   get powerSlots(): number {
-    return 1 + (this.isUnlocked('slot:power2') ? 1 : 0);
+    return 2 + (this.hasPerk('thirdPower') ? 1 : 0);
+  }
+
+  /** Po utracie perka (reset talentów, stary zapis) nadmiarowe moce wypadają z ekwipunku. */
+  private repairPowers(): void {
+    const { loadout } = this.current;
+    if (loadout.powers.length > this.powerSlots)
+      loadout.powers = loadout.powers.slice(0, this.powerSlots);
+  }
+
+  private powerOffer(id: string): PowerShopEntry {
+    const entry = (this.rules.powers ?? powerShop).get(id);
+    if (!entry) throw new Error(format(copy.unknownUnlock, { id }));
+    return entry;
+  }
+
+  /** Poziom posiadanego spella; 0, gdy gracz go nie ma. */
+  powerLevel(id: string): PowerLevel | 0 {
+    if (!this.isUnlocked(`power:${id}`)) return 0;
+    return this.current.powerLevels?.[id] ?? 1;
+  }
+
+  /** Poziomy mocy z ekwipunku, zamrażane na starcie runu i misji. */
+  runPowerLevels(): PowerLevels {
+    return Object.fromEntries(
+      this.current.loadout.powers.map((id) => [id, this.powerLevel(id) || 1]),
+    );
+  }
+
+  private payForPower(id: string): void {
+    const offer = nextPowerPrice(this.powerOffer(id), this.powerLevel(id));
+    if (!offer) throw new Error(copy.powerMaxed);
+    if (this.level < offer.minLevel)
+      throw new Error(format(copy.level, { n: offer.minLevel }));
+    if (this.current.data < offer.price) throw new Error(copy.data);
+    this.current.data -= offer.price;
+  }
+
+  buyPower(id: string): void {
+    this.powerOffer(id);
+    if (this.isUnlocked(`power:${id}`)) throw new Error(copy.unlocked);
+    this.payForPower(id);
+    this.current.unlocks.push(`power:${id}`);
+    this.events?.emit('unlock_purchased', { id: `power:${id}` });
+    this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
+  }
+
+  /** Ulepsza posiadany spell o jeden poziom i zwraca nowy poziom. */
+  upgradePower(id: string): PowerLevel {
+    this.powerOffer(id);
+    const owned = this.powerLevel(id);
+    if (owned === 0) throw new Error(copy.purchase);
+    this.payForPower(id);
+    const level = owned === 1 ? 2 : 3;
+    (this.current.powerLevels ??= {})[id] = level;
+    this.events?.emit('power_upgraded', { power: id, level });
+    this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
+    return level;
+  }
+
+  /** Debug: spell na wskazanym poziomie bez opłaty i bez warunków. */
+  debugSetPowerLevel(id: string, level: PowerLevel): void {
+    this.powerOffer(id);
+    if (!this.isUnlocked(`power:${id}`))
+      this.current.unlocks.push(`power:${id}`);
+    (this.current.powerLevels ??= {})[id] = level;
   }
 
   get moduleSlotsPerWeapon(): number {
@@ -633,6 +704,7 @@ export class MetaManager {
     return {
       loadout: this.loadout(),
       talents: [...this.current.talents],
+      powerLevels: this.runPowerLevels(),
       implants: [] as string[],
       threatLevel: this.current.threat.selected,
     };
@@ -1060,6 +1132,7 @@ export class MetaManager {
     const choice = {
       ...saved.loadout,
       weapons,
+      powers: saved.loadout.powers.slice(0, this.powerSlots),
       modules: Object.fromEntries(
         Object.entries(saved.loadout.modules).filter(([id]) =>
           weapons.includes(id),
@@ -1070,7 +1143,6 @@ export class MetaManager {
       `blade:${choice.blade}`,
       ...choice.weapons.map((id) => `weapon:${id}`),
       ...choice.powers.map((id) => `power:${id}`),
-      ...choice.powers.slice(1).map((_, i) => `slot:power${i + 2}`),
       ...Object.values(choice.cores ?? {}).map((id) => `core:${id}`),
       ...Object.values(choice.skins).map((id) => `skin:${id}`),
       ...Object.values(choice.modules)
@@ -1241,6 +1313,7 @@ export class MetaManager {
   resetTalents(): void {
     this.current.talents = [];
     this.repairWeapons();
+    this.repairPowers();
     this.events?.emit('talents_changed', { talents: [] });
   }
 
@@ -1312,6 +1385,9 @@ export class MetaManager {
         .filter((weapon) => weapon.source === 'drop')
         .map((weapon) => `weapon:${weapon.id}`),
       ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
+      ...[...(this.rules.powers ?? powerShop).keys()].map(
+        (id) => `power:${id}`,
+      ),
     ];
     for (const id of unpriced)
       if (!this.isUnlocked(id)) this.current.unlocks.push(id);

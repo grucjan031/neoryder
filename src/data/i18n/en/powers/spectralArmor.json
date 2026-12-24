@@ -1,0 +1,15 @@
+{
+  "name": "Spectral Armor",
+  "summary": "For a few seconds spectral plates take the blows for you.",
+  "levels": [
+    {
+      "description": "Take 50% less damage for 5 s."
+    },
+    {
+      "description": "Lasts 6 s and absorbs 60%. Anyone who hits you in melee takes 25 damage."
+    },
+    {
+      "description": "Lasts 7 s and absorbs 65%. A lethal blow leaves you at 1 health and the armor shatters for 60 damage."
+    }
+  ]
+}

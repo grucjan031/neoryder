@@ -74,6 +74,8 @@ wskaźnik. Istniejąca reguła audio `power_denied` obsługuje nową odmowę.
 | `overload` (Przeciążenie) | tag `#elektrycznosc`; +25% otrzymywanych obrażeń na stos (1 stos +25%, 2 stosy +50%), 3 stosy; przy 3: ogłuszenie 1,5 s (`stunned`) i wyładowanie 12 `#elektrycznosc` w promieniu 4 m (przy śmierci gracza `cause = 'overload'`). |
 | `stunned` (Ogłuszenie)    | 1 stos, bez tików. Wróg nie atakuje (`STUNNED`). Nałożenie na już ogłuszonego odświeża dłuższy z czasów. Ostrze odczytuje go jako gotowość do wykończenia (`melee.md`).                                                           |
 
+`bleeding` (Krwawienie, tag `#bleeding`): 1,5 obrażenia co 0,5 s na stos, najwyżej 5 stosów. Czas nakłada źródło: Widmowe sztylety i wilk od poziomu 2. Obraz: krople widmowej krwi z `SpellFx`.
+
 ## Wrogowie
 
 `EnemyDependencies.statuses?: StatusQuery`. Szturmowiec i Strzelec traktują

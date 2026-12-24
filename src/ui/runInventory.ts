@@ -1,6 +1,7 @@
 import { setInputHint } from './inputGlyphs';
 import { z } from 'zod';
 import { powerDefinitions } from '../combat/powers/registry';
+import type { PowerLevels } from '../combat/powers/powerSchema';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import type { GameContext } from '../core/context';
 import type { InputSnapshot } from '../core/input';
@@ -15,6 +16,8 @@ import bladeText from '../data/ui/buildSelect.pl.json';
 import textData from '../data/ui/inventory.pl.json';
 import './runScreens.css';
 import { createRunPanel } from './runPanel';
+import { getLanguage } from '../core/i18n';
+import { createPowerIcon } from './powerIcon';
 import { uiButton } from './components/button';
 import { playUiSound } from '../audio/uiSounds';
 
@@ -34,6 +37,8 @@ const text = z
     synergies: z.string(),
     noSynergies: z.string(),
     powers: z.string(),
+    powerLevel: z.string(),
+    powerStats: z.string(),
     weapons: z.string(),
     noModules: z.string(),
     blade: z.string(),
@@ -54,6 +59,8 @@ export interface InventoryEntry {
   description: string;
   rarity?: Rarity;
   tags?: string[];
+  /** Moc: id do ikony i jej poziom. */
+  power?: { id: string; level: number };
 }
 
 export interface RunInventoryView {
@@ -83,6 +90,7 @@ export function buildRunInventoryView(
     loadout: Loadout;
     implants?: readonly string[];
     credits?: number;
+    powerLevels?: PowerLevels;
   },
   definitions: ReadonlyMap<string, ImplantDefinition> = implantDefinitions,
 ): RunInventoryView {
@@ -100,7 +108,6 @@ export function buildRunInventoryView(
     ...(source.implants ?? []).flatMap((id) => definitions.get(id)?.tags ?? []),
   ];
   const synergyText = descriptionData.synergies as Descriptions;
-  const powerText = descriptionData.powers as Descriptions;
   const modules = source.loadout.modules ?? {};
   const blade = bladeText.blade.options.find(
     (option) => option.id === source.loadout.blade,
@@ -114,10 +121,22 @@ export function buildRunInventoryView(
         name: def.name,
         description: synergyText[def.id] ?? text.noDescription,
       })),
-    powers: source.loadout.powers.map((id) => ({
-      name: powerDefinitions.get(id)?.name ?? id,
-      description: powerText[id] ?? text.noDescription,
-    })),
+    powers: source.loadout.powers.map((id): InventoryEntry => {
+      const def = powerDefinitions.get(id);
+      const level = source.powerLevels?.[id] ?? 1;
+      return {
+        name: def?.name ?? id,
+        description: def?.levels
+          ? `${def.levels[level - 1]!.description} ${text.powerStats
+              .replace('{cost}', def.cost.toLocaleString(getLanguage()))
+              .replace(
+                '{cooldown}',
+                def.cooldownS.toLocaleString(getLanguage()),
+              )}`
+          : text.noDescription,
+        power: { id, level },
+      };
+    }),
     weapons: source.loadout.weapons.map((id) => ({
       name: weaponDefinitions.get(id)?.name ?? id,
       modules: (modules[id] ?? []).map((moduleId) => {
@@ -134,7 +153,7 @@ export function buildRunInventoryView(
 
 export type RunInventoryState = Pick<
   RunState,
-  'loadout' | 'implants' | 'credits'
+  'loadout' | 'implants' | 'credits' | 'powerLevels'
 >;
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -289,6 +308,18 @@ export class RunInventoryMenu {
               text.rarities[entry.rarity],
             ),
           );
+        if (entry.power) {
+          li.classList.add('run-inventory__item--power');
+          li.dataset.power = entry.power.id;
+          li.append(createPowerIcon(entry.power.id, 'run-inventory__icon'));
+          head.append(
+            element(
+              'span',
+              'run-inventory__rarity',
+              text.powerLevel.replace('{n}', String(entry.power.level)),
+            ),
+          );
+        }
         li.append(head, element('p', undefined, entry.description));
         ul.append(li);
       }

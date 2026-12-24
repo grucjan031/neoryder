@@ -303,42 +303,6 @@
     "requiresAchievement": "mistrz-emp"
   },
   {
-    "id": "power:grab",
-    "cost": {
-      "data": 80
-    },
-    "minLevel": 1
-  },
-  {
-    "id": "power:shockwave",
-    "cost": {
-      "data": 100
-    },
-    "minLevel": 2
-  },
-  {
-    "id": "power:chain",
-    "cost": {
-      "data": 140
-    },
-    "minLevel": 3
-  },
-  {
-    "id": "power:barrier",
-    "cost": {
-      "data": 160
-    },
-    "minLevel": 4
-  },
-  {
-    "id": "power:focus",
-    "cost": {
-      "data": 300
-    },
-    "minLevel": 5,
-    "requiresAchievement": "glos-rezonansu"
-  },
-  {
     "id": "blade:twinBlades",
     "cost": {
       "data": 200
@@ -352,13 +316,6 @@
     },
     "minLevel": 6,
     "requiresAchievement": "taniec-ostrza"
-  },
-  {
-    "id": "slot:power2",
-    "cost": {
-      "data": 200
-    },
-    "minLevel": 3
   },
   {
     "id": "skin:nocny-karbon",
