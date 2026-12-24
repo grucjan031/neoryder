@@ -14,14 +14,14 @@ Zakaz nazw chronionych z `AGENTS.md` obowiązuje bez zmian.
 
 ## Kolejka
 
-| Etap | Zadania (równolegle najwyżej 3)                                                             |
-| ---- | ------------------------------------------------------------------------------------------- |
-| 1    | A: silnik spelli i 3 poziomy · B: wieżyczki na kołach i minimapa · C: wydajność             |
-| 2    | D: talenty w trzech zakładkach · E: mentor w kryjówce, teksty wg poziomu, klimat · F: run31 |
-| 3    | G: run32 · H: run33 · I: balans (po A, B i D)                                               |
-| 4    | Pula run1–run33, dopracowanie całości, pełne testy, przegląd, poprawki                      |
+| Etap | Zadania (równolegle najwyżej 3)                                                      |
+| ---- | ------------------------------------------------------------------------------------ |
+| 1    | A: silnik spelli i 3 poziomy · B: wieżyczki na kołach i minimapa · C: wydajność      |
+| 2    | D: talenty w trzech zakładkach · E: mentor w kryjówce i teksty wg poziomu · F: run31 |
+| 3    | J: wielka rozbudowa kryjówki (po E) · G: run32 · I: balans (po A, B i D)             |
+| 4    | H: run33 · pula run1–run33 · dopracowanie całości, pełne testy, przegląd, poprawki   |
 
-Tekstury i obrazki: Codex (tylko do tego), sekwencyjnie, zleca zarządca.
+Obrazy i tekstury: wyłącznie Codex i Codex wyłącznie do tego (sekwencyjnie, zleca zarządca). Kod, dane, modele i przeglądy robią Claude i jego podagenci.
 
 ## Kontrakty
 
@@ -76,6 +76,16 @@ Tekstury i obrazki: Codex (tylko do tego), sekwencyjnie, zleca zarządca.
 
 Stary rezonant, dawniej członek Kręgu Echa. Odszedł, gdy zrozumiał, czego Krąg chce. Mieszka w kryjówce, Iskra nie wie, kim był naprawdę. Stacja `mentor`: zakup spelli i ulepszeń, podgląd trzech poziomów, NOX. Dialogi odsłaniają jego przeszłość wraz z poziomem gracza.
 
+### Wielka rozbudowa kryjówki (J)
+
+Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wrażenie dużego ruchu oporu”. Kryjówka ma wyglądać jak siedziba setek ludzi, a nie kilkudziesięciu:
+
+- nowe, duże przestrzenie widoczne już od wejścia (np. druga hala peronowa z obozowiskiem i sztandarami, centrum dowodzenia z mapą miasta i radiostacjami, zbrojownia i plac ćwiczeń, szpital polowy, drukarnia ulotek, zajezdnia z przerobionym składem);
+- tłum: szkolenia, odprawy, transport rannych i skrzyń, warty, dzieci i życie codzienne; tani w liczeniu (instancje, animacja z dystansu), bez spadku płynności;
+- ślady skali ruchu: meldunki z innych komórek, tablica poległych, trasy kurierów, flagi dzielnic, komunikaty radiowe;
+- wzrost wraz z postępem: więcej ludzi, sprzętu i zdobycznych rzeczy po misjach, poziomach i ulepszeniach;
+- misja M15 (ta sama stacja), testy liczby mieszkańców i nawigacja nadal działają.
+
 ### Minimapa i wieżyczki (B)
 
 - Minimapa w rogu HUD: rzut ścian bieżącego poziomu, gracz w środku, wrogowie jako punkty, osobny znak dla elit, bossów i wrogów na innym piętrze, kierunek wyjścia po walce. Włączana w ustawieniach.
@@ -90,6 +100,10 @@ Stary rezonant, dawniej członek Kręgu Echa. Odszedł, gdy zrozumiał, czego Kr
 
 ## Stan
 
-| Zadanie     | Stan          |
-| ----------- | ------------- |
-| A–I, etap 4 | nierozpoczęte |
+| Zadanie                     | Stan                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| A spelle                    | w toku, gałąź `spelle`, worktree `neoryder-run28`                                     |
+| B wieżyczki i minimapa      | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                         |
+| C wydajność                 | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                  |
+| Obrazki perków i spelli     | lista w `tools/textures/perkIcons.py`, oryginały w `artifacts/icons/`, generuje Codex |
+| D, E, F, G, H, I, J, etap 4 | czeka                                                                                 |
