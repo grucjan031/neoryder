@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { SpellLab } from '../../src/balance/spellLab';
 import {
   defaultMinimap,
   loadSettings,
@@ -8,7 +9,11 @@ import {
 } from '../../src/core/save';
 import { tuning } from '../../src/core/tuning';
 import { Minimap, type AddMark, type MinimapMark } from '../../src/ui/minimap';
-import { addUnitMarks, openGoals } from '../../src/ui/minimapMarks';
+import {
+  addSummonMarks,
+  addUnitMarks,
+  openGoals,
+} from '../../src/ui/minimapMarks';
 
 /** Płótno zastępcze: liczy rysunki, reszta operacji nic nie robi. */
 const calls = { drawImage: 0, font: 0, rotate: [] as number[] };
@@ -162,6 +167,30 @@ it('jednostki: rodzaj znaku, interpolacja, bez ukrytych i powalonych', () => {
     ['ally', 5],
   ]);
 });
+
+it.each(['spectralWolf', 'quantumAllies'])(
+  'przywołańcy (%s) mają znak sojusznika, dopóki trwają',
+  async (id) => {
+    const lab = await SpellLab.create(id, {
+      enemies: [{ x: 0, z: -5, hp: 1e5 }],
+    });
+    const kinds = () => {
+      const found: MinimapMark[] = [];
+      addSummonMarks((kind) => found.push(kind), [null, lab.power], 1);
+      return found;
+    };
+    try {
+      expect(kinds()).toEqual([]);
+      lab.cast();
+      lab.run(0.5);
+      expect(new Set(kinds())).toEqual(new Set(['ally']));
+      lab.run(20);
+      expect(kinds()).toEqual([]);
+    } finally {
+      lab.dispose();
+    }
+  },
+);
 
 it('cele: tylko odblokowane, nieukończone i z pozycją', () => {
   const goal = (id: string, position: object | null) => ({ id, position });

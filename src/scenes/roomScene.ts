@@ -221,7 +221,7 @@ import { ProjectileRenderer } from '../render/projectileRenderer';
 import { Hud } from '../ui/hud';
 import type { HudLoadout } from '../ui/hud';
 import { Minimap, type AddMark } from '../ui/minimap';
-import { addUnitMarks, openGoals } from '../ui/minimapMarks';
+import { addSummonMarks, addUnitMarks, openGoals } from '../ui/minimapMarks';
 import { DebrisSystem } from '../vfx/debris';
 import { DebrisRenderer } from '../vfx/debrisRenderer';
 import { EnemyShatter } from '../vfx/enemyShatter';
@@ -3067,6 +3067,7 @@ export class RoomScene implements Scene {
 
   private minimapMarks(add: AddMark): void {
     addUnitMarks(add, this.manager, this.squad, this.minimapAlpha);
+    addSummonMarks(add, this.powers.all, this.minimapAlpha);
     for (const position of this.minimapGoals()) add('goal', position);
     if (this.cleared)
       for (const door of this.layout.doors)

@@ -143,7 +143,7 @@ import { ProjectileRenderer } from '../render/projectileRenderer';
 import { BuildSelect } from '../ui/buildSelect';
 import { Hud } from '../ui/hud';
 import { Minimap } from '../ui/minimap';
-import { addUnitMarks } from '../ui/minimapMarks';
+import { addSummonMarks, addUnitMarks } from '../ui/minimapMarks';
 import {
   EndlessScreens,
   endlessRecordLabel,
@@ -723,8 +723,10 @@ export class Arena implements Scene {
       this.minimap = new Minimap(
         {
           layout,
-          marks: (add) =>
-            addUnitMarks(add, this.manager, this.squad, this.minimapAlpha),
+          marks: (add) => {
+            addUnitMarks(add, this.manager, this.squad, this.minimapAlpha);
+            addSummonMarks(add, this.powers.all, this.minimapAlpha);
+          },
         },
         ctx.tuning,
       );

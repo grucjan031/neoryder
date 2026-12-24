@@ -384,7 +384,7 @@ Znika po śmierci gracza i w widoku swobodnej kamery.
   `ctx.font` w klatce (wymusza przeliczenie stylów, skoki 4 ms), nie zmieniaj wymiaru płótna bez potrzeby i nie chowaj
   tarczy przez `display: none` (przeglądarka zwalnia płótno, powrót kosztuje ok. 40 ms).
 - **Zasięg:** 20 m, a na planszach dłuższych niż 130 m (duże areny, większość misji) 38 m. Znak spoza zasięgu stoi na krawędzi ze strzałką.
-- **Znaki:** wróg koło, elita romb, boss korona (czerwone), sojusznik zielony kwadrat, cel bursztynowy pierścień,
+- **Znaki:** wróg koło, elita romb, boss korona (czerwone), sojusznik i przywołaniec mocy zielony kwadrat, cel bursztynowy pierścień,
   wyjście po oczyszczeniu jasna brama, gracz grot cyan. Inne piętro: pusty znak z daszkiem nad (wyżej) lub pod (niżej).
 - **Reguła ukrywania** (`revealed`): bez martwych, Cienia i Mignięcia, gdy są niewidoczne, i bossa w teleporcie. Strażnicy
   misji skradankowych pojawiają się dopiero po podniesieniu alarmu i znikają, gdy zgubią gracza. Kopie Iluzjonisty

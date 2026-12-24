@@ -1,4 +1,6 @@
 import type { AllySquad } from '../allies/squad';
+import { QuantumAlliesPower } from '../combat/powers/quantumAllies';
+import { SpectralWolfPower } from '../combat/powers/spectralWolf';
 import type { Vec3 } from '../core/math';
 import type { EnemyManager } from '../enemies/manager';
 import { revealed } from '../world/minimapGeometry';
@@ -30,6 +32,24 @@ export function addUnitMarks(
     if (!ally.down)
       add('ally', between(previous.position, current.position, alpha));
   });
+}
+
+/** Przywołańcy mocy: wilk i kwantowi pomocnicy jako sojusznicy. */
+export function addSummonMarks(
+  add: AddMark,
+  powers: Iterable<unknown>,
+  alpha: number,
+): void {
+  for (const power of powers) {
+    const summons =
+      power instanceof SpectralWolfPower
+        ? power.wolves
+        : power instanceof QuantumAlliesPower
+          ? power.allies
+          : [];
+    for (const { previous, position } of summons)
+      add('ally', between(previous, position, alpha));
+  }
 }
 
 /** Odblokowane, nieukończone cele z pozycją. */
