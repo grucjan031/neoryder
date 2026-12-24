@@ -106,5 +106,5 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | B wieżyczki i minimapa   | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                                                                                            |
 | C wydajność              | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
 | Obrazki perków i spelli  | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
-| D talenty                | w toku, gałąź `talenty`, worktree `neoryder-run28`                                                                                                       |
+| D talenty                | gotowe do scalenia, gałąź `talenty`: 45 perków, ekran, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                   |
 | E, F, G, H, I, J, etap 4 | czeka                                                                                                                                                    |

@@ -35,7 +35,7 @@ Właściciel: Moce. Kod: `src/combat/powers/`, dane: `src/data/powers/*.json`, s
 | `quantumAllies` (Kwantowi pomocnicy)   | 55 / 20 s            | Rezonanci z innych światów szarżują na trafionych wrogów.                   | Wzywa 4 rezonantów, a na końcu każdy rozpada się w fali za 30 obrażeń.                                                | Wzywa 5 rezonantów na 4 s. Szarżują częściej, zadają 40 obrażeń, a fala na końcu 45 i ogłusza na 0,8 s.                            | 560 (13) / 380 (15) / 800 (18)          |
 
 - Dane: `src/data/powers/<id>.json`. `levels` ma dokładnie trzy wpisy `{ description, patches }`. Poziom 1 jest pusty, a łatki poziomów 2 i 3 liczą się zawsze od poziomu 1 (format: `patches.md`). `summary` to jedno zdanie do list, `icon` to `powers/<id>`.
-- Kolejność: definicja → poziom (`powerAtLevel(id, level)`) → talenty → reszta łatek. Poziomy są zamrażane na starcie runu i misji (`RunState.powerLevels`, rekord misji), więc zakup w kryjówce nie zmienia trwającego runu.
+- Kolejność: definicja → poziom (`powerAtLevel(id, level)`) → reszta łatek. Perki talentów działają przy rzuceniu, nie zmieniają definicji (niżej). Poziomy są zamrażane na starcie runu i misji (`RunState.powerLevels`, rekord misji), więc zakup w kryjówce nie zmienia trwającego runu.
 - Zakup i ulepszanie: `meta.md`, sekcja „Spelle mentora”. Siła spelli według poziomu: `npm run balance:spells` → `docs/balance-spelle.md`.
 - Ikona: plik `public/assets/ui/<icon>.webp`. Vite sprawdza przy starcie, które pliki istnieją (`__POWER_ICONS__`). Bez pliku `createPowerIcon` rysuje symbol zastępczy z `src/ui/powerIcon.ts`; po dodaniu obrazka wystarczy ponowne uruchomienie lub build.
 
@@ -47,6 +47,12 @@ Właściciel: Moce. Kod: `src/combat/powers/`, dane: `src/data/powers/*.json`, s
 - Śmierć gracza kończy efekt. `reset()` i koniec pokoju zdejmują osłony, przechwytywanie pocisków, subskrypcje i przywołańców.
 - Efekty na graczu biegną w czasie gracza, a studnia, wilk, pomocnicy, ładunki i odbicia w czasie świata, więc Skupienie je spowalnia.
 - Odmowy bez kosztu: `out_of_range` (brak celu), `full_health` (Leczenie), `no_space` (Skok, Prąd czasowy).
+
+### Perki talentów przy rzuceniu
+
+`PowerDeps.perks` (`SpellPerks`) dostaje pytanie o warunki rzucenia: `terms(power)` zwraca koszt energii, siłę `strength` i `commit()`, które wykonuje się dopiero przy udanym użyciu. Koszt zdrowiem, darmowe spelle, Kataklizm i powtórkę Nadmiaru liczy `ResonancePerks`, moce ich nie znają.
+
+`strength` mnoży to, co spell robi: obrażenia i odrzut, a przy spellach bez obrażeń czas osłony lub Skupienia i ilość leczenia. `repeat(strength)` powtarza spell bez kosztu, odnowienia i zdarzenia `power_used`; Bariera i Skupienie wydłużają wtedy trwający efekt.
 
 ### Wybrane mechaniki
 

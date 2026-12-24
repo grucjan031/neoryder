@@ -41,31 +41,31 @@ Nagrody w NOX, „—” = sama naszywka.
 | Kategoria | Id                    | Tytuł               | Warunek                                           | Nagroda | Ikona    |
 | --------- | --------------------- | ------------------- | ------------------------------------------------- | ------- | -------- |
 | walka     | `pierwsza-krew`       | Pierwsza krew       | flaga: pierwsze zabójstwo gracza w runie          | —       | spark    |
-| walka     | `zwierciadlo`         | Zwierciadło         | `parry_success` >= 25                             | 20 NOX    | mirror   |
-| walka     | `odbicie-mistrza`     | Odbicie mistrza     | `parry_success` >= 150                            | 10 NOX     | mirror   |
-| walka     | `egzekutor`           | Egzekutor           | `execute_performed` >= 25                         | 25 NOX    | execute  |
-| walka     | `seria`               | Seria               | flaga: 5 zabójstw w 2 s                           | 25 NOX    | chain    |
-| walka     | `rezonator`           | Rezonator           | `synergy_triggered` >= 20                         | 20 NOX    | rings    |
-| walka     | `akrobata`            | Akrobata            | `dash_used` >= 200                                | 15 NOX    | dash     |
-| walka     | `bez-zadrasniecia`    | Bez zadrapania      | flaga: pokój elity ukończony bez obrażeń gracza   | 20 NOX     | aegis    |
-| sciezki   | `taniec-ostrza`       | Taniec ostrza       | `kills_melee` >= 150                              | 30 NOX    | blade    |
-| sciezki   | `glos-rezonansu`      | Głos Rezonansu      | `kills_power` >= 120                              | 30 NOX    | wave     |
-| sciezki   | `reka-strzelca`       | Ręka strzelca       | `kills_gun` >= 200                                | 30 NOX    | gun      |
-| sciezki   | `droga-ostrza`        | Droga ostrza        | flaga: zwycięstwo, >= 80% obrażeń z ostrza        | 20 NOX     | crown    |
-| sciezki   | `droga-rezonansu`     | Droga Rezonansu     | flaga: zwycięstwo, >= 80% obrażeń z mocy          | 20 NOX     | crown    |
-| sciezki   | `droga-strzelca`      | Droga strzelca      | flaga: zwycięstwo, >= 80% obrażeń z broni palnej  | 20 NOX     | crown    |
-| misje     | `cisza-w-niecce`      | Cisza w Niecce      | flaga: ukończona misja `m01-maszty`               | 20 NOX    | antenna  |
-| misje     | `list-w-reku`         | List w ręku         | flaga: ukończona misja `m03-list-przewozowy`      | 25 NOX    | letter   |
-| misje     | `ja-tylko-dowoze`     | Ja tylko dowożę     | flaga: ukończona misja `m06-odlewnia`             | 20 NOX     | foundry  |
-| misje     | `pelna-kontrola`      | Pełna kontrola      | flaga: zwycięstwo w trybie `conquest` (Przejęcie) | 25 NOX    | flag     |
-| misje     | `trzy-punkty`         | Trzy punkty         | flaga: A, B i C gracza naraz w Przejęciu          | 10 NOX     | triad    |
+| walka     | `zwierciadlo`         | Zwierciadło         | `parry_success` >= 25                             | 20 NOX  | mirror   |
+| walka     | `odbicie-mistrza`     | Odbicie mistrza     | `parry_success` >= 150                            | 10 NOX  | mirror   |
+| walka     | `egzekutor`           | Egzekutor           | `execute_performed` >= 25                         | 25 NOX  | execute  |
+| walka     | `seria`               | Seria               | flaga: 5 zabójstw w 2 s                           | 25 NOX  | chain    |
+| walka     | `rezonator`           | Rezonator           | `synergy_triggered` >= 20                         | 20 NOX  | rings    |
+| walka     | `akrobata`            | Akrobata            | `dash_used` >= 200                                | 15 NOX  | dash     |
+| walka     | `bez-zadrasniecia`    | Bez zadrapania      | flaga: pokój elity ukończony bez obrażeń gracza   | 20 NOX  | aegis    |
+| sciezki   | `taniec-ostrza`       | Taniec ostrza       | `kills_melee` >= 150                              | 30 NOX  | blade    |
+| sciezki   | `glos-rezonansu`      | Głos Rezonansu      | `kills_power` >= 120                              | 30 NOX  | wave     |
+| sciezki   | `reka-strzelca`       | Ręka strzelca       | `kills_gun` >= 200                                | 30 NOX  | gun      |
+| sciezki   | `droga-ostrza`        | Droga ostrza        | flaga: zwycięstwo, >= 80% obrażeń z ostrza        | 20 NOX  | crown    |
+| sciezki   | `droga-rezonansu`     | Droga Rezonansu     | flaga: zwycięstwo, >= 80% obrażeń z mocy          | 20 NOX  | crown    |
+| sciezki   | `droga-strzelca`      | Droga strzelca      | flaga: zwycięstwo, >= 80% obrażeń z broni palnej  | 20 NOX  | crown    |
+| misje     | `cisza-w-niecce`      | Cisza w Niecce      | flaga: ukończona misja `m01-maszty`               | 20 NOX  | antenna  |
+| misje     | `list-w-reku`         | List w ręku         | flaga: ukończona misja `m03-list-przewozowy`      | 25 NOX  | letter   |
+| misje     | `ja-tylko-dowoze`     | Ja tylko dowożę     | flaga: ukończona misja `m06-odlewnia`             | 20 NOX  | foundry  |
+| misje     | `pelna-kontrola`      | Pełna kontrola      | flaga: zwycięstwo w trybie `conquest` (Przejęcie) | 25 NOX  | flag     |
+| misje     | `trzy-punkty`         | Trzy punkty         | flaga: A, B i C gracza naraz w Przejęciu          | 10 NOX  | triad    |
 | progres   | `pierwsze-zwyciestwo` | Pierwsze zwycięstwo | flaga: pierwsze zwycięstwo                        | —       | trophy   |
-| progres   | `dziesiec-prob`       | Dziesięć prób       | `runs_ended` >= 10                                | 30 NOX    | repeat   |
-| progres   | `upadek-brandta`      | Upadek Brandta      | flaga: zabity `securityChief`                     | 10 NOX     | target   |
-| progres   | `zagrozenie-3`        | Zagrożenie 3        | flaga: zwycięstwo na Poziomie zagrożenia >= 3     | 20 NOX     | alert    |
-| progres   | `weteran-hut`         | Weteran hut         | `victories` >= 5                                  | 10 NOX     | chevrons |
+| progres   | `dziesiec-prob`       | Dziesięć prób       | `runs_ended` >= 10                                | 30 NOX  | repeat   |
+| progres   | `upadek-brandta`      | Upadek Brandta      | flaga: zabity `securityChief`                     | 10 NOX  | target   |
+| progres   | `zagrozenie-3`        | Zagrożenie 3        | flaga: zwycięstwo na Poziomie zagrożenia >= 3     | 20 NOX  | alert    |
+| progres   | `weteran-hut`         | Weteran hut         | `victories` >= 5                                  | 10 NOX  | chevrons |
 | progres   | `pierwszy-zakup`      | Pierwszy zakup      | flaga: pierwszy udany `buyUnlock`                 | —       | cart     |
-| progres   | `poziom-10`           | Poziom 10           | flaga: poziom postaci >= 10                       | 20 NOX     | level    |
+| progres   | `poziom-10`           | Poziom 10           | flaga: poziom postaci >= 10                       | 20 NOX  | level    |
 
 Ikony (23 klucze): `spark`, `mirror`, `execute`, `chain`, `rings`, `dash`, `aegis`, `blade`, `wave`, `gun`, `crown`, `antenna`, `letter`, `foundry`, `flag`, `triad`, `trophy`, `repeat`, `target`, `alert`, `chevrons`, `cart`, `level`. Ikony to proste kontury SVG rysowane `currentColor`; paleta tylko bursztyn `#ffae1a`, ciepła biel `#fff1d6`, zieleń `#6dff4a` (bez cyanu, czerwieni i magenty, ADR 0006).
 
@@ -88,11 +88,11 @@ Ikony (23 klucze): `spark`, `mirror`, `execute`, `chain`, `rings`, `dash`, `aegi
 
 `unlocks.json` ma opcjonalne `requiresAchievement`. `MetaManager.buyUnlock` odrzuca zakup bez naszywki (komunikat „Wymagana naszywka: <tytuł>.”, sprawdzane po „Już odblokowane”, przed poziomem i kosztem), a warsztat pokazuje kłódkę z nazwą wymaganej naszywki („Wymaga naszywki: <tytuł>”) zamiast przycisku. Bramkowane są tylko rzadkie odblokowania:
 
-| Odblokowanie            | Naszywka                               |
-| ----------------------- | -------------------------------------- |
-| `blade:staffBlade`      | `taniec-ostrza` (150 zabójstw ostrzem) |
-| `power:focus`           | `glos-rezonansu` (120 zabójstw mocą)   |
-| `module:superconductor` | `reka-strzelca` (200 zabójstw bronią)  |
+| Odblokowanie            | Naszywka                                                               |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `blade:staffBlade`      | `taniec-ostrza` (150 zabójstw ostrzem)                                 |
+| `power:focus`           | `glos-rezonansu` (120 zabójstw mocą)                                   |
+| `module:superconductor` | `reka-strzelca` (200 zabójstw bronią)                                  |
 | `weapon:crossbow`       | `droga-strzelca` (zwycięstwo z co najmniej 80% obrażeń z broni palnej) |
 
 Każdą z tych naszywek da się zdobyć z wyposażeniem startowym (ostrze plazmowe, Pchnięcie, Blaster), czyli bez przedmiotu, który odblokowuje; pilnuje tego test na danych.
@@ -103,7 +103,7 @@ Symulacja `metaSim` (`src/balance/metaSim.ts`) nie symuluje zdarzeń w runie: za
 
 ## Panel w kryjówce
 
-Zakładka **„Naszywki Iskry”** w terminalu drzewek (`talents`): to miejsce trwałej progresji postaci, a tablica misji ma już sektor, zagrożenie i briefingi. Zakładki mają role `tablist`/`tab`/`tabpanel`, strzałki Lewo/Prawo przełączają. Panel jest tylko do odczytu: nagłówek, licznik „Zdobyte: X z 36”, wprowadzenie i siatka kart pogrupowana w cztery kategorie (Walka, Ścieżki, Misje i tryby, Progres); zdobyte mają bursztynową ramkę i jasną ikonę, brakujące są szare z `hint`, a licznikowe mają pasek postępu (`role="progressbar"`) i napis „x / cel” (postęp licznika obcięty do celu; zdobyta pokazuje cel/cel). Każda karta pokazuje nagrodę („Nagroda: 20 Danych”, „2 Rdzenie”, „Nagroda: sama naszywka”); karta bramkująca dodatkowo „Pozwala kupić: <przedmiot>”. Karty są fokusowalne (roving tabindex: strzałki, Home, End).
+Zakładka **„Naszywki Iskry”** w terminalu talentów (`talents`): to miejsce trwałej progresji postaci, a tablica misji ma już sektor, zagrożenie i briefingi. Zakładki mają role `tablist`/`tab`/`tabpanel`, strzałki Lewo/Prawo przełączają. Panel jest tylko do odczytu: nagłówek, licznik „Zdobyte: X z 36”, wprowadzenie i siatka kart pogrupowana w cztery kategorie (Walka, Ścieżki, Misje i tryby, Progres); zdobyte mają bursztynową ramkę i jasną ikonę, brakujące są szare z `hint`, a licznikowe mają pasek postępu (`role="progressbar"`) i napis „x / cel” (postęp licznika obcięty do celu; zdobyta pokazuje cel/cel). Każda karta pokazuje nagrodę („Nagroda: 20 Danych”, „2 Rdzenie”, „Nagroda: sama naszywka”); karta bramkująca dodatkowo „Pozwala kupić: <przedmiot>”. Karty są fokusowalne (roving tabindex: strzałki, Home, End).
 
 Podsumowanie runu pokazuje sekcję „Nowe naszywki Iskry” z nagrodami (linia „<tytuł> — <nagroda>” albo sam tytuł).
 

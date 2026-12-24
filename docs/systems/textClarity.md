@@ -10,7 +10,7 @@ Teksty nagrody są w `missions.pl.json.missions.firstClear`.
 
 Objaśnienia paska meta nie zawierają stałych kwot: NOX jest za ukończone pokoje,
 zabitych wrogów, elity i zwycięstwo, z mnożnikiem Poziomu zagrożenia. Służy trwałym odblokowaniom w Warsztacie. Punkty
-talentów pochodzą z awansu i są wydawane w Terminalu drzewek. Źródłem reguł
+talentów pochodzą z awansu i są wydawane w Terminalu talentów. Źródłem reguł
 jest `computeRunRewards` i `talentPoints` w `src/progression/meta.ts`.
 
 Opisy talentów, implantów i modułów pozostają w ich danych. Opisy 6 mocy,
@@ -28,7 +28,7 @@ najdłuższy opis ma ok. 130 znaków. Opisy zawierają liczby z danych mocy i sy
 dziesiętnym.
 
 Nazwy: Kredyty (sklep wyprawy, przepadają po jej końcu), NOX
-(trwałe odblokowania w warsztacie), punkty talentów (rozwój drzewek).
+(trwałe odblokowania w warsztacie), punkty talentów (perki w trzech zakładkach).
 Doskok zastępuje mieszane „dash/zryw”; Rezonans zastępuje skrót „REZ”.
 
 ## Kontrakt informacji o porażce

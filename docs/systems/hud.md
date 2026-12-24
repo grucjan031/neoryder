@@ -138,6 +138,9 @@ Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.web
   Dla dobytego blastera napis pokazuje fazę aktywnego chłodzenia. W idealnym oknie
   zmienia się w cyanowy komunikat „[G] Chłodź teraz” z aktualnie przypisanym klawiszem.
   Wynik próby pokazuje „Blokada skrócona” albo „Blokada wydłużona”.
+- **Znaczniki perków** (`src/ui/perkHud.ts`): po lewej nad paskami gracza małe kółko z obrazkiem perka, który właśnie
+  zadziałał. Przy efekcie czasowym pierścień ubywa razem z nim, przy ładunku czekającym na użycie świeci stale, przy
+  jednorazowym odpaleniu znacznik z nazwą znika po chwili. Kolor pierścienia to kolor zakładki.
 - **Moce:** dwa sloty (klawisze „F” i „E”), a z perkiem `thirdPower` trzeci („C”) w rzędzie z odstępem 16 px (10 px
   poniżej 1000 px) pod mikrotekstem „REZONANS // MOCE”. Slot 68 px: sześciokąt 56×58 px
   (wierzchołki 25%/75% góra i dół, tło `#ff2bd61c`, wewnętrzna płytka `#07152280`),
@@ -388,6 +391,7 @@ kąta. Gdy `dir` jest `null` (np. obrażenia obszarowe), łuk się nie pokazuje.
 | Znacznik trafienia / zabójstwa     | `damage_dealt`                                                                                    | `source === playerId`, `amount > 0`          |
 | Fala, baner                        | `wave_started`, `wave_cleared`                                                                    | globalne                                     |
 | Pozostali wrogowie                 | `wave_started.count`, `enemy_killed`                                                              | globalne (licznik schodzi do 0)              |
+| Znacznik perka                     | `perk_triggered`                                                                                  | `user === playerId`                          |
 | Toast synergii (nazwa z definicji) | `synergy_triggered`                                                                               | `user === playerId`                          |
 | Ostrze w locie                     | `blade_thrown`, `blade_returned`                                                                  | `owner === playerId`                         |
 | Dialog śmierci                     | `player_died` (`cause`)                                                                           | `id === playerId`                            |

@@ -13,7 +13,7 @@ mapie, rozmowie NPC, podczas siedzenia i bez celu. Powraca po ustaniu blokady;
 `dispose()` usuwa DOM. Parametr trafia automatycznie do lil-gui.
 
 Kontrola w `?scene=hub`: świeży zapis wskazuje Tablicę misji; po zakończonym
-runie i z wolnymi punktami wskazuje Terminal drzewek. Wydanie punktów usuwa
+runie i z wolnymi punktami wskazuje Terminal talentów. Wydanie punktów usuwa
 wskazówkę bez przeładowania. Testy: `hubGuide.test.ts`, `hub.spec.ts`.
 
 ## Rekwizyty
@@ -587,8 +587,8 @@ stacja bez fabryki w rejestrze (`arena`) zostaje zaślepką: tytuł, opis, notka
 zadaniach.”, przycisk „Przejdź na poligon” → `?scene=arena` (tylko `arena`) oraz „Zamknij” (Esc też zamyka, zdarzenie `keydown` na `window`,
 bez powtórzeń). Stacja z panelem pokazuje tytuł (bez opisu), panel, „Zamknij” i podpowiedź „Esc zamyka okno. Spójrz na stację i naciśnij E,
 by otworzyć ją ponownie.”; fokus trafia na pierwszy przycisk panelu (zaślepki: pierwszy przycisk). Nawigacja zachowuje `?debug=1`
-(i tryb lite FX). Teksty: `src/data/ui/meta.pl.json`, sekcja `hub` (tytuły: „Terminal drzewek”, „Warsztat”, „Tablica misji”, „Poligon”, „Ściana trofeów”;
-opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na Ostrze, Rezonans, Strzelca i Hybrydy.”, warsztat — „Za NOX kupisz
+(i tryb lite FX). Teksty: `src/data/ui/meta.pl.json`, sekcja `hub` (tytuły: „Terminal talentów”, „Warsztat”, „Tablica misji”, „Poligon”, „Ściana trofeów”;
+opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na perki Rezonanta, Strzelca i Walki wręcz.”, warsztat — „Za NOX kupisz
 trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie.”, misje — „Tu wybierzesz sektor i Poziom zagrożenia,
 a stąd wyruszysz na run.”, poligon — „Tunel prowadzi na poligon treningowy: fale wrogów bez stawki.”).
 Wygląd: pełnoekranowa warstwa (`z-index 100`, rozmycie tła 4 px, ciemny radialny gradient `rgba(4,8,16,.72)` → `rgba(2,4,9,.94)`), panel
@@ -729,28 +729,19 @@ podpowiedź „E TALENTY”; E otwiera, Esc zamyka, kolejne E ponownie otwiera. 
 warsztat i poligon oraz zasięg i margines brył interakcji (parametry `hub` w lil-gui).
 Ze strefy stacji: `hub tp <x> <z>` z `query('stations')` i `hub look <stacja>` — podpowiedź widoczna, E otwiera.
 
-### Terminal drzewek
+### Terminal talentów
 
 `src/ui/hub/talentsPanel.ts` (+ `talentsPanel.css`) eksportuje `createTalentsPanel: HubPanelFactory` (kontrakt:
-`src/ui/hub/hubPanel.ts`). Panel czyta i zmienia wyłącznie `MetaManager`; montuje go nakładka stacji `talents` (tytuł „Terminal drzewek”).
+`src/ui/hub/hubPanel.ts`). Panel czyta i zmienia wyłącznie `MetaManager`; montuje go nakładka stacji `talents` (tytuł „Terminal talentów”).
 
-- Zakładki (`role=tablist`, etykieta „Terminal drzewek”): „Drzewka talentów” (domyślna) i „Naszywki Iskry”; strzałki ←/→ przełączają i
-  przenoszą fokus (zawijanie). Zakładka naszywek to osobny panel tylko do odczytu (sekcja „Naszywki Iskry” niżej).
-- Nagłówek drzewek: „Punkty talentów: N” (bursztyn `#ffae1a`), „Poziom L”. Cztery sekcje w kolejności Ostrze, Rezonans, Strzelec,
-  Hybrydy w siatce 3 kolumn (Hybrydy zajmują pierwszą kolumnę drugiego rzędu; ≤ 760 px szerokości — 1 kolumna; węzły Hybryd w `auto-fill` ≥ 190 px). Węzły są pogrupowane wg progu 1–4;
-  podpis progu: „Próg N — K pkt w drzewku (wydane: S)” albo „Próg N — bez wymagań (wydane: S)” dla progu 0; Hybrydy mają sam podpis „Próg N”.
-- Karta węzła to `<button>`: nazwa i linia stanu: „kupiony · Koszt: N pkt talentów”, „dostępny · Koszt: …” albo „zablokowany: <powód> · Koszt: …”.
-  Powody: „wymaga: <nazwa węzła>”, „próg: N pkt w drzewku”, „wymaga 3 pkt w Ostrze i 3 pkt w Rezonans” (wiele drzewek łączy „ i ”),
-  „za mało punktów”. Niedostępne karty mają `aria-disabled="true"` i nie wołają `buyTalent`. Opis węzła w panelu szczegółów po
-  najechaniu lub fokusie („Najedź na węzeł lub wybierz go klawiaturą, by zobaczyć opis.” / nazwa — „Koszt: N pkt talentów” + opis).
-- Kupno: klik/Enter/Spacja → `buyTalent` → `await ctx.save()` → odświeżenie kart (bez przebudowy DOM, fokus
-  zostaje); komunikat „Kupiono: <nazwa>.”. Błąd `buyTalent` trafia do linii statusu (`role="status"`), błąd zapisu: „Nie udało się zapisać postępu.”.
-- Reset: „Resetuj talenty” → „Potwierdź reset” (wygasa po `RESET_CONFIRM_MS` = 4 s) → `resetTalents` → zapis → „Talenty zresetowane.”.
-- Reguły stanu węzła: czysta funkcja `talentNodeState` (`src/ui/hub/talentState.ts`) odwzorowuje `buyTalent` w kolejności: kupiony →
-  brak wymaganego węzła → próg drzewka (`tierThresholds[tier − 1]` vs wydane w drzewku) → `requiresTreePoints` (hybrydy) → wolne punkty < koszt;
-  testy: `tests/unit/talentsPanel.test.ts`.
-- Akcenty drzewek (obwódka kolumny 3 px, lewy pasek karty 4 px): Ostrze cyan `#00e5ff`, Rezonans magenta `#ff2bd6`, Strzelec bursztyn
-  `#ffae1a`, Hybrydy fiolet `#8a5cff`. Teksty: `src/data/ui/talents.pl.json`.
+- Zakładki: Rezonant, Strzelec, Walka wręcz (z liczbą wydanych punktów) i „Naszywki Iskry”. Q/E, LB/RB i strzałki przełączają je tak jak w innych panelach.
+- W zakładce trzy ścieżki, jedna pod drugą. Każda ma nazwę, zdanie o stylu gry, postęp „n/5” i pięć perków z obrazkami połączonych linią.
+- Stan perka widać po obrazku, znaku i tekście, nie samym kolorze: kupiony (pełny kolor, podpis „kupiony”), dostępny (jasna obwódka, koszt), za mało punktów (obrazek widoczny, koszt przygaszony), zablokowany (obrazek ściemniony, kłódka).
+- Panel boczny: wolne punkty, „Wydane: n z m”, poziom, duży obrazek, opis z liczbami z danych, powód blokady i przycisk „Kup · N pkt”. Klik lub fokus wybiera perk, kupuje dopiero przycisk; Enter lub przycisk pada na dostępnym perku przenosi fokus prosto na zakup.
+- Strzałki lewo/prawo chodzą po ścieżce, góra/dół między ścieżkami. Fokus po zakupie wraca na perk.
+- Reset: „Resetuj talenty” → modal z potwierdzeniem → wszystkie punkty wracają do puli. Przycisk jest nieaktywny, gdy nic nie kupiono.
+- Stan perka liczy czysta funkcja `talentNodeState(place, view)` (`src/ui/hub/talentState.ts`): `bought`, `available`, `points`, `locked`. Testy: `tests/unit/talentsPanel.test.ts`.
+- Kolory zakładek: Rezonant magenta, Strzelec bursztyn, Walka wręcz cyan. Ograniczony ruch wyłącza puls i animację zakupu. Teksty: `src/data/ui/talents.pl.json`, obrazki: `public/assets/ui/perks/<id>.webp`.
 
 ### Naszywki Iskry (zakładka terminalu)
 
@@ -1266,7 +1257,7 @@ Poświaty (`glow`) dzielą jeden materiał na kształt, a barwę i siłę mają 
 
 ## Interfejs stacji (U2)
 
-Stacje (Warsztat, Tablica misji, Terminal drzewek, Poligon) otwierają się jako pełne ekrany `ui-screen` pod stałym nagłówkiem meta; opis komponentów, układu trzech kolumn, grafu talentów i zakupu z potwierdzeniem: `docs/systems/ui.md` (sekcja „Kryjówka (U2)”). Zmiany zachowania względem F4: zakup w Warsztacie zawsze przez modal potwierdzenia, talent kupuje się przyciskiem w panelu szczegółów (klik/fokus tylko wybiera węzeł), reset talentów przez modal, a nie podwójne kliknięcie.
+Stacje (Warsztat, Tablica misji, Terminal talentów, Poligon) otwierają się jako pełne ekrany `ui-screen` pod stałym nagłówkiem meta; opis komponentów, układu trzech kolumn, ścieżek talentów i zakupu z potwierdzeniem: `docs/systems/ui.md` (sekcja „Kryjówka (U2)”). Zmiany zachowania względem F4: zakup w Warsztacie zawsze przez modal potwierdzenia, talent kupuje się przyciskiem w panelu szczegółów (klik/fokus tylko wybiera węzeł), reset talentów przez modal, a nie podwójne kliknięcie.
 
 ### Ujęcia interakcji
 

@@ -33,9 +33,9 @@ Za ekranem ładowania `main.ts` (po `scene.init()`) i `RunScene.openRoom` (po `r
 
 `migrate(dane, migracje, cel)` stosuje kolejno `migracje[wersja]` (każda daje wersję + 1). Błędy: wersja nie jest nieujemną liczbą całkowitą, wersja nowsza niż cel, brak migracji dla wersji.
 
-Meta (indeks = wersja źródłowa): 0→1 i 1→2 tożsamość; 2→3 dopisuje `meta` ze stanu startowego z danych, gdy brak; 3→4 dopisuje `campaign { completed: [], pendingDebrief: null }`; 4→5 dopisuje `achievements` zasilone z `stats`, `xp` i `unlocks` (patrz `docs/systems/achievements.md`; jeśli pole już istnieje, zostaje); 5→6 tożsamość.
+Meta (indeks = wersja źródłowa): 0→1 i 1→2 tożsamość; 2→3 dopisuje `meta` ze stanu startowego z danych, gdy brak; 3→4 dopisuje `campaign { completed: [], pendingDebrief: null }`; 4→5 dopisuje `achievements` zasilone z `stats`, `xp` i `unlocks` (patrz `docs/systems/achievements.md`; jeśli pole już istnieje, zostaje); 5→6 tożsamość; 12→13 czyści `talents` (nowe talenty, punkty wracają do puli).
 
-Run: 0→1 tożsamość; 1→2 zapis v1 miał tylko szkielet (`seed`, `startedAt`) bez stanu do kontynuowania, więc staje się `run: null` i `loadRun` zwraca `null`; 2→3 dopisuje pełny ekwipunek z presetu `loadoutId`, `talents: []`, `threatLevel: 0` (nieznany preset = zapis nieczytelny); 3→4, 4→5, 5→6 tożsamość.
+Run: 0→1 tożsamość; 1→2 zapis v1 miał tylko szkielet (`seed`, `startedAt`) bez stanu do kontynuowania, więc staje się `run: null` i `loadRun` zwraca `null`; 2→3 dopisuje pełny ekwipunek z presetu `loadoutId`, `talents: []`, `threatLevel: 0` (nieznany preset = zapis nieczytelny); 3→4, 4→5, 5→6 tożsamość; 12→13 czyści `run.talents`, tak samo punkt kontrolny misji.
 
 Misja liniowa (`mission`): brak migracji, akceptowana wyłącznie wersja bieżąca; starsza daje „Brak migracji” i traktowana jest jak uszkodzona.
 

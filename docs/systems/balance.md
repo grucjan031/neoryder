@@ -257,6 +257,10 @@ zagrożenia 0–3 (`rewardMult`: 1; 1,15; 1,3; 1,45; NOX za zwycięstwo +`victor
 Trudność (`src/data/difficulty.json`: easy, normal, hard, nightmare) nie jest częścią żadnej
 z tych symulacji; opisuje ją `docs/systems/difficulty.md`.
 
+Tempo poziomów według modelu ekonomii (godziny aktywnej gry, wszystkie profile): poziom 5 po 0,7 h, 10 po 2 h, 15 po
+5,2 h, 20 po 11,5 h, 25 po 20,4 h, 30 po 29,8 h. Limit 30 wypada więc trochę przed zebraniem całego katalogu NOX (około 35 h).
+Symulator walki nie liczy perków.
+
 ## Ekonomia warsztatu R28-Z3
 
 `npm run balance:economy` generuje [oś zakupów, bilans walut i warianty cen](../balance-ekonomia.md).

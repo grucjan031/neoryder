@@ -1,119 +1,145 @@
-# System: Drzewka talentów (F4-04)
+# System: Talenty
 
-Źródła: `docs/adr/0007-meta-progres-f4.md` (pkt 4–5), `docs/api.md` (Kontrakty F4), `docs/systems/meta.md`, `docs/systems/patches.md`. Kod: `src/progression/talentSchema.ts` (schemat i loader), `src/progression/talents.ts` (`resolveTalents`, `TalentSystem`), `src/progression/meta.ts` (zakup i reset), `src/scenes/roomScene.ts` (działanie w pokoju), `src/world/run.ts` (Kredyty i zdrowie na start runu). Dane: `src/data/talents/{blade,resonance,gunner,hybrid}.json`.
+Rozwój za doświadczenie: trzy zakładki (Rezonant, Strzelec, Walka wręcz), w każdej trzy ścieżki po pięć perków. Kontrakt zawartości: `docs/plan-xii24.md`, rozdział „Talenty (D)”. Dawne cztery drzewka z hybrydami opisuje już tylko historyczny ADR 0007.
 
-## Drzewka i progi
+| Plik                                                | Zawartość                                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `src/data/talents/{resonance,gunner,blade}.json`    | nazwy, opisy, koszty, liczby i stałe efekty perków                             |
+| `src/progression/talentSchema.ts`                   | schemat zod, `talentTrees`, `talentIndex`, `perkParams(id)`                    |
+| `src/progression/talents.ts`                        | `describeTalent`, `resolveTalents`, `TalentSystem` (stałe modyfikatory i tagi) |
+| `src/progression/perks/`                            | `PerkSystem`: działanie perków w walce                                         |
+| `src/scenes/scenePerks.ts`                          | podłączenie do pokoju i areny                                                  |
+| `src/render/perkFxRenderer.ts`, `src/ui/perkHud.ts` | iskry, wybuchy, fale oraz znaczniki na HUD                                     |
+| `src/ui/hub/talentsPanel.ts`, `talentState.ts`      | ekran w kryjówce (opis: `docs/systems/hub.md`)                                 |
 
-Ostrze ma 11 węzłów, Rezonans 11, Strzelec 11, a Hybrydy 9. Każdy węzeł ma `tier` 1–4, koszt od 1 do 3 punktów i listę wymaganych talentów w `requires`. Hybrydy mogą również wymagać punktów w innych drzewkach przez `requiresTreePoints`.
+## Zasady zakupu
 
-Domknięcie na progu 4 Ostrza przy pierwszym trafieniu ostatniego cięcia kombo zwraca 8 energii i wzmacnia jedno następne cięcie o 15% przez 2 s. Bariera przy sojuszniku na progu 4 Rezonansu aktywuje barierę na 3 s przy powaleniu sojusznika w odległości do 6 m. Odnowienie wynosi 20 s.
+- Perki jednej ścieżki kupuje się po kolei, za 1, 1, 2, 2 i 3 punkty (9 na ścieżkę). Ścieżki są od siebie niezależne.
+- Pula: `talentPoints(level) = level − 1`. Limit poziomu to 30, więc 29 punktów: trzy pełne ścieżki z dziewięciu i 2 punkty reszty.
+- `MetaManager.buyTalent(id)` rzuca `Error` z komunikatem po polsku, gdy perk jest nieznany, już kupiony, brakuje poprzedniego perka ścieżki albo punktów. Sukces emituje `talents_changed`.
+- `resetTalents()` jest darmowy i pełny. Druga broń główna i trzeci spell wypadają wtedy z ekwipunku, ale zostają kupione.
+- Run i misja zamrażają listę perków na starcie (`RunState.talents`, punkt kontrolny misji). Arena czyta ją z zapisu mety. Presety runu i wyzwanie tygodnia z narzuconym ekwipunkiem grają bez perków.
 
-Na czwartym progu Ostrza Kontra impulsowa wyzwala falę przy parowaniu. Rezonans daje energię za zabójstwa sojuszników (Wspólny obieg) i zwiększa zasięg przeskoku oraz obrażenia Błyskawicy (Długi łuk). Strzelec zmniejsza ciepło Łukomiotu i granatnika (Radiator drugiej generacji), zwiększa obrażenia eksplozji granatnika (Ładunek odłamkowy) i daje dłuższy łańcuch Łukomiotu (Przekaźnik łukowy).
+## Dane
 
-Trzy nowe hybrydy na progu 4 wymagają po 5 punktów w obu drzewkach i kosztują po 2 punkty. Ostrze i Strzelec schładzają broń po parowaniu (Wylot awaryjny). Strzelec i Rezonans odnawiają energię po trafieniu elektrycznym (Kondensator polowy). Rezonans i Ostrze zmniejszają otrzymywane obrażenia po egzekucji (Osłona egzekutora).
+Perk to `id`, `name`, `description`, `cost`, `params` i opcjonalne `effects`. Lista perków i nazwy ich liczb są w `PERK_PARAMS`; schemat odrzuca brakujący i nadmiarowy parametr. Opis wstawia liczby przez `{nazwa}` albo `{nazwa%}` (ułamek jako procent), więc tekst nie może rozjechać się z działaniem.
 
-`tierThresholds[tier - 1]` to liczba punktów wydanych w **tym samym drzewku** (suma `cost` kupionych węzłów drzewka), jaka jest potrzebna, by kupić węzeł danego progu. Drzewka ścieżek mają progi `[0, 1, 4, 7]`: korzeń (próg 1, koszt 1) otwiera próg 2, a 4 punkty w drzewku próg 3. Hybrydy mają progi `[0, 0, 0, 0]` i opcjonalne `requiresTreePoints` (punkty wydane w drzewkach ścieżek; punkty wydane w hybrydach nie liczą się do drzewek źródłowych). `hybridDoubleJump` nie ma tego wymagania i jest dostępny od pierwszego punktu: daje `extraJumps +1`, odblokowując jeden skok w powietrzu za 25 wytrzymałości. Pokoje stosują modyfikator przez istniejący `TalentSystem` na `PlayerController.stats`.
+`effects` ma trzy pola:
 
-Uwaga o danych: pierwotne progi `[0, 2, 5, 8]` zakleszczały każde drzewko (jedyny węzeł progu 1 to korzeń za 1 punkt, a próg 2 wymagał 2), więc w F4-04 przesunięto je o 1. Test `talents.test.ts` pilnuje, że każdy z 42 węzłów jest osiągalny.
+- `modifiers`: `StatModifier` ze źródłem `talent:<id>`, z wartością z parametru perka;
+- `tags`: tag buildu dla synergii, np. `#build_blade`; daje go pierwszy perk każdej ścieżki, a z kilku ścieżek liczy się raz;
+- `perks`: zasady ekwipunku `dualPrimary` i `thirdPower`.
 
-## Zakup i reset
+Reszta działa w `src/progression/perks/`. Nowa liczba to zmiana danych, nowy perk wymaga wpisu w `PERK_PARAMS` i kodu w jednym z trzech plików zakładek.
 
-Pula punktów: `talentPoints(level) = level - 1`, `freePoints = talentPoints - spentPoints` (`spentPoints` = suma `cost` kupionych węzłów).
+## Działanie w walce
 
-`MetaManager.buyTalent(id)` (błędy to `Error` z polskim komunikatem) sprawdza po kolei: węzeł istnieje, nie jest kupiony, `freePoints >= cost`, wszystkie `requires` kupione, punkty wydane w drzewku węzła ≥ `tierThresholds[tier - 1]`, każde `requiresTreePoints[drzewko]` spełnione. Po sukcesie emituje `talents_changed { talents }`. `resetTalents()` jest darmowy i zawsze pełny: czyści listę, punkty wracają do puli, emituje `talents_changed`. `spentInTree(drzewko)` zwraca punkty wydane w drzewku. `debugGrantTalent(id)` dodaje talent bez kosztu i bez sprawdzania progów (konsola debug; nieznany id to błąd, już posiadany jest pominięty bez zdarzenia).
+`PerkSystem` jest jeden na scenę. Słucha `EventBus`, a mocom, broni, ostrzu i egzekucji podaje małe zaczepy (`spells`, `weapon`, `blade`). Czasowe premie mają źródło `perk:<id>` i trafiają na obie instancje `Stats` gracza.
 
-## Walidacja danych (`talentSchema.ts`)
+Zasady wspólne:
 
-Węzeł (`.strict()`): `id`, `name`, `description` niepuste, `tier` ∈ {1,2,3,4}, `cost` całkowity 1–3, `requires` (węzeł nie może wymagać samego siebie), opcjonalne `requiresTreePoints` (drzewko → całkowita liczba ≥ 1), `effects` (`.strict()`: `modifiers` o schemacie `implantModifierSchema`, `triggers` o schemacie `implantTriggerSchema` – z jego regułami, w tym obowiązkowym `cooldownS` dla `heal`/`explode`/`apply_status_area`, `tags` zaczynające się od `#`, `patches`, `runStart.credits` całkowite ≥ 0, `perks` — lista z `TALENT_PERKS`, dziś tylko `dualPrimary`: zasady ekwipunku w warsztacie, bez działania w runie). Drzewko: dokładnie 4 progi, niemalejące; id węzłów unikalne w drzewku i w całym komplecie; jedno drzewko na id; każde `requires` musi wskazywać istniejący węzeł (w dowolnym drzewku).
+- **Bez pętli i bez podwójnego liczenia.** Obrażenia perków mają tagi `#synergy` i `#perk`, a iskry (`resSplit`, `gunArcRelay`) także `#derived`. Synergie i inne perki nie reagują na takie trafienia, a iskra nie dostaje drugi raz premii procentowych policzonych już w trafieniu źródłowym. Wyjątek: zabójstwo wybuchem duszy liczy się jak każde zabójstwo spellem, ale nie zapala kolejnych wybuchów.
+- **Wybuchy perków** mają promień ze statystyki `explosionRadius` (Odłamki je powiększają), zatrzymują je ściany, a gracz i drużyna są bezpieczni.
+- **Statusy** `brittle` (+20%) i `sundered` (+25%) dokładają się do `marked` i `exposed` tak jak inne statusy obrażeń. Test pilnuje, że liczba w statusie zgadza się z liczbą w opisie perka.
+- **Liczniki** Kataklizmu, Awatara i Arsenału Iskry przechodzą między pokojami jednego runu, ale nie są zapisywane na dysk: po wznowieniu gry liczą od zera.
 
-## Efekty węzła (`effects`)
+Szczegóły, których nie ma w opisach:
 
-| Pole               | Działanie                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------- |
-| `modifiers`        | `StatModifier` ze źródłem `talent:<id>` na obu instancjach `Stats` gracza (jak implanty) |
-| `triggers`         | te same wyzwalacze co implanty, wykonuje je `SynergySystem`                              |
-| `tags`             | dokładane do tagów synergii (np. `#build_blade` z korzenia)                              |
-| `patches`          | łatki definicji ekwipunku (`docs/systems/patches.md`)                                    |
-| `runStart.credits` | Kredyty doliczane przy starcie runu                                                      |
+- Kataklizm i Awatar dają spelle darmowe: nie liczą się do puli Awatara i nie dają zwrotu z Przepływu. Darmowego spella nie powtarza też Nadmiar.
+- Siła spella (`strength`) mnoży obrażenia, odrzut, leczenie i osłonę zależnie od mocy, patrz `docs/systems/powers.md`.
+- Zakrzywienie używa tego samego spowolnienia świata co Skupienie; działa mocniejsze z dwóch.
+- Przepływ dodaje się do rdzenia sprzężenia zwrotnego; sam perk nie odda więcej, niż gracz zapłacił energią.
+- Reakcja łańcuchowa idzie dalej tylko przez wrogów, którzy już płoną.
+- Nieśmiertelny odnawia się co pokój, a w arenie co 3 ukończone fale.
 
-Limity z ADR (testowane na danych): na drzewko suma `damage` (percent) ≤ 0.15, `maxHealth` (flat) ≤ 20, najwyżej 2 węzły zawierające wyłącznie `modifiers`.
+## Sygnały dla gracza
 
-## `resolveTalents` i `TalentSystem`
+- `perk_triggered { perk, user, activeS? }`: bez `activeS` to jednorazowe odpalenie, liczba to czas działania, `Infinity` to ładunek czekający na użycie, `0` to koniec. HUD pokazuje mały znacznik z obrazkiem perka (z odliczaniem albo stałym światłem ładunku), dźwięk to `perkOn` lub cichszy `perkTick`. Ten sam perk zgłasza odpalenie najwyżej co 0,5 s.
+- `perk_effect { perk, user, kind, point, … }`: iskra (`arc`), wybuch (`burst`) i fala po ziemi (`ring`) w świecie. Pule obiektów powstają tylko dla perków, które gracz ma.
 
-`resolveTalents(ids, trees?)` → `{ modifiers, triggers, tags, patches, runStartCredits, perks }`. Węzły są przetwarzane w kolejności posortowanych id (determinizm, duplikaty liczą się raz), łatki trafiają więc do `resolveLoadout` posortowane po id węzła, w węźle wg tablicy. Nieznany id to błąd `Nieznany talent: <id>`. `triggers` ma postać `{ talentId, trigger }`.
+## Lista perków
 
-`TalentSystem` (analogiczny do `ImplantSystem`) nakłada i zdejmuje modyfikatory po źródle `talent:<id>` na podanych instancjach `Stats` (`add`, `set`, `clear`; brak pojedynczego `remove`), udostępnia `has()`, `ids()` (kolejność nabycia), `tags()`, `triggers()`, `patches()` (te trzy liczone przez `resolveTalents`, więc w kolejności posortowanych id, a `tags()` zachowuje powtórzenia, które liczą się do `requiresCount` synergii). `add` zwraca `false` dla duplikatu, nieznany id to błąd. Przy zmianie `maxHealth` (odczyt z pierwszej instancji `Stats` o wartości > 0) koryguje bieżące zdrowie tak jak `ImplantSystem`: wzrost dodaje różnicę (tylko żywemu graczowi), spadek przycina do nowego maksimum; opcja `adjustHealth: false` wyłącza korektę (pokój używa jej przy wstępnym `set` z `run.talents`, bo `run.hp` już zawiera premię).
+### Rezonant (`resonance`)
 
-## Działanie w pokoju i w runie
+| Ścieżka   | Nr  | Koszt | Perk             | Id               | Działanie                                                                                                         |
+| --------- | --- | ----- | ---------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Kanał     | 1   | 1     | Kondensator      | `resCapacitor`   | Maksymalna energia rośnie o 40.                                                                                   |
+| Kanał     | 2   | 1     | Przepływ         | `resFlow`        | Zabójstwo spellem oddaje 40% jego kosztu, najwyżej tyle, ile za niego zapłacono.                                  |
+| Kanał     | 3   | 2     | Trzeci splot     | `resThirdPower`  | Otwiera trzecie miejsce na spell w ekwipunku.                                                                     |
+| Kanał     | 4   | 2     | Krwawy rezonans  | `resBloodCast`   | Gdy brakuje energii, każdy brakujący punkt opłacasz 0,6 pkt zdrowia. Zdrowie nie spadnie w ten sposób poniżej 10. |
+| Kanał     | 5   | 3     | Nadmiar          | `resOverflow`    | Spell rzucony przy pełnej energii powtarza się za darmo z siłą 70%.                                               |
+| Burzyciel | 1   | 1     | Przewodnictwo    | `resConduct`     | Spelle zadają o 25% więcej obrażeń celom z dowolnym statusem.                                                     |
+| Burzyciel | 2   | 1     | Rozszczepienie   | `resSplit`       | Trafienie spellem razi najbliższego wroga w promieniu 7 m za 40% zadanych obrażeń.                                |
+| Burzyciel | 3   | 2     | Kruchość         | `resBrittle`     | Cel trafiony spellem dostaje przez 4 s o 20% więcej obrażeń z każdego źródła.                                     |
+| Burzyciel | 4   | 2     | Wybuch duszy     | `resSoulBurst`   | Wróg zabity spellem wybucha: 45 obrażeń w promieniu 4 m.                                                          |
+| Burzyciel | 5   | 3     | Kataklizm        | `resCataclysm`   | Co 5. spell nic nie kosztuje i ma 200% siły.                                                                      |
+| Opiekun   | 1   | 1     | Tarcza umysłu    | `resMindShield`  | Każdy spell daje osłonę: przez 2,5 s dostajesz o 30% mniej obrażeń.                                               |
+| Opiekun   | 2   | 1     | Odbicie fazowe   | `resPhaseReturn` | Każdy odbity pocisk oddaje 12 energii.                                                                            |
+| Opiekun   | 3   | 2     | Echo życia       | `resLifeEcho`    | 8% obrażeń zadanych spellami wraca jako zdrowie, do 8 pkt na sekundę.                                             |
+| Opiekun   | 4   | 2     | Zakrzywienie     | `resWarp`        | Gdy zdrowie spadnie poniżej 30%, świat zwalnia do 35% na 3 s. Odnowienie 30 s.                                    |
+| Opiekun   | 5   | 3     | Awatar Rezonansu | `resAvatar`      | Po wydaniu 120 energii na spelle przez 5 s rzucasz je za darmo.                                                   |
 
-- `RunManager.newRun(seed, loadoutId, { talents, baseMaxHealth? })` zamraża talenty w `RunState.talents` (bez duplikatów, nieznany id to błąd), ustawia startowe Kredyty na `runStartCredits` (suma `runStart.credits` talentów) i startowe `hp` na `initialHp` menedżera (100) plus przyrost `maxHealth` z talentów liczony na `Stats` z bazą `baseMaxHealth` (domyślnie `initialHp`; uwzględnia tylko modyfikatory `maxHealth`, flat i percent). Dzięki temu run z talentem `maxHealth +15` startuje z pełnym zdrowiem 115, a `RoomScene` jak dotąd startuje z `run.hp`.
-- `RoomScene` czyta talenty z `run.talents`: modyfikatory na `playerStats` i `player.stats`, tagi talentów obok tagów ekwipunku i implantów w `SynergySystem.setTags`, wyzwalacze talentów razem z wyzwalaczami implantów w `setImplantTriggers` (id synergii `implant:talent:<id>:<n>`, zachowanie implantów bez zmian). Dzięki temu `#build_blade` + `#build_resonance` z korzeni włącza synergię `bladeDancer` (`query('synergies')`).
-- Łatki: `resolveLoadout(run.loadout, [...łatki talentów (po id węzła), ...options.patches])`. Łatka `blade:<id>` działa wyłącznie na aktualne ostrze, które przyjmuje ulepszenia. Ostrze plazmowe pomija te łatki. Modyfikatory statystyk, wyzwalacze, tagi i premie startowe z tego samego talentu działają zgodnie ze swoimi warunkami.
-- Szczegóły talentu z samymi łatkami ostrzy pokazują „Nie działa z obecnym ostrzem”, gdy żadna łatka nie może zadziałać na założone ostrze. Taki węzeł można kupić po spełnieniu standardowych warunków.
+### Strzelec (`gunner`)
 
-### Odnowienia wyzwalaczy talentów (`cooldownS`, s)
+| Ścieżka | Nr  | Koszt | Perk                     | Id                 | Działanie                                                                                                               |
+| ------- | --- | ----- | ------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Snajper | 1   | 1     | Zimna krew               | `gunColdBlood`     | Strzał w głowę zdejmuje z broni 150% ciepła tego strzału.                                                               |
+| Snajper | 2   | 1     | Słaby punkt              | `gunWeakSpot`      | Strzały w głowę zadają o 25% więcej obrażeń.                                                                            |
+| Snajper | 3   | 2     | Przebicie                | `gunPierce`        | Pociski przechodzą przez pierwszy cel i ranią następny. Pociski, które same nie przebijają, tracą przy tym 30% obrażeń. |
+| Snajper | 4   | 2     | Martwe oko               | `gunDeadeye`       | Celowanie przez 1 s bez strzału ładuje strzał krytyczny: +75% obrażeń.                                                  |
+| Snajper | 5   | 3     | Znak śmierci             | `gunDeathMark`     | Zabójstwo strzałem w głowę znaczy 3 najbliższych wrogów w promieniu 18 m: przez 6 s dostają o 20% więcej obrażeń.       |
+| Szturm  | 1   | 1     | Szybki zamek             | `gunRapidLock`     | Broń palna strzela o 12% szybciej.                                                                                      |
+| Szturm  | 2   | 1     | Podwójny arsenał         | `gunDualPrimary`   | Slot broni podręcznej przyjmuje drugą broń główną.                                                                      |
+| Szturm  | 3   | 2     | W biegu                  | `gunRunCool`       | Doskok zrzuca 30% pojemności cieplnej broni.                                                                            |
+| Szturm  | 4   | 2     | Gorąca lufa              | `gunHotBarrel`     | Im cieplejsza broń, tym mocniejsza: do +30% obrażeń przy pełnym cieple.                                                 |
+| Szturm  | 5   | 3     | Kontrolowane przegrzanie | `gunOverdrive`     | Zamiast blokady po przegrzaniu strzelasz 3 s bez nagrzewania, a broń schodzi do 50% ciepła. Odnowienie 12 s.            |
+| Saper   | 1   | 1     | Odłamki                  | `gunShrapnel`      | Twoje wybuchy mają o 30% większy promień i zadają o 20% więcej obrażeń.                                                 |
+| Saper   | 2   | 1     | Amunicja termiczna       | `gunThermal`       | Trafienie z broni palnej podpala cel na 2,5 s.                                                                          |
+| Saper   | 3   | 2     | Przekaźnik               | `gunArcRelay`      | Trafienie z broni w płonący cel razi najbliższego wroga w promieniu 7 m za 45% zadanych obrażeń.                        |
+| Saper   | 4   | 2     | Reakcja łańcuchowa       | `gunChainReaction` | Płonący wróg po śmierci wybucha: 40 obrażeń w promieniu 4 m i podpalenie na 3 s.                                        |
+| Saper   | 5   | 3     | Arsenał Iskry            | `gunSparkArsenal`  | Co 4. zabójstwo z broni ładuje strzał wybuchowy: 70 obrażeń w promieniu 4 m.                                            |
 
-`bladeRiposte` 1; `bladeHeavyBreaker` 2 (wyzwalacz: `damage_dealt` z tagiem `#heavy`); `bladePhantomStep` 1,5; `resonanceArcConduct` 1,5 (wyzwalacz: `damage_dealt` z tagiem `#elektrycznosc`; łańcuch ma tag `#synergy`, więc nie wyzwala sam siebie); `resonanceFluxReturn` 1; `gunnerIncendiaryRounds` 1; `gunnerHeadhunter` 2; `hybridStormDancer` 2; `hybridResonanceGunner` 1,5; `hybridBladeGunner` 2 (dash) i 1,5 (zabójstwo `#melee`); `hybridArcBlade` 1,5 (trafienie `#melee`, łańcuch 5 m × 0,35, tag `#elektrycznosc`); `hybridApexProtocol` 2 (dowolne zabójstwo gracza: +10 energii, −20 ciepła). Wyzwalacze wszystkich talentów działają jak wyzwalacze implantów (osobne odnowienie na wyzwalacz, efekt czasowy odświeżany bez kumulacji).
+### Walka wręcz (`blade`)
 
-## Debug
+| Ścieżka    | Nr  | Koszt | Perk           | Id                | Działanie                                                                                                       |
+| ---------- | --- | ----- | -------------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| Szermierz  | 1   | 1     | Idealna parada | `melPerfectParry` | Okno parady jest o 50% dłuższe, a udana parada daje dodatkowe 10 energii.                                       |
+| Szermierz  | 2   | 1     | Riposta        | `melRiposte`      | Pierwsze cięcie w ciągu 2,5 s po paradzie zadaje o 120% więcej obrażeń.                                         |
+| Szermierz  | 3   | 2     | Zwrot nadawcy  | `melReturnFire`   | Odbite pociski same ścigają strzelca i zadają o 50% więcej obrażeń.                                             |
+| Szermierz  | 4   | 2     | Rytm ostrza    | `melRhythm`       | Każde trafienie ostrzem przyspiesza ciosy o 6%, do 5 razy. Rytm gaśnie po 2,5 s bez trafienia.                  |
+| Szermierz  | 5   | 3     | Burza cięć     | `melBladeWave`    | Ostatni cios kombo wypuszcza falę na 9 m, która zadaje 80% jego obrażeń.                                        |
+| Drapieżnik | 1   | 1     | Lekki krok     | `melLightStep`    | Możesz skoczyć drugi raz w powietrzu.                                                                           |
+| Drapieżnik | 2   | 1     | Krwawy impuls  | `melBloodPulse`   | Zabójstwo wręcz leczy 8 pkt zdrowia.                                                                            |
+| Drapieżnik | 3   | 2     | Skok na gardło | `melThroatLeap`   | Doskok rani wrogów po drodze za 35 obrażeń, a każde zabójstwo od razu go odnawia.                               |
+| Drapieżnik | 4   | 2     | Egzekutor      | `melExecutioner`  | Egzekucja działa przy zdrowiu wyższym o 12% i daje 1,5 s odporności.                                            |
+| Drapieżnik | 5   | 3     | Szał           | `melFrenzy`       | 3 zabójstwa w 6 s dają 6 s furii: +25% obrażeń, +20% szybkości ataku, +15% szybkości ruchu.                     |
+| Pancernik  | 1   | 1     | Twarda garda   | `melHardGuard`    | Blok przepuszcza o 50% mniej obrażeń i zużywa o 50% mniej energii.                                              |
+| Pancernik  | 2   | 1     | Tytanowe ramię | `melTitanArm`     | Ciężki cios łamie pancerz na 6 s: cel traci odporności i dostaje o 25% więcej obrażeń.                          |
+| Pancernik  | 3   | 2     | Bumerang       | `melBoomerang`    | Rzucone ostrze rani drugi raz w drodze powrotnej, za 100% obrażeń.                                              |
+| Pancernik  | 4   | 2     | Wstrząs        | `melQuake`        | Ciężki cios puszcza falę po ziemi: 35 obrażeń i odrzut w promieniu 7 m.                                         |
+| Pancernik  | 5   | 3     | Nieśmiertelny  | `melUndying`      | Raz na pokój śmiertelny cios zostawia Ci 1 pkt zdrowia, odrzuca wrogów w promieniu 7 m i daje 1,5 s odporności. |
 
-W pokoju (`room-test`, `run`): `talent <id>` dodaje talent na żywo (modyfikatory, tagi, wyzwalacze; premia do `maxHealth` podnosi też bieżące zdrowie); **łatki ekwipunku z komendy działają dopiero od następnego pokoju** (ekwipunek jest budowany raz przy starcie pokoju, a przebudowa zresetowałaby ciepło broni i odnowienia mocy). `talent reset` zdejmuje wszystkie talenty z bieżącego pokoju. `query('talents')` zwraca id aktywnych talentów. Sprawdzenie w 30 sekund: `?scene=room-test`, `talent bladeRoot`, `talent resonanceRoot`, `query('synergies')` zawiera `bladeDancer`; `talent bladeServoFrame` podnosi `query('playerMaxHp')` z 100 do 115.
+## Zapis
 
-## Lista węzłów
+`SAVE_VERSION` 13. Migracja 12→13 czyści `talents` w mecie, trwającym runie i punkcie kontrolnym misji. Punkty wynikają z poziomu, więc całe wracają do puli. Waluta, odblokowania, poziomy spelli, ekwipunek i reszta runu zostają; jedyna korekta to zdjęcie drugiej broni głównej, bo dawał ją dawny perk.
 
-### Ostrze (`blade`, progi [0,1,4,7])
+## Sprawdzenie w 30 sekund
 
-| id                  | Nazwa              | Próg | Koszt | Wymaga          | Efekt                                                                                                              |
-| ------------------- | ------------------ | ---- | ----- | --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `bladeRoot`         | Rdzeń Ostrza       | 1    | 1     | —               | Odblokowuje styl Ostrza (#build_blade) i zwiększa zasięg cięć w combo o 10%.                                       |
-| `bladeRiposte`      | Kontra parowania   | 2    | 1     | bladeRoot       | Udane parowanie regeneruje 10 energii i skraca czas odnowienia dashu o 30% na 3 s.                                 |
-| `bladeDashCut`      | Cięcie w ślizgu    | 2    | 2     | bladeRoot       | Zwiększa obrażenia cięcia z dashu o 25% oraz jego szerokość o 0.5 m dla wszystkich ostrzy.                         |
-| `bladeServoFrame`   | Serwomotory klingi | 2    | 2     | bladeRoot       | Zwiększa szybkość ataku o 12% i wytrzymałość o 15 pkt zdrowia.                                                     |
-| `bladeThrowEdge`    | Bumerang plazmowy  | 3    | 2     | bladeDashCut    | Rzut ostrzem plazmowym zadaje o 25% więcej obrażeń, leci o 4 m dalej i zapewnia 30 kredytów na start runu.         |
-| `bladeAegisBlock`   | Defleksyjna garda  | 3    | 2     | bladeRiposte    | Zmniejsza obrażenia przyjmowane w bloku o 0.1 oraz koszt energii za trafienie o 2 pkt.                             |
-| `bladeHeavyBreaker` | Rozbijacz pancerza | 4    | 3     | bladeThrowEdge  | Ciężki atak ostrzem zyskuje +25% obrażeń i +3 odrzutu, a każde ciężkie trafienie zwiększa obrażenia o 10% na 4 s.  |
-| `bladePhantomStep`  | Widmowy krok       | 4    | 3     | bladeAegisBlock | Zabójstwo w zwarciu przyspiesza ruch o 20% na 3 s i skraca odnowienie dashu o 25% na 3 s, a obrażenia rosną o 10%. |
+`?scene=perk-test&debug=1&perk=melQuake` otwiera salę prób z włączonym perkiem.
 
-### Rezonans (`resonance`, progi [0,1,4,7])
+| Parametr          | Wartości                                                 |
+| ----------------- | -------------------------------------------------------- |
+| `perk`            | id perków, ścieżek lub zakładek po przecinku, albo `all` |
+| `foes`            | `dummies`, `live`, `crowd`, `boss`, `none`               |
+| `held`            | `gun` zaczyna z bronią palną                             |
+| `spells`, `level` | do trzech spelli po przecinku i ich poziom 1–3           |
 
-| id                      | Nazwa                                 | Próg | Koszt | Wymaga                | Efekt                                                                                                                       |
-| ----------------------- | ------------------------------------- | ---- | ----- | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `resonanceRoot`         | Rdzeń Rezonansu                       | 1    | 1     | —                     | Odblokowuje styl Rezonansu (#build_resonance) i obniża koszt energii wszystkich zdolności Rezonansu o 15%.                  |
-| `resonanceChainSplit`   | Błyskawica: rozgałęzienie             | 2    | 2     | resonanceRoot         | Błyskawica wykonuje o 1 przeskok więcej, ma o 2 m większy zasięg przeskoku i zadaje o 20% wyższe obrażenia.                 |
-| `resonanceKineticWave`  | Pchnięcie i Fala: rezonans kinetyczny | 2    | 1     | resonanceRoot         | Pchnięcie Rezonansu i Fala uderzeniowa zyskują +25% obrażeń od zderzenia ze ścianą oraz +2 m zasięgu.                       |
-| `resonanceCapacitor`    | Kondensator synaptyczny               | 2    | 2     | resonanceRoot         | Zwiększa maksymalną energię o 25 pkt oraz jej regenerację o 3/s.                                                            |
-| `resonanceBarrierFocus` | Bariera i Skupienie: stabilizacja     | 3    | 2     | resonanceKineticWave  | Wydłuża czas trwania Bariery i Skupienia o 1 s oraz rozszerza łuk Bariery do 220°.                                          |
-| `resonanceGrabThrow`    | Chwyt i rzut: przeciążenie            | 3    | 2     | resonanceChainSplit   | Chwyt i rzut podnosi cięższe cele (+50 kg), zadaje o 30% większe obrażenia przy zderzeniu i daje 25 kredytów na start runu. |
-| `resonanceArcConduct`   | Przewodnictwo burzowe                 | 4    | 3     | resonanceGrabThrow    | Trafienia elektrycznością przeskakują na cel w promieniu 5.5 m za 45% obrażeń i zwiększają obrażenia o 10% na 3 s.          |
-| `resonanceFluxReturn`   | Odbicie fazowe                        | 4    | 3     | resonanceBarrierFocus | Odbicie pocisku przywraca 8 energii i schładza broń o 20 pkt, a bazowe obrażenia i zdrowie rosną o 12% i 15 pkt.            |
-
-### Strzelec (`gunner`, progi [0,1,4,7])
-
-| id                       | Nazwa                                     | Próg | Koszt | Wymaga             | Efekt                                                                                                               |
-| ------------------------ | ----------------------------------------- | ---- | ----- | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `gunnerRoot`             | Rdzeń Strzelca                            | 1    | 1     | —                  | Odblokowuje styl Strzelca (#build_gunner) i zmniejsza nagrzewanie wszystkich broni palnych o 15%.                   |
-| `gunnerDualPrimary`      | Podwójny arsenał                          | 2    | 2     | gunnerRoot         | Slot broni podręcznej (3) może zamiast niej przyjąć drugą broń główną (perk `dualPrimary`).                         |
-| `gunnerScatterChoke`     | Rozpraszacz: ciasny czok                  | 2    | 2     | gunnerRoot         | Rozpraszacz wystrzeliwuje o 2 śruciny więcej i zawęża rozrzut o 2°.                                                 |
-| `gunnerRapidCaliber`     | Blaster, Pistolet i Karabin: szybki zamek | 2    | 2     | gunnerRoot         | Zwiększa szybkostrzelność Blastera, Pistoletu i Karabinu o 20% oraz obrażenia Blastera o 15%.                       |
-| `gunnerCryoChamber`      | Komora kriogeniczna                       | 2    | 1     | gunnerRoot         | Zwiększa pojemność cieplną broni o 25 pkt oraz tempo chłodzenia o 20%.                                              |
-| `gunnerSniperBeam`       | Snajperka i Laser ciągły: przebicie       | 3    | 2     | gunnerRapidCaliber | Snajperka przebija o 1 cel więcej przy mniejszym spadku obrażeń (−0.1), a Laser ciągły zyskuje +4 m zasięgu.        |
-| `gunnerEmpIncendiary`    | Granat EMP: wyładowanie wtórne            | 3    | 2     | gunnerScatterChoke | Granat EMP zwiększa promień wybuchu o 1.5 m, nakłada o 1 stos przeciążenia więcej i daje 35 kredytów na start runu. |
-| `gunnerIncendiaryRounds` | Pistolet i Karabin: amunicja termiczna    | 4    | 3     | gunnerSniperBeam   | Strzały Pistoletu i Karabinu podpalają cel na 3 s, a zabójstwo bronią palną schładza broń o 25 pkt.                 |
-| `gunnerHeadhunter`       | Zimna precyzja                            | 4    | 3     | gunnerCryoChamber  | Trafienia bronią palną przyspieszają chłodzenie o 25% na 3 s, a bazowe obrażenia i zdrowie rosną o 12% i 15 pkt.    |
-
-### Hybrydy (`hybrid`, progi [0,0,0,0])
-
-| id                      | Nazwa           | Próg | Koszt | Wymaga                                        | Efekt                                                                                                                      |
-| ----------------------- | --------------- | ---- | ----- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `hybridStormDancer`     | Tancerz burzy   | 1    | 2     | 3 pkt: blade, 3 pkt: resonance                | Użycie zdolności Rezonansu zwiększa szybkość ataku o 20% i skraca odnowienie dashu o 30% na 3 s.                           |
-| `hybridDoubleJump`      | Podwójny skok   | 1    | 1     | brak                                          | Jeden dodatkowy skok w powietrzu (`extraJumps +1`), koszt: 25 wytrzymałości.                                               |
-| `hybridResonanceGunner` | Spust Rezonansu | 1    | 2     | 3 pkt: resonance, 3 pkt: gunner               | Zabójstwo zdolnością Rezonansu schładza broń o 40 pkt, a Błyskawica zadaje o 20% wyższe obrażenia.                         |
-| `hybridBladeGunner`     | Ostrze i lufa   | 1    | 2     | 3 pkt: blade, 3 pkt: gunner                   | Dash zwiększa obrażenia o 18% na 2.5 s, a zabójstwo w zwarciu schładza broń palną o 35 pkt.                                |
-| `hybridArcBlade`        | Iskrząca klinga | 1    | 3     | 4 pkt: blade, 4 pkt: resonance                | Trafienie ostrzem plazmowym wyzwala łuk elektryczny w promieniu 5 m za 35% obrażeń i przyspiesza ruch o 10%.               |
-| `hybridApexProtocol`    | Protokół Apex   | 1    | 3     | 3 pkt: blade, 3 pkt: resonance, 3 pkt: gunner | Zabójstwo daje +10 energii i −20 ciepła, a bazowe obrażenia, zdrowie i startowe kredyty rosną o 12%, 20 pkt i 40 kredytów. |
+Klawisze: PageUp i PageDown wybierają perk, Insert go włącza lub wyłącza, Home wyłącza wszystkie, Delete zmienia wrogów. Konsola: `perk <id|ścieżka|zakładka|all>`, `perk none`, `perk foes <rodzaj>`, `perk hurt [ile]`, `perk energy <ile>`, `perk free`. W każdym pokoju działa `talent <id>`, `talent all` i `talent reset`; `query('talents')` zwraca aktywne perki.
 
 ## Testy
 
-Przejście fazowe kosztuje 2 punkty i rozwija gałąź `bladeDashCut` po zakupie `bladeThrowEdge`. Przecięcie doskokiem strefy 1,5 m wokół wroga z aktywnym statusem przywraca 6 energii raz na doskok.
-
-`tests/unit/talents.test.ts` (dane: komplet węzłów, polskie teksty, limity, tagi korzeni, osiągalność, łatki względem celów; `resolveTalents`, `TalentSystem`, `newRun`, pokój bez przeglądarki z `bladeDancer`, łatkami i komendami) oraz `tests/unit/meta.test.ts` (zakup, progi, hybrydy, reset).
+- `tests/unit/perkEffects.test.ts`: efekt każdego z 45 perków w prawdziwym pokoju, porównany z grą bez perka;
+- `tests/unit/perkCombos.test.ts`: trzeci slot, brak podwójnego naliczania, 17 spelli na trzech poziomach z kompletem perków, 40 s losowej walki;
+- `tests/unit/talents.test.ts`, `meta.test.ts`, `f4Contracts.test.ts`: dane, schemat, zakup po kolei, koszty, reset;
+- `tests/unit/save.test.ts`: migracja mety, runu i misji ze starymi talentami, w tym hybrydowymi;
+- `tests/unit/talentsPanel.test.ts`: ekran.

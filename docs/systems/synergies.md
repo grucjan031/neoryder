@@ -104,7 +104,7 @@ statusu i zakaz wyzwalania przez `#synergy` obowiązują w obu wariantach.
 
 W obu efektach obszarowych `at` to `target` lub `user`. `at: 'target'` jest
 dozwolone wyłącznie przy `enemy_killed` i `damage_dealt` (walidacja synergii
-i wyzwalaczy implantów, także używanych przez talenty). Brak wymaganej funkcji
+i wyzwalaczy implantów). Brak wymaganej funkcji
 kontekstu albo pozycji pomija efekt. Brak celów statusu również nie jest
 wyzwoleniem. Pominięte efekty nie emitują `synergy_triggered` ani nie uruchamiają
 odnowienia, chyba że inny efekt tego samego wyzwalacza zadziałał.
@@ -128,11 +128,11 @@ Każde wyzwolenie emituje `synergy_triggered { synergy, user }`.
 ## Kolejność wykonania w `fire(event, facts)`
 
 1. Zdarzenie z tagiem `#synergy` jest odrzucane od razu. Dotyczy to również wybuchów. Detonator Helixy spowalnia przy zwykłym wybuchu gracza, a wybuch pochodzący z synergii pomija.
-2. Iteracja po definicjach synergii (kolejność wczytania), potem po wyzwalaczach implantów i talentów. Dla każdej: zgodne `event`, aktywna (`requires` + `requiresCount`; wyzwalacze implantów mają `requires = []`, więc są zawsze aktywne), brak trwającego odnowienia, filtry `when` (dla `damage_dealt`: `source === user` albo `target === user` przy `targetIsUser`; `tagsAny`; `targetStatus` — brak celu lub brak `ctx.statuses` oznacza niespełnienie).
+2. Iteracja po definicjach synergii (kolejność wczytania), potem po wyzwalaczach implantów. Dla każdej: zgodne `event`, aktywna (`requires` + `requiresCount`; wyzwalacze implantów mają `requires = []`, więc są zawsze aktywne), brak trwającego odnowienia, filtry `when` (dla `damage_dealt`: `source === user` albo `target === user` przy `targetIsUser`; `tagsAny`; `targetStatus` — brak celu lub brak `ctx.statuses` oznacza niespełnienie).
 3. Efekty wykonywane po kolei; wyzwolenie liczy się, jeśli co najmniej jeden zwrócił „zadziałał”. Dopiero wtedy startuje `cooldownS` (jeśli jest) i emitowane jest `synergy_triggered`. Kilka synergii może odpalić na to samo zdarzenie.
 4. Odnowienia i czasy efektów maleją w `step(dt)` (`dt <= 0` nic nie robi); odnowienie jest kasowane, gdy pozostały czas ≤ 0.
 
-Szczegóły efektów: `heal` bez `ctx.heal` i `explode`/`apply_status_area` bez pozycji źródła (`ctx.userPosition` lub pozycja celu) nie zadziałają. Odległość do celów jest trójwymiarowa, granica włącznie (`distance <= radiusM`). `explode` zadaje obrażenia z `point` = środek (kopia) i emituje `explosion` zawsze, gdy środek istnieje. `chain_on_hit` wybiera najbliższy cel `ctx.targets()` (pomija trafiony i gracza) w `jumpRangeM` włącznie, obrażenia = `damage` zdarzenia × `damageMult` (brak `damage` = 0). `stat_modifier_timed`: wpisy trzymane per wyzwalacz, klucz odświeżenia to konkretny efekt definicji (ponowne wyzwolenie resetuje `remainingS`, różne efekty tej samej definicji współistnieją); modyfikatory mają źródło `synergy:<id wyzwalacza>` (dla implantów `synergy:implant:<implantId>:<n>`, dla talentów `synergy:implant:talent:<talentId>:<n>`) i są przebudowywane przy każdej zmianie wpisów.
+Szczegóły efektów: `heal` bez `ctx.heal` i `explode`/`apply_status_area` bez pozycji źródła (`ctx.userPosition` lub pozycja celu) nie zadziałają. Odległość do celów jest trójwymiarowa, granica włącznie (`distance <= radiusM`). `explode` zadaje obrażenia z `point` = środek (kopia) i emituje `explosion` zawsze, gdy środek istnieje. `chain_on_hit` wybiera najbliższy cel `ctx.targets()` (pomija trafiony i gracza) w `jumpRangeM` włącznie, obrażenia = `damage` zdarzenia × `damageMult` (brak `damage` = 0). `stat_modifier_timed`: wpisy trzymane per wyzwalacz, klucz odświeżenia to konkretny efekt definicji (ponowne wyzwolenie resetuje `remainingS`, różne efekty tej samej definicji współistnieją); modyfikatory mają źródło `synergy:<id wyzwalacza>` (dla implantów `synergy:implant:<implantId>:<n>`) i są przebudowywane przy każdej zmianie wpisów.
 
 ## Brak pętli
 
