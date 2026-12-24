@@ -3,7 +3,7 @@ import categoryData from '../../data/weaponCategories.json';
 
 /**
  * Sloty broni gracza (klawisze 1/2/3/4): 1 — walka wręcz (ostrze), 2 — broń główna,
- * 3 — broń podręczna, 4 — gadżet (jeden ładunek z odnowieniem). Perk `dualPrimary` z drzewka
+ * 3 — broń podręczna, 4 — gadżet (jeden ładunek z odnowieniem). Perk `dualPrimary` z talentów
  * pozwala zająć slot 3 drugą bronią główną. Klasa slotu wynika z kategorii broni
  * (`src/data/weaponCategories.json`).
  */

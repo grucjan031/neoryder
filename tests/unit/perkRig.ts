@@ -87,9 +87,12 @@ export const DUMMY_HP = 225;
 export const numbers = perkParams;
 
 /** Prawdziwy pokój walki z podanymi perkami; wrogowie nie atakują, energia nie wraca sama. */
-export async function perkRig(perks: readonly PerkId[]): Promise<PerkRig> {
+export async function perkRig(
+  perks: readonly PerkId[],
+  extra: Record<string, string> = {},
+): Promise<PerkRig> {
   const scene = new PerkTest(
-    new URLSearchParams({ perk: perks.join(','), foes: 'none' }),
+    new URLSearchParams({ perk: perks.join(','), foes: 'none', ...extra }),
     false,
   );
   const bus = new EventBus();

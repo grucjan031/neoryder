@@ -1,4 +1,4 @@
 # progression
 
-Miejsce na drzewka, implanty i waluty od odpowiednich faz. Właściciel: Progresja.
+Talenty (`talents.ts`, `talentSchema.ts`, działanie w walce: `perks/`), implanty, synergie, waluty i ekwipunek. Właściciel: Progresja.
 Nie zapisuj danych z pominięciem SaveStore.

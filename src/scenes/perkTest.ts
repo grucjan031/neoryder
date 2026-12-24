@@ -3,8 +3,9 @@ import type { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
 import type { InputSnapshot } from '../core/input';
 import labels from '../data/ui/perkTest.pl.json';
+import { powerDefinitions } from '../combat/powers/registry';
 import { talentIndex, talentTrees } from '../progression/talentSchema';
-import { describeTalent } from '../progression/talents';
+import { describeTalent, resolveTalents } from '../progression/talents';
 import { loadRoom } from '../world/roomSchema';
 import { roomTestRun } from './roomTest';
 import { RoomScene } from './roomScene';
@@ -30,6 +31,10 @@ function resolve(name: string): string[] {
   return [];
 }
 
+/** Trzeci slot spella otwiera perk z zasadą `thirdPower`, jak w warsztacie. */
+const slotsFor = (ids: readonly string[]): number =>
+  resolveTalents(ids).perks.includes('thirdPower') ? 3 : 2;
+
 /** Sala prób perków: każdy perk włączany na żywo, na manekinach, żywych wrogach i bossie. */
 export class PerkTest extends RoomScene {
   override readonly id = 'perk-test';
@@ -38,6 +43,8 @@ export class PerkTest extends RoomScene {
   private foes: Foes = 'live';
   private free = true;
   private active: string[];
+  private readonly spells: readonly string[];
+  private readonly spellLevels: Record<string, 2 | 3>;
   private panel?: HTMLElement;
   private readonly cleanup: (() => void)[] = [];
 
@@ -48,14 +55,25 @@ export class PerkTest extends RoomScene {
     const room = loadRoom(trialHall.room);
     const run = roomTestRun(room, params);
     const active = (params.get('perk') ?? '').split(',').flatMap(resolve);
+    const spells = (params.get('spells') ?? '')
+      .split(',')
+      .filter((id) => powerDefinitions.has(id))
+      .slice(0, 3);
+    const level = params.get('level');
+    const powers = spells.length ? spells : LOADOUT.powers;
+    const powerLevels: Record<string, 2 | 3> = {};
+    if (level === '2' || level === '3')
+      for (const id of powers) powerLevels[id] = level === '3' ? 3 : 2;
     super(
       room,
       {
         ...run,
         talents: active,
+        powerLevels,
         loadout: {
           ...run.loadout,
-          ...(params.has('loadout') ? {} : LOADOUT),
+          weapons: LOADOUT.weapons,
+          powers: powers.slice(0, slotsFor(active)),
           startHeld: params.get('held') === 'gun' ? 'gun' : 'blade',
         },
       },
@@ -71,6 +89,8 @@ export class PerkTest extends RoomScene {
       { manualEncounter: true, hideCredits: true, loadModels },
     );
     this.active = active;
+    this.spells = powers;
+    this.spellLevels = powerLevels;
     this.index = Math.max(0, PERKS.indexOf(active[0] ?? ''));
     this.foes = FOES.find((entry) => entry === params.get('foes')) ?? 'live';
   }
@@ -165,8 +185,12 @@ export class PerkTest extends RoomScene {
   }
 
   private enable(ids: string[]): void {
+    const slots = slotsFor(ids);
+    const changed = slots !== slotsFor(this.active);
     this.active = ids;
     this.setTalents(ids);
+    if (changed)
+      void this.equipSpells(this.spells.slice(0, slots), this.spellLevels);
     this.describe();
   }
 

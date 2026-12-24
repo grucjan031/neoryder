@@ -44,6 +44,8 @@ function targetsOf(manager: EnemyManager): PerkTarget[] {
 /** Perki talentów w scenie walki: logika (`PerkSystem`) i obraz (`PerkFxRenderer`). */
 export class ScenePerks extends PerkSystem {
   private readonly fx: PerkFxRenderer;
+  /** Pule efektów dla obecnego zestawu; `attach` woła je też po zmianie perków. */
+  private readonly prepare?: () => void;
 
   constructor(root: Group, deps: ScenePerksDeps) {
     const { ctx, player, playerStats, manager, owned, ...rest } = deps;
@@ -64,6 +66,13 @@ export class ScenePerks extends PerkSystem {
     );
     this.fx = new PerkFxRenderer(ctx.bus, user);
     root.add(this.fx.root);
+    this.prepare = () => this.fx.prepare(owned);
+    this.prepare();
+  }
+
+  override attach(): void {
+    super.attach();
+    this.prepare?.();
   }
 
   render(frameDt: number, ctx: GameContext): void {

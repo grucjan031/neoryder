@@ -11,11 +11,21 @@ import type { EntityId, EventBus, GameEvents } from '../core/events';
 import type { TreeId } from '../core/metaTypes';
 import { Rng } from '../core/rng';
 import { talentIndex } from '../progression/talentSchema';
+import type { PerkId } from '../progression/talentSchema';
 import { floorMaterial, LOOK, shellMaterial } from './spells/spellMaterials';
 import { SpellRibbon } from './spells/spellRibbon';
 
-const ARCS = 8;
-const WAVES = 6;
+const ARCS = 6;
+const BURSTS = 5;
+const RINGS = 3;
+const ARC_PERKS: readonly PerkId[] = ['resSplit', 'gunArcRelay'];
+const BURST_PERKS: readonly PerkId[] = [
+  'resSoulBurst',
+  'gunChainReaction',
+  'gunSparkArsenal',
+  'melUndying',
+];
+const RING_PERKS: readonly PerkId[] = ['melQuake'];
 const ARC_POINTS = 9;
 const ARC_LIFE_S = 0.22;
 const BURST_LIFE_S = 0.4;
@@ -52,9 +62,9 @@ function tint(material: ShaderMaterial, tree: TreeId): void {
 /** Łuki, wybuchy i fale perków talentów (kosmetyka) ze zdarzenia `perk_effect`. */
 export class PerkFxRenderer {
   readonly root = new Group();
-  private readonly arcs: Arc[];
-  private readonly bursts: Wave[];
-  private readonly rings: Wave[];
+  private readonly arcs: Arc[] = [];
+  private readonly bursts: Wave[] = [];
+  private readonly rings: Wave[] = [];
   private readonly rng = new Rng('perk-fx');
   private readonly eye = new Vector3();
   private readonly side = new Vector3();
@@ -64,39 +74,49 @@ export class PerkFxRenderer {
 
   constructor(bus: EventBus, owner: EntityId) {
     this.root.name = 'perk-fx';
-    const sphere = new SphereGeometry(1, 24, 14);
-    const plane = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
-    this.arcs = Array.from({ length: ARCS }, () => ({
-      ribbon: new SpellRibbon(ARC_POINTS),
-      from: new Vector3(),
-      to: new Vector3(),
-      leftS: 0,
-      flickerS: 0,
-    }));
-    const wave = (
-      geometry: SphereGeometry | PlaneGeometry,
-      material: ShaderMaterial,
-    ): Wave => {
-      const mesh = new Mesh(geometry, material);
-      mesh.visible = false;
-      mesh.renderOrder = 3;
-      mesh.userData.noOutline = true;
-      mesh.userData.vfxPool = true;
-      return { mesh, leftS: 0, lifeS: 1, radiusM: 1 };
-    };
-    this.bursts = Array.from({ length: WAVES }, () =>
-      wave(sphere, shellMaterial()),
-    );
-    this.rings = Array.from({ length: WAVES }, () =>
-      wave(plane, floorMaterial()),
-    );
-    this.root.add(
-      ...this.arcs.map((arc) => arc.ribbon.mesh),
-      ...[...this.bursts, ...this.rings].map(({ mesh }) => mesh),
-    );
     this.off = bus.on('perk_effect', (event) => {
       if (event.user === owner) this.spawn(event);
     });
+  }
+
+  /** Buduje tylko pule, których potrzebują posiadane perki, zanim zacznie się walka. */
+  prepare(owned: (id: string) => boolean): void {
+    const needs = (ids: readonly PerkId[]) => ids.some(owned);
+    if (!this.arcs.length && needs(ARC_PERKS))
+      for (let i = 0; i < ARCS; i++) {
+        const ribbon = new SpellRibbon(ARC_POINTS);
+        this.root.add(ribbon.mesh);
+        this.arcs.push({
+          ribbon,
+          from: new Vector3(),
+          to: new Vector3(),
+          leftS: 0,
+          flickerS: 0,
+        });
+      }
+    if (!this.bursts.length && needs(BURST_PERKS)) {
+      const sphere = new SphereGeometry(1, 24, 14);
+      for (let i = 0; i < BURSTS; i++)
+        this.bursts.push(this.wave(sphere, shellMaterial()));
+    }
+    if (!this.rings.length && needs(RING_PERKS)) {
+      const plane = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+      for (let i = 0; i < RINGS; i++)
+        this.rings.push(this.wave(plane, floorMaterial()));
+    }
+  }
+
+  private wave(
+    geometry: SphereGeometry | PlaneGeometry,
+    material: ShaderMaterial,
+  ): Wave {
+    const mesh = new Mesh(geometry, material);
+    mesh.visible = false;
+    mesh.renderOrder = 3;
+    mesh.userData.noOutline = true;
+    mesh.userData.vfxPool = true;
+    this.root.add(mesh);
+    return { mesh, leftS: 0, lifeS: 1, radiusM: 1 };
   }
 
   /** Liczba widocznych efektów (testy). */
@@ -110,7 +130,7 @@ export class PerkFxRenderer {
     const tree = talentIndex.get(event.perk)?.tree.tree;
     if (!tree) return;
     if (event.kind === 'arc') {
-      if (!event.from) return;
+      if (!event.from || !this.arcs.length) return;
       const arc = this.arcs.reduce((a, b) => (b.leftS < a.leftS ? b : a));
       tint(arc.ribbon.mesh.material, tree);
       arc.from.copy(event.from);
@@ -120,6 +140,7 @@ export class PerkFxRenderer {
       return;
     }
     const pool = event.kind === 'ring' ? this.rings : this.bursts;
+    if (!pool.length) return;
     const wave = pool.reduce((a, b) => (b.leftS < a.leftS ? b : a));
     tint(wave.mesh.material, tree);
     wave.mesh.position.copy(event.point);

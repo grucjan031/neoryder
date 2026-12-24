@@ -7,7 +7,6 @@ export const achievementText = z
   .object({
     panel: z.object({
       tabsLabel: z.string(),
-      tabTalents: z.string(),
       tabAchievements: z.string(),
       heading: z.string(),
       count: z.string(),

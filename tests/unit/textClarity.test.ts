@@ -5,6 +5,8 @@ import { EventBus } from '../../src/core/events';
 import { EntityRegistry } from '../../src/core/entities';
 import { tuning } from '../../src/core/tuning';
 import { DamageSystem, Health } from '../../src/combat/damage';
+import { talentIndex } from '../../src/progression/talentSchema';
+import { describeTalent } from '../../src/progression/talents';
 import { RunManager } from '../../src/world/run';
 import { HtmlRunScreens } from '../../src/ui/runScreens';
 import { BuildSelect } from '../../src/ui/buildSelect';
@@ -139,7 +141,6 @@ it('śmierć od Egzekutora pokazuje przyczynę i jedną wskazówkę w HUD areny;
 
 const raw = import.meta.glob<Record<string, unknown>>(
   [
-    '../../src/data/talents/*.json',
     '../../src/data/implants/*.json',
     '../../src/data/powers/*.json',
     '../../src/data/modules/*.json',
@@ -166,12 +167,18 @@ for (const [file, data] of Object.entries(raw)) {
     }
   }
 }
-const entries = Object.entries(raw).flatMap(([file, data]) =>
-  (Array.isArray(data.nodes) ? data.nodes : [data]).map((entry: unknown) => ({
-    file,
-    entry,
+const entries: { file: string; entry: unknown }[] = [
+  ...Object.entries(raw).map(([file, entry]) => ({ file, entry })),
+  ...[...talentIndex.values()].map(({ node }) => ({
+    file: `talent:${node.id}`,
+    // W opisie perka parametr stoi wprost albo jako procent.
+    entry: {
+      ...node,
+      description: describeTalent(node),
+      percents: Object.values(node.params).map((value) => value * 100),
+    },
   })),
-);
+];
 const pl = (value: number): string =>
   String(Math.round(value * 10000) / 10000).replace('.', ',');
 
@@ -221,10 +228,10 @@ describe('czytelność opisów danych', () => {
       const allowed = numericValues(data);
       if (data.id === 'overloadCell')
         allowed.push(overload.maxStacks, overload.damageTakenPerStack * 100);
+      // Próg przetrwania jest stały: zostaje 1 punkt zdrowia.
+      if (data.id === 'melUndying') allowed.push(1);
       if (file.includes('/powers/') && typeof data.cost === 'number')
         allowed.push(data.cost);
-      if (data.id === 'hybridDoubleJump')
-        allowed.push(tuning.player.doubleJumpStaminaCost);
       for (const match of data.description.matchAll(/\d+(?:[.,]\d+)?/g)) {
         const number = Number(match[0].replace(',', '.'));
         expect(
