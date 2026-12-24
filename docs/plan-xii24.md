@@ -100,10 +100,10 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 ## Stan
 
-| Zadanie                     | Stan                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| A spelle                    | w toku, gałąź `spelle`, worktree `neoryder-run28`                                     |
-| B wieżyczki i minimapa      | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                         |
-| C wydajność                 | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                  |
-| Obrazki perków i spelli     | lista w `tools/textures/perkIcons.py`, oryginały w `artifacts/icons/`, generuje Codex |
-| D, E, F, G, H, I, J, etap 4 | czeka                                                                                 |
+| Zadanie                     | Stan                                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| A spelle                    | w toku, gałąź `spelle`, worktree `neoryder-run28`                                                                                     |
+| B wieżyczki i minimapa      | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                                                                         |
+| C wydajność                 | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                  |
+| Obrazki perków i spelli     | 25 z 62 gotowe w `artifacts/icons/`; limit Codexa wyczerpany do 27 XII 21:12 (albo ręczny reset), potem `bash artifacts/icons/gen.sh` |
+| D, E, F, G, H, I, J, etap 4 | czeka                                                                                                                                 |
