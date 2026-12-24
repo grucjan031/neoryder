@@ -1168,7 +1168,7 @@ function roofs(k, m) {
   k.setPieces.push({
     kind: 'spinner',
     model: 'run30_towel_drone',
-    position: vec(18.6, UP + 3.2, 5),
+    position: vec(16.4, UP + 2.95, 6.2),
     axis: 'y',
     periodS: 7,
     swingRad: 0.5,
@@ -1180,10 +1180,8 @@ function roofs(k, m) {
   at('run30_towels', 12.1, 8.6, Q);
   at('run30_bench', 19.9, 0.4, -Q);
   // Świetlik nad sauną.
-  box(k, 16, UP + 0.3, -4.6, 2.6, 0.6, 1.6, CREAM, still);
-  box(k, 16, UP + 0.62, -4.6, 2.4, 0.06, 1.4, 'neon_amber', still);
-  for (const x of [15.2, 16, 16.8])
-    box(k, x, UP + 0.67, -4.6, 0.07, 0.05, 1.5, GOLD, still);
+  at('run30_skylight', 16, -4.6, 0);
+  k.fx('steam', 15.1, UP + 1.1, -3.9, 0.5);
   out(k, 'roofE', 16, UP + 1.6, -4.6, COLOR.amber, 22, 9.5, UP);
   // Lampiony nad tarasem na słupkach.
   for (const [x, z] of [
@@ -1199,8 +1197,8 @@ function roofs(k, m) {
   at('run30_exchanger', 12.4, 16.6, PI);
   at('city_crates', 18.6, 13.2, 0.3);
   at('trm_pallet_wrapped', 19.8, 16.6, 0.1);
-  k.deco('run28_deck_lamp', 8.4, UP, 17.2, 0);
-  out(k, 'roofE', 8.4, UP + 2.2, 17, WARM, 22, 10.5, UP);
+  k.deco('run28_deck_lamp', 7.7, UP, 17.3, 0);
+  out(k, 'roofE', 9.4, UP + 2.2, 17, WARM, 20, 10.5, UP);
   k.deco('run28_deck_lamp', 16.4, UP, 12.4, 0);
   out(k, 'roofE', 16.4, UP + 2.2, 12.4, COLOR.violet, 22, 10.5, UP);
   for (const [model, x, z, yaw, s] of [
@@ -1231,6 +1229,7 @@ function laundry(k, m) {
   for (const [i, x] of [-19.6, -17.6, -15.6, -13.6].entries()) {
     const z = 6 - 0.17 - 0.7;
     at('run30_washer', x, z, PI);
+    if (i) k.deco(`run30_wash_${'abcd'[i]}`, x, LOW, z, PI);
     k.setPieces.push({
       kind: 'spinner',
       model: 'run30_drum',
@@ -1336,8 +1335,8 @@ function boiler(k, m) {
   m.against('boiler', 'e', -1, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'w', -7.8, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'w', 3.9, 'kz_tool_wall', { gap: 0.03 });
-  at('run30_coal', 10, -3.4, 0.1);
-  at('run30_coal', 10.4, -1.6, -0.15);
+  at('run30_coal', 10, -3.4, 0);
+  at('run30_coal', 10.4, -1.6, 0);
   at('run30_coal', 18.8, -6.8, 0.05);
   at('kz_tool_cart', 13.4, -5.4, 0.5);
   at('kz_barrels', 7.3, -6.2, 0.4);
@@ -1456,7 +1455,14 @@ function street(k, m) {
   k.deco('run30_portal', 0, 0, 18.17, 0);
   for (const s of [-1, 1])
     box(k, s * 1.65, 1.6, 18.5, 0.6, 3.2, 0.7, 'metal', hidden);
-  k.holo('run30_holo_zuraw', 0, 6.2, 19.17, 2.92, 2.19, 0, '#ffffff');
+  // Dwa żurawie z projektorów na dachach skrzydeł: na tle nieba, prawy na wprost miejsca startu.
+  for (const [x, z, yaw] of [
+    [12.4, 12, -0.47],
+    [-10.2, 13.2, 0.29],
+  ]) {
+    m.put('city_holo_projector', x, z, yaw, UP);
+    k.holo('run30_holo_zuraw', x, UP + 5.8, z, 7.2, 5.4, yaw, '#ffffff');
+  }
   k.neon('run30_sign_para', 0, TOP + 2.1, 17.4, 7, 3.5, 0, '#ffffff', 0.05);
   for (const x of [-2.4, 2.4]) {
     box(k, x, TOP + 1.2, 17.1, 0.16, 2.4, 0.16, WALNUT, still);
@@ -1468,16 +1474,13 @@ function street(k, m) {
       ...still,
     });
   }
-  for (const [x, texture] of [
-    [-3.1, 'run30_price'],
-    [3.1, 'run30_rules'],
-  ]) {
-    box(k, x, 1.12, 19.6, 1.16, 1.5, 0.08, WALNUT, still);
-    box(k, x, 1.9, 19.6, 1.26, 0.08, 0.16, 'nat_snow', still);
-    for (const s of [-1, 1])
-      box(k, x + s * 0.55, 0.19, 19.6, 0.1, 0.38, 0.5, GOLD, still);
-    m.print(texture, x, 1.12, 19.655, 1.0, 1.34, 0);
-  }
+  // Regulamin po staremu na papierze, cennik na ekranie.
+  box(k, -3.1, 1.12, 19.6, 1.16, 1.5, 0.08, WALNUT, still);
+  box(k, -3.1, 1.9, 19.6, 1.26, 0.08, 0.16, 'nat_snow', still);
+  for (const s of [-1, 1])
+    box(k, -3.1 + s * 0.55, 0.19, 19.6, 0.1, 0.38, 0.5, GOLD, still);
+  m.print('run30_rules', -3.1, 1.12, 19.655, 1.0, 1.34, 0);
+  m.put('run30_price_board', 3.1, 19.6, 0);
   k.neon('hotel', -18.4, 5.2, 26.85, 1.6, 3.2, PI, COLOR.violet, 0.3);
   k.neon('ramen', 13, 4.6, 26.85, 2.6, 1.3, PI, COLOR.green, 0.2);
   k.deco('mall_storefront', 12.4, 0, 26.98, PI);
@@ -1498,13 +1501,14 @@ function street(k, m) {
   k.setPieces.push({
     kind: 'spinner',
     model: 'run30_towel_drone',
-    position: vec(10.5, 5.6, 22.8),
+    position: vec(13.5, 5.3, 19),
     axis: 'y',
     periodS: 9,
     swingRad: 0.6,
     yaw: -2.2,
   });
-  m.put('mall_bench', 8.4, 19.6, 0);
+  // Podgrzewana wiata z rozkładem dla wracających z łaźni.
+  m.put('run30_shelter', 9.4, 19.2, 0);
   m.put('mall_bench', -8.6, 19.6, 0);
   m.put('city_highway_barrier', -9.6, 23.4, Q);
   m.put('city_highway_barrier', 10.6, 22.8, Q);

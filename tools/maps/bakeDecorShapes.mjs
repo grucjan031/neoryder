@@ -31,6 +31,8 @@ const EXACT_GRIDS = [
   [30, 4000],
   [50, Infinity],
 ];
+/** Modele z drobną rzeźbą, której siatka 15 cm już nie oddaje: gęstsze zaokrąglenie mimo liczby trójkątów. */
+const FINE_GRIDS = { run30_fountain: 15 };
 const RAYS = 1000;
 
 function trimeshWorld(points) {
@@ -100,7 +102,8 @@ function error(mesh, boxes, min, max) {
 }
 
 /** Siatka modelu ze scalonymi wierzchołkami: `v` w jednostkach zapisu, `f` po trzy indeksy. */
-function exactMesh(tri) {
+function exactMesh(tri, model) {
+  if (FINE_GRIDS[model]) return weldedMesh(tri, FINE_GRIDS[model]);
   let mesh;
   for (const [grid, limit] of EXACT_GRIDS) {
     mesh = weldedMesh(tri, grid);
@@ -180,7 +183,13 @@ function bake(model) {
   }
   mesh.free();
   if (precise && best.gap >= GAP_SHARE)
-    return { model, exact: true, blocked: 0, leaked: 0, boxes: exactMesh(tri) };
+    return {
+      model,
+      exact: true,
+      blocked: 0,
+      leaked: 0,
+      boxes: exactMesh(tri, model),
+    };
   return {
     ...best,
     boxes: best.boxes.map((b) => b.map((v) => Math.round(v / UNIT_M))),

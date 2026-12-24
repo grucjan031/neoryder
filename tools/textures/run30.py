@@ -1,7 +1,8 @@
 """Ekrany i hologramy łaźni „Para” (run30), rysowane proceduralnie w Pillow.
 
 python tools/textures/run30.py
-Zapisuje screens/screen_run30.webp (atlas ekranów wszczepionych w modele, pola w `CELLS`), holo/run30_holo_*.webp
+Zapisuje screens/screen_run30.webp i screen_run30b.webp (atlasy ekranów wszczepionych w modele, pola w `CELLS`
+i `CELLS_B`), holo/run30_holo_*.webp
 oraz wpisy w manifest.json i catalog.json. Pola atlasu czyta tools/blender/sets/run30_para.py.
 """
 import json
@@ -27,6 +28,12 @@ CELLS = {
     "lock_free": (0, 928, 192, 96), "lock_taken": (192, 928, 192, 96),
     "lock_gun": (384, 928, 192, 96), "bars": (576, 928, 192, 96), "hair": (768, 928, 256, 96),
 }
+# Drugi atlas: ulica, dachy i programy pralek.
+CELLS_B = {
+    "price": (0, 0, 448, 640), "stop": (448, 0, 576, 384), "skylight": (448, 384, 576, 216),
+    "smog": (448, 600, 256, 128), "wash_b": (704, 600, 256, 128),
+    "wash_c": (448, 728, 256, 128), "wash_d": (704, 728, 256, 128),
+}
 
 
 def draw_all():
@@ -41,10 +48,11 @@ def draw_all():
             fonts[key] = ImageFont.truetype(str(ROOT / f"public/assets/fonts/Rajdhani-{'SemiBold' if bold else 'Medium'}.ttf"), size)
         return fonts[key]
 
-    atlas = Image.new("RGB", (S, S), "#000000")
+    atlas, atlas_b = Image.new("RGB", (S, S), "#000000"), Image.new("RGB", (S, S), "#000000")
+    fields = {**CELLS, **CELLS_B}
 
     def cell(name, rim=AMBER, radius=12):
-        x, y, w, h = CELLS[name]
+        x, y, w, h = fields[name]
         image = Image.new("RGB", (w, h), INK)
         d = ImageDraw.Draw(image)
         if rim:
@@ -52,11 +60,11 @@ def draw_all():
         return image, d, w, h
 
     def put(name, image):
-        x, y, w, h = CELLS[name]
+        x, y, w, h = fields[name]
         glow = image.filter(ImageFilter.GaussianBlur(5))
         a = np.asarray(image).astype(float)+np.asarray(glow).astype(float)*.35
         a[::4] *= .82  # linie wyświetlacza
-        atlas.paste(Image.fromarray(np.clip(a, 0, 255).astype("uint8")), (x, y))
+        (atlas_b if name in CELLS_B else atlas).paste(Image.fromarray(np.clip(a, 0, 255).astype("uint8")), (x, y))
 
     # Bramka ze skanerem.
     im, d, w, h = cell("gate", AMBER, 20)
@@ -179,10 +187,17 @@ def draw_all():
     # Małe odczyty 256 × 128.
     def small(name, big, sub, tint, tint2=WHITE):
         im, d, w, h = cell(name, tint)
-        d.text((128, 48), big, font=font(58), fill=tint, anchor="mm")
+        size = 58
+        while d.textlength(big, font=font(size)) > 226:
+            size -= 1
+        d.text((128, 48), big, font=font(size), fill=tint, anchor="mm")
         d.text((128, 98), sub, font=font(32), fill=tint2, anchor="mm")
         put(name, im)
     small("wash", "TOGI 60°", "ZOSTAŁO 12 MIN", GREEN)
+    small("wash_b", "RĘCZNIKI 90°", "WIRUJE", AMBER)
+    small("wash_c", "SZLAFROKI", "SUSZENIE 4 MIN", BLUE)
+    small("wash_d", "TOGA Z DZIURĄ", "DELIKATNIE", WHITE, AMBER)
+    small("smog", "DYM 0,2", "FILTR 98%", GREEN)
     small("heat", "71%", "ODZYSK CIEPŁA", AMBER)
     small("bike", "72%", "ŁADOWANIE", GREEN)
     small("pipe", "5,2 BAR", "OBIEG WSCHÓD", AMBER)
@@ -202,10 +217,47 @@ def draw_all():
     im, d, w, h = cell("hair", AMBER, 10)
     d.text((128, 48), "NA JEŻA", font=font(52), fill=AMBER, anchor="mm")
     put("hair", im)
+
+    # Cennik przed wejściem: te same pozycje co na papierowym, z jedną nową.
+    im, d, w, h = cell("price", AMBER, 22)
+    d.text((224, 66), "CENNIK", font=font(104), fill=WHITE, anchor="mm")
+    d.line((36, 128, 412, 128), fill=AMBER, width=5)
+    for i, (name, price) in enumerate((("KĄPIEL", "12"), ("SAUNA", "15"), ("MASAŻ", "30"), ("MILCZENIE", "100"))):
+        y = 182+i*82
+        d.text((38, y), name, font=font(60), fill=AMBER, anchor="lm")
+        d.text((412, y), price, font=font(74), fill=WHITE, anchor="rm")
+    d.line([c for x in range(36, 414, 4) for c in (x, 492+9*sin(x/22))], fill=BLUE, width=6)
+    d.line([c for x in range(36, 414, 4) for c in (x, 512+9*sin(x/22+1.6))], fill=WHITE, width=4)
+    d.text((224, 556), "WOLNE BALIE: 2", font=font(52), fill=GREEN, anchor="mm")
+    d.text((224, 604), "W BUTACH NIE WCHODZIĆ", font=font(33), fill=AMBER, anchor="mm")
+    put("price", im)
+
+    # Rozkład w podgrzewanej wiacie.
+    im, d, w, h = cell("stop", GREEN, 20)
+    d.text((30, 50), "ŁAŹNIA PARA", font=font(64), fill=WHITE, anchor="lm")
+    d.text((546, 50), "−4°", font=font(60), fill=AMBER, anchor="rm")
+    d.line((30, 92, 546, 92), fill=GREEN, width=4)
+    for i, (line, goal, wait, tint) in enumerate((("N30", "KRYTA HALA", "4 MIN", GREEN), ("N7", "BULWAR", "11 MIN", GREEN), ("13", "DONIKĄD", "ZARAZ", AMBER))):
+        y = 140+i*70
+        d.rounded_rectangle((30, y-28, 122, y+28), 10, fill=tint)
+        d.text((76, y), line, font=font(50), fill=INK, anchor="mm")
+        d.text((144, y), goal, font=font(50), fill=WHITE, anchor="lm")
+        d.text((546, y), wait, font=font(52), fill=tint, anchor="rm")
+    d.text((288, 346), "ŁAWKA GRZEJE OD 0°", font=font(42), fill=AMBER, anchor="mm")
+    put("stop", im)
+
+    # Świetlik nad sauną.
+    im, d, w, h = cell("skylight", AMBER, 18)
+    d.text((28, 68), "SAUNA", font=font(92), fill=WHITE, anchor="lm")
+    d.text((548, 68), "88°", font=font(118), fill=AMBER, anchor="rm")
+    d.line((28, 126, 548, 126), fill=DIM, width=4)
+    d.text((288, 168), "ŚWIETLIK: NIE ZAGLĄDAĆ", font=font(49), fill=GREEN, anchor="mm")
+    put("skylight", im)
     for x, y in ((0, 0), (S-24, 0), (0, S-24), (S-24, S-24)):
         atlas.paste(Image.new("RGB", (4, 4)), (x if x == 0 else S-4, y if y == 0 else S-4))
 
     return {"screens/screen_run30": (atlas, "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”"),
+            "screens/screen_run30b": (atlas_b, "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek"),
             "holo/run30_holo_zuraw": (crane(font), "Hologram: żuraw wzlatujący z pary"),
             "holo/run30_holo_herbata": (tea(font), "Hologram: karta herbat")}
 
@@ -240,43 +292,42 @@ def crane(font):
         def at(u, v):
             return (root[0]+u*length*c-v*w*s, root[1]+u*length*s+v*w*c)
         pts = [at(0, -.25), at(.35, -.55), at(.8, -.5), at(1, -.05), at(.86, .42), at(.4, .5), at(0, .25)]
-        shape(pts, fill, line, 2)
-        de.line(px([at(.05, 0), at(.9, 0)]), fill=line, width=K)
+        shape(pts, fill, line, 5)
 
-    def wing(arm, a0, a1, l0, l1, n, dark, far):
+    def wing(arm, a0, a1, l0, l1, n, far):
         path = bez(arm, 60)
-        for row, (scale, tone) in enumerate(((1, 0), (.58, 1), (.32, 2))):
+        for row, (scale, tone) in enumerate(((1, 0), (.5, 2))):
             for i in range(n):
                 t = i/(n-1)
                 root = path[int(4+(len(path)-5)*t)]
                 a = a0+(a1-a0)*t**1.25
                 length = (l0+(l1-l0)*t)*scale*(1-.18*max(0, t-.8)/.2)
-                fills = [("#0a1a48", "#0e2460", "#142f7a"), ("#081238", "#0a1848", "#0c1e58")][far]
-                feather(root, a, length, 34*(1 if row == 0 else .8), fills[tone], ("#3d7bff", "#2a55b8")[far] if row else ("#fff1d6", "#3d7bff")[far])
-        de.line(px(path), fill="#ffae1a" if not far else "#3d7bff", width=6*K, joint="curve")
+                fills = [("#2450c8", "#2a5ce0", "#3d7bff"), ("#16348c", "#1a3ea4", "#2450c8")][far]
+                feather(root, a, length, 50*(1 if row == 0 else .8), fills[tone], ("#fff1d6", "#3d7bff")[far])
+        de.line(px(path), fill="#ffae1a" if not far else "#3d7bff", width=12*K, joint="curve")
 
     # Dalsze skrzydło, ogon, tułów z szyją, bliższe skrzydło.
-    wing([(500, 390), (560, 270), (630, 200), (716, 128)], .25*pi, -.16*pi, 140, 185, 13, True, 1)
-    for i in range(6):
-        feather((372, 452), pi*(.86+.05*i), 150-8*i, 30, "#0a1a48", "#fff1d6")
+    wing([(500, 390), (560, 270), (630, 200), (716, 128)], .25*pi, -.16*pi, 140, 185, 8, 1)
+    for i in range(3):
+        feather((380, 456), pi*(.86+.13*i), 150-10*i, 46, "#2450c8", "#fff1d6")
     body = bez([(350, 470), (400, 380), (520, 360), (640, 410)])+bez([(640, 410), (700, 400), (770, 330), (850, 338)])
     back = bez([(850, 352), (780, 356), (720, 440), (640, 456)])+bez([(640, 456), (560, 520), (440, 510), (350, 470)])
-    shape(body+back, "#122a70", "#fff1d6", 4)
-    shape(bez([(846, 330), (872, 318), (896, 334), (890, 352)], 12)+bez([(890, 352), (872, 362), (856, 360), (846, 352)], 12), "#1a3a8c", "#fff1d6", 4)
-    shape([(890, 334), (966, 350), (890, 352)], "#5a3c08", "#ffae1a", 3)
+    shape(body+back, "#2a5ce0", "#fff1d6", 9)
+    shape(bez([(846, 330), (872, 318), (896, 334), (890, 352)], 12)+bez([(890, 352), (872, 362), (856, 360), (846, 352)], 12), "#3d7bff", "#fff1d6", 8)
+    shape([(890, 330), (976, 350), (890, 356)], "#ffae1a", "#ffae1a", 4)
     de.ellipse((872*K, 334*K, 880*K, 342*K), fill="#ffae1a")
-    shape(bez([(852, 326), (866, 312), (884, 318), (892, 332)], 10), "#6a4608", "#ffae1a", 2)
+    shape(bez([(852, 326), (866, 312), (884, 318), (892, 332)], 10), "#ffae1a", "#ffae1a", 5)
     for dx in (0, 14):
-        de.line(px(bez([(420+dx, 494), (340+dx, 540), (250+dx, 560), (150+dx, 566)])), fill="#ffae1a", width=4*K)
-    wing([(470, 404), (420, 270), (360, 190), (214, 88)], .62*pi, 1.02*pi, 160, 230, 15, False, 0)
+        de.line(px(bez([(420+dx, 494), (340+dx, 540), (250+dx, 560), (150+dx, 566)])), fill="#ffae1a", width=8*K)
+    wing([(470, 404), (420, 270), (360, 190), (214, 88)], .62*pi, 1.02*pi, 170, 240, 9, 0)
     # Stawy skrzydeł i szyi: znak, że to mechaniczny patron łaźni.
-    for x, y, r in ((470, 404, 13), (392, 236, 10), (640, 432, 9), (764, 350, 8)):
-        de.ellipse(((x-r)*K, (y-r)*K, (x+r)*K, (y+r)*K), outline="#ffae1a", width=3*K, fill="#2a1c04")
+    for x, y, r in ((470, 404, 22), (392, 236, 18), (640, 420, 15)):
+        de.ellipse(((x-r)*K, (y-r)*K, (x+r)*K, (y+r)*K), outline="#fff1d6", width=5*K, fill="#ffae1a")
     # Para: pasma fal pod żurawiem.
-    for q in range(6):
-        y0 = 610+q*24
+    for q in range(4):
+        y0 = 612+q*38
         pts = [(x, y0+(16-q)*sin(x/64+q*.9)+6*sin(x/23+q)) for x in range(130+q*34, 900-q*30, 6)]
-        de.line(px(pts), fill=("#fff1d6", "#3d7bff", "#ffae1a")[q % 3], width=(4-q//3)*K, joint="curve")
+        de.line(px(pts), fill=("#fff1d6", "#3d7bff", "#ffae1a")[q % 3], width=8*K, joint="curve")
     # W każdym punkcie wygrywa jaśniejsza warstwa w całości: mieszanie kanałów dałoby róż i cyjan.
     def over(a, b):
         return np.where((b.max(axis=2) > a.max(axis=2))[..., None], b, a)

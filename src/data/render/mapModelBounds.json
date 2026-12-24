@@ -18626,7 +18626,7 @@
   },
   "run30_portal": {
     "min": [-2.242, 0.0, -0.05],
-    "max": [2.242, 5.11, 1.297],
+    "max": [2.242, 5.11, 1.044],
     "materials": [
       "mat_light_white",
       "mat_neon_amber",
@@ -19091,13 +19091,18 @@
     ]
   },
   "run30_chimney": {
-    "min": [-0.85, 0.0, -0.85],
-    "max": [0.85, 5.0, 0.85],
+    "min": [-0.905, 0.0, -0.905],
+    "max": [0.905, 5.0, 0.905],
     "materials": [
       "mat_canal_stone_wall",
       "mat_mtr_steel",
+      "mat_neon_green",
       "mat_run30_copper",
-      "mat_run30_tile"
+      "mat_run30_cream",
+      "mat_run30_tile",
+      "mat_screen_run30b",
+      "mat_vlt_brass",
+      "mat_vlt_dark"
     ]
   },
   "run30_lockers": {
@@ -19346,6 +19351,74 @@
       "mat_neon_blue",
       "mat_run28_gold",
       "mat_vlt_brass"
+    ]
+  },
+  "run30_wash_b": {
+    "min": [0.08, 1.57, 0.619],
+    "max": [0.52, 1.79, 0.628],
+    "materials": ["mat_screen_run30b", "mat_vlt_dark"]
+  },
+  "run30_wash_c": {
+    "min": [0.08, 1.57, 0.619],
+    "max": [0.52, 1.79, 0.628],
+    "materials": ["mat_screen_run30b", "mat_vlt_dark"]
+  },
+  "run30_wash_d": {
+    "min": [0.08, 1.57, 0.619],
+    "max": [0.52, 1.79, 0.628],
+    "materials": ["mat_screen_run30b", "mat_vlt_dark"]
+  },
+  "run30_price_board": {
+    "min": [-0.75, 0.0, -0.25],
+    "max": [0.75, 2.498, 0.25],
+    "materials": [
+      "mat_nat_snow",
+      "mat_neon_amber",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_cream",
+      "mat_run30_tile",
+      "mat_screen_run30b",
+      "mat_vlt_brass",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_shelter": {
+    "min": [-1.615, 0.0, -0.715],
+    "max": [1.615, 2.797, 0.83],
+    "materials": [
+      "mat_blk_violet",
+      "mat_light_white",
+      "mat_mtr_navy",
+      "mat_nat_snow",
+      "mat_neon_amber",
+      "mat_res_nero_marble",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_tile",
+      "mat_run6_plank",
+      "mat_screen_run30b",
+      "mat_vlt_brass",
+      "mat_vlt_dark",
+      "mat_vlt_emerald"
+    ]
+  },
+  "run30_skylight": {
+    "min": [-1.37, 0.0, -0.87],
+    "max": [1.37, 2.06, 1.001],
+    "materials": [
+      "mat_mtr_navy",
+      "mat_mtr_steel",
+      "mat_nat_snow",
+      "mat_neon_amber",
+      "mat_run28_gold",
+      "mat_run30_copper",
+      "mat_run30_cream",
+      "mat_run30_tile",
+      "mat_screen_run30b",
+      "mat_vlt_brass",
+      "mat_vlt_dark"
     ]
   }
 }

@@ -7369,5 +7369,15 @@
     "subject": "Hologram: karta herbat",
     "prompt": "Proceduralne: tools/textures/run30.py",
     "set": "run30"
+  },
+  {
+    "id": "screen_run30b",
+    "category": "screens",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
+    "subject": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
   }
 ]

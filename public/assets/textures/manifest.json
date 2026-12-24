@@ -7595,9 +7595,9 @@
     "path": "holo/run30_holo_zuraw.webp",
     "width": 1024,
     "height": 768,
-    "dominantColor": "#0b1a49",
+    "dominantColor": "#2450c7",
     "description": "Hologram: żuraw wzlatujący z pary",
-    "bytes": 100182
+    "bytes": 74414
   },
   {
     "id": "run30_holo_herbata",
@@ -7608,5 +7608,15 @@
     "dominantColor": "#271600",
     "description": "Hologram: karta herbat",
     "bytes": 37516
+  },
+  {
+    "id": "screen_run30b",
+    "category": "screens",
+    "path": "screens/screen_run30b.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
+    "bytes": 119308
   }
 ]
