@@ -325,7 +325,7 @@ test('hub: NPC (pięć kluczowych postaci i mieszkańcy), spojrzenie pokazuje �
     z: number;
   }[];
   const ids = npcs.map((npc) => npc.id);
-  expect(ids).toHaveLength(40);
+  expect(ids).toHaveLength(41);
   expect(ids).toEqual(
     expect.arrayContaining(['bajt', 'mira', 'szron', 'tomasz', 'wolan']),
   );

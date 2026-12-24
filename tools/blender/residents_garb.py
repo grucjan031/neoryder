@@ -306,6 +306,18 @@ def g_zofia(d):
 
 
 @garb
+def g_seweryn(d):
+    # Długi płaszcz po czymś uroczystszym, na nim szal z kurtyny teatralnej z mosiężną frędzlą.
+    skirt(d, d.col, 1.04, .30, .075, slit=.26, folds=7, rows=10, bands={8: "c_"+shade(d.base, .7), 9: "c_"+shade(d.base, .7)})
+    P = mantle(d, "c_33406a", drop=.17, reach=.33, off=.022, flare=.016, back=.34, a0=.30, a1=tau-.30, rows=8,
+               bands={0: "c_2a3558", 6: "c_8a6a3a"}, collar=("c_2a3558", .024))
+    fringe_(P, "c_a5843f", .038, 1, .0034)
+    for sx in (-1, 1):
+        d.sleeve(sx, .60, .722, d.col, .009, rows=3)
+        bands_(d, sx, (.612,), .010, "c_"+shade(d.base, 1.6), .012)
+
+
+@garb
 def g_teo(d):
     # Służbowa pelerynka motorniczego ze złotą lamówką.
     mantle(d, "c_3c5478", drop=.22, reach=.35, off=.018, flare=.014, back=.26, rows=7, bands={6: "c_c9a05a"}, collar=("c_2a3a56", .020))

@@ -3059,6 +3059,18 @@ export const tuning = {
     ferryLanternColor: '#ffae1a',
     ferryLanternOpacity: 0.85,
     ferryGlowM: 2.6,
+    /** Czerpnia Seweryna: krople, kamyki, ruch jałowy (m, rad/s), rozstępowanie przed graczem i fala po nauce spella. */
+    mentorDrops: 170,
+    mentorLowDropShare: 0.22,
+    mentorDropSizeM: { min: 0.006, max: 0.013 },
+    mentorStones: 9,
+    mentorBobM: 0.012,
+    mentorOrbitRadS: 0.09,
+    mentorPartRadiusM: 0.65,
+    mentorPulseS: 2.4,
+    mentorPulseReachM: 9,
+    mentorPulseLiftM: 0.3,
+    mentorHaloOpacity: 0.32,
     /** Bilard w barze: prędkość białej po uderzeniu (m/s), opór sukna (m/s²), sprężystość bil i band, podkroki, próg stuku (m/s). */
     billiardCueSpeedMS: { min: 4.3, max: 4.8 },
     billiardFrictionMS2: 0.36,

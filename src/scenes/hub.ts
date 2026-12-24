@@ -45,6 +45,7 @@ import { HubNightTrain } from '../world/hubNightTrain';
 import { HubNightTrainView } from './hubNightTrainView';
 import { FERRY_STACK, HubFerry } from '../world/hubFerry';
 import { HubFerryView } from './hubFerryView';
+import { HubMentorView } from './hubMentorView';
 import { HubRoomView } from './hubRoomView';
 import { HubLooks, hubLooks } from '../world/hubLooks';
 import { HubProps, hubPropTextsSchema } from '../world/hubProps';
@@ -456,6 +457,7 @@ export class HubScene implements Scene {
   private turnstiles: HubTurnstiles | null = null;
   private turnstilesView: HubTurnstilesView | null = null;
   private starsView: HubStarsView | null = null;
+  private mentorView: HubMentorView | null = null;
   private starsS = 0;
   /** Ostatnie wychylenie gałki pada przy automacie (−1, 0, 1). */
   private arcadeTilt = 0;
@@ -757,10 +759,17 @@ export class HubScene implements Scene {
         ctx.tuning.hub,
       );
       this.root.add(this.starsView.root);
+      this.mentorView = HubMentorView.create(
+        this.layout,
+        ctx.rng.fork('hub-mentor'),
+        ctx.tuning.hub,
+      );
+      if (this.mentorView) this.root.add(this.mentorView.root);
     }
     if (this.loadModels)
       await Promise.all([
         this.turnstilesView?.load(),
+        this.mentorView?.load(),
         this.toys.knivesView?.load(),
         this.toys.puppetsView?.load(),
         this.toys.rideView?.load(this.root),
@@ -850,6 +859,10 @@ export class HubScene implements Scene {
       ...META_EVENTS.map((name) =>
         ctx.bus.on(name, () => this.screens.refresh?.()),
       ),
+    );
+    this.off.push(
+      ctx.bus.on('unlock_purchased', () => this.mentorView?.pulse()),
+      ctx.bus.on('power_upgraded', () => this.mentorView?.pulse()),
     );
     this.registerCommands();
     this.fauna = new HubFauna(ctx, this.root, this.layout, () =>
@@ -2376,9 +2389,7 @@ export class HubScene implements Scene {
     radiusM: number,
     player: Vec3,
   ): boolean {
-    return (
-      this.sayNearby(kind, this.hubEvents[kind], radiusM, player) !== null
-    );
+    return this.sayNearby(kind, this.hubEvents[kind], radiusM, player) !== null;
   }
 
   /** Zwraca mieszkańca, który się odezwał, albo `null`, gdy nikogo nie ma lub trwa rozmowa. */
@@ -2756,6 +2767,16 @@ export class HubScene implements Scene {
     this.ferryView?.update(alpha, frameDt);
     this.turnstilesView?.update(alpha);
     this.starsView?.update(frameDt ?? 0);
+    if (this.mentorView) {
+      const shown = this.roomView?.shows('mentor') ?? true;
+      this.mentorView.root.visible = shown;
+      if (shown)
+        this.mentorView.update(
+          frameDt ?? 0,
+          this.player.getState().position,
+          loadSettings().reduceMotion,
+        );
+    }
     this.propView?.update(frameDt);
     const aimed =
       target?.kind === 'prop'
@@ -3528,6 +3549,7 @@ export class HubScene implements Scene {
       this.ferryView?.dispose();
       this.turnstilesView?.dispose();
       this.starsView?.dispose();
+      this.mentorView?.dispose();
       for (const { view } of this.screenViews) view.dispose();
       this.hideoutNotice?.dispose();
       this.ambience?.dispose();

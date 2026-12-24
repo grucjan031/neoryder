@@ -826,6 +826,52 @@
         "An unfinished letter: “Mum, it’s warm here and I’ve got the top bunk...”. Then nothing. The pen lies beside it.",
         "Someone’s been playing patience for a week. The queen of hearts is missing. She’s under the mug."
       ]
+    },
+    {
+      "id": "look_scar",
+      "name": "Mark on the wall",
+      "lines": [
+        "A ring, twelve strokes, one upright line in the middle. Painted over, scraped off, painted over again.",
+        "The stroke at the very bottom took the plaster with it. He didn't try that hard with any of the others.",
+        "The longer you look, the harder the paint pretends there's nothing underneath."
+      ],
+      "shifts": {
+        "night": [
+          "In the dark the lines go half a tone lighter. By morning the wall is grey again."
+        ]
+      }
+    },
+    {
+      "id": "look_rain",
+      "name": "Hanging drops",
+      "lines": [
+        "A drop hangs at eye level. It shies away from your finger and waits for you to take your hand back.",
+        "Each one holds the whole room upside down. In one of them somebody is sitting at the piano, though the piano stool is empty.",
+        "Cold. It smells of roof, of cloud and very slightly of iron."
+      ],
+      "shifts": {
+        "dawn": [
+          "Light comes through the drops and leaves small spots on the floor. Not one of them moves."
+        ]
+      }
+    },
+    {
+      "id": "look_strings",
+      "name": "Strings on the wall",
+      "lines": [
+        "You pluck one. The third from the left answers, and it takes its time.",
+        "A theatre ticket, row seven. The date is older than the station. Nobody ever tore it.",
+        "Three strings have snapped and nobody took them down. The ends are wrapped in thread so they won't cut anyone."
+      ]
+    },
+    {
+      "id": "look_marks",
+      "name": "Chalk marks",
+      "lines": [
+        "Four and one across. Row after row. Where it worked, there's a little tuning fork.",
+        "Nine rows, four forks. The longest run ends in a broken piece of chalk.",
+        "Above the last row someone has added: \"Breathe, you old fool.\""
+      ]
     }
   ]
 }

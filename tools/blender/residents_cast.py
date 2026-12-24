@@ -644,6 +644,33 @@ def ocalala():
 RAG = ["c_6a5a3a", "c_4e5a48", "c_5a4a6a", "c_7a5a38"]
 
 
+@who
+def seweryn():
+    h = Head("a08270", w=.96, jaw=.94, chin=1.05, nose=1.25, nosew=.95, cheek=1.35, brow=1.25, long=1.06, age=1., hook=.6)
+    h.face("6b5f86", "8d8986", open_=.26, browang=.35, browt=1.5, mouth=.020, smile=.15, bags=1.4)
+    # Prawe oko zmętniało: biała rogówka z resztką dawnego blasku.
+    ex, ey, ez, r = h.eye
+    look = norm((.06, -.02, 1))
+    ell("head", "c_cbbfca", np.array((-ex, ey, ez))+look*(r*.86), (.0082, .0082, .0040), 12, 6)
+    ell("head", "c_a878a4", np.array((-ex, ey, ez))+look*(r*1.02), (.0030, .0030, .0014), 10, 5)
+    # Blizna po odprysku kamertonu, od brwi do policzka.
+    h.ink([(-.036, .166), (-.041, .148), (-.044, .112), (-.050, .094)], .0019, "d9c0b0", .002)
+    # Długie siwe włosy zaczesane do tyłu i związane nisko sznurkiem.
+    h.shell("8f8b89", [(0, .213), (.45, .210), (.75, .186), (1.05, .128), (1.6, .062), (2.2, .020), (pi, .010)], .013, 38, .45)
+    for i, (a, w) in enumerate(((-.42, .011), (-.25, .012), (-.08, .012), (.10, .012), (.27, .012), (.44, .011))):
+        h.lock(("a19c99", "938f8c")[i % 2], [(a, .204, -.004), (a*1.1, .226, .013), (a*1.3, .251, .012)], w, tip=.5, base=.35)
+    h.curtain("827e7d", 1.75, 4.53, 17, -.030, .014, .005, 8, .002, .20)
+    h.lock("a19c99", [(-.55, .226, .010), (-.95, .190, .017), (-1.20, .130, .014), (-1.28, .070, .012)], .0085)
+    h.lock("a19c99", [(.62, .224, .010), (1.02, .185, .016), (1.24, .125, .013)], .0075)
+    tube("head", "c_c9a05a", ring((0, -.012, -.098), .020, "y", 12), .0050, 5, close=True)
+    for x in (-.012, 0, .012):
+        h.lock("827e7d", [np.array((x*.6, -.008, -.100)), np.array((x, -.045, -.112)), np.array((x*1.2, -.085, -.108)), np.array((x*.5, -.120, -.100))], .013, tip=.2)
+    h.beard("938f8c", .034, .009, .070, w=.010)
+    h.tache("a5a09c", .0074, .029, .013)
+    # Lewa dłoń: jaśniejszy ślad po pierścieniu, który zdjął ostatni.
+    tube("hand_l", "c_d8c2b2", ring((.012, .092, .006), .0115, "y", 10), .0026, 5, close=True)
+
+
 @wear
 def w_mira(d):
     d.pocket(-.075, -.03, .07, .075, mat="c_4e4432")
@@ -783,6 +810,30 @@ def w_zofia(d):
     for i, (c, h) in enumerate((("c_"+STEEL, .05), ("c_cfc4b0", .035), ("c_8fa39a", .045))):
         p = d.p(-.10+.02*i, .0, .014)
         tube("chest", c, [p, p+np.array((0, h*.7, .002))], .005, 6)
+
+
+@wear
+def w_seweryn(d):
+    for sx in (-1, 1):
+        d.panel(d.dark, sx*.052, .085, .058, .070, .011, skew=sx*.5)
+        d.pocket(sx*.085, -.085, .070, .060)
+    for y in (.02, -.04, -.10):
+        d.button(.012, y, "c_6a5a48", .008, .007)
+    # Na piersi jaśniejsze kółko: ślad po odprutym hafcie, dookoła dziurki po igle.
+    d.panel("c_"+shade(d.base, 1.28), -.086, .015, .050, .050, .0085, n=6, m=6)
+    c = np.array((-.086, .015))
+    d.seam([tuple(c+np.array((cos(t*tau/12), sin(t*tau/12)))*.021) for t in range(13)], .0016, "c_"+shade(d.base, 1.75), off=.0105)
+    d.seam([(-.086, -.003), (-.086, .033)], .0016, "c_"+shade(d.base, 1.75), off=.0105)
+    for t in range(12):
+        d.button(c[0]+cos(t*tau/12+.2)*.030, c[1]+sin(t*tau/12+.2)*.030, "c_17151a", .0018, .0095)
+    # Kamerton na sznurku.
+    d.seam([(-.045, .115), (-.022, .055), (-.004, .005)], .0024, "c_c4b99f", off=.013)
+    d.seam([(.040, .115), (.018, .055), (-.002, .005)], .0024, "c_c4b99f", off=.013)
+    p = d.p(-.003, -.012, .019)
+    v = lambda x, y: p+np.array((x, y, 0))
+    tube("chest", "c_"+BRASS, [v(0, .016), v(0, -.012)], .0040, 7)
+    tube("chest", "c_"+BRASS, [v(-.011, -.074), v(-.011, -.030), v(-.007, -.017), v(0, -.012), v(.007, -.017), v(.011, -.030), v(.011, -.074)], .0036, 6)
+    d.patch(.082, .010, .045, .038, "c_4d4a6a", .15)
 
 
 @wear

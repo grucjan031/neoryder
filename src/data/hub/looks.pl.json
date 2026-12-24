@@ -838,6 +838,52 @@
         "Niedokończony list: „Mamo, tu jest ciepło i mam górną pryczę...”. Dalej nic. Długopis leży obok.",
         "Ktoś układa pasjansa od tygodnia. Brakuje damy kier. Jest pod kubkiem."
       ]
+    },
+    {
+      "id": "look_scar",
+      "name": "Ślad na ścianie",
+      "lines": [
+        "Pierścień, dwanaście kresek, pośrodku pionowa linia. Zamalowane, potem zdrapane, potem znów zamalowane.",
+        "Kreska na samym dole zeszła razem z tynkiem. Przy żadnej innej tak się nie starał.",
+        "Im dłużej patrzysz, tym mocniej farba udaje, że nic pod nią nie ma."
+      ],
+      "shifts": {
+        "night": [
+          "W ciemności linie jaśnieją o pół tonu. Rano ściana znów jest szara."
+        ]
+      }
+    },
+    {
+      "id": "look_rain",
+      "name": "Wiszące krople",
+      "lines": [
+        "Kropla wisi na wysokości oczu. Odsuwa się przed palcem i czeka, aż cofniesz rękę.",
+        "W każdej jest cała izba do góry nogami. W jednej ktoś siedzi przy pianinie, chociaż pianino stoi puste.",
+        "Zimna. Pachnie dachem, chmurą i odrobinę żelazem."
+      ],
+      "shifts": {
+        "dawn": [
+          "Światło przechodzi przez krople i kładzie na posadzce drobne plamki. Żadna się nie rusza."
+        ]
+      }
+    },
+    {
+      "id": "look_strings",
+      "name": "Struny na ścianie",
+      "lines": [
+        "Trącasz jedną. Odpowiada trzecia od lewej, i to z opóźnieniem.",
+        "Bilet do teatru, rząd siódmy. Data starsza niż stacja. Nigdy nie został przedarty.",
+        "Trzy struny pękły i nikt ich nie zdjął. Końce są owinięte nitką, żeby nie skaleczyły."
+      ]
+    },
+    {
+      "id": "look_marks",
+      "name": "Kreski kredą",
+      "lines": [
+        "Cztery i jedna w poprzek. Rząd za rzędem. Tam, gdzie się udało, narysowany mały kamerton.",
+        "Dziewięć rzędów, cztery kamertony. Najdłuższa seria kończy się ułamaną kredą.",
+        "Nad ostatnim rzędem ktoś dopisał: „Oddychaj, stary durniu”."
+      ]
     }
   ]
 }

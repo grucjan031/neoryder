@@ -300,5 +300,5 @@ function rooms(wall, floor) {
   floor('mall_wet_footprints', DORM.x1 - 1.6, -16.4, 0.8, 1.7, Q);
   floor('puddle1', DORM.x1 - 0.9, -15.4, 1.1, 0.7, 0.4);
   wall('n', DORM.z0, 'met_limescale_drips', 16.2, 2.5, 1.1, 0.9);
-  wall('w', MEMORIAL.x0, 'leak_streak', MEMORIAL.z0 + 0.8, 2.5, 0.7, 1.6);
+  wall('w', MEMORIAL.x0, 'leak_streak', MEMORIAL.z1 - 0.4, 2.5, 0.7, 1.6);
 }

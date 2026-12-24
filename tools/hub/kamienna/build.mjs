@@ -6,6 +6,7 @@ import * as prettier from 'prettier';
 import { createLayout } from './_kit.mjs';
 import {
   BAR,
+  CELL,
   CLINIC,
   FORGE,
   LOCK,
@@ -21,6 +22,7 @@ import { buildHall } from './_hall.mjs';
 import { buildRooms } from './_rooms.mjs';
 import { buildClinic } from './_clinic.mjs';
 import { buildStore } from './_store.mjs';
+import { buildMentor } from './_mentor.mjs';
 import { buildDorm } from './_dorm.mjs';
 import { buildGuards } from './_guards.mjs';
 import { buildShifts } from './_shifts.mjs';
@@ -42,6 +44,7 @@ buildRooms(L);
 buildClinic(L);
 buildStore(L);
 buildDorm(L);
+buildMentor(L);
 buildLife(L);
 buildGuards(L);
 buildCorners(L);
@@ -71,6 +74,7 @@ function lightZones(L) {
     [SERVER, grow(SERVER, 1, 1, 4, 1)],
     [PUMPS, grow(PUMPS, 1, 1, 4, 1)],
     [MEMORIAL, grow(MEMORIAL, 1, 1, 5, 1)],
+    [CELL, grow(CELL, 1, 7, 1, 1)],
     [CLINIC, grow(CLINIC, 1, 0.6, 4, 1)],
     [FORGE, grow(FORGE, 1, 7, 1, 1)],
     [LOCK, grow(LOCK, 14, 8, 1, 1)],

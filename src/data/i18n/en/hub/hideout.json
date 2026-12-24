@@ -28,6 +28,10 @@
     {
       "id": "arena",
       "label": "TRAINING GROUND"
+    },
+    {
+      "id": "mentor",
+      "label": "RESONANCE"
     }
   ],
   "neonTexts": [
@@ -81,6 +85,9 @@
     },
     {
       "text": "DORMITORY"
+    },
+    {
+      "text": "THE TUNER"
     },
     {
       "text": "POST"
@@ -438,6 +445,26 @@
     {
       "id": "seat_dorm",
       "label": "Sit down"
+    },
+    {
+      "id": "seat_mentor",
+      "label": "Sit"
+    },
+    {
+      "id": "look_scar",
+      "label": "Look at the mark on the wall"
+    },
+    {
+      "id": "look_rain",
+      "label": "Touch a drop"
+    },
+    {
+      "id": "look_strings",
+      "label": "Pluck a string"
+    },
+    {
+      "id": "look_marks",
+      "label": "Count the marks"
     }
   ],
   "zones": [
@@ -508,6 +535,10 @@
     {
       "id": "dorm",
       "label": "Dormitory"
+    },
+    {
+      "id": "mentor",
+      "label": "The Intake"
     }
   ],
   "setPieces": [
