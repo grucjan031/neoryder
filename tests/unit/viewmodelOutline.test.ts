@@ -47,6 +47,7 @@ function fixture() {
     },
     getClearColor: (out: Color) => out.set(0),
     getClearAlpha: () => 0,
+    setOpaqueSort: vi.fn(),
     setClearColor: vi.fn(),
     render: vi.fn(),
   };

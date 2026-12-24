@@ -54,6 +54,15 @@ export function isEmissive(material: Material | Material[]): boolean {
     : isEmissiveOne(material);
 }
 
+/** Pozycja listy rysowania renderera (Three.js nie eksportuje tego typu). */
+interface DrawItem {
+  id: number;
+  groupOrder: number;
+  renderOrder: number;
+  material: Material;
+  z: number;
+}
+
 function emissionOf(source: Material): Material | null {
   const emission: unknown = source.userData.bloomMaterial;
   if (emission instanceof Material) return emission;
@@ -191,6 +200,7 @@ export class BloomPass {
   // Zerowa alfa i kolor usuwają także emisję narysowaną przed bliższą zasłoną.
   // Sam colorWrite=false pozostawiał kolor dalekiego neonu w masce.
   private readonly occluders = new Map<number, MeshBasicMaterial>();
+  private readonly sourceIds = new WeakMap<Material, number>();
   private readonly blurUniforms = {
     map: { value: this.mask.texture as Texture },
     stepSize: { value: new Vector2() },
@@ -230,6 +240,7 @@ export class BloomPass {
     private readonly reflection = false,
   ) {
     this.setSize(width, height);
+    this.occluder(0);
   }
 
   /** Rozmiar w pikselach bufora rysowania. */
@@ -336,7 +347,23 @@ export class BloomPass {
     }
   }
 
-  private occluder(kind: number): Material {
+  /**
+   * Przy równej głębi wygrywa obiekt rysowany później, a renderer układa je według `material.id`.
+   * Kopie mają numery z kolejności powstania, więc sortuje je numer źródła, a zasłony numer pierwszej z nich.
+   */
+  private readonly sourceOrder = (a: DrawItem, b: DrawItem): number =>
+    a.groupOrder - b.groupOrder ||
+    a.renderOrder - b.renderOrder ||
+    this.sourceId(a.material) - this.sourceId(b.material) ||
+    a.material.id - b.material.id ||
+    a.z - b.z ||
+    a.id - b.id;
+
+  private sourceId(material: Material): number {
+    return this.sourceIds.get(material) ?? material.id;
+  }
+
+  private occluder(kind: number): MeshBasicMaterial {
     let material = this.occluders.get(kind);
     if (!material) {
       material = new MeshBasicMaterial({
@@ -351,6 +378,7 @@ export class BloomPass {
         depthWrite: true,
       });
       this.occluders.set(kind, material);
+      this.sourceIds.set(material, this.occluder(0).id);
     }
     return material;
   }
@@ -376,6 +404,7 @@ export class BloomPass {
     let cached = this.variants.get(emission);
     if (!cached) {
       const variant = emission.clone();
+      this.sourceIds.set(variant, emission.id);
       variant.onBeforeCompile = (shader, renderer) => {
         emission.onBeforeCompile.call(variant, shader, renderer);
         if (this.reflection) return;
@@ -493,9 +522,11 @@ export class BloomPass {
       renderer.setRenderTarget(this.mask);
       if (this.reflection) {
         if (lists) scene.children = lists.world;
+        renderer.setOpaqueSort(this.sourceOrder);
         renderer.render(scene, camera);
       } else renderWithViewmodel(renderer, scene, camera, undefined, lists);
     } finally {
+      if (this.reflection) renderer.setOpaqueSort(null);
       scene.children = children;
       for (let i = 0; i < this.swappedMeshes.length; i++)
         this.swappedMeshes[i]!.material = this.swappedMaterials[i]!;

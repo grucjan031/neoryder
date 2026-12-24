@@ -124,6 +124,7 @@ function fixture() {
     },
     getClearColor: (out: Color) => out.set(0),
     getClearAlpha: () => 0,
+    setOpaqueSort: vi.fn(),
     setClearColor: vi.fn(),
     render: vi.fn(),
   };
@@ -457,4 +458,53 @@ it('przy błędzie przywraca materiały, tło i override, także dla tablic', ()
   expect(f.scene.background).toBe(background);
   expect(f.scene.overrideMaterial).toBe(override);
   f.pass.dispose();
+});
+
+it('maska odbić przy równej głębi trzyma kolejność materiałów źródłowych i pierwszej zasłony', () => {
+  const early = new MeshBasicMaterial({ color: '#ff8800', toneMapped: false });
+  early.userData.bloom = true;
+  const pass = new BloomPass(64, 64, true);
+  const [first, second] = [0, 1].map(
+    () => new MeshBasicMaterial({ color: '#ff8800', toneMapped: false }),
+  ) as [MeshBasicMaterial, MeshBasicMaterial];
+  for (const material of [first, second]) material.userData.bloom = true;
+  const wall = new MeshBasicMaterial({ color: '#333333' });
+  wall.userData.bloom = false;
+  const scene = new Scene();
+  // Odwrotnie niż numery: kopie powstają w kolejności napotkania obiektów.
+  const meshes = [second, first, wall, early].map(
+    (material) => new Mesh(new BoxGeometry(), material),
+  );
+  scene.add(...meshes);
+  type Item = Record<'id' | 'groupOrder' | 'renderOrder' | 'z', number> & {
+    material: Material;
+  };
+  let sort: ((a: Item, b: Item) => number) | null = null;
+  let order: number[] = [];
+  const f = fixture();
+  Object.assign(f.renderer, {
+    setOpaqueSort: (method: typeof sort) => {
+      sort = method;
+    },
+    render: (target: Scene) => {
+      if (target !== scene || !sort) return;
+      order = meshes
+        .map((mesh, id) => ({
+          id,
+          groupOrder: 0,
+          renderOrder: 0,
+          z: 0,
+          material: mesh.material as Material,
+        }))
+        .sort(sort)
+        .map(({ id }) => id);
+    },
+  });
+  try {
+    pass.render(f.gpu, scene, new PerspectiveCamera());
+    expect(order).toEqual([3, 2, 1, 0]);
+    expect(sort).toBeNull();
+  } finally {
+    pass.dispose();
+  }
 });

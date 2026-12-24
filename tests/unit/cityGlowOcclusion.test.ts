@@ -123,6 +123,7 @@ describe.each([false, true])('maska emisji (odbicia=%s)', (reflection) => {
       autoClear: true,
       getClearColor: (out: Color) => out.set(0),
       getClearAlpha: () => 0,
+      setOpaqueSort: () => undefined,
       setClearColor: () => {},
       setRenderTarget: (target: { depthBuffer: boolean }) => {
         if (!maskChecked) expect(target.depthBuffer).toBe(true);
