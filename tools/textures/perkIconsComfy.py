@@ -31,7 +31,7 @@ STYLE = (
 )
 NEG = (
     "text, letters, numbers, watermark, signature, circle frame, ring border, badge, emblem, logo, card, photo, photorealistic, "
-    "blurry, grey background, white background, scenery, ground, platform, collage, cropped, deformed hands, extra fingers, dragon"
+    "blurry, grey background, white background, scenery, ground, platform, collage, cropped, deformed hands, extra fingers, dragon, nude, naked, bare skin, landscape, planet, moon"
 )
 # Krótkie, dosłowne opisy: SDXL gubi złożone sceny, które rozumie Codex.
 SUBJECTS = {
@@ -42,9 +42,9 @@ SUBJECTS = {
     "gunChainReaction": "three fiery explosions in a row from small to large",
     "gunSparkArsenal": "one huge ammunition shell standing upright with a glowing lightning bolt mark, small bullets around it",
     "melPerfectParry": "two glowing energy swords crossed in an X, bright star shaped spark flash at the crossing point",
-    "melRiposte": "armored hand thrusting a glowing energy sword forward toward the viewer, sparks",
-    "melReturnFire": "glowing energy sword deflecting a bullet, bullet ricochet with bright spark trail",
-    "melRhythm": "five parallel curved glowing sword slash marks, like claw slashes",
+    "melRiposte": "extreme close up of a gauntlet fist gripping a sword hilt, short glowing blade stabbing diagonally, burst of sparks at the tip",
+    "melReturnFire": "large brass bullet bouncing off a glowing blade, huge spark burst at the impact, close up",
+    "melRhythm": "four huge glowing claw slash marks torn diagonally across the image, thick, parallel",
     "melBladeWave": "crescent moon shaped energy wave flying through the air, sharp glowing edge, speed lines",
     "melLightStep": "single armored boot stepping in mid air, glowing light burst under the sole",
     "melBloodPulse": "glowing energy sword with a glowing anatomical heart in the guard, pulsing veins along the blade",
@@ -60,22 +60,22 @@ SUBJECTS = {
     "chain": "branching forked lightning bolt, bright white core, electric arcs",
     "shockwave": "hooded man standing with arms spread, circular energy explosion bursting outward around him",
     "focus": "antique hourglass with glowing sand frozen in mid air",
-    "grab": "giant translucent ghost hand gripping a metal crate, spectral energy",
-    "barrier": "hooded man inside a glowing transparent hexagonal energy dome shield",
-    "fireball": "blazing ball of fire flying diagonally, molten core, long flame tail, meteor",
+    "grab": "huge ghostly clawed hand made of energy, fingers closing around a floating rock, close up",
+    "barrier": "large glowing energy bubble shield, transparent sphere made of hexagon tiles, bullets stopped on its surface",
+    "fireball": "blazing fireball, swirling flames around a bright molten core, flame tail trailing to the upper right, close up",
     "timeRewind": "broken glowing clock face with hands spinning backwards, afterimages, shattered gears",
     "heal": "two open hands holding a bright glowing heart, soft light rays",
-    "quantumAllies": "three hooded ghost warriors side by side charging forward with energy swords, translucent",
+    "quantumAllies": "three translucent ghost soldiers in futuristic cyberpunk armor and helmets running toward the viewer, glowing outlines",
     "stun": "human head in profile, shattered mind, bright shock rays exploding from the skull",
     "spectralArmor": "empty ghostly knight armor breastplate with shoulder pads, translucent, floating, spectral flames",
-    "spectralDaggers": "five ghostly daggers in a fan formation, points up, spectral flames",
-    "gravityWell": "black hole with bright glowing accretion disk, debris and rocks pulled in",
-    "phaseStep": "running hooded man, half of the body dissolving into glowing square particles",
-    "soulBind": "two glowing human souls connected chest to chest by a glowing chain",
+    "spectralDaggers": "three glowing ghostly throwing knives flying diagonally, smoke trails behind them, close up",
+    "gravityWell": "swirling spiral vortex with a black sphere in the center, bright spiral arms, broken stones sucked in, close up",
+    "phaseStep": "cyberpunk soldier in armor running sideways, back half of the body breaking into glowing shards and particles",
+    "soulBind": "two glowing crystal hearts connected by one thick glowing chain, close up",
 }
 # Barwa docelowa (odcień 0–1) i słowo do opisu; ujednolica obrazki z tymi z Codexa.
 PALETTE = {RES: (0.865, "magenta and violet"), GUN: (0.11, "amber orange")}
-CYAN = (0.51, "cyan")
+CYAN = (0.525, "cyan")
 
 
 def unify(img: Image.Image, hue: float) -> Image.Image:
