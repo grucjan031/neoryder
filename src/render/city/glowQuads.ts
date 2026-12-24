@@ -49,6 +49,10 @@ export class GlowQuads extends InstancedMesh<PlaneGeometry, ShaderMaterial> {
       blending: AdditiveBlending,
       depthTest: true,
       depthWrite: false,
+      // Plama leżąca dokładnie na podłodze: macierz instancji zaokrągla głębię inaczej niż podłoga.
+      polygonOffset: true,
+      polygonOffsetFactor: 0,
+      polygonOffsetUnits: tuning.city.glowDepthUnits,
       toneMapped: false,
     });
     material.userData.bloom = false;
