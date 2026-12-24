@@ -161,23 +161,20 @@ describe('komplet spelli', () => {
     SPELLS.filter(
       (id) => ![...LEGACY, 'fireball', 'spectralDaggers'].includes(id),
     ),
-  )(
-    '%s nie rani cywili',
-    async (id) => {
-      const c = await lab(id, {
-        level: 3,
-        enemies: [
-          { x: 0, z: -4, neutral: true, hp: 1000 },
-          { x: 1, z: -4.5, hp: 1000 },
-        ],
-      });
-      c.run(0.6);
-      c.hurt(40);
-      c.cast();
-      c.run(5);
-      expect(c.taken(0)).toBe(0);
-    },
-  );
+  )('%s nie rani cywili', async (id) => {
+    const c = await lab(id, {
+      level: 3,
+      enemies: [
+        { x: 0, z: -4, neutral: true, hp: 1000 },
+        { x: 1, z: -4.5, hp: 1000 },
+      ],
+    });
+    c.run(0.6);
+    c.hurt(40);
+    c.cast();
+    c.run(5);
+    expect(c.taken(0)).toBe(0);
+  });
 });
 
 describe('Kula ognia', () => {
