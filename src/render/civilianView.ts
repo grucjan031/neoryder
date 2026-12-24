@@ -21,7 +21,7 @@ import type { Motion } from '../civilians/rigPose';
 import type { RagdollPose } from '../civilians/ragdoll';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
-import { mergeBody } from './npcBody';
+import { mergeBody, NpcSleep } from './npcBody';
 
 /** Kości dziedziczą ruch segmentów względem pozy z chwili trafienia. */
 export class CivilianView {
@@ -31,6 +31,7 @@ export class CivilianView {
   private readonly materials: Material[] = [];
   private skins: SkinnedMesh[] = [];
   private merged?: SkinnedMesh;
+  private sleep?: NpcSleep;
   private readonly fallback: Mesh;
   private mixer?: AnimationMixer;
   private bindings?: ({ bone: Object3D; initial: Quaternion } | undefined)[];
@@ -106,6 +107,7 @@ export class CivilianView {
     if (merged) {
       this.merged = merged;
       this.skins = [merged];
+      this.sleep = new NpcSleep(instance, merged);
     }
     this.fallback.visible = false;
     this.frozen = undefined;
@@ -166,6 +168,8 @@ export class CivilianView {
     this.swayS += civilian.lastDt;
     this.body.rotation.z = Math.sin(this.swayS * 1.9) * sway;
     this.body.rotation.x = Math.sin(this.swayS * 1.3 + 1) * sway * 0.6;
+    if (doll) this.sleep?.wake();
+    else if (this.sleep?.awake() === false) return;
     if (!doll) {
       this.animate(civilian.motion, (fraction - 1) * civilian.lastDt);
     } else {

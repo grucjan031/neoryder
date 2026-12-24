@@ -19,7 +19,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { InmateDefinition } from '../world/inmateSchema';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
-import { mergeBody } from './npcBody';
+import { mergeBody, NpcSleep } from './npcBody';
 import type { Vec3 } from '../core/math';
 import { inmatePose, inmateReaction } from './inmateMotion';
 
@@ -81,6 +81,7 @@ interface View {
   pausedS: number;
   skins: readonly SkinnedMesh[];
   adjustedBones: { bone: Object3D; sampled: Quaternion }[];
+  sleep?: NpcSleep;
 }
 
 /** Wspólne modele kryjówki, osobne szkielety, wyłącznie zegar renderowania. */
@@ -212,6 +213,7 @@ export class InmateView {
         weight: 0,
         pausedS: 0,
         skins: merged ? [merged] : skins,
+        ...(merged ? { sleep: new NpcSleep(body, merged) } : {}),
         adjustedBones,
       });
     }
@@ -251,6 +253,7 @@ export class InmateView {
       const pose = inmatePose(def, timeS - view.pausedS, this.seed);
       root.position.copy(pose.position);
       root.rotation.set(0, pose.yaw, 0);
+      if (view.sleep?.awake() === false) continue;
       body.rotation.set(0, 0, 0);
       for (const { bone, sampled } of view.adjustedBones)
         bone.quaternion.copy(sampled);

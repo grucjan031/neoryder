@@ -12,7 +12,7 @@ import {
   Vector3,
 } from 'three';
 import { gradientMap } from '../../src/render/materials';
-import { mergeBody } from '../../src/render/npcBody';
+import { mergeBody, NpcSleep } from '../../src/render/npcBody';
 
 function skinned(
   bones: Bone[],
@@ -106,4 +106,32 @@ it('nie rusza modelu, którego części nie da się złączyć bez zmiany obrazu
   const count = root.children.length;
   expect(mergeBody(root)).toBeNull();
   expect(root.children).toHaveLength(count);
+});
+
+it('poza kadrem usypia kości, ale przesuwa kulę postaci; rysowanie budzi ją na następną klatkę', () => {
+  const { root, head } = fixture();
+  const parent = new Group();
+  parent.add(root);
+  const body = mergeBody(root)!;
+  const sleep = new NpcSleep(root, body);
+  for (let i = 0; i < 5; i++) expect(sleep.awake()).toBe(true);
+  const draw = body.onBeforeRender as unknown as () => void;
+  draw();
+  expect([sleep.awake(), sleep.awake(), sleep.awake()]).toEqual([
+    true,
+    true,
+    false,
+  ]);
+  const before = head.matrixWorld.clone();
+  parent.position.x = 3;
+  head.rotation.y = 1;
+  expect(sleep.awake()).toBe(false);
+  parent.updateMatrixWorld();
+  expect(head.matrixWorld.equals(before)).toBe(true);
+  expect(body.getWorldPosition(new Vector3()).x).toBe(3);
+  draw();
+  expect(sleep.awake()).toBe(true);
+  parent.updateMatrixWorld();
+  expect(head.getWorldPosition(new Vector3()).x).toBeCloseTo(3);
+  expect(head.matrixWorld.equals(before)).toBe(false);
 });

@@ -18,6 +18,46 @@ import { gradientMap } from './materials';
 /** Kula wokół postaci (m): mieści uniesione ręce, siad, leżenie i pełzanie. Ragdoll wychodzi poza nią. */
 const BODY_SPHERE = new Sphere(new Vector3(0, 0.9, 0), 2.2);
 
+/** Bez rysowania (testy, scena bez renderera) nikt nie zgłosi klatki, więc każda postać jest animowana. */
+let rendered = false;
+
+/**
+ * Usypia postać poza kadrem: ani animacji, ani liczenia macierzy kości. Kula postaci wchodzi w kadr
+ * ponad metr przed ciałem, a rysowanie budzi ją na następną klatkę, więc ruch wraca, zanim ją widać.
+ */
+export class NpcSleep {
+  private idle = 0;
+
+  /** `figure` to rodzic kości i złączonej siatki. */
+  constructor(
+    private readonly figure: Object3D,
+    private readonly body: SkinnedMesh,
+  ) {
+    body.onBeforeRender = () => {
+      rendered = true;
+      this.idle = 0;
+    };
+  }
+
+  /** Raz na klatkę, po ustawieniu położenia postaci. `false`: pomiń animację. */
+  awake(): boolean {
+    const awake = this.idle++ < 2 || !rendered;
+    if (awake) {
+      delete (this.figure as Partial<Object3D>).updateMatrixWorld;
+      return true;
+    }
+    this.figure.updateMatrixWorld = () => undefined;
+    // Kula do sprawdzania kadru idzie za postacią także we śnie.
+    this.body.updateWorldMatrix(true, false);
+    return false;
+  }
+
+  wake(): void {
+    this.idle = 0;
+    this.awake();
+  }
+}
+
 /** Kolor i świecenie części siedzą w wierzchołkach, więc wszystkie postacie mają jeden materiał. */
 let shared: MeshToonMaterial | undefined;
 function bodyMaterial(): MeshToonMaterial {
@@ -115,7 +155,10 @@ export function mergeBody(root: Object3D): SkinnedMesh | null {
   for (const source of sources) source.dispose();
   if (!geometry) return null;
   const body = new SkinnedMesh(geometry, bodyMaterial());
-  body.name = ['npc-body', ...parts.map((part) => part.name)].join(' ');
+  body.name = [
+    'npc-body',
+    ...[...parts, ...rigid.map((part) => part.mesh)].map((part) => part.name),
+  ].join(' ');
   body.boundingSphere = BODY_SPHERE.clone();
   root.add(body);
   body.updateMatrixWorld(true);
