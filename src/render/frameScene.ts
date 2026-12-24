@@ -6,6 +6,7 @@ import {
   Skeleton,
 } from 'three';
 import type { Camera, Material, Object3D, Scene, SkinnedMesh } from 'three';
+import { GlowQuads } from './city/glowQuads';
 import { VIEWMODEL_LAYER, enableViewmodelLights } from './viewmodelLayer';
 import type { PassLists } from './viewmodelLayer';
 
@@ -124,7 +125,7 @@ export class FrameScene {
       camera.coordinateSystem,
       camera.reversedDepth,
     );
-    for (const child of scene.children) this.visit(child);
+    for (const child of scene.children) this.visit(child, camera);
   }
 
   end(): void {
@@ -139,7 +140,7 @@ export class FrameScene {
     this.view.objects.length = 0;
   }
 
-  private visit(object: Object3D): void {
+  private visit(object: Object3D, camera: Camera): void {
     if (!object.visible) return;
     const node = object as Kind;
     const { children } = node;
@@ -163,6 +164,7 @@ export class FrameScene {
         if (inView) this.view.world.push(node);
       }
       if (hands || inView) this.view.objects.push(node);
+      if (inView && node instanceof GlowQuads) node.prepareView(camera);
       return;
     }
     if (node.isLight) {
@@ -180,7 +182,7 @@ export class FrameScene {
       this.shared(node);
       return;
     }
-    for (let i = 0; i < children.length; i++) this.visit(children[i]!);
+    for (let i = 0; i < children.length; i++) this.visit(children[i]!, camera);
   }
 
   private shared(object: Object3D): void {

@@ -723,8 +723,6 @@ export const tuning = {
     signGlowEdgeFade: 0.2,
     /** Kolejność przezroczystych efektów po geometrii nieprzezroczystej. */
     glowRenderOrder: 1,
-    /** Przesunięcie głębi plam ku kamerze: remis z podłogą na tej samej wysokości wygrywa plama. */
-    glowDepthUnits: -4,
     signGlowHoloFactor: 0.5,
     signGlowPower: 2.2,
     /** Odległość (m) do światła, którego kolor przejmuje poświata napisu bez własnego tintu. */

@@ -414,6 +414,10 @@ czas klatki, CPU i GPU etapów, wywołania, trójkąty, próbę walki (p50, p99,
     node tools/perf/maps.mjs --dist perf-report/base,dist --runs 2    dwa buildy na zmianę
     node tools/perf/maps.mjs --dist perf-report/base,dist --shots     różnica obrazu tych samych kadrów
 
+W `--shots` identyfikatory Three.js losują z osobnego strumienia, więc ta sama wersja daje te same cząsteczki. Różnica
+zostaje, gdy mapa ma dwie nieprzezroczyste powierzchnie w tej samej płaszczyźnie (pas przy biurkach boss6): wynik zależy
+tam od kolejności wczytania. Przed wnioskiem porównaj build bazowy sam ze sobą.
+
 `--gpu low` wybiera zintegrowaną kartę, `--throttle 4` zwalnia procesor, `--profile` zapisuje profil CPU, a `--resume`
 wznawia przerwany przebieg. Wyniki trafiają na bieżąco do `perf-report/*.jsonl`. `--lock` i `--wait-for` pozwalają
 dzielić kartę z innym programem. Automatyczna rozdzielczość jest w pomiarach wyłączona.
@@ -647,6 +651,9 @@ obiektów: `color` (wszystko widoczne), `view` (w kadrze), `mirror` (świat bez 
 - szkielet liczy się raz na klatkę; kto zmienia kości w trakcie rysowania, woła `refreshSkeleton(skeleton)`,
 - materiał wspólny dla różnych rodzajów obiektów (skóra, instancje, zwykła siatka) każe Three.js szukać programu przy
   każdej zmianie rodzaju; przebiegi masek trzymają osobny materiał na `drawKind(object)`,
+- przy równej głębi wygrywa obiekt rysowany później, a kolejność zależy od `material.id`; kopie materiałów w masce odbić
+  sortuje więc numer źródła (`BloomPass.sourceOrder`), a macierz model-widok plam `GlowQuads` liczy
+  procesor (`prepareView`), bo mnożenie na karcie zaokrągla głębię inaczej i plama na podłodze miga pasami,
 - materiał addytywny, dwustronny i bez zapisu głębi rysuje się jednym przejściem (`forceSinglePass`),
 - `freezeStatic` w `RoomScene` wyłącza liczenie macierzy scalonej statyki.
 
@@ -1040,8 +1047,13 @@ ciężkie kroki areny w `init()`), `tests/unit/runScene.test.ts` (wywołanie po 
 ### Wrogowie, tekstury i pamięć (XII 2026)
 
 - **Wrogowie:** `enemyWarmUp` (`src/enemies/enemyWarmUp.ts`) wczytuje modele wrogów z fal i bossa pokoju i dodaje ukryte
-  kopie z `userData.warmUpOnly`. Faza 2 pokazuje je na jedną klatkę za ekranem ładowania. Wcześniej pierwszy wróg
-  zatrzymywał grę na 250–420 ms.
+  kopie z `userData.warmUpOnly`, iskry powalenia, a dla Kane'a i Twina także powidok i rozpływanie się ciała.
+  Wcześniej pierwszy wróg zatrzymywał grę na 250–420 ms.
+- **Pule efektów:** `WarmShow.show(root)` (`src/render/warmShow.ts`) daje ukrytym obiektom to samo `warmUpOnly`: spelle,
+  fale Rezonansu, Bariera, zagrożenia i arena bossa.
+- **Osobny przebieg próbek:** potok kompiluje `warmUpOnly` w fazie 1, a w fazie 2 rysuje najpierw samą scenę, potem same
+  próbki. Woda i lustra robią zdjęcie otoczenia (`CubeCamera`) przy pierwszym rysowaniu, więc próbki widoczne razem ze
+  sceną zostałyby w odbiciach na cały pokój. Dlatego nowy efekt zgłasza się przez `warmUpOnly`, nie przez `visible = true`.
 - **Tekstury:** przed fazą 2 rozgrzewka czeka na zamówione tekstury (`texturesSettled`). Nowy sposób pobierania
   tekstur dolicza się przez `trackTexture`.
 - **Bez rysowania w trakcie:** korzeń pokoju jest ukryty do końca `init()`, a `main.ts` nie rysuje, dopóki trwa
