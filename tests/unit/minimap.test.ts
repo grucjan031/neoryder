@@ -11,7 +11,7 @@ import { Minimap, type AddMark, type MinimapMark } from '../../src/ui/minimap';
 import { addUnitMarks, openGoals } from '../../src/ui/minimapMarks';
 
 /** Płótno zastępcze: liczy rysunki, reszta operacji nic nie robi. */
-const calls = { drawImage: 0, rotate: [] as number[] };
+const calls = { drawImage: 0, font: 0, rotate: [] as number[] };
 function fakeContext(): CanvasRenderingContext2D {
   return new Proxy({} as Record<string, unknown>, {
     get: (target, key: string) =>
@@ -21,6 +21,7 @@ function fakeContext(): CanvasRenderingContext2D {
         if (key === 'rotate') calls.rotate.push(args[0]!);
       }),
     set: (target, key: string, value) => {
+      if (key === 'font') calls.font++;
       target[key] = value;
       return true;
     },
@@ -28,7 +29,7 @@ function fakeContext(): CanvasRenderingContext2D {
 }
 let created = 0;
 beforeEach(() => {
-  calls.drawImage = 0;
+  calls.drawImage = calls.font = 0;
   calls.rotate = [];
   created = 0;
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => {
@@ -39,7 +40,10 @@ beforeEach(() => {
   settings.minimap = defaultMinimap();
   saveSettings(settings);
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  document.body.replaceChildren();
+});
 
 const layout = {
   playerSpawn: { x: 0, y: 0, z: 0 },
@@ -57,12 +61,20 @@ const root = () =>
 const make = (marks: (add: AddMark) => void = () => {}) =>
   new Minimap({ layout, marks });
 
-it('rysuje rzut raz na piętro, a w klatce tylko go obraca', () => {
+it('rzut, obręcz i napis powstają raz, klatka tylko je obraca', () => {
   const map = make();
-  for (let i = 0; i < 5; i++) map.render(view, true);
-  expect(calls.drawImage).toBe(5);
-  // Płótno tarczy i jedno płótno rzutu.
-  expect(created).toBe(2);
+  map.render(view, true);
+  // Tarcza, obręcz, litera północy i jeden rzut piętra.
+  expect(created).toBe(4);
+  expect(calls.font).toBe(1);
+  const width = vi.spyOn(HTMLCanvasElement.prototype, 'width', 'set');
+  calls.drawImage = 0;
+  // Ukrycie i powrót też nie odtwarzają płótna: to kosztowało dziesiątki ms.
+  for (const visible of [true, true, false, true]) map.render(view, visible);
+  expect(calls.drawImage).toBe(3 * 3);
+  expect(created).toBe(4);
+  expect(calls.font).toBe(1);
+  expect(width).not.toHaveBeenCalled();
   expect(calls.rotate).toContain(0.7);
   map.dispose();
   expect(root()).toBeNull();
