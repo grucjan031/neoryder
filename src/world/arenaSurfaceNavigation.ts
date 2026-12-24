@@ -148,6 +148,7 @@ export class ArenaSurfaceNavigation {
   private readonly cells: Cell[] = [];
   private readonly columns = new Map<number, number[]>();
   private readonly fields = new Map<number, Int32Array>();
+  private areas?: Int32Array;
   private readonly cell: number;
   private readonly clearance: number;
   /** Drobna siatka wnętrz: punkty odsunięte, niskie krawędzie i brzegi schodów. */
@@ -797,6 +798,41 @@ export class ArenaSurfaceNavigation {
       open &&= this.isInterior(current);
     }
     return open || this.sweptClear(surface, start, end);
+  }
+  /**
+   * To samo co `path(...).length > 0`, bez liczenia pola do każdego celu: krawędzie siatki
+   * są dwukierunkowe, więc wystarczy raz oznaczyć spójne obszary.
+   */
+  reachable(start: Vec3, goal: Vec3): boolean {
+    const origin = this.locate(start);
+    const target = this.locate(goal);
+    if (origin === undefined || target === undefined) return false;
+    this.areas ??= this.labelAreas();
+    return this.areas[origin] === this.areas[target];
+  }
+  private labelAreas(): Int32Array {
+    const areas = new Int32Array(this.cells.length).fill(-1);
+    const rides = new Map<number, number[]>();
+    for (const stops of this.elevatorRoutes?.stopCells() ?? [])
+      for (const cell of stops)
+        rides.set(cell, [...(rides.get(cell) ?? []), ...stops]);
+    const queue = new Int32Array(this.cells.length);
+    for (let seed = 0; seed < areas.length; seed++) {
+      if (areas[seed] !== -1) continue;
+      let length = 1;
+      queue[0] = seed;
+      areas[seed] = seed;
+      const visit = (next: number): void => {
+        if (areas[next] !== -1) return;
+        areas[next] = seed;
+        queue[length++] = next;
+      };
+      for (let i = 0; i < length; i++) {
+        this.cells[queue[i]!]!.neighbors.forEach(visit);
+        rides.get(queue[i]!)?.forEach(visit);
+      }
+    }
+    return areas;
   }
   path(start: Vec3, goal: Vec3): Vec3[] {
     const rides = this.elevatorRoutes?.rides(start, goal);

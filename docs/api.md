@@ -2977,6 +2977,8 @@ Scena debug `?scene=map-audit&map=<id>&debug=1` udostępnia przez `__neoryder.qu
 ## Fundamenty wnętrz runu
 
 `ArenaNavigation.path(start, goal)` dostarcza trasę po gruncie lub powierzchniach `walkable`.
+`reachable(start, goal)` odpowiada tak samo jak `path(...).length > 0`, ale z raz policzonych spójnych
+obszarów, więc nadaje się do sprawdzania wielu celów w jednym kroku (wybór kryjówki cywila).
 Pokój z `arena` przekazuje reżyserowi fal opcjonalne `WaveDirectorDeps.selectSpawn(points, minDistance, rng)`.
 Przy niepustej liście reżyser zawsze wybiera punkt w tym samym wywołaniu. Selektor pokoju preferuje osłonę i długość trasy, a w ostateczności losuje według odległości poziomej. Pusta lista daje `null`.
 Pokój ustawia opcjonalne `Enemy.routeToPlayer` w zwykłym starciu z nawigacją, aby wróg kontynuował marsz do pośredniego węzła (`moveGoalFinal === false`) także po wykryciu celu. W pokojach bez nawigacji pole pozostaje nieustawione.

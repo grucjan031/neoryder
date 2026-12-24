@@ -76,7 +76,11 @@ export class CivilianPopulation {
   private readonly ragdolls: CivilianRagdolls;
   private readonly blood: BloodPools;
   /** Świeże plamy podążają za upadającym ciałem aż do zamrożenia pozy. */
-  private readonly spreading: { pool: BloodPool; serial: number; pose: RagdollPose }[] = [];
+  private readonly spreading: {
+    pool: BloodPool;
+    serial: number;
+    pose: RagdollPose;
+  }[] = [];
 
   constructor(
     private readonly host: CivilianHost,
@@ -93,7 +97,14 @@ export class CivilianPopulation {
       room.hideSpots ?? automaticHideSpots(room, t.hideInsetM),
       host.ctx.rng.fork('civilian-hiding'),
       t,
-      (from, to) => this.free(to) && !!host.navigation()?.path(from, to).length,
+      (from, to) => {
+        const navigation = host.navigation();
+        if (!navigation || !this.free(to)) return false;
+        return (
+          navigation.reachable?.(from, to) ??
+          navigation.path(from, to).length > 0
+        );
+      },
       (from, to) => this.visible(from, to),
     );
     const { bus } = host.ctx;
@@ -134,14 +145,21 @@ export class CivilianPopulation {
       );
       const pool = this.blood.add(
         {
-          ...chooseBlood(host.ctx.rng.fork(`civilian-blood:${event.target}`), t.blood),
+          ...chooseBlood(
+            host.ctx.rng.fork(`civilian-blood:${event.target}`),
+            t.blood,
+          ),
           x: position.x,
           y: position.y,
           z: position.z,
         },
         false,
       );
-      this.spreading.push({ pool, serial: pool.serial, pose: civilian.ragdoll });
+      this.spreading.push({
+        pool,
+        serial: pool.serial,
+        pose: civilian.ragdoll,
+      });
       host.ctx.bus.emit('civilianKilled', {
         id: event.target,
         by: event.source,
@@ -253,7 +271,12 @@ export class CivilianPopulation {
       civilian.ragdoll = laid.pose;
       if (!definition.bloodless)
         this.blood.add(
-          { ...chooseBlood(rng, t.blood), x: laid.center.x, y: feet.y, z: laid.center.z },
+          {
+            ...chooseBlood(rng, t.blood),
+            x: laid.center.x,
+            y: feet.y,
+            z: laid.center.z,
+          },
           true,
         );
     }
@@ -311,8 +334,7 @@ export class CivilianPopulation {
     const at = victim.civilian.current.position;
     for (const other of this.members) {
       const s = other.civilian.current;
-      if (other === victim || s.state === 'dead')
-        continue;
+      if (other === victim || s.state === 'dead') continue;
       if (
         Math.hypot(
           at.x - s.position.x,
