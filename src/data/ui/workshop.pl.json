@@ -100,6 +100,7 @@
     "powers": "Moce",
     "counter": "{label}: {used}/{slots}",
     "slotOrder": "Slot {n}",
+    "powerLevel": "Poziom {n}",
     "fullHint": "Limit slotów wyczerpany",
     "lastHint": "Wymagana co najmniej jedna pozycja",
     "moduleSlot": "Moduł {n}",

@@ -1,3 +1,15 @@
 {
-  "name": "Grip and Throw"
+  "name": "Grip and Throw",
+  "summary": "Lift an enemy or object and hurl it at the others.",
+  "levels": [
+    {
+      "description": "Grips targets up to 100 kg from 12 m. Impact deals 35 damage."
+    },
+    {
+      "description": "Throws fly faster, and the impact sends out a 3 m wave for 25 damage."
+    },
+    {
+      "description": "Grips targets up to 160 kg for half the energy. The impact wave reaches 4 m, deals 45 damage and stuns for 1.2 s."
+    }
+  ]
 }

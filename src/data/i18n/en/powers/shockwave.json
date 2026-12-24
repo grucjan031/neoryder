@@ -1,3 +1,15 @@
 {
-  "name": "Shockwave"
+  "name": "Shockwave",
+  "summary": "A ring around you throws back everyone who got too close.",
+  "levels": [
+    {
+      "description": "Throws back enemies within 4 m and deals 10 damage."
+    },
+    {
+      "description": "5.5 m radius and 20 damage. A second ring follows at 60% strength."
+    },
+    {
+      "description": "7 m radius and 30 damage. The wave launches enemies and stuns for 1 s, and the second ring catches those getting up."
+    }
+  ]
 }

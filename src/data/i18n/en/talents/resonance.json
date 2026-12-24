@@ -34,7 +34,7 @@
     {
       "id": "resonanceBarrierFocus",
       "name": "Barrier and Focus: Stabilization",
-      "description": "Barrier and Focus last 1 s longer. Barrier arc expands to 220°."
+      "description": "Barrier and Focus last 1 s longer. The dome grows by 0.5 m."
     },
     {
       "id": "resonanceGrabThrow",

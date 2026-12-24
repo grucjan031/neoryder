@@ -1,3 +1,15 @@
 {
-  "name": "Focus"
+  "name": "Focus",
+  "summary": "The world slows down while you move normally.",
+  "levels": [
+    {
+      "description": "The world slows to 30% for 3 s. Drains 15 energy per second."
+    },
+    {
+      "description": "The world slows to 24%. Every kill extends Focus by 0.6 s."
+    },
+    {
+      "description": "Lasts 4 s. When time snaps back, a 6 m wave deals 40 damage and stuns for 1 s."
+    }
+  ]
 }

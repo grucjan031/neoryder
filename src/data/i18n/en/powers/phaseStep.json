@@ -1,0 +1,15 @@
+{
+  "name": "Phase Step",
+  "summary": "Vanish and reappear a few metres ahead with a shockwave.",
+  "levels": [
+    {
+      "description": "Moves you 7 m. The exit wave deals 22 damage."
+    },
+    {
+      "description": "Moves you 9 m. A reflection stays behind and bursts after 0.7 s for 40 damage."
+    },
+    {
+      "description": "The exit wave stuns for 0.8 s, and within 2.5 s you can step again for free."
+    }
+  ]
+}

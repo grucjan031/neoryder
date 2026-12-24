@@ -161,7 +161,7 @@
     {
       "id": "resonanceBarrierFocus",
       "name": "Bariera i Skupienie: stabilizacja",
-      "description": "Wydłuża czas trwania Bariery i Skupienia o 1 s oraz rozszerza łuk Bariery do 220°.",
+      "description": "Wydłuża czas trwania Bariery i Skupienia o 1 s oraz powiększa kopułę o 0,5 m.",
       "tier": 3,
       "cost": 2,
       "requires": ["resonanceKineticWave"],
@@ -175,9 +175,9 @@
           },
           {
             "target": "power:barrier",
-            "op": "set",
-            "path": "arcDeg",
-            "value": 220
+            "op": "add",
+            "path": "radiusM",
+            "value": 0.5
           },
           {
             "target": "power:focus",

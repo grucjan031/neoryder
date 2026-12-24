@@ -1,0 +1,15 @@
+{
+  "name": "Time Current",
+  "summary": "Travel back along your own trail and recover the health you lost on the way.",
+  "levels": [
+    {
+      "description": "Rewinds 3 s, restores up to 40 health lost in that time and hits enemies around the return point for 45."
+    },
+    {
+      "description": "Rewinds 4 s and restores up to 60 health. An echo stays where you left and bursts for 60 damage."
+    },
+    {
+      "description": "Rewinds 5 s and restores all lost health. The trail cuts every enemy on it for 50 damage, and the return wave stuns for 1 s."
+    }
+  ]
+}

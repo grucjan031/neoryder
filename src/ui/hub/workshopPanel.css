@@ -203,6 +203,32 @@
 .workshop__order {
   white-space: nowrap;
 }
+.workshop__choice--power {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.workshop__choice--power .power-icon {
+  width: 40px;
+  height: 40px;
+}
+.workshop__power-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--sp-3);
+  min-width: 0;
+}
+.workshop__power-level {
+  color: #ff9bec;
+  font: 600 var(--fs-12) / 1.4 var(--font-display);
+}
+.workshop__power-summary {
+  grid-column: 1 / -1;
+  color: var(--c-text-muted);
+  font: 400 var(--fs-14) / 1.4 var(--font-body);
+  white-space: normal;
+}
 
 /* Prawa kolumna: podgląd 3D + karta */
 .workshop__side {

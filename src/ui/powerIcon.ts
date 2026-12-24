@@ -1,4 +1,5 @@
 import { powerDefinitions } from '../combat/powers/definitions';
+import './powerIcon.css';
 
 /** Lista z `vite.config.ts`: które pliki `public/assets/ui/powers/<id>.webp` istnieją. */
 declare const __POWER_ICONS__: readonly string[] | undefined;

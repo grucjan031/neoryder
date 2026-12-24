@@ -1,11 +1,22 @@
 {
   "powers": {
-    "barrier": "Odbija pociski w łuku 160° przez 2 s. Koszt: 20 energii +5 za odbicie. Odnowienie: 4 s.",
+    "barrier": "Kopuła o promieniu 2,4 m gasi wrogie pociski przez 3,5 s, a Ty strzelasz z niej swobodnie. Koszt: 30 energii. Odnowienie: 11 s.",
     "chain": "60 obrażeń, zasięg 14 m; 3 przeskoki do 5 m, każdy −25% obrażeń. Przeciążenie: 4 s. Koszt: 10 energii. Odnowienie: 0,4 s.",
     "focus": "Świat działa z 30% prędkości przez maks. 3 s. Koszt: 20 energii +15/s. Odnowienie: 4 s.",
     "grab": "Chwyt do 12 m i 100 kg przez maks. 5 s; rzut zadaje 35 obrażeń przy zderzeniu. Koszt: 20 energii +12/s. Odnowienie: 1,5 s.",
     "push": "Odpycha w stożku 70° do 7 m: 35 obrażeń, +30 za zderzenie ze ścianą. Koszt: 10 energii. Odnowienie: 0,6 s.",
-    "shockwave": "Odpycha dookoła do 4 m: 10 obrażeń, +20 za zderzenie ze ścianą. Koszt: 40 energii. Odnowienie: 1,5 s."
+    "shockwave": "Odpycha dookoła do 4 m: 10 obrażeń, +20 za zderzenie ze ścianą. Koszt: 40 energii. Odnowienie: 1,5 s.",
+    "fireball": "25 obrażeń od trafienia, 45 w promieniu 3 m i podpalenie na 4 s. Koszt: 25 energii. Odnowienie: 3 s.",
+    "timeRewind": "Cofa Cię o 3 s, oddaje do 40 utraconego zdrowia i rani wrogów za 45. Koszt: 40 energii. Odnowienie: 16 s.",
+    "heal": "18 zdrowia od razu i 17 w ciągu 5 s. Odnawia się tylko w walce. Koszt: 50 energii. Odnowienie: 24 s.",
+    "quantumAllies": "Przez 3 s 3 rezonantów szarżuje na wrogów, każdy cios za 32 obrażenia. Koszt: 55 energii. Odnowienie: 20 s.",
+    "stun": "Ogłusza na 2,2 s w stożku 70° do 9 m; bossów na 0,5 s. Koszt: 30 energii. Odnowienie: 8 s.",
+    "spectralArmor": "Przez 5 s otrzymujesz o 50% mniej obrażeń. Koszt: 30 energii. Odnowienie: 14 s.",
+    "spectralDaggers": "5 sztyletów po 13 obrażeń; każdy wywołuje krwawienie na 4 s. Koszt: 18 energii. Odnowienie: 2 s.",
+    "spectralWolf": "Niezniszczalny wilk poluje przez 8 s; doskok zadaje 34 obrażenia. Koszt: 50 energii. Odnowienie: 24 s.",
+    "gravityWell": "Przez 2,6 s ściąga wrogów z promienia 5 m i zadaje im 16 obrażeń na sekundę. Koszt: 45 energii. Odnowienie: 13 s.",
+    "phaseStep": "Przenosi o 7 m, a fala wyjścia zadaje 22 obrażenia. Koszt: 20 energii. Odnowienie: 4 s.",
+    "soulBind": "Wiąże do 3 wrogów na 6 s; każdy dostaje 40% obrażeń pozostałych. Koszt: 30 energii. Odnowienie: 12 s."
   },
   "synergies": {
     "stormBringer": "Style Strzelca i Rezonansu. Trafienie elektryczne raz na 1 s razi dodatkowy cel do 6 m za 100% obrażeń trafienia.",
@@ -36,6 +47,7 @@
     "overload": "+25% otrzymywanych obrażeń za ładunek. Przy 3: zużywa ładunki, ogłusza na 1,5 s i razi inne cele za 12 obrażeń w promieniu 4 m.",
     "jammed": "Blokuje użycie nowych mocy Rezonansu. Nie przerywa już aktywnych mocy. Czas zależy od źródła zagłuszenia.",
     "stunned": "Przerywa atak wroga i uniemożliwia kolejne ataki podczas działania. Czas zależy od źródła ogłuszenia.",
-    "slowed": "Ruch ×0,65 i 1 obrażenie co 0,25 s, dopóki stoisz w mgle ze strzykawki. Wyjdź z chmury, by je zdjąć."
+    "slowed": "Ruch ×0,65 i 1 obrażenie co 0,25 s, dopóki stoisz w mgle ze strzykawki. Wyjdź z chmury, by je zdjąć.",
+    "bleeding": "Zadaje 1,5 obrażenia co 0,5 s za ładunek, do 5 ładunków."
   }
 }
