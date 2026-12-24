@@ -1,65 +1,102 @@
 {
   "name": "Gunner",
-  "nodes": [
+  "summary": "Accuracy, rate of fire and explosions",
+  "paths": [
     {
-      "id": "gunnerGenCooling",
-      "name": "Gen II Heat Sink",
-      "description": "Arc Caster and Cluster Launcher generate 15% less heat per shot."
+      "id": "sniper",
+      "name": "Sniper",
+      "summary": "Every headshot counts",
+      "perks": [
+        {
+          "id": "gunColdBlood",
+          "name": "Cold Blood",
+          "description": "A headshot removes {heatShare%} of that shot’s heat from the weapon."
+        },
+        {
+          "id": "gunWeakSpot",
+          "name": "Weak Spot",
+          "description": "Headshots deal {damage%} more damage."
+        },
+        {
+          "id": "gunPierce",
+          "name": "Piercing",
+          "description": "Bullets pass through the first target and hurt the next one. Bullets that do not pierce on their own lose {falloff%} damage."
+        },
+        {
+          "id": "gunDeadeye",
+          "name": "Deadeye",
+          "description": "Aiming for {chargeS} s without firing charges a critical shot: +{damage%} damage."
+        },
+        {
+          "id": "gunDeathMark",
+          "name": "Death Mark",
+          "description": "A headshot kill marks the {targets} nearest enemies within {rangeM} m: they take {bonus%} more damage for {durationS} s."
+        }
+      ]
     },
     {
-      "id": "gunnerClusterPayload",
-      "name": "Fragmentation Charge",
-      "description": "Cluster Launcher blasts and submunitions deal 15% more damage."
+      "id": "assault",
+      "name": "Assault",
+      "summary": "Tempo, heat and movement",
+      "perks": [
+        {
+          "id": "gunRapidLock",
+          "name": "Rapid Lock",
+          "description": "Firearms shoot {attackSpeed%} faster."
+        },
+        {
+          "id": "gunDualPrimary",
+          "name": "Dual Arsenal",
+          "description": "The sidearm slot accepts a second primary weapon."
+        },
+        {
+          "id": "gunRunCool",
+          "name": "On the Run",
+          "description": "A dash vents {heatShare%} of the weapon’s heat capacity."
+        },
+        {
+          "id": "gunHotBarrel",
+          "name": "Hot Barrel",
+          "description": "The hotter the weapon, the harder it hits: up to +{damage%} damage at full heat."
+        },
+        {
+          "id": "gunOverdrive",
+          "name": "Controlled Overheat",
+          "description": "Instead of locking up, an overheated weapon fires for {durationS} s without heating and drops to {endHeat%} heat. Cooldown {cooldownS} s."
+        }
+      ]
     },
     {
-      "id": "gunnerArcRelay",
-      "name": "Arc Relay",
-      "description": "Arc Caster chains to one extra target and seeks targets 1 m farther away."
-    },
-    {
-      "id": "gunnerRoot",
-      "name": "Gunner Core",
-      "description": "Unlock Gunner style. All guns generate 15% less heat."
-    },
-    {
-      "id": "gunnerDualPrimary",
-      "name": "Double Arsenal",
-      "description": "The sidearm slot can hold a second primary weapon instead, e.g. a rifle and a sniper rifle at once."
-    },
-    {
-      "id": "gunnerScatterChoke",
-      "name": "Scattergun: Tight Choke",
-      "description": "Fire two extra pellets and reduce spread by 2°."
-    },
-    {
-      "id": "gunnerRapidCaliber",
-      "name": "Blaster, Pistol and Rifle: Fast Action",
-      "description": "Blaster, Pistol and Rifle fire 20% faster. Blaster damage +15%."
-    },
-    {
-      "id": "gunnerCryoChamber",
-      "name": "Cryogenic Chamber",
-      "description": "Weapon heat capacity +25, cooling rate +20%."
-    },
-    {
-      "id": "gunnerSniperBeam",
-      "name": "Sniper Rifle and Beam Laser: Penetration",
-      "description": "Sniper Rifle pierces one extra target with 10 percentage points less damage loss per target. Beam Laser range +4 m."
-    },
-    {
-      "id": "gunnerEmpIncendiary",
-      "name": "EMP Grenade: Secondary Discharge",
-      "description": "EMP radius +1.5 m, Overload +1 stack. Start with 35 extra Credits."
-    },
-    {
-      "id": "gunnerIncendiaryRounds",
-      "name": "Pistol and Rifle: Thermal Ammo",
-      "description": "Pistol and Rifle ignite enemies for 3 s. Gun kills remove 25 heat. Cooldown 1 s."
-    },
-    {
-      "id": "gunnerHeadhunter",
-      "name": "Cold Precision",
-      "description": "Damage +12%, max health +15. Gun hits grant +25% cooling for 3 s. Cooldown 2 s."
+      "id": "sapper",
+      "name": "Sapper",
+      "summary": "Fire, sparks and explosions",
+      "perks": [
+        {
+          "id": "gunShrapnel",
+          "name": "Shrapnel",
+          "description": "Your explosions have a {radius%} larger radius and deal {damage%} more damage."
+        },
+        {
+          "id": "gunThermal",
+          "name": "Thermal Rounds",
+          "description": "Firearm hits set the target on fire for {durationS} s."
+        },
+        {
+          "id": "gunArcRelay",
+          "name": "Relay",
+          "description": "A firearm hit on a burning target arcs to the nearest enemy within {rangeM} m for {damage%} of the damage dealt."
+        },
+        {
+          "id": "gunChainReaction",
+          "name": "Chain Reaction",
+          "description": "Burning enemies explode on death: {damage} damage within {radiusM} m and {burnS} s of fire."
+        },
+        {
+          "id": "gunSparkArsenal",
+          "name": "Iskra’s Arsenal",
+          "description": "Every {kills}th firearm kill loads an explosive shot: {damage} damage within {radiusM} m."
+        }
+      ]
     }
   ]
 }

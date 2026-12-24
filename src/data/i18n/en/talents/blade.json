@@ -1,60 +1,102 @@
 {
-  "name": "Blade",
-  "nodes": [
+  "name": "Melee",
+  "summary": "Parries, dashes and heavy blows",
+  "paths": [
     {
-      "id": "bladeCounterPulse",
-      "name": "Pulse Counter",
-      "description": "Parries release a wave for 20 damage within 3 m. Cooldown 2 s."
+      "id": "fencer",
+      "name": "Fencer",
+      "summary": "A parry opens the attack",
+      "perks": [
+        {
+          "id": "melPerfectParry",
+          "name": "Perfect Parry",
+          "description": "The parry window is {window%} longer and a parry gives {energy} extra energy."
+        },
+        {
+          "id": "melRiposte",
+          "name": "Riposte",
+          "description": "The first cut within {durationS} s of a parry deals {damage%} more damage."
+        },
+        {
+          "id": "melReturnFire",
+          "name": "Return to Sender",
+          "description": "Reflected projectiles chase the shooter and deal {damage%} more damage."
+        },
+        {
+          "id": "melRhythm",
+          "name": "Blade Rhythm",
+          "description": "Each blade hit speeds up your attacks by {attackSpeed%}, up to {stacks} times. The rhythm fades after {durationS} s without a hit."
+        },
+        {
+          "id": "melBladeWave",
+          "name": "Storm of Cuts",
+          "description": "The last combo strike releases a {rangeM} m wave that deals {damage%} of its damage."
+        }
+      ]
     },
     {
-      "id": "bladeRoot",
-      "name": "Blade Core",
-      "description": "Unlock Blade style. Combo reach +10%."
+      "id": "predator",
+      "name": "Predator",
+      "summary": "Leap, kill, leap again",
+      "perks": [
+        {
+          "id": "melLightStep",
+          "name": "Light Step",
+          "description": "You can jump a second time in mid-air."
+        },
+        {
+          "id": "melBloodPulse",
+          "name": "Blood Pulse",
+          "description": "A melee kill heals {health} health."
+        },
+        {
+          "id": "melThroatLeap",
+          "name": "Go for the Throat",
+          "description": "Your dash deals {damage} damage to enemies on its path, and every kill refreshes it at once."
+        },
+        {
+          "id": "melExecutioner",
+          "name": "Executioner",
+          "description": "Executions work at {threshold%} more health and grant {invulnS} s of immunity."
+        },
+        {
+          "id": "melFrenzy",
+          "name": "Frenzy",
+          "description": "{kills} kills within {windowS} s grant {durationS} s of fury: +{damage%} damage, +{attackSpeed%} attack speed, +{moveSpeed%} movement speed."
+        }
+      ]
     },
     {
-      "id": "bladeRiposte",
-      "name": "Parry Counter",
-      "description": "Parries grant 10 energy and cut dash cooldown by 30% for 3 s. Cooldown 1 s."
-    },
-    {
-      "id": "bladeDashCut",
-      "name": "Sliding Slash",
-      "description": "Dash slash: +25% damage, +0.5 m width. Works with all blades."
-    },
-    {
-      "id": "bladeServoFrame",
-      "name": "Blade Servos",
-      "description": "Attack speed +12%, max health +15."
-    },
-    {
-      "id": "bladeThrowEdge",
-      "name": "Plasma Boomerang",
-      "description": "All blade throws gain +25% damage and +4 m range. Start with 30 extra Credits."
-    },
-    {
-      "id": "bladeAegisBlock",
-      "name": "Deflection Guard",
-      "description": "Block lets through 10 percentage points less damage and costs 2 less energy per hit."
-    },
-    {
-      "id": "bladeHeavyBreaker",
-      "name": "Armor Breaker",
-      "description": "Heavy attacks gain +25% damage and +3 knockback. Heavy hits grant +10% damage for 4 s. Effect cooldown 2 s."
-    },
-    {
-      "id": "bladePhantomStep",
-      "name": "Ghost Step",
-      "description": "Damage +10%. Blade kills grant +20% movement and −25% dash cooldown for 3 s. Effect cooldown 1.5 s."
-    },
-    {
-      "id": "bladeStatusPass",
-      "name": "Phase Shift",
-      "description": "Dash within 1.5 m of an enemy with a status effect to gain 6 energy. Once per dash."
-    },
-    {
-      "id": "bladeClosure",
-      "name": "Closing Strike",
-      "description": "Land the final combo strike to regain 8 energy. Your next slash within 2 s deals 15% more damage."
+      "id": "bulwark",
+      "name": "Bulwark",
+      "summary": "Stand your ground and crush",
+      "perks": [
+        {
+          "id": "melHardGuard",
+          "name": "Hard Guard",
+          "description": "Blocking lets through {reduction%} less damage and uses {energy%} less energy."
+        },
+        {
+          "id": "melTitanArm",
+          "name": "Titan Arm",
+          "description": "A heavy strike breaks armour for {durationS} s: the target loses its resistances and takes {bonus%} more damage."
+        },
+        {
+          "id": "melBoomerang",
+          "name": "Boomerang",
+          "description": "A thrown blade hits a second time on its way back, for {damage%} damage."
+        },
+        {
+          "id": "melQuake",
+          "name": "Quake",
+          "description": "A heavy strike sends a wave through the ground: {damage} damage and knockback within {radiusM} m."
+        },
+        {
+          "id": "melUndying",
+          "name": "Undying",
+          "description": "Once per room, a lethal hit leaves you at 1 health, throws back enemies within {radiusM} m and grants {invulnS} s of immunity."
+        }
+      ]
     }
   ]
 }

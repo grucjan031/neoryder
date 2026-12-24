@@ -1,431 +1,204 @@
 {
   "tree": "blade",
-  "name": "Ostrze",
-  "tierThresholds": [0, 1, 4, 7],
-  "nodes": [
+  "name": "Walka wręcz",
+  "summary": "Parady, doskoki i ciężkie ciosy",
+  "paths": [
     {
-      "id": "bladeCounterPulse",
-      "name": "Kontra impulsowa",
-      "description": "Po parowaniu fala zadaje pobliskim wrogom 20 obrażeń w promieniu 3 m. Odnowienie 2 s.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["bladeRiposte"],
-      "effects": {
-        "triggers": [
-          {
-            "when": { "event": "parry_success" },
-            "effects": [
+      "id": "fencer",
+      "name": "Szermierz",
+      "summary": "Parada otwiera atak",
+      "perks": [
+        {
+          "id": "melPerfectParry",
+          "name": "Idealna parada",
+          "description": "Okno parady jest o {window%} dłuższe, a udana parada daje dodatkowe {energy} energii.",
+          "cost": 1,
+          "params": {
+            "window": 0.5,
+            "energy": 10
+          },
+          "effects": {
+            "tags": ["#build_blade"]
+          }
+        },
+        {
+          "id": "melRiposte",
+          "name": "Riposta",
+          "description": "Pierwsze cięcie w ciągu {durationS} s po paradzie zadaje o {damage%} więcej obrażeń.",
+          "cost": 1,
+          "params": {
+            "damage": 1.2,
+            "durationS": 2.5
+          }
+        },
+        {
+          "id": "melReturnFire",
+          "name": "Zwrot nadawcy",
+          "description": "Odbite pociski same ścigają strzelca i zadają o {damage%} więcej obrażeń.",
+          "cost": 2,
+          "params": {
+            "damage": 0.5,
+            "turnRadS": 9
+          }
+        },
+        {
+          "id": "melRhythm",
+          "name": "Rytm ostrza",
+          "description": "Każde trafienie ostrzem przyspiesza ciosy o {attackSpeed%}, do {stacks} razy. Rytm gaśnie po {durationS} s bez trafienia.",
+          "cost": 2,
+          "params": {
+            "attackSpeed": 0.06,
+            "stacks": 5,
+            "durationS": 2.5
+          }
+        },
+        {
+          "id": "melBladeWave",
+          "name": "Burza cięć",
+          "description": "Ostatni cios kombo wypuszcza falę na {rangeM} m, która zadaje {damage%} jego obrażeń.",
+          "cost": 3,
+          "params": {
+            "damage": 0.8,
+            "rangeM": 9,
+            "speed": 22,
+            "widthM": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "predator",
+      "name": "Drapieżnik",
+      "summary": "Skacz, zabijaj, skacz dalej",
+      "perks": [
+        {
+          "id": "melLightStep",
+          "name": "Lekki krok",
+          "description": "Możesz skoczyć drugi raz w powietrzu.",
+          "cost": 1,
+          "params": {
+            "jumps": 1
+          },
+          "effects": {
+            "tags": ["#build_blade"],
+            "modifiers": [
               {
-                "kind": "explode",
-                "at": "user",
-                "radiusM": 3,
-                "damage": 20,
-                "tags": ["#melee"]
-              }
-            ],
-            "cooldownS": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeRoot",
-      "name": "Rdzeń Ostrza",
-      "description": "Odblokowuje styl Ostrza. Zasięg cięć w serii +10%.",
-      "tier": 1,
-      "cost": 1,
-      "requires": [],
-      "effects": {
-        "tags": ["#build_blade"],
-        "patches": [
-          {
-            "target": "blade:plasmaBlade",
-            "op": "mul",
-            "path": "combo.0.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:plasmaBlade",
-            "op": "mul",
-            "path": "combo.1.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:plasmaBlade",
-            "op": "mul",
-            "path": "combo.2.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "combo.0.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "combo.1.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "combo.2.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "combo.3.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "mul",
-            "path": "combo.0.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "mul",
-            "path": "combo.1.reach",
-            "value": 1.1
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "mul",
-            "path": "combo.2.reach",
-            "value": 1.1
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeRiposte",
-      "name": "Kontra parowania",
-      "description": "Parowanie: +10 energii i odnowienie doskoku −30% na 3 s. Efekt nie częściej niż co 1 s.",
-      "tier": 2,
-      "cost": 1,
-      "requires": ["bladeRoot"],
-      "effects": {
-        "triggers": [
-          {
-            "when": { "event": "parry_success" },
-            "effects": [
-              { "kind": "add_energy", "amount": 10 },
-              {
-                "kind": "stat_modifier_timed",
-                "stat": "dashCooldown",
-                "type": "mult",
-                "value": 0.7,
-                "durationS": 3
-              }
-            ],
-            "cooldownS": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeDashCut",
-      "name": "Cięcie w ślizgu",
-      "description": "Cięcie z doskoku: obrażenia +25%, szerokość +0,5 m. Działa ze wszystkimi ostrzami.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["bladeRoot"],
-      "effects": {
-        "patches": [
-          {
-            "target": "blade:plasmaBlade",
-            "op": "mul",
-            "path": "dashCut.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:plasmaBlade",
-            "op": "add",
-            "path": "dashCut.widthM",
-            "value": 0.5
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "dashCut.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "add",
-            "path": "dashCut.widthM",
-            "value": 0.5
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "mul",
-            "path": "dashCut.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "add",
-            "path": "dashCut.widthM",
-            "value": 0.5
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeServoFrame",
-      "name": "Serwomotory klingi",
-      "description": "Szybkość ataku +12%, maksymalne zdrowie +15.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["bladeRoot"],
-      "effects": {
-        "modifiers": [
-          { "stat": "attackSpeed", "type": "percent", "value": 0.12 },
-          { "stat": "maxHealth", "type": "flat", "value": 15 }
-        ]
-      }
-    },
-    {
-      "id": "bladeThrowEdge",
-      "name": "Bumerang plazmowy",
-      "description": "Rzut każdym ostrzem: obrażenia +25%, zasięg +4 m. Na start wyprawy: +30 Kredytów.",
-      "tier": 3,
-      "cost": 2,
-      "requires": ["bladeDashCut"],
-      "effects": {
-        "patches": [
-          {
-            "target": "blade:plasmaBlade",
-            "op": "mul",
-            "path": "throw.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:plasmaBlade",
-            "op": "add",
-            "path": "throw.rangeM",
-            "value": 4
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "throw.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "add",
-            "path": "throw.rangeM",
-            "value": 4
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "mul",
-            "path": "throw.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "add",
-            "path": "throw.rangeM",
-            "value": 4
-          }
-        ],
-        "runStart": { "credits": 30 }
-      }
-    },
-    {
-      "id": "bladeAegisBlock",
-      "name": "Defleksyjna garda",
-      "description": "Blok przepuszcza o 10 punktów procentowych mniej obrażeń. Koszt bloku za trafienie: −2 energii.",
-      "tier": 3,
-      "cost": 2,
-      "requires": ["bladeRiposte"],
-      "effects": {
-        "patches": [
-          {
-            "target": "blade:plasmaBlade",
-            "op": "add",
-            "path": "blockDamageMult",
-            "value": -0.1
-          },
-          {
-            "target": "blade:plasmaBlade",
-            "op": "add",
-            "path": "blockEnergyPerHit",
-            "value": -2
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "add",
-            "path": "blockDamageMult",
-            "value": -0.1
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "add",
-            "path": "blockEnergyPerHit",
-            "value": -2
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "add",
-            "path": "blockDamageMult",
-            "value": -0.1
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "add",
-            "path": "blockEnergyPerHit",
-            "value": -2
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeHeavyBreaker",
-      "name": "Rozbijacz pancerza",
-      "description": "Ciężki atak: +25% obrażeń, +3 odrzutu. Ciężkie trafienie: +10% obrażeń na 4 s; odnowienie efektu 2 s.",
-      "tier": 4,
-      "cost": 3,
-      "requires": ["bladeThrowEdge"],
-      "effects": {
-        "patches": [
-          {
-            "target": "blade:plasmaBlade",
-            "op": "mul",
-            "path": "heavy.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:plasmaBlade",
-            "op": "add",
-            "path": "heavy.knockback",
-            "value": 3
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "mul",
-            "path": "heavy.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:twinBlades",
-            "op": "add",
-            "path": "heavy.knockback",
-            "value": 3
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "mul",
-            "path": "heavy.damage",
-            "value": 1.25
-          },
-          {
-            "target": "blade:staffBlade",
-            "op": "add",
-            "path": "heavy.knockback",
-            "value": 3
-          }
-        ],
-        "triggers": [
-          {
-            "when": { "event": "damage_dealt", "tagsAny": ["#heavy"] },
-            "effects": [
-              {
-                "kind": "stat_modifier_timed",
-                "stat": "damage",
-                "type": "percent",
-                "value": 0.1,
-                "durationS": 4
-              }
-            ],
-            "cooldownS": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladePhantomStep",
-      "name": "Widmowy krok",
-      "description": "Stale +10% obrażeń. Zabójstwo ostrzem: +20% ruchu i −25% odnowienia doskoku na 3 s; odnowienie efektu 1,5 s.",
-      "tier": 4,
-      "cost": 3,
-      "requires": ["bladeAegisBlock"],
-      "effects": {
-        "modifiers": [{ "stat": "damage", "type": "percent", "value": 0.1 }],
-        "triggers": [
-          {
-            "when": { "event": "enemy_killed", "tagsAny": ["#melee"] },
-            "effects": [
-              {
-                "kind": "stat_modifier_timed",
-                "stat": "moveSpeed",
-                "type": "percent",
-                "value": 0.2,
-                "durationS": 3
-              },
-              {
-                "kind": "stat_modifier_timed",
-                "stat": "dashCooldown",
-                "type": "mult",
-                "value": 0.75,
-                "durationS": 3
-              }
-            ],
-            "cooldownS": 1.5
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeStatusPass",
-      "name": "Przejście fazowe",
-      "description": "Doskok w odległości do 1,5 m od wroga z aktywnym statusem daje 6 energii. Raz na doskok.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["bladeThrowEdge"],
-      "effects": {
-        "triggers": [
-          {
-            "when": { "event": "dash_status_pass", "passRadiusM": 1.5 },
-            "effects": [{ "kind": "add_energy", "amount": 6 }]
-          }
-        ]
-      }
-    },
-    {
-      "id": "bladeClosure",
-      "name": "Domknięcie",
-      "description": "Trafienie ostatnim cięciem kombo zwraca 8 energii. Następne cięcie w ciągu 2 s zadaje o 15% więcej obrażeń.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["bladeThrowEdge"],
-      "effects": {
-        "triggers": [
-          {
-            "when": {
-              "event": "combo_finished"
-            },
-            "effects": [
-              {
-                "kind": "add_energy",
-                "amount": 8
-              },
-              {
-                "kind": "next_cut",
-                "type": "percent",
-                "value": 0.15,
-                "durationS": 2
+                "stat": "extraJumps",
+                "type": "flat",
+                "param": "jumps"
               }
             ]
           }
-        ]
-      }
+        },
+        {
+          "id": "melBloodPulse",
+          "name": "Krwawy impuls",
+          "description": "Zabójstwo wręcz leczy {health} pkt zdrowia.",
+          "cost": 1,
+          "params": {
+            "health": 8
+          }
+        },
+        {
+          "id": "melThroatLeap",
+          "name": "Skok na gardło",
+          "description": "Doskok rani wrogów po drodze za {damage} obrażeń, a każde zabójstwo od razu go odnawia.",
+          "cost": 2,
+          "params": {
+            "damage": 35,
+            "radiusM": 1.4
+          }
+        },
+        {
+          "id": "melExecutioner",
+          "name": "Egzekutor",
+          "description": "Egzekucja działa przy zdrowiu wyższym o {threshold%} i daje {invulnS} s odporności.",
+          "cost": 2,
+          "params": {
+            "threshold": 0.12,
+            "invulnS": 1.5
+          }
+        },
+        {
+          "id": "melFrenzy",
+          "name": "Szał",
+          "description": "{kills} zabójstwa w {windowS} s dają {durationS} s furii: +{damage%} obrażeń, +{attackSpeed%} szybkości ataku, +{moveSpeed%} szybkości ruchu.",
+          "cost": 3,
+          "params": {
+            "kills": 3,
+            "windowS": 6,
+            "durationS": 6,
+            "damage": 0.25,
+            "attackSpeed": 0.2,
+            "moveSpeed": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "bulwark",
+      "name": "Pancernik",
+      "summary": "Stój w miejscu i kruszyj",
+      "perks": [
+        {
+          "id": "melHardGuard",
+          "name": "Twarda garda",
+          "description": "Blok przepuszcza o {reduction%} mniej obrażeń i zużywa o {energy%} mniej energii.",
+          "cost": 1,
+          "params": {
+            "reduction": 0.5,
+            "energy": 0.5
+          },
+          "effects": {
+            "tags": ["#build_blade"]
+          }
+        },
+        {
+          "id": "melTitanArm",
+          "name": "Tytanowe ramię",
+          "description": "Ciężki cios łamie pancerz na {durationS} s: cel traci odporności i dostaje o {bonus%} więcej obrażeń.",
+          "cost": 1,
+          "params": {
+            "durationS": 6,
+            "bonus": 0.25
+          }
+        },
+        {
+          "id": "melBoomerang",
+          "name": "Bumerang",
+          "description": "Rzucone ostrze rani drugi raz w drodze powrotnej, za {damage%} obrażeń.",
+          "cost": 2,
+          "params": {
+            "damage": 1
+          }
+        },
+        {
+          "id": "melQuake",
+          "name": "Wstrząs",
+          "description": "Ciężki cios puszcza falę po ziemi: {damage} obrażeń i odrzut w promieniu {radiusM} m.",
+          "cost": 2,
+          "params": {
+            "damage": 35,
+            "radiusM": 7,
+            "speed": 16,
+            "knockback": 6,
+            "heightM": 1.6
+          }
+        },
+        {
+          "id": "melUndying",
+          "name": "Nieśmiertelny",
+          "description": "Raz na pokój śmiertelny cios zostawia Ci 1 pkt zdrowia, odrzuca wrogów w promieniu {radiusM} m i daje {invulnS} s odporności.",
+          "cost": 3,
+          "params": {
+            "radiusM": 7,
+            "damage": 15,
+            "knockback": 12,
+            "invulnS": 1.5,
+            "arenaWaves": 3
+          }
+        }
+      ]
     }
   ]
 }

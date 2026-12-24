@@ -9,7 +9,7 @@ import type { RunSummary } from '../core/runTypes';
 import { defaultMetaRules, MetaManager } from '../progression/meta';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { nextPowerPrice, powerShop } from '../progression/powerShop';
-import { talentTrees } from '../progression/talentSchema';
+import { talentIndex } from '../progression/talentSchema';
 import {
   isWorkshopOffer,
   type UnlockDefinition,
@@ -50,8 +50,8 @@ const wallet = (): Wallet => ({ data: 0 });
 function add(to: Wallet, amount: Wallet) {
   to.data += amount.data;
 }
-const talents = [...talentTrees.values()]
-  .flatMap((t) => t.nodes)
+const talents = [...talentIndex.values()]
+  .map(({ node }) => node)
   .sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id));
 function train(meta: MetaManager) {
   while (meta.freePoints > 0) {
@@ -63,7 +63,7 @@ function train(meta: MetaManager) {
         return true;
       } catch {
         return false;
-      } // Jak w F4, wyższy próg drzewa lub brak poprzednika.
+      } // Brak poprzednika na ścieżce.
     });
     if (!bought) break;
   }

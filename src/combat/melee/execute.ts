@@ -30,6 +30,8 @@ export interface ExecuteDeps {
   addEnergy(amount: number): void;
   heal(amount: number): void;
   castWall?(origin: Vec3, dir: Vec3, max: number): number | null;
+  /** Perk `melExecutioner`: wyższy próg zdrowia i dłuższa odporność po egzekucji. */
+  perk?(): { threshold: number; invulnS: number } | null;
 }
 
 export class ExecuteSystem {
@@ -84,7 +86,7 @@ export class ExecuteSystem {
         : { ...this.deps.aim().dir };
     // Ochrona obejmuje również synchroniczne skutki zabójstwa (np. eksplozję synergii).
     const previousInvuln = this.invulnS;
-    this.invulnS = m.executeInvulnS;
+    this.invulnS = Math.max(m.executeInvulnS, this.deps.perk?.()?.invulnS ?? 0);
     damage.deal(target.id, {
       // Zapas na redukcje celu (damageTaken < 1) i mnożnik gracza < 1; Health obcina do pozostałego zdrowia.
       amount: health.max * 10,
@@ -151,9 +153,9 @@ export class ExecuteSystem {
     )
       return false;
     const fraction =
-      enemy.kind === 'executor'
+      (enemy.kind === 'executor'
         ? tuning.melee.executeHpFracElite
-        : tuning.melee.executeHpFrac;
+        : tuning.melee.executeHpFrac) + (this.deps.perk?.()?.threshold ?? 0);
     return (
       health.current <= fraction * health.max ||
       statuses.has(enemy.id, 'stunned')

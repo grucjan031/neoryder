@@ -203,7 +203,12 @@ export interface GameEvents {
     overheated: boolean;
   };
   projectile_spawned: { id: EntityId; owner: EntityId; team: Team };
-  projectile_reflected: { id: EntityId; newOwner: EntityId };
+  /** `previousOwner`: strzelec, do którego pocisk może wrócić. */
+  projectile_reflected: {
+    id: EntityId;
+    newOwner: EntityId;
+    previousOwner?: EntityId;
+  };
   /** Zniszczalny rekwizyt (skrzynia) rozbity: środek, rozmiar i kierunek ostatniego trafienia (albo null). */
   prop_destroyed: {
     id: EntityId;
@@ -221,7 +226,6 @@ export interface GameEvents {
   };
   enemy_wall_slam: { id: EntityId; point: Vec3; normal: Vec3; speed: number };
   // F1 — wręcz (#07)
-  combo_finished: { attacker: EntityId };
   melee_swing: { attacker: EntityId; stage: 1 | 2 | 3 | 4 | 'heavy' };
   /** Sparowany cios wręcz (blok w oknie `meleeParryWindowMs`): obrażenia zanegowane, atakujący ogłuszony. */
   melee_parried: { defender: EntityId; attacker: EntityId; point: Vec3 };
@@ -331,6 +335,21 @@ export interface GameEvents {
     tags: readonly string[];
   };
   synergy_triggered: { synergy: string; user: EntityId };
+  /**
+   * Perk talentu zadziałał (HUD, dźwięk). `activeS`: efekt trwa tyle sekund, 0 = właśnie się
+   * skończył; bez pola to jednorazowe odpalenie.
+   */
+  perk_triggered: { perk: string; user: EntityId; activeS?: number };
+  /** Obraz perka w świecie: łuk między celami, wybuch albo pierścień po ziemi. */
+  perk_effect: {
+    perk: string;
+    user: EntityId;
+    kind: 'arc' | 'burst' | 'ring';
+    point: Vec3;
+    from?: Vec3;
+    radiusM?: number;
+    durationS?: number;
+  };
   // F3 — pętla runu (#01)
   node_selected: { nodeId: string; type: NodeType };
   room_entered: {

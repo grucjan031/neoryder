@@ -15,7 +15,6 @@ import {
 } from './simulator';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import type { SimulationOptions, Attack } from './simulator';
-import { talentTrees } from '../progression/talentSchema';
 import { synergyDefinitions } from '../progression/synergies';
 import type { BalanceResult, PathRow } from './simulator';
 import { SIM_DT } from '../core/loop';
@@ -85,24 +84,6 @@ function progressionTable(): string[] {
       'executor',
       { count: 3 },
       { implants: ['choirMetronome'] },
-    ),
-    compare(
-      'Domknięcie',
-      '3 × executor kolejno, kombo ostrza',
-      { kind: 'blade', definition: plasmaBladeDefinition, mode: 'combo' },
-      'executor',
-      { count: 3 },
-      {
-        synergies: talentTrees
-          .get('blade')!
-          .nodes.find((n) => n.id === 'bladeClosure')!
-          .effects.triggers!.map((trigger) => ({
-            ...trigger,
-            id: 'bladeClosure',
-            name: 'Domknięcie',
-            requires: [],
-          })),
-      },
     ),
     compare(
       'Iskrownik',

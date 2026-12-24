@@ -1,0 +1,7 @@
+{
+  "id": "brittle",
+  "name": "Kruchość",
+  "tags": [],
+  "maxStacks": 1,
+  "damageTakenPerStack": 0.2
+}

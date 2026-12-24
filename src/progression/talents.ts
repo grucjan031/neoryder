@@ -1,9 +1,8 @@
-import type { DefinitionPatch, TreeId } from '../core/metaTypes';
 import type { Stats, StatModifier } from '../core/stats';
+import { getLanguage } from '../core/i18n';
 import type { ImplantHealthTarget } from './implants';
-import type { ImplantTrigger } from './implantSchema';
-import { talentTrees } from './talentSchema';
-import type { TalentNode, TalentPerk, TalentTree } from './talentSchema';
+import { talentIndex } from './talentSchema';
+import type { TalentNode, TalentPerk, TalentPlace } from './talentSchema';
 
 export const TALENT_SOURCE_PREFIX = 'talent:';
 
@@ -12,82 +11,78 @@ export function talentSource(id: string): string {
   return `${TALENT_SOURCE_PREFIX}${id}`;
 }
 
-export interface TalentTrigger {
-  talentId: string;
-  trigger: ImplantTrigger;
+function formatNumber(value: number): string {
+  const text = String(Math.round(value * 100) / 100);
+  return getLanguage() === 'pl' ? text.replace('.', ',') : text;
 }
 
-/** Zsumowane efekty zestawu talentów (ADR 0007 pkt 4). */
+/** Opis perka z liczbami z danych: `{x}` wprost, `{x%}` jako procent. */
+export function describeTalent(
+  node: Pick<TalentNode, 'description' | 'params'>,
+): string {
+  return node.description.replace(
+    /\{(\w+)(%?)\}/g,
+    (token, key: string, percent: string) => {
+      const value = node.params[key];
+      if (value === undefined) return token;
+      return percent ? `${formatNumber(value * 100)}%` : formatNumber(value);
+    },
+  );
+}
+
+/** Stałe efekty zestawu talentów. */
 export interface ResolvedTalents {
   modifiers: StatModifier[];
-  triggers: TalentTrigger[];
   tags: string[];
-  /** Łatki posortowane po id węzła, w węźle wg tablicy. */
-  patches: DefinitionPatch[];
-  runStartCredits: number;
   perks: TalentPerk[];
 }
 
-function nodeIndex(
-  trees: ReadonlyMap<TreeId, TalentTree>,
-): Map<string, TalentNode> {
-  const index = new Map<string, TalentNode>();
-  for (const tree of trees.values())
-    for (const node of tree.nodes) index.set(node.id, node);
-  return index;
+function nodeModifiers(node: TalentNode): StatModifier[] {
+  return (node.effects.modifiers ?? []).map(({ stat, type, param }) => ({
+    stat,
+    type,
+    value: node.params[param]!,
+    source: talentSource(node.id),
+  }));
 }
 
 /**
- * Składa efekty talentów. Węzły są przetwarzane w kolejności posortowanych id
- * (determinizm); powtórzone id liczą się raz, nieznany id to błąd.
+ * Składa stałe efekty talentów w kolejności posortowanych id (determinizm); powtórzone id
+ * liczą się raz, nieznany id to błąd. Tag buildu liczy się raz, także z kilku ścieżek.
  */
 export function resolveTalents(
   ids: readonly string[],
-  trees: ReadonlyMap<TreeId, TalentTree> = talentTrees,
+  index: ReadonlyMap<string, TalentPlace> = talentIndex,
 ): ResolvedTalents {
-  const index = nodeIndex(trees);
-  const result: ResolvedTalents = {
-    modifiers: [],
-    triggers: [],
-    tags: [],
-    patches: [],
-    runStartCredits: 0,
-    perks: [],
-  };
+  const modifiers: StatModifier[] = [];
+  const tags = new Set<string>();
+  const perks = new Set<TalentPerk>();
   for (const id of [...new Set(ids)].sort()) {
-    const node = index.get(id);
+    const node = index.get(id)?.node;
     if (!node) throw new Error(`Nieznany talent: ${id}`);
-    const { effects } = node;
-    for (const modifier of effects.modifiers ?? [])
-      result.modifiers.push({ ...modifier, source: talentSource(id) });
-    for (const trigger of effects.triggers ?? [])
-      result.triggers.push({ talentId: id, trigger });
-    result.tags.push(...(effects.tags ?? []));
-    result.patches.push(...(effects.patches ?? []));
-    result.runStartCredits += effects.runStart?.credits ?? 0;
-    for (const perk of effects.perks ?? [])
-      if (!result.perks.includes(perk)) result.perks.push(perk);
+    modifiers.push(...nodeModifiers(node));
+    for (const tag of node.effects.tags ?? []) tags.add(tag);
+    for (const perk of node.effects.perks ?? []) perks.add(perk);
   }
-  return result;
+  return { modifiers, tags: [...tags], perks: [...perks] };
 }
 
 export interface TalentSystemOptions {
   /** Ma być ta sama para instancji `Stats` co u `ImplantSystem`. */
   stats?: Stats | readonly Stats[];
   health?: ImplantHealthTarget;
-  trees?: ReadonlyMap<TreeId, TalentTree>;
+  index?: ReadonlyMap<string, TalentPlace>;
   onChange?: () => void;
 }
 
 /**
- * Talenty w pokoju (ADR 0007 pkt 4): nakłada i zdejmuje modyfikatory ze źródłem
- * `talent:<id>` na podane instancje `Stats` i udostępnia tagi oraz wyzwalacze
- * dla `SynergySystem`. Łatki stosuje się przy budowie ekwipunku (`resolveLoadout`).
+ * Stałe efekty talentów w pokoju: modyfikatory ze źródłem `talent:<id>` na podanych
+ * instancjach `Stats` i tagi dla `SynergySystem`. Efekty zależne od walki liczy `PerkSystem`.
  */
 export class TalentSystem {
   private readonly statsList: readonly Stats[];
   private readonly health?: ImplantHealthTarget;
-  private readonly trees: ReadonlyMap<TreeId, TalentTree>;
+  private readonly index: ReadonlyMap<string, TalentPlace>;
   private readonly onChange?: () => void;
   private readonly ownedIds: string[] = [];
 
@@ -95,7 +90,7 @@ export class TalentSystem {
     const { stats } = options;
     this.statsList = stats ? (Array.isArray(stats) ? [...stats] : [stats]) : [];
     this.health = options.health;
-    this.trees = options.trees ?? talentTrees;
+    this.index = options.index ?? talentIndex;
     this.onChange = options.onChange;
   }
 
@@ -109,15 +104,7 @@ export class TalentSystem {
   }
 
   tags(): string[] {
-    return this.resolved().tags;
-  }
-
-  triggers(): TalentTrigger[] {
-    return this.resolved().triggers;
-  }
-
-  patches(): DefinitionPatch[] {
-    return this.resolved().patches;
+    return resolveTalents(this.ownedIds, this.index).tags;
   }
 
   /** Dodaje talent; false dla duplikatu, błąd dla nieznanego id. */
@@ -162,21 +149,15 @@ export class TalentSystem {
     this.onChange?.();
   }
 
-  private resolved(): ResolvedTalents {
-    return resolveTalents(this.ownedIds, this.trees);
-  }
-
   private nodeOf(id: string): TalentNode {
-    const node = nodeIndex(this.trees).get(id);
+    const node = this.index.get(id)?.node;
     if (!node) throw new Error(`Nieznany talent: ${id}`);
     return node;
   }
 
   private applyModifiers(node: TalentNode): void {
-    const source = talentSource(node.id);
     for (const stats of this.statsList)
-      for (const modifier of node.effects.modifiers ?? [])
-        stats.add({ ...modifier, source });
+      for (const modifier of nodeModifiers(node)) stats.add(modifier);
   }
 
   private removeModifiers(id: string): void {

@@ -28,8 +28,6 @@
   "threat": "Threat level must be between 0 and {max}.",
   "talentPoints": "Not enough talent points (cost: {cost}).",
   "prerequisite": "Requires talent: {required}.",
-  "tier": "Requires {threshold} points in {tree} (tier {tier}).",
-  "points": "Requires {points} points in {tree}.",
   "incompatible": "Gear unavailable for this ally.",
   "worn": "Another ally is wearing this item.",
   "weaponSlots": {

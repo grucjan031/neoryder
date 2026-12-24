@@ -42,8 +42,10 @@ export class FocusPower extends SpellPower<FocusPowerDefinition> {
     return false;
   }
 
-  protected override activate(): number {
-    this.remainingS = this.def.durationS;
+  protected override activate(strength = 1): number {
+    this.remainingS = this.def.durationS * strength;
+    // Mocniejsze rzucenie wydłuża Skupienie, ale nie jego rachunek za energię.
+    this.freeTailS = Math.max(0, this.remainingS - this.def.durationS);
     this.elapsedS = 0;
     this.emitFocus();
     const { killExtendS } = this.def;

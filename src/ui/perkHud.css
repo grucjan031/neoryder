@@ -1,0 +1,64 @@
+.perk-hud {
+  position: absolute;
+  left: var(--hud-inset);
+  bottom: calc(var(--hud-inset) + 176px);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+.perk-hud__chip {
+  --tree: var(--c-player);
+  --left: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.88;
+  animation: perk-hud-in 0.18s ease-out;
+}
+.perk-hud__chip--again {
+  animation-name: perk-hud-again;
+}
+.perk-hud__chip[data-tree='resonance'] {
+  --tree: var(--c-resonance);
+}
+.perk-hud__chip[data-tree='gunner'] {
+  --tree: var(--c-accent);
+}
+.perk-hud__icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: center / 118% no-repeat #05070c;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tree) 45%, transparent);
+}
+/* Pierścień ubywa razem z czasem efektu. */
+.perk-hud__chip--lasting .perk-hud__icon::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(var(--tree) calc(var(--left) * 1turn), #0000 0);
+  mask: radial-gradient(closest-side, #0000 calc(100% - 3px), #000 0);
+}
+.perk-hud__name {
+  color: color-mix(in srgb, var(--tree) 55%, #fff);
+  font-size: 13px;
+  font-weight: 600;
+}
+@keyframes perk-hud-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--slide, 8px) * -1));
+  }
+}
+@keyframes perk-hud-again {
+  from {
+    opacity: 0.45;
+  }
+}
+@media (max-height: 640px) {
+  .perk-hud {
+    bottom: calc(var(--hud-inset) + 150px);
+  }
+}

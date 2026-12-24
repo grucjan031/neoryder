@@ -500,6 +500,14 @@ export class AudioSystem {
         return { actor: (p as GameEvents['power_denied']).user };
       case 'dash_used':
         return { actor: (p as GameEvents['dash_used']).user };
+      case 'perk_triggered': {
+        const e = p as GameEvents['perk_triggered'];
+        // Dodatnie: efekt się zaczął; brak: jednorazowe odpalenie; 0: koniec, bez dźwięku.
+        return {
+          actor: e.activeS === 0 ? undefined : e.user,
+          positiveDelta: (e.activeS ?? 0) > 0,
+        };
+      }
       case 'player_landed': {
         const e = p as GameEvents['player_landed'];
         return { actor: e.id, speed: e.speed };

@@ -19,7 +19,30 @@ export type BladeState =
   'idle' | 'light' | 'charging' | 'heavy' | 'blocking' | 'throwing' | 'dashCut';
 export type SwingPhase = 'windup' | 'active' | 'recovery';
 
+/** Fala cięcia: rdzeń (ciężki cios) albo perk (koniec kombo). */
+export interface WaveSpec {
+  damage: number;
+  rangeM: number;
+  speed: number;
+  widthM: number;
+  heavy: boolean;
+}
+
+/** Perki talentów zmieniające parowanie, blok, rzut i kombo (`PerkSystem`). */
+export interface BladePerks {
+  /** Mnożnik okna parady. */
+  readonly parryWindow: number;
+  /** Mnożniki przepuszczanych obrażeń i kosztu energii bloku. */
+  readonly blockDamage: number;
+  readonly blockEnergy: number;
+  /** Ułamek obrażeń rzutu w drodze powrotnej; 0 = każdy wróg raniony raz na rzut. */
+  readonly throwReturn: number;
+  /** Fala po ostatnim ciosie kombo o podanych obrażeniach. */
+  comboWave(strikeDamage: number): WaveSpec | null;
+}
+
 export interface BladeDeps {
+  perks?: BladePerks;
   tryExecute?(): boolean;
   attackSpeed?(): number;
   querySegment?(
@@ -65,6 +88,7 @@ export interface BladeView {
     position: Vec3;
     dir: Vec3;
     width: number;
+    rangeM: number;
     previousRemainingM: number;
     remainingM: number;
     impactAgeS: number | null;
@@ -107,11 +131,13 @@ export class PlasmaBlade {
     position: vec3(),
     dir: vec3(),
     width: slashWave.width,
+    rangeM: slashWave.range,
     previousRemainingM: 0,
     remainingM: 0,
     impactAgeS: null,
   };
   private waveActive = false;
+  private waveSpec: WaveSpec | null = null;
   private waveCooldown = 0;
   private readonly waveHits = new Set<EntityId>();
   private animationTimeS = 0;
@@ -241,7 +267,7 @@ export class PlasmaBlade {
     const projectiles = this.deps.projectiles;
     if (!projectiles || hit.target !== this.deps.owner) return false;
     if (this.state !== 'blocking' || hit.team === this.deps.team) return false;
-    if (this.blockAgeS * 1000 > m.parryWindowMs) return false;
+    if (this.blockAgeS * 1000 > m.parryWindowMs * this.parryScale) return false;
     const { origin, dir } = this.deps.aim();
     // Pocisk musi nadlatywać z przodu: kąt między -kierunkiem lotu a patrzeniem ≤ parryArcDeg/2.
     const facing = -(hit.dir.x * dir.x + hit.dir.y * dir.y + hit.dir.z * dir.z);
@@ -298,7 +324,7 @@ export class PlasmaBlade {
     if (
       !info.tags.includes('#melee') ||
       info.tags.includes(PIERCE_BLOCK_TAG) ||
-      this.blockAgeS * 1000 > m.meleeParryWindowMs
+      this.blockAgeS * 1000 > m.meleeParryWindowMs * this.parryScale
     )
       return 1;
     // Bez znanej pozycji atakującego nie da się sprawdzić łuku — brak parowania.
@@ -344,6 +370,10 @@ export class PlasmaBlade {
     });
     return 0;
   };
+
+  private get parryScale(): number {
+    return this.deps.perks?.parryWindow ?? 1;
+  }
 
   get blocking(): boolean {
     return this.state === 'blocking';
@@ -617,7 +647,8 @@ export class PlasmaBlade {
       y: from.y + dir.y * advance,
       z: from.z + dir.z * advance,
     };
-    this.segmentHits(from, to, def.radiusM, def.damage, 0, false);
+    const share = flight.returning ? this.deps.perks?.throwReturn || 1 : 1;
+    this.segmentHits(from, to, def.radiusM, def.damage * share, 0, false);
     flight.position = to;
     if (flight.returning) {
       if (travel >= distance) {
@@ -628,7 +659,10 @@ export class PlasmaBlade {
       }
     } else {
       this.flightDistance += advance;
-      if (wall !== null || travel >= distance) flight.returning = true;
+      if (wall !== null || travel >= distance) {
+        flight.returning = true;
+        if (this.deps.perks?.throwReturn) this.specialHits.clear();
+      }
     }
   }
 
@@ -772,20 +806,18 @@ export class PlasmaBlade {
         this.core === slashWave.id &&
         this.waveCooldown <= 0
       ) {
-        const { origin, dir } = this.deps.aim();
-        const wave = this.wave;
-        Object.assign(wave.previous, origin);
-        Object.assign(wave.position, origin);
-        const dirLength = length(dir);
-        const scale = dirLength > 1e-9 ? 1 / dirLength : 0;
-        wave.dir.x = dir.x * scale;
-        wave.dir.y = dir.y * scale;
-        wave.dir.z = dir.z * scale;
-        wave.previousRemainingM = wave.remainingM = slashWave.range;
-        wave.impactAgeS = null;
-        this.waveActive = true;
         this.waveCooldown = slashWave.cooldown;
-        this.waveHits.clear();
+        this.launchWave({
+          damage: this.def.heavy.damage * slashWave.damageScale,
+          rangeM: slashWave.range,
+          speed: slashWave.speed,
+          widthM: slashWave.width,
+          heavy: true,
+        });
+      }
+      if (this.state === 'light' && this.stage === this.def.combo.length) {
+        const wave = this.deps.perks?.comboWave(strike.damage);
+        if (wave) this.launchWave(wave);
       }
       this.hitbox = new Hitbox({
         owner: this.deps.owner,
@@ -801,6 +833,24 @@ export class PlasmaBlade {
     }
   }
 
+  private launchWave(spec: WaveSpec): void {
+    const { origin, dir } = this.deps.aim();
+    const wave = this.wave;
+    Object.assign(wave.previous, origin);
+    Object.assign(wave.position, origin);
+    const dirLength = length(dir);
+    const scale = dirLength > 1e-9 ? 1 / dirLength : 0;
+    wave.dir.x = dir.x * scale;
+    wave.dir.y = dir.y * scale;
+    wave.dir.z = dir.z * scale;
+    wave.width = spec.widthM;
+    wave.rangeM = wave.previousRemainingM = wave.remainingM = spec.rangeM;
+    wave.impactAgeS = null;
+    this.waveSpec = spec;
+    this.waveActive = true;
+    this.waveHits.clear();
+  }
+
   private stepSwing(dt: number): void {
     this.phaseS += dt;
     if (this.phase === 'active') this.applyHits(dt);
@@ -814,7 +864,8 @@ export class PlasmaBlade {
 
   private stepWave(dt: number): void {
     if (dt > 0) this.waveCooldown = Math.max(0, this.waveCooldown - dt);
-    if (!this.waveActive) return;
+    const spec = this.waveSpec;
+    if (!this.waveActive || !spec) return;
     const wave = this.wave;
     Object.assign(wave.previous, wave.position);
     wave.previousRemainingM = wave.remainingM;
@@ -828,7 +879,7 @@ export class PlasmaBlade {
       this.waveActive = false;
       return;
     }
-    const travel = Math.min(wave.remainingM, slashWave.speed * dt);
+    const travel = Math.min(wave.remainingM, spec.speed * dt);
     const sweep = this.deps.projectiles?.sweepRibbon?.(
       wave.position,
       wave.dir,
@@ -846,9 +897,9 @@ export class PlasmaBlade {
       this.waveHits.add(box.entity);
       this.deps.damage.deal(box.entity, {
         source: this.deps.owner,
-        amount: this.def.heavy.damage * slashWave.damageScale * box.multiplier,
+        amount: spec.damage * box.multiplier,
         ...(box.headshot ? { headshot: true } : {}),
-        tags: [...this.def.tags, PIERCE_BLOCK_TAG],
+        tags: spec.heavy ? [...this.def.tags, PIERCE_BLOCK_TAG] : this.def.tags,
         point: this.deps.hurtboxPosition?.(box) ?? sweep.end,
         dir: { ...wave.dir },
       });
@@ -905,8 +956,6 @@ export class PlasmaBlade {
     hitbox.step(dt);
     if (dealtAny && !this.hitstopSent) {
       this.hitstopSent = true;
-      if (this.state === 'light' && this.stage === this.def.combo.length)
-        this.bus.emit('combo_finished', { attacker: this.deps.owner });
       const t = this.tuning.time;
       const heavy = this.state === 'heavy' || killed;
       this.bus.emit('hitstop', {
@@ -960,7 +1009,7 @@ export class PlasmaBlade {
     this.deps.stats.add({
       stat: 'damageTaken',
       type: 'mult',
-      value: this.def.blockDamageMult,
+      value: this.def.blockDamageMult * (this.deps.perks?.blockDamage ?? 1),
       source: BLOCK_SOURCE,
     });
   }
@@ -980,7 +1029,8 @@ export class PlasmaBlade {
     if (blocked <= 0) return;
     const original = event.amount + blocked;
     const cost =
-      this.def.blockEnergyPerHit + original * this.def.blockEnergyPerDamage;
+      (this.def.blockEnergyPerHit + original * this.def.blockEnergyPerDamage) *
+      (this.deps.perks?.blockEnergy ?? 1);
     this.bus.emit('melee_blocked', {
       defender: this.deps.owner,
       attacker: event.source,

@@ -25,7 +25,20 @@ export interface Power {
   reset(): void;
 }
 
+/** Warunki jednego rzucenia po perkach; `commit` rozlicza je dopiero po pobraniu energii. */
+export interface CastTerms {
+  energy: number;
+  strength: number;
+  commit(): void;
+}
+
+/** Perki talentów zmieniające koszt i siłę spelli (`PerkSystem`). */
+export interface SpellPerks {
+  terms(power: PowerBase): CastTerms;
+}
+
 export interface PowerDeps {
+  perks?: SpellPerks;
   owner: EntityId;
   bus: EventBus;
   tuning: Tuning;
@@ -116,7 +129,8 @@ export abstract class PowerBase<
       return null;
     }
     if (!this.canActivate()) return null;
-    if (!energy.spend(this.def.cost)) {
+    const terms = this.deps.perks?.terms(this);
+    if (!energy.spend(terms?.energy ?? this.def.cost)) {
       bus.emit('power_denied', {
         power: this.def.id,
         user: owner,
@@ -127,7 +141,8 @@ export abstract class PowerBase<
     if (this.cooldownOnActivation) this.startCooldown();
     bus.emit('power_used', { power: this.def.id, user: owner });
     this.onCast?.();
-    return this.activate();
+    terms?.commit();
+    return this.activate(terms?.strength);
   }
 
   repeat(strength: number): void {

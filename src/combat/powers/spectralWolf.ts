@@ -29,8 +29,8 @@ export class SpectralWolfPower extends SpellPower<SpectralWolfPowerDefinition> {
     return !this.ownerDead && !!this.deps.world;
   }
 
-  protected override activate(): number {
-    this.summon(this.def.count, this.def.durationS);
+  protected override activate(strength = 1): number {
+    this.summon(this.def.count, this.def.durationS * strength);
     return this.def.count;
   }
 

@@ -6,7 +6,8 @@ import type {
   TalentTree,
 } from '../progression/talentSchema';
 
-export const TREE_IDS = ['blade', 'resonance', 'gunner', 'hybrid'] as const;
+/** Zakładki talentów w kolejności na ekranie. */
+export const TREE_IDS = ['resonance', 'gunner', 'blade'] as const;
 export type TreeId = (typeof TREE_IDS)[number];
 
 export const HUB_STATION_IDS = [
