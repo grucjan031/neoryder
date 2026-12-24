@@ -100,11 +100,21 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 ## Stan
 
-| Zadanie                  | Stan                                                                                                                                                     |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A spelle                 | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower` |
-| B wieżyczki i minimapa   | w toku, gałąź `wiezyczki-minimapa`, worktree `neoryder-run29`                                                                                            |
-| C wydajność              | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
-| Obrazki perków i spelli  | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
-| D talenty                | w toku, gałąź `talenty`, worktree `neoryder-run28`                                                                                                       |
-| E, F, G, H, I, J, etap 4 | czeka                                                                                                                                                    |
+| Zadanie                 | Stan                                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower` |
+| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                 |
+| C wydajność             | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
+| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
+| D talenty               | w toku, gałąź `talenty`, worktree `neoryder-run28`                                                                                                       |
+| E mentor                | w toku, gałąź `mentor`, worktree `neoryder-run29`                                                                                                        |
+| F, G, H, I, J, etap 4   | czeka                                                                                                                                                    |
+
+## Uwagi do etapu I i 4
+
+- Balans (I): zwykli piesi wrogowie miewają długie postoje (Strzelec 58 s na run29, 37 s na run13); jezdne wieżyczki nie doganiają gracza na arenaRailYard.
+- Misje: w m15 (46%) i m04 (44%) część wrogów nadal pojawia się w kadrze, trzeba dodać zasłonięte punkty w danych misji.
+- m07: postać drużyny blisko kamery bywa na zrzutach cała biała, sprawdzić materiał i światło.
+- `tests/e2e/hub.spec.ts:39` jest na granicy limitu 2 minut.
+- Wilk na 3. poziomie lądujący tuż przy graczu na moment zasłania ekran fioletem.
+- Obrazki z ComfyUI (37) można podmienić na wersje Codexa po resecie jego limitu.
