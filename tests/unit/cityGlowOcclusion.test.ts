@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  Matrix4,
   AdditiveBlending,
   Color,
   FrontSide,
@@ -12,6 +13,7 @@ import {
   ShaderMaterial,
   Vector3,
 } from 'three';
+import type { GlowQuads } from '../../src/render/city/glowQuads';
 import type { WebGLRenderer } from 'three';
 import { tuning } from '../../src/core/tuning';
 import { BloomPass } from '../../src/render/bloom';
@@ -64,7 +66,7 @@ it('wszystkie addytywne efekty miasta respektują głębię i nie zapisują jej'
         expect(object.material.depthWrite).toBe(false);
         expect(object.renderOrder).toBeGreaterThan(0);
       });
-    expect(count).toBe(11);
+    expect(count).toBe(10);
   } finally {
     signs.dispose();
     lights.dispose();
@@ -82,18 +84,22 @@ it('halo wąskiego napisu ma miękki cały brzeg i nie przekracza limitu 1,6×, 
   const signs = new SignRenderer([sign], 0, () => {});
   const group = signs.root.children[0]!;
   const plane = group.children[0] as Mesh<PlaneGeometry, ShaderMaterial>;
-  const halo = group.children[1] as Mesh<PlaneGeometry, ShaderMaterial>;
+  const halo = signs.root.getObjectByName('sign-halos') as GlowQuads;
+  const matrix = new Matrix4();
+  const size = () => {
+    halo.getMatrixAt(0, matrix);
+    return new Vector3().setFromMatrixScale(matrix);
+  };
   try {
-    expect(halo.scale.x).toBeCloseTo(sign.size.w * 1.6);
-    expect(halo.scale.y).toBeCloseTo(sign.size.h * 1.6);
+    expect(size().x).toBeCloseTo(sign.size.w * 1.6);
+    expect(size().y).toBeCloseTo(sign.size.h * 1.6);
     tuning.city.signGlowScale = 5;
     signs.update(0, 0, new PerspectiveCamera());
-    expect(halo.scale.x).toBeCloseTo(sign.size.w * 1.6);
-    expect(halo.scale.y).toBeCloseTo(sign.size.h * 1.6);
-    for (const quad of [plane, halo]) {
-      expect(quad.position.z).toBe(tuning.city.surfaceOffsetM);
+    expect(size().x).toBeCloseTo(sign.size.w * 1.6);
+    expect(size().y).toBeCloseTo(sign.size.h * 1.6);
+    expect(plane.position.z).toBe(tuning.city.surfaceOffsetM);
+    for (const quad of [plane, halo])
       expect(quad.material.side).toBe(FrontSide);
-    }
     expect(halo.material.userData.bloom).toBe(false);
     expect(halo.material.fragmentShader).toContain('min(edge.x, edge.y)');
     expect(halo.material.uniforms.edgeFade!.value).toBeGreaterThan(0);
@@ -109,7 +115,7 @@ describe.each([false, true])('maska emisji (odbicia=%s)', (reflection) => {
     const neon = new Mesh(new PlaneGeometry(), source);
     const wall = new Mesh(new PlaneGeometry(), new MeshBasicMaterial());
     const signs = new SignRenderer([sign], 0, () => {});
-    const halo = signs.root.children[0]!.children[1]!;
+    const halo = signs.root.getObjectByName('sign-halos')!;
     scene.add(neon, wall, signs.root);
     const pass = new BloomPass(64, 64, reflection);
     let maskChecked = false;
@@ -125,7 +131,10 @@ describe.each([false, true])('maska emisji (odbicia=%s)', (reflection) => {
         if (rendered !== scene) return;
         maskChecked = true;
         expect(halo.visible).toBe(false);
-        expect(neon.material).toBe(source);
+        // Odbicia rysują bliźniaka materiału, żeby odcięcie pod podłogą nie zmieniało programu źródła.
+        expect(neon.material === source).toBe(!reflection);
+        expect(neon.material.color.equals(source.color)).toBe(true);
+        expect(neon.material.visible).toBe(true);
         const blocker = wall.material;
         expect(blocker).toMatchObject({
           depthTest: true,

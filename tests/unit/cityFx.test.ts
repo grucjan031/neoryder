@@ -14,6 +14,7 @@ import {
   Texture,
   Vector3,
 } from 'three';
+import type { GlowQuads } from '../../src/render/city/glowQuads';
 import type { BufferGeometry, Material } from 'three';
 import { tuning } from '../../src/core/tuning';
 import { EventBus } from '../../src/core/events';
@@ -109,14 +110,14 @@ describe('światła miasta', () => {
     for (let i = 0; i < 200; i++) system.update(0, 0.05, cam);
     expect(system.pool).toEqual(pool);
     expect(system.pool[0]!.position.z).toBe(3);
-    expect(
-      system.root.children.filter((child) => child instanceof Mesh),
-    ).toHaveLength(2);
-    for (const child of system.root.children)
-      if (child instanceof Mesh) {
-        expect(child.position.y).toBeCloseTo(-2 + tuning.city.surfaceOffsetM);
-        expect(child.material.userData.bloom).toBe(false);
-      }
+    const spots = system.root.getObjectByName('city-light-spots') as GlowQuads;
+    expect(spots.count).toBe(2);
+    expect(spots.material.userData.bloom).toBe(false);
+    const matrix = new Matrix4();
+    for (let i = 0; i < spots.count; i++) {
+      spots.getMatrixAt(i, matrix);
+      expect(matrix.elements[13]).toBeCloseTo(-2 + tuning.city.surfaceOffsetM);
+    }
   });
 
   it('światło bez plamy nadal zajmuje miejsce w puli punktowej', () => {
@@ -127,8 +128,11 @@ describe('światła miasta', () => {
     system.update(1, 1, camera());
     expect(system.pool[0]!.position.z).toBe(-3);
     expect(system.pool[0]!.intensity).toBeGreaterThan(0);
-    const spots = system.root.children.filter((child) => child instanceof Mesh);
-    expect(spots.map((spot) => spot.visible)).toEqual([false, true]);
+    const spots = system.root.getObjectByName('city-light-spots') as GlowQuads;
+    const matrix = new Matrix4();
+    spots.getMatrixAt(0, matrix);
+    expect(spots.count).toBe(1);
+    expect(matrix.elements[14]).toBe(-8);
   });
 
   it('nie tworzy nowych świateł po zmianie limitu w GUI', () => {
