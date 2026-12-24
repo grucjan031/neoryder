@@ -55,7 +55,8 @@
     "pendulum": "Snap the pendulum cable",
     "lasersOn": "Turn lasers on",
     "pool": "Electrify the pool",
-    "generator": "Kill the generator"
+    "generator": "Kill the generator",
+    "vaultGrille": "Slide the stash grille aside"
   },
   "messages": {
     "vaneSafe": "Vane’s safe: code 0451. The Colonel reads the classics.",
@@ -63,6 +64,7 @@
     "supply": "Stash found",
     "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”",
     "dataCore": "Data core captured",
-    "sectFund": "Echo Circle fund: 12 credits and half a pizza"
+    "sectFund": "Echo Circle fund: 12 credits and half a pizza",
+    "carpTip": "Envelope: “For the carp, from tips. Do not mention it is a live fish.”"
   }
 }

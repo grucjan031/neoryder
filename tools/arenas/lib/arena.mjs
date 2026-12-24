@@ -239,7 +239,8 @@ export function createArena({
           item.model === at.model &&
           Math.abs(item.position.x - at.position.x) < 0.05 &&
           Math.abs(item.position.z - at.position.z) < 0.05 &&
-          (at.position.y === undefined || Math.abs(item.position.y - at.position.y) < 0.05);
+          (at.position.y === undefined ||
+            Math.abs(item.position.y - at.position.y) < 0.05);
         out.auditIgnore = [...(out.auditIgnore ?? [])];
         for (const at of ignores) {
           const paths = [
@@ -248,6 +249,9 @@ export function createArena({
             ),
             ...out.blocks.flatMap((b, i) =>
               near(b, at) ? [`blocks[${i}]`] : [],
+            ),
+            ...(out.decals ?? []).flatMap((d, i) =>
+              near({ ...d, model: d.texture }, at) ? [`decals[${i}]`] : [],
             ),
           ];
           if (!strict && !paths.length) continue;

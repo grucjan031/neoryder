@@ -3206,6 +3206,8 @@ tuszu konturu i zasłania tusz brył stojących za nim (`render/noOutline.ts`, `
 
 Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w metrach, bazowy azymut `yaw`, półzakres obrotu `sweepRad` (0…π), kąt skierowania w dół `tiltRad` (0…π/2) i okres pełnego cyklu `periodS` (>0). Lokalny kierunek zerowy to +Z. Soczewka, snop i plama światła śledzą ten sam zegar renderowania. Reflektor jest dekoracją bez kolizji.
 
+Rodzaj `spinner` obraca model miasta `model` wokół lokalnej osi `axis` (`x`, `y` albo `z`) z okresem `periodS` (znak = kierunek); z `swingRad` zamiast obrotu kołysze się o ± ten kąt. `riders[]` rozstawia `count` kopii innego modelu na promieniu `radiusM`: przy osi `y` jadą po okręgu przodem po stycznej, na wysokości `heightM`, z opcjonalnym falowaniem `bobM` / `bobsPerTurn` (konie karuzeli); przy osiach `x` i `z` `upright` trzyma je pionowo (gondole). Element jest kosmetyczny: nie ma kolizji ani wpływu na symulację, więc bryłę i cokół daje statyczna część układu.
+
 ## Kontrakty: sloty broni 1/2/3 (2026-12-07)
 
 - `WeaponDefinition.category: string` — id z `src/data/weaponCategories.json` (walidowane).

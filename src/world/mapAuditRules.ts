@@ -205,7 +205,7 @@ export const CEILING_FIXTURES = new Set([
 export const exceptions = {
   // Puste obwiednie ram, pomostów, otwartych wagonów i rusztowań.
   hollow:
-    /(?:arch(?:_|$)|frame|scaffold|car_open|canopy|shell|mast|pylon|vault_rib|crane|gantry|roof_truss|tent_dome|_deck|catenary|cable_span|lantern_string|pst_hole_|pst_breach_|mtr_tunnel|bio_dome|bio_plinth|bio_skywalk)/,
+    /(?:arch(?:_|$)|frame|scaffold|car_open|canopy|shell|mast|pylon|vault_rib|crane|gantry|roof_truss|tent_dome|_deck|catenary|cable_span|lantern_string|pst_hole_|pst_breach_|mtr_tunnel|bio_dome|bio_plinth|bio_skywalk|run28_bow)/,
   // Osadzane w elewacji, suficie lub posadzce elementy instalacji.
   embedded:
     /(?:wall_|_wall|ceiling|shutter|city_door|pipe_run|mullion|junction_box|track_straight|snow_drift|chandelier|busbar)/,
@@ -214,8 +214,8 @@ export const exceptions = {
   // Rośliny, skały i brzegi stawu w dżungli zachodzą na siebie z założenia (biosfera run19).
   vegetation:
     /bio_(?:fern|bush|flowers|mushrooms|palm|banana|bamboo|giant_tree|vine|liana|moss|rock|pond|cliff)/,
-  // Modele z licem pod szyld cofniętym za wystające listwy ramy (brama biosfery run19).
-  signMounts: /^bio_gate$/,
+  // Modele z licem pod szyld cofniętym za wystające listwy ramy (brama biosfery run19, automaty i stoły run28).
+  signMounts: /^(?:bio_gate|run28_slot_[abc]|run28_poker_table)$/,
   // Unoszące się drony patrolowe: lecą w powietrzu z założenia.
   airborne: /drone/,
   // Modele, na których można oprzeć wyposażenie.

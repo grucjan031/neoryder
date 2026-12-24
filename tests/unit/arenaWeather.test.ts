@@ -121,6 +121,7 @@ describe('pogoda z danych', () => {
       'oceanarium',
       'prison',
       'rain',
+      'riverCasino',
       'sectHideout',
       'smog',
       'snow',

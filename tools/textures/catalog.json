@@ -6860,5 +6860,145 @@
     "subject": "Calm infirmary mural, landscape 16:9: gigantic gentle robot medic hands bandaging a small armoured soldier sitting on a stool, medicinal leaves and round pills floating like planets, soft leaf green and cream background.",
     "prompt": "Calm infirmary mural, landscape 16:9: gigantic gentle robot medic hands bandaging a small armoured soldier sitting on a stool, medicinal leaves and round pills floating like planets, soft leaf green and cream background. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
     "set": "run18"
+  },
+  {
+    "id": "run28_carpet",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Dywan kasyna: łuski i żetony",
+    "subject": "luxurious casino carpet, deep blue-violet ground, repeating art-deco fish-scale fans outlined in muted gold with small emerald diamonds and gold casino chips at",
+    "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: luxurious casino carpet, deep blue-violet ground, repeating art-deco fish-scale fans outlined in muted gold with small emerald diamonds and gold casino chips at the crossings, woven wool texture, slightly worn. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Okładzina: szmaragdowa laka z falami",
+    "subject": "dark emerald-green lacquer wall panelling with thin gold-leaf line drawings of stylized river waves and rising bubbles, art-deco rhythm, sparse and elegant, sub",
+    "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: dark emerald-green lacquer wall panelling with thin gold-leaf line drawings of stylized river waves and rising bubbles, art-deco rhythm, sparse and elegant, subtle lacquer gloss. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_ceiling",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Kasetony z kolorami kart",
+    "subject": "pressed-tin casino ceiling tiles, 4x4 grid of square tiles, dark aubergine-navy paint with worn gold relief of spade, club, heart and diamond shapes, one suit p",
+    "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: pressed-tin casino ceiling tiles, 4x4 grid of square tiles, dark aubergine-navy paint with worn gold relief of spade, club, heart and diamond shapes, one suit per tile, thin beaded borders. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_deck",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Mokry pokład tekowy",
+    "subject": "wet dark teak ship deck, long parallel narrow planks running vertically with black rubber caulking lines, brass plugs, darker damp stains, desaturated warm brow",
+    "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: wet dark teak ship deck, long parallel narrow planks running vertically with black rubber caulking lines, brass plugs, darker damp stains, desaturated warm brown and grey. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_hull",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Malowane, nitowane blachy kadłuba",
+    "subject": "old river-ship steel hull plating, large riveted plates painted cream-white, thin navy seams, grey-ochre rust weeping under rivets, chipped paint",
+    "prompt": "ONLY a plain square seamless material swatch, 1024x1024, filling the entire image: old river-ship steel hull plating, large riveted plates painted cream-white, thin navy seams, grey-ochre rust weeping under rivets, chipped paint. Flat orthographic front-on view, uniform scale, even illumination, tileable on all four edges, stylized hand-painted game texture with crisp shapes. NO lettering, NO words, NO logo, NO centerpiece, NO perspective, NO vignette. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_carp_mural",
+    "category": "posters",
+    "width": 1536,
+    "height": 1024,
+    "description": "Kurtyna sceny: złoty karp",
+    "subject": "theatre backdrop painting: a gigantic golden carp leaping over the black river in front of a night city skyline with amber and violet windows, gold-leaf scales,",
+    "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1536x1024 canvas edge to edge, no mockup, no wall behind, no watermark: theatre backdrop painting: a gigantic golden carp leaping over the black river in front of a night city skyline with amber and violet windows, gold-leaf scales, swirling stylized navy waves, spotlight rays, art-deco lacquer look, no text. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_card_cloth",
+    "category": "posters",
+    "width": 1536,
+    "height": 1024,
+    "description": "Sukno stołu karcianego",
+    "subject": "top-down card table cloth filling the canvas, deep violet-navy felt with cream printed arcs, seven card boxes along a wide arc, a golden carp emblem in the cent",
+    "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1536x1024 canvas edge to edge, no mockup, no wall behind, no watermark: top-down card table cloth filling the canvas, deep violet-navy felt with cream printed arcs, seven card boxes along a wide arc, a golden carp emblem in the centre, text in an arc exactly 'KARP BIERZE WSZYSTKO', felt texture. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_deed",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Akt własności statku",
+    "subject": "framed-looking antique ship ownership certificate on cream paper with gold guilloche border, engraving of a carp wearing a captain's hat, title exactly 'AKT WŁA",
+    "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: framed-looking antique ship ownership certificate on cream paper with gold guilloche border, engraving of a carp wearing a captain's hat, title exactly 'AKT WŁASNOŚCI', below it exactly 'Statek: ZŁOTY KARP' and exactly 'Właściciel: karp (lat 41)', amber wax seal with a fin print. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_rules",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Regulamin kasyna",
+    "subject": "enamel notice board, dark green with gold border, title exactly 'ZASADY DOMU', then four numbered lines exactly '1. Dom wygrywa.' '2. Dom widzi.' '3. Dom pamięt",
+    "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: enamel notice board, dark green with gold border, title exactly 'ZASADY DOMU', then four numbered lines exactly '1. Dom wygrywa.' '2. Dom widzi.' '3. Dom pamięta.' '4. Karpia nie karmić.', small carp ornament. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_show",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Afisz występu",
+    "subject": "art-deco cabaret poster: a singer in a long gold sequin gown seen from behind facing a river of city lights, giant carp silhouette moon, title exactly 'LOLA SUM",
+    "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 768x1024 canvas edge to edge, no mockup, no wall behind, no watermark: art-deco cabaret poster: a singer in a long gold sequin gown seen from behind facing a river of city lights, giant carp silhouette moon, title exactly 'LOLA SUM', subtitle exactly 'CO NOC, DOPÓKI PŁYNIEMY', violet, amber, warm white. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_debtors",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Tablica dłużników",
+    "subject": "cork board in a counting room with rows of small mugshot polaroids, amber strings, paper tags with sums; a strip of paper on top with exactly 'DŁUŻNICY — KURS O",
+    "prompt": "Stylized painted Neon Noir game art, orthographic front-on, filling the whole 1024x768 canvas edge to edge, no mockup, no wall behind, no watermark: cork board in a counting room with rows of small mugshot polaroids, amber strings, paper tags with sums; a strip of paper on top with exactly 'DŁUŻNICY — KURS O ŚWICIE'; one photo replaced by a drawing of a rubber duck. Any text must be crisp, large and exactly as quoted with all Polish diacritics; no other text. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_reels",
+    "category": "screens",
+    "width": 1024,
+    "height": 512,
+    "description": "Bębny automatów",
+    "subject": "slot machine reels display, three reel windows showing golden carp, golden carp, and a green clover, amber frame lights, text above exactly 'PRAWIE!'",
+    "prompt": "Flat glowing screen graphic on a PURE BLACK background, front-on, canvas 1024x512: slot machine reels display, three reel windows showing golden carp, golden carp, and a green clover, amber frame lights, text above exactly 'PRAWIE!'. Crisp vector shapes, text exactly as quoted with Polish diacritics, no other text, no monitor frame. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_sign_karp",
+    "category": "signs",
+    "width": 1536,
+    "height": 768,
+    "description": "Szyld statku",
+    "subject": "large art-deco casino sign, script lettering exactly 'ZŁOTY KARP' in amber neon under a leaping carp outlined in amber with violet fins and blue wave lines",
+    "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1536x768: large art-deco casino sign, script lettering exactly 'ZŁOTY KARP' in amber neon under a leaping carp outlined in amber with violet fins and blue wave lines. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
+  },
+  {
+    "id": "run28_sign_kasa",
+    "category": "signs",
+    "width": 1024,
+    "height": 512,
+    "description": "Szyld kasy żetonów",
+    "subject": "lettering exactly 'KASA' in warm white neon between two stacks of amber casino chips, thin green frame",
+    "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'KASA' in warm white neon between two stacks of amber casino chips, thin green frame. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
+    "set": "run28"
   }
 ]

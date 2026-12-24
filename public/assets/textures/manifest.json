@@ -7108,5 +7108,145 @@
     "dominantColor": "#f6d9b3",
     "description": "Mural ambulatorium",
     "bytes": 1011082
+  },
+  {
+    "id": "run28_carpet",
+    "category": "surfaces",
+    "path": "surfaces/run28_carpet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1a191d",
+    "description": "Dywan kasyna: łuski i żetony",
+    "bytes": 1521526
+  },
+  {
+    "id": "run28_wall",
+    "category": "surfaces",
+    "path": "surfaces/run28_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#063202",
+    "description": "Okładzina: szmaragdowa laka z falami",
+    "bytes": 139010
+  },
+  {
+    "id": "run28_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/run28_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#272427",
+    "description": "Kasetony z kolorami kart",
+    "bytes": 1377260
+  },
+  {
+    "id": "run28_deck",
+    "category": "surfaces",
+    "path": "surfaces/run28_deck.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#3a3835",
+    "description": "Mokry pokład tekowy",
+    "bytes": 1173240
+  },
+  {
+    "id": "run28_hull",
+    "category": "surfaces",
+    "path": "surfaces/run28_hull.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#ece3cc",
+    "description": "Malowane, nitowane blachy kadłuba",
+    "bytes": 1065620
+  },
+  {
+    "id": "run28_carp_mural",
+    "category": "posters",
+    "path": "posters/run28_carp_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#141525",
+    "description": "Kurtyna sceny: złoty karp",
+    "bytes": 2155112
+  },
+  {
+    "id": "run28_card_cloth",
+    "category": "posters",
+    "path": "posters/run28_card_cloth.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#170837",
+    "description": "Sukno stołu karcianego",
+    "bytes": 2124118
+  },
+  {
+    "id": "run28_deed",
+    "category": "posters",
+    "path": "posters/run28_deed.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#fceab9",
+    "description": "Akt własności statku",
+    "bytes": 1495760
+  },
+  {
+    "id": "run28_rules",
+    "category": "posters",
+    "path": "posters/run28_rules.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#021b0a",
+    "description": "Regulamin kasyna",
+    "bytes": 964992
+  },
+  {
+    "id": "run28_show",
+    "category": "posters",
+    "path": "posters/run28_show.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#151526",
+    "description": "Afisz występu",
+    "bytes": 1115576
+  },
+  {
+    "id": "run28_debtors",
+    "category": "posters",
+    "path": "posters/run28_debtors.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#272627",
+    "description": "Tablica dłużników",
+    "bytes": 1254680
+  },
+  {
+    "id": "run28_reels",
+    "category": "screens",
+    "path": "screens/run28_reels.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#070427",
+    "description": "Bębny automatów",
+    "bytes": 361570
+  },
+  {
+    "id": "run28_sign_karp",
+    "category": "signs",
+    "path": "signs/run28_sign_karp.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#272625",
+    "description": "Szyld statku",
+    "bytes": 525928
+  },
+  {
+    "id": "run28_sign_kasa",
+    "category": "signs",
+    "path": "signs/run28_sign_kasa.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#292725",
+    "description": "Szyld kasy żetonów",
+    "bytes": 123542
   }
 ]

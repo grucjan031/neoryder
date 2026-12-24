@@ -259,7 +259,9 @@
     "_arch",
     "shell",
     "decon_shower",
-    "secret_shelf"
+    "secret_shelf",
+    "run28_wall",
+    "run28_ext_"
   ],
   "stretchModels": {
     "pillar": [1, 4, 1],
