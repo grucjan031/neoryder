@@ -897,6 +897,13 @@ export function setRenderWarmUp(value: RenderWarmUp | undefined): void; // tylko
 /** Pusta bez zarejestrowanego renderera; limit `tuning.ui.renderWarmUpTimeoutMs`. Woła main.ts po `scene.init()`
  *  oraz scena z własnym ekranem ładowania (RunScene po `room.init()`), przed zdjęciem ekranu. */
 export function warmUpRender(timeoutMs?: number): Promise<void>;
+/** Trwa rozgrzewka: `main.ts` nie rysuje wtedy zwykłych klatek. */
+export function renderWarmingUp(): boolean;
+// src/render/surfaceTextures.ts — każde pobieranie tekstury zgłasza się tu, rozgrzewka na nie czeka
+export function trackTexture(loading: Promise<void>): void;
+export function texturesSettled(): Promise<void>;
+/** Po pokoju: zwalnia tekstury z karty, obrazy zostają. */
+export function releaseTextureMemory(): void;
 // src/render/outline.ts: StylePipeline.warmUp(scene, camera, cancelled?) — implementacja rozgrzewki.
 
 // src/render/viewmodelLayer.ts — wspólny przebieg koloru, normalnych i maski bloomu.
