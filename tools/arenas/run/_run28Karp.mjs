@@ -464,6 +464,7 @@ function outside(k, m) {
         : box(k, at + (out * d) / 2, y, c, d, h, len, mat, still);
     strip(-0.24, 0.2, 0.12, GOLD);
     strip(-1.5, 0.28, 0.05, NAVY);
+    strip(-0.62, 0.045, 0.05, 'neon_violet');
   }
   k.deco('run28_bow', 20, 0, -0.5, 0);
   // Dziób pod modelem: wąskie pasy chodliwe i dopełnienie pod nadburciem.
@@ -600,6 +601,36 @@ function outside(k, m) {
     k.fx('smoke', x, TOP + 6.6, -2, 0.7);
   }
   k.neon('run28_sign_karp', -2, TOP + 2.5, 7.2, 9, 4.5, 0, '#ffffff', 0.06);
+  // Maszt nawigacyjny z obrotowym radarem; wokół niego krąży karp-hologram, żywy szyld statku.
+  k.deco('run28_mast', 7.6, TOP, 5.8, 0.5);
+  k.setPieces.push(
+    {
+      kind: 'spinner',
+      model: 'run28_radar',
+      position: vec(7.6, TOP + 4.5, 5.8),
+      axis: 'y',
+      periodS: 6,
+    },
+    {
+      kind: 'spinner',
+      model: 'run28_projector',
+      scale: 1.5,
+      position: vec(7.6, TOP + 3.46, 5.8),
+      axis: 'y',
+      periodS: 44,
+      riders: [
+        {
+          model: 'run28_holo_carp',
+          count: 1,
+          radiusM: 2.3,
+          heightM: 0.55,
+          phaseRad: 1.2,
+          bobM: 0.2,
+          bobsPerTurn: 4,
+        },
+      ],
+    },
+  );
   for (const x of [-5.2, 1.2]) {
     box(k, x, TOP + 1.7, 6.9, 0.16, 3.4, 0.16, WALNUT, still);
     k.arena.block({
@@ -690,7 +721,7 @@ function outside(k, m) {
 
 function deckLamp(k, x, z, power = 14) {
   const side = x > 20 ? 'bow' : x < -22 ? 'aft' : z > 0 ? 'south' : 'north';
-  k.deco('run28_deck_lamp', x, 0, z, 0);
+  k.deco('run28_lamp_cam', x, 0, z, 0);
   box(k, x, 1.3, z, 0.3, 2.6, 0.3, 'metal', hidden);
   k.light(x, 2.2, z, WARM, power, 10, { floorY: 0, visibleFrom: OUT[side] });
 }
@@ -760,6 +791,10 @@ function quay(k, m) {
       box(k, x + s * 0.6, 0.15, 15.95, 0.1, 0.3, 0.5, GOLD, still);
     m.print(texture, x, 1.12, 16.0, 1.12, 1.49, 0);
   }
+  // Bramka przed trapem: kasyno sprawdza dług, zanim ktoś wejdzie na pokład.
+  k.deco('run28_gate', 0, 0, 15.55, 0);
+  for (const s of [-1, 1])
+    box(k, s * 1.5, 1.3, 15.55, 0.46, 2.6, 0.6, 'metal', hidden);
   // Kolejka do trapu: aksamitne liny i dywan.
   for (const s of [-1, 1]) m.put('dc_velvet_rope', s * 1.75, 16.7, Q);
   box(k, 0, -0.01, 17.4, 2.2, 0.02, 4, 'dc_foyer_carpet', { walkable: true });
@@ -907,6 +942,25 @@ function hall(k, m) {
     axis: 'y',
     periodS: -9,
   });
+  // Hologram wyniku krąży przeciwnie do wirnika; ramię krupiera sięga nad pola.
+  k.setPieces.push(
+    {
+      kind: 'spinner',
+      model: 'run28_holo_wheel',
+      position: vec(WHEEL.x, 2.8, WHEEL.z),
+      axis: 'y',
+      periodS: 34,
+    },
+    {
+      kind: 'spinner',
+      model: 'run28_croupier_arm',
+      position: vec(WHEEL.x - 2.3, 1.2, WHEEL.z - 0.76),
+      yaw: Math.atan2(2.3, 0.76),
+      axis: 'y',
+      periodS: 11,
+      swingRad: 0.42,
+    },
+  );
   for (const [w, d] of [
     [5.2, 2.1],
     [4.5, 3.4],
@@ -1001,11 +1055,21 @@ function hall(k, m) {
   });
   m.put('pst_piano', 2.9, -7.4, -0.35, 0.8);
   m.put('dc_speaker', -4, -7.4, 0.35, 0.8);
+  // Lola Sum z afisza śpiewa co noc; od lat jako hologram.
+  k.deco('run28_projector', 1.35, 0.8, -6, 0);
+  k.holo('run28_holo_lola', 1.35, 2.42, -6, 1.6, 3.2, 0, '#c4b2ee');
   k.light(0, 4.6, -6.4, COLOR.violet, 20, 9, { floorY: 0.8, priority: 3 });
   k.light(-1.4, 5.4, -4.6, COLOR.amber, 12, 8, { floorY: 0.8 });
   // Stoły pod galerią.
   gameTable(k, m, 4.6, 6.05, 0);
-  gameTable(k, m, 6.75, -0.9, Q);
+  gameTable(k, m, 6.5, -0.9, Q);
+  dealer(k, 7.46, -0.7, -Q);
+  k.arena.qaIgnore(
+    'modelInPassage',
+    'run28_dealer',
+    { x: 7.46, z: -0.7 },
+    'pole ściany między pilastrami, nie drzwi',
+  );
   cardTable(k, m, -6.7, -6.75, Q);
   m.put('run28_chip_tower', -7, 6.4, 0.4);
   m.against('hall', 's', -4.4, 'dc_cloak_rack');
@@ -1027,6 +1091,14 @@ function hall(k, m) {
 function gameTable(k, m, x, z, yaw, y = 0) {
   m.put('run28_roulette_table', x, z, yaw, y);
 }
+/** Krupier-automat: słup za stołem, dłonie nad suknem (przód ku graczom). */
+function dealer(k, x, z, yaw, y = 0) {
+  k.deco('run28_dealer', x, y, z, yaw);
+  const side = Math.abs(Math.sin(yaw)) > 0.5;
+  box(k, x, y + 0.98, z, side ? 0.44 : 0.7, 1.96, side ? 0.7 : 0.44, 'metal', {
+    ...hidden,
+  });
+}
 function cardTable(k, m, x, z, yaw, y = 0) {
   m.put('run28_poker_table', x, z, yaw, y);
   m.print('run28_card_cloth', x, y + 0.7765, z, 1.9, 1.27, yaw, {
@@ -1043,6 +1115,28 @@ function bar(k, m) {
   for (const x of [-15.4, -13.9, -12.4, -10.7])
     m.put('res_bar_stool', x, 2.25, PI + (x % 1));
   k.deco('dc_bar_clutter', -13.2, 1.05, 1, 0);
+  // Barman jeździ po szynie nad ladą.
+  k.deco('run28_bar_rail', -12.75, 3.58, 0.7, 0);
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run28_barman',
+    position: vec(-12.6, 3.6, 0.7),
+    axis: 'y',
+    periodS: 9,
+    swingRad: 0.4,
+  });
+  box(k, -12.6, 2, 0.7, 0.6, 1.25, 0.44, 'metal', hidden);
+  for (const [x, y, z] of [
+    [-16.95, 0.42, 0.8],
+    [-14.4, 1.05, 4.7],
+  ])
+    k.setPieces.push({
+      kind: 'spinner',
+      model: 'run28_holo_drink',
+      position: vec(x, y, z),
+      axis: 'y',
+      periodS: 13,
+    });
   m.sign('bar', 'n', -18, 3.2, 'cocktail', 1.3, 0.65, COLOR.green, 0.1);
   k.neon('bar_24h', -12.6, 3.25, -0.95, 2.6, 0.55, 0, COLOR.violet, 0.1);
   m.put('dc_sofa_u', -19.6, 0.8, Q);
@@ -1087,6 +1181,16 @@ function galley(k, m) {
   m.against('galley', 'w', -6.2, 'brk_sinks');
   m.put('brk_prep_table', -13.4, -4.4, 0);
   m.put('bw_targ_fish_table', -17.4, -4.6, Q);
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run28_cook_arm',
+    scale: 1.1,
+    position: vec(-16.75, 3.58, -4.5),
+    yaw: -Q,
+    axis: 'y',
+    periodS: 8,
+    swingRad: 0.35,
+  });
   m.put('kz_produce_crates', -15.6, -5.6, 0);
   m.against('galley', 'n', -12, 'brk_pipe_wall', { y: 1.7, gap: 0.02 });
   for (const x of [-19.6, -11.4]) k.deco('trm_duct', x, 3.6, -3.3, 0);
@@ -1103,34 +1207,20 @@ function galley(k, m) {
   k.fx('steam', -13.6, 1.4, -2.2, 0.5);
 }
 
-const slot = (k, m, model, x, z, yaw, pose = true) => {
-  m.put(model, x, z, yaw);
-  // Bębny automatu: zawsze „prawie”.
-  const d = 0.245,
-    y = 1.28;
-  if (pose)
-    k.decals.push({
-      texture: 'run28_reels',
-      textureFolder: 'screens',
-      surface: 'wall',
-      position: vec(x + Math.sin(yaw) * d, y, z + Math.cos(yaw) * d),
-      yaw,
-      size: { w: 0.5, h: 0.28 },
-      opacity: 1,
-    });
-};
 function slotAlley(k, m) {
-  const kinds = ['run28_slot_a', 'run28_slot_b', 'run28_slot_c'];
-  [9, 9.95, 10.9, 11.85].forEach((x, i) =>
-    slot(k, m, kinds[i % 3], x, -0.98, 0),
-  );
+  // Nowa generacja z wygiętym ekranem („PRAWIE!”); stare maszyny z dźwignią trafiły do ładowni.
+  const kinds = ['run28_slot_holo_a', 'run28_slot_holo_b', 'run28_slot_holo_c'];
+  [9, 9.95, 10.9, 11.85].forEach((x, i) => m.put(kinds[i % 3], x, -0.98, 0));
   [1, 1.95, 2.9, 3.85].forEach((z, i) => {
-    slot(k, m, kinds[(i + 1) % 3], 11.6, z, -Q);
-    slot(k, m, kinds[(i + 2) % 3], 12.35, z, Q);
+    m.put(kinds[(i + 1) % 3], 11.6, z, -Q);
+    m.put(kinds[(i + 2) % 3], 12.35, z, Q);
   });
-  box(k, 11.975, 2.45, 2.42, 0.5, 0.5, 3.9, WALNUT, still);
-  k.neon('arcade', 11.7, 2.45, 2.42, 2.2, 0.44, -Q, COLOR.amber, 0.1);
-  k.neon('arcade', 12.25, 2.45, 2.42, 2.2, 0.44, Q, COLOR.violet, 0.1);
+  // Szyld stoi na słupkach nad rzędem, żeby hologramy nagród miały ciemne tło.
+  box(k, 11.975, 2.88, 2.42, 0.5, 0.5, 3.9, WALNUT, still);
+  for (const z of [0.52, 4.32])
+    box(k, 11.975, 1.32, z, 0.1, 2.64, 0.1, GOLD, still);
+  k.neon('arcade', 11.7, 2.88, 2.42, 2.2, 0.44, -Q, COLOR.amber, 0.1);
+  k.neon('arcade', 12.25, 2.88, 2.42, 2.2, 0.44, Q, COLOR.violet, 0.1);
   for (const [x, z] of [
     [9.05, 0.1],
     [10.9, 0.2],
@@ -1165,9 +1255,12 @@ function cashier(k, m) {
   m.against('cash', 'n', 9.6, 'vlt_deposit', { gap: 0.03 });
   m.against('cash', 'e', -6.6, 'vlt_card_catalog', { gap: 0.03 });
   m.put('off_office_chair', 12.8, -4.6, Q);
-  m.against('cash', 's', 15.05, 'off_filing_cabinet', { gap: 0.03 });
+  m.against('cash', 's', 15, 'run28_sorter', { gap: 0.03, scale: 0.94 });
   k.deco('kz_station_clock', 11.7, 2.75, -8.1, 0);
-  m.art('cash', 'e', -3.6, 1.95, 'run28_debtors', 2.2, 1.65);
+  m.art('cash', 'e', -3.6, 1.95, 'run28_debtors_live', 2.2, 1.65, {
+    frame: 'vlt_dark',
+    folder: 'screens',
+  });
   m.art('cash', 's', 11.7, 1.9, 'run28_rules', 0.9, 1.2);
   tube(k, m, 'main', 12, -5, 3.58, COLOR.warm, 13, 8);
   lit(m, 'main', 14.6, 1.9, -3.6, COLOR.amber, 7, 5);
@@ -1224,6 +1317,7 @@ function upper(k, m) {
     [-12.6, 4.5, PI],
   ])
     at('res_bar_stool', x, z, yaw);
+  dealer(k, -12.4, 0.62, 0, UP);
   at('dc_sofa_u', -18.4, 6.1, PI);
   k.deco('dc_champagne', -12, UP + 0.775, 1.6, 0.3);
   m.against('vip', 'n', -16.6, 'dc_back_bar', { gap: 0.13 });
@@ -1278,7 +1372,7 @@ function upper(k, m) {
   at('trm_crate_secure', 14.6, -8, 0);
   k.deco('run28_lifebuoy', 8.2, UP + 1.7, 5.4, Q);
   m.art('bridge', 'n', 13.6, 1.85, 'run28_rules', 0.85, 1.13);
-  at('brk_war_table', 11.6, 4.1, Q);
+  at('run28_river_table', 11.6, 4.1, Q);
   at('blk_uniform_stand', 15.4, 6.6, -2.4);
   k.deco('kz_station_clock', 12.2, UP + 2.6, 7.1, PI);
   for (const x of [10, 14]) k.deco('kz_pipe_run', x, UP + 2.92, -0.4, Q);
@@ -1300,6 +1394,14 @@ function lower(k, m) {
     axis: 'x',
     yaw: Q,
     periodS: 5,
+  });
+  // Rdzeń hybrydowy w środku maszyny: uzwojenie wiruje wokół kolumny plazmy.
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run28_core_ring',
+    position: vec(-16.38, LOW + 1.36, -2),
+    axis: 'y',
+    periodS: 3.2,
   });
   for (const x of [-19.9, -16.6]) {
     at('run28_boiler', x, 5.1, PI);
@@ -1342,7 +1444,7 @@ function lower(k, m) {
     at(mo, x, z, yaw);
   m.against('hold', 'n', -1, 'res_wine_barrel_rack', { gap: 0.03 });
   m.against('hold', 's', -1.6, 'kz_parts_shelf', { gap: 0.03 });
-  at('trm_pallet_wrapped', 0.4, -1.6, 0.1);
+  at('trm_agv_loaded', 0.4, -1.6, 0.1);
   at('city_crates', 1.8, 0.6, 0);
   at('trm_crate_long', -1.4, 2, Q);
   at('bw_targ_crate_stack', 3, 6.6, 0);
@@ -1364,7 +1466,14 @@ function lower(k, m) {
   for (const x of [6.2, 9.4])
     m.against('vault', 's', x, 'vlt_deposit', { gap: 0.03 });
   at('run28_money', 7, -5.2, 0);
-  at('run28_money', 8.5, -5.2, 0);
+  // Wózek jeździ z żetonami sam; tablica wie, ile ich brakuje.
+  at('trm_agv', 8.6, -5.2, 0);
+  k.deco('run28_money', 8.6, LOW + 0.46, -5.2, 0);
+  k.solid(R(8, 9.2, -5.65, -4.75), LOW, LOW + 1.15, 'metal', hidden);
+  m.art('vault', 'w', -6.6, 1.95, 'screen_run28_sorter', 1.5, 0.96, {
+    frame: 'vlt_dark',
+    folder: 'screens',
+  });
   at('run28_money', 11.4, -4.2, Q);
   at('vlt_card_catalog', 11.2, -6.2, 0);
   for (const x of [5.4, 10.2])
@@ -1379,6 +1488,8 @@ function lower(k, m) {
   m.against('crew', 'n', 9.6, 'brk_lockers', { gap: 0.03 });
   m.against('crew', 'n', 11.2, 'brk_lockers', { gap: 0.03 });
   at('kz_billiard', 11.4, 2.2, 0);
+  // Krupier po zmianie: przegrywa w bilard z resztą załogi.
+  dealer(k, 13.25, 1.95, -Q, LOW);
   at('kz_crate_seat', 9, 3.6);
   at('kz_crate_seat', 13.8, 3.7);
   m.against('crew', 'e', 2, 'kz_kitchenette', { gap: 0.03 });

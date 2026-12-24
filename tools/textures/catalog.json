@@ -7339,5 +7339,75 @@
     "subject": "lettering exactly 'KOTŁOWNIA' in amber neon with a valve wheel outline",
     "prompt": "Glowing neon tube sign on a PURE BLACK background, front-on, centered, generous black margin, canvas 1024x512: lettering exactly 'KOTŁOWNIA' in amber neon with a valve wheel outline. Crisp legible lettering exactly as quoted with Polish diacritics, no other text, no wall, no wires, no reflections. Palette: deep navy, blue-leaning violet, bottle green, amber, gold, cream. STRICTLY NO red, crimson, cyan, turquoise, teal, pink or magenta anywhere.",
     "set": "run30"
+  },
+  {
+    "id": "screen_run28_slot",
+    "category": "screens",
+    "width": 512,
+    "height": 768,
+    "description": "Wygięty ekran automatu kasyna",
+    "subject": "Wygięty ekran automatu kasyna",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
+  },
+  {
+    "id": "screen_run28_gate",
+    "category": "screens",
+    "width": 1024,
+    "height": 256,
+    "description": "Nadproże bramki skanu długu",
+    "subject": "Nadproże bramki skanu długu",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
+  },
+  {
+    "id": "screen_run28_vitals",
+    "category": "screens",
+    "width": 512,
+    "height": 768,
+    "description": "Odczyty życiowe karpia-właściciela",
+    "subject": "Odczyty życiowe karpia-właściciela",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
+  },
+  {
+    "id": "screen_run28_autopilot",
+    "category": "screens",
+    "width": 768,
+    "height": 512,
+    "description": "Autopilot parowca",
+    "subject": "Autopilot parowca",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
+  },
+  {
+    "id": "screen_run28_sorter",
+    "category": "screens",
+    "width": 512,
+    "height": 320,
+    "description": "Licznik żetonów",
+    "subject": "Licznik żetonów",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
+  },
+  {
+    "id": "run28_debtors_live",
+    "category": "screens",
+    "width": 1024,
+    "height": 768,
+    "description": "Cyfrowa tablica dłużników",
+    "subject": "Cyfrowa tablica dłużników",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
+  },
+  {
+    "id": "run28_holo_lola",
+    "category": "holo",
+    "width": 512,
+    "height": 1024,
+    "description": "Lola Sum, hologram na scenie",
+    "subject": "Lola Sum, hologram na scenie",
+    "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
+    "set": "run28"
   }
 ]

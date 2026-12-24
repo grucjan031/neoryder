@@ -7578,5 +7578,75 @@
     "dominantColor": "#fefbe3",
     "description": "Szyld kotłowni",
     "bytes": 91488
+  },
+  {
+    "id": "screen_run28_slot",
+    "category": "screens",
+    "path": "screens/screen_run28_slot.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#0a0e1b",
+    "description": "Wygięty ekran automatu kasyna",
+    "bytes": 62456
+  },
+  {
+    "id": "screen_run28_gate",
+    "category": "screens",
+    "path": "screens/screen_run28_gate.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#141525",
+    "description": "Nadproże bramki skanu długu",
+    "bytes": 32306
+  },
+  {
+    "id": "screen_run28_vitals",
+    "category": "screens",
+    "path": "screens/screen_run28_vitals.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#0c121c",
+    "description": "Odczyty życiowe karpia-właściciela",
+    "bytes": 48810
+  },
+  {
+    "id": "screen_run28_autopilot",
+    "category": "screens",
+    "path": "screens/screen_run28_autopilot.webp",
+    "width": 768,
+    "height": 512,
+    "dominantColor": "#0c101c",
+    "description": "Autopilot parowca",
+    "bytes": 45468
+  },
+  {
+    "id": "screen_run28_sorter",
+    "category": "screens",
+    "path": "screens/screen_run28_sorter.webp",
+    "width": 512,
+    "height": 320,
+    "dominantColor": "#0d111d",
+    "description": "Licznik żetonów",
+    "bytes": 25870
+  },
+  {
+    "id": "run28_debtors_live",
+    "category": "screens",
+    "path": "screens/run28_debtors_live.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#1a171b",
+    "description": "Cyfrowa tablica dłużników",
+    "bytes": 290944
+  },
+  {
+    "id": "run28_holo_lola",
+    "category": "holo",
+    "path": "holo/run28_holo_lola.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#6748a7",
+    "description": "Lola Sum, hologram na scenie",
+    "bytes": 98674
   }
 ]
