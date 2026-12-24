@@ -162,6 +162,8 @@ import { Boss } from '../enemies/boss';
 import { EnemyManager } from '../enemies/manager';
 import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
+import { enemyWarmUp } from '../enemies/enemyWarmUp';
+import { renderWarmUpActive } from '../render/renderWarmUp';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import {
@@ -1192,6 +1194,13 @@ export class RoomScene implements Scene {
         weaponModelOf(id),
       tuning: ctx.tuning,
     });
+    if (this.loadModels && renderWarmUpActive())
+      this.root.add(
+        await enemyWarmUp([
+          ...this.waves.waves.flatMap((w) => w.groups.map((g) => g.enemy)),
+          ...(this.layout.bossEnemy ? [this.layout.bossEnemy] : []),
+        ]),
+      );
     await this.fppView.load(this.loadModels);
     if (this.disposed) {
       this.fppView.dispose();

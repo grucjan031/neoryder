@@ -1301,9 +1301,16 @@ export class StylePipeline {
     }
     if (cancelled()) return;
     const restoreScene = disableCulling(scene);
+    const samples: Object3D[] = [];
+    scene.traverse((object) => {
+      if (object.userData.warmUpOnly !== true) return;
+      object.visible = true;
+      samples.push(object);
+    });
     try {
       this.render(scene, camera, 0);
     } finally {
+      for (const sample of samples) sample.visible = false;
       restoreScene();
     }
   }
