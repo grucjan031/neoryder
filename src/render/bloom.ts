@@ -20,7 +20,9 @@ import type {
 import { tuning } from '../core/tuning';
 import { getQuality } from './quality';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
+import { drawKind, eachVisible } from './frameScene';
 import { renderWithViewmodel, VIEWMODEL_LAYER } from './viewmodelLayer';
+import type { PassLists } from './viewmodelLayer';
 import { frameProfiler } from './frameProfiler';
 import type { FrameStage } from './frameProfiler';
 
@@ -50,6 +52,12 @@ export function isEmissive(material: Material | Material[]): boolean {
   return Array.isArray(material)
     ? material.some(isEmissiveOne)
     : isEmissiveOne(material);
+}
+
+function emissionOf(source: Material): Material | null {
+  const emission: unknown = source.userData.bloomMaterial;
+  if (emission instanceof Material) return emission;
+  return isEmissiveOne(source) ? source : null;
 }
 
 /** Przezroczysty lub niezapisujący głębi, nieemisyjny: nie może zasłaniać neonów w masce. */
@@ -182,17 +190,7 @@ export class BloomPass {
   });
   // Zerowa alfa i kolor usuwają także emisję narysowaną przed bliższą zasłoną.
   // Sam colorWrite=false pozostawiał kolor dalekiego neonu w masce.
-  private readonly occluder = new MeshBasicMaterial({
-    color: 0x000000,
-    opacity: 0,
-    // NormalBlending przy transparent=false wymusza w Three.js alfę 1 (OPAQUE).
-    blending: NoBlending,
-    transparent: false,
-    fog: false,
-    toneMapped: false,
-    depthTest: true,
-    depthWrite: true,
-  });
+  private readonly occluders = new Map<number, MeshBasicMaterial>();
   private readonly blurUniforms = {
     map: { value: this.mask.texture as Texture },
     stepSize: { value: new Vector2() },
@@ -258,6 +256,7 @@ export class BloomPass {
     camera: PerspectiveCamera | OrthographicCamera,
     colorTarget?: WebGLRenderTarget,
     viewmodelColorDepth?: Texture,
+    lists?: PassLists,
   ): void {
     this.depthUniforms.bloomColorDepth.value =
       !this.reflection && colorTarget ? colorTarget.depthTexture : null;
@@ -276,7 +275,7 @@ export class BloomPass {
     );
     if (!this.reflection) frameProfiler?.begin('bloom');
     try {
-      this.renderPasses(renderer, scene, camera);
+      this.renderPasses(renderer, scene, camera, lists);
     } finally {
       if (!this.reflection) frameProfiler?.end();
     }
@@ -286,10 +285,11 @@ export class BloomPass {
     renderer: WebGLRenderer,
     scene: Scene,
     camera: PerspectiveCamera | OrthographicCamera,
+    lists?: PassLists,
   ): void {
     frameProfiler?.begin(this.reflection ? 'reflectionMask' : 'bloomMask');
     try {
-      this.renderMask(renderer, scene, camera);
+      this.renderMask(renderer, scene, camera, lists);
       if (!this.reflection) scene.userData.captureRenderTarget?.('mask');
     } finally {
       frameProfiler?.end();
@@ -335,15 +335,32 @@ export class BloomPass {
     }
   }
 
-  private readonly maskMaterial = (source: Material): Material => {
-    const emission: unknown = source.userData.bloomMaterial;
-    if (emission instanceof Material) return emission;
-    return isEmissive(source) ? source : this.occluder;
-  };
+  private occluder(kind: number): Material {
+    let material = this.occluders.get(kind);
+    if (!material) {
+      material = new MeshBasicMaterial({
+        color: 0x000000,
+        opacity: 0,
+        // NormalBlending przy transparent=false wymusza w Three.js alfę 1 (OPAQUE).
+        blending: NoBlending,
+        transparent: false,
+        fog: false,
+        toneMapped: false,
+        depthTest: true,
+        depthWrite: true,
+      });
+      this.occluders.set(kind, material);
+    }
+    return material;
+  }
+
+  private maskMaterial(source: Material, kind: number): Material {
+    return emissionOf(source) ?? this.occluder(kind);
+  }
 
   private selectiveMaterial(source: Material): Material {
-    const emission = this.maskMaterial(source);
-    if (!source.visible || emission === this.occluder) return this.omitted;
+    const emission = emissionOf(source);
+    if (!source.visible || !emission) return this.omitted;
     let cached = this.variants.get(emission);
     if (!cached) {
       const variant = emission.clone();
@@ -395,14 +412,16 @@ export class BloomPass {
     renderer: WebGLRenderer,
     scene: Scene,
     camera: PerspectiveCamera | OrthographicCamera,
+    lists?: PassLists,
   ): void {
     const override = scene.overrideMaterial;
     const background = scene.background;
+    const children = scene.children;
     renderer.getClearColor(this.clearColor);
     const clearAlpha = renderer.getClearAlpha();
     this.maskPass++;
     try {
-      scene.traverseVisible((object) => {
+      eachVisible(lists?.objects ?? scene.children, (object) => {
         const { material } = object as Renderable;
         if (!material) return;
         if (
@@ -439,6 +458,7 @@ export class BloomPass {
           return;
         }
         if ('isMesh' in object) {
+          const kind = drawKind(object);
           const sources = Array.isArray(material) ? material : [material];
           if (sources.every(isSeeThrough)) {
             this.hidden.push(object);
@@ -448,8 +468,8 @@ export class BloomPass {
           this.swappedMeshes.push(object as Mesh);
           this.swappedMaterials.push(material);
           (object as Mesh).material = Array.isArray(material)
-            ? material.map(this.maskMaterial)
-            : this.maskMaterial(material);
+            ? material.map((source) => this.maskMaterial(source, kind))
+            : this.maskMaterial(material, kind);
         } else if (!isEmissive(material)) {
           this.hidden.push(object);
           object.visible = false;
@@ -459,9 +479,12 @@ export class BloomPass {
       scene.background = null;
       renderer.setClearColor(0x000000, 0);
       renderer.setRenderTarget(this.mask);
-      if (this.reflection) renderer.render(scene, camera);
-      else renderWithViewmodel(renderer, scene, camera);
+      if (this.reflection) {
+        if (lists) scene.children = lists.world;
+        renderer.render(scene, camera);
+      } else renderWithViewmodel(renderer, scene, camera, undefined, lists);
     } finally {
+      scene.children = children;
       for (let i = 0; i < this.swappedMeshes.length; i++)
         this.swappedMeshes[i]!.material = this.swappedMaterials[i]!;
       for (const object of this.hidden) object.visible = true;
@@ -478,7 +501,7 @@ export class BloomPass {
     this.mask.dispose();
     this.blurA.dispose();
     this.blurB.dispose();
-    this.occluder.dispose();
+    for (const material of this.occluders.values()) material.dispose();
     this.omitted.dispose();
     for (const variant of this.variants.values()) variant.release();
     this.variants.clear();

@@ -51,6 +51,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyStyle, getMaterial } from '../render/materials';
 import { mergeRigidParts, mergeStaticSiblings } from './rigidMerge';
 import type { Enemy } from './types';
+import { refreshSkeleton } from '../render/frameScene';
 import { LindView } from '../render/lindView';
 import { ParagonView } from '../render/paragonView';
 import { Boss } from './boss';
@@ -1425,7 +1426,7 @@ export class EnemyView {
     this.shieldHeadClearance?.update();
     this.shieldBodyClearance?.update();
     // Renderer zbiera listę obiektów przed onBeforeRender; odśwież też jego macierze skina.
-    for (const skin of this.skins) skin.skeleton.update();
+    for (const skin of this.skins) refreshSkeleton(skin.skeleton);
   }
 
   dispose(): void {

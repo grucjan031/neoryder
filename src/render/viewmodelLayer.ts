@@ -14,6 +14,14 @@ import { tuning } from '../core/tuning';
 /** Warstwa Three.js, na której rysowane są ręce i trzymany przedmiot. */
 export const VIEWMODEL_LAYER = 1;
 
+/** Obiekty jednego przebiegu, podstawiane za `scene.children` (świat, potem ręce). */
+export interface PassLists {
+  /** Obiekty do podmiany materiałów i ukrywania przed przebiegiem. */
+  readonly objects: Object3D[];
+  readonly world: Object3D[];
+  readonly hands: Object3D[];
+}
+
 const roots = new Set<Object3D>();
 
 /** Rejestruje korzeń viewmodelu: dopóki jakiś istnieje, pipeline robi dodatkowy przebieg. */
@@ -72,7 +80,7 @@ export function invalidateViewmodelLights(scene: Scene): void {
 // Światła są zbierane z tą samą maską warstw co obiekty, więc viewmodel potrzebuje ich na swojej
 // warstwie. Przeszukanie drzewa tylko przy pierwszym użyciu, zmianie liczby dzieci sceny
 // i okresowo, nie w każdym przebiegu.
-function enableViewmodelLights(scene: Scene): void {
+export function enableViewmodelLights(scene: Scene): void {
   const scan = lightScans.get(scene);
   // Tło nieba wchodzi do sceny tylko na przebieg koloru: samo z siebie nie wymusza przeszukania.
   const last = scene.children.at(-1);
@@ -119,9 +127,16 @@ export function renderWithViewmodel(
   scene: Scene,
   camera: PerspectiveCamera | OrthographicCamera,
   viewmodelDepth?: DepthTexture,
+  lists?: PassLists,
 ): void {
+  const children = scene.children;
   if (!hasViewmodel()) {
-    renderer.render(scene, camera);
+    try {
+      if (lists) scene.children = lists.world;
+      renderer.render(scene, camera);
+    } finally {
+      scene.children = children;
+    }
     return;
   }
   const mask = camera.layers.mask;
@@ -139,6 +154,7 @@ export function renderWithViewmodel(
   savedInverseProjection.copy(camera.projectionMatrixInverse);
   try {
     camera.layers.mask = 1;
+    if (lists) scene.children = lists.world;
     renderer.render(scene, camera);
     shadowUpdate = shadows.autoUpdate;
     shadowNeedsUpdate = shadows.needsUpdate;
@@ -151,7 +167,8 @@ export function renderWithViewmodel(
       camera.fov = handsFov;
     if (camera.near !== near || handsFov !== fov)
       camera.updateProjectionMatrix();
-    enableViewmodelLights(scene);
+    if (lists) scene.children = lists.hands;
+    else enableViewmodelLights(scene);
     camera.layers.mask = 1 << VIEWMODEL_LAYER;
     renderer.autoClear = false;
     // Tło z koloru wymusza czyszczenie bufora, a viewmodel ma dojść do istniejącego obrazu.
@@ -165,6 +182,7 @@ export function renderWithViewmodel(
     renderer.clearDepth();
     renderer.render(scene, camera);
   } finally {
+    scene.children = children;
     camera.near = near;
     if ('isPerspectiveCamera' in camera) camera.fov = fov;
     camera.projectionMatrix.copy(savedProjection);

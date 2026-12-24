@@ -6,7 +6,6 @@ import {
   Matrix3,
   Matrix4,
   Mesh,
-  MeshNormalMaterial,
   NearestFilter,
   PlaneGeometry,
   ShaderMaterial,
@@ -16,7 +15,6 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type {
-  Camera,
   Object3D,
   OrthographicCamera,
   PerspectiveCamera,
@@ -28,12 +26,13 @@ import type { EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
 import { BloomPass } from './bloom';
+import { FrameScene } from './frameScene';
 import { getQuality } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
 import { surfaceTexture } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
 import { syncMaterials } from './materials';
-import { foliageHidden, hideNoOutline } from './noOutline';
+import { hasFoliage, hideNoOutline } from './noOutline';
 import { PostFxPass, PostFxState } from './postFx';
 import {
   hasViewmodel,
@@ -635,37 +634,6 @@ export const skyBackgroundFragment = /* glsl */ `
 `;
 
 /**
- * Kompiluje materiały tak, jak użyłby ich `renderer.render(scene, camera)` w bieżącym stanie
- * (cel, maska warstw kamery, `scene.overrideMaterial`). `compileAsync` sam widzi tylko własne
- * materiały obiektów, więc przy nadpisaniu (przebieg normalnych) podmienia je na czas wywołania.
- */
-function compileForPass(
-  renderer: WebGLRenderer,
-  scene: Object3D,
-  camera: Camera,
-): Promise<unknown> {
-  const override =
-    'isScene' in scene ? (scene as Scene).overrideMaterial : null;
-  if (!override) return renderer.compileAsync(scene, camera);
-  const swapped: [Mesh, Mesh['material']][] = [];
-  scene.traverseVisible((object) => {
-    if (
-      !('isMesh' in object || 'isPoints' in object || 'isLine' in object) &&
-      !('isSprite' in object)
-    )
-      return;
-    const drawable = object as Mesh;
-    swapped.push([drawable, drawable.material]);
-    drawable.material = override;
-  });
-  try {
-    return renderer.compileAsync(scene, camera);
-  } finally {
-    for (const [drawable, material] of swapped) drawable.material = material;
-  }
-}
-
-/**
  * Na czas jednego synchronicznego przebiegu rozgrzewki wyłącza odrzucanie poza kadrem, żeby
  * programy i tekstury obiektów poza polem widzenia kamery też trafiły na GPU. Zwraca funkcję
  * przywracającą poprzednie flagi (obiekty z własnym `frustumCulled = false` zostają bez zmian).
@@ -709,9 +677,9 @@ export class StylePipeline {
     1,
     UnsignedIntType,
   );
-  private readonly normalMaterial = new MeshNormalMaterial({
-    toneMapped: false,
-  });
+  private readonly frame = new FrameScene();
+  /** Rozgrzewka kompiluje też ukryte obiekty, więc potrzebuje całego drzewa zamiast list klatki. */
+  private warming = false;
   private readonly uniforms = {
     colorMap: { value: this.colorTarget.texture },
     colorDepthMap: { value: this.colorTarget.depthTexture as Texture },
@@ -907,10 +875,22 @@ export class StylePipeline {
     this.postFxState.update(Math.min(frameDt, 0.25));
     const quality = getQuality();
     if (tuning.render.outline === 0 || quality.outline === 0) {
+      const matrixAuto = scene.matrixWorldAutoUpdate;
       frameProfiler?.begin('color');
       try {
-        renderWithViewmodel(this.renderer, scene, camera);
+        camera.updateMatrixWorld();
+        this.frame.begin(scene, camera, !this.warming);
+        scene.matrixWorldAutoUpdate = false;
+        renderWithViewmodel(
+          this.renderer,
+          scene,
+          camera,
+          undefined,
+          this.frame.color,
+        );
       } finally {
+        scene.matrixWorldAutoUpdate = matrixAuto;
+        this.frame.end();
         frameProfiler?.end();
       }
       return;
@@ -1025,42 +1005,43 @@ export class StylePipeline {
     let restoreHidden: (() => void) | null = null;
     try {
       renderer.autoClear = true;
+      const { color, view, mirror } = this.frame;
+      const sky = t.skyGradient > 0;
       frameProfiler?.begin('color');
       try {
+        this.frame.begin(scene, camera, !this.warming);
+        // Stan sceny jest ten sam do końca klatki: wszystkie przebiegi biorą gotowe macierze.
+        scene.matrixWorldAutoUpdate = false;
         renderer.setRenderTarget(this.colorTarget);
         // Gradient nieba jako tło przebiegu koloru (tylko ten przebieg, tylko warstwa świata).
-        if (t.skyGradient > 0) scene.add(this.skyBackground);
-        renderWithViewmodel(renderer, scene, camera, this.viewmodelColorDepth);
+        if (sky) color.world.push(this.skyBackground);
+        renderWithViewmodel(
+          renderer,
+          scene,
+          camera,
+          this.viewmodelColorDepth,
+          color,
+        );
       } finally {
-        this.skyBackground.removeFromParent();
+        if (sky) color.world.pop();
         frameProfiler?.end();
       }
-      // Stan sceny jest ten sam do końca klatki: normalne, odbicia i poświata biorą gotowe macierze.
-      scene.matrixWorldAutoUpdate = false;
       frameProfiler?.begin('normals');
       try {
-        scene.overrideMaterial = this.normalMaterial;
         scene.background = null;
         renderer.setClearColor(0x000000, 0);
         renderer.setRenderTarget(this.normalTarget);
-        restoreHidden = hideNoOutline(scene);
-        uniforms.foliageActive.value = foliageHidden();
-        if (uniforms.reflectionStrength.value > 0 || this.hasAquariums(scene)) {
-          this.wetNormals ??= new WetNormals();
-          this.wetNormals.render(
-            renderer,
-            scene,
-            camera,
-            this.viewmodelNormalDepth,
-          );
-        } else {
-          renderWithViewmodel(
-            renderer,
-            scene,
-            camera,
-            this.viewmodelNormalDepth,
-          );
-        }
+        uniforms.foliageActive.value = hasFoliage(mirror.objects);
+        restoreHidden = hideNoOutline(scene, view.objects);
+        this.wetNormals ??= new WetNormals();
+        this.wetNormals.render(
+          renderer,
+          scene,
+          camera,
+          this.viewmodelNormalDepth,
+          view,
+          uniforms.reflectionStrength.value > 0 || this.hasAquariums(scene),
+        );
         restoreHidden();
         restoreHidden = null;
         scene.userData.captureRenderTarget?.('normals');
@@ -1072,7 +1053,13 @@ export class StylePipeline {
           this.colorTarget.width,
           this.colorTarget.height,
         );
-        this.reflections.render(renderer, scene, camera, uniforms.floorY.value);
+        this.reflections.render(
+          renderer,
+          scene,
+          camera,
+          uniforms.floorY.value,
+          mirror,
+        );
         uniforms.reflectionMap.value = this.reflections.texture;
         uniforms.reflectionProjection.value.copy(this.reflections.projection);
         const puddle = surfaceTexture('asphalt_puddles');
@@ -1091,6 +1078,7 @@ export class StylePipeline {
           camera,
           this.colorTarget,
           viewmodelActive ? this.viewmodelColorDepth : undefined,
+          view,
         );
       }
       uniforms.bloomMap.value = bloomOn
@@ -1131,6 +1119,7 @@ export class StylePipeline {
       }
     } finally {
       (restoreHidden as (() => void) | null)?.();
+      this.frame.end();
       scene.overrideMaterial = override;
       scene.background = background;
       renderer.setClearColor(this.clearColor, clearAlpha);
@@ -1171,12 +1160,14 @@ export class StylePipeline {
       const pending: Promise<unknown>[] = [];
       const draw = renderer.render;
       renderer.render = (target, viewCamera) => {
-        pending.push(compileForPass(renderer, target, viewCamera));
+        pending.push(renderer.compileAsync(target, viewCamera));
       };
       const restoreScene = disableCulling(scene);
+      this.warming = true;
       try {
         this.render(scene, camera, 0);
       } finally {
+        this.warming = false;
         renderer.render = draw;
         restoreScene();
       }
@@ -1200,7 +1191,6 @@ export class StylePipeline {
     this.normalTarget.dispose();
     this.viewmodelColorDepth.dispose();
     this.viewmodelNormalDepth.dispose();
-    this.normalMaterial.dispose();
     this.skyBackground.geometry.dispose();
     this.skyBackground.material.dispose();
     this.composite.dispose();

@@ -77,10 +77,8 @@ it('zachowuje powierzchnię za zanikiem tuszu w głębi używanej przez mgłę',
   scene.add(distant);
   let observed = false;
   renderer.render.mockImplementation((drawn: Scene) => {
-    if (
-      drawn === scene &&
-      drawn.overrideMaterial instanceof MeshNormalMaterial
-    ) {
+    const material: unknown = distant.material;
+    if (drawn === scene && material instanceof MeshNormalMaterial) {
       expect(distant.visible).toBe(true);
       expect(distant.layers.isEnabled(0)).toBe(true);
       observed = true;
@@ -99,13 +97,17 @@ it('rysuje kolor, normalne z głębią i kompozycję; przywraca stan i skaluje c
   const scene = new Scene();
   const background = new Color('#ffffff');
   scene.background = background;
+  const mesh = new Mesh();
+  mesh.position.z = -5;
+  scene.add(mesh);
   const override = getMaterial('world');
   scene.overrideMaterial = override;
   const targets: (WebGLRenderTarget | null)[] = [];
   renderer.render.mockImplementation((rendered: Scene) => {
     targets.push(renderer.getRenderTarget());
     if (targets.length === 2) {
-      expect(rendered.overrideMaterial).toBeInstanceOf(MeshNormalMaterial);
+      expect(rendered.overrideMaterial).toBeNull();
+      expect(mesh.material).toBeInstanceOf(MeshNormalMaterial);
       expect(rendered.background).toBeNull();
     }
   });
