@@ -7648,5 +7648,45 @@
     "dominantColor": "#6748a7",
     "description": "Lola Sum, hologram na scenie",
     "bytes": 98674
+  },
+  {
+    "id": "screen_run30",
+    "category": "screens",
+    "path": "screens/screen_run30.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”",
+    "bytes": 164262
+  },
+  {
+    "id": "run30_holo_zuraw",
+    "category": "holo",
+    "path": "holo/run30_holo_zuraw.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#2450c7",
+    "description": "Hologram: żuraw wzlatujący z pary",
+    "bytes": 74414
+  },
+  {
+    "id": "run30_holo_herbata",
+    "category": "holo",
+    "path": "holo/run30_holo_herbata.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#271600",
+    "description": "Hologram: karta herbat",
+    "bytes": 37516
+  },
+  {
+    "id": "screen_run30b",
+    "category": "screens",
+    "path": "screens/screen_run30b.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
+    "bytes": 119308
   }
 ]

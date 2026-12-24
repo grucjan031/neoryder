@@ -7409,5 +7409,45 @@
     "subject": "Lola Sum, hologram na scenie",
     "prompt": "Proceduralnie: tools/textures/run28Futuro.py",
     "set": "run28"
+  },
+  {
+    "id": "screen_run30",
+    "category": "screens",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”",
+    "subject": "Ekrany automatów, skrytek, kotła i niecki łaźni „Para”",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
+  },
+  {
+    "id": "run30_holo_zuraw",
+    "category": "holo",
+    "width": 1024,
+    "height": 768,
+    "description": "Hologram: żuraw wzlatujący z pary",
+    "subject": "Hologram: żuraw wzlatujący z pary",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
+  },
+  {
+    "id": "run30_holo_herbata",
+    "category": "holo",
+    "width": 512,
+    "height": 1024,
+    "description": "Hologram: karta herbat",
+    "subject": "Hologram: karta herbat",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
+  },
+  {
+    "id": "screen_run30b",
+    "category": "screens",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
+    "subject": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
+    "prompt": "Proceduralne: tools/textures/run30.py",
+    "set": "run30"
   }
 ]

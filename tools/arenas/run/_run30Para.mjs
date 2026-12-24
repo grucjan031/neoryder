@@ -344,17 +344,18 @@ function planter(k, x, z, w, d, y = 0, low = TILE, plants = true) {
   box(k, x, y + 0.88, z, w + 0.1, 0.08, d + 0.1, CREAM, still);
   box(k, x, y + 0.7, z, w + 0.03, 0.06, d + 0.03, GOLD, still);
   if (!plants) return;
+  // Hydroponika pod lampami wzrostowymi: moduł 1,2 m skalowany do długości donicy.
   const long = Math.max(w, d),
     n = Math.max(1, Math.floor(long / 1.25)),
-    size = n > 1 ? 0.8 : 1;
+    size = Math.min(1.25, long / n / 1.3);
   for (let i = 0; i < n; i++) {
     const u = -long / 2 + (long * (i + 0.5)) / n;
     k.deco(
-      i % 2 ? 'brc_plant_low' : 'brc_plant_low_b',
+      'run30_hydro',
       x + (w >= d ? u : 0),
       y + 0.92,
       z + (w >= d ? 0 : u),
-      i * 1.7 + x,
+      w >= d ? 0 : Q,
       size,
     );
   }
@@ -426,11 +427,25 @@ function shell(k, m) {
         2 * x - 0.1,
         0.05,
         0.02,
-        GOLD,
+        'neon_blue',
         { walkable: true },
       );
     }
   }
+  // Świetlna krawędź niecki: listwa wpuszczona w kremowy brzeg między mosiężnymi szynami.
+  for (const s of [-1, 1])
+    for (const [w0, h0, m0] of [
+      [0.15, 0.008, GOLD],
+      [0.07, 0.014, 'neon_blue'],
+    ]) {
+      const at = 0.17;
+      box(k, s * (x + at), h0 / 2, 0, w0, h0, 2 * (z + at) + w0, m0, {
+        walkable: true,
+      });
+      box(k, 0, h0 / 2, s * (z + at), 2 * (x + at) - w0, h0, w0, m0, {
+        walkable: true,
+      });
+    }
   k.setPieces.push({
     kind: 'waterSurface',
     position: vec(0, WATER_Y, 0),
@@ -616,6 +631,35 @@ function hall(k, m) {
     swingRad: 0.7,
     yaw: 0.5,
   });
+  // Robot „Sum” zbiera z wody to, co goście zgubili.
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run30_pool_robot',
+    position: vec(3.1, WATER_Y + 0.02, 3.3),
+    axis: 'y',
+    periodS: 13,
+    swingRad: 1.1,
+    yaw: -0.6,
+  });
+  // Klucz żurawi origami krąży wokół lewitującego księżyca na wysokości galerii.
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run30_moon',
+    position: vec(0, 6.5, 0),
+    axis: 'y',
+    periodS: -24,
+    riders: [
+      {
+        model: 'run30_crane_drone',
+        count: 3,
+        radiusM: 3.3,
+        heightM: -1.3,
+        bobM: 0.4,
+        bobsPerTurn: 2,
+      },
+    ],
+  });
+  k.deco('run30_water_board', 0, 3.57, -7.9, 0);
   for (const [x, z, yaw] of [
     [-5, 3.6, -Q],
     [5, -3.6, Q],
@@ -685,7 +729,8 @@ function lobby(k, m) {
   m.put('run30_reception', -4.55, 12.6, 0);
   m.against('lobby', 'n', -4.6, 'run30_keyboard', { y: 1.0, collide: false });
   m.put('off_office_chair', -5.4, 11.55, 0.3);
-  for (const s of [-1, 1]) m.put('run30_turnstile', s * 1.95, 12.6, 0);
+  // Bramka ze skanerem: kieruje do skrytek każdego, kto wszedł z bronią.
+  m.put('run30_turnstile', 0, 12.6, 0);
   m.against('lobby', 's', 4.6, 'run30_bench');
   m.against('lobby', 'n', 4.7, 'run30_towels');
   m.put('run30_urn', 6.2, 11.4);
@@ -781,6 +826,16 @@ function barber(k, m) {
     [7.75, 16.9],
   ])
     box(k, x, 0.75, z, 0.24, 1.5, 0.24, WALNUT, still);
+  // Ramiona golibrody pod sufitem: jedno pracuje, drugie czeka nad fotelem pod ścianą.
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run30_barber_arm',
+    position: vec(12, 3.58, 15.4),
+    axis: 'y',
+    periodS: 8,
+    swingRad: 0.4,
+  });
+  k.deco('run30_barber_arm', 18.8, 3.58, 15.4, 0);
   m.against('barber', 'n', 10.4, 'run30_divan');
   m.against('barber', 'n', 12.9, 'run30_towels');
   m.put('run30_samovar', 12.4, 13.3);
@@ -869,6 +924,8 @@ function hot(k, m) {
     drips: [vec(TUB.x + 0.8, 0, TUB.z - 0.6), vec(TUB.x - 0.9, 0, TUB.z + 0.7)],
     reflectBox: { min: vec(11, 0, -2), max: vec(21, 3.6, 10.5) },
   });
+  // Kolektor pary z ziołami nad misą.
+  k.deco('run30_steam_ring', TUB.x, 3.58, TUB.z, PI / 8);
   for (const z of [0.6, 7.6]) m.against('hot', 'e', z - 1, 'run30_basin');
   m.against('hot', 'e', 2.6, 'run30_basin');
   m.against('hot', 'w', 0.4, 'run30_bench');
@@ -910,6 +967,10 @@ function sauna(k, m) {
     box(k, 17.8, y, -2.225, 6.1, 0.05, 0.06, WALNUT, still);
     box(k, 20.775, y, -4.5, 0.06, 0.05, 4.6, WALNUT, still);
   }
+  // Listwy podczerwieni nad ławami i panel z biometrią obok pieca.
+  box(k, 17.8, 2.02, -2.215, 6, 0.045, 0.04, 'neon_amber', still);
+  box(k, 20.785, 2.02, -4.5, 0.04, 0.045, 4.5, 'neon_amber', still);
+  k.deco('run30_ir_panel', 17.9, 0.8, -6.735, 0);
   m.put('run30_sauna_bench', 19.9, -4.05, -Q);
   m.put('run30_sauna_bench', 17.15, -3.2, PI);
   m.put('run30_stove', 16.3, -6.05, 0);
@@ -991,6 +1052,9 @@ function tea(k, m) {
   k.deco('dc_bar_clutter', 4.5, UP + 0.43, 15.6, 0.1);
   at('run30_screen', -2.2, 13, 1.3);
   at('run30_urn', 2.2, 11.5);
+  // Karta herbat z projektora na tle ciemnego okna, przodem do sali.
+  at('city_holo_projector', -1.2, 17.2);
+  k.holo('run30_holo_herbata', -1.2, UP + 2.05, 17.2, 0.95, 1.9, PI, '#ffffff');
   at('res_ottoman', -3, 16);
   at('res_ottoman', 2.9, 14.6);
   m.print('run24_rug', -4.4, UP + 0.012, 14.6, 3.4, 2.4, Q, {
@@ -1012,9 +1076,9 @@ function massage(k, m) {
   for (const [x, z] of [
     [-18.4, 0.6],
     [-18.4, 5],
-    [-14, 1.4],
   ])
     at('run30_massage', x, z, 0);
+  at('run30_masseur', -14, 1.5, 0);
   at('run30_screen', -18.4, 2.8, 0);
   at('run30_screen', -13.8, 3.4, 0.2);
   at('res_freestanding_tub', -14, 7.4, Q);
@@ -1099,17 +1163,25 @@ function roofs(k, m) {
   at('res_pool_lounger', 18.4, 7.2, -0.1);
   at('run30_chimney', 18.6, -8.2);
   k.fx('smoke', 18.6, UP + 5.1, -8.2, 0.8);
-  at('city_roof_hvac_unit', 14, -8.4, 0);
+  at('run30_exchanger', 14, -8.4, 0);
+  // Dron z ręcznikami i herbatą czeka na gości balii.
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run30_towel_drone',
+    position: vec(16.4, UP + 2.95, 6.2),
+    axis: 'y',
+    periodS: 7,
+    swingRad: 0.5,
+    yaw: -0.6,
+  });
   planter(k, 13.2, 0.6, 0.8, 2.6, UP, TILE, false);
   k.deco('rail_snow_drift_patch', 13.2, UP + 0.004, 2.6, 0.2, 0.6);
   planter(k, 14.2, 7.8, 2.6, 0.8, UP, TILE, false);
   at('run30_towels', 12.1, 8.6, Q);
   at('run30_bench', 19.9, 0.4, -Q);
   // Świetlik nad sauną.
-  box(k, 16, UP + 0.3, -4.6, 2.6, 0.6, 1.6, CREAM, still);
-  box(k, 16, UP + 0.62, -4.6, 2.4, 0.06, 1.4, 'neon_amber', still);
-  for (const x of [15.2, 16, 16.8])
-    box(k, x, UP + 0.67, -4.6, 0.07, 0.05, 1.5, GOLD, still);
+  at('run30_skylight', 16, -4.6, 0);
+  k.fx('steam', 15.1, UP + 1.1, -3.9, 0.5);
   out(k, 'roofE', 16, UP + 1.6, -4.6, COLOR.amber, 22, 9.5, UP);
   // Lampiony nad tarasem na słupkach.
   for (const [x, z] of [
@@ -1122,11 +1194,11 @@ function roofs(k, m) {
   out(k, 'roofE', 18.6, UP + 2.4, 5.2, COLOR.amber, 27, 10.5, UP);
   out(k, 'roofE', 16.6, UP + 1.3, 3.6, COLOR.green, 15, 6.5, UP);
   // Część nad golibrodą.
-  at('city_roof_hvac_unit', 12.4, 15.9, 0);
+  at('run30_exchanger', 12.4, 16.6, PI);
   at('city_crates', 18.6, 13.2, 0.3);
   at('trm_pallet_wrapped', 19.8, 16.6, 0.1);
-  k.deco('run28_deck_lamp', 8.4, UP, 17.2, 0);
-  out(k, 'roofE', 8.4, UP + 2.2, 17, WARM, 22, 10.5, UP);
+  k.deco('run28_deck_lamp', 7.7, UP, 17.3, 0);
+  out(k, 'roofE', 9.4, UP + 2.2, 17, WARM, 20, 10.5, UP);
   k.deco('run28_deck_lamp', 16.4, UP, 12.4, 0);
   out(k, 'roofE', 16.4, UP + 2.2, 12.4, COLOR.violet, 22, 10.5, UP);
   for (const [model, x, z, yaw, s] of [
@@ -1140,7 +1212,7 @@ function roofs(k, m) {
     k.deco(model, x, UP + 0.004, z, yaw, s);
   // Dach nad szatnią: zbiornik, wentylacja, pranie na mrozie.
   at('city_roof_water_tank', -18.6, 15.8);
-  at('city_roof_hvac_unit', -12, 16.6, 0);
+  at('run30_exchanger', -12, 16.6, PI);
   at('run30_sheets', -12.4, 12.2, 0.05);
   at('trm_crate_secure', -8.6, 11.8, 0.1);
   k.deco('run28_deck_lamp', -15.2, UP, 17.3, 0);
@@ -1157,6 +1229,7 @@ function laundry(k, m) {
   for (const [i, x] of [-19.6, -17.6, -15.6, -13.6].entries()) {
     const z = 6 - 0.17 - 0.7;
     at('run30_washer', x, z, PI);
+    if (i) k.deco(`run30_wash_${'abcd'[i]}`, x, LOW, z, PI);
     k.setPieces.push({
       kind: 'spinner',
       model: 'run30_drum',
@@ -1167,6 +1240,8 @@ function laundry(k, m) {
     });
     lit(k, 'laundry', x, 1, z - 1.4, i % 2 ? COLOR.blue : COLOR.green, 4, 3);
   }
+  // Składarka na szynie odbiera pranie z bębnów i odwozi gotowe kostki.
+  k.deco('run30_fold_robot', -16.6, LOW + 3.58, 3.8, 0);
   at('run30_mangle', -17.4, -1.4, 0);
   at('run30_sheets', -10.6, 1.6, 0);
   at('run30_sheets', -10.6, -2, 0);
@@ -1184,7 +1259,7 @@ function laundry(k, m) {
   k.deco('run30_towels', -8.2, LOW, 5.3, PI);
   m.art('laundry', 'e', 3.4, 1.8, 'run30_laundry', 0.9, 1.2);
   for (const x of [-18, -12]) k.deco('trm_duct', x, LOW + 3.58, -5.4, 0);
-  for (const z of [-0.4, 3]) k.deco('kz_pipe_run', -16, LOW + 2.92, z, 0);
+  for (const z of [-0.4, 1.8]) k.deco('kz_pipe_run', -16, LOW + 2.92, z, 0);
   tube(k, 'laundry', -17.4, -1.4, COLOR.warm, 20, 10.5);
   tube(k, 'laundry', -10.6, 0, COLOR.warm, 20, 10.5);
   tube(k, 'laundry', -10, -6.8, COLOR.warm, 12, 8, 0, {
@@ -1253,14 +1328,15 @@ function boiler(k, m) {
     priority: 4,
     flicker: { pattern: 'fire', strength: 0.35 },
   });
-  // „Bożena”: tabliczka imienna na kotle.
+  // Palacz „Zenek”: to on dorzuca do Bożeny.
+  at('run30_stoker', 13.4, -1.9, 0);
   at('run28_boiler', 19.4, 4.7, PI);
   m.against('boiler', 'e', -4.4, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'e', -1, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'w', -7.8, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'w', 3.9, 'kz_tool_wall', { gap: 0.03 });
-  at('run30_coal', 10, -3.4, 0.1);
-  at('run30_coal', 10.4, -1.6, -0.15);
+  at('run30_coal', 10, -3.4, 0);
+  at('run30_coal', 10.4, -1.6, 0);
   at('run30_coal', 18.8, -6.8, 0.05);
   at('kz_tool_cart', 13.4, -5.4, 0.5);
   at('kz_barrels', 7.3, -6.2, 0.4);
@@ -1379,6 +1455,14 @@ function street(k, m) {
   k.deco('run30_portal', 0, 0, 18.17, 0);
   for (const s of [-1, 1])
     box(k, s * 1.65, 1.6, 18.5, 0.6, 3.2, 0.7, 'metal', hidden);
+  // Dwa żurawie z projektorów na dachach skrzydeł: na tle nieba, prawy na wprost miejsca startu.
+  for (const [x, z, yaw] of [
+    [12.4, 12, -0.47],
+    [-10.2, 13.2, 0.29],
+  ]) {
+    m.put('city_holo_projector', x, z, yaw, UP);
+    k.holo('run30_holo_zuraw', x, UP + 5.8, z, 7.2, 5.4, yaw, '#ffffff');
+  }
   k.neon('run30_sign_para', 0, TOP + 2.1, 17.4, 7, 3.5, 0, '#ffffff', 0.05);
   for (const x of [-2.4, 2.4]) {
     box(k, x, TOP + 1.2, 17.1, 0.16, 2.4, 0.16, WALNUT, still);
@@ -1390,16 +1474,13 @@ function street(k, m) {
       ...still,
     });
   }
-  for (const [x, texture] of [
-    [-3.1, 'run30_price'],
-    [3.1, 'run30_rules'],
-  ]) {
-    box(k, x, 1.12, 19.6, 1.16, 1.5, 0.08, WALNUT, still);
-    box(k, x, 1.9, 19.6, 1.26, 0.08, 0.16, 'nat_snow', still);
-    for (const s of [-1, 1])
-      box(k, x + s * 0.55, 0.19, 19.6, 0.1, 0.38, 0.5, GOLD, still);
-    m.print(texture, x, 1.12, 19.655, 1.0, 1.34, 0);
-  }
+  // Regulamin po staremu na papierze, cennik na ekranie.
+  box(k, -3.1, 1.12, 19.6, 1.16, 1.5, 0.08, WALNUT, still);
+  box(k, -3.1, 1.9, 19.6, 1.26, 0.08, 0.16, 'nat_snow', still);
+  for (const s of [-1, 1])
+    box(k, -3.1 + s * 0.55, 0.19, 19.6, 0.1, 0.38, 0.5, GOLD, still);
+  m.print('run30_rules', -3.1, 1.12, 19.655, 1.0, 1.34, 0);
+  m.put('run30_price_board', 3.1, 19.6, 0);
   k.neon('hotel', -18.4, 5.2, 26.85, 1.6, 3.2, PI, COLOR.violet, 0.3);
   k.neon('ramen', 13, 4.6, 26.85, 2.6, 1.3, PI, COLOR.green, 0.2);
   k.deco('mall_storefront', 12.4, 0, 26.98, PI);
@@ -1415,7 +1496,19 @@ function street(k, m) {
   m.put('city_vending', -7.4, 26.4, PI);
   m.put('kz_cargo_bike', -5.8, 19.3, 0.05);
   m.put('kz_bike', 5, 19.2, 0);
-  m.put('mall_bench', 8.4, 19.6, 0);
+  for (const x of [-7.35, 6.75]) m.put('run30_bike_charger', x, 18.72, 0);
+  // Dron dostawczy schodzi z towarem nad ulicę.
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'run30_towel_drone',
+    position: vec(13.5, 5.3, 19),
+    axis: 'y',
+    periodS: 9,
+    swingRad: 0.6,
+    yaw: -2.2,
+  });
+  // Podgrzewana wiata z rozkładem dla wracających z łaźni.
+  m.put('run30_shelter', 9.4, 19.2, 0);
   m.put('mall_bench', -8.6, 19.6, 0);
   m.put('city_highway_barrier', -9.6, 23.4, Q);
   m.put('city_highway_barrier', 10.6, 22.8, Q);
