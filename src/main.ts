@@ -566,6 +566,7 @@ async function main(): Promise<void> {
       settingsScreen.show();
     },
     hub: returnToHub,
+    freeReturn: spellTrial,
     // TODO: powrót do listy „Testy map” (tymczasowe, do usunięcia po audycie map).
     menu: () => location.assign(scene.id === 'map-walk' ? '/?maps=1' : '/'),
   });

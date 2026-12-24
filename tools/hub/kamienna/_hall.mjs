@@ -38,6 +38,11 @@ export const DRIPS = [
   [19.2, -3.4],
 ];
 
+const CANAL_STEAM = [
+  [-19.4, 1.7],
+  [13.4, -1.9],
+];
+
 export function buildHall(L) {
   walls(L);
   missions(L);
@@ -175,6 +180,8 @@ function water(L) {
   surface(-1.12, { until: 'm15-kamienna' });
   surface(Y.flood, { after: 'm15-kamienna' });
   for (const [x, z] of DRIPS) fx(L, 'drip', x, 8.6, z, 1.4);
+  // Ciepły kanał paruje w zimnej hali: przy czole składu i pod kładką.
+  for (const [x, z] of CANAL_STEAM) fx(L, 'steam', x, -1, z, 0.55);
   // Zapalone okna wagonów: po jednym na stronę, miejsca z modelu `kz_wagon` (obrócony o 180°).
   for (const [i, cx] of TRAIN_X.entries()) {
     if (!i) continue;

@@ -4099,8 +4099,16 @@
     {
       "position": { "x": -21, "y": 3.1, "z": 17.4 },
       "color": "#fff1d6",
+      "intensity": 4.5,
+      "range": 5.5,
+      "visibleFrom": { "x0": -25, "x1": -17, "z0": 9, "z1": 20 }
+    },
+    {
+      "position": { "x": -21, "y": 1.5, "z": 17 },
+      "color": "#ffae1a",
       "intensity": 8,
-      "range": 6,
+      "range": 5.5,
+      "flicker": { "pattern": "pulse", "strength": 0.2, "periodS": 2.9 },
       "visibleFrom": { "x0": -25, "x1": -17, "z0": 9, "z1": 20 }
     },
     {
@@ -6352,7 +6360,7 @@
     {
       "model": "kz_tube_white",
       "position": { "x": -21, "y": 3.22, "z": 17.4 },
-      "scale": 0.923
+      "scale": 0.615
     },
     {
       "model": "kz_clinic_table",
@@ -9273,6 +9281,16 @@
       "kind": "drip",
       "position": { "x": 19.2, "y": 8.6, "z": -3.4 },
       "rate": 1.4
+    },
+    {
+      "kind": "steam",
+      "position": { "x": -19.4, "y": -1, "z": 1.7 },
+      "rate": 0.55
+    },
+    {
+      "kind": "steam",
+      "position": { "x": 13.4, "y": -1, "z": -1.9 },
+      "rate": 0.55
     },
     {
       "kind": "steam",

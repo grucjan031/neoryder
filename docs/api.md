@@ -2166,6 +2166,14 @@ MetaManager.debugGrantAchievement(id: string): void;     // bez nagrody, konsola
 
 Szczegóły: `docs/systems/hub.md`.
 
+Stacja `mentor` (`HUB_STATION_IDS`): `createMentorPanel: HubPanelFactory` (`src/ui/hub/mentorPanel.ts`), stan bez DOM w `mentorState.ts`
+(`spellTile`, `spellLevels`, `levelOffer`, `slotAction`, `slotLoadout`).
+`src/world/hubMentor.ts`: `mentorStage(level)`, `mentorMemories(level)`, `memoryHeard(level, text)`, `applyMentorTexts(texts, level, heard)`,
+`mentorComment(moment, level, pick)`. `src/world/hubRespect.ts`: `respectTier(level)`, `respectLine(npc, tier)`, `respectGreets(tier)`,
+`applyRespectTexts(texts, npcs, level, records)`. Liczniki w `MetaState.hubRecords`: `mentor`, `respect`, `respect:<npcId>`.
+`HubMentorView.create(layout, spells, rng, tuning.hub)`: `setLevels(levels)`, `pulse()`, `update(dt, player, calm)`; `null` bez izby w układzie.
+Parametry URL: `?scene=hub&at=<stacja>` stawia gracza przy stacji; `?scene=spell-test&trial=1&spell=<id>&level=<1–3>` to próba dla gracza.
+
 NPC: `HubNpcDef.scale?` (0,55–1,15, domyślnie 1) oraz `route?`:
 `{ points: {x,z}[]; mode?: 'loop'|'pingpong'; speedMS?; pauseS?; moveAnimation?; pauseAnimation? }`.
 Początek trasy musi równać się `position`; trasy nie dotyczą siedzących NPC.

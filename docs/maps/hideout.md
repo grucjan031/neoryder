@@ -20,6 +20,7 @@ Osie: +X wschód, +Z południe. Perony y 0, dno kanału −1,6, antresola, galer
 | Serwerownia i radio         | −2…12; 14…22              | fiolet, zieleń           | Bajt i Lena na antenie                                               |
 | Pompy                       | 18…27; 14…22              | bursztyn, błękit         | Iga; prąd i woda całej stacji                                        |
 | Ściana zaginionych          | −24…−18; 14…19            | ciepła biel              | zdjęcia, świece, pamiątki                                            |
+| Czerpnia                    | −32…−24,6; 14,4…20,8      | fiolet, bursztyn         | stacja REZONANS: Seweryn, spelle, krople w szybie, struny            |
 | Magazyn                     | −28…−15; −23…−14          | bursztyn, błękit         | zapasy stacji, zbrojownia za kratą, Rygiel z karabinem, stan zapasów |
 | Sypialnia                   | 6,4…22,4; −23…−14         | fiolet, bursztyn         | prycze, piecyk, śpiący ludzie, drzemka i kanapa                      |
 | Antresola                   | 4…24; −13…−8 (y 5,5)      | fiolet                   | łóżka, grządki, kuchenka, Zofia pod spodem                           |
@@ -56,7 +57,24 @@ Obie sale leżą za północną ścianą peronu 1 i są dostępne od początku. 
 - **Sypialnia 16 × 9 m, wysokość 3,3 m:** wejście pod fioletowym szyldem, na osi piecyk z fotelem. Zachodnia część to 8 prycz w dwóch
   rzędach z zasłonami, wschodnia — kanapa, stół, szafki i umywalki.
 - **Rzeczy przeniesione z hali, żeby zrobić drzwi:** wentylator i łóżko polowe przy poligonie, paleta i wózek narzędziowy przy tablicy misji.
-- **Limity pilnowane testami:** 72 światła układu na każdym etapie kampanii (pula rysuje 8 naraz) i 40 NPC bez rozbudowy.
+- **Limity pilnowane testami:** 76 świateł układu na każdym etapie kampanii (pula rysuje 8 naraz, w jednym miejscu dociera ich najwyżej 36) i 41 NPC bez rozbudowy.
+
+### Czerpnia (24 XII 2026)
+
+Dawny szyb powietrza za zachodnią ścianą sali zaginionych, generator `_mentor.mjs`. Drogę wskazują strzałka „← STROICIEL” przy wejściu do sali
+i szyld nad granatową kotarą. W środku 7,4 × 6,4 m, wysokość 3,3 m, pośrodku szyb do 8,6 m z kratą i niebieskim światłem.
+
+- **Pośrodku:** krąg z kredy ze śladami stóp, widelec stroikowy na linie i deszcz, który nie spada.
+- **Południe:** warsztat z 17 kamertonami (stacja). **Wschód:** struny w ramie, lustro, herbata i skrzynka dla gościa pod lampionem.
+- **Zachód:** zdrapany znak Kręgu na wprost wejścia, pod nim pianino. **Północ:** posłanie, książki, płaszcz, kreski liczące próby.
+- Magenta tylko w poświacie kamertonów i fali po zakupie; znak na ścianie jest fioletowy i matowy.
+- W M15 czerpnia jest zaryglowana od środka: `buildM15.mjs` zostawia kotarę i płytę w drzwiach, bez wnętrza.
+- **Tego samego dnia:** sala zaginionych świeci od świec, a lampa tylko pomaga; doszedł kurz w jej świetle i ciche trzaskanie knotów.
+  Kanał paruje w dwóch miejscach, a przecieki ze stropu słychać tam, gdzie widać krople.
+
+**Miejsce na rozbudowę:** na zachód od x −32,4 (przy z > 13,9) i na południe od z 21,2 nie ma nic. Skrzydło rozbudowy zajmuje x −70…−15,
+z −23,5…9,4, więc korytarz z czerpni może iść tylko na południowy zachód. Nowa sala potrzebuje własnego lica ściany i wpisu
+`room(…)` z `parent`, bo ściana sąsiada znika razem z jego wnętrzem. Zapas: 2 światła do limitu 76.
 
 ## Historia: projekt z XI 2026
 

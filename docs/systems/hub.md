@@ -283,6 +283,29 @@ Trzy rzeczy podstawowe: są od pierwszego wejścia, bez zakupów.
 - **Zagadywanie:** strażnik mijany pierwszy raz w czasie wizyty (`guardGreetM`) mówi kwestię `guard`; między zagadywaniem jest przerwa `guardGreetPauseS`.
 - **Sprawdzenie w 30 s:** `?scene=hub&debug=1`, potem `hub tp -26.6 -15 -35 0` (magazyn), `hub tp 18.6 -15.2 45 -4` (sypialnia), `hub tp -25 -3.9 90 0` (brama), `hub talk rygiel`. Testy: `hubGuards.test.ts`, `hubLayout.test.ts`.
 
+## Mentor i poważanie
+
+**Stacja `mentor` (REZONANS).** Czerpnia Seweryna za ścianą zaginionych (`tools/hub/kamienna/_mentor.mjs`, mapa: `docs/maps/hideout.md`).
+Panel `src/ui/hub/mentorPanel.ts` pokazuje 17 spelli z obrazkami `public/assets/ui/powers/<id>.webp`, a dla wybranego trzy poziomy obok
+siebie: opis, energia, odnowienie, cena, wymagany poziom gracza. Stan kafla (`locked`, `poor`, `available`, `maxed`) i kolumn liczy
+`mentorState.ts` bez DOM. Zakup i ulepszenie przechodzą przez okno potwierdzenia, `MetaManager.buyPower`/`upgradePower` i zapis; gdy zapis
+się nie uda, panel blokuje dalsze zakupy i pokazuje „Ponów zapis”. Kupiony spell trafia do pierwszego wolnego slotu. Sloty obsadza się
+w tym samym panelu (2, z perkiem `thirdPower` 3); ostatniego spella nie da się wyjąć. Q/E i zakładki pada zmieniają spell, strzałki chodzą
+po siatce kafli. „Wypróbuj” prowadzi do `?scene=spell-test&trial=1` (`powers.md`), a powrót stawia gracza przy warsztacie (`?at=mentor`).
+
+**Drobiazgi w izbie** (`src/scenes/hubMentorView.ts`): nieruchome krople, które rozstępują się przed graczem, kamyki, czajnik, filiżanka
+i 17 kamertonów w kolejności cennika. Kamerton znanego spella świeci tym mocniej, im wyższy poziom. Zakup puszcza falę. Przy ograniczonym
+ruchu nic nie dryfuje. Liczby: `tuning.hub.mentor*`. Całość to instancje bez obrysu, rysowane tylko wtedy, gdy widać izbę.
+
+**Historia Seweryna** (`src/world/hubMentor.ts`, dane `src/data/hub/mentor.pl.json`): rozdziały od poziomu gracza 1 „Stroiciel”, 4 „Wiszące krople”, 8 „Stary teatr”, 12 „Siódme krzesło”, 16 „Uczeń”, 20 „Dziewiętnasty listopada”, 25 „Ćwierć tonu”, 30 „Klucz Adeli”. Wspomnienia
+mówi po kolei, każde raz (licznik `hubRecords.mentor`), potem wraca do zwykłych kwestii rozdziału. Każdy spell ma własną kwestię przy zakupie
+i przy trzecim poziomie. O Kręgu Echa mówi tylko on; dla reszty stacji to najwyżej bajka.
+
+**Poważanie** (`src/world/hubRespect.ts`, dane `respect.pl.json`): progi od poziomu 1 „Ktoś z zewnątrz”, 5 „Ktoś swój”, 10 „Pewne ręce”, 15 „Nadzieja peronu”, 20 „Filar Kamiennej”, 26 „Legenda Iskry”. Nowy próg ogłasza napis przy wejściu
+(`hubRecords.respect`). Mieszkaniec komentuje go od razu przy pierwszej rozmowie (`hubRecords['respect:<id>']`), później kwestia zostaje
+w puli. Do `tuning.hub.respectGreetsPerVisit` osób na wizytę rzuca graczowi słowo w przejściu, a pary z listy `conversations` rozmawiają
+o nim tylko w swoim progu. Kwestie do gracza nie mogą zdradzać jego płci (test `hubRespect`). Zapis: rekordy opcjonalne, bez nowej wersji.
+
 ## NPC
 
 30 postaci (nie wrogowie). Karty postaci, ich sprawy i ton wypowiedzi: `docs/maps/hideout-dialogi.md`. Każda ma własną głowę
@@ -407,7 +430,7 @@ kampanii (`after`) dochodzą po misjach.
 
 ### Własne postacie
 
-`tools/blender/residents.py` z obsadą w `residents_cast.py` buduje `public/assets/models/npc_residents.glb`: 33 osoby, po siatce głowy,
+`tools/blender/residents.py` z obsadą w `residents_cast.py` buduje `public/assets/models/npc_residents.glb`: 34 osoby, po siatce głowy,
 powiek, ust i wargi, detalach stroju z wagami kości `npc_civilian.glb`, rzeczach w dłoniach i uproszczonej głowie `<id>__far`.
 Skrypt rzutuje detale na tułów wybrany w `_looks.mjs`, więc po zmianie wyglądu trzeba go uruchomić ponownie
 (`blender -b --factory-startup -P tools/blender/residents.py`). W grze (`src/scenes/hubResidents.ts`): mruganie (`npcBlink*`),
@@ -723,7 +746,9 @@ klipie, prędkość łapy w podporze klipu `walk` = `catWalkClipSpeedMS`, mapowa
 `hubDialog.test.ts` (jsdom, dymek), `hubScreens.test.ts` (jsdom, hostowanie paneli),
 `missionsPanel.test.ts`, `metaBar.test.ts`, `mainMenu.test.ts`, `hubFauna.test.ts`, `hubKidsCat.test.ts`, `hubPowerDip.test.ts`,
 `hubStationMarkers.test.ts`, `hubStaticBatch.test.ts`, `hubNpcIdleVariety.test.ts`, `hubNpcConversationLook.test.ts`, `achievementsUi.test.ts`;
-e2e: `tests/e2e/hub.spec.ts`.
+`mentorPanel.test.ts` (zakup, ulepszenia, blokady, sloty, ponowienie zapisu), `hubMentor.test.ts` i `hubRespect.test.ts` (progi, lore,
+rodzaj gramatyczny), `hubMentorView.test.ts` (krople, kamertony, ograniczony ruch);
+e2e: `tests/e2e/hub.spec.ts`, `tests/e2e/mentor.spec.ts` (zakup klawiaturą i odświeżenie, próba spella, panel w trzech rozmiarach).
 Ręcznie: `?scene=hub&debug=1`, `hub tp -43.2 -4 180` — brak podpowiedzi mimo zasięgu; `hub look talents` —
 podpowiedź „E TALENTY”; E otwiera, Esc zamyka, kolejne E ponownie otwiera. Sprawdzić też tablicę misji,
 warsztat i poligon oraz zasięg i margines brył interakcji (parametry `hub` w lil-gui).
@@ -1249,7 +1274,7 @@ w `events.pl.json`, komenda `hub ferry`, test `hubFerry.test.ts`.
 
 ## Pomieszczenia i wydajność
 
-`rooms[]` w układzie (`_life.mjs`: Kuźnia, bar, serwerownia, pompy, ściana zaginionych, lecznica, magazyn, sypialnia) ma obrys i drzwi. `visibleHubRooms`
+`rooms[]` w układzie (`_life.mjs`: Kuźnia, bar, serwerownia, pompy, ściana zaginionych, czerpnia, lecznica, magazyn, sypialnia) ma obrys i drzwi. `visibleHubRooms`
 (`src/world/hubRooms.ts`) zwraca wnętrza, w których stoi kamera albo których drzwi widać; `HubRoomView` chowa resztę razem z ich
 mieszkańcami. Statyczna geometria wnętrza to jedna siatka na materiał, bez podziału na komórki. Wyjątkiem jest Kuźnia ze śluzą: jest
 długa, więc dzieli ją `LONG_ROOM_BATCH`, a `HubRoomView.track` odrzuca kawałki poza ostrosłupem widzenia ich prostopadłościanem.

@@ -20,6 +20,7 @@ którego już nie ma.
 | Postać        | Jak mówi                                  | Sprawa                                              | Próbka                                                                                          |
 | ------------- | ----------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Mira          | krótko, rozkazami, w trakcie roboty       | szuka brata; w warsztacie wiecznie czegoś brakuje   | „Stój. Gdzieś przy twoim bucie leży śrubka, której szukam od wtorku.”                           |
+| Seweryn       | cicho, słuchem i muzyką, z suchym żartem  | dawny współzałożyciel Kręgu; dla stacji stroiciel   | „Twoje ręce brzęczą. Cicho, gdzieś koło A.”                                                     |
 | Doktor Wolan  | spokojnie, w liczbach, bez pocieszania    | prowadzi zeszyt, którego nikomu nie pokazuje        | „Wstrzymujesz oddech, kiedy mówisz, że nic nie boli. Jedenaście sekund. Poprzednio było osiem.” |
 | Kapitan Szron | meldunkami, żart podany jak rozkaz        | tablica z haczykami; nie umie odpoczywać            | „Trzy wyjścia z sektora. Dwa są na mapie.”                                                      |
 | Bajt          | szybko, urywa, chwali się i zaraz żałuje  | nie śpi, bo ktoś odpisuje mu z sieci Orbisu         | „Orbis przysłał mi ankietę po włamaniu. Dałem cztery gwiazdki. Za wolno odpowiadali.”           |
@@ -48,6 +49,17 @@ którego już nie ma.
 | Łucja         | do każdego „dziecko”                      | smar na rękawie Bruna, siedemnaście lewych skarpet  | „Pięciu synów opierałam, ja znam smar.”                                                         |
 | Tadek         | reklamą ostatniej sztuki                  | ten sam kasownik sprzedany dwa razy                 | „Korbka też ostatnia sztuka, więc ostrożnie.”                                                   |
 | Wiesia        | godzinami co do minuty                    | notes o wszystkich, nikt jej nie pyta               | „Kapitan: trzecia dziesięć, trzecia czterdzieści. Myśli, że chodzi cicho.”                      |
+
+## Kto co wie o Rezonansie
+
+- Rezonanci to dla mieszkańców plotka. O Kręgu Echa słyszeli bajkę do straszenia dzieci i tak o nim mówią. Nazwy „Krąg Echa” używa tylko Seweryn.
+- Iskra nie zna przeszłości Seweryna. Szron widzi, że wilgoć nie tłumaczy wiszących kropli, i nie pyta.
+- Seweryn odsłania historię rozdziałami (`mentor.pl.json`): dopiero od poziomu 12 pada nazwa Kręgu, od 16 imię Kane’a.
+
+## Jak mieszkańcy mówią o graczu
+
+- Sześć progów poważania. Każdy reaguje przez własną sprawę, a nie pochwałą: Hela dolewa, Marek obniża cenę, Szron przesuwa haczyk.
+- Kwestia do gracza nie używa form z rodzajem („zrobiłeś”, „byłaś”). Zamiast nich czas teraźniejszy, bezokolicznik albo rzeczownik.
 
 ## Jak sprawy się łączą
 
