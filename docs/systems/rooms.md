@@ -332,3 +332,9 @@ Pokój testowy `?scene=room-test&room=indoorTest&debug=1` ma pomost ze stopniami
 ### Reflektor obrotowy
 
 Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w metrach, bazowy azymut `yaw`, półzakres obrotu `sweepRad` (0…π), kąt skierowania w dół `tiltRad` (0…π/2) i okres pełnego cyklu `periodS` (>0). Lokalny kierunek zerowy to +Z. Soczewka, snop i plama światła śledzą ten sam zegar renderowania. Reflektor jest dekoracją bez kolizji.
+
+Rodzaj `spinner` obraca model miasta `model` wokół lokalnej osi `axis` (`x`, `y` albo `z`) z okresem `periodS` (znak = kierunek); z `swingRad` zamiast obrotu kołysze się o ± ten kąt. `riders[]` rozstawia `count` kopii innego modelu na promieniu `radiusM`: przy osi `y` jadą po okręgu przodem po stycznej, na wysokości `heightM`, z opcjonalnym falowaniem `bobM` / `bobsPerTurn` (konie karuzeli); przy osiach `x` i `z` `upright` trzyma je pionowo (gondole). Element jest kosmetyczny: nie ma kolizji ani wpływu na symulację, więc bryłę i cokół daje statyczna część układu.
+
+Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek, `yaw` lica, `w`, `h` w metrach), `position` punkt wspólnej sondy odbić, a `reflectBox: {min,max}` prostopadłościan wnętrza do korekty perspektywy. Sonda powstaje raz, gdy kamera podejdzie na `tuning.setPieces.mirrorProbeRangeM` i lampy się rozjaśnią, więc odbicie nie pokazuje postaci. Element nie ma kolizji; ramę i bryłę daje układ.
+
+Element `waterSurface` ma dwa pola dla basenów i balii: `tint` nadaje wodzie barwę podświetlonej niecki (siła w `tuning.setPieces.waterTintGlow`), a `round` robi z tafli elipsę wpisaną w `size`. Bez nich tafla pozostaje ciemna i prostokątna, jak na stacji metra. Przykład: łaźnia `run30`.

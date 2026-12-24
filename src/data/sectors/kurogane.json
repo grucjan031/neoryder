@@ -178,7 +178,10 @@
       "run24",
       "run25",
       "run26",
-      "run27"
+      "run27",
+      "run28",
+      "run29",
+      "run30"
     ],
     "elite": [
       "run1",
@@ -203,7 +206,10 @@
       "run24",
       "run25",
       "run26",
-      "run27"
+      "run27",
+      "run28",
+      "run29",
+      "run30"
     ],
     "shop": ["noodleShop", "shopRoom"],
     "rest": ["restRoom", "rooftopRest"],

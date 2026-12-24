@@ -68,6 +68,71 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       shoreM: positive.optional(),
       /** Prostopadłościan wnętrza (świat): odbicia z poprawną perspektywą zamiast mapy otoczenia. */
       reflectBox: z.object({ min: vec3, max: vec3 }).strict().optional(),
+      /** Barwa podświetlonej wody w niecce; bez niej tafla jest prawie czarna. */
+      tint: z
+        .string()
+        .regex(/^#[0-9a-f]{6}$/i)
+        .optional(),
+      /** Tafla eliptyczna wpisana w `size` (okrągłe misy i balie). */
+      round: z.boolean().optional(),
+    })
+    .strict(),
+  // Pionowe tafle luster ze wspólną sondą w `position`; odbicie jest statyczne i nie pokazuje postaci.
+  z
+    .object({
+      kind: z.literal('mirror'),
+      blocksBullets: z.boolean().optional(),
+      position: vec3,
+      reflectBox: z.object({ min: vec3, max: vec3 }).strict(),
+      panes: z
+        .array(
+          z
+            .object({
+              position: vec3,
+              /** Lico tafli: 0 = +Z. */
+              yaw: finite,
+              w: positive,
+              h: positive,
+            })
+            .strict(),
+        )
+        .min(1),
+    })
+    .strict(),
+  // Obracany model miasta (koło, karuzela, ruletka); kolizję i oś daje statyczna reszta układu.
+  z
+    .object({
+      kind: z.literal('spinner'),
+      blocksBullets: z.boolean().optional(),
+      model: textureId,
+      position: vec3,
+      yaw: finite.optional(),
+      scale: positive.optional(),
+      /** Lokalna oś obrotu modelu. */
+      axis: z.enum(['x', 'y', 'z']),
+      /** Czas pełnego obrotu (albo wahnięcia); znak ustala kierunek. */
+      periodS: finite.refine((v) => v !== 0, 'periodS nie może być zerem'),
+      /** Zamiast pełnych obrotów kołysanie o ±swingRad. */
+      swingRad: positive.max(Math.PI).optional(),
+      riders: z
+        .array(
+          z
+            .object({
+              model: textureId,
+              count: z.number().int().min(1).max(32),
+              radiusM: nonnegative,
+              /** Wysokość nad osią (tylko oś y). */
+              heightM: finite.optional(),
+              phaseRad: finite.optional(),
+              /** Wagonik zachowuje pion mimo obrotu koła (osie x i z). */
+              upright: z.boolean().optional(),
+              /** Amplituda ruchu w górę i w dół oraz liczba wahnięć na obrót (oś y). */
+              bobM: positive.optional(),
+              bobsPerTurn: positive.optional(),
+            })
+            .strict(),
+        )
+        .optional(),
     })
     .strict(),
 ]);
@@ -79,6 +144,8 @@ export const pieceDefaults: Record<SetPieceDefinition['kind'], boolean> = {
   fusionReactor: true,
   lightShaft: false,
   waterSurface: false,
+  spinner: false,
+  mirror: false,
 };
 
 /** Materiał bloku układu; `world` = dotychczasowy materiał świata. */
@@ -311,6 +378,27 @@ export const BLOCK_MATERIALS = [
   'run25_moss',
   'run25_wall',
   'run24_ceiling',
+  'run28_carpet',
+  'run28_wall',
+  'run28_ceiling',
+  'run28_deck',
+  'run28_hull',
+  'run29_ground',
+  'run29_stripes',
+  'run29_boards',
+  'run29_rounding',
+  'run29_spook',
+  'run29_track',
+  'run30_tile',
+  'run30_tile_warm',
+  'run30_mosaic',
+  'run30_pool',
+  'run30_vault',
+  'run28_gold',
+  'run28_felt',
+  'run29_ochre',
+  'run30_copper',
+  'run30_cream',
   'run24_parquet',
   'lux_marble_light',
   'lux_plaster_warm',
