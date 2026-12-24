@@ -300,6 +300,8 @@ export const missionSchema = z
                 nearObjective: id.optional(),
                 position: vec3Schema.optional(),
                 radiusM: positive,
+                /** Wieżyczka na stałym stanowisku, bez jazdy. */
+                mounted: z.boolean().optional(),
               }),
             )
             .optional(),

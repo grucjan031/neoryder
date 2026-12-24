@@ -256,6 +256,8 @@ export interface GameEvents {
   };
   /** B-Z17: krok wroga (Cień) w `point`; słyszalny i widoczny w napisach, także gdy model jest ukryty. */
   enemy_footstep: { id: EntityId; point: Vec3 };
+  /** Podwozie wieżyczki jezdnej: odgłos toczenia co odcinek drogi i zatrzymanie. */
+  enemy_drive: { id: EntityId; cue: 'roll' | 'brake'; point: Vec3 };
   /** Boss3: szarża zakończona na ścianie lub filarze (pył, dźwięk). */
   boss_wall_impact: { id: EntityId; point: Vec3 };
   /** Boss3: lądowanie po skoku. */

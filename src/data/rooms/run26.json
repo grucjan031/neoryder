@@ -1952,6 +1952,34 @@
     {
       "material": "cmd_carpet",
       "position": {
+        "x": 0.2,
+        "y": -4.6875,
+        "z": -14.2
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.22500000000000053,
+        "z": 0.40000000000000036
+      },
+      "walkable": true
+    },
+    {
+      "material": "neon_blue",
+      "position": {
+        "x": 0.2,
+        "y": -4.634999999999999,
+        "z": -14.42
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.06,
+        "z": 0.05
+      },
+      "walkable": true
+    },
+    {
+      "material": "cmd_carpet",
+      "position": {
         "x": 0.1499999999999999,
         "y": -4.35,
         "z": -8.75
@@ -1972,6 +2000,34 @@
       },
       "size": {
         "x": 14.3,
+        "y": 0.06,
+        "z": 0.05
+      },
+      "walkable": true
+    },
+    {
+      "material": "cmd_carpet",
+      "position": {
+        "x": 0.2,
+        "y": -4.4625,
+        "z": -10.7
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.6749999999999998,
+        "z": 0.40000000000000036
+      },
+      "walkable": true
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 0.2,
+        "y": -4.185,
+        "z": -10.92
+      },
+      "size": {
+        "x": 1.6,
         "y": 0.06,
         "z": 0.05
       },
@@ -2008,6 +2064,34 @@
     {
       "material": "cmd_carpet",
       "position": {
+        "x": 0.2,
+        "y": -4.2375,
+        "z": -7.2
+      },
+      "size": {
+        "x": 1.6,
+        "y": 1.125,
+        "z": 0.40000000000000036
+      },
+      "walkable": true
+    },
+    {
+      "material": "neon_blue",
+      "position": {
+        "x": 0.2,
+        "y": -3.735,
+        "z": -7.42
+      },
+      "size": {
+        "x": 1.6,
+        "y": 0.06,
+        "z": 0.05
+      },
+      "walkable": true
+    },
+    {
+      "material": "cmd_carpet",
+      "position": {
         "x": 0.1499999999999999,
         "y": -3.9,
         "z": -1.75
@@ -2028,6 +2112,34 @@
       },
       "size": {
         "x": 14.3,
+        "y": 0.06,
+        "z": 0.05
+      },
+      "walkable": true
+    },
+    {
+      "material": "cmd_carpet",
+      "position": {
+        "x": 0.2,
+        "y": -4.0125,
+        "z": -3.7
+      },
+      "size": {
+        "x": 1.6,
+        "y": 1.5749999999999997,
+        "z": 0.3999999999999999
+      },
+      "walkable": true
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 0.2,
+        "y": -3.285,
+        "z": -3.92
+      },
+      "size": {
+        "x": 1.6,
         "y": 0.06,
         "z": 0.05
       },
@@ -17817,11 +17929,7 @@
       "effects": [
         {
           "action": "off",
-          "ids": [
-            "archive-laser-0",
-            "archive-laser-1",
-            "archive-laser-2"
-          ],
+          "ids": ["archive-laser-0", "archive-laser-1", "archive-laser-2"],
           "kind": "hazards"
         }
       ],

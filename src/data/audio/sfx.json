@@ -2367,6 +2367,123 @@
         ]
       ]
     },
+    "turretRoll": {
+      "volume": 0.34,
+      "pitch": [0.95, 1.05],
+      "cooldownS": 0.16,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 92,
+            "freqEnd": 104,
+            "durationS": 0.42,
+            "attackS": 0.08,
+            "gain": 0.3,
+            "filter": { "type": "lowpass", "freq": 520 }
+          },
+          {
+            "wave": "triangle",
+            "freq": 410,
+            "freqEnd": 455,
+            "durationS": 0.4,
+            "attackS": 0.09,
+            "gain": 0.1
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.44,
+            "attackS": 0.08,
+            "gain": 0.42,
+            "filter": {
+              "type": "bandpass",
+              "freq": 340,
+              "freqEnd": 420,
+              "q": 1.1
+            }
+          }
+        ],
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 98,
+            "freqEnd": 90,
+            "durationS": 0.42,
+            "attackS": 0.08,
+            "gain": 0.3,
+            "filter": { "type": "lowpass", "freq": 480 }
+          },
+          {
+            "wave": "triangle",
+            "freq": 440,
+            "freqEnd": 405,
+            "durationS": 0.4,
+            "attackS": 0.09,
+            "gain": 0.1
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.44,
+            "attackS": 0.08,
+            "gain": 0.42,
+            "filter": {
+              "type": "bandpass",
+              "freq": 390,
+              "freqEnd": 310,
+              "q": 1.1
+            }
+          }
+        ]
+      ]
+    },
+    "turretBrake": {
+      "volume": 0.5,
+      "pitch": [0.95, 1.06],
+      "cooldownS": 0.2,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 430,
+            "freqEnd": 130,
+            "durationS": 0.22,
+            "attackS": 0.01,
+            "gain": 0.22
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.2,
+            "attackS": 0.01,
+            "gain": 0.4,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800,
+              "q": 2.4
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 96,
+            "freqEnd": 50,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "gain": 0.7,
+            "delayS": 0.16
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.003,
+            "gain": 0.4,
+            "delayS": 0.17,
+            "filter": { "type": "bandpass", "freq": 900, "freqEnd": 420 }
+          }
+        ]
+      ]
+    },
     "enemyStep": {
       "volume": 0.7,
       "pitch": [0.9, 1.1],
@@ -9108,6 +9225,16 @@
     {
       "event": "enemy_footstep",
       "sound": "enemyStep"
+    },
+    {
+      "event": "enemy_drive",
+      "when": { "kind": "roll" },
+      "sound": "turretRoll"
+    },
+    {
+      "event": "enemy_drive",
+      "when": { "kind": "brake" },
+      "sound": "turretBrake"
     },
     {
       "event": "health_changed",

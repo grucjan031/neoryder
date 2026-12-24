@@ -263,6 +263,8 @@ export const levelSchema = z
         spawnPoints: wavesSchema.shape.spawnPoints,
         spawnHeightM: z.number().finite().optional(),
         deployment: z.record(id, z.array(vec3Schema).nonempty()).optional(),
+        /** Wieżyczki na stałych stanowiskach z `deployment`: nie jeżdżą, a przed walką stoją uśpione. */
+        mounted: z.array(id).nonempty().optional(),
         after: dependency.optional(),
         reinforcementFor: id.optional(),
         repeatUntil: id.optional(),
@@ -317,6 +319,14 @@ export const levelSchema = z
         });
     };
     checkUnique(level.objectiveOrder, 'objectiveOrder');
+    for (const encounter of level.encounters)
+      for (const enemy of encounter.mounted ?? [])
+        if (!encounter.deployment?.[enemy])
+          ctx.addIssue({
+            code: 'custom',
+            path: ['encounters', encounter.id, 'mounted'],
+            message: `Stałe stanowisko wymaga deployment.${enemy}.`,
+          });
     for (const encounter of level.encounters) {
       const spawn = encounter.liftSpawn;
       if (spawn && !level.elevators?.some((c) => c.open && c.id === spawn.id))

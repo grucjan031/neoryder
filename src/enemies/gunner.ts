@@ -22,6 +22,7 @@ import { clearWorld } from './tactics';
 import { attackRate } from './supportAura';
 import { DecoyMaster } from './decoys';
 import { snapshotOf } from './cloak';
+import { WheelDrive } from './wheelDrive';
 import { validLanding } from './blink';
 import type { OrdnanceTarget } from './ordnance';
 import type {
@@ -98,6 +99,8 @@ export class Gunner implements Enemy {
   /** B-Z20: bariera Bastionu (z emiterem) i laser oznaczający Znacznika. */
   private readonly bastion?: Bastion;
   private readonly marker?: MarkTracker;
+  /** Podwozie wieżyczki jezdnej. */
+  protected readonly wheels?: WheelDrive;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -160,6 +163,15 @@ export class Gunner implements Enemy {
       position,
       definition,
     );
+    if (definition.drive)
+      this.wheels = new WheelDrive(
+        this.id,
+        ctx,
+        deps,
+        this.body,
+        ctx.rng.fork('drive'),
+        definition,
+      );
     this.current = {
       position: { ...position },
       yaw: 0,
@@ -179,6 +191,7 @@ export class Gunner implements Enemy {
         const directionLength = Math.hypot(dir.x, dir.z);
         if (
           definition.stationary ||
+          definition.drive ||
           user !== target?.id ||
           this.current.controlled ||
           !['aim', 'reposition', 'cooldown'].includes(this.current.state) ||
@@ -956,8 +969,9 @@ export class Gunner implements Enemy {
       dz = target.z - origin.z;
     const spread = (this.ranged.spreadDeg * Math.PI) / 180;
     const yaw =
-      (this.definition.stationary ? this.current.yaw : Math.atan2(dx, dz)) +
-      this.rng.float(-spread, spread);
+      (this.definition.kind === 'turret'
+        ? this.current.yaw
+        : Math.atan2(dx, dz)) + this.rng.float(-spread, spread);
     const pitch =
       Math.atan2(dy, Math.hypot(dx, dz)) + this.rng.float(-spread, spread);
     this.current.shotTimeS = 0;
@@ -1307,6 +1321,7 @@ export class Gunner implements Enemy {
       target &&
       !los &&
       !this.definition.stationary &&
+      !this.wheels &&
       (!this.moveGoal || this.routeToPlayer) &&
       s.state === 'reposition' &&
       !this.coverPhase &&
@@ -1319,6 +1334,8 @@ export class Gunner implements Enemy {
     const busy = this.coverPhase !== null || this.peekS > epsilon;
     const march =
       this.moveGoal &&
+      // Wieżyczka jezdna kończy przerwę po serii, zanim ruszy trasą.
+      !(this.wheels && s.state === 'cooldown') &&
       (!target ||
         (this.routeToPlayer
           ? !busy &&
@@ -1388,7 +1405,9 @@ export class Gunner implements Enemy {
       if (
         s.state === 'reposition' &&
         los &&
-        (d.stationary ? distance <= d.attackRange : engage) &&
+        (d.kind === 'turret'
+          ? distance <= d.attackRange && (this.wheels?.settled ?? true)
+          : engage) &&
         Math.abs(delta) <= turn + epsilon &&
         !jammed &&
         !d.mark &&
@@ -1417,11 +1436,16 @@ export class Gunner implements Enemy {
         this.nextShotS += this.burstInterval();
         if (this.shots >= this.burstCount()) {
           this.transition('cooldown');
+          this.wheels?.relocate();
           this.seekCover(target.position);
         }
       }
     }
     if (d.stationary) return;
+    if (this.wheels) {
+      this.stepWheels(dt, target?.position ?? null, los, distance, march);
+      return;
+    }
     let vx = 0,
       vz = 0;
     // Przy widocznym celu czeka na token tam, gdzie stoi (bez krążenia po slotach wokół gracza).
@@ -1533,6 +1557,43 @@ export class Gunner implements Enemy {
       this.ctx.tuning.enemies,
     );
     this.syncHurtboxes();
+  }
+
+  /** Jazda: podwozie wybiera stanowisko i trasę, głowica w marszu patrzy przed siebie. */
+  private stepWheels(
+    dt: number,
+    target: Vec3 | null,
+    los: boolean,
+    distance: number,
+    march: Vec3 | undefined,
+  ): void {
+    const s = this.current;
+    const route =
+      march ??
+      (target ? (this.routeToPlayer ? this.moveGoal : undefined) : undefined);
+    const movement = this.wheels!.step(dt, {
+      target,
+      los,
+      inRange: distance <= this.definition.attackRange,
+      distance,
+      route: route ?? target,
+      guided: !!route,
+      via: !!route && this.moveGoalFinal === false,
+      hold: s.state === 'aim' || s.state === 'burst' || this.isStunned(),
+      speed: this.stats.get('moveSpeed'),
+      eyeM: this.ranged.muzzle.y,
+    });
+    s.position = movement.position;
+    s.speed = movement.distance / dt;
+    s.distance += movement.distance;
+    s.chassis = this.wheels!.snapshot();
+    if (march)
+      s.yaw = turnToward(
+        s.yaw,
+        s.chassis.yaw,
+        this.definition.turnRateDegS,
+        dt,
+      );
   }
 
   /**

@@ -77,7 +77,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 
 | #   | Wróg                           | Frakcja | Zachowanie                              | Kontra                  | Sylwetka                       | Zakres                              |
 | --- | ------------------------------ | ------- | --------------------------------------- | ----------------------- | ------------------------------ | ----------------------------------- |
-| 38  | Wieżyczka (`turret`) ✓         | Orbis   | stała, seria                            | flanka                  | istn.                          | istn.                               |
+| 38  | Wieżyczka (`turret`) ✓         | Orbis   | jezdna: podjazd, stop, seria            | flanka                  | istn.                          | istn.                               |
 | 39  | Dron (`drone`) ✓               | Orbis   | krąży, serie                            | zestrzelić, EMP         | istn.                          | istn.                               |
 | 40  | Haker (`hacker`) ✓             | Orbis   | zagłusza gracza                         | przerwać celowanie      | nowy kadłub: spodek z talerzem | istn. (nowy model)                  |
 | 41  | Rój mini-dronów ✓              | Orbis   | 6–8 słabych, otaczają                   | EMP, broń z rozrzutem   | małe kule z rotorami           | M (rój)                             |
@@ -85,7 +85,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 43  | Pająk ✓                        | Orbis   | 4 nogi, skacze między osłonami, strzela | strzał w nogi/odwłok    | czworonożny robot              | M (skok)                            |
 | 44  | Mech-strażnik (elita) ✓        | Orbis   | dwunożny, rakiety + karabin             | słaby punkt — chłodnice | 3 m, kokpit                    | M (słaby punkt)                     |
 | 45  | Dron-tarcza (`shieldDrone`) ✓  | Orbis   | wisi przed wrogiem i łapie pociski      | zestrzelić/EMP, flanka  | płaski panel z rotorami        | M (tarcza na innym — wspólne z #33) |
-| 46  | Wieżyczka laserowa ✓           | Helixa  | wiązka ciągła, obraca się wolno         | przebiec pod wiązką     | kopuła z soczewką              | M (wiązka ciągła)                   |
+| 46  | Wieżyczka laserowa ✓           | Helixa  | jezdna, wiązka ciągła, wolny obrót      | przebiec pod wiązką     | kopuła z soczewką              | M (wiązka ciągła)                   |
 
 ## 6. Specjalni i Okazy
 

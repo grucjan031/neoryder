@@ -200,6 +200,8 @@ const STATIC_KEEP = new Set<string>([
   'antenna',
   'turret_head',
   'barrels',
+  'undercarriage',
+  'hull',
 ]);
 const staticKeep = (name: string): boolean =>
   STATIC_KEEP.has(name) || name.startsWith('rotor');

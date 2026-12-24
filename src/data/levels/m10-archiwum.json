@@ -10501,6 +10501,14 @@
     },
     {
       "id": "straz-archiwum",
+      "deployment": {
+        "turret": [
+          { "x": 146, "y": 4, "z": -4 },
+          { "x": 146, "y": 4, "z": 4 },
+          { "x": 141.5, "y": 4, "z": 0 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": {

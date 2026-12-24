@@ -9,7 +9,8 @@ import type { BufferGeometry, Object3D } from 'three';
 import { getMaterial } from '../render/materials';
 import { AimLaser } from './aimLaser';
 import { loadEnemyModel } from './enemyView';
-import type { Enemy } from './types';
+import { RoverChassis } from './roverChassis';
+import type { EnemyVisual } from './types';
 
 /** Czysto wizualne: pulsowanie oka przy celowaniu i odrzut luf po strzale. */
 const EYE_PULSE_HZ = 5;
@@ -23,7 +24,7 @@ type Kind = 'enemy' | 'enemyDark' | 'enemyGlow';
  * Wieżyczka: model GLB z `definition.model` (węzły `turret_head`, `barrels`, `eye`), a do czasu
  * wczytania i bez modelu — bryła zastępcza z prymitywów: ośmiokątny cokół na trzech wspornikach,
  * kolumna z pierścieniem światła i obrotowa głowica z dwiema lufami, osłonami i okiem czujnika.
- * Wymiary z `body` i `muzzle` w danych.
+ * Wymiary z `body` i `muzzle` w danych. Wieżyczka jezdna (`drive`) stawia głowicę na podwoziu z modelu.
  */
 export class TurretView {
   readonly root = new Group();
@@ -38,10 +39,11 @@ export class TurretView {
   /** Tylko geometrie bryły zastępczej; model GLB dzieli geometrie z szablonem. */
   private readonly geometries: BufferGeometry[] = [];
   private readonly laser: AimLaser;
+  private chassis: RoverChassis | null = null;
   private disposed = false;
 
   constructor(
-    private readonly enemy: Enemy,
+    private readonly enemy: EnemyVisual,
     loadModels = true,
   ) {
     const body = enemy.definition.body!;
@@ -218,13 +220,20 @@ export class TurretView {
     const barrels = head?.getObjectByName('barrels');
     const eye = head?.getObjectByName('eye');
     if (!head || !barrels || !eye) return;
+    const drive = this.enemy.definition.drive;
+    const chassis = drive ? RoverChassis.from(model, drive.wheelRadiusM) : null;
+    if (drive && !chassis) return;
     model.remove(head);
     // Tylko bryła zastępcza: `createEnemyView` dopina do `root` znacznik egzekucji.
     this.placeholder.removeFromParent();
     this.housing.removeFromParent();
     for (const geometry of this.geometries) geometry.dispose();
     this.geometries.length = 0;
-    this.root.add(model);
+    if (chassis) {
+      this.chassis = chassis;
+      this.root.add(chassis.root);
+      chassis.headMount.add(this.head);
+    } else this.root.add(model);
     this.head.add(head);
     this.barrels = barrels;
     this.eye = eye;
@@ -239,7 +248,10 @@ export class TurretView {
       a.position.z + (b.position.z - a.position.z) * t,
     );
     const delta = Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw));
-    this.head.rotation.y = a.yaw + delta * t;
+    const yaw = a.yaw + delta * t;
+    if (this.chassis && b.chassis)
+      this.chassis.render(a.chassis ?? b.chassis, b.chassis, t, this.head, yaw);
+    else this.head.rotation.y = yaw;
     this.root.visible = b.state !== 'dead' && !this.enemy.removed;
     const pulse =
       b.state === 'aim'
@@ -248,6 +260,7 @@ export class TurretView {
             (1 + Math.sin(b.stateTimeS * EYE_PULSE_HZ * Math.PI * 2))
         : 1;
     this.eye.scale.setScalar(pulse);
+    this.eye.visible = !this.enemy.dormant;
     const shot = b.shotTimeS;
     this.barrels.position.z =
       shot !== undefined ? -RECOIL_M * Math.max(0, 1 - shot / RECOIL_S) : 0;

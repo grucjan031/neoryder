@@ -186,3 +186,41 @@ test('mobilny HUD misji liniowej rozdziela cel, kierunek i radio od mocy', async
   await expect(page.locator('.run-hud__credits')).toBeHidden();
   await expect(page.locator('.run-hud__implants')).toBeHidden();
 });
+
+test('minimapa: widoczna w pokoju, wyłączana w ustawieniach, nieobecna w kryjówce', async ({
+  page,
+}) => {
+  const ticks = () => page.evaluate(() => window.__neoryder?.tick() ?? 0);
+  await page.goto('/?scene=room-test&debug=1&fx=lite');
+  await expect.poll(ticks, { timeout: LOAD_TIMEOUT }).toBeGreaterThan(0);
+  const map = page.locator('.minimap');
+  await expect(map).toBeVisible();
+  // Płótno nie jest puste: rzut i znaki zostały narysowane.
+  expect(
+    await map.locator('canvas').evaluate((node) => {
+      const canvas = node as HTMLCanvasElement;
+      const { data } = canvas
+        .getContext('2d')!
+        .getImageData(0, 0, canvas.width, canvas.height);
+      const colors = new Set<number>();
+      for (let i = 0; i < data.length; i += 4)
+        colors.add((data[i]! << 16) | (data[i + 1]! << 8) | data[i + 2]!);
+      return colors.size;
+    }),
+  ).toBeGreaterThan(8);
+  await page.keyboard.press('Escape');
+  await page
+    .getByRole('dialog', { name: 'Pauza', exact: true })
+    .getByRole('button', { name: 'Ustawienia', exact: true })
+    .click();
+  const settings = page.getByRole('dialog', {
+    name: 'Ustawienia',
+    exact: true,
+  });
+  await settings.getByRole('tab', { name: 'Rozgrywka' }).click();
+  await settings.getByRole('switch', { name: 'Minimapa', exact: true }).click();
+  await expect(map).toBeHidden();
+  await page.goto('/?scene=hub&debug=1&fx=lite');
+  await expect.poll(ticks, { timeout: LOAD_TIMEOUT }).toBeGreaterThan(0);
+  await expect(page.locator('.minimap')).toHaveCount(0);
+});

@@ -86,14 +86,14 @@ są istniejącymi zasobami; nie wprowadzono nowych modeli.
 
 Nowe pola:
 
-| Pole                 | Format i znaczenie                                                                              |
-| -------------------- | ----------------------------------------------------------------------------------------------- |
-| `objectiveOrder`     | Id celów misji w kolejności wykonania, każdy dokładnie raz.                                     |
-| `objectivePositions` | Słownik id → `{x,y,z}`; także jawna pozycja modułu Helixa.                                      |
-| `sections`           | `{id,name,zone,radio?}`; radio jest istniejącym wyzwalaczem z danych misji.                     |
-| `encounters`         | `{id,zone,wave,spawnPoints,after?,reinforcementFor?,bossFor?}`; fala wskazuje `src/data/waves`. |
-| `checkpoints`        | `{id,position,yawDeg,zone,after?}`; pierwszy jest punktem startowym.                            |
-| `gates`              | `{id,block,after,closedDuring?}`; collider i siatka bloku znikają razem.                        |
+| Pole                 | Format i znaczenie                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `objectiveOrder`     | Id celów misji w kolejności wykonania, każdy dokładnie raz.                                                          |
+| `objectivePositions` | Słownik id → `{x,y,z}`; także jawna pozycja modułu Helixa.                                                           |
+| `sections`           | `{id,name,zone,radio?}`; radio jest istniejącym wyzwalaczem z danych misji.                                          |
+| `encounters`         | `{id,zone,wave,spawnPoints,after?,reinforcementFor?,bossFor?,deployment?,mounted?}`; fala wskazuje `src/data/waves`. |
+| `checkpoints`        | `{id,position,yawDeg,zone,after?}`; pierwszy jest punktem startowym.                                                 |
+| `gates`              | `{id,block,after,closedDuring?}`; collider i siatka bloku znikają razem.                                             |
 
 `zone` to `{kind:"box",position,size}` (pełne wymiary) lub
 `{kind:"sphere",position,radiusM}`. Strefy uwzględniają wysokość. `after` ma
@@ -124,6 +124,8 @@ wejściowej do rampy zejściowej.
 `LevelRuntime` nie importuje renderu ani DOM. Wyzwala spotkanie raz, sprawdza
 zależności i wyznacza otwarte bramy. Host tworzy WaveDirector ze strumieniem
 `Rng(seed).fork('encounter:<id>')`; każde spotkanie ma własne punkty spawnu.
+Punkt fali jest losowany spośród tych poza wzrokiem gracza. `mounted` wymienia wieżyczki stojące na stałych
+stanowiskach z `deployment`; od wczytania poziomu stoją tam uśpione (`docs/systems/enemies.md`, „Wieżyczki jezdne”).
 Wrogowie powstają tylko dla aktywnych spotkań; limit żywych każdego spotkania
 to `min(maxAlive fali, tuning.level.maxAlive)` (12), liczony per `WaveDirector`
 (niezależnie dla każdego aktywnego spotkania), a `RoomScene` dodatkowo odrzuca

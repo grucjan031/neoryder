@@ -266,6 +266,7 @@ export class SettingsScreen {
     switch (this.tab) {
       case 'gameplay':
         settings.fov = base.fov;
+        settings.minimap = base.minimap;
         break;
       case 'graphics':
         settings.quality = base.quality;
@@ -331,6 +332,34 @@ export class SettingsScreen {
         SETTINGS_RANGES.fov.min,
         SETTINGS_RANGES.fov.max,
         1,
+      );
+      this.toggleRow(
+        text.minimap,
+        text.minimapHint,
+        s.minimap.enabled,
+        (value) => {
+          s.minimap.enabled = value;
+        },
+      );
+      this.selectRow({
+        title: text.minimapSize,
+        value: s.minimap.size,
+        options: (['small', 'medium', 'large'] as const).map((value) => ({
+          value,
+          label: text.minimapSizes[value],
+        })),
+        onChange: (value) => {
+          s.minimap.size = value;
+          this.persist();
+        },
+      });
+      this.toggleRow(
+        text.minimapRotate,
+        text.minimapRotateHint,
+        s.minimap.rotate,
+        (value) => {
+          s.minimap.rotate = value;
+        },
       );
     } else if (tab === 'graphics') {
       this.selectRow({

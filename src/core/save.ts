@@ -802,6 +802,19 @@ const accessibilitySchema = z.object({
 });
 const defaultAccessibility = () => accessibilitySchema.parse({});
 
+export const minimapSettingsSchema = z.object({
+  enabled: z.boolean().catch(true),
+  size: z.enum(['small', 'medium', 'large']).catch('medium'),
+  /** true = góra tarczy to kierunek patrzenia, false = stała północ. */
+  rotate: z.boolean().catch(true),
+});
+export type MinimapSettings = z.infer<typeof minimapSettingsSchema>;
+export const defaultMinimap = (): MinimapSettings => ({
+  enabled: true,
+  size: 'medium',
+  rotate: true,
+});
+
 export interface Settings {
   accessibility: z.infer<typeof accessibilitySchema>;
   lastDistrict?: 'kurogane' | 'bulwar';
@@ -825,6 +838,7 @@ export interface Settings {
   cameraTilt: boolean;
   autoReplay?: boolean;
   missionHints: boolean;
+  minimap: MinimapSettings;
   seenMissionHints: Record<string, string[]>;
   quality: 'low' | 'medium' | 'high';
   bindings: import('./input').BindingOverrides;
@@ -895,6 +909,7 @@ export const settingsSchema = z.object({
   flashes: z.boolean().catch(true),
   cameraTilt: z.boolean().catch(true),
   missionHints: z.boolean().catch(true),
+  minimap: minimapSettingsSchema.catch(defaultMinimap),
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
   gamepad: gamepadSettingsSchema,
@@ -928,6 +943,7 @@ export const defaultSettings = (): Settings => ({
   cameraTilt: true,
   autoReplay: true,
   missionHints: true,
+  minimap: defaultMinimap(),
   seenMissionHints: {},
   quality: 'medium',
   bindings: {},

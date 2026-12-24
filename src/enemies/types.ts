@@ -120,6 +120,8 @@ export interface EnemySnapshot {
   cloak?: CloakSnapshot;
   /** B-Z18: stan maszyn (wiązka wieżyczki laserowej, chłodnice Mecha, kule roju); brak u pozostałych. */
   machine?: MachineSnapshot;
+  /** Podwozie wieżyczki jezdnej; brak u pozostałych. */
+  chassis?: ChassisSnapshot;
   /** B-Z19: stożek ognia Miotacza i sieć Łapacza (zapowiedź, lot); brak u pozostałych. */
   reach?: ReachSnapshot;
   /** B-Z20: bariera Bastionu, laser Znacznika, strefa Zagłuszacza, zbiornik Pochłaniacza; brak u pozostałych. */
@@ -214,6 +216,18 @@ export interface SupportSnapshot {
   /** Dron-tarcza: przypisany sojusznik (albo null) i czy jest wyłączony przez EMP. */
   screen?: { anchor: EntityId | null; off: boolean };
 }
+/**
+ * Podwozie wieżyczki jezdnej: `yaw` niezależny od głowicy, `pitch` przechył zawieszenia (rad, dodatni = nos
+ * w dół), `grade` nachylenie podłoża (rad, dodatnie = przód wyżej), `left`/`right` droga kół każdej strony (m).
+ */
+export interface ChassisSnapshot {
+  yaw: number;
+  pitch: number;
+  grade: number;
+  left: number;
+  right: number;
+  speed: number;
+}
 export interface EnemyCarry {
   speedMultiplier: number;
   defendRangeM: number;
@@ -240,6 +254,11 @@ export interface Enemy {
   step(dt: number): void;
   dispose(): void;
 }
+/** To, czego widok maszyny potrzebuje z wroga; `dormant` — stanowisko jeszcze bez zasilania (zgaszone oko). */
+export type EnemyVisual = Pick<
+  Enemy,
+  'definition' | 'previous' | 'current' | 'removed'
+> & { readonly dormant?: boolean };
 /** Widok sojusznika dla wroga wspierającego (leczenie): bez dostępu do samego obiektu wroga. */
 export interface AllyView {
   id: EntityId;
@@ -313,6 +332,8 @@ export interface EnemyDependencies {
   swarm?: import('./swarm').SwarmCoordinator;
   /** B-Z14: ładunki strzelców (granat, moździerz, rakieta, mina); dostarcza EnemyManager. */
   ordnance?: import('./ordnance').OrdnanceSystem;
+  /** Stanowisko stałe: wieżyczka jezdna powstaje bez podwozia (misje, maszty, szyny). */
+  mounted?: boolean;
   /** F4-05: modyfikatory Poziomu zagrożenia nakładane na Stats przy konstrukcji wroga (przed utworzeniem Health). */
   spawnModifiers?: readonly StatModifier[];
 }

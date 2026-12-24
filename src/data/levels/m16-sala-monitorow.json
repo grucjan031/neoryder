@@ -6505,6 +6505,7 @@
     },
     {
       "id": "alarm-korytarz",
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": { "x": 84, "y": 6, "z": 0 },
@@ -6517,10 +6518,16 @@
         { "x": 134, "y": 10.08, "z": 1.2 }
       ],
       "after": { "kind": "alarm", "id": "hala" },
-      "deployment": { "turret": [{ "x": 125.5, "y": 10.08, "z": -2.1 }] }
+      "deployment": {
+        "turret": [
+          { "x": 125.5, "y": 10.08, "z": -2.1 },
+          { "x": 125.5, "y": 10.08, "z": 1.8 }
+        ]
+      }
     },
     {
       "id": "alarm-korytarz-przedpole",
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": { "x": 84, "y": 6, "z": 0 },
@@ -6533,7 +6540,12 @@
         { "x": 134, "y": 10.08, "z": 1.2 }
       ],
       "after": { "kind": "alarm", "id": "przedpole" },
-      "deployment": { "turret": [{ "x": 125.5, "y": 10.08, "z": -2.1 }] }
+      "deployment": {
+        "turret": [
+          { "x": 125.5, "y": 10.08, "z": 1.8 },
+          { "x": 125.5, "y": 10.08, "z": -2.1 }
+        ]
+      }
     },
     {
       "id": "ochrona-sali-1",

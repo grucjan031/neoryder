@@ -39,6 +39,7 @@ export const SFX_EVENTS = [
   'dash_used',
   'enemy_telegraph',
   'enemy_footstep',
+  'enemy_drive',
   'wave_started',
   'wave_cleared',
 ] as const;
@@ -132,6 +133,8 @@ const whenSchema = z
         'boat',
         'guitar',
         'bell',
+        'roll',
+        'brake',
       ])
       .optional(),
     channel: z.enum(['radio', 'squad', 'local']).optional(),

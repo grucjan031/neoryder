@@ -58,7 +58,12 @@ import type {
   MissionDefinition,
   MissionObjective,
 } from '../world/missionSchema';
-import { selectWaveSpawn, spawnOcclusion } from '../world/arenaSpawns';
+import {
+  outOfView,
+  pickHiddenSpawn,
+  selectWaveSpawn,
+  spawnOcclusion,
+} from '../world/arenaSpawns';
 import { worldEnvelope } from '../render/horizon';
 import { weatherDefinitions } from '../render/weatherSchema';
 import { SceneAtmosphere } from '../render/sceneAtmosphere';
@@ -119,7 +124,7 @@ import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
-import { hashSeed } from '../core/rng';
+import { hashSeed, type Rng } from '../core/rng';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
@@ -158,7 +163,7 @@ import {
 import { cloneRoomModel } from './roomModels';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { Boss } from '../enemies/boss';
-import { EnemyManager } from '../enemies/manager';
+import { EnemyManager, type SpawnOptions } from '../enemies/manager';
 import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
@@ -215,6 +220,8 @@ import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { Hud } from '../ui/hud';
 import type { HudLoadout } from '../ui/hud';
+import { Minimap, type AddMark } from '../ui/minimap';
+import { addSummonMarks, addUnitMarks, openGoals } from '../ui/minimapMarks';
 import { DebrisSystem } from '../vfx/debris';
 import { DebrisRenderer } from '../vfx/debrisRenderer';
 import { EnemyShatter } from '../vfx/enemyShatter';
@@ -392,7 +399,7 @@ export class RoomScene implements Scene {
   private readonly loadModels: boolean;
   private readonly levelGates = new Map<
     string,
-    { mesh: Mesh; collider: Collider }
+    { mesh: Mesh; collider: Collider; size: Vec3 }
   >();
   private readonly doors = new Map<
     string,
@@ -407,6 +414,8 @@ export class RoomScene implements Scene {
   /** Sparowane ciosy wręcz gracza (zapytanie debug `meleeParries`, e2e). */
   private meleeParries = 0;
   private hud?: Hud;
+  private minimap?: Minimap;
+  private minimapAlpha = 1;
   private debris!: DebrisSystem;
   private debrisView!: DebrisRenderer;
   private shatter!: EnemyShatter;
@@ -1108,6 +1117,15 @@ export class RoomScene implements Scene {
               },
             }),
       });
+    if (typeof document !== 'undefined')
+      this.minimap = new Minimap(
+        {
+          layout: this.layout,
+          marks: (add) => this.minimapMarks(add),
+          gates: () => this.closedLevelGates(),
+        },
+        ctx.tuning,
+      );
     this.player.stamina.set(this.player.stamina.max);
     this.energy = new PlayerEnergy(
       playerId,
@@ -1260,7 +1278,7 @@ export class RoomScene implements Scene {
       {
         spawn: (enemy, position) => this.spawnEnemy(enemy, position),
         playerPosition: () => this.player.getState().position,
-        selectSpawn: this.navigation ? this.selectWavePoint : undefined,
+        selectSpawn: this.selectWavePoint,
       },
       ctx.bus,
       ctx.rng.fork('waves'),
@@ -1408,11 +1426,16 @@ export class RoomScene implements Scene {
         if (!origin) continue;
         for (let i = 0; i < guard.count; i++) {
           const angle = Math.PI / 2 + (i * Math.PI * 2) / guard.count;
-          this.spawnEnemy(guard.enemy, {
-            x: origin.x + Math.cos(angle) * guard.radiusM,
-            y: origin.y,
-            z: origin.z + Math.sin(angle) * guard.radiusM,
-          });
+          this.spawnEnemy(
+            guard.enemy,
+            {
+              x: origin.x + Math.cos(angle) * guard.radiusM,
+              y: origin.y,
+              z: origin.z + Math.sin(angle) * guard.radiusM,
+            },
+            undefined,
+            guard.mounted ? { mounted: true } : undefined,
+          );
         }
       }
     }
@@ -1963,48 +1986,56 @@ export class RoomScene implements Scene {
     });
   }
 
+  /** Czy wróg postawiony w punkcie nie wyrośnie na oczach gracza (poza kadrem albo za przeszkodą). */
+  private spawnHidden(): (point: Vec3) => boolean {
+    const player = this.player.getState();
+    const { origin, dir } = this.aim();
+    const { camera, tuning } = this.ctx;
+    return outOfView(
+      {
+        origin,
+        dir,
+        yaw: player.yaw,
+        pitch: player.pitch,
+        fovDeg: camera?.fov ?? tuning.camera.fov,
+        aspect: camera?.aspect ?? 1,
+      },
+      tuning.arena.waveSpawnSightHeightM,
+      (o, d, length) => this.castWall(o, d, length),
+    );
+  }
+
+  /** Punkt spawnu bez nawigacji (misje): z dala od gracza i, jeśli się da, poza jego wzrokiem. */
+  selectHiddenSpawn(
+    points: readonly Vec3[],
+    minM: number,
+    rng: Rng,
+  ): Vec3 | null {
+    return pickHiddenSpawn(
+      points,
+      this.player.getState().position,
+      minM,
+      this.spawnHidden(),
+      rng,
+    );
+  }
+
   private readonly selectWavePoint: NonNullable<
     WaveDirectorDeps['selectSpawn']
   > = (points, minM, rng) => {
+    const spawns = points.map((p) => ({
+      ...p,
+      y: p.y ?? this.layout.playerSpawn.y,
+    }));
+    if (!this.navigation) return this.selectHiddenSpawn(spawns, minM, rng);
     const player = this.player.getState();
-    const feet = {
-      ...player.position,
-      y: player.position.y - player.height / 2,
-    };
-    const { origin, dir } = this.aim();
-    const camera = this.ctx.camera;
-    const vertical = Math.tan(
-      ((camera?.fov ?? this.ctx.tuning.camera.fov) * Math.PI) / 360,
-    );
-    const horizontal = vertical * (camera?.aspect ?? 1);
-    const sightHeight = this.ctx.tuning.arena.waveSpawnSightHeightM;
-    const occluded = spawnOcclusion(origin, sightHeight, (o, d, length) =>
-      this.castWall(o, d, length),
-    );
-    const sinYaw = Math.sin(player.yaw),
-      cosYaw = Math.cos(player.yaw);
     return selectWaveSpawn(
-      points.map((p) => ({ ...p, y: p.y ?? this.layout.playerSpawn.y })),
-      feet,
+      spawns,
+      { ...player.position, y: player.position.y - player.height / 2 },
       minM,
       this.ctx.tuning.arena.waveSpawnMaxDistanceM,
-      this.navigation!,
-      (p) => {
-        const dx = p.x - origin.x,
-          dy = p.y + sightHeight - origin.y,
-          dz = p.z - origin.z;
-        const depth = dx * dir.x + dy * dir.y + dz * dir.z;
-        const right = dx * cosYaw - dz * sinYaw;
-        const up =
-          dy * Math.cos(player.pitch) +
-          (dx * sinYaw + dz * cosYaw) * Math.sin(player.pitch);
-        return (
-          depth <= 0 ||
-          Math.abs(right) > depth * horizontal ||
-          Math.abs(up) > depth * vertical ||
-          occluded(p)
-        );
-      },
+      this.navigation,
+      this.spawnHidden(),
       rng,
     );
   };
@@ -2027,6 +2058,7 @@ export class RoomScene implements Scene {
     kind: string,
     position: Vec3,
     stealth?: StealthSpawn,
+    options?: SpawnOptions,
   ): EntityId | null {
     if (
       this.aliveEnemies() >=
@@ -2038,7 +2070,7 @@ export class RoomScene implements Scene {
       if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies)
         return null;
     }
-    return this.manager.spawn(kind, position, stealth).id;
+    return this.manager.spawn(kind, position, stealth, options).id;
   }
 
   private spawnBoss(enemyId: string): void {
@@ -2983,6 +3015,7 @@ export class RoomScene implements Scene {
       camera.rotation.copy(cameraOverride.rotation);
     }
     this.hud?.setViewYaw(pose.yaw);
+    this.renderMinimap(playerState, pose.yaw, alpha, !cameraOverride);
     if (Math.abs(camera.fov - pose.fov) > 1e-3) {
       camera.fov = pose.fov;
       camera.updateProjectionMatrix();
@@ -3010,6 +3043,63 @@ export class RoomScene implements Scene {
     this.lightningView.render(powers, camera);
     this.spellFx.render(powers, alpha, frameDt, camera);
     this.grabBeam?.render(grab?.beam ?? null, alpha, camera);
+  }
+
+  private renderMinimap(
+    state: PlayerState,
+    yaw: number,
+    alpha: number,
+    ownView: boolean,
+  ): void {
+    if (!this.minimap) return;
+    this.minimapAlpha = alpha;
+    const eye = this.previous.position;
+    this.minimap.render(
+      {
+        x: eye.x + (state.position.x - eye.x) * alpha,
+        y: state.position.y - state.height / 2,
+        z: eye.z + (state.position.z - eye.z) * alpha,
+        yaw,
+      },
+      ownView && this.state === 'playing',
+    );
+  }
+
+  private minimapMarks(add: AddMark): void {
+    addUnitMarks(add, this.manager, this.squad, this.minimapAlpha);
+    addSummonMarks(add, this.powers.all, this.minimapAlpha);
+    for (const position of this.minimapGoals()) add('goal', position);
+    if (this.cleared)
+      for (const door of this.layout.doors)
+        if (door.role === 'exit')
+          add('exit', {
+            ...door.position,
+            y: door.position.y - door.size.y / 2,
+          });
+  }
+
+  /** Cele na minimapie; misja liniowa podstawia pozycje z poziomu. */
+  minimapGoalSource?: () => Iterable<Vec3>;
+  private minimapGoals(): Iterable<Vec3> {
+    if (this.minimapGoalSource) return this.minimapGoalSource();
+    if (this.conquest)
+      return this.conquest.points
+        .filter((point) => point.owner !== 'player')
+        .map((point) => point.position);
+    if (this.heist)
+      return [
+        this.heist.state === 'player'
+          ? this.heist.definition.extraction
+          : this.heist.position,
+      ];
+    const model = this.assault?.stations ?? this.mission;
+    return model ? openGoals(model) : [];
+  }
+
+  private *closedLevelGates(): Iterable<{ position: Vec3; size: Vec3 }> {
+    for (const gate of this.levelGates.values())
+      if (gate.mesh.visible)
+        yield { position: gate.mesh.position, size: gate.size };
   }
 
   // ----------------------------------------------------------------- śmierć i reset
@@ -3225,7 +3315,7 @@ export class RoomScene implements Scene {
           .setTranslation(position.x, position.y, position.z)
           .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
       );
-      gate = { mesh, collider };
+      gate = { mesh, collider, size };
       this.levelGates.set(id, gate);
     }
     gate.mesh.visible = !open;
@@ -3443,13 +3533,14 @@ export class RoomScene implements Scene {
     modifiers: readonly import('../core/stats').StatModifier[] = [],
     healthFraction = 1,
     stealth?: StealthSpawn,
+    options?: SpawnOptions,
   ): EntityId | null {
     this.manager.setSpawnModifiers([
       ...this.baseSpawnModifiers(),
       ...modifiers,
     ]);
     try {
-      const id = this.spawnEnemy(kind, position, stealth);
+      const id = this.spawnEnemy(kind, position, stealth, options);
       // Gniazdo roju nie ma własnego zdrowia — mają je dopiero jego kule.
       const health = id === null ? undefined : this.damage.health(id);
       if (id !== null && health) {
@@ -4338,6 +4429,7 @@ export class RoomScene implements Scene {
     this.props?.dispose();
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.minimap?.dispose();
     this.synergies?.dispose();
     this.powers?.reset();
     this.puzzle?.dispose();

@@ -638,7 +638,8 @@ describe('wieżyczka laserowa (#46)', () => {
   it('obrót wiązki ograniczony do sweepDegS, z opóźnieniem za graczem', () => {
     const c = setup({ playerZ: 8 });
     const turret = c.spawn('laserTurret');
-    c.steps(60 * 1.5);
+    for (let i = 0; i < 60 * 6 && turret.current.state !== 'burst'; i++)
+      c.steps();
     expect(turret.current.state).toBe('burst');
     const before = turret.current.yaw;
     c.move(8, 0);

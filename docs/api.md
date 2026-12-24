@@ -313,7 +313,7 @@ Sceny przekazują istniejący `StatusSystem` w `createPowerFromDefinition`.
 Blokada dotyczy nowych aktywacji, nie kończy już działających efektów.
 
 Opcjonalne pola wroga: `stationary`, `hack { hackCooldownS, hackTelegraphS,
-durationS }`, `drone.antenna`. `turret` wymaga `stationary: true`,
+durationS }`, `drone.antenna`. `turret` wymaga `stationary: true` albo `drive`,
 `grabbable: false`, `knockbackResist: 1`, danych strzeleckich i `body`;
 `hacker` wymaga `hack`, `drone` i danych strzeleckich.
 Haker nakłada `jammed` przez `DamageInfo.statuses` po trafieniu wiązką
@@ -3344,6 +3344,25 @@ Dane: opcjonalne `RoomDefinition.mechanisms` (`mechanismSchema`, `src/world/mech
 - Zdarzenia: `mechanism_used { id, by }`, `mechanism_cue { id, cue, point }` (dźwięk), `mechanism_message { text }` (HUD).
 - `HazardSystem` przyjmuje `disabled?(id)`; `Enemy.moveTo?(feet)` przestawia wroga natychmiast.
 - `query('mechanisms')` zwraca `MechanismState[]`.
+
+## Wieżyczki jezdne i minimapa
+
+```ts
+// EnemyDefinition.drive { accelMps2, brakeMps2, turnDegS, trackM, wheelRadiusM, minTargetM, standoffM, relocateM,
+//   settleS, maxStepM, maxSlopeDeg, mountModel } — wyklucza `stationary`; liczby wspólne: tuning.enemies.wheels
+// EnemySnapshot.chassis?: { yaw, pitch, grade, left, right, speed } — tylko widok, debug i testy
+enemy_drive: { id; cue: 'roll' | 'brake'; point };            // src/core/events.ts
+EnemyManager.spawn(id, position, stealth?, { mounted?, yaw? }); // mounted: stałe stanowisko
+// Dane: encounter.mounted?: string[] (wymaga deployment[enemy]), guards[].mounted?: boolean
+MountPosts: place(key, enemyId, position, yaw), remove(key), clear(), render()   // src/enemies/mountPosts.ts
+outOfView(view, sightHeightM, cast) → (point) => boolean;     // src/world/arenaSpawns.ts
+pickHiddenSpawn(points, player, minM, hidden, rng) → Vec3 | null;
+
+// Minimapa: src/ui/minimap.ts, src/ui/minimapMarks.ts, src/world/minimapPlan.ts, src/world/minimapGeometry.ts
+new Minimap({ layout, marks(add), gates?() }, tuning).render({ x, y, z, yaw }, visible);
+RoomScene.minimapGoalSource?: () => Iterable<Vec3>;           // misja liniowa podstawia pozycje celów z poziomu
+Settings.minimap: { enabled: boolean; size: 'small' | 'medium' | 'large'; rotate: boolean };
+```
 
 ## Spelle: poziomy, zakup i świat mocy
 

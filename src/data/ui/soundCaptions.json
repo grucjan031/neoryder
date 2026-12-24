@@ -185,6 +185,12 @@
     "durationMs": 2200,
     "direction": false
   },
+  "turretRoll": {
+    "text": "Jadąca wieżyczka",
+    "priority": 1,
+    "durationMs": 1600,
+    "direction": true
+  },
   "enemyStep": {
     "text": "Kroki przeciwnika",
     "priority": 1,
