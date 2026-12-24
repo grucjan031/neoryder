@@ -563,5 +563,90 @@
     {
       "text": "GREASED YESTERDAY! ...Greased yesterday. It's supposed to run quiet. So am I."
     }
+  ],
+  "guard": [
+    {
+      "text": "Passing through or collecting? There’s a ledger for collecting."
+    },
+    {
+      "text": "I see you. That’s good. It’s worse when I don’t see someone."
+    },
+    {
+      "text": "One of ours. Let through."
+    },
+    {
+      "text": "Morning. Gate’s fine, so am I."
+    },
+    {
+      "text": "Quiet beyond the gate. Too quiet. ...No, just normal quiet."
+    },
+    {
+      "text": "Mind the step. You’d be the fourth one today."
+    },
+    {
+      "text": "Halt. ...Oh, it’s you. Go on. Sleep well."
+    },
+    {
+      "text": "Match step! Kidding. Walk how you like."
+    },
+    {
+      "text": "Platform’s clear. So is Flannel’s rug, but that’s not my doing."
+    },
+    {
+      "text": "Stamp? Never mind, I’ve got your face on permanent file."
+    },
+    {
+      "text": "Going my way? Great. I rarely get company."
+    },
+    {
+      "text": "Don’t block the tunnel. There, like that. Thanks."
+    }
+  ],
+  "built": [
+    {
+      "text": "Oh, they’ve brought it! I said it’d fit against that wall."
+    },
+    {
+      "text": "New. Smells new. Soon it’ll smell of coffee."
+    },
+    {
+      "text": "Thanks, boss! Kurogane thanks you too, it just doesn’t know what for."
+    },
+    {
+      "text": "Dear listeners, we have just grown by one room!"
+    },
+    {
+      "text": "It’s wired up. Don’t touch the red one. There isn’t one, but don’t touch it."
+    },
+    {
+      "text": "I’d put a plant there. And another. All right, three."
+    },
+    {
+      "text": "Hear it purr? That’s the sound of other people’s money."
+    },
+    {
+      "text": "Shiny! Mine! I mean: ours."
+    },
+    {
+      "text": "First flight in an hour. The second when the first gets back."
+    },
+    {
+      "text": "They’re already talking about it upstairs. They don’t know it’s about us."
+    },
+    {
+      "text": "A string from this to that. And from that to the chairman."
+    },
+    {
+      "text": "Nice work. I’d sell it if it weren’t ours."
+    },
+    {
+      "text": "I brought that on my bike. All of it. Don’t ask how."
+    },
+    {
+      "text": "Entered into the books. Stamp, signature, applause."
+    },
+    {
+      "text": "So my round just got longer. Not complaining. Complaining a little."
+    }
   ]
 }

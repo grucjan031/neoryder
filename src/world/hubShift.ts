@@ -25,6 +25,8 @@ const shiftNpcSchema = z
     seat: npcShape.seat,
     lying: npcShape.lying,
     asleep: npcShape.asleep,
+    /** Obejmuje wartę o tej porze (np. zmienniczka, która wieczorem śpi). */
+    rifle: npcShape.rifle,
   })
   .strict();
 
@@ -144,6 +146,9 @@ function shiftNpc(npc: HubNpcDef, def: HubShiftDef): HubNpcDef {
   if (change.seat !== undefined) next.seat = change.seat;
   if (change.lying) next.lying = true;
   if (change.asleep) next.asleep = true;
+  // Zmiana miejsca nie odkłada broni; robi to dopiero krzesło albo prycza.
+  const rifle = change.rifle ?? npc.rifle;
+  if (rifle && !change.seat && !change.lying) next.rifle = rifle;
   return next;
 }
 

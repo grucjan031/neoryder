@@ -5,6 +5,7 @@
   "ally": "Ally unavailable.",
   "unlocked": "Already unlocked.",
   "data": "Not enough NOX.",
+  "hideoutLevel": "Requires hideout level {n}.",
   "purchase": "Buy the item first.",
   "weapon": "weapon",
   "power": "power",

@@ -12,12 +12,17 @@ import {
   MEMORIAL,
   PUMPS,
   SERVER,
+  STORE,
+  DORM,
   buildShell,
 } from './_shell.mjs';
 import { buildForge } from './_forge.mjs';
 import { buildHall } from './_hall.mjs';
 import { buildRooms } from './_rooms.mjs';
 import { buildClinic } from './_clinic.mjs';
+import { buildStore } from './_store.mjs';
+import { buildDorm } from './_dorm.mjs';
+import { buildGuards } from './_guards.mjs';
 import { buildShifts } from './_shifts.mjs';
 import { buildGrime } from './_grime.mjs';
 import { buildLife } from './_life.mjs';
@@ -26,6 +31,7 @@ import { buildTram } from './_tram.mjs';
 import { buildHome } from './_home.mjs';
 import { buildFavors } from './_favors.mjs';
 import { applyCampaign } from './_campaign.mjs';
+import { buildWing, wingEnglish } from './_wing.mjs';
 import { buildHideoutAmbience, buildSoundscape } from './_ambience.mjs';
 
 const L = createLayout();
@@ -34,7 +40,10 @@ buildForge(L);
 buildHall(L);
 buildRooms(L);
 buildClinic(L);
+buildStore(L);
+buildDorm(L);
 buildLife(L);
+buildGuards(L);
 buildCorners(L);
 buildTram(L);
 buildHome(L);
@@ -65,6 +74,8 @@ function lightZones(L) {
     [CLINIC, grow(CLINIC, 1, 0.6, 4, 1)],
     [FORGE, grow(FORGE, 1, 7, 1, 1)],
     [LOCK, grow(LOCK, 14, 8, 1, 1)],
+    [STORE, grow(STORE, 1, 1, 1, 5)],
+    [DORM, grow(DORM, 1, 1, 1, 5)],
   ];
   const hall = { x0: -42, x1: 40, z0: -13.5, z1: 13.5 };
   for (const l of L.lights) {
@@ -88,6 +99,9 @@ async function save(name, data) {
   );
 }
 await save('hideout', layout);
+const expansion = buildWing(layout);
+await save('expansion', expansion);
+await save('../i18n/en/hub/expansion', wingEnglish(expansion));
 await save('hideoutAmbience', buildHideoutAmbience(layout));
 await save('ambience', buildSoundscape());
 await save('shifts', buildShifts());
@@ -105,6 +119,32 @@ if (process.argv.includes('--check')) {
     const { hubLayoutSchema } = await server.ssrLoadModule(
       '/src/world/hubSchema.ts',
     );
+    // Skrzydło sprawdzane w całości: każdy stopień z osobna i komplet.
+    const { applyHubExpansion } = await server.ssrLoadModule(
+      '/src/world/hubExpansion.ts',
+    );
+    const { hideoutUpgrades } = await server.ssrLoadModule(
+      '/src/progression/hideout.ts',
+    );
+    const { facilities } = hideoutUpgrades;
+    const variants = [
+      ...facilities.flatMap(({ id, tiers }) =>
+        tiers.map((_, i) => ({ [id]: i + 1 })),
+      ),
+      Object.fromEntries(facilities.map(({ id, tiers }) => [id, tiers.length])),
+    ];
+    for (const tiers of variants) {
+      const built = applyHubExpansion(layout, { tiers, carry: 0, earned: 0 });
+      const check = hubLayoutSchema.safeParse(built);
+      const label = Object.entries(tiers).map(([id, n]) => `${id} ${n}`);
+      if (check.success) continue;
+      process.exitCode = 1;
+      for (const { path, message } of check.error.issues)
+        console.log(
+          `  [${label.join(', ')}] ${path.join('.')}: ${message.slice(0, 120)} ${JSON.stringify(built[path[0]]?.[path[1]]?.id ?? built[path[0]]?.[path[1]]?.position ?? '')}`,
+        );
+    }
+    console.log(`Skrzydło: ${variants.length} wariantów sprawdzonych`);
     const result = hubLayoutSchema.safeParse(layout);
     if (result.success) console.log('Schemat: OK');
     else {

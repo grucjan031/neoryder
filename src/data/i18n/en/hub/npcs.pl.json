@@ -1588,6 +1588,173 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rygiel",
+      "name": "Bolt",
+      "role": "Storekeeper",
+      "lines": [
+        "Sign here, here and here. No, it is not a formality. I like signatures.",
+        "The rifle is for the rats. And for anyone who says Hela sent them for sugar.",
+        "One tin went missing. One. I know which. I know when. They have until Friday.",
+        "Behind the bars you touch with your eyes only. And you put those back afterwards too.",
+        "Szron has a key, I have a key, and the third one got lost. That is why I stand here instead of sitting.",
+        "Bays one to five. The empty ones hurt. Literally, right here, under the rib.",
+        "We stole the “Do not touch” sign from Kurogane along with the missile. We gave the missile back."
+      ],
+      "reactions": {
+        "firstVisit": ["Halt. I see hands, I see pockets. Fine, you may look."],
+        "victory": ["Full pack or empty? With a full one I let you in faster."],
+        "death": ["I put you down under “returns”. I do not enjoy that column."]
+      }
+    },
+    {
+      "id": "kordon",
+      "name": "Cordon",
+      "role": "Gate guard",
+      "lines": [
+        "Grzesiek guards the gate from the outside. I guard Grzesiek from the inside.",
+        "Muzzle down, finger off the trigger. That is how you stand eight hours and nobody gets hurt.",
+        "Amber band means one of ours. No band means I ask questions.",
+        "Kuba walks past forty times a day. Says good morning every time. I appreciate that.",
+        "Witek wants me on the mat. I say I am on duty. He says after duty. I am always on duty."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "I know the face from the board. You look happier there. Go on in."
+        ],
+        "victory": ["Gate reports: one person, complete, mud on boots."],
+        "death": [
+          "Next time you take someone along. It is not a request, I am no good at requests."
+        ]
+      }
+    },
+    {
+      "id": "zawias",
+      "name": "Hinge",
+      "role": "Forge guard",
+      "lines": [
+        "Behind that gate is the city. In front of it is me. So far that is enough for the city.",
+        "The headset works one way. I hear everyone, nobody hears me. Just like home.",
+        "Mira borrowed my screwdriver. In March. I hold the rifle tighter.",
+        "That cabinet hums in F sharp. Lena says it is called music.",
+        "If the gate shivers, I count to three. If it shivers again, I do not count."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "From the inside everybody looks like one of ours. I will remember you, though."
+        ],
+        "victory": [
+          "Heard on the channel it went well. Then it crackled, so I was guessing."
+        ],
+        "death": ["I called three times. The fourth time Zofia answered."]
+      }
+    },
+    {
+      "id": "flara",
+      "name": "Flare",
+      "role": "Gallery guard",
+      "lines": [
+        "I can see the whole hall from here. I can also see who takes extra bread.",
+        "My sights are on the portal, my eyes on the kids. The portal runs off less often.",
+        "Paweł writes, I watch. He slipped once, I never have. He wrote that down.",
+        "Wraith takes the night, I take the rest. We meet at dawn and say “nothing” to each other.",
+        "The worst part is the quiet between trains. That is when you can hear Bruno whisper."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "I’ve had my eye on you all the way from the platform. Relax, it is a compliment."
+        ],
+        "victory": ["I saw you walking. Straight line. So we won."],
+        "death": [
+          "Everyone looks smaller from up here. Today you most of all. Don’t do that to me."
+        ]
+      }
+    },
+    {
+      "id": "cwiek",
+      "name": "Tack",
+      "role": "Platform patrol",
+      "lines": [
+        "From the punch bag to the bar is a hundred and twenty steps. Back is a hundred and twenty-one. I do not know why.",
+        "I look into the dorm quietly. I count the boots. Boots do not lie.",
+        "The helmet was my grandad’s. He was a fireman. The rifle was not my grandad’s.",
+        "Ola asks if I am after the ticket inspector. I tell her I am on the trail. Do not tell her there isn’t one.",
+        "Go on, I will match your pace. I like it when somebody walks beside me."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "New footsteps on the platform. Noted: light, drifting left."
+        ],
+        "victory": ["Ninety-eight steps from the lock. Good number, good day."],
+        "death": ["I walked the round twice. Once for you."]
+      }
+    },
+    {
+      "id": "flanela",
+      "name": "Flannel",
+      "role": "Dorm keeper",
+      "lines": [
+        "Boots by the door, gun in the locker, worries in the stove. They burn rather well.",
+        "Third bunk from the end is free. Clean sheets. Nearly clean, but made with love.",
+        "Pickaxe snores in two keys. Yesterday Lena asked to record him.",
+        "We have sixteen blankets and more people than that. So I knit when I think. And I think a lot.",
+        "Tea is on the tray. Do not ask what it is made of. It is warm, that is what counts.",
+        "Whoever gets up at night feeds the stove. Whoever doesn’t, sleeps. Those are the house rules."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Come in, come in, there is a draught. Here we talk softly and sit where it is soft."
+        ],
+        "victory": ["In one piece? Turn round. In one piece. Now sleep."],
+        "death": [
+          "I kept your blanket by the stove for three hours. It is still warm. Lie down."
+        ]
+      }
+    },
+    {
+      "id": "pestka",
+      "name": "Pip",
+      "role": "Resident",
+      "lines": [
+        "I read the last page first. If it ends well, then I start.",
+        "The shelf has three books and a tram manual. The manual has the best twists.",
+        "I found somebody’s watch in my locker. It ticks. I don’t know who to tell that it runs late.",
+        "Mist has been asleep since Tuesday. I check whether she’s breathing. She is. I envy her.",
+        "The other half of the sofa is free. The squeaky half."
+      ],
+      "reactions": {
+        "firstVisit": ["Hey. Whisper. That lot only just fell asleep."],
+        "victory": ["You are smiling. So I can move on to the next chapter."],
+        "death": ["I marked the page and waited. Good that you’re here."]
+      }
+    },
+    {
+      "id": "zmora",
+      "name": "Wraith",
+      "role": "Night guard",
+      "lines": [
+        "[Asleep with one hand under the pillow. There is a torch under the pillow. Probably a torch.]",
+        "[Mumbling carriage numbers in her sleep.]"
+      ]
+    },
+    {
+      "id": "kilof",
+      "name": "Pickaxe",
+      "role": "Digger",
+      "lines": [
+        "[Snoring. The bunk frames tremble along with him, in time, like a choir.]",
+        "[He goes quiet for a moment. The whole room holds its breath. He goes on snoring.]"
+      ]
+    },
+    {
+      "id": "mgla",
+      "name": "Mist",
+      "role": "Courier",
+      "lines": [
+        "[Only a hat is visible, and a note: “Wake me when the war is over or when there are pancakes”.]",
+        "[She pulls the blanket up to her nose and turns to the wall.]"
+      ]
     }
   ],
   "conversations": [
@@ -2926,6 +3093,111 @@
         },
         {
           "text": "By. Not in."
+        }
+      ]
+    },
+    {
+      "id": "rygiel_kuba_podpis",
+      "lines": [
+        {
+          "text": "Signature."
+        },
+        {
+          "text": "I signed an hour ago."
+        },
+        {
+          "text": "An hour ago it was a different crate."
+        },
+        {
+          "text": "Same one. I took it out and brought it back."
+        },
+        {
+          "text": "Then that’s two signatures."
+        }
+      ]
+    },
+    {
+      "id": "flanela_pestka_szept",
+      "lines": [
+        {
+          "text": "Reading, or counting his snores?"
+        },
+        {
+          "text": "Both. Two hundred and eleven."
+        },
+        {
+          "text": "Yesterday it was three hundred by now."
+        },
+        {
+          "text": "So he’s getting better."
+        }
+      ]
+    },
+    {
+      "id": "flanela_cwiek_buty",
+      "lines": [
+        {
+          "text": "Tack, boots."
+        },
+        {
+          "text": "I’m on duty."
+        },
+        {
+          "text": "So is the rug."
+        },
+        {
+          "text": "...I’ll stay by the door."
+        }
+      ]
+    },
+    {
+      "id": "kordon_kuba_dzien_dobry",
+      "lines": [
+        {
+          "text": "Morning."
+        },
+        {
+          "text": "Morning. Thirty-seventh time."
+        },
+        {
+          "text": "You’re counting?"
+        },
+        {
+          "text": "I stand here eight hours. I count everything."
+        }
+      ]
+    },
+    {
+      "id": "zawias_mira_srubokret",
+      "lines": [
+        {
+          "text": "That screwdriver with the yellow handle..."
+        },
+        {
+          "text": "What screwdriver?"
+        },
+        {
+          "text": "The one you’re holding."
+        },
+        {
+          "text": "This one’s mine. Since March."
+        }
+      ]
+    },
+    {
+      "id": "flara_pawel_raport",
+      "lines": [
+        {
+          "text": "Report."
+        },
+        {
+          "text": "Nothing."
+        },
+        {
+          "text": "How do I write that?"
+        },
+        {
+          "text": "Briefly."
         }
       ]
     }

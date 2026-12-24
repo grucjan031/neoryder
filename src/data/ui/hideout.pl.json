@@ -1,0 +1,225 @@
+{
+  "panel": {
+    "level": "Poziom kryjówki {level}",
+    "levelMax": "Poziom maksymalny",
+    "toNext": "Do poziomu {level}: {count}",
+    "purchases": {
+      "one": "{n} zakup",
+      "few": "{n} zakupy",
+      "many": "{n} zakupów"
+    },
+    "incomePlay": "Podczas gry",
+    "incomeAway": "Po wyjściu z gry",
+    "perHour": "{n} NOX/h",
+    "bonus": "Premia za poziom: +{n}%",
+    "awayCap": "Po wyjściu kryjówka zarabia połowę, najdłużej przez {h} h.",
+    "earned": "Zabrane Kurogane Arms: {n} NOX",
+    "tier": "Stopień {n}/{max}",
+    "nextTier": "Następny stopień",
+    "adds": "+{n} NOX/h",
+    "buy": "Kup za {n} NOX",
+    "lockLevel": "Wymaga poziomu kryjówki {n}",
+    "lockCost": "Brakuje {n} NOX",
+    "max": "Rozbudowane do końca",
+    "built": "Kupione. Zamknij makietę, a ekipa weźmie się do roboty.",
+    "retry": "Spróbuj ponownie",
+    "saveError": "Nie udało się zapisać zakupu. Spróbuj ponownie."
+  },
+  "report": {
+    "kicker": "RAPORT Z KAMIENNEJ",
+    "title": "Gdy cię nie było",
+    "away": "Poza grą: {time}",
+    "play": "W grze: {time}",
+    "capped": "Kasy pełne: liczymy najwyżej {h} h nieobecności.",
+    "total": "+{n} NOX",
+    "row": "+{n}",
+    "collect": "Zabieram",
+    "toast": "Kryjówka zarobiła {n} NOX",
+    "hours": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "levels": [
+    "Zapomniana stacja",
+    "Melina",
+    "Punkt kontaktowy",
+    "Skrytka",
+    "Siatka",
+    "Baza wypadowa",
+    "Podziemny kombinat",
+    "Cierń Kurogane",
+    "Miasto pod miastem",
+    "Twierdza Kamienna"
+  ],
+  "facilities": {
+    "hackers": {
+      "name": "Grupa hakerska",
+      "role": "Ataki na konta Kurogane Arms",
+      "description": "Trójka od Bajta siada do klawiatur i skubie faktury zbrojeniówki. Po jednym przelewie, żeby księgowi myśleli, że to zaokrąglenia.",
+      "tiers": [
+        {
+          "name": "Pierwsze biurko",
+          "description": "Szpula włamuje się do fakturowni."
+        },
+        {
+          "name": "Druga zmiana",
+          "description": "Drugie stanowisko i ściana starych monitorów."
+        },
+        {
+          "name": "Pełna obsada",
+          "description": "Trzeci haker, własny rdzeń i mapa sieci Kurogane."
+        }
+      ],
+      "report": [
+        "Kurogane Arms zapłaciło za dostawę, która nie istnieje.",
+        "Dyrektor finansowy Kurogane trzeci raz dziś zmienił hasło. Mamy wszystkie trzy.",
+        "Premie zarządu Kurogane poszły na szczytny cel: na nas.",
+        "Bot Kurogane zatwierdził naszą fakturę i życzył miłego dnia."
+      ]
+    },
+    "radio": {
+      "name": "Pirackie radio",
+      "role": "Wpłaty słuchaczy Głosu Kamiennej",
+      "description": "Kabina, mikrofon i antena wyprowadzona szybem. Miasto słucha po cichu, a potem po cichu wpłaca.",
+      "tiers": [
+        {
+          "name": "Kabina",
+          "description": "Tuba nadaje nocne wiadomości, których Kurogane nie puszcza."
+        },
+        {
+          "name": "Reżyserka",
+          "description": "Szafa nadawcza i realizator. Sygnał sięga za rzekę."
+        },
+        {
+          "name": "Głos miasta",
+          "description": "Antena, neon i słuchacze w całej metropolii."
+        }
+      ],
+      "report": [
+        "Słuchacze zrzucili się po audycji o wypadkach w fabryce Kurogane.",
+        "Ktoś z biur Kurogane zamówił piosenkę. Bez podpisu, z napiwkiem.",
+        "Kurogane zagłuszało nas godzinę. Wpłaty wzrosły dwukrotnie.",
+        "Audycja „Co dziś wybuchło” znów ma rekord."
+      ]
+    },
+    "miners": {
+      "name": "Kopalnia NOX",
+      "role": "Koparki na prądzie z sieci Kurogane",
+      "description": "Szafy liczą NOX dzień i noc. Rachunek za prąd przychodzi do Kurogane Arms, bo tam wpięliśmy kabel.",
+      "tiers": [
+        {
+          "name": "Rząd szaf",
+          "description": "Pierwsze koparki i kabel, o który lepiej nie pytać."
+        },
+        {
+          "name": "Chłodzenie",
+          "description": "Drugi rząd, wentylacja i dyżurny z kluczem."
+        },
+        {
+          "name": "Reaktor obliczeń",
+          "description": "Rdzeń pośrodku i zasilanie prosto z podstacji."
+        }
+      ],
+      "report": [
+        "Kurogane Arms znowu przekroczyło plan zużycia prądu. Przykro nam.",
+        "Szafy grzały całą noc. Kot przeniósł się do kopalni.",
+        "Wpadł pełny blok. Koparka numer trzy dostała naklejkę.",
+        "Elektryk Kurogane szuka przecieku. Szuka po złej stronie rzeki."
+      ]
+    },
+    "drones": {
+      "name": "Gniazdo dronów",
+      "role": "Przechwytywanie przesyłek Kurogane",
+      "description": "Małe drony wylatują szybem i wracają z cudzymi paczkami. Kurogane wpisuje je w straty transportowe.",
+      "tiers": [
+        {
+          "name": "Stojak startowy",
+          "description": "Pierwsza para dronów i mechaniczka z lutownicą."
+        },
+        {
+          "name": "Warsztat lotniczy",
+          "description": "Stół napraw, części i operator w goglach."
+        },
+        {
+          "name": "Eskadra",
+          "description": "Drugi stojak i drony w powietrzu nad halą."
+        }
+      ],
+      "report": [
+        "Drony przyniosły skrzynkę celowników i czyjś obiad.",
+        "Konwój Kurogane zgubił trzy paczki na jednym zakręcie.",
+        "Jeden dron wrócił z cudzym numerem bocznym. Zostaje.",
+        "Kurogane wystawiło nagrodę za „stado agresywnych ptaków”."
+      ]
+    },
+    "smugglers": {
+      "name": "Siatka przemytników",
+      "role": "Sprzedaż sprzętu z magazynów Kurogane",
+      "description": "Towar wychodzi z magazynu Kurogane tylnymi drzwiami i wchodzi do nas zachodnią bramą. Resztę załatwia rower.",
+      "tiers": [
+        {
+          "name": "Skrytka",
+          "description": "Pierwsze skrzynie i Garda, która zna każdy zaułek."
+        },
+        {
+          "name": "Punkt przeładunkowy",
+          "description": "Rower towarowy, regał i drugi kurier."
+        },
+        {
+          "name": "Szlak",
+          "description": "Kontenery pod strop i stała linia przez kanał."
+        }
+      ],
+      "report": [
+        "Kurogane odkupiło od nas własne części. Z rabatem.",
+        "Transport przeszedł przez posterunek jako rzepa.",
+        "Strażnik magazynu Kurogane nic nie widział. Dwa razy.",
+        "Skrzynia z napisem „nie przewracać” dotarła do góry nogami. Sprzedana."
+      ]
+    },
+    "intel": {
+      "name": "Giełda sekretów",
+      "role": "Handel tajemnicami Kurogane Arms",
+      "description": "Tablica, sznurki i ludzie, którzy czytają cudzą pocztę zawodowo. Konkurencja Kurogane płaci za każdy szept.",
+      "tiers": [
+        {
+          "name": "Tablica",
+          "description": "Pani Echo łączy pierwsze nazwiska sznurkiem."
+        },
+        {
+          "name": "Stół operacyjny",
+          "description": "Hologram miasta i drugi analityk."
+        },
+        {
+          "name": "Pokój bez okien",
+          "description": "Archiwum zarządu Kurogane i nasłuch na żywo."
+        }
+      ],
+      "report": [
+        "Trzy firmy kupiły tę samą tajemnicę Kurogane. Każda na wyłączność.",
+        "Prezes Kurogane ma drugi telefon. Od dziś mamy go i my.",
+        "Protokół z zebrania zarządu sprzedany, zanim skończyło się zebranie.",
+        "Na tablicy zabrakło sznurka. Dobry tydzień."
+      ]
+    }
+  },
+  "screens": {
+    "target": "KUROGANE ARMS",
+    "taken": "ZABRANE",
+    "rate": "NOX/H",
+    "breach": "WŁAMANIE",
+    "transfer": "PRZELEW",
+    "onAir": "NA ANTENIE",
+    "mining": "BLOK",
+    "flight": "LOT",
+    "cargo": "TOWAR",
+    "secret": "SEKRET",
+    "stock": "STAN ZAPASÓW",
+    "stockDays": "DNI",
+    "stockKinds": {
+      "water": "WODA",
+      "food": "ŻYWNOŚĆ",
+      "ammo": "AMUNICJA",
+      "parts": "CZĘŚCI"
+    }
+  }
+}

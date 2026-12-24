@@ -2704,28 +2704,6 @@ Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to
 
 Wzrost presji na Bulwarze wynosi 18.2%.
 
-## Dzielnice runów (R5d)
-
-Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to średnia suma kosztów wrogów z faktycznego planera fal dla 100 seedów r5d-0…99, na bazowym poziomie zagrożenia. Wspólny boss jest pominięty w presji.
-
-| Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
-| ------------------------ | ----------------: | -----: | -------------------: |
-| Kurogane Arms            |              1275 |  47.48 |                    5 |
-| Bulwar · Helixa Dynamics |              1275 |  56.12 |                    6 |
-
-Wzrost presji na Bulwarze wynosi 18.2%.
-
-## Dzielnice runów (R5d)
-
-Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to średnia suma kosztów wrogów z faktycznego planera fal dla 100 seedów r5d-0…99, na bazowym poziomie zagrożenia. Wspólny boss jest pominięty w presji.
-
-| Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
-| ------------------------ | ----------------: | -----: | -------------------: |
-| Kurogane Arms            |              1275 |  47.48 |                    5 |
-| Bulwar · Helixa Dynamics |              1275 |  56.12 |                    6 |
-
-Wzrost presji na Bulwarze wynosi 18.2%.
-
 ## Rdzenie GEN II
 
 | Rdzeń                 | Scenariusz                                                                      |    Bez rdzenia |     Z rdzeniem |

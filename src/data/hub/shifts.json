@@ -41,6 +41,7 @@
       "sounds": {
         "crowd": 0.18,
         "jukebox": 0.55,
+        "snore": 1.4,
         "screens": 0.7,
         "drip": 1.5,
         "wind": 1.3
@@ -203,6 +204,69 @@
           "rotationDeg": 180,
           "animation": "Interact"
         },
+        "zmora": {
+          "position": { "x": 4.7, "z": -8.75, "y": 5.5 },
+          "rotationDeg": 300,
+          "animation": "Idle_Loop",
+          "rifle": "rifle_ar19"
+        },
+        "flara": {
+          "position": { "x": 9.4, "y": 0.575, "z": -21.5 },
+          "rotationDeg": 0,
+          "lying": true,
+          "asleep": true
+        },
+        "pestka": {
+          "position": { "x": 11.35, "y": 0.575, "z": -15.1 },
+          "rotationDeg": 180,
+          "lying": true,
+          "asleep": true
+        },
+        "flanela": {
+          "position": { "x": 16.75, "z": -21.1 },
+          "rotationDeg": 62,
+          "animation": "Sitting_Idle_Loop",
+          "seat": {
+            "heightM": 0.475,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "asleep": true
+        },
+        "rygiel": {
+          "position": { "x": -25.05, "z": -18.4 },
+          "rotationDeg": 342,
+          "animation": "Walk_Loop",
+          "route": {
+            "points": [
+              {
+                "x": -25.05,
+                "z": -18.4,
+                "stop": {
+                  "pauseS": 12,
+                  "animation": "Idle_Loop",
+                  "yawDeg": 342
+                }
+              },
+              { "x": -23.2, "z": -19.4 },
+              { "x": -23.2, "z": -21 },
+              {
+                "x": -21.1,
+                "z": -21,
+                "stop": { "pauseS": 5, "animation": "Idle_Loop", "yawDeg": 180 }
+              },
+              {
+                "x": -18.2,
+                "z": -21,
+                "stop": { "pauseS": 6, "animation": "Idle_Loop", "yawDeg": 180 }
+              }
+            ],
+            "mode": "pingpong",
+            "pauseS": 0,
+            "moveAnimation": "Walk_Loop",
+            "pauseAnimation": "Idle_Loop",
+            "speedMS": 0.8
+          }
+        },
         "ola": {
           "position": { "x": 15.95, "y": 0.29, "z": 11.75 },
           "rotationDeg": 180,
@@ -230,7 +294,7 @@
         "fogColor": "#3a4470"
       },
       "models": { "kz_skylight": "kz_skylight_dawn" },
-      "sounds": { "crowd": 0.55, "jukebox": 0.35, "water": 1.2 },
+      "sounds": { "crowd": 0.55, "jukebox": 0.35, "snore": 0, "water": 1.2 },
       "off": [
         { "x": -20, "y": 1.6, "z": -2, "r": 0.5 },
         { "x": -8, "y": 1.6, "z": -2, "r": 0.5 },
@@ -386,6 +450,39 @@
           "position": { "x": 0.7, "z": 8.7 },
           "rotationDeg": 180,
           "animation": "Idle_Talking_Loop"
+        },
+        "kilof": {
+          "position": { "x": 20.9, "z": -16.4 },
+          "rotationDeg": 90,
+          "animation": "Interact"
+        },
+        "mgla": {
+          "position": { "x": 15.05, "z": -16.74 },
+          "rotationDeg": 0,
+          "animation": "Sitting_Talking_Loop",
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          }
+        },
+        "cwiek": {
+          "position": { "x": 15.15, "z": -15.24 },
+          "rotationDeg": 194,
+          "animation": "Sitting_Idle_Loop",
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          }
+        },
+        "pestka": {
+          "position": { "x": 20.35, "z": -20.85 },
+          "rotationDeg": 270,
+          "animation": "Sitting_Idle_Loop",
+          "seat": {
+            "heightM": 0.475,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "asleep": true
         },
         "tomasz": {
           "position": { "x": 26.4, "z": 9.5 },

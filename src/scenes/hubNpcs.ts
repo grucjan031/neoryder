@@ -68,6 +68,9 @@ import {
 } from './hubResidents';
 import type { ResidentFace } from './hubResidents';
 import { HubMusician } from './hubMusician';
+import { HubTypist } from './hubTypist';
+import { HubRifle, hubRifleMaterials, loadHubRifle } from './hubRifle';
+import type { HubRifleMaterials, HubRifleModel } from './hubRifle';
 
 const { soup } = hubInteractions;
 
@@ -255,6 +258,10 @@ interface NpcView {
   /** Na dystans: jedna scalona siatka stroju zamiast osobnych części. */
   farBody?: { mesh: SkinnedMesh; parts: Mesh[] };
   musician?: HubMusician;
+  typist?: HubTypist | null;
+  rifle?: HubRifle | null;
+  /** Rozmawia w tej klatce: odrywa ręce od klawiatury. */
+  speaking?: boolean;
   /** Wygładzone pochylenie głowy do gracza (rad, dodatnie = w górę). */
   pitch: number;
   skins: SkinnedMesh[];
@@ -327,6 +334,8 @@ export class HubNpcs {
   /** Materiały wspólne dla wszystkich NPC (skóra, buty, koszule, spodnie, rekwizyty), klucz: kolor. */
   private readonly shared = new Map<string, MeshToonMaterial>();
   private farMaterial?: MeshToonMaterial;
+  private readonly rifles = new Map<string, HubRifleModel | null>();
+  private rifleMaterials?: HubRifleMaterials;
   private disposed = false;
   private readonly position = { x: 0, y: 0, z: 0 };
   private readonly rootPosition = { x: 0, y: 0, z: 0 };
@@ -548,6 +557,7 @@ export class HubNpcs {
       this.views.some(({ def }) => RESIDENT_IDS.has(def.id))
         ? loadResidents()
         : null,
+      this.loadRifles(),
     ]);
     if (this.disposed || !template) return;
     const moves = withoutStaticPositions(clips);
@@ -561,13 +571,19 @@ export class HubNpcs {
       });
       const face =
         residents &&
-        attachResident(residents, instance, view.def.id, view.accent, {
-          girth: view.look.girth ?? 1,
-          headScale:
-            (view.def.scale ?? 1) < t.npcChildScale ? t.npcChildHead : 1,
-          phase: hash(`${view.def.id}:blink`),
-          asleep: view.def.bedRest === true || view.def.asleep === true,
-        });
+        attachResident(
+          residents,
+          instance,
+          view.def.look?.face ?? view.def.id,
+          view.accent,
+          {
+            girth: view.look.girth ?? 1,
+            headScale:
+              (view.def.scale ?? 1) < t.npcChildScale ? t.npcChildHead : 1,
+            phase: hash(`${view.def.id}:blink`),
+            asleep: view.def.bedRest === true || view.def.asleep === true,
+          },
+        );
       if (face) view.face = face;
       // Kaptur manekina nie pasuje do własnej fryzury mieszkańca.
       const parts = npcOutfit(view.def, view.look).filter(
@@ -679,6 +695,19 @@ export class HubNpcs {
       view.chest = instance.getObjectByName('DEF-spine003');
       if (view.head && !face) this.dress(view, view.head);
       view.neck = instance.getObjectByName('DEF-neck');
+      if (view.def.typing)
+        view.typist = HubTypist.attach(view.root, hash(view.def.id), t);
+      const rifle = view.def.rifle && this.rifles.get(view.def.rifle);
+      if (rifle) {
+        this.rifleMaterials ??= hubRifleMaterials();
+        view.rifle = HubRifle.attach(
+          view.root,
+          rifle,
+          this.rifleMaterials,
+          t,
+          physique?.arms,
+        );
+      }
       const mixer = new AnimationMixer(instance);
       for (const clip of moves) {
         const action = mixer.clipAction(clip);
@@ -692,6 +721,16 @@ export class HubNpcs {
       view.action?.play();
       view.mixer = mixer;
     }
+  }
+
+  /** Jedna siatka na model broni, wspólna dla straży. */
+  private async loadRifles(): Promise<void> {
+    const names = new Set(this.views.flatMap(({ def }) => def.rifle ?? []));
+    await Promise.all(
+      [...names].map(async (name) =>
+        this.rifles.set(name, await loadHubRifle(name)),
+      ),
+    );
   }
 
   /**
@@ -1002,6 +1041,7 @@ export class HubNpcs {
       npcRootPosition(view.def, yaw, this.position, this.rootPosition);
       view.root.position.copy(this.rootPosition);
       const animation = state.animation(speaker === view.def.id);
+      view.speaking = speaker === view.def.id;
       if (serving) {
         if (gesture === null && view.mixer) {
           // Klip skończony: akcja zostaje w `view.action`, by crossfade wrócił do animacji bazowej.
@@ -1130,6 +1170,8 @@ export class HubNpcs {
     if (view.head) turnBone(view.head, yawAxis, headYaw * (1 - NECK_SHARE));
     this.lookUp(view, dt);
     view.musician?.pose(dt);
+    view.typist?.pose(dt, !view.speaking);
+    view.rifle?.pose(dt, view.speaking === true, state.route.moving);
     for (const skin of view.skins) skin.skeleton.update();
   }
 
@@ -1218,6 +1260,7 @@ export class HubNpcs {
       for (const skin of view.skins) skin.skeleton.dispose();
       view.material.dispose();
       view.farBody?.mesh.geometry.dispose();
+      view.rifle?.dispose();
       view.accent.dispose();
       for (const resource of view.owned) resource.dispose();
     }
@@ -1225,6 +1268,11 @@ export class HubNpcs {
     for (const material of this.shared.values()) material.dispose();
     this.shared.clear();
     this.farMaterial?.dispose();
+    for (const model of this.rifles.values()) model?.geometry.dispose();
+    this.rifles.clear();
+    if (this.rifleMaterials)
+      for (const material of Object.values({ ...this.rifleMaterials }))
+        material.dispose();
     this.markerGeometry.dispose();
     this.markerMaterial.dispose();
     for (const geometry of this.geometries.values()) geometry.dispose();

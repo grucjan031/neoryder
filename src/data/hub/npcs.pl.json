@@ -74,7 +74,7 @@
       "npc": {
         "id": "tymon",
         "position": {
-          "x": 17.9,
+          "x": 17.5,
           "z": -10.4
         },
         "rotationDeg": 90,
@@ -1873,6 +1873,181 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rygiel",
+      "name": "Rygiel",
+      "role": "Magazynier",
+      "lines": [
+        "Podpis tu, tu i tu. Nie, to nie formalność. Lubię podpisy.",
+        "Karabin jest na szczury. I na tych, co mówią, że są od Heli po cukier.",
+        "Zginęła jedna konserwa. Jedna. Wiem która. Wiem kiedy. Daję czas do piątku.",
+        "Za kratą dotykasz tylko wzrokiem. I wzrok też potem odkładasz na miejsce.",
+        "Szron ma klucz, ja mam klucz, a trzeci się zgubił. Dlatego tu stoję, a nie siedzę.",
+        "Zatoki od jeden do pięć. Puste mnie bolą. Dosłownie, tu, pod żebrem.",
+        "„Nie dotykać” ukradliśmy z Kurogane razem z rakietą. Rakietę oddaliśmy."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Stój. Ręce widzę, kieszenie widzę. Dobra, możesz oglądać."
+        ],
+        "victory": ["Plecak pełny czy pusty? Z pełnym wpuszczam szybciej."],
+        "death": [
+          "Wpisałem cię w rubrykę „zwroty”. Nie cieszy mnie ta rubryka."
+        ]
+      }
+    },
+    {
+      "id": "kordon",
+      "name": "Kordon",
+      "role": "Straż bramy",
+      "lines": [
+        "Grzesiek pilnuje bramy od zewnątrz. Ja pilnuję Grześka od środka.",
+        "Lufa w podłogę, palec poza spustem. Tak się stoi osiem godzin i nikogo nie boli.",
+        "Opaska bursztynowa, znaczy swój. Bez opaski, znaczy pytam.",
+        "Kuba przechodzi tu czterdzieści razy dziennie. Za każdym razem mówi „dzień dobry”. Doceniam.",
+        "Witek chce mnie na matę. Mówię, że na służbie. On mówi, że po służbie. Ja jestem zawsze na służbie."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Twarz znam z tablicy. Tylko tam masz lepszą minę. Wchodź."
+        ],
+        "victory": ["Brama melduje: sztuk jedna, komplet, błoto na butach."],
+        "death": [
+          "Następnym razem idziesz z kimś. To nie prośba, ja nie umiem prosić."
+        ]
+      }
+    },
+    {
+      "id": "zawias",
+      "name": "Zawias",
+      "role": "Straż Kuźni",
+      "lines": [
+        "Za tymi wrotami jest miasto. Przed nimi jestem ja. Miastu to na razie wystarcza.",
+        "Słuchawka działa w jedną stronę. Słyszę wszystkich, nikt nie słyszy mnie. Jak w domu.",
+        "Mira pożyczyła ode mnie śrubokręt. W marcu. Karabin trzymam mocniej.",
+        "Ta szafa brzęczy na fis. Lena mówi, że to się nazywa muzyka.",
+        "Jak brama drgnie, liczę do trzech. Jak drgnie drugi raz, nie liczę."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Od środka wszyscy wyglądają na swoich. Ale zapamiętam."
+        ],
+        "victory": [
+          "Słyszałem na kanale, że dobrze poszło. Potem coś trzasnęło, więc zgadywałem."
+        ],
+        "death": ["Trzy razy wołałem w eter. Za czwartym odpowiedziała Zofia."]
+      }
+    },
+    {
+      "id": "flara",
+      "name": "Flara",
+      "role": "Straż antresoli",
+      "lines": [
+        "Stąd widzę całą halę. Widzę też, kto dokłada sobie chleba.",
+        "Celownik mam na portal, oczy na dzieci. Portal ucieka rzadziej.",
+        "Paweł notuje, ja patrzę. Raz się pomylił, ja ani razu. On to zanotował.",
+        "Zmora bierze noc, ja biorę resztę. Widujemy się o świcie i mówimy sobie „nic”.",
+        "Najgorsza jest cisza między jednym a drugim pociągiem. Wtedy słychać, jak Bruno szepcze."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Mam cię na oku od samego peronu. Spokojnie, to komplement."
+        ],
+        "victory": ["Widziałam, jak idziesz. Prosto. Czyli wygraliśmy."],
+        "death": [
+          "Z góry wszyscy wyglądają na mniejszych. Dziś ty najbardziej. Nie rób mi tego."
+        ]
+      }
+    },
+    {
+      "id": "cwiek",
+      "name": "Ćwiek",
+      "role": "Patrol peronu",
+      "lines": [
+        "Od worka do baru jest sto dwadzieścia kroków. Z powrotem sto dwadzieścia jeden. Nie wiem dlaczego.",
+        "Do sypialni zaglądam cicho. Liczę buty. Buty nie kłamią.",
+        "Kask jest po dziadku. Dziadek był strażakiem. Karabin nie jest po dziadku.",
+        "Ola pyta, czy łapię kontrolera. Mówię, że jestem na tropie. Tylko nie mów jej, że go nie ma.",
+        "Idź, idź, ja wyrównam krok. Lubię, jak ktoś obok idzie."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Nowe kroki na peronie. Zapisuję: lekkie, trochę w lewo."
+        ],
+        "victory": [
+          "Od śluzy dziewięćdziesiąt osiem kroków. To dobry wynik i dobry dzień."
+        ],
+        "death": ["Obchód zrobiłem dwa razy. Raz za ciebie."]
+      }
+    },
+    {
+      "id": "flanela",
+      "name": "Flanela",
+      "role": "Gospodyni sypialni",
+      "lines": [
+        "Buty przy drzwiach, broń w szafce, zmartwienia do pieca. Pali się tym całkiem dobrze.",
+        "Trzecia prycza od końca jest wolna. Pościel czysta. Prawie, ale z miłością.",
+        "Kilof chrapie w dwóch tonacjach. Wczoraj Lena prosiła, żeby go nagrać.",
+        "Koców mamy szesnaście, a ludzi więcej. Dlatego robię na drutach, kiedy myślę. A myślę dużo.",
+        "Herbata stoi na tacy. Nie pytaj z czego. Ciepła jest, to się liczy.",
+        "Kto wstaje w nocy, ten dokłada do pieca. Kto nie wstaje, ten śpi. Taki mamy regulamin."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "No chodź, chodź, bo wieje. Tu się mówi cicho i siada, gdzie miękko."
+        ],
+        "victory": ["W jednym kawałku? Obróć się. W jednym. To teraz spać."],
+        "death": [
+          "Grzałam ci koc przy piecu trzy godziny. Dalej jest ciepły. Kładź się."
+        ]
+      }
+    },
+    {
+      "id": "pestka",
+      "name": "Pestka",
+      "role": "Lokatorka",
+      "lines": [
+        "Czytam ostatnią stronę pierwszą. Jak kończy się dobrze, to dopiero zaczynam.",
+        "Na półce są trzy książki i instrukcja do tramwaju. Instrukcja ma najlepsze zwroty akcji.",
+        "Znalazłam w swojej szafce czyjś zegarek. Chodzi. Nie wiem, komu mu powiedzieć, że się spóźnia.",
+        "Mgła śpi od wtorku. Sprawdzam, czy oddycha. Oddycha. Zazdroszczę.",
+        "Druga połowa kanapy jest wolna. Ta skrzypiąca."
+      ],
+      "reactions": {
+        "firstVisit": ["Hej. Szeptem. Tamci dopiero zasnęli."],
+        "victory": [
+          "Uśmiechasz się. Czyli mogę przejść do następnego rozdziału."
+        ],
+        "death": ["Zaznaczyłam stronę i czekałam. Dobrze, że jesteś."]
+      }
+    },
+    {
+      "id": "zmora",
+      "name": "Zmora",
+      "role": "Nocna straż",
+      "lines": [
+        "[Śpi z ręką pod poduszką. Pod poduszką jest latarka. Chyba latarka.]",
+        "[Mruczy przez sen numery wagonów.]"
+      ]
+    },
+    {
+      "id": "kilof",
+      "name": "Kilof",
+      "role": "Kopacz",
+      "lines": [
+        "[Chrapie. Ramy prycz drżą razem z nim, równo, jak chór.]",
+        "[Na moment cichnie. Cała sala wstrzymuje oddech. Chrapie dalej.]"
+      ]
+    },
+    {
+      "id": "mgla",
+      "name": "Mgła",
+      "role": "Kurierka",
+      "lines": [
+        "[Widać tylko czapkę i kartkę: „Budzić, jak skończy się wojna albo jak będą naleśniki”.]",
+        "[Naciąga koc na nos i odwraca się do ściany.]"
+      ]
     }
   ],
   "conversations": [
@@ -3589,6 +3764,148 @@
         {
           "npc": "kaja",
           "text": "Przy. Nie w."
+        }
+      ]
+    },
+    {
+      "id": "rygiel_kuba_podpis",
+      "npcs": ["rygiel", "kuba"],
+      "radiusM": 5,
+      "lines": [
+        {
+          "npc": "rygiel",
+          "text": "Podpis."
+        },
+        {
+          "npc": "kuba",
+          "text": "Podpisywałem godzinę temu."
+        },
+        {
+          "npc": "rygiel",
+          "text": "Godzinę temu była inna skrzynia."
+        },
+        {
+          "npc": "kuba",
+          "text": "To ta sama. Zaniosłem ją i przyniosłem."
+        },
+        {
+          "npc": "rygiel",
+          "text": "To dwa podpisy."
+        }
+      ]
+    },
+    {
+      "id": "flanela_pestka_szept",
+      "npcs": ["flanela", "pestka"],
+      "radiusM": 6,
+      "lines": [
+        {
+          "npc": "flanela",
+          "text": "Czytasz czy liczysz, ile razy zachrapał?"
+        },
+        {
+          "npc": "pestka",
+          "text": "Jedno i drugie. Dwieście jedenaście."
+        },
+        {
+          "npc": "flanela",
+          "text": "Wczoraj o tej porze było trzysta."
+        },
+        {
+          "npc": "pestka",
+          "text": "Czyli mu lepiej."
+        }
+      ]
+    },
+    {
+      "id": "flanela_cwiek_buty",
+      "npcs": ["flanela", "cwiek"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "flanela",
+          "text": "Ćwiek, buty."
+        },
+        {
+          "npc": "cwiek",
+          "text": "Jestem na służbie."
+        },
+        {
+          "npc": "flanela",
+          "text": "To dywan też jest na służbie."
+        },
+        {
+          "npc": "cwiek",
+          "text": "...Zostanę przy drzwiach."
+        }
+      ]
+    },
+    {
+      "id": "kordon_kuba_dzien_dobry",
+      "npcs": ["kordon", "kuba"],
+      "radiusM": 5,
+      "lines": [
+        {
+          "npc": "kuba",
+          "text": "Dzień dobry."
+        },
+        {
+          "npc": "kordon",
+          "text": "Dobry. Trzydziesty siódmy raz."
+        },
+        {
+          "npc": "kuba",
+          "text": "Liczysz?"
+        },
+        {
+          "npc": "kordon",
+          "text": "Stoję tu osiem godzin. Wszystko liczę."
+        }
+      ]
+    },
+    {
+      "id": "zawias_mira_srubokret",
+      "npcs": ["zawias", "mira"],
+      "radiusM": 8,
+      "lines": [
+        {
+          "npc": "zawias",
+          "text": "Ten śrubokręt z żółtą rączką..."
+        },
+        {
+          "npc": "mira",
+          "text": "Jaki śrubokręt?"
+        },
+        {
+          "npc": "zawias",
+          "text": "Ten, który trzymasz."
+        },
+        {
+          "npc": "mira",
+          "text": "Ten jest mój. Od marca."
+        }
+      ]
+    },
+    {
+      "id": "flara_pawel_raport",
+      "npcs": ["flara", "pawel"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "pawel",
+          "text": "Melduj."
+        },
+        {
+          "npc": "flara",
+          "text": "Nic."
+        },
+        {
+          "npc": "pawel",
+          "text": "Jak to napisać?"
+        },
+        {
+          "npc": "flara",
+          "text": "Krótko."
         }
       ]
     }

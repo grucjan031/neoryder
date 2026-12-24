@@ -1,0 +1,510 @@
+{
+  "npcs": [
+    {
+      "id": "szpula",
+      "name": "Szpula",
+      "role": "Haker",
+      "lines": [
+        "Kurogane ma hasło „hasło1”. Dyrektor dostał za nie premię za innowacje.",
+        "Biorę po jednym NOX z każdej faktury. Nikt nie szuka jednego NOX. Oni mają czterysta tysięcy faktur.",
+        "Nie dotykaj stołka. Jest ustawiony co do milimetra.",
+        "Zapora Kurogane właśnie przeprosiła, że mnie blokuje. I przepuściła."
+      ]
+    },
+    {
+      "id": "klin",
+      "name": "Klin",
+      "role": "Haker",
+      "lines": [
+        "Szpula łamie hasła, ja łamię ludzi. Dzwonię i mówię, że jestem z działu technicznego. Działa od dziewięciu lat.",
+        "Ten monitor świeci na zielono, bo inaczej nikt nie wierzy, że to hakowanie.",
+        "Trzy przelewy, dwie kanapki i zero alarmów. Dobra zmiana."
+      ]
+    },
+    {
+      "id": "mrowka",
+      "name": "Mrówka",
+      "role": "Hakerka",
+      "lines": [
+        "Na mapie widać całą sieć Kurogane. To migające to ich dział bezpieczeństwa. Śpi.",
+        "Wpisałam ich zarząd na listę mailingową o rzepie. To nic nie daje. Po prostu miło.",
+        "Jak zgasną trzy lampki naraz, wyjmij wtyczkę. Którąkolwiek. Szybko."
+      ]
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "role": "Prezenter radia",
+      "lines": [
+        "Tu Głos Kamiennej. Pogoda na jutro: deszcz. Pogoda na zawsze: deszcz.",
+        "Kurogane mówi, że nadajemy z Księżyca. Nie prostuję.",
+        "Wczoraj czytałem na antenie ich listę wypadków. Skończyłem nad ranem.",
+        "Ciszej, wchodzimy za trzy, dwa… a nie, to reklama kiszonki Heli."
+      ]
+    },
+    {
+      "id": "korba",
+      "name": "Korba",
+      "role": "Realizator",
+      "lines": [
+        "Tuba myśli, że słucha nas miasto. Słucha nas miasto i dwa sterowce.",
+        "Jak wskaźnik wejdzie na bursztyn, to znaczy, że nas zagłuszają. Albo że ktoś suszy włosy.",
+        "Dwie taśmy w zapasie. Na jednej wiadomości, na drugiej deszcz. Nikt jeszcze nie rozróżnił."
+      ]
+    },
+    {
+      "id": "balbina",
+      "name": "Balbina",
+      "role": "Słuchaczka",
+      "lines": [
+        "Przyszłam podziękować za audycję. W zeszły wtorek. Jakoś tak zostałam.",
+        "W domu mam głośnik Kurogane. Tu przynajmniej mówią, a nie podsłuchują."
+      ]
+    },
+    {
+      "id": "cewka",
+      "name": "Cewka",
+      "role": "Dyżurny kopalni",
+      "lines": [
+        "Prąd idzie z podstacji Kurogane. Oni płacą, my liczymy. Uczciwy podział pracy.",
+        "Trójka się grzeje. Trójka zawsze się grzeje. Trójkę trzeba pochwalić.",
+        "Tu jest trzydzieści osiem stopni. Bruno suszy u mnie buty i udaje, że sprawdza kable."
+      ]
+    },
+    {
+      "id": "sroka",
+      "name": "Sroka",
+      "role": "Mechaniczka dronów",
+      "lines": [
+        "Ten dron przyniósł mi wczoraj spinkę do mankietu. Srebrną. Ścigacz dogonił go dopiero na dachu.",
+        "Uczę je brać tylko paczki z logo Kurogane. Jeden dalej przynosi gołębie.",
+        "Śmigło, bateria, taśma. Na taśmie trzyma się całe nasze lotnictwo."
+      ]
+    },
+    {
+      "id": "lotka",
+      "name": "Lotka",
+      "role": "Operator dronów",
+      "lines": [
+        "Konwój Kurogane skręca zawsze w lewo. Od miesiąca czekamy po lewej.",
+        "Gogle zostaw. W środku jest widok z czterdziestu metrów, a ty stoisz.",
+        "Szybem w górę, nad kanałem, dach, paczka, powrót. Sto osiem sekund. Rekord Sroki: sto dwie."
+      ]
+    },
+    {
+      "id": "garda",
+      "name": "Garda",
+      "role": "Przemytniczka",
+      "lines": [
+        "Kupiłam od Kurogane ich własne celowniki. Potem im je sprzedałam. Potem znowu.",
+        "Nina szmugluje na zewnątrz, ja do środka. Mijamy się na schodach i nic nie widziałyśmy.",
+        "Dobra skrzynia nie ma napisu. Świetna skrzynia ma napis „rzepa”."
+      ]
+    },
+    {
+      "id": "trop",
+      "name": "Trop",
+      "role": "Kurier",
+      "lines": [
+        "Rower nie ma numerów, silnika ani nadajnika. Kurogane do dziś szuka go satelitą.",
+        "Sześćdziesiąt kilo na bagażniku i pod górkę. Nogi mam z żelaza, a plecy z pretensji.",
+        "Na posterunku powiedziałem, że wiozę rzepę. Kazali otworzyć. Wiozłem rzepę. Od tamtej pory nie sprawdzają."
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "Pani Echo",
+      "role": "Analityczka",
+      "lines": [
+        "Każdy sznurek na tej tablicy to ktoś, kto powiedział o jedno zdanie za dużo.",
+        "Sprzedajemy sekrety Kurogane ich konkurencji. Konkurencji sprzedajemy sekrety Kurogane o konkurencji.",
+        "Proszę nie stać w świetle. Zasłaniacie wiceprezesa.",
+        "Nie zapisuję imion. Pamiętam je. To znacznie gorsze."
+      ]
+    },
+    {
+      "id": "szyfr",
+      "name": "Szyfr",
+      "role": "Analityk",
+      "lines": [
+        "Ten budynek na hologramie nie istnieje w dokumentach. Dlatego mnie interesuje.",
+        "Prezes Kurogane co czwartek znika na dwie godziny. Lekcje akordeonu. Najdroższa informacja, jaką mamy."
+      ]
+    },
+    {
+      "id": "cisza",
+      "name": "Cisza",
+      "role": "Nasłuch",
+      "lines": [
+        "…",
+        "Zebranie zarządu. Kłócą się o ciastka. Nagrywam.",
+        "Ktoś u nich właśnie zapytał, czy ktoś ich słucha. Zapadła cisza. To znaczy: ja."
+      ]
+    },
+    {
+      "id": "stempel",
+      "name": "Stempel",
+      "role": "Dowódca warty",
+      "lines": [
+        "Wcześniej nikt tu nie wchodził, bo nie było dokąd. Teraz jest dokąd, więc jestem i ja.",
+        "Każdy wchodzący dostaje pieczątkę. Pieczątka mówi „Rzepa, kl. II”. Kurogane jeszcze się nie poznało.",
+        "Osiemnaście lat sprawdzałem bilety. Karabin jest cięższy, ale ludzie grzeczniejsi."
+      ]
+    },
+    {
+      "id": "huk",
+      "name": "Huk",
+      "role": "Patrol skrzydła",
+      "lines": [
+        "Chodzę od bramy do Kuźni i z powrotem. Hakerzy ustawili mi licznik kroków. Mam medal.",
+        "Ksywa po tym, jak raz upuściłem magazynek. Raz! Na blachę. O trzeciej w nocy.",
+        "W sali z sekretami przyspieszam. Im mniej słyszę, tym lepiej śpię."
+      ]
+    },
+    {
+      "id": "jaskolka",
+      "name": "Jaskółka",
+      "role": "Strzelczyni",
+      "lines": [
+        "Z balkonu widać oba tunele. Kto wejdzie, tego znam po trzech krokach.",
+        "Lunetę mam od Kurogane, karabin od Kurogane, a pensję od ciebie. Też od Kurogane.",
+        "Szczur na dziewiątej. Spokojnie, to Nit. Nit ma przepustkę."
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "wing_hackers",
+      "npcs": ["szpula", "klin"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "szpula",
+          "text": "Jestem w fakturowni. Ile bierzemy?"
+        },
+        {
+          "npc": "klin",
+          "text": "Tyle, żeby bolało księgową, ale nie zarząd."
+        },
+        {
+          "npc": "szpula",
+          "text": "Księgowa ma na imię Danuta i kaktusa na pulpicie."
+        },
+        {
+          "npc": "klin",
+          "text": "Danucie zostaw. Weź z funduszu reprezentacyjnego."
+        }
+      ]
+    },
+    {
+      "id": "wing_radio",
+      "npcs": ["tuba", "korba"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "tuba",
+          "text": "Ilu nas słucha?"
+        },
+        {
+          "npc": "korba",
+          "text": "Czterdzieści tysięcy. I jeden wóz namiarowy."
+        },
+        {
+          "npc": "tuba",
+          "text": "To pozdrówmy wóz."
+        },
+        {
+          "npc": "korba",
+          "text": "Odjechał. Chyba się wzruszył."
+        }
+      ]
+    },
+    {
+      "id": "wing_drones",
+      "npcs": ["sroka", "lotka"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "lotka",
+          "text": "Czwórka wraca. Coś niesie."
+        },
+        {
+          "npc": "sroka",
+          "text": "Paczka czy gołąb?"
+        },
+        {
+          "npc": "lotka",
+          "text": "Paczka. Z gołębiem."
+        }
+      ]
+    },
+    {
+      "id": "wing_smugglers",
+      "npcs": ["garda", "trop"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "garda",
+          "text": "Miało być osiem skrzyń."
+        },
+        {
+          "npc": "trop",
+          "text": "Jest osiem. Jedna była pusta, więc przyjechałem w niej."
+        },
+        {
+          "npc": "garda",
+          "text": "A rower?"
+        },
+        {
+          "npc": "trop",
+          "text": "W dziewiątej."
+        }
+      ]
+    },
+    {
+      "id": "wing_intel",
+      "npcs": ["echo", "szyfr"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "echo",
+          "text": "Kto połączył wiceprezesa z pralnią?"
+        },
+        {
+          "npc": "szyfr",
+          "text": "Ja. Nosi tam koszule."
+        },
+        {
+          "npc": "echo",
+          "text": "Trzydzieści koszul tygodniowo?"
+        },
+        {
+          "npc": "szyfr",
+          "text": "…zostaw sznurek."
+        }
+      ]
+    },
+    {
+      "id": "straz_stempel_huk",
+      "npcs": ["stempel", "huk"],
+      "radiusM": 8,
+      "lines": [
+        {
+          "npc": "stempel",
+          "text": "Spóźniłeś się o cztery sekundy."
+        },
+        {
+          "npc": "huk",
+          "text": "Drony przelatywały. Ustąpiłem."
+        },
+        {
+          "npc": "stempel",
+          "text": "Mają pierwszeństwo?"
+        },
+        {
+          "npc": "huk",
+          "text": "Mają śmigła."
+        }
+      ]
+    },
+    {
+      "id": "straz_zawias_huk",
+      "npcs": ["zawias", "huk"],
+      "radiusM": 6,
+      "lines": [
+        {
+          "npc": "huk",
+          "text": "Skrzydło spokojne."
+        },
+        {
+          "npc": "zawias",
+          "text": "Kuźnia głośna."
+        },
+        {
+          "npc": "huk",
+          "text": "Czyli wszystko w normie."
+        },
+        {
+          "npc": "zawias",
+          "text": "Idź już, bo Mira patrzy."
+        }
+      ]
+    }
+  ],
+  "levelLines": [
+    {
+      "npc": "rygiel",
+      "level": 2,
+      "lines": [
+        "Zatoka druga zajęta! Pierwszy raz od zimy. Chcesz zobaczyć? Chodź, pokażę."
+      ]
+    },
+    {
+      "npc": "rygiel",
+      "level": 4,
+      "lines": ["Pięć zatok, żadna pusta. Pod żebrem przestało kłuć."]
+    },
+    {
+      "npc": "rygiel",
+      "level": 5,
+      "lines": [
+        "Dostałem coś cięższego do pilnowania. Do pilnowania magazynu, znaczy. Ten karabin waży tyle co Staś."
+      ]
+    },
+    {
+      "npc": "rygiel",
+      "level": 8,
+      "lines": ["Piętrujemy. Skrzynia na skrzyni. Kupiłem drugi zeszyt."]
+    },
+    {
+      "npc": "rygiel",
+      "level": 10,
+      "lines": [
+        "Pełno. Wszystko pełne. Stoję tu i nie wiem, czym się martwić. Zaczynam martwić się podłogą."
+      ]
+    },
+    {
+      "npc": "kordon",
+      "level": 3,
+      "lines": [
+        "Stempel objął wartę w skrzydle. Wreszcie ktoś, kto lubi papiery bardziej niż ja."
+      ]
+    },
+    {
+      "npc": "kordon",
+      "level": 6,
+      "lines": [
+        "Huk chodzi po korytarzu tak równo, że Teo nastawia według niego zegar."
+      ]
+    },
+    {
+      "npc": "kordon",
+      "level": 8,
+      "lines": [
+        "Nowa broń. Ta poprzednia strzelała, kiedy chciała. Ta, kiedy ja chcę."
+      ]
+    },
+    {
+      "npc": "zawias",
+      "level": 2,
+      "lines": [
+        "Wrota otwarte na stałe. Dwadzieścia lat zamknięte, a teraz przeciąg i ludzie. Muszę się przyzwyczaić."
+      ]
+    },
+    {
+      "npc": "zawias",
+      "level": 8,
+      "lines": [
+        "Wymienili mi karabin i nikt nie kazał podpisać. Podpisałem sam. Dla porządku."
+      ]
+    },
+    {
+      "npc": "flara",
+      "level": 7,
+      "lines": [
+        "Dostałam lunetę. Teraz widzę nie tylko, kto dokłada chleba, ale też ile."
+      ]
+    },
+    {
+      "npc": "flanela",
+      "level": 4,
+      "lines": [
+        "Ktoś przyniósł kwiatki. Nikt się nie przyznaje. Kilof zaczerwienił się przez sen."
+      ]
+    },
+    {
+      "npc": "flanela",
+      "level": 7,
+      "lines": [
+        "Lampiony nad piecem! Teraz to już nie jest sala. Teraz to jest dom."
+      ]
+    },
+    {
+      "npc": "szron",
+      "level": 3,
+      "lines": ["Dawniej liczyłem, ilu nas zostało. Teraz liczę, ilu doszło."]
+    },
+    {
+      "npc": "szron",
+      "level": 6,
+      "lines": [
+        "Zmiana warty bez krzyku. Drugi patrol o czasie. Zaczynamy wyglądać na wojsko. Nie mów nikomu."
+      ]
+    },
+    {
+      "npc": "szron",
+      "level": 10,
+      "lines": [
+        "Kurogane pyta, kto wynajmuje całe podziemie. Kazałem odpowiedzieć: rzepa."
+      ]
+    },
+    {
+      "npc": "hela",
+      "level": 3,
+      "lines": [
+        "Dziesięć nowych gęb do karmienia! Nareszcie, bo gar robiłam na oko i zostawało."
+      ]
+    },
+    {
+      "npc": "hela",
+      "level": 7,
+      "lines": [
+        "Rygiel wydał mi cukier. Sam z siebie. Sprawdziłam mu czoło, nie miał gorączki."
+      ]
+    },
+    {
+      "npc": "kuba",
+      "level": 2,
+      "lines": [
+        "Skrzynie z nowego skrzydła do magazynu. Z magazynu do kuchni. Nie obstawiam, ile razy. Liczę. To co innego."
+      ]
+    },
+    {
+      "npc": "kuba",
+      "level": 6,
+      "lines": ["Rygiel dał mi wózek. Własny! Nazwałem go Grażyna."]
+    },
+    {
+      "npc": "rudy",
+      "level": 5,
+      "lines": [
+        "Straż pije za darmo do drugiej kolejki. Trzecią płaci Kurogane, tylko jeszcze o tym nie wie."
+      ]
+    },
+    {
+      "npc": "mira",
+      "level": 4,
+      "lines": [
+        "Za ścianą kopią, nadają i latają. A ja próbuję usłyszeć jedną sprężynę."
+      ]
+    },
+    {
+      "npc": "grzes",
+      "level": 2,
+      "lines": [
+        "Zenek nie puka, odkąd brama stoi otworem. Poszedłem sprawdzić. Nikogo. Ale kubek był ciepły."
+      ]
+    },
+    {
+      "npc": "teo",
+      "level": 4,
+      "lines": [
+        "Kwartalny plan przewozów wykonany w dwustu procentach. Pociągów: zero. Skrzyń: mnóstwo."
+      ]
+    },
+    {
+      "npc": "ola",
+      "level": 3,
+      "lines": [
+        "Policzyłam strażników! Siedem! Jeden udawał, że mnie nie widzi, a wszystkim się kłaniam."
+      ]
+    },
+    {
+      "npc": "tomasz",
+      "level": 5,
+      "lines": [
+        "Piotr mówił: zrobimy tu miasto. Śmialiśmy się. Teraz jest mi trochę głupio."
+      ]
+    }
+  ]
+}

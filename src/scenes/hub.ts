@@ -182,6 +182,31 @@ import type { HubTarget } from '../world/hubStations';
 import { HUB_BATCH_CELL_M, HubDecor, LONG_ROOM_BATCH } from './hubDecor';
 import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
+import { format } from '../core/i18n';
+import { createUpgradesPanel } from '../ui/hub/upgradesPanel';
+import { showHideoutReport, showHideoutToast } from '../ui/hub/hideoutReport';
+import { takeIdleTime } from '../ui/idleClockHost';
+import {
+  hideoutIncome,
+  hideoutLevel,
+  hideoutTier,
+  hideoutUpgrades,
+} from '../progression/hideout';
+import hideoutText from '../data/ui/hideout.pl.json';
+import type { HideoutPayout } from '../progression/hideout';
+import {
+  applyExpansionTexts,
+  applyHubExpansion,
+  expansionNpcIds,
+  hubExpansion,
+} from '../world/hubExpansion';
+import type {
+  ExpandedHubLayout,
+  HubFlyerDef,
+  HubScreenDef,
+} from '../world/hubExpansion';
+import { hubRoomAt } from '../world/hubRooms';
+import { HubExpansionView } from './hubExpansionView';
 import { HubFauna } from './hubFauna';
 import { KIDS_CAT_CONVERSATION, KidsCatEncounter } from '../world/hubKidsCat';
 import type { CameraPose, Scene } from './index';
@@ -216,6 +241,7 @@ const DEFAULT_PANELS: HubPanelRegistry = {
   talents: createTalentsPanel,
   workshop: createWorkshopPanel,
   trophies: createTrophiesPanel,
+  upgrades: createUpgradesPanel,
 };
 
 const META_EVENTS = [
@@ -225,6 +251,8 @@ const META_EVENTS = [
   'unlock_purchased',
   'loadout_changed',
   'threat_selected',
+  'hideout_upgraded',
+  'hideout_income',
 ] as const;
 
 /** Ręce pokazują ostrze w spoczynku: widok bez walki (brak ciosów, bloku i rzutu). */
@@ -268,7 +296,25 @@ const EMPTY_ACTIONS: ReadonlySet<never> = new Set();
 /** Kryjówka ruchu oporu (F4-07): peron nieczynnej stacji metra, FPP bez wrogów, stacje jako strefy z nakładkami UI. */
 export class HubScene implements Scene {
   readonly id: string = 'hub';
-  private layout: HubLayout;
+  private layout: ExpandedHubLayout;
+  /** Żywe ekrany i drony, osobno dla każdego pomieszczenia. */
+  private screenViews: { room: string | null; view: HubExpansionView }[] = [];
+  /** Rozliczenie z wejścia do kryjówki, pokazywane po odprawach. */
+  private arrivalPayout: HideoutPayout | null = null;
+  private hideoutNotice: { dispose(): void } | null = null;
+  private incomeAgeS = 0;
+  /** Ostatnio kupiona placówka: po zamknięciu makiety scena wczytuje się z nową salą. */
+  private built: string | null = null;
+  /** Placówka pokazywana po wczytaniu z `?built=<id>` i miejsce gracza przed nią. */
+  private reveal: { id: string; x: number; z: number } | null = null;
+  /** Poziom kryjówki, z którym wczytano układ (w debugu także z `?upgrades=`). */
+  private level = 1;
+  /** Odliczanie do komentarza po zakupie (s); `null` = nic nowego. */
+  private builtRemarkS: number | null = null;
+  /** Strażnicy, którzy już się odezwali w czasie tej wizyty, i przerwa do następnego (s). */
+  private readonly greeted = new Set<string>();
+  private greetPauseS = 0;
+  private lastSave: Promise<void> = Promise.resolve();
   /** Zapisy meta-progresu z ekranów kryjówki, które jeszcze trwają (zapytanie `savePending`). */
   private pendingSaves = 0;
   private readonly params: URLSearchParams;
@@ -345,6 +391,7 @@ export class HubScene implements Scene {
   /** Czas od położenia się spać (s); null = gracz nie śpi. */
   private napS: number | null = null;
   private napDone = false;
+  private napBed: string | null = null;
   private naps!: HubNaps;
   private talk: {
     line: NpcLine;
@@ -454,6 +501,8 @@ export class HubScene implements Scene {
       return null;
     });
     if (this.disposed) return;
+    this.arrivalPayout = this.collectIncome();
+    this.expandLayout();
     this.screens =
       this.screensOption ??
       new HtmlHubScreens(undefined, {
@@ -469,7 +518,8 @@ export class HubScene implements Scene {
           save: async () => {
             this.pendingSaves++;
             try {
-              await saveMetaManager(store, this.meta);
+              this.lastSave = saveMetaManager(store, this.meta);
+              await this.lastSave;
             } finally {
               this.pendingSaves--;
             }
@@ -515,18 +565,24 @@ export class HubScene implements Scene {
     this.shift = this.currentShift();
     this.layout = applyHubShift(this.layout, this.shift);
     this.npcTexts = applyShiftTexts(
-      applyCampaignTexts(loadedTexts, completed),
+      applyExpansionTexts(
+        applyCampaignTexts(loadedTexts, completed),
+        this.layout,
+        this.level,
+      ),
       this.layout,
       this.shift,
     );
     if (this.layout.id === 'hideout' && this.screensOption === undefined)
-      this.shiftUi = new HubShiftUi(hubShiftTexts.get(this.shift)!);
+      this.shiftUi = new HubShiftUi(
+        this.revealCaption() ?? hubShiftTexts.get(this.shift)!,
+      );
     if (this.screensOption === undefined)
       this.chatterUi = new HubChatterUi(this.layout.npcs ?? [], this.npcTexts);
     // Walidacja względem danych gry; sceny testowe z własnymi NPC po prostu pomijają wpisy bez NPC.
     this.hubEvents = loadHubEvents(
       eventData,
-      new Set(npcTextData.npcs.map(({ id }) => id)),
+      new Set([...npcTextData.npcs.map(({ id }) => id), ...expansionNpcIds]),
     );
     const talkRng = ctx.rng.fork('hub-talk-start');
     this.dialogue = new NpcDialogue(this.npcTexts.npcs, (_id, count) =>
@@ -620,6 +676,10 @@ export class HubScene implements Scene {
       `${this.layout.id}:labels`,
     );
     this.root.add(this.decor.root);
+    this.addScreenViews();
+    if (this.loadModels)
+      await Promise.all(this.screenViews.map(({ view }) => view.load()));
+    if (this.disposed) return;
     this.root.add(
       (this.markers = new HubStationMarkers(this.layout.stations, floorY)).root,
     );
@@ -709,6 +769,7 @@ export class HubScene implements Scene {
       settings,
     );
     this.entities.bindCollider(this.playerId, this.player.colliderHandle);
+    this.wakeInBed();
     this.previous = this.player.getState();
     this.fpsCamera = new FpsCamera(ctx.tuning, this.playerId, ctx.bus);
     if (ctx.camera && this.loadModels) {
@@ -739,6 +800,9 @@ export class HubScene implements Scene {
       ctx.bus.on('hub_prop_used', ({ prop, kind }) =>
         this.onPropUsed(prop, kind),
       ),
+      ctx.bus.on('hideout_upgraded', ({ facility }) => {
+        this.built = facility;
+      }),
       ctx.bus.on('hub_station_opened', ({ station }) =>
         this.showStation(station),
       ),
@@ -816,13 +880,171 @@ export class HubScene implements Scene {
           showDebrief(mission, async () => {
             this.meta.clearDebrief();
             await saveMetaManager(store, this.meta);
+            this.reportIncome();
           }),
         );
-      }
+      } else this.reportIncome();
     };
     // Nieodebrana nagroda po runie czeka przed wszystkim innym (odprawa po niej).
     if (this.openRewardChoice(openDebrief)) return;
     openDebrief();
+  }
+
+  /** Dopisuje dochód za czas od ostatniego rozliczenia i zapisuje go; `null`, gdy nic nie przybyło. */
+  private collectIncome(time?: {
+    playMs: number;
+    awayMs: number;
+  }): HideoutPayout | null {
+    if (!this.metaStore || (!time && typeof localStorage === 'undefined'))
+      return null;
+    if (hideoutIncome(this.meta.state.hideout).play <= 0) {
+      // Bez placówek przepada tylko zmierzony czas, żeby pierwszy zakup nie płacił wstecz.
+      // Zapisu nie ruszamy: nieczytelny stan meta musi zostać nietknięty.
+      if (!time) takeIdleTime();
+      return null;
+    }
+    const payout = this.meta.collectHideout(time ?? takeIdleTime());
+    if (!payout) return null;
+    this.lastSave = saveMetaManager(this.metaStore, this.meta);
+    this.lastSave.catch((error: unknown) =>
+      console.error('Zapis dochodu kryjówki', error),
+    );
+    return payout.total > 0 ? payout : null;
+  }
+
+  /** Napis po zakupie: nazwa sali, jej stopień i poziom kryjówki. */
+  private revealCaption(): { clock: string; caption: string } | null {
+    if (!this.reveal) return null;
+    const facility = hideoutUpgrades.facilities.find(
+      ({ id }) => id === this.reveal!.id,
+    );
+    const copy =
+      hideoutText.facilities[
+        this.reveal.id as keyof typeof hideoutText.facilities
+      ];
+    const { hideout } = this.meta.state;
+    if (!facility || !copy) return null;
+    const level = hideoutLevel(hideout);
+    return {
+      clock: copy.name,
+      caption: [
+        copy.tiers[hideoutTier(hideout, facility) - 1]?.name,
+        format(hideoutText.panel.level, { level }),
+        hideoutText.levels[level - 1],
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    };
+  }
+
+  /** Raport po dłuższej nieobecności, krótki komunikat po samej wyprawie. */
+  private reportIncome(): void {
+    const payout = this.arrivalPayout;
+    this.arrivalPayout = null;
+    if (
+      !payout ||
+      this.disposed ||
+      typeof document === 'undefined' ||
+      this.screensOption !== undefined
+    )
+      return;
+    this.hideoutNotice?.dispose();
+    const minAwayMs = this.ctx.tuning.hub.hideoutReportMinAwayMin * 60_000;
+    if (payout.awayMs < minAwayMs || payout.away <= 0) {
+      this.hideoutNotice = showHideoutToast(payout.total);
+      return;
+    }
+    const rng = this.ctx.rng.fork(`hideout-report:${payout.total}`);
+    this.hideoutNotice = showHideoutReport({
+      payout,
+      level: hideoutLevel(this.meta.state.hideout),
+      line: (count) => rng.int(0, count - 1),
+      onClose: () => {
+        this.hideoutNotice = null;
+        this.discardInteractAfterClose = true;
+        this.ctx.resume?.();
+      },
+    });
+  }
+
+  /** Sale z meta albo w debugu `?upgrades=all|id:stopień,…` (bez zapisu); `?built=<id>` ustawia gracza przed salą. */
+  private expandLayout(): void {
+    const { facilities } = hideoutUpgrades;
+    const override = this.ctx.commands ? this.params.get('upgrades') : null;
+    let state = this.meta.state.hideout;
+    if (override !== null) {
+      const wanted = new Map(
+        override.split(',').map((entry) => {
+          const [id, tier] = entry.split(':');
+          return [id, Number(tier ?? 3)] as const;
+        }),
+      );
+      const all = override === 'all' ? Infinity : 0;
+      state = {
+        tiers: Object.fromEntries(
+          facilities.map(({ id, tiers }) => [
+            id,
+            Math.max(0, Math.min(tiers.length, wanted.get(id) ?? all) || 0),
+          ]),
+        ),
+        carry: 0,
+        earned: this.meta.state.hideout?.earned ?? 0,
+      };
+    }
+    this.layout = applyHubExpansion(this.layout, state);
+    this.level = hideoutLevel(state);
+    const built = this.params.get('built');
+    const view = built === null ? undefined : hubExpansion.reveal[built];
+    if (
+      view &&
+      this.layout.id === hubExpansion.layoutId &&
+      (state?.tiers[built!] ?? 0) > 0
+    ) {
+      this.layout.playerSpawn = {
+        x: view.x,
+        y: this.layout.playerSpawn.y,
+        z: view.z,
+      };
+      this.layout.playerSpawnYawDeg = view.yawDeg;
+      this.reveal = { id: built!, x: view.x, z: view.z };
+      this.builtRemarkS = this.ctx.tuning.hub.builtRemarkDelayS;
+    }
+  }
+
+  /** Jeden widok ekranów na pomieszczenie: niewidoczna sala ich nie odświeża. */
+  private addScreenViews(): void {
+    const groups = new Map<
+      string | null,
+      { screens: HubScreenDef[]; flyers: HubFlyerDef[] }
+    >();
+    const group = ({ x, z }: { x: number; z: number }) => {
+      const id = hubRoomAt(this.layout.rooms ?? [], x, z)?.id ?? null;
+      const found = groups.get(id) ?? { screens: [], flyers: [] };
+      groups.set(id, found);
+      return found;
+    };
+    for (const def of this.layout.screens ?? [])
+      group(def.position).screens.push(def);
+    for (const def of this.layout.flyers ?? [])
+      group(def.center).flyers.push(def);
+    for (const [room, { screens, flyers }] of groups) {
+      const view = new HubExpansionView(
+        screens,
+        flyers,
+        this.ctx.tuning.hub,
+        () => {
+          const { hideout } = this.meta.state;
+          return {
+            earned: hideout?.earned ?? 0,
+            perHour: hideoutIncome(hideout).play,
+            level: this.level,
+          };
+        },
+        this.reveal,
+      );
+      this.screenViews.push({ room, view });
+      this.root.add(view.root);
+    }
   }
 
   /** Nakładka wyboru nagrody po runie, gdy w meta czeka niewybrany wybór. */
@@ -1191,6 +1413,16 @@ export class HubScene implements Scene {
     );
   }
 
+  /** Po drzemce (`?wake=<id łóżka>`) gracz wstaje przy swojej pryczy, nie na środku Kuźni. */
+  private wakeInBed(): void {
+    const id = this.params.get('wake');
+    const wake = this.layout.props?.find((prop) => prop.id === id)?.wake;
+    if (!wake) return;
+    const { x, y, z } = wake.position;
+    this.player.teleport({ x, y: this.spawnPosition().y + y, z });
+    this.pendingLook = { yaw: (wake.yawDeg * Math.PI) / 180, pitch: 0 };
+  }
+
   private spawnLook(): { yaw: number; pitch: number } | null {
     const deg = this.layout.playerSpawnYawDeg;
     return deg === undefined ? null : { yaw: (deg * Math.PI) / 180, pitch: 0 };
@@ -1236,6 +1468,17 @@ export class HubScene implements Scene {
     // Podczas pauzy Input nie tworzy snapshotów: pierwszy po zamknięciu może zawierać E z nakładki.
     this.discardInteractAfterClose = true;
     this.screens.hide();
+    const { built } = this;
+    if (built !== null) {
+      this.built = null;
+      // Geometria sceny jest statyczna, więc nową salę pokazuje świeże wczytanie kryjówki.
+      void this.lastSave
+        .catch(() => undefined)
+        .then(() => {
+          if (!this.disposed) this.go({ scene: 'hub', built });
+        });
+      return;
+    }
     this.ctx.resume?.();
   }
 
@@ -1399,7 +1642,7 @@ export class HubScene implements Scene {
       return this.toggleSeat(id);
     if (def?.kind === 'klaser') return this.openKlaserBook();
     if (def?.kind === 'chronicle') return this.openChronicleBook();
-    if (def?.kind === 'bed') return this.sleep();
+    if (def?.kind === 'bed') return this.sleep(id);
     if (def?.kind === 'look') return this.look(id);
     if (def && isHubToy(def.kind)) return this.play(def);
     return this.props.use(
@@ -1575,7 +1818,7 @@ export class HubScene implements Scene {
   }
 
   /** Drzemka: ekran gaśnie, a stacja wczytuje się o następnej porze. */
-  private sleep(): boolean {
+  private sleep(bed: string): boolean {
     if (
       this.napS !== null ||
       this.seat ||
@@ -1587,6 +1830,7 @@ export class HubScene implements Scene {
     this.endTalk();
     this.chatter.interrupt();
     this.napS = 0;
+    this.napBed = bed;
     this.shiftUi?.setNapText(this.props.texts.bed.line);
     return true;
   }
@@ -1598,6 +1842,8 @@ export class HubScene implements Scene {
     this.naps.add();
     const query = new URLSearchParams(this.params);
     query.set('scene', 'hub');
+    query.delete('built');
+    if (this.napBed !== null) query.set('wake', this.napBed);
     const override = query.get('shift');
     if (override !== null && isHubShift(override))
       query.set(
@@ -1660,6 +1906,34 @@ export class HubScene implements Scene {
     this.starsS = this.seat?.id === 'seat_stars' ? before + dt : 0;
     if (before < t.starsCommentS && this.starsS >= t.starsCommentS)
       this.commentEvent('stars', t.starsCommentRadiusM, player);
+    this.stepWelcome(dt, player);
+  }
+
+  /** Nowa sala: ktoś ją komentuje. Straż pierwszy raz mijana w czasie wizyty rzuca słowo. */
+  private stepWelcome(dt: number, player: Vec3): void {
+    const t = this.ctx.tuning.hub;
+    if (this.builtRemarkS !== null) {
+      this.builtRemarkS -= dt;
+      if (this.builtRemarkS > 0) return;
+      const said = this.commentEvent('built', t.builtRemarkRadiusM, player);
+      if (said || this.builtRemarkS < -t.builtRemarkPatienceS)
+        this.builtRemarkS = null;
+      return;
+    }
+    this.greetPauseS -= dt;
+    if (this.greetPauseS > 0) return;
+    const guard = this.npcStates.find(
+      ({ def, position }) =>
+        def.rifle !== undefined &&
+        !this.greeted.has(def.id) &&
+        Math.abs(position.y - player.y) < 2 &&
+        Math.hypot(position.x - player.x, position.z - player.z) <
+          t.guardGreetM,
+    );
+    if (!guard) return;
+    if (this.commentEvent('guard', t.guardGreetM, player))
+      this.greeted.add(guard.def.id);
+    this.greetPauseS = t.guardGreetPauseS;
   }
 
   /** Bramki stoją tam, gdzie ich słupki w układzie; bez bramy w układzie nie ma licznika. */
@@ -1916,7 +2190,9 @@ export class HubScene implements Scene {
     if (this.options.debriefOpen) return this.options.debriefOpen();
     return (
       typeof document !== 'undefined' &&
-      document.querySelector('[data-mission-debrief][open]') !== null
+      document.querySelector(
+        '[data-mission-debrief][open], [data-hideout-report][open]',
+      ) !== null
     );
   }
 
@@ -2342,6 +2618,21 @@ export class HubScene implements Scene {
     );
     this.ctx.audio?.setPowerLevel(power);
     this.decor?.update(frameDt);
+    for (const { room, view } of this.screenViews)
+      view.update(
+        frameDt,
+        this.ctx.camera?.position ?? this.player.getState().position,
+        room === null || (this.roomView?.shows(room) ?? true),
+      );
+    // Otwarty panel się nie odświeża pod ręką: rozliczenie czeka do zamknięcia.
+    this.incomeAgeS += frameDt;
+    if (
+      this.stations.opened === null &&
+      this.incomeAgeS >= this.ctx.tuning.hub.hideoutIncomeTickS
+    ) {
+      this.incomeAgeS = 0;
+      this.collectIncome();
+    }
     this.nightTrainView?.update(alpha);
     this.ferryView?.update(alpha, frameDt);
     this.turnstilesView?.update(alpha);
@@ -2510,6 +2801,15 @@ export class HubScene implements Scene {
       };
     if (name === 'hubNpcHeads') return this.npcs?.heads() ?? [];
     if (name === 'horizon') return this.atmosphere?.horizon();
+    if (name === 'hideout') {
+      const { hideout } = this.meta.state;
+      return {
+        level: hideoutLevel(hideout),
+        tiers: hideout?.tiers ?? {},
+        earned: hideout?.earned ?? 0,
+        ...hideoutIncome(hideout),
+      };
+    }
     if (name === 'hubFavors')
       return this.favors
         ? { ...this.favorNotes(), spots: this.favors.spots() }
@@ -2755,6 +3055,51 @@ export class HubScene implements Scene {
         this.refreshFavorTargets();
         void this.favorsView?.refresh();
         return `${id}: ${this.favors.stepOf(id)}`;
+      },
+    );
+    register(
+      'hub upgrade',
+      'hub upgrade all|reset|<id> <0-3> — ustaw rozbudowę i wczytaj kryjówkę od nowa (zapisuje)',
+      ([id, tier]) => {
+        const { facilities } = hideoutUpgrades;
+        const facility = facilities.find((f) => f.id === id);
+        if (!facility && id !== 'all' && id !== 'reset')
+          return `Placówki: ${facilities.map((f) => f.id).join(', ')}`;
+        const tiers = { ...this.meta.state.hideout?.tiers };
+        for (const f of facility ? [facility] : facilities)
+          tiers[f.id] =
+            id === 'reset'
+              ? 0
+              : Math.max(
+                  0,
+                  Math.min(
+                    f.tiers.length,
+                    Math.floor(Number(tier ?? f.tiers.length)) || 0,
+                  ),
+                );
+        this.meta.setHideoutTiers(tiers);
+        void saveMetaManager(this.metaStore!, this.meta).then(() =>
+          this.go({ scene: 'hub', ...(facility && { built: facility.id }) }),
+        );
+        return `Poziom kryjówki: ${hideoutLevel(this.meta.state.hideout)}`;
+      },
+    );
+    register(
+      'hub income',
+      'hub income <godziny poza grą> [godziny gry] — wypłać dochód i pokaż raport',
+      ([away, play]) => {
+        const hours = (value: string | undefined): number =>
+          Math.max(0, Number(value ?? 0) || 0) * 3_600_000;
+        const { awayCapH } = hideoutUpgrades.income;
+        this.arrivalPayout = this.collectIncome({
+          awayMs: Math.min(hours(away), awayCapH * 3_600_000),
+          playMs: hours(play),
+        });
+        const total = this.arrivalPayout?.total ?? 0;
+        this.reportIncome();
+        return total > 0
+          ? `+${total} NOX`
+          : 'Kryjówka jeszcze nic nie zarobiła.';
       },
     );
     register('hub use', 'hub use <propId>', (args) => {
@@ -3064,6 +3409,8 @@ export class HubScene implements Scene {
       this.ferryView?.dispose();
       this.turnstilesView?.dispose();
       this.starsView?.dispose();
+      for (const { view } of this.screenViews) view.dispose();
+      this.hideoutNotice?.dispose();
       this.ambience?.dispose();
       this.fauna?.dispose();
       this.dressing?.dispose();

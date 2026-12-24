@@ -6,7 +6,7 @@ import type { HubLayout } from './hubSchema';
 
 /** Wyłącznie dane: bez renderu, DOM i losowości. */
 export function hubAmbienceSources(
-  layout: HubLayout,
+  layout: HubLayout & { sounds?: readonly AmbienceSource[] },
   extra: { sources: readonly AmbienceSource[] },
   audio: Tuning['audio'] = tuning.audio,
 ): AmbienceSource[] {
@@ -50,7 +50,7 @@ export function hubAmbienceSources(
     center.z /= count;
     add('screens', center);
   }
-  for (const source of extra.sources)
+  for (const source of [...(layout.sounds ?? []), ...extra.sources])
     sources.push({ ...source, position: { ...source.position } });
   return sources;
 }

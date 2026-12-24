@@ -689,6 +689,8 @@ export const tuning = {
     lightImportance: 0.6,
     lightKeepBonus: 0.5,
     lightKeepFrustumM: 1,
+    /** Światła `frontOnly` gasną, gdy są dalej niż tyle za kamerą (m). */
+    lightBehindM: 2,
     /** Profil plamy pod światłem: wyższy wykładnik = węższa, miększa poświata. */
     lightSpotPower: 2,
     /** Poświata neonów i hologramów na ścianie: siła, rozmiar względem napisu, mnożnik dla hologramów, profil. */
@@ -1772,6 +1774,35 @@ export const tuning = {
     ambienceJukeboxChordSemitones: [12, 15, 19, 22],
     ambiencePurrPulseHz: 25,
     ambiencePurrDepth: 0.85,
+    /** Stukot klawiatur: serie uderzeń, przerwy (s), barwa klawisza i spacji. */
+    ambienceKeys: {
+      burstMin: 4,
+      burstMax: 15,
+      gapMinS: 0.07,
+      gapMaxS: 0.17,
+      pauseMinS: 0.25,
+      pauseMaxS: 1.3,
+      clickS: 0.022,
+      softest: 0.45,
+      spaceChance: 0.16,
+      keyHz: 1900,
+      spaceHz: 620,
+      noiseGain: 0.5,
+      toneGain: 0.25,
+    },
+    /** Chrapanie: wdech, przerwa, wydech, odpoczynek (s) i terkot (Hz); czasem dłuższe wstrzymanie. */
+    ambienceSnore: {
+      inhaleS: 1.15,
+      gapS: 0.3,
+      exhaleS: 1.3,
+      restS: 0.55,
+      holdS: 1.9,
+      holdChance: 0.18,
+      rattleHz: 27,
+      drift: 0.12,
+      softest: 0.65,
+      exhaleGain: 0.22,
+    },
     ambienceBeepPeriodS: 1.1,
     ambienceBeepJitterS: 0.06,
     ambienceBeepDurationS: 0.08,
@@ -1797,6 +1828,8 @@ export const tuning = {
       water: { radiusM: 14, gain: 0.3, filterHz: 700, toneHz: 0 },
       rumble: { radiusM: 22, gain: 0.5, filterHz: 140, toneHz: 36 },
       concert: { radiusM: 20, gain: 1.6, filterHz: 5200, toneHz: 0 },
+      keys: { radiusM: 9, gain: 0.3, filterHz: 4200, toneHz: 0 },
+      snore: { radiusM: 6, gain: 0.32, filterHz: 420, toneHz: 0 },
     },
     /** Przejazd pociągu w portalu E: szczytowa głośność źródła `rumble` (obwiednia sin², czas z zdarzenia). */
     portalTrainGain: 0.9,
@@ -3148,6 +3181,42 @@ export const tuning = {
     npcBlinkPeriodS: 4.4,
     npcBlinkS: 0.17,
     npcLidCloseRad: 0.95,
+    /** Skrzydło: odświeżanie ekranów (Hz), ich jasność, zasięg (m) i podmiana treści (s). */
+    wingScreenHz: 8,
+    wingScreenGlow: 1.25,
+    wingScreenRangeM: 34,
+    wingScreenRowS: 0.35,
+    /** Rozruch ekranów w nowo kupionej sali (s). */
+    wingRevealS: 2.4,
+    /** Drony nad halą: skala modelu, kołysanie (m) i przechył w zakręcie (rad). */
+    wingFlyerScale: 0.5,
+    wingFlyerBobM: 0.12,
+    wingFlyerBankRad: 0.22,
+    /** Piszący haker: tempo klawiszy (Hz), ruch palca (m), powrót rąk (1/s). */
+    typeHz: 3.4,
+    typeKeyM: 0.022,
+    typeFadeRate: 6,
+    /**
+     * Straż: chwyt broni (stopy w zerze, przód +Z, lewa ręka +X) i kierunek lufy na posterunku,
+     * w marszu i w rozmowie; przechył broni, tempo zmiany pozy (1/s), punkty pasa w układzie broni.
+     */
+    rifleCarry: {
+      post: { grip: [-0.1, 1.17, 0.25], aim: [0.76, -0.46, 0.44] },
+      march: { grip: [-0.12, 1.16, 0.25], aim: [0.82, -0.26, 0.42] },
+      talk: { grip: [-0.12, 1.12, 0.24], aim: [0.58, -0.76, 0.32] },
+    },
+    rifleCant: 0.25,
+    rifleFadeRate: 4,
+    rifleStrap: { front: [-0.02, 0.05, -0.36], rear: [-0.01, 0.04, 0.2] },
+    /** Komentarz po zakupie: opóźnienie (s), jak długo czeka na ciszę w rozmowach (s) i zasięg (m). Straż zagaduje z tej odległości (m), z przerwą (s). */
+    builtRemarkDelayS: 5.5,
+    builtRemarkPatienceS: 30,
+    builtRemarkRadiusM: 12,
+    guardGreetM: 2.6,
+    guardGreetPauseS: 25,
+    /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */
+    hideoutIncomeTickS: 30,
+    hideoutReportMinAwayMin: 10,
     /** Pora stacji: opóźnienie i czas napisu z godziną oraz ściemnienie przy drzemce (s). */
     shiftCaptionDelayS: 1.2,
     shiftCaptionS: 5,

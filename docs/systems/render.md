@@ -77,7 +77,8 @@ Szczegóły wzorów i zgodność starszego formatu liczbowego: [city.md](city.md
 krótkie zaniki nie są wygładzane. Selekcja pozostaje oparta na jasności bazowej,
 a czas źródła biegnie również poza pulą. Wcześniej przydzielone źródło korzysta
 z premii `tuning.city.lightKeepBonus` i dodatkowego marginesu frustum
-`tuning.city.lightKeepFrustumM`. Przy przekazaniu slotu poprzednie światło
+`tuning.city.lightKeepFrustumM`. Światło z `frontOnly` odpada, gdy leży dalej niż
+`tuning.city.lightBehindM` za kamerą (wnęki po obu stronach korytarza). Przy przekazaniu slotu poprzednie światło
 wygasa, po czym nowe rozjaśnia się od zera. Oba przejścia wykorzystują czas
 rzeczywisty, a limity puli wynoszą 2, 4 i 8 odpowiednio dla low, medium i high.
 `SignRenderer` mnoży emisję shadera,

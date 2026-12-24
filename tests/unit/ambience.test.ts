@@ -171,7 +171,7 @@ it.each(['hum', 'beep', 'resonance'] as const)(
   },
 );
 
-it.each(['beep', 'radio', 'fire', 'drip', 'jukebox'] as const)(
+it.each(['beep', 'radio', 'fire', 'drip', 'jukebox', 'keys', 'snore'] as const)(
   'przygotowanie %s daje identyczne bajty PCM i używa bufora ponownie',
   async (kind) => {
     const cold = setup();

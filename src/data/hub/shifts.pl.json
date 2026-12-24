@@ -211,6 +211,67 @@
             "Trzecia siedemnaście. Jeszcze chwila. Nie oddychaj na szybkę.",
             "Kapitan, pierwsza runda. W skarpetkach, lewa ma dziurę."
           ]
+        },
+        {
+          "id": "rygiel",
+          "lines": [
+            "Nocą robię spis. W dzień robię spis tego, co zniknęło w nocy.",
+            "Szczur. Ten sam. Mamy układ: on nie rusza kaszy, ja nie ruszam jego."
+          ]
+        },
+        {
+          "id": "kordon",
+          "lines": [
+            "Trzecia siedemnaście jedzie bez świateł. Nie zatrzymuję. Raz spróbowałem.",
+            "W nocy brama oddycha. Ja też, tylko ciszej."
+          ]
+        },
+        {
+          "id": "zawias",
+          "lines": [
+            "W słuchawce sam szum. Najładniejsza audycja w tygodniu.",
+            "Za wrotami ktoś przeszedł. Kot. Kot w butach. Dobra, człowiek. Poszedł."
+          ]
+        },
+        {
+          "id": "flara",
+          "lines": ["[Śpi na wznak, z butami ustawionymi do wyjścia.]"]
+        },
+        {
+          "id": "zmora",
+          "lines": [
+            "Dzień jest dla ludzi, noc dla mnie. Hala wtedy wygląda uczciwie.",
+            "Stoję na miejscu Flary. Poręcz jeszcze ciepła."
+          ]
+        },
+        {
+          "id": "cwiek",
+          "lines": [
+            "Chodzę na palcach. W tych butach to ćwiczenie.",
+            "Kapitan chodzi w skarpetkach, ja w butach. Mijamy się bez słowa, żeby nie budzić."
+          ]
+        },
+        {
+          "id": "flanela",
+          "lines": [
+            "[Drzemie w fotelu. Druty dalej trzyma w palcach. Jeden rządek przybył.]"
+          ]
+        },
+        {
+          "id": "pestka",
+          "lines": ["[Zasnęła z książką na twarzy. Strona sto dwunasta.]"]
+        },
+        {
+          "id": "kilof",
+          "lines": [
+            "[Chrapie. Ktoś przywiązał mu do pryczy dzwoneczek. Dzwoni.]"
+          ]
+        },
+        {
+          "id": "mgla",
+          "lines": [
+            "[Śpi. Kartka zmieniona: „Naleśniki jutro? Obudzić o jutrze”.]"
+          ]
         }
       ],
       "conversations": [
@@ -394,6 +455,21 @@
             {
               "npc": "lena",
               "text": "Walc. Ściszam, żeby nie obudzić tych, którym się udało."
+            }
+          ]
+        },
+        {
+          "id": "noc_rygiel_szczur",
+          "npcs": ["rygiel"],
+          "radiusM": 5,
+          "lines": [
+            {
+              "npc": "rygiel",
+              "text": "Kasza: czternaście. Fasola: dziewięć. Szczur: jeden."
+            },
+            {
+              "npc": "rygiel",
+              "text": "Dobranoc, szczurze."
             }
           ]
         }
@@ -610,6 +686,64 @@
             "Zostaję do siódmej. Teraz ładnie pada, widzisz? Jak przez sito.",
             "Noc spisana. Jeden skład, jeden kapitan, dwoje na jednej kurtce."
           ]
+        },
+        {
+          "id": "rygiel",
+          "lines": [
+            "Łódź przywiozła trzy skrzynki. Podpisał się krzyżykiem. Przyjmuję, krzyżyk był ładny.",
+            "Rano wydaję kaszę. Kolejka zaczyna się tam, gdzie kończy się moja cierpliwość."
+          ]
+        },
+        {
+          "id": "kordon",
+          "lines": [
+            "Szósta. Zmieniam nogę. Osiem godzin na lewej, teraz prawa."
+          ]
+        },
+        {
+          "id": "zawias",
+          "lines": [
+            "Świta. Spod wrót ciągnie miastem. Pachnie deszczem i cudzym śniadaniem."
+          ]
+        },
+        {
+          "id": "flara",
+          "lines": ["Przejęłam po Zmorze. Powiedziała „nic”. Lubię to słowo."]
+        },
+        {
+          "id": "zmora",
+          "lines": [
+            "[Zasnęła w ubraniu. Opaska straży wisi na poręczy pryczy.]"
+          ]
+        },
+        {
+          "id": "cwiek",
+          "lines": [
+            "Siadłem na minutę. Karabin w szafce, jak każe Flanela. Buty przy drzwiach. Prawie."
+          ]
+        },
+        {
+          "id": "flanela",
+          "lines": [
+            "Dzień dobry, dzień dobry. Kto ma zimne stopy, ten do pieca. Kto ma ciepłe, ten po drewno."
+          ]
+        },
+        {
+          "id": "pestka",
+          "lines": [
+            "[Śpi na kanapie na siedząco. Ktoś wyjął jej książkę i założył stronę zapałką.]"
+          ]
+        },
+        {
+          "id": "kilof",
+          "lines": [
+            "Dzień dobry! Ależ cicho dziś spaliście. Nic nie słyszałem.",
+            "Lustro mówi, że się wyspałem. Reszta sali jakoś mniej."
+          ]
+        },
+        {
+          "id": "mgla",
+          "lines": ["Naleśniki? Nie? To na chwilę usiądę i pójdę dalej spać."]
         }
       ],
       "conversations": [
@@ -847,6 +981,33 @@
             {
               "npc": "stas",
               "text": "Ja cały czas siedzę!"
+            }
+          ]
+        },
+        {
+          "id": "swit_cwiek_mgla",
+          "npcs": ["cwiek", "mgla"],
+          "radiusM": 6,
+          "lines": [
+            {
+              "npc": "mgla",
+              "text": "Która wojna?"
+            },
+            {
+              "npc": "cwiek",
+              "text": "Ta sama."
+            },
+            {
+              "npc": "mgla",
+              "text": "A naleśniki?"
+            },
+            {
+              "npc": "cwiek",
+              "text": "Kasza."
+            },
+            {
+              "npc": "mgla",
+              "text": "To obudź mnie na następną."
             }
           ]
         }

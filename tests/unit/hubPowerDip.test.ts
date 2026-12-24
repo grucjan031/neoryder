@@ -13,6 +13,7 @@ import {
   pickDipComment,
   powerLevel,
 } from '../../src/world/hubPowerDip';
+import { expansionNpcIds } from '../../src/world/hubExpansion';
 import events from '../../src/data/hub/events.pl.json';
 import npcTexts from '../../src/data/hub/npcs.pl.json';
 
@@ -153,7 +154,10 @@ describe('komentarz po powrocie prądu', () => {
 });
 
 describe('events.pl.json', () => {
-  const ids = new Set(npcTexts.npcs.map(({ id }) => id));
+  const ids = new Set([
+    ...npcTexts.npcs.map(({ id }) => id),
+    ...expansionNpcIds,
+  ]);
   it('przechodzi walidację i zna wszystkich NPC', () => {
     expect(loadHubEvents(events, ids).powerDip.length).toBeGreaterThan(0);
   });

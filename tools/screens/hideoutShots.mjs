@@ -1,6 +1,7 @@
 // Zrzuty kryjówki „Węzeł Kamienna” do oceny (docs/maps/hideout.md §8): 10 widoków audytu (`?scene=map-audit`)
-// i 45 ujęć FPP z `hub tp` (pozycje jak w tabeli ujęć w docs/systems/hub.md).
+// i ujęcia FPP z `hub tp` (pozycje jak w tabeli ujęć w docs/systems/hub.md).
 // Użycie: node tools/screens/hideoutShots.mjs [katalog] [audit|fpp|all] [filtr nazwy] [misje|all]
+// SHOT_UPGRADES=all|<id>:<0-3>,…: rozbudowa skrzydła i jego ujęcia. SHOT_PORT: stały port serwera Vite.
 // Domyślnie: artifacts/maps/hideout/after, all. Uruchamia własny serwer Vite i zamyka go na końcu.
 import { readdirSync, realpathSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
@@ -58,7 +59,33 @@ const FPP = [
   ['fpp-39-memorial-side', 'hub tp -19.6 18 60 0'],
   ['fpp-40-p1-stairs', 'hub tp -8 -9 -70 0'],
   ['fpp-41-p2-gate', 'hub tp -15 8.6 100 4'],
+  ['fpp-42-store-door', 'hub tp -26.5 -10 0 2'],
+  ['fpp-43-store-guard', 'hub tp -26.6 -15 -35 0'],
+  ['fpp-44-store-bays', 'hub tp -23.2 -20.4 -70 -2'],
+  ['fpp-45-store-jars', 'hub tp -16.6 -15.4 70 0'],
+  ['fpp-46-dorm-door', 'hub tp 18.2 -10.8 0 2'],
+  ['fpp-47-dorm-stove', 'hub tp 18.6 -15.2 45 -4'],
+  ['fpp-48-dorm-bunks', 'hub tp 14.6 -18.4 90 -2'],
+  ['fpp-49-dorm-west', 'hub tp 7.6 -18.4 -90 -2'],
+  ['fpp-50-dorm-basins', 'hub tp 16.4 -18 -75 -2'],
+  ['fpp-51-guard-gate', 'hub tp -25 -3.9 90 0'],
+  ['fpp-52-guard-forge', 'hub tp -46.6 2.6 100 0'],
+  ['fpp-53-guard-gallery', 'hub tp 7 -8.6 90 -4 5.5'],
 ];
+/** Skrzydło zachodnie po rozbudowie (tylko z `SHOT_UPGRADES`). */
+const WING = [
+  ['fpp-60-wing-gate', 'hub tp -47 0 90 2'],
+  ['fpp-61-wing-hall', 'hub tp -52 0 90 0'],
+  ['fpp-62-wing-hackers', 'hub tp -53.6 1.6 0 0'],
+  ['fpp-63-wing-radio', 'hub tp -53.6 -1.6 180 0'],
+  ['fpp-64-wing-miners', 'hub tp -60.2 1.6 0 0'],
+  ['fpp-65-wing-drones', 'hub tp -60.2 -1.6 180 0'],
+  ['fpp-66-wing-intel', 'hub tp -66.8 1.6 0 0'],
+  ['fpp-67-wing-smugglers', 'hub tp -66.8 -1.6 180 0'],
+  ['fpp-68-wing-post', 'hub tp -65.4 1.4 85 0'],
+  ['fpp-69-guard-balcony', 'hub tp 5.2 -3.4 130 -6 5.5'],
+];
+const UPGRADES = process.env.SHOT_UPGRADES;
 /** Wszystkie misje kampanii: tak kryjówkę widzi gracz po M20. */
 const ALL_MISSIONS = readdirSync('src/data/missions')
   .filter((f) => /^m\d\d-/.test(f))
@@ -72,7 +99,7 @@ const SETTLE_MS = { load: 7000, audit: 500, fpp: 2200 };
 const server = await createServer({
   server: {
     host: '127.0.0.1',
-    port: 0,
+    port: Number(process.env.SHOT_PORT ?? 0),
     open: false,
     // Bez obserwacji plików i HMR: zmiana danych w trakcie zrzutów (np. równoległa edycja tekstów) nie przeładuje strony.
     watch: null,
@@ -154,11 +181,13 @@ try {
     await page.close();
   }
   if (mode !== 'audit') {
-    const queue = FPP.filter(([name]) => !filter || name.match(filter));
+    const queue = [...FPP, ...(UPGRADES ? WING : [])].filter(
+      ([name]) => !filter || name.match(filter),
+    );
     const worker = async () => {
       if (!queue.length) return;
       const page = await open(
-        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}${process.env.SHOT_SHIFT ? `&shift=${process.env.SHOT_SHIFT}` : ''}`,
+        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}${process.env.SHOT_SHIFT ? `&shift=${process.env.SHOT_SHIFT}` : ''}${UPGRADES ? `&upgrades=${UPGRADES}` : ''}`,
       );
       await page.waitForFunction(() => window.__neoryder?.command);
       await page.waitForTimeout(SETTLE_MS.load);

@@ -54,12 +54,22 @@ export function visibleHubRooms(
   doorInView: (room: HubRoom) => boolean,
 ): ReadonlySet<string> {
   const here = hubRoomAt(rooms, eye.x, eye.z);
-  const visible = new Set<string>();
-  for (const room of rooms)
-    if (
-      room === here ||
-      (doorInView(room) && (!here || seenThrough(eye, here, room)))
-    )
-      visible.add(room.id);
-  return visible;
+  const parentOf = (room: HubRoom): HubRoom | undefined =>
+    room.parent === undefined
+      ? undefined
+      : rooms.find(({ id }) => id === room.parent);
+  const home = here && parentOf(here);
+  const seen = (room: HubRoom): boolean => {
+    if (room === here) return true;
+    // Z pokoju w głębi widać sąsiada przez własne drzwi, a resztę dopiero przez jego drzwi.
+    if (room === home) return doorInView(here!);
+    if (!doorInView(room)) return false;
+    const parent = parentOf(room);
+    if (parent && parent === here) return true;
+    if (parent && !seen(parent)) return false;
+    return [parent, home, here].every(
+      (via) => !via || via === room || seenThrough(eye, via, room),
+    );
+  };
+  return new Set(rooms.filter(seen).map(({ id }) => id));
 }

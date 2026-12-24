@@ -63,7 +63,6 @@ function walls(L) {
     [-20.6, 5.3, 1],
   ])
     decor(L, 'kz_duct', x, y, s * 13, s < 0 ? 0 : PI);
-  decor(L, 'kz_wall_fan', 18.1, 2.3, -13, 0);
   decor(L, 'kz_wall_fan', -14.3, 2.6, 13, PI);
   decor(L, 'kz_wall_fan', 25.8, 7, -13, 0);
   decor(L, 'kz_breaker', -2.7, 0.6, -13, 0);
@@ -156,7 +155,6 @@ function homes(L) {
   decor(L, 'kz_range_mat', 24.6, 0.004, -10.05, 0);
   furn(L, 'kz_range_weights', 20.2, 0, -10.25, 0, { h: 1, inset: 0.05 });
   decor(L, 'kz_range_rail', 20.8, 2.08, -9.2, 0, { scale: 1.2 });
-  furn(L, 'kz_field_cot', 18.4, 0, -12.3, 0, { h: 0.5 });
   // Ciepły stół z amunicją wśród błękitu poligonu.
   hangLamp(L, 20.6, 2.5, -12, 'amber', 5, 0.6);
   light(L, 20.6, 2.3, -11.7, C.amber, 9, 5, {
@@ -275,8 +273,6 @@ function camp(L) {
     solid: false,
   });
   furn(L, 'kz_lockers', -21.3, 0, -12.72, 0, { h: 2.3 });
-  decor(L, 'kz_pallet', -27, 0, -12.2, 0);
-  furn(L, 'kz_tool_cart', -25.6, 0, -12.3, 0);
   // Poligon: manekiny i worki z piaskiem.
   furn(L, 'kz_training_dummy', 27.2, 0, -12.2, -Q);
   furn(L, 'kz_target', 24.35, 0, -12.65, 0);
@@ -637,5 +633,7 @@ function cables(L) {
     flicker: { pattern: 'fail', strength: 0.6, periodS: 23 },
   });
   glow(L, 'radial', sx + 0.4, sy, 0, 15, 8, -Q, C.amber, 0.22);
-  panel(L, 'poster', 'banner_iskra', -27.96, 7.4, 0, 5, 3, Q, { glow: 0.25 });
+  panel(L, 'poster', 'kz_banner_iskra', -27.96, 7.4, 0, 2.7, 3.6, Q, {
+    glow: 0.25,
+  });
 }

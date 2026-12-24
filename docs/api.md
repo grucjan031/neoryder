@@ -2116,6 +2116,8 @@ unlock_purchased: { id: string };
 loadout_changed: { loadout: LoadoutChoice };
 threat_selected: { level: number };
 hub_station_opened: { station: HubStationId };
+hideout_upgraded: { facility: string; tier: number; level: number }; // MetaManager.buyHideoutUpgrade
+hideout_income: { total: number };                                   // MetaManager.collectHideout, NOX dopisane do meta
 hub_chatter_line: { conversation: string; npc: string; text: string; point?: Vec3 | null };
 hub_chatter_stopped: Record<string, never>;
 hub_npc_talk: { npc: string; text: string; point?: Vec3 | null };
@@ -2180,6 +2182,20 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 `NpcTexts.conversations?`: `{ id; npcs: string[]; radiusM?; lines: {npc; text}[] }[]`.
 `loadNpcTexts(data, npcs?)` sprawdza schemat i przy przekazanym układzie także id uczestników.
 `conversations[].until` i `npcs[].campaignLines[].until?`: element znika po ukończeniu misji `until`.
+
+### Kryjówka: rozbudowa, straż, łóżka
+
+Kolejność nakładek w `HubScene`: `applyHubExpansion(layout, hideout)` → `applyHubCampaign` → `applyHubShift`; teksty w tej samej
+kolejności, `applyExpansionTexts(texts, layout, level = 1)` (`src/world/hubExpansion.ts`) dokłada mieszkańców skrzydła obecnych w układzie
+i kwestie `levelLines: { npc; level; lines }[]`: każdemu mieszkańcowi wpis z najwyższego osiągniętego poziomu.
+
+- `HubNpcDef.rifle?: HubRifleId` (`HUB_RIFLES` w `hubSchema.ts`): karabin w dłoniach; wyklucza `seat`, `lying`, `bedRest` i `typing`.
+  Element rozbudowy może podmienić broń polem `gear: Record<npcId, HubRifleId>` (tylko temu, kto już ma karabin).
+- `HubRifle` (`src/scenes/hubRifle.ts`) to nakładka renderu na animację NPC: bez wpływu na symulację i kolizje.
+- `hubStock(level): { water; food; ammo; parts; days }` (0–1 i liczba dni) zasila ekran `mode: 'stock'` w `HubExpansionView`.
+- `expansionNpcIds: ReadonlySet<string>`: mieszkańcy, którzy istnieją tylko po rozbudowie (ich wpisy w `events.pl.json` są poprawne bez nich w układzie).
+- Zdarzenia komentowane `HUB_EVENT_KINDS` mają też `built` (nowa sala) i `guard` (strażnik mijany pierwszy raz).
+- `HubPropDef.wake?: { position: Vec3; yawDeg }` (tylko `bed`): `?wake=<id>` stawia gracza przy łóżku po drzemce.
 `src/world/hubChatter.ts`: `HubChatter.step(dt, player, blocked)` wybiera rozmowę słyszaną najrzadziej, przy remisie tę z `until`,
 potem najbliższą, w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie.
 Rozmowa startuje, gdy uczestnicy są najwyżej `tuning.hub.chatterSpreadM` od siebie; `holds(npcId)` mówi, że NPC ma przystać.
@@ -2218,6 +2234,7 @@ class HubStations {  // czysta logika stref, bez DOM
 
 `CityLightDef.visibleFrom?: { x0; x1; z0; z1; y0?; y1? }` — światło kandyduje do puli tylko wtedy, gdy kamera stoi w tym prostokącie
 (sale obok siebie nie zabierają sobie lamp). Bez pola działa jak dotąd.
+`CityLightDef.frontOnly?: boolean` — światło wnęki przy korytarzu: odpada z puli, gdy leży dalej niż `tuning.city.lightBehindM` za kamerą.
 
 `loadHubLayout(data): HubLayout` — układ w formacie pokoju (`playerSpawn`, `blocks` z polem `interactive`, pola oprawy z `dressingSchema`) plus `stations`, `panels` (`tiles` | `screen` | `poster`, okładziny `tiles` przyjmują opcjonalne `roughness` od 0 do 1), `npcs` (`{ id, position, rotationDeg, animation?, accent }`) i `fires`. `HubScene` rejestruje komendy debug `hub open <stacja>`, `hub close`, `hub look <stacja|npc>`, `hub talk <npc>`, `hub tp <x> <z> [yawDeg] [pitchDeg] [y]` i zapytania `query('hubNpcHeads' | 'hubStation' | 'hubFocus' | 'hubNpc' | 'hubTalk' | 'playerPos' | 'stations' | 'npcs')`. Teksty rozmów NPC: `src/data/hub/npcs.pl.json` (`loadNpcTexts`, `src/world/hubNpcs.ts`); `selectHubTarget` (`src/world/hubStations.ts`) wybiera stację albo NPC promieniem z oka; liczby NPC w `tuning.hub` (`npcLineS`, `npcTurnRangeM`, `npcTurnSpeedRadS`, `npcHeadMaxRad`, `npcStandBodyMaxRad`, `npcSeatedBodyMaxRad`).
 

@@ -82,6 +82,17 @@ describe('światła miasta', () => {
     expect(selectCityLights(defs, camera(), 99)).toEqual([1, 4, 0]);
   });
 
+  it('światło frontOnly tuż za plecami nie zajmuje puli, choć jego zasięg sięga kadru', () => {
+    const behind = { ...light(0, tuning.city.lightBehindM + 1), range: 9 };
+    const defs = [behind, { ...behind, frontOnly: true }, light(0, -6)];
+    const view = camera();
+    expect(selectCityLights(defs, view, 99)).toContain(0);
+    expect(selectCityLights(defs, view, 99)).not.toContain(1);
+    view.rotation.y = Math.PI;
+    view.updateMatrixWorld();
+    expect(selectCityLights(defs, view, 99)).toContain(1);
+  });
+
   it('zachowuje tę samą pulę i plamy dla wszystkich definicji; wygasza przed przestawieniem', () => {
     tuning.city.maxLights = 1;
     const system = own(new CityLights([light(0, -3), light(0, 3)], -2));

@@ -112,7 +112,8 @@ styl: `docs/adr/0006-neon-noir.md`.
   (mury, otwory, kanał, antresola, kładka i stałe pomieszczeń), `_forge.mjs` (Kuźnia i śluza), `_hall.mjs` (perony, domy z kontenerów,
   targ, poligon, malowidła), `_rooms.mjs` (bar, serwerownia, pompy, ściana zaginionych), `_life.mjs` (stacje, NPC, rekwizyty, strefy
   planu, zwierzęta), `_looks.mjs` (wygląd NPC), `_grime.mjs` (zacieki, kałuże, graffiti, ślady), `_campaign.mjs` (ślady kampanii),
-  `_ambience.mjs` (dźwięk i drobne zdarzenia).
+  `_store.mjs` (magazyn), `_dorm.mjs` (sypialnia), `_guards.mjs` (straż z karabinami i mieszkańcy sypialni), `_wing.mjs` (sale
+  rozbudowy), `_ambience.mjs` (dźwięk i drobne zdarzenia).
   Po zmianie generatora: `node tools/hub/kamienna/build.mjs --check`, `node tools/levels/buildM15.mjs --level` (misja M15 toczy się
   w tej samej stacji), `npm run map:qa -- hideout`, testy `hub*` i `missionM15Level`.
   Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Układ, zawartość pomieszczeń i kadry kontrolne: `docs/maps/hideout.md`.
@@ -224,8 +225,8 @@ wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps
 - zamknięcie (`Zamknij`, Esc, `hub close`) wywołuje `ctx.resume`, więc gra wraca do przechwyconej myszy.
 - Otwarta odprawa misji (`[data-mission-debrief][open]`) działa jak otwarta stacja: `main.ts` (`ownsInterface`) nie otwiera nad nią menu pauzy, a `HubScene` wstrzymuje ruch i powitanie po powrocie do zamknięcia odprawy (opcja `debriefOpen` w testach).
 
-Stacje (`HUB_STATION_IDS`; wartości z `hideout.json`). `equipment` i `upgrades` mają miejsce, model i panel zastępczy; ich systemy
-powstaną osobno (kontrakt w `docs/api.md`).
+Stacje (`HUB_STATION_IDS`; wartości z `hideout.json`). `upgrades` otwiera panel ROZBUDOWA
+(ulepszanie kryjówki). Kontrakt w `docs/api.md`.
 
 | id          | label     | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary  | napis `sign`                   |
 | ----------- | --------- | ------------------------------ | ---------------------------------- | ------------------------------ |
@@ -245,6 +246,42 @@ podłogi (walec r 0,035 m, krycie 0,32, addytywnie) i pierścień strefy na pod�
 `0,8 + 0,2·sin(2,4·t)`). Wysokość napisu: `max(3,3 m, góra focusu + 1,5 m)`, kołysze się o ±0,09 m (`sin(1,6·t)`). Kolor: `sign.color`, a bez niego
 workshop `#00e5ff`, missions `#ffae1a`, talents `#8a5cff`, arena `#3d7bff`. Krycie rośnie z odległością od strefy: 0,3 przy stacji
 (odległość od krawędzi strefy ≤ 2,5 m), gładko do 1,0 po dalszych 6 m.
+
+### Rozbudowa i skrzydło zachodnie
+
+Stacja `upgrades` sprzedaje 6 placówek po 3 stopnie (18 zakupów; liczby w `src/data/hub/upgrades.json`, logika w `src/progression/hideout.ts`, ekonomia w `docs/systems/meta.md`). Pierwszy zakup otwiera zachodnią bramę Kuźni i skrzydło (x −70…−50,4, z −9…9); od tej chwili gracz zaczyna na jego końcu i przechodzi obok wszystkich sal.
+
+| Placówka    | Sala (x; strona) | Co widać z kolejnymi stopniami                                    |
+| ----------- | ---------------- | ----------------------------------------------------------------- |
+| `hackers`   | −53,6; północ    | ludzie przy biurkach, ściana ekranów z włamaniem do Kurogane Arms |
+| `radio`     | −53,6; południe  | studio, antena, słuchacze                                         |
+| `miners`    | −60,2; północ    | szafy koparek, wieża chłodzenia, licznik bloków                   |
+| `drones`    | −60,2; południe  | warsztat, regały maszyn, drony w locie                            |
+| `intel`     | −66,8; północ    | tablica śledcza, informatorzy, zaczernione akta                   |
+| `smugglers` | −66,8; południe  | kontener, towar, kurierzy                                         |
+
+- **Geometria:** `tools/hub/kamienna/_wing.mjs` → `src/data/hub/expansion.json` (lista elementów z warunkiem `when`: placówka i zakres stopni, poziom lub liczba zakupów). `applyHubExpansion` nakłada je na układ przed utworzeniem `HubMap`, więc kolizje, trasy i NPC działają jak w reszcie kryjówki. Puste sale mają napis „DO ZAGOSPODAROWANIA”. `node tools/hub/kamienna/build.mjs --check` sprawdza 19 wariantów.
+- **Po zakupie** zamknięcie panelu wczytuje scenę z `?built=<id>`: gracz staje przed nową salą, jej ekrany się uruchamiają (`tuning.hub.wingRevealS`; bez migotania, gdy wyłączone są błyski), a napis podaje salę, stopień i poziom kryjówki.
+- **Po zakupie ktoś to komentuje:** po `builtRemarkDelayS` najbliższy mieszkaniec w promieniu `builtRemarkRadiusM` mówi kwestię `built` z `events.pl.json`; jeśli trwa rozmowa, czeka na ciszę do `builtRemarkPatienceS`.
+- **Poziom zmienia też ludzi i broń:** 3 Stempel przy bramie skrzydła, 5 karabin maszynowy magazyniera, 6 patrol Huka w korytarzu, 7 karabin wyborowy Flary, 8 nowe karabiny posterunków, 9 Jaskółka na kładce. `levelLines` w `expansion.pl.json` dopisują mieszkańcowi kwestie z najwyższego osiągniętego poziomu, a ekran „STAN ZAPASÓW” w magazynie pokazuje coraz pełniejsze zapasy.
+- **Wygląd poziomów:** 2 otwarcie skrzydła, 3 lampiony na ściankach, 4 girlandy, 5 banery Iskry w Kuźni, 6 rośliny, 7 banery nad bramą do miasta, 8 dywany w korytarzu, 9 kolorowe lampiony i fioletowe światło, 10 neon „TWIERDZA KAMIENNA”. Schemat odrzuca układ, w którym poziom albo stopień niczego nie zmienia.
+- **Dźwięk:** pole `sounds` elementów (`hubAmbienceSources`): stukot klawiatur (`keys`, `tuning.audio.ambienceKeys`), radio, szum koparek, generator, holostół.
+- **Ekrany i drony:** `HubExpansionView` — jeden canvas na rodzaj ekranu i jedna siatka na rodzaj i barwę, odświeżane `tuning.hub.wingScreenHz` razy na sekundę tylko w pobliżu gracza i gdy skrzydło jest rysowane. Tablica nad bramą pokazuje prawdziwą sumę dochodu i NOX/h. Każde pomieszczenie z ekranami ma własny widok, więc niewidoczna sala ich nie odświeża.
+- **Światło sal:** główne światło sali ma `priority`, a wszystkie światła sal `frontOnly`: gdy gracz patrzy z korytarza na jedną stronę, pula 8 lamp nie trafia do sal za jego plecami (`tuning.city.lightBehindM`).
+- **Raport dochodu:** `showHideoutReport` trzyma sumę i przycisk w przyklejonej stopce, więc przy 6 placówkach na 1280×720 nic nie wychodzi poza kadr.
+- **Piszący:** NPC z `typing: true` dostaje `HubTypist` (ręce na klawiaturze przez `hubArms.ts`); w rozmowie odrywa dłonie. `look.face` pożycza głowę mieszkańca z `npc_residents.glb`.
+- **Sprawdzenie w 30 s:** `?scene=hub&debug=1&upgrades=all` (bez zapisu; także `upgrades=hackers:2,radio:1`), konsola: `hub upgrade all|reset|<id> <0-3>` (zapisuje), `hub income <godziny poza grą> [godziny gry]`, zapytanie `hideout`.
+
+### Magazyn, sypialnia i straż
+
+Trzy rzeczy podstawowe: są od pierwszego wejścia, bez zakupów.
+
+- **Magazyn** (x −28…−15, z −23…−14; drzwi w północnej ścianie peronu 1, obok tablicy misji; `_store.mjs`): zbrojownia za kratą, regały z numerami zatok 1–4, żywność, woda w beczkach, części, ściana słoików, waga i biurko magazyniera. Pilnuje go Rygiel z karabinem; nocą obchodzi zatoki. Ekran „STAN ZAPASÓW” (`kind: 'stock'`, `hubStock(level)`) pokazuje wodę, żywność, amunicję, części i liczbę dni, na które wystarczą: od 6 dni na poziomie 1 do 90 na poziomie 10. To opis stanu stacji, nie waluta.
+- **Sypialnia** (x 6,4…22,4, z −23…−14; drzwi obok poligonu; `_dorm.mjs`): 8 piętrowych prycz z zasłonami, piecyk, fotel, kanapa, stół, umywalki, szafki, suszarnia i półka z książkami. Mieszkają tu Flanela, Pestka, Zmora, Kilof i Mgła; śpiący mają koc i chrapią (`snore`, źródło przy Kilofie, głośniej w nocy). Wolna prycza `dorm_free` działa jak `bunk_free` (drzemka do następnej pory), a na kanapie można usiąść (`seat_dorm`).
+- **Straż** (`_guards.mjs`): Rygiel (magazyn), Kordon (brama hali), Zawias (wrota Kuźni), Flara (narożnik antresoli) i Ćwiek (obchód peronu 1 z zajrzeniem do sypialni); na poziomach 3, 6 i 9 dochodzą Stempel, Huk i Jaskółka. Straż ma bursztynową opaskę na ramieniu: to nasi, nie wrogowie.
+- **Broń w dłoniach:** pole NPC `rifle` (`HUB_RIFLES`, te same modele co broń gracza, przemalowane bez czerwieni i cyanu). `HubRifle` (`src/scenes/hubRifle.ts`) ustawia karabin w układzie ciała, a ramiona dochodzą do chwytu i łoża przez `hubArms.ts`. Trzy ułożenia — postój, marsz, rozmowa — są w `tuning.hub.rifleCarry` i przechodzą płynnie (`rifleFadeRate`). `rifle` wyklucza siedzenie, leżenie i pisanie.
+- **Zagadywanie:** strażnik mijany pierwszy raz w czasie wizyty (`guardGreetM`) mówi kwestię `guard`; między zagadywaniem jest przerwa `guardGreetPauseS`.
+- **Sprawdzenie w 30 s:** `?scene=hub&debug=1`, potem `hub tp -26.6 -15 -35 0` (magazyn), `hub tp 18.6 -15.2 45 -4` (sypialnia), `hub tp -25 -3.9 90 0` (brama), `hub talk rygiel`. Testy: `hubGuards.test.ts`, `hubLayout.test.ts`.
 
 ## NPC
 
@@ -1024,8 +1061,9 @@ Debug: `hub dip` wymusza spadek, `query('hubPower')` → `{ level, active, nextI
 ## Pory stacji
 
 Stacja ma trzy pory: `evening`, `night`, `dawn` (`src/world/hubShift.ts`, dane `src/data/hub/shifts.json` z `_shifts.mjs`, napisy
-`shifts.pl.json`). Pora zmienia się po powrocie z misji i po drzemce na wolnej pryczy (`bunk_free`, `kind: 'bed'`): ekran gaśnie na
-`napFadeS`, a scena wczytuje się o następnej porze. `applyHubShift` działa po `applyHubCampaign` i zmienia: jasność lamp według
+`shifts.pl.json`). Pora zmienia się po powrocie z misji i po drzemce na wolnej pryczy (`bunk_free` na antresoli, `dorm_free` w sypialni,
+`kind: 'bed'`): ekran gaśnie na `napFadeS`, a scena wczytuje się o następnej porze i gracz wstaje przy tej samej pryczy (pole `wake`
+rekwizytu, adres `?wake=<id>`). `applyHubShift` działa po `applyHubCampaign` i zmienia: jasność lamp według
 barwy, wygaszone lampy (razem z modelem klosza i świetlówki), światło ogólne i smugi, głośność źródeł otoczenia, tablicę odjazdów
 oraz miejsca, trasy, sen (`asleep`, `lying`) i kwestie mieszkańców. Nocą leżący mają koc (`hubBlanket.ts`) i nie noszą elementu
 `garb`, który by go przebijał. O świcie Tomasz uczy Olę i Stasia w szkole na wschodnim końcu peronu 2 (`_corners.mjs`,
@@ -1220,7 +1258,7 @@ w `events.pl.json`, komenda `hub ferry`, test `hubFerry.test.ts`.
 
 ## Pomieszczenia i wydajność
 
-`rooms[]` w układzie (`_life.mjs`: Kuźnia, bar, serwerownia, pompy, ściana zaginionych) ma obrys i drzwi. `visibleHubRooms`
+`rooms[]` w układzie (`_life.mjs`: Kuźnia, bar, serwerownia, pompy, ściana zaginionych, lecznica, magazyn, sypialnia) ma obrys i drzwi. `visibleHubRooms`
 (`src/world/hubRooms.ts`) zwraca wnętrza, w których stoi kamera albo których drzwi widać; `HubRoomView` chowa resztę razem z ich
 mieszkańcami. Statyczna geometria wnętrza to jedna siatka na materiał, bez podziału na komórki. Wyjątkiem jest Kuźnia ze śluzą: jest
 długa, więc dzieli ją `LONG_ROOM_BATCH`, a `HubRoomView.track` odrzuca kawałki poza ostrosłupem widzenia ich prostopadłościanem.

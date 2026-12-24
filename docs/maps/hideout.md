@@ -20,14 +20,17 @@ Osie: +X wschód, +Z południe. Perony y 0, dno kanału −1,6, antresola, galer
 | Serwerownia i radio         | −2…12; 14…22              | fiolet, zieleń           | Bajt i Lena na antenie                                               |
 | Pompy                       | 18…27; 14…22              | bursztyn, błękit         | Iga; prąd i woda całej stacji                                        |
 | Ściana zaginionych          | −24…−18; 14…19            | ciepła biel              | zdjęcia, świece, pamiątki                                            |
+| Magazyn                     | −28…−15; −23…−14          | bursztyn, błękit         | zapasy stacji, zbrojownia za kratą, Rygiel z karabinem, stan zapasów |
+| Sypialnia                   | 6,4…22,4; −23…−14         | fiolet, bursztyn         | prycze, piecyk, śpiący ludzie, drzemka i kanapa                      |
 | Antresola                   | 4…24; −13…−8 (y 5,5)      | fiolet                   | łóżka, grządki, kuchenka, Zofia pod spodem                           |
 | Kładka i galeria południowa | 5…7 i 3…11; 10…13 (y 5,5) | bursztyn                 | widok na całą halę, fotel z lampą, drugie schody                     |
 
 Przejścia tworzą pętle: P1 → schody → antresola → kładka → galeria → schody → P2 → mostek → P1. Z kanału wychodzi się zejściami przy
 x 24…27 (północ) i −20…−17 (południe).
 
-Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex]` (41 kadrów z oczu gracza), portrety:
-`node tools/screens/hideoutPortraits.mjs`.
+Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex] [none|all]` (53 kadry z oczu gracza; ostatni
+argument to stan kampanii), portrety: `node tools/screens/hideoutPortraits.mjs`. Zmienne: `SHOT_UPGRADES=all` (sale rozbudowy, kadry 60–69),
+`SHOT_SHIFT=night|dawn`, `SHOT_PORT`, `SHOT_WORKERS`.
 
 ### Ostrzeżenia `map:qa`, które zostają
 
@@ -38,6 +41,22 @@ Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex]` (41 kadrów 
 - „Przenikające się modele” pod sklepieniem (y 12): żebra celowo wchodzą w kratownicę, a talerz anteny jest do niej przykręcony.
 - „Brak dojścia do końca rampy” przy zejściach do wody: rampa kończy się pod lustrem wody, poniżej podłogi liczonej przez audyt.
   Test `hubScene` i przejście w grze potwierdzają, że gracz wychodzi z kanału.
+
+### Skrzydło zachodnie (24 XII 2026)
+
+Za zachodnią bramą Kuźni: 6 sal rozbudowy, generator `tools/hub/kamienna/_wing.mjs`, opis w `docs/systems/hub.md` („Rozbudowa i skrzydło zachodnie”). Bez zakupów skrzydła nie widać. Sale obejrzano na zrzutach (`SHOT_UPGRADES=all`); ręczna gra jeszcze przed nami.
+
+### Magazyn i sypialnia (24 XII 2026)
+
+Obie sale leżą za północną ścianą peronu 1 i są dostępne od początku. Generator: `_store.mjs`, `_dorm.mjs`, `_guards.mjs`; zasady i straż:
+`docs/systems/hub.md` („Magazyn, sypialnia i straż”).
+
+- **Magazyn 13 × 9 m, wysokość 3,8 m:** wejście z czarno-bursztynową ościeżą obok tablicy misji. Pierwszy kadr: strażnik przed kratą zbrojowni
+  i zielony ekran zapasów. Dalej zatoki 1–4 w błękicie, beczki z wodą, regały z częściami i ściana słoików.
+- **Sypialnia 16 × 9 m, wysokość 3,3 m:** wejście pod fioletowym szyldem, na osi piecyk z fotelem. Zachodnia część to 8 prycz w dwóch
+  rzędach z zasłonami, wschodnia — kanapa, stół, szafki i umywalki.
+- **Rzeczy przeniesione z hali, żeby zrobić drzwi:** wentylator i łóżko polowe przy poligonie, paleta i wózek narzędziowy przy tablicy misji.
+- **Limity pilnowane testami:** 72 światła układu na każdym etapie kampanii (pula rysuje 8 naraz) i 40 NPC bez rozbudowy.
 
 ## Historia: projekt z XI 2026
 

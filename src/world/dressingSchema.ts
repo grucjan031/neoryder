@@ -507,6 +507,8 @@ export const cityLightSchema = z.object({
   floorY: finite.optional(),
   /** Mnożnik ważności przy wyborze do puli świateł (brak = 1): klucz kadru wygrywa z bliższymi źródłami. */
   priority: positive.optional(),
+  /** Światło wnęki przy korytarzu: odpada z puli, gdy jest za plecami patrzącego i niczego w kadrze nie doświetla. */
+  frontOnly: z.boolean().optional(),
   /**
    * Prostokąt (rzut XZ), z którego lampa ma sens: poza nim nie trafia do puli, więc nie prześwituje przez ściany
    * i nie zabiera miejsca lampom pomieszczenia. `y0`/`y1` (opcjonalne) zawężają też wysokość oka gracza, żeby lampy

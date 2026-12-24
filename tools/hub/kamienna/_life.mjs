@@ -6,6 +6,7 @@ import { PI, SEAT, Y, decor, furn, pt } from './_kit.mjs';
 import { NPC_LOOK } from './_looks.mjs';
 import { FIRE } from './_hall.mjs';
 import { DESK, TRAM } from './_tram.mjs';
+import { DORM_FREE, DORM_SOFA_FREE, DORM_STOVE, MATTRESS } from './_dorm.mjs';
 import {
   BAR,
   BUNKS,
@@ -18,6 +19,10 @@ import {
   MEMORIAL,
   PUMPS,
   SERVER,
+  STORE,
+  STORE_DOOR,
+  DORM,
+  DORM_DOOR,
 } from './_shell.mjs';
 
 const UP = Y.gallery;
@@ -27,11 +32,16 @@ const at = (x, z, pauseS, animation, yawDeg, y) => ({
   stop: { pauseS, animation, yawDeg },
 });
 export const ROUTES = {
-  // Kuba nosi skrzynki: bar, tablica Szrona, stragan Marka.
+  // Kuba nosi skrzynki: bar, tablica Szrona, magazyn (zachodnią stroną drzwi, żeby dało się minąć), stragan Marka.
   kuba: [
     at(-8, -8.45, 5, 'PickUp_Table', 180),
     pt(-22.4, -8.45),
     at(-23, -8.45, 4, 'Idle_Talking_Loop', 180),
+    pt(-26.75, -8.45),
+    pt(-26.75, -16.4),
+    at(-23.2, -16.2, 6, 'PickUp_Table', 0),
+    pt(-26.75, -16.4),
+    pt(-26.75, -8.45),
     pt(-26.1, -8.45),
     pt(-26.1, 8.6),
     at(-10.8, 8.9, 7, 'PickUp_Table', 0),
@@ -327,6 +337,25 @@ const LOOKS = [
   ['look_capes', 'Przejrzyj wieszak', -27.6, 1.2, 5.95, 0.6, 1.4, 1.6],
   ['look_scores', 'Sprawdź wyniki', 20.55, 2.15, -12.9, 2, 1.3, 0.3],
   ['look_laundry', 'Zajrzyj do kosza', 1.2, 0.6, -12.1, 1.8, 1.1, 1.2],
+  // Magazyn.
+  [
+    'look_stock_book',
+    'Zajrzyj do księgi wydań',
+    -23.1,
+    1.2,
+    -14.5,
+    1.7,
+    0.6,
+    0.8,
+  ],
+  ['look_armoury', 'Zajrzyj przez kratę', -26, 1.4, -20.4, 3.6, 1.9, 0.3],
+  ['look_jars', 'Obejrzyj słoje', -18.7, 1.8, -14.15, 2.8, 1.9, 0.4],
+  ['look_barrels', 'Opukaj beczkę', -15.6, 0.9, -17.6, 1, 1.6, 2.3],
+  // Sypialnia.
+  ['look_who_sleeps', 'Sprawdź, kto gdzie śpi', 6.65, 1.7, -18.3, 0.4, 1.9, 3],
+  ['look_stove', 'Ogrzej ręce', DORM_STOVE.x, 0.8, DORM_STOVE.z, 0.7, 1.2, 0.7],
+  ['look_basins', 'Spójrz w lustro', 22.1, 1.35, -16.1, 0.6, 1.1, 1.8],
+  ['look_letter', 'Zerknij na stół', 15.05, 0.95, -16, 1, 0.4, 0.75],
 ];
 
 function props(L) {
@@ -344,6 +373,10 @@ function props(L) {
         },
       }),
     });
+  /** Gdzie gracz staje po drzemce na ostatnio dodanym łóżku. */
+  const wakeAt = (x, y, z, yawDeg) => {
+    L.props.at(-1).wake = { position: { x, y, z }, yawDeg };
+  };
   add(
     'jukebox',
     'jukebox',
@@ -582,6 +615,31 @@ function props(L) {
     0.5,
     1.7,
   );
+  wakeAt(BUNKS[2], UP, -9.9, 140);
+  add(
+    'dorm_free',
+    'bed',
+    'Prześpij się',
+    DORM_FREE.x,
+    MATTRESS.lower + 0.15,
+    DORM_FREE.z - 0.2,
+    0.94,
+    0.5,
+    1.7,
+  );
+  wakeAt(DORM_FREE.x, 0, -17.2, -50);
+  add(
+    'seat_dorm',
+    'seat',
+    s,
+    DORM_SOFA_FREE.x,
+    0.6,
+    DORM_SOFA_FREE.z,
+    0.9,
+    0.8,
+    0.9,
+    [DORM_SOFA_FREE.x - 0.05, DORM_SOFA_FREE.z, 90],
+  );
   add(
     'klaser_table',
     'klaser',
@@ -609,6 +667,10 @@ function rooms(L) {
   room('pumps', [17, 28.5, 13.9, 24], [21.9, 24.1, 12.9, 14.1, 3.3]);
   room('clinic', [-15.6, -2.7, 13.9, 23], [-6.5, -4.5, 12.9, 14.1, 3.1]);
   room('memorial', [-25, -17, 13.9, 21], [-23.1, -18.9, 12.9, 14.1, 4.3]);
+  const north = (r, east) => [r.x0 - 0.6, r.x1 + east, r.z0 - 1, -13.9];
+  const door = (d) => [d.x0 - 0.1, d.x1 + 0.1, -14.1, -12.9, d.top + 0.2];
+  room('store', north(STORE, 0.9), door(STORE_DOOR));
+  room('dorm', north(DORM, 0.6), door(DORM_DOOR));
 }
 
 function zones(L) {
@@ -639,5 +701,7 @@ function zones(L) {
   z('power', 'Pompy', PUMPS, 'amber');
   z('memorial', 'Ściana zaginionych', MEMORIAL, 'white');
   z('clinic', 'Lecznica', CLINIC, 'white');
+  z('store', 'Magazyn', STORE, 'amber');
+  z('dorm', 'Sypialnia', DORM, 'violet');
   z('portal_e', 'Tunel na poligon', { x0: 28, x1: 34, z0: -6, z1: 6 }, 'blue');
 }

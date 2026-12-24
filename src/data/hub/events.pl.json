@@ -690,5 +690,117 @@
       "npc": "bruno",
       "text": "SMAROWANA WCZORAJ! ...Wczoraj smarowana. Ma chodzić cicho. Ja też próbuję."
     }
+  ],
+  "guard": [
+    {
+      "npc": "rygiel",
+      "text": "Przechodzisz czy pobierasz? Bo na pobieranie jest zeszyt."
+    },
+    {
+      "npc": "rygiel",
+      "text": "Widzę cię. To dobrze. Gorzej, jak kogoś nie widzę."
+    },
+    {
+      "npc": "kordon",
+      "text": "Swój idzie. Przepuścić."
+    },
+    {
+      "npc": "kordon",
+      "text": "Dzień dobry. Brama cała, ja też."
+    },
+    {
+      "npc": "zawias",
+      "text": "Cicho za wrotami. Aż za cicho. ...Nie, normalnie cicho."
+    },
+    {
+      "npc": "flara",
+      "text": "Uważaj na schodek. Trzeci tu dziś poleciał."
+    },
+    {
+      "npc": "zmora",
+      "text": "Stój. ...A, to ty. Idź. Zdrowych snów."
+    },
+    {
+      "npc": "cwiek",
+      "text": "Wyrównaj krok! Żartuję. Chodź, jak chcesz."
+    },
+    {
+      "npc": "cwiek",
+      "text": "Peron czysty. Dywan u Flaneli też, ale to nie moja zasługa."
+    },
+    {
+      "npc": "stempel",
+      "text": "Pieczątka? Dobra, twoją twarz mam na stałe."
+    },
+    {
+      "npc": "huk",
+      "text": "Idziesz w moją stronę? Super. Rzadko mam towarzystwo."
+    },
+    {
+      "npc": "jaskolka",
+      "text": "Nie zasłaniaj tunelu. O, tak. Dziękuję."
+    }
+  ],
+  "built": [
+    {
+      "npc": "szpula",
+      "text": "O, przynieśli! Mówiłam, że zmieści się pod tamtą ścianą."
+    },
+    {
+      "npc": "klin",
+      "text": "Nowe. Pachnie nowym. Zaraz zapachnie kawą."
+    },
+    {
+      "npc": "mrowka",
+      "text": "Dziękujemy, szefostwo! Kurogane też dziękuje, tylko nie wie za co."
+    },
+    {
+      "npc": "tuba",
+      "text": "Drodzy słuchacze, właśnie urośliśmy o jedną salę!"
+    },
+    {
+      "npc": "korba",
+      "text": "Podłączone. Nie dotykać czerwonego. Żadnego nie ma, ale nie dotykać."
+    },
+    {
+      "npc": "balbina",
+      "text": "Kwiatek bym tu postawiła. I drugi. No, trzy."
+    },
+    {
+      "npc": "cewka",
+      "text": "Słyszysz, jak mruczy? To jest dźwięk cudzych pieniędzy."
+    },
+    {
+      "npc": "sroka",
+      "text": "Świecące! Moje! Znaczy: nasze."
+    },
+    {
+      "npc": "lotka",
+      "text": "Pierwszy lot za godzinę. Drugi, jak pierwszy wróci."
+    },
+    {
+      "npc": "echo",
+      "text": "Już o tym mówią na górze. Nie wiedzą jeszcze, że o nas."
+    },
+    {
+      "npc": "szyfr",
+      "text": "Sznurek od tego do tamtego. I od tamtego do prezesa."
+    },
+    {
+      "npc": "garda",
+      "text": "Dobra robota. Sprzedałabym to, gdyby nie było nasze."
+    },
+    {
+      "npc": "trop",
+      "text": "Wiozłem to na rowerze. Całe. Nie pytaj, jak."
+    },
+    {
+      "npc": "stempel",
+      "text": "Przyjęto na stan. Pieczątka, podpis, brawa."
+    },
+    {
+      "npc": "huk",
+      "text": "Czyli mam teraz dłuższy obchód. Nie narzekam. Trochę narzekam."
+    }
   ]
 }

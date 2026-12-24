@@ -67,6 +67,14 @@ import {
   isWorkshopOffer,
   unlockDefinitions,
 } from './unlocksSchema';
+import {
+  hideoutIncome,
+  hideoutLevel,
+  hideoutOffer,
+  hideoutUpgrades,
+  settleHideout,
+  type HideoutPayout,
+} from './hideout';
 import { legendaryDefinitions } from './legendarySchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
@@ -845,6 +853,53 @@ export class MetaManager {
   setHubRecord(id: string, score: number): void {
     const records = (this.current.hubRecords ??= {});
     records[id] = Math.max(records[id] ?? 0, score);
+  }
+
+  /** Kupuje następny stopień placówki kryjówki. */
+  buyHideoutUpgrade(id: string): void {
+    const facility = hideoutUpgrades.facilities.find((f) => f.id === id);
+    if (!facility) throw new Error(format(copy.unknownUnlock, { id }));
+    const { tier, next, lock } = hideoutOffer(
+      this.current.hideout,
+      facility,
+      this.current.data,
+    );
+    if (!next) throw new Error(copy.unlocked);
+    if (lock === 'level')
+      throw new Error(format(copy.hideoutLevel, { n: next.level }));
+    if (lock === 'cost') throw new Error(copy.data);
+    this.current.data -= next.cost;
+    const hideout = (this.current.hideout ??= {
+      tiers: {},
+      carry: 0,
+      earned: 0,
+    });
+    hideout.tiers[id] = tier + 1;
+    this.events?.emit('hideout_upgraded', {
+      facility: id,
+      tier: tier + 1,
+      level: hideoutLevel(hideout),
+    });
+  }
+
+  /** Wypłaca dochód kryjówki za podany czas; `null`, gdy nic nie zarabia. */
+  collectHideout(time: {
+    playMs: number;
+    awayMs: number;
+  }): HideoutPayout | null {
+    const { hideout } = this.current;
+    if (!hideout || hideoutIncome(hideout).play <= 0) return null;
+    const payout = settleHideout(hideout, time);
+    this.current.data += payout.total;
+    if (payout.total > 0)
+      this.events?.emit('hideout_income', { total: payout.total });
+    return payout;
+  }
+
+  /** Debug: ustawia stopnie placówek bez opłaty. */
+  setHideoutTiers(tiers: Record<string, number>): void {
+    const { carry = 0, earned = 0 } = this.current.hideout ?? {};
+    this.current.hideout = { tiers, carry, earned };
   }
 
   acceptContract(contact: string, completed: ReadonlySet<string>) {

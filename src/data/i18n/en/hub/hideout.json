@@ -53,6 +53,36 @@
       "text": "INFIRMARY"
     },
     {
+      "text": "STORES"
+    },
+    {
+      "text": "FOOD"
+    },
+    {
+      "text": "PARTS"
+    },
+    {
+      "text": "WATER"
+    },
+    {
+      "text": "1"
+    },
+    {
+      "text": "2"
+    },
+    {
+      "text": "3"
+    },
+    {
+      "text": "4"
+    },
+    {
+      "text": "5"
+    },
+    {
+      "text": "DORMITORY"
+    },
+    {
       "text": "POST"
     },
     {
@@ -368,6 +398,46 @@
     {
       "id": "seat_waiting",
       "label": "Sit down"
+    },
+    {
+      "id": "look_stock_book",
+      "label": "Look into the issue ledger"
+    },
+    {
+      "id": "look_armoury",
+      "label": "Look through the bars"
+    },
+    {
+      "id": "look_jars",
+      "label": "Look at the jars"
+    },
+    {
+      "id": "look_barrels",
+      "label": "Knock on a barrel"
+    },
+    {
+      "id": "look_who_sleeps",
+      "label": "See who sleeps where"
+    },
+    {
+      "id": "look_stove",
+      "label": "Warm your hands"
+    },
+    {
+      "id": "look_basins",
+      "label": "Look in the mirror"
+    },
+    {
+      "id": "look_letter",
+      "label": "Glance at the table"
+    },
+    {
+      "id": "dorm_free",
+      "label": "Take a nap"
+    },
+    {
+      "id": "seat_dorm",
+      "label": "Sit down"
     }
   ],
   "zones": [
@@ -430,6 +500,14 @@
     {
       "id": "portal_e",
       "label": "Training Tunnel"
+    },
+    {
+      "id": "store",
+      "label": "Stores"
+    },
+    {
+      "id": "dorm",
+      "label": "Dormitory"
     }
   ],
   "setPieces": [

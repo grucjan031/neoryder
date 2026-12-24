@@ -1,6 +1,7 @@
 // Dane ożywienia i dźwięku tła. Pozycje świateł, ognisk i przecieków muszą się zgadzać z układem,
 // dlatego oba pliki powstają razem z `hideout.json`.
-import { BAR, FORGE, PUMPS, SERVER } from './_shell.mjs';
+import { BAR, FORGE, PUMPS, SERVER, STORE } from './_shell.mjs';
+import { DORM_BUNKS, DORM_STOVE, DORM_Z } from './_dorm.mjs';
 import { DRIPS, FIRE } from './_hall.mjs';
 import { BAR_FIRE, STOVE_STEAM } from './_rooms.mjs';
 
@@ -83,6 +84,10 @@ export function buildSoundscape() {
       at('generator', pumps.x, 1.5, pumps.z + 2, 13, 0.24),
       at('water', pumps.x, 0.4, pumps.z, 9, 0.6),
       at('rain', 6, 9, -6, 14, 0.1),
+      // Sypialnia: piecyk, a pod trzecią pryczą Kilof. Magazyn: chłodnia mruczy za regałem.
+      at('fire', DORM_STOVE.x, 0.7, DORM_STOVE.z, 6, 0.22),
+      at('snore', DORM_BUNKS[2], 0.8, DORM_Z.n, 6),
+      at('generator', STORE.x1 - 1.2, 1.2, STORE.z0 + 2, 9, 0.12),
     ],
   };
 }

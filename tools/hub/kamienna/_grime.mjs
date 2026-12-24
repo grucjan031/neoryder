@@ -4,10 +4,12 @@ import {
   BAR,
   CLINIC,
   FORGE,
+  DORM,
   LOCK,
   MEMORIAL,
   PUMPS,
   SERVER,
+  STORE,
 } from './_shell.mjs';
 import { DRIPS, FIRE } from './_hall.mjs';
 
@@ -74,7 +76,8 @@ function hall(wall, floor) {
           side,
           z,
           i % 4 ? 'met_limescale_drips' : 'met_rust_drips',
-          x + 0.9,
+          // Pierwszy naciek omija szew nad drzwiami magazynu.
+          x + (side === 'n' && i === 0 ? 1.7 : 0.9),
           4.4,
           1.3,
           1.2,
@@ -287,5 +290,15 @@ function rooms(wall, floor) {
   floor('puddle2', PUMPS.x1 - 2.1, PUMPS.z1 - 2.6, 2, 1.1, 1.6);
   wall('w', PUMPS.x0, 'met_limescale_drips', PUMPS.z0 + 5, 2.8, 1.2, 1.1);
   wall('e', PUMPS.x1, 'met_rust_drips', PUMPS.z0 + 3, 2.8, 1.1, 1);
+  // Magazyn: ślady wózka od drzwi do zatok, rdza przy beczkach. Sypialnia: mokro przy umywalkach.
+  floor('tire_marks', -26.3, -15.6, 2.8, 1.1, Q);
+  floor('tire_marks', -22.6, -21.4, 2.8, 1.1, 0.05);
+  floor('oil_stain', STORE.x1 - 2, -20.6, 1.1, 1, 0.8);
+  floor('floor_hazard', -26, -20.02, 3.4, 0.42, 0);
+  wall('e', STORE.x1, 'met_rust_drips', -19.6, 2.9, 1.2, 1.1);
+  wall('w', STORE.x0, 'leak_streak', -22.4, 2.7, 1, 2);
+  floor('mall_wet_footprints', DORM.x1 - 1.6, -16.4, 0.8, 1.7, Q);
+  floor('puddle1', DORM.x1 - 0.9, -15.4, 1.1, 0.7, 0.4);
+  wall('n', DORM.z0, 'met_limescale_drips', 16.2, 2.5, 1.1, 0.9);
   wall('w', MEMORIAL.x0, 'leak_streak', MEMORIAL.z0 + 0.8, 2.5, 0.7, 1.6);
 }

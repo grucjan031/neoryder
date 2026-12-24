@@ -1206,3 +1206,32 @@ it('z kanału wychodzi się pieszo obydwoma zejściami do wody', async () => {
     expect(position(scene).y).toBeGreaterThan(-0.15);
   }
 });
+
+it('po drzemce gracz wstaje przy swojej pryczy, a adres nie niesie starej sali', async () => {
+  const beds = loadHubLayout(hideout).props!.filter((p) => p.kind === 'bed');
+  expect(beds.map((p) => p.id).sort()).toEqual(['bunk_free', 'dorm_free']);
+  const nap = await setup('scene=hub&built=hackers&shift=evening');
+  expect(nap.commands.execute('hub use dorm_free')).toBe('true');
+  for (let i = 0; i <= Math.ceil(tuning.hub.napFadeS / SIM_DT) + 1; i++)
+    nap.scene.step(SIM_DT, idle);
+  const target = new URLSearchParams(
+    String(nap.navigate.mock.calls[0]![0]).slice(1),
+  );
+  expect(target.get('wake')).toBe('dorm_free');
+  expect(target.get('shift')).toBe('night');
+  expect(target.has('built')).toBe(false);
+
+  for (const { id, wake, focus } of beds) {
+    const { scene } = await setup(`scene=hub&wake=${id}`);
+    for (let i = 0; i < 60; i++) scene.step(SIM_DT, idle);
+    const at = position(scene);
+    // Stoi, gdzie ma stać (nic go nie wypchnęło ani nie spadł), i ma pryczę pod ręką.
+    expect(
+      Math.hypot(at.x - wake!.position.x, at.z - wake!.position.z),
+    ).toBeLessThan(0.05);
+    expect(Math.abs(at.y - wake!.position.y)).toBeLessThan(1.2);
+    expect(
+      Math.hypot(at.x - focus.position.x, at.z - focus.position.z),
+    ).toBeLessThan(2.5);
+  }
+});

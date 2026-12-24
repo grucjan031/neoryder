@@ -150,6 +150,9 @@ export const hubEventsSchema = z.object({
   /** Ktoś dłużej leży pod niebem z żarówek; ktoś przeszedł przez bramkę w śluzie. */
   stars: comments,
   gate: comments,
+  /** Świeżo kupiona sala; strażnik mijany pierwszy raz w czasie wizyty. */
+  built: comments,
+  guard: comments,
 });
 export const HUB_EVENT_KINDS = [
   'powerDip',
@@ -174,6 +177,8 @@ export const HUB_EVENT_KINDS = [
   'arcadeRecord',
   'stars',
   'gate',
+  'built',
+  'guard',
 ] as const;
 export type HubEventKind = (typeof HUB_EVENT_KINDS)[number];
 export type HubEvents = z.infer<typeof hubEventsSchema>;

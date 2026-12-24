@@ -3,7 +3,8 @@ import { C, PI, Q, Y } from './_kit.mjs';
 import { NOOK } from './_forge.mjs';
 import { BAR_FIRE } from './_rooms.mjs';
 import { BEDS, BED_Z } from './_clinic.mjs';
-import { LOCK } from './_shell.mjs';
+import { LOCK, STORE } from './_shell.mjs';
+import { CAGE } from './_store.mjs';
 
 const text = (label, x, y, z, w, yaw, color, gate, extra = {}) => ({
   text: label,
@@ -123,11 +124,15 @@ export function applyCampaign(layout) {
     board('OBŁAWY · MAGAZYN 9', 1.9, 2.4, C.amber, span(M[2], M[6])),
     board('ŚLUZA → TRZY SKRZYDŁA', 1.9, 2.45, C.green, span(M[12], M[13])),
     board('ANTRESOLA · CISZEJ', 1.9, 2.6, C.white, span(M[13], M[15])),
-    board('TABLICA PUSTA', 2.66, 2.2, C.white, span(M[20])),
-    board(
+    board('TABLICA PUSTA', 2.48, 2.2, C.white, span(M[20])),
+    // Między szyldem magazynu a szafką: oba zasłaniałyby dłuższy napis.
+    text(
       'Kampania ukończona — tryb wolny wkrótce',
-      2.3,
-      5.2,
+      -23.95,
+      2.12,
+      -12.68,
+      2.4,
+      0,
       C.white,
       span(M[20]),
     ),
@@ -140,9 +145,10 @@ export function applyCampaign(layout) {
     text('UMOWA TYMONA', -46.6, 1.9, -8.96, 1.25, 0, C.white, span(M[7], M[9])),
     text(
       'MAGAZYN · KLUCZ U SZRONA',
-      20.6,
-      2.5,
-      -12.96,
+      // Tymon siedzi za roletą zbrojowni; klucz ma tylko kapitan.
+      (STORE.x0 + CAGE.x1) / 2,
+      2.6,
+      CAGE.z1 + 0.13,
       1.9,
       0,
       C.amber,

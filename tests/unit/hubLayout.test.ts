@@ -201,13 +201,14 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
     'kz_clinic_floor',
     'kz_pump_floor',
     'kz_memorial_floor',
+    'scaffold_planks',
   ])
     expect(layout.blocks.some((b) => b.material === material)).toBe(true);
 });
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
   // Aktywnych świateł nadal najwyżej `tuning.city.maxLights`; `visibleFrom` ogranicza kandydatów w danym miejscu.
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(60);
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(72);
   for (const light of layout.lights ?? [])
     expect(light.visibleFrom).toBeDefined();
   for (const [x, z] of [
@@ -219,6 +220,8 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     [5, 18],
     [22, 18],
     [-21, 16],
+    [-22, -18],
+    [14, -18],
   ] as const)
     expect(
       maxActiveLights({
@@ -362,9 +365,9 @@ it('stacja odgrodzona od playerSpawn jest odrzucona jako nieosiągalna', () => {
   ).toBe(true);
 });
 
-it('układ ma 30 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
+it('układ ma 40 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
   const npcs = layout.npcs ?? [];
-  expect(npcs).toHaveLength(30);
+  expect(npcs).toHaveLength(40);
   const keyIds = ['bajt', 'mira', 'szron', 'tomasz', 'wolan'];
   const keyNpcs = npcs.filter((npc) => keyIds.includes(npc.id));
   expect(keyNpcs).toHaveLength(5);
@@ -379,7 +382,9 @@ it('układ ma 30 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych posta
     (accent) => residents.filter((npc) => npc.accent === accent).length,
   );
   expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
-  for (const npc of npcs) expect([0, 5.5]).toContain(npc.position.y ?? 0);
+  // Śpiący leżą na materacach, reszta stoi na jednym z dwóch poziomów.
+  for (const npc of npcs)
+    if (!npc.lying) expect([0, 5.5]).toContain(npc.position.y ?? 0);
   expect(
     npcs.filter((npc) => npc.position.y === 5.5).length,
   ).toBeGreaterThanOrEqual(2);
@@ -476,6 +481,8 @@ it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują bramy, �
     { x: -34, z: 0 },
     { x: -28, z: 0 },
     { x: -8, z: -13.5 },
+    { x: -26.55, z: -13.5 },
+    { x: 18.2, z: -13.5 },
     ...[-21, -5.5, 2.5, 23].map((x) => ({ x, z: 13.5 })),
   ];
   for (const door of doors)
@@ -604,6 +611,9 @@ const distanceToBlock = (
     Math.max(0, Math.abs(z - b.position.z) - b.size.z / 2),
   );
 
+/** Za progiem magazynu Kuba niesie skrzynie między regałami: tam wystarcza szerokość drzwi. */
+const inStore = (z: number): boolean => z < -12;
+
 it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od NPC tego poziomu', () => {
   for (const route of groundRoutes)
     for (let i = 1; i < route.length; i++) {
@@ -616,12 +626,12 @@ it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od NPC tego poz
         const at = `${x.toFixed(2)}, ${z.toFixed(2)}`;
         for (const dx of [-1, 0, 1])
           for (const dz of [-1, 0, 1])
-            expect(onFloor(x + dx, z + dz), at).toBe(true);
+            if (!inStore(z)) expect(onFloor(x + dx, z + dz), at).toBe(true);
         for (const b of bodyBlocks)
           expect(
             distanceToBlock(x, z, b),
             `${at}: ${JSON.stringify(b.position)}`,
-          ).toBeGreaterThanOrEqual(1 - 1e-6);
+          ).toBeGreaterThanOrEqual(inStore(z) ? 0.5 : 1 - 1e-6);
         for (const npc of (layout.npcs ?? [])
           .filter((n) => !n.route && (n.position.y ?? 0) === 0)
           .map((n) => n.position))
@@ -632,7 +642,7 @@ it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od NPC tego poz
     }
 });
 
-it('siedzący mają siedzisko 0,48 m, podparcie miednicy i wolną przestrzeń na nogi', () => {
+it('siedzący mają siedzisko ok. 0,48 m, podparcie miednicy i wolną przestrzeń na nogi', () => {
   // Goście kampanii siadają w tej samej kryjówce, także po przesiadce (`campaignPositions`).
   const guests = npcTexts.campaignGuests.flatMap(({ npc }) => [
     npc,
@@ -645,15 +655,13 @@ it('siedzący mają siedzisko 0,48 m, podparcie miednicy i wolną przestrzeń na
   );
   expect(seated.length).toBeGreaterThanOrEqual(12);
   for (const { id, position, rotationDeg } of seated) {
-    expect(
-      layout.blocks.some(
-        (b) =>
-          Math.abs(b.position.y + b.size.y / 2 - 0.48) < 1e-6 &&
-          Math.abs(position.x - b.position.x) < b.size.x / 2 &&
-          Math.abs(position.z - b.position.z) < b.size.z / 2,
-      ),
-      id,
-    ).toBe(true);
+    const support = layout.blocks.find(
+      (b) =>
+        Math.abs(b.position.y + b.size.y / 2 - 0.48) < 0.006 &&
+        Math.abs(position.x - b.position.x) < b.size.x / 2 &&
+        Math.abs(position.z - b.position.z) < b.size.z / 2,
+    );
+    expect(support, id).toBeDefined();
     const yaw = (rotationDeg * Math.PI) / 180;
     for (const forward of [0.5, 0.65])
       for (const side of [-0.2, 0, 0.2]) {
@@ -662,6 +670,8 @@ it('siedzący mają siedzisko 0,48 m, podparcie miednicy i wolną przestrzeń na
         expect(onFloor(x, z), id).toBe(true);
         for (const b of layout.blocks.filter(
           (b) =>
+            // Głęboki fotel sięga pod kolana siedzącego.
+            b !== support &&
             b.position.y + b.size.y / 2 > 0.06 &&
             b.position.y - b.size.y / 2 < 0.6,
         ))

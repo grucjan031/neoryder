@@ -1,0 +1,225 @@
+{
+  "panel": {
+    "level": "Hideout level {level}",
+    "levelMax": "Maximum level",
+    "toNext": "To level {level}: {count}",
+    "purchases": {
+      "one": "{n} purchase",
+      "few": "{n} purchases",
+      "many": "{n} purchases"
+    },
+    "incomePlay": "While playing",
+    "incomeAway": "While away",
+    "perHour": "{n} NOX/h",
+    "bonus": "Level bonus: +{n}%",
+    "awayCap": "While you're away, the hideout earns half as much for up to {h} h.",
+    "earned": "Taken from Kurogane Arms: {n} NOX",
+    "tier": "Tier {n}/{max}",
+    "nextTier": "Next tier",
+    "adds": "+{n} NOX/h",
+    "buy": "Buy for {n} NOX",
+    "lockLevel": "Requires hideout level {n}",
+    "lockCost": "Need {n} more NOX",
+    "max": "Fully upgraded",
+    "built": "Bought. Close the model and the crew will get to work.",
+    "retry": "Try again",
+    "saveError": "Couldn't save the purchase. Try again."
+  },
+  "report": {
+    "kicker": "KAMIENNA REPORT",
+    "title": "While you were away",
+    "away": "Away: {time}",
+    "play": "In game: {time}",
+    "capped": "Coffers full: we count up to {h} h away.",
+    "total": "+{n} NOX",
+    "row": "+{n}",
+    "collect": "I'll take it",
+    "toast": "Your hideout earned {n} NOX",
+    "hours": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "levels": [
+    "Forgotten station",
+    "Crash pad",
+    "Contact point",
+    "Safe house",
+    "Network",
+    "Operations base",
+    "Underground enterprise",
+    "Thorn in Kurogane's side",
+    "City beneath the city",
+    "Fortress Kamienna"
+  ],
+  "facilities": {
+    "hackers": {
+      "name": "Hacker crew",
+      "role": "Raiding Kurogane Arms accounts",
+      "description": "Bajt's trio takes to the keyboards and skims the arms company's invoices. One transfer at a time, so accounting puts it down to rounding.",
+      "tiers": [
+        {
+          "name": "First desk",
+          "description": "Szpula breaks into the billing system."
+        },
+        {
+          "name": "Second shift",
+          "description": "Another workstation and a wall of old monitors."
+        },
+        {
+          "name": "Full crew",
+          "description": "A third hacker, a dedicated core and a map of Kurogane's network."
+        }
+      ],
+      "report": [
+        "Kurogane Arms paid for a shipment that doesn't exist.",
+        "Kurogane's finance director changed his password three times today. We have all three.",
+        "Kurogane's executive bonuses went to a worthy cause: us.",
+        "Kurogane's bot approved our invoice and wished us a nice day."
+      ]
+    },
+    "radio": {
+      "name": "Pirate radio",
+      "role": "Donations to the Voice of Kamienna",
+      "description": "A booth, a microphone and an antenna running up the shaft. The city listens quietly, then quietly sends money.",
+      "tiers": [
+        {
+          "name": "Booth",
+          "description": "Tuba broadcasts the night news Kurogane won't air."
+        },
+        {
+          "name": "Control room",
+          "description": "A transmitter rack and a producer. The signal reaches across the river."
+        },
+        {
+          "name": "Voice of the city",
+          "description": "An antenna, a neon sign and listeners across the metropolis."
+        }
+      ],
+      "report": [
+        "Listeners chipped in after the show about accidents at Kurogane's factory.",
+        "Someone from Kurogane's offices requested a song. No name, generous tip.",
+        "Kurogane jammed us for an hour. Donations doubled.",
+        "Today's Explosion breaks another audience record."
+      ]
+    },
+    "miners": {
+      "name": "NOX mine",
+      "role": "Mining rigs on Kurogane's power grid",
+      "description": "The racks crunch NOX day and night. Kurogane Arms gets the power bill. That's where we plugged in the cable.",
+      "tiers": [
+        {
+          "name": "Rack row",
+          "description": "The first rigs and a cable you shouldn't ask about."
+        },
+        {
+          "name": "Cooling",
+          "description": "A second row, ventilation and someone on duty with a wrench."
+        },
+        {
+          "name": "Computing reactor",
+          "description": "A central core, powered straight from the substation."
+        }
+      ],
+      "report": [
+        "Kurogane Arms exceeded its power budget again. Our condolences.",
+        "The racks ran hot all night. The cat moved into the mine.",
+        "A full block came in. Rig number three earned a sticker.",
+        "Kurogane's electrician is hunting the leak. Wrong side of the river."
+      ]
+    },
+    "drones": {
+      "name": "Drone nest",
+      "role": "Intercepting Kurogane deliveries",
+      "description": "Little drones fly out through the shaft and return with other people's parcels. Kurogane files them under shipping losses.",
+      "tiers": [
+        {
+          "name": "Launch rack",
+          "description": "The first pair of drones and a mechanic with a soldering iron."
+        },
+        {
+          "name": "Flight workshop",
+          "description": "A repair bench, spare parts and an operator in goggles."
+        },
+        {
+          "name": "Squadron",
+          "description": "A second rack and drones in the air above the hall."
+        }
+      ],
+      "report": [
+        "The drones brought back a crate of sights and someone's lunch.",
+        "A Kurogane convoy lost three parcels on a single turn.",
+        "One drone returned wearing someone else's serial number. We're keeping it.",
+        "Kurogane posted a bounty on a 'flock of aggressive birds'."
+      ]
+    },
+    "smugglers": {
+      "name": "Smuggling network",
+      "role": "Selling gear from Kurogane warehouses",
+      "description": "Goods leave Kurogane's warehouse by the back door and enter ours through the west gate. A bicycle handles the rest.",
+      "tiers": [
+        {
+          "name": "Stash",
+          "description": "The first crates and Garda, who knows every alley."
+        },
+        {
+          "name": "Transfer point",
+          "description": "A cargo bike, shelving and a second courier."
+        },
+        {
+          "name": "Trade route",
+          "description": "Containers up to the ceiling and a regular route through the canal."
+        }
+      ],
+      "report": [
+        "Kurogane bought its own parts back from us. At a discount.",
+        "The shipment passed the checkpoint as turnips.",
+        "Kurogane's warehouse guard saw nothing. Twice.",
+        "The crate marked 'this way up' arrived upside down. Sold."
+      ]
+    },
+    "intel": {
+      "name": "Secrets exchange",
+      "role": "Trading Kurogane Arms secrets",
+      "description": "A board, some string and people who read other people's mail for a living. Kurogane's competitors pay for every whisper.",
+      "tiers": [
+        {
+          "name": "Board",
+          "description": "Pani Echo connects the first names with string."
+        },
+        {
+          "name": "Operations table",
+          "description": "A city hologram and a second analyst."
+        },
+        {
+          "name": "Windowless room",
+          "description": "Kurogane's board archives and a live wiretap."
+        }
+      ],
+      "report": [
+        "Three companies bought the same Kurogane secret. All with exclusive rights.",
+        "Kurogane's CEO has a second phone. As of today, so do we.",
+        "The board meeting minutes sold before the meeting ended.",
+        "The board ran out of string. Good week."
+      ]
+    }
+  },
+  "screens": {
+    "target": "KUROGANE ARMS",
+    "taken": "TAKEN",
+    "rate": "NOX/H",
+    "breach": "BREACH",
+    "transfer": "TRANSFER",
+    "onAir": "ON AIR",
+    "mining": "BLOCK",
+    "flight": "FLIGHT",
+    "cargo": "CARGO",
+    "secret": "SECRET",
+    "stock": "SUPPLIES",
+    "stockDays": "DAYS",
+    "stockKinds": {
+      "water": "WATER",
+      "food": "FOOD",
+      "ammo": "AMMO",
+      "parts": "PARTS"
+    }
+  }
+}

@@ -676,6 +676,15 @@
     "keyBackground": "#1a1f28"
   },
   {
+    "id": "kz_banner_iskra",
+    "category": "posters",
+    "width": 752,
+    "height": 1003,
+    "description": "Baner Iskry wycięty z tła (alfa): zwisa na ścianach kryjówki",
+    "subject": "Przeróbka banner_iskra: tło usunięte do przezroczystości, kadr przycięty do tkaniny (0,75:1).",
+    "set": "hideout5"
+  },
+  {
     "id": "mural_spark",
     "category": "posters",
     "width": 1024,

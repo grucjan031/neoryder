@@ -766,6 +766,78 @@
         "Klucz trzynastka. Dopisek Zofii: „Za wyrostek. Uczciwa cena”.",
         "Świeża bułka. Zofia zjada ją co rano i co rano leży nowa."
       ]
+    },
+    {
+      "id": "look_stock_book",
+      "name": "Księga wydań",
+      "lines": [
+        "„Kasza, 2 kg, Hela.” „Kasza, 2 kg, Hela.” „Cukier: NIE, Hela.”",
+        "Na marginesie rysunek konserwy. Podpis: „Wrócisz”.",
+        "Ostatnia strona: „Pożyczone bez pokwitowania” i jedna rubryka. Mira, śrubokręty, 11."
+      ],
+      "shifts": {
+        "night": ["Dopisane drobnym pismem: „szczur, 1, stan stały”."]
+      }
+    },
+    {
+      "id": "look_armoury",
+      "name": "Zbrojownia",
+      "lines": [
+        "Karabiny stoją równo, jak na zbiórce. Każdy ma zawieszkę z imieniem. Trzeci od lewej to Bożena.",
+        "Na kracie kartka: „Klucz jest u Szrona. Nie, nie dorobimy”."
+      ]
+    },
+    {
+      "id": "look_jars",
+      "name": "Słoje z zimą",
+      "lines": [
+        "Ogórki, śliwki, ogórki, coś fioletowego. Na fioletowym znak zapytania i data.",
+        "Najwyższa półka: „Na koniec wojny”. Jeden słoik truskawek. Nikt nie rusza."
+      ]
+    },
+    {
+      "id": "look_barrels",
+      "name": "Beczki z wodą",
+      "lines": [
+        "Pełna, pełna, pełna. Czwarta odpowiada stukiem. Lepiej by było, gdyby nie odpowiadała.",
+        "Kredą: „Po burzy z 14. Dobra na herbatę, zła na wiersze”."
+      ]
+    },
+    {
+      "id": "look_who_sleeps",
+      "name": "Kto gdzie śpi",
+      "lines": [
+        "Lista prycz. Obok „Kilof” ktoś dopisał: „a kto wokół Kilofa: nikt nie śpi”.",
+        "Zdjęcia z dawnych mieszkań. Na jednym okno z widokiem na morze. Podpis: „Sprawdzić, czy stoi”.",
+        "Sześć par kapci na gwoździach. Siódmy gwóźdź jest podpisany twoim imieniem."
+      ]
+    },
+    {
+      "id": "look_stove",
+      "name": "Piecyk",
+      "lines": [
+        "Ciepło wchodzi w palce powoli, jakby pytało o pozwolenie.",
+        "Na drzwiczkach odlany napis „Huta Kamienna 1931”. Ktoś wypolerował go rękawem."
+      ],
+      "shifts": {
+        "dawn": ["Żar przygasł. Dokładasz polano. Teraz jesteś w regulaminie."]
+      }
+    },
+    {
+      "id": "look_basins",
+      "name": "Lustro nad umywalkami",
+      "lines": [
+        "Pęknięte w trzech miejscach. W środkowym wyglądasz jak po ośmiu godzinach snu.",
+        "Na szkle palcem: „MYJ USZY. FLANELA”."
+      ]
+    },
+    {
+      "id": "look_letter",
+      "name": "Karty i list",
+      "lines": [
+        "Niedokończony list: „Mamo, tu jest ciepło i mam górną pryczę...”. Dalej nic. Długopis leży obok.",
+        "Ktoś układa pasjansa od tygodnia. Brakuje damy kier. Jest pod kubkiem."
+      ]
     }
   ]
 }

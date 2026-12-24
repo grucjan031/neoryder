@@ -114,13 +114,13 @@ describe('rozwój sojuszników', () => {
     expect(restored.state.data).toBe(wallet);
   });
 
-  it('odrzuca niedostępne wyposażenie i brak obu walut bez częściowego zakupu', () => {
+  it('odrzuca niedostępne wyposażenie i brak NOX bez częściowego zakupu', () => {
     const state = createStarterMetaState();
     const meta = new MetaManager(state);
     expect(() => meta.buyAllyGear('szron', plates)).toThrow();
+    expect(() => meta.buyAllyGear('szron', 'autostrzykawka')).toThrow();
     meta.debugAddData(1000);
     const before = meta.serialize();
-    expect(() => meta.buyAllyGear('szron', 'autostrzykawka')).toThrow();
     expect(() => meta.buyAllyGear('nadia', plates)).toThrow();
     expect(() => meta.buyAllyGear('szron', 'celownikZwiadowczy')).toThrow();
     expect(() => meta.equipAllyGear('szron', plates)).toThrow();

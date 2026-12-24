@@ -215,6 +215,69 @@
             "Three seventeen. One more moment. Don't breathe on the glass.",
             "The captain, first round. In socks, hole in the left one."
           ]
+        },
+        {
+          "id": "rygiel",
+          "lines": [
+            "At night I take inventory. By day I take inventory of what vanished at night.",
+            "A rat. Same one. We have a deal: he leaves the groats alone, I leave him alone."
+          ]
+        },
+        {
+          "id": "kordon",
+          "lines": [
+            "The three-seventeen runs without lights. I don’t stop it. I tried once.",
+            "At night the gate breathes. So do I, only quieter."
+          ]
+        },
+        {
+          "id": "zawias",
+          "lines": [
+            "Nothing but static in the headset. Best broadcast of the week.",
+            "Someone walked past the gate. A cat. A cat in boots. All right, a person. Gone now."
+          ]
+        },
+        {
+          "id": "flara",
+          "lines": ["[Asleep on her back, boots lined up facing the exit.]"]
+        },
+        {
+          "id": "zmora",
+          "lines": [
+            "The day is for people, the night is for me. The hall looks honest then.",
+            "I’m standing in Flare’s spot. The railing is still warm."
+          ]
+        },
+        {
+          "id": "cwiek",
+          "lines": [
+            "I’m walking on tiptoe. In these boots that’s exercise.",
+            "The captain walks in socks, I walk in boots. We pass without a word so as not to wake anyone."
+          ]
+        },
+        {
+          "id": "flanela",
+          "lines": [
+            "[Dozing in the armchair. The needles are still in her fingers. One more row than before.]"
+          ]
+        },
+        {
+          "id": "pestka",
+          "lines": [
+            "[Fell asleep with the book on her face. Page one hundred and twelve.]"
+          ]
+        },
+        {
+          "id": "kilof",
+          "lines": [
+            "[Snoring. Somebody tied a little bell to his bunk. It’s ringing.]"
+          ]
+        },
+        {
+          "id": "mgla",
+          "lines": [
+            "[Asleep. The note has changed: “Pancakes tomorrow? Wake me at tomorrow”.]"
+          ]
         }
       ],
       "conversations": [
@@ -356,6 +419,17 @@
             },
             {
               "text": "A waltz. Turning it down, so as not to wake the ones who managed."
+            }
+          ]
+        },
+        {
+          "id": "noc_rygiel_szczur",
+          "lines": [
+            {
+              "text": "Groats: fourteen. Beans: nine. Rat: one."
+            },
+            {
+              "text": "Good night, rat."
             }
           ]
         }
@@ -573,6 +647,68 @@
             "I'm staying till seven. It's falling nicely now, see? Like through a sieve.",
             "Night's written down. One train, one captain, two people on one jacket."
           ]
+        },
+        {
+          "id": "rygiel",
+          "lines": [
+            "The boat brought three crates. He signed with a cross. Accepted, it was a nice cross.",
+            "Mornings I hand out groats. The queue starts where my patience ends."
+          ]
+        },
+        {
+          "id": "kordon",
+          "lines": [
+            "Six o’clock. Switching legs. Eight hours on the left, now the right."
+          ]
+        },
+        {
+          "id": "zawias",
+          "lines": [
+            "Dawn. You can smell the city under the gate. Rain and somebody else’s breakfast."
+          ]
+        },
+        {
+          "id": "flara",
+          "lines": [
+            "Took over from Wraith. She said “nothing”. I like that word."
+          ]
+        },
+        {
+          "id": "zmora",
+          "lines": [
+            "[Fell asleep in her clothes. The guard’s armband hangs on the bunk rail.]"
+          ]
+        },
+        {
+          "id": "cwiek",
+          "lines": [
+            "Sat down for a minute. Rifle in the locker, as Flannel says. Boots by the door. Nearly."
+          ]
+        },
+        {
+          "id": "flanela",
+          "lines": [
+            "Good morning, good morning. Cold feet, to the stove. Warm feet, go and fetch wood."
+          ]
+        },
+        {
+          "id": "pestka",
+          "lines": [
+            "[Asleep sitting on the sofa. Somebody took the book and marked the page with a match.]"
+          ]
+        },
+        {
+          "id": "kilof",
+          "lines": [
+            "Good morning! You all slept so quietly. I didn’t hear a thing.",
+            "The mirror says I’m well rested. The rest of the room, somehow less so."
+          ]
+        },
+        {
+          "id": "mgla",
+          "lines": [
+            "Pancakes? No? Then I’ll sit for a moment and go back to sleep."
+          ]
         }
       ],
       "conversations": [
@@ -755,6 +891,26 @@
             },
             {
               "text": "I've been sitting the whole time!"
+            }
+          ]
+        },
+        {
+          "id": "swit_cwiek_mgla",
+          "lines": [
+            {
+              "text": "Which war is it?"
+            },
+            {
+              "text": "Same one."
+            },
+            {
+              "text": "And pancakes?"
+            },
+            {
+              "text": "Groats."
+            },
+            {
+              "text": "Then wake me for the next one."
             }
           ]
         }

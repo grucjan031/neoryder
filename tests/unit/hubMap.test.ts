@@ -171,6 +171,7 @@ describe('hubMapModel', () => {
       'boats',
       'bunk_free',
       'chronicle',
+      'dorm_free',
       'guitar',
       'jukebox',
       'klaser_table',

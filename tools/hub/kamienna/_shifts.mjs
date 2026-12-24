@@ -5,6 +5,8 @@ import { HOME } from './_home.mjs';
 import { C, SEAT, Y, pt } from './_kit.mjs';
 import { FIRE, SHAFTS } from './_hall.mjs';
 import { BUNKS, BUNK_Z, KIDS_BED } from './_shell.mjs';
+import { DORM_BUNKS, DORM_SEATS, DORM_Z, MATTRESS } from './_dorm.mjs';
+import { POSTS } from './_guards.mjs';
 
 const UP = Y.gallery;
 const stand = (x, z, rotationDeg, animation = 'Idle_Loop', y) => ({
@@ -30,6 +32,14 @@ const LOWER = UP + 0.575;
 const UPPER = UP + 1.605;
 const bunk = (index, upper) =>
   sleep(BUNKS[index], BUNK_Z, upper ? UPPER : LOWER, 0);
+/** Prycza w sypialni: rząd `n` albo `s`, kolumna od zachodu. */
+const dormBunk = (row, column, level = 'lower') =>
+  sleep(
+    DORM_BUNKS[column],
+    DORM_Z[row],
+    MATTRESS[level],
+    row === 'n' ? 0 : 180,
+  );
 const walk = (points, clip = 'Walk_Loop', opts = {}) => ({
   position: pt(points[0].x, points[0].z, points[0].y),
   rotationDeg: points[0].stop?.yawDeg ?? 180,
@@ -73,7 +83,14 @@ const NIGHT = {
   lights: { [C.amber]: 0.82, [C.white]: 0.8, [C.green]: 0.8, [C.blue]: 1.1 },
   hemi: 0.74,
   shafts: 0.75,
-  sounds: { crowd: 0.18, jukebox: 0.55, screens: 0.7, drip: 1.5, wind: 1.3 },
+  sounds: {
+    crowd: 0.18,
+    jukebox: 0.55,
+    snore: 1.4,
+    screens: 0.7,
+    drip: 1.5,
+    wind: 1.3,
+  },
   off: [
     // Garnki Heli, stragany, lampa nad ogrodem, okna, za którymi ktoś śpi.
     off(-5.5, 2.4, -20.4, 1.6),
@@ -116,6 +133,34 @@ const NIGHT = {
     feliks: sit(-16.6, 11.4, 180, { asleep: true }),
     // Nocą rzuca do tarczy: ręka musi pamiętać.
     zofia: stand(22.5, -9.6, 180, 'Interact'),
+    // Sypialnia: Zmora wstaje na wartę za Flarę, reszta śpi. Rygiel liczy skrzynie w zatokach.
+    zmora: {
+      ...stand(
+        POSTS.gallery.x,
+        POSTS.gallery.z,
+        POSTS.gallery.rotationDeg,
+        'Idle_Loop',
+        POSTS.gallery.y,
+      ),
+      rifle: 'rifle_ar19',
+    },
+    flara: dormBunk('n', 1),
+    pestka: dormBunk('s', 2),
+    flanela: sit(DORM_SEATS.armchair.x, DORM_SEATS.armchair.z, 62, {
+      seat: DORM_SEATS.armchair.heightM,
+      asleep: true,
+    }),
+    rygiel: walk(
+      [
+        at(-25.05, -18.4, 12, 'Idle_Loop', 342),
+        pt(-23.2, -19.4),
+        pt(-23.2, -21),
+        at(-21.1, -21, 5, 'Idle_Loop', 180),
+        at(-18.2, -21, 6, 'Idle_Loop', 180),
+      ],
+      'Walk_Loop',
+      { speedMS: 0.8 },
+    ),
     // Materace leżą obok siebie; stopy ku hali.
     ola: sleep(KIDS_BED.x + 0.35, KIDS_BED.z - 0.2, 0.29, 180),
     stas: sleep(KIDS_BED.x - 0.35, KIDS_BED.z - 0.15, 0.29, 180),
@@ -134,7 +179,7 @@ const DAWN = {
   shaftColor: DAY,
   render: { hemiSky: '#8791bd', hemiGround: '#3d3a50', fogColor: '#3a4470' },
   models: { kz_skylight: 'kz_skylight_dawn' },
-  sounds: { crowd: 0.55, jukebox: 0.35, water: 1.2 },
+  sounds: { crowd: 0.55, jukebox: 0.35, snore: 0, water: 1.2 },
   off: [
     // Poświata miasta pod kratami ustępuje dziennemu światłu.
     ...SHAFTS.map(([x, z]) => off(x, 1.6, z, 0.5)),
@@ -174,6 +219,14 @@ const DAWN = {
       { speedMS: 0.8 },
     ),
     irena: stand(0.7, 8.7, 180, 'Idle_Talking_Loop'),
+    // Sypialnia wstaje: Kilof przy lustrze, Mgła i Ćwiek przy stole, Pestka zasnęła nad książką.
+    kilof: stand(20.9, -16.4, 90, 'Interact'),
+    mgla: sit(DORM_SEATS.table.x, DORM_SEATS.table.z, 0, { talking: true }),
+    cwiek: sit(DORM_SEATS.across.x, DORM_SEATS.across.z, 194),
+    pestka: sit(DORM_SEATS.sofa.x, DORM_SEATS.sofa.z, 270, {
+      seat: DORM_SEATS.sofa.heightM,
+      asleep: true,
+    }),
     // Lekcja przed śniadaniem.
     tomasz: stand(26.4, SCHOOL.z + 0.9, 260, 'Idle_Talking_Loop'),
     ola: sit(SCHOOL.x, SCHOOL.desks[1], 90, { seat: 0.36 }),

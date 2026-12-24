@@ -24,10 +24,12 @@ it('każde pomieszczenie ma drzwi, które nie są zabudowane', () => {
   expect(rooms.map(({ id }) => id).sort()).toEqual([
     'bar',
     'clinic',
+    'dorm',
     'forge',
     'memorial',
     'pumps',
     'server',
+    'store',
   ]);
   for (const { id, door } of rooms) {
     const x = (door.x0 + door.x1) / 2;
@@ -51,7 +53,10 @@ it('z hali decyduje kadr, a pomieszczenie z graczem jest zawsze', () => {
 
 it('ze środka widać tylko to, co mieści się w prześwicie własnych drzwi', () => {
   // Punkt startu: śluza zasłania bar, serwerownię i ścianę zaginionych, dalekie drzwi pomp mieszczą się na styk.
-  expect(seen(-47.5, 0)).toEqual(['forge', 'pumps']);
+  expect(seen(-47.5, 0)).toEqual(['dorm', 'forge', 'pumps']);
+  // Obie sale podstawowe są ślepe: z ich głębi nie rysuje się żadna inna.
+  expect(seen(-22, -20)).toEqual(['store']);
+  expect(seen(10, -18)).toEqual(['dorm']);
   // Z baru na wprost widać drzwi po drugiej stronie hali, ale nie drzwi obok ani Kuźnię.
   expect(seen(-8, -22)).not.toContain('forge');
   expect(seen(-8.5, -14.5)).toContain('server');

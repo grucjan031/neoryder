@@ -344,6 +344,10 @@ export interface GameEvents {
   level_up: { level: number };
   talents_changed: { talents: readonly string[] };
   unlock_purchased: { id: string };
+  /** Kupiony stopień placówki kryjówki i poziom kryjówki po zakupie. */
+  hideout_upgraded: { facility: string; tier: number; level: number };
+  /** Wypłacony dochód pasywny kryjówki (NOX). */
+  hideout_income: { total: number };
   /** Odebrana karta nagrody po runie (wybór 1 z 3). */
   reward_card_claimed: { runId: string; card: RewardCard };
   /** Komplet 16 fragmentów legendy: odblokowano legendarną broń (`unlock`). */

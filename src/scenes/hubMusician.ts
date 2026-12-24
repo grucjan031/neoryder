@@ -1,37 +1,11 @@
-import { Object3D, Quaternion, Vector3 } from 'three';
+import { Object3D, Vector3 } from 'three';
 import type { Tuning } from '../core/tuning';
+import { findArms, solveArm } from './hubArms';
+import type { Arm } from './hubArms';
 
-const parentWorld = new Quaternion();
-const swing = new Quaternion();
-const origin = new Vector3();
-const current = new Vector3();
-const wanted = new Vector3();
 const target = new Vector3();
-const elbow = new Vector3();
+const fingertip = new Vector3();
 const pole = new Vector3();
-const along = new Vector3();
-
-/** Obraca kość najkrótszym łukiem tak, by `tip` leżał w kierunku `goal` (świat). */
-function aim(bone: Object3D, tip: Object3D, goal: Vector3): void {
-  bone.getWorldPosition(origin);
-  tip.getWorldPosition(current).sub(origin).normalize();
-  wanted.copy(goal).sub(origin).normalize();
-  swing.setFromUnitVectors(current, wanted);
-  bone.parent!.getWorldQuaternion(parentWorld);
-  bone.quaternion
-    .premultiply(parentWorld)
-    .premultiply(swing)
-    .premultiply(parentWorld.invert())
-    .normalize();
-  bone.updateMatrixWorld(true);
-}
-
-interface Arm {
-  upper: Object3D;
-  fore: Object3D;
-  hand: Object3D;
-  finger: Object3D;
-}
 
 /** Punkty gitary `kz_acoustic` w jej układzie: nadgarstki, palce i kierunki łokci (układ postaci). */
 const FRET = {
@@ -79,21 +53,9 @@ export class HubMusician {
     beatS: number,
     t: Tuning['hub'],
   ): HubMusician | null {
-    const arm = (side: 'L' | 'R'): Arm | null => {
-      const bone = (name: string): Object3D | undefined =>
-        root.getObjectByName(`DEF-${name}${side}`);
-      const upper = bone('upper_arm');
-      const fore = bone('forearm');
-      const hand = bone('hand');
-      const finger = bone('f_middle01');
-      return upper && fore && hand && finger
-        ? { upper, fore, hand, finger }
-        : null;
-    };
-    const left = arm('L');
-    const right = arm('R');
-    if (!left || !right) return null;
-    return new HubMusician(root, guitar, beatS, t, [left, right]);
+    const arms = findArms(root);
+    if (!arms) return null;
+    return new HubMusician(root, guitar, beatS, t, arms);
   }
 
   /** Po aktualizacji miksera, przed `skeleton.update()`. */
@@ -129,27 +91,12 @@ export class HubMusician {
     target.x += dx;
     target.y += dy;
     guitar.localToWorld(target);
-    // Łokieć: przecięcie sfer ramienia i przedramienia po stronie bieguna.
-    arm.upper.getWorldPosition(origin);
-    const upper = arm.fore.getWorldPosition(current).distanceTo(origin);
-    const fore = arm.hand.getWorldPosition(wanted).distanceTo(current);
-    along.copy(target).sub(origin);
-    const reach = Math.min(along.length(), (upper + fore) * 0.995);
-    along.normalize();
+    fingertip.copy(to.finger);
+    fingertip.x += dx;
+    fingertip.y += dy;
+    guitar.localToWorld(fingertip);
     pole.copy(to.elbow).transformDirection(this.root.matrixWorld);
-    pole.addScaledVector(along, -pole.dot(along)).normalize();
-    const forward = (upper * upper + reach * reach - fore * fore) / (2 * reach);
-    const side = Math.sqrt(Math.max(0, upper * upper - forward * forward));
-    elbow
-      .copy(origin)
-      .addScaledVector(along, forward)
-      .addScaledVector(pole, side);
-    aim(arm.upper, arm.fore, elbow);
-    aim(arm.fore, arm.hand, target);
-    target.copy(to.finger);
-    target.x += dx;
-    target.y += dy;
-    aim(arm.hand, arm.finger, guitar.localToWorld(target));
+    solveArm(arm, target, fingertip, pole);
   }
 
   dispose(): void {

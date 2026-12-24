@@ -116,6 +116,11 @@ export const hubPropSchema = z
         pitchDeg: finite.min(-80).max(80).optional(),
       })
       .optional(),
+    /** Gdzie gracz staje po drzemce (stopy) i dokąd patrzy; tylko `bed`, brak = zwykły start. */
+    wake: z
+      .object({ position: vec3Schema, yawDeg: finite })
+      .strict()
+      .optional(),
   })
   .superRefine((prop, ctx) => {
     const seated = prop.kind === 'seat' || prop.kind === 'arcade';
@@ -125,6 +130,12 @@ export const hubPropSchema = z
         path: ['sit'],
         message:
           'Pole sit jest wymagane dla seat i arcade, niedozwolone dla reszty.',
+      });
+    if (prop.wake && prop.kind !== 'bed')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['wake'],
+        message: 'Pole wake dotyczy tylko bed.',
       });
   });
 export type HubPropDef = z.infer<typeof hubPropSchema>;
@@ -138,6 +149,11 @@ const floorRect = {
 export const hubRoomSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_]+$/),
+    /** Pomieszczenie, do którego prowadzą drzwi; brak = hala. */
+    parent: z
+      .string()
+      .regex(/^[a-z0-9_]+$/)
+      .optional(),
     rect: z.object(floorRect).strict(),
     door: z.object({ ...floorRect, y1: finite }).strict(),
   })
@@ -334,6 +350,16 @@ export type NpcRoute = z.infer<typeof npcRouteSchema>;
  * Postać niezależna kryjówki. `rotationDeg` to kierunek patrzenia na płaszczyźnie podłogi:
  * 0 = +Z (w stronę pasażu), 90 = +X, 180 = −Z. Teksty rozmów: `src/data/hub/npcs.pl.json` (to samo `id`).
  */
+/** Karabiny straży: modele broni z `public/assets/models/`. */
+export const HUB_RIFLES = [
+  'rifle_ak94',
+  'rifle_ar19',
+  'rifle_famasf3',
+  'rifle_scarx',
+  'rifle_m260',
+  'rifle_svd30',
+] as const;
+
 export const hubNpcSchema = z
   .object({
     until: campaignGateFields.until,
@@ -362,6 +388,11 @@ export const hubNpcSchema = z
             'bandana',
             'hood',
           ])
+          .optional(),
+        /** Głowa z `npc_residents.glb` (id mieszkańca), gdy postać nie ma własnej. */
+        face: z
+          .string()
+          .regex(/^[a-z0-9_]+$/)
           .optional(),
         /** Szerokość sylwetki (1 = manekin); głowa zachowuje proporcje. */
         girth: finite.min(0.85).max(1.25).optional(),
@@ -418,8 +449,18 @@ export const hubNpcSchema = z
       .optional(),
     /** Wysokość blatu siedziska nad position.y i lokalny offset korzenia od jego środka (metry). */
     seat: z.object({ heightM: positive, offset: vec3Schema }).optional(),
+    /** Siedzi przy klawiaturze: ręce piszą (kosmetyka w `HubNpcs`). */
+    typing: z.literal(true).optional(),
+    /** Trzyma karabin oburącz (straż): poza rąk w `HubRifle`, bez wstawek bezczynności. */
+    rifle: z.enum(HUB_RIFLES).optional(),
   })
   .superRefine((npc, ctx) => {
+    if (npc.rifle && (npc.seat || npc.lying || npc.bedRest || npc.typing))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['rifle'],
+        message: 'Karabin w dłoniach trzyma tylko stojący albo idący NPC.',
+      });
     if (npc.route && (npc.lying || npc.asleep))
       ctx.addIssue({
         code: 'custom',

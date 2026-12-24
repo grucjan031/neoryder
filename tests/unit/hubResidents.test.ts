@@ -33,9 +33,12 @@ beforeAll(async () => {
 });
 
 describe('mieszkańcy Kamiennej', () => {
-  it('każdy NPC kryjówki i gość kampanii ma własną twarz, usta, powieki i detale stroju', () => {
+  it('każdy NPC kryjówki i gość kampanii ma twarz, usta, powieki i detale stroju', () => {
     const ids = [
-      ...hideoutData.npcs.map(({ id }) => id),
+      // Straż i lokatorzy sypialni korzystają z twarzy innych mieszkańców (`look.face`).
+      ...loadHubLayout(hideoutData).npcs!.map(
+        ({ id, look }) => look?.face ?? id,
+      ),
       ...npcTexts.campaignGuests.map(({ npc }) => npc.id),
     ];
     for (const id of ids) {

@@ -175,6 +175,8 @@ export class AmbienceSynth {
           layer('buffer', 0, 'highpass', p.filterHz);
           break;
         case 'drip':
+        case 'keys':
+        case 'snore':
         case 'concert':
         case 'jukebox':
           layer('buffer', 0, 'lowpass', p.filterHz);
@@ -206,7 +208,18 @@ export class AmbienceSynth {
   }
 
   async prepare(kind: AmbienceKind, track = 0): Promise<void> {
-    if (!['fire', 'drip', 'radio', 'beep', 'jukebox', 'concert'].includes(kind))
+    if (
+      ![
+        'fire',
+        'drip',
+        'radio',
+        'beep',
+        'jukebox',
+        'concert',
+        'keys',
+        'snore',
+      ].includes(kind)
+    )
       return;
     const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
     if (this.buffers.has(key)) return;
@@ -271,6 +284,60 @@ export class AmbienceSynth {
             Math.sin(2 * Math.PI * t.ambienceProfiles.beep.toneHz * age) *
             Math.sin((Math.PI * age) / span) ** 2;
         }
+      }
+    } else if (kind === 'keys') {
+      // Serie uderzeń w klawisze z przerwami na myślenie; co kilka znaków niższa spacja.
+      const k = t.ambienceKeys;
+      let at = 0;
+      while (at < duration) {
+        for (let n = rng.int(k.burstMin, k.burstMax); n > 0; n--) {
+          const low = rng.next() < k.spaceChance;
+          const level = rng.float(k.softest, 1);
+          const start = Math.floor(at * ctx.sampleRate);
+          for (let j = 0; j < k.clickS * ctx.sampleRate; j++) {
+            if (j % 2048 === 0) yield;
+            if (start + j >= length) break;
+            const age = j / ctx.sampleRate;
+            const env = Math.exp((-t.ambiencePulseDecay * age) / k.clickS);
+            data[start + j]! +=
+              level *
+              env *
+              ((rng.next() * 2 - 1) * k.noiseGain +
+                Math.sin(2 * Math.PI * (low ? k.spaceHz : k.keyHz) * age) *
+                  k.toneGain);
+          }
+          at += rng.float(k.gapMinS, k.gapMaxS);
+        }
+        at += rng.float(k.pauseMinS, k.pauseMaxS);
+      }
+    } else if (kind === 'snore') {
+      // Chrapliwy wdech, przerwa i cichy wydech; co któryś oddech cała sala czeka dłużej.
+      const s = t.ambienceSnore;
+      let at = 0;
+      while (at + s.inhaleS + s.gapS + s.exhaleS < duration) {
+        const level = rng.float(s.softest, 1);
+        const hz = s.rattleHz * rng.float(1 - s.drift, 1 + s.drift);
+        for (const [from, span, gain, rattle] of [
+          [at, s.inhaleS, level, true],
+          [at + s.inhaleS + s.gapS, s.exhaleS, level * s.exhaleGain, false],
+        ] as const) {
+          const start = Math.floor(from * ctx.sampleRate);
+          for (let j = 0; j < span * ctx.sampleRate; j++) {
+            if (j % 2048 === 0) yield;
+            if (start + j >= length) break;
+            const age = j / ctx.sampleRate;
+            const env = Math.sin((Math.PI * age) / span) ** 2;
+            const flutter = rattle
+              ? Math.max(0, Math.sin(2 * Math.PI * hz * age)) ** 3
+              : 1;
+            data[start + j]! += gain * env * flutter * (rng.next() * 2 - 1);
+          }
+        }
+        at +=
+          s.inhaleS +
+          s.gapS +
+          s.exhaleS +
+          (rng.next() < s.holdChance ? s.holdS : s.restS);
       }
     } else if (kind === 'jukebox') {
       // Oryginalna fraza bez melodii: osiem taktów basu i minorowych padów.

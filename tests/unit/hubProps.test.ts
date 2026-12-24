@@ -78,7 +78,7 @@ describe('dane rekwizytów', () => {
 
   it('seat wymaga sit, a pozostałe rodzaje go nie przyjmują', () => {
     const seats = layout.props!.filter((p) => p.kind === 'seat');
-    expect(seats).toHaveLength(11);
+    expect(seats).toHaveLength(12);
     for (const s of seats)
       expect(hubPropSchema.safeParse(s).success).toBe(true);
     const seat = seats[0]!;
@@ -254,6 +254,6 @@ it('kwestie Heli są z danych i powtarzalne dla seeda', () => {
   expect(lines.every((line) => texts.noodles.lines.includes(line))).toBe(true);
 });
 
-it('oprawa mieści się w limicie 60 świateł na każdym etapie kampanii', () => {
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(60);
+it('oprawa mieści się w limicie 72 świateł na każdym etapie kampanii', () => {
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(72);
 });

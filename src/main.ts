@@ -26,6 +26,7 @@ import { SettingsScreen } from './ui/settingsScreen';
 import type { RunState } from './core/runTypes';
 import { missionCatalog } from './world/missionCatalog';
 import { speedrun } from './world/speedrun';
+import { runIdleClock } from './ui/idleClockHost';
 import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
 import { MusicSystem } from './audio/music';
@@ -107,6 +108,7 @@ async function main(): Promise<void> {
     new URLSearchParams(location.search),
     archiveStore.replays!,
   );
+  if (!playback) runIdleClock();
   const params = new URLSearchParams(location.search);
   setDifficultyOverride(params.get('difficulty'));
   // Decyzja właściciela 18.11: nowy gracz startuje na Trudnym (Normalny ≈ dawna gra).
@@ -501,7 +503,7 @@ async function main(): Promise<void> {
   if (!playback) app.append(hint);
   const ownsInterface = (): boolean =>
     document.querySelector(
-      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open], dialog.klaser[open], dialog.chronicle[open]',
+      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open], [data-hideout-report][open], dialog.klaser[open], dialog.chronicle[open]',
     ) !== null;
   const canReturnToHub = (): boolean =>
     scene.id === 'mission' ||

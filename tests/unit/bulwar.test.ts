@@ -15,14 +15,14 @@ import {
 } from '../../src/balance/simulator';
 import { simulateTypicalRuns, TYPICAL_PATH } from '../../src/balance/metaSim';
 
-it('zachowuje mapę Kurogane sprzed R5d i pełny wynik meta z cenami wariantu A', () => {
+it('zachowuje mapę Kurogane sprzed R5d i pełny wynik meta z cenami w NOX', () => {
   const hash = (value: unknown) =>
     createHash('sha256').update(JSON.stringify(value)).digest('hex');
   expect(hash(generateSectorMap(kuroganeSector, 'r5d'))).toBe(
     '661f8a15e63cdbc863ca3933218894167dd06b4d8b872f8d22d2f28719eab5d0',
   );
   expect(hash(simulateTypicalRuns())).toBe(
-    '99f73423e06850f258310b0d4fd0c7f416c54083d63523f2ccedef496326e035',
+    '900ee607911d67a47ab6fa6acc1a207456de8bfd5f804fcb21e8b830e13f4167',
   );
 });
 

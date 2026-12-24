@@ -1,0 +1,448 @@
+{
+  "npcs": [
+    {
+      "id": "szpula",
+      "name": "Spool",
+      "role": "Hacker",
+      "lines": [
+        "Kurogane's password is “password1”. The director got an innovation bonus for it.",
+        "I take one NOX off every invoice. Nobody goes looking for one NOX. They have four hundred thousand invoices.",
+        "Don't touch the stool. It's set to the millimetre.",
+        "Kurogane's firewall just apologised for blocking me. Then it let me in."
+      ]
+    },
+    {
+      "id": "klin",
+      "name": "Wedge",
+      "role": "Hacker",
+      "lines": [
+        "Spool cracks passwords, I crack people. I call and say I'm from tech support. Nine years, still works.",
+        "That monitor glows green because otherwise nobody believes it's hacking.",
+        "Three transfers, two sandwiches, zero alarms. Good shift."
+      ]
+    },
+    {
+      "id": "mrowka",
+      "name": "Ant",
+      "role": "Hacker",
+      "lines": [
+        "The map shows all of Kurogane's network. The blinking bit is their security department. It's asleep.",
+        "I signed their board up for a turnip newsletter. It achieves nothing. It's just nice.",
+        "If three lights go out at once, pull the plug. Any plug. Fast."
+      ]
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "role": "Radio host",
+      "lines": [
+        "This is the Voice of Kamienna. Tomorrow's weather: rain. Weather forever: rain.",
+        "Kurogane says we broadcast from the Moon. I'm not correcting them.",
+        "Last night I read their accident list on air. I finished around dawn.",
+        "Quiet, we're live in three, two… no, wait, that's the ad for Hela's pickles."
+      ]
+    },
+    {
+      "id": "korba",
+      "name": "Crank",
+      "role": "Sound engineer",
+      "lines": [
+        "Tuba thinks the city listens to us. It does. So do two airships.",
+        "When the needle hits amber, we're being jammed. Or someone's drying their hair.",
+        "Two spare tapes. One has the news, the other has rain. Nobody's told them apart yet."
+      ]
+    },
+    {
+      "id": "balbina",
+      "name": "Balbina",
+      "role": "Listener",
+      "lines": [
+        "I came to say thanks for the show. Last Tuesday. I just sort of stayed.",
+        "I have a Kurogane speaker at home. Here at least they talk instead of listening in."
+      ]
+    },
+    {
+      "id": "cewka",
+      "name": "Coil",
+      "role": "Mine attendant",
+      "lines": [
+        "The power comes from Kurogane's substation. They pay, we compute. Fair division of labour.",
+        "Number three's running hot. Number three always runs hot. Number three needs praise.",
+        "It's thirty-eight degrees in here. Bruno dries his boots with me and pretends to check cables."
+      ]
+    },
+    {
+      "id": "sroka",
+      "name": "Magpie",
+      "role": "Drone mechanic",
+      "lines": [
+        "This drone brought me a cufflink yesterday. Silver. With an interceptor chasing it.",
+        "I'm teaching them to take only parcels with the Kurogane logo. One still brings pigeons.",
+        "Rotor, battery, tape. Our entire air force is held together with tape."
+      ]
+    },
+    {
+      "id": "lotka",
+      "name": "Flight",
+      "role": "Drone operator",
+      "lines": [
+        "Kurogane's convoy always turns left. For a month now we've been waiting on the left.",
+        "Leave the goggles. In there you're forty metres up, and out here you're standing.",
+        "Up the shaft, over the canal, roof, parcel, back. A hundred and eight seconds. Magpie's record: a hundred and two."
+      ]
+    },
+    {
+      "id": "garda",
+      "name": "Garda",
+      "role": "Smuggler",
+      "lines": [
+        "I bought Kurogane's own scopes from Kurogane. Then I sold them back. Then again.",
+        "Nina smuggles out, I smuggle in. We pass on the stairs and neither of us saw a thing.",
+        "A good crate has no label. A great crate has a label that says “turnips”."
+      ]
+    },
+    {
+      "id": "trop",
+      "name": "Trail",
+      "role": "Courier",
+      "lines": [
+        "The bike has no plates, no engine, no transmitter. Kurogane's still looking for it by satellite.",
+        "Sixty kilos on the rack, uphill. My legs are iron and my back is a complaint.",
+        "At the checkpoint I said I was carrying turnips. They made me open it. I was carrying turnips. They haven't checked since."
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "Madam Echo",
+      "role": "Analyst",
+      "lines": [
+        "Every string on this board is someone who said one sentence too many.",
+        "We sell Kurogane's secrets to their competitors. To the competitors we also sell Kurogane's secrets about the competitors.",
+        "Please don't stand in the light. You're blocking the vice president.",
+        "I don't write names down. I remember them. That's much worse."
+      ]
+    },
+    {
+      "id": "szyfr",
+      "name": "Cipher",
+      "role": "Analyst",
+      "lines": [
+        "That building on the hologram doesn't exist in any document. That's why I like it.",
+        "Kurogane's CEO disappears for two hours every Thursday. Accordion lessons. The most expensive thing we know."
+      ]
+    },
+    {
+      "id": "cisza",
+      "name": "Hush",
+      "role": "Listening post",
+      "lines": [
+        "…",
+        "Board meeting. They're arguing over biscuits. Recording.",
+        "Someone over there just asked if anyone's listening. Then there was a hush. That's me."
+      ]
+    },
+    {
+      "id": "stempel",
+      "name": "Stamp",
+      "role": "Watch commander",
+      "lines": [
+        "Nobody used to come in, because there was nowhere to come to. Now there is, so here I am.",
+        "Everyone who enters gets a stamp. It says “Turnips, class II”. Kurogane still hasn’t caught on.",
+        "I checked tickets for eighteen years. The rifle is heavier, but people are more polite."
+      ]
+    },
+    {
+      "id": "huk",
+      "name": "Bang",
+      "role": "Wing patrol",
+      "lines": [
+        "I walk from the gate to the Forge and back. The hackers set up a step counter for me. I have a medal.",
+        "The nickname is from the one time I dropped a magazine. Once! On sheet metal. At three in the morning.",
+        "I speed up past the secrets room. The less I hear, the better I sleep."
+      ]
+    },
+    {
+      "id": "jaskolka",
+      "name": "Swallow",
+      "role": "Marksman",
+      "lines": [
+        "From the balcony you can see both tunnels. Whoever comes in, I know them within three steps.",
+        "The scope is from Kurogane, the rifle is from Kurogane, and my pay is from you. Also from Kurogane.",
+        "Rat at nine o’clock. Easy, that’s Nit. Nit has a pass."
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "wing_hackers",
+      "npcs": ["szpula", "klin"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "szpula",
+          "text": "I'm in the billing system. How much do we take?"
+        },
+        {
+          "npc": "klin",
+          "text": "Enough to hurt the accountant, not the board."
+        },
+        {
+          "npc": "szpula",
+          "text": "The accountant's called Danuta and has a cactus on her desktop."
+        },
+        {
+          "npc": "klin",
+          "text": "Leave Danuta alone. Take it from the hospitality fund."
+        }
+      ]
+    },
+    {
+      "id": "wing_radio",
+      "npcs": ["tuba", "korba"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "tuba",
+          "text": "How many are listening?"
+        },
+        {
+          "npc": "korba",
+          "text": "Forty thousand. And one tracking van."
+        },
+        {
+          "npc": "tuba",
+          "text": "Then let's say hello to the van."
+        },
+        {
+          "npc": "korba",
+          "text": "It drove off. I think it was moved."
+        }
+      ]
+    },
+    {
+      "id": "wing_drones",
+      "npcs": ["sroka", "lotka"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "lotka",
+          "text": "Number four's coming back. It's carrying something."
+        },
+        {
+          "npc": "sroka",
+          "text": "Parcel or pigeon?"
+        },
+        {
+          "npc": "lotka",
+          "text": "Parcel. With a pigeon."
+        }
+      ]
+    },
+    {
+      "id": "wing_smugglers",
+      "npcs": ["garda", "trop"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "garda",
+          "text": "There were supposed to be eight crates."
+        },
+        {
+          "npc": "trop",
+          "text": "There are eight. One was empty, so I rode in it."
+        },
+        {
+          "npc": "garda",
+          "text": "And the bike?"
+        },
+        {
+          "npc": "trop",
+          "text": "In the ninth."
+        }
+      ]
+    },
+    {
+      "id": "wing_intel",
+      "npcs": ["echo", "szyfr"],
+      "radiusM": 7,
+      "lines": [
+        {
+          "npc": "echo",
+          "text": "Who connected the vice president to the laundry?"
+        },
+        {
+          "npc": "szyfr",
+          "text": "I did. That's where his shirts go."
+        },
+        {
+          "npc": "echo",
+          "text": "Thirty shirts a week?"
+        },
+        {
+          "npc": "szyfr",
+          "text": "…leave the string."
+        }
+      ]
+    },
+    {
+      "id": "straz_stempel_huk",
+      "lines": [
+        {
+          "text": "You’re four seconds late."
+        },
+        {
+          "text": "Drones were passing. I gave way."
+        },
+        {
+          "text": "Do they have right of way?"
+        },
+        {
+          "text": "They have propellers."
+        }
+      ]
+    },
+    {
+      "id": "straz_zawias_huk",
+      "lines": [
+        {
+          "text": "Wing is quiet."
+        },
+        {
+          "text": "Forge is loud."
+        },
+        {
+          "text": "So all’s normal."
+        },
+        {
+          "text": "Move along, Mira’s watching."
+        }
+      ]
+    }
+  ],
+  "levelLines": [
+    {
+      "lines": [
+        "Bay two is taken! First time since winter. Want to see? Come on, I’ll show you."
+      ]
+    },
+    {
+      "lines": ["Five bays, none of them empty. The pain under my rib is gone."]
+    },
+    {
+      "lines": [
+        "They gave me something heavier to guard with. For guarding the store, I mean. This gun weighs as much as Staś."
+      ]
+    },
+    {
+      "lines": ["We’re stacking now. Crate on crate. I bought a second ledger."]
+    },
+    {
+      "lines": [
+        "Full. Everything is full. I stand here and don’t know what to worry about. I’m starting to worry about the floor."
+      ]
+    },
+    {
+      "lines": [
+        "Stamp has taken the watch in the wing. Finally someone who likes paperwork more than I do."
+      ]
+    },
+    {
+      "lines": [
+        "Bang walks the corridor so evenly that Teo sets the clock by him."
+      ]
+    },
+    {
+      "lines": [
+        "New rifle. The old one fired when it felt like it. This one fires when I do."
+      ]
+    },
+    {
+      "lines": [
+        "The gate is open for good. Twenty years shut, and now there’s a draught and people. I’ll have to get used to it."
+      ]
+    },
+    {
+      "lines": [
+        "They swapped my rifle and nobody asked me to sign. I signed anyway. For the sake of order."
+      ]
+    },
+    {
+      "lines": [
+        "I got a scope. Now I see not only who takes extra bread, but how much."
+      ]
+    },
+    {
+      "lines": [
+        "Someone brought plants. Nobody owns up. Pickaxe blushed in his sleep."
+      ]
+    },
+    {
+      "lines": [
+        "Lanterns over the stove! It isn’t a ward any more. It’s a home."
+      ]
+    },
+    {
+      "lines": [
+        "I used to count how many of us were left. Now I count how many have joined."
+      ]
+    },
+    {
+      "lines": [
+        "Watch changed without shouting. Second patrol on time. We’re starting to look like an army. Tell no one."
+      ]
+    },
+    {
+      "lines": [
+        "Kurogane is asking who rents the entire underground. I had them answer: turnips."
+      ]
+    },
+    {
+      "lines": [
+        "Ten new mouths to feed! About time, I was cooking by eye and there were leftovers."
+      ]
+    },
+    {
+      "lines": [
+        "Bolt gave me sugar. Unprompted. I felt his forehead, no fever."
+      ]
+    },
+    {
+      "lines": [
+        "Crates from the new wing to the store. From the store to the kitchen. I’m not betting how many trips. I’m counting. That’s different."
+      ]
+    },
+    {
+      "lines": ["Bolt gave me a trolley. My own! I named it Grażyna."]
+    },
+    {
+      "lines": [
+        "Guards drink free up to the second round. Kurogane pays for the third, it just doesn’t know yet."
+      ]
+    },
+    {
+      "lines": [
+        "Next door they mine, broadcast and fly. And I’m trying to hear one spring."
+      ]
+    },
+    {
+      "lines": [
+        "Zenek hasn’t knocked since the gate’s been open. I went to check. Nobody there. But the mug was warm."
+      ]
+    },
+    {
+      "lines": [
+        "Quarterly transport plan met at two hundred percent. Trains: none. Crates: plenty."
+      ]
+    },
+    {
+      "lines": [
+        "I counted the guards! Seven! One pretended not to see me, and I bow to everyone."
+      ]
+    },
+    {
+      "lines": [
+        "Piotr used to say: we’ll build a city here. We laughed. Now I feel a bit silly."
+      ]
+    }
+  ]
+}

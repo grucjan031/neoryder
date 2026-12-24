@@ -53,6 +53,17 @@ Stan startowy (`createStarterMetaState`, dane `progression.json.starter`): 0 XP,
 
 Po każdym rozliczonym runie (zwycięstwo i śmierć; nie misje fabularne i poligon) `applyRun` losuje 3 karty i zapisuje je w `MetaState.pendingRewardChoice { runId, cards }`. Dane: `src/data/meta/runRewards.json` (`cardCount` 3, `weights` broń 1 / dodatek 2, `stock` — zapas XP 120, Dane 90, XP 180, `deathStockMult` 0,5; kwoty zapasu × `rewardMult` poziomu zagrożenia). Pula: bronie `source: "drop"` nieposiadane (najwyżej 1 na wybór), nieodblokowane dodatki zgodne (`weaponKinds`) z posiadaną bronią (karta wskazuje pasujące bronie), a brakujące miejsca wypełnia zapas. Wynik jest uporządkowany: broń, dodatek, zapas. Losowanie przez `Rng` z seeda runu (ten sam run i stan = te same karty). `claimRunRewardCard(runId, cardId)` dodaje `weapon:<id>`/`module:<id>` do `unlocks` albo XP/Dane do walut i czyści wybór; powtórne wywołanie nic nie zmienia. Nieodebrany wybór nie jest nadpisywany kolejnym runem (nowy run nie dostaje wtedy kart). Bronie z dropu nie są w `unlocks.json`; `buyUnlock` je odrzuca. Uszkodzony `pendingRewardChoice` zamieniany jest na `null` bez utraty reszty meta. Migracja meta v8→v9 dopisuje `pendingRewardChoice: null`. Debug: `reward roll`, `reward claim <n>`, `reward legendary` (wymusza kartę fragmentu legendy, zob. `klaser.md`); `meta unlock all` odblokowuje też bronie z dropu i wszystkie dodatki.
 
+## Dochód kryjówki
+
+`MetaState.hideout?: { tiers, carry, earned }` (opcjonalne, uszkodzone zamieniane na brak; bez zmiany `SAVE_VERSION`). Dane: `src/data/hub/upgrades.json`, funkcje: `src/progression/hideout.ts`.
+
+- **Poziom kryjówki** = `min(10, 1 + ceil(zakupy / 2))`; każdy ponad pierwszy daje +2% dochodu. Stopnie placówek są zablokowane poziomem.
+- **Dochód:** 1× podczas gry (na każdym ekranie), 0,5× po wyjściu, najwyżej za 24 h. Komplet kosztuje 9230 NOX i daje 72 NOX/h w grze, 36 NOX/h poza grą (do 864 NOX na dobę).
+- **Balans (symulacja):** dochód pasywny to ok. 41–48% całości przy 1 h gry dziennie i 17–20% przy 4 h, więc misje i runy zostają głównym źródłem.
+- **Zegar:** `src/core/idleClock.ts` (czysta logika) i `src/ui/idleClockHost.ts` (localStorage `neoryder.hideout.clock`, co 10 s). Przerwa do 90 s liczy się jako gra, dłuższa jako nieobecność; cofnięty zegar systemowy nic nie dodaje. Przesunięcie zegara do przodu daje najwyżej jedną dobę dochodu — gra jest lokalna, więc to akceptujemy.
+- **Rozliczenie:** przy wejściu do kryjówki i co `tuning.hub.hideoutIncomeTickS` s. Nieobecność od `hideoutReportMinAwayMin` min pokazuje raport z podziałem na placówki, krótsza — komunikat. Bez placówek zmierzony czas przepada, a zapis nie jest ruszany.
+- `buyHideoutUpgrade(id)`, `collectHideout({ playMs, awayMs })`; zdarzenia `hideout_upgraded`, `hideout_income`.
+
 ## Zdarzenia
 
 `meta_rewards` (po `applyRun`, potem `level_up` dla każdego zdobytego poziomu, potem `achievement_unlocked` dla każdej nowej naszywki), `unlock_purchased`, `loadout_changed`, `threat_selected`, `talents_changed`, `achievement_unlocked` (także przy zakupie, poziomie 10 i komendzie debug). Brak magistrali = brak emisji.

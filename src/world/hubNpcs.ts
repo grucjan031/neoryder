@@ -575,7 +575,7 @@ export class NpcRuntime {
   }
 
   private stepIdleVariety(dt: number, busy: boolean): void {
-    if (this.def.route || !(dt > 0)) return;
+    if (this.def.route || this.def.rifle || !(dt > 0)) return;
     const pool = NPC_IDLE_VARIETY[this.def.animation ?? 'Idle_Loop'];
     if (!pool) return;
     if (busy) {

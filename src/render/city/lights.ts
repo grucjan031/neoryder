@@ -67,6 +67,8 @@ export function lightScore(
 const scratchMatrix = new Matrix4();
 const scratchFrustum = new Frustum();
 const scratchOrigin = new Vector3();
+const scratchForward = new Vector3();
+const scratchOffset = new Vector3();
 const scratchSphere = new Sphere();
 const candidatePool: Candidate[] = [];
 
@@ -89,6 +91,7 @@ export function selectCityLights(
     ),
   );
   scratchOrigin.setFromMatrixPosition(camera.matrixWorld);
+  camera.getWorldDirection(scratchForward);
   let count = 0;
   for (let index = 0; index < defs.length; index++) {
     const def = defs[index]!;
@@ -101,6 +104,12 @@ export function selectCityLights(
         scratchOrigin.z > from.z1 ||
         scratchOrigin.y < (from.y0 ?? -Infinity) ||
         scratchOrigin.y > (from.y1 ?? Infinity))
+    )
+      continue;
+    if (
+      def.frontOnly &&
+      scratchOffset.copy(def.position).sub(scratchOrigin).dot(scratchForward) <
+        -tuning.city.lightBehindM
     )
       continue;
     const kept = priority?.keep?.has(index) ?? false;

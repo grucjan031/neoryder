@@ -112,7 +112,11 @@ export class HubRoomView {
       this.portals[i] =
         room === here || !this.visible.has(room.id)
           ? null
-          : this.portal(this.doors.get(room.id)!, this.portals[i]);
+          : // Sąsiada, przez którego się weszło, widać przez drzwi pokoju, w którym stoi oko.
+            this.portal(
+              this.doors.get(here?.parent === room.id ? here.id : room.id)!,
+              this.portals[i],
+            );
     });
     for (const { mesh, box, room } of this.batches)
       mesh.visible = (this.portals[room] ?? this.frustum).intersectsBox(box);
@@ -164,6 +168,11 @@ export class HubRoomView {
       )
       .multiply(this.matrix);
     return (reuse ?? new Frustum()).setFromProjectionMatrix(this.crop);
+  }
+
+  /** Czy pomieszczenie jest w tej klatce rysowane. */
+  shows(id: string): boolean {
+    return this.visible.has(id);
   }
 
   /** Czy postać w tym punkcie stoi w pomieszczeniu, w którym w tej klatce jej nie widać. */

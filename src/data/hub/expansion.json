@@ -1,0 +1,3471 @@
+{
+  "layoutId": "hideout",
+  "open": {
+    "remove": {
+      "blocks": [
+        { "x": -50.2, "y": 4, "z": 0 },
+        { "x": -49.7, "y": 2.5, "z": 0 }
+      ],
+      "decor": [{ "x": -49.72, "y": 0, "z": 0 }]
+    },
+    "playerSpawn": { "x": -68.2, "y": 0, "z": 0 },
+    "playerSpawnYawDeg": -90
+  },
+  "reveal": {
+    "hackers": { "x": -53.6, "z": 1.6, "yawDeg": 0 },
+    "radio": { "x": -53.6, "z": -1.6, "yawDeg": 180 },
+    "miners": { "x": -60.2, "z": 1.6, "yawDeg": 0 },
+    "drones": { "x": -60.2, "z": -1.6, "yawDeg": 180 },
+    "intel": { "x": -66.8, "z": 1.6, "yawDeg": 0 },
+    "smugglers": { "x": -66.8, "z": -1.6, "yawDeg": 180 }
+  },
+  "pieces": [
+    {
+      "when": {},
+      "neonTexts": [
+        {
+          "text": "KAMIENNA · POZIOM {level}",
+          "position": { "x": -49.96, "y": 6.9, "z": 0 },
+          "size": { "w": 5, "h": 0.56 },
+          "yaw": 1.5708,
+          "color": "#ffae1a"
+        }
+      ],
+      "screens": [
+        {
+          "mode": "stock",
+          "position": { "x": -26, "y": 3.14, "z": -20.209999999999997 },
+          "size": { "w": 3.3, "h": 0.82 },
+          "yaw": 0,
+          "tint": "#6dff4a"
+        }
+      ]
+    },
+    {
+      "when": { "bought": 1 },
+      "blocks": [
+        {
+          "size": { "x": 20, "y": 0.4, "z": 18 },
+          "position": { "x": -60, "y": -0.2, "z": 0 },
+          "material": "kz_forge_floor"
+        },
+        {
+          "size": { "x": 20, "y": 6.4, "z": 0.4 },
+          "position": { "x": -60.4, "y": 3.2, "z": -9.2 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 20, "y": 6.4, "z": 0.4 },
+          "position": { "x": -60.4, "y": 3.2, "z": 9.2 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.4, "y": 6.4, "z": 18 },
+          "position": { "x": -70.2, "y": 3.2, "z": 0 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 19.6, "y": 0.3, "z": 18 },
+          "position": { "x": -60.2, "y": 6.55, "z": 0 },
+          "material": "kz_block_wall",
+          "ceiling": true
+        },
+        {
+          "size": { "x": 0.4, "y": 8, "z": 6.9 },
+          "position": { "x": -50.2, "y": 4, "z": -5.55 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.4, "y": 3.4, "z": 4.2 },
+          "position": { "x": -50.2, "y": 6.3, "z": 0 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.4, "y": 8, "z": 6.9 },
+          "position": { "x": -50.2, "y": 4, "z": 5.55 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.65, "y": 4.85, "z": 0.25 },
+          "position": { "x": -50.175, "y": 2.425, "z": -2.205 },
+          "material": "hivis"
+        },
+        {
+          "size": { "x": 0.65, "y": 4.85, "z": 0.25 },
+          "position": { "x": -50.175, "y": 2.425, "z": 2.205 },
+          "material": "hivis"
+        },
+        {
+          "size": { "x": 0.65, "y": 0.25, "z": 4.2 },
+          "position": { "x": -50.175, "y": 4.725, "z": 0 },
+          "material": "hivis"
+        },
+        {
+          "size": { "x": 0.48, "y": 0.44, "z": 4.6 },
+          "position": { "x": -49.74, "y": 5.08, "z": 0 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.03, "y": 0.28, "z": 1 },
+          "position": { "x": -49.485, "y": 5.08, "z": -1.3 },
+          "material": "rust"
+        },
+        {
+          "size": { "x": 0.03, "y": 0.28, "z": 1 },
+          "position": { "x": -49.485, "y": 5.08, "z": 0 },
+          "material": "rust"
+        },
+        {
+          "size": { "x": 0.03, "y": 0.28, "z": 1 },
+          "position": { "x": -49.485, "y": 5.08, "z": 1.3 },
+          "material": "rust"
+        },
+        {
+          "size": { "x": 0.3, "y": 3.4, "z": 5.85 },
+          "position": { "x": -56.9, "y": 1.7, "z": -6.075 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -56.9, "y": 2.1, "z": -2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 3.4, "z": 5.85 },
+          "position": { "x": -56.9, "y": 1.7, "z": 6.075 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -56.9, "y": 2.1, "z": 2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 3.4, "z": 5.85 },
+          "position": { "x": -63.5, "y": 1.7, "z": -6.075 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -63.5, "y": 2.1, "z": -2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 3.4, "z": 5.85 },
+          "position": { "x": -63.5, "y": 1.7, "z": 6.075 },
+          "material": "kz_block_wall"
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -63.5, "y": 2.1, "z": 2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -69.75, "y": 2.1, "z": -2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -50.7, "y": 2.1, "z": -2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 19.6, "y": 0.16, "z": 0.24 },
+          "position": { "x": -60.2, "y": 4.28, "z": -2.9 },
+          "material": "rust"
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -69.75, "y": 2.1, "z": 2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 4.2, "z": 0.3 },
+          "position": { "x": -50.7, "y": 2.1, "z": 2.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 19.6, "y": 0.16, "z": 0.24 },
+          "position": { "x": -60.2, "y": 4.28, "z": 2.9 },
+          "material": "rust"
+        },
+        {
+          "size": { "x": 0.3, "y": 0.35, "z": 18 },
+          "position": { "x": -65.2, "y": 6.225, "z": 0 },
+          "material": "rust",
+          "ceiling": true
+        },
+        {
+          "size": { "x": 0.3, "y": 0.35, "z": 18 },
+          "position": { "x": -58.6, "y": 6.225, "z": 0 },
+          "material": "rust",
+          "ceiling": true
+        },
+        {
+          "size": { "x": 0.3, "y": 0.35, "z": 18 },
+          "position": { "x": -52.6, "y": 6.225, "z": 0 },
+          "material": "rust",
+          "ceiling": true
+        },
+        {
+          "size": { "x": 0.6, "y": 5, "z": 4.6 },
+          "position": { "x": -69.7, "y": 2.5, "z": 0 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.13, "y": 1.19, "z": 6.56 },
+          "position": { "x": -69.935, "y": 5.725, "z": 0 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.02, "y": 0.931, "z": 0.02 },
+          "position": { "x": -67.283, "y": 5.935, "z": 0 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 0.931, "z": 0.02 },
+          "position": { "x": -66.317, "y": 5.935, "z": 0 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 0.931, "z": 0.02 },
+          "position": { "x": -60.683, "y": 5.935, "z": 0 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 0.931, "z": 0.02 },
+          "position": { "x": -59.717, "y": 5.935, "z": 0 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 0.931, "z": 0.02 },
+          "position": { "x": -54.083, "y": 5.935, "z": 0 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 0.931, "z": 0.02 },
+          "position": { "x": -53.117, "y": 5.935, "z": 0 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_column_42",
+          "position": { "x": -56.9, "y": 0, "z": -2.9 }
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -56.9, "y": 0, "z": 2.9 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -63.5, "y": 0, "z": -2.9 }
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -63.5, "y": 0, "z": 2.9 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -69.75, "y": 0, "z": -2.9 }
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -50.7, "y": 0, "z": -2.9 }
+        },
+        {
+          "model": "kz_cable_tray",
+          "position": { "x": -68.6, "y": 5.3, "z": -3.9 }
+        },
+        {
+          "model": "kz_pipe_run",
+          "position": { "x": -68.6, "y": 5.4, "z": -7.6 }
+        },
+        {
+          "model": "kz_cable_tray",
+          "position": { "x": -62, "y": 5.3, "z": -3.9 }
+        },
+        {
+          "model": "kz_pipe_run",
+          "position": { "x": -62, "y": 5.4, "z": -7.6 }
+        },
+        {
+          "model": "kz_cable_tray",
+          "position": { "x": -55.4, "y": 5.3, "z": -3.9 }
+        },
+        {
+          "model": "kz_pipe_run",
+          "position": { "x": -55.4, "y": 5.4, "z": -7.6 }
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -69.75, "y": 0, "z": 2.9 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_column_42",
+          "position": { "x": -50.7, "y": 0, "z": 2.9 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_cable_tray",
+          "position": { "x": -68.6, "y": 5.3, "z": 3.9 }
+        },
+        {
+          "model": "kz_pipe_run",
+          "position": { "x": -68.6, "y": 5.4, "z": 7.6 }
+        },
+        {
+          "model": "kz_cable_tray",
+          "position": { "x": -62, "y": 5.3, "z": 3.9 }
+        },
+        {
+          "model": "kz_pipe_run",
+          "position": { "x": -62, "y": 5.4, "z": 7.6 }
+        },
+        {
+          "model": "kz_cable_tray",
+          "position": { "x": -55.4, "y": 5.3, "z": 3.9 }
+        },
+        {
+          "model": "kz_pipe_run",
+          "position": { "x": -55.4, "y": 5.4, "z": 7.6 }
+        },
+        {
+          "model": "kz_gate_shutter",
+          "position": { "x": -69.72, "y": 0, "z": 0 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "kz_floor_cables",
+          "position": { "x": -61.5, "y": 0.01, "z": -2.45 },
+          "scale": 0.95
+        },
+        { "model": "kz_bench", "position": { "x": -56.9, "y": 0, "z": -2.35 } },
+        {
+          "model": "kz_floor_cables",
+          "position": { "x": -61.5, "y": 0.01, "z": 2.45 },
+          "scale": 0.95
+        },
+        {
+          "model": "kz_bench",
+          "position": { "x": -56.9, "y": 0, "z": 2.35 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tube_amber",
+          "position": { "x": -66.8, "y": 4.4, "z": 0 },
+          "scale": 1.15
+        },
+        {
+          "model": "kz_tube_amber",
+          "position": { "x": -60.2, "y": 4.4, "z": 0 },
+          "scale": 1.15
+        },
+        {
+          "model": "kz_tube_amber",
+          "position": { "x": -53.6, "y": 4.4, "z": 0 },
+          "scale": 1.15
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -64.4, "y": 3.9, "z": 0 },
+          "color": "#ffae1a",
+          "intensity": 14,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        },
+        {
+          "position": { "x": -55.8, "y": 3.9, "z": 0 },
+          "color": "#ffae1a",
+          "intensity": 14,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "SKRZYDŁO ZACHODNIE",
+          "position": { "x": -50.52, "y": 5.35, "z": 0 },
+          "size": { "w": 4.4, "h": 0.5 },
+          "yaw": -1.5708,
+          "color": "#ffae1a"
+        }
+      ],
+      "zones": [
+        {
+          "id": "wing",
+          "label": "Skrzydło zachodnie",
+          "rect": { "x0": -70, "z0": -9, "x1": -50.4, "z1": 9 },
+          "color": "violet"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "wing",
+          "parent": "forge",
+          "rect": { "x0": -72, "x1": -50.38, "z0": -10, "z1": 10 },
+          "door": {
+            "x0": -50.6,
+            "x1": -49.8,
+            "z0": -2.2,
+            "z1": 2.2,
+            "y1": 4.699999999999999
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "counter",
+          "position": { "x": -69.83, "y": 5.73, "z": 0 },
+          "size": { "w": 6.4, "h": 1.05 },
+          "yaw": 1.5708,
+          "tint": "#ffae1a"
+        }
+      ]
+    },
+    {
+      "when": { "facility": "hackers", "max": 0 },
+      "blocks": [
+        {
+          "size": { "x": 1.18, "y": 1.02, "z": 0.852 },
+          "position": { "x": -55.8, "y": 0.51, "z": -7.964 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -54.2, "y": 0.202, "z": -8.1 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.765, "y": 3.2, "z": 0.904 },
+          "position": { "x": -51.9, "y": 1.6, "z": -8.198 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 2.613, "y": 0.674, "z": 0.782 },
+          "position": { "x": -52.199, "y": 0.337, "z": -5.403 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.556, "y": 0.978, "z": 0.876 },
+          "position": { "x": -51.118, "y": 0.489, "z": -5.052 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        { "model": "kz_barrels", "position": { "x": -55.8, "y": 0, "z": -8 } },
+        { "model": "kz_pallet", "position": { "x": -54.2, "y": 0, "z": -8.1 } },
+        { "model": "kz_ladder", "position": { "x": -51.9, "y": 0, "z": -8.2 } },
+        {
+          "model": "kz_sandbags",
+          "position": { "x": -52.2, "y": 0, "z": -5.6 }
+        },
+        {
+          "model": "kz_tube_off",
+          "position": { "x": -53.6, "y": 4.1, "z": -5.4 }
+        },
+        {
+          "model": "kz_tool_cart",
+          "position": { "x": -51.1, "y": 0, "z": -5.1 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -51.2, "y": 0, "z": -6.4 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -51.6, "y": 1.7, "z": -6.1 },
+          "color": "#fff1d6",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "kz_hook_map",
+          "position": { "x": -53.6, "y": 2.1, "z": -8.97 },
+          "size": { "w": 1.5, "h": 1.9 },
+          "yaw": 0
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "DO ZAGOSPODAROWANIA",
+          "position": { "x": -53.6, "y": 4.62, "z": -2.73 },
+          "size": { "w": 3.4, "h": 0.34 },
+          "yaw": 0,
+          "color": "#fff1d6",
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "hackers", "min": 1 },
+      "blocks": [
+        {
+          "size": { "x": 2.36, "y": 1.885, "z": 1.002 },
+          "position": { "x": -53.6, "y": 0.942, "z": -8.319 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 0.5 },
+          "position": { "x": -53.6, "y": 0.24, "z": -7.37 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3.74, "y": 1.64, "z": 0.09 },
+          "position": { "x": -53.6, "y": 3.1, "z": -8.925 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -54.052, "y": 5.751, "z": -5.4 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -53.148, "y": 5.751, "z": -5.4 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_net_floor",
+          "position": { "x": -53.6, "y": 0.004, "z": -6.8 }
+        },
+        {
+          "model": "kz_hacker_desk",
+          "position": { "x": -53.6, "y": 0, "z": -8.25 }
+        },
+        {
+          "model": "kz_bar_stool",
+          "position": { "x": -53.6, "y": 0, "z": -7.37 }
+        },
+        {
+          "model": "kz_snacks",
+          "position": { "x": -52.85, "y": 0.01, "z": -7.5 },
+          "yaw": 0.4
+        },
+        {
+          "model": "kz_tube_blue",
+          "position": { "x": -53.6, "y": 4.1, "z": -5.4 },
+          "scale": 1.077
+        },
+        {
+          "model": "kz_floor_cables",
+          "position": { "x": -53, "y": 0.01, "z": -6.1 },
+          "yaw": 0.1,
+          "scale": 0.7
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -53.6, "y": 2.5, "z": -6.6 },
+          "color": "#3d7bff",
+          "intensity": 24,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true,
+          "priority": 2.5
+        }
+      ],
+      "panels": [
+        {
+          "kind": "glow",
+          "texture": "soft",
+          "position": { "x": -53.6, "y": 3.1, "z": -8.94 },
+          "size": { "w": 5.4, "h": 3 },
+          "yaw": 0,
+          "tint": "#6dff4a",
+          "glow": 0.3
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "GRUPA HAKERSKA",
+          "position": { "x": -53.6, "y": 4.62, "z": -2.73 },
+          "size": { "w": 3.4, "h": 0.46 },
+          "yaw": 0,
+          "color": "#3d7bff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "szpula",
+          "position": { "x": -53.6, "z": -7.37 },
+          "rotationDeg": 180,
+          "animation": "Sitting_Idle_Loop",
+          "typing": true,
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "accent": "blue",
+          "look": {
+            "face": "kuba",
+            "shade": 1,
+            "headwear": "hood",
+            "torso": "hoodie",
+            "prop": "none",
+            "physique": {
+              "shoulders": 0.86,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#26304a",
+              "shirt": "#4b5040",
+              "pants": "#1f242e"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "code",
+          "position": { "x": -53.6, "y": 1.0785, "z": -8.21 },
+          "size": { "w": 0.498, "h": 0.311 },
+          "yaw": 0,
+          "tint": "#6dff4a",
+          "seed": 4
+        },
+        {
+          "mode": "ledger",
+          "position": { "x": -54.28, "y": 1.0885, "z": -8.23 },
+          "size": { "w": 0.48, "h": 0.311 },
+          "yaw": 0,
+          "tint": "#3d7bff",
+          "seed": 5
+        },
+        {
+          "mode": "breach",
+          "position": { "x": -52.92, "y": 1.0785, "z": -8.23 },
+          "size": { "w": 0.462, "h": 0.297 },
+          "yaw": 0,
+          "tint": "#ffae1a",
+          "seed": 6
+        },
+        {
+          "mode": "network",
+          "position": { "x": -53.94, "y": 1.4885, "z": -8.3 },
+          "size": { "w": 0.4, "h": 0.257 },
+          "yaw": 0,
+          "tint": "#3d7bff",
+          "seed": 7
+        },
+        {
+          "mode": "wave",
+          "position": { "x": -53.24, "y": 1.4785, "z": -8.3 },
+          "size": { "w": 0.352, "h": 0.243 },
+          "yaw": 0,
+          "tint": "#6dff4a",
+          "seed": 8
+        },
+        {
+          "mode": "code",
+          "position": { "x": -53.6, "y": 3.1, "z": -8.86 },
+          "size": { "w": 3.6, "h": 1.5 },
+          "yaw": 0,
+          "tint": "#6dff4a",
+          "seed": 20
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "keys",
+          "position": { "x": -53.6, "y": 1, "z": -8.25 },
+          "radiusM": 9
+        }
+      ]
+    },
+    {
+      "when": { "facility": "hackers", "min": 2 },
+      "blocks": [
+        {
+          "size": { "x": 1.002, "y": 1.885, "z": 2.36 },
+          "position": { "x": -56.219, "y": 0.942, "z": -5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 0.5 },
+          "position": { "x": -55.27, "y": 0.24, "z": -5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.867, "y": 1.782, "z": 0.504 },
+          "position": { "x": -55.777, "y": 0.891, "z": -8.635 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_hacker_desk",
+          "position": { "x": -56.15, "y": 0, "z": -5.3 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "kz_bar_stool",
+          "position": { "x": -55.27, "y": 0, "z": -5.3 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "kz_snacks",
+          "position": { "x": -55.4, "y": 0.01, "z": -6.05 },
+          "yaw": 0.4
+        },
+        {
+          "model": "kz_crt_wall",
+          "position": { "x": -55.78, "y": 0, "z": -8.5 },
+          "scale": 0.9
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -55.5, "y": 2.3, "z": -5 },
+          "color": "#6dff4a",
+          "intensity": 8,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "klin",
+          "position": { "x": -55.27, "z": -5.3 },
+          "rotationDeg": 270,
+          "animation": "Sitting_Idle_Loop",
+          "typing": true,
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "accent": "green",
+          "look": {
+            "face": "bruno",
+            "shade": 5,
+            "headwear": "headphones",
+            "torso": "vest",
+            "prop": "none",
+            "girth": 1.08,
+            "physique": {
+              "shoulders": 0.98,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9,
+              "belly": 0.05
+            },
+            "colors": {
+              "outer": "#39424c",
+              "shirt": "#8a6a32",
+              "pants": "#2b2f3a"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "code",
+          "position": { "x": -56.11, "y": 1.0785, "z": -5.3 },
+          "size": { "w": 0.498, "h": 0.311 },
+          "yaw": 1.5708,
+          "tint": "#6dff4a",
+          "seed": 7
+        },
+        {
+          "mode": "ledger",
+          "position": { "x": -56.13, "y": 1.0885, "z": -4.62 },
+          "size": { "w": 0.48, "h": 0.311 },
+          "yaw": 1.5708,
+          "tint": "#3d7bff",
+          "seed": 8
+        },
+        {
+          "mode": "breach",
+          "position": { "x": -56.13, "y": 1.0785, "z": -5.98 },
+          "size": { "w": 0.462, "h": 0.297 },
+          "yaw": 1.5708,
+          "tint": "#ffae1a",
+          "seed": 9
+        },
+        {
+          "mode": "network",
+          "position": { "x": -56.2, "y": 1.4885, "z": -4.96 },
+          "size": { "w": 0.4, "h": 0.257 },
+          "yaw": 1.5708,
+          "tint": "#3d7bff",
+          "seed": 10
+        },
+        {
+          "mode": "wave",
+          "position": { "x": -56.2, "y": 1.4785, "z": -5.66 },
+          "size": { "w": 0.352, "h": 0.243 },
+          "yaw": 1.5708,
+          "tint": "#6dff4a",
+          "seed": 11
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "keys",
+          "position": { "x": -56.15, "y": 1, "z": -5.3 },
+          "radiusM": 9
+        }
+      ]
+    },
+    {
+      "when": { "facility": "hackers", "min": 3 },
+      "blocks": [
+        {
+          "size": { "x": 1.002, "y": 1.885, "z": 2.36 },
+          "position": { "x": -50.981, "y": 0.942, "z": -5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 0.5 },
+          "position": { "x": -51.93, "y": 0.24, "z": -5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.62, "y": 1.944, "z": 1.621 },
+          "position": { "x": -51.32, "y": 0.972, "z": -8.079 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.09, "y": 1.84, "z": 3.54 },
+          "position": { "x": -50.535, "y": 3.1, "z": -5.3 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.09, "y": 1.54, "z": 2.74 },
+          "position": { "x": -56.665, "y": 3.1, "z": -5.3 },
+          "material": "metal"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_hacker_desk",
+          "position": { "x": -51.05, "y": 0, "z": -5.3 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_bar_stool",
+          "position": { "x": -51.93, "y": 0, "z": -5.3 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_snacks",
+          "position": { "x": -51.8, "y": 0.01, "z": -4.55 },
+          "yaw": 0.4
+        },
+        {
+          "model": "kz_server_core",
+          "position": { "x": -51.32, "y": 0, "z": -8.08 },
+          "scale": 0.54
+        },
+        {
+          "model": "kz_net_nest",
+          "position": { "x": -53.6, "y": 3.9, "z": -5.4 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -51.7, "y": 2.4, "z": -5.8 },
+          "color": "#8a5cff",
+          "intensity": 8,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "mrowka",
+          "position": { "x": -51.93, "z": -5.3 },
+          "rotationDeg": 90,
+          "animation": "Sitting_Idle_Loop",
+          "typing": true,
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "accent": "violet",
+          "look": {
+            "face": "kaja",
+            "shade": 9,
+            "headwear": "glasses",
+            "torso": "jacket",
+            "prop": "none",
+            "physique": {
+              "shoulders": 0.82,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9,
+              "bust": 0.02
+            },
+            "colors": {
+              "outer": "#4a3b6b",
+              "shirt": "#b18d3d",
+              "pants": "#252a38"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "code",
+          "position": { "x": -51.09, "y": 1.0785, "z": -5.3 },
+          "size": { "w": 0.498, "h": 0.311 },
+          "yaw": -1.5708,
+          "tint": "#6dff4a",
+          "seed": 10
+        },
+        {
+          "mode": "ledger",
+          "position": { "x": -51.07, "y": 1.0885, "z": -5.98 },
+          "size": { "w": 0.48, "h": 0.311 },
+          "yaw": -1.5708,
+          "tint": "#3d7bff",
+          "seed": 11
+        },
+        {
+          "mode": "breach",
+          "position": { "x": -51.07, "y": 1.0785, "z": -4.62 },
+          "size": { "w": 0.462, "h": 0.297 },
+          "yaw": -1.5708,
+          "tint": "#ffae1a",
+          "seed": 12
+        },
+        {
+          "mode": "network",
+          "position": { "x": -51, "y": 1.4885, "z": -5.64 },
+          "size": { "w": 0.4, "h": 0.257 },
+          "yaw": -1.5708,
+          "tint": "#3d7bff",
+          "seed": 13
+        },
+        {
+          "mode": "wave",
+          "position": { "x": -51, "y": 1.4785, "z": -4.94 },
+          "size": { "w": 0.352, "h": 0.243 },
+          "yaw": -1.5708,
+          "tint": "#6dff4a",
+          "seed": 14
+        },
+        {
+          "mode": "network",
+          "position": { "x": -50.6, "y": 3.1, "z": -5.3 },
+          "size": { "w": 3.4, "h": 1.7 },
+          "yaw": -1.5708,
+          "tint": "#3d7bff",
+          "seed": 21
+        },
+        {
+          "mode": "breach",
+          "position": { "x": -56.6, "y": 3.1, "z": -5.3 },
+          "size": { "w": 2.6, "h": 1.4 },
+          "yaw": 1.5708,
+          "tint": "#ffae1a",
+          "seed": 22
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "keys",
+          "position": { "x": -51.05, "y": 1, "z": -5.3 },
+          "radiusM": 9
+        }
+      ]
+    },
+    {
+      "when": { "facility": "radio", "max": 0 },
+      "blocks": [
+        {
+          "size": { "x": 3.316, "y": 3.256, "z": 2.403 },
+          "position": { "x": -53.6, "y": 1.628, "z": 6.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -55.8, "y": 0.202, "z": 4.6 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.556, "y": 0.978, "z": 0.876 },
+          "position": { "x": -51.218, "y": 0.489, "z": 5.148 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_tarp",
+          "position": { "x": -53.6, "y": 0, "z": 6.9 },
+          "yaw": 3.1416,
+          "scale": 0.9
+        },
+        {
+          "model": "kz_pallet",
+          "position": { "x": -55.8, "y": 0, "z": 4.6 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tube_off",
+          "position": { "x": -53.6, "y": 4.1, "z": 5.4 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tool_cart",
+          "position": { "x": -51.2, "y": 0, "z": 5.1 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -51.3, "y": 0, "z": 6.4 },
+          "yaw": 3.1416
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -51.6, "y": 1.7, "z": 6.1 },
+          "color": "#fff1d6",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "met_iskra_metro_jest_nasze",
+          "position": { "x": -53.6, "y": 2.1, "z": 8.97 },
+          "size": { "w": 1.5, "h": 1.9 },
+          "yaw": 3.1416
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "DO ZAGOSPODAROWANIA",
+          "position": { "x": -53.6, "y": 4.62, "z": 2.73 },
+          "size": { "w": 3.4, "h": 0.34 },
+          "yaw": 3.1416,
+          "color": "#fff1d6",
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "radio", "min": 1 },
+      "blocks": [
+        {
+          "size": { "x": 3.4, "y": 0.06, "z": 2.609 },
+          "position": { "x": -53.6, "y": 0.03, "z": 7.496 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3.5, "y": 2.48, "z": 0.74 },
+          "position": { "x": -53.6, "y": 1.36, "z": 8.47 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 0.5 },
+          "position": { "x": -53.6, "y": 0.24, "z": 5.85 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -54.052, "y": 5.751, "z": 5.4 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -53.148, "y": 5.751, "z": 5.4 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_radio_booth",
+          "position": { "x": -53.6, "y": 0, "z": 7.5 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_bar_stool",
+          "position": { "x": -53.6, "y": 0, "z": 5.85 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_rug",
+          "position": { "x": -53.6, "y": 0.005, "z": 5.3 },
+          "yaw": 3.1416,
+          "scale": 0.95
+        },
+        {
+          "model": "kz_tube_amber",
+          "position": { "x": -53.6, "y": 4.1, "z": 5.4 },
+          "scale": 1.077
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -53.6, "y": 2.6, "z": 5.9 },
+          "color": "#ffae1a",
+          "intensity": 21,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true,
+          "priority": 2.5
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "NA ANTENIE",
+          "position": { "x": -53.6, "y": 3.25, "z": 8.94 },
+          "size": { "w": 2.4, "h": 0.42 },
+          "yaw": 3.1416,
+          "color": "#ffae1a",
+          "flicker": { "pattern": "pulse", "strength": 0.2, "periodS": 4 }
+        },
+        {
+          "text": "PIRACKIE RADIO",
+          "position": { "x": -53.6, "y": 4.62, "z": 2.73 },
+          "size": { "w": 3.4, "h": 0.46 },
+          "yaw": 3.1416,
+          "color": "#ffae1a"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "tuba",
+          "position": { "x": -53.6, "z": 5.85 },
+          "rotationDeg": 0,
+          "animation": "Sitting_Talking_Loop",
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "accent": "amber",
+          "look": {
+            "face": "marek",
+            "shade": 6,
+            "headwear": "headphones",
+            "torso": "jacket",
+            "prop": "none",
+            "girth": 1.12,
+            "physique": {
+              "shoulders": 1.04,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9,
+              "belly": 0.07
+            },
+            "colors": {
+              "outer": "#6b4a22",
+              "shirt": "#39424c",
+              "pants": "#2b2f3a"
+            }
+          }
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "radio",
+          "position": { "x": -53.6, "y": 1.6, "z": 7 },
+          "radiusM": 9,
+          "gain": 0.34
+        }
+      ]
+    },
+    {
+      "when": { "facility": "radio", "min": 2 },
+      "blocks": [
+        {
+          "size": { "x": 0.9, "y": 2.2, "z": 2 },
+          "position": { "x": -56.25, "y": 1.1, "z": 5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.09, "y": 1.14, "z": 2.74 },
+          "position": { "x": -56.665, "y": 3.25, "z": 5.3 },
+          "material": "metal"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_radio_rack",
+          "position": { "x": -56.25, "y": 0, "z": 5.3 },
+          "yaw": 1.5708
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -55.5, "y": 2.4, "z": 4.8 },
+          "color": "#fff1d6",
+          "intensity": 6,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "korba",
+          "position": { "x": -55, "z": 5.3 },
+          "rotationDeg": 270,
+          "animation": "Interact",
+          "accent": "amber",
+          "look": {
+            "face": "pawel",
+            "shade": 8,
+            "headwear": "cap",
+            "torso": "vest",
+            "prop": "toolbelt",
+            "physique": {
+              "shoulders": 0.92,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#39424c",
+              "shirt": "#7a6236",
+              "pants": "#262a30"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "wave",
+          "position": { "x": -56.6, "y": 3.25, "z": 5.3 },
+          "size": { "w": 2.6, "h": 1 },
+          "yaw": 1.5708,
+          "tint": "#ffae1a",
+          "seed": 30
+        }
+      ]
+    },
+    {
+      "when": { "facility": "radio", "min": 3 },
+      "blocks": [
+        {
+          "size": { "x": 1.1, "y": 2.6, "z": 1 },
+          "position": { "x": -55.9, "y": 1.3, "z": 3.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.966, "y": 0.45, "z": 2.613 },
+          "position": { "x": -51.013, "y": 0.225, "z": 5.694 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_dish",
+          "position": { "x": -55.9, "y": 0, "z": 3.9 },
+          "yaw": -2.5416
+        },
+        {
+          "model": "kz_booth_sofa",
+          "position": { "x": -51, "y": 0, "z": 5.7 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -50.85, "y": 0, "z": 7.5 },
+          "yaw": 3.1416
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -51.6, "y": 2, "z": 5.6 },
+          "color": "#8a5cff",
+          "intensity": 8,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "met_iskra_nie_gasniemy",
+          "position": { "x": -50.47, "y": 2.2, "z": 5.7 },
+          "size": { "w": 1.2, "h": 1.6 },
+          "yaw": -1.5708
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "GŁOS KAMIENNEJ",
+          "position": { "x": -53.6, "y": 3.85, "z": 8.94 },
+          "size": { "w": 4.2, "h": 0.6 },
+          "yaw": 3.1416,
+          "color": "#8a5cff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "balbina",
+          "position": { "x": -51.12, "z": 5.25 },
+          "rotationDeg": 270,
+          "animation": "Sitting_Idle_Loop",
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "accent": "white",
+          "look": {
+            "face": "irena",
+            "shade": 4,
+            "headwear": "bandana",
+            "torso": "coat",
+            "prop": "none",
+            "physique": {
+              "shoulders": 0.86,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1.1,
+              "legs": 0.9,
+              "bust": 0.03
+            },
+            "colors": {
+              "outer": "#5a4a63",
+              "shirt": "#c9a25a",
+              "pants": "#343140"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "miners", "max": 0 },
+      "blocks": [
+        {
+          "size": { "x": 1.18, "y": 1.02, "z": 0.852 },
+          "position": { "x": -62.4, "y": 0.51, "z": -7.964 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -60.8, "y": 0.202, "z": -8.1 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.765, "y": 3.2, "z": 0.904 },
+          "position": { "x": -58.5, "y": 1.6, "z": -8.198 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 2.613, "y": 0.674, "z": 0.782 },
+          "position": { "x": -58.799, "y": 0.337, "z": -5.403 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.556, "y": 0.978, "z": 0.876 },
+          "position": { "x": -57.718, "y": 0.489, "z": -5.052 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        { "model": "kz_barrels", "position": { "x": -62.4, "y": 0, "z": -8 } },
+        { "model": "kz_pallet", "position": { "x": -60.8, "y": 0, "z": -8.1 } },
+        { "model": "kz_ladder", "position": { "x": -58.5, "y": 0, "z": -8.2 } },
+        {
+          "model": "kz_sandbags",
+          "position": { "x": -58.8, "y": 0, "z": -5.6 }
+        },
+        {
+          "model": "kz_tube_off",
+          "position": { "x": -60.2, "y": 4.1, "z": -5.4 }
+        },
+        {
+          "model": "kz_tool_cart",
+          "position": { "x": -57.7, "y": 0, "z": -5.1 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -57.8, "y": 0, "z": -6.4 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -58.2, "y": 1.7, "z": -6.1 },
+          "color": "#fff1d6",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "met_track_voltage",
+          "position": { "x": -60.2, "y": 2.1, "z": -8.97 },
+          "size": { "w": 1.5, "h": 1.9 },
+          "yaw": 0
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "DO ZAGOSPODAROWANIA",
+          "position": { "x": -60.2, "y": 4.62, "z": -2.73 },
+          "size": { "w": 3.4, "h": 0.34 },
+          "yaw": 0,
+          "color": "#fff1d6",
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "miners", "min": 1 },
+      "blocks": [
+        {
+          "size": { "x": 5.1, "y": 2.306, "z": 0.898 },
+          "position": { "x": -60.2, "y": 1.153, "z": -8.444 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 2.94, "y": 1.34, "z": 0.09 },
+          "position": { "x": -60.2, "y": 3.15, "z": -8.925 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.8, "y": 2.399, "z": 1.5 },
+          "position": { "x": -57.5, "y": 1.199, "z": -4 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -60.652, "y": 5.751, "z": -5.4 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -59.748, "y": 5.751, "z": -5.4 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_server_rows",
+          "position": { "x": -60.2, "y": 0, "z": -8.45 }
+        },
+        {
+          "model": "kz_switchgear",
+          "position": { "x": -57.5, "y": 0, "z": -4 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_cables",
+          "position": { "x": -59.8, "y": 0.01, "z": -7 },
+          "scale": 0.8
+        },
+        {
+          "model": "kz_tube_white",
+          "position": { "x": -60.2, "y": 4.1, "z": -5.4 },
+          "scale": 1.077
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -60.2, "y": 2.2, "z": -6.8 },
+          "color": "#6dff4a",
+          "intensity": 18,
+          "range": 8,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true,
+          "priority": 2.5
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "KOPALNIA NOX",
+          "position": { "x": -60.2, "y": 4.62, "z": -2.73 },
+          "size": { "w": 3, "h": 0.46 },
+          "yaw": 0,
+          "color": "#6dff4a"
+        }
+      ],
+      "screens": [
+        {
+          "mode": "mine",
+          "position": { "x": -60.2, "y": 3.15, "z": -8.86 },
+          "size": { "w": 2.8, "h": 1.2 },
+          "yaw": 0,
+          "tint": "#6dff4a",
+          "seed": 40
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "hum",
+          "position": { "x": -60.2, "y": 1.4, "z": -8.2 },
+          "radiusM": 9,
+          "gain": 0.16
+        }
+      ]
+    },
+    {
+      "when": { "facility": "miners", "min": 2 },
+      "blocks": [
+        {
+          "size": { "x": 0.808, "y": 2.075, "z": 4.59 },
+          "position": { "x": -62.895, "y": 1.038, "z": -5.55 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_server_rows",
+          "position": { "x": -62.9, "y": 0, "z": -5.55 },
+          "yaw": 1.5708,
+          "scale": 0.9
+        },
+        {
+          "model": "kz_wall_fan",
+          "position": { "x": -62.3, "y": 2.6, "z": -9 }
+        },
+        {
+          "model": "kz_wall_fan",
+          "position": { "x": -58.1, "y": 2.6, "z": -9 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -61.9, "y": 2.3, "z": -4.6 },
+          "color": "#3d7bff",
+          "intensity": 7,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "ambientFx": [
+        {
+          "kind": "steam",
+          "position": { "x": -62.8, "y": 2.3, "z": -6.6 },
+          "rate": 0.4
+        }
+      ],
+      "npcs": [
+        {
+          "id": "cewka",
+          "position": { "x": -61.8, "z": -6.9 },
+          "rotationDeg": 270,
+          "animation": "Walk_Loop",
+          "accent": "green",
+          "look": {
+            "face": "jarek",
+            "shade": 7,
+            "headwear": "goggles",
+            "torso": "vest",
+            "prop": "wrench",
+            "physique": {
+              "shoulders": 0.9,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#4e7131",
+              "shirt": "#2f3540",
+              "pants": "#3a4630"
+            }
+          },
+          "route": {
+            "mode": "pingpong",
+            "pauseS": 0,
+            "moveAnimation": "Walk_Loop",
+            "pauseAnimation": "Idle_Loop",
+            "points": [
+              {
+                "x": -61.8,
+                "z": -6.9,
+                "stop": { "pauseS": 9, "animation": "Interact", "yawDeg": 270 }
+              },
+              {
+                "x": -61.8,
+                "z": -4,
+                "stop": {
+                  "pauseS": 11,
+                  "animation": "Fixing_Kneeling",
+                  "yawDeg": 270
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "miners", "min": 3 },
+      "blocks": [
+        {
+          "size": { "x": 2.46, "y": 2.952, "z": 2.462 },
+          "position": { "x": -59.65, "y": 1.476, "z": -5.849 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.599, "y": 1.009, "z": 1.308 },
+          "position": { "x": -57.403, "y": 0.504, "z": -5.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.599, "y": 1.009, "z": 1.308 },
+          "position": { "x": -57.403, "y": 0.504, "z": -7.25 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_server_core",
+          "position": { "x": -59.65, "y": 0, "z": -5.85 },
+          "scale": 0.82
+        },
+        {
+          "model": "kz_capacitor_bank",
+          "position": { "x": -57.4, "y": 0, "z": -5.9 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_capacitor_bank",
+          "position": { "x": -57.4, "y": 0, "z": -7.25 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_cable_span",
+          "position": { "x": -59.7, "y": 3.7, "z": -5.9 },
+          "scale": 0.72
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -59.6, "y": 3.4, "z": -4.4 },
+          "color": "#6dff4a",
+          "intensity": 10,
+          "range": 6,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "glow",
+          "texture": "radial",
+          "position": { "x": -59.65, "y": 1.6, "z": -4.5 },
+          "size": { "w": 3.4, "h": 3.4 },
+          "yaw": 0,
+          "tint": "#6dff4a",
+          "glow": 0.3
+        }
+      ],
+      "ambientFx": [
+        {
+          "kind": "sparks",
+          "position": { "x": -57.6, "y": 1.1, "z": -5.9 },
+          "rate": 0.4
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "generator",
+          "position": { "x": -59.65, "y": 1.6, "z": -5.85 },
+          "radiusM": 9,
+          "gain": 0.2
+        }
+      ]
+    },
+    {
+      "when": { "facility": "drones", "max": 0 },
+      "blocks": [
+        {
+          "size": { "x": 3.316, "y": 3.256, "z": 2.403 },
+          "position": { "x": -60.2, "y": 1.628, "z": 6.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -62.4, "y": 0.202, "z": 4.6 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.556, "y": 0.978, "z": 0.876 },
+          "position": { "x": -57.818, "y": 0.489, "z": 5.148 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_tarp",
+          "position": { "x": -60.2, "y": 0, "z": 6.9 },
+          "yaw": 3.1416,
+          "scale": 0.9
+        },
+        {
+          "model": "kz_pallet",
+          "position": { "x": -62.4, "y": 0, "z": 4.6 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tube_off",
+          "position": { "x": -60.2, "y": 4.1, "z": 5.4 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tool_cart",
+          "position": { "x": -57.8, "y": 0, "z": 5.1 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -57.9, "y": 0, "z": 6.4 },
+          "yaw": 3.1416
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -58.2, "y": 1.7, "z": 6.1 },
+          "color": "#fff1d6",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "poster_iskra_recruit",
+          "position": { "x": -60.2, "y": 2.1, "z": 8.97 },
+          "size": { "w": 1.5, "h": 1.9 },
+          "yaw": 3.1416
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "DO ZAGOSPODAROWANIA",
+          "position": { "x": -60.2, "y": 4.62, "z": 2.73 },
+          "size": { "w": 3.4, "h": 0.34 },
+          "yaw": 3.1416,
+          "color": "#fff1d6",
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "drones", "min": 1 },
+      "blocks": [
+        {
+          "size": { "x": 4.767, "y": 2.105, "z": 1.063 },
+          "position": { "x": -60.206, "y": 1.053, "z": 8.354 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1, "y": 0.963, "z": 1 },
+          "position": { "x": -58.5, "y": 0.481, "z": 5.8 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 2.34, "y": 1.44, "z": 0.09 },
+          "position": { "x": -60.2, "y": 3.2, "z": 8.925 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -60.652, "y": 5.751, "z": 5.4 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -59.748, "y": 5.751, "z": 5.4 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_drone_racks",
+          "position": { "x": -59.95, "y": 0, "z": 8.3 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_mira_table",
+          "position": { "x": -58.5, "y": 0, "z": 5.8 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tube_white",
+          "position": { "x": -60.2, "y": 4.1, "z": 5.4 },
+          "scale": 1.077
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -60.2, "y": 2.7, "z": 6.4 },
+          "color": "#fff1d6",
+          "intensity": 19,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true,
+          "priority": 2.5
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "GNIAZDO DRONÓW",
+          "position": { "x": -60.2, "y": 4.62, "z": 2.73 },
+          "size": { "w": 3.4, "h": 0.46 },
+          "yaw": 3.1416,
+          "color": "#fff1d6"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "sroka",
+          "position": { "x": -58.5, "z": 4.7 },
+          "rotationDeg": 0,
+          "animation": "PickUp_Table",
+          "accent": "white",
+          "look": {
+            "face": "ewa",
+            "shade": 3,
+            "headwear": "cap_stripe",
+            "torso": "apron",
+            "prop": "pouches",
+            "physique": {
+              "shoulders": 0.84,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9,
+              "bust": 0.02
+            },
+            "colors": {
+              "outer": "#6c7078",
+              "shirt": "#9d7126",
+              "pants": "#2b2f3a"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "radar",
+          "position": { "x": -60.2, "y": 3.2, "z": 8.86 },
+          "size": { "w": 2.2, "h": 1.3 },
+          "yaw": 3.1416,
+          "tint": "#3d7bff",
+          "seed": 50
+        }
+      ],
+      "flyers": [
+        {
+          "center": { "x": -60.8, "y": 3.3, "z": 5.6 },
+          "radius": 1.1,
+          "speed": 0.5,
+          "phase": 0
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "hum",
+          "position": { "x": -60.8, "y": 3.2, "z": 5.6 },
+          "radiusM": 9,
+          "gain": 0.09
+        }
+      ]
+    },
+    {
+      "when": { "facility": "drones", "min": 2 },
+      "blocks": [
+        {
+          "size": { "x": 0.7, "y": 1.45, "z": 1.9 },
+          "position": { "x": -62.95, "y": 0.725, "z": 6.1 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.547, "y": 2.142, "z": 2.165 },
+          "position": { "x": -62.985, "y": 1.071, "z": 4.1 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_ammo_bench",
+          "position": { "x": -62.95, "y": 0, "z": 6.1 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "kz_parts_shelf",
+          "position": { "x": -63, "y": 0, "z": 4.1 },
+          "yaw": 1.5708,
+          "scale": 0.9
+        },
+        {
+          "model": "kz_tool_wall",
+          "position": { "x": -57.32, "y": 0.9, "z": 5.8 },
+          "yaw": -1.5708
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -62.1, "y": 2.4, "z": 5 },
+          "color": "#3d7bff",
+          "intensity": 8,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "ambientFx": [
+        {
+          "kind": "sparks",
+          "position": { "x": -62.8, "y": 1.1, "z": 6.1 },
+          "rate": 0.5
+        }
+      ],
+      "npcs": [
+        {
+          "id": "lotka",
+          "position": { "x": -61.9, "z": 6.1 },
+          "rotationDeg": 270,
+          "animation": "Interact",
+          "accent": "blue",
+          "look": {
+            "face": "witek",
+            "shade": 1,
+            "headwear": "goggles",
+            "torso": "jacket",
+            "prop": "none",
+            "physique": {
+              "shoulders": 0.94,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#36507a",
+              "shirt": "#c7c2b4",
+              "pants": "#262a30"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "drones", "min": 3 },
+      "blocks": [
+        {
+          "size": { "x": 0.84, "y": 1.12, "z": 1.19 },
+          "position": { "x": -57.52, "y": 0.56, "z": 3.8 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.09, "y": 1.34, "z": 2.34 },
+          "position": { "x": -63.265, "y": 3.2, "z": 6.1 },
+          "material": "metal"
+        }
+      ],
+      "decor": [
+        {
+          "model": "pr_drone",
+          "position": { "x": -58.5, "y": 1.12, "z": 5.8 },
+          "yaw": -2.6416,
+          "scale": 0.55
+        },
+        {
+          "model": "res_drone_charging_dock",
+          "position": { "x": -57.52, "y": 0, "z": 3.8 },
+          "yaw": -1.5708,
+          "scale": 0.7
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -58.3, "y": 2.2, "z": 4 },
+          "color": "#fff1d6",
+          "intensity": 6,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "screens": [
+        {
+          "mode": "cargo",
+          "position": { "x": -63.2, "y": 3.2, "z": 6.1 },
+          "size": { "w": 2.2, "h": 1.2 },
+          "yaw": 1.5708,
+          "tint": "#fff1d6",
+          "seed": 51
+        }
+      ],
+      "flyers": [
+        {
+          "center": { "x": -59.8, "y": 3.8, "z": 3.1 },
+          "radius": 2.4,
+          "speed": 0.42,
+          "phase": 2.1
+        },
+        {
+          "center": { "x": -60.6, "y": 4.5, "z": 1 },
+          "radius": 3.2,
+          "speed": 0.34,
+          "phase": 4.2
+        }
+      ]
+    },
+    {
+      "when": { "facility": "intel", "max": 0 },
+      "blocks": [
+        {
+          "size": { "x": 1.18, "y": 1.02, "z": 0.852 },
+          "position": { "x": -69, "y": 0.51, "z": -7.964 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -67.4, "y": 0.202, "z": -8.1 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.765, "y": 3.2, "z": 0.904 },
+          "position": { "x": -65.1, "y": 1.6, "z": -8.198 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 2.613, "y": 0.674, "z": 0.782 },
+          "position": { "x": -65.399, "y": 0.337, "z": -5.403 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.556, "y": 0.978, "z": 0.876 },
+          "position": { "x": -64.318, "y": 0.489, "z": -5.052 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        { "model": "kz_barrels", "position": { "x": -69, "y": 0, "z": -8 } },
+        { "model": "kz_pallet", "position": { "x": -67.4, "y": 0, "z": -8.1 } },
+        { "model": "kz_ladder", "position": { "x": -65.1, "y": 0, "z": -8.2 } },
+        {
+          "model": "kz_sandbags",
+          "position": { "x": -65.4, "y": 0, "z": -5.6 }
+        },
+        {
+          "model": "kz_tube_off",
+          "position": { "x": -66.8, "y": 4.1, "z": -5.4 }
+        },
+        {
+          "model": "kz_tool_cart",
+          "position": { "x": -64.3, "y": 0, "z": -5.1 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -64.4, "y": 0, "z": -6.4 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -64.8, "y": 1.7, "z": -6.1 },
+          "color": "#fff1d6",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "met_iskra_stencil_map",
+          "position": { "x": -66.8, "y": 2.1, "z": -8.97 },
+          "size": { "w": 1.5, "h": 1.9 },
+          "yaw": 0
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "DO ZAGOSPODAROWANIA",
+          "position": { "x": -66.8, "y": 4.62, "z": -2.73 },
+          "size": { "w": 3.4, "h": 0.34 },
+          "yaw": 0,
+          "color": "#fff1d6",
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "intel", "min": 1 },
+      "blocks": [
+        {
+          "size": { "x": 1.85, "y": 1.542, "z": 0.34 },
+          "position": { "x": -69, "y": 0.771, "z": -8.772 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -67.252, "y": 5.751, "z": -5.4 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -66.348, "y": 5.751, "z": -5.4 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_case_board",
+          "position": { "x": -66.8, "y": 0.95, "z": -8.84 }
+        },
+        {
+          "model": "kz_bookcase",
+          "position": { "x": -69, "y": 0, "z": -8.78 }
+        },
+        {
+          "model": "kz_tube_violet",
+          "position": { "x": -66.8, "y": 4.1, "z": -5.4 },
+          "scale": 1.077
+        },
+        {
+          "model": "kz_rug",
+          "position": { "x": -66.8, "y": 0.005, "z": -5.7 },
+          "scale": 0.9
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -66.8, "y": 2.6, "z": -6.8 },
+          "color": "#8a5cff",
+          "intensity": 24,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true,
+          "priority": 2.5
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "ech_kurogane_target",
+          "position": { "x": -64.4, "y": 1.9, "z": -8.98 },
+          "size": { "w": 1.1, "h": 1.5 },
+          "yaw": 0
+        },
+        {
+          "kind": "glow",
+          "texture": "soft",
+          "position": { "x": -66.8, "y": 1.9, "z": -8.7 },
+          "size": { "w": 4, "h": 2.6 },
+          "yaw": 0,
+          "tint": "#fff1d6",
+          "glow": 0.18
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "GIEŁDA SEKRETÓW",
+          "position": { "x": -66.8, "y": 4.62, "z": -2.73 },
+          "size": { "w": 3.6, "h": 0.46 },
+          "yaw": 0,
+          "color": "#8a5cff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "echo",
+          "position": { "x": -66.3, "z": -7.65 },
+          "rotationDeg": 180,
+          "animation": "Idle_Loop",
+          "accent": "violet",
+          "look": {
+            "face": "wiesia",
+            "shade": 9,
+            "headwear": "glasses",
+            "torso": "coat",
+            "prop": "none",
+            "physique": {
+              "shoulders": 0.82,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1.05,
+              "legs": 0.9,
+              "bust": 0.025
+            },
+            "colors": {
+              "outer": "#3a3350",
+              "shirt": "#c9c1b0",
+              "pants": "#22222c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "intel", "min": 2 },
+      "blocks": [
+        {
+          "size": { "x": 1.4, "y": 1.05, "z": 0.913 },
+          "position": { "x": -66.8, "y": 0.525, "z": -5.606 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3.14, "y": 1.44, "z": 0.09 },
+          "position": { "x": -66.8, "y": 3.3, "z": -8.925 },
+          "material": "metal"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_holo_table",
+          "position": { "x": -66.8, "y": 0, "z": -5.6 }
+        }
+      ],
+      "panels": [
+        {
+          "kind": "glow",
+          "texture": "radial",
+          "position": { "x": -66.8, "y": 1.6, "z": -5.1 },
+          "size": { "w": 2.4, "h": 1.8 },
+          "yaw": 0,
+          "tint": "#8a5cff",
+          "glow": 0.35
+        }
+      ],
+      "npcs": [
+        {
+          "id": "szyfr",
+          "position": { "x": -68.05, "z": -5.6 },
+          "rotationDeg": 90,
+          "animation": "Idle_Torch_Loop",
+          "accent": "white",
+          "look": {
+            "face": "feliks",
+            "shade": 0,
+            "headwear": "none",
+            "torso": "jacket",
+            "prop": "satchel",
+            "physique": {
+              "shoulders": 0.96,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#30384a",
+              "shirt": "#7a6a8a",
+              "pants": "#24262e"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "network",
+          "position": { "x": -66.8, "y": 3.3, "z": -8.86 },
+          "size": { "w": 3, "h": 1.3 },
+          "yaw": 0,
+          "tint": "#8a5cff",
+          "seed": 70
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "screens",
+          "position": { "x": -66.8, "y": 1, "z": -5.6 },
+          "radiusM": 9,
+          "gain": 0.12
+        }
+      ]
+    },
+    {
+      "when": { "facility": "intel", "min": 3 },
+      "blocks": [
+        {
+          "size": { "x": 0.845, "y": 2.46, "z": 2.64 },
+          "position": { "x": -69.427, "y": 1.23, "z": -4.8 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.002, "y": 1.885, "z": 2.36 },
+          "position": { "x": -64.181, "y": 0.942, "z": -5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 0.5 },
+          "position": { "x": -65.13, "y": 0.24, "z": -5.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.09, "y": 1.74, "z": 3.14 },
+          "position": { "x": -63.735, "y": 3.1, "z": -5.3 },
+          "material": "metal"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_lockers",
+          "position": { "x": -69.6, "y": 0, "z": -4.8 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "kz_hacker_desk",
+          "position": { "x": -64.25, "y": 0, "z": -5.3 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_bar_stool",
+          "position": { "x": -65.13, "y": 0, "z": -5.3 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_snacks",
+          "position": { "x": -65, "y": 0.01, "z": -4.55 },
+          "yaw": 0.4
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -65, "y": 2.3, "z": -4.8 },
+          "color": "#3d7bff",
+          "intensity": 7,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "cisza",
+          "position": { "x": -65.13, "z": -5.3 },
+          "rotationDeg": 90,
+          "animation": "Sitting_Idle_Loop",
+          "typing": true,
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          },
+          "accent": "violet",
+          "look": {
+            "face": "bogna",
+            "shade": 8,
+            "headwear": "headphones",
+            "torso": "vest",
+            "prop": "none",
+            "physique": {
+              "shoulders": 0.88,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#3f3f4a",
+              "shirt": "#6b4a7a",
+              "pants": "#24262e"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "code",
+          "position": { "x": -64.29, "y": 1.0785, "z": -5.3 },
+          "size": { "w": 0.498, "h": 0.311 },
+          "yaw": -1.5708,
+          "tint": "#6dff4a",
+          "seed": 22
+        },
+        {
+          "mode": "ledger",
+          "position": { "x": -64.27, "y": 1.0885, "z": -5.98 },
+          "size": { "w": 0.48, "h": 0.311 },
+          "yaw": -1.5708,
+          "tint": "#3d7bff",
+          "seed": 23
+        },
+        {
+          "mode": "breach",
+          "position": { "x": -64.27, "y": 1.0785, "z": -4.62 },
+          "size": { "w": 0.462, "h": 0.297 },
+          "yaw": -1.5708,
+          "tint": "#ffae1a",
+          "seed": 24
+        },
+        {
+          "mode": "network",
+          "position": { "x": -64.2, "y": 1.4885, "z": -5.64 },
+          "size": { "w": 0.4, "h": 0.257 },
+          "yaw": -1.5708,
+          "tint": "#3d7bff",
+          "seed": 25
+        },
+        {
+          "mode": "wave",
+          "position": { "x": -64.2, "y": 1.4785, "z": -4.94 },
+          "size": { "w": 0.352, "h": 0.243 },
+          "yaw": -1.5708,
+          "tint": "#6dff4a",
+          "seed": 26
+        },
+        {
+          "mode": "secret",
+          "position": { "x": -63.8, "y": 3.1, "z": -5.3 },
+          "size": { "w": 3, "h": 1.6 },
+          "yaw": -1.5708,
+          "tint": "#8a5cff",
+          "seed": 71
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "keys",
+          "position": { "x": -64.25, "y": 1, "z": -5.3 },
+          "radiusM": 9
+        }
+      ]
+    },
+    {
+      "when": { "facility": "smugglers", "max": 0 },
+      "blocks": [
+        {
+          "size": { "x": 3.316, "y": 3.256, "z": 2.403 },
+          "position": { "x": -66.8, "y": 1.628, "z": 6.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -69, "y": 0.202, "z": 4.6 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.556, "y": 0.978, "z": 0.876 },
+          "position": { "x": -64.418, "y": 0.489, "z": 5.148 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_tarp",
+          "position": { "x": -66.8, "y": 0, "z": 6.9 },
+          "yaw": 3.1416,
+          "scale": 0.9
+        },
+        {
+          "model": "kz_pallet",
+          "position": { "x": -69, "y": 0, "z": 4.6 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tube_off",
+          "position": { "x": -66.8, "y": 4.1, "z": 5.4 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_tool_cart",
+          "position": { "x": -64.4, "y": 0, "z": 5.1 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "kz_floor_lamp",
+          "position": { "x": -64.5, "y": 0, "z": 6.4 },
+          "yaw": 3.1416
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -64.8, "y": 1.7, "z": 6.1 },
+          "color": "#fff1d6",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "met_route_m1",
+          "position": { "x": -66.8, "y": 2.1, "z": 8.97 },
+          "size": { "w": 1.5, "h": 1.9 },
+          "yaw": 3.1416
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "DO ZAGOSPODAROWANIA",
+          "position": { "x": -66.8, "y": 4.62, "z": 2.73 },
+          "size": { "w": 3.4, "h": 0.34 },
+          "yaw": 3.1416,
+          "color": "#fff1d6",
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+        }
+      ]
+    },
+    {
+      "when": { "facility": "smugglers", "min": 1 },
+      "blocks": [
+        {
+          "size": { "x": 0.916, "y": 0.968, "z": 0.92 },
+          "position": { "x": -64.4, "y": 0.484, "z": 5.494 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.824, "y": 0.871, "z": 0.828 },
+          "position": { "x": -65.5, "y": 0.435, "z": 5.695 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.21, "y": 0.404, "z": 1 },
+          "position": { "x": -64.5, "y": 0.202, "z": 4.2 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.45, "y": 2.03, "z": 1.502 },
+          "position": { "x": -69.605, "y": 1.015, "z": 5.479 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.09, "y": 1.34, "z": 2.34 },
+          "position": { "x": -69.865, "y": 3.2, "z": 5.5 },
+          "material": "metal"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -67.252, "y": 5.751, "z": 5.4 },
+          "material": "rubber"
+        },
+        {
+          "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
+          "position": { "x": -66.348, "y": 5.751, "z": 5.4 },
+          "material": "rubber"
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_loot_crates",
+          "position": { "x": -64.4, "y": 0, "z": 5.5 },
+          "yaw": -2.9916
+        },
+        {
+          "model": "kz_loot_crates",
+          "position": { "x": -65.5, "y": 0, "z": 5.7 },
+          "yaw": 3.1416,
+          "scale": 0.9
+        },
+        {
+          "model": "kz_pallet",
+          "position": { "x": -64.5, "y": 0, "z": 4.2 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_mail_rack",
+          "position": { "x": -69.65, "y": 0, "z": 5.5 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "kz_tube_amber",
+          "position": { "x": -66.8, "y": 4.1, "z": 5.4 },
+          "scale": 1.077
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -66.8, "y": 2.7, "z": 5.8 },
+          "color": "#ffae1a",
+          "intensity": 18,
+          "range": 9,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true,
+          "priority": 2.5
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "PRZEMYTNICY",
+          "position": { "x": -66.8, "y": 4.62, "z": 2.73 },
+          "size": { "w": 3, "h": 0.46 },
+          "yaw": 3.1416,
+          "color": "#ffae1a"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "garda",
+          "position": { "x": -67.4, "z": 5 },
+          "rotationDeg": 180,
+          "animation": "Idle_Talking_Loop",
+          "accent": "amber",
+          "look": {
+            "face": "lucja",
+            "shade": 6,
+            "headwear": "beanie",
+            "torso": "coat",
+            "prop": "satchel",
+            "physique": {
+              "shoulders": 0.92,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1.05,
+              "legs": 0.9,
+              "bust": 0.025
+            },
+            "colors": {
+              "outer": "#574733",
+              "shirt": "#6d7f4a",
+              "pants": "#2f2b28"
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "mode": "cargo",
+          "position": { "x": -69.8, "y": 3.2, "z": 5.5 },
+          "size": { "w": 2.2, "h": 1.2 },
+          "yaw": 1.5708,
+          "tint": "#ffae1a",
+          "seed": 60
+        }
+      ]
+    },
+    {
+      "when": { "facility": "smugglers", "min": 2 },
+      "blocks": [
+        {
+          "size": { "x": 2.377, "y": 1.769, "z": 0.656 },
+          "position": { "x": -66.427, "y": 0.885, "z": 3.65 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.18, "y": 1.02, "z": 0.852 },
+          "position": { "x": -69.3, "y": 0.51, "z": 3.564 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_cargo_bike",
+          "position": { "x": -66.45, "y": 0, "z": 3.65 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_barrels",
+          "position": { "x": -69.3, "y": 0, "z": 3.6 },
+          "yaw": 3.1416
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -68.6, "y": 2.3, "z": 4 },
+          "color": "#fff1d6",
+          "intensity": 6,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "trop",
+          "position": { "x": -68.55, "z": 5.9 },
+          "rotationDeg": 270,
+          "animation": "PickUp_Table",
+          "accent": "white",
+          "look": {
+            "face": "grzes",
+            "shade": 2,
+            "headwear": "cap",
+            "torso": "hoodie",
+            "prop": "backpack",
+            "physique": {
+              "shoulders": 0.96,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1,
+              "legs": 0.9
+            },
+            "colors": {
+              "outer": "#4d5b41",
+              "shirt": "#8c8577",
+              "pants": "#2b2f3a"
+            }
+          }
+        }
+      ],
+      "sounds": [
+        {
+          "kind": "wind",
+          "position": { "x": -64, "y": 2, "z": 3.4 },
+          "radiusM": 9,
+          "gain": 0.14
+        }
+      ]
+    },
+    {
+      "when": { "facility": "smugglers", "min": 3 },
+      "blocks": [
+        {
+          "size": { "x": 6.065, "y": 2.591, "z": 2.44 },
+          "position": { "x": -66.8, "y": 1.296, "z": 7.7 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 6.065, "y": 2.591, "z": 2.44 },
+          "position": { "x": -66.8, "y": 3.886, "z": 7.7 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.733, "y": 0.774, "z": 0.736 },
+          "position": { "x": -64.45, "y": 0.787, "z": 4.195 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_container_ochre",
+          "position": { "x": -66.8, "y": 0, "z": 7.7 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_container_navy",
+          "position": { "x": -66.8, "y": 2.59, "z": 7.7 },
+          "yaw": 3.1416
+        },
+        {
+          "model": "kz_loot_crates",
+          "position": { "x": -64.45, "y": 0.4, "z": 4.2 },
+          "yaw": -2.8416,
+          "scale": 0.8
+        },
+        {
+          "model": "kz_lantern_amber",
+          "position": { "x": -68.2, "y": 2.65, "z": 6.3 },
+          "yaw": 3.1416
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -65, "y": 2.6, "z": 5 },
+          "color": "#ffae1a",
+          "intensity": 9,
+          "range": 6,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 },
+          "frontOnly": true
+        }
+      ],
+      "panels": [
+        {
+          "kind": "glow",
+          "texture": "soft",
+          "position": { "x": -66.8, "y": 2.7, "z": 6.44 },
+          "size": { "w": 5.4, "h": 4.4 },
+          "yaw": 3.1416,
+          "tint": "#ffae1a",
+          "glow": 0.22
+        }
+      ]
+    },
+    {
+      "when": { "level": 3 },
+      "decor": [
+        {
+          "model": "kz_lantern_amber",
+          "position": { "x": -56.9, "y": 3.4, "z": -3.6 }
+        },
+        {
+          "model": "kz_lantern_amber",
+          "position": { "x": -56.9, "y": 3.4, "z": 3.6 }
+        },
+        {
+          "model": "kz_lantern_amber",
+          "position": { "x": -63.5, "y": 3.4, "z": -3.6 }
+        },
+        {
+          "model": "kz_lantern_amber",
+          "position": { "x": -63.5, "y": 3.4, "z": 3.6 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -56.9, "y": 4.1, "z": -3.6 },
+          "color": "#ffae1a",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        },
+        {
+          "position": { "x": -56.9, "y": 4.1, "z": 3.6 },
+          "color": "#ffae1a",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        },
+        {
+          "position": { "x": -63.5, "y": 4.1, "z": -3.6 },
+          "color": "#ffae1a",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        },
+        {
+          "position": { "x": -63.5, "y": 4.1, "z": 3.6 },
+          "color": "#ffae1a",
+          "intensity": 5,
+          "range": 5,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        }
+      ]
+    },
+    {
+      "when": { "level": 4 },
+      "decor": [
+        {
+          "model": "kz_garland",
+          "position": { "x": -66.6, "y": 4.35, "z": 0 },
+          "scale": 0.9
+        },
+        {
+          "model": "kz_garland",
+          "position": { "x": -60.2, "y": 4.35, "z": 0 },
+          "scale": 0.9
+        },
+        {
+          "model": "kz_garland",
+          "position": { "x": -53.8, "y": 4.35, "z": 0 },
+          "scale": 0.9
+        }
+      ]
+    },
+    {
+      "when": { "level": 5 },
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "kz_banner_iskra",
+          "position": { "x": -49.97, "y": 5.4, "z": -3.7 },
+          "size": { "w": 2, "h": 2.67 },
+          "yaw": 1.5708
+        },
+        {
+          "kind": "poster",
+          "texture": "kz_banner_iskra",
+          "position": { "x": -49.97, "y": 5.4, "z": 3.7 },
+          "size": { "w": 2, "h": 2.67 },
+          "yaw": 1.5708
+        }
+      ]
+    },
+    {
+      "when": { "level": 6 },
+      "blocks": [
+        {
+          "size": { "x": 0.561, "y": 1.101, "z": 0.494 },
+          "position": { "x": -63.468, "y": 0.55, "z": -2.384 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.561, "y": 1.101, "z": 0.494 },
+          "position": { "x": -63.468, "y": 0.55, "z": 2.316 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.561, "y": 1.101, "z": 0.494 },
+          "position": { "x": -51.268, "y": 0.55, "z": -2.734 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.561, "y": 1.101, "z": 0.494 },
+          "position": { "x": -51.268, "y": 0.55, "z": 2.666 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        { "model": "kz_plant", "position": { "x": -63.5, "y": 0, "z": -2.35 } },
+        { "model": "kz_plant", "position": { "x": -63.5, "y": 0, "z": 2.35 } },
+        { "model": "kz_plant", "position": { "x": -51.3, "y": 0, "z": -2.7 } },
+        { "model": "kz_plant", "position": { "x": -51.3, "y": 0, "z": 2.7 } }
+      ]
+    },
+    {
+      "when": { "level": 7 },
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "kz_banner_iskra",
+          "position": { "x": -69.98, "y": 5, "z": -5.4 },
+          "size": { "w": 1.65, "h": 2.2 },
+          "yaw": 1.5708
+        },
+        {
+          "kind": "poster",
+          "texture": "kz_banner_iskra",
+          "position": { "x": -69.98, "y": 5, "z": 5.4 },
+          "size": { "w": 1.65, "h": 2.2 },
+          "yaw": 1.5708
+        }
+      ]
+    },
+    {
+      "when": { "level": 8 },
+      "decor": [
+        {
+          "model": "kz_rug",
+          "position": { "x": -66.4, "y": 0.006, "z": 0 },
+          "scale": 0.98
+        },
+        {
+          "model": "kz_rug",
+          "position": { "x": -62.2, "y": 0.006, "z": 0 },
+          "scale": 0.98
+        },
+        {
+          "model": "kz_rug",
+          "position": { "x": -58, "y": 0.006, "z": 0 },
+          "scale": 0.98
+        },
+        {
+          "model": "kz_rug",
+          "position": { "x": -53.8, "y": 0.006, "z": 0 },
+          "scale": 0.98
+        }
+      ]
+    },
+    {
+      "when": { "level": 9 },
+      "decor": [
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": -56.9, "y": 3.4, "z": -5.2 }
+        },
+        {
+          "model": "kz_lantern_green",
+          "position": { "x": -56.9, "y": 3.4, "z": -6.8 }
+        },
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": -56.9, "y": 3.4, "z": 5.2 }
+        },
+        {
+          "model": "kz_lantern_green",
+          "position": { "x": -56.9, "y": 3.4, "z": 6.8 }
+        },
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": -63.5, "y": 3.4, "z": -5.2 }
+        },
+        {
+          "model": "kz_lantern_green",
+          "position": { "x": -63.5, "y": 3.4, "z": -6.8 }
+        },
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": -63.5, "y": 3.4, "z": 5.2 }
+        },
+        {
+          "model": "kz_lantern_green",
+          "position": { "x": -63.5, "y": 3.4, "z": 6.8 }
+        }
+      ],
+      "lights": [
+        {
+          "position": { "x": -68.2, "y": 3.2, "z": 0 },
+          "color": "#8a5cff",
+          "intensity": 9,
+          "range": 7,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        },
+        {
+          "position": { "x": -52, "y": 3.2, "z": 0 },
+          "color": "#8a5cff",
+          "intensity": 9,
+          "range": 7,
+          "visibleFrom": { "x0": -70.5, "x1": -46.5, "z0": -9, "z1": 9 }
+        }
+      ]
+    },
+    {
+      "when": { "level": 10 },
+      "panels": [
+        {
+          "kind": "glow",
+          "texture": "soft",
+          "position": { "x": -49.95, "y": 6.6, "z": -3.4 },
+          "size": { "w": 3, "h": 3 },
+          "yaw": 1.5708,
+          "tint": "#8a5cff",
+          "glow": 0.35
+        },
+        {
+          "kind": "glow",
+          "texture": "soft",
+          "position": { "x": -49.95, "y": 6.6, "z": 3.4 },
+          "size": { "w": 3, "h": 3 },
+          "yaw": 1.5708,
+          "tint": "#8a5cff",
+          "glow": 0.35
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "TWIERDZA KAMIENNA",
+          "position": { "x": -49.96, "y": 7.55, "z": 0 },
+          "size": { "w": 5.6, "h": 0.6 },
+          "yaw": 1.5708,
+          "color": "#8a5cff"
+        }
+      ]
+    },
+    {
+      "when": { "level": 2 },
+      "blocks": [
+        {
+          "size": { "x": 1.2, "y": 1.394, "z": 1 },
+          "position": { "x": -21.15, "y": 0.697, "z": -22.9 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "trm_pallet_wrapped",
+          "position": { "x": -21.15, "y": 0, "z": -22.9 }
+        }
+      ]
+    },
+    {
+      "when": { "level": 3 },
+      "blocks": [
+        {
+          "size": { "x": 1.091, "y": 1.431, "z": 1.13 },
+          "position": { "x": -18.25, "y": 0.856, "z": -22.9 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "city_crates",
+          "position": { "x": -18.25, "y": 0.14, "z": -22.9 },
+          "scale": 0.9
+        }
+      ]
+    },
+    {
+      "when": { "level": 4 },
+      "blocks": [
+        {
+          "size": { "x": 0.916, "y": 0.967, "z": 0.92 },
+          "position": { "x": -16.8, "y": 0.624, "z": -22.894 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_loot_crates",
+          "position": { "x": -16.8, "y": 0.14, "z": -22.9 },
+          "yaw": 0.08
+        },
+        {
+          "model": "kz_loot_crates",
+          "position": { "x": -16.75, "y": 1.1, "z": -22.9 },
+          "yaw": -0.2,
+          "scale": 0.7
+        }
+      ]
+    },
+    {
+      "when": { "level": 5 },
+      "decor": [
+        {
+          "model": "wh_weapon_case_stack",
+          "position": { "x": -24.95, "y": 0.88, "z": -21.8 },
+          "yaw": -1.5708,
+          "scale": 0.74
+        }
+      ]
+    },
+    {
+      "when": { "level": 6 },
+      "decor": [
+        {
+          "model": "trm_crate_long",
+          "position": { "x": -21.1, "y": 2.33, "z": -18.96 },
+          "scale": 0.86
+        },
+        {
+          "model": "kz_ferry_crate_roots",
+          "position": { "x": -18.3, "y": 2.2, "z": -18.7 },
+          "yaw": 0.2
+        },
+        {
+          "model": "kz_ferry_crate_jars",
+          "position": { "x": -19.3, "y": 2.2, "z": -18.75 },
+          "yaw": -0.15
+        }
+      ]
+    },
+    {
+      "when": { "level": 7 },
+      "blocks": [
+        {
+          "size": { "x": 0.852, "y": 1.02, "z": 1.18 },
+          "position": { "x": -15.586, "y": 0.51, "z": -21.2 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "kz_barrels",
+          "position": { "x": -15.55, "y": 0, "z": -21.2 },
+          "yaw": -1.5708
+        }
+      ]
+    },
+    {
+      "when": { "level": 8 },
+      "decor": [
+        {
+          "model": "kz_ferry_crate_jars",
+          "position": { "x": -19.6, "y": 1.11, "z": -22.9 },
+          "yaw": 0.3
+        },
+        {
+          "model": "trm_crate_secure",
+          "position": { "x": -21.15, "y": 1.4, "z": -22.9 },
+          "scale": 0.68
+        }
+      ]
+    },
+    {
+      "when": { "level": 9 },
+      "decor": [
+        {
+          "model": "kz_lantern_amber",
+          "position": { "x": -22.2, "y": 2.95, "z": -15.6 }
+        },
+        {
+          "model": "kz_lantern_green",
+          "position": { "x": -19.4, "y": 2.95, "z": -15.6 }
+        },
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": -16.8, "y": 2.95, "z": -15.6 }
+        }
+      ]
+    },
+    {
+      "when": { "level": 10 },
+      "panels": [
+        {
+          "kind": "poster",
+          "texture": "kz_banner_iskra",
+          "position": { "x": -15.02, "y": 2.15, "z": -15.55 },
+          "size": { "w": 1.2, "h": 1.6 },
+          "yaw": -1.5708
+        }
+      ],
+      "neonTexts": [
+        {
+          "text": "NICZEGO NAM NIE ZABRAKNIE",
+          "position": { "x": -27.95, "y": 3.25, "z": -16.7 },
+          "size": { "w": 3.6, "h": 0.34 },
+          "yaw": 1.5708,
+          "color": "#6dff4a"
+        }
+      ]
+    },
+    {
+      "when": { "level": 4 },
+      "decor": [
+        {
+          "model": "kz_plant",
+          "position": { "x": 21.7, "y": 0, "z": -20.05 },
+          "yaw": 0.4
+        },
+        {
+          "model": "kz_plant",
+          "position": { "x": 16.35, "y": 0, "z": -14.42 },
+          "yaw": 2
+        }
+      ]
+    },
+    {
+      "when": { "level": 7 },
+      "decor": [
+        {
+          "model": "kz_garland",
+          "position": { "x": 18.2, "y": 1.95, "z": -18.6 },
+          "scale": 0.85
+        },
+        {
+          "model": "blk_toys",
+          "position": { "x": 16.9, "y": 0.012, "z": -20.55 },
+          "yaw": 0.3
+        }
+      ]
+    },
+    {
+      "when": { "level": 9 },
+      "decor": [
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": 8.43, "y": 2.55, "z": -18.3 }
+        },
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": 10.38, "y": 2.55, "z": -18.3 }
+        },
+        {
+          "model": "kz_lantern_violet",
+          "position": { "x": 12.33, "y": 2.55, "z": -18.3 }
+        }
+      ]
+    },
+    {
+      "when": { "level": 3 },
+      "npcs": [
+        {
+          "id": "stempel",
+          "position": { "x": -68.8, "z": 2.05 },
+          "rotationDeg": 110,
+          "accent": "amber",
+          "look": {
+            "girth": 1.02,
+            "shade": 5,
+            "headwear": "cap",
+            "torso": "vest",
+            "prop": "pouches",
+            "face": "teo",
+            "physique": {
+              "shoulders": 0.96,
+              "arms": 0.9,
+              "chest": 0.88,
+              "waist": 1.02,
+              "hips": 0.98,
+              "legs": 0.86,
+              "belly": 0.02
+            },
+            "colors": {
+              "outer": "#4b4a30",
+              "shirt": "#787261",
+              "pants": "#2a2b26"
+            }
+          },
+          "animation": "Idle_Loop",
+          "rifle": "rifle_famasf3"
+        }
+      ]
+    },
+    { "when": { "level": 5 }, "gear": { "rygiel": "rifle_m260" } },
+    {
+      "when": { "level": 6 },
+      "npcs": [
+        {
+          "id": "huk",
+          "position": { "x": -66.4, "z": 0.9 },
+          "rotationDeg": 270,
+          "accent": "green",
+          "look": {
+            "girth": 0.96,
+            "shade": 1,
+            "headwear": "headphones",
+            "torso": "vest",
+            "prop": "pouches",
+            "face": "olek",
+            "physique": {
+              "shoulders": 0.98,
+              "arms": 0.88,
+              "chest": 0.88,
+              "waist": 0.92,
+              "hips": 0.95,
+              "legs": 0.86
+            },
+            "colors": {
+              "outer": "#303d2b",
+              "shirt": "#424d61",
+              "pants": "#25272a"
+            }
+          },
+          "animation": "Walk_Loop",
+          "rifle": "rifle_ar19",
+          "route": {
+            "points": [
+              {
+                "x": -66.4,
+                "z": 0.9,
+                "stop": { "pauseS": 6, "animation": "Idle_Loop", "yawDeg": 270 }
+              },
+              { "x": -49, "z": 0.9 },
+              {
+                "x": -47.4,
+                "z": 0.9,
+                "stop": { "pauseS": 7, "animation": "Idle_Loop", "yawDeg": 90 }
+              }
+            ],
+            "mode": "pingpong",
+            "pauseS": 0,
+            "moveAnimation": "Walk_Loop",
+            "pauseAnimation": "Idle_Loop",
+            "speedMS": 0.95
+          }
+        }
+      ]
+    },
+    { "when": { "level": 7 }, "gear": { "flara": "rifle_svd30" } },
+    {
+      "when": { "level": 8 },
+      "gear": { "kordon": "rifle_scarx", "zawias": "rifle_scarx" }
+    },
+    {
+      "when": { "level": 9 },
+      "npcs": [
+        {
+          "id": "jaskolka",
+          "position": { "x": 2.8, "z": -1.3, "y": 5.5 },
+          "rotationDeg": 270,
+          "accent": "violet",
+          "look": {
+            "girth": 0.93,
+            "shade": 9,
+            "headwear": "glasses",
+            "torso": "jacket",
+            "prop": "pouches",
+            "face": "nina",
+            "physique": {
+              "shoulders": 0.84,
+              "arms": 0.82,
+              "chest": 0.88,
+              "waist": 0.86,
+              "hips": 1.05,
+              "legs": 0.92,
+              "bust": 0.022
+            },
+            "colors": {
+              "outer": "#434e33",
+              "shirt": "#322b44",
+              "pants": "#24232b"
+            }
+          },
+          "animation": "Idle_Loop",
+          "rifle": "rifle_svd30"
+        }
+      ]
+    }
+  ]
+}

@@ -284,7 +284,9 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
       const garments = meshes(root).filter(
         (mesh) =>
           !mesh.name.startsWith('headwear:') &&
-          !mesh.name.startsWith('npcMarker:'),
+          !mesh.name.startsWith('npcMarker:') &&
+          // Karabin, pas i opaska straży (`hubGuards.test.ts`).
+          !/^hub(Rifle|GuardBand)/.test(mesh.name),
       );
       // Tylko części stroju NPC, każda obecna; dokładnie jedna góra.
       expect(

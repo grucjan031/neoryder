@@ -222,6 +222,150 @@ export const NPC_LOOK = {
       prop: 'backpack',
     },
   },
+  // Straż: oliwkowe kamizelki, ładownice i bursztynowe opaski (`HubRifle`).
+  rygiel: {
+    accent: 'amber',
+    look: {
+      girth: 1.08,
+      shade: 3,
+      headwear: 'none',
+      torso: 'vest',
+      prop: 'pouches',
+      face: 'tymon',
+    },
+  },
+  kordon: {
+    accent: 'green',
+    look: {
+      shade: 2,
+      headwear: 'bandana',
+      torso: 'vest',
+      prop: 'pouches',
+      face: 'witek',
+    },
+  },
+  zawias: {
+    accent: 'blue',
+    look: {
+      girth: 0.98,
+      shade: 1,
+      headwear: 'headphones',
+      torso: 'jacket',
+      prop: 'pouches',
+      face: 'jarek',
+    },
+  },
+  flara: {
+    accent: 'violet',
+    look: {
+      girth: 0.96,
+      shade: 6,
+      headwear: 'none',
+      torso: 'jacket',
+      prop: 'pouches',
+      face: 'ida',
+    },
+  },
+  cwiek: {
+    accent: 'white',
+    look: {
+      girth: 0.95,
+      shade: 0,
+      headwear: 'cap',
+      torso: 'vest',
+      prop: 'pouches',
+      face: 'grzes',
+    },
+  },
+  // Straż, która dochodzi z poziomem kryjówki.
+  stempel: {
+    accent: 'amber',
+    look: {
+      girth: 1.02,
+      shade: 5,
+      headwear: 'cap',
+      torso: 'vest',
+      prop: 'pouches',
+      face: 'teo',
+    },
+  },
+  huk: {
+    accent: 'green',
+    look: {
+      girth: 0.96,
+      shade: 1,
+      headwear: 'headphones',
+      torso: 'vest',
+      prop: 'pouches',
+      face: 'olek',
+    },
+  },
+  jaskolka: {
+    accent: 'violet',
+    look: {
+      girth: 0.93,
+      shade: 9,
+      headwear: 'glasses',
+      torso: 'jacket',
+      prop: 'pouches',
+      face: 'nina',
+    },
+  },
+  // Sypialnia.
+  flanela: {
+    accent: 'amber',
+    look: {
+      girth: 1.06,
+      shade: 5,
+      headwear: 'glasses',
+      torso: 'coat',
+      prop: 'none',
+      face: 'wiesia',
+    },
+  },
+  pestka: {
+    accent: 'green',
+    look: {
+      girth: 0.94,
+      shade: 7,
+      headwear: 'glasses',
+      torso: 'hoodie',
+      prop: 'none',
+      face: 'bogna',
+    },
+  },
+  zmora: {
+    accent: 'blue',
+    look: {
+      girth: 0.97,
+      shade: 4,
+      headwear: 'bandana',
+      torso: 'jacket',
+      prop: 'pouches',
+      face: 'ocalala',
+    },
+  },
+  kilof: {
+    accent: 'violet',
+    look: {
+      girth: 1.16,
+      shade: 8,
+      headwear: 'none',
+      torso: 'vest',
+      prop: 'none',
+      face: 'rudy',
+    },
+  },
+  mgla: {
+    accent: 'white',
+    look: {
+      shade: 9,
+      headwear: 'beanie',
+      torso: 'hoodie',
+      prop: 'none',
+      face: 'kaja',
+    },
+  },
   stas: {
     accent: 'amber',
     look: {
@@ -367,6 +511,48 @@ const BODY = {
     '2f2c3a',
   ],
 };
+Object.assign(BODY, {
+  rygiel: [
+    { shoulders: 1.06, arms: 1.02, chest: 1.06, waist: 1.04 },
+    '55603c',
+    '2f3a4c',
+    '24272b',
+  ],
+  kordon: [
+    { shoulders: 1.05, arms: 1.04, chest: 1.05, waist: 0.98 },
+    '4a5a40',
+    '6a6558',
+    '262a2e',
+  ],
+  zawias: [{ ...SLIM, arms: 0.86 }, '46553e', '7a7362', '23282f'],
+  flara: [{ ...WOMAN, arms: 0.84, bust: 0.014 }, '5a6446', '8c7f64', '26292a'],
+  cwiek: [{ ...SLIM, shoulders: 0.94 }, '3f5238', '57606e', '2a2c28'],
+  stempel: [
+    { ...OLD, shoulders: 0.96, arms: 0.9 },
+    '5c5a3a',
+    '8d8672',
+    '2a2b26',
+  ],
+  huk: [{ ...SLIM, shoulders: 0.98, arms: 0.88 }, '3b4a34', '4e5a72', '25272a'],
+  jaskolka: [{ ...WOMAN, arms: 0.82 }, '525f3e', '3b3350', '24232b'],
+  flanela: [
+    {
+      ...WOMAN,
+      ...STOUT,
+      shoulders: 0.88,
+      arms: 0.88,
+      hips: 1.18,
+      bust: 0.034,
+    },
+    'a8784a',
+    'cdbb95',
+    '4b4038',
+  ],
+  pestka: [{ ...WOMAN, waist: 0.84 }, '6b8f6e', 'c9b98f', '343a4a'],
+  zmora: [{ ...WOMAN, arms: 0.86, bust: 0.014 }, '4c5c52', '5a6684', '25272d'],
+  kilof: [{ ...STOUT, arms: 1.04 }, '6b5a44', '7c8896', '2e2b2a'],
+  mgla: [{ ...WOMAN, waist: 0.88 }, '6f7ca6', 'b7ab8f', '2c3040'],
+});
 /** Barwy z tabeli są czytelne na kartce; w grze wchodzą przygaszone, żeby najjaśniejsza zostawała twarz. */
 const tone = (hex, k) =>
   `#${hex

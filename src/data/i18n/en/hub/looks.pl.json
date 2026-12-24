@@ -752,6 +752,80 @@
         "A size thirteen spanner. Zofia's note: “For an appendix. Fair price”.",
         "A fresh bread roll. Zofia eats it every morning, and every morning there's a new one."
       ]
+    },
+    {
+      "id": "look_stock_book",
+      "name": "Issue ledger",
+      "lines": [
+        "“Groats, 2 kg, Hela.” “Groats, 2 kg, Hela.” “Sugar: NO, Hela.”",
+        "A drawing of a tin in the margin. Caption: “You’ll be back”.",
+        "Last page: “Borrowed without a receipt” and a single entry. Mira, screwdrivers, 11."
+      ],
+      "shifts": {
+        "night": ["Added in tiny writing: “rat, 1, permanent stock”."]
+      }
+    },
+    {
+      "id": "look_armoury",
+      "name": "Armoury",
+      "lines": [
+        "The rifles stand in line, as if on parade. Each has a name tag. Third from the left is Bożena.",
+        "A note on the bars: “Szron has the key. No, we won’t cut a copy”."
+      ]
+    },
+    {
+      "id": "look_jars",
+      "name": "Jars of winter",
+      "lines": [
+        "Pickles, plums, pickles, something purple. The purple one has a question mark and a date.",
+        "Top shelf: “For the end of the war”. One jar of strawberries. Nobody touches it."
+      ]
+    },
+    {
+      "id": "look_barrels",
+      "name": "Water barrels",
+      "lines": [
+        "Full, full, full. The fourth one knocks back. It would be better if it didn’t.",
+        "In chalk: “From the storm on the 14th. Good for tea, bad for poetry”."
+      ]
+    },
+    {
+      "id": "look_who_sleeps",
+      "name": "Who sleeps where",
+      "lines": [
+        "A list of bunks. Next to “Pickaxe” someone added: “and around Pickaxe: nobody sleeps”.",
+        "Photos of old flats. One shows a window with a sea view. Caption: “Check if still standing”.",
+        "Six pairs of slippers on nails. The seventh nail has your name on it."
+      ]
+    },
+    {
+      "id": "look_stove",
+      "name": "Stove",
+      "lines": [
+        "The warmth creeps into your fingers slowly, as if asking permission.",
+        "Cast into the door: “Kamienna Foundry 1931”. Someone has polished it with a sleeve."
+      ],
+      "shifts": {
+        "dawn": [
+          "The embers have died down. You add a log. Now you’re in the house rules."
+        ]
+      }
+    },
+    {
+      "id": "look_basins",
+      "name": "Mirror over the basins",
+      "lines": [
+        "Cracked in three places. In the middle one you look like eight hours of sleep.",
+        "Written on the glass with a finger: “WASH YOUR EARS. FLANNEL”."
+      ]
+    },
+    {
+      "id": "look_letter",
+      "name": "Cards and a letter",
+      "lines": [
+        "An unfinished letter: “Mum, it’s warm here and I’ve got the top bunk...”. Then nothing. The pen lies beside it.",
+        "Someone’s been playing patience for a week. The queen of hearts is missing. She’s under the mug."
+      ]
     }
   ]
 }

@@ -37,6 +37,12 @@ export const MEMORIAL = R(-24, -18, 14, 19);
 /** Lecznica Zofii: jedyne drzwi z peronu 2, między straganem Tadka a kasą. */
 export const CLINIC = R(-15, -3.2, 14, 21);
 export const CLINIC_DOOR = { x0: -6.4, x1: -4.6, top: 2.8 };
+/** Magazyn za tablicą misji: jedyne drzwi z peronu 1, tuż przy pomoście od bramy. */
+export const STORE = R(-28, -15, -23.6, -14);
+export const STORE_DOOR = { x0: -27.7, x1: -25.4, top: 2.6 };
+/** Sypialnia za domami z kontenerów, drzwi między ostatnim domem a poligonem. */
+export const DORM = R(6.4, 22.4, -22.6, -14);
+export const DORM_DOOR = { x0: 17.3, x1: 19.1, top: 2.5 };
 export const TRAIN_Z = 4.5;
 export const TRAIN_X = [-7.25, 7, 21.25];
 /** Pomost nad kanałem przy bramie; dalej na wschód zaczyna się woda. */
@@ -128,7 +134,10 @@ function hall(L) {
   }
   const top = 9.4;
   // Dolny pas to stara okładzina stacji, wyżej goły beton.
-  const north = [{ a: -9.5, b: -6.5, top: 3 }];
+  const north = [
+    { a: -9.5, b: -6.5, top: 3 },
+    ...[STORE_DOOR, DORM_DOOR].map((d) => ({ a: d.x0, b: d.x1, top: d.top })),
+  ];
   const south = [
     { a: -23, b: -19, top: 3.2 },
     { a: CLINIC_DOOR.x0, b: CLINIC_DOOR.x1, top: CLINIC_DOOR.top },
@@ -145,6 +154,8 @@ function hall(L) {
     [CLINIC_DOOR.x0, CLINIC_DOOR.x1, 13, 14],
     [1, 4, 13, 14],
     [22, 24, 13, 14],
+    [STORE_DOOR.x0, STORE_DOOR.x1, -14, -13],
+    [DORM_DOOR.x0, DORM_DOOR.x1, -14, -13],
   ])
     slab(L, R(a, b, z0, z1), -0.4, 0, DARK);
   wallZ(L, -14, 14, x0 - 1, x0, 0, 15.5, DARK, [{ a: -4, b: 4, top: 5 }]);
@@ -329,6 +340,20 @@ function rooms(L) {
     wall: 'kz_clinic_tile',
     h: 3.4,
     skip: ['n'],
+  });
+  room(L, STORE, {
+    ...common,
+    floor: 'kz_forge_floor',
+    wall: 'kz_patch_plate',
+    h: 3.8,
+    skip: ['s'],
+  });
+  room(L, DORM, {
+    ...common,
+    floor: 'scaffold_planks',
+    wall: 'brk_dorm_wall',
+    h: 3.3,
+    skip: ['s'],
   });
   steelwork(L, BAR, 'n', 3);
   steelwork(L, BAR, 'w', 3);

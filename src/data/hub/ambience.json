@@ -111,6 +111,23 @@
       "position": { "x": 6, "y": 9, "z": -6 },
       "radiusM": 14,
       "gain": 0.1
+    },
+    {
+      "kind": "fire",
+      "position": { "x": 18.2, "y": 0.7, "z": -22.18 },
+      "radiusM": 6,
+      "gain": 0.22
+    },
+    {
+      "kind": "snore",
+      "position": { "x": 11.35, "y": 0.8, "z": -21.5 },
+      "radiusM": 6
+    },
+    {
+      "kind": "generator",
+      "position": { "x": -16.2, "y": 1.2, "z": -21.6 },
+      "radiusM": 9,
+      "gain": 0.12
     }
   ]
 }

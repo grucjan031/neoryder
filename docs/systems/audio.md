@@ -341,7 +341,7 @@ W trakcie wczytywania `prepareAmbience()` zakłada wspólny kontekst i przygotow
 zmienia źródło bez restartu grafów (gain przycinany do >= 0).
 
 **Źródło** (`ambienceSchema.ts`, `strict`): `kind` (`rain|wind|fire|generator|drip|steam|screens|crowd|radio|
-jukebox|cooking|purr|water|rumble`), `position {x,y,z}` (skończone), `radiusM` (> 0), opcjonalnie `gain` (>= 0, nadpisuje
+jukebox|cooking|purr|water|rumble|keys|snore`), `position {x,y,z}` (skończone), `radiusM` (> 0), opcjonalnie `gain` (>= 0, nadpisuje
 domyślny z profilu), opcjonalnie `track` (0–2, tylko `jukebox`: numer utworu).
 
 **Wybór i poziom** (`ambience.ts`), co klatkę, tylko gdy kontekst ma stan `running`, scena nie jest zapauzowana
@@ -369,6 +369,8 @@ podano inaczej) → wzmacniacz z wolną modulacją amplitudy → gain/pan źród
 | `rain`      |    100 |  0,6 | szum, highpass 2400 Hz                                             |
 | `wind`      |    100 | 0,45 | szum, lowpass 380 Hz                                               |
 | `purr`      |      3 |  0,2 | szum, lowpass 160 Hz; modulacja 25 Hz (zob. niżej)                 |
+| `keys`      |      9 |  0,3 | bufor stuknięć klawiatury seriami (`ambienceKeys`)                 |
+| `snore`     |      6 | 0,32 | bufor wdechu i wydechu z bezdechami (`ambienceSnore`)              |
 | `fire`      |     10 | 0,65 | szum lowpass 250 Hz (poziom 0,45) + bufor trzasków highpass 550 Hz |
 | `generator` |     13 | 0,32 | piła 52 Hz, lowpass 190 Hz                                         |
 | `drip`      |      9 |  0,8 | bufor kropli, lowpass 3000 Hz                                      |

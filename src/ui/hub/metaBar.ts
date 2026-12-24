@@ -34,6 +34,8 @@ export const META_BAR_EVENTS = [
   'unlock_purchased',
   'loadout_changed',
   'threat_selected',
+  'hideout_upgraded',
+  'hideout_income',
 ] as const;
 
 export interface MetaBar {
