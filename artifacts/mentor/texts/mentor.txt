@@ -8,7 +8,7 @@ kamien|20|Dziewiętnasty listopada|The nineteenth of November
 dzwon|25|Ćwierć tonu|A quarter tone
 adela|30|Klucz Adeli|Adela's key
 @memories stroiciel
-Drzwi na haczyk. Dobrze. Seweryn. Dla ludzi z peronu stroję pianina i niech tak zostanie.|Hook the door. Good. Seweryn. As far as the platform knows, I tune pianos. Let's leave it at that.
+Zaciągnij za sobą kotarę. Dobrze. Seweryn. Dla ludzi z peronu stroję pianina i niech tak zostanie.|Draw the curtain behind you. Good. Seweryn. As far as the platform knows, I tune pianos. Let's leave it at that.
 Twoje ręce brzęczą. Cicho, gdzieś koło A. Reszta stacji bierze to za transformator.|Your hands are humming. Softly, somewhere round an A. The rest of the station thinks it's the transformer.
 Nauczę cię kilku rzeczy. Biorę NOX. Kiedy uczyłem za darmo, nikt nie ćwiczył.|I'll teach you a few things. I take NOX. When I taught for free, nobody practised.
 @idle stroiciel
@@ -56,13 +56,13 @@ Dlatego ich wielkie wezwanie nie działa. Kane szuka winnego między ludźmi. A 
 Osiem lat stroiłem pianina po hotelach. Potem znalazłem ten szyb. Kiedy przyszła Iskra, woda już wrzała.|I tuned hotel pianos for eight years. Then I found this shaft. When Iskra arrived, the kettle was already on.
 @idle dzwon
 Jeśli kiedyś staniesz pod tym dzwonem, nie poprawiaj go.|If you ever stand under that bell, don't correct it.
-Dziś mi się śniło, że ktoś usłyszał. Wstałem i sprawdziłem haczyk w drzwiach.|I dreamt last night that someone heard it. I got up and checked the hook on the door.
+Dziś mi się śniło, że ktoś usłyszał. Wstałem i sprawdziłem, czy kotara wisi prosto.|I dreamt last night that someone heard it. I got up and checked that the curtain hung straight.
 @memories adela
 W ich bibliotece wisi portret założycielki. Adela. Klucz, który ma na szyi, otwiera to pianino.|There's a portrait of the founder in their library. Adela. The key round her neck opens this piano.
 Zakładaliśmy Krąg we dwoje. Był drugi portret. Podobno stoi w piwnicy, twarzą do ściany.|We founded the Circle together, the two of us. There was a second portrait. I hear it's in the cellar, facing the wall.
 Szronowi powiem sam. Jutro. Od jedenastu lat mówię: jutro. Pójdziesz ze mną?|I'll tell Szron myself. Tomorrow. I've been saying tomorrow for eleven years. Will you come with me?
 @idle adela
-Nie mam cię już czego uczyć. Przychodź na herbatę.|I've nothing left to teach you. Come for tea.
+Resztę masz już w rękach. Przychodź na herbatę.|The rest is already in your hands. Come for tea.
 Otworzyłem wczoraj klapę bez klucza. Umiałem to zawsze. Zagrałem trzy takty.|I opened the lid without the key yesterday. I could always do that. I played three bars.
 @buy
 push|Pchać już umiesz. Pokażę ci tylko, gdzie masz łokcie.|You already know how to push. I'll just show you where your elbows are.

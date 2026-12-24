@@ -138,7 +138,8 @@
 }
 .mentor__hero {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
+  /* Na wysokim ekranie obrazek rośnie; przy dużej skali tekstu zostaje mały. */
+  grid-template-columns: clamp(14rem, calc(100vh - 46rem), 22rem) minmax(0, 1fr);
   gap: var(--sp-5);
 }
 .mentor__art {
@@ -234,6 +235,7 @@
 /* Trzy poziomy obok siebie */
 .mentor__levels {
   display: grid;
+  min-height: min(24rem, calc(100vh - 44rem));
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-3);
 }
