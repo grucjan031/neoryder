@@ -1,4 +1,5 @@
-"""run29 „Kometa”: opuszczone wesołe miasteczko (karuzela, diabelski młyn, statek, autodrom, tunel strachu, budy).
+"""run29 „Kometa”: opuszczone wesołe miasteczko (karuzela, diabelski młyn, statek, autodrom, tunel strachu, budy)
+po modernizacji z bliskiej przyszłości: mechaniczne rumaki, listwy LED, hologramy, automaty i czujniki Kurogane.
 D:/Blender/blender.exe -b -t 4 --factory-startup --python-exit-code 1 -P tools/blender/sets/run29_kometa.py -- [--only run29_gate] [--no-preview]
 """
 import sys
@@ -11,6 +12,7 @@ GOLD, CREAM, NAVY, OCHRE = "mat_run28_gold", "mat_mtr_white", "mat_mtr_navy", "m
 VELVET, INK, WALNUT, EMER = "mat_blk_violet", "mat_vlt_dark", "mat_res_dark_walnut", "mat_vlt_emerald"
 STRIPES, BOARDS, ROUND, SPOOK = "mat_run29_stripes", "mat_run29_boards", "mat_run29_rounding", "mat_run29_spook"
 MIRROR, LINEN, LEAF = "mat_dc_mirror_tiles", "mat_blk_white", "mat_bio_leaf"
+RIM, TICKET, READER, SMILE, OOPS, SCORES = ["mat_screen_run29_"+n for n in ("rim", "ticket", "reader", "smile", "oops", "scores")]
 
 
 def ball(r, name, x, y, z, rad, mat, seg=12, sy=1, sz=1, rows=7):
@@ -19,6 +21,38 @@ def ball(r, name, x, y, z, rad, mat, seg=12, sy=1, sz=1, rows=7):
 
 def bulb(r, x, y, z, mat=AMBER, s=.07):
     form(r, "zarowka", x, z, [(y-s, s*.5, s*.5, 0), (y-s*.2, s, s, 0), (y+s*.5, s*.8, s*.8, 0), (y+s, .006, .006, 0)], mat, 7)
+
+
+def display(r, mat, corners):
+    """Ekran z teksturą: rogi lewy-dół, prawy-dół, prawy-góra, lewy-góra widziane od frontu."""
+    import bmesh
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    face = bm.faces.new([bm.verts.new(ba._city_point(p)) for p in corners])
+    for loop, coord in zip(face.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        loop[uv].uv = coord
+    ba.mesh_object("ekran", bm, mat, parent=r)
+
+
+def flat(r, mat, x, y, z, w, h, tilt=0):
+    """Ekran frontem do +Z, odchylony do tyłu o `tilt` stopni."""
+    c, q = cos(radians(tilt)), sin(radians(tilt))
+    display(r, mat, [(x+u*w/2, y+v*h/2*c, z-v*h/2*q) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+
+
+def ring(r, x, y, z, rad, axis, w, mat, n=20, sides=4):
+    wire(r, ringpts(x, y, z, rad, axis, n), w, mat, sides)
+
+
+def joint(r, a, b, rad, light, shell=INK):
+    """Przegub: bęben z jasnym pierścieniem na obu czołach."""
+    rod(r, "przegub", a, b, rad, shell, 12)
+    d = [q-p for p, q in zip(a, b)]
+    n = hypot(*d)
+    for p, k in ((a, -1), (b, 1)):
+        q = [u+k*v/n*.008 for u, v in zip(p, d)]
+        rod(r, "swiatlo", tuple(p), tuple(q), rad*.62, light, 10)
+        rod(r, "oska", tuple(q), tuple(u+k*v/n*.01 for u, v in zip(q, d)), rad*.3, GOLD, 8)
 
 
 def star_pts(cx, cy, rad, n=5, inner=.42, a0=pi/2):
@@ -47,6 +81,7 @@ def run29_carousel_base(r):
     # Podest r = 5,7 m, y 0…0,5, i lustrzany słup środkowy do 4,7 m. Baldachim i konie obracają się osobno.
     form(r, "podest", 0, 0, [(0, 5.7, 5.7, 0), (.42, 5.7, 5.7, 0), (.5, 5.62, 5.62, 0), (.5, 1.4, 1.4, 0)], WALNUT, 40)
     wire(r, ringpts(0, .46, 0, 5.7, n=48), .045, GOLD, 6)
+    wire(r, ringpts(0, .05, 0, 5.76, n=48), .035, VIOLET, 4)
     for i in range(40):
         a = tau*i/40
         c, s = cos(a), sin(a)
@@ -65,11 +100,14 @@ def run29_carousel_base(r):
         for y in (1.05, 3.6):
             rod(r, "gzyms", (q*cos(a0), y, q*sin(a0)), (q*cos(a1), y, q*sin(a1)), .05, GOLD, 6)
         bulb(r, 1.5*cos(a0), 3.6, 1.5*sin(a0))
+        for y in (1.2, 3.45):
+            rod(r, "listwa_led", (q*cos(a0)*.99, y, q*sin(a0)*.99), (q*cos(a1)*.99, y, q*sin(a1)*.99), .022, VIOLET, 4)
 
 
-@model(12000, (.7, -.15, 1))
+@model(15000, (.7, -.15, 1))
 def run29_carousel_top(r):
-    # Baldachim: y 4,2…7,4, r = 6,1 m; pasy płótna, tablice z lustrami, żarówki, gwiazda na szczycie.
+    # Baldachim: y 4,2…7,4, r = 6,1 m; pasy płótna, na przemian tablice z lustrami i ekrany LED, nad szczytem
+    # hologram komety, która okrąża zwornik razem z końmi.
     n = 20
     for i in range(n):
         a0, a1 = tau*i/n, tau*(i+1)/n
@@ -83,15 +121,31 @@ def run29_carousel_top(r):
             # Tablica obwodowa z łukowatym dołem.
             w = 6.1*sin(tau/n)
             pts = [(-w, 5.45), (w, 5.45), (w, 4.55), (w*.6, 4.3), (0, 4.5), (-w*.6, 4.3), (-w, 4.55)]
-            loft(r, "tablica", [[(q*c-u*s, y, q*s+u*c) for u, y in pts] for q in (5.98, 6.1)], ROUND)
+            led = i % 4 == 0
+            loft(r, "tablica", [[(q*c-u*s, y, q*s+u*c) for u, y in pts] for q in (5.98, 6.1)], INK if led else ROUND)
+            if led:
+                display(r, RIM, [(6.112*c-u*s, y, 6.112*s+u*c) for u, y in ((1.66, 4.58), (-1.66, 4.58), (-1.66, 5.37), (1.66, 5.37))])
+            wire(r, [(6.14*c-u*s, y-.07, 6.14*s+u*c) for u, y in ((-w, 4.55), (-w*.6, 4.3), (0, 4.5), (w*.6, 4.3), (w, 4.55))], .024, VIOLET, 4)
             for u, y in ((-w, 5.45), (0, 5.62), (w*.5, 5.5), (-w*.5, 5.5)):
                 bulb(r, 6.12*c-u*s, y, 6.12*s+u*c, AMBER, .075)
             wire(r, [(6.13*c-u*s, y, 6.13*s+u*c) for u, y in pts+pts[:1]], .035, GOLD, 5)
             beam(r, "krokiew", (1.4*c, 4.6, 1.4*s), (6*c, 4.9, 6*s), .1, .16, GOLD)
     for q, y in ((5.9, 4.95), (3.3, 4.75), (4.6, 4.82)):
         wire(r, ringpts(0, y, 0, q, n=40), .04, CREAM, 6)
-    form(r, "zwornik", 0, 0, [(7.0, .3, .3, 0), (7.15, .34, .34, 0), (7.3, .12, .12, 0), (7.45, .05, .05, 0)], GOLD, 14)
-    star(r, 0, 7.75, -.04, .04, .36, AMBER)
+    form(r, "zwornik", 0, 0, [(6.95, .34, .34, 0), (7.12, .42, .42, 0), (7.2, .3, .3, 0), (7.36, .36, .36, 0), (7.4, .1, .1, 0)], GOLD, 14)
+    form(r, "soczewka", 0, 0, [(7.38, .24, .24, 0), (7.46, .16, .16, 0), (7.49, .02, .02, 0)], VIOLET, 12)
+    # Hologram: głowa komety i osiem smug na łuku wokół osi, każda cieńsza ku końcowi.
+    q0, y0 = 1.75, 8.35
+    star(r, q0, y0, -.02, .02, .42, AMBER, n=6, inner=.45)
+    ball(r, "jadro", q0, y0, 0, .15, AMBER, 8, rows=5)
+    for tilt in (.35, -.5):
+        wire(r, [(q0+.56*cos(t), y0+.56*sin(t)*sin(tilt), .56*sin(t)*cos(tilt)) for t in (tau*i/20 for i in range(21))], .014, VIOLET, 4)
+    for k in range(8):
+        off, m = (k-3.5)/3.5, (VIOLET, AMBER, BLUE, VIOLET)[k % 4]
+        for a, b, w in ((.22, 1.25, .02), (1.33, 2.3, .013), (2.4, 3.1+.4*sin(k*2.3), .008)):
+            wire(r, [((q0+off*(.1+.16*t))*cos(-t), y0+.1*off*sin(k*1.7)+.16*sin(k*2.4)*t*.5-.07*t*t, (q0+off*(.1+.16*t))*sin(-t)) for t in (a+(b-a)*j/5 for j in range(6))], w, m, 4)
+    for t in (0, -1.4, -2.7):
+        rod(r, "promien", (0, 7.48, 0), (q0*.86*cos(t), y0-.22, q0*.86*sin(t)), .006, VIOLET, 3)
 
 
 def horse(coat, mane, cloth, lift):
@@ -132,6 +186,111 @@ def horse(coat, mane, cloth, lift):
     return build
 
 
+def steed(r, y0, z0, z1):
+    """Odsłonięty środek konia od z0 do z1: kręgosłup, żebra i świecący akumulator."""
+    n = max(3, int((z1-z0)/.11))
+    for i in range(n+1):
+        z = z0+(z1-z0)*i/n
+        chunk(r, "krag", (0, y0+.2+.03*sin(i*.9), z), (.085, .07, .07), (0, 0, 0), CREAM if i % 2 else INK)
+        if i < n:
+            q = z+.05
+            for k in SIDES:
+                wire(r, [(k*.03, y0+.19, q), (k*.17, y0+.13, q), (k*.215, y0-.02, q), (k*.15, y0-.17, q), (k*.03, y0-.22, q)], .017, (CREAM, GOLD)[i % 2], 5)
+    rod(r, "mostek", (0, y0-.225, z0+.05), (0, y0-.225, z1-.03), .024, INK, 6)
+    rod(r, "akumulator", (0, y0-.02, z0+.06), (0, y0-.02, z1-.05), .1, VIOLET, 10)
+    for z in (z0+.05, (z0+z1)/2, z1-.05):
+        rod(r, "obejma", (0, y0-.02, z-.02), (0, y0-.02, z+.02), .118, INK, 10)
+
+
+def steel_leg(r, k, pts, light):
+    """Noga: udo na dwóch siłownikach, świecące kolano, osłona goleni, kopyto."""
+    a, b, c, e = [(k*x, y, z) for x, y, z in pts]
+    beam(r, "udo", a, b, .05, .085, INK)
+    rod(r, "silownik", (a[0]+k*.045, a[1]-.02, a[2]-.05), (b[0]+k*.04, b[1], b[2]-.03), .016, GOLD, 6)
+    rod(r, "silownik", (a[0]+k*.045, a[1]-.02, a[2]+.05), (b[0]+k*.04, b[1], b[2]+.03), .016, CREAM, 6)
+    joint(r, (b[0]-.05, b[1], b[2]), (b[0]+.05, b[1], b[2]), .058, light)
+    oval(r, "golen", [b, tuple((u+v)/2 for u, v in zip(b, c)), c], [(.03, .035), (.046, .055), (.026, .03)], CREAM, 8)
+    joint(r, (c[0]-.036, c[1], c[2]), (c[0]+.036, c[1], c[2]), .038, light)
+    beam(r, "peciny", c, e, .035, .045, INK)
+    d = hypot(e[1]-c[1], e[2]-c[2]) or 1
+    rod(r, "kopyto", e, (e[0], e[1]+(e[1]-c[1])/d*.1, e[2]+(e[2]-c[2])/d*.1), .052, GOLD, 8)
+
+
+FORELEG = ((.13, -.08, .45), (.14, -.3, .72), (.14, -.55, .6), (.14, -.6, .52))
+HINDLEG = ((.13, -.05, -.5), (.14, -.36, -.62), (.14, -.55, -.86), (.14, -.72, -.94))
+
+
+def steel_rear(r, y0, light):
+    for k in SIDES:
+        joint(r, (k*.1, y0-.03, -.5), (k*.2, y0-.03, -.5), .135, light, CREAM)
+        steel_leg(r, k, [(x, y0+y, z) for x, y, z in HINDLEG], light)
+    oval(r, "zad", [(0, y0+.17, -.36), (0, y0+.15, -.52), (0, y0+.06, -.64)], [(.1, .06), (.13, .08), (.05, .05)], CREAM, 10)
+    for i in range(5):
+        u = (i-2)*.035
+        wire(r, [(u*.4, y0+.12, -.62), (u, y0+.2, -.8), (u*1.7, y0+.02, -.97), (u*2, y0-.25, -1.0), (u*1.4, y0-.45+.03*(i % 2), -.9)], .014, light, 4)
+
+
+def tack(r, y0):
+    """Siodło, wodze i skręcany drążek wspólne dla wszystkich koni."""
+    oval(r, "siodlo", [(0, y0+.3, -.26), (0, y0+.27, -.1), (0, y0+.27, .08), (0, y0+.33, .2)], [(.13, .08), (.15, .05), (.13, .05), (.08, .08)], WALNUT, 10)
+    rod(r, "drazek", (0, -.25, -.02), (0, 4.6, -.02), .036, GOLD, 10)
+    for i in range(26):
+        chunk(r, "skret", (.036*cos(i*.9), .2+i*.16, -.02+.036*sin(i*.9)), (.022, .1, .022), (0, 0, 0), CREAM)
+
+
+@model(6500, (1, .25, .5))
+def run29_horse_mech(r):
+    # Mechaniczny rumak w pozie konia z karuzeli: ażurowy tułów, maska z laki, grzywa i ogon ze światłowodów.
+    y0 = 1.12
+    steed(r, y0, -.42, .36)
+    steel_rear(r, y0, AMBER)
+    for k in SIDES:
+        joint(r, (k*.1, y0-.02, .44), (k*.19, y0-.02, .44), .12, AMBER, CREAM)
+        steel_leg(r, k, [(x, y0+y, z) for x, y, z in FORELEG], AMBER)
+        rod(r, "silownik_szyi", (k*.08, y0+.06, .56), (k*.05, y0+.56, .84), .018, GOLD, 6)
+    neck = [(y0+.08, .42), (y0+.3, .6), (y0+.52, .71), (y0+.7, .76)]
+    wire(r, [(0, y, z) for y, z in neck], .05, INK, 7)
+    for i, (w, h) in enumerate(((.13, .15), (.11, .13), (.09, .11))):
+        (ya, za), (yb, zb) = neck[i], neck[i+1]
+        oval(r, "luska", [(0, ya+(yb-ya)*t, za+(zb-za)*t) for t in (.12, .5, .82)], [(w*.85, h*.85), (w, h), (w*.8, h*.8)], CREAM, 10)
+    oval(r, "maska", [(0, y0+.79, .7), (0, y0+.76, .82), (0, y0+.66, 1.0), (0, y0+.55, 1.17)], [(.05, .05), (.098, .1), (.075, .075), (.05, .045)], CREAM, 12)
+    beam(r, "zuchwa", (0, y0+.6, .8), (0, y0+.44, 1.1), .075, .045, INK)
+    for k in SIDES:
+        joint(r, (k*.04, y0+.66, .8), (k*.09, y0+.66, .8), .05, AMBER)
+        rod(r, "oko", (k*.085, y0+.74, .9), (k*.098, y0+.74, .905), .03, AMBER, 10)
+        loft(r, "ucho", [[(k*.05+dx, y0+.84, .74+dz) for dx, dz in ((-.025, -.02), (.025, -.02), (.018, .02), (-.018, .02))], [(k*.075+dx, y0+1.0, .73+dz) for dx, dz in ((-.005, -.005), (.005, -.005), (.005, .005), (-.005, .005))]], GOLD)
+        wire(r, [(k*.09, y0+.6, 1.02), (k*.14, y0+.44, .76), (k*.1, y0+.36, .2)], .012, GOLD, 5)
+    for i in range(9):
+        t = i/8
+        y, z = y0+.86-.62*t, .7-.36*t
+        u = .035*(1 if i % 2 else -1)
+        wire(r, [(u*.3, y, z), (u, y+.03, z-.1), (u*2, y-.1, z-.2), (u*2.4, y-.22, z-.19)], .013, AMBER, 4)
+    tack(r, y0)
+
+
+@model(7000, (1, .25, .5))
+def run29_horse_half(r):
+    # Koń w trakcie wymiany: malowane drewno do połowy tułowia, dalej mechanika. Złota obręcz trzyma krawędź.
+    y0 = 1.0
+    oval(r, "tulow", [(0, y0+.03, .0), (0, y0, .14), (0, y0+.06, .42), (0, y0+.14, .58)], [(.23, .25), (.22, .24), (.2, .25), (.1, .15)], NAVY, 14)
+    ring(r, 0, y0+.03, -.01, .238, "z", .022, GOLD, 16, 5)
+    oval(r, "szyja", [(0, y0+.02, .4), (0, y0+.28, .6), (0, y0+.52, .72), (0, y0+.68, .76)], [(.17, .23), (.13, .19), (.1, .15), (.09, .12)], NAVY, 12)
+    oval(r, "glowa", [(0, y0+.74, .68), (0, y0+.72, .8), (0, y0+.62, .98), (0, y0+.5, 1.14), (0, y0+.47, 1.19)], [(.06, .08), (.1, .13), (.08, .11), (.062, .075), (.04, .05)], NAVY, 12)
+    for k in SIDES:
+        loft(r, "ucho", [[(k*.05+dx, y0+.82, .72+dz) for dx, dz in ((-.03, -.03), (.03, -.03), (.02, .03), (-.02, .03))], [(k*.07+dx, y0+.98, .74+dz) for dx, dz in ((-.006, -.006), (.006, -.006), (.006, .006), (-.006, .006))]], NAVY)
+        rod(r, "oko", (k*.08, y0+.7, .87), (k*.1, y0+.7, .88), .026, VIOLET, 8)
+        pts = [(k*x, y0+y, z) for x, y, z in FORELEG]
+        oval(r, "noga", pts, [(.075, .11), (.055, .065), (.036, .042), (.04, .045)], NAVY, 8)
+        rod(r, "kopyto", pts[-1], (pts[-1][0], pts[-1][1]-.05, pts[-1][2]-.085), .052, GOLD, 8)
+        wire(r, [(k*.1, y0+.6, 1.0), (k*.13, y0+.45, .75), (k*.1, y0+.36, .2)], .012, GOLD, 5)
+    for i in range(8):
+        t = i/7
+        chunk(r, "grzywa", (.05*(1 if i % 2 else -1), y0+.84-.62*t, .68-.42*t), (.09, .16, .13), (-35+20*sin(i*2.1), 0, 14*(1 if i % 2 else -1)), CREAM)
+    steed(r, y0, -.42, -.02)
+    steel_rear(r, y0, VIOLET)
+    tack(r, y0)
+
+
 for _n, _a in (("run29_horse_a", (CREAM, OCHRE, VELVET, .12)), ("run29_horse_b", (NAVY, CREAM, OCHRE, -.05)), ("run29_horse_c", (OCHRE, INK, EMER, .05))):
     _b = horse(*_a)
     _b.__name__ = _n
@@ -157,36 +316,41 @@ def run29_wheel(r):
             beam(r, "szprycha", (.9*c, .9*s, z), (WR*c, WR*s, z), .09, .13, CREAM, up=(0, 0, 1))
             b = a+tau/GN
             beam(r, "krzyz", ((WR-.75)*c, (WR-.75)*s, z), (WR*cos(b), WR*sin(b), z), .045, .05, GOLD, up=(0, 0, 1))
-            for t in (3.0, 5.4, 6.8, 7.8):
-                rod(r, "zarowka", (t*c, t*s, z+(.09 if z > 0 else -.09)), (t*c, t*s, z+(.17 if z > 0 else -.17)), .085, (AMBER, VIOLET)[i % 2], 6)
-        for i in range(48):
-            a = tau*i/48
-            rod(r, "zarowka", ((WR+.12)*cos(a), (WR+.12)*sin(a), z), ((WR+.27)*cos(a), (WR+.27)*sin(a), z), .075, (AMBER, WHITE, VIOLET)[i % 3], 6)
+            # Listwa LED na szprysze: trzy odcinki rosnące ku obręczy jak warkocz komety.
+            zl = z+(.09 if z > 0 else -.09)
+            for t0, t1 in ((1.5, 2.6), (3.0, 4.4), (4.85, 8.05)):
+                beam(r, "listwa_led", (t0*c, t0*s, zl), (t1*c, t1*s, zl), .055, .05, (AMBER, VIOLET)[i % 2], up=(0, 0, 1))
+        for q, w, m in ((WR+.14, .035, VIOLET), (4.6, .045, BLUE), (1.3, .05, AMBER)):
+            wire(r, ringpts(0, 0, z+(.09 if z > 0 else -.09), q, "z", 48), w, m, 4)
+        for i in range(24):
+            a = tau*i/24
+            rod(r, "zarowka", ((WR+.12)*cos(a), (WR+.12)*sin(a), z), ((WR+.29)*cos(a), (WR+.29)*sin(a), z), .08, (AMBER, WHITE)[i % 2], 6)
     for i in range(GN):
         a = tau*i/GN
         rod(r, "os_gondoli", (WR*cos(a), WR*sin(a), -1.2), (WR*cos(a), WR*sin(a), 1.2), .06, GOLD, 8)
 
 
-def gondola(paint, roof):
+def gondola(paint, roof, light):
     def build(r):
-        # Gondola: zawieszenie w (0, 0, 0), dno w y −2,15; otwarte boki, daszek, ławka.
-        form(r, "daszek", 0, 0, [(-.55, .92, .82, 0), (-.5, .92, .82, 0), (-.2, .4, .36, 0), (-.06, .12, .12, 0)], roof, 14)
-        wire(r, [(.92*cos(a), -.55, .82*sin(a)) for a in (tau*i/20 for i in range(21))], .03, GOLD, 5)
-        for x in (-.68, .68):
-            for z in (-.58, .58):
-                rod(r, "slupek", (x, -1.5, z), (x, -.5, z), .028, GOLD, 6)
-        loft(r, "wanna", [[(sx*w, y, sz*d) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for y, w, d in ((-2.15, .5, .45), (-2.0, .7, .6), (-1.45, .78, .68))], paint)
-        loft(r, "wnetrze", [[(sx*w, y, sz*d) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for y, w, d in ((-1.46, .7, .6), (-1.445, .7, .6))], INK)
-        for z in (-.69, .69):
-            beam(r, "listwa", (-.78, -1.45, z), (.78, -1.45, z), .05, .05, GOLD)
-            star(r, 0, -1.75, z-.02, z+.02, .19, CREAM)
-        for x in (-.79, .79):
-            beam(r, "listwa", (x, -1.45, -.68), (x, -1.45, .68), .05, .05, GOLD)
-        bulb(r, 0, -.62, 0, AMBER, .08)
+        # Kapsuła z modernizacji: zawieszenie w (0, 0, 0), dno w y −2,15; obły kosz, żebra panoramiczne, pierścień LED.
+        prof = [(-2.15, .3, .27), (-2.04, .62, .55), (-1.78, .86, .77), (-1.45, .93, .83)]
+        form(r, "kosz", 0, 0, [(y, a, b, 0) for y, a, b in prof], paint, 16)
+        form(r, "wnetrze", 0, 0, [(-1.46, .8, .7, 0), (-1.44, .8, .7, 0)], INK, 14)
+        form(r, "kopula", 0, 0, [(-.68, .9, .8, 0), (-.62, .9, .8, 0), (-.4, .72, .64, 0), (-.2, .4, .36, 0), (-.06, .13, .13, 0)], roof, 16)
+        for y, w, m in ((-1.42, .035, GOLD), (-.65, .03, GOLD), (-1.56, .022, light)):
+            k = .95 if y > -1.5 else .915
+            wire(r, [(k*cos(t), y, k*.89*sin(t)) for t in (tau*i/20 for i in range(21))], w, m, 5)
+        for i in range(8):
+            t = tau*(i+.5)/8
+            wire(r, [(q*cos(t), y, q*.89*sin(t)) for y, q in ((-1.42, .94), (-1.05, 1.0), (-.68, .9))], .024, INK if i % 2 else GOLD, 5)
+        rod(r, "plafon", (0, -.66, 0), (0, -.72, 0), .34, light, 12)
+        for k in SIDES:
+            box(r, "lawka", k*.5, -1.28, 0, .3, .07, .8, INK, .02)
+            star(r, 0, -1.8, *sorted((k*.74, k*.82)), .17, CREAM)
     return build
 
 
-for _n, _a in (("run29_gondola_a", (VELVET, CREAM)), ("run29_gondola_b", (OCHRE, VELVET)), ("run29_gondola_c", (EMER, OCHRE))):
+for _n, _a in (("run29_gondola_a", (VELVET, CREAM, VIOLET)), ("run29_gondola_b", (OCHRE, VELVET, AMBER)), ("run29_gondola_c", (NAVY, OCHRE, WHITE))):
     _b = gondola(*_a)
     _b.__name__ = _n
     model(2600, (.7, .3, 1))(_b)
@@ -194,7 +358,7 @@ for _n, _a in (("run29_gondola_a", (VELVET, CREAM)), ("run29_gondola_b", (OCHRE,
 
 @model(4000, (.6, .3, 1))
 def run29_gondola_13(r):
-    # Gondola nr 13 zdjęta z koła, przechylona na bok, dno na ziemi; numer z listew.
+    # Gondola nr 13, jedyna ze starego typu: zdjęta z koła, przechylona na bok, dno na ziemi; numer z listew.
     g = 12
     c, s = cos(radians(g)), sin(radians(g))
 
@@ -226,13 +390,20 @@ def run29_wheel_frame(r):
         for t in (.36, .68):
             y = -.2-11.3*t
             beam(r, "stezenie", (-(.25+4.95*t), y, z+k*.75*t), (.25+4.95*t, y, z+k*.75*t), .18, .22, CREAM, up=(0, 0, 1))
-        for i in range(9):
+        for i in range(6):
             for sx in SIDES:
-                t = .1+i*.1
-                p = (sx*(.25+4.95*t), -.2-11.3*t, z+k*(.75*t+.25))
-                rod(r, "zarowka", p, (p[0], p[1], p[2]+k*.1), .08, AMBER, 6)
-    box(r, "silnik", 0, -11.0, 2.9, 1.8, 1.1, .9, EMER, .06)
-    rod(r, "kolo", (0, -10.6, 2.2), (0, -10.6, 2.5), .55, GOLD, 18)
+                t0, t1 = .06+i*.15, .06+i*.15+.1
+                beam(r, "listwa_led", *((sx*(.25+4.95*t), -.2-11.3*t, z+k*(.75*t+.27)) for t in (t0, t1)), .07, .05, (AMBER, VIOLET)[i % 2], up=(0, 0, 1))
+    # Napęd po wymianie: obudowa z żebrami chłodzenia, pierścień silnika i pasek stanu.
+    box(r, "silnik", 0, -11.0, 2.9, 1.8, 1.1, .9, INK, .06)
+    for i in range(7):
+        box(r, "zebro", -.72+i*.24, -10.42, 2.9, .05, .1, .8, METAL)
+    for z in (2.43, 3.36):
+        box(r, "stan", 0, -10.72, z, 1.3, .06, .02, BLUE)
+        for x in (-.6, .6):
+            box(r, "kratka", x, -11.1, z, .4, .42, .02, METAL)
+    rod(r, "kolo", (0, -10.6, 2.2), (0, -10.6, 2.44), .55, GOLD, 18)
+    ring(r, 0, -10.6, 2.19, .42, "z", .03, BLUE, 18)
     beam(r, "kanal", (.9, -11.3, 2.9), (4.4, -11.4, 2.75), .2, .16, METAL)
 
 
@@ -258,7 +429,10 @@ def run29_ship(r):
         wire(r, [(x, y, z*1.03) for x, y, z in (ring[k] for ring in rings)], .05, OCHRE, 6)
         for ring in rings[1:-1]:
             x, y, z = ring[k]
-            rod(r, "tarcza", (x, y+.28, z*1.02), (x, y+.28, z*1.1), .2, (VELVET, CREAM)[int(abs(x)*2) % 2], 10)
+            rod(r, "bulaj", (x, y+.28, z*1.02), (x, y+.28, z*1.09), .2, GOLD, 10)
+            rod(r, "szklo", (x, y+.28, z*1.09), (x, y+.28, z*1.1), .14, (VIOLET, AMBER)[int(abs(x)*2) % 2], 10)
+    for k, m in ((0, VIOLET), (5, VIOLET), (2, BLUE), (3, BLUE)):
+        wire(r, [(x, y+(.1 if k in (0, 5) else .02), z*1.08) for x, y, z in (ring_[k] for ring_ in rings)], .026, m, 4)
     for i, x in enumerate((-2.9, -1.9, -.95, .95, 1.9, 2.9)):
         y = keel(x)+.95
         box(r, "lawka", x, y, 0, .5, .12, 1.9, WALNUT, .02)
@@ -287,24 +461,27 @@ def run29_ship_frame(r):
         for sx in SIDES:
             beam(r, "noga", (sx*.2, -.1, z), (sx*3.4, -7.8, z+k*.35), .34, .34, NAVY, up=(0, 0, 1))
             box(r, "stopa", sx*3.42, -7.8, z+k*.35, .9, .2, .8, CONCRETE, .02)
-            for i in range(7):
-                t = .12+i*.12
-                p = (sx*(.2+3.2*t), -.1-7.7*t, z+k*(.35*t+.18))
-                rod(r, "zarowka", p, (p[0], p[1], p[2]+k*.09), .075, AMBER, 6)
+            for i in range(5):
+                t0, t1 = .08+i*.18, .08+i*.18+.12
+                beam(r, "listwa_led", *((sx*(.2+3.2*t), -.1-7.7*t, z+k*(.35*t+.19)) for t in (t0, t1)), .06, .04, (AMBER, VIOLET)[i % 2], up=(0, 0, 1))
         beam(r, "stezenie", (-1.95, -4.4, z+k*.2), (1.95, -4.4, z+k*.2), .16, .2, CREAM, up=(0, 0, 1))
         star(r, 0, .75, z-.05, z+.05, .5, AMBER)
-    box(r, "naped", 0, -7.62, 0, 2.4, .5, 1.4, METAL, .05)
+    box(r, "naped", 0, -7.62, 0, 2.4, .5, 1.4, INK, .05)
+    for z in (-.71, .71):
+        box(r, "stan", 0, -7.55, z, 1.9, .06, .02, BLUE)
     rod(r, "opona", (0, -7.35, -.3), (0, -7.35, .3), .3, RUBBER, 16)
 
 
 # ───────────── autodrom ─────────────
 
-def bumper(paint, trim, lamp):
+def bumper(paint, trim, lamp, mast):
     def build(r):
-        # Samochodzik 1,75 × 1,15 m, przód +Z; pantograf do 3,2 m.
+        # Samochodzik poduszkowy 1,75 × 1,15 m, przód +Z: gumowy fartuch, świecący spód, dwa wentylatory z tyłu.
+        # Wersja z masztem nadal ma pantograf do 3,2 m, reszta bierze prąd z płyty.
         pts = [(.57*cos(a)*(1-.12*max(0, sin(a))), .88*sin(a)) for a in (tau*i/20 for i in range(20))]
-        prism(r, "guma", [(x, z) for x, z in pts], "y", .14, .36, RUBBER)
-        prism(r, "podwozie", [(x*.86, z*.86) for x, z in pts], "y", .05, .14, INK)
+        loft(r, "fartuch", [[(x*q, y, z*q) for x, z in pts] for y, q in ((.09, .9), (.16, 1.0), (.26, 1.02), (.36, .93))], RUBBER)
+        prism(r, "poduszka", [(x*.86, z*.86) for x, z in pts], "y", 0, .1, lamp)
+        wire(r, [(x*1.03, .27, z*1.03) for x, z in pts+pts[:1]], .014, GOLD, 4)
         rings = []
         for z, w, y in ((-.72, .34, .52), (-.6, .45, .62), (-.45, .47, .6), (.05, .47, .55), (.3, .45, .66), (.55, .36, .6), (.74, .2, .46)):
             rings.append([(-w, .34, z), (-w*.96, y-.06, z), (-w*.6, y, z), (w*.6, y, z), (w*.96, y-.06, z), (w, .34, z)])
@@ -312,23 +489,53 @@ def bumper(paint, trim, lamp):
         box(r, "wneka", 0, .575, -.18, .66, .1, .5, INK, .02)
         box(r, "siedzisko", 0, .56, -.28, .62, .12, .34, trim, .04)
         chunk(r, "oparcie", (0, .82, -.5), (.64, .5, .1), (-12, 0, 0), trim)
-        beam(r, "kolumna", (0, .6, .28), (0, .86, .1), .04, .04, GOLD)
-        wire(r, [(.15*cos(a), .87+.07*sin(a), .09+.13*sin(a)) for a in (tau*i/14 for i in range(15))], .018, INK, 6)
+        beam(r, "kolumna", (0, .6, .28), (0, .84, .12), .04, .04, GOLD)
+        chunk(r, "wolant", (0, .87, .1), (.32, .05, .06), (30, 0, 0), INK)
+        chunk(r, "zegar", (0, .72, .27), (.3, .1, .02), (-40, 0, 0), lamp)
+        # Reflektor: jedna listwa przez cały nos.
+        wire(r, [(x, .5, z) for x, z in ((-.4, .5), (-.3, .67), (-.14, .755), (.14, .755), (.3, .67), (.4, .5))], .03, lamp, 5)
         for k in SIDES:
-            rod(r, "reflektor", (k*.2, .5, .7), (k*.2, .5, .8), .09, GOLD, 12)
-            rod(r, "szklo", (k*.2, .5, .8), (k*.2, .5, .81), .072, lamp, 12)
             beam(r, "pas", (k*.47, .5, -.5), (k*.45, .52, .3), .02, .08, GOLD)
+            rod(r, "tunel", (k*.22, .5, -.68), (k*.22, .5, -.88), .16, INK, 14)
+            ring(r, k*.22, .5, -.885, .13, "z", .018, lamp, 14)
+            for i in range(4):
+                a = tau*i/4+k*.4
+                beam(r, "lopata", (k*.22, .5, -.885), (k*.22+.11*cos(a), .5+.11*sin(a), -.885), .05, .012, GOLD, up=(0, 0, 1))
         prism(r, "strzala", star_pts(0, .42, .11), "z", .86, .875, CREAM)
-        rod(r, "maszt", (0, .6, -.62), (0, 3.05, -.72), .022, METAL, 7)
-        chunk(r, "slizg", (0, 3.1, -.74), (.3, .03, .12), (0, 0, 0), GOLD)
-        blanket(r, "proporzec", [[(.0, 1.9, -.68), (.0, 1.62, -.68)], [(.02, 1.84, -.9), (.02, 1.68, -.9)], [(-.01, 1.76, -1.08), (-.01, 1.74, -1.08)]], trim, .012)
+        if mast:
+            rod(r, "maszt", (0, .6, -.62), (0, 3.05, -.72), .022, METAL, 7)
+            chunk(r, "slizg", (0, 3.1, -.74), (.3, .03, .12), (0, 0, 0), GOLD)
+            blanket(r, "proporzec", [[(.0, 1.9, -.68), (.0, 1.62, -.68)], [(.02, 1.84, -.9), (.02, 1.68, -.9)], [(-.01, 1.76, -1.08), (-.01, 1.74, -1.08)]], trim, .012)
+        else:
+            for k in SIDES:
+                wire(r, [(k*.3, .95, -.56), (k*.32, 1.12, -.66), (k*.2, 1.2, -.72)], .022, GOLD, 5)
+            rod(r, "belka", (-.2, 1.2, -.72), (.2, 1.2, -.72), .024, lamp, 6)
     return build
 
 
-for _n, _a in (("run29_bumper_a", (VELVET, OCHRE, AMBER)), ("run29_bumper_b", (OCHRE, NAVY, WHITE)), ("run29_bumper_c", (EMER, CREAM, WHITE))):
+for _n, _a in (("run29_bumper_a", (VELVET, OCHRE, VIOLET, False)), ("run29_bumper_b", (OCHRE, NAVY, AMBER, True)), ("run29_bumper_c", (NAVY, CREAM, BLUE, False))):
     _b = bumper(*_a)
     _b.__name__ = _n
     model(3000, (.7, .5, 1))(_b)
+
+
+@model(3000, (.3, .1, 1))
+def run29_scoreboard(r):
+    # Tablica wyników autodromu 5,6 × 3,3 m, tył w z = 0: matryca LED w ramie z żarówek i kometą na szczycie.
+    box(r, "tablica", 0, 1.5, .1, 5.5, 2.9, .2, INK, .04)
+    for y in (.06, 2.94):
+        box(r, "rama", 0, y, .12, 5.6, .12, .28, GOLD, .02)
+    for k in SIDES:
+        box(r, "rama", k*2.74, 1.5, .12, .12, 2.9, .28, GOLD, .02)
+        beam(r, "listwa_led", (k*2.62, .2, .21), (k*2.62, 2.8, .21), .05, .03, VIOLET, up=(0, 0, 1))
+        for i in range(3):
+            box(r, "zaczep", k*1.8, .4+i*1.1, .01, .4, .16, .02, METAL)
+        chunk(r, "glosnik", (k*2.35, 3.16, .16), (.55, .3, .26), (0, 0, 0), INK)
+        ring(r, k*2.35, 3.16, .3, .1, "z", .02, AMBER, 12)
+    flat(r, SCORES, 0, 1.5, .206, 5.1, 2.55)
+    star(r, .55, 3.35, .08, .16, .36, AMBER, n=6, inner=.45)
+    for i, m in enumerate((VIOLET, AMBER, BLUE)):
+        wire(r, [(.3-.42*t, 3.3-.1*i+.05*t-.012*t*t, .12) for t in range(5)], .03, m, 5)
 
 
 @model(3000, (.5, .15, 1))
@@ -358,7 +565,14 @@ def run29_gate(r):
             z = zz
             prism(r, "wneka", [(x-.7, .8), (x+.7, .8), (x+.7, 1.9)]+[(x+.7*cos(a), 1.9+.6*sin(a)) for a in (pi*i/10 for i in range(1, 10))]+[(x-.7, 1.9)], "z", *sorted((z, z+(.05 if z > 0 else -.05))), ROUND)
             star(r, x, 3.85, *sorted((z, z+(.08 if z > 0 else -.08))), .62, AMBER)
+            # Nisza jest pokazem świetlnym: łuki LED jeden w drugim i kreska komety.
+            e = z+(.07 if z > 0 else -.07)
+            for j, m in enumerate((VIOLET, VIOLET, AMBER)):
+                q = .6-.17*j
+                wire(r, [(x-q, .92, e), (x-q, 1.9, e)]+[(x-q*cos(a), 1.9+q*.86*sin(a), e) for a in (pi*i/8 for i in range(1, 8))]+[(x+q, 1.9, e), (x+q, .92, e)], .02, m, 4)
+            star(r, x, 1.45, *sorted((z, e)), .16, WHITE)
             for sx in SIDES:
+                beam(r, "listwa_led", (x+sx*1.19, .6, e*.99), (x+sx*1.19, 5.0, e*.99), .045, .045, VIOLET, up=(0, 0, 1))
                 for i in range(12):
                     rod(r, "zarowka", (x+sx*1.05, .75+i*.36, z), (x+sx*1.05, .75+i*.36, z+(.1 if z > 0 else -.1)), .065, (AMBER, WHITE)[i % 2], 6)
         # Namiotowy hełm z proporcem.
@@ -382,17 +596,53 @@ def run29_gate(r):
         for i, (x, y) in enumerate(inn[1:-1]):
             k = 1 if zz > 0 else -1
             rod(r, "zarowka", (x, y+.12, zz), (x, y+.12, zz+k*.1), .065, WHITE, 6)
-    # Kometa nad łukiem: gwiazda i trzy warkocze.
-    star(r, 3.1, 8.1, -.12, .12, .95, AMBER, n=6, inner=.45)
-    for i, m in enumerate((VIOLET, AMBER, BLUE)):
-        wire(r, [(2.5-.75*t, 7.9-.24*i+.12*t-.045*t*t, 0) for t in range(8)], .055, m, 6)
-    for x in (-2.4, 0, 2.4):
-        beam(r, "wspornik", (x, 6.4, 0), (x, 7.35-.1*abs(x), 0), .1, .1, TRIM)
+    # Kometa nad łukiem jest hologramem (szyld `holo` w mapie): trzy projektory na wspornikach i belka czujników w prześwicie.
+    for x in (-2.6, 0, 2.6):
+        y = 6.9-.07*abs(x)
+        beam(r, "wspornik", (x, 6.2, 0), (x, y, 0), .16, .16, TRIM)
+        form(r, "projektor", x, 0, [(y-.02, .2, .2, 0), (y+.08, .36, .36, 0), (y+.2, .36, .36, 0), (y+.26, .27, .27, 0)], INK, 14)
+        ring(r, x, y+.14, 0, .365, "y", .022, GOLD, 18)
+        form(r, "soczewka", x, 0, [(y+.25, .22, .22, 0), (y+.32, .14, .14, 0), (y+.34, .02, .02, 0)], VIOLET, 12)
+    wire(r, [(-2.6, 6.75, -.12), (-1.3, 6.62, -.16), (0, 6.82, -.12), (1.3, 6.62, -.16), (2.6, 6.75, -.12)], .03, INK, 5)
+    for x in (-2.9, 0, 2.9):
+        y = 4.2+sqrt(1-(x/4.6)**2)
+        rod(r, "uchwyt", (x, y, 0), (x, y-.22, 0), .035, METAL, 6)
+        ball(r, "czujnik", x, y-.3, 0, .13, INK, 12)
+        ring(r, x, y-.3, 0, .132, "y", .016, BLUE, 14)
 
 
-@model(5000, (.5, .3, 1))
+def android(r, x, y, z, s, coat, light, hands):
+    """Popiersie automatu (y = podstawa popiersia, przód +Z): maska z laki, odsłonięta szyja, świecące oczy; `hands` punkty dłoni."""
+    hy = y+.66*s
+    ball(r, "czaszka", x, hy+.02*s, z-.03*s, .135*s, INK, 12, sy=1.2)
+    oval(r, "maska", [(x, hy+.16*s, z+.0*s), (x, hy+.1*s, z+.07*s), (x, hy, z+.085*s), (x, hy-.1*s, z+.07*s), (x, hy-.165*s, z+.04*s)], [(.05*s, .04*s), (.115*s, .06*s), (.12*s, .07*s), (.085*s, .06*s), (.03*s, .03*s)], CREAM, 12)
+    chunk(r, "nos", (x, hy-.02*s, z+.155*s), (.022*s, .06*s, .03*s), (-12, 0, 0), CREAM)
+    chunk(r, "usta", (x, hy-.085*s, z+.135*s), (.05*s, .014*s, .02*s), (0, 0, 0), OCHRE)
+    for k in SIDES:
+        rod(r, "oko", (x+k*.048*s, hy+.025*s, z+.135*s), (x+k*.048*s, hy+.025*s, z+.155*s), .02*s, light, 8)
+        wire(r, [(x+k*.03*s, hy+.13*s, z+.09*s), (x+k*.09*s, hy+.06*s, z+.12*s), (x+k*.095*s, hy-.05*s, z+.11*s)], .004*s, GOLD, 4)
+        joint(r, (x+k*.11*s, hy, z-.01*s), (x+k*.145*s, hy, z-.01*s), .05*s, light, GOLD)
+    rod(r, "szyja", (x, y+.4*s, z-.02*s), (x, hy-.1*s, z-.01*s), .035*s, INK, 8)
+    for k in SIDES:
+        rod(r, "ciegno", (x+k*.07*s, y+.41*s, z), (x+k*.045*s, hy-.1*s, z+.01*s), .011*s, GOLD, 5)
+    form(r, "tulow", x, z-.02*s, [(y, .2*s, .14*s, 0), (y+.16*s, .235*s, .15*s, 0), (y+.32*s, .27*s, .13*s, 0), (y+.4*s, .17*s, .1*s, 0), (y+.43*s, .06*s, .06*s, 0)], coat, 14)
+    ring(r, x, y+.415*s, z-.01*s, .1*s, "y", .014*s, GOLD, 14)
+    rod(r, "rdzen", (x, y+.24*s, z+.1*s), (x, y+.24*s, z+.135*s), .035*s, light, 10)
+    for k, (hx, hh, hz) in zip(SIDES, hands):
+        a, e = (x+k*.29*s, y+.32*s, z-.01*s), (x+k*.36*s, y+.08*s, z+.1*s)
+        ball(r, "bark", *a, .075*s, GOLD, 10, rows=6)
+        rod(r, "ramie", a, e, .036*s, coat, 8)
+        ball(r, "lokiec", *e, .042*s, INK, 8, rows=5)
+        rod(r, "przedramie", e, (hx, hh, hz), .03*s, CREAM, 8)
+        ball(r, "dlon", hx, hh, hz, .04*s, CREAM, 8, rows=5)
+        for i in range(4):
+            u = (i-1.5)*.02*s
+            wire(r, [(hx+u, hh, hz+.02*s), (hx+u-k*.012*s, hh+.012*s, hz+.06*s), (hx+u-k*.03*s, hh-.015*s, hz+.09*s)], .008*s, CREAM, 4)
+
+
+@model(9000, (.5, .3, 1))
 def run29_ticket(r):
-    # Kasa biletowa: ośmiokąt 2,2 m, okienko od +Z, daszek z pasów.
+    # Kasa biletowa: ośmiokąt 2,2 m, okienko od +Z, daszek z pasów; w środku automat-bileterka, z boku ekran z cennikiem.
     pts = [(1.1*cos(a), 1.1*sin(a)) for a in (tau*(i+.5)/8 for i in range(8))]
     prism(r, "cokol", [(x*1.06, z*1.06) for x, z in pts], "y", 0, .16, WALNUT)
     for i in range(8):
@@ -400,15 +650,72 @@ def run29_ticket(r):
         front = i in (0, 1, 2)
         loft(r, "plycina", [[(x0, y, z0), (x1, y, z1), (x1*.94, y, z1*.94), (x0*.94, y, z0*.94)] for y in ((.16, 1.05) if front else (.16, 2.4))], (BOARDS, ROUND)[i % 2])
         if front:
-            loft(r, "szyba", [[(x0, y, z0), (x1, y, z1), (x1*.97, y, z1*.97), (x0*.97, y, z0*.97)] for y in (1.1, 2.1)], GLASS)
+            if i == 0:
+                loft(r, "monitor", [[(x0, y, z0), (x1, y, z1), (x1*.94, y, z1*.94), (x0*.94, y, z0*.94)] for y in (1.05, 2.1)], INK)
+                u = [(x0*(1-t)+x1*t, z0*(1-t)+z1*t) for t in (.96, .04)]
+                display(r, TICKET, [(px*1.006, y, pz*1.006) for (px, pz), y in ((u[0], 1.15), (u[1], 1.15), (u[1], 2.0), (u[0], 2.0))])
+            else:
+                loft(r, "szyba", [[(x0, y, z0), (x1, y, z1), (x1*.97, y, z1*.97), (x0*.97, y, z0*.97)] for y in (1.1, 2.1)], GLASS)
             loft(r, "nadproze", [[(x0, y, z0), (x1, y, z1), (x1*.94, y, z1*.94), (x0*.94, y, z0*.94)] for y in (2.1, 2.4)], ROUND)
         rod(r, "slupek", (x0, .16, z0), (x0, 2.4, z0), .05, GOLD, 6)
         a0, a1 = tau*(i+.5)/8, tau*(i+1.5)/8
         loft(r, "daszek", [[(1.45*cos(a0), 2.4, 1.45*sin(a0)), (1.45*cos(a1), 2.4, 1.45*sin(a1)), (0, 2.4, 0)], [(.06*cos(a0), 3.5, .06*sin(a0)), (.06*cos(a1), 3.5, .06*sin(a1)), (0, 3.5, 0)]], (VELVET, CREAM)[i % 2])
         bulb(r, 1.47*cos(a0), 2.38, 1.47*sin(a0))
+        rod(r, "listwa_led", (1.46*cos(a0), 2.36, 1.46*sin(a0)), (1.46*cos(a1), 2.36, 1.46*sin(a1)), .018, VIOLET, 4)
     box(r, "lada", 0, 1.07, 1.12, .95, .06, .34, WALNUT, .01)
+    android(r, 0, 1.06, .42, .98, NAVY, AMBER, ((-.24, 1.16, .74), (.24, 1.16, .74)))
+    form(r, "czapka", 0, .39, [(1.84, .15, .15, 0), (1.87, .15, .15, 0), (1.95, .12, .12, 0), (1.97, .02, .02, 0)], VELVET, 14)
+    form(r, "otok", 0, .39, [(1.835, .154, .154, 0), (1.868, .154, .154, 0)], GOLD, 14)
     ball(r, "kula", 0, 3.6, 0, .13, AMBER, 10)
     rod(r, "swiatlo", (0, 2.36, 0), (0, 2.39, 0), .4, WHITE, 12)
+
+
+@model(2600, (.5, .35, 1))
+def run29_reader(r):
+    # Czytnik opasek przed atrakcją, 1,36 m: obły słupek, odchylona tarcza z ekranem i zielonym pierścieniem.
+    form(r, "stopa", 0, 0, [(0, .25, .25, 0), (.06, .25, .25, 0), (.12, .15, .15, 0)], INK, 16)
+    form(r, "slupek", 0, 0, [(.1, .12, .1, 0), (.5, .085, .07, 0), (.92, .1, .08, 0), (1.02, .07, .06, 0)], VELVET, 12)
+    ring(r, 0, .14, 0, .15, "y", .014, VIOLET, 16)
+    ring(r, 0, .9, 0, .1, "y", .018, GOLD, 14)
+    c, q = cos(radians(28)), sin(radians(28))
+
+    def at(u, v, w):
+        return u, 1.12+v*c+w*q, .03+w*c-v*q
+    for rad, w0, w1, m, n in ((.25, -.05, .03, CREAM, 18), (.225, .03, .04, INK, 18)):
+        rod(r, "tarcza", at(0, 0, w0), at(0, 0, w1), rad, m, n)
+    wire(r, [at(.225*cos(a), .225*sin(a), .04) for a in (tau*i/20 for i in range(21))], .017, GREEN, 5)
+    display(r, READER, [at(u*.15, v*.15, .044) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+
+
+def oracle(r, x, y, z, s, hall):
+    """Zenobia: automat-wróżka w turbanie nad kryształową kulą; za głową pierścień zodiaku. `hall` tło wnęki."""
+    ring(r, x, y+.62*s, z-.2*s, .33*s, "z", .014*s, AMBER, 24)
+    for i in range(12):
+        a = tau*i/12
+        rod(r, "znak", (x+.4*s*cos(a), y+.62*s+.4*s*sin(a), z-.21*s), (x+.4*s*cos(a), y+.62*s+.4*s*sin(a), z-.195*s), .024*s, (VIOLET, AMBER)[i % 2], 6)
+    android(r, x, y, z-.05*s, s, VELVET, VIOLET, ((x-.17*s, y+.13*s, z+.17*s), (x+.17*s, y+.13*s, z+.17*s)))
+    form(r, "turban", x, z-.07*s, [(y+.76*s, .15*s, .155*s, 0), (y+.8*s, .185*s, .18*s, 0), (y+.88*s, .16*s, .16*s, 0), (y+.95*s, .07*s, .07*s, 0), (y+.98*s, .01, .01, 0)], VELVET, 14)
+    rod(r, "klejnot", (x, y+.8*s, z+.1*s), (x, y+.8*s, z+.13*s), .032*s, AMBER, 8)
+    form(r, "podstawka", x, z+.21*s, [(y-.02*s, .1*s, .09*s, 0), (y+.03*s, .07*s, .07*s, 0)], GOLD, 12)
+    ball(r, "kula", x, y+.12*s, z+.21*s, .1*s, VIOLET, 14, rows=9)
+
+
+@model(7500, (.4, .1, 1))
+def run29_zenobia(r):
+    # Szafka wróżbity na ścianę 1,2 × 1,6 × 0,5 m, tył w z = 0, dół w y = 0; przycisk mechanizmu jest pod nią.
+    box(r, "tyl", 0, .74, .02, 1.16, 1.3, .04, INK)
+    box(r, "polka", 0, .06, .24, 1.2, .12, .48, WALNUT, .015)
+    box(r, "czolo", 0, .06, .487, 1.02, .07, .02, AMBER)
+    for k in SIDES:
+        box(r, "bok", k*.56, .8, .22, .08, 1.5, .44, ROUND)
+        rod(r, "kolumna", (k*.56, .12, .45), (k*.56, 1.36, .45), .035, GOLD, 8)
+        blanket(r, "kotara", [[(k*(.5-.09*(1-t/5)*(j % 2)-.16*(1-t/5)), 1.36-t*.24, .4+.02*j-.01*(j % 2)) for j in range(3)] for t in range(6)], VELVET, .014)
+    arcp = [(.6*cos(a), 1.36+.34*sin(a)) for a in (pi*i/10 for i in range(11))]
+    prism(r, "tympanon", arcp, "z", 0, .46, ROUND)
+    wire(r, [(x, y, .465) for x, y in arcp], .026, GOLD, 6)
+    wire(r, [(x*.86, 1.36+(y-1.36)*.86+.02, .468) for x, y in arcp], .013, VIOLET, 4)
+    star(r, 0, 1.5, .46, .485, .1, AMBER)
+    oracle(r, 0, .18, .23, .9, INK)
 
 
 def stall_shell(r, cloth):
@@ -420,6 +727,7 @@ def stall_shell(r, cloth):
             box(r, "slup", k*2.45, 1.45, z, .14, 2.9, .14, GOLD)
     box(r, "lada", 0, .5, 1.18, 4.9, 1.0, .34, ROUND)
     box(r, "blat", 0, 1.03, 1.18, 5.0, .07, .56, WALNUT, .015)
+    beam(r, "listwa_led", (-2.42, .975, 1.4), (2.42, .975, 1.4), .02, .03, VIOLET)
     n = 10
     for i in range(n):
         x0, x1 = -2.7+5.4*i/n, -2.7+5.4*(i+1)/n
@@ -463,8 +771,15 @@ def run29_stall_shoot(r):
         duck(r, -1.95+i*.78, .92, -.62, .42, pi/2)
     for x, tilt in ((-1.4, 8), (.3, -6), (1.7, 14)):
         chunk(r, "kolba", (x-.32, 1.13, 1.2), (.32, .1, .05), (0, tilt, 0), WALNUT)
-        chunk(r, "lufa", (x+.12, 1.135, 1.2-.12*sin(radians(tilt))), (.62, .035, .035), (0, tilt, 0), METAL)
+        chunk(r, "zamek", (x-.06, 1.14, 1.2), (.24, .09, .07), (0, tilt, 0), INK)
+        chunk(r, "lufa", (x+.2, 1.135, 1.2-.2*sin(radians(tilt))), (.46, .05, .05), (0, tilt, 0), CREAM)
+        chunk(r, "emiter", (x+.43, 1.135, 1.2-.43*sin(radians(tilt))), (.05, .06, .06), (0, tilt, 0), GREEN)
         wire(r, [(x+.4, 1.1, 1.2), (x+.5, .95, 1.0), (x+.45, .4, .95)], .01, INK, 4)
+    # Projektory celów stoją na listwie przed kaczkami z blachy.
+    box(r, "szyna", 0, .86, -.3, 4.4, .06, .1, INK)
+    for x in (-1.15, 1.15):
+        form(r, "projektor", x, -.3, [(.88, .13, .1, 0), (.96, .15, .12, 0), (1.02, .1, .08, 0)], INK, 12)
+        form(r, "soczewka", x, -.3, [(1.02, .08, .07, 0), (1.05, .04, .04, 0), (1.06, .01, .01, 0)], GREEN, 10)
     for k in SIDES:
         for i in range(3):
             duck(r, k*2.1, 1.55+i*.42, -1.0, .3, 0, (CREAM, OCHRE, VELVET)[i])
@@ -512,7 +827,7 @@ def run29_duck_big(r):
         loft(r, "mucha", [[(k*.02, 1.16, .62), (k*.02, 1.24, .62), (k*.02, 1.24, .68), (k*.02, 1.16, .68)], [(k*.3, 1.06, .6), (k*.3, 1.34, .6), (k*.3, 1.34, .68), (k*.3, 1.06, .68)]], VELVET)
 
 
-@model(9000, (.6, .25, 1))
+@model(14000, (.6, .25, 1))
 def run29_wagon(r):
     # Wóz wróżki 4,4 × 2,2 m, drzwi i schodki od +Z, koła, beczkowy dach.
     box(r, "pudlo", 0, 1.75, 0, 4.2, 2.1, 2.0, BOARDS, .02)
@@ -530,21 +845,23 @@ def run29_wagon(r):
                 beam(r, "szprycha", (x+.08*cos(a), .55+.08*sin(a), z), (x+.5*cos(a), .55+.5*sin(a), z), .04, .05, OCHRE, up=(0, 0, 1))
     box(r, "drzwi", -.9, 1.7, 1.02, .9, 1.85, .05, VELVET)
     star(r, -.9, 2.2, 1.045, 1.07, .22, AMBER)
-    box(r, "okno", .9, 1.95, 1.02, 1.3, .8, .05, AMBER)
-    for x in (.25, .9, 1.55):
-        box(r, "szczebel", x, 1.95, 1.05, .06, .84, .04, GOLD)
-    for y in (1.52, 2.38):
-        box(r, "rama_okna", .9, y, 1.05, 1.44, .08, .08, GOLD)
-    for k in (0, 1):
-        x = .2+k*1.4
-        blanket(r, "zaslona", [[(x+(.02+.28*(1-k*2)*0)+(-1)**k*(.05+.05*t), 2.3-.14*t, 1.09+.012*sin(j*2)) for j in (0, 1)] for t in range(5)], VELVET, .02)
+    # Okno-scena: Zenobia jest automatem i pracuje dalej.
+    box(r, "tlo", .9, 1.9, 1.01, 1.4, 1.14, .03, INK)
+    for y, h, d in ((1.32, .1, .56), (2.5, .1, .56)):
+        box(r, "rama_okna", .9, y, 1.27, 1.5, h, d, GOLD, .015)
+    box(r, "stan", .9, 1.32, 1.555, 1.2, .045, .02, AMBER)
+    for k in SIDES:
+        rod(r, "kolumna", (.9+k*.69, 1.36, 1.5), (.9+k*.69, 2.46, 1.5), .035, GOLD, 8)
+        blanket(r, "zaslona", [[(.9+k*(.66-.1*(j % 2)*(1-t/5)-.18*(1-t/5)), 2.44-.21*t, 1.12+.12*j) for j in range(4)] for t in range(6)], VELVET, .016)
+    oracle(r, .9, 1.4, 1.25, .98, INK)
     for i in range(3):
         box(r, "stopien", -.9, .18+.2*i, 1.55-.2*i, .95, .06, .28, WALNUT)
     for k in SIDES:
         beam(r, "policzek", (-.9+k*.48, .1, 1.68), (-.9+k*.48, .72, 1.1), .04, .12, WALNUT)
         wire(r, [(2.2*k, 2.75, 1.1), (2.45*k, 2.6, 1.2), (2.45*k, 2.4, 1.2)], .02, GOLD, 5)
         bulb(r, 2.45*k, 2.32, 1.2, VIOLET, .1)
-    prism(r, "ksiezyc", [(.9+.3*cos(a), 2.95+.3*sin(a)) for a in (.7+i*.42 for i in range(12))]+[(1.03+.21*cos(a), 3.0+.21*sin(a)) for a in (.95+4.05-i*.4 for i in range(11))], "z", 1.12, 1.16, AMBER)
+        beam(r, "listwa_led", (-2.1, 2.76, k*1.215), (2.1, 2.76, k*1.215), .03, .03, VIOLET)
+    prism(r, "ksiezyc", [(.9+.3*cos(a), 2.95+.3*sin(a)) for a in (.7+i*.42 for i in range(12))]+[(1.03+.21*cos(a), 3.0+.21*sin(a)) for a in (.95+4.05-i*.4 for i in range(11))], "z", 1.2, 1.24, AMBER)
 
 
 @model(4000, (.5, .15, 1))
@@ -558,9 +875,12 @@ def run29_striker(r):
         for i in range(12):
             rod(r, "zarowka", (k*.36, .5+i*.38, -.07), (k*.36, .5+i*.38, .01), .055, (AMBER, VIOLET)[i % 2], 6)
     box(r, "szyna", 0, 2.5, -.08, .1, 4.4, .04, METAL)
-    for i in range(9):
-        box(r, "podzialka", 0, .8+i*.45, -.085, .42, .03, .02, CREAM)
-    chunk(r, "ciezarek", (0, 1.15, -.04), (.2, .16, .1), (0, 0, 0), VELVET)
+    for i in range(14):
+        box(r, "poziom", 0, .72+i*.21, -.085, .46, .11, .03, INK if i > 6 else (GREEN, GREEN, GREEN, AMBER, AMBER, VIOLET, VIOLET)[i])
+    chunk(r, "ciezarek", (0, 2.1, -.04), (.2, .16, .1), (0, 0, 0), VELVET)
+    box(r, "wynik", 0, 4.12, -.05, .78, .56, .12, INK, .02)
+    for a, b in (((-.17, .17), (-.17, -.17)), ((.05, .17), (.24, .17)), ((.08, 0), (.24, 0)), ((.05, -.17), (.24, -.17)), ((.24, .17), (.24, -.17))):
+        beam(r, "cyfra", (a[0], 4.12+a[1], .015), (b[0], 4.12+b[1], .015), .045, .02, AMBER, up=(0, 0, 1))
     form(r, "dzwon", 0, -.02, [(4.75, .26, .26, 0), (4.8, .25, .25, 0), (4.95, .17, .17, 0), (5.1, .12, .12, 0), (5.2, .03, .03, 0)], GOLD, 14)
     form(r, "kowadlo", 0, .7, [(.24, .28, .28, 0), (.4, .2, .2, 0), (.5, .26, .26, 0), (.56, .26, .26, 0), (.57, .02, .02, 0)], RUBBER, 14)
     rod(r, "trzonek", (.95, .06, .2), (.62, 1.25, .1), .03, WALNUT, 7)
@@ -577,13 +897,36 @@ def run29_face(r):
     face = [(3.3*cos(a), 3.6+2.7*sin(a)) for a in (pi*(-.18+1.36*i/22) for i in range(23))]
     mouth = [(m1, 1.95), (m1, 2.4), (1.2, 2.95), (.5, 3.1), (-.5, 3.1), (-1.2, 2.95), (m0, 2.4), (m0, 1.95)]
     loft(r, "twarz", [[(x, y, .3) for x, y in face+mouth[::-1]], [(x*.96, 3.6+(y-3.6)*.96, .85) for x, y in face]+[(x*1.03, y+.03, .85) for x, y in mouth[::-1]]], CREAM)
+    def gear(x, y, rad, teeth, z, mat):
+        prism(r, "tryb", [(x+q*cos(a), y+q*sin(a)) for i in range(teeth) for a, q in ((tau*(i+.0)/teeth, rad*.8), (tau*(i+.25)/teeth, rad), (tau*(i+.5)/teeth, rad), (tau*(i+.75)/teeth, rad*.8))], "z", z, z+.06, mat)
+        rod(r, "os", (x, y, z), (x, y, z+.1), rad*.25, INK, 8)
+
+    # Prawa połowa jest po serwisie: zamiast policzka otwarta komora z trybami, zamiast oka obiektyw.
+    ball(r, "policzek", -2.35, 2.75, .8, .62, OCHRE, 14, sz=.5)
+    rod(r, "komora", (2.35, 2.8, .8), (2.35, 2.8, .9), .66, INK, 18)
+    ring(r, 2.35, 2.8, .9, .66, "z", .06, GOLD, 22, 6)
+    gear(2.12, 2.98, .3, 9, .91, GOLD)
+    gear(2.56, 2.68, .24, 8, .91, OCHRE)
+    for i in range(3):
+        wire(r, [(1.95+.1*i, 2.5, .92), (2.05+.12*i, 2.34-.05*i, 1.02), (2.35+.1*i, 2.28-.07*i, 1.0), (2.62+.08*i, 2.36, .9)], .028, (VIOLET, INK, AMBER)[i], 5)
+    for i in range(4):
+        rod(r, "dioda", (2.44+.12*i, 3.12-.03*i*i, .9), (2.44+.12*i, 3.12-.03*i*i, .93), .034, GREEN, 6)
+    wire(r, [(.28, 5.9, .87), (.34, 5.3, .87), (.2, 4.7, .87), (.42, 4.3, .87), (.34, 3.9, .87)], .022, INK, 4)
+    for i, (x, y) in enumerate(((.5, 5.5), (.42, 5.0), (.62, 3.75), (2.7, 4.4), (2.35, 5.0))):
+        rod(r, "sruba", (x, y, .84), (x, y, .88), .05, GOLD, 6)
+    for rad, z, m in ((.72, .9, INK), (.6, 1.02, GOLD), (.52, 1.1, INK), (.4, 1.2, INK)):
+        rod(r, "obiektyw", (1.12, 4.3, .8), (1.12, 4.3, z), rad, m, 20)
+    ring(r, 1.12, 4.3, 1.11, .46, "z", .035, VIOLET, 24, 5)
+    rod(r, "teczowka", (1.08, 4.24, 1.2), (1.08, 4.24, 1.22), .3, AMBER, 18)
+    for i in range(6):
+        a = tau*i/6
+        beam(r, "przyslona", (1.08+.31*cos(a), 4.24+.31*sin(a), 1.225), (1.08+.2*cos(a+.9), 4.24+.2*sin(a+.9), 1.225), .03, .02, INK, up=(0, 0, 1))
+    rod(r, "zrenica", (1.08, 4.24, 1.22), (1.08, 4.24, 1.24), .1, INK, 12)
+    ball(r, "oczodol", -1.15, 4.35, .8, .74, VELVET, 16, sz=.45)
+    ball(r, "bialko", -1.12, 4.3, .98, .56, LINEN, 16, sz=.5)
+    rod(r, "teczowka", (-1.02, 4.15, 1.2), (-1.02, 4.13, 1.29), .26, AMBER, 16)
+    rod(r, "zrenica", (-1.02, 4.14, 1.29), (-1.02, 4.13, 1.31), .11, INK, 12)
     for k in SIDES:
-        ball(r, "policzek", k*2.35, 2.75, .8, .62, OCHRE, 14, sz=.5)
-        # Oczy: podkrążone, świecące źrenice patrzą w dół.
-        ball(r, "oczodol", k*1.15, 4.35, .8, .74, VELVET, 16, sz=.45)
-        ball(r, "bialko", k*1.12, 4.3, .98, .56, LINEN, 16, sz=.5)
-        rod(r, "teczowka", (k*1.02, 4.15, 1.2), (k*1.02, 4.13, 1.29), .26, AMBER, 16)
-        rod(r, "zrenica", (k*1.02, 4.14, 1.29), (k*1.02, 4.13, 1.31), .11, INK, 12)
         wire(r, [(k*(.5+.3*t), 5.02+.16*sin(t*.9)-.02*t, 1.02-.05*t) for t in range(5)], .1, INK, 7)
         for i in range(7):
             a = .15+i*.34
@@ -596,6 +939,7 @@ def run29_face(r):
             loft(r, "zab", [[(x-.17, y+.08, .5), (x+.17, y+.08, .5), (x+.17, y+.08, .9), (x-.17, y+.08, .9)], [(x-.03, y-.42, .66), (x+.03, y-.42, .66), (x+.03, y-.42, .74), (x-.03, y-.42, .74)]], LINEN)
         wire(r, [(k*1.68, .25, .75), (k*1.72, 1.2, .82), (k*1.7, 2.3, .85)], .14, VELVET, 8)
     wire(r, [(x*1.06, y+.06, .88) for x, y in mouth], .15, VELVET, 8)
+    wire(r, [(x*1.06, y+.06, 1.03) for x, y in mouth], .03, VIOLET, 5)
     ball(r, "nos", 0, 3.72, 1.15, .42, GOLD, 14)
     # Kapelusz z gwiazdami.
     form(r, "rondo", 0, .45, [(5.75, 2.5, .55, 0), (5.9, 2.5, .55, 0), (5.95, 1.6, .45, 0)], VELVET, 24)
@@ -642,6 +986,24 @@ def run29_ghost(r):
     ball(r, "usta", 0, 1.62, .44, .1, INK, 10, sy=1.5, sz=.5)
     wire(r, [(.12*cos(i*.9), .06+i*.022, .12*sin(i*.9)) for i in range(28)], .02, METAL, 5)
     form(r, "stopa", 0, 0, [(0, .3, .3, 0), (.05, .3, .3, 0), (.06, .05, .05, 0)], METAL, 14)
+
+
+@model(2600, (.5, .5, 1))
+def run29_ghost_rig(r):
+    # Projektor ducha, 0,46 m: kopuła z soczewką, trzy odchylone reflektory, zwój kabla i skrzynka sterownika.
+    form(r, "stopa", 0, 0, [(0, .36, .36, 0), (.05, .36, .36, 0), (.09, .27, .27, 0), (.22, .24, .24, 0), (.27, .17, .17, 0)], INK, 16)
+    ring(r, 0, .1, 0, .275, "y", .016, GREEN, 18)
+    form(r, "soczewka", 0, 0, [(.27, .13, .13, 0), (.32, .09, .09, 0), (.335, .01, .01, 0)], GREEN, 12)
+    for i in range(3):
+        a = tau*i/3+.5
+        c, q = cos(a), sin(a)
+        beam(r, "ramie", (.24*c, .1, .24*q), (.38*c, .3, .38*q), .04, .04, GOLD)
+        rod(r, "reflektor", (.37*c, .29, .37*q), (.3*c, .42, .3*q), .075, METAL, 12)
+        rod(r, "szklo", (.3*c, .42, .3*q), (.296*c, .428, .296*q), .06, GREEN, 12)
+    chunk(r, "sterownik", (-.5, .11, .12), (.2, .22, .3), (0, 20, 0), CREAM)
+    for i in range(3):
+        rod(r, "dioda", (-.42+.012*i, .16, .06+.06*i), (-.4+.012*i, .16, .06+.06*i), .016, (GREEN, AMBER, GREEN)[i], 6)
+    wire(r, [(-.42, .05, .1), (-.3, .02, .32), (0, .02, .42), (.3, .02, .36), (.46, .02, .08), (.4, .02, -.3), (.1, .02, -.46)], .018, INK, 5)
 
 
 @model(3000, (.5, .4, 1))
@@ -708,6 +1070,7 @@ def run29_coaster(r):
     for z in (-.55, .55):
         wire(r, [(x, y, z) for x, y in pts], .09, OCHRE, 5)
     wire(r, [(x, y-.32, 0) for x, y in pts], .13, CREAM, 5)
+    wire(r, [(x, y+.1, .55) for x, y in pts], .045, VIOLET, 4)
     for i, (x, y) in enumerate(pts):
         beam(r, "prog", (x, y-.12, -.75), (x, y-.12, .75), .12, .08, WALNUT)
         if i % 3 == 0:
@@ -742,8 +1105,10 @@ def run29_coaster_car(r):
         wire(r, [(k*(w*1.04+.01), y, z) for z, w, y in ((-1.15, .5, .85), (-.95, .6, .92), (.35, .62, .85), (.7, .56, .95), (1.0, .4, .8), (1.25, .12, .5))], .035, GOLD, 6)
         for i, m in enumerate((AMBER, VIOLET, AMBER)):
             beam(r, "warkocz", (k*.63, .5+.11*i, -1.0), (k*(.64-.02*i), .5+.11*i, .3), .02, .05, m)
-        for z in (-.75, .65):
-            rod(r, "kolo", (k*.5-.07, .16, z), (k*.5+.07, .16, z), .16, METAL, 12)
+        chunk(r, "sanie", (k*.46, .12, -.05), (.16, .24, 1.9), (0, 0, 0), INK)
+        beam(r, "cewka", (k*.55, .1, -.95), (k*.55, .1, .85), .03, .06, BLUE)
+        for z in (-.7, -.05, .6):
+            box(r, "klamra", k*.46, .2, z, .2, .1, .12, GOLD)
     prism(r, "gwiazda", star_pts(0, .62, .22), "z", 1.18, 1.27, AMBER)
 
 
@@ -794,10 +1159,12 @@ def queue_rail(half, arches):
         q = half-.07
         for x in (-q, q):
             rod(r, "slupek", (x, 0, 0), (x, 1.02, 0), .04, GOLD, 8)
-            ball(r, "galka", x, 1.07, 0, .06, OCHRE, 8)
+            form(r, "galka", x, 0, [(1.0, .055, .055, 0), (1.06, .055, .055, 0), (1.1, .03, .03, 0)], VELVET, 8)
+            ring(r, x, 1.035, 0, .056, "y", .012, VIOLET, 8)
             form(r, "stopka", x, 0, [(0, .07, .1, 0), (.03, .07, .1, 0), (.05, .04, .04, 0)], METAL, 10)
         rod(r, "porecz", (-q, .95, 0), (q, .95, 0), .032, CREAM, 8)
         rod(r, "dol", (-q, .18, 0), (q, .18, 0), .025, CREAM, 7)
+        beam(r, "listwa_led", (-q+.06, .912, 0), (q-.06, .912, 0), .026, .014, VIOLET)
         for x in arches:
             wire(r, [(x+.28*cos(a), .92-.38*sin(a), 0) for a in (pi*i/8 for i in range(9))], .02, VELVET, 5)
             rod(r, "pret", (x, .18, 0), (x, .54, 0), .018, VELVET, 5)
@@ -812,35 +1179,61 @@ for _n, _h, _a in (("run29_queue_rail", 1, (-.6, 0, .6)), ("run29_queue_rail_sho
 
 @model(5000, (.5, .1, 1))
 def run29_lamp(r):
-    # Latarnia parkowa 4,1 m: trzy kule i kometa.
+    # Latarnia parkowa 4,1 m po wymianie głowicy: trzy świecące jądra w obręczach jak orbity komety, na słupie głośnik z czujnikiem.
     form(r, "baza", 0, 0, [(0, .26, .26, 0), (.12, .26, .26, 0), (.2, .15, .15, 0), (.7, .1, .1, 0), (.78, .14, .14, 0), (.84, .07, .07, 0)], NAVY, 10)
     rod(r, "slup", (0, .8, 0), (0, 3.7, 0), .06, NAVY, 10)
     pts = [(.063*cos(i*.8), .9+i*.1, .063*sin(i*.8)) for i in range(29)]
     wire(r, pts, .018, GOLD, 4)
+    form(r, "modul", 0, 0, [(2.05, .07, .07, 0), (2.1, .12, .12, 0), (2.42, .12, .12, 0), (2.48, .07, .07, 0)], NAVY, 12)
+    for y, m in ((2.15, VIOLET), (2.37, GOLD)):
+        ring(r, 0, y, 0, .122, "y", .014, m, 14)
     for i in range(3):
         a = tau*i/3+.5
         c, s = cos(a), sin(a)
-        wire(r, [(0, 3.2, 0), (.25*c, 3.12, .25*s), (.5*c, 3.25, .5*s), (.52*c, 3.42, .52*s)], .03, GOLD, 6)
-        ball(r, "klosz", .52*c, 3.6, .52*s, .19, WHITE, 28, rows=16)
+        wire(r, [(0, 3.2, 0), (.25*c, 3.12, .25*s), (.5*c, 3.2, .5*s), (.54*c, 3.36, .54*s)], .03, GOLD, 6)
+        ball(r, "jadro", .54*c, 3.62, .54*s, .15, WHITE, 16, rows=10)
+        wire(r, [((.54+.25*cos(t))*c, 3.62+.25*sin(t), (.54+.25*cos(t))*s) for t in (tau*j/18 for j in range(19))], .02, GOLD, 5)
+        wire(r, [(.54*c+.25*cos(t), 3.62+.09*sin(t+a), .54*s+.25*sin(t)) for t in (tau*j/18 for j in range(19))], .011, VIOLET, 4)
     star(r, 0, 4.0, -.03, .03, .26, AMBER)
 
 
-@model(5000, (.5, .3, 1))
+@model(7500, (.45, .25, 1))
 def run29_cotton(r):
-    # Wózek z watą cukrową 1,7 × 1 m; kłęby na patykach, koło, daszek.
+    # Samojezdny wózek z watą cukrową 1,7 × 1 m: uśmiech z diod na froncie, ramię kręci watę nad misą, koła z silnikami.
     box(r, "skrzynia", 0, .72, 0, 1.6, .7, .9, ROUND, .03)
     box(r, "blat", 0, 1.1, 0, 1.76, .06, 1.02, WALNUT, .01)
-    for x in (-.5, .5):
+    box(r, "listwa_led", 0, 1.055, .505, 1.66, .025, .02, VIOLET)
+    for k in SIDES:
+        box(r, "naroznik", k*.79, .72, .42, .09, .74, .1, GOLD, .02)
         for z in (-.5, .5):
-            wire(r, ringpts(x, .32, z, .3, "z", 16), .035, GOLD, 6)
-            for i in range(4):
-                a = pi*i/4
-                rod(r, "szprycha", (x-.29*cos(a), .32-.29*sin(a), z), (x+.29*cos(a), .32+.29*sin(a), z), .014, GOLD, 5)
-    form(r, "misa", -.4, 0, [(1.13, .2, .2, 0), (1.3, .38, .38, 0), (1.34, .38, .38, 0), (1.3, .3, .3, 0), (1.18, .1, .1, 0)], METAL, 16)
-    ball(r, "klab", -.4, 1.42, 0, .22, VELVET, 10, sy=.6)
-    for i, (x, z, m) in enumerate(((.15, .28, VELVET), (.4, .1, CREAM), (.65, .28, VELVET), (.55, -.25, OCHRE), (.2, -.2, CREAM))):
-        rod(r, "patyk", (x, 1.12, z), (x, 1.5, z), .012, LINEN, 5)
-        for dx, dy, q in ((0, 1.66, .16), (.07, 1.76, .12), (-.06, 1.78, .12), (.01, 1.88, .09)):
+            x = k*.5
+            rod(r, "kolo", (x, .3, z-.06), (x, .3, z+.06), .3, INK, 18)
+            e = z+(.065 if z > 0 else -.065)
+            rod(r, "piasta", (x, .3, z), (x, .3, e), .2, INK, 14)
+            ring(r, x, .3, e, .17, "z", .018, VIOLET, 16)
+            rod(r, "oska", (x, .3, z), (x, .3, e*1.03), .05, GOLD, 8)
+    box(r, "ekran_rama", 0, .74, .455, 1.12, .54, .05, INK, .02)
+    flat(r, SMILE, 0, .74, .483, .98, .49)
+    for k in SIDES:
+        rod(r, "czujnik", (k*.66, .9, .45), (k*.66, .9, .5), .055, INK, 10)
+        rod(r, "soczewka", (k*.66, .9, .5), (k*.66, .9, .506), .032, BLUE, 8)
+    form(r, "misa", -.3, 0, [(1.13, .2, .2, 0), (1.3, .38, .38, 0), (1.34, .38, .38, 0), (1.3, .3, .3, 0), (1.18, .1, .1, 0)], METAL, 16)
+    ball(r, "klab", -.3, 1.36, 0, .22, VELVET, 10, sy=.5)
+    # Ramię: trzy człony z przegubami, w chwytaku patyk z gotową porcją.
+    arm = [(.62, 1.13, -.12), (.66, 1.72, -.22), (.12, 1.98, -.08), (-.22, 1.86, .04)]
+    form(r, "cokol", .62, -.12, [(1.12, .15, .15, 0), (1.2, .13, .13, 0), (1.24, .08, .08, 0)], INK, 12)
+    for (p, q), w in zip(zip(arm, arm[1:]), (.055, .045, .032)):
+        rod(r, "czlon", p, q, w, CREAM, 8)
+    for x, y, z in arm[1:3]:
+        joint(r, (x, y, z-.07), (x, y, z+.07), .075, AMBER)
+    for k in SIDES:
+        wire(r, [arm[3], (-.24+k*.035, 1.8, .04), (-.25+k*.02, 1.73, .04)], .012, INK, 5)
+    rod(r, "patyk", (-.24, 1.86, .04), (-.3, 1.4, .02), .012, LINEN, 5)
+    for i, (dx, y, q) in enumerate(((0, 1.62, .17), (.09, 1.52, .13), (-.1, 1.52, .13), (-.02, 1.74, .1))):
+        ball(r, "wata", -.27+dx, y, .03, q, (VELVET, CREAM)[i % 2], 8)
+    for x, z, m in ((.28, .3, CREAM), (.5, .28, OCHRE), (.05, -.34, VELVET)):
+        rod(r, "patyk", (x, 1.12, z), (x, 1.4, z), .012, LINEN, 5)
+        for dx, dy, q in ((0, 1.5, .13), (.06, 1.6, .1), (-.05, 1.62, .1)):
             ball(r, "wata", x+dx, dy, z, q, m, 8)
     for x in (-.8, .8):
         for z in (-.44, .44):
@@ -850,6 +1243,184 @@ def run29_cotton(r):
         x0, x1 = -.95+1.9*i/n, -.95+1.9*(i+1)/n
         for k in SIDES:
             loft(r, "daszek", [[(x0, y-d, z), (x1, y-d, z), (x1, y1-d, z1), (x0, y1-d, z1)] for d in (.03, 0) for y, z, y1, z1 in ((2.15, k*.62, 2.55, 0),)], (VELVET, CREAM)[i % 2])
+
+
+def bellows(r, pts, rad, mat=INK):
+    """Karbowany przegub maskotki: pierścienie co kilka centymetrów na giętkiej rurze."""
+    wire(r, pts, rad*.8, mat, 8)
+    for (ax, ay, az), (bx, by, bz) in zip(pts, pts[1:]):
+        for t in (.25, .75):
+            c = (ax+(bx-ax)*t, ay+(by-ay)*t, az+(bz-az)*t)
+            d = hypot(bx-ax, by-ay, bz-az) or 1
+            u = [(q-p)/d*.022 for p, q in zip((ax, ay, az), (bx, by, bz))]
+            rod(r, "karb", tuple(p-q for p, q in zip(c, u)), tuple(p+q for p, q in zip(c, u)), rad, mat, 10)
+
+
+def mitten(r, x, y, z, k, up):
+    ball(r, "rekawica", x, y, z, .12, CREAM, 12, rows=7)
+    for i in range(3):
+        a = (i-1)*.45
+        rod(r, "palec", (x+.05*sin(a), y+up*.06, z), (x+.17*sin(a), y+up*.2*cos(a), z), .042, CREAM, 8)
+    rod(r, "kciuk", (x-k*.06, y, z+.02), (x-k*.18, y+up*.05, z+.05), .036, CREAM, 8)
+    ring(r, x, y-up*.1, z, .085, "y", .03, GOLD, 12, 5)
+
+
+def star_antenna(r, x, y, z, tilt):
+    """Kometa na sprężystej antenie; `tilt` przechyla ją na bok."""
+    top = (x+tilt*.5, y+.34, z)
+    wire(r, [(x, y, z), (x+tilt*.12, y+.18, z), top], .018, GOLD, 5)
+    star(r, top[0], top[1]+.12, z-.03, z+.03, .16, AMBER)
+    for i, m in enumerate((VIOLET, VIOLET)):
+        wire(r, [(top[0]-.12-.1*t, top[1]+.13-.07*i+.03*t-.015*t*t, z) for t in range(4)], .014, m, 4)
+
+
+@model(6500, (.35, .15, 1))
+def run29_mascot(r):
+    # Kometek, robot-maskotka 2,1 m: ekran zamiast twarzy, macha do gości, których nie ma.
+    for k in SIDES:
+        form(r, "but", k*.24, .06, [(0, .17, .26, 0), (.1, .18, .27, 0), (.2, .13, .18, -.03), (.24, .1, .1, -.05)], OCHRE, 14)
+        bellows(r, [(k*.23, .22, 0), (k*.21, .4, 0), (k*.17, .58, 0)], .085)
+    form(r, "brzuch", 0, 0, [(.52, .2, .18, 0), (.6, .34, .3, 0), (.8, .4, .36, 0), (1.0, .36, .32, 0), (1.18, .24, .21, 0), (1.22, .12, .12, 0)], VELVET, 18)
+    ring(r, 0, .62, 0, .35, "y", .03, GOLD, 20, 5)
+    star(r, 0, .86, .3, .39, .2, AMBER)
+    for y in (1.04, 1.12):
+        rod(r, "guzik", (0, y, .28-.6*(y-1.04)), (0, y, .33-.6*(y-1.04)), .03, GOLD, 8)
+    ball(r, "glowa", 0, 1.58, 0, .42, CREAM, 18, sy=.94, sz=.92, rows=10)
+    chunk(r, "wizjer", (0, 1.58, .3), (.66, .42, .2), (0, 0, 0), INK)
+    flat(r, SMILE, 0, 1.58, .403, .6, .36)
+    for k in SIDES:
+        joint(r, (k*.37, 1.58, 0), (k*.45, 1.58, 0), .13, VIOLET, GOLD)
+        ball(r, "bark", k*.33, 1.08, 0, .1, GOLD, 10, rows=6)
+    star_antenna(r, 0, 1.94, 0, .1)
+    bellows(r, [(.36, 1.08, 0), (.56, 1.2, .04), (.66, 1.42, .06), (.68, 1.6, .06)], .066)
+    mitten(r, .69, 1.74, .06, 1, 1)
+    bellows(r, [(-.36, 1.06, 0), (-.5, .9, .05), (-.52, .74, .14)], .066)
+    mitten(r, -.53, .6, .18, -1, -1)
+
+
+@model(6500, (.5, .3, 1))
+def run29_mascot_broken(r):
+    # Drugi Kometek siedzi zepsuty 1,5 m: głowa na bok, otwarty brzuch, ręka leży obok, na ekranie krzyżyk.
+    for k in SIDES:
+        bellows(r, [(k*.18, .26, .1), (k*.27, .2, .42), (k*.32, .15, .68)], .085)
+        oval(r, "but", [(k*.33, .02, .8), (k*.34, .17, .8), (k*.35, .33, .78), (k*.35, .42, .76)], [(.14, .1), (.17, .12), (.16, .11), (.08, .06)], OCHRE, 12)
+    form(r, "brzuch", 0, -.05, [(0, .3, .28, 0), (.1, .38, .34, 0), (.34, .4, .36, 0), (.56, .36, .32, -.02), (.74, .24, .21, -.04), (.78, .12, .12, -.04)], VELVET, 18)
+    # Klapa serwisowa: wnęka z płytką, wyprute przewody.
+    chunk(r, "wneka", (0, .4, .27), (.42, .34, .1), (0, 0, 0), INK)
+    chunk(r, "klapa", (.36, .4, .42), (.03, .34, .34), (0, 24, 0), CREAM)
+    for i in range(3):
+        box(r, "plytka", -.11+.11*i, .47, .325, .08, .12, .02, (GREEN, INK, AMBER)[i])
+    for i, m in enumerate((VIOLET, GOLD, INK, AMBER)):
+        wire(r, [(-.14+.09*i, .32, .31), (-.16+.1*i, .2, .46), (-.2+.13*i, .03, .56+.05*(i % 2)), (-.24+.15*i, .02, .72)], .014, m, 5)
+    t = radians(-24)
+    c, q = cos(t), sin(t)
+
+    def tip(x, y, z):
+        return -.06+x*c-y*q, 1.1+x*q+y*c, .04+z
+    loft(r, "glowa", [[tip(max(.01, .42*sin(b))*cos(a), -.4*cos(b), max(.01, .39*sin(b))*sin(a)) for a in (tau*i/18 for i in range(18))] for b in (pi*j/10 for j in range(11))], CREAM)
+    loft(r, "wizjer", [[tip(u*.33, v*.21, z) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in (.2, .4)], INK)
+    display(r, OOPS, [tip(u*.3, v*.18, .404) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    for k in SIDES:
+        rod(r, "ucho", tip(k*.37, 0, 0), tip(k*.45, 0, 0), .13, GOLD, 12)
+        rod(r, "swiatlo", tip(k*.45, 0, 0), tip(k*.457, 0, 0), .08, INK if k > 0 else VIOLET, 10)
+    wire(r, [tip(0, .38, 0), tip(-.06, .52, .02), tip(-.24, .58, .06), tip(-.36, .5, .1)], .018, GOLD, 5)
+    sx, sy, sz = tip(-.42, .42, .1)
+    star(r, sx, sy, sz-.03, sz+.03, .16, AMBER)
+    bellows(r, [(-.34, .62, -.04), (-.52, .42, .04), (-.56, .2, .14)], .066)
+    mitten(r, -.57, .12, .2, -1, 1)
+    ball(r, "bark", .33, .62, -.05, .1, INK, 10, rows=6)
+    for i in range(3):
+        wire(r, [(.38, .62, -.05), (.46+.03*i, .6-.04*i, -.03+.03*i), (.5+.02*i, .48-.05*i, .0+.02*i)], .012, (AMBER, VIOLET, GOLD)[i], 4)
+    bellows(r, [(.62, .08, .1), (.76, .08, .3), (.78, .08, .5)], .066)
+    ball(r, "bark", .6, .1, .06, .09, GOLD, 10, rows=6)
+    ball(r, "rekawica", .78, .11, .62, .12, CREAM, 12, sy=.8, rows=7)
+    for i in range(3):
+        rod(r, "palec", (.74+.05*i, .1, .68), (.66+.12*i, .07, .82), .042, CREAM, 8)
+
+
+# ───────────── zaplecze techniczne i Kurogane ─────────────
+
+@model(3500, (.5, .1, 1))
+def run29_sentry(r):
+    # Słupek nadzoru Kurogane 4,3 m dostawiony do płotu: głowica z niebieskim okiem, kamera, antena, skrzynka i kabel.
+    box(r, "blok", 0, .16, 0, .56, .32, .46, INK, .03)
+    for x in (-.2, .2):
+        rod(r, "kotwa", (x, .3, .14), (x, .36, .14), .03, INK, 6)
+    prism(r, "maszt", [(-.12, .1), (.12, .1), (.08, -.1), (-.08, -.1)], "y", .3, 3.5, INK)
+    beam(r, "listwa_led", (0, 1.2, .105), (0, 2.7, .105), .025, .02, BLUE)
+    box(r, "skrzynka", 0, .84, .16, .3, .46, .14, INK, .02)
+    for i in range(3):
+        rod(r, "dioda", (-.08+.08*i, .98, .23), (-.08+.08*i, .98, .24), .018, (BLUE, BLUE, BLUE)[i], 6)
+    lettering(r, "KUROGANE", 0, .76, .232, .045, CREAM)
+    loft(r, "glowica", [[(sx*w, y, z0+d*sz) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for y, w, d, z0 in ((3.4, .14, .12, 0), (3.52, .24, .2, .02), (3.86, .27, .22, .04), (4.0, .2, .16, 0))], INK)
+    wire(r, [(-.262, 3.7, .06), (-.24, 3.7, .272), (.24, 3.7, .272), (.262, 3.7, .06)], .03, BLUE, 5)
+    box(r, "daszek", 0, 4.02, .02, .5, .04, .44, INK, .01)
+    rod(r, "antena", (.12, 4.0, -.06), (.12, 4.34, -.06), .012, INK, 5)
+    beam(r, "ramie", (0, 3.1, .06), (0, 3.02, .4), .06, .06, INK)
+    chunk(r, "kamera", (0, 2.98, .52), (.15, .14, .34), (18, 0, 0), CREAM)
+    rod(r, "obiektyw", (0, 2.92, .68), (0, 2.905, .72), .05, INK, 10)
+    rod(r, "soczewka", (0, 2.905, .72), (0, 2.903, .726), .032, BLUE, 8)
+    wire(r, [(.1, .62, .12), (.2, .4, .16), (.27, .1, .2), (.32, .02, .1), (.5, .02, -.1)], .02, INK, 5)
+
+
+@model(3500, (.5, .25, 1))
+def run29_charger(r):
+    # Stanowisko ładowania konia: pierścień indukcyjny r = 0,5 m, y 0…0,2, i słupek z ekranem oraz przewodem za ogonem (−Z).
+    form(r, "podest", 0, 0, [(0, .52, .52, 0), (.13, .52, .52, 0), (.2, .46, .46, 0)], INK, 20)
+    ring(r, 0, .08, 0, .522, "y", .022, VIOLET, 24)
+    ring(r, 0, .2, 0, .3, "y", .012, AMBER, 20)
+    for i in range(6):
+        a = tau*(i+.5)/6
+        box(r, "klamra", .47*cos(a), .16, .47*sin(a), .09, .06, .09, GOLD, .01)
+    prism(r, "slupek", [(-.17, -.6), (.17, -.6), (.13, -.82), (-.13, -.82)], "y", 0, 1.5, INK)
+    prism(r, "czolo", [(-.13, -.6), (.13, -.6), (.12, -.575), (-.12, -.575)], "y", .5, 1.42, CREAM)
+    for i in range(6):
+        box(r, "poziom", 0, .62+.085*i, -.572, .16, .05, .012, GREEN if i < 4 else INK)
+    ring(r, 0, 1.27, -.572, .075, "z", .013, VIOLET, 14)
+    wire(r, [(.15, 1.1, -.7), (.36, .92, -.62), (.4, .5, -.5), (.3, .24, -.36), (.16, .21, -.2)], .026, INK, 6)
+    box(r, "daszek", 0, 1.52, -.71, .42, .04, .3, GOLD, .01)
+
+
+@model(5000, (.45, .25, 1))
+def run29_battery(r):
+    # Bank baterii 2,4 × 2,1 × 0,86 m, przód +Z: dwanaście modułów ze wskaźnikami, szyny prądowe i zadaszenie.
+    box(r, "rama", 0, .1, 0, 2.4, .2, .86, METAL, .02)
+    box(r, "tyl", 0, 1.05, -.38, 2.36, 1.8, .06, INK)
+    for x in (-1.17, -.39, .39, 1.17):
+        box(r, "slupek", x, 1.05, .0, .07, 1.8, .82, INK)
+    for c in range(3):
+        for j in range(4):
+            x, y = (c-1)*.78, .4+j*.43
+            box(r, "modul", x, y, .02, .66, .37, .72, (CREAM, OCHRE)[(c*2+j) % 5 == 3], .03)
+            box(r, "panel", x-.06, y+.03, .385, .4, .2, .02, INK, .008)
+            level = (4, 3, 4, 2, 4, 1, 3, 4, 4, 2, 4, 3)[c*4+j]
+            for i in range(4):
+                box(r, "wskaznik", x-.2+.095*i, y+.03, .4, .07, .13, .014, (AMBER if level < 3 else GREEN) if i < level else METAL)
+            chunk(r, "uchwyt", (x+.24, y, .41), (.05, .22, .05), (0, 0, 0), INK)
+    for i, m in enumerate((AMBER, VIOLET, BLUE)):
+        wire(r, [(-1.0+.78*i, 1.86, .1+.08*i), (-.9+.78*i, 1.94, .1+.08*i), (1.0, 1.94-.03*i, -.1+.12*i), (1.27, 1.7, -.1+.12*i), (1.28, .1, -.1+.12*i)], .03, INK, 6)
+        ring(r, -1.0+.78*i, 1.89, .1+.08*i, .05, "y", .014, m, 10)
+    loft(r, "zadaszenie", [[(x, 2.02+.12*(z+.5)-d, z) for x, z in ((-1.3, -.5), (1.3, -.5), (1.3, .56), (-1.3, .56))] for d in (.05, 0)], INK)
+    chunk(r, "tabliczka", (.72, .1, .436), (.6, .13, .01), (0, 0, 0), OCHRE)
+    lettering(r, "PARK MA ŻYĆ", .72, .075, .444, .055, INK)
+
+
+@model(2200, (.5, -.1, 1))
+def run29_parasol(r):
+    # Parasol strefy jedzenia r = 1,4 m, 1,0…2,95 m: osiem klinów, pierścień świetlny pod spodem, panel słoneczny na szczycie.
+    rod(r, "maszt", (0, .9, 0), (0, 2.85, 0), .03, GOLD, 8)
+    n = 8
+    for i in range(n):
+        a0, a1, c = tau*i/n, tau*(i+1)/n, tau*(i+.5)/n
+        m = (VELVET, CREAM)[i % 2]
+        for (q0, y0), (q1, y1) in zip([(1.4, 2.36), (.75, 2.66)], [(.75, 2.66), (.1, 2.84)]):
+            quad = [(q0*cos(a0), y0, q0*sin(a0)), (q0*cos(a1), y0, q0*sin(a1)), (q1*cos(a1), y1, q1*sin(a1)), (q1*cos(a0), y1, q1*sin(a0))]
+            loft(r, "klin", [[(x, y-.03, z) for x, y, z in quad], quad], m)
+        loft(r, "falbana", [[(q*1.4*cos(a0), 2.35, q*1.4*sin(a0)), (q*1.4*cos(a1), 2.35, q*1.4*sin(a1)), (q*1.36*cos(c), 2.2, q*1.36*sin(c))] for q in (.985, 1.0)], m)
+        rod(r, "zebro", (.05*cos(a0), 2.5, .05*sin(a0)), (1.36*cos(a0), 2.33, 1.36*sin(a0)), .014, GOLD, 5)
+    ring(r, 0, 2.4, 0, .62, "y", .026, WHITE, 24, 6)
+    form(r, "zwornik", 0, 0, [(2.8, .16, .16, 0), (2.86, .2, .2, 0), (2.9, .06, .06, 0)], INK, 8)
+    ball(r, "kula", 0, 2.94, 0, .05, AMBER, 8)
 
 
 @model(2600, (.4, .15, 1))
@@ -929,6 +1500,14 @@ def run29_control(r):
     for x in (.25, .5):
         rod(r, "dzwignia", (x, 1.05, .62), (x, 1.4, .5), .022, METAL, 6)
         ball(r, "galka", x, 1.43, .49, .05, OCHRE, 8)
+    for x, m in ((-.42, VIOLET), (.42, BLUE)):
+        chunk(r, "monitor", (x, 1.62, .66), (.6, .38, .04), (-8, 0, 0), INK)
+        for i in range(5):
+            chunk(r, "wykres", (x-.2+.1*i, 1.52+.02*(i*3 % 4), .632), (.06, .1+.04*(i*3 % 4), .012), (-8, 0, 0), m)
+        rod(r, "wysiegnik", (x, 1.05, .74), (x, 1.5, .7), .02, METAL, 6)
+    rod(r, "maszt", (.7, 2.6, -.7), (.7, 3.35, -.7), .025, METAL, 6)
+    form(r, "czujka", .7, -.7, [(3.3, .1, .1, 0), (3.36, .14, .14, 0), (3.5, .14, .14, 0), (3.56, .08, .08, 0)], INK, 12)
+    wire(r, ringpts(.7, 3.43, -.7, .142, n=14), .02, VIOLET, 4)
     rod(r, "lampa", (0, 2.3, 0), (0, 2.36, 0), .25, WHITE, 12)
 
 
@@ -954,6 +1533,17 @@ def facade(kind):
             prism(r, "wneka", [(-.95, .7), (.95, .7), (.95, 2.4)]+[(.95*cos(a), 2.4+.8*sin(a)) for a in (pi*i/12 for i in range(1, 12))]+[(-.95, 2.4)], "z", .06, .09, STRIPES)
             wire(r, [(-.95, .7, .1), (-.95, 2.4, .1)]+[(-.95*cos(a), 2.4+.8*sin(a), .1) for a in (pi*i/12 for i in range(1, 12))]+[(.95, 2.4, .1), (.95, .7, .1)], .04, GOLD, 6)
             star(r, 0, 1.85, .09, .13, .5, OCHRE)
+        else:
+            # Skrzynka zasilania dołożona po latach: peszel wzdłuż desek i trzy diody.
+            box(r, "skrzynka", .72, 1.55, .12, .46, .66, .14, METAL, .02)
+            box(r, "okienko", .72, 1.68, .195, .3, .16, .012, INK)
+            for i, m in enumerate((AMBER, AMBER, AMBER)):
+                rod(r, "dioda", (.62+.1*i, 1.68, .2), (.62+.1*i, 1.68, .207), .025, m, 6)
+            for i in range(3):
+                x = .6+.12*i
+                wire(r, [(x, 1.88, .11), (x, 2.5+.16*i, .1), (x-.12, 2.62+.16*i, .1), (-1.4, 2.62+.16*i, .1)], .022, INK, 5)
+            for x in (-1.0, -.3):
+                box(r, "obejma", x, 2.78, .1, .07, .44, .05, METAL)
     return build
 
 

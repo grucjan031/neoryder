@@ -195,6 +195,10 @@ function fenceLow(k, m, axis, at, a, b, y = 0) {
     hidden,
   );
 }
+/** Hologram widoczny z obu stron: dwie płaszczyzny tyłem do siebie; stożek projektora schodzi `h` poniżej środka. */
+function holo(k, texture, x, y, z, w, h, yaw) {
+  for (const turn of [0, PI]) k.holo(texture, x, y, z, w, h, yaw + turn);
+}
 /** Dekoracja z własną bryłą ciała: `size` pełnej wysokości, żeby nie dało się na nią wejść. */
 const barrier = (k, x0, x1, z0, z1, top) =>
   k.solid(R(x0, x1, z0, z1), 0, top, 'metal', hidden);
@@ -423,6 +427,7 @@ function entrance(k, m) {
   }
   box(k, 0, 6.1, 21, 8.8, 1.9, 0.9, 'metal', hidden);
   k.neon('run29_sign_kometa', 0, 6.02, 21.5, 4.3, 2.15, 0, '#ffffff', 0.08);
+  holo(k, 'run29_holo_comet', 0, 8.7, 21, 4, 4, 0);
   // Bramka: niska granica powyżej łuku, żeby nie chodzić po konstrukcji.
   m.edge('x', 21, -7, 7, 7.2, SKY);
   fence(k, m, 'x', 21, -13, -7, 0, { sky: false });
@@ -441,11 +446,15 @@ function entrance(k, m) {
     [2.4, 22.3, 26.3],
   ])
     fenceLow(k, m, 'z', x, a, b, 0);
+  // Bilety zastąpiły opaski: czytniki na końcach kolejki, dalej przy każdej atrakcji.
+  for (const x of [-2.4, 2.4]) m.put('run29_reader', x, 26.62, 0);
+  // Kometek macha do gości za bramą; drugi, zepsuty, siedzi w strefie jedzenia.
+  m.put('run29_mascot', -3.2, 18.3, 0.25);
   m.put('run29_bin', -9.8, 22.1, 0.2);
   m.put('run29_bin', 4.4, 28.6, PI);
   m.put('mall_bench', -10.6, 28.9, PI);
-  m.put('kz_barrels', 11.6, 28.6, 0.4);
-  m.put('trm_pallet_wrapped', 9.8, 28.8, 0.2);
+  m.put('kz_barrels', 11.6, 28.98, 0.4);
+  m.put('trm_pallet_wrapped', 9.8, 29.05, 0.2);
   m.put('trm_crate_long', -5.4, 28.7, 0.1);
   // Tablica z planem parku i przejęciem terenu.
   board(k, m, 10.2, 22.0, 'run29_map', 2.4, 1.8, 0);
@@ -524,6 +533,13 @@ function alley(k, m) {
     [-13.55, 13.1],
   ])
     box(k, x, 3.4, z, 0.08, 1.1, 0.08, WALNUT, still);
+  // Holograficzne cele nad projektorami, przed kaczkami z blachy.
+  for (const [x, z, yaw] of [
+    [-29.5, 24.4, Q],
+    [-12.3, 11.9, -Q],
+  ])
+    for (const u of [-1.15, 1.15])
+      k.holo('run29_holo_duck', x, 1.96, z + u, 0.95, 0.95, yaw);
   // Wóz Zenobii: wróżka od dawna wiedziała, że park zamkną.
   m.put('run29_wagon', -19.4, 27.9, PI);
   board(k, m, -23.2, 27.6, 'run29_fortune', 1.2, 1.6, PI - 0.3);
@@ -638,10 +654,12 @@ function carousel(k, m) {
     axis: 'y',
     periodS: -24,
     riders: [
-      ['run29_horse_a', 6, 4.75, 0],
-      ['run29_horse_b', 6, 4.75, 0.5236],
+      // Co drugi koń po wymianie: rumaki-szkielety, a wewnątrz konie w połowie modernizacji.
+      ['run29_horse_mech', 6, 4.75, 0],
+      ['run29_horse_b', 3, 4.75, 0.5236],
+      ['run29_horse_a', 3, 4.75, 1.5708],
       ['run29_horse_c', 4, 3.1, 0.3],
-      ['run29_horse_a', 4, 3.1, 1.0854],
+      ['run29_horse_half', 4, 3.1, 1.0854],
     ].map(([model, count, radiusM, phaseRad]) => ({
       model,
       count,
@@ -678,6 +696,7 @@ function carousel(k, m) {
   lit(k, x, 3.4, z + 8.6, COLOR.amber, 26, 12, 'mid', { priority: 5 });
   lit(k, x - 7.4, 3.4, z - 2, COLOR.violet, 22, 12, 'mid');
   lit(k, x + 7.4, 3.4, z - 2, WARM, 22, 12, 'mid');
+  m.put('run29_reader', 1.5, 13.9, 0);
   m.put('run29_control', 9.6, 14.6, -2.2);
   m.put('mall_bench', -9.2, 6.6, Q);
   m.put('mall_bench', 9.6, 5, -Q);
@@ -830,6 +849,8 @@ function bumperCars(k, m) {
   m.print('run29_mural', 31.02, 2.5, 16, 3.6, 2.4, -Q);
   box(k, 31.12, 2.4, 10.5, 0.12, 4, 17, NAVY, still);
   box(k, 31.04, 0.95, 10.5, 0.08, 0.5, 17, STRIPES, still);
+  k.deco('run29_scoreboard', 31.04, 1.3, 10.5, -Q);
+  m.put('run29_reader', 12.7, 8.7, -Q);
   for (const [x, z, c, p] of [
     [18.4, 6.4, COLOR.violet, 24],
     [26.6, 6.4, COLOR.amber, 24],
@@ -861,6 +882,7 @@ function foodCourt(k, m) {
   k.deco('city_lantern_string', 20, 4.1, 27.2, 0);
   for (const x of [15, 25]) post(k, x, 27.2 + (x === 15 ? 0 : 0));
   m.put('run29_bin', 20.4, 29, PI);
+  m.put('run29_mascot_broken', 22.15, 28.9, PI + 0.25);
   m.put('trm_crate_long', 20.4, 21.6, 0.2);
   m.put('kz_barrels', 14.6, 21.6, 0.5);
   m.put('city_dumpster', 30.2, 21.8, -Q);
@@ -868,24 +890,11 @@ function foodCourt(k, m) {
   lit(k, 28, 2.6, 25.4, WARM, 16, 8, 'east');
   k.deco('run24_debris', 19.6, 0.012, 24.4, 1.4);
 }
-/** Stolik pod pasiastym parasolem z czterema stołkami. */
+/** Stolik pod parasolem ze świetlną obręczą i trzema stołkami. */
 function parasol(k, m, x, z) {
   m.put('dc_cocktail_table', x, z);
-  box(k, x, 1.7, z, 0.06, 1.8, 0.06, CREAM, still);
-  for (const [r, y] of [
-    [1.35, 2.42],
-    [1.0, 2.54],
-    [0.6, 2.66],
-    [0.2, 2.78],
-  ])
-    for (const yaw of [0, PI / 4])
-      k.arena.block({
-        size: vec(r * 2, 0.12, r * 2),
-        position: vec(x, y + (yaw ? 0.004 : 0), z),
-        rotation: vec(0, yaw, 0),
-        material: yaw ? 'blk_violet' : CREAM,
-        ...still,
-      });
+  k.deco('run29_parasol', x, 0, z, x);
+  box(k, x, 2.6, z, 2.3, 0.5, 2.3, 'metal', hidden);
   for (const a of [0.4, 2.2, 4.1])
     m.put('dc_bar_stool', x + Math.cos(a), z + Math.sin(a), a);
 }
@@ -965,6 +974,7 @@ function wheel(k, m) {
     );
   fenceLow(k, m, 'x', -7.7, x - 3.6, x + 3.6, DECK);
   m.put('run29_control', x + 2.2, -9.3, -Q, DECK);
+  m.put('run29_reader', x - 4.6, -7.4, 0);
   lit(k, x, 3.8, z + 3.4, COLOR.amber, 28, 12, 'wheel', { priority: 4 });
   lit(k, x - 7, 3.4, z - 4, COLOR.violet, 20, 11, 'wheel');
   lit(k, x + 6, 3.4, z - 5, COLOR.blue, 18, 11, 'wheel');
@@ -1016,10 +1026,13 @@ function tunnel(k, m) {
     m.against(id, side, along, 'run29_coffin', { gap: 0.06 });
   for (const [x, z, yaw] of [
     [-25.8, -9.3, PI],
-    [-30.1, -12.9, 1.2],
     [-19.2, -21.6, -0.8],
-  ])
-    m.put('run29_ghost', x, z, yaw);
+  ]) {
+    m.put('run29_ghost_rig', x, z, yaw);
+    k.holo('run29_holo_ghost', x, 1.62, z, 1.35, 1.8, yaw);
+  }
+  // Ostatni duch na sprężynie, którego jeszcze nie wymienili.
+  m.put('run29_ghost', -30.1, -12.9, 1.2);
   for (const [x, z, yaw] of [
     [-24, -14.4, 0.1],
     [-23.6, -16.6, 0],
@@ -1116,7 +1129,6 @@ function mirrors(k, m) {
   for (const [side, along] of [
     ['w', -14.6],
     ['e', -16.6],
-    ['n', -13.4],
   ])
     m.art('mirrors', side, along, 1.9, 'run29_fortune', 1.05, 1.4, {
       frame: GOLD,
@@ -1138,6 +1150,9 @@ function mirrors(k, m) {
     glass(px, 1.75, pz, yaw, 1.12, 2.32);
   }
   k.setPieces.push(...groups);
+  // Szafka Zenobii nad przyciskiem wróżby.
+  k.deco('run29_zenobia', -13.4, 1.24, -22.82, 0);
+  box(k, -13.4, 2.1, -22.58, 1.2, 1.7, 0.5, 'metal', hidden);
   for (const [x, z, c, p] of [
     [-13.6, -11.8, COLOR.violet, 20],
     [-12, -16.2, COLOR.blue, 20],
@@ -1161,13 +1176,13 @@ function workshop(k, m) {
   m.against('shop', 's', 9.4, 'brk_lockers', { gap: 0.05 });
   m.against('shop', 's', 6.4, 'kz_parts_shelf', { gap: 0.05 });
   m.hang('shop', 'n', 6.6, 1, 'kz_tool_wall', { gap: 0.03 });
-  m.put('run29_horse_a', 4.4, -25.2, 0.7, 0.2, 0.8);
-  m.put('run29_horse_c', 6.4, -26.4, -0.5, 0.2, 0.8);
-  for (const [x, z] of [
-    [4.4, -25.2],
-    [6.4, -26.4],
+  // Konie w serwisie stoją na ładowarkach: jeden w połowie wymieniony, drugi już cały mechaniczny.
+  for (const [model, x, z, yaw] of [
+    ['run29_horse_half', 4.4, -25.2, 0.7],
+    ['run29_horse_mech', 6.4, -26.4, -0.5],
   ]) {
-    k.solid(R(x - 0.45, x + 0.45, z - 0.45, z + 0.45), 0, 0.2, WALNUT, still);
+    m.put(model, x, z, yaw, 0.2, 0.8);
+    m.put('run29_charger', x, z, yaw + Q);
   }
   m.put('run29_bumper_c', -1.6, -25.4, 0.8);
   m.put('trm_tool_cart', 0.4, -26.6, 0.3);
@@ -1301,6 +1316,9 @@ function roofs(k, m) {
   m.put('bw_targ_crate_stack', -11.4, -14, 0.2, UP);
   m.put('run29_photo', -23.6, -22.3, 0.15, UP);
   m.print('run29_mural', -23.6 + 0.0075, UP + 0.78, -22.25, 2.2, 1.2, 0.15);
+  // Dron nadzoru Kurogane wisi nad stacją ładowania pożyczoną z warsztatu koni.
+  m.put('run29_charger', -16.6, -18.9, 0.35, UP);
+  m.put('pr_drone', -16.6, -18.9, 0.35, UP + 2);
   // Peron kolejki: tor, wagon, pasiasty dach na kolumnach.
   for (let x = -3.6; x < 12; x += 1) {
     k.deco('run29_rail', x, UP, -26.5, 0);
@@ -1394,7 +1412,7 @@ function yards(k, m) {
   m.put('run29_gondola_13', -11, -27.4, 0.5);
   board(k, m, -8.7, -28.9, 'run29_notice', 0.9, 1.2, -0.4);
   m.put('cave_generator', -16.4, -28.8, 0);
-  m.put('kz_generator', -19.4, -28.9, 0);
+  m.put('run29_battery', -19.2, -28.9, 0);
   m.put('port_container_20_ochre', -27.8, -28.2, 0);
   m.put('kz_barrels', -23.4, -28.8, 0.3);
   m.put('trm_pallet_wrapped', -30, -25, 0.2);
@@ -1404,6 +1422,7 @@ function yards(k, m) {
   lit(k, -17, 2.4, -27.2, COLOR.green, 14, 8, 'north');
   k.fx('smoke', -16.4, 2.1, -28.8, 0.5);
   k.deco('run24_debris', -13.6, 0.012, -26.4, 0.4);
+  security(k, m);
   // Zaplecze młyna przed wyjściem.
   m.put('trm_crate_long', 16.4, -28.6, 0.1);
   m.put('city_dumpster', 19.6, -29, 0);
@@ -1412,6 +1431,26 @@ function yards(k, m) {
   m.put('kz_barrels', 29.6, -28.2, 0.2);
   lit(k, EXIT_X, 3.4, -27.6, COLOR.green, 18, 9, 'wheel');
   lamp(k, 21, -26.4, 'wheel');
+}
+
+/** Nadzór przejętego terenu: słupki czujników przy płocie i dron rozglądający się między karuzelą a budami. */
+function security(k, m) {
+  for (const [x, z, yaw] of [
+    [-30.94, 11.2, Q],
+    [-30.94, 4.2, Q],
+    [-14.4, 29.44, PI],
+    [18.9, 29.44, PI],
+    [30.94, 0.2, -Q],
+    [30.94, -17.2, -Q],
+  ])
+    m.put('run29_sentry', x, z, yaw);
+  k.setPieces.push({
+    kind: 'spinner',
+    model: 'pr_drone',
+    position: vec(-8.4, 6.3, 13.4),
+    axis: 'y',
+    periodS: 26,
+  });
 }
 
 /* ───────────── mechanizmy ───────────── */
