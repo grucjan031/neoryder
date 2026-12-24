@@ -9,7 +9,7 @@
   "change": "{before} → {after}",
   "state": {
     "poor": "not enough NOX",
-    "locked": "from level {n}",
+    "locked": "from lvl {n}",
     "available": "{n} NOX",
     "owned": "level {n} of 3",
     "maxed": "mastered"
@@ -39,7 +39,7 @@
     "lockLevel": "Come back at level {n}.",
     "lockNox": "You need {n} more NOX.",
     "buy": "Buy spell",
-    "upgrade": "Upgrade to level {n}",
+    "upgrade": "Upgrade to {n}",
     "try": "Try it",
     "tryLabel": "Try {name} at level {n}"
   },
@@ -50,7 +50,7 @@
     "buy": "Buy",
     "upgrade": "Upgrade",
     "cancel": "Cancel",
-    "tryTitle": "Head out to the range?",
+    "tryTitle": "Go to the practice room?",
     "tryMessage": "You'll try {name} at level {n}. Then you'll come back here with your loadout unchanged.",
     "try": "Try it"
   },

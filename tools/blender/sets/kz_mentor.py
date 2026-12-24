@@ -80,7 +80,7 @@ def mentor_bench(r):
     slab(r, "felt", -.5, .752, .27, .62, .004, .24, .01, FABRIC)
     rod(r, "file", (-.68, .766, .3), (-.42, .766, .24), .011, STEEL, 6)
     rod(r, "grip", (-.42, .766, .24), (-.31, .766, .215), .017, WOOD, 8)
-    # Podstawa w łuku z suknem i siedemnaście widelców od basu do dyszkantu; czternasty jest pęknięty.
+    # Podstawa w łuku z suknem i siedemnaście gniazd, od basu do dyszkantu.
     n = 17
     pos = lambda i: (-.86+i*1.72/(n-1), -.17-.1*cos((i/(n-1)-.5)*pi))
     front = [(x, z+.052) for x, z in map(pos, range(n))]
@@ -89,15 +89,8 @@ def mentor_bench(r):
     prism(r, "cloth", [(x, z-.012) for x, z in front]+[(x, z+.012) for x, z in back][::-1], "y", .955, .961, VIOLET)
     for i in range(n):
         x, z = pos(i)
-        h = .44*(.95**i)
-        m = (STEEL, ALLOY, BRASS)[(i*2) % 3]
+        # Same widelce rysuje gra (`hubMentorView.ts`): jaśnieją te, których spelle gracz już zna.
         rod(r, "socket", (x, .955, z), (x, .972, z), .0125, BRASS, 8)
-        if i == 13:
-            # Został sam trzonek z jednym ramieniem, owinięty nitką.
-            rod(r, "stub", (x, .96, z), (x, 1.03, z), .0045, RUST, 6)
-            wire(r, [(x, 1.03, z), (x-.012, 1.045, z), (x-.016, 1.09, z)], .0042, RUST, 5)
-        else:
-            fork(r, x, .96, z, h, m, turn=rng.uniform(-.3, .3))
         box(r, "tag", x, .925, z+.0535, .034, .02, .003, PAPER)
     # Przód blatu: nuty, młotek z kauczukową główką, lupa, ścierka, ogryzek ołówka.
     sheet(r, -.05, .9005, .17, .3, .22, .16, rng)

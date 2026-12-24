@@ -5,11 +5,7 @@ import uiText from '../../data/ui/ui.pl.json';
 import { powerDefinitions } from '../../combat/powers/definitions';
 import type { PowerLevel } from '../../combat/powers/powerSchema';
 import { playUiSound } from '../../audio/uiSounds';
-import {
-  mentorComment,
-  mentorStage,
-  mentorTexts,
-} from '../../world/hubMentor';
+import { mentorComment, mentorStage, mentorTexts } from '../../world/hubMentor';
 import type { MentorMoment } from '../../world/hubMentor';
 import { uiButton } from '../components/button';
 import { bindUiFeedback } from '../components/feedback';
@@ -135,10 +131,10 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
     }
     const level = (owned + 1) as PowerLevel;
     const confirmed = await uiConfirm({
-      title: format(
-        owned ? text.confirm.upgradeTitle : text.confirm.buyTitle,
-        { name, n: roman(level) },
-      ),
+      title: format(owned ? text.confirm.upgradeTitle : text.confirm.buyTitle, {
+        name,
+        n: roman(level),
+      }),
       message: format(text.confirm.message, {
         cost: nox(next.price),
         left: number(manager.state.data - next.price),
@@ -199,7 +195,7 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
     });
     if (!confirmed || disposed) return;
     ctx.navigate(
-      `?${new URLSearchParams({ scene: 'range', spell: id, level: String(level) })}`,
+      `?${new URLSearchParams({ scene: 'spell-test', trial: '1', spell: id, level: String(level) })}`,
     );
   }
 
@@ -319,8 +315,7 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
         ? now
         : format(text.change, { before: number(before), after: now }),
     );
-    if (before !== null)
-      dd.dataset.trend = value < before ? 'better' : 'worse';
+    if (before !== null) dd.dataset.trend = value < before ? 'better' : 'worse';
     row.append(dd);
     return row;
   }
@@ -345,9 +340,7 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
     );
     const body = el('p', 'mentor__level-text');
     for (const part of highlightNumbers(card.description))
-      body.append(
-        part.strong ? el('strong', undefined, part.text) : part.text,
-      );
+      body.append(part.strong ? el('strong', undefined, part.text) : part.text);
     const facts = el('dl', 'mentor__facts');
     facts.append(
       fact(text.energy, card.cost, card.costBefore, (v) => v),
@@ -426,11 +419,7 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
     const title = el('h2', 'mentor__name ui-heading', tile.name);
     info.append(
       title,
-      el(
-        'p',
-        'mentor__summary',
-        powerDefinitions.get(tile.id)!.summary ?? '',
-      ),
+      el('p', 'mentor__summary', powerDefinitions.get(tile.id)!.summary ?? ''),
       renderSlots(tile),
     );
     hero.append(art, info);

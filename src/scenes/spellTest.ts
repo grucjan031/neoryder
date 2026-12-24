@@ -1,12 +1,15 @@
 import { z } from 'zod';
 import { HemisphereLight } from 'three';
 import type { Scene as ThreeScene } from 'three';
+import { withoutAction } from '../allies/squadPresenter';
 import type { GameContext } from '../core/context';
 import type { Action, InputSnapshot } from '../core/input';
 import { PowerBase } from '../combat/powers/power';
 import { powerDefinitions } from '../combat/powers/registry';
 import raw from '../data/scenes/spellTest.json';
 import labels from '../data/ui/spellTest.pl.json';
+import { setInputHint } from '../ui/inputGlyphs';
+import { createPowerIcon } from '../ui/powerIcon';
 import { loadRoom } from '../world/roomSchema';
 import { roomTestRun } from './roomTest';
 import { RoomScene } from './roomScene';
@@ -26,12 +29,23 @@ const config = z
     /** Mnożnik zdrowia manekinów. */
     dummyHealth: z.number().positive(),
     demoPeriodS: z.number().positive(),
+    /** Po ilu sekundach od pokonania wszystkich w próbie wracają przeciwnicy. */
+    trialRefillS: z.number().positive(),
   })
   .parse(raw);
 const FOES = ['dummies', 'live', 'crowd', 'boss', 'none'] as const;
 type Foes = (typeof FOES)[number];
 const LEVELS = [1, 2, 3] as const;
 type Level = (typeof LEVELS)[number];
+
+/** Spelle, których sens widać dopiero, gdy ktoś strzela. */
+const DEFENSIVE: ReadonlySet<string> = new Set([
+  'heal',
+  'barrier',
+  'spectralArmor',
+  'timeRewind',
+  'phaseStep',
+]);
 
 const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -48,7 +62,10 @@ export class SpellTest extends RoomScene {
   private demo = false;
   private demoS = 0;
   private castQueued = false;
+  private refillS = 0;
   private panel?: HTMLElement;
+  /** Próba ze sklepu Seweryna: opis dla gracza zamiast narzędzi testera. */
+  private readonly trial: boolean;
   private readonly cleanup: (() => void)[] = [];
 
   constructor(
@@ -80,8 +97,11 @@ export class SpellTest extends RoomScene {
     );
     this.index = Math.max(0, this.ids.indexOf(first));
     this.level = level;
+    this.trial = params.get('trial') === '1';
     const foes = params.get('foes');
-    this.foes = FOES.find((entry) => entry === foes) ?? 'dummies';
+    this.foes =
+      FOES.find((entry) => entry === foes) ??
+      (this.trial && DEFENSIVE.has(this.spell) ? 'live' : 'dummies');
     this.demo = params.get('demo') === '1';
   }
 
@@ -144,9 +164,15 @@ export class SpellTest extends RoomScene {
     if (typeof document === 'undefined') return;
     this.panel = document.createElement('aside');
     this.panel.dataset.testid = 'spell-test';
-    this.panel.style.cssText =
-      'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;max-width:46rem;padding:10px 16px;background:rgb(9 11 17 / 78%);color:#f1ecf5;font:14px/1.45 system-ui,sans-serif;text-align:center;border-radius:6px;pointer-events:none';
+    if (this.trial) this.panel.className = 'spell-trial';
+    else
+      this.panel.style.cssText =
+        'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;max-width:46rem;padding:10px 16px;background:rgb(9 11 17 / 78%);color:#f1ecf5;font:14px/1.45 system-ui,sans-serif;text-align:center;border-radius:6px;pointer-events:none';
     document.body.append(this.panel);
+    if (this.trial) {
+      this.describe();
+      return;
+    }
     const onKey = (event: KeyboardEvent) => {
       const step = { PageUp: -1, PageDown: 1 }[event.code];
       if (step !== undefined)
@@ -181,6 +207,30 @@ export class SpellTest extends RoomScene {
       node.textContent = text;
       return node;
     };
+    if (this.trial) {
+      const pips = line('span', '');
+      pips.className = 'spell-trial__pips';
+      for (const level of LEVELS) {
+        const pip = document.createElement('i');
+        pip.toggleAttribute('data-on', level <= this.level);
+        pips.append(pip);
+      }
+      const art = createPowerIcon(this.spell, 'spell-trial__art');
+      const head = document.createElement('header');
+      head.append(line('strong', this.title()), pips);
+      const text = document.createElement('div');
+      text.append(
+        head,
+        line(
+          'p',
+          def.levels?.[this.level - 1]?.description || def.summary || '',
+        ),
+        setInputHint(document.createElement('small'), labels.trial.keys),
+        setInputHint(document.createElement('small'), labels.trial.leave),
+      );
+      this.panel.replaceChildren(art, text);
+      return;
+    }
     this.panel.replaceChildren(
       line('strong', `${this.title()} · ${labels.foes[this.foes]}`),
       line(
@@ -206,6 +256,7 @@ export class SpellTest extends RoomScene {
 
   /** Ustawia przeciwników od nowa; manekiny nie atakują i mają zapas zdrowia. */
   private populate(): void {
+    this.refillS = 0;
     const passive = this.foes === 'dummies' || this.foes === 'none';
     this.prepareEncounter({ invulnerable: false, passive });
     this.teleportPlayer(this.start, 0);
@@ -242,6 +293,20 @@ export class SpellTest extends RoomScene {
           power.cooldownRemaining > 0
         )
           power.reduceCooldown(Infinity);
+    }
+    if (this.trial && dt > 0) {
+      if (input.pressed.has('swap')) {
+        this.select(this.index, (this.level % 3) + 1);
+        input = withoutAction(input, 'swap');
+      }
+      if (input.pressed.has('power2')) {
+        this.foes = this.foes === 'live' ? 'dummies' : 'live';
+        this.populate();
+        input = withoutAction(input, 'power2');
+      } else if (this.foes !== 'none' && this.aliveEnemies() === 0) {
+        this.refillS += dt;
+        if (this.refillS >= config.trialRefillS) this.populate();
+      }
     }
     if (this.demo && dt > 0) {
       this.demoS -= dt;

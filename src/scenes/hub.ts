@@ -68,6 +68,7 @@ import { FppLegs } from '../render/fppLegs';
 import { PlayerController } from '../player/playerController';
 import type { PlayerState } from '../player/playerController';
 import type { MetaManager } from '../progression/meta';
+import { powerShop } from '../progression/powerShop';
 import { loadMetaManager, saveMetaManager } from '../progression/metaSave';
 import { CityDressing } from '../render/city/dressing';
 import {
@@ -761,10 +762,12 @@ export class HubScene implements Scene {
       this.root.add(this.starsView.root);
       this.mentorView = HubMentorView.create(
         this.layout,
+        powerShop.size,
         ctx.rng.fork('hub-mentor'),
         ctx.tuning.hub,
       );
       if (this.mentorView) this.root.add(this.mentorView.root);
+      this.tuneForks();
     }
     if (this.loadModels)
       await Promise.all([
@@ -861,8 +864,12 @@ export class HubScene implements Scene {
       ),
     );
     this.off.push(
-      ctx.bus.on('unlock_purchased', () => this.mentorView?.pulse()),
-      ctx.bus.on('power_upgraded', () => this.mentorView?.pulse()),
+      ...(['unlock_purchased', 'power_upgraded'] as const).map((name) =>
+        ctx.bus.on(name, () => {
+          this.mentorView?.pulse();
+          this.tuneForks();
+        }),
+      ),
     );
     this.registerCommands();
     this.fauna = new HubFauna(ctx, this.root, this.layout, () =>
@@ -992,6 +999,13 @@ export class HubScene implements Scene {
   }
 
   /** Napis przy pierwszym wejściu z nowym progiem poważania; obcego nikt nie zapowiada. */
+  /** Kamertony na warsztacie Seweryna pokazują, które spelle gracz zna i jak dobrze. */
+  private tuneForks(): void {
+    this.mentorView?.setLevels(
+      [...powerShop.keys()].map((id) => this.meta.powerLevel(id)),
+    );
+  }
+
   private respectCaption(): { clock: string; caption: string } | null {
     const tier = respectTier(this.meta.level);
     if (tier <= (this.meta.state.hubRecords?.[RESPECT_RECORD] ?? 0))

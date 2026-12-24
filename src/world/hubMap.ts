@@ -49,6 +49,7 @@ export const HUB_MAP_STATION_COLORS: Record<string, HubZoneColor> = {
   equipment: 'white',
   upgrades: 'blue',
   talents: 'violet',
+  mentor: 'violet',
   arena: 'blue',
   trophies: 'white',
 };

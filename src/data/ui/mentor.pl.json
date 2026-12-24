@@ -9,7 +9,7 @@
   "change": "{before} → {after}",
   "state": {
     "poor": "brak NOX",
-    "locked": "od poziomu {n}",
+    "locked": "od poz. {n}",
     "available": "{n} NOX",
     "owned": "poziom {n} z 3",
     "maxed": "opanowany"
@@ -39,7 +39,7 @@
     "lockLevel": "Wróć na poziomie {n}.",
     "lockNox": "Brakuje {n} NOX.",
     "buy": "Kup spell",
-    "upgrade": "Ulepsz do poziomu {n}",
+    "upgrade": "Ulepsz do {n}",
     "try": "Wypróbuj",
     "tryLabel": "Wypróbuj {name} na poziomie {n}"
   },
@@ -50,7 +50,7 @@
     "buy": "Kup",
     "upgrade": "Ulepsz",
     "cancel": "Anuluj",
-    "tryTitle": "Wyjść na strzelnicę?",
+    "tryTitle": "Wyjść do sali prób?",
     "tryMessage": "Spróbujesz spella {name} na poziomie {n}. Potem wrócisz tutaj, a ekwipunek zostanie bez zmian.",
     "try": "Spróbuj"
   },

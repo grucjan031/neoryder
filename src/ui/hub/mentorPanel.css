@@ -72,10 +72,10 @@
   z-index: 1;
 }
 .mentor__tile[data-owned='0'] .mentor__tile-art {
-  filter: grayscale(0.55) brightness(0.62);
+  filter: grayscale(0.25) brightness(0.8);
 }
 .mentor__tile[data-owned='0'][data-state='locked'] .mentor__tile-art {
-  filter: grayscale(1) brightness(0.38);
+  filter: grayscale(0.7) brightness(0.62);
 }
 .mentor__tile:hover {
   border-color: var(--c-line-strong);

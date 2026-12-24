@@ -1,5 +1,6 @@
 import {
   AdditiveBlending,
+  CatmullRomCurve3,
   Color,
   DoubleSide,
   DynamicDrawUsage,
@@ -15,9 +16,11 @@ import {
   RingGeometry,
   Sprite,
   SpriteMaterial,
+  TubeGeometry,
   Vector3,
 } from 'three';
-import type { Object3D } from 'three';
+import type { BufferGeometry, Object3D } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
@@ -27,7 +30,22 @@ import type { HubLayout } from '../world/hubSchema';
 import { radialTexture } from './hubNightTrainView';
 
 /** Modele układu, od których liczone są miejsca lewitujących rzeczy (`tools/hub/kamienna/_mentor.mjs`). */
-const ANCHORS = { well: 'kz_mentor_fork', tea: 'kz_mentor_tea' } as const;
+const ANCHORS = {
+  well: 'kz_mentor_fork',
+  tea: 'kz_mentor_tea',
+  bench: 'kz_mentor_bench',
+} as const;
+/** Gniazda kamertonów na warsztacie (`kz_mentor.py`): łuk, wysokość i skracanie od basu do dyszkantu. */
+const RACK = {
+  halfWidth: 0.86,
+  y: 0.96,
+  z: -0.17,
+  arc: 0.1,
+  tallest: 0.44,
+  taper: 0.95,
+} as const;
+const STEEL = '#5d6486';
+const TUNED = '#f2a8ff';
 const RESONANCE = '#ff3ddb';
 const RAIN = '#a9b9f2';
 
@@ -36,6 +54,31 @@ interface Floater {
   phase: number;
   rate: number;
   size: number;
+}
+
+/** Kamerton o wysokości 1, stopka w y = 0. */
+function forkGeometry(): BufferGeometry {
+  const u = [
+    [-0.1, 1],
+    [-0.1, 0.42],
+    [-0.075, 0.335],
+    [0, 0.3],
+    [0.075, 0.335],
+    [0.1, 0.42],
+    [0.1, 1],
+  ].map(([x, y]) => new Vector3(x, y, 0));
+  const parts = [
+    new TubeGeometry(new CatmullRomCurve3(u), 20, 0.026, 6),
+    new TubeGeometry(
+      new CatmullRomCurve3([new Vector3(), new Vector3(0, 0.3, 0)]),
+      1,
+      0.028,
+      6,
+    ),
+  ];
+  const merged = mergeGeometries(parts);
+  for (const part of parts) part.dispose();
+  return merged;
 }
 
 /** 0..1: przebieg fali po nauce; szybki wzlot i długie opadanie. */
@@ -47,7 +90,7 @@ export function mentorPulse(ageS: number, durationS: number): number {
 
 /**
  * Czerpnia Seweryna: nieruchomy deszcz pod szybem, krążące kamyki, czajnik i filiżanka w powietrzu.
- * Zakup spella przepuszcza przez krople falę. Bez świateł sceny, cztery wywołania rysowania i dwa modele.
+ * Zakup spella przepuszcza przez krople falę. Bez świateł sceny, pięć wywołań rysowania i dwa modele.
  */
 export class HubMentorView {
   readonly root = new Group();
@@ -64,6 +107,8 @@ export class HubMentorView {
     color: '#55505f',
     gradientMap,
   });
+  private readonly forks: InstancedMesh;
+  private readonly forkMaterial = new MeshBasicMaterial();
   private readonly wave: Mesh<RingGeometry, MeshBasicMaterial>;
   private readonly halo: Sprite;
   private readonly crockery: { body: Group; home: Vector3; phase: number }[] =
@@ -81,19 +126,32 @@ export class HubMentorView {
   /** `null`, gdy układ nie ma czerpni. */
   static create(
     layout: HubLayout,
+    spells: number,
     rng: Rng,
     t: Tuning['hub'],
   ): HubMentorView | null {
-    const find = (model: string): Vec3 | undefined =>
-      layout.decor?.find((d) => d.model === model)?.position;
-    const well = find(ANCHORS.well);
-    const tea = find(ANCHORS.tea);
-    return well && tea ? new HubMentorView(well, tea, rng, t) : null;
+    const find = (model: string) =>
+      layout.decor?.find((d) => d.model === model);
+    const well = find(ANCHORS.well)?.position;
+    const tea = find(ANCHORS.tea)?.position;
+    const bench = find(ANCHORS.bench);
+    return well && tea && bench
+      ? new HubMentorView(
+          well,
+          tea,
+          { ...bench.position, yaw: bench.yaw ?? 0 },
+          spells,
+          rng,
+          t,
+        )
+      : null;
   }
 
   private constructor(
     well: Vec3,
     tea: Vec3,
+    bench: Vec3 & { yaw: number },
+    spells: number,
     rng: Rng,
     private readonly t: Tuning['hub'],
   ) {
@@ -137,6 +195,30 @@ export class HubMentorView {
       this.stoneMaterial,
       t.mentorStones,
     );
+    this.forks = new InstancedMesh(forkGeometry(), this.forkMaterial, spells);
+    this.forks.userData.noOutline = true;
+    this.forkMaterial.userData.bloom = true;
+    this.turn.setFromAxisAngle(new Vector3(0, 1, 0), bench.yaw);
+    for (let i = 0; i < spells; i++) {
+      const k = spells > 1 ? i / (spells - 1) - 0.5 : 0;
+      this.at
+        .set(
+          k * 2 * RACK.halfWidth,
+          RACK.y,
+          RACK.z - RACK.arc * Math.cos(k * Math.PI),
+        )
+        .applyQuaternion(this.turn)
+        .add(bench);
+      this.forks.setMatrixAt(
+        i,
+        this.matrix.compose(
+          this.at,
+          this.turn,
+          this.scale.setScalar(RACK.tallest * RACK.taper ** i),
+        ),
+      );
+    }
+    this.setLevels([]);
     for (const mesh of [this.rain, this.pebbles]) {
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       mesh.frustumCulled = false;
@@ -170,7 +252,7 @@ export class HubMentorView {
     this.halo.position.set(this.well.x, well.y + 0.05, this.well.z);
     this.halo.scale.setScalar(0.9);
     for (const mesh of [this.wave, this.halo]) mesh.userData.noOutline = true;
-    this.root.add(this.rain, this.pebbles, this.wave, this.halo);
+    this.root.add(this.rain, this.pebbles, this.forks, this.wave, this.halo);
     this.crockery.push(
       {
         body: new Group(),
@@ -195,6 +277,22 @@ export class HubMentorView {
     models.forEach((model: Object3D | null, i) => {
       if (model) this.crockery[i]!.body.add(model);
     });
+  }
+
+  /** Poziomy spelli w kolejności sklepu (0 = nieznany): znane kamertony świecą, mocniej z każdym poziomem. */
+  setLevels(levels: readonly number[]): void {
+    for (let i = 0; i < this.forks.count; i++) {
+      const level = levels[i] ?? 0;
+      this.forks.setColorAt(
+        i,
+        level
+          ? this.tint
+              .set(TUNED)
+              .multiplyScalar(this.t.mentorForkLevel[level - 1] ?? 1)
+          : this.tint.set(STEEL),
+      );
+    }
+    this.forks.instanceColor!.needsUpdate = true;
   }
 
   /** Fala po zakupie albo ulepszeniu spella. */
@@ -279,12 +377,13 @@ export class HubMentorView {
   }
 
   dispose(): void {
-    for (const mesh of [this.rain, this.pebbles]) {
+    for (const mesh of [this.rain, this.pebbles, this.forks]) {
       mesh.geometry.dispose();
       mesh.dispose();
     }
     this.rainMaterial.dispose();
     this.stoneMaterial.dispose();
+    this.forkMaterial.dispose();
     this.wave.geometry.dispose();
     this.wave.material.dispose();
     this.halo.material.map?.dispose();

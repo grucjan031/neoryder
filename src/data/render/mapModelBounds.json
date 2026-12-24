@@ -19868,7 +19868,7 @@
   },
   "kz_mentor_bench": {
     "min": [-1.03, 0, -0.355],
-    "max": [1.03, 1.4, 0.499],
+    "max": [1.03, 0.972, 0.499],
     "materials": [
       "mat_cable",
       "mat_fabric",

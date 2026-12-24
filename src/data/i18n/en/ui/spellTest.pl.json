@@ -20,5 +20,9 @@
   },
   "on": "on",
   "off": "off",
-  "hurt": "Dealt {amount} damage."
+  "hurt": "Dealt {amount} damage.",
+  "trial": {
+    "keys": "{power} cast · {swap} next level · {power2} dummies or live enemies",
+    "leave": "{pause} pause and return to the hideout"
+  }
 }

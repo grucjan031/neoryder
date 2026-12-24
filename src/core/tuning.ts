@@ -3071,6 +3071,8 @@ export const tuning = {
     mentorPulseReachM: 9,
     mentorPulseLiftM: 0.3,
     mentorHaloOpacity: 0.32,
+    /** Jasność kamertonu znanego spella na poziomach 1–3. */
+    mentorForkLevel: [0.55, 0.85, 1.35],
     /** Bilard w barze: prędkość białej po uderzeniu (m/s), opór sukna (m/s²), sprężystość bil i band, podkroki, próg stuku (m/s). */
     billiardCueSpeedMS: { min: 4.3, max: 4.8 },
     billiardFrictionMS2: 0.36,

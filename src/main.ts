@@ -505,9 +505,12 @@ async function main(): Promise<void> {
     document.querySelector(
       '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open], [data-hideout-report][open], dialog.klaser[open], dialog.chronicle[open]',
     ) !== null;
+  /** Próba spella ze sklepu Seweryna: wraca się pod jego warsztat. */
+  const spellTrial = scene.id === 'spell-test' && params.get('trial') === '1';
   const canReturnToHub = (): boolean =>
     scene.id === 'mission' ||
     scene.id === 'range' ||
+    spellTrial ||
     scene.id === 'endless' ||
     scene.id === 'freeplay' ||
     scene.id === 'weekly' ||
@@ -516,6 +519,7 @@ async function main(): Promise<void> {
         'custom');
   const returnToHub = (): void => {
     const query = new URLSearchParams({ scene: 'hub' });
+    if (spellTrial) query.set('at', 'mentor');
     if (params.get('debug') === '1') query.set('debug', '1');
     preserveLiteFx(params, query);
     location.assign(`/?${query}`);
