@@ -1132,7 +1132,7 @@ export function createPower(id: string, deps: PowerDeps): Power;
 
 // src/combat/powers/slots.ts
 export class PowerSlots {
-  constructor(slots: readonly (Power | null)[]);  // [0] = akcja 'power' (F), [1] = 'power2' (E)
+  constructor(slots: readonly (Power | null)[]);  // [0] = 'power' (F), [1] = 'power2' (E), [2] = 'power3' (C)
   get(slot: number): Power | null;
   step(dt: number, input: InputSnapshot): void;
   reset(): void;
@@ -3344,3 +3344,32 @@ Dane: opcjonalne `RoomDefinition.mechanisms` (`mechanismSchema`, `src/world/mech
 - Zdarzenia: `mechanism_used { id, by }`, `mechanism_cue { id, cue, point }` (dźwięk), `mechanism_message { text }` (HUD).
 - `HazardSystem` przyjmuje `disabled?(id)`; `Enemy.moveTo?(feet)` przestawia wroga natychmiast.
 - `query('mechanisms')` zwraca `MechanismState[]`.
+
+## Spelle: poziomy, zakup i świat mocy
+
+Opis: [systems/powers.md](systems/powers.md), [systems/meta.md](systems/meta.md).
+
+```ts
+// src/combat/powers/powerSchema.ts
+type PowerLevel = 1 | 2 | 3; type PowerLevels = Record<string, PowerLevel>;
+// PowerDefinition: levels [{ description, patches }] × 3, summary, icon ('powers/<id>')
+powerAtLevel(id, level): PowerDefinition;                      // src/progression/patches.ts
+resolveLoadout(loadout, patches, powerLevels?): ResolvedLoadout; // poziom przed łatkami
+
+// src/progression/meta.ts
+powerSlots: number;                      // 2 + perk 'thirdPower'
+powerLevel(id): 0 | PowerLevel; runPowerLevels(): PowerLevels;
+buyPower(id): void; upgradePower(id): PowerLevel;             // rzucają komunikat po polsku
+// src/progression/powerShop.ts: powerShop, nextPowerPrice(entry, owned)
+
+RunState.powerLevels?, MetaState.powerLevels?, rekord misji.powerLevels? // brak = poziom 1
+
+// PowerDeps (opcjonalne)
+world?: PowerWorld;   // body, fits, teleport, clear, ground, next (src/physics/powerWorld.ts)
+friends?(): readonly { id; position }[]; // sojusznicy dla Leczenia
+```
+
+Zdarzenia: `power_active { power, user, remainingS }` (0 = koniec), `power_cooldown_paused { power, user, paused }`,
+`power_effect { power, user, effect, point, dir?, radiusM? }` (tylko obraz i dźwięk), `power_upgraded { power, level }`.
+`power_denied.reason` zna też `full_health` i `no_space`.
+`Explosion.wallsShield` chroni cele za ścianą; wybuchy broni go nie używają.

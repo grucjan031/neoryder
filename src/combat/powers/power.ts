@@ -144,12 +144,14 @@ export abstract class PowerBase<
   }
 
   /** Czy odnowienie biegnie w tym kroku (Leczenie: tylko w walce). */
-  protected cooldownRuns(_dt: number): boolean {
-    return true;
+  protected cooldownRuns(dt: number): boolean {
+    return dt >= 0;
   }
 
   /** Efekty żyjące w czasie świata (przywołańcy, studnia), wolniejsze w Skupieniu. */
-  protected stepWorld(_worldDt: number): void {}
+  protected stepWorld(worldDt: number): void {
+    void worldDt;
+  }
 
   protected deny(reason: 'out_of_range' | 'full_health' | 'no_space'): false {
     this.deps.bus.emit('power_denied', {

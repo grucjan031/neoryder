@@ -119,6 +119,7 @@ wejścia w fazy oraz zapowiedzi z bieżącym strojeniem.
   statystyki i mnożnik hurtboxa drona pochodzą z danych; obrony kierunkowe są
   pomijane zgodnie z założeniami. `targetModifiers` pozwala testować modyfikatory
   przez `Stats`, bez własnego liczenia bonusów.
+- Pozostałe spelle i wszystkie poziomy mierzy osobno `npm run balance:spells` (`src/balance/spellLab.ts`, prawdziwe pociski i statusy, wynik w `docs/balance-spelle.md`).
 - Nowa moc istniejącego rodzaju `cone` lub `chain`: rejestr gry dostarcza
   fabrykę i definicję, symulator automatycznie uwzględnia ofensywne dane.
   Moce bez obrażeń i rodzaje `focus`/`barrier` są pomijane. Inny rodzaj
