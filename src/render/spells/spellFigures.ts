@@ -195,6 +195,8 @@ export class ResonantFigure extends SpectralFigure {
   private current: AnimationAction | null = null;
   private shown = '';
   private timeS = 0;
+  /** Osobny materiał: ten sam na ciele ze szkieletem i bez niego gubi wariant shadera. */
+  private readonly blade = spectralMaterial();
   private readonly weapon: Mesh<BoxGeometry, ShaderMaterial>;
 
   constructor(template: Object3D, variant: number) {
@@ -205,7 +207,7 @@ export class ResonantFigure extends SpectralFigure {
     // Widmowa klinga w dłoni; rzut kolorem wierzchołka świeci jak runy.
     const geometry = new BoxGeometry(0.035, 0.95, 0.07);
     geometry.translate(0, 0.62, 0);
-    this.weapon = new Mesh(geometry, this.material);
+    this.weapon = new Mesh(geometry, this.blade);
     this.weapon.userData.noOutline = true;
     this.weapon.userData.vfxPool = true;
     this.weapon.frustumCulled = false;
@@ -263,6 +265,8 @@ export class ResonantFigure extends SpectralFigure {
     this.set('uTime', this.timeS + summon.index * 3.7);
     this.set('uForm', this.form(summon));
     this.set('uFlash', summon.state === 'strike' ? 1 - summon.stateS * 5 : 0);
+    this.blade.uniforms.uTime!.value = this.timeS;
+    this.blade.uniforms.uForm!.value = this.material.uniforms.uForm!.value;
     this.weapon.visible = true;
     this.root.visible = true;
   }
@@ -300,6 +304,7 @@ export class ResonantFigure extends SpectralFigure {
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this.model);
     this.weapon.geometry.dispose();
+    this.blade.dispose();
     super.dispose();
   }
 }

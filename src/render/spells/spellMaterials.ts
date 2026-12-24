@@ -182,13 +182,13 @@ export function shellMaterial(): ShaderMaterial {
           c = mix(uHot, uPale, rim * 0.55 + s * 0.3);
         } else if (uLook < 1.5) {
           float r = ridge(n * 4.5 + floor(uTime * 24.0) * 0.37);
-          float bolt = smoothstep(0.86, 0.97, r);
-          a = bolt + rim * 0.35;
+          float bolt = smoothstep(0.76, 0.93, r);
+          a = bolt * 1.1 + rim * 0.3;
           c = mix(uHot, uPale, bolt);
         } else if (uLook < 2.5) {
           float f = ridge(n * 3.0 + vec3(0.0, -uTime * 1.6, 0.0));
-          float cut = smoothstep(uProgress * 0.9, uProgress * 0.9 + 0.22, f);
-          a = cut * 0.9 + rim * 0.25;
+          float cut = smoothstep(0.3 + uProgress * 0.65, 0.5 + uProgress * 0.65, f);
+          a = cut * 0.55 + rim * 0.3;
           c = mix(uHot, uFlame, clamp(f * 1.5 - uProgress * 0.5, 0.0, 1.0));
           c = mix(c, uPale, smoothstep(0.7, 1.0, f) * (1.0 - uProgress));
         } else if (uLook < 3.5) {
@@ -473,8 +473,10 @@ export function particleMaterial(): ShaderMaterial {
         float speed = length(v);
         vec2 along = speed > 1e-3 ? v / speed : vec2(0.0, 1.0);
         vec2 across = vec2(-along.y, along.x);
-        float stretch = 1.0 + min(speed * iVelocity.w, 14.0);
-        mv.xy += (along * position.y * stretch + across * position.x) * iPosition.w;
+        float stretch = 1.0 + min(speed * iVelocity.w, 9.0);
+        // Iskra tuż przy oku maleje, żeby nie zasłaniała celu.
+        float size = iPosition.w * clamp(-mv.z / 3.0, 0.12, 1.0);
+        mv.xy += (along * position.y * stretch + across * position.x) * size;
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -559,7 +561,7 @@ export function domeMaterial(): ShaderMaterial {
           hit += (wave * 0.9 + (1.0 - smoothstep(0.0, 0.28, d)) * r.w * 1.4) * r.w;
         }
         float lead = exp(-abs(rise - 0.5) * 6.0) * step(uGrow, 0.99);
-        float a = 0.022 + lines * (0.13 + hit * 0.85 + sweep * 0.25 + foot * 0.4) + rim * 0.12 + foot * 0.12
+        float a = 0.022 + lines * (0.1 + hit * 0.85 + sweep * 0.25 + foot * 0.4) + rim * 0.05 + foot * 0.12
           + hit * 0.24 + lead * 0.6;
         // Odbijająca kopuła ma drugą, drobniejszą siatkę.
         a += uReflect * hexLine(m.xz * 2.0 + m.yy) * 0.05;
@@ -607,15 +609,15 @@ export function veilMaterial(): ShaderMaterial {
           float t = uTime * uMotion;
           float streak = pow(vnoise(vec3(ang * 9.0, log(r + 0.05) * 2.5 + t * 5.0, 0.0)), 4.0);
           float ring = pow(0.5 + 0.5 * sin(log(r + 0.03) * 9.0 + t * 16.0), 14.0);
-          a = (streak * 1.5 + ring * 0.35) * smoothstep(0.28, 0.95, r) + edge * 0.35;
+          a = (streak * 0.95 + ring * 0.22) * smoothstep(0.5, 1.25, r) + edge * 0.16;
           c = mix(uHot, uPale, streak);
         } else if (uLook < 1.5) {
           a = edge * (0.5 + 0.2 * vnoise(vec3(p * 3.0, uTime * uMotion)));
           c = mix(uPale, uHot, 0.35);
         } else if (uLook < 2.5) {
           float streak = pow(vnoise(vec3(ang * 14.0, 2.0, floor(uTime * 30.0) * uMotion)), 5.0);
-          a = streak * smoothstep(0.3, 1.1, r) * 2.0 + edge * 0.4;
-          c = uPale;
+          a = streak * smoothstep(0.55, 1.3, r) * 1.3 + edge * 0.12;
+          c = mix(uHot, uPale, 0.55);
         } else {
           float crack = smoothstep(0.88, 0.97, ridge(vec3(p * 2.6, 3.0)));
           a = crack * smoothstep(0.35, 0.9, r) + edge * 0.5;

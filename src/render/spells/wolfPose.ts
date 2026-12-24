@@ -118,10 +118,10 @@ export function targetWolfPose(
     // Wyciągnięty jak strzała, przed lądowaniem przednie łapy sięgają celu.
     const reach = Math.sin(Math.min(1, k * 1.35) * Math.PI * 0.5);
     out.bodyY = 0;
-    out.bodyPitch = -0.34 * (1 - k) + 0.24 * k;
-    out.spine = -0.16;
-    out.neck = 0.1;
-    out.head = -0.28;
+    out.bodyPitch = -0.2 * (1 - k) + 0.24 * k;
+    out.spine = -0.08;
+    out.neck = 0.42;
+    out.head = -0.22;
     out.jaw = 0.25 + reach * 0.45;
     out.tail = 0.5;
     for (const id of WOLF_LEGS) {

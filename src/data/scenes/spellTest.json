@@ -5,7 +5,7 @@
     "type": "combat",
     "theme": "neonStreet",
     "weather": "indoorIndustrial",
-    "playerSpawn": { "x": 0, "y": 0, "z": 2 },
+    "playerSpawn": { "x": 0, "y": 0, "z": -0.5 },
     "blocks": [
       {
         "position": { "x": 0, "y": -0.5, "z": -10 },
@@ -158,53 +158,53 @@
       {
         "position": { "x": -5, "y": 6, "z": -6 },
         "color": "#ffd59b",
-        "intensity": 24,
+        "intensity": 38,
         "range": 18,
         "groundGlow": false
       },
       {
         "position": { "x": 5, "y": 6, "z": -6 },
         "color": "#ffd59b",
-        "intensity": 24,
+        "intensity": 38,
         "range": 18,
         "groundGlow": false
       },
       {
         "position": { "x": 0, "y": 6, "z": -16 },
         "color": "#ffd59b",
-        "intensity": 24,
+        "intensity": 38,
         "range": 18,
         "groundGlow": false
       },
       {
         "position": { "x": 0, "y": 5, "z": 3 },
         "color": "#ffd59b",
-        "intensity": 24,
+        "intensity": 38,
         "range": 18,
         "groundGlow": false
       },
       {
         "position": { "x": -12, "y": 3.4, "z": -20 },
         "color": "#3d7bff",
-        "intensity": 18,
+        "intensity": 29,
         "range": 18,
         "groundGlow": false
       },
       {
         "position": { "x": 12, "y": 3.4, "z": -20 },
         "color": "#3d7bff",
-        "intensity": 18,
+        "intensity": 29,
         "range": 18,
         "groundGlow": false
       }
     ]
   },
   "dummies": [
-    { "enemy": "gunner", "x": 0, "z": -7 },
-    { "enemy": "assaulter", "x": -2.2, "z": -8.5 },
-    { "enemy": "gunner", "x": 2.2, "z": -8.5 },
-    { "enemy": "shielder", "x": 0, "z": -11 },
-    { "enemy": "heavyGunner", "x": 4.5, "z": -14 }
+    { "enemy": "gunner", "x": 0, "z": -6 },
+    { "enemy": "assaulter", "x": -2, "z": -7.2 },
+    { "enemy": "gunner", "x": 2, "z": -7.2 },
+    { "enemy": "shielder", "x": 0.4, "z": -10.5 },
+    { "enemy": "heavyGunner", "x": 4.2, "z": -12 }
   ],
   "live": [
     { "enemy": "gunner", "x": -4, "z": -13 },

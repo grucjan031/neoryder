@@ -359,8 +359,12 @@ def resonants():
                 group = m.vertex_groups.new(name=m.parent_bone)
                 group.add(range(len(m.data.vertices)), 1, 'REPLACE')
                 m.parent = None
-                m.data.transform(world)
-                m.matrix_world = Matrix.Identity(4)
+                m.matrix_world = world
+        for m in meshes:
+            world = m.matrix_world.copy()
+            m.parent = None
+            m.data.transform(world)
+            m.matrix_world = Matrix.Identity(4)
         body = join(meshes, 'resonant_' + source.split('_')[1])
         activate(body)
         total = sum(len(p.vertices) - 2 for p in body.data.polygons)
@@ -375,14 +379,15 @@ def resonants():
             for action in bpy.data.actions:
                 action.use_fake_user = True
         else:
-            for mod in body.modifiers:
-                if mod.type == 'ARMATURE':
-                    mod.object = rig
-            body.parent = rig
             for action in list(bpy.data.actions):
                 if action not in actions:
                     bpy.data.actions.remove(action)
             bpy.data.objects.remove(armature, do_unlink=True)
+        # Po złączeniu zostaje modyfikator pierwszej części, a ta mogła go nie mieć.
+        for mod in [m for m in body.modifiers if m.type == 'ARMATURE']:
+            body.modifiers.remove(mod)
+        body.modifiers.new('rig', 'ARMATURE').object = rig
+        body.parent = rig
         keep.append(body)
     for action in list(bpy.data.actions):
         if action.name.split('.')[0] not in CLIPS:

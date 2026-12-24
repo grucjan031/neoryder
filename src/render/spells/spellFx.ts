@@ -98,6 +98,7 @@ const RINGS = 12;
 const RIFTS = 8;
 const STRANDS = 7;
 const FIREBALLS = 24;
+const PUFFS = 36;
 const DAGGERS = 40;
 const FLAMES_PER_PATCH = 18;
 const PATCHES = 3;
@@ -188,6 +189,14 @@ export class SpellFx {
   private readonly rings: Slot[];
   private readonly rifts: Rift[];
   private readonly riftGeometry = new PlaneGeometry(2, 2);
+  private readonly puffs = Array.from({ length: PUFFS }, () => ({
+    at: new Vector3(),
+    velocity: new Vector3(),
+    age: 1,
+    life: 0,
+    size: 0,
+  }));
+  private nextPuff = 0;
   private readonly fire = fireballMaterial();
   private readonly fireballs: InstancedMesh;
   private readonly flame = flameMaterial();
@@ -263,7 +272,7 @@ export class SpellFx {
     this.fireballs = instanced(
       new IcosahedronGeometry(1, 3),
       this.fire,
-      FIREBALLS,
+      FIREBALLS + PUFFS,
       'fireball',
     );
     this.flames = instanced(
@@ -412,7 +421,8 @@ export class SpellFx {
           drag: 2.4,
           stretch: 0.08,
         });
-        if (kind === 'fireball')
+        if (kind === 'fireball') {
+          this.blast(at, r);
           p.emit({ ...at, y: at.y + 0.3 }, 16, {
             speed: 3,
             lifeS: 1.1,
@@ -423,6 +433,7 @@ export class SpellFx {
             gravity: -1.5,
             drag: 1,
           });
+        }
         break;
       }
       case 'pulse':
@@ -652,6 +663,42 @@ export class SpellFx {
   }
 
   private stepAge = 1;
+
+  /** Kłęby ognia wybuchu: rozlatują się, puchną i gasną. */
+  private blast(at: Vec3, radius: number): void {
+    const count = radius > 1.5 ? 13 : 5;
+    for (let i = 0; i < count; i++) {
+      const puff = this.puffs[this.nextPuff]!;
+      this.nextPuff = (this.nextPuff + 1) % PUFFS;
+      const a = i * GOLDEN + Math.random();
+      const up = 1 - ((i + 0.5) / count) * 1.35;
+      const flat = Math.sqrt(Math.max(0, 1 - up * up));
+      const reach = radius * (0.55 + Math.random() * 0.4);
+      puff.at.set(at.x, at.y, at.z);
+      puff.velocity.set(Math.cos(a) * flat, up, Math.sin(a) * flat);
+      puff.velocity.multiplyScalar(reach);
+      puff.age = -Math.random() * 0.05;
+      puff.life = 0.42 + Math.random() * 0.22;
+      puff.size = radius * (0.2 + Math.random() * 0.12);
+    }
+  }
+
+  private stepPuffs(): void {
+    for (const puff of this.puffs) {
+      if (puff.age >= puff.life) continue;
+      puff.age += this.dt;
+      const k = Math.min(1, Math.max(0, puff.age / puff.life));
+      if (k >= 1 || this.fireballs.count >= FIREBALLS + PUFFS) continue;
+      const out = 1 - (1 - k) ** 3;
+      const swell = k < 0.25 ? k / 0.25 : (1 - (k - 0.25) / 0.75) ** 1.4;
+      this.o.position.copy(puff.at).addScaledVector(puff.velocity, out);
+      this.o.position.y += k * k * 0.7;
+      this.o.quaternion.identity();
+      this.o.scale.setScalar(Math.max(0.005, puff.size * swell));
+      this.o.updateMatrix();
+      this.fireballs.setMatrixAt(this.fireballs.count++, this.o.matrix);
+    }
+  }
 
   /** Krwawienie widmowe: krótkie, ciemne krople w dół; bez czerwieni zarezerwowanej dla wrogów. */
   private bleed({ target, point }: GameEvents['damage_dealt']): void {
@@ -934,6 +981,7 @@ export class SpellFx {
             .normalize();
           this.addDagger(this.v, 0.9);
         }
+    this.stepPuffs();
     this.fireballs.visible = this.fireballs.count > 0;
     this.daggers.visible = this.daggers.count > 0;
     this.fireballs.instanceMatrix.needsUpdate = this.fireballs.visible;
@@ -949,7 +997,7 @@ export class SpellFx {
       AXIS,
       this.v.set(dir.x, dir.y, dir.z).normalize(),
     );
-    o.scale.setScalar(scale * 1.25);
+    o.scale.setScalar(scale * 1.9);
     o.updateMatrix();
     this.daggers.setMatrixAt(this.daggers.count++, o.matrix);
   }
@@ -1330,13 +1378,14 @@ export class SpellFx {
         -Math.sin(a) * h * 0.98 * out + float,
         -depth,
       );
+      // Płyty zwrócone do oka, lekko odchylone na zewnątrz.
       this.o.rotation.set(
-        -this.o.position.y * 0.5,
-        left * 0.6,
-        left * (0.2 + row * 0.5) + burst * left * 2,
+        this.o.position.y * 0.55,
+        -left * 0.62,
+        left * (0.1 + row * 0.35) + burst * left * 2,
       );
       this.o.scale.setScalar(
-        h * (0.17 + ((i * 5) % 3) * 0.035) * (0.6 + settle * 0.4),
+        h * (0.2 + ((i * 5) % 3) * 0.045) * (0.6 + settle * 0.4),
       );
       this.o.updateMatrix();
       this.plates.setMatrixAt(i, this.o.matrix);
@@ -1375,6 +1424,7 @@ export class SpellFx {
     for (const slot of [...this.shells, ...this.rings]) slot.age = slot.life;
     for (const rift of this.rifts) rift.age = rift.life;
     this.particles.clear();
+    for (const puff of this.puffs) puff.age = puff.life;
     this.veilAge = this.veilLife;
     this.armor = this.armorBreak = this.trailFade = 0;
     this.stepAge = 1;

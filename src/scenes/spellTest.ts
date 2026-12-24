@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { HemisphereLight } from 'three';
 import type { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
 import type { Action, InputSnapshot } from '../core/input';
@@ -39,6 +40,7 @@ const fill = (text: string, values: Record<string, string | number>) =>
 export class SpellTest extends RoomScene {
   override readonly id = 'spell-test';
   private readonly ids = [...powerDefinitions.keys()];
+  private readonly start = loadRoom(config.room).playerSpawn;
   private index = 0;
   private level: Level = 1;
   private foes: Foes = 'dummies';
@@ -90,6 +92,7 @@ export class SpellTest extends RoomScene {
   override async init(ctx: GameContext, three: ThreeScene): Promise<void> {
     await super.init(ctx, three);
     if (this.disposed) return;
+    this.root.add(new HemisphereLight(0xdce6ff, 0x8590a8, 1.5));
     this.populate();
     const register = (
       name: string,
@@ -205,6 +208,7 @@ export class SpellTest extends RoomScene {
   private populate(): void {
     const passive = this.foes === 'dummies' || this.foes === 'none';
     this.prepareEncounter({ invulnerable: false, passive });
+    this.teleportPlayer(this.start, 0);
     this.describe();
     if (this.foes === 'none') return;
     const list =

@@ -1592,7 +1592,7 @@ export const tuning = {
     /** Najdłuższe oczekiwanie wilka przed skokiem (napięcie mięśni). */
     wolfCrouchS: 0.12,
     wolfRecoverS: 0.22,
-    wolfLeapHeightM: 0.9,
+    wolfLeapHeightM: 0.55,
     /** Kwantowi pomocnicy: rozstaw szczelin i czas ciosu. */
     quantumSpreadM: 1.5,
     quantumStrikeS: 0.16,
