@@ -1,0 +1,26 @@
+{
+  "title": "Perk trial hall",
+  "on": "ON",
+  "off": "off",
+  "keys": "PageUp / PageDown: perk · Insert: toggle · Home: all off · Delete: enemies",
+  "active": "Active: {n}",
+  "helpPerk": "perk <id>|<path>|<tab>|all — toggle perks live; no name: list",
+  "helpNone": "perk none — turn all perks off",
+  "helpFoes": "perk foes <dummies|live|crowd|boss|none> — enemies",
+  "helpHurt": "perk hurt <damage> — hurt the player",
+  "helpEnergy": "perk energy <value> — set energy",
+  "helpFree": "perk free — energy and health refill: on or off",
+  "unknown": "Unknown perk. Available: {ids}",
+  "foes": {
+    "dummies": "dummies",
+    "live": "live enemies",
+    "crowd": "crowd",
+    "boss": "boss",
+    "none": "empty"
+  },
+  "free": "Energy and health refill: {state}",
+  "enabled": "on",
+  "disabled": "off",
+  "hurt": "Dealt {amount} damage.",
+  "energy": "Energy: {amount}."
+}

@@ -2207,6 +2207,10 @@ export class RoomScene implements Scene {
     if (this.energy.current < this.energy.max) this.energy.set(this.energy.max);
   }
 
+  protected setEnergy(value: number): void {
+    this.energy.set(Math.min(this.energy.max, value));
+  }
+
   /** Sala prób: poniżej progu zdrowie wraca do pełna. */
   protected keepAlive(minimum: number): void {
     if (this.health.current >= minimum) return;
