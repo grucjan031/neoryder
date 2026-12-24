@@ -252,6 +252,7 @@ describe('StatusSystem — efekty', () => {
   it('validates definitions: data files, duplicates, unknown and self-applied statuses', () => {
     expect([...statusDefinitions.keys()].sort()).toEqual([
       'bleeding',
+      'brittle',
       'burning',
       'exposed',
       'jammed',
@@ -260,6 +261,7 @@ describe('StatusSystem — efekty', () => {
       'slowed',
       'spotted',
       'stunned',
+      'sundered',
     ]);
     expect(() => loadStatusDefinitions([stunnedRaw, stunnedRaw])).toThrow(
       /Powtórzony/,

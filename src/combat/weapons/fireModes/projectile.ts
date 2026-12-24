@@ -2,6 +2,7 @@ import { computeStat, type Stats } from '../../../core/stats';
 import type { Tuning } from '../../../core/tuning';
 import type { Rng } from '../../../core/rng';
 import type { ProjectileSpec, ProjectileSystem } from '../projectiles';
+import type { ShotBoost } from '../weapon';
 import type { WeaponDefinition } from '../weaponSchema';
 import { spreadDirection } from './spread';
 
@@ -44,7 +45,12 @@ export function fireProjectile(
   spreadScale = 1,
   halfAngleDeg = definition.spreadDeg * spreadScale,
   headshotMultiplier = definition.headshotMultiplier,
+  boost: ShotBoost | null = null,
+  extraPierce?: { targets: number; falloff: number } | null,
 ): void {
+  const damageScale = boost?.damage ?? 1;
+  const pierces =
+    definition.fireMode === 'pierce' || definition.pierceCount > 1;
   const count = definition.fireMode === 'spread' ? definition.pellets : 1;
   for (let i = 0; i < count; i++) {
     projectiles.spawn({
@@ -55,7 +61,7 @@ export function fireProjectile(
         ? { damageFalloff: definition.damageFalloff, headshotMultiplier }
         : {}),
       speed: definition.projectileSpeed,
-      damage: definition.damage,
+      damage: definition.damage * damageScale,
       tags: definition.tags,
       lifetimeS: definition.projectileLifetimeS,
       ...(definition.onKillSplit ||
@@ -73,7 +79,9 @@ export function fireProjectile(
             explode: {
               cluster: definition.cluster,
               radiusM: definition.radiusM,
-              damage: definition.explosionDamage,
+              damage:
+                definition.explosionDamage * damageScale +
+                (boost?.blast?.damage ?? 0),
               tags: definition.tags,
               ...(definition.statuses ? { statuses: definition.statuses } : {}),
             },
@@ -86,11 +94,24 @@ export function fireProjectile(
       ...(definition.headKillBeam
         ? { headKillBeam: definition.headKillBeam }
         : {}),
-      ...(definition.fireMode === 'pierce' || definition.pierceCount > 1
+      ...(pierces || extraPierce
         ? {
             pierce: {
-              count: definition.pierceCount,
-              falloff: definition.pierceFalloff,
+              count: definition.pierceCount + (extraPierce?.targets ?? 0),
+              falloff: pierces
+                ? definition.pierceFalloff
+                : (extraPierce?.falloff ?? 0),
+            },
+          }
+        : {}),
+      // Jeden wybuch na strzał, także ze strzelby.
+      ...(definition.fireMode !== 'lob' && boost?.blast && i === 0
+        ? {
+            explode: {
+              enemiesOnly: true,
+              wallsShield: true,
+              ...boost.blast,
+              tags: ['#gun', '#wybuch'],
             },
           }
         : {}),

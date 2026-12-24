@@ -221,6 +221,8 @@ histerezy: `heatReset < heatThreshold`, `healthReset > healthThreshold`).
   przychodzi po jego spawnie). `weapon_switched` właściciela-gracza zeruje ostrzeżenie ciepła i stan
   przegrzania tej broni przed migawką nowej.
 
+Perki talentów (`perk_triggered`, tylko gracz): `perkOn` przy efekcie czasowym lub gotowym ładunku, cichszy `perkTick` przy jednorazowym odpaleniu. Koniec efektu nie ma dźwięku.
+
 ## Wybrane przepisy SFX (`sfx.json`)
 
 Parametry odtwarzania (głośność przepisu `volume`, `pitch`, `spatial`, `cooldownS`) — pełne warstwy są w

@@ -1,106 +1,203 @@
 import { z } from 'zod';
 import { TREE_IDS, type TreeId } from '../core/metaTypes';
-import { implantModifierSchema, implantTriggerSchema } from './implantSchema';
-import { definitionPatchSchema } from './patchSchema';
-
-const treeIdSchema = z.enum(TREE_IDS);
+import { STAT_IDS } from '../core/stats';
 
 /** Perki zmieniające zasady ekwipunku w warsztacie (nie działają w symulacji runu). */
 export const TALENT_PERKS = ['dualPrimary', 'thirdPower'] as const;
 export type TalentPerk = (typeof TALENT_PERKS)[number];
 
-export const talentEffectsSchema = z
-  .object({
-    /** StatModifier ze źródłem `talent:<id>`. */
-    modifiers: z.array(implantModifierSchema).optional(),
-    /** Te same wyzwalacze co implanty (SynergySystem). */
-    triggers: z.array(implantTriggerSchema).optional(),
-    tags: z.array(z.string().startsWith('#')).optional(),
-    patches: z.array(definitionPatchSchema).optional(),
-    /** `dualPrimary`: slot 3 przyjmuje drugą broń główną zamiast podręcznej. */
-    perks: z.array(z.enum(TALENT_PERKS)).optional(),
-    runStart: z
-      .object({ credits: z.number().int().min(0).optional() })
-      .strict()
-      .optional(),
-  })
-  .strict();
+/** Perki w ścieżce kupuje się po kolei, więc ich liczba jest stała. */
+export const PATHS_PER_TREE = 3;
+export const PERKS_PER_PATH = 5;
+
+/**
+ * Komplet perków i nazwy ich liczb. Wartości są wyłącznie w `src/data/talents/*.json`;
+ * opis perka wstawia je przez `{nazwa}` albo `{nazwa%}`.
+ */
+export const PERK_PARAMS = {
+  resCapacitor: ['energy'],
+  resFlow: ['refund'],
+  resThirdPower: [],
+  resBloodCast: ['healthPerEnergy', 'minHealth'],
+  resOverflow: ['strength', 'delayS'],
+  resConduct: ['damage'],
+  resSplit: ['damage', 'rangeM', 'cooldownS'],
+  resBrittle: ['durationS', 'bonus'],
+  resSoulBurst: ['damage', 'radiusM'],
+  resCataclysm: ['casts', 'strength'],
+  resMindShield: ['reduction', 'durationS'],
+  resPhaseReturn: ['energy'],
+  resLifeEcho: ['share', 'maxPerS'],
+  resWarp: ['healthFraction', 'worldScale', 'durationS', 'cooldownS'],
+  resAvatar: ['energy', 'durationS'],
+  gunColdBlood: ['heatShare'],
+  gunWeakSpot: ['damage'],
+  gunPierce: ['targets', 'falloff'],
+  gunDeadeye: ['chargeS', 'damage'],
+  gunDeathMark: ['targets', 'rangeM', 'durationS', 'bonus'],
+  gunRapidLock: ['attackSpeed'],
+  gunDualPrimary: [],
+  gunRunCool: ['heatShare'],
+  gunHotBarrel: ['damage'],
+  gunOverdrive: ['durationS', 'endHeat', 'cooldownS'],
+  gunShrapnel: ['radius', 'damage'],
+  gunThermal: ['durationS'],
+  gunArcRelay: ['damage', 'rangeM', 'cooldownS'],
+  gunChainReaction: ['damage', 'radiusM', 'burnS', 'delayS'],
+  gunSparkArsenal: ['kills', 'damage', 'radiusM'],
+  melPerfectParry: ['window', 'energy'],
+  melRiposte: ['damage', 'durationS'],
+  melReturnFire: ['damage', 'turnRadS'],
+  melRhythm: ['attackSpeed', 'stacks', 'durationS'],
+  melBladeWave: ['damage', 'rangeM', 'speed', 'widthM'],
+  melLightStep: ['jumps'],
+  melBloodPulse: ['health'],
+  melThroatLeap: ['damage', 'radiusM'],
+  melExecutioner: ['threshold', 'invulnS'],
+  melFrenzy: [
+    'kills',
+    'windowS',
+    'durationS',
+    'damage',
+    'attackSpeed',
+    'moveSpeed',
+  ],
+  melHardGuard: ['reduction', 'energy'],
+  melTitanArm: ['durationS', 'bonus'],
+  melBoomerang: ['damage'],
+  melQuake: ['damage', 'radiusM', 'speed', 'knockback', 'heightM'],
+  melUndying: ['radiusM', 'damage', 'knockback', 'invulnS', 'arenaWaves'],
+} as const satisfies Record<string, readonly string[]>;
+export type PerkId = keyof typeof PERK_PARAMS;
+export type PerkParams<K extends PerkId> = Readonly<
+  Record<(typeof PERK_PARAMS)[K][number], number>
+>;
+
+const perkIds = Object.keys(PERK_PARAMS) as [PerkId, ...PerkId[]];
+
+const talentEffectsSchema = z.strictObject({
+  /** Stały `StatModifier` ze źródłem `talent:<id>`; wartość to parametr perka. */
+  modifiers: z
+    .array(
+      z.strictObject({
+        stat: z.enum(STAT_IDS),
+        type: z.enum(['flat', 'percent', 'mult']),
+        param: z.string().min(1),
+      }),
+    )
+    .optional(),
+  /** Tagi buildu dla synergii (`#build_*`). */
+  tags: z.array(z.string().startsWith('#')).optional(),
+  /** Zasady ekwipunku: druga broń główna, trzeci slot spella. */
+  perks: z.array(z.enum(TALENT_PERKS)).optional(),
+});
 export type TalentEffects = z.infer<typeof talentEffectsSchema>;
 
+const text = z.string().min(1);
+
 export const talentNodeSchema = z
-  .object({
-    id: z.string().min(1),
-    name: z.string().min(1),
-    description: z.string().min(1),
-    tier: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  .strictObject({
+    id: z.enum(perkIds),
+    name: text,
+    /** Jedno zdanie z `{param}` lub `{param%}` w miejscu liczb. */
+    description: text,
     /** Koszt w punktach talentów. */
     cost: z.number().int().min(1).max(3),
-    /** Wszystkie wymagane węzły (dowolne drzewo). */
-    requires: z.array(z.string().min(1)),
-    /** Dla węzłów hybrydowych: punkty wydane w drzewkach. */
-    requiresTreePoints: z
-      .partialRecord(treeIdSchema, z.number().int().min(1))
-      .optional(),
-    effects: talentEffectsSchema,
+    params: z.record(z.string(), z.number().finite()).default({}),
+    effects: talentEffectsSchema.default({}),
   })
-  .strict()
-  .refine((node) => !node.requires.includes(node.id), {
-    message: 'Węzeł nie może wymagać samego siebie.',
-    path: ['requires'],
+  .superRefine((node, ctx) => {
+    const expected: readonly string[] = PERK_PARAMS[node.id];
+    const given = Object.keys(node.params);
+    const wrong = [
+      ...expected.filter((key) => !given.includes(key)),
+      ...given.filter((key) => !expected.includes(key)),
+    ];
+    if (wrong.length > 0)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['params'],
+        message: `Niezgodne parametry perka ${node.id}: ${wrong.join(', ')}`,
+      });
+    for (const { param } of node.effects.modifiers ?? [])
+      if (!expected.includes(param))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['effects', 'modifiers'],
+          message: `Nieznany parametr modyfikatora: ${param}`,
+        });
+    for (const [, param] of node.description.matchAll(/\{(\w+)%?\}/g))
+      if (!expected.includes(param!))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['description'],
+          message: `Nieznany parametr w opisie: ${param}`,
+        });
   });
 export type TalentNode = z.infer<typeof talentNodeSchema>;
 
-export const talentTreeSchema = z
-  .object({
-    tree: treeIdSchema,
-    name: z.string().min(1),
-    /** Punkty wydane w drzewku wymagane dla progu 1..4, np. [0, 2, 5, 8]. */
-    tierThresholds: z
-      .array(z.number().int().min(0))
-      .length(4)
-      .refine(
-        (values) =>
-          values.every((v, i) => i === 0 || v >= (values[i - 1] ?? 0)),
-        'Progi muszą być niemalejące.',
-      ),
-    nodes: z.array(talentNodeSchema),
-  })
-  .strict()
-  .refine(
-    (tree) => new Set(tree.nodes.map((n) => n.id)).size === tree.nodes.length,
-    { message: 'Powtórzone id węzła w drzewku.', path: ['nodes'] },
-  );
+export const talentPathSchema = z.strictObject({
+  id: text,
+  name: text,
+  summary: text,
+  perks: z.array(talentNodeSchema).length(PERKS_PER_PATH),
+});
+export type TalentPath = z.infer<typeof talentPathSchema>;
+
+export const talentTreeSchema = z.strictObject({
+  tree: z.enum(TREE_IDS),
+  name: text,
+  summary: text,
+  paths: z.array(talentPathSchema).length(PATHS_PER_TREE),
+});
 export type TalentTree = z.infer<typeof talentTreeSchema>;
 
-export function loadTalentTree(data: unknown): TalentTree {
-  return talentTreeSchema.parse(data);
+/** Perk razem z miejscem: `previous` trzeba kupić wcześniej. */
+export interface TalentPlace {
+  tree: TalentTree;
+  path: TalentPath;
+  index: number;
+  node: TalentNode;
+  previous: TalentNode | null;
 }
 
-/** Ładuje komplet drzewek; działa na pustym zbiorze. Id węzłów są unikalne w całym komplecie, a `requires` wskazuje istniejące węzły. */
+/** Ładuje drzewka w kolejności `TREE_IDS`; id perków i ścieżek są unikalne w całym komplecie. */
 export function loadTalentTrees(
   data: readonly unknown[],
 ): ReadonlyMap<TreeId, TalentTree> {
-  const trees = new Map<TreeId, TalentTree>();
-  const nodeIds = new Set<string>();
-  for (const raw of data) {
-    const tree = loadTalentTree(raw);
-    if (trees.has(tree.tree))
-      throw new Error(`Powtórzone drzewko talentów: ${tree.tree}`);
-    for (const node of tree.nodes) {
-      if (nodeIds.has(node.id))
-        throw new Error(`Powtórzone id talentu: ${node.id}`);
-      nodeIds.add(node.id);
+  const loaded = data.map((raw) => talentTreeSchema.parse(raw));
+  const seen = new Set<string>();
+  const unique = (kind: string, id: string) => {
+    if (seen.has(`${kind}:${id}`)) throw new Error(`Powtórzone id: ${id}`);
+    seen.add(`${kind}:${id}`);
+  };
+  for (const tree of loaded) {
+    unique('tree', tree.tree);
+    for (const path of tree.paths) {
+      unique('path', path.id);
+      for (const perk of path.perks) unique('perk', perk.id);
     }
-    trees.set(tree.tree, tree);
   }
+  loaded.sort((a, b) => TREE_IDS.indexOf(a.tree) - TREE_IDS.indexOf(b.tree));
+  return new Map(loaded.map((tree) => [tree.tree, tree]));
+}
+
+export function indexTalents(
+  trees: ReadonlyMap<TreeId, TalentTree>,
+): ReadonlyMap<string, TalentPlace> {
+  const places = new Map<string, TalentPlace>();
   for (const tree of trees.values())
-    for (const node of tree.nodes)
-      for (const required of node.requires)
-        if (!nodeIds.has(required))
-          throw new Error(
-            `Talent ${node.id} wymaga nieznanego węzła: ${required}`,
-          );
-  return trees;
+    for (const path of tree.paths)
+      path.perks.forEach((node, index) =>
+        places.set(node.id, {
+          tree,
+          path,
+          index,
+          node,
+          previous: path.perks[index - 1] ?? null,
+        }),
+      );
+  return places;
 }
 
 const modules = import.meta.glob('../data/talents/*.json', {
@@ -108,3 +205,10 @@ const modules = import.meta.glob('../data/talents/*.json', {
   import: 'default',
 });
 export const talentTrees = loadTalentTrees(Object.values(modules));
+/** Wszystkie perki po id, w kolejności zakładek, ścieżek i kupowania. */
+export const talentIndex = indexTalents(talentTrees);
+
+/** Liczby perka z danych. */
+export function perkParams<K extends PerkId>(id: K): PerkParams<K> {
+  return talentIndex.get(id)!.node.params as PerkParams<K>;
+}

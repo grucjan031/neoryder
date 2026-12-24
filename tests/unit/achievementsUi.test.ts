@@ -118,7 +118,7 @@ describe('panel Naszywki Iskry', () => {
     );
   });
 
-  it('terminal drzewek ma zakładkę Naszywki Iskry dostępną klawiaturą', () => {
+  it('terminal talentów ma zakładkę Naszywki Iskry dostępną klawiaturą', () => {
     const meta = manager();
     const panel = mount(
       createTalentsPanel({
@@ -129,9 +129,9 @@ describe('panel Naszywki Iskry', () => {
       }),
     );
     const tabs = panel.root.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-    // Cztery drzewka i zakładka Naszywki Iskry.
-    expect(tabs).toHaveLength(5);
-    const last = tabs[4]!;
+    // Trzy zakładki talentów i zakładka Naszywki Iskry.
+    expect(tabs).toHaveLength(4);
+    const last = tabs[3]!;
     const achievements = panel.root.querySelector<HTMLElement>(
       '#talents-view-achievements',
     )!;
@@ -146,8 +146,8 @@ describe('panel Naszywki Iskry', () => {
     last.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
     );
-    expect(tabs[3]!.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabs[3]);
+    expect(tabs[2]!.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(tabs[2]);
     expect(achievements.hidden).toBe(true);
     tabs[0]!.click();
     expect(panel.root.querySelector('.talents-node')).not.toBeNull();

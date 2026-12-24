@@ -6,7 +6,7 @@ import {
 } from '../progression/meta';
 import type { MetaRules } from '../progression/meta';
 import { createStarterMetaState } from '../progression/progressionSchema';
-import { talentTrees } from '../progression/talentSchema';
+import { talentIndex } from '../progression/talentSchema';
 import { bulwarSector, kuroganeSector } from '../world/sectors';
 import { simulateSectorPath } from './simulator';
 import type { RunRewards } from '../core/metaTypes';
@@ -136,8 +136,8 @@ export function simulateTypicalRuns(
     undefined,
     rules,
   );
-  const talentIds = [...talentTrees.values()]
-    .flatMap((tree) => tree.nodes)
+  const talentIds = [...talentIndex.values()]
+    .map(({ node }) => node)
     .sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id))
     .map((node) => node.id);
   // Skiny są kosmetyczne: nie wpływają na balans, więc symulator ich nie kupuje.

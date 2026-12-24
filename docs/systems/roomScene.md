@@ -113,7 +113,7 @@ i blok, rzut przywraca ostrze, 1/2/3 wybiera broń, moce działają niezależnie
 `god`, `viewmodel <on|off>` (ręce i broń w kadrze, do zrzutów), `spawn <id> [n]` (1–50, 8 m przed graczem), `hit <dmg>`, `kill all`, `wave <n>`,
 `status <id> [s]`, `hurt <n>`, `tp <x> <z> [yawDeg] [pitchDeg] [floorY]`,
 `look <yawDeg> [pitchDeg]`, `execute ready`, `weaken <procent>`, `hazard list`,
-`hazard detonate <id>`, `implant <id>`, `talent <id>|reset`, `boss phase <n>`,
+`hazard detonate <id>`, `implant <id>`, `talent <id>|all|reset`, `boss phase <n>`,
 `boss pattern summon|shield`, a w trybach `conquest capture <A–E>`,
 `conquest tickets <n>`, `assault destroy <A|B>`, `assault lives <n>`,
 `heist grab|drop|extract|lives <n>` i w misji `objective done <id>`.

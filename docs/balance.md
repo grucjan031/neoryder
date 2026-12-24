@@ -2727,7 +2727,6 @@ Fala podaje górną granicę z danych ostrza plazmowego: 48 obrażeń pojedyncze
 | Burzownik        | 3 × assaulter                                   |       0.767 |     0.767 |       0.0% | 234.783 | 234.783 |       0.0% |
 | Metronom Chóru   | 3 × executor, Łukomiot                          |       9.517 |     9.267 |      -2.6% |  69.352 |  71.223 |       2.7% |
 | Metronom Chóru   | 3 × executor kolejno, Łukomiot                  |      21.517 |    18.267 |     -15.1% |  30.674 |  36.131 |      17.8% |
-| Domknięcie       | 3 × executor kolejno, kombo ostrza              |       4.917 |     4.917 |       0.0% | 134.237 | 134.237 |       0.0% |
 | Iskrownik        | 5 × executor, Łukomiot                          |      16.267 |    14.517 |     -10.8% |  67.623 |  75.775 |      12.1% |
 | Detonator Helixy | executor, granat EMP                            |      24.767 |    15.767 |     -36.3% |   8.883 |  13.953 |      57.1% |
 | Detonator Helixy | 3 × shielder kolejno, granatnik kasetowy        |       5.033 |     4.200 |     -16.6% |  53.642 |  64.286 |      19.8% |

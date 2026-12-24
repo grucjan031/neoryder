@@ -9,6 +9,7 @@ import { createMemorySaveStore, SAVE_VERSION } from '../../src/core/save';
 import type { MetaSave, RunEnded, SaveStore } from '../../src/core/save';
 import { tuning } from '../../src/core/tuning';
 import playerData from '../../src/data/scenes/roomPlayer.json';
+import { perkParams } from '../../src/progression/talentSchema';
 import { MetaManager, runIdOf } from '../../src/progression/meta';
 import {
   loadMetaManager,
@@ -128,7 +129,7 @@ function recordingStore(calls: string[], inner = createMemorySaveStore()) {
   return store;
 }
 
-/** Stan meta z ekwipunkiem, talentami podnoszącymi maxHealth i poziomem zagrożenia 2. */
+/** Stan meta z ekwipunkiem, talentem podnoszącym maxEnergy i poziomem zagrożenia 2. */
 function configuredMeta(): MetaManager {
   const meta = new MetaManager(createStarterMetaState());
   meta.debugUnlockAll();
@@ -139,8 +140,8 @@ function configuredMeta(): MetaManager {
     powers: ['push'],
     modules: { rifle: ['incendiary'] },
   });
-  meta.debugGrantTalent('bladeRoot');
-  meta.debugGrantTalent('bladeServoFrame');
+  meta.debugGrantTalent('melPerfectParry');
+  meta.debugGrantTalent('resCapacitor');
   const state = meta.state;
   state.threat = { max: 2, selected: 2 };
   return new MetaManager(state);
@@ -239,7 +240,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it('loadout=meta startuje run z ekwipunkiem, talentami, zdrowiem i poziomem zagrożenia z meta', async () => {
+it('loadout=meta startuje run z ekwipunkiem, talentami, energią i poziomem zagrożenia z meta', async () => {
   const store = createMemorySaveStore();
   const meta = configuredMeta();
   await saveMetaManager(store, meta);
@@ -254,9 +255,10 @@ it('loadout=meta startuje run z ekwipunkiem, talentami, zdrowiem i poziomem zagr
   expect((scene.query('runState') as RunState).loadout.modules).toEqual({
     rifle: ['incendiary'],
   });
-  expect(state.talents).toEqual(['bladeRoot', 'bladeServoFrame']);
+  expect(state.talents).toEqual(['melPerfectParry', 'resCapacitor']);
   expect(state.threatLevel).toBe(2);
-  expect(state.hp).toBe(playerData.maxHealth + 15);
+  expect(state.hp).toBe(playerData.maxHealth);
+  expect(state.energy).toBe(100 + perkParams('resCapacitor').energy);
   expect((scene.query('meta') as { xp: number }).xp).toBe(meta.state.xp);
   expect(scene.query('level')).toMatchObject({
     level: meta.level,

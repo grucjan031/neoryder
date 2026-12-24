@@ -1,6 +1,6 @@
 {
   "loadout": "classic",
-  "talents": ["hybridDoubleJump"],
+  "talents": ["melLightStep"],
   "completionSound": "waveCleared",
   "markerRadius": 0.7,
   "markerColor": "#fff1d6",

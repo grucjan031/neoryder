@@ -37,6 +37,7 @@ export const SFX_EVENTS = [
   'power_effect',
   'player_landed',
   'dash_used',
+  'perk_triggered',
   'enemy_telegraph',
   'enemy_footstep',
   'enemy_drive',

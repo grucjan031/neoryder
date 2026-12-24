@@ -1,36 +1,27 @@
 {
-  "freePoints": "Talent points: {n}",
+  "freePoints": "Free points",
+  "spentPoints": "Spent: {spent} of {total}",
   "level": "Level {n}",
-  "trees": {
-    "blade": "Blade",
-    "resonance": "Resonance",
-    "gunner": "Gunner",
-    "hybrid": "Hybrids"
-  },
-  "tier": "Tier {tier}",
-  "tierRequirement": "requires {need} pts · {spent} spent",
-  "tierOpen": "no requirements · {spent} spent",
-  "cost": "Cost: {n} talent pts",
-  "costShort": "{n} pts",
+  "nextLevel": "Next point at level {n}",
+  "maxLevel": "Top level, all points earned",
+  "treePoints": "{n} pt",
+  "pathProgress": "{n}/{total}",
+  "cost": "{n} pt",
   "states": {
     "bought": "purchased",
     "available": "available",
+    "points": "not enough points",
     "locked": "locked"
   },
   "reasons": {
-    "requires": "requires: {name}",
-    "tier": "threshold: {n} pts in tree",
-    "points": "insufficient points",
-    "treePoints": "requires {parts}",
-    "treePart": "{n} pts in {tree}",
-    "treeJoin": " and "
+    "locked": "Buy first: {name}.",
+    "points": "Points missing: {n}."
   },
-  "bladeInactive": "Does not work with the current blade",
-  "detailsHint": "Select a node to see its effect, cost and requirements.",
-  "detailsCost": "Cost: {n} talent pts",
-  "buy": "Buy · {n} pts",
-  "treesLabel": "Talent trees",
-  "hybridNote": "Spend points in other trees to unlock hybrids.",
+  "detailsHint": "Select a perk to see what it does.",
+  "position": "{path} path · perk {n} of {total}",
+  "buy": "Buy · {n} pt",
+  "owned": "The perk works from your next trip into the city.",
+  "treesLabel": "Talent tabs",
   "reset": "Reset talents",
   "resetConfirm": {
     "title": "Reset talents?",

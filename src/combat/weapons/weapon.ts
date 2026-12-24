@@ -34,7 +34,28 @@ export interface WeaponInput {
 export type CoolingPhase =
   'waiting' | 'window' | 'late' | 'penalty' | 'success';
 
+/** Premie jednego strzału z perków talentów. */
+export interface ShotBoost {
+  /** Mnożnik obrażeń. */
+  damage: number;
+  /** Wybuch w miejscu trafienia. */
+  blast: { damage: number; radiusM: number } | null;
+}
+
+/** Perki talentów zmieniające strzał i przegrzanie (`PerkSystem`). */
+export interface WeaponPerks {
+  /** Pobiera premie naładowane na ten strzał. */
+  shot(): ShotBoost | null;
+  /** Dodatkowe cele przebijane przez pocisk. */
+  pierce(): { targets: number; falloff: number } | null;
+  /** Wybuch strzału broni natychmiastowej. */
+  blast(point: Vec3, blast: { damage: number; radiusM: number }): void;
+  /** Strzelanie bez ciepła zamiast blokady; `null` = zwykłe przegrzanie. */
+  overdrive(): { durationS: number; endHeat: number } | null;
+}
+
 export interface WeaponDeps {
+  perks?: WeaponPerks;
   applyAimKick?(pitchDeg: number, yawDeg: number): void;
   recoverAimKick?(deg: number): void;
   attackSpeed?(): number;
@@ -82,6 +103,10 @@ export class Weapon {
   private publishedAngle?: number;
   private lockS = 0;
   private windowInS = 0;
+  /** Kontrolowane przegrzanie: ile zostało, czas całości i ułamek ciepła na końcu. */
+  private overdriveS = 0;
+  private overdriveTotalS = 1;
+  private overdriveEndHeat = 0;
   private coolingAttempt?: 'penalty' | 'success';
   private coolingEventS = 0;
   private lastHeat = 0;
@@ -165,7 +190,34 @@ export class Weapon {
       : 'late';
   }
 
+  /** Trwa strzelanie bez ciepła po kontrolowanym przegrzaniu. */
+  get overdrive(): boolean {
+    return this.overdriveS > 0;
+  }
+
+  /** Ciepło jednego strzału (wiązka: jednego tiku); 0 dla broni, która się nie grzeje. */
+  get shotHeat(): number {
+    const def = this.definition;
+    if ('noOverheat' in def && def.noOverheat) return 0;
+    if (def.fireMode === 'beam') return def.heatPerS / def.tickHz;
+    return 'heatPerShot' in def ? def.heatPerShot : 0;
+  }
+
+  /** Strzał grzeje broń; pełne ciepło uruchamia blokadę albo kontrolowane przegrzanie. */
+  private addHeat(amount: number): void {
+    if (this.overdrive) return;
+    this.heat.add(amount, { resetDelay: true });
+    if (this.heat.current >= this.heat.max) this.startOverheat();
+  }
+
   private startOverheat(): void {
+    if (this.overdrive) return;
+    const relief = this.overheated ? null : this.deps.perks?.overdrive();
+    if (relief) {
+      this.overdriveS = this.overdriveTotalS = relief.durationS;
+      this.overdriveEndHeat = relief.endHeat;
+      return;
+    }
     const config = this.ctx.tuning.weapons;
     const entering = !this.overheated;
     this.lockS =
@@ -228,6 +280,7 @@ export class Weapon {
     this.firstShot = true;
     this.rng = this.ctx.rng.fork(this.definition.id);
     this.lockS = 0;
+    this.overdriveS = 0;
     this.cooldownS = 0;
     this.chargeSpent = false;
     this.coolingEventS = 0;
@@ -306,6 +359,7 @@ export class Weapon {
     // Zewnętrzne podgrzanie zasobu również uruchamia blokadę.
     if (
       !this.overheated &&
+      !this.overdrive &&
       this.heat.max > 0 &&
       this.heat.current >= this.heat.max
     ) {
@@ -326,7 +380,17 @@ export class Weapon {
             ? (this.definition.spreadBloom?.recoverDegPerS ?? 0)
             : 0),
     );
-    this.heat.step(dt);
+    if (this.overdrive) {
+      this.overdriveS = Math.max(0, this.overdriveS - dt);
+      const left = this.overdriveS / this.overdriveTotalS;
+      this.heat.set(
+        Math.min(
+          this.heat.current,
+          this.heat.max *
+            (this.overdriveEndHeat + (1 - this.overdriveEndHeat) * left),
+        ),
+      );
+    } else this.heat.step(dt);
     this.lockS = Math.max(0, this.lockS - dt);
     if (this.lockS < Number.EPSILON * 16) this.lockS = 0;
     // Osobliwość poza misjami fabularnymi nie odnawia ładunku w czasie (jeden na mapę).
@@ -434,6 +498,7 @@ export class Weapon {
     }
     if (burst) this.burstLeft = (this.burstLeft || burst.count) - 1;
     ammo?.consume();
+    const boost = this.deps.perks?.shot() ?? null;
     if (this.definition.fireMode === 'arc') {
       const points = fireArc(
         this.definition,
@@ -441,7 +506,9 @@ export class Weapon {
         this.owner,
         this.deps,
         this.ctx.tuning.weapons.headshotMultiplier,
+        boost?.damage,
       );
+      if (boost?.blast) this.deps.perks?.blast(points[1]!, boost.blast);
       this.ctx.bus.emit('weapon_arc', { points });
     } else
       fireProjectile(
@@ -457,6 +524,8 @@ export class Weapon {
         spreadScale,
         this.halfAngleDeg,
         def.headshotMultiplier ?? this.ctx.tuning.weapons.headshotMultiplier,
+        boost,
+        this.deps.perks?.pierce(),
       );
     const m = this.ctx.tuning.melee;
     const speed = Math.max(
@@ -480,10 +549,8 @@ export class Weapon {
     this.cooldownS =
       1 / (this.burstLeft && burst ? burst.rateHz : def.fireRateHz) / speed;
     this.shotCount++;
-    if (!('noOverheat' in def && def.noOverheat)) {
-      this.heat.add(this.definition.heatPerShot, { resetDelay: true });
-      if (this.heat.current >= this.heat.max) this.startOverheat();
-    }
+    if (!('noOverheat' in def && def.noOverheat))
+      this.addHeat(this.definition.heatPerShot);
     this.ctx.bus.emit('weapon_fired', {
       weapon: this.definition.id,
       owner: this.owner,
@@ -591,10 +658,15 @@ export class Weapon {
       if (ammo && !ammo.available()) break;
       this.beamTickS -= 1 / def.tickHz;
       ammo?.consume();
+      const boost = this.deps.perks?.shot();
+      // Naładowany tik wiązki jest wart sekundy strzelania, bo sam tik jest za krótki.
+      const tick =
+        amount + (boost ? def.dps * Math.max(0, boost.damage - 1) : 0);
+      if (boost?.blast) this.deps.perks?.blast(hit.point, boost.blast);
       if (hit.target !== null && hit.distance <= def.rangeM)
         this.deps.damage!.deal(hit.target, {
           source: this.owner,
-          amount: amount * (hit.headshot ? weapons.headshotMultiplier : 1),
+          amount: tick * (hit.headshot ? weapons.headshotMultiplier : 1),
           weaponId: def.id,
           distanceM: hit.distance,
           tags: def.tags,
@@ -612,9 +684,8 @@ export class Weapon {
           ...(def.statuses ? { statuses: def.statuses } : {}),
         });
     }
-    this.heat.add(def.heatPerS * dt, { resetDelay: true });
-    if (this.heat.current >= this.heat.max) {
-      this.startOverheat();
+    this.addHeat(def.heatPerS * dt);
+    if (this.overheated) {
       beam.active = false;
       this.beamTickS = 0;
     }

@@ -106,9 +106,10 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                 |
 | C wydajność             | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
 | Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
-| D talenty               | w toku, gałąź `talenty`, worktree `neoryder-run28`                                                                                                       |
+| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                 |
 | E mentor                | w toku, gałąź `mentor`, worktree `neoryder-run29`                                                                                                        |
-| F, G, H, I, J, etap 4   | czeka                                                                                                                                                    |
+| F run31                 | w toku, gałąź `run31`, worktree `neoryder-run28`                                                                                                         |
+| G, H, I, J, etap 4      | czeka                                                                                                                                                    |
 
 ## Uwagi do etapu I i 4
 
@@ -118,3 +119,6 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 - `tests/e2e/hub.spec.ts:39` jest na granicy limitu 2 minut.
 - Wilk na 3. poziomie lądujący tuż przy graczu na moment zasłania ekran fioletem.
 - Obrazki z ComfyUI (37) można podmienić na wersje Codexa po resecie jego limitu.
+- Perki: liczniki Kataklizmu, Awatara i Arsenału giną po odświeżeniu strony; przy komplecie perków i spelli na ekranie jest gęsto.
+- Obrazki do wymiany w pierwszej kolejności: `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
+- Po użyciu klawisza płótno gry dostaje żółtą obwódkę fokusu (`soundCaptions.css`), sprawdzić w zwykłej grze.

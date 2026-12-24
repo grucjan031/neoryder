@@ -10,6 +10,7 @@ import {
   runIdOf,
   talentPoints,
 } from '../../src/progression/meta';
+import { talentIndex } from '../../src/progression/talentSchema';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { loadoutSchema } from '../../src/progression/loadout';
 import { MAX_APPLIED_RUN_IDS, MAX_LAST_RUNS } from '../../src/core/metaTypes';
@@ -395,7 +396,7 @@ describe('MetaManager zakupy i ekwipunek', () => {
       weapons: ['pistol', 'rifle'],
       modules: { rifle: [], pistol: [] },
     });
-    meta.debugGrantTalent('gunnerDualPrimary');
+    meta.debugGrantTalent('gunDualPrimary');
     expect(meta.dualPrimary).toBe(true);
     meta.setLoadout({ ...base, weapons: ['sniper', 'rifle'], modules: {} });
     expect(meta.state.loadout.weapons).toEqual(['sniper', 'rifle']);
@@ -429,7 +430,7 @@ describe('MetaManager zapis', () => {
   it('wczytuje stan meta v3 bez modules bez migracji i zachowuje postęp', () => {
     const meta = make();
     meta.debugAddData(217);
-    meta.debugGrantTalent('bladeRoot');
+    meta.debugGrantTalent('melPerfectParry');
     const old = meta.serialize();
     const { modules: omitted, ...loadout } = old.loadout;
     expect(omitted).toEqual({});
@@ -458,61 +459,63 @@ describe('MetaManager zapis', () => {
 });
 
 describe('MetaManager talenty', () => {
-  /** Poziom 20 daje 19 punktów talentów. */
+  /** Poziom 30 daje 29 punktów talentów. */
   function rich(bus?: EventBus): MetaManager {
     const meta = make(bus);
     meta.debugAddXp(xpToNext.reduce((a, b) => a + b, 0));
+    expect(meta.level).toBe(30);
+    expect(meta.talentPoints).toBe(29);
     return meta;
   }
+  const buyPath = (meta: MetaManager, ids: readonly string[]) =>
+    ids.forEach((id) => meta.buyTalent(id));
+  const pathOf = (id: string) =>
+    talentIndex.get(id)!.path.perks.map((perk) => perk.id);
 
-  it('odrzuca zakup bez punktów, nieznany i powtórzony węzeł', () => {
-    expect(() => make().buyTalent('bladeRoot')).toThrow('Za mało punktów');
+  it('odrzuca zakup bez punktów, nieznany i powtórzony perk', () => {
+    expect(() => make().buyTalent('melPerfectParry')).toThrow(
+      'Za mało punktów',
+    );
     const meta = rich();
-    expect(() => meta.buyTalent('nope')).toThrow('Nieznany talent');
-    meta.buyTalent('bladeRoot');
-    expect(() => meta.buyTalent('bladeRoot')).toThrow('Już kupione');
+    expect(() => meta.buyTalent('bladeRoot')).toThrow('Nieznany talent');
+    meta.buyTalent('melPerfectParry');
+    expect(() => meta.buyTalent('melPerfectParry')).toThrow('Już kupione');
+    expect(meta.freePoints).toBe(28);
   });
 
-  it('odrzuca zakup bez wymaganego węzła', () => {
-    const meta = rich();
-    expect(() => meta.buyTalent('bladeRiposte')).toThrow('Wymagany talent');
-    expect(meta.state.talents).toEqual([]);
+  it('każdą ścieżkę kupuje się po kolei: koszty 1, 1, 2, 2, 3', () => {
+    for (const { path, node, previous } of talentIndex.values()) {
+      if (!previous) continue;
+      const meta = rich();
+      const before = path.perks.slice(0, path.perks.indexOf(previous));
+      buyPath(
+        meta,
+        before.map(({ id }) => id),
+      );
+      const free = meta.freePoints;
+      expect(() => meta.buyTalent(node.id), node.id).toThrow('Wymagany talent');
+      meta.buyTalent(previous.id);
+      expect(meta.freePoints).toBe(free - previous.cost);
+      meta.buyTalent(node.id);
+      expect(meta.freePoints).toBe(free - previous.cost - node.cost);
+    }
+    for (const { path } of talentIndex.values())
+      expect(path.perks.map(({ cost }) => cost)).toEqual([1, 1, 2, 2, 3]);
   });
 
-  it('odrzuca zakup poniżej progu drzewka i przyjmuje po jego spełnieniu', () => {
+  it('29 punktów to trzy pełne ścieżki i dwa pierwsze perki, więcej się nie da', () => {
     const meta = rich();
-    meta.buyTalent('bladeRoot');
-    meta.buyTalent('bladeDashCut'); // 3 pkt w drzewku
-    expect(meta.spentInTree('blade')).toBe(3);
-    // bladeThrowEdge: tier 3, wymaga bladeDashCut (jest) i 4 pkt w drzewku (są 3).
-    expect(() => meta.buyTalent('bladeThrowEdge')).toThrow('Wymagane 4 pkt');
-    meta.buyTalent('bladeRiposte');
-    meta.buyTalent('bladeThrowEdge');
-    expect(meta.state.talents).toContain('bladeThrowEdge');
-  });
-
-  it('hybryda bez wymaganych punktów w drzewkach jest odrzucona', () => {
-    const meta = rich();
-    expect(() => meta.buyTalent('hybridStormDancer')).toThrow('Wymagane 3 pkt');
-    meta.buyTalent('bladeRoot');
-    meta.buyTalent('bladeDashCut');
-    expect(() => meta.buyTalent('hybridStormDancer')).toThrow('Wymagane 3 pkt');
-  });
-
-  it('hybryda po zainwestowaniu w oba drzewka odejmuje punkty i nie liczy się do drzewek', () => {
-    const meta = rich();
-    for (const id of [
-      'bladeRoot',
-      'bladeDashCut',
-      'resonanceRoot',
-      'resonanceCapacitor',
-    ])
-      meta.buyTalent(id);
-    const before = meta.freePoints;
-    meta.buyTalent('hybridStormDancer');
-    expect(meta.freePoints).toBe(before - 2);
-    expect(meta.spentInTree('blade')).toBe(3);
-    expect(meta.spentInTree('hybrid')).toBe(2);
+    buyPath(meta, pathOf('resCapacitor'));
+    buyPath(meta, pathOf('gunColdBlood'));
+    buyPath(meta, pathOf('melPerfectParry'));
+    expect(meta.spentPoints).toBe(27);
+    for (const tree of ['resonance', 'gunner', 'blade'] as const)
+      expect(meta.spentInTree(tree)).toBe(9);
+    meta.buyTalent('melLightStep');
+    meta.buyTalent('melBloodPulse');
+    expect(meta.freePoints).toBe(0);
+    expect(() => meta.buyTalent('melThroatLeap')).toThrow('Za mało punktów');
+    expect(meta.state.talents).toHaveLength(17);
   });
 
   it('zakup emituje talents_changed, a reset zwraca wszystkie punkty', () => {
@@ -520,26 +523,39 @@ describe('MetaManager talenty', () => {
     const events: GameEvents['talents_changed'][] = [];
     bus.on('talents_changed', (e) => events.push(e));
     const meta = rich(bus);
-    const total = meta.freePoints;
-    for (const id of ['bladeRoot', 'resonanceRoot', 'gunnerRoot'])
-      meta.buyTalent(id);
-    expect(events.at(-1)?.talents).toEqual([
-      'bladeRoot',
-      'resonanceRoot',
-      'gunnerRoot',
-    ]);
+    const ids = ['melPerfectParry', 'resCapacitor', 'gunColdBlood'];
+    buyPath(meta, ids);
+    expect(events.at(-1)?.talents).toEqual(ids);
     expect(meta.spentPoints).toBe(3);
     meta.resetTalents();
     expect(meta.state.talents).toEqual([]);
-    expect(meta.freePoints).toBe(total);
+    expect(meta.freePoints).toBe(29);
     expect(events.at(-1)?.talents).toEqual([]);
+    meta.buyTalent('melPerfectParry');
+    expect(meta.freePoints).toBe(28);
+  });
+
+  it('trzeci slot spella: otwiera go resThirdPower, reset zdejmuje spell, ale zostawia go kupionego', () => {
+    const meta = rich();
+    meta.debugUnlockAll();
+    expect(meta.powerSlots).toBe(2);
+    const three = { ...meta.state.loadout, powers: ['push', 'grab', 'chain'] };
+    expect(() => meta.setLoadout(three)).toThrow();
+    buyPath(meta, ['resCapacitor', 'resFlow', 'resThirdPower']);
+    expect(meta.powerSlots).toBe(3);
+    meta.setLoadout(three);
+    expect(meta.loadout().powers).toEqual(three.powers);
+    meta.resetTalents();
+    expect(meta.powerSlots).toBe(2);
+    expect(meta.loadout().powers).toEqual(['push', 'grab']);
+    expect(meta.powerLevel('chain')).toBeGreaterThan(0);
   });
 
   it('debugGrantTalent dodaje bez kosztu i odrzuca nieznany id', () => {
     const meta = make();
-    meta.debugGrantTalent('bladeRoot');
-    meta.debugGrantTalent('bladeRoot');
-    expect(meta.state.talents).toEqual(['bladeRoot']);
+    meta.debugGrantTalent('melRiposte');
+    meta.debugGrantTalent('melRiposte');
+    expect(meta.state.talents).toEqual(['melRiposte']);
     expect(() => meta.debugGrantTalent('nope')).toThrow('Nieznany talent');
   });
 });

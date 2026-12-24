@@ -213,8 +213,10 @@ import { modulePatches } from '../progression/moduleSchema';
 import type { ResolvedLoadout } from '../progression/patches';
 import type { DefinitionPatch } from '../core/metaTypes';
 import { SynergySystem } from '../progression/synergies';
-import { talentTrees } from '../progression/talentSchema';
-import { resolveTalents, TalentSystem } from '../progression/talents';
+import { talentIndex } from '../progression/talentSchema';
+import { TalentSystem } from '../progression/talents';
+import { perkCarry } from '../progression/perks';
+import { ScenePerks } from './scenePerks';
 import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
@@ -348,6 +350,7 @@ export class RoomScene implements Scene {
   private fpsCamera!: FpsCamera;
   private scopeVignette!: ScopeVignette;
   private energy!: PlayerEnergy;
+  private perks!: ScenePerks;
   private blade!: PlasmaBlade;
   private execute!: ExecuteSystem;
   private executeTarget: EntityId | null = null;
@@ -505,15 +508,11 @@ export class RoomScene implements Scene {
     if (!node)
       throw new Error('RoomScene wymaga bieżącego węzła w mapie runu.');
     this.node = { ...node, next: [...node.next] };
-    // Łatki: talenty (po id węzła), moduły (po slotach), opcje sceny.
+    // Łatki: moduły (po slotach), opcje sceny.
     this.initialTalentIds = [...new Set(run.talents)];
     this.resolved = resolveLoadout(
       run.loadout,
-      [
-        ...resolveTalents(this.initialTalentIds).patches,
-        ...modulePatches(run.loadout),
-        ...(options.patches ?? []),
-      ],
+      [...modulePatches(run.loadout), ...(options.patches ?? [])],
       run.powerLevels,
     );
     this.loadout = run.loadout;
@@ -1102,6 +1101,7 @@ export class RoomScene implements Scene {
         },
         threatOrigin: () => this.player.getState().position,
         loadout: this.hudLoadout(),
+        affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.waves.waves.length,
         ...(this.options.linearMission
           ? { deathScreen: false, showWaves: false }
@@ -1135,6 +1135,25 @@ export class RoomScene implements Scene {
     );
     this.energy.set(this.run.energy);
     this.root.add(this.flyingBlade.root);
+    this.perks = new ScenePerks(this.root, {
+      ctx,
+      player: this.player,
+      playerStats: this.playerStats,
+      manager: () => this.manager,
+      owned: (id) => this.talentSystem.has(id),
+      damage: this.damage,
+      statuses: this.statuses,
+      health: this.health,
+      energy: this.energy,
+      projectiles: this.projectiles,
+      weapon: () => this.weapons?.[this.weaponSlot],
+      held: () => this.heldItem?.held ?? this.loadout.startHeld ?? 'blade',
+      aim: () => this.heldItem?.aim ?? 0,
+      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      ...('seed' in this.run
+        ? { carry: perkCarry(ctx, `${this.run.seed}:${this.run.startedAtMs}`) }
+        : {}),
+    });
     this.createExecute();
     this.blade = new PlasmaBlade(
       this.resolved.blade,
@@ -1145,6 +1164,7 @@ export class RoomScene implements Scene {
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
         tryExecute: () => this.execute.tryExecute(),
+        perks: this.perks.blade,
         energy: this.energy.pool,
         queryArc: (reach, width, shape) => this.queryArc(reach, width, shape),
         querySegment: (from, to, radius, dash, dir) =>
@@ -1258,8 +1278,6 @@ export class RoomScene implements Scene {
         this.emitHealth();
       },
       userPosition: () => this.player.getState().position,
-      allyPosition: (ally) => this.squad?.get(ally)?.position ?? null,
-      grantBarrier: (seconds) => this.powers.barrier?.grant(seconds),
       applyStatus: (target, app) => this.statuses.apply(target, app, playerId),
       addEnergy: (n) => this.energy.add(n),
       coolWeapon: (amount) => this.weapon.vent(amount),
@@ -1884,7 +1902,7 @@ export class RoomScene implements Scene {
     this.implantSystem.set(this.initialImplantIds, { adjustHealth: false });
   }
 
-  /** Talenty (ADR 0007 pkt 4): modyfikatory na obu instancjach `Stats`, tagi i wyzwalacze w synergiach. */
+  /** Talenty (ADR 0007 pkt 4): modyfikatory na obu instancjach `Stats` i tagi w synergiach; resztę liczy `perks`. */
   private applyTalents(): void {
     this.talentSystem = new TalentSystem({
       stats: [this.playerStats, this.player.stats],
@@ -1902,20 +1920,14 @@ export class RoomScene implements Scene {
     this.talentSystem.set(this.initialTalentIds, { adjustHealth: false });
   }
 
-  /** Tagi ekwipunku, implantów i talentów oraz wyzwalacze implantów i talentów do `SynergySystem`. */
+  /** Tagi ekwipunku, implantów i talentów oraz wyzwalacze implantów do `SynergySystem`. */
   private refreshSynergyInputs(): void {
     this.synergies.setTags([
       ...this.loadout.tags,
       ...this.implantSystem.tags(),
       ...this.talentSystem.tags(),
     ]);
-    this.synergies.setImplantTriggers([
-      ...this.implantSystem.triggers(),
-      ...this.talentSystem.triggers().map(({ talentId, trigger }) => ({
-        implantId: `talent:${talentId}`,
-        trigger,
-      })),
-    ]);
+    this.synergies.setImplantTriggers([...this.implantSystem.triggers()]);
   }
 
   private spawnPosition(): Vec3 {
@@ -1940,7 +1952,9 @@ export class RoomScene implements Scene {
       stats: this.playerStats,
       invulnMs: () => this.ctx.tuning.damage.playerInvulnMs,
       invulnerable: () =>
-        this.player.isInvulnerable() || (this.execute?.invulnerable() ?? false),
+        this.player.isInvulnerable() ||
+        (this.execute?.invulnerable() ?? false) ||
+        (this.perks?.invulnerable ?? false),
     });
   }
 
@@ -1977,6 +1991,7 @@ export class RoomScene implements Scene {
         return enemies;
       },
       aim: () => this.aim(),
+      perk: () => this.perks?.blade.execution() ?? null,
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
       addEnergy: (amount) => this.energy.add(amount),
       heal: (amount) => {
@@ -2138,6 +2153,7 @@ export class RoomScene implements Scene {
     }
     this.powers?.reset();
     this.powers = PowerSlots.fromDefinitions(this.resolved.powers, {
+      perks: this.perks.spells,
       owner: this.player.id,
       bus: this.ctx.bus,
       tuning: this.ctx.tuning,
@@ -2190,6 +2206,7 @@ export class RoomScene implements Scene {
       this.playerStats,
       {
         projectiles: this.projectiles,
+        perks: this.perks.weapon,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
         damage: this.damage,
         ownerPosition: () => this.player.getState().position,
@@ -2220,6 +2237,10 @@ export class RoomScene implements Scene {
   /** Sala prób: pełna energia bez czekania. */
   protected refillEnergy(): void {
     if (this.energy.current < this.energy.max) this.energy.set(this.energy.max);
+  }
+
+  protected setEnergy(value: number): void {
+    this.energy.set(Math.min(this.energy.max, value));
   }
 
   /** Sala prób: poniżej progu zdrowie wraca do pełna. */
@@ -2530,6 +2551,7 @@ export class RoomScene implements Scene {
     }
     this.energy.step(pdt);
     this.synergies.step(pdt);
+    this.perks.step(pdt);
     this.damage.step(dt);
     this.hazards.step(dt);
     if (this.risers) {
@@ -2951,6 +2973,7 @@ export class RoomScene implements Scene {
     this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
+    this.perks.render(frameDt, this.ctx);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
     const powers = this.powers.all;
@@ -3488,6 +3511,7 @@ export class RoomScene implements Scene {
     held?: 'blade' | 'gun';
   }): void {
     this.director.stop();
+    this.perks.reset();
     this.powers.reset();
     this.spellFx.clear();
     this.manager.despawnAll();
@@ -4108,23 +4132,39 @@ export class RoomScene implements Scene {
         return `Dodano implant: ${definition.name} (${definition.id})`;
       },
     );
-    const talentNodes = [...talentTrees.values()].flatMap((tree) => tree.nodes);
+    const talentIds = [...talentIndex.keys()];
     register(
       'talent',
-      `talent <id>|reset — talent na żywo (modyfikatory, tagi, wyzwalacze; łatki ekwipunku od następnego pokoju): ${talentNodes.map((node) => node.id).join(', ')}`,
+      `talent <id>|all|reset — włącz lub wyłącz perk na żywo: ${talentIds.join(', ')}`,
       (args) => {
-        if (args.length === 1 && args[0] === 'reset') {
-          this.talentSystem.clear();
+        const id = args[0] ?? '';
+        if (args.length === 1 && id === 'reset') {
+          this.setTalents([]);
           return 'Talenty pokoju wyczyszczone.';
         }
-        const id = args[0] ?? '';
-        const node = talentNodes.find((candidate) => candidate.id === id);
+        if (args.length === 1 && id === 'all') {
+          this.setTalents(talentIds);
+          return `Włączono wszystkie perki (${talentIds.length}).`;
+        }
+        const node = talentIndex.get(id)?.node;
         if (args.length !== 1 || !node)
-          return 'Podaj znany talent: talent <id> | talent reset.';
-        if (!this.talentSystem.add(id)) return `Talent już aktywny: ${id}`;
-        return `Dodano talent: ${node.name} (${node.id})`;
+          return 'Podaj znany talent: talent <id> | talent all | talent reset.';
+        const owned = this.talentSystem.has(id);
+        this.setTalents(
+          owned
+            ? this.talentSystem.ids().filter((other) => other !== id)
+            : [...this.talentSystem.ids(), id],
+        );
+        return `${owned ? 'Wyłączono' : 'Włączono'} perk: ${node.name} (${id})`;
       },
     );
+  }
+
+  /** Podmienia perki na żywo (debug, sala prób): nowe modyfikatory i czysty stan perków. */
+  protected setTalents(ids: readonly string[]): void {
+    this.perks.reset();
+    this.talentSystem.set(ids);
+    this.perks.attach();
   }
 
   /** Stan początkowy dla HUD (zdrowie i ciepło emitują zdarzenia dopiero przy zmianie). */
@@ -4431,6 +4471,7 @@ export class RoomScene implements Scene {
     this.hud?.dispose();
     this.minimap?.dispose();
     this.synergies?.dispose();
+    this.perks?.dispose();
     this.powers?.reset();
     this.puzzle?.dispose();
     this.puzzleView?.dispose();

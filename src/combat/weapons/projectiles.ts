@@ -406,13 +406,44 @@ export class ProjectileSystem {
     p.damage *= opts.damageMult ?? 1;
     if (p.explode) p.explode.damage *= opts.explosionDamageMult ?? 1;
     p.powerId = opts.powerId;
+    const previousOwner = p.owner;
     p.owner = newOwner;
     p.team = newTeam;
     p.firearmKnockback = false;
     p.hitTargets.length = 0;
     p.remainingS = p.lifetimeS;
     this.entities.setTeam(id, newTeam);
-    this.bus.emit('projectile_reflected', { id, newOwner });
+    this.bus.emit('projectile_reflected', { id, newOwner, previousOwner });
+  }
+
+  /** Mnoży obrażenia lecącego pocisku, razem z wybuchem. */
+  empower(id: EntityId, damageMult: number): void {
+    const p = this.pool.find((entry) => entry.id === id);
+    if (!p) return;
+    p.damage *= damageMult;
+    if (p.explode) p.explode.damage *= damageMult;
+  }
+
+  /** Skręca lecący pocisk ku punktowi najwyżej o `maxRad`; `false`, gdy pocisku już nie ma. */
+  steer(id: EntityId, target: Vec3, maxRad: number): boolean {
+    const p = this.pool.find((entry) => entry.id === id);
+    if (!p) return false;
+    const to = sub(target, p.pos);
+    if (Math.hypot(to.x, to.y, to.z) < 1e-6) return true;
+    const wanted = normalize(to);
+    const cos = p.dir.x * wanted.x + p.dir.y * wanted.y + p.dir.z * wanted.z;
+    const angle = Math.acos(Math.max(-1, Math.min(1, cos)));
+    const k = angle <= maxRad ? 1 : maxRad / angle;
+    const mixed = add(scale(p.dir, 1 - k), scale(wanted, k));
+    // Lot dokładnie w przeciwną stronę: mieszanka się znosi, więc pocisk zawraca od razu.
+    Object.assign(
+      p.dir,
+      Math.hypot(mixed.x, mixed.y, mixed.z) < 1e-6 ? wanted : normalize(mixed),
+    );
+    p.velocityX = p.dir.x * p.speed;
+    p.velocityY = p.dir.y * p.speed;
+    p.velocityZ = p.dir.z * p.speed;
+    return true;
   }
 
   step(dt: number): void {

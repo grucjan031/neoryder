@@ -6,8 +6,6 @@ import type { StatusQuery } from '../combat/status';
 import { statusDefinitions } from '../combat/status/statusSchema';
 import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
-import { add, distance, dot, scale, sub } from '../core/math';
-import { tuning } from '../core/tuning';
 import { computeStat, STAT_IDS } from '../core/stats';
 import type { Stats } from '../core/stats';
 
@@ -31,9 +29,6 @@ export const SYNERGY_EVENTS = [
   'before_hit',
   'ally_present',
   'electric_chain',
-  'dash_status_pass',
-  'combo_finished',
-  'ally_downed',
   'explosion',
 ] as const;
 export type SynergyEvent = (typeof SYNERGY_EVENTS)[number];
@@ -65,13 +60,6 @@ export const effectSchema = z.discriminatedUnion('kind', [
       .optional(),
   }),
   z.object({ kind: z.literal('cool_fraction'), percent: positive.max(100) }),
-  z.object({
-    kind: z.literal('next_cut'),
-    type: z.literal('percent'),
-    value: positive,
-    durationS: positive,
-  }),
-  z.object({ kind: z.literal('grant_barrier'), durationS: positive }),
   z.object({ kind: z.literal('heal'), amount: positive }),
   z.object({
     kind: z.literal('explode'),
@@ -119,7 +107,6 @@ export const whenSchema = z
     tagsAny: z.array(tag).min(1).optional(),
     /** Status celu zdarzenia (enemy_killed, damage_dealt). */
     targetStatus: tag.optional(),
-    passRadiusM: positive.optional(),
     targetIsUser: z.boolean().optional(),
   })
   .superRefine((when, ctx) => {
@@ -208,8 +195,6 @@ export interface SynergyContext {
   statuses?: StatusQuery;
   targets(): readonly EntityId[];
   position(id: EntityId): Vec3 | null;
-  allyPosition?(ally: string): Vec3 | null;
-  grantBarrier?(seconds: number): void;
   heal?(amount: number): void;
   userPosition?(): Vec3 | null;
   applyStatus?(target: EntityId, app: StatusApplication): boolean;
@@ -221,7 +206,6 @@ interface EventFacts {
   target?: EntityId;
   damage?: number;
   heatCapacity?: number;
-  allyDistance?: number;
   blast?: { point: Vec3; radiusM: number };
 }
 
@@ -236,15 +220,7 @@ interface TimedEntry {
  * Czas (modyfikatory czasowe, odnowienia) liczony w step(dt) — czasie symulacji.
  */
 export class SynergySystem {
-  private dash?: { from: Vec3; left: number; fired: Set<string> };
   private held?: 'blade' | 'gun';
-  private nextCut?: {
-    source: string;
-    type: 'percent';
-    value: number;
-    until: number;
-    swinging: boolean;
-  };
   private timeS = 0;
   private readonly hitTimes = new Map<string, number[]>();
   private readonly allies = new Set<EntityId>();
@@ -262,20 +238,6 @@ export class SynergySystem {
   ) {
     const user = ctx.user;
     this.off = [
-      bus.on('melee_swing', ({ attacker }) => {
-        if (attacker !== user || !this.nextCut) return;
-        if (this.nextCut.swinging) this.nextCut = undefined;
-        else this.nextCut.swinging = true;
-      }),
-      bus.on('combo_finished', ({ attacker }) => {
-        if (attacker === user) this.fire('combo_finished', {});
-      }),
-      bus.on('ally_downed', ({ ally }) => {
-        const pos = ctx.allyPosition?.(ally);
-        const player = ctx.userPosition?.();
-        if (pos && player)
-          this.fire('ally_downed', { allyDistance: distance(pos, player) });
-      }),
       bus.on('explosion', (e) => {
         if (e.owner === user)
           this.fire('explosion', { blast: e, tags: e.tags });
@@ -341,30 +303,12 @@ export class SynergySystem {
         if (e.newOwner === user) this.fire('projectile_reflected', {});
       }),
       bus.on('dash_used', (e) => {
-        if (e.user !== user) return;
-        this.fire('dash_used', {});
-        const from = this.ctx.userPosition?.();
-        if (
-          from &&
-          this.implantTriggers.some((d) => d.when.event === 'dash_status_pass')
-        )
-          this.dash = {
-            from: { ...from },
-            left: tuning.player.dashDurationS,
-            fired: new Set(),
-          };
+        if (e.user === user) this.fire('dash_used', {});
       }),
     ];
     const remove = ctx.damage.addOutgoingModifier?.(user, (target, hit) => {
       if (hit.tags.includes(SYNERGY_TAG)) return 1;
       const mods = [];
-      if (this.nextCut?.swinging && hit.tags.includes('#bladeCut'))
-        mods.push({
-          stat: 'damage' as const,
-          type: this.nextCut.type,
-          value: this.nextCut.value,
-          source: this.nextCut.source,
-        });
       for (const [source, entries] of this.timed)
         for (const { effect } of entries)
           if (effect.hitTags?.some((tag) => hit.tags.includes(tag)))
@@ -433,7 +377,6 @@ export class SynergySystem {
       if (ids.has(def.id)) continue;
       for (const ally of this.allies)
         this.ctx.damage.stats?.(ally)?.removeBySource(def.id);
-      if (this.nextCut?.source === def.id) this.nextCut = undefined;
       this.cooldowns.delete(def.id);
       this.hitTimes.delete(def.id);
       this.timed.delete(def.id);
@@ -461,9 +404,6 @@ export class SynergySystem {
   step(dt: number): void {
     if (!(dt > 0)) return;
     this.timeS += dt;
-    if (this.nextCut && this.timeS >= this.nextCut.until)
-      this.nextCut = undefined;
-    this.stepDash(dt);
     for (const [id, left] of [...this.cooldowns]) {
       if (left - dt <= 0) this.cooldowns.delete(id);
       else this.cooldowns.set(id, left - dt);
@@ -479,8 +419,6 @@ export class SynergySystem {
   }
 
   reset(): void {
-    this.dash = undefined;
-    this.nextCut = undefined;
     for (const id of [...this.timed.keys()]) {
       this.timed.delete(id);
       this.rebuildModifiers(id);
@@ -509,51 +447,9 @@ export class SynergySystem {
     );
   }
 
-  private stepDash(dt: number): void {
-    const dash = this.dash;
-    if (!dash) return;
-    const end = this.ctx.userPosition?.();
-    if (end) {
-      const segment = sub(end, dash.from);
-      const lengthSq = dot(segment, segment);
-      if (lengthSq > 0)
-        for (const def of this.implantTriggers) {
-          if (
-            def.when.event !== 'dash_status_pass' ||
-            !def.when.passRadiusM ||
-            dash.fired.has(def.id)
-          )
-            continue;
-          for (const target of this.ctx.targets()) {
-            const point = this.ctx.position(target);
-            if (
-              !point ||
-              !Array.from(statusDefinitions.keys()).some((id) =>
-                this.ctx.statuses?.has(target, id),
-              )
-            )
-              continue;
-            const fraction = Math.min(
-              1,
-              Math.max(0, dot(sub(point, dash.from), segment) / lengthSq),
-            );
-            const closest = add(dash.from, scale(segment, fraction));
-            if (distance(closest, point) > def.when.passRadiusM) continue;
-            dash.fired.add(def.id);
-            this.fire('dash_status_pass', { target }, def.id);
-            break;
-          }
-        }
-      dash.from = { ...end };
-    }
-    dash.left -= dt;
-    if (dash.left <= 0) this.dash = undefined;
-  }
-
-  private fire(event: SynergyEvent, facts: EventFacts, only?: string): void {
+  private fire(event: SynergyEvent, facts: EventFacts): void {
     if (facts.tags?.includes(SYNERGY_TAG)) return;
     for (const def of [...this.defs, ...this.implantTriggers]) {
-      if (only && only !== def.id) continue;
       if (def.when.event !== event || !this.isActive(def)) continue;
       if (this.cooldowns.has(def.id)) continue;
       if (!this.matches(def, facts)) continue;
@@ -572,11 +468,6 @@ export class SynergySystem {
   }
 
   private matches(def: SynergyDefinition, facts: EventFacts): boolean {
-    if (
-      def.when.event === 'ally_downed' &&
-      (facts.allyDistance ?? Infinity) > (def.when.passRadiusM ?? 0)
-    )
-      return false;
     if (def.when.event === 'damage_dealt') {
       if (def.when.targetIsUser === true) {
         if (facts.target !== this.ctx.user) return false;
@@ -597,19 +488,6 @@ export class SynergySystem {
     facts: EventFacts,
   ): boolean {
     switch (effect.kind) {
-      case 'next_cut':
-        this.nextCut = {
-          source: def.id,
-          type: effect.type,
-          value: effect.value,
-          until: this.timeS + effect.durationS,
-          swinging: false,
-        };
-        return true;
-      case 'grant_barrier':
-        if (!this.ctx.grantBarrier) return false;
-        this.ctx.grantBarrier(effect.durationS);
-        return true;
       case 'blast_status': {
         const blast = facts.blast;
         if (!blast || !this.ctx.applyStatus) return false;

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import { EventBus, type GameEvents } from '../../src/core/events';
 import type { SectorMap } from '../../src/core/runTypes';
+import { perkParams } from '../../src/progression/talentSchema';
 import { RunManager, runStateSchema } from '../../src/world/run';
 
 /**
@@ -60,11 +61,14 @@ describe('RunManager (F3-05)', () => {
     manager.dispose();
   });
   it.each([
-    { talents: [], maxHealth: 140 },
-    { talents: ['bladeRoot', 'bladeServoFrame'], maxHealth: 155 },
+    { talents: [], energy: 100 },
+    {
+      talents: ['resCapacitor'],
+      energy: 100 + perkParams('resCapacitor').energy,
+    },
   ])(
-    'nowy run ma pełne maxHealth $maxHealth mimo initialHp 100',
-    ({ talents, maxHealth }) => {
+    'nowy run ma pełne maxHealth mimo initialHp 100 i energię $energy',
+    ({ talents, energy }) => {
       const manager = new RunManager(new EventBus(), createTestMap, {
         initialHp: 100,
       });
@@ -73,7 +77,8 @@ describe('RunManager (F3-05)', () => {
           baseMaxHealth: 140,
           talents,
         });
-        expect(state.hp).toBe(maxHealth);
+        expect(state.hp).toBe(140);
+        expect(state.energy).toBe(energy);
       } finally {
         manager.dispose();
       }

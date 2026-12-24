@@ -41,7 +41,7 @@ jest osobna od postępu poligonu. Wyzwalacze i zapis opisuje
 [specyfikacja misji](missions.md#podpowiedzi-podczas-misji).
 
 - Konfiguracja `src/data/tutorial/config.json`: `loadout: "classic"`, talenty
-  `["hybridDoubleJump"]`, `completionSound: "waveCleared"` (odtwarzany przy
+  `["melLightStep"]`, `completionSound: "waveCleared"` (odtwarzany przy
   każdym zaliczeniu kroku), `markerRadius 0.7`, `markerColor #fff1d6`,
   `landingTolerance 0.15` (tolerancja wysokości stóp dla znaczników), plus
   dane fal finału (`tutorialFinal`: pierwsza przerwa 1 s, przerwa 1 s, `maxAlive 3`,
@@ -113,7 +113,7 @@ Manekiny korzystają z istniejących archetypów i mnożnika HP ×100 przez
 w 5, `gunner` w 6). Nie mają celu AI, ale nadal przyjmują trafienia, odrzut i osłonę.
 Osłabiony cel ma 10% HP i znacznik z istniejącego `ExecuteSystem`.
 Przypadkowe zabicie celu bez zaliczenia mechaniki odtwarza bieżące ćwiczenie.
-Poligon tymczasowo daje talent `hybridDoubleJump`; nie odblokowuje go w meta.
+Poligon tymczasowo daje talent `melLightStep`; nie odblokowuje go w meta.
 
 ## Dodanie kroku
 
