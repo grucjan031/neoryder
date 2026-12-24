@@ -26,6 +26,7 @@ export async function finishWarmUpFrame(
 }
 
 let current: RenderWarmUp | undefined;
+let running = false;
 
 /** Czy `main.ts` zarejestrował rozgrzewkę (jest prawdziwy renderer). */
 export function renderWarmUpActive(): boolean {
@@ -35,6 +36,11 @@ export function renderWarmUpActive(): boolean {
 /** `main.ts` rejestruje rozgrzewkę swojego pipeline'u; `undefined` ją wyłącza (testy, sprzątanie). */
 export function setRenderWarmUp(value: RenderWarmUp | undefined): void {
   current = value;
+}
+
+/** Trwa rozgrzewka za ekranem ładowania: zwykłe klatki wymusiłyby kompilację, na którą ona czeka w tle. */
+export function renderWarmingUp(): boolean {
+  return running;
 }
 
 /**
@@ -57,9 +63,11 @@ export async function warmUpRender(
       resolve();
     }, timeoutMs);
   });
+  running = true;
   try {
     await Promise.race([warm(() => cancelled), timeout]);
   } finally {
+    running = false;
     clearTimeout(timer);
   }
 }

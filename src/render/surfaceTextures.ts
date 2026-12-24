@@ -326,6 +326,14 @@ export function trackTexture(loading: Promise<void>): void {
   void loading.finally(() => pending.delete(loading));
 }
 
+/**
+ * Zwalnia pamięć karty po pokoju. Obrazy zostają, więc tekstura użyta w następnym pokoju wysyła się
+ * ponownie (w rozgrzewce); bez tego run po kilkunastu mapach trzyma na karcie tekstury wszystkich.
+ */
+export function releaseTextureMemory(): void {
+  for (const entry of entries.values()) entry.map.value?.dispose();
+}
+
 /** Zamówione dotąd tekstury są zdekodowane (albo zgłosiły brak). Rozgrzewka wysyła je przed startem gry. */
 export async function texturesSettled(): Promise<void> {
   await Promise.all(pending);

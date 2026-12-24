@@ -164,6 +164,7 @@ import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
 import { enemyWarmUp } from '../enemies/enemyWarmUp';
 import { renderWarmUpActive } from '../render/renderWarmUp';
+import { releaseTextureMemory } from '../render/surfaceTextures';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import {
@@ -544,6 +545,8 @@ export class RoomScene implements Scene {
         ?.panoramaEnabled === false,
       this.layout.panoramaDropM,
     );
+    // Pętla runu rysuje także za ekranem ładowania: niescalone części modeli nie mają trafiać na kartę.
+    this.root.visible = false;
     three.add(this.root);
     this.root.add(this.lights);
     if (this.layout.broadcast) {
@@ -1438,6 +1441,7 @@ export class RoomScene implements Scene {
     if (this.manualEncounter) this.director.stop();
     if (this.health.dead) this.onPlayerDied();
     this.render(1);
+    this.root.visible = true;
     this.initDone = true;
   }
 
@@ -4228,6 +4232,7 @@ export class RoomScene implements Scene {
     this.inmateView?.dispose();
     if (this.disposed) return;
     this.disposed = true;
+    releaseTextureMemory();
     try {
       this.disposeParts();
     } catch (error) {

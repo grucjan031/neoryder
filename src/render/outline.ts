@@ -9,6 +9,7 @@ import {
   NearestFilter,
   PlaneGeometry,
   ShaderMaterial,
+  SkinnedMesh,
   UnsignedIntType,
   Vector2,
   Vector3,
@@ -1311,7 +1312,13 @@ export class StylePipeline {
     try {
       this.render(scene, camera, 0);
     } finally {
-      for (const sample of samples) sample.visible = false;
+      for (const sample of samples) {
+        sample.visible = false;
+        // Próbek nikt już nie narysuje; pozy kości na karcie są tylko dla żywych postaci.
+        sample.traverse((node) => {
+          if (node instanceof SkinnedMesh) node.skeleton.dispose();
+        });
+      }
       restoreScene();
     }
   }

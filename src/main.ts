@@ -48,6 +48,7 @@ import { applyQuality, setResolutionScale } from './render/quality';
 import { AutoResolution } from './render/autoResolution';
 import {
   finishWarmUpFrame,
+  renderWarmingUp,
   setRenderWarmUp,
   warmUpRender,
 } from './render/renderWarmUp';
@@ -365,7 +366,7 @@ async function main(): Promise<void> {
         renderInfo?.beginFrame();
         profiler?.begin('pipeline');
         try {
-          pipeline.render(three, camera, frameDt);
+          if (!renderWarmingUp()) pipeline.render(three, camera, frameDt);
           bugShot?.afterRender();
         } finally {
           profiler?.end();
