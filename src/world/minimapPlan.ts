@@ -112,17 +112,24 @@ export class MinimapPlan {
     private readonly config: Config = tuning.ui.minimap.plan,
   ) {
     const blocks = source.blocks.filter((b) => !b.ceiling);
-    const marked = blocks.some((b) => b.walkable);
+    const points = [source.playerSpawn, ...(source.spawnPoints ?? [])];
+    const marked = points.every((p) =>
+      blocks.some(
+        (b) =>
+          b.walkable &&
+          Math.abs(p.x - b.position.x) <= b.size.x / 2 &&
+          Math.abs(p.z - b.position.z) <= b.size.z / 2,
+      ),
+    );
     this.solids = blocks.map((b) => {
       const solid = solidOf(b, config);
-      // Poziom bez oznaczonych podłóg (część misji): podłogą jest każda szeroka, płaska płyta.
+      // Podłogi oznaczone tylko częściowo (misje): podłogą jest też każda szeroka, płaska płyta.
       if (!marked && !solid.tilted)
-        solid.walkable =
+        solid.walkable ||=
           solid.max - solid.min <= config.slabM &&
           Math.min(b.size.x, b.size.z) >= config.slabSideM;
       return solid;
     });
-    const points = [source.playerSpawn, ...(source.spawnPoints ?? [])];
     this.levels = this.findLevels(source.playerSpawn.y);
     this.bounds = this.findBounds(points);
   }
@@ -136,8 +143,13 @@ export class MinimapPlan {
       areas.set(bin, (areas.get(bin) ?? 0) + s.area);
     }
     const levels: number[] = [];
+    // Podłoga startu ma pierwszeństwo przed większą płytą (strop, dno kanału) tuż obok.
+    const start = Math.round(startY / binM);
     for (const [bin, area] of [...areas].sort(
-      (a, b) => b[1] - a[1] || a[0] - b[0],
+      (a, b) =>
+        Number(b[0] === start) - Number(a[0] === start) ||
+        b[1] - a[1] ||
+        a[0] - b[0],
     )) {
       const y = bin * binM;
       if (

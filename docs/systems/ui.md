@@ -35,7 +35,7 @@ Kontrolki dla pada: PadNavigation wysyła strzałki lewo/prawo na elementy z `da
 
 ## Ustawienia
 
-Nowe klucze `Settings`: `uiScale` (0.8–1.4), `uiVolume` (0–1, domyślnie 0.7), `reduceMotion`. Stare zapisy wczytują się z wartościami domyślnymi (test `uiSystem.test.ts`). Ekran: zakładki Rozgrywka, Grafika, Dźwięk, Sterowanie: klawiatura, Sterowanie: pad, Dostępność; „Przywróć domyślne” (R / Y) resetuje bieżącą zakładkę po potwierdzeniu modalem.
+Nowe klucze `Settings`: `uiScale` (0.8–1.4), `uiVolume` (0–1, domyślnie 0.7), `reduceMotion`, `minimap` (`enabled`, `size`: `small`/`medium`/`large`, `rotate`; opis w `hud.md`). Stare zapisy wczytują się z wartościami domyślnymi (test `uiSystem.test.ts`). Ekran: zakładki Rozgrywka, Grafika, Dźwięk, Sterowanie: klawiatura, Sterowanie: pad, Dostępność; „Przywróć domyślne” (R / Y) resetuje bieżącą zakładkę po potwierdzeniu modalem.
 
 ## Ekrany U1
 

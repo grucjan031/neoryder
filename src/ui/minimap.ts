@@ -411,11 +411,14 @@ export function paintFloor(
   ctx: CanvasRenderingContext2D,
   floor: PlanFloor,
 ): void {
+  // Cienki obrys w kolorze podłogi zamyka szpary między sąsiednimi płytami.
+  ctx.lineWidth = 0.12;
   for (const { shape, raise } of floor.floors) {
     ctx.beginPath();
     trace(ctx, shape);
-    ctx.fillStyle = PLAN.floor[raise];
+    ctx.fillStyle = ctx.strokeStyle = PLAN.floor[raise];
     ctx.fill();
+    ctx.stroke();
   }
   ctx.fillStyle = PLAN.cover;
   for (const shape of floor.covers) {

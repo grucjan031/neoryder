@@ -71,22 +71,21 @@ Widok modelu GLB (`EnemyView.smoothGait`, `applyGaitMotion`) wygładza obrót ko
 | Pole                  | Wieżyczka (`turret`)                                | Dron-haker (`hacker`)               |
 | --------------------- | --------------------------------------------------- | ----------------------------------- |
 | HP / koszt zagrożenia | 70 / 3                                              | 24 / 2,5                            |
-| Ruch / obrót          | stacjonarna / 45°/s                                 | 4,5 m/s / 360°/s                    |
+| Ruch / obrót          | podwozie do 2,8 m/s / głowica 45°/s                 | 4,5 m/s / 360°/s                    |
 | Zasięg                | 20 m                                                | 15 m, dystans preferowany 9 ± 2,5 m |
 | Telegraf / odnowienie | 0,9 s / 2 s po serii                                | 1,2 s / 5 s                         |
 | Atak                  | 3 pociski po 10 obrażeń co 0,3 s, 60 m/s, życie 4 s | wiązka 2 obrażeń i `jammed` na 3 s  |
 | Chwyt / odrzut        | nie / odporność 1                                   | tak (5 kg) / odporność 0            |
 
-Wieżyczka (`Turret extends Gunner`) korzysta z maszyny stanów Strzelca; `stationary` pomija ruch,
+Wieżyczka (`Turret extends Gunner`) korzysta z maszyny stanów Strzelca. Domyślnie jeździ (`drive`, sekcja
+„Wieżyczki jezdne” niżej); na stałym stanowisku (`stationary`, w danych spotkania `mounted`) pomija ruch,
 grawitację kontrolera i separację oraz odrzut, zachowując punkt spawnu. Zamiast pasma
 `preferredRange ± rangeTolerance` zaczyna celowanie, gdy cel jest widoczny, w zasięgu
 `attackRange` (20 m) i głowica jest obrócona w jego stronę (`turnRateDegS` 45°/s); nie unika doskoku
-(`dash_used`) i nie szuka osłony. Dane muszą mieć `stationary: true`, `grabbable: false`, `knockbackResist: 1`
-(walidacja schematu). Rozrzut `spreadDeg` = 0.
-Pole `moveSpeed: 1` spełnia dotychczasowy dodatni schemat, ale nie powoduje
-ruchu. Pociski lecą zgodnie z yaw głowicy, ograniczonym także podczas serii;
-laser pokazuje ten sam kierunek. Podstawa jest nieruchoma, głowica z lufą
-obraca się. Materiały `enemy`/`enemyGlow` zachowują czerwień i obrys.
+(`dash_used`) i nie szuka osłony. Dane muszą mieć dokładnie jedno z pól `stationary: true` albo `drive`
+oraz `grabbable: false`, `knockbackResist: 1` (walidacja schematu). Rozrzut `spreadDeg` = 0. Pociski lecą zgodnie z yaw głowicy, ograniczonym także podczas serii;
+laser pokazuje ten sam kierunek. Głowica z lufą obraca się niezależnie od
+podwozia. Materiały `enemy`/`enemyGlow` zachowują czerwień i obrys.
 Kontry: flankowanie, parowanie zwykłego pocisku `#gun`, Wykończenie;
 Pchnięcie zadaje obrażenia i może ogłuszyć, ale nie przesuwa.
 
@@ -116,9 +115,8 @@ dla jednakowych danych i seeda pozostaje. Nie zmieniono asercji zapisanych fal.
 Arena (Z18): Dron-haker występuje w falach 5, 8 i 10 po 1 sztuce oraz w fali
 12 w 2 sztukach. Wieżyczka występuje w falach 6, 9 i 11 po 1 sztuce oraz w fali
 12 w 2 sztukach. Pierwsze cztery fale i punkty spawnu pozostają bez zmian.
-Test `arenaTurretSpawns.test.ts` sprawdza na rzeczywistej arenie, że z każdego
-punktu wieżyczka może ostrzelać gracza w dostępnej części areny bez ruchu
-własnego. Widoczność zależy od pozycji gracza: filary i niskie osłony nadal
+Test `arenaTurretSpawns.test.ts` sprawdza na rzeczywistej arenie, że wieżyczka
+z każdego punktu w 6 s dojeżdża do linii strzału i ostrzeliwuje gracza. Widoczność zależy od pozycji gracza: filary i niskie osłony nadal
 blokują linię strzału; nie każdy punkt obejmuje pozycję startową gracza zasięgiem.
 
 Komendy `spawn turret 1` i `spawn hacker 1` używają istniejącego rejestru
@@ -130,6 +128,45 @@ Pchnięcia z `power_denied.reason: 'jammed'` bez kosztu energii, a po wygaśnię
 pozwala użyć mocy. Raport `docs/balance.md` obejmuje oba nowe archetypy;
 bramka TTK paczki ×5 w otwartej przestrzeni przechodzi bez strojenia ich danych.
 Ocena wyglądu i feel należy do Architekta; nie wykonano Playwrighta ani buildu.
+
+## Wieżyczki jezdne
+
+`turret` i `laserTurret` mają blok `drive`: czterokołowe podwozie z własnym kierunkiem, prędkością i kołysaniem
+(`src/enemies/wheelDrive.ts`, czysta symulacja). Wchodzą na arenę z tych samych punktów co reszta wrogów i jadą.
+
+- **Stanowisko:** punkt z linią strzału z wylotu, w paśmie `standoffM`, poza wąskim przejściem i z dala od innych wrogów.
+  Po każdej serii przejazd o `relocateM` na kolejne. Bez linii strzału jedzie trasą nawigacji, a w misjach bez nawigacji
+  prosto do celu z objazdami.
+- **Strzał:** zapowiedź rusza dopiero `settleS` po zatrzymaniu, więc sygnał, laser i czasy ataku są takie jak wcześniej.
+  Głowica celuje w trakcie jazdy, ale podczas zapowiedzi i ognia podwozie stoi.
+- **Teren:** próg wyższy niż `maxStepM`, urwisko i bieg stromszy niż `maxSlopeDeg` są ścianą. Schody run pokonuje wolniej
+  (`enemies.wheels.slopeScale`).
+- **Bez klinowania:** wykrywanie braku postępu, cofnięcie i objazd (`stuckS`, `backOffS`), ustępowanie pieszym (`yieldS`),
+  przeciskanie w zatorze (`jamS`), krótka histereza widoczności celu (`contactS`).
+- **Widok:** `RoverChassis` obraca koła o przejechaną drogę (`chassis.left/right`), pochyla podwozie z podłożem (`grade`)
+  i kadłub przy ruszaniu i hamowaniu (`pitch`). Kierunek głowicy liczony jest w świecie.
+- **Dźwięk:** `enemy_drive { id, cue: 'roll' | 'brake', point }`, reguły `turretRoll` i `turretBrake`, napis „Jadąca wieżyczka”.
+
+Liczby zachowania: `drive` w danych wroga i `tuning.enemies.wheels`. Pomiar w `tests/unit/wheeledTurretRooms.test.ts`:
+jazda za przestawianym graczem w ośmiu pokojach bez postoju dłuższego niż limit testu. Próba: `?scene=ai-test`, `spawn turret 2`.
+
+**Stałe stanowiska.** Spotkanie z `mounted: ["turret"]` i `deployment` wystawia wieżyczkę nieruchomą (`mountedDefinition`:
+bez `drive`, model `drive.mountModel`). `MountPosts` stawia ją uśpioną od wczytania misji: zgaszone oko, bryła jest przeszkodą.
+Start spotkania podmienia ją w tym samym miejscu, więc nic nie wyrasta przy graczu.
+
+| Użycie                                                                  | Tryb   | Powód                                                                 |
+| ----------------------------------------------------------------------- | ------ | --------------------------------------------------------------------- |
+| fale runu, aren i trybu swobodnego                                      | jezdna | zwykły wróg fali                                                      |
+| M03 (`posterunek-magazynu`, wieża magazynu), M06, Z02, M07, M17         | jezdna | wsparcie oddziału na otwartej podłodze                                |
+| M12 `inspekcja` (laserowa), M15 `napor`                                 | jezdna | patrol i kolejne fale natarcia; w M15 punkt poza wzrokiem gracza      |
+| M01 (obie osłony masztów i straż), straż M03                            | stała  | pilnują masztu i terminala, widać je z daleka jako uśpione            |
+| M02 (rampa, osłona suwnicy), M10 i Z04 (balkon archiwum)                | stała  | stanowiska na rampie i balkonie, z których nie ma zjazdu              |
+| M12 `wiezyczki`, M13 (wieże), M16 (gródź i alarmy), M20 (anteny, szyny) | stała  | wieże opisane w fabule i premiach („zniszcz cztery wieżyczki…”)       |
+| `engineerTurret` Inżyniera                                              | stała  | powstaje 2,5 s na oczach gracza z paskiem i widmem, można ją przerwać |
+| samouczek i `melee-test`                                                | —      | emiter pocisków treningowych, nie wróg                                |
+
+**Spawn poza wzrokiem.** Pokoje, areny i misje wybierają punkt poza kadrem albo zasłonięty ścianą (`outOfView`,
+`pickHiddenSpawn` w `src/world/arenaSpawns.ts`). Gdy gracz widzi wszystkie punkty, wróg pojawia się w dalszej połowie.
 
 ## Chwyt i przejęcie ciała (F2-09)
 
@@ -1115,7 +1152,7 @@ Pule: Bulwar (Osłaniacz, Dron-tarcza, Wzywacz, Inżynier; warstwy odblokowania 
 - **Rój** (`swarmNest` #41): sterownik bez ciała i widoku (`SwarmNest`), jeden wpis w fali. Tworzy 6–8 (`swarm.count`/`countMax`, losowane `Rng`) kul `swarmling` na pierścieniu `radiusM` 1,4; każda to osobny dron (`bossMinion`, 6 HP, pocisk 4, `drone.look: 'swarm'`). `SwarmCoordinator` pozwala atakować najwyżej `maxAttackers` (2) kulom naraz, reszta krąży (`engage` pyta o slot przez `swarm.begin`, `transition` i `dispose` go oddają). EMP (status `jammed`) zrzuca kulę do `swarmMember.fallToM` (`machine.downed`), po zakłóceniu wraca. Gniazdo emituje `enemy_killed` dopiero po śmierci ostatniej kuli; `threatCost` 3 dotyczy całej grupy. Nie jest rejestrowane w `DamageSystem` (brak HP), więc test `difficulty` je pomija.
 - **Pająk** (`spider` #43): Strzelec z blokiem `hop` (`minRangeM` 4, `maxRangeM` 10, `windupS` 0,35, `airS` 0,5, `apexM` 1,3, `recoverS` 0,3, `intervalS` 3,5, `firstDelayS` 1,5). Z `reposition`/`cooldown` wybiera punkt (`pickHopPoint`: 16 kątów × 3 pierścienie, łuk bez przeszkód, grunt, ≥ 2,5 m od gracza, preferuje punkty za osłoną), przysiada (`enemy_telegraph` `heavy`), leci łukiem (`body.teleport`) i ląduje. Ruch raportowany jako `move` `hop` (`windup`/`air`/`recover`). Odwłok (sensor głowy ×1,8, trafienie liczone jak w głowę) to słaby punkt, korpus i nogi ×0,6 (`body.torsoMultiplier`).
 - **Mech-strażnik** (`sentinelMech` #44, `elite`, `maxPerWave` 1): Strzelec 225 HP (górna granica, przy której przechodzi bramka `npm run balance`; Moc jest ~2,5× wolniejsza od ostrza) z blokiem `salwa` (3 rakiety co `spacingS` 0,45, co `everyS` 8, pierwsza po 4 s, zapowiedź 1 s z podniesieniem wyrzutni, wachlarz ±7°) i `radiators` (2 chłodnice na plecach, 40 HP, ×2,5; zniszczenie obu przegrzewa Mecha na 4 s: ogłuszenie, klęk i ×1,5 obrażeń). Chłodnice pozostają zniszczone po przegrzaniu. Słaby punkt rozstrzyga `RadiatorSet` po punkcie trafienia z `damage_dealt` (bez szkieletu), a `Gunner` odlicza HP chłodnic. Snapshot: `machine.radiators`.
-- **Wieżyczka laserowa** (`laserTurret` #46, `beamTurret`): nieruchoma, bez zdolności chwytania. Cykl: zapowiedź (`telegraphS` 0,8, cienka linia) → wiązka (`beam.onS` 4) → przegrzanie (`cooldownS` 2). Wiązka podąża za graczem z opóźnieniem `aimLagS` i prędkością ≤ `sweepDegS` (35°/s), na wysokości `heightM` 1,15 (promień 0,05), kończy się na przeszkodzie (raycast). Obrażenia co `tickS` 0,3 (okno nietykalności gracza), tylko przy styku z kapsułą (`beamHits`): kucnięcie i ślizg (kapsuła 1,0 m) i skok nad wiązką dają 0. Bez linii strzału nie zapala wiązki. Snapshot: `machine.beam`.
+- **Wieżyczka laserowa** (`laserTurret` #46, `beamTurret`): jezdna albo na stałym stanowisku, bez zdolności chwytania; w zapowiedzi i podczas wiązki stoi. Cykl: zapowiedź (`telegraphS` 0,8, cienka linia) → wiązka (`beam.onS` 4) → przegrzanie (`cooldownS` 2). Wiązka podąża za graczem z opóźnieniem `aimLagS` i prędkością ≤ `sweepDegS` (35°/s), na wysokości `heightM` 1,15 (promień 0,05), kończy się na przeszkodzie (raycast). Obrażenia co `tickS` 0,3 (okno nietykalności gracza), tylko przy styku z kapsułą (`beamHits`): kucnięcie i ślizg (kapsuła 1,0 m) i skok nad wiązką dają 0. Bez linii strzału nie zapala wiązki. Snapshot: `machine.beam`.
 - Widoki z prymitywów w `machineViews.ts` (Pająk, Mech, Wieżyczka); zapytanie debug `enemyMoves` zwraca `machine` (`machineMoves.ts`: `warning`/`beam`/`overheat`, `salvo`/`radiators`, `downed`). Brak nowych zdarzeń i dźwięków (użyte `enemy_telegraph` `aim` i `heavy`).
 - Pule: Bulwar (`swarmNest` 3, `spider` 4, `laserTurret` 4 oraz elita `sentinelMech` 5 jako warstwy odblokowania; Orbis nie ma puli), areny: fale 8–12. Planowanie fal z budżetu respektuje `maxPerWave`. Debug: `spawn swarm|spider|sentinelMech|laserTurret`, `enemyMoves`, `freeze`. Testy: `tests/unit/machinesZ18.test.ts`, `tests/unit/enemyModelsZ18.test.ts`. Zrzuty: `tools/screens/z18Shots.mjs`.
 

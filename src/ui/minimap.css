@@ -19,6 +19,7 @@
   height: 100%;
 }
 :root[data-minimap='on'] {
+  --hud-left: clamp(26px, 3vw, 58px);
   --hud-top: calc(clamp(16px, 2vh, 28px) + var(--minimap-size) + 14px);
 }
 :root[data-minimap='on'] .achv-toast {
