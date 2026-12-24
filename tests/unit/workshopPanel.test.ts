@@ -266,7 +266,7 @@ describe('workshopState', () => {
       'blaster',
     ]);
     expect(equipWeaponLoadout(manager, 'rifle', 'secondary')).toBeNull();
-    manager.debugGrantTalent('gunnerDualPrimary');
+    manager.debugGrantTalent('gunDualPrimary');
     const guns = equipmentState(manager).guns;
     expect(guns[1]!.options.map((o) => o.id)).toContain('sniper');
     expect(guns[1]!.label).toBe('Podręczna / druga główna');

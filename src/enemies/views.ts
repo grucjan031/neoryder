@@ -120,7 +120,7 @@ export function createEnemyView(
               : enemy.definition.kind === 'swarmNest'
                 ? new NullView()
                 : enemy.definition.kind === 'beamTurret'
-                  ? new LaserTurretView(enemy)
+                  ? new LaserTurretView(enemy, loadModels)
                   : enemy.definition.view === 'spider'
                     ? new SpiderView(enemy)
                     : enemy.definition.view === 'sentinelMech'

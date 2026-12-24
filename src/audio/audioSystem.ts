@@ -56,7 +56,8 @@ interface EventFacts {
     | GameEvents['hub_prop_used']['kind']
     | GameEvents['hub_night_train']['kind']
     | GameEvents['hub_ferry']['kind']
-    | GameEvents['hub_toy']['kind'];
+    | GameEvents['hub_toy']['kind']
+    | GameEvents['enemy_drive']['cue'];
   channel?: GameEvents['radio_line']['channel'];
   phase?:
     | GameEvents['radio_line']['phase']
@@ -419,6 +420,10 @@ export class AudioSystem {
         const e = p as GameEvents['enemy_footstep'];
         return { actor: e.id, point: e.point };
       }
+      case 'enemy_drive': {
+        const e = p as GameEvents['enemy_drive'];
+        return { kind: e.cue, actor: e.id, point: e.point };
+      }
       case 'currency_changed':
         return {
           positiveDelta: (p as GameEvents['currency_changed']).delta > 0,
@@ -500,6 +505,14 @@ export class AudioSystem {
         return { actor: (p as GameEvents['power_denied']).user };
       case 'dash_used':
         return { actor: (p as GameEvents['dash_used']).user };
+      case 'perk_triggered': {
+        const e = p as GameEvents['perk_triggered'];
+        // Dodatnie: efekt się zaczął; brak: jednorazowe odpalenie; 0: koniec, bez dźwięku.
+        return {
+          actor: e.activeS === 0 ? undefined : e.user,
+          positiveDelta: (e.activeS ?? 0) > 0,
+        };
+      }
       case 'player_landed': {
         const e = p as GameEvents['player_landed'];
         return { actor: e.id, speed: e.speed };

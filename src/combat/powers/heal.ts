@@ -12,6 +12,7 @@ const TICK_S = 0.25;
  */
 export class HealPower extends SpellPower<HealPowerDefinition> {
   private remainingS = 0;
+  private strength = 1;
   private tickS = 0;
   private pulseS = 0;
   private sinceCombatS = 0;
@@ -56,12 +57,13 @@ export class HealPower extends SpellPower<HealPowerDefinition> {
     this.emitEffect('pulse', this.deps.aim().origin);
   }
 
-  protected override activate(): number {
+  protected override activate(strength = 1): number {
+    this.strength = strength;
     this.remainingS = this.def.durationS;
     this.tickS = 0;
     this.pulseS = 0;
     this.watchCombat();
-    this.restore(this.def.instant);
+    this.restore(this.def.instant * strength);
     if (this.def.cleanse) this.deps.statuses?.clear?.(this.deps.owner);
     const { origin } = this.deps.aim();
     this.emitActive(this.remainingS);
@@ -124,7 +126,7 @@ export class HealPower extends SpellPower<HealPowerDefinition> {
 
   private beat(): void {
     const { pulse } = this.def;
-    if (pulse) this.burst(this.deps.aim().origin, pulse);
+    if (pulse) this.burst(this.deps.aim().origin, pulse, this.strength);
   }
 
   protected override stepEffect(dt: number): void {
@@ -144,7 +146,9 @@ export class HealPower extends SpellPower<HealPowerDefinition> {
     this.tickS += elapsed;
     const done = this.remainingS <= 1e-9;
     if (this.tickS + 1e-9 >= TICK_S || done) {
-      this.restore((this.def.overTime * this.tickS) / this.def.durationS);
+      this.restore(
+        (this.def.overTime * this.strength * this.tickS) / this.def.durationS,
+      );
       this.tickS = 0;
     }
     const { pulse } = this.def;

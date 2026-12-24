@@ -9157,8 +9157,7 @@
         "size": { "x": 110, "y": 24, "z": 80 }
       },
       "after": { "kind": "objective", "id": "magazyn" },
-      "repeatUntil": "zastawka",
-      "deployment": { "turret": [{ "x": -20.5, "y": -1.6, "z": 0 }] }
+      "repeatUntil": "zastawka"
     }
   ],
   "objectivePositions": {

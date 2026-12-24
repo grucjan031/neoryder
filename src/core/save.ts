@@ -50,7 +50,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 12;
+export const SAVE_VERSION = 13;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -330,7 +330,14 @@ const metaMigrations: readonly Migration[] = [
       },
     };
   },
+  (data) => ({ ...data, meta: dropTalents(data.meta) }),
 ];
+
+/** 12→13: nowe talenty w trzech zakładkach. Stare id znikają, a punkty wynikają z poziomu, więc wracają do puli. */
+const dropTalents = (value: unknown): unknown => {
+  const state = recordSchema.safeParse(value);
+  return state.success ? { ...state.data, talents: [] } : value;
+};
 
 /** Run 2→3: dopisuje ekwipunek z presetu `loadoutId`, talenty i Poziom zagrożenia; nieznany preset = zapis nieczytelny. */
 const runMigrations: readonly Migration[] = [
@@ -366,6 +373,7 @@ const runMigrations: readonly Migration[] = [
   identity,
   identity,
   identity,
+  (data) => ({ ...data, run: dropTalents(data.run) }),
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -376,6 +384,7 @@ missionMigrations[8] = identity;
 missionMigrations[9] = identity;
 missionMigrations[10] = identity;
 missionMigrations[11] = identity;
+missionMigrations[12] = (data) => ({ ...data, talents: [] });
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);
@@ -802,6 +811,19 @@ const accessibilitySchema = z.object({
 });
 const defaultAccessibility = () => accessibilitySchema.parse({});
 
+export const minimapSettingsSchema = z.object({
+  enabled: z.boolean().catch(true),
+  size: z.enum(['small', 'medium', 'large']).catch('medium'),
+  /** true = góra tarczy to kierunek patrzenia, false = stała północ. */
+  rotate: z.boolean().catch(true),
+});
+export type MinimapSettings = z.infer<typeof minimapSettingsSchema>;
+export const defaultMinimap = (): MinimapSettings => ({
+  enabled: true,
+  size: 'medium',
+  rotate: true,
+});
+
 export interface Settings {
   accessibility: z.infer<typeof accessibilitySchema>;
   lastDistrict?: 'kurogane' | 'bulwar';
@@ -825,6 +847,7 @@ export interface Settings {
   cameraTilt: boolean;
   autoReplay?: boolean;
   missionHints: boolean;
+  minimap: MinimapSettings;
   seenMissionHints: Record<string, string[]>;
   quality: 'low' | 'medium' | 'high';
   /** Mniej pikseli obrazu 3D, gdy gra nie trzyma 60 kl./s; interfejs zostaje w pełnej rozdzielczości. */
@@ -897,6 +920,7 @@ export const settingsSchema = z.object({
   flashes: z.boolean().catch(true),
   cameraTilt: z.boolean().catch(true),
   missionHints: z.boolean().catch(true),
+  minimap: minimapSettingsSchema.catch(defaultMinimap),
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
   autoResolution: z.boolean().catch(true),
@@ -931,6 +955,7 @@ export const defaultSettings = (): Settings => ({
   cameraTilt: true,
   autoReplay: true,
   missionHints: true,
+  minimap: defaultMinimap(),
   seenMissionHints: {},
   quality: 'medium',
   autoResolution: true,

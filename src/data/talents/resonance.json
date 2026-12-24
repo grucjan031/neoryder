@@ -1,297 +1,192 @@
 {
   "tree": "resonance",
-  "name": "Rezonans",
-  "tierThresholds": [0, 1, 4, 7],
-  "nodes": [
+  "name": "Rezonant",
+  "summary": "Spelle, energia i osłona umysłu",
+  "paths": [
     {
-      "id": "resonanceSquadCharge",
-      "name": "Wspólny obieg",
-      "description": "Zabójstwo sojusznika daje 8 energii. Odnowienie 1 s.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["resonanceCapacitor"],
-      "effects": {
-        "triggers": [
-          {
-            "when": { "event": "ally_kill" },
-            "effects": [{ "kind": "add_energy", "amount": 8 }],
-            "cooldownS": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "resonanceArcReach",
-      "name": "Długi łuk",
-      "description": "Błyskawica przeskakuje o 1 m dalej i zadaje o 10% więcej obrażeń.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["resonanceChainSplit"],
-      "effects": {
-        "patches": [
-          {
-            "target": "power:chain",
-            "path": "jumpRangeM",
-            "value": 1,
-            "op": "add"
+      "id": "channel",
+      "name": "Kanał",
+      "summary": "Więcej energii, więcej spelli",
+      "perks": [
+        {
+          "id": "resCapacitor",
+          "name": "Kondensator",
+          "description": "Maksymalna energia rośnie o {energy}.",
+          "cost": 1,
+          "params": {
+            "energy": 40
           },
-          {
-            "target": "power:chain",
-            "path": "damage",
-            "value": 1.1,
-            "op": "mul"
-          }
-        ]
-      }
-    },
-    {
-      "id": "resonanceRoot",
-      "name": "Rdzeń Rezonansu",
-      "description": "Odblokowuje styl Rezonansu. Początkowy koszt energii wszystkich mocy −15%; koszt podtrzymania bez zmian.",
-      "tier": 1,
-      "cost": 1,
-      "requires": [],
-      "effects": {
-        "tags": ["#build_resonance"],
-        "patches": [
-          {
-            "target": "power:chain",
-            "op": "mul",
-            "path": "cost",
-            "value": 0.85
-          },
-          {
-            "target": "power:push",
-            "op": "mul",
-            "path": "cost",
-            "value": 0.85
-          },
-          {
-            "target": "power:shockwave",
-            "op": "mul",
-            "path": "cost",
-            "value": 0.85
-          },
-          {
-            "target": "power:barrier",
-            "op": "mul",
-            "path": "cost",
-            "value": 0.85
-          },
-          {
-            "target": "power:focus",
-            "op": "mul",
-            "path": "cost",
-            "value": 0.85
-          },
-          { "target": "power:grab", "op": "mul", "path": "cost", "value": 0.85 }
-        ]
-      }
-    },
-    {
-      "id": "resonanceChainSplit",
-      "name": "Błyskawica: rozgałęzienie",
-      "description": "Błyskawica wykonuje o 1 przeskok więcej, ma o 2 m większy zasięg przeskoku i zadaje o 20% wyższe obrażenia.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["resonanceRoot"],
-      "effects": {
-        "patches": [
-          { "target": "power:chain", "op": "add", "path": "jumps", "value": 1 },
-          {
-            "target": "power:chain",
-            "op": "add",
-            "path": "jumpRangeM",
-            "value": 2
-          },
-          {
-            "target": "power:chain",
-            "op": "mul",
-            "path": "damage",
-            "value": 1.2
-          }
-        ]
-      }
-    },
-    {
-      "id": "resonanceKineticWave",
-      "name": "Pchnięcie i Fala: rezonans kinetyczny",
-      "description": "Pchnięcie Rezonansu i Fala uderzeniowa zyskują +25% obrażeń od zderzenia ze ścianą oraz +2 m zasięgu.",
-      "tier": 2,
-      "cost": 1,
-      "requires": ["resonanceRoot"],
-      "effects": {
-        "patches": [
-          {
-            "target": "power:push",
-            "op": "mul",
-            "path": "wallSlamDamage",
-            "value": 1.25
-          },
-          { "target": "power:push", "op": "add", "path": "range", "value": 2 },
-          {
-            "target": "power:shockwave",
-            "op": "mul",
-            "path": "wallSlamDamage",
-            "value": 1.25
-          },
-          {
-            "target": "power:shockwave",
-            "op": "add",
-            "path": "range",
-            "value": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": "resonanceCapacitor",
-      "name": "Kondensator synaptyczny",
-      "description": "Zwiększa maksymalną energię o 25 pkt oraz jej regenerację o 3/s.",
-      "tier": 2,
-      "cost": 2,
-      "requires": ["resonanceRoot"],
-      "effects": {
-        "modifiers": [
-          { "stat": "maxEnergy", "type": "flat", "value": 25 },
-          { "stat": "energyRegen", "type": "flat", "value": 3 }
-        ]
-      }
-    },
-    {
-      "id": "resonanceBarrierFocus",
-      "name": "Bariera i Skupienie: stabilizacja",
-      "description": "Wydłuża czas trwania Bariery i Skupienia o 1 s oraz powiększa kopułę o 0,5 m.",
-      "tier": 3,
-      "cost": 2,
-      "requires": ["resonanceKineticWave"],
-      "effects": {
-        "patches": [
-          {
-            "target": "power:barrier",
-            "op": "add",
-            "path": "durationS",
-            "value": 1
-          },
-          {
-            "target": "power:barrier",
-            "op": "add",
-            "path": "radiusM",
-            "value": 0.5
-          },
-          {
-            "target": "power:focus",
-            "op": "add",
-            "path": "durationS",
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "resonanceGrabThrow",
-      "name": "Chwyt i rzut: przeciążenie",
-      "description": "Chwyt i rzut: limit masy +50 kg, obrażenia przy zderzeniu +30%. Na start wyprawy: +25 Kredytów.",
-      "tier": 3,
-      "cost": 2,
-      "requires": ["resonanceChainSplit"],
-      "effects": {
-        "patches": [
-          {
-            "target": "power:grab",
-            "op": "add",
-            "path": "maxMassKg",
-            "value": 50
-          },
-          {
-            "target": "power:grab",
-            "op": "mul",
-            "path": "impactDamage",
-            "value": 1.3
-          }
-        ],
-        "runStart": { "credits": 25 }
-      }
-    },
-    {
-      "id": "resonanceArcConduct",
-      "name": "Przewodnictwo burzowe",
-      "description": "Trafienie elektrycznością: łuk do 5,5 m za 45% obrażeń i +10% obrażeń na 3 s. Odnowienie efektu: 1,5 s.",
-      "tier": 4,
-      "cost": 3,
-      "requires": ["resonanceGrabThrow"],
-      "effects": {
-        "triggers": [
-          {
-            "when": { "event": "damage_dealt", "tagsAny": ["#elektrycznosc"] },
-            "effects": [
+          "effects": {
+            "tags": ["#build_resonance"],
+            "modifiers": [
               {
-                "kind": "chain_on_hit",
-                "jumpRangeM": 5.5,
-                "damageMult": 0.45,
-                "tags": ["#elektrycznosc"]
-              },
-              {
-                "kind": "stat_modifier_timed",
-                "stat": "damage",
-                "type": "percent",
-                "value": 0.1,
-                "durationS": 3
+                "stat": "maxEnergy",
+                "type": "flat",
+                "param": "energy"
               }
-            ],
-            "cooldownS": 1.5
+            ]
           }
-        ]
-      }
+        },
+        {
+          "id": "resFlow",
+          "name": "Przepływ",
+          "description": "Zabójstwo spellem oddaje {refund%} jego kosztu, najwyżej tyle, ile za niego zapłacono.",
+          "cost": 1,
+          "params": {
+            "refund": 0.4
+          }
+        },
+        {
+          "id": "resThirdPower",
+          "name": "Trzeci splot",
+          "description": "Otwiera trzecie miejsce na spell w ekwipunku.",
+          "cost": 2,
+          "effects": {
+            "perks": ["thirdPower"]
+          }
+        },
+        {
+          "id": "resBloodCast",
+          "name": "Krwawy rezonans",
+          "description": "Gdy brakuje energii, każdy brakujący punkt opłacasz {healthPerEnergy} pkt zdrowia. Zdrowie nie spadnie w ten sposób poniżej {minHealth}.",
+          "cost": 2,
+          "params": {
+            "healthPerEnergy": 0.6,
+            "minHealth": 10
+          }
+        },
+        {
+          "id": "resOverflow",
+          "name": "Nadmiar",
+          "description": "Spell rzucony przy pełnej energii powtarza się za darmo z siłą {strength%}.",
+          "cost": 3,
+          "params": {
+            "strength": 0.7,
+            "delayS": 0.35
+          }
+        }
+      ]
     },
     {
-      "id": "resonanceFluxReturn",
-      "name": "Odbicie fazowe",
-      "description": "Stale +12% obrażeń i +15 maks. zdrowia. Odbicie pocisku: +8 energii i −20 ciepła; odnowienie 1 s.",
-      "tier": 4,
-      "cost": 3,
-      "requires": ["resonanceBarrierFocus"],
-      "effects": {
-        "modifiers": [
-          { "stat": "damage", "type": "percent", "value": 0.12 },
-          { "stat": "maxHealth", "type": "flat", "value": 15 }
-        ],
-        "triggers": [
-          {
-            "when": { "event": "projectile_reflected" },
-            "effects": [
-              { "kind": "add_energy", "amount": 8 },
-              { "kind": "cool_weapon", "amount": 20 }
-            ],
-            "cooldownS": 1
+      "id": "breaker",
+      "name": "Burzyciel",
+      "summary": "Spelle niosą się po całej grupie",
+      "perks": [
+        {
+          "id": "resConduct",
+          "name": "Przewodnictwo",
+          "description": "Spelle zadają o {damage%} więcej obrażeń celom z dowolnym statusem.",
+          "cost": 1,
+          "params": {
+            "damage": 0.25
+          },
+          "effects": {
+            "tags": ["#build_resonance"]
           }
-        ]
-      }
+        },
+        {
+          "id": "resSplit",
+          "name": "Rozszczepienie",
+          "description": "Trafienie spellem razi najbliższego wroga w promieniu {rangeM} m za {damage%} zadanych obrażeń.",
+          "cost": 1,
+          "params": {
+            "damage": 0.4,
+            "rangeM": 7,
+            "cooldownS": 0.5
+          }
+        },
+        {
+          "id": "resBrittle",
+          "name": "Kruchość",
+          "description": "Cel trafiony spellem dostaje przez {durationS} s o {bonus%} więcej obrażeń z każdego źródła.",
+          "cost": 2,
+          "params": {
+            "durationS": 4,
+            "bonus": 0.2
+          }
+        },
+        {
+          "id": "resSoulBurst",
+          "name": "Wybuch duszy",
+          "description": "Wróg zabity spellem wybucha: {damage} obrażeń w promieniu {radiusM} m.",
+          "cost": 2,
+          "params": {
+            "damage": 45,
+            "radiusM": 4
+          }
+        },
+        {
+          "id": "resCataclysm",
+          "name": "Kataklizm",
+          "description": "Co {casts}. spell nic nie kosztuje i ma {strength%} siły.",
+          "cost": 3,
+          "params": {
+            "casts": 5,
+            "strength": 2
+          }
+        }
+      ]
     },
     {
-      "id": "resonanceAllyBarrier",
-      "name": "Bariera przy sojuszniku",
-      "description": "Powalenie sojusznika w promieniu 6 m daje ci barierę na 3 s. Odnowienie: 20 s.",
-      "tier": 4,
-      "cost": 2,
-      "requires": ["resonanceBarrierFocus"],
-      "effects": {
-        "triggers": [
-          {
-            "when": {
-              "event": "ally_downed",
-              "passRadiusM": 6
-            },
-            "effects": [
-              {
-                "kind": "grant_barrier",
-                "durationS": 3
-              }
-            ],
-            "cooldownS": 20
+      "id": "keeper",
+      "name": "Opiekun",
+      "summary": "Rezonans chroni i leczy",
+      "perks": [
+        {
+          "id": "resMindShield",
+          "name": "Tarcza umysłu",
+          "description": "Każdy spell daje osłonę: przez {durationS} s dostajesz o {reduction%} mniej obrażeń.",
+          "cost": 1,
+          "params": {
+            "reduction": 0.3,
+            "durationS": 2.5
+          },
+          "effects": {
+            "tags": ["#build_resonance"]
           }
-        ]
-      }
+        },
+        {
+          "id": "resPhaseReturn",
+          "name": "Odbicie fazowe",
+          "description": "Każdy odbity pocisk oddaje {energy} energii.",
+          "cost": 1,
+          "params": {
+            "energy": 12
+          }
+        },
+        {
+          "id": "resLifeEcho",
+          "name": "Echo życia",
+          "description": "{share%} obrażeń zadanych spellami wraca jako zdrowie, do {maxPerS} pkt na sekundę.",
+          "cost": 2,
+          "params": {
+            "share": 0.08,
+            "maxPerS": 8
+          }
+        },
+        {
+          "id": "resWarp",
+          "name": "Zakrzywienie",
+          "description": "Gdy zdrowie spadnie poniżej {healthFraction%}, świat zwalnia do {worldScale%} na {durationS} s. Odnowienie {cooldownS} s.",
+          "cost": 2,
+          "params": {
+            "healthFraction": 0.3,
+            "worldScale": 0.35,
+            "durationS": 3,
+            "cooldownS": 30
+          }
+        },
+        {
+          "id": "resAvatar",
+          "name": "Awatar Rezonansu",
+          "description": "Po wydaniu {energy} energii na spelle przez {durationS} s rzucasz je za darmo.",
+          "cost": 3,
+          "params": {
+            "energy": 120,
+            "durationS": 5
+          }
+        }
+      ]
     }
   ]
 }

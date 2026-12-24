@@ -147,6 +147,10 @@ przełączania, brak skoków paska od schowanych broni i czytelność slotów.
 Testy: `loadout.test.ts`, `weaponCooling.test.ts`, `arenaLoadout.test.ts`,
 `hud.test.ts`; e2e: `arenaLoadout.spec.ts` (Digit2 oraz query `weapon`).
 
+### Perki talentów
+
+Arena czyta kupione perki z zapisu mety i stosuje je tak jak pokój runu (`docs/systems/talents.md`). Wyjątkiem jest wyzwanie tygodnia z narzuconym ekwipunkiem: tam wszyscy grają bez perków. Restart zeruje premie i liczniki, a Nieśmiertelny odnawia się co 3 ukończone fale.
+
 ## Ekran wyboru buildu i fale F2 (F2-17)
 
 Bez `?loadout=` arena startuje w stanie `select`: fale stoją, gracz nie krokuje, a nad

@@ -3704,6 +3704,13 @@
     },
     {
       "id": "oslona-drugiego",
+      "deployment": {
+        "turret": [
+          { "x": 172, "y": 0, "z": -4 },
+          { "x": 172, "y": 0, "z": 4 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": {
@@ -3821,6 +3828,13 @@
     },
     {
       "id": "oslona-trzeciego",
+      "deployment": {
+        "turret": [
+          { "x": 268, "y": 0, "z": -4.5 },
+          { "x": 268, "y": 0, "z": 4 }
+        ]
+      },
+      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": {

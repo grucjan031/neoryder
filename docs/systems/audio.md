@@ -116,6 +116,7 @@ Kolejność w tabeli = kolejność sprawdzania w `sfx.json` dla danego zdarzenia
 
 | Zdarzenie                       | Warunek (`when`)                                  | Dźwięk                                        | Co gracz rozpoznaje                                           |
 | ------------------------------- | ------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| `enemy_drive`                   | `kind: roll` / `brake`                            | `turretRoll` / `turretBrake`                  | Wieżyczka jedzie albo hamuje przed strzałem (przestrzenny)    |
 | `enemy_telegraph`               | `telegraphKind: heavy`                            | `telegraphHeavy`                              | Cios przebijający blok — trzeba uskoczyć                      |
 | `enemy_telegraph`               | `telegraphKind: aim`                              | `telegraphAim`                                | Celowanie przed strzałem (strzelec, dron, wachlarz)           |
 | `enemy_telegraph`               | pozostałe znane rodzaje                           | według rodzaju, patrz S1                      | Osobne sygnały mechanik i ataków bossa                        |
@@ -219,6 +220,8 @@ histerezy: `heatReset < heatThreshold`, `healthReset > healthThreshold`).
   despawn gracza, `run_started`, `scene_loaded` (nie zmienia zapamiętanego ID gracza — w aplikacji
   przychodzi po jego spawnie). `weapon_switched` właściciela-gracza zeruje ostrzeżenie ciepła i stan
   przegrzania tej broni przed migawką nowej.
+
+Perki talentów (`perk_triggered`, tylko gracz): `perkOn` przy efekcie czasowym lub gotowym ładunku, cichszy `perkTick` przy jednorazowym odpaleniu. Koniec efektu nie ma dźwięku.
 
 ## Wybrane przepisy SFX (`sfx.json`)
 

@@ -138,6 +138,9 @@ Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.web
   Dla dobytego blastera napis pokazuje fazę aktywnego chłodzenia. W idealnym oknie
   zmienia się w cyanowy komunikat „[G] Chłodź teraz” z aktualnie przypisanym klawiszem.
   Wynik próby pokazuje „Blokada skrócona” albo „Blokada wydłużona”.
+- **Znaczniki perków** (`src/ui/perkHud.ts`): po lewej nad paskami gracza małe kółko z obrazkiem perka, który właśnie
+  zadziałał. Przy efekcie czasowym pierścień ubywa razem z nim, przy ładunku czekającym na użycie świeci stale, przy
+  jednorazowym odpaleniu znacznik z nazwą znika po chwili. Kolor pierścienia to kolor zakładki.
 - **Moce:** dwa sloty (klawisze „F” i „E”), a z perkiem `thirdPower` trzeci („C”) w rzędzie z odstępem 16 px (10 px
   poniżej 1000 px) pod mikrotekstem „REZONANS // MOCE”. Slot 68 px: sześciokąt 56×58 px
   (wierzchołki 25%/75% góra i dół, tło `#ff2bd61c`, wewnętrzna płytka `#07152280`),
@@ -338,6 +341,7 @@ wybranego slotu pozostają widoczne. Reset areny publikuje początkowy stan ręk
 | Góra, środek         | „FALA 3 / 12” i „Wrogowie N”; baner „FALA 3” / „FALA CZYSTA” pojawiający się i znikający; toast synergii (magenta) pod banerem                                                               |
 | Środek               | celownik CSS: kropka i cztery kreski, znacznik trafienia, łuk kierunku obrażeń, odmowa mocy pod celownikiem                                                                                  |
 | Nad dolnymi panelami | „Ostrze w locie” (ikona ostrza, cyan, 12 px, środek ekranu, `bottom: inset + 140px`)                                                                                                         |
+| Lewy górny róg       | minimapa (sekcja niżej), pod nią cele misji i panele trybów                                                                                                                                  |
 | Krawędzie            | czerwona winieta pulsująca po obrażeniach; delikatna przy HP ≤ 30%                                                                                                                           |
 
 Zdrowie: segment i ma wypełnienie `clamp(ratio * 10 - i, 0, 1)` (`data-fill`
@@ -371,6 +375,27 @@ kamery, więc scena wywołuje `hud.setViewYaw(yaw)` co klatkę w `render()`; łu
 obraca się razem z widokiem, DOM jest zapisywany tylko przy zmianie zaokrąglonego
 kąta. Gdy `dir` jest `null` (np. obrażenia obszarowe), łuk się nie pokazuje.
 
+## Minimapa
+
+Tarcza w lewym górnym rogu (`src/ui/minimap.ts`), w runie, arenach, misjach i walkach z bossami. W kryjówce jej nie ma.
+Znika po śmierci gracza i w widoku swobodnej kamery.
+
+- **Rzut:** `MinimapPlan` (`src/world/minimapPlan.ts`) wykrywa piętra z powierzchni podłóg i dzieli bryły pokoju na podłogi,
+  niskie osłony i ściany przecięte 1,3 m nad podłogą. Rysunki pięter powstają raz, przy pierwszym pokazaniu, na osobnych płótnach; klatka tylko je
+  obraca i stawia znaki. Piętro wybiera wysokość stóp, z histerezą na schodach. Zamknięte wrota misji to bursztynowe kreski.
+- **Koszt:** ok. 0,07 ms na klatkę (run30, run28, arenaRailYard; 1920×1080), najwyżej 0,5 ms. Pilnuj trzech rzeczy: nie ustawiaj
+  `ctx.font` w klatce (wymusza przeliczenie stylów, skoki 4 ms), nie zmieniaj wymiaru płótna bez potrzeby i nie chowaj
+  tarczy przez `display: none` (przeglądarka zwalnia płótno, powrót kosztuje ok. 40 ms).
+- **Zasięg:** 20 m, a na planszach dłuższych niż 130 m (duże areny, większość misji) 38 m. Znak spoza zasięgu stoi na krawędzi ze strzałką.
+- **Znaki:** wróg koło, elita romb, boss korona (czerwone), sojusznik i przywołaniec mocy zielony kwadrat, cel bursztynowy pierścień,
+  wyjście po oczyszczeniu jasna brama, gracz grot cyan. Inne piętro: pusty znak z daszkiem nad (wyżej) lub pod (niżej).
+- **Reguła ukrywania** (`revealed`): bez martwych, Cienia i Mignięcia, gdy są niewidoczne, i bossa w teleporcie. Strażnicy
+  misji skradankowych pojawiają się dopiero po podniesieniu alarmu i znikają, gdy zgubią gracza. Kopie Iluzjonisty
+  wyglądają jak oryginał. Uśpione wieżyczki na stanowiskach nie są pokazane.
+- **Miejsce:** widoczna tarcza ustawia `data-minimap="on"` na `<html>`; cele misji, panele trybów i powiadomienia schodzą
+  pod nią (`--hud-top`), a w oknie niższym niż 860 px cele stają obok (`--hud-left`).
+- **Ustawienia** (Rozgrywka): włączona, rozmiar, obrót albo stała północ. Liczby: `tuning.ui.minimap`.
+
 ## Zdarzenia
 
 | Element                            | Zdarzenie                                                                                         | Filtr                                        |
@@ -388,6 +413,7 @@ kąta. Gdy `dir` jest `null` (np. obrażenia obszarowe), łuk się nie pokazuje.
 | Znacznik trafienia / zabójstwa     | `damage_dealt`                                                                                    | `source === playerId`, `amount > 0`          |
 | Fala, baner                        | `wave_started`, `wave_cleared`                                                                    | globalne                                     |
 | Pozostali wrogowie                 | `wave_started.count`, `enemy_killed`                                                              | globalne (licznik schodzi do 0)              |
+| Znacznik perka                     | `perk_triggered`                                                                                  | `user === playerId`                          |
 | Toast synergii (nazwa z definicji) | `synergy_triggered`                                                                               | `user === playerId`                          |
 | Ostrze w locie                     | `blade_thrown`, `blade_returned`                                                                  | `owner === playerId`                         |
 | Dialog śmierci                     | `player_died` (`cause`)                                                                           | `id === playerId`                            |

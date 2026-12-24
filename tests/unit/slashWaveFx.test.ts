@@ -11,6 +11,7 @@ const waveAt = (distance: number): NonNullable<BladeView['wave']> => ({
   position: { x: 0, y: 1.6, z: -distance },
   dir: { x: 0, y: 0, z: -1 },
   width: slashWave.width,
+  rangeM: slashWave.range,
   previousRemainingM: slashWave.range - distance,
   remainingM: slashWave.range - distance,
   impactAgeS: null,

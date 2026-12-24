@@ -53,7 +53,7 @@
   },
   "bar": {
     "dataHelp": "NOX to podziemna kryptowaluta, której korporacje nie potrafią namierzyć. Zarabiasz ją za pokoje, wrogów, elity i zwycięstwo (więcej na wyższym Poziomie zagrożenia). Wydajesz ją w Warsztacie na trwałe odblokowania.",
-    "freePointsHelp": "Punkty talentów zdobywasz za awans poziomu. Wydajesz je w Terminalu drzewek.",
+    "freePointsHelp": "Punkty talentów zdobywasz za awans poziomu. Wydajesz je w Terminalu talentów.",
     "label": "Postęp meta",
     "level": "Poziom {level}",
     "xp": "{current} / {next} XP",

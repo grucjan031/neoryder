@@ -737,6 +737,11 @@ export class PlayerController {
     this.ctx.bus.emit('dash_used', { user: this.id, dir: { ...s.dashDir } });
   }
 
+  /** Odnawia doskok od razu (perk `melThroatLeap`); koszt kondycji zostaje. */
+  refreshDash(): void {
+    this.state.dashCooldownS = 0;
+  }
+
   private stepDash(dt: number): void {
     const s = this.state;
     const t = this.ctx.tuning.player;

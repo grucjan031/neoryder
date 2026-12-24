@@ -51,6 +51,10 @@ export function loadWaves(data: unknown): WavesDefinition {
   return result.data;
 }
 
+/** Liczebność grupy na danym poziomie trudności (co najmniej 1). */
+export const scaledCount = (count: number, difficulty: DifficultyId): number =>
+  Math.max(1, Math.round(count * difficulties[difficulty].count));
+
 export type WavePhase = 'break' | 'spawning' | 'fighting' | 'done' | 'stopped';
 
 export interface WaveDirectorDeps {
@@ -216,10 +220,7 @@ export class WaveDirector {
         i <
         (this.deps.endlessWave
           ? group.count
-          : Math.max(
-              1,
-              Math.round(group.count * difficulties[this.difficulty].count),
-            ));
+          : scaledCount(group.count, this.difficulty));
         i++
       )
         queue.push(group.enemy);

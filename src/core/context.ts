@@ -11,6 +11,8 @@ export interface GameContext {
   attemptStartedAt?: number;
   replayWeek?: string;
   replayChoices?: import('./replayChoices').ReplayChoices;
+  /** Liczniki perków niesione między pokojami jednego runu. */
+  perkCarry?: import('../progression/perks').PerkCarry;
   cores?: import('../progression/coreEquipment').CoreEquipment;
   input?: Pick<Input, 'activeDevice' | 'padFrame'>;
   bus: EventBus;

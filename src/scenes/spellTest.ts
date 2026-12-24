@@ -16,7 +16,8 @@ const foe = z.strictObject({
   x: z.number(),
   z: z.number(),
 });
-const config = z
+/** Sala prób i ustawienia przeciwników; tę samą halę bierze `perk-test`. */
+export const trialHall = z
   .strictObject({
     room: z.unknown(),
     dummies: z.array(foe),
@@ -28,19 +29,19 @@ const config = z
     demoPeriodS: z.number().positive(),
   })
   .parse(raw);
-const FOES = ['dummies', 'live', 'crowd', 'boss', 'none'] as const;
-type Foes = (typeof FOES)[number];
+export const FOES = ['dummies', 'live', 'crowd', 'boss', 'none'] as const;
+export type Foes = (typeof FOES)[number];
 const LEVELS = [1, 2, 3] as const;
 type Level = (typeof LEVELS)[number];
 
-const fill = (text: string, values: Record<string, string | number>) =>
+export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
 /** Sala prób: każdy spell na każdym poziomie, na manekinach, żywych wrogach i bossie. */
 export class SpellTest extends RoomScene {
   override readonly id = 'spell-test';
   private readonly ids = [...powerDefinitions.keys()];
-  private readonly start = loadRoom(config.room).playerSpawn;
+  private readonly start = loadRoom(trialHall.room).playerSpawn;
   private index = 0;
   private level: Level = 1;
   private foes: Foes = 'dummies';
@@ -55,7 +56,7 @@ export class SpellTest extends RoomScene {
     params = new URLSearchParams(globalThis.location?.search ?? ''),
     loadModels = true,
   ) {
-    const room = loadRoom(config.room);
+    const room = loadRoom(trialHall.room);
     const first = params.get('spell') ?? 'push';
     const wanted = Number(params.get('level') ?? 1);
     const level = LEVELS.find((entry) => entry === wanted) ?? 1;
@@ -213,8 +214,8 @@ export class SpellTest extends RoomScene {
     if (this.foes === 'none') return;
     const list =
       this.foes === 'boss'
-        ? [{ enemy: config.boss, x: 0, z: -14 }]
-        : config[this.foes];
+        ? [{ enemy: trialHall.boss, x: 0, z: -14 }]
+        : trialHall[this.foes];
     for (const { enemy, x, z: depth } of list)
       this.spawnEncounterEnemy(
         enemy,
@@ -224,7 +225,7 @@ export class SpellTest extends RoomScene {
               {
                 stat: 'maxHealth',
                 type: 'mult',
-                value: config.dummyHealth,
+                value: trialHall.dummyHealth,
                 source: 'spell-test',
               },
             ]
@@ -246,7 +247,7 @@ export class SpellTest extends RoomScene {
     if (this.demo && dt > 0) {
       this.demoS -= dt;
       if (this.demoS <= 0) {
-        this.demoS = config.demoPeriodS;
+        this.demoS = trialHall.demoPeriodS;
         if (this.aliveEnemies() === 0) this.populate();
         this.select(this.index, (this.level % 3) + 1);
         this.castQueued = true;

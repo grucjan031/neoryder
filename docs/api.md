@@ -313,7 +313,7 @@ Sceny przekazują istniejący `StatusSystem` w `createPowerFromDefinition`.
 Blokada dotyczy nowych aktywacji, nie kończy już działających efektów.
 
 Opcjonalne pola wroga: `stationary`, `hack { hackCooldownS, hackTelegraphS,
-durationS }`, `drone.antenna`. `turret` wymaga `stationary: true`,
+durationS }`, `drone.antenna`. `turret` wymaga `stationary: true` albo `drive`,
 `grabbable: false`, `knockbackResist: 1`, danych strzeleckich i `body`;
 `hacker` wymaga `hack`, `drone` i danych strzeleckich.
 Haker nakłada `jammed` przez `DamageInfo.statuses` po trafieniu wiązką
@@ -362,7 +362,7 @@ zwalniający własne geometrie i materiały, bez zwalniania wspólnego gradientu
 `weaponKinds` ogranicza `WeaponDefinition.fireMode`; brak ograniczenia dopuszcza każdy tryb.
 Łatki modułu mają `{ op, path, value }` bez `target`. `modulePatches(loadout)`
 nadaje im `target: weapon:<id>` w kolejności broni i slotów, bez mutacji danych.
-`RoomScene` przekazuje do `resolveLoadout` kolejno talenty, moduły i `options.patches`.
+`RoomScene` przekazuje do `resolveLoadout` kolejno moduły i `options.patches`.
 
 `append` wymaga tablicy `value` i dopisuje jej elementy do tablicy pod `path`;
 nieobecne pole opcjonalne zaczyna od `[]`. Wynik musi przejść schemat i zachować
@@ -959,7 +959,7 @@ slowmo: { timeScale: number; durationS: number };
 weapon_fired: { weapon: string; owner: EntityId };
 heat_changed: { id: EntityId; current: number; max: number; overheated: boolean };
 projectile_spawned: { id: EntityId; owner: EntityId; team: Team };
-projectile_reflected: { id: EntityId; newOwner: EntityId };
+projectile_reflected: { id: EntityId; newOwner: EntityId; previousOwner?: EntityId }; // previousOwner: strzelec sprzed odbicia
 prop_destroyed: { id: EntityId; kind: string; point: Vec3; size: Vec3; dir: Vec3 | null }; // rozbita skrzynia (PropPhysicsSystem); słucha WorldDebris
 world_hit: { point: Vec3; normal: Vec3; owner: EntityId; tags: readonly string[] }; // kontakt ze światem (pocisk lub odrzut wroga z #wall); słucha WorldDebris
 enemy_wall_slam: { id: EntityId; point: Vec3; normal: Vec3; speed: number }; // prędkość odrzutu w stronę powierzchni w m/s; słucha HitSparks
@@ -2060,7 +2060,7 @@ interface MetaRunRecord {
 }
 interface MetaState {
   xp: number; data: number; /* NOX */
-  talents: string[];      // kupione węzły drzewek
+  talents: string[];      // kupione perki
   unlocks: string[];      // 'weapon:<id>' | 'power:<id>' | 'blade:<id>' | 'slot:<weapon2|weapon3|power2>'
   loadout: LoadoutChoice;
   threat: { max: number; selected: number };
@@ -2074,24 +2074,23 @@ interface DefinitionPatch {
   path: string;          // np. 'jumps', 'combo.2.knockback', 'statuses'
   value: unknown;        // liczba skończona dla add/mul; dowolny JSON dla set
 }
-// TalentTree, TalentNode, TalentEffects: typy inferowane ze schematu zod (src/progression/talentSchema.ts),
-// re-eksportowane z metaTypes.ts.
+// TalentTree, TalentPath, TalentNode, TalentPlace: src/progression/talentSchema.ts
 ```
 
 ### Schematy zod i dane — `src/progression/`, `src/data/meta/`
 
 | Plik | Eksport | Dane |
 | --- | --- | --- |
-| `progressionSchema.ts` | `progressionSchema`, `loadProgression(data)`, `progression`, `createStarterMetaState(starter?)`, `rewardRulesSchema`, `RewardRules` | `src/data/meta/progression.json`: `starter` (bez historii: xp 0, data, talents, unlocks, loadout, threat), `levels.xpToNext` (długość = limit poziomu − 1; start: 19 progów dla limitu 20), `rewards` (`xpPerRoom`, `xpPerElite`, `xpVictory`, `dataPerRoom`, `dataPerElite`, `dataPerKill`, `dataVictory`) |
+| `progressionSchema.ts` | `progressionSchema`, `loadProgression(data)`, `progression`, `createStarterMetaState(starter?)`, `rewardRulesSchema`, `RewardRules` | `src/data/meta/progression.json`: `starter` (bez historii: xp 0, data, talents, unlocks, loadout, threat), `levels.xpToNext` (długość = limit poziomu − 1; 29 progów dla limitu 30), `rewards` (`xpPerRoom`, `xpPerElite`, `xpVictory`, `dataPerRoom`, `dataPerElite`, `dataPerKill`, `dataVictory`) |
 | `unlocksSchema.ts` | `unlocksSchema`, `unlockIdSchema`, `loadUnlockDefinitions(data)`, `unlockDefinitions` (`Map` po id) | `src/data/meta/unlocks.json`: tablica `{ id, cost: { data }, minLevel? }` |
 | `threatSchema.ts` | `threatSchema`, `loadThreatLevels(data)`, `threatLevels` | `src/data/meta/threat.json`: tablica poziomów 0–10 `{ level, name, enemyHealth, enemyDamage, budgetMult, rewardMult, victoryData }` |
-| `talentSchema.ts` | `talentTreeSchema`, `talentNodeSchema`, `loadTalentTrees(data[])`, `talentTrees` (z `src/data/talents/*.json`, na razie puste) | `src/data/talents/*.json` (zadanie 04) |
+| `talentSchema.ts` | `talentTreeSchema`, `talentNodeSchema`, `loadTalentTrees(data[])`, `talentTrees`, `talentIndex`, `perkParams(id)`, `PERK_PARAMS`, `TALENT_PERKS` | `src/data/talents/*.json` |
 | `patchSchema.ts` | `definitionPatchSchema`, `loadDefinitionPatch` | — |
 | `metaStateSchema.ts` | `metaStateSchema` (strukturalna walidacja zapisu) | — |
 
 - `unlockIdSchema` wymaga formatu `weapon:<id>`, `power:<id>`, `blade:<id>` (id istnieje w `weaponDefinitions` / `powerDefinitions` / `bladeDefinitions`) albo `slot:power2` (dawne `slot:weapon2|weapon3` zostają tylko w starych zapisach, `LEGACY_SLOT_UNLOCKS`); `unlocksSchema` odrzuca duplikaty, koszt bez `data` oraz wartości ujemne.
 - `threatSchema`: poziomy kolejne od 0 bez luk; poziom 0 jest neutralny (`enemyHealth` 0, `enemyDamage` 0, `budgetMult` 1, `rewardMult` 1). `enemyHealth` i `enemyDamage` to ułamki (0.1 = +10%).
-- `talentTreeSchema`: `tier` 1–4, `cost` 1–3, `tierThresholds` długości 4 i niemalejące, id węzłów unikalne; `effects.modifiers` i `effects.triggers` reużywają `implantModifierSchema` i `implantTriggerSchema`, `effects.patches` to `definitionPatchSchema`. `loadTalentTrees` sprawdza unikalność id w całym komplecie i istnienie węzłów z `requires`; działa na pustym zbiorze.
+- `talentTreeSchema`: 3 ścieżki po 5 perków, `cost` 1–3, `params` zgodne co do nazw z `PERK_PARAMS`, `{parametr}` w opisie i `effects.modifiers[].param` muszą istnieć. `loadTalentTrees` sprawdza unikalność zakładek, ścieżek i perków w całym komplecie.
 - `definitionPatchSchema`: `op` ∈ `set | add | mul`, `target` z prefiksem `weapon:` / `power:` / `blade:`, `add` i `mul` tylko z liczbą skończoną.
 - `starter` w `progression.json` zawiera wyłącznie istniejące odblokowania, a ekwipunek startowy tylko z nich. `createStarterMetaState()` składa pełny `MetaState` (zerowe `stats`, puste `lastRuns` i `appliedRunIds`).
 
@@ -2255,7 +2254,7 @@ class HubStations {  // czysta logika stref, bez DOM
 
 ### Łatki definicji i ResolvedLoadout (F4-03) — `src/progression/patches.ts`
 
-Format łatki, ścieżki i reguły: `docs/systems/patches.md`. Talenty (zadanie 04) podają łatki posortowane po id węzła.
+Format łatki, ścieżki i reguły: `docs/systems/patches.md`. Łatki podają poziomy spelli i moduły broni; talenty ich nie używają.
 
 ```ts
 interface ResolvedLoadout {
@@ -2301,37 +2300,51 @@ spawnModifiers?: readonly StatModifier[];               // dodawane do Stats w k
 
 `maxHealth` (`percent` = `enemyHealth`) i `damage` (`percent` = `enemyDamage`). Wróg startuje z pełnym, powiększonym HP. `RunScene` przekazuje `RunState.threatLevel` do planera; `RoomScene` wywołuje `manager.setSpawnModifiers(threatModifiers(run.threatLevel))` po utworzeniu `EnemyManager`. Opis: `docs/systems/threat.md`.
 
-### Talenty (F4-04) — `src/progression/talents.ts`, `src/progression/meta.ts`
+### Talenty i perki — `src/progression/talents.ts`, `src/progression/perks/`
 
-Opis: `docs/systems/talents.md`.
+Opis działania i lista: `docs/systems/talents.md`.
 
 ```ts
 // MetaManager (meta.ts)
-buyTalent(id: string): void;        // wolne punkty, requires, próg drzewka, requiresTreePoints; błąd = Error (pl); emituje talents_changed
+buyTalent(id: string): void;        // poprzedni perk ścieżki i wolne punkty; błąd = Error (pl); emituje talents_changed
 resetTalents(): void;               // darmowy, pełny; emituje talents_changed
-spentInTree(tree: TreeId): number;  // suma cost kupionych węzłów drzewka
-debugGrantTalent(id: string): void; // bez kosztu i progów
+spentInTree(tree: TreeId): number;  // punkty wydane w zakładce
+debugGrantTalent(id: string): void; // bez kosztu i kolejności
+hasPerk(perk: TalentPerk): boolean; // 'dualPrimary' | 'thirdPower'
+
+// talentSchema.ts
+talentIndex: ReadonlyMap<string, TalentPlace>; // { tree, path, index, node, previous }
+perkParams<K extends PerkId>(id: K): PerkParams<K>;
 
 // talents.ts
-interface ResolvedTalents {
-  modifiers: StatModifier[];                              // źródło `talent:<id>`
-  triggers: { talentId: string; trigger: ImplantTrigger }[];
-  tags: string[];
-  patches: DefinitionPatch[];                             // posortowane po id węzła, w węźle wg tablicy
-  runStartCredits: number;
-}
-resolveTalents(ids: readonly string[], trees = talentTrees): ResolvedTalents; // posortowane id, duplikaty raz, nieznany id = błąd
-class TalentSystem {                                      // jak ImplantSystem: nakłada/zdejmuje po źródle na podanych Stats
-  constructor(options: { stats?: Stats | Stats[]; health?: ImplantHealthTarget; trees?; onChange?: () => void });
-  add(id, { adjustHealth? }): boolean; set(ids, { adjustHealth? }): void; clear(): void;
-  has(id): boolean; ids(): string[]; tags(): string[]; triggers(): TalentTrigger[]; patches(): DefinitionPatch[];
-}
+describeTalent(node: TalentNode): string;      // opis z liczbami
+resolveTalents(ids): { modifiers: StatModifier[]; tags: string[]; perks: TalentPerk[] }; // nieznany id = błąd
+class TalentSystem { add; set; clear; has; ids; tags }  // stałe modyfikatory ze źródłem `talent:<id>`
 
-// NewRunOptions (world/run.ts)
-baseMaxHealth?: number; // bazowe maxHealth gracza (domyślnie initialHp); hp startowe += przyrost maxHealth z talentów
+// perks/: jedna instancja na scenę
+class PerkSystem {
+  constructor(ctx: PerkContext, owned: (id: string) => boolean);
+  readonly spells: SpellPerks;   // PowerDeps.perks: koszt, siła i skutki rzucenia (`terms(power)` → CastTerms)
+  readonly weapon: WeaponPerks;  // zaczep broni: premia strzału (`ShotBoost`), ciepło, przegrzanie
+  readonly blade: BladePerks;    // zaczep ostrza: okno parady, blok, fala kombo, powrót rzutu
+  readonly invulnerable: boolean;
+  attach(): void;                // po rejestracji gracza w DamageSystem i po zmianie zestawu
+  step(dt: number): void;        // czas gracza, po ruchu, ostrzu i mocach
+  reset(): void; dispose(): void;
+}
+perkCarry(ctx: GameContext, key: string): PerkCarry; // liczniki między pokojami runu
 ```
 
-`RunManager.newRun` dolicza `runStartCredits` do Kredytów startowych. `RoomScene` czyta `run.talents`: modyfikatory na obu instancjach `Stats`, tagi w `SynergySystem.setTags`, wyzwalacze (jako `implant:talent:<id>:<n>`) razem z wyzwalaczami implantów w `setImplantTriggers`, łatki (najpierw talenty, potem `options.patches`) do `resolveLoadout`. Komendy pokoju: `talent <id>`, `talent reset`; `query('talents')`.
+Zdarzenia:
+
+```ts
+perk_triggered: { perk: PerkId; user: EntityId; activeS?: number }; // brak = jednorazowo, 0 = koniec, Infinity = ładunek czeka
+perk_effect: { perk: PerkId; user: EntityId; kind: 'arc' | 'burst' | 'ring'; point: Vec3; from?: Vec3; radiusM?: number; durationS?: number };
+```
+
+`DamageSystem.setLastStand(id, hook | null)` pozwala perkowi zatrzymać śmiertelny cios na 1 punkcie zdrowia. `ProjectileSystem.empower(id, mult)` i `steer(id, target, rate)` wzmacniają i naprowadzają odbity pocisk. `PlayerController.refreshDash()` kasuje odnowienie doskoku.
+
+`NewRunOptions.baseMaxHealth` to bazowe zdrowie gracza; `newRun` liczy z perkami startowe zdrowie i energię. Komendy pokoju: `talent <id>`, `talent all`, `talent reset`; `query('talents')`.
 
 ### Integracja runu z meta (F4-06) — `src/progression/metaSave.ts`, `src/ui/metaCommands.ts`, `src/scenes/run.ts`
 
@@ -3163,9 +3176,9 @@ Meta przechowuje `allies[id] = { xp, gear }`. Poprzednie zapisy otrzymują pusty
 
 Zdarzenie `power_echo_charge` przekazuje HUD identyfikator gracza `user`, liczbę zapalonych kropek `charge` oraz ich liczbę `total`. Wartość `null` ukrywa wskaźnik po zdjęciu rdzenia. Opcjonalne `echoCharge` w stanie runu i punkcie kontrolnym misji przechowuje liczbę użyć w rozpoczętej serii. Opcjonalne `powerId` w obrażeniach i zdarzeniu zabójstwa wskazuje moc odpowiedzialną za kończące trafienie.
 
-### Talenty i wybuchy R15
+### Wybuchy R15
 
-Pierwsze skuteczne trafienie ostatniego lekkiego cięcia emituje `combo_finished` z polem `attacker`. Zdarzenie `melee_swing` rozpoczyna kolejne cięcie. Tag `#bladeCut` identyfikuje obrażenia cięcia. Kontekst synergii udostępnia pozycję powalonego sojusznika i aktywację bariery na podany czas. Pociski obliczają promień z modyfikatorów statystyki właściciela `explosionRadius` na bazie promienia danej eksplozji. Tylko obrażenia fali pocisku mają tag `#explosion`.
+Tag `#bladeCut` identyfikuje obrażenia cięcia. Pociski obliczają promień z modyfikatorów statystyki właściciela `explosionRadius` na bazie promienia danej eksplozji. Tylko obrażenia fali pocisku mają tag `#explosion`.
 
 ### Zlecenia mieszkańców
 
@@ -3244,7 +3257,7 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
   `equipWeaponInSlot`, `unequipWeapon`, `slotsAccepting`, `weaponKeyTarget(action, weapons, categoryOf)`.
 - `weaponSchema.ts`: `weaponCategoryOf(id)`, `weaponSlotClass(id)`.
 - `HeldItem.requestBlade()`; `HeldItem` nie przełącza już ręki ponownym klawiszem slotu.
-- Talenty: `effects.perks?: TalentPerk[]` (`TALENT_PERKS = ['dualPrimary']`), `ResolvedTalents.perks`.
+- Talenty: `effects.perks?: TalentPerk[]` (`TALENT_PERKS = ['dualPrimary', 'thirdPower']`), `ResolvedTalents.perks`.
 - `MetaManager.hasPerk(perk)`, `MetaManager.dualPrimary` (zamiast usuniętego `weaponSlots`);
   `setLoadout` sprawdza `weaponLoadoutIssue` i zapisuje znormalizowaną kolejność; konstruktor
   i `resetTalents()` naprawiają zestaw (`repairWeaponLoadout`).
@@ -3351,6 +3364,25 @@ Dane: opcjonalne `RoomDefinition.mechanisms` (`mechanismSchema`, `src/world/mech
 - Zdarzenia: `mechanism_used { id, by }`, `mechanism_cue { id, cue, point }` (dźwięk), `mechanism_message { text }` (HUD).
 - `HazardSystem` przyjmuje `disabled?(id)`; `Enemy.moveTo?(feet)` przestawia wroga natychmiast.
 - `query('mechanisms')` zwraca `MechanismState[]`.
+
+## Wieżyczki jezdne i minimapa
+
+```ts
+// EnemyDefinition.drive { accelMps2, brakeMps2, turnDegS, trackM, wheelRadiusM, minTargetM, standoffM, relocateM,
+//   settleS, maxStepM, maxSlopeDeg, mountModel } — wyklucza `stationary`; liczby wspólne: tuning.enemies.wheels
+// EnemySnapshot.chassis?: { yaw, pitch, grade, left, right, speed } — tylko widok, debug i testy
+enemy_drive: { id; cue: 'roll' | 'brake'; point };            // src/core/events.ts
+EnemyManager.spawn(id, position, stealth?, { mounted?, yaw? }); // mounted: stałe stanowisko
+// Dane: encounter.mounted?: string[] (wymaga deployment[enemy]), guards[].mounted?: boolean
+MountPosts: place(key, enemyId, position, yaw), remove(key), clear(), render()   // src/enemies/mountPosts.ts
+outOfView(view, sightHeightM, cast) → (point) => boolean;     // src/world/arenaSpawns.ts
+pickHiddenSpawn(points, player, minM, hidden, rng) → Vec3 | null;
+
+// Minimapa: src/ui/minimap.ts, src/ui/minimapMarks.ts, src/world/minimapPlan.ts, src/world/minimapGeometry.ts
+new Minimap({ layout, marks(add), gates?() }, tuning).render({ x, y, z, yaw }, visible);
+RoomScene.minimapGoalSource?: () => Iterable<Vec3>;           // misja liniowa podstawia pozycje celów z poziomu
+Settings.minimap: { enabled: boolean; size: 'small' | 'medium' | 'large'; rotate: boolean };
+```
 
 ## Spelle: poziomy, zakup i świat mocy
 

@@ -92,6 +92,7 @@ export const scenes: Record<string, SceneLoader> = {
     import('./aiTest').then((m) => () => m.createStatusTest()),
   'spell-test': () =>
     import('./spellTest').then((m) => () => new m.SpellTest()),
+  'perk-test': () => import('./perkTest').then((m) => () => new m.PerkTest()),
   'barrier-test': () =>
     import('./aiTest').then((m) => () => m.createBarrierTest()),
   'debris-test': () =>

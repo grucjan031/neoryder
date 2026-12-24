@@ -33,6 +33,8 @@ import type { BufferGeometry, Scene as ThreeScene } from 'three';
 import type { World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
+import { TalentSystem } from '../progression/talents';
+import { ScenePerks } from './scenePerks';
 import type { GameContext } from '../core/context';
 import { replayChoice } from '../core/replayChoices';
 import { hashSeed } from '../core/rng';
@@ -142,6 +144,8 @@ import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { BuildSelect } from '../ui/buildSelect';
 import { Hud } from '../ui/hud';
+import { Minimap } from '../ui/minimap';
+import { addSummonMarks, addUnitMarks } from '../ui/minimapMarks';
 import {
   EndlessScreens,
   endlessRecordLabel,
@@ -159,6 +163,7 @@ import { enemyBody } from '../vfx/enemyBody';
 import { HitSparks } from '../vfx/hitSparks';
 import { HitSparksRenderer, StatusVfxRenderer } from '../vfx/fxRenderer';
 import { StatusVfx } from '../vfx/statusVfx';
+import { outOfView, pickHiddenSpawn } from '../world/arenaSpawns';
 import { loadWaves, WaveDirector } from '../world/waves';
 import type { WavesDefinition } from '../world/waves';
 import { AllySquad } from '../allies/squad';
@@ -266,6 +271,10 @@ export class Arena implements Scene {
   private fpsCamera!: FpsCamera;
   private scopeVignette!: ScopeVignette;
   private energy!: PlayerEnergy;
+  private perks!: ScenePerks;
+  private talentSystem!: TalentSystem;
+  /** Talenty z zapisu mety; preset tygodnia gra bez nich. */
+  private metaTalents: string[] = [];
   private blade!: PlasmaBlade;
   private execute!: ExecuteSystem;
   private executeTarget: EntityId | null = null;
@@ -332,6 +341,8 @@ export class Arena implements Scene {
   private god = false;
   private kills = 0;
   private hud?: Hud;
+  private minimap?: Minimap;
+  private minimapAlpha = 1;
   private debris!: DebrisSystem;
   private debrisView!: DebrisRenderer;
   private shatter!: EnemyShatter;
@@ -690,6 +701,7 @@ export class Arena implements Scene {
         },
         threatOrigin: () => this.player.getState().position,
         loadout: this.loadout,
+        affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.infinite ? undefined : waves.waves.length,
         deathScreen: !this.infinite,
         waveCaption:
@@ -714,6 +726,17 @@ export class Arena implements Scene {
           implants: this.implants?.ids(),
         }),
       );
+    if (typeof document !== 'undefined')
+      this.minimap = new Minimap(
+        {
+          layout,
+          marks: (add) => {
+            addUnitMarks(add, this.manager, this.squad, this.minimapAlpha);
+            addSummonMarks(add, this.powers.all, this.minimapAlpha);
+          },
+        },
+        ctx.tuning,
+      );
     this.player.stamina.set(this.player.stamina.max);
     this.energy = new PlayerEnergy(
       playerId,
@@ -722,6 +745,27 @@ export class Arena implements Scene {
       ctx.tuning,
     );
     this.root.add(this.flyingBlade.root);
+    this.talentSystem = new TalentSystem({
+      stats: [this.playerStats, this.player.stats],
+      health: this.health,
+    });
+    this.talentSystem.set(this.metaTalents);
+    this.perks = new ScenePerks(this.root, {
+      ctx,
+      player: this.player,
+      playerStats: this.playerStats,
+      manager: () => this.manager,
+      owned: (id) => this.talentSystem.has(id),
+      damage: this.damage,
+      statuses: this.statuses,
+      health: this.health,
+      energy: this.energy,
+      projectiles: this.projectiles,
+      weapon: () => this.weapons?.[this.weaponSlot],
+      held: () => this.heldItem?.held ?? this.loadout.startHeld ?? 'blade',
+      aim: () => this.heldItem?.aim ?? 0,
+      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+    });
     this.createExecute();
     this.blade = new PlasmaBlade(
       withBladeOverride(this.resolved.blade, this.bladeOverride),
@@ -732,6 +776,7 @@ export class Arena implements Scene {
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
         tryExecute: () => this.execute.tryExecute(),
+        perks: this.perks.blade,
         energy: this.energy.pool,
         queryArc: (reach, width, shape) => this.queryArc(reach, width, shape),
         querySegment: (from, to, radius, dash, dir) =>
@@ -839,8 +884,6 @@ export class Arena implements Scene {
         this.emitHealth();
       },
       userPosition: () => this.player.getState().position,
-      allyPosition: (ally) => this.squad?.get(ally)?.position ?? null,
-      grantBarrier: (seconds) => this.powers.barrier?.grant(seconds),
       applyStatus: (target, app) => this.statuses.apply(target, app, playerId),
       addEnergy: (n) => this.energy.add(n),
       coolWeapon: (amount) => this.weapon.vent(amount),
@@ -850,7 +893,7 @@ export class Arena implements Scene {
       targets: () => this.enemyIds(),
       position: (id) => this.enemyPosition(id),
     });
-    this.synergies.setTags(this.loadout.tags);
+    this.refreshTags();
     if (this.canChooseBuild && typeof document !== 'undefined') {
       const choose = replayChoice(
         ctx.replayChoices,
@@ -883,6 +926,27 @@ export class Arena implements Scene {
       {
         spawn: (enemy, position) => this.spawnEnemy(enemy, position),
         playerPosition: () => this.player.getState().position,
+        selectSpawn: (points, minM, rng) => {
+          const player = this.player.getState();
+          const camera = this.ctx.camera;
+          return pickHiddenSpawn(
+            points.map(({ x, y, z }) => ({ x, y: y ?? 0, z })),
+            player.position,
+            minM,
+            outOfView(
+              {
+                ...this.aim(),
+                yaw: player.yaw,
+                pitch: player.pitch,
+                fovDeg: camera?.fov ?? ctx.tuning.camera.fov,
+                aspect: camera?.aspect ?? 1,
+              },
+              ctx.tuning.arena.waveSpawnSightHeightM,
+              (origin, dir, length) => this.castWall(origin, dir, length),
+            ),
+            rng,
+          );
+        },
         ...(this.infinite
           ? {
               endlessWave: (wave: number, countScale: number) => {
@@ -910,6 +974,7 @@ export class Arena implements Scene {
       }),
       // Po fali wracają sojusznicy, którzy nie doczekali podniesienia.
       ctx.bus.on('wave_cleared', ({ wave }) => {
+        this.perks.blade.waveCleared(wave);
         this.squad.restore();
         if (!this.infinite && wave === this.director.totalWaves)
           this.finishArena('victory');
@@ -926,6 +991,15 @@ export class Arena implements Scene {
     this.render(1, 0);
   }
 
+  /** Tagi synergii: ekwipunek, implanty trybu bez końca i talenty z mety. */
+  private refreshTags(): void {
+    this.synergies.setTags([
+      ...this.loadout.tags,
+      ...(this.implants?.tags() ?? []),
+      ...this.talentSystem.tags(),
+    ]);
+  }
+
   private initEndless(): void {
     this.endlessSave = this.endlessSaveOverride ?? this.metaStore.endless!;
     this.implants = new ImplantSystem({
@@ -933,10 +1007,7 @@ export class Arena implements Scene {
       health: this.health,
       bus: this.ctx.bus,
       onChange: () => {
-        this.synergies.setTags([
-          ...this.loadout.tags,
-          ...this.implants!.tags(),
-        ]);
+        this.refreshTags();
         this.synergies.setImplantTriggers(this.implants!.triggers());
         this.emitHealth();
       },
@@ -1112,7 +1183,9 @@ export class Arena implements Scene {
       stats: this.playerStats,
       invulnMs: () => this.ctx.tuning.damage.playerInvulnMs,
       invulnerable: () =>
-        this.player.isInvulnerable() || (this.execute?.invulnerable() ?? false),
+        this.player.isInvulnerable() ||
+        (this.execute?.invulnerable() ?? false) ||
+        (this.perks?.invulnerable ?? false),
     });
   }
 
@@ -1149,6 +1222,7 @@ export class Arena implements Scene {
         return enemies;
       },
       aim: () => this.aim(),
+      perk: () => this.perks?.blade.execution() ?? null,
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
       addEnergy: (amount) => this.energy.add(amount),
       heal: (amount) => {
@@ -1213,6 +1287,7 @@ export class Arena implements Scene {
     }
     this.powers?.reset();
     this.powers = PowerSlots.fromDefinitions(this.resolved.powers, {
+      perks: this.perks.spells,
       owner: this.player.id,
       bus: this.ctx.bus,
       tuning: this.ctx.tuning,
@@ -1258,6 +1333,7 @@ export class Arena implements Scene {
           this.playerStats,
           {
             projectiles: this.projectiles,
+            perks: this.perks.weapon,
             ...(this.id === 'arena' ? {} : { ammo: this.ammo }),
             attackSpeed: () => this.playerStats.get('attackSpeed'),
             damage: this.damage,
@@ -1504,6 +1580,7 @@ export class Arena implements Scene {
     }
     this.energy.step(pdt);
     this.synergies.step(pdt);
+    this.perks.step(pdt);
     this.damage.step(dt);
     this.statuses.step(dt);
     this.execute.step(dt);
@@ -1616,6 +1693,7 @@ export class Arena implements Scene {
     this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
+    this.perks.render(frameDt, this.ctx);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
     const powers = this.powers.all;
@@ -1680,6 +1758,20 @@ export class Arena implements Scene {
       camera.rotation.copy(cameraOverride.rotation);
     }
     this.hud?.setViewYaw(pose.yaw);
+    if (this.minimap) {
+      this.minimapAlpha = alpha;
+      const from = this.previous.position,
+        to = playerState.position;
+      this.minimap.render(
+        {
+          x: from.x + (to.x - from.x) * alpha,
+          y: to.y - playerState.height / 2,
+          z: from.z + (to.z - from.z) * alpha,
+          yaw: pose.yaw,
+        },
+        !cameraOverride && this.state === 'playing',
+      );
+    }
     if (Math.abs(camera.fov - pose.fov) > 1e-3) {
       camera.fov = pose.fov;
       camera.updateProjectionMatrix();
@@ -1910,12 +2002,13 @@ export class Arena implements Scene {
     this.spellFx.clear();
     void this.spellFx.load(this.powers.all);
     this.synergies.reset();
-    this.synergies.setTags(this.loadout.tags);
+    this.refreshTags();
     this.buildSelect?.hide();
     this.hud?.setLoadout(this.loadout);
     this.explosionView.render(this.ctx.tuning.vfx.explosionDurationS);
     this.health.reset();
     this.registerPlayer();
+    this.perks.reset();
     this.energy.set(this.energy.max);
     this.player.stamina.set(this.player.stamina.max);
     this.player.teleport(this.spawnPosition());
@@ -1975,6 +2068,9 @@ export class Arena implements Scene {
         : undefined;
       this.completedMissions = save?.meta.campaign.completed ?? [];
       this.allyProgress.replace(save?.meta.allies ?? {});
+      // Tygodniowe wyzwanie z narzuconym ekwipunkiem jest równe dla wszystkich: bez talentów.
+      if (!this.weekly || this.weekly.loadout === 'any')
+        this.metaTalents = [...(save?.meta.talents ?? [])];
     } catch {
       // Scena debug bez IndexedDB działa na startowym poziomie drużyny.
     }
@@ -2593,10 +2689,12 @@ export class Arena implements Scene {
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.minimap?.dispose();
     this.inventory?.dispose();
     this.buildSelect?.dispose();
     this.endlessScreens?.dispose();
     this.synergies?.dispose();
+    this.perks?.dispose();
     this.powers?.reset();
     this.beamView?.dispose();
     this.stunView?.dispose();

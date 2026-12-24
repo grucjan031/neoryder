@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import { playUiSound } from '../../audio/uiSounds';
-import type { TreeId } from '../../core/metaTypes';
-import { talentTrees } from '../../progression/talentSchema';
-import type { TalentNode, TalentTree } from '../../progression/talentSchema';
+import { TREE_IDS } from '../../core/metaTypes';
+import { talentIndex, talentTrees } from '../../progression/talentSchema';
+import type { TalentPlace } from '../../progression/talentSchema';
+import { describeTalent } from '../../progression/talents';
 import textData from '../../data/ui/talents.pl.json';
 import uiText from '../../data/ui/ui.pl.json';
 import { achievementText } from '../achievementText';
@@ -13,49 +14,37 @@ import { el } from '../components/dom';
 import { bindUiFeedback } from '../components/feedback';
 import { uiConfirm } from '../components/modal';
 import { createTabs } from '../components/tabs';
+import { perkImage } from '../perkHud';
 import { createAchievementsPanel } from './achievementsPanel';
 import type { HubPanel, HubPanelFactory } from './hubPanel';
-import {
-  GRAPH_METRICS,
-  layoutTree,
-  neighbourInDirection,
-} from './talentLayout';
-import type { GraphLayout } from './talentLayout';
-import { bladeTalentInactive, talentNodeState } from './talentState';
-import type { TalentNodeState, TalentReason, TalentView } from './talentState';
+import { talentNodeState } from './talentState';
+import type { TalentNodeState } from './talentState';
 import './talentsPanel.css';
 
 const text = z
-  .object({
+  .strictObject({
     freePoints: z.string(),
+    spentPoints: z.string(),
     level: z.string(),
-    trees: z.record(z.string(), z.string()),
-    tier: z.string(),
-    tierRequirement: z.string(),
-    tierOpen: z.string(),
+    nextLevel: z.string(),
+    maxLevel: z.string(),
+    treePoints: z.string(),
+    pathProgress: z.string(),
     cost: z.string(),
-    costShort: z.string(),
-    states: z.object({
+    states: z.strictObject({
       bought: z.string(),
       available: z.string(),
+      points: z.string(),
       locked: z.string(),
     }),
-    reasons: z.object({
-      requires: z.string(),
-      tier: z.string(),
-      points: z.string(),
-      treePoints: z.string(),
-      treePart: z.string(),
-      treeJoin: z.string(),
-    }),
+    reasons: z.strictObject({ locked: z.string(), points: z.string() }),
     detailsHint: z.string(),
-    bladeInactive: z.string(),
-    detailsCost: z.string(),
+    position: z.string(),
     buy: z.string(),
+    owned: z.string(),
     treesLabel: z.string(),
-    hybridNote: z.string(),
     reset: z.string(),
-    resetConfirm: z.object({
+    resetConfirm: z.strictObject({
       title: z.string(),
       message: z.string(),
       confirm: z.string(),
@@ -66,95 +55,82 @@ const text = z
   })
   .parse(textData);
 
-const TREE_ORDER: readonly TreeId[] = [
-  'blade',
-  'resonance',
-  'gunner',
-  'hybrid',
-];
-
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
-const treeName = (id: TreeId): string =>
-  talentTrees.get(id)?.name ?? text.trees[id] ?? id;
-
-const nodeName = (id: string): string => {
-  for (const tree of talentTrees.values())
-    for (const node of tree.nodes) if (node.id === id) return node.name;
-  return id;
-};
-
-export function reasonText(reason: TalentReason): string {
-  switch (reason.kind) {
-    case 'requires':
-      return fill(text.reasons.requires, { name: nodeName(reason.nodeId) });
-    case 'tier':
-      return fill(text.reasons.tier, { n: reason.points });
-    case 'points':
-      return text.reasons.points;
-    case 'treePoints':
-      return fill(text.reasons.treePoints, {
-        parts: reason.needs
-          .map((need) =>
-            fill(text.reasons.treePart, {
-              n: need.points,
-              tree: treeName(need.tree),
-            }),
-          )
-          .join(text.reasons.treeJoin),
-      });
-  }
-}
-
 interface Card {
-  node: TalentNode;
-  tree: TalentTree;
-  button: HTMLButtonElement;
-  meta: HTMLElement;
+  readonly place: TalentPlace;
+  /** Numer ścieżki w zakładce (strzałki góra/dół). */
+  readonly row: number;
+  readonly button: HTMLButtonElement;
+  readonly status: HTMLElement;
+  /** Łącznik od poprzedniego perka. */
+  readonly link?: HTMLElement;
 }
 
-interface TreeView {
-  tree: TalentTree;
-  layout: GraphLayout;
-  section: HTMLElement;
-  edges: Map<string, SVGPathElement>;
+/** Opis z wyróżnionymi liczbami. */
+function richDescription(description: string): HTMLElement {
+  const node = el('p', 'talents-details__text');
+  for (const part of description.split(/([+−]?\d+(?:[.,]\d+)?%?)/))
+    if (part)
+      node.append(/\d/.test(part) ? el('strong', undefined, part) : part);
+  return node;
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const rem = (value: number): string => `${value}rem`;
+function perkPicture(id: string, className: string): HTMLImageElement {
+  const image = el('img', className);
+  image.src = perkImage(id);
+  image.alt = '';
+  image.draggable = false;
+  image.decoding = 'async';
+  return image;
+}
 
 export const createTalentsPanel: HubPanelFactory = (ctx) => {
   const { manager } = ctx;
   const root = el('div', 'talents-panel');
-
-  const treeIds = TREE_ORDER.filter((id) => talentTrees.has(id));
+  const trees = TREE_IDS.map((id) => talentTrees.get(id)!);
   const tabs = createTabs({
     prefix: 'talents',
     label: text.treesLabel,
     tabs: [
-      ...treeIds.map((id) => ({ id, label: treeName(id) })),
+      ...trees.map(({ tree, name }) => ({ id: tree, label: name })),
       { id: 'achievements', label: achievementText.panel.tabAchievements },
     ],
     onSelect: (id) => showTab(id),
   });
+  const tabPoints = new Map<string, HTMLElement>();
   for (const [id, button] of tabs.buttons) {
     button.dataset.tab = id;
     button.dataset.tree = id;
+    if (id === 'achievements') continue;
+    const points = el('span', 'talents-tab__points');
+    tabPoints.set(id, points);
+    button.append(points);
   }
   root.append(tabs.root);
 
   const stage = el('div', 'talents-panel__stage');
-  const treesEl = el('div', 'talents-panel__trees');
+  const treesEl = el('div', 'talents-panel__trees ui-scroll');
   const side = el('aside', 'talents-panel__side');
-  const head = el('div', 'talents-panel__head');
-  const freeEl = el('span', 'talents-panel__free');
+
+  const freeEl = el('strong', 'talents-panel__free');
+  const spentEl = el('span', 'talents-panel__spent');
   const levelEl = el('span', 'talents-panel__level');
-  head.append(freeEl, levelEl);
+  const head = el('div', 'talents-panel__head');
+  const summary = el('div', 'talents-panel__summary');
+  summary.append(
+    el('span', 'talents-panel__free-label', text.freePoints),
+    spentEl,
+    levelEl,
+  );
+  head.append(freeEl, summary);
+
   const statusEl = el('div', 'talents-panel__status');
   statusEl.setAttribute('role', 'status');
-  const details = el('div', 'talents-panel__details');
+  const details = el('div', 'talents-panel__details ui-scroll');
   details.setAttribute('aria-live', 'polite');
+  const action = el('div', 'talents-panel__action');
   const resetBtn = uiButton({
     label: text.reset,
     variant: 'quiet',
@@ -162,12 +138,12 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
   });
   resetBtn.classList.add('talents-panel__reset');
   const foot = el('div', 'talents-panel__foot');
-  foot.append(resetBtn);
-  side.append(head, statusEl, details, foot);
+  foot.append(statusEl, resetBtn);
+  side.append(head, details, action, foot);
   stage.append(treesEl, side);
   root.append(stage);
 
-  // Zakładka „Naszywki Iskry”: terminal drzewek to miejsce trwałej progresji postaci.
+  // Zakładka „Naszywki Iskry”: terminal talentów to miejsce trwałej progresji postaci.
   const achievements = createAchievementsPanel(manager);
   const achievementsView = el(
     'section',
@@ -179,17 +155,18 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
   root.append(achievementsView);
 
   const cards: Card[] = [];
-  const views = new Map<string, TreeView>();
-  const tierLabels: { tree: TalentTree; tier: number; el: HTMLElement }[] = [];
+  const sections = new Map<string, HTMLElement>();
+  const progress = new Map<string, HTMLElement>();
   let disposed = false;
   let busy = false;
   let selected: Card | undefined;
 
-  const view = (): TalentView => ({
+  const view = () => ({
     talents: manager.state.talents,
     freePoints: manager.freePoints,
-    spentInTree: (tree) => manager.spentInTree(tree),
   });
+  const stateOf = (card: Card): TalentNodeState =>
+    talentNodeState(card.place, view());
 
   const setStatus = (message: string): void => {
     statusEl.textContent = message;
@@ -203,135 +180,154 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
     }
   };
 
-  const stateOf = (card: Card): TalentNodeState =>
-    talentNodeState(card.tree, card.node, view());
+  const reasonOf = (card: Card, state: TalentNodeState): string => {
+    if (state === 'locked')
+      return fill(text.reasons.locked, {
+        name: card.place.previous?.name ?? '',
+      });
+    if (state === 'points')
+      return fill(text.reasons.points, {
+        n: card.place.node.cost - manager.freePoints,
+      });
+    return state === 'bought' ? text.owned : '';
+  };
 
   const renderDetails = (): void => {
     details.replaceChildren();
+    action.replaceChildren();
     if (!selected) {
       details.append(el('p', 'talents-panel__hint', text.detailsHint));
       return;
     }
     const card = selected;
+    const { node, path, index } = card.place;
     const state = stateOf(card);
     const header = el('div', 'talents-details__head');
     header.append(
-      el('h3', 'talents-details__name', card.node.name),
+      el('h3', 'talents-details__name', node.name),
       uiBadge(
-        text.states[state.status],
-        state.status === 'bought'
+        text.states[state],
+        state === 'bought'
           ? 'success'
-          : state.status === 'available'
+          : state === 'available'
             ? 'accent'
             : 'neutral',
       ),
     );
-    const meta = el(
-      'p',
-      'talents-details__meta',
-      `${card.tree.name} · ${fill(text.detailsCost, { n: card.node.cost })}`,
+    const picture = perkPicture(node.id, 'talents-details__picture');
+    picture.dataset.state = state;
+    details.append(
+      picture,
+      header,
+      el(
+        'p',
+        'talents-details__meta',
+        fill(text.position, {
+          path: path.name,
+          n: index + 1,
+          total: path.perks.length,
+        }),
+      ),
+      richDescription(describeTalent(node)),
     );
-    const description = el('p', 'talents-details__text', card.node.description);
-    details.append(header, meta, description);
-    if (bladeTalentInactive(card.node, manager.state.loadout.blade))
-      details.append(el('p', 'talents-details__reason', text.bladeInactive));
-    if (state.status === 'locked') {
-      const reason = el('p', 'talents-details__reason');
-      reason.append(createLockIcon(), reasonText(state.reason));
-      details.append(reason);
+    const reason = reasonOf(card, state);
+    if (reason) {
+      const line = el('p', 'talents-details__reason');
+      line.dataset.state = state;
+      if (state === 'locked') line.append(createLockIcon());
+      line.append(reason);
+      details.append(line);
     }
-    if (state.status !== 'bought') {
-      const buyBtn = uiButton({
-        label: fill(text.buy, { n: card.node.cost }),
-        variant: 'primary',
-        sound: false,
-        onClick: () => void buy(card),
-      });
-      buyBtn.classList.add('talents-details__buy');
-      buyBtn.dataset.action = 'buy-talent';
-      buyBtn.setAttribute(
-        'aria-disabled',
-        String(state.status !== 'available'),
-      );
-      bindUiFeedback(buyBtn, state.status === 'available' ? false : 'error');
-      details.append(buyBtn);
-    }
+    if (state === 'bought') return;
+    const buyBtn = uiButton({
+      label: fill(text.buy, { n: node.cost }),
+      variant: 'primary',
+      sound: false,
+      onClick: () => void buy(card),
+    });
+    buyBtn.classList.add('talents-details__buy');
+    buyBtn.dataset.action = 'buy-talent';
+    buyBtn.setAttribute('aria-disabled', String(state !== 'available'));
+    bindUiFeedback(buyBtn, state === 'available' ? false : 'error');
+    action.append(buyBtn);
   };
 
   const select = (card: Card): void => {
     selected = card;
+    side.dataset.tree = card.place.tree.tree;
     for (const other of cards)
       other.button.setAttribute('aria-pressed', String(other === card));
     renderDetails();
   };
 
-  const describe = (card: Card, state: TalentNodeState): string => {
-    const cost = fill(text.costShort, { n: card.node.cost });
-    if (state.status === 'bought') return text.states.bought;
-    if (state.status === 'available')
-      return `${text.states.available} · ${cost}`;
-    return `${text.states.locked} · ${cost}`;
-  };
-
   const refresh = (): void => {
     achievements.refresh();
-    const v = view();
-    freeEl.textContent = fill(text.freePoints, { n: v.freePoints });
-    freeEl.dataset.active = String(v.freePoints > 0);
-    levelEl.textContent = fill(text.level, { n: manager.level });
-    for (const { tree, tier, el: label } of tierLabels) {
-      const need = tree.tierThresholds[tier - 1] ?? 0;
-      const spent = v.spentInTree(tree.tree);
-      label.replaceChildren(
-        el('strong', undefined, fill(text.tier, { tier })),
-        el(
-          'span',
-          undefined,
-          need > 0
-            ? fill(text.tierRequirement, { need, spent })
-            : fill(text.tierOpen, { spent }),
-        ),
-      );
-      label.dataset.open = String(spent >= need);
+    const { talents, freePoints } = view();
+    freeEl.textContent = String(freePoints);
+    freeEl.dataset.active = String(freePoints > 0);
+    const total = manager.talentPoints;
+    spentEl.textContent = fill(text.spentPoints, {
+      spent: total - freePoints,
+      total,
+    });
+    levelEl.textContent = `${fill(text.level, { n: manager.level })} · ${
+      manager.xpProgress.xpForNext === null
+        ? text.maxLevel
+        : fill(text.nextLevel, { n: manager.level + 1 })
+    }`;
+    resetBtn.disabled = talents.length === 0;
+    for (const { tree, paths } of trees) {
+      tabPoints.get(tree)!.textContent = fill(text.treePoints, {
+        n: manager.spentInTree(tree),
+      });
+      for (const path of paths) {
+        const owned = path.perks.filter(({ id }) => talents.includes(id));
+        const label = progress.get(path.id)!;
+        label.textContent = fill(text.pathProgress, {
+          n: owned.length,
+          total: path.perks.length,
+        });
+        label.dataset.full = String(owned.length === path.perks.length);
+      }
     }
     for (const card of cards) {
-      const state = talentNodeState(card.tree, card.node, v);
-      card.button.dataset.state = state.status;
+      const state = stateOf(card);
+      const { node } = card.place;
+      card.button.dataset.state = state;
       card.button.setAttribute(
         'aria-label',
-        `${card.node.name}. ${describe(card, state)}`,
+        `${node.name}. ${text.states[state]}, ${fill(text.cost, { n: node.cost })}`,
       );
-      card.meta.textContent = describe(card, state);
-    }
-    for (const entry of views.values())
-      for (const edge of entry.layout.edges) {
-        const path = entry.edges.get(`${edge.from}>${edge.to}`);
-        if (!path) continue;
-        path.dataset.state =
-          v.talents.includes(edge.from) && v.talents.includes(edge.to)
+      card.status.replaceChildren(
+        state === 'locked' ? createLockIcon() : '',
+        state === 'bought'
+          ? text.states.bought
+          : fill(text.cost, { n: node.cost }),
+      );
+      if (card.link)
+        card.link.dataset.state =
+          state === 'bought'
             ? 'bought'
-            : v.talents.includes(edge.from)
-              ? 'open'
-              : 'locked';
-      }
+            : state === 'locked'
+              ? 'locked'
+              : 'open';
+    }
     renderDetails();
   };
 
   const buy = async (card: Card): Promise<void> => {
     if (disposed || busy) return;
     const state = stateOf(card);
-    if (state.status !== 'available') {
+    if (state !== 'available') {
       setStatus(
-        state.status === 'locked'
-          ? reasonText(state.reason)
-          : text.states.bought,
+        state === 'bought' ? text.states.bought : reasonOf(card, state),
       );
       playUiSound('error');
       return;
     }
     busy = true;
     try {
-      manager.buyTalent(card.node.id);
+      manager.buyTalent(card.place.node.id);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : String(error));
       playUiSound('error');
@@ -340,26 +336,15 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
       return;
     }
     playUiSound('purchase');
-    setStatus(fill(text.bought, { name: card.node.name }));
+    setStatus(fill(text.bought, { name: card.place.node.name }));
     await save();
     busy = false;
-    if (!disposed) {
-      refresh();
-      card.button.focus();
-    }
-  };
-
-  const doReset = async (): Promise<void> => {
-    try {
-      manager.resetTalents();
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : String(error));
-      refresh();
-      return;
-    }
-    setStatus(text.resetDone);
-    await save();
-    if (!disposed) refresh();
+    if (disposed) return;
+    refresh();
+    card.button.focus();
+    card.button.classList.remove('talents-node--new');
+    void card.button.offsetWidth;
+    card.button.classList.add('talents-node--new');
   };
 
   async function reset(): Promise<void> {
@@ -371,112 +356,128 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
       cancelLabel: uiText.cancel,
       destructive: true,
     });
-    if (ok && !disposed) await doReset();
+    if (!ok || disposed) return;
+    try {
+      manager.resetTalents();
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : String(error));
+      refresh();
+      return;
+    }
+    setStatus(text.resetDone);
+    await save();
+    if (!disposed) refresh();
   }
 
-  const buildGraph = (tree: TalentTree): TreeView => {
-    const layout = layoutTree(tree);
+  /** Strzałki: lewo/prawo po ścieżce, góra/dół między ścieżkami zakładki. */
+  const neighbour = (card: Card, dx: number, dy: number): Card | undefined =>
+    cards.find(
+      (other) =>
+        other.place.tree === card.place.tree &&
+        other.row === card.row + dy &&
+        other.place.index === card.place.index + dx,
+    );
+
+  const buildCard = (place: TalentPlace, row: number): Card => {
+    const button = el('button', 'talents-node ui-interactive');
+    button.type = 'button';
+    button.dataset.nodeId = place.node.id;
+    button.setAttribute('aria-pressed', 'false');
+    const medal = el('span', 'talents-node__medal');
+    medal.append(perkPicture(place.node.id, 'talents-node__image'));
+    const status = el('span', 'talents-node__status');
+    button.append(
+      medal,
+      el('span', 'talents-node__name', place.node.name),
+      status,
+    );
+    const card: Card = {
+      place,
+      row,
+      button,
+      status,
+      ...(place.previous ? { link: el('span', 'talents-link') } : {}),
+    };
+    card.link?.setAttribute('aria-hidden', 'true');
+    button.addEventListener('focus', () => select(card));
+    button.addEventListener('click', (event) => {
+      select(card);
+      const state = stateOf(card);
+      playUiSound(state === 'locked' || state === 'points' ? 'error' : 'hover');
+      // Enter i pad (kliknięcie bez wskaźnika) przechodzą od razu do zakupu.
+      if (event.detail === 0 && state === 'available')
+        action.querySelector<HTMLButtonElement>('button')?.focus();
+    });
+    button.addEventListener('keydown', (event) => {
+      const step = (
+        {
+          ArrowLeft: [-1, 0],
+          ArrowRight: [1, 0],
+          ArrowUp: [0, -1],
+          ArrowDown: [0, 1],
+        } as Record<string, [number, number]>
+      )[event.key];
+      if (!step) return;
+      const target = neighbour(card, step[0], step[1]);
+      if (!target) return;
+      event.preventDefault();
+      target.button.focus();
+    });
+    bindUiFeedback(button, false);
+    return card;
+  };
+
+  for (const tree of trees) {
     const section = el('section', 'talents-tree');
     section.dataset.tree = tree.tree;
     section.hidden = true;
     section.setAttribute('aria-label', tree.name);
-    const graph = el('div', 'talents-graph');
-    graph.style.width = rem(layout.width);
-    graph.style.height = rem(layout.height);
-    const edges = new Map<string, SVGPathElement>();
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'talents-edges');
-    svg.setAttribute('viewBox', `0 0 ${layout.width} ${layout.height}`);
-    svg.setAttribute('aria-hidden', 'true');
-    svg.style.width = rem(layout.width);
-    svg.style.height = rem(layout.height);
-    for (const edge of layout.edges) {
-      const path = document.createElementNS(SVG_NS, 'path');
-      path.setAttribute('d', edge.path);
-      path.setAttribute('class', 'talents-edge');
-      edges.set(`${edge.from}>${edge.to}`, path);
-      svg.append(path);
-    }
-    graph.append(svg);
-
-    for (const column of layout.columns) {
-      const label = el('div', 'talents-tier__label');
-      label.style.left = rem(column.x);
-      label.style.width = rem(GRAPH_METRICS.nodeW);
-      tierLabels.push({ tree, tier: column.tier, el: label });
-      graph.append(label);
-    }
-    if (layout.flat)
-      graph.append(el('p', 'talents-graph__note', text.hybridNote));
-    for (const entry of layout.nodes) {
-      const button = el('button', 'talents-node ui-interactive');
-      button.type = 'button';
-      button.dataset.nodeId = entry.node.id;
-      button.dataset.tier = String(entry.node.tier);
-      button.style.left = rem(entry.x);
-      button.style.top = rem(entry.y);
-      button.style.width = rem(GRAPH_METRICS.nodeW);
-      button.style.height = rem(GRAPH_METRICS.nodeH);
-      button.setAttribute('aria-pressed', 'false');
-      const meta = el('span', 'talents-node__meta');
-      const mark = el('span', 'talents-node__mark');
-      mark.setAttribute('aria-hidden', 'true');
-      button.append(
-        mark,
-        el('span', 'talents-node__name', entry.node.name),
-        meta,
+    tree.paths.forEach((path, row) => {
+      const lane = el('div', 'talents-path');
+      lane.dataset.path = path.id;
+      lane.setAttribute('role', 'group');
+      lane.setAttribute('aria-label', path.name);
+      const heading = el('div', 'talents-path__head');
+      const label = el('span', 'talents-path__progress');
+      progress.set(path.id, label);
+      const title = el('h3', 'talents-path__name', path.name);
+      heading.append(
+        title,
+        label,
+        el('p', 'talents-path__summary', path.summary),
       );
-      const card: Card = { node: entry.node, tree, button, meta };
-      button.addEventListener('click', () => {
-        select(card);
-        if (stateOf(card).status === 'locked') playUiSound('error');
-        else playUiSound('hover');
-      });
-      button.addEventListener('focus', () => select(card));
-      button.addEventListener('keydown', (event) => {
-        const dir = (
-          {
-            ArrowLeft: [-1, 0],
-            ArrowRight: [1, 0],
-            ArrowUp: [0, -1],
-            ArrowDown: [0, 1],
-          } as Record<string, [number, number]>
-        )[event.key];
-        if (!dir) return;
-        event.preventDefault();
-        const target = neighbourInDirection(
-          layout,
-          entry.node.id,
-          dir[0],
-          dir[1],
-        );
-        if (target)
-          cards.find((item) => item.node.id === target)?.button.focus();
-      });
-      bindUiFeedback(button, false);
-      cards.push(card);
-      graph.append(button);
-    }
-    section.append(graph);
-    const result: TreeView = { tree, layout, section, edges };
-    views.set(tree.tree, result);
-    return result;
-  };
-
-  for (const id of treeIds) {
-    const tree = talentTrees.get(id);
-    if (tree) treesEl.append(buildGraph(tree).section);
+      const perks = el('div', 'talents-path__perks');
+      for (const { id } of path.perks) {
+        const card = buildCard(talentIndex.get(id)!, row);
+        cards.push(card);
+        const cell = el('div', 'talents-path__cell');
+        if (card.link) cell.append(card.link);
+        cell.append(card.button);
+        perks.append(cell);
+      }
+      lane.append(heading, perks);
+      section.append(lane);
+    });
+    sections.set(tree.tree, section);
+    treesEl.append(section);
   }
 
   function showTab(id: string): void {
     const achievementsTab = id === 'achievements';
     achievementsView.hidden = !achievementsTab;
     stage.hidden = achievementsTab;
-    for (const [treeId, entry] of views) entry.section.hidden = treeId !== id;
-    if (achievementsTab) achievements.refresh();
+    for (const [tree, section] of sections) section.hidden = tree !== id;
+    if (achievementsTab) {
+      achievements.refresh();
+      return;
+    }
+    if (selected?.place.tree.tree === id) return;
+    // Pierwszy perk, który gracz może teraz kupić; inaczej pierwszy w zakładce.
+    const own = cards.filter((card) => card.place.tree.tree === id);
+    select(own.find((card) => stateOf(card) === 'available') ?? own[0]!);
   }
 
-  tabs.select(treeIds[0] ?? 'achievements');
+  tabs.select(TREE_IDS[0]);
   refresh();
 
   const panel: HubPanel = {

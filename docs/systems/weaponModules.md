@@ -42,7 +42,7 @@ albo trafić inny pobliski cel, ale nie dają +30% obrażeń temu samemu celowi.
 
 `modulePatches(loadout)` przypisuje łatkom `target: weapon:<id>`, zachowując
 kolejność broni i slotów. `RoomScene` podaje do `resolveLoadout` najpierw
-łatki talentów (kolejność id węzłów), potem modułów, następnie `options.patches`.
+łatki modułów, następnie `options.patches`.
 Każda łatka zmienia kopię definicji i przechodzi ponowną walidację schematem broni.
 `append` dopisuje tablicę do istniejącej tablicy; brakujące pole opcjonalne
 traktuje jako `[]`. Istniejące statusy broni, np. przeciążenie EMP, zostają.

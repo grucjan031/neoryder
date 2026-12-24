@@ -36,6 +36,7 @@ export class GrabPower extends SpellPower<GrabPowerDefinition> {
   private heldS = 0;
   private readonly flights: Flight[] = [];
   private readonly off: (() => void)[] = [];
+  private strength = 1;
   private pendingRelease = false;
   private visual: GrabBeam | null = null;
 
@@ -120,7 +121,8 @@ export class GrabPower extends SpellPower<GrabPowerDefinition> {
     return closest;
   }
 
-  protected override activate(): number {
+  protected override activate(strength = 1): number {
+    this.strength = strength;
     const target = this.selected!;
     this.selected = null;
     const body = target.body;
@@ -214,7 +216,7 @@ export class GrabPower extends SpellPower<GrabPowerDefinition> {
     this.visual = null;
     if (captured.target.body.isValid())
       this.deps.grab!.placeForRelease(captured.target);
-    this.launch(captured, throwing, 1);
+    this.launch(captured, throwing, this.strength);
     this.startCooldown();
     this.deps.bus.emit('power_released', {
       power: this.def.id,

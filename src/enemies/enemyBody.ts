@@ -55,9 +55,10 @@ export class EnemyBody {
         .setTranslation(position.x, position.y + centerY, position.z),
     );
     this.collider = deps.world.createCollider(
-      ColliderDesc.capsule(centerY - g.radius, g.radius).setCollisionGroups(
-        this.groups,
-      ),
+      ColliderDesc.capsule(
+        centerY - (g.moveRadius ?? g.radius),
+        g.moveRadius ?? g.radius,
+      ).setCollisionGroups(this.groups),
       this.body,
     );
     deps.entities.bindCollider(id, this.collider.handle);
@@ -368,8 +369,8 @@ export class EnemyBody {
 
   /** Wolna droga całej sylwetki w kierunku `yaw` (m), najwyżej `length`; widzi też niskie przeszkody. */
   clearAhead(yaw: number, length: number): number {
-    const { height, radius } = this.geometry;
-    const r = radius * 0.9;
+    const { height, radius, moveRadius } = this.geometry;
+    const r = (moveRadius ?? radius) * 0.9;
     const lift = 0.25;
     const center = this.body.translation();
     const hit = this.deps.world.castShape(

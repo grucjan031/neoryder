@@ -1,17 +1,13 @@
-/* Terminal drzewek: zakładki drzewek, graf węzłów z połączeniami i panel szczegółów.
-   Kolory drzewek: Rezonans = magenta (zarezerwowana), reszta z palety neonów; cyan zostaje graczowi. */
+/* Terminal talentów: trzy zakładki, w każdej trzy ścieżki po pięć perków i panel szczegółów.
+   Rezonant = magenta, Strzelec = bursztyn, Walka wręcz = cyan gracza. */
 .talents-panel {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--sp-4);
+  gap: var(--sp-3);
   height: 100%;
   min-height: 0;
   color: var(--c-text);
-  font: 400 var(--fs-14) / 1.5 var(--font-body);
-}
-.talents-panel [data-tree='blade'],
-.talents-panel__stage [data-tree='blade'] {
-  --tree: var(--c-neutral-info);
+  font: 400 var(--fs-14) / 1.45 var(--font-body);
 }
 .talents-panel [data-tree='resonance'] {
   --tree: var(--c-resonance);
@@ -19,236 +15,348 @@
 .talents-panel [data-tree='gunner'] {
   --tree: var(--c-accent);
 }
-.talents-panel [data-tree='hybrid'] {
-  --tree: #ad92ff;
+.talents-panel [data-tree='blade'] {
+  --tree: var(--c-player);
 }
+
+/* Zakładki */
 .talents-panel .ui-tab[data-tree] {
-  border-bottom-color: color-mix(in srgb, var(--tree, var(--c-line)) 30%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-inline: var(--sp-5);
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--tree, var(--c-line)) 30%,
+    transparent
+  );
+  font-size: var(--fs-16);
 }
 .talents-panel .ui-tab[data-tree][aria-selected='true'] {
   border-bottom-color: var(--tree, var(--c-accent));
   color: var(--c-text);
-  background: color-mix(in srgb, var(--tree, var(--c-accent)) 14%, transparent);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--tree, var(--c-accent)) 24%, transparent),
+    transparent
+  );
 }
+.talents-tab__points {
+  color: color-mix(in srgb, var(--tree) 60%, var(--c-text));
+  font: 600 var(--fs-12) / 1 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .talents-panel__stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 23rem);
-  gap: var(--sp-5);
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+  gap: var(--sp-4);
   min-height: 0;
 }
-.talents-panel__stage[hidden] {
+.talents-panel__stage[hidden],
+.talents-tree[hidden],
+.talents-panel__achievements[hidden] {
   display: none;
 }
 .talents-panel__trees {
-  display: grid;
-  place-items: center;
+  container-type: size;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
-  border: 1px solid var(--c-line);
+  overflow: hidden auto;
+}
+.talents-tree {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  gap: var(--sp-2);
+  min-height: 100%;
+}
+
+/* Ścieżka: nagłówek i pięć perków w rzędzie */
+.talents-path {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  border-left: 3px solid var(--tree);
   background:
-    radial-gradient(ellipse at 50% 40%, rgb(255 255 255 / 4%), transparent 70%),
-    rgb(5 7 11 / 55%);
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--tree) 15%, transparent),
+      transparent 42%
+    ),
+    rgb(5 7 11 / 62%);
 }
-.talents-tree[hidden] {
-  display: none;
+.talents-path__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
 }
-
-/* Graf */
-.talents-graph {
-  position: relative;
-  flex: none;
-}
-.talents-edges {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.talents-edge {
-  fill: none;
-  stroke: var(--c-line-strong);
-  stroke-width: 0.12;
-  stroke-dasharray: 0.35 0.3;
-}
-.talents-edge[data-state='open'] {
-  stroke: var(--c-accent-line);
-  stroke-dasharray: none;
-}
-.talents-edge[data-state='bought'] {
-  stroke: var(--tree, var(--c-accent));
-  stroke-width: 0.2;
-  stroke-dasharray: none;
-}
-.talents-tier__label {
-  position: absolute;
-  top: 0;
-  display: grid;
-  gap: 0.1rem;
-  color: var(--c-text-faint);
-  font: 500 var(--fs-12) / 1.25 var(--font-body);
-}
-.talents-tier__label strong {
-  color: var(--c-text-muted);
-  font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.talents-tier__label[data-open='true'] strong {
-  color: var(--tree, var(--c-accent-strong));
-}
-.talents-graph__note {
-  position: absolute;
-  left: 0;
-  top: 0;
+.talents-path__name {
   margin: 0;
-  color: var(--c-text-faint);
+  font: 700 var(--fs-20) / 1.1 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.talents-path__progress {
+  color: color-mix(in srgb, var(--tree) 60%, var(--c-text));
+  font: 600 var(--fs-14) / 1 var(--font-body);
+}
+.talents-path__summary {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--c-text-muted);
   font-size: var(--fs-12);
+  line-height: 1.35;
+}
+.talents-path__perks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.talents-path__cell {
+  --medal: clamp(4rem, min(12cqi, 17cqh), 9rem);
+  position: relative;
+  display: flex;
+  justify-content: center;
 }
 
-/* Węzeł: zablokowany (przygaszony, kłódka), dostępny (bursztynowa obwódka), kupiony (kolor drzewka) */
-.talents-node {
+/* Łącznik: przerywany = zamknięty, cienki = otwarty, gruby = kupiony */
+.talents-link {
   position: absolute;
+  top: calc(var(--medal) / 2 + 0.35rem);
+  left: calc(-50% + var(--medal) / 2 + 0.3rem);
+  width: calc(100% - var(--medal) - 0.6rem);
+  border-top: 2px dashed var(--c-line-strong);
+  transform: translateY(-50%);
+}
+.talents-link[data-state='open'] {
+  border-top: 2px solid color-mix(in srgb, var(--tree) 70%, var(--c-text));
+}
+.talents-link[data-state='bought'] {
+  border-top: 5px solid var(--tree);
+  box-shadow: 0 0 0.8rem color-mix(in srgb, var(--tree) 55%, transparent);
+}
+
+/* Perk */
+.talents-node {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-content: center;
-  column-gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line-strong);
-  background: var(--c-panel-solid);
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  scroll-margin-block: 3rem;
+  padding: 0.35rem 0.15rem 0.2rem;
+  border: 0;
+  background: none;
   color: var(--c-text-muted);
   font: inherit;
-  text-align: left;
-  clip-path: var(--cut-shape);
+  text-align: center;
 }
-.talents-node__mark {
-  grid-row: 1 / 3;
-  align-self: center;
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid currentColor;
+.talents-panel .talents-node.ui-interactive::before {
+  content: none;
+}
+.talents-panel
+  .talents-node.ui-interactive:is(:hover, :focus-visible, :focus-within) {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    color-mix(in srgb, var(--tree) 20%, transparent),
+    transparent 72%
+  );
+  color: var(--c-text);
+}
+.talents-node__medal {
+  position: relative;
+  width: var(--medal);
+  aspect-ratio: 1;
+  border: 2px solid var(--c-line-strong);
   border-radius: 50%;
-  opacity: 0.7;
+  background: #05070c;
+  transition:
+    border-color var(--t-base) var(--ease),
+    transform var(--t-base) var(--ease);
+}
+.talents-node__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .talents-node__name {
-  align-self: end;
+  align-self: center;
   color: inherit;
-  font: 600 var(--fs-14) / 1.2 var(--font-body);
+  font: 600 var(--fs-12) / 1.15 var(--font-body);
+  text-wrap: balance;
 }
-.talents-node__meta {
-  align-self: start;
-  color: var(--c-text-faint);
-  font-size: var(--fs-12);
-  line-height: 1.3;
+.talents-node__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid transparent;
+  color: var(--c-text-muted);
+  font: 600 var(--fs-12) / 1.2 var(--font-body);
 }
-.talents-node[data-state='locked'] {
-  opacity: 0.72;
-  background: rgb(11 15 22 / 70%);
-}
-.talents-node[data-state='locked'] .talents-node__mark {
-  border-radius: 0.15rem;
-  border-style: dashed;
-}
-.talents-node[data-state='available'] {
-  border-color: var(--c-accent-line);
-  color: var(--c-text);
-  background: var(--c-panel-raise);
-}
-.talents-node[data-state='available'] .talents-node__mark {
-  border-color: var(--c-accent);
-  background: var(--c-accent-dim);
-  opacity: 1;
-}
-.talents-node[data-state='available'] .talents-node__meta {
-  color: var(--c-accent-strong);
-}
-.talents-node[data-state='bought'] {
-  border-color: var(--tree, var(--c-accent));
-  color: var(--c-text);
-  background: color-mix(in srgb, var(--tree, var(--c-accent)) 16%, var(--c-panel-solid));
-}
-.talents-node[data-state='bought'] .talents-node__mark {
-  border-color: var(--tree, var(--c-accent));
-  background: var(--tree, var(--c-accent));
-  opacity: 1;
-}
-.talents-node[data-state='bought'] .talents-node__meta {
-  color: var(--c-success);
-}
-.talents-node[aria-pressed='true'] {
-  box-shadow: 0 0 0 2px var(--c-accent);
-}
-.talents-node.ui-interactive[data-state='locked']:is(:hover, :focus-visible) {
-  opacity: 1;
+.talents-node__status .achv-lock {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
 }
 
-/* Prawa kolumna: punkty, szczegóły, reset */
+.talents-node[data-state='locked'] .talents-node__image {
+  filter: grayscale(0.85) brightness(0.58);
+}
+.talents-node[data-state='points'] .talents-node__image {
+  filter: saturate(0.55) brightness(0.7);
+}
+.talents-node[data-state='points'] .talents-node__medal {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--tree) 55%, var(--c-line-strong));
+}
+.talents-node[data-state='available'] {
+  color: var(--c-text);
+}
+.talents-node[data-state='available'] .talents-node__medal {
+  border: 3px solid var(--c-text);
+  box-shadow: 0 0 1.1rem color-mix(in srgb, var(--tree) 60%, transparent);
+}
+.talents-node[data-state='available'] .talents-node__status {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+.talents-node[data-state='bought'] {
+  color: var(--c-text);
+}
+.talents-node[data-state='bought'] .talents-node__medal {
+  border: 4px solid var(--tree);
+  box-shadow: 0 0 1.4rem color-mix(in srgb, var(--tree) 45%, transparent);
+}
+.talents-node[data-state='bought'] .talents-node__medal::after {
+  content: '✓';
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--tree);
+  color: #05070b;
+  font: 700 1rem/1 var(--font-body);
+}
+.talents-node[data-state='bought'] .talents-node__status {
+  color: color-mix(in srgb, var(--tree) 55%, var(--c-text));
+}
+.talents-node[aria-pressed='true'] .talents-node__medal {
+  outline: 2px solid var(--c-text);
+  outline-offset: 4px;
+}
+/* Fokus klawiatury i pada: pierścień wokół obrazka zamiast ramki przycisku. */
+.talents-panel .talents-node.ui-interactive:focus-visible {
+  outline: none;
+  box-shadow: none !important;
+}
+.talents-node:focus-visible .talents-node__medal {
+  outline: 4px solid var(--c-accent-strong);
+  outline-offset: 4px;
+}
+.talents-node--new .talents-node__medal {
+  animation: talents-bought 0.5s var(--ease);
+}
+@keyframes talents-bought {
+  from {
+    transform: scale(1.16);
+    box-shadow: 0 0 2.6rem 0.6rem var(--tree);
+  }
+}
+
+/* Prawa kolumna: punkty, szczegóły, zakup, reset */
 .talents-panel__side {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   gap: var(--sp-3);
   min-height: 0;
 }
 .talents-panel__head {
-  display: grid;
-  gap: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
 }
 .talents-panel__free {
-  color: var(--c-text);
-  font: 700 var(--fs-20) / 1.2 var(--font-display);
-  letter-spacing: 0.06em;
+  min-width: 1.4ch;
+  color: var(--c-text-faint);
+  font: 700 var(--fs-48) / 0.9 var(--font-display);
+  text-align: center;
 }
 .talents-panel__free[data-active='true'] {
   color: var(--c-accent-strong);
 }
-.talents-panel__level {
+.talents-panel__summary {
+  display: grid;
   color: var(--c-text-muted);
+  font-size: var(--fs-12);
+  line-height: 1.4;
 }
-.talents-panel__status {
-  min-height: 1.5em;
-  color: var(--c-accent-strong);
+.talents-panel__free-label {
+  color: var(--c-text);
+  font: 600 var(--fs-16) / 1.2 var(--font-display);
 }
 .talents-panel__details {
-  display: grid;
-  align-content: start;
-  gap: var(--sp-3);
-  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
   min-height: 0;
   padding: var(--sp-4);
-  border: 1px solid var(--c-line);
   border-top: 3px solid var(--tree, var(--c-accent));
   background: var(--c-panel-raise);
   overflow-y: auto;
+  container-type: size;
 }
 .talents-panel__hint {
   margin: 0;
   color: var(--c-text-muted);
 }
+.talents-details__picture {
+  flex: 0 1 min(16rem, 30vh);
+  align-self: center;
+  width: auto;
+  min-height: 5.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 2rem color-mix(in srgb, var(--tree) 35%, transparent);
+}
+.talents-details__picture[data-state='locked'] {
+  filter: grayscale(0.3) brightness(0.85);
+  box-shadow: none;
+}
 .talents-details__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--sp-2);
 }
 .talents-details__name {
   margin: 0;
   font: 700 var(--fs-20) / 1.15 var(--font-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .talents-details__meta {
   margin: 0;
-  color: var(--c-text-faint);
-  font: 500 var(--fs-12) / 1.3 var(--font-display);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tree) 55%, var(--c-text));
+  font-size: var(--fs-12);
 }
 .talents-details__text {
   margin: 0;
-  color: var(--c-text-muted);
-  font-size: var(--fs-14);
+  font-size: var(--fs-16);
+  line-height: 1.45;
+}
+.talents-details__text strong {
+  color: color-mix(in srgb, var(--tree) 60%, #fff);
+  font-weight: 600;
+  white-space: nowrap;
 }
 .talents-details__reason {
   display: flex;
@@ -257,30 +365,60 @@
   margin: 0;
   color: var(--c-accent-strong);
 }
+.talents-details__reason[data-state='bought'] {
+  color: var(--c-text-muted);
+}
 .talents-details__reason .achv-lock {
   width: 1rem;
   height: 1rem;
   flex: none;
 }
-.talents-details__buy {
-  justify-self: stretch;
+.talents-panel__action {
+  display: grid;
+  min-height: var(--hit);
 }
 .talents-panel__foot {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
 }
-
+.talents-panel__status {
+  min-width: 0;
+  color: var(--c-accent-strong);
+  font-size: var(--fs-12);
+}
 .talents-panel__achievements {
   min-height: 0;
   padding-right: var(--sp-2);
 }
-.talents-panel__achievements[hidden] {
-  display: none;
-}
 
+/* Mało miejsca (duża skala tekstu): opis ważniejszy niż powtórzony obrazek. */
+@container (max-height: 16rem) {
+  .talents-details__picture {
+    display: none;
+  }
+}
+/* Duża skala interfejsu albo wąskie okno: nagłówek ścieżki nad perkami. */
+@container (max-width: 46rem) {
+  .talents-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1);
+  }
+  .talents-path__summary {
+    flex-basis: auto;
+  }
+}
 @media (max-width: 1100px) {
   .talents-panel__stage {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
-    gap: var(--sp-4);
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talents-node--new .talents-node__medal {
+    animation: none;
+  }
+}
+:root[data-reduce-motion='true'] .talents-node--new .talents-node__medal {
+  animation: none;
 }

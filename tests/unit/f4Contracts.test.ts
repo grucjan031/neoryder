@@ -28,6 +28,7 @@ import { powerShop } from '../../src/progression/powerShop';
 import { bladeDefinitions } from '../../src/combat/melee/bladeSchema';
 import { powerDefinitions } from '../../src/combat/powers/registry';
 import { weaponDefinitions } from '../../src/combat/weapons/weaponSchema';
+import bladeTalentsRaw from '../../src/data/talents/blade.json';
 import progressionRaw from '../../src/data/meta/progression.json';
 import threatRaw from '../../src/data/meta/threat.json';
 import unlocksRaw from '../../src/data/meta/unlocks.json';
@@ -35,23 +36,17 @@ import { RunManager } from '../../src/world/run';
 import { generateSectorMap } from '../../src/world/sectorMap';
 import { kuroganeSector } from '../../src/world/sectors';
 
-const node = (overrides: Record<string, unknown> = {}) => ({
-  id: 'bladeRoot',
-  name: 'Korzeń Ostrza',
-  description: 'Tag ścieżki Ostrza.',
-  tier: 1,
-  cost: 1,
-  requires: [],
-  effects: { tags: ['#build_blade'] },
-  ...overrides,
-});
-const tree = (overrides: Record<string, unknown> = {}) => ({
-  tree: 'blade',
-  name: 'Ostrze',
-  tierThresholds: [0, 2, 5, 8],
-  nodes: [node()],
-  ...overrides,
-});
+/** Dane jednej zakładki do psucia w testach schematu. */
+type RawTree = {
+  tree: string;
+  paths: { id: string; perks: Record<string, unknown>[] }[];
+};
+const tree = (change: (raw: RawTree) => void = () => {}): RawTree => {
+  const raw = structuredClone(bladeTalentsRaw) as unknown as RawTree;
+  change(raw);
+  return raw;
+};
+const perk = (raw: RawTree, index = 0) => raw.paths[0]!.perks[index]!;
 const threat = (level: number, overrides: Record<string, unknown> = {}) => ({
   level,
   name: `Poziom ${level}`,
@@ -64,10 +59,10 @@ const threat = (level: number, overrides: Record<string, unknown> = {}) => ({
 });
 
 describe('dane meta F4 przechodzą schematy', () => {
-  it('progression.json: stan startowy, krzywa 19 progów i nagrody', () => {
+  it('progression.json: stan startowy, krzywa 29 progów i nagrody', () => {
     const data = loadProgression(progressionRaw);
     expect(data).toEqual(progression);
-    expect(data.levels.xpToNext).toHaveLength(19);
+    expect(data.levels.xpToNext).toHaveLength(29);
     expect(data.levels.xpToNext[0]).toBeGreaterThanOrEqual(50);
     expect(data.levels.xpToNext[0]).toBeLessThanOrEqual(150);
     expect(data.starter).toMatchObject({
@@ -276,73 +271,52 @@ describe('schematy odrzucają błędne przykłady', () => {
     expect(() => loadProgression(unknown)).toThrow();
   });
 
-  it('talentTree: węzeł z nieznanym tier, kosztem poza 1-3, złymi progami i duplikatem', () => {
-    expect(talentTreeSchema.safeParse(tree()).success).toBe(true);
-    for (const tier of [0, 5, 2.5, '1'])
-      expect(
-        talentTreeSchema.safeParse(tree({ nodes: [node({ tier })] })).success,
-      ).toBe(false);
-    for (const cost of [0, 4])
-      expect(
-        talentTreeSchema.safeParse(tree({ nodes: [node({ cost })] })).success,
-      ).toBe(false);
+  it('talentTree: koszt poza 1-3, zła zakładka, liczba ścieżek i perków, nieznany perk', () => {
+    const ok = (raw: RawTree) => talentTreeSchema.safeParse(raw).success;
+    expect(ok(tree())).toBe(true);
+    for (const cost of [0, 4, 1.5])
+      expect(ok(tree((raw) => (perk(raw).cost = cost)))).toBe(false);
+    expect(ok(tree((raw) => (raw.tree = 'hybrid')))).toBe(false);
+    expect(ok(tree((raw) => raw.paths.pop()))).toBe(false);
+    expect(ok(tree((raw) => raw.paths[0]!.perks.pop()))).toBe(false);
+    expect(ok(tree((raw) => (perk(raw).id = 'bladeRoot')))).toBe(false);
+  });
+
+  it('talentTree: parametry, opis i efekty muszą się zgadzać z listą liczb perka', () => {
+    const ok = (raw: RawTree) => talentTreeSchema.safeParse(raw).success;
+    expect(ok(tree((raw) => (perk(raw).params = {})))).toBe(false);
     expect(
-      talentTreeSchema.safeParse(tree({ tierThresholds: [0, 2, 5] })).success,
+      ok(
+        tree((raw) => {
+          perk(raw).params = { ...(perk(raw).params as object), extra: 1 };
+        }),
+      ),
     ).toBe(false);
-    expect(
-      talentTreeSchema.safeParse(tree({ tierThresholds: [0, 5, 2, 8] }))
-        .success,
-    ).toBe(false);
-    expect(
-      talentTreeSchema.safeParse(tree({ nodes: [node(), node()] })).success,
-    ).toBe(false);
-    expect(talentTreeSchema.safeParse(tree({ tree: 'magic' })).success).toBe(
+    expect(ok(tree((raw) => (perk(raw).description = 'Daje {nic}.')))).toBe(
       false,
     );
-    expect(
-      talentTreeSchema.safeParse(
-        tree({ nodes: [node({ requires: ['bladeRoot'] })] }),
-      ).success,
-    ).toBe(false);
+    for (const effects of [
+      { modifiers: [{ stat: 'nope', type: 'flat', param: 'energy' }] },
+      { modifiers: [{ stat: 'damage', type: 'flat', param: 'nope' }] },
+      { tags: ['bez-krzyżyka'] },
+      { perks: ['nope'] },
+      { patches: [] },
+    ])
+      expect(ok(tree((raw) => (perk(raw).effects = effects)))).toBe(false);
   });
 
-  it('loadTalentTrees: nieznany wymagany węzeł i powtórzone id w drzewkach', () => {
-    expect(() =>
-      loadTalentTrees([tree({ nodes: [node({ requires: ['nic'] })] })]),
-    ).toThrow('nieznanego');
-    expect(() => loadTalentTrees([tree(), tree({ tree: 'gunner' })])).toThrow(
-      'Powtórzone id talentu',
+  it('loadTalentTrees: powtórzona zakładka, ścieżka i perk', () => {
+    expect(() => loadTalentTrees([tree(), tree()])).toThrow(
+      'Powtórzone id: blade',
     );
-    expect(() => loadTalentTrees([tree(), tree()])).toThrow('Powtórzone');
-  });
-
-  it('talentTree: efekty reużywają schematów modyfikatorów, wyzwalaczy i łatek', () => {
-    const effects = {
-      modifiers: [{ stat: 'damage', type: 'percent', value: 0.05 }],
-      patches: [{ target: 'power:chain', op: 'add', path: 'jumps', value: 1 }],
-      runStart: { credits: 20 },
-    };
-    expect(
-      talentTreeSchema.safeParse(tree({ nodes: [node({ effects })] })).success,
-    ).toBe(true);
-    const badStat = { modifiers: [{ stat: 'nope', type: 'flat', value: 1 }] };
-    expect(
-      talentTreeSchema.safeParse(tree({ nodes: [node({ effects: badStat })] }))
-        .success,
-    ).toBe(false);
-    expect(
-      talentTreeSchema.safeParse(
-        tree({
-          nodes: [
-            node({
-              effects: {
-                patches: [{ target: 'power:chain', op: 'xor', path: 'jumps' }],
-              },
-            }),
-          ],
-        }),
-      ).success,
-    ).toBe(false);
+    expect(() =>
+      loadTalentTrees([tree((raw) => (raw.paths[1]!.id = raw.paths[0]!.id))]),
+    ).toThrow('Powtórzone id');
+    expect(() =>
+      loadTalentTrees([
+        tree((raw) => (raw.paths[1]!.perks = raw.paths[0]!.perks)),
+      ]),
+    ).toThrow('Powtórzone id');
   });
 
   it('definitionPatch: nieznany op, zły prefiks celu, pusta ścieżka i nieliczba dla add/mul', () => {
@@ -432,11 +406,11 @@ describe('RunManager a pola F4', () => {
     };
     const state = manager.newRun('f4', 'custom', {
       loadout: custom,
-      talents: ['bladeRoot'],
+      talents: ['melPerfectParry'],
       threatLevel: 3,
     });
     expect(state.loadout).toEqual(custom);
-    expect(state.talents).toEqual(['bladeRoot']);
+    expect(state.talents).toEqual(['melPerfectParry']);
     expect(state.threatLevel).toBe(3);
     expect(manager.restore(state)).toEqual(state);
     expect(() =>

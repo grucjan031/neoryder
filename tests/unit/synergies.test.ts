@@ -11,7 +11,6 @@ import stormGunnerRaw from '../../src/data/synergies/stormGunner.json';
 import stormBringer from '../../src/data/synergies/stormBringer.json';
 import orbisArmor from '../../src/data/implants/orbisArmor.json';
 import orbisArmorPlus from '../../src/data/implants/orbisArmorPlus.json';
-import { talentTrees } from '../../src/progression/talentSchema';
 import { loadImplant } from '../../src/progression/implantSchema';
 import { ImplantSystem } from '../../src/progression/implants';
 import {
@@ -1137,57 +1136,4 @@ describe('F3 tag counts and implant triggers', () => {
     hit(['#melee']);
     expect(addEnergy).toHaveBeenCalledTimes(2);
   });
-});
-
-it('Domknięcie wzmacnia wszystkie trafienia jednego następnego cięcia i wygasa po 2 s', () => {
-  const { bus, player, spawn, damage, addEnergy, system } = setup([]);
-  const trigger = talentTrees
-    .get('blade')!
-    .nodes.find((n) => n.id === 'bladeClosure')!.effects.triggers![0]!;
-  system.setImplantTriggers([{ implantId: 'bladeClosure', trigger }]);
-  const finish = (attacker = player) =>
-    bus.emit('combo_finished', { attacker });
-  const swing = () => bus.emit('melee_swing', { attacker: player, stage: 1 });
-  const hit = (tag: string) =>
-    damage.deal(spawn(0), { source: player, amount: 20, tags: [tag] });
-  finish(player + 1);
-  finish();
-  expect(addEnergy).toHaveBeenCalledExactlyOnceWith(8);
-  expect(hit('#bladeCut')).toBe(20);
-  swing();
-  expect(hit('#gun')).toBe(20);
-  expect(hit('#bladeCut')).toBe(23);
-  expect(hit('#bladeCut')).toBe(23);
-  swing();
-  expect(hit('#bladeCut')).toBe(20);
-  finish();
-  system.step(2);
-  swing();
-  expect(hit('#bladeCut')).toBe(20);
-});
-
-it('bariera obejmuje granicę 6 m i odnawia się po 20 s od skutecznej aktywacji', () => {
-  let x = 6.01;
-  const grantBarrier = vi.fn();
-  const { bus, system } = setup([], [], {
-    grantBarrier,
-    allyPosition: () => ({ x, y: 0, z: 0 }),
-    userPosition: () => ({ x: 0, y: 0, z: 0 }),
-  });
-  const trigger = talentTrees
-    .get('resonance')!
-    .nodes.find((n) => n.id === 'resonanceAllyBarrier')!.effects.triggers![0]!;
-  system.setImplantTriggers([{ implantId: 'resonanceAllyBarrier', trigger }]);
-  const down = () =>
-    bus.emit('ally_downed', { id: 2, ally: 'test', source: null });
-  down();
-  expect(grantBarrier).not.toHaveBeenCalled();
-  x = 6;
-  down();
-  system.step(19);
-  down();
-  expect(grantBarrier).toHaveBeenCalledExactlyOnceWith(3);
-  system.step(1);
-  down();
-  expect(grantBarrier).toHaveBeenCalledTimes(2);
 });

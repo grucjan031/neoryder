@@ -470,6 +470,20 @@ function command(k) {
       0.05,
       i % 2 ? 'neon_amber' : 'neon_blue',
     );
+    // Podest ma 0,45 m, a wrogowie wchodzą najwyżej na 0,35: półstopień w środkowym przejściu.
+    const half = t.top - 0.225;
+    k.solid(R(-0.6, 1.0, t.z[0] - 0.4, t.z[0]), YB, half, CAR, {
+      walkable: true,
+    });
+    led(
+      k,
+      0.2,
+      half - 0.06,
+      t.z[0] - 0.42,
+      1.6,
+      0.05,
+      i % 2 ? 'neon_amber' : 'neon_blue',
+    );
   }
   stairs(k);
   // Rzędy stanowisk (przodem do północy: ekrany i holo).

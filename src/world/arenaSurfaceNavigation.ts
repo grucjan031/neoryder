@@ -57,6 +57,8 @@ const NUDGES = [
 ] as const;
 /** Punkty kontrolne krawędzi między węzłami odsuniętymi od środka. */
 const EDGE_SAMPLES = [0.25, 0.5, 0.75, 1];
+/** Próbki profilu schodów między sąsiednimi komórkami. */
+const CLIMB_SAMPLES = 10;
 /** Kubełki indeksu brył (m); wynik nawigacji nie zależy od tej wartości. */
 const INDEX_CELL_M = 2;
 /** Liczba buforowanych pól celu (jak w crate Rust); cel ruchomy nie rozdyma pamięci. */
@@ -277,6 +279,28 @@ export class ArenaSurfaceNavigation {
         }
       }
     }
+    /**
+     * Wznios komórka–komórka może przekraczać stopień kapsuły tylko wtedy, gdy po drodze są stopnie
+     * pośrednie. Bez tego trasa prowadziła na drugi stopień z boku schodów i wrogowie stawali pod nim.
+     */
+    const stepM = settings.enemies.stepHeight + EPSILON;
+    const climbable = (p: Vec3, q: Vec3): boolean => {
+      if (!this.fine || Math.abs(p.y - q.y) <= stepM) return true;
+      const [low, high] = p.y < q.y ? [p, q] : [q, p];
+      let y = low.y;
+      for (let i = 1; i <= CLIMB_SAMPLES; i++) {
+        const t = i / CLIMB_SAMPLES;
+        const x = low.x + (high.x - low.x) * t,
+          z = low.z + (high.z - low.z) * t;
+        let next = -Infinity;
+        for (const s of this.near(surfaceIndex, x, z)) {
+          const top = topOf(s, x, z);
+          if (top !== undefined && top <= y + stepM) next = Math.max(next, top);
+        }
+        if (next > -Infinity) y = next;
+      }
+      return high.y - y <= stepM;
+    };
     for (const c of this.cells) {
       for (const [dx, dz] of [
         [-1, 0],
@@ -295,6 +319,7 @@ export class ArenaSurfaceNavigation {
           if (
             Math.abs(this.cells[i]!.position.y - c.position.y) <= this.rise &&
             this.connects(c, this.cells[i]!) &&
+            climbable(c.position, this.cells[i]!.position) &&
             !obstructed(
               c.surface,
               (c.position.x + this.cells[i]!.position.x) / 2,
@@ -321,11 +346,12 @@ export class ArenaSurfaceNavigation {
         // Skos przy narożniku zahacza o kilka centymetrów, które kapsuła obchodzi ślizgiem:
         // wystarczy, że wolna jest droga po łamanej.
         (surface, a, b) =>
-          straight(surface, a, b) ||
-          [
-            { x: b.x, y: a.y, z: a.z },
-            { x: a.x, y: a.y, z: b.z },
-          ].some((m) => straight(surface, a, m) && straight(surface, m, b)),
+          Math.abs(a.y - b.y) <= stepM &&
+          (straight(surface, a, b) ||
+            [
+              { x: b.x, y: a.y, z: a.z },
+              { x: a.x, y: a.y, z: b.z },
+            ].some((m) => straight(surface, a, m) && straight(surface, m, b))),
       );
     this.interior = new Uint8Array(this.cells.length);
     if (room.elevators?.length)
@@ -543,7 +569,11 @@ export class ArenaSurfaceNavigation {
         );
         if (i === undefined) continue;
         const c = this.cells[i]!.position;
-        const d = Math.hypot(c.x - p.x, c.z - p.z) + Math.abs(c.y - p.y);
+        // Stopień wyżej, niż sięga krok kapsuły, to ostateczność: z tego miejsca się na niego nie wejdzie.
+        const tooHigh =
+          this.fine && c.y - p.y > tuning.enemies.stepHeight ? r : 0;
+        const d =
+          Math.hypot(c.x - p.x, c.z - p.z) + Math.abs(c.y - p.y) + tooHigh;
         if (d < bestD) {
           bestD = d;
           best = i;

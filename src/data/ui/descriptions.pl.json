@@ -48,6 +48,8 @@
     "jammed": "Blokuje użycie nowych mocy Rezonansu. Nie przerywa już aktywnych mocy. Czas zależy od źródła zagłuszenia.",
     "stunned": "Przerywa atak wroga i uniemożliwia kolejne ataki podczas działania. Czas zależy od źródła ogłuszenia.",
     "slowed": "Ruch ×0,65 i 1 obrażenie co 0,25 s, dopóki stoisz w mgle ze strzykawki. Wyjdź z chmury, by je zdjąć.",
-    "bleeding": "Zadaje 1,5 obrażenia co 0,5 s za ładunek, do 5 ładunków."
+    "bleeding": "Zadaje 1,5 obrażenia co 0,5 s za ładunek, do 5 ładunków.",
+    "brittle": "Zamrożony cel jest kruchy i otrzymuje o 20% więcej obrażeń.",
+    "sundered": "Wróg z rozbitą osłoną otrzymuje o 25% więcej obrażeń."
   }
 }

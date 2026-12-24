@@ -26,6 +26,8 @@ try {
     'enemy_crawler.glb',
     'enemy_scrap_mech.glb',
     'enemy_turret.glb',
+    'enemy_turret_rover.glb',
+    'enemy_laser_rover.glb',
   ]);
   const round = (v) => Math.round(v * 10000) / 10000;
   for (const file of (await readdir(root)).filter(

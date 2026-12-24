@@ -50,6 +50,65 @@ export function spawnOcclusion(
   };
 }
 
+export interface SpawnView {
+  origin: Vec3;
+  dir: Vec3;
+  yaw: number;
+  pitch: number;
+  fovDeg: number;
+  aspect: number;
+}
+
+/** Test punktu: true, gdy stojący tam wróg jest poza kadrem albo zasłonięty ścianą. */
+export function outOfView(
+  { origin, dir, yaw, pitch, fovDeg, aspect }: SpawnView,
+  sightHeightM: number,
+  cast: (origin: Vec3, direction: Vec3, length: number) => number | null,
+): (spawn: Vec3) => boolean {
+  const vertical = Math.tan((fovDeg * Math.PI) / 360);
+  const horizontal = vertical * aspect;
+  const occluded = spawnOcclusion(origin, sightHeightM, cast);
+  const sinYaw = Math.sin(yaw),
+    cosYaw = Math.cos(yaw);
+  return (p) => {
+    const dx = p.x - origin.x,
+      dy = p.y + sightHeightM - origin.y,
+      dz = p.z - origin.z;
+    const depth = dx * dir.x + dy * dir.y + dz * dir.z;
+    const right = dx * cosYaw - dz * sinYaw;
+    const up =
+      dy * Math.cos(pitch) + (dx * sinYaw + dz * cosYaw) * Math.sin(pitch);
+    return (
+      depth <= 0 ||
+      Math.abs(right) > depth * horizontal ||
+      Math.abs(up) > depth * vertical ||
+      occluded(p)
+    );
+  };
+}
+
+/**
+ * Wybór bez nawigacji: niewidoczny punkt dalej niż `minM`; gdy gracz widzi wszystkie — dalsza
+ * połowa punktów, żeby wróg pojawił się w głębi, a nie przed nosem.
+ */
+export function pickHiddenSpawn(
+  points: readonly Vec3[],
+  player: Vec3,
+  minM: number,
+  hidden: (point: Vec3) => boolean,
+  rng: Rng,
+): Vec3 | null {
+  if (!points.length) return null;
+  const far = points.filter((point) => distance(point, player) >= minM);
+  const pool = far.length ? far : points;
+  const unseen = pool.filter(hidden);
+  if (unseen.length) return { ...rng.pick(unseen) };
+  const deep = [...pool].sort(
+    (a, b) => distance(b, player) - distance(a, player),
+  );
+  return { ...rng.pick(deep.slice(0, Math.ceil(deep.length / 2))) };
+}
+
 export function selectArenaSpawn(
   ring: { minM: number; maxM: number },
   safe: readonly Vec3[],
@@ -104,9 +163,11 @@ export function selectWaveSpawn(
   const eligible = [hiddenInRange, hiddenBeyondRange, visible].find(
     (group) => group.length > 0,
   );
-  if (!eligible) return pickWaveSpawnByDistance(points, playerFeet, minM, rng);
+  if (!eligible) return pickHiddenSpawn(points, playerFeet, minM, hidden, rng);
   // Krótsza z dwóch losowych tras preferuje bliskie pomieszczenia, zachowując różnorodność spawnu.
   const first = rng.pick(eligible);
   const second = rng.pick(eligible);
-  return { ...(first.length <= second.length ? first.point : second.point) };
+  // Widoczny punkt lepiej wziąć dalszy: wróg wchodzi z głębi, nie przed nosem gracza.
+  const nearer = first.length <= second.length;
+  return { ...(nearer === (eligible !== visible) ? first : second).point };
 }

@@ -94,7 +94,7 @@ Skok ustawia ją na `jumpVelocity`, podwójny na `doubleJumpVelocity`. Coyote po
 wykonać **zwykły** skok po zejściu z krawędzi, do `coyoteTimeMs`. Skok natychmiast
 kasuje coyote. Po wygaśnięciu okna pozostają skoki w powietrzu do limitu
 `floor(stats.get('extraJumps'))`, również po zejściu z platformy bez skoku.
-Baza wynosi 0: podwójny skok odblokowuje talent `hybridDoubleJump` za 1 punkt.
+Baza wynosi 0: podwójny skok odblokowuje perk Lekki krok (`melLightStep`) za 1 punkt.
 Lądowanie resetuje licznik. `player-test` ma bazę `extraJumps: 1` w danych,
 pokoje runu i arena mają 0.
 Kontakt z sufitem kasuje wznoszenie (normalna zderzenia skierowana w dół),
@@ -258,10 +258,10 @@ część kroku po opóźnieniu. `dt=0`, pauza i hitstop nie zmieniają zasobu.
 utworzeniu przez `stamina.set(stamina.max)`. `stamina_denied { user, action }`
 (`dash` lub `doubleJump`) daje krótki komunikat i puls paska w HUD.
 Query `stamina` oraz `extraJumps` są dostępne w pokoju i arenie. W pokoju komenda
-`talent hybridDoubleJump` pozwala sprawdzić odblokowanie na żywo.
+`talent melLightStep` pozwala sprawdzić odblokowanie na żywo.
 
 Kontrola w 30 sekund: `?scene=room-test&debug=1` — podwójny skok początkowo
-nie działa; wpisz `talent hybridDoubleJump`, skocz dwa razy, sprawdź koszt 25.
+nie działa; wpisz `talent melLightStep`, skocz dwa razy, sprawdź koszt 25.
 Trzymaj Shift+W do wyczerpania, sprawdź chód i powrót sprintu po przekroczeniu
 progu; wykonuj dash, aż pojawi się odmowa. `?scene=player-test` zachowuje skok
 w powietrzu do testowania przeszkód. Testy: `stamina.test.ts`,

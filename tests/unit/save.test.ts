@@ -458,6 +458,99 @@ describe('zapis v3: meta-progres F4', () => {
     expect(saved).toEqual(loaded);
   });
 
+  /** Id z dawnych czterech drzewek (wersja 12), w tym hybrydowe. */
+  const OLD_TALENTS = [
+    'bladeRoot',
+    'bladeDashCut',
+    'resonanceRoot',
+    'gunnerRoot',
+    'gunnerDualPrimary',
+    'hybridStormDancer',
+    'hybridDoubleJump',
+  ];
+
+  it('migruje meta v12 do v13: stare talenty znikają, punkty wracają, reszta bez zmian', async () => {
+    const name = databaseName();
+    const state = createStarterMetaState();
+    Object.assign(state, { xp: 2600, data: 321, powerLevels: { push: 2 } });
+    state.unlocks.push('weapon:rifle', 'weapon:sniper', 'power:push');
+    state.unlocks = [...new Set(state.unlocks)];
+    // Dwie bronie główne dawał perk `gunnerDualPrimary`.
+    state.loadout.weapons = ['rifle', 'sniper'];
+    state.appliedRunIds = ['a', 'b'];
+    await rawSave(name, 'meta', {
+      saveVersion: 12,
+      createdAt: 100,
+      updatedAt: 200,
+      meta: { ...state, talents: OLD_TALENTS },
+    });
+    const store = createIndexedDbSaveStore(name);
+    const loaded = (await store.loadMetaStrict!())!;
+    expect(loaded).toEqual({
+      saveVersion: SAVE_VERSION,
+      createdAt: 100,
+      updatedAt: 200,
+      meta: { ...state, talents: [] },
+    });
+    const manager = new MetaManager(loaded.meta);
+    expect(manager.level).toBeGreaterThan(5);
+    expect(manager.spentPoints).toBe(0);
+    expect(manager.freePoints).toBe(manager.level - 1);
+    expect(manager.state.data).toBe(321);
+    expect(manager.powerLevel('push')).toBe(2);
+    // Bez perka zostaje jedna broń główna; druga jest dalej kupiona.
+    expect(manager.state.loadout.weapons).toEqual(['rifle']);
+    expect(manager.state.unlocks).toContain('weapon:sniper');
+    manager.buyTalent('resCapacitor');
+    await store.saveMeta({ ...loaded, meta: manager.serialize() });
+    expect((await store.loadMetaStrict!())!.meta.talents).toEqual([
+      'resCapacitor',
+    ]);
+  });
+
+  it('migruje trwający run i punkt kontrolny misji v12 ze starymi talentami', async () => {
+    const name = databaseName();
+    const state = createSampleRunState('talents-v12');
+    await rawSave(name, 'run', {
+      saveVersion: 12,
+      seed: 'talents-v12',
+      startedAt: 300,
+      run: { ...state, talents: OLD_TALENTS },
+    });
+    const store = createIndexedDbSaveStore(name);
+    const loaded = (await store.loadRun())!;
+    expect(loaded.run).toEqual({ ...state, talents: [] });
+    const manager = new RunManager(new EventBus(), (s) =>
+      generateSectorMap(kuroganeSector, s),
+    );
+    expect(manager.restore(loaded.run)).toEqual({ ...state, talents: [] });
+    manager.dispose();
+
+    const missionName = databaseName();
+    const mission = {
+      attemptId: 'a',
+      missionId: 'm01-maszty',
+      levelId: 'm01-maszty',
+      seed: 's',
+      checkpointId: 'po-maszcie-1',
+      objectives: { 'mast-1': 'done' },
+      completedEncounters: ['patrol-wejscie'],
+      elapsedS: 42,
+      completed: false,
+      loadout: loadoutDefinitions.get('classic')!,
+      implants: ['overclock'],
+      threatLevel: 2,
+    };
+    await rawSave(missionName, 'mission', {
+      ...mission,
+      saveVersion: 12,
+      talents: OLD_TALENTS,
+    });
+    expect(
+      await createIndexedDbSaveStore(missionName).loadMission!(),
+    ).toMatchObject({ ...mission, saveVersion: SAVE_VERSION, talents: [] });
+  });
+
   it.each([
     [['weapon:blaster', 'power:push', 'power:grab', 'slot:power2'], 200],
     [['weapon:blaster', 'power:push', 'power:grab'], 0],
@@ -500,7 +593,7 @@ describe('zapis v3: meta-progres F4', () => {
     const state = createStarterMetaState();
     state.xp = 340;
     state.data = 170;
-    state.talents = ['bladeRoot'];
+    state.talents = ['melPerfectParry'];
     state.unlocks.push('weapon:rifle');
     state.threat = { max: 2, selected: 1 };
     state.stats = {
@@ -662,6 +755,7 @@ describe('settings', () => {
       flashes: true,
       cameraTilt: true,
       missionHints: true,
+      minimap: { enabled: true, size: 'medium', rotate: true },
       seenMissionHints: {},
       quality: 'medium',
       bindings: {},

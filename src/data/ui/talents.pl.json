@@ -1,36 +1,27 @@
 {
-  "freePoints": "Punkty talentów: {n}",
+  "freePoints": "Wolne punkty",
+  "spentPoints": "Wydane: {spent} z {total}",
   "level": "Poziom {n}",
-  "trees": {
-    "blade": "Ostrze",
-    "resonance": "Rezonans",
-    "gunner": "Strzelec",
-    "hybrid": "Hybrydy"
-  },
-  "tier": "Próg {tier}",
-  "tierRequirement": "wymaga {need} pkt · masz {spent}",
-  "tierOpen": "bez wymagań · masz {spent}",
-  "cost": "Koszt: {n} pkt talentów",
-  "costShort": "{n} pkt",
+  "nextLevel": "Następny punkt na poziomie {n}",
+  "maxLevel": "Najwyższy poziom, wszystkie punkty zdobyte",
+  "treePoints": "{n} pkt",
+  "pathProgress": "{n}/{total}",
+  "cost": "{n} pkt",
   "states": {
     "bought": "kupiony",
     "available": "dostępny",
+    "points": "za mało punktów",
     "locked": "zablokowany"
   },
   "reasons": {
-    "requires": "wymaga: {name}",
-    "tier": "próg: {n} pkt w drzewku",
-    "points": "za mało punktów",
-    "treePoints": "wymaga {parts}",
-    "treePart": "{n} pkt w {tree}",
-    "treeJoin": " i "
+    "locked": "Najpierw kup: {name}.",
+    "points": "Brakuje punktów: {n}."
   },
-  "bladeInactive": "Nie działa z obecnym ostrzem",
-  "detailsHint": "Wybierz węzeł, by zobaczyć opis, koszt i wymagania.",
-  "detailsCost": "Koszt: {n} pkt talentów",
+  "detailsHint": "Wybierz perk, by zobaczyć, co robi.",
+  "position": "Ścieżka {path} · perk {n} z {total}",
   "buy": "Kup · {n} pkt",
-  "treesLabel": "Drzewka talentów",
-  "hybridNote": "Hybrydy odblokowują się punktami wydanymi w innych drzewkach.",
+  "owned": "Perk działa od następnego wyjścia w miasto.",
+  "treesLabel": "Zakładki talentów",
   "reset": "Resetuj talenty",
   "resetConfirm": {
     "title": "Zresetować talenty?",
