@@ -1,4 +1,6 @@
 import { clearWorld } from './tactics';
+import type { CoverMap } from './cover/coverMap';
+import { CoverReservations } from './cover/coverSelect';
 import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
@@ -44,6 +46,8 @@ export interface EnemyManagerOptions {
   spawnPoints?: readonly Vec3[];
   /** Polowanie: po utracie kontaktu wrogowie szukają gracza zamiast znać jego pozycję (wymaga `los`). */
   hunt?: boolean;
+  /** Mapa osłon pokoju; bez niej Strzelec zachowuje się po staremu. */
+  cover?: CoverMap;
 }
 
 export interface SpawnOptions {
@@ -59,6 +63,7 @@ export class EnemyManager {
   readonly support: SupportHub;
   readonly control: PlayerControl;
   readonly swarm = new SwarmCoordinator();
+  private readonly coverReservations = new CoverReservations();
   frozen = false;
   readonly difficulty: DifficultyId;
   private enemies: Enemy[] = [];
@@ -151,6 +156,14 @@ export class EnemyManager {
       support: this.support,
       control: this.control,
       swarm: this.swarm,
+      ...(options.cover?.points.length
+        ? {
+            cover: {
+              map: options.cover,
+              reservations: this.coverReservations,
+            },
+          }
+        : {}),
       difficulty: profile,
       targetForward: () => {
         if (deps.targetForward) return deps.targetForward();
@@ -342,7 +355,10 @@ export class EnemyManager {
       }
     }
     this.nearby = undefined;
-    this.enemies = this.enemies.filter((enemy) => !enemy.removed);
+    this.enemies = this.enemies.filter((enemy) => {
+      if (enemy.removed) this.coverReservations.release(enemy.id);
+      return !enemy.removed;
+    });
     this.director?.step(dt);
   }
   forEach(cb: (enemy: Enemy) => void): void {
@@ -368,6 +384,7 @@ export class EnemyManager {
     this.stealth = undefined;
     for (const enemy of this.enemies) enemy.dispose();
     this.enemies = [];
+    this.coverReservations.clear();
     this.sequence = 0;
     this.hunt?.contact();
     this.director?.reset();

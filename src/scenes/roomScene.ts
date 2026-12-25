@@ -167,6 +167,7 @@ import { cloneRoomModel } from './roomModels';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { Boss } from '../enemies/boss';
 import { EnemyManager, type SpawnOptions } from '../enemies/manager';
+import { buildCoverMap } from '../enemies/cover/coverMap';
 import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
 import { enemyWarmUp } from '../enemies/enemyWarmUp';
@@ -861,6 +862,10 @@ export class RoomScene implements Scene {
     });
     this.root.add(this.spellFx.root);
 
+    const cover = buildCoverMap(
+      this.layout.blocks,
+      ctx.tuning.enemies.cover.map,
+    );
     this.manager = new EnemyManager(
       ctx,
       {
@@ -921,6 +926,7 @@ export class RoomScene implements Scene {
           y: p.y ?? 0,
           z: p.z,
         })),
+        ...(cover.points.length ? { cover } : {}),
       },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
