@@ -34,6 +34,7 @@ import { Searchlight } from './searchlight';
 import { DepartureBoard } from './departureBoard';
 import { LightShaft } from './lightShaft';
 import { Mirror } from './mirror';
+import { MovingModels, twinPieces } from './movingModels';
 import { Shuttle } from './shuttle';
 import { Spinner } from './spinner';
 import { VoiceScreens } from './voiceScreen';
@@ -103,6 +104,9 @@ export class CityDressing {
     DepartureBoard | LightShaft | WaterSurface | Searchlight | Spinner | Mirror
   )[] = [];
   private readonly shuttles: Shuttle[] = [];
+  private readonly movingModels?: MovingModels;
+  /** Zegar linii ruchomych elementów z symulacji (`MovingPieces.time`); brak = czas świata. */
+  lineTime?: (line: string | undefined) => number;
   private readonly voice?: VoiceScreens;
   private worldTimeS = 0;
   private renderTimeS = 0;
@@ -136,7 +140,10 @@ export class CityDressing {
       Partial<Pick<AudioSystem, 'setFusionReactors' | 'updateAmbience'>>,
   ) {
     const roots: Object3D[] = [];
+    const twins = twinPieces(layout.setPieces ?? []);
+    const joined = new Set<SetPieceDefinition>(twins.flat());
     for (const def of layout.setPieces ?? []) {
+      if (joined.has(def)) continue;
       if (def.kind === 'fusionReactor') {
         const reactor = new FusionReactor(def);
         this.reactors.push(reactor);
@@ -145,7 +152,11 @@ export class CityDressing {
         const shuttle = new Shuttle(def);
         this.shuttles.push(shuttle);
         roots.push(shuttle.root);
-      } else if (def.kind !== 'voiceScreen') {
+      } else if (
+        def.kind !== 'voiceScreen' &&
+        def.kind !== 'conveyor' &&
+        def.kind !== 'arm'
+      ) {
         const piece =
           def.kind === 'departureBoard'
             ? new DepartureBoard(def)
@@ -161,6 +172,13 @@ export class CityDressing {
         this.metroPieces.push(piece);
         roots.push(piece.root);
       }
+    }
+    const moving = (layout.setPieces ?? []).filter(
+      (def) => def.kind === 'conveyor' || def.kind === 'arm',
+    );
+    if (moving.length || twins.length) {
+      this.movingModels = new MovingModels(moving, twins);
+      roots.push(this.movingModels.root);
     }
     const screens = (layout.setPieces ?? []).filter(
       (def) => def.kind === 'voiceScreen',
@@ -333,6 +351,7 @@ export class CityDressing {
       this.weather ||
       this.metroPieces.length ||
       this.shuttles.length ||
+      this.movingModels ||
       this.voice ||
       this.reactors.length
     );
@@ -357,8 +376,15 @@ export class CityDressing {
   render(frameDt: number, camera: Camera | undefined): void {
     if (this.disposed) return;
     this.renderTimeS += Math.max(0, frameDt);
-    for (const piece of this.metroPieces) piece.update(this.renderTimeS);
-    for (const shuttle of this.shuttles) shuttle.update(this.worldTimeS);
+    const lineTime = this.lineTime ?? (() => this.worldTimeS);
+    for (const piece of this.metroPieces)
+      piece.update(
+        piece instanceof Spinner && piece.line
+          ? lineTime(piece.line)
+          : this.renderTimeS,
+      );
+    for (const shuttle of this.shuttles) shuttle.update(lineTime(shuttle.line));
+    this.movingModels?.update(lineTime);
     this.voice?.update(Math.max(0, frameDt));
     if (this.reactors.length) {
       const flashes = loadSettings().flashes;
@@ -409,6 +435,7 @@ export class CityDressing {
     this.disposed = true;
     for (const piece of this.metroPieces) piece.dispose();
     for (const shuttle of this.shuttles) shuttle.dispose();
+    this.movingModels?.dispose();
     this.voice?.dispose();
     for (const reactor of this.reactors) reactor.dispose();
     if (this.reactors.length) this.audio?.setFusionReactors?.(null);

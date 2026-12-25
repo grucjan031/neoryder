@@ -37,6 +37,8 @@ const SOLID = {
   res_cctv_monitor_wall: true,
   lab_corkboard_evidence: true,
   off_whiteboard_wall: true,
+  run32_wall_dirty_pipes: [[-1.5, 1.5, 0, 3.5, 0, 0.42]],
+  run32_wall_dirty_vent: [[-1.5, 1.5, 0, 3.5, 0, 0.42]],
 };
 
 /** Udział rzutu bryły (4×4 punkty na 0,3 m nad spodem) leżący już w bryłach mapy. */

@@ -7769,5 +7769,385 @@
     "subject": "Hologram: oczy Wieszcza",
     "prompt": "Proceduralne: tools/textures/run31.py",
     "set": "run31"
+  },
+  {
+    "id": "run32_clean",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Perforowana podłoga sali czystej",
+    "subject": "Perforowana podłoga sali czystej",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_panel",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Panele ścienne sali czystej",
+    "subject": "Panele ścienne sali czystej",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_wet",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Wyżarta posadzka strefy mokrej",
+    "subject": "Wyżarta posadzka strefy mokrej",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_grimy",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Beton zaplecza z olejną lamperią",
+    "subject": "Beton zaplecza z olejną lamperią",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_glaze",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Seledynowe kafle z zaciekami",
+    "subject": "Seledynowe kafle z zaciekami",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_terrazzo",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Lastryko stołówki",
+    "subject": "Lastryko stołówki",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_canteen",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana stołówki ze wzorem ścieżek",
+    "subject": "Ściana stołówki ze wzorem ścieżek",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_filter",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Strop filtrów powietrza",
+    "subject": "Strop filtrów powietrza",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_mesh",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Krata pomostów",
+    "subject": "Krata pomostów",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_facade",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Elewacja fabryki",
+    "subject": "Elewacja fabryki",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_dust",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Plakat: pył to wróg",
+    "subject": "Plakat: pył to wróg",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_gown",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Instrukcja kombinezonu",
+    "subject": "Instrukcja kombinezonu",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_robot",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Pracownik miesiąca: Ramię nr 4",
+    "subject": "Pracownik miesiąca: Ramię nr 4",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_plan",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Plan linii",
+    "subject": "Plan linii",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_series",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Karta wyrobu serii R",
+    "subject": "Karta wyrobu serii R",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_ideas",
+    "category": "posters",
+    "width": 1536,
+    "height": 768,
+    "description": "Tablica pomysłów załogi",
+    "subject": "Tablica pomysłów załogi",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_krzem",
+    "category": "signs",
+    "width": 1536,
+    "height": 512,
+    "description": "Neon: Kurogane Krzem",
+    "subject": "Neon: Kurogane Krzem",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_1",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 1, krzem",
+    "subject": "Neon: krok 1, krzem",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_2",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 2, cięcie",
+    "subject": "Neon: krok 2, cięcie",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_3",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 3, płukanie",
+    "subject": "Neon: krok 3, płukanie",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_4",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 4, światło",
+    "subject": "Neon: krok 4, światło",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_5",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 5, trawienie",
+    "subject": "Neon: krok 5, trawienie",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_6",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 6, badanie",
+    "subject": "Neon: krok 6, badanie",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_7",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 7, montaż",
+    "subject": "Neon: krok 7, montaż",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_8",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 8, test",
+    "subject": "Neon: krok 8, test",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_9",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 9, pakowanie",
+    "subject": "Neon: krok 9, pakowanie",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_10",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: krok 10, wysyłka",
+    "subject": "Neon: krok 10, wysyłka",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_stolowka",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: stołówka",
+    "subject": "Neon: stołówka",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_pralnia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: pralnia",
+    "subject": "Neon: pralnia",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_wiatr",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: wentylatornia",
+    "subject": "Neon: wentylatornia",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_media",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: media",
+    "subject": "Neon: media",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_scieki",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: ścieki",
+    "subject": "Neon: ścieki",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_proznia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: próżnia",
+    "subject": "Neon: próżnia",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "screen_run32",
+    "category": "screens",
+    "width": 2048,
+    "height": 2048,
+    "description": "Ekrany fabryki chipów",
+    "subject": "Ekrany fabryki chipów",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "label_run32",
+    "category": "labels",
+    "width": 2048,
+    "height": 2048,
+    "description": "Naklejki, płytki i laminaty fabryki chipów",
+    "subject": "Naklejki, płytki i laminaty fabryki chipów",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_holo_chip",
+    "category": "holo",
+    "width": 768,
+    "height": 768,
+    "description": "Hologram: układ KA-7",
+    "subject": "Hologram: układ KA-7",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_lane",
+    "category": "decals",
+    "width": 1024,
+    "height": 256,
+    "description": "Pas marszruty na podłodze: strzałki i płytka",
+    "subject": "Pas marszruty na podłodze: strzałki i płytka",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_steps",
+    "category": "decals",
+    "width": 256,
+    "height": 2560,
+    "description": "Numery etapów linii na podłogę, dziesięć pól",
+    "subject": "Numery etapów linii na podłogę, dziesięć pól",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
   }
 ]

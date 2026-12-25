@@ -3273,6 +3273,14 @@ Rodzaj `spinner` obraca model miasta `model` wokół lokalnej osi `axis` (`x`, `
 
 Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek, `yaw` lica, `w`, `h` w metrach), `position` punkt wspólnej sondy odbić, a `reflectBox: {min,max}` prostopadłościan wnętrza do korekty perspektywy. Sonda powstaje raz, gdy kamera podejdzie na `tuning.setPieces.mirrorProbeRangeM` i lampy się rozjaśnią, więc odbicie nie pokazuje postaci. Element nie ma kolizji; ramę i bryłę daje układ.
 
+### Ruchome linie: przenośniki, ramiona i pełne bryły (run32)
+
+- `conveyor` rozstawia `count` nośników `model` w równych odstępach na torze `path` (punkty względem `position`; `closed`, `cornerM`). `beatS` to czas przejazdu o jeden odstęp, `holdShare` udział postoju w takcie. Stany nośników liczy czysta funkcja w `world/conveyors.ts`; rysuje je jedna instancjonowana siatka na model.
+- `arm` to ramię robota o czterech członach (`models`: `turn`, `upper`, `fore`, `hand`). `keys[]` podaje położenia chwytaka w układzie podstawy w ułamku okresu `t`; `hold` niesie `item`. Kinematykę odwrotną liczy `world/arms.ts`. Podstawę i bryłę ciała daje układ.
+- `drive` (w `shuttle`, `conveyor`, `arm`, `spinner`) łączy elementy we wspólny zegar. Mechanizm z efektem `{ kind: 'line', ids }` hamuje linie i trzyma je, dopóki jest włączony; rozruch i hamowanie trwają `tuning.movingPieces.rampS`. Elementy `shuttle` i `spinner` (bez `riders`) z polem `drive` i tym samym modelem oraz skalą rysuje wspólna instancjonowana siatka (`twinPieces`), podobnie części wszystkich ramion.
+- `solid: {x, y, z}` (`shuttle`, `conveyor`, wymaga `drive`) to kinematyczna bryła zatrzymująca postacie i pociski. Kurtyna bezpieczeństwa: gdy ktoś stoi na drodze bryły, cała linia czeka, więc element nikogo nie zgniata ani nie rani. `MovingPieces.step` (`world/movingPieces.ts`) działa w kroku symulacji, a `movingObstacles` podaje nawigacji oba skrajne położenia pełnych `shuttle`.
+- `shuttle.cue` gra dźwięk przy dojeździe do `to`, gdy gracz jest bliżej niż `tuning.movingPieces.beatRangeM`.
+
 ### Szyna, głos modelu i ruchome ekrany (run31)
 
 - `shuttle` wozi model po odcinku z łagodnym ruszaniem i postojami. `shuttlePosition(def, timeS)` jest czysta: korzysta z niej widok (`render/city/shuttle.ts`) i kinematyczna bryła pocisków `ShuttleBlockers` (`world/shuttles.ts`), którą `RoomScene.step` przesuwa czasem świata. Element nie blokuje ciał, więc szynę prowadź nad głowami albo za barierką.

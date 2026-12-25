@@ -1,5 +1,5 @@
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
-import { ShuttleBlockers } from '../world/shuttles';
+import { MovingPieces, movingObstacles } from '../world/movingPieces';
 import {
   addBlockVisual,
   blockCollider,
@@ -392,7 +392,8 @@ export class RoomScene implements Scene {
   private readonly lights = createStyleLights();
   private atmosphere?: SceneAtmosphere;
   private dressing?: CityDressing;
-  private shuttles?: ShuttleBlockers;
+  private moving?: MovingPieces;
+  private movingTargets: () => readonly HazardTarget[] = () => [];
   private simulationVoid?: SimulationVoid;
   private risers?: RiserField;
   private simulationBossHp = NaN;
@@ -451,6 +452,7 @@ export class RoomScene implements Scene {
   private metro?: MetroSystem;
   private metroView?: MetroView;
   private platformFloors?: MovingPlatform[];
+  private renderAlpha = 1;
   private mechanisms?: MechanismSystem;
   private mechanismView?: MechanismView;
   private focusedMechanism: { id: string; prompt: string } | null = null;
@@ -657,7 +659,19 @@ export class RoomScene implements Scene {
       this.layout.signs,
       bodyOnly,
     );
-    this.shuttles = new ShuttleBlockers(this.world, this.layout.setPieces);
+    const { beatRangeM } = ctx.tuning.movingPieces;
+    this.moving = new MovingPieces(
+      this.world,
+      this.layout.setPieces,
+      ctx.tuning.movingPieces,
+      (cue, point) => {
+        const p = this.player.getState().position;
+        if (
+          Math.hypot(p.x - point.x, p.y - point.y, p.z - point.z) < beatRangeM
+        )
+          ctx.bus.emit('mechanism_cue', { id: 'line', cue, point });
+      },
+    );
     this.pendingScatter = scatterDecor;
     if (this.disposed) return;
     if (this.staticWorld) {
@@ -681,6 +695,8 @@ export class RoomScene implements Scene {
         : this.layout.id,
       ctx.audio,
     );
+    this.dressing.lineTime = (line) =>
+      this.moving!.time(line, this.renderAlpha);
 
     if (this.layout.simulation) {
       const entry = this.layout.doors.find((door) => door.role === 'entry');
@@ -1043,6 +1059,7 @@ export class RoomScene implements Scene {
       return hazardTargets;
     };
     mechanismTargets = collectHazardTargets;
+    this.movingTargets = collectHazardTargets;
     if (this.layout.metro) {
       this.metro = new MetroSystem(this.layout.metro, {
         world: this.world,
@@ -2464,7 +2481,11 @@ export class RoomScene implements Scene {
 
   step(dt: number, input: InputSnapshot, wind?: PlayerWind): void {
     this.dressing?.step(dt);
-    this.shuttles?.step(dt);
+    this.moving?.step(
+      dt,
+      (line) => this.mechanisms?.lineStopped(line) ?? false,
+      this.movingTargets,
+    );
     this.previous = this.player.getState();
     if (this.state === 'dead') {
       this.civilians?.step(dt, null);
@@ -2858,7 +2879,10 @@ export class RoomScene implements Scene {
 
   /** Nawigacja omija obie pozycje ruchomych części mechanizmów. */
   private navigationLayout(): RoomDefinition {
-    const moving = mechanismObstacles(this.layout.mechanisms);
+    const moving = [
+      ...mechanismObstacles(this.layout.mechanisms),
+      ...movingObstacles(this.layout.setPieces),
+    ];
     return moving.length
       ? { ...this.layout, blocks: [...this.layout.blocks, ...moving] }
       : this.layout;
@@ -2876,6 +2900,7 @@ export class RoomScene implements Scene {
     frameDt = 1 / 60,
     cameraOverride?: { position: Vector3; rotation: Euler },
   ): void {
+    this.renderAlpha = alpha;
     for (const door of this.doors.values()) door.view.update(frameDt);
     this.aquariumTimeS += frameDt;
     if (this.broadcastHacked && this.broadcastView && this.layout.broadcast)
@@ -4290,6 +4315,8 @@ export class RoomScene implements Scene {
           id: c.def.id,
           ...structuredClone(c.state),
         }));
+      case 'lines':
+        return this.moving?.states() ?? {};
       case 'mechanisms':
         return this.mechanisms?.state() ?? [];
       case 'metro':

@@ -16,6 +16,9 @@ const textureId = z.string().regex(/^[a-z0-9_]+$/);
 
 const vec3 = z.object({ x: finite, y: finite, z: finite });
 const size2 = z.object({ w: positive, h: positive });
+const size3 = z.object({ x: positive, y: positive, z: positive }).strict();
+/** Wspólny zegar ruchomych elementów; mechanizm może go zatrzymać (efekt `line`). */
+const lineId = z.string().regex(/^[a-z0-9_-]+$/);
 
 export const setPieceSchema = z.discriminatedUnion('kind', [
   z
@@ -116,6 +119,84 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       /** Przystanki po drodze (równe odcinki); brak = tylko końce. */
       stops: z.number().int().min(1).max(12).optional(),
       phase: unit.optional(),
+      drive: lineId.optional(),
+      /** Bryła zatrzymująca postacie (spód w początku modelu); czeka, aż ktoś zejdzie z drogi. Wymaga `drive`. */
+      solid: size3.optional(),
+      /** Dźwięk przy każdym dojeździe do `to` (prasa, drzwi). */
+      cue: z.enum(['stop', 'impact', 'move', 'steam']).optional(),
+    })
+    .strict()
+    .refine((d) => !d.solid || d.drive, 'Pełna bryła wymaga własnej linii.'),
+  // Przenośnik: `count` nośników w równych odstępach na wspólnym torze (taśma, kolej podwieszana, spirala).
+  z
+    .object({
+      kind: z.literal('conveyor'),
+      blocksBullets: z.boolean().optional(),
+      model: textureId,
+      /** Początek układu toru; punkty `path` są względem niego. */
+      position: vec3,
+      path: z.array(vec3).min(2).max(240),
+      /** Tor zamknięty; otwarty zaczyna się i kończy wewnątrz maszyn albo za ścianą. */
+      closed: z.boolean().optional(),
+      /** Ramię zaokrąglenia narożników toru. */
+      cornerM: nonnegative.optional(),
+      count: z.number().int().min(1).max(64),
+      /** Czas przejazdu o jeden odstęp między nośnikami. */
+      beatS: positive,
+      /** Udział postoju w takcie; brak = jazda ciągła. */
+      holdShare: unit.optional(),
+      phase: unit.optional(),
+      /** `fixed` = nośnik nie obraca się z torem. */
+      face: z.enum(['path', 'fixed']).optional(),
+      yaw: finite.optional(),
+      scale: positive.optional(),
+      drive: lineId.optional(),
+      solid: size3.optional(),
+    })
+    .strict()
+    .refine((d) => !d.solid || d.drive, 'Pełna bryła wymaga własnej linii.'),
+  // Ramię robota: człony modeli biegną od przegubu ku +Z, chwytak wisi pionowo pod nadgarstkiem.
+  z
+    .object({
+      kind: z.literal('arm'),
+      blocksBullets: z.boolean().optional(),
+      position: vec3,
+      yaw: finite.optional(),
+      models: z
+        .object({
+          turn: textureId,
+          upper: textureId,
+          fore: textureId,
+          hand: textureId,
+        })
+        .strict(),
+      /** Wysokość barku nad `position`, długości członów i chwytaka. */
+      shoulderM: positive,
+      upperM: positive,
+      foreM: positive,
+      handM: nonnegative,
+      periodS: positive,
+      phase: unit.optional(),
+      /** Położenia końca chwytaka w układzie podstawy; `hold` = od tego klucza niesie `item`. */
+      keys: z
+        .array(
+          z
+            .object({
+              t: unit,
+              x: finite,
+              y: finite,
+              z: finite,
+              hold: z.boolean().optional(),
+            })
+            .strict(),
+        )
+        .min(2)
+        .refine(
+          (keys) => keys.every((k, i) => !i || k.t > keys[i - 1]!.t),
+          'Klucze ramienia muszą mieć rosnące t.',
+        ),
+      item: textureId.optional(),
+      drive: lineId.optional(),
     })
     .strict(),
   // Ekran, na którym „mówi” model językowy: tekst płynie token po tokenie i odpowiada na zdarzenia walki.
@@ -143,6 +224,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       periodS: finite.refine((v) => v !== 0, 'periodS nie może być zerem'),
       /** Zamiast pełnych obrotów kołysanie o ±swingRad. */
       swingRad: positive.max(Math.PI).optional(),
+      drive: lineId.optional(),
       riders: z
         .array(
           z
@@ -176,6 +258,8 @@ export const pieceDefaults: Record<SetPieceDefinition['kind'], boolean> = {
   spinner: false,
   mirror: false,
   shuttle: true,
+  conveyor: true,
+  arm: true,
   voiceScreen: true,
 };
 
@@ -439,6 +523,24 @@ export const BLOCK_MATERIALS = [
   'run31_plum',
   'run31_ochre',
   'run31_royal',
+  'run32_clean',
+  'run32_panel',
+  'run32_wet',
+  'run32_grimy',
+  'run32_glaze',
+  'run32_terrazzo',
+  'run32_canteen',
+  'run32_filter',
+  'run32_mesh',
+  'run32_facade',
+  'run32_cream',
+  'run32_honey',
+  'run32_navy',
+  'run32_mint',
+  'run32_lilac',
+  'run32_cobalt',
+  'run32_coal',
+  'run32_silver',
   'run28_gold',
   'run28_felt',
   'run29_ochre',

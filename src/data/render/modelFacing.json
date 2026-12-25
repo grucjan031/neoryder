@@ -185,7 +185,9 @@
     "fridge",
     "vending",
     "ticket_machine",
-    "run31_aisle_roof"
+    "run31_aisle_roof",
+    "run32_blade",
+    "run32_drawer"
   ],
   "stairPatterns": ["stair", "_step", "ramp", "flight"],
   "doorPatterns": [
@@ -271,7 +273,11 @@
     "run30_rail",
     "run31_wall",
     "run31_ext",
-    "run31_rail"
+    "run31_rail",
+    "run32_wall",
+    "run32_mess_",
+    "run32_ext",
+    "run32_rail"
   ],
   "stretchModels": {
     "pillar": [1, 4, 1],
@@ -282,6 +288,10 @@
       "front": "-z"
     },
     "run31_desk": {
+      "front": "+z",
+      "user": "-z"
+    },
+    "run32_gatedesk": {
       "front": "+z",
       "user": "-z"
     },
