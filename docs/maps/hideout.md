@@ -29,7 +29,7 @@ Osie: +X wschód, +Z południe. Perony y 0, dno kanału −1,6, antresola, galer
 Przejścia tworzą pętle: P1 → schody → antresola → kładka → galeria → schody → P2 → mostek → P1. Z kanału wychodzi się zejściami przy
 x 24…27 (północ) i −20…−17 (południe).
 
-Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex] [none|all]` (53 kadry z oczu gracza; ostatni
+Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex] [none|all]` (58 kadrów z oczu gracza; ostatni
 argument to stan kampanii), portrety: `node tools/screens/hideoutPortraits.mjs`. Zmienne: `SHOT_UPGRADES=all` (sale rozbudowy, kadry 60–69),
 `SHOT_SHIFT=night|dawn`, `SHOT_PORT`, `SHOT_WORKERS`.
 

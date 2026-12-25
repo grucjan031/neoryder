@@ -71,6 +71,11 @@ const FPP = [
   ['fpp-51-guard-gate', 'hub tp -25 -3.9 90 0'],
   ['fpp-52-guard-forge', 'hub tp -46.6 2.6 100 0'],
   ['fpp-53-guard-gallery', 'hub tp 7 -8.6 90 -4 5.5'],
+  ['fpp-54-mentor-door', 'hub tp -21.6 15.6 90 0'],
+  ['fpp-55-mentor-in', 'hub tp -26.2 16 118 -4'],
+  ['fpp-56-mentor-bench', 'hub tp -28.4 17.6 180 -10'],
+  ['fpp-57-mentor-tea', 'hub tp -27.4 18.2 -135 -8'],
+  ['fpp-58-mentor-scar', 'hub tp -29.6 16.6 90 4'],
 ];
 /** Skrzydło zachodnie po rozbudowie (tylko z `SHOT_UPGRADES`). */
 const WING = [

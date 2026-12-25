@@ -14,7 +14,6 @@ import {
   hangLamp,
   light,
   neonText,
-  panel,
   pt,
   slab,
   wallX,
