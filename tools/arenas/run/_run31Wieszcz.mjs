@@ -25,9 +25,7 @@ const FLOOR = 'run31_floor',
   SAGE = 'run31_sage',
   GRAPH = 'run31_graphite',
   IVORY = 'run31_ivory',
-  PLUM = 'run31_plum',
-  OCHRE = 'run31_ochre',
-  WALNUT = 'res_dark_walnut';
+  OCHRE = 'run31_ochre';
 const WARM = '#ffe2b4',
   COOL = '#cfe0ff';
 
@@ -258,7 +256,7 @@ export function build(k) {
     backing: true,
   });
   shell(k, m);
-  core(k, m);
+  core(k);
   gate(k, m);
   hall(k, m);
   label(k, m);
@@ -289,10 +287,10 @@ function lit(k, id, x, y, z, color, power, range, opts = {}) {
   k.light(x, base + y, z, color, power, range, {
     floorY: base,
     visibleFrom: {
-      x0: x0 - 3.5,
-      x1: x1 + 3.5,
-      z0: z0 - 3.5,
-      z1: z1 + 3.5,
+      x0: x0 - 2.5,
+      x1: x1 + 2.5,
+      z0: z0 - 2.5,
+      z1: z1 + 2.5,
       y0,
       y1,
     },
@@ -313,7 +311,8 @@ const out = (k, zone, x, y, z, color, power, range, floorY = 0, opts = {}) =>
 function lamp(k, id, x, z, yaw = 0, color = WARM, power = 15, range = 9, opts) {
   const { y, h } = ROOMS[id];
   k.deco('run31_lamp', x, y + h - 0.02, z, yaw);
-  if (power) lit(k, id, x, h - 1.55, z, color, power, range, opts);
+  if (power)
+    lit(k, id, x, h - 1.55, z, color, power, range, { priority: 3, ...opts });
 }
 /** Ekran mówiącego modelu na ścianie: rama i płótno `voiceScreen` w proporcji 3,2 : 1. */
 function voice(k, m, id, side, along, y, s = 1) {
@@ -391,6 +390,28 @@ function around(k, n, radius, y0, y1, thick, material, opts) {
       rotation: vec(0, a, 0),
       material,
       ...opts,
+    });
+  }
+}
+/** Skręcony mebel z ciałem z kilku brył [x0, x1, y0, y1, z0, z1] w układzie modelu. */
+function solidParts(k, model, x, y, z, yaw, parts, scale) {
+  k.deco(model, x, y, z, yaw, scale);
+  const c = Math.cos(yaw),
+    s = Math.sin(yaw);
+  for (const part of parts) {
+    const [x0, x1, y0, y1, z0, z1] = part.map((v) => v * (scale ?? 1));
+    const dx = (x0 + x1) / 2,
+      dz = (z0 + z1) / 2;
+    k.arena.block({
+      size: vec(x1 - x0, y1 - y0, z1 - z0),
+      position: vec(
+        x + dx * c + dz * s,
+        y + (y0 + y1) / 2,
+        z - dx * s + dz * c,
+      ),
+      rotation: vec(0, yaw, 0),
+      material: 'metal',
+      ...hidden,
     });
   }
 }
@@ -475,6 +496,22 @@ function shell(k, m) {
   lip('z', 5.6, -4.6, 3, 0.24, -1);
   lip('x', -4.6, -5.6, 5.6, 0.24, 1);
   k.deco('run31_roof', 0, TOP, 1, 0);
+  // Połacie i strop świetlika zatrzymują też gracza skaczącego z galerii.
+  const pitch = Math.atan2(3, 7),
+    run = Math.hypot(3, 7);
+  for (const side of [-1, 1])
+    k.arena.block({
+      size: vec(run, 0.5, 30.3),
+      position: vec(
+        side * (12.5 + 0.25 * Math.sin(pitch)),
+        TOP + 1.5 + 0.25 * Math.cos(pitch),
+        1,
+      ),
+      rotation: vec(0, 0, -side * pitch),
+      material: 'metal',
+      ...hidden,
+    });
+  k.solid(R(-9.1, 9.1, -14.15, 16.15), TOP + 3.05, TOP + 3.6, 'metal', hidden);
   for (const r of [
     R(-28.15, -16.15, -14.13, 16.13),
     R(-8.13, 8.13, 16.15, 24.13),
@@ -536,18 +573,35 @@ function shell(k, m) {
 
 const HALL_VIEW = { x0: -19, x1: 19, z0: -17, z1: 26, y0: -1.6, y1: 14 };
 
-function core(k, m) {
+function core(k) {
   k.deco('run31_core', CORE.x, 0, CORE.z, 0);
-  // Ciało: ośmiokąt z czterech brył, pociski liczą się z siatki modelu.
-  const r = CORE.body;
-  for (let i = 0; i < 4; i++)
-    k.arena.block({
-      size: vec(2 * r * Math.cos(PI / 8), 15.4, 2 * r * Math.sin(PI / 8)),
-      position: vec(CORE.x, LOW + 7.7, CORE.z),
-      rotation: vec(0, (PI / 4) * i, 0),
-      material: 'metal',
-      ...hidden,
-    });
+  // Ciało: ośmiokąty z czterech brył, w studni węższe jak żebra; pociski liczą się z siatki modelu.
+  for (const [r, y0, y1] of [
+    [3.3, LOW, LOW + 0.5],
+    [2.6, LOW + 0.5, -0.5],
+    [CORE.body, -0.5, 11],
+  ])
+    for (let i = 0; i < 4; i++)
+      k.arena.block({
+        size: vec(2 * r * Math.cos(PI / 8), y1 - y0, 2 * r * Math.sin(PI / 8)),
+        position: vec(CORE.x, (y0 + y1) / 2, CORE.z),
+        rotation: vec(0, (PI / 4) * i, 0),
+        material: 'metal',
+        ...hidden,
+      });
+  for (const sx of [-1, 1])
+    for (const sz of [-1, 1])
+      box(
+        k,
+        CORE.x + sx * 2.33,
+        LOW + 2.2,
+        CORE.z + sz * 2.33,
+        0.3,
+        3.4,
+        0.3,
+        'metal',
+        hidden,
+      );
   k.deco('run31_kerb', CORE.x, 0, CORE.z, 0);
   k.arena.qaIgnore(
     'overlap',
@@ -583,7 +637,7 @@ function core(k, m) {
     k.light(x, 2.1, z, c, 26, 10, {
       floorY: 0,
       visibleFrom: HALL_VIEW,
-      priority: z === 1 ? 1.5 : 4,
+      priority: z === 1 ? 1.5 : 3.5,
     });
   for (const s of [-1, 1])
     k.light(0, 7.6, CORE.z + s * 8.2, WARM, 88, 20, {
@@ -601,7 +655,10 @@ function gate(k, m) {
   m.put('off_office_planter', -2.9, 16.9, 0);
   m.put('run31_desk', 5.1, 19.6, 0);
   m.put('off_office_chair', 5.3, 18.5, -0.3);
-  m.put('run31_kiosk', -4.6, 19.2, 0.5);
+  solidParts(k, 'run31_kiosk', -4.6, 0, 19.2, 0.5, [
+    [-0.62, 0.62, 0, 1.15, -0.5, 0.5],
+    [-0.5, 0.5, 1.15, 2.36, -0.5, 0.1],
+  ]);
   m.against('gate', 'w', 21.8, 'run31_seats');
   m.against('gate', 'e', 22.6, 'off_office_planter');
   voice(k, m, 'gate', 'w', 18.6, 2.35, 0.9);
@@ -631,7 +688,7 @@ function row(k, m, axis, at, yaw, list) {
 function hall(k, m) {
   const flight = {
     material: DECK,
-    side: GRAPH,
+    side: WALL,
     nose: OCHRE,
     base: 0,
     rails: [-1, 1],
@@ -780,30 +837,20 @@ function hall(k, m) {
   // Koryta kablowe nad szafami.
   for (const x of [5.6, 8.6, 11.4]) k.deco('run31_tray', x, 3.12, -9.3, 0);
   for (const z of [7, 10, 12.4]) k.deco('run31_tray', 12.1, 3.12, z, Q);
-  m.sign('hall', 'w', 12.6, 2.95, 'run31_sign_ocen', 1.6, 0.6, '#ffffff', 0.05);
+  m.sign('hall', 'w', 9.5, 3.16, 'run31_sign_ocen', 1.6, 0.6, '#ffffff', 0.05);
   m.sign(
     'hall',
     'w',
-    -7.4,
-    2.95,
+    -4.5,
+    3.16,
     'run31_sign_serwis',
     1.6,
     0.6,
     '#ffffff',
     0.05,
   );
-  m.sign('hall', 'e', 11.6, 2.95, 'run31_sign_olej', 1.6, 0.6, '#ffffff', 0.05);
-  m.sign(
-    'hall',
-    'e',
-    -10.6,
-    2.95,
-    'run31_sign_prad',
-    1.6,
-    0.6,
-    '#ffffff',
-    0.05,
-  );
+  m.sign('hall', 'e', 9, 3.16, 'run31_sign_olej', 1.6, 0.6, '#ffffff', 0.05);
+  m.sign('hall', 'e', -8.5, 3.16, 'run31_sign_prad', 1.6, 0.6, '#ffffff', 0.05);
   lit(k, 'hall', 10.3, 2, 9.2, COLOR.amber, 16, 7.5, { priority: 2 });
   lit(k, 'hall', 7.6, 2.4, -7.5, COLOR.blue, 22, 8, { priority: 2 });
   lit(k, 'hall', -8.2, 2.3, -7.5, COLOR.violet, 18, 8, { priority: 2 });
@@ -859,6 +906,7 @@ function label(k, m) {
     }
   k.deco('run31_norm', -22, 3.58, 9, Q);
   m.put('off_office_printer', -22, 14.9, PI);
+  m.against('label', 'w', 14.86, 'run31_shelf');
   m.against('label', 'w', 9, 'run31_seats');
   m.art('label', 'n', -26.2, 2.05, 'run31_employee', 1.05, 1.4);
   m.art('label', 's', -18.4, 2.05, 'run31_welcome', 1.05, 1.4);
@@ -868,7 +916,7 @@ function label(k, m) {
   lit(k, 'label', -22, 2.2, 9, COLOR.amber, 10, 6);
   m.npc('cmdClerk', -24.4, 6.6, PI, undefined);
   m.npc('cmdClerk', -19.6, 11.4, 0, undefined);
-  m.npc('cmdClerk', -26.9, 14.8, 2.2, 'cowering');
+  m.npc('cmdClerk', -25, 15, 2.6, 'cowering');
   m.npc('cmdClerk', -17, 4.6, -1.2, 'cowering');
 }
 
@@ -898,9 +946,9 @@ function service(k, m) {
   m.against('service', 'e', -1.4, 'run31_shelf');
   m.against('service', 'e', -9, 'kz_tool_wall', { y: 0.4, collide: false });
   // Szafa na stole operacyjnym pośrodku i rusztowanie części.
-  m.put('run31_rack_open', -22.6, -5.4, 0.2);
+  m.put('run31_rack_open', -22.6, -5.4, 0);
   m.put('run31_cart', -21, -3.6, 0.7);
-  m.put('run31_rack_empty', -23.9, -5.7, 0.2);
+  m.put('run31_rack_empty', -23.9, -5.5, 0);
   // Wyspa regałów z częściami i skrzynie na wymianę.
   m.put('run31_shelf', -20.4, -8.55, 0);
   m.put('run31_shelf', -20.4, -9.05, PI);
@@ -938,7 +986,7 @@ function cool(k, m) {
   k.solid(R(18.3, 27.85, 0.15, 2.3), UP - 0.24, UP, DECK, { walkable: true });
   m.flight(vec(26.9, 0, 9.3), vec(26.9, UP, 2.3), 1.7, {
     material: DECK,
-    side: GRAPH,
+    side: WALL,
     nose: OCHRE,
     base: 0,
     rails: [-1],
@@ -957,11 +1005,11 @@ function cool(k, m) {
   voice(k, m, 'cool', 'e', 11.8, 2.6, 0.8);
   // Magistrala pod stropem.
   for (const x of [20, 24]) k.deco('trm_duct', x, 7.58, 8, 0);
-  const view = { x0: 12.5, x1: 31, z0: -3.5, z1: 19.5, y0: -1.6, y1: 14 };
+  const view = { x0: 13, x1: 31, z0: -1.5, z1: 19, y0: -1.6, y1: 14 };
   const L = (x, y, z, c, p, r, o) =>
     k.light(x, y, z, c, p, r, { floorY: 0, visibleFrom: view, ...o });
   L(22.4, 6.4, 6, COOL, 46, 14, { priority: 3 });
-  L(22.4, 1.6, 5.7, COLOR.green, 22, 7.5, { priority: 2 });
+  L(22.4, 1.6, 5.7, COLOR.green, 13, 7, { priority: 2 });
   L(21, 1.7, 10.4, COLOR.green, 16, 6.5);
   L(26, 2.6, 12.4, WARM, 16, 7.5);
   L(17.2, 2.6, 9, WARM, 12, 6);
@@ -1045,8 +1093,8 @@ function gallery(k, m) {
   m.sign(
     'gallery',
     's',
-    9.4,
-    2.95,
+    6.2,
+    3.18,
     'run31_sign_sterownia',
     1.7,
     0.64,
@@ -1056,8 +1104,8 @@ function gallery(k, m) {
   m.sign(
     'gallery',
     'w',
-    12.2,
-    2.95,
+    9,
+    3.18,
     'run31_sign_tasmy',
     1.7,
     0.64,
@@ -1067,8 +1115,8 @@ function gallery(k, m) {
   m.sign(
     'gallery',
     'w',
-    -8,
-    2.95,
+    -4.5,
+    3.18,
     'run31_sign_kawa',
     1.7,
     0.64,
@@ -1105,13 +1153,17 @@ function ops(k, m) {
   box(k, 0, UP + 0.17, 23.7, 6.6, 0.34, 0.3, GRAPH, still);
   m.against('ops', 'w', 20.6, 'run31_reader');
   m.against('ops', 'e', 20.6, 'run31_rack_net');
-  m.against('ops', 'e', 22.2, 'run31_shelf');
+  m.against('ops', 'e', 22.86, 'run31_shelf');
   m.against('ops', 'w', 22.8, 'kz_plant');
   m.art('ops', 's', -5.4, 2, 'run31_rules', 1.05, 1.4);
   m.art('ops', 's', 5.4, 2, 'run31_plan', 1.6, 1.2);
   voice(k, m, 'ops', 'n', 0, 3.28, 0.62);
-  lamp(k, 'ops', -4, 19.8, Q, COOL, 24, 9.5);
-  lamp(k, 'ops', 4, 19.8, Q, COOL, 24, 9.5);
+  lamp(k, 'ops', -4, 19.8, Q, COOL, 24, 9.5, {
+    priority: 7,
+  });
+  lamp(k, 'ops', 4, 19.8, Q, COOL, 24, 9.5, {
+    priority: 7,
+  });
   lit(k, 'ops', 0, 1.9, 22.4, COLOR.violet, 14, 6.5);
   m.npc('cmdOperator', -1.4, 19.2, PI, undefined, UP);
   m.npc('cmdOfficer', 6.6, 23, -2.2, 'cowering', UP);
@@ -1139,7 +1191,7 @@ function tapes(k, m) {
   });
   m.against('tapes', 's', -26, 'run31_rcase', { gap: 0.1 });
   m.art('tapes', 's', -23.8, 1.9, 'run31_resonants', 1.6, 1.2, { gap: 0.05 });
-  lit(k, 'tapes', -25.8, 2, 14.5, COLOR.violet, 14, 5);
+  lit(k, 'tapes', -25.8, 2.4, 14.4, WARM, 9, 5);
   m.against('tapes', 's', -19.4, 'run31_reader');
   m.against('tapes', 's', -17.4, 'run31_shelf');
   m.put('run31_cart', -21.4, 10.6, 0.4, y);
@@ -1333,6 +1385,9 @@ function terrace(k, m) {
     put(UP + 0.94, 0.08, 0.38, OCHRE);
     m.edge(axis, at, a, b, UP + 0.98, SKY);
   };
+  // Z wież i poręczy nie wchodzi się na dachy.
+  m.edge('z', 16, -14.15, 0, TOP - 0.05, SKY);
+  m.edge('x', 0, 16, 28.15, TOP - 0.05, SKY);
   parapet('z', 28, -14.15, -0.2);
   parapet('x', -14, 18.4, 27.84);
   const at = (model, x, z, yaw = 0) => m.put(model, x, z, yaw, UP);
@@ -1390,6 +1445,7 @@ function yard(k, m) {
     if (!y0) box(k, (a + b) / 2, 0.4, -25.97, b - a, 0.8, 0.1, CONC, still);
   }
   m.edge('x', -26.15, -28, 28, 6, SKY);
+  m.edge('x', -14.1, -28.15, 16, TOP - 0.05, SKY);
   for (const s of [-1, 1]) {
     k.solid(
       R(Math.min(s * 28, s * 32), Math.max(s * 28, s * 32), -26, -14.16),
@@ -1424,7 +1480,7 @@ function yard(k, m) {
   m.put('run31_crate', 4.6, -16.9, -0.1);
   m.put('run31_crate', 3.9, -23.6, 0.1);
   m.put('trm_crate_long', -4.4, -19, Q);
-  m.put('wh_forklift', -5.4, -23.2, 0.35);
+  m.put('wh_forklift', -5.4, -23.4, 0);
   m.put('city_highway_barrier', -15.4, -20.6, 0.1);
   m.put('city_highway_barrier', -21.6, -18, Q);
   m.put('run31_rack_empty', -25.6, -15.2, 0);
@@ -1450,7 +1506,16 @@ function yard(k, m) {
     [13.1, -18, WARM],
     [24.6, -20.6, COLOR.violet],
   ]) {
-    m.put('city_street_lamp', x, z, z < -20 ? 0 : PI, 0, 0.85);
+    solidParts(
+      k,
+      'city_street_lamp',
+      x,
+      0,
+      z,
+      z < -20 ? 0 : PI,
+      [[-0.18, 0.18, 0, 4.4, -0.18, 0.18]],
+      0.85,
+    );
     out(k, 'yard', x, 3.4, z, c, 28, 12);
   }
   k.fx('steam', 8, 2.9, -21.4, 0.8);

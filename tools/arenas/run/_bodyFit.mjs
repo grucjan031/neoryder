@@ -38,7 +38,7 @@ const LOOSE = new Set(
   run30_coal run30_samovar run30_screen run30_barber_chair run30_tub run30_urn run30_reception run30_chimney run30_washer
   run30_hotpool run30_basin run30_vanity run30_masseur run30_stoker run30_exchanger run30_bike_charger run30_price_board run30_shelter run30_skylight
   run31_desk run31_scanner run31_kiosk run31_askdesk_a run31_askdesk_b run31_askdesk_c run31_opsdesk run31_seats run31_workbench run31_tower
-  run31_shredder run31_pump run31_exchanger run31_transformer run31_coffee run31_reader run31_cart run31_fuel run31_pipes run31_tank_open run31_tank run31_aisle_1`.split(/\s+/),
+  run31_shredder run31_pump run31_exchanger run31_transformer run31_coffee run31_reader run31_cart run31_fuel run31_pipes run31_tank_open run31_tank run31_aisle_1 run31_rack_open`.split(/\s+/),
 );
 
 /** Duże modele z własną siatką pocisków: ich ukryte bryły zatrzymują tylko ciała. */
