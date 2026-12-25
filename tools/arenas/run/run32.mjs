@@ -66,8 +66,8 @@ export default function generate() {
   ])
     k.arena.floorSpawn(vec(x, y, z));
   k.hazards.push(
-    { id: 'media-gas', kind: 'explosive_barrel', position: vec(21.6, 0, -6.6) },
-    { id: 'dock-gas', kind: 'explosive_barrel', position: vec(12.4, 0, -22.4) },
+    { id: 'media-gas', kind: 'explosive_barrel', position: vec(23.4, 0, -6.6) },
+    { id: 'dock-gas', kind: 'explosive_barrel', position: vec(11.2, 0, -22.9) },
     {
       id: 'drain-gas',
       kind: 'explosive_barrel',
@@ -76,7 +76,7 @@ export default function generate() {
     {
       id: 'crystal-gas',
       kind: 'explosive_barrel',
-      position: vec(-20.6, 0, 16.6),
+      position: vec(-19.4, 0, 16.2),
     },
   );
   k.finish({
