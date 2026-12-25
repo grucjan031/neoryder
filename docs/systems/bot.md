@@ -56,10 +56,14 @@ Bez `--threat` każdy poziom gra na zagrożeniu z `threatByLevel`. Ten sam seed 
 
 |                                    | Średni          | Dobry           |
 | ---------------------------------- | --------------- | --------------- |
-| Reakcja / błąd celowania           | 0,30 s / 2,4°   | 0,20 s / 1,1°   |
+| Reakcja / błąd celowania           | 0,30 s / 1,7°   | 0,20 s / 0,9°   |
 | Parowanie, unik, wyjście ze strefy | 35% / 45% / 65% | 75% / 80% / 92% |
-| Strzały w głowę                    | 12%             | 40%             |
+| Strzały w głowę                    | 18%             | 40%             |
 | Reakcja na zapowiedź spoza kadru   | +0,35 s         | +0,12 s         |
+
+Błąd celowania ustawiono tak, żeby średni bot trafiał z karabinu ok. jedną trzecią strzałów. Dobry bot wybiera pokoje elitarne dopiero od 10. poziomu.
+
+`--rooms run7` gra wszystkie walki na jednej mapie, a `--bosses boss1,…,boss6` podstawia bossa na końcu runu; obie opcje zmieniają pule tylko w pomiarze.
 
 Bot widzi tylko wrogów z wolną linią wzroku, słyszy zapowiedzi i zna strefy na ziemi, a bez kontaktu idzie za wskazaniem minimapy. Chowa się przy niskim zdrowiu, leczy się spellem, używa perków z zestawu i bierze implanty pasujące do ścieżki.
 
@@ -68,7 +72,7 @@ Bot widzi tylko wrogów z wolną linią wzroku, słyszy zapowiedzi i zna strefy 
 - Nie planuje: nie wabi wrogów w wąskie przejścia, nie wybiera kolejności celów pod fale ani nie oszczędza spelli na elitę. Człowiek zagra lepiej tam, gdzie liczy się plan.
 - Ostrzem utrzymuje kontakt lepiej niż człowiek: zawsze zna dystans i nie gubi celu po odrzucie. Wyniki ostrza są zawyżone, najbardziej na bossach.
 - Bronią palną gra gorzej niż człowiek: strzela dopiero, gdy celownik leży na celu, nie kontroluje odrzutu serią i rzadko zmienia broń z powodu ciepła. Wyniki Strzelca są zaniżone.
-- Nie używa elementów interaktywnych pokoi, gadżetów, egzekucji ani drużyny sojuszników.
+- Nie używa elementów interaktywnych pokoi, gadżetów ani drużyny sojuszników, a egzekucje wykonuje tylko przy okazji zwykłych cięć.
 - Zestaw postaci to jeden sensowny build na ścieżkę, nie najlepszy możliwy.
 - Nie ocenia czytelności, strachu ani zmęczenia. Mówi, ile gracz ma pracy i kiedy ginie, a nie czy to przyjemne.
 
