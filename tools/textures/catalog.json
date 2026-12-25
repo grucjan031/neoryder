@@ -8129,5 +8129,25 @@
     "subject": "Hologram: układ KA-7",
     "prompt": "Proceduralne: tools/textures/run32.py",
     "set": "run32"
+  },
+  {
+    "id": "run32_lane",
+    "category": "decals",
+    "width": 1024,
+    "height": 256,
+    "description": "Pas marszruty na podłodze: strzałki i płytka",
+    "subject": "Pas marszruty na podłodze: strzałki i płytka",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_steps",
+    "category": "decals",
+    "width": 256,
+    "height": 2560,
+    "description": "Numery etapów linii na podłogę, dziesięć pól",
+    "subject": "Numery etapów linii na podłogę, dziesięć pól",
+    "prompt": "Proceduralne: tools/textures/run32.py",
+    "set": "run32"
   }
 ]

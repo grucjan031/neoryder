@@ -761,6 +761,50 @@ def big_sign():
     return neon(1536, 512, draw)
 
 
+def floor_lane():
+    """Pas marszruty „za pojemnikami”: dwie linie, strzałki w stronę +X, przetarta farba."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (1024, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for y in (14, 226):
+        d.rectangle((0, y, 1024, y+16), fill=HONEY)
+    for x in (150, 662):
+        d.polygon([(x, 70), (x+58, 70), (x+116, 128), (x+58, 186), (x, 186), (x+58, 128)], fill=HONEY)
+    wafer_x = 420
+    d.ellipse((wafer_x-44, 84, wafer_x+44, 172), outline=HONEY, width=9)
+    for q in (-20, 0, 20):
+        d.line((wafer_x-34, 128+q, wafer_x+34, 128+q), fill=HONEY, width=5)
+        d.line((wafer_x+q, 94, wafer_x+q, 162), fill=HONEY, width=5)
+    return worn(im, 7)
+
+
+def floor_marks():
+    """Numery etapów na podłogę: dziesięć pól jedno pod drugim, wybiera je `textureBand`."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (256, 2560), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i in range(10):
+        y = i*256
+        d.ellipse((10, y+10, 246, y+246), fill=HONEY)
+        d.ellipse((26, y+26, 230, y+230), outline=COAL, width=7)
+        d.text((128, y+134), str(i+1), font=font(150 if i < 9 else 122), fill=COAL, anchor="mm")
+    return worn(im, 11)
+
+
+def worn(im, seed):
+    """Zdarta farba: przerzedzony kanał alfa."""
+    import numpy as np
+    from PIL import Image, ImageChops
+    rng = np.random.default_rng(seed)
+    w, h = im.size
+    soft = Image.fromarray((rng.random((h//16+1, w//16+1))*255).astype("uint8")).resize((w, h), 3)
+    fine = Image.fromarray((rng.random((h//3+1, w//3+1))*255).astype("uint8")).resize((w, h), 3)
+    a = np.asarray(soft, float)*.65+np.asarray(fine, float)*.35
+    mask = np.clip(262-(a-182)*7, 90, 255).astype("uint8")
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), Image.fromarray(mask)))
+    return im
+
+
 def i_fan(d, x, y, c):
     for k in range(4):
         a = pi*k/2+.4
@@ -811,6 +855,8 @@ def jobs():
     out.update({f"signs/{k}": v for k, v in SIGNS.items()})
     out["screens/screen_run32"] = screen_atlas, "Ekrany fabryki chipów"
     out["labels/label_run32"] = label_atlas, "Naklejki, płytki i laminaty fabryki chipów"
+    out["decals/run32_lane"] = floor_lane, "Pas marszruty na podłodze: strzałki i płytka"
+    out["decals/run32_steps"] = floor_marks, "Numery etapów linii na podłogę, dziesięć pól"
     out["holo/run32_holo_chip"] = holo_chip, "Hologram: układ KA-7"
     return out
 

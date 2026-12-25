@@ -8458,5 +8458,25 @@
     "dominantColor": "#023702",
     "description": "Hologram: układ KA-7",
     "bytes": 24852
+  },
+  {
+    "id": "run32_lane",
+    "category": "decals",
+    "path": "decals/run32_lane.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#da9b35",
+    "description": "Pas marszruty na podłodze: strzałki i płytka",
+    "bytes": 13678
+  },
+  {
+    "id": "run32_steps",
+    "category": "decals",
+    "path": "decals/run32_steps.webp",
+    "width": 256,
+    "height": 2560,
+    "dominantColor": "#da9b35",
+    "description": "Numery etapów linii na podłogę, dziesięć pól",
+    "bytes": 128416
   }
 ]
