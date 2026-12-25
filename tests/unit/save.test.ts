@@ -741,6 +741,7 @@ describe('settings', () => {
         toggleBlock: false,
       },
       autoReplay: true,
+      autoResolution: true,
       mouseSensitivity: 1,
       fov: 90,
       masterVolume: 1,

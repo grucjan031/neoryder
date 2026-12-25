@@ -30,13 +30,24 @@ const liteQuality = Object.freeze({
   particleDensity: 0,
 });
 
+// Skala automatycznej rozdzielczości: mnoży pixelRatio profilu, szerokość tuszu idzie za nią.
+let resolutionScale = 1;
+
+export function getResolutionScale(): number {
+  return resolutionScale;
+}
+
+export function setResolutionScale(scale: number): void {
+  resolutionScale = scale;
+}
+
 /** Motywy zachowują własne wartości; render odczytuje ograniczenia osobno. */
 export function applyQuality(profile: Quality, targets?: QualityTargets): void {
   active = profile;
   if (!targets) return;
   const quality = getQuality();
   targets.renderer.setPixelRatio(
-    quality.pixelRatio || targets.devicePixelRatio,
+    (quality.pixelRatio || targets.devicePixelRatio) * resolutionScale,
   );
   targets.renderer.shadowMap.enabled = quality.shadows > 0;
   targets.pipeline.setSize(targets.width, targets.height);

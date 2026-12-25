@@ -119,6 +119,7 @@ export class BloodPoolView {
     this.mesh.frustumCulled = false;
     this.mesh.receiveShadow = false;
     this.mesh.count = 0;
+    this.mesh.visible = false;
   }
 
   render(pools: readonly BloodPool[]): void {
@@ -140,6 +141,7 @@ export class BloodPoolView {
       this.mesh.setMatrixAt(visible++, this.matrix);
     }
     this.mesh.count = visible;
+    this.mesh.visible = visible > 0;
     this.mesh.instanceMatrix.needsUpdate = true;
   }
 

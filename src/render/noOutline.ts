@@ -1,5 +1,6 @@
 import { AdditiveBlending } from 'three';
-import type { Material, Object3D, Scene } from 'three';
+import type { Material, Object3D } from 'three';
+import { eachVisible } from './frameScene';
 
 /**
  * Obiekty bez konturu nie trafiają do przebiegu normalnych/głębi:
@@ -20,12 +21,15 @@ const glowLike = (material: Material): boolean =>
   (material.transparent &&
     (material.blending === AdditiveBlending || !material.depthWrite));
 
-/** Czy między `hideNoOutline` a przywróceniem ukryte jest listowie. */
-export const foliageHidden = (): boolean =>
-  hidden.some(
-    (object) =>
-      (object as { material?: Material }).material?.userData?.foliage === true,
-  );
+/** Czy wśród widocznych obiektów jest listowie (ukrywane w przebiegu normalnych). */
+export function hasFoliage(objects: readonly Object3D[]): boolean {
+  let found = false;
+  eachVisible(objects, (object) => {
+    found ||=
+      (object as { material?: Material }).material?.userData?.foliage === true;
+  });
+  return found;
+}
 
 export function skipsOutline(object: Object3D): boolean {
   if (object.userData.noOutline === true) return true;
@@ -36,9 +40,13 @@ export function skipsOutline(object: Object3D): boolean {
     : glowLike(material);
 }
 
-export function hideNoOutline(scene: Scene): () => void {
+/** `objects`: lista obiektów klatki; bez niej całe drzewo pod `root`. */
+export function hideNoOutline(
+  root: Object3D,
+  objects: readonly Object3D[] = root.children,
+): () => void {
   hidden.length = 0;
-  scene.traverseVisible((object) => {
+  eachVisible(objects, (object) => {
     if (skipsOutline(object)) hidden.push(object);
   });
   for (const object of hidden) object.visible = false;

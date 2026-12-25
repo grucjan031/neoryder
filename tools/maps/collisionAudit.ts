@@ -13,6 +13,7 @@ import { FusionReactor } from '../../src/render/fusionReactor';
 import { moverHalf } from '../../src/world/mechanismSchema';
 import { quatFromEuler } from '../../src/world/propPhysics';
 import { contains, orientedBox } from '../../src/world/mapAuditGeometry';
+import { shuttlePosition } from '../../src/world/shuttles';
 import type { RoomDefinition } from '../../src/world/roomSchema';
 
 type P = { x: number; y: number; z: number };
@@ -140,6 +141,31 @@ export function auditCollisions(
           piece.position.z,
         ),
         'reflektor',
+      );
+    // Bryły ruchome z kolizją: pierścień obrotowy w dowolnym kącie, wózek szyny na starcie.
+    else if (piece.kind === 'spinner' && piece.blocksBullets)
+      add(
+        mesh(piece.model, piece.scale)?.setTranslation(
+          piece.position.x,
+          piece.position.y,
+          piece.position.z,
+        ),
+        `spinner ${piece.model}`,
+      );
+    else if (piece.kind === 'shuttle') {
+      const at = shuttlePosition(piece, 0);
+      add(
+        mesh(piece.model, piece.scale)
+          ?.setTranslation(at.x, at.y, at.z)
+          .setRotation(quatFromEuler({ x: 0, y: piece.yaw ?? 0, z: 0 })),
+        `shuttle ${piece.model}`,
+      );
+    } else if (piece.kind === 'voiceScreen')
+      add(
+        ColliderDesc.cuboid(piece.size.w / 2, piece.size.h / 2, 0.02)
+          .setTranslation(piece.position.x, piece.position.y, piece.position.z)
+          .setRotation(quatFromEuler({ x: 0, y: piece.yaw, z: 0 })),
+        'voiceScreen',
       );
   for (const h of room.hazards ?? [])
     if (h.kind === 'explosive_barrel')

@@ -51,6 +51,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyStyle, getMaterial } from '../render/materials';
 import { mergeRigidParts, mergeStaticSiblings } from './rigidMerge';
 import type { Enemy } from './types';
+import { refreshSkeleton } from '../render/frameScene';
 import { LindView } from '../render/lindView';
 import { ParagonView } from '../render/paragonView';
 import { Boss } from './boss';
@@ -226,6 +227,30 @@ const templates = new Map<string, Promise<Object3D | null>>();
 const defaultModel = (kind: string): string =>
   rifleman({ kind }) ? 'enemy_gunner' : 'enemy_trooper';
 /** Wczytuje i stylizuje model GLB wroga (cache po nazwie); null przy błędzie. */
+/** Pył i iskry spod powalonego wroga. */
+export function landingSparks(
+  count: number,
+): Points<PointsGeometry, PointsMaterial> {
+  const k = tuning.vfx.enemyKnockdown;
+  const geometry = new PointsGeometry();
+  geometry.setAttribute(
+    'position',
+    new BufferAttribute(new Float32Array(count * 3), 3),
+  );
+  const material = new PointsMaterial({
+    color: k.sparkColor,
+    size: k.sparkSize,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    toneMapped: false,
+  });
+  const sparks = new Points(geometry, material);
+  sparks.frustumCulled = false;
+  sparks.userData.noOutline = true;
+  return sparks;
+}
+
 export function loadEnemyModel(name: string): Promise<Object3D | null> {
   const cached = templates.get(name);
   if (cached) return cached;
@@ -1147,22 +1172,7 @@ export class EnemyView {
         this.sparks.geometry.dispose();
         this.sparks.material.dispose();
       }
-      const geometry = new PointsGeometry();
-      geometry.setAttribute(
-        'position',
-        new BufferAttribute(new Float32Array(count * 3), 3),
-      );
-      const material = new PointsMaterial({
-        color: k.sparkColor,
-        size: k.sparkSize,
-        transparent: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-        toneMapped: false,
-      });
-      this.sparks = new Points(geometry, material);
-      this.sparks.frustumCulled = false;
-      this.sparks.userData.noOutline = true;
+      this.sparks = landingSparks(count);
       this.root.add(this.sparks);
       this.sparkVelocity = new Array<number>(count * 3).fill(0);
       this.sparkSeeded = false;
@@ -1427,7 +1437,7 @@ export class EnemyView {
     this.shieldHeadClearance?.update();
     this.shieldBodyClearance?.update();
     // Renderer zbiera listę obiektów przed onBeforeRender; odśwież też jego macierze skina.
-    for (const skin of this.skins) skin.skeleton.update();
+    for (const skin of this.skins) refreshSkeleton(skin.skeleton);
   }
 
   dispose(): void {

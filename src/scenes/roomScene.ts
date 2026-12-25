@@ -1,4 +1,5 @@
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
+import { ShuttleBlockers } from '../world/shuttles';
 import {
   addBlockVisual,
   blockCollider,
@@ -96,10 +97,12 @@ import { GrabPuzzleView } from '../render/grabPuzzleView';
 import { PuzzleHud } from '../ui/puzzleHud';
 import { puzzleText } from '../ui/puzzleText';
 import { CityDressing } from '../render/city/dressing';
+import { bindModelVoice } from '../render/city/modelVoice';
 import { cloneCityModel, loadDecor } from '../render/cityModels';
 import {
   batchInstancedTemplate,
   batchStaticGeometry,
+  freezeStatic,
   partitionByTriangles,
 } from '../render/staticBatch';
 import { FppViewModel } from '../render/fppViewModel';
@@ -166,6 +169,10 @@ import { Boss } from '../enemies/boss';
 import { EnemyManager, type SpawnOptions } from '../enemies/manager';
 import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
+import { enemyWarmUp } from '../enemies/enemyWarmUp';
+import { renderWarmUpActive } from '../render/renderWarmUp';
+import { WarmShow } from '../render/warmShow';
+import { releaseTextureMemory } from '../render/surfaceTextures';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import {
@@ -287,6 +294,8 @@ export interface RoomSceneOptions {
   manualEncounter?: boolean;
   hideCredits?: boolean;
   loadModels?: boolean;
+  /** Wrogowie spoza fal pokoju (spotkania misji), których modele ma objąć rozgrzewka. */
+  expectedEnemies?: readonly string[];
   /** Ekran śmierci ma przycisk „Jeszcze raz” (sceny testowe zagadki; w runie śmierć kończy bieg). */
   retry?: boolean;
   implantDefinitions?: ReadonlyMap<string, ImplantDefinition>;
@@ -383,6 +392,7 @@ export class RoomScene implements Scene {
   private readonly lights = createStyleLights();
   private atmosphere?: SceneAtmosphere;
   private dressing?: CityDressing;
+  private shuttles?: ShuttleBlockers;
   private simulationVoid?: SimulationVoid;
   private risers?: RiserField;
   private simulationBossHp = NaN;
@@ -560,6 +570,8 @@ export class RoomScene implements Scene {
         ?.panoramaEnabled === false,
       this.layout.panoramaDropM,
     );
+    // Pętla runu rysuje także za ekranem ładowania: niescalone części modeli nie mają trafiać na kartę.
+    this.root.visible = false;
     three.add(this.root);
     this.root.add(this.lights);
     if (this.layout.broadcast) {
@@ -645,14 +657,16 @@ export class RoomScene implements Scene {
       this.layout.signs,
       bodyOnly,
     );
+    this.shuttles = new ShuttleBlockers(this.world, this.layout.setPieces);
     this.pendingScatter = scatterDecor;
     if (this.disposed) return;
-    if (this.staticWorld)
+    if (this.staticWorld) {
       batchStaticGeometry(this.staticWorld, this.geometries, {
         cellSize: this.layout.arena!.batchCellM,
         triangleBudget: ctx.tuning.arena.batchTriangleBudget,
       });
-    else
+      freezeStatic(this.staticWorld);
+    } else
       batchStaticGeometry(decor, this.geometries, {
         cellSize: this.options.staticCellSize,
         triangleBudget: this.options.staticTriangleBudget,
@@ -1259,11 +1273,20 @@ export class RoomScene implements Scene {
         weaponModelOf(id),
       tuning: ctx.tuning,
     });
+    if (this.loadModels && renderWarmUpActive())
+      this.root.add(
+        await enemyWarmUp([
+          ...this.waves.waves.flatMap((w) => w.groups.map((g) => g.enemy)),
+          ...(this.layout.bossEnemy ? [this.layout.bossEnemy] : []),
+          ...(this.options.expectedEnemies ?? []),
+        ]),
+      );
     await Promise.all([
       this.fppView.load(this.loadModels),
       this.spellFx.load(this.powers.all),
     ]);
     if (this.powers.barrier) this.barrierView.prepare();
+    this.lightningView.prepare(this.powers.all);
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -1301,6 +1324,12 @@ export class RoomScene implements Scene {
       ctx.bus,
       ctx.rng.fork('waves'),
     );
+    if (this.dressing?.voiced)
+      this.off.push(
+        ...bindModelVoice(ctx.bus, playerId, (topic) =>
+          this.dressing?.say(topic),
+        ),
+      );
     this.off.push(
       ctx.bus.on('wave_cleared', ({ wave }) => {
         // Po fali wracają sojusznicy, którzy nie doczekali podniesienia.
@@ -1503,6 +1532,16 @@ export class RoomScene implements Scene {
     if (this.manualEncounter) this.director.stop();
     if (this.health.dead) this.onPlayerDied();
     this.render(1, 0);
+    for (const fx of [
+      this.hazardView?.root,
+      this.bossFx?.root,
+      this.perks.fxRoot,
+      this.lightningView.root,
+      this.debrisView.root,
+      this.bloodView?.mesh,
+    ])
+      if (fx) new WarmShow().show(fx);
+    this.root.visible = true;
     this.initDone = true;
   }
 
@@ -2425,6 +2464,7 @@ export class RoomScene implements Scene {
 
   step(dt: number, input: InputSnapshot, wind?: PlayerWind): void {
     this.dressing?.step(dt);
+    this.shuttles?.step(dt);
     this.previous = this.player.getState();
     if (this.state === 'dead') {
       this.civilians?.step(dt, null);
@@ -2859,13 +2899,12 @@ export class RoomScene implements Scene {
       }
       view.render(civilian, alpha);
     });
-    const pools = this.civilians?.bloodPools();
-    if (pools?.length) {
+    if (this.civilians) {
       if (!this.bloodView) {
         this.bloodView = new BloodPoolView(this.ctx.tuning.civilians.blood);
         this.root.add(this.bloodView.mesh);
       }
-      this.bloodView.render(pools);
+      this.bloodView.render(this.civilians.bloodPools());
     }
     for (const view of this.elevatorViews)
       view.render(alpha, this.focusedButton);
@@ -4434,6 +4473,7 @@ export class RoomScene implements Scene {
     this.inmateView?.dispose();
     if (this.disposed) return;
     this.disposed = true;
+    releaseTextureMemory();
     try {
       this.disposeParts();
     } catch (error) {

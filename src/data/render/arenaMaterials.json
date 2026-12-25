@@ -3428,5 +3428,145 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "run31_floor": {
+    "texture": "run31_floor",
+    "scale": 0.42,
+    "tint": "#8d959b",
+    "albedo": 1.0,
+    "roughness": 0.45,
+    "metalness": 0.15,
+    "bump": 0.25,
+    "wetness": 0.12
+  },
+  "run31_concrete": {
+    "texture": "run31_concrete",
+    "scale": 0.25,
+    "tint": "#9a968c",
+    "albedo": 1.0,
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0.05
+  },
+  "run31_wall": {
+    "texture": "run31_wall",
+    "scale": 0.25,
+    "tint": "#a4a695",
+    "albedo": 1.0,
+    "roughness": 0.6,
+    "metalness": 0.05,
+    "bump": 0.25,
+    "wetness": 0.05
+  },
+  "run31_office": {
+    "texture": "run31_office",
+    "scale": 0.25,
+    "tint": "#ab9f86",
+    "albedo": 1.0,
+    "roughness": 0.75,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0.03
+  },
+  "run31_carpet": {
+    "texture": "run31_carpet",
+    "scale": 0.3,
+    "tint": "#3a3566",
+    "albedo": 1.15,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "run31_lino": {
+    "texture": "run31_lino",
+    "scale": 0.35,
+    "tint": "#8f8a5e",
+    "albedo": 1.0,
+    "roughness": 0.45,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0.25
+  },
+  "run31_ceiling": {
+    "texture": "run31_ceiling",
+    "scale": 0.3,
+    "tint": "#4d566e",
+    "albedo": 1.0,
+    "roughness": 0.8,
+    "metalness": 0.1,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "run31_deck": {
+    "texture": "run31_deck",
+    "scale": 0.5,
+    "tint": "#5a6680",
+    "albedo": 1.05,
+    "roughness": 0.45,
+    "metalness": 0.4,
+    "bump": 0.35,
+    "wetness": 0.1
+  },
+  "run31_sage": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#6f9a86",
+    "roughness": 0.55,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run31_graphite": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#343b4e",
+    "roughness": 0.5,
+    "metalness": 0.25,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run31_ivory": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#cfd0c4",
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run31_plum": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#5b4a8c",
+    "roughness": 0.6,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run31_ochre": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#c08a2e",
+    "roughness": 0.55,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run31_royal": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3558b8",
+    "roughness": 0.55,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
   }
 }

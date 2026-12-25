@@ -34,7 +34,10 @@ import { Searchlight } from './searchlight';
 import { DepartureBoard } from './departureBoard';
 import { LightShaft } from './lightShaft';
 import { Mirror } from './mirror';
+import { Shuttle } from './shuttle';
 import { Spinner } from './spinner';
+import { VoiceScreens } from './voiceScreen';
+import type { VoiceTopic } from './modelVoice';
 import { WaterSurface } from './waterSurface';
 import { loadSettings } from '../../core/save';
 
@@ -99,6 +102,9 @@ export class CityDressing {
   private readonly metroPieces: (
     DepartureBoard | LightShaft | WaterSurface | Searchlight | Spinner | Mirror
   )[] = [];
+  private readonly shuttles: Shuttle[] = [];
+  private readonly voice?: VoiceScreens;
+  private worldTimeS = 0;
   private renderTimeS = 0;
   private readonly signs?: SignRenderer;
   private readonly lights?: CityLights;
@@ -135,7 +141,11 @@ export class CityDressing {
         const reactor = new FusionReactor(def);
         this.reactors.push(reactor);
         roots.push(reactor.root);
-      } else {
+      } else if (def.kind === 'shuttle') {
+        const shuttle = new Shuttle(def);
+        this.shuttles.push(shuttle);
+        roots.push(shuttle.root);
+      } else if (def.kind !== 'voiceScreen') {
         const piece =
           def.kind === 'departureBoard'
             ? new DepartureBoard(def)
@@ -151,6 +161,13 @@ export class CityDressing {
         this.metroPieces.push(piece);
         roots.push(piece.root);
       }
+    }
+    const screens = (layout.setPieces ?? []).filter(
+      (def) => def.kind === 'voiceScreen',
+    );
+    if (screens.length) {
+      this.voice = new VoiceScreens(screens, `${seed}:voice`);
+      roots.push(this.voice.root);
     }
     if (this.reactors.length)
       audio?.setFusionReactors?.(
@@ -315,19 +332,34 @@ export class CityDressing {
       this.ambient ||
       this.weather ||
       this.metroPieces.length ||
+      this.shuttles.length ||
+      this.voice ||
       this.reactors.length
     );
   }
 
   /** Czas świata z kroku symulacji. */
   step(dt: number): void {
-    if (dt > 0) this.worldDt += dt;
+    if (dt <= 0) return;
+    this.worldDt += dt;
+    this.worldTimeS += dt;
+  }
+
+  /** Model językowy mapy komentuje zdarzenie walki; bez ekranów `voiceScreen` nic nie robi. */
+  say(topic: VoiceTopic): void {
+    this.voice?.voice.say(topic);
+  }
+
+  get voiced(): boolean {
+    return !!this.voice;
   }
 
   render(frameDt: number, camera: Camera | undefined): void {
     if (this.disposed) return;
     this.renderTimeS += Math.max(0, frameDt);
     for (const piece of this.metroPieces) piece.update(this.renderTimeS);
+    for (const shuttle of this.shuttles) shuttle.update(this.worldTimeS);
+    this.voice?.update(Math.max(0, frameDt));
     if (this.reactors.length) {
       const flashes = loadSettings().flashes;
       for (const reactor of this.reactors)
@@ -376,6 +408,8 @@ export class CityDressing {
     if (this.disposed) return;
     this.disposed = true;
     for (const piece of this.metroPieces) piece.dispose();
+    for (const shuttle of this.shuttles) shuttle.dispose();
+    this.voice?.dispose();
     for (const reactor of this.reactors) reactor.dispose();
     if (this.reactors.length) this.audio?.setFusionReactors?.(null);
     this.signs?.dispose();

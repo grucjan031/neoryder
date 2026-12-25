@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { Matrix4, PerspectiveCamera, Vector3 } from 'three';
+import type { GlowQuads } from '../../src/render/city/glowQuads';
 import type { BufferGeometry, InstancedMesh, ShaderMaterial } from 'three';
 import { tuning } from '../../src/core/tuning';
 import {
@@ -111,13 +112,14 @@ describe('ważność świateł miasta', () => {
 
   it('plama światła leży na podłodze światła (areny wielopoziomowe), inaczej na podłodze sceny', () => {
     const lights = new CityLights([{ ...def(-3), floorY: -14 }, def(-6)], 0);
-    const spots = lights.root.children.filter(
-      (child) => !('isPointLight' in child),
-    );
-    expect(spots.map((spot) => spot.position.y)).toEqual([
-      -14 + tuning.city.surfaceOffsetM,
-      tuning.city.surfaceOffsetM,
-    ]);
+    const spots = lights.root.getObjectByName('city-light-spots') as GlowQuads;
+    const matrix = new Matrix4();
+    const height = (i: number) => {
+      spots.getMatrixAt(i, matrix);
+      return matrix.elements[13];
+    };
+    expect(height(0)).toBeCloseTo(-14 + tuning.city.surfaceOffsetM);
+    expect(height(1)).toBeCloseTo(tuning.city.surfaceOffsetM);
     lights.dispose();
   });
 });

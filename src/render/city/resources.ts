@@ -9,6 +9,7 @@ import {
   TextureLoader,
 } from 'three';
 import type { BufferGeometry, Material, Texture } from 'three';
+import { trackTexture } from '../surfaceTextures';
 
 export type TextureLoad = (
   url: string,
@@ -28,7 +29,22 @@ export class CityTextures {
         fail();
         return;
       }
-      new TextureLoader().load(url, ok, undefined, fail);
+      trackTexture(
+        new Promise((resolve) => {
+          new TextureLoader().load(
+            url,
+            (texture) => {
+              ok(texture);
+              resolve();
+            },
+            undefined,
+            () => {
+              fail();
+              resolve();
+            },
+          );
+        }),
+      );
     },
   ) {}
 

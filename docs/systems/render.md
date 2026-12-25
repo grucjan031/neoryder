@@ -377,6 +377,20 @@ Warstwa `src/render/` nie uczestniczy w symulacji. Materiały i obrys służą s
 identyfikacji roli obiektu: białe otoczenie, czerwone zagrożenia, czarne rekwizyty,
 cyan dla gracza i magenta dla Rezonansu.
 
+## Automatyczna rozdzielczość
+
+`AutoResolution` (`src/render/autoResolution.ts`, liczby w `tuning.autoResolution`) dobiera skalę obrazu 3D od 1 do 0,5.
+Interfejs HTML zostaje w pełnej rozdzielczości. Co sekundę liczy średnią klatek bez najdłuższej dziesiątej części:
+
+- powyżej budżetu 60 kl./s (z zapasem 12%) schodzi o jeden lub dwa stopnie po 0,1,
+- gdy dwa kolejne obniżenia nie skróciły klatki, ogranicza procesor albo monitor: skala wraca i przez 45 s nie jest ruszana,
+- po 8 s płynnej gry podnosi o stopień; po nieudanej próbie czeka dwa razy dłużej (najwyżej 120 s).
+
+Skala mnoży `pixelRatio` profilu (`setResolutionScale` w `quality.ts`). Szerokość tuszu, kreskowania i poświaty idzie
+za nią, więc na ekranie zostają takie same. Pauza odrzuca zebrane próbki. Ustawienie gracza `autoResolution` (zakładka
+Grafika) jest domyślnie włączone. Pod automatem testowym (`navigator.webdriver`) i w `fx=lite` jest wyłączone, żeby
+zrzuty były powtarzalne; `?autoRes=1` włącza je mimo to.
+
 ## Profilowanie
 
 Profiler Z14 (`src/render/frameProfiler.ts`) istnieje tylko w trybie debug
@@ -390,6 +404,24 @@ do zachowania stanu użyć `structuredClone(...)`.
 `{ calls, triangles, geometries, textures }` z `renderer.info` za całą ostatnią klatkę (wszystkie
 przebiegi pipeline'u). Sonda wyłącza `info.autoReset` i zeruje liczniki przed pipeline'em, więc nie
 pokazuje tylko ostatniego przebiegu; profiler odczytuje liczniki po niej.
+
+### Pomiar map
+
+`tools/perf/maps.mjs` mierzy produkcyjny build na wszystkich mapach (run1–run30, boss1–boss6, kryjówka, trzy misje):
+czas klatki, CPU i GPU etapów, wywołania, trójkąty, próbę walki (p50, p99, najdłuższa klatka, kompilacje) i czas startu.
+
+    node tools/perf/maps.mjs --quick                                  sześć ciężkich map, ok. 1 minuty
+    node tools/perf/maps.mjs --dist perf-report/base,dist --runs 2    dwa buildy na zmianę
+    node tools/perf/maps.mjs --dist perf-report/base,dist --shots     różnica obrazu tych samych kadrów
+
+W `--shots` identyfikatory Three.js losują z osobnego strumienia, więc ta sama wersja daje te same cząsteczki. Różnica
+zostaje, gdy mapa ma dwie nieprzezroczyste powierzchnie w tej samej płaszczyźnie (pas przy biurkach boss6): wynik zależy
+tam od kolejności wczytania. Przed wnioskiem porównaj build bazowy sam ze sobą.
+
+`--gpu low` wybiera zintegrowaną kartę, `--throttle 4` zwalnia procesor, `--profile` zapisuje profil CPU, a `--resume`
+wznawia przerwany przebieg. Wyniki trafiają na bieżąco do `perf-report/*.jsonl`. `--lock` i `--wait-for` pozwalają
+dzielić kartę z innym programem. Automatyczna rozdzielczość jest w pomiarach wyłączona.
+Wyniki z XII 2026: [wydajnosc-profil-2026-12.md](../wydajnosc-profil-2026-12.md).
 
 ### Rozbiór wywołań rysowania kryjówki (hala, `hub tp 0 2 0 -5`)
 
@@ -608,6 +640,34 @@ cele pośrednie są liniowe (HalfFloat), konwersja do sRGB następuje w ostatnim
 Na początku każdej klatki `render()` woła `syncMaterials()` i `postFxState.update(min(frameDt, 0,25))`.
 Tryb **lite** (`?debug=1&fx=lite`): jakość `low` z `pixelRatio` 0,25, bez deszczu i cząsteczek, bez antialiasingu,
 limit 60 kroków symulacji na klatkę (`LITE_MAX_STEPS_PER_FRAME`); tylko do testów na programowym renderze.
+
+### Listy klatki i koszt CPU (XII 2026)
+
+`FrameScene` (`src/render/frameScene.ts`) przechodzi drzewo sceny **raz na klatkę** i układa płaskie listy
+obiektów: `color` (wszystko widoczne), `view` (w kadrze), `mirror` (świat bez rąk). Na czas przebiegu zastępują
+`scene.children`, więc `renderer.render` nie przechodzi tysięcy węzłów osiem razy. Zasady dla autorów widoków:
+
+- macierze i widoczność są w klatce stałe; `onBeforeRender` nie może przestawiać obiektów,
+- szkielet liczy się raz na klatkę; kto zmienia kości w trakcie rysowania, woła `refreshSkeleton(skeleton)`,
+- materiał wspólny dla różnych rodzajów obiektów (skóra, instancje, zwykła siatka) każe Three.js szukać programu przy
+  każdej zmianie rodzaju; przebiegi masek trzymają osobny materiał na `drawKind(object)`,
+- przy równej głębi wygrywa obiekt rysowany później, a kolejność zależy od `material.id`; kopie materiałów w masce odbić
+  sortuje więc numer źródła (`BloomPass.sourceOrder`), a macierz model-widok plam `GlowQuads` liczy
+  procesor (`prepareView`), bo mnożenie na karcie zaokrągla głębię inaczej i plama na podłodze miga pasami,
+- materiał addytywny, dwustronny i bez zapisu głębi rysuje się jednym przejściem (`forceSinglePass`),
+- `freezeStatic` w `RoomScene` wyłącza liczenie macierzy scalonej statyki.
+
+Mniej wywołań: `mergeBody` (`npcBody.ts`) składa cywila lub więźnia w jedną siatkę z jednym szkieletem (kolor
+i świecenie w wierzchołkach), `NpcSleep` usypia kości postaci poza kadrem, a `GlowQuads` (`city/glowQuads.ts`) rysuje
+wszystkie plamy lamp i poświaty szyldów jako instancje. Powtórzone kopie na obwodzie karuzel i kół też są instancjami.
+
+### Mapa kafli tuszu
+
+Kompozycja czytała ok. 100 próbek na każdy piksel, także na gładkiej ścianie. Teraz po masce krawędzi idą dwa małe
+przebiegi redukcji (kafel 8 px z zakładką 4 px): R = w zasięgu jest linia sylwetki, G = linia detalu, B = ręce.
+Ujemna głębia w kanale A maski krawędzi oznacza piksel rąk. Kompozycja szuka i pogrubia tusz tylko tam, gdzie kafel
+coś zawiera; pominięte próbki dałyby zero, więc obraz jest ten sam. Gdy promień tuszu nie mieści się w zakładce
+(`inkReachPx` > 4), kafle są wyłączone (`inkTilesActive`).
 
 Biały świat się nie rozmywa: bloom nie jest progiem jasności, lecz maską emisyjną
 nakładaną metodą "over" (`kolor * (1 - pokrycie) + halo`), co daje widoczne halo także na bieli.
@@ -898,8 +958,8 @@ shaderów, więc naprawą jest rozgrzewka renderu.
 1. **Faza 1, kompilacja równoległa.** Pełny przebieg pipeline'u (`this.render(scene, camera, 0)`) przy podmienionym
    `renderer.render`: zamiast rysować, każde wywołanie woła `renderer.compileAsync(scene, camera)` z dokładnie tym samym
    stanem co prawdziwy przebieg (cel renderu, maska warstw kamery z `renderWithViewmodel`, materiały zastępcze maski bloomu i
-   odbić). Przebieg normalnych używa `scene.overrideMaterial`, którego `compile` nie widzi, więc `compileForPass` podmienia na ten
-   czas materiały widocznych obiektów. Wszystkie programy kompilują się naraz (`KHR_parallel_shader_compile`) i trafiają do cache
+   odbić). Przebieg normalnych
+   podmienia materiały obiektów tak samo jak w grze, więc kompilacja je widzi. Wszystkie programy kompilują się naraz (`KHR_parallel_shader_compile`) i trafiają do cache
    pod kluczami identycznymi z późniejszymi. Samo `compileAsync(scene)` na starcie nie wystarcza: kompiluje programy dla celu
    `null` (ekran), a gra rysuje do buforów HalfFloat (inny `outputColorSpace`, więc inny klucz) i zostawiłoby ok. 90 programów
    na pierwszą klatkę.
@@ -964,13 +1024,13 @@ Z `--cpu-throttle 4` (jeden przebieg, wartości w ms; po rozgrzewce najdłuższa
 
 ### Ograniczenia
 
-- Rozgrzewka obejmuje obiekty obecne w scenie po `init()` (także poza kadrem). Materiały tworzone później (nowy typ wroga z fali,
-  nowe efekty VFX, dodatkowe światła) nadal kompilują się przy pierwszym użyciu.
+- Rozgrzewka obejmuje obiekty obecne w scenie po `init()` (także poza kadrem) i wrogów z fal. Materiały tworzone później
+  (nowe efekty VFX, dodatkowe światła) nadal kompilują się przy pierwszym użyciu.
 - Wariant shadera zależy od liczby świateł w scenie (`quality.maxLights`): zmiana liczby aktywnych świateł w trakcie gry kompiluje
   wariant jednorazowo, tak jak wcześniej.
-- Ukryte obiekty (pule efektów, ręce przy wyłączonym viewmodelu) są pomijane w przebiegach maski, bo kompilacja bierze tylko
-  obiekty widoczne; pokazywanie ich na czas rozgrzewki nie dało mierzalnego zysku, a niosło ryzyko (`onBeforeRender` nieaktywnych
-  widoków), więc go nie zastosowano.
+- Ukryte obiekty (pule efektów) faza 1 kompiluje, ale bez płaszczyzny obcinania odbić, więc ich wariant do odbić powstaje
+  przy pierwszym użyciu (ok. 20 ms). Pokazanie wszystkich na czas fazy 2 niosło ryzyko (`onBeforeRender` nieaktywnych
+  widoków); wyjątkiem są obiekty z `warmUpOnly`.
 - Faza 2 renderuje scenę z `frustumCulled = false` (jedna klatka za ekranem), więc przy bardzo dużych arenach trwa nieco dłużej.
 
 ### Pomiar i debug
@@ -983,6 +1043,26 @@ potrzebny. Weryfikacja: `tests/unit/renderWarmUp.test.ts` (kolejność kompilacj
 ciężkie kroki areny w `init()`), `tests/unit/runScene.test.ts` (wywołanie po init pokoju, błąd i dispose podczas rozgrzewki). Ręcznie:
 `?scene=mission&mission=m01-maszty&debug=1`, w profilerze Chrome pierwsze klatki po zniknięciu ekranu nie mają `getUniforms` /
 `onFirstUse` rzędu setek ms.
+
+### Wrogowie, tekstury i pamięć (XII 2026)
+
+- **Wrogowie:** `enemyWarmUp` (`src/enemies/enemyWarmUp.ts`) wczytuje modele wrogów z fal i bossa pokoju i dodaje ukryte
+  kopie z `userData.warmUpOnly`, iskry powalenia, a dla Kane'a i Twina także powidok i rozpływanie się ciała.
+  Wcześniej pierwszy wróg zatrzymywał grę na 250–420 ms. Misje podają wrogów ze swoich spotkań przez
+  `RoomSceneOptions.expectedEnemies`, a scena areny bierze ich z danych fal.
+- **Pule efektów:** `WarmShow.show(root)` (`src/render/warmShow.ts`) daje ukrytym obiektom to samo `warmUpOnly`: spelle,
+  fale Rezonansu, Bariera, zagrożenia, arena bossa, efekty perków, łuki Błyskawicy, błyski trafień i kałuże krwi.
+- **Impulsy ekranu:** w fazie 1 kompilują się oba warianty kompozycji, zwykły i z `postFx`. Bez tego pierwsze trafienie
+  gracza kompilowało dwa programy w środku walki.
+- **Osobny przebieg próbek:** potok kompiluje `warmUpOnly` w fazie 1, a w fazie 2 rysuje najpierw samą scenę, potem same
+  próbki. Woda i lustra robią zdjęcie otoczenia (`CubeCamera`) przy pierwszym rysowaniu, więc próbki widoczne razem ze
+  sceną zostałyby w odbiciach na cały pokój. Dlatego nowy efekt zgłasza się przez `warmUpOnly`, nie przez `visible = true`.
+- **Tekstury:** przed fazą 2 rozgrzewka czeka na zamówione tekstury (`texturesSettled`). Nowy sposób pobierania
+  tekstur dolicza się przez `trackTexture`.
+- **Bez rysowania w trakcie:** korzeń pokoju jest ukryty do końca `init()`, a `main.ts` nie rysuje, dopóki trwa
+  rozgrzewka (`renderWarmingUp`). Pętla runu działa także za ekranem ładowania i wysyłała na kartę niescalone części modeli.
+- **Po pokoju:** `RoomScene.dispose` woła `releaseTextureMemory`. Obrazy zostają w pamięci, więc następny pokój wysyła
+  tylko to, czego używa.
 
 ## Podział paczki (leniwe sceny)
 

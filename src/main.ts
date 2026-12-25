@@ -44,9 +44,11 @@ import {
 import { currentWeek, validWeek, weeklyChallenge } from './world/weekly';
 import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
-import { applyQuality } from './render/quality';
+import { applyQuality, setResolutionScale } from './render/quality';
+import { AutoResolution } from './render/autoResolution';
 import {
   finishWarmUpFrame,
+  renderWarmingUp,
   setRenderWarmUp,
   warmUpRender,
 } from './render/renderWarmUp';
@@ -239,14 +241,24 @@ async function main(): Promise<void> {
   const profiler = debug ? new FrameProfiler(renderer) : undefined;
   setFrameProfiler(profiler);
   const renderInfo = debug ? new RenderInfoProbe(renderer) : undefined;
-  const updateQuality = (): void =>
-    applyQuality(loadSettings().quality, {
+  // Automat testowy ma stałą rozdzielczość (zrzuty, pomiary); `autoRes=1` włącza ją mimo to.
+  const autoResolutionAllowed =
+    !getLiteFx() && (!navigator.webdriver || params.get('autoRes') === '1');
+  let autoResolution: AutoResolution | undefined;
+  const updateQuality = (): void => {
+    const settings = loadSettings();
+    if (!autoResolutionAllowed || settings.autoResolution === false)
+      autoResolution = undefined;
+    else autoResolution ??= new AutoResolution(tuning.autoResolution);
+    setResolutionScale(autoResolution?.scale ?? 1);
+    applyQuality(settings.quality, {
       renderer,
       pipeline,
       width: window.innerWidth,
       height: window.innerHeight,
       devicePixelRatio: window.devicePixelRatio,
     });
+  };
   updateQuality();
   const three = new ThreeScene();
   const camera = new PerspectiveCamera(
@@ -336,6 +348,8 @@ async function main(): Promise<void> {
       render: (alpha, frameDt) => {
         replay.render();
         syncAudioPause();
+        if (loop.paused) autoResolution?.interrupt();
+        else if (autoResolution?.frame(frameDt * 1000)) updateQuality();
         stats?.begin();
         if (camera.fov !== tuning.camera.fov) {
           camera.fov = tuning.camera.fov;
@@ -352,7 +366,7 @@ async function main(): Promise<void> {
         renderInfo?.beginFrame();
         profiler?.begin('pipeline');
         try {
-          pipeline.render(three, camera, frameDt);
+          if (!renderWarmingUp()) pipeline.render(three, camera, frameDt);
           bugShot?.afterRender();
         } finally {
           profiler?.end();

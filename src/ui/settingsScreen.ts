@@ -270,6 +270,7 @@ export class SettingsScreen {
         break;
       case 'graphics':
         settings.quality = base.quality;
+        settings.autoResolution = base.autoResolution;
         applyQuality(settings.quality);
         break;
       case 'audio':
@@ -376,6 +377,14 @@ export class SettingsScreen {
           this.persist();
         },
       });
+      this.toggleRow(
+        text.autoResolution,
+        text.autoResolutionHint,
+        s.autoResolution !== false,
+        (value) => {
+          s.autoResolution = value;
+        },
+      );
     } else if (tab === 'audio') {
       this.sliderRow(
         'masterVolume',

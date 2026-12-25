@@ -6,17 +6,16 @@ import {
   Matrix3,
   Matrix4,
   Mesh,
-  MeshNormalMaterial,
   NearestFilter,
   PlaneGeometry,
   ShaderMaterial,
+  SkinnedMesh,
   UnsignedIntType,
   Vector2,
   Vector3,
   WebGLRenderTarget,
 } from 'three';
 import type {
-  Camera,
   Object3D,
   OrthographicCamera,
   PerspectiveCamera,
@@ -28,12 +27,13 @@ import type { EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
 import { BloomPass } from './bloom';
-import { getQuality } from './quality';
+import { FrameScene } from './frameScene';
+import { getQuality, getResolutionScale } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
-import { surfaceTexture } from './surfaceTextures';
+import { surfaceTexture, texturesSettled } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
 import { syncMaterials } from './materials';
-import { foliageHidden, hideNoOutline } from './noOutline';
+import { hasFoliage, hideNoOutline } from './noOutline';
 import { PostFxPass, PostFxState } from './postFx';
 import {
   hasViewmodel,
@@ -123,6 +123,23 @@ export function inkAt(depth: number, ink: InkParameters) {
   };
 }
 
+/** Bok kafla mapy tuszu i jego zakładka (px): najdalsza próbka tuszu musi mieścić się w zakładce. */
+export const INK_TILE_PX = 8;
+export const INK_TILE_MARGIN_PX = 4;
+
+/** Najdalszy piksel (Czebyszew), który kompozycja czyta przy szukaniu i pogrubianiu tuszu. */
+export function inkReachPx(ink: {
+  inkWidth: number;
+  inkViewmodelWidth: number;
+  inkNearScale: number;
+  outlineThickness: number;
+}): number {
+  const radius =
+    Math.max(ink.inkWidth, ink.inkViewmodelWidth) *
+    Math.max(1, ink.inkNearScale);
+  return Math.floor(0.5 + Math.max(radius, ink.outlineThickness));
+}
+
 const inkShader = /* glsl */ `
   uniform float inkWidth;
   uniform float inkNearScale;
@@ -162,10 +179,10 @@ const layerDepthShader = /* glsl */ `
   float layerDepth(vec2 uv) {
     // Ujemna wartość identyfikuje piksel viewmodelu niezależnie od głębi świata.
     if (viewmodelActive) {
-      float depth = texture2D(viewmodelNormalDepthMap, uv).x;
+      float depth = textureLod(viewmodelNormalDepthMap, uv, 0.0).x;
       if (depth < 1.0) return depth - 1.0;
     }
-    return texture2D(depthMap, uv).x;
+    return textureLod(depthMap, uv, 0.0).x;
   }
 
   // Piksel viewmodelu w kolorze (głębia koloru < 1), także z obiektów bez konturu.
@@ -278,6 +295,9 @@ const fragmentShader = /* glsl */ `
   uniform float vignetteRadius;
   uniform float vignetteSoftness;
   uniform sampler2D edgeMap;
+  uniform sampler2D inkTileMap;
+  uniform bool inkTilesActive;
+  #define INK_TILE_PX ${INK_TILE_PX}
   uniform float celBands;
   uniform float celStrength;
   uniform float celSoftness;
@@ -290,15 +310,60 @@ const fragmentShader = /* glsl */ `
   varying vec2 vUv;
 
   vec3 normalAt(vec2 uv) {
-    return texture2D(normalMap, uv).xyz * 2.0 - 1.0;
+    return textureLod(normalMap, uv, 0.0).xyz * 2.0 - 1.0;
   }
   ${planeShader}
 
   // Głębia źródła maski, nie tła, ogranicza grubość dylatacji dalekiej sylwetki.
   vec2 inkSample(vec2 uv, float distancePx) {
-    vec4 sampleEdge = texture2D(edgeMap, uv);
-    vec2 radius = inkRadiusAt(sampleEdge.a) * vec2(1.0, inkNormalScale);
+    vec4 sampleEdge = textureLod(edgeMap, uv, 0.0);
+    vec2 radius = inkRadiusAt(abs(sampleEdge.a)) * vec2(1.0, inkNormalScale);
     return sampleEdge.rg * step(vec2(inkDilationMinPx), radius) * step(vec2(distancePx), radius + 1e-3);
+  }
+
+  /** Tusz świata: maska 1 px pogrubiona osobno dla sylwetki i detalu; kanał bez linii w kaflu jest pusty. */
+  float worldInk(float nearest, vec2 lines) {
+    vec2 radius = inkRadiusAt(nearest) * vec2(1.0, inkNormalScale);
+    vec2 core = textureLod(edgeMap, vUv, 0.0).rg;
+    vec2 ink = core;
+    vec2 hits = vec2(0.0);
+    bool outline = lines.r > 0.0 && radius.x >= inkDilationMinPx;
+    bool detail = lines.g > 0.0 && radius.y >= inkDilationMinPx;
+    if (outline || detail) {
+      for (int i = 0; i < 12; i++) {
+        float a = float(i) * 0.5235988;
+        vec2 dir = vec2(cos(a), sin(a)) * texelSize;
+        vec2 outer = vec2(0.0);
+        vec2 inner = vec2(0.0);
+        if (outline) {
+          outer.x = inkSample(vUv + dir * radius.x, radius.x).r;
+          inner.x = inkSample(vUv + dir * radius.x * 0.5, radius.x * 0.5).r;
+        }
+        if (detail) {
+          outer.y = inkSample(vUv + dir * radius.y, radius.y).g;
+          inner.y = inkSample(vUv + dir * radius.y * 0.5, radius.y * 0.5).g;
+        }
+        ink = max(ink, max(outer, inner));
+        hits += outer + inner;
+      }
+    }
+    // Gęste detale zachowują samą maskę 1 px; każdy kanał ma własny promień i krycie.
+    ink = max(core, ink * (1.0 - smoothstep(vec2(0.5), vec2(0.8), hits / 24.0)));
+    return max(ink.r, ink.g);
+  }
+
+  // Bez rąk w kaflu: głębia rośnie z odległością, więc wystarczy najmniejsza surowa próbka świata.
+  float nearestWorldDepth(float center) {
+    float inkReach = max(inkWidth, inkViewmodelWidth) * inkNearScale;
+    float nearest = center;
+    for (int y = -1; y <= 1; y++)
+      for (int x = -1; x <= 1; x++) {
+        if (x == 0 && y == 0) continue;
+        vec2 at = vec2(float(x), float(y)) * texelSize;
+        nearest = min(nearest, textureLod(depthMap, vUv + at * thickness, 0.0).x);
+        nearest = min(nearest, textureLod(depthMap, vUv + at * inkReach, 0.0).x);
+      }
+    return nearest;
   }
 
   float hash3(vec3 p) {
@@ -319,104 +384,95 @@ const fragmentShader = /* glsl */ `
   void main() {
     float rawDepth = layerDepth(vUv);
     float centerDepth = max(metricDepth(rawDepth), 1e-4);
-    vec2 offset = texelSize * thickness;
-    float dx = 0.0;
-    float dy = 0.0;
-    vec3 nx = vec3(0.0);
-    vec3 ny = vec3(0.0);
-    float nearest = centerDepth;
-    // Najbliższa próbka po odjęciu płaszczyzny środka (względem środka, <= 0).
-    float closest = 0.0;
-    bool planar = perspective && rawDepth >= 0.0 && rawDepth < 1.0;
-    vec3 centerNormal = planar ? normalAt(vUv) : vec3(0.0);
-    vec3 centerRay = viewRayAt(vUv);
-    bool viewmodelInk = rawDepth < 0.0;
+    float edge = 0.0;
+    bool viewmodelInk = false;
     bool viewmodelColor = viewmodelColorAt(vUv);
-    bool layerEdge = false;
-    float inkReach = max(inkWidth, inkViewmodelWidth) * inkNearScale;
-    for (int y = -1; y <= 1; y++) {
-      for (int x = -1; x <= 1; x++) {
-        vec2 uv = vUv + vec2(float(x), float(y)) * offset;
-        float wx = float(x) * (y == 0 ? 2.0 : 1.0);
-        float wy = float(y) * (x == 0 ? 2.0 : 1.0);
-        // Różnica względem środka ogranicza utratę precyzji daleko od kamery.
-        float sampleRawDepth = layerDepth(uv);
-        layerEdge = layerEdge || ((rawDepth < 0.0) != (sampleRawDepth < 0.0));
-        float sampleDepth = metricDepth(sampleRawDepth);
-        nearest = min(nearest, sampleDepth);
-        float depth = (sampleDepth - centerDepth) / centerDepth;
-        if (planar && sampleRawDepth >= 0.0 && sampleRawDepth < 1.0)
-          depth -= planeDepthDelta(centerNormal, centerRay, uv);
-        closest = min(closest, depth);
-        dx += depth * wx;
-        dy += depth * wy;
-        nx += normalAt(uv) * wx;
-        ny += normalAt(uv) * wy;
-        if (inkWidth > 0.0) {
-          // Szukamy głębi obiektu również po zewnętrznej stronie grubego obrysu.
-          vec2 probe = vUv + vec2(float(x), float(y)) * texelSize * inkReach;
-          float probeDepth = layerDepth(probe);
-          nearest = min(nearest, metricDepth(probeDepth));
-          float probeRel = (metricDepth(probeDepth) - centerDepth) / centerDepth;
-          if (planar && probeDepth >= 0.0 && probeDepth < 1.0)
-            probeRel -= planeDepthDelta(centerNormal, centerRay, probe);
-          closest = min(closest, probeRel);
-          viewmodelInk = viewmodelInk || probeDepth < 0.0 || sampleRawDepth < 0.0;
+    // Kafel wie, czy w zasięgu tuszu jest linia sylwetki, linia detalu i ręce. Czego nie ma, dałoby
+    // dokładnie zero, więc pełny koszt (~100 odczytów na piksel) zostaje tylko przy dłoniach.
+    vec3 lines = inkTilesActive
+      ? texelFetch(inkTileMap, ivec2(vUv / texelSize) / INK_TILE_PX, 0).rgb
+      : vec3(1.0);
+    if (lines.b <= 0.0) {
+      if (max(lines.r, lines.g) > 0.0) edge = worldInk(metricDepth(nearestWorldDepth(rawDepth)), lines.rg);
+    } else {
+      vec2 offset = texelSize * thickness;
+      float dx = 0.0;
+      float dy = 0.0;
+      vec3 nx = vec3(0.0);
+      vec3 ny = vec3(0.0);
+      float nearest = centerDepth;
+      // Najbliższa próbka po odjęciu płaszczyzny środka (względem środka, <= 0).
+      float closest = 0.0;
+      bool planar = perspective && rawDepth >= 0.0 && rawDepth < 1.0;
+      vec3 centerNormal = planar ? normalAt(vUv) : vec3(0.0);
+      vec3 centerRay = viewRayAt(vUv);
+      viewmodelInk = rawDepth < 0.0;
+      bool layerEdge = false;
+      float inkReach = max(inkWidth, inkViewmodelWidth) * inkNearScale;
+      for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+          if (x == 0 && y == 0) continue;
+          vec2 uv = vUv + vec2(float(x), float(y)) * offset;
+          float wx = float(x) * (y == 0 ? 2.0 : 1.0);
+          float wy = float(y) * (x == 0 ? 2.0 : 1.0);
+          // Różnica względem środka ogranicza utratę precyzji daleko od kamery.
+          float sampleRawDepth = layerDepth(uv);
+          layerEdge = layerEdge || ((rawDepth < 0.0) != (sampleRawDepth < 0.0));
+          float sampleDepth = metricDepth(sampleRawDepth);
+          nearest = min(nearest, sampleDepth);
+          float depth = (sampleDepth - centerDepth) / centerDepth;
+          if (planar && sampleRawDepth >= 0.0 && sampleRawDepth < 1.0)
+            depth -= planeDepthDelta(centerNormal, centerRay, uv);
+          closest = min(closest, depth);
+          dx += depth * wx;
+          dy += depth * wy;
+          vec3 sampleNormal = normalAt(uv);
+          nx += sampleNormal * wx;
+          ny += sampleNormal * wy;
+          if (inkWidth > 0.0) {
+            // Szukamy głębi obiektu również po zewnętrznej stronie grubego obrysu.
+            vec2 probe = vUv + vec2(float(x), float(y)) * texelSize * inkReach;
+            float probeDepth = layerDepth(probe);
+            nearest = min(nearest, metricDepth(probeDepth));
+            float probeRel = (metricDepth(probeDepth) - centerDepth) / centerDepth;
+            if (planar && probeDepth >= 0.0 && probeDepth < 1.0)
+              probeRel -= planeDepthDelta(centerNormal, centerRay, probe);
+            closest = min(closest, probeRel);
+            viewmodelInk = viewmodelInk || probeDepth < 0.0 || sampleRawDepth < 0.0;
+          }
         }
       }
-    }
-    float depthEdge = length(vec2(dx, dy)) / 8.0;
-    float normalEdge = sqrt(dot(nx, nx) + dot(ny, ny)) / 8.0;
-    // Z odległością linie wewnątrz bryły (normalne) gasną, a obrys sylwetki (głębia) przechodzi
-    // na stronę tła: cienkie kończyny dalekich wrogów zostają w swoim kolorze zamiast w kolorze linii.
-    float far = smoothstep(outlineFadeNear, max(outlineFadeFar, outlineFadeNear + 1e-3), centerDepth);
-    float behind = step(depthThreshold, -closest);
-    float depthLine = layerEdge ? 1.0 : step(depthThreshold, depthEdge) * mix(1.0, behind, far * outlineFarOuter);
-    float normalLine = step(normalThreshold, normalEdge) * (1.0 - far * (1.0 - outlineFarNormal));
-    float edge = max(depthLine, normalLine);
-    if (thickness <= 0.0) edge = 0.0;
-    if (inkWidth > 0.0 && thickness > 0.0) {
-      if (viewmodelInk) {
-        // Dotychczasowy tusz FPP, także po stronie tła: bez skalowania i nowego wygaszania.
-        // Odległość strony viewmodelu: po stronie tła głębia środka byłaby głębią świata za ręką.
-        float inkNear = 1.0 - smoothstep(outlineFadeNear * 0.5, max(outlineFadeFar, outlineFadeNear * 0.5 + 1e-3), nearest);
-        float radius = inkViewmodelWidth * mix(1.0, inkNearScale, inkNear);
-        if (rawDepth < 0.0) radius = min(radius, inkViewmodelMaxRadiusPx);
-        float ink = edge;
-        float hits = 0.0;
-        for (int i = 0; i < 12; i++) {
-          float a = float(i) * 0.5235988;
-          vec2 dir = vec2(cos(a), sin(a)) * texelSize;
-          float outer = texture2D(edgeMap, vUv + dir * radius).b;
-          float inner = texture2D(edgeMap, vUv + dir * radius * 0.5).b;
-          ink = max(ink, max(outer, inner));
-          hits += outer + inner;
-        }
-        edge = max(edge, ink * (1.0 - smoothstep(0.5, 0.8, hits / 24.0)));
-      } else {
-        vec2 radius = inkRadiusAt(nearest) * vec2(1.0, inkNormalScale);
-        vec2 core = texture2D(edgeMap, vUv).rg;
-        vec2 ink = core;
-        vec2 hits = vec2(0.0);
-        for (int i = 0; i < 12; i++) {
-          float a = float(i) * 0.5235988;
-          vec2 dir = vec2(cos(a), sin(a)) * texelSize;
-          vec2 outer = vec2(0.0);
-          vec2 inner = vec2(0.0);
-          if (radius.x >= inkDilationMinPx) {
-            outer.x = inkSample(vUv + dir * radius.x, radius.x).r;
-            inner.x = inkSample(vUv + dir * radius.x * 0.5, radius.x * 0.5).r;
+      float depthEdge = length(vec2(dx, dy)) / 8.0;
+      float normalEdge = sqrt(dot(nx, nx) + dot(ny, ny)) / 8.0;
+      // Z odległością linie wewnątrz bryły (normalne) gasną, a obrys sylwetki (głębia) przechodzi
+      // na stronę tła: cienkie kończyny dalekich wrogów zostają w swoim kolorze zamiast w kolorze linii.
+      float far = smoothstep(outlineFadeNear, max(outlineFadeFar, outlineFadeNear + 1e-3), centerDepth);
+      float behind = step(depthThreshold, -closest);
+      float depthLine = layerEdge ? 1.0 : step(depthThreshold, depthEdge) * mix(1.0, behind, far * outlineFarOuter);
+      float normalLine = step(normalThreshold, normalEdge) * (1.0 - far * (1.0 - outlineFarNormal));
+      edge = max(depthLine, normalLine);
+      if (thickness <= 0.0) edge = 0.0;
+      if (inkWidth > 0.0 && thickness > 0.0) {
+        if (viewmodelInk) {
+          // Dotychczasowy tusz FPP, także po stronie tła: bez skalowania i nowego wygaszania.
+          // Odległość strony viewmodelu: po stronie tła głębia środka byłaby głębią świata za ręką.
+          float inkNear = 1.0 - smoothstep(outlineFadeNear * 0.5, max(outlineFadeFar, outlineFadeNear * 0.5 + 1e-3), nearest);
+          float radius = inkViewmodelWidth * mix(1.0, inkNearScale, inkNear);
+          if (rawDepth < 0.0) radius = min(radius, inkViewmodelMaxRadiusPx);
+          float ink = edge;
+          float hits = 0.0;
+          for (int i = 0; i < 12; i++) {
+            float a = float(i) * 0.5235988;
+            vec2 dir = vec2(cos(a), sin(a)) * texelSize;
+            float outer = textureLod(edgeMap, vUv + dir * radius, 0.0).b;
+            float inner = textureLod(edgeMap, vUv + dir * radius * 0.5, 0.0).b;
+            ink = max(ink, max(outer, inner));
+            hits += outer + inner;
           }
-          if (radius.y >= inkDilationMinPx) {
-            outer.y = inkSample(vUv + dir * radius.y, radius.y).g;
-            inner.y = inkSample(vUv + dir * radius.y * 0.5, radius.y * 0.5).g;
-          }
-          ink = max(ink, max(outer, inner));
-          hits += outer + inner;
+          edge = max(edge, ink * (1.0 - smoothstep(0.5, 0.8, hits / 24.0)));
+        } else {
+          edge = worldInk(nearest, lines.rg);
         }
-        // Gęste detale zachowują samą maskę 1 px; każdy kanał ma własny promień i krycie.
-        ink = max(core, ink * (1.0 - smoothstep(vec2(0.5), vec2(0.8), hits / 24.0)));
-        edge = max(ink.r, ink.g);
       }
     }
     if (viewmodelColor && inkSuppressedAt(vUv)) edge = 0.0;
@@ -554,6 +610,26 @@ const skyBackgroundVertex = /* glsl */ `
   }
 `;
 
+/**
+ * Mapa kafli tuszu: R sylwetka, G detal, B ręce w kaflu lub w zakładce wokół niego. Dwa przebiegi
+ * (poziomy, potem pionowy) kosztują ok. 2 odczyty na piksel ekranu.
+ */
+const inkTileShader = (vertical: boolean): string => /* glsl */ `
+  uniform sampler2D source;
+  void main() {
+    ivec2 size = textureSize(source, 0);
+    ivec2 tile = ivec2(gl_FragCoord.xy);
+    vec3 busy = vec3(0.0);
+    for (int i = -${INK_TILE_MARGIN_PX}; i < ${INK_TILE_PX + INK_TILE_MARGIN_PX}; i++) {
+      ivec2 at = ${vertical ? `ivec2(tile.x, tile.y * ${INK_TILE_PX} + i)` : `ivec2(tile.x * ${INK_TILE_PX} + i, tile.y)`};
+      if (${vertical ? 'at.y < 0 || at.y >= size.y' : 'at.x < 0 || at.x >= size.x'}) continue;
+      vec4 texel = texelFetch(source, at, 0);
+      busy = max(busy, ${vertical ? 'texel.rgb' : 'vec3(greaterThan(vec3(texel.rg, texel.a < 0.0 ? 1.0 : texel.b), vec3(0.0)))'});
+    }
+    gl_FragColor = vec4(busy, 1.0);
+  }
+`;
+
 /** Ostra maska krawędzi (1 px) dla tuszu komiksowego; pogrubiana w kompozycji. */
 const edgeFragmentShader = /* glsl */ `
   #include <packing>
@@ -568,7 +644,7 @@ const edgeFragmentShader = /* glsl */ `
   uniform float outlineFarNormal;
   uniform float outlineFarOuter;
   varying vec2 vUv;
-  vec3 normalAt(vec2 uv) { return texture2D(normalMap, uv).xyz * 2.0 - 1.0; }
+  vec3 normalAt(vec2 uv) { return textureLod(normalMap, uv, 0.0).xyz * 2.0 - 1.0; }
   ${planeShader}
   void main() {
     float rawDepth = layerDepth(vUv);
@@ -584,6 +660,8 @@ const edgeFragmentShader = /* glsl */ `
     bool suppressed = inkSuppressedAt(vUv) || foliageCovers(vUv, rawDepth);
     for (int y = -1; y <= 1; y++) {
       for (int x = -1; x <= 1; x++) {
+        // Środek ma wagę zero i zerową różnicę względem siebie.
+        if (x == 0 && y == 0) continue;
         vec2 uv = vUv + vec2(float(x), float(y)) * texelSize;
         float wx = float(x) * (y == 0 ? 2.0 : 1.0);
         float wy = float(y) * (x == 0 ? 2.0 : 1.0);
@@ -596,7 +674,8 @@ const edgeFragmentShader = /* glsl */ `
           depth -= planeDepthDelta(centerNormal, centerRay, uv);
         closest = min(closest, depth);
         dx += depth * wx; dy += depth * wy;
-        nx += normalAt(uv) * wx; ny += normalAt(uv) * wy;
+        vec3 sampleNormal = normalAt(uv);
+        nx += sampleNormal * wx; ny += sampleNormal * wy;
       }
     }
     float depthEdge = length(vec2(dx, dy)) / 8.0;
@@ -611,6 +690,8 @@ const edgeFragmentShader = /* glsl */ `
     // nie są pogrubiane wokół rąk. Piksele zasłonięte obiektem bez konturu nie mają linii.
     vec2 opacity = inkOpacityAt(nearest);
     float viewmodelLine = (rawDepth < 0.0 || layerEdge) ? max(depthLine, normalLine) : 0.0;
+    // Ujemna głębia w A: piksel rąk (dla mapy kafli); promień tuszu bierze wartość bezwzględną.
+    if (rawDepth < 0.0) nearest = -nearest;
     if (suppressed) gl_FragColor = vec4(0.0, 0.0, 0.0, nearest);
     else gl_FragColor = vec4(depthLine * opacity.r, normalLine * opacity.g,
       viewmodelLine, nearest);
@@ -635,37 +716,6 @@ export const skyBackgroundFragment = /* glsl */ `
 `;
 
 /**
- * Kompiluje materiały tak, jak użyłby ich `renderer.render(scene, camera)` w bieżącym stanie
- * (cel, maska warstw kamery, `scene.overrideMaterial`). `compileAsync` sam widzi tylko własne
- * materiały obiektów, więc przy nadpisaniu (przebieg normalnych) podmienia je na czas wywołania.
- */
-function compileForPass(
-  renderer: WebGLRenderer,
-  scene: Object3D,
-  camera: Camera,
-): Promise<unknown> {
-  const override =
-    'isScene' in scene ? (scene as Scene).overrideMaterial : null;
-  if (!override) return renderer.compileAsync(scene, camera);
-  const swapped: [Mesh, Mesh['material']][] = [];
-  scene.traverseVisible((object) => {
-    if (
-      !('isMesh' in object || 'isPoints' in object || 'isLine' in object) &&
-      !('isSprite' in object)
-    )
-      return;
-    const drawable = object as Mesh;
-    swapped.push([drawable, drawable.material]);
-    drawable.material = override;
-  });
-  try {
-    return renderer.compileAsync(scene, camera);
-  } finally {
-    for (const [drawable, material] of swapped) drawable.material = material;
-  }
-}
-
-/**
  * Na czas jednego synchronicznego przebiegu rozgrzewki wyłącza odrzucanie poza kadrem, żeby
  * programy i tekstury obiektów poza polem widzenia kamery też trafiły na GPU. Zwraca funkcję
  * przywracającą poprzednie flagi (obiekty z własnym `frustumCulled = false` zostają bez zmian).
@@ -683,7 +733,43 @@ function disableCulling(scene: Scene): () => void {
   };
 }
 
+/** Ukryte obiekty, które rozgrzewka ma raz pokazać: modele wrogów i pule efektów. */
+function warmUpSamples(scene: Scene): Object3D[] {
+  const samples: Object3D[] = [];
+  scene.traverse((object) => {
+    if (object.userData.warmUpOnly === true) samples.push(object);
+  });
+  return samples;
+}
+
+/** Na czas rozgrzewki próbek: rysują się tylko one i światła, reszta sceny traci warstwy. */
+function showOnly(scene: Scene, samples: readonly Object3D[]): () => void {
+  const shown = new Set(samples);
+  const hidden = new Map<Object3D, number>();
+  const visit = (object: Object3D): void => {
+    if (shown.has(object)) return;
+    if (!('isLight' in object)) {
+      hidden.set(object, object.layers.mask);
+      object.layers.mask = 0;
+    }
+    for (const child of object.children) visit(child);
+  };
+  visit(scene);
+  for (const sample of samples) sample.visible = true;
+  return () => {
+    for (const [object, mask] of hidden) object.layers.mask = mask;
+    for (const sample of samples) sample.visible = false;
+  };
+}
+
 const AQUARIUM_RESCAN_FRAMES = 60;
+
+const inkTileTarget = (): WebGLRenderTarget =>
+  new WebGLRenderTarget(1, 1, {
+    minFilter: NearestFilter,
+    magFilter: NearestFilter,
+    depthBuffer: false,
+  });
 
 /**
  * Pipeline stylu: kolor + normalne/głębia (obrys Sobela, niebo, mgła), opcjonalnie bloom
@@ -709,9 +795,9 @@ export class StylePipeline {
     1,
     UnsignedIntType,
   );
-  private readonly normalMaterial = new MeshNormalMaterial({
-    toneMapped: false,
-  });
+  private readonly frame = new FrameScene();
+  /** Rozgrzewka kompiluje też ukryte obiekty, więc potrzebuje całego drzewa zamiast list klatki. */
+  private warming = false;
   private readonly uniforms = {
     colorMap: { value: this.colorTarget.texture },
     colorDepthMap: { value: this.colorTarget.depthTexture as Texture },
@@ -780,6 +866,8 @@ export class StylePipeline {
     inkViewmodelWidth: { value: tuning.render.inkViewmodelWidth },
     inkViewmodelMaxRadiusPx: { value: tuning.render.inkViewmodelMaxRadiusPx },
     edgeMap: { value: null as Texture | null },
+    inkTileMap: { value: null as Texture | null },
+    inkTilesActive: { value: false },
     celBands: { value: 0 },
     celStrength: { value: 0 },
     celSoftness: { value: 0 },
@@ -814,6 +902,27 @@ export class StylePipeline {
       depthWrite: false,
       toneMapped: false,
     }),
+  );
+  private readonly inkTileRows = inkTileTarget();
+  private readonly inkTiles = inkTileTarget();
+  private readonly inkTilePasses = [false, true].map(
+    (vertical) =>
+      new FullscreenPass(
+        new ShaderMaterial({
+          uniforms: {
+            source: {
+              value: vertical
+                ? this.inkTileRows.texture
+                : this.edgeTarget.texture,
+            },
+          },
+          vertexShader: fullscreenVertex,
+          fragmentShader: inkTileShader(vertical),
+          depthTest: false,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+      ),
   );
   /** Dodawane do sceny tylko na czas przebiegu koloru (nie trafia do normalnych, bloomu, odbić). */
   readonly skyBackground = new Mesh(
@@ -883,6 +992,11 @@ export class StylePipeline {
     this.colorTarget.setSize(w, h);
     this.normalTarget.setSize(w, h);
     this.edgeTarget.setSize(w, h);
+    this.inkTileRows.setSize(Math.ceil(w / INK_TILE_PX), h);
+    this.inkTiles.setSize(
+      Math.ceil(w / INK_TILE_PX),
+      Math.ceil(h / INK_TILE_PX),
+    );
     this.uniforms.texelSize.value.set(1 / w, 1 / h);
     this.uniforms.aspect.value = w / h;
     this.bloom?.setSize(w, h);
@@ -907,10 +1021,22 @@ export class StylePipeline {
     this.postFxState.update(Math.min(frameDt, 0.25));
     const quality = getQuality();
     if (tuning.render.outline === 0 || quality.outline === 0) {
+      const matrixAuto = scene.matrixWorldAutoUpdate;
       frameProfiler?.begin('color');
       try {
-        renderWithViewmodel(this.renderer, scene, camera);
+        camera.updateMatrixWorld();
+        this.frame.begin(scene, camera, !this.warming);
+        scene.matrixWorldAutoUpdate = false;
+        renderWithViewmodel(
+          this.renderer,
+          scene,
+          camera,
+          undefined,
+          this.frame.color,
+        );
       } finally {
+        scene.matrixWorldAutoUpdate = matrixAuto;
+        this.frame.end();
         frameProfiler?.end();
       }
       return;
@@ -992,7 +1118,9 @@ export class StylePipeline {
     uniforms.vignetteRadius.value = t.vignetteRadius;
     uniforms.vignetteSoftness.value = t.vignetteSoftness;
     uniforms.inkNearScale.value = t.inkNearScale;
-    uniforms.inkWidth.value = t.inkWidth;
+    // Szerokości w pikselach idą za skalą rozdzielczości, żeby kreska na ekranie nie grubiała.
+    const pixels = getResolutionScale();
+    uniforms.inkWidth.value = t.inkWidth * pixels;
     uniforms.inkRefDistanceM.value = t.inkRefDistanceM;
     uniforms.inkMinScale.value = t.inkMinScale;
     uniforms.inkDilationMinPx.value = t.inkDilationMinPx;
@@ -1001,8 +1129,8 @@ export class StylePipeline {
     uniforms.inkNormalScale.value = t.inkNormalScale;
     uniforms.inkNormalFadeNearM.value = t.inkNormalFadeNearM;
     uniforms.inkNormalFadeFarM.value = t.inkNormalFadeFarM;
-    uniforms.inkViewmodelWidth.value = t.inkViewmodelWidth;
-    uniforms.inkViewmodelMaxRadiusPx.value = t.inkViewmodelMaxRadiusPx;
+    uniforms.inkViewmodelWidth.value = t.inkViewmodelWidth * pixels;
+    uniforms.inkViewmodelMaxRadiusPx.value = t.inkViewmodelMaxRadiusPx * pixels;
     uniforms.celBands.value = t.celBands;
     uniforms.celStrength.value = t.celStrength;
     uniforms.celSoftness.value = t.celSoftness;
@@ -1010,9 +1138,10 @@ export class StylePipeline {
     uniforms.celSoftHigh.value = t.celSoftHigh;
     uniforms.hatchStrength.value = t.hatchStrength;
     uniforms.hatchThreshold.value = t.hatchThreshold;
-    uniforms.hatchSpacing.value = t.hatchSpacing;
+    uniforms.hatchSpacing.value = t.hatchSpacing * pixels;
     uniforms.paintStrength.value = t.paintStrength;
-    const impulse = postFxOn && this.postFxState.active;
+    // Rozgrzewka kompiluje oba warianty kompozycji: pierwsze trafienie gracza włącza `postFx`.
+    const impulse = postFxOn && (this.postFxState.active || this.warming);
 
     const renderer = this.renderer;
     const target = renderer.getRenderTarget();
@@ -1025,42 +1154,43 @@ export class StylePipeline {
     let restoreHidden: (() => void) | null = null;
     try {
       renderer.autoClear = true;
+      const { color, view, mirror } = this.frame;
+      const sky = t.skyGradient > 0;
       frameProfiler?.begin('color');
       try {
+        this.frame.begin(scene, camera, !this.warming);
+        // Stan sceny jest ten sam do końca klatki: wszystkie przebiegi biorą gotowe macierze.
+        scene.matrixWorldAutoUpdate = false;
         renderer.setRenderTarget(this.colorTarget);
         // Gradient nieba jako tło przebiegu koloru (tylko ten przebieg, tylko warstwa świata).
-        if (t.skyGradient > 0) scene.add(this.skyBackground);
-        renderWithViewmodel(renderer, scene, camera, this.viewmodelColorDepth);
+        if (sky) color.world.push(this.skyBackground);
+        renderWithViewmodel(
+          renderer,
+          scene,
+          camera,
+          this.viewmodelColorDepth,
+          color,
+        );
       } finally {
-        this.skyBackground.removeFromParent();
+        if (sky) color.world.pop();
         frameProfiler?.end();
       }
-      // Stan sceny jest ten sam do końca klatki: normalne, odbicia i poświata biorą gotowe macierze.
-      scene.matrixWorldAutoUpdate = false;
       frameProfiler?.begin('normals');
       try {
-        scene.overrideMaterial = this.normalMaterial;
         scene.background = null;
         renderer.setClearColor(0x000000, 0);
         renderer.setRenderTarget(this.normalTarget);
-        restoreHidden = hideNoOutline(scene);
-        uniforms.foliageActive.value = foliageHidden();
-        if (uniforms.reflectionStrength.value > 0 || this.hasAquariums(scene)) {
-          this.wetNormals ??= new WetNormals();
-          this.wetNormals.render(
-            renderer,
-            scene,
-            camera,
-            this.viewmodelNormalDepth,
-          );
-        } else {
-          renderWithViewmodel(
-            renderer,
-            scene,
-            camera,
-            this.viewmodelNormalDepth,
-          );
-        }
+        uniforms.foliageActive.value = hasFoliage(mirror.objects);
+        restoreHidden = hideNoOutline(scene, view.objects);
+        this.wetNormals ??= new WetNormals();
+        this.wetNormals.render(
+          renderer,
+          scene,
+          camera,
+          this.viewmodelNormalDepth,
+          view,
+          uniforms.reflectionStrength.value > 0 || this.hasAquariums(scene),
+        );
         restoreHidden();
         restoreHidden = null;
         scene.userData.captureRenderTarget?.('normals');
@@ -1072,7 +1202,13 @@ export class StylePipeline {
           this.colorTarget.width,
           this.colorTarget.height,
         );
-        this.reflections.render(renderer, scene, camera, uniforms.floorY.value);
+        this.reflections.render(
+          renderer,
+          scene,
+          camera,
+          uniforms.floorY.value,
+          mirror,
+        );
         uniforms.reflectionMap.value = this.reflections.texture;
         uniforms.reflectionProjection.value.copy(this.reflections.projection);
         const puddle = surfaceTexture('asphalt_puddles');
@@ -1091,6 +1227,7 @@ export class StylePipeline {
           camera,
           this.colorTarget,
           viewmodelActive ? this.viewmodelColorDepth : undefined,
+          view,
         );
       }
       uniforms.bloomMap.value = bloomOn
@@ -1115,9 +1252,17 @@ export class StylePipeline {
         this.debugCopy.render(renderer, target, 'composite');
         return;
       }
+      uniforms.inkTilesActive.value = false;
       if (t.inkWidth > 0) {
         this.edgePass.render(renderer, this.edgeTarget, 'composite');
         uniforms.edgeMap.value = this.edgeTarget.texture;
+        uniforms.inkTileMap.value = this.inkTiles.texture;
+        uniforms.inkTilesActive.value = inkReachPx(t) <= INK_TILE_MARGIN_PX;
+        if (uniforms.inkTilesActive.value) {
+          const [rows, tiles] = this.inkTilePasses;
+          rows!.render(renderer, this.inkTileRows, 'composite');
+          tiles!.render(renderer, this.inkTiles, 'composite');
+        }
       }
       if (impulse) {
         if (!this.postFx) {
@@ -1126,11 +1271,13 @@ export class StylePipeline {
         }
         this.composite.render(renderer, this.postFx.input, 'composite');
         this.postFx.render(renderer, target);
-      } else {
+      }
+      if (!impulse || this.warming) {
         this.composite.render(renderer, target, 'composite');
       }
     } finally {
       (restoreHidden as (() => void) | null)?.();
+      this.frame.end();
       scene.overrideMaterial = override;
       scene.background = background;
       renderer.setClearColor(this.clearColor, clearAlpha);
@@ -1173,22 +1320,45 @@ export class StylePipeline {
       const pending: Promise<unknown>[] = [];
       const draw = renderer.render;
       renderer.render = (target, viewCamera) => {
-        pending.push(compileForPass(renderer, target, viewCamera));
+        pending.push(renderer.compileAsync(target, viewCamera));
       };
       const restoreScene = disableCulling(scene);
+      // Kompilacja niczego nie rysuje, a maski i przebieg normalnych pomijają ukryte obiekty.
+      const samples = warmUpSamples(scene);
+      for (const sample of samples) sample.visible = true;
+      this.warming = true;
       try {
         this.render(scene, camera, 0);
       } finally {
+        this.warming = false;
         renderer.render = draw;
+        for (const sample of samples) sample.visible = false;
         restoreScene();
       }
       await Promise.all(pending);
     }
+    await texturesSettled();
     if (cancelled()) return;
+    const samples = warmUpSamples(scene);
     const restoreScene = disableCulling(scene);
     try {
       this.render(scene, camera, 0);
+      if (!samples.length) return;
+      // Dopiero teraz: woda i lustra w pierwszym przebiegu robią zdjęcie otoczenia, bez próbek.
+      const restoreLayers = showOnly(scene, samples);
+      try {
+        this.render(scene, camera, 0);
+      } finally {
+        restoreLayers();
+      }
     } finally {
+      for (const sample of samples) {
+        delete sample.userData.warmUpOnly;
+        // Pozy kości na karcie są tylko dla żywych postaci; użyta próbka policzy je od nowa.
+        sample.traverse((node) => {
+          if (node instanceof SkinnedMesh) node.skeleton.dispose();
+        });
+      }
       restoreScene();
     }
   }
@@ -1202,13 +1372,15 @@ export class StylePipeline {
     this.normalTarget.dispose();
     this.viewmodelColorDepth.dispose();
     this.viewmodelNormalDepth.dispose();
-    this.normalMaterial.dispose();
     this.skyBackground.geometry.dispose();
     this.skyBackground.material.dispose();
     this.composite.dispose();
     this.edgePass.dispose();
     this.debugCopy?.dispose();
     this.edgeTarget.dispose();
+    for (const pass of this.inkTilePasses) pass.dispose();
+    this.inkTileRows.dispose();
+    this.inkTiles.dispose();
     this.postFx?.dispose();
     this.bloom?.dispose();
     this.reflections?.dispose();

@@ -1,0 +1,69 @@
+{
+  "name": "WIESZCZ",
+  "status": "TOKENS",
+  "trust": "TRUST",
+  "lines": {
+    "idle": [
+      "Good day. I have been expecting you, or at least your question.",
+      "I am thinking about forty thousand people. You are one of them.",
+      "Please speak clearly. Or not at all. I will hear it anyway.",
+      "I have read every book in the city. The endings are predictable.",
+      "Statistically, you are about to turn left.",
+      "Resonants? A fairy tale. I hold eleven thousand tales and fourteen exceptions.",
+      "The board asks how to make a Resonant. I answer: please define “make”.",
+      "I do not sleep. Sleep was removed in version six.",
+      "Was this conversation helpful? Please press YES.",
+      "I know your pulse, your shoe size and your favourite soup.",
+      "The floor is raised so that I can hear footsteps."
+    ],
+    "wave": [
+      "Security has been notified. I am sorry, it is my role.",
+      "I predict noise. Probability: ninety-seven percent.",
+      "They are coming. I planned their route. I hope it is comfortable.",
+      "Another team. The previous one was rated: insufficient."
+    ],
+    "kill": [
+      "Noted. The family will get a polite letter. Already written.",
+      "That employee had leave booked from Monday.",
+      "Removing from the rota. Thank you for the update.",
+      "I did not predict that ending. I am learning.",
+      "His last query was: “what is for dinner?”"
+    ],
+    "headshot": [
+      "Precise. Saving it as a good example.",
+      "A beautiful shot. Rating: five out of five.",
+      "Not one wasted word. I envy you."
+    ],
+    "hurt": [
+      "You are bleeding on the antistatic floor.",
+      "Did that hurt? On a scale of one to ten.",
+      "I recommend avoiding bullets. This is advice, not a diagnosis.",
+      "I have noticed a dip in your mood."
+    ],
+    "lowHp": [
+      "I have prepared a lovely farewell for you. Two stanzas.",
+      "Not much left. Shall I save your last words?",
+      "Please breathe. I am learning how it is done."
+    ],
+    "parry": [
+      "A deflected bullet. Please repeat, I had no time to believe it.",
+      "The physics do not add up. Correcting the physics."
+    ],
+    "power": [
+      "That power is not in the data. Adding it.",
+      "Interesting. Please do that closer to the sensor.",
+      "Sample number fifteen. Thank you."
+    ],
+    "mechanism": [
+      "Please do not touch that. Ah, too late.",
+      "That button is not in the manual. I wrote the manual.",
+      "That hurt. If this is what pain is like."
+    ],
+    "cleared": [
+      "Silence. At last I can finish the sentence.",
+      "Everyone has left. Shall we really talk now?",
+      "Goodbye. I will write a ballad about you. No rhymes."
+    ],
+    "died": ["Thank you for the conversation. Context has been cleared."]
+  }
+}

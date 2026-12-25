@@ -94,6 +94,18 @@ function prepareHelixModel(name: string, telegraphS: number): void {
   });
 }
 
+/** Obrócony kwadrat nad wrogiem, którego można dobić. */
+export function executeMarker(): Mesh<RingGeometry, MeshBasicMaterial> {
+  return new Mesh(
+    new RingGeometry(0.16, 0.21, 4),
+    new MeshBasicMaterial({
+      color: 0xff3028,
+      side: DoubleSide,
+      toneMapped: false,
+    }),
+  );
+}
+
 export function createEnemyView(
   enemy: Enemy,
   loadModels = true,
@@ -148,15 +160,10 @@ export function createEnemyView(
     d.cloak || d.blink || d.burrow || d.decoys || d.decoy
       ? new CloakView(enemy, view.root, d.decoys !== undefined)
       : undefined;
-  const geometry = new RingGeometry(0.16, 0.21, 4);
-  const red = new Color(0xff3028);
   const white = new Color(0xffd8bd);
-  const material = new MeshBasicMaterial({
-    color: red,
-    side: DoubleSide,
-    toneMapped: false,
-  });
-  const marker = new Mesh(geometry, material);
+  const marker = executeMarker();
+  const { geometry, material } = marker;
+  const red = material.color.clone();
   marker.name = 'executeMarker';
   const top = enemy.definition.body
     ? enemy.definition.body.centerY + enemy.definition.body.height / 2

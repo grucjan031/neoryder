@@ -85,7 +85,16 @@ export const weatherSchema = z
     }),
     ambience: z.array(
       z.object({
-        kind: z.enum(['rain', 'wind', 'generator', 'crowd', 'fire']),
+        kind: z.enum([
+          'rain',
+          'wind',
+          'generator',
+          'crowd',
+          'fire',
+          'hum',
+          'screens',
+          'radio',
+        ]),
         gain: unit,
         radiusM: positive,
       }),

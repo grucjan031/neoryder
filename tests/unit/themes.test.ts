@@ -63,6 +63,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'luxuryResidence',
     'mall',
     'metroStation',
+    'modelRain',
     'mothDepot',
     'neonStreet',
     'nereida',
@@ -293,6 +294,7 @@ it('neon dodaje tylko trzy passy odbić w 1/2, a white nie tworzy ich ani nie re
     },
     getClearColor: (c: Color) => c.set('#000000'),
     getClearAlpha: () => 1,
+    setOpaqueSort: () => undefined,
     setClearColor: () => {},
     render: () => {
       sizes.push(target ? `${target.width}x${target.height}` : 'screen');

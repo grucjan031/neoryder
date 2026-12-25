@@ -1,0 +1,4 @@
+{
+  "screen_run31_tokens": { "scroll": [0, 0.035] },
+  "screen_run31_leds": { "blink": { "cells": [32, 32], "hz": 5, "share": 0.4 } }
+}
