@@ -369,6 +369,7 @@
   gap: var(--sp-1);
 }
 .gear__detail-title h2 {
+  color: var(--rarity);
   font-size: var(--fs-26);
   line-height: 1.1;
 }
