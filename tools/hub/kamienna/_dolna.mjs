@@ -605,7 +605,7 @@ function lights(L) {
       FLOOR + 2.1,
       z + 2.4,
       r === PRESS ? C.violet : r === ARMORY ? C.blue : C.green,
-      11,
+      r === HOSPITAL ? 4 : 11,
       7,
       seen,
     );
@@ -818,7 +818,7 @@ export function dolnaSigns(L) {
     2.5,
     0.28,
     -Q,
-    C.white,
+    C.amber,
   );
   const floor = (texture, x, z, w, yaw) =>
     decal(L, texture, x, FLOOR + 0.02, z, w, w / 2, yaw, 'floor', {
@@ -1156,7 +1156,7 @@ function shaftLife(L) {
     L,
     'poster',
     'pst_graffiti_c',
-    -31.4,
+    -32.5,
     FLOOR + 1.5,
     SHAFT.bottom + 0.02,
     2,
