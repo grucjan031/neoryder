@@ -582,6 +582,35 @@ export class ArenaSurfaceNavigation {
       }
     return best;
   }
+  /** Najbliższa komórka nie wyżej niż `p`, w tym samym obszarze co `goal`. */
+  private below(p: Vec3, goal: number): number | undefined {
+    const areas = (this.areas ??= this.labelAreas());
+    const r = tuning.arena.flierCells;
+    let best: number | undefined;
+    let bestD = Infinity;
+    for (let dx = -r; dx <= r; dx++)
+      for (let dz = -r; dz <= r; dz++) {
+        const column = this.columns.get(
+          this.key({
+            ...p,
+            x: p.x + dx * this.cell,
+            z: p.z + dz * this.cell,
+          }),
+        );
+        for (const i of column ?? []) {
+          const c = this.cells[i]!.position;
+          if (areas[i] !== areas[goal] || c.y - p.y > this.rise) continue;
+          // Piętro dokładnie pod dronem wygrywa z sąsiednią kolumną na innym poziomie.
+          const d =
+            Math.hypot(c.x - p.x, c.z - p.z) + Math.max(0, p.y - c.y) / 2;
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        }
+      }
+    return best;
+  }
   private field(goal: number): Int32Array {
     const cached = this.fields.get(goal);
     if (cached) return cached;
@@ -616,6 +645,7 @@ export class ArenaSurfaceNavigation {
       offsets,
       edges: Uint32Array.from(edges),
       locate: (p) => this.locate(p),
+      below: (p, goal) => this.below(p, goal),
       prefix: (origin, goal, depth) => {
         const result: number[] = [];
         const field = this.field(goal);

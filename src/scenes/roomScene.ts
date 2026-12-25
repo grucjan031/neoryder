@@ -18,6 +18,7 @@ import { InmateView } from '../render/inmateView';
 import { BroadcastView } from '../render/broadcastView';
 import { rayAabbDistance } from '../world/hubStations';
 import { padAimTargets } from './padAimTargets';
+import { StrandedWatch } from '../enemies/stranded';
 import { Conquest } from '../world/conquest';
 import { conquestMode, assaultMode, heistMode } from '../world/modes';
 import { Heist, type HeistEnemy } from '../world/heist';
@@ -54,7 +55,7 @@ import { MissionObjectives } from '../world/missionObjectives';
 import { missionDefinitions } from '../world/missions';
 import { MissionView } from '../render/missionView';
 import { MissionHud } from '../ui/missionUi';
-import { loadWaves } from '../world/waves';
+import { loadWaves, scaledMaxAlive } from '../world/waves';
 import type {
   MissionDefinition,
   MissionObjective,
@@ -2074,6 +2075,26 @@ export class RoomScene implements Scene {
     );
   }
 
+  private strandedWatch?: StrandedWatch;
+  private get stranded(): StrandedWatch {
+    return (this.strandedWatch ??= new StrandedWatch(
+      this.ctx.tuning.enemies.stranded,
+      {
+        hidden: (point) => this.spawnHidden()(point),
+        place: () =>
+          this.selectWavePoint(
+            this.waves.spawnPoints,
+            this.waves.minSpawnDistance,
+            this.strandedRng,
+          ) ?? null,
+      },
+    ));
+  }
+  private strandedRngSource?: Rng;
+  private get strandedRng(): Rng {
+    return (this.strandedRngSource ??= this.ctx.rng.fork('stranded'));
+  }
+
   private readonly selectWavePoint: NonNullable<
     WaveDirectorDeps['selectSpawn']
   > = (points, minM, rng) => {
@@ -2116,7 +2137,13 @@ export class RoomScene implements Scene {
   ): EntityId | null {
     if (
       this.aliveEnemies() >=
-      Math.min(this.waves.maxAlive, this.layout.maxAlive ?? this.waves.maxAlive)
+      scaledMaxAlive(
+        Math.min(
+          this.waves.maxAlive,
+          this.layout.maxAlive ?? this.waves.maxAlive,
+        ),
+        this.manager.difficulty,
+      )
     )
       return null;
     if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies) {
@@ -2692,6 +2719,7 @@ export class RoomScene implements Scene {
             target && target.id !== this.playerId ? target.position : feet;
           enemy.moveGoalFinal = true;
         });
+        this.stranded.step(dt, this.manager);
       }
       this.mission?.step(dt, this.player.getState().position);
       this.openMissionDock();

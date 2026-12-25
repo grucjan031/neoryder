@@ -41,7 +41,8 @@ export interface EnemyDirectorApi {
 }
 
 export interface DirectorDeps {
-  target(): { id: EntityId; position: Vec3 } | null;
+  /** `yaw` = kierunek patrzenia gracza; bez niego nie ma limitu ataków spoza kadru. */
+  target(): { id: EntityId; position: Vec3; yaw?: number } | null;
   position(id: EntityId): Vec3 | null;
   /** false, gdy odcinek gracz→slot przecina świat. Bez tej funkcji każdy slot jest dostępny. */
   clear?(from: Vec3, to: Vec3): boolean;
@@ -213,10 +214,40 @@ export class EnemyDirector implements EnemyDirectorApi {
     return false;
   }
 
+  /** Czy wróg stoi poza kadrem gracza (stożek `rear.viewHalfDeg`). */
+  private behind(id: EntityId): boolean {
+    const target = this.deps.target();
+    const from = this.deps.position(id);
+    const rear = this.tactics?.tuning.rear;
+    if (!rear || !from || target?.yaw === undefined) return false;
+    const x = from.x - target.position.x,
+      z = from.z - target.position.z;
+    const length = Math.hypot(x, z);
+    return (
+      length > epsilon &&
+      (-x * Math.sin(target.yaw) - z * Math.cos(target.yaw)) / length <
+        Math.cos((rear.viewHalfDeg * Math.PI) / 180)
+    );
+  }
+
+  /** Spoza kadru atakuje naraz najwyżej `rear.attackers` wrogów; reszta podchodzi i czeka. */
+  private rearFull(id: EntityId): boolean {
+    if (!this.tactics || !this.behind(id)) return false;
+    let held = 0;
+    for (const other of this.holders.keys()) if (this.behind(other)) held++;
+    return held >= this.tactics.tuning.rear.attackers;
+  }
+
   requestToken(id: EntityId, kind: TokenKind): boolean {
     const holder = this.holders.get(id);
     if (holder) return holder.kind === kind;
     const queue = this.waiting[kind];
+    if (this.rearFull(id)) {
+      // Nie blokuje kolejki tym, których gracz widzi.
+      const waiting = queue.indexOf(id);
+      if (waiting >= 0) queue.splice(waiting, 1);
+      return false;
+    }
     let index = queue.indexOf(id);
     if (index < 0) index = queue.push(id) - 1;
     this.seen[kind].add(id);

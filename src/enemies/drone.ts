@@ -5,6 +5,7 @@ import {
   Ball,
   ColliderDesc,
   QueryFilterFlags,
+  Ray,
   RigidBodyDesc,
 } from '@dimforge/rapier3d-compat';
 import type { Collider, RigidBody } from '@dimforge/rapier3d-compat';
@@ -14,7 +15,7 @@ import type { GameContext } from '../core/context';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
 import { detonateBlast } from './explosion';
-import { clearWorld } from './tactics';
+import { clearWorld, leadPoint } from './tactics';
 import { attackRate } from './supportAura';
 import { pickScreenAnchor, screenPoint } from './supportPick';
 import type { EntityId } from '../core/events';
@@ -45,9 +46,10 @@ const copy = (s: EnemySnapshot): EnemySnapshot => ({
 
 /**
  * Dron (F2-13): lata bez character controllera — kinematyczna kula na stałej wysokości
- * (`hoverHeightM` nad spawnem), krąży wokół celu w odległości `preferredRange` i strzela seriami
+ * (`hoverHeightM` nad podłogą), krąży wokół celu w odległości `preferredRange` i strzela seriami
  * jak Strzelec (token 'shot' dyrektora). Ruch sprawdza `castShape` kuli po świecie: przy ścianie
- * ślizga się po niej, a po utknięciu może poszukać nowej pozycji na orbicie.
+ * ślizga się po niej, a po utknięciu może poszukać nowej pozycji na orbicie. Bez widoku gracza leci
+ * jego śladem po trasie nawigacji (`flierRoute`), więc trafia też na inne piętro.
  * Pozycja snapshotów to środek drona.
  */
 export class Drone implements Enemy {
@@ -56,13 +58,22 @@ export class Drone implements Enemy {
   previous: EnemySnapshot;
   current: EnemySnapshot;
   removed = false;
+  moveGoal?: Vec3;
+  moveGoalFinal?: boolean;
+  routeToPlayer?: boolean;
+  /** Podłoga pod dronem; ruch po trasie ją zmienia. */
+  private floorM: number;
+  private floorProbeS = 0;
+  private lostS = 0;
+  private stuckS = 0;
+  private stuckAt: Vec3 | null = null;
+  private liftStep = 0;
   private readonly ranged;
   private readonly flight;
   private readonly projectiles;
   private readonly body: RigidBody;
   private readonly hurtbox: Collider;
   private readonly shape: Ball;
-  private readonly altitude: number;
   private readonly off: (() => void)[] = [];
   private readonly rng;
   private readonly impulse = { x: 0, y: 0, z: 0 };
@@ -120,7 +131,7 @@ export class Drone implements Enemy {
       new Health(() => this.stats.get('maxHealth')),
       { stats: this.stats },
     );
-    this.altitude = position.y + this.flight.hoverHeightM;
+    this.floorM = position.y;
     const center = { x: position.x, y: this.altitude, z: position.z };
     this.body = deps.world.createRigidBody(
       RigidBodyDesc.kinematicPositionBased()
@@ -188,6 +199,77 @@ export class Drone implements Enemy {
     );
   }
 
+  moveTo(feet: Vec3): void {
+    this.floorM = feet.y;
+    const at = { x: feet.x, y: this.altitude, z: feet.z };
+    this.body.setTranslation(at, true);
+    this.body.setNextKinematicTranslation(at);
+    this.current.position = { ...at };
+  }
+
+  get groundM(): number {
+    return this.floorM;
+  }
+
+  private get altitude(): number {
+    return this.floorM + this.flight.hoverHeightM;
+  }
+
+  /** Punkt trasy do gracza, gdy dron go nie widzi; `null` = lata jak zwykle. */
+  private route(dt: number, los: boolean): Vec3 | null {
+    const t = this.ctx.tuning.enemies.flierRoute;
+    this.lostS = los ? 0 : this.lostS + dt;
+    if (!this.routeToPlayer || !this.moveGoal || this.lostS < t.lostS)
+      return null;
+    const p = this.current.position;
+    this.floorProbeS -= dt;
+    if (this.floorProbeS <= 0) {
+      this.floorProbeS = t.floorProbeS;
+      const hit = this.deps.world.castRay(
+        new Ray(p, { x: 0, y: -1, z: 0 }),
+        t.floorProbeM,
+        true,
+        QueryFilterFlags.EXCLUDE_SENSORS,
+        interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+      );
+      if (hit) this.floorM = p.y - hit.timeOfImpact;
+    }
+    const goal = this.moveGoal;
+    // Schody i rampy: wznosi się przed stopniem, a opada dopiero nad niższą podłogą.
+    const at = this.stuckAt;
+    if (
+      !at ||
+      Math.hypot(p.x - at.x, p.z - at.z) > this.flight.radiusM ||
+      los
+    ) {
+      this.stuckAt = { ...p };
+      this.stuckS = 0;
+    } else if ((this.stuckS += dt) >= t.stuckS) {
+      // Półka albo belka na wysokości lotu: próbuje przelecieć niżej, potem wyżej.
+      this.stuckS = 0;
+      this.liftStep = (this.liftStep + 1) % t.liftsM.length;
+    }
+    const lift = Math.max(t.liftsM[this.liftStep]!, this.flight.radiusM * 2);
+    const climb = Math.min(t.hoverM, Math.max(0, goal.y - this.floorM));
+    return { x: goal.x, y: this.floorM + climb + lift, z: goal.z };
+  }
+
+  /** Prędkość lotu do punktu trasy: pełna w poziomie, w pionie najwyżej tyle samo. */
+  private toward(goal: Vec3, dt: number): Vec3 {
+    const p = this.current.position;
+    const speed = this.stats.get('moveSpeed');
+    const x = goal.x - p.x,
+      z = goal.z - p.z;
+    const flat = Math.hypot(x, z);
+    const ratio = Math.min(speed, flat / dt) / Math.max(flat, epsilon);
+    const vy = (goal.y - p.y) / Math.max(dt, epsilon);
+    return {
+      x: x * ratio,
+      y: Math.max(-speed, Math.min(speed, vy)),
+      z: z * ratio,
+    };
+  }
+
   protected onDamage(): void {}
 
   protected get aimTelegraphS(): number {
@@ -244,9 +326,20 @@ export class Drone implements Enemy {
 
   protected fire(target: Vec3): void {
     const origin = this.muzzle();
-    const dx = target.x - origin.x,
-      dy = target.y - origin.y,
-      dz = target.z - origin.z;
+    // Zamrożony punkt strzału (`aimLockS`) to obietnica dla gracza: bez wyprzedzenia.
+    const at =
+      this.ranged.aimLockS === undefined
+        ? leadPoint(
+            this.deps,
+            origin,
+            target,
+            this.ranged.projectileSpeed,
+            this.ctx.tuning.enemies.leadMaxS,
+          )
+        : target;
+    const dx = at.x - origin.x,
+      dy = at.y - origin.y,
+      dz = at.z - origin.z;
     const spread = (this.ranged.spreadDeg * Math.PI) / 180;
     const yaw = Math.atan2(dx, dz) + this.rng.float(-spread, spread);
     const pitch =
@@ -352,7 +445,9 @@ export class Drone implements Enemy {
       }
     }
     if (this.screen) return this.stepScreen(dt, target, this.screen);
-    const los = target !== null && this.hasLos(target.position);
+    const los =
+      target !== null && !target.guessed && this.hasLos(target.position);
+    const route = target ? this.route(dt, los) : null;
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
         this.transition(target ? 'reposition' : 'idle');
@@ -416,7 +511,9 @@ export class Drone implements Enemy {
       vx = x * ratio;
       vy = y * ratio;
       vz = z * ratio;
-    } else if (orbiting) {
+    } else if (orbiting && route)
+      ({ x: vx, y: vy, z: vz } = this.toward(route, dt));
+    else if (orbiting) {
       // Krążenie = składowa styczna (prędkość kątowa na bieżącym promieniu) + korekta promienia
       // do preferredRange. Gdy ściana blokuje korektę, ślizg zachowuje pełne krążenie.
       const speed = this.stats.get('moveSpeed');
@@ -549,6 +646,25 @@ export class Drone implements Enemy {
       else this.reassignS = cfg.reassignS;
     }
     const anchor = allies.find((a) => a.id === this.anchorId);
+    // Bez sojusznika do osłony albo z sojusznikiem za ścianą nie wisi w miejscu, tylko leci za graczem.
+    const route =
+      target && !jammed
+        ? this.route(
+            dt,
+            anchor
+              ? clearWorld(this.deps, s.position, {
+                  ...anchor.position,
+                  y: anchor.position.y + anchor.chestY,
+                })
+              : !target.guessed &&
+                  Math.hypot(
+                    target.position.x - s.position.x,
+                    target.position.z - s.position.z,
+                  ) <=
+                    this.ranged.preferredRange + this.ranged.rangeTolerance &&
+                  this.hasLos(target.position),
+          )
+        : null;
     let goal: Vec3 | null = null;
     if (jammed)
       goal = { x: s.position.x, y: floor + cfg.offHeightM, z: s.position.z };
@@ -573,7 +689,9 @@ export class Drone implements Enemy {
     let vx = 0,
       vy = 0,
       vz = 0;
-    if (goal && s.state !== 'stunned') {
+    if (route && s.state !== 'stunned')
+      ({ x: vx, y: vy, z: vz } = this.toward(route, dt));
+    else if (goal && s.state !== 'stunned') {
       const x = goal.x - s.position.x,
         y = goal.y - s.position.y,
         z = goal.z - s.position.z;
@@ -653,14 +771,21 @@ export class Drone implements Enemy {
         dz = target.position.z - s.position.z;
       const distance = Math.hypot(dx, dy, dz);
       if (distance <= k.triggerM) return this.detonate(k, target);
-      const speed = this.stats.get('moveSpeed');
-      const weave = Math.sin(this.fuseS * 5 + this.weavePhase) * k.weaveRadS;
-      const yaw = Math.atan2(dx, dz) + weave;
-      const flat = Math.hypot(dx, dz);
-      const pitch = Math.atan2(dy, flat);
-      vx = Math.sin(yaw) * Math.cos(pitch) * speed;
-      vz = Math.cos(yaw) * Math.cos(pitch) * speed;
-      vy = Math.sin(pitch) * speed;
+      const route = this.route(
+        dt,
+        !target.guessed && clearWorld(this.deps, s.position, target.position),
+      );
+      if (route) ({ x: vx, y: vy, z: vz } = this.toward(route, dt));
+      else {
+        const speed = this.stats.get('moveSpeed');
+        const weave = Math.sin(this.fuseS * 5 + this.weavePhase) * k.weaveRadS;
+        const yaw = Math.atan2(dx, dz) + weave;
+        const flat = Math.hypot(dx, dz);
+        const pitch = Math.atan2(dy, flat);
+        vx = Math.sin(yaw) * Math.cos(pitch) * speed;
+        vz = Math.cos(yaw) * Math.cos(pitch) * speed;
+        vy = Math.sin(pitch) * speed;
+      }
       const delta = Math.atan2(
         Math.sin(Math.atan2(dx, dz) - s.yaw),
         Math.cos(Math.atan2(dx, dz) - s.yaw),

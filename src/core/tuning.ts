@@ -1797,6 +1797,8 @@ export const tuning = {
     instanceMergeTriangles: 30000,
     /** Promień (komórki siatki), w którym nawigacja szuka najbliższej przejezdnej komórki dla startu/celu poza siatką. */
     navFallbackCells: 2,
+    /** Promień (komórki siatki), w którym latający szuka podłogi pod sobą: nad meblem albo szybem nie ma komórki. */
+    flierCells: 5,
     /** Odsunięcie próbnego punktu od środka zablokowanej komórki nawigacji (ułamek boku). */
     navNudgeCells: 0.4,
     /** Największy bok komórki wnętrza (map runu); większe siatki wielkich aren działają po staremu. */
@@ -2203,7 +2205,7 @@ export const tuning = {
     /**
      * Podwozia wieżyczek jezdnych (src/enemies/wheelDrive.ts); prędkości, dystanse i progi terenu są w danych
      * wroga (`drive`). `reverseM`/`reverseRad` kiedy cofa zamiast zawracać, `pivotRad` od tej odchyłki skręca
-     * w miejscu, `probeM` rozstaw prób terenu, `wallM` od tej wysokości przeszkoda to ściana, `barredS`
+     * w miejscu, `slipFrac`/`slipS` poślizg przed ścianą, `probeM` rozstaw prób terenu, `wallM` od tej wysokości przeszkoda to ściana, `barredS`
      * przerwa przed kolejną próbą nieprzejezdnej trasy, `passageM` wolne przejście obok zaparkowanego
      * podwozia, `narrowPenalty` kara za stanowisko w wąskim gardle, `yieldS` po tylu sekundach ustępuje
      * napierającemu wrogowi, `contactS` jak długo musi widzieć cel, zanim stanie, `jamS`/`jamScale` przeciskanie się w zatorze,
@@ -2214,6 +2216,7 @@ export const tuning = {
       arriveM: 0.2,
       restMps: 0.05,
       slipFrac: 0.35,
+      slipS: 0.08,
       crawlMps: 1,
       reverseM: 3.2,
       reverseRad: 2,
@@ -2263,6 +2266,23 @@ export const tuning = {
       gradeS: 0.12,
       soundM: 0.9,
     },
+    /**
+     * Uczciwość ataków spoza kadru: naraz atakuje najwyżej `attackers` wrogów stojących poza stożkiem
+     * `viewHalfDeg` od kierunku patrzenia gracza (wręcz i strzał razem).
+     */
+    rear: { viewHalfDeg: 55, attackers: 1 },
+    /**
+     * Wypad ciosu wręcz (dane wroga: `lunge`): `stopFrac` część zasięgu ciosu, na której wróg staje przed
+     * graczem, `levelM` największa różnica wysokości, przy której wolno zacząć.
+     */
+    lunge: { stopFrac: 0.7, levelM: 0.9 },
+    /**
+     * Dobieg: wróg pokoju prowadzony trasą do gracza przyspiesza (`scale`, w danych wroga `hurryScale`), gdy
+     * jest dalej niż `fromM`, a wraca do zwykłego kroku poniżej `untilM`.
+     */
+    hurry: { fromM: 18, untilM: 13, scale: 1.4 },
+    /** Najdalsze przewidywanie ruchu gracza przy strzale (s); siła wyprzedzenia: `lead` w difficulty.json. */
+    leadMaxS: 0.8,
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
     /**
      * Pociski wrogów z kontrolą gracza (B-Z14: granat, moździerz, rakieta, mina; src/enemies/ordnance.ts).
@@ -2424,6 +2444,21 @@ export const tuning = {
     strafeFlipS: 1.4,
     /** Strzelec bliżej niż pasmo dystansu strzela, gdy odwrót trwa już tyle sekund. */
     closeShotAfterS: 2.5,
+    /** Latający bez widoku gracza: po `lostS` leci trasą nawigacji, `hoverM` nad podłogą, także na inne piętro. */
+    flierRoute: {
+      lostS: 0.6,
+      hoverM: 1.5,
+      floorProbeS: 0.15,
+      floorProbeM: 6,
+      /** Zaklinowany na trasie co `stuckS` próbuje kolejnej wysokości nad podłogą. */
+      stuckS: 0.7,
+      liftsM: [1.5, 0.9, 2.3],
+    },
+    /**
+     * Siatka bezpieczeństwa (`src/enemies/stranded.ts`): wróg z trasą do gracza, który przez `afterS` nie
+     * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
+     */
+    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8 },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,

@@ -115,8 +115,9 @@ export function readRoom(scene: RoomScene): FighterView {
   let charge: FighterView['charge'];
   scene['manager'].forEach((enemy) => {
     const s = enemy.current;
-    if (enemy.removed || s.state === 'dead') return;
     const d = enemy.definition;
+    // Gniazdo roju nie ma ciała: celem są jego kule.
+    if (enemy.removed || s.state === 'dead' || d.kind === 'swarmNest') return;
     const lift = s.airM ?? 0;
     const chestY = d.body?.centerY ?? 0;
     const headY = d.body?.headY ?? 0;

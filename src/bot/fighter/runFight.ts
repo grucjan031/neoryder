@@ -78,6 +78,8 @@ export interface RoomResult {
   /** Trafienia spoza kadru bez wcześniejszej zapowiedzi na ekranie ani znaczniku. */
   blind: Record<string, number>;
   damageBy: Record<string, number>;
+  /** Ataki wrogów wg typu: rozpoczęte zapowiedzi, wykonane ciosy lub serie i trafienia. */
+  attacks: Record<string, [number, number, number]>;
   /** Obrażenia zadane przez gracza wg spella, broni albo ostrza. */
   dealt: Record<string, number>;
   /** Suma sekund od pierwszego trafienia do śmierci i liczba zabitych, wg wroga. */
@@ -179,6 +181,7 @@ class RoomMeter {
       hits: 0,
       blind: {},
       damageBy: {},
+      attacks: {},
       dealt: {},
       kills: {},
       spells: {},
@@ -191,6 +194,7 @@ class RoomMeter {
     const player = room['playerId'];
     const count = (record: Record<string, number>, key: string, n = 1) =>
       (record[key] = (record[key] ?? 0) + n);
+    const attack = (kind: string) => (r.attacks[kind] ??= [0, 0, 0]);
     this.off.push(
       bus.on('enemy_telegraph', ({ id, kind, durationS }) => {
         this.telegraphs.set(id, { kind, durationS });
@@ -235,6 +239,7 @@ class RoomMeter {
         r.hits++;
         r.maxHit = Math.max(r.maxHit, amount);
         count(r.damageBy, kind, amount);
+        attack(kind)[2]++;
         this.recent.push({ at: this.timeS, amount });
         if (killed) r.fallS = this.timeS - this.fullAt;
         if (dir && Math.hypot(dir.x, dir.z) > 0.1) {
@@ -279,6 +284,18 @@ class RoomMeter {
       }
       if (enemy.removed || s.state === 'dead') return;
       alive++;
+      const before = this.states.get(enemy.id);
+      if (before !== s.state) {
+        this.states.set(enemy.id, s.state);
+        const phase =
+          s.state === 'telegraph' || (s.state === 'aim' && before !== 'burst')
+            ? 0
+            : s.state === 'swing' || s.state === 'burst'
+              ? 1
+              : -1;
+        if (phase >= 0)
+          (r.attacks[enemy.definition.id] ??= [0, 0, 0])[phase as 0 | 1]++;
+      }
       sources.push(enemy);
       const p = s.position;
       const y = p.y + (enemy.definition.body?.centerY ?? 0);
@@ -353,6 +370,7 @@ class RoomMeter {
     }
   }
   private readonly sights = new Map<number, boolean>();
+  private readonly states = new Map<number, string>();
 
   finish(outcome: RoomResult['outcome']): RoomResult {
     for (const off of this.off.splice(0)) off();

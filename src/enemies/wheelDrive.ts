@@ -71,6 +71,7 @@ export class WheelDrive {
   private roamS = 0;
   private barredS = 0;
   private steepS = 0;
+  private slipS = 0;
   private crowdS = 0;
   private jamS = 0;
   private contactS = 0;
@@ -176,10 +177,13 @@ export class WheelDrive {
       (to.z - from.z) * Math.cos(this.yaw);
     // Przed ścianą koła nie mielą na pełnych obrotach: zostaje najwyżej prędkość pełzania.
     // Na schodach zostaje pęd, bo pełzając, podwozie zsuwa się z krawędzi stopnia.
-    if (
+    // Pojedynczy krok zatrzymany na spoinie klocków podłogi to nie ściana: poślizg musi potrwać.
+    this.slipS =
       !this.sloped &&
       Math.abs(along / dt) < Math.abs(this.velocity) * t.slipFrac
-    )
+        ? this.slipS + dt
+        : 0;
+    if (this.slipS >= t.slipS)
       this.velocity =
         Math.sign(this.velocity) *
         Math.min(Math.abs(this.velocity), t.crawlMps);

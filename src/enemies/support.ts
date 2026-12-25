@@ -32,6 +32,9 @@ export class Supporter implements Enemy {
   readonly current: EnemySnapshot;
   previous: EnemySnapshot;
   removed = false;
+  moveGoal?: Vec3;
+  moveGoalFinal?: boolean;
+  routeToPlayer?: boolean;
   private readonly body: EnemyBody;
   private readonly off: (() => void)[];
   private readonly rng;
@@ -238,7 +241,8 @@ export class Supporter implements Enemy {
       const dx = target.position.x - s.position.x,
         dz = target.position.z - s.position.z;
       const range = Math.hypot(dx, dz);
-      const sight = clearWorld(this.deps, origin, target.position);
+      const sight =
+        !target.guessed && clearWorld(this.deps, origin, target.position);
       const near = d.preferredRange! - d.rangeTolerance!,
         far = d.preferredRange! + d.rangeTolerance!;
       let busy = false;
@@ -481,8 +485,12 @@ export class Supporter implements Enemy {
               Math.hypot(desired.x - s.position.x, desired.z - s.position.z) >
                 this.ctx.tuning.enemies.tacticArrivalM
             )
-              goal = desired;
-            else if (!anchor && (range > far || !sight)) goal = target.position;
+              // Sojusznik za ścianą: trasa do gracza prowadzi tam, gdzie idzie front.
+              goal = clearWorld(this.deps, origin, { ...desired, y: origin.y })
+                ? desired
+                : (this.moveGoal ?? desired);
+            else if (!anchor && (range > far || !sight))
+              goal = (sight ? undefined : this.moveGoal) ?? target.position;
           }
         }
         if (goal) {

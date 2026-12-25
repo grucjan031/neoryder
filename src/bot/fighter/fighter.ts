@@ -647,13 +647,15 @@ export class Fighter {
         this.sprint = true;
       } else if (blade) {
         if (target.distance > far) {
+          // Na inne piętro prowadzi trasa, nawet gdy przeciwnika widać przez klatkę schodową.
           const direct =
+            (target.flying || Math.abs(target.feet.y - p.y) < 1.2) &&
             view.clear(
               dx / target.distance,
               dz / target.distance,
               Math.min(target.distance, 6),
             ) >=
-            Math.min(target.distance - target.radius, 6) - 0.4;
+              Math.min(target.distance - target.radius, 6) - 0.4;
           if (direct) add(dx, dz, 2);
           else {
             this.route = view.path(target.feet);

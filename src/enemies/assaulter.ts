@@ -478,6 +478,21 @@ export class Assaulter implements Enemy {
       this.cooldown = this.definition.cooldownS / attackRate(this.stats);
   }
 
+  /** Dystans, z którego wolno zacząć zapowiedź zwykłego ciosu. */
+  private get strikeRange(): number {
+    return this.definition.lunge?.rangeM ?? this.definition.attackRange;
+  }
+
+  /** Wypad tylko po równym i wolnym odcinku: nie przez ścianę ani w górę schodów. */
+  private lungeClear(target: Vec3): boolean {
+    const { x, y, z } = this.current.position;
+    const lift = this.geometry.centerY;
+    return (
+      Math.abs(target.y - (y + lift)) <= this.ctx.tuning.enemies.lunge.levelM &&
+      clearWorld(this.deps, { x, y: y + lift, z }, { ...target, y: y + lift })
+    );
+  }
+
   private releaseToken(): void {
     this.deps.director?.releaseToken(this.id);
     this.token = false;
@@ -514,7 +529,7 @@ export class Assaulter implements Enemy {
       this.token =
         director.requestGroupToken?.(
           this.id,
-          ready && distance <= this.definition.attackRange + epsilon,
+          ready && distance <= this.strikeRange + epsilon,
         ) ?? this.token;
     return this.token;
   }
@@ -654,7 +669,8 @@ export class Assaulter implements Enemy {
       !this.chimera?.friendlyStrike &&
       this.moveGoal &&
       (!target ||
-        (this.routeToPlayer && this.moveGoalFinal === false) ||
+        (this.routeToPlayer &&
+          (this.moveGoalFinal === false || target.guessed)) ||
         Math.hypot(
           target.position.x - s.position.x,
           target.position.z - s.position.z,
@@ -725,9 +741,11 @@ export class Assaulter implements Enemy {
       if (
         !s.move &&
         engaged &&
-        distance <= d.attackRange + epsilon &&
+        distance <= this.strikeRange + epsilon &&
         this.cooldown <= epsilon &&
         Math.abs(delta) <= turn + epsilon &&
+        (distance <= d.attackRange + epsilon ||
+          this.lungeClear(target.position)) &&
         this.deps.attackGate?.(this.id, d.telegraphS) !== false
       )
         this.transition('telegraph');
@@ -742,6 +760,25 @@ export class Assaulter implements Enemy {
       if (this.moveVelocity) {
         vx = this.moveVelocity.x;
         vz = this.moveVelocity.z;
+      }
+    } else if (
+      d.lunge &&
+      target &&
+      (s.state === 'telegraph' || s.state === 'swing')
+    ) {
+      const { approachScale, trackDegS, lockS, speedMS } = d.lunge;
+      const winding = s.state === 'telegraph';
+      if (winding && s.stateTimeS < d.telegraphS - lockS)
+        s.yaw = turnToward(s.yaw, Math.atan2(dx, dz), trackDegS, dt);
+      const gap =
+        distance - d.attackRange * this.ctx.tuning.enemies.lunge.stopFrac;
+      if (gap > 0) {
+        const v = Math.min(
+          winding ? this.stats.get('moveSpeed') * approachScale : speedMS,
+          gap / dt,
+        );
+        vx = Math.sin(s.yaw) * v;
+        vz = Math.cos(s.yaw) * v;
       }
     } else if (march && s.state === 'chase') {
       const gx = march.x - s.position.x,

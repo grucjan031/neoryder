@@ -26,6 +26,32 @@ export function clearWorld(
   );
 }
 
+/**
+ * Punkt strzału z wyprzedzeniem ruchu gracza (`lead` z poziomu trudności). Pociski są wolne i widoczne,
+ * więc zmiana kierunku po strzale zawsze wystarcza; `leadMaxS` ogranicza przewidywanie na dalekim dystansie.
+ */
+export function leadPoint(
+  deps: EnemyDependencies,
+  origin: Vec3,
+  target: Vec3,
+  speed: number,
+  maxS: number,
+): Vec3 {
+  const lead = deps.difficulty?.lead ?? 0;
+  const velocity = deps.getTarget()?.velocity;
+  if (!(lead > 0) || !velocity) return target;
+  const flight =
+    Math.min(
+      maxS,
+      Math.hypot(target.x - origin.x, target.z - origin.z) / speed,
+    ) * lead;
+  return {
+    x: target.x + velocity.x * flight,
+    y: target.y,
+    z: target.z + velocity.z * flight,
+  };
+}
+
 export function playerThreatens(
   deps: EnemyDependencies,
   id: number,

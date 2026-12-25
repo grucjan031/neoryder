@@ -163,6 +163,9 @@ export class Medic implements Enemy {
   readonly current: EnemySnapshot;
   previous: EnemySnapshot;
   removed = false;
+  moveGoal?: Vec3;
+  moveGoalFinal?: boolean;
+  routeToPlayer?: boolean;
   private readonly body: EnemyBody;
   private readonly off: (() => void)[];
   private wait = 0;
@@ -448,7 +451,8 @@ export class Medic implements Enemy {
         dz = target.position.z - s.position.z;
       const range = Math.hypot(dx, dz);
       const origin = { ...s.position, y: s.position.y + d.muzzle!.y };
-      const sight = clearWorld(this.deps, origin, target.position);
+      const sight =
+        !target.guessed && clearWorld(this.deps, origin, target.position);
       const heal = d.heal;
       // Gracz tuż obok: Sanitariusz porzuca leczenie i ucieka jak zwykle.
       if (heal && range < m.panicRangeM && this.healTarget !== null)
@@ -493,7 +497,8 @@ export class Medic implements Enemy {
           this.ctx.tuning.enemies.tacticArrivalM
         )
           this.exit = undefined;
-      } else if (range > far || !sight) goal = target.position;
+      } else if (range > far || !sight)
+        goal = (sight ? undefined : this.moveGoal) ?? target.position;
       if (goal) {
         this.change('reposition');
         const x = goal.x - s.position.x,

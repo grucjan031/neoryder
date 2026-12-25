@@ -18,7 +18,7 @@ import type { EnemyDefinition } from './enemySchema';
 import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
-import { clearWorld } from './tactics';
+import { clearWorld, leadPoint } from './tactics';
 import { attackRate } from './supportAura';
 import { DecoyMaster } from './decoys';
 import { snapshotOf } from './cloak';
@@ -964,9 +964,20 @@ export class Gunner implements Enemy {
       return;
     }
     const origin = this.muzzle();
-    const dx = target.x - origin.x,
-      dy = target.y - origin.y,
-      dz = target.z - origin.z;
+    // Zamrożony punkt strzału (`aimLockS`) to obietnica dla gracza: bez wyprzedzenia.
+    const at =
+      this.ranged.aimLockS === undefined
+        ? leadPoint(
+            this.deps,
+            origin,
+            target,
+            this.ranged.projectileSpeed,
+            this.ctx.tuning.enemies.leadMaxS,
+          )
+        : target;
+    const dx = at.x - origin.x,
+      dy = at.y - origin.y,
+      dz = at.z - origin.z;
     const spread = (this.ranged.spreadDeg * Math.PI) / 180;
     const yaw =
       (this.definition.kind === 'turret'
@@ -1269,7 +1280,8 @@ export class Gunner implements Enemy {
     const dx = target ? target.position.x - s.position.x : 0;
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
-    const los = target !== null && this.hasLos(target.position);
+    const los =
+      target !== null && !target.guessed && this.hasLos(target.position);
     if (this.decoys || this.isDecoy)
       this.stepDecoys(
         dt,
@@ -1319,6 +1331,7 @@ export class Gunner implements Enemy {
       this.guardPost(target.position);
     if (
       target &&
+      !target.guessed &&
       !los &&
       !this.definition.stationary &&
       !this.wheels &&
@@ -1340,7 +1353,8 @@ export class Gunner implements Enemy {
         (this.routeToPlayer
           ? !busy &&
             !engage &&
-            (this.moveGoalFinal === false || distance > this.maxRange)
+            // Bez linii strzału idzie do gracza także ostatnim prostym odcinkiem, zamiast stać za osłoną.
+            (!los || this.moveGoalFinal === false || distance > this.maxRange)
           : distance >
             (this.carry?.defendRangeM ??
               this.ctx.tuning.modes.conquest.detectRangeM)))
