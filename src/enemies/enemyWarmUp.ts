@@ -4,6 +4,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { tuning } from '../core/tuning';
 import { enemyDefinitions } from './registry';
 import { landingSparks, loadEnemyModel } from './enemyView';
+import { executeMarker } from './views';
 
 /** Zawsze w próbce: para pokrywa programy wszystkich pancerzy (skóra i sztywne części). */
 const COMMON_MODELS = ['enemy_trooper', 'enemy_gunner'];
@@ -33,7 +34,7 @@ export async function enemyWarmUp(kinds: Iterable<string>): Promise<Group> {
   group.name = 'enemy-warm-up';
   group.visible = false;
   group.userData.warmUpOnly = true;
-  group.add(landingSparks(1));
+  group.add(landingSparks(1), executeMarker());
   await Promise.all(
     [...names].map(async (name) => {
       const model = await loadEnemyModel(name);

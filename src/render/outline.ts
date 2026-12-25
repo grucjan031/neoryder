@@ -1140,7 +1140,8 @@ export class StylePipeline {
     uniforms.hatchThreshold.value = t.hatchThreshold;
     uniforms.hatchSpacing.value = t.hatchSpacing * pixels;
     uniforms.paintStrength.value = t.paintStrength;
-    const impulse = postFxOn && this.postFxState.active;
+    // Rozgrzewka kompiluje oba warianty kompozycji: pierwsze trafienie gracza włącza `postFx`.
+    const impulse = postFxOn && (this.postFxState.active || this.warming);
 
     const renderer = this.renderer;
     const target = renderer.getRenderTarget();
@@ -1270,7 +1271,8 @@ export class StylePipeline {
         }
         this.composite.render(renderer, this.postFx.input, 'composite');
         this.postFx.render(renderer, target);
-      } else {
+      }
+      if (!impulse || this.warming) {
         this.composite.render(renderer, target, 'composite');
       }
     } finally {

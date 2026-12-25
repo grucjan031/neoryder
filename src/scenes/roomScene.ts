@@ -1282,6 +1282,7 @@ export class RoomScene implements Scene {
       this.spellFx.load(this.powers.all),
     ]);
     if (this.powers.barrier) this.barrierView.prepare();
+    this.lightningView.prepare(this.powers.all);
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -1525,6 +1526,8 @@ export class RoomScene implements Scene {
       this.hazardView?.root,
       this.bossFx?.root,
       this.perks.fxRoot,
+      this.lightningView.root,
+      this.debrisView.root,
     ])
       if (fx) new WarmShow().show(fx);
     this.root.visible = true;
