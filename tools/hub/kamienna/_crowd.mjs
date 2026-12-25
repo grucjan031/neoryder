@@ -76,7 +76,6 @@ const bench = (x, z, side, seats) =>
 
 function kitchen() {
   zone('kitchen', () => {
-    one(1, 'work', -55.2, 11.95, 0, { pool: 'work' });
     one(2, 'work', -53.4, 11.55, 180, { pool: 'medic' });
     one(3, 'work', -51.2, 11.55, 180, { pool: 'work' });
   });
@@ -131,7 +130,7 @@ function kitchen() {
     ]);
   });
   zone('laundry', () => {
-    one(1, 'work', -42.1, 11.5, 180, { pool: 'work' });
+    one(2, 'work', -41, 11.5, 180, { pool: 'work' });
     one(3, 'pick', -37.6, 11.1, 180, { pool: 'medic' });
   });
 }
@@ -164,7 +163,6 @@ function memorial() {
 function loading() {
   zone('loading', () => {
     one(1, 'pick', -52.4, 26.1, -90, { pool: 'work' });
-    one(1, 'read', -51.8, 31.9, -110, { pool: 'medic', prop: 'papers' });
     one(2, 'work', -52.3, 30.4, -90, { pool: 'work' });
     one(3, 'work', -52, 33.4, -90, { pool: 'work' });
     one(4, 'kneel', -52.2, 36.9, -90, { pool: 'work' });
@@ -241,12 +239,6 @@ function drill() {
     for (const [s, z, xs] of rows)
       for (const x of xs)
         one(s, 'jab', x + ((z * 7 + x * 3) % 1) * 0.12, z, 0, { phase: 0 });
-    one(1, 'jab', AXIS, 51, 180, {
-      y: FLOOR + 0.5,
-      phase: 0,
-      pool: 'armed',
-      group: 'drill_lead',
-    });
   });
   zone('sparring', () => {
     one(1, 'blade', -40.15, 47.6, 90, { prop: 'baton', pool: 'armed' });
@@ -257,7 +249,7 @@ function drill() {
 function headquarters() {
   const y = HQ;
   zone('hq', () => {
-    one(1, 'talk', -48.7, 55, 8, { y });
+    one(1, 'talk', -49, 55, 8, { y });
     one(1, 'atEase', -46.1, 54.9, -6, { y, pool: 'armed' });
     one(2, 'read', -50.5, 57.4, 90, { y, prop: 'papers' });
     one(3, 'phone', -47.9, 59.6, 175, { y });
@@ -297,7 +289,7 @@ function hospital() {
     one(3, 'lie', -28.4, 31.6, 90, { y: FLOOR + 0.97, prop: 'blanket' });
   });
   zone('medics', () => {
-    one(1, 'read', -30.75, 27.9, 200, { pool: 'medic', prop: 'papers' });
+    one(1, 'read', -30.3, 28.3, 200, { pool: 'medic', prop: 'papers' });
     one(2, 'work', -24.95, 27.1, -100, { pool: 'medic' });
     one(3, 'work', -28.7, 33, 180, { pool: 'medic' });
     one(3, 'work', -28, 30.2, 0, { pool: 'medic' });
@@ -310,7 +302,6 @@ function hospital() {
 
 function press() {
   zone('press', () => {
-    one(1, 'work', -28.6, 43.45, 180, { pool: 'work' });
     one(2, 'pick', -25.6, 43.4, 180, { pool: 'work' });
     one(3, 'work', -32.2, 41, 180);
     one(4, 'read', -31.1, 41.1, 165, { prop: 'papers', pool: 'medic' });
@@ -444,7 +435,7 @@ function routes() {
     [
       p(-46.7, 25),
       p(-46.7, 37.5),
-      p(-46.2, 38.2, FLOOR, { s: 3, clip: 'talk', yaw: 180 }),
+      p(-46.2, 38.2, FLOOR, { s: 3, clip: 'talk', yaw: 12 }),
       p(-45.35, 37.5),
       p(-45.35, 22.6),
       p(-45.35, 22.2),

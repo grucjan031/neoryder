@@ -375,9 +375,9 @@ it('stacja odgrodzona od playerSpawn jest odrzucona jako nieosiągalna', () => {
   ).toBe(true);
 });
 
-it('układ ma 41 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
+it('układ ma 53 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
   const npcs = layout.npcs ?? [];
-  expect(npcs).toHaveLength(41);
+  expect(npcs).toHaveLength(53);
   const keyIds = ['bajt', 'mira', 'szron', 'tomasz', 'wolan'];
   const keyNpcs = npcs.filter((npc) => keyIds.includes(npc.id));
   expect(keyNpcs).toHaveLength(5);
@@ -392,9 +392,10 @@ it('układ ma 41 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych posta
     (accent) => residents.filter((npc) => npc.accent === accent).length,
   );
   expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
-  // Śpiący leżą na materacach, reszta stoi na jednym z dwóch poziomów.
+  // Śpiący leżą na materacach, reszta stoi na antresoli, na peronach albo w Kamiennej Dolnej.
   for (const npc of npcs)
-    if (!npc.lying) expect([0, 5.5]).toContain(npc.position.y ?? 0);
+    if (!npc.lying)
+      expect([0, 5.5, -4.8, -4.4, -4.3]).toContain(npc.position.y ?? 0);
   expect(
     npcs.filter((npc) => npc.position.y === 5.5).length,
   ).toBeGreaterThanOrEqual(2);

@@ -1,0 +1,391 @@
+{
+  "groups": [
+    {
+      "id": "gate",
+      "name": "Gate Watch",
+      "lines": [
+        "Keep right going down. The left side's for people coming back who already know why they went.",
+        "The gate weighs four tons. We checked by hand.",
+        "One of ours? One of ours. Go on, just don't run on the stairs. Couriers may run, they've got a permit."
+      ]
+    },
+    {
+      "id": "terrace",
+      "name": "On the Terrace",
+      "lines": [
+        "I'm standing here counting people. Every time I get to a hundred someone calls me for soup.",
+        "A year ago we all fitted round one barrel. Now the soup queue alone is longer than that.",
+        "You can see the whole map from here. And how much of it still isn't green.",
+        "I've got a five-minute break. Two of them went on the stairs."
+      ],
+      "late": {
+        "lines": [
+          "You can't see the floor from up here any more. Last sighting was in October.",
+          "More banners. Six months ago people only whispered about two of those districts."
+        ]
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Field Kitchen",
+      "lines": [
+        "Three hundred bowls a day. I have one ladle and an opinion on every one of them.",
+        "Hela sent down the recipe. For thirty people. The rest is pencilled in.",
+        "Turnip today. Tomorrow, turnip under an assumed name."
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "The Queue",
+      "lines": [
+        "The end of the queue is over there. The middle's also the end, if somebody starts chatting.",
+        "There's meat today. So they said. They didn't say whose.",
+        "I'm only here for a spoon. Everyone says that, I know.",
+        "In Korona they'd charge admission for a queue like this."
+      ],
+      "late": {
+        "lines": [
+          "The queue goes round the pillar. The cook says it's the best review of his life."
+        ]
+      }
+    },
+    {
+      "id": "mess",
+      "name": "At the Table",
+      "lines": [
+        "Sit down, we'll shove up. The bench is scrap, it's used to a squeeze.",
+        "Eat before he decides that was seconds.",
+        "Ramp in the morning, roof at noon, soup now. Good day.",
+        "I've three from Huty beside me and one from Bulwar. A year ago we wouldn't have said hello.",
+        "The salt's at the end of the table. The other table. They always have everything."
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "Laundry",
+      "lines": [
+        "We wash the Kurogane uniforms separately. Their opinions run.",
+        "Forty pairs of trousers and one glove. The glove has an owner. The trousers don't.",
+        "Łucja says blood comes out in cold water. She knows a lot about blood for a laundress."
+      ]
+    },
+    {
+      "id": "fallen",
+      "name": "At the Wall",
+      "lines": [
+        "Third row, seventh from the left. She taught me to read maps.",
+        "You don't have to say anything. Just stand a moment.",
+        "Every month someone leaves a candle under the empty frame. Nobody knows who. Nobody's trying to find out."
+      ]
+    },
+    {
+      "id": "loading",
+      "name": "Loading",
+      "lines": [
+        "This crate says “spare parts”. For what, we'll know when it's open.",
+        "Watch the back. Mine.",
+        "Kurogane packs properly, you have to hand it to them. No, on second thoughts, you don't.",
+        "The list adds up. First time since March. Don't touch anything."
+      ],
+      "late": {
+        "lines": [
+          "Third shipment this week. Kurogane keeps us better supplied than its own people.",
+          "We've run out of room for loot. We only take the pretty things now."
+        ]
+      }
+    },
+    {
+      "id": "train",
+      "name": "Train Crew",
+      "lines": [
+        "It used to be a passenger tram. Now it has armour and still stops on request.",
+        "The ram on the front is rail from junction seventeen. Bruno wept.",
+        "It gets going in four seconds. It stops when it hits something.",
+        "I'm welding on the third layer. The first two have been tested for us."
+      ]
+    },
+    {
+      "id": "briefing",
+      "name": "Briefing",
+      "lines": [
+        "Four go in, four come out. The rest of the plan is open to discussion.",
+        "We don't shoot first. They don't get to shoot second.",
+        "Questions? Good. That means nobody was listening, so from the top.",
+        "The people behind you can't shoot. They're not to find out."
+      ],
+      "late": {
+        "lines": [
+          "We're not going in quietly today. Today we go in with the night shift, through the main gate."
+        ]
+      }
+    },
+    {
+      "id": "fire",
+      "name": "By the Barrel",
+      "lines": [
+        "Tomasz says every barrel has a story. This one had oil.",
+        "Warm your hands. Nobody charges for it here.",
+        "Fortieth floor, eight years. Nobody there knew my name.",
+        "If it cracks twice, someone's coming home. Three times, it's wet wood."
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "The Camp",
+      "lines": [
+        "This tent's ours, that one's the neighbours'. The border runs along the washing line.",
+        "We came from Niecka. The water followed us, but it stopped at the stairs.",
+        "Quiet, the night shift's asleep. The snoring's them, the talking's us.",
+        "The plan was: papers and the album. What happened was: cat and kettle. Just as well."
+      ],
+      "late": {
+        "lines": [
+          "They put up more tents and suddenly I have neighbours. One plays the harmonica. He knows one song."
+        ]
+      }
+    },
+    {
+      "id": "kids",
+      "name": "Kids",
+      "lines": [
+        "We're playing you. I'm you and he's the door.",
+        "I've got a bear, a penknife and a secret. I'm not allowed the penknife.",
+        "When I grow up I'm going to be the loudspeaker."
+      ]
+    },
+    {
+      "id": "drill",
+      "name": "Training",
+      "lines": [
+        "One, two. One, two. We haven't got to three yet.",
+        "Yesterday, a baker. Today, still a baker, only everything hurts.",
+        "Elbow to the ribs. My ribs, not his.",
+        "Witek promised it'd stop hurting after a week. The week was up on Thursday."
+      ],
+      "late": {
+        "lines": [
+          "A week ago the back row was mine. Now there are two behind me."
+        ]
+      }
+    },
+    {
+      "id": "sparring",
+      "name": "At the Dummies",
+      "lines": [
+        "The dummy's ahead. Two to one.",
+        "Sticks, because real blades go to people who've stopped flailing.",
+        "Don't watch the hand. Watch what the hand's afraid of."
+      ]
+    },
+    {
+      "id": "hq",
+      "name": "Headquarters",
+      "lines": [
+        "Every lamp on the model is someone who's not sleeping tonight. Mind your elbow.",
+        "Szron plans it upstairs. Down here we translate it into human.",
+        "Huty reports all quiet. I don't like it when Huty reports all quiet.",
+        "Three districts, one plan and two pencils. The second one's mine.",
+        "That green mark on the wall is yours. We looked at it for a long time."
+      ],
+      "late": {
+        "lines": [
+          "Orbis has moved its command one floor up. First time they've had to move because of us.",
+          "There's more green than dark. Counted twice, because nobody believed it."
+        ]
+      }
+    },
+    {
+      "id": "radio",
+      "name": "Listening Post",
+      "lines": [
+        "Niecka's transmitting, Huty's answering, Taras is pretending not to be there.",
+        "Their cipher changes every day. Their hurry never does.",
+        "I've got three patrols in my headphones and a cheesecake recipe. I'm writing down the cheesecake.",
+        "We slice up the band between us. Mine's the slice that crackles."
+      ]
+    },
+    {
+      "id": "hq_guard",
+      "name": "HQ Guard",
+      "lines": [
+        "You may look at the map. Only the colonel may touch it, and we haven't got a colonel.",
+        "I've been standing here since six. My legs since five.",
+        "I don't check your pass. I don't check anyone's, but I don't tell them that."
+      ]
+    },
+    {
+      "id": "wounded",
+      "name": "The Wounded",
+      "lines": [
+        "Asleep.",
+        "[Steady breathing. Someone has added to the chart: “stubborn”.]",
+        "[Wakes for a moment, sees the ceiling, decides that will do.]"
+      ]
+    },
+    {
+      "id": "medics",
+      "name": "Field Hospital",
+      "lines": [
+        "Zofia taught us on two bandages. Now we have a hundred and still fold them her way.",
+        "The bullets go in a jar. This is the third jar.",
+        "If you can walk in, you're in the wrong queue. Congratulations.",
+        "Our power comes from the train. When the train leaves, we operate by torchlight."
+      ]
+    },
+    {
+      "id": "press",
+      "name": "The Press",
+      "lines": [
+        "Eight thousand leaflets a night. Typo in the first sentence. We've decided it's a style.",
+        "The ink comes off your fingers after three days. They can spot us by it, so I wear gloves. Also inky.",
+        "The paper's from the Orbis archive. You've got somebody's bonus on the back.",
+        "Speak up, the machine has things to say today."
+      ]
+    },
+    {
+      "id": "armory",
+      "name": "The Armoury",
+      "lines": [
+        "Take one, sign for one, return one. The third part's the rarest.",
+        "That drone tried to kill us on Monday. Since Wednesday it's been lighting the storeroom.",
+        "We have rifles from eight makers and ammo for six. The other two scare people by looks.",
+        "Sights set to a hundred metres. Our corridors are twelve."
+      ],
+      "late": {
+        "lines": [
+          "There's an executor's armour on the wall. Someone's put Hela's cap on it."
+        ]
+      }
+    },
+    {
+      "id": "station",
+      "name": "On the Platform",
+      "lines": [
+        "I live downstairs, but I come up to sit on a bench. The ones downstairs are taken.",
+        "They say there's a second station under the Forge. I've been sleeping there for a month, so it's probably true.",
+        "I'm waiting for a train. I know they don't run. I like waiting in company.",
+        "They brought in forty people from Bulwar today. They all asked where the cat was."
+      ],
+      "late": {
+        "lines": [
+          "It's got crowded downstairs. Apparently that's what winning looks like."
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "name": "At the Window",
+      "lines": [
+        "Look how many there are. And nobody told anyone to come.",
+        "Stand here long enough and you start to recognise the coughs.",
+        "Mira put those panes in so she could see who's stealing the spanners. She says that's why."
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "In the Hall",
+      "lines": [
+        "Did they sing at night on Bulwar too? Ours only fought over parking.",
+        "I know sixty people here by name. The rest I call “chief”.",
+        "One more bench and it'll be like a station. A real one, from before the price list.",
+        "My brother works for Kurogane. My brother leaves doors open for us."
+      ],
+      "late": {
+        "lines": [
+          "I remember when there were thirty of us and everyone knew the password. Now the password's “budge up”."
+        ]
+      }
+    },
+    {
+      "id": "stretcher",
+      "name": "Stretcher Bearers",
+      "lines": [
+        "Mind out, please. Alive, and has plenty to say about it.",
+        "Coming through! Nothing to gawp at, both legs are on.",
+        "Lipa's waiting. Our job's just not to trip."
+      ]
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "lines": [
+        "Not now, I've a message for someone who should have had it yesterday!",
+        "Up, down, up, down. Olek said it was a promotion.",
+        "Six minutes by the shaft. My best is five and a sprained ankle."
+      ]
+    },
+    {
+      "id": "squad",
+      "name": "The Squad",
+      "lines": [
+        "We all came back. The rest of the report can wait.",
+        "Weapons in the rack, boots by the wall, head under the tap.",
+        "Ramp seven is ours. Till morning, but ours."
+      ]
+    },
+    {
+      "id": "loader",
+      "name": "Porters",
+      "lines": [
+        "It's paper. Weighs as much as books nobody's written yet.",
+        "Kuba says lift from the legs. Kuba has different legs.",
+        "Forty trips a shift. Round about thirty you start getting fond of the crate."
+      ]
+    },
+    {
+      "id": "passer",
+      "name": "Passing Through",
+      "lines": [
+        "Keep right, my dears, keep right!",
+        "This is only the second time I've got lost today. I'm improving.",
+        "Going up for a spanner, coming back with tea. As usual.",
+        "Oh, it's you. The way they tell it, you're two metres tall."
+      ]
+    },
+    {
+      "id": "patrol",
+      "name": "Square Patrol",
+      "lines": [
+        "Four corners, four minutes. A fifth corner would be a treat.",
+        "Our job is to keep people with soup off the drill square.",
+        "Rifle's secured. So am I, in a warm jumper."
+      ]
+    },
+    {
+      "id": "chase",
+      "name": "Kids",
+      "lines": [
+        "You can't stop me, I'm a drone!",
+        "Tag! Oh. Grown-ups don't count.",
+        "I'm running from the tax man! Dad said to."
+      ]
+    },
+    {
+      "id": "porter",
+      "name": "Hospital Linen",
+      "lines": [
+        "Clean goes that way, dirty comes back. There was one mix-up. One.",
+        "The wheel squeaks on purpose. That's how they know I'm coming.",
+        "The sheets are from a hotel in Korona. The stars wouldn't wash out."
+      ]
+    }
+  ],
+  "megaphone": {
+    "name": "Loudspeaker",
+    "lines": [
+      "Attention. Would the owner of one left boot please come to the laundry. Bring the foot.",
+      "Second kitchen shift to the kitchen, please. The first shift begs for mercy.",
+      "Courier to headquarters. Second courier to go and find the first courier.",
+      "A reminder: throwing practice takes place on the square, not in the soup queue.",
+      "Whoever borrowed the ladder, please return it. Whoever is standing on it, please get down first.",
+      "The hospital requests blankets, quiet, and somebody who can mend a kettle."
+    ],
+    "late": {
+      "lines": [
+        "Niecka reporting: streets passable, rooftops ours. They sent that on an open channel. Let them listen.",
+        "Welcome to Kamienna Dolna. New arrivals go to the kitchen first, then to the registry. In that order.",
+        "Huty reports a strike on the third shift. There will be no fourth shift."
+      ]
+    }
+  }
+}

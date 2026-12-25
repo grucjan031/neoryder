@@ -21,8 +21,8 @@
       "late": {
         "stage": 3,
         "lines": [
-          "Z góry nie widać już podłogi. Ostatni raz widziałem ją w październiku.",
-          "Wczoraj policzyłam sztandary. Trzech dzielnic jeszcze pół roku temu nie znałam."
+          "Z góry nie widać już podłogi. Ostatnio pokazała się w październiku.",
+          "Przybyło sztandarów. O dwóch z tych dzielnic pół roku temu mówiło się tu szeptem."
         ]
       }
     },
@@ -31,7 +31,7 @@
       "name": "Kuchnia polowa",
       "lines": [
         "Trzysta misek dziennie. Mam jedną chochlę i zdanie na temat każdej z nich.",
-        "Hela przysłała przepis. Na trzydzieści osób. Resztę dopisałam ołówkiem.",
+        "Hela przysłała przepis. Na trzydzieści osób. Reszta jest dopisana ołówkiem.",
         "Dzisiaj rzepa. Jutro rzepa pod innym nazwiskiem."
       ]
     },
@@ -57,7 +57,7 @@
       "lines": [
         "Siadaj, posuniemy się. Ławka jest z metra, przyzwyczajona do tłoku.",
         "Jedz, zanim powie, że to dokładka.",
-        "Rano byłem na rampie, w południe na dachu, a teraz mam zupę. Dobry dzień.",
+        "Rano rampa, w południe dach, teraz zupa. Dobry dzień.",
         "Obok mnie siedzi trzech z Hut i jedna z Bulwaru. Rok temu byśmy się nawet nie przywitali.",
         "Sól jest na końcu stołu. Tego drugiego. U nich zawsze jest wszystko."
       ]
@@ -77,7 +77,7 @@
       "lines": [
         "Trzeci rząd, siódma od lewej. Uczyła mnie czytać mapy.",
         "Nie musisz nic mówić. Postój chwilę.",
-        "Co miesiąc ktoś dostawia świeczkę pod pustą ramką. Pytałem kto. Nikt nie wie."
+        "Co miesiąc ktoś dostawia świeczkę pod pustą ramką. Nikt nie wie kto. Nikt nie pilnuje."
       ]
     },
     {
@@ -129,7 +129,7 @@
       "lines": [
         "Tomasz powiedział, że każda beczka ma swoją historię. Ta miała olej.",
         "Grzej ręce. Za to się tu nie płaci.",
-        "Mieszkałam na czterdziestym piętrze. Tam nikt nie wiedział, jak mam na imię.",
+        "Czterdzieste piętro, osiem lat. Nikt tam nie wiedział, jak mam na imię.",
         "Jak trzaśnie dwa razy, to ktoś wraca. Jak trzy, to mokre drewno."
       ]
     },
@@ -140,7 +140,7 @@
         "Ten namiot jest nasz, tamten sąsiadów. Granica biegnie sznurkiem na pranie.",
         "Przyszliśmy z Niecki. Woda przyszła za nami, ale została na schodach.",
         "Cicho, nocna zmiana śpi. Chrapanie to oni, gadanie to my.",
-        "Miałam wziąć dokumenty i album. Wzięłam kota i czajnik. Dobrze zrobiłam."
+        "Plan był taki: dokumenty i album. Wyszło: kot i czajnik. I dobrze."
       ],
       "late": {
         "stage": 3,
@@ -155,7 +155,7 @@
       "lines": [
         "Bawimy się w was. Ja jestem ty, a on jest drzwiami.",
         "Mam misia, scyzoryk i tajemnicę. Scyzoryka nie wolno.",
-        "Jak będę duża, będę megafonem."
+        "Jak urosnę, będę megafonem."
       ]
     },
     {
@@ -169,17 +169,10 @@
       ],
       "late": {
         "stage": 4,
-        "lines": ["Tydzień temu byłem w ostatnim rzędzie. Za mną są teraz dwa."]
+        "lines": [
+          "Tydzień temu ostatni rząd to był mój. Teraz mam za plecami dwa."
+        ]
       }
-    },
-    {
-      "id": "drill_lead",
-      "name": "Instruktorka",
-      "lines": [
-        "Równo! Nie szybko, równo! Szybko was nauczą oni.",
-        "Stań w szeregu albo nie stój w kadrze.",
-        "Mam tu księgowego z lepszą lewą niż pół Kurogane."
-      ]
     },
     {
       "id": "sparring",
@@ -204,7 +197,7 @@
         "stage": 4,
         "lines": [
           "Orbis przeniósł dowództwo piętro wyżej. Pierwszy raz to oni się przeprowadzają przez nas.",
-          "Zostało więcej zielonych niż ciemnych. Sprawdziłam dwa razy, bo nie wierzyłam."
+          "Zielonych jest więcej niż ciemnych. Liczone dwa razy, bo nikt nie wierzył."
         ]
       }
     },
@@ -242,7 +235,7 @@
       "lines": [
         "Zofia uczyła nas na dwóch bandażach. Teraz mamy sto i dalej składamy je jej sposobem.",
         "Kule wrzucamy do słoika. Słoik jest trzeci.",
-        "Jak chodzisz sam, to stoisz w złej kolejce. Gratuluję.",
+        "Kto chodzi o własnych siłach, ten stoi w złej kolejce. Gratuluję.",
         "Prąd mamy ze składu. Jak skład ruszy, operujemy przy latarkach."
       ]
     },
@@ -354,7 +347,7 @@
       "name": "W przejściu",
       "lines": [
         "Prawą stroną, kochani, prawą!",
-        "Zgubiłem się tu tylko dwa razy. Dzisiaj.",
+        "Dziś gubię się tu dopiero drugi raz. Idzie mi coraz lepiej.",
         "Idę na górę po klucz, wrócę z herbatą. Jak zawsze.",
         "O, to ty. Z opowieści wynikało, że masz ze dwa metry."
       ]
@@ -381,7 +374,7 @@
       "id": "porter",
       "name": "Bielizna szpitalna",
       "lines": [
-        "Czyste w tę stronę, brudne z powrotem. Raz pomyliłem. Raz.",
+        "Czyste w tę stronę, brudne z powrotem. Pomyłka była jedna. Jedna.",
         "Kółko skrzypi celowo. Po tym wiedzą, że jadę.",
         "Prześcieradła są z hotelu na Koronie. Gwiazdek nie spraliśmy."
       ]

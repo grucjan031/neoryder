@@ -1811,6 +1811,427 @@
           ]
         }
       ]
+    },
+    {
+      "id": "halszka",
+      "name": "Halszka",
+      "role": "Chief of Staff",
+      "lines": [
+        "Szron says where. I say when, and in whose boots.",
+        "The model is one to five hundred. The trouble is one to one.",
+        "I ran the movement on this line for thirty years. Still running a movement. A different one.",
+        "Every squad has a lamp on the model. I don't switch one off till I see the faces.",
+        "Keep it short. I've three districts on the line and one cup of tea.",
+        "Whoever moves my pencil carries crates tomorrow. Twice."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Halszka. Dispatch. That's the city on the wall. Green is what we've taken back. There's plenty of room left."
+        ],
+        "victory": [
+          "I'm switching your lamp off. By hand. That's the way I like it best."
+        ],
+        "death": [
+          "Your lamp stayed on till morning. Nobody dared to ask. Sit down."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "After Huty, four cells rang that I'd never heard of. I had to build them a spot on the model."
+          ]
+        },
+        {
+          "lines": [
+            "When they came onto the platforms we welded the gate from inside. Two hundred people and not one cough in three hours. I still dream of it."
+          ]
+        },
+        {
+          "lines": [
+            "The whole city's green. I don't know what one does with a map like that. Look at it, I suppose."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zubr",
+      "name": "Żubr",
+      "role": "Instructor",
+      "lines": [
+        "Together! Not fast, together! They'll teach you fast.",
+        "I've got an accountant here with a better left than half of Kurogane.",
+        "Upstairs Witek teaches them to fall. I teach them to get up. We split the cost of the mat.",
+        "A guard shoots because he's paid. This lot stand because nobody pays them. Guess who runs.",
+        "The whistle's from a playing field. I taught kids with it, before they shut the school.",
+        "First week, everything hurts. Second week, only what you need."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Ah, a spare pair of hands. I won't put you in line, you'd embarrass my people."
+        ],
+        "victory": [
+          "Look here, everyone! That's what keeping your guard up looks like. Right, stop looking. Drill."
+        ],
+        "death": [
+          "The guard dropped. Happens to everyone. I'll show you tomorrow. Today, lie down."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "You don't beat a Chord with muscle. I teach them to give half a step and take the air away."
+          ]
+        },
+        {
+          "lines": [
+            "My front row stood by the gate with crowbars. A baker, a seamstress and an accountant. They didn't have to. They stood."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kminek",
+      "name": "Kminek",
+      "role": "Field Cook",
+      "lines": [
+        "I used to cook for three hundred guests in Korona. Here I cook for three hundred hungry people. I prefer the hungry.",
+        "Hela says I under-salt. I say the salt's under lock and key. Hela's.",
+        "The bowl comes back to the hatch. The bowl. Comes back. I'll write it on the bowl.",
+        "My hat's made from their newspaper. Best use they've ever printed.",
+        "The soup has everything they unloaded today. I take the bolts out.",
+        "The wounded get their own pot. Whoever asks why gets to peel."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "New face, full bowl. That's the rule. The second bowl takes connections."
+        ],
+        "victory": [
+          "I heard the whistle upstairs and put more water in the soup. I mean meat. For you."
+        ],
+        "death": ["Broth. No talking. Broth doesn't ask."]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Two hundred kilos of groats from the port! Hela took half, I took half, Rygiel took the signatures."
+          ]
+        },
+        {
+          "lines": [
+            "No ration slips today. Whoever comes, eats. That was always the idea."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zdzisia",
+      "name": "Zdzisia",
+      "role": "Laundress",
+      "lines": [
+        "Whose is this? No answer, so it's mine. That's how I came by three coats.",
+        "I wash the Kurogane uniforms inside out. So nobody has to look.",
+        "I find tickets in the pockets, rings, letters. I don't read the letters. All right, I read two.",
+        "Łucja sews, I wash. Between us we've dressed half of Huty.",
+        "The middle machine kicks. I've been kicked too, so we understand each other.",
+        "Child, that button's hanging by a thread. Give it here. Go on."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Wipe your boots. I washed that floor at dawn, and down here dawn is on the clock."
+        ],
+        "victory": [
+          "Jacket to me, the rest of you to Zofia. In that order, or it'll dry in."
+        ],
+        "death": [
+          "It came out in cold water. Nearly all of it. Don't ask what didn't."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "I wash the shirts of the ones from the capsules. All one size, because nobody measured them. I have now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrobel",
+      "name": "Wróbel",
+      "role": "Keeper of the Roll",
+      "lines": [
+        "I keep the roll of those present. The one on the wall too. Nobody gets crossed off that one.",
+        "People give me whatever name they like. I have eleven Jans and one Snow Queen.",
+        "The number over the hall is changed by hand. I have a ladder. Someone's borrowed it again.",
+        "I used to work in the Orbis registry. People had numbers there. Here only the bowls do.",
+        "I also write down what people like. I don't know why. Someone will ask one day.",
+        "Paweł brings me reports from upstairs. They all end with “probably”."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Name? Made up is fine. I'll put you straight down as present. It's a habit of mine."
+        ],
+        "victory": [
+          "Presence recorded. With the time, and a smile. There's a “remarks” column."
+        ],
+        "death": [
+          "I had the pencil in my hand and wrote nothing. Good thing I always wait till morning."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "There were names in the Helixa archive. Real ones. I copied them onto our wall, in small letters, so they'd fit."
+          ]
+        },
+        {
+          "lines": [
+            "After the raid I read the roll aloud. It took an hour. The pauses were the longest part."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heban",
+      "name": "Heban",
+      "role": "Foreman",
+      "lines": [
+        "Crate on three, backs straight, mouths shut. One, two... who said “three”?",
+        "Thirty years on the docks. There I carried theirs. Here I carry ours. It's lighter, and it weighs the same.",
+        "Paper to the press, bolts to the train, tins to the kitchen. We mixed them up once. The soup had body.",
+        "I leave the Kurogane stamp on the crates. Let them know who we got it from.",
+        "Kuba carries faster, I carry longer. I've been telling him that for years.",
+        "Don't walk under the hoist. Not because it's dangerous. It gets shy."
+      ],
+      "reactions": {
+        "firstVisit": ["Mind your backs! Oh, you're not a crate. Welcome."],
+        "victory": [
+          "What you've brought goes on the pallet. What you drank on the way, tell me about."
+        ],
+        "death": ["Four of us carried you. They argued over who got the front."]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "I loaded a container like that once. Class K. They told us not to listen for knocking. There was knocking. That's why I'm here."
+          ]
+        },
+        {
+          "lines": [
+            "When the lock gave way, half the stores went. We dried the paper on washing lines. The leaflets still ripple."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pliszka",
+      "name": "Pliszka",
+      "role": "Head Courier",
+      "lines": [
+        "Up, down, up. Olek calls it a merry-go-round. Olek is a professional at being let down.",
+        "Everyone hears a radio. A note in your boot, only the one who's walking feels it.",
+        "I have fourteen routes and eleven pairs of legs. The rest is optimism.",
+        "A short cut? The courier shaft, by the way out under the terrace. You come up right at the lock, three steps from the platforms.",
+        "If you're late you write an apology. In verse, four stanzas. We've got a slim volume by now.",
+        "I've seen you run. I'm not asking if you want a job. But if you did."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "I'll only ask once: stairs or shaft? Good thing you didn't say lift."
+        ],
+        "victory": [
+          "I lost a bet on your time. First time I've enjoyed paying."
+        ],
+        "death": [
+          "I sent my three fastest for you. They came back slower. They were carrying you carefully."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Nadia Korsak taught me the Bulwar routes. She walked out of that checkpoint in someone else's boots and asked for work."
+          ]
+        },
+        {
+          "lines": [
+            "First day without an urgent message. We walk. Strange feeling, walking."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyszel",
+      "name": "Dyszel",
+      "role": "Train Engineer",
+      "lines": [
+        "Whoever touches the pressure gauge rides on the roof.",
+        "Armour off their vans, engine off their crane, horn off an ice-cream truck. The horn works best.",
+        "Teo came down, listened to the engine and said “well”. From Teo that's a medal.",
+        "We tested the ram once. The wall's gone. The ram's still here.",
+        "The hospital runs off my train. That's why I don't cough when they're operating.",
+        "Passengers ride free. Luggage with the safety off. On. I mean on."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Don't lean on it, it's fresh off the torch. Ah. Now you know."
+        ],
+        "victory": [
+          "I had steam up in case we had to come and get you. Bit of a shame, really."
+        ],
+        "death": [
+          "Next time I'm coming for you. I'll find rails. Or make some."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "I took them out through the tunnel, kids and stretchers, no lights. Three runs. The kids thought it was a game. I'd rather think so too."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lipa",
+      "name": "Lipa",
+      "role": "Surgeon",
+      "lines": [
+        "You walk, you talk, you grumble. Fit as a horse. Next.",
+        "The headlamp's from a miner. We're both looking for the same thing: the way out.",
+        "Zofia stitches prettier, I stitch faster. The patient chooses, if there's time.",
+        "Twenty years operating in a Helixa clinic. The bill came before the anaesthetic.",
+        "The one in bed three plays chess with me. I'm losing. It's a good symptom.",
+        "The operating room's behind the curtain. Don't look in. Not because it's forbidden."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Hands get washed here, weapons stay there, heroics in the corridor."
+        ],
+        "victory": [
+          "I counted your fingers from here. Full set. Don't come closer, let's keep it that way."
+        ],
+        "death": [
+          "An hour and fourteen stitches. Zofia tied the knots. She insisted they be even."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "The medicine from the clinic will last a month. I locked the Chord ampoules in the safe and swallowed the key. I'm joking. I think."
+          ]
+        },
+        {
+          "lines": [
+            "The ones from the capsules wake at night and ask if they may get up. I keep telling them they needn't ask."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bednarz",
+      "name": "Bednarz",
+      "role": "Printer",
+      "lines": [
+        "Eight thousand a night. By morning half the city has us in its pocket, pretending it's a receipt.",
+        "It's a serif typeface. A revolution has a right to serifs.",
+        "They can kill a screen with one button. Paper they have to tear out of someone's hand.",
+        "Malwa talks, I print. She never stammers and I never make typos. Nearly never.",
+        "The copy came from Kaja upstairs. I cut three adjectives. She wrote back with two.",
+        "Don't touch, it's wet. Now you're in the second edition."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Take one. Read it, pass it on, don't fold it into a plane. All right, one plane."
+        ],
+        "victory": [
+          "I've got the headline. “They came back”. Short ones are best. Saves ink."
+        ],
+        "death": [
+          "I had the obituary set. I've never been so glad to spill type."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Orbis swapped the broadcast in half an hour. They couldn't swap my paper. They're still tearing it off stairwells."
+          ]
+        },
+        {
+          "lines": [
+            "The paper from the Monitor Room is blank on the back. I print the truth on the reverse of their reports."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malwa",
+      "name": "Malwa",
+      "role": "Voice of the Listening Post",
+      "lines": [
+        "This is Kamienna Dolna, the time is what your watch says. I won't say it aloud, they're listening.",
+        "Tuba broadcasts the music, I broadcast the news. We fight over the weather.",
+        "The voice has to be calm. Only the knees shake, and nobody hears those.",
+        "Someone called from Korona yesterday. Breathed into the microphone and hung up. I'm waiting for the rest.",
+        "I read out greetings. Half are greetings, half are coordinates. I won't say which.",
+        "Seweryn says my transmitter hums in G sharp. Now I hear it too. I thank him daily."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Shh... and we're off air. Hi! Talk, we have forty seconds."
+        ],
+        "victory": [
+          "I didn't say on air that you were coming back. I said the weather would be fine. Those who needed to know, knew."
+        ],
+        "death": [
+          "Yesterday I played a minute's silence and one song. Today I'll just play the song."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "My first time on every screen in the city lasted twenty-eight minutes. Orbis couldn't take the twenty-ninth."
+          ]
+        },
+        {
+          "lines": [
+            "The Choir's silent. I keep the microphone open and listen to the city. People are arguing, each in their own way. Lovely."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kania",
+      "name": "Kania",
+      "role": "Sharpshooter and Gunsmith",
+      "lines": [
+        "Clean, dry, safety on. I mean the weapons. I'd like to say it about people.",
+        "That drone had me in its sights for six seconds. Now I have it. On the inside.",
+        "Mira fixes things so they work. I fix them so they don't go off early.",
+        "Sight from Huty, barrel from Bulwar, stock from someone's wardrobe. Shoots straight. Nobody told it where it's from.",
+        "The wire in my plait is from a fuse. For luck. And just in case.",
+        "Hand a magazine back empty or full. Nearly empty is a question."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Hands off the table. Thank you. Kania. Now you may admire it."
+        ],
+        "victory": [
+          "Dirty barrel, everything else in one piece. There's no better score in this trade."
+        ],
+        "death": [
+          "They brought your weapon in before they brought you. I cleaned it. What else was I to do."
+        ]
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "The adjutant's card opened the Huty depot for eleven minutes. These racks are those eleven minutes."
+          ]
+        },
+        {
+          "lines": [
+            "I've one round here with a number on it. It was meant for a director. I put it away. Apparently we do things differently now."
+          ]
+        }
+      ]
     }
   ],
   "conversations": [
@@ -3254,6 +3675,91 @@
         },
         {
           "text": "Briefly."
+        }
+      ]
+    },
+    {
+      "id": "halszka_zubr_glosno",
+      "lines": [
+        {
+          "text": "Żubr, quieter. I've got Taras on the line."
+        },
+        {
+          "text": "They can't punch in a whisper!"
+        },
+        {
+          "text": "Then tell them not to pant."
+        },
+        {
+          "text": "Hear that? You can breathe after work!"
+        }
+      ]
+    },
+    {
+      "id": "bednarz_malwa_literowka",
+      "lines": [
+        {
+          "text": "You've printed “the resistence”."
+        },
+        {
+          "text": "Where?"
+        },
+        {
+          "text": "Eight thousand times."
+        },
+        {
+          "text": "Also true. It stays."
+        }
+      ]
+    },
+    {
+      "id": "heban_dyszel_ciezar",
+      "lines": [
+        {
+          "text": "How much can she pull?"
+        },
+        {
+          "text": "How much have you got?"
+        },
+        {
+          "text": "Forty crates and Kminek."
+        },
+        {
+          "text": "Kminek goes on a separate run."
+        }
+      ]
+    },
+    {
+      "id": "kminek_zdzisia_scierka",
+      "lines": [
+        {
+          "text": "You've wiped your hands on the tablecloth again!"
+        },
+        {
+          "text": "It's an apron."
+        },
+        {
+          "text": "It was a tablecloth."
+        },
+        {
+          "text": "It got promoted."
+        }
+      ]
+    },
+    {
+      "id": "wrobel_pliszka_lista",
+      "lines": [
+        {
+          "text": "Pliszka, how many went out?"
+        },
+        {
+          "text": "Six."
+        },
+        {
+          "text": "And how many came back?"
+        },
+        {
+          "text": "Seven. Don't ask, just feed them."
         }
       ]
     }

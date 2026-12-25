@@ -5056,7 +5056,8 @@
       "size": { "x": 2.8, "y": 0.5, "z": 1.925 },
       "position": { "x": -47.2, "y": -4.55, "z": 51.488 },
       "material": "metal",
-      "visible": false
+      "visible": false,
+      "walkable": true
     },
     {
       "size": { "x": 0.71, "y": 1.896, "z": 0.812 },
@@ -5237,7 +5238,7 @@
     },
     {
       "size": { "x": 0.475, "y": 2.2, "z": 1.2 },
-      "position": { "x": -21.417, "y": -3.7, "z": 33.9 },
+      "position": { "x": -33.183, "y": -3.7, "z": 29.2 },
       "material": "metal",
       "visible": false
     },
@@ -5422,6 +5423,67 @@
       "size": { "x": 0.12, "y": 0.8, "z": 0.12 },
       "position": { "x": -27, "y": -4.4, "z": 56.9 },
       "material": "metal"
+    },
+    {
+      "size": { "x": 0.421, "y": 3.05, "z": 0.03 },
+      "position": { "x": -37.779, "y": -3.225, "z": 63.625 },
+      "material": "kz_patch_plate"
+    },
+    {
+      "size": { "x": 0.421, "y": 3.02, "z": 0.03 },
+      "position": { "x": -37.398, "y": -3.21, "z": 63.575 },
+      "material": "rubber"
+    },
+    {
+      "size": { "x": 0.421, "y": 2.99, "z": 0.03 },
+      "position": { "x": -37.017, "y": -3.195, "z": 63.625 },
+      "material": "kz_patch_plate"
+    },
+    {
+      "size": { "x": 0.421, "y": 3.05, "z": 0.03 },
+      "position": { "x": -36.636, "y": -3.225, "z": 63.575 },
+      "material": "rubber"
+    },
+    {
+      "size": { "x": 0.421, "y": 3.02, "z": 0.03 },
+      "position": { "x": -36.254, "y": -3.21, "z": 63.625 },
+      "material": "kz_patch_plate"
+    },
+    {
+      "size": { "x": 0.421, "y": 2.99, "z": 0.03 },
+      "position": { "x": -35.873, "y": -3.195, "z": 63.575 },
+      "material": "rubber"
+    },
+    {
+      "size": { "x": 0.421, "y": 3.05, "z": 0.03 },
+      "position": { "x": -35.492, "y": -3.225, "z": 63.625 },
+      "material": "kz_patch_plate"
+    },
+    {
+      "size": { "x": 0.421, "y": 3.02, "z": 0.03 },
+      "position": { "x": -35.111, "y": -3.21, "z": 63.575 },
+      "material": "rubber"
+    },
+    {
+      "size": { "x": 3.3, "y": 0.24, "z": 0.38 },
+      "position": { "x": -36.45, "y": -1.58, "z": 63.61 },
+      "material": "hivis"
+    },
+    {
+      "size": { "x": 0.24, "y": 3.34, "z": 0.38 },
+      "position": { "x": -38.1, "y": -3.13, "z": 63.61 },
+      "material": "hivis"
+    },
+    {
+      "size": { "x": 0.24, "y": 3.34, "z": 0.38 },
+      "position": { "x": -34.85, "y": -3.13, "z": 63.61 },
+      "material": "hivis"
+    },
+    {
+      "size": { "x": 0.2, "y": 2.4, "z": 2.3 },
+      "position": { "x": -21.1, "y": -3.6, "z": 34.5 },
+      "material": "metal",
+      "visible": false
     },
     {
       "size": { "x": 2.351, "y": 0.607, "z": 0.704 },
@@ -8856,8 +8918,8 @@
     },
     {
       "model": "brk_med_cabinet",
-      "position": { "x": -21.4, "y": -4.8, "z": 33.9 },
-      "yaw": -1.5708
+      "position": { "x": -33.2, "y": -4.8, "z": 29.2 },
+      "yaw": 1.5708
     },
     {
       "model": "kz_clinic_desk",
@@ -8984,6 +9046,11 @@
       "model": "kz_tube_blue",
       "position": { "x": -30, "y": -2.1, "z": 52.4 },
       "scale": 1.15
+    },
+    {
+      "model": "kz_clinic_curtain",
+      "position": { "x": -21.14, "y": -4.8, "z": 34.5 },
+      "yaw": 1.5708
     },
     {
       "model": "kz_lamp_amber",
@@ -9917,16 +9984,16 @@
       "priority": 1.6
     },
     {
-      "position": { "x": -29.4, "y": -1.8, "z": 31 },
+      "position": { "x": -29.4, "y": -2.45, "z": 31 },
       "color": "#fff1d6",
-      "intensity": 30,
+      "intensity": 25.8,
       "range": 10,
       "visibleFrom": { "x0": -42.8, "x1": -21, "z0": 25, "z1": 37 },
       "floorY": -4.8,
       "priority": 1.6
     },
     {
-      "position": { "x": -24, "y": -2.1, "z": 33.4 },
+      "position": { "x": -24, "y": -2.7, "z": 33.4 },
       "color": "#6dff4a",
       "intensity": 7,
       "range": 6,
@@ -9934,16 +10001,16 @@
       "floorY": -4.8
     },
     {
-      "position": { "x": -30.1, "y": -1.8, "z": 44 },
+      "position": { "x": -30.1, "y": -2.45, "z": 44 },
       "color": "#ffae1a",
-      "intensity": 26,
+      "intensity": 22.36,
       "range": 10,
       "visibleFrom": { "x0": -42.8, "x1": -22.4, "z0": 39, "z1": 49 },
       "floorY": -4.8,
       "priority": 1.6
     },
     {
-      "position": { "x": -24.7, "y": -2.1, "z": 46.4 },
+      "position": { "x": -24.7, "y": -2.7, "z": 46.4 },
       "color": "#8a5cff",
       "intensity": 7,
       "range": 6,
@@ -9951,16 +10018,16 @@
       "floorY": -4.8
     },
     {
-      "position": { "x": -30.1, "y": -1.8, "z": 56.5 },
+      "position": { "x": -30.1, "y": -2.45, "z": 56.5 },
       "color": "#fff1d6",
-      "intensity": 26,
+      "intensity": 22.36,
       "range": 10,
       "visibleFrom": { "x0": -42.8, "x1": -22.4, "z0": 51, "z1": 62 },
       "floorY": -4.8,
       "priority": 1.6
     },
     {
-      "position": { "x": -24.7, "y": -2.1, "z": 58.9 },
+      "position": { "x": -24.7, "y": -2.7, "z": 58.9 },
       "color": "#3d7bff",
       "intensity": 7,
       "range": 6,
@@ -16033,6 +16100,174 @@
       },
       "lying": true,
       "asleep": true
+    },
+    {
+      "id": "halszka",
+      "position": { "x": -47.550000000000004, "y": -4.4, "z": 54.75 },
+      "rotationDeg": 8,
+      "animation": "Idle_Talking_Loop",
+      "accent": "blue",
+      "look": {
+        "shade": 4,
+        "girth": 0.95,
+        "torso": "jacket",
+        "prop": "none",
+        "colors": { "outer": "#3f4a63", "shirt": "#8a8376", "pants": "#23272f" }
+      }
+    },
+    {
+      "id": "zubr",
+      "position": { "x": -47.2, "y": -4.3, "z": 50.95 },
+      "rotationDeg": 180,
+      "animation": "Idle_Talking_Loop",
+      "accent": "green",
+      "look": {
+        "shade": 5,
+        "girth": 1.14,
+        "torso": "vest",
+        "prop": "pouches",
+        "colors": { "outer": "#4a5238", "shirt": "#5d594c", "pants": "#23262a" }
+      }
+    },
+    {
+      "id": "kminek",
+      "position": { "x": -55, "y": -4.8, "z": 11.95 },
+      "rotationDeg": 0,
+      "animation": "Interact",
+      "accent": "blue",
+      "look": {
+        "shade": 3,
+        "girth": 1.17,
+        "torso": "apron",
+        "prop": "none",
+        "colors": { "outer": "#a89a7c", "shirt": "#6d5a48", "pants": "#2b2c30" }
+      }
+    },
+    {
+      "id": "zdzisia",
+      "position": { "x": -42.3, "y": -4.8, "z": 11.55 },
+      "rotationDeg": 180,
+      "animation": "Interact",
+      "accent": "violet",
+      "look": {
+        "shade": 2,
+        "girth": 1.05,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#6c5a78", "shirt": "#8c7f69", "pants": "#2b2730" }
+      }
+    },
+    {
+      "id": "wrobel",
+      "position": { "x": -36.7, "y": -4.8, "z": 20.35 },
+      "rotationDeg": 80,
+      "animation": "Idle_Loop",
+      "accent": "blue",
+      "look": {
+        "shade": 1,
+        "girth": 0.93,
+        "torso": "vest",
+        "prop": "toolbelt",
+        "colors": { "outer": "#35506a", "shirt": "#7b776b", "pants": "#25282e" }
+      }
+    },
+    {
+      "id": "heban",
+      "position": { "x": -51.8, "y": -4.8, "z": 31.9 },
+      "rotationDeg": -110,
+      "animation": "Idle_Talking_Loop",
+      "accent": "white",
+      "look": {
+        "shade": 9,
+        "girth": 1.02,
+        "torso": "vest",
+        "prop": "toolbelt",
+        "colors": { "outer": "#8a6a2a", "shirt": "#4d5560", "pants": "#2a2622" }
+      }
+    },
+    {
+      "id": "pliszka",
+      "position": { "x": -45.75, "y": -4.8, "z": 39.45 },
+      "rotationDeg": 195,
+      "animation": "Idle_Talking_Loop",
+      "accent": "white",
+      "look": {
+        "shade": 2,
+        "girth": 0.9,
+        "torso": "jacket",
+        "prop": "satchel",
+        "colors": { "outer": "#8a5a22", "shirt": "#4a4e58", "pants": "#262b34" }
+      }
+    },
+    {
+      "id": "dyszel",
+      "position": { "x": -55.5, "y": -4.8, "z": 41.4 },
+      "rotationDeg": -90,
+      "animation": "Interact",
+      "accent": "amber",
+      "look": {
+        "shade": 3,
+        "girth": 1.08,
+        "torso": "apron",
+        "prop": "toolbelt",
+        "colors": { "outer": "#6a4526", "shirt": "#4c5648", "pants": "#24282d" }
+      }
+    },
+    {
+      "id": "lipa",
+      "position": { "x": -27.3, "y": -4.8, "z": 28.7 },
+      "rotationDeg": 205,
+      "animation": "Idle_Talking_Loop",
+      "accent": "green",
+      "look": {
+        "shade": 3,
+        "girth": 0.97,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#8d948c", "shirt": "#6b7a72", "pants": "#2a2f36" }
+      }
+    },
+    {
+      "id": "bednarz",
+      "position": { "x": -28.6, "y": -4.8, "z": 43.5 },
+      "rotationDeg": 180,
+      "animation": "Interact",
+      "accent": "amber",
+      "look": {
+        "shade": 5,
+        "girth": 1.04,
+        "torso": "apron",
+        "prop": "none",
+        "colors": { "outer": "#3b3f3c", "shirt": "#a0937a", "pants": "#2e2924" }
+      }
+    },
+    {
+      "id": "malwa",
+      "position": { "x": -27.4, "y": -4.8, "z": 45.95 },
+      "rotationDeg": 180,
+      "animation": "Idle_Talking_Loop",
+      "accent": "violet",
+      "look": {
+        "shade": 8,
+        "girth": 1,
+        "torso": "hoodie",
+        "prop": "none",
+        "colors": { "outer": "#5b4a86", "shirt": "#7c705e", "pants": "#23242e" }
+      }
+    },
+    {
+      "id": "kania",
+      "position": { "x": -27.7, "y": -4.8, "z": 54.75 },
+      "rotationDeg": 0,
+      "animation": "Interact",
+      "accent": "amber",
+      "look": {
+        "shade": 7,
+        "girth": 0.95,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#314a78", "shirt": "#8b8272", "pants": "#20242e" }
+      }
     }
   ],
   "props": [
@@ -17648,16 +17883,6 @@
     },
     {
       "rule": "overlap",
-      "path": "decor[822]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[822]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "overlap",
       "path": "decor[823]",
       "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
@@ -17718,13 +17943,13 @@
     },
     {
       "rule": "overlap",
-      "path": "decor[843]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+      "path": "decor[829]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[843]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+      "path": "decor[829]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "overlap",
@@ -17757,9 +17982,14 @@
       "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
+      "rule": "overlap",
+      "path": "decor[847]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
       "rule": "modelInModel",
-      "path": "decor[848]",
-      "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
+      "path": "decor[847]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
       "rule": "modelInModel",
@@ -17767,8 +17997,13 @@
       "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
     },
     {
+      "rule": "modelInModel",
+      "path": "decor[850]",
+      "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
+    },
+    {
       "rule": "outOfBounds",
-      "path": "decor[847]",
+      "path": "decor[848]",
       "reason": "Cała latarnia wisi na łańcuchu nad lustrem wody (po M20)."
     },
     {

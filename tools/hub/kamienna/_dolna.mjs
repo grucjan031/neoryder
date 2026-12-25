@@ -503,6 +503,8 @@ export function furnishDolna(L) {
     hospital(T);
     press(T);
     armory(T);
+    curtains(T);
+    people(T);
   });
   shaftLife(L);
   terraceLife(L);
@@ -527,11 +529,14 @@ function lights(L) {
     const x = (r.x0 + r.x1) / 2,
       z = (r.z0 + r.z1) / 2;
     const seen = { visibleFrom: seenIn(r), floorY: FLOOR };
-    light(L, x - 2, FLOOR + 3, z, color, power, 10, { ...seen, priority: 1.6 });
+    light(L, x - 2, FLOOR + 2.35, z, color, power * 0.86, 10, {
+      ...seen,
+      priority: 1.6,
+    });
     light(
       L,
       x + 3.4,
-      FLOOR + 2.7,
+      FLOOR + 2.1,
       z + 2.4,
       r === PRESS ? C.violet : r === ARMORY ? C.blue : C.green,
       7,
@@ -825,7 +830,10 @@ function drill(L) {
       42.18 + i * 1.75,
       'light_white',
     );
-  furn(L, 'dol_podium', AXIS, 0, 51.3, PI, { h: 0.5 });
+  furn(L, 'dol_podium', AXIS, 0, 51.3, PI, {
+    h: 0.5,
+    block: { walkable: true },
+  });
   furn(L, 'kz_training_dummy', -39, 0, 47.6, -Q);
   furn(L, 'kz_training_dummy', -39, 0, 49.4, -Q);
   furn(L, 'brk_rifle_rack', -35, 0, 48.4, -Q);
@@ -877,7 +885,7 @@ function hospital(L) {
   decor(L, 'kz_clinic_lamp', -28.4, 2, 31.6, 0);
   furn(L, 'kz_clinic_cabinet', -21.4, 0, 29, -Q);
   furn(L, 'kz_clinic_sink', -21.5, 0, 31.6, -Q);
-  furn(L, 'brk_med_cabinet', -21.4, 0, 33.9, -Q);
+  furn(L, 'brk_med_cabinet', -33.2, 0, 29.2, Q);
   furn(L, 'kz_clinic_desk', -31.2, 0, r.z1 - 0.65, PI);
   furn(L, 'kz_clinic_gurney', -32.6, 0, 31.2, 0, { h: 0.85 });
   panel(L, 'poster', 'dol_triage', -29, 1.9, r.z1 - 0.03, 1.1, 1.65, PI, {
@@ -995,4 +1003,169 @@ function terraceLife(L) {
   panel(L, 'poster', 'dol_banner_iskra', x1 - 0.03, 3.1, 11.8, 1.5, 4.5, -Q, {
     glow: 0.3,
   });
+}
+
+/** Wyjście na miasto i sala operacyjna: ruch znika za kotarą, a nie w pustym murze. */
+export const EXIT = { a: -38, b: -34.95, h: 3.1 };
+function curtains(L) {
+  const { a, b, h } = EXIT;
+  const z = DOL.z1 - 0.16;
+  // Pasy grubej gumy zachodzą na siebie, co drugi bliżej: między nimi przechodzą nosze.
+  const n = 8;
+  const w = (b - a) / n;
+  for (let i = 0; i < n; i++)
+    box(
+      L,
+      a + i * w + 0.01,
+      a + (i + 1) * w + 0.05,
+      0.05 + (i % 3) * 0.03,
+      h,
+      z - 0.03 - (i % 2) * 0.05,
+      z - (i % 2) * 0.05,
+      i % 2 ? 'rubber' : 'kz_patch_plate',
+    );
+  box(L, a - 0.1, b + 0.15, h, h + 0.24, z - 0.22, DOL.z1, 'hivis');
+  for (const x of [a - 0.1, b + 0.1])
+    box(L, x - 0.12, x + 0.12, 0, h + 0.24, z - 0.22, DOL.z1, 'hivis');
+  furn(L, 'kz_clinic_curtain', HOSPITAL.x1 - 0.14, 0, 34.5, Q, {
+    solid: false,
+  });
+  collider(L, HOSPITAL.x1 - 0.2, HOSPITAL.x1, 0, 2.4, 33.35, 35.65);
+}
+
+/** Dwanaście osób z imieniem: każda prowadzi swój kawałek Kamiennej Dolnej. */
+const CASTS = JSON.parse(
+  readFileSync(new URL('./crowdCasts.json', import.meta.url), 'utf8'),
+);
+const TALK = 'Idle_Talking_Loop';
+const WORK = 'Interact';
+export const LEADERS = [
+  ['halszka', 'blue', 4, AXIS - 0.35, 54.75, 8, TALK, DAIS.h],
+  ['zubr', 'green', 5, AXIS, 50.95, 180, TALK, 0.5],
+  ['kminek', 'blue', 3, -55, 11.95, 0, WORK],
+  ['zdzisia', 'violet', 2, -42.3, 11.55, 180, WORK],
+  ['wrobel', 'blue', 1, -36.7, 20.35, 80, 'Idle_Loop'],
+  ['heban', 'white', 9, -51.8, 31.9, -110, TALK],
+  ['pliszka', 'white', 2, -45.75, 39.45, 195, TALK],
+  ['dyszel', 'amber', 3, -55.5, 41.4, -90, WORK],
+  ['lipa', 'green', 3, -27.3, 28.7, 205, TALK],
+  ['bednarz', 'amber', 5, -28.6, 43.5, 180, WORK],
+  ['malwa', 'violet', 8, -27.4, 45.95, 180, TALK],
+  ['kania', 'amber', 7, -27.7, 54.75, 0, WORK],
+];
+function people(L) {
+  for (const [
+    id,
+    accent,
+    shade,
+    x,
+    z,
+    rotationDeg,
+    animation,
+    y = 0,
+  ] of LEADERS)
+    L.npcs.push({
+      id,
+      position: { x, y, z },
+      rotationDeg,
+      animation,
+      accent,
+      look: { shade, ...CASTS[id].look },
+    });
+}
+
+/**
+ * Hala rośnie z ruchem: `strength` to stan osobowy (docs/systems/hub.md). Zdobycze i sprzęt
+ * wiszą albo stoją poza przejściami, więc żaden etap nie zmienia tras.
+ */
+export const DOLNA_STAGES = {
+  1: (L) => {
+    // Tablica stanu osobowego: pierwsza rzecz na wprost bramy.
+    const z = 30;
+    neonText(
+      L,
+      'JEST NAS {people}',
+      AXIS,
+      5.72,
+      z - 0.07,
+      4.6,
+      0.66,
+      PI,
+      C.amber,
+    );
+    box(L, AXIS - 2.6, AXIS + 2.6, 5.28, 6.16, z - 0.04, z + 0.04, 'metal');
+    for (const x of [AXIS - 2.3, AXIS + 2.3])
+      box(L, x - 0.03, x + 0.03, 6.16, 7.6, z - 0.03, z + 0.03, 'metal');
+  },
+  100: (L) => {
+    hungDrone(L, AXIS - 4.2, 3.1, 22, 0.5);
+    hungDrone(L, AXIS + 4.4, 2.7, 34, -0.7);
+    furn(L, 'brk_ammo_3', -34.8, FLOOR, 43.2 - 1.3, -Q);
+    furn(L, 'trm_crate_secure', -59.2, FLOOR, 21, 0);
+  },
+  160: (L) => {
+    for (const [i, z] of [28.6, 40.6].entries())
+      decor(L, 'kz_garland', AXIS, 2.6 - i * 0.2, z, 0, { scale: 1.15 });
+    trophy(L, 26.8);
+    trophy(L, 38.8);
+  },
+  230: (L) => {
+    hungDrone(L, AXIS - 3.6, 3.3, 46, 2.2);
+    hungDrone(L, AXIS + 3.4, 3.1, 40.4, 1.1);
+    trophy(L, 32.8);
+    trophy(L, 44.8);
+    for (const s of [-1, 1])
+      panel(
+        L,
+        'poster',
+        'dol_banner_iskra',
+        AXIS + s * 10.4,
+        2.1,
+        DOL.z1 - 0.04,
+        1.9,
+        5.7,
+        PI,
+        { glow: 0.34 },
+      );
+  },
+  310: (L) => {
+    // Bursztynowe łuki na żebrach: hala widać z bramy po sam koniec.
+    neonText(
+      L,
+      'KAMIENNA STOI',
+      AXIS,
+      6.05,
+      DOL.z1 - 0.7,
+      6.4,
+      0.9,
+      PI,
+      C.amber,
+    );
+    for (const z of [24.6, 36.6, 48.6])
+      for (const s of [-1, 1])
+        decor(L, 'kz_lantern_amber', AXIS + s * 5.6, 4.4, z);
+    trophy(L, 50.8);
+    hungDrone(L, AXIS, 4.2, 52.4, 0.2);
+  },
+};
+/** Zestrzelony dron Kurogane na łańcuchach, z bursztynową zawieszką magazyniera. */
+function hungDrone(L, x, y, z, yaw) {
+  decor(L, 'pr_drone', x, y, z, yaw, { scale: 1.3 });
+  const c = Math.cos(yaw) * 0.8,
+    s = Math.sin(yaw) * 0.8;
+  for (const k of [-1, 1])
+    box(
+      L,
+      x + k * c - 0.015,
+      x + k * c + 0.015,
+      y + 0.3,
+      7.4,
+      z - k * s - 0.015,
+      z - k * s + 0.015,
+      'metal',
+    );
+}
+/** Pancerze i tarcze zdarte z patroli: nad składem, widoczne z całej hali. */
+function trophy(L, z) {
+  decor(L, 'run7_wall_armor', DOL.x0 + 0.1, -2.7, z, Q);
 }

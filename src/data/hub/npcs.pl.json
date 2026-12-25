@@ -2108,6 +2108,442 @@
           ]
         }
       ]
+    },
+    {
+      "id": "halszka",
+      "name": "Halszka",
+      "role": "Szefowa sztabu",
+      "lines": [
+        "Szron mówi, dokąd. Ja mówię, kiedy i czyimi butami.",
+        "Makieta jest w skali jeden do pięciuset. Kłopoty mamy w skali jeden do jednego.",
+        "Trzydzieści lat prowadziłam ruch na tej linii. Teraz też prowadzę ruch, tylko inny.",
+        "Każdy oddział ma na makiecie lampkę. Nie gaszę żadnej, dopóki nie zobaczę twarzy.",
+        "Mów krótko. Mam trzy dzielnice na linii i jedną herbatę.",
+        "Kto przestawi mi ołówek, ten jutro niesie skrzynie. Dwa razy."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Halszka. Dyspozytura. Na ścianie masz miasto, na zielono to, co odzyskane. Miejsca zostało dużo."
+        ],
+        "victory": ["Gaszę twoją lampkę. Własną ręką. Tak lubię najbardziej."],
+        "death": [
+          "Twoja lampka świeciła do rana. Nikt się nie odważył zapytać. Siadaj."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Po Hutach zadzwoniły cztery komórki, o których nie miałam pojęcia. Musiałam dorysować im miejsce na makiecie."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Kiedy weszli na perony, zaspawaliśmy bramę od środka. Dwieście osób i ani jednego kaszlu przez trzy godziny. Do dziś mi się to śni."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Całe miasto na zielono. Nie wiem, co się robi z taką mapą. Chyba się na nią patrzy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zubr",
+      "name": "Żubr",
+      "role": "Instruktor",
+      "lines": [
+        "Równo! Nie szybko, równo! Szybko nauczą was oni.",
+        "Mam tu księgowego z lepszą lewą niż pół Kurogane.",
+        "Witek uczy ich na górze upadać. Ja uczę wstawać. Dogadaliśmy się co do ceny maty.",
+        "Ochroniarz strzela, bo mu płacą. Ci tutaj stoją, bo nikt im nie płaci. Zgadnij, kto ucieka.",
+        "Gwizdek mam z boiska. Dzieciaki na nim uczyłem, zanim zamknęli szkołę.",
+        "Pierwszy tydzień boli wszystko. W drugim już tylko to, co potrzebne."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "O, dodatkowa para rąk. Do szeregu nie proszę, bo mi ludzi zawstydzisz."
+        ],
+        "victory": [
+          "Patrzcie wszyscy! Tak wygląda ktoś, kto trzymał gardę do końca. Dobra, nie patrzcie, ćwiczcie."
+        ],
+        "death": [
+          "Garda poszła w dół. Każdemu się zdarza. Pokażę ci jutro, dziś leż."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m09-brat",
+          "lines": [
+            "Z Akordem nie wygrasz siłą. Uczę ich, żeby ustąpić pół kroku i zabrać powietrze."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Mój pierwszy rząd stał pod bramą z łomami. Piekarz, szwaczka i księgowy. Nie musieli. Ale stali."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kminek",
+      "name": "Kminek",
+      "role": "Kucharz polowy",
+      "lines": [
+        "Gotowałem dla trzystu gości w Koronie. Tutaj gotuję dla trzystu głodnych. Wolę głodnych.",
+        "Hela mówi, że solę za mało. Ja mówię, że sól jest pod kluczem. U Heli.",
+        "Miska wraca do okienka. Miska. Wraca. Napiszę to na misce.",
+        "Czapkę mam z ich gazety. Najlepsze, co w niej wydrukowali.",
+        "W zupie jest wszystko, co dziś rozładowali. Śruby wyjmuję.",
+        "Dla rannych osobny garnek. Kto spyta, ten obiera."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Nowa twarz, pełna miska. Taka jest zasada. Druga miska już po znajomości."
+        ],
+        "victory": [
+          "Słyszałem gwizdek na górze i dolałem wody do zupy. To znaczy: dołożyłem mięsa. Dla ciebie."
+        ],
+        "death": ["Rosół. Bez rozmowy. Rosół nie pyta."]
+      },
+      "campaignLines": [
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Dwieście kilo kaszy z portu! Hela wzięła połowę, ja wziąłem połowę, a Rygiel wziął podpisy."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Dziś bez kartek. Kto przyjdzie, ten je. Zawsze tak miało być."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zdzisia",
+      "name": "Zdzisia",
+      "role": "Praczka",
+      "lines": [
+        "Czyje to? Nie odpowiadasz, czyli moje. Mam już trzy płaszcze, tak się ich dorabiam.",
+        "Mundury Kurogane piorę na lewą stronę. Żeby nikt nie musiał patrzeć.",
+        "W kieszeniach znajduję bilety, obrączki i listy. Listów nie czytam. Dobrze, dwa przeczytałam.",
+        "Łucja szyje, ja piorę. Razem ubrałyśmy już pół Hut.",
+        "Pralka środkowa kopie. Mnie też kiedyś kopano, więc się rozumiemy.",
+        "Dziecko, ty masz guzik na jednej nitce. Daj. No daj."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Wycieraj buty. Podłogę myłam o świcie, a świt tu mamy na zegarku."
+        ],
+        "victory": [
+          "Kurtka do mnie, reszta do Zofii. W tej kolejności, bo zaschnie."
+        ],
+        "death": ["Zeszło w zimnej. Prawie całe. Nie pytaj, co się nie sprało."]
+      },
+      "campaignLines": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Piorę koszule tych z kapsuł. Wszystkie w jednym rozmiarze, bo nikt ich nie mierzył. Już zmierzyłam."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrobel",
+      "name": "Wróbel",
+      "role": "Pisarz stanu osobowego",
+      "lines": [
+        "Prowadzę listę obecnych. Tę na ścianie też. Z tej na ścianie nikogo się nie wykreśla.",
+        "Każdy podaje mi imię, jakie chce. Mam jedenastu Janów i jedną Królową Śniegu.",
+        "Liczba nad halą zmienia się ręcznie. Mam drabinę, tylko znowu ktoś ją pożyczył.",
+        "Pracowałem w rejestrze Orbis. Tam ludzie mieli numery. Tutaj numer mają tylko miski.",
+        "Zapisuję też, co kto lubi. Nie wiem po co. Kiedyś ktoś zapyta.",
+        "Paweł przynosi mi raporty z góry. Wszystkie kończą się słowem „chyba”."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Imię? Może być zmyślone. Zapisuję od razu do obecnych, tak mam zwyczaj."
+        ],
+        "victory": [
+          "Obecność odnotowana. Z godziną i z uśmiechem, bo jest rubryka „uwagi”."
+        ],
+        "death": [
+          "Miałem ołówek w ręku i nic nie napisałem. Dobrze, że czekam zawsze do rana."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "W archiwum Helixa były nazwiska. Prawdziwe. Przepisałem je na naszą ścianę, małymi literami, żeby się zmieściły."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Po nalocie czytałem listę na głos. Trwało to godzinę. Najdłuższe były przerwy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heban",
+      "name": "Heban",
+      "role": "Brygadzista",
+      "lines": [
+        "Skrzynia na trzy, plecy prosto, język za zębami. Raz, dwa... kto powiedział „trzy”?",
+        "Trzydzieści lat w porcie. Tam nosiłem cudze, tutaj noszę nasze. Lżejsze, choć waży tyle samo.",
+        "Papier do drukarni, śruby do składu, konserwy do kuchni. Raz pomyliliśmy. Zupa była zwarta.",
+        "Znaczek Kurogane na skrzyni zostawiam. Niech wiedzą, od kogo mamy.",
+        "Kuba nosi szybciej, ale ja noszę dłużej. Tak mu mówię od lat.",
+        "Nie przechodź pod wciągarką. Nie dlatego, że niebezpiecznie. Ona się peszy."
+      ],
+      "reactions": {
+        "firstVisit": ["Uwaga, przejście! A, to nie skrzynia. Witaj."],
+        "victory": [
+          "Co przyniesione, to na paletę. Co wypite po drodze, to do mnie."
+        ],
+        "death": ["Nieśliśmy cię we czterech. Kłócili się, kto z przodu."]
+      },
+      "campaignLines": [
+        {
+          "after": "m04-ladunek-klasy-k",
+          "lines": [
+            "Ładowałem kiedyś taki kontener, klasa K. Kazali nie słuchać, czy coś stuka. Stukało. Dlatego tu jestem."
+          ]
+        },
+        {
+          "after": "m12-sluza",
+          "lines": [
+            "Kiedy puściła śluza, poszło pół magazynu. Papier suszyliśmy na sznurach. Do dziś ulotki trochę falują."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pliszka",
+      "name": "Pliszka",
+      "role": "Szefowa gońców",
+      "lines": [
+        "Góra, dół, góra. Olek mówi, że to karuzela. Olek jest zawodowo rozczarowany.",
+        "Radio słyszą wszyscy. Kartkę w bucie czuje tylko ten, kto idzie.",
+        "Mam czternaście tras i jedenaście par nóg. Reszta to optymizm.",
+        "Skrót? Szyb kurierów, przy wyjściu pod tarasem. Wychodzisz wprost pod śluzą, trzy kroki od peronów.",
+        "Kto się spóźni, ten pisze przeprosiny. Wiersz, cztery zwrotki. Mamy już tomik.",
+        "Widziałam, jak biegasz. Nie pytam, czy szukasz pracy. Ale gdyby."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Drugi raz pytać nie będę: wolisz schody czy szyb? Dobrze, że nie windę."
+        ],
+        "victory": [
+          "Przegrałam zakład o twój czas. Pierwszy raz płacę z przyjemnością."
+        ],
+        "death": [
+          "Wysłałam po ciebie trójkę najszybszych. Wrócili wolniej, bo nieśli ostrożnie."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m02-punkt-kontrolny",
+          "lines": [
+            "Nadia Korsak nauczyła mnie tras w Bulwarze. Z punktu kontrolnego wyszła w cudzych butach i od razu pytała o robotę."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Pierwszy dzień bez pilnych wiadomości. Chodzimy. Dziwne uczucie, takie chodzenie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyszel",
+      "name": "Dyszel",
+      "role": "Maszynista składu",
+      "lines": [
+        "Kto dotknie manometru, ten jedzie na dachu.",
+        "Pancerz z ich furgonetek, silnik z ich dźwigu, klakson z lodziarni. Klakson działa najlepiej.",
+        "Teo przyszedł, posłuchał silnika i powiedział „no”. Od Teo to jest medal.",
+        "Taran sprawdzaliśmy raz. Ściany już nie ma, taran jest.",
+        "Prąd do szpitala idzie z mojego składu. Dlatego nie kaszlę, kiedy operują.",
+        "Pasażerów wożę za darmo. Bagaż ma być odbezpieczony. To znaczy: zabezpieczony."
+      ],
+      "reactions": {
+        "firstVisit": ["Nie opieraj się, świeżo spawane. O. To już wiesz."],
+        "victory": [
+          "Miałem parę na wypadek, gdyby trzeba było po ciebie jechać. Trochę szkoda."
+        ],
+        "death": ["Następnym razem jadę po ciebie. Tory znajdę. Albo zrobię."]
+      },
+      "campaignLines": [
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Wywiozłem ich tunelem, dzieci i nosze, bez świateł. Trzy kursy. Dzieci myślały, że to zabawa. Ja też tak wolę myśleć."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lipa",
+      "name": "Lipa",
+      "role": "Chirurg",
+      "lines": [
+        "Chodzisz, mówisz, marudzisz. Zdrowie jak u konia. Następny.",
+        "Latarkę na czole mam od górnika. Obaj szukamy tego samego: wyjścia.",
+        "Zofia szyje ładniej, ja szyję szybciej. Pacjent wybiera, jeśli jeszcze może.",
+        "Dwadzieścia lat operowałem w klinice Helixa. Rachunek przychodził przed narkozą.",
+        "Leżący na trzecim łóżku gra ze mną w szachy. Przegrywam. To dobry objaw.",
+        "Za kotarą jest sala operacyjna. Nie zaglądaj. Nie dlatego, że nie wolno."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Ręce myjemy tu, broń zostaje tam, a bohaterstwo na korytarzu."
+        ],
+        "victory": [
+          "Policzyłem ci palce z daleka. Komplet. Nie podchodź, niech tak zostanie."
+        ],
+        "death": [
+          "Godzina i czternaście szwów. Zofia robiła pętelki. Uparła się, że mają być równe."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m07-nocny-dyzur",
+          "lines": [
+            "Lekarstwa z przychodni wystarczą na miesiąc. Ampułki z Akordem zamknąłem w sejfie. Klucz połknąłem. Żartuję. Chyba."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Ci z kapsuł budzą się w nocy i pytają, czy mogą wstać. Powtarzam im, że nie muszą pytać."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bednarz",
+      "name": "Bednarz",
+      "role": "Drukarz",
+      "lines": [
+        "Osiem tysięcy na noc. Do rana połowa miasta ma nas w kieszeni i udaje, że to paragon.",
+        "Czcionka jest szeryfowa. Rewolucja też ma prawo do szeryfów.",
+        "Ekran zgasną ci jednym guzikiem. Kartkę trzeba komuś wyrwać z ręki.",
+        "Malwa mówi, ja drukuję. Ona się nie jąka, a ja nie robię literówek. Prawie.",
+        "Tekst przyszedł z góry, od Kai. Skreśliłem trzy przymiotniki. Odpisała dwoma.",
+        "Nie dotykaj, mokre. Teraz jesteś w drugim wydaniu."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Weź jedną. Przeczytaj, podaj dalej, nie składaj w samolot. No dobrze, jednego."
+        ],
+        "victory": [
+          "Mam już nagłówek. „Wrócili”. Krótkie są najlepsze i farby mniej idzie."
+        ],
+        "death": [
+          "Miałem złożony nekrolog. Rozsypałem czcionki z prawdziwą ulgą."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m11-nadajnik",
+          "lines": [
+            "Orbis podmienił przekaz w pół godziny. Moich kartek nie podmienił. Do dziś je zrywają z klatek."
+          ]
+        },
+        {
+          "after": "m16-sala-monitorow",
+          "lines": [
+            "Papier z Sali Monitorów ma czysty odwrót. Drukuję prawdę na plecach ich raportów."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malwa",
+      "name": "Malwa",
+      "role": "Głos nasłuchu",
+      "lines": [
+        "Tu Kamienna Dolna, godzina jak na zegarku. Nie mówię której, bo słuchają.",
+        "Tuba nadaje muzykę, ja nadaję wiadomości. Kłócimy się o pogodę.",
+        "Głos ma być spokojny. Trzęsą się tylko kolana, a tych nie słychać.",
+        "Wczoraj odezwał się ktoś z Korony. Oddychał do mikrofonu i się rozłączył. Czekam na ciąg dalszy.",
+        "Czytam listę pozdrowień. Połowa to pozdrowienia, połowa to współrzędne. Nie powiem, która.",
+        "Seweryn mówi, że mój nadajnik buczy w gis. Od tej pory ja też to słyszę. Dziękuję mu codziennie."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Ćśś... I jesteśmy poza anteną. Cześć! Mów, mamy czterdzieści sekund."
+        ],
+        "victory": [
+          "Nie podałam na antenie, że wracasz. Podałam, że będzie ładna pogoda. Kto miał wiedzieć, ten wie."
+        ],
+        "death": [
+          "Puściłam wczoraj minutę ciszy i jedną piosenkę. Dziś puszczę tylko piosenkę."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m11-nadajnik",
+          "lines": [
+            "Moje pierwsze wejście na wszystkie ekrany miasta trwało dwadzieścia osiem minut. Dwudziestej dziewiątej Orbis nie zniósł."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Chór milczy. Trzymam mikrofon włączony i słucham miasta. Ludzie się kłócą, każdy po swojemu. Piękne."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kania",
+      "name": "Kania",
+      "role": "Strzelczyni i rusznikarka",
+      "lines": [
+        "Czyste, suche, zabezpieczone. Mówię o broni. O ludziach też bym chciała.",
+        "Ten dron miał mnie w celowniku sześć sekund. Teraz ja mam jego. Od środka.",
+        "Mira naprawia tak, żeby działało. Ja naprawiam tak, żeby nie wystrzeliło za wcześnie.",
+        "Celownik z Hut, lufa z Bulwaru, kolba z czyjejś szafy. Strzela prosto, bo jej nikt nie powiedział, skąd jest.",
+        "W warkoczu mam drut od zapalnika. Na szczęście. I na wszelki wypadek.",
+        "Oddajesz magazynek pusty albo pełny. Prawie pusty to jest pytanie."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Ręce od stołu. Dziękuję. Kania. Teraz możesz podziwiać."
+        ],
+        "victory": [
+          "Lufa brudna, reszta cała. W tej robocie nie ma lepszego wyniku."
+        ],
+        "death": [
+          "Twoją broń przynieśli przed tobą. Wyczyściłam. Co miałam robić."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m05-adiutant",
+          "lines": [
+            "Karta adiutantki otworzyła nam magazyn w Hutach na jedenaście minut. Te stojaki to jest tych jedenaście minut."
+          ]
+        },
+        {
+          "after": "m19-pion",
+          "lines": [
+            "Mam tu jeden nabój z numerem. Miał być na dyrektora. Schowałam. Podobno teraz robimy to inaczej."
+          ]
+        }
+      ]
     }
   ],
   "conversations": [
@@ -3966,6 +4402,121 @@
         {
           "npc": "flara",
           "text": "Krótko."
+        }
+      ]
+    },
+    {
+      "id": "halszka_zubr_glosno",
+      "npcs": ["halszka", "zubr"],
+      "radiusM": 9,
+      "lines": [
+        {
+          "npc": "halszka",
+          "text": "Żubr, ciszej. Mam Taras na linii."
+        },
+        {
+          "npc": "zubr",
+          "text": "Szeptem uderzać nie umieją!"
+        },
+        {
+          "npc": "halszka",
+          "text": "To niech nie sapią."
+        },
+        {
+          "npc": "zubr",
+          "text": "Słyszeliście? Oddychamy po pracy!"
+        }
+      ]
+    },
+    {
+      "id": "bednarz_malwa_literowka",
+      "npcs": ["bednarz", "malwa"],
+      "radiusM": 9,
+      "lines": [
+        {
+          "npc": "malwa",
+          "text": "Wydrukowałeś „ruch opary”."
+        },
+        {
+          "npc": "bednarz",
+          "text": "Gdzie?"
+        },
+        {
+          "npc": "malwa",
+          "text": "Osiem tysięcy razy."
+        },
+        {
+          "npc": "bednarz",
+          "text": "Też prawda. Zostaje."
+        }
+      ]
+    },
+    {
+      "id": "heban_dyszel_ciezar",
+      "npcs": ["heban", "dyszel"],
+      "radiusM": 11,
+      "lines": [
+        {
+          "npc": "heban",
+          "text": "Ile uciągnie?"
+        },
+        {
+          "npc": "dyszel",
+          "text": "A ile masz?"
+        },
+        {
+          "npc": "heban",
+          "text": "Czterdzieści skrzyń i Kminka."
+        },
+        {
+          "npc": "dyszel",
+          "text": "Kminek osobnym kursem."
+        }
+      ]
+    },
+    {
+      "id": "kminek_zdzisia_scierka",
+      "npcs": ["kminek", "zdzisia"],
+      "radiusM": 14,
+      "lines": [
+        {
+          "npc": "zdzisia",
+          "text": "Znowu wytarłeś ręce w obrus!"
+        },
+        {
+          "npc": "kminek",
+          "text": "To jest fartuch."
+        },
+        {
+          "npc": "zdzisia",
+          "text": "To był obrus."
+        },
+        {
+          "npc": "kminek",
+          "text": "Awansował."
+        }
+      ]
+    },
+    {
+      "id": "wrobel_pliszka_lista",
+      "npcs": ["wrobel", "pliszka"],
+      "radiusM": 22,
+      "lines": [
+        {
+          "npc": "wrobel",
+          "text": "Pliszka, ilu wyszło?"
+        },
+        {
+          "npc": "pliszka",
+          "text": "Sześcioro."
+        },
+        {
+          "npc": "wrobel",
+          "text": "A ilu wróciło?"
+        },
+        {
+          "npc": "pliszka",
+          "text": "Siedmioro. Nie pytaj, nakarm."
         }
       ]
     }
