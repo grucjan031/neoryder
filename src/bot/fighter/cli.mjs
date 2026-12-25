@@ -44,7 +44,9 @@ if (values.summary) {
       await server.close();
       process.exit(0);
     }
-    process.send(await runFight(task));
+    const result = await runFight(task);
+    // Panika w WASM psuje cały proces, więc po błędzie następny run dostaje świeży.
+    process.send(result, () => result.outcome === 'error' && process.exit(3));
   });
   process.send('ready');
 } else {
@@ -81,25 +83,31 @@ if (values.summary) {
       { length: Math.min(Number(values.jobs), tasks.length) },
       () =>
         new Promise((resolve, reject) => {
-          const child = spawn(
-            process.execPath,
-            [fileURLToPath(import.meta.url), '--worker', '1'],
-            { stdio: ['ignore', 'ignore', 'inherit', 'ipc'] },
-          );
-          child.on('message', (message) => {
-            if (message !== 'ready') {
-              results.push(message);
-              const r = message;
-              console.log(
-                `${results.length}/${tasks.length} ${r.sector} L${r.level} T${r.threat} ${r.path} ${r.skill} ${r.seed}: ${r.outcome} w${r.layer} ${Math.round(r.timeS)}s ${r.cause ?? ''} ${r.error ?? ''}`,
-              );
-            }
-            child.send(tasks[next++] ?? null);
-          });
-          child.on('error', reject);
-          child.on('exit', (code) =>
-            code ? reject(new Error(`Proces bota: kod ${code}`)) : resolve(),
-          );
+          const start = () => {
+            const child = spawn(
+              process.execPath,
+              [fileURLToPath(import.meta.url), '--worker', '1'],
+              { stdio: ['ignore', 'ignore', 'inherit', 'ipc'] },
+            );
+            child.on('message', (message) => {
+              if (message !== 'ready') {
+                results.push(message);
+                const r = message;
+                console.log(
+                  `${results.length}/${tasks.length} ${r.sector} L${r.level} T${r.threat} ${r.path} ${r.skill} ${r.seed}: ${r.outcome} w${r.layer} ${Math.round(r.timeS)}s ${r.cause ?? ''} ${r.error ?? ''}`,
+                );
+              }
+              if (message.outcome !== 'error')
+                child.send(tasks[next++] ?? null);
+            });
+            child.on('error', reject);
+            child.on('exit', (code) => {
+              if (code === 3) start();
+              else if (code) reject(new Error(`Proces bota: kod ${code}`));
+              else resolve();
+            });
+          };
+          start();
         }),
     ),
   );

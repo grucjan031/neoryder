@@ -67,7 +67,7 @@
   },
   "missionOnly": true,
   "damageTakenScale": {
-    "ranged": 0.9,
-    "melee": 1.6
+    "ranged": 1,
+    "melee": 1.3
   }
 }

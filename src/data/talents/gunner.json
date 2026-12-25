@@ -11,10 +11,11 @@
         {
           "id": "gunColdBlood",
           "name": "Zimna krew",
-          "description": "Strzał w głowę zdejmuje z broni {heatShare%} ciepła tego strzału.",
+          "description": "Strzał w głowę zdejmuje z broni {heatShare%} ciepła tego strzału, a zabójstwo w głowę leczy {health} pkt zdrowia.",
           "cost": 1,
           "params": {
-            "heatShare": 1.5
+            "heatShare": 1.5,
+            "health": 4
           },
           "effects": {
             "tags": ["#build_gunner"]
@@ -92,10 +93,12 @@
         {
           "id": "gunRunCool",
           "name": "W biegu",
-          "description": "Doskok zrzuca {heatShare%} pojemności cieplnej broni.",
+          "description": "Doskok zrzuca {heatShare%} pojemności cieplnej broni i na {guardS} s zmniejsza otrzymywane obrażenia o {guard%}.",
           "cost": 2,
           "params": {
-            "heatShare": 0.3
+            "heatShare": 0.3,
+            "guard": 0.3,
+            "guardS": 2.5
           }
         },
         {

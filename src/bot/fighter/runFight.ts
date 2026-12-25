@@ -583,7 +583,13 @@ export async function runFight(
   } finally {
     offDeath();
     feel.dispose();
-    scene.dispose();
+    try {
+      scene.dispose();
+    } catch (error) {
+      // Po panice Rapiera świat jest nie do sprzątnięcia; ważny jest pierwszy błąd.
+      result.outcome = 'error';
+      result.error ??= String(error);
+    }
     setDifficultyOverride(null);
   }
   if (cause !== undefined) result.cause = cause;
