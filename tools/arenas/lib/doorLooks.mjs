@@ -25,4 +25,5 @@ export const DOOR_LOOKS = {
   run29: 'shutter',
   run30: 'wood',
   run31: 'clean',
+  run33: 'clean',
 };

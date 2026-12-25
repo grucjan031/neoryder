@@ -42,6 +42,18 @@ const FINE_GRIDS = {
   run31_ring_b: 10,
   run31_ring_c: 10,
   run31_ring_d: 10,
+  run33_ramp: 8,
+  run33_dome: 15,
+  run33_crane: 8,
+  run33_nest: 10,
+  run33_glass: 8,
+  run33_basia: 8,
+  run33_skydome: 15,
+  run33_glasshouse: 10,
+  run33_tram: 10,
+  run33_truck: 10,
+  run33_book: 8,
+  run33_head: 8,
 };
 const RAYS = 1000;
 
