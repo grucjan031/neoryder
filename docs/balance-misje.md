@@ -17,7 +17,7 @@ DPS serii = obrażenia pocisku × liczba pocisków / (celowanie + odstępy w ser
 Ranking według największej przewidywanej utraty HP na jednej ze ścieżek. Pełne zestawienie poniżej wskazuje także skoki ponad dwukrotne i ścieżki przekraczające budżet zdrowia.
 
 1. **m15-kamienna / napor** (m15Zastawka) — Ostrze, 373,0% HP.
-2. **m14-palacz / zasadzka** (m14Zasadzka) — Ostrze, 310,9% HP.
+2. **m14-palacz / zasadzka** (m14Zasadzka) — Ostrze, 307,6% HP.
 3. **m20-cisza / anteny** (m20Anteny) — Ostrze, 304,0% HP.
 4. **m12-sluza / pompy** (m12Pompy) — Ostrze, 302,4% HP.
 5. **m13-kamerton / Magazyn** (m13Magazyn) — Ostrze, 291,2% HP.
@@ -29,8 +29,8 @@ Ranking według największej przewidywanej utraty HP na jednej ze ścieżek. Pe�
 11. **m18-strojenie / pasaz** (m18Pasaz) — Moc, 262,0% HP.
 12. **m18-strojenie / wezel** (m18Wezel) — Moc, 257,3% HP.
 13. **m17-przerwa-w-dostawie / huty-patrol** (m17HutyPatrol) — Ostrze, 249,7% HP.
-14. **m17-przerwa-w-dostawie / bulwar-obstawa** (m17BulwarObstawa) — Ostrze, 249,1% HP.
-15. **m06-odlewnia / formowanie-tyl** (m06Rozdzielnia) — Ostrze, 247,4% HP.
+14. **m06-odlewnia / formowanie-tyl** (m06Rozdzielnia) — Ostrze, 247,4% HP.
+15. **m16-sala-monitorow / ochrona-sali-1** (m16Ochrona1) — Ostrze, 243,9% HP.
 
 ## Starcia w kolejności sekcji
 
@@ -92,7 +92,7 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | ---------------------------- | ------------------- | --------------------------------------------------------------- | --: | ---------- | ---: | ---------------- | --------------------- | ------------------------------ | ------------------------------------ |
 | estakada / tylna-straz       | strefa              | m05RearGuard: leaper ×1, assaulter ×1 → assaulter ×2, gunner ×1 | 269 | 3 / 4 / 12 | 11,9 | 9,5 / 8,3 / 8,0  | 89,2 / 78,7 / 76,0    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,9, presja spadek ×0,4 |
 | suwnice / tarcze-suwnic      | strefa po estakada  | m05Shields: shielder ×3, drone ×2                               | 306 | 5 / 5 / 12 | 15,7 | 9,5 / 10,4 / 9,5 | 149,7 / 163,8 / 148,3 | zabójcze / zabójcze / zabójcze | —                                    |
-| ladowisko / snajperzy        | strefa po suwnice   | m05Snipers: sniper ×2, gunner ×1, assaulter ×2                  | 235 | 5 / 5 / 12 | 17,1 | 9,4 / 8,6 / 8,4  | 161,2 / 146,4 / 143,4 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9, presja spadek ×1,0 |
+| ladowisko / snajperzy        | strefa po suwnice   | m05Snipers: sniper ×2, gunner ×1, assaulter ×2                  | 235 | 5 / 5 / 12 | 16,4 | 9,4 / 8,6 / 8,4  | 154,6 / 140,4 / 137,5 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9, presja spadek ×0,9 |
 | ladowisko / oslona-ladowiska | strefa po snajperzy | m05Escort: assaulter ×2, hunter ×1, gunner ×2                   | 258 | 5 / 8 / 12 | 20,5 | 9,5 / 8,8 / 8,4  | 195,4 / 179,7 / 171,5 | zabójcze / zabójcze / zabójcze | —                                    |
 
 ### m06-odlewnia — Odlewnia
@@ -103,7 +103,7 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | piece / piece                 | strefa po patrol-sluza     | m06Piece: crusher ×1, assaulter ×2, gunner ×1                          | 250 | 4 / 5 / 12 | 15,6 | 7,8 / 6,8 / 7,0    | 120,9 / 105,3 / 109,6 | zabójcze / zabójcze / zabójcze | czas spadek ×1,0                     |
 | formowanie / formowanie-front | strefa po piece            | m06Formowanie: shielder ×2, gunner ×2, turret ×1                       | 340 | 5 / 8 / 12 | 18,8 | 9,7 / 9,4 / 9,0    | 182,9 / 176,7 / 169,5 | zabójcze / zabójcze / zabójcze | —                                    |
 | formowanie / formowanie-tyl   | strefa po formowanie-front | m06Rozdzielnia: drone ×2, assaulter ×2, crusher ×1, gunner ×1          | 286 | 6 / 8 / 12 | 22,4 | 11,0 / 10,1 / 10,3 | 247,4 / 225,6 / 230,1 | zabójcze / zabójcze / zabójcze | —                                    |
-| przedpokoj / straz            | strefa po formowanie-tyl   | m06Straz: executor ×1, shielder ×1, sniper ×1, gunner ×1, assaulter ×1 | 450 | 5 / 8 / 12 | 19,7 | 10,4 / 8,8 / 9,4   | 205,2 / 173,0 / 184,8 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9, presja spadek ×0,8 |
+| przedpokoj / straz            | strefa po formowanie-tyl   | m06Straz: executor ×1, shielder ×1, sniper ×1, gunner ×1, assaulter ×1 | 450 | 5 / 8 / 12 | 19,3 | 10,4 / 8,8 / 9,4   | 201,5 / 169,9 / 181,5 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9, presja spadek ×0,8 |
 | centrum / brandt              | strefa po straz            | m06Brandt: securityChief ×1                                            | 900 | 1 / 1 / 12 |  5,6 | 9,9 / 30,7 / 10,3  | 55,1 / 170,7 / 57,5   | — / zabójcze / —               | presja spadek ×0,5                   |
 
 ### m07-nocny-dyzur — Nocny dyżur
@@ -148,12 +148,12 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 
 | Sekcja / starcie       | Wyzwalacz           | Fala i skład tur                                    |  HP | Żywi       |  DPS | Czas (s)           | Utrata HP (%)         | Flagi ścieżek                  | Zmiana                               |
 | ---------------------- | ------------------- | --------------------------------------------------- | --: | ---------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
-| pasaz / alarm-pasaz    | strefa              | m10Patrol: carapace ×1, sniper ×2, helixGuard ×1    | 256 | 4 / 6 / 12 | 12,3 | 7,9 / 7,0 / 7,1    | 97,4 / 85,5 / 86,9    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,8, presja spadek ×0,5 |
-| wieza / straz-archiwum | strefa              | m10Guard: sniper ×2, turret ×2                      | 210 | 4 / 6 / 12 | 11,3 | 7,7 / 7,0 / 7,0    | 86,3 / 79,1 / 78,6    | ciężkie / ciężkie / ciężkie    | czas spadek ×1,0, presja spadek ×0,9 |
+| pasaz / alarm-pasaz    | strefa              | m10Patrol: carapace ×1, sniper ×2, helixGuard ×1    | 256 | 4 / 6 / 12 | 11,6 | 7,9 / 7,0 / 7,1    | 91,9 / 80,6 / 82,0    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,8, presja spadek ×0,4 |
+| wieza / straz-archiwum | strefa              | m10Guard: sniper ×2, turret ×2                      | 210 | 4 / 6 / 12 | 10,5 | 7,7 / 7,0 / 7,0    | 80,9 / 74,2 / 73,7    | ciężkie / ciężkie / ciężkie    | czas spadek ×1,0, presja spadek ×0,9 |
 | archiwum / transfer-1  | transfer:0 przy 10% | m10Transfer: gunner ×2, shielder ×1, helixGuard ×1  | 246 | 4 / 6 / 12 | 17,2 | 7,5 / 6,6 / 6,9    | 130,0 / 113,3 / 118,9 | zabójcze / zabójcze / zabójcze | czas spadek ×1,0                     |
 | archiwum / transfer-2  | transfer:1 przy 50% | m10Commander: executor ×1, gunner ×2, helixGuard ×1 | 376 | 4 / 6 / 12 | 20,0 | 8,7 / 7,8 / 7,7    | 174,0 / 155,3 / 153,8 | zabójcze / zabójcze / zabójcze | —                                    |
 | archiwum / poscig      | wybuch rdzen        | m10Pursuit: shielder ×1, gunner ×2, helixGuard ×2   | 312 | 5 / 6 / 12 | 21,6 | 9,7 / 8,8 / 8,9    | 209,7 / 189,5 / 191,7 | zabójcze / zabójcze / zabójcze | —                                    |
-| szyb / blokada-szybu   | strefa po rdzen     | m10Exit: sniper ×2, drone ×2, helixGuard ×2         | 238 | 6 / 6 / 12 | 20,8 | 11,0 / 10,3 / 10,1 | 227,7 / 215,1 / 209,9 | zabójcze / zabójcze / zabójcze | —                                    |
+| szyb / blokada-szybu   | strefa po rdzen     | m10Exit: sniper ×2, drone ×2, helixGuard ×2         | 238 | 6 / 6 / 12 | 20,1 | 11,0 / 10,3 / 10,1 | 220,0 / 207,8 / 202,8 | zabójcze / zabójcze / zabójcze | —                                    |
 
 ### m11-nadajnik — Nadajnik
 
@@ -161,11 +161,11 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | ------------------- | --------------------- | --------------------------------------------- | --: | --------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
 | lacznik / patrol    | strefa                | m11Patrol: gunner ×1, spotter ×1, drone ×2    | 119 | 4 / 4 / 8 | 11,8 | 6,8 / 6,3 / 6,3    | 79,9 / 74,7 / 73,9    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,6, presja spadek ×0,4 |
 | zaplecze / agregaty | strefa                | m11Guard: gunner ×3, warden ×1                | 180 | 4 / 4 / 8 | 14,9 | 7,4 / 7,1 / 6,7    | 110,4 / 105,4 / 100,2 | zabójcze / zabójcze / zabójcze | —                                    |
-| zaplecze / gzyms    | strefa                | m11Lookout: sniper ×1                         |  35 | 1 / 1 / 8 |  2,6 | 1,8 / 1,5 / 1,5    | 4,6 / 4,0 / 4,0       | — / — / —                      | czas spadek ×0,2, presja spadek ×0,0 |
-| maszt / zwiad       | transmisja:0 przy 0%  | m11Scout: drone ×6                            | 108 | 6 / 6 / 8 | 20,4 | 10,1 / 10,5 / 10,1 | 206,9 / 214,9 / 207,2 | zabójcze / zabójcze / zabójcze | czas skok ×6,4, presja skok ×50,1    |
+| zaplecze / gzyms    | strefa                | m11Lookout: sniper ×1                         |  35 | 1 / 1 / 8 |  2,3 | 1,8 / 1,5 / 1,5    | 4,0 / 3,5 / 3,5       | — / — / —                      | czas spadek ×0,2, presja spadek ×0,0 |
+| maszt / zwiad       | transmisja:0 przy 0%  | m11Scout: drone ×6                            | 108 | 6 / 6 / 8 | 20,4 | 10,1 / 10,5 / 10,1 | 206,9 / 214,9 / 207,2 | zabójcze / zabójcze / zabójcze | czas skok ×6,4, presja skok ×57,8    |
 | maszt / zachod      | transmisja:1 przy 10% | m11HackWest: hacker ×2 → drone ×4             | 120 | 4 / 4 / 8 | 13,6 | 10,0 / 10,2 / 9,9  | 92,1 / 95,0 / 91,9    | ciężkie / ciężkie / ciężkie    | czas spadek ×1,0, presja spadek ×0,4 |
-| maszt / ostrzel     | transmisja:2 przy 35% | m11Snipers: sniper ×4                         | 140 | 4 / 4 / 8 | 10,5 | 7,3 / 6,9 / 7,1    | 76,1 / 72,6 / 74,2    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,7, presja spadek ×0,8 |
-| maszt / dwa-wezly   | transmisja:3 przy 35% | m11HackPair: hacker ×2 → drone ×5             | 138 | 5 / 5 / 8 | 17,0 | 11,7 / 12,0 / 11,7 | 144,1 / 149,2 / 144,0 | zabójcze / zabójcze / zabójcze | —                                    |
+| maszt / ostrzel     | transmisja:2 przy 35% | m11Snipers: sniper ×4                         | 140 | 4 / 4 / 8 |  9,1 | 7,3 / 6,9 / 7,1    | 66,0 / 62,9 / 64,3    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,7, presja spadek ×0,7 |
+| maszt / dwa-wezly   | transmisja:3 przy 35% | m11HackPair: hacker ×2 → drone ×5             | 138 | 5 / 5 / 8 | 17,0 | 11,7 / 12,0 / 11,7 | 144,1 / 149,2 / 144,0 | zabójcze / zabójcze / zabójcze | presja skok ×2,3                     |
 | maszt / desant      | transmisja:4 przy 70% | m11Assault: gunner ×2, assaulter ×2, drone ×2 | 246 | 6 / 6 / 8 | 23,6 | 11,1 / 10,6 / 10,1 | 262,0 / 250,0 / 238,8 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9                     |
 | zejscie / poscig    | strefa po transmisja  | m11Pursuit: assaulter ×2, drone ×1, gunner ×2 | 228 | 5 / 5 / 8 | 20,2 | 9,4 / 8,8 / 8,4    | 189,7 / 177,6 / 169,5 | zabójcze / zabójcze / zabójcze | czas spadek ×0,8, presja spadek ×0,7 |
 
@@ -201,8 +201,8 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | ----------------------- | ---------------------- | -------------------------------------------------------------------------------------------- | --: | ---------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
 | uliczka / uliczka       | strefa                 | m14Uliczka: spider ×1, assaulter ×3 → gunner ×2, drone ×2                                    | 361 | 4 / 5 / 10 | 16,7 | 15,2 / 14,3 / 13,6 | 225,9 / 213,7 / 203,5 | zabójcze / zabójcze / zabójcze | czas spadek ×0,3, presja skok ×4,3   |
 | przepompownia / przelot | punkt-a:0 przy 30%     | m14Przelot: drone ×1                                                                         |  18 | 1 / 8 / 10 |  3,4 | 1,6 / 1,5 / 1,5    | 5,4 / 5,2 / 5,2       | — / — / —                      | czas spadek ×0,1, presja spadek ×0,0 |
-| nastawnia / obstawa     | strefa                 | m14Nastawnia: bastion ×1, gunner ×2 → shielder ×1, sniper ×1, gunner ×2                      | 375 | 4 / 5 / 10 | 15,5 | 13,0 / 11,6 / 11,8 | 184,3 / 164,8 / 167,7 | zabójcze / zabójcze / zabójcze | czas skok ×7,9, presja skok ×32,9    |
-| wezel / zasadzka        | strefa po przekaznik-b | m14Zasadzka: assaulter ×2, shielder ×1, sniper ×1, drone ×1 → gunner ×3, hacker ×1, drone ×1 | 440 | 5 / 5 / 10 | 18,4 | 18,2 / 16,9 / 16,8 | 310,9 / 289,6 / 287,6 | zabójcze / zabójcze / zabójcze | —                                    |
+| nastawnia / obstawa     | strefa                 | m14Nastawnia: bastion ×1, gunner ×2 → shielder ×1, sniper ×1, gunner ×2                      | 375 | 4 / 5 / 10 | 15,2 | 13,0 / 11,6 / 11,8 | 181,7 / 162,5 / 165,3 | zabójcze / zabójcze / zabójcze | czas skok ×7,9, presja skok ×32,4    |
+| wezel / zasadzka        | strefa po przekaznik-b | m14Zasadzka: assaulter ×2, shielder ×1, sniper ×1, drone ×1 → gunner ×3, hacker ×1, drone ×1 | 440 | 5 / 5 / 10 | 18,4 | 18,2 / 16,9 / 16,8 | 307,6 / 286,8 / 284,6 | zabójcze / zabójcze / zabójcze | —                                    |
 | wezel / dowodca         | strefa po zasadzka     | m14Dowodca: orbisStrikeLead ×1, shielder ×2, hacker ×1                                       | 889 | 4 / 8 / 10 |  8,5 | 12,3 / 21,4 / 12,5 | 104,2 / 181,8 / 106,2 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9, presja spadek ×0,4 |
 | odwrot / niedobitki     | strefa                 | m14Odwrot: assaulter ×3, gunner ×2                                                           | 270 | 5 / 5 / 10 | 20,3 | 10,0 / 9,5 / 8,8   | 202,0 / 191,8 / 179,2 | zabójcze / zabójcze / zabójcze | czas spadek ×0,6                     |
 
@@ -211,8 +211,8 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | Sekcja / starcie    | Wyzwalacz           | Fala i skład tur                                                                |  HP | Żywi       |  DPS | Czas (s)           | Utrata HP (%)         | Flagi ścieżek                  | Zmiana                               |
 | ------------------- | ------------------- | ------------------------------------------------------------------------------- | --: | ---------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
 | stacja / wylom      | strefa              | m15Wylom: assaulter ×1, gunner ×1, drone ×1 → assaulter ×1, drone ×1, gunner ×1 | 246 | 3 / 4 / 12 | 11,8 | 10,5 / 9,1 / 9,1   | 124,1 / 107,6 / 107,6 | zabójcze / zabójcze / zabójcze | presja spadek ×0,6                   |
-| stacja / kladka     | strefa po antresola | m15Kladka: sniper ×1, hacker ×2, shielder ×1                                    | 173 | 4 / 4 / 12 |  5,6 | 7,0 / 6,3 / 6,8    | 38,8 / 35,5 / 37,8    | — / — / —                      | czas spadek ×0,7, presja spadek ×0,3 |
-| stacja / ekstrakcja | strefa po lacznosc  | m15Magazyn: executor ×1, shielder ×2, drone ×2                                  | 436 | 5 / 5 / 12 | 18,4 | 10,5 / 10,4 / 10,2 | 192,7 / 190,8 / 187,5 | zabójcze / zabójcze / zabójcze | presja skok ×5,1                     |
+| stacja / kladka     | strefa po antresola | m15Kladka: sniper ×1, hacker ×2, shielder ×1                                    | 173 | 4 / 4 / 12 |  5,2 | 7,0 / 6,3 / 6,8    | 36,4 / 33,2 / 35,5    | — / — / —                      | czas spadek ×0,7, presja spadek ×0,3 |
+| stacja / ekstrakcja | strefa po lacznosc  | m15Magazyn: executor ×1, shielder ×2, drone ×2                                  | 436 | 5 / 5 / 12 | 18,4 | 10,5 / 10,4 / 10,2 | 192,7 / 190,8 / 187,5 | zabójcze / zabójcze / zabójcze | presja skok ×5,4                     |
 | stacja / napor      | strefa po magazyn   | m15Zastawka: turret ×1, jammer ×1, shielder ×1 → gunner ×1                      | 260 | 3 / 3 / 12 |  7,7 | 72,0 / 72,0 / 72,0 | 373,0 / 369,7 / 371,1 | zabójcze / zabójcze / zabójcze | czas skok ×7,0                       |
 
 ### m16-sala-monitorow — Sala monitorów
@@ -237,7 +237,7 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | huty / huty-obstawa              | strefa    | m17HutyObstawa: gunner ×3, assaulter ×1, spotter ×1 → assaulter ×2, drone ×2        | 389 | 5 / 5 / 10 | 18,3 | 16,7 / 15,6 / 15,0 | 272,3 / 254,2 / 243,6 | zabójcze / zabójcze / zabójcze | —                                    |
 | huty / huty-elita                | strefa    | m17HutyElita: executor ×1                                                           | 220 | 1 / 8 / 10 |  5,7 | 3,1 / 2,7 / 2,8    | 17,6 / 15,5 / 16,0    | — / — / —                      | czas spadek ×0,2, presja spadek ×0,1 |
 | bulwar-podejscie / bulwar-patrol | strefa    | m17BulwarPatrol: ram ×1, drone ×2 → shieldDrone ×1, gunner ×2, drone ×1             | 274 | 4 / 4 / 10 | 16,7 | 12,5 / 12,0 / 11,7 | 172,1 / 164,0 / 159,3 | zabójcze / zabójcze / zabójcze | czas skok ×4,2, presja skok ×10,1    |
-| bulwar / bulwar-obstawa          | strefa    | m17BulwarObstawa: sniper ×2, drone ×3 → hacker ×2, gunner ×2, drone ×1              | 280 | 5 / 5 / 10 | 15,5 | 17,2 / 16,8 / 16,5 | 249,1 / 243,9 / 239,0 | zabójcze / zabójcze / zabójcze | —                                    |
+| bulwar / bulwar-obstawa          | strefa    | m17BulwarObstawa: sniper ×2, drone ×3 → hacker ×2, gunner ×2, drone ×1              | 280 | 5 / 5 / 10 | 14,8 | 17,2 / 16,8 / 16,5 | 243,1 / 238,0 / 233,2 | zabójcze / zabójcze / zabójcze | —                                    |
 | bulwar / bulwar-elita            | strefa    | m17BulwarElita: executor ×1                                                         | 220 | 1 / 8 / 10 |  5,7 | 3,1 / 2,7 / 2,8    | 17,6 / 15,5 / 16,0    | — / — / —                      | czas spadek ×0,2, presja spadek ×0,1 |
 | tama-podejscie / tama-patrol     | strefa    | m17TamaPatrol: assaulter ×2, gunner ×2, drone ×1                                    | 228 | 5 / 5 / 10 | 20,2 | 9,4 / 8,8 / 8,4    | 189,7 / 177,6 / 169,5 | zabójcze / zabójcze / zabójcze | czas skok ×3,1, presja skok ×10,9    |
 | tama / tama-obstawa              | strefa    | m17TamaObstawa: turret ×2, caller ×1, gunner ×2                                     | 270 | 5 / 5 / 10 | 15,9 | 9,5 / 8,8 / 8,5    | 151,9 / 139,7 / 135,3 | zabójcze / zabójcze / zabójcze | presja spadek ×0,8                   |
@@ -259,7 +259,7 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | --------------------- | ----------------- | ------------------------------------------------- | --: | ---------- | ---: | --------------- | --------------------- | ------------------------------ | ------------------------------------ |
 | winda-1 / mijanka1p30 | winda w1 przy 30% | m19Mijanka1p30: assaulter ×3, drone ×2            | 216 | 5 / 5 / 12 | 17,2 | 9,5 / 9,2 / 8,7 | 163,9 / 158,6 / 149,5 | zabójcze / zabójcze / zabójcze | presja skok ×6,4                     |
 | winda-1 / mijanka1p60 | winda w1 przy 60% | m19Mijanka1p60: gunner ×1, hacker ×1, drone ×3    | 123 | 5 / 5 / 12 | 15,3 | 8,3 / 8,2 / 8,0 | 127,4 / 124,6 / 122,3 | zabójcze / zabójcze / zabójcze | czas spadek ×0,9, presja spadek ×0,8 |
-| pomost-bulwar / wieze | strefa po kod-2   | m19Wieze: sniper ×2, drone ×3                     | 124 | 5 / 5 / 12 | 15,5 | 8,6 / 8,4 / 8,3 | 132,8 / 130,4 / 128,9 | zabójcze / zabójcze / zabójcze | —                                    |
+| pomost-bulwar / wieze | strefa po kod-2   | m19Wieze: sniper ×2, drone ×3                     | 124 | 5 / 5 / 12 | 14,8 | 8,6 / 8,4 / 8,3 | 126,7 / 124,5 / 123,1 | zabójcze / zabójcze / zabójcze | presja spadek ×1,0                   |
 | winda-2 / mijanka2p35 | winda w2 przy 35% | m19Mijanka2p35: hacker ×2, drone ×1               |  66 | 3 / 8 / 12 |  3,6 | 4,9 / 4,8 / 4,8 | 17,7 / 17,6 / 17,3    | — / — / —                      | czas spadek ×0,6, presja spadek ×0,1 |
 | winda-3 / mijanka3p50 | winda w3 przy 50% | m19Mijanka3p50: assaulter ×2, gunner ×1, drone ×2 | 201 | 5 / 8 / 12 | 18,7 | 9,1 / 8,6 / 8,3 | 170,4 / 159,7 / 154,1 | zabójcze / zabójcze / zabójcze | presja skok ×9,2                     |
 | korona / straz        | strefa            | m19Straz: shielder ×1, gunner ×2                  | 180 | 3 / 8 / 12 | 12,9 | 5,6 / 5,1 / 5,4 | 72,4 / 65,1 / 69,3    | ciężkie / ciężkie / ciężkie    | czas spadek ×0,6, presja spadek ×0,4 |
@@ -270,8 +270,8 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | ------------------ | ------------------- | ---------------------------------------------------------------------------------------- | --: | ---------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
 | pierscien / anteny | strefa              | m20Anteny: turret ×2, drone ×2 → monk ×1, drone ×2 → laserTurret ×1, drone ×2, gunner ×2 | 464 | 5 / 5 / 14 | 17,7 | 21,3 / 20,2 / 19,7 | 304,0 / 287,9 / 280,5 | zabójcze / zabójcze / zabójcze | czas skok ×3,8, presja skok ×4,2     |
 | bufor / bufor      | strefa              | m20Bufor: sentinelMech ×1, assaulter ×1, shielder ×1 → assaulter ×2, gunner ×3           | 630 | 5 / 5 / 14 | 15,9 | 16,7 / 15,0 / 15,1 | 189,4 / 176,1 / 170,0 | zabójcze / zabójcze / zabójcze | czas spadek ×0,8, presja spadek ×0,6 |
-| korytarz / galeria | strefa              | m20Galeria: sniper ×1                                                                    |  35 | 1 / 8 / 14 |  2,6 | 1,8 / 1,5 / 1,5    | 4,6 / 4,0 / 4,0       | — / — / —                      | czas spadek ×0,1, presja spadek ×0,0 |
-| wezel / szyny      | strefa              | m20Szyny: turret ×4                                                                      | 280 | 4 / 8 / 14 | 12,0 | 8,4 / 8,1 / 7,8    | 101,0 / 97,4 / 93,8   | zabójcze / ciężkie / ciężkie   | czas skok ×5,1, presja skok ×23,3    |
+| korytarz / galeria | strefa              | m20Galeria: sniper ×1                                                                    |  35 | 1 / 8 / 14 |  2,3 | 1,8 / 1,5 / 1,5    | 4,0 / 3,5 / 3,5       | — / — / —                      | czas spadek ×0,1, presja spadek ×0,0 |
+| wezel / szyny      | strefa              | m20Szyny: turret ×4                                                                      | 280 | 4 / 8 / 14 | 12,0 | 8,4 / 8,1 / 7,8    | 101,0 / 97,4 / 93,8   | zabójcze / ciężkie / ciężkie   | czas skok ×5,1, presja skok ×26,9    |
 | wezel / obstawa    | strefa              | m20Obstawa: assaulter ×2, gunner ×2, drone ×2                                            | 246 | 6 / 8 / 14 |  9,3 | 11,1 / 10,6 / 10,1 | 102,7 / 98,0 / 93,6   | zabójcze / ciężkie / ciężkie   | —                                    |
 | wezel / port       | strefa po nosnik    | m20Port: hacker ×2, gunner ×1, drone ×1                                                  | 111 | 4 / 4 / 14 |  4,1 | 28,0 / 28,0 / 28,0 | 115,6 / 115,6 / 115,6 | zabójcze / zabójcze / zabójcze | czas skok ×2,6                       |
 | wezel / desant     | transfer:0 przy 80% | m20Desant: assaulter ×2                                                                  | 120 | 2 / 3 / 14 |  1,0 | 4,1 / 4,0 / 3,5    | 4,1 / 4,1 / 3,5       | — / — / —                      | czas spadek ×0,1, presja spadek ×0,0 |
@@ -306,21 +306,21 @@ Każde starcie i każda ścieżka mają równą wagę w średniej misji.
 | m02-punkt-kontrolny    |       8 |             7,3 |                 113,9 | czas spadek ×0,8                     |
 | m03-list-przewozowy    |       8 |             7,8 |                 127,6 | —                                    |
 | m04-ladunek-klasy-k    |       4 |             8,3 |                 148,0 | —                                    |
-| m05-adiutant           |       4 |             9,0 |                 141,9 | presja spadek ×1,0                   |
-| m06-odlewnia           |       6 |            10,2 |                 150,0 | —                                    |
+| m05-adiutant           |       4 |             9,0 |                 140,4 | presja spadek ×0,9                   |
+| m06-odlewnia           |       6 |            10,2 |                 149,5 | —                                    |
 | m07-nocny-dyzur        |       9 |             6,5 |                  90,5 | czas spadek ×0,6, presja spadek ×0,6 |
 | m08-kwarantanna        |       6 |             9,5 |                 180,6 | —                                    |
 | m09-brat               |       8 |             9,3 |                 138,3 | czas spadek ×1,0, presja spadek ×0,8 |
-| m10-archiwum           |       6 |             8,2 |                 144,6 | czas spadek ×0,9                     |
-| m11-nadajnik           |       9 |             8,2 |                 126,4 | czas spadek ×1,0, presja spadek ×0,9 |
+| m10-archiwum           |       6 |             8,2 |                 141,7 | czas spadek ×0,9                     |
+| m11-nadajnik           |       9 |             8,2 |                 125,2 | czas spadek ×1,0, presja spadek ×0,9 |
 | m12-sluza              |       4 |            10,0 |                 169,7 | —                                    |
 | m13-kamerton           |      12 |            10,2 |                 121,4 | presja spadek ×0,7                   |
-| m14-palacz             |       6 |            11,7 |                 168,3 | —                                    |
-| m15-kamienna           |       4 |            24,6 |                 178,0 | czas skok ×2,1                       |
+| m14-palacz             |       6 |            11,7 |                 167,4 | —                                    |
+| m15-kamienna           |       4 |            24,6 |                 177,4 | czas skok ×2,1                       |
 | m16-sala-monitorow     |       9 |             5,6 |                  69,9 | czas spadek ×0,2, presja spadek ×0,4 |
-| m17-przerwa-w-dostawie |       9 |             9,4 |                 141,3 | presja skok ×2,0                     |
+| m17-przerwa-w-dostawie |       9 |             9,4 |                 140,6 | presja skok ×2,0                     |
 | m18-strojenie          |       5 |            11,2 |                 110,5 | presja spadek ×0,8                   |
-| m19-pion               |       6 |             7,4 |                 110,1 | czas spadek ×0,7, presja spadek ×1,0 |
+| m19-pion               |       6 |             7,4 |                 109,1 | czas spadek ×0,7, presja spadek ×1,0 |
 | m20-cisza              |       7 |            12,6 |                 112,6 | —                                    |
 
 Misje — przebieg niemalejący: czas nie, presja nie.
@@ -337,36 +337,36 @@ Starcia — przebieg niemalejący: czas nie, presja nie.
 | M02   |  94,0 |  61,1–126,9 |   113,9 | 166,1 · egzekutor · Ostrze         | —                                                            | TAK     |
 | M03   |  98,0 |  63,7–132,3 |   127,6 | 228,4 · oslona-celna · Ostrze      | —                                                            | TAK     |
 | M04   | 102,0 |  66,3–137,7 |   148,0 | 226,2 · executor · Ostrze          | —                                                            | NIE     |
-| M05   | 106,0 |  68,9–143,1 |   141,9 | 195,4 · oslona-ladowiska · Ostrze  | —                                                            | TAK     |
-| M06   | 110,0 |  71,5–198,0 |   150,0 | 247,4 · formowanie-tyl · Ostrze    | Finał                                                        | TAK     |
+| M05   | 106,0 |  68,9–143,1 |   140,4 | 195,4 · oslona-ladowiska · Ostrze  | —                                                            | TAK     |
+| M06   | 110,0 |  71,5–198,0 |   149,5 | 247,4 · formowanie-tyl · Ostrze    | Finał                                                        | TAK     |
 | M07   | 114,0 |  45,6–153,9 |    90,5 | 185,5 · alarm-serwerownia · Ostrze | Spokojniejsze otwarcie aktu II po walce z Brandtem.          | TAK     |
 | M08   | 118,0 |  76,7–159,3 |   180,6 | 288,8 · oslona-c · Ostrze          | —                                                            | NIE     |
 | M09   | 122,0 |  79,3–164,7 |   138,3 | 205,7 · poscig · Ostrze            | —                                                            | TAK     |
-| M10   | 126,0 |  81,9–170,1 |   144,6 | 227,7 · blokada-szybu · Ostrze     | —                                                            | TAK     |
-| M11   | 130,0 |  84,5–175,5 |   126,4 | 262,0 · desant · Ostrze            | —                                                            | TAK     |
+| M10   | 126,0 |  81,9–170,1 |   141,7 | 220,0 · blokada-szybu · Ostrze     | —                                                            | TAK     |
+| M11   | 130,0 |  84,5–175,5 |   125,2 | 262,0 · desant · Ostrze            | —                                                            | TAK     |
 | M12   | 134,0 |  87,1–180,9 |   169,7 | 302,4 · pompy · Ostrze             | —                                                            | TAK     |
 | M13   | 138,0 |  89,7–248,4 |   121,4 | 291,2 · Magazyn · Ostrze           | Finał                                                        | TAK     |
-| M14   | 142,0 |  92,3–191,7 |   168,3 | 310,9 · zasadzka · Ostrze          | —                                                            | TAK     |
-| M15   | 146,0 |  94,9–197,1 |   178,0 | 373,0 · napor · Ostrze             | —                                                            | TAK     |
+| M14   | 142,0 |  92,3–191,7 |   167,4 | 307,6 · zasadzka · Ostrze          | —                                                            | TAK     |
+| M15   | 146,0 |  94,9–197,1 |   177,4 | 373,0 · napor · Ostrze             | —                                                            | TAK     |
 | M16   | 150,0 |  60,0–202,5 |    69,9 | 264,2 · ochrona-sali-2 · Ostrze    | Eskorta Bajta premiuje omijanie alarmów po obronie zastawki. | TAK     |
-| M17   | 154,0 | 100,1–207,9 |   141,3 | 272,3 · huty-obstawa · Ostrze      | —                                                            | TAK     |
+| M17   | 154,0 | 100,1–207,9 |   140,6 | 272,3 · huty-obstawa · Ostrze      | —                                                            | TAK     |
 | M18   | 158,0 | 102,7–213,3 |   110,5 | 262,0 · pasaz · Moc                | —                                                            | TAK     |
-| M19   | 162,0 | 105,3–218,7 |   110,1 | 170,4 · mijanka3p50 · Ostrze       | —                                                            | TAK     |
+| M19   | 162,0 | 105,3–218,7 |   109,1 | 170,4 · mijanka3p50 · Ostrze       | —                                                            | TAK     |
 | M20   | 166,0 | 107,9–298,8 |   112,6 | 304,0 · anteny · Ostrze            | Finał                                                        | TAK     |
 
 Każda misja ma równą wagę. Wymagany mnożnik średniej poprzedniego aktu wynosi 1,05.
 
-- Akt I — 127,9% HP (punkt odniesienia)
-- Akt II — 138,8% HP, minimum 134,3% HP — TAK
-- Akt III — 127,2% HP, minimum 145,7% HP — NIE
+- Akt I — 127,5% HP (punkt odniesienia)
+- Akt II — 138,2% HP, minimum 133,9% HP — TAK
+- Akt III — 126,8% HP, minimum 145,1% HP — NIE
 
 ## Akt III (M15–M20)
 
-Punkt odniesienia to średnia utrata HP na starcie, uśredniona po trzech ścieżkach. M14 (już akt III w katalogu) daje 168,3%, a średnia siedmiu misji aktu II (M07–M13, równa waga misji) wynosi 138,8%.
+Punkt odniesienia to średnia utrata HP na starcie, uśredniona po trzech ścieżkach. M14 (już akt III w katalogu) daje 167,4%, a średnia siedmiu misji aktu II (M07–M13, równa waga misji) wynosi 138,2%.
 
 **M15 — schody i zastawka.** Schody wymagają 75 s obrony, lecz skończona fala wyczerpuje się po 10,5 / 9,1 / 9,1 s przy stracie 124,1 / 107,6 / 107,6% HP. Przy zastawce natarcie powtarza ostatnią turę do upływu 72 s. Kosztuje 373,0 / 369,7 / 371,1% HP (2,2× M14 i 2,7× średniej aktu II). To pierwszy kandydat do próby bez god. Powódź narasta przez 4 s po otwarciu zastawki.
 
-**M18 — rytm Chóru.** Uczestnik taktu może zacząć atak tak, by trafić w okno. Model mnoży jego średni DPS przez 14,6%. Niezsynchronizowani zachowują pełny DPS. Przy identycznych składach średnia misji zmienia się z 174,7% bez bramki do 110,5% z bramką (0,7× M14 i 0,8× średniej aktu II). M17 osiąga 141,3% — M18 pozostaje poniżej M17. Pojedyncza zsynchronizowana salwa może nadal trafić kilkoma atakami naraz.
+**M18 — rytm Chóru.** Uczestnik taktu może zacząć atak tak, by trafić w okno. Model mnoży jego średni DPS przez 14,6%. Niezsynchronizowani zachowują pełny DPS. Przy identycznych składach średnia misji zmienia się z 174,7% bez bramki do 110,5% z bramką (0,7× M14 i 0,8× średniej aktu II). M17 osiąga 140,6% — M18 pozostaje poniżej M17. Pojedyncza zsynchronizowana salwa może nadal trafić kilkoma atakami naraz.
 
 **M20 — transfer.** Przez 28 s Moc używa szybszego z ostrza i podstawowej broni swojego zestawu. Jedna grupa portu zajmuje jej 6,4 s wobec 6,3 s z mocami (oba czasy z dojściem). Hakerzy celują w port (100 HP). Ciągłe posiłki kosztują gracza 115,6 / 115,6 / 115,6% HP. Desant dołącza na ostatnie 5,6 s. Razem w oknie transferu, przy uprzednio zniszczonych wieżyczkach: 119,7 / 119,7 / 119,1% HP (0,7× M14 i 0,9× średniej aktu II). Przy pełnej obsadzie powtarzanej fali szybsza likwidacja zmienia liczbę wyczyszczonych grup, a średni DPS trwa do końca zegara.
 
@@ -408,7 +408,7 @@ Czas transmisji: 300,0 s.
 
 - m11Scout · transmisja:0 przy 0% · 20,4 DPS · 206,9 / 214,9 / 207,2% HP
 - m11HackWest · transmisja:1 przy 10% · 13,6 DPS · 92,1 / 95,0 / 91,9% HP
-- m11Snipers · transmisja:2 przy 35% · 10,5 DPS · 76,1 / 72,6 / 74,2% HP
+- m11Snipers · transmisja:2 przy 35% · 9,1 DPS · 66,0 / 62,9 / 64,3% HP
 - m11HackPair · transmisja:3 przy 35% · 17,0 DPS · 144,1 / 149,2 / 144,0% HP
 - m11Assault · transmisja:4 przy 70% · 23,6 DPS · 262,0 / 250,0 / 238,8% HP
 
@@ -428,7 +428,7 @@ Limit okna: 600 s.
 Limit okna: 72 s.
 
 - m15Wylom · 11,8 DPS · 124,1 / 107,6 / 107,6% HP
-- m15Kladka · 5,6 DPS · 38,8 / 35,5 / 37,8% HP
+- m15Kladka · 5,2 DPS · 36,4 / 33,2 / 35,5% HP
 - m15Magazyn · 18,4 DPS · 192,7 / 190,8 / 187,5% HP
 - m15Zastawka · 7,7 DPS · 373,0 / 369,7 / 371,1% HP
 
@@ -440,7 +440,7 @@ Limit okna: 390 s.
 - m17HutyObstawa · 18,3 DPS · 272,3 / 254,2 / 243,6% HP
 - m17HutyElita · 5,7 DPS · 17,6 / 15,5 / 16,0% HP
 - m17BulwarPatrol · 16,7 DPS · 172,1 / 164,0 / 159,3% HP
-- m17BulwarObstawa · 15,5 DPS · 249,1 / 243,9 / 239,0% HP
+- m17BulwarObstawa · 14,8 DPS · 243,1 / 238,0 / 233,2% HP
 - m17BulwarElita · 5,7 DPS · 17,6 / 15,5 / 16,0% HP
 - m17TamaPatrol · 20,2 DPS · 189,7 / 177,6 / 169,5% HP
 - m17TamaObstawa · 15,9 DPS · 151,9 / 139,7 / 135,3% HP
@@ -470,8 +470,8 @@ Limit okna: 390 s.
 - Przejmij tablet · czyszczenie po 20,0 s
 - m14Uliczka · strefa · 16,7 DPS · 225,9 / 213,7 / 203,5% HP
 - m14Przelot · punkt-a:0 przy 30% · 3,4 DPS · 5,4 / 5,2 / 5,2% HP
-- m14Nastawnia · strefa · 15,5 DPS · 184,3 / 164,8 / 167,7% HP
-- m14Zasadzka · strefa po przekaznik-b · 18,4 DPS · 310,9 / 289,6 / 287,6% HP
+- m14Nastawnia · strefa · 15,2 DPS · 181,7 / 162,5 / 165,3% HP
+- m14Zasadzka · strefa po przekaznik-b · 18,4 DPS · 307,6 / 286,8 / 284,6% HP
 - m14Dowodca · strefa po zasadzka · 8,5 DPS · 104,2 / 181,8 / 106,2% HP
 - m14Odwrot · strefa · 20,3 DPS · 202,0 / 191,8 / 179,2% HP
 
@@ -499,7 +499,7 @@ Limit okna: 390 s.
 
 - m20Anteny · strefa · 17,7 DPS · 304,0 / 287,9 / 280,5% HP
 - m20Bufor · strefa · 15,9 DPS · 189,4 / 176,1 / 170,0% HP
-- m20Galeria · strefa · 2,6 DPS · 4,6 / 4,0 / 4,0% HP
+- m20Galeria · strefa · 2,3 DPS · 4,0 / 3,5 / 3,5% HP
 - m20Szyny · strefa · 12,0 DPS · 101,0 / 97,4 / 93,8% HP
 - m20Obstawa · strefa · 9,3 DPS · 102,7 / 98,0 / 93,6% HP
 - m20Port · strefa po nosnik · 4,1 DPS · 115,6 / 115,6 / 115,6% HP

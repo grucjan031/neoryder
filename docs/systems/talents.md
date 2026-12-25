@@ -83,20 +83,20 @@ Szczegóły, których nie ma w opisach:
 
 | Ścieżka | Nr  | Koszt | Perk                     | Id                 | Działanie                                                                                                               |
 | ------- | --- | ----- | ------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Snajper | 1   | 1     | Zimna krew               | `gunColdBlood`     | Strzał w głowę zdejmuje z broni 150% ciepła tego strzału, a zabójstwo w głowę leczy 9 pkt zdrowia.                      |
-| Snajper | 2   | 1     | Słaby punkt              | `gunWeakSpot`      | Strzały w głowę zadają o 50% więcej obrażeń.                                                                            |
+| Snajper | 1   | 1     | Zimna krew               | `gunColdBlood`     | Strzał w głowę zdejmuje z broni 150% ciepła tego strzału, a zabójstwo w głowę leczy 12 pkt zdrowia.                     |
+| Snajper | 2   | 1     | Słaby punkt              | `gunWeakSpot`      | Strzały w głowę zadają o 70% więcej obrażeń.                                                                            |
 | Snajper | 3   | 2     | Przebicie                | `gunPierce`        | Pociski przechodzą przez pierwszy cel i ranią następny. Pociski, które same nie przebijają, tracą przy tym 30% obrażeń. |
 | Snajper | 4   | 2     | Martwe oko               | `gunDeadeye`       | Celowanie przez 1 s bez strzału ładuje strzał krytyczny: +75% obrażeń.                                                  |
 | Snajper | 5   | 3     | Znak śmierci             | `gunDeathMark`     | Zabójstwo strzałem w głowę znaczy 4 najbliższych wrogów w promieniu 18 m: przez 8 s dostają o 20% więcej obrażeń.       |
 | Szturm  | 1   | 1     | Szybki zamek             | `gunRapidLock`     | Broń palna strzela o 45% szybciej.                                                                                      |
 | Szturm  | 2   | 1     | Podwójny arsenał         | `gunDualPrimary`   | Slot broni podręcznej przyjmuje drugą broń główną.                                                                      |
-| Szturm  | 3   | 2     | W biegu                  | `gunRunCool`       | Doskok zrzuca 30% pojemności cieplnej broni i na 3 s zmniejsza otrzymywane obrażenia o 50%.                             |
+| Szturm  | 3   | 2     | W biegu                  | `gunRunCool`       | Doskok zrzuca 30% pojemności cieplnej broni i na 4 s zmniejsza otrzymywane obrażenia o 60%.                             |
 | Szturm  | 4   | 2     | Gorąca lufa              | `gunHotBarrel`     | Im cieplejsza broń, tym mocniejsza: do +100% obrażeń przy pełnym cieple.                                                |
 | Szturm  | 5   | 3     | Kontrolowane przegrzanie | `gunOverdrive`     | Zamiast blokady po przegrzaniu strzelasz 4 s bez nagrzewania, a broń schodzi do 50% ciepła. Odnowienie 10 s.            |
 | Saper   | 1   | 1     | Odłamki                  | `gunShrapnel`      | Twoje wybuchy mają o 30% większy promień i zadają o 20% więcej obrażeń.                                                 |
 | Saper   | 2   | 1     | Amunicja termiczna       | `gunThermal`       | Trafienie z broni palnej podpala cel na 3,5 s.                                                                          |
-| Saper   | 3   | 2     | Przekaźnik               | `gunArcRelay`      | Trafienie z broni w płonący cel razi najbliższego wroga w promieniu 7 m za 75% zadanych obrażeń.                        |
-| Saper   | 4   | 2     | Reakcja łańcuchowa       | `gunChainReaction` | Płonący wróg po śmierci wybucha: 60 obrażeń w promieniu 4 m i podpalenie na 3 s.                                        |
+| Saper   | 3   | 2     | Przekaźnik               | `gunArcRelay`      | Trafienie z broni w płonący cel razi najbliższego wroga w promieniu 7 m za 100% zadanych obrażeń.                       |
+| Saper   | 4   | 2     | Reakcja łańcuchowa       | `gunChainReaction` | Płonący wróg po śmierci wybucha: 80 obrażeń w promieniu 4 m i podpalenie na 3 s.                                        |
 | Saper   | 5   | 3     | Arsenał Iskry            | `gunSparkArsenal`  | Co 3. zabójstwo z broni ładuje strzał wybuchowy: 90 obrażeń w promieniu 4 m.                                            |
 
 ### Walka wręcz (`blade`)
@@ -111,9 +111,9 @@ Szczegóły, których nie ma w opisach:
 | Drapieżnik | 1   | 1     | Lekki krok     | `melLightStep`    | Możesz skoczyć drugi raz w powietrzu.                                                                           |
 | Drapieżnik | 2   | 1     | Krwawy impuls  | `melBloodPulse`   | Zabójstwo wręcz leczy 1 pkt zdrowia.                                                                            |
 | Drapieżnik | 3   | 2     | Skok na gardło | `melThroatLeap`   | Doskok rani wrogów po drodze za 35 obrażeń, a każde zabójstwo od razu go odnawia.                               |
-| Drapieżnik | 4   | 2     | Egzekutor      | `melExecutioner`  | Egzekucja działa przy zdrowiu wyższym o 12% i daje 1,5 s odporności.                                            |
+| Drapieżnik | 4   | 2     | Egzekutor      | `melExecutioner`  | Egzekucja działa przy zdrowiu wyższym o 12% i daje 1 s odporności.                                              |
 | Drapieżnik | 5   | 3     | Szał           | `melFrenzy`       | 3 zabójstwa w 6 s dają 6 s furii: +25% obrażeń, +20% szybkości ataku, +15% szybkości ruchu.                     |
-| Pancernik  | 1   | 1     | Twarda garda   | `melHardGuard`    | Blok przepuszcza o 50% mniej obrażeń i zużywa o 50% mniej energii.                                              |
+| Pancernik  | 1   | 1     | Twarda garda   | `melHardGuard`    | Blok przepuszcza o 35% mniej obrażeń i zużywa o 50% mniej energii.                                              |
 | Pancernik  | 2   | 1     | Tytanowe ramię | `melTitanArm`     | Ciężki cios łamie pancerz na 6 s: cel traci odporności i dostaje o 25% więcej obrażeń.                          |
 | Pancernik  | 3   | 2     | Bumerang       | `melBoomerang`    | Rzucone ostrze rani drugi raz w drodze powrotnej, za 100% obrażeń.                                              |
 | Pancernik  | 4   | 2     | Wstrząs        | `melQuake`        | Ciężki cios puszcza falę po ziemi: 35 obrażeń i odrzut w promieniu 7 m.                                         |

@@ -2033,7 +2033,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
 | goliat          |         15.750 |      58.033 |           20.017 |      20.017 |            0.787 |         2.899 |              1.000 | NIE          |
 | infernex        |         17.083 |      70.033 |           21.350 |      21.350 |            0.800 |         3.280 |              1.000 | NIE          |
-| kane            |         19.583 |      82.033 |           26.183 |      26.183 |            0.748 |         3.133 |              1.000 | NIE          |
+| kane            |         17.583 |      70.033 |           24.183 |      24.183 |            0.727 |         2.896 |              1.000 | NIE          |
 | lind            |         20.417 |      79.633 |           29.683 |      29.683 |            0.688 |         2.683 |              1.000 | NIE          |
 | orbisDirector   |          6.917 |      19.633 |            8.183 |       8.183 |            0.845 |         2.399 |              1.000 | NIE          |
 | orbisStrikeLead |          5.083 |      14.033 |            5.350 |       5.350 |            0.950 |         2.623 |              1.000 | NIE          |
@@ -2061,7 +2061,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
 | ACR-X (acrX)                             | goliat          |  15.917 |    119.372 | 1 (0.000) → 2 (3.717) → 3 (9.417)    |
 | ACR-X (acrX)                             | infernex        |  18.867 |    111.307 | 1 (0.000) → 2 (5.067) → 3 (11.967)   |
-| ACR-X (acrX)                             | kane            |  19.967 |    115.192 | 1 (0.000) → 2 (6.267) → 3 (13.467)   |
+| ACR-X (acrX)                             | kane            |  19.067 |    104.895 | 1 (0.000) → 2 (5.667) → 3 (12.367)   |
 | ACR-X (acrX)                             | lind            |  25.267 |    102.902 | 1 (0.000) → 2 (9.317) → 3 (18.467)   |
 | ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
 | ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
@@ -2072,7 +2072,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ACR-X (acrX)                             | twin_echo       |   2.817 |    170.414 | 1 (0.000)                            |
 | AK-94 (ak94)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (4.717) → 3 (11.717)   |
 | AK-94 (ak94)                             | infernex        |  22.717 |     92.443 | 1 (0.000) → 2 (5.117) → 3 (13.917)   |
-| AK-94 (ak94)                             | kane            |  26.217 |     87.730 | 1 (0.000) → 2 (8.117) → 3 (17.217)   |
+| AK-94 (ak94)                             | kane            |  22.717 |     88.041 | 1 (0.000) → 2 (7.517) → 3 (14.717)   |
 | AK-94 (ak94)                             | lind            |  26.917 |     96.594 | 1 (0.000) → 2 (10.517) → 3 (20.417)  |
 | AK-94 (ak94)                             | orbisDirector   |   8.517 |     84.540 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
@@ -2083,7 +2083,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AK-94 (ak94)                             | twin_echo       |   2.517 |    190.728 | 1 (0.000)                            |
 | AR-19 (ar19)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AR-19 (ar19)                             | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
-| AR-19 (ar19)                             | kane            |  25.183 |     91.330 | 1 (0.000) → 2 (8.100) → 3 (16.100)   |
+| AR-19 (ar19)                             | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
 | AR-19 (ar19)                             | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
 | AR-19 (ar19)                             | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
@@ -2094,7 +2094,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AR-19 (ar19)                             | twin_echo       |   2.600 |    184.615 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | goliat          |  65.517 |     29.000 | 1 (0.000) → 2 (20.017) → 3 (42.767)  |
 | Łukomiot (arcCaster)                     | infernex        |  72.517 |     28.959 | 1 (0.000) → 2 (23.267) → 3 (48.017)  |
-| Łukomiot (arcCaster)                     | kane            |  81.017 |     28.389 | 1 (0.000) → 2 (25.267) → 3 (53.017)  |
+| Łukomiot (arcCaster)                     | kane            |  70.517 |     28.362 | 1 (0.000) → 2 (21.767) → 3 (46.017)  |
 | Łukomiot (arcCaster)                     | lind            | 147.767 |     17.595 | 1 (0.000) → 2 (72.267) → 3 (119.517) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
@@ -2105,7 +2105,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Łukomiot (arcCaster)                     | twin_echo       |  14.767 |     32.506 | 1 (0.000)                            |
 | AUG-A9 (augA9)                           | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AUG-A9 (augA9)                           | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
-| AUG-A9 (augA9)                           | kane            |  25.183 |     91.330 | 1 (0.000) → 2 (8.100) → 3 (16.100)   |
+| AUG-A9 (augA9)                           | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
 | AUG-A9 (augA9)                           | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
 | AUG-A9 (augA9)                           | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AUG-A9 (augA9)                           | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
@@ -2116,7 +2116,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AUG-A9 (augA9)                           | twin_echo       |   2.600 |    184.615 | 1 (0.000)                            |
 | Laser ciągły (beam)                      | goliat          |       ∞ |     13.602 | 1 (0.000) → 2 (45.633) → 3 (92.833)  |
 | Laser ciągły (beam)                      | infernex        |       ∞ |     13.592 | 1 (0.000) → 2 (50.433) → 3 (102.333) |
-| Laser ciągły (beam)                      | kane            |       ∞ |     13.108 | 1 (0.000) → 2 (57.583) → 3 (116.633) |
+| Laser ciągły (beam)                      | kane            |       ∞ |     13.033 | 1 (0.000) → 2 (50.333) → 3 (102.233) |
 | Laser ciągły (beam)                      | lind            |       ∞ |      8.456 | 1 (0.000) → 2 (120.833)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
@@ -2127,7 +2127,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Laser ciągły (beam)                      | twin_echo       |  33.683 |     14.250 | 1 (0.000)                            |
 | Blaster (blaster)                        | goliat          |  26.350 |     72.106 | 1 (0.000) → 2 (6.683) → 3 (16.350)   |
 | Blaster (blaster)                        | infernex        |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
-| Blaster (blaster)                        | kane            |  35.850 |     64.156 | 1 (0.000) → 2 (10.850) → 3 (23.350)  |
+| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.850) → 3 (19.017)   |
 | Blaster (blaster)                        | lind            |  44.183 |     58.846 | 1 (0.000) → 2 (20.850) → 3 (34.183)  |
 | Blaster (blaster)                        | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.517) → 3 (6.183)    |
 | Blaster (blaster)                        | orbisStrikeLead |   8.350 |     82.036 | 1 (0.000)                            |
@@ -2138,7 +2138,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Blaster (blaster)                        | twin_echo       |   4.350 |    110.345 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | goliat          |  31.750 |     59.843 | 1 (0.000) → 2 (10.017) → 3 (20.500)  |
 | Granatnik kasetowy (clusterLauncher)     | infernex        |  34.100 |     61.584 | 1 (0.000) → 2 (10.617) → 3 (22.517)  |
-| Granatnik kasetowy (clusterLauncher)     | kane            |  40.467 |     56.837 | 1 (0.000) → 2 (12.933) → 3 (26.267)  |
+| Granatnik kasetowy (clusterLauncher)     | kane            |  34.350 |     58.224 | 1 (0.000) → 2 (11.267) → 3 (22.517)  |
 | Granatnik kasetowy (clusterLauncher)     | lind            |  51.267 |     50.715 | 1 (0.000) → 2 (23.767) → 3 (38.767)  |
 | Granatnik kasetowy (clusterLauncher)     | orbisDirector   |  12.933 |     55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Granatnik kasetowy (clusterLauncher)     | orbisStrikeLead |  10.017 |     68.386 | 1 (0.000)                            |
@@ -2149,7 +2149,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granatnik kasetowy (clusterLauncher)     | twin_echo       |   7.517 |     63.858 | 1 (0.000)                            |
 | Kusza magnetyczna (crossbow)             | goliat          |   8.950 |    212.291 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
 | Kusza magnetyczna (crossbow)             | infernex        |   8.950 |    234.637 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
-| Kusza magnetyczna (crossbow)             | kane            |  10.067 |    228.477 | 1 (0.000) → 2 (3.367) → 3 (6.717)    |
+| Kusza magnetyczna (crossbow)             | kane            |  10.067 |    198.675 | 1 (0.000) → 2 (3.367) → 3 (6.717)    |
 | Kusza magnetyczna (crossbow)             | lind            |  11.183 |    232.489 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
 | Kusza magnetyczna (crossbow)             | orbisDirector   |   2.250 |    320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133)    |
 | Kusza magnetyczna (crossbow)             | orbisStrikeLead |   2.250 |    304.444 | 1 (0.000)                            |
@@ -2160,7 +2160,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Kusza magnetyczna (crossbow)             | twin_echo       |   1.133 |    423.529 | 1 (0.000)                            |
 | Granat EMP (emp)                         | goliat          |       ∞ |      8.383 | 1 (0.000) → 2 (75.767)               |
 | Granat EMP (emp)                         | infernex        |       ∞ |      8.325 | 1 (0.000) → 2 (84.767)               |
-| Granat EMP (emp)                         | kane            |       ∞ |      8.392 | 1 (0.000) → 2 (92.267)               |
+| Granat EMP (emp)                         | kane            |       ∞ |      8.375 | 1 (0.000) → 2 (80.267)               |
 | Granat EMP (emp)                         | lind            |       ∞ |      7.722 | 1 (0.000) → 2 (117.767)              |
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
@@ -2171,7 +2171,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | twin_echo       |  56.267 |      8.531 | 1 (0.000)                            |
 | FAMAS-F3 (famasF3)                       | goliat          |  13.017 |    145.967 | 1 (0.000) → 2 (2.150) → 3 (7.350)    |
 | FAMAS-F3 (famasF3)                       | infernex        |  13.217 |    158.890 | 1 (0.000) → 2 (2.350) → 3 (7.550)    |
-| FAMAS-F3 (famasF3)                       | kane            |  19.083 |    120.524 | 1 (0.000) → 2 (6.683) → 3 (13.017)   |
+| FAMAS-F3 (famasF3)                       | kane            |  15.917 |    125.654 | 1 (0.000) → 2 (4.250) → 3 (10.250)   |
 | FAMAS-F3 (famasF3)                       | lind            |  21.383 |    121.590 | 1 (0.000) → 2 (7.283) → 3 (15.383)   |
 | FAMAS-F3 (famasF3)                       | orbisDirector   |   7.150 |    100.699 | 1 (0.000) → 2 (0.817) → 3 (4.050)    |
 | FAMAS-F3 (famasF3)                       | orbisStrikeLead |   2.283 |    300.000 | 1 (0.000)                            |
@@ -2182,7 +2182,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | FAMAS-F3 (famasF3)                       | twin_echo       |   1.550 |    309.677 | 1 (0.000)                            |
 | M260 (m260)                              | goliat          |  17.850 |    106.443 | 1 (0.000) → 2 (3.850) → 3 (10.850)   |
 | M260 (m260)                              | infernex        |  19.017 |    110.429 | 1 (0.000) → 2 (4.183) → 3 (11.600)   |
-| M260 (m260)                              | kane            |  21.433 |    107.309 | 1 (0.000) → 2 (5.767) → 3 (13.600)   |
+| M260 (m260)                              | kane            |  19.683 |    101.609 | 1 (0.000) → 2 (5.183) → 3 (12.433)   |
 | M260 (m260)                              | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (10.683) → 3 (19.350)  |
 | M260 (m260)                              | orbisDirector   |   6.100 |    118.033 | 1 (0.000) → 2 (1.433) → 3 (3.850)    |
 | M260 (m260)                              | orbisStrikeLead |   4.017 |    170.539 | 1 (0.000)                            |
@@ -2193,7 +2193,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M260 (m260)                              | twin_echo       |   2.850 |    168.421 | 1 (0.000)                            |
 | Pistolet (pistol)                        | goliat          |  26.517 |     71.653 | 1 (0.000) → 2 (7.517) → 3 (17.017)   |
 | Pistolet (pistol)                        | infernex        |  29.267 |     71.754 | 1 (0.000) → 2 (8.017) → 3 (19.267)   |
-| Pistolet (pistol)                        | kane            |  35.017 |     65.683 | 1 (0.000) → 2 (11.017) → 3 (22.767)  |
+| Pistolet (pistol)                        | kane            |  29.767 |     67.189 | 1 (0.000) → 2 (10.267) → 3 (20.017)  |
 | Pistolet (pistol)                        | lind            |  40.517 |     64.171 | 1 (0.000) → 2 (16.767) → 3 (29.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
@@ -2204,7 +2204,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
-| QBZ-195 (qbz195)                         | kane            |  24.083 |     95.502 | 1 (0.000) → 2 (7.750) → 3 (15.783)   |
+| QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
 | QBZ-195 (qbz195)                         | lind            |  28.750 |     90.435 | 1 (0.000) → 2 (9.917) → 3 (20.650)   |
 | QBZ-195 (qbz195)                         | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.150) → 3 (4.717)    |
 | QBZ-195 (qbz195)                         | orbisStrikeLead |   4.650 |    147.312 | 1 (0.000)                            |
@@ -2215,7 +2215,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | QBZ-195 (qbz195)                         | twin_echo       |   2.283 |    210.219 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | goliat          |  13.683 |    138.855 | 1 (0.000) → 2 (3.217) → 3 (8.450)    |
 | Rewolwer (revolver)                      | infernex        |  16.250 |    129.231 | 1 (0.000) → 2 (3.750) → 3 (9.517)    |
-| Rewolwer (revolver)                      | kane            |  16.783 |    137.041 | 1 (0.000) → 2 (4.283) → 3 (10.050)   |
+| Rewolwer (revolver)                      | kane            |  14.217 |    140.680 | 1 (0.000) → 2 (3.750) → 3 (8.983)    |
 | Rewolwer (revolver)                      | lind            |  22.550 |    115.299 | 1 (0.000) → 2 (8.983) → 3 (16.783)   |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
@@ -2226,7 +2226,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rewolwer (revolver)                      | twin_echo       |   2.150 |    223.256 | 1 (0.000)                            |
 | M417N (rifle)                            | goliat          |  21.517 |     88.304 | 1 (0.000) → 2 (5.217) → 3 (14.017)   |
 | M417N (rifle)                            | infernex        |  23.717 |     88.545 | 1 (0.000) → 2 (5.617) → 3 (14.417)   |
-| M417N (rifle)                            | kane            |  27.117 |     84.819 | 1 (0.000) → 2 (8.617) → 3 (17.817)   |
+| M417N (rifle)                            | kane            |  26.717 |     74.860 | 1 (0.000) → 2 (8.017) → 3 (17.117)   |
 | M417N (rifle)                            | lind            |  30.817 |     84.370 | 1 (0.000) → 2 (11.217) → 3 (23.117)  |
 | M417N (rifle)                            | orbisDirector   |   8.717 |     82.600 | 1 (0.000) → 2 (1.417) → 3 (5.217)    |
 | M417N (rifle)                            | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
@@ -2237,7 +2237,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M417N (rifle)                            | twin_echo       |   2.817 |    170.414 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | goliat          |  20.217 |     93.982 | 1 (0.000) → 2 (4.717) → 3 (13.083)   |
 | SCAR-X (scarX)                           | infernex        |  22.117 |     94.951 | 1 (0.000) → 2 (5.117) → 3 (13.350)   |
-| SCAR-X (scarX)                           | kane            |  25.617 |     89.785 | 1 (0.000) → 2 (8.083) → 3 (16.717)   |
+| SCAR-X (scarX)                           | kane            |  24.950 |     80.160 | 1 (0.000) → 2 (7.550) → 3 (16.183)   |
 | SCAR-X (scarX)                           | lind            |  29.117 |     89.296 | 1 (0.000) → 2 (10.517) → 3 (21.850)  |
 | SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
 | SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
@@ -2248,7 +2248,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SCAR-X (scarX)                           | twin_echo       |   2.550 |    188.235 | 1 (0.000)                            |
 | Rozpraszacz (scatter)                    | goliat          |  20.017 |     94.921 | 1 (0.000) → 2 (5.350) → 3 (12.350)   |
 | Rozpraszacz (scatter)                    | infernex        |  21.350 |     98.361 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
-| Rozpraszacz (scatter)                    | kane            |  26.183 |     87.842 | 1 (0.000) → 2 (8.183) → 3 (17.183)   |
+| Rozpraszacz (scatter)                    | kane            |  24.183 |     82.702 | 1 (0.000) → 2 (7.517) → 3 (15.850)   |
 | Rozpraszacz (scatter)                    | lind            |  29.683 |     87.591 | 1 (0.000) → 2 (11.683) → 3 (22.017)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
@@ -2259,7 +2259,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rozpraszacz (scatter)                    | twin_echo       |   3.350 |    143.284 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | goliat          |  46.650 |     40.729 | 1 (0.000) → 2 (13.950) → 3 (30.950)  |
 | Pistolet maszynowy (smg)                 | infernex        |  50.983 |     41.190 | 1 (0.000) → 2 (15.983) → 3 (33.650)  |
-| Pistolet maszynowy (smg)                 | kane            |  61.617 |     37.328 | 1 (0.000) → 2 (20.183) → 3 (41.783)  |
+| Pistolet maszynowy (smg)                 | kane            |  54.783 |     36.507 | 1 (0.000) → 2 (17.883) → 3 (35.817)  |
 | Pistolet maszynowy (smg)                 | lind            |  74.417 |     34.938 | 1 (0.000) → 2 (31.017) → 3 (57.483)  |
 | Pistolet maszynowy (smg)                 | orbisDirector   |  18.150 |     39.669 | 1 (0.000) → 2 (4.950) → 3 (11.983)   |
 | Pistolet maszynowy (smg)                 | orbisStrikeLead |  15.717 |     43.584 | 1 (0.000)                            |
@@ -2270,7 +2270,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet maszynowy (smg)                 | twin_echo       |   9.683 |     49.570 | 1 (0.000)                            |
 | Snajperka (sniper)                       | goliat          |  13.767 |    138.015 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | infernex        |  13.767 |    152.542 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
-| Snajperka (sniper)                       | kane            |  18.767 |    122.558 | 1 (0.000) → 2 (6.267) → 3 (12.517)   |
+| Snajperka (sniper)                       | kane            |  13.767 |    145.278 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | lind            |  18.767 |    138.544 | 1 (0.000) → 2 (7.517) → 3 (13.767)   |
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
@@ -2281,7 +2281,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | twin_echo       |   2.517 |    190.728 | 1 (0.000)                            |
 | SVD-30 (svd30)                           | goliat          |  18.933 |    100.352 | 1 (0.000) → 2 (4.633) → 3 (11.600)   |
 | SVD-30 (svd30)                           | infernex        |  21.850 |     96.110 | 1 (0.000) → 2 (5.200) → 3 (13.383)   |
-| SVD-30 (svd30)                           | kane            |  25.617 |     89.785 | 1 (0.000) → 2 (7.833) → 3 (16.867)   |
+| SVD-30 (svd30)                           | kane            |  22.133 |     90.361 | 1 (0.000) → 2 (7.267) → 3 (14.517)   |
 | SVD-30 (svd30)                           | lind            |  28.250 |     92.035 | 1 (0.000) → 2 (10.467) → 3 (20.350)  |
 | SVD-30 (svd30)                           | orbisDirector   |   8.400 |     85.714 | 1 (0.000) → 2 (1.433) → 3 (5.200)    |
 | SVD-30 (svd30)                           | orbisStrikeLead |   4.917 |    139.322 | 1 (0.000)                            |
@@ -2292,7 +2292,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SVD-30 (svd30)                           | twin_echo       |   2.567 |    187.013 | 1 (0.000)                            |
 | Błyskawica (chain)                       | goliat          |  56.733 |     33.490 | 1 (0.000) → 2 (8.733) → 3 (32.733)   |
 | Błyskawica (chain)                       | infernex        |  68.733 |     30.553 | 1 (0.000) → 2 (11.133) → 3 (39.933)  |
-| Błyskawica (chain)                       | kane            |  80.733 |     28.489 | 1 (0.000) → 2 (18.333) → 3 (49.533)  |
+| Błyskawica (chain)                       | kane            |  68.733 |     29.098 | 1 (0.000) → 2 (15.933) → 3 (42.333)  |
 | Błyskawica (chain)                       | lind            |  78.333 |     33.191 | 1 (0.000) → 2 (18.333) → 3 (54.333)  |
 | Błyskawica (chain)                       | orbisDirector   |  15.933 |     45.188 | 1 (0.000) → 2 (2.817) → 3 (6.317)    |
 | Błyskawica (chain)                       | orbisStrikeLead |   9.850 |     69.543 | 1 (0.000)                            |
@@ -2303,7 +2303,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Błyskawica (chain)                       | twin_echo       |   4.917 |     97.627 | 1 (0.000)                            |
 | Rezonans (push)                          | goliat          | 113.433 |     16.750 | 1 (0.000) → 2 (27.033) → 3 (70.233)  |
 | Rezonans (push)                          | infernex        |       ∞ |     16.392 | 1 (0.000) → 2 (31.833) → 3 (79.833)  |
-| Rezonans (push)                          | kane            |       ∞ |     15.175 | 1 (0.000) → 2 (43.833) → 3 (99.033)  |
+| Rezonans (push)                          | kane            |       ∞ |     15.542 | 1 (0.000) → 2 (34.233) → 3 (82.233)  |
 | Rezonans (push)                          | lind            |       ∞ |     14.389 | 1 (0.000) → 2 (53.433) → 3 (127.833) |
 | Rezonans (push)                          | orbisDirector   |  32.033 |     22.477 | 1 (0.000) → 2 (4.217) → 3 (22.233)   |
 | Rezonans (push)                          | orbisStrikeLead |  30.833 |     22.216 | 1 (0.000)                            |
@@ -2325,7 +2325,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Fala uderzeniowa (shockwave)             | twin_echo       |       ∞ |      2.917 | 1 (0.000)                            |
 | Ostrze: combo lekkie (plasmaBlade:combo) | goliat          |  15.750 |    120.635 | 1 (0.000) → 2 (4.750) → 3 (10.250)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | infernex        |  17.083 |    122.927 | 1 (0.000) → 2 (5.083) → 3 (11.083)   |
-| Ostrze: combo lekkie (plasmaBlade:combo) | kane            |  19.583 |    117.447 | 1 (0.000) → 2 (6.750) → 3 (13.083)   |
+| Ostrze: combo lekkie (plasmaBlade:combo) | kane            |  17.583 |    113.744 | 1 (0.000) → 2 (6.083) → 3 (11.750)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  20.417 |    127.347 | 1 (0.000) → 2 (6.750) → 3 (14.417)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisDirector   |   6.917 |    104.096 | 1 (0.000) → 2 (1.750) → 3 (4.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisStrikeLead |   5.083 |    134.754 | 1 (0.000)                            |
@@ -2336,7 +2336,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Ostrze: combo lekkie (plasmaBlade:combo) | twin_echo       |   3.583 |    133.953 | 1 (0.000)                            |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | goliat          |  22.250 |     85.393 | 1 (0.000) → 2 (7.083) → 3 (14.667)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | infernex        |  24.000 |     87.500 | 1 (0.000) → 2 (7.667) → 3 (15.833)   |
-| Ostrze: ciężki atak (plasmaBlade:heavy)  | kane            |  29.250 |     78.632 | 1 (0.000) → 2 (10.000) → 3 (19.333)  |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | kane            |  25.167 |     79.470 | 1 (0.000) → 2 (8.833) → 3 (17.000)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  28.667 |     90.698 | 1 (0.000) → 2 (10.000) → 3 (20.500)  |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisDirector   |  10.000 |     72.000 | 1 (0.000) → 2 (3.000) → 3 (6.500)    |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisStrikeLead |   7.667 |     89.348 | 1 (0.000)                            |
@@ -2352,7 +2352,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
 | goliat          |         15.750 |      53.433 |           20.017 |      20.017 |            0.787 |         2.669 |              1.000 | NIE          |
 | infernex        |         17.083 |      60.650 |           21.350 |      21.350 |            0.800 |         2.841 |              1.000 | NIE          |
-| kane            |         19.583 |      77.450 |           26.183 |      26.183 |            0.748 |         2.958 |              1.000 | NIE          |
+| kane            |         17.583 |      65.433 |           24.183 |      24.183 |            0.727 |         2.706 |              1.000 | NIE          |
 | lind            |         20.417 |      79.850 |           29.683 |      29.683 |            0.688 |         2.690 |              1.000 | NIE          |
 | orbisDirector   |          6.917 |      15.033 |            8.183 |       8.183 |            0.845 |         1.837 |              1.000 | TAK          |
 | orbisStrikeLead |          5.083 |       9.233 |            5.350 |       5.350 |            0.950 |         1.726 |              1.000 | TAK          |
@@ -2380,7 +2380,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
 | ACR-X (acrX)                             | goliat          |  15.917 |    119.372 | 1 (0.000) → 2 (3.717) → 3 (9.417)    |
 | ACR-X (acrX)                             | infernex        |  18.867 |    111.307 | 1 (0.000) → 2 (5.067) → 3 (11.967)   |
-| ACR-X (acrX)                             | kane            |  19.967 |    115.192 | 1 (0.000) → 2 (6.267) → 3 (13.467)   |
+| ACR-X (acrX)                             | kane            |  19.067 |    104.895 | 1 (0.000) → 2 (5.667) → 3 (12.367)   |
 | ACR-X (acrX)                             | lind            |  25.267 |    102.902 | 1 (0.000) → 2 (9.317) → 3 (18.467)   |
 | ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
 | ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
@@ -2391,7 +2391,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ACR-X (acrX)                             | twin_echo       |   2.817 |    170.414 | 1 (0.000)                            |
 | AK-94 (ak94)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (4.717) → 3 (11.717)   |
 | AK-94 (ak94)                             | infernex        |  22.717 |     92.443 | 1 (0.000) → 2 (5.117) → 3 (13.917)   |
-| AK-94 (ak94)                             | kane            |  26.217 |     87.730 | 1 (0.000) → 2 (8.117) → 3 (17.217)   |
+| AK-94 (ak94)                             | kane            |  22.717 |     88.041 | 1 (0.000) → 2 (7.517) → 3 (14.717)   |
 | AK-94 (ak94)                             | lind            |  26.917 |     96.594 | 1 (0.000) → 2 (10.517) → 3 (20.417)  |
 | AK-94 (ak94)                             | orbisDirector   |   8.517 |     84.540 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
@@ -2402,7 +2402,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AK-94 (ak94)                             | twin_echo       |   2.517 |    190.728 | 1 (0.000)                            |
 | AR-19 (ar19)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AR-19 (ar19)                             | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
-| AR-19 (ar19)                             | kane            |  25.183 |     91.330 | 1 (0.000) → 2 (8.100) → 3 (16.100)   |
+| AR-19 (ar19)                             | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
 | AR-19 (ar19)                             | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
 | AR-19 (ar19)                             | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
@@ -2413,7 +2413,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AR-19 (ar19)                             | twin_echo       |   2.600 |    184.615 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | goliat          |  65.517 |     29.000 | 1 (0.000) → 2 (20.017) → 3 (42.767)  |
 | Łukomiot (arcCaster)                     | infernex        |  72.517 |     28.959 | 1 (0.000) → 2 (23.267) → 3 (48.017)  |
-| Łukomiot (arcCaster)                     | kane            |  81.017 |     28.389 | 1 (0.000) → 2 (25.267) → 3 (53.017)  |
+| Łukomiot (arcCaster)                     | kane            |  70.517 |     28.362 | 1 (0.000) → 2 (21.767) → 3 (46.017)  |
 | Łukomiot (arcCaster)                     | lind            | 147.767 |     17.595 | 1 (0.000) → 2 (72.267) → 3 (119.517) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
@@ -2424,7 +2424,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Łukomiot (arcCaster)                     | twin_echo       |  14.767 |     32.506 | 1 (0.000)                            |
 | AUG-A9 (augA9)                           | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AUG-A9 (augA9)                           | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
-| AUG-A9 (augA9)                           | kane            |  25.183 |     91.330 | 1 (0.000) → 2 (8.100) → 3 (16.100)   |
+| AUG-A9 (augA9)                           | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
 | AUG-A9 (augA9)                           | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
 | AUG-A9 (augA9)                           | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AUG-A9 (augA9)                           | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
@@ -2435,7 +2435,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AUG-A9 (augA9)                           | twin_echo       |   2.600 |    184.615 | 1 (0.000)                            |
 | Laser ciągły (beam)                      | goliat          |       ∞ |     13.602 | 1 (0.000) → 2 (45.633) → 3 (92.833)  |
 | Laser ciągły (beam)                      | infernex        |       ∞ |     13.592 | 1 (0.000) → 2 (50.433) → 3 (102.333) |
-| Laser ciągły (beam)                      | kane            |       ∞ |     13.108 | 1 (0.000) → 2 (57.583) → 3 (116.633) |
+| Laser ciągły (beam)                      | kane            |       ∞ |     13.033 | 1 (0.000) → 2 (50.333) → 3 (102.233) |
 | Laser ciągły (beam)                      | lind            |       ∞ |      8.456 | 1 (0.000) → 2 (120.833)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
@@ -2446,7 +2446,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Laser ciągły (beam)                      | twin_echo       |  33.683 |     14.250 | 1 (0.000)                            |
 | Blaster (blaster)                        | goliat          |  26.350 |     72.106 | 1 (0.000) → 2 (6.683) → 3 (16.350)   |
 | Blaster (blaster)                        | infernex        |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
-| Blaster (blaster)                        | kane            |  35.850 |     64.156 | 1 (0.000) → 2 (10.850) → 3 (23.350)  |
+| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.850) → 3 (19.017)   |
 | Blaster (blaster)                        | lind            |  44.183 |     58.846 | 1 (0.000) → 2 (20.850) → 3 (34.183)  |
 | Blaster (blaster)                        | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.517) → 3 (6.183)    |
 | Blaster (blaster)                        | orbisStrikeLead |   8.350 |     82.036 | 1 (0.000)                            |
@@ -2457,7 +2457,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Blaster (blaster)                        | twin_echo       |   4.350 |    110.345 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | goliat          |  31.750 |     59.843 | 1 (0.000) → 2 (10.017) → 3 (20.500)  |
 | Granatnik kasetowy (clusterLauncher)     | infernex        |  34.100 |     61.584 | 1 (0.000) → 2 (10.617) → 3 (22.517)  |
-| Granatnik kasetowy (clusterLauncher)     | kane            |  40.467 |     56.837 | 1 (0.000) → 2 (12.933) → 3 (26.267)  |
+| Granatnik kasetowy (clusterLauncher)     | kane            |  34.350 |     58.224 | 1 (0.000) → 2 (11.267) → 3 (22.517)  |
 | Granatnik kasetowy (clusterLauncher)     | lind            |  51.267 |     50.715 | 1 (0.000) → 2 (23.767) → 3 (38.767)  |
 | Granatnik kasetowy (clusterLauncher)     | orbisDirector   |  12.933 |     55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Granatnik kasetowy (clusterLauncher)     | orbisStrikeLead |  10.017 |     68.386 | 1 (0.000)                            |
@@ -2468,7 +2468,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granatnik kasetowy (clusterLauncher)     | twin_echo       |   7.517 |     63.858 | 1 (0.000)                            |
 | Kusza magnetyczna (crossbow)             | goliat          |   8.950 |    212.291 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
 | Kusza magnetyczna (crossbow)             | infernex        |   8.950 |    234.637 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
-| Kusza magnetyczna (crossbow)             | kane            |  10.067 |    228.477 | 1 (0.000) → 2 (3.367) → 3 (6.717)    |
+| Kusza magnetyczna (crossbow)             | kane            |  10.067 |    198.675 | 1 (0.000) → 2 (3.367) → 3 (6.717)    |
 | Kusza magnetyczna (crossbow)             | lind            |  11.183 |    232.489 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
 | Kusza magnetyczna (crossbow)             | orbisDirector   |   2.250 |    320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133)    |
 | Kusza magnetyczna (crossbow)             | orbisStrikeLead |   2.250 |    304.444 | 1 (0.000)                            |
@@ -2479,7 +2479,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Kusza magnetyczna (crossbow)             | twin_echo       |   1.133 |    423.529 | 1 (0.000)                            |
 | Granat EMP (emp)                         | goliat          |       ∞ |      8.383 | 1 (0.000) → 2 (75.767)               |
 | Granat EMP (emp)                         | infernex        |       ∞ |      8.325 | 1 (0.000) → 2 (84.767)               |
-| Granat EMP (emp)                         | kane            |       ∞ |      8.392 | 1 (0.000) → 2 (92.267)               |
+| Granat EMP (emp)                         | kane            |       ∞ |      8.375 | 1 (0.000) → 2 (80.267)               |
 | Granat EMP (emp)                         | lind            |       ∞ |      7.722 | 1 (0.000) → 2 (117.767)              |
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
@@ -2490,7 +2490,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | twin_echo       |  56.267 |      8.531 | 1 (0.000)                            |
 | FAMAS-F3 (famasF3)                       | goliat          |  13.017 |    145.967 | 1 (0.000) → 2 (2.150) → 3 (7.350)    |
 | FAMAS-F3 (famasF3)                       | infernex        |  13.217 |    158.890 | 1 (0.000) → 2 (2.350) → 3 (7.550)    |
-| FAMAS-F3 (famasF3)                       | kane            |  19.083 |    120.524 | 1 (0.000) → 2 (6.683) → 3 (13.017)   |
+| FAMAS-F3 (famasF3)                       | kane            |  15.917 |    125.654 | 1 (0.000) → 2 (4.250) → 3 (10.250)   |
 | FAMAS-F3 (famasF3)                       | lind            |  21.383 |    121.590 | 1 (0.000) → 2 (7.283) → 3 (15.383)   |
 | FAMAS-F3 (famasF3)                       | orbisDirector   |   7.150 |    100.699 | 1 (0.000) → 2 (0.817) → 3 (4.050)    |
 | FAMAS-F3 (famasF3)                       | orbisStrikeLead |   2.283 |    300.000 | 1 (0.000)                            |
@@ -2501,7 +2501,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | FAMAS-F3 (famasF3)                       | twin_echo       |   1.550 |    309.677 | 1 (0.000)                            |
 | M260 (m260)                              | goliat          |  17.850 |    106.443 | 1 (0.000) → 2 (3.850) → 3 (10.850)   |
 | M260 (m260)                              | infernex        |  19.017 |    110.429 | 1 (0.000) → 2 (4.183) → 3 (11.600)   |
-| M260 (m260)                              | kane            |  21.433 |    107.309 | 1 (0.000) → 2 (5.767) → 3 (13.600)   |
+| M260 (m260)                              | kane            |  19.683 |    101.609 | 1 (0.000) → 2 (5.183) → 3 (12.433)   |
 | M260 (m260)                              | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (10.683) → 3 (19.350)  |
 | M260 (m260)                              | orbisDirector   |   6.100 |    118.033 | 1 (0.000) → 2 (1.433) → 3 (3.850)    |
 | M260 (m260)                              | orbisStrikeLead |   4.017 |    170.539 | 1 (0.000)                            |
@@ -2512,7 +2512,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M260 (m260)                              | twin_echo       |   2.850 |    168.421 | 1 (0.000)                            |
 | Pistolet (pistol)                        | goliat          |  26.517 |     71.653 | 1 (0.000) → 2 (7.517) → 3 (17.017)   |
 | Pistolet (pistol)                        | infernex        |  29.267 |     71.754 | 1 (0.000) → 2 (8.017) → 3 (19.267)   |
-| Pistolet (pistol)                        | kane            |  35.017 |     65.683 | 1 (0.000) → 2 (11.017) → 3 (22.767)  |
+| Pistolet (pistol)                        | kane            |  29.767 |     67.189 | 1 (0.000) → 2 (10.267) → 3 (20.017)  |
 | Pistolet (pistol)                        | lind            |  40.517 |     64.171 | 1 (0.000) → 2 (16.767) → 3 (29.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
@@ -2523,7 +2523,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
-| QBZ-195 (qbz195)                         | kane            |  24.083 |     95.502 | 1 (0.000) → 2 (7.750) → 3 (15.783)   |
+| QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
 | QBZ-195 (qbz195)                         | lind            |  28.750 |     90.435 | 1 (0.000) → 2 (9.917) → 3 (20.650)   |
 | QBZ-195 (qbz195)                         | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.150) → 3 (4.717)    |
 | QBZ-195 (qbz195)                         | orbisStrikeLead |   4.650 |    147.312 | 1 (0.000)                            |
@@ -2534,7 +2534,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | QBZ-195 (qbz195)                         | twin_echo       |   2.283 |    210.219 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | goliat          |  13.683 |    138.855 | 1 (0.000) → 2 (3.217) → 3 (8.450)    |
 | Rewolwer (revolver)                      | infernex        |  16.250 |    129.231 | 1 (0.000) → 2 (3.750) → 3 (9.517)    |
-| Rewolwer (revolver)                      | kane            |  16.783 |    137.041 | 1 (0.000) → 2 (4.283) → 3 (10.050)   |
+| Rewolwer (revolver)                      | kane            |  14.217 |    140.680 | 1 (0.000) → 2 (3.750) → 3 (8.983)    |
 | Rewolwer (revolver)                      | lind            |  22.550 |    115.299 | 1 (0.000) → 2 (8.983) → 3 (16.783)   |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
@@ -2545,7 +2545,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rewolwer (revolver)                      | twin_echo       |   2.150 |    223.256 | 1 (0.000)                            |
 | M417N (rifle)                            | goliat          |  21.517 |     88.304 | 1 (0.000) → 2 (5.217) → 3 (14.017)   |
 | M417N (rifle)                            | infernex        |  23.717 |     88.545 | 1 (0.000) → 2 (5.617) → 3 (14.417)   |
-| M417N (rifle)                            | kane            |  27.117 |     84.819 | 1 (0.000) → 2 (8.617) → 3 (17.817)   |
+| M417N (rifle)                            | kane            |  26.717 |     74.860 | 1 (0.000) → 2 (8.017) → 3 (17.117)   |
 | M417N (rifle)                            | lind            |  30.817 |     84.370 | 1 (0.000) → 2 (11.217) → 3 (23.117)  |
 | M417N (rifle)                            | orbisDirector   |   8.717 |     82.600 | 1 (0.000) → 2 (1.417) → 3 (5.217)    |
 | M417N (rifle)                            | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
@@ -2556,7 +2556,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M417N (rifle)                            | twin_echo       |   2.817 |    170.414 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | goliat          |  20.217 |     93.982 | 1 (0.000) → 2 (4.717) → 3 (13.083)   |
 | SCAR-X (scarX)                           | infernex        |  22.117 |     94.951 | 1 (0.000) → 2 (5.117) → 3 (13.350)   |
-| SCAR-X (scarX)                           | kane            |  25.617 |     89.785 | 1 (0.000) → 2 (8.083) → 3 (16.717)   |
+| SCAR-X (scarX)                           | kane            |  24.950 |     80.160 | 1 (0.000) → 2 (7.550) → 3 (16.183)   |
 | SCAR-X (scarX)                           | lind            |  29.117 |     89.296 | 1 (0.000) → 2 (10.517) → 3 (21.850)  |
 | SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
 | SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
@@ -2567,7 +2567,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SCAR-X (scarX)                           | twin_echo       |   2.550 |    188.235 | 1 (0.000)                            |
 | Rozpraszacz (scatter)                    | goliat          |  20.017 |     94.921 | 1 (0.000) → 2 (5.350) → 3 (12.350)   |
 | Rozpraszacz (scatter)                    | infernex        |  21.350 |     98.361 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
-| Rozpraszacz (scatter)                    | kane            |  26.183 |     87.842 | 1 (0.000) → 2 (8.183) → 3 (17.183)   |
+| Rozpraszacz (scatter)                    | kane            |  24.183 |     82.702 | 1 (0.000) → 2 (7.517) → 3 (15.850)   |
 | Rozpraszacz (scatter)                    | lind            |  29.683 |     87.591 | 1 (0.000) → 2 (11.683) → 3 (22.017)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
@@ -2578,7 +2578,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rozpraszacz (scatter)                    | twin_echo       |   3.350 |    143.284 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | goliat          |  46.650 |     40.729 | 1 (0.000) → 2 (13.950) → 3 (30.950)  |
 | Pistolet maszynowy (smg)                 | infernex        |  50.983 |     41.190 | 1 (0.000) → 2 (15.983) → 3 (33.650)  |
-| Pistolet maszynowy (smg)                 | kane            |  61.617 |     37.328 | 1 (0.000) → 2 (20.183) → 3 (41.783)  |
+| Pistolet maszynowy (smg)                 | kane            |  54.783 |     36.507 | 1 (0.000) → 2 (17.883) → 3 (35.817)  |
 | Pistolet maszynowy (smg)                 | lind            |  74.417 |     34.938 | 1 (0.000) → 2 (31.017) → 3 (57.483)  |
 | Pistolet maszynowy (smg)                 | orbisDirector   |  18.150 |     39.669 | 1 (0.000) → 2 (4.950) → 3 (11.983)   |
 | Pistolet maszynowy (smg)                 | orbisStrikeLead |  15.717 |     43.584 | 1 (0.000)                            |
@@ -2589,7 +2589,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet maszynowy (smg)                 | twin_echo       |   9.683 |     49.570 | 1 (0.000)                            |
 | Snajperka (sniper)                       | goliat          |  13.767 |    138.015 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | infernex        |  13.767 |    152.542 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
-| Snajperka (sniper)                       | kane            |  18.767 |    122.558 | 1 (0.000) → 2 (6.267) → 3 (12.517)   |
+| Snajperka (sniper)                       | kane            |  13.767 |    145.278 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | lind            |  18.767 |    138.544 | 1 (0.000) → 2 (7.517) → 3 (13.767)   |
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
@@ -2600,7 +2600,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | twin_echo       |   2.517 |    190.728 | 1 (0.000)                            |
 | SVD-30 (svd30)                           | goliat          |  18.933 |    100.352 | 1 (0.000) → 2 (4.633) → 3 (11.600)   |
 | SVD-30 (svd30)                           | infernex        |  21.850 |     96.110 | 1 (0.000) → 2 (5.200) → 3 (13.383)   |
-| SVD-30 (svd30)                           | kane            |  25.617 |     89.785 | 1 (0.000) → 2 (7.833) → 3 (16.867)   |
+| SVD-30 (svd30)                           | kane            |  22.133 |     90.361 | 1 (0.000) → 2 (7.267) → 3 (14.517)   |
 | SVD-30 (svd30)                           | lind            |  28.250 |     92.035 | 1 (0.000) → 2 (10.467) → 3 (20.350)  |
 | SVD-30 (svd30)                           | orbisDirector   |   8.400 |     85.714 | 1 (0.000) → 2 (1.433) → 3 (5.200)    |
 | SVD-30 (svd30)                           | orbisStrikeLead |   4.917 |    139.322 | 1 (0.000)                            |
@@ -2622,7 +2622,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Błyskawica (chain)                       | twin_echo       |       ∞ |      0.000 | 1 (0.000)                            |
 | Rezonans (push)                          | goliat          |  53.433 |     35.558 | 1 (0.000) → 2 (5.433) → 3 (29.450)   |
 | Rezonans (push)                          | infernex        |  60.650 |     34.625 | 1 (0.000) → 2 (7.850) → 3 (34.250)   |
-| Rezonans (push)                          | kane            |  77.450 |     29.697 | 1 (0.000) → 2 (17.433) → 3 (46.250)  |
+| Rezonans (push)                          | kane            |  65.433 |     30.565 | 1 (0.000) → 2 (12.633) → 3 (39.033)  |
 | Rezonans (push)                          | lind            |  79.850 |     32.561 | 1 (0.000) → 2 (15.033) → 3 (51.033)  |
 | Rezonans (push)                          | orbisDirector   |  15.033 |     47.894 | 1 (0.000) → 2 (1.833) → 3 (7.000)    |
 | Rezonans (push)                          | orbisStrikeLead |   9.233 |     74.188 | 1 (0.000)                            |
@@ -2633,7 +2633,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rezonans (push)                          | twin_echo       |   4.217 |    113.834 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | goliat          |       ∞ |      8.633 | 1 (0.000) → 2 (72.767)               |
 | Fala uderzeniowa (shockwave)             | infernex        |       ∞ |      8.700 | 1 (0.000) → 2 (79.967)               |
-| Fala uderzeniowa (shockwave)             | kane            |       ∞ |      8.267 | 1 (0.000) → 2 (94.367)               |
+| Fala uderzeniowa (shockwave)             | kane            |       ∞ |      8.417 | 1 (0.000) → 2 (79.967)               |
 | Fala uderzeniowa (shockwave)             | lind            |       ∞ |      8.389 | 1 (0.000) → 2 (105.150)              |
 | Fala uderzeniowa (shockwave)             | orbisDirector   |  87.150 |      8.262 | 1 (0.000) → 2 (25.967) → 3 (58.367)  |
 | Fala uderzeniowa (shockwave)             | orbisStrikeLead |  76.367 |      8.970 | 1 (0.000)                            |
@@ -2644,7 +2644,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Fala uderzeniowa (shockwave)             | twin_echo       |  51.167 |      9.381 | 1 (0.000)                            |
 | Ostrze: combo lekkie (plasmaBlade:combo) | goliat          |  15.750 |    120.635 | 1 (0.000) → 2 (4.750) → 3 (10.250)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | infernex        |  17.083 |    122.927 | 1 (0.000) → 2 (5.083) → 3 (11.083)   |
-| Ostrze: combo lekkie (plasmaBlade:combo) | kane            |  19.583 |    117.447 | 1 (0.000) → 2 (6.750) → 3 (13.083)   |
+| Ostrze: combo lekkie (plasmaBlade:combo) | kane            |  17.583 |    113.744 | 1 (0.000) → 2 (6.083) → 3 (11.750)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  20.417 |    127.347 | 1 (0.000) → 2 (6.750) → 3 (14.417)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisDirector   |   6.917 |    104.096 | 1 (0.000) → 2 (1.750) → 3 (4.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisStrikeLead |   5.083 |    134.754 | 1 (0.000)                            |
@@ -2655,7 +2655,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Ostrze: combo lekkie (plasmaBlade:combo) | twin_echo       |   3.583 |    133.953 | 1 (0.000)                            |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | goliat          |  22.250 |     85.393 | 1 (0.000) → 2 (7.083) → 3 (14.667)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | infernex        |  24.000 |     87.500 | 1 (0.000) → 2 (7.667) → 3 (15.833)   |
-| Ostrze: ciężki atak (plasmaBlade:heavy)  | kane            |  29.250 |     78.632 | 1 (0.000) → 2 (10.000) → 3 (19.333)  |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | kane            |  25.167 |     79.470 | 1 (0.000) → 2 (8.833) → 3 (17.000)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  28.667 |     90.698 | 1 (0.000) → 2 (10.000) → 3 (20.500)  |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisDirector   |  10.000 |     72.000 | 1 (0.000) → 2 (3.000) → 3 (6.500)    |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisStrikeLead |   7.667 |     89.348 | 1 (0.000)                            |
