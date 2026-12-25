@@ -2625,6 +2625,70 @@
       "walkable": false
     },
     {
+      "bullets": false,
+      "material": "mtr_concrete",
+      "position": {
+        "x": 0,
+        "y": 7.4,
+        "z": -14.2
+      },
+      "size": {
+        "x": 32.8,
+        "y": 2.8,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "mtr_concrete",
+      "position": {
+        "x": -16.2,
+        "y": 7.4,
+        "z": 0
+      },
+      "size": {
+        "x": 0.4,
+        "y": 2.8,
+        "z": 28
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "mtr_concrete",
+      "position": {
+        "x": 0,
+        "y": 7.4,
+        "z": 14.2
+      },
+      "size": {
+        "x": 32.8,
+        "y": 2.8,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "mtr_concrete",
+      "position": {
+        "x": 16.2,
+        "y": 7.4,
+        "z": 0
+      },
+      "size": {
+        "x": 0.4,
+        "y": 2.8,
+        "z": 28
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
       "material": "metal",
       "position": {
         "x": -30,

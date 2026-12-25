@@ -1445,6 +1445,17 @@ export const tuning = {
     dashStaminaCost: 30,
     doubleJumpStaminaCost: 25,
     sprintMinStamina: 15,
+    /** Powrót gracza, który spadł pod mapę: głębokość, próbkowanie i pamięć miejsc (`src/world/footing.ts`). */
+    footing: {
+      voidM: 4,
+      checkS: 0.25,
+      apartM: 1,
+      toleranceM: 0.15,
+      remembered: 40,
+      /** Drugi upadek w tym czasie po powrocie cofa o `stepBack` miejsc. */
+      againS: 5,
+      stepBack: 8,
+    },
     /** Pomija mikrokorekty kontaktu Rapiera przy rozliczaniu sprintu (metry/krok). */
     sprintMovementEpsilonM: 0.001,
     walkSpeed: 7,

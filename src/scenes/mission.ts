@@ -444,6 +444,8 @@ class PionRoom extends MissionRoom {
       z: c.def.z + spawn.side * this.ctx.tuning.missions.pion.edgeOffsetM,
     };
   }
+  /** Szyb ma własną regułę upadku: powrót z obrażeniami. */
+  protected override recoverFall(): void {}
   override step(dt: number, input: InputSnapshot) {
     const p = this.player.getState(),
       t = this.ctx.tuning.missions.pion;

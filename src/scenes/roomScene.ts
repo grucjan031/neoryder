@@ -77,6 +77,7 @@ import { ScatterProps, isScatterModel } from '../world/scatterProps';
 import { ScatterRenderer } from '../render/scatterRenderer';
 import { getLiteFx } from '../render/fxMode';
 import type { HazardTarget } from '../world/hazards';
+import { Footing } from '../world/footing';
 import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
 import { DoorView } from '../render/doorView';
@@ -354,6 +355,7 @@ export class RoomScene implements Scene {
   /** Oprawa walki z bossem (kosmetyka); tylko w pokoju bossa. */
   private bossFx?: BossArenaFx;
   protected player!: PlayerController;
+  private footing!: Footing;
   private legs?: FppLegs;
   private previous!: PlayerState;
   private fpsCamera!: FpsCamera;
@@ -786,6 +788,7 @@ export class RoomScene implements Scene {
       playerDefaults,
       this.platformFloors,
     );
+    this.footing = new Footing(this.layout, ctx.tuning);
     this.applyImplants();
     this.applyTalents();
     this.health.set(this.run.hp);
@@ -2573,6 +2576,7 @@ export class RoomScene implements Scene {
     this.mechanisms?.step(dt);
     this.metro?.step(dt);
     this.player.step(pdt, input, wind);
+    this.recoverFall(pdt);
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));
@@ -3405,6 +3409,17 @@ export class RoomScene implements Scene {
     }
     gate.mesh.visible = !open;
     gate.collider.setEnabled(!open);
+  }
+
+  /** Dziura w mapie nie kończy gry: gracz wraca na ostatnią podłogę, na której stał. */
+  protected recoverFall(dt: number): void {
+    const p = this.player.getState();
+    const back = this.footing.step(
+      dt,
+      { ...p.position, y: p.position.y - p.height / 2 },
+      p.grounded,
+    );
+    if (back) this.teleportPlayer(back, (p.yaw * 180) / Math.PI);
   }
 
   teleportPlayer(position: Vec3, yawDeg: number): void {
