@@ -920,8 +920,8 @@ function label(k, m) {
   for (const x of [-25.4, -18.8])
     for (const z of [6.4, 11.4]) lamp(k, 'label', x, z, 0, WARM, 20, 9);
   lit(k, 'label', -22, 2.2, 9, COLOR.amber, 10, 6);
-  m.npc('cmdClerk', -24.4, 6.6, PI, undefined);
-  m.npc('cmdClerk', -19.6, 11.4, 0, undefined);
+  m.npc('cmdClerk', -23.3, 7.1, -2.5, undefined);
+  m.npc('cmdClerk', -20.8, 10.7, 0.7, undefined);
   m.npc('cmdClerk', -25, 15, 2.6, 'cowering');
   m.npc('cmdClerk', -17, 4.6, -1.2, 'cowering');
 }
@@ -965,7 +965,7 @@ function service(k, m) {
   k.deco('kz_floor_cables', -21.4, 0.004, -7.6, 0.2);
   voice(k, m, 'service', 'n', -23, 2.5, 0.8);
   lamp(k, 'service', -25.8, -6.4, Q, WARM, 27, 10);
-  lamp(k, 'service', -20.4, -5.4, Q, WARM, 27, 10);
+  lamp(k, 'service', -19.2, -4.2, Q, WARM, 24, 10);
   lamp(k, 'service', -20.8, 0, 0, COOL, 13, 8.5);
   lit(k, 'service', -23, 1.4, -12.6, COLOR.violet, 12, 6);
   m.npc('blmMechanic', -25.9, -4.8, Q, 'cowering');
@@ -1171,7 +1171,7 @@ function ops(k, m) {
     priority: 7,
   });
   lit(k, 'ops', 0, 1.9, 22.4, COLOR.violet, 14, 6.5);
-  m.npc('cmdOperator', -1.4, 19.2, PI, undefined, UP);
+  m.npc('cmdOperator', -0.4, 20, 2.6, undefined, UP);
   m.npc('cmdOfficer', 6.6, 23, -2.2, 'cowering', UP);
 }
 

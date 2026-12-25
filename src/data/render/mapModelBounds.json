@@ -20007,7 +20007,7 @@
     "materials": ["mat_mtr_steel", "mat_run31_graphite", "mat_run31_ochre"]
   },
   "run31_kerb": {
-    "min": [-5.85, -0.42, -5.85],
+    "min": [-5.85, -0.47, -5.85],
     "max": [5.85, 1.155, 5.85],
     "materials": [
       "mat_neon_violet",

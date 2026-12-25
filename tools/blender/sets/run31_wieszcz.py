@@ -401,6 +401,8 @@ def run31_kerb(r):
         sector(5.0, 5.16, .26, .3, VIOLET if i % 6 else IVORY, "swiatlo")
         sector(5.62, 5.85, .26, .285, OCHRE, "pas")
         sector(4.92, 5.0, -.42, .3, IVORY, "krawedz")
+        # Kołnierz od spodu zakrywa schodkową krawędź stropu studni.
+        sector(4.92, 5.8, -.47, -.4, IVORY, "kolnierz")
     for i in range(24):
         a = tau*i/24
         c, s = cos(a), sin(a)
@@ -705,7 +707,7 @@ def run31_rack_disk(r):
 def run31_rack_open(r):
     # Szafa w serwisie: drzwi otwarte, szuflada wysunięta, płyta na kablach, karteczka.
     for i, x in enumerate((-CW/2, CW/2)):
-        shell(r, x, 2.25, IVORY if i else GRAPH)
+        shell(r, x, 2.25, SAGE if i else GRAPH)
         units(r, x, 2.25, 77+i, (GRAPH, STEEL, SAGE), gap=.45)
         rear(r, x, 2.25, 40+i)
     box(r, "szuflada", -.3, 1.12, .78, .48, .09, .62, STEEL, .006)
