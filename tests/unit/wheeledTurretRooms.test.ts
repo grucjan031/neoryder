@@ -29,6 +29,7 @@ const rooms = [
   'run28',
   'run30',
   'run31',
+  'run32',
   'arenaContainerPort',
 ];
 const MOVE_PLAYER_S = 15;

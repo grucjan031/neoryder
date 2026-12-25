@@ -169,7 +169,7 @@ describe('MovingPieces', () => {
 
 it('pełna bryła bez linii jest odrzucana', () => {
   expect(setPieceSchema.safeParse(door).success).toBe(true);
-  const { line: _, ...loose } = door;
+  const loose = { ...door, line: undefined };
   expect(setPieceSchema.safeParse(loose).success).toBe(false);
   expect(setPieceSchema.safeParse(belt).success).toBe(true);
   expect(setPieceSchema.safeParse(arm).success).toBe(true);
