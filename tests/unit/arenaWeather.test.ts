@@ -119,6 +119,7 @@ describe('pogoda z danych', () => {
       'luxuryResidence',
       'mallAfterHours',
       'metroStation',
+      'modelRain',
       'oceanarium',
       'prison',
       'rain',

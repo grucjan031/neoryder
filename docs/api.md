@@ -3022,6 +3022,8 @@ Snapshot wroga udostępnia widokowi tryb ruchu `chimeraMode` (skradanie, sprint,
 | `lightShaft` | `position` na środku górnej krawędzi, `size: {x,y,z}` do podłogi | `color` (#fff1d6 lub #3d7bff), dodatnie `intensity` |
 | `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę; `shoreM` (nieregularny brzeg), `reflectBox: {min,max}` (odbicia wnętrza), `tint: #rrggbb` (barwa podświetlonej wody w niecce, siła `tuning.setPieces.waterTintGlow`; bez niej tafla jest prawie czarna), `round` (tafla eliptyczna wpisana w `size`) |
 | `fusionReactor` | `position` na środku podstawy | opcjonalne `yaw` i `scale` |
+| `shuttle` | `position` i `to`: końce szyny | `model`, `periodS` (tam i z powrotem), opcjonalne `yaw`, `scale`, `holdShare`, `stops`, `phase`; ruchoma bryła pocisków (`src/world/shuttles.ts`), wyłączana przez `blocksBullets: false` |
+| `voiceScreen` | `position` w środku ekranu, `size: {w,h}` (proporcje 3,2 : 1) | opcjonalne `yaw`, przód +Z; tekst z `src/data/ui/modelVoice.pl.json` |
 
 Blok kryjówki przyjmuje `rotation: Vec3` (kąty Eulera XYZ w radianach). Obrót działa wokół środka bloku na model, bryłę zastępczą i kolizję. Starsze `yaw` to dodatkowy obrót samego modelu wokół lokalnej osi Y. Znacznik `ceiling` przypisuje geometrię do grupy audytu `room-ceilings`. Poza poziomem wejścia pozycje i trasy stojących NPC wymagają poziomej podpory `walkable: true`.
 
@@ -3247,6 +3249,14 @@ Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w 
 Rodzaj `spinner` obraca model miasta `model` wokół lokalnej osi `axis` (`x`, `y` albo `z`) z okresem `periodS` (znak = kierunek); z `swingRad` zamiast obrotu kołysze się o ± ten kąt. `riders[]` rozstawia `count` kopii innego modelu na promieniu `radiusM`: przy osi `y` jadą po okręgu przodem po stycznej, na wysokości `heightM`, z opcjonalnym falowaniem `bobM` / `bobsPerTurn` (konie karuzeli); przy osiach `x` i `z` `upright` trzyma je pionowo (gondole). Element jest kosmetyczny: nie ma kolizji ani wpływu na symulację, więc bryłę i cokół daje statyczna część układu.
 
 Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek, `yaw` lica, `w`, `h` w metrach), `position` punkt wspólnej sondy odbić, a `reflectBox: {min,max}` prostopadłościan wnętrza do korekty perspektywy. Sonda powstaje raz, gdy kamera podejdzie na `tuning.setPieces.mirrorProbeRangeM` i lampy się rozjaśnią, więc odbicie nie pokazuje postaci. Element nie ma kolizji; ramę i bryłę daje układ.
+
+### Szyna, głos modelu i ruchome ekrany (run31)
+
+- `shuttle` wozi model po odcinku z łagodnym ruszaniem i postojami. `shuttlePosition(def, timeS)` jest czysta: korzysta z niej widok (`render/city/shuttle.ts`) i kinematyczna bryła pocisków `ShuttleBlockers` (`world/shuttles.ts`), którą `RoomScene.step` przesuwa czasem świata. Element nie blokuje ciał, więc szynę prowadź nad głowami albo za barierką.
+- `spinner` z `blocksBullets: true` dostaje nieruchomą bryłę pocisków. Używaj tego tylko dla brył obrotowych (pierścienie), które pod każdym kątem wyglądają tak samo.
+- `voiceScreen` pokazuje wypowiedzi modelu językowego mapy. `ModelVoice` (`render/city/modelVoice.ts`) wybiera zdanie do tematu i odsłania je token po tokenie, a `bindModelVoice(bus, player, say)` zamienia zdarzenia (`enemy_killed`, `damage_dealt`, `health_changed`, `parry_success`, `power_used`, `wave_started`, `mechanism_used`, `room_cleared`, `player_died`) na tematy. `CityDressing.say(topic)` przekazuje temat do ekranów. Tempo: `tuning.modelVoice`.
+- `src/data/render/printMotion.json` ożywia ekrany modeli `mat_screen_*`: `scroll: [u, v]` przewija teksturę (udział na sekundę), a `blink: {cells, hz, share}` gasi losowe pola siatki diod. Ruch liczy shader w `propPrints.ts`, bez kosztu po stronie procesora.
+- Klimat (`ambience` w profilu pogody) przyjmuje też `hum`, `screens` i `radio`.
 
 ## Kontrakty: sloty broni 1/2/3 (2026-12-07)
 

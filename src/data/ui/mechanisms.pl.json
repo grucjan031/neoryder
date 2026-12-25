@@ -57,7 +57,10 @@
     "pool": "Puść prąd w kałużę",
     "generator": "Zgaś agregat",
     "vaultGrille": "Odsuń kratę skrytki",
-    "fortune": "Zapytaj Zenobię"
+    "fortune": "Zapytaj Zenobię",
+    "askUnanswerable": "Zadaj pytanie bez odpowiedzi",
+    "moveTapes": "Przesuń regał taśm",
+    "askWieszcz": "Zapytaj Wieszcza"
   },
   "messages": {
     "vaneSafe": "Sejf Vane’a: kod 0451. Pułkownik czyta klasykę.",
@@ -68,6 +71,9 @@
     "sectFund": "Fundusz Kręgu Echa: 12 kredytów i pół pizzy",
     "carpTip": "Koperta: „Dla karpia, z napiwku. Nie mówić, że to żywa ryba.”",
     "zenobia": "Wróżba Zenobii: „Wyjdziesz stąd głośniej, niż wszedłeś. Karuzela się nie myli.”",
-    "locker13": "Skrytka 13: klapki, gumowa kaczka i uraza z 2061 roku. „Odbiorę po rozejmie.”"
+    "locker13": "Skrytka 13: klapki, gumowa kaczka i uraza z 2061 roku. „Odbiorę po rozejmie.”",
+    "wieszczSilent": "„Czy ktoś mnie kiedyś przeczytał?”. Wieszcz milknie. Pierwszy raz od dwóch lat.",
+    "collectionR": "Zbiór R: 14 taśm i jedno puste miejsce. Podpisane Państwa numerem.",
+    "wieszczAnswer": "Pytanie: „Co mnie czeka?”. Odpowiedź: „Schody, hałas i premia dla ochrony. Proszę ocenić rozmowę”."
   }
 }

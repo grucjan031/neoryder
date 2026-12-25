@@ -7479,5 +7479,295 @@
     "subject": "Krąg do ćwiczeń z podziałką i odciskami stóp, kreda na posadzce",
     "prompt": "Proceduralne: tools/textures/mentor.py",
     "set": "mentor"
+  },
+  {
+    "id": "run31_floor",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Podłoga podniesiona z kratkami nawiewu",
+    "subject": "Podłoga podniesiona z kratkami nawiewu",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_concrete",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Beton szalunkowy",
+    "subject": "Beton szalunkowy",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana techniczna z szałwiową lamperią",
+    "subject": "Ściana techniczna z szałwiową lamperią",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_office",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana pokojów dla ludzi",
+    "subject": "Ściana pokojów dla ludzi",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_carpet",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Wykładzina w litery",
+    "subject": "Wykładzina w litery",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_lino",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Linoleum pokoju socjalnego",
+    "subject": "Linoleum pokoju socjalnego",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_ceiling",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit kasetonowy",
+    "subject": "Sufit kasetonowy",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_deck",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Blacha pomostów",
+    "subject": "Blacha pomostów",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_welcome",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Plakat: Wieszcz wie",
+    "subject": "Plakat: Wieszcz wie",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_rules",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Zasady hali",
+    "subject": "Zasady hali",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_employee",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Pracownik miesiąca",
+    "subject": "Pracownik miesiąca",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_resonants",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Spis treści Zbioru R",
+    "subject": "Spis treści Zbioru R",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_board",
+    "category": "posters",
+    "width": 1536,
+    "height": 768,
+    "description": "Tablica: jak zrobić rezonanta",
+    "subject": "Tablica: jak zrobić rezonanta",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_plan",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Plan obiektu",
+    "subject": "Plan obiektu",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_wieszcz",
+    "category": "signs",
+    "width": 1536,
+    "height": 512,
+    "description": "Neon: Wieszcz",
+    "subject": "Neon: Wieszcz",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_ocen",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Dział Ocen",
+    "subject": "Neon: Dział Ocen",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_tasmy",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Taśmoteka",
+    "subject": "Neon: Taśmoteka",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_olej",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Chłodzenie",
+    "subject": "Neon: Chłodzenie",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_prad",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Zasilanie",
+    "subject": "Neon: Zasilanie",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_serwis",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Serwis",
+    "subject": "Neon: Serwis",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_kawa",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: pokój socjalny",
+    "subject": "Neon: pokój socjalny",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_sterownia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Sterownia",
+    "subject": "Neon: Sterownia",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_sign_studnia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: Studnia rdzenia",
+    "subject": "Neon: Studnia rdzenia",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "screen_run31",
+    "category": "screens",
+    "width": 2048,
+    "height": 2048,
+    "description": "Ekrany centrum danych „Wieszcz”",
+    "subject": "Ekrany centrum danych „Wieszcz”",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "screen_run31_words",
+    "category": "screens",
+    "width": 2048,
+    "height": 1024,
+    "description": "Pierścienie słów rdzenia",
+    "subject": "Pierścienie słów rdzenia",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "screen_run31_tokens",
+    "category": "screens",
+    "width": 512,
+    "height": 1024,
+    "description": "Strumień tokenów rdzenia",
+    "subject": "Strumień tokenów rdzenia",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "screen_run31_leds",
+    "category": "screens",
+    "width": 512,
+    "height": 512,
+    "description": "Diody szaf serwerowych",
+    "subject": "Diody szaf serwerowych",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "label_run31",
+    "category": "labels",
+    "width": 2048,
+    "height": 2048,
+    "description": "Naklejki i tablice centrum danych „Wieszcz”",
+    "subject": "Naklejki i tablice centrum danych „Wieszcz”",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_holo_oczy",
+    "category": "holo",
+    "width": 1024,
+    "height": 512,
+    "description": "Hologram: oczy Wieszcza",
+    "subject": "Hologram: oczy Wieszcza",
+    "prompt": "Proceduralne: tools/textures/run31.py",
+    "set": "run31"
   }
 ]
