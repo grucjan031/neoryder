@@ -3434,3 +3434,32 @@ Zdarzenia: `power_active { power, user, remainingS }` (0 = koniec), `power_coold
 `power_effect { power, user, effect, point, dir?, radiusM? }` (tylko obraz i dźwięk), `power_upgraded { power, level }`.
 `power_denied.reason` zna też `full_health` i `no_space`.
 `Explosion.wallsShield` chroni cele za ścianą; wybuchy broni go nie używają.
+
+## Balans walki i presja fal
+
+Opis: [systems/combatBalance.md](systems/combatBalance.md), [systems/threat.md](systems/threat.md), [systems/enemies.md](systems/enemies.md).
+
+```ts
+// src/world/waves.ts
+WavesDefinition.overlapAlive?: number;                      // domyślnie 0
+scaledCounts(groups, difficulty): number[]; scaledMaxAlive(maxAlive, difficulty): number;
+// wave_started.count obejmuje niedobitki poprzedniej fali
+
+// src/progression/threatSchema.ts (threat.json), wszystkie pola opcjonalne
+ThreatLevel.bossHealth?: number;                            // zamiast enemyHealth dla kind 'boss'
+ThreatLevel.overlapAlive, .attackTokens, .shotTokens: number; // domyślnie 0
+// src/world/threat.ts
+threatModifiers(level, boss = false): StatModifier[]; threatDirector(director, level): director;
+// src/enemies/manager.ts
+EnemyManager.setSpawnModifiers(mods, bossMods = mods): void;
+
+// src/world/difficulty.ts
+DifficultyProfile.lead: number;                             // 0–1, wyprzedzenie strzału
+
+// src/enemies/types.ts
+getTarget(): { …; guessed?: boolean } | null;               // pozycja przypuszczalna: marsz, bez ataku
+Enemy.groundM?: number;                                     // podłoga pod latającym, dla nawigacji
+// Dane wroga: lunge?: { rangeM, speedMS, approachScale, trackDegS, lockS }, hurryScale?: number
+// DirectorDeps.target().yaw?: kierunek patrzenia gracza, włącza limit ataków spoza kadru
+new StrandedWatch(tuning.enemies.stranded, { hidden(point), place() }).step(dt, manager);
+```

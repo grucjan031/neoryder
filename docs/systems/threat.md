@@ -128,12 +128,18 @@ Egzekutora w ostatniej fali elity; obecne koszty wymagają oceny człowieka.
 (arena przy restarcie `start(1, ctx.rng.fork('waves'))`), posiłki `fork('reinforcement:<klucz>')`.
 Fazy: `stopped` → `break` (`firstBreakS`) → `spawning` → `fighting` → `break` (`breakS`) → … → `done`.
 Początek fali: zdarzenie `wave_started { wave, count }`, kolejka = grupy rozwinięte do pojedynczych
-wrogów (liczność `max(1, round(count × difficulty.count))`), potem **`rng.shuffle(queue)`** (Fisher–Yates od końca,
+wrogów (liczność z `scaledCounts`, niżej), potem **`rng.shuffle(queue)`** (Fisher–Yates od końca,
 `int(0, i)`). Spawn: gdy licznik `spawnIntervalS` ≤ 0, kolejka niepusta i żywych < `max(1, round(maxAlive × difficulty.maxAlive))`:
 `rng.pick` punktu spawnu spośród punktów oddalonych od gracza o ≥ `minSpawnDistance` (gdy żaden nie spełnia — spośród wszystkich;
 `y = 0`), `spawn(enemy, punkt)`, zwrot `null` (limit ciał) przerywa próbę do następnego kroku. Fala kończy się, gdy kolejka pusta
 i zginął ostatni żywy z fali: `wave_last_kill { wave, id }`, `wave_cleared { wave }`, po ostatniej fali faza `done`.
 Poziom trudności zamraża się przy `start()` (parametr `difficulty` albo `combatDifficulty(bus)`).
+
+### Zazębianie fal i liczność
+
+- `overlapAlive` (dane fal i `pacing` sektora, domyślnie 0): gdy cała fala weszła i zostało z niej najwyżej tylu żywych, rusza przerwa `breakS`, a po niej następna fala. Niedobitki dołączają do niej: `wave_started.count` je dolicza, `wave_cleared` leci bez `wave_last_kill` i bez spowolnienia. Ostatnia fala nadal czeka na śmierć wszystkich. To usuwa polowanie na ostatniego wroga między falami.
+- `scaledCounts(groups, difficulty)`: przy mnożniku liczby > 1 ułamek przechodzi na następną grupę fali. Zaokrąglanie każdej grupy osobno gubiło go w falach z pojedynczych wrogów, czyli w większości planów runu. Jednostki z `maxPerWave` zostają bez zmian. Przy mnożniku ≤ 1 obowiązuje stare `max(1, round(count × mnożnik))`.
+- `scaledMaxAlive` skaluje limit żywych w `WaveDirector` i w `RoomScene.spawnEnemy`. Wcześniej pokój trzymał limit bez mnożnika i na wyższych trudnościach kolejka stała.
 
 ## Poziom zagrożenia (F4-05)
 
