@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import {
   BoxGeometry,
   Group,
+  InstancedMesh,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -223,4 +224,44 @@ it('przez bramę i okna Kuźni widać tylko to, co się w nich mieści; meble ha
   expect([hall(), deep(), near()]).toEqual([false, true, true]);
   look(-20, 1.65, 0, 20, 0);
   expect([hall(), deep()]).toEqual([true, false]);
+});
+
+it('mur między pomieszczeniami widać z obu stron, także gdy drzwi są poza kadrem', () => {
+  const view = new HubRoomView(rooms);
+  const world = new Group();
+  // Mur pod tarasem Dolnej: leży w Dolnej, a końcami wystaje poza Kuźnię i poza halę stacji.
+  const wall = new Mesh(new BoxGeometry(27, 5, 0.4), new MeshBasicMaterial());
+  wall.position.set(-47.2, -2.5, 9.6);
+  world.add(wall);
+  view.collect([world]);
+  view.track([world, ...view.groups, ...view.borders]);
+  const camera = new PerspectiveCamera(60, 16 / 9, 0.05, 200);
+  const look = (x: number, y: number, z: number, atX: number, atZ: number) => {
+    camera.position.set(x, y, z);
+    camera.lookAt(atX, y - 1, atZ);
+    camera.updateMatrixWorld();
+    view.cull(camera);
+  };
+  look(-55, -3.2, 14, -56, 9);
+  expect(wall.visible).toBe(true);
+  look(-55, -3.2, 14, -55, 60);
+  expect(wall.visible).toBe(false);
+});
+
+it('instancje bez kontroli kadru (stożki lamp) nie znikają z pomieszczenia', () => {
+  const view = new HubRoomView(rooms);
+  const cones = new InstancedMesh(
+    new BoxGeometry(1, 1, 1),
+    new MeshBasicMaterial(),
+    2,
+  );
+  cones.frustumCulled = false;
+  const root = new Group().add(cones);
+  view.gate([root]);
+  const camera = new PerspectiveCamera(60, 16 / 9, 0.05, 200);
+  camera.position.set(-4, 1.65, -19);
+  camera.lookAt(-4, 1.65, -24);
+  camera.updateMatrixWorld();
+  view.cull(camera);
+  expect([root, cones].some((o) => o.userData.culled === true)).toBe(false);
 });

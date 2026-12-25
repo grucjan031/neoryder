@@ -53,25 +53,29 @@ const BODY = { centerM: 1, radiusM: 1.5 };
 export class HubRoomView {
   readonly root = new Group();
   readonly groups: readonly Group[];
+  /** Ściany i stropy na granicy pomieszczeń: po grupie na każdy zestaw sąsiadów. */
+  readonly borders: Group[] = [];
+  /** Debug (`hub cull off`): rysuj wszystko, żeby porównać kadr z wycinaniem i bez niego. */
+  culling = true;
   private readonly doors: ReadonlyMap<string, Box3>;
   /** Otwory pomieszczenia; zwykle same drzwi. */
   private readonly openings: ReadonlyMap<string, readonly Box3[]>;
   private readonly frustum = new Frustum();
   private readonly matrix = new Matrix4();
   private visible: ReadonlySet<string>;
-  /** `room` = indeks pomieszczenia, w którym leży siatka; -1 = hala. */
+  /** `rooms` = pomieszczenia, z których siatkę widać; -1 = hala. Granica należy do obu stron. */
   private readonly batches: {
     mesh: Mesh;
     box: Box3;
     low: Box3;
-    room: number;
+    rooms: readonly number[];
   }[] = [];
   /** Całe obiekty z własną animacją: chowane przez `userData.culled`, bo `visible` należy do ich modułów. */
   private readonly units: {
     object: Object3D;
     box: Box3;
     low: Box3;
-    room: number;
+    rooms: readonly number[];
   }[] = [];
   /** Obiekty hali, które po niej jeżdżą: bez pudełka, tylko razem z halą. */
   private readonly movers: Object3D[] = [];
@@ -132,23 +136,57 @@ export class HubRoomView {
     this.portals = rooms.map(() => null);
   }
 
-  /** Przenosi do grup obiekty, które w całości mieszczą się w pomieszczeniu. Przed scalaniem siatek. */
+  /**
+   * Przenosi do grup obiekty, które w całości mieszczą się w pomieszczeniu, a do `borders` te, które leżą
+   * w dwóch naraz (mur, strop nad progiem). Przed scalaniem siatek.
+   */
   collect(parents: readonly Object3D[]): void {
     const box = new Box3();
     for (const parent of parents) {
       parent.updateWorldMatrix(true, true);
       for (const child of [...parent.children]) {
         box.setFromObject(child);
-        const index = this.rooms.findIndex(
-          ({ rect }) =>
-            box.min.x >= rect.x0 - FIT_M &&
-            box.max.x <= rect.x1 + FIT_M &&
-            box.min.z >= rect.z0 - FIT_M &&
-            box.max.z <= rect.z1 + FIT_M,
-        );
-        if (index >= 0) this.groups[index]!.add(child);
+        const owners = this.owners(box);
+        if (owners.length > 1) this.border(owners).add(child);
+        else if (owners[0]! >= 0) this.groups[owners[0]!]!.add(child);
       }
     }
+  }
+
+  /** Pomieszczenia, w których leży pudełko, choćby kawałkiem; `-1` (hala), gdy wystaje poza wszystkie. */
+  private owners(box: Box3): number[] {
+    const owners: number[] = [];
+    let whole = false;
+    this.rooms.forEach(({ rect: r }, i) => {
+      if (
+        box.min.x >= r.x1 - FIT_M ||
+        box.max.x <= r.x0 + FIT_M ||
+        box.min.z >= r.z1 - FIT_M ||
+        box.max.z <= r.z0 + FIT_M
+      )
+        return;
+      owners.push(i);
+      whole ||=
+        box.min.x >= r.x0 - FIT_M &&
+        box.max.x <= r.x1 + FIT_M &&
+        box.min.z >= r.z0 - FIT_M &&
+        box.max.z <= r.z1 + FIT_M;
+    });
+    if (!whole) owners.push(-1);
+    return owners;
+  }
+
+  private border(owners: readonly number[]): Group {
+    const name = `static-border:${owners.join(',')}`;
+    let group = this.borders.find((g) => g.name === name);
+    if (!group) {
+      group = new Group();
+      group.name = name;
+      group.userData.rooms = owners;
+      this.borders.push(group);
+      this.root.add(group);
+    }
+    return group;
   }
 
   /**
@@ -157,39 +195,41 @@ export class HubRoomView {
    */
   track(roots: readonly Object3D[]): void {
     for (const root of roots) {
-      const room = this.groups.indexOf(root as Group);
+      const rooms = (root.userData.rooms as number[] | undefined) ?? [
+        this.groups.indexOf(root as Group),
+      ];
       root.updateWorldMatrix(true, true);
       for (const mesh of root.children) {
         if (!(mesh instanceof Mesh) || mesh.children.length || !mesh.visible)
           continue;
         const box = new Box3().setFromObject(mesh);
-        this.batches.push({ mesh, box, low: this.mirrored(box, room), room });
+        this.batches.push({ mesh, box, low: this.mirrored(box, rooms), rooms });
       }
     }
   }
 
   /** Pudełko razem z odbiciem w wodzie i mokrej posadzce hali; dolny poziom się w nich nie odbija. */
-  private mirrored(box: Box3, index: number): Box3 {
-    let room = this.rooms[index];
-    while (room) {
-      if (room.openings) return box;
-      const { parent } = room;
-      room = this.rooms.find(({ id }) => id === parent);
-    }
+  private mirrored(box: Box3, owners: readonly number[]): Box3 {
+    const below = (index: number): boolean => {
+      let room = this.rooms[index];
+      while (room) {
+        if (room.openings) return true;
+        const { parent } = room;
+        room = this.rooms.find(({ id }) => id === parent);
+      }
+      return false;
+    };
+    if (owners.every(below)) return box;
     const low = box.clone();
     low.min.y = Math.min(low.min.y, -REFLECTION_M);
     return low;
   }
 
   /**
-   * Pojedyncze siatki oprawy (neony, okładziny, naklejki): pokój wybiera ich położenie. Siatka
-   * leżąca na granicy pomieszczeń zostaje bez zmian, a hala bierze tylko to, co jest poza nimi.
+   * Pojedyncze siatki oprawy (neony, okładziny, naklejki): pokój wybiera ich położenie,
+   * a siatkę na granicy widać z obu stron.
    */
   trackLoose(roots: readonly Object3D[]): void {
-    const contains = ({ rect: r }: HubRoom, { min, max }: Box3): boolean =>
-      min.x >= r.x0 && max.x <= r.x1 && min.z >= r.z0 && max.z <= r.z1;
-    const touches = ({ rect: r }: HubRoom, { min, max }: Box3): boolean =>
-      min.x < r.x1 && max.x > r.x0 && min.z < r.z1 && max.z > r.z0;
     for (const root of roots) {
       root.updateWorldMatrix(true, true);
       for (const mesh of root.children) {
@@ -202,46 +242,36 @@ export class HubRoomView {
         )
           continue;
         const box = new Box3().setFromObject(mesh);
-        const room = this.rooms.findIndex((r) => contains(r, box));
-        if (room < 0 && this.rooms.some((r) => touches(r, box))) continue;
-        this.batches.push({ mesh, box, low: this.mirrored(box, room), room });
+        const rooms = this.owners(box);
+        this.batches.push({ mesh, box, low: this.mirrored(box, rooms), rooms });
       }
     }
   }
 
   /**
    * Meble, zabawki i znaczniki spoza scalonych siatek. Obiekt w całości w jednym pomieszczeniu (albo w hali)
-   * znika razem z nim; rozciągnięty przez kilka schodzi do dzieci. Światła zostają zawsze.
+   * znika razem z nim; rozciągnięty przez kilka schodzi do dzieci. Światła i instancje poza kontrolą kadru zostają zawsze.
    */
   gate(roots: readonly Object3D[], movers: readonly Object3D[] = []): void {
     const moving = new Set(movers);
     this.movers.push(...movers);
     const place = (object: Object3D): void => {
       if (moving.has(object)) return;
-      let lit = false;
+      let free = false;
       object.traverse((node) => {
-        lit ||= (node as { isLight?: boolean }).isLight === true;
+        free ||=
+          (node as { isLight?: boolean }).isLight === true ||
+          // Instancje ustawiane dopiero w pierwszej klatce (stożki lamp) nie mają jeszcze pudełka.
+          (node instanceof InstancedMesh && !node.frustumCulled);
       });
       const box = new Box3().setFromObject(object);
       if (box.isEmpty()) return;
-      const fits = (r: HubRoom['rect']): boolean =>
-        box.min.x >= r.x0 &&
-        box.max.x <= r.x1 &&
-        box.min.z >= r.z0 &&
-        box.max.z <= r.z1;
-      const room = this.rooms.findIndex(({ rect }) => fits(rect));
-      const loose =
-        room < 0 &&
-        this.rooms.some(
-          ({ rect: r }) =>
-            box.min.x < r.x1 &&
-            box.max.x > r.x0 &&
-            box.min.z < r.z1 &&
-            box.max.z > r.z0,
-        );
-      if (!lit && !loose) {
+      const rooms = this.owners(box);
+      // Rozciągnięty przez kilka pomieszczeń: osobno każda jego część.
+      const loose = rooms.length > 1 && rooms.includes(-1);
+      if (!free && !loose) {
         box.expandByScalar(SWAY_M);
-        this.units.push({ object, box, low: this.mirrored(box, room), room });
+        this.units.push({ object, box, low: this.mirrored(box, rooms), rooms });
       } else if (!(object as { isMesh?: boolean }).isMesh)
         object.children.forEach(place);
     };
@@ -284,29 +314,31 @@ export class HubRoomView {
     if (this.hallPortal?.length === 0) this.hallVisible = false;
     // Spod posadzki hali odbić w niej nie widać.
     const above = camera.position.y > 0;
-    for (const { mesh, box: solid, low, room } of this.batches) {
-      const box = above ? low : solid;
-      const portals = room < 0 ? this.hallPortal : this.portals[room]!;
-      mesh.visible =
-        (room < 0
-          ? this.hallVisible
-          : this.visible.has(this.rooms[room]!.id)) &&
-        (portals
-          ? portals.some((portal) => portal.intersectsBox(box))
-          : this.frustum.intersectsBox(box));
-    }
-    for (const { object, box: solid, low, room } of this.units) {
-      const box = above ? low : solid;
-      const portals = room < 0 ? this.hallPortal : this.portals[room]!;
-      object.userData.culled = !(
-        (room < 0
-          ? this.hallVisible
-          : this.visible.has(this.rooms[room]!.id)) &&
-        (!portals || portals.some((portal) => portal.intersectsBox(box)))
-      );
-    }
+    for (const { mesh, box: solid, low, rooms } of this.batches)
+      mesh.visible = this.sees(rooms, above ? low : solid);
+    for (const { object, box: solid, low, rooms } of this.units)
+      object.userData.culled = !this.sees(rooms, above ? low : solid, true);
     for (const object of this.movers)
       object.userData.culled = !this.hallVisible;
+    if (this.culling) return;
+    for (const group of this.groups) group.visible = true;
+    for (const { mesh } of this.batches) mesh.visible = true;
+    for (const { object } of this.units) object.userData.culled = false;
+    for (const object of this.movers) object.userData.culled = false;
+  }
+
+  /** Czy pudełko widać z oka przez któreś z pomieszczeń, w których leży; `loose` = kadr sprawdza kto inny. */
+  private sees(rooms: readonly number[], box: Box3, loose = false): boolean {
+    return rooms.some((room) => {
+      if (
+        room < 0 ? !this.hallVisible : !this.visible.has(this.rooms[room]!.id)
+      )
+        return false;
+      const portals = room < 0 ? this.hallPortal : this.portals[room]!;
+      return portals
+        ? portals.some((portal) => portal.intersectsBox(box))
+        : loose || this.frustum.intersectsBox(box);
+    });
   }
 
   /** Dodatkowe drzwi między pomieszczeniami, jeśli to przez nie widać `room`. */

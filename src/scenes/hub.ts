@@ -710,9 +710,15 @@ export class HubScene implements Scene {
           Math.max(x1 - x0, z1 - z0) > LONG_ROOM_M ? LONG_ROOM_BATCH : {},
         );
       });
+      for (const group of this.roomView.borders)
+        batchStaticGeometry(group, this.geometries, batch);
     }
     batchStaticGeometry(staticWorld, this.geometries, batch);
-    this.roomView?.track([staticWorld, ...this.roomView.groups]);
+    this.roomView?.track([
+      staticWorld,
+      ...this.roomView.groups,
+      ...this.roomView.borders,
+    ]);
     freezeStatic(staticWorld);
     if (this.roomView) freezeStatic(this.roomView.root);
     if (this.layout.id === hideoutAmbience.layoutId)
@@ -3566,6 +3572,15 @@ export class HubScene implements Scene {
       ([v]) => {
         this.bladeHidden = v === 'off';
         return this.bladeHidden ? 'Ostrze ukryte.' : 'Ostrze widoczne.';
+      },
+    );
+    register(
+      'hub cull',
+      'hub cull on|off — wycinanie niewidocznych wnętrz (off: rysuj wszystko)',
+      ([v]) => {
+        if (!this.roomView) return 'Ta scena nie ma pomieszczeń.';
+        this.roomView.culling = v !== 'off';
+        return this.roomView.culling ? 'Wycinanie włączone.' : 'Rysuję całość.';
       },
     );
     register('hub dip', 'hub dip — wymuś spadek napięcia', (args) => {
