@@ -14,6 +14,10 @@ export const threatLevelSchema = z
     /** Przyrost obrażeń wrogów jako ułamek (0.1 = +10%). */
     enemyDamage: nonnegative,
     budgetMult: z.number().finite().positive(),
+    /** Presja grupy: o tylu niedobitków wcześniej wchodzi następna fala i tylu wrogów więcej atakuje naraz. */
+    overlapAlive: z.number().int().min(0).default(0),
+    attackTokens: z.number().int().min(0).default(0),
+    shotTokens: z.number().int().min(0).default(0),
     rewardMult: z.number().finite().positive(),
     /** Premia NOX za zwycięstwo, poza `rewardMult`. */
     victoryData: z.number().int().min(0),
@@ -42,6 +46,7 @@ export const threatSchema = z
         (base.bossHealth ?? 0) !== 0 ||
         base.enemyDamage !== 0 ||
         base.budgetMult !== 1 ||
+        base.overlapAlive + base.attackTokens + base.shotTokens !== 0 ||
         base.rewardMult !== 1)
     )
       ctx.addIssue({

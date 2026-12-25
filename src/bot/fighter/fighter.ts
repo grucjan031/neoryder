@@ -195,7 +195,18 @@ export class Fighter {
   }
 
   private wantsGun(view: FighterView, target: FoeView | null): boolean {
-    if (this.style.held === 'gun') return true;
+    if (this.style.held === 'gun') {
+      // Tarcza z bliska: ciężki cios ostrza zamiast strzelania w płytę.
+      const cornered = view.foes.every(
+        (f) => f === target || !f.visible || f.distance > 6,
+      );
+      return !(
+        target?.shieldUp &&
+        cornered &&
+        !target.flying &&
+        target.distance < (view.held === 'blade' ? 4.5 : 3.2)
+      );
+    }
     if (!target) return false;
     const high = target.feet.y - view.eye.y;
     // Ostrzem nie sięgnie latających ani stojących wyżej: wtedy broń podręczna.
@@ -219,11 +230,19 @@ export class Fighter {
     }
     if (view.held !== 'gun' || view.weapons.length < 2 || !target) return;
     const close = view.weapons.indexOf('scatter');
+    if (
+      view.weapon.overheated &&
+      view.spareReady &&
+      (view.slot !== 1 - close || target.distance < 13)
+    ) {
+      held.add(view.slot === 0 ? 'weapon3' : 'weapon2');
+      return;
+    }
     if (close < 0) return;
     const other = 1 - close;
     const wanted =
       target.distance < (view.slot === close ? 8 : 6) ? close : other;
-    if (wanted !== view.slot && !view.weapon.overheated)
+    if (wanted !== view.slot && !view.weapon.overheated && view.spareReady)
       held.add(wanted === 0 ? 'weapon2' : 'weapon3');
   }
 
@@ -246,8 +265,9 @@ export class Fighter {
     let point: Vec3 | null = null;
     let radius = 0.3;
     if (target) {
-      point = this.head ? { ...target.head } : { ...target.chest };
-      radius = this.head ? 0.2 : Math.max(0.28, target.radius);
+      const emitter = view.held === 'gun' ? target.aimAt : undefined;
+      point = { ...(emitter ?? (this.head ? target.head : target.chest)) };
+      radius = this.head || emitter ? 0.2 : Math.max(0.28, target.radius);
       if (view.held === 'gun' && view.weapon.speed < 200) {
         const flight = target.distance / view.weapon.speed;
         const last = this.lastSeen.get(target.id);
@@ -640,8 +660,10 @@ export class Fighter {
       this.route = [];
       const dx = target.feet.x - p.x,
         dz = target.feet.z - p.z;
-      const far = blade ? 1.5 + target.radius : this.style.farM;
-      const near = blade ? 0 : Math.max(this.style.nearM, 6);
+      // Samotnego wroga z tarczą trzeba przycisnąć: z daleka pociski tylko ją głaszczą.
+      const press = !blade && target.shieldUp && visible.length === 1;
+      const far = blade ? 1.5 + target.radius : press ? 2.4 : this.style.farM;
+      const near = blade || press ? 0 : Math.max(this.style.nearM, 6);
       if (this.takeCover(view, visible)) {
         add(this.cover!.point.x - p.x, this.cover!.point.z - p.z, 2);
         this.sprint = true;
@@ -681,7 +703,7 @@ export class Fighter {
         else if (target.distance < near) add(-dx, -dz, 1.2);
         add(-dz * this.strafe, dx * this.strafe, 0.9);
         for (const foe of visible)
-          if (foe.distance < 4.5 && !foe.flying)
+          if (foe.distance < 4.5 && !foe.flying && !press)
             add(p.x - foe.feet.x, p.z - foe.feet.z, 1.4);
       }
     }

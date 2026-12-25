@@ -241,7 +241,7 @@ import { HitSparks } from '../vfx/hitSparks';
 import { HitSparksRenderer, StatusVfxRenderer } from '../vfx/fxRenderer';
 import { StatusVfx } from '../vfx/statusVfx';
 import { WaveDirector } from '../world/waves';
-import { threatModifiers } from '../world/threat';
+import { threatDirector, threatModifiers } from '../world/threat';
 import type { Scene } from './index';
 
 const playerDefaults = z
@@ -898,7 +898,14 @@ export class RoomScene implements Scene {
         },
       },
       {
-        ...(this.layout.director ? { director: this.layout.director } : {}),
+        ...(this.layout.director
+          ? {
+              director: threatDirector(
+                this.layout.director,
+                this.run.threatLevel,
+              ),
+            }
+          : {}),
         run: this.run,
         hunt: true,
         spawnPoints: this.layout.spawnPoints.map((p) => ({

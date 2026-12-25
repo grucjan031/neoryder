@@ -52,11 +52,10 @@ export class StrandedWatch {
         !mark ||
         !RESTING.has(state) ||
         enemy.current.controlled ||
-        Math.hypot(
-          position.x - mark.at.x,
-          position.y - mark.at.y,
-          position.z - mark.at.z,
-        ) > this.t.radiusM
+        Math.hypot(position.x - mark.at.x, position.z - mark.at.z) >
+          this.t.radiusM ||
+        // Zaklinowany dron podskakuje między pułapami trasy; to nie jest droga.
+        Math.abs(position.y - mark.at.y) > this.t.climbM
       ) {
         this.marks.set(enemy.id, { at: { ...position }, restS: 0 });
         return;

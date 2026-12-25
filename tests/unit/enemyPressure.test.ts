@@ -273,6 +273,29 @@ describe('wypad wroga wręcz', () => {
   });
 });
 
+describe('gracz na meblu', () => {
+  /** Trasa kończy się przy meblu: nawigacja stale podaje węzeł pośredni. */
+  const attacks = (kind: string, feetY: number) => {
+    const { manager, target, step } = arena();
+    target.y = feetY + 0.9;
+    const enemy = manager.spawn(kind, { x: 0, y: 0, z: 1.4 });
+    enemy.routeToPlayer = true;
+    for (let i = 0; i < 180; i++) {
+      enemy.moveGoal = { x: 0.2, y: 0, z: 1.2 };
+      enemy.moveGoalFinal = false;
+      step();
+      if (enemy.current.state === 'telegraph') return true;
+    }
+    return false;
+  };
+  it('stół ani skrzynia nie chronią przed ciosem, a piętro wyżej tak', () => {
+    for (const kind of ['assaulter', 'shielder']) {
+      expect(attacks(kind, 0.95)).toBe(true);
+      expect(attacks(kind, 2.6)).toBe(false);
+    }
+  });
+});
+
 describe('dobieg', () => {
   it('daleki wróg przyspiesza, a przy graczu wraca do kroku walki', () => {
     const { manager, step } = arena();

@@ -321,7 +321,12 @@ class RoomMeter {
           this.signalled.set(enemy.id, this.timeS);
       }
       const rest = this.rest.get(key);
-      const acting = sight || s.state === 'telegraph' || s.state === 'burst';
+      // Rozstawiana wieżyczka technika stoi z założenia, więc nie liczy się do postojów.
+      const acting =
+        sight ||
+        enemy.definition.stationary === true ||
+        s.state === 'telegraph' ||
+        s.state === 'burst';
       if (!rest || acting || Math.hypot(p.x - rest.x, p.z - rest.z) > 0.8)
         this.rest.set(key, {
           x: p.x,

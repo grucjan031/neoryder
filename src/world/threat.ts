@@ -46,6 +46,18 @@ export function threatModifiers(level: number, boss = false): StatModifier[] {
   return mods;
 }
 
+/** Tokeny ataku pokoju powiększone o presję Poziomu zagrożenia. */
+export function threatDirector<
+  T extends { attackTokens: number; shotTokens: number },
+>(director: T, level: number): T {
+  const def = threatLevelDef(level);
+  return {
+    ...director,
+    attackTokens: director.attackTokens + def.attackTokens,
+    shotTokens: director.shotTokens + def.shotTokens,
+  };
+}
+
 export const planWaves: RoomPlanner['planWaves'] = (
   room,
   sector,
@@ -159,7 +171,8 @@ export const planWaves: RoomPlanner['planWaves'] = (
     id: `room:${node.id}`,
     firstBreakS: pacing.firstBreakS,
     breakS: pacing.breakS,
-    overlapAlive: pacing.overlapAlive,
+    overlapAlive:
+      pacing.overlapAlive + threatLevelDef(threatLevel).overlapAlive,
     maxAlive: Math.min(
       room.maxAlive ?? tuning.arena.maxEnemies,
       tuning.arena.maxEnemies,

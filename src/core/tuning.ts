@@ -1799,6 +1799,8 @@ export const tuning = {
     navFallbackCells: 2,
     /** Promień (komórki siatki), w którym latający szuka podłogi pod sobą: nad meblem albo szybem nie ma komórki. */
     flierCells: 5,
+    /** Latający bliżej niż tyle od środka własnej komórki leci już do następnej. */
+    flierPassM: 0.9,
     /** Odsunięcie próbnego punktu od środka zablokowanej komórki nawigacji (ułamek boku). */
     navNudgeCells: 0.4,
     /** Największy bok komórki wnętrza (map runu); większe siatki wielkich aren działają po staremu. */
@@ -2455,11 +2457,13 @@ export const tuning = {
       stuckS: 0.7,
       liftsM: [1.5, 0.9, 2.3],
     },
+    /** Cios wręcz sięga gracza stojącego na meblu: zapas ponad połowę wysokości ciosu, liczony od środka ciała gracza. */
+    reachUpM: 0.7,
     /**
      * Siatka bezpieczeństwa (`src/enemies/stranded.ts`): wróg z trasą do gracza, który przez `afterS` nie
      * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
      */
-    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8 },
+    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2 },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,

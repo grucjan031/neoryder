@@ -510,6 +510,21 @@ export class Assaulter implements Enemy {
     );
   }
 
+  /**
+   * Gracz w zasięgu ciosu, choć trasa się nie kończy: stoi na stole, skrzyni albo barierce.
+   * Bez tego mebel chronił go przed każdym atakiem wręcz.
+   */
+  private atHand(target: Vec3): boolean {
+    const { x, y, z } = this.current.position;
+    const chest = { x, y: y + this.geometry.centerY, z };
+    return (
+      Math.hypot(target.x - x, target.z - z) <= this.definition.attackRange &&
+      Math.abs(target.y - chest.y) <=
+        this.geometry.attackHalfHeight + this.ctx.tuning.enemies.reachUpM &&
+      clearWorld(this.deps, chest, target)
+    );
+  }
+
   private releaseToken(): void {
     this.deps.director?.releaseToken(this.id);
     this.token = false;
@@ -687,7 +702,8 @@ export class Assaulter implements Enemy {
       this.moveGoal &&
       (!target ||
         (this.routeToPlayer &&
-          (this.moveGoalFinal === false || target.guessed)) ||
+          (target.guessed ||
+            (this.moveGoalFinal === false && !this.atHand(target.position)))) ||
         Math.hypot(
           target.position.x - s.position.x,
           target.position.z - s.position.z,

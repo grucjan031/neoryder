@@ -30,6 +30,10 @@
         {
           "enemy": "assaulter",
           "count": 2
+        },
+        {
+          "enemy": "gunner",
+          "count": 1
         }
       ]
     }

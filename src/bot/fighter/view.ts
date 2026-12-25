@@ -8,6 +8,8 @@ export interface FoeView {
   feet: Vec3;
   chest: Vec3;
   head: Vec3;
+  /** Osłonięty barierą: celem strzałów jest jej emiter. */
+  aimAt?: Vec3;
   radius: number;
   distance: number;
   visible: boolean;
@@ -72,6 +74,8 @@ export interface FighterView {
     semi: boolean;
   };
   weapons: string[];
+  /** Druga broń palna jest chłodna i można na nią przejść w przegrzaniu. */
+  spareReady: boolean;
   slot: number;
   foes: FoeView[];
   shots: ShotView[];
@@ -125,6 +129,8 @@ export function readRoom(scene: RoomScene): FighterView {
       ...s.position,
       y: s.position.y + chestY + (d.body ? lift : 0),
     };
+    // Bariera Bastionu: pociski przepuszcza dopiero po zniszczeniu świecącego emitera.
+    const barrier = s.zone?.barrier?.active ? s.zone.barrier : null;
     const health = damage.health(enemy.id);
     const hp = health?.current ?? 0;
     foes.push({
@@ -134,6 +140,7 @@ export function readRoom(scene: RoomScene): FighterView {
       feet: s.position,
       chest,
       head: { ...chest, y: s.position.y + headY + lift },
+      ...(barrier ? { aimAt: { ...barrier.emitter.at } } : {}),
       radius: d.body?.radius ?? d.drone?.radiusM ?? 0.3,
       distance: Math.hypot(chest.x - origin.x, chest.z - origin.z),
       visible:
@@ -261,6 +268,12 @@ export function readRoom(scene: RoomScene): FighterView {
       semi: !('automatic' in def) || def.automatic !== true,
     },
     weapons: scene['weapons'].map((w) => w.definition.id),
+    spareReady: scene['weapons'].some(
+      (w, i) =>
+        i !== scene['weaponSlot'] &&
+        !w.overheated &&
+        w.heat.current < w.heat.max * 0.5,
+    ),
     slot: scene['weaponSlot'],
     foes,
     shots,

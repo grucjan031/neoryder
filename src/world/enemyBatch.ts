@@ -1,4 +1,5 @@
 import type { Vec3 } from '../core/math';
+import { tuning } from '../core/tuning';
 import type { SimGraph } from '../wasm/neoryder-sim/neoryder_sim';
 
 let NativeGraph: typeof SimGraph | undefined;
@@ -107,13 +108,24 @@ export class EnemyBatch {
         if (!agent.moveGoal) continue;
         const goal = agent.moveGoal;
         const start = footing(agent);
-        const next = this.graph.steer(
-          start,
-          goal,
-          this.pairs[2 * i]!,
-          this.pairs[2 * i + 1]!,
-          packed.subarray(i * depth, (i + 1) * depth),
-        );
+        const steer = (from: Vec3): Vec3 =>
+          this.graph!.steer(
+            from,
+            goal,
+            this.pairs[2 * i]!,
+            this.pairs[2 * i + 1]!,
+            packed.subarray(i * depth, (i + 1) * depth),
+          );
+        let next = steer(start);
+        // Dron jest szerszy niż człowiek i w komórce przy ścianie nie dotrze do jej środka: mija ją.
+        if (
+          agent.groundM !== undefined &&
+          next !== goal &&
+          Math.hypot(next.x - start.x, next.z - start.z) <
+            tuning.arena.flierPassM &&
+          this.graph.locate(next) === this.pairs[2 * i]
+        )
+          next = steer(next);
         // Brak trasy (wróg na meblu, gracz na niedostępnej półce): idzie wprost, zamiast stać bez końca.
         agent.moveGoal = next === start ? goal : next;
         agent.moveGoalFinal =

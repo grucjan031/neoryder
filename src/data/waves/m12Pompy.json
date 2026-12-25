@@ -5,16 +5,33 @@
   "maxAlive": 6,
   "minSpawnDistance": 2,
   "spawnPoints": [
-    { "x": 182, "y": 0, "z": 4 },
-    { "x": 225, "y": 0, "z": -4 }
+    {
+      "x": 182,
+      "y": 0,
+      "z": 4
+    },
+    {
+      "x": 225,
+      "y": 0,
+      "z": -4
+    }
   ],
   "waves": [
     {
       "spawnIntervalS": 0.55,
       "groups": [
-        { "enemy": "gunner", "count": 2 },
-        { "enemy": "assaulter", "count": 1 },
-        { "enemy": "drone", "count": 3 }
+        {
+          "enemy": "gunner",
+          "count": 2
+        },
+        {
+          "enemy": "assaulter",
+          "count": 2
+        },
+        {
+          "enemy": "drone",
+          "count": 3
+        }
       ]
     }
   ]

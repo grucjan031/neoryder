@@ -25,6 +25,10 @@
         {
           "enemy": "helixMedic",
           "count": 1
+        },
+        {
+          "enemy": "assaulter",
+          "count": 1
         }
       ]
     }

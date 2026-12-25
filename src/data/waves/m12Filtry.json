@@ -2,20 +2,42 @@
   "id": "m12Filtry",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 4,
+  "maxAlive": 5,
   "minSpawnDistance": 2,
   "spawnPoints": [
-    { "x": 45, "y": 0, "z": 6 },
-    { "x": 61, "y": 0, "z": -6 }
+    {
+      "x": 45,
+      "y": 0,
+      "z": 6
+    },
+    {
+      "x": 61,
+      "y": 0,
+      "z": -6
+    }
   ],
   "waves": [
     {
       "spawnIntervalS": 0.55,
       "groups": [
-        { "enemy": "laserTurret", "count": 1 },
-        { "enemy": "drone", "count": 2 }
+        {
+          "enemy": "laserTurret",
+          "count": 1
+        },
+        {
+          "enemy": "drone",
+          "count": 3
+        }
       ]
     },
-    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "drone", "count": 4 }] }
+    {
+      "spawnIntervalS": 0.55,
+      "groups": [
+        {
+          "enemy": "drone",
+          "count": 4
+        }
+      ]
+    }
   ]
 }

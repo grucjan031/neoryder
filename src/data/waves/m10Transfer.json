@@ -21,6 +21,10 @@
         {
           "enemy": "shielder",
           "count": 1
+        },
+        {
+          "enemy": "helixGuard",
+          "count": 1
         }
       ]
     }
