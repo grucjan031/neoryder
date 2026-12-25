@@ -1636,8 +1636,14 @@
       "ceiling": true
     },
     {
-      "size": { "x": 4.2, "y": 1.1, "z": 1.6 },
-      "position": { "x": -43.2, "y": 0.55, "z": -6 },
+      "size": { "x": 0.4, "y": 1.1, "z": 0.8 },
+      "position": { "x": -45.1, "y": 0.55, "z": -5.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 3.8, "y": 1.1, "z": 1.8 },
+      "position": { "x": -43, "y": 0.55, "z": -6 },
       "material": "metal",
       "visible": false
     },
@@ -1920,14 +1926,26 @@
       "material": "rubber"
     },
     {
-      "size": { "x": 2.072, "y": 1, "z": 1.29 },
-      "position": { "x": -10.536, "y": 2.8, "z": 4.523 },
+      "size": { "x": 1.4, "y": 1, "z": 1.4 },
+      "position": { "x": -10.9, "y": 2.8, "z": 4.5 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 2.811, "y": 0.9, "z": 0.933 },
-      "position": { "x": -5.4, "y": 2.75, "z": 4.555 },
+      "size": { "x": 0.8, "y": 1, "z": 1 },
+      "position": { "x": -9.8, "y": 2.8, "z": 4.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.1, "y": 0.9, "z": 0.8 },
+      "position": { "x": -6.25, "y": 2.75, "z": 4.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.7, "y": 0.9, "z": 1.1 },
+      "position": { "x": -4.85, "y": 2.75, "z": 4.55 },
       "material": "metal",
       "visible": false
     },
@@ -1965,20 +1983,38 @@
       "material": "metal"
     },
     {
-      "size": { "x": 0.625, "y": 0.539, "z": 2.09 },
-      "position": { "x": 22.742, "y": 0.27, "z": -8.3 },
+      "size": { "x": 0.4, "y": 0.539, "z": 2.2 },
+      "position": { "x": 22.9, "y": 0.27, "z": -8.3 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 2.8, "y": 2.62, "z": 2.1 },
-      "position": { "x": -2.3, "y": 1.31, "z": 11.85 },
+      "size": { "x": 0.3, "y": 0.539, "z": 0.4 },
+      "position": { "x": 22.55, "y": 0.27, "z": -7.5 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 3.096, "y": 1.1, "z": 1.723 },
-      "position": { "x": -8.3, "y": 0.55, "z": 11.9 },
+      "size": { "x": 2.7, "y": 2.62, "z": 2 },
+      "position": { "x": -2.35, "y": 1.31, "z": 11.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.3, "y": 2.62, "z": 0.2 },
+      "position": { "x": -2.65, "y": 1.31, "z": 10.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 3, "y": 1.1, "z": 0.6 },
+      "position": { "x": -8.3, "y": 0.55, "z": 12.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 3.2, "y": 1.1, "z": 1 },
+      "position": { "x": -8.3, "y": 0.55, "z": 11.5 },
       "material": "metal",
       "visible": false
     },
@@ -1989,8 +2025,14 @@
       "visible": false
     },
     {
-      "size": { "x": 1.476, "y": 0.3, "z": 1.54 },
-      "position": { "x": 15.6, "y": 0.15, "z": 11.96 },
+      "size": { "x": 1.6, "y": 0.3, "z": 0.2 },
+      "position": { "x": 15.6, "y": 0.15, "z": 12.65 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.4, "y": 0.3, "z": 1.4 },
+      "position": { "x": 15.6, "y": 0.15, "z": 11.85 },
       "material": "metal",
       "visible": false
     },
@@ -2007,8 +2049,14 @@
       "visible": false
     },
     {
-      "size": { "x": 1.8, "y": 1.194, "z": 1.197 },
-      "position": { "x": 8.9, "y": 0.597, "z": 12.206 },
+      "size": { "x": 0.9, "y": 1.194, "z": 1.1 },
+      "position": { "x": 9.35, "y": 0.597, "z": 12.35 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.9, "y": 1.194, "z": 1.2 },
+      "position": { "x": 8.45, "y": 0.597, "z": 12.2 },
       "material": "metal",
       "visible": false
     },
@@ -2019,20 +2067,56 @@
       "visible": false
     },
     {
-      "size": { "x": 1.806, "y": 1.531, "z": 2.9 },
-      "position": { "x": -23.397, "y": -0.835, "z": -3.5 },
+      "size": { "x": 1.3, "y": 1.531, "z": 0.5 },
+      "position": { "x": -23.65, "y": -0.835, "z": -2.55 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1.806, "y": 1.531, "z": 2.9 },
-      "position": { "x": -23.397, "y": -0.835, "z": 3.5 },
+      "size": { "x": 1.3, "y": 1.531, "z": 0.5 },
+      "position": { "x": -23.65, "y": -0.835, "z": -4.45 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 3.6, "y": 1.1, "z": 2.004 },
-      "position": { "x": -12, "y": 0.55, "z": 11.6 },
+      "size": { "x": 0.6, "y": 1.531, "z": 3 },
+      "position": { "x": -22.7, "y": -0.835, "z": -3.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.3, "y": 1.531, "z": 0.5 },
+      "position": { "x": -23.65, "y": -0.835, "z": 4.45 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.3, "y": 1.531, "z": 0.5 },
+      "position": { "x": -23.65, "y": -0.835, "z": 2.55 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 1.531, "z": 3 },
+      "position": { "x": -22.7, "y": -0.835, "z": 3.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 3.4, "y": 1.1, "z": 0.2 },
+      "position": { "x": -12, "y": 0.55, "z": 12.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.3, "y": 1.1, "z": 0.2 },
+      "position": { "x": -12.75, "y": 0.55, "z": 12.2 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 3.6, "y": 1.1, "z": 1.1 },
+      "position": { "x": -12, "y": 0.55, "z": 11.15 },
       "material": "metal",
       "visible": false
     },
@@ -2097,8 +2181,14 @@
       "visible": false
     },
     {
-      "size": { "x": 2.64, "y": 2.3, "z": 0.845 },
-      "position": { "x": -21.3, "y": 1.15, "z": -12.548 },
+      "size": { "x": 2.8, "y": 2.3, "z": 0.6 },
+      "position": { "x": -21.3, "y": 1.15, "z": -12.72 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 2.3, "z": 0.3 },
+      "position": { "x": -21.7, "y": 1.15, "z": -12.27 },
       "material": "metal",
       "visible": false
     },
@@ -2109,14 +2199,14 @@
       "visible": false
     },
     {
-      "size": { "x": 1.14, "y": 1.87, "z": 0.64 },
-      "position": { "x": 24.37, "y": 0.935, "z": -12.63 },
+      "size": { "x": 1.1, "y": 1.87, "z": 0.4 },
+      "position": { "x": 24.4, "y": 0.935, "z": -12.75 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 0.64, "y": 1.87, "z": 1.14 },
-      "position": { "x": 27.43, "y": 0.935, "z": -7.53 },
+      "size": { "x": 0.4, "y": 1.87, "z": 1.1 },
+      "position": { "x": 27.55, "y": 0.935, "z": -7.5 },
       "material": "metal",
       "visible": false
     },
@@ -2137,8 +2227,14 @@
       "material": "rubber"
     },
     {
-      "size": { "x": 2.221, "y": 0.573, "z": 0.664 },
-      "position": { "x": 25.001, "y": 0.286, "z": -7.332 },
+      "size": { "x": 2.4, "y": 0.573, "z": 0.4 },
+      "position": { "x": 25, "y": 0.286, "z": -7.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.573, "z": 0.3 },
+      "position": { "x": 25.85, "y": 0.286, "z": -7.15 },
       "material": "metal",
       "visible": false
     },
@@ -2603,8 +2699,20 @@
       "visible": false
     },
     {
-      "size": { "x": 2.55, "y": 3.06, "z": 2.552 },
-      "position": { "x": 3, "y": 1.53, "z": 18.801 },
+      "size": { "x": 0.3, "y": 3.06, "z": 1.6 },
+      "position": { "x": 1.85, "y": 1.53, "z": 18.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.8, "y": 3.06, "z": 2.6 },
+      "position": { "x": 2.9, "y": 1.53, "z": 18.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.5, "y": 3.06, "z": 2 },
+      "position": { "x": 4.05, "y": 1.53, "z": 18.8 },
       "material": "metal",
       "visible": false
     },
@@ -2657,8 +2765,14 @@
       "visible": false
     },
     {
-      "size": { "x": 0.422, "y": 2.493, "z": 3.806 },
-      "position": { "x": 11.779, "y": 1.247, "z": 19.433 },
+      "size": { "x": 0.5, "y": 2.493, "z": 3.1 },
+      "position": { "x": 11.84, "y": 1.247, "z": 19.08 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 2.493, "z": 0.7 },
+      "position": { "x": 11.79, "y": 1.247, "z": 20.98 },
       "material": "metal",
       "visible": false
     },
@@ -2981,8 +3095,14 @@
       "visible": false
     },
     {
-      "size": { "x": 3, "y": 3, "z": 0.37 },
-      "position": { "x": -18.7, "y": 1.5, "z": -14.215 },
+      "size": { "x": 0.2, "y": 3, "z": 0.5 },
+      "position": { "x": -17.3, "y": 1.5, "z": -14.18 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.8, "y": 3, "z": 0.4 },
+      "position": { "x": -18.8, "y": 1.5, "z": -14.23 },
       "material": "metal",
       "visible": false
     },
@@ -3005,8 +3125,14 @@
       "visible": false
     },
     {
-      "size": { "x": 1.22, "y": 0.92, "z": 1.22 },
-      "position": { "x": -15.51, "y": 0.46, "z": -19.39 },
+      "size": { "x": 0.6, "y": 0.92, "z": 0.8 },
+      "position": { "x": -15.12, "y": 0.46, "z": -19.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.8, "y": 0.92, "z": 1.4 },
+      "position": { "x": -15.82, "y": 0.46, "z": -19.4 },
       "material": "metal",
       "visible": false
     },
@@ -3504,8 +3630,20 @@
       "visible": false
     },
     {
-      "size": { "x": 1.516, "y": 1.05, "z": 1.526 },
-      "position": { "x": -15.353, "y": 0.525, "z": 6.963 },
+      "size": { "x": 0.7, "y": 1.05, "z": 1.2 },
+      "position": { "x": -15.85, "y": 0.525, "z": 7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.8, "y": 1.05, "z": 1.6 },
+      "position": { "x": -15.1, "y": 0.525, "z": 7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 1.05, "z": 0.4 },
+      "position": { "x": -14.6, "y": 0.525, "z": 6.7 },
       "material": "metal",
       "visible": false
     },
@@ -3522,8 +3660,20 @@
       "visible": false
     },
     {
-      "size": { "x": 2.377, "y": 1.1, "z": 0.656 },
-      "position": { "x": -26.073, "y": 0.57, "z": 10.55 },
+      "size": { "x": 0.8, "y": 1.1, "z": 0.4 },
+      "position": { "x": -26.95, "y": 0.57, "z": 10.55 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 1.1, "z": 0.8 },
+      "position": { "x": -26.45, "y": 0.57, "z": 10.55 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.5, "y": 1.1, "z": 0.6 },
+      "position": { "x": -25.6, "y": 0.57, "z": 10.55 },
       "material": "metal",
       "visible": false
     },
@@ -3643,8 +3793,14 @@
       "visible": false
     },
     {
-      "size": { "x": 2.62, "y": 2.05, "z": 0.719 },
-      "position": { "x": -16.6, "y": 1.025, "z": 12.59 },
+      "size": { "x": 2.6, "y": 2.05, "z": 0.3 },
+      "position": { "x": -16.6, "y": 1.025, "z": 12.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.4, "y": 2.05, "z": 0.4 },
+      "position": { "x": -16.6, "y": 1.025, "z": 12.5 },
       "material": "metal",
       "visible": false
     },
