@@ -34,7 +34,9 @@ const EXACT_GRIDS = [
 /** Modele z drobną rzeźbą, której siatka 15 cm już nie oddaje: gęstsze zaokrąglenie mimo liczby trójkątów. */
 const FINE_GRIDS = {
   run30_fountain: 15,
-  run31_core: 15,
+  run31_core: 5,
+  run31_kerb: 8,
+  run31_roof: 8,
   run31_basin: 15,
   run31_ring_a: 10,
   run31_ring_b: 10,

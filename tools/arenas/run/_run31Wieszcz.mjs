@@ -1256,7 +1256,7 @@ function pit(k, m) {
     reflectBox: { min: vec(-8, LOW, -7), max: vec(8, 10, 9) },
   });
   for (const [x, z, yaw, model] of [
-    [-6.4, 7.6, 0.8, 'run31_pump'],
+    [-5.7, 6.9, 0.8, 'run31_pump'],
     [6.4, -5.6, 0.75, 'run31_pump'],
     [6.3, 7.7, -0.8, 'run31_crate'],
     [-6.6, -5.6, 0.7, 'run31_crate'],
@@ -1441,7 +1441,7 @@ function yard(k, m) {
     box(k, (a + b) / 2, h + 0.12, -27.9, b - a, 0.24, 4.3, GRAPH, still);
     if (!y0) box(k, (a + b) / 2, 0.4, -25.97, b - a, 0.8, 0.1, CONC, still);
   }
-  m.edge('x', -26.15, -28, 28, 6, SKY);
+  m.edge('x', -25.6, -28, 28, 6, SKY);
   m.edge('x', -14.1, -28.15, 16, TOP - 0.05, SKY);
   for (const s of [-1, 1]) {
     k.solid(
