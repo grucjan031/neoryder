@@ -256,6 +256,24 @@ const overhaulTextures = [
   'run31_lino',
   'run31_ceiling',
   'run31_deck',
+  'run33_floor',
+  'run33_wall_hall',
+  'run33_wall_flood',
+  'run33_wall_storm',
+  'run33_wall_daily',
+  'run33_wall_robot',
+  'run33_wall_planet',
+  'run33_wall_legend',
+  'run33_wall_white',
+  'run33_wall_shop',
+  'run33_ceiling',
+  'run33_parquet',
+  'run33_cloth',
+  'run33_depth',
+  'run33_stars',
+  'run33_parade',
+  'run33_confetti',
+  'run33_garden',
 ] as const;
 const overhaulKinds = [
   ...overhaulTextures,
@@ -312,6 +330,10 @@ const overhaulKinds = [
   'run31_plum',
   'run31_ochre',
   'run31_royal',
+  'run33_porcelain',
+  'run33_night',
+  'run33_sand',
+  'run33_moss',
 ] as const;
 
 const marketKinds = [

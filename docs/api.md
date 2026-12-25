@@ -3046,7 +3046,7 @@ Snapshot wroga udostępnia widokowi tryb ruchu `chimeraMode` (skradanie, sprint,
 | `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę; `shoreM` (nieregularny brzeg), `reflectBox: {min,max}` (odbicia wnętrza), `tint: #rrggbb` (barwa podświetlonej wody w niecce, siła `tuning.setPieces.waterTintGlow`; bez niej tafla jest prawie czarna), `round` (tafla eliptyczna wpisana w `size`) |
 | `fusionReactor` | `position` na środku podstawy | opcjonalne `yaw` i `scale` |
 | `shuttle` | `position` i `to`: końce szyny | `model`, `periodS` (tam i z powrotem), opcjonalne `yaw`, `scale`, `holdShare`, `stops`, `phase`; ruchoma bryła pocisków (`src/world/shuttles.ts`), wyłączana przez `blocksBullets: false` |
-| `voiceScreen` | `position` w środku ekranu, `size: {w,h}` (proporcje 3,2 : 1) | opcjonalne `yaw`, przód +Z; tekst z `src/data/ui/modelVoice.pl.json` |
+| `voiceScreen` | `position` w środku ekranu, `size: {w,h}` (proporcje 3,2 : 1) | opcjonalne `yaw`, przód +Z; `speaker`: `wieszcz` (domyślnie, tekst z `src/data/ui/modelVoice.pl.json`) albo `guide` (przewodnik audio muzeum, `museumGuide.pl.json`, wygląd tabliczki); jeden głos na mapę |
 
 Blok kryjówki przyjmuje `rotation: Vec3` (kąty Eulera XYZ w radianach). Obrót działa wokół środka bloku na model, bryłę zastępczą i kolizję. Starsze `yaw` to dodatkowy obrót samego modelu wokół lokalnej osi Y. Znacznik `ceiling` przypisuje geometrię do grupy audytu `room-ceilings`. Poza poziomem wejścia pozycje i trasy stojących NPC wymagają poziomej podpory `walkable: true`.
 

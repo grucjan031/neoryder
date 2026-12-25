@@ -7769,5 +7769,645 @@
     "subject": "Hologram: oczy Wieszcza",
     "prompt": "Proceduralne: tools/textures/run31.py",
     "set": "run31"
+  },
+  {
+    "id": "run33_floor",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Lastryko atrium z mosiężnymi fugami",
+    "subject": "Lastryko atrium z mosiężnymi fugami",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_hall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana atrium z kanelurami",
+    "subject": "Ściana atrium z kanelurami",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_flood",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana z linią wody i datami powodzi",
+    "subject": "Ściana z linią wody i datami powodzi",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_storm",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana sali Burza w szklance",
+    "subject": "Ściana sali Burza w szklance",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_daily",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana z fryzem codziennych rzeczy",
+    "subject": "Ściana z fryzem codziennych rzeczy",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_robot",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana galerii robotów",
+    "subject": "Ściana galerii robotów",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_planet",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana planetarium",
+    "subject": "Ściana planetarium",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_legend",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana Gabinetu Bajek z wycinanką",
+    "subject": "Ściana Gabinetu Bajek z wycinanką",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_white",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana wystawy w montażu",
+    "subject": "Ściana wystawy w montażu",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_shop",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana sklepu w pasy",
+    "subject": "Ściana sklepu w pasy",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_ceiling",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit galerii z lameli",
+    "subject": "Sufit galerii z lameli",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_parquet",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Parkiet w jodełkę",
+    "subject": "Parkiet w jodełkę",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_cloth",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Obrus w kratę",
+    "subject": "Obrus w kratę",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_depth",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Posadzka: mapa głębokości",
+    "subject": "Posadzka: mapa głębokości",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_stars",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Wykładzina planetarium",
+    "subject": "Wykładzina planetarium",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_parade",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Posadzka galerii robotów",
+    "subject": "Posadzka galerii robotów",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_confetti",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Lastryko sklepu",
+    "subject": "Lastryko sklepu",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_garden",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Płyty ogrodu z mchem",
+    "subject": "Płyty ogrodu z mchem",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_muzeum",
+    "category": "signs",
+    "width": 2048,
+    "height": 512,
+    "description": "Neon Muzeum Dobrej Pamięci",
+    "subject": "Neon Muzeum Dobrej Pamięci",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_dolne",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: DZIELNICE DOLNE",
+    "subject": "Neon: DZIELNICE DOLNE",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_burza",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: BURZA W SZKLANCE",
+    "subject": "Neon: BURZA W SZKLANCE",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_zycie",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: ŻYCIE CODZIENNE",
+    "subject": "Neon: ŻYCIE CODZIENNE",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_roboty",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: ROBOTY",
+    "subject": "Neon: ROBOTY",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_niebo",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: NIEBO",
+    "subject": "Neon: NIEBO",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_ogrod",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: OGRÓD",
+    "subject": "Neon: OGRÓD",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_bajki",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: GABINET BAJEK",
+    "subject": "Neon: GABINET BAJEK",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_sklep",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: SKLEP",
+    "subject": "Neon: SKLEP",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_zaplecze",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: TU NIC NIE MA",
+    "subject": "Neon: TU NIC NIE MA",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_prezes",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: PREZES",
+    "subject": "Neon: PREZES",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_sign_kasa",
+    "category": "signs",
+    "width": 1024,
+    "height": 320,
+    "description": "Neon: KASA",
+    "subject": "Neon: KASA",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_medalion",
+    "category": "decals",
+    "width": 2048,
+    "height": 2048,
+    "description": "Medalion osi czasu w posadzce atrium",
+    "subject": "Medalion osi czasu w posadzce atrium",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "screen_run33",
+    "category": "screens",
+    "width": 2048,
+    "height": 1024,
+    "description": "Ekrany muzeum",
+    "subject": "Ekrany muzeum",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "label_run33",
+    "category": "labels",
+    "width": 2048,
+    "height": 2048,
+    "description": "Tabliczki eksponatów",
+    "subject": "Tabliczki eksponatów",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "label_run33_goods",
+    "category": "labels",
+    "width": 2048,
+    "height": 2048,
+    "description": "Banery, skrzynie i pamiątki muzeum",
+    "subject": "Banery, skrzynie i pamiątki muzeum",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_hall",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Atrium Żurawia",
+    "subject": "Tekst sali: Atrium Żurawia",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_flood",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Dzielnice Dolne",
+    "subject": "Tekst sali: Dzielnice Dolne",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_storm",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Burza W Szklance",
+    "subject": "Tekst sali: Burza W Szklance",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_daily",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Życie Codzienne",
+    "subject": "Tekst sali: Życie Codzienne",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_robots",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Galeria Robotów",
+    "subject": "Tekst sali: Galeria Robotów",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_planet",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Niebo Sprzed Smogu",
+    "subject": "Tekst sali: Niebo Sprzed Smogu",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_garden",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Ogród Ostatnich Roślin",
+    "subject": "Tekst sali: Ogród Ostatnich Roślin",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_tales",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Gabinet Bajek",
+    "subject": "Tekst sali: Gabinet Bajek",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_intro_temp",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tekst sali: Wystawa W Montażu",
+    "subject": "Tekst sali: Wystawa W Montażu",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_rules",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Regulamin muzeum",
+    "subject": "Regulamin muzeum",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_exit",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Wyjście tylko przez sklep",
+    "subject": "Wyjście tylko przez sklep",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_plan",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Plan muzeum",
+    "subject": "Plan muzeum",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_frieze",
+    "category": "posters",
+    "width": 2048,
+    "height": 512,
+    "description": "Fryz: historia Dzielnic Dolnych",
+    "subject": "Fryz: historia Dzielnic Dolnych",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_map_r",
+    "category": "posters",
+    "width": 1024,
+    "height": 768,
+    "description": "Mapa poszukiwań rezonantów",
+    "subject": "Mapa poszukiwań rezonantów",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_photos",
+    "category": "posters",
+    "width": 2048,
+    "height": 768,
+    "description": "Retusz fotografii",
+    "subject": "Retusz fotografii",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_deliveries",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Lista dostaw",
+    "subject": "Lista dostaw",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_flood",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: nocna ulica pod wodą",
+    "subject": "Obraz: nocna ulica pod wodą",
+    "prompt": "ComfyUI SDXL: flooded narrow city street at night between tall tenement houses, small wooden boats with lanterns, amber windows reflected in black water, neon glow above the roofs, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_dance",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: taniec nad powodzią",
+    "subject": "Obraz: taniec nad powodzią",
+    "prompt": "ComfyUI SDXL: cheerful crowd dancing on tenement rooftops above a flooded city, lanterns, confetti, heroic optimistic mural, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_chair",
+    "category": "posters",
+    "width": 672,
+    "height": 896,
+    "description": "Portret Prezesa",
+    "subject": "Portret Prezesa",
+    "prompt": "ComfyUI SDXL: portrait of a stern elderly corporate chairman in a dark navy suit, seated, hand on a small model of a harbour crane, dark background, golden light, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_cranes",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: żurawie w naturze",
+    "subject": "Obraz: żurawie w naturze",
+    "prompt": "ComfyUI SDXL: prehistoric swamp at dawn, herd of gigantic harbour cranes standing in water like long legged birds, lattice necks, reeds, mist, paleoart, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_wander",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Drzeworyt: wędrowiec i kamienie",
+    "subject": "Drzeworyt: wędrowiec i kamienie",
+    "prompt": "ComfyUI SDXL: hooded wanderer raising glowing violet hands, round stones floating around, tiny village with fences behind, crescent moon, old folk woodcut print, bold black carved lines, flat colours: cream paper, amber, deep violet, simple shapes",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_cradle",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Drzeworyt: bajka przy piecu",
+    "subject": "Drzeworyt: bajka przy piecu",
+    "prompt": "ComfyUI SDXL: grandmother telling a story to three children by a stove, giant shadow of a hooded figure on the wall, old folk woodcut print, bold black carved lines, flat colours: cream paper, amber, deep violet, simple shapes",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_bell",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Drzeworyt: góra i kręgi dźwięku",
+    "subject": "Drzeworyt: góra i kręgi dźwięku",
+    "prompt": "ComfyUI SDXL: mountain, hooded figure standing on top, sky full of concentric rings of sound, frightened geese flying away, old folk woodcut print, bold black carved lines, flat colours: cream paper, amber, deep violet, simple shapes",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_teastorm",
+    "category": "posters",
+    "width": 768,
+    "height": 768,
+    "description": "Obraz: statek w szklance",
+    "subject": "Obraz: statek w szklance",
+    "prompt": "ComfyUI SDXL: small sailing ship in a violent storm inside a giant glass of tea, lightning, wave crashing over the rim, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_cook",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Reklama robota kuchennego",
+    "subject": "Reklama robota kuchennego",
+    "prompt": "ComfyUI SDXL: cheerful round retro kitchen robot with an apron and a ladle standing by a steaming pot, retro futuristic advertisement illustration, flat colours, amber, cream, navy, olive green",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_moon",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: Księżyc w leasingu",
+    "subject": "Obraz: Księżyc w leasingu",
+    "prompt": "ComfyUI SDXL: full moon covered with glowing amber city lights and roads, low over dark skyscrapers, starless violet sky, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_dandelion",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Tablica botaniczna: mlecz",
+    "subject": "Tablica botaniczna: mlecz",
+    "prompt": "ComfyUI SDXL: single common dandelion with root, leaves, yellow flower and a white seed head, nineteenth century natural history plate, fine ink engraving with watercolour, cream paper background, centered specimen",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_nettle",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Tablica botaniczna: pokrzywa",
+    "subject": "Tablica botaniczna: pokrzywa",
+    "prompt": "ComfyUI SDXL: stinging nettle and grass tuft with roots, small beetle, nineteenth century natural history plate, fine ink engraving with watercolour, cream paper background, centered specimen",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_cave",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Malowidło: rodzina przy telewizorze",
+    "subject": "Malowidło: rodzina przy telewizorze",
+    "prompt": "ComfyUI SDXL: prehistoric cave painting on rough sandstone, family of simple stick figures kneeling in front of a glowing television set, hand prints, ochre, black and cream pigments",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_sock",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Obraz: ołtarz skarpet",
+    "subject": "Obraz: ołtarz skarpet",
+    "prompt": "ComfyUI SDXL: washing machine as an altar with candles, single socks hanging on a line above it, dark chapel, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
   }
 ]

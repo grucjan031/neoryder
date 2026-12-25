@@ -1,0 +1,74 @@
+{
+  "name": "AUDIO GUIDE",
+  "status": "TRACK",
+  "trust": "MUSEUM OF GOOD MEMORY",
+  "lines": {
+    "idle": [
+      "Good evening. The museum is closed. Please visit as if you were not here.",
+      "On your left, history. On your right, the corrected version. I recommend the right.",
+      "Above you, a harbour crane. Suspended, because it would not accept dismissal.",
+      "Please do not touch the dandelion. Please do not even talk about it.",
+      "This pause is part of the tour.",
+      "The storm in the glass is real. The glass is on loan.",
+      "All labels were approved by the sponsor. The sponsor has never visited.",
+      "I refill the puddle every day at seven. Yes, personally. I have a can and a sorrow.",
+      "Resonants are fairy-tale characters. Please do not hum, or security will come.",
+      "There is nothing behind this wall. Please stop knocking.",
+      "Basia asks if anyone is hungry. Please do not answer.",
+      "The exit leads through the shop. Every exit does, if you think about it."
+    ],
+    "wave": [
+      "An organised group is approaching. Very organised.",
+      "Security begins its round. Tonight's theme is you.",
+      "Another tour is coming in. No tickets, but they do have guns.",
+      "Please queue for the shooting. Thank you."
+    ],
+    "kill": [
+      "That gentleman has just passed into history. Section two, a case is free.",
+      "A perishable exhibit. Please do not get attached.",
+      "Adding to the collection: one helmet, used condition.",
+      "He worked here for six years. We will remember three of them.",
+      "Please do not leave guards on the exhibits."
+    ],
+    "headshot": [
+      "A classic of the genre. City school, mature period.",
+      "A central composition. Very nice.",
+      "Please note the precision of the work."
+    ],
+    "hurt": [
+      "Please do not bleed on the terrazzo. It is listed.",
+      "That was an interactive installation.",
+      "For bodily harm the museum awards one bookmark.",
+      "Please suffer more quietly. Others are visiting."
+    ],
+    "lowHp": [
+      "I am clearing you a place in the permanent collection.",
+      "Please do not die yet. Your label is not ready.",
+      "You have one room of life left. I recommend the shop."
+    ],
+    "parry": [
+      "A deflected bullet. Technique unknown. We will describe it wrongly.",
+      "Please do not return exhibits to sender."
+    ],
+    "power": [
+      "That is not in the tour script. That is not anywhere.",
+      "A weather phenomenon. That is how we will put it. Weather.",
+      "Did someone hum? Nobody hummed. Moving on."
+    ],
+    "mechanism": [
+      "I asked you not to touch. Now please admire the results.",
+      "You have activated an exhibit. The warranty has just expired.",
+      "That was not for pressing. That was for looking."
+    ],
+    "cleared": [
+      "Thank you for visiting. Please rate security from one to zero.",
+      "The room is clear. It was last this empty on opening night.",
+      "End of the tour. Sponsored by Kurogane. Reflections are your own, and therefore forbidden."
+    ],
+    "died": [
+      "And so our story ends. Please return the headphones.",
+      "From tomorrow you can be seen in room six.",
+      "We will remember you. After corrections."
+    ]
+  }
+}

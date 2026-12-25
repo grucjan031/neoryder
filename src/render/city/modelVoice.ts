@@ -1,9 +1,17 @@
 import type { EntityId, EventBus } from '../../core/events';
 import { Rng } from '../../core/rng';
 import { tuning } from '../../core/tuning';
-import texts from '../../data/ui/modelVoice.pl.json';
+import guide from '../../data/ui/museumGuide.pl.json';
+import wieszcz from '../../data/ui/modelVoice.pl.json';
 
-export type VoiceTopic = keyof typeof texts.lines;
+export type VoiceTopic = keyof typeof wieszcz.lines;
+
+/** Kto mówi z ekranów mapy: model językowy (run31) albo przewodnik audio muzeum (run33). */
+export const VOICE_TEXTS = { wieszcz, guide } satisfies Record<
+  string,
+  Omit<typeof wieszcz, 'lines'> & { lines: Record<VoiceTopic, string[]> }
+>;
+export type VoiceSpeaker = keyof typeof VOICE_TEXTS;
 
 /** Waga tematu: wyższy przerywa niższy, równe i niższe czekają na koniec zdania. */
 const WEIGHT: Record<VoiceTopic, number> = {
@@ -34,13 +42,18 @@ export class ModelVoice {
   shown = 0;
   /** Zmienia się przy każdej zmianie obrazu. */
   revision = 0;
+  /** Liczba rozpoczętych zdań. */
+  spoken = 0;
   private topic: VoiceTopic = 'idle';
   private next: VoiceTopic | null = null;
   private timeS = 0;
   private readonly rng: Rng;
   private readonly used = new Map<VoiceTopic, number[]>();
 
-  constructor(seed: string) {
+  constructor(
+    seed: string,
+    private readonly speaker: VoiceSpeaker = 'wieszcz',
+  ) {
     this.rng = new Rng(seed);
     this.start('idle');
   }
@@ -84,7 +97,7 @@ export class ModelVoice {
   }
 
   private start(topic: VoiceTopic): void {
-    const lines = texts.lines[topic];
+    const lines: readonly string[] = VOICE_TEXTS[this.speaker].lines[topic];
     const used = this.used.get(topic) ?? [];
     const free = lines.map((_, i) => i).filter((i) => !used.includes(i));
     const index = this.rng.pick(free);
@@ -95,6 +108,7 @@ export class ModelVoice {
     this.tokens = tokenize(lines[index]!);
     this.shown = 0;
     this.timeS = 0;
+    this.spoken++;
     this.revision++;
   }
 }
