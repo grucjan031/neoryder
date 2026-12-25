@@ -1011,7 +1011,7 @@ export class HubScene implements Scene {
     if (tier <= (this.meta.state.hubRecords?.[RESPECT_RECORD] ?? 0))
       return null;
     this.meta.setHubRecord(RESPECT_RECORD, tier);
-    this.storeMeta('Zapis progu poważania');
+    this.storeMeta('respect');
     const { title, caption } = hubRespect.tiers[tier]!;
     return { clock: title, caption };
   }
@@ -1019,7 +1019,9 @@ export class HubScene implements Scene {
   private storeMeta(what: string): void {
     if (!this.metaStore) return;
     this.lastSave = saveMetaManager(this.metaStore, this.meta);
-    this.lastSave.catch((error: unknown) => console.error(what, error));
+    this.lastSave.catch((error: unknown) =>
+      console.error('Zapis rekordu kryjówki', what, error),
+    );
   }
 
   /** Zapamiętuje usłyszane wspomnienie mentora i kwestię o graczu, żeby nie wracały jako nowe. */
@@ -1033,7 +1035,7 @@ export class HubScene implements Scene {
         : [respectRecord(id), own?.text === line ? own.tier + 1 : null];
     if (value === null || value <= (records[key] ?? 0)) return;
     this.meta.setHubRecord(key, value);
-    this.storeMeta('Zapis rozmowy');
+    this.storeMeta('talk');
   }
 
   /** Raport po dłuższej nieobecności, krótki komunikat po samej wyprawie. */
