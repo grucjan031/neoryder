@@ -215,7 +215,7 @@ try {
     const worker = async () => {
       if (!queue.length) return;
       const page = await open(
-        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}${process.env.SHOT_SHIFT ? `&shift=${process.env.SHOT_SHIFT}` : ''}${UPGRADES ? `&upgrades=${UPGRADES}` : ''}`,
+        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}${process.env.SHOT_SHIFT ? `&shift=${process.env.SHOT_SHIFT}` : ''}${process.env.SHOT_STRENGTH ? `&strength=${process.env.SHOT_STRENGTH}` : ''}${UPGRADES ? `&upgrades=${UPGRADES}` : ''}`,
       );
       await page.waitForFunction(() => window.__neoryder?.command);
       await page.waitForTimeout(SETTLE_MS.load);

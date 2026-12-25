@@ -57,7 +57,7 @@ def halszka():
 
 
 @who
-def korba():
+def dyszel():
     h = Head("b5876d", w=1.08, jaw=1.16, nose=1.15, nosew=1.35, brow=1.3, cheek=1.4, age=.5)
     h.face("5b6a58", "6a3a1c", open_=.27, browang=-.1, browt=1.5, mouth=.022, smile=.35, bags=.5)
     h.shell("6a3a1c", HL_M, .009, 34, top=.21)
@@ -84,7 +84,7 @@ def lipa():
 
 
 @who
-def sroka():
+def pliszka():
     h = Head("c29a82", w=.92, jaw=.86, nose=.85, nosew=.95, cheek=1.2, brow=.5, eye=1.12)
     h.face("3f5a4a", "1a1618", open_=.40, browang=-.15, browy=.155, browt=.8, mouth=.020, smile=.75, lipc="7a4a40", lashes=.0016)
     h.shell("1a1618", HL_M, .012, 14, .5)
@@ -187,7 +187,7 @@ def wrobel():
 
 
 @who
-def jaskolka():
+def kania():
     h = Head("7f5a46", w=.94, jaw=.9, nose=1.0, nosew=1.0, cheek=1.3, brow=.8, lip=1.2)
     h.face("3a2c20", "120f10", open_=.28, browang=-.3, browt=1., mouth=.020, smile=.1, lipc="5a342e", lashes=.0018)
     h.shell("15121a", HL_LOW, .011, 44, .25)
@@ -381,10 +381,10 @@ def armband(d, col, side=1):
 
 
 for _id in list(WHO):
-    if _id.startswith("tlum") or _id in ("halszka", "korba", "lipa", "sroka", "bednarz", "malwa", "zubr", "kminek", "heban", "zdzisia", "wrobel", "jaskolka"):
+    if _id.startswith("tlum") or _id in ("halszka", "dyszel", "lipa", "pliszka", "bednarz", "malwa", "zubr", "kminek", "heban", "zdzisia", "wrobel", "kania"):
         WEAR[_id] = lambda d: (stitches(d), badge(d) if CUR not in ("tlum09", "tlum14", "zdzisia", "lipa") else None)
 
-BARE.update({"korba": {-1: .40, 1: .40}, "kminek": {-1: .40, 1: .40}, "zubr": {-1: .30, 1: .30}, "bednarz": {-1: .38, 1: .38}, "tlum07": {-1: .32, 1: .32}, "tlum11": {-1: .44, 1: .44}, "heban": {-1: .42, 1: .42}, "tlum04": {-1: .44, 1: .44}})
+BARE.update({"dyszel": {-1: .40, 1: .40}, "kminek": {-1: .40, 1: .40}, "zubr": {-1: .30, 1: .30}, "bednarz": {-1: .38, 1: .38}, "tlum07": {-1: .32, 1: .32}, "tlum11": {-1: .44, 1: .44}, "heban": {-1: .42, 1: .42}, "tlum04": {-1: .44, 1: .44}})
 
 
 def sleeves(d, x, mat=None):
@@ -400,7 +400,7 @@ def g_halszka(d):
 
 
 @garb
-def g_korba(d):
+def g_dyszel(d):
     sleeves(d, .40, "c_5a6452")
     skirt(d, "c_6a4526", 1.10, .52, .02, slit=pi*.60, rows=6, cols=18, folds=2, off=.022)
     pauldron(d, -1, "c_6d5a42", 3, .14, .36)
@@ -419,7 +419,7 @@ def g_lipa(d):
 
 
 @garb
-def g_sroka(d):
+def g_pliszka(d):
     mantle(d, "c_c9a04a", drop=.09, reach=.18, off=.018, flare=.014, back=.16, rows=5, collar=("c_9a7a30", .020))
     for sx in (-1, 1):
         bands_(d, sx, (.32, .36), .016, "c_d8d0a0", .012)
@@ -482,7 +482,7 @@ def g_wrobel(d):
 
 
 @garb
-def g_jaskolka(d):
+def g_kania(d):
     skirt(d, d.col, 1.0, .32, .06, slit=.28, folds=6, bands={7: "c_c9a05a"})
     mantle(d, "c_3d5a9a", drop=.15, reach=.30, off=.018, flare=.014, back=.24, a0=.35, a1=tau-.35, rows=6, bands={5: "c_c9a05a"}, collar=("c_2c4274", .020))
 

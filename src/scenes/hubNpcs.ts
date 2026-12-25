@@ -59,7 +59,6 @@ import {
   attachWear,
   KEEP_HUE_GLSL,
   keepHue,
-  RESIDENT_IDS,
   showDetail,
   loadResidents,
   subdivided,
@@ -554,9 +553,7 @@ export class HubNpcs {
     const [template, clips, residents] = await Promise.all([
       loadBody(),
       loadClips(),
-      this.views.some(({ def }) => RESIDENT_IDS.has(def.id))
-        ? loadResidents()
-        : null,
+      loadResidents(this.views.map(({ def }) => def.id)),
       this.loadRifles(),
     ]);
     if (this.disposed || !template) return;

@@ -869,7 +869,7 @@ function headquarters(L) {
 function hospital(L) {
   const r = HOSPITAL;
   for (const x of [-31.6, -28.8, -26, -23.2])
-    furn(L, 'kz_clinic_bed', x, 0, r.z0 + 1.25, 0);
+    furn(L, 'kz_clinic_bed', x, 0, r.z0 + 1.25, 0, { h: 0.55 });
   for (const x of [-30.2, -27.4, -24.6])
     furn(L, 'kz_clinic_curtain', x, 0, r.z0 + 1.3, Q, { solid: false });
   for (const x of [-26, -23.2]) furn(L, 'met_field_cot', x, 0, r.z1 - 0.7, 0);
@@ -879,7 +879,7 @@ function hospital(L) {
   furn(L, 'kz_clinic_sink', -21.5, 0, 31.6, -Q);
   furn(L, 'brk_med_cabinet', -21.4, 0, 33.9, -Q);
   furn(L, 'kz_clinic_desk', -31.2, 0, r.z1 - 0.65, PI);
-  furn(L, 'kz_clinic_gurney', -32.6, 0, 31.2, 0);
+  furn(L, 'kz_clinic_gurney', -32.6, 0, 31.2, 0, { h: 0.85 });
   panel(L, 'poster', 'dol_triage', -29, 1.9, r.z1 - 0.03, 1.1, 1.65, PI, {
     glow: 0.4,
   });

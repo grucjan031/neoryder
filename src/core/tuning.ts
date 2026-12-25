@@ -3371,6 +3371,30 @@ export const tuning = {
     builtRemarkRadiusM: 12,
     guardGreetM: 2.6,
     guardGreetPauseS: 25,
+    /**
+     * Tłum Kamiennej Dolnej: z ilu metrów patrzy na gracza, z ilu odpowiada, skręt tułowia (rad), odstępy
+     * idących (m) i połowa szerokości pasa, w którym ustępują; tempo zwrotu (rad/s). Zza drzwi nie wychodzi
+     * graczowi bliżej niż `crowdDoorM`.
+     */
+    crowdLookM: 3.2,
+    crowdTalkM: 2.4,
+    crowdTurnMaxRad: 0.9,
+    crowdYieldM: 1.15,
+    crowdGapM: 1.1,
+    crowdLaneHalfM: 0.62,
+    crowdDoorM: 2.2,
+    crowdWalkTurnRadS: 5,
+    /** Rzucane w przejściu słowo tłumu: przerwa (s). Komunikaty z megafonu: przerwa od–do (s). */
+    crowdBarkPauseS: 14,
+    crowdMegaphoneS: [50, 90],
+    /** Obraz tłumu: klatki wypalonych póz na sekundę, przejście między pozami (s), progi szczegółu (m). */
+    crowdBakeFps: 15,
+    crowdFadeS: 0.25,
+    crowdNearM: 8,
+    crowdMidM: 24,
+    crowdLodMarginM: 1,
+    /** Oczko siatki, do którego zlepia się postać na dystans (m). */
+    crowdLowCellM: 0.045,
     /** Ilu mieszkańców rzuci w przejściu słowo o graczu w czasie jednej wizyty. */
     respectGreetsPerVisit: 5,
     /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */

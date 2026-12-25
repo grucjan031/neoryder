@@ -175,6 +175,7 @@ import {
   npcHeight,
 } from '../world/hubNpcs';
 import type { NpcLine, NpcTexts } from '../world/hubNpcs';
+import { hubCrowd } from '../world/hubCrowd';
 import {
   HubStations,
   lookDirection,
@@ -182,6 +183,7 @@ import {
 } from '../world/hubStations';
 import type { HubTarget } from '../world/hubStations';
 import { HUB_BATCH_CELL_M, HubDecor, LONG_ROOM_BATCH } from './hubDecor';
+import { CROWD_TARGET, HubCrowdLife } from './hubCrowdLife';
 import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
 import { format } from '../core/i18n';
@@ -392,6 +394,9 @@ export class HubScene implements Scene {
   private chatter!: HubChatter;
   private powerDip!: HubPowerDip;
   private roomView: HubRoomView | null = null;
+  /** Tłum Kamiennej Dolnej i stan osobowy ruchu, od którego zależy jego liczebność. */
+  private crowd: HubCrowdLife | null = null;
+  private headcount = 0;
   private nightTrain: HubNightTrain | null = null;
   private nightTrainView: HubNightTrainView | null = null;
   private ferry: HubFerry | null = null;
@@ -806,7 +811,8 @@ export class HubScene implements Scene {
       ctx.bus,
     );
     this.dipRng = ctx.rng.fork('hub-power-dip-comment');
-    if (this.loadModels) await this.npcs?.load();
+    if (this.loadModels)
+      await Promise.all([this.npcs?.load(), this.crowd?.load()]);
     if (this.disposed) return;
 
     this.playerId = this.entities.create('player', 'player');
@@ -1092,8 +1098,17 @@ export class HubScene implements Scene {
         earned: this.meta.state.hideout?.earned ?? 0,
       };
     }
-    this.layout = applyHubExpansion(this.layout, state);
     this.level = hideoutLevel(state);
+    const strength = this.ctx.commands ? this.params.get('strength') : null;
+    this.headcount =
+      strength === null
+        ? HubCrowdLife.headcountFor({
+            playerLevel: this.meta.level,
+            hideoutLevel: this.level,
+            missions: this.campaignCompleted().size,
+          })
+        : Math.max(0, Number(strength) || 0);
+    this.layout = applyHubExpansion(this.layout, state, this.headcount);
     const built = this.params.get('built');
     const view = built === null ? undefined : hubExpansion.reveal[built];
     if (
@@ -1341,6 +1356,16 @@ export class HubScene implements Scene {
     }));
     this.npcs = new HubNpcs(this.npcStates, this.ctx.tuning);
     this.root.add(this.npcs.root);
+    if (this.layout.id !== hubCrowd.layoutId) return;
+    this.crowd = new HubCrowdLife(
+      this.rapier,
+      this.world,
+      this.headcount,
+      this.ctx.rng.fork('hub-crowd'),
+      this.ctx.tuning.hub,
+      (line) => this.chatter.say(line),
+    );
+    this.root.add(this.crowd.root);
   }
 
   /** Postęp drobnych spraw: zapis meta albo w debugu `?favors=all|id:krok,…` (bez zapisu). */
@@ -1617,9 +1642,10 @@ export class HubScene implements Scene {
     // Przesłania wyłącznie wysoka geometria (ściany, filary), nie lady, stoły i ławki.
     const occluder = (collider: { handle: number }): boolean =>
       (this.blockTops.get(collider.handle) ?? -Infinity) > t.losOccluderMinTopM;
+    const passerBy = this.crowd?.target();
     const target = selectHubTarget(
       this.layout.stations,
-      this.npcTargets,
+      passerBy ? [...this.npcTargets, passerBy] : this.npcTargets,
       eye,
       state.yaw,
       state.pitch,
@@ -2528,6 +2554,16 @@ export class HubScene implements Scene {
             state.position.y + npcHeight(state.def),
       );
     this.stepKidsCat(dt, player);
+    this.crowd?.step(
+      dt,
+      player,
+      this.previous.height / 2,
+      this.npcStates.map(({ position }) => position),
+      this.stations.opened === null &&
+        this.talk === null &&
+        this.chatter.line === null &&
+        this.chatter.activeId === null,
+    );
     for (const entry of this.npcBodies) {
       entry.translation.x = entry.state.position.x;
       entry.translation.y = entry.state.position.y + entry.height / 2;
@@ -2590,6 +2626,7 @@ export class HubScene implements Scene {
       if (target.kind === 'station') this.stations.open(target.id);
       else if (target.kind === 'prop') this.useProp(target.id);
       else if (target.kind === 'cat') this.startCutaway('cat');
+      else if (target.id === CROWD_TARGET) this.crowd?.talk();
       else this.talkTo(target.id);
     }
     if (
@@ -2715,8 +2752,10 @@ export class HubScene implements Scene {
       );
     } else if (target?.kind === 'npc') {
       const name =
-        this.npcTexts.npcs.find(({ id }) => id === target.id)?.name ??
-        target.id;
+        target.id === CROWD_TARGET
+          ? this.crowd?.targetName
+          : (this.npcTexts.npcs.find(({ id }) => id === target.id)?.name ??
+            target.id);
       // Podczas rozmowy dymek zajmuje miejsce podpowiedzi (E dalej daje następną kwestię).
       this.prompt?.update(
         this.npcTexts.talkPrompt,
@@ -2821,6 +2860,7 @@ export class HubScene implements Scene {
       this.musician.songS = songS;
       this.musician.singing = songS !== null && isHumming(this.hums, songS);
     }
+    this.crowd?.render(alpha, frameDt);
     this.npcs?.render(
       alpha,
       frameDt,
@@ -2929,6 +2969,7 @@ export class HubScene implements Scene {
     camera.updateMatrixWorld();
     this.roomView?.cull(camera);
     this.npcs?.cull(camera, (point) => this.roomView?.hides(point) ?? false);
+    this.crowd?.cull(camera, (point) => this.roomView?.hides(point) ?? false);
     this.soundscape?.render(alpha, this.stations.opened !== null);
     this.dressing?.render(frameDt, camera);
     const velocity = playerState.velocity;
@@ -3025,6 +3066,12 @@ export class HubScene implements Scene {
       };
     }
     switch (name) {
+      case 'hubCrowd':
+        return {
+          headcount: this.headcount,
+          people: this.crowd?.sim.people.length ?? 0,
+          visible: this.crowd?.visibleCount ?? 0,
+        };
       case 'hubNpcVisible':
         return this.npcs?.visibleCount ?? 0;
       case 'hubEvent':
@@ -3546,6 +3593,7 @@ export class HubScene implements Scene {
       this.chatterUi?.dispose();
       this.shiftUi?.dispose();
       this.npcs?.dispose();
+      this.crowd?.dispose();
       this.metaBar?.dispose();
       this.guide?.dispose();
       this.fppView?.dispose();

@@ -1,0 +1,3144 @@
+{
+  "layoutId": "hideout",
+  "casts": {
+    "halszka": {
+      "accent": "blue",
+      "look": {
+        "girth": 0.95,
+        "torso": "jacket",
+        "prop": "none",
+        "colors": { "outer": "#3f4a63", "shirt": "#8a8376", "pants": "#23272f" }
+      }
+    },
+    "dyszel": {
+      "accent": "amber",
+      "look": {
+        "girth": 1.08,
+        "torso": "apron",
+        "prop": "toolbelt",
+        "colors": { "outer": "#6a4526", "shirt": "#4c5648", "pants": "#24282d" }
+      }
+    },
+    "lipa": {
+      "accent": "green",
+      "look": {
+        "girth": 0.97,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#8d948c", "shirt": "#6b7a72", "pants": "#2a2f36" }
+      }
+    },
+    "pliszka": {
+      "accent": "amber",
+      "look": {
+        "girth": 0.9,
+        "torso": "jacket",
+        "prop": "satchel",
+        "colors": { "outer": "#8a5a22", "shirt": "#4a4e58", "pants": "#262b34" }
+      }
+    },
+    "bednarz": {
+      "accent": "amber",
+      "look": {
+        "girth": 1.04,
+        "torso": "apron",
+        "prop": "none",
+        "colors": { "outer": "#3b3f3c", "shirt": "#a0937a", "pants": "#2e2924" }
+      }
+    },
+    "malwa": {
+      "accent": "violet",
+      "look": {
+        "girth": 1,
+        "torso": "hoodie",
+        "prop": "none",
+        "colors": { "outer": "#5b4a86", "shirt": "#7c705e", "pants": "#23242e" }
+      }
+    },
+    "zubr": {
+      "accent": "green",
+      "look": {
+        "girth": 1.14,
+        "torso": "vest",
+        "prop": "pouches",
+        "colors": { "outer": "#4a5238", "shirt": "#5d594c", "pants": "#23262a" }
+      }
+    },
+    "kminek": {
+      "accent": "amber",
+      "look": {
+        "girth": 1.17,
+        "torso": "apron",
+        "prop": "none",
+        "colors": { "outer": "#a89a7c", "shirt": "#6d5a48", "pants": "#2b2c30" }
+      }
+    },
+    "heban": {
+      "accent": "amber",
+      "look": {
+        "girth": 1.02,
+        "torso": "vest",
+        "prop": "toolbelt",
+        "colors": { "outer": "#8a6a2a", "shirt": "#4d5560", "pants": "#2a2622" }
+      }
+    },
+    "zdzisia": {
+      "accent": "violet",
+      "look": {
+        "girth": 1.05,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#6c5a78", "shirt": "#8c7f69", "pants": "#2b2730" }
+      }
+    },
+    "wrobel": {
+      "accent": "blue",
+      "look": {
+        "girth": 0.93,
+        "torso": "vest",
+        "prop": "toolbelt",
+        "colors": { "outer": "#35506a", "shirt": "#7b776b", "pants": "#25282e" }
+      }
+    },
+    "kania": {
+      "accent": "blue",
+      "look": {
+        "girth": 0.95,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#314a78", "shirt": "#8b8272", "pants": "#20242e" }
+      }
+    },
+    "tlum01": {
+      "accent": "green",
+      "look": {
+        "girth": 0.98,
+        "torso": "jacket",
+        "prop": "pouches",
+        "colors": { "outer": "#4f5a44", "shirt": "#6b665a", "pants": "#25282c" }
+      }
+    },
+    "tlum02": {
+      "accent": "amber",
+      "look": {
+        "girth": 0.94,
+        "torso": "hoodie",
+        "prop": "none",
+        "colors": { "outer": "#6b5a3c", "shirt": "#555a63", "pants": "#2a2e38" }
+      }
+    },
+    "tlum03": {
+      "accent": "white",
+      "look": {
+        "girth": 1.05,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#4c4a52", "shirt": "#6a6152", "pants": "#28262a" }
+      }
+    },
+    "tlum04": {
+      "accent": "green",
+      "look": {
+        "girth": 0.97,
+        "torso": "vest",
+        "prop": "satchel",
+        "colors": { "outer": "#3f5a58", "shirt": "#7a6a54", "pants": "#272a2e" }
+      }
+    },
+    "tlum05": {
+      "accent": "green",
+      "look": {
+        "girth": 1.05,
+        "torso": "vest",
+        "prop": "pouches",
+        "colors": { "outer": "#434b3a", "shirt": "#575a50", "pants": "#22262a" }
+      }
+    },
+    "tlum06": {
+      "accent": "blue",
+      "look": {
+        "girth": 0.96,
+        "torso": "jacket",
+        "prop": "backpack",
+        "colors": { "outer": "#3c465a", "shirt": "#5f6068", "pants": "#20242c" }
+      }
+    },
+    "tlum07": {
+      "accent": "amber",
+      "look": {
+        "girth": 1.1,
+        "torso": "none",
+        "prop": "toolbelt",
+        "colors": { "outer": "#6d5236", "shirt": "#7d6a4c", "pants": "#2b2925" }
+      }
+    },
+    "tlum08": {
+      "accent": "violet",
+      "look": {
+        "girth": 1,
+        "torso": "hoodie",
+        "prop": "pouches",
+        "colors": { "outer": "#333a46", "shirt": "#4c4e54", "pants": "#1f2228" }
+      }
+    },
+    "tlum09": {
+      "accent": "amber",
+      "look": {
+        "girth": 1.06,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#5f4a3c", "shirt": "#7a6f5c", "pants": "#2c2624" }
+      }
+    },
+    "tlum10": {
+      "accent": "green",
+      "look": {
+        "girth": 0.88,
+        "torso": "hoodie",
+        "prop": "backpack",
+        "colors": { "outer": "#3f6a4c", "shirt": "#70695a", "pants": "#2b3040" }
+      }
+    },
+    "tlum11": {
+      "accent": "amber",
+      "look": {
+        "girth": 1,
+        "torso": "vest",
+        "prop": "toolbelt",
+        "colors": { "outer": "#8a7030", "shirt": "#5a564c", "pants": "#282a30" }
+      }
+    },
+    "tlum12": {
+      "accent": "violet",
+      "look": {
+        "girth": 0.93,
+        "torso": "jacket",
+        "prop": "none",
+        "colors": { "outer": "#5a4058", "shirt": "#7a7468", "pants": "#24222c" }
+      }
+    },
+    "tlum13": {
+      "accent": "green",
+      "look": {
+        "girth": 0.94,
+        "torso": "coat",
+        "prop": "satchel",
+        "colors": { "outer": "#9aa098", "shirt": "#7a8a84", "pants": "#2e333a" }
+      }
+    },
+    "tlum14": {
+      "accent": "amber",
+      "look": {
+        "girth": 0.95,
+        "torso": "hoodie",
+        "prop": "none",
+        "colors": { "outer": "#7a5a34", "shirt": "#857a66", "pants": "#2e3442" }
+      }
+    },
+    "tlum15": {
+      "accent": "blue",
+      "look": {
+        "girth": 0.98,
+        "torso": "jacket",
+        "prop": "none",
+        "colors": { "outer": "#38567a", "shirt": "#7d7360", "pants": "#2c2a2e" }
+      }
+    },
+    "tlum16": {
+      "accent": "white",
+      "look": {
+        "girth": 0.99,
+        "torso": "coat",
+        "prop": "none",
+        "colors": { "outer": "#565040", "shirt": "#7f7460", "pants": "#2a2826" }
+      }
+    }
+  },
+  "figures": [
+    {
+      "cast": "tlum07",
+      "scale": 0.95,
+      "tint": "#ffffff",
+      "x": -55.2,
+      "y": -4.8,
+      "z": 11.95,
+      "yaw": 0,
+      "clip": "work",
+      "group": "kitchen",
+      "from": 0
+    },
+    {
+      "cast": "tlum13",
+      "scale": 0.99,
+      "tint": "#d8c8b0",
+      "x": -53.4,
+      "y": -4.8,
+      "z": 11.55,
+      "yaw": 180,
+      "clip": "work",
+      "group": "kitchen",
+      "from": 108
+    },
+    {
+      "cast": "tlum11",
+      "scale": 1.03,
+      "tint": "#b9c6d6",
+      "x": -51.2,
+      "y": -4.8,
+      "z": 11.55,
+      "yaw": 180,
+      "clip": "work",
+      "group": "kitchen",
+      "from": 168
+    },
+    {
+      "cast": "tlum01",
+      "prop": "bowl",
+      "scale": 0.96,
+      "tint": "#c9d2b6",
+      "x": -54.4,
+      "y": -4.8,
+      "z": 14.2,
+      "yaw": 180,
+      "clip": "read",
+      "group": "queue",
+      "from": 0
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1,
+      "tint": "#e6d2d8",
+      "x": -53.4,
+      "y": -4.8,
+      "z": 14.36,
+      "yaw": -90,
+      "clip": "idle",
+      "group": "queue",
+      "from": 0
+    },
+    {
+      "cast": "tlum03",
+      "scale": 1.04,
+      "tint": "#a9a9b4",
+      "x": -52.54,
+      "y": -4.8,
+      "z": 14.52,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "queue",
+      "from": 0
+    },
+    {
+      "cast": "tlum04",
+      "scale": 0.97,
+      "tint": "#d9b993",
+      "x": -51.68,
+      "y": -4.8,
+      "z": 14.36,
+      "yaw": -90,
+      "clip": "atEase",
+      "group": "queue",
+      "from": 0
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.01,
+      "tint": "#9fb3a8",
+      "x": -50.82,
+      "y": -4.8,
+      "z": 14.52,
+      "yaw": -76,
+      "clip": "idle",
+      "group": "queue",
+      "from": 109
+    },
+    {
+      "cast": "tlum06",
+      "scale": 1.05,
+      "tint": "#ffffff",
+      "x": -49.96,
+      "y": -4.8,
+      "z": 14.36,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "queue",
+      "from": 111
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.98,
+      "tint": "#d8c8b0",
+      "x": -49.1,
+      "y": -4.8,
+      "z": 14.52,
+      "yaw": -76,
+      "clip": "atEase",
+      "group": "queue",
+      "from": 169
+    },
+    {
+      "cast": "tlum09",
+      "scale": 1.02,
+      "tint": "#b9c6d6",
+      "x": -48.24,
+      "y": -4.8,
+      "z": 14.36,
+      "yaw": -90,
+      "clip": "idle",
+      "group": "queue",
+      "from": 243
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.95,
+      "tint": "#c9d2b6",
+      "x": -47.38,
+      "y": -4.8,
+      "z": 14.52,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "queue",
+      "from": 325
+    },
+    {
+      "cast": "tlum12",
+      "prop": "bowl",
+      "scale": 0.99,
+      "tint": "#e6d2d8",
+      "x": -54.65,
+      "y": -4.8,
+      "z": 16.82,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 0
+    },
+    {
+      "cast": "tlum16",
+      "scale": 1.03,
+      "tint": "#a9a9b4",
+      "x": -53.75,
+      "y": -4.8,
+      "z": 16.82,
+      "yaw": 0,
+      "clip": "sitTalk",
+      "group": "mess",
+      "from": 0
+    },
+    {
+      "cast": "tlum10",
+      "prop": "bowl",
+      "scale": 0.96,
+      "tint": "#d8c8b0",
+      "x": -52.8,
+      "y": -4.8,
+      "z": 16.82,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 171
+    },
+    {
+      "cast": "tlum11",
+      "scale": 1,
+      "tint": "#b9c6d6",
+      "x": -54.5,
+      "y": -4.8,
+      "z": 18.38,
+      "yaw": 180,
+      "clip": "sitTalk",
+      "group": "mess",
+      "from": 0
+    },
+    {
+      "cast": "tlum13",
+      "prop": "bowl",
+      "scale": 1.04,
+      "tint": "#c9d2b6",
+      "x": -53.5,
+      "y": -4.8,
+      "z": 18.38,
+      "yaw": 180,
+      "clip": "eat",
+      "group": "mess",
+      "from": 112
+    },
+    {
+      "cast": "tlum07",
+      "scale": 0.97,
+      "tint": "#e6d2d8",
+      "x": -52.7,
+      "y": -4.8,
+      "z": 18.38,
+      "yaw": 180,
+      "clip": "sit",
+      "group": "mess",
+      "from": 245
+    },
+    {
+      "cast": "tlum09",
+      "prop": "bowl",
+      "scale": 1.01,
+      "tint": "#a9a9b4",
+      "x": -54.6,
+      "y": -4.8,
+      "z": 19.32,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 113
+    },
+    {
+      "cast": "tlum08",
+      "prop": "bowl",
+      "scale": 1.05,
+      "tint": "#d9b993",
+      "x": -52.9,
+      "y": -4.8,
+      "z": 19.32,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 246
+    },
+    {
+      "cast": "tlum06",
+      "prop": "bowl",
+      "scale": 0.98,
+      "tint": "#9fb3a8",
+      "x": -54,
+      "y": -4.8,
+      "z": 20.88,
+      "yaw": 180,
+      "clip": "eat",
+      "group": "mess",
+      "from": 115
+    },
+    {
+      "cast": "tlum01",
+      "scale": 1.02,
+      "tint": "#ffffff",
+      "x": -52.95,
+      "y": -4.8,
+      "z": 20.88,
+      "yaw": 180,
+      "clip": "sitTalk",
+      "group": "mess",
+      "from": 172
+    },
+    {
+      "cast": "tlum05",
+      "scale": 0.95,
+      "tint": "#d8c8b0",
+      "x": -54.8,
+      "y": -4.8,
+      "z": 20.88,
+      "yaw": 180,
+      "clip": "sit",
+      "group": "mess",
+      "from": 328
+    },
+    {
+      "cast": "tlum04",
+      "prop": "bowl",
+      "scale": 0.99,
+      "tint": "#b9c6d6",
+      "x": -58.5,
+      "y": -4.8,
+      "z": 17.18,
+      "yaw": 180,
+      "clip": "eat",
+      "group": "mess",
+      "from": 174
+    },
+    {
+      "cast": "tlum03",
+      "scale": 1.03,
+      "tint": "#c9d2b6",
+      "x": -57.5,
+      "y": -4.8,
+      "z": 17.18,
+      "yaw": 180,
+      "clip": "sitTalk",
+      "group": "mess",
+      "from": 175
+    },
+    {
+      "cast": "tlum02",
+      "prop": "bowl",
+      "scale": 0.96,
+      "tint": "#e6d2d8",
+      "x": -56.6,
+      "y": -4.8,
+      "z": 17.18,
+      "yaw": 180,
+      "clip": "eat",
+      "group": "mess",
+      "from": 331
+    },
+    {
+      "cast": "tlum06",
+      "prop": "bowl",
+      "scale": 1,
+      "tint": "#ffffff",
+      "x": -58,
+      "y": -4.8,
+      "z": 15.62,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 177
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.04,
+      "tint": "#d8c8b0",
+      "x": -56.9,
+      "y": -4.8,
+      "z": 15.62,
+      "yaw": 0,
+      "clip": "sit",
+      "group": "mess",
+      "from": 248
+    },
+    {
+      "cast": "tlum10",
+      "prop": "bowl",
+      "scale": 0.97,
+      "tint": "#b9c6d6",
+      "x": -58.4,
+      "y": -4.8,
+      "z": 18.12,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 250
+    },
+    {
+      "cast": "tlum01",
+      "prop": "bowl",
+      "scale": 1.01,
+      "tint": "#c9d2b6",
+      "x": -57.3,
+      "y": -4.8,
+      "z": 18.12,
+      "yaw": 0,
+      "clip": "eat",
+      "group": "mess",
+      "from": 334
+    },
+    {
+      "cast": "tlum16",
+      "scale": 1.05,
+      "tint": "#d8c8b0",
+      "x": -57.8,
+      "y": -4.8,
+      "z": 19.68,
+      "yaw": 180,
+      "clip": "sitTalk",
+      "group": "mess",
+      "from": 252
+    },
+    {
+      "cast": "tlum12",
+      "prop": "bowl",
+      "scale": 0.98,
+      "tint": "#b9c6d6",
+      "x": -56.75,
+      "y": -4.8,
+      "z": 19.68,
+      "yaw": 180,
+      "clip": "eat",
+      "group": "mess",
+      "from": 337
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1.02,
+      "tint": "#d9b993",
+      "x": -42.1,
+      "y": -4.8,
+      "z": 11.5,
+      "yaw": 180,
+      "clip": "work",
+      "group": "laundry",
+      "from": 0
+    },
+    {
+      "cast": "tlum16",
+      "scale": 0.95,
+      "tint": "#9fb3a8",
+      "x": -37.6,
+      "y": -4.8,
+      "z": 11.1,
+      "yaw": 180,
+      "clip": "pick",
+      "group": "laundry",
+      "from": 178
+    },
+    {
+      "cast": "tlum08",
+      "prop": "rifle",
+      "scale": 0.99,
+      "tint": "#ffffff",
+      "x": -51.4,
+      "y": 0,
+      "z": 12.3,
+      "yaw": 0,
+      "clip": "guard",
+      "group": "gate",
+      "from": 0
+    },
+    {
+      "cast": "tlum01",
+      "prop": "rifle",
+      "scale": 1.03,
+      "tint": "#e6d2d8",
+      "x": -44.35,
+      "y": 0,
+      "z": 12.9,
+      "yaw": 0,
+      "clip": "guard",
+      "group": "gate",
+      "from": 116
+    },
+    {
+      "cast": "tlum07",
+      "scale": 0.96,
+      "tint": "#b9c6d6",
+      "x": -37.95,
+      "y": -0.03,
+      "z": 10.42,
+      "yaw": 20,
+      "clip": "sitTalk",
+      "group": "terrace",
+      "from": 0
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1,
+      "tint": "#c9d2b6",
+      "x": -36.95,
+      "y": -0.03,
+      "z": 10.42,
+      "yaw": -30,
+      "clip": "sit",
+      "group": "terrace",
+      "from": 0
+    },
+    {
+      "cast": "tlum13",
+      "scale": 1.04,
+      "tint": "#e6d2d8",
+      "x": -41.4,
+      "y": -0.03,
+      "z": 10.42,
+      "yaw": 10,
+      "clip": "sitTalk",
+      "group": "terrace",
+      "from": 180
+    },
+    {
+      "cast": "tlum03",
+      "scale": 0.97,
+      "tint": "#a9a9b4",
+      "x": -39.6,
+      "y": 0,
+      "z": 13.2,
+      "yaw": 0,
+      "clip": "idle",
+      "group": "terrace",
+      "from": 117
+    },
+    {
+      "cast": "tlum04",
+      "scale": 1.01,
+      "tint": "#d9b993",
+      "x": -38.7,
+      "y": 0,
+      "z": 13.15,
+      "yaw": -40,
+      "clip": "talk",
+      "group": "terrace",
+      "from": 254
+    },
+    {
+      "cast": "tlum09",
+      "scale": 1.05,
+      "tint": "#9fb3a8",
+      "x": -55.4,
+      "y": 0,
+      "z": 13.2,
+      "yaw": 10,
+      "clip": "idle",
+      "group": "terrace",
+      "from": 181
+    },
+    {
+      "cast": "tlum11",
+      "scale": 0.98,
+      "tint": "#ffffff",
+      "x": -56.3,
+      "y": 0,
+      "z": 13.1,
+      "yaw": 60,
+      "clip": "talk",
+      "group": "terrace",
+      "from": 255
+    },
+    {
+      "cast": "tlum08",
+      "scale": 1.02,
+      "tint": "#e6d2d8",
+      "x": -58.1,
+      "y": 0,
+      "z": 13.1,
+      "yaw": 0,
+      "clip": "atEase",
+      "group": "terrace",
+      "from": 340
+    },
+    {
+      "cast": "tlum11",
+      "scale": 0.95,
+      "tint": "#a9a9b4",
+      "x": -36.9,
+      "y": -4.8,
+      "z": 21.6,
+      "yaw": 90,
+      "clip": "atEase",
+      "group": "fallen",
+      "from": 0
+    },
+    {
+      "cast": "tlum09",
+      "scale": 0.99,
+      "tint": "#d9b993",
+      "x": -37.5,
+      "y": -4.8,
+      "z": 22.7,
+      "yaw": 82,
+      "clip": "idle",
+      "group": "fallen",
+      "from": 119
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.03,
+      "tint": "#9fb3a8",
+      "x": -36.3,
+      "y": -4.8,
+      "z": 22.4,
+      "yaw": 95,
+      "clip": "crouch",
+      "group": "fallen",
+      "from": 257
+    },
+    {
+      "cast": "tlum04",
+      "scale": 0.96,
+      "tint": "#ffffff",
+      "x": -52.4,
+      "y": -4.8,
+      "z": 26.1,
+      "yaw": -90,
+      "clip": "pick",
+      "group": "loading",
+      "from": 0
+    },
+    {
+      "cast": "tlum03",
+      "prop": "papers",
+      "scale": 1,
+      "tint": "#d8c8b0",
+      "x": -51.8,
+      "y": -4.8,
+      "z": 31.9,
+      "yaw": -110,
+      "clip": "read",
+      "group": "loading",
+      "from": 0
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1.04,
+      "tint": "#b9c6d6",
+      "x": -52.3,
+      "y": -4.8,
+      "z": 30.4,
+      "yaw": -90,
+      "clip": "work",
+      "group": "loading",
+      "from": 120
+    },
+    {
+      "cast": "tlum07",
+      "scale": 0.97,
+      "tint": "#c9d2b6",
+      "x": -52,
+      "y": -4.8,
+      "z": 33.4,
+      "yaw": -90,
+      "clip": "work",
+      "group": "loading",
+      "from": 183
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1.01,
+      "tint": "#e6d2d8",
+      "x": -52.2,
+      "y": -4.8,
+      "z": 36.9,
+      "yaw": -90,
+      "clip": "kneel",
+      "group": "loading",
+      "from": 259
+    },
+    {
+      "cast": "tlum11",
+      "scale": 1.05,
+      "tint": "#ffffff",
+      "x": -55.7,
+      "y": -4.8,
+      "z": 28.4,
+      "yaw": -90,
+      "clip": "kneel",
+      "group": "train",
+      "from": 0
+    },
+    {
+      "cast": "tlum05",
+      "scale": 0.98,
+      "tint": "#d8c8b0",
+      "x": -55.75,
+      "y": -4.8,
+      "z": 35.2,
+      "yaw": -90,
+      "clip": "work",
+      "group": "train",
+      "from": 121
+    },
+    {
+      "cast": "tlum04",
+      "scale": 1.02,
+      "tint": "#b9c6d6",
+      "x": -55.6,
+      "y": -4.8,
+      "z": 45.6,
+      "yaw": -70,
+      "clip": "talk",
+      "group": "train",
+      "from": 184
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.95,
+      "tint": "#c9d2b6",
+      "x": -55.7,
+      "y": -4.8,
+      "z": 46.9,
+      "yaw": -120,
+      "clip": "atEase",
+      "group": "train",
+      "from": 186
+    },
+    {
+      "cast": "tlum11",
+      "scale": 0.99,
+      "tint": "#9fb3a8",
+      "x": -55.7,
+      "y": -4.8,
+      "z": 50.4,
+      "yaw": -90,
+      "clip": "kneel",
+      "group": "train",
+      "from": 261
+    },
+    {
+      "cast": "tlum06",
+      "scale": 1.03,
+      "tint": "#b9c6d6",
+      "x": -51.2,
+      "y": -4.8,
+      "z": 38.6,
+      "yaw": 60,
+      "clip": "talk",
+      "group": "briefing",
+      "from": 123
+    },
+    {
+      "cast": "tlum01",
+      "prop": "rifle",
+      "scale": 0.96,
+      "tint": "#d9b993",
+      "x": -49.6,
+      "y": -4.8,
+      "z": 40.1,
+      "yaw": -133,
+      "clip": "guard",
+      "group": "briefing",
+      "from": 124
+    },
+    {
+      "cast": "tlum11",
+      "prop": "rifle",
+      "scale": 1,
+      "tint": "#a9a9b4",
+      "x": -50.6,
+      "y": -4.8,
+      "z": 40.6,
+      "yaw": -163,
+      "clip": "guard",
+      "group": "briefing",
+      "from": 125
+    },
+    {
+      "cast": "tlum08",
+      "prop": "rifle",
+      "scale": 1.04,
+      "tint": "#c9d2b6",
+      "x": -51.6,
+      "y": -4.8,
+      "z": 40.8,
+      "yaw": 170,
+      "clip": "guard",
+      "group": "briefing",
+      "from": 263
+    },
+    {
+      "cast": "tlum05",
+      "prop": "rifle",
+      "scale": 0.97,
+      "tint": "#e6d2d8",
+      "x": -52.2,
+      "y": -4.8,
+      "z": 41.4,
+      "yaw": 160,
+      "clip": "guard",
+      "group": "briefing",
+      "from": 343
+    },
+    {
+      "cast": "tlum16",
+      "scale": 1.01,
+      "tint": "#9fb3a8",
+      "x": -41.3,
+      "y": -4.8,
+      "z": 36.4,
+      "yaw": 83,
+      "clip": "sitTalk",
+      "group": "fire",
+      "from": 0
+    },
+    {
+      "cast": "tlum10",
+      "prop": "bowl",
+      "scale": 1.05,
+      "tint": "#ffffff",
+      "x": -38.4,
+      "y": -4.8,
+      "z": 37.8,
+      "yaw": -133,
+      "clip": "eat",
+      "group": "fire",
+      "from": 0
+    },
+    {
+      "cast": "tlum13",
+      "scale": 0.98,
+      "tint": "#d8c8b0",
+      "x": -40.6,
+      "y": -4.8,
+      "z": 38.2,
+      "yaw": 151,
+      "clip": "sit",
+      "group": "fire",
+      "from": 127
+    },
+    {
+      "cast": "tlum04",
+      "scale": 1.02,
+      "tint": "#ffffff",
+      "x": -38.5,
+      "y": -4.8,
+      "z": 35.6,
+      "yaw": -50,
+      "clip": "idle",
+      "group": "fire",
+      "from": 187
+    },
+    {
+      "cast": "tlum09",
+      "scale": 0.95,
+      "tint": "#d9b993",
+      "x": -40.7,
+      "y": -4.8,
+      "z": 35.3,
+      "yaw": 40,
+      "clip": "talk",
+      "group": "fire",
+      "from": 346
+    },
+    {
+      "cast": "tlum06",
+      "scale": 0.99,
+      "tint": "#9fb3a8",
+      "x": -40.35,
+      "y": -4.8,
+      "z": 25.2,
+      "yaw": 0,
+      "clip": "talk",
+      "group": "camp",
+      "from": 0
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1.03,
+      "tint": "#ffffff",
+      "x": -40.35,
+      "y": -4.8,
+      "z": 26.1,
+      "yaw": 180,
+      "clip": "idle",
+      "group": "camp",
+      "from": 128
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.96,
+      "tint": "#9fb3a8",
+      "x": -40.35,
+      "y": -4.8,
+      "z": 31.2,
+      "yaw": 180,
+      "clip": "talk",
+      "group": "camp",
+      "from": 189
+    },
+    {
+      "cast": "tlum01",
+      "scale": 1,
+      "tint": "#a9a9b4",
+      "x": -40.35,
+      "y": -4.8,
+      "z": 30.3,
+      "yaw": 0,
+      "clip": "atEase",
+      "group": "camp",
+      "from": 265
+    },
+    {
+      "cast": "tlum02",
+      "prop": "blanket",
+      "scale": 1.04,
+      "tint": "#c9d2b6",
+      "x": -34.8,
+      "y": -4.225,
+      "z": 38.4,
+      "yaw": 0,
+      "clip": "lie",
+      "group": "camp",
+      "from": 0
+    },
+    {
+      "cast": "tlum03",
+      "prop": "blanket",
+      "scale": 0.97,
+      "tint": "#e6d2d8",
+      "x": -34.8,
+      "y": -4.225,
+      "z": 40.6,
+      "yaw": 180,
+      "clip": "lie",
+      "group": "camp",
+      "from": 129
+    },
+    {
+      "cast": "tlum07",
+      "prop": "blanket",
+      "scale": 1.01,
+      "tint": "#a9a9b4",
+      "x": -34.8,
+      "y": -3.195,
+      "z": 38.4,
+      "yaw": 180,
+      "clip": "lie",
+      "group": "camp",
+      "from": 190
+    },
+    {
+      "cast": "tlum05",
+      "prop": "blanket",
+      "scale": 1.05,
+      "tint": "#e6d2d8",
+      "x": -34.8,
+      "y": -3.195,
+      "z": 40.6,
+      "yaw": 0,
+      "clip": "lie",
+      "group": "camp",
+      "from": 266
+    },
+    {
+      "cast": "tlum14",
+      "scale": 0.66,
+      "tint": "#c9d2b6",
+      "x": -44.35,
+      "y": -4.8,
+      "z": 35.9,
+      "yaw": 185,
+      "clip": "crouch",
+      "group": "kids",
+      "from": 0
+    },
+    {
+      "cast": "tlum15",
+      "scale": 0.72,
+      "tint": "#e6d2d8",
+      "x": -44.3,
+      "y": -4.8,
+      "z": 33.7,
+      "yaw": 90,
+      "clip": "cheer",
+      "group": "kids",
+      "from": 192
+    },
+    {
+      "cast": "tlum02",
+      "scale": 0.95,
+      "tint": "#e6d2d8",
+      "x": -49.264,
+      "y": -4.8,
+      "z": 48.6,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 0,
+      "phase": 0
+    },
+    {
+      "cast": "tlum07",
+      "scale": 0.99,
+      "tint": "#a9a9b4",
+      "x": -47.128,
+      "y": -4.8,
+      "z": 48.6,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 0,
+      "phase": 0
+    },
+    {
+      "cast": "tlum09",
+      "scale": 1.03,
+      "tint": "#d9b993",
+      "x": -44.992,
+      "y": -4.8,
+      "z": 48.6,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 0,
+      "phase": 0
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.96,
+      "tint": "#e6d2d8",
+      "x": -51.4,
+      "y": -4.8,
+      "z": 48.6,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 131,
+      "phase": 0
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1,
+      "tint": "#ffffff",
+      "x": -42.976,
+      "y": -4.8,
+      "z": 48.6,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 132,
+      "phase": 0
+    },
+    {
+      "cast": "tlum03",
+      "scale": 1.04,
+      "tint": "#d8c8b0",
+      "x": -49.216,
+      "y": -4.8,
+      "z": 46.8,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 133,
+      "phase": 0
+    },
+    {
+      "cast": "tlum16",
+      "scale": 0.97,
+      "tint": "#9fb3a8",
+      "x": -47.08,
+      "y": -4.8,
+      "z": 46.8,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 135,
+      "phase": 0
+    },
+    {
+      "cast": "tlum13",
+      "scale": 1.01,
+      "tint": "#ffffff",
+      "x": -45.064,
+      "y": -4.8,
+      "z": 46.8,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 136,
+      "phase": 0
+    },
+    {
+      "cast": "tlum06",
+      "scale": 1.05,
+      "tint": "#e6d2d8",
+      "x": -51.352,
+      "y": -4.8,
+      "z": 46.8,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 193,
+      "phase": 0
+    },
+    {
+      "cast": "tlum04",
+      "scale": 0.98,
+      "tint": "#ffffff",
+      "x": -42.928,
+      "y": -4.8,
+      "z": 46.8,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 195,
+      "phase": 0
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1.02,
+      "tint": "#d8c8b0",
+      "x": -51.304,
+      "y": -4.8,
+      "z": 45,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 268,
+      "phase": 0
+    },
+    {
+      "cast": "tlum09",
+      "scale": 0.95,
+      "tint": "#b9c6d6",
+      "x": -49.288,
+      "y": -4.8,
+      "z": 45,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 270,
+      "phase": 0
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.99,
+      "tint": "#ffffff",
+      "x": -47.152,
+      "y": -4.8,
+      "z": 45,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 272,
+      "phase": 0
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.03,
+      "tint": "#9fb3a8",
+      "x": -45.016,
+      "y": -4.8,
+      "z": 45,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 274,
+      "phase": 0
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.96,
+      "tint": "#ffffff",
+      "x": -43,
+      "y": -4.8,
+      "z": 45,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 275,
+      "phase": 0
+    },
+    {
+      "cast": "tlum13",
+      "scale": 1,
+      "tint": "#c9d2b6",
+      "x": -51.376,
+      "y": -4.8,
+      "z": 43.2,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 349,
+      "phase": 0
+    },
+    {
+      "cast": "tlum04",
+      "scale": 1.04,
+      "tint": "#b9c6d6",
+      "x": -49.24,
+      "y": -4.8,
+      "z": 43.2,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 352,
+      "phase": 0
+    },
+    {
+      "cast": "tlum02",
+      "scale": 0.97,
+      "tint": "#ffffff",
+      "x": -47.104,
+      "y": -4.8,
+      "z": 43.2,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 355,
+      "phase": 0
+    },
+    {
+      "cast": "tlum06",
+      "scale": 1.01,
+      "tint": "#d8c8b0",
+      "x": -45.088,
+      "y": -4.8,
+      "z": 43.2,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 358,
+      "phase": 0
+    },
+    {
+      "cast": "tlum01",
+      "scale": 1.05,
+      "tint": "#b9c6d6",
+      "x": -42.952,
+      "y": -4.8,
+      "z": 43.2,
+      "yaw": 0,
+      "clip": "jab",
+      "group": "drill",
+      "from": 361,
+      "phase": 0
+    },
+    {
+      "cast": "tlum01",
+      "scale": 0.98,
+      "tint": "#d9b993",
+      "x": -47.2,
+      "y": -4.3,
+      "z": 51,
+      "yaw": 180,
+      "clip": "jab",
+      "group": "drill_lead",
+      "from": 0,
+      "phase": 0
+    },
+    {
+      "cast": "tlum11",
+      "prop": "baton",
+      "scale": 1.02,
+      "tint": "#9fb3a8",
+      "x": -40.15,
+      "y": -4.8,
+      "z": 47.6,
+      "yaw": 90,
+      "clip": "blade",
+      "group": "sparring",
+      "from": 0
+    },
+    {
+      "cast": "tlum06",
+      "prop": "baton",
+      "scale": 0.95,
+      "tint": "#ffffff",
+      "x": -40.15,
+      "y": -4.8,
+      "z": 49.4,
+      "yaw": 90,
+      "clip": "blade",
+      "group": "sparring",
+      "from": 197
+    },
+    {
+      "cast": "tlum16",
+      "scale": 0.99,
+      "tint": "#c9d2b6",
+      "x": -48.7,
+      "y": -4.4,
+      "z": 55,
+      "yaw": 8,
+      "clip": "talk",
+      "group": "hq",
+      "from": 0
+    },
+    {
+      "cast": "tlum08",
+      "scale": 1.03,
+      "tint": "#a9a9b4",
+      "x": -46.1,
+      "y": -4.4,
+      "z": 54.9,
+      "yaw": -6,
+      "clip": "atEase",
+      "group": "hq",
+      "from": 0
+    },
+    {
+      "cast": "tlum13",
+      "prop": "papers",
+      "scale": 0.96,
+      "tint": "#ffffff",
+      "x": -50.5,
+      "y": -4.4,
+      "z": 57.4,
+      "yaw": 90,
+      "clip": "read",
+      "group": "hq",
+      "from": 137
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1,
+      "tint": "#9fb3a8",
+      "x": -47.9,
+      "y": -4.4,
+      "z": 59.6,
+      "yaw": 175,
+      "clip": "phone",
+      "group": "hq",
+      "from": 198
+    },
+    {
+      "cast": "tlum03",
+      "scale": 1.04,
+      "tint": "#b9c6d6",
+      "x": -44,
+      "y": -4.4,
+      "z": 57.3,
+      "yaw": -90,
+      "clip": "talk",
+      "group": "hq",
+      "from": 200
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.97,
+      "tint": "#c9d2b6",
+      "x": -45.6,
+      "y": -4.4,
+      "z": 59.5,
+      "yaw": 195,
+      "clip": "idle",
+      "group": "hq",
+      "from": 277
+    },
+    {
+      "cast": "tlum02",
+      "prop": "papers",
+      "scale": 1.01,
+      "tint": "#9fb3a8",
+      "x": -44.2,
+      "y": -4.4,
+      "z": 55.5,
+      "yaw": -60,
+      "clip": "read",
+      "group": "hq",
+      "from": 364
+    },
+    {
+      "cast": "tlum04",
+      "scale": 1.05,
+      "tint": "#c9d2b6",
+      "x": -46.9,
+      "y": -4.4,
+      "z": 61.6,
+      "yaw": 0,
+      "clip": "atEase",
+      "group": "hq",
+      "from": 139
+    },
+    {
+      "cast": "tlum07",
+      "scale": 0.98,
+      "tint": "#d9b993",
+      "x": -45.9,
+      "y": -4.4,
+      "z": 61.8,
+      "yaw": -20,
+      "clip": "talk",
+      "group": "hq",
+      "from": 279
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1.02,
+      "tint": "#b9c6d6",
+      "x": -52.4,
+      "y": -4.4,
+      "z": 54.4,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "hq",
+      "from": 281
+    },
+    {
+      "cast": "tlum09",
+      "scale": 0.95,
+      "tint": "#c9d2b6",
+      "x": -51.4,
+      "y": -4.4,
+      "z": 54.4,
+      "yaw": -90,
+      "clip": "idle",
+      "group": "hq",
+      "from": 367
+    },
+    {
+      "cast": "tlum13",
+      "scale": 0.99,
+      "tint": "#e6d2d8",
+      "x": -40.25,
+      "y": -4.4,
+      "z": 55,
+      "yaw": -90,
+      "clip": "type",
+      "group": "radio",
+      "from": 0
+    },
+    {
+      "cast": "tlum16",
+      "scale": 1.03,
+      "tint": "#b9c6d6",
+      "x": -40.25,
+      "y": -4.4,
+      "z": 57.9,
+      "yaw": -90,
+      "clip": "type",
+      "group": "radio",
+      "from": 201
+    },
+    {
+      "cast": "tlum11",
+      "scale": 0.96,
+      "tint": "#d8c8b0",
+      "x": -42.4,
+      "y": -4.4,
+      "z": 60.7,
+      "yaw": 0,
+      "clip": "work",
+      "group": "radio",
+      "from": 140
+    },
+    {
+      "cast": "tlum06",
+      "prop": "papers",
+      "scale": 1,
+      "tint": "#b9c6d6",
+      "x": -51.9,
+      "y": -4.4,
+      "z": 59.4,
+      "yaw": -90,
+      "clip": "read",
+      "group": "radio",
+      "from": 283
+    },
+    {
+      "cast": "tlum05",
+      "prop": "rifle",
+      "scale": 1.04,
+      "tint": "#d9b993",
+      "x": -50.7,
+      "y": -4.8,
+      "z": 51.9,
+      "yaw": 180,
+      "clip": "guard",
+      "group": "hq_guard",
+      "from": 0
+    },
+    {
+      "cast": "tlum05",
+      "prop": "rifle",
+      "scale": 0.97,
+      "tint": "#b9c6d6",
+      "x": -43.7,
+      "y": -4.8,
+      "z": 51.9,
+      "yaw": 180,
+      "clip": "guard",
+      "group": "hq_guard",
+      "from": 203
+    },
+    {
+      "cast": "tlum01",
+      "prop": "rifle",
+      "scale": 1.01,
+      "tint": "#a9a9b4",
+      "x": -34.95,
+      "y": -4.8,
+      "z": 62.7,
+      "yaw": 180,
+      "clip": "guard",
+      "group": "hq_guard",
+      "from": 141
+    },
+    {
+      "cast": "tlum03",
+      "prop": "blanket",
+      "scale": 1.05,
+      "tint": "#c9d2b6",
+      "x": -31.6,
+      "y": -4.25,
+      "z": 26.25,
+      "yaw": 0,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 0
+    },
+    {
+      "cast": "tlum16",
+      "prop": "blanket",
+      "scale": 0.98,
+      "tint": "#e6d2d8",
+      "x": -26,
+      "y": -4.25,
+      "z": 26.25,
+      "yaw": 0,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 0
+    },
+    {
+      "cast": "tlum13",
+      "prop": "blanket",
+      "scale": 1.02,
+      "tint": "#ffffff",
+      "x": -28.8,
+      "y": -4.25,
+      "z": 26.25,
+      "yaw": 0,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 204
+    },
+    {
+      "cast": "tlum10",
+      "prop": "blanket",
+      "scale": 0.95,
+      "tint": "#d9b993",
+      "x": -23.2,
+      "y": -4.25,
+      "z": 26.25,
+      "yaw": 0,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 285
+    },
+    {
+      "cast": "tlum12",
+      "prop": "blanket",
+      "scale": 0.99,
+      "tint": "#b9c6d6",
+      "x": -26,
+      "y": -4.3,
+      "z": 36.3,
+      "yaw": 90,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 143
+    },
+    {
+      "cast": "tlum06",
+      "prop": "blanket",
+      "scale": 1.03,
+      "tint": "#d9b993",
+      "x": -23.2,
+      "y": -4.3,
+      "z": 36.3,
+      "yaw": 90,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 370
+    },
+    {
+      "cast": "tlum09",
+      "prop": "blanket",
+      "scale": 0.96,
+      "tint": "#e6d2d8",
+      "x": -28.4,
+      "y": -3.83,
+      "z": 31.6,
+      "yaw": 90,
+      "clip": "lie",
+      "group": "wounded",
+      "from": 206
+    },
+    {
+      "cast": "tlum16",
+      "prop": "papers",
+      "scale": 1,
+      "tint": "#a9a9b4",
+      "x": -30.75,
+      "y": -4.8,
+      "z": 27.9,
+      "yaw": 200,
+      "clip": "read",
+      "group": "medics",
+      "from": 0
+    },
+    {
+      "cast": "tlum03",
+      "scale": 1.04,
+      "tint": "#d9b993",
+      "x": -24.95,
+      "y": -4.8,
+      "z": 27.1,
+      "yaw": -100,
+      "clip": "work",
+      "group": "medics",
+      "from": 144
+    },
+    {
+      "cast": "tlum03",
+      "scale": 0.97,
+      "tint": "#b9c6d6",
+      "x": -28.7,
+      "y": -4.8,
+      "z": 33,
+      "yaw": 180,
+      "clip": "work",
+      "group": "medics",
+      "from": 207
+    },
+    {
+      "cast": "tlum13",
+      "scale": 1.01,
+      "tint": "#c9d2b6",
+      "x": -28,
+      "y": -4.8,
+      "z": 30.2,
+      "yaw": 0,
+      "clip": "work",
+      "group": "medics",
+      "from": 209
+    },
+    {
+      "cast": "tlum16",
+      "scale": 1.05,
+      "tint": "#e6d2d8",
+      "x": -22.6,
+      "y": -4.8,
+      "z": 31.7,
+      "yaw": 90,
+      "clip": "work",
+      "group": "medics",
+      "from": 286
+    },
+    {
+      "cast": "tlum11",
+      "scale": 0.98,
+      "tint": "#a9a9b4",
+      "x": -32.45,
+      "y": -4.44,
+      "z": 31.3,
+      "yaw": 90,
+      "clip": "sit",
+      "group": "medics",
+      "from": 145
+    },
+    {
+      "cast": "tlum09",
+      "scale": 1.02,
+      "tint": "#d9b993",
+      "x": -25.4,
+      "y": -4.8,
+      "z": 30.4,
+      "yaw": 180,
+      "clip": "talk",
+      "group": "medics",
+      "from": 210
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.95,
+      "tint": "#9fb3a8",
+      "x": -25.5,
+      "y": -4.8,
+      "z": 29.5,
+      "yaw": 0,
+      "clip": "idle",
+      "group": "medics",
+      "from": 288
+    },
+    {
+      "cast": "tlum04",
+      "scale": 0.99,
+      "tint": "#ffffff",
+      "x": -28.6,
+      "y": -4.8,
+      "z": 43.45,
+      "yaw": 180,
+      "clip": "work",
+      "group": "press",
+      "from": 0
+    },
+    {
+      "cast": "tlum11",
+      "scale": 1.03,
+      "tint": "#e6d2d8",
+      "x": -25.6,
+      "y": -4.8,
+      "z": 43.4,
+      "yaw": 180,
+      "clip": "pick",
+      "group": "press",
+      "from": 147
+    },
+    {
+      "cast": "tlum01",
+      "scale": 0.96,
+      "tint": "#b9c6d6",
+      "x": -32.2,
+      "y": -4.8,
+      "z": 41,
+      "yaw": 180,
+      "clip": "work",
+      "group": "press",
+      "from": 212
+    },
+    {
+      "cast": "tlum16",
+      "prop": "papers",
+      "scale": 1,
+      "tint": "#d9b993",
+      "x": -31.1,
+      "y": -4.8,
+      "z": 41.1,
+      "yaw": 165,
+      "clip": "read",
+      "group": "press",
+      "from": 290
+    },
+    {
+      "cast": "tlum07",
+      "scale": 1.04,
+      "tint": "#d9b993",
+      "x": -24.7,
+      "y": -4.8,
+      "z": 41.5,
+      "yaw": 90,
+      "clip": "pick",
+      "group": "press",
+      "from": 292
+    },
+    {
+      "cast": "tlum02",
+      "scale": 0.97,
+      "tint": "#b9c6d6",
+      "x": -23.6,
+      "y": -4.8,
+      "z": 46.9,
+      "yaw": 0,
+      "clip": "work",
+      "group": "press",
+      "from": 148
+    },
+    {
+      "cast": "tlum09",
+      "scale": 1.01,
+      "tint": "#d8c8b0",
+      "x": -31.6,
+      "y": -4.8,
+      "z": 47.2,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "press",
+      "from": 373
+    },
+    {
+      "cast": "tlum10",
+      "prop": "papers",
+      "scale": 1.05,
+      "tint": "#e6d2d8",
+      "x": -30.5,
+      "y": -4.8,
+      "z": 47.3,
+      "yaw": -90,
+      "clip": "read",
+      "group": "press",
+      "from": 376
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.98,
+      "tint": "#c9d2b6",
+      "x": -31.3,
+      "y": -4.8,
+      "z": 52.6,
+      "yaw": 180,
+      "clip": "work",
+      "group": "armory",
+      "from": 0
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.02,
+      "tint": "#9fb3a8",
+      "x": -28.4,
+      "y": -4.8,
+      "z": 52.6,
+      "yaw": 180,
+      "clip": "pick",
+      "group": "armory",
+      "from": 149
+    },
+    {
+      "cast": "tlum12",
+      "scale": 0.95,
+      "tint": "#b9c6d6",
+      "x": -27.2,
+      "y": -4.8,
+      "z": 58,
+      "yaw": 180,
+      "clip": "work",
+      "group": "armory",
+      "from": 213
+    },
+    {
+      "cast": "tlum07",
+      "prop": "papers",
+      "scale": 0.99,
+      "tint": "#ffffff",
+      "x": -25,
+      "y": -4.8,
+      "z": 57.6,
+      "yaw": 90,
+      "clip": "read",
+      "group": "armory",
+      "from": 151
+    },
+    {
+      "cast": "tlum06",
+      "prop": "rifle",
+      "scale": 1.03,
+      "tint": "#9fb3a8",
+      "x": -25.4,
+      "y": -4.8,
+      "z": 54.6,
+      "yaw": 60,
+      "clip": "aim",
+      "group": "armory",
+      "from": 294
+    },
+    {
+      "cast": "tlum04",
+      "scale": 0.96,
+      "tint": "#ffffff",
+      "x": -32.2,
+      "y": -4.8,
+      "z": 59.4,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "armory",
+      "from": 215
+    },
+    {
+      "cast": "tlum11",
+      "scale": 1,
+      "tint": "#e6d2d8",
+      "x": -31.1,
+      "y": -4.8,
+      "z": 59.5,
+      "yaw": -90,
+      "clip": "atEase",
+      "group": "armory",
+      "from": 295
+    },
+    {
+      "cast": "tlum01",
+      "scale": 1.04,
+      "tint": "#b9c6d6",
+      "x": -25.5,
+      "y": -4.8,
+      "z": 52.7,
+      "yaw": 180,
+      "clip": "pick",
+      "group": "armory",
+      "from": 379
+    },
+    {
+      "cast": "tlum12",
+      "scale": 0.97,
+      "tint": "#c9d2b6",
+      "x": -9.657,
+      "y": 0,
+      "z": 8.058,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 0
+    },
+    {
+      "cast": "tlum07",
+      "scale": 1.01,
+      "tint": "#d8c8b0",
+      "x": -8.343,
+      "y": 0,
+      "z": 7.942,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 0
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1.05,
+      "tint": "#b9c6d6",
+      "x": 0.943,
+      "y": 0,
+      "z": -7.642,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 0
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.98,
+      "tint": "#c9d2b6",
+      "x": 2.257,
+      "y": 0,
+      "z": -7.758,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 0
+    },
+    {
+      "cast": "tlum03",
+      "scale": 1.02,
+      "tint": "#9fb3a8",
+      "x": 14.543,
+      "y": 0,
+      "z": 7.658,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 152
+    },
+    {
+      "cast": "tlum13",
+      "scale": 0.95,
+      "tint": "#ffffff",
+      "x": 15.857,
+      "y": 0,
+      "z": 7.542,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 153
+    },
+    {
+      "cast": "tlum01",
+      "scale": 0.99,
+      "tint": "#e6d2d8",
+      "x": -10.057,
+      "y": 0,
+      "z": -7.342,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 216
+    },
+    {
+      "cast": "tlum04",
+      "scale": 1.03,
+      "tint": "#a9a9b4",
+      "x": -8.743,
+      "y": 0,
+      "z": -7.458,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 218
+    },
+    {
+      "cast": "tlum06",
+      "scale": 0.96,
+      "tint": "#d9b993",
+      "x": -19.057,
+      "y": 0,
+      "z": 7.858,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 219
+    },
+    {
+      "cast": "tlum09",
+      "scale": 1,
+      "tint": "#9fb3a8",
+      "x": -17.743,
+      "y": 0,
+      "z": 7.742,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 221
+    },
+    {
+      "cast": "tlum08",
+      "scale": 1.04,
+      "tint": "#ffffff",
+      "x": 5.243,
+      "y": 0,
+      "z": 7.958,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 297
+    },
+    {
+      "cast": "tlum16",
+      "scale": 0.97,
+      "tint": "#d8c8b0",
+      "x": 6.557,
+      "y": 0,
+      "z": 7.842,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 299
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.01,
+      "tint": "#a9a9b4",
+      "x": 14.143,
+      "y": 0,
+      "z": -7.442,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 301
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1.05,
+      "tint": "#c9d2b6",
+      "x": 15.457,
+      "y": 0,
+      "z": -7.558,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 303
+    },
+    {
+      "cast": "tlum11",
+      "scale": 0.98,
+      "tint": "#9fb3a8",
+      "x": -2.057,
+      "y": 0,
+      "z": 7.858,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 382
+    },
+    {
+      "cast": "tlum05",
+      "scale": 1.02,
+      "tint": "#c9d2b6",
+      "x": -0.743,
+      "y": 0,
+      "z": 7.742,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 385
+    },
+    {
+      "cast": "tlum03",
+      "scale": 0.95,
+      "tint": "#d9b993",
+      "x": -16.257,
+      "y": 0,
+      "z": -7.242,
+      "yaw": 95,
+      "clip": "talk",
+      "group": "station",
+      "from": 388
+    },
+    {
+      "cast": "tlum13",
+      "scale": 0.99,
+      "tint": "#9fb3a8",
+      "x": -14.943,
+      "y": 0,
+      "z": -7.358,
+      "yaw": -85,
+      "clip": "idle",
+      "group": "station",
+      "from": 391
+    },
+    {
+      "cast": "tlum06",
+      "scale": 1.03,
+      "tint": "#c9d2b6",
+      "x": -38.3,
+      "y": 0,
+      "z": 8.3,
+      "yaw": 0,
+      "clip": "atEase",
+      "group": "window",
+      "from": 0
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.96,
+      "tint": "#d9b993",
+      "x": -37.4,
+      "y": 0,
+      "z": 8.35,
+      "yaw": 12,
+      "clip": "idle",
+      "group": "window",
+      "from": 155
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1,
+      "tint": "#9fb3a8",
+      "x": -43.04,
+      "y": -4.8,
+      "z": 17.2,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "hall",
+      "from": 0
+    },
+    {
+      "cast": "tlum07",
+      "scale": 1.04,
+      "tint": "#ffffff",
+      "x": -41.824,
+      "y": -4.8,
+      "z": 17.767,
+      "yaw": -140,
+      "clip": "idle",
+      "group": "hall",
+      "from": 0
+    },
+    {
+      "cast": "tlum08",
+      "scale": 0.97,
+      "tint": "#9fb3a8",
+      "x": -42.108,
+      "y": -4.8,
+      "z": 16.485,
+      "yaw": -15,
+      "clip": "atEase",
+      "group": "hall",
+      "from": 156
+    },
+    {
+      "cast": "tlum10",
+      "scale": 1.01,
+      "tint": "#a9a9b4",
+      "x": -36.76,
+      "y": -4.8,
+      "z": 17.2,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "hall",
+      "from": 157
+    },
+    {
+      "cast": "tlum01",
+      "scale": 1.05,
+      "tint": "#d8c8b0",
+      "x": -35.676,
+      "y": -4.8,
+      "z": 17.706,
+      "yaw": -140,
+      "clip": "idle",
+      "group": "hall",
+      "from": 159
+    },
+    {
+      "cast": "tlum13",
+      "scale": 0.98,
+      "tint": "#b9c6d6",
+      "x": -35.929,
+      "y": -4.8,
+      "z": 16.562,
+      "yaw": -15,
+      "clip": "atEase",
+      "group": "hall",
+      "from": 222
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1.02,
+      "tint": "#ffffff",
+      "x": -55.34,
+      "y": -4.8,
+      "z": 23.2,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "hall",
+      "from": 224
+    },
+    {
+      "cast": "tlum03",
+      "scale": 0.95,
+      "tint": "#e6d2d8",
+      "x": -54.124,
+      "y": -4.8,
+      "z": 23.767,
+      "yaw": -140,
+      "clip": "idle",
+      "group": "hall",
+      "from": 225
+    },
+    {
+      "cast": "tlum10",
+      "scale": 0.99,
+      "tint": "#a9a9b4",
+      "x": -54.408,
+      "y": -4.8,
+      "z": 22.485,
+      "yaw": -15,
+      "clip": "atEase",
+      "group": "hall",
+      "from": 305
+    },
+    {
+      "cast": "tlum16",
+      "scale": 1.03,
+      "tint": "#d9b993",
+      "x": -43.12,
+      "y": -4.8,
+      "z": 20.4,
+      "yaw": 90,
+      "clip": "talk",
+      "group": "hall",
+      "from": 306
+    },
+    {
+      "cast": "tlum04",
+      "scale": 0.96,
+      "tint": "#9fb3a8",
+      "x": -41.937,
+      "y": -4.8,
+      "z": 20.952,
+      "yaw": -140,
+      "clip": "idle",
+      "group": "hall",
+      "from": 308
+    },
+    {
+      "cast": "tlum12",
+      "scale": 1,
+      "tint": "#ffffff",
+      "x": -42.214,
+      "y": -4.8,
+      "z": 19.705,
+      "yaw": -15,
+      "clip": "atEase",
+      "group": "hall",
+      "from": 394
+    },
+    {
+      "cast": "tlum07",
+      "scale": 1.04,
+      "tint": "#d9b993",
+      "x": -55.45,
+      "y": -4.8,
+      "z": 54.6,
+      "yaw": 0,
+      "clip": "talk",
+      "group": "hall",
+      "from": 227
+    },
+    {
+      "cast": "tlum03",
+      "scale": 0.97,
+      "tint": "#a9a9b4",
+      "x": -55.45,
+      "y": -4.8,
+      "z": 55.6,
+      "yaw": 180,
+      "clip": "atEase",
+      "group": "hall",
+      "from": 228
+    },
+    {
+      "cast": "tlum02",
+      "scale": 1.01,
+      "tint": "#c9d2b6",
+      "x": -55.5,
+      "y": -4.8,
+      "z": 58.4,
+      "yaw": 60,
+      "clip": "idle",
+      "group": "hall",
+      "from": 397
+    }
+  ],
+  "lanes": [
+    {
+      "id": "stretcher",
+      "group": "stretcher",
+      "speed": 1.15,
+      "points": [
+        {
+          "x": -36.3,
+          "y": -4.8,
+          "z": 65,
+          "stop": { "s": 14, "hidden": true, "cargo": "load" }
+        },
+        { "x": -36.3, "y": -4.8, "z": 58 },
+        { "x": -36.5, "y": -4.8, "z": 36.2 },
+        { "x": -35.6, "y": -4.8, "z": 34.5 },
+        { "x": -22.4, "y": -4.8, "z": 34.5 },
+        {
+          "x": -20.2,
+          "y": -4.8,
+          "z": 34.5,
+          "stop": { "s": 16, "hidden": true, "cargo": "unload" }
+        },
+        { "x": -34.2, "y": -4.8, "z": 34.3 },
+        { "x": -37.4, "y": -4.8, "z": 35.8 },
+        { "x": -37.3, "y": -4.8, "z": 58 }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0.24,
+          "clip": "bear",
+          "team": [
+            { "cast": "tlum06", "scale": 1.05, "tint": "#9fb3a8", "dz": 1.12 },
+            { "cast": "tlum08", "scale": 0.98, "tint": "#ffffff", "dz": -1.12 },
+            {
+              "cast": "tlum09",
+              "prop": "stretcher",
+              "scale": 1.02,
+              "tint": "#d9b993",
+              "clip": "lie",
+              "cargo": true,
+              "dy": 0.79
+            }
+          ]
+        },
+        {
+          "from": 230,
+          "at": 0.74,
+          "clip": "bear",
+          "team": [
+            { "cast": "tlum05", "scale": 0.95, "tint": "#a9a9b4", "dz": 1.12 },
+            { "cast": "tlum06", "scale": 0.99, "tint": "#d9b993", "dz": -1.12 },
+            {
+              "cast": "tlum02",
+              "prop": "stretcher",
+              "scale": 1.03,
+              "tint": "#e6d2d8",
+              "clip": "lie",
+              "cargo": true,
+              "dy": 0.79
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "courier",
+      "group": "courier",
+      "speed": 2.7,
+      "points": [
+        { "x": -46.7, "y": -4.8, "z": 25 },
+        { "x": -46.7, "y": -4.8, "z": 37.5 },
+        {
+          "x": -46.2,
+          "y": -4.8,
+          "z": 38.2,
+          "stop": { "s": 3, "clip": "talk", "yaw": 180 }
+        },
+        { "x": -45.35, "y": -4.8, "z": 37.5 },
+        { "x": -45.35, "y": -4.8, "z": 22.6 },
+        { "x": -45.35, "y": -4.8, "z": 22.2 },
+        { "x": -45.35, "y": 0, "z": 13.8 },
+        { "x": -45.8, "y": 0, "z": 10.4 },
+        { "x": -45.6, "y": 0, "z": 8 },
+        { "x": -45.55, "y": 0, "z": 1.6 },
+        { "x": -44.6, "y": 0, "z": 0.3 },
+        { "x": -33.6, "y": 0, "z": 0.3 },
+        { "x": -31.2, "y": 0, "z": 1.4 },
+        { "x": -30.2, "y": 0, "z": 4.6 },
+        { "x": -30.1, "y": 0, "z": 6.4 },
+        { "x": -30.1, "y": -4.8, "z": 13.5 },
+        { "x": -30.6, "y": -4.8, "z": 14.4 },
+        { "x": -36.2, "y": -4.8, "z": 14.6 },
+        { "x": -41.2, "y": -4.8, "z": 23.2 },
+        { "x": -44.2, "y": -4.8, "z": 24.3 }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0.08,
+          "clip": "jog",
+          "team": [
+            {
+              "cast": "tlum07",
+              "prop": "satchel",
+              "scale": 0.96,
+              "tint": "#b9c6d6"
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "at": 0.55,
+          "clip": "jog",
+          "team": [
+            {
+              "cast": "tlum13",
+              "prop": "satchel",
+              "scale": 1,
+              "tint": "#d9b993"
+            }
+          ]
+        },
+        {
+          "from": 160,
+          "at": 0.31,
+          "clip": "jog",
+          "team": [
+            {
+              "cast": "tlum07",
+              "prop": "satchel",
+              "scale": 1.04,
+              "tint": "#9fb3a8"
+            }
+          ]
+        },
+        {
+          "from": 100,
+          "at": 0.8,
+          "clip": "jog",
+          "team": [
+            {
+              "cast": "tlum04",
+              "prop": "satchel",
+              "scale": 0.97,
+              "tint": "#ffffff"
+            }
+          ]
+        },
+        {
+          "from": 232,
+          "at": 0.43,
+          "clip": "jog",
+          "team": [
+            {
+              "cast": "tlum01",
+              "prop": "satchel",
+              "scale": 1.01,
+              "tint": "#d8c8b0"
+            }
+          ]
+        },
+        {
+          "from": 310,
+          "at": 0.68,
+          "clip": "jog",
+          "team": [
+            {
+              "cast": "tlum02",
+              "prop": "satchel",
+              "scale": 1.05,
+              "tint": "#a9a9b4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "squad",
+      "group": "squad",
+      "speed": 1.35,
+      "points": [
+        { "x": -35.7, "y": -4.8, "z": 65, "stop": { "s": 18, "hidden": true } },
+        { "x": -35.7, "y": -4.8, "z": 57.6 },
+        { "x": -35, "y": -4.8, "z": 56.95 },
+        { "x": -31.2, "y": -4.8, "z": 56.95 },
+        {
+          "x": -30.7,
+          "y": -4.8,
+          "z": 56.4,
+          "stop": { "s": 3, "clip": "guard", "yaw": 60 }
+        },
+        { "x": -31.2, "y": -4.8, "z": 55.9 },
+        { "x": -34.6, "y": -4.8, "z": 55.9 },
+        { "x": -36.9, "y": -4.8, "z": 57.4 },
+        { "x": -36.9, "y": -4.8, "z": 65, "stop": { "s": 5, "hidden": true } }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0.05,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum11",
+              "prop": "rifle",
+              "scale": 0.98,
+              "tint": "#c9d2b6"
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "at": 0.11,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum08",
+              "prop": "rifle",
+              "scale": 1.02,
+              "tint": "#9fb3a8"
+            }
+          ]
+        },
+        {
+          "from": 101,
+          "at": 0.17,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum04",
+              "prop": "rifle",
+              "scale": 0.95,
+              "tint": "#ffffff"
+            }
+          ]
+        },
+        {
+          "from": 162,
+          "at": 0.55,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum11",
+              "prop": "rifle",
+              "scale": 0.99,
+              "tint": "#d8c8b0"
+            }
+          ]
+        },
+        {
+          "from": 234,
+          "at": 0.61,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum01",
+              "prop": "rifle",
+              "scale": 1.03,
+              "tint": "#b9c6d6"
+            }
+          ]
+        },
+        {
+          "from": 313,
+          "at": 0.67,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum05",
+              "prop": "rifle",
+              "scale": 0.96,
+              "tint": "#d9b993"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loader",
+      "group": "loader",
+      "speed": 1.2,
+      "points": [
+        {
+          "x": -51.7,
+          "y": -4.8,
+          "z": 27.8,
+          "stop": { "s": 3.5, "clip": "pick", "yaw": -90, "cargo": "load" }
+        },
+        { "x": -50.7, "y": -4.8, "z": 28.8 },
+        { "x": -50.7, "y": -4.8, "z": 36.8 },
+        { "x": -47.6, "y": -4.8, "z": 41.4 },
+        { "x": -37.4, "y": -4.8, "z": 41.7 },
+        { "x": -36.8, "y": -4.8, "z": 43.5 },
+        { "x": -32.6, "y": -4.8, "z": 43.5 },
+        {
+          "x": -30.9,
+          "y": -4.8,
+          "z": 44.1,
+          "stop": { "s": 3, "clip": "pick", "yaw": 90, "cargo": "unload" }
+        },
+        { "x": -32.6, "y": -4.8, "z": 44.8 },
+        { "x": -35.9, "y": -4.8, "z": 44.8 },
+        { "x": -36, "y": -4.8, "z": 41.2 },
+        { "x": -43, "y": -4.8, "z": 41.1 },
+        { "x": -48.1, "y": -4.8, "z": 40.9 },
+        { "x": -49.9, "y": -4.8, "z": 36.4 },
+        { "x": -49.9, "y": -4.8, "z": 27.8 }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0,
+          "clip": "carry",
+          "team": [
+            { "cast": "tlum12", "prop": "crate", "scale": 1, "tint": "#d8c8b0" }
+          ]
+        },
+        {
+          "from": 103,
+          "at": 0.14,
+          "clip": "carry",
+          "team": [
+            {
+              "cast": "tlum02",
+              "prop": "sack",
+              "scale": 1.04,
+              "tint": "#ffffff"
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "at": 0.3,
+          "clip": "carry",
+          "team": [
+            {
+              "cast": "tlum04",
+              "prop": "crate",
+              "scale": 0.97,
+              "tint": "#d8c8b0"
+            }
+          ]
+        },
+        {
+          "from": 163,
+          "at": 0.46,
+          "clip": "carry",
+          "team": [
+            {
+              "cast": "tlum02",
+              "prop": "sack",
+              "scale": 1.01,
+              "tint": "#a9a9b4"
+            }
+          ]
+        },
+        {
+          "from": 235,
+          "at": 0.62,
+          "clip": "carry",
+          "team": [
+            {
+              "cast": "tlum05",
+              "prop": "crate",
+              "scale": 1.05,
+              "tint": "#d9b993"
+            }
+          ]
+        },
+        {
+          "from": 316,
+          "at": 0.8,
+          "clip": "carry",
+          "team": [
+            {
+              "cast": "tlum12",
+              "prop": "sack",
+              "scale": 0.98,
+              "tint": "#d8c8b0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passer",
+      "group": "passer",
+      "speed": 1.25,
+      "points": [
+        { "x": -49.1, "y": 0, "z": 13.8 },
+        { "x": -49.1, "y": -4.8, "z": 22.2 },
+        { "x": -49, "y": -4.8, "z": 34.4 },
+        {
+          "x": -48.4,
+          "y": -4.8,
+          "z": 35.4,
+          "stop": { "s": 4, "clip": "talk", "yaw": 140 }
+        },
+        { "x": -47.9, "y": -4.8, "z": 34.4 },
+        { "x": -47.95, "y": -4.8, "z": 22.2 },
+        { "x": -47.95, "y": 0, "z": 13.8 },
+        { "x": -47.6, "y": 0, "z": 11.2 },
+        { "x": -36.4, "y": 0, "z": 11.25 },
+        {
+          "x": -35.6,
+          "y": 0,
+          "z": 12,
+          "stop": { "s": 5, "clip": "idle", "yaw": 0 }
+        },
+        { "x": -36.4, "y": 0, "z": 11.95 },
+        { "x": -48.4, "y": 0, "z": 11.95 }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0.02,
+          "clip": "walk",
+          "team": [{ "cast": "tlum16", "scale": 1.02, "tint": "#9fb3a8" }]
+        },
+        {
+          "from": 165,
+          "at": 0.2,
+          "clip": "walk",
+          "team": [
+            {
+              "cast": "tlum09",
+              "prop": "satchel",
+              "scale": 0.95,
+              "tint": "#ffffff"
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "at": 0.36,
+          "clip": "walk",
+          "team": [{ "cast": "tlum08", "scale": 0.99, "tint": "#9fb3a8" }]
+        },
+        {
+          "from": 104,
+          "at": 0.5,
+          "clip": "walk",
+          "team": [{ "cast": "tlum11", "scale": 1.03, "tint": "#ffffff" }]
+        },
+        {
+          "from": 237,
+          "at": 0.66,
+          "clip": "walk",
+          "team": [
+            {
+              "cast": "tlum13",
+              "prop": "satchel",
+              "scale": 0.96,
+              "tint": "#d9b993"
+            }
+          ]
+        },
+        {
+          "from": 319,
+          "at": 0.84,
+          "clip": "walk",
+          "team": [{ "cast": "tlum10", "scale": 1, "tint": "#e6d2d8" }]
+        },
+        {
+          "from": 166,
+          "at": 0.11,
+          "clip": "walk",
+          "team": [{ "cast": "tlum06", "scale": 1.04, "tint": "#c9d2b6" }]
+        },
+        {
+          "from": 322,
+          "at": 0.58,
+          "clip": "walk",
+          "team": [
+            {
+              "cast": "tlum09",
+              "prop": "satchel",
+              "scale": 0.97,
+              "tint": "#d8c8b0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrol",
+      "group": "patrol",
+      "speed": 1.05,
+      "points": [
+        { "x": -54, "y": -4.8, "z": 42.4 },
+        {
+          "x": -54.2,
+          "y": -4.8,
+          "z": 49.9,
+          "stop": { "s": 5, "clip": "guard", "yaw": -90 }
+        },
+        { "x": -41.5, "y": -4.8, "z": 49.9 },
+        {
+          "x": -41.4,
+          "y": -4.8,
+          "z": 42.4,
+          "stop": { "s": 5, "clip": "guard", "yaw": 90 }
+        }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0.1,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum01",
+              "prop": "rifle",
+              "scale": 1.01,
+              "tint": "#a9a9b4"
+            }
+          ]
+        },
+        {
+          "from": 239,
+          "at": 0.6,
+          "clip": "march",
+          "team": [
+            {
+              "cast": "tlum11",
+              "prop": "rifle",
+              "scale": 1.05,
+              "tint": "#d8c8b0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chase",
+      "group": "chase",
+      "speed": 2.5,
+      "points": [
+        { "x": -43, "y": -4.8, "z": 33.8 },
+        { "x": -43.1, "y": -4.8, "z": 37.4 },
+        { "x": -41.6, "y": -4.8, "z": 39.5 },
+        { "x": -37.7, "y": -4.8, "z": 39.4 },
+        { "x": -36.9, "y": -4.8, "z": 37 },
+        { "x": -37.4, "y": -4.8, "z": 35.1 },
+        { "x": -39.7, "y": -4.8, "z": 34.1 }
+      ],
+      "walkers": [
+        {
+          "from": 0,
+          "at": 0,
+          "clip": "jog",
+          "team": [{ "cast": "tlum14", "scale": 0.7, "tint": "#a9a9b4" }]
+        },
+        {
+          "from": 105,
+          "at": 0.1,
+          "clip": "jog",
+          "team": [{ "cast": "tlum15", "scale": 0.62, "tint": "#d9b993" }]
+        },
+        {
+          "from": 241,
+          "at": 0.62,
+          "clip": "jog",
+          "team": [{ "cast": "tlum14", "scale": 0.74, "tint": "#b9c6d6" }]
+        }
+      ]
+    },
+    {
+      "id": "porter",
+      "group": "porter",
+      "speed": 1,
+      "points": [
+        {
+          "x": -40.6,
+          "y": -4.8,
+          "z": 14.3,
+          "stop": { "s": 7, "clip": "pick", "yaw": 180, "cargo": "load" }
+        },
+        { "x": -39.2, "y": -4.8, "z": 16.6 },
+        { "x": -39.2, "y": -4.8, "z": 33.4 },
+        { "x": -36.2, "y": -4.8, "z": 34.9 },
+        { "x": -32.4, "y": -4.8, "z": 34.9 },
+        {
+          "x": -31,
+          "y": -4.8,
+          "z": 33.6,
+          "stop": { "s": 6, "clip": "talk", "yaw": 90, "cargo": "unload" }
+        },
+        { "x": -32.6, "y": -4.8, "z": 33.8 },
+        { "x": -36.2, "y": -4.8, "z": 33.9 },
+        { "x": -39.2, "y": -4.8, "z": 33.2 },
+        { "x": -39.2, "y": -4.8, "z": 16.8 }
+      ],
+      "walkers": [
+        {
+          "from": 107,
+          "at": 0.3,
+          "clip": "push",
+          "team": [
+            {
+              "cast": "tlum16",
+              "prop": "cart",
+              "scale": 0.99,
+              "tint": "#9fb3a8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "groups": [
+    {
+      "id": "gate",
+      "name": "Warta przy bramie",
+      "lines": [
+        "Schody w dół prawą stroną. Lewą wracają ci, co już wiedzą, po co schodzili.",
+        "Brama waży cztery tony. Sprawdzaliśmy ręcznie.",
+        "Swój? Swój. Idź, tylko nie biegaj po schodach. Biegać mogą kurierzy, oni mają na to papier."
+      ]
+    },
+    {
+      "id": "terrace",
+      "name": "Na tarasie",
+      "lines": [
+        "Stoję i liczę ludzi. Przy setce zawsze ktoś mnie woła na zupę.",
+        "Rok temu mieściliśmy się przy jednej beczce. Teraz sama kolejka po miskę jest dłuższa.",
+        "Stąd widać całą mapę. I widać, ile jeszcze nie świeci na zielono.",
+        "Mam pięć minut przerwy. Dwie minęły na wchodzeniu po schodach."
+      ],
+      "late": {
+        "stage": 3,
+        "lines": [
+          "Z góry nie widać już podłogi. Ostatni raz widziałem ją w październiku.",
+          "Wczoraj policzyłam sztandary. Trzech dzielnic jeszcze pół roku temu nie znałam."
+        ]
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kuchnia polowa",
+      "lines": [
+        "Trzysta misek dziennie. Mam jedną chochlę i zdanie na temat każdej z nich.",
+        "Hela przysłała przepis. Na trzydzieści osób. Resztę dopisałam ołówkiem.",
+        "Dzisiaj rzepa. Jutro rzepa pod innym nazwiskiem."
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "Kolejka",
+      "lines": [
+        "Koniec kolejki jest tam. Środek też jest końcem, jak ktoś zagada.",
+        "Dziś z mięsem. Tak powiedzieli. Nie powiedzieli, z czyim.",
+        "Ja tylko po łyżkę. Wszyscy tak mówią, wiem.",
+        "W Koronie za taką kolejkę płacą wstęp."
+      ],
+      "late": {
+        "stage": 4,
+        "lines": [
+          "Kolejka zawija za filar. Kucharz mówi, że to najlepsza recenzja w życiu."
+        ]
+      }
+    },
+    {
+      "id": "mess",
+      "name": "Przy stole",
+      "lines": [
+        "Siadaj, posuniemy się. Ławka jest z metra, przyzwyczajona do tłoku.",
+        "Jedz, zanim powie, że to dokładka.",
+        "Rano byłem na rampie, w południe na dachu, a teraz mam zupę. Dobry dzień.",
+        "Obok mnie siedzi trzech z Hut i jedna z Bulwaru. Rok temu byśmy się nawet nie przywitali.",
+        "Sól jest na końcu stołu. Tego drugiego. U nich zawsze jest wszystko."
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "Pralnia",
+      "lines": [
+        "Mundury Kurogane pierzemy osobno. Farbują na cudze poglądy.",
+        "Czterdzieści par spodni i jedna rękawiczka. Rękawiczka ma właściciela, spodnie nie.",
+        "Łucja mówi, że krew schodzi w zimnej. Dużo wie o krwi jak na praczkę."
+      ]
+    },
+    {
+      "id": "fallen",
+      "name": "Przy ścianie",
+      "lines": [
+        "Trzeci rząd, siódma od lewej. Uczyła mnie czytać mapy.",
+        "Nie musisz nic mówić. Postój chwilę.",
+        "Co miesiąc ktoś dostawia świeczkę pod pustą ramką. Pytałem kto. Nikt nie wie."
+      ]
+    },
+    {
+      "id": "loading",
+      "name": "Przeładunek",
+      "lines": [
+        "Ta skrzynia ma napis „części zamienne”. Do czego, okaże się po otwarciu.",
+        "Uwaga na plecy. Moje.",
+        "Kurogane pakuje porządnie, trzeba im oddać. To znaczy: nie trzeba.",
+        "Lista się zgadza. Pierwszy raz od marca. Nie ruszaj niczego."
+      ],
+      "late": {
+        "stage": 3,
+        "lines": [
+          "Trzeci transport w tym tygodniu. Kurogane zaopatruje nas lepiej niż własne oddziały.",
+          "Zabrakło miejsca na zdobyczne. Bierzemy tylko to, co ładne."
+        ]
+      }
+    },
+    {
+      "id": "train",
+      "name": "Obsługa składu",
+      "lines": [
+        "Był tramwajem pasażerskim. Teraz ma pancerz i dalej staje na żądanie.",
+        "Taran z przodu to szyna z rozjazdu siedemnaście. Bruno się popłakał.",
+        "Rusza w cztery sekundy. Hamuje, jak trafi.",
+        "Spawam trzecią warstwę. Dwie pierwsze sprawdzili za nas."
+      ]
+    },
+    {
+      "id": "briefing",
+      "name": "Odprawa",
+      "lines": [
+        "Wchodzimy we czterech, wychodzimy we czterech. Reszta planu jest do dyskusji.",
+        "Nie strzelamy pierwsi. Drugie też nie oni.",
+        "Pytania? Dobrze. To znaczy, że nikt nie słuchał, więc od początku.",
+        "Za wami pójdą ludzie, którzy nie umieją strzelać. Mają o tym nie wiedzieć."
+      ],
+      "late": {
+        "stage": 4,
+        "lines": [
+          "Dziś nie wchodzimy po cichu. Dziś wchodzimy razem z nocną zmianą, przez główną bramę."
+        ]
+      }
+    },
+    {
+      "id": "fire",
+      "name": "Przy beczce",
+      "lines": [
+        "Tomasz powiedział, że każda beczka ma swoją historię. Ta miała olej.",
+        "Grzej ręce. Za to się tu nie płaci.",
+        "Mieszkałam na czterdziestym piętrze. Tam nikt nie wiedział, jak mam na imię.",
+        "Jak trzaśnie dwa razy, to ktoś wraca. Jak trzy, to mokre drewno."
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "Obóz",
+      "lines": [
+        "Ten namiot jest nasz, tamten sąsiadów. Granica biegnie sznurkiem na pranie.",
+        "Przyszliśmy z Niecki. Woda przyszła za nami, ale została na schodach.",
+        "Cicho, nocna zmiana śpi. Chrapanie to oni, gadanie to my.",
+        "Miałam wziąć dokumenty i album. Wzięłam kota i czajnik. Dobrze zrobiłam."
+      ],
+      "late": {
+        "stage": 3,
+        "lines": [
+          "Dostawili namioty i nagle mam sąsiadów. Jeden gra na harmonijce. Umie jedną piosenkę."
+        ]
+      }
+    },
+    {
+      "id": "kids",
+      "name": "Dzieciaki",
+      "lines": [
+        "Bawimy się w was. Ja jestem ty, a on jest drzwiami.",
+        "Mam misia, scyzoryk i tajemnicę. Scyzoryka nie wolno.",
+        "Jak będę duża, będę megafonem."
+      ]
+    },
+    {
+      "id": "drill",
+      "name": "Szkolenie",
+      "lines": [
+        "Raz, dwa. Raz, dwa. Do trzech jeszcze nie doszliśmy.",
+        "Wczoraj piekarz. Dziś też piekarz, tylko go wszystko boli.",
+        "Łokieć przy żebrach. Moich, nie jego.",
+        "Witek obiecał, że po tygodniu przestanie boleć. Tydzień był w czwartek."
+      ],
+      "late": {
+        "stage": 4,
+        "lines": ["Tydzień temu byłem w ostatnim rzędzie. Za mną są teraz dwa."]
+      }
+    },
+    {
+      "id": "drill_lead",
+      "name": "Instruktorka",
+      "lines": [
+        "Równo! Nie szybko, równo! Szybko was nauczą oni.",
+        "Stań w szeregu albo nie stój w kadrze.",
+        "Mam tu księgowego z lepszą lewą niż pół Kurogane."
+      ]
+    },
+    {
+      "id": "sparring",
+      "name": "Przy manekinach",
+      "lines": [
+        "Manekin prowadzi. Dwa do jednego.",
+        "Kijem, bo prawdziwe ostrze dostają ci, którzy przestali machać.",
+        "Nie patrz na rękę. Patrz, czego ta ręka się boi."
+      ]
+    },
+    {
+      "id": "hq",
+      "name": "Sztab",
+      "lines": [
+        "Każda lampka na makiecie to ktoś, kto dziś nie śpi. Nie strącaj ich łokciem.",
+        "Szron planuje u góry, my tu przepisujemy na ludzkie.",
+        "Huty meldują spokój. Nie lubię, jak Huty meldują spokój.",
+        "Trzy dzielnice, jeden plan i dwa ołówki. Drugi jest mój.",
+        "Ten zielony znak na ścianie to twój. Długo na niego patrzyliśmy."
+      ],
+      "late": {
+        "stage": 4,
+        "lines": [
+          "Orbis przeniósł dowództwo piętro wyżej. Pierwszy raz to oni się przeprowadzają przez nas.",
+          "Zostało więcej zielonych niż ciemnych. Sprawdziłam dwa razy, bo nie wierzyłam."
+        ]
+      }
+    },
+    {
+      "id": "radio",
+      "name": "Nasłuch",
+      "lines": [
+        "Niecka nadaje, Huty odpowiadają, Taras udaje, że go nie ma.",
+        "Ich szyfr zmienia się co dobę. Ich pośpiech nigdy.",
+        "Mam w słuchawkach trzy patrole i jedną receptę na sernik. Sernik notuję.",
+        "Kroimy pasmo na kawałki. Mój to ten, który trzeszczy."
+      ]
+    },
+    {
+      "id": "hq_guard",
+      "name": "Warta sztabu",
+      "lines": [
+        "Mapę można oglądać. Dotykać może pułkownik, a pułkownika nie mamy.",
+        "Stoję tu od szóstej. Nogi od piątej.",
+        "Tobie nie sprawdzam przepustki. Innym też nie, ale im o tym nie mówię."
+      ]
+    },
+    {
+      "id": "wounded",
+      "name": "Ranni",
+      "lines": [
+        "Śpi.",
+        "[Oddycha równo. Na karcie ktoś dopisał: „uparty”.]",
+        "[Budzi się na chwilę, widzi sufit, uznaje, że wystarczy.]"
+      ]
+    },
+    {
+      "id": "medics",
+      "name": "Szpital polowy",
+      "lines": [
+        "Zofia uczyła nas na dwóch bandażach. Teraz mamy sto i dalej składamy je jej sposobem.",
+        "Kule wrzucamy do słoika. Słoik jest trzeci.",
+        "Jak chodzisz sam, to stoisz w złej kolejce. Gratuluję.",
+        "Prąd mamy ze składu. Jak skład ruszy, operujemy przy latarkach."
+      ]
+    },
+    {
+      "id": "press",
+      "name": "Drukarnia",
+      "lines": [
+        "Osiem tysięcy ulotek na noc. Literówka w pierwszym zdaniu. Uznaliśmy, że to styl.",
+        "Farba schodzi z palców po trzech dniach. Po niej nas poznają, więc noszę rękawiczki. Też z farbą.",
+        "Papier jest z archiwum Orbis. Na odwrocie masz czyjąś premię.",
+        "Mów głośniej, maszyna ma dziś coś do powiedzenia."
+      ]
+    },
+    {
+      "id": "armory",
+      "name": "Zbrojownia",
+      "lines": [
+        "Bierzesz jeden, podpisujesz jeden, oddajesz jeden. Trzecia część wychodzi najrzadziej.",
+        "Ten dron chciał nas zabić w poniedziałek. Od środy świeci w magazynie.",
+        "Mamy karabiny ośmiu producentów i amunicję do sześciu. Dwa straszą wyglądem.",
+        "Celownik ustawiony na sto metrów. Korytarze mamy na dwanaście."
+      ],
+      "late": {
+        "stage": 3,
+        "lines": [
+          "Pancerz egzekutora wisi na ścianie. Ktoś mu założył czapkę Heli."
+        ]
+      }
+    },
+    {
+      "id": "station",
+      "name": "Na peronie",
+      "lines": [
+        "Mieszkam na dole, ale chodzę tu posiedzieć na ławce. Na dole ławki są zajęte.",
+        "Podobno pod Kuźnią jest druga stacja. Śpię tam od miesiąca, więc raczej prawda.",
+        "Czekam na pociąg. Wiem, że nie jeździ. Lubię czekać w towarzystwie.",
+        "Przywieźli dziś czterdzieści osób z Bulwaru. Wszyscy pytali, gdzie jest kot."
+      ],
+      "late": {
+        "stage": 3,
+        "lines": [
+          "Na dole zrobiło się ciasno. Podobno tak właśnie wygląda wygrywanie."
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "name": "Przy oknie",
+      "lines": [
+        "Patrz, ile ich. A przecież nikt nikomu nie kazał.",
+        "Jak stoisz tu dość długo, zaczynasz rozpoznawać kaszel.",
+        "Mira wstawiła te szyby po to, żeby widzieć, czy ktoś kradnie klucze. Mówi, że po to."
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "W hali",
+      "lines": [
+        "U was na Bulwarze też tak śpiewali po nocy? U nas tylko kłócili się o parking.",
+        "Znam tu z imienia sześćdziesiąt osób. Do reszty mówię „szefie”.",
+        "Jeszcze ławkę i będzie jak na dworcu. Prawdziwym, sprzed cennika.",
+        "Mój brat pracuje dla Kurogane. Mój brat zostawia nam otwarte drzwi."
+      ],
+      "late": {
+        "stage": 4,
+        "lines": [
+          "Pamiętam, jak było nas trzydziestu i każdy znał hasło. Teraz hasłem jest „przesuń się”."
+        ]
+      }
+    },
+    {
+      "id": "stretcher",
+      "name": "Sanitariusze",
+      "lines": [
+        "Z drogi, proszę. Żyje i ma o tym dużo do powiedzenia.",
+        "Przejście! Nie ma się co gapić, ma obie nogi.",
+        "Lipa czeka, my się tylko ładnie nie potykamy."
+      ]
+    },
+    {
+      "id": "courier",
+      "name": "Goniec",
+      "lines": [
+        "Nie teraz, mam wiadomość dla kogoś, kto miał ją dostać wczoraj!",
+        "Góra, dół, góra, dół. Olek mówił, że to awans.",
+        "Szybem sześć minut. Moja życiówka to pięć i zwichnięta kostka."
+      ]
+    },
+    {
+      "id": "squad",
+      "name": "Oddział",
+      "lines": [
+        "Wróciliśmy wszyscy. Reszta raportu może poczekać.",
+        "Broń na stojak, buty pod ścianę, głowa pod kran.",
+        "Rampa siódma jest nasza. Do rana, ale nasza."
+      ]
+    },
+    {
+      "id": "loader",
+      "name": "Tragarze",
+      "lines": [
+        "To papier. Waży jak książki, których jeszcze nikt nie napisał.",
+        "Kuba mówi, że trzeba z nóg. Kuba ma inne nogi.",
+        "Czterdzieści kursów na zmianę. Na trzydziestym zaczynasz lubić skrzynię."
+      ]
+    },
+    {
+      "id": "passer",
+      "name": "W przejściu",
+      "lines": [
+        "Prawą stroną, kochani, prawą!",
+        "Zgubiłem się tu tylko dwa razy. Dzisiaj.",
+        "Idę na górę po klucz, wrócę z herbatą. Jak zawsze.",
+        "O, to ty. Z opowieści wynikało, że masz ze dwa metry."
+      ]
+    },
+    {
+      "id": "patrol",
+      "name": "Patrol placu",
+      "lines": [
+        "Cztery rogi, cztery minuty. Piąty róg byłby urozmaiceniem.",
+        "Pilnujemy, żeby nikt nie wchodził na plac z zupą.",
+        "Karabin zabezpieczony. Ja też, ciepłym swetrem."
+      ]
+    },
+    {
+      "id": "chase",
+      "name": "Dzieciaki",
+      "lines": [
+        "Nie zatrzymuj mnie, jestem dronem!",
+        "Berek! A nie, dorośli się nie liczą.",
+        "Uciekam przed podatkiem! Tata kazał."
+      ]
+    },
+    {
+      "id": "porter",
+      "name": "Bielizna szpitalna",
+      "lines": [
+        "Czyste w tę stronę, brudne z powrotem. Raz pomyliłem. Raz.",
+        "Kółko skrzypi celowo. Po tym wiedzą, że jadę.",
+        "Prześcieradła są z hotelu na Koronie. Gwiazdek nie spraliśmy."
+      ]
+    }
+  ],
+  "megaphone": {
+    "name": "Megafon",
+    "lines": [
+      "Uwaga. Właściciel jednego lewego buta proszony jest do pralni. Z nogą.",
+      "Druga zmiana kuchni proszona do kuchni. Pierwsza prosi o litość.",
+      "Goniec do sztabu. Drugi goniec po pierwszego gońca.",
+      "Przypominamy: ćwiczenia z rzutu odbywają się na placu, a nie przy zupie.",
+      "Kto pożyczył drabinę, niech ją odda. Kto na niej stoi, niech najpierw zejdzie.",
+      "Szpital prosi o koce, ciszę i człowieka, który umie naprawić czajnik."
+    ],
+    "late": {
+      "stage": 3,
+      "lines": [
+        "Melduje się Niecka: ulice przejezdne, dachy nasze. Podali nam to otwartym kanałem. Niech słuchają.",
+        "Wita Kamienna Dolna. Nowi przechodzą najpierw do kuchni, potem do kartoteki. W tej kolejności.",
+        "Huty meldują strajk na trzeciej zmianie. Czwartej zmiany nie będzie."
+      ]
+    }
+  }
+}

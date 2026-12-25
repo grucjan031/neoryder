@@ -12,7 +12,7 @@
       }
     }
   },
-  "korba": {
+  "dyszel": {
     "accent": "amber",
     "look": {
       "girth": 1.08,
@@ -38,7 +38,7 @@
       }
     }
   },
-  "sroka": {
+  "pliszka": {
     "accent": "amber",
     "look": {
       "girth": 0.9,
@@ -142,7 +142,7 @@
       }
     }
   },
-  "jaskolka": {
+  "kania": {
     "accent": "blue",
     "look": {
       "girth": 0.95,

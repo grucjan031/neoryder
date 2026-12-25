@@ -5182,26 +5182,26 @@
       "material": "rubber"
     },
     {
-      "size": { "x": 1.111, "y": 1.956, "z": 2.092 },
-      "position": { "x": -31.6, "y": -3.822, "z": 26.27 },
+      "size": { "x": 1.111, "y": 0.55, "z": 2.092 },
+      "position": { "x": -31.6, "y": -4.525, "z": 26.27 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1.111, "y": 1.956, "z": 2.092 },
-      "position": { "x": -28.8, "y": -3.822, "z": 26.27 },
+      "size": { "x": 1.111, "y": 0.55, "z": 2.092 },
+      "position": { "x": -28.8, "y": -4.525, "z": 26.27 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1.111, "y": 1.956, "z": 2.092 },
-      "position": { "x": -26, "y": -3.822, "z": 26.27 },
+      "size": { "x": 1.111, "y": 0.55, "z": 2.092 },
+      "position": { "x": -26, "y": -4.525, "z": 26.27 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1.111, "y": 1.956, "z": 2.092 },
-      "position": { "x": -23.2, "y": -3.822, "z": 26.27 },
+      "size": { "x": 1.111, "y": 0.55, "z": 2.092 },
+      "position": { "x": -23.2, "y": -4.525, "z": 26.27 },
       "material": "metal",
       "visible": false
     },
@@ -5248,8 +5248,8 @@
       "visible": false
     },
     {
-      "size": { "x": 0.84, "y": 1.056, "z": 2.102 },
-      "position": { "x": -32.6, "y": -4.272, "z": 31.2 },
+      "size": { "x": 0.84, "y": 0.85, "z": 2.102 },
+      "position": { "x": -32.6, "y": -4.375, "z": 31.2 },
       "material": "metal",
       "visible": false
     },

@@ -12,6 +12,7 @@ import {
   hideoutUpgrades,
 } from '../progression/hideout';
 import type { HideoutState } from '../progression/hideout';
+import { movementHeadcount } from './hubMovement';
 import { HUB_RIFLES, hubLayoutSchema } from './hubSchema';
 import type { HubLayout } from './hubSchema';
 import { npcTextsSchema } from './hubNpcs';
@@ -74,6 +75,8 @@ const pieceSchema = z
         level: z.number().int().min(1).max(10).optional(),
         /** Najmniejsza liczba wszystkich zakupów. */
         bought: z.number().int().positive().optional(),
+        /** Najmniejszy stan osobowy ruchu (`src/world/hubMovement.ts`). */
+        strength: z.number().int().positive().optional(),
       })
       .strict(),
     blocks: layout.blocks.optional(),
@@ -200,6 +203,11 @@ function without<
 export function applyHubExpansion(
   base: HubLayout,
   state: HideoutState | undefined,
+  headcount = movementHeadcount({
+    playerLevel: 1,
+    hideoutLevel: hideoutLevel(state),
+    missions: 0,
+  }),
 ): ExpandedHubLayout {
   if (base.id !== hubExpansion.layoutId) return base;
   const { facilities } = hideoutUpgrades;
@@ -213,6 +221,7 @@ export function applyHubExpansion(
       tier <= (when.max ?? Infinity) &&
       level >= (when.level ?? 1) &&
       bought >= (when.bought ?? 0) &&
+      headcount >= (when.strength ?? 0) &&
       // Sale stoją dopiero za otwartą bramą.
       (when.facility === undefined || bought > 0)
     );
@@ -247,8 +256,8 @@ export function applyHubExpansion(
       });
   }
   result.neonTexts = result.neonTexts?.map((neon) =>
-    neon.text.includes('{level}')
-      ? { ...neon, text: format(neon.text, { level }) }
+    /\{(level|people)\}/.test(neon.text)
+      ? { ...neon, text: format(neon.text, { level, people: headcount }) }
       : neon,
   );
   return result;

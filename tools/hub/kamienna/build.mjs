@@ -35,6 +35,7 @@ import { buildHome } from './_home.mjs';
 import { buildFavors } from './_favors.mjs';
 import { applyCampaign } from './_campaign.mjs';
 import { buildDolnaShell, dolnaSigns, furnishDolna } from './_dolna.mjs';
+import { buildCrowd } from './_crowd.mjs';
 import { buildWing, wingEnglish } from './_wing.mjs';
 import { buildHideoutAmbience, buildSoundscape } from './_ambience.mjs';
 
@@ -114,6 +115,7 @@ const expansion = buildWing(layout);
 await save('expansion', expansion);
 await save('../i18n/en/hub/expansion', wingEnglish(expansion));
 await save('hideoutAmbience', buildHideoutAmbience(layout));
+await save('crowd', buildCrowd(layout));
 await save('ambience', buildSoundscape());
 await save('shifts', buildShifts());
 console.log(
