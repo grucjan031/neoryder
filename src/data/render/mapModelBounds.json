@@ -21438,8 +21438,8 @@
     ]
   },
   "run32_wiresaw": {
-    "min": [-1.61, 0.0, -0.95],
-    "max": [1.61, 3.44, 1.149],
+    "min": [-1.65, 0.0, -1.0],
+    "max": [1.65, 3.44, 1.149],
     "materials": [
       "mat_label_run32",
       "mat_light_white",
@@ -21884,7 +21884,7 @@
     ]
   },
   "run32_gatedesk": {
-    "min": [-1.339, 0.0, -0.42],
+    "min": [-1.339, 0.0, -0.43],
     "max": [1.339, 1.54, 0.475],
     "materials": [
       "mat_label_run32",
@@ -22290,6 +22290,44 @@
       "mat_run32_navy",
       "mat_run32_silver",
       "mat_screen_run32"
+    ]
+  },
+  "run32_wall_plain": {
+    "min": [-1.5, 0.0, -0.0],
+    "max": [1.5, 3.6, 0.14],
+    "materials": [
+      "mat_light_white",
+      "mat_run32_coal",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_cabinet": {
+    "min": [-1.5, 0.0, -0.0],
+    "max": [1.5, 3.6, 0.285],
+    "materials": [
+      "mat_light_white",
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_lilac",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_dirty_plain": {
+    "min": [-1.5, 0.0, -0.0],
+    "max": [1.5, 3.5, 0.258],
+    "materials": [
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_honey",
+      "mat_run32_mint"
     ]
   }
 }

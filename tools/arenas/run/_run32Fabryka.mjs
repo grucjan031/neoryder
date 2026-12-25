@@ -143,7 +143,7 @@ function shell(k, m) {
   ])
     k.solid(r, UP - 0.38, UP, 'roof_tar', { ceiling: true, walkable: false });
   // Lica: w sali czystej moduły z ekranami i komorami, na zapleczu goły beton z rurami.
-  const clean = ['hatch', 'gauge', 'screen', 'hatch', 'glove'].map(
+  const clean = ['hatch', 'gauge', 'screen', 'cabinet', 'glove'].map(
       (n) => `run32_wall_${n}`,
     ),
     dirty = ['pipes', 'fusebox', 'vent', 'shelf'].map(
@@ -152,18 +152,21 @@ function shell(k, m) {
     mess = ['shelf', 'cork'].map((n) => `run32_mess_${n}`);
   m.clad('entry', [clean[0], clean[2]]);
   m.clad('crystal', [clean[1], clean[0], clean[2]], { h: UP });
-  m.clad('saw', [clean[1], clean[0]], { salt: 1 });
-  m.clad('wet', [clean[1], clean[4], clean[0]]);
+  m.clad('saw', [clean[1], clean[0], clean[3]], { salt: 1 });
+  m.clad('wet', [clean[3], clean[4], clean[1]]);
   m.clad('hall', clean, { h: 3.98 });
-  m.clad('etch', [clean[1], clean[2], clean[0]]);
+  m.clad('etch', [clean[1], clean[4], clean[0], clean[3]]);
   m.clad('chem', dirty);
-  m.clad('inspect', [clean[4], clean[2], clean[0]]);
-  m.clad('mount', [clean[0], clean[1], clean[2]], { h: UP });
+  m.clad('inspect', [clean[4], clean[3], clean[0], clean[1]]);
+  m.clad('mount', [clean[0], clean[1], clean[3], clean[1]], { h: UP });
   m.clad('pack', [clean[2], clean[0], clean[1]], { h: UP });
   m.clad('crystalTop', [clean[0]], { h: 3.6 });
   m.clad('mountTop', [clean[0], clean[1]], { h: 3.6 });
   m.clad('packTop', [clean[0], clean[1]], { h: 3.6, salt: 1 });
-  m.clad('gallery', [clean[0], clean[1], clean[4]], { h: 3.6, salt: 1 });
+  m.clad('gallery', [clean[0], clean[1], clean[4], clean[3]], {
+    h: 3.6,
+    salt: 1,
+  });
   m.clad('canteen', mess);
   m.clad('laundry', [mess[0], dirty[0]]);
   m.clad('liner', [clean[1], clean[0]]);
@@ -271,7 +274,8 @@ function pods(k) {
   );
   track(k, [[LIFT.x, RAIL_HI, LIFT.z + 0.2], POD_HIGH[1], POD_HIGH[2]], roof);
   track(k, POD_OUT.slice(0, 5), (x, z) =>
-    x < 2.6 && x > -8.6 && z < 6 ? undefined : roof(),
+    // Nad maszyną niesie ją korpus, pod kładką jej spód: cięgna nie przebijają pomostu.
+    (x < 2.6 && x > -8.6 && z < 6) || (x > 4.3 && x < 6.5) ? undefined : roof(),
   );
   track(
     k,
@@ -570,7 +574,7 @@ function hall(k, m) {
   for (const cx of [-6, 0.6, 7.6]) m.put('run32_column', cx, -5.7);
   const steps = {
     material: MESH,
-    side: NAVY,
+    side: PANEL,
     nose: HONEY,
     railMaterial: HONEY,
     base: 0,
@@ -623,7 +627,7 @@ function hall(k, m) {
     [13, -6.8],
   ])
     k.deco('run32_lamp', lx, 3.96, lz, 0);
-  const near = (lx, lz, x0, x1, z0, z1, c = WARM, p = 22) =>
+  const near = (lx, lz, x0, x1, z0, z1, c = WARM, p = 17) =>
     lit(k, 'hall', lx, 2.2, lz, c, p, 9, {
       priority: 4.5,
       visibleFrom: { x0, x1, z0, z1, y0: -1.6, y1: 4.2 },

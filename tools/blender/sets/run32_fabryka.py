@@ -147,6 +147,41 @@ def cleanmod(kind):
                 rod(r, "sruba", (-.72+.215*cos(q*tau/3), 2.55+.215*sin(q*tau/3), .09), (-.72+.215*cos(q*tau/3), 2.55+.215*sin(q*tau/3), .1), .02, COAL, 6)
             for i in range(5):
                 box(r, "szczelina", -.72, 1.6+i*.06, .072, .8, .025, .02, COAL)
+        elif kind == "plain":
+            # Spokojny moduł pod plakaty: szeroka tafla, śruby, szczeliny przy brzegach.
+            box(r, "tafla", 0, 2.2, .035, 2.7, 1.94, .05, CREAM, .05)
+            box(r, "dolny", 0, .62, .04, 2.7, .66, .06, MINT, .04)
+            for x in (-1.24, 1.24):
+                for y in (1.34, 3.06):
+                    rod(r, "sruba", (x, y, .055), (x, y, .075), .035, COAL, 8)
+                for i in range(4):
+                    box(r, "szczelina", x, 2.02+i*.08, .062, .12, .028, .02, COAL)
+            for i in range(3):
+                box(r, "zebro", -.8+i*.8, .62, .075, .5, .06, .02, SILVER)
+        elif kind == "cabinet":
+            # Przeszklona szafa: rękawice, butelki i pudełka na wafle.
+            box(r, "plecy", 0, 2.2, .03, 2.7, 1.94, .05, NAVY, .02)
+            box(r, "dolny", 0, .62, .05, 2.7, .66, .08, LILAC, .04)
+            for x in (-1.32, 0, 1.32):
+                box(r, "bok", x, 2.2, .14, .06, 1.94, .24, SILVER, .01)
+            for y in (1.24, 1.86, 2.48, 3.15):
+                box(r, "polka", 0, y, .14, 2.64, .05, .24, SILVER, .006)
+            for y, k in ((1.265, 0), (1.885, 1), (2.505, 2)):
+                x = -1.22
+                while x < 1.1:
+                    w = rng.choice((.16, .22, .3))
+                    if -.2 < x+w/2 < .1 and abs(x+w/2) < w/2+.05:
+                        x = .06
+                    h = .22+rng.random()*.2
+                    c = rng.choice((CREAM, HONEY, MINT, LILAC, COBALT))
+                    if k == 1 or rng.random() < .3:
+                        rod(r, "butla", (x+w/2, y, .14), (x+w/2, y+h, .14), w*.4, c, 9)
+                        rod(r, "korek", (x+w/2, y+h, .14), (x+w/2, y+h+.05, .14), w*.18, COAL, 7)
+                    else:
+                        box(r, "pudelko", x+w/2, y+h/2, .14, w, h, .16, c, .012)
+                    x += w+.05
+            for x in (-.12, .12):
+                box(r, "uchwyt", x, 2.0, .27, .03, .4, .03, HONEY, .008)
         elif kind == "glove":
             # Komora rękawicowa wpuszczona w ścianę.
             box(r, "rama", 0, 2.2, .1, 2.5, 1.7, .18, CREAM, .06)
@@ -184,7 +219,7 @@ def cleanmod(kind):
     return build
 
 
-for _k in ("hatch", "glove", "gauge", "screen"):
+for _k in ("hatch", "glove", "gauge", "screen", "plain", "cabinet"):
     named("run32_wall_"+_k, 5000, (.4, .1, 1), cleanmod(_k))
 
 
@@ -204,6 +239,14 @@ def dirtymod(kind):
             rod(r, "trzpien", (-.3, 1.83, .2), (-.3, 1.83, .38), .02, SILVER, 6)
             form(r, "zaciek", .35, .32, [(.004, .3, .22, 0), (.012, .24, .16, 0)], MINT, 10)
             label(r, "acid", -1.0, 1.7, .012, .6, .3)
+        elif kind == "plain":
+            # Goły beton pod plakat: przewód przy suficie i zacieki przy podłodze.
+            for y, m in ((3.2, MINT), (3.1, HONEY)):
+                rod(r, "przewod", (-1.5, y, .06), (1.5, y, .06), .035, m, 7)
+            for x in (-1.2, 0, 1.2):
+                box(r, "obejma", x, 3.15, .05, .06, .24, .1, COAL)
+            for x, w in ((-.9, .3), (.3, .22), (1.0, .36)):
+                form(r, "zaciek", x, .16, [(.004, w, .1, 0), (.012, w*.8, .07, 0)], MINT, 9)
         elif kind == "fusebox":
             box(r, "szafka", -.55, 1.75, .14, .95, 1.4, .26, CREAM, .02)
             for i in range(4):
@@ -247,7 +290,7 @@ def dirtymod(kind):
     return build
 
 
-for _k in ("pipes", "fusebox", "vent", "shelf"):
+for _k in ("pipes", "fusebox", "vent", "shelf", "plain"):
     named("run32_wall_dirty_"+_k, 5000, (.4, .1, 1), dirtymod(_k))
 
 
@@ -751,6 +794,10 @@ def run32_wiresaw(r):
     box(r, "rynna", 0, .84, .55, 1.9, .06, .7, MINT)
     pipe(r, [(-.9, .5, .96), (-.9, .5, 1.1), (-.9, .1, 1.1), (.4, .1, 1.1)], .05, HONEY, 7)
     hazard(r, -1.55, 1.55, .72, .956, .1)
+    skin(r, "z", -.95, 3.0, .98, 3.02, rim=SILVER, fill=MINT, tag="s2", cols=3)
+    skin(r, "z", -.95, 3.0, .1, .72, rim=COAL, cols=2)
+    for x in (-1.6, 1.6):
+        skin(r, "x", x, 1.6, .98, 2.98, rim=SILVER, fill=CREAM, tag="logo")
 
 
 @model(1500, (.4, .3, 1))
@@ -1292,6 +1339,11 @@ def run32_pallet(r):
         for k in SIDES:
             label(r, ("crate", "crate_r")[i == 1], x, y+.45, k*.531, .7, .35, 0 if k > 0 else pi)
             box(r, "tasma", x, y+.74, k*.53, 1.0, .05, .012, COBALT)
+            box(r, "tasma", x+k*.515, y+.74, 0, .012, .05, 1.03, COBALT)
+            for z in (-.44, .44):
+                box(r, "listwa", x+k*.518, y+.43, z, .02, .8, .1, WALNUT)
+            if i == 2 or (k > 0) == (x > 0):
+                label(r, ("crate", "crate_r")[i == 1], x+k*.521, y+.42, 0, .66, .33, k*pi/2)
     rng = random.Random(2)
     box(r, "wieko", .72, 1.1, .1, .9, .05, .8, WALNUT)
     for i in range(12):

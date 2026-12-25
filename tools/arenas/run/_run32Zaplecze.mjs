@@ -10,7 +10,7 @@ import {
   HONEY,
   LOW,
   MESH,
-  NAVY,
+  PANEL,
   SILVER,
   TERRAZZO,
   UP,
@@ -101,12 +101,13 @@ function entry(k, m) {
   m.against('entry', 's', -8.5, 'run32_lockers');
   m.put('run32_shoebench', -7.6, 18.2, Q);
   m.put('run32_shoebench', -7.6, 21.2, Q);
+  m.put('run32_lockers', 1.5, 23.78, PI);
   m.put('run32_gatedesk', 0.4, 21.2, -Q);
   m.put('off_office_chair', 1.7, 21, -Q);
   m.put('run32_hamper', 2.9, 14.9, 0);
   m.flight(vec(-3.2, 0, 24.97), vec(2.74, UP, 24.97), 1.7, {
     material: TERRAZZO,
-    side: NAVY,
+    side: PANEL,
     nose: HONEY,
     base: 0,
     rails: [-1],
@@ -134,8 +135,10 @@ function canteen(k, m) {
     [-6.2, 19.4],
     [-2.4, 17.4],
     [-2.4, 21.4],
+    [-6.2, 22.8],
+    [-6.2, 16],
   ])
-    m.put('run32_messtable', x, z, z === 19.4 ? 0 : Q, UP);
+    m.put('run32_messtable', x, z, x === -6.2 ? 0 : Q, UP);
   m.hang('canteen', 'e', 22.6, 0.9, 'run32_menu', { gap: 0.15 });
   m.put('run32_trayrack', 0.4, 15.4, 0, UP);
   m.put('run32_trayrack', -0.5, 15.4, 0, UP);
@@ -440,7 +443,7 @@ function drain(k, m) {
   lamp(k, 'drain', -8.2, -4.6, 0, WARM, 24, 9.5);
   lamp(k, 'drain', -14.6, 4.6, Q, WARM, 20, 8.5);
   lamp(k, 'drain', -4.4, 3.2, Q, WARM, 22, 9);
-  lit(k, 'drain', -11, 1.7, 1, COLOR.green, 24, 7.5, { priority: 4 });
+  lit(k, 'drain', -11, 1.7, 1, COLOR.green, 18, 7.5, { priority: 4 });
 }
 
 function vac(k, m) {
@@ -478,7 +481,13 @@ function vac(k, m) {
 /* ───────────── rampa wysyłkowa ───────────── */
 
 function yard(k, m) {
-  k.solid(R(-30, 30, -28, -20), -0.2, 0, 'asphalt', { walkable: true });
+  for (const [z0, z1, material] of [
+    [-28, -26.2, 'kz_platform_paver'],
+    [-26.2, -21.4, 'highway_asphalt_worn'],
+    [-21.4, -20, 'kz_platform_paver'],
+  ])
+    k.solid(R(-30, 30, z0, z1), -0.2, 0, material, { walkable: true });
+  k.solid(R(-30, 30, -26.24, -26.16), 0, 0.012, SILVER, still);
   const wall = (x0, x1) => {
     k.solid(R(x0, x1, -28.4, -28), 0, 5.4, 'facade', { walkable: false });
     k.solid(R(x0, x1, -28.44, -27.96), 5.4, 5.6, HONEY, still);
@@ -553,6 +562,23 @@ function yard(k, m) {
   m.put('run32_barrier', 21.6, -21.6, Q);
   m.put('run32_barrier', 21.6, -23.8, Q);
   m.put('run32_toolbox', 3.6, -21, 0);
+  // Asfalt: ślady opon, plamy oleju, pęknięcia i pola palet.
+  for (const [texture, x, z, w, h, yaw = 0, opacity = 0.7] of [
+    ['tire_marks', -10.8, -24.8, 7, 1.8, 0.08, 0.6],
+    ['tire_marks', 4.6, -23.8, 7, 1.8, -0.12, 0.6],
+    ['tire_marks', 24.2, -24.4, 5.6, 1.8, Q, 0.6],
+    ['oil_stain', 0.2, -25.4, 1.8, 1.6, 0.5],
+    ['oil_stain', -18.6, -24, 1.6, 1.5],
+    ['oil_stain', 23, -26.6, 1.8, 1.6, 1.4],
+    ['crack_floor', -26.4, -25.6, 2.6, 2.4, 0.8],
+    ['crack_floor', -7.4, -22.6, 2.8, 2.6, 2.4],
+    ['crack_floor', 15.4, -22.8, 2.4, 2.2, 0.2],
+    ['manhole', -11.8, -22.4, 0.9, 0.9, 0, 0.95],
+    ['manhole', 12.6, -25.6, 0.9, 0.9, 0.7, 0.95],
+    ['floor_pallet_bay', 9.4, -21.7, 2.8, 2.2, 0, 0.8],
+    ['floor_pallet_bay', -9.6, -21.5, 2.8, 2.2, 0, 0.8],
+  ])
+    k.decal(texture, x, 0.012, z, w, h, yaw, 'floor', opacity);
   k.holo('run32_holo_chip', -12.6, 8.4, -20.9, 5, 5, PI, '#ffffff');
   k.neon('run32_sign_krzem', 1, 5.9, -20.6, 7.2, 2.4, PI, '#ffffff', 0.04);
   k.neon('run32_sign_10', 13.4, 3.9, -20.55, 2, 0.75, PI, '#ffffff', 0.04);
@@ -638,7 +664,7 @@ function mechanisms(k) {
         triggers: [
           stop(-9.8, 9.55, PI),
           stop(19.9, -8.9, PI),
-          stop(5.4, 0.4, Q, UP),
+          stop(4.88, 0.4, Q, UP),
         ],
         effects: [
           {

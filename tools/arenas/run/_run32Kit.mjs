@@ -1,6 +1,7 @@
 // Rzut, stałe i pomocnicze funkcje fabryki chipów (run32). Plik z prefiksem `_` nie jest generatorem.
 // X na wschód, Z na południe. Kolejność produkcji i trasy taśm: docs/maps/run32.md.
 import { R, vec } from './_runKit.mjs';
+import { readFileSync } from 'node:fs';
 import { PI, Q, box, hidden, still } from './_placeKit.mjs';
 
 export const START_X = -6,
@@ -595,4 +596,49 @@ export function lane(k, points, marks = [], { y = 0, tint } = {}) {
       lit: true,
       grounded: true,
     });
+}
+
+const BOUNDS = JSON.parse(
+  readFileSync(
+    new URL('../../../src/data/render/mapModelBounds.json', import.meta.url),
+  ),
+);
+const CALM = [
+  [/^run32_wall_dirty_/, 'run32_wall_dirty_plain'],
+  [/^run32_wall_/, 'run32_wall_plain'],
+  [/^run32_mess_/, 'run32_mess_cork'],
+];
+/** Moduł ściany, którego wystające części przebijałyby plakat albo ekran, ustępuje spokojnemu. */
+export function clearPosters(k) {
+  const flat = [
+    ...k.decals.filter((d) => d.surface === 'wall').map((d) => [d, d.size.w]),
+    ...k.setPieces
+      .filter((d) => d.kind === 'voiceScreen')
+      .map((d) => [d, d.size.x ?? d.size.w]),
+  ];
+  k.arena.mapGeometry((blocks, decor) => {
+    for (const d of decor) {
+      const calm = CALM.find(([name]) => name.test(d.model))?.[1];
+      if (!calm) continue;
+      const { min, max } = BOUNDS[d.model];
+      const yaw = d.yaw ?? 0;
+      for (const [art, w] of flat) {
+        const dx = art.position.x - d.position.x,
+          dz = art.position.z - d.position.z;
+        const depth = dx * Math.sin(yaw) + dz * Math.cos(yaw),
+          along = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+        const y = art.position.y - d.position.y;
+        if (
+          Math.cos((art.yaw ?? 0) - yaw) > 0.99 &&
+          Math.abs(along) < w / 2 + (max[0] - min[0]) / 2 - 0.1 &&
+          y > 0 &&
+          y < max[1] &&
+          depth > 0 &&
+          depth < max[2]
+        )
+          d.model = calm;
+      }
+    }
+    return { blocks, decor };
+  });
 }

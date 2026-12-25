@@ -152,6 +152,9 @@ def run32_gatedesk(r):
     box(r, "cokol", 0, .07, .46, 2.0, .14, .03, NAVY)
     box(r, "listwa", 0, .8, .462, 2.04, .05, .02, AMBER)
     label(r, "logo", 0, .48, .458, .9, .45)
+    skin(r, "z", -.4, 2.5, .08, .94, rim=SILVER, fill=MINT, cols=4)
+    for x in (-1.3, 1.3):
+        skin(r, "x", x, .6, .08, .94, c=-.08, rim=HONEY, fill=MINT)
     chunk(r, "monitor", (-.6, 1.34, -.05), (.62, .4, .04), (0, 0, 0), COAL)
     screen(r, "m4", -.6, 1.34, -.073, .56, .35, pi)
     label(r, "robot", -.6, 1.34, -.028, .4, .2)

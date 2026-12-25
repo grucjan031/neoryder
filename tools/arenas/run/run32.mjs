@@ -1,6 +1,7 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, ROOMS, START_X } from './_run32Fabryka.mjs';
+import { clearPosters } from './_run32Kit.mjs';
 import { bodyBlocks } from './_bodyBlocks.mjs';
 import { fitBodies } from './_bodyFit.mjs';
 
@@ -102,6 +103,7 @@ export default function generate() {
     navigationMaxRiseM: 0.55,
     navigationHeadroomM: 2.2,
   });
+  clearPosters(k);
   bodyBlocks(k.arena, {});
   fitBodies(k.arena);
   return k.arena;
