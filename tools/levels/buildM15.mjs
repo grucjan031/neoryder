@@ -82,7 +82,9 @@ const hubDecor = hub.decor.flatMap((piece) =>
 );
 const blocks = [...hub.blocks.filter((b) => !inHome(b)), homeShell].map(
   ({ yaw, ...block }) => ({
-    ...without(block, ['shape', 'interactive']),
+    ...without(block, ['shape', 'interactive', 'walkable']),
+    ...(block.walkable &&
+      block.model !== 'kz_platform_edge' && { walkable: true }),
     ...(yaw && {
       rotation: v(0, yaw, 0),
       size:

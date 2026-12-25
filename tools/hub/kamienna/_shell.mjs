@@ -132,6 +132,8 @@ function hall(L) {
         {
           yaw: s < 0 ? 0 : PI,
           material: 'met_platform_edge_strip',
+          // Mostek dochodzi do tego odcinka: audyt liczy odtąd perony i sale do grywalnej podłogi.
+          ...(i === 0 && { walkable: true }),
         },
       );
   }

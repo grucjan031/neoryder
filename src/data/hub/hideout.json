@@ -158,7 +158,8 @@
       "position": { "x": -26, "y": -0.15, "z": -6.5 },
       "model": "kz_platform_edge",
       "yaw": 0,
-      "material": "met_platform_edge_strip"
+      "material": "met_platform_edge_strip",
+      "walkable": true
     },
     {
       "size": { "x": 4, "y": 0.3, "z": 1 },
@@ -266,7 +267,8 @@
       "position": { "x": -26, "y": -0.15, "z": 6.5 },
       "model": "kz_platform_edge",
       "yaw": 3.1416,
-      "material": "met_platform_edge_strip"
+      "material": "met_platform_edge_strip",
+      "walkable": true
     },
     {
       "size": { "x": 4, "y": 0.3, "z": 1 },
@@ -1893,6 +1895,16 @@
       "visible": false
     },
     {
+      "size": { "x": 0.04, "y": 1.3, "z": 0.04 },
+      "position": { "x": -4.18, "y": 4.05, "z": 4.5 },
+      "material": "rust"
+    },
+    {
+      "size": { "x": 0.52, "y": 0.04, "z": 0.04 },
+      "position": { "x": -3.94, "y": 4.7, "z": 4.5 },
+      "material": "rust"
+    },
+    {
       "size": { "x": 0.827, "y": 1.58, "z": 1.874 },
       "position": { "x": 27.537, "y": 0.79, "z": -9.637 },
       "material": "metal",
@@ -3465,7 +3477,7 @@
     },
     {
       "size": { "x": 2.377, "y": 1.1, "z": 0.656 },
-      "position": { "x": -26.373, "y": 0.57, "z": 10.55 },
+      "position": { "x": -26.073, "y": 0.57, "z": 10.55 },
       "material": "metal",
       "visible": false
     },
@@ -3694,7 +3706,7 @@
     },
     {
       "size": { "x": 0.45, "y": 2, "z": 1.502 },
-      "position": { "x": -27.655, "y": 1, "z": 5.979 },
+      "position": { "x": -27.735, "y": 1, "z": 10.579 },
       "material": "metal",
       "visible": false
     },
@@ -4899,7 +4911,7 @@
     },
     {
       "model": "kz_lantern_amber",
-      "position": { "x": -3.7, "y": 4, "z": 4.5 }
+      "position": { "x": -3.7, "y": 3.75, "z": 4.5 }
     },
     {
       "model": "kz_ladder",
@@ -6459,7 +6471,7 @@
     },
     {
       "model": "kz_cargo_bike",
-      "position": { "x": -26.35, "y": 0.02, "z": 10.55 }
+      "position": { "x": -26.05, "y": 0.02, "z": 10.55 }
     },
     {
       "model": "kz_blackboard",
@@ -6588,7 +6600,7 @@
     },
     {
       "model": "kz_mail_rack",
-      "position": { "x": -27.7, "y": 0, "z": 6 },
+      "position": { "x": -27.78, "y": 0, "z": 10.6 },
       "yaw": 1.5708
     },
     {
@@ -6925,7 +6937,7 @@
       "visibleFrom": { "x0": -42, "x1": 40, "z0": -13.5, "z1": 13.5 }
     },
     {
-      "position": { "x": -3.9, "y": 3.8, "z": 4.5 },
+      "position": { "x": -3.9, "y": 3.6, "z": 4.5 },
       "color": "#ffae1a",
       "intensity": 8,
       "range": 6,
@@ -13553,10 +13565,10 @@
       {
         "favor": "miska",
         "model": "kz_fav_cup",
-        "position": { "x": -27.669999999999998, "y": 1.18, "z": 5.235 },
+        "position": { "x": -27.75, "y": 1.18, "z": 9.834999999999999 },
         "yaw": 1.5707963267948966,
         "focus": {
-          "position": { "x": -27.65, "y": 1.32, "z": 5.23 },
+          "position": { "x": -27.73, "y": 1.32, "z": 9.83 },
           "size": { "x": 0.35, "y": 0.5, "z": 0.3 }
         }
       },
@@ -13679,6 +13691,288 @@
       "material": "metal",
       "after": "m13-kamerton",
       "until": "m15-kamienna"
+    }
+  ],
+  "auditIgnore": [
+    {
+      "rule": "overlap",
+      "path": "decor[580]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[580]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[656]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[656]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[657]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[657]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[658]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[658]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[659]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[659]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[660]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[660]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[661]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[661]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[662]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[662]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[663]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[663]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[673]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[673]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[674]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[674]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[675]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[675]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[676]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[676]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[677]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[677]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[678]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[678]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[679]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[679]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[694]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[694]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[695]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[695]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[696]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[696]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[697]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[697]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[699]",
+      "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[700]",
+      "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
+    },
+    {
+      "rule": "outOfBounds",
+      "path": "decor[698]",
+      "reason": "Cała latarnia wisi na łańcuchu nad lustrem wody (po M20)."
+    },
+    {
+      "rule": "outOfBounds",
+      "path": "lights[76]",
+      "reason": "Światło wielkiej latarni nad wodą (po M20)."
+    },
+    {
+      "rule": "outOfBounds",
+      "path": "lights[27]",
+      "reason": "Odblask nad lustrem wody w kanale; dno leży poniżej podłogi liczonej przez audyt."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[298]",
+      "reason": "Plandeka jest rozpięta nad koksownikiem, ogień stoi pod nią."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[109]",
+      "reason": "Grządka `kz_pier_garden` obejmuje filar z czterech stron."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[126]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[129]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[132]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[135]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[138]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[141]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "blocks[144]",
+      "reason": "Świetlik siedzi w sklepieniu, a talerz anteny jest do niego przykręcony."
+    },
+    {
+      "rule": "stairsNoLanding",
+      "path": "blocks[152]",
+      "reason": "Zejście do kanału kończy się pod lustrem wody; wyjście sprawdza test `hubScene`."
+    },
+    {
+      "rule": "stairsNoLanding",
+      "path": "blocks[158]",
+      "reason": "Zejście do kanału kończy się pod lustrem wody; wyjście sprawdza test `hubScene`."
     }
   ]
 }

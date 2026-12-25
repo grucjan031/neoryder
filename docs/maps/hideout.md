@@ -33,15 +33,12 @@ Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex] [none|all]` (
 argument to stan kampanii), portrety: `node tools/screens/hideoutPortraits.mjs`. Zmienne: `SHOT_UPGRADES=all` (sale rozbudowy, kadry 60–69),
 `SHOT_SHIFT=night|dawn`, `SHOT_PORT`, `SHOT_WORKERS`.
 
-### Ostrzeżenia `map:qa`, które zostają
+### Wyjątki `map:qa`
 
-`npm run map:qa -- hideout`: 0 błędów. Pozostałe ostrzeżenia sprawdzono na zrzutach:
-
-- „Poza obrysem grywalnej podłogi” przy światłach i dekoracjach ściany zaginionych, tablicy misji i kanału: audyt nie zalicza posadzek
-  pomieszczeń bocznych i wody do obrysu; elementy stoją na podłodze albo wiszą na ścianie.
-- „Przenikające się modele” pod sklepieniem (y 12): żebra celowo wchodzą w kratownicę, a talerz anteny jest do niej przykręcony.
-- „Brak dojścia do końca rampy” przy zejściach do wody: rampa kończy się pod lustrem wody, poniżej podłogi liczonej przez audyt.
-  Test `hubScene` i przejście w grze potwierdzają, że gracz wychodzi z kanału.
+`npm run map:qa -- hideout`: 0 błędów i 0 ostrzeżeń. Świadome wyjątki (wnętrze wagonu Tea, pamiątki w kąciku Kuriera, części wielkiej
+latarni, świetlik w sklepieniu, zejście pod wodę) mają regułę i powód w `tools/hub/kamienna/_audit.mjs`; generator wpisuje je do
+`auditIgnore` układu i przerywa pracę, gdy wyjątek w nic nie trafia. Odcinek krawędzi peronu przy mostku ma `walkable`, żeby audyt
+liczył perony i sale do grywalnej podłogi.
 
 ### Skrzydło zachodnie (24 XII 2026)
 
@@ -70,7 +67,8 @@ i szyld nad granatową kotarą. W środku 7,4 × 6,4 m, wysokość 3,3 m, pośro
 - Magenta tylko w poświacie kamertonów i fali po zakupie; znak na ścianie jest fioletowy i matowy.
 - W M15 czerpnia jest zaryglowana od środka: `buildM15.mjs` zostawia kotarę i płytę w drzwiach, bez wnętrza.
 - **Tego samego dnia:** sala zaginionych świeci od świec, a lampa tylko pomaga; doszedł kurz w jej świetle i ciche trzaskanie knotów.
-  Kanał paruje w dwóch miejscach, a przecieki ze stropu słychać tam, gdzie widać krople.
+  Kanał paruje w dwóch miejscach, a przecieki ze stropu słychać tam, gdzie widać krople. Skrytki poczty wyszły zza wieszaka przy
+  bramkach na ścianę kuriera, a lampion na dachu składu dostał wysięgnik.
 
 **Miejsce na rozbudowę:** na zachód od x −32,4 (przy z > 13,9) i na południe od z 21,2 nie ma nic. Skrzydło rozbudowy zajmuje x −70…−15,
 z −23,5…9,4, więc korytarz z czerpni może iść tylko na południowy zachód. Nowa sala potrzebuje własnego lica ściany i wpisu

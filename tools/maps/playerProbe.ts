@@ -17,6 +17,7 @@ import { CommandRegistry } from '../../src/ui/debugCommands';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import type { RoomDefinition } from '../../src/world/roomSchema';
+import { hubRoom } from './hubRoom';
 import waves from '../../src/data/waves/roomTest.json';
 
 type P = { x: number; y: number; z: number };
@@ -52,7 +53,9 @@ const round = (p: P): P => ({
 
 /** Pokój z prawdziwymi kolizjami sceny (drzwi, windy, skrzynie, ściany kuloodporne), bez wrogów. */
 export async function openRoom(id: string) {
-  const room = structuredClone(roomDefinitions.get(id)!) as RoomDefinition;
+  const room = structuredClone(
+    id === 'hideout' ? hubRoom() : roomDefinitions.get(id)!,
+  ) as RoomDefinition;
   delete room.bossEnemy;
   const params = new URLSearchParams({ seed: 'probe' });
   const scene = new RoomScene(

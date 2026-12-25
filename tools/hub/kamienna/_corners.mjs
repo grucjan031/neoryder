@@ -8,7 +8,7 @@ export const SCHOOL = { x: 24.1, z: 8.6, desks: [7.45, 9.25] };
 
 export function buildCorners(L) {
   furn(L, 'kz_courier_wall', COURIER.x, 0, COURIER.z, Q, { h: 2.2 });
-  furn(L, 'kz_cargo_bike', -26.35, 0.02, 10.55, 0, { h: 1.1 });
+  furn(L, 'kz_cargo_bike', -26.05, 0.02, 10.55, 0, { h: 1.1 });
   neonText(L, 'POCZTA', WEST, 2.75, 7.3, 1.5, 0.42, Q, C.amber);
   glow(L, 'radial', WEST, 1.6, 7.6, 8, 5.6, Q, C.amber, 0.24);
 

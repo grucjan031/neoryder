@@ -3,6 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as prettier from 'prettier';
+import { auditExceptions } from './_audit.mjs';
 import { createLayout } from './_kit.mjs';
 import {
   BAR,
@@ -61,6 +62,7 @@ const layout = applyCampaign({
   ...L,
 });
 lightZones(layout);
+layout.auditIgnore = auditExceptions(layout);
 /** Każda lampa świeci tylko dla kamery w swoim pomieszczeniu i tuż przed jego wejściem. */
 function lightZones(L) {
   const grow = (r, x0, x1, z0, z1) => ({
