@@ -339,7 +339,7 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 
 Elementy `shuttle` (model na szynie z ruchomą bryłą pocisków) i `voiceScreen` (ekran, na którym model językowy komentuje walkę) oraz ruch ekranów z `printMotion.json` opisuje `docs/api.md`, sekcja „Szyna, głos modelu i ruchome ekrany”. Przykłady: centrum danych `run31` i muzeum `run33` (`voiceScreen` z `speaker: 'guide'`, przewodnik audio).
 
-Posadzka z jednej kwadratowej bryły potrafi przepuścić gracza stojącego nieruchomo dokładnie na jej przekątnej (przypadek graniczny kontrolera Rapiera, zauważony w atrium `run33` w punkcie 12, 12). Dużą kwadratową salę kładź z dwóch prostokątów.
+Rzut kapsuły Rapiera bywa ślepy, gdy styk leży co do milimetra na osi symetrii ściany bryły (przekątna, środek boku), niezależnie od jej wielkości. Dawniej gracz stojący tam nieruchomo wypadał przez posadzkę. Pilnuje tego `src/physics/moveGuard.ts`: każdy ruch gracza jest sprawdzany i w razie potrzeby liczony ponownie z miejsca przesuniętego o ok. 1 cm, a wrogów i cywilów trzyma jeden promień w dół. Posadzek nie trzeba dzielić. Sprawdzenie mapy: `node tools/maps/playerProbe.mjs <id> --stand`.
 
 Elementy `conveyor` (nośniki na torze: taśma, kolej podwieszana, spirala) i `arm` (ramię robota z chwytakiem) oraz pola `drive` i `solid` opisuje `docs/api.md`, sekcja „Ruchome linie”. Przykład: fabryka chipów `run32`.
 

@@ -26,6 +26,7 @@ import type { Settings } from '../core/save';
 import { Stats, type StatId } from '../core/stats';
 import { PlayerStamina, staminaStatsSchema } from './stamina';
 import { CollisionGroup, interactionGroups } from '../physics';
+import { moveCapsule } from '../physics/moveGuard';
 
 export interface PlayerWind {
   x: number;
@@ -366,8 +367,17 @@ export class PlayerController {
     );
     if (platform) this.controller.disableSnapToGround();
     const windScale = wind && s.grounded && !dashing ? wind.groundFraction : 1;
-    this.controller.computeColliderMovement(
+    const guarded = moveCapsule(
+      this.world,
+      this.controller,
+      this.body,
       this.collider,
+      {
+        halfSegment: halfSegment(s.height, t.capsuleRadius),
+        radius: t.capsuleRadius,
+        offset: t.controllerOffset,
+        member: CollisionGroup.Player,
+      },
       {
         x: (s.velocity.x + (wind?.x ?? 0) * windScale) * dt,
         y: platform
@@ -377,11 +387,10 @@ export class PlayerController {
               : s.velocity.y) * dt,
         z: (s.velocity.z + (wind?.z ?? 0) * windScale) * dt,
       },
-      QueryFilterFlags.EXCLUDE_SENSORS,
       this.groups,
       platform ? (c) => c.handle !== platform.floorHandle : undefined,
     );
-    const movement = this.controller.computedMovement();
+    const { movement } = guarded;
     this.resolveContacts(dt, movement);
     // Pomijamy mikrokorekty kontaktów Rapiera (metry), nie rzeczywisty ruch.
     if (
@@ -396,7 +405,7 @@ export class PlayerController {
         s.sprinting = false;
       }
     } else s.sprinting = false;
-    const position = this.body.translation();
+    const position = guarded.from;
     s.position = {
       x: position.x + movement.x,
       y:
@@ -414,7 +423,8 @@ export class PlayerController {
       this.dashEnded = false;
     }
     s.grounded =
-      s.velocity.y <= 0 && (!!platform || this.controller.computedGrounded());
+      s.velocity.y <= 0 &&
+      (!!platform || guarded.floor || this.controller.computedGrounded());
     if (s.grounded) {
       s.velocity.y = 0;
       s.coyoteMs = t.coyoteTimeMs;

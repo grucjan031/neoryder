@@ -3,13 +3,15 @@
  * eksploruje mapę makroakcjami (chód, skok, podwójny skok ze zrywem) i zapisuje, dokąd dotarł.
  * Wykrywa upadki poza mapę, ucieczki poza obrys, pułapki bez wyjścia i nieosiągalne podłogi.
  */
-import type { RigidBody } from '@dimforge/rapier3d-compat';
+import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
+import type { RigidBody, World } from '@dimforge/rapier3d-compat';
 import { Scene } from 'three';
 import { EventBus } from '../../src/core/events';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
 import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
 import type { InputSnapshot } from '../../src/core/input';
+import { CollisionGroup, interactionGroups } from '../../src/physics';
 import { PlayerController } from '../../src/player/playerController';
 import { RoomScene } from '../../src/scenes/roomScene';
 import { roomTestRun } from '../../src/scenes/roomTest';
@@ -18,6 +20,7 @@ import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import type { RoomDefinition } from '../../src/world/roomSchema';
 import { hubRoom } from './hubRoom';
+import { missionRoom } from './missionRoom';
 import waves from '../../src/data/waves/roomTest.json';
 
 type P = { x: number; y: number; z: number };
@@ -53,8 +56,9 @@ const round = (p: P): P => ({
 
 /** Pokój z prawdziwymi kolizjami sceny (drzwi, windy, skrzynie, ściany kuloodporne), bez wrogów. */
 export async function openRoom(id: string) {
+  const mission = missionRoom(id);
   const room = structuredClone(
-    id === 'hideout' ? hubRoom() : roomDefinitions.get(id)!,
+    mission?.room ?? (id === 'hideout' ? hubRoom() : roomDefinitions.get(id)!),
   ) as RoomDefinition;
   delete room.bossEnemy;
   const params = new URLSearchParams({ seed: 'probe' });
@@ -76,22 +80,21 @@ export async function openRoom(id: string) {
     } as never,
     new Scene(),
   );
-  return { room, scene };
+  return { room, scene, seeds: mission?.seeds ?? [], mission: !!mission };
 }
 
-export async function probe(
-  id: string,
-  { cellM = 1, advanced = false, maxCells = 20000, trace }: ProbeOptions = {},
-): Promise<ProbeResult> {
-  const { room, scene } = await openRoom(id);
+/** Kontroler gracza sondy w świecie pokoju; właściwy gracz sceny stoi z dala od mapy. */
+function probePlayer(
+  room: RoomDefinition,
+  scene: RoomScene,
+  advanced: boolean,
+) {
   // Pola prywatne: narzędzie diagnostyczne, nie kod gry.
-  const inner = scene as unknown as {
-    world: import('@dimforge/rapier3d-compat').World;
+  const { world, player: resident } = scene as unknown as {
+    world: World;
     player: PlayerController;
-    doors: Map<string, { collider: unknown }>;
   };
-  const world = inner.world;
-  inner.player.teleport({ x: 0, y: 900, z: 0 });
+  resident.teleport({ x: 0, y: 900, z: 0 });
   const player = new PlayerController(
     99_999 as never,
     world,
@@ -101,6 +104,143 @@ export async function probe(
     advanced ? ({ extraJumps: 1 } as never) : {},
   );
   world.step();
+  // Świat stoi (same bryły statyczne), więc zamiast pełnego kroku Rapiera wystarcza przenieść kapsułę.
+  const body = (player as unknown as { body: RigidBody }).body;
+  const tick = (input: InputSnapshot) => {
+    player.step(SIM_DT, input);
+    body.setTranslation(body.nextTranslation(), false);
+    world.propagateModifiedBodyPositionsToColliders();
+  };
+  return { world, player, tick };
+}
+
+const none = {
+  held: new Set<never>(),
+  pressed: new Set<never>(),
+  released: new Set<never>(),
+  lookDelta: { x: 0, y: 0 },
+} as unknown as InputSnapshot;
+
+/**
+ * Próba podłóg: gracz stoi, a potem idzie dokładnie po przekątnych i osiach każdej płyty. To jedyne
+ * miejsca, w których rzut kształtu Rapiera zawodzi (`src/physics/moveGuard.ts`), a sonda z siatki
+ * komórek trafia w nie tylko przypadkiem.
+ */
+export async function probeFloors(id: string, stepM = 0.5) {
+  const { room, scene } = await openRoom(id);
+  const { world, player, tick } = probePlayer(room, scene, false);
+  const lost: { at: P; block: P; walking: boolean }[] = [];
+  let tested = 0;
+  const groups = interactionGroups(CollisionGroup.Player, CollisionGroup.World);
+  const flags = QueryFilterFlags.EXCLUDE_SENSORS | QueryFilterFlags.ONLY_FIXED;
+  for (const block of room.blocks) {
+    const { size, position, rotation } = block;
+    if (Math.min(size.x, size.z) < 2 || rotation?.x || rotation?.z) continue;
+    const top = position.y + size.y / 2;
+    const turn = rotation?.y ?? 0;
+    const lines = [
+      [1, 1],
+      [1, -1],
+      [1, 0],
+      [0, 1],
+    ] as const;
+    for (const [lx, lz] of lines) {
+      const half = Math.hypot((lx * size.x) / 2, (lz * size.z) / 2);
+      const dx = (lx * size.x) / 2 / half;
+      const dz = (lz * size.z) / 2 / half;
+      const dir = {
+        x: dx * Math.cos(turn) + dz * Math.sin(turn),
+        z: -dx * Math.sin(turn) + dz * Math.cos(turn),
+      };
+      let n = 0;
+      for (let d = -half + 0.4; d < half - 0.4; d += stepM) {
+        const shift = [0, 1e-5, 1e-4, 1e-3][n++ % 4]!;
+        const at = {
+          x: position.x + dir.x * d + shift,
+          y: top,
+          z: position.z + dir.z * d,
+        };
+        const center = { ...at, y: top + HALF + 0.001 };
+        // Tylko wolne miejsca, w których tę płytę naprawdę czuć pod nogami.
+        let blocked = false;
+        for (const side of [-1, 0, 1]) {
+          const hit = world.projectPoint(
+            {
+              ...center,
+              y:
+                center.y +
+                side *
+                  (tuning.player.capsuleHeight / 2 -
+                    tuning.player.capsuleRadius),
+            },
+            true,
+            flags,
+            groups,
+          );
+          if (!hit) continue;
+          const gap = Math.hypot(
+            hit.point.x - center.x,
+            hit.point.y - center.y - side * 0.55,
+            hit.point.z - center.z,
+          );
+          if (hit.isInside || gap < tuning.player.capsuleRadius) blocked = true;
+        }
+        const ground = world.castRay(
+          new Ray(center, { x: 0, y: -1, z: 0 }),
+          HALF + 0.05,
+          true,
+          flags,
+          groups,
+        );
+        if (blocked || !ground) continue;
+        tested++;
+        for (const walking of [false, true]) {
+          player.teleport(center);
+          const yaw = Math.atan2(-dir.x, -dir.z);
+          for (let i = 0; i < (walking ? 20 : 60); i++) {
+            tick(
+              walking
+                ? ({
+                    ...none,
+                    held: new Set(['moveForward']),
+                    lookDelta: {
+                      x:
+                        (player.getState().yaw - yaw) /
+                        tuning.player.lookSensitivity,
+                      y: 0,
+                    },
+                  } as unknown as InputSnapshot)
+                : none,
+            );
+            const now = player.getState();
+            // Stopy pod wierzchem płyty, a płyta wciąż pod środkiem gracza: przeleciał przez nią.
+            const x = now.position.x - position.x;
+            const z = now.position.z - position.z;
+            const lx2 = x * Math.cos(turn) - z * Math.sin(turn);
+            const lz2 = x * Math.sin(turn) + z * Math.cos(turn);
+            if (
+              now.position.y - HALF < top - 0.06 &&
+              Math.abs(lx2) < size.x / 2 &&
+              Math.abs(lz2) < size.z / 2
+            ) {
+              lost.push({ at: round(at), block: round(position), walking });
+              break;
+            }
+          }
+        }
+      }
+    }
+  }
+  scene.dispose();
+  return { id, tested, lost };
+}
+
+export async function probe(
+  id: string,
+  { cellM = 1, advanced = false, maxCells = 20000, trace }: ProbeOptions = {},
+): Promise<ProbeResult> {
+  const { room, scene, seeds, mission } = await openRoom(id);
+  const { player, tick } = probePlayer(room, scene, advanced);
   // Areny bossów nie mają `walkable`: podłogą jest każda płyta z wierzchem na wysokości startu.
   const marked = room.blocks.filter((b) => b.walkable);
   const floors = marked.length
@@ -109,22 +249,19 @@ export async function probe(
         (b) =>
           Math.abs(b.position.y + b.size.y / 2 - room.playerSpawn.y) < 0.01,
       );
-  const lowest = Math.min(
-    room.playerSpawn.y,
-    ...floors.map((b) => b.position.y + b.size.y / 2),
-  );
+  // Misja oznacza `walkable` tylko tam, gdzie chodzą wrogowie; upadek to dopiero zejście pod wszystkie bryły.
+  const lowest = mission
+    ? Math.min(...room.blocks.map((b) => b.position.y - b.size.y / 2)) + 2.5
+    : Math.min(
+        room.playerSpawn.y,
+        ...floors.map((b) => b.position.y + b.size.y / 2),
+      );
   const bounds = {
     minX: Math.min(...floors.map((b) => b.position.x - b.size.x / 2)),
     maxX: Math.max(...floors.map((b) => b.position.x + b.size.x / 2)),
     minZ: Math.min(...floors.map((b) => b.position.z - b.size.z / 2)),
     maxZ: Math.max(...floors.map((b) => b.position.z + b.size.z / 2)),
   };
-  const none = {
-    held: new Set<never>(),
-    pressed: new Set<never>(),
-    released: new Set<never>(),
-    lookDelta: { x: 0, y: 0 },
-  } as unknown as InputSnapshot;
   const key = (p: P) =>
     `${Math.floor(p.x / cellM)}:${Math.round(p.y * 2)}:${Math.floor(p.z / cellM)}`;
   const feet = (p: P): P => ({ x: p.x, y: p.y - HALF, z: p.z });
@@ -155,19 +292,17 @@ export async function probe(
     x: (player.getState().yaw - yaw) / tuning.player.lookSensitivity,
     y: 0,
   });
-  // Świat stoi (same bryły statyczne), więc zamiast pełnego kroku Rapiera wystarcza przenieść kapsułę.
-  const body = (player as unknown as { body: RigidBody }).body;
-  const tick = (input: InputSnapshot) => {
-    player.step(SIM_DT, input);
-    body.setTranslation(body.nextTranslation(), false);
-    world.propagateModifiedBodyPositionsToColliders();
-  };
   const settle = () => {
     for (let i = 0; i < 6; i++) tick(none);
   };
   place(room.playerSpawn);
   settle();
-  const start = visit(null, feet(player.getState().position), true);
+  const starts = [visit(null, feet(player.getState().position), true)];
+  for (const seed of seeds) {
+    place(seed);
+    settle();
+    starts.push(visit(null, feet(player.getState().position), true));
+  }
   /** Makroakcja: kierunek, skok, liczba kroków. Zwraca, czy gracz wylądował. */
   const act = (
     from: string,
@@ -239,8 +374,8 @@ export async function probe(
   const reverse = new Map<string, string[]>();
   for (const [a, set] of edges)
     for (const b of set) (reverse.get(b) ?? reverse.set(b, []).get(b)!).push(a);
-  const back = new Set([start]);
-  const stack = [start];
+  const back = new Set(starts);
+  const stack = [...starts];
   while (stack.length)
     for (const prev of reverse.get(stack.pop()!) ?? [])
       if (!back.has(prev)) {

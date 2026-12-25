@@ -11,6 +11,7 @@ import { hitboxPoint, hitZones, sampleHitboxPose } from './hitboxRig';
 import { tuning as defaults, type Tuning } from '../core/tuning';
 import type { Vec3 } from '../core/math';
 import { CollisionGroup, interactionGroups } from '../physics';
+import { guardFloor } from '../physics/moveGuard';
 import type { EnemyDefinition } from './enemySchema';
 import type { EnemyDependencies } from './types';
 import {
@@ -475,6 +476,19 @@ export class EnemyBody {
         !separating.has(this.deps.entities.byCollider(collider.handle) ?? -1),
     );
     const movement = this.controller.computedMovement();
+    const landed =
+      !platform &&
+      guardFloor(
+        this.deps.world,
+        {
+          halfSegment: this.geometry.height / 2 - this.geometry.radius,
+          radius: this.geometry.radius,
+          offset: this.geometry.controllerOffset,
+          member: CollisionGroup.Enemy,
+        },
+        center,
+        movement,
+      );
     // Na szwie podestu Rapier może wyczerpać iteracje o płaską podłogę
     // bez ruchu. Przywróć odstęp kapsuły od rzeczywistego punktu styku.
     if (
@@ -509,7 +523,7 @@ export class EnemyBody {
     });
     if (
       this.verticalSpeed <= 0 &&
-      (platform || this.controller.computedGrounded())
+      (platform || landed || this.controller.computedGrounded())
     )
       this.verticalSpeed = 0;
     let wallSlam: WallSlam | null = null;
