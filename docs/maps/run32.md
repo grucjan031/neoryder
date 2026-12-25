@@ -30,7 +30,7 @@ Poziomy łączą: dwa biegi z hali na galerię, schody szatnia–stołówka, tra
 
 ## Linia od wlewka do ciężarówki
 
-Pas „za pojemnikami” z numerami etapów na podłodze prowadzi zgodnie z ruchem linii:
+Pas na podłodze z numerami etapów prowadzi zgodnie z ruchem linii:
 
 1. **Kryształ**: wyciągarki, wlewki odjeżdżają koleją podwieszaną przez szatnię.
 2. **Cięcie**: piły strunowe, ramiona wkładają wafle do pojemników.
@@ -42,7 +42,7 @@ Ruch dają elementy `conveyor` (7), `shuttle` (15), `arm` (10) i `spinner` (13) 
 
 ## Easter eggi i program R
 
-„Drzwi, które nie istnieją” (przepisy pożarowe każą je mieć, przepisy czystości zabraniają ich używać); tablica pomysłów załogi: „okno — odrzucono: wpada pył”, „premia — wydrukowano ulotkę o premii”; Ramię nr 4, pracownik miesiąca, i skrzynki „nie karmić”; zupa krzemowa w stołówce. Seria R to czternaście obroży, które „uciszają echo”. Trzynaście zużyto, odbiorcą jest Zbiór R z `run31`, a na karcie ktoś dopisał: „Czternasta wróciła. Pusta. — Irena”.
+„Drzwi, które nie istnieją” (przepisy pożarowe każą je mieć, przepisy czystości zabraniają ich używać); tablica pomysłów załogi: „okno — odrzucono: wpada pył”, „premia — wydrukowano ulotkę o premii”; Ramię nr 4, pracownik miesiąca, i skrzynki „nie karmić”; kartka przy wiacie palarni: „drzwi podparte, bo śluza śpiewa”; zupa krzemowa w stołówce. Seria R to czternaście obroży, które „uciszają echo”. Trzynaście zużyto, odbiorcą jest Zbiór R z `run31`, a na karcie ktoś dopisał: „Czternasta wróciła. Pusta. — Irena”.
 
 ## Mechanizmy
 
@@ -56,4 +56,22 @@ Do tego cztery beczki wybuchowe i dwa pulsujące pola elektryczne (trawialnia, p
 
 ## Modele i tekstury
 
-107 modeli `run32_*` (`tools/blender/sets/run32_fabryka.py`, `run32_zaplecze.py`), 5,8 MB. Tekstury rysuje `tools/textures/run32.py`: 10 powierzchni, 6 plakatów, 18 neonów i szyldów, hologram, atlas ekranów, atlas naklejek, farba marszruty. Bez obrazów generowanych.
+110 modeli `run32_*` (`tools/blender/sets/run32_fabryka.py`, `run32_zaplecze.py`), 5,8 MB. Tekstury rysuje `tools/textures/run32.py`: 10 powierzchni, 6 plakatów, 18 neonów i szyldów, hologram, atlas ekranów, atlas naklejek, farba marszruty. Bez obrazów generowanych.
+
+Powtarzalne części linii (koła, kosze, szuflady, wentylatory) i wszystkie ramiona rysuje wspólna instancjonowana siatka. Zeszło to ze średnio 900 do 731 wywołań rysowania, a z 1764 do 1261 w najcięższym kadrze.
+
+## Weryfikacja (25 grudnia 2026)
+
+- `map:qa`: 0 błędów, 0 ostrzeżeń.
+- `playerProbe --advanced`: 5109 komórek chodem, najwyżej 9,93 m, bez pułapek, upadków i wyjść poza obrys. W dziewięciu punktach gracz stoi poza siatką tras wrogów (przy ścianach i wannach).
+- `collisionAudit`: strzały zatrzymane w powietrzu najwyżej 0,37 m (duży szyld od strony placu), modele do 0,33 m. Przestrzały przez widoczne modele do 0,20 m w sześciu miejscach (piła, ramię, regał, maszyna, spirala). Niewidzialne ściany dla ciała do 0,57 m, ciało nie wchodzi w modele.
+- Testy: pełny zestaw 7446 zielonych. Osiem nie zmieściło się w budżecie czasu przy obciążonym komputerze (`arenaPerf`, `mapWalkCivilians`); uruchomione osobno przechodzą (19/19). `tsc` i ESLint bez uwag. Test wieżyczek jezdnych ma dla tej mapy 90 s zamiast 45 s, bo trasy między poziomami są długie.
+- Żywa gra: pięć mechanizmów klawiszem E, wszystkie dziewięć wyzwalaczy, 0 błędów strony. Fala z sześciu miejsc na trzech poziomach: za każdym razem czterech z czterech wrogów dochodzi do gracza, najdłużej 20,5 s z 55 m.
+- Czas klatki (1920 × 1080, bez limitu, mapy na przemian, mediana z czterech przebiegów, komputer obciążony innymi zadaniami): run32 6,9 ms, run28 7,0, run30 6,9, run31 6,4. W walce mediana 12,3 ms (run28 13,7, run30 12,5, run31 10,4).
+- Zrzuty: siedem rund, w ostatniej 54 kadry. Arkusze: `artifacts/maps/run32/`.
+
+## Ocena
+
+8,7/10: bezsensy 1,7; detal 1,8; nastrój 1,8; czytelność 1,6; charakter 1,8.
+
+Znane słabe miejsca: plac przed rampą ma duże połacie gładkiego asfaltu; moduły ścian sal czystych i piwnic nadal się powtarzają; w trawialni i linii R jasne ściany przy lampach są bliskie prześwietlenia; hala ma dużo drobnego konturu naraz. Wieżyczka jezdna potrafi raz na kilkadziesiąt przebiegów utknąć na blisko 30 s u szczytu zachodnich schodów hali. Nie sprawdzono ręcznej rozgrywki, e2e, dźwięku na słuch ani innego komputera.
