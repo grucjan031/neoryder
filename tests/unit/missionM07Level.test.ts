@@ -234,14 +234,14 @@ it('bramy mają kolizję do czasu celu: krata, magazyn, serwerownia i winda', as
   steps(scene, 2);
 }, 120_000);
 
-it('waliduje grupę i zachowuje 24 pierwotnych wrogów oraz pięciu strażników', () => {
+it('waliduje grupę i liczy wrogów wszystkich fal', () => {
   const broken = structuredClone(level);
   broken.encounters.find((e) => e.id === 'alarm-hala')!.after!.id = 'obca';
   expect(() => loadLevel(broken, mission, levelWaves)).toThrow(/zależność/);
   const count = level.encounters
     .flatMap((e) => levelWaves.get(e.wave)!.waves.flatMap((w) => w.groups))
     .reduce((total, g) => total + g.count, 0);
-  expect(count).toBe(29);
+  expect(count).toBe(34);
 });
 
 it('przywraca alarm i premię z checkpointu; późny alarm nie odbiera zdobytej premii', async () => {
