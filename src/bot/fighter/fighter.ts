@@ -664,8 +664,16 @@ export class Fighter {
       const dx = target.feet.x - p.x,
         dz = target.feet.z - p.z;
       // Samotnego wroga z tarczą trzeba przycisnąć: z daleka pociski tylko ją głaszczą.
-      const press = !blade && target.shieldUp && visible.length === 1;
-      const far = blade ? 1.5 + target.radius : press ? 2.4 : this.style.farM;
+      // Bariera Bastionu stoi 1,5 m przed nim i zatrzymuje tylko pociski, więc wchodzi się za nią.
+      const press =
+        !blade && (target.shieldUp || !!target.aimAt) && visible.length === 1;
+      const far = blade
+        ? 1.5 + target.radius
+        : press
+          ? target.aimAt
+            ? 1
+            : 2.4
+          : this.style.farM;
       const near = blade || press ? 0 : Math.max(this.style.nearM, 6);
       if (this.takeCover(view, visible)) {
         add(this.cover!.point.x - p.x, this.cover!.point.z - p.z, 2);
