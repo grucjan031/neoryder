@@ -61,7 +61,9 @@ it.each(['run4', 'run7', 'run9'])(
         const yaw =
           (Math.atan2(-(out.x - p.x), -(out.z - p.z)) * 180) / Math.PI;
         scene.teleportPlayer({ x: p.x, y, z: p.z }, yaw);
-        for (let i = 0; i < 80; i++)
+        // Marsz kończy się przy punkcie za drzwiami; stała liczba kroków potrafi go minąć.
+        const reached = () => Math.hypot(at().x - out.x, at().z - out.z) < 0.5;
+        for (let i = 0; i < 80 && !reached(); i++)
           scene.step(SIM_DT, snapshot('moveForward'));
         const q = at();
         console.log('wyjście', stop, JSON.stringify(q), JSON.stringify(out));

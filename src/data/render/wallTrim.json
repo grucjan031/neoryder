@@ -1,0 +1,122 @@
+{
+  "minWallM": 1.2,
+  "minHeightM": 2,
+  "maxStoreyM": 9,
+  "profiles": [
+    {
+      "id": "luxury",
+      "walls": ["lux_plaster_warm", "lux_wall_fabric", "lux_drywall"],
+      "skirting": {
+        "material": "res_dark_walnut",
+        "heightM": 0.14,
+        "depthM": 0.025
+      },
+      "cornice": { "material": "blk_white", "heightM": 0.1, "depthM": 0.05 }
+    },
+    {
+      "id": "residence",
+      "walls": ["res_arch_concrete", "res_dark_walnut", "off_wood_slat_wall"],
+      "skirting": { "material": "metal", "heightM": 0.1, "depthM": 0.02 },
+      "cornice": { "material": "metal", "heightM": 0.06, "depthM": 0.03 }
+    },
+    {
+      "id": "oldHouse",
+      "walls": [
+        "ech_wallpaper",
+        "ech_plaster_soot",
+        "pst_wallpaper",
+        "pst_wall_plaster",
+        "blk_wallpaper"
+      ],
+      "skirting": { "material": "wood", "heightM": 0.16, "depthM": 0.03 },
+      "cornice": { "material": "wood", "heightM": 0.07, "depthM": 0.05 }
+    },
+    {
+      "id": "institution",
+      "walls": [
+        "blk_wall_corridor",
+        "blk_smart_wall",
+        "brk_wall_block",
+        "brk_tile",
+        "trm_office_wall",
+        "tiles_wall",
+        "met_wall_tile_cream",
+        "met_wall_tile_green",
+        "stn_wall_tiles"
+      ],
+      "skirting": { "material": "metal", "heightM": 0.14, "depthM": 0.025 },
+      "cornice": { "material": "metal", "heightM": 0.1, "depthM": 0.06 }
+    },
+    {
+      "id": "industrial",
+      "walls": [
+        "trm_wall_concrete",
+        "trm_wall_panel",
+        "lab_bunker_concrete",
+        "mtr_concrete",
+        "cmd_wall_bunker",
+        "blm_wall_brick",
+        "blm_wall_tile",
+        "blm_wall_scrap",
+        "pst_wall_brick",
+        "concrete_raw_cast"
+      ],
+      "skirting": { "material": "metal", "heightM": 0.22, "depthM": 0.04 },
+      "cornice": { "material": "metal", "heightM": 0.14, "depthM": 0.08 },
+      "posts": {
+        "material": "metal",
+        "everyM": 4,
+        "minRunM": 6,
+        "widthM": 0.16,
+        "depthM": 0.06
+      }
+    },
+    {
+      "id": "technical",
+      "walls": [
+        "cmd_wall_black",
+        "mtr_wall_panel",
+        "bio_wall_panel",
+        "lab_cleanroom_wall",
+        "med_wall_panel",
+        "fus_shield_panel",
+        "fus_control_tile"
+      ],
+      "skirting": { "material": "metal", "heightM": 0.12, "depthM": 0.03 },
+      "cornice": { "material": "metal", "heightM": 0.1, "depthM": 0.05 },
+      "posts": {
+        "material": "metal",
+        "everyM": 5,
+        "minRunM": 7,
+        "widthM": 0.08,
+        "depthM": 0.035
+      }
+    },
+    {
+      "id": "vault",
+      "walls": ["vlt_wall_stone"],
+      "skirting": { "material": "vlt_dark", "heightM": 0.24, "depthM": 0.05 },
+      "cornice": { "material": "vlt_dark", "heightM": 0.14, "depthM": 0.08 },
+      "posts": {
+        "material": "vlt_dark",
+        "everyM": 5,
+        "minRunM": 7,
+        "widthM": 0.2,
+        "depthM": 0.06
+      }
+    },
+    {
+      "id": "club",
+      "walls": ["dc_acoustic_wall", "dc_black_lacquer"],
+      "skirting": { "material": "metal", "heightM": 0.12, "depthM": 0.03 },
+      "cornice": { "material": "metal", "heightM": 0.08, "depthM": 0.05 },
+      "posts": {
+        "material": "metal",
+        "everyM": 3,
+        "minRunM": 5,
+        "widthM": 0.06,
+        "depthM": 0.03
+      }
+    }
+  ]
+}

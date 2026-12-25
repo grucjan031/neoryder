@@ -334,6 +334,7 @@ oddzielnie, nie zmieniając wartości `tuning.render`.
 | ----------------- | ---------------- | ------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pixelRatio`      | 0,75             | 1      | 0 = DPR urządzenia | Koszt pikseli rośnie kwadratowo; high zachowuje wcześniejsze pełne DPR, bez nowego limitu 2                                                                               |
 | `outline`         | 0                | 1      | 1                  | Kolor + normalne/głębia + kompozycja: 3 przebiegi; low korzysta ze zwykłego renderu                                                                                       |
+| `aoSamples`       | 0                | 8      | 16                 | Cień otoczenia: próbki na piksel bufora 1/2; 0 pomija trzy przebiegi (low omija też cały pipeline)                                                                        |
 | `bloom`           | 0                | 1      | 1                  | Maska sceny i 4 rozmycia; low pomija wszystkie                                                                                                                            |
 | `bloomResolution` | 0,5 (nieaktywny) | 0,5    | 1                  | Mnożnik rozdzielczości: medium maska 1/4 bufora, rozmycia 1/8; high jak wcześniej 1/2 i 1/4                                                                               |
 | `reflections`     | 0                | 0      | 1                  | Odbita scena emisyjna + 2 rozmycia w 1/2; medium usuwa 3 przebiegi                                                                                                        |
@@ -348,8 +349,8 @@ pipeline stylu, także gradient nieba, mgłę odległości, winietę i impulsy p
 Materiały, oświetlenie, geometria i viewmodel nadal są rysowane. W `medium`
 zostają kontury, atmosfera i impulsy, a koszt maleje dzięki DPR, bloomowi,
 światłom i wyłączeniu odbić. Bez viewmodelu i impulsu neonStreet ma odpowiednio
-1 / 8 / 11 przebiegów (przy domyślnym stylu komiksowym `inkWidth > 0` dochodzi jeden przebieg maski
-krawędzi: 9 / 12). Są to koszty strukturalne, nie wyniki pomiaru FPS.
+1 / 11 / 14 przebiegów, w tym 3 przebiegi cienia otoczenia (przy domyślnym stylu komiksowym
+`inkWidth > 0` dochodzi jeden przebieg maski krawędzi: 12 / 15). Są to koszty strukturalne, nie wyniki pomiaru FPS.
 
 Wszystkie zmiany działają na żywo, także podczas pauzy; deszcz zachowuje bazową
 gęstość motywu, a ograniczenie stosuje tylko na czas aktualizacji oprawy.
@@ -494,6 +495,7 @@ liczbę wrogów, wynik `god`, błędy strony i ostatnie średnie profilera.
 | `pipeline`                                                              | `main.ts`: całe `pipeline.render()`, łącznie z przygotowaniem i przywróceniem stanu                    |
 | `color`                                                                 | `outline.ts`: kolor świata i viewmodelu; w low zwykły render                                           |
 | `normals`                                                               | `outline.ts`: normalne/głębia (również wariant mokrych materiałów) i viewmodel                         |
+| `ao`                                                                    | `ambientOcclusion.ts`: okluzja i dwa rozmycia w 1/2 rozdzielczości                                     |
 | `reflections`                                                           | `reflections.ts`: przygotowanie odbitej kamery, maska emisji i rozmycia                                |
 | `reflectionMask`, `reflectionBlurX`, `reflectionBlurY`                  | `bloom.ts` / `fullscreen.ts`: maska odbicia i dwa rozmycia                                             |
 | `bloom`                                                                 | `bloom.ts`: cały bloom selektywny                                                                      |
@@ -613,6 +615,8 @@ cele pośrednie są liniowe (HalfFloat), konwersja do sRGB następuje w ostatnim
    głębi (`noOutline.ts`) — bloom i odbicia nadal je rysują. Gdy odbicia są aktywne
    (`reflectionStrength × quality.reflections > 0`), zamiast `MeshNormalMaterial` działa wariant
    `WetNormals`: te same normalne, a kanał **A koduje `userData.wetness` materiału**.
+   Z tego bufora korzysta **cień otoczenia** (`ambientOcclusion.ts`, trzy małe przebiegi w 1/2
+   rozdzielczości, bez renderu sceny; patrz „Cień otoczenia”).
 3. **Odbicia** (`reflections.ts`, jeśli aktywne; patrz „Motywy Neon Noir”).
 4. **Bloom selektywny** (`quality.bloom > 0`, `tuning.render.bloom > 0` i `bloomStrength > 0`; `bloom.ts`):
    maska w 1/2 rozdzielczości bufora (× `quality.bloomResolution`), w której kolor mają tylko
@@ -797,12 +801,60 @@ Dla każdego piksela (kolejność ma znaczenie dla odtworzenia 1:1):
    twardy brzeg poszarpany fakturą ściany. Warianty `b` i `c` mają 1, kryjówka 0 (wygląd bez zmian). Farba: `rgb *= 1 + (szum − 0,5)·paintStrength·plain`
    (szum wartości 3D w przestrzeni świata: 0,6 × skala 1,7 + 0,4 × skala 6). Kreski: ukośne linie co `hatchSpacing` px
    (`fract(px.x·0,7 + px.y)`), tylko w półcieniach wokół `hatchThreshold`, przerywane szumem, kolor `outlineColor`.
+   Potem cień otoczenia (`applyAo`): po pasmach, żeby gradient został gładki.
 4. Niebo/mgła (wyżej).
 5. `rgb = mix(rgb, kolor_linii, krawędź)`.
 6. Bloom „over”: `rgb·(1 − clamp(a·bloomStrength, 0, 1)) + bloom.rgb·bloomStrength`.
 7. Winieta: `rgb *= 1 − vignetteStrength · smoothstep(vignetteRadius, vignetteRadius + vignetteSoftness, r)`,
    `r = |(uv − 0,5)·(aspect, 1)| / |(aspect, 1)| · 2`. `postFx = 0` zeruje siłę winiety.
 8. Konwersja do przestrzeni wyjściowej (sRGB).
+
+### Cień otoczenia (`src/render/ambientOcclusion.ts`)
+
+Ciemnieją kąty pomieszczeń, styk ściany z podłogą, miejsca pod meblami i przy stopach wrogów.
+Trzy przebiegi pełnoekranowe w 1/2 rozdzielczości (cel RG HalfFloat: okluzja, głębia w m) czytają
+gotowe normalne i głębię; scena nie jest rysowana drugi raz:
+
+1. **Okluzja**: spirala `quality.aoSamples` próbek wokół piksela. Każda próbka liczy się do dwóch
+   zasięgów w metrach świata: styku (`contactRadiusM`) i kąta (`roomRadiusM`), z wagą `1 − (d/R)²`,
+   więc obiekt dalej niż `roomRadiusM` przed ścianą nie zostawia na niej aureoli. Cień kąta jest
+   czytelny do ok. 2/3 zasięgu.
+2. **Rozmycie X i Y**: 5 próbek z wagami 0,5/1/1/1/0,5. Wzór obrotów ma okres 4×4 piksele i jest
+   przyklejony do ekranu, więc rozmycie go usuwa i szum nie pełza przy ruchu. Próbki spoza
+   płaszczyzny piksela środkowego odpadają (krawędzie zostają ostre).
+
+Kompozycja odczytuje bufor z wagą głębi i miesza kolor ku `ao.color × luminancja` (chłodny granat,
+nie czerń) z siłą `okluzja^curve × strength`. Bez cienia zostają: ręce i broń, niebo, listowie
+i obiekty bez konturu, emisja (maska bloomu przed rozmyciem oraz jasność od `emissiveStart`);
+czerwień wrogów dostaje część `enemyShare`. Cień gaśnie między `fadeNearM` a `fadeFarM`.
+
+Parametry leżą w `tuning.ao`, nie w `tuning.render`: motywy nadpisują cały blok `render`, a ich
+schemat i test `white` wymagają zgodności pól 1:1. Warunek działania (`aoStrength()`): `ao.enabled`,
+kamera perspektywiczna, `quality.aoSamples > 0` i motyw z `citySurfaceDetail > 0`. Motywy `white`,
+`simulation` i `infected` pozostają więc bez zmian i bez dodatkowych przebiegów. Motyw może osłabić cień
+polem `render.aoScale` (0..1, domyślnie 1): `hideout` ma 0,5, bo pełna siła ściemniała salę o 5–9%.
+
+Koszt etapu `ao` na RTX 3060 Laptop, 1920×1080, mediana trzech pomiarów (karta obciążona innymi
+zadaniami): high 0,82 ms w `run23` i 0,73 ms w `run26` (najwyżej 0,98 ms), medium 0,72 i 0,40 ms.
+Dochodzą 3 wywołania rysowania. Różnica w etapach `color` i `composite` ginie w szumie (do ok. 4 ms),
+więc koszt samego kształtowania światła nie jest zmierzony.
+
+### Światło na powierzchniach (`src/render/lightShaping.ts`)
+
+Białe, owalne plamy przy lampach miały dwie przyczyny: tłumienie `1/d^decay` bez dolnej granicy
+(lampa 5–30 cm od sufitu dawała kilkudziesięciokrotność bieli) oraz połysk gładkich posadzek
+i ścian, który przy `NoToneMapping` obcinał się do bieli. Moduł zmienia chunki Three.js
+(`lights_pars_begin`, `lights_fragment_end`) raz dla wszystkich materiałów oświetlanych:
+
+- odległość w tłumieniu świateł punktowych i stożkowych to `√(d² + minDistanceM²)`;
+- połysk: `x·l/(l + x)` z granicą `specularLimit` (szczyt odbicia zostaje, znika płaska biel);
+- kolano: od `kneeStart` jasność zbliża się wykładniczo do `kneeLimit`. Jasność to średnia
+  luminancji i najsilniejszego kanału, a kanały są skalowane razem, więc barwa lampy zostaje.
+
+Emisja i materiały Basic (neony, ekrany) nie przechodzą przez te wzory. Wartości: `tuning.surfaceLight`
+(jeden wspólny uniform, działa na żywo z lil-gui); motywy z `citySurfaceDetail = 0` dostają zera,
+czyli wzory Three.js, tak samo motyw z `render.surfaceShaping = 0`. Tak ustawiony jest `hideout`: tam blask
+ogniska i lamp w mokrej posadzce jest zamierzony, a światła dobrane pod wzory Three.js. `kneeLimit` musi być mniejsze od `ao.emissiveStart`.
 
 ### Kompozycja końcowa i impulsy
 
@@ -1283,7 +1335,7 @@ Wszystkie nowe pola `tuning.render` widoczne są automatycznie w lil-gui:
 ### Koszt i kontrola
 
 Przy włączonym bloomie, bez impulsu i viewmodelu: white = **8 przebiegów**,
-neonStreet = **11 przebiegów**. W obu: kolor i normalne/głębia w pełnej
+neonStreet = **14 przebiegów** (3 z nich to cień otoczenia w 1/2). W obu: kolor i normalne/głębia w pełnej
 rozdzielczości, maska bloomu w 1/2, cztery rozmycia w 1/4, kompozycja w pełnej.
 Neon dodaje maskę odbicia i dwa rozmycia w 1/2. Panorama uczestniczy w istniejących
 przebiegach geometrii. Viewmodel dodaje po jednym wywołaniu renderu w kolorze,
@@ -1485,6 +1537,12 @@ Wszystko na wspólnych uniformach (`syncEnemyRim()` w `syncMaterials()`), klucze
 stałe: `enemyRim1.00` i `enemyRim0.60`. Poświata jest częścią materiału, więc działa też przy
 `?look=off`. Zapowiedź ciosu nie do zablokowania (bursztyn) klonuje tylko materiały
 `mat_enemy_glow` (wizjer, końcówka pałki, rdzeń, ostrze), które poświaty nie mają.
+**Bryła i detal stroju.** Ten sam shader cieniuje czerwień według kierunku normalnej względem kamery
+(`enemyFormShade`), żeby płyty nie zlewały się w jedną plamę, i czyta wypiekany atrybut `_SURF`:
+cień szczelin (`enemySurfShade`), jaśniejszą przetartą krawędź (`enemySurfEdge`) i różnice odcienia
+między płytami (`enemySurfTint`). Model bez atrybutu dostaje wartości neutralne. Wypiek: `bake_surface`
+w `tools/blender/enemy_kit.py`; maszyny z kodu liczą to samo w `src/enemies/machineViews.ts`.
+
 `enemyRimAt()` to odpowiednik shadera w TS do testów (`tests/unit/enemyRim.test.ts`).
 
 ## Pomiar referencyjny (S1-04)

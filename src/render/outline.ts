@@ -26,12 +26,18 @@ import type {
 import type { EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
+import {
+  AmbientOcclusionPass,
+  aoCompositeShader,
+  aoStrength,
+} from './ambientOcclusion';
 import { BloomPass } from './bloom';
 import { FrameScene } from './frameScene';
 import { getQuality, getResolutionScale } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
 import { surfaceTexture, texturesSettled } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
+import { syncLightShaping } from './lightShaping';
 import { syncMaterials } from './materials';
 import { hasFoliage, hideNoOutline } from './noOutline';
 import { PostFxPass, PostFxState } from './postFx';
@@ -308,6 +314,7 @@ const fragmentShader = /* glsl */ `
   uniform float hatchSpacing;
   uniform float paintStrength;
   varying vec2 vUv;
+  ${aoCompositeShader}
 
   vec3 normalAt(vec2 uv) {
     return textureLod(normalMap, uv, 0.0).xyz * 2.0 - 1.0;
@@ -476,6 +483,9 @@ const fragmentShader = /* glsl */ `
       }
     }
     if (viewmodelColor && inkSuppressedAt(vUv)) edge = 0.0;
+    // Powierzchnia koloru leży na głębi normalnych: listowie i obiekty bez konturu nie mają cienia.
+    bool aoSurface = rawDepth >= 0.0 && rawDepth < 1.0 && !viewmodelColor &&
+      metricDepth(texture2D(colorDepthMap, vUv).x) > centerDepth * 0.995 - 0.01;
     if (!viewmodelColor && foliageCovers(vUv, rawDepth)) {
       edge = 0.0;
       rawDepth = texture2D(colorDepthMap, vUv).x;
@@ -544,6 +554,8 @@ const fragmentShader = /* glsl */ `
         rgb = mix(rgb, outlineColor, hatch * hatchStrength * plain);
       }
     }
+    // Cień otoczenia po pasmach (gradient zostaje gładki), a przed mgłą, tuszem i bloomem.
+    if (aoAmount > 0.0 && aoSurface) rgb = applyAo(rgb, color.rgb, centerDepth);
     // Brak geometrii w buforze głębi koloru = niebo. Gradient nieba jest już w buforze koloru
     // (tło rysowane w przebiegu koloru przed obiektami przezroczystymi, skyBackgroundFragment),
     // więc hologramy, deszcz i viewmodel na niebie mają poprawne krycie; tu tylko błysk burzy
@@ -877,6 +889,14 @@ export class StylePipeline {
     hatchThreshold: { value: 0.22 },
     hatchSpacing: { value: 5 },
     paintStrength: { value: 0 },
+    aoMap: { value: null as Texture | null },
+    aoAmount: { value: 0 },
+    aoCurve: { value: 1 },
+    aoColor: { value: new Color() },
+    aoEmissiveRange: { value: new Vector2(1, 2) },
+    aoEnemy: { value: 1 },
+    emissionMask: { value: null as Texture | null },
+    emissionMaskActive: { value: false },
   };
   private readonly composite = new FullscreenPass(
     new ShaderMaterial({
@@ -941,6 +961,7 @@ export class StylePipeline {
   private readonly clearColor = new Color();
   /** Tworzone przy pierwszym użyciu: wyłączone przełączniki nie kosztują pamięci. */
   private bloom: BloomPass | undefined;
+  private ao: AmbientOcclusionPass | undefined;
   private reflections: ReflectionPass | undefined;
   private wetNormals: WetNormals | undefined;
   private postFx: PostFxPass | undefined;
@@ -1000,6 +1021,7 @@ export class StylePipeline {
     this.uniforms.texelSize.value.set(1 / w, 1 / h);
     this.uniforms.aspect.value = w / h;
     this.bloom?.setSize(w, h);
+    this.ao?.setSize(w, h);
     this.reflections?.setSize(w, h);
     this.postFx?.setSize(w, h);
   }
@@ -1014,6 +1036,7 @@ export class StylePipeline {
     dt?: number,
   ): void {
     syncMaterials();
+    syncLightShaping();
     const now = performance.now();
     const frameDt =
       dt ?? (this.lastRenderMs > 0 ? (now - this.lastRenderMs) / 1000 : 0);
@@ -1140,6 +1163,15 @@ export class StylePipeline {
     uniforms.hatchThreshold.value = t.hatchThreshold;
     uniforms.hatchSpacing.value = t.hatchSpacing * pixels;
     uniforms.paintStrength.value = t.paintStrength;
+    const aoAmount = aoStrength(uniforms.perspective.value);
+    uniforms.aoAmount.value = aoAmount;
+    uniforms.aoCurve.value = Math.max(tuning.ao.curve, 0.05);
+    uniforms.aoColor.value.set(tuning.ao.color);
+    uniforms.aoEnemy.value = Math.min(Math.max(tuning.ao.enemyShare, 0), 1);
+    uniforms.aoEmissiveRange.value.set(
+      tuning.ao.emissiveStart,
+      Math.max(tuning.ao.emissiveEnd, tuning.ao.emissiveStart + 1e-3),
+    );
     // Rozgrzewka kompiluje oba warianty kompozycji: pierwsze trafienie gracza włącza `postFx`.
     const impulse = postFxOn && (this.postFxState.active || this.warming);
 
@@ -1197,6 +1229,14 @@ export class StylePipeline {
       } finally {
         frameProfiler?.end();
       }
+      if (aoAmount > 0) {
+        if (!this.ao) {
+          this.ao = new AmbientOcclusionPass(uniforms);
+          this.ao.setSize(this.colorTarget.width, this.colorTarget.height);
+        }
+        this.ao.render(renderer);
+        uniforms.aoMap.value = this.ao.texture;
+      }
       if (uniforms.reflectionStrength.value > 0) {
         this.reflections ??= new ReflectionPass(
           this.colorTarget.width,
@@ -1234,6 +1274,8 @@ export class StylePipeline {
         ? this.bloom!.texture
         : this.colorTarget.texture;
       uniforms.bloomStrength.value = bloomOn ? t.bloomStrength : 0;
+      uniforms.emissionMaskActive.value = bloomOn;
+      uniforms.emissionMask.value = bloomOn ? this.bloom!.maskTexture : null;
       scene.overrideMaterial = override;
       scene.background = background;
       renderer.setClearColor(this.clearColor, clearAlpha);
@@ -1383,6 +1425,7 @@ export class StylePipeline {
     this.inkTiles.dispose();
     this.postFx?.dispose();
     this.bloom?.dispose();
+    this.ao?.dispose();
     this.reflections?.dispose();
     this.wetNormals?.dispose();
   }
