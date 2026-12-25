@@ -537,12 +537,12 @@ describe('Strzelec: Saper', () => {
     expect(DUMMY_HP - r.hp(c)).toBeLessThan(damage);
     // Zabity wybuchem nie płonął przed trafieniem, więc łańcuch wymaga wcześniejszego ognia.
     const d = r.spawn('gunner', -8, -5, 10);
-    const e = r.spawn('gunner', -10, -5);
+    const e = r.spawn('dummy', -10, -5);
     r.statuses.apply(d, { id: 'burning', durationS: 5 }, r.playerId);
     r.statuses.apply(e, { id: 'burning', durationS: 5 }, r.playerId);
     r.gun(d, 9999);
     r.run(0.25);
-    expect(45 - r.hp(e)).toBeGreaterThanOrEqual(damage - 1);
+    expect(DUMMY_HP - r.hp(e)).toBeGreaterThanOrEqual(damage - 1);
     expect(r.statuses.has(e, 'burning')).toBe(true);
   });
 

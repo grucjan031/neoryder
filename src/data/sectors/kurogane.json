@@ -57,8 +57,8 @@
     "boss": 300
   },
   "threat": {
-    "base": { "combat": 9.5, "elite": 15.5 },
-    "perLayer": { "combat": 3, "elite": 3.8 },
+    "base": { "combat": 10.5, "elite": 16.5 },
+    "perLayer": { "combat": 3.1, "elite": 3.9 },
     "waveCount": {
       "combat": { "min": 3, "max": 3 },
       "elite": { "min": 3, "max": 3 }

@@ -96,7 +96,7 @@
           "description": "Zabójstwo wręcz leczy {health} pkt zdrowia.",
           "cost": 1,
           "params": {
-            "health": 2
+            "health": 1
           }
         },
         {

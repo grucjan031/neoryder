@@ -56,10 +56,10 @@
           "description": "Zabójstwo strzałem w głowę znaczy {targets} najbliższych wrogów w promieniu {rangeM} m: przez {durationS} s dostają o {bonus%} więcej obrażeń.",
           "cost": 3,
           "params": {
-            "targets": 3,
+            "targets": 4,
             "rangeM": 18,
-            "durationS": 6,
-            "bonus": 0.4
+            "durationS": 8,
+            "bonus": 0.2
           }
         }
       ]

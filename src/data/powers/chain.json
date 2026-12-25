@@ -4,14 +4,14 @@
   "summary": "Wyładowanie, które przeskakuje z celu na cel i przeciąża wrogów.",
   "icon": "powers/chain",
   "kind": "chain",
-  "cost": 17,
-  "cooldownS": 1.1,
+  "cost": 10,
+  "cooldownS": 0.7,
   "rangeM": 14,
   "coneDeg": 20,
   "jumps": 3,
   "jumpRangeM": 5,
-  "damage": 40,
-  "falloff": 0.25,
+  "damage": 50,
+  "falloff": 0.45,
   "tags": ["#power", "#elektrycznosc"],
   "statuses": [
     {
@@ -27,7 +27,7 @@
   },
   "levels": [
     {
-      "description": "40 obrażeń, 3 przeskoki do 5 m. Każdy kolejny cel dostaje o 25% mniej.",
+      "description": "50 obrażeń, 3 przeskoki do 5 m. Każdy kolejny cel dostaje o 45% mniej.",
       "patches": []
     },
     {

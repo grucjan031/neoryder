@@ -66,7 +66,7 @@
     },
     "pools": {
       "combat": {
-        "helixGuard": 8,
+        "helixGuard": 6,
         "helixMedic": 3,
         "assaulter": 2,
         "drone": 2,
@@ -101,7 +101,7 @@
         "broodMother": 1
       },
       "elite": {
-        "helixGuard": 10,
+        "helixGuard": 7,
         "helixMedic": 4,
         "assaulter": 2,
         "drone": 1,

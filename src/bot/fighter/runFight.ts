@@ -504,7 +504,7 @@ export async function runFight(
               : type === 'puzzle'
                 ? 5
                 : type === 'elite'
-                  ? config.skill === 'good' && !hurt
+                  ? config.skill === 'good' && config.level >= 10 && !hurt
                     ? 1
                     : 4
                   : 2;

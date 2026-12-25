@@ -88,7 +88,7 @@ przez `timeScale` wariantu, biegną w czasie gracza i zatrzymują się w hitstop
 Kolejne akcje mogą przerwać widok wykończenia.
 Tarcza Tarczownika i parowanie Egzekutora przepuszczają `#execute`;
 zwykły lekki cios nadal jest blokowany. Po śmierci celu system przyznaje 20
-energii Rezonansu i 6 zdrowia z zachowaniem limitów zasobów. Zod waliduje obie
+energii Rezonansu i 3 zdrowia z zachowaniem limitów zasobów. Zod waliduje obie
 wartości z `src/data/melee/executeRewards.json` przy ładowaniu.
 Zwykła nagroda energii za zabójstwo wręcz nadal działa niezależnie.
 Ochrona gracza trwa 0,4 s czasu świata i obejmuje synchroniczne skutki
