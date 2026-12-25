@@ -64,3 +64,8 @@
 :root .ui-interactive:focus-visible {
   box-shadow: inset 0 0 0 3px #ffc778 !important;
 }
+
+/* Płótno gry trzyma fokus przez całą walkę: obwódka na nim to ramka na cały ekran, nie wskazówka. */
+:root canvas[tabindex]:is(:focus, :focus-visible) {
+  outline: none !important;
+}
