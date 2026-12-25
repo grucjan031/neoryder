@@ -187,7 +187,13 @@
     "ticket_machine",
     "run31_aisle_roof",
     "run32_blade",
-    "run32_drawer"
+    "run32_drawer",
+    "run33_dome",
+    "run33_skydome",
+    "run33_spots",
+    "run33_puff",
+    "run33_banner",
+    "run33_sun"
   ],
   "stairPatterns": ["stair", "_step", "ramp", "flight"],
   "doorPatterns": [
@@ -277,7 +283,9 @@
     "run32_wall",
     "run32_mess_",
     "run32_ext",
-    "run32_rail"
+    "run32_rail",
+    "run33_rail",
+    "run33_ramp"
   ],
   "stretchModels": {
     "pillar": [1, 4, 1],
@@ -319,6 +327,14 @@
       "front": "+z"
     },
     "mall_checkout_counter": {
+      "front": "+z",
+      "user": "-z"
+    },
+    "run33_desk": {
+      "front": "+z",
+      "user": "-z"
+    },
+    "run33_till": {
       "front": "+z",
       "user": "-z"
     }

@@ -1,4 +1,4 @@
-// Zrzuty map run28–run32 do oceny wizualnej: node tools/screens/placeShots.mjs <run28|run29|run30|run31|run32> [katalog]
+// Zrzuty map run28–run33 do oceny wizualnej: node tools/screens/placeShots.mjs <run28|run29|run30|run31|run32|run33> [katalog]
 // Lista kadrów („x,z,yaw,pitch,y”) trafia do mapTour.mjs, który sam uruchamia i zamyka serwer.
 import { spawnSync } from 'node:child_process';
 
@@ -52,6 +52,46 @@ const SHOTS = {
     '-5,7,60,0,-4.4',
     '1,0,-90,0,-4.4',
     '16,6,40,0,-4.4',
+  ],
+  run33: [
+    // Kasa, atrium, sklep.
+    '0,24.6,0,3',
+    '-3,18,130,0',
+    '0,14.4,0,10',
+    '12,12,40,6',
+    '-12.6,-11,-130,6',
+    '-4,6.6,-30,14',
+    '3,4.2,10,-10',
+    '20.4,24.4,45,4',
+    '9.2,20.8,-90,4',
+    // Zachód: Dolne i burza. Wschód: dom i roboty.
+    '-16.4,6,80,2',
+    '-24.6,-2.4,170,0',
+    '-17,-9.8,90,10',
+    '-26.6,-14,-140,8',
+    '16.4,8.4,-85,0',
+    '16.4,12.4,-70,0',
+    '16.6,-7.6,-90,10',
+    '21,-1.6,60,8',
+    // Zaplecze.
+    '-21,-16.4,10,6',
+    '-20,-24.6,-150,4',
+    '-2.6,-16.6,10,0',
+    '4,-21,-90,0',
+    '24,-20.6,-90,0',
+    '27.4,-20.6,-90,-4',
+    // Piętro.
+    '0,13,0,0,4.5',
+    '-9.5,-3,-100,-4,4.5',
+    '-16.6,0.2,110,14,4.5',
+    '-29,14.6,-40,6,4.5',
+    '28.8,14.6,40,4,4.5',
+    '17,1.6,-140,2,4.5',
+    '28.8,-3,40,-8,4.5',
+    '0,16.6,165,0,4.5',
+    '-11,16.6,-140,0,4.5',
+    '2.4,-17,30,2,4.5',
+    '18.6,-16.6,60,0,4.5',
   ],
   run31: [
     // Bramka i hala.
@@ -229,7 +269,7 @@ const SHOTS = {
 const [id, out = 'artifacts/maps'] = process.argv.slice(2);
 if (!SHOTS[id])
   throw new Error(
-    'Użycie: node tools/screens/placeShots.mjs <run28|run29|run30|run31|run32> [katalog]',
+    'Użycie: node tools/screens/placeShots.mjs <run28|run29|run30|run31|run32|run33> [katalog]',
   );
 const { status } = spawnSync(
   process.execPath,

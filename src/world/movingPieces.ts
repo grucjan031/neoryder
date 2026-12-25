@@ -7,8 +7,8 @@ import { blockGroups, movingShape, yawRotation } from './bulletBlockers';
 import { carrierPose } from './conveyors';
 import type { ConveyorDefinition } from './conveyors';
 import type { SetPieceDefinition } from './dressingSchema';
-import { shuttleArrivals, shuttlePosition } from './shuttles';
-import type { ShuttleDefinition } from './shuttles';
+import { shuttleArrivals, shuttlePosition, spinnerRotation } from './shuttles';
+import type { ShuttleDefinition, SpinnerDefinition } from './shuttles';
 
 /** Postać, która może wejść ruchomej bryle w drogę: środek kapsuły. */
 export interface MovingTarget {
@@ -69,6 +69,14 @@ const shuttlePose =
     yaw: def.yaw ?? 0,
     lap: 0,
   });
+const spinnerPose =
+  (def: SpinnerDefinition) =>
+  (timeS: number): Pose => ({
+    position: def.position,
+    rotation: spinnerRotation(def, timeS),
+    yaw: def.yaw ?? 0,
+    lap: 0,
+  });
 const carrier =
   (def: ConveyorDefinition, index: number) =>
   (timeS: number): Pose => {
@@ -77,7 +85,7 @@ const carrier =
   };
 
 /**
- * Ruchome elementy scenografii: szyny, przenośniki i ramiona. Każda linia ma własny zegar, który
+ * Ruchome elementy scenografii: szyny, przenośniki, ramiona i obrotowe bryły z `blockerTurns`. Każda linia ma własny zegar, który
  * mechanizm może zatrzymać; pełne bryły (`solid`) nigdy nie najeżdżają na postać, tylko czekają.
  * Widok czyta te same zegary (`time`), więc kula trafia w to, co widać.
  */
@@ -102,7 +110,17 @@ export class MovingPieces {
         def.kind !== 'conveyor' &&
         def.kind !== 'arm'
       ) {
-        if (def.kind === 'spinner') this.line(def.drive);
+        if (def.kind === 'spinner') {
+          this.line(def.drive);
+          if (def.blocksBullets && def.blockerTurns)
+            this.add(
+              world,
+              def.drive ?? '',
+              def.model,
+              spinnerPose(def),
+              def.scale,
+            );
+        }
         continue;
       }
       const line = def.drive ?? '';

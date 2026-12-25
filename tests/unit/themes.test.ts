@@ -66,6 +66,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'metroStation',
     'modelRain',
     'mothDepot',
+    'museumNight',
     'neonStreet',
     'nereida',
     'panopticon',

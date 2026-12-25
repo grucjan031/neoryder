@@ -121,6 +121,7 @@ describe('pogoda z danych', () => {
       'mallAfterHours',
       'metroStation',
       'modelRain',
+      'museumNight',
       'oceanarium',
       'prison',
       'rain',
