@@ -57,7 +57,7 @@ const VAULT = { span: 13, rise: 7.9 };
 const BAYS = Array.from({ length: 9 }, (_, i) => DOL.z0 + 3 + i * 6);
 const WALL = 'mtr_concrete';
 const LOW = 'kz_block_wall';
-const HALL_FLOOR = 'kz_platform_paver';
+const HALL_FLOOR = 'dol_hall_paver';
 const up = { ceiling: true };
 
 const MAP = JSON.parse(
@@ -202,6 +202,7 @@ function hall(L) {
       );
     }
   }
+  dado(L);
   // Tor i skład.
   for (let z = TRACK.z0 + 2; z < z1 - 1; z += 4)
     decor(L, 'kz_track', TRACK.x, PIT, z, Q);
@@ -332,9 +333,29 @@ function hall(L) {
   );
 }
 
+/** Lamperia z zielonych kafli starej stacji: mur przestaje być jedną szarą płaszczyzną. */
+function dado(L) {
+  const { x0, x1, z0, z1 } = DOL;
+  const h = FLOOR + 1.72;
+  const strip = (a, b, face) => {
+    const [xa, xb] = face < 0 ? [x0, x0 + 0.02] : [x1 - 0.02, x1];
+    const [ca, cb] = face < 0 ? [x0, x0 + 0.05] : [x1 - 0.05, x1];
+    box(L, xa, xb, FLOOR, h, a, b, 'met_wall_tile_green');
+    box(L, ca, cb, h, h + 0.07, a, b, 'run9_tile_ochre');
+  };
+  strip(z0, z1, -1);
+  let from = z0;
+  for (const { a, b } of [...Object.values(DOORS), { a: z1, b: z1 }]) {
+    if (a - 0.2 > from) strip(from, a - 0.2, 1);
+    from = b + 0.2;
+  }
+  box(L, x0, x1, FLOOR, h, z0, z0 + 0.02, 'met_wall_tile_green');
+  box(L, x0, x1, h, h + 0.07, z0, z0 + 0.05, 'run9_tile_ochre');
+}
+
 function terrace(L) {
   const { x0, x1, z0 } = DOL;
-  slab(L, R(x0, x1, z0, TERRACE_Z), -0.3, 0, 'kz_floor_mesh', {
+  slab(L, R(x0, x1, z0, TERRACE_Z), -0.3, 0, 'ech_boards', {
     walkable: true,
   });
   slab(L, R(AXIS - 2.1, AXIS + 2.1, z0 - 0.8, z0), -0.4, 0, 'kz_forge_floor', {
@@ -510,7 +531,9 @@ function cellar(L, r, door, floor, wall) {
     wallZ(T, r.z0, r.z1, r.x0, r.x0 + 0.08, 0, h, wall, [
       { a: door.a, b: door.b, top: door.h },
     ]);
-    ceiling(T, r, h, 'concrete', { strip: null });
+    ceiling(T, r, h, 'dol_night_paint', {
+      strip: null,
+    });
     // Ościeże widoczne z drugiego końca hali.
     const x = DOL.x1 - 0.06;
     for (const z of [door.a - 0.1, door.b + 0.1])
@@ -531,6 +554,7 @@ function cellar(L, r, door, floor, wall) {
 export function furnishDolna(L) {
   lights(L);
   banners(L);
+  murals(L);
   mapWall(L);
   sink(L, (T) => {
     kitchen(T);
@@ -556,11 +580,11 @@ function lights(L) {
   lamp(L, AXIS, 4.6, 11.6, C.amber, 34, 14, { floorY: 0 });
   lamp(L, -55.4, -1.4, 15.4, C.amber, 34, 12);
   lamp(L, -39.4, -1.2, 17, C.violet, 24, 10);
-  lamp(L, AXIS, 3, 25, C.white, 120, 26, { priority: 1.5 });
-  lamp(L, -39.6, -1.6, 29, C.amber, 46, 13);
-  lamp(L, -54, -0.8, 34, C.blue, 52, 15);
-  lamp(L, AXIS, 3, 43, C.white, 105, 25, { priority: 1.4 });
-  lamp(L, -39.4, -1.4, 40.4, C.amber, 34, 12);
+  lamp(L, AXIS, 3.4, 25, C.white, 66, 26, { priority: 1.5 });
+  lamp(L, -39.6, -1.6, 29, C.amber, 56, 14);
+  lamp(L, -54.6, -0.6, 34, C.blue, 60, 16);
+  lamp(L, AXIS, 3.4, 43, C.white, 56, 25, { priority: 1.4 });
+  lamp(L, -38.6, -1.2, 45.6, C.violet, 46, 14);
   lamp(L, AXIS, 0.6, 57, C.amber, 74, 17, { priority: 1.6 });
   for (const [r, color, power] of [
     [HOSPITAL, C.white, 30],
@@ -571,7 +595,7 @@ function lights(L) {
       z = (r.z0 + r.z1) / 2;
     const seen = { visibleFrom: seenIn(r), floorY: FLOOR };
     // Nisko, żeby nie wypalało plamy na stropie nad kloszem.
-    light(L, x - 2, FLOOR + 1.95, z, color, power * 0.72, 10, {
+    light(L, x - 2, FLOOR + 1.95, z, color, power * 0.62, 11, {
       ...seen,
       priority: 1.6,
     });
@@ -581,13 +605,13 @@ function lights(L) {
       FLOOR + 2.1,
       z + 2.4,
       r === PRESS ? C.violet : r === ARMORY ? C.blue : C.green,
+      11,
       7,
-      6,
       seen,
     );
   }
   const inShaft = R(DOL.x1 - 6, SHAFT.x1, 2, SHAFT.end);
-  light(L, -30.1, FLOOR + 2.3, 14.4, C.green, 4, 7, {
+  light(L, -31.6, FLOOR + 1.7, 14.5, C.amber, 5, 7, {
     visibleFrom: inShaft,
     floorY: FLOOR,
   });
@@ -643,6 +667,21 @@ function banners(L) {
   );
   hang('iskra', AXIS + 7, 18.8, 5.4);
   hang('iskra', AXIS - 7, 48.8, 5.4);
+}
+
+/** Murale między filarami, nad lamperią: każdy przy swoim kawałku hali. */
+function murals(L) {
+  const west = DOL.x0 + 0.03;
+  const east = DOL.x1 - 0.03;
+  for (const [name, x, y, z, w, h, yaw] of [
+    ['bread', west, -1.35, 15.8, 5.2, 2.72, Q],
+    ['train', west, -1.5, 21.8, 5.2, 2.17, Q],
+    ['city', east, -0.9, 27.8, 5.2, 2.17, -Q],
+    ['lamps', east, -1.05, 39.8, 5.2, 2.17, -Q],
+  ])
+    panel(L, 'poster', `dol_mural_${name}`, x, y, z, w, h, yaw, {
+      glow: 0.3,
+    });
 }
 
 /** Mapa miasta na końcu hali. Każda ukończona misja zapala swój znak na zielono. */
@@ -750,6 +789,17 @@ export function dolnaSigns(L) {
   );
   neonText(
     L,
+    'ODDAJ CZYSTĄ',
+    -30,
+    FLOOR + 2.75,
+    ARMORY.z0 + 0.06,
+    2.6,
+    0.4,
+    0,
+    C.blue,
+  );
+  neonText(
+    L,
     'WYJŚCIE NA AKCJE',
     (EXIT.a + EXIT.b) / 2,
     FLOOR + EXIT.h + 0.62,
@@ -798,15 +848,16 @@ function kitchen(L) {
   fx(L, 'steam', -53.4, 1.6, 10.6, 0.9);
   glow(L, 'soft', -54.6, 2, DOL.z0 + 0.05, 9, 3.6, 0, C.amber, 0.24);
   for (const [x, z] of [
-    [-57.6, 16.4],
-    [-57.6, 18.9],
     [-53.7, 17.6],
     [-53.7, 20.1],
-  ]) {
-    decor(L, 'met_canteen_table', x, 0, z);
-    collider(L, x - 1.5, x + 1.5, 0, 1, z - 0.45, z + 0.45);
-    for (const s of [-1, 1]) furn(L, 'met_canteen_bench', x, 0, z + s * 0.78);
-  }
+  ])
+    messTable(L, x, 0, z);
+}
+
+function messTable(L, x, y, z) {
+  decor(L, 'met_canteen_table', x, y, z);
+  collider(L, x - 1.5, x + 1.5, y, y + 1, z - 0.45, z + 0.45);
+  for (const s of [-1, 1]) furn(L, 'met_canteen_bench', x, y, z + s * 0.78);
 }
 
 function laundry(L) {
@@ -833,17 +884,18 @@ function fallen(L) {
   glow(L, 'up', x - 0.06, 1.7, 21.8, 5.6, 3.6, -Q, C.amber, 0.34);
 }
 
+function tent(L, model, x, y, z, yaw) {
+  decor(L, model, x, y, z, yaw);
+  collider(L, x - 1.9, x + 1.9, y, y + 2.2, z - 1.55, z + 1.55);
+}
+
 function camp(L) {
   // Dwa rzędy namiotów, wejściami do siebie; między nimi pralka sznurów i dzieci.
   for (const [x, z, yaw, model] of [
     [-36.7, 27, -Q, 'dol_tent_a'],
-    [-36.7, 31, -Q, 'dol_tent_b'],
     [-42.6, 27, Q, 'dol_tent_b'],
-    [-42.6, 31, Q, 'dol_tent_a'],
-  ]) {
-    decor(L, model, x, 0, z, yaw);
-    collider(L, x - 1.9, x + 1.9, 0, 2.2, z - 1.55, z + 1.55);
-  }
+  ])
+    tent(L, model, x, 0, z, yaw);
   fireBarrel(L, -39.7, 0, 36.6);
   L.fires.push({ position: { x: -39.7, y: 0.95, z: 36.6 }, size: 0.8 });
   for (const [x, z] of [
@@ -882,18 +934,15 @@ function loading(L) {
 }
 
 function drill(L) {
-  // Linie szeregów na placu.
-  for (let i = 0; i < 4; i++)
-    box(
-      L,
-      -53.2,
-      -41.2,
-      0,
-      0.012,
-      42.1 + i * 1.75,
-      42.18 + i * 1.75,
-      'light_white',
-    );
+  // Maty z rozebranej siłowni, ułożone w plac; żółta taśma trzyma odstęp dla patrolu.
+  for (let i = 0; i < 5; i++)
+    for (const z of [43.9, 47.95])
+      decor(L, 'brk_mat', -51.35 + i * 2.05, 0.02, z, i % 2 ? PI : 0);
+  for (const x of [-52.6, -41.92])
+    box(L, x - 0.04, x + 0.04, 0, 0.012, 41.8, 50.05, 'hivis');
+  for (const z of [41.8, 50.05])
+    box(L, -52.6, -41.92, 0, 0.012, z - 0.04, z + 0.04, 'hivis');
+  furn(L, 'brk_climb_wall', DOL.x1 - 0.27, 0, 51.9, -Q);
   furn(L, 'dol_podium', AXIS, 0, 51.3, PI, {
     h: 0.5,
     block: { walkable: true },
@@ -938,19 +987,33 @@ function headquarters(L) {
   hangLamp(L, AXIS, 3.4, 57.2, 'white', 6.2, 3);
 }
 
+function clinicBed(L, x, y) {
+  furn(L, 'kz_clinic_bed', x, y, HOSPITAL.z0 + 1.25, 0, { h: 0.55 });
+}
+
 function hospital(L) {
   const r = HOSPITAL;
-  for (const x of [-31.6, -28.8, -26, -23.2])
-    furn(L, 'kz_clinic_bed', x, 0, r.z0 + 1.25, 0, { h: 0.55 });
+  for (const x of [-31.6, -26]) clinicBed(L, x, 0);
   for (const x of [-30.2, -27.4, -24.6])
     furn(L, 'kz_clinic_curtain', x, 0, r.z0 + 1.3, Q, { solid: false });
-  for (const x of [-26, -23.2]) furn(L, 'met_field_cot', x, 0, r.z1 - 0.7, 0);
+  // Pole opatrunkowe: taśma, parawan i wózek; wszystko pod ręką lekarki.
+  for (const x of [-30.05, -26.75])
+    box(L, x - 0.03, x + 0.03, 0, 0.012, 29.7, 33.5, 'hivis');
+  for (const z of [29.7, 33.5])
+    box(L, -30.05, -26.75, 0, 0.012, z - 0.03, z + 0.03, 'hivis');
+  furn(L, 'kz_clinic_curtain', -26.55, 0, 31.7, Q, { h: 2.2 });
+  furn(L, 'kz_tool_cart', -27.1, 0, 32.55, Q);
+  furn(L, 'met_field_cot', -26, 0, r.z1 - 0.7, 0);
+  furn(L, 'kz_clinic_desk', -31.2, 0, r.z1 - 0.65, PI);
+  furn(L, 'kz_clinic_bench', -29, 0, r.z1 - 0.4, PI);
+  furn(L, 'kz_clinic_wheelchair', -22, 0, 33, -0.6);
+  decor(L, 'kz_clinic_growth', -32.9, 0, r.z1 - 0.06, PI);
+  furn(L, 'kz_clinic_skeleton', -21.55, 0, 27.4, -Q);
   furn(L, 'kz_clinic_table', -28.4, 0, 31.6, Q);
   decor(L, 'kz_clinic_lamp', -28.4, 2, 31.6, 0);
   furn(L, 'kz_clinic_cabinet', -21.4, 0, 29, -Q);
   furn(L, 'kz_clinic_sink', -21.5, 0, 31.6, -Q);
   furn(L, 'brk_med_cabinet', -33.2, 0, 29.2, Q);
-  furn(L, 'kz_clinic_desk', -31.2, 0, r.z1 - 0.65, PI);
   furn(L, 'kz_clinic_gurney', -32.6, 0, 31.2, 0, { h: 0.85 });
   panel(L, 'poster', 'dol_triage', -29, 1.9, r.z1 - 0.03, 1.1, 1.65, PI, {
     glow: 0.4,
@@ -958,6 +1021,20 @@ function hospital(L) {
   for (const x of [-30.4, -25.2]) hangLamp(L, x, 2.45, 28.6, 'white', 3.7, 1.6);
   hangLamp(L, -28.4, 2.7, 34.2, 'white', 3.7, 1.4);
   glow(L, 'soft', -27.4, 1.9, r.z0 + 0.05, 12, 3, 0, C.white, 0.16);
+  panel(
+    L,
+    'poster',
+    'dol_mural_medic',
+    -24.6,
+    2.25,
+    r.z1 - 0.03,
+    2.3,
+    2.3,
+    PI,
+    {
+      glow: 0.32,
+    },
+  );
 }
 
 function press(L) {
@@ -1033,6 +1110,14 @@ function armory(L) {
     -Q,
     { glow: 0.3 },
   );
+  for (const z of [53.35, 60.4])
+    furn(L, 'kz_lockers', r.x0 + 0.5, 0, z, Q, { scale: 0.92 });
+  furn(L, 'brk_ammo_3', -24.35, 0, 56.1, 0);
+  furn(L, 'kz_tool_cart', -29.3, 0, 59.6, 0.4);
+  for (const x of [-30.35, -26.05])
+    box(L, x - 0.03, x + 0.03, 0, 0.012, 55.2, 57.6, 'hivis');
+  for (const z of [55.2, 57.6])
+    box(L, -30.35, -26.05, 0, 0.012, z - 0.03, z + 0.03, 'hivis');
   hangLamp(L, -28.2, 2.6, 56.4, 'white', 3.7, 1.8);
   hangLamp(L, -30, 2.7, 52.4, 'blue', 3.7, 2.4);
   glow(L, 'soft', -29, 1.8, r.z0 + 0.05, 9, 3, 0, C.blue, 0.3);
@@ -1048,6 +1133,39 @@ function shaftLife(L) {
   decor(L, 'kz_lamp_amber', -32, FLOOR + 2.1, SHAFT.end - 0.02, PI, {
     scale: 0.65,
   });
+  // Świetlna listwa pod poręczą prowadzi w dół, graffiti robią goście z góry.
+  const top = LOCK.z1 + 1.4;
+  for (const x of [x0 + 0.02, x1 - 0.02])
+    slopeBox(
+      L,
+      x - 0.02,
+      x + 0.02,
+      top,
+      0.42,
+      SHAFT.bottom,
+      FLOOR + 0.42,
+      0.06,
+      'neon_amber',
+    );
+  for (const [texture, y, z] of [
+    ['pst_graffiti_a', 1.5, 7.9],
+    ['blm_iskra_lives', -1.15, 11],
+  ])
+    panel(L, 'poster', texture, x1 - 0.02, y, z, 2.2, 1.1, -Q, { glow: 0.2 });
+  panel(
+    L,
+    'poster',
+    'pst_graffiti_c',
+    -31.4,
+    FLOOR + 1.5,
+    SHAFT.bottom + 0.02,
+    2,
+    1,
+    0,
+    {
+      glow: 0.24,
+    },
+  );
   // Goście z góry czytają po drodze plakaty, a gońcy sprawdzają zmiany tras na ścianie.
   const south = SHAFT.end - 0.03;
   panel(L, 'poster', 'dol_routes', -31.9, FLOOR + 1.55, south, 1.5, 1.12, PI, {
@@ -1135,6 +1253,7 @@ const TRACES = [
   ['look_leaflet', 'Przeczytaj ulotkę', -28.8, 2.25, 44.4, 3, 0.8, 0.3],
   ['look_issue', 'Zajrzyj do książki wydań', -28.2, 1, 56.4, 1.8, 0.6, 1.4],
   ['look_menu', 'Przeczytaj jadłospis', -51, 2.1, 9.9, 1.1, 1.5, 0.4],
+  ['look_bulbs', 'Obejrzyj mural', -34.3, 3.7, 39.8, 0.4, 2.1, 5],
   ['look_triage', 'Przeczytaj kolejność', -29, 1.9, 36.9, 1.1, 1.7, 0.3],
 ];
 function traces(L) {
@@ -1194,6 +1313,7 @@ function people(L) {
  */
 export const DOLNA_STAGES = {
   1: (L) => {
+    bulbs(L, 0, 5);
     // Tablica stanu osobowego: pierwsza rzecz na wprost bramy.
     const z = 30;
     neonText(
@@ -1212,18 +1332,27 @@ export const DOLNA_STAGES = {
       box(L, x - 0.03, x + 0.03, 6.26, 7.6, z - 0.03, z + 0.03, 'metal');
   },
   100: (L) => {
+    bulbs(L, 5, 8);
+    tent(L, 'dol_tent_b', -36.7, FLOOR, 31, -Q);
+    tent(L, 'dol_tent_a', -42.6, FLOOR, 31, Q);
     hungDrone(L, AXIS - 4.2, 3.1, 22, 0.5);
     hungDrone(L, AXIS + 4.4, 2.7, 34, -0.7);
     furn(L, 'brk_ammo_3', -34.8, FLOOR, 43.2 - 1.3, -Q);
     furn(L, 'trm_crate_secure', -59.2, FLOOR, 21, 0);
   },
   160: (L) => {
+    bulbs(L, 8, 13);
+    messTable(L, -57.6, FLOOR, 16.4);
+    messTable(L, -57.6, FLOOR, 18.9);
+    clinicBed(L, -28.8, FLOOR);
     for (const [i, z] of [28.6, 40.6].entries())
       decor(L, 'kz_garland', AXIS, 2.6 - i * 0.2, z, 0, { scale: 1.15 });
     trophy(L, 26.8);
     trophy(L, 38.8);
   },
   230: (L) => {
+    bulbs(L, 13, 19);
+    clinicBed(L, -23.2, FLOOR);
     hungDrone(L, AXIS - 3.6, 3.3, 46, 2.2);
     hungDrone(L, AXIS + 3.4, 3.1, 40.4, 1.1);
     trophy(L, 32.8);
@@ -1243,6 +1372,8 @@ export const DOLNA_STAGES = {
       );
   },
   310: (L) => {
+    bulbs(L, 19, 26);
+    furn(L, 'met_field_cot', -23.2, FLOOR, HOSPITAL.z1 - 0.7, 0);
     // Napis nad mapą i lampiony pod żebrami: halę widać z bramy po sam koniec.
     neonText(
       L,
@@ -1262,6 +1393,61 @@ export const DOLNA_STAGES = {
     hungDrone(L, AXIS, 4.2, 52.4, 0.2);
   },
 };
+/** `lift` ponad posadzkę: na placu farba leży na matach. */
+const spot = (L, name, x, z, w, h, yaw, lift = 0.02) =>
+  decal(L, `dol_spot_${name}`, x, FLOOR + lift, z, w, h, yaw, 'floor', {
+    opacity: 0.85,
+    lit: true,
+  });
+/** Miejsca przygotowane na ludzi, którzy dopiero przyjdą: znikają, gdy staje tam prawdziwy sprzęt. */
+export const DOLNA_WAITING = {
+  100: (L) => {
+    spot(L, 'tent_a', -36.7, 31, 3.4, 3.8, -Q);
+    spot(L, 'tent_b', -42.6, 31, 3.4, 3.8, Q);
+    furn(L, 'dol_tent_roll', -35.7, FLOOR, 32.2, 0.2);
+    furn(L, 'dol_tent_roll', -43.4, FLOOR, 30, Q + 0.15);
+    spot(L, 'row', AXIS, 45, 5.2, 1.62, PI, 0.045);
+    for (const x of [-49.3, -47.2, -45.1])
+      spot(L, 'feet', x, 46.8, 0.62, 0.62, PI, 0.045);
+  },
+  160: (L) => {
+    for (const z of [16.4, 18.9]) spot(L, 'table', -57.6, z, 3.4, 1.9, 0);
+    // Ławy już są, stoły jeszcze nie: stoją w stosie pod muralem.
+    for (let i = 0; i < 3; i++)
+      furn(
+        L,
+        'met_canteen_bench',
+        DOL.x0 + 0.62 + i * 0.03,
+        FLOOR + i * 0.5,
+        21.3,
+        Q,
+      );
+    spot(L, 'bed', -28.8, HOSPITAL.z0 + 1.35, 1.1, 2.2, 0);
+  },
+  230: (L) => {
+    spot(L, 'bed', -23.2, HOSPITAL.z0 + 1.35, 1.1, 2.2, 0);
+  },
+};
+/**
+ * Sznury żarówek pod sklepieniem, po dwanaście: jedna na osobę. `DOLNA_STAGES` wiesza ich tyle,
+ * ile dwunastek liczy ruch; idą od bramy w głąb, w każdym przęśle po kolei.
+ */
+function bulbs(L, from, to) {
+  for (let i = from; i < to; i++) {
+    const shift = [1.3, -2.3, 2.3, -1.3][Math.floor(i / BAYS.length)];
+    decor(
+      L,
+      'dol_bulbs',
+      AXIS,
+      VAULT_Y,
+      BAYS[i % BAYS.length] + shift,
+      i % 2 ? PI : 0,
+      {
+        ceiling: true,
+      },
+    );
+  }
+}
 /** Zestrzelony dron Kurogane na łańcuchach, z bursztynową zawieszką magazyniera. */
 function hungDrone(L, x, y, z, yaw) {
   decor(L, 'pr_drone', x, y, z, yaw, { scale: 1.3 });

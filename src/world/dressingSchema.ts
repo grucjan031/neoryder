@@ -201,6 +201,8 @@ export const BLOCK_MATERIALS = [
   'kz_forge_floor',
   'kz_pump_floor',
   'kz_memorial_floor',
+  'dol_hall_paver',
+  'dol_night_paint',
   'met_ballast',
   'met_platform_edge_strip',
   'met_rubber_floor',

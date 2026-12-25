@@ -698,6 +698,29 @@ const edgeFragmentShader = /* glsl */ `
   }
 `;
 
+/**
+ * Tusz bez kropek: krawędź na progu czułości zostawia w masce pojedyncze piksele, a dylatacja robi
+ * z nich rząd krzyżyków (fałdy i paski ubrań z bliska). Zostaje tylko to, co jest linią.
+ */
+const inkCleanShader = /* glsl */ `
+  uniform sampler2D source;
+  void main() {
+    ivec2 at = ivec2(gl_FragCoord.xy);
+    vec4 ink = texelFetch(source, at, 0);
+    if (max(ink.r, ink.g) > 0.0) {
+      ivec2 last = textureSize(source, 0) - 1;
+      float near = 0.0;
+      for (int i = 0; i < 9; i++) {
+        if (i == 4) continue;
+        vec2 side = texelFetch(source, clamp(at + ivec2(i % 3, i / 3) - 1, ivec2(0), last), 0).rg;
+        near += step(1e-3, max(side.r, side.g));
+      }
+      if (near < 2.0) ink.rg = vec2(0.0);
+    }
+    gl_FragColor = ink;
+  }
+`;
+
 export const skyBackgroundFragment = /* glsl */ `
   uniform float skyGradient;
   uniform float skyHeight;
@@ -903,6 +926,23 @@ export class StylePipeline {
       toneMapped: false,
     }),
   );
+  /** Maska po usunięciu pojedynczych pikseli; z niej czytają kafle i kompozycja. */
+  private readonly inkTarget = new WebGLRenderTarget(1, 1, {
+    type: HalfFloatType,
+    minFilter: NearestFilter,
+    magFilter: NearestFilter,
+    depthBuffer: false,
+  });
+  private readonly inkCleanPass = new FullscreenPass(
+    new ShaderMaterial({
+      uniforms: { source: { value: this.edgeTarget.texture } },
+      vertexShader: fullscreenVertex,
+      fragmentShader: inkCleanShader,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+  );
   private readonly inkTileRows = inkTileTarget();
   private readonly inkTiles = inkTileTarget();
   private readonly inkTilePasses = [false, true].map(
@@ -913,7 +953,7 @@ export class StylePipeline {
             source: {
               value: vertical
                 ? this.inkTileRows.texture
-                : this.edgeTarget.texture,
+                : this.inkTarget.texture,
             },
           },
           vertexShader: fullscreenVertex,
@@ -992,6 +1032,7 @@ export class StylePipeline {
     this.colorTarget.setSize(w, h);
     this.normalTarget.setSize(w, h);
     this.edgeTarget.setSize(w, h);
+    this.inkTarget.setSize(w, h);
     this.inkTileRows.setSize(Math.ceil(w / INK_TILE_PX), h);
     this.inkTiles.setSize(
       Math.ceil(w / INK_TILE_PX),
@@ -1258,7 +1299,8 @@ export class StylePipeline {
       uniforms.inkTilesActive.value = false;
       if (t.inkWidth > 0) {
         this.edgePass.render(renderer, this.edgeTarget, 'composite');
-        uniforms.edgeMap.value = this.edgeTarget.texture;
+        this.inkCleanPass.render(renderer, this.inkTarget, 'composite');
+        uniforms.edgeMap.value = this.inkTarget.texture;
         uniforms.inkTileMap.value = this.inkTiles.texture;
         uniforms.inkTilesActive.value = inkReachPx(t) <= INK_TILE_MARGIN_PX;
         if (uniforms.inkTilesActive.value) {
@@ -1381,6 +1423,8 @@ export class StylePipeline {
     this.edgePass.dispose();
     this.debugCopy?.dispose();
     this.edgeTarget.dispose();
+    this.inkCleanPass.dispose();
+    this.inkTarget.dispose();
     for (const pass of this.inkTilePasses) pass.dispose();
     this.inkTileRows.dispose();
     this.inkTiles.dispose();

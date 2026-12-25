@@ -1411,6 +1411,7 @@ export class HubScene implements Scene {
       this.ctx.rng.fork('hub-crowd'),
       this.ctx.tuning.hub,
       (line) => this.chatter.say(line),
+      (kind, point) => this.ctx.bus.emit('hub_drill', { kind, point }),
     );
     this.root.add(this.crowd.root);
   }

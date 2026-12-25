@@ -20992,12 +20992,15 @@
     "materials": [
       "mat_brk_dark",
       "mat_concrete",
+      "mat_dol_night_paint",
       "mat_hivis",
       "mat_light_white",
       "mat_metal",
       "mat_mtr_tunnel_lining",
+      "mat_neon_violet",
       "mat_plastic",
       "mat_rubber",
+      "mat_run9_tile_ochre",
       "mat_rust",
       "mat_trim"
     ]
@@ -21068,10 +21071,12 @@
     "max": [2.129, 2.47, 2.04],
     "materials": [
       "mat_brk_olive",
+      "mat_brk_sand",
       "mat_fabric",
       "mat_neon_amber",
       "mat_plastic",
       "mat_rubber",
+      "mat_run9_tile_ochre",
       "mat_trim",
       "mat_vlt_paper",
       "mat_wood"
@@ -21082,11 +21087,13 @@
     "max": [2.129, 2.47, 2.04],
     "materials": [
       "mat_brk_olive",
+      "mat_brk_sand",
       "mat_cave_tarp",
       "mat_fabric",
       "mat_light_white",
       "mat_plastic",
       "mat_rubber",
+      "mat_run9_tile_ochre",
       "mat_trim",
       "mat_vlt_paper",
       "mat_wood"
@@ -21190,5 +21197,21 @@
       "mat_neon_amber",
       "mat_trim"
     ]
+  },
+  "dol_bulbs": {
+    "min": [-9.224, 5.036, -0.1],
+    "max": [9.23, 7.8, 0.1],
+    "materials": [
+      "mat_brk_dark",
+      "mat_light_white",
+      "mat_neon_amber",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "dol_tent_roll": {
+    "min": [-1.15, -0.015, -0.563],
+    "max": [1.2, 0.495, 0.53],
+    "materials": ["mat_brk_olive", "mat_brk_sand", "mat_cave_tarp", "mat_wood"]
   }
 }

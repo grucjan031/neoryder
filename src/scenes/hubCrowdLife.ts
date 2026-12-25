@@ -43,6 +43,7 @@ export class HubCrowdLife {
   private barkS: number;
   private megaphoneS: number;
   private announced = 0;
+  private readonly ear: Vec3 = { x: 0, y: Infinity, z: 0 };
   private near: CrowdPerson | null = null;
   /** Osoba, na którą gracz patrzy z zasięgu rozmowy. */
   private aim: CrowdPerson | null = null;
@@ -56,10 +57,19 @@ export class HubCrowdLife {
     private readonly rng: Rng,
     private readonly tuning: Tuning['hub'],
     private readonly say: (line: CrowdLine) => void,
+    private readonly strike: (kind: 'jab' | 'cross', point: Vec3) => void,
   ) {
     this.stage = movementStage(headcount);
     this.sim = new HubCrowd(hubCrowd, headcount, rng.fork('people'), tuning);
     this.view = new HubCrowdView(this.sim, tuning);
+    this.view.onStrike = (index, point): void => {
+      const { x, y, z } = this.ear;
+      if (
+        Math.hypot(x - point.x, y - point.y, z - point.z) <
+        tuning.crowdStrikeHearM
+      )
+        this.strike(index ? 'cross' : 'jab', { ...point });
+    };
     this.barkS = tuning.crowdBarkPauseS / 2;
     this.megaphoneS = tuning.crowdMegaphoneS[0]! / 2;
     this.announced = rng.int(0, 1000);
@@ -118,6 +128,7 @@ export class HubCrowdLife {
   ): void {
     const feet = player.y - halfHeight;
     const t = this.tuning;
+    Object.assign(this.ear, player);
     this.sim.step(dt, player, feet, others, this.free);
     for (const { person, body, half } of this.bodies) {
       const { x, y, z } = person.position;

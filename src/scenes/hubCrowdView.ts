@@ -36,7 +36,7 @@ import type {
 import { wrapAngle } from '../world/hubNpcs';
 import { createBlanketGeometry } from './hubBlanket';
 import { bakeCrowd } from './hubCrowdBake';
-import type { CrowdBake } from './hubCrowdBake';
+import type { CrowdBake, CrowdTrack } from './hubCrowdBake';
 import {
   buildCrowdBody,
   clusterGeometry,
@@ -260,11 +260,19 @@ export class HubCrowdView {
   private shown = 0;
   private disposed = false;
 
+  /** Cios szeregu (0 = lewa, 1 = prawa) w klatce, w której pięść dochodzi do końca. */
+  onStrike: ((index: number, point: Vec3) => void) | null = null;
+  /** Szereg uderza w jednej fazie, więc zegarem odgłosów jest jedna osoba. */
+  private readonly striker: CrowdPerson | undefined;
+
   constructor(
     crowd: HubCrowd,
     private readonly tuning: Tuning['hub'],
   ) {
     this.root.name = 'hub-crowd';
+    this.striker = crowd.people.find(
+      ({ clip, phase, far }) => clip === 'jab' && phase === 0 && !far,
+    );
     this.figures = crowd.people.map((person) => ({
       person,
       tint: new Color(person.tint),
@@ -412,9 +420,18 @@ export class HubCrowdView {
             ? 1
             : figure.rate;
       const moved = figure.frame + (dt * pace * track.frames) / track.durationS;
+      if (person === this.striker) this.strike(figure.frame, moved, track);
       // Cofający się odtwarza krok od tyłu.
       figure.frame = moved - Math.floor(moved / track.frames) * track.frames;
     }
+  }
+
+  private strike(from: number, to: number, track: CrowdTrack): void {
+    this.tuning.crowdStrikeS.forEach((atS, index) => {
+      const frame = (atS / track.durationS) * track.frames;
+      const at = frame < from ? frame + track.frames : frame;
+      if (at >= from && at < to) this.onStrike?.(index, this.striker!.position);
+    });
   }
 
   /** Po ustawieniu kamery: wybór szczegółu, odrzucenie niewidocznych i zapis instancji. */

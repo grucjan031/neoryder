@@ -25,7 +25,7 @@ import { FORGE } from './_shell.mjs';
 import { DORM_STAGES } from './_dorm.mjs';
 import { GUARD_STAGES } from './_guards.mjs';
 import { STOCK_SCREEN, STORE_STAGES } from './_store.mjs';
-import { DOLNA_STAGES } from './_dolna.mjs';
+import { DOLNA_STAGES, DOLNA_WAITING } from './_dolna.mjs';
 
 export const WING = R(-70, -50.4, -9, 9);
 const HEIGHT = 6.4;
@@ -960,6 +960,10 @@ export function buildWing(base) {
       // Kamienna Dolna rośnie ze stanem osobowym ruchu.
       ...Object.entries(DOLNA_STAGES).map(([strength, fill]) =>
         piece({ strength: Number(strength) }, fill),
+      ),
+      // Dopóki ludzi jest mało, w tych samych miejscach czekają obrysy i zwinięty sprzęt.
+      ...Object.entries(DOLNA_WAITING).map(([strengthBelow, fill]) =>
+        piece({ strengthBelow: Number(strengthBelow) }, fill),
       ),
     ],
   };

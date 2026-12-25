@@ -1905,7 +1905,7 @@ export const tuning = {
       softest: 0.65,
       exhaleGain: 0.22,
     },
-    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, musztra, druk, młotek i pogłos sklepienia. */
+    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, druk, młotek i pogłos sklepienia. */
     ambienceStation: {
       peak: 0.85,
       softest: 0.35,
@@ -1928,14 +1928,6 @@ export const tuning = {
       syllableStep: 0.88,
       pauseMinS: 0.35,
       pauseMaxS: 1.9,
-      drillBeatS: 0.6,
-      drillFeet: 7,
-      drillSpreadS: 0.035,
-      drillStepS: 0.2,
-      drillDecayS: 0.045,
-      drillHz: 82,
-      drillWeak: 0.6,
-      drillScuff: 0.35,
       pressTurnS: 0.48,
       pressLowHz: 150,
       pressHighHz: 410,
@@ -1998,7 +1990,6 @@ export const tuning = {
       keys: { radiusM: 9, gain: 0.3, filterHz: 4200, toneHz: 0 },
       snore: { radiusM: 6, gain: 0.32, filterHz: 420, toneHz: 0 },
       murmur: { radiusM: 26, gain: 0.9, filterHz: 1900, toneHz: 0 },
-      drill: { radiusM: 24, gain: 0.5, filterHz: 1400, toneHz: 0 },
       press: { radiusM: 12, gain: 0.5, filterHz: 2600, toneHz: 0 },
       hammer: { radiusM: 20, gain: 0.28, filterHz: 3600, toneHz: 0 },
     },
@@ -3502,6 +3493,9 @@ export const tuning = {
     crowdMegaphoneS: [50, 90],
     /** Obraz tłumu: klatki wypalonych póz na sekundę, przejście między pozami (s), progi szczegółu (m). */
     crowdBakeFps: 15,
+    /** Musztra: chwile ciosów w klipie `jab` (lewa i prawa pięść najdalej z przodu, s) i zasięg odgłosu. */
+    crowdStrikeS: [0.2, 1.117],
+    crowdStrikeHearM: 26,
     crowdFadeS: 0.25,
     crowdNearM: 8,
     crowdMidM: 24,
