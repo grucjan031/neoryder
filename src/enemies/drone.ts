@@ -63,6 +63,7 @@ export class Drone implements Enemy {
   routeToPlayer?: boolean;
   /** Podłoga pod dronem; ruch po trasie ją zmienia. */
   private floorM: number;
+  private ceilingM = Infinity;
   private floorProbeS = 0;
   private lostS = 0;
   private stuckS = 0;
@@ -132,6 +133,7 @@ export class Drone implements Enemy {
       { stats: this.stats },
     );
     this.floorM = position.y;
+    this.findCeiling(position.x, position.z);
     const center = { x: position.x, y: this.altitude, z: position.z };
     this.body = deps.world.createRigidBody(
       RigidBodyDesc.kinematicPositionBased()
@@ -201,6 +203,7 @@ export class Drone implements Enemy {
 
   moveTo(feet: Vec3): void {
     this.floorM = feet.y;
+    this.findCeiling(feet.x, feet.z);
     const at = { x: feet.x, y: this.altitude, z: feet.z };
     this.body.setTranslation(at, true);
     this.body.setNextKinematicTranslation(at);
@@ -212,7 +215,31 @@ export class Drone implements Enemy {
   }
 
   private get altitude(): number {
-    return this.floorM + this.flight.hoverHeightM;
+    return Math.min(
+      this.floorM + this.flight.hoverHeightM,
+      this.ceilingM - this.flight.radiusM - 0.1,
+    );
+  }
+
+  /**
+   * Strop nad podłogą. W niskim pokoju wysokość zawisu sięgała ponad sufit: dron pojawiał się na dachu,
+   * skąd nie widział gracza i nie dało się go zestrzelić.
+   */
+  private findCeiling(x: number, z: number): void {
+    const { radiusM, hoverHeightM } = this.flight;
+    const hit = this.deps.world.castRay(
+      new Ray({ x, y: this.floorM + radiusM, z }, { x: 0, y: 1, z: 0 }),
+      hoverHeightM + 0.1,
+      true,
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+    );
+    this.ceilingM = hit
+      ? Math.max(
+          this.floorM + radiusM + hit.timeOfImpact,
+          this.floorM + radiusM * 2 + 0.1,
+        )
+      : Infinity;
   }
 
   /** Punkt trasy do gracza, gdy dron go nie widzi; `null` = lata jak zwykle. */
@@ -232,7 +259,10 @@ export class Drone implements Enemy {
         QueryFilterFlags.EXCLUDE_SENSORS,
         interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
       );
-      if (hit) this.floorM = p.y - hit.timeOfImpact;
+      if (hit) {
+        this.floorM = p.y - hit.timeOfImpact;
+        this.findCeiling(p.x, p.z);
+      }
     }
     const goal = this.moveGoal;
     // Schody i rampy: wznosi się przed stopniem, a opada dopiero nad niższą podłogą.
@@ -611,7 +641,7 @@ export class Drone implements Enemy {
     const hub = this.deps.support;
     const allies = this.deps.allies?.() ?? [];
     const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
-    const floor = this.altitude - this.flight.hoverHeightM;
+    const floor = this.floorM;
     // Wyłączony panel leży przy ziemi: jego hurtbox maleje i nie zasłania już piersi sojusznika.
     const panel = jammed ? 0.4 : 1;
     if (panel !== this.screenScale) {
@@ -1056,7 +1086,7 @@ export class Drone implements Enemy {
       }
       this.stunS = s.stateTimeS + 0.5;
       s.machine = { ...s.machine, downed: true };
-      const floor = this.altitude - this.flight.hoverHeightM + cfg.fallToM;
+      const floor = this.floorM + cfg.fallToM;
       const fall = Math.max(
         -cfg.fallSpeedMS * dt,
         Math.min(0, floor - s.position.y),

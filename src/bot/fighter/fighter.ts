@@ -200,11 +200,14 @@ export class Fighter {
       const cornered = view.foes.every(
         (f) => f === target || !f.visible || f.distance > 6,
       );
+      // Przeciwnik pod nosem też ginie szybciej od ostrza niż od przegrzanej broni.
+      const near = view.held === 'blade' ? 4 : 2.6;
       return !(
-        target?.shieldUp &&
+        target &&
         cornered &&
         !target.flying &&
-        target.distance < (view.held === 'blade' ? 4.5 : 3.2)
+        !target.boss &&
+        target.distance < near + (target.shieldUp ? 0.6 : 0)
       );
     }
     if (!target) return false;

@@ -85,3 +85,38 @@ export function playerThreatens(
         length - 1e-6,
   );
 }
+
+/**
+ * Marsz trasą zaklinowany na krawędzi mebla: gdy wróg prawie nie posuwa się naprzód, robi krok w bok,
+ * za każdym razem w przeciwną stronę. Bez zaklinowania kierunek zostaje bez zmian.
+ */
+export class RouteNudge {
+  private slowS = 0;
+  private sideS = 0;
+  private side = 1;
+  private last?: { x: number; z: number };
+
+  heading(
+    straight: number,
+    dt: number,
+    at: { x: number; z: number },
+    expected: number,
+    t: { afterS: number; sideS: number; slowFrac: number },
+  ): number {
+    const speed = this.last
+      ? Math.hypot(at.x - this.last.x, at.z - this.last.z) / dt
+      : expected;
+    this.last = { x: at.x, z: at.z };
+    if (this.sideS > 0) {
+      this.sideS -= dt;
+      return straight + (this.side * Math.PI) / 2;
+    }
+    this.slowS = speed < expected * t.slowFrac ? this.slowS + dt : 0;
+    if (this.slowS >= t.afterS) {
+      this.slowS = 0;
+      this.sideS = t.sideS;
+      this.side = -this.side;
+    }
+    return straight;
+  }
+}

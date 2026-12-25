@@ -1801,6 +1801,9 @@ export const tuning = {
     flierCells: 5,
     /** Latający bliżej niż tyle od środka własnej komórki leci już do następnej. */
     flierPassM: 0.9,
+    /** Krawędź siatki z progiem wyższym niż to (bok schodów) znika, gdy łagodny objazd ma najwyżej `navSteepDetour` komórek. */
+    navWheelStepM: 0.27,
+    navSteepDetour: 24,
     /** Odsunięcie próbnego punktu od środka zablokowanej komórki nawigacji (ułamek boku). */
     navNudgeCells: 0.4,
     /** Największy bok komórki wnętrza (map runu); większe siatki wielkich aren działają po staremu. */
@@ -2234,6 +2237,7 @@ export const tuning = {
       slopeScale: 0.62,
       steepS: 0.35,
       barredS: 5,
+      climbS: 2.5,
       roamS: 3,
       retreatRetryS: 5,
       lookAheadM: 1.5,
@@ -2439,7 +2443,7 @@ export const tuning = {
     /** Odstęp sprawdzania widoczności z osłony (raycast z cache). */
     coverCheckS: 0.25,
     coverTravelS: 3,
-    coverGroundProbeM: 2,
+    coverGroundProbeM: 0.5,
     coverLowHp: 0.35,
     /** Promień szukania miejsca z linią strzału, gdy strzelec nie widzi celu (wychylenie zamiast pościgu). */
     peekRadiusM: 6,
@@ -2457,6 +2461,8 @@ export const tuning = {
       stuckS: 0.7,
       liftsM: [1.5, 0.9, 2.3],
     },
+    /** Marsz trasą (`RouteNudge`): wolniej niż `slowFrac` prędkości przez `afterS` daje krok w bok na `sideS`. */
+    nudge: { afterS: 0.25, sideS: 0.3, slowFrac: 0.3 },
     /** Cios wręcz sięga gracza stojącego na meblu: zapas ponad połowę wysokości ciosu, liczony od środka ciała gracza. */
     reachUpM: 0.7,
     /**

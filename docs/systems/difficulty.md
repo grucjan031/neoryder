@@ -7,15 +7,16 @@ Poziomy: `easy` (Łatwy), `normal` (Normalny), `hard` (Trudny), `nightmare` (Kos
 
 | Pole               | easy | normal | hard | nightmare | Działanie                                                                                                                              |
 | ------------------ | ---- | ------ | ---- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `health`           | 0,75 | 1,0    | 1,3  | 1,6       | mnożnik `maxHealth` wrogów (Stats, łączy się z Poziomem zagrożenia)                                                                    |
+| `health`           | 0,75 | 1      | 1,2  | 1,4       | mnożnik `maxHealth` wrogów (Stats, łączy się z Poziomem zagrożenia)                                                                    |
 | `damage`           | 0,6  | 1,0    | 1,35 | 1,7       | mnożnik `damage` wrogów, w tym pocisków                                                                                                |
-| `count`            | 0,8  | 1,0    | 1,25 | 1,5       | liczba wrogów w każdej grupie fali: `round(count × mnożnik)`, min. 1 (`WaveDirector.beginNextWave`)                                    |
-| `maxAlive`         | 0,8  | 1,0    | 1,25 | 1,5       | limit żywych wrogów fali: `round(maxAlive fali × mnożnik)`, min. 1                                                                     |
+| `count`            | 0,8  | 1      | 1,35 | 1,7       | liczba wrogów fali; ułamek z grupy przechodzi na następną (`scaledCounts`, [threat.md](threat.md))                                     |
+| `maxAlive`         | 0,8  | 1      | 1,3  | 1,5       | limit żywych wrogów fali: `round(maxAlive fali × mnożnik)`, min. 1                                                                     |
 | `telegraph`        | 1,2  | 1,0    | 0,85 | 0,72      | czasy zapowiedzi (`telegraphS`, `aimTelegraphS`, `aimLockS`, `hack.hackTelegraphS`, `telegraphS` wzorców bossa); schemat wymusza ≥ 0,7 |
 | `attackTokens`     | 1    | 3      | 4    | 5         | tokeny wręcz dla typowego pokoju (3); inne pokoje przesuwa ta sama różnica, min. 1                                                     |
 | `shotTokens`       | 1    | 2      | 3    | 4         | tokeny strzału dla typowego pokoju (2), jak wyżej                                                                                      |
 | `accuracy`         | 0,7  | 1,1    | 1,15 | 1,3       | celność: dzieli rozrzut                                                                                                                |
 | `spread`           | 1,4  | 0,9    | 0,8  | 0,6       | mnożnik rozrzutu; efektywnie `spreadDeg × spread / accuracy` (≤ 90°)                                                                   |
+| `lead`             | 0    | 0,25   | 0,55 | 0,85      | wyprzedzenie strzału: jaka część drogi gracza w czasie lotu pocisku wchodzi do celowania (`tactics.leadPoint`), najwyżej `leadMaxS`    |
 | `burstBreak`       | 1,3  | 1,0    | 0,8  | 0,65      | przerwy między seriami i atakami (`cooldownS`, `hack.hackCooldownS`, `cooldownS` wzorców bossa)                                        |
 | `flankChance`      | 0,1  | 0,45   | 0,65 | 0,9       | szansa flankowania Szturmowca                                                                                                          |
 | `coverUse`         | 0,3  | 0,75   | 0,9  | 1,0       | szansa szukania osłony przez Strzelca                                                                                                  |

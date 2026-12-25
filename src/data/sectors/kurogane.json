@@ -58,7 +58,7 @@
   },
   "threat": {
     "base": { "combat": 8.5, "elite": 14 },
-    "perLayer": { "combat": 2.3, "elite": 3 },
+    "perLayer": { "combat": 2.8, "elite": 3.6 },
     "waveCount": {
       "combat": { "min": 3, "max": 3 },
       "elite": { "min": 3, "max": 3 }

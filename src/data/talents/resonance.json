@@ -33,7 +33,7 @@
           "description": "Zabójstwo spellem oddaje {refund%} jego kosztu, najwyżej tyle, ile za niego zapłacono.",
           "cost": 1,
           "params": {
-            "refund": 0.4
+            "refund": 0.3
           }
         },
         {

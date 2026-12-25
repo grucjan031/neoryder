@@ -18,7 +18,7 @@ import type { EnemyDefinition } from './enemySchema';
 import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
-import { clearWorld, leadPoint } from './tactics';
+import { clearWorld, leadPoint, RouteNudge } from './tactics';
 import { attackRate } from './supportAura';
 import { DecoyMaster } from './decoys';
 import { snapshotOf } from './cloak';
@@ -77,6 +77,7 @@ export class Gunner implements Enemy {
   private shots = 0;
   private nextShotS = 0;
   private probeS = 0;
+  private readonly nudge = new RouteNudge();
   private avoid = 0;
   /** Token strzału od dyrektora (F2-12). */
   private token = false;
@@ -1475,7 +1476,17 @@ export class Gunner implements Enemy {
         gap >
         (march && !via ? this.ctx.tuning.modes.conquest.goalStopM : epsilon)
       ) {
-        const heading = this.steer(dt, Math.atan2(gx, gz), this.strafe);
+        // Trasa nawigacji sama omija ściany. Krok w bok przed narożnikiem mebla odbijał wroga w kółko.
+        const straight = Math.atan2(gx, gz);
+        const heading = via
+          ? this.nudge.heading(
+              straight,
+              dt,
+              s.position,
+              this.stats.get('moveSpeed'),
+              this.ctx.tuning.enemies.nudge,
+            )
+          : this.steer(dt, straight, this.strafe);
         if (march) s.yaw = turnToward(s.yaw, heading, d.turnRateDegS, dt);
         const braking =
           this.ctx.tuning.enemies.brakingMps2 * (d.body?.locomotionScale ?? 1);

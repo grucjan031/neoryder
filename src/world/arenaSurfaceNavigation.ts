@@ -285,8 +285,8 @@ export class ArenaSurfaceNavigation {
      * pośrednie. Bez tego trasa prowadziła na drugi stopień z boku schodów i wrogowie stawali pod nim.
      */
     const stepM = settings.enemies.stepHeight + EPSILON;
-    const climbable = (p: Vec3, q: Vec3): boolean => {
-      if (!this.fine || Math.abs(p.y - q.y) <= stepM) return true;
+    const climbable = (p: Vec3, q: Vec3, limitM = stepM): boolean => {
+      if (!this.fine || Math.abs(p.y - q.y) <= limitM) return true;
       const [low, high] = p.y < q.y ? [p, q] : [q, p];
       let y = low.y;
       for (let i = 1; i <= CLIMB_SAMPLES; i++) {
@@ -296,13 +296,16 @@ export class ArenaSurfaceNavigation {
         let next = -Infinity;
         for (const s of this.near(surfaceIndex, x, z)) {
           const top = topOf(s, x, z);
-          if (top !== undefined && top <= y + stepM) next = Math.max(next, top);
+          if (top !== undefined && top <= y + limitM)
+            next = Math.max(next, top);
         }
         if (next > -Infinity) y = next;
       }
-      return high.y - y <= stepM;
+      return high.y - y <= limitM;
     };
-    for (const c of this.cells) {
+    const steep: [number, number][] = [];
+    const wheelStepM = settings.arena.navWheelStepM + EPSILON;
+    for (const [id, c] of this.cells.entries()) {
       for (const [dx, dz] of [
         [-1, 0],
         [1, 0],
@@ -327,10 +330,14 @@ export class ArenaSurfaceNavigation {
               (c.position.z + this.cells[i]!.position.z) / 2,
               Math.max(c.position.y, this.cells[i]!.position.y),
             )
-          )
+          ) {
             c.neighbors.push(i);
+            if (!climbable(c.position, this.cells[i]!.position, wheelStepM))
+              steep.push([id, i]);
+          }
       }
     }
+    this.dropSteep(steep, settings.arena.navSteepDetour);
     const straight = (surface: Block, a: Vec3, b: Vec3): boolean =>
       EDGE_SAMPLES.every((t) => {
         const x = a.x + (b.x - a.x) * t,
@@ -367,6 +374,42 @@ export class ArenaSurfaceNavigation {
             : (steps * this.cell) / settings.elevator.navWalkMps;
         },
       );
+  }
+
+  /**
+   * Wejście na schody z boku (próg wyższy od koła) znika z siatki, gdy obok jest łagodna droga nie dłuższa
+   * niż `detour` komórek. Podwozie wieżyczki próbowało tego progu bez końca zamiast podjechać do pierwszego
+   * stopnia. Krawędź, która jako jedyna łączy dwa poziomy, zostaje.
+   */
+  private dropSteep(
+    steep: readonly (readonly [number, number])[],
+    detour: number,
+  ): void {
+    if (!steep.length) return;
+    const barred = new Set(steep.map(([a, b]) => a * this.cells.length + b));
+    const seen = new Int32Array(this.cells.length).fill(-1);
+    const gentle = (from: number, to: number, mark: number): boolean => {
+      let front = [from];
+      seen[from] = mark;
+      for (let d = 0; d < detour && front.length; d++) {
+        const next: number[] = [];
+        for (const a of front)
+          for (const b of this.cells[a]!.neighbors) {
+            if (seen[b] === mark || barred.has(a * this.cells.length + b))
+              continue;
+            if (b === to) return true;
+            seen[b] = mark;
+            next.push(b);
+          }
+        front = next;
+      }
+      return false;
+    };
+    const dropped = steep.filter(([a, b], i) => gentle(a, b, i));
+    for (const [a, b] of dropped) {
+      const { neighbors } = this.cells[a]!;
+      neighbors.splice(neighbors.indexOf(b), 1);
+    }
   }
 
   /**

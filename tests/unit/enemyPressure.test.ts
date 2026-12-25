@@ -95,7 +95,15 @@ function arena() {
       world.step();
     }
   };
-  return { manager, target, step };
+  const wall = (at: Vec3, half: Vec3) => {
+    world.createCollider(
+      ColliderDesc.cuboid(half.x, half.y, half.z)
+        .setTranslation(at.x, at.y, at.z)
+        .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
+    );
+    world.step();
+  };
+  return { manager, target, step, wall };
 }
 
 describe('zazębianie fal i skala liczby wrogów', () => {
@@ -292,6 +300,41 @@ describe('gracz na meblu', () => {
     for (const kind of ['assaulter', 'shielder']) {
       expect(attacks(kind, 0.95)).toBe(true);
       expect(attacks(kind, 2.6)).toBe(false);
+    }
+  });
+});
+
+describe('gracz blisko, ale za ścianą', () => {
+  it('Truciciel i Sygnalista idą trasą, zamiast się cofać w głąb kąta', () => {
+    for (const kind of ['poisoner', 'signaler']) {
+      const { manager, step, wall } = arena();
+      wall({ x: 0, y: 2, z: 4 }, { x: 3, y: 2, z: 0.3 });
+      const enemy = manager.spawn(kind, { x: 0, y: 0, z: 7 });
+      enemy.routeToPlayer = true;
+      for (let i = 0; i < 90; i++) {
+        enemy.moveGoal = { x: 5, y: 0, z: 7 };
+        enemy.moveGoalFinal = false;
+        step();
+      }
+      expect(enemy.current.position.x).toBeGreaterThan(2);
+      expect(enemy.current.position.z).toBeCloseTo(7, 0);
+    }
+  });
+});
+
+describe('dron w niskim pokoju', () => {
+  it('pojawia się i lata pod stropem, a nie na dachu', () => {
+    const { manager, step, wall } = arena();
+    const ceiling = 2.8;
+    wall({ x: 0, y: ceiling + 0.2, z: 0 }, { x: 20, y: 0.2, z: 20 });
+    for (const kind of ['drone', 'hacker', 'shieldDrone']) {
+      const enemy = manager.spawn(kind, { x: 3, y: 0, z: 6 });
+      expect(enemy.current.position.y).toBeLessThan(ceiling);
+      step(60);
+      expect(enemy.current.position.y).toBeLessThan(ceiling);
+      expect(enemy.current.position.y).toBeGreaterThan(0.5);
+      enemy.moveTo!({ x: -3, y: 0, z: 6 });
+      expect(enemy.current.position.y).toBeLessThan(ceiling);
     }
   });
 });

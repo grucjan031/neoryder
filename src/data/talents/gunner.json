@@ -59,7 +59,7 @@
             "targets": 3,
             "rangeM": 18,
             "durationS": 6,
-            "bonus": 0.2
+            "bonus": 0.3
           }
         }
       ]
@@ -75,7 +75,7 @@
           "description": "Broń palna strzela o {attackSpeed%} szybciej.",
           "cost": 1,
           "params": {
-            "attackSpeed": 0.18
+            "attackSpeed": 0.25
           },
           "effects": {
             "tags": ["#build_gunner"]
@@ -107,7 +107,7 @@
           "description": "Im cieplejsza broń, tym mocniejsza: do +{damage%} obrażeń przy pełnym cieple.",
           "cost": 2,
           "params": {
-            "damage": 0.45
+            "damage": 0.6
           }
         },
         {
@@ -116,9 +116,9 @@
           "description": "Zamiast blokady po przegrzaniu strzelasz {durationS} s bez nagrzewania, a broń schodzi do {endHeat%} ciepła. Odnowienie {cooldownS} s.",
           "cost": 3,
           "params": {
-            "durationS": 3,
+            "durationS": 4,
             "endHeat": 0.5,
-            "cooldownS": 12
+            "cooldownS": 10
           }
         }
       ]
@@ -163,7 +163,7 @@
           "description": "Trafienie z broni w płonący cel razi najbliższego wroga w promieniu {rangeM} m za {damage%} zadanych obrażeń.",
           "cost": 2,
           "params": {
-            "damage": 0.6,
+            "damage": 0.75,
             "rangeM": 7,
             "cooldownS": 0.4
           }
@@ -174,7 +174,7 @@
           "description": "Płonący wróg po śmierci wybucha: {damage} obrażeń w promieniu {radiusM} m i podpalenie na {burnS} s.",
           "cost": 2,
           "params": {
-            "damage": 40,
+            "damage": 60,
             "radiusM": 4,
             "burnS": 3,
             "delayS": 0.15
@@ -186,8 +186,8 @@
           "description": "Co {kills}. zabójstwo z broni ładuje strzał wybuchowy: {damage} obrażeń w promieniu {radiusM} m.",
           "cost": 3,
           "params": {
-            "kills": 4,
-            "damage": 70,
+            "kills": 3,
+            "damage": 90,
             "radiusM": 4
           }
         }

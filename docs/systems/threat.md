@@ -64,38 +64,99 @@ pokoju oznacza twardy sufit. Plan przechodzi `wavesSchema` przed zwróceniem.
 
 ```json
 {
-  "base": { "combat": 4, "elite": 8 },
-  "perLayer": { "combat": 1.5, "elite": 2 },
+  "base": {
+    "combat": 8.5,
+    "elite": 14
+  },
+  "perLayer": {
+    "combat": 2.3,
+    "elite": 3
+  },
   "waveCount": {
-    "combat": { "min": 2, "max": 3 },
-    "elite": { "min": 2, "max": 3 }
+    "combat": {
+      "min": 3,
+      "max": 3
+    },
+    "elite": {
+      "min": 3,
+      "max": 3
+    }
   },
   "pools": {
     "combat": {
       "assaulter": 4,
+      "chimera": 1,
       "gunner": 3,
       "drone": 2,
       "shielder": 1,
       "sniper": 1,
       "turret": 1,
-      "hacker": 1
+      "hacker": 1,
+      "hunter": 1,
+      "bladeDancer": 1,
+      "heavyGunner": 1,
+      "leaper": 1,
+      "signaler": 1,
+      "shade": 1,
+      "blinker": 1,
+      "illusionist": 1,
+      "monk": 1,
+      "crusher": 1,
+      "flamer": 1
     },
     "elite": {
       "assaulter": 3,
+      "chimera": 1,
       "gunner": 2,
       "drone": 1,
       "shielder": 3,
       "sniper": 2,
       "executor": 1,
       "turret": 2,
-      "hacker": 1
+      "hacker": 1,
+      "hunter": 2,
+      "bladeDancer": 1,
+      "heavyGunner": 1,
+      "leaper": 1,
+      "signaler": 1,
+      "shade": 1,
+      "blinker": 1,
+      "illusionist": 1,
+      "monk": 1,
+      "crusher": 1,
+      "flamer": 1
     }
   },
-  "unlockLayer": { "sniper": 3, "executor": 4, "turret": 4 },
+  "unlockLayer": {
+    "sniper": 3,
+    "executor": 4,
+    "turret": 4,
+    "hunter": 2,
+    "bladeDancer": 2,
+    "heavyGunner": 3,
+    "leaper": 2,
+    "signaler": 3,
+    "shade": 3,
+    "blinker": 4,
+    "illusionist": 3,
+    "monk": 3,
+    "flamer": 3,
+    "crusher": 4
+  },
   "waveWeights": [1, 1.3, 1.6],
   "pacing": {
-    "combat": { "firstBreakS": 2, "breakS": 4, "spawnIntervalS": 0.8 },
-    "elite": { "firstBreakS": 2, "breakS": 4, "spawnIntervalS": 0.8 }
+    "combat": {
+      "firstBreakS": 1.5,
+      "breakS": 2.5,
+      "spawnIntervalS": 0.5,
+      "overlapAlive": 2
+    },
+    "elite": {
+      "firstBreakS": 1.5,
+      "breakS": 2.5,
+      "spawnIntervalS": 0.5,
+      "overlapAlive": 2
+    }
   }
 }
 ```
@@ -156,18 +217,18 @@ Scena: `?scene=room-test&threat=<n>` (syntetyczny `RunState.threatLevel`). `Room
 
 Wartości pochodzą z `src/data/meta/threat.json` (źródło prawdy; strojenie wyłącznie w danych). Poziom 0 jest neutralny. Wzrosty zdrowia i obrażeń to modyfikatory `percent` źródła `threat:<poziom>`; budżet fal mnoży budżet z `planWaves`.
 
-| Poziom | Nazwa                | Zdrowie wrogów | Obrażenia wrogów | Budżet fal | Nagrody | NOX za zwycięstwo |
-| ------ | -------------------- | -------------- | ---------------- | ---------- | ------- | ----------------- |
-| 0      | Rutyna               | —              | —                | ×1         | ×1      | 0                 |
-| 1      | Podwyższona czujność | +10%           | +5%              | ×1.1       | ×1.15   | 10                |
-| 2      | Alarm                | +20%           | +10%             | ×1.2       | ×1.3    | 10                |
-| 3      | Wzmocniony patrol    | +30%           | +15%             | ×1.3       | ×1.45   | 10                |
-| 4      | Obława               | +40%           | +20%             | ×1.4       | ×1.6    | 20                |
-| 5      | Stan wyjątkowy       | +50%           | +25%             | ×1.5       | ×1.75   | 20                |
-| 6      | Blokada dzielnicy    | +60%           | +30%             | ×1.6       | ×1.9    | 20                |
-| 7      | Pełna mobilizacja    | +70%           | +35%             | ×1.7       | ×2.05   | 30                |
-| 8      | Nocna czystka        | +80%           | +40%             | ×1.8       | ×2.2    | 30                |
-| 9      | Zero tolerancji      | +90%           | +45%             | ×1.9       | ×2.35   | 30                |
-| 10     | Totalna blokada      | +100%          | +50%             | ×2         | ×2.5    | 40                |
+| Poziom | Nazwa                | Zdrowie wrogów | Zdrowie bossów | Obrażenia wrogów | Budżet fal | Wcześniejsza fala | Tokeny wręcz / strzału | Nagrody | NOX za zwycięstwo |
+| ------ | -------------------- | -------------- | -------------- | ---------------- | ---------- | ----------------- | ---------------------- | ------- | ----------------- |
+| 0      | Rutyna               | —              | —              | —                | ×1         | —                 | —                      | ×1      | 0                 |
+| 1      | Podwyższona czujność | +7%            | +15%           | +5%              | ×1.1       | —                 | —                      | ×1.15   | 10                |
+| 2      | Alarm                | +14%           | +30%           | +10%             | ×1.2       | +1                | —                      | ×1.3    | 10                |
+| 3      | Wzmocniony patrol    | +21%           | +45%           | +15%             | ×1.3       | +1                | —                      | ×1.45   | 10                |
+| 4      | Obława               | +28%           | +60%           | +20%             | ×1.4       | +1                | +1 / +0                | ×1.6    | 20                |
+| 5      | Stan wyjątkowy       | +35%           | +75%           | +25%             | ×1.5       | +2                | +1 / +0                | ×1.75   | 20                |
+| 6      | Blokada dzielnicy    | +42%           | +90%           | +30%             | ×1.6       | +2                | +1 / +1                | ×1.9    | 20                |
+| 7      | Pełna mobilizacja    | +49%           | +105%          | +35%             | ×1.7       | +2                | +1 / +1                | ×2.05   | 30                |
+| 8      | Nocna czystka        | +56%           | +120%          | +40%             | ×1.8       | +3                | +2 / +1                | ×2.2    | 30                |
+| 9      | Zero tolerancji      | +63%           | +135%          | +45%             | ×1.9       | +3                | +2 / +1                | ×2.35   | 30                |
+| 10     | Totalna blokada      | +70%           | +150%          | +50%             | ×2         | +3                | +2 / +1                | ×2.5    | 40                |
 
 Strojenie tabeli to zadanie 11 (symulacja balansu meta). Uwaga: `docs/balance.md` jest generowany przez `npm run balance` i sprawdzany testem, dlatego tabela leży tutaj.
