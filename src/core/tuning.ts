@@ -3496,6 +3496,8 @@ export const tuning = {
     /** Musztra: chwile ciosów w klipie `jab` (lewa i prawa pięść najdalej z przodu, s) i zasięg odgłosu. */
     crowdStrikeS: [0.2, 1.117],
     crowdStrikeHearM: 26,
+    /** Tyle przed końcem postoju (s) ładunek trafia w ręce albo na półkę; reszta to sięganie. */
+    crowdCargoS: { load: 0.7, unload: 2.1 },
     crowdFadeS: 0.25,
     crowdNearM: 8,
     crowdMidM: 24,

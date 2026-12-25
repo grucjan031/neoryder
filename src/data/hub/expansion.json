@@ -287,7 +287,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -68.6, "y": 5.3, "z": -3.9 }
+          "position": { "x": -68.6, "y": 5.3, "z": -5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -295,7 +295,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -62, "y": 5.3, "z": -3.9 }
+          "position": { "x": -62, "y": 5.3, "z": -5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -303,7 +303,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -55.4, "y": 5.3, "z": -3.9 }
+          "position": { "x": -55.4, "y": 5.3, "z": -5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -321,7 +321,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -68.6, "y": 5.3, "z": 3.9 }
+          "position": { "x": -68.6, "y": 5.3, "z": 5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -329,7 +329,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -62, "y": 5.3, "z": 3.9 }
+          "position": { "x": -62, "y": 5.3, "z": 5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -337,7 +337,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -55.4, "y": 5.3, "z": 3.9 }
+          "position": { "x": -55.4, "y": 5.3, "z": 5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -548,6 +548,11 @@
           "size": { "x": 3.74, "y": 1.64, "z": 0.09 },
           "position": { "x": -53.6, "y": 3.1, "z": -8.925 },
           "material": "metal"
+        },
+        {
+          "size": { "x": 3.56, "y": 0.52, "z": 0.04 },
+          "position": { "x": -53.6, "y": 4.62, "z": -2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
@@ -1124,6 +1129,11 @@
           "visible": false
         },
         {
+          "size": { "x": 3.56, "y": 0.52, "z": 0.04 },
+          "position": { "x": -53.6, "y": 4.62, "z": 2.78 },
+          "material": "kz_block_wall"
+        },
+        {
           "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
           "position": { "x": -54.052, "y": 5.751, "z": 5.4 },
           "material": "rubber"
@@ -1504,6 +1514,11 @@
           "material": "metal"
         },
         {
+          "size": { "x": 3.16, "y": 0.52, "z": 0.04 },
+          "position": { "x": -60.2, "y": 4.62, "z": -2.78 },
+          "material": "kz_block_wall"
+        },
+        {
           "size": { "x": 0.8, "y": 2.399, "z": 1.5 },
           "position": { "x": -57.5, "y": 1.199, "z": -4 },
           "material": "metal",
@@ -1870,6 +1885,11 @@
           "visible": false
         },
         {
+          "size": { "x": 3.56, "y": 0.52, "z": 0.04 },
+          "position": { "x": -60.2, "y": 4.62, "z": 2.78 },
+          "material": "kz_block_wall"
+        },
+        {
           "size": { "x": 2.34, "y": 1.44, "z": 0.09 },
           "position": { "x": -60.2, "y": 3.2, "z": 8.925 },
           "material": "metal"
@@ -2224,6 +2244,11 @@
           "position": { "x": -69, "y": 0.771, "z": -8.772 },
           "material": "metal",
           "visible": false
+        },
+        {
+          "size": { "x": 3.76, "y": 0.52, "z": 0.04 },
+          "position": { "x": -66.8, "y": 4.62, "z": -2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
@@ -2668,6 +2693,11 @@
           "position": { "x": -69.605, "y": 1.015, "z": 5.479 },
           "material": "metal",
           "visible": false
+        },
+        {
+          "size": { "x": 3.16, "y": 0.52, "z": 0.04 },
+          "position": { "x": -66.8, "y": 4.62, "z": 2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 0.09, "y": 1.34, "z": 2.34 },

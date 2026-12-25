@@ -675,7 +675,11 @@ export class HubCrowd {
           ) < t.crowdDoorM;
         if (near) walker.pauseS = dt;
       }
-      if (walker.pauseS <= 0 && stop?.cargo)
+      // Ładunek zmienia właściciela w trakcie postoju, a nie w chwili ruszenia.
+      if (
+        stop?.cargo &&
+        walker.pauseS <= Math.min(stop.s / 2, t.crowdCargoS[stop.cargo])
+      )
         walker.loaded = stop.cargo === 'load';
       this.pose(walker, stop?.clip);
       this.formation(walker);
@@ -835,7 +839,10 @@ export class HubCrowd {
       person.strideMs = walker.moving ? speedMs : 0;
       if (member.cargo) return;
       const move = person.holding ? full : 'walk';
-      person.clip = walker.moving ? move : (stop ?? STANDING[move] ?? move);
+      // Skrzynia w rękach: dopóki jej nie odstawi, stoi z nią, a nie sięga pustą dłonią do półki.
+      const still =
+        move === 'carry' ? STANDING.carry! : (stop ?? STANDING[move] ?? move);
+      person.clip = walker.moving ? move : still;
     });
   }
 
