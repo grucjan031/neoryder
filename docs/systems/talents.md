@@ -73,9 +73,9 @@ Szczegóły, których nie ma w opisach:
 | Burzyciel | 3   | 2     | Kruchość         | `resBrittle`     | Cel trafiony spellem dostaje przez 4 s o 20% więcej obrażeń z każdego źródła.                                     |
 | Burzyciel | 4   | 2     | Wybuch duszy     | `resSoulBurst`   | Wróg zabity spellem wybucha: 35 obrażeń w promieniu 4 m.                                                          |
 | Burzyciel | 5   | 3     | Kataklizm        | `resCataclysm`   | Co 5. spell nic nie kosztuje i ma 200% siły.                                                                      |
-| Opiekun   | 1   | 1     | Tarcza umysłu    | `resMindShield`  | Każdy spell daje osłonę: przez 2,5 s dostajesz o 15% mniej obrażeń.                                               |
+| Opiekun   | 1   | 1     | Tarcza umysłu    | `resMindShield`  | Każdy spell daje osłonę: przez 2,5 s dostajesz o 10% mniej obrażeń.                                               |
 | Opiekun   | 2   | 1     | Odbicie fazowe   | `resPhaseReturn` | Każdy odbity pocisk oddaje 12 energii.                                                                            |
-| Opiekun   | 3   | 2     | Echo życia       | `resLifeEcho`    | 4% obrażeń zadanych spellami wraca jako zdrowie, do 3 pkt na sekundę.                                             |
+| Opiekun   | 3   | 2     | Echo życia       | `resLifeEcho`    | 4% obrażeń zadanych spellami wraca jako zdrowie, do 2 pkt na sekundę.                                             |
 | Opiekun   | 4   | 2     | Zakrzywienie     | `resWarp`        | Gdy zdrowie spadnie poniżej 30%, świat zwalnia do 35% na 3 s. Odnowienie 30 s.                                    |
 | Opiekun   | 5   | 3     | Awatar Rezonansu | `resAvatar`      | Po wydaniu 120 energii na spelle przez 5 s rzucasz je za darmo.                                                   |
 
@@ -83,15 +83,15 @@ Szczegóły, których nie ma w opisach:
 
 | Ścieżka | Nr  | Koszt | Perk                     | Id                 | Działanie                                                                                                               |
 | ------- | --- | ----- | ------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Snajper | 1   | 1     | Zimna krew               | `gunColdBlood`     | Strzał w głowę zdejmuje z broni 150% ciepła tego strzału, a zabójstwo w głowę leczy 6 pkt zdrowia.                      |
+| Snajper | 1   | 1     | Zimna krew               | `gunColdBlood`     | Strzał w głowę zdejmuje z broni 150% ciepła tego strzału, a zabójstwo w głowę leczy 9 pkt zdrowia.                      |
 | Snajper | 2   | 1     | Słaby punkt              | `gunWeakSpot`      | Strzały w głowę zadają o 50% więcej obrażeń.                                                                            |
 | Snajper | 3   | 2     | Przebicie                | `gunPierce`        | Pociski przechodzą przez pierwszy cel i ranią następny. Pociski, które same nie przebijają, tracą przy tym 30% obrażeń. |
 | Snajper | 4   | 2     | Martwe oko               | `gunDeadeye`       | Celowanie przez 1 s bez strzału ładuje strzał krytyczny: +75% obrażeń.                                                  |
 | Snajper | 5   | 3     | Znak śmierci             | `gunDeathMark`     | Zabójstwo strzałem w głowę znaczy 4 najbliższych wrogów w promieniu 18 m: przez 8 s dostają o 20% więcej obrażeń.       |
-| Szturm  | 1   | 1     | Szybki zamek             | `gunRapidLock`     | Broń palna strzela o 35% szybciej.                                                                                      |
+| Szturm  | 1   | 1     | Szybki zamek             | `gunRapidLock`     | Broń palna strzela o 45% szybciej.                                                                                      |
 | Szturm  | 2   | 1     | Podwójny arsenał         | `gunDualPrimary`   | Slot broni podręcznej przyjmuje drugą broń główną.                                                                      |
-| Szturm  | 3   | 2     | W biegu                  | `gunRunCool`       | Doskok zrzuca 30% pojemności cieplnej broni i na 3 s zmniejsza otrzymywane obrażenia o 40%.                             |
-| Szturm  | 4   | 2     | Gorąca lufa              | `gunHotBarrel`     | Im cieplejsza broń, tym mocniejsza: do +80% obrażeń przy pełnym cieple.                                                 |
+| Szturm  | 3   | 2     | W biegu                  | `gunRunCool`       | Doskok zrzuca 30% pojemności cieplnej broni i na 3 s zmniejsza otrzymywane obrażenia o 50%.                             |
+| Szturm  | 4   | 2     | Gorąca lufa              | `gunHotBarrel`     | Im cieplejsza broń, tym mocniejsza: do +100% obrażeń przy pełnym cieple.                                                |
 | Szturm  | 5   | 3     | Kontrolowane przegrzanie | `gunOverdrive`     | Zamiast blokady po przegrzaniu strzelasz 4 s bez nagrzewania, a broń schodzi do 50% ciepła. Odnowienie 10 s.            |
 | Saper   | 1   | 1     | Odłamki                  | `gunShrapnel`      | Twoje wybuchy mają o 30% większy promień i zadają o 20% więcej obrażeń.                                                 |
 | Saper   | 2   | 1     | Amunicja termiczna       | `gunThermal`       | Trafienie z broni palnej podpala cel na 3,5 s.                                                                          |

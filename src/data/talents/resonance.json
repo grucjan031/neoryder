@@ -138,7 +138,7 @@
           "description": "Każdy spell daje osłonę: przez {durationS} s dostajesz o {reduction%} mniej obrażeń.",
           "cost": 1,
           "params": {
-            "reduction": 0.15,
+            "reduction": 0.1,
             "durationS": 2.5
           },
           "effects": {
@@ -161,7 +161,7 @@
           "cost": 2,
           "params": {
             "share": 0.04,
-            "maxPerS": 3
+            "maxPerS": 2
           }
         },
         {

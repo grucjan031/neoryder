@@ -15,7 +15,7 @@
           "cost": 1,
           "params": {
             "heatShare": 1.5,
-            "health": 6
+            "health": 9
           },
           "effects": {
             "tags": ["#build_gunner"]
@@ -75,7 +75,7 @@
           "description": "Broń palna strzela o {attackSpeed%} szybciej.",
           "cost": 1,
           "params": {
-            "attackSpeed": 0.35
+            "attackSpeed": 0.45
           },
           "effects": {
             "tags": ["#build_gunner"]
@@ -97,7 +97,7 @@
           "cost": 2,
           "params": {
             "heatShare": 0.3,
-            "guard": 0.4,
+            "guard": 0.5,
             "guardS": 3
           }
         },
@@ -107,7 +107,7 @@
           "description": "Im cieplejsza broń, tym mocniejsza: do +{damage%} obrażeń przy pełnym cieple.",
           "cost": 2,
           "params": {
-            "damage": 0.8
+            "damage": 1
           }
         },
         {
