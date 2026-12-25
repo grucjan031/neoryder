@@ -90,7 +90,15 @@ describe('rzut pokoju na minimapę', () => {
     ).toHaveLength(8);
   });
 
-  it.each(['run1', 'run9', 'run28', 'run30', 'arenaRailYard', 'boss1'])(
+  it.each([
+    'run1',
+    'run9',
+    'run28',
+    'run30',
+    'run31',
+    'arenaRailYard',
+    'boss1',
+  ])(
     '%s: gracz startuje na podłodze rzutu, a rzut powstaje poniżej 60 ms',
     (id) => {
       const room = roomDefinitions.get(id)!;

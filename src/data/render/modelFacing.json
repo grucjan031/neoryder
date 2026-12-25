@@ -270,7 +270,8 @@
     "run30_rail",
     "run31_wall",
     "run31_ext",
-    "run31_rail"
+    "run31_rail",
+    "run31_aisle_roof"
   ],
   "stretchModels": {
     "pillar": [1, 4, 1],
@@ -279,6 +280,14 @@
   "models": {
     "off_executive_desk": {
       "front": "-z"
+    },
+    "run31_desk": {
+      "front": "+z",
+      "user": "-z"
+    },
+    "run31_opsdesk": {
+      "front": "none",
+      "user": "-z"
     },
     "off_reception_desk": {
       "front": "+z",

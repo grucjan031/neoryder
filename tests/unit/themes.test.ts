@@ -74,6 +74,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'simulation',
     'squat',
     'steamBaths',
+    'modelRain',
     'summit',
     'terminal',
     'vektorium',
