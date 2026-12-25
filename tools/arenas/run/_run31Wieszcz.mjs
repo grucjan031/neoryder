@@ -669,7 +669,6 @@ function gate(k, m) {
   lamp(k, 'gate', 4, 20.4, Q, WARM, 24, 10);
   lit(k, 'gate', 0, 2.2, 17.4, COLOR.green, 9, 6);
   m.npc('terminalGuard', 6.7, 18.2, 2.4, 'cowering');
-  m.npc('cmdClerk', -7.2, 23.2, 0.9, 'cowering');
 }
 
 /* ───────────── hala ───────────── */
@@ -886,7 +885,6 @@ function hall(k, m) {
     [-14.8, 9.4],
   ])
     k.deco('run31_lamp', x, 3.56, z, Math.abs(x) > 10 ? Q : 0);
-  m.npc('cmdOperator', -13.2, 11.4, 2, 'cowering');
 }
 
 /* ───────────── Dział Ocen ───────────── */
@@ -922,8 +920,6 @@ function label(k, m) {
   lit(k, 'label', -22, 2.2, 9, COLOR.amber, 10, 6);
   m.npc('cmdClerk', -23.3, 7.1, -2.5, undefined);
   m.npc('cmdClerk', -20.8, 10.7, 0.7, undefined);
-  m.npc('cmdClerk', -25, 15, 2.6, 'cowering');
-  m.npc('cmdClerk', -17, 4.6, -1.2, 'cowering');
 }
 
 /* ───────────── serwis ───────────── */
@@ -1026,7 +1022,6 @@ function cool(k, m) {
     [21, 11.8],
   ])
     k.fx('steam', x, 1.1, z, 0.5);
-  m.npc('scientist', 19, 12.6, 0.8, 'cowering');
 }
 
 /* ───────────── zasilanie ───────────── */
@@ -1053,7 +1048,6 @@ function power(k, m) {
   lamp(k, 'power', 24.2, -11.4, 0, WARM, 22, 9);
   lit(k, 'power', 24.4, 2, -6, COLOR.amber, 20, 8.5, { priority: 4 });
   k.fx('sparks', 26.2, 2.2, -4, 0.25);
-  m.npc('terminalWorker', 27.2, -1.2, -2.4, 'cowering');
 }
 
 /* ───────────── galeria ───────────── */
@@ -1172,7 +1166,6 @@ function ops(k, m) {
   });
   lit(k, 'ops', 0, 1.9, 22.4, COLOR.violet, 14, 6.5);
   m.npc('cmdOperator', -0.4, 20, 2.6, undefined, UP);
-  m.npc('cmdOfficer', 6.6, 23, -2.2, 'cowering', UP);
 }
 
 /* ───────────── taśmoteka ───────────── */
@@ -1208,7 +1201,6 @@ function tapes(k, m) {
   lamp(k, 'tapes', -22, 5.8, Q, WARM, 23, 9);
   lamp(k, 'tapes', -25, 10.6, 0, WARM, 21, 9);
   lamp(k, 'tapes', -19, 10.6, 0, WARM, 23, 9);
-  m.npc('cmdClerk', -16.9, 14.2, -2.4, 'cowering', y);
 }
 
 /* ───────────── socjalny ───────────── */
@@ -1239,7 +1231,6 @@ function social(k, m) {
   lamp(k, 'social', -21.4, -8.6, Q, WARM, 26, 10);
   lamp(k, 'social', -25.4, -2.2, 0, WARM, 22, 9);
   lamp(k, 'social', -18.6, -2.4, 0, WARM, 20, 9);
-  m.npc('cmdClerk', -27, -12.8, 0.8, 'cowering', y);
 }
 const STEEL = 'metal';
 

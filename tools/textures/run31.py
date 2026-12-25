@@ -849,7 +849,13 @@ SIGNS = {
 
 
 def holo_eyes():
-    return neon(1024, 512, lambda d: quotes(d, 512, 270, 380, WHITE, gap=1.2))
+    # Zakłócenie hologramu rozsuwa kanały RGB: biel dawała tęczę z barwami zakazanymi, czysta zieleń zostaje zielona.
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(neon(1024, 512, lambda d: quotes(d, 512, 270, 380, (40, 255, 40), gap=1.2))).astype(float)
+    a[..., 0] *= .4
+    a[..., 2] *= .4
+    return Image.fromarray(a.astype("uint8"))
 
 
 def jobs():

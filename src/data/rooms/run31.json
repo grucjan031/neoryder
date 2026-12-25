@@ -31380,26 +31380,6 @@
     {
       "id": "cmdClerk",
       "position": {
-        "x": -7.2,
-        "y": 0,
-        "z": 23.2
-      },
-      "state": "cowering",
-      "yaw": 0.9
-    },
-    {
-      "id": "cmdOperator",
-      "position": {
-        "x": -13.2,
-        "y": 0,
-        "z": 11.4
-      },
-      "state": "cowering",
-      "yaw": 2
-    },
-    {
-      "id": "cmdClerk",
-      "position": {
         "x": -23.3,
         "y": 0,
         "z": 7.1
@@ -31414,26 +31394,6 @@
         "z": 10.7
       },
       "yaw": 0.7
-    },
-    {
-      "id": "cmdClerk",
-      "position": {
-        "x": -25,
-        "y": 0,
-        "z": 15
-      },
-      "state": "cowering",
-      "yaw": 2.6
-    },
-    {
-      "id": "cmdClerk",
-      "position": {
-        "x": -17,
-        "y": 0,
-        "z": 4.6
-      },
-      "state": "cowering",
-      "yaw": -1.2
     },
     {
       "id": "blmMechanic",
@@ -31456,26 +31416,6 @@
       "yaw": -2.2
     },
     {
-      "id": "scientist",
-      "position": {
-        "x": 19,
-        "y": 0,
-        "z": 12.6
-      },
-      "state": "cowering",
-      "yaw": 0.8
-    },
-    {
-      "id": "terminalWorker",
-      "position": {
-        "x": 27.2,
-        "y": 0,
-        "z": -1.2
-      },
-      "state": "cowering",
-      "yaw": -2.4
-    },
-    {
       "id": "cmdOperator",
       "position": {
         "x": -0.4,
@@ -31483,36 +31423,6 @@
         "z": 20
       },
       "yaw": 2.6
-    },
-    {
-      "id": "cmdOfficer",
-      "position": {
-        "x": 6.6,
-        "y": 4,
-        "z": 23
-      },
-      "state": "cowering",
-      "yaw": -2.2
-    },
-    {
-      "id": "cmdClerk",
-      "position": {
-        "x": -16.9,
-        "y": 4,
-        "z": 14.2
-      },
-      "state": "cowering",
-      "yaw": -2.4
-    },
-    {
-      "id": "cmdClerk",
-      "position": {
-        "x": -27,
-        "y": 4,
-        "z": -12.8
-      },
-      "state": "cowering",
-      "yaw": 0.8
     }
   ],
   "decals": [
