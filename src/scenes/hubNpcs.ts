@@ -374,6 +374,10 @@ export class HubNpcs {
       const scale = def.scale ?? 1;
       const girth = look.girth ?? 1;
       root.scale.set(scale * girth, scale, scale * girth);
+      // Postać w niewidocznej sali: kilkadziesiąt kości nie musi co klatkę liczyć macierzy.
+      root.updateMatrixWorld = (force) => {
+        if (root.visible) Group.prototype.updateMatrixWorld.call(root, force);
+      };
       this.root.add(root);
       const marker = new Mesh(this.markerGeometry, this.markerMaterial);
       marker.name = `npcMarker:${def.id}`;
@@ -1138,12 +1142,11 @@ export class HubNpcs {
     );
     frustum.setFromProjectionMatrix(frustumMatrix);
     for (const view of this.views) {
-      const visible =
-        npcInFrustum(frustum, view, t) && !hidden(view.root.position);
+      view.root.visible = !hidden(view.root.position);
+      const visible = view.root.visible && npcInFrustum(frustum, view, t);
       if (visible && !view.visible && view.mixer && view.animDt > 0)
         this.pose(view);
       view.visible = visible;
-      view.root.visible = !hidden(view.root.position);
     }
   }
 
