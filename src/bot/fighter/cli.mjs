@@ -16,6 +16,9 @@ const { values } = parseArgs({
     difficulty: { type: 'string', default: 'hard' },
     threat: { type: 'string' },
     seeds: { type: 'string', default: '4' },
+    /** Wymuszone mapy walk i areny bossów; każda to osobna seria runów. */
+    rooms: { type: 'string', default: '' },
+    bosses: { type: 'string', default: '' },
     jobs: { type: 'string', default: '4' },
     out: { type: 'string', default: 'perf-report/fighter.jsonl' },
     worker: { type: 'string' },
@@ -56,6 +59,11 @@ if (values.summary) {
       'utf8',
     ),
   );
+  const forcedRooms = [
+    ...list(values.rooms).map((room) => ({ room })),
+    ...list(values.bosses).map((boss) => ({ boss })),
+  ];
+  if (!forcedRooms.length) forcedRooms.push({});
   const tasks = [];
   for (let seed = 1; seed <= Number(values.seeds); seed++)
     for (const difficulty of list(values.difficulty))
@@ -66,15 +74,17 @@ if (values.summary) {
             : [threatByLevel[level] ?? 0])
             for (const path of list(values.paths))
               for (const skill of list(values.skills))
-                tasks.push({
-                  path,
-                  skill,
-                  level,
-                  threat,
-                  sector,
-                  difficulty,
-                  seed: `walka${seed}`,
-                });
+                for (const forced of forcedRooms)
+                  tasks.push({
+                    ...forced,
+                    path,
+                    skill,
+                    level,
+                    threat,
+                    sector,
+                    difficulty,
+                    seed: `walka${seed}`,
+                  });
   const results = [];
   const started = Date.now();
   let next = 0;
@@ -112,7 +122,17 @@ if (values.summary) {
     ),
   );
   const key = (r) =>
-    [r.seed, r.difficulty, r.sector, r.level, r.threat, r.path, r.skill].join();
+    [
+      r.seed,
+      r.difficulty,
+      r.sector,
+      r.level,
+      r.threat,
+      r.path,
+      r.skill,
+      r.room,
+      r.boss,
+    ].join();
   const order = new Map(tasks.map((task, i) => [key(task), i]));
   results.sort((a, b) => order.get(key(a)) - order.get(key(b)));
   await mkdir('perf-report', { recursive: true });

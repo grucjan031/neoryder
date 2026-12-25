@@ -22,6 +22,7 @@ import {
   setDifficultyOverride,
   type DifficultyId,
 } from '../../world/difficulty';
+import { bulwarSector, kuroganeSector } from '../../world/sectors';
 import { Fighter } from './fighter';
 import { fighterKits, kitMeta } from './kit';
 import {
@@ -40,8 +41,10 @@ export interface FightConfig {
   sector: string;
   difficulty: DifficultyId;
   seed: string;
-  /** Pokój wymuszony na całej drodze (pomiar jednej mapy). */
+  /** Jedyna mapa walk zwykłych i elitarnych (pomiar jednej mapy). */
   room?: string;
+  /** Jedyna arena bossa. */
+  boss?: string;
 }
 export interface IdleReport {
   def: string;
@@ -400,6 +403,15 @@ export async function runFight(
   ) => void,
 ): Promise<FightResult> {
   setDifficultyOverride(config.difficulty);
+  const base = config.sector === 'bulwar' ? bulwarSector : kuroganeSector;
+  const sector = {
+    ...base,
+    roomPools: {
+      ...base.roomPools,
+      ...(config.room && { combat: [config.room], elite: [config.room] }),
+      ...(config.boss && { boss: [config.boss] }),
+    },
+  };
   const store = createMemorySaveStore();
   await saveMetaManager(
     store,
@@ -418,6 +430,7 @@ export async function runFight(
       loadout: 'meta',
       sector: config.sector,
     }),
+    ...((config.room || config.boss) && { sector }),
     screens,
     save: new BotSave(),
     metaStore: store,

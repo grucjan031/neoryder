@@ -79,7 +79,9 @@ test('obrona Kamiennej, ewakuacja i powrót na zalaną stację', async ({
   expect(after.data - before.data).toBe(
     175 +
       rewards.rewards.dataVictory +
-      (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
+      Math.round(
+        (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
+      ),
   );
   expect(errors).toEqual([]);
 });

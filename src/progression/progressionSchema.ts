@@ -60,7 +60,8 @@ export const rewardRulesSchema = z
     xpPerElite: count,
     xpVictory: count,
     dataPerRoom: count,
-    dataPerKill: count,
+    /** Może być ułamkiem: suma za run jest zaokrąglana dopiero na końcu. */
+    dataPerKill: z.number().finite().nonnegative(),
     dataPerHeadshotKill: count,
     xpPerHeadshotKill: count,
     dataPerElite: count,

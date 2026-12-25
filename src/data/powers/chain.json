@@ -10,7 +10,7 @@
   "coneDeg": 20,
   "jumps": 3,
   "jumpRangeM": 5,
-  "damage": 44,
+  "damage": 40,
   "falloff": 0.25,
   "tags": ["#power", "#elektrycznosc"],
   "statuses": [
@@ -27,7 +27,7 @@
   },
   "levels": [
     {
-      "description": "44 obrażenia, 3 przeskoki do 5 m. Każdy kolejny cel dostaje o 25% mniej.",
+      "description": "40 obrażeń, 3 przeskoki do 5 m. Każdy kolejny cel dostaje o 25% mniej.",
       "patches": []
     },
     {
