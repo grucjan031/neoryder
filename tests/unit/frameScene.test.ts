@@ -51,6 +51,23 @@ describe('FrameScene', () => {
     expect(frame.color.world).toEqual([]);
   });
 
+  it('pomija to, co zasłaniają ściany, a z odbić także dalekich ludzi', () => {
+    const { scene, camera, at, frame } = fixture();
+    const wall = at(-5);
+    const person = at(-6);
+    const crowd = new Group().add(person);
+    crowd.userData.noMirror = true;
+    const behindWall = new Group().add(at(-7));
+    behindWall.userData.culled = true;
+    scene.add(wall, crowd, behindWall);
+    frame.begin(scene, camera);
+    expect(frame.color.world).toEqual([wall, person]);
+    expect(frame.view.world).toEqual([wall, person]);
+    expect(frame.mirror.world).toEqual([wall]);
+    frame.end();
+    expect(frame.mirror.world).toEqual([]);
+  });
+
   it('rozdziela ręce od świata, a światła daje obu przebiegom', () => {
     const { scene, camera, at, frame } = fixture();
     const wall = at(-5);

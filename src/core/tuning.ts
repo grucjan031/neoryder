@@ -3505,9 +3505,12 @@ export const tuning = {
     crowdFadeS: 0.25,
     crowdNearM: 8,
     crowdMidM: 24,
+    crowdFarM: 36,
     crowdLodMarginM: 1,
-    /** Oczko siatki, do którego zlepia się postać na dystans (m). */
-    crowdLowCellM: 0.045,
+    /** Oczko siatki, do którego zlepia się postać na dystans i w głębi hali oraz jej rekwizyt (m). */
+    crowdLowCellM: 0.05,
+    crowdFarCellM: 0.09,
+    crowdPropCellM: 0.022,
     /** Ilu mieszkańców rzuci w przejściu słowo o graczu w czasie jednej wizyty. */
     respectGreetsPerVisit: 5,
     /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */
@@ -3529,6 +3532,11 @@ export const tuning = {
     /** Do tej odległości (m) mieszkaniec ma pełną twarz i detale stroju; margines przeciw migotaniu. */
     npcDetailM: 9,
     npcDetailMarginM: 1,
+    /** Od tylu metrów (+ margines) giną świecące drobiazgi stroju mniejsze niż `npcGlintSizeM`: na ekranie to jeden piksel. */
+    npcGlintM: 22,
+    npcGlintSizeM: 0.16,
+    /** Oczko, do którego zlepia się broń straży z dystansu (m). */
+    npcRifleCellM: 0.022,
     /** Drobne rekwizyty interaktywne (miski, księga, worek) znikają dalej niż tyle metrów od kamery. */
     propCullM: 26,
     /** Podnoszenie wzroku na gracza: limit (rad), szybkość (1/s) i wysokość oczu nad kością głowy (m). */

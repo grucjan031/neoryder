@@ -187,3 +187,40 @@ it('luźne siatki oprawy znikają razem z pomieszczeniem, a te na granicy zostaj
   look(-47.2, 12, -47.2, 60);
   expect([inDolna, inHall].map((m) => m.visible)).toEqual([true, false]);
 });
+
+it('przez bramę i okna Kuźni widać tylko to, co się w nich mieści; meble hali znikają razem z nią', () => {
+  const view = new HubRoomView(rooms);
+  const props = new Group();
+  const thing = (x: number, y: number, z: number) => {
+    const mesh = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial());
+    mesh.position.set(x, y, z);
+    props.add(new Group().add(mesh));
+    return () => mesh.parent!.userData.culled !== true;
+  };
+  const hall = thing(0, 1, 0);
+  const deep = thing(-47.2, -4, 60);
+  const near = thing(-47.2, -4, 24);
+  const corner = thing(-59, -4, 24);
+  view.gate([props]);
+  const camera = new PerspectiveCamera(90, 16 / 9, 0.05, 200);
+  const look = (x: number, y: number, z: number, atX: number, atZ: number) => {
+    camera.position.set(x, y, z);
+    camera.lookAt(atX, y, atZ);
+    camera.updateMatrixWorld();
+    view.cull(camera);
+  };
+  // Z Kuźni na południe: głąb Dolnej przez bramę tak, ale nie to, co chowa się pod progiem ani za murem.
+  look(-47.5, 1.65, -6, -47.5, 60);
+  expect([hall(), deep(), near(), corner()]).toEqual([
+    false,
+    true,
+    false,
+    false,
+  ]);
+  expect(view.hides({ x: -47.2, y: -4.8, z: 24 })).toBe(true);
+  expect(view.hides({ x: -47.2, y: -4.8, z: 60 })).toBe(false);
+  look(-47.2, -3.2, 20, -47.2, 60);
+  expect([hall(), deep(), near()]).toEqual([false, true, true]);
+  look(-20, 1.65, 0, 20, 0);
+  expect([hall(), deep()]).toEqual([true, false]);
+});

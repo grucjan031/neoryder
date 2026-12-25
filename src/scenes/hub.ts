@@ -17,7 +17,7 @@ import {
 } from './hubCutaway';
 import { ThirdPersonBody } from '../render/thirdPersonBody';
 import { hubInteractions } from '../world/hubInteractions';
-import type { BufferGeometry, Scene as ThreeScene } from 'three';
+import type { BufferGeometry, Object3D, Scene as ThreeScene } from 'three';
 import type {
   Collider,
   Ray,
@@ -182,7 +182,12 @@ import {
   selectHubTarget,
 } from '../world/hubStations';
 import type { HubTarget } from '../world/hubStations';
-import { HUB_BATCH_CELL_M, HubDecor, LONG_ROOM_BATCH } from './hubDecor';
+import {
+  HUB_BATCH_CELL_M,
+  HubDecor,
+  LONG_ROOM_BATCH,
+  LONG_ROOM_M,
+} from './hubDecor';
 import { CROWD_TARGET, HubCrowdLife } from './hubCrowdLife';
 import { createFreeFloor } from './hubFreeFloor';
 import { HubNpcs } from './hubNpcs';
@@ -702,7 +707,7 @@ export class HubScene implements Scene {
         batchStaticGeometry(
           group,
           this.geometries,
-          Math.max(x1 - x0, z1 - z0) > HUB_BATCH_CELL_M ? LONG_ROOM_BATCH : {},
+          Math.max(x1 - x0, z1 - z0) > LONG_ROOM_M ? LONG_ROOM_BATCH : {},
         );
       });
     }
@@ -940,6 +945,7 @@ export class HubScene implements Scene {
     );
     await ctx.audio?.prepareAmbience();
     if (this.disposed) return;
+    this.gateRooms();
     this.world.step();
     this.render(1);
     const openDebrief = (): void => {
@@ -963,6 +969,30 @@ export class HubScene implements Scene {
     // Nieodebrana nagroda po runie czeka przed wszystkim innym (odprawa po niej).
     if (this.openRewardChoice(openDebrief)) return;
     openDebrief();
+  }
+
+  /** Wszystko, co stoi w jednym pomieszczeniu, rysuje się tylko razem z nim. */
+  private gateRooms(): void {
+    const own = new Set<Object3D | undefined>([
+      this.roomView?.root,
+      this.npcs?.root,
+      this.crowd?.root,
+      this.fppView.root,
+      this.lights,
+    ]);
+    // Statyczne siatki mają własne pudełka, a zwierzęta chodzą między salami.
+    const skip = new Set(['static-world', 'hub-fauna', 'hub-train-dust']);
+    const movers = [
+      this.root.getObjectByName('hub-boats'),
+      this.ferryView?.root,
+      this.nightTrainView?.root,
+    ].filter((object) => object !== undefined);
+    this.roomView?.gate(
+      this.root.children.filter(
+        (child) => !own.has(child) && !skip.has(child.name),
+      ),
+      movers,
+    );
   }
 
   /** Dopisuje dochód za czas od ostatniego rozliczenia i zapisuje go; `null`, gdy nic nie przybyło. */

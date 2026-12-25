@@ -246,6 +246,19 @@ function hall(L) {
       rect: R(x0 - 0.8, x1 + 0.45, 9.45, z1 + 1),
       parent: 'forge',
       door: { ...R(g.x - g.half - 0.1, -34, 8.9, 9.9), y1: 4.3 },
+      openings: [
+        { a: g.x - g.half, b: g.x + g.half, y0: 0, y1: g.top },
+        ...DOLNA_WINDOWS.x.map((x) => ({
+          a: x - DOLNA_WINDOWS.w / 2,
+          b: x + DOLNA_WINDOWS.w / 2,
+          y0: DOLNA_WINDOWS.y0,
+          y1: DOLNA_WINDOWS.y1,
+        })),
+      ].map(({ a, b, y0, y1 }) => ({
+        ...R(a - 0.05, b + 0.05, z0 - 0.4, z0),
+        y0: y0 - 0.05,
+        y1: y1 + 0.05,
+      })),
       links: [
         {
           room: 'dolna_shaft',

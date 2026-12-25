@@ -39,6 +39,7 @@ import { bakeCrowd } from './hubCrowdBake';
 import type { CrowdBake } from './hubCrowdBake';
 import {
   buildCrowdBody,
+  clusterGeometry,
   CROWD_PIECES,
   crowdGun,
   paintedModel,
@@ -168,7 +169,7 @@ interface Figure {
   /** Wiersz pozy opuszczonej przy zmianie klipu i ile z niej zostało (1 → 0). */
   fromRow: number;
   fade: number;
-  lod: 0 | 1 | 2;
+  lod: 0 | 1 | 2 | 3;
   /** Zmienna prędkość animacji osoby: dwoje obok siebie nie oddycha równo. */
   rate: number;
 }
@@ -177,7 +178,8 @@ type Library = Map<string, CrowdBody>;
 /** Sylwetki i pozy przygotowuje się raz na sesję: powrót do kryjówki ich nie liczy. */
 let bakeCache: Promise<CrowdBake | null> | undefined;
 const bodies: Library = new Map();
-const props = new Map<CrowdProp, BufferGeometry>();
+/** Rekwizyt z bliska i zlepiony na dystans. */
+const props = new Map<CrowdProp, readonly [BufferGeometry, BufferGeometry]>();
 
 const loader = new GLTFLoader();
 const model = (name: string): Promise<Object3D | null> =>
@@ -270,7 +272,7 @@ export class HubCrowdView {
       frame: 0,
       fromRow: 0,
       fade: 0,
-      lod: 2,
+      lod: 3,
       rate: 0.94 + ((person.phase * 7.31) % 1) * 0.12,
     }));
   }
@@ -295,7 +297,11 @@ export class HubCrowdView {
         counts.set(`+${person.prop}`, (counts.get(`+${person.prop}`) ?? 0) + 1);
         if (!props.has(person.prop)) {
           const geometry = await buildProp(person.prop, bones);
-          if (geometry) props.set(person.prop, geometry);
+          if (geometry)
+            props.set(person.prop, [
+              geometry,
+              clusterGeometry(geometry, t.crowdPropCellM),
+            ]);
         }
       }
       if (bodies.has(person.cast)) continue;
@@ -326,14 +332,17 @@ export class HubCrowdView {
     });
     for (const [key, count] of counts) {
       if (key.startsWith('+')) {
-        const geometry = props.get(key.slice(1) as CrowdProp);
-        if (geometry) this.addBucket(key, geometry, count);
+        props
+          .get(key.slice(1) as CrowdProp)
+          ?.forEach((geometry, lod) =>
+            this.addBucket(`${key}:${lod}`, geometry, count, lod > 0),
+          );
         continue;
       }
       const body = bodies.get(key);
       if (body)
-        [body.near, body.mid, body.low].forEach((geometry, lod) =>
-          this.addBucket(`${key}:${lod}`, geometry, count),
+        [body.near, body.mid, body.low, body.far].forEach((geometry, lod) =>
+          this.addBucket(`${key}:${lod}`, geometry, count, lod > 0),
         );
     }
     for (const figure of this.figures) {
@@ -348,7 +357,12 @@ export class HubCrowdView {
     }
   }
 
-  private addBucket(key: string, source: BufferGeometry, count: number): void {
+  private addBucket(
+    key: string,
+    source: BufferGeometry,
+    count: number,
+    distant: boolean,
+  ): void {
     // Atrybuty instancji są osobne na wizytę, siatka wspólna.
     const geometry = source.clone();
     for (const [name, attribute] of Object.entries(source.attributes))
@@ -370,6 +384,7 @@ export class HubCrowdView {
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
     mesh.name = `crowd:${key}`;
     mesh.frustumCulled = false;
+    mesh.userData.noMirror = distant;
     this.root.add(mesh);
     this.buckets.set(key, { mesh, pose, tint, count: 0 });
   }
@@ -435,7 +450,9 @@ export class HubCrowdView {
         const margin = t.crowdLodMarginM;
         const near = t.crowdNearM + (figure.lod === 0 ? margin : 0);
         const mid = t.crowdMidM + (figure.lod <= 1 ? margin : 0);
-        figure.lod = distance < near ? 0 : distance < mid ? 1 : 2;
+        const low = t.crowdFarM + (figure.lod <= 2 ? margin : 0);
+        figure.lod =
+          distance < near ? 0 : distance < mid ? 1 : distance < low ? 2 : 3;
       }
       this.shown++;
       const yaw =
@@ -462,7 +479,7 @@ export class HubCrowdView {
       if (person.prop && person.holding) {
         size.setScalar(person.scale);
         matrix.compose(spot, turn, size);
-        this.write(`+${person.prop}`, figure, pose);
+        this.write(`+${person.prop}:${figure.lod === 0 ? 0 : 1}`, figure, pose);
       }
     }
     for (const { mesh, count, pose, tint } of this.buckets.values()) {

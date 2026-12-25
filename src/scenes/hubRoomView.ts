@@ -21,8 +21,29 @@ import type { HubRoom } from '../world/hubRooms';
 
 /** Zapas w dół: odbicie drzwi w wodzie widać, gdy same drzwi są już nad kadrem. */
 const REFLECTION_M = 6;
+/** Zapas na ruch części obiektu (skrzydła, kukiełki, wahania) przy wycinaniu przez drzwi (m). */
+const SWAY_M = 0.7;
 /** Drzwi bliżej oka niż tyle nie wycinają kadru. */
 const DOOR_NEAR_M = 0.3;
+/** Obrys drzwi ucięty tuż przed okiem: punkty za kamerą nie mają rzutu. */
+const CLIP_W = 0.02;
+/** Krawędzie prostopadłościanu jako pary numerów narożników (bity x, y, z). */
+const EDGES = [
+  [0, 1],
+  [2, 3],
+  [4, 5],
+  [6, 7],
+  [0, 2],
+  [1, 3],
+  [4, 6],
+  [5, 7],
+  [0, 4],
+  [1, 5],
+  [2, 6],
+  [3, 7],
+] as const;
+/** Wycinki kadru, przez które coś widać; `null` = cały kadr, pusta lista = nic. */
+type Portals = Frustum[] | null;
 /** Zapas na zaokrąglenia siatek przy przypisywaniu do pomieszczenia. */
 const FIT_M = 0.01;
 /** Kula, w której mieści się postać z rekwizytem (m nad stopami, promień). */
@@ -33,20 +54,39 @@ export class HubRoomView {
   readonly root = new Group();
   readonly groups: readonly Group[];
   private readonly doors: ReadonlyMap<string, Box3>;
+  /** Otwory pomieszczenia; zwykle same drzwi. */
+  private readonly openings: ReadonlyMap<string, readonly Box3[]>;
   private readonly frustum = new Frustum();
   private readonly matrix = new Matrix4();
   private visible: ReadonlySet<string>;
   /** `room` = indeks pomieszczenia, w którym leży siatka; -1 = hala. */
-  private readonly batches: { mesh: Mesh; box: Box3; room: number }[] = [];
-  /** Wycinek kadru widoczny przez drzwi; `null` = oko w środku albo przy samych drzwiach. */
-  private readonly portals: (Frustum | null)[];
+  private readonly batches: {
+    mesh: Mesh;
+    box: Box3;
+    low: Box3;
+    room: number;
+  }[] = [];
+  /** Całe obiekty z własną animacją: chowane przez `userData.culled`, bo `visible` należy do ich modułów. */
+  private readonly units: {
+    object: Object3D;
+    box: Box3;
+    low: Box3;
+    room: number;
+  }[] = [];
+  /** Obiekty hali, które po niej jeżdżą: bez pudełka, tylko razem z halą. */
+  private readonly movers: Object3D[] = [];
+  /** Wycinki kadru widoczne przez drzwi; `null` = oko w środku albo przy samych drzwiach. */
+  private readonly portals: Portals[];
   /** Hala z wnętrza pomieszczenia: ukryta w całości albo widoczna przez jego drzwi. */
   private hallVisible = true;
-  private hallPortal: Frustum | null = null;
-  private readonly hallFrustum = new Frustum();
+  private hallPortal: Portals = null;
+  /** Ostrosłupy do ponownego użycia w następnej klatce. */
+  private readonly pool: Frustum[] = [];
+  private used = 0;
   private readonly crop = new Matrix4();
-  private readonly corner = new Vector4();
+  private readonly corners = Array.from({ length: 8 }, () => new Vector4());
   private readonly sphere = new Sphere();
+  private readonly eye = new Vector3();
 
   constructor(private readonly rooms: readonly HubRoom[]) {
     this.root.name = 'static-rooms';
@@ -69,6 +109,24 @@ export class HubRoomView {
           box(l.door),
         ]),
       ]),
+    );
+    this.openings = new Map(
+      rooms.flatMap(({ id, openings }) =>
+        openings
+          ? [
+              [
+                id,
+                openings.map(
+                  (o) =>
+                    new Box3(
+                      new Vector3(o.x0, o.y0, o.z0),
+                      new Vector3(o.x1, o.y1, o.z1),
+                    ),
+                ),
+              ] as const,
+            ]
+          : [],
+      ),
     );
     this.visible = new Set(rooms.map(({ id }) => id));
     this.portals = rooms.map(() => null);
@@ -105,10 +163,22 @@ export class HubRoomView {
         if (!(mesh instanceof Mesh) || mesh.children.length || !mesh.visible)
           continue;
         const box = new Box3().setFromObject(mesh);
-        box.min.y = Math.min(box.min.y, -REFLECTION_M);
-        this.batches.push({ mesh, box, room });
+        this.batches.push({ mesh, box, low: this.mirrored(box, room), room });
       }
     }
+  }
+
+  /** Pudełko razem z odbiciem w wodzie i mokrej posadzce hali; dolny poziom się w nich nie odbija. */
+  private mirrored(box: Box3, index: number): Box3 {
+    let room = this.rooms[index];
+    while (room) {
+      if (room.openings) return box;
+      const { parent } = room;
+      room = this.rooms.find(({ id }) => id === parent);
+    }
+    const low = box.clone();
+    low.min.y = Math.min(low.min.y, -REFLECTION_M);
+    return low;
   }
 
   /**
@@ -134,9 +204,50 @@ export class HubRoomView {
         const box = new Box3().setFromObject(mesh);
         const room = this.rooms.findIndex((r) => contains(r, box));
         if (room < 0 && this.rooms.some((r) => touches(r, box))) continue;
-        box.min.y = Math.min(box.min.y, -REFLECTION_M);
-        this.batches.push({ mesh, box, room });
+        this.batches.push({ mesh, box, low: this.mirrored(box, room), room });
       }
+    }
+  }
+
+  /**
+   * Meble, zabawki i znaczniki spoza scalonych siatek. Obiekt w całości w jednym pomieszczeniu (albo w hali)
+   * znika razem z nim; rozciągnięty przez kilka schodzi do dzieci. Światła zostają zawsze.
+   */
+  gate(roots: readonly Object3D[], movers: readonly Object3D[] = []): void {
+    const moving = new Set(movers);
+    this.movers.push(...movers);
+    const place = (object: Object3D): void => {
+      if (moving.has(object)) return;
+      let lit = false;
+      object.traverse((node) => {
+        lit ||= (node as { isLight?: boolean }).isLight === true;
+      });
+      const box = new Box3().setFromObject(object);
+      if (box.isEmpty()) return;
+      const fits = (r: HubRoom['rect']): boolean =>
+        box.min.x >= r.x0 &&
+        box.max.x <= r.x1 &&
+        box.min.z >= r.z0 &&
+        box.max.z <= r.z1;
+      const room = this.rooms.findIndex(({ rect }) => fits(rect));
+      const loose =
+        room < 0 &&
+        this.rooms.some(
+          ({ rect: r }) =>
+            box.min.x < r.x1 &&
+            box.max.x > r.x0 &&
+            box.min.z < r.z1 &&
+            box.max.z > r.z0,
+        );
+      if (!lit && !loose) {
+        box.expandByScalar(SWAY_M);
+        this.units.push({ object, box, low: this.mirrored(box, room), room });
+      } else if (!(object as { isMesh?: boolean }).isMesh)
+        object.children.forEach(place);
+    };
+    for (const root of roots) {
+      root.updateWorldMatrix(true, true);
+      place(root);
     }
   }
 
@@ -147,6 +258,7 @@ export class HubRoomView {
         camera.matrixWorldInverse,
       ),
     );
+    this.eye.copy(camera.position);
     this.visible = visibleHubRooms(this.rooms, camera.position, ({ id }) =>
       this.frustum.intersectsBox(this.doors.get(id)!),
     );
@@ -154,30 +266,47 @@ export class HubRoomView {
       this.groups[i]!.visible = this.visible.has(id);
     });
     const here = hubRoomAt(this.rooms, camera.position.x, camera.position.z);
+    this.used = 0;
     this.rooms.forEach((room, i) => {
-      this.portals[i] =
-        room === here || !this.visible.has(room.id)
-          ? null
-          : // Sąsiada, przez którego się weszło, widać przez drzwi pokoju, w którym stoi oko.
-            this.portal(
-              this.linkDoor(here, room) ??
-                this.doors.get(here?.parent === room.id ? here.id : room.id)!,
-              this.portals[i],
-            );
+      if (room === here || !this.visible.has(room.id)) {
+        this.portals[i] = null;
+        return;
+      }
+      // Sąsiada, przez którego się weszło, widać przez drzwi pokoju, w którym stoi oko.
+      const link = this.linkDoor(here, room);
+      this.portals[i] = link
+        ? this.through([link])
+        : this.throughDoor(here?.parent === room.id ? here.id : room.id);
+      if (this.portals[i]?.length === 0) this.groups[i]!.visible = false;
     });
     this.hallVisible = hubHallVisible(this.rooms, here, this.visible);
-    this.hallPortal =
-      here && this.hallVisible
-        ? this.portal(this.doors.get(here.id)!, this.hallFrustum)
-        : null;
-    for (const { mesh, box, room } of this.batches)
+    this.hallPortal = here && this.hallVisible ? this.toHall(here) : null;
+    if (this.hallPortal?.length === 0) this.hallVisible = false;
+    // Spod posadzki hali odbić w niej nie widać.
+    const above = camera.position.y > 0;
+    for (const { mesh, box: solid, low, room } of this.batches) {
+      const box = above ? low : solid;
+      const portals = room < 0 ? this.hallPortal : this.portals[room]!;
       mesh.visible =
         (room < 0
           ? this.hallVisible
           : this.visible.has(this.rooms[room]!.id)) &&
-        (
-          (room < 0 ? this.hallPortal : this.portals[room]) ?? this.frustum
-        ).intersectsBox(box);
+        (portals
+          ? portals.some((portal) => portal.intersectsBox(box))
+          : this.frustum.intersectsBox(box));
+    }
+    for (const { object, box: solid, low, room } of this.units) {
+      const box = above ? low : solid;
+      const portals = room < 0 ? this.hallPortal : this.portals[room]!;
+      object.userData.culled = !(
+        (room < 0
+          ? this.hallVisible
+          : this.visible.has(this.rooms[room]!.id)) &&
+        (!portals || portals.some((portal) => portal.intersectsBox(box)))
+      );
+    }
+    for (const object of this.movers)
+      object.userData.culled = !this.hallVisible;
   }
 
   /** Dodatkowe drzwi między pomieszczeniami, jeśli to przez nie widać `room`. */
@@ -189,11 +318,46 @@ export class HubRoomView {
     return door && this.frustum.intersectsBox(door) ? door : undefined;
   }
 
-  /** Ostrosłup z oka przez obrys drzwi: `matrix` przycięta do ich prostokąta na ekranie. */
-  private portal(door: Box3, reuse: Frustum | null | undefined) {
-    let [x0, x1, y0, y1] = [1, -1, 1, -1];
-    for (let i = 0; i < 8; i++) {
-      const p = this.corner
+  /** Hala z pomieszczenia w głębi: każde następne drzwi muszą być widoczne przez poprzednie. */
+  private toHall(here: HubRoom): Portals {
+    let portals = this.throughDoor(here.id);
+    for (let room = here; room.parent !== undefined;) {
+      const next = this.rooms.find(({ id }) => id === room.parent);
+      if (!next) break;
+      const door = this.doors.get(next.id)!;
+      if (portals && !portals.some((portal) => portal.intersectsBox(door)))
+        return [];
+      portals = this.throughDoor(next.id);
+      room = next;
+    }
+    return portals;
+  }
+
+  private throughDoor(id: string): Portals {
+    return this.through(this.openings.get(id) ?? [this.doors.get(id)!]);
+  }
+
+  private through(openings: readonly Box3[]): Portals {
+    const portals: Frustum[] = [];
+    for (const box of openings) {
+      if (box.distanceToPoint(this.eye) <= DOOR_NEAR_M) return null;
+      const portal = this.portal(box);
+      if (portal) portals.push(portal);
+    }
+    return portals;
+  }
+
+  /** Ostrosłup z oka przez obrys drzwi: `matrix` przycięta do ich prostokąta na ekranie; `null` = poza kadrem. */
+  private portal(door: Box3): Frustum | null {
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    const take = (x: number, y: number, w: number): void => {
+      x0 = Math.min(x0, x / w);
+      x1 = Math.max(x1, x / w);
+      y0 = Math.min(y0, y / w);
+      y1 = Math.max(y1, y / w);
+    };
+    this.corners.forEach((corner, i) => {
+      corner
         .set(
           i & 1 ? door.max.x : door.min.x,
           i & 2 ? door.max.y : door.min.y,
@@ -201,17 +365,22 @@ export class HubRoomView {
           1,
         )
         .applyMatrix4(this.matrix);
-      if (p.w <= DOOR_NEAR_M) return null;
-      x0 = Math.min(x0, p.x / p.w);
-      x1 = Math.max(x1, p.x / p.w);
-      y0 = Math.min(y0, p.y / p.w);
-      y1 = Math.max(y1, p.y / p.w);
+      if (corner.w >= CLIP_W) take(corner.x, corner.y, corner.w);
+    });
+    // Krawędź przechodząca za kamerę kończy się tuż przed okiem.
+    for (const [from, to] of EDGES) {
+      const a = this.corners[from]!;
+      const b = this.corners[to]!;
+      if (a.w >= CLIP_W === b.w >= CLIP_W) continue;
+      const k = (CLIP_W - a.w) / (b.w - a.w);
+      take(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, CLIP_W);
     }
     x0 = Math.max(x0, -1);
     x1 = Math.min(x1, 1);
     y0 = Math.max(y0, -1);
     y1 = Math.min(y1, 1);
-    if (x1 - x0 < 1e-4 || y1 - y0 < 1e-4) return null;
+    // Zaokrąglenie na krawędzi kadru nie może zgasić otworu, który ledwo widać.
+    if (!(x1 - x0 > 1e-4 && y1 - y0 > 1e-4)) return null;
     const sx = 2 / (x1 - x0);
     const sy = 2 / (y1 - y0);
     this.crop
@@ -234,7 +403,8 @@ export class HubRoomView {
         1,
       )
       .multiply(this.matrix);
-    return (reuse ?? new Frustum()).setFromProjectionMatrix(this.crop);
+    const portal = (this.pool[this.used++] ??= new Frustum());
+    return portal.setFromProjectionMatrix(this.crop);
   }
 
   /** Czy pomieszczenie jest w tej klatce rysowane. */
@@ -246,12 +416,12 @@ export class HubRoomView {
   hides({ x, y = 0, z }: Pick<Vec3, 'x' | 'z'> & { y?: number }): boolean {
     const room = hubRoomAt(this.rooms, x, z);
     if (room ? !this.visible.has(room.id) : !this.hallVisible) return true;
-    const portal = room
+    const portals = room
       ? this.portals[this.rooms.indexOf(room)]
       : this.hallPortal;
-    if (!portal) return false;
+    if (!portals) return false;
     this.sphere.center.set(x, y + BODY.centerM, z);
     this.sphere.radius = BODY.radiusM;
-    return !portal.intersectsSphere(this.sphere);
+    return !portals.some((portal) => portal.intersectsSphere(this.sphere));
   }
 }

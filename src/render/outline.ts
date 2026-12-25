@@ -1197,6 +1197,9 @@ export class StylePipeline {
       } finally {
         frameProfiler?.end();
       }
+      // Pod płaszczyzną odbić (dolna hala, kanał) posadzki od góry nie widać, więc nie ma czego odbijać.
+      if (uniforms.eyePosition.value.y <= uniforms.floorY.value)
+        uniforms.reflectionStrength.value = 0;
       if (uniforms.reflectionStrength.value > 0) {
         this.reflections ??= new ReflectionPass(
           this.colorTarget.width,
