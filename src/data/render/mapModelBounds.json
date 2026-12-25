@@ -20097,8 +20097,8 @@
     ]
   },
   "run31_rack_blade": {
-    "min": [-0.6, 0.0, -0.566],
-    "max": [0.6, 2.458, 0.5],
+    "min": [-0.622, 0.0, -0.566],
+    "max": [0.622, 2.458, 0.5],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20114,8 +20114,8 @@
     ]
   },
   "run31_rack_memory": {
-    "min": [-0.6, 0.0, -0.566],
-    "max": [0.6, 2.608, 0.5],
+    "min": [-0.622, 0.0, -0.566],
+    "max": [0.622, 2.608, 0.5],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20130,8 +20130,8 @@
     ]
   },
   "run31_rack_tall": {
-    "min": [-0.6, 0.0, -0.566],
-    "max": [0.6, 2.958, 0.5],
+    "min": [-0.622, 0.0, -0.566],
+    "max": [0.622, 2.958, 0.5],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20147,8 +20147,8 @@
     ]
   },
   "run31_rack_net": {
-    "min": [-0.6, 0.0, -0.566],
-    "max": [0.6, 2.458, 0.586],
+    "min": [-0.622, 0.0, -0.566],
+    "max": [0.622, 2.458, 0.586],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20164,8 +20164,8 @@
     ]
   },
   "run31_rack_disk": {
-    "min": [-0.607, 0.0, -0.566],
-    "max": [0.607, 2.3, 0.54],
+    "min": [-0.622, 0.0, -0.566],
+    "max": [0.622, 2.3, 0.54],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20465,8 +20465,8 @@
     ]
   },
   "run31_askdesk_a": {
-    "min": [-0.755, 0.07, -0.5],
-    "max": [0.755, 1.88, 0.54],
+    "min": [-0.76, 0.0, -0.501],
+    "max": [0.76, 1.88, 0.54],
     "materials": [
       "mat_label_run31",
       "mat_light_white",
@@ -20477,13 +20477,14 @@
       "mat_run31_ivory",
       "mat_run31_ochre",
       "mat_run31_plum",
+      "mat_run31_royal",
       "mat_run31_sage",
       "mat_screen_run31"
     ]
   },
   "run31_askdesk_b": {
-    "min": [-0.755, 0.07, -0.5],
-    "max": [0.755, 1.88, 0.54],
+    "min": [-0.76, 0.0, -0.501],
+    "max": [0.76, 1.88, 0.54],
     "materials": [
       "mat_label_run31",
       "mat_light_white",
@@ -20494,13 +20495,14 @@
       "mat_run31_ivory",
       "mat_run31_ochre",
       "mat_run31_plum",
+      "mat_run31_royal",
       "mat_run31_sage",
       "mat_screen_run31"
     ]
   },
   "run31_askdesk_c": {
-    "min": [-0.755, 0.07, -0.5],
-    "max": [0.755, 1.88, 0.54],
+    "min": [-0.76, 0.0, -0.501],
+    "max": [0.76, 1.88, 0.54],
     "materials": [
       "mat_label_run31",
       "mat_light_white",

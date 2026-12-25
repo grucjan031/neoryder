@@ -625,6 +625,19 @@ def rear(r, x, h, seed):
     loom(r, [(x+.17, .15, z-.035), (x+.17+.02*rng.random(), h*.4, z-.05), (x+.16, h*.75, z-.04), (x+.17, h-.02, z-.02)], .017, 3, CABLES, .04)
 
 
+def flank(r, h, side):
+    # Boki kwartału: dwa tłoczone panele, żaluzja i zatrzaski zamiast gładkiej płyty.
+    tone = {GRAPH: STEEL, IVORY: SAGE, PLUM: GRAPH}[side]
+    for s in SIDES:
+        x = s*(CW+.004)
+        for y0, y1 in ((.16, h*.48), (h*.48+.07, h-.14)):
+            box(r, "panel", x, (y0+y1)/2, 0, .018, y1-y0, RD-.24, tone, .006)
+        for i in range(7):
+            box(r, "szczelina", s*(CW+.014), .34+i*.07, -.02, .01, .028, RD-.5, INK)
+        box(r, "zatrzask", s*(CW+.016), h*.48+.035, RD/2-.2, .012, .05, .12, OCHRE)
+        box(r, "pas", s*(CW+.014), h-.3, 0, .01, .05, RD-.32, OCHRE)
+
+
 def rack(kind, h=(2.25, 2.25)):
     def build(r):
         # Dwie kolumny po .6 m, lico +Z, wydmuch −Z.
@@ -653,6 +666,7 @@ def rack(kind, h=(2.25, 2.25)):
                 box(r, "nadstawka", x, hh+.05, .1, .4, .1, .5, STEEL, .01)
         for i, x in enumerate((-CW/2, CW/2)):
             loom(r, [(x, h[i]-.01, -.2), (x, h[i]+.1, -.2), (x+.02, h[i]+.2, -.25)], .02, 3, CABLES, .05)
+        flank(r, min(h), {"memory": IVORY, "tall": PLUM}.get(kind, GRAPH))
     return build
 
 
@@ -684,6 +698,7 @@ def run31_rack_disk(r):
         leds(r, 0, .165+j*.19, .492, 1.1, .024, rng)
     for x in (-.3, .3):
         rear(r, x, h, int(x*10)+9)
+    flank(r, h, GRAPH)
 
 
 @model(6500, (.6, .2, 1))

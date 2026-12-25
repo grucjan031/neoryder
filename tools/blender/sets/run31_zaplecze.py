@@ -154,9 +154,19 @@ def askdesk(cell, seed):
     def build(r):
         # Stanowisko oceniania: człowiek siedzi po stronie +Z; przegrody, ekran, dwa wielkie przyciski.
         for k in SIDES:
-            box(r, "przegroda", k*.72, .82, .02, .05, 1.5, 1.0, PLUM, .01)
+            box(r, "przegroda", k*.72, .79, .02, .05, 1.58, 1.0, PLUM, .01)
+            box(r, "filc", k*.75, 1.06, .02, .014, .84, .84, ROYAL, .006)
+            for q in range(5):
+                box(r, "zebro", k*.752, .16+q*.1, .02, .016, .035, .9, GRAPH)
             box(r, "listwa", k*.72, 1.6, .02, .07, .06, 1.04, WALNUT)
-        box(r, "tyl", 0, .95, -.46, 1.44, 1.76, .05, PLUM, .01)
+        box(r, "tyl", 0, .92, -.46, 1.44, 1.82, .05, PLUM, .01)
+        # Plecy przegrody: filcowe pola, żebra i przypięte kartki.
+        for k in SIDES:
+            box(r, "filc", k*.35, 1.2, -.49, .62, 1.0, .014, ROYAL, .006)
+        for q in range(5):
+            box(r, "zebro", 0, .16+q*.1, -.492, 1.34, .035, .016, GRAPH)
+        label(r, ("note_a", "note_b", "note_c")[seed % 3], .3, 1.34, -.501, .22, .22, pi)
+        label(r, ("note_d", "note_a", "note_b")[seed % 3], -.42, 1.12, -.501, .18, .18, pi-.0)
         box(r, "listwa", 0, 1.85, -.46, 1.5, .06, .08, WALNUT)
         box(r, "blat", 0, .74, .02, 1.4, .05, .94, WALNUT, .008)
         monitor(r, cell, 0, 1.36, -.42, .84, .63, IVORY, .07)
@@ -516,6 +526,15 @@ def run31_exchanger(r):
     box(r, "podstawa", 0, .08, 0, 1.4, .16, 1.0, GRAPH, .01)
     for x in (-.62, .62):
         box(r, "plyta", x, 1.0, 0, .1, 1.7, .9, SAGE, .02)
+    # Płyty czołowe: krzyżulce, rama i tabliczka na bokach.
+    for k in SIDES:
+        x = k*.672
+        for z in (-.36, .36):
+            box(r, "rama", x, 1.0, z, .02, 1.5, .06, GRAPH)
+        for y in (.34, 1.0, 1.66):
+            box(r, "rama", x, y, 0, .02, .06, .72, GRAPH)
+        for y0, y1 in ((.36, .98), (1.02, 1.64)):
+            beam(r, "krzyz", (x, y0, -.34), (x, y1, .34), .045, .016, GRAPH, up=(1, 0, 0))
     for i in range(22):
         box(r, "lamela", -.52+i*.05, 1.0, 0, .03, 1.5, .8 if i % 2 else .74, (STEEL, IVORY)[i % 2])
     for y in (.3, 1.7):

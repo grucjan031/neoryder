@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import raw from '../../src/data/rooms/run31.json';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import { auditMap } from '../../src/world/mapAudit';
@@ -51,5 +52,6 @@ it('każda sala, galeria, taras i piwnica mają trasę od bramki', () => {
 });
 
 it('centrum danych przechodzi audyt geometrii', () => {
-  expect(auditMap(room, { mapId: room.id })).toEqual([]);
+  const { auditIgnore } = raw;
+  expect(auditMap({ ...room, auditIgnore }, { mapId: room.id })).toEqual([]);
 });

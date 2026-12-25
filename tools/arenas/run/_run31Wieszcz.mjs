@@ -313,7 +313,7 @@ const out = (k, zone, x, y, z, color, power, range, floorY = 0, opts = {}) =>
 function lamp(k, id, x, z, yaw = 0, color = WARM, power = 15, range = 9, opts) {
   const { y, h } = ROOMS[id];
   k.deco('run31_lamp', x, y + h - 0.02, z, yaw);
-  if (power) lit(k, id, x, h - 1, z, color, power, range, opts);
+  if (power) lit(k, id, x, h - 1.55, z, color, power, range, opts);
 }
 /** Ekran mówiącego modelu na ścianie: rama i płótno `voiceScreen` w proporcji 3,2 : 1. */
 function voice(k, m, id, side, along, y, s = 1) {
@@ -464,8 +464,11 @@ function shell(k, m) {
     put(0.065, UP - 0.07, 0.02, 0.07, OCHRE);
     put(0.02, UP - high - 0.05, 0.08, 0.04, 'light_white');
   };
-  lip('z', -13.6, -11.54, 13.54, 0.38, 1);
-  lip('z', 13.6, -11.54, 13.54, 0.38, -1);
+  // Przerwy na ostatni stopień schodów.
+  lip('z', -13.6, -11.54, 3.68, 0.38, 1);
+  lip('z', -13.6, 5.52, 13.54, 0.38, 1);
+  lip('z', 13.6, -11.54, -3.62, 0.38, -1);
+  lip('z', 13.6, -1.78, 13.54, 0.38, -1);
   lip('x', 13.6, -13.6, 13.6, 0.38, -1);
   lip('x', -11.6, -13.6, 13.6, 0.38, 1);
   lip('z', -5.6, -4.6, 3, 0.24, 1);
@@ -572,15 +575,15 @@ function core(k, m) {
   for (const yaw of [0, Q, PI, -Q])
     voicePane(k, CORE.x, 5.78, CORE.z, yaw, 2.385, 3.9);
   for (const [x, z, c] of [
-    [0, 5.6, COLOR.violet],
-    [0, -3.6, COLOR.violet],
-    [-4.6, 1, COLOR.amber],
-    [4.6, 1, COLOR.amber],
+    [0, 6.4, COLOR.violet],
+    [0, -4.2, COLOR.violet],
+    [-5.3, 1, COLOR.amber],
+    [5.3, 1, COLOR.amber],
   ])
-    k.light(x, 3.1, z, c, 26, 10, {
+    k.light(x, 2.1, z, c, 26, 10, {
       floorY: 0,
       visibleFrom: HALL_VIEW,
-      priority: 4,
+      priority: z === 1 ? 1.5 : 4,
     });
   for (const s of [-1, 1])
     k.light(0, 7.6, CORE.z + s * 8.2, WARM, 88, 20, {
@@ -594,21 +597,19 @@ function core(k, m) {
 
 function gate(k, m) {
   for (const x of [-0.5, 1.5]) m.put('run31_scanner', x, 16.9, 0);
-  // Lewe przejście zamyka barierka z ławą, prawe jest wolne dla wózków.
-  box(k, -3, 0.5, 16.9, 1.5, 1, 0.3, SAGE, still);
-  box(k, -3, 1.03, 16.9, 1.6, 0.08, 0.42, WALNUT, still);
+  // Lewe przejście zamyka donica, prawe jest wolne dla wózków.
+  m.put('off_office_planter', -2.9, 16.9, 0);
   m.put('run31_desk', 5.1, 19.6, 0);
-  m.put('off_office_chair', 5.3, 18.5, PI + 0.3);
+  m.put('off_office_chair', 5.3, 18.5, -0.3);
   m.put('run31_kiosk', -4.6, 19.2, 0.5);
   m.against('gate', 'w', 21.8, 'run31_seats');
   m.against('gate', 'e', 22.6, 'off_office_planter');
-  m.put('off_office_planter', -6.4, 16.9, 0);
   voice(k, m, 'gate', 'w', 18.6, 2.35, 0.9);
   m.art('gate', 'e', 21.2, 2, 'run31_welcome', 1.05, 1.4);
   m.art('gate', 's', -3.4, 2, 'run31_plan', 1.6, 1.2);
   m.art('gate', 's', 3.4, 2, 'run31_rules', 1.05, 1.4);
-  lamp(k, 'gate', -4, 20.4, Q, WARM, 18, 9);
-  lamp(k, 'gate', 4, 20.4, Q, WARM, 18, 9);
+  lamp(k, 'gate', -4, 20.4, Q, WARM, 24, 10);
+  lamp(k, 'gate', 4, 20.4, Q, WARM, 24, 10);
   lit(k, 'gate', 0, 2.2, 17.4, COLOR.green, 9, 6);
   m.npc('terminalGuard', 6.7, 18.2, 2.4, 'cowering');
   m.npc('cmdClerk', -7.2, 23.2, 0.9, 'cowering');
@@ -758,6 +759,15 @@ function hall(k, m) {
   trunk(k, m, 84, 9.2);
   trunk(k, m, -96, 9.4);
   trunk(k, m, 174, 9.6);
+  // Plakaty na ślepych bokach schodów pod podestami.
+  m.print('run31_welcome', 13.64, 1.95, -2.7, 1.05, 1.4, Q, {
+    folder: 'posters',
+    opacity: 1,
+  });
+  m.print('run31_employee', -13.64, 1.95, 4.6, 1.05, 1.4, -Q, {
+    folder: 'posters',
+    opacity: 1,
+  });
   m.put('run31_cart', 2.6, 13, 0.2);
   m.put('run31_crate', -5.4, 12.6, 0.1);
   m.put('run31_crate', 13.2, 3.2, Q);
@@ -798,15 +808,29 @@ function hall(k, m) {
   lit(k, 'hall', 7.6, 2.4, -7.5, COLOR.blue, 22, 8, { priority: 2 });
   lit(k, 'hall', -8.2, 2.3, -7.5, COLOR.violet, 18, 8, { priority: 2 });
   lit(k, 'hall', -10.3, 2.6, 9.6, WARM, 18, 8, { priority: 2 });
-  lit(k, 'hall', 0, 2.8, 14.4, WARM, 14, 7);
-  lit(k, 'hall', 0, 2.8, -12.4, COLOR.green, 14, 7);
-  lit(k, 'hall', 14.4, 2.8, 4, WARM, 13, 7);
-  lit(k, 'hall', -14.4, 2.8, 0, WARM, 13, 7);
+  // Pod galerią świecą lampy pobliskiego pasa; z drugiego końca hali nie zabierają miejsca w puli.
+  const under = (x, z, area, power = 22) =>
+    lit(k, 'hall', x, 2.1, z, WARM, power, 9, {
+      priority: 5,
+      visibleFrom: { ...area, y0: -1.6, y1: 3.9 },
+    });
+  const west = { x0: -19, x1: -8, z0: -16, z1: 18 },
+    east = { x0: 8, x1: 19, z0: -16, z1: 18 };
+  under(0, 14.4, { x0: -12, x1: 12, z0: 9, z1: 26 });
+  under(0, -12.6, { x0: -12, x1: 12, z0: -24, z1: -7 });
+  under(14.6, 4, east);
+  under(14.6, -9, east);
+  under(-14.6, 0, west);
+  under(-14.6, -9.6, west);
+  under(-14.6, 9.4, west);
   for (const [x, z] of [
     [0, 14.8],
     [0, -12.8],
     [-14.8, 0],
     [14.8, 4],
+    [14.8, -9],
+    [-14.8, -9.6],
+    [-14.8, 9.4],
   ])
     k.deco('run31_lamp', x, 3.56, z, Math.abs(x) > 10 ? Q : 0);
   m.npc('cmdOperator', -13.2, 11.4, 2, 'cowering');
@@ -840,7 +864,7 @@ function label(k, m) {
   m.art('label', 's', -18.4, 2.05, 'run31_welcome', 1.05, 1.4);
   voice(k, m, 'label', 'w', 9, 2.5, 0.8);
   for (const x of [-25.4, -18.8])
-    for (const z of [6.4, 11.4]) lamp(k, 'label', x, z, 0, WARM, 14, 7.5);
+    for (const z of [6.4, 11.4]) lamp(k, 'label', x, z, 0, WARM, 20, 9);
   lit(k, 'label', -22, 2.2, 9, COLOR.amber, 10, 6);
   m.npc('cmdClerk', -24.4, 6.6, PI, undefined);
   m.npc('cmdClerk', -19.6, 11.4, 0, undefined);
@@ -854,7 +878,7 @@ function label(k, m) {
 function stairwell(k, m, hole, from, to, sides) {
   m.flight(from, to, 1.7, {
     material: DECK,
-    side: GRAPH,
+    side: CONC,
     nose: OCHRE,
     base: LOW,
   });
@@ -877,15 +901,18 @@ function service(k, m) {
   m.put('run31_rack_open', -22.6, -5.4, 0.2);
   m.put('run31_cart', -21, -3.6, 0.7);
   m.put('run31_rack_empty', -23.9, -5.7, 0.2);
-  m.put('run31_crate', -18.6, -9.6, 0.1);
-  m.put('run31_crate', -20.2, -9.9, -0.2);
-  m.put('trm_pallet_wrapped', -25.6, -1.8, 0.1);
+  // Wyspa regałów z częściami i skrzynie na wymianę.
+  m.put('run31_shelf', -20.4, -8.55, 0);
+  m.put('run31_shelf', -20.4, -9.05, PI);
+  m.put('run31_crate', -17.4, -10.4, 0.1);
+  m.put('run31_rack_dead', -25.4, 0.2, Q);
+  m.put('kz_ladder', -16.6, -11.6, -Q);
   m.put('off_office_chair', -26, -8.4, 0.9);
   k.deco('kz_floor_cables', -21.4, 0.004, -7.6, 0.2);
   voice(k, m, 'service', 'n', -23, 2.5, 0.8);
-  lamp(k, 'service', -25.8, -6.4, Q, WARM, 18, 8.5);
-  lamp(k, 'service', -20.4, -5.4, Q, WARM, 18, 8.5);
-  lamp(k, 'service', -20.8, 0, 0, COOL, 12, 7);
+  lamp(k, 'service', -25.8, -6.4, Q, WARM, 27, 10);
+  lamp(k, 'service', -20.4, -5.4, Q, WARM, 27, 10);
+  lamp(k, 'service', -20.8, 0, 0, COOL, 18, 8.5);
   lit(k, 'service', -23, 1.4, -12.6, COLOR.violet, 12, 6);
   m.npc('blmMechanic', -25.9, -4.8, Q, 'cowering');
   m.npc('cmdOperator', -17.2, -0.2, -2.2, 'dead');
@@ -955,18 +982,21 @@ function power(k, m) {
   m.against('power', 'w', -3.6, 'run31_switchgear');
   m.put('run31_transformer', 26.2, -4, -Q);
   m.put('run31_transformer', 26.2, -8.2, -Q);
-  m.put('run31_battery', 21, -4.2, Q);
-  m.put('run31_battery', 21.72, -4.2, -Q);
-  m.put('run31_battery', 21, -9, Q);
-  m.put('run31_battery', 21.72, -9, -Q);
+  // Dwie wyspy baterii, każda z czterech regałów plecami do siebie.
+  for (const z of [-3.3, -4.95, -8.4, -10.05]) {
+    m.put('run31_battery', 21, z, -Q);
+    m.put('run31_battery', 21.72, z, Q);
+  }
+  m.put('run31_crate', 24.4, -1.6, 0.2);
+  m.put('run31_cart', 23.6, -6.6, 1.1);
   m.put('run31_crate', 18.4, -6.2, 0.2);
   m.against('power', 'e', -11.8, 'run31_shelf');
   for (const z of [-3, -6, -9]) k.deco('run31_busbar', 23.8, 3, z, Q);
   for (const x of [18, 21]) k.deco('run31_busbar', x, 3, -11.6, 0);
   voice(k, m, 'power', 's', 18.8, 2.4, 0.8);
-  lamp(k, 'power', 18.8, -4.6, Q, WARM, 16, 8);
-  lamp(k, 'power', 18.8, -10.4, Q, WARM, 16, 8);
-  lamp(k, 'power', 24.2, -11.4, 0, WARM, 14, 8);
+  lamp(k, 'power', 18.8, -4.6, Q, WARM, 25, 9.5);
+  lamp(k, 'power', 18.8, -10.4, Q, WARM, 25, 9.5);
+  lamp(k, 'power', 24.2, -11.4, 0, WARM, 22, 9);
   lit(k, 'power', 24.6, 2, -6, COLOR.amber, 18, 7.5);
   k.fx('sparks', 26.2, 2.2, -4, 0.25);
   m.npc('terminalWorker', 27.2, -1.2, -2.4, 'cowering');
@@ -1077,9 +1107,11 @@ function ops(k, m) {
   m.against('ops', 'e', 20.6, 'run31_rack_net');
   m.against('ops', 'e', 22.2, 'run31_shelf');
   m.against('ops', 'w', 22.8, 'kz_plant');
+  m.art('ops', 's', -5.4, 2, 'run31_rules', 1.05, 1.4);
+  m.art('ops', 's', 5.4, 2, 'run31_plan', 1.6, 1.2);
   voice(k, m, 'ops', 'n', 0, 3.28, 0.62);
-  lamp(k, 'ops', -4, 19.8, Q, COOL, 14, 8);
-  lamp(k, 'ops', 4, 19.8, Q, COOL, 14, 8);
+  lamp(k, 'ops', -4, 19.8, Q, COOL, 24, 9.5);
+  lamp(k, 'ops', 4, 19.8, Q, COOL, 24, 9.5);
   lit(k, 'ops', 0, 1.9, 22.4, COLOR.violet, 14, 6.5);
   m.npc('cmdOperator', -1.4, 19.2, PI, undefined, UP);
   m.npc('cmdOfficer', 6.6, 23, -2.2, 'cowering', UP);
@@ -1096,10 +1128,15 @@ function tapes(k, m) {
     for (const z of [4.6, 5.82, 7.04]) if (x < -21 || z < 7) shelf(x, z, Q);
   // Nisza Zbioru R za przesuwnym regałem: ściana z regałów i przesuwny fragment.
   for (const x of [-27.2, -23.4]) shelf(x, NICHE.z, 0);
-  box(k, -24.35, y + 1.79, NICHE.z, 0.68, 3.58, 0.5, PLUM, still);
-  box(k, -22.62, y + 1.79, NICHE.z, 0.34, 3.58, 0.6, PLUM, still);
-  box(k, -25.17, y + 2.98, NICHE.z, 5.24, 1.16, 0.5, PLUM, still);
-  box(k, -22.62, y + 1.79, 14.78, 0.34, 3.58, 2.14, PLUM, still);
+  box(k, -24.35, y + 1.79, NICHE.z, 0.68, 3.58, 0.5, OFFICE, still);
+  box(k, -22.62, y + 1.79, NICHE.z, 0.34, 3.58, 0.6, OFFICE, still);
+  box(k, -25.17, y + 2.98, NICHE.z, 5.24, 1.16, 0.5, OFFICE, still);
+  box(k, -22.62, y + 1.79, 14.78, 0.34, 3.58, 2.14, OFFICE, still);
+  // Od strony taśmoteki ściana niszy wygląda jak zwykła zabudowa.
+  m.print('run31_welcome', -22.43, y + 1.9, 14.9, 1.05, 1.4, Q, {
+    folder: 'posters',
+    opacity: 1,
+  });
   m.against('tapes', 's', -26, 'run31_rcase', { gap: 0.1 });
   m.art('tapes', 's', -23.8, 1.9, 'run31_resonants', 1.6, 1.2, { gap: 0.05 });
   lit(k, 'tapes', -25.8, 2, 14.5, COLOR.violet, 14, 5);
@@ -1110,9 +1147,9 @@ function tapes(k, m) {
   m.put('kz_side_table', -18.2, 12.8, 0, y);
   m.put('run31_crate', -26.8, 9.6, 0.1, y);
   voice(k, m, 'tapes', 'n', -18.4, 2.45, 0.8);
-  lamp(k, 'tapes', -22, 5.8, Q, WARM, 15, 8);
-  lamp(k, 'tapes', -25, 10.6, 0, WARM, 14, 8);
-  lamp(k, 'tapes', -19, 10.6, 0, WARM, 15, 8);
+  lamp(k, 'tapes', -22, 5.8, Q, WARM, 23, 9);
+  lamp(k, 'tapes', -25, 10.6, 0, WARM, 21, 9);
+  lamp(k, 'tapes', -19, 10.6, 0, WARM, 23, 9);
   m.npc('cmdClerk', -16.9, 14.2, -2.4, 'cowering', y);
 }
 
@@ -1130,18 +1167,20 @@ function social(k, m) {
     [-19.9, -7.2, Q],
   ])
     m.put('off_office_chair', x, z, a + 0.15, y);
-  m.put('off_lounge_sofa', -26.9, -1.6, Q, y);
-  m.put('off_lounge_sofa', -24.4, 1.2, PI, y);
+  m.put('off_lounge_sofa', -26.9, -2, Q, y);
+  m.put('off_lounge_sofa', -25.4, 1.2, PI, y);
   m.put('kz_side_table', -25.2, -1.2, 0.2, y);
   m.against('social', 'e', -11.4, 'kz_vending');
   m.against('social', 'e', -9.9, 'kz_vending');
-  m.put('off_office_planter', -17.4, -2, Q, y);
+  m.put('kz_billiard', -20.2, -1, 0.05, y);
+  m.put('kz_net_arcade', -16.9, 1.2, -Q, y);
+  m.put('off_office_planter', -17.4, -1.4, Q, y);
   m.art('social', 'e', -0.8, 2, 'run31_board', 2.6, 1.3, { frame: STEEL });
   m.art('social', 'w', -4.6, 2, 'run31_employee', 1.05, 1.4);
   voice(k, m, 'social', 's', -18.6, 2.6, 0.7);
-  lamp(k, 'social', -21.4, -8.6, Q, WARM, 18, 9);
-  lamp(k, 'social', -25.4, -2.2, 0, WARM, 14, 8);
-  lamp(k, 'social', -18.6, -2.4, 0, WARM, 12, 7.5);
+  lamp(k, 'social', -21.4, -8.6, Q, WARM, 26, 10);
+  lamp(k, 'social', -25.4, -2.2, 0, WARM, 22, 9);
+  lamp(k, 'social', -18.6, -2.4, 0, WARM, 20, 9);
   m.npc('cmdClerk', -27, -12.8, 0.8, 'cowering', y);
 }
 const STEEL = 'metal';
@@ -1151,6 +1190,13 @@ const STEEL = 'metal';
 function pit(k, m) {
   // Basen chłodziwa wokół stopy rdzenia.
   k.deco('run31_basin', CORE.x, LOW, CORE.z, 0);
+  for (const rule of ['overlap', 'modelInModel'])
+    k.arena.qaIgnore(
+      rule,
+      'run31_basin',
+      { x: CORE.x, z: CORE.z },
+      'niecka to pierścień, rdzeń stoi w jej pustym środku',
+    );
   around(k, 16, CORE.pool, LOW, LOW + 0.5, 0.45, GRAPH, hidden);
   k.setPieces.push({
     kind: 'waterSurface',
@@ -1225,7 +1271,7 @@ function cables(k, m) {
 }
 function lampLow(k, id, x, z, c, p, yaw = 0) {
   k.deco('run31_lamp', x, LOW + 3.98, z, yaw);
-  lit(k, id, x, 3, z, c, p, 8.5);
+  lit(k, id, x, 2.1, z, c, p * 1.25, 9);
 }
 
 function chill(k, m) {
@@ -1261,9 +1307,9 @@ function chill(k, m) {
   k.fx('drip', 12.3, LOW + 3.6, 9.6, 0.6);
   k.fx('steam', 17.4, LOW + 1.9, 7, 0.6);
   for (const [x, z, c, p] of [
-    [12, 9, COLOR.green, 18],
+    [12, 9, COLOR.green, 12],
     [17.6, 9.2, WARM, 18],
-    [23.4, 7.4, COLOR.blue, 20],
+    [23.4, 7.4, COLOR.blue, 15],
     [21, 13, WARM, 15],
     [12, 14, WARM, 12],
   ])
@@ -1305,7 +1351,7 @@ function terrace(k, m) {
     });
     k.fx('steam', x, UP + 2.9, z, 1);
   }
-  at('run31_exchanger', 18.2, -2.2, 0);
+  at('run31_exchanger', 19.6, -1.9, 0);
   at('run31_pipes', 20, -7, 0);
   at('run31_crate', 18, -10.4, 0.2);
   at('run31_pump', 21, -12.4, 0);
@@ -1378,7 +1424,7 @@ function yard(k, m) {
   m.put('run31_crate', 4.6, -16.9, -0.1);
   m.put('run31_crate', 3.9, -23.6, 0.1);
   m.put('trm_crate_long', -4.4, -19, Q);
-  m.put('trm_pallet_wrapped', -5.8, -23.4, 0.2);
+  m.put('wh_forklift', -5.4, -23.2, 0.35);
   m.put('city_highway_barrier', -15.4, -20.6, 0.1);
   m.put('city_highway_barrier', -21.6, -18, Q);
   m.put('run31_rack_empty', -25.6, -15.2, 0);
