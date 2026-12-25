@@ -148,7 +148,8 @@ function hall(L) {
   box(L, TRACK.edge, TRACK.edge + 0.4, PIT, FLOOR - 0.4, TRACK.z0, z1, LOW);
   box(L, x0, TRACK.edge, PIT, FLOOR - 0.4, TRACK.z0 - 0.4, TRACK.z0, LOW);
   // Północ: mur pod tarasem i wyżej ściana z bramą i oknami w linii Kuźni.
-  box(L, x0 - 0.4, x1 + 0.4, FLOOR - 0.4, 0, z0 - 0.4, z0, LOW);
+  // 2 cm pod posadzką progu, bo lica w jednej płaszczyźnie migotałyby w bramie.
+  box(L, x0 - 0.4, x1 + 0.4, FLOOR - 0.4, -0.02, z0 - 0.4, z0, LOW);
   const g = DOLNA_GATE;
   wallX(L, x0 - 0.4, x1 + 0.4, z0 - 0.4, z0, 0, 9.3, WALL, [
     { a: g.x - g.half, b: g.x + g.half, top: g.top },

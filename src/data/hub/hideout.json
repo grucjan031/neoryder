@@ -1666,8 +1666,8 @@
       "material": "kz_block_wall"
     },
     {
-      "size": { "x": 26.8, "y": 5.2, "z": 0.4 },
-      "position": { "x": -47.2, "y": -2.6, "z": 9.6 },
+      "size": { "x": 26.8, "y": 5.18, "z": 0.4 },
+      "position": { "x": -47.2, "y": -2.61, "z": 9.6 },
       "material": "kz_block_wall"
     },
     {
