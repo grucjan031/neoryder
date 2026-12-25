@@ -221,7 +221,8 @@ function hall(L) {
   }
   decor(L, 'dol_armor', TRACK.x, rail, 32.2, Q);
   decor(L, 'kz_wagon_cab', TRACK.x, rail, 53.3, 0);
-  collider(L, TRACK.x - 1.45, TRACK.x + 1.45, rail, rail + 3.6, 52.5, 54.3);
+  // Do samej ściany: w szczelinie za kabiną dałoby się utknąć.
+  collider(L, x0 + 0.05, TRACK.x + 1.45, rail, rail + 3.6, 52.5, 54.5);
   decor(L, 'dol_ram', TRACK.x, rail, 54.1, 0);
   // Czoło tunelu w południowej ścianie.
   box(L, x0 + 0.3, TRACK.edge - 0.5, PIT, -1.6, z1 - 0.06, z1 - 0.02, 'rubber');
