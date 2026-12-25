@@ -3,26 +3,26 @@
   "model": "plasma_blade",
   "combo": [
     {
-      "damage": 19,
+      "damage": 18,
       "knockback": 1.8,
       "reach": 2.2,
       "width": 2.2
     },
     {
-      "damage": 19,
+      "damage": 18,
       "knockback": 2.2,
       "reach": 2.2,
       "width": 2.2
     },
     {
-      "damage": 31,
+      "damage": 30,
       "knockback": 7,
       "reach": 2.4,
       "width": 2.6
     }
   ],
   "heavy": {
-    "damage": 66,
+    "damage": 62,
     "knockback": 10,
     "reach": 2.8,
     "width": 2.0
@@ -55,18 +55,19 @@
         "stacks": 1
       }
     ],
+    "onHitFirstOnly": true,
     "chain": {
       "finisher": {
         "count": 2,
-        "fraction": 0.45
+        "fraction": 0.3
       },
       "heavy": {
         "count": 4,
-        "fraction": 0.6
+        "fraction": 0.25
       },
       "dash": {
         "count": 2,
-        "fraction": 0.45
+        "fraction": 0.3
       },
       "falloff": 0.25,
       "jumpRangeM": 4.5

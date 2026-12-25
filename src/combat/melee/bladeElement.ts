@@ -37,7 +37,8 @@ export class BladeElement {
   ) {}
   prepare(id: EntityId, attack: Attack) {
     if (this.touched.has(id)) return;
-    const { ignite, chain, onHit } = this.element;
+    const { ignite, chain, onHit, onHitFirstOnly } = this.element;
+    const marks = onHit && !(onHitFirstOnly && this.touched.size > 0);
     const burns =
       ignite && attack === 'heavy' && this.deps.statuses?.has(id, 'burning');
     const jump =
@@ -48,14 +49,13 @@ export class BladeElement {
         : null;
     const origin = pos ? { ...pos } : null;
     return {
-      extra: onHit ? { statuses: onHit } : {},
+      extra: marks ? { statuses: onHit } : {},
       resolve: (dealt: number) => {
         this.touched.add(id);
         if (!origin) return;
         this.triggered = true;
         if (burns && ignite) {
-          // Wspólna ścieżka wygaśnięcia usuwa wyłącznie burning, zachowując pozostałe statusy.
-          this.deps.statuses?.['remove'](id, 'burning');
+          this.deps.statuses?.remove(id, 'burning');
           this.ignition = { ...origin };
           this.bus.emit('explosion', {
             owner: this.deps.owner,

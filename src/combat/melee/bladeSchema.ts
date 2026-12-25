@@ -31,6 +31,8 @@ const elementSchema = z
         }),
       )
       .optional(),
+    /** Status z ostrza dostaje tylko pierwszy cel zamachu; łuk nakłada go osobno. */
+    onHitFirstOnly: z.boolean().optional(),
     ignite: z
       .object({
         radiusM: positive,

@@ -369,7 +369,7 @@ it('łuk wybiera po id, omija martwych i swoich, nie wraca i słabnie', () => {
   const arcs = f.hits.filter((h) => h.tags.includes('#synergy'));
   expect(f.blade.view().elementArc?.points.map((p) => p.x)).toEqual([0, 1, 2]);
   expect(arcs.map((h) => h.target)).toEqual([f.ids[1], f.ids[3]]);
-  expect(arcs.map((h) => h.amount)).toEqual([22.5, 16.875]);
+  expect(arcs.map((h) => h.amount)).toEqual([15, 11.25]);
   expect(f.statuses.stacks(f.ids[1]!, 'overload')).toBe(1);
 });
 it('ściana i zasięg odcinają łuk', () => {
@@ -389,11 +389,13 @@ it('trzeci cios ogłusza i trafia łukiem dwa cele', () => {
   expect(f.statuses.has(f.enemy, 'stunned')).toBe(true);
   expect(f.hits.filter((h) => h.tags.includes('#derived'))).toHaveLength(2);
 });
-it('ciężki przeskakuje cztery razy, trafienie bezpośrednie nie dubluje stosu', () => {
+it('ciężki przeskakuje cztery razy, a stos z ostrza dostaje tylko pierwszy cel', () => {
   const f = setup('voltBlade', [0, 1, 2, 3, 4, 5], 2);
   f.heavy();
   expect(f.hits.filter((h) => h.tags.includes('#derived'))).toHaveLength(4);
-  expect(f.statuses.stacks(f.ids[1]!, 'overload')).toBe(2);
+  // Lekki cios przed ładowaniem i ciężki znaczą pierwszy cel; drugi ma stos tylko z łuku.
+  expect(f.statuses.stacks(f.ids[0]!, 'overload')).toBe(2);
+  expect(f.statuses.stacks(f.ids[1]!, 'overload')).toBe(1);
 });
 
 it('tarcza zatrzymuje łuk bez statusu i kolejnego przeskoku', () => {

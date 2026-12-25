@@ -306,11 +306,11 @@ parametry ostrza plazmowego. Fala i odbicie same nie wyzwalają żywiołu.
   jego podpalenie i raz na zamach wywołuje wybuch w promieniu 2,6 m.
   Pozostali wrogowie w zasięgu dostają 30 obrażeń, odrzut 5 i podpalenie na 3 s.
   Lekki cios rozpoczynający ładowanie może przygotować zapłon.
-- **Ostrze elektryczne** (`voltBlade`) ma czas faz ×0,88, combo 19/19/31 i ciężki
-  cios 66. Ostrze i łuk nakładają po jednym stosie przeciążenia na 4 s,
-  najwyżej raz na cel na zamach lub rzut. Trzeci stos ogłusza i wyzwala
+- **Ostrze elektryczne** (`voltBlade`) ma czas faz ×0,88, combo 18/18/30 i ciężki
+  cios 62. Pierwszy cel zamachu lub rzutu i cele łuku dostają po jednym
+  stosie przeciążenia na 4 s (`onHitFirstOnly`), więc grupa nie ogłusza się naraz. Trzeci stos ogłusza i wyzwala
   standardowe wyładowanie statusu. Koniec combo i cięcie w biegu mają do
-  dwóch przeskoków od 45% zadanych obrażeń, ciężki do czterech od 60%.
+  dwóch przeskoków od 30% zadanych obrażeń, ciężki do czterech od 25%.
   Każdy kolejny przeskok osłabia łuk o 25%. Wybór pada na najbliższego
   żywego, widocznego wroga w promieniu 4,5 m od poprzedniego celu.
   Przy remisie wygrywa niższe id. Łuk nie wraca do trafionych celów.
@@ -333,6 +333,5 @@ i `core blade homingMirror`. Wciśnij PPM tuż przed trafieniem.
 `tests/unit/bladeElement.test.ts` używa `src/balance/simulator.ts` i sumuje
 obrażenia oraz czas walk ze wszystkimi typami wrogów poza bossami.
 Każdy typ występuje osobno i w grupie czterech w zasięgu cięcia.
-Osobna próba ciągłego combo trwa 60 s na celach o 100 000 HP. W takiej
-grupie wyładowania przeciążenia kumulują się przy każdym trzecim trafieniu
-i ostrze elektryczne przekracza próg +35%.
+`tests/unit/bladeElementBalance.test.ts` powtarza to przez 60 s na 1–4 celach
+o 100 000 HP. Jeden cel mieści się w ±12% ostrza plazmowego, grupa w +35%.
