@@ -10,11 +10,13 @@ import {
   hubCrowd,
   hubCrowdTexts,
 } from '../world/hubCrowd';
-import type { CrowdPerson } from '../world/hubCrowd';
+import type { CrowdPerson, CrowdWalker } from '../world/hubCrowd';
+import type { FreeFloor } from '../world/hubGiveWay';
 import { movementHeadcount, movementStage } from '../world/hubMovement';
 import type { MovementProgress } from '../world/hubMovement';
 import type { HubFocusBox } from '../world/hubStations';
 import { HubCrowdView } from './hubCrowdView';
+import { createFreeFloor } from './hubFreeFloor';
 
 /** Cel rozmowy z kimś z tłumu; jeden na raz, bo liczy się tylko najbliższa osoba. */
 export const CROWD_TARGET = 'crowd';
@@ -42,6 +44,10 @@ export class HubCrowdLife {
   private megaphoneS: number;
   private announced = 0;
   private near: CrowdPerson | null = null;
+  /** Osoba, na którą gracz patrzy z zasięgu rozmowy. */
+  private aim: CrowdPerson | null = null;
+  private readonly owners = new Map<number, CrowdWalker | CrowdPerson>();
+  private readonly free: FreeFloor<CrowdPerson>;
 
   constructor(
     rapier: typeof RAPIER,
@@ -67,7 +73,7 @@ export class HubCrowdLife {
         RADIUS_M * person.scale,
       ).setCollisionGroups(groups);
       const { x, y, z } = person.position;
-      if (!person.walker) {
+      if (!person.walker && !person.stand) {
         world.createCollider(desc.setTranslation(x, y + half, z));
         continue;
       }
@@ -78,9 +84,16 @@ export class HubCrowdLife {
           z,
         ),
       );
-      world.createCollider(desc, body);
+      const { handle } = world.createCollider(desc, body);
       this.bodies.push({ person, body, half });
+      this.owners.set(handle, person.walker ?? person);
     }
+    this.free = createFreeFloor(
+      rapier,
+      world,
+      this.owners,
+      (who) => who.walker ?? who,
+    );
   }
 
   static headcountFor(progress: MovementProgress): number {
@@ -105,15 +118,14 @@ export class HubCrowdLife {
   ): void {
     const feet = player.y - halfHeight;
     const t = this.tuning;
-    this.sim.step(dt, player, feet, others);
+    this.sim.step(dt, player, feet, others, this.free);
     for (const { person, body, half } of this.bodies) {
       const { x, y, z } = person.position;
-      // Schowany za kotarą nie zostawia niewidzialnej bryły.
-      body.setNextKinematicTranslation({
-        x,
-        y: person.hidden ? y - 40 : y + half,
-        z,
-      });
+      if (person.stand && person.previous.x === x && person.previous.z === z)
+        continue;
+      // Schowany za kotarą nie zostawia niewidzialnej bryły. Położenie bez prędkości: kontroler postaci
+      // zabierałby gracza ze sobą przy każdym otarciu.
+      body.setTranslation({ x, y: person.hidden ? y - 40 : y + half, z }, true);
     }
     this.near = this.sim.nearest(player, feet, t.crowdTalkM);
     this.barkS -= dt;
@@ -127,18 +139,25 @@ export class HubCrowdLife {
     this.tuning.chatterLineBaseS + this.tuning.chatterLineCharS * text.length;
 
   /** Osoba, do której można zagadać; `focus` jest żywą bryłą (idący ją przesuwają). */
-  target(): { id: string; focus: HubFocusBox } | null {
-    return this.near && { id: CROWD_TARGET, focus: this.near.focus };
+  target(
+    eye: Vec3,
+    yaw: number,
+    pitch: number,
+    feet: number,
+  ): { id: string; focus: HubFocusBox } | null {
+    this.aim = this.sim.aimed(eye, yaw, pitch, feet, this.tuning.crowdTalkM);
+    return this.aim && { id: CROWD_TARGET, focus: this.aim.focus };
   }
 
   get targetName(): string | undefined {
-    return hubCrowdTexts.groups.find(({ id }) => id === this.near?.group)?.name;
+    return hubCrowdTexts.groups.find(({ id }) => id === this.aim?.group)?.name;
   }
 
-  /** Najbliższa osoba odzywa się: sama w przejściu albo zagadnięta. */
-  talk(): boolean {
-    if (!this.near) return false;
-    const line = this.sim.say(this.near, this.stage, this.reading);
+  /** Odzywa się zagadnięta osoba (`asked`) albo najbliższa, sama z siebie. */
+  talk(asked = false): boolean {
+    const person = asked ? this.aim : this.near;
+    if (!person) return false;
+    const line = this.sim.say(person, this.stage, this.reading);
     if (!line) return false;
     this.barkS = this.tuning.crowdBarkPauseS;
     this.say({ conversation: 'crowd', npc: line.name, text: line.text });

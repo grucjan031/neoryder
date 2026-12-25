@@ -259,7 +259,7 @@ export class HubCrowdView {
   private disposed = false;
 
   constructor(
-    private readonly crowd: HubCrowd,
+    crowd: HubCrowd,
     private readonly tuning: Tuning['hub'],
   ) {
     this.root.name = 'hub-crowd';
@@ -391,14 +391,14 @@ export class HubCrowdView {
       }
       const track = tracks[figure.clip];
       const pace =
-        track.strideMs > 0 && person.walker
-          ? this.crowd.speedOf(person.walker) / (track.strideMs * person.scale)
+        track.strideMs > 0
+          ? person.strideMs / (track.strideMs * person.scale)
           : figure.person.phase === 0
             ? 1
             : figure.rate;
-      figure.frame =
-        (figure.frame + (dt * pace * track.frames) / track.durationS) %
-        track.frames;
+      const moved = figure.frame + (dt * pace * track.frames) / track.durationS;
+      // Cofający się odtwarza krok od tyłu.
+      figure.frame = moved - Math.floor(moved / track.frames) * track.frames;
     }
   }
 

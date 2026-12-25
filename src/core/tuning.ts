@@ -3472,17 +3472,31 @@ export const tuning = {
     guardGreetPauseS: 25,
     /**
      * Tłum Kamiennej Dolnej: z ilu metrów patrzy na gracza, z ilu odpowiada, skręt tułowia (rad), odstępy
-     * idących (m) i połowa szerokości pasa, w którym ustępują; tempo zwrotu (rad/s). Zza drzwi nie wychodzi
-     * graczowi bliżej niż `crowdDoorM`.
+     * idących (m) i połowa szerokości pasa, w którym ustępują sobie; tempo zwrotu (rad/s). Zza drzwi nie
+     * wychodzi graczowi bliżej niż `crowdDoorM`.
      */
     crowdLookM: 3.2,
     crowdTalkM: 2.4,
     crowdTurnMaxRad: 0.9,
-    crowdYieldM: 1.15,
+    crowdYieldM: 1.3,
     crowdGapM: 1.1,
     crowdLaneHalfM: 0.62,
     crowdDoorM: 2.2,
     crowdWalkTurnRadS: 5,
+    /**
+     * Miejsce dla gracza (m): odstęp, który tłum chce trzymać; najmniejszy, przy którym mija bez zatrzymania;
+     * granica zetknięcia; odstęp, na jaki odsuwa się ktoś, do kogo gracz podszedł mimo to; o ile gracz musi odejść dalej, żeby stojący wrócił; najdłuższy krok w tył stojącego
+     * i zejście idącego z trasy; z ilu metrów (plus sekunda marszu) idący zaczyna obchodzić. Tempo kroku (m/s).
+     */
+    crowdClearM: 1.15,
+    crowdNarrowM: 0.85,
+    crowdTouchM: 0.66,
+    crowdKeepM: 0.95,
+    crowdReturnM: 0.45,
+    crowdStepMaxM: 0.8,
+    crowdAsideMaxM: 1.6,
+    crowdAsideLookM: 2.6,
+    crowdStepMs: 1.3,
     /** Rzucane w przejściu słowo tłumu: przerwa (s). Komunikaty z megafonu: przerwa od–do (s). */
     crowdBarkPauseS: 14,
     crowdMegaphoneS: [50, 90],

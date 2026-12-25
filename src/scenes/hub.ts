@@ -184,6 +184,7 @@ import {
 import type { HubTarget } from '../world/hubStations';
 import { HUB_BATCH_CELL_M, HubDecor, LONG_ROOM_BATCH } from './hubDecor';
 import { CROWD_TARGET, HubCrowdLife } from './hubCrowdLife';
+import { createFreeFloor } from './hubFreeFloor';
 import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
 import { format } from '../core/i18n';
@@ -296,6 +297,8 @@ const HUB_INTERACT_ACTION = 'power2';
 /** Sprawy z dodatkowym skutkiem: płyta w szafie, opaska na worku i dzwonek przy bramie. */
 /** Kto gra na wieczornym koncercie w barze. */
 const CONCERT_NPC = 'jarek';
+/** Tłum oddaje podpowiedź E każdemu, kto ma imię, i każdej stacji. */
+const PASSERS_BY: ReadonlySet<string> = new Set([CROWD_TARGET]);
 const JUKEBOX_FAVOR_SPOT = 'szafa';
 const BAG_FAVOR = 'kolano';
 const BELL_FAVOR = 'pukanie';
@@ -1318,6 +1321,13 @@ export class HubScene implements Scene {
   /** NPC: widok (`HubNpcs`) i collider walca, przez który gracz nie przechodzi. */
   private buildNpcs(): void {
     const defs = this.layout.npcs ?? [];
+    const owners = new Map<number, string>();
+    const freeFloor = createFreeFloor<string>(
+      this.rapier,
+      this.world,
+      owners,
+      (id) => id,
+    );
     for (const npc of defs) {
       const state = new NpcRuntime(
         npc,
@@ -1344,7 +1354,9 @@ export class HubScene implements Scene {
             translation.z,
           ),
         );
-        this.world.createCollider(collider, body);
+        const { handle } = this.world.createCollider(collider, body);
+        owners.set(handle, npc.id);
+        state.freeFloor = freeFloor;
         this.npcBodies.push({ state, body, height, translation });
       } else {
         collider.setTranslation(
@@ -1647,7 +1659,12 @@ export class HubScene implements Scene {
     // Przesłania wyłącznie wysoka geometria (ściany, filary), nie lady, stoły i ławki.
     const occluder = (collider: { handle: number }): boolean =>
       (this.blockTops.get(collider.handle) ?? -Infinity) > t.losOccluderMinTopM;
-    const passerBy = this.crowd?.target();
+    const passerBy = this.crowd?.target(
+      eye,
+      state.yaw,
+      state.pitch,
+      state.position.y - state.height / 2,
+    );
     const target = selectHubTarget(
       this.layout.stations,
       passerBy ? [...this.npcTargets, passerBy] : this.npcTargets,
@@ -1673,6 +1690,7 @@ export class HubScene implements Scene {
           occluder,
         ) !== null,
       this.favorTargetIds,
+      PASSERS_BY,
     );
     return target?.kind === 'prop' && target.id === 'cat' && cat
       ? { kind: 'cat', id: 'cat' }
@@ -2583,7 +2601,8 @@ export class HubScene implements Scene {
       entry.translation.x = entry.state.position.x;
       entry.translation.y = entry.state.position.y + entry.height / 2;
       entry.translation.z = entry.state.position.z;
-      entry.body.setNextKinematicTranslation(entry.translation);
+      // Bez prędkości: kontroler postaci zabierałby gracza ze sobą przy każdym otarciu.
+      entry.body.setTranslation(entry.translation, true);
     }
     if (
       this.soundscape?.step(dt, player) &&
@@ -2641,7 +2660,7 @@ export class HubScene implements Scene {
       if (target.kind === 'station') this.stations.open(target.id);
       else if (target.kind === 'prop') this.useProp(target.id);
       else if (target.kind === 'cat') this.startCutaway('cat');
-      else if (target.id === CROWD_TARGET) this.crowd?.talk();
+      else if (target.id === CROWD_TARGET) this.crowd?.talk(true);
       else this.talkTo(target.id);
     }
     if (
