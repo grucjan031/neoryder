@@ -2,7 +2,15 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { createServer } from 'vite';
-import { CELL, CELL_DOOR } from '../hub/kamienna/_shell.mjs';
+import {
+  CELL,
+  CELL_DOOR,
+  DOLNA_GATE,
+  DOLNA_SHAFT,
+  DOLNA_WINDOWS,
+  FORGE,
+  LOCK,
+} from '../hub/kamienna/_shell.mjs';
 
 const read = (file) =>
   JSON.parse(readFileSync('src/data/' + file + '.json', 'utf8'));
@@ -73,28 +81,73 @@ const cellPlate = {
   ),
   material: 'kz_patch_plate',
 };
-const hubDecor = hub.decor.flatMap((piece) =>
+/**
+ * Kamienna Dolna przeczekuje obławę za zaspawaną bramą: ludzi i sprzętu nie widać, a przejścia zamykają
+ * płyty w tych samych otworach.
+ */
+const inDolna = ({ position: p }) =>
+  (p.x < -33.6 && p.z > FORGE.z1 + 0.3) ||
+  // Schody kurierów; niżej biegną pod czerpnią Seweryna, która zostaje w poziomie.
+  (p.x > -33.5 &&
+    p.x < -28.9 &&
+    p.z > LOCK.z1 + 0.35 &&
+    (p.z < CELL.z0 - 0.5 ? true : p.y < -1.9)) ||
+  (p.x < -20.5 && p.z > 21.3);
+const outside = (list) => list.filter((piece) => !inDolna(piece));
+const dolnaPlates = [
+  // Dwa skrzydła na zakładkę i belka, którą zaparto bramę.
+  ...[-1, 1].map((s) => ({
+    size: v(DOLNA_GATE.half + 0.1, DOLNA_GATE.top + 0.1, 0.14),
+    position: v(
+      DOLNA_GATE.x + (s * (DOLNA_GATE.half - 0.05)) / 2,
+      (DOLNA_GATE.top + 0.1) / 2,
+      FORGE.z1 + (s < 0 ? 0.12 : 0.2),
+    ),
+    material: 'kz_patch_plate',
+  })),
+  {
+    size: v(DOLNA_GATE.half * 2 - 0.1, 0.24, 0.1),
+    position: v(DOLNA_GATE.x, 1.35, FORGE.z1 + 0.03),
+    material: 'hivis',
+  },
+  ...DOLNA_WINDOWS.x.map((x) => ({
+    size: v(DOLNA_WINDOWS.w, DOLNA_WINDOWS.y1 - DOLNA_WINDOWS.y0, 0.14),
+    position: v(x, (DOLNA_WINDOWS.y0 + DOLNA_WINDOWS.y1) / 2, FORGE.z1 + 0.15),
+    material: 'kz_patch_plate',
+  })),
+  {
+    size: v(DOLNA_SHAFT.x1 - DOLNA_SHAFT.x0, DOLNA_SHAFT.top, 0.14),
+    position: v(
+      (DOLNA_SHAFT.x0 + DOLNA_SHAFT.x1) / 2,
+      DOLNA_SHAFT.top / 2,
+      LOCK.z1 + 0.15,
+    ),
+    material: 'kz_patch_plate',
+  },
+];
+const hubDecor = outside(hub.decor).flatMap((piece) =>
   piece.model === 'kz_home_wagon'
     ? [{ ...piece, model: 'kz_wagon' }]
     : inCell(piece) || (atHome(piece) && piece.position.y > -0.5)
       ? []
       : [piece],
 );
-const blocks = [...hub.blocks.filter((b) => !inHome(b)), homeShell].map(
-  ({ yaw, ...block }) => ({
-    ...without(block, ['shape', 'interactive', 'walkable']),
-    ...(block.walkable &&
-      block.model !== 'kz_platform_edge' && { walkable: true }),
-    ...(yaw && {
-      rotation: v(0, yaw, 0),
-      size:
-        Math.abs(Math.cos(yaw)) < 0.001
-          ? v(block.size.z, block.size.y, block.size.x)
-          : block.size,
-    }),
-    ...(block.material === 'met_ballast' && { walkable: true }),
+const blocks = [
+  ...outside(hub.blocks).filter((b) => !inHome(b)),
+  homeShell,
+].map(({ yaw, ...block }) => ({
+  ...without(block, ['shape', 'interactive', 'walkable']),
+  ...(block.walkable &&
+    block.model !== 'kz_platform_edge' && { walkable: true }),
+  ...(yaw && {
+    rotation: v(0, yaw, 0),
+    size:
+      Math.abs(Math.cos(yaw)) < 0.001
+        ? v(block.size.z, block.size.y, block.size.x)
+        : block.size,
   }),
-);
+  ...(block.material === 'met_ballast' && { walkable: true }),
+}));
 const station = { kind: 'box', position: v(0, 3, 0), size: v(110, 24, 80) };
 const obj = (id) => ({ kind: 'objective', id });
 const positions = {
@@ -188,9 +241,9 @@ const level = {
   ],
   playerSpawn: spawn,
   spawnPoints: east,
-  blocks: [...blocks, cellPlate, ...covers],
+  blocks: [...blocks, cellPlate, ...dolnaPlates, ...covers],
   lights: [
-    ...hub.lights.filter((light) => !inCell(light)),
+    ...outside(hub.lights).filter((light) => !inCell(light)),
     ...[-22, -11, 0, 11, 22].map((x) => ({
       position: v(x, 3, 7.6),
       color: '#ffae1a',
@@ -209,13 +262,13 @@ const level = {
       })),
     { model: 'city_vent_grate', position: v(21.6, 7.9, -12.8), scale: 2 },
   ],
-  signs: hub.signs,
-  decals: hub.decals,
-  setPieces: hub.setPieces
+  signs: outside(hub.signs),
+  decals: outside(hub.decals),
+  setPieces: outside(hub.setPieces)
     .filter((piece) => !inCell(piece))
     .map((piece) => without(piece, ['after', 'until'])),
   ambientFx: [
-    ...hub.ambientFx,
+    ...outside(hub.ambientFx),
     ...[-22, -18, 27, 29].map((x, i) => ({
       kind: i % 2 ? 'sparks' : 'steam',
       position: v(x, 0.6, 2.2),

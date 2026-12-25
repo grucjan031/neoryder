@@ -52,6 +52,8 @@ export const DAIS = { ...R(-54.8, -38, 52.8, 63.8), h: 0.4 };
 /** Schody kurierów: z hali pod śluzę i w górę, wprost do przejścia na perony. */
 const SHAFT = { ...DOLNA_SHAFT, bottom: 13.5, end: 15.5 };
 const VAULT_Y = 1;
+/** Elipsa sklepienia `dol_vault` (połowa rozpiętości i wysokość, jak w skrypcie modelu). */
+const VAULT = { span: 13, rise: 7.9 };
 const BAYS = Array.from({ length: 9 }, (_, i) => DOL.z0 + 3 + i * 6);
 const WALL = 'mtr_concrete';
 const LOW = 'kz_block_wall';
@@ -177,6 +179,7 @@ function hall(L) {
     box(L, x1, x1 + 0.4, FLOOR - 0.4, FLOOR, a, b, HALL_FLOOR, {
       walkable: true,
     });
+  vaultColliders(L);
   for (const z of BAYS) {
     decor(L, 'dol_vault', AXIS, VAULT_Y, z, 0, { ceiling: true });
     // Filar pod żebrem i opaska świetlna: rytm, po którym widać długość hali.
@@ -450,6 +453,29 @@ function shaft(L) {
       0.07,
       'kz_patch_plate',
     );
+}
+
+/** Sklepienie dla ciała gracza: z tarasu i rekwizytów da się skoczyć ponad wezgłowie. */
+function vaultColliders(L) {
+  const { x0, x1, z0, z1 } = DOL;
+  const step = 0.9;
+  for (let h = 0.4; h < VAULT.rise; h += step) {
+    const reach = VAULT.span * Math.sqrt(1 - (h / VAULT.rise) ** 2) - 0.12;
+    const [y0, y1] = [VAULT_Y + h, VAULT_Y + h + step];
+    const solid = { ceiling: true, bullets: false };
+    collider(L, x0 - 0.4, AXIS - reach, y0, y1, z0, z1, solid);
+    collider(L, AXIS + reach, x1 + 0.4, y0, y1, z0, z1, solid);
+  }
+  collider(L, x0, x1, VAULT_Y + VAULT.rise, 9.3, z0, z1, {
+    ceiling: true,
+    bullets: false,
+  });
+}
+
+/** Maszt z głośnikami: ciało zatrzymuje tylko cokół ze słupem, głośniki są nad głową. */
+function mast(L, x, z) {
+  decor(L, 'dol_mast', x, 0, z, 0, { scale: 0.98 });
+  collider(L, x - 0.4, x + 0.4, 0, 5.2, z - 0.4, z + 0.4);
 }
 
 /** Sala boczna: podłoga na dolnym poziomie, drzwi w ścianie hali. */
@@ -793,7 +819,7 @@ function camp(L) {
   decor(L, 'kz_garland', -39.7, 2.9, 24.8, 0, { scale: 0.9 });
   decor(L, 'kz_clothes_line', -39.6, 1.2, 32.9, 0);
   furn(L, 'kz_toy_chest', -44.2, 0, 34.9, 0);
-  furn(L, 'dol_mast', -44.7, 0, 39.6, 0, { h: 5.2, scale: 0.98 });
+  mast(L, -44.7, 39.6);
 }
 
 function loading(L) {
@@ -806,7 +832,7 @@ function loading(L) {
     ['trm_crate_long', -53.6, 36.6, Q],
   ])
     furn(L, model, x, 0, z, yaw);
-  furn(L, 'dol_mast', -52.2, 0, 24.4, 0, { h: 5.2, scale: 0.98 });
+  mast(L, -52.2, 24.4);
   furn(L, 'trm_agv_lift', -53.4, 0, 39.2, Q);
   decor(L, 'kz_departure_board', -53.2, 2.7, 28.8, Q, { scale: 0.62 });
   for (const z of [26.7, 30.9])

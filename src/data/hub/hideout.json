@@ -1810,6 +1810,158 @@
       "walkable": true
     },
     {
+      "size": { "x": 0.537, "y": 0.9, "z": 54 },
+      "position": { "x": -60.332, "y": 1.85, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 0.537, "y": 0.9, "z": 54 },
+      "position": { "x": -34.068, "y": 1.85, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 0.697, "y": 0.9, "z": 54 },
+      "position": { "x": -60.251, "y": 2.75, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 0.697, "y": 0.9, "z": 54 },
+      "position": { "x": -34.149, "y": 2.75, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 1.034, "y": 0.9, "z": 54 },
+      "position": { "x": -60.083, "y": 3.65, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 1.034, "y": 0.9, "z": 54 },
+      "position": { "x": -34.317, "y": 3.65, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 1.563, "y": 0.9, "z": 54 },
+      "position": { "x": -59.819, "y": 4.55, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 1.563, "y": 0.9, "z": 54 },
+      "position": { "x": -34.581, "y": 4.55, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 2.31, "y": 0.9, "z": 54 },
+      "position": { "x": -59.445, "y": 5.45, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 2.31, "y": 0.9, "z": 54 },
+      "position": { "x": -34.955, "y": 5.45, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 3.323, "y": 0.9, "z": 54 },
+      "position": { "x": -58.939, "y": 6.35, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 3.323, "y": 0.9, "z": 54 },
+      "position": { "x": -35.461, "y": 6.35, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 4.694, "y": 0.9, "z": 54 },
+      "position": { "x": -58.253, "y": 7.25, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 4.694, "y": 0.9, "z": 54 },
+      "position": { "x": -36.147, "y": 7.25, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 6.632, "y": 0.9, "z": 54 },
+      "position": { "x": -57.284, "y": 8.15, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 6.632, "y": 0.9, "z": 54 },
+      "position": { "x": -37.116, "y": 8.15, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 9.972, "y": 0.9, "z": 54 },
+      "position": { "x": -55.614, "y": 9.05, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 9.972, "y": 0.9, "z": 54 },
+      "position": { "x": -38.786, "y": 9.05, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
+      "size": { "x": 26, "y": 0.4, "z": 54 },
+      "position": { "x": -47.2, "y": 9.1, "z": 36.8 },
+      "material": "metal",
+      "visible": false,
+      "ceiling": true,
+      "bullets": false
+    },
+    {
       "size": { "x": 0.44, "y": 6.2, "z": 0.6 },
       "position": { "x": -59.98, "y": -1.7, "z": 12.8 },
       "material": "metal"
@@ -2628,7 +2780,7 @@
     },
     {
       "size": { "x": 0.55, "y": 2.37, "z": 0.602 },
-      "position": { "x": -33.25, "y": 1.185, "z": 4.599 },
+      "position": { "x": -32.85, "y": 1.185, "z": 4.599 },
       "material": "metal",
       "visible": false
     },
@@ -4970,7 +5122,7 @@
       "visible": false
     },
     {
-      "size": { "x": 2.058, "y": 5.2, "z": 1.621 },
+      "size": { "x": 0.8, "y": 5.2, "z": 0.8 },
       "position": { "x": -44.7, "y": -2.2, "z": 39.6 },
       "material": "metal",
       "visible": false
@@ -5006,7 +5158,7 @@
       "visible": false
     },
     {
-      "size": { "x": 2.058, "y": 5.2, "z": 1.621 },
+      "size": { "x": 0.8, "y": 5.2, "z": 0.8 },
       "position": { "x": -52.2, "y": -2.2, "z": 24.4 },
       "material": "metal",
       "visible": false
@@ -6286,12 +6438,6 @@
     },
     {
       "model": "kz_wall_bay_plain",
-      "position": { "x": -49.8, "y": 0, "z": 9 },
-      "yaw": 3.1416,
-      "scale": 0.2
-    },
-    {
-      "model": "kz_wall_bay_plain",
       "position": { "x": -50, "y": 0, "z": -7.9 },
       "yaw": 1.5708,
       "scale": 1.1
@@ -6683,7 +6829,7 @@
     },
     {
       "model": "kz_signal_lamp",
-      "position": { "x": -33.25, "y": 0, "z": 4.6 },
+      "position": { "x": -32.85, "y": 0, "z": 4.6 },
       "yaw": 3.1416
     },
     {
@@ -17841,12 +17987,22 @@
   "auditIgnore": [
     {
       "rule": "overlap",
-      "path": "decor[610]",
+      "path": "decor[609]",
       "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[610]",
+      "path": "decor[609]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[685]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[685]",
       "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
     },
     {
@@ -17921,13 +18077,13 @@
     },
     {
       "rule": "overlap",
-      "path": "decor[693]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[822]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[693]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[822]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "overlap",
@@ -17991,13 +18147,13 @@
     },
     {
       "rule": "overlap",
-      "path": "decor[829]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+      "path": "decor[843]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[829]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
+      "path": "decor[843]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
       "rule": "overlap",
@@ -18030,14 +18186,9 @@
       "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
-      "rule": "overlap",
-      "path": "decor[847]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
-    },
-    {
       "rule": "modelInModel",
-      "path": "decor[847]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+      "path": "decor[848]",
+      "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
     },
     {
       "rule": "modelInModel",
@@ -18045,13 +18196,8 @@
       "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
     },
     {
-      "rule": "modelInModel",
-      "path": "decor[850]",
-      "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
-    },
-    {
       "rule": "outOfBounds",
-      "path": "decor[848]",
+      "path": "decor[847]",
       "reason": "Cała latarnia wisi na łańcuchu nad lustrem wody (po M20)."
     },
     {
@@ -18066,7 +18212,7 @@
     },
     {
       "rule": "modelInModel",
-      "path": "decor[328]",
+      "path": "decor[327]",
       "reason": "Plandeka jest rozpięta nad koksownikiem, ogień stoi pod nią."
     },
     {
@@ -18121,13 +18267,18 @@
     },
     {
       "rule": "stairsNoLanding",
-      "path": "blocks[358]",
+      "path": "blocks[377]",
       "reason": "Zejście do kanału kończy się pod lustrem wody; wyjście sprawdza test `hubScene`."
     },
     {
       "rule": "stairsNoLanding",
-      "path": "blocks[372]",
+      "path": "blocks[391]",
       "reason": "Zejście do kanału kończy się pod lustrem wody; wyjście sprawdza test `hubScene`."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[211]",
+      "reason": "Obwiednia łuku sklepienia Kamiennej Dolnej jest pusta w środku; brama stoi pod nim, przy murze."
     }
   ]
 }

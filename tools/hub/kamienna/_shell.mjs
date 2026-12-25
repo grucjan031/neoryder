@@ -397,9 +397,7 @@ function rooms(L) {
     steelwork(L, PUMPS, side, 3.4);
   }
   steelwork(L, FORGE, 'n', 4.2);
-  steelwork(L, FORGE, 's', 4.2, [
-    [DOLNA_GATE.x - DOLNA_GATE.half - 0.3, FORGE.x1],
-  ]);
+  steelwork(L, FORGE, 's', 4.2, [[FORGE.x0, FORGE.x1]]);
   steelwork(L, FORGE, 'w', 4.2, [[-2.4, 2.4]]);
   steelwork(L, FORGE, 'e', 4.2, [[-5.8, 5.8]]);
 }

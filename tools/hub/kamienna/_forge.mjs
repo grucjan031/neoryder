@@ -245,7 +245,7 @@ function trophies(L) {
   const s = LOCK.z1 - 0.03;
   panel(L, 'poster', 'mural_spark', -32.3, 2.6, s, 2.4, 1.2, PI, { glow: 0.3 });
   glow(L, 'up', -32.3, 1.8, s - 0.05, 2.6, 3, PI, C.amber, 0.25);
-  furn(L, 'kz_signal_lamp', -33.25, 0, 4.6, PI);
+  furn(L, 'kz_signal_lamp', -32.85, 0, 4.6, PI);
   // Pulpit wartownika i dawne bramki biletowe; trójnogi i licznik dokłada `HubTurnstilesView`.
   furn(L, 'kz_entry_desk', -32.2, 0, 3.4, PI, { h: 1.03 });
   for (const z of GATE_Z)
