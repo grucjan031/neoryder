@@ -3,7 +3,7 @@
   "summary": "A discharge that jumps between targets and overloads enemies.",
   "levels": [
     {
-      "description": "60 damage, 3 jumps within 5 m. Each next target takes 25% less."
+      "description": "44 damage, 3 jumps within 5 m. Each next target takes 25% less."
     },
     {
       "description": "The bolt forks at the first target and the second branch finds its own victims. Jumps reach 6 m."

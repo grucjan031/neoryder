@@ -178,6 +178,8 @@ export class EnemyDirector implements EnemyDirectorApi {
     if (
       request.paired ||
       !request.group ||
+      // Sam z tokenem nie ma na kogo czekać.
+      this.held('melee') < 2 ||
       this.clockS - request.at >= tactics.tuning.groupWindowS
     )
       return this.requestToken(id, 'melee');

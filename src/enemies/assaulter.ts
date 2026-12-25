@@ -478,9 +478,26 @@ export class Assaulter implements Enemy {
       this.cooldown = this.definition.cooldownS / attackRate(this.stats);
   }
 
-  /** Dystans, z którego wolno zacząć zapowiedź zwykłego ciosu. */
-  private get strikeRange(): number {
-    return this.definition.lunge?.rangeM ?? this.definition.attackRange;
+  /**
+   * Dystans, z którego wolno zacząć zapowiedź zwykłego ciosu. Wypad liczy się z prędkością zbliżania
+   * gracza: na szarżę wróg odpowiada wcześniej, zamiast czekać, aż gracz stanie przed nim.
+   */
+  private strikeRange(): number {
+    const { lunge, attackRange } = this.definition;
+    const target = this.deps.getTarget();
+    if (!lunge || !target) return attackRange;
+    const { x, z } = this.current.position;
+    const dx = x - target.position.x,
+      dz = z - target.position.z;
+    const t = this.ctx.tuning.enemies.lunge;
+    const v = target.velocity;
+    const closing = v
+      ? (v.x * dx + v.z * dz) / Math.max(Math.hypot(dx, dz), epsilon)
+      : 0;
+    return (
+      lunge.rangeM +
+      Math.min(t.anticipateM, Math.max(0, closing) * t.anticipateS)
+    );
   }
 
   /** Wypad tylko po równym i wolnym odcinku: nie przez ścianę ani w górę schodów. */
@@ -529,7 +546,7 @@ export class Assaulter implements Enemy {
       this.token =
         director.requestGroupToken?.(
           this.id,
-          ready && distance <= this.strikeRange + epsilon,
+          ready && distance <= this.strikeRange() + epsilon,
         ) ?? this.token;
     return this.token;
   }
@@ -741,7 +758,7 @@ export class Assaulter implements Enemy {
       if (
         !s.move &&
         engaged &&
-        distance <= this.strikeRange + epsilon &&
+        distance <= this.strikeRange() + epsilon &&
         this.cooldown <= epsilon &&
         Math.abs(delta) <= turn + epsilon &&
         (distance <= d.attackRange + epsilon ||

@@ -313,6 +313,7 @@ export interface EnemyDependencies {
     position: Vec3;
     yaw?: number;
     height?: number;
+    velocity?: Vec3;
   } | null;
   getNeighbors?(): readonly Enemy[];
   getLocalNeighbors?(): readonly Enemy[];

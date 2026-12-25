@@ -67,7 +67,7 @@
     "pools": {
       "combat": {
         "helixGuard": 8,
-        "helixMedic": 5,
+        "helixMedic": 3,
         "assaulter": 2,
         "drone": 2,
         "hacker": 1,
@@ -102,7 +102,7 @@
       },
       "elite": {
         "helixGuard": 10,
-        "helixMedic": 7,
+        "helixMedic": 4,
         "assaulter": 2,
         "drone": 1,
         "hacker": 1,

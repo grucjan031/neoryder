@@ -1,8 +1,8 @@
 {
   "id": "blaster",
-  "damage": 20,
+  "damage": 23,
   "fireRateHz": 6,
-  "heatPerShot": 14,
+  "heatPerShot": 11,
   "activeCooling": {},
   "projectileSpeed": 60,
   "projectileLifetimeS": 2,

@@ -22,6 +22,7 @@
     "check": "npm run typecheck && npm run lint && vitest run --maxWorkers=4 --exclude tests/unit/arenaPerf.test.ts --exclude tests/unit/arenaTraversal.test.ts --exclude tests/unit/arenaEnemies.test.ts && vitest run --no-file-parallelism tests/unit/arenaEnemies.test.ts tests/unit/arenaTraversal.test.ts tests/unit/arenaPerf.test.ts",
     "bot:missions": "node src/bot/cli.mjs",
     "balance": "node src/balance/run.mjs",
+    "balance:run": "node src/bot/fighter/cli.mjs",
     "balance:missions": "node src/balance/runMissions.mjs",
     "balance:speedrun": "node src/balance/runSpeedrun.mjs",
     "balance:freeplay": "node src/balance/runFreeplay.mjs",

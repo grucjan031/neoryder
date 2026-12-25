@@ -11,7 +11,7 @@ import { SwarmCoordinator } from './swarm';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
-import { createEnemy } from './registry';
+import { createEnemy, enemyDefinitions } from './registry';
 import type { AllyView, Enemy, EnemyDependencies } from './types';
 import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
@@ -72,6 +72,8 @@ export class EnemyManager {
   /** Numer spawnu w runie — źródło losowości AI niezależne od rosnących ID encji. */
   private sequence = 0;
   private spawnModifiers: readonly StatModifier[] = [];
+  private bossSpawnModifiers: readonly StatModifier[] = [];
+  private readonly difficultyMods: readonly StatModifier[];
   private readonly deps: EnemyDependencies;
   readonly director: EnemyDirector | null;
   readonly hunt: HuntTracker | null;
@@ -141,8 +143,11 @@ export class EnemyManager {
             ctx.bus,
           )
         : null;
-    const baseModifiers = difficultyModifiers(profile);
-    const readModifiers = () => [...baseModifiers, ...this.spawnModifiers];
+    this.difficultyMods = difficultyModifiers(profile);
+    const readModifiers = () => [
+      ...this.difficultyMods,
+      ...this.spawnModifiers,
+    ];
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
     this.ordnance = new OrdnanceSystem(ctx, deps, () => this.enemies);
     this.support = new SupportHub(ctx.bus, deps.damage, deps.entities);
@@ -221,9 +226,16 @@ export class EnemyManager {
       source: HURRY,
     });
   }
-  /** Modyfikatory nakładane na Stats każdego nowo spawnowanego wroga (także pomocnicy i boss). */
-  setSpawnModifiers(mods: readonly StatModifier[]): void {
+  /**
+   * Modyfikatory nakładane na Stats każdego nowo spawnowanego wroga (także pomocników). `bossMods`
+   * zastępują je dla bossów; bez nich boss dostaje te same.
+   */
+  setSpawnModifiers(
+    mods: readonly StatModifier[],
+    bossMods: readonly StatModifier[] = mods,
+  ): void {
     this.spawnModifiers = [...mods];
+    this.bossSpawnModifiers = [...bossMods];
   }
   forceAlarm(groupId: string): void {
     this.stealth?.force(groupId);
@@ -305,6 +317,11 @@ export class EnemyManager {
       };
     }
     if (options.mounted) localDeps = { ...localDeps, mounted: true };
+    if (enemyDefinitions.get(id)?.kind === 'boss')
+      localDeps = {
+        ...localDeps,
+        spawnModifiers: [...this.difficultyMods, ...this.bossSpawnModifiers],
+      };
     const enemy = createEnemy({ ...this.ctx, rng }, localDeps, id, position);
     if (options.yaw !== undefined)
       enemy.current.yaw = enemy.previous.yaw = options.yaw;

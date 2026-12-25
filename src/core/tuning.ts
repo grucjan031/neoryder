@@ -2273,9 +2273,10 @@ export const tuning = {
     rear: { viewHalfDeg: 55, attackers: 1 },
     /**
      * Wypad ciosu wręcz (dane wroga: `lunge`): `stopFrac` część zasięgu ciosu, na której wróg staje przed
-     * graczem, `levelM` największa różnica wysokości, przy której wolno zacząć.
+     * graczem, `levelM` największa różnica wysokości, przy której wolno zacząć. Gracz biegnący na wroga
+     * wydłuża zasięg o drogę z `anticipateS`, najwyżej o `anticipateM`.
      */
-    lunge: { stopFrac: 0.7, levelM: 0.9 },
+    lunge: { stopFrac: 0.7, levelM: 0.9, anticipateS: 0.35, anticipateM: 3 },
     /**
      * Dobieg: wróg pokoju prowadzony trasą do gracza przyspiesza (`scale`, w danych wroga `hurryScale`), gdy
      * jest dalej niż `fromM`, a wraca do zwykłego kroku poniżej `untilM`.
@@ -2572,9 +2573,10 @@ export const tuning = {
     heavyTelegraphEndColor: '#fff4dc',
     heavyTelegraphEndFraction: 0.3,
     heavyTelegraphPulseMultiplier: 2,
-    threatRadiusM: 22,
+    /** Obejmuje strzelców z daleka (snajper, moździerz), żeby każdy strzał spoza kadru miał znacznik. */
+    threatRadiusM: 40,
     threatHalfAngleDeg: 40,
-    threatMaxIndicators: 4,
+    threatMaxIndicators: 6,
     /** Siatka heksów Rezonansu na Barierze: kolor, krycie, gęstość (komórki na metr). */
     barrierLatticeOpacity: 0.75,
     barrierLatticeCells: 7,

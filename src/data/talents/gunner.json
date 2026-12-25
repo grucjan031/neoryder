@@ -26,7 +26,7 @@
           "description": "Strzały w głowę zadają o {damage%} więcej obrażeń.",
           "cost": 1,
           "params": {
-            "damage": 0.25
+            "damage": 0.4
           }
         },
         {
@@ -74,7 +74,7 @@
           "description": "Broń palna strzela o {attackSpeed%} szybciej.",
           "cost": 1,
           "params": {
-            "attackSpeed": 0.12
+            "attackSpeed": 0.18
           },
           "effects": {
             "tags": ["#build_gunner"]
@@ -104,7 +104,7 @@
           "description": "Im cieplejsza broń, tym mocniejsza: do +{damage%} obrażeń przy pełnym cieple.",
           "cost": 2,
           "params": {
-            "damage": 0.3
+            "damage": 0.45
           }
         },
         {
@@ -160,7 +160,7 @@
           "description": "Trafienie z broni w płonący cel razi najbliższego wroga w promieniu {rangeM} m za {damage%} zadanych obrażeń.",
           "cost": 2,
           "params": {
-            "damage": 0.45,
+            "damage": 0.6,
             "rangeM": 7,
             "cooldownS": 0.4
           }

@@ -909,7 +909,7 @@ export class RoomScene implements Scene {
       },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
-    this.manager.setSpawnModifiers(this.baseSpawnModifiers());
+    this.applySpawnModifiers();
     const squadHost: SquadHost = {
       ctx,
       rapier: this.rapier,
@@ -3550,9 +3550,9 @@ export class RoomScene implements Scene {
   }
 
   /** Wrogowie trybów bez fal dostają więcej zdrowia za każdego sojusznika; fale rosną w planie. */
-  private baseSpawnModifiers(): StatModifier[] {
+  private baseSpawnModifiers(boss = false): StatModifier[] {
     return [
-      ...threatModifiers(this.run.threatLevel),
+      ...threatModifiers(this.run.threatLevel, boss),
       ...(this.run.modeId
         ? squadHealthModifiers(
             squadOf(this.run).length,
@@ -3560,6 +3560,13 @@ export class RoomScene implements Scene {
           )
         : []),
     ];
+  }
+
+  private applySpawnModifiers(extra: readonly StatModifier[] = []): void {
+    this.manager.setSpawnModifiers(
+      [...this.baseSpawnModifiers(), ...extra],
+      [...this.baseSpawnModifiers(true), ...extra],
+    );
   }
 
   get playerId(): EntityId {
@@ -3626,10 +3633,7 @@ export class RoomScene implements Scene {
     stealth?: StealthSpawn,
     options?: SpawnOptions,
   ): EntityId | null {
-    this.manager.setSpawnModifiers([
-      ...this.baseSpawnModifiers(),
-      ...modifiers,
-    ]);
+    this.applySpawnModifiers(modifiers);
     try {
       const id = this.spawnEnemy(kind, position, stealth, options);
       // Gniazdo roju nie ma własnego zdrowia — mają je dopiero jego kule.
@@ -3644,7 +3648,7 @@ export class RoomScene implements Scene {
       }
       return id;
     } finally {
-      this.manager.setSpawnModifiers(this.baseSpawnModifiers());
+      this.applySpawnModifiers();
     }
   }
 

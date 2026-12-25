@@ -9,6 +9,8 @@ export const threatLevelSchema = z
     name: z.string().min(1),
     /** Przyrost zdrowia wrogów jako ułamek (0.1 = +10%). */
     enemyHealth: nonnegative,
+    /** Przyrost zdrowia bossów; bez pola jak `enemyHealth`. */
+    bossHealth: nonnegative.optional(),
     /** Przyrost obrażeń wrogów jako ułamek (0.1 = +10%). */
     enemyDamage: nonnegative,
     budgetMult: z.number().finite().positive(),
@@ -37,6 +39,7 @@ export const threatSchema = z
       base &&
       (base.level !== 0 ||
         base.enemyHealth !== 0 ||
+        (base.bossHealth ?? 0) !== 0 ||
         base.enemyDamage !== 0 ||
         base.budgetMult !== 1 ||
         base.rewardMult !== 1)
