@@ -3454,3 +3454,22 @@ Zdarzenia: `power_active { power, user, remainingS }` (0 = koniec), `power_coold
 `power_effect { power, user, effect, point, dir?, radiusM? }` (tylko obraz i dźwięk), `power_upgraded { power, level }`.
 `power_denied.reason` zna też `full_health` i `no_space`.
 `Explosion.wallsShield` chroni cele za ścianą; wybuchy broni go nie używają.
+
+## Ostrza żywiołów
+
+`BladeDefinition.element?` zawiera rodzaj żywiołu, kolory `glow` i `core`,
+aplikacje `onHit` oraz parametry `ignite` albo `chain`. Bez tego pola ostrze
+nie przekazuje dodatkowych statusów ani danych efektów.
+
+`BladeDeps.statuses?` to system statusów sceny. Ostrze sprawdza `has` przed
+trafieniem i po udanym zapłonie usuwa wyłącznie `burning`. W tej wersji
+`StatusSystem.remove` jest metodą prywatną. `targets?()` zwraca id wrogów,
+`elementPosition?(id)` daje środek celu (domyślnie `positionOf`),
+a `castWall` sprawdza widoczność każdego przeskoku.
+Bezpośrednie i wtórne trafienia przekazują `DamageInfo.statuses`.
+Wtórne obrażenia mają tagi `#derived` i `#synergy`.
+
+Zapłon emituje `explosion` z punktem, promieniem, właścicielem i tagami ognia.
+`BladeView` opcjonalnie przekazuje `element`, punkt `ignition` i `elementArc`
+w formacie łuku Błyskawicy (`points`, `ageS`, `fork: true`). Łuk zaczyna się
+na trafionym wrogu. Renderer odczytuje jego stan tak jak dla mocy łańcuchowej.

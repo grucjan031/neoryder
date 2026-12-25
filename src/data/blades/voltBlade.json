@@ -1,0 +1,75 @@
+{
+  "id": "voltBlade",
+  "model": "plasma_blade",
+  "combo": [
+    {
+      "damage": 19,
+      "knockback": 1.8,
+      "reach": 2.2,
+      "width": 2.2
+    },
+    {
+      "damage": 19,
+      "knockback": 2.2,
+      "reach": 2.2,
+      "width": 2.2
+    },
+    {
+      "damage": 31,
+      "knockback": 7,
+      "reach": 2.4,
+      "width": 2.6
+    }
+  ],
+  "heavy": {
+    "damage": 66,
+    "knockback": 10,
+    "reach": 2.8,
+    "width": 2.0
+  },
+  "throw": {
+    "damage": 35,
+    "speed": 20,
+    "rangeM": 16,
+    "radiusM": 0.35,
+    "returnSpeed": 26
+  },
+  "dashCut": {
+    "damage": 50,
+    "widthM": 2,
+    "knockback": 7
+  },
+  "blockDamageMult": 0.3,
+  "blockEnergyPerHit": 6,
+  "blockEnergyPerDamage": 0.4,
+  "tags": ["#melee"],
+  "timeScale": 0.88,
+  "element": {
+    "kind": "electric",
+    "glow": "#7f8dff",
+    "core": "#f4f6ff",
+    "onHit": [
+      {
+        "id": "overload",
+        "durationS": 4,
+        "stacks": 1
+      }
+    ],
+    "chain": {
+      "finisher": {
+        "count": 2,
+        "fraction": 0.45
+      },
+      "heavy": {
+        "count": 4,
+        "fraction": 0.6
+      },
+      "dash": {
+        "count": 2,
+        "fraction": 0.45
+      },
+      "falloff": 0.25,
+      "jumpRangeM": 4.5
+    }
+  }
+}

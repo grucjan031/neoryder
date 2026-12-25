@@ -57,11 +57,14 @@ function crescentGeometry(): BufferGeometry {
   return geometry;
 }
 
-function edgeGradient(): DataTexture {
+function edgeGradient(
+  glow = bladeGlow.outer,
+  center = bladeGlow.core,
+): DataTexture {
   const rows = 128;
   const data = new Uint8Array(rows * 4);
-  const cyan = new Color(bladeGlow.outer);
-  const core = new Color(bladeGlow.core);
+  const cyan = new Color(glow);
+  const core = new Color(center);
   const tint = new Color();
   for (let i = 0; i < rows; i++) {
     const v = i / (rows - 1);
@@ -89,7 +92,15 @@ export class SlashWaveFx {
   readonly root = new Group();
   private readonly arc = new Group();
   private readonly geometry = crescentGeometry();
-  private readonly gradient = edgeGradient();
+  private gradient = edgeGradient();
+  setColors(glow = bladeGlow.outer, core = bladeGlow.core) {
+    this.gradient.dispose();
+    this.gradient = edgeGradient(glow, core);
+    this.contrast.material.map = this.gradient;
+    this.contrast.material.color.set(glow);
+    for (const layer of this.layers) layer.material.map = this.gradient;
+    this.impact.material.color.set(glow);
+  }
   private readonly contrast = new Mesh(
     this.geometry,
     new MeshBasicMaterial({

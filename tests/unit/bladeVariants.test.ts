@@ -176,11 +176,13 @@ const stagesOf = (c: World) =>
     .map((e) => (e.payload as GameEvents['melee_swing']).stage);
 
 describe('dane wariantów ostrza', () => {
-  it('ładuje trzy warianty z src/data/blades po id', () => {
+  it('ładuje warianty z src/data/blades po id', () => {
     expect([...bladeDefinitions.keys()].sort()).toEqual([
+      'infernoBlade',
       'plasmaBlade',
       'staffBlade',
       'twinBlades',
+      'voltBlade',
     ]);
     expect(plasmaBladeDefinition.id).toBe('plasmaBlade');
     expect(plasmaBladeDefinition.heavyShape).toBe('arc');
