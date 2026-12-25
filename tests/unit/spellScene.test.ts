@@ -101,24 +101,26 @@ describe('sala prób spelli', () => {
   });
 
   it.each(['fireball', 'barrier', 'grab', 'push', 'gravityWell'])(
-    '%s: pule są widoczne na czas rozgrzewki i znikają w pierwszej klatce gry',
+    '%s: pule czekają na rozgrzewkę ukryte i nie pokazują się w pierwszej klatce gry',
     async (id) => {
       setRenderWarmUp(() => Promise.resolve());
       try {
         const c = await setup(`spell=${id}&level=3&foes=none`);
-        const shown = () => {
-          let count = 0;
+        const samples = () => {
+          const found: Object3D[] = [];
           for (const name of ['spell-fx', 'resonance-waves', 'grab-beam'])
-            c.three.getObjectByName(name)?.traverseVisible((node) => {
-              if ('isMesh' in node) count++;
+            c.three.getObjectByName(name)?.traverse((node) => {
+              if (node.userData.warmUpOnly === true) found.push(node);
             });
-          if (c.three.getObjectByName('barrier-dome')?.parent?.visible) count++;
-          return count;
+          const dome = c.three.getObjectByName('barrier-dome')?.parent;
+          if (dome?.userData.warmUpOnly === true) found.push(dome);
+          return found;
         };
         c.scene.render(1, 0);
-        expect(shown()).toBeGreaterThan(id === 'barrier' ? 0 : 1);
+        expect(samples().length).toBeGreaterThan(0);
+        expect(samples().every((node) => !node.visible)).toBe(true);
         c.run(0.1);
-        expect(shown()).toBe(0);
+        expect(samples().every((node) => !node.visible)).toBe(true);
       } finally {
         setRenderWarmUp(undefined);
       }

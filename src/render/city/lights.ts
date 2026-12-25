@@ -1,12 +1,10 @@
 import {
-  AdditiveBlending,
+  Euler,
   Frustum,
   Group,
   Matrix4,
-  Mesh,
-  PlaneGeometry,
   PointLight,
-  ShaderMaterial,
+  Quaternion,
   Sphere,
   Vector3,
 } from 'three';
@@ -18,12 +16,8 @@ import { sourceFlicker } from './flicker';
 import { getPowerLevel } from '../powerLevel';
 import { getQuality } from '../quality';
 import type { CityLightDef } from '../../world/dressingSchema';
-import {
-  cityColor,
-  cityVertex,
-  disposeCityGroup,
-  radialFragment,
-} from './resources';
+import { GlowQuads } from './glowQuads';
+import { cityColor, disposeCityGroup } from './resources';
 
 interface Candidate {
   index: number;
@@ -151,6 +145,11 @@ export class CityLights {
   private readonly assignments: (number | null)[];
   private readonly baseIntensities: number[];
   private readonly seeds: number[];
+  /** Plamy na podłodze: indeksy świateł, wysokości i jedna siatka instancji. */
+  private readonly spotDefs: readonly number[];
+  private readonly spotY: readonly number[] = [];
+  private readonly spots?: GlowQuads;
+  private spotScale = 0;
   private timeS = 0;
   private disposed = false;
   private readonly selected: number[] = [];
@@ -176,43 +175,44 @@ export class CityLights {
     this.assignments = this.pool.map(() => null);
     this.baseIntensities = this.pool.map(() => 0);
     this.root.add(...this.pool);
-    const geometry = new PlaneGeometry(1, 1);
-    for (const [index, def] of defs.entries()) {
-      const material = new ShaderMaterial({
-        vertexShader: cityVertex,
-        fragmentShader: radialFragment,
-        uniforms: {
-          tint: { value: cityColor(def.color) },
-          opacity: { value: tuning.city.lightSpotOpacity },
-          power: { value: tuning.city.lightSpotPower },
-        },
-        transparent: true,
-        blending: AdditiveBlending,
-        depthTest: true,
-        depthWrite: false,
-        toneMapped: false,
-      });
-      material.userData.bloom = false;
-      const spot = new Mesh(geometry, material);
-      spot.visible = def.groundGlow !== false;
-      spot.rotation.x = -Math.PI / 2;
-      spot.position.set(
-        def.position.x,
-        (def.floorY ??
-          (typeof floorY === 'number' ? floorY : (floorY[index] ?? 0))) +
-          tuning.city.surfaceOffsetM,
-        def.position.z,
+    this.spotDefs = defs.flatMap((def, i) =>
+      def.groundGlow === false ? [] : [i],
+    );
+    if (!this.spotDefs.length) return;
+    this.spotY = this.spotDefs.map(
+      (i) =>
+        (defs[i]!.floorY ??
+          (typeof floorY === 'number' ? floorY : (floorY[i] ?? 0))) +
+        tuning.city.surfaceOffsetM,
+    );
+    this.spots = new GlowQuads(
+      'city-light-spots',
+      this.spotDefs.map((i) => cityColor(defs[i]!.color)),
+    );
+    this.placeSpots();
+    this.spotDefs.forEach((_, at) =>
+      this.spots!.setOpacity(at, tuning.city.lightSpotOpacity),
+    );
+    this.spots.setProfile(tuning.city.lightSpotPower);
+    this.root.add(this.spots);
+  }
+
+  private placeSpots(): void {
+    this.spotScale = tuning.city.lightSpotScale;
+    const matrix = new Matrix4();
+    const flat = new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0));
+    this.spotDefs.forEach((i, at) => {
+      const { position, range } = this.defs[i]!;
+      const size = range * 2 * this.spotScale;
+      this.spots!.place(
+        at,
+        matrix.compose(
+          new Vector3(position.x, this.spotY[at], position.z),
+          flat,
+          new Vector3(size, size, 1),
+        ),
       );
-      spot.userData.noOutline = true;
-      spot.renderOrder = tuning.city.glowRenderOrder;
-      spot.scale.set(
-        def.range * 2 * tuning.city.lightSpotScale,
-        def.range * 2 * tuning.city.lightSpotScale,
-        1,
-      );
-      this.root.add(spot);
-    }
-    if (!defs.length) geometry.dispose();
+    });
   }
 
   update(_dtWorldS: number, dtRealS: number, camera: Camera): void {
@@ -308,26 +308,21 @@ export class CityLights {
           flashes,
         );
     });
-    this.root.children.forEach((object, i) => {
-      if (!(object instanceof Mesh) || !object.visible) return;
-      object.material.uniforms.power.value = tuning.city.lightSpotPower;
-      const def = this.defs[i - this.pool.length];
-      if (def) {
-        object.material.uniforms.opacity.value =
-          tuning.city.lightSpotOpacity *
+    if (!this.spots) return;
+    if (this.spotScale !== tuning.city.lightSpotScale) this.placeSpots();
+    this.spots.setProfile(tuning.city.lightSpotPower);
+    for (let at = 0; at < this.spotDefs.length; at++) {
+      const index = this.spotDefs[at]!;
+      const def = this.defs[index]!;
+      this.spots.setOpacity(
+        at,
+        tuning.city.lightSpotOpacity *
           (blackoutLightScale.get(def) ?? 1) *
           (mechanismLightScale.get(def) ?? 1) *
           power *
-          sourceFlicker(
-            def.flicker,
-            this.timeS,
-            this.seeds[i - this.pool.length]!,
-            flashes,
-          );
-        const size = def.range * 2 * tuning.city.lightSpotScale;
-        object.scale.set(size, size, 1);
-      }
-    });
+          sourceFlicker(def.flicker, this.timeS, this.seeds[index]!, flashes),
+      );
+    }
   }
 
   dispose(): void {

@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
+  Bone,
   BoxGeometry,
   Color,
   Group,
@@ -8,6 +9,9 @@ import {
   MeshNormalMaterial,
   PerspectiveCamera,
   Scene,
+  ShaderMaterial,
+  Skeleton,
+  SkinnedMesh,
   Vector2,
 } from 'three';
 import type { Object3D, WebGLRenderer, WebGLRenderTarget } from 'three';
@@ -17,8 +21,17 @@ import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { createRenderPipeline } from '../../src/render/outline';
+import { PostFxPass } from '../../src/render/postFx';
 import { applyQuality } from '../../src/render/quality';
-import { setRenderWarmUp, warmUpRender } from '../../src/render/renderWarmUp';
+import {
+  renderWarmingUp,
+  setRenderWarmUp,
+  warmUpRender,
+} from '../../src/render/renderWarmUp';
+import {
+  texturesSettled,
+  trackTexture,
+} from '../../src/render/surfaceTextures';
 import * as staticBatch from '../../src/render/staticBatch';
 import { RoomScene } from '../../src/scenes/roomScene';
 import { roomDefinitions } from '../../src/world/rooms';
@@ -119,6 +132,30 @@ it('warmUp kompiluje materiały każdego przebiegu, a dopiero potem rysuje pełn
   }
 });
 
+it('warmUp kompiluje także impulsy ekranu, ale ich nie rysuje', async () => {
+  const compiled: string[] = [];
+  const f = fixture(async (target) => {
+    target.traverse((object) => {
+      if (object instanceof Mesh && object.material instanceof ShaderMaterial)
+        compiled.push(object.material.fragmentShader);
+    });
+  });
+  const drawn = vi.spyOn(PostFxPass.prototype, 'render');
+  try {
+    await f.pipeline.warmUp(sceneWithMeshes().scene, new PerspectiveCamera());
+    expect(compiled.filter((s) => s.includes('damageAberration'))).toHaveLength(
+      1,
+    );
+    expect(compiled.filter((s) => s.includes('vignetteSoftness'))).toHaveLength(
+      2,
+    );
+    expect(drawn).toHaveBeenCalledTimes(1);
+  } finally {
+    drawn.mockRestore();
+    f.pipeline.dispose();
+  }
+});
+
 it('warmUp przywraca renderer.render i flagi także po błędzie, a bez compileAsync tylko rysuje', async () => {
   const f = fixture();
   const draw = f.renderer.render;
@@ -206,3 +243,67 @@ it('ciężkie kroki areny (scalanie statyki, nawigacja) kończą się w init(), 
     scene.dispose();
   }
 }, 60_000);
+
+it('próbki warmUpOnly są widoczne tylko podczas rozgrzewki i nie zostawiają szkieletów na karcie', async () => {
+  const f = fixture();
+  const { scene, meshes } = sceneWithMeshes();
+  const sample = new Group();
+  sample.visible = false;
+  sample.userData.warmUpOnly = true;
+  const skin = new SkinnedMesh(new BoxGeometry(), new MeshBasicMaterial());
+  const bone = new Bone();
+  skin.add(bone);
+  skin.bind(new Skeleton([bone]));
+  const release = vi.spyOn(skin.skeleton, 'dispose');
+  sample.add(skin);
+  scene.add(sample);
+  const shown: boolean[] = [];
+  const worldLayers: number[] = [];
+  f.renderer.render.mockImplementation(() => {
+    shown.push(sample.visible);
+    worldLayers.push(meshes[0]!.layers.mask);
+  });
+  try {
+    await f.pipeline.warmUp(scene, new PerspectiveCamera());
+    // Najpierw scena bez próbek (sondy wody i luster robią wtedy zdjęcie), potem same próbki.
+    expect(shown[0]).toBe(false);
+    expect(shown.at(-1)).toBe(true);
+    expect(worldLayers.at(-1)).toBe(0);
+    expect(meshes.map((mesh) => mesh.layers.mask)).toEqual([1, 1]);
+    expect(sample.visible).toBe(false);
+    expect(release).toHaveBeenCalled();
+  } finally {
+    f.pipeline.dispose();
+  }
+});
+
+it('rozgrzewka czeka na tekstury w drodze, zanim narysuje scenę', async () => {
+  const f = fixture();
+  const { scene } = sceneWithMeshes();
+  let arrive = (): void => undefined;
+  trackTexture(new Promise((resolve) => (arrive = resolve)));
+  const warm = f.pipeline.warmUp(scene, new PerspectiveCamera());
+  try {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(f.renderer.render).not.toHaveBeenCalled();
+    arrive();
+    await warm;
+    expect(f.renderer.render).toHaveBeenCalled();
+    await texturesSettled();
+  } finally {
+    arrive();
+    f.pipeline.dispose();
+  }
+});
+
+it('renderWarmingUp obejmuje dokładnie czas rozgrzewki, także po błędzie', async () => {
+  let during = false;
+  setRenderWarmUp(async () => {
+    during = renderWarmingUp();
+    throw new Error('test');
+  });
+  expect(renderWarmingUp()).toBe(false);
+  await expect(warmUpRender()).rejects.toThrow('test');
+  expect(during).toBe(true);
+  expect(renderWarmingUp()).toBe(false);
+});

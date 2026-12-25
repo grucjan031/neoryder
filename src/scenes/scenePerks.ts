@@ -70,6 +70,11 @@ export class ScenePerks extends PerkSystem {
     this.prepare();
   }
 
+  /** Pule efektów do rozgrzewki shaderów (`WarmShow`). */
+  get fxRoot(): Group {
+    return this.fx.root;
+  }
+
   override attach(): void {
     super.attach();
     this.prepare?.();

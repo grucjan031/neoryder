@@ -153,6 +153,15 @@ export class LightningRenderer {
     this.root.add(this.waves.root);
   }
 
+  /** Moc z łukami: pierwszy łuk i błysk trafienia powstają od razu, żeby objęła je rozgrzewka shaderów. */
+  prepare(powers: readonly PowerOrSource[]): void {
+    if (!powers.some(isSource)) return;
+    this.acquireSlot(0);
+    this.usedImpacts = 0;
+    this.acquireImpact();
+    this.usedImpacts = 0;
+  }
+
   /** Zegar fal Rezonansu: czas klatki (s). */
   advance(frameDt: number): void {
     this.waves.advance(frameDt);

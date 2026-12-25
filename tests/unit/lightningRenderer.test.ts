@@ -198,6 +198,17 @@ describe('LightningRenderer', () => {
     expect(visible(named('lightning-core'))).toHaveLength(2);
   });
 
+  it('prepare buduje jeden ukryty łuk i błysk tylko dla mocy z łukami', () => {
+    const { renderer, named } = setup();
+    renderer.prepare([null]);
+    expect(named('lightning-glow')).toHaveLength(0);
+    renderer.prepare([source([])]);
+    for (const name of ['lightning-glow', 'lightning-core', 'lightning-impact'])
+      expect(named(name).map((mesh) => mesh.visible)).toEqual([false]);
+    renderer.render(source([arc(0.05)]));
+    expect(named('lightning-glow')).toHaveLength(1);
+  });
+
   it('dispose zwalnia geometrie i materiały oraz odpina root od rodzica', () => {
     const { renderer, parent, named } = setup();
     renderer.render(source([arc(0.05)]));

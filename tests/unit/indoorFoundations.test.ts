@@ -25,6 +25,7 @@ import {
   blockMaterialSchema,
   decalSchema,
 } from '../../src/world/dressingSchema';
+import { GlowQuads } from '../../src/render/city/glowQuads';
 import { roomSchema } from '../../src/world/roomSchema';
 
 const room = testRoomById('indoorTest')!;
@@ -196,7 +197,9 @@ describe('fundamenty wnętrz', () => {
       dressing.render(0, new PerspectiveCamera());
       const cones: InstancedMesh[] = [];
       root.traverse((o) => {
-        if (o instanceof InstancedMesh) cones.push(o);
+        // Obok stożków jest siatka plam światła.
+        if (o instanceof InstancedMesh && !(o instanceof GlowQuads))
+          cones.push(o);
       });
       expect(cones).toHaveLength(1);
       expect(cones[0]!.instanceMatrix.array[5]).toBeCloseTo(

@@ -790,6 +790,8 @@ export class SimulationVoid {
         mesh.frustumCulled = false;
         this.root.add(mesh);
       }
+      // Kolory instancji są częścią programu: od początku, żeby skompilowała go rozgrzewka.
+      this.riserWarn.setColorAt(0, new Color());
       this.riserWarn.userData.noOutline = true;
     }
     if (opts.columns?.length) {

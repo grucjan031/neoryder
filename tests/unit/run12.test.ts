@@ -113,19 +113,21 @@ it('widok ekipy ładuje rzeczywisty rig oraz wszystkie zamówione części stroj
         await view.load();
         const parts: string[] = [];
         view.root.traverseVisible((node) => {
-          if (node instanceof Mesh) parts.push(node.name);
+          // Złączone ciało nosi nazwy wszystkich swoich części.
+          if (node instanceof Mesh) parts.push(...node.name.split(' '));
         });
         for (const part of def.clothingVariants[0]!.parts)
           expect(
             parts.some((name) => inOutfit(name, [part])),
             id + ' / ' + part,
           ).toBe(true);
-        expect(view.root.getObjectByName('civ_skin')).toBeInstanceOf(
-          SkinnedMesh,
-        );
-        expect(view.root.getObjectByName('tv_face')?.parent?.name).toBe(
-          'DEF-head',
-        );
+        const skins: SkinnedMesh[] = [];
+        view.root.traverse((node) => {
+          if (node instanceof SkinnedMesh) skins.push(node);
+        });
+        expect(skins).toHaveLength(1);
+        expect(parts).toContain('civ_skin');
+        expect(parts).toContain('tv_face');
         expect(parts.some((name) => inOutfit(name, ['top_coat']))).toBe(false);
       } finally {
         view.dispose();

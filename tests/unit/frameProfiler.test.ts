@@ -299,6 +299,7 @@ function pipelineFixture() {
     },
     getClearColor: (out: Color) => out.copy(clearColor),
     getClearAlpha: () => 1,
+    setOpaqueSort: () => undefined,
     setClearColor: (color: Color | number) => clearColor.set(color),
     render: vi.fn(() => {
       advance(1);

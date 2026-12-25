@@ -62,7 +62,7 @@ export function compare(a, b, threshold) {
   };
 }
 
-function controlledFrames() {
+export function controlledFrames() {
   localStorage.setItem(
     'neoryder.settings',
     JSON.stringify({ quality: 'medium' }),

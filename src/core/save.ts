@@ -850,6 +850,8 @@ export interface Settings {
   minimap: MinimapSettings;
   seenMissionHints: Record<string, string[]>;
   quality: 'low' | 'medium' | 'high';
+  /** Mniej pikseli obrazu 3D, gdy gra nie trzyma 60 kl./s; interfejs zostaje w pełnej rozdzielczości. */
+  autoResolution?: boolean;
   bindings: import('./input').BindingOverrides;
   gamepad: GamepadSettings;
 }
@@ -921,6 +923,7 @@ export const settingsSchema = z.object({
   minimap: minimapSettingsSchema.catch(defaultMinimap),
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
+  autoResolution: z.boolean().catch(true),
   gamepad: gamepadSettingsSchema,
   bindings: z
     .record(z.string(), z.unknown())
@@ -955,6 +958,7 @@ export const defaultSettings = (): Settings => ({
   minimap: defaultMinimap(),
   seenMissionHints: {},
   quality: 'medium',
+  autoResolution: true,
   bindings: {},
   gamepad: defaultGamepadSettings(),
 });

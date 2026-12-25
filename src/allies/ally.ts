@@ -28,6 +28,7 @@ export type AllyReviveSource = 'player' | 'checkpoint' | 'debug' | 'injector';
 export interface AllyNavigation {
   next(from: Vec3, to: Vec3): Vec3;
   path(from: Vec3, to: Vec3): Vec3[];
+  reachable?(from: Vec3, to: Vec3): boolean;
 }
 
 /** Żywy wróg: stopy, wysokość środka sylwetki i to, czy ostatnio atakował gracza. */

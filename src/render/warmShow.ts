@@ -2,9 +2,9 @@ import type { Object3D } from 'three';
 import { renderWarmUpActive } from './renderWarmUp';
 
 /**
- * Pokazuje ukryte pule efektów na czas rozgrzewki. Maska bloomu i przebieg normalnych kompilują
- * tylko widoczne obiekty, więc bez tego pierwszy rzut spella zacinał klatkę na 0,3 s.
- * Obraz zasłania ekran ładowania; `hide` woła pierwsza klatka gry.
+ * Zgłasza ukryte pule efektów do rozgrzewki (`userData.warmUpOnly`): potok pokazuje je na jeden
+ * przebieg za ekranem ładowania, więc pierwszy rzut spella nie zacina klatki na 0,3 s.
+ * Do pierwszej klatki gry (`hide`) widok nie rusza swoich pul.
  */
 export class WarmShow {
   private readonly shown: Object3D[] = [];
@@ -17,13 +17,12 @@ export class WarmShow {
     if (!renderWarmUpActive()) return;
     root.traverse((object) => {
       if (object.visible) return;
-      object.visible = true;
+      object.userData.warmUpOnly = true;
       this.shown.push(object);
     });
   }
 
   hide(): void {
-    for (const object of this.shown) object.visible = false;
     this.shown.length = 0;
   }
 }

@@ -7,7 +7,7 @@ import {
   Scene,
 } from 'three';
 import {
-  foliageHidden,
+  hasFoliage,
   hideNoOutline,
   skipsOutline,
 } from '../../src/render/noOutline';
@@ -51,11 +51,10 @@ describe('noOutline', () => {
     (leaf.material as MeshBasicMaterial).userData.foliage = true;
     const scene = new Scene();
     scene.add(leaf, mesh({}));
+    expect(hasFoliage(scene.children)).toBe(true);
     const restore = hideNoOutline(scene);
     expect(leaf.visible).toBe(false);
-    expect(foliageHidden()).toBe(true);
     restore();
     expect(leaf.visible).toBe(true);
-    expect(foliageHidden()).toBe(false);
   });
 });

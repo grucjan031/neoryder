@@ -36,6 +36,12 @@ export class ElevatorRoutes {
           this.landings.push({ def, stop, position, cell });
       });
   }
+  /** Komórki przystanków, osobna lista dla każdej windy. */
+  stopCells(): number[][] {
+    return [...new Set(this.landings.map(({ def }) => def))].map((def) =>
+      this.landings.filter((l) => l.def === def).map(({ cell }) => cell),
+    );
+  }
   rides(start: Vec3, goal: Vec3): ElevatorEdge[] {
     const origin = this.locate(start),
       target = this.locate(goal);

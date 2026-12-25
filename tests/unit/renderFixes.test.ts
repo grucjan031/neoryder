@@ -44,6 +44,7 @@ function maskRenderer(onRender: () => void) {
   return {
     getClearColor: (out: Color) => out.copy(clear),
     getClearAlpha: () => 1,
+    setOpaqueSort: vi.fn(),
     setClearColor: () => undefined,
     setRenderTarget: () => undefined,
     getRenderTarget: () => null,

@@ -14,7 +14,7 @@ import {
   ShaderMaterial,
   Vector3,
 } from 'three';
-import type { Camera } from 'three';
+import type { Camera, Color } from 'three';
 import { Rng } from '../../core/rng';
 import { loadSettings } from '../../core/save';
 import { sourceFlicker } from './flicker';
@@ -30,8 +30,8 @@ import {
   cityColor,
   cityVertex,
   disposeCityGroup,
-  signGlowFragment,
 } from './resources';
+import { GlowQuads } from './glowQuads';
 import type { TextureLoad } from './resources';
 
 const fragment = /* glsl */ `
@@ -89,11 +89,8 @@ export function signGlowColor(
 
 interface SignState {
   material: ShaderMaterial;
-  glow: ShaderMaterial;
+  def: SignDef;
   glowBase: number;
-  halo: Mesh;
-  width: number;
-  height: number;
   flicker: number;
   pattern: FlickerDef | undefined;
   seed: number;
@@ -109,6 +106,9 @@ export class SignRenderer {
   readonly root = new Group();
   private readonly textures: CityTextures;
   private readonly signs: SignState[] = [];
+  /** Poświaty wszystkich napisów w jednej siatce, w kolejności `signs`. */
+  private readonly halos?: GlowQuads;
+  private haloScale = 0;
   private disposed = false;
 
   constructor(
@@ -121,6 +121,7 @@ export class SignRenderer {
     const rng = new Rng(seed);
     // Ramki neonów są statyczne i mają wspólny materiał: jedna siatka instancji zamiast ramki na szyld.
     const frames: Matrix4[] = [];
+    const glowColors: Color[] = [];
     defs.forEach((def, i) => {
       const group = new Group();
       group.position.copy(def.position);
@@ -164,41 +165,11 @@ export class SignRenderer {
       plane.renderOrder = tuning.city.glowRenderOrder;
       plane.position.z = tuning.city.surfaceOffsetM;
       group.add(plane);
-      const glow = new ShaderMaterial({
-        vertexShader: cityVertex,
-        fragmentShader: signGlowFragment,
-        uniforms: {
-          tint: {
-            value: cityColor(
-              signGlowColor(def, lights, tuning.city.signGlowLightRangeM),
-            ),
-          },
-          opacity: { value: 0 },
-          power: { value: tuning.city.signGlowPower },
-          edgeFade: { value: tuning.city.signGlowEdgeFade },
-        },
-        transparent: true,
-        blending: AdditiveBlending,
-        depthTest: true,
-        depthWrite: false,
-        toneMapped: false,
-      });
-      glow.userData.bloom = false;
-      const halo = new Mesh(new PlaneGeometry(1, 1), glow);
-      halo.userData.noOutline = true;
-      halo.renderOrder = tuning.city.glowRenderOrder;
-      halo.position.z = tuning.city.surfaceOffsetM;
-      const glowScale = Math.min(
-        tuning.city.signGlowScale,
-        tuning.city.signGlowMaxScale,
+      glowColors.push(
+        cityColor(signGlowColor(def, lights, tuning.city.signGlowLightRangeM)),
       );
-      halo.scale.set(def.size.w * glowScale, def.size.h * glowScale, 1);
-      group.add(halo);
       const state: SignState = {
-        glow,
-        halo,
-        width: def.size.w,
-        height: def.size.h,
+        def,
         glowBase: def.kind === 'holo' ? tuning.city.signGlowHoloFactor : 1,
         material,
         flicker: typeof def.flicker === 'number' ? def.flicker : 0,
@@ -251,6 +222,11 @@ export class SignRenderer {
       this.signs.push(state);
       this.root.add(group);
     });
+    if (defs.length) {
+      this.halos = new GlowQuads('sign-halos', glowColors);
+      this.placeHalos();
+      this.root.add(this.halos);
+    }
     if (frames.length) {
       const material = new MeshBasicMaterial({ color: '#111824' });
       material.userData.bloom = false;
@@ -268,6 +244,27 @@ export class SignRenderer {
     }
   }
 
+  private placeHalos(): void {
+    this.haloScale = Math.min(
+      tuning.city.signGlowScale,
+      tuning.city.signGlowMaxScale,
+    );
+    const matrix = new Matrix4();
+    const rotation = new Quaternion();
+    const up = new Vector3(0, 1, 0);
+    const position = new Vector3();
+    const scale = new Vector3();
+    for (const [i, { def }] of this.signs.entries()) {
+      rotation.setFromAxisAngle(up, def.yaw);
+      position
+        .set(0, 0, tuning.city.surfaceOffsetM)
+        .applyQuaternion(rotation)
+        .add(def.position);
+      scale.set(def.size.w * this.haloScale, def.size.h * this.haloScale, 1);
+      this.halos!.place(i, matrix.compose(position, rotation, scale));
+    }
+  }
+
   update(_dtWorldS: number, dtRealS: number, _camera: Camera): void {
     void _camera;
     if (this.disposed) return;
@@ -275,7 +272,10 @@ export class SignRenderer {
     const t = tuning.city;
     const flashes = loadSettings().flashes;
     const power = getPowerLevel();
-    for (const sign of this.signs) {
+    this.halos?.setProfile(t.signGlowPower, t.signGlowEdgeFade);
+    if (this.haloScale !== Math.min(t.signGlowScale, t.signGlowMaxScale))
+      this.placeHalos();
+    for (const [i, sign] of this.signs.entries()) {
       sign.time += dt;
       sign.outage = Math.max(0, sign.outage - dt);
       sign.partial = Math.max(0, sign.partial - dt);
@@ -323,13 +323,10 @@ export class SignRenderer {
       u.scanHz!.value = t.holoScanHz;
       u.glitchUv!.value = t.holoGlitchUv;
       u.opacity!.value = u.holo!.value ? t.holoOpacity : 1;
-      const glow = sign.glow.uniforms;
-      glow.opacity!.value =
-        t.signGlowOpacity * sign.glowBase * Math.min(1.25, brightness);
-      glow.power!.value = t.signGlowPower;
-      glow.edgeFade!.value = t.signGlowEdgeFade;
-      const glowScale = Math.min(t.signGlowScale, t.signGlowMaxScale);
-      sign.halo.scale.set(sign.width * glowScale, sign.height * glowScale, 1);
+      this.halos!.setOpacity(
+        i,
+        t.signGlowOpacity * sign.glowBase * Math.min(1.25, brightness),
+      );
       if (sign.projector)
         sign.projector.material.opacity = t.holoProjectorOpacity * brightness;
     }

@@ -86,6 +86,9 @@ import { machineMoves } from '../enemies/machineMoves';
 import { reachMoves } from '../enemies/reachQuery';
 import { zoneMoves } from '../enemies/zoneQuery';
 import { EnemyManager } from '../enemies/manager';
+import { enemyWarmUp } from '../enemies/enemyWarmUp';
+import { renderWarmUpActive } from '../render/renderWarmUp';
+import { WarmShow } from '../render/warmShow';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
@@ -870,6 +873,13 @@ export class Arena implements Scene {
       this.spellFx.load(this.powers.all),
     ]);
     if (this.powers.barrier) this.barrierView.prepare();
+    this.lightningView.prepare(this.powers.all);
+    if (this.loadModels && renderWarmUpActive())
+      this.root.add(
+        await enemyWarmUp(
+          waves.waves.flatMap((w) => w.groups.map((g) => g.enemy)),
+        ),
+      );
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -989,6 +999,12 @@ export class Arena implements Scene {
     if (choosing) this.enterBuildSelect();
     else if (!this.peaceful) this.director.start();
     this.render(1, 0);
+    for (const fx of [
+      this.perks.fxRoot,
+      this.lightningView.root,
+      this.debrisView.root,
+    ])
+      new WarmShow().show(fx);
   }
 
   /** Tagi synergii: ekwipunek, implanty trybu bez końca i talenty z mety. */

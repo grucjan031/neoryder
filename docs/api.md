@@ -897,6 +897,13 @@ export function setRenderWarmUp(value: RenderWarmUp | undefined): void; // tylko
 /** Pusta bez zarejestrowanego renderera; limit `tuning.ui.renderWarmUpTimeoutMs`. Woła main.ts po `scene.init()`
  *  oraz scena z własnym ekranem ładowania (RunScene po `room.init()`), przed zdjęciem ekranu. */
 export function warmUpRender(timeoutMs?: number): Promise<void>;
+/** Trwa rozgrzewka: `main.ts` nie rysuje wtedy zwykłych klatek. */
+export function renderWarmingUp(): boolean;
+// src/render/surfaceTextures.ts — każde pobieranie tekstury zgłasza się tu, rozgrzewka na nie czeka
+export function trackTexture(loading: Promise<void>): void;
+export function texturesSettled(): Promise<void>;
+/** Po pokoju: zwalnia tekstury z karty, obrazy zostają. */
+export function releaseTextureMemory(): void;
 // src/render/outline.ts: StylePipeline.warmUp(scene, camera, cancelled?) — implementacja rozgrzewki.
 
 // src/render/viewmodelLayer.ts — wspólny przebieg koloru, normalnych i maski bloomu.
@@ -2939,6 +2946,8 @@ snapshots(): AllySnapshot[];                forEachPose(cb): void;    registerCo
 ### RoomScene
 
 - `RoomSceneOptions.allies?: LevelAlly[]`; bez niego scena czyta `allies` z układu.
+- `RoomSceneOptions.expectedEnemies?: readonly string[]` podaje wrogów spoza fal pokoju (spotkania misji),
+  żeby rozgrzewka objęła ich modele.
 - `addAlly(id, spawn)`, `allyDependencyDone(kind, id)`, `restoreAllies(position?)`, `allySnapshots()`.
 - `resetLevelCombat` stawia drużynę przy checkpoincie; `wave_cleared` przywraca ewakuowanych.
 - Zapytania: `allies`, `allyKills`, `squadOrder`. Komendy: `ally spawn|down|revive|hold|follow|cover|focus <enemyId lub nearest>|move <x> <z>|status`.
@@ -2978,6 +2987,8 @@ Scena debug `?scene=map-audit&map=<id>&debug=1` udostępnia przez `__neoryder.qu
 ## Fundamenty wnętrz runu
 
 `ArenaNavigation.path(start, goal)` dostarcza trasę po gruncie lub powierzchniach `walkable`.
+`reachable(start, goal)` odpowiada tak samo jak `path(...).length > 0`, ale z raz policzonych spójnych
+obszarów, więc nadaje się do sprawdzania wielu celów w jednym kroku (wybór kryjówki cywila).
 Pokój z `arena` przekazuje reżyserowi fal opcjonalne `WaveDirectorDeps.selectSpawn(points, minDistance, rng)`.
 Przy niepustej liście reżyser zawsze wybiera punkt w tym samym wywołaniu. Selektor pokoju preferuje osłonę i długość trasy, a w ostateczności losuje według odległości poziomej. Pusta lista daje `null`.
 Pokój ustawia opcjonalne `Enemy.routeToPlayer` w zwykłym starciu z nawigacją, aby wróg kontynuował marsz do pośredniego węzła (`moveGoalFinal === false`) także po wykryciu celu. W pokojach bez nawigacji pole pozostaje nieustawione.

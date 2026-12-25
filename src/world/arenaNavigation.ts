@@ -153,6 +153,13 @@ export class ArenaNavigation {
     return result;
   }
 
+  /** Czy istnieje trasa; tańsze od `path`, gdy sprawdza się wiele celów naraz. */
+  reachable(start: Vec3, goal: Vec3): boolean {
+    return this.surface
+      ? this.surface.reachable(start, goal)
+      : this.path(start, goal).length > 0;
+  }
+
   elevatorRoute(start: Vec3, goal: Vec3) {
     return this.surface?.elevatorRoutes?.rides(start, goal) ?? [];
   }
