@@ -35,7 +35,7 @@ const EXACT_GRIDS = [
 const FINE_GRIDS = {
   run30_fountain: 15,
   run31_core: 5,
-  run31_kerb: 8,
+  run31_kerb: 4,
   run31_roof: 8,
   run31_basin: 15,
   run31_ring_a: 10,

@@ -1224,6 +1224,12 @@ function social(k, m) {
   m.against('social', 'e', -9.9, 'kz_vending');
   m.put('kz_billiard', -20.2, -1, 0.05, y);
   m.put('kz_net_arcade', -16.9, 1.2, -Q, y);
+  // Środek sali: dywan pod kanapami, stół stołówkowy, zieleń i wózek z kawą.
+  k.deco('kz_rug', -24.9, y, -0.9, 0);
+  m.put('res_lounge_armchair', -22.9, -1.4, -Q - 0.3, y);
+  m.put('brk_mess_table', -24.4, -5.2, 0.06, y);
+  m.put('res_ficus_planter', -21.2, -4.5, 0.3, y);
+  m.put('run31_cart', -18.6, -5.6, 0.5, y);
   m.put('off_office_planter', -17.4, -1.4, Q, y);
   m.art('social', 'e', -0.8, 2, 'run31_board', 2.6, 1.3, { frame: STEEL });
   m.art('social', 'w', -4.6, 2, 'run31_employee', 1.05, 1.4);
@@ -1302,6 +1308,11 @@ function cables(k, m) {
   at('run31_battery', -18.8, 1.3, PI);
   at('run31_crate', -16.4, -12.6, 0.1);
   at('run31_crate', -14.8, -12.4, -0.2);
+  at('run31_ups', -22.6, -13.4, 0);
+  at('run31_ups', -21.3, -13.4, 0);
+  at('run31_cart', -20.9, -9.4, 0.7);
+  at('run31_crate', -24.4, -10.4, 0.5);
+  at('run31_rack_dead', -15.6, -9.8, 0.35);
   at('run31_tapes', -9, -12.9, 0);
   at('run31_tapes', -10.3, -12.9, 0);
   for (const x of [-25, -22, -19, -16, -13, -10])

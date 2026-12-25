@@ -201,12 +201,12 @@
       "rule": "overlap"
     },
     {
-      "path": "decor[621]",
+      "path": "decor[626]",
       "reason": "niecka to pierścień, rdzeń stoi w jej pustym środku",
       "rule": "overlap"
     },
     {
-      "path": "decor[621]",
+      "path": "decor[626]",
       "reason": "niecka to pierścień, rdzeń stoi w jej pustym środku",
       "rule": "modelInModel"
     }
@@ -27257,6 +27257,90 @@
       "bullets": false,
       "material": "metal",
       "position": {
+        "x": -22.9,
+        "y": 4.51,
+        "z": -1.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.8707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.12,
+        "y": 1.02,
+        "z": 1.08
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -24.4,
+        "y": 4.44,
+        "z": -5.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.06,
+        "z": 0
+      },
+      "size": {
+        "x": 3.04,
+        "y": 0.88,
+        "z": 1.88
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -21.2,
+        "y": 4.95,
+        "z": -4.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.3,
+        "z": 0
+      },
+      "size": {
+        "x": 1.25,
+        "y": 1.9,
+        "z": 1.25
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -18.56564828453665,
+        "y": 4.6175,
+        "z": -5.609080729305776
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      },
+      "size": {
+        "x": 1.009,
+        "y": 1.235,
+        "z": 0.611
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
         "x": -17.4,
         "y": 4.725,
         "z": -1.4
@@ -28130,6 +28214,101 @@
         "x": 1.31,
         "y": 1.11,
         "z": 0.91
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -22.6,
+        "y": -3.3600000000000003,
+        "z": -13.35
+      },
+      "size": {
+        "x": 1.2,
+        "y": 2.08,
+        "z": 0.98
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -21.3,
+        "y": -3.3600000000000003,
+        "z": -13.35
+      },
+      "size": {
+        "x": 1.2,
+        "y": 2.08,
+        "z": 0.98
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -20.868137094197166,
+        "y": -3.7825,
+        "z": -9.415724351617783
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7,
+        "z": 0
+      },
+      "size": {
+        "x": 1.009,
+        "y": 1.235,
+        "z": 0.611
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -24.4,
+        "y": -3.845,
+        "z": -10.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      },
+      "size": {
+        "x": 1.31,
+        "y": 1.11,
+        "z": 0.91
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -15.585210733924654,
+        "y": -3.3000000000000003,
+        "z": -9.758026465374565
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.35,
+        "z": 0
+      },
+      "size": {
+        "x": 1.295,
+        "y": 2.2,
+        "z": 1.221
       },
       "visible": false,
       "walkable": false
@@ -37354,6 +37533,51 @@
       "yaw": -1.5707963267948966
     },
     {
+      "model": "kz_rug",
+      "position": {
+        "x": -24.9,
+        "y": 4,
+        "z": -0.9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "res_lounge_armchair",
+      "position": {
+        "x": -22.9,
+        "y": 4,
+        "z": -1.4
+      },
+      "yaw": -1.8707963267948966
+    },
+    {
+      "model": "brk_mess_table",
+      "position": {
+        "x": -24.4,
+        "y": 4,
+        "z": -5.2
+      },
+      "yaw": 0.06
+    },
+    {
+      "model": "res_ficus_planter",
+      "position": {
+        "x": -21.2,
+        "y": 4,
+        "z": -4.5
+      },
+      "yaw": 0.3
+    },
+    {
+      "model": "run31_cart",
+      "position": {
+        "x": -18.6,
+        "y": 4,
+        "z": -5.6
+      },
+      "yaw": 0.5
+    },
+    {
       "model": "off_office_planter",
       "position": {
         "x": -17.4,
@@ -37561,6 +37785,51 @@
         "z": -12.4
       },
       "yaw": -0.2
+    },
+    {
+      "model": "run31_ups",
+      "position": {
+        "x": -22.6,
+        "y": -4.4,
+        "z": -13.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run31_ups",
+      "position": {
+        "x": -21.3,
+        "y": -4.4,
+        "z": -13.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "run31_cart",
+      "position": {
+        "x": -20.9,
+        "y": -4.4,
+        "z": -9.4
+      },
+      "yaw": 0.7
+    },
+    {
+      "model": "run31_crate",
+      "position": {
+        "x": -24.4,
+        "y": -4.4,
+        "z": -10.4
+      },
+      "yaw": 0.5
+    },
+    {
+      "model": "run31_rack_dead",
+      "position": {
+        "x": -15.6,
+        "y": -4.4,
+        "z": -9.8
+      },
+      "yaw": 0.35
     },
     {
       "model": "run31_tapes",
