@@ -1306,6 +1306,9 @@ Poświaty (`glow`) dzielą jeden materiał na kształt, a barwę i siłę mają 
 
 Pokój w głębi ma `parent` (sale Dolnej → Dolna → Kuźnia), a `links` opisuje drugie drzwi: Dolna i schody kurierów łączą się z Kuźnią
 i ze śluzą, więc z góry widać ją przez bramę i okna, a z dołu nie rysuje się hala z peronami (`hubHallVisible`).
+`inner` to drugi próg na drodze w głąb: Kuźnia ma nim koniec śluzy, więc z peronów Dolna rysuje się tylko wtedy, gdy promień
+przechodzi przez oba otwory. Neony, okładziny i naklejki przypisuje do pomieszczeń `HubRoomView.trackLoose`; siatka na granicy
+dwóch pomieszczeń zostaje zawsze widoczna. Mieszkaniec ukryty razem z salą nie liczy macierzy kości.
 
 ## Interfejs stacji (U2)
 

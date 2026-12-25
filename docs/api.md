@@ -2206,6 +2206,7 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 - `new HubCrowd(def, headcount, rng, tuning.hub)` (`src/world/hubCrowd.ts`): `step(dt, player, feet, others)`, `nearest(...)`,
   `say(person, stage, seconds)`; stan bez Three.js. Schematy: `hubCrowdSchema`, `hubCrowdTextsSchema`.
 - `rooms[].links?: { room, door }[]`: dodatkowe drzwi między pomieszczeniami; `hubHallVisible(rooms, here, visible)`.
+- `rooms[].inner?: { x0, x1, z0, z1 }`: drugi próg za drzwiami; pomieszczenie w głębi musi być widoczne przez oba.
 - `query('hubCrowd')`: `{ headcount, people, visible }`.
 
 ### Kryjówka: rozbudowa, straż, łóżka
