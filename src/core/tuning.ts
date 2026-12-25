@@ -254,6 +254,8 @@ export const tuning = {
   missions: {
     /** Najdłuższe czekanie na radio przed podsumowaniem misji (`waitForExitRadio`). */
     exitRadioMaxWaitS: 12,
+    /** Wróg misji nie pojawia się bliżej gracza (m), nawet poza kadrem; fala może podać większą odległość. */
+    spawnMinM: 8,
     cisza: {
       exitRadioMaxWaitS: 60,
       consoleHeightM: 1,
