@@ -100,19 +100,20 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 ## Stan
 
-| Zadanie                 | Stan                                                                                                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower`   |
-| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                   |
-| C wydajność             | zrobione, scalone: średnia klatka z 40 map 5,5 → 3,4 ms, brak kompilacji shaderów w walce, auto-rozdzielczość; tabela w `docs/wydajnosc-profil-2026-12.md` |
-| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`          |
-| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                   |
-| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                          |
-| F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                  |
-| J rozbudowa kryjówki    | w toku, gałąź `kryjowka-duza`, worktree `neoryder-run29`                                                                                                   |
-| G run32                 | w toku, gałąź `run32`, worktree `neoryder-run28`                                                                                                           |
-| I balans                | w toku, gałąź `balans`, worktree `neoryder-run30`                                                                                                          |
-| H run33, etap 4         | czeka                                                                                                                                                      |
+| Zadanie                 | Stan                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower`      |
+| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                      |
+| C wydajność             | zrobione, scalone: średnia klatka z 40 map 5,5 → 3,4 ms, brak kompilacji shaderów w walce, auto-rozdzielczość; tabela w `docs/wydajnosc-profil-2026-12.md`    |
+| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`             |
+| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                      |
+| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                             |
+| F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                     |
+| J rozbudowa kryjówki    | zrobione, scalone: Kamienna Dolna, hala z obozem, sztabem, szpitalem, drukarnią i zbrojownią; stan 60–384 osób zależny od postępu; ocena 8,7, do 9 w etapie 4 |
+| G run32                 | w toku, gałąź `run32`, worktree `neoryder-run28`                                                                                                              |
+| I balans                | w toku, gałąź `balans`, worktree `neoryder-run30`                                                                                                             |
+| H run33                 | w toku, gałąź `run33`, worktree `neoryder-run29`                                                                                                              |
+| etap 4                  | czeka                                                                                                                                                         |
 
 ## Uwagi do etapu I i 4
 
@@ -132,3 +133,5 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 - run31: gołe połacie podłogi w Serwisie i Zasilaniu, dalsze kąty hali i piwnic ciemne.
 - Zrzuty map: po teleportacji światła potrzebują kilku sekund, `mapTour.mjs` uruchamiać z `--wait 5000`, inaczej alejki wychodzą za ciemne.
 - `arenaPerf` puszczać osobno od reszty testów.
+- Kryjówka do 9/10: puste podłogi w szpitalu i na placu (zwłaszcza na poziomie 1), jasna plama na suficie szpitala i zbrojowni, przechodnie wchodzący prosto w kamerę, tłum przejmuje podpowiedź E (pierwszeństwo dla stacji i postaci z imieniem), kropkowany kontur tłumu z bliska, rytm musztry niezgrany z ciosami.
+- Kryjówka, płynność: Kuźnia patrząca na południe 129 → 80 (nowy zapis) i 92 → 71 kl./s (koniec gry); przy obciążonym komputerze sale schodzą do 41–45.

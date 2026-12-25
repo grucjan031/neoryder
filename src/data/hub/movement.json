@@ -1,0 +1,13 @@
+{
+  "base": 60,
+  "perPlayerLevel": 4,
+  "perHideoutLevel": 12,
+  "perMission": 5,
+  "stages": [
+    { "id": "spark", "from": 0 },
+    { "id": "crew", "from": 100 },
+    { "id": "column", "from": 160 },
+    { "id": "garrison", "from": 230 },
+    { "id": "movement", "from": 310 }
+  ]
+}

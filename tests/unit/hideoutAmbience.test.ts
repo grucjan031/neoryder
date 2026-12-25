@@ -48,10 +48,7 @@ it('waliduje kotwice stacji, zamkniętą paletę i kierunek przejazdu', () => {
       .filter(({ kind }) => kind === 'fire')
       .map(({ position }) => position),
   ).toEqual(
-    expect.arrayContaining([
-      hideout.fires[0]!.position,
-      hideout.fires[2]!.position,
-    ]),
+    expect.arrayContaining(hideout.fires.map(({ position }) => position)),
   );
   expect(hideout.lights.map(({ position }) => position)).toEqual(
     expect.arrayContaining([

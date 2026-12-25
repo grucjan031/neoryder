@@ -20985,5 +20985,210 @@
       "mat_run31_royal",
       "mat_run31_sage"
     ]
+  },
+  "dol_vault": {
+    "min": [-13.3, 0.0, -3.0],
+    "max": [13.3, 8.2, 3.0],
+    "materials": [
+      "mat_brk_dark",
+      "mat_concrete",
+      "mat_hivis",
+      "mat_light_white",
+      "mat_metal",
+      "mat_mtr_tunnel_lining",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "dol_stairs": {
+    "min": [-2.75, -0.034, -4.222],
+    "max": [2.75, 5.866, 4.215],
+    "materials": [
+      "mat_brk_dark",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim",
+      "mat_vlt_brass"
+    ]
+  },
+  "dol_gate": {
+    "min": [-5.2, 0.0, -0.35],
+    "max": [2.46, 4.78, 1.145],
+    "materials": [
+      "mat_brk_dark",
+      "mat_hivis",
+      "mat_kz_patch_plate",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
+  },
+  "dol_window": {
+    "min": [-1.8, 0.0, -0.4],
+    "max": [1.8, 2.3, 0.63],
+    "materials": ["mat_glass_clear", "mat_metal", "mat_trim"]
+  },
+  "dol_armor": {
+    "min": [-6.7, 0.47, -1.733],
+    "max": [6.73, 5.3, 1.866],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_cave_tarp",
+      "mat_hivis",
+      "mat_junk_rust_plate",
+      "mat_kz_patch_plate",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "dol_ram": {
+    "min": [-1.53, 0.12, -0.0],
+    "max": [1.53, 2.3, 1.24],
+    "materials": [
+      "mat_brk_dark",
+      "mat_hivis",
+      "mat_kz_patch_plate",
+      "mat_light_white",
+      "mat_metal",
+      "mat_trim"
+    ]
+  },
+  "dol_tent_a": {
+    "min": [-2.129, -0.005, -2.024],
+    "max": [2.129, 2.47, 2.04],
+    "materials": [
+      "mat_brk_olive",
+      "mat_fabric",
+      "mat_neon_amber",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_trim",
+      "mat_vlt_paper",
+      "mat_wood"
+    ]
+  },
+  "dol_tent_b": {
+    "min": [-2.129, -0.005, -2.024],
+    "max": [2.129, 2.47, 2.04],
+    "materials": [
+      "mat_brk_olive",
+      "mat_cave_tarp",
+      "mat_fabric",
+      "mat_light_white",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_trim",
+      "mat_vlt_paper",
+      "mat_wood"
+    ]
+  },
+  "dol_press": {
+    "min": [-2.606, 0.0, -0.993],
+    "max": [2.18, 2.1, 0.93],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_vlt_brass",
+      "mat_vlt_paper",
+      "mat_wood"
+    ]
+  },
+  "dol_relief": {
+    "min": [-2.619, 0.0, -1.718],
+    "max": [2.619, 2.159, 1.7],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_concrete",
+      "mat_light_white",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_trim",
+      "mat_vlt_brass",
+      "mat_wood"
+    ]
+  },
+  "dol_mapwall": {
+    "min": [-9.15, 0.0, 0.01],
+    "max": [9.15, 8.8, 1.02],
+    "materials": [
+      "mat_brk_dark",
+      "mat_light_white",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "dol_transmitter": {
+    "min": [-1.27, 0.0, -0.45],
+    "max": [1.27, 3.456, 0.571],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_glass_clear",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_trim",
+      "mat_vlt_brass",
+      "mat_vlt_paper"
+    ]
+  },
+  "dol_mast": {
+    "min": [-1.05, 0.0, -0.827],
+    "max": [1.05, 5.39, 0.827],
+    "materials": [
+      "mat_brk_dark",
+      "mat_concrete",
+      "mat_hivis",
+      "mat_light_white",
+      "mat_metal",
+      "mat_trim"
+    ]
+  },
+  "dol_stretcher": {
+    "min": [-0.302, -0.075, -1.15],
+    "max": [0.302, 0.07, 1.15],
+    "materials": [
+      "mat_brk_olive",
+      "mat_rubber",
+      "mat_trim",
+      "mat_vlt_paper",
+      "mat_wood"
+    ]
+  },
+  "dol_podium": {
+    "min": [-1.4, 0.0, -1.15],
+    "max": [1.4, 1.947, 0.775],
+    "materials": [
+      "mat_brk_dark",
+      "mat_brk_olive",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
   }
 }

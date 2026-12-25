@@ -1,0 +1,366 @@
+{
+  "halszka": {
+    "accent": "blue",
+    "look": {
+      "girth": 0.95,
+      "torso": "jacket",
+      "prop": "none",
+      "colors": {
+        "outer": "#3f4a63",
+        "shirt": "#8a8376",
+        "pants": "#23272f"
+      }
+    }
+  },
+  "dyszel": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.08,
+      "torso": "apron",
+      "prop": "toolbelt",
+      "colors": {
+        "outer": "#6a4526",
+        "shirt": "#4c5648",
+        "pants": "#24282d"
+      }
+    }
+  },
+  "lipa": {
+    "accent": "green",
+    "look": {
+      "girth": 0.97,
+      "torso": "coat",
+      "prop": "none",
+      "colors": {
+        "outer": "#8d948c",
+        "shirt": "#6b7a72",
+        "pants": "#2a2f36"
+      }
+    }
+  },
+  "pliszka": {
+    "accent": "amber",
+    "look": {
+      "girth": 0.9,
+      "torso": "jacket",
+      "prop": "satchel",
+      "colors": {
+        "outer": "#8a5a22",
+        "shirt": "#4a4e58",
+        "pants": "#262b34"
+      }
+    }
+  },
+  "bednarz": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.04,
+      "torso": "apron",
+      "prop": "none",
+      "colors": {
+        "outer": "#3b3f3c",
+        "shirt": "#a0937a",
+        "pants": "#2e2924"
+      }
+    }
+  },
+  "malwa": {
+    "accent": "violet",
+    "look": {
+      "girth": 1.0,
+      "torso": "hoodie",
+      "prop": "none",
+      "colors": {
+        "outer": "#5b4a86",
+        "shirt": "#7c705e",
+        "pants": "#23242e"
+      }
+    }
+  },
+  "zubr": {
+    "accent": "green",
+    "look": {
+      "girth": 1.14,
+      "torso": "vest",
+      "prop": "pouches",
+      "colors": {
+        "outer": "#4a5238",
+        "shirt": "#5d594c",
+        "pants": "#23262a"
+      }
+    }
+  },
+  "kminek": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.17,
+      "torso": "apron",
+      "prop": "none",
+      "colors": {
+        "outer": "#a89a7c",
+        "shirt": "#6d5a48",
+        "pants": "#2b2c30"
+      }
+    }
+  },
+  "heban": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.02,
+      "torso": "vest",
+      "prop": "toolbelt",
+      "colors": {
+        "outer": "#8a6a2a",
+        "shirt": "#4d5560",
+        "pants": "#2a2622"
+      }
+    }
+  },
+  "zdzisia": {
+    "accent": "violet",
+    "look": {
+      "girth": 1.05,
+      "torso": "coat",
+      "prop": "none",
+      "colors": {
+        "outer": "#6c5a78",
+        "shirt": "#8c7f69",
+        "pants": "#2b2730"
+      }
+    }
+  },
+  "wrobel": {
+    "accent": "blue",
+    "look": {
+      "girth": 0.93,
+      "torso": "vest",
+      "prop": "toolbelt",
+      "colors": {
+        "outer": "#35506a",
+        "shirt": "#7b776b",
+        "pants": "#25282e"
+      }
+    }
+  },
+  "kania": {
+    "accent": "blue",
+    "look": {
+      "girth": 0.95,
+      "torso": "coat",
+      "prop": "none",
+      "colors": {
+        "outer": "#314a78",
+        "shirt": "#8b8272",
+        "pants": "#20242e"
+      }
+    }
+  },
+  "tlum01": {
+    "accent": "green",
+    "look": {
+      "girth": 0.98,
+      "torso": "jacket",
+      "prop": "pouches",
+      "colors": {
+        "outer": "#4f5a44",
+        "shirt": "#6b665a",
+        "pants": "#25282c"
+      }
+    }
+  },
+  "tlum02": {
+    "accent": "amber",
+    "look": {
+      "girth": 0.94,
+      "torso": "hoodie",
+      "prop": "none",
+      "colors": {
+        "outer": "#6b5a3c",
+        "shirt": "#555a63",
+        "pants": "#2a2e38"
+      }
+    }
+  },
+  "tlum03": {
+    "accent": "white",
+    "look": {
+      "girth": 1.05,
+      "torso": "coat",
+      "prop": "none",
+      "colors": {
+        "outer": "#4c4a52",
+        "shirt": "#6a6152",
+        "pants": "#28262a"
+      }
+    }
+  },
+  "tlum04": {
+    "accent": "green",
+    "look": {
+      "girth": 0.97,
+      "torso": "vest",
+      "prop": "satchel",
+      "colors": {
+        "outer": "#3f5a58",
+        "shirt": "#7a6a54",
+        "pants": "#272a2e"
+      }
+    }
+  },
+  "tlum05": {
+    "accent": "green",
+    "look": {
+      "girth": 1.05,
+      "torso": "vest",
+      "prop": "pouches",
+      "colors": {
+        "outer": "#434b3a",
+        "shirt": "#575a50",
+        "pants": "#22262a"
+      }
+    }
+  },
+  "tlum06": {
+    "accent": "blue",
+    "look": {
+      "girth": 0.96,
+      "torso": "jacket",
+      "prop": "backpack",
+      "colors": {
+        "outer": "#3c465a",
+        "shirt": "#5f6068",
+        "pants": "#20242c"
+      }
+    }
+  },
+  "tlum07": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.1,
+      "torso": "none",
+      "prop": "toolbelt",
+      "colors": {
+        "outer": "#6d5236",
+        "shirt": "#7d6a4c",
+        "pants": "#2b2925"
+      }
+    }
+  },
+  "tlum08": {
+    "accent": "violet",
+    "look": {
+      "girth": 1.0,
+      "torso": "hoodie",
+      "prop": "pouches",
+      "colors": {
+        "outer": "#333a46",
+        "shirt": "#4c4e54",
+        "pants": "#1f2228"
+      }
+    }
+  },
+  "tlum09": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.06,
+      "torso": "coat",
+      "prop": "none",
+      "colors": {
+        "outer": "#5f4a3c",
+        "shirt": "#7a6f5c",
+        "pants": "#2c2624"
+      }
+    }
+  },
+  "tlum10": {
+    "accent": "green",
+    "look": {
+      "girth": 0.88,
+      "torso": "hoodie",
+      "prop": "backpack",
+      "colors": {
+        "outer": "#3f6a4c",
+        "shirt": "#70695a",
+        "pants": "#2b3040"
+      }
+    }
+  },
+  "tlum11": {
+    "accent": "amber",
+    "look": {
+      "girth": 1.0,
+      "torso": "vest",
+      "prop": "toolbelt",
+      "colors": {
+        "outer": "#8a7030",
+        "shirt": "#5a564c",
+        "pants": "#282a30"
+      }
+    }
+  },
+  "tlum12": {
+    "accent": "violet",
+    "look": {
+      "girth": 0.93,
+      "torso": "jacket",
+      "prop": "none",
+      "colors": {
+        "outer": "#5a4058",
+        "shirt": "#7a7468",
+        "pants": "#24222c"
+      }
+    }
+  },
+  "tlum13": {
+    "accent": "green",
+    "look": {
+      "girth": 0.94,
+      "torso": "coat",
+      "prop": "satchel",
+      "colors": {
+        "outer": "#9aa098",
+        "shirt": "#7a8a84",
+        "pants": "#2e333a"
+      }
+    }
+  },
+  "tlum14": {
+    "accent": "amber",
+    "look": {
+      "girth": 0.95,
+      "torso": "hoodie",
+      "prop": "none",
+      "colors": {
+        "outer": "#7a5a34",
+        "shirt": "#857a66",
+        "pants": "#2e3442"
+      }
+    }
+  },
+  "tlum15": {
+    "accent": "blue",
+    "look": {
+      "girth": 0.98,
+      "torso": "jacket",
+      "prop": "none",
+      "colors": {
+        "outer": "#38567a",
+        "shirt": "#7d7360",
+        "pants": "#2c2a2e"
+      }
+    }
+  },
+  "tlum16": {
+    "accent": "white",
+    "look": {
+      "girth": 0.99,
+      "torso": "coat",
+      "prop": "none",
+      "colors": {
+        "outer": "#565040",
+        "shirt": "#7f7460",
+        "pants": "#2a2826"
+      }
+    }
+  }
+}

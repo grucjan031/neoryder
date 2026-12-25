@@ -1272,6 +1272,30 @@ funkcja wieku kursu (`pose`). Rozładowane skrzynki zostają i dostają kolizję
 Ramię żurawika stoi zaparkowane o każdej porze. Liczby `ferry*` w `tuning.hub`, zdarzenie `hub_ferry`, komentarze `ferry`
 w `events.pl.json`, komenda `hub ferry`, test `hubFerry.test.ts`.
 
+## Ruch i tłum
+
+Kamienna Dolna (`docs/maps/hideout.md`) pokazuje, ilu ludzi ma ruch. Rządzi tym jedna liczba, **stan osobowy**
+(`movementHeadcount` w `src/world/hubMovement.ts`): 60 na początku, +4 za poziom gracza, +12 za poziom kryjówki, +5 za misję kampanii,
+razem 60…384. Wagi i progi pięciu etapów są w `src/data/hub/movement.json`. To nie jest druga progresja: nic się nie kupuje ani nie zbiera.
+
+- **Od liczby zależą:** wpisy tłumu (`from` w `src/data/hub/crowd.json`), kawałki nakładki z warunkiem `when.strength`
+  (`expansion.json`, źródło `DOLNA_STAGES` w `_dolna.mjs`), tablica „JEST NAS {people}”, głośność gwaru i musztry oraz kwestie `late`.
+- **Kto wypełnia halę:** 12 osób z imieniem to zwykłe `npcs` z pełnymi kwestiami. Reszta to `HubCrowd` (`src/world/hubCrowd.ts`):
+  czysta symulacja bez Three.js. Stojący mają miejsce i pozę, idący krążą po zamkniętych pętlach (`lanes`) z postojami, ładunkiem
+  (`stop.cargo`), noszami dla dwojga i zniknięciem za kotarą (`stop.hidden`: wyjście na akcje, sala operacyjna).
+- **Mijanie:** idący staje przed graczem, mieszkańcem, poprzednikiem na trasie i kimś z trasy o niższym numerze. Zza kotary nie wychodzi
+  graczowi przed nosem. Test przechodzi dziesięć minut ruchu i pilnuje, że nikt nie utyka.
+- **Reakcja:** najbliżsi patrzą na gracza, z `crowdTalkM` można zagadać (E). Co `crowdBarkPauseS` ktoś rzuci słowo sam, a megafon
+  czyta komunikat co `crowdMegaphoneS`. Teksty: `crowd.pl.json`, grupa = `group` z danych; kwestia wraca dopiero, gdy padły wszystkie.
+- **Obraz (`src/scenes/hubCrowd*.ts`):** pozy wypalone raz do tekstury kości, sylwetki jako `InstancedMesh` w trzech stopniach szczegółu
+  (`crowdNearM`, `crowdMidM`; najdalszy ma zlepione wierzchołki). Odrzuca się każdego, kto jest poza kadrem albo w schowanym pokoju.
+  Każda osoba ma kapsułę, więc gracz przez nią nie przechodzi.
+- **Dodawanie ludzi:** tylko w `tools/hub/kamienna/_crowd.mjs`. Generator sprawdza podłogę, meble, trasy i bliźniaków.
+- **Debug:** `?scene=hub&debug=1&strength=<liczba>` podmienia stan osobowy; `query('hubCrowd')` zwraca `{ headcount, people, visible }`.
+
+Dźwięk: rodzaje `murmur`, `drill`, `press` i `hammer` (`src/audio/stationSounds.ts`) z pogłosem sklepienia liczonym po pętli.
+Rytm musztry nie jest zgrany z animacją ćwiczących.
+
 ## Pomieszczenia i wydajność
 
 `rooms[]` w układzie (`_life.mjs`: Kuźnia, bar, serwerownia, pompy, ściana zaginionych, czerpnia, lecznica, magazyn, sypialnia) ma obrys i drzwi. `visibleHubRooms`
@@ -1279,6 +1303,12 @@ w `events.pl.json`, komenda `hub ferry`, test `hubFerry.test.ts`.
 mieszkańcami. Statyczna geometria wnętrza to jedna siatka na materiał, bez podziału na komórki. Wyjątkiem jest Kuźnia ze śluzą: jest
 długa, więc dzieli ją `LONG_ROOM_BATCH`, a `HubRoomView.track` odrzuca kawałki poza ostrosłupem widzenia ich prostopadłościanem.
 Poświaty (`glow`) dzielą jeden materiał na kształt, a barwę i siłę mają w wierzchołkach.
+
+Pokój w głębi ma `parent` (sale Dolnej → Dolna → Kuźnia), a `links` opisuje drugie drzwi: Dolna i schody kurierów łączą się z Kuźnią
+i ze śluzą, więc z góry widać ją przez bramę i okna, a z dołu nie rysuje się hala z peronami (`hubHallVisible`).
+`inner` to drugi próg na drodze w głąb: Kuźnia ma nim koniec śluzy, więc z peronów Dolna rysuje się tylko wtedy, gdy promień
+przechodzi przez oba otwory. Neony, okładziny i naklejki przypisuje do pomieszczeń `HubRoomView.trackLoose`; siatka na granicy
+dwóch pomieszczeń zostaje zawsze widoczna. Mieszkaniec ukryty razem z salą nie liczy macierzy kości.
 
 ## Interfejs stacji (U2)
 

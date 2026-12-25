@@ -1287,14 +1287,16 @@ export class StylePipeline {
     }
   }
 
-  /** Akwaria potrzebują normalnych wody; całe drzewo przeszukiwane co pewien czas, nie co klatkę. */
+  /** Akwaria mają własne normalne wody, a tłum kryjówki skórowanie instancji; całe drzewo przeszukiwane co pewien czas, nie co klatkę. */
   private hasAquariums(scene: Scene): boolean {
     const scan = this.aquariumScan;
     if (scan?.scene !== scene || ++scan.calls >= AQUARIUM_RESCAN_FRAMES)
       this.aquariumScan = {
         scene,
         calls: 0,
-        found: scene.getObjectByName('living-aquariums') !== undefined,
+        found: ['living-aquariums', 'hub-crowd'].some(
+          (name) => scene.getObjectByName(name) !== undefined,
+        ),
       };
     return this.aquariumScan!.found;
   }

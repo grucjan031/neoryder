@@ -285,6 +285,76 @@
             "The case shifts at night. It creaks and groans, exactly like me.",
             "I sit here so the piano isn't alone. Or possibly the other way round."
           ]
+        },
+        {
+          "id": "halszka",
+          "lines": [
+            "Ten-past three. Four squads out, four lamps. Whisper, they startle easily.",
+            "Szron's asleep on his feet upstairs. I'm awake in my chair down here. Balance."
+          ]
+        },
+        {
+          "id": "zubr",
+          "lines": ["The night shift drills too. One, two, but on tiptoe."]
+        },
+        {
+          "id": "kminek",
+          "lines": [
+            "The broth's been simmering since midnight. Quiet, you'll wake it.",
+            "Whoever's “just checking” gets to hold the lid."
+          ]
+        },
+        {
+          "id": "zdzisia",
+          "lines": ["It dries slower at night, but nobody steals my pegs."]
+        },
+        {
+          "id": "wrobel",
+          "lines": [
+            "I'm counting sleepers. The ones under blankets don't count till they snore."
+          ]
+        },
+        {
+          "id": "heban",
+          "lines": [
+            "At night we carry in pairs and don't count aloud. We count in kicks."
+          ]
+        },
+        {
+          "id": "pliszka",
+          "lines": [
+            "Night messages are shorter and heavier. This one takes two of us."
+          ]
+        },
+        {
+          "id": "dyszel",
+          "lines": [
+            "Boiler's ticking over. It's humming the hospital to sleep."
+          ]
+        },
+        {
+          "id": "lipa",
+          "lines": [
+            "Rounds. Three asleep, two pretending, one beating me at chess in his sleep."
+          ]
+        },
+        {
+          "id": "bednarz",
+          "lines": [
+            "The print run's on now. The city's asleep, so it holds still for the fitting."
+          ]
+        },
+        {
+          "id": "malwa",
+          "lines": [
+            "I read slower at night. Someone on Bulwar falls asleep to my voice, so I don't stop suddenly."
+          ]
+        },
+        {
+          "id": "kania",
+          "lines": [
+            "I'm assembling in the dark. For practice. The screw will turn up when you step on it."
+          ]
         }
       ],
       "conversations": [
@@ -722,6 +792,77 @@
           "lines": [
             "Wait. In a moment the light comes down the shaft and they all catch fire. There. Now.",
             "I slept three hours and not one of them fell. At my age that's called a career."
+          ]
+        },
+        {
+          "id": "halszka",
+          "lines": [
+            "Dawn came by post, in a report from Taras. Pink, apparently.",
+            "Three lamps put out by hand. I've got tea ready for the fourth."
+          ]
+        },
+        {
+          "id": "zubr",
+          "lines": [
+            "The dawn lot are the best. They haven't remembered yet that they can't do it."
+          ]
+        },
+        {
+          "id": "kminek",
+          "lines": [
+            "Grain coffee, yesterday's bread, today's mood. Help yourself."
+          ]
+        },
+        {
+          "id": "zdzisia",
+          "lines": [
+            "All dry and folded. Kindly don't unfold it till somebody's seen."
+          ]
+        },
+        {
+          "id": "wrobel",
+          "lines": [
+            "Count at dawn: same as last night. I like writing that sentence."
+          ]
+        },
+        {
+          "id": "heban",
+          "lines": ["Shift's over. We're leaving our backs for the next lot."]
+        },
+        {
+          "id": "pliszka",
+          "lines": [
+            "The first courier beat the sun back. Says it's a win. No idea against whom."
+          ]
+        },
+        {
+          "id": "dyszel",
+          "lines": [
+            "Warming her up. First thing in the morning the train coughs exactly like me."
+          ]
+        },
+        {
+          "id": "lipa",
+          "lines": [
+            "A night without the curtain. Meaning nobody was carried behind it. A good night."
+          ]
+        },
+        {
+          "id": "bednarz",
+          "lines": [
+            "Eight thousand, still warm. Like rolls, only harder to eat by accident."
+          ]
+        },
+        {
+          "id": "malwa",
+          "lines": [
+            "Good morning, Neo-Ryd. Weather: some. Interference: that's us."
+          ]
+        },
+        {
+          "id": "kania",
+          "lines": [
+            "The squads are back, the rack's full. A full rack is the prettiest thing in this room."
           ]
         }
       ],

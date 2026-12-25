@@ -385,7 +385,7 @@
           }
         },
         "mira": {
-          "position": { "x": -48.35, "z": 6.1 },
+          "position": { "x": -48.35, "z": 4.9 },
           "rotationDeg": 90,
           "animation": "Sitting_Idle_Loop",
           "seat": {
@@ -395,7 +395,7 @@
           "asleep": true
         },
         "wolan": {
-          "position": { "x": -46.9, "z": 5.3 },
+          "position": { "x": -46.9, "z": 4.2 },
           "rotationDeg": 300,
           "animation": "Idle_Loop"
         },

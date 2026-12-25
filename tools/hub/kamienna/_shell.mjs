@@ -58,6 +58,16 @@ export const HALL_BOX = {
   max: { x: 28, y: 14, z: 13 },
 };
 const DARK = 'kz_block_wall';
+/** Brama i okna do Kamiennej Dolnej w południowej ścianie Kuźni (`_dolna.mjs`); ta sama dziura w obu murach. */
+export const DOLNA_GATE = { x: -47.2, half: 2.1, top: 4.1 };
+export const DOLNA_WINDOWS = {
+  x: [-42.7, -39.25, -35.8],
+  w: 3.4,
+  y0: 1.2,
+  y1: 3.5,
+};
+/** Schody kurierów z Dolnej wychodzą w południowej ścianie śluzy. */
+export const DOLNA_SHAFT = { x0: -31, x1: -29.2, top: 2.6 };
 /** Osie filarów nawy (x); arkady co 8 m między nimi. */
 export const PIERS_X = [-20, -12, -4, 4, 12, 20];
 export const PIER_Z = 6.9;
@@ -80,7 +90,13 @@ function forge(L) {
   const r = FORGE;
   slab(L, r, -0.4, 0, 'kz_forge_floor');
   wallX(L, r.x0 - 0.4, r.x1 + 0.4, r.z0 - 0.4, r.z0, 0, 8, DARK);
-  wallX(L, r.x0 - 0.4, r.x1 + 0.4, r.z1, r.z1 + 0.4, 0, 8, DARK);
+  const [g, w] = [DOLNA_GATE, DOLNA_WINDOWS];
+  wallX(L, r.x0 - 0.4, r.x1 + 0.4, r.z1, r.z1 + 0.4, 0, 8, DARK, [
+    { a: g.x - g.half, b: g.x + g.half, top: g.top },
+    ...w.x.map((x) => ({ a: x - w.w / 2, b: x + w.w / 2, top: w.y1 })),
+  ]);
+  for (const x of w.x)
+    box(L, x - w.w / 2, x + w.w / 2, 0, w.y0, r.z1, r.z1 + 0.4, DARK);
   wallZ(L, r.z0, r.z1, r.x0 - 0.4, r.x0, 0, 8, DARK);
   wallZ(L, r.z0, r.z1, r.x1, r.x1 + 0.4, 0, 8, DARK, [{ a: -4, b: 4, top: 5 }]);
   slab(L, r, 8, 8.3, DARK, up);
@@ -100,7 +116,10 @@ function lock(L) {
   const r = LOCK;
   slab(L, R(r.x0, r.x1, r.z0, r.z1), -0.4, 0, 'kz_wet_floor');
   wallX(L, r.x0 + 0.4, r.x1 - 1, r.z0 - 0.4, r.z0, 0, 5.4, DARK);
-  wallX(L, r.x0 + 0.4, r.x1 - 1, r.z1, r.z1 + 0.4, 0, 5.4, DARK);
+  const d = DOLNA_SHAFT;
+  wallX(L, r.x0 + 0.4, r.x1 - 1, r.z1, r.z1 + 0.4, 0, 5.4, DARK, [
+    { a: d.x0, b: d.x1, top: d.top },
+  ]);
   slab(L, R(r.x0, r.x1 - 1, r.z0, r.z1), 5.4, 5.7, DARK, up);
 }
 
@@ -378,7 +397,7 @@ function rooms(L) {
     steelwork(L, PUMPS, side, 3.4);
   }
   steelwork(L, FORGE, 'n', 4.2);
-  steelwork(L, FORGE, 's', 4.2);
+  steelwork(L, FORGE, 's', 4.2, [[FORGE.x0, FORGE.x1]]);
   steelwork(L, FORGE, 'w', 4.2, [[-2.4, 2.4]]);
   steelwork(L, FORGE, 'e', 4.2, [[-5.8, 5.8]]);
 }

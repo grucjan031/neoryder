@@ -76,6 +76,12 @@ const EXCEPTIONS = [
     ['stairsNoLanding'],
     'Zejście do kanału kończy się pod lustrem wody; wyjście sprawdza test `hubScene`.',
   ],
+  [
+    'decor',
+    (d) => d.model === 'dol_gate',
+    ['overlap'],
+    'Obwiednia łuku sklepienia Kamiennej Dolnej jest pusta w środku; brama stoi pod nim, przy murze.',
+  ],
 ];
 
 export const auditExceptions = (layout) =>

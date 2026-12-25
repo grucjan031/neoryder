@@ -65,7 +65,8 @@ export const ROUTES = {
   wolan: [
     at(-40.7, 3, 18, 'Idle_Loop', 60),
     pt(-46.6, 3),
-    at(-46.6, 7.2, 14, 'Interact', 0),
+    pt(-46.9, 6.9),
+    at(-48.4, 6.9, 14, 'Interact', 270),
   ],
   // Zofia: stół zabiegowy, prycze, szafa z lekami, biurko.
   zofia: [
@@ -110,7 +111,7 @@ export const ROUTES = {
     at(24.5, -11.3, 10, 'Punch_Cross', 120),
   ],
   grzes: [
-    at(-31.3, 4.4, 20, 'Interact', 180),
+    at(-31.8, 4.4, 20, 'Interact', 180),
     pt(-29.7, 4.4),
     pt(-29.2, 2),
     at(-29.2, -1.4, 14, 'Idle_Torch_Loop', 90),
@@ -346,7 +347,7 @@ const LOOKS = [
     0.8,
     0.8,
   ],
-  ['look_ledger', 'Zajrzyj do księgi', -31.2, 1.1, 3.25, 0.9, 0.4, 0.6],
+  ['look_ledger', 'Zajrzyj do księgi', -32.1, 1.1, 3.25, 0.9, 0.4, 0.6],
   ['look_capes', 'Przejrzyj wieszak', -27.6, 1.2, 5.95, 0.6, 1.4, 1.6],
   ['look_scores', 'Sprawdź wyniki', 20.55, 2.15, -12.9, 2, 1.3, 0.3],
   ['look_laundry', 'Zajrzyj do kosza', 1.2, 0.6, -12.1, 1.8, 1.1, 1.2],
@@ -668,14 +669,24 @@ function props(L) {
 
 /** Obrysy z zapasem na ściany i jedyne drzwi; poza kadrem drzwi wnętrze się nie rysuje. */
 function rooms(L) {
-  const room = (id, r, door, parent) =>
+  const room = (id, r, door, parent, inner) =>
     L.rooms.push({
       id,
       rect: { x0: r[0], x1: r[1], z0: r[2], z1: r[3] },
       door: { x0: door[0], x1: door[1], z0: door[2], z1: door[3], y1: door[4] },
       ...(parent && { parent }),
+      ...(inner && {
+        inner: { x0: inner[0], x1: inner[1], z0: inner[2], z1: inner[3] },
+      }),
     });
-  room('forge', [-52, -28.2, -11, 11], [-28.6, -28, -4.1, 4.1, 5.6]);
+  // Drugi próg to brama za śluzą: z hali prawie nigdy nie widać przez oba Kamiennej Dolnej.
+  room(
+    'forge',
+    [-52, -28.2, -11, 11],
+    [-28.6, -28, -4.1, 4.1, 5.6],
+    undefined,
+    [-34.1, -33.6, -4.1, 4.1],
+  );
   room('bar', [-14, 5, -25, -13.9], [-9.6, -6.4, -14.1, -12.9, 3.3]);
   room('server', [-3, 13, 13.9, 24], [0.9, 4.1, 12.9, 14.1, 3.3]);
   room('pumps', [17, 28.5, 13.9, 24], [21.9, 24.1, 12.9, 14.1, 3.3]);

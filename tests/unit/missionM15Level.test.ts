@@ -112,8 +112,33 @@ const inHome = ({
   p.y + s.y / 2 < 2.31 &&
   p.z - s.z / 2 > 3.09 &&
   p.z + s.z / 2 < 5.91;
-const shared = before.blocks.filter((b) => !inHome(b));
-const covers = level.blocks.slice(shared.length + 2);
+/** Kamienna Dolna (hala, trzy sale i schody kurierów) jest w misji zaspawana. */
+const cell = before.rooms!.find(({ id }) => id === 'mentor')!;
+const dolnaRooms = before.rooms!.filter(({ id }) => id.startsWith('dolna'));
+const inDolna = ({
+  position: p,
+}: {
+  position: { x: number; y: number; z: number };
+}) =>
+  dolnaRooms.some(
+    ({ rect: r }) =>
+      p.x > r.x0 - 0.2 &&
+      p.x < r.x1 + 0.1 &&
+      p.z > r.z0 - 0.1 &&
+      p.z < r.z1 + 0.2,
+  ) &&
+  // Wspólna ściana Kuźni zostaje, a schody kurierów biegną pod czerpnią Seweryna.
+  !(p.x < -33.5 && p.z < 9.3) &&
+  !(
+    p.y > -1.9 &&
+    p.x > cell.rect.x0 - 0.5 &&
+    p.z > cell.rect.z0 - 0.4 &&
+    p.z < cell.rect.z1 + 0.5
+  );
+const shared = before.blocks.filter((b) => !inHome(b) && !inDolna(b));
+/** Za kryjówką idą: bryła wagonu, płyta czerpni i siedem płyt Kamiennej Dolnej. */
+const PLATES = 7;
+const covers = level.blocks.slice(shared.length + 2 + PLATES);
 it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs --level`', () => {
   // Obrót bryły jest w poziomie wpisany w rozmiar albo w rotację, więc porównujemy położenie i wysokość.
   const place = (b: {
@@ -130,7 +155,6 @@ it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs 
   });
   // Czerpnia Seweryna jest zaryglowana: płyta w drzwiach, bez wnętrza.
   const plate = level.blocks[shared.length + 1]!;
-  const cell = before.rooms!.find(({ id }) => id === 'mentor')!;
   expect(plate.position.z).toBeCloseTo((cell.door.z0 + cell.door.z1) / 2);
   expect(plate.size.y).toBeGreaterThan(2.3);
   expect(
@@ -149,10 +173,33 @@ it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs 
   expect(
     models.filter((m) => m.startsWith('kz_home_d') && m !== 'kz_home_door'),
   ).toEqual([]);
-  expect(level.decor!.length).toBeLessThan(before.decor!.length + 1);
-  expect(level.decor!.length).toBeGreaterThan(before.decor!.length - 60);
+  const upstairs = before.decor!.filter((piece) => !inDolna(piece)).length;
+  expect(level.decor!.length).toBeLessThan(upstairs + 1);
+  expect(level.decor!.length).toBeGreaterThan(upstairs - 60);
   expect(covers.length).toBeGreaterThanOrEqual(12);
   for (const cover of covers) expect(cover.model).toBeDefined();
+});
+it('Kamienna Dolna jest zaspawana: nic z niej nie widać, a brama, okna i schody są zamknięte', () => {
+  expect(dolnaRooms).toHaveLength(5);
+  for (const list of [level.blocks, level.decor!, level.lights!, level.signs!])
+    expect(list.filter(inDolna)).toEqual([]);
+  const plates = level.blocks.slice(
+    shared.length + 2,
+    shared.length + 2 + PLATES,
+  );
+  const closed = (x: number, y: number, z: number) =>
+    plates.some(
+      ({ position: p, size: s }) =>
+        Math.abs(p.x - x) <= s.x / 2 &&
+        Math.abs(p.y - y) <= s.y / 2 &&
+        Math.abs(p.z - z) <= 0.4,
+    );
+  for (let x = -49.2; x <= -45.2; x += 0.2)
+    for (const y of [0.1, 1.5, 3.9]) expect(closed(x, y, 9.2)).toBe(true);
+  for (const x of [-42.7, -39.25, -35.8])
+    for (const dx of [-1.6, 0, 1.6])
+      expect(closed(x + dx, 2.4, 9.2)).toBe(true);
+  for (const x of [-30.9, -30.1, -29.3]) expect(closed(x, 1.2, 5.2)).toBe(true);
 });
 it('ma kolejność celów, fale i dialogi obrony stacji', () => {
   expect(level.objectiveOrder).toEqual([

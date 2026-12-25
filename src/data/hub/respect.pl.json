@@ -644,6 +644,102 @@
         "podziw": "Zebranie zarządu. Czterdzieści minut o tobie. Ciastka zostały.",
         "legenda": "Padł twój pseudonim. Potem minuta ciszy. Najlepsza, jaką mam na taśmie."
       }
+    },
+    {
+      "id": "halszka",
+      "lines": {
+        "obcy": "Szron za ciebie ręczy. Ja poczekam na drugą opinię, czyli swoją.",
+        "uznanie": "Masz na makiecie własną lampkę. Inne są na oddział, twoja jest jedna.",
+        "filar": "Kiedy wchodzisz, milkną wszystkie linie. Ja ich nie wyciszam. Oni słuchają kroków."
+      }
+    },
+    {
+      "id": "zubr",
+      "lines": {
+        "obcy": "Ręce masz dobre. Reszta jeszcze nie wie, że je ma.",
+        "uznanie": "Pokazuję im na tablicy, jak robisz unik. Rysuję słabo, ale wrażenie jest.",
+        "filar": "Pierwszy rząd ćwiczy teraz twoje cięcie. Nazwali je. Nie powiem jak, bo mają się nie rozpraszać."
+      }
+    },
+    {
+      "id": "kminek",
+      "lines": {
+        "obcy": "Porcja zwykła. Większe są dla znajomych i dla chudych.",
+        "uznanie": "Dla ciebie z dna. Na dnie jest wszystko, co dobre.",
+        "filar": "W Koronie podawałem prezesom. Żadnemu nie nakładałem tak starannie."
+      }
+    },
+    {
+      "id": "zdzisia",
+      "lines": {
+        "obcy": "Obca kurtka, obcy guzik. Zobaczymy, na ile zostajesz.",
+        "uznanie": "Twoje piorę osobno. Nie, nie z powodu brudu.",
+        "filar": "Prosili mnie o nitkę z twojej kurtki. Na szczęście. Sprzedałam im swoją."
+      }
+    },
+    {
+      "id": "wrobel",
+      "lines": {
+        "obcy": "Rubryka „skąd”: puste. Rubryka „po co”: puste. Lubię takie kartki, wszystko przed nami.",
+        "uznanie": "Kartka ci się skończyła. Przykleiłem drugą.",
+        "filar": "Dwadzieścia osób wpisało cię dziś w rubryce „z czyjego powodu”."
+      }
+    },
+    {
+      "id": "heban",
+      "lines": {
+        "obcy": "Ręce do noszenia? Nie? To chociaż nie stój na trasie.",
+        "uznanie": "Moi mówią, że kiedy jesteś na dole, skrzynie robią się lżejsze.",
+        "filar": "Chłopaki namalowali twój znak na dźwigu. Udaję, że nie widzę. Równo wyszedł."
+      }
+    },
+    {
+      "id": "pliszka",
+      "lines": {
+        "obcy": "Nowe buty. Za głośne. Oddaj Olkowi, on je zadepcze.",
+        "uznanie": "Moi gońcy ustawiają się w kolejce, żeby nieść wiadomość do ciebie. Ustaliłam dyżury.",
+        "filar": "Twoje trasy przepisałam do podręcznika. Rozdział nazywa się „Nie próbujcie”."
+      }
+    },
+    {
+      "id": "dyszel",
+      "lines": {
+        "obcy": "Bilet? Żartuję. Ale patrzyłem, czy się przestraszysz.",
+        "uznanie": "Zostawiłem ci miejsce w kabinie. Drugie, zaraz po czajniku.",
+        "filar": "Skład dostał imię. Nie powiem jakie. Podpowiem, że właśnie stoisz obok."
+      }
+    },
+    {
+      "id": "lipa",
+      "lines": {
+        "obcy": "Grupa krwi? Zapiszę, zanim będzie potrzebna.",
+        "uznanie": "Pacjenci pytają, czy to ty. Mówię, że tak. Ciśnienie im spada do normy.",
+        "filar": "Leżący z piątki wstał, żeby cię zobaczyć. Trzy tygodnie go prosiłem, żeby wstał."
+      }
+    },
+    {
+      "id": "bednarz",
+      "lines": {
+        "obcy": "Twarzy nie drukuję bez zgody. Twojej jeszcze nikt nie zamawiał.",
+        "uznanie": "Zamawiają. Twojej twarzy odmawiam, drukuję sam znak. Schodzi lepiej niż chleb.",
+        "filar": "Ktoś w Koronie przedrukował naszą ulotkę o tobie. Na papierze kredowym. Mam jedną, wzruszyłem się marginesami."
+      }
+    },
+    {
+      "id": "malwa",
+      "lines": {
+        "obcy": "Głos masz radiowy. Reszta nieznana, więc na antenę jeszcze nie.",
+        "uznanie": "Dzwonią i pytają, czy istniejesz. Odpowiadam, że nie potwierdzam. Bardzo się cieszą.",
+        "filar": "Wystarczy, że powiem „dziś w nocy”, i całe miasto gasi światła. To dla ciebie. Żeby ci było ciemniej."
+      }
+    },
+    {
+      "id": "kania",
+      "lines": {
+        "obcy": "Pokaż, jak trzymasz. Hm. Widziałam gorzej. Widziałam też lepiej.",
+        "uznanie": "Twoja broń ma u mnie osobny haczyk. Wieszam ją sama.",
+        "filar": "Uczyłam się strzelać, żeby się nie bać. Od kiedy tu chodzisz, zapominam o połowie strachu."
+      }
     }
   ],
   "greets": [

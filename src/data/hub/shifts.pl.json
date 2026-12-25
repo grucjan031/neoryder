@@ -279,6 +279,74 @@
             "Nocą pudło pracuje. Trzeszczy i postękuje, zupełnie jak ja.",
             "Siedzę tu, żeby pianino nie było samo. Może i na odwrót."
           ]
+        },
+        {
+          "id": "halszka",
+          "lines": [
+            "Trzecia dziesięć. Cztery oddziały w terenie, cztery lampki. Mów szeptem, one się płoszą.",
+            "Szron śpi na stojąco u góry. Ja nie śpię na siedząco tutaj. Równowaga."
+          ]
+        },
+        {
+          "id": "zubr",
+          "lines": ["Nocna zmiana też ćwiczy. Raz, dwa, tylko na palcach."]
+        },
+        {
+          "id": "kminek",
+          "lines": [
+            "Rosół pyrka od północy. Cicho, bo go obudzisz.",
+            "Kto przyszedł „tylko sprawdzić”, ten trzyma pokrywkę."
+          ]
+        },
+        {
+          "id": "zdzisia",
+          "lines": [
+            "W nocy schnie wolniej, za to nikt mi nie kradnie klamerek."
+          ]
+        },
+        {
+          "id": "wrobel",
+          "lines": [
+            "Liczę śpiących. Ci spod koców się nie liczą, dopóki nie chrapną."
+          ]
+        },
+        {
+          "id": "heban",
+          "lines": [
+            "Nocą nosimy po dwóch i bez liczenia na głos. Liczymy kopnięciami."
+          ]
+        },
+        {
+          "id": "pliszka",
+          "lines": ["Nocne kartki są krótsze i cięższe. Tę niesiemy we dwójkę."]
+        },
+        {
+          "id": "dyszel",
+          "lines": ["Kocioł na wolnych obrotach. Mruczy szpitalowi do snu."]
+        },
+        {
+          "id": "lipa",
+          "lines": [
+            "Obchód. Trzech śpi, dwóch udaje, jeden wygrywa ze mną w szachy przez sen."
+          ]
+        },
+        {
+          "id": "bednarz",
+          "lines": [
+            "Teraz idzie nakład. Miasto śpi, to się nie rusza przy przymiarce."
+          ]
+        },
+        {
+          "id": "malwa",
+          "lines": [
+            "Nocą czytam wolniej. Ktoś na Bulwarze zasypia przy moim głosie, więc nie budzę go nagle."
+          ]
+        },
+        {
+          "id": "kania",
+          "lines": [
+            "Składam po ciemku. Dla wprawy. Śrubka się znajdzie, jak na nią nadepniesz."
+          ]
         }
       ],
       "conversations": [
@@ -757,6 +825,69 @@
           "lines": [
             "Poczekaj. Zaraz z góry zejdzie światło i wszystkie się zapalą. O. Już.",
             "Przespałem trzy godziny i żadna nie spadła. W moim wieku to się nazywa kariera."
+          ]
+        },
+        {
+          "id": "halszka",
+          "lines": [
+            "Świt przyszedł pocztą, w meldunku z Tarasu. Podobno różowy.",
+            "Trzy lampki zgaszone ręką. Na czwartą czekam z herbatą."
+          ]
+        },
+        {
+          "id": "zubr",
+          "lines": [
+            "Ci ze świtu są najlepsi. Jeszcze nie pamiętają, że nie umieją."
+          ]
+        },
+        {
+          "id": "kminek",
+          "lines": ["Kawa zbożowa, chleb wczorajszy, humor dzisiejszy. Bierz."]
+        },
+        {
+          "id": "zdzisia",
+          "lines": [
+            "Wszystko suche i poskładane. Proszę nie rozkładać, nim ktoś to zobaczy."
+          ]
+        },
+        {
+          "id": "wrobel",
+          "lines": ["Stan na świt: tylu, ilu wieczorem. Lubię pisać to zdanie."]
+        },
+        {
+          "id": "heban",
+          "lines": ["Zmiana schodzi. Plecy zostawiamy następnym."]
+        },
+        {
+          "id": "pliszka",
+          "lines": [
+            "Pierwszy goniec wrócił przed słońcem. Mówi, że wygrał. Nie wiem z kim."
+          ]
+        },
+        {
+          "id": "dyszel",
+          "lines": ["Rozgrzewam. Skład rano kaszle dokładnie tak jak ja."]
+        },
+        {
+          "id": "lipa",
+          "lines": [
+            "Noc bez kotary. To znaczy: nikogo za nią nie nieśli. Dobra noc."
+          ]
+        },
+        {
+          "id": "bednarz",
+          "lines": [
+            "Osiem tysięcy, jeszcze ciepłych. Jak bułki, tylko trudniej je zjeść z rozpędu."
+          ]
+        },
+        {
+          "id": "malwa",
+          "lines": ["Dzień dobry, Neo-Ryd. Pogoda: jest. Zakłócenia: to my."]
+        },
+        {
+          "id": "kania",
+          "lines": [
+            "Oddziały wróciły, stojak pełny. Pełny stojak to najładniejsza rzecz w tej sali."
           ]
         }
       ],

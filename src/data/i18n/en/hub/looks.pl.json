@@ -872,6 +872,124 @@
         "Nine rows, four forks. The longest run ends in a broken piece of chalk.",
         "Above the last row someone has added: \"Breathe, you old fool.\""
       ]
+    },
+    {
+      "id": "look_present",
+      "name": "Present List",
+      "lines": [
+        "Name plates in even rows. A few are blank. Wróbel says those are spares, then quickly changes the subject.",
+        "Next to one name there’s a chalk line and a note: “alive after all, sorry”.",
+        "You check whether yours is here. It isn’t. You check again.",
+        "On the shelf: a pair of glasses, half a pack of mints and a one-way ticket. Nobody cleans here. Nobody has to."
+      ],
+      "shifts": {
+        "dawn": [
+          "A fresh flower made of wire. Nobody saw who left it. Everybody asks in a whisper."
+        ]
+      },
+      "campaign": [
+        {
+          "lines": ["Chalked on the frame: “Promise kept”."]
+        }
+      ]
+    },
+    {
+      "id": "look_ops",
+      "name": "Operations Board",
+      "lines": [
+        "Niecka: three returned, no losses, someone lost a shoe. The shoe got its own card.",
+        "Korona, two a.m.: “cook confirms, dessert unchanged”. Halszka won’t say whether that’s code.",
+        "Huty cut the power to shift B. Shift B sent their thanks and a sausage.",
+        "Courier seven came back with a cake. The cake passed inspection. Three times."
+      ],
+      "shifts": {
+        "night": [
+          "At night only the cards of people who aren’t back yet stay up. Tonight there are two."
+        ]
+      }
+    },
+    {
+      "id": "look_model",
+      "name": "City Model",
+      "lines": [
+        "Neo-Ryd built from blocks, shell casings and tea boxes. Somebody made the Kurogane tower out of a broken torch.",
+        "The amber flags are ours. The green one is you. It stands closer to the tower than the rest.",
+        "There’s a crumb of cheese on one of the roofs. The rat clearly has operational plans of its own.",
+        "The streets match down to the last step. Whoever measured them was counting paces."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "The torch isn’t standing any more. It’s on its side, and someone has put up a tea-box house next to it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_armor",
+      "name": "Armoured Train",
+      "lines": [
+        "Plates from three patrol cars, one gate and somebody’s bathtub. The welds are straight. Dyszel accepts no other kind.",
+        "Scratched on the inside: “It’ll get you there. D.” Below, in other handwriting: “Someday”.",
+        "Someone has painted a bullet dent into a sun."
+      ]
+    },
+    {
+      "id": "look_toys",
+      "name": "Toy Chest",
+      "lines": [
+        "Rules on the lid: “1. Give back what you borrow. 2. Don’t scare the monster. 3. The monster lives here too.”",
+        "A drone with no rotors, in a dress made from a handkerchief. On its back a serial number and a name: Grażyna.",
+        "Five blocks are missing. They’re on the model in HQ, pretending to be a bank."
+      ],
+      "shifts": {
+        "night": [
+          "The lid is shut. There’s a note on it: “Asleep. Knock in a whisper.”"
+        ]
+      }
+    },
+    {
+      "id": "look_leaflet",
+      "name": "Fresh Print",
+      "lines": [
+        "“You are not on instalments. An implant can be returned. The debt isn’t yours.” The ink still comes off on your fingers.",
+        "Small print at the bottom: “don’t throw away, keeps your shoe warm”. Bednarz tested it personally.",
+        "One in ten comes out crooked. Bednarz says people read those more carefully."
+      ]
+    },
+    {
+      "id": "look_issue",
+      "name": "Kania’s Table",
+      "lines": [
+        "A captured drone, stripped down to the screws. The screws are sorted by size and by Kania’s mood.",
+        "The issue book: “helmet, 1 pc., return with head inside”. Forty signatures.",
+        "On the back of a Kurogane serial plate someone has pencilled: “my turn now”."
+      ]
+    },
+    {
+      "id": "look_menu",
+      "name": "Kminek’s Menu",
+      "lines": [
+        "“Today: soup. Tomorrow: soup. Sunday: soup with something.” Half the platform has a bet on the something.",
+        "Someone has added: “and when do we get a main course?” The reply: “when we win”.",
+        "Allergies: nuts, milk, Kurogane."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "A note stuck on top: “main course today”. Nobody has taken it down, though that was yesterday."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_triage",
+      "name": "Order of Admission",
+      "lines": [
+        "Point three: “says he’s fine”. Threes skip the queue. Lipa knows the type.",
+        "Tally marks in the corner, one for everyone who walked out on their own feet. They left the paper long ago and carry on across the tiles.",
+        "A pencil on a string, and a second string that used to hold the previous pencil."
+      ]
     }
   ]
 }

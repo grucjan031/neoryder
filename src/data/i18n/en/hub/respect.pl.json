@@ -638,6 +638,102 @@
         "podziw": "Board meeting. Forty minutes about you. The pastries were left untouched.",
         "legenda": "Your code name came up. Then a minute of silence. The best one I have on tape."
       }
+    },
+    {
+      "id": "halszka",
+      "lines": {
+        "obcy": "Szron vouches for you. I'll wait for a second opinion. Mine.",
+        "uznanie": "You've your own lamp on the model. The others are one per squad. Yours is just yours.",
+        "filar": "When you come in, every line goes quiet. I'm not muting them. They're listening to your steps."
+      }
+    },
+    {
+      "id": "zubr",
+      "lines": {
+        "obcy": "Good hands. The rest of you hasn't found out about them yet.",
+        "uznanie": "I show them how you dodge, on the board. I draw badly, but they get the idea.",
+        "filar": "The front row's practising your cut. They've named it. I won't say what, they're meant to concentrate."
+      }
+    },
+    {
+      "id": "kminek",
+      "lines": {
+        "obcy": "Standard portion. Bigger ones are for friends and for the skinny.",
+        "uznanie": "Yours comes from the bottom of the pot. That's where the good things are.",
+        "filar": "I served chairmen in Korona. I never plated for one of them this carefully."
+      }
+    },
+    {
+      "id": "zdzisia",
+      "lines": {
+        "obcy": "Strange coat, strange buttons. We'll see how long you stay.",
+        "uznanie": "I wash yours separately. No, not because of the dirt.",
+        "filar": "They asked me for a thread off your jacket. For luck. I sold them one of mine."
+      }
+    },
+    {
+      "id": "wrobel",
+      "lines": {
+        "obcy": "“From where”: blank. “What for”: blank. I like cards like that. All of it still ahead.",
+        "uznanie": "Your card's full. I've glued on another.",
+        "filar": "Twenty people put you down today under “because of whom”."
+      }
+    },
+    {
+      "id": "heban",
+      "lines": {
+        "obcy": "Here to carry? No? Then at least don't stand in the way.",
+        "uznanie": "My lot say the crates get lighter when you're down here.",
+        "filar": "The lads painted your mark on the hoist. I'm pretending not to notice. It came out straight."
+      }
+    },
+    {
+      "id": "pliszka",
+      "lines": {
+        "obcy": "New boots. Too loud. Give them to Olek, he'll break them in.",
+        "uznanie": "My couriers queue up to carry messages to you. I've had to make a rota.",
+        "filar": "I copied your routes into the manual. The chapter's called “Don't Try This”."
+      }
+    },
+    {
+      "id": "dyszel",
+      "lines": {
+        "obcy": "Ticket? I'm joking. But I was watching to see if you'd jump.",
+        "uznanie": "I've kept you a place in the cab. The second one, right after the kettle.",
+        "filar": "The train has a name now. I won't say what. A hint: you're standing right next to it."
+      }
+    },
+    {
+      "id": "lipa",
+      "lines": {
+        "obcy": "Blood type? I'll write it down before it's needed.",
+        "uznanie": "Patients ask if it's you. I say yes. Their blood pressure settles.",
+        "filar": "The one in bed five got up to see you. I'd been asking him to get up for three weeks."
+      }
+    },
+    {
+      "id": "bednarz",
+      "lines": {
+        "obcy": "I don't print a face without permission. Nobody's ordered yours yet.",
+        "uznanie": "Now they're ordering it. I refuse the face and print only the mark. It goes faster than bread.",
+        "filar": "Someone in Korona reprinted our leaflet about you. On coated paper. I have one. The margins moved me."
+      }
+    },
+    {
+      "id": "malwa",
+      "lines": {
+        "obcy": "You've a voice for radio. The rest is unknown, so not on air just yet.",
+        "uznanie": "They ring to ask if you exist. I say I can't confirm it. They're delighted.",
+        "filar": "I only have to say “tonight” and the whole city turns off its lights. It's for you. So it's darker."
+      }
+    },
+    {
+      "id": "kania",
+      "lines": {
+        "obcy": "Show me how you hold it. Hm. I've seen worse. I've also seen better.",
+        "uznanie": "Your weapon has its own hook here. I hang it up myself.",
+        "filar": "I learned to shoot so I wouldn't be afraid. Since you've been around I keep forgetting half of it."
+      }
     }
   ],
   "greets": [

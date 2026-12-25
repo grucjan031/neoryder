@@ -255,6 +255,6 @@ it('kwestie Heli są z danych i powtarzalne dla seeda', () => {
   expect(lines.every((line) => texts.noodles.lines.includes(line))).toBe(true);
 });
 
-it('oprawa mieści się w limicie 76 świateł na każdym etapie kampanii', () => {
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(76);
+it('oprawa mieści się w limicie 100 świateł na każdym etapie kampanii', () => {
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(100);
 });

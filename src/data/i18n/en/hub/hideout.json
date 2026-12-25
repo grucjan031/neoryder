@@ -142,6 +142,48 @@
     },
     {
       "text": "DUTY ROOM · UNTIL DAWN"
+    },
+    {
+      "text": "AIRLOCK & PLATFORMS ↑"
+    },
+    {
+      "text": "HOSPITAL"
+    },
+    {
+      "text": "PRINT SHOP"
+    },
+    {
+      "text": "ARMOURY"
+    },
+    {
+      "text": "LOWER KAMIENNA"
+    },
+    {
+      "text": "LOWER KAMIENNA"
+    },
+    {
+      "text": "THE FORGE ↑"
+    },
+    {
+      "text": "KITCHEN"
+    },
+    {
+      "text": "LAUNDRY"
+    },
+    {
+      "text": "HQ"
+    },
+    {
+      "text": "ON AIR"
+    },
+    {
+      "text": "LOWER KAMIENNA"
+    },
+    {
+      "text": "TO THE STREETS"
+    },
+    {
+      "text": "OPERATING ROOM"
     }
   ],
   "props": [
@@ -468,6 +510,42 @@
     {
       "id": "look_marks",
       "label": "Count the marks"
+    },
+    {
+      "id": "look_present",
+      "label": "Read the name plates"
+    },
+    {
+      "id": "look_ops",
+      "label": "Look through the reports"
+    },
+    {
+      "id": "look_model",
+      "label": "Lean over the model"
+    },
+    {
+      "id": "look_armor",
+      "label": "Look at the armour"
+    },
+    {
+      "id": "look_toys",
+      "label": "Look in the chest"
+    },
+    {
+      "id": "look_leaflet",
+      "label": "Read a leaflet"
+    },
+    {
+      "id": "look_issue",
+      "label": "Look in the issue book"
+    },
+    {
+      "id": "look_menu",
+      "label": "Read the menu"
+    },
+    {
+      "id": "look_triage",
+      "label": "Read the order"
     }
   ],
   "zones": [
@@ -542,6 +620,42 @@
     {
       "id": "mentor",
       "label": "The Intake"
+    },
+    {
+      "id": "dolna",
+      "label": "Lower Kamienna"
+    },
+    {
+      "id": "dolna_hq",
+      "label": "Headquarters"
+    },
+    {
+      "id": "dolna_camp",
+      "label": "Camp"
+    },
+    {
+      "id": "dolna_drill",
+      "label": "Drill Square"
+    },
+    {
+      "id": "dolna_train",
+      "label": "Armoured Train"
+    },
+    {
+      "id": "dolna_shaft",
+      "label": "Couriers' Stairs"
+    },
+    {
+      "id": "dolna_hospital",
+      "label": "Field Hospital"
+    },
+    {
+      "id": "dolna_press",
+      "label": "Print Shop & Transmitter"
+    },
+    {
+      "id": "dolna_armory",
+      "label": "Armoury"
     }
   ],
   "setPieces": [

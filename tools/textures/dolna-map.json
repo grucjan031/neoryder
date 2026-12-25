@@ -1,0 +1,25 @@
+{
+  "size": [2048, 896],
+  "marks": {
+    "m01-maszty": [250, 640],
+    "m02-punkt-kontrolny": [390, 730],
+    "m03-list-przewozowy": [640, 760],
+    "m04-ladunek-klasy-k": [760, 640],
+    "m05-adiutant": [860, 520],
+    "m06-odlewnia": [610, 540],
+    "m07-nocny-dyzur": [1080, 690],
+    "m08-kwarantanna": [1210, 590],
+    "m09-brat": [1330, 700],
+    "m10-archiwum": [1300, 330],
+    "m11-nadajnik": [1160, 480],
+    "m12-sluza": [1470, 440],
+    "m13-kamerton": [1430, 270],
+    "m14-palacz": [960, 400],
+    "m15-kamienna": [140, 470],
+    "m16-sala-monitorow": [1500, 610],
+    "m17-przerwa-w-dostawie": [1640, 470],
+    "m18-strojenie": [1360, 540],
+    "m19-pion": [1740, 330],
+    "m20-cisza": [1800, 190]
+  }
+}
