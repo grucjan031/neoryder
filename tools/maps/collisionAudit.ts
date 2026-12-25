@@ -149,11 +149,9 @@ export function auditCollisions(
     // Bryły ruchome z kolizją: pierścień obrotowy w dowolnym kącie, wózek szyny na starcie.
     else if (piece.kind === 'spinner' && piece.blocksBullets)
       add(
-        mesh(piece.model, piece.scale)?.setTranslation(
-          piece.position.x,
-          piece.position.y,
-          piece.position.z,
-        ),
+        mesh(piece.model, piece.scale)
+          ?.setTranslation(piece.position.x, piece.position.y, piece.position.z)
+          .setRotation(quatFromEuler({ x: 0, y: piece.yaw ?? 0, z: 0 })),
         `spinner ${piece.model}`,
       );
     else if (piece.kind === 'shuttle') {

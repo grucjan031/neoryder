@@ -1,12 +1,11 @@
 import { Group, InstancedMesh, Matrix4, Mesh, Sphere } from 'three';
 import type { Object3D } from 'three';
-import type { SetPieceDefinition } from '../../world/dressingSchema';
+import { spinnerAngle } from '../../world/shuttles';
+import type { SpinnerDefinition } from '../../world/shuttles';
 import { cloneCityModel } from '../cityModels';
 
-export type SpinnerDefinition = Extract<
-  SetPieceDefinition,
-  { kind: 'spinner' }
->;
+export { spinnerAngle };
+export type { SpinnerDefinition };
 type Definition = SpinnerDefinition;
 type Rider = NonNullable<Definition['riders']>[number];
 
@@ -34,12 +33,6 @@ export interface RiderPose {
   z: number;
   /** Obrót kopii wokół lokalnej osi elementu. */
   turn: number;
-}
-
-/** Kąt obrotu elementu w chwili `timeS`. */
-export function spinnerAngle(def: Definition, timeS: number): number {
-  const phase = (timeS / def.periodS) * Math.PI * 2;
-  return def.swingRad ? def.swingRad * Math.sin(phase) : phase;
 }
 
 /** Pozycja kopii w układzie obracanej piasty; `angle` to bieżący kąt piasty. */

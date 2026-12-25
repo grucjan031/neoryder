@@ -1,4 +1,5 @@
 import type { Vec3 } from '../core/math';
+import { yawRotation } from './bulletBlockers';
 import type { SetPieceDefinition } from './dressingSchema';
 
 export type ShuttleDefinition = Extract<
@@ -35,4 +36,32 @@ export function shuttleArrivals(def: ShuttleDefinition, timeS: number): number {
   const moving = Math.max(0.01, 1 - (def.holdShare ?? 0.3));
   const arrival = (legs - 1 + moving) / (2 * legs);
   return Math.floor(timeS / def.periodS + (def.phase ?? 0) - arrival);
+}
+
+export type SpinnerDefinition = Extract<
+  SetPieceDefinition,
+  { kind: 'spinner' }
+>;
+
+/** Kąt obrotu elementu `spinner` w chwili `timeS`. */
+export function spinnerAngle(def: SpinnerDefinition, timeS: number): number {
+  const phase = (timeS / def.periodS) * Math.PI * 2;
+  return def.swingRad ? def.swingRad * Math.sin(phase) : phase;
+}
+
+/** Obrót modelu w chwili `timeS`: najpierw oś lokalna, potem `yaw` całego elementu. */
+export function spinnerRotation(def: SpinnerDefinition, timeS: number) {
+  const half = spinnerAngle(def, timeS) / 2;
+  const s = Math.sin(half),
+    w = Math.cos(half);
+  const { y, w: c } = yawRotation(def.yaw);
+  const ax = def.axis === 'x' ? s : 0,
+    ay = def.axis === 'y' ? s : 0,
+    az = def.axis === 'z' ? s : 0;
+  return {
+    x: c * ax + y * az,
+    y: c * ay + y * w,
+    z: c * az - y * ax,
+    w: c * w - y * ay,
+  };
 }

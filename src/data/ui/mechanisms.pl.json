@@ -41,7 +41,7 @@
     "shockFloor": "Włącz podłogę porażeniową",
     "thirdRail": "Podaj napięcie na trzecią szynę",
     "vending": "Potrząśnij automatem",
-    "nightShow": "Włącz pokaz nocny",
+    "nightShow": "Zacznij seans",
     "nightShowOff": "Zakończ pokaz nocny",
     "coldFlush": "Zrzuć zimną wodę z filtrów",
     "choir": "Puść chór na pełną głośność",
@@ -64,7 +64,13 @@
     "lineStop": "Zatrzymaj linię",
     "acidDump": "Otwórz zrzut kwasu",
     "moveCollars": "Przesuń gablotę",
-    "regenSoup": "Weź obiad regeneracyjny"
+    "regenSoup": "Weź obiad regeneracyjny",
+    "museumAlarm": "Wciśnij alarm muzeum",
+    "stirStorm": "Zamieszaj burzę",
+    "feedCrane": "Nakarm Żurawia",
+    "searchZero": "Zajrzyj do Eksponatu 0",
+    "sitThrone": "Usiądź na tronie",
+    "shakeGlobe": "Potrząśnij kulą"
   },
   "messages": {
     "vaneSafe": "Sejf Vane’a: kod 0451. Pułkownik czyta klasykę.",
@@ -81,6 +87,13 @@
     "wieszczAnswer": "Pytanie: „Co mnie czeka?”. Odpowiedź: „Schody, hałas i premia dla ochrony. Proszę ocenić rozmowę”.",
     "lineStopped": "Linia stoi. Koszt: 41 000 kredytów na sekundę. Potrącimy z Państwa premii.",
     "seriesR": "Karta serii R: czternaście obroży na czternaście szyj. Trzynaście oznaczono jako „zużyte”.",
-    "siliconSoup": "Zupa krzemowa: chrupie. Dietetyk zakładowy zapewnia, że to zaleta."
+    "siliconSoup": "Zupa krzemowa: chrupie. Dietetyk zakładowy zapewnia, że to zaleta.",
+    "teaStorm": "Burza zamieszana. Muzeum nie odpowiada za fryzury.",
+    "craneFed": "Żuraw nakarmiony. Kontener: 1, pracownicy: 0, komunikat: „zgodnie z planem”.",
+    "nightShow": "Seans: „Niebo sprzed smogu”. Prosimy o ciszę i niestrzelanie do Księżyca.",
+    "zeroOpen": "Lasery wyłączone. W dzienniku: „Awaria, sprząta Pan Zenon”.",
+    "exhibitZero": "Eksponat 0: pusta skrzynia w kształcie człowieka. Etykieta: „Rezonant. Dostawa: gdy się znajdzie. Kuratorowi ani słowa.”",
+    "throne": "Tron ostatniego króla miasta. Wygodny. Spłuczka działa.",
+    "snowGlobe": "W kuli pada śnieg i ktoś macha z dźwigu. Paragon: „Wspomnienie, sztuk 1”."
   }
 }
