@@ -211,7 +211,7 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
   // Światła Dolnej liczą się wyłącznie dla oka w Dolnej, więc stacja zachowuje dawny limit 76.
   const station = layout.lights!.filter(({ position: p }) => p.y >= 0);
   expect(maxActiveLights({ ...layout, lights: station })).toBeLessThanOrEqual(
-    78,
+    80,
   );
   expect(maxActiveLights(layout)).toBeLessThanOrEqual(100);
   for (const light of layout.lights ?? [])

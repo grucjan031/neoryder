@@ -2,7 +2,7 @@
 Układ lokalny kości: +Y w górę, +Z w przód (jak glTF). Węzły: `<id>__head`, `__lids`, `__mouth`, `__lip`,
 `__chest`, `__garb` (duże elementy stroju, widoczne z daleka), `__hand_r`, `__hand_l`. Nazwa materiału niesie kolor (`c_rrggbb`, `skin_rrggbb`) albo rolę (`mat_npc_accent`,
 `mat_npc_outer`).
-blender -b --factory-startup --python-exit-code 1 -P tools/blender/residents.py -- [--only mira,hela] [--sheet plik.png]
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/residents.py -- [--cast dolna] [--only mira,hela] [--sheet plik.png]
 """
 import random
 import sys
@@ -875,11 +875,23 @@ def outfits():
         c = look.get("colors")
         if c:
             COLORS[n["id"]] = (c["outer"][1:], c["shirt"][1:])
+    if "--cast" in sys.argv:
+        for k, v in _looks.items():
+            OUTFIT[k] = (v["look"]["torso"], 0)
+            COLORS[k] = (v["look"]["colors"]["outer"][1:], v["look"]["colors"]["shirt"][1:])
     OUTFIT.update(mira=("vest", 0), wolan=("coat", 1), szron=("jacket", 2), bajt=("vest", 3), tomasz=("vest", 4), ida=("coat", 3), tymon=("jacket", 4), ocalala=("vest", 9))
 
 
 exec((Path(__file__).with_name("residents_cast.py")).read_text(encoding="utf-8"))
 exec((Path(__file__).with_name("residents_garb.py")).read_text(encoding="utf-8"))
+if "--cast" in sys.argv:
+    # Osobna obsada i osobny plik, np. `--cast dolna` → `npc_dolna.glb`; kolory z `crowdCasts.json`.
+    import json as _json
+    CAST = sys.argv[sys.argv.index("--cast")+1]
+    OUT = REPO/f"public/assets/models/npc_{CAST}.glb"
+    WHO.clear()
+    exec((Path(__file__).with_name(f"residents_{CAST}.py")).read_text(encoding="utf-8"))
+    _looks = _json.loads((REPO/"tools/hub/kamienna/crowdCasts.json").read_text(encoding="utf-8"))
 
 
 # --- eksport ---
