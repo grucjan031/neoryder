@@ -2949,6 +2949,12 @@ export const tuning = {
     mirrorProbeDelayFrames: 40,
     dripPeriodS: 1.8,
   },
+  /** Ruchome elementy scenografii: hamowanie linii, luz pełnych brył, zasięg odgłosów rytmu. */
+  movingPieces: {
+    rampS: 0.7,
+    slackM: 0.04,
+    beatRangeM: 16,
+  },
   /** Ekrany `voiceScreen` (run31): tempo wypisywania, postój gotowego zdania, przerwa i próg „mało zdrowia”. */
   modelVoice: {
     tokenS: 0.11,

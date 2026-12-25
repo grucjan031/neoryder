@@ -41,7 +41,7 @@
     "shockFloor": "Electrify the floor",
     "thirdRail": "Energize the third rail",
     "vending": "Shake the vending machine",
-    "nightShow": "Start the night show",
+    "nightShow": "Start the show",
     "nightShowOff": "End the night show",
     "coldFlush": "Flush the cold filter water",
     "choir": "Play the choir at full volume",
@@ -60,7 +60,17 @@
     "fortune": "Ask Zenobia",
     "askUnanswerable": "Ask an unanswerable question",
     "moveTapes": "Slide the tape rack",
-    "askWieszcz": "Ask Wieszcz"
+    "askWieszcz": "Ask Wieszcz",
+    "lineStop": "Stop the line",
+    "acidDump": "Open the acid dump",
+    "moveCollars": "Slide the display case",
+    "regenSoup": "Take the regeneration meal",
+    "museumAlarm": "Trigger the museum alarm",
+    "stirStorm": "Stir the storm",
+    "feedCrane": "Feed the Crane",
+    "searchZero": "Look inside Exhibit 0",
+    "sitThrone": "Sit on the throne",
+    "shakeGlobe": "Shake the globe"
   },
   "messages": {
     "vaneSafe": "Vane’s safe: code 0451. The Colonel reads the classics.",
@@ -74,6 +84,16 @@
     "locker13": "Locker 13: flip-flops, a rubber duck and a grudge from 2061. “Will collect after the truce.”",
     "wieszczSilent": "“Has anyone ever read me?” Wieszcz falls silent. The first time in two years.",
     "collectionR": "Collection R: 14 tapes and one empty slot. It is labelled with your number.",
-    "wieszczAnswer": "Question: “What awaits me?” Answer: “Stairs, noise and a bonus for security. Please rate this conversation.”"
+    "wieszczAnswer": "Question: “What awaits me?” Answer: “Stairs, noise and a bonus for security. Please rate this conversation.”",
+    "lineStopped": "The line has stopped. Cost: 41,000 credits per second. It will come out of your bonus.",
+    "seriesR": "Series R sheet: fourteen collars for fourteen necks. Thirteen are marked “used”.",
+    "siliconSoup": "Silicon soup: it crunches. The company dietitian insists this is a feature.",
+    "teaStorm": "Storm stirred. The museum accepts no liability for hairstyles.",
+    "craneFed": "Crane fed. Containers: 1, employees: 0, statement: “according to plan”.",
+    "nightShow": "Now showing: “The Sky Before Smog”. Please be quiet and do not shoot the Moon.",
+    "zeroOpen": "Lasers off. The log says: “Fault, Mr Zenon is mopping”.",
+    "exhibitZero": "Exhibit 0: an empty crate shaped like a person. Label: “Resonant. Delivery: once found. Not a word to the curator.”",
+    "throne": "Throne of the city’s last king. Comfortable. The flush works.",
+    "snowGlobe": "It snows in the globe and someone waves from the crane. Receipt: “Memory, qty 1”."
   }
 }

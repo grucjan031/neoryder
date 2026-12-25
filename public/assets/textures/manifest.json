@@ -8098,5 +8098,1045 @@
     "dominantColor": "#2bff2b",
     "description": "Hologram: oczy Wieszcza",
     "bytes": 10428
+  },
+  {
+    "id": "run32_clean",
+    "category": "surfaces",
+    "path": "surfaces/run32_clean.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c5c6b9",
+    "description": "Perforowana podłoga sali czystej",
+    "bytes": 106372
+  },
+  {
+    "id": "run32_panel",
+    "category": "surfaces",
+    "path": "surfaces/run32_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d9d5c4",
+    "description": "Panele ścienne sali czystej",
+    "bytes": 11978
+  },
+  {
+    "id": "run32_wet",
+    "category": "surfaces",
+    "path": "surfaces/run32_wet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7a8667",
+    "description": "Wyżarta posadzka strefy mokrej",
+    "bytes": 26312
+  },
+  {
+    "id": "run32_grimy",
+    "category": "surfaces",
+    "path": "surfaces/run32_grimy.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#9b9584",
+    "description": "Beton zaplecza z olejną lamperią",
+    "bytes": 45556
+  },
+  {
+    "id": "run32_glaze",
+    "category": "surfaces",
+    "path": "surfaces/run32_glaze.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#99b89a",
+    "description": "Seledynowe kafle z zaciekami",
+    "bytes": 47330
+  },
+  {
+    "id": "run32_terrazzo",
+    "category": "surfaces",
+    "path": "surfaces/run32_terrazzo.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c8ba95",
+    "description": "Lastryko stołówki",
+    "bytes": 185528
+  },
+  {
+    "id": "run32_canteen",
+    "category": "surfaces",
+    "path": "surfaces/run32_canteen.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d7cba6",
+    "description": "Ściana stołówki ze wzorem ścieżek",
+    "bytes": 27410
+  },
+  {
+    "id": "run32_filter",
+    "category": "surfaces",
+    "path": "surfaces/run32_filter.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5c6477",
+    "description": "Strop filtrów powietrza",
+    "bytes": 173970
+  },
+  {
+    "id": "run32_mesh",
+    "category": "surfaces",
+    "path": "surfaces/run32_mesh.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1d222c",
+    "description": "Krata pomostów",
+    "bytes": 18814
+  },
+  {
+    "id": "run32_facade",
+    "category": "surfaces",
+    "path": "surfaces/run32_facade.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#85898a",
+    "description": "Elewacja fabryki",
+    "bytes": 14082
+  },
+  {
+    "id": "run32_dust",
+    "category": "posters",
+    "path": "posters/run32_dust.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#39487a",
+    "description": "Plakat: pył to wróg",
+    "bytes": 56108
+  },
+  {
+    "id": "run32_gown",
+    "category": "posters",
+    "path": "posters/run32_gown.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e4ddc8",
+    "description": "Instrukcja kombinezonu",
+    "bytes": 60022
+  },
+  {
+    "id": "run32_robot",
+    "category": "posters",
+    "path": "posters/run32_robot.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#5a4889",
+    "description": "Pracownik miesiąca: Ramię nr 4",
+    "bytes": 33664
+  },
+  {
+    "id": "run32_plan",
+    "category": "posters",
+    "path": "posters/run32_plan.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#1b2647",
+    "description": "Plan linii",
+    "bytes": 55884
+  },
+  {
+    "id": "run32_series",
+    "category": "posters",
+    "path": "posters/run32_series.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#d6cbac",
+    "description": "Karta wyrobu serii R",
+    "bytes": 49126
+  },
+  {
+    "id": "run32_ideas",
+    "category": "posters",
+    "path": "posters/run32_ideas.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#e7e5d8",
+    "description": "Tablica pomysłów załogi",
+    "bytes": 90202
+  },
+  {
+    "id": "run32_sign_krzem",
+    "category": "signs",
+    "path": "signs/run32_sign_krzem.webp",
+    "width": 1536,
+    "height": 512,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: Kurogane Krzem",
+    "bytes": 26998
+  },
+  {
+    "id": "run32_sign_1",
+    "category": "signs",
+    "path": "signs/run32_sign_1.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#261a03",
+    "description": "Neon: krok 1, krzem",
+    "bytes": 18358
+  },
+  {
+    "id": "run32_sign_2",
+    "category": "signs",
+    "path": "signs/run32_sign_2.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091329",
+    "description": "Neon: krok 2, cięcie",
+    "bytes": 16010
+  },
+  {
+    "id": "run32_sign_3",
+    "category": "signs",
+    "path": "signs/run32_sign_3.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#122a0b",
+    "description": "Neon: krok 3, płukanie",
+    "bytes": 18770
+  },
+  {
+    "id": "run32_sign_4",
+    "category": "signs",
+    "path": "signs/run32_sign_4.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#261a03",
+    "description": "Neon: krok 4, światło",
+    "bytes": 20212
+  },
+  {
+    "id": "run32_sign_5",
+    "category": "signs",
+    "path": "signs/run32_sign_5.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#a683ff",
+    "description": "Neon: krok 5, trawienie",
+    "bytes": 15064
+  },
+  {
+    "id": "run32_sign_6",
+    "category": "signs",
+    "path": "signs/run32_sign_6.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#6999ff",
+    "description": "Neon: krok 6, badanie",
+    "bytes": 16640
+  },
+  {
+    "id": "run32_sign_7",
+    "category": "signs",
+    "path": "signs/run32_sign_7.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: krok 7, montaż",
+    "bytes": 15512
+  },
+  {
+    "id": "run32_sign_8",
+    "category": "signs",
+    "path": "signs/run32_sign_8.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#94ff7a",
+    "description": "Neon: krok 8, test",
+    "bytes": 15798
+  },
+  {
+    "id": "run32_sign_9",
+    "category": "signs",
+    "path": "signs/run32_sign_9.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#261a03",
+    "description": "Neon: krok 9, pakowanie",
+    "bytes": 19476
+  },
+  {
+    "id": "run32_sign_10",
+    "category": "signs",
+    "path": "signs/run32_sign_10.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#12290c",
+    "description": "Neon: krok 10, wysyłka",
+    "bytes": 20552
+  },
+  {
+    "id": "run32_sign_stolowka",
+    "category": "signs",
+    "path": "signs/run32_sign_stolowka.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#0d2109",
+    "description": "Neon: stołówka",
+    "bytes": 18344
+  },
+  {
+    "id": "run32_sign_pralnia",
+    "category": "signs",
+    "path": "signs/run32_sign_pralnia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091327",
+    "description": "Neon: pralnia",
+    "bytes": 15744
+  },
+  {
+    "id": "run32_sign_wiatr",
+    "category": "signs",
+    "path": "signs/run32_sign_wiatr.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: wentylatornia",
+    "bytes": 16030
+  },
+  {
+    "id": "run32_sign_media",
+    "category": "signs",
+    "path": "signs/run32_sign_media.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#231803",
+    "description": "Neon: media",
+    "bytes": 16976
+  },
+  {
+    "id": "run32_sign_scieki",
+    "category": "signs",
+    "path": "signs/run32_sign_scieki.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#12290c",
+    "description": "Neon: ścieki",
+    "bytes": 17548
+  },
+  {
+    "id": "run32_sign_proznia",
+    "category": "signs",
+    "path": "signs/run32_sign_proznia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#130c23",
+    "description": "Neon: próżnia",
+    "bytes": 14202
+  },
+  {
+    "id": "screen_run32",
+    "category": "screens",
+    "path": "screens/screen_run32.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany fabryki chipów",
+    "bytes": 506130
+  },
+  {
+    "id": "label_run32",
+    "category": "labels",
+    "path": "labels/label_run32.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#e6deca",
+    "description": "Naklejki, płytki i laminaty fabryki chipów",
+    "bytes": 331986
+  },
+  {
+    "id": "run32_holo_chip",
+    "category": "holo",
+    "path": "holo/run32_holo_chip.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#023702",
+    "description": "Hologram: układ KA-7",
+    "bytes": 24852
+  },
+  {
+    "id": "run32_lane",
+    "category": "decals",
+    "path": "decals/run32_lane.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#da9b35",
+    "description": "Pas marszruty na podłodze: strzałki i płytka",
+    "bytes": 13678
+  },
+  {
+    "id": "run32_steps",
+    "category": "decals",
+    "path": "decals/run32_steps.webp",
+    "width": 256,
+    "height": 2560,
+    "dominantColor": "#da9b35",
+    "description": "Numery etapów linii na podłogę, dziesięć pól",
+    "bytes": 128416
+  },
+  {
+    "id": "run33_floor",
+    "category": "surfaces",
+    "path": "surfaces/run33_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#76819d",
+    "description": "Lastryko atrium z mosiężnymi fugami",
+    "bytes": 52896
+  },
+  {
+    "id": "run33_wall_hall",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_hall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c6cad8",
+    "description": "Ściana atrium z kanelurami",
+    "bytes": 12614
+  },
+  {
+    "id": "run33_wall_flood",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_flood.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#879d86",
+    "description": "Ściana z linią wody i datami powodzi",
+    "bytes": 29148
+  },
+  {
+    "id": "run33_wall_storm",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_storm.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#4b5498",
+    "description": "Ściana sali Burza w szklance",
+    "bytes": 21752
+  },
+  {
+    "id": "run33_wall_daily",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_daily.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d4b26a",
+    "description": "Ściana z fryzem codziennych rzeczy",
+    "bytes": 16950
+  },
+  {
+    "id": "run33_wall_robot",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_robot.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7a849a",
+    "description": "Ściana galerii robotów",
+    "bytes": 17500
+  },
+  {
+    "id": "run33_wall_planet",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_planet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2e3466",
+    "description": "Ściana planetarium",
+    "bytes": 18658
+  },
+  {
+    "id": "run33_wall_legend",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_legend.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#74629a",
+    "description": "Ściana Gabinetu Bajek z wycinanką",
+    "bytes": 16652
+  },
+  {
+    "id": "run33_wall_white",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_white.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c7cbd3",
+    "description": "Ściana wystawy w montażu",
+    "bytes": 15122
+  },
+  {
+    "id": "run33_wall_shop",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_shop.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d5a43b",
+    "description": "Ściana sklepu w pasy",
+    "bytes": 10372
+  },
+  {
+    "id": "run33_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/run33_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#38415d",
+    "description": "Sufit galerii z lameli",
+    "bytes": 6396
+  },
+  {
+    "id": "run33_parquet",
+    "category": "surfaces",
+    "path": "surfaces/run33_parquet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#876846",
+    "description": "Parkiet w jodełkę",
+    "bytes": 38760
+  },
+  {
+    "id": "run33_cloth",
+    "category": "surfaces",
+    "path": "surfaces/run33_cloth.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#4b559a",
+    "description": "Obrus w kratę",
+    "bytes": 84398
+  },
+  {
+    "id": "run33_depth",
+    "category": "surfaces",
+    "path": "surfaces/run33_depth.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5c776b",
+    "description": "Posadzka: mapa głębokości",
+    "bytes": 76754
+  },
+  {
+    "id": "run33_stars",
+    "category": "surfaces",
+    "path": "surfaces/run33_stars.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#252b58",
+    "description": "Wykładzina planetarium",
+    "bytes": 84396
+  },
+  {
+    "id": "run33_parade",
+    "category": "surfaces",
+    "path": "surfaces/run33_parade.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5c6582",
+    "description": "Posadzka galerii robotów",
+    "bytes": 18092
+  },
+  {
+    "id": "run33_confetti",
+    "category": "surfaces",
+    "path": "surfaces/run33_confetti.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#cdc5b1",
+    "description": "Lastryko sklepu",
+    "bytes": 74982
+  },
+  {
+    "id": "run33_garden",
+    "category": "surfaces",
+    "path": "surfaces/run33_garden.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a6ac98",
+    "description": "Płyty ogrodu z mchem",
+    "bytes": 36082
+  },
+  {
+    "id": "run33_sign_muzeum",
+    "category": "signs",
+    "path": "signs/run33_sign_muzeum.webp",
+    "width": 2048,
+    "height": 512,
+    "dominantColor": "#fff5e4",
+    "description": "Neon Muzeum Dobrej Pamięci",
+    "bytes": 38040
+  },
+  {
+    "id": "run33_sign_dolne",
+    "category": "signs",
+    "path": "signs/run33_sign_dolne.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#12290c",
+    "description": "Neon: DZIELNICE DOLNE",
+    "bytes": 14742
+  },
+  {
+    "id": "run33_sign_burza",
+    "category": "signs",
+    "path": "signs/run33_sign_burza.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#081328",
+    "description": "Neon: BURZA W SZKLANCE",
+    "bytes": 14750
+  },
+  {
+    "id": "run33_sign_zycie",
+    "category": "signs",
+    "path": "signs/run33_sign_zycie.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#261a03",
+    "description": "Neon: ŻYCIE CODZIENNE",
+    "bytes": 16000
+  },
+  {
+    "id": "run33_sign_roboty",
+    "category": "signs",
+    "path": "signs/run33_sign_roboty.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: ROBOTY",
+    "bytes": 10374
+  },
+  {
+    "id": "run33_sign_niebo",
+    "category": "signs",
+    "path": "signs/run33_sign_niebo.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#140d26",
+    "description": "Neon: NIEBO",
+    "bytes": 8440
+  },
+  {
+    "id": "run33_sign_ogrod",
+    "category": "signs",
+    "path": "signs/run33_sign_ogrod.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#12280c",
+    "description": "Neon: OGRÓD",
+    "bytes": 12322
+  },
+  {
+    "id": "run33_sign_bajki",
+    "category": "signs",
+    "path": "signs/run33_sign_bajki.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#130d26",
+    "description": "Neon: GABINET BAJEK",
+    "bytes": 13248
+  },
+  {
+    "id": "run33_sign_sklep",
+    "category": "signs",
+    "path": "signs/run33_sign_sklep.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#261903",
+    "description": "Neon: SKLEP",
+    "bytes": 11620
+  },
+  {
+    "id": "run33_sign_zaplecze",
+    "category": "signs",
+    "path": "signs/run33_sign_zaplecze.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#fef3dd",
+    "description": "Neon: TU NIC NIE MA",
+    "bytes": 12632
+  },
+  {
+    "id": "run33_sign_prezes",
+    "category": "signs",
+    "path": "signs/run33_sign_prezes.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#271903",
+    "description": "Neon: PREZES",
+    "bytes": 13438
+  },
+  {
+    "id": "run33_sign_kasa",
+    "category": "signs",
+    "path": "signs/run33_sign_kasa.webp",
+    "width": 1024,
+    "height": 320,
+    "dominantColor": "#261903",
+    "description": "Neon: KASA",
+    "bytes": 12548
+  },
+  {
+    "id": "run33_medalion",
+    "category": "decals",
+    "path": "decals/run33_medalion.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#dbd5c3",
+    "description": "Medalion osi czasu w posadzce atrium",
+    "bytes": 220760
+  },
+  {
+    "id": "screen_run33",
+    "category": "screens",
+    "path": "screens/screen_run33.webp",
+    "width": 2048,
+    "height": 1024,
+    "dominantColor": "#0e152e",
+    "description": "Ekrany muzeum",
+    "bytes": 181510
+  },
+  {
+    "id": "label_run33",
+    "category": "labels",
+    "path": "labels/label_run33.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#f3edda",
+    "description": "Tabliczki eksponatów",
+    "bytes": 433470
+  },
+  {
+    "id": "label_run33_goods",
+    "category": "labels",
+    "path": "labels/label_run33_goods.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#2b3566",
+    "description": "Banery, skrzynie i pamiątki muzeum",
+    "bytes": 318422
+  },
+  {
+    "id": "run33_intro_hall",
+    "category": "posters",
+    "path": "posters/run33_intro_hall.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#2a3565",
+    "description": "Tekst sali: Atrium Żurawia",
+    "bytes": 58762
+  },
+  {
+    "id": "run33_intro_flood",
+    "category": "posters",
+    "path": "posters/run33_intro_flood.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#3c574d",
+    "description": "Tekst sali: Dzielnice Dolne",
+    "bytes": 43322
+  },
+  {
+    "id": "run33_intro_storm",
+    "category": "posters",
+    "path": "posters/run33_intro_storm.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#39417c",
+    "description": "Tekst sali: Burza W Szklance",
+    "bytes": 49196
+  },
+  {
+    "id": "run33_intro_daily",
+    "category": "posters",
+    "path": "posters/run33_intro_daily.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#886437",
+    "description": "Tekst sali: Życie Codzienne",
+    "bytes": 42444
+  },
+  {
+    "id": "run33_intro_robots",
+    "category": "posters",
+    "path": "posters/run33_intro_robots.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#3a435e",
+    "description": "Tekst sali: Galeria Robotów",
+    "bytes": 46888
+  },
+  {
+    "id": "run33_intro_planet",
+    "category": "posters",
+    "path": "posters/run33_intro_planet.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#3b3275",
+    "description": "Tekst sali: Niebo Sprzed Smogu",
+    "bytes": 41952
+  },
+  {
+    "id": "run33_intro_garden",
+    "category": "posters",
+    "path": "posters/run33_intro_garden.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#3d5e47",
+    "description": "Tekst sali: Ogród Ostatnich Roślin",
+    "bytes": 43146
+  },
+  {
+    "id": "run33_intro_tales",
+    "category": "posters",
+    "path": "posters/run33_intro_tales.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#513e7b",
+    "description": "Tekst sali: Gabinet Bajek",
+    "bytes": 43620
+  },
+  {
+    "id": "run33_intro_temp",
+    "category": "posters",
+    "path": "posters/run33_intro_temp.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#6b5a3a",
+    "description": "Tekst sali: Wystawa W Montażu",
+    "bytes": 43848
+  },
+  {
+    "id": "run33_rules",
+    "category": "posters",
+    "path": "posters/run33_rules.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e2d9bc",
+    "description": "Regulamin muzeum",
+    "bytes": 57918
+  },
+  {
+    "id": "run33_exit",
+    "category": "posters",
+    "path": "posters/run33_exit.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#d5a43c",
+    "description": "Wyjście tylko przez sklep",
+    "bytes": 40082
+  },
+  {
+    "id": "run33_plan",
+    "category": "posters",
+    "path": "posters/run33_plan.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#e2d9bc",
+    "description": "Plan muzeum",
+    "bytes": 48794
+  },
+  {
+    "id": "run33_frieze",
+    "category": "posters",
+    "path": "posters/run33_frieze.webp",
+    "width": 2048,
+    "height": 512,
+    "dominantColor": "#406a67",
+    "description": "Fryz: historia Dzielnic Dolnych",
+    "bytes": 38584
+  },
+  {
+    "id": "run33_map_r",
+    "category": "posters",
+    "path": "posters/run33_map_r.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#292e4c",
+    "description": "Mapa poszukiwań rezonantów",
+    "bytes": 59774
+  },
+  {
+    "id": "run33_photos",
+    "category": "posters",
+    "path": "posters/run33_photos.webp",
+    "width": 2048,
+    "height": 768,
+    "dominantColor": "#efe7ce",
+    "description": "Retusz fotografii",
+    "bytes": 145324
+  },
+  {
+    "id": "run33_deliveries",
+    "category": "posters",
+    "path": "posters/run33_deliveries.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e2d9bc",
+    "description": "Lista dostaw",
+    "bytes": 46942
+  },
+  {
+    "id": "run33_art_flood",
+    "category": "posters",
+    "path": "posters/run33_art_flood.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#3a376a",
+    "description": "Obraz: nocna ulica pod wodą",
+    "bytes": 132502
+  },
+  {
+    "id": "run33_art_dance",
+    "category": "posters",
+    "path": "posters/run33_art_dance.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#393a5a",
+    "description": "Obraz: taniec nad powodzią",
+    "bytes": 134096
+  },
+  {
+    "id": "run33_art_chair",
+    "category": "posters",
+    "path": "posters/run33_art_chair.webp",
+    "width": 672,
+    "height": 896,
+    "dominantColor": "#1c1a1a",
+    "description": "Portret Prezesa",
+    "bytes": 59562
+  },
+  {
+    "id": "run33_art_cranes",
+    "category": "posters",
+    "path": "posters/run33_art_cranes.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#d8ba8d",
+    "description": "Obraz: żurawie w naturze",
+    "bytes": 93536
+  },
+  {
+    "id": "run33_art_wander",
+    "category": "posters",
+    "path": "posters/run33_art_wander.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#ede2ca",
+    "description": "Drzeworyt: wędrowiec i kamienie",
+    "bytes": 136892
+  },
+  {
+    "id": "run33_art_cradle",
+    "category": "posters",
+    "path": "posters/run33_art_cradle.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#1b171c",
+    "description": "Drzeworyt: bajka przy piecu",
+    "bytes": 120918
+  },
+  {
+    "id": "run33_art_bell",
+    "category": "posters",
+    "path": "posters/run33_art_bell.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#dbccad",
+    "description": "Drzeworyt: góra i kręgi dźwięku",
+    "bytes": 169564
+  },
+  {
+    "id": "run33_art_teastorm",
+    "category": "posters",
+    "path": "posters/run33_art_teastorm.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#171825",
+    "description": "Obraz: statek w szklance",
+    "bytes": 111422
+  },
+  {
+    "id": "run33_art_cook",
+    "category": "posters",
+    "path": "posters/run33_art_cook.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#282e47",
+    "description": "Reklama robota kuchennego",
+    "bytes": 68418
+  },
+  {
+    "id": "run33_art_moon",
+    "category": "posters",
+    "path": "posters/run33_art_moon.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#473657",
+    "description": "Obraz: Księżyc w leasingu",
+    "bytes": 100092
+  },
+  {
+    "id": "run33_art_dandelion",
+    "category": "posters",
+    "path": "posters/run33_art_dandelion.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#f6ecca",
+    "description": "Tablica botaniczna: mlecz",
+    "bytes": 85034
+  },
+  {
+    "id": "run33_art_nettle",
+    "category": "posters",
+    "path": "posters/run33_art_nettle.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#f9f1c6",
+    "description": "Tablica botaniczna: pokrzywa",
+    "bytes": 83328
+  },
+  {
+    "id": "run33_art_cave",
+    "category": "posters",
+    "path": "posters/run33_art_cave.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#ba8449",
+    "description": "Malowidło: rodzina przy telewizorze",
+    "bytes": 126012
+  },
+  {
+    "id": "run33_art_sock",
+    "category": "posters",
+    "path": "posters/run33_art_sock.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#ede6d4",
+    "description": "Obraz: ołtarz skarpet",
+    "bytes": 99256
+  },
+  {
+    "id": "run33_wall_back",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_back.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7c8295",
+    "description": "Ściana zaplecza muzeum",
+    "bytes": 8492
+  },
+  {
+    "id": "run33_wall_garden",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_garden.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a9baa4",
+    "description": "Ściana oranżerii z rycinami",
+    "bytes": 27188
   }
 ]

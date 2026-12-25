@@ -96,6 +96,8 @@ describe('rzut pokoju na minimapę', () => {
     'run28',
     'run30',
     'run31',
+    'run32',
+    'run33',
     'arenaRailYard',
     'boss1',
   ])(

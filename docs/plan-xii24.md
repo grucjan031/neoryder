@@ -110,10 +110,12 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                             |
 | F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                     |
 | J rozbudowa kryjówki    | zrobione, scalone: Kamienna Dolna, hala z obozem, sztabem, szpitalem, drukarnią i zbrojownią; stan 60–384 osób zależny od postępu; ocena 8,7, do 9 w etapie 4 |
-| G run32                 | w toku, gałąź `run32`, worktree `neoryder-run28`                                                                                                              |
+| G run32                 | zrobione, scalone: fabryka chipów „Krzem” z działającą linią; do puli dopiero w etapie 4                                                                      |
 | I balans                | w toku, gałąź `balans`, worktree `neoryder-run30`                                                                                                             |
-| H run33                 | w toku, gałąź `run33`, worktree `neoryder-run29`                                                                                                              |
-| etap 4                  | czeka                                                                                                                                                         |
+| H run33                 | zrobione, scalone: Muzeum Dobrej Pamięci; do puli dopiero w etapie 4                                                                                          |
+| K kryjówka 9/10         | w toku, gałąź `kryjowka-9`, worktree `neoryder-run28` (podpowiedź E, przechodnie, podłogi, światło, płynność, panel Seweryna)                                 |
+| L poprawki z uwag       | w toku, gałąź `poprawki-xii25`, worktree `neoryder-run29` (mapy, misje, perki, efekty)                                                                        |
+| etap 4                  | czeka: pula run1–run33, pełne testy z e2e, przegląd całości                                                                                                   |
 
 ## Uwagi do etapu I i 4
 
@@ -135,3 +137,7 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 - `arenaPerf` puszczać osobno od reszty testów.
 - Kryjówka do 9/10: puste podłogi w szpitalu i na placu (zwłaszcza na poziomie 1), jasna plama na suficie szpitala i zbrojowni, przechodnie wchodzący prosto w kamerę, tłum przejmuje podpowiedź E (pierwszeństwo dla stacji i postaci z imieniem), kropkowany kontur tłumu z bliska, rytm musztry niezgrany z ciosami.
 - Kryjówka, płynność: Kuźnia patrząca na południe 129 → 80 (nowy zapis) i 92 → 71 kl./s (koniec gry); przy obciążonym komputerze sale schodzą do 41–45.
+- run32: goły asfalt na placu przed rampą, ściany w trawialni i linii R bliskie prześwietlenia, powtarzalne moduły ścian, wieżyczka raz utknęła u szczytu zachodnich schodów hali.
+- Dysk C: bywa prawie pełny; buildy i zrzuty robocze zapisywać na D: i usuwać po pomiarze.
+- run33: otwarte podłogi w Życiu codziennym i Ogrodzie, podobne sufity parteru, ciemny koniec magazynu, linki balustrad zlewające się z daleka w czarny pas, powtarzające się plansze.
+- Gracz stojący dokładnie na przekątnej dużej kwadratowej płyty podłogi może wypaść z mapy (szczegóły w `docs/systems/rooms.md`): sprawdzić wszystkie mapy i misje.

@@ -7,16 +7,51 @@ import {
   SRGBColorSpace,
 } from 'three';
 import { tuning } from '../../core/tuning';
-import texts from '../../data/ui/modelVoice.pl.json';
 import type { SetPieceDefinition } from '../../world/dressingSchema';
 import { getPowerLevel } from '../powerLevel';
-import { ModelVoice } from './modelVoice';
+import { ModelVoice, VOICE_TEXTS } from './modelVoice';
+import type { VoiceSpeaker } from './modelVoice';
 import { disposeCityGroup } from './resources';
 
 type Definition = Extract<SetPieceDefinition, { kind: 'voiceScreen' }>;
 const W = 1024,
   H = 320,
   FONT = 'Rajdhani, "Segoe UI", sans-serif';
+
+/** Wygląd ekranu mówiącego. */
+const LOOKS: Record<
+  VoiceSpeaker,
+  {
+    paper: string;
+    frame: string;
+    bar?: string;
+    name: string;
+    status: string;
+    ink: string;
+    mark: string;
+    markInk: string;
+  }
+> = {
+  wieszcz: {
+    paper: '#080c16',
+    frame: '#3a2f6e',
+    name: '#8a5cff',
+    status: '#7a5a22',
+    ink: '#fff1d6',
+    mark: '#ffae1a',
+    markInk: '#080c16',
+  },
+  guide: {
+    paper: '#d9cda9',
+    frame: '#8f6d2c',
+    bar: '#232a47',
+    name: '#ffe2a8',
+    status: '#c9a24f',
+    ink: '#171b33',
+    mark: '#584a86',
+    markInk: '#fff1d6',
+  },
+};
 
 /** Podział tokenów na wiersze o szerokości `width`; `measure` mierzy tekst w pikselach. */
 export function wrapTokens(
@@ -53,6 +88,7 @@ export function wrapTokens(
 export class VoiceScreens {
   readonly root = new Group();
   readonly voice: ModelVoice;
+  private readonly speaker: VoiceSpeaker;
   private readonly texture?: CanvasTexture;
   private readonly context?: CanvasRenderingContext2D;
   private readonly material: MeshBasicMaterial;
@@ -62,7 +98,8 @@ export class VoiceScreens {
 
   constructor(defs: readonly Definition[], seed: string) {
     this.root.name = 'voice-screens';
-    this.voice = new ModelVoice(seed);
+    this.speaker = defs[0]?.speaker ?? 'wieszcz';
+    this.voice = new ModelVoice(seed, this.speaker);
     const canvas =
       typeof document === 'undefined'
         ? undefined
@@ -111,24 +148,30 @@ export class VoiceScreens {
     const ctx = this.context;
     this.drawn = this.voice.revision;
     if (!ctx || !this.texture) return;
-    ctx.fillStyle = '#080c16';
+    const look = LOOKS[this.speaker];
+    const texts = VOICE_TEXTS[this.speaker];
+    ctx.fillStyle = look.paper;
     ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#3a2f6e';
+    if (look.bar) {
+      ctx.fillStyle = look.bar;
+      ctx.fillRect(0, 0, W, 68);
+    }
+    ctx.strokeStyle = look.frame;
     ctx.lineWidth = 4;
     ctx.strokeRect(10, 10, W - 20, H - 20);
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
     ctx.font = `600 34px ${FONT}`;
-    ctx.fillStyle = '#8a5cff';
+    ctx.fillStyle = look.name;
     ctx.fillText(texts.name, 34, 42);
-    ctx.fillStyle = '#7a5a22';
+    ctx.fillStyle = look.status;
     ctx.textAlign = 'right';
-    const count = 48_213_990 + Math.floor(this.timeS * 7919);
-    ctx.fillText(
-      `${texts.status} ${count.toLocaleString('pl-PL')}`,
-      W - 34,
-      42,
-    );
+    // Model liczy tokeny bez końca, przewodnik numeruje nagrania.
+    const count =
+      this.speaker === 'guide'
+        ? String(100 + this.voice.spoken)
+        : (48_213_990 + Math.floor(this.timeS * 7919)).toLocaleString('pl-PL');
+    ctx.fillText(`${texts.status} ${count}`, W - 34, 42);
     ctx.textAlign = 'left';
     const { tokens, shown } = this.voice;
     let size = 74;
@@ -149,10 +192,10 @@ export class VoiceScreens {
         if (index < shown) {
           const last = index === shown - 1 && shown < tokens.length;
           if (last) {
-            ctx.fillStyle = '#ffae1a';
+            ctx.fillStyle = look.mark;
             ctx.fillRect(x, y - size * 0.44, width, size * 0.88);
           }
-          ctx.fillStyle = last ? '#080c16' : '#fff1d6';
+          ctx.fillStyle = last ? look.markInk : look.ink;
           ctx.fillText(token, x, y);
         }
         x += width;

@@ -14,6 +14,10 @@ import { moverHalf } from '../../src/world/mechanismSchema';
 import { quatFromEuler } from '../../src/world/propPhysics';
 import { contains, orientedBox } from '../../src/world/mapAuditGeometry';
 import { shuttlePosition } from '../../src/world/shuttles';
+import { armPose } from '../../src/world/arms';
+import { yawRotation } from '../../src/world/bulletBlockers';
+import { carrierPose } from '../../src/world/conveyors';
+import { pitched } from '../../src/world/movingPieces';
 import type { RoomDefinition } from '../../src/world/roomSchema';
 
 type P = { x: number; y: number; z: number };
@@ -145,11 +149,9 @@ export function auditCollisions(
     // Bryły ruchome z kolizją: pierścień obrotowy w dowolnym kącie, wózek szyny na starcie.
     else if (piece.kind === 'spinner' && piece.blocksBullets)
       add(
-        mesh(piece.model, piece.scale)?.setTranslation(
-          piece.position.x,
-          piece.position.y,
-          piece.position.z,
-        ),
+        mesh(piece.model, piece.scale)
+          ?.setTranslation(piece.position.x, piece.position.y, piece.position.z)
+          .setRotation(quatFromEuler({ x: 0, y: piece.yaw ?? 0, z: 0 })),
         `spinner ${piece.model}`,
       );
     else if (piece.kind === 'shuttle') {
@@ -160,6 +162,29 @@ export function auditCollisions(
           .setRotation(quatFromEuler({ x: 0, y: piece.yaw ?? 0, z: 0 })),
         `shuttle ${piece.model}`,
       );
+    } else if (piece.kind === 'conveyor')
+      for (let i = 0; i < piece.count; i++) {
+        const at = carrierPose(piece, 0, i);
+        add(
+          mesh(piece.model, piece.scale)
+            ?.setTranslation(at.position.x, at.position.y, at.position.z)
+            .setRotation(yawRotation(at.yaw)),
+          `conveyor ${piece.model}`,
+        );
+      }
+    else if (piece.kind === 'arm') {
+      const at = armPose(piece, 0);
+      const { turn, upper, fore, hand } = piece.models;
+      for (const [model, p, rotation] of [
+        [turn, piece.position, yawRotation(at.yaw)],
+        [upper, at.shoulder, pitched(at.yaw, at.upperPitch)],
+        [fore, at.elbow, pitched(at.yaw, at.forePitch)],
+        [hand, at.wrist, yawRotation(at.handYaw)],
+      ] as const)
+        add(
+          mesh(model)?.setTranslation(p.x, p.y, p.z).setRotation(rotation),
+          `arm ${model}`,
+        );
     } else if (piece.kind === 'voiceScreen')
       add(
         ColliderDesc.cuboid(piece.size.w / 2, piece.size.h / 2, 0.02)

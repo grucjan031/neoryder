@@ -1,0 +1,74 @@
+{
+  "name": "PRZEWODNIK AUDIO",
+  "status": "NAGRANIE",
+  "trust": "MUZEUM DOBREJ PAMIĘCI",
+  "lines": {
+    "idle": [
+      "Dobry wieczór. Muzeum jest zamknięte. Proszę zwiedzać tak, jakby Państwa nie było.",
+      "Po lewej historia. Po prawej jej poprawiona wersja. Polecam prawą.",
+      "Nad Państwem żuraw portowy. Zawieszony, bo nie zgodził się na zwolnienie.",
+      "Proszę nie dotykać mleczu. Proszę o nim nawet nie opowiadać.",
+      "Ta przerwa jest częścią zwiedzania.",
+      "Burza w szklance jest prawdziwa. Szklanka jest z depozytu.",
+      "Wszystkie opisy zatwierdził fundator. Fundator nie zwiedzał.",
+      "Kałużę dolewam codziennie o siódmej. Tak, osobiście. Mam konewkę i smutek.",
+      "Rezonanci to postacie z bajek. Proszę nie nucić, bo przyjdzie ochrona.",
+      "Za tą ścianą nic nie ma. Proszę przestać pukać.",
+      "Basia pyta, czy ktoś jest głodny. Proszę nie odpowiadać.",
+      "Wyjście prowadzi przez sklep. Każde wyjście, jeśli się dobrze zastanowić."
+    ],
+    "wave": [
+      "Zbliża się grupa zorganizowana. Bardzo zorganizowana.",
+      "Ochrona rozpoczyna obchód. Tematem przewodnim są Państwo.",
+      "Wchodzi kolejna wycieczka. Nie kupili biletów, ale mają broń.",
+      "Proszę ustawić się w kolejce do strzelania. Dziękuję."
+    ],
+    "kill": [
+      "Ten pan przeszedł właśnie do historii. Dział drugi, gablota wolna.",
+      "Eksponat nietrwały. Proszę się nie przywiązywać.",
+      "Dopisuję do zbiorów: jeden hełm, stan używany.",
+      "Pracował u nas sześć lat. Zapamiętamy trzy z nich.",
+      "Proszę nie zostawiać ochroniarzy na eksponatach."
+    ],
+    "headshot": [
+      "Klasyka gatunku. Szkoła miejska, okres dojrzały.",
+      "Kompozycja centralna. Bardzo ładnie.",
+      "Proszę zwrócić uwagę na precyzję wykonania."
+    ],
+    "hurt": [
+      "Proszę nie krwawić na lastryko. Jest zabytkowe.",
+      "To była instalacja interaktywna.",
+      "Za uszczerbek na zdrowiu muzeum przyznaje zakładkę do książki.",
+      "Proszę cierpieć ciszej. Inni zwiedzają."
+    ],
+    "lowHp": [
+      "Zwalniam dla Państwa miejsce w stałej ekspozycji.",
+      "Proszę jeszcze nie umierać. Nie mam gotowej tabliczki.",
+      "Zostało Państwu życia na jedną salę. Polecam sklep."
+    ],
+    "parry": [
+      "Odbicie pocisku. Technika nieznana. Opiszemy ją błędnie.",
+      "Proszę nie oddawać eksponatów nadawcy."
+    ],
+    "power": [
+      "Tego nie ma w scenariuszu zwiedzania. Tego nie ma nigdzie.",
+      "Zjawisko pogodowe. Tak to opiszemy. Pogodowe.",
+      "Ktoś nucił? Nikt nie nucił. Idziemy dalej."
+    ],
+    "mechanism": [
+      "Prosiłem, żeby nie dotykać. Teraz proszę podziwiać skutki.",
+      "Uruchomili Państwo eksponat. Gwarancja właśnie zniknęła.",
+      "To nie było do naciskania. To było do patrzenia."
+    ],
+    "cleared": [
+      "Dziękuję za zwiedzanie. Proszę ocenić ochronę w skali od jednego do zera.",
+      "Sala wolna. Tak pusto było tu ostatnio na otwarciu.",
+      "Koniec trasy. Audycję sfinansowało Kurogane. Refleksje są własne, więc zabronione."
+    ],
+    "died": [
+      "I tak kończy się nasza opowieść. Proszę oddać słuchawki.",
+      "Od jutra będą Państwo dostępni w sali szóstej.",
+      "Zapamiętamy Państwa. Po korekcie."
+    ]
+  }
+}

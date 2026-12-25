@@ -20,6 +20,8 @@ import wavesData from '../../src/data/waves/roomTest.json';
 
 /** Prawdziwe pokoje: wieżyczki jeżdżą za przestawianym graczem i nie mogą utknąć ani spaść. */
 const SECONDS = 45;
+/** Rozległe mapy na trzech poziomach: gracz skacze co 15 s, a sam dojazd wieżyczki trwa do kilkunastu sekund. */
+const LONGER: Record<string, number> = { run32: 90 };
 const rooms = [
   'run1',
   'run6',
@@ -29,6 +31,8 @@ const rooms = [
   'run28',
   'run30',
   'run31',
+  'run32',
+  'run33',
   'arenaContainerPort',
 ];
 const MOVE_PLAYER_S = 15;
@@ -126,7 +130,7 @@ it.each(rooms)(
         shotSpots: [] as Vec3[],
       }));
       let moveS = 0;
-      const steps = Math.round(SECONDS / SIM_DT);
+      const steps = Math.round((LONGER[id] ?? SECONDS) / SIM_DT);
       for (let i = 0; i < steps; i++) {
         moveS -= SIM_DT;
         if (moveS <= 0) {

@@ -3,6 +3,8 @@ import { EventBus } from '../../src/core/events';
 import { tuning } from '../../src/core/tuning';
 import pl from '../../src/data/ui/modelVoice.pl.json';
 import en from '../../src/data/i18n/en/ui/modelVoice.pl.json';
+import guidePl from '../../src/data/ui/museumGuide.pl.json';
+import guideEn from '../../src/data/i18n/en/ui/museumGuide.pl.json';
 import {
   bindModelVoice,
   ModelVoice,
@@ -88,5 +90,21 @@ describe('głos modelu', () => {
   it('angielski ma te same tematy i liczbę zdań', () => {
     for (const [topic, lines] of Object.entries(pl.lines))
       expect(en.lines[topic as VoiceTopic]).toHaveLength(lines.length);
+    for (const [topic, lines] of Object.entries(guidePl.lines))
+      expect(guideEn.lines[topic as VoiceTopic]).toHaveLength(lines.length);
+  });
+
+  it('przewodnik muzeum mówi własnymi zdaniami o tych samych zdarzeniach', () => {
+    expect(Object.keys(guidePl.lines).sort()).toEqual(
+      Object.keys(pl.lines).sort(),
+    );
+    const voice = new ModelVoice('test', 'guide');
+    for (const topic of Object.keys(guidePl.lines) as VoiceTopic[]) {
+      voice.say(topic);
+      run(voice, 30);
+      expect(Object.values(guidePl.lines).flat()).toContain(
+        voice.tokens.join(''),
+      );
+    }
   });
 });
