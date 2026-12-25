@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { createServer } from 'vite';
+import { CELL, CELL_DOOR } from '../hub/kamienna/_shell.mjs';
 
 const read = (file) =>
   JSON.parse(readFileSync('src/data/' + file + '.json', 'utf8'));
@@ -57,16 +58,33 @@ const homeShell = (() => {
 })();
 const atHome = ({ position: p }) =>
   p.x > HOME.x[0] && p.x < HOME.x[1] && p.y < 1.9 && p.z > 3.1 && p.z < 5.9;
+/** Czerpnia Seweryna jest w czasie obławy zaryglowana od środka: płyta za kotarą, wnętrza nie widać. */
+const inCell = ({ position: p }) =>
+  p.x > CELL.x0 - 0.1 &&
+  p.x < CELL.x1 + 0.1 &&
+  p.z > CELL.z0 - 0.1 &&
+  p.z < CELL.z1 + 0.1;
+const cellPlate = {
+  size: v(0.12, CELL_DOOR.top, CELL_DOOR.z1 - CELL_DOOR.z0),
+  position: v(
+    CELL.x1 + 0.3,
+    CELL_DOOR.top / 2,
+    (CELL_DOOR.z0 + CELL_DOOR.z1) / 2,
+  ),
+  material: 'kz_patch_plate',
+};
 const hubDecor = hub.decor.flatMap((piece) =>
   piece.model === 'kz_home_wagon'
     ? [{ ...piece, model: 'kz_wagon' }]
-    : atHome(piece) && piece.position.y > -0.5
+    : inCell(piece) || (atHome(piece) && piece.position.y > -0.5)
       ? []
       : [piece],
 );
 const blocks = [...hub.blocks.filter((b) => !inHome(b)), homeShell].map(
   ({ yaw, ...block }) => ({
-    ...without(block, ['shape', 'interactive']),
+    ...without(block, ['shape', 'interactive', 'walkable']),
+    ...(block.walkable &&
+      block.model !== 'kz_platform_edge' && { walkable: true }),
     ...(yaw && {
       rotation: v(0, yaw, 0),
       size:
@@ -170,9 +188,9 @@ const level = {
   ],
   playerSpawn: spawn,
   spawnPoints: east,
-  blocks: [...blocks, ...covers],
+  blocks: [...blocks, cellPlate, ...covers],
   lights: [
-    ...hub.lights,
+    ...hub.lights.filter((light) => !inCell(light)),
     ...[-22, -11, 0, 11, 22].map((x) => ({
       position: v(x, 3, 7.6),
       color: '#ffae1a',
@@ -193,7 +211,9 @@ const level = {
   ],
   signs: hub.signs,
   decals: hub.decals,
-  setPieces: hub.setPieces.map((piece) => without(piece, ['after', 'until'])),
+  setPieces: hub.setPieces
+    .filter((piece) => !inCell(piece))
+    .map((piece) => without(piece, ['after', 'until'])),
   ambientFx: [
     ...hub.ambientFx,
     ...[-22, -18, 27, 29].map((x, i) => ({

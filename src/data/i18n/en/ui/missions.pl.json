@@ -52,7 +52,7 @@
     "start": "Start run"
   },
   "bar": {
-    "dataHelp": "NOX is an underground cryptocurrency the corporations can't trace. Earn it from rooms, enemies, elites and victories (more at higher threat levels). Spend it on permanent workshop unlocks.",
+    "dataHelp": "NOX is an underground cryptocurrency the corporations can't trace. Earn it from rooms, enemies, elites and victories (more at higher threat levels). Spend it in the workshop, on spells from Seweryn and on hideout upgrades.",
     "freePointsHelp": "Level up to earn talent points. Spend them at the talent terminal.",
     "label": "Progression",
     "level": "Level {level}",

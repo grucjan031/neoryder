@@ -38,6 +38,11 @@ export const DRIPS = [
   [19.2, -3.4],
 ];
 
+const CANAL_STEAM = [
+  [-19.4, 1.7],
+  [13.4, -1.9],
+];
+
 export function buildHall(L) {
   walls(L);
   missions(L);
@@ -175,6 +180,8 @@ function water(L) {
   surface(-1.12, { until: 'm15-kamienna' });
   surface(Y.flood, { after: 'm15-kamienna' });
   for (const [x, z] of DRIPS) fx(L, 'drip', x, 8.6, z, 1.4);
+  // Ciepły kanał paruje w zimnej hali: przy czole składu i pod kładką.
+  for (const [x, z] of CANAL_STEAM) fx(L, 'steam', x, -1, z, 0.55);
   // Zapalone okna wagonów: po jednym na stronę, miejsca z modelu `kz_wagon` (obrócony o 180°).
   for (const [i, cx] of TRAIN_X.entries()) {
     if (!i) continue;
@@ -294,10 +301,23 @@ function trainRoof(L) {
   furn(L, 'kz_planter', 1.9, y, TRAIN_Z, 0, { scale: 0.9 });
   furn(L, 'kz_lookout', 12.2, y, TRAIN_Z, Q, { h: 0.45 });
   decor(L, 'kz_plant', -2.9, y, TRAIN_Z - 0.8, 0.6, { scale: 0.8 });
-  decor(L, 'kz_lantern_amber', -3.7, y + 1.7, TRAIN_Z, 0);
+  decor(L, 'kz_lantern_amber', -3.7, y + 1.45, TRAIN_Z, 0);
+  // Wysięgnik przyspawany do stojaka hamaka.
+  const top = y + 2.4;
+  box(L, -4.2, -4.16, y + 1.1, top, TRAIN_Z - 0.02, TRAIN_Z + 0.02, 'rust');
+  box(
+    L,
+    -4.2,
+    -3.68,
+    top - 0.02,
+    top + 0.02,
+    TRAIN_Z - 0.02,
+    TRAIN_Z + 0.02,
+    'rust',
+  );
   // Ze śluzy dach zasłaniają filary, więc jego lampy liczą się dopiero w hali.
   const visibleFrom = { x0: -28, x1: 40, z0: -13.5, z1: 13.5 };
-  light(L, -3.9, y + 1.5, TRAIN_Z, C.amber, 8, 6, { floorY: y, visibleFrom });
+  light(L, -3.9, y + 1.3, TRAIN_Z, C.amber, 8, 6, { floorY: y, visibleFrom });
   light(L, 12, y + 1.2, TRAIN_Z, C.amber, 6, 5, { floorY: y, visibleFrom });
   decor(L, 'kz_ladder', -10.7, 0, 6.3, PI, { scale: 0.85 });
 }

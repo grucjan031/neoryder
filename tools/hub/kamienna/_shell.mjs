@@ -34,6 +34,9 @@ export const BAR = R(-13, 4, -23, -14);
 export const SERVER = R(-2, 12, 14, 22);
 export const PUMPS = R(18, 27, 14, 22);
 export const MEMORIAL = R(-24, -18, 14, 19);
+/** Czerpnia Seweryna za ścianą zaginionych: wejście przez jej zachodnią ścianę (`_mentor.mjs`). */
+export const CELL = R(-32, -24.6, 14.4, 20.8);
+export const CELL_DOOR = { z0: 14.9, z1: 16.3, top: 2.4 };
 /** Lecznica Zofii: jedyne drzwi z peronu 2, między straganem Tadka a kasą. */
 export const CLINIC = R(-15, -3.2, 14, 21);
 export const CLINIC_DOOR = { x0: -6.4, x1: -4.6, top: 2.8 };
@@ -129,6 +132,8 @@ function hall(L) {
         {
           yaw: s < 0 ? 0 : PI,
           material: 'met_platform_edge_strip',
+          // Mostek dochodzi do tego odcinka: audyt liczy odtąd perony i sale do grywalnej podłogi.
+          ...(i === 0 && { walkable: true }),
         },
       );
   }
@@ -333,6 +338,15 @@ function rooms(L) {
     h: 3.4,
     beams: 1,
     skip: ['n'],
+    doors: {
+      w: [
+        {
+          at: (CELL_DOOR.z0 + CELL_DOOR.z1) / 2,
+          w: CELL_DOOR.z1 - CELL_DOOR.z0,
+          h: CELL_DOOR.top,
+        },
+      ],
+    },
   });
   room(L, CLINIC, {
     ...common,

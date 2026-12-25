@@ -64,6 +64,16 @@ export const NPC_LOOK = {
       prop: 'satchel',
     },
   },
+  seweryn: {
+    accent: 'violet',
+    look: {
+      girth: 0.94,
+      shade: 4,
+      headwear: 'none',
+      torso: 'coat',
+      prop: 'none',
+    },
+  },
   teo: {
     accent: 'amber',
     look: {
@@ -452,6 +462,12 @@ const BODY = {
   feliks: [OLD, '5d3f28', 'a79a7c', '262329'],
   lena: [{ ...WOMAN, waist: 0.8, hips: 1.1 }, '3d5fae', 'd0a648', '2a2f45'],
   zofia: [{ ...WOMAN, bust: 0.012 }, '8a9296', '4a6a5a', '2d3238'],
+  seweryn: [
+    { ...OLD, shoulders: 0.92, waist: 0.94, belly: 0 },
+    '4a4658',
+    '8f8876',
+    '24232c',
+  ],
   teo: [{ ...OLD, shoulders: 0.92 }, '34465e', 'b0a78e', '1f2530'],
   iga: [
     { ...WOMAN, shoulders: 0.86, arms: 0.82, bust: 0.014 },

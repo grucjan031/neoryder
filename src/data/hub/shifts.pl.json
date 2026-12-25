@@ -272,6 +272,13 @@
           "lines": [
             "[Śpi. Kartka zmieniona: „Naleśniki jutro? Obudzić o jutrze”.]"
           ]
+        },
+        {
+          "id": "seweryn",
+          "lines": [
+            "Nocą pudło pracuje. Trzeszczy i postękuje, zupełnie jak ja.",
+            "Siedzę tu, żeby pianino nie było samo. Może i na odwrót."
+          ]
         }
       ],
       "conversations": [
@@ -744,6 +751,13 @@
         {
           "id": "mgla",
           "lines": ["Naleśniki? Nie? To na chwilę usiądę i pójdę dalej spać."]
+        },
+        {
+          "id": "seweryn",
+          "lines": [
+            "Poczekaj. Zaraz z góry zejdzie światło i wszystkie się zapalą. O. Już.",
+            "Przespałem trzy godziny i żadna nie spadła. W moim wieku to się nazywa kariera."
+          ]
         }
       ],
       "conversations": [

@@ -20,5 +20,9 @@
   },
   "on": "włączone",
   "off": "wyłączone",
+  "trial": {
+    "keys": "{power} rzuć spell · {swap} następny poziom · {power2} manekiny albo wrogowie",
+    "leave": "{pause} pauza i powrót do kryjówki"
+  },
   "hurt": "Zadano {amount} obrażeń."
 }

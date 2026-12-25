@@ -199,7 +199,7 @@ function memorial(L) {
   for (const [x, z, yaw] of [
     [-23.3, 17.4, Q],
     [-18.7, 16.2, -Q],
-    [-23.4, 15.4, Q],
+    [-18.7, 17.7, -Q],
   ]) {
     decor(L, 'kz_shrine', x, 0, z, yaw);
     glow(
@@ -215,9 +215,15 @@ function memorial(L) {
       0.26,
     );
   }
-  for (const s of [-1, 1])
-    decor(L, 'kz_name_tags', -21 + s * 3, 1.25, 16.3, -s * Q);
+  decor(L, 'kz_name_tags', -18, 1.25, 16.3, -Q);
+  // Zachodni rząd jest krótszy: obok wisi kotara czerpni.
+  decor(L, 'kz_name_tags', -24, 1.4, 17.75, Q, { scale: 0.76 });
   neonText(L, 'WRÓĆCIE DO NAS', -21, 3.05, 18.96, 2.4, 0.36, PI, C.white);
-  light(L, -21, 3.1, 17.4, C.white, 8, 6);
-  hangLamp(L, -21, 3.22, 17.4, 'white', 3.4, 1.2);
+  light(L, -21, 3.1, 17.4, C.white, 4.5, 5.5);
+  // Świece świecą na twarze od dołu, lampa tylko im pomaga.
+  light(L, -21, 1.5, 17, C.amber, 8, 5.5, {
+    flicker: { pattern: 'pulse', strength: 0.2, periodS: 2.9 },
+  });
+  glow(L, 'soft', -21, 1.35, 18.76, 4.4, 2, PI, C.amber, 0.3);
+  hangLamp(L, -21, 3.22, 17.4, 'white', 3.4, 0.8);
 }

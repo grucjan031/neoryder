@@ -18,6 +18,7 @@ export const HUB_STATION_IDS = [
   'trophies',
   'equipment',
   'upgrades',
+  'mentor',
 ] as const;
 export type HubStationId = (typeof HUB_STATION_IDS)[number];
 

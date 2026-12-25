@@ -113,7 +113,7 @@ const inHome = ({
   p.z - s.z / 2 > 3.09 &&
   p.z + s.z / 2 < 5.91;
 const shared = before.blocks.filter((b) => !inHome(b));
-const covers = level.blocks.slice(shared.length + 1);
+const covers = level.blocks.slice(shared.length + 2);
 it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs --level`', () => {
   // Obrót bryły jest w poziomie wpisany w rozmiar albo w rotację, więc porównujemy położenie i wysokość.
   const place = (b: {
@@ -128,6 +128,20 @@ it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs 
     y: 3.6,
     z: 2.8,
   });
+  // Czerpnia Seweryna jest zaryglowana: płyta w drzwiach, bez wnętrza.
+  const plate = level.blocks[shared.length + 1]!;
+  const cell = before.rooms!.find(({ id }) => id === 'mentor')!;
+  expect(plate.position.z).toBeCloseTo((cell.door.z0 + cell.door.z1) / 2);
+  expect(plate.size.y).toBeGreaterThan(2.3);
+  expect(
+    level.decor!.filter(
+      ({ position: p }) =>
+        p.x > cell.rect.x0 &&
+        p.x < cell.rect.x1 - 0.7 &&
+        p.z > cell.rect.z0 &&
+        p.z < cell.rect.z1,
+    ),
+  ).toEqual([]);
   expect(level.blocks.filter(inHome)).toHaveLength(1);
   // Wagon zewsząd ten sam, tylko bez wnętrza.
   const models = level.decor!.map(({ model }) => model);
@@ -136,7 +150,7 @@ it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs 
     models.filter((m) => m.startsWith('kz_home_d') && m !== 'kz_home_door'),
   ).toEqual([]);
   expect(level.decor!.length).toBeLessThan(before.decor!.length + 1);
-  expect(level.decor!.length).toBeGreaterThan(before.decor!.length - 20);
+  expect(level.decor!.length).toBeGreaterThan(before.decor!.length - 60);
   expect(covers.length).toBeGreaterThanOrEqual(12);
   for (const cover of covers) expect(cover.model).toBeDefined();
 });

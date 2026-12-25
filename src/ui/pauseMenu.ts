@@ -24,6 +24,8 @@ export class PauseMenu {
       resume(): void;
       settings(): void;
       hub(): void;
+      /** Powrót do kryjówki niczego nie przerywa (próba spella), więc nie pyta o zgodę. */
+      freeReturn?: boolean;
       menu(): void;
     },
   ) {
@@ -85,7 +87,9 @@ export class PauseMenu {
       });
       if (ok) action();
     };
-    this.hub = button(text.hub, () => void leave('hub', actions.hub)());
+    this.hub = button(text.hub, () =>
+      actions.freeReturn ? actions.hub() : void leave('hub', actions.hub)(),
+    );
     button(text.menu, () => void leave('menu', actions.menu)());
     inner.append(list, this.infoLine);
     const bar = createActionBar([

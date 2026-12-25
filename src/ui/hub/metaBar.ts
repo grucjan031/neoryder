@@ -32,6 +32,7 @@ export const META_BAR_EVENTS = [
   'level_up',
   'talents_changed',
   'unlock_purchased',
+  'power_upgraded',
   'loadout_changed',
   'threat_selected',
   'hideout_upgraded',

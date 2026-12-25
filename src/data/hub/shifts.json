@@ -232,6 +232,15 @@
           },
           "asleep": true
         },
+        "seweryn": {
+          "position": { "x": -30.72, "z": 19.2 },
+          "rotationDeg": 270,
+          "animation": "Sitting_Idle_Loop",
+          "seat": {
+            "heightM": 0.48,
+            "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          }
+        },
         "rygiel": {
           "position": { "x": -25.05, "z": -18.4 },
           "rotationDeg": 342,
@@ -483,6 +492,11 @@
             "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
           },
           "asleep": true
+        },
+        "seweryn": {
+          "position": { "x": -28.4, "z": 16.9 },
+          "rotationDeg": 286,
+          "animation": "Idle_Loop"
         },
         "tomasz": {
           "position": { "x": 26.4, "z": 9.5 },

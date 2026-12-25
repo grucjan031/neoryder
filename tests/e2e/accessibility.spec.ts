@@ -148,6 +148,19 @@ test('Plan kryjówki, zakładki warsztatu i osiągnięcia z klawiatury', async (
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Escape');
   await expect(station).toBeHidden();
+  await page.keyboard.press('m');
+  await activate(
+    page,
+    map.getByRole('button', { name: 'REZONANS', exact: true }),
+  );
+  const tiles = station.locator('.mentor__tile');
+  await tiles.first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tiles.nth(1)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(tiles.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(station).toBeHidden();
 });
 
 for (const scene of ['freeplay', 'endless']) {

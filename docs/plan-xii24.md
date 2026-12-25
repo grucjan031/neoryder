@@ -107,7 +107,7 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | C wydajność             | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
 | Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
 | D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                 |
-| E mentor                | w toku, gałąź `mentor`, worktree `neoryder-run29`                                                                                                        |
+| E mentor                | gotowe do scalenia, gałąź `mentor`: Seweryn w Czerpni, stacja `mentor`, sala prób, 8 rozdziałów historii, 6 progów poważania                             |
 | F run31                 | w toku, gałąź `run31`, worktree `neoryder-run28`                                                                                                         |
 | G, H, I, J, etap 4      | czeka                                                                                                                                                    |
 

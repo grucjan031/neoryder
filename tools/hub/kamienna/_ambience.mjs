@@ -2,6 +2,7 @@
 // dlatego oba pliki powstają razem z `hideout.json`.
 import { BAR, FORGE, PUMPS, SERVER, STORE } from './_shell.mjs';
 import { DORM_BUNKS, DORM_STOVE, DORM_Z } from './_dorm.mjs';
+import { TEA, WELL } from './_mentor.mjs';
 import { DRIPS, FIRE } from './_hall.mjs';
 import { BAR_FIRE, STOVE_STEAM } from './_rooms.mjs';
 
@@ -37,6 +38,8 @@ export function buildHideoutAmbience(layout) {
       dust(lampAt(-4, -1)),
       dust(v(-37.6, 3.3, 4.6)),
       dust(lampAt(4, 1)),
+      // Sala zaginionych: kurz stoi w świetle jedynej lampy.
+      dust(v(-21, 3.2, 17.4), 2.6),
     ],
     steam: [
       ...STOVE_STEAM.map((p) => ({ position: p, kind: 'pipe' })),
@@ -84,6 +87,15 @@ export function buildSoundscape() {
       at('generator', pumps.x, 1.5, pumps.z + 2, 13, 0.24),
       at('water', pumps.x, 0.4, pumps.z, 9, 0.6),
       at('rain', 6, 9, -6, 14, 0.1),
+      // Przecieki ze stropu słychać tam, gdzie widać krople.
+      ...DRIPS.map(([x, z]) => at('drip', x, -0.6, z, 8, 0.35)),
+      // Świece zaginionych: ledwie słyszalny trzask, poza nim cisza.
+      at('fire', -21, 1, 18.4, 5, 0.1),
+      // Czerpnia: deszcz w szybie, wielki widelec i czajnik.
+      at('rain', WELL.x, 6.5, WELL.z, 8, 0.2),
+      at('resonance', WELL.x, 3.2, WELL.z, 7, 0.16),
+      at('drip', WELL.x, 0.4, WELL.z, 7, 0.4),
+      at('cooking', TEA.x, 1.1, TEA.z, 3.5, 0.3),
       // Sypialnia: piecyk, a pod trzecią pryczą Kilof. Magazyn: chłodnia mruczy za regałem.
       at('fire', DORM_STOVE.x, 0.7, DORM_STOVE.z, 6, 0.22),
       at('snore', DORM_BUNKS[2], 0.8, DORM_Z.n, 6),

@@ -6,6 +6,7 @@ import { C, SEAT, Y, pt } from './_kit.mjs';
 import { FIRE, SHAFTS } from './_hall.mjs';
 import { BUNKS, BUNK_Z, KIDS_BED } from './_shell.mjs';
 import { DORM_BUNKS, DORM_SEATS, DORM_Z, MATTRESS } from './_dorm.mjs';
+import { PIANO_SEAT } from './_mentor.mjs';
 import { POSTS } from './_guards.mjs';
 
 const UP = Y.gallery;
@@ -150,6 +151,8 @@ const NIGHT = {
       seat: DORM_SEATS.armchair.heightM,
       asleep: true,
     }),
+    // Nocą siedzi przy pianinie, którego nie otwiera.
+    seweryn: sit(PIANO_SEAT.x, PIANO_SEAT.z, 270),
     rygiel: walk(
       [
         at(-25.05, -18.4, 12, 'Idle_Loop', 342),
@@ -227,6 +230,8 @@ const DAWN = {
       seat: DORM_SEATS.sofa.heightM,
       asleep: true,
     }),
+    // O świcie stoi w kręgu z kredy, twarzą do znaku.
+    seweryn: stand(-28.4, 16.9, 286),
     // Lekcja przed śniadaniem.
     tomasz: stand(26.4, SCHOOL.z + 0.9, 260, 'Idle_Talking_Loop'),
     ola: sit(SCHOOL.x, SCHOOL.desks[1], 90, { seat: 0.36 }),

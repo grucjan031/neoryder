@@ -614,6 +614,16 @@ export const hubLayoutSchema = z
     zones: z.array(hubZoneSchema).optional(),
     /** Pomieszczenia z jednymi drzwiami do hali: wnętrza nie są rysowane, gdy drzwi nie widać. */
     rooms: z.array(hubRoomSchema).optional(),
+    /** Świadome wyjątki `map:qa` (`tools/hub/kamienna/_audit.mjs`); gra ich nie czyta. */
+    auditIgnore: z
+      .array(
+        z.object({
+          rule: z.string().min(1),
+          path: z.string().min(1),
+          reason: z.string().min(1),
+        }),
+      )
+      .optional(),
   })
   .superRefine((layout, ctx) => {
     const zoneIds = new Set<string>();

@@ -113,6 +113,54 @@
       "gain": 0.1
     },
     {
+      "kind": "drip",
+      "position": { "x": -16, "y": -0.6, "z": -2.4 },
+      "radiusM": 8,
+      "gain": 0.35
+    },
+    {
+      "kind": "drip",
+      "position": { "x": 0, "y": -0.6, "z": -1.2 },
+      "radiusM": 8,
+      "gain": 0.35
+    },
+    {
+      "kind": "drip",
+      "position": { "x": 19.2, "y": -0.6, "z": -3.4 },
+      "radiusM": 8,
+      "gain": 0.35
+    },
+    {
+      "kind": "fire",
+      "position": { "x": -21, "y": 1, "z": 18.4 },
+      "radiusM": 5,
+      "gain": 0.1
+    },
+    {
+      "kind": "rain",
+      "position": { "x": -28.4, "y": 6.5, "z": 17.5 },
+      "radiusM": 8,
+      "gain": 0.2
+    },
+    {
+      "kind": "resonance",
+      "position": { "x": -28.4, "y": 3.2, "z": 17.5 },
+      "radiusM": 7,
+      "gain": 0.16
+    },
+    {
+      "kind": "drip",
+      "position": { "x": -28.4, "y": 0.4, "z": 17.5 },
+      "radiusM": 7,
+      "gain": 0.4
+    },
+    {
+      "kind": "cooking",
+      "position": { "x": -25.15, "y": 1.1, "z": 20.25 },
+      "radiusM": 3.5,
+      "gain": 0.3
+    },
+    {
       "kind": "fire",
       "position": { "x": 18.2, "y": 0.7, "z": -22.18 },
       "radiusM": 6,

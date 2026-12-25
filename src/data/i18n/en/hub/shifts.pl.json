@@ -278,6 +278,13 @@
           "lines": [
             "[Asleep. The note has changed: “Pancakes tomorrow? Wake me at tomorrow”.]"
           ]
+        },
+        {
+          "id": "seweryn",
+          "lines": [
+            "The case shifts at night. It creaks and groans, exactly like me.",
+            "I sit here so the piano isn't alone. Or possibly the other way round."
+          ]
         }
       ],
       "conversations": [
@@ -708,6 +715,13 @@
           "id": "mgla",
           "lines": [
             "Pancakes? No? Then I’ll sit for a moment and go back to sleep."
+          ]
+        },
+        {
+          "id": "seweryn",
+          "lines": [
+            "Wait. In a moment the light comes down the shaft and they all catch fire. There. Now.",
+            "I slept three hours and not one of them fell. At my age that's called a career."
           ]
         }
       ],

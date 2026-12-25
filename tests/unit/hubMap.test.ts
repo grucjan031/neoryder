@@ -157,6 +157,7 @@ describe('hubMapModel', () => {
       equipment: 'white',
       upgrades: 'blue',
       talents: 'violet',
+      mentor: 'violet',
       arena: 'blue',
       trophies: 'white',
     });

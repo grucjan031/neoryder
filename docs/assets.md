@@ -1792,6 +1792,12 @@ Tekstury z tej samej rundy (`tools/textures/hideout4.py`): `met_floor_medallion`
 | `met_bar_stage`       | 4.00 × 2.60 × 2.20  | 7836     |
 | `met_rowboat`         | 3.60 × 1.50 × 1.40  | 4108     |
 
+## Czerpnia Seweryna: `kz_mentor_*`
+
+8 modeli z `tools/blender/sets/kz_mentor.py`: `bench`, `curtain`, `fork`, `strings`, `tea`, `kettle`, `cup`, `piano`. Czajnik i filiżankę
+rysuje `HubMentorView`, tak samo kamertony na warsztacie (w modelu są tylko gniazda). Podglądy: `artifacts/models/kz_mentor/`.
+Naklejki `kz_echo_scar`, `kz_chalk_forks`, `kz_chalk_ring` powstają ze skryptu `tools/textures/mentor.py`.
+
 ## Pisma kroniki (`public/assets/fonts/`)
 
 Kronika Kamiennej używa krojów Caveat (The Caveat Project Authors) i Patrick Hand (Patrick Wagesreiter), oba na licencji SIL OFL 1.1

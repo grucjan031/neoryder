@@ -1,0 +1,1393 @@
+{
+  "tiers": [
+    {
+      "id": "obcy",
+      "minLevel": 1,
+      "title": "Ktoś z zewnątrz",
+      "caption": "Na peronie jeszcze nikt Cię nie zna."
+    },
+    {
+      "id": "swoj",
+      "minLevel": 5,
+      "title": "Ktoś swój",
+      "caption": "Ludzie przestali milknąć, kiedy wchodzisz."
+    },
+    {
+      "id": "uznanie",
+      "minLevel": 10,
+      "title": "Pewne ręce",
+      "caption": "Na Kamiennej mówi się o Tobie przy zupie."
+    },
+    {
+      "id": "podziw",
+      "minLevel": 15,
+      "title": "Nadzieja peronu",
+      "caption": "Kiedy wracasz, ktoś zawsze zapala Ci światło."
+    },
+    {
+      "id": "filar",
+      "minLevel": 20,
+      "title": "Filar Kamiennej",
+      "caption": "Nowi pytają o Ciebie, zanim zapytają o drogę."
+    },
+    {
+      "id": "legenda",
+      "minLevel": 26,
+      "title": "Legenda Iskry",
+      "caption": "Na górze opowiadają o Tobie ludzie, którzy nigdy tu nie zeszli."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mira",
+      "lines": {
+        "obcy": "Nie znam cię. Do imadła nie podchodź, póki cię nie znam.",
+        "swoj": "Na trzecim haku wisi klucz trzynastka. Możesz brać bez pytania. Oddawać też.",
+        "uznanie": "Kluczy nikomu nie pożyczam. Masz. Dwa dni.",
+        "podziw": "Zrobiłam ci rękojeść pod dłoń. Z wtorkowych resztek. Nie oglądaj jej tak.",
+        "filar": "Jak czegoś mi brakuje, mówię teraz, że to dla ciebie. Znajdują w godzinę.",
+        "legenda": "Na górze ktoś sprzedaje śrubki, że niby z twojego ostrza. Z mojego wiadra są. Poznałam gwint."
+      }
+    },
+    {
+      "id": "wolan",
+      "lines": {
+        "obcy": "Proszę usiąść. Nazwisko zbędne, wpiszę numer. Tak będzie bezpieczniej.",
+        "swoj": "Zamiast numeru wpisuję już „Kurier”. Numer czternaście dostał kto inny.",
+        "uznanie": "Siedem wyników powyżej tego, co uznawałam za górną granicę. Przesunęłam granicę.",
+        "podziw": "Zeszyt się skończył. Drugi założyłam tylko na te pomiary. Proszę nie mówić Mirze, że to jej papier.",
+        "filar": "Młodsi pytają, czy to boli. Odsyłam ich do tabeli. Tabela ich uspokaja, mnie mniej.",
+        "legenda": "Dwadzieścia lat słyszałam, że badam bajki. Proszę się nie ruszać, właśnie mierzę bajce puls."
+      }
+    },
+    {
+      "id": "szron",
+      "lines": {
+        "obcy": "Nazwisko, sektor, kto poręczył. Potem herbata.",
+        "swoj": "Meldunek przyjęty. Twój haczyk na tablicy: czternasty. Nie gubić.",
+        "uznanie": "Daję ci trudniejsze drzwi. Łatwe biorą ci, którzy się uczą.",
+        "podziw": "Na odprawie pokazuję twoje trasy. Cudzych już nie rysuję.",
+        "filar": "Jak mnie zabraknie przy tablicy, kreda leży po lewej. Ludzie posłuchają.",
+        "legenda": "Trzy komórki z Hut pytały, czy istniejesz. Potwierdziłem. Nie uwierzyli. Siedzą na antresoli, przejdź się po peronie."
+      }
+    },
+    {
+      "id": "bajt",
+      "lines": {
+        "obcy": "Login? Żartuję. Nie żartuję. Kto cię wpuścił?",
+        "swoj": "Dałem ci uprawnienia do lodówki. Tylko odczyt.",
+        "uznanie": "Kurogane ma o tobie folder. Cztery strony. O mnie jedną. Trochę mnie to gryzie.",
+        "podziw": "Folder ma sto dwanaście stron. Trzy dopisałem ja. Umiesz latać, jakby co.",
+        "filar": "Zmieniłem hasło główne na twój pseudonim. Nikomu nie... cholera, właśnie powiedziałem.",
+        "legenda": "W sieci Orbisu krąży tapeta z tobą. Zrobił ją ktoś z ich ochrony. Ma ją pół piętra."
+      }
+    },
+    {
+      "id": "tomasz",
+      "lines": {
+        "obcy": "Nowa twarz przy beczce. Stołek po lewej się kiwa, weź prawy.",
+        "swoj": "O, jesteś. Zostawiłem ci miejsce, gdzie nie ciągnie od drzwi.",
+        "uznanie": "Młodzi pytają, jak jest w Hutach. Mówię im: pytajcie Kuriera, ja mam stare wiadomości.",
+        "podziw": "Zapisałem ci w kronice drugą stronę. Piotr miał półtorej.",
+        "filar": "Przy beczce cichną, jak podchodzisz. Za moich czasów cichli przy Piotrze.",
+        "legenda": "Czterdzieści lat opowiadam o ludziach, których już nie ma. Raz mogę o kimś, kto siedzi obok."
+      }
+    },
+    {
+      "id": "hela",
+      "lines": {
+        "obcy": "Nowy brzuch. Miska z wyszczerbieniem jest dla nowych. Oddać czystą.",
+        "swoj": "Miska bez wyszczerbienia. No. Nie rozgłaszaj.",
+        "uznanie": "Dokładka. Nie pytałam, czy chcesz.",
+        "podziw": "Kuba pytał, czemu dostajesz mięso. Powiedziałam, że to rzepa. Jedz tyłem do niego.",
+        "filar": "Nazwałam po tobie zupę. Rzepa, pieprz i coś, co wybuchło w garnku.",
+        "legenda": "Przyszła kobieta z Bulwaru dotknąć twojej łyżki. Dałam jej łyżkę Bajta. I tak płakała."
+      }
+    },
+    {
+      "id": "jarek",
+      "lines": {
+        "obcy": "Słyszałem o tobie. Nie, nie słyszałem. Ale zaraz coś wymyślę.",
+        "swoj": "Powiedziałem na Bulwarze, że cię znam. No co, teraz znam.",
+        "uznanie": "Nie ode mnie to masz, ale mówią, że przechodzisz przez ściany. ...Dobra, ode mnie.",
+        "podziw": "Zmyśliłem, że masz trzy metry. W czwartek ktoś mnie poprawił, że trzy dwadzieścia.",
+        "filar": "Przestałem o tobie zmyślać. Wychodzi słabiej niż prawda i ludzie się krzywią.",
+        "legenda": "Napisałem zwrotkę. Znaczy melodia Piotra, ale zwrotka o tobie. Ewa nie wyszła, czyli dobra."
+      }
+    },
+    {
+      "id": "ewa",
+      "lines": {
+        "obcy": "Stawiasz ciężko piętę. Zapamiętam.",
+        "swoj": "Twój ślad już znam. Lewa pięta lżej. Dobrze.",
+        "uznanie": "Idziesz przodem. Ja patrzę na boki.",
+        "podziw": "Byłam na twoim szlaku w Hutach. Pół dnia. Końca nie znalazłam.",
+        "filar": "Nowym pokazuję twoje ślady. Mówię: tak. Więcej nie trzeba.",
+        "legenda": "Na dachu pralni ktoś wydrapał twój znak. Sprawdziłam. Obce buty, dziecięce."
+      }
+    },
+    {
+      "id": "lena",
+      "lines": {
+        "obcy": "Ciii, wchodzę na antenę. Nie mów, jak się nazywasz, mikrofon łapie z pięciu metrów.",
+        "swoj": "Pozdrowiłam cię na antenie. Bez imienia. Powiedziałam: ta osoba w mokrym płaszczu.",
+        "uznanie": "Przyszły trzy listy. Dwa do ciebie. Jeden od kogoś, kto prosi, żebym mówiła wolniej.",
+        "podziw": "Jak mówię na antenie „Kurier”, na górze ściszają radia. Żeby słuchać dłużej i żeby sąsiad nie usłyszał.",
+        "filar": "Robię sześć sekund ciszy po twoim pseudonimie. Nikt nie pomyślał, że nas wzięli.",
+        "legenda": "Czterdzieści osób, mówiłam. Policzyli to dziś z dachu. Siedem tysięcy. Muszę usiąść."
+      }
+    },
+    {
+      "id": "zofia",
+      "lines": {
+        "obcy": "Rękaw do góry. Grupa krwi? Nie wiesz. Oczywiście.",
+        "swoj": "Twoja karta ma już okładkę. Nie przyzwyczajaj się.",
+        "uznanie": "Szwy równe. Zdejmę w piątek. Przyjdź, nie każ mi szukać.",
+        "podziw": "Witek pyta, jak ty to robisz. Powiedziałam, że śpisz i jesz. Dla jego dobra.",
+        "filar": "Trzymam dla ciebie osobną nić. Zieloną. Niech chociaż ładnie wygląda.",
+        "legenda": "Ranni z góry proszą o pryczę obok twojej. Rezerwacji nie prowadzę. Trzecia od drzwi jest wolna, zawsze."
+      }
+    },
+    {
+      "id": "teo",
+      "lines": {
+        "obcy": "Bilet? Odruch. Proszę wsiadać, kiedyś ruszymy.",
+        "swoj": "Przychodzisz równo. Osiemnasta dziesięć, co do pół minuty.",
+        "uznanie": "Wpisałem cię do rozkładu. Linia bez numeru, odjazdy na żądanie.",
+        "podziw": "Czapki służbowej się nie pożycza. Przymierz. Szybko, póki nikt nie patrzy.",
+        "filar": "Skład 4407 ma nową tabliczkę przy trzecich drzwiach. Twój pseudonim. Drzwi przestały się zacinać.",
+        "legenda": "Tobie przytrzymałbym drzwi. Dwie minuty. Trzy. Pierwszy raz mówię to głośno."
+      }
+    },
+    {
+      "id": "iga",
+      "lines": {
+        "obcy": "Niczego nie dotykaj. Basia nie lubi obcych.",
+        "swoj": "Basia ciszej buczy, jak wchodzisz. Możesz się oprzeć o ścianę. O tę suchą.",
+        "uznanie": "Masz klucz do rozdzielni. Kopie jak prawa pompa, ale jest twój.",
+        "podziw": "Prawa pompa dostała wreszcie imię. Zgadnij, po kim. Też kopie.",
+        "filar": "Trzymam dla ciebie osobny bezpiecznik. Cała hala może zgasnąć, twoja lampka nie.",
+        "legenda": "Na podstacji ktoś od nich zostawił mi otwartą szafę i kartkę „dla Kuriera”. Nowiutka miedź, malutka, nowiutka!"
+      }
+    },
+    {
+      "id": "marek",
+      "lines": {
+        "obcy": "Nowym nie daję na kredyt. Starym też nie. Siedem.",
+        "swoj": "Dla ciebie osiem. Znaczy sześć. Pomyliłem cenniki.",
+        "uznanie": "Ktoś pytał, ile za twój podpis. Powiedziałem: czterdzieści. Podpisz tu, tu i tu.",
+        "podziw": "Postój przy straganie. Utarg skacze o trzydzieści procent. Dziesięć twoje. Pięć.",
+        "filar": "Bierz. Za darmo. ...Nie każ mi tego powtarzać, kręci mi się w głowie.",
+        "legenda": "Dawali dwa tysiące za łuskę z twojej broni. Odmówiłem. Zapisz datę."
+      }
+    },
+    {
+      "id": "grzes",
+      "lines": {
+        "obcy": "Hasło? Szeptem. ...To nie jest hasło, ale ładne. Wchodź.",
+        "swoj": "Ciebie poznaję po krokach. Zenek też. Nie stuka.",
+        "uznanie": "Spytałem Zenka o ciebie. Stuknął dwa razy. Dwa to dobrze. Chyba.",
+        "podziw": "Jak wychodzisz, liczę do tysiąca. Potem od nowa. Dziś wyszło cztery razy.",
+        "filar": "Jak wracasz, puszczam reflektor na tunel. Kapitan mówi, że marnuję prąd. I prosi o szerszy snop.",
+        "legenda": "Ktoś postawił za bramą świeczkę i kartkę z twoim pseudonimem. Zenek jej nie zdmuchnął."
+      }
+    },
+    {
+      "id": "rudy",
+      "lines": {
+        "obcy": "Siadaj, gdzie chcesz. Ten z brzegu jest zajęty. Nie pytaj.",
+        "swoj": "Twoja szklanka stoi trzecia od lewej. Zapamiętałem. Zawodowe.",
+        "uznanie": "Pytali o ciebie dwaj z góry. Nic nie słyszałem i nic nie powiedziałem. To już usługa.",
+        "podziw": "Jak wchodzisz, szafa cichnie. Kopnąłem ją, nie pomogło. Szacunek albo styk.",
+        "filar": "Nie płacisz. Reszta myśli, że płacisz podwójnie, i niech tak zostanie.",
+        "legenda": "Zmieniłbym nazwę baru, ale neon kosztuje. Na razie jest drink. Trzy osoby po nim śpiewały."
+      }
+    },
+    {
+      "id": "nina",
+      "lines": {
+        "obcy": "Coś do oclenia? Po minie widzę, że tak. Przechodź, mam wolne.",
+        "swoj": "Dla swoich cło wynosi zero. Gratuluję, sprawdziłam cię przy zupie.",
+        "uznanie": "Na granicy wisi twój portret. Nos się nie zgadza. Nie prostowałam.",
+        "podziw": "Szmugluję pocztówki z twoim cieniem. Dwieście sztuk w podszewce. Dlatego płaszcz taki ciężki.",
+        "filar": "Powiedziałam celniczce, że to dla ciebie. Walizki nie otworzyła. A w środku były tylko kalosze.",
+        "legenda": "Mama dzwoniła z drugiej strony. Słyszała o tobie. Pierwszy raz nie pytała, kiedy wrócę do biura."
+      }
+    },
+    {
+      "id": "witek",
+      "lines": {
+        "obcy": "Worek jest wolny. Mata nie. Najpierw worek.",
+        "swoj": "Dobra praca nóg. Lewa ręka śpi, ale nogi dobre.",
+        "uznanie": "Dziś uczysz ty. Ja potrzymam Zdziśka. ...Lżej!",
+        "podziw": "Ćwiczę twój unik. Zofia mówi, że przez to kuleję. Nie kuleję.",
+        "filar": "Daję twoje ruchy jako rozgrzewkę. Dwóch musiało usiąść. Piękna sprawa.",
+        "legenda": "Czterdziestu chętnych na jedną matę. Obiecałem, że przyjdziesz popatrzeć. Przyjdź popatrzeć, co?"
+      }
+    },
+    {
+      "id": "kuba",
+      "lines": {
+        "obcy": "Nic nie upuściłem. A ty kto? Dobra, nieważne, ta skrzynia była już pęknięta.",
+        "swoj": "Postawiłem, że wrócisz. To nie hazard. To zaufanie z kursem.",
+        "uznanie": "Nikt już nie chce stawiać przeciwko tobie. Psujesz rynek.",
+        "podziw": "Twoją skrzynię niosę osobno. Obiema rękami. Zobacz, ani rysy. Ta rysa była.",
+        "filar": "Pół długu spłaciłem twoim zdjęciem. Widać na nim łokieć. Wzięli.",
+        "legenda": "Kurs na twój powrót: jeden do jednego. Nikt nie zarabia. Wszyscy grają."
+      }
+    },
+    {
+      "id": "pawel",
+      "lines": {
+        "obcy": "Osoba nieznana, sztuk jeden. Bagażu brak. Proszę przejść.",
+        "swoj": "Osoba znana, sztuk jeden. Nie wymaga wpisu. Wpisałem.",
+        "uznanie": "Kapitan kazał zgłaszać twoje powroty osobno. Zrobiłem rubrykę. Linijką.",
+        "podziw": "Rubryka się skończyła. Dokleiłem kartkę. Kapitan nie poprawił ani jednego przecinka.",
+        "filar": "W razie alarmu mam pytać kapitana albo ciebie. Dostałem to na piśmie. Noszę przy sobie.",
+        "legenda": "Meldunek: w kanale kapelusz, w nim kartka „niech żyje Kurier”. Właściciela w środku nie stwierdzono."
+      }
+    },
+    {
+      "id": "ola",
+      "lines": {
+        "obcy": "Masz bilet? Nie? To jesteś duchem. Duchy stoją z tyłu.",
+        "swoj": "Możesz wejść do fortu. Buty zostają na zewnątrz.",
+        "uznanie": "W zabawie ja jestem tobą. Staś jest całą resztą.",
+        "podziw": "Pani Irena da mi czapkę, jak dorosnę. Powiedziałam, że wezmę, ale będę Kurierem w czapce.",
+        "filar": "Dzieci z góry nie wierzą, że cię znam. Pomachaj im przez kratę. Jedną ręką wystarczy.",
+        "legenda": "Kontroler wyszedł z wody i ci zasalutował. Widziałam. Staś miał zamknięte oczy, ale też widział."
+      }
+    },
+    {
+      "id": "stas",
+      "lines": {
+        "obcy": "Nie podchodź. Jestem dronem. Bzzz. Strażniczym.",
+        "swoj": "Mam cię na liście swoich. Jest tam jeszcze kot.",
+        "uznanie": "Jak przychodzisz, drony się wyłączają. Bzzz... pstryk. Widzisz?",
+        "podziw": "Zrobiłem ci medal. Z kapsla. Z tyłu jest oranżada.",
+        "filar": "Chodzę już środkiem kładki. Udaję, że idziesz z tyłu.",
+        "legenda": "Pan Paweł mówi, że będą o tobie uczyć w szkole. To ja powiem, że mam twój guzik. Masz guzik?"
+      }
+    },
+    {
+      "id": "bogna",
+      "lines": {
+        "obcy": "Kieszeń lewa: dziura. Kieszeń prawa: też. Zostaw płaszcz do jutra.",
+        "swoj": "Dostajesz guzik mosiężny. Takich mam cztery. Nie zgub.",
+        "uznanie": "W twoich kieszeniach znajduję teraz liściki. Nie czytam. Jeden był od Olka.",
+        "podziw": "Chcą taki płaszcz jak twój. Dwudziesta osoba. Skończył mi się granat.",
+        "filar": "Ścinki z twojego rękawa poszły na opaski warty. Sami przyszli poprosić.",
+        "legenda": "Szyję flagę. Z twojej starej podszewki. Kapitan udaje, że nie wie, a przyniósł nici."
+      }
+    },
+    {
+      "id": "feliks",
+      "lines": {
+        "obcy": "Rozmiar. Stań. ...Znoszone.",
+        "swoj": "Pięta: lepiej.",
+        "uznanie": "Twoje robię. Reszta czeka.",
+        "podziw": "Dziewięć ściegów na cal. Dla ciebie.",
+        "filar": "Przyszli zobaczyć kopyto. Twoje. Pozwoliłem. Z daleka.",
+        "legenda": "Siadaj. Ja zawiążę."
+      }
+    },
+    {
+      "id": "kaja",
+      "lines": {
+        "obcy": "Stań z prawej. Z lewej dymi.",
+        "swoj": "Sosna na rozpałkę. Twoja kolej dołożyć.",
+        "uznanie": "Masz tu miejsce i kawałek dębu. Godzina. Siedź całą.",
+        "podziw": "Twoich raportów nie palę. Kapitan mówił, że można.",
+        "filar": "Jak wychodzisz, dokładam. Wracasz, zanim dogaśnie. Ostatnio: trzy brzozy.",
+        "legenda": "Przynieśli ci laurkę. Tektura, dziewięć minut palenia. Powiesiłam."
+      }
+    },
+    {
+      "id": "bruno",
+      "lines": {
+        "obcy": "KTOŚ NOWY! Przepraszam. Ktoś nowy. Cicho, wiem.",
+        "swoj": "Chodź, przedstawię cię siedemnastce! To rozjazd. Nie każdego przedstawiam!",
+        "uznanie": "Nasmarowałem tor na twoje wyjścia! Ani piśnie! Ja piszczę, tor nie!",
+        "podziw": "Nazwałem po tobie podkład! Dębowy! Najlepszy na odcinku!",
+        "filar": "Chłopaki z Hut pytali, czy pchasz ze mną drezynę. Powiedziałem, że tak. Popchniesz? Raz?",
+        "legenda": "SŁYSZELI O TOBIE W KOPALNI! Pod ziemią! Tam o wtorku nie słyszeli!"
+      }
+    },
+    {
+      "id": "irena",
+      "lines": {
+        "obcy": "Osoba bez biletu proszona jest o... Przepraszam. Dzień dobry. Proszę usiąść.",
+        "swoj": "Na tej ławce siadali spóźnieni. I ty. Posunę się.",
+        "uznanie": "Zapowiadam cię, jak wchodzisz. Po cichu. „Wjeżdża na tor pierwszy”. Przepraszam.",
+        "podziw": "Wczoraj odsunęli się od krawędzi, zanim poprosiłam. Patrzyli, czy wracasz.",
+        "filar": "W regulaminie jest miejsce honorowe przy oknie. Nigdy nikomu go nie dałam. Proszę.",
+        "legenda": "Kurier wjeżdża na tor pierwszy, proszę wstać z miejsc. Tym razem nie przepraszam."
+      }
+    },
+    {
+      "id": "olek",
+      "lines": {
+        "obcy": "Też kurier? To ja mam dół, ty górę. Nie, odwrotnie. Dobra, lecę.",
+        "swoj": "Zdradzę ci skrót. Przez pralnię. Dwie minuty mniej, ale pachniesz krochmalem.",
+        "uznanie": "Zmierzyłem twoją trasę. Cztery dziesięć. Ja mam cztery trzydzieści i zadyszkę.",
+        "podziw": "Dostaję napiwki, jak mówię, że cię znam. Już trzy! Jeden w rzepie.",
+        "filar": "Na górze każdy kurier wiąże lewy but podwójnie. Bo ty tak wiążesz. Sprawdź!",
+        "legenda": "Dają mi listy bez adresu, samo „dla Kuriera”. I wszystkie do ciebie. Muszę wziąć wózek!"
+      }
+    },
+    {
+      "id": "lucja",
+      "lines": {
+        "obcy": "Dziecko, kiedy to było prane? Nie mów. Zdejmuj.",
+        "swoj": "Twoje wisi z rodziną, trzeci sznurek. Suche będzie na szóstą.",
+        "uznanie": "Cztery pary skarpet i wszystkie do pary. Moi synowie tak nie umieli, dziecko.",
+        "podziw": "Krochmalę ci kołnierzyk, dziecko. Kapitan zobaczył i poszedł poprawić swój.",
+        "filar": "Kobiety z góry przysłały mydło, żeby tylko dla ciebie. Lawenda. Trudno, dziecko, będziesz pachnieć.",
+        "legenda": "Pięciu synów mam i Kuriera, dziecko. Z całej szóstki jeden Kurier wraca na kolację."
+      }
+    },
+    {
+      "id": "tadek",
+      "lines": {
+        "obcy": "Nowa twarz, ostatnia sztuka! Latarka? Świeci w jedną stronę.",
+        "swoj": "Dla ciebie przedostatnia sztuka. Nikomu jej nie pokazuję.",
+        "uznanie": "Autentyczna łuska po Kurierze! ...A, to ty. Dziesięć procent?",
+        "podziw": "Mam figurkę z tobą. Ostatnia. Wczoraj też była ostatnia. Schodzą.",
+        "filar": "Reklamację przyjąłem, pierwszą w życiu. Że figurka niepodobna. Oddałem pół.",
+        "legenda": "Cegła, której dotknęła twoja ręka! Autentyk! ...Dotknij, co? Bo na razie nie jest."
+      }
+    },
+    {
+      "id": "wiesia",
+      "lines": {
+        "obcy": "Wejście: druga czternaście. Osoba nowa. Buty mokre. Proszę iść dalej, piszę.",
+        "swoj": "Masz w notesie własną stronę. Dotąd była wspólna z kotem.",
+        "uznanie": "Twoje wyjścia i powroty zgadzają się co do minuty. O kapitanie tego nie napiszę.",
+        "podziw": "Trzecią noc ktoś na górze zapala lampę, kiedy wracasz. Czwarte piętro, lewe okno.",
+        "filar": "Okien jest dziewiętnaście. Zapalają po kolei, jak idziesz. Nikt mnie nie pytał, to mówię.",
+        "legenda": "Czwarta czterdzieści. Całe osiedle, okno po oknie. Notes się skończył, więc patrzyłam bez notesu."
+      }
+    },
+    {
+      "id": "rygiel",
+      "lines": {
+        "obcy": "Podpis. Pełny. Nie znam cię, więc pełny.",
+        "swoj": "Wystarczą inicjały.",
+        "uznanie": "Weź sobie z drugiej półki. Zapisałem wcześniej, że weźmiesz.",
+        "podziw": "Trzecia półka, za skrzynią. Nikt o niej nie wie. W zeszycie też jej nie ma.",
+        "filar": "Nie podpisuj. ...Nie patrz tak, dla mnie to też nowość.",
+        "legenda": "Z Hut przyszła skrzynia dla ciebie. Bez pokwitowania. Konserwy. Ta jedna brakująca też wróciła."
+      }
+    },
+    {
+      "id": "kordon",
+      "lines": {
+        "obcy": "Stój. Opaska? Nie ma. To pytam: do kogo?",
+        "swoj": "Opaski nie noś, jak nie chcesz. Znam twarz.",
+        "uznanie": "Przy tobie mówię „dzień dobry” pierwszy. Kuba jest obrażony.",
+        "podziw": "Otwieram, jak słyszę cię w tunelu. Grzesiek szepcze, że za wcześnie. Otwieram.",
+        "filar": "Nowym na warcie mówię: ta osoba przechodzi zawsze. Bez pytania i bez hasła.",
+        "legenda": "Na baczność staję raz w roku, dla kapitana. Dziś wyszedł drugi raz."
+      }
+    },
+    {
+      "id": "zawias",
+      "lines": {
+        "obcy": "Słuchawka mówi, że ktoś wszedł. Czyli ty. Ręce widzę. Dobrze.",
+        "swoj": "Słyszałem twoje kroki i nie podniosłem karabinu. U mnie to dużo.",
+        "uznanie": "W eterze pytają, kto im wczoraj narobił bałaganu. Wiem. Tylko nikt mnie nie słyszy.",
+        "podziw": "Brama drgnęła. Nie liczyłem do trzech. Znam twoje pukanie.",
+        "filar": "Zmieniają hasło, jak wychodzisz w miasto. Potem drugi raz. Zdążam zapisać oba.",
+        "legenda": "Na ich kanale padł rozkaz: nie wchodzić w kontakt. Chodziło o ciebie. Nagrałem, puszczam sobie w przerwie."
+      }
+    },
+    {
+      "id": "flara",
+      "lines": {
+        "obcy": "Mam cię na oku od progu. Bez urazy. Idź powoli.",
+        "swoj": "Z góry wyglądasz już znajomo. Zdjęłam palec ze spustu.",
+        "uznanie": "Dzieci machają, jak wchodzisz. Dotąd machały tylko kotu.",
+        "podziw": "Jak idziesz przez halę, ludzie robią przejście. Z góry wygląda to jak woda za łódką.",
+        "filar": "O świcie Zmora zamiast „nic” spytała „wraca?”. Chodziło o ciebie.",
+        "legenda": "Sto siedem osób przyszło popatrzeć, jak wracasz. Policzyłam. Portal stał minutę bez oka, nie mów kapitanowi."
+      }
+    },
+    {
+      "id": "cwiek",
+      "lines": {
+        "obcy": "Nowa osoba, nowe buty. Dopisuję do liczenia.",
+        "swoj": "Twoje buty stoją piąte od pieca. Jak ich nie ma, wiem, że pracujesz.",
+        "uznanie": "Jak idę z tobą, wychodzi sto osiemnaście kroków. Dobry krok.",
+        "podziw": "Ola mówi, że kontroler się ciebie boi. Wpisałem to jako trop.",
+        "filar": "Dziadek mówił, że przy dobrym strażaku ludzie wolniej oddychają. Przejdź się po sypialni, co? Nie mogą zasnąć.",
+        "legenda": "Powiesiłem kask dziadka obok twojego płaszcza. Tam mu będzie dobrze."
+      }
+    },
+    {
+      "id": "flanela",
+      "lines": {
+        "obcy": "Wolna jest trzecia od końca. Buty przy drzwiach, resztę opowiesz, jak wyschniesz.",
+        "swoj": "Masz już swój koc. W zielone pasy. Tamten gryzł.",
+        "uznanie": "Nikt nie siada na twojej pryczy. Kilof raz usiadł i sam się przeniósł.",
+        "podziw": "Robię ci szalik. Każdy chce dorobić po oczku. Lena też. Krzywo.",
+        "filar": "Nowi pytają, która prycza jest twoja. Mówię, że ta obok. Śpią od tego lepiej.",
+        "legenda": "Szalik ma osiem metrów i nikt nie chce kończyć. Owiniesz się dwa razy, kochanie, i jeszcze kota."
+      }
+    },
+    {
+      "id": "pestka",
+      "lines": {
+        "obcy": "Nie siadaj na książce, proszę. To rozdział siódmy.",
+        "swoj": "Pożyczę ci drugi tom. Pierwszy zjadł Nit.",
+        "uznanie": "Zaczęłam opowiadanie. Główna postać ma twój płaszcz. Przypadek.",
+        "podziw": "Ostatnią stronę mam gotową i ci nie powiem. Nikt nie umiera. Dalej nie powiem.",
+        "filar": "Przepisują moje opowiadanie ręcznie. Na górze jest wersja, w której umiesz gotować.",
+        "legenda": "Ktoś to wydrukował. Z okładką! Trzysta sztuk. Pytają o autograf, tylko że twój."
+      }
+    },
+    {
+      "id": "zmora",
+      "lines": {
+        "obcy": "Nie stój za mną. Nocą za mną stoi tylko ściana.",
+        "swoj": "Słyszę cię i nie sięgam pod poduszkę. Doceń.",
+        "uznanie": "Nocą pytam „kto idzie”. Ty nie musisz odpowiadać.",
+        "podziw": "Z Flarą mówimy sobie „nic”. A potem pół godziny o tobie.",
+        "filar": "Zostawiam ci światło na końcu tunelu. Psuje mi wzrok na całą noc. Trudno.",
+        "legenda": "Przyszli w nocy pod bramę i niczego nie chcieli. Zobaczyć, gdzie mieszkasz. Dałam im minutę."
+      }
+    },
+    {
+      "id": "kilof",
+      "lines": {
+        "obcy": "Głowa! Belka. Ja jej nie widzę, ale czoło pamięta.",
+        "swoj": "Możesz mnie budzić. Łokciem, nie wodą.",
+        "uznanie": "Kopię ci przejście za pralnią. Na razie na jeden bark.",
+        "podziw": "Chodnik nazwałem po tobie. Stempluję co pół metra, inne co metr.",
+        "filar": "Chłopy z dołu pukają w strop, jak idziesz górą. Trzy razy. Z życzeniami.",
+        "legenda": "Dokopali się do nas z drugiego końca miasta. Cztery miesiące. Chcieli ci rękę uścisnąć i poszli."
+      }
+    },
+    {
+      "id": "mgla",
+      "lines": {
+        "obcy": "Ciszej. Śpię na stojąco.",
+        "swoj": "Zmieniłam kartkę. Budzić, jak będą naleśniki albo jak wrócisz.",
+        "uznanie": "Zasnęłam na twojej trasie i obudziłam się na końcu. Równa trasa.",
+        "podziw": "Śniło mi się, że niosę za tobą pocztę. Rano bolały mnie plecy.",
+        "filar": "Na bramkach mówią mi „przechodź”, bo mam czapkę jak ty. Nie masz czapki. Nie prostuję.",
+        "legenda": "Nie spałam. Czekałam, aż przejdziesz. Dobra, idę spać."
+      }
+    },
+    {
+      "id": "stempel",
+      "lines": {
+        "obcy": "Dłoń. Pieczątka „Rzepa, kl. II”. Nowi zaczynają od drugiej.",
+        "swoj": "Przebijam cię na klasę pierwszą. Proszę nie myć do jutra.",
+        "uznanie": "Wyciąłem nową pieczątkę: „Swój”. Jedna sztuka, jeden odbiorca.",
+        "podziw": "Przez osiemnaście lat raz przepuściłem kogoś bez kontroli. Ty jesteś drugi raz.",
+        "filar": "Warta prosi, żebyś przybijał im pieczątki ty. Tusz stoi po prawej.",
+        "legenda": "Kasownika nikomu nie dałem do ręki. Potrzymaj. Ostrożnie, gryzie."
+      }
+    },
+    {
+      "id": "huk",
+      "lines": {
+        "obcy": "Idę, stoję, idę. Tylko mnie nie strasz, bo upuszczę.",
+        "swoj": "Możesz iść obok. Tylko nie w nogę, bo licznik się gubi.",
+        "uznanie": "Hakerzy zrobili ranking kroków. Masz pierwsze miejsce i nawet nie masz licznika.",
+        "podziw": "Jak pomyślę, że zaraz wrócisz, to nie upuszczam. Trzeci tydzień!",
+        "filar": "Chłopaki chcą takich ksyw jak twoja. Mówię: najpierw trzeba coś upuścić.",
+        "legenda": "Oddaję ci medal za kroki. Hakerzy przegrawerowali. Dwa błędy, ale ze wzruszenia."
+      }
+    },
+    {
+      "id": "jaskolka",
+      "lines": {
+        "obcy": "Znam już trzy twoje kroki. Czwarty był inny. Nie lubię tego.",
+        "swoj": "Piąty, szósty, siódmy. Dobrze. Możesz chodzić.",
+        "uznanie": "Na strzelnicy wisi twoja tarcza. Zasłania moją. Specjalnie ją tam powiesiłam.",
+        "podziw": "Kurogane płaci snajperom za twój opis. Sprzedałam im trzy. Wszystkie Kuby.",
+        "filar": "Oba tunele mam na oku. Ten, którym wracasz, mam w planie zajęć.",
+        "legenda": "Ich strzelec zobaczył cię w lunecie i odłożył karabin. Odkupiłam tanio."
+      }
+    },
+    {
+      "id": "ida",
+      "lines": {
+        "obcy": "Nie znam twojego głosu. Znam twój szum.",
+        "swoj": "Kiedy wchodzisz, ogień gra niżej.",
+        "uznanie": "Pytali, czy jesteś jak ja. Powiedziałam, że głośniej.",
+        "podziw": "Zapamiętałam twój głos. Pierwszy, odkąd pamiętam cokolwiek.",
+        "filar": "Ludzie przy tobie oddychają równo. Słychać to jak jedną salę.",
+        "legenda": "Opowiadam o tobie tym z sali obok. Nie wiem, czy słyszą. Opowiadam."
+      }
+    },
+    {
+      "id": "tymon",
+      "lines": {
+        "obcy": "Mira mówi, że mam ci ufać. Daj mi chwilę.",
+        "swoj": "Jak wchodzisz, przestaję liczyć wyjścia.",
+        "uznanie": "Implant wyświetla przy tobie ostrzeżenie. Wyłączyłem. Ostrzeżenie, implantu się nie da.",
+        "podziw": "Mira nuci, jak wracasz. Nie nuciła, odkąd miała dziesięć lat. Nic jej nie mów.",
+        "filar": "W przychodniach na dole masz swój pseudonim na ścianie. Tam, gdzie nie sięgają kamery.",
+        "legenda": "Pytali mnie tam, kto po mnie przyjdzie. Teraz znam odpowiedź. Nikt już nie pyta."
+      }
+    },
+    {
+      "id": "szpula",
+      "lines": {
+        "swoj": "Sprawdziłem cię w trzech bazach. W żadnej cię nie ma. Witaj w domu.",
+        "podziw": "Kurogane płaci za informacje o tobie. Sprzedałem im przepis na rzepę. Za dwieście.",
+        "legenda": "Zmienili „hasło1”. Teraz jest twój pseudonim i jedynka."
+      }
+    },
+    {
+      "id": "klin",
+      "lines": {
+        "swoj": "Zadzwoniłem do nich jako ty. Rozłączyli się. Poszło lepiej niż jako dział techniczny.",
+        "podziw": "Dzwonię i mówię, że szukam Kuriera. Sami podają, gdzie boją się chodzić.",
+        "legenda": "Zadzwonił ktoś od nich. Do mnie! Pytał, czy przyjmujemy."
+      }
+    },
+    {
+      "id": "mrowka",
+      "lines": {
+        "swoj": "Masz na mapie własną kropkę. Bursztynową. Sama wybierałam.",
+        "podziw": "Twoja kropka rusza, a ich kropki rozchodzą się na boki. Oglądam to sobie wieczorem.",
+        "legenda": "Ich dział bezpieczeństwa się obudził, zobaczył twoją kropkę i zgasił światło."
+      }
+    },
+    {
+      "id": "tuba",
+      "lines": {
+        "swoj": "Drodzy słuchacze, a w studiu... Nie, nie mów nic. Pięknie milczysz.",
+        "podziw": "Mam o tobie audycję w odcinkach. Kończę zawsze w połowie skoku. Przychodzą listy z pogróżkami.",
+        "legenda": "Pogoda na zawsze: deszcz. Dziś pierwszy raz dodałem: przejaśnienia. Zadzwoniło jedenaście osób."
+      }
+    },
+    {
+      "id": "korba",
+      "lines": {
+        "swoj": "Chodzisz tak cicho, że nie ruszasz wskaźnika. Kaszlnij.",
+        "podziw": "Jak Tuba mówi o tobie, wskaźnik wchodzi na bursztyn. Suszarkę sprawdzałem.",
+        "legenda": "Nagrałem halę, kiedy wchodzisz. Trzecia taśma. Słychać, jak odstawiają łyżki."
+      }
+    },
+    {
+      "id": "balbina",
+      "lines": {
+        "swoj": "Znam cię z audycji! Na żywo mówisz jakoś ciszej.",
+        "podziw": "Piszę siostrze, że cię widuję. Nie wierzy. Prosi o guzik.",
+        "legenda": "Siostra przyjechała. Siedzi na walizce i nie śmie podejść. Przejdziesz obok?"
+      }
+    },
+    {
+      "id": "cewka",
+      "lines": {
+        "swoj": "Możesz suszyć buty przy trójce. Bruno ma dwójkę.",
+        "podziw": "Trójka grzeje mocniej, jak wracasz. Mam wykres. No, może to pora roku.",
+        "legenda": "Jedna koparka kopie tylko na ciebie. Trójka. Pochwal ją, proszę."
+      }
+    },
+    {
+      "id": "sroka",
+      "lines": {
+        "swoj": "Dron przyniósł mi twoją rękawiczkę. Oddaję. Palec zszyłam.",
+        "podziw": "Puściłam drona twoją trasą. Wrócił z kwiatkiem w chwytaku.",
+        "legenda": "Gołębie noszą teraz listy do ciebie. Ten jeden dron miał rację od początku."
+      }
+    },
+    {
+      "id": "lotka",
+      "lines": {
+        "swoj": "Z czterdziestu metrów poznaję cię po tym, że omijasz kałuże od lewej.",
+        "podziw": "Dachy na twojej trasie mam oblatane. Sto jeden sekund. Sroka mówi, że się nie liczy.",
+        "legenda": "Na czterech dachach leżą dachówki ułożone w twój znak. Z ulicy tego nie widać."
+      }
+    },
+    {
+      "id": "garda",
+      "lines": {
+        "swoj": "Dobra skrzynia nie ma napisu. Twoja ma napis „rzepa”.",
+        "podziw": "Twój pseudonim na skrzyni otwiera każdą bramkę. Od środka. Ich własna ochrona.",
+        "legenda": "Sprzedałam im celowniki i dorzuciłam twój plakat. Za plakat dali więcej."
+      }
+    },
+    {
+      "id": "trop",
+      "lines": {
+        "swoj": "Na bagażniku jest miejsce. Sześćdziesiąt kilo, reszta biegnie obok.",
+        "podziw": "Na posterunku spytali, czy cię znam. Powiedziałem, że wiozę rzepę. Zasalutowali rzepie.",
+        "legenda": "Pod górę pchał mnie wczoraj ktoś obcy. Do samych Hut. Powiedział, że to za ciebie."
+      }
+    },
+    {
+      "id": "echo",
+      "lines": {
+        "swoj": "Twojego zdjęcia nie wieszam. Tu wiszą ci, którzy mówią za dużo.",
+        "podziw": "Od miesiąca wszystkie sznurki skręcają w twoją stronę. Musiałam przesunąć wiceprezesa.",
+        "legenda": "Zarząd Kurogane ma na swojej tablicy jedno zdjęcie. Rozmazane. Kupiłam odbitkę, proszę."
+      }
+    },
+    {
+      "id": "szyfr",
+      "lines": {
+        "swoj": "W dokumentach nie istniejesz. Zawodowo to pochwała.",
+        "podziw": "Prezes odwołał akordeon. Drugi czwartek. Sprawdziłem daty, to przez ciebie.",
+        "legenda": "Postawili budynek tylko po to, żeby się przed tobą schować. Bez okien. O drzwiach też zapomnieli."
+      }
+    },
+    {
+      "id": "cisza",
+      "lines": {
+        "swoj": "… Kroki. Twoje. Dobrze.",
+        "podziw": "Zebranie zarządu. Czterdzieści minut o tobie. Ciastka zostały.",
+        "legenda": "Padł twój pseudonim. Potem minuta ciszy. Najlepsza, jaką mam na taśmie."
+      }
+    }
+  ],
+  "greets": [
+    {
+      "id": "grzes_obcy",
+      "npc": "grzes",
+      "tier": "obcy",
+      "text": "Kto to? ...Kto to?"
+    },
+    {
+      "id": "hela_obcy",
+      "npc": "hela",
+      "tier": "obcy",
+      "text": "Buty wytrzeć!"
+    },
+    {
+      "id": "marek_obcy",
+      "npc": "marek",
+      "tier": "obcy",
+      "text": "Oglądać można. Dotykać za opłatą."
+    },
+    {
+      "id": "pawel_obcy",
+      "npc": "pawel",
+      "tier": "obcy",
+      "text": "Osoba nieznana na kładce. Zapisuję."
+    },
+    {
+      "id": "irena_obcy",
+      "npc": "irena",
+      "tier": "obcy",
+      "text": "Proszę nie stać na linii. Przepraszam."
+    },
+    {
+      "id": "rygiel_obcy",
+      "npc": "rygiel",
+      "tier": "obcy",
+      "text": "Do magazynu z podpisem."
+    },
+    {
+      "id": "kordon_obcy",
+      "npc": "kordon",
+      "tier": "obcy",
+      "text": "Bez opaski? Hm."
+    },
+    {
+      "id": "flara_obcy",
+      "npc": "flara",
+      "tier": "obcy",
+      "text": "Widzę cię."
+    },
+    {
+      "id": "tadek_obcy",
+      "npc": "tadek",
+      "tier": "obcy",
+      "text": "Nowe oczy! Zapraszam, zapraszam!"
+    },
+    {
+      "id": "ola_obcy",
+      "npc": "ola",
+      "tier": "obcy",
+      "text": "Staś, ktoś bez biletu!"
+    },
+    {
+      "id": "cwiek_obcy",
+      "npc": "cwiek",
+      "tier": "obcy",
+      "text": "Dobry wieczór. Jeszcze się nie znamy."
+    },
+    {
+      "id": "zawias_obcy",
+      "npc": "zawias",
+      "tier": "obcy",
+      "text": "Powoli. Ręce na wierzchu."
+    },
+    {
+      "id": "stempel_obcy",
+      "npc": "stempel",
+      "tier": "obcy",
+      "text": "Proszę dłoń do pieczątki."
+    },
+    {
+      "id": "grzes_swoj",
+      "npc": "grzes",
+      "tier": "swoj",
+      "text": "A, to ty. Przechodź."
+    },
+    {
+      "id": "hela_swoj",
+      "npc": "hela",
+      "tier": "swoj",
+      "text": "Zupa jest. Siadaj, jak chcesz."
+    },
+    {
+      "id": "marek_swoj",
+      "npc": "marek",
+      "tier": "swoj",
+      "text": "Dla znajomych oglądanie gratis."
+    },
+    {
+      "id": "pawel_swoj",
+      "npc": "pawel",
+      "tier": "swoj",
+      "text": "Dobry. Stan wody bez zmian."
+    },
+    {
+      "id": "irena_swoj",
+      "npc": "irena",
+      "tier": "swoj",
+      "text": "Dzień dobry, tor wolny."
+    },
+    {
+      "id": "rygiel_swoj",
+      "npc": "rygiel",
+      "tier": "swoj",
+      "text": "Cześć. Wszystko policzone."
+    },
+    {
+      "id": "kordon_swoj",
+      "npc": "kordon",
+      "tier": "swoj",
+      "text": "Swój."
+    },
+    {
+      "id": "flara_swoj",
+      "npc": "flara",
+      "tier": "swoj",
+      "text": "Czysto, możesz iść."
+    },
+    {
+      "id": "tadek_swoj",
+      "npc": "tadek",
+      "tier": "swoj",
+      "text": "O, stały klient! Prawie."
+    },
+    {
+      "id": "ola_swoj",
+      "npc": "ola",
+      "tier": "swoj",
+      "text": "Cześć! Skaczemy po suchym!"
+    },
+    {
+      "id": "cwiek_swoj",
+      "npc": "cwiek",
+      "tier": "swoj",
+      "text": "Cześć. Buty suche? Dobrze."
+    },
+    {
+      "id": "zawias_swoj",
+      "npc": "zawias",
+      "tier": "swoj",
+      "text": "Słyszę, że to ty."
+    },
+    {
+      "id": "stempel_swoj",
+      "npc": "stempel",
+      "tier": "swoj",
+      "text": "Klasa pierwsza przechodzi."
+    },
+    {
+      "id": "grzes_uznanie",
+      "npc": "grzes",
+      "tier": "uznanie",
+      "text": "Zenek! Kurier wraca! ...Szeptem, wiem."
+    },
+    {
+      "id": "hela_uznanie",
+      "npc": "hela",
+      "tier": "uznanie",
+      "text": "Zostawiłam ci z dna garnka. Tam gęściej."
+    },
+    {
+      "id": "kuba_uznanie",
+      "npc": "kuba",
+      "tier": "uznanie",
+      "text": "Z drogi, z drogi, Kurier idzie!"
+    },
+    {
+      "id": "pawel_uznanie",
+      "npc": "pawel",
+      "tier": "uznanie",
+      "text": "Powrót odnotowany. Dobra robota."
+    },
+    {
+      "id": "bruno_uznanie",
+      "npc": "bruno",
+      "tier": "uznanie",
+      "text": "O! Cześć! CZEŚĆ!"
+    },
+    {
+      "id": "rygiel_uznanie",
+      "npc": "rygiel",
+      "tier": "uznanie",
+      "text": "Odłożyłem coś dla ciebie."
+    },
+    {
+      "id": "kordon_uznanie",
+      "npc": "kordon",
+      "tier": "uznanie",
+      "text": "Dobrze, że jesteś."
+    },
+    {
+      "id": "flara_uznanie",
+      "npc": "flara",
+      "tier": "uznanie",
+      "text": "Od razu spokojniej na dole."
+    },
+    {
+      "id": "olek_uznanie",
+      "npc": "olek",
+      "tier": "uznanie",
+      "text": "Jaki czas?! Dobra, potem powiesz!"
+    },
+    {
+      "id": "witek_uznanie",
+      "npc": "witek",
+      "tier": "uznanie",
+      "text": "Nogi! Widzę te nogi! Dobrze!"
+    },
+    {
+      "id": "cwiek_uznanie",
+      "npc": "cwiek",
+      "tier": "uznanie",
+      "text": "Twój krok poznam przez ścianę."
+    },
+    {
+      "id": "zawias_uznanie",
+      "npc": "zawias",
+      "tier": "uznanie",
+      "text": "Znowu o tobie mówią. W słuchawce."
+    },
+    {
+      "id": "stempel_uznanie",
+      "npc": "stempel",
+      "tier": "uznanie",
+      "text": "Ta osoba bez kontroli."
+    },
+    {
+      "id": "grzes_podziw",
+      "npc": "grzes",
+      "tier": "podziw",
+      "text": "Reflektor na tunel! Kurier wraca!"
+    },
+    {
+      "id": "hela_podziw",
+      "npc": "hela",
+      "tier": "podziw",
+      "text": "Ludzie, przesunąć się przy ladzie."
+    },
+    {
+      "id": "jarek_podziw",
+      "npc": "jarek",
+      "tier": "podziw",
+      "text": "To o tej osobie mówiłem! Prawie nie zmyślałem."
+    },
+    {
+      "id": "ola_podziw",
+      "npc": "ola",
+      "tier": "podziw",
+      "text": "Staś, patrz! Nie patrz tak!"
+    },
+    {
+      "id": "bruno_podziw",
+      "npc": "bruno",
+      "tier": "podziw",
+      "text": "Wszystko nasmarowane! Dla ciebie!"
+    },
+    {
+      "id": "kordon_podziw",
+      "npc": "kordon",
+      "tier": "podziw",
+      "text": "Brama otwarta. Dla ciebie zawsze."
+    },
+    {
+      "id": "flara_podziw",
+      "npc": "flara",
+      "tier": "podziw",
+      "text": "Wszyscy patrzą. Idź prosto."
+    },
+    {
+      "id": "rygiel_podziw",
+      "npc": "rygiel",
+      "tier": "podziw",
+      "text": "Bez podpisu. Idź."
+    },
+    {
+      "id": "irena_podziw",
+      "npc": "irena",
+      "tier": "podziw",
+      "text": "Proszę zrobić przejście. Tak. Dziękuję."
+    },
+    {
+      "id": "marek_podziw",
+      "npc": "marek",
+      "tier": "podziw",
+      "text": "Postój przy mnie chwilę. Tylko postój."
+    },
+    {
+      "id": "cwiek_podziw",
+      "npc": "cwiek",
+      "tier": "podziw",
+      "text": "W sypialni czekali, aż wrócisz."
+    },
+    {
+      "id": "zawias_podziw",
+      "npc": "zawias",
+      "tier": "podziw",
+      "text": "Miasto cię dziś słyszało. Ja też."
+    },
+    {
+      "id": "stempel_podziw",
+      "npc": "stempel",
+      "tier": "podziw",
+      "text": "Proszę przepuścić. To Kurier."
+    },
+    {
+      "id": "szron_filar",
+      "npc": "szron",
+      "tier": "filar",
+      "text": "Miejsce przy tablicy jest wolne. Twoje."
+    },
+    {
+      "id": "grzes_filar",
+      "npc": "grzes",
+      "tier": "filar",
+      "text": "Zenek przestał stukać. Z szacunku."
+    },
+    {
+      "id": "kordon_filar",
+      "npc": "kordon",
+      "tier": "filar",
+      "text": "Warta melduje spokój."
+    },
+    {
+      "id": "flara_filar",
+      "npc": "flara",
+      "tier": "filar",
+      "text": "Dopiero teraz oddycham normalnie."
+    },
+    {
+      "id": "pawel_filar",
+      "npc": "pawel",
+      "tier": "filar",
+      "text": "Raport gotowy. Kapitan mówi, że najpierw tobie."
+    },
+    {
+      "id": "hela_filar",
+      "npc": "hela",
+      "tier": "filar",
+      "text": "Nikt nie je. Czekaliśmy."
+    },
+    {
+      "id": "lucja_filar",
+      "npc": "lucja",
+      "tier": "filar",
+      "text": "Dziecko, jesteś. No to mogę iść spać."
+    },
+    {
+      "id": "rygiel_filar",
+      "npc": "rygiel",
+      "tier": "filar",
+      "text": "Klucz tam, gdzie zawsze."
+    },
+    {
+      "id": "witek_filar",
+      "npc": "witek",
+      "tier": "filar",
+      "text": "Prosto stać! Kurier patrzy!"
+    },
+    {
+      "id": "tadek_filar",
+      "npc": "tadek",
+      "tier": "filar",
+      "text": "Dla ciebie pierwsza sztuka. Pierwsza!"
+    },
+    {
+      "id": "cwiek_filar",
+      "npc": "cwiek",
+      "tier": "filar",
+      "text": "Dzieci śpią. Powiedziałem im, że jesteś."
+    },
+    {
+      "id": "zawias_filar",
+      "npc": "zawias",
+      "tier": "filar",
+      "text": "Wracasz po cichu. Na górze cicho nie jest."
+    },
+    {
+      "id": "stempel_filar",
+      "npc": "stempel",
+      "tier": "filar",
+      "text": "Pieczątka honorowa. Bez tuszu."
+    },
+    {
+      "id": "kordon_legenda",
+      "npc": "kordon",
+      "tier": "legenda",
+      "text": "Baczność."
+    },
+    {
+      "id": "grzes_legenda",
+      "npc": "grzes",
+      "tier": "legenda",
+      "text": "Idzie. Cicho wszyscy. Idzie."
+    },
+    {
+      "id": "ola_legenda",
+      "npc": "ola",
+      "tier": "legenda",
+      "text": "Znamy się! Widzicie? Mówiłam!"
+    },
+    {
+      "id": "irena_legenda",
+      "npc": "irena",
+      "tier": "legenda",
+      "text": "Kurier na torze pierwszym."
+    },
+    {
+      "id": "hela_legenda",
+      "npc": "hela",
+      "tier": "legenda",
+      "text": "Wstać. Nie ty. Oni."
+    },
+    {
+      "id": "bruno_legenda",
+      "npc": "bruno",
+      "tier": "legenda",
+      "text": "Dzień dobry... Tak cicho umiem tylko przy tobie."
+    },
+    {
+      "id": "flara_legenda",
+      "npc": "flara",
+      "tier": "legenda",
+      "text": "Zdjęłam opaskę i pomachałam. Stąd nie widać, to mówię."
+    },
+    {
+      "id": "rygiel_legenda",
+      "npc": "rygiel",
+      "tier": "legenda",
+      "text": "Magazyn jest twój. Ja tu tylko liczę."
+    },
+    {
+      "id": "jarek_legenda",
+      "npc": "jarek",
+      "tier": "legenda",
+      "text": "Nie mam nic do dodania. Pierwszy raz."
+    },
+    {
+      "id": "teo_legenda",
+      "npc": "teo",
+      "tier": "legenda",
+      "text": "Punktualnie. Zapisuję do rozkładu na stałe."
+    },
+    {
+      "id": "cwiek_legenda",
+      "npc": "cwiek",
+      "tier": "legenda",
+      "text": "Sypialnia wstała. Nikt nie kazał."
+    },
+    {
+      "id": "zawias_legenda",
+      "npc": "zawias",
+      "tier": "legenda",
+      "text": "Za bramą ucichło. Wiedzą, że wracasz."
+    },
+    {
+      "id": "stempel_legenda",
+      "npc": "stempel",
+      "tier": "legenda",
+      "text": "Osiemnaście lat czekałem na takiego pasażera."
+    }
+  ],
+  "conversations": [
+    {
+      "id": "respect_wager",
+      "tier": "obcy",
+      "npcs": ["marek", "tadek"],
+      "lines": [
+        {
+          "npc": "marek",
+          "text": "Nowa osoba. Ile dajesz, że zostanie do piątku?"
+        },
+        {
+          "npc": "tadek",
+          "text": "Ludzi nie obstawiam. Latarkę obstawię."
+        },
+        {
+          "npc": "marek",
+          "text": "Latarka jest zepsuta."
+        },
+        {
+          "npc": "tadek",
+          "text": "No to szanse równe."
+        }
+      ]
+    },
+    {
+      "id": "respect_wall",
+      "tier": "obcy",
+      "npcs": ["kaja", "bruno"],
+      "lines": [
+        {
+          "npc": "kaja",
+          "text": "Stoi przy ścianie. Jak każdy pierwszej nocy."
+        },
+        {
+          "npc": "bruno",
+          "text": "Ja stałem przy ścianie tydzień! Bo malowali!"
+        },
+        {
+          "npc": "kaja",
+          "text": "Dołóż sosnę, bo tam ciągnie."
+        }
+      ]
+    },
+    {
+      "id": "respect_folded",
+      "tier": "swoj",
+      "npcs": ["lucja", "bogna"],
+      "lines": [
+        {
+          "npc": "lucja",
+          "text": "Płaszcz od Kuriera przyszedł złożony. Złożony, Bogna!"
+        },
+        {
+          "npc": "bogna",
+          "text": "Kieszenie puste. Jeden bilet z 4407."
+        },
+        {
+          "npc": "lucja",
+          "text": "Bilet wyprasuj i włóż z powrotem."
+        }
+      ]
+    },
+    {
+      "id": "respect_water",
+      "tier": "swoj",
+      "npcs": ["nina", "rudy"],
+      "lines": [
+        {
+          "npc": "nina",
+          "text": "Co pije Kurier?"
+        },
+        {
+          "npc": "rudy",
+          "text": "Wodę. Zostawia zapłatę pod szklanką. Nic nie widziałem."
+        },
+        {
+          "npc": "nina",
+          "text": "Za wodę? Uczciwe to jakieś. Podejrzane."
+        }
+      ]
+    },
+    {
+      "id": "respect_sand",
+      "tier": "uznanie",
+      "npcs": ["tadek", "marek"],
+      "lines": [
+        {
+          "npc": "tadek",
+          "text": "Piasek spod butów Kuriera! Ostatni słoik!"
+        },
+        {
+          "npc": "marek",
+          "text": "To jest piasek z worka treningowego."
+        },
+        {
+          "npc": "tadek",
+          "text": "Kurier w niego bije! Ten sam piasek!"
+        },
+        {
+          "npc": "marek",
+          "text": "...Po ile?"
+        }
+      ]
+    },
+    {
+      "id": "respect_huty",
+      "tier": "uznanie",
+      "npcs": ["bruno", "kaja"],
+      "lines": [
+        {
+          "npc": "bruno",
+          "text": "W Hutach pytają, kto od nas wychodzi w nocy i wraca przed śniadaniem!"
+        },
+        {
+          "npc": "kaja",
+          "text": "I co mówisz?"
+        },
+        {
+          "npc": "bruno",
+          "text": "Że my! Wszyscy! Na zmianę!"
+        },
+        {
+          "npc": "kaja",
+          "text": "Dobrze mówisz. Ciszej."
+        }
+      ]
+    },
+    {
+      "id": "respect_hearts",
+      "tier": "podziw",
+      "npcs": ["lena", "bajt"],
+      "lines": [
+        {
+          "npc": "lena",
+          "text": "Puścić muzykę czy powiedzieć, że Kurier wraca?"
+        },
+        {
+          "npc": "bajt",
+          "text": "Powiedz. W Orbisie też słuchają. Cała nocna zmiana."
+        },
+        {
+          "npc": "lena",
+          "text": "Żeby nas namierzyć?"
+        },
+        {
+          "npc": "bajt",
+          "text": "Jeden co wieczór klika serduszko."
+        }
+      ]
+    },
+    {
+      "id": "respect_play",
+      "tier": "podziw",
+      "npcs": ["ola", "stas"],
+      "lines": [
+        {
+          "npc": "ola",
+          "text": "Ja jestem Kurierem, a ty całym Kurogane."
+        },
+        {
+          "npc": "stas",
+          "text": "Całym? Sam?"
+        },
+        {
+          "npc": "ola",
+          "text": "Kurier też chodzi w pojedynkę."
+        },
+        {
+          "npc": "stas",
+          "text": "To ja chcę być Węgielkiem."
+        }
+      ]
+    },
+    {
+      "id": "respect_badge",
+      "tier": "filar",
+      "npcs": ["bogna", "lucja"],
+      "lines": [
+        {
+          "npc": "bogna",
+          "text": "Proszą o naszywki z Kurierem. Trzy dzielnice."
+        },
+        {
+          "npc": "lucja",
+          "text": "I co wyszywasz?"
+        },
+        {
+          "npc": "bogna",
+          "text": "Płaszcz od tyłu. Twarz zostaje u nas."
+        }
+      ]
+    },
+    {
+      "id": "respect_bread",
+      "tier": "filar",
+      "npcs": ["ewa", "jarek"],
+      "lines": [
+        {
+          "npc": "ewa",
+          "text": "Na szlaku leży chleb. W ścierce."
+        },
+        {
+          "npc": "jarek",
+          "text": "Pułapka? Mówią, że Orbis zatruwa pieczywo. No, ja mówię."
+        },
+        {
+          "npc": "ewa",
+          "text": "Ta trasa. Chodzi nią jedna osoba."
+        },
+        {
+          "npc": "jarek",
+          "text": "...To nawet ja bym tego lepiej nie zmyślił."
+        }
+      ]
+    },
+    {
+      "id": "respect_mug",
+      "tier": "legenda",
+      "npcs": ["tadek", "marek"],
+      "lines": [
+        {
+          "npc": "tadek",
+          "text": "Nie mam już nic po Kurierze. Wszystko poszło."
+        },
+        {
+          "npc": "marek",
+          "text": "Ja mam kubek."
+        },
+        {
+          "npc": "tadek",
+          "text": "Ile?"
+        },
+        {
+          "npc": "marek",
+          "text": "Nie na sprzedaż."
+        },
+        {
+          "npc": "tadek",
+          "text": "...I żadnej ceny nie dodasz?"
+        },
+        {
+          "npc": "marek",
+          "text": "Nie."
+        }
+      ]
+    },
+    {
+      "id": "respect_first_night",
+      "tier": "legenda",
+      "npcs": ["kaja", "bruno"],
+      "lines": [
+        {
+          "npc": "kaja",
+          "text": "Pamiętasz, kto stał pierwszej nocy przy tamtej ścianie?"
+        },
+        {
+          "npc": "bruno",
+          "text": "Pamiętam! Kazałaś dołożyć sosnę!"
+        },
+        {
+          "npc": "kaja",
+          "text": "Dołożyłam dębu."
+        },
+        {
+          "npc": "bruno",
+          "text": "Mówiłaś, że sosna!"
+        },
+        {
+          "npc": "kaja",
+          "text": "Mówiłam."
+        }
+      ]
+    }
+  ]
+}
