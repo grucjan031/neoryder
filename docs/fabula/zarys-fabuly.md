@@ -88,7 +88,7 @@ Sojusz trzech korporacji. Łańcuch jest prosty i każde ogniwo uważa, że tylk
 
 ### 3.5 Iskra
 
-Komórka ruchu oporu, około trzydziestu osób, w stacji Kamienna. Założył ją dwanaście lat temu Stary Tomasz z garstką uciekinierów z górnych poziomów. Operacjami kieruje Kapitan Szron. Iskra nie jest armią: sabotuje, odbija ludzi, kradnie informacje i żyje z tego, że Koalicja uważa ją za zbyt małą, żeby się nią zajmować. Pod koniec kampanii okazuje się, że to nie był przypadek.
+Komórka ruchu oporu, około trzydziestu osób, w stacji Kamienna. Założył ją dwanaście lat temu Stary Tomasz z garstką uciekinierów z górnych poziomów. Operacjami kieruje Kapitan Szron. Iskra nie jest armią: sabotuje, odbija ludzi, kradnie informacje i żyje z tego, że Koalicja uważa ją za zbyt małą, żeby się nią zajmować. Pod koniec kampanii okazuje się, że to nie był przypadek. Te trzydzieści osób to ludzie z peronów, których Kurier zna z imienia. Pod Kuźnią leży Kamienna Dolna, stacja skreślona z planów, i tam mieszka reszta: na początku kampanii razem około sześćdziesięciu osób, pod koniec prawie czterysta. Każda udana akcja kogoś sprowadza. O Dolnej nie mówi się na głos, a w czasie obławy (M15) brama zostaje zaspawana od środka.
 
 ## 4. Postacie
 

@@ -2,8 +2,9 @@ import { World } from '@dimforge/rapier3d-compat';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initPhysics } from '../../src/physics';
 import { setPieceSchema } from '../../src/world/dressingSchema';
+import { MovingPieces } from '../../src/world/movingPieces';
 import {
-  ShuttleBlockers,
+  shuttleArrivals,
   shuttlePosition,
   shuttleProgress,
 } from '../../src/world/shuttles';
@@ -40,9 +41,17 @@ describe('shuttle', () => {
     expect(shuttleProgress(def, 1.85)).toBeCloseTo(at, 2);
   });
 
+  it('liczy dojazdy do końca szyny w chwili, gdy model tam staje', () => {
+    const at = 6 * (2 / 3 + 0.7 / 3);
+    expect(shuttleProgress(def, at)).toBeCloseTo(1);
+    expect(shuttleArrivals(def, at + 1e-6) - shuttleArrivals(def, 0)).toBe(1);
+    expect(shuttleArrivals(def, at - 0.01)).toBe(shuttleArrivals(def, 0));
+    expect(shuttleArrivals(def, 24) - shuttleArrivals(def, 0)).toBe(2);
+  });
+
   it('bryła pocisków podąża za widokiem', () => {
     const world = new World({ x: 0, y: 0, z: 0 });
-    const blockers = new ShuttleBlockers(world, [def]);
+    const blockers = new MovingPieces(world, [def]);
     for (let i = 0; i < 240; i++) {
       blockers.step(1 / 60);
       world.timestep = 1 / 60;

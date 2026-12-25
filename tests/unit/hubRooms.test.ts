@@ -1,8 +1,19 @@
 import { expect, it } from 'vitest';
-import { BoxGeometry, Mesh, MeshBasicMaterial, PerspectiveCamera } from 'three';
+import {
+  BoxGeometry,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  PlaneGeometry,
+} from 'three';
 import { HubRoomView } from '../../src/scenes/hubRoomView';
 import hideoutData from '../../src/data/hub/hideout.json';
-import { hubRoomAt, visibleHubRooms } from '../../src/world/hubRooms';
+import {
+  hubHallVisible,
+  hubRoomAt,
+  visibleHubRooms,
+} from '../../src/world/hubRooms';
 import { loadHubLayout } from '../../src/world/hubSchema';
 
 const layout = loadHubLayout(hideoutData);
@@ -24,6 +35,11 @@ it('każde pomieszczenie ma drzwi, które nie są zabudowane', () => {
   expect(rooms.map(({ id }) => id).sort()).toEqual([
     'bar',
     'clinic',
+    'dolna',
+    'dolna_armory',
+    'dolna_hospital',
+    'dolna_press',
+    'dolna_shaft',
     'dorm',
     'forge',
     'memorial',
@@ -33,13 +49,14 @@ it('każde pomieszczenie ma drzwi, które nie są zabudowane', () => {
     'store',
   ]);
   for (const { id, door } of rooms) {
-    const x = (door.x0 + door.x1) / 2;
+    // Prześwit Dolnej obejmuje bramę i okna obok niej; przejściem jest brama.
+    const x = id === 'dolna' ? -47.2 : (door.x0 + door.x1) / 2;
     const z = (door.z0 + door.z1) / 2;
     const blocking = layout.blocks.filter(
       ({ position: p, size: s }) =>
         Math.abs(p.x - x) < s.x / 2 &&
         Math.abs(p.z - z) < s.z / 2 &&
-        Math.abs(p.y - 1.2) < s.y / 2,
+        Math.abs(p.y - (door.y1 - 1.4)) < s.y / 2,
     );
     expect(blocking, id).toEqual([]);
   }
@@ -47,14 +64,26 @@ it('każde pomieszczenie ma drzwi, które nie są zabudowane', () => {
 
 it('z hali decyduje kadr, a pomieszczenie z graczem jest zawsze', () => {
   expect(hubRoomAt(rooms, 0, 0)).toBeNull();
-  expect(seen(0, 0)).toEqual(rooms.map(({ id }) => id).sort());
+  // Dolna leży za Kuźnią i jej drzwi patrzą na południe: z hali jej nie widać nigdy.
+  expect(seen(0, 0)).toEqual(
+    rooms
+      .map(({ id }) => id)
+      .filter((id) => !id.startsWith('dolna'))
+      .sort(),
+  );
   expect(seen(0, 0, ['bar'])).toEqual(['bar']);
   expect(seen(-8, -18, [])).toEqual(['bar']);
 });
 
 it('ze środka widać tylko to, co mieści się w prześwicie własnych drzwi', () => {
   // Punkt startu: śluza zasłania bar, serwerownię i ścianę zaginionych, dalekie drzwi pomp mieszczą się na styk.
-  expect(seen(-47.5, 0)).toEqual(['dorm', 'forge', 'pumps']);
+  expect(seen(-47.5, 0)).toEqual([
+    'dolna',
+    'dolna_shaft',
+    'dorm',
+    'forge',
+    'pumps',
+  ]);
   // Obie sale podstawowe są ślepe: z ich głębi nie rysuje się żadna inna.
   expect(seen(-22, -20)).toEqual(['store']);
   expect(seen(10, -18)).toEqual(['dorm']);
@@ -63,6 +92,29 @@ it('ze środka widać tylko to, co mieści się w prześwicie własnych drzwi', 
   expect(seen(-8.5, -14.5)).toContain('server');
   // Przy samych drzwiach śluzy kąt jest już szeroki.
   expect(seen(-28.7, 0)).toContain('bar');
+});
+
+it('Dolna: sale boczne z hali, schody kurierów w obie strony, hala stacji tylko przez Kuźnię', () => {
+  const at = (x: number, z: number) => hubRoomAt(rooms, x, z)?.id;
+  expect([at(-47, 40), at(-28, 30), at(-30, 9), at(-31, 3)]).toEqual([
+    'dolna',
+    'dolna_hospital',
+    'dolna_shaft',
+    'forge',
+  ]);
+  expect(seen(-47, 40, ['dolna_press'])).toEqual(['dolna', 'dolna_press']);
+  expect(seen(-40, 14.5, ['dolna>dolna_shaft'])).toEqual([
+    'dolna',
+    'dolna_shaft',
+  ]);
+  expect(seen(-31, 14.5, ['dolna>dolna_shaft'])).toEqual([
+    'dolna',
+    'dolna_shaft',
+  ]);
+  const dolna = hubRoomAt(rooms, -47, 40);
+  expect(hubHallVisible(rooms, dolna, new Set(['dolna']))).toBe(false);
+  expect(hubHallVisible(rooms, dolna, new Set(['dolna', 'forge']))).toBe(true);
+  expect(hubHallVisible(rooms, null, new Set())).toBe(true);
 });
 
 it('część Kuźni za plecami gracza w śluzie się nie rysuje, a ta w kadrze tak', () => {
@@ -89,4 +141,49 @@ it('część Kuźni za plecami gracza w śluzie się nie rysuje, a ta w kadrze t
   expect([back.visible, here.visible]).toEqual([false, true]);
   look(-50);
   expect([back.visible, here.visible]).toEqual([true, true]);
+});
+
+it('z peronów i mostka Dolna jest za rogiem, chyba że oko trafia przez obie bramy', () => {
+  // Skośny promień przez śluzę: im dalej na północ stoi oko, tym głębiej w halę sięga.
+  for (const [z, from] of [
+    [-12.5, 22],
+    [-7.6, 6],
+    [0, -17],
+    [2.5, -27],
+  ] as const)
+    for (let x = from; x <= 27; x += 1)
+      expect(seen(x, z), `${x}, ${z}`).not.toContain('dolna');
+  expect(seen(22, -7.6)).toContain('forge');
+  // Schody kurierów leżą przed drugą bramą, więc jej próg ich nie zasłania.
+  expect(seen(-27, -3)).toContain('dolna_shaft');
+});
+
+it('luźne siatki oprawy znikają razem z pomieszczeniem, a te na granicy zostają', () => {
+  const view = new HubRoomView(rooms);
+  const root = new Group();
+  const sign = (x: number, z: number) => {
+    const mesh = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial());
+    mesh.position.set(x, 2, z);
+    root.add(mesh);
+    return mesh;
+  };
+  const inDolna = sign(-47.2, 40);
+  const inHall = sign(0, 0);
+  const gate = sign(-28.2, 0);
+  view.trackLoose([root]);
+  const camera = new PerspectiveCamera(80, 16 / 9, 0.05, 200);
+  const look = (x: number, z: number, atX: number, atZ: number) => {
+    camera.position.set(x, 1.65, z);
+    camera.lookAt(atX, 1.65, atZ);
+    camera.updateMatrixWorld();
+    view.cull(camera);
+  };
+  look(22, 0, -50, 0);
+  expect([inDolna, inHall, gate].map((m) => m.visible)).toEqual([
+    false,
+    true,
+    true,
+  ]);
+  look(-47.2, 12, -47.2, 60);
+  expect([inDolna, inHall].map((m) => m.visible)).toEqual([true, false]);
 });

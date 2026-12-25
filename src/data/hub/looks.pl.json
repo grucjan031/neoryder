@@ -884,6 +884,125 @@
         "Dziewięć rzędów, cztery kamertony. Najdłuższa seria kończy się ułamaną kredą.",
         "Nad ostatnim rzędem ktoś dopisał: „Oddychaj, stary durniu”."
       ]
+    },
+    {
+      "id": "look_present",
+      "name": "Lista obecnych",
+      "lines": [
+        "Blaszki w równych rzędach. Kilka jest pustych. Wróbel mówi, że to na zapas, i szybko zmienia temat.",
+        "Przy jednym nazwisku kreska kredą i dopisek: „jednak żyje, przepraszamy”.",
+        "Sprawdzasz, czy nie ma tu twojego. Nie ma. Sprawdzasz jeszcze raz.",
+        "Na półce okulary, pół paczki miętówek i bilet w jedną stronę. Nikt tu nie sprząta. Nikt nie musi."
+      ],
+      "shifts": {
+        "dawn": [
+          "Świeży kwiat z drutu. Nikt nie widział, kto go postawił. Wszyscy pytają szeptem."
+        ]
+      },
+      "campaign": [
+        {
+          "after": "m20-cisza",
+          "lines": ["Dopisek kredą na ramie: „Dotrzymane”."]
+        }
+      ]
+    },
+    {
+      "id": "look_ops",
+      "name": "Tablica operacji",
+      "lines": [
+        "Niecka: trzy zwroty, zero strat, ktoś zgubił but. But dostał własną karteczkę.",
+        "Korona, druga w nocy: „kucharz potwierdza, deser bez zmian”. Halszka nie wyjaśnia, czy to szyfr.",
+        "Huty odcięły prąd zmianie B. Zmiana B przysłała podziękowania i kiełbasę.",
+        "Kurier numer siedem wrócił z ciastem. Ciasto przeszło kontrolę. Trzy razy."
+      ],
+      "shifts": {
+        "night": [
+          "Nocą zostają tylko karty tych, którzy jeszcze nie wrócili. Dziś wiszą dwie."
+        ]
+      }
+    },
+    {
+      "id": "look_model",
+      "name": "Makieta miasta",
+      "lines": [
+        "Neo-Ryd z klocków, łusek i pudełek po herbacie. Wieżę Kurogane ktoś zrobił z zepsutej latarki.",
+        "Bursztynowe chorągiewki to nasi. Zielona to ty. Stoi bliżej wieży niż pozostałe.",
+        "Na dachu jednej kamienicy leży okruch sera. Szczur ma tu wyraźnie własne plany operacyjne.",
+        "Ulice zgadzają się co do schodka. Kto je mierzył, liczył kroki."
+      ],
+      "campaign": [
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Latarka już nie stoi. Leży na boku, a obok ktoś dostawił dom z pudełka po herbacie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_armor",
+      "name": "Skład pancerny",
+      "lines": [
+        "Płyty z trzech radiowozów, jednej bramy i czyjejś wanny. Spawy równe. Dyszel nie uznaje innych.",
+        "Od środka wydrapane: „Dowiezie. D.”. Pod spodem innym pismem: „Kiedyś”.",
+        "Wgniecenie po pocisku ktoś obmalował na słońce."
+      ]
+    },
+    {
+      "id": "look_toys",
+      "name": "Skrzynia z zabawkami",
+      "lines": [
+        "Regulamin na wieku: „1. Pożyczone oddaj. 2. Potwora nie straszyć. 3. Potwór też tu mieszka”.",
+        "Dron bez śmigieł w sukience z chusteczki. Na plecach numer seryjny i imię: Grażyna.",
+        "Pięć klocków brakuje. Stoją na makiecie w sztabie i udają bank."
+      ],
+      "shifts": {
+        "night": ["Wieko zamknięte. Na nim kartka: „Śpią. Pukać szeptem”."]
+      }
+    },
+    {
+      "id": "look_leaflet",
+      "name": "Świeży druk",
+      "lines": [
+        "„Nie jesteś na raty. Implant można oddać. Dług nie jest twój”. Farba jeszcze brudzi palce.",
+        "Na dole drobnym pismem: „nie wyrzucać, grzeje w bucie”. Bednarz sprawdzał osobiście.",
+        "Co dziesiąta sztuka krzywo. Bednarz mówi, że te krzywe czytają uważniej."
+      ]
+    },
+    {
+      "id": "look_issue",
+      "name": "Stół Kani",
+      "lines": [
+        "Zdobyczny dron rozebrany do śrubek. Śrubki leżą według rozmiaru i według humoru Kani.",
+        "Książka wydań: „hełm, sztuk 1, zwrócić z głową w środku”. Podpisów czterdzieści.",
+        "Na odwrocie numeru seryjnego Kurogane ktoś wypisał ołówkiem: „teraz ja”."
+      ]
+    },
+    {
+      "id": "look_menu",
+      "name": "Jadłospis Kminka",
+      "lines": [
+        "„Dziś zupa. Jutro zupa. W niedzielę zupa z czymś”. O to coś zakłada się pół peronu.",
+        "Ktoś dopisał: „a kiedy drugie danie?”. Odpowiedź: „jak wygramy”.",
+        "Lista uczuleń: orzechy, mleko, Kurogane."
+      ],
+      "campaign": [
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Doklejona karteczka: „dziś drugie danie”. Nikt jej nie zdjął, chociaż to było wczoraj."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_triage",
+      "name": "Kolejność przyjęć",
+      "lines": [
+        "Punkt trzeci: „mówi, że nic mu nie jest”. Trójki idą poza kolejką. Lipa zna ten gatunek.",
+        "W rogu kreski, po jednej za każdego, kto wyszedł o własnych siłach. Dawno wyszły poza kartkę i idą po kafelkach.",
+        "Na sznurku ołówek i drugi sznurek, na którym był poprzedni ołówek."
+      ]
     }
   ]
 }

@@ -54,6 +54,11 @@
     {},
     {},
     {},
-    {}
+    {},
+    { "neonTexts": [{ "text": "{people} OF US" }] },
+    {},
+    {},
+    {},
+    { "neonTexts": [{ "text": "KAMIENNA STANDS" }] }
   ]
 }

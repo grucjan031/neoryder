@@ -86,10 +86,10 @@ it('kryjówka: geometria statyczna scalona w komórkach, bez utraty trójkątów
         batch(root, owned, options);
         return;
       }
-      // Pomieszczenie znika w całości, gdy nie widać drzwi: dzieli się tylko długa Kuźnia ze śluzą.
+      // Pomieszczenie znika w całości, gdy nie widać drzwi: dzielą się tylko długa Kuźnia ze śluzą i Dolna.
       const room = root.name.startsWith('static-room:');
       expect(options?.cellSize).toBe(
-        root.name === 'static-room:forge'
+        ['static-room:forge', 'static-room:dolna'].includes(root.name)
           ? LONG_ROOM_BATCH.cellSize
           : room
             ? undefined

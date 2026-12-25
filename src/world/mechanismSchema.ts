@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import texts from '../data/ui/mechanisms.pl.json';
 import { blockMaterialSchema } from './dressingSchema';
+import type { SetPieceDefinition } from './dressingSchema';
 
 /**
  * Elementy interaktywne pokoju: wyzwalacz (przełącznik albo cel do trafienia) → lista efektów.
@@ -144,6 +145,13 @@ export const mechanismEffectSchema = z.discriminatedUnion('kind', [
       action: z.enum(['off', 'on', 'detonate']),
     })
     .strict(),
+  /** Zatrzymuje linie ruchomych elementów (`drive` w `setPieces`), dopóki mechanizm jest włączony. */
+  z
+    .object({
+      kind: z.literal('line'),
+      ids: z.array(z.string().min(1)).min(1),
+    })
+    .strict(),
   /** Jednorazowy zapas: zdrowie i energia. */
   z
     .object({
@@ -233,6 +241,7 @@ export function mechanismObstacles(
 interface MechanismRoom {
   mechanisms?: MechanismDefinition[];
   hazards?: { id: string; kind: string }[];
+  setPieces?: SetPieceDefinition[];
   playerSpawn: { x: number; y: number; z: number };
   spawnPoints: { x: number; y?: number; z: number }[];
 }
@@ -265,6 +274,10 @@ export function validateMechanisms(
           path,
           'Zapas, detonacja i spadający ładunek działają raz (once).',
         );
+      if (effect.kind === 'line')
+        for (const id of effect.ids)
+          if (!room.setPieces?.some((p) => 'drive' in p && p.drive === id))
+            issue(path, `Nieznana linia: ${id}.`);
       if (effect.kind === 'hazards')
         for (const id of effect.ids) {
           const hazard = room.hazards?.find((h) => h.id === id);

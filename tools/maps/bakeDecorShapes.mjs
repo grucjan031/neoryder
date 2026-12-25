@@ -157,7 +157,7 @@ const combat = new Set(
           ...(map.decor ?? []),
           ...(map.blocks ?? []),
           ...(map.setPieces ?? []),
-        ].map((item) => item.model);
+        ].flatMap((item) => item.model ?? Object.values(item.models ?? {}));
       }),
   ),
 );

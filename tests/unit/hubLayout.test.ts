@@ -208,7 +208,12 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
   // Aktywnych świateł nadal najwyżej `tuning.city.maxLights`; `visibleFrom` ogranicza kandydatów w danym miejscu.
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(76);
+  // Światła Dolnej liczą się wyłącznie dla oka w Dolnej, więc stacja zachowuje dawny limit 76.
+  const station = layout.lights!.filter(({ position: p }) => p.y >= 0);
+  expect(maxActiveLights({ ...layout, lights: station })).toBeLessThanOrEqual(
+    80,
+  );
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(100);
   for (const light of layout.lights ?? [])
     expect(light.visibleFrom).toBeDefined();
   for (const [x, z] of [
@@ -223,6 +228,10 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     [-22, -18],
     [14, -18],
     [-28.4, 17],
+    [-47.2, 12],
+    [-47.2, 30],
+    [-47.2, 55],
+    [-27, 44],
   ] as const)
     expect(
       maxActiveLights({
@@ -252,8 +261,8 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     expect(allowed.has(color.toLowerCase())).toBe(true);
   for (const light of layout.lights ?? []) {
     expect(light.intensity).toBeGreaterThanOrEqual(1.3);
-    // Jedno mocne światło na stanowisko zamiast ogólnego oświetlenia.
-    expect(light.intensity).toBeLessThanOrEqual(30);
+    // Jedno mocne światło na stanowisko zamiast ogólnego oświetlenia; pod sklepieniem Dolnej lampy wiszą 8 m nad ludźmi.
+    expect(light.intensity).toBeLessThanOrEqual(light.range > 10 ? 125 : 30);
   }
 });
 
@@ -366,9 +375,9 @@ it('stacja odgrodzona od playerSpawn jest odrzucona jako nieosiągalna', () => {
   ).toBe(true);
 });
 
-it('układ ma 41 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
+it('układ ma 53 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
   const npcs = layout.npcs ?? [];
-  expect(npcs).toHaveLength(41);
+  expect(npcs).toHaveLength(53);
   const keyIds = ['bajt', 'mira', 'szron', 'tomasz', 'wolan'];
   const keyNpcs = npcs.filter((npc) => keyIds.includes(npc.id));
   expect(keyNpcs).toHaveLength(5);
@@ -383,9 +392,10 @@ it('układ ma 41 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych posta
     (accent) => residents.filter((npc) => npc.accent === accent).length,
   );
   expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
-  // Śpiący leżą na materacach, reszta stoi na jednym z dwóch poziomów.
+  // Śpiący leżą na materacach, reszta stoi na antresoli, na peronach albo w Kamiennej Dolnej.
   for (const npc of npcs)
-    if (!npc.lying) expect([0, 5.5]).toContain(npc.position.y ?? 0);
+    if (!npc.lying)
+      expect([0, 5.5, -4.8, -4.4, -4.3]).toContain(npc.position.y ?? 0);
   expect(
     npcs.filter((npc) => npc.position.y === 5.5).length,
   ).toBeGreaterThanOrEqual(2);

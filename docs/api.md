@@ -247,7 +247,7 @@ powitanie (klucz debug `debug:<kind>`). `query('hubArrival')` zwraca
 
 `AudioSystem.setAmbience(sources | null)` przyjmuje źródła `{ kind, position: Vec3,
 radiusM, gain? }` (fire, generator, drip, steam, screens, crowd, radio, jukebox,
-cooking). `updateAmbience(paused = false)` aktualizuje panoramę i głośność względem
+cooking; w Kamiennej Dolnej także murmur, drill, press, hammer z `stationSounds.ts`). `updateAmbience(paused = false)` aktualizuje panoramę i głośność względem
 istniejącego listenera; pauza zatrzymuje grafy. `activeAmbience` zwraca aktywne
 `{ kind, gain }`. `setTrainPass(progress | null, hubTuning)` steruje kosmetycznym
 dudnieniem (postęp 0..1, kierunek świata zachód → wschód). Wszystkie grafy należą
@@ -2197,6 +2197,18 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 `loadNpcTexts(data, npcs?)` sprawdza schemat i przy przekazanym układzie także id uczestników.
 `conversations[].until` i `npcs[].campaignLines[].until?`: element znika po ukończeniu misji `until`.
 
+### Kryjówka: stan osobowy ruchu i tłum
+
+- `movementHeadcount({ playerLevel, hideoutLevel, missions }, rules?): number` i `movementStage(headcount, rules?): number`
+  (`src/world/hubMovement.ts`, dane `src/data/hub/movement.json`).
+- `applyHubExpansion(layout, hideout, headcount?)` (domyślnie liczony z postępu): warunek elementu `when.strength` (liczba całkowita > 0) to najmniejszy stan osobowy,
+  a `{people}` w `neonTexts` zamienia się na jego wartość.
+- `new HubCrowd(def, headcount, rng, tuning.hub)` (`src/world/hubCrowd.ts`): `step(dt, player, feet, others)`, `nearest(...)`,
+  `say(person, stage, seconds)`; stan bez Three.js. Schematy: `hubCrowdSchema`, `hubCrowdTextsSchema`.
+- `rooms[].links?: { room, door }[]`: dodatkowe drzwi między pomieszczeniami; `hubHallVisible(rooms, here, visible)`.
+- `rooms[].inner?: { x0, x1, z0, z1 }`: drugi próg za drzwiami; pomieszczenie w głębi musi być widoczne przez oba.
+- `query('hubCrowd')`: `{ headcount, people, visible }`.
+
 ### Kryjówka: rozbudowa, straż, łóżka
 
 Kolejność nakładek w `HubScene`: `applyHubExpansion(layout, hideout)` → `applyHubCampaign` → `applyHubShift`; teksty w tej samej
@@ -3260,6 +3272,14 @@ Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w 
 Rodzaj `spinner` obraca model miasta `model` wokół lokalnej osi `axis` (`x`, `y` albo `z`) z okresem `periodS` (znak = kierunek); z `swingRad` zamiast obrotu kołysze się o ± ten kąt. `riders[]` rozstawia `count` kopii innego modelu na promieniu `radiusM`: przy osi `y` jadą po okręgu przodem po stycznej, na wysokości `heightM`, z opcjonalnym falowaniem `bobM` / `bobsPerTurn` (konie karuzeli); przy osiach `x` i `z` `upright` trzyma je pionowo (gondole). Element jest kosmetyczny: nie ma kolizji ani wpływu na symulację, więc bryłę i cokół daje statyczna część układu.
 
 Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek, `yaw` lica, `w`, `h` w metrach), `position` punkt wspólnej sondy odbić, a `reflectBox: {min,max}` prostopadłościan wnętrza do korekty perspektywy. Sonda powstaje raz, gdy kamera podejdzie na `tuning.setPieces.mirrorProbeRangeM` i lampy się rozjaśnią, więc odbicie nie pokazuje postaci. Element nie ma kolizji; ramę i bryłę daje układ.
+
+### Ruchome linie: przenośniki, ramiona i pełne bryły (run32)
+
+- `conveyor` rozstawia `count` nośników `model` w równych odstępach na torze `path` (punkty względem `position`; `closed`, `cornerM`). `beatS` to czas przejazdu o jeden odstęp, `holdShare` udział postoju w takcie. Stany nośników liczy czysta funkcja w `world/conveyors.ts`; rysuje je jedna instancjonowana siatka na model.
+- `arm` to ramię robota o czterech członach (`models`: `turn`, `upper`, `fore`, `hand`). `keys[]` podaje położenia chwytaka w układzie podstawy w ułamku okresu `t`; `hold` niesie `item`. Kinematykę odwrotną liczy `world/arms.ts`. Podstawę i bryłę ciała daje układ.
+- `drive` (w `shuttle`, `conveyor`, `arm`, `spinner`) łączy elementy we wspólny zegar. Mechanizm z efektem `{ kind: 'line', ids }` hamuje linie i trzyma je, dopóki jest włączony; rozruch i hamowanie trwają `tuning.movingPieces.rampS`. Elementy `shuttle` i `spinner` (bez `riders`) z polem `drive` i tym samym modelem oraz skalą rysuje wspólna instancjonowana siatka (`twinPieces`), podobnie części wszystkich ramion.
+- `solid: {x, y, z}` (`shuttle`, `conveyor`, wymaga `drive`) to kinematyczna bryła zatrzymująca postacie i pociski. Kurtyna bezpieczeństwa: gdy ktoś stoi na drodze bryły, cała linia czeka, więc element nikogo nie zgniata ani nie rani. `MovingPieces.step` (`world/movingPieces.ts`) działa w kroku symulacji, a `movingObstacles` podaje nawigacji oba skrajne położenia pełnych `shuttle`.
+- `shuttle.cue` gra dźwięk przy dojeździe do `to`, gdy gracz jest bliżej niż `tuning.movingPieces.beatRangeM`.
 
 ### Szyna, głos modelu i ruchome ekrany (run31)
 

@@ -8098,5 +8098,385 @@
     "dominantColor": "#2bff2b",
     "description": "Hologram: oczy Wieszcza",
     "bytes": 10428
+  },
+  {
+    "id": "run32_clean",
+    "category": "surfaces",
+    "path": "surfaces/run32_clean.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c5c6b9",
+    "description": "Perforowana podłoga sali czystej",
+    "bytes": 106372
+  },
+  {
+    "id": "run32_panel",
+    "category": "surfaces",
+    "path": "surfaces/run32_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d9d5c4",
+    "description": "Panele ścienne sali czystej",
+    "bytes": 11978
+  },
+  {
+    "id": "run32_wet",
+    "category": "surfaces",
+    "path": "surfaces/run32_wet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7a8667",
+    "description": "Wyżarta posadzka strefy mokrej",
+    "bytes": 26312
+  },
+  {
+    "id": "run32_grimy",
+    "category": "surfaces",
+    "path": "surfaces/run32_grimy.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#9b9584",
+    "description": "Beton zaplecza z olejną lamperią",
+    "bytes": 45556
+  },
+  {
+    "id": "run32_glaze",
+    "category": "surfaces",
+    "path": "surfaces/run32_glaze.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#99b89a",
+    "description": "Seledynowe kafle z zaciekami",
+    "bytes": 47330
+  },
+  {
+    "id": "run32_terrazzo",
+    "category": "surfaces",
+    "path": "surfaces/run32_terrazzo.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#c8ba95",
+    "description": "Lastryko stołówki",
+    "bytes": 185528
+  },
+  {
+    "id": "run32_canteen",
+    "category": "surfaces",
+    "path": "surfaces/run32_canteen.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d7cba6",
+    "description": "Ściana stołówki ze wzorem ścieżek",
+    "bytes": 27410
+  },
+  {
+    "id": "run32_filter",
+    "category": "surfaces",
+    "path": "surfaces/run32_filter.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5c6477",
+    "description": "Strop filtrów powietrza",
+    "bytes": 173970
+  },
+  {
+    "id": "run32_mesh",
+    "category": "surfaces",
+    "path": "surfaces/run32_mesh.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1d222c",
+    "description": "Krata pomostów",
+    "bytes": 18814
+  },
+  {
+    "id": "run32_facade",
+    "category": "surfaces",
+    "path": "surfaces/run32_facade.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#85898a",
+    "description": "Elewacja fabryki",
+    "bytes": 14082
+  },
+  {
+    "id": "run32_dust",
+    "category": "posters",
+    "path": "posters/run32_dust.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#39487a",
+    "description": "Plakat: pył to wróg",
+    "bytes": 56108
+  },
+  {
+    "id": "run32_gown",
+    "category": "posters",
+    "path": "posters/run32_gown.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e4ddc8",
+    "description": "Instrukcja kombinezonu",
+    "bytes": 60022
+  },
+  {
+    "id": "run32_robot",
+    "category": "posters",
+    "path": "posters/run32_robot.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#5a4889",
+    "description": "Pracownik miesiąca: Ramię nr 4",
+    "bytes": 33664
+  },
+  {
+    "id": "run32_plan",
+    "category": "posters",
+    "path": "posters/run32_plan.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#1b2647",
+    "description": "Plan linii",
+    "bytes": 55884
+  },
+  {
+    "id": "run32_series",
+    "category": "posters",
+    "path": "posters/run32_series.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#d6cbac",
+    "description": "Karta wyrobu serii R",
+    "bytes": 49126
+  },
+  {
+    "id": "run32_ideas",
+    "category": "posters",
+    "path": "posters/run32_ideas.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#e7e5d8",
+    "description": "Tablica pomysłów załogi",
+    "bytes": 90202
+  },
+  {
+    "id": "run32_sign_krzem",
+    "category": "signs",
+    "path": "signs/run32_sign_krzem.webp",
+    "width": 1536,
+    "height": 512,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: Kurogane Krzem",
+    "bytes": 26998
+  },
+  {
+    "id": "run32_sign_1",
+    "category": "signs",
+    "path": "signs/run32_sign_1.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#261a03",
+    "description": "Neon: krok 1, krzem",
+    "bytes": 18358
+  },
+  {
+    "id": "run32_sign_2",
+    "category": "signs",
+    "path": "signs/run32_sign_2.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091329",
+    "description": "Neon: krok 2, cięcie",
+    "bytes": 16010
+  },
+  {
+    "id": "run32_sign_3",
+    "category": "signs",
+    "path": "signs/run32_sign_3.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#122a0b",
+    "description": "Neon: krok 3, płukanie",
+    "bytes": 18770
+  },
+  {
+    "id": "run32_sign_4",
+    "category": "signs",
+    "path": "signs/run32_sign_4.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#261a03",
+    "description": "Neon: krok 4, światło",
+    "bytes": 20212
+  },
+  {
+    "id": "run32_sign_5",
+    "category": "signs",
+    "path": "signs/run32_sign_5.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#a683ff",
+    "description": "Neon: krok 5, trawienie",
+    "bytes": 15064
+  },
+  {
+    "id": "run32_sign_6",
+    "category": "signs",
+    "path": "signs/run32_sign_6.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#6999ff",
+    "description": "Neon: krok 6, badanie",
+    "bytes": 16640
+  },
+  {
+    "id": "run32_sign_7",
+    "category": "signs",
+    "path": "signs/run32_sign_7.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: krok 7, montaż",
+    "bytes": 15512
+  },
+  {
+    "id": "run32_sign_8",
+    "category": "signs",
+    "path": "signs/run32_sign_8.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#94ff7a",
+    "description": "Neon: krok 8, test",
+    "bytes": 15798
+  },
+  {
+    "id": "run32_sign_9",
+    "category": "signs",
+    "path": "signs/run32_sign_9.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#261a03",
+    "description": "Neon: krok 9, pakowanie",
+    "bytes": 19476
+  },
+  {
+    "id": "run32_sign_10",
+    "category": "signs",
+    "path": "signs/run32_sign_10.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#12290c",
+    "description": "Neon: krok 10, wysyłka",
+    "bytes": 20552
+  },
+  {
+    "id": "run32_sign_stolowka",
+    "category": "signs",
+    "path": "signs/run32_sign_stolowka.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#0d2109",
+    "description": "Neon: stołówka",
+    "bytes": 18344
+  },
+  {
+    "id": "run32_sign_pralnia",
+    "category": "signs",
+    "path": "signs/run32_sign_pralnia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091327",
+    "description": "Neon: pralnia",
+    "bytes": 15744
+  },
+  {
+    "id": "run32_sign_wiatr",
+    "category": "signs",
+    "path": "signs/run32_sign_wiatr.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: wentylatornia",
+    "bytes": 16030
+  },
+  {
+    "id": "run32_sign_media",
+    "category": "signs",
+    "path": "signs/run32_sign_media.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#231803",
+    "description": "Neon: media",
+    "bytes": 16976
+  },
+  {
+    "id": "run32_sign_scieki",
+    "category": "signs",
+    "path": "signs/run32_sign_scieki.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#12290c",
+    "description": "Neon: ścieki",
+    "bytes": 17548
+  },
+  {
+    "id": "run32_sign_proznia",
+    "category": "signs",
+    "path": "signs/run32_sign_proznia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#130c23",
+    "description": "Neon: próżnia",
+    "bytes": 14202
+  },
+  {
+    "id": "screen_run32",
+    "category": "screens",
+    "path": "screens/screen_run32.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#0d121b",
+    "description": "Ekrany fabryki chipów",
+    "bytes": 506130
+  },
+  {
+    "id": "label_run32",
+    "category": "labels",
+    "path": "labels/label_run32.webp",
+    "width": 2048,
+    "height": 2048,
+    "dominantColor": "#e6deca",
+    "description": "Naklejki, płytki i laminaty fabryki chipów",
+    "bytes": 331986
+  },
+  {
+    "id": "run32_holo_chip",
+    "category": "holo",
+    "path": "holo/run32_holo_chip.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#023702",
+    "description": "Hologram: układ KA-7",
+    "bytes": 24852
+  },
+  {
+    "id": "run32_lane",
+    "category": "decals",
+    "path": "decals/run32_lane.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#da9b35",
+    "description": "Pas marszruty na podłodze: strzałki i płytka",
+    "bytes": 13678
+  },
+  {
+    "id": "run32_steps",
+    "category": "decals",
+    "path": "decals/run32_steps.webp",
+    "width": 256,
+    "height": 2560,
+    "dominantColor": "#da9b35",
+    "description": "Numery etapów linii na podłogę, dziesięć pól",
+    "bytes": 128416
   }
 ]

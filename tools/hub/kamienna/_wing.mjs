@@ -25,6 +25,7 @@ import { FORGE } from './_shell.mjs';
 import { DORM_STAGES } from './_dorm.mjs';
 import { GUARD_STAGES } from './_guards.mjs';
 import { STOCK_SCREEN, STORE_STAGES } from './_store.mjs';
+import { DOLNA_STAGES } from './_dolna.mjs';
 
 export const WING = R(-70, -50.4, -9, 9);
 const HEIGHT = 6.4;
@@ -956,6 +957,10 @@ export function buildWing(base) {
           piece({ level: Number(level) }, fill),
         ),
       ),
+      // Kamienna Dolna rośnie ze stanem osobowym ruchu.
+      ...Object.entries(DOLNA_STAGES).map(([strength, fill]) =>
+        piece({ strength: Number(strength) }, fill),
+      ),
     ],
   };
 }
@@ -975,6 +980,8 @@ const EN = {
   'GIEŁDA SEKRETÓW': 'SECRETS EXCHANGE',
   PRZEMYTNICY: 'SMUGGLERS',
   'TWIERDZA KAMIENNA': 'FORTRESS KAMIENNA',
+  'JEST NAS {people}': '{people} OF US',
+  'KAMIENNA STOI': 'KAMIENNA STANDS',
   'NICZEGO NAM NIE ZABRAKNIE': 'WE WILL WANT FOR NOTHING',
 };
 

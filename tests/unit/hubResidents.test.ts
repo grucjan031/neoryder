@@ -9,6 +9,7 @@ import npcTexts from '../../src/data/hub/npcs.pl.json';
 import { createFarMaterial, mergeFarBody } from '../../src/scenes/hubNpcFar';
 import { HubNpcs } from '../../src/scenes/hubNpcs';
 import {
+  DOLNA_IDS,
   RESIDENT_IDS,
   blinkAt,
   speechAt,
@@ -26,9 +27,11 @@ const parse = (file: string) => {
   );
 };
 let library: Object3D;
+let dolna: Object3D;
 let body: Object3D;
 beforeAll(async () => {
   library = (await parse('npc_residents.glb')).scene;
+  dolna = (await parse('npc_dolna.glb')).scene;
   body = (await parse('npc_civilian.glb')).scene;
 });
 
@@ -42,13 +45,14 @@ describe('mieszkańcy Kamiennej', () => {
       ...npcTexts.campaignGuests.map(({ npc }) => npc.id),
     ];
     for (const id of ids) {
-      expect(RESIDENT_IDS.has(id), id).toBe(true);
+      expect(RESIDENT_IDS.has(id) !== DOLNA_IDS.has(id), id).toBe(true);
+      const heads = DOLNA_IDS.has(id) ? dolna : library;
       for (const part of ['head', 'lids', 'mouth', 'lip', 'chest'])
         expect(
-          library.getObjectByName(`${id}__${part}`),
+          heads.getObjectByName(`${id}__${part}`),
           `${id}__${part}`,
         ).toBeDefined();
-      expect(library.getObjectByName(`${id}__head`)!.userData.skin).toMatch(
+      expect(heads.getObjectByName(`${id}__head`)!.userData.skin).toMatch(
         /^#[0-9a-f]{6}$/,
       );
     }

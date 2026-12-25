@@ -175,7 +175,8 @@ function stations(L) {
 function clutter(L) {
   for (const s of [-1, 1]) {
     for (const x of [-48, -44, -40, -36])
-      decor(L, 'kz_pipe_run', x, 3.5, s * 8.4, 0);
+      // Południową ścianę zajmują brama i okna Dolnej: rury idą wyżej, przy suficie galerii.
+      if (s < 0) decor(L, 'kz_pipe_run', x, 3.5, s * 8.4, 0);
   }
   for (const z of [-3, 0, 3])
     for (const x of [-46.5, -42.5, -38.5])
@@ -199,12 +200,12 @@ function clutter(L) {
     { after: 'm20-cisza' },
   ])
     light(L, -47.9, 3.7, -1.5, C.amber, 16, 7, { visibleFrom, ...gate });
-  for (const z of [-5.95, 3.9]) furn(L, 'kz_switchgear', -49.5, 0, z, Q);
+  furn(L, 'kz_switchgear', -49.5, 0, -5.95, Q);
   furn(L, 'kz_coat_rack', -48.6, 0, -8.82, 0, { scale: 0.92 });
   // Gabinet Wolan: biurko i leżanka za makietą stacji.
-  furn(L, 'kz_medic_desk', -47, 0, 8.4, PI);
+  furn(L, 'kz_medic_desk', -49.58, 0, 6.9, Q);
   // Fotel Wolan, co noc o kawałek bliżej warsztatu.
-  furn(L, 'kz_armchair', -48.5, 0, 6.1, Q, { h: 0.445 });
+  furn(L, 'kz_armchair', -48.5, 0, 4.9, Q, { h: 0.445 });
   furn(L, 'kz_cot', -39.9, 0, 8.5, 0, { solid: false });
   galleries(L);
   // Miejsce Kuriera: pierwsza rzecz po prawej, kiedy się wraca. Dary na półce dokłada `_campaign.mjs`.
@@ -242,11 +243,11 @@ function trophies(L) {
   hangLamp(L, -31, 3.45, -3.4, 'white', 5.4, 2.4);
   // Naprzeciw trofeów: ludzie, dla których się je przynosi.
   const s = LOCK.z1 - 0.03;
-  panel(L, 'poster', 'mural_spark', -31, 2.3, s, 5, 2.5, PI, { glow: 0.3 });
-  glow(L, 'up', -31, 1.8, s - 0.05, 5.6, 3.4, PI, C.amber, 0.25);
-  furn(L, 'kz_signal_lamp', -32.75, 0, 4.5, PI);
+  panel(L, 'poster', 'mural_spark', -32.3, 2.6, s, 2.4, 1.2, PI, { glow: 0.3 });
+  glow(L, 'up', -32.3, 1.8, s - 0.05, 2.6, 3, PI, C.amber, 0.25);
+  furn(L, 'kz_signal_lamp', -32.85, 0, 4.6, PI);
   // Pulpit wartownika i dawne bramki biletowe; trójnogi i licznik dokłada `HubTurnstilesView`.
-  furn(L, 'kz_entry_desk', -31.3, 0, 3.4, PI, { h: 1.03 });
+  furn(L, 'kz_entry_desk', -32.2, 0, 3.4, PI, { h: 1.03 });
   for (const z of GATE_Z)
     furn(L, 'kz_entry_pedestal', GATE_X, 0, z, 0, { inset: 0.02 });
   decor(L, 'kz_entry_gantry', GATE_X, 0, 0, 0);

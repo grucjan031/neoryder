@@ -51,6 +51,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'cometPark',
     'commandCenter',
     'dataVault',
+    'fabRain',
     'goliatLab',
     'heliosHeart',
     'helixaGarden',

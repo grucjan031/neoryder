@@ -1912,6 +1912,71 @@ export const tuning = {
       softest: 0.65,
       exhaleGain: 0.22,
     },
+    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, musztra, druk, młotek i pogłos sklepienia. */
+    ambienceStation: {
+      peak: 0.85,
+      softest: 0.35,
+      pitchDrift: 0.12,
+      voices: 11,
+      pitchMinHz: 92,
+      pitchMaxHz: 235,
+      partials: 9,
+      partialFloor: 0.05,
+      formant1MinHz: 320,
+      formant1MaxHz: 780,
+      formant2MinHz: 950,
+      formant2MaxHz: 1900,
+      formantWidthHz: 170,
+      formant2Gain: 0.7,
+      syllablesMin: 3,
+      syllablesMax: 11,
+      syllableMinS: 0.08,
+      syllableMaxS: 0.23,
+      syllableStep: 0.88,
+      pauseMinS: 0.35,
+      pauseMaxS: 1.9,
+      drillBeatS: 0.6,
+      drillFeet: 7,
+      drillSpreadS: 0.035,
+      drillStepS: 0.2,
+      drillDecayS: 0.045,
+      drillHz: 82,
+      drillWeak: 0.6,
+      drillScuff: 0.35,
+      pressTurnS: 0.48,
+      pressLowHz: 150,
+      pressHighHz: 410,
+      pressSecondAt: 0.42,
+      pressSecondGain: 0.55,
+      pressKnockS: 0.09,
+      pressDecayS: 0.018,
+      pressRattle: 0.5,
+      pressPaperShare: 0.5,
+      pressPaperGain: 0.12,
+      hammerHz: 640,
+      hammerMin: 2,
+      hammerMax: 6,
+      hammerGapS: 0.42,
+      hammerRingS: 0.9,
+      hammerDecayS: 0.22,
+      hammerPauseMinS: 1.6,
+      hammerPauseMaxS: 4.2,
+      /** [stosunek częstotliwości, głośność] składowych blachy. */
+      hammerPartials: [
+        [1, 1],
+        [2.76, 0.6],
+        [5.4, 0.28],
+      ],
+      /** [opóźnienie s, siła] kolejnych odbić od sklepienia. */
+      echoes: [
+        [0.083, 0.34],
+        [0.149, 0.28],
+        [0.263, 0.2],
+      ],
+      /** Ułamek głośności gwaru i musztry przy najmniejszym stanie osobowym. */
+      quietShare: 0.4,
+      fullAtPeople: 400,
+    },
     ambienceBeepPeriodS: 1.1,
     ambienceBeepJitterS: 0.06,
     ambienceBeepDurationS: 0.08,
@@ -1939,6 +2004,10 @@ export const tuning = {
       concert: { radiusM: 20, gain: 1.6, filterHz: 5200, toneHz: 0 },
       keys: { radiusM: 9, gain: 0.3, filterHz: 4200, toneHz: 0 },
       snore: { radiusM: 6, gain: 0.32, filterHz: 420, toneHz: 0 },
+      murmur: { radiusM: 26, gain: 0.9, filterHz: 1900, toneHz: 0 },
+      drill: { radiusM: 24, gain: 0.5, filterHz: 1400, toneHz: 0 },
+      press: { radiusM: 12, gain: 0.5, filterHz: 2600, toneHz: 0 },
+      hammer: { radiusM: 20, gain: 0.28, filterHz: 3600, toneHz: 0 },
     },
     /** Przejazd pociągu w portalu E: szczytowa głośność źródła `rumble` (obwiednia sin², czas z zdarzenia). */
     portalTrainGain: 0.9,
@@ -2936,6 +3005,12 @@ export const tuning = {
     mirrorProbeDelayFrames: 40,
     dripPeriodS: 1.8,
   },
+  /** Ruchome elementy scenografii: hamowanie linii, luz pełnych brył, zasięg odgłosów rytmu. */
+  movingPieces: {
+    rampS: 0.7,
+    slackM: 0.04,
+    beatRangeM: 16,
+  },
   /** Ekrany `voiceScreen` (run31): tempo wypisywania, postój gotowego zdania, przerwa i próg „mało zdrowia”. */
   modelVoice: {
     tokenS: 0.11,
@@ -3448,6 +3523,30 @@ export const tuning = {
     builtRemarkRadiusM: 12,
     guardGreetM: 2.6,
     guardGreetPauseS: 25,
+    /**
+     * Tłum Kamiennej Dolnej: z ilu metrów patrzy na gracza, z ilu odpowiada, skręt tułowia (rad), odstępy
+     * idących (m) i połowa szerokości pasa, w którym ustępują; tempo zwrotu (rad/s). Zza drzwi nie wychodzi
+     * graczowi bliżej niż `crowdDoorM`.
+     */
+    crowdLookM: 3.2,
+    crowdTalkM: 2.4,
+    crowdTurnMaxRad: 0.9,
+    crowdYieldM: 1.15,
+    crowdGapM: 1.1,
+    crowdLaneHalfM: 0.62,
+    crowdDoorM: 2.2,
+    crowdWalkTurnRadS: 5,
+    /** Rzucane w przejściu słowo tłumu: przerwa (s). Komunikaty z megafonu: przerwa od–do (s). */
+    crowdBarkPauseS: 14,
+    crowdMegaphoneS: [50, 90],
+    /** Obraz tłumu: klatki wypalonych póz na sekundę, przejście między pozami (s), progi szczegółu (m). */
+    crowdBakeFps: 15,
+    crowdFadeS: 0.25,
+    crowdNearM: 8,
+    crowdMidM: 24,
+    crowdLodMarginM: 1,
+    /** Oczko siatki, do którego zlepia się postać na dystans (m). */
+    crowdLowCellM: 0.045,
     /** Ilu mieszkańców rzuci w przejściu słowo o graczu w czasie jednej wizyty. */
     respectGreetsPerVisit: 5,
     /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */

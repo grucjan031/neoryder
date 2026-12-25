@@ -2,6 +2,7 @@ import {
   Box3,
   Frustum,
   Group,
+  InstancedMesh,
   Matrix4,
   Mesh,
   Sphere,
@@ -10,13 +11,20 @@ import {
 } from 'three';
 import type { Camera, Object3D } from 'three';
 import type { Vec3 } from '../core/math';
-import { hubRoomAt, visibleHubRooms } from '../world/hubRooms';
+import {
+  hubHallVisible,
+  hubLinkId,
+  hubRoomAt,
+  visibleHubRooms,
+} from '../world/hubRooms';
 import type { HubRoom } from '../world/hubRooms';
 
 /** Zapas w dół: odbicie drzwi w wodzie widać, gdy same drzwi są już nad kadrem. */
 const REFLECTION_M = 6;
 /** Drzwi bliżej oka niż tyle nie wycinają kadru. */
 const DOOR_NEAR_M = 0.3;
+/** Zapas na zaokrąglenia siatek przy przypisywaniu do pomieszczenia. */
+const FIT_M = 0.01;
 /** Kula, w której mieści się postać z rekwizytem (m nad stopami, promień). */
 const BODY = { centerM: 1, radiusM: 1.5 };
 
@@ -32,6 +40,10 @@ export class HubRoomView {
   private readonly batches: { mesh: Mesh; box: Box3; room: number }[] = [];
   /** Wycinek kadru widoczny przez drzwi; `null` = oko w środku albo przy samych drzwiach. */
   private readonly portals: (Frustum | null)[];
+  /** Hala z wnętrza pomieszczenia: ukryta w całości albo widoczna przez jego drzwi. */
+  private hallVisible = true;
+  private hallPortal: Frustum | null = null;
+  private readonly hallFrustum = new Frustum();
   private readonly crop = new Matrix4();
   private readonly corner = new Vector4();
   private readonly sphere = new Sphere();
@@ -44,13 +56,18 @@ export class HubRoomView {
       this.root.add(group);
       return group;
     });
+    const box = (door: HubRoom['door']): Box3 =>
+      new Box3(
+        new Vector3(door.x0, -REFLECTION_M, door.z0),
+        new Vector3(door.x1, door.y1, door.z1),
+      );
     this.doors = new Map(
-      rooms.map(({ id, door }) => [
-        id,
-        new Box3(
-          new Vector3(door.x0, -REFLECTION_M, door.z0),
-          new Vector3(door.x1, door.y1, door.z1),
-        ),
+      rooms.flatMap(({ id, door, links = [] }): [string, Box3][] => [
+        [id, box(door)],
+        ...links.map((l): [string, Box3] => [
+          hubLinkId(id, l.room),
+          box(l.door),
+        ]),
       ]),
     );
     this.visible = new Set(rooms.map(({ id }) => id));
@@ -66,10 +83,10 @@ export class HubRoomView {
         box.setFromObject(child);
         const index = this.rooms.findIndex(
           ({ rect }) =>
-            box.min.x >= rect.x0 &&
-            box.max.x <= rect.x1 &&
-            box.min.z >= rect.z0 &&
-            box.max.z <= rect.z1,
+            box.min.x >= rect.x0 - FIT_M &&
+            box.max.x <= rect.x1 + FIT_M &&
+            box.min.z >= rect.z0 - FIT_M &&
+            box.max.z <= rect.z1 + FIT_M,
         );
         if (index >= 0) this.groups[index]!.add(child);
       }
@@ -88,6 +105,35 @@ export class HubRoomView {
         if (!(mesh instanceof Mesh) || mesh.children.length || !mesh.visible)
           continue;
         const box = new Box3().setFromObject(mesh);
+        box.min.y = Math.min(box.min.y, -REFLECTION_M);
+        this.batches.push({ mesh, box, room });
+      }
+    }
+  }
+
+  /**
+   * Pojedyncze siatki oprawy (neony, okładziny, naklejki): pokój wybiera ich położenie. Siatka
+   * leżąca na granicy pomieszczeń zostaje bez zmian, a hala bierze tylko to, co jest poza nimi.
+   */
+  trackLoose(roots: readonly Object3D[]): void {
+    const contains = ({ rect: r }: HubRoom, { min, max }: Box3): boolean =>
+      min.x >= r.x0 && max.x <= r.x1 && min.z >= r.z0 && max.z <= r.z1;
+    const touches = ({ rect: r }: HubRoom, { min, max }: Box3): boolean =>
+      min.x < r.x1 && max.x > r.x0 && min.z < r.z1 && max.z > r.z0;
+    for (const root of roots) {
+      root.updateWorldMatrix(true, true);
+      for (const mesh of root.children) {
+        if (
+          !(mesh instanceof Mesh) ||
+          mesh instanceof InstancedMesh ||
+          mesh.children.length ||
+          mesh.userData.particleKind ||
+          !mesh.visible
+        )
+          continue;
+        const box = new Box3().setFromObject(mesh);
+        const room = this.rooms.findIndex((r) => contains(r, box));
+        if (room < 0 && this.rooms.some((r) => touches(r, box))) continue;
         box.min.y = Math.min(box.min.y, -REFLECTION_M);
         this.batches.push({ mesh, box, room });
       }
@@ -114,12 +160,33 @@ export class HubRoomView {
           ? null
           : // Sąsiada, przez którego się weszło, widać przez drzwi pokoju, w którym stoi oko.
             this.portal(
-              this.doors.get(here?.parent === room.id ? here.id : room.id)!,
+              this.linkDoor(here, room) ??
+                this.doors.get(here?.parent === room.id ? here.id : room.id)!,
               this.portals[i],
             );
     });
+    this.hallVisible = hubHallVisible(this.rooms, here, this.visible);
+    this.hallPortal =
+      here && this.hallVisible
+        ? this.portal(this.doors.get(here.id)!, this.hallFrustum)
+        : null;
     for (const { mesh, box, room } of this.batches)
-      mesh.visible = (this.portals[room] ?? this.frustum).intersectsBox(box);
+      mesh.visible =
+        (room < 0
+          ? this.hallVisible
+          : this.visible.has(this.rooms[room]!.id)) &&
+        (
+          (room < 0 ? this.hallPortal : this.portals[room]) ?? this.frustum
+        ).intersectsBox(box);
+  }
+
+  /** Dodatkowe drzwi między pomieszczeniami, jeśli to przez nie widać `room`. */
+  private linkDoor(here: HubRoom | null, room: HubRoom): Box3 | undefined {
+    if (!here) return undefined;
+    const door =
+      this.doors.get(hubLinkId(here.id, room.id)) ??
+      this.doors.get(hubLinkId(room.id, here.id));
+    return door && this.frustum.intersectsBox(door) ? door : undefined;
   }
 
   /** Ostrosłup z oka przez obrys drzwi: `matrix` przycięta do ich prostokąta na ekranie. */
@@ -178,9 +245,10 @@ export class HubRoomView {
   /** Czy postać w tym punkcie stoi w pomieszczeniu, w którym w tej klatce jej nie widać. */
   hides({ x, y = 0, z }: Pick<Vec3, 'x' | 'z'> & { y?: number }): boolean {
     const room = hubRoomAt(this.rooms, x, z);
-    if (!room) return false;
-    if (!this.visible.has(room.id)) return true;
-    const portal = this.portals[this.rooms.indexOf(room)];
+    if (room ? !this.visible.has(room.id) : !this.hallVisible) return true;
+    const portal = room
+      ? this.portals[this.rooms.indexOf(room)]
+      : this.hallPortal;
     if (!portal) return false;
     this.sphere.center.set(x, y + BODY.centerM, z);
     this.sphere.radius = BODY.radiusM;

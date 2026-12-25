@@ -25,6 +25,8 @@ import { loadBody } from '../render/npcAssets';
 
 /** Głowy, fryzury i rekwizyty mieszkańców Kamiennej (`tools/blender/residents.py`). */
 export const RESIDENTS_PATH = '/assets/models/npc_residents.glb';
+/** Ludzie z Kamiennej Dolnej: dwunastu z imieniem i sylwetki tłumu (`residents.py --cast dolna`). */
+export const DOLNA_PATH = '/assets/models/npc_dolna.glb';
 
 /** Mieszkańcy z własną głową; misje z innymi postaciami nie pobierają biblioteki. */
 export const RESIDENT_IDS: ReadonlySet<string> = new Set(
@@ -32,6 +34,13 @@ export const RESIDENT_IDS: ReadonlySet<string> = new Set(
     'mira hela tomasz szron bajt wolan jarek ewa rudy nina lena zofia teo iga marek grzes witek ' +
     'kuba pawel ola stas bogna feliks kaja bruno irena olek lucja tadek wiesia ida tymon ocalala seweryn'
   ).split(' '),
+);
+
+/** Mieszkańcy, których głowy są w `DOLNA_PATH`. */
+export const DOLNA_IDS: ReadonlySet<string> = new Set(
+  'halszka dyszel lipa pliszka bednarz malwa zubr kminek heban zdzisia wrobel kania'.split(
+    ' ',
+  ),
 );
 
 /** Węzły `<id>__<część>` i kość, na której siedzi część. */
@@ -396,5 +405,17 @@ export function attachResident(
   return face;
 }
 
-export const loadResidents = (): Promise<Object3D | null> =>
-  loadBody(RESIDENTS_PATH);
+/** Biblioteki głów potrzebne podanym postaciom; `null`, gdy żadna nie ma własnej głowy. */
+export async function loadResidents(
+  ids: readonly string[],
+): Promise<Object3D | null> {
+  const [main, dolna] = await Promise.all([
+    ids.some((id) => RESIDENT_IDS.has(id)) ? loadBody(RESIDENTS_PATH) : null,
+    ids.some((id) => DOLNA_IDS.has(id)) ? loadBody(DOLNA_PATH) : null,
+  ]);
+  if (!main || !dolna) return main ?? dolna;
+  // Szablony są wspólne dla wszystkich widoków, więc wchodzą tu ich lekkie kopie.
+  const both = new Group();
+  both.add(main.clone(), dolna.clone());
+  return both;
+}
