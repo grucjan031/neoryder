@@ -260,6 +260,12 @@ def run31_wall_base(r):
         rod(r, "szprycha", (.2-.12*cos(a), drum_y-.12*sin(a), .34), (.2+.12*cos(a), drum_y+.12*sin(a), .34), .01, OCHRE, 5)
     rod(r, "wrzeciono", (.2, drum_y, .16), (.2, drum_y, .34), .02, STEEL, 6)
     rod(r, "zejscie", (.2, .8, .16), (.2, 0, .16), .06, SAGE, 9)
+
+
+@model(4500, (.4, .1, 1))
+def run31_wall_base_sign(r):
+    # Co czwarty moduł: ta sama ściana z tabliczką, żeby żart nie powtarzał się co trzy metry.
+    run31_wall_base(r)
     box(r, "tabliczka", -.65, 1.5, .02, .56, .3, .03, GRAPH)
     label(r, "oil", -.65, 1.5, .038, .5, .25)
 

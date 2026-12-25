@@ -33087,7 +33087,7 @@
       "yaw": 0
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": 0,
         "y": -4.4,
@@ -33123,7 +33123,7 @@
       "yaw": 3.141592653589793
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -3,
         "y": -4.4,
@@ -33159,7 +33159,7 @@
       "yaw": 3.141592653589793
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -7.83,
         "y": -4.4,
@@ -33195,7 +33195,7 @@
       "yaw": -1.5707963267948966
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": 7.83,
         "y": -4.4,
@@ -33222,7 +33222,7 @@
       "yaw": 0
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -19.5,
         "y": -4.4,
@@ -33258,7 +33258,7 @@
       "yaw": 0
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -25.5,
         "y": -4.4,
@@ -33294,7 +33294,7 @@
       "yaw": 3.141592653589793
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -13.5,
         "y": -4.4,
@@ -33330,7 +33330,7 @@
       "yaw": 1.5707963267948966
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -27.830000000000002,
         "y": -4.4,
@@ -33366,7 +33366,7 @@
       "yaw": -1.5707963267948966
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": -8.17,
         "y": -4.4,
@@ -33393,7 +33393,7 @@
       "yaw": 0
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": 16.5,
         "y": -4.4,
@@ -33429,7 +33429,7 @@
       "yaw": 0
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": 10.500000000000002,
         "y": -4.4,
@@ -33465,7 +33465,7 @@
       "yaw": 3.141592653589793
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": 22.5,
         "y": -4.4,
@@ -33501,7 +33501,7 @@
       "yaw": 1.5707963267948966
     },
     {
-      "model": "run31_wall_base",
+      "model": "run31_wall_base_sign",
       "position": {
         "x": 27.830000000000002,
         "y": -4.4,
@@ -39130,7 +39130,7 @@
     {
       "color": "#3d7bff",
       "floorY": 4,
-      "intensity": 18,
+      "intensity": 9,
       "position": {
         "x": 14.6,
         "y": 6.7,

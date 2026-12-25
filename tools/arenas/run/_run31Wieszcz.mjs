@@ -549,9 +549,9 @@ function shell(k, m) {
   });
   m.clad('tapes', people, { salt: 1 });
   m.clad('social', ['run31_wall_office_shelf', 'run31_wall_office_cork']);
-  m.clad('pit', ['run31_wall_base'], { h: 4 });
-  m.clad('cables', ['run31_wall_base'], { h: 4 });
-  m.clad('chill', ['run31_wall_base'], { h: 4 });
+  const BASE = 'run31_wall_base';
+  for (const id of ['pit', 'cables', 'chill'])
+    m.clad(id, [BASE, BASE, `${BASE}_sign`, BASE], { h: 4 });
   for (const o of OPENINGS.filter((q) => q.glass)) glaze(k, o);
   // Elewacje widoczne z podwórza i z tarasu.
   const face = ['run31_ext_flute', 'run31_ext_louvre'];
@@ -1129,7 +1129,7 @@ function gallery(k, m) {
   G(-14.6, 6, WARM, 15);
   G(-14.6, -8, COLOR.violet, 16);
   G(14.6, 6, WARM, 15);
-  G(14.6, -8, COLOR.blue, 18);
+  G(14.6, -8, COLOR.blue, 9);
   G(0, 14.6, WARM, 15);
   G(-6, -12.6, WARM, 14);
   G(7, -12.6, COLOR.green, 14);

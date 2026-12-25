@@ -19952,7 +19952,6 @@
     "min": [-1.5, 0.0, -0.0],
     "max": [1.5, 3.13, 0.355],
     "materials": [
-      "mat_label_run31",
       "mat_mtr_steel",
       "mat_run31_graphite",
       "mat_run31_ochre",
@@ -20871,6 +20870,18 @@
       "mat_run31_graphite",
       "mat_run31_ivory",
       "mat_run31_ochre",
+      "mat_run31_sage"
+    ]
+  },
+  "run31_wall_base_sign": {
+    "min": [-1.5, 0.0, -0.0],
+    "max": [1.5, 3.13, 0.355],
+    "materials": [
+      "mat_label_run31",
+      "mat_mtr_steel",
+      "mat_run31_graphite",
+      "mat_run31_ochre",
+      "mat_run31_royal",
       "mat_run31_sage"
     ]
   }
