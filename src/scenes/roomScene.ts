@@ -1528,6 +1528,7 @@ export class RoomScene implements Scene {
       this.perks.fxRoot,
       this.lightningView.root,
       this.debrisView.root,
+      this.bloodView?.mesh,
     ])
       if (fx) new WarmShow().show(fx);
     this.root.visible = true;
@@ -2887,13 +2888,12 @@ export class RoomScene implements Scene {
       }
       view.render(civilian, alpha);
     });
-    const pools = this.civilians?.bloodPools();
-    if (pools?.length) {
+    if (this.civilians) {
       if (!this.bloodView) {
         this.bloodView = new BloodPoolView(this.ctx.tuning.civilians.blood);
         this.root.add(this.bloodView.mesh);
       }
-      this.bloodView.render(pools);
+      this.bloodView.render(this.civilians.bloodPools());
     }
     for (const view of this.elevatorViews)
       view.render(alpha, this.focusedButton);
