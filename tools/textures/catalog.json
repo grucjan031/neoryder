@@ -7449,5 +7449,35 @@
     "subject": "Ekrany łaźni „Para”: cennik, rozkład w wiacie, świetlik, komin i programy pralek",
     "prompt": "Proceduralne: tools/textures/run30.py",
     "set": "run30"
+  },
+  {
+    "id": "kz_echo_scar",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Zamalowany i zdrapany znak Kręgu na ścianie czerpni Seweryna",
+    "subject": "Zamalowany i zdrapany znak Kręgu na ścianie czerpni Seweryna",
+    "prompt": "Proceduralne: tools/textures/mentor.py",
+    "set": "mentor"
+  },
+  {
+    "id": "kz_chalk_forks",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Kreski liczące udane próby Rezonansu, z kamertonami, kreda na ścianie",
+    "subject": "Kreski liczące udane próby Rezonansu, z kamertonami, kreda na ścianie",
+    "prompt": "Proceduralne: tools/textures/mentor.py",
+    "set": "mentor"
+  },
+  {
+    "id": "kz_chalk_ring",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Krąg do ćwiczeń z podziałką i odciskami stóp, kreda na posadzce",
+    "subject": "Krąg do ćwiczeń z podziałką i odciskami stóp, kreda na posadzce",
+    "prompt": "Proceduralne: tools/textures/mentor.py",
+    "set": "mentor"
   }
 ]

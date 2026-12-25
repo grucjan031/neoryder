@@ -11,6 +11,8 @@ import {
   BAR,
   BUNKS,
   BUNK_Z,
+  CELL,
+  CELL_DOOR,
   DECK,
   FORGE,
   GALLERY_S,
@@ -119,6 +121,13 @@ export const ROUTES = {
     pt(-22, 9.4),
     at(-13.2, 9.4, 4, 'Interact', 0),
     at(4.6, 9.4, 6, 'Interact', 0),
+  ],
+  // Seweryn: herbata, koniec warsztatu, deszcz pod szybem.
+  seweryn: [
+    at(-26.35, 19.35, 16, 'Idle_Loop', 235),
+    at(-26.85, 19.75, 9, 'Interact', 270),
+    pt(-26.4, 19.3),
+    at(-26.5, 18.5, 14, 'Spell_Simple_Idle_Loop', 240),
   ],
   kids: [pt(8, 8.46), pt(21, 8.46), pt(21, 9), pt(8, 9)],
 };
@@ -258,6 +267,10 @@ function npcs(L) {
   });
   add('lucja', pt(7.9, -10.7, UP), 80, 'Idle_Loop');
   add('tadek', pt(-7.3, 10.5, 0), 200, 'Idle_Loop');
+  // Stroiciel z czerpni: wieczorem trzyma w powietrzu deszcz pod szybem.
+  walk('seweryn', ROUTES.seweryn, 'Walk_Loop', 'pingpong', {
+    route: { speedMS: 0.8 },
+  });
   add('wiesia', pt(23, -10.9, UP), 90, 'Idle_Loop');
 }
 
@@ -655,18 +668,25 @@ function props(L) {
 
 /** Obrysy z zapasem na ściany i jedyne drzwi; poza kadrem drzwi wnętrze się nie rysuje. */
 function rooms(L) {
-  const room = (id, r, door) =>
+  const room = (id, r, door, parent) =>
     L.rooms.push({
       id,
       rect: { x0: r[0], x1: r[1], z0: r[2], z1: r[3] },
       door: { x0: door[0], x1: door[1], z0: door[2], z1: door[3], y1: door[4] },
+      ...(parent && { parent }),
     });
   room('forge', [-52, -28.2, -11, 11], [-28.6, -28, -4.1, 4.1, 5.6]);
   room('bar', [-14, 5, -25, -13.9], [-9.6, -6.4, -14.1, -12.9, 3.3]);
   room('server', [-3, 13, 13.9, 24], [0.9, 4.1, 12.9, 14.1, 3.3]);
   room('pumps', [17, 28.5, 13.9, 24], [21.9, 24.1, 12.9, 14.1, 3.3]);
   room('clinic', [-15.6, -2.7, 13.9, 23], [-6.5, -4.5, 12.9, 14.1, 3.1]);
-  room('memorial', [-25, -17, 13.9, 21], [-23.1, -18.9, 12.9, 14.1, 4.3]);
+  room('memorial', [-24.4, -17, 13.9, 21], [-23.1, -18.9, 12.9, 14.1, 4.3]);
+  room(
+    'mentor',
+    [CELL.x0 - 1, -24.4, 13.9, CELL.z1 + 1],
+    [-24.6, -23.9, CELL_DOOR.z0 - 0.1, CELL_DOOR.z1 + 0.1, 2.6],
+    'memorial',
+  );
   const north = (r, east) => [r.x0 - 0.6, r.x1 + east, r.z0 - 1, -13.9];
   const door = (d) => [d.x0 - 0.1, d.x1 + 0.1, -14.1, -12.9, d.top + 0.2];
   room('store', north(STORE, 0.9), door(STORE_DOOR));
@@ -700,6 +720,7 @@ function zones(L) {
   z('server', 'Serwerownia i radio', SERVER, 'violet');
   z('power', 'Pompy', PUMPS, 'amber');
   z('memorial', 'Ściana zaginionych', MEMORIAL, 'white');
+  z('mentor', 'Czerpnia', CELL, 'violet');
   z('clinic', 'Lecznica', CLINIC, 'white');
   z('store', 'Magazyn', STORE, 'amber');
   z('dorm', 'Sypialnia', DORM, 'violet');

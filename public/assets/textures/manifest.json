@@ -7778,5 +7778,35 @@
     "dominantColor": "#19191c",
     "description": "Tablica wyników autodromu",
     "bytes": 42746
+  },
+  {
+    "id": "kz_echo_scar",
+    "category": "decals",
+    "path": "decals/kz_echo_scar.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#9385b7",
+    "description": "Zamalowany i zdrapany znak Kręgu na ścianie czerpni Seweryna",
+    "bytes": 255318
+  },
+  {
+    "id": "kz_chalk_forks",
+    "category": "decals",
+    "path": "decals/kz_chalk_forks.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#e2dbc7",
+    "description": "Kreski liczące udane próby Rezonansu, z kamertonami, kreda na ścianie",
+    "bytes": 105352
+  },
+  {
+    "id": "kz_chalk_ring",
+    "category": "decals",
+    "path": "decals/kz_chalk_ring.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#e2dbc7",
+    "description": "Krąg do ćwiczeń z podziałką i odciskami stóp, kreda na posadzce",
+    "bytes": 85350
   }
 ]

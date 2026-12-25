@@ -137,7 +137,7 @@ describe('boss5 — Kane', () => {
     for (const kind of ['combo', 'dash', 'blink', 'rain', 'sweep'] as const)
       expect(pick(kind), kind).toBeDefined();
     expect(bossLines(boss.lines!).death).toBe(
-      'Jeszcze się spotkamy, Rezonanto.',
+      'Jeszcze się spotkamy, Rezonancie.',
     );
     expect(kane.body!.height).toBeGreaterThan(tuning.player.capsuleHeight);
   });
@@ -274,7 +274,7 @@ describe('boss5 — Kane', () => {
       });
       return t.boss.current.state === 'dead';
     }, 4);
-    expect(said.at(-1)).toBe('Jeszcze się spotkamy, Rezonanto.');
+    expect(said.at(-1)).toBe('Jeszcze się spotkamy, Rezonancie.');
     expect(t.boss.current.death?.durationS).toBe(tuning.enemies.kane.vanishS);
   });
 });

@@ -1755,6 +1755,62 @@
         "[Only a hat is visible, and a note: “Wake me when the war is over or when there are pancakes”.]",
         "[She pulls the blanket up to her nose and turns to the wall.]"
       ]
+    },
+    {
+      "id": "seweryn",
+      "name": "Seweryn",
+      "role": "Tuner",
+      "lines": [
+        "The fan in the Forge is humming a G sharp today. It was a G yesterday. Tell Iga it's the bearing.",
+        "The piano is locked. Someone has the key and won't be giving it back. I dust it every day.",
+        "Who's there? ...No one, just the air moving. I thought it was the post.",
+        "This grating used to draw in air for the whole line. These days it mostly draws in pigeons.",
+        "Teo whistles his bugle call half a tone flat. Has done for years. I won't tell him, or he'll stop.",
+        "The kettle boils on an E. When it whistles an F, it needs descaling."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Easy with those boots. The shaft repeats everything. ...Good evening."
+        ],
+        "victory": [
+          "You've come back a quarter tone lower. That's tiredness. Sit down, I've filled two mugs.",
+          "I heard you coming back, down the shaft. Good rhythm. Put a compress on that right hand."
+        ],
+        "death": [
+          "All the drops fell at once. That's how I knew. Don't do that to me before tea.",
+          "Zofia has stitched you up, the rest will come back by itself. Not today, though. Don't lift a thing today, not even a spoon."
+        ],
+        "afterMission": {
+          "m13-kamerton": [
+            "Tuning forks, that's what they called people. I've taken mine off my neck. I'll put it back on when I forget."
+          ],
+          "m20-cisza": [
+            "Last night, for the first time in years, nothing was humming. I switched off the kettle and listened till morning."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "The one on the platform, Ida, hears fire as a melody. She's right, it's a waltz. I haven't told her how I know."
+          ]
+        },
+        {
+          "lines": [
+            "I carried blankets up to the mezzanine. One of those boys was humming an A in his sleep. Steady as a fork."
+          ]
+        },
+        {
+          "lines": [
+            "That night I held the water in the shaft. Seven minutes. After that my hands just shook. Don't tell anyone it could have been eight."
+          ]
+        },
+        {
+          "lines": [
+            "The Choir. A pretty name for something that sings one note with other people's throats."
+          ]
+        }
+      ]
     }
   ],
   "conversations": [

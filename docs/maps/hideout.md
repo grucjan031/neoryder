@@ -20,6 +20,7 @@ Osie: +X wschód, +Z południe. Perony y 0, dno kanału −1,6, antresola, galer
 | Serwerownia i radio         | −2…12; 14…22              | fiolet, zieleń           | Bajt i Lena na antenie                                               |
 | Pompy                       | 18…27; 14…22              | bursztyn, błękit         | Iga; prąd i woda całej stacji                                        |
 | Ściana zaginionych          | −24…−18; 14…19            | ciepła biel              | zdjęcia, świece, pamiątki                                            |
+| Czerpnia                    | −32…−24,6; 14,4…20,8      | fiolet, bursztyn         | stacja REZONANS: Seweryn, spelle, krople w szybie, struny            |
 | Magazyn                     | −28…−15; −23…−14          | bursztyn, błękit         | zapasy stacji, zbrojownia za kratą, Rygiel z karabinem, stan zapasów |
 | Sypialnia                   | 6,4…22,4; −23…−14         | fiolet, bursztyn         | prycze, piecyk, śpiący ludzie, drzemka i kanapa                      |
 | Antresola                   | 4…24; −13…−8 (y 5,5)      | fiolet                   | łóżka, grządki, kuchenka, Zofia pod spodem                           |
@@ -28,19 +29,16 @@ Osie: +X wschód, +Z południe. Perony y 0, dno kanału −1,6, antresola, galer
 Przejścia tworzą pętle: P1 → schody → antresola → kładka → galeria → schody → P2 → mostek → P1. Z kanału wychodzi się zejściami przy
 x 24…27 (północ) i −20…−17 (południe).
 
-Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex] [none|all]` (53 kadry z oczu gracza; ostatni
+Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex] [none|all]` (58 kadrów z oczu gracza; ostatni
 argument to stan kampanii), portrety: `node tools/screens/hideoutPortraits.mjs`. Zmienne: `SHOT_UPGRADES=all` (sale rozbudowy, kadry 60–69),
 `SHOT_SHIFT=night|dawn`, `SHOT_PORT`, `SHOT_WORKERS`.
 
-### Ostrzeżenia `map:qa`, które zostają
+### Wyjątki `map:qa`
 
-`npm run map:qa -- hideout`: 0 błędów. Pozostałe ostrzeżenia sprawdzono na zrzutach:
-
-- „Poza obrysem grywalnej podłogi” przy światłach i dekoracjach ściany zaginionych, tablicy misji i kanału: audyt nie zalicza posadzek
-  pomieszczeń bocznych i wody do obrysu; elementy stoją na podłodze albo wiszą na ścianie.
-- „Przenikające się modele” pod sklepieniem (y 12): żebra celowo wchodzą w kratownicę, a talerz anteny jest do niej przykręcony.
-- „Brak dojścia do końca rampy” przy zejściach do wody: rampa kończy się pod lustrem wody, poniżej podłogi liczonej przez audyt.
-  Test `hubScene` i przejście w grze potwierdzają, że gracz wychodzi z kanału.
+`npm run map:qa -- hideout`: 0 błędów i 0 ostrzeżeń. Świadome wyjątki (wnętrze wagonu Tea, pamiątki w kąciku Kuriera, części wielkiej
+latarni, świetlik w sklepieniu, zejście pod wodę) mają regułę i powód w `tools/hub/kamienna/_audit.mjs`; generator wpisuje je do
+`auditIgnore` układu i przerywa pracę, gdy wyjątek w nic nie trafia. Odcinek krawędzi peronu przy mostku ma `walkable`, żeby audyt
+liczył perony i sale do grywalnej podłogi.
 
 ### Skrzydło zachodnie (24 XII 2026)
 
@@ -56,7 +54,25 @@ Obie sale leżą za północną ścianą peronu 1 i są dostępne od początku. 
 - **Sypialnia 16 × 9 m, wysokość 3,3 m:** wejście pod fioletowym szyldem, na osi piecyk z fotelem. Zachodnia część to 8 prycz w dwóch
   rzędach z zasłonami, wschodnia — kanapa, stół, szafki i umywalki.
 - **Rzeczy przeniesione z hali, żeby zrobić drzwi:** wentylator i łóżko polowe przy poligonie, paleta i wózek narzędziowy przy tablicy misji.
-- **Limity pilnowane testami:** 72 światła układu na każdym etapie kampanii (pula rysuje 8 naraz) i 40 NPC bez rozbudowy.
+- **Limity pilnowane testami:** 76 świateł układu na każdym etapie kampanii (pula rysuje 8 naraz, w jednym miejscu dociera ich najwyżej 36) i 41 NPC bez rozbudowy.
+
+### Czerpnia (24 XII 2026)
+
+Dawny szyb powietrza za zachodnią ścianą sali zaginionych, generator `_mentor.mjs`. Drogę wskazują strzałka „← STROICIEL” przy wejściu do sali
+i szyld nad granatową kotarą. W środku 7,4 × 6,4 m, wysokość 3,3 m, pośrodku szyb do 8,6 m z kratą i niebieskim światłem.
+
+- **Pośrodku:** krąg z kredy ze śladami stóp, widelec stroikowy na linie i deszcz, który nie spada.
+- **Południe:** warsztat z 17 kamertonami (stacja). **Wschód:** struny w ramie, lustro, herbata i skrzynka dla gościa pod lampionem.
+- **Zachód:** zdrapany znak Kręgu na wprost wejścia, pod nim pianino. **Północ:** posłanie, książki, płaszcz, kreski liczące próby.
+- Magenta tylko w poświacie kamertonów i fali po zakupie; znak na ścianie jest fioletowy i matowy.
+- W M15 czerpnia jest zaryglowana od środka: `buildM15.mjs` zostawia kotarę i płytę w drzwiach, bez wnętrza.
+- **Tego samego dnia:** sala zaginionych świeci od świec, a lampa tylko pomaga; doszedł kurz w jej świetle i ciche trzaskanie knotów.
+  Kanał paruje w dwóch miejscach, a przecieki ze stropu słychać tam, gdzie widać krople. Skrytki poczty wyszły zza wieszaka przy
+  bramkach na ścianę kuriera, a lampion na dachu składu dostał wysięgnik.
+
+**Miejsce na rozbudowę:** na zachód od x −32,4 (przy z > 13,9) i na południe od z 21,2 nie ma nic. Skrzydło rozbudowy zajmuje x −70…−15,
+z −23,5…9,4, więc korytarz z czerpni może iść tylko na południowy zachód. Nowa sala potrzebuje własnego lica ściany i wpisu
+`room(…)` z `parent`, bo ściana sąsiada znika razem z jego wnętrzem. Zapas: 2 światła do limitu 76.
 
 ## Historia: projekt z XI 2026
 

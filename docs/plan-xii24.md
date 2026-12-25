@@ -107,9 +107,10 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | C wydajność             | w toku, gałąź `wydajnosc`, worktree `neoryder-run30`                                                                                                     |
 | Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`        |
 | D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                 |
-| E mentor                | w toku, gałąź `mentor`, worktree `neoryder-run29`                                                                                                        |
+| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                        |
 | F run31                 | w toku, gałąź `run31`, worktree `neoryder-run28`                                                                                                         |
-| G, H, I, J, etap 4      | czeka                                                                                                                                                    |
+| J rozbudowa kryjówki    | w toku, gałąź `kryjowka-duza`, worktree `neoryder-run29`                                                                                                 |
+| G, H, I, etap 4         | czeka                                                                                                                                                    |
 
 ## Uwagi do etapu I i 4
 
@@ -122,3 +123,5 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 - Perki: liczniki Kataklizmu, Awatara i Arsenału giną po odświeżeniu strony; przy komplecie perków i spelli na ekranie jest gęsto.
 - Obrazki do wymiany w pierwszej kolejności: `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
 - Po użyciu klawisza płótno gry dostaje żółtą obwódkę fokusu (`soundCaptions.css`), sprawdzić w zwykłej grze.
+- Panel Seweryna w 1920×1080: pusty pas nad jego kwestią, 17. spell sam w rzędzie; kwestia Seweryna w trakcie kupowania mogłaby stać wyżej.
+- Kryjówka: sala zaginionych miała na zrzutach 37 FPS w 1920×1080 przy obciążonym komputerze, zmierzyć po scaleniu wydajności.

@@ -5,7 +5,8 @@ const Q = PI / 2;
 const COBBLER = { x: -16.6, z: 12.7 };
 export const BENCH = { x: -19.4, z: -10.29 };
 const CAT_BED = { x: -14.35, z: 12.4 };
-const MAIL = { x: -27.7, z: 6 };
+/** Skrytki poczty: przy ścianie kuriera, za rowerem. */
+const MAIL = { x: -27.78, z: 10.6 };
 /** Skrzynka pod wieszakiem w Kuźni, na niej ląduje zeszyt Wiesi. */
 const STAND = { x: -47.5, z: -8.45 };
 

@@ -208,7 +208,7 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
   // Aktywnych świateł nadal najwyżej `tuning.city.maxLights`; `visibleFrom` ogranicza kandydatów w danym miejscu.
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(72);
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(76);
   for (const light of layout.lights ?? [])
     expect(light.visibleFrom).toBeDefined();
   for (const [x, z] of [
@@ -222,6 +222,7 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     [-21, 16],
     [-22, -18],
     [14, -18],
+    [-28.4, 17],
   ] as const)
     expect(
       maxActiveLights({
@@ -365,9 +366,9 @@ it('stacja odgrodzona od playerSpawn jest odrzucona jako nieosiągalna', () => {
   ).toBe(true);
 });
 
-it('układ ma 40 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
+it('układ ma 41 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
   const npcs = layout.npcs ?? [];
-  expect(npcs).toHaveLength(40);
+  expect(npcs).toHaveLength(41);
   const keyIds = ['bajt', 'mira', 'szron', 'tomasz', 'wolan'];
   const keyNpcs = npcs.filter((npc) => keyIds.includes(npc.id));
   expect(keyNpcs).toHaveLength(5);

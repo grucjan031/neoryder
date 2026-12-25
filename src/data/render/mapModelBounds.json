@@ -19865,5 +19865,106 @@
       "mat_run28_gold",
       "mat_vlt_dark"
     ]
+  },
+  "kz_mentor_bench": {
+    "min": [-1.03, 0, -0.355],
+    "max": [1.03, 0.972, 0.499],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_mentor_cup": {
+    "min": [-0.043, 0, -0.0419],
+    "max": [0.0638, 0.062, 0.0419],
+    "materials": ["mat_hivis", "mat_plaster", "mat_rust"]
+  },
+  "kz_mentor_curtain": {
+    "min": [-0.98, 0.0115, 0],
+    "max": [0.98, 2.57, 0.264],
+    "materials": ["mat_hivis", "mat_lacquer", "mat_metal"]
+  },
+  "kz_mentor_fork": {
+    "min": [-0.1646, 0, -0.046],
+    "max": [0.1646, 2.6004, 0.046],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_mentor_kettle": {
+    "min": [-0.1128, 0, -0.112],
+    "max": [0.1908, 0.2376, 0.112],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_mentor_strings": {
+    "min": [-1.05, 0.02, 0],
+    "max": [1.05, 1.66, 0.1428],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_mentor_tea": {
+    "min": [-0.35, 0, -0.27],
+    "max": [0.35, 0.6, 0.27],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_mentor_piano": {
+    "min": [-0.78, 0, -0.29],
+    "max": [0.78, 1.4602, 0.395],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
   }
 }

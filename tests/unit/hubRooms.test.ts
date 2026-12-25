@@ -27,6 +27,7 @@ it('każde pomieszczenie ma drzwi, które nie są zabudowane', () => {
     'dorm',
     'forge',
     'memorial',
+    'mentor',
     'pumps',
     'server',
     'store',

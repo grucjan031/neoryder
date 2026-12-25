@@ -229,5 +229,6 @@
   ],
   "boss": "securityChief",
   "dummyHealth": 40,
-  "demoPeriodS": 5
+  "demoPeriodS": 5,
+  "trialRefillS": 1.5
 }

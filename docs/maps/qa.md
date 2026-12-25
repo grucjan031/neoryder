@@ -11,29 +11,31 @@ Obowiązuje dla każdej nowej mapy (run, boss, misja) i każdej większej przebu
 
 Co łapie automat:
 
-| Reguła | Bezsens |
-|---|---|
-| `modelFloating`, `modelSunk`, `floatingObject`, `decalFloating` | obiekt wisi w powietrzu albo jest zapadnięty w podłogę |
-| `modelInWall`, `modelInModel`, `zFighting` | przenikanie modeli i ścian, migotanie płaszczyzn |
-| `modelOverlap` | dwa modele (także dekoracje bez kolizji) głęboko w sobie: część wspólna > 15% objętości mniejszego albo > 0,15 m w obu osiach poziomych przy wspólnej wysokości; pomija rzecz leżącą na drugiej (±0,05 m), nośniki (`overlapCarrierPatterns`: stoły, blaty, regały, dywany, płaskie < 0,05 m) i pary z `overlapAllowedPairs` w `modelFacing.json`. Różni się od `modelInModel` audytu (tam tylko rekwizyty z kolizją i próg 35% objętości) |
-| `modelInPassage` | model albo mebel z kolizji w świetle drzwi lub otworu (0,7–3,3 m, te same otwory co `stairsInDoorway`) albo w pasie 0,8 m przed/za nim, gdy zostaje < 1,2 m lub < szerokość − 0,2 m; pomija płaskie i niskie (< 0,15 m, bez kolizji < 0,4 m), wiszące ≥ 2,1 m i zawieszone na ścianie (spód ≥ 0,5 m nad progiem), okładziny < 0,12 m, okna (bez podłogi przy progu albo z parapetem w płaszczyźnie ściany) oraz skrzydła, bramy i kotary (`passageIgnorePatterns`) |
-| `modelFacingWall` | szafa, regał, automat, ekran, kanapa frontem do ściany |
-| `seatWrongSide` | krzesło po złej stronie biurka/konsoli albo tyłem do niego |
-| `signFacingWall` | szyld lub plakat obrócony do ściany |
-| `tiltedModel` | mebel przechylony lub do góry nogami bez powodu |
-| `stretchedModel` | rozciągnięty, przeskalowany model (wygląda tanio) |
-| `stairsInDoorway`, `stairsNoLanding`, `stairsUnderpass` | schody w przejściu, w drzwiach, bez podestu, kończące się w ścianie |
-| `doorToWall`, `narrowPassage`, `lowHeadroom`, `blockingTheRoute` | drzwi donikąd, za wąsko, za nisko, zablokowana trasa |
-| `placeholderDressing`, `bareRoom`, `emptyRoom` | klocki zamiast mebli, puste pomieszczenia |
-| `repeatedModel` | kopiuj-wklej tego samego modelu w rzędzie |
-| `forbiddenColor`, `neonTexts` | czerwień/cyan/magenta w otoczeniu |
-| `lightBudget`, `darkCombatZone`, `lampWithoutFixture` | za dużo świateł, ciemna strefa walki, światło bez lampy |
+| Reguła                                                           | Bezsens                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `modelFloating`, `modelSunk`, `floatingObject`, `decalFloating`  | obiekt wisi w powietrzu albo jest zapadnięty w podłogę                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `modelInWall`, `modelInModel`, `zFighting`                       | przenikanie modeli i ścian, migotanie płaszczyzn                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `modelOverlap`                                                   | dwa modele (także dekoracje bez kolizji) głęboko w sobie: część wspólna > 15% objętości mniejszego albo > 0,15 m w obu osiach poziomych przy wspólnej wysokości; pomija rzecz leżącą na drugiej (±0,05 m), nośniki (`overlapCarrierPatterns`: stoły, blaty, regały, dywany, płaskie < 0,05 m) i pary z `overlapAllowedPairs` w `modelFacing.json`. Różni się od `modelInModel` audytu (tam tylko rekwizyty z kolizją i próg 35% objętości)                         |
+| `modelInPassage`                                                 | model albo mebel z kolizji w świetle drzwi lub otworu (0,7–3,3 m, te same otwory co `stairsInDoorway`) albo w pasie 0,8 m przed/za nim, gdy zostaje < 1,2 m lub < szerokość − 0,2 m; pomija płaskie i niskie (< 0,15 m, bez kolizji < 0,4 m), wiszące ≥ 2,1 m i zawieszone na ścianie (spód ≥ 0,5 m nad progiem), okładziny < 0,12 m, okna (bez podłogi przy progu albo z parapetem w płaszczyźnie ściany) oraz skrzydła, bramy i kotary (`passageIgnorePatterns`) |
+| `modelFacingWall`                                                | szafa, regał, automat, ekran, kanapa frontem do ściany                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `seatWrongSide`                                                  | krzesło po złej stronie biurka/konsoli albo tyłem do niego                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `signFacingWall`                                                 | szyld lub plakat obrócony do ściany                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `tiltedModel`                                                    | mebel przechylony lub do góry nogami bez powodu                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `stretchedModel`                                                 | rozciągnięty, przeskalowany model (wygląda tanio)                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `stairsInDoorway`, `stairsNoLanding`, `stairsUnderpass`          | schody w przejściu, w drzwiach, bez podestu, kończące się w ścianie                                                                                                                                                                                                                                                                                                                                                                                                |
+| `doorToWall`, `narrowPassage`, `lowHeadroom`, `blockingTheRoute` | drzwi donikąd, za wąsko, za nisko, zablokowana trasa                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `placeholderDressing`, `bareRoom`, `emptyRoom`                   | klocki zamiast mebli, puste pomieszczenia                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `repeatedModel`                                                  | kopiuj-wklej tego samego modelu w rzędzie                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `forbiddenColor`, `neonTexts`                                    | czerwień/cyan/magenta w otoczeniu                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `lightBudget`, `darkCombatZone`, `lampWithoutFixture`            | za dużo świateł, ciemna strefa walki, światło bez lampy                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapisuje się w danych mapy jako `auditIgnore: [{ rule, path, reason }]`. QA honoruje wpisy z regułą QA i tą samą ścieżką; pusty `reason` lub `path` to błąd. W generatorach służy do tego `arena.qaIgnore(rule, model, { x, z[, y] }, reason)`, który przy zapisie zamienia pozycję na ścieżkę `decor[i]`/`blocks[i]` (dokładnie jedno trafienie).
 
 ## A2. Sonda fizyczna gracza
 
 `node tools/maps/playerProbe.mjs <id...> [--advanced] [--out katalog] [--trace x,y,z]` przechodzi mapę prawdziwym `PlayerController` w świecie fizyki pokoju (chód i skoki w 8 kierunkach; `--advanced` dodaje podwójny skok ze zrywem). Raport:
+
+Kryjówkę sprawdza się tak samo, id `hideout` (`tools/maps/hubRoom.ts`; wrogowie i ich trasy nic tam nie znaczą).
 
 - **UPADEK, POZA OBRYSEM:** gracz wydostał się z mapy. Zawsze błąd do naprawy; `--trace` wypisuje drogę do wskazanego punktu.
 - **PUŁAPKA:** miejsce, z którego nie da się wrócić do startu. Zwykle kieszeń szersza niż 0,7 m za meblem: dosuń mebel do ściany albo zostaw ≥ 1 m.
@@ -72,12 +74,12 @@ Znalezione błędy zapisuję w liście poprawek, poprawiam generator, regeneruj�
 
 ## C. Rubryka oceny (0–10)
 
-| Kryterium | Waga |
-|---|---|
-| Brak bezsensów (A i B czyste) | 2 |
-| Detal i gęstość, żadnego słabego pomieszczenia | 2 |
-| Nastrój, światło, spójność z motywem | 2 |
-| Czytelność nawigacji i rozgrywki | 2 |
-| Charakter, historia miejsca, easter eggi | 2 |
+| Kryterium                                      | Waga |
+| ---------------------------------------------- | ---- |
+| Brak bezsensów (A i B czyste)                  | 2    |
+| Detal i gęstość, żadnego słabego pomieszczenia | 2    |
+| Nastrój, światło, spójność z motywem           | 2    |
+| Czytelność nawigacji i rozgrywki               | 2    |
+| Charakter, historia miejsca, easter eggi       | 2    |
 
 Jeden poważny bezsens widoczny w pierwszym planie (obrócona szafa, schody w drzwiach, latający mebel) obniża ocenę do co najwyżej 7, dopóki nie zostanie poprawiony. Ocenę i znane słabe miejsca zapisuję w `docs/maps/<id>.md`.

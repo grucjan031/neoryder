@@ -30,7 +30,7 @@ export const RESIDENTS_PATH = '/assets/models/npc_residents.glb';
 export const RESIDENT_IDS: ReadonlySet<string> = new Set(
   (
     'mira hela tomasz szron bajt wolan jarek ewa rudy nina lena zofia teo iga marek grzes witek ' +
-    'kuba pawel ola stas bogna feliks kaja bruno irena olek lucja tadek wiesia ida tymon ocalala'
+    'kuba pawel ola stas bogna feliks kaja bruno irena olek lucja tadek wiesia ida tymon ocalala seweryn'
   ).split(' '),
 );
 

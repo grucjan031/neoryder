@@ -1241,7 +1241,7 @@ sparowanie (szanse w danych), kwestia przy każdej fazie i ostatnia przy śmierc
 `minGapS`. Zdarzenie `boss_line` czyta `BossBar` (napis nisko na środku ekranu, czas z
 `tuning.vfx.bossLine*`). Kwestie są tylko napisami.
 `deathStyle: 'vanish'` — Kane nie pada: klip `Kane_Vanish`, potem rozpływa się w czerwonym żarze
-(`kane.vanishS`), ostrze gaśnie; ostatnia kwestia „Jeszcze się spotkamy, Rezonanto.”.
+(`kane.vanishS`), ostrze gaśnie; ostatnia kwestia „Jeszcze się spotkamy, Rezonancie.”.
 Liczby widoku: `tuning.render.kane`.
 
 ## Wzorzec — Twin, rozszczepiony Rezonant (boss6)

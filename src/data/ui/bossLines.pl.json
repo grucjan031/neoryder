@@ -10,17 +10,18 @@
     },
     "intro": [
       "A więc to ty jesteś ostatnią nadzieją Iskry? Żałosne.",
-      "Witaj na szczycie, Rezonanto. Stąd widać cały świat, który wkrótce będzie mój."
+      "Witaj na szczycie, Rezonancie. Stąd widać cały świat, który wkrótce będzie mój."
     ],
     "taunt": [
-      "Kurogane spłonie. Iskra zgaśnie. A ty padniesz pierwszy.",
+      "Kurogane spłonie. Iskra zgaśnie. A ty padniesz przed nimi.",
       "Rezonans słucha tylko mnie.",
       "Zniszczę cię, a potem wszystko, co kochasz.",
       "Czujesz to? To strach. Rezonans go nie ukryje.",
       "Księgi, które czytałem, opisują twoją śmierć. Dziś ją spełnię.",
       "Nikt cię tu nie usłyszy. Mgła połyka krzyki.",
       "Jesteś tylko echem. Ja jestem źródłem.",
-      "Klęknij, a może zostawię cię przy życiu jako sługę."
+      "Klęknij, a może zostawię cię przy życiu jako sługę.",
+      "Znam ten ruch. Ktoś mnie go uczył. Kto nauczył ciebie?"
     ],
     "deflect": [
       "Twoje kule są dla mnie niczym.",
@@ -37,7 +38,7 @@
       ["Dość zabawy. Pokażę ci prawdziwy Rezonans!"],
       ["Zniszczę cię, nawet jeśli ta góra ma runąć razem z nami!"]
     ],
-    "death": "Jeszcze się spotkamy, Rezonanto."
+    "death": "Jeszcze się spotkamy, Rezonancie."
   },
   "twin": {
     "speaker": "Twin",
@@ -49,17 +50,18 @@
       "parried": 0.7
     },
     "intro": [
-      "Zszedłeś za głęboko, Rezonanto. Tu nikt nie przyjdzie ci z pomocą.",
+      "To już za głęboko, Rezonancie. Tu nikt nie przyjdzie ci z pomocą.",
       "Dwóch na jednego? Nie... to my jesteśmy jednym."
     ],
     "taunt": [
       "Widzimy cię z dwóch stron naraz.",
-      "Kurogane szuka nas od lat. Ty znalazłeś nas pierwszy. Pech.",
+      "Kurogane szuka nas od lat, a trafiło na ciebie. Pech.",
       "Iskra przysłała dziecko do jaskini potworów.",
       "Który z nas jest prawdziwy? Zgaduj.",
       "Rezonans dał nam dwa ciała. Tobie nie da nawet jednego wyjścia.",
       "Te maszyny liczą twoje uderzenia serca. Zostało ich niewiele.",
-      "Uderz jednego, poczuje drugi. I tak przegrasz."
+      "Uderz jednego, poczuje drugi. I tak przegrasz.",
+      "Ktoś wołał do nas kiedyś po imieniu. Do którego z nas?"
     ],
     "deflect": [
       "Za mało rąk, za mało kul.",
@@ -71,12 +73,12 @@
       "Leż. Poczekamy.",
       "Jeden upadek, dwóch świadków."
     ],
-    "parried": ["Czytałeś nasz ruch...", "Dobrze. Ale nas jest więcej."],
+    "parried": ["Znasz nasz ruch...", "Dobrze. Ale nas jest więcej."],
     "phase": [
-      ["Dość. Czas, żebyś poznał moją drugą połowę."],
+      ["Dość. Czas na moją drugą połowę."],
       ["Rozedrzemy cię na pół, tak jak Rezonans rozdarł mnie!"]
     ],
-    "death": "Rozpadamy się... ale echo zostaje. Jeszcze nas usłyszysz, Rezonanto.",
+    "death": "Rozpadamy się... ale echo zostaje. Jeszcze nas usłyszysz, Rezonancie.",
     "split": [
       "Nas jest dwóch.",
       "Rozdzielamy się!",
@@ -88,7 +90,7 @@
       "Jedność leczy rany."
     ],
     "echoLost": [
-      "Zabiłeś połowę mnie... zapłacisz za to.",
+      "Połowa mnie nie żyje... zapłacisz za to.",
       "Czuję tę pustkę. Zapłacisz za nią.",
       "To bolało nas obu."
     ]

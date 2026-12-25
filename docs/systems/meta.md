@@ -41,7 +41,7 @@ Stan startowy (`createStarterMetaState`, dane `progression.json.starter`): 0 XP,
 
 - Cennik: `src/data/meta/powerShop.json` (`{ price, minLevel, upgrades: [2, 3] }`, dokładnie jeden wpis na moc, tabela w `powers.md`). Najmocniejsze spelle wymagają wyższego poziomu gracza.
 - `powerLevel(id)`: 0 = nieposiadana, 1–3. Posiadanie to nadal odblokowanie `power:<id>`, a poziom ponad 1 zapisuje `MetaState.powerLevels`.
-- `buyPower(id)` i `upgradePower(id)` sprawdzają kolejno: znana moc, stan posiadania, `minLevel`, NOX. Błąd niczego nie zmienia. Zdarzenia: `unlock_purchased` przy zakupie i `power_upgraded { power, level }` przy ulepszeniu. Przyszła stacja mentora czyta cenę przez `nextPowerPrice(powerShop.get(id), powerLevel(id))` z `powerShop.ts`.
+- `buyPower(id)` i `upgradePower(id)` sprawdzają kolejno: znana moc, stan posiadania, `minLevel`, NOX. Błąd niczego nie zmienia. Zdarzenia: `unlock_purchased` przy zakupie i `power_upgraded { power, level }` przy ulepszeniu. Panel mentora (`hub.md`, „Mentor i poważanie”) czyta cenę przez `nextPowerPrice(powerShop.get(id), powerLevel(id))` z `powerShop.ts`.
 - `runPowerLevels()` zwraca poziomy wyposażonych mocy; `RunManager.newRun` i rekord misji je zamrażają.
 - Po utracie perka `thirdPower` trzecia moc wypada z ekwipunku.
 - Migracja meta 11→12: posiadane moce zostają na poziomie 1, a `slot:power2` znika i zwraca 200 NOX (drugi slot jest teraz od początku).
