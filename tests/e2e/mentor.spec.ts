@@ -66,6 +66,9 @@ test('mentor: zakup i ulepszenie klawiaturą przeżywają odświeżenie strony',
     await expect(
       panel(page).locator(`.mentor__level[data-level="${level}"]`),
     ).toHaveAttribute('data-step', 'current');
+    await expect(
+      page.locator('.meta-bar [data-stat=data] .meta-bar__stat-value'),
+    ).toHaveText(String((await meta(page)).data));
   }
   const bought = await meta(page);
   expect(bought.unlocks).toContain('power:grab');
