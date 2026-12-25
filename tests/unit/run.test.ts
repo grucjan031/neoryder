@@ -60,6 +60,27 @@ describe('RunManager (F3-05)', () => {
     restored.dispose();
     manager.dispose();
   });
+  it('zapisuje liczniki perków w stanie runu, a stary zapis bez nich wczytuje się od zera', () => {
+    const manager = new RunManager(new EventBus(), createTestMap);
+    const loadout = loadoutDefinitions.get('resonance')!;
+    manager.newRun('liczniki', loadout.id, { loadout });
+    manager.selectNode('L1N0');
+    const perkCounters = { casts: 3, spentEnergy: 41.5, sparkKills: 2 };
+    manager.completeRoom({ hp: 100, energy: 55, perkCounters });
+    manager.returnToMap();
+    const saved = JSON.parse(JSON.stringify(manager.serialize()));
+    expect(runStateSchema.parse(saved).perkCounters).toEqual(perkCounters);
+    delete saved.perkCounters;
+    expect(runStateSchema.parse(saved).perkCounters).toBeUndefined();
+    const restored = new RunManager(new EventBus(), createTestMap);
+    restored.restore(runStateSchema.parse(manager.serialize()));
+    expect(restored.state?.perkCounters).toEqual(perkCounters);
+    expect(
+      restored.newRun('nowy', loadout.id, { loadout }).perkCounters,
+    ).toBeUndefined();
+    restored.dispose();
+    manager.dispose();
+  });
   it.each([
     { talents: [], energy: 100 },
     {

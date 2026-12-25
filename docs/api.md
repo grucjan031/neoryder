@@ -2349,10 +2349,11 @@ class PerkSystem {
   readonly blade: BladePerks;    // zaczep ostrza: okno parady, blok, fala kombo, powrót rzutu
   readonly invulnerable: boolean;
   attach(): void;                // po rejestracji gracza w DamageSystem i po zmianie zestawu
+  readonly counters?: PerkCounters;                 // { casts, spentEnergy, sparkKills }; brak = same zera
+  restoreCounters(counters?: PerkCounters): void;   // z `RunState.perkCounters` lub punktu kontrolnego, po `reset`
   step(dt: number): void;        // czas gracza, po ruchu, ostrzu i mocach
   reset(): void; dispose(): void;
 }
-perkCarry(ctx: GameContext, key: string): PerkCarry; // liczniki między pokojami runu
 ```
 
 Zdarzenia:

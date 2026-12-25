@@ -222,7 +222,6 @@ import type { DefinitionPatch } from '../core/metaTypes';
 import { SynergySystem } from '../progression/synergies';
 import { talentIndex } from '../progression/talentSchema';
 import { TalentSystem } from '../progression/talents';
-import { perkCarry } from '../progression/perks';
 import { ScenePerks } from './scenePerks';
 import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
@@ -262,6 +261,7 @@ export type RoomCombatState = Pick<
   | 'energy'
   | 'loadout'
   | 'echoCharge'
+  | 'perkCounters'
   | 'talents'
   | 'powerLevels'
   | 'threatLevel'
@@ -1181,9 +1181,6 @@ export class RoomScene implements Scene {
       held: () => this.heldItem?.held ?? this.loadout.startHeld ?? 'blade',
       aim: () => this.heldItem?.aim ?? 0,
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
-      ...('seed' in this.run
-        ? { carry: perkCarry(ctx, `${this.run.seed}:${this.run.startedAtMs}`) }
-        : {}),
     });
     this.createExecute();
     this.blade = new PlasmaBlade(
@@ -1522,6 +1519,7 @@ export class RoomScene implements Scene {
       else this.pendingAllies.push(ally);
     }
     this.emitHealth();
+    this.perks.restoreCounters(this.run.perkCounters);
     this.heldItem.reset(this.loadout.startHeld);
     this.world.step();
     // Drużyna z kryjówki wchodzi z graczem do każdego pokoju, ze zdrowiem z zapisu runu.
@@ -3533,7 +3531,15 @@ export class RoomScene implements Scene {
     );
   }
 
-  exportState(): Pick<RunState, 'hp' | 'energy' | 'echoCharge'> & {
+  /** Liczniki perków z punktu kontrolnego; wołać po `resetLevelCombat`. */
+  restorePerkCounters(counters: RunState['perkCounters']): void {
+    this.perks.restoreCounters(counters);
+  }
+
+  exportState(): Pick<
+    RunState,
+    'hp' | 'energy' | 'echoCharge' | 'perkCounters'
+  > & {
     squad?: SquadMemberState[];
   } {
     return {
@@ -3542,6 +3548,7 @@ export class RoomScene implements Scene {
       ...(this.powers?.storedEchoCharge
         ? { echoCharge: this.powers.storedEchoCharge }
         : {}),
+      ...(this.perks?.counters ? { perkCounters: this.perks.counters } : {}),
       ...(this.squad.size > 0 ? { squad: this.squad.exportState() } : {}),
     };
   }

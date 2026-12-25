@@ -1,4 +1,5 @@
 import type { DamageSystem } from '../../combat/damage';
+import { emptyPerkCounters } from './counters';
 import type { Health } from '../../combat/damage/health';
 import type { StatusApplication } from '../../combat/damage/types';
 import { DERIVED_DAMAGE_TAG } from '../../combat/damage/types';
@@ -30,18 +31,6 @@ export interface PerkTarget {
   footY: number;
 }
 
-/** Liczniki, które przechodzą między pokojami jednego runu. */
-export interface PerkCarry {
-  key: string;
-  casts: number;
-  spentEnergy: number;
-  sparkKills: number;
-}
-
-export function emptyPerkCarry(key = ''): PerkCarry {
-  return { key, casts: 0, spentEnergy: 0, sparkKills: 0 };
-}
-
 /** Wszystko, czego perki potrzebują od sceny. */
 export interface PerkContext {
   user: EntityId;
@@ -62,7 +51,6 @@ export interface PerkContext {
   userPosition(): Vec3;
   castWall(origin: Vec3, dir: Vec3, max: number): number | null;
   refreshDash(): void;
-  carry?: PerkCarry;
 }
 
 export type DamageDealt = GameEvents['damage_dealt'];
@@ -76,7 +64,7 @@ interface Buff {
 /** Wspólny stan i narzędzia perków jednej sceny. */
 export class PerkRuntime {
   timeS = 0;
-  readonly carry: PerkCarry;
+  readonly carry = emptyPerkCounters();
   private readonly buffs = new Map<PerkId, Buff>();
   private readonly notified = new Map<PerkId, number>();
   private readonly hitGaps = new Map<string, number>();
@@ -85,7 +73,6 @@ export class PerkRuntime {
     readonly ctx: PerkContext,
     private readonly owned: (id: string) => boolean,
   ) {
-    this.carry = ctx.carry ?? emptyPerkCarry();
   }
 
   /** Liczby perka albo `null`, gdy gracz go nie ma. */

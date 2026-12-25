@@ -41,7 +41,7 @@ Zasady wspólne:
 - **Bez pętli i bez podwójnego liczenia.** Obrażenia perków mają tagi `#synergy` i `#perk`, a iskry (`resSplit`, `gunArcRelay`) także `#derived`. Synergie i inne perki nie reagują na takie trafienia, a iskra nie dostaje drugi raz premii procentowych policzonych już w trafieniu źródłowym. Wyjątek: zabójstwo wybuchem duszy liczy się jak każde zabójstwo spellem, ale nie zapala kolejnych wybuchów.
 - **Wybuchy perków** mają promień ze statystyki `explosionRadius` (Odłamki je powiększają), zatrzymują je ściany, a gracz i drużyna są bezpieczni.
 - **Statusy** `brittle` (+20%) i `sundered` (+25%) dokładają się do `marked` i `exposed` tak jak inne statusy obrażeń. Test pilnuje, że liczba w statusie zgadza się z liczbą w opisie perka.
-- **Liczniki** Kataklizmu, Awatara i Arsenału Iskry przechodzą między pokojami jednego runu, ale nie są zapisywane na dysk: po wznowieniu gry liczą od zera.
+- **Liczniki** Kataklizmu, Awatara i Arsenału Iskry przechodzą między pokojami i są zapisane razem z runem (`RunState.perkCounters`) oraz w punkcie kontrolnym misji, więc odświeżenie strony ich nie kasuje. Pokój wczytany od nowa zaczyna z licznikami z chwili wejścia. Naładowany strzał Arsenału także czeka. Stare zapisy nie mają tego pola i liczą od zera.
 
 Szczegóły, których nie ma w opisach:
 

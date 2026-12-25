@@ -1444,6 +1444,7 @@ export class MissionScene implements Scene {
       checkpoint.yawDeg,
       this.snapshot.echoCharge,
     );
+    this.room.restorePerkCounters(this.snapshot.perkCounters);
     if (this.room instanceof FloodMissionRoom)
       this.room.restoreFlood(this.snapshot.floodElapsedS ?? 0);
     if (this.room instanceof UplinkMissionRoom) {
@@ -2094,7 +2095,9 @@ export class MissionScene implements Scene {
       this.snapshot.escort = this.escortRoom.escort.checkpoint();
     this.snapshot.objectives = { ...this.objectives() };
     this.snapshot.checkpointId = id;
-    this.snapshot.echoCharge = this.room?.exportState().echoCharge;
+    const exported = this.room?.exportState();
+    this.snapshot.echoCharge = exported?.echoCharge;
+    this.snapshot.perkCounters = exported?.perkCounters;
     this.snapshot.wipe = structuredClone(this.room?.objectiveModel()?.wipe);
     this.signal(`checkpoint:${id}`);
     if (this.countdown) this.snapshot.countdown = this.countdown.snapshot();
@@ -2470,6 +2473,7 @@ export class MissionScene implements Scene {
       point.yawDeg,
       this.snapshot.echoCharge,
     );
+    this.room!.restorePerkCounters(this.snapshot.perkCounters);
     if (this.room instanceof CiszaRoom) this.room.restore();
     if (this.room instanceof PionRoom)
       this.room.restore(point.position, this.objectives());
@@ -2531,6 +2535,7 @@ export class MissionScene implements Scene {
       else if (this.countdown.config.onExpiry) {
         this.snapshot.checkpointId = this.countdown.config.onExpiry.resetTo;
         delete this.snapshot.echoCharge;
+        delete this.snapshot.perkCounters;
         for (const id of this.level.objectiveOrder)
           this.snapshot.objectives[id] = 'pending';
         this.snapshot.countdown = undefined;
