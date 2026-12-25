@@ -61,7 +61,7 @@ export default function generate() {
     {
       id: 'service-gas',
       kind: 'explosive_barrel',
-      position: vec(-18.5, 0, -10.5),
+      position: vec(-23.4, 0, -10.2),
     },
     {
       id: 'cable-arc',

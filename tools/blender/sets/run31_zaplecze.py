@@ -29,8 +29,13 @@ def run31_desk(r):
     box(r, "swiatlo", 0, .97, .52, 2.5, .025, .04, AMBER)
     for x, c in ((-.7, "mon_b"), (0, "eyes"), (.7, "mon_d")):
         # Monitory patrzą na strażnika (−Z).
-        box(r, "obudowa", x, 1.36, -.05, .56, .36, .05, IVORY, .012)
+        box(r, "obudowa", x, 1.36, -.05, .56, .36, .05, GRAPH, .012)
         screen(r, c, x, 1.36, -.08, .5, .29, pi)
+        # Plecy od strony gościa: szczeliny i znak zamiast gładkiej płyty.
+        box(r, "klapka", x, 1.34, -.018, .34, .2, .018, INK, .006)
+        for y in (1.47, 1.495, 1.52):
+            box(r, "szczelina", x, y, -.022, .4, .01, .008, SAGE)
+        label(r, "logo", x, 1.34, -.007, .3, .15)
         rod(r, "noga", (x, 1.06, -.03), (x, 1.22, -.03), .025, STEEL, 7)
     form(r, "dzwonek", 1.2, .2, [(1.06, .08, .08, 0), (1.09, .08, .08, 0), (1.14, .04, .04, 0), (1.17, .012, .012, 0)], OCHRE, 12)
     form(r, "kubek", -1.25, .1, [(1.06, .045, .045, 0), (1.17, .05, .05, 0)], ROYAL, 10)
