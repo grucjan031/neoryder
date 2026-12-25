@@ -2,7 +2,7 @@
 
 Data wygenerowania (UTC): 2026-12-25. Generator: `npm run balance`.
 
-**Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
+**Bramka: NIEZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: carapace, chimera, executor, ram, sentinelMech. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
 
 ## Założenia
@@ -24,59 +24,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Wróg           | Ostrze paczki (s) | Moc paczki (s) | Strzelec paczki (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | -------------- | ----------------: | -------------: | ------------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| absorber       |             3.083 |          2.100 |               1.917 |       2.100 |            1.468 |         1.000 |              0.913 | TAK          |
-| assaulter      |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| bastion        |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| bladeDancer    |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| blinker        |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| bombDrone      |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
-| bomber         |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| broodMother    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| caller         |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| carapace       |             4.917 |          9.317 |               5.317 |       5.317 |            0.925 |         1.752 |              1.000 | TAK          |
-| chainer        |             3.083 |          2.100 |               1.917 |       2.100 |            1.468 |         1.000 |              0.913 | TAK          |
-| chimera        |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
-| colossus       |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
-| crawler        |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
-| crusher        |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
-| drone          |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
-| engineer       |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| engineerTurret |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| executor       |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
-| flamer         |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| grenadier      |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| gunner         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| hacker         |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
-| heavyGunner    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| helixGuard     |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| helixMedic     |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
-| hunter         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| illusionist    |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| jammer         |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| laserTurret    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| leaper         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| minelayer      |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| monk           |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| mortarman      |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| netter         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| pistolero      |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
-| poisoner       |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
-| ram            |             4.250 |          4.517 |               2.917 |       4.250 |            1.000 |         1.063 |              0.686 | TAK          |
-| rocketeer      |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| rozstrojony    |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| sentinelMech   |             8.750 |         21.317 |              11.017 |      11.017 |            0.794 |         1.935 |              1.000 | TAK          |
-| shade          |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| shieldDrone    |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
-| shielder       |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
-| shotgunner     |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| signaler       |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| sniper         |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
-| spider         |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| spotter        |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| swarmNest      |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| tunnelRat      |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
-| turret         |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| warden         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
+| absorber       |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| assaulter      |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| bastion        |             3.083 |          2.817 |               2.417 |       2.817 |            1.095 |         1.000 |              0.858 | TAK          |
+| bladeDancer    |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| blinker        |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| bombDrone      |             0.917 |          1.217 |               0.917 |       0.917 |            1.000 |         1.327 |              1.000 | TAK          |
+| bomber         |             1.583 |          2.117 |               1.417 |       1.583 |            1.000 |         1.337 |              0.895 | TAK          |
+| broodMother    |             3.083 |          2.817 |               2.417 |       2.817 |            1.095 |         1.000 |              0.858 | TAK          |
+| caller         |             1.583 |          2.117 |               1.417 |       1.583 |            1.000 |         1.337 |              0.895 | TAK          |
+| carapace       |             4.917 |         14.833 |               5.317 |       5.317 |            0.925 |         2.790 |              1.000 | NIE          |
+| chainer        |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| chimera        |             8.250 |         31.633 |              11.017 |      11.017 |            0.749 |         2.871 |              1.000 | NIE          |
+| colossus       |             3.083 |          5.233 |               2.917 |       3.083 |            1.000 |         1.697 |              0.946 | TAK          |
+| crawler        |             0.917 |          1.217 |               0.917 |       0.917 |            1.000 |         1.327 |              1.000 | TAK          |
+| crusher        |             3.083 |          2.817 |               2.917 |       2.917 |            1.057 |         0.966 |              1.000 | TAK          |
+| drone          |             0.917 |          1.217 |               0.917 |       0.917 |            1.000 |         1.327 |              1.000 | TAK          |
+| engineer       |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| engineerTurret |             1.583 |          2.117 |               1.417 |       1.583 |            1.000 |         1.337 |              0.895 | TAK          |
+| executor       |             8.250 |         31.633 |              11.017 |      11.017 |            0.749 |         2.871 |              1.000 | NIE          |
+| flamer         |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| grenadier      |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| gunner         |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| hacker         |             0.917 |          1.217 |               0.917 |       0.917 |            1.000 |         1.327 |              1.000 | TAK          |
+| heavyGunner    |             3.083 |          2.817 |               2.417 |       2.817 |            1.095 |         1.000 |              0.858 | TAK          |
+| helixGuard     |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| helixMedic     |             1.583 |          1.217 |               0.917 |       1.217 |            1.301 |         1.000 |              0.753 | TAK          |
+| hunter         |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| illusionist    |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| jammer         |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| laserTurret    |             3.083 |          2.817 |               2.417 |       2.817 |            1.095 |         1.000 |              0.858 | TAK          |
+| leaper         |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| minelayer      |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| monk           |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| mortarman      |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| netter         |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| pistolero      |             1.583 |          1.217 |               0.917 |       1.217 |            1.301 |         1.000 |              0.753 | TAK          |
+| poisoner       |             1.583 |          1.217 |               0.917 |       1.217 |            1.301 |         1.000 |              0.753 | TAK          |
+| ram            |             4.250 |         10.033 |               2.917 |       4.250 |            1.000 |         2.361 |              0.686 | NIE          |
+| rocketeer      |             3.083 |          2.817 |               2.417 |       2.817 |            1.095 |         1.000 |              0.858 | TAK          |
+| rozstrojony    |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| sentinelMech   |             8.750 |         31.633 |              11.017 |      11.017 |            0.794 |         2.871 |              1.000 | NIE          |
+| shade          |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| shieldDrone    |             1.583 |          1.217 |               0.917 |       1.217 |            1.301 |         1.000 |              0.753 | TAK          |
+| shielder       |             3.083 |          5.233 |               2.917 |       3.083 |            1.000 |         1.697 |              0.946 | TAK          |
+| shotgunner     |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| signaler       |             1.583 |          2.117 |               1.417 |       1.583 |            1.000 |         1.337 |              0.895 | TAK          |
+| sniper         |             1.583 |          1.217 |               1.417 |       1.417 |            1.118 |         0.859 |              1.000 | TAK          |
+| spider         |             3.083 |          2.817 |               1.917 |       2.817 |            1.095 |         1.000 |              0.680 | TAK          |
+| spotter        |             1.583 |          2.117 |               1.417 |       1.583 |            1.000 |         1.337 |              0.895 | TAK          |
+| swarmNest      |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
+| tunnelRat      |             1.583 |          1.217 |               0.917 |       1.217 |            1.301 |         1.000 |              0.753 | TAK          |
+| turret         |             3.083 |          2.817 |               2.417 |       2.817 |            1.095 |         1.000 |              0.858 | TAK          |
+| warden         |             2.083 |          2.117 |               1.417 |       2.083 |            1.000 |         1.016 |              0.680 | TAK          |
 
 | Wróg           | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | -------------- | ----------------- | -------------------------- | ------------ |
@@ -85,7 +85,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bastion        | plasmaBlade:combo | chain → push               | rifle        |
 | bladeDancer    | plasmaBlade:combo | chain → push               | rifle        |
 | blinker        | plasmaBlade:combo | chain → push               | rifle        |
-| bombDrone      | plasmaBlade:combo | chain → push               | rifle        |
+| bombDrone      | plasmaBlade:combo | push → chain               | rifle        |
 | bomber         | plasmaBlade:combo | chain → push               | rifle        |
 | broodMother    | plasmaBlade:combo | chain → push               | rifle        |
 | caller         | plasmaBlade:combo | chain → push               | rifle        |
@@ -93,19 +93,19 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | chainer        | plasmaBlade:combo | chain → push               | rifle        |
 | chimera        | plasmaBlade:combo | chain → push               | scatter      |
 | colossus       | plasmaBlade:combo | chain → push               | rifle        |
-| crawler        | plasmaBlade:combo | chain → push               | rifle        |
+| crawler        | plasmaBlade:combo | push → chain               | rifle        |
 | crusher        | plasmaBlade:combo | chain → push               | rifle        |
-| drone          | plasmaBlade:combo | chain → push               | rifle        |
+| drone          | plasmaBlade:combo | push → chain               | rifle        |
 | engineer       | plasmaBlade:combo | chain → push               | rifle        |
 | engineerTurret | plasmaBlade:combo | chain → push               | rifle        |
 | executor       | plasmaBlade:combo | chain → push               | scatter      |
 | flamer         | plasmaBlade:combo | chain → push               | rifle        |
 | grenadier      | plasmaBlade:combo | chain → push               | rifle        |
 | gunner         | plasmaBlade:combo | chain → push               | rifle        |
-| hacker         | plasmaBlade:combo | chain → push               | rifle        |
+| hacker         | plasmaBlade:combo | push → chain               | rifle        |
 | heavyGunner    | plasmaBlade:combo | chain → push               | rifle        |
 | helixGuard     | plasmaBlade:combo | chain → push               | rifle        |
-| helixMedic     | plasmaBlade:combo | chain → push               | rifle        |
+| helixMedic     | plasmaBlade:combo | push → chain               | rifle        |
 | hunter         | plasmaBlade:combo | chain → push               | rifle        |
 | illusionist    | plasmaBlade:combo | chain → push               | rifle        |
 | jammer         | plasmaBlade:combo | chain → push               | rifle        |
@@ -115,22 +115,22 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | monk           | plasmaBlade:combo | chain → push               | rifle        |
 | mortarman      | plasmaBlade:combo | chain → push               | rifle        |
 | netter         | plasmaBlade:combo | chain → push               | rifle        |
-| pistolero      | plasmaBlade:combo | chain → push               | rifle        |
-| poisoner       | plasmaBlade:combo | chain → push               | rifle        |
+| pistolero      | plasmaBlade:combo | push → chain               | rifle        |
+| poisoner       | plasmaBlade:combo | push → chain               | rifle        |
 | ram            | plasmaBlade:combo | chain → push               | rifle        |
 | rocketeer      | plasmaBlade:combo | chain → push               | rifle        |
 | rozstrojony    | plasmaBlade:combo | chain → push               | rifle        |
 | sentinelMech   | plasmaBlade:combo | chain → push               | scatter      |
 | shade          | plasmaBlade:combo | chain → push               | rifle        |
-| shieldDrone    | plasmaBlade:combo | chain → push               | rifle        |
+| shieldDrone    | plasmaBlade:combo | push → chain               | rifle        |
 | shielder       | plasmaBlade:combo | chain → push               | rifle        |
 | shotgunner     | plasmaBlade:combo | chain → push               | rifle        |
 | signaler       | plasmaBlade:combo | chain → push               | rifle        |
-| sniper         | plasmaBlade:combo | chain → push               | rifle        |
+| sniper         | plasmaBlade:combo | push → chain               | rifle        |
 | spider         | plasmaBlade:combo | chain → push               | rifle        |
 | spotter        | plasmaBlade:combo | chain → push               | rifle        |
 | swarmNest      | plasmaBlade:combo | chain → push               | rifle        |
-| tunnelRat      | plasmaBlade:combo | chain → push               | rifle        |
+| tunnelRat      | plasmaBlade:combo | push → chain               | rifle        |
 | turret         | plasmaBlade:combo | chain → push               | rifle        |
 | warden         | plasmaBlade:combo | chain → push               | rifle        |
 
@@ -147,16 +147,16 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | broodMother    |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | caller         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| carapace       |          0.917 |       0.433 |            0.683 |       0.683 |            1.341 |         0.634 |              1.000 | TAK          |
+| carapace       |          0.917 |       0.617 |            0.683 |       0.683 |            1.341 |         0.902 |              1.000 | TAK          |
 | chainer        |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
-| chimera        |          1.583 |       0.617 |            1.317 |       1.317 |            1.203 |         0.468 |              1.000 | NIE          |
+| chimera        |          1.583 |       1.217 |            1.317 |       1.317 |            1.203 |         0.924 |              1.000 | TAK          |
 | colossus       |          0.417 |       0.017 |            0.517 |       0.417 |            1.000 |         0.040 |              1.240 | NIE          |
 | crawler        |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | crusher        |          0.417 |       0.017 |            0.517 |       0.417 |            1.000 |         0.040 |              1.240 | NIE          |
 | drone          |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | engineer       |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | engineerTurret |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| executor       |          1.583 |       0.617 |            1.317 |       1.317 |            1.203 |         0.468 |              1.000 | NIE          |
+| executor       |          1.583 |       1.217 |            1.317 |       1.317 |            1.203 |         0.924 |              1.000 | TAK          |
 | flamer         |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | grenadier      |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | gunner         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
@@ -175,10 +175,10 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | pistolero      |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | poisoner       |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| ram            |          0.667 |       0.017 |            0.517 |       0.517 |            1.290 |         0.032 |              1.000 | NIE          |
+| ram            |          0.667 |       0.617 |            0.517 |       0.617 |            1.081 |         1.000 |              0.838 | TAK          |
 | rocketeer      |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | rozstrojony    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| sentinelMech   |          1.583 |       0.617 |            1.317 |       1.317 |            1.203 |         0.468 |              1.000 | NIE          |
+| sentinelMech   |          1.583 |       1.217 |            1.317 |       1.317 |            1.203 |         0.924 |              1.000 | TAK          |
 | shade          |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | shieldDrone    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | shielder       |          0.417 |       0.017 |            0.517 |       0.417 |            1.000 |         0.040 |              1.240 | NIE          |
@@ -276,7 +276,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | ACR-X (acrX)                             | gunner         |   0.217 |    207.692 |             1.417 |           158.824 |
 | ACR-X (acrX)                             | hacker         |   0.117 |    205.714 |             0.917 |           130.909 |
 | ACR-X (acrX)                             | heavyGunner    |   0.417 |    192.000 |             2.417 |           165.517 |
-| ACR-X (acrX)                             | helixGuard     |   0.417 |    172.800 |             2.417 |           148.966 |
+| ACR-X (acrX)                             | helixGuard     |   0.317 |    208.421 |             1.917 |           172.174 |
 | ACR-X (acrX)                             | helixMedic     |   0.117 |    274.286 |             0.917 |           174.545 |
 | ACR-X (acrX)                             | hunter         |   0.217 |    221.538 |             1.417 |           169.412 |
 | ACR-X (acrX)                             | illusionist    |   0.317 |    173.684 |             1.917 |           143.478 |
@@ -329,7 +329,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AK-94 (ak94)                             | gunner         |   0.217 |    207.692 |             1.417 |           158.824 |
 | AK-94 (ak94)                             | hacker         |   0.117 |    205.714 |             0.917 |           130.909 |
 | AK-94 (ak94)                             | heavyGunner    |   0.417 |    192.000 |             2.417 |           165.517 |
-| AK-94 (ak94)                             | helixGuard     |   0.317 |    227.368 |             1.917 |           187.826 |
+| AK-94 (ak94)                             | helixGuard     |   0.317 |    208.421 |             1.917 |           172.174 |
 | AK-94 (ak94)                             | helixMedic     |   0.117 |    274.286 |             0.917 |           174.545 |
 | AK-94 (ak94)                             | hunter         |   0.217 |    221.538 |             1.417 |           169.412 |
 | AK-94 (ak94)                             | illusionist    |   0.217 |    253.846 |             1.417 |           194.118 |
@@ -382,7 +382,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AR-19 (ar19)                             | gunner         |   0.183 |    245.455 |             1.183 |           190.141 |
 | AR-19 (ar19)                             | hacker         |   0.100 |    240.000 |             0.767 |           156.522 |
 | AR-19 (ar19)                             | heavyGunner    |   0.433 |    184.615 |             2.433 |           164.384 |
-| AR-19 (ar19)                             | helixGuard     |   0.350 |    205.714 |             2.017 |           178.512 |
+| AR-19 (ar19)                             | helixGuard     |   0.350 |    188.571 |             2.017 |           163.636 |
 | AR-19 (ar19)                             | helixMedic     |   0.183 |    174.545 |             1.183 |           135.211 |
 | AR-19 (ar19)                             | hunter         |   0.267 |    180.000 |             1.600 |           150.000 |
 | AR-19 (ar19)                             | illusionist    |   0.267 |    206.250 |             1.600 |           171.875 |
@@ -435,7 +435,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Łukomiot (arcCaster)                     | gunner         |   0.267 |    168.750 |             6.017 |            37.396 |
 | Łukomiot (arcCaster)                     | hacker         |   0.017 |   1440.000 |             2.267 |            52.941 |
 | Łukomiot (arcCaster)                     | heavyGunner    |   0.767 |    104.348 |            14.767 |            27.088 |
-| Łukomiot (arcCaster)                     | helixGuard     |   0.517 |    139.355 |            11.017 |            32.678 |
+| Łukomiot (arcCaster)                     | helixGuard     |   0.517 |    127.742 |            11.017 |            29.955 |
 | Łukomiot (arcCaster)                     | helixMedic     |   0.267 |    120.000 |             6.017 |            26.593 |
 | Łukomiot (arcCaster)                     | hunter         |   0.267 |    180.000 |             6.017 |            39.889 |
 | Łukomiot (arcCaster)                     | illusionist    |   0.517 |    106.452 |            11.017 |            24.962 |
@@ -488,7 +488,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AUG-A9 (augA9)                           | gunner         |   0.183 |    245.455 |             1.183 |           190.141 |
 | AUG-A9 (augA9)                           | hacker         |   0.100 |    240.000 |             0.767 |           156.522 |
 | AUG-A9 (augA9)                           | heavyGunner    |   0.433 |    184.615 |             2.433 |           164.384 |
-| AUG-A9 (augA9)                           | helixGuard     |   0.350 |    205.714 |             2.017 |           178.512 |
+| AUG-A9 (augA9)                           | helixGuard     |   0.350 |    188.571 |             2.017 |           163.636 |
 | AUG-A9 (augA9)                           | helixMedic     |   0.183 |    174.545 |             1.183 |           135.211 |
 | AUG-A9 (augA9)                           | hunter         |   0.267 |    180.000 |             1.600 |           150.000 |
 | AUG-A9 (augA9)                           | illusionist    |   0.267 |    206.250 |             1.600 |           171.875 |
@@ -541,7 +541,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Laser ciągły (beam)                      | gunner         |   1.200 |     37.500 |            15.283 |            14.722 |
 | Laser ciągły (beam)                      | hacker         |   0.600 |     40.000 |             6.083 |            19.726 |
 | Laser ciągły (beam)                      | heavyGunner    |   3.533 |     22.642 |            27.033 |            14.797 |
-| Laser ciągły (beam)                      | helixGuard     |   3.333 |     21.600 |            24.483 |            14.704 |
+| Laser ciągły (beam)                      | helixGuard     |   3.233 |     20.412 |            22.433 |            14.710 |
 | Laser ciągły (beam)                      | helixMedic     |   0.800 |     40.000 |            10.183 |            15.712 |
 | Laser ciągły (beam)                      | hunter         |   1.200 |     40.000 |            15.283 |            15.703 |
 | Laser ciągły (beam)                      | illusionist    |   1.400 |     39.286 |            17.833 |            15.421 |
@@ -594,7 +594,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | gunner         |   0.183 |    245.455 |             1.517 |           148.352 |
 | Blaster (blaster)                        | hacker         |   0.017 |   1440.000 |             0.683 |           175.610 |
 | Blaster (blaster)                        | heavyGunner    |   0.517 |    154.839 |             5.850 |            68.376 |
-| Blaster (blaster)                        | helixGuard     |   0.350 |    205.714 |             3.683 |            97.738 |
+| Blaster (blaster)                        | helixGuard     |   0.350 |    188.571 |             3.683 |            89.593 |
 | Blaster (blaster)                        | helixMedic     |   0.183 |    174.545 |             1.517 |           105.495 |
 | Blaster (blaster)                        | hunter         |   0.183 |    261.818 |             1.517 |           158.242 |
 | Blaster (blaster)                        | illusionist    |   0.350 |    157.143 |             3.683 |            74.661 |
@@ -647,7 +647,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granatnik kasetowy (clusterLauncher)     | gunner         |   0.017 |   2700.000 |             5.017 |            44.850 |
 | Granatnik kasetowy (clusterLauncher)     | hacker         |   0.017 |   1440.000 |             2.550 |            47.059 |
 | Granatnik kasetowy (clusterLauncher)     | heavyGunner    |   0.517 |    154.839 |             6.767 |            59.113 |
-| Granatnik kasetowy (clusterLauncher)     | helixGuard     |   0.517 |    139.355 |             5.650 |            63.717 |
+| Granatnik kasetowy (clusterLauncher)     | helixGuard     |   0.517 |    127.742 |             5.650 |            58.407 |
 | Granatnik kasetowy (clusterLauncher)     | helixMedic     |   0.017 |   1920.000 |             3.783 |            42.291 |
 | Granatnik kasetowy (clusterLauncher)     | hunter         |   0.400 |    120.000 |             5.033 |            47.682 |
 | Granatnik kasetowy (clusterLauncher)     | illusionist    |   0.400 |    137.500 |             5.033 |            54.636 |
@@ -700,7 +700,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Kusza magnetyczna (crossbow)             | gunner         |   0.017 |   2700.000 |             4.483 |            50.186 |
 | Kusza magnetyczna (crossbow)             | hacker         |   0.017 |   1440.000 |             4.483 |            26.766 |
 | Kusza magnetyczna (crossbow)             | heavyGunner    |   0.017 |   4800.000 |             4.483 |            89.219 |
-| Kusza magnetyczna (crossbow)             | helixGuard     |   0.017 |   4320.000 |             4.483 |            80.297 |
+| Kusza magnetyczna (crossbow)             | helixGuard     |   0.017 |   3960.000 |             4.483 |            73.606 |
 | Kusza magnetyczna (crossbow)             | helixMedic     |   0.017 |   1920.000 |             4.483 |            35.688 |
 | Kusza magnetyczna (crossbow)             | hunter         |   0.017 |   2880.000 |             4.483 |            53.532 |
 | Kusza magnetyczna (crossbow)             | illusionist    |   0.017 |   3300.000 |             4.483 |            61.338 |
@@ -753,7 +753,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granat EMP (emp)                         | gunner         |   3.767 |     11.947 |            27.767 |             8.103 |
 | Granat EMP (emp)                         | hacker         |   1.267 |     18.947 |            12.767 |             9.399 |
 | Granat EMP (emp)                         | heavyGunner    |   8.267 |      9.677 |            50.267 |             7.958 |
-| Granat EMP (emp)                         | helixGuard     |   6.767 |     10.640 |            42.767 |             8.418 |
+| Granat EMP (emp)                         | helixGuard     |   6.767 |      9.754 |            42.767 |             7.716 |
 | Granat EMP (emp)                         | helixMedic     |   2.517 |     12.715 |            20.267 |             7.895 |
 | Granat EMP (emp)                         | hunter         |   3.767 |     12.743 |            27.767 |             8.643 |
 | Granat EMP (emp)                         | illusionist    |   5.267 |     10.443 |            35.267 |             7.798 |
@@ -806,7 +806,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | FAMAS-F3 (famasF3)                       | gunner         |   0.150 |    300.000 |             0.950 |           236.842 |
 | FAMAS-F3 (famasF3)                       | hacker         |   0.083 |    288.000 |             0.617 |           194.595 |
 | FAMAS-F3 (famasF3)                       | heavyGunner    |   0.217 |    369.231 |             1.283 |           311.688 |
-| FAMAS-F3 (famasF3)                       | helixGuard     |   0.217 |    332.308 |             1.283 |           280.519 |
+| FAMAS-F3 (famasF3)                       | helixGuard     |   0.217 |    304.615 |             1.283 |           257.143 |
 | FAMAS-F3 (famasF3)                       | helixMedic     |   0.083 |    384.000 |             0.617 |           259.459 |
 | FAMAS-F3 (famasF3)                       | hunter         |   0.150 |    320.000 |             0.950 |           252.632 |
 | FAMAS-F3 (famasF3)                       | illusionist    |   0.150 |    366.667 |             0.950 |           289.474 |
@@ -859,7 +859,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M260 (m260)                              | gunner         |   0.267 |    168.750 |             1.600 |           140.625 |
 | M260 (m260)                              | hacker         |   0.100 |    240.000 |             0.767 |           156.522 |
 | M260 (m260)                              | heavyGunner    |   0.433 |    184.615 |             2.433 |           164.384 |
-| M260 (m260)                              | helixGuard     |   0.433 |    166.154 |             2.433 |           147.945 |
+| M260 (m260)                              | helixGuard     |   0.350 |    188.571 |             2.017 |           163.636 |
 | M260 (m260)                              | helixMedic     |   0.183 |    174.545 |             1.183 |           135.211 |
 | M260 (m260)                              | hunter         |   0.267 |    180.000 |             1.600 |           150.000 |
 | M260 (m260)                              | illusionist    |   0.267 |    206.250 |             1.600 |           171.875 |
@@ -912,7 +912,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | gunner         |   0.267 |    168.750 |             2.267 |            99.265 |
 | Pistolet (pistol)                        | hacker         |   0.017 |   1440.000 |             1.017 |           118.033 |
 | Pistolet (pistol)                        | heavyGunner    |   0.517 |    154.839 |             4.767 |            83.916 |
-| Pistolet (pistol)                        | helixGuard     |   0.517 |    139.355 |             4.767 |            75.524 |
+| Pistolet (pistol)                        | helixGuard     |   0.517 |    127.742 |             4.767 |            69.231 |
 | Pistolet (pistol)                        | helixMedic     |   0.017 |   1920.000 |             1.017 |           157.377 |
 | Pistolet (pistol)                        | hunter         |   0.267 |    180.000 |             2.267 |           105.882 |
 | Pistolet (pistol)                        | illusionist    |   0.267 |    206.250 |             2.267 |           121.324 |
@@ -965,7 +965,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | QBZ-195 (qbz195)                         | gunner         |   0.217 |    207.692 |             1.283 |           175.325 |
 | QBZ-195 (qbz195)                         | hacker         |   0.083 |    288.000 |             0.617 |           194.595 |
 | QBZ-195 (qbz195)                         | heavyGunner    |   0.350 |    228.571 |             1.950 |           205.128 |
-| QBZ-195 (qbz195)                         | helixGuard     |   0.350 |    205.714 |             1.950 |           184.615 |
+| QBZ-195 (qbz195)                         | helixGuard     |   0.283 |    232.941 |             1.617 |           204.124 |
 | QBZ-195 (qbz195)                         | helixMedic     |   0.150 |    213.333 |             0.950 |           168.421 |
 | QBZ-195 (qbz195)                         | hunter         |   0.217 |    221.538 |             1.283 |           187.013 |
 | QBZ-195 (qbz195)                         | illusionist    |   0.217 |    253.846 |             1.283 |           214.286 |
@@ -1018,7 +1018,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rewolwer (revolver)                      | gunner         |   0.017 |   2700.000 |             2.150 |           104.651 |
 | Rewolwer (revolver)                      | hacker         |   0.017 |   1440.000 |             2.150 |            55.814 |
 | Rewolwer (revolver)                      | heavyGunner    |   0.017 |   4800.000 |             2.150 |           186.047 |
-| Rewolwer (revolver)                      | helixGuard     |   0.017 |   4320.000 |             2.150 |           167.442 |
+| Rewolwer (revolver)                      | helixGuard     |   0.017 |   3960.000 |             2.150 |           153.488 |
 | Rewolwer (revolver)                      | helixMedic     |   0.017 |   1920.000 |             2.150 |            74.419 |
 | Rewolwer (revolver)                      | hunter         |   0.017 |   2880.000 |             2.150 |           111.628 |
 | Rewolwer (revolver)                      | illusionist    |   0.017 |   3300.000 |             2.150 |           127.907 |
@@ -1071,7 +1071,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M417N (rifle)                            | gunner         |   0.217 |    207.692 |             1.417 |           158.824 |
 | M417N (rifle)                            | hacker         |   0.117 |    205.714 |             0.917 |           130.909 |
 | M417N (rifle)                            | heavyGunner    |   0.417 |    192.000 |             2.417 |           165.517 |
-| M417N (rifle)                            | helixGuard     |   0.417 |    172.800 |             2.417 |           148.966 |
+| M417N (rifle)                            | helixGuard     |   0.317 |    208.421 |             1.917 |           172.174 |
 | M417N (rifle)                            | helixMedic     |   0.117 |    274.286 |             0.917 |           174.545 |
 | M417N (rifle)                            | hunter         |   0.217 |    221.538 |             1.417 |           169.412 |
 | M417N (rifle)                            | illusionist    |   0.317 |    173.684 |             1.917 |           143.478 |
@@ -1124,7 +1124,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SCAR-X (scarX)                           | gunner         |   0.150 |    300.000 |             1.217 |           184.932 |
 | SCAR-X (scarX)                           | hacker         |   0.017 |   1440.000 |             0.550 |           218.182 |
 | SCAR-X (scarX)                           | heavyGunner    |   0.417 |    192.000 |             2.550 |           156.863 |
-| SCAR-X (scarX)                           | helixGuard     |   0.283 |    254.118 |             1.883 |           191.150 |
+| SCAR-X (scarX)                           | helixGuard     |   0.283 |    232.941 |             1.883 |           175.221 |
 | SCAR-X (scarX)                           | helixMedic     |   0.150 |    213.333 |             1.217 |           131.507 |
 | SCAR-X (scarX)                           | hunter         |   0.150 |    320.000 |             1.217 |           197.260 |
 | SCAR-X (scarX)                           | illusionist    |   0.283 |    194.118 |             1.883 |           146.018 |
@@ -1177,7 +1177,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rozpraszacz (scatter)                    | gunner         |   0.017 |   2700.000 |             2.683 |            83.851 |
 | Rozpraszacz (scatter)                    | hacker         |   0.017 |   1440.000 |             2.683 |            44.720 |
 | Rozpraszacz (scatter)                    | heavyGunner    |   0.017 |   4800.000 |             2.683 |           149.068 |
-| Rozpraszacz (scatter)                    | helixGuard     |   0.017 |   4320.000 |             2.683 |           134.161 |
+| Rozpraszacz (scatter)                    | helixGuard     |   0.017 |   3960.000 |             2.683 |           122.981 |
 | Rozpraszacz (scatter)                    | helixMedic     |   0.017 |   1920.000 |             2.683 |            59.627 |
 | Rozpraszacz (scatter)                    | hunter         |   0.017 |   2880.000 |             2.683 |            89.441 |
 | Rozpraszacz (scatter)                    | illusionist    |   0.017 |   3300.000 |             2.683 |           102.484 |
@@ -1230,7 +1230,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet maszynowy (smg)                 | gunner         |   0.350 |    128.571 |             3.383 |            66.502 |
 | Pistolet maszynowy (smg)                 | hacker         |   0.150 |    160.000 |             0.950 |           126.316 |
 | Pistolet maszynowy (smg)                 | heavyGunner    |   0.617 |    129.730 |             7.583 |            52.747 |
-| Pistolet maszynowy (smg)                 | helixGuard     |   0.550 |    130.909 |             7.250 |            49.655 |
+| Pistolet maszynowy (smg)                 | helixGuard     |   0.550 |    120.000 |             7.250 |            45.517 |
 | Pistolet maszynowy (smg)                 | helixMedic     |   0.217 |    147.692 |             2.717 |            58.896 |
 | Pistolet maszynowy (smg)                 | hunter         |   0.350 |    137.143 |             3.383 |            70.936 |
 | Pistolet maszynowy (smg)                 | illusionist    |   0.417 |    132.000 |             5.150 |            53.398 |
@@ -1283,7 +1283,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Snajperka (sniper)                       | gunner         |   0.017 |   2700.000 |             5.017 |            44.850 |
 | Snajperka (sniper)                       | hacker         |   0.017 |   1440.000 |             5.017 |            23.920 |
 | Snajperka (sniper)                       | heavyGunner    |   0.017 |   4800.000 |             5.017 |            79.734 |
-| Snajperka (sniper)                       | helixGuard     |   0.017 |   4320.000 |             5.017 |            71.761 |
+| Snajperka (sniper)                       | helixGuard     |   0.017 |   3960.000 |             5.017 |            65.781 |
 | Snajperka (sniper)                       | helixMedic     |   0.017 |   1920.000 |             5.017 |            31.894 |
 | Snajperka (sniper)                       | hunter         |   0.017 |   2880.000 |             5.017 |            47.841 |
 | Snajperka (sniper)                       | illusionist    |   0.017 |   3300.000 |             5.017 |            54.817 |
@@ -1336,7 +1336,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SVD-30 (svd30)                           | gunner         |   0.017 |   2700.000 |             1.150 |           195.652 |
 | SVD-30 (svd30)                           | hacker         |   0.017 |   1440.000 |             1.150 |           104.348 |
 | SVD-30 (svd30)                           | heavyGunner    |   0.300 |    266.667 |             2.567 |           155.844 |
-| SVD-30 (svd30)                           | helixGuard     |   0.300 |    240.000 |             2.567 |           140.260 |
+| SVD-30 (svd30)                           | helixGuard     |   0.300 |    220.000 |             2.567 |           128.571 |
 | SVD-30 (svd30)                           | helixMedic     |   0.017 |   1920.000 |             1.150 |           139.130 |
 | SVD-30 (svd30)                           | hunter         |   0.017 |   2880.000 |             1.150 |           208.696 |
 | SVD-30 (svd30)                           | illusionist    |   0.300 |    183.333 |             2.567 |           107.143 |
@@ -1365,59 +1365,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SVD-30 (svd30)                           | tunnelRat      |   0.017 |   1560.000 |             1.150 |           113.043 |
 | SVD-30 (svd30)                           | turret         |   0.300 |    233.333 |             2.567 |           136.364 |
 | SVD-30 (svd30)                           | warden         |   0.017 |   2700.000 |             1.150 |           195.652 |
-| Błyskawica (chain)                       | absorber       |   0.433 |    147.692 |             3.767 |            84.956 |
-| Błyskawica (chain)                       | assaulter      |   0.017 |   3600.000 |             1.683 |           178.218 |
-| Błyskawica (chain)                       | bastion        |   0.433 |    161.538 |             3.767 |            92.920 |
-| Błyskawica (chain)                       | bladeDancer    |   0.017 |   2520.000 |             1.683 |           124.752 |
-| Błyskawica (chain)                       | blinker        |   0.017 |   2520.000 |             1.683 |           124.752 |
-| Błyskawica (chain)                       | bombDrone      |   0.017 |   1200.000 |             1.683 |            59.406 |
-| Błyskawica (chain)                       | bomber         |   0.017 |   2400.000 |             1.683 |           118.812 |
-| Błyskawica (chain)                       | broodMother    |   0.433 |    184.615 |             3.767 |           106.195 |
-| Błyskawica (chain)                       | caller         |   0.017 |   2400.000 |             1.683 |           118.812 |
-| Błyskawica (chain)                       | carapace       |   0.433 |    276.923 |             3.767 |           159.292 |
-| Błyskawica (chain)                       | chainer        |   0.433 |    143.077 |             3.767 |            82.301 |
-| Błyskawica (chain)                       | chimera        |   0.850 |    258.824 |            15.783 |            69.694 |
-| Błyskawica (chain)                       | colossus       |   0.433 |    207.692 |             3.767 |           119.469 |
-| Błyskawica (chain)                       | crawler        |   0.017 |   1080.000 |             1.683 |            53.465 |
-| Błyskawica (chain)                       | crusher        |   0.433 |    196.154 |             3.767 |           112.832 |
-| Błyskawica (chain)                       | drone          |   0.017 |   1080.000 |             1.683 |            53.465 |
-| Błyskawica (chain)                       | engineer       |   0.017 |   3300.000 |             1.683 |           163.366 |
-| Błyskawica (chain)                       | engineerTurret |   0.017 |   2400.000 |             1.683 |           118.812 |
-| Błyskawica (chain)                       | executor       |   0.850 |    258.824 |            15.783 |            69.694 |
-| Błyskawica (chain)                       | flamer         |   0.017 |   3600.000 |             1.683 |           178.218 |
-| Błyskawica (chain)                       | grenadier      |   0.017 |   3300.000 |             1.683 |           163.366 |
-| Błyskawica (chain)                       | gunner         |   0.017 |   2700.000 |             1.683 |           133.663 |
-| Błyskawica (chain)                       | hacker         |   0.017 |   1440.000 |             1.683 |            71.287 |
-| Błyskawica (chain)                       | heavyGunner    |   0.433 |    184.615 |             3.767 |           106.195 |
-| Błyskawica (chain)                       | helixGuard     |   0.433 |    166.154 |             3.767 |            95.575 |
-| Błyskawica (chain)                       | helixMedic     |   0.017 |   1920.000 |             1.683 |            95.050 |
-| Błyskawica (chain)                       | hunter         |   0.017 |   2880.000 |             1.683 |           142.574 |
-| Błyskawica (chain)                       | illusionist    |   0.017 |   3300.000 |             1.683 |           163.366 |
-| Błyskawica (chain)                       | jammer         |   0.017 |   3300.000 |             1.683 |           163.366 |
-| Błyskawica (chain)                       | laserTurret    |   0.433 |    184.615 |             3.767 |           106.195 |
-| Błyskawica (chain)                       | leaper         |   0.017 |   2640.000 |             1.683 |           130.693 |
-| Błyskawica (chain)                       | minelayer      |   0.017 |   2520.000 |             1.683 |           124.752 |
-| Błyskawica (chain)                       | monk           |   0.017 |   2760.000 |             1.683 |           136.634 |
-| Błyskawica (chain)                       | mortarman      |   0.017 |   3000.000 |             1.683 |           148.515 |
-| Błyskawica (chain)                       | netter         |   0.017 |   2880.000 |             1.683 |           142.574 |
-| Błyskawica (chain)                       | pistolero      |   0.017 |   1800.000 |             1.683 |            89.109 |
-| Błyskawica (chain)                       | poisoner       |   0.017 |   1920.000 |             1.683 |            95.050 |
-| Błyskawica (chain)                       | ram            |   0.433 |    230.769 |             3.767 |           132.743 |
-| Błyskawica (chain)                       | rocketeer      |   0.433 |    161.538 |             3.767 |            92.920 |
-| Błyskawica (chain)                       | rozstrojony    |   0.017 |   2700.000 |             1.683 |           133.663 |
-| Błyskawica (chain)                       | sentinelMech   |   0.850 |    264.706 |            15.783 |            71.278 |
-| Błyskawica (chain)                       | shade          |   0.017 |   3000.000 |             1.683 |           148.515 |
-| Błyskawica (chain)                       | shieldDrone    |   0.017 |   1800.000 |             1.683 |            89.109 |
-| Błyskawica (chain)                       | shielder       |   0.433 |    207.692 |             3.767 |           119.469 |
-| Błyskawica (chain)                       | shotgunner     |   0.017 |   3120.000 |             1.683 |           154.455 |
-| Błyskawica (chain)                       | signaler       |   0.017 |   2400.000 |             1.683 |           118.812 |
-| Błyskawica (chain)                       | sniper         |   0.017 |   2100.000 |             1.683 |           103.960 |
-| Błyskawica (chain)                       | spider         |   0.017 |   3300.000 |             1.683 |           163.366 |
-| Błyskawica (chain)                       | spotter        |   0.017 |   2280.000 |             1.683 |           112.871 |
-| Błyskawica (chain)                       | swarmNest      |   0.017 |   2520.000 |             1.683 |           124.752 |
-| Błyskawica (chain)                       | tunnelRat      |   0.017 |   1560.000 |             1.683 |            77.228 |
-| Błyskawica (chain)                       | turret         |   0.433 |    161.538 |             3.767 |            92.920 |
-| Błyskawica (chain)                       | warden         |   0.017 |   2700.000 |             1.683 |           133.663 |
+| Błyskawica (chain)                       | absorber       |   0.717 |     89.302 |             6.317 |            50.660 |
+| Błyskawica (chain)                       | assaulter      |   0.717 |     83.721 |             6.317 |            47.493 |
+| Błyskawica (chain)                       | bastion        |   0.717 |     97.674 |             6.317 |            55.409 |
+| Błyskawica (chain)                       | bladeDancer    |   0.017 |   2520.000 |             2.817 |            74.556 |
+| Błyskawica (chain)                       | blinker        |   0.017 |   2520.000 |             2.817 |            74.556 |
+| Błyskawica (chain)                       | bombDrone      |   0.017 |   1200.000 |             2.817 |            35.503 |
+| Błyskawica (chain)                       | bomber         |   0.017 |   2400.000 |             2.817 |            71.006 |
+| Błyskawica (chain)                       | broodMother    |   0.717 |    111.628 |             6.317 |            63.325 |
+| Błyskawica (chain)                       | caller         |   0.017 |   2400.000 |             2.817 |            71.006 |
+| Błyskawica (chain)                       | carapace       |   1.417 |     84.706 |            18.333 |            32.727 |
+| Błyskawica (chain)                       | chainer        |   0.717 |     86.512 |             6.317 |            49.077 |
+| Błyskawica (chain)                       | chimera        |   2.117 |    103.937 |            30.333 |            36.264 |
+| Błyskawica (chain)                       | colossus       |   0.717 |    125.581 |             6.317 |            71.240 |
+| Błyskawica (chain)                       | crawler        |   0.017 |   1080.000 |             2.817 |            31.953 |
+| Błyskawica (chain)                       | crusher        |   0.717 |    118.605 |             6.317 |            67.282 |
+| Błyskawica (chain)                       | drone          |   0.017 |   1080.000 |             2.817 |            31.953 |
+| Błyskawica (chain)                       | engineer       |   0.717 |     76.744 |             6.317 |            43.536 |
+| Błyskawica (chain)                       | engineerTurret |   0.017 |   2400.000 |             2.817 |            71.006 |
+| Błyskawica (chain)                       | executor       |   2.117 |    103.937 |            30.333 |            36.264 |
+| Błyskawica (chain)                       | flamer         |   0.717 |     83.721 |             6.317 |            47.493 |
+| Błyskawica (chain)                       | grenadier      |   0.717 |     76.744 |             6.317 |            43.536 |
+| Błyskawica (chain)                       | gunner         |   0.017 |   2700.000 |             2.817 |            79.882 |
+| Błyskawica (chain)                       | hacker         |   0.017 |   1440.000 |             2.817 |            42.604 |
+| Błyskawica (chain)                       | heavyGunner    |   0.717 |    111.628 |             6.317 |            63.325 |
+| Błyskawica (chain)                       | helixGuard     |   0.717 |     92.093 |             6.317 |            52.243 |
+| Błyskawica (chain)                       | helixMedic     |   0.017 |   1920.000 |             2.817 |            56.805 |
+| Błyskawica (chain)                       | hunter         |   0.017 |   2880.000 |             2.817 |            85.207 |
+| Błyskawica (chain)                       | illusionist    |   0.717 |     76.744 |             6.317 |            43.536 |
+| Błyskawica (chain)                       | jammer         |   0.717 |     76.744 |             6.317 |            43.536 |
+| Błyskawica (chain)                       | laserTurret    |   0.717 |    111.628 |             6.317 |            63.325 |
+| Błyskawica (chain)                       | leaper         |   0.017 |   2640.000 |             2.817 |            78.107 |
+| Błyskawica (chain)                       | minelayer      |   0.017 |   2520.000 |             2.817 |            74.556 |
+| Błyskawica (chain)                       | monk           |   0.017 |   2760.000 |             2.817 |            81.657 |
+| Błyskawica (chain)                       | mortarman      |   0.017 |   3000.000 |             2.817 |            88.757 |
+| Błyskawica (chain)                       | netter         |   0.017 |   2880.000 |             2.817 |            85.207 |
+| Błyskawica (chain)                       | pistolero      |   0.017 |   1800.000 |             2.817 |            53.254 |
+| Błyskawica (chain)                       | poisoner       |   0.017 |   1920.000 |             2.817 |            56.805 |
+| Błyskawica (chain)                       | ram            |   0.717 |    139.535 |             6.317 |            79.156 |
+| Błyskawica (chain)                       | rocketeer      |   0.717 |     97.674 |             6.317 |            55.409 |
+| Błyskawica (chain)                       | rozstrojony    |   0.017 |   2700.000 |             2.817 |            79.882 |
+| Błyskawica (chain)                       | sentinelMech   |   2.117 |    106.299 |            30.333 |            37.088 |
+| Błyskawica (chain)                       | shade          |   0.017 |   3000.000 |             2.817 |            88.757 |
+| Błyskawica (chain)                       | shieldDrone    |   0.017 |   1800.000 |             2.817 |            53.254 |
+| Błyskawica (chain)                       | shielder       |   0.717 |    125.581 |             6.317 |            71.240 |
+| Błyskawica (chain)                       | shotgunner     |   0.717 |     72.558 |             6.317 |            41.161 |
+| Błyskawica (chain)                       | signaler       |   0.017 |   2400.000 |             2.817 |            71.006 |
+| Błyskawica (chain)                       | sniper         |   0.017 |   2100.000 |             2.817 |            62.130 |
+| Błyskawica (chain)                       | spider         |   0.717 |     76.744 |             6.317 |            43.536 |
+| Błyskawica (chain)                       | spotter        |   0.017 |   2280.000 |             2.817 |            67.456 |
+| Błyskawica (chain)                       | swarmNest      |   0.017 |   2520.000 |             2.817 |            74.556 |
+| Błyskawica (chain)                       | tunnelRat      |   0.017 |   1560.000 |             2.817 |            46.154 |
+| Błyskawica (chain)                       | turret         |   0.717 |     97.674 |             6.317 |            55.409 |
+| Błyskawica (chain)                       | warden         |   0.017 |   2700.000 |             2.817 |            79.882 |
 | Rezonans (push)                          | absorber       |   0.617 |    103.784 |             5.417 |            59.077 |
 | Rezonans (push)                          | assaulter      |   0.617 |     97.297 |             5.417 |            55.385 |
 | Rezonans (push)                          | bastion        |   0.617 |    113.514 |             5.417 |            64.615 |
@@ -1442,7 +1442,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rezonans (push)                          | gunner         |   0.617 |     72.973 |             5.417 |            41.538 |
 | Rezonans (push)                          | hacker         |   0.017 |   1440.000 |             2.417 |            49.655 |
 | Rezonans (push)                          | heavyGunner    |   1.217 |     65.753 |            17.433 |            22.945 |
-| Rezonans (push)                          | helixGuard     |   1.217 |     59.178 |            17.433 |            20.650 |
+| Rezonans (push)                          | helixGuard     |   0.617 |    107.027 |             5.417 |            60.923 |
 | Rezonans (push)                          | helixMedic     |   0.017 |   1920.000 |             2.417 |            66.207 |
 | Rezonans (push)                          | hunter         |   0.617 |     77.838 |             5.417 |            44.308 |
 | Rezonans (push)                          | illusionist    |   0.617 |     89.189 |             5.417 |            50.769 |
@@ -1495,7 +1495,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Fala uderzeniowa (shockwave)             | gunner         |  11.550 |      3.896 |            83.550 |             2.693 |
 | Fala uderzeniowa (shockwave)             | hacker         |   4.350 |      5.517 |            47.550 |             2.524 |
 | Fala uderzeniowa (shockwave)             | heavyGunner    |  22.350 |      3.579 |                 ∞ |             2.917 |
-| Fala uderzeniowa (shockwave)             | helixGuard     |  22.350 |      3.221 |                 ∞ |             2.650 |
+| Fala uderzeniowa (shockwave)             | helixGuard     |  18.750 |      3.520 |           119.550 |             2.760 |
 | Fala uderzeniowa (shockwave)             | helixMedic     |   7.950 |      4.025 |            65.550 |             2.441 |
 | Fala uderzeniowa (shockwave)             | hunter         |  11.550 |      4.156 |            83.550 |             2.873 |
 | Fala uderzeniowa (shockwave)             | illusionist    |  15.150 |      3.630 |           101.550 |             2.708 |
@@ -1548,7 +1548,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Ostrze: combo lekkie (plasmaBlade:combo) | gunner         |   0.250 |    180.000 |             2.083 |           108.000 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | hacker         |   0.083 |    288.000 |             0.917 |           130.909 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | heavyGunner    |   0.417 |    192.000 |             3.083 |           129.730 |
-| Ostrze: combo lekkie (plasmaBlade:combo) | helixGuard     |   0.417 |    172.800 |             3.083 |           116.757 |
+| Ostrze: combo lekkie (plasmaBlade:combo) | helixGuard     |   0.417 |    158.400 |             3.083 |           107.027 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | helixMedic     |   0.250 |    128.000 |             1.583 |           101.053 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | hunter         |   0.250 |    192.000 |             2.083 |           115.200 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | illusionist    |   0.417 |    132.000 |             3.083 |            89.189 |
@@ -1601,7 +1601,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | gunner         |   0.667 |     67.500 |             5.333 |            42.188 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | hacker         |   0.083 |    288.000 |             2.417 |            49.655 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | heavyGunner    |   0.667 |    120.000 |             5.333 |            75.000 |
-| Ostrze: ciężki atak (plasmaBlade:heavy)  | helixGuard     |   0.667 |    108.000 |             5.333 |            67.500 |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | helixGuard     |   0.667 |     99.000 |             5.333 |            61.875 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | helixMedic     |   0.667 |     48.000 |             5.333 |            30.000 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | hunter         |   0.667 |     72.000 |             5.333 |            45.000 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | illusionist    |   0.667 |     82.500 |             5.333 |            51.563 |
@@ -1659,7 +1659,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | gunner         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | hacker         |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | heavyGunner    |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
-| helixGuard     |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
+| helixGuard     |             3.083 |          5.417 |               1.917 |       3.083 |            1.000 |         1.757 |              0.622 | TAK          |
 | helixMedic     |             1.583 |          2.417 |               0.917 |       1.583 |            1.000 |         1.526 |              0.579 | TAK          |
 | hunter         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | illusionist    |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
@@ -1940,7 +1940,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rezonans (push)              | gunner         |   0.033 |   1350.000 |             2.433 |            92.466 |
 | Rezonans (push)              | hacker         |   0.017 |   1440.000 |             2.417 |            49.655 |
 | Rezonans (push)              | heavyGunner    |   0.617 |    129.730 |             5.417 |            73.846 |
-| Rezonans (push)              | helixGuard     |   0.617 |    116.757 |             5.417 |            66.462 |
+| Rezonans (push)              | helixGuard     |   0.617 |    107.027 |             5.417 |            60.923 |
 | Rezonans (push)              | helixMedic     |   0.017 |   1920.000 |             2.417 |            66.207 |
 | Rezonans (push)              | hunter         |   0.033 |   1440.000 |             2.433 |            98.630 |
 | Rezonans (push)              | illusionist    |   0.033 |   1650.000 |             2.433 |           113.014 |
@@ -1993,7 +1993,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Fala uderzeniowa (shockwave) | gunner         |   1.550 |     29.032 |            29.567 |             7.610 |
 | Fala uderzeniowa (shockwave) | hacker         |   0.033 |    720.000 |            11.567 |            10.375 |
 | Fala uderzeniowa (shockwave) | heavyGunner    |   4.367 |     18.321 |            47.567 |             8.409 |
-| Fala uderzeniowa (shockwave) | helixGuard     |   4.367 |     16.489 |            47.567 |             7.568 |
+| Fala uderzeniowa (shockwave) | helixGuard     |   4.350 |     15.172 |            47.550 |             6.940 |
 | Fala uderzeniowa (shockwave) | helixMedic     |   1.533 |     20.870 |            29.550 |             5.415 |
 | Fala uderzeniowa (shockwave) | hunter         |   1.550 |     30.968 |            29.567 |             8.117 |
 | Fala uderzeniowa (shockwave) | illusionist    |   1.550 |     35.484 |            29.567 |             9.301 |
@@ -2031,17 +2031,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Ostrze TTK (s) | Moc TTK (s) | Strzelec TTK (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| goliat          |         15.750 |      47.717 |           20.017 |      20.017 |            0.787 |         2.384 |              1.000 | NIE          |
-| infernex        |         17.083 |      54.917 |           21.350 |      21.350 |            0.800 |         2.572 |              1.000 | NIE          |
-| kane            |         19.583 |      69.317 |           26.183 |      26.183 |            0.748 |         2.647 |              1.000 | NIE          |
-| lind            |         20.417 |      66.917 |           29.683 |      29.683 |            0.688 |         2.254 |              1.000 | NIE          |
-| orbisDirector   |          6.917 |      15.917 |            8.183 |       8.183 |            0.845 |         1.945 |              1.000 | TAK          |
-| orbisStrikeLead |          5.083 |       4.517 |            5.350 |       5.083 |            1.000 |         0.889 |              1.052 | TAK          |
-| paragon         |         13.583 |      38.117 |           16.517 |      16.517 |            0.822 |         2.308 |              1.000 | NIE          |
-| scrapMech       |         14.917 |      45.317 |           18.117 |      18.117 |            0.823 |         2.501 |              1.000 | NIE          |
-| securityChief   |          8.417 |      23.717 |            8.850 |       8.850 |            0.951 |         2.680 |              1.000 | NIE          |
-| twin            |         19.083 |      57.317 |           22.017 |      22.017 |            0.867 |         2.603 |              1.000 | NIE          |
-| twin_echo       |          3.583 |       1.683 |            2.817 |       2.817 |            1.272 |         0.598 |              1.000 | TAK          |
+| goliat          |         15.750 |      58.033 |           20.017 |      20.017 |            0.787 |         2.899 |              1.000 | NIE          |
+| infernex        |         17.083 |      70.033 |           21.350 |      21.350 |            0.800 |         3.280 |              1.000 | NIE          |
+| kane            |         19.583 |      82.033 |           26.183 |      26.183 |            0.748 |         3.133 |              1.000 | NIE          |
+| lind            |         20.417 |      79.633 |           29.683 |      29.683 |            0.688 |         2.683 |              1.000 | NIE          |
+| orbisDirector   |          6.917 |      19.633 |            8.183 |       8.183 |            0.845 |         2.399 |              1.000 | NIE          |
+| orbisStrikeLead |          5.083 |      14.033 |            5.350 |       5.350 |            0.950 |         2.623 |              1.000 | NIE          |
+| paragon         |         13.583 |      46.033 |           16.517 |      16.517 |            0.822 |         2.787 |              1.000 | NIE          |
+| scrapMech       |         14.917 |      58.033 |           18.117 |      18.117 |            0.823 |         3.203 |              1.000 | NIE          |
+| securityChief   |          8.417 |      29.233 |            8.850 |       8.850 |            0.951 |         3.303 |              1.000 | NIE          |
+| twin            |         19.083 |      74.833 |           22.017 |      22.017 |            0.867 |         3.399 |              1.000 | NIE          |
+| twin_echo       |          3.583 |       2.817 |            2.817 |       2.817 |            1.272 |         1.000 |              1.000 | TAK          |
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
@@ -2290,17 +2290,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SVD-30 (svd30)                           | securityChief   |   8.683 |    103.647 | 1 (0.000) → 2 (1.717) → 3 (5.767)    |
 | SVD-30 (svd30)                           | twin            |  22.417 |     93.680 | 1 (0.000) → 2 (5.200) → 3 (13.950)   |
 | SVD-30 (svd30)                           | twin_echo       |   2.567 |    187.013 | 1 (0.000)                            |
-| Błyskawica (chain)                       | goliat          |  46.983 |     40.440 | 1 (0.000) → 2 (3.350) → 3 (25.383)   |
-| Błyskawica (chain)                       | infernex        |  51.783 |     40.554 | 1 (0.000) → 2 (3.767) → 3 (27.783)   |
-| Błyskawica (chain)                       | kane            |  61.383 |     37.469 | 1 (0.000) → 2 (10.983) → 3 (34.983)  |
-| Błyskawica (chain)                       | lind            |  66.183 |     39.285 | 1 (0.000) → 2 (10.983) → 3 (42.183)  |
-| Błyskawica (chain)                       | orbisDirector   |   9.150 |     78.689 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
-| Błyskawica (chain)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
-| Błyskawica (chain)                       | paragon         |  39.783 |     40.218 | 1 (0.000) → 2 (2.933) → 3 (22.983)   |
-| Błyskawica (chain)                       | scrapMech       |  42.183 |     45.041 | 1 (0.000) → 2 (3.767) → 3 (22.983)   |
-| Błyskawica (chain)                       | securityChief   |  15.783 |     57.022 | 1 (0.000) → 2 (1.683) → 3 (6.183)    |
-| Błyskawica (chain)                       | twin            |  54.183 |     38.757 | 1 (0.000) → 2 (3.767) → 3 (30.183)   |
-| Błyskawica (chain)                       | twin_echo       |   2.517 |    190.728 | 1 (0.000)                            |
+| Błyskawica (chain)                       | goliat          |  56.733 |     33.490 | 1 (0.000) → 2 (8.733) → 3 (32.733)   |
+| Błyskawica (chain)                       | infernex        |  68.733 |     30.553 | 1 (0.000) → 2 (11.133) → 3 (39.933)  |
+| Błyskawica (chain)                       | kane            |  80.733 |     28.489 | 1 (0.000) → 2 (18.333) → 3 (49.533)  |
+| Błyskawica (chain)                       | lind            |  78.333 |     33.191 | 1 (0.000) → 2 (18.333) → 3 (54.333)  |
+| Błyskawica (chain)                       | orbisDirector   |  15.933 |     45.188 | 1 (0.000) → 2 (2.817) → 3 (6.317)    |
+| Błyskawica (chain)                       | orbisStrikeLead |   9.850 |     69.543 | 1 (0.000)                            |
+| Błyskawica (chain)                       | paragon         |  47.133 |     33.946 | 1 (0.000) → 2 (5.617) → 3 (27.933)   |
+| Błyskawica (chain)                       | scrapMech       |  54.333 |     34.969 | 1 (0.000) → 2 (11.133) → 3 (35.133)  |
+| Błyskawica (chain)                       | securityChief   |  25.533 |     35.248 | 1 (0.000) → 2 (3.517) → 3 (13.533)   |
+| Błyskawica (chain)                       | twin            |  71.133 |     29.522 | 1 (0.000) → 2 (13.533) → 3 (42.333)  |
+| Błyskawica (chain)                       | twin_echo       |   4.917 |     97.627 | 1 (0.000)                            |
 | Rezonans (push)                          | goliat          | 113.433 |     16.750 | 1 (0.000) → 2 (27.033) → 3 (70.233)  |
 | Rezonans (push)                          | infernex        |       ∞ |     16.392 | 1 (0.000) → 2 (31.833) → 3 (79.833)  |
 | Rezonans (push)                          | kane            |       ∞ |     15.175 | 1 (0.000) → 2 (43.833) → 3 (99.033)  |
@@ -2667,7 +2667,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 ## Wnioski
 
-- Bramka (paczka ×5, otwarta przestrzeń): 0/53 wrogów poza przedziałem (brak). Pojedyncze TTK (informacyjnie): 52/53. Przy ścianie (informacyjnie, paczka): 7/53.
+- Bramka (paczka ×5, otwarta przestrzeń): 5/53 wrogów poza przedziałem (carapace, chimera, executor, ram, sentinelMech). Pojedyncze TTK (informacyjnie): 48/53. Przy ścianie (informacyjnie, paczka): 7/53.
 - Pojedyncze TTK jest bardzo wrażliwe na obrażenia jednego trafienia (zabójstwo w 1/60 s wobec 0,4 s ostrza); dlatego bramkę liczy paczka.
 - Wynik jest liczbową podstawą decyzji o danych. Nie zastępuje playtestu 12 fal ani oceny feel.
 
@@ -2700,10 +2700,10 @@ Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to
 
 | Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
 | ------------------------ | ----------------: | -----: | -------------------: |
-| Kurogane Arms            |              1275 |  97.50 |                    3 |
-| Bulwar · Helixa Dynamics |              1275 |  92.54 |                    4 |
+| Kurogane Arms            |              1275 | 103.48 |                    3 |
+| Bulwar · Helixa Dynamics |              1275 |  92.64 |                    4 |
 
-Wzrost presji na Bulwarze wynosi -5.1%.
+Wzrost presji na Bulwarze wynosi -10.5%.
 
 ## Rdzenie GEN II
 
@@ -2711,8 +2711,8 @@ Wzrost presji na Bulwarze wynosi -5.1%.
 | --------------------- | ------------------------------------------------------------------------------- | -------------: | -------------: |
 | Fala cięcia           | Dodatkowy DPS na cel poza zasięgiem ostrza, przy jednym trafieniu fali co 1.2 s |         0 HP/s |    40.000 HP/s |
 | Lustro naprowadzające | Wróg strzela w blok gracza                                                      | nie modelowane | nie modelowane |
-| Echo                  | Błyskawica, TTK paczki 5 × helixGuard w otwartej przestrzeni                    |        3.767 s |        2.933 s |
-| Pętla zwrotna         | Błyskawica, TTK paczki 5 × helixGuard w otwartej przestrzeni                    |        3.767 s |        2.167 s |
+| Echo                  | Błyskawica, TTK paczki 5 × helixGuard w otwartej przestrzeni                    |        6.317 s |        4.917 s |
+| Pętla zwrotna         | Błyskawica, TTK paczki 5 × helixGuard w otwartej przestrzeni                    |        6.317 s |        3.583 s |
 
 Fala podaje górną granicę z danych ostrza plazmowego: 48 obrażeń pojedynczej fali. Cel stoi w linii lotu bez osłony. W pojedynku z Lustrem symulator pomija nadlatujące pociski. Obie moce korzystają z odnowień, energii i kolejnych zabójstw w symulacji walki.
 

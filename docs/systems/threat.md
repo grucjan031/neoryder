@@ -65,12 +65,12 @@ pokoju oznacza twardy sufit. Plan przechodzi `wavesSchema` przed zwróceniem.
 ```json
 {
   "base": {
-    "combat": 8.5,
-    "elite": 14
+    "combat": 10.5,
+    "elite": 16.5
   },
   "perLayer": {
-    "combat": 2.3,
-    "elite": 3
+    "combat": 3.1,
+    "elite": 3.9
   },
   "waveCount": {
     "combat": {
@@ -220,15 +220,15 @@ Wartości pochodzą z `src/data/meta/threat.json` (źródło prawdy; strojenie w
 | Poziom | Nazwa                | Zdrowie wrogów | Zdrowie bossów | Obrażenia wrogów | Budżet fal | Wcześniejsza fala | Tokeny wręcz / strzału | Nagrody | NOX za zwycięstwo |
 | ------ | -------------------- | -------------- | -------------- | ---------------- | ---------- | ----------------- | ---------------------- | ------- | ----------------- |
 | 0      | Rutyna               | —              | —              | —                | ×1         | —                 | —                      | ×1      | 0                 |
-| 1      | Podwyższona czujność | +7%            | +15%           | +5%              | ×1.1       | —                 | —                      | ×1.15   | 10                |
-| 2      | Alarm                | +14%           | +30%           | +10%             | ×1.2       | +1                | —                      | ×1.3    | 10                |
-| 3      | Wzmocniony patrol    | +21%           | +45%           | +15%             | ×1.3       | +1                | —                      | ×1.45   | 10                |
-| 4      | Obława               | +28%           | +60%           | +20%             | ×1.4       | +1                | +1 / +0                | ×1.6    | 20                |
-| 5      | Stan wyjątkowy       | +35%           | +75%           | +25%             | ×1.5       | +2                | +1 / +0                | ×1.75   | 20                |
-| 6      | Blokada dzielnicy    | +42%           | +90%           | +30%             | ×1.6       | +2                | +1 / +1                | ×1.9    | 20                |
-| 7      | Pełna mobilizacja    | +49%           | +105%          | +35%             | ×1.7       | +2                | +1 / +1                | ×2.05   | 30                |
-| 8      | Nocna czystka        | +56%           | +120%          | +40%             | ×1.8       | +3                | +2 / +1                | ×2.2    | 30                |
-| 9      | Zero tolerancji      | +63%           | +135%          | +45%             | ×1.9       | +3                | +2 / +1                | ×2.35   | 30                |
+| 1      | Podwyższona czujność | +7%            | +15%           | +6%              | ×1.2       | +1                | —                      | ×1.15   | 10                |
+| 2      | Alarm                | +14%           | +30%           | +12%             | ×1.38      | +1                | +1 / +0                | ×1.3    | 10                |
+| 3      | Wzmocniony patrol    | +21%           | +45%           | +17%             | ×1.48      | +2                | +1 / +0                | ×1.45   | 10                |
+| 4      | Obława               | +28%           | +60%           | +22%             | ×1.58      | +2                | +1 / +1                | ×1.6    | 20                |
+| 5      | Stan wyjątkowy       | +35%           | +75%           | +27%             | ×1.68      | +2                | +1 / +1                | ×1.75   | 20                |
+| 6      | Blokada dzielnicy    | +42%           | +90%           | +32%             | ×1.76      | +2                | +2 / +1                | ×1.9    | 20                |
+| 7      | Pełna mobilizacja    | +49%           | +105%          | +37%             | ×1.83      | +3                | +2 / +1                | ×2.05   | 30                |
+| 8      | Nocna czystka        | +56%           | +120%          | +42%             | ×1.89      | +3                | +2 / +1                | ×2.2    | 30                |
+| 9      | Zero tolerancji      | +63%           | +135%          | +46%             | ×1.95      | +3                | +2 / +1                | ×2.35   | 30                |
 | 10     | Totalna blokada      | +70%           | +150%          | +50%             | ×2         | +3                | +2 / +1                | ×2.5    | 40                |
 
 Strojenie tabeli to zadanie 11 (symulacja balansu meta). Uwaga: `docs/balance.md` jest generowany przez `npm run balance` i sprawdzany testem, dlatego tabela leży tutaj.

@@ -900,7 +900,7 @@ Skale z danych zostają (Łowca 0,92, Dyrektor 1,2, Dowódca 1,07, Szef ochrony 
 ## Wzorzec — strażnik symulacji (boss1)
 
 Boss runu na mapie `boss1` („Wnętrze symulacji”). Test: `?scene=room-test&room=boss1&debug=1`.
-Dane: `src/data/enemies/paragon.json` — 1100 HP, rig Egzekutora w skali 1,5,
+Dane: `src/data/enemies/paragon.json` — 1600 HP, rig Egzekutora w skali 1,5,
 `counterOnReflect` jak u Dyrektora Orbis. Wygląd (`src/render/paragonView.ts`, strojenie
 `render.paragon`): ciemne szkło z czerwoną krawędzią Fresnela, siatką konstrukcyjną i pasem
 skanu, aureola i 14 orbitujących odłamków. Przy zapowiedzi odłamki przyspieszają i zbliżają
@@ -922,7 +922,7 @@ szyk monolitów oraz puszcza falę skanu, `enemy_telegraph` rozjaśnia podłogę
 Boss runu na mapie `boss2` („Złomowisko Kurogane Arms”). Test:
 `?scene=room-test&room=boss2&debug=1`, potem `god`, `boss respawn`, `boss pattern <rodzaj>`
 (`fan`, `slam`, `summon`, `swarm`, `malfunction`), `boss phase 2|3`.
-Dane: `src/data/enemies/scrapMech.json` — 1300 HP, 1,5 m/s, obrót 55°/s, ciało 4,4 m
+Dane: `src/data/enemies/scrapMech.json` — 1900 HP, 1,5 m/s, obrót 55°/s, ciało 4,4 m
 (kapsuła r = 0,95 m). Własny widok zamiast GLB (`boss.view: "scrapMech"`,
 `src/render/scrapMechView.ts`, strojenie `render.scrapMech`): bryła z prymitywów z teksturą
 `mech_armor`, barwy Kurogane (grafit, ochra, bursztynowe oko i pasy świetlne, reflektor na głowie z addytywnym snopem omiatającym teren, płyty bioder,
@@ -961,7 +961,7 @@ Sługi (`bossMinion: true` — poza falami areny i bramką TTK):
 
 ## GOLIAT — mutant z laboratorium (boss3)
 
-Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1450 HP, 7,6 m/s, trzy fazy).
+Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1900 HP, 7,6 m/s, trzy fazy).
 Widok: `src/render/mutantView.ts`, pozy w czystej funkcji `mutantPose`, strojenie `render.mutant`,
 model `enemy_goliat.glb` z `tools/models/goliat.py`.
 
@@ -1216,7 +1216,7 @@ Bloki Szturmowca: `throw` (`throwFields` = `grenadeFields` + `windupS`, `cooldow
 
 ## INFERNEX — ognisty wirus (boss4)
 
-Boss runu na mapie `boss4`. Dane: `src/data/enemies/infernex.json` (1500 HP, 5,6 m/s, trzy fazy: 100/66/33%).
+Boss runu na mapie `boss4`. Dane: `src/data/enemies/infernex.json` (2100 HP, 5,6 m/s, trzy fazy: 100/66/33%).
 Bryła bakteriofaga (`src/render/infernexView.ts`, pozy w `infernexPose.ts`): kapsyd z płyt wokół płonącego rdzenia
 z okiem, kurczliwy trzon z zębatych pierścieni, płyta podstawy z igłą i sześć nóg z IK, które stawiają kroki trójkami.
 Główny motyw: **każde trafienie podpala** (status `burning`).
