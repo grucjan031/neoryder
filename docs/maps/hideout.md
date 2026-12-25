@@ -144,6 +144,20 @@ wezgłowia. Sonda gracza z `--advanced`: zero upadków, wyjść poza obrys i pu�
 **Światło.** Układ ma 95 świateł z limitem 100 w schemacie; pula rysuje 8 naraz, a światła Dolnej liczą się tylko dla oka w Dolnej
 albo przy oknach Kuźni (`visibleFrom`). Resztę robi emisja neonów, map i tablic oraz plamy światła na ścianach.
 
+**Płynność** (25 XII, build produkcyjny, 1920×1080, jakość wysoka bez auto-rozdzielczości, RTX 4070, bez vsync, spokojny komputer;
+średnie FPS przed i po, cztery sekundy na punkt). Pierwsza para to nowy zapis, druga to koniec gry z tłumem 218 osób.
+
+| Punkt              | Nowy zapis: przed / po | Koniec gry: przed / po |
+| ------------------ | ---------------------- | ---------------------- |
+| start w Kuźni      | 86 / 87                | 75 / 75                |
+| brama hali         | 88 / 90                | 88 / 82                |
+| peron 1 na zachód  | 76 / 75                | 65 / 65                |
+| antresola          | 74 / 74                | 65 / 63                |
+| Kuźnia na południe | 129 / 80               | 92 / 71                |
+
+Nowe sale na końcu gry: brama 89, taras 93, aleja 102, obóz 79, sztab z widokiem na całą halę 71, szpital 120, drukarnia 118,
+zbrojownia 123. Kuźnia patrząca na południe płaci za widok na Dolną przez bramę i okna.
+
 ## Historia: projekt z XI 2026
 
 Sekcje niżej opisują poprzedni układ i jego rundy poprawek. Generator tamtej wersji (`tools/hub/hideout/`) usunięto w XII 2026.
