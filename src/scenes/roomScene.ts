@@ -1,3 +1,4 @@
+import { GearSystem } from '../progression/gear';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
 import { MovingPieces, movingObstacles } from '../world/movingPieces';
 import {
@@ -263,6 +264,7 @@ export type RoomCombatState = Pick<
   | 'loadout'
   | 'echoCharge'
   | 'talents'
+  | 'gear'
   | 'powerLevels'
   | 'threatLevel'
   | 'credits'
@@ -370,6 +372,7 @@ export class RoomScene implements Scene {
   private resolved: ResolvedLoadout;
   private readonly initialTalentIds: string[];
   private talentSystem!: TalentSystem;
+  private gearSystem!: GearSystem;
   private weapons: Weapon[] = [];
   private weaponSlot = 0;
   private beamView!: BeamRenderer;
@@ -787,6 +790,10 @@ export class RoomScene implements Scene {
       this.platformFloors,
     );
     this.applyImplants();
+    this.gearSystem = new GearSystem({
+      stats: [this.playerStats, this.player.stats],
+    });
+    this.gearSystem.set(this.run.gear ?? []);
     this.applyTalents();
     this.health.set(this.run.hp);
     this.registerPlayer();
@@ -1983,7 +1990,12 @@ export class RoomScene implements Scene {
       ...this.implantSystem.tags(),
       ...this.talentSystem.tags(),
     ]);
-    this.synergies.setImplantTriggers([...this.implantSystem.triggers()]);
+    this.synergies.setImplantTriggers([
+      ...this.implantSystem.triggers(),
+      ...this.gearSystem
+        .triggers()
+        .map(({ sourceId, trigger }) => ({ implantId: sourceId, trigger })),
+    ]);
   }
 
   private spawnPosition(): Vec3 {

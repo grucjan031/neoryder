@@ -354,7 +354,7 @@ describe('nagroda po runie w MetaManager', () => {
 });
 
 describe('wersja zapisu', () => {
-  it('SAVE_VERSION to 13 (v13 nowe talenty, v12 poziomy spelli, migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts, v10 -> v11 w save.test.ts)', () => {
-    expect(SAVE_VERSION).toBe(13);
+  it('SAVE_VERSION to 14 (v14 ekwipunek, v13 nowe talenty, v12 poziomy spelli, migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts, v10 -> v11 w save.test.ts)', () => {
+    expect(SAVE_VERSION).toBe(14);
   });
 });

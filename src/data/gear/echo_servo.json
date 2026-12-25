@@ -1,0 +1,13 @@
+{
+  "id": "echo_servo",
+  "name": "Przekaźnik skoku",
+  "description": "Przekaźnik skraca przerwę między impulsami napędu.",
+  "slot": "servo",
+  "set": "echo",
+  "main": {
+    "stat": "dashCooldown",
+    "type": "percent",
+    "values": [-0.02, -0.05, -0.08, -0.11, -0.14]
+  },
+  "affixPool": ["maxEnergy", "energyRegen", "dashCooldown", "moveSpeed"]
+}

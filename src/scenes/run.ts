@@ -30,7 +30,6 @@ import {
 import { createIndexedDbSaveStore, loadSettings } from '../core/save';
 import type { RunEnded, SaveStore } from '../core/save';
 import { localChallengeDate } from '../core/challengeDate';
-import { dailyChallenge } from '../world/dailyChallenge';
 import { pathToNode, pickRoomChain } from '../world/roomChain';
 import { loadoutDefinitions } from '../progression/loadout';
 import { createRunSavePort } from '../ui/runSave';
@@ -362,9 +361,7 @@ export class RunScene implements Scene {
         return;
       }
       this.challengeDay = day;
-      this.manager.newRun(day, dailyChallenge.loadoutId, {
-        difficulty: dailyChallenge.difficulty,
-      });
+      this.manager.newDailyRun(day);
       this.registerCommands();
       this.showMap();
       return;
@@ -463,6 +460,7 @@ export class RunScene implements Scene {
           arenaId,
           loadout: this.meta.loadout(),
           talents: meta.talents,
+          gear: this.meta.runGear(),
           powerLevels: this.meta.runPowerLevels(),
           threatLevel: meta.threat.selected,
           baseMaxHealth: playerData.maxHealth,
@@ -472,6 +470,8 @@ export class RunScene implements Scene {
       } else {
         this.validateLoadout(loadout);
         this.manager.newRun(seed, loadout, {
+          gear: this.meta.runGear(),
+          baseMaxHealth: playerData.maxHealth,
           mission,
           modeId,
           arenaId,

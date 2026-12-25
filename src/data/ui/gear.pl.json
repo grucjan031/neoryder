@@ -1,0 +1,112 @@
+{
+  "tabs": {
+    "label": "Zbrojownia",
+    "stash": "Ekwipunek",
+    "merge": "Łączenie"
+  },
+  "rarities": [
+    "Pospolity",
+    "Rzadki",
+    "Epicki",
+    "Legendarny",
+    "Mityczny"
+  ],
+  "slots": {
+    "core": "Rdzeń",
+    "weave": "Splot",
+    "servo": "Serwo",
+    "lens": "Soczewka"
+  },
+  "slotHints": {
+    "core": "moc i energia",
+    "weave": "wytrzymałość",
+    "servo": "ruch",
+    "lens": "celność i tempo"
+  },
+  "worn": "Założone",
+  "empty": "Pusty slot",
+  "totals": "Razem z ekwipunku",
+  "noTotals": "Załóż przedmiot, a tu zobaczysz sumę premii.",
+  "sets": "Zestawy",
+  "noSets": "Dwie części jednego zestawu dają pierwszą premię.",
+  "pieces": "{n} z 4",
+  "two": "2 części",
+  "four": "4 części",
+  "stash": "Schowek",
+  "capacity": "{n} / {total}",
+  "filter": "Pokaż",
+  "all": "Wszystkie",
+  "stashEmpty": "Schowek jest pusty. Przedmioty trafiają się wśród kart nagrody po runie i po misji.",
+  "filterEmpty": "Nie masz jeszcze przedmiotu do tego slotu.",
+  "power": "Moc {n}",
+  "powerLabel": "Moc przedmiotu",
+  "tile": "{name}, {rarity}, {slot}, moc {n}",
+  "tileWorn": "założony",
+  "tileLocked": "zablokowany",
+  "item": {
+    "main": "Główna premia",
+    "affixes": "Dodatki",
+    "trigger": "Efekt rdzenia",
+    "triggerLater": "Efekt rdzenia działa od poziomu Legendarny.",
+    "set": "Zestaw {name}",
+    "change": "Po założeniu",
+    "noChange": "Bez zmian w statystykach.",
+    "current": "Ten przedmiot jest założony."
+  },
+  "actions": {
+    "equip": "Załóż",
+    "unequip": "Zdejmij",
+    "lock": "Zablokuj",
+    "unlock": "Odblokuj",
+    "salvage": "Rozbierz",
+    "salvageSide": "+{n} NOX",
+    "retry": "Zapisz ponownie"
+  },
+  "blocked": {
+    "worn": "Najpierw zdejmij przedmiot.",
+    "locked": "Najpierw odblokuj przedmiot."
+  },
+  "confirm": {
+    "title": "Rozebrać: {name}?",
+    "message": "Przedmiot zniknie na stałe, a Ty dostaniesz {n} NOX.",
+    "ok": "Rozbierz",
+    "cancel": "Zostaw"
+  },
+  "done": {
+    "equipped": "Założono: {name}.",
+    "unequipped": "Zdjęto: {name}.",
+    "locked": "{name}: przedmiot zabezpieczony przed rozbiórką i łączeniem.",
+    "unlocked": "{name}: blokada zdjęta.",
+    "salvaged": "Rozebrano: {name}. Dostajesz {n} NOX.",
+    "merged": "Powstał przedmiot: {name} ({rarity})."
+  },
+  "merge": {
+    "rarity": "Co łączysz",
+    "rarityOption": "{name}, {n} dostępnych, potrzeba {cost}",
+    "recipe": "{n} × {from} → 1 × {to}",
+    "pick": "Składniki",
+    "picked": "{n} / {cost}",
+    "emptyCell": "Wolne miejsce",
+    "remove": "Wyjmij: {name}",
+    "auto": "Dobierz najsłabsze",
+    "clear": "Wyczyść",
+    "go": "Połącz",
+    "result": "Co powstanie",
+    "slotOdds": "Slot",
+    "setOdds": "Zestaw",
+    "percent": "{n}%",
+    "hint": "Slot i zestaw wyniku losują się osobno, według składników. Pięć części jednego slotu i zestawu daje pewny wynik.",
+    "hintShort": "Dołóż jeszcze {n}, żeby zobaczyć szanse.",
+    "none": "Brak wolnych przedmiotów tej rzadkości. Założone i zablokowane nie biorą udziału w łączeniu.",
+    "tooFew": "Za mało przedmiotów. Potrzeba {n}.",
+    "full": "Masz już komplet składników.",
+    "created": "Nowy przedmiot",
+    "show": "Pokaż w schowku"
+  },
+  "hints": {
+    "cycle": "Zakładka",
+    "select": "Wybierz"
+  },
+  "saveError": "Nie udało się zapisać. Zmiana działa, ale spróbuj zapisać ponownie.",
+  "error": "Coś poszło nie tak."
+}

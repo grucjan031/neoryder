@@ -1,0 +1,75 @@
+{
+  "sets": {
+    "fang": {
+      "name": "Kieł Kurogane"
+    },
+    "edge": {
+      "name": "Szlif Iskry"
+    },
+    "echo": {
+      "name": "Echo Orbis"
+    },
+    "pulse": {
+      "name": "Puls Helixy"
+    },
+    "scope": {
+      "name": "Sokół Orbis"
+    },
+    "salvo": {
+      "name": "Salwa Kurogane"
+    },
+    "spark": {
+      "name": "Węzeł Iskry"
+    },
+    "ghost": {
+      "name": "Widmo Helixy"
+    }
+  },
+  "stats": {
+    "damage": "Obrażenia",
+    "maxHealth": "Zdrowie",
+    "damageTaken": "Otrzymywane obrażenia",
+    "moveSpeed": "Prędkość ruchu",
+    "attackSpeed": "Szybkość ataku",
+    "dashCooldown": "Odnowienie uniku",
+    "maxStamina": "Kondycja",
+    "staminaRegen": "Regeneracja kondycji",
+    "maxEnergy": "Energia",
+    "energyRegen": "Regeneracja energii",
+    "coolingRate": "Chłodzenie",
+    "heatCapacity": "Pojemność cieplna"
+  },
+  "events": {
+    "parry_success": "Po parowaniu",
+    "execute_performed": "Po egzekucji",
+    "enemy_killed": "Po zabójstwie",
+    "damage_dealt": "Po trafieniu",
+    "incoming": "Po otrzymaniu obrażeń",
+    "power_used": "Po użyciu mocy",
+    "overheated": "Po przegrzaniu",
+    "dash_used": "Po uniku",
+    "before_hit": "Przy trafieniu"
+  },
+  "tags": {
+    "#melee": "wręcz",
+    "#power": "moc",
+    "#gun": "broń palna",
+    "#elektrycznosc": "elektryczność"
+  },
+  "effects": {
+    "heal": "leczenie {n} HP",
+    "add_energy": "+{n} energii",
+    "cool_weapon": "ciepło −{n}",
+    "full": "pełne chłodzenie",
+    "bleeding": "krwawienie celu przez {s} s",
+    "slowed": "spowolnienie w promieniu {r} m przez {s} s",
+    "explode": "wybuch {where} ({r} m, {n} obr.)",
+    "knockback": "odrzut {n}",
+    "chain_on_hit": "przeskok do {r} m za {n}% obrażeń",
+    "hit_bonus": "+{n}% obrażeń co {hits} trafień w {s} s",
+    "timed": "{stat} przez {s} s",
+    "cooldown": "Odn. {s} s",
+    "target": "przy celu",
+    "user": "wokół gracza"
+  }
+}
