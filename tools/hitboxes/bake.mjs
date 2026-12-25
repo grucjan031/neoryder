@@ -28,16 +28,58 @@ try {
     'enemy_turret.glb',
     'enemy_turret_rover.glb',
     'enemy_laser_rover.glb',
+    'enemy_goliat.glb',
   ]);
+  // `node tools/hitboxes/bake.mjs 0/4` liczy co czwarty model: cztery procesy naraz skracają wypiek.
+  const [shard, shards] = (process.argv[2] ?? '0/1').split('/').map(Number);
   const round = (v) => Math.round(v * 10000) / 10000;
-  for (const file of (await readdir(root)).filter(
-    (f) => f.startsWith('enemy_') && f.endsWith('.glb') && !excluded.has(f),
-  )) {
+  const files = (await readdir(root))
+    .filter(
+      (f) => f.startsWith('enemy_') && f.endsWith('.glb') && !excluded.has(f),
+    )
+    .filter((_, i) => i % shards === shard);
+  const load = async (file) => {
     const b = await readFile(root + '/' + file);
-    const { scene, animations } = await new GLTFLoader().parseAsync(
+    return new GLTFLoader().parseAsync(
       b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
       '',
     );
+  };
+  /** Obwiednia wierzchołków skór trzymanych głównie przez kość `bone`. */
+  function skinnedTo(scene, bone, bounds) {
+    const vertex = new Vector3();
+    scene.traverse((skin) => {
+      if (!skin.isSkinnedMesh) return;
+      const index = skin.skeleton.bones.indexOf(bone);
+      const { skinIndex, skinWeight } = skin.geometry.attributes;
+      if (index < 0) return;
+      for (let i = 0; i < skinIndex.count; i++)
+        for (let j = 0; j < 4; j++)
+          if (
+            skinIndex.getComponent(i, j) === index &&
+            skinWeight.getComponent(i, j) > 0.5
+          ) {
+            bounds.expandByPoint(
+              skin.localToWorld(skin.getVertexPosition(i, vertex)),
+            );
+            break;
+          }
+    });
+    return bounds;
+  }
+  /**
+   * Środek czaszki manekina w układzie kości głowy, wspólny dla wszystkich strojów. Grzebienie, rogi
+   * i dzwony wiszą na tej samej kości, ale gracz celuje w twarz, więc nie mogą przesuwać strefy.
+   */
+  const skull = await (async () => {
+    const { scene } = await load('enemy_trooper.glb');
+    scene.updateMatrixWorld(true);
+    const bone = scene.getObjectByName('DEF-head');
+    const bounds = skinnedTo(scene, bone, new Box3());
+    return bone.worldToLocal(bounds.getCenter(new Vector3()));
+  })();
+  for (const file of files) {
+    const { scene, animations } = await load(file);
     const joints = kipJoints(scene);
     const mixer = new AnimationMixer(scene);
     const find = (...names) =>
@@ -50,31 +92,13 @@ try {
     function frame() {
       scene.updateMatrixWorld(true);
       const headNode = find('DEF-head', 'head');
-      const headBounds = new Box3().setFromObject(headNode, true);
-      {
-        scene.traverse((skin) => {
-          if (!skin.isSkinnedMesh) return;
-          const bone = skin.skeleton.bones.indexOf(headNode);
-          if (bone < 0) return;
-          const { skinIndex, skinWeight } = skin.geometry.attributes;
-          const vertex = new Vector3();
-          for (let i = 0; i < skinIndex.count; i++) {
-            for (let j = 0; j < 4; j++)
-              if (
-                skinIndex.getComponent(i, j) === bone &&
-                skinWeight.getComponent(i, j) > 0.5
-              ) {
-                headBounds.expandByPoint(
-                  skin.localToWorld(skin.getVertexPosition(i, vertex)),
-                );
-                break;
-              }
-          }
-        });
-      }
-      const head = headBounds.isEmpty()
-        ? headNode.getWorldPosition(new Vector3())
-        : headBounds.getCenter(new Vector3());
+      const head = scene.getObjectByName('armored_body')
+        ? headNode.localToWorld(skull.clone())
+        : skinnedTo(
+            scene,
+            headNode,
+            new Box3().setFromObject(headNode, true),
+          ).getCenter(new Vector3());
       const hips = point('DEF-hips', 'pelvis');
       const torso = point('DEF-spine003', 'torso');
       const segments = [
