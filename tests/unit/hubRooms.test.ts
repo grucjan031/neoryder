@@ -1,5 +1,12 @@
 import { expect, it } from 'vitest';
-import { BoxGeometry, Mesh, MeshBasicMaterial, PerspectiveCamera } from 'three';
+import {
+  BoxGeometry,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  PlaneGeometry,
+} from 'three';
 import { HubRoomView } from '../../src/scenes/hubRoomView';
 import hideoutData from '../../src/data/hub/hideout.json';
 import {
@@ -134,4 +141,49 @@ it('część Kuźni za plecami gracza w śluzie się nie rysuje, a ta w kadrze t
   expect([back.visible, here.visible]).toEqual([false, true]);
   look(-50);
   expect([back.visible, here.visible]).toEqual([true, true]);
+});
+
+it('z peronów i mostka Dolna jest za rogiem, chyba że oko trafia przez obie bramy', () => {
+  // Skośny promień przez śluzę: im dalej na północ stoi oko, tym głębiej w halę sięga.
+  for (const [z, from] of [
+    [-12.5, 22],
+    [-7.6, 6],
+    [0, -17],
+    [2.5, -27],
+  ] as const)
+    for (let x = from; x <= 27; x += 1)
+      expect(seen(x, z), `${x}, ${z}`).not.toContain('dolna');
+  expect(seen(22, -7.6)).toContain('forge');
+  // Schody kurierów leżą przed drugą bramą, więc jej próg ich nie zasłania.
+  expect(seen(-27, -3)).toContain('dolna_shaft');
+});
+
+it('luźne siatki oprawy znikają razem z pomieszczeniem, a te na granicy zostają', () => {
+  const view = new HubRoomView(rooms);
+  const root = new Group();
+  const sign = (x: number, z: number) => {
+    const mesh = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial());
+    mesh.position.set(x, 2, z);
+    root.add(mesh);
+    return mesh;
+  };
+  const inDolna = sign(-47.2, 40);
+  const inHall = sign(0, 0);
+  const gate = sign(-28.2, 0);
+  view.trackLoose([root]);
+  const camera = new PerspectiveCamera(80, 16 / 9, 0.05, 200);
+  const look = (x: number, z: number, atX: number, atZ: number) => {
+    camera.position.set(x, 1.65, z);
+    camera.lookAt(atX, 1.65, atZ);
+    camera.updateMatrixWorld();
+    view.cull(camera);
+  };
+  look(22, 0, -50, 0);
+  expect([inDolna, inHall, gate].map((m) => m.visible)).toEqual([
+    false,
+    true,
+    true,
+  ]);
+  look(-47.2, 12, -47.2, 60);
+  expect([inDolna, inHall].map((m) => m.visible)).toEqual([true, false]);
 });

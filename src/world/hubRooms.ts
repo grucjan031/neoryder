@@ -33,18 +33,22 @@ export function hubHallVisible(
 }
 
 /** Drzwi `next` widać przez drzwi `via` z punktu `eye` (rzut na podłogę, z zapasem). */
-function seenThrough(eye: Vec3, via: HubRoom, next: HubRoom): boolean {
-  const alongX = via.door.x1 - via.door.x0 > via.door.z1 - via.door.z0;
-  const [lo, hi] = alongX
-    ? [via.door.x0, via.door.x1]
-    : [via.door.z0, via.door.z1];
+const seenThrough = (eye: Vec3, via: HubRoom, next: HubRoom): boolean =>
+  seenPast(eye, via.rect, via.door, next) === true &&
+  (!via.inner || seenPast(eye, via.rect, via.inner, next) !== false);
+
+/** Jeden próg: pasek, w którym promienie do drzwi `next` przecinają jego płaszczyznę, zahacza o otwór; `null` = nie leży po drodze. */
+function seenPast(
+  eye: Vec3,
+  room: Rect,
+  door: Rect,
+  next: HubRoom,
+): boolean | null {
+  const alongX = door.x1 - door.x0 > door.z1 - door.z0;
+  const [lo, hi] = alongX ? [door.x0, door.x1] : [door.z0, door.z1];
   // Próg od strony hali: dalej od środka pomieszczenia.
-  const middle = alongX
-    ? (via.rect.z0 + via.rect.z1) / 2
-    : (via.rect.x0 + via.rect.x1) / 2;
-  const [near, far] = alongX
-    ? [via.door.z0, via.door.z1]
-    : [via.door.x0, via.door.x1];
+  const middle = alongX ? (room.z0 + room.z1) / 2 : (room.x0 + room.x1) / 2;
+  const [near, far] = alongX ? [door.z0, door.z1] : [door.x0, door.x1];
   const plane = Math.abs(near - middle) > Math.abs(far - middle) ? near : far;
   const from = alongX ? eye.z : eye.x;
   let min = Infinity;
@@ -59,7 +63,7 @@ function seenThrough(eye: Vec3, via: HubRoom, next: HubRoom): boolean {
       min = Math.min(min, at);
       max = Math.max(max, at);
     }
-  return min <= hi && max >= lo;
+  return min > max ? null : min <= hi && max >= lo;
 }
 
 /**

@@ -156,6 +156,8 @@ export const hubRoomSchema = z
       .optional(),
     rect: z.object(floorRect).strict(),
     door: z.object({ ...floorRect, y1: finite }).strict(),
+    /** Drugi próg za drzwiami (koniec śluzy): co widać w głębi, musi zmieścić się w obu otworach. */
+    inner: z.object(floorRect).strict().optional(),
     /** Dodatkowe przejścia do innych pomieszczeń, gdy drzwi jest więcej niż jedne. */
     links: z
       .array(

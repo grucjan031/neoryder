@@ -2,6 +2,7 @@ import {
   Box3,
   Frustum,
   Group,
+  InstancedMesh,
   Matrix4,
   Mesh,
   Sphere,
@@ -110,6 +111,35 @@ export class HubRoomView {
     }
   }
 
+  /**
+   * Pojedyncze siatki oprawy (neony, okładziny, naklejki): pokój wybiera ich położenie. Siatka
+   * leżąca na granicy pomieszczeń zostaje bez zmian, a hala bierze tylko to, co jest poza nimi.
+   */
+  trackLoose(roots: readonly Object3D[]): void {
+    const contains = ({ rect: r }: HubRoom, { min, max }: Box3): boolean =>
+      min.x >= r.x0 && max.x <= r.x1 && min.z >= r.z0 && max.z <= r.z1;
+    const touches = ({ rect: r }: HubRoom, { min, max }: Box3): boolean =>
+      min.x < r.x1 && max.x > r.x0 && min.z < r.z1 && max.z > r.z0;
+    for (const root of roots) {
+      root.updateWorldMatrix(true, true);
+      for (const mesh of root.children) {
+        if (
+          !(mesh instanceof Mesh) ||
+          mesh instanceof InstancedMesh ||
+          mesh.children.length ||
+          mesh.userData.particleKind ||
+          !mesh.visible
+        )
+          continue;
+        const box = new Box3().setFromObject(mesh);
+        const room = this.rooms.findIndex((r) => contains(r, box));
+        if (room < 0 && this.rooms.some((r) => touches(r, box))) continue;
+        box.min.y = Math.min(box.min.y, -REFLECTION_M);
+        this.batches.push({ mesh, box, room });
+      }
+    }
+  }
+
   cull(camera: Camera): void {
     this.frustum.setFromProjectionMatrix(
       this.matrix.multiplyMatrices(
@@ -142,7 +172,9 @@ export class HubRoomView {
         : null;
     for (const { mesh, box, room } of this.batches)
       mesh.visible =
-        (room >= 0 || this.hallVisible) &&
+        (room < 0
+          ? this.hallVisible
+          : this.visible.has(this.rooms[room]!.id)) &&
         (
           (room < 0 ? this.hallPortal : this.portals[room]) ?? this.frustum
         ).intersectsBox(box);

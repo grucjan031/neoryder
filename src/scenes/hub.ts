@@ -394,6 +394,7 @@ export class HubScene implements Scene {
   private chatter!: HubChatter;
   private powerDip!: HubPowerDip;
   private roomView: HubRoomView | null = null;
+  private dialogs?: HTMLCollectionOf<HTMLDialogElement>;
   /** Tłum Kamiennej Dolnej i stan osobowy ruchu, od którego zależy jego liczebność. */
   private crowd: HubCrowdLife | null = null;
   private headcount = 0;
@@ -708,6 +709,7 @@ export class HubScene implements Scene {
     if (this.roomView) freezeStatic(this.roomView.root);
     if (this.layout.id === hideoutAmbience.layoutId)
       this.ambience = new HideoutAmbience(this.root, ctx);
+    const dressed = this.root.children.length;
     this.dressing = new CityDressing(
       this.root,
       this.ambience?.dressingLayout(this.layout) ?? this.layout,
@@ -724,6 +726,7 @@ export class HubScene implements Scene {
       `${this.layout.id}:labels`,
     );
     this.root.add(this.decor.root);
+    this.roomView?.trackLoose(this.root.children.slice(dressed));
     this.addScreenViews();
     if (this.loadModels)
       await Promise.all(this.screenViews.map(({ view }) => view.load()));
@@ -2352,12 +2355,13 @@ export class HubScene implements Scene {
   private isDebriefOpen(): boolean {
     if (this.rewardChoice !== null || this.book !== null) return true;
     if (this.options.debriefOpen) return this.options.debriefOpen();
-    return (
-      typeof document !== 'undefined' &&
-      document.querySelector(
-        '[data-mission-debrief][open], [data-hideout-report][open]',
-      ) !== null
-    );
+    // Co krok symulacji: żywa kolekcja okien zamiast przeszukiwania całego drzewa strony.
+    if (typeof document === 'undefined') return false;
+    this.dialogs ??= document.getElementsByTagName('dialog');
+    for (const { open, dataset } of this.dialogs)
+      if (open && ('missionDebrief' in dataset || 'hideoutReport' in dataset))
+        return true;
+    return false;
   }
 
   private tickArrival(dt: number): void {
