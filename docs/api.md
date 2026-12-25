@@ -2938,6 +2938,8 @@ snapshots(): AllySnapshot[];                forEachPose(cb): void;    registerCo
 ### RoomScene
 
 - `RoomSceneOptions.allies?: LevelAlly[]`; bez niego scena czyta `allies` z układu.
+- `RoomSceneOptions.expectedEnemies?: readonly string[]` podaje wrogów spoza fal pokoju (spotkania misji),
+  żeby rozgrzewka objęła ich modele.
 - `addAlly(id, spawn)`, `allyDependencyDone(kind, id)`, `restoreAllies(position?)`, `allySnapshots()`.
 - `resetLevelCombat` stawia drużynę przy checkpoincie; `wave_cleared` przywraca ewakuowanych.
 - Zapytania: `allies`, `allyKills`, `squadOrder`. Komendy: `ally spawn|down|revive|hold|follow|cover|focus <enemyId lub nearest>|move <x> <z>|status`.

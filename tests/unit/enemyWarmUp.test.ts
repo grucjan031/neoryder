@@ -17,7 +17,7 @@ vi.mock('../../src/enemies/enemyView', async (original) => ({
 
 const models = (group: Group) =>
   group.children
-    .filter((child) => !(child instanceof Points))
+    .filter((child) => child instanceof Group)
     .map((child) => child.name)
     .sort();
 
@@ -40,9 +40,10 @@ it('wczytuje każdy model wrogów pokoju raz, a kopie są ukryte do rozgrzewki',
   expect(group.userData.warmUpOnly).toBe(true);
 });
 
-it('próbka ma iskry powalenia, a dla Kane’a także powidok i rozpływanie się ciała', async () => {
+it('próbka ma iskry powalenia i znacznik egzekucji, a dla Kane’a także powidok i rozpływanie się ciała', async () => {
   const plain = await enemyWarmUp([]);
   expect(plain.children.filter((c) => c instanceof Points)).toHaveLength(1);
+  expect(plain.children.filter((c) => c instanceof Mesh)).toHaveLength(1);
   const group = await enemyWarmUp(['kane']);
   const looks = group.children
     .filter((child) => child.name === 'enemy_kane')

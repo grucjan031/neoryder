@@ -1048,9 +1048,12 @@ ciężkie kroki areny w `init()`), `tests/unit/runScene.test.ts` (wywołanie po 
 
 - **Wrogowie:** `enemyWarmUp` (`src/enemies/enemyWarmUp.ts`) wczytuje modele wrogów z fal i bossa pokoju i dodaje ukryte
   kopie z `userData.warmUpOnly`, iskry powalenia, a dla Kane'a i Twina także powidok i rozpływanie się ciała.
-  Wcześniej pierwszy wróg zatrzymywał grę na 250–420 ms.
+  Wcześniej pierwszy wróg zatrzymywał grę na 250–420 ms. Misje podają wrogów ze swoich spotkań przez
+  `RoomSceneOptions.expectedEnemies`, a scena areny bierze ich z danych fal.
 - **Pule efektów:** `WarmShow.show(root)` (`src/render/warmShow.ts`) daje ukrytym obiektom to samo `warmUpOnly`: spelle,
-  fale Rezonansu, Bariera, zagrożenia i arena bossa.
+  fale Rezonansu, Bariera, zagrożenia, arena bossa, efekty perków, łuki Błyskawicy, błyski trafień i kałuże krwi.
+- **Impulsy ekranu:** w fazie 1 kompilują się oba warianty kompozycji, zwykły i z `postFx`. Bez tego pierwsze trafienie
+  gracza kompilowało dwa programy w środku walki.
 - **Osobny przebieg próbek:** potok kompiluje `warmUpOnly` w fazie 1, a w fazie 2 rysuje najpierw samą scenę, potem same
   próbki. Woda i lustra robią zdjęcie otoczenia (`CubeCamera`) przy pierwszym rysowaniu, więc próbki widoczne razem ze
   sceną zostałyby w odbiciach na cały pokój. Dlatego nowy efekt zgłasza się przez `warmUpOnly`, nie przez `visible = true`.

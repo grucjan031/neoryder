@@ -52,7 +52,9 @@ Bez `hideSpots` kandydaci powstają z rogów i środków krawędzi podłogi oraz
 okolic bloków. Odwrócone bloki uwzględniają yaw. Kandydat musi mieć podparcie,
 wolną przestrzeń i trasę nawigacji. Preferencja: brak linii wzroku z wysokości
 kucającej postaci, droga niemijająca zagrożenia bliżej niż `fleePassM`, następnie większa
-odległość od zagrożenia pomniejszona o połowę drogi. W jednym kroku wybiera jedna osoba. Remisy rozstrzyga
+odległość od zagrożenia pomniejszona o połowę drogi. W jednym kroku wybiera jedna osoba.
+Trasę zastępuje `ArenaNavigation.reachable` (raz policzone spójne obszary): liczenie jej do każdego kandydata
+zatrzymywało grę na run4 na 370 ms po pierwszym strzale. Remisy rozstrzyga
 osobny `Rng.fork`, deterministycznie dla seeda. Rezerwacje wykluczają sąsiednie
 miejsca i pozostają do końca pokoju. Gdy brakuje osiągalnych kryjówek, cywil
 kuca na miejscu; nie przenika przez ścianę.

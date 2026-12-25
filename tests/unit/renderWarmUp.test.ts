@@ -9,6 +9,7 @@ import {
   MeshNormalMaterial,
   PerspectiveCamera,
   Scene,
+  ShaderMaterial,
   Skeleton,
   SkinnedMesh,
   Vector2,
@@ -20,6 +21,7 @@ import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { createRenderPipeline } from '../../src/render/outline';
+import { PostFxPass } from '../../src/render/postFx';
 import { applyQuality } from '../../src/render/quality';
 import {
   renderWarmingUp,
@@ -126,6 +128,30 @@ it('warmUp kompiluje materiały każdego przebiegu, a dopiero potem rysuje pełn
     expect(meshes[1]!.frustumCulled).toBe(false);
     expect(scene.frustumCulled).toBe(true);
   } finally {
+    f.pipeline.dispose();
+  }
+});
+
+it('warmUp kompiluje także impulsy ekranu, ale ich nie rysuje', async () => {
+  const compiled: string[] = [];
+  const f = fixture(async (target) => {
+    target.traverse((object) => {
+      if (object instanceof Mesh && object.material instanceof ShaderMaterial)
+        compiled.push(object.material.fragmentShader);
+    });
+  });
+  const drawn = vi.spyOn(PostFxPass.prototype, 'render');
+  try {
+    await f.pipeline.warmUp(sceneWithMeshes().scene, new PerspectiveCamera());
+    expect(compiled.filter((s) => s.includes('damageAberration'))).toHaveLength(
+      1,
+    );
+    expect(compiled.filter((s) => s.includes('vignetteSoftness'))).toHaveLength(
+      2,
+    );
+    expect(drawn).toHaveBeenCalledTimes(1);
+  } finally {
+    drawn.mockRestore();
     f.pipeline.dispose();
   }
 });
