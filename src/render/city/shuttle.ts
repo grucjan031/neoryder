@@ -7,8 +7,10 @@ import { cloneCityModel } from '../cityModels';
 export class Shuttle {
   readonly root = new Group();
   private disposed = false;
+  readonly line?: string;
 
   constructor(private readonly def: ShuttleDefinition) {
+    if (def.line) this.line = def.line;
     this.root.name = 'shuttle';
     this.root.rotation.y = def.yaw ?? 0;
     this.root.scale.setScalar(def.scale ?? 1);

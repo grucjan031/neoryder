@@ -13,7 +13,8 @@ interface RiderPart {
 
 const copyMatrix = new Matrix4();
 
-function riderMeshes(model: Object3D): { mesh: Mesh; local: Matrix4 }[] {
+/** Siatki modelu z macierzami względem jego początku. */
+export function riderMeshes(model: Object3D): { mesh: Mesh; local: Matrix4 }[] {
   model.updateMatrixWorld(true);
   const found: { mesh: Mesh; local: Matrix4 }[] = [];
   model.traverseVisible((node) => {
@@ -67,8 +68,10 @@ export class Spinner {
     parts: RiderPart[];
   }[] = [];
   private disposed = false;
+  readonly line?: string;
 
   constructor(private readonly def: Definition) {
+    if (def.line) this.line = def.line;
     this.root.name = 'spinner';
     this.root.position.copy(def.position);
     this.root.rotation.y = def.yaw ?? 0;

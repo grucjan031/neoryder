@@ -768,6 +768,14 @@ export class MechanismSystem {
     return disabled;
   }
 
+  /** Linia ruchomych elementów zatrzymana przez mechanizm. */
+  lineStopped(id: string): boolean {
+    return this.entries.some(
+      ({ def, on }) =>
+        on && def.effects.some((e) => e.kind === 'line' && e.ids.includes(id)),
+    );
+  }
+
   /** Zgaszone obszary (widok lamp). */
   darkAreas(): LightsEffect[] {
     return this.entries.flatMap(({ def, on }) =>
