@@ -74,6 +74,54 @@ i szyld nad granatową kotarą. W środku 7,4 × 6,4 m, wysokość 3,3 m, pośro
 z −23,5…9,4, więc korytarz z czerpni może iść tylko na południowy zachód. Nowa sala potrzebuje własnego lica ściany i wpisu
 `room(…)` z `parent`, bo ściana sąsiada znika razem z jego wnętrzem. Zapas: 2 światła do limitu 76.
 
+### Kamienna Dolna (25 XII 2026)
+
+Druga, nigdy nieotwarta stacja pod Kuźnią: Kurogane kupiło linię i skreśliło ją z planów, więc nie ma jej na żadnej mapie miasta.
+Mieszka tu i pracuje reszta Iskry. Gracz widzi ją od pierwszej sekundy: południowa ściana Kuźni ma otwartą bramę i rząd okien,
+a za nimi taras i hala na pięćdziesiąt metrów w głąb, z tłumem, sztandarami i mapą miasta na końcu.
+
+Podłoga dolnej hali y −4,8, taras y 0, sklepienie tubingowe z wierzchołkiem y 8,9. Oś hali x −47,5 to jednocześnie oś bramy,
+schodów i mapy: z każdego miejsca wiadomo, gdzie jest góra, a gdzie sztab.
+
+```
+            x −60,5                −49,6 −45,4                −34,5
+   z 0   ···············  K U Ź N I A  ·  start (−47,5; 0)  ···│ śluza → hala stacji
+   z 9,4 ─────────────────────┤ BRAMA ├──[okno]──[okno]────────┤
+         │ balkon        T A R A S  (y 0)            balkon    │
+   z 13,8├──────barierka────┤ schody ├────barierka─────────────┤
+         │ pod tarasem:     │  w dół │   pod tarasem:          │
+         │ KUCHNIA, kolejka │        │   pralnia, skład        │
+   z 22  │                  └────────┘                         ├──► TUNEL KURIERÓW z 21,6–23,8 ─┐
+         │ tor  │ prze-  │    aleja   │  OBÓZ: namioty,        │    (pochylnia −4,8 → 0)        │
+         │ skład│ ładunek│    tłumu   │  prycze, dzieci        ├──► SZPITAL POLOWY z 24,6–36,6  │ x −16,5
+         │ pan- │ skrzyń │  (linie na │  ognisko               │                                ▼
+   z 38  │ cerny│        │  podłodze) │                        │                     Peron 2 (z 13)
+         │ „Iskra”       │                                     ├──► DRUKARNIA I NADAJNIK z 38,6–48,6
+         │      │   P L A C  Ć W I C Z E Ń   (z 39–50)         │
+   z 51  │ portal├───────────── podest +0,6 ───────────────────┤
+         │ na   │  S Z T A B: makieta, radiostacje, tablica    ├──► ZBROJOWNIA z 50,6–61,6
+   z 62  └──────┴────────── MAPA MIASTA 16 × 7 m ──────────────┘
+```
+
+| Przestrzeń            | Zakres (x; z), y               | Barwa                    | Funkcja i znak rozpoznawczy                                             |
+| --------------------- | ------------------------------ | ------------------------ | ----------------------------------------------------------------------- |
+| Taras i hala          | −60,5…−34,5; 9,8…62, −4,8      | chłodny błękit, bursztyn | obóz, kuchnia, przeładunek, plac ćwiczeń, skład pancerny, sztab w głębi |
+| Sztab (podest w hali) | −56…−34,5; 51…62               | bursztyn, błękit         | mapa z sukcesami gracza, makieta, radiostacje, tablica operacji         |
+| Szpital polowy        | −33,9…−21; 24,6…36,6           | ciepła biel, zieleń      | łóżka, triaż, nosze                                                     |
+| Drukarnia i nadajnik  | −33,9…−22; 38,6…48,6           | bursztyn, fiolet         | maszyna z biegnącą wstęgą ulotek, studio radia Iskry                    |
+| Zbrojownia            | −33,9…−22; 50,6…61,6           | błękit, biel             | broń według stopnia rozbudowy, zdobyczny sprzęt Kurogane na warsztacie  |
+| Tunel kurierów        | −34…−15,4; 21,6…23,8 i 14…23,8 | zieleń                   | skrót na Peron 2: hala → tunel → targ → mostek → śluza → Kuźnia         |
+
+**Rozwój.** Jedna liczba rządzi wszystkim: stan osobowy ruchu, liczony z poziomu gracza, poziomu kryjówki i ukończonych misji
+(`src/world/hubMovement.ts`, wagi i progi w `src/data/hub/movement.json`). Progi dają pięć stopni; kawałki nakładki `expansion.json`
+i wpisy tłumu mają warunek `strength`. Liczba wisi na tablicy w hali, więc gracz widzi, że to jego robota.
+
+**Tłum.** Bliscy bohaterowie to zwykli mieszkańcy (`npcs`) z kwestiami. Reszta to figury z `src/data/hub/crowd.json`: jeden szkielet
+wypalony do tekstury kości i instancje na karcie graficznej, każda z własnym strojem, wzrostem i fazą ruchu.
+
+**M15.** Misja dzieje się nad halą. Zejście jest zamknięte: ludzi z dołu wywieziono składem, a brama i okna są zaspawane blachą.
+`buildM15.mjs` pomija wszystko, co leży w Dolnej, i stawia płyty w otworach.
+
 ## Historia: projekt z XI 2026
 
 Sekcje niżej opisują poprzedni układ i jego rundy poprawek. Generator tamtej wersji (`tools/hub/hideout/`) usunięto w XII 2026.
