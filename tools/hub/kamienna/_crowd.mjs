@@ -1,13 +1,13 @@
 // Tłum Kamiennej Dolnej: kto, gdzie i od jakiego stanu osobowego ruchu → src/data/hub/crowd.json.
 import { readFileSync } from 'node:fs';
-import { AXIS, DAIS, FLOOR } from './_dolna.mjs';
+import { DAIS, FLOOR } from './_dolna.mjs';
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const CASTS = read('./crowdCasts.json');
 const { stages } = read('../../../src/data/hub/movement.json');
-/** Koniec ostatniego etapu: rozkład ludzi dochodzących już po ostatnim progu. */
-const FULL = 400;
+/** Tuż pod największym stanem osobowym (poziom 30, kryjówka 10, 20 misji = 384): każdy kiedyś przychodzi. */
+const FULL = 380;
 
 const ADULTS = Object.keys(CASTS).filter(
   (id) => /^tlum/.test(id) && id !== 'tlum14' && id !== 'tlum15',
@@ -794,7 +794,7 @@ export function buildCrowd(L) {
     ),
   ];
   console.log(
-    `crowd.json: ${[60, 160, 276, 404]
+    `crowd.json: ${[60, 160, 276, 384]
       .map(
         (h) =>
           `${everyone.filter(({ from }) => from <= h).length} osób przy ${h}`,

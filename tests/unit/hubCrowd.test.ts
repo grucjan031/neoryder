@@ -11,10 +11,16 @@ import {
   type CrowdPerson,
   type HubCrowdDef,
 } from '../../src/world/hubCrowd';
-import { hubMovement } from '../../src/world/hubMovement';
+import { hubMovement, movementHeadcount } from '../../src/world/hubMovement';
 import { loadHubLayout } from '../../src/world/hubSchema';
 
 const DT = 1 / 30;
+/** Koniec gry: najwyższy poziom gracza i kryjówki, cała kampania. */
+const FULL = movementHeadcount({
+  playerLevel: 30,
+  hideoutLevel: 10,
+  missions: 20,
+});
 const FAR = { x: 500, y: 0, z: 500 };
 const crowdAt = (headcount: number, def: HubCrowdDef = hubCrowd) =>
   new HubCrowd(def, headcount, new Rng('tlum'), tuning.hub);
@@ -38,16 +44,19 @@ describe('kto jest w Kamiennej Dolnej', () => {
       before = now;
     }
     expect(crowdAt(hubMovement.base).people.length).toBeGreaterThan(30);
-    expect(crowdAt(404).people.length).toBeGreaterThan(200);
+    expect(crowdAt(FULL).people.length).toBeGreaterThan(200);
+    // Każdy wpis tłumu jest osiągalny w grze.
+    const last = Math.max(...hubCrowd.figures.map(({ from }) => from));
+    expect(last).toBeLessThanOrEqual(FULL);
     // Tablica nie kłamie w dół: widać najwyżej tylu, ilu liczy ruch.
-    for (const headcount of [...stages, 404])
+    for (const headcount of [...stages, FULL])
       expect(crowdAt(headcount).people.length + named.length).toBeLessThan(
         headcount + 20,
       );
   });
 
   it('obok siebie nie stoją dwie te same sylwetki', () => {
-    const people = crowdAt(404).people.filter(({ walker }) => !walker);
+    const people = crowdAt(FULL).people.filter(({ walker }) => !walker);
     for (const a of people)
       for (const b of people)
         if (a.id < b.id && a.cast === b.cast)
@@ -62,7 +71,7 @@ describe('kto jest w Kamiennej Dolnej', () => {
   });
 
   it('nikt nie stoi w nikim ani w mieszkańcu z imieniem', () => {
-    const people = crowdAt(404).people.filter(({ walker }) => !walker);
+    const people = crowdAt(FULL).people.filter(({ walker }) => !walker);
     const spots = [...people.map(({ position }) => position), ...others];
     spots.forEach((a, i) =>
       spots.slice(i + 1).forEach((b) => {
@@ -78,7 +87,7 @@ describe('kto jest w Kamiennej Dolnej', () => {
 
 describe('ruch po trasach', () => {
   it('przez dziesięć minut wszyscy krążą, nikt nie utyka i nie wchodzi w drugiego', () => {
-    const crowd = crowdAt(404);
+    const crowd = crowdAt(FULL);
     const still = new Map<number, number>();
     const walked = new Map<number, number>();
     let clash = 0;
@@ -139,7 +148,7 @@ describe('ruch po trasach', () => {
       points.some(({ stop }) => stop?.cargo === 'unload'),
     );
     expect(lane).toBeGreaterThanOrEqual(0);
-    const crowd = crowdAt(404);
+    const crowd = crowdAt(FULL);
     const walker = crowd.walkers.find((w) => w.lane === lane)!;
     const seen = new Set<boolean>();
     for (let t = 0; t < 400; t += DT) {
@@ -152,7 +161,7 @@ describe('ruch po trasach', () => {
 
 describe('reakcja na gracza', () => {
   it('stojący obraca głowę, a zajęty ćwiczeniem nie', () => {
-    const crowd = crowdAt(404);
+    const crowd = crowdAt(FULL);
     const free = crowd.people.find((p) => p.clip === 'talk' && !p.walker)!;
     const busy = crowd.people.find((p) => p.clip === 'jab')!;
     for (const [p, turns] of [
@@ -170,7 +179,7 @@ describe('reakcja na gracza', () => {
   });
 
   it('kwestie grupy nie powtarzają się, dopóki są inne, a późne czekają na etap', () => {
-    const crowd = crowdAt(404);
+    const crowd = crowdAt(FULL);
     const group = hubCrowdTexts.groups.find(({ late }) => late)!;
     const person = crowd.people.find((p) => p.group === group.id)!;
     const lines = (stage: number, count: number) =>

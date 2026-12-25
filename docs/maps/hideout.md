@@ -72,7 +72,7 @@ i szyld nad granatową kotarą. W środku 7,4 × 6,4 m, wysokość 3,3 m, pośro
 
 **Miejsce na rozbudowę:** na zachód od x −32,4 (przy z > 13,9) i na południe od z 21,2 nie ma nic. Skrzydło rozbudowy zajmuje x −70…−15,
 z −23,5…9,4, więc korytarz z czerpni może iść tylko na południowy zachód. Nowa sala potrzebuje własnego lica ściany i wpisu
-`room(…)` z `parent`, bo ściana sąsiada znika razem z jego wnętrzem. Zapas: 2 światła do limitu 76.
+`room(…)` z `parent`, bo ściana sąsiada znika razem z jego wnętrzem. Południowy zachód zajmuje od 25 XII Kamienna Dolna (y −4,8).
 
 ### Kamienna Dolna (25 XII 2026)
 
@@ -80,47 +80,69 @@ Druga, nigdy nieotwarta stacja pod Kuźnią: Kurogane kupiło linię i skreśli�
 Mieszka tu i pracuje reszta Iskry. Gracz widzi ją od pierwszej sekundy: południowa ściana Kuźni ma otwartą bramę i rząd okien,
 a za nimi taras i hala na pięćdziesiąt metrów w głąb, z tłumem, sztandarami i mapą miasta na końcu.
 
-Podłoga dolnej hali y −4,8, taras y 0, sklepienie tubingowe z wierzchołkiem y 8,9. Oś hali x −47,5 to jednocześnie oś bramy,
-schodów i mapy: z każdego miejsca wiadomo, gdzie jest góra, a gdzie sztab.
+Podłoga dolnej hali y −4,8, taras y 0, sklepienie tubingowe z wierzchołkiem y 8,9. Oś hali x −47,2 to jednocześnie oś bramy,
+schodów i mapy: z każdego miejsca wiadomo, gdzie jest góra, a gdzie sztab. Generator: `_dolna.mjs` (bryły, meble, etapy), `_crowd.mjs` (tłum).
 
 ```
-            x −60,5                −49,6 −45,4                −34,5
-   z 0   ···············  K U Ź N I A  ·  start (−47,5; 0)  ···│ śluza → hala stacji
-   z 9,4 ─────────────────────┤ BRAMA ├──[okno]──[okno]────────┤
-         │ balkon        T A R A S  (y 0)            balkon    │
-   z 13,8├──────barierka────┤ schody ├────barierka─────────────┤
+            x −60,2                −49,9 −44,5                −34,2
+   z 0   ···············  K U Ź N I A  ·  start (−47,5; 0)  ···│ śluza (−34…−28) → hala stacji
+   z 5   ······················································│··· wejście na SCHODY KURIERÓW (x −31…−29,2)
+   z 9,8 ─────────────────────┤ BRAMA ├──[okno]─[okno]─[okno]──┤         │ bieg w dół pod posadzką
+         │ balkon        T A R A S  (y 0)            balkon    │         │
+   z 13,8├──────barierka────┤ schody ├────barierka─────────────┤◄────────┘ korytarz z 13,5–15,5 (y −4,8)
          │ pod tarasem:     │  w dół │   pod tarasem:          │
-         │ KUCHNIA, kolejka │        │   pralnia, skład        │
-   z 22  │                  └────────┘                         ├──► TUNEL KURIERÓW z 21,6–23,8 ─┐
-         │ tor  │ prze-  │    aleja   │  OBÓZ: namioty,        │    (pochylnia −4,8 → 0)        │
-         │ skład│ ładunek│    tłumu   │  prycze, dzieci        ├──► SZPITAL POLOWY z 24,6–36,6  │ x −16,5
-         │ pan- │ skrzyń │  (linie na │  ognisko               │                                ▼
-   z 38  │ cerny│        │  podłodze) │                        │                     Peron 2 (z 13)
-         │ „Iskra”       │                                     ├──► DRUKARNIA I NADAJNIK z 38,6–48,6
-         │      │   P L A C  Ć W I C Z E Ń   (z 39–50)         │
-   z 51  │ portal├───────────── podest +0,6 ───────────────────┤
-         │ na   │  S Z T A B: makieta, radiostacje, tablica    ├──► ZBROJOWNIA z 50,6–61,6
-   z 62  └──────┴────────── MAPA MIASTA 16 × 7 m ──────────────┘
+         │ KUCHNIA, stoły   │        │   PRALNIA               │
+   z 22  │                  └────────┘      LISTA OBECNYCH     │
+         │ tor  │ prze-  │    aleja   │  OBÓZ (z 24–40):       ├──► SZPITAL POLOWY z 25–37
+         │ skład│ ładunek│    tłumu   │  namioty, prycze,      │    x −33,8…−21, drzwi z 33,2–35,6
+         │ pan- │ skrzyń │  (napisy na│  dzieci, ognisko       │
+   z 39  │ cerny│        │  podłodze) │                        ├──► DRUKARNIA I NADAJNIK z 39–49
+         │ „Iskra”                                             │    x −33,8…−22,4, drzwi z 42,9–45,3
+         │      │   P L A C  Ć W I C Z E Ń   (z 40,6–51,6)     │
+   z 51  │ czoło├──────────── mównica Żubra ───────────────────┤
+         │ tune-│  S Z T A B (podest +0,4): makieta, radio-    ├──► ZBROJOWNIA z 51–62
+         │ lu   │  stacje, tablica operacji                    │    x −33,8…−22,4, drzwi z 55,3–57,7
+   z 63,8└──────┴────────── MAPA MIASTA ───────┤ WYJŚCIE ├─────┘
 ```
 
 | Przestrzeń            | Zakres (x; z), y               | Barwa                    | Funkcja i znak rozpoznawczy                                             |
 | --------------------- | ------------------------------ | ------------------------ | ----------------------------------------------------------------------- |
-| Taras i hala          | −60,5…−34,5; 9,8…62, −4,8      | chłodny błękit, bursztyn | obóz, kuchnia, przeładunek, plac ćwiczeń, skład pancerny, sztab w głębi |
-| Sztab (podest w hali) | −56…−34,5; 51…62               | bursztyn, błękit         | mapa z sukcesami gracza, makieta, radiostacje, tablica operacji         |
-| Szpital polowy        | −33,9…−21; 24,6…36,6           | ciepła biel, zieleń      | łóżka, triaż, nosze                                                     |
-| Drukarnia i nadajnik  | −33,9…−22; 38,6…48,6           | bursztyn, fiolet         | maszyna z biegnącą wstęgą ulotek, studio radia Iskry                    |
-| Zbrojownia            | −33,9…−22; 50,6…61,6           | błękit, biel             | broń według stopnia rozbudowy, zdobyczny sprzęt Kurogane na warsztacie  |
-| Tunel kurierów        | −34…−15,4; 21,6…23,8 i 14…23,8 | zieleń                   | skrót na Peron 2: hala → tunel → targ → mostek → śluza → Kuźnia         |
+| Taras i hala          | −60,2…−34,2; 9,8…63,8, −4,8    | chłodny błękit, bursztyn | obóz, kuchnia, przeładunek, plac ćwiczeń, skład pancerny, sztab w głębi |
+| Sztab (podest w hali) | −54,8…−38; 52,8…63,8, −4,4     | bursztyn, błękit         | mapa z sukcesami gracza, makieta, radiostacje, tablica operacji         |
+| Szpital polowy        | −33,8…−21; 25…37               | ciepła biel, zieleń      | łóżka, kolejność przyjęć, nosze, kotara sali operacyjnej                |
+| Drukarnia i nadajnik  | −33,8…−22,4; 39…49             | bursztyn, fiolet         | maszyna drukarska, ulotki na sznurach, studio radia Iskry               |
+| Zbrojownia            | −33,8…−22,4; 51…62             | błękit, biel             | stojaki, zdobyczny dron na stole Kani, tarcza z godłem Kurogane         |
+| Schody kurierów       | −31…−29,2; 5…15,5 (y 0 → −4,8) | zieleń                   | skrót: hala → korytarz → schody → śluza, trzy kroki od peronów          |
+
+**Orientacja.** Stacje używane co run zostały na górze, w Kuźni i przy śluzie. Dolna jest dla chętnych: nad bramą neon „KAMIENNA DOLNA”,
+na posadzce strzałki do sal, nad drzwiami szyldy, a z powrotem prowadzą „KUŹNIA ↑” nad schodami i „ŚLUZA I PERONY ↑” nad schodami kurierów.
+Plan stacji (M) ma dziewięć nowych stref.
 
 **Rozwój.** Jedna liczba rządzi wszystkim: stan osobowy ruchu, liczony z poziomu gracza, poziomu kryjówki i ukończonych misji
-(`src/world/hubMovement.ts`, wagi i progi w `src/data/hub/movement.json`). Progi dają pięć stopni; kawałki nakładki `expansion.json`
-i wpisy tłumu mają warunek `strength`. Liczba wisi na tablicy w hali, więc gracz widzi, że to jego robota.
+(`src/world/hubMovement.ts`, wagi i progi w `src/data/hub/movement.json`). Kawałki nakładki `expansion.json` i wpisy tłumu mają warunek
+`strength` / `from`. Liczba świeci na tablicy „JEST NAS …” na wprost bramy, więc gracz widzi, że to jego robota.
 
-**Tłum.** Bliscy bohaterowie to zwykli mieszkańcy (`npcs`) z kwestiami. Reszta to figury z `src/data/hub/crowd.json`: jeden szkielet
-wypalony do tekstury kości i instancje na karcie graficznej, każda z własnym strojem, wzrostem i fazą ruchu.
+| Gracz (przykład)                 | Stan osobowy | Etap | Tłum w Dolnej | Co dochodzi                                                                  |
+| -------------------------------- | ------------ | ---- | ------------- | ---------------------------------------------------------------------------- |
+| poziom 1, początek               | 60           | 1    | 50            | pojedyncze osoby przy stołach, dwoje ćwiczących, puste prycze                |
+| poziom 10, kryjówka 3, 7–8 misji | ok. 160      | 3    | 97            | girlandy, dron zwiadowczy pod sklepieniem, pancerze na ścianie, kolejki      |
+| poziom 20, kryjówka 6, 16 misji  | ok. 276      | 4    | 170           | pełne stoły, szereg ćwiczących, kolejne zdobycze, wielkie sztandary sztabu   |
+| poziom 30, kryjówka 10, 20 misji | 384          | 5    | 218           | tłum na całej alei, neon „KAMIENNA STOI”, lampiony, wszystkie znaki na mapie |
 
-**M15.** Misja dzieje się nad halą. Zejście jest zamknięte: ludzi z dołu wywieziono składem, a brama i okna są zaspawane blachą.
-`buildM15.mjs` pomija wszystko, co leży w Dolnej, i stawia płyty w otworach.
+Do tego dwanaście osób z imieniem (`LEADERS`), obecnych zawsze, i dziewięć śladów do obejrzenia (`TRACES`).
+
+**Tłum.** Reszta to figury z `src/data/hub/crowd.json`: jeden szkielet wypalony do tekstury kości i instancje na karcie graficznej,
+każda z własnym strojem, odcieniem i fazą ruchu. Generator przerywa pracę, gdy ktoś stoi w meblu, trasa przechodzi przez człowieka
+albo dwie te same sylwetki są bliżej niż 3 m. Szczegóły: `docs/systems/hub.md` („Ruch i tłum”).
+
+**Kolizje.** Sklepienie ma schodkowe bryły dla ciała (`vaultColliders`), bo z barierki tarasu da się podwójnym skokiem dosięgnąć
+wezgłowia. Sonda gracza z `--advanced`: zero upadków, wyjść poza obrys i pułapek.
+
+**M15.** Misja dzieje się nad halą. Ludzie przeczekują obławę za bramą zaspawaną od środka (wspominają o tym Halszka i Dyszel).
+`buildM15.mjs` pomija wszystko, co leży w Dolnej, i stawia płyty w bramie, oknach i na schodach kurierów (`dolnaPlates`).
+
+**Światło.** Układ ma 95 świateł z limitem 100 w schemacie; pula rysuje 8 naraz, a światła Dolnej liczą się tylko dla oka w Dolnej
+albo przy oknach Kuźni (`visibleFrom`). Resztę robi emisja neonów, map i tablic oraz plamy światła na ścianach.
 
 ## Historia: projekt z XI 2026
 

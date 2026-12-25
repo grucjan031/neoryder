@@ -386,7 +386,7 @@
       "yaw": 90,
       "clip": "talk",
       "group": "queue",
-      "from": 325
+      "from": 322
     },
     {
       "cast": "tlum11",
@@ -524,7 +524,7 @@
       "yaw": 180,
       "clip": "sit",
       "group": "mess",
-      "from": 328
+      "from": 324
     },
     {
       "cast": "tlum04",
@@ -562,7 +562,7 @@
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
-      "from": 331
+      "from": 326
     },
     {
       "cast": "tlum06",
@@ -613,7 +613,7 @@
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
-      "from": 334
+      "from": 329
     },
     {
       "cast": "tlum12",
@@ -638,7 +638,7 @@
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
-      "from": 337
+      "from": 331
     },
     {
       "cast": "tlum11",
@@ -784,7 +784,7 @@
       "yaw": 0,
       "clip": "atEase",
       "group": "terrace",
-      "from": 340
+      "from": 333
     },
     {
       "cast": "tlum07",
@@ -992,7 +992,7 @@
       "yaw": 160,
       "clip": "guard",
       "group": "briefing",
-      "from": 343
+      "from": 336
     },
     {
       "cast": "tlum03",
@@ -1053,7 +1053,7 @@
       "yaw": 40,
       "clip": "talk",
       "group": "fire",
-      "from": 346
+      "from": 338
     },
     {
       "cast": "tlum06",
@@ -1384,7 +1384,7 @@
       "yaw": 0,
       "clip": "jab",
       "group": "drill",
-      "from": 349,
+      "from": 340,
       "phase": 0
     },
     {
@@ -1397,7 +1397,7 @@
       "yaw": 0,
       "clip": "jab",
       "group": "drill",
-      "from": 352,
+      "from": 343,
       "phase": 0
     },
     {
@@ -1410,7 +1410,7 @@
       "yaw": 0,
       "clip": "jab",
       "group": "drill",
-      "from": 355,
+      "from": 345,
       "phase": 0
     },
     {
@@ -1423,7 +1423,7 @@
       "yaw": 0,
       "clip": "jab",
       "group": "drill",
-      "from": 358,
+      "from": 347,
       "phase": 0
     },
     {
@@ -1436,7 +1436,7 @@
       "yaw": 0,
       "clip": "jab",
       "group": "drill",
-      "from": 361,
+      "from": 350,
       "phase": 0
     },
     {
@@ -1549,7 +1549,7 @@
       "yaw": -60,
       "clip": "read",
       "group": "hq",
-      "from": 364
+      "from": 352
     },
     {
       "cast": "tlum06",
@@ -1597,7 +1597,7 @@
       "yaw": -90,
       "clip": "idle",
       "group": "hq",
-      "from": 367
+      "from": 354
     },
     {
       "cast": "tlum16",
@@ -1763,7 +1763,7 @@
       "yaw": 90,
       "clip": "lie",
       "group": "wounded",
-      "from": 370
+      "from": 357
     },
     {
       "cast": "tlum09",
@@ -1946,7 +1946,7 @@
       "yaw": 90,
       "clip": "talk",
       "group": "press",
-      "from": 373
+      "from": 359
     },
     {
       "cast": "tlum10",
@@ -1959,7 +1959,7 @@
       "yaw": -90,
       "clip": "read",
       "group": "press",
-      "from": 376
+      "from": 361
     },
     {
       "cast": "tlum06",
@@ -2057,7 +2057,7 @@
       "yaw": 180,
       "clip": "pick",
       "group": "armory",
-      "from": 379
+      "from": 364
     },
     {
       "cast": "tlum07",
@@ -2237,7 +2237,7 @@
       "yaw": 95,
       "clip": "talk",
       "group": "station",
-      "from": 382
+      "from": 366
     },
     {
       "cast": "tlum11",
@@ -2249,7 +2249,7 @@
       "yaw": -85,
       "clip": "idle",
       "group": "station",
-      "from": 385
+      "from": 368
     },
     {
       "cast": "tlum09",
@@ -2261,7 +2261,7 @@
       "yaw": 95,
       "clip": "talk",
       "group": "station",
-      "from": 388
+      "from": 371
     },
     {
       "cast": "tlum12",
@@ -2273,7 +2273,7 @@
       "yaw": -85,
       "clip": "idle",
       "group": "station",
-      "from": 391
+      "from": 373
     },
     {
       "cast": "tlum07",
@@ -2441,7 +2441,7 @@
       "yaw": -15,
       "clip": "atEase",
       "group": "hall",
-      "from": 394
+      "from": 375
     },
     {
       "cast": "tlum07",
@@ -2477,7 +2477,7 @@
       "yaw": 60,
       "clip": "idle",
       "group": "hall",
-      "from": 397
+      "from": 378
     }
   ],
   "lanes": [
@@ -2744,7 +2744,7 @@
           ]
         },
         {
-          "from": 313,
+          "from": 312,
           "at": 0.67,
           "clip": "march",
           "team": [
@@ -2851,7 +2851,7 @@
           ]
         },
         {
-          "from": 316,
+          "from": 315,
           "at": 0.8,
           "clip": "carry",
           "team": [
@@ -2939,7 +2939,7 @@
           ]
         },
         {
-          "from": 319,
+          "from": 317,
           "at": 0.84,
           "clip": "walk",
           "team": [{ "cast": "tlum16", "scale": 0.95, "tint": "#ffffff" }]
@@ -2951,7 +2951,7 @@
           "team": [{ "cast": "tlum08", "scale": 0.99, "tint": "#9fb3a8" }]
         },
         {
-          "from": 322,
+          "from": 319,
           "at": 0.58,
           "clip": "walk",
           "team": [

@@ -247,7 +247,7 @@ powitanie (klucz debug `debug:<kind>`). `query('hubArrival')` zwraca
 
 `AudioSystem.setAmbience(sources | null)` przyjmuje źródła `{ kind, position: Vec3,
 radiusM, gain? }` (fire, generator, drip, steam, screens, crowd, radio, jukebox,
-cooking). `updateAmbience(paused = false)` aktualizuje panoramę i głośność względem
+cooking; w Kamiennej Dolnej także murmur, drill, press, hammer z `stationSounds.ts`). `updateAmbience(paused = false)` aktualizuje panoramę i głośność względem
 istniejącego listenera; pauza zatrzymuje grafy. `activeAmbience` zwraca aktywne
 `{ kind, gain }`. `setTrainPass(progress | null, hubTuning)` steruje kosmetycznym
 dudnieniem (postęp 0..1, kierunek świata zachód → wschód). Wszystkie grafy należą
@@ -2189,6 +2189,17 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 `NpcTexts.conversations?`: `{ id; npcs: string[]; radiusM?; lines: {npc; text}[] }[]`.
 `loadNpcTexts(data, npcs?)` sprawdza schemat i przy przekazanym układzie także id uczestników.
 `conversations[].until` i `npcs[].campaignLines[].until?`: element znika po ukończeniu misji `until`.
+
+### Kryjówka: stan osobowy ruchu i tłum
+
+- `movementHeadcount({ playerLevel, hideoutLevel, missions }, rules?): number` i `movementStage(headcount, rules?): number`
+  (`src/world/hubMovement.ts`, dane `src/data/hub/movement.json`).
+- `applyHubExpansion(layout, hideout, headcount?)` (domyślnie liczony z postępu): warunek elementu `when.strength` (liczba całkowita > 0) to najmniejszy stan osobowy,
+  a `{people}` w `neonTexts` zamienia się na jego wartość.
+- `new HubCrowd(def, headcount, rng, tuning.hub)` (`src/world/hubCrowd.ts`): `step(dt, player, feet, others)`, `nearest(...)`,
+  `say(person, stage, seconds)`; stan bez Three.js. Schematy: `hubCrowdSchema`, `hubCrowdTextsSchema`.
+- `rooms[].links?: { room, door }[]`: dodatkowe drzwi między pomieszczeniami; `hubHallVisible(rooms, here, visible)`.
+- `query('hubCrowd')`: `{ headcount, people, visible }`.
 
 ### Kryjówka: rozbudowa, straż, łóżka
 
