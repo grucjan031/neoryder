@@ -11971,6 +11971,54 @@
     {
       "kind": "poster",
       "texture": "dol_routes",
+      "position": { "x": -31.9, "y": -3.25, "z": 15.47 },
+      "size": { "w": 1.5, "h": 1.12 },
+      "yaw": 3.1416,
+      "glow": 0.4
+    },
+    {
+      "kind": "poster",
+      "texture": "dol_leaflet",
+      "position": { "x": -30.2, "y": -3.2, "z": 15.47 },
+      "size": { "w": 0.66, "h": 0.88 },
+      "yaw": 3.1416,
+      "glow": 0.3
+    },
+    {
+      "kind": "poster",
+      "texture": "dol_banner_iskra",
+      "position": { "x": -33.2, "y": -3.45, "z": 15.47 },
+      "size": { "w": 0.74, "h": 2.2 },
+      "yaw": 3.1416,
+      "glow": 0.32
+    },
+    {
+      "kind": "poster",
+      "texture": "dol_leaflet",
+      "position": { "x": -30.98, "y": 0.85, "z": 8.4 },
+      "size": { "w": 0.54, "h": 0.72 },
+      "yaw": 1.5708,
+      "glow": 0.22
+    },
+    {
+      "kind": "poster",
+      "texture": "dol_leaflet",
+      "position": { "x": -30.98, "y": -0.65, "z": 9.9 },
+      "size": { "w": 0.54, "h": 0.72 },
+      "yaw": 1.5708,
+      "glow": 0.22
+    },
+    {
+      "kind": "poster",
+      "texture": "dol_leaflet",
+      "position": { "x": -30.98, "y": -2.15, "z": 11.4 },
+      "size": { "w": 0.54, "h": 0.72 },
+      "yaw": 1.5708,
+      "glow": 0.22
+    },
+    {
+      "kind": "poster",
+      "texture": "dol_routes",
       "position": { "x": -30.98, "y": 1.55, "z": 6.05 },
       "size": { "w": 0.92, "h": 0.69 },
       "yaw": 1.5708,

@@ -984,6 +984,34 @@ function shaftLife(L) {
   decor(L, 'kz_lamp_amber', -32, FLOOR + 2.1, SHAFT.end - 0.02, PI, {
     scale: 0.65,
   });
+  // Goście z góry czytają po drodze plakaty, a gońcy sprawdzają zmiany tras na ścianie.
+  const south = SHAFT.end - 0.03;
+  panel(L, 'poster', 'dol_routes', -31.9, FLOOR + 1.55, south, 1.5, 1.12, PI, {
+    glow: 0.4,
+  });
+  panel(L, 'poster', 'dol_leaflet', -30.2, FLOOR + 1.6, south, 0.66, 0.88, PI, {
+    glow: 0.3,
+  });
+  panel(
+    L,
+    'poster',
+    'dol_banner_iskra',
+    -33.2,
+    FLOOR + 1.35,
+    south,
+    0.74,
+    2.2,
+    PI,
+    { glow: 0.32 },
+  );
+  for (const [z, y] of [
+    [8.4, 0.5],
+    [9.9, -1],
+    [11.4, -2.5],
+  ])
+    panel(L, 'poster', 'dol_leaflet', x0 + 0.02, y + 0.35, z, 0.54, 0.72, Q, {
+      glow: 0.22,
+    });
   panel(L, 'poster', 'dol_routes', x0 + 0.02, 1.55, 6.05, 0.92, 0.69, Q, {
     glow: 0.35,
   });
@@ -1086,16 +1114,16 @@ export const DOLNA_STAGES = {
       L,
       'JEST NAS {people}',
       AXIS,
-      5.72,
-      z - 0.07,
-      4.6,
-      0.66,
+      5.6,
+      z - 0.08,
+      5.4,
+      1.15,
       PI,
       C.amber,
     );
-    box(L, AXIS - 2.6, AXIS + 2.6, 5.28, 6.16, z - 0.04, z + 0.04, 'metal');
+    box(L, AXIS - 2.8, AXIS + 2.8, 4.94, 6.26, z - 0.05, z + 0.05, 'rubber');
     for (const x of [AXIS - 2.3, AXIS + 2.3])
-      box(L, x - 0.03, x + 0.03, 6.16, 7.6, z - 0.03, z + 0.03, 'metal');
+      box(L, x - 0.03, x + 0.03, 6.26, 7.6, z - 0.03, z + 0.03, 'metal');
   },
   100: (L) => {
     hungDrone(L, AXIS - 4.2, 3.1, 22, 0.5);
@@ -1129,15 +1157,15 @@ export const DOLNA_STAGES = {
       );
   },
   310: (L) => {
-    // Bursztynowe łuki na żebrach: hala widać z bramy po sam koniec.
+    // Napis nad mapą i lampiony pod żebrami: halę widać z bramy po sam koniec.
     neonText(
       L,
       'KAMIENNA STOI',
       AXIS,
-      6.05,
+      6.0,
       DOL.z1 - 0.7,
-      6.4,
-      0.9,
+      6.2,
+      1.25,
       PI,
       C.amber,
     );

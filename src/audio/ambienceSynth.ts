@@ -1,4 +1,5 @@
 import { concertSong, renderSong, songDurationS } from './concertSong';
+import { isStationSound, renderStationSound } from './stationSounds';
 import { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
 import type { AmbienceKind } from './ambienceSchema';
@@ -179,6 +180,10 @@ export class AmbienceSynth {
         case 'snore':
         case 'concert':
         case 'jukebox':
+        case 'murmur':
+        case 'drill':
+        case 'press':
+        case 'hammer':
           layer('buffer', 0, 'lowpass', p.filterHz);
           break;
       }
@@ -218,7 +223,8 @@ export class AmbienceSynth {
         'concert',
         'keys',
         'snore',
-      ].includes(kind)
+      ].includes(kind) &&
+      !isStationSound(kind)
     )
       return;
     const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
@@ -267,6 +273,14 @@ export class AmbienceSynth {
     const data = buffer.getChannelData(0);
     if (kind === 'concert') {
       yield* renderSong(concertSong, data, ctx.sampleRate, t.concert, rng);
+    } else if (isStationSound(kind)) {
+      yield* renderStationSound(
+        kind,
+        data,
+        ctx.sampleRate,
+        t.ambienceStation,
+        rng,
+      );
     } else if (kind === 'beep') {
       const span = t.ambienceBeepDurationS;
       for (

@@ -3,7 +3,7 @@
 // Użycie: node tools/screens/hideoutShots.mjs [katalog] [audit|fpp|all] [filtr nazwy] [misje|all]
 // SHOT_UPGRADES=all|<id>:<0-3>,…: rozbudowa skrzydła i jego ujęcia. SHOT_PORT: stały port serwera Vite.
 // Domyślnie: artifacts/maps/hideout/after, all. Uruchamia własny serwer Vite i zamyka go na końcu.
-import { readdirSync, realpathSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -113,6 +113,10 @@ const WING = [
   ['fpp-68-wing-post', 'hub tp -65.4 1.4 85 0'],
   ['fpp-69-guard-balcony', 'hub tp 5.2 -3.4 130 -6 5.5'],
 ];
+/** SHOT_VIEWS: plik JSON z własnymi kadrami [[nazwa, komenda]] zamiast listy. */
+const CUSTOM = process.env.SHOT_VIEWS
+  ? JSON.parse(readFileSync(process.env.SHOT_VIEWS, 'utf8'))
+  : null;
 const UPGRADES = process.env.SHOT_UPGRADES;
 /** Wszystkie misje kampanii: tak kryjówkę widzi gracz po M20. */
 const ALL_MISSIONS = readdirSync('src/data/missions')
@@ -209,7 +213,7 @@ try {
     await page.close();
   }
   if (mode !== 'audit') {
-    const queue = [...FPP, ...(UPGRADES ? WING : [])].filter(
+    const queue = (CUSTOM ?? [...FPP, ...(UPGRADES ? WING : [])]).filter(
       ([name]) => !filter || name.match(filter),
     );
     const worker = async () => {

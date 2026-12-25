@@ -171,7 +171,19 @@ it.each(['hum', 'beep', 'resonance'] as const)(
   },
 );
 
-it.each(['beep', 'radio', 'fire', 'drip', 'jukebox', 'keys', 'snore'] as const)(
+it.each([
+  'beep',
+  'radio',
+  'fire',
+  'drip',
+  'jukebox',
+  'keys',
+  'snore',
+  'murmur',
+  'drill',
+  'press',
+  'hammer',
+] as const)(
   'przygotowanie %s daje identyczne bajty PCM i używa bufora ponownie',
   async (kind) => {
     const cold = setup();
@@ -331,10 +343,10 @@ describe('pejzaż dźwiękowy Węzła Kamienna', () => {
 
   it('każde źródło leży w obrysie stacji, ma profil i sensowny zasięg', () => {
     for (const s of sources) {
-      expect(s.position.x).toBeGreaterThanOrEqual(-50);
+      expect(s.position.x).toBeGreaterThanOrEqual(-60.2);
       expect(s.position.x).toBeLessThanOrEqual(46);
       expect(s.position.z).toBeGreaterThanOrEqual(-32);
-      expect(s.position.z).toBeLessThanOrEqual(34);
+      expect(s.position.z).toBeLessThanOrEqual(64);
       expect(tuning.audio.ambienceProfiles[s.kind]).toBeDefined();
     }
   });

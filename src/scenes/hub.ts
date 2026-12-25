@@ -927,7 +927,9 @@ export class HubScene implements Scene {
       this.root,
       this.layout,
       this.fauna.sources,
-      this.layout.id === 'hideout' ? hubShifts.get(this.shift)!.sounds : {},
+      this.layout.id === 'hideout'
+        ? { ...hubShifts.get(this.shift)!.sounds, ...this.crowdLoudness() }
+        : {},
       this.concert?.stage ?? null,
     );
     await ctx.audio?.prepareAmbience();
@@ -2407,6 +2409,15 @@ export class HubScene implements Scene {
   }
 
   /** Wieczorem Jarek siedzi z gitarą na scenie baru; o innych porach koncertu nie ma. */
+  /** Im więcej ludzi, tym głośniejszy gwar i musztra w Kamiennej Dolnej. */
+  private crowdLoudness(): Record<string, number> {
+    const { quietShare, fullAtPeople } = this.ctx.tuning.audio.ambienceStation;
+    const level =
+      quietShare +
+      (1 - quietShare) * Math.min(1, this.headcount / fullAtPeople);
+    return { murmur: level, drill: level };
+  }
+
   private async buildConcert(): Promise<void> {
     const { ctx } = this;
     const player = this.npcStates.find(({ def }) => def.id === CONCERT_NPC);
