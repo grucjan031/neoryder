@@ -5,6 +5,7 @@ Powierzchnie, medalion osi czasu, atlasy tabliczek, nadruków i ekranów, teksty
 w manifest.json i catalog.json. Pola atlasów (`LABELS`, `GOODS`, `CELLS`) czytają zestawy tools/blender/sets/run33_*.py.
 """
 import json
+import math
 import random
 import sys
 from math import cos, pi, sin
@@ -305,17 +306,79 @@ def wall_shop():
     return surface(col, shade, ink)
 
 
+def wall_back():
+    # Zaplecze: farba olejna do wysokości barku, tynk, strzałki i ślady po wózkach.
+    import numpy as np
+    col, shade, ink, h = wall("#7d8496", "#3d5a66", 1.35, 37, None, 1.5)
+    y, x = grid()
+    line = (h > 1.35) & (h < 1.44)
+    col[line] = rgb(BRASS)
+    ink = np.maximum(ink, ((abs(h-1.35) < .012) | (abs(h-1.44) < .012))*.85)
+    pipe = (h > 3.62) & (h < 3.78)
+    col[pipe] = rgb("#a9afbf")
+    ink = np.maximum(ink, ((abs(h-3.62) < .014) | (abs(h-3.78) < .014))*.9)
+    ink = np.maximum(ink, pipe*((x % 341) < 5)*.8)
+
+    def marks(d):
+        rng = random.Random(8)
+        for x0 in (90,):
+            for k in range(3):
+                u = x0+k*44
+                d.polygon([(u, py(1.05)), (u+24, py(.87)), (u, py(.69)), (u+14, py(.69)), (u+38, py(.87)), (u+14, py(1.05))], fill="#8fb0a8")
+        for _ in range(9):
+            a, b = rng.random()*1024, .22+rng.random()*.5
+            d.line((a, py(b), a+40+rng.random()*90, py(b+rng.random()*.03)), fill="#2c4550", width=3)
+    return surface(drawn(col, marks), shade, ink)
+
+
+def wall_garden():
+    # Oranżeria: butelkowe kafle do pasa, nad nimi blady tynk z rycinami liści i pędów.
+    import numpy as np
+    col, shade, ink, h = wall("#a9bba4", "#2f5d55", 1.2, 41, 3.62, 0)
+    y, x = grid()
+    tile = h < 1.2
+    ink = np.maximum(ink, tile*(h > .12)*(((x % 128) < 3) | ((h % .3) < .012))*.55)
+    ink = np.maximum(ink, (abs(h-1.2) < .016)*.9)
+    col[(h > 1.2) & (h < 1.27)] = rgb(BRASS)
+
+    def plants(d):
+        c, leaf = "#5f8270", "#93b096"
+        for i, x0 in enumerate((110, 300, 512, 700, 905)):
+            top = (3.1, 2.5, 3.3, 2.7, 3.0)[i]
+            stem = []
+            for k in range(25):
+                t = k/24
+                stem.append((x0+22*math.sin(t*3+i), py(1.27+(top-1.27)*t)))
+            d.line(stem, fill=c, width=5, joint="curve")
+            for k in range(3, 24, 3):
+                (u, v), side = stem[k], 1 if k % 2 else -1
+                size = 74*(1-k/34)
+                if i % 3 == 0:
+                    d.polygon([(u, v), (u+side*size*.6, v-size*.55), (u+side*size*1.25, v-size*.5), (u+side*size*.75, v-size*.05)], fill=leaf, outline=c, width=3)
+                elif i % 3 == 1:
+                    for q in (.4, .75, 1.1):
+                        d.line((u, v, u+side*size*q, v-size*(1.2-q*.7)), fill=c, width=5)
+                else:
+                    d.ellipse((min(u, u+side*size), v-size*.62, max(u, u+side*size), v-size*.05), fill=leaf, outline=c, width=3)
+            u, v = stem[-1]
+            for q in range(9):
+                a = q*2*math.pi/9
+                d.line((u, v, u+30*math.cos(a), v-30*math.sin(a)), fill=c, width=3)
+            d.ellipse((u-9, v-9, u+9, v+9), fill="#d9a441")
+    return surface(drawn(col, plants), shade, ink)
+
+
 def ceiling():
-    # Sufit galerii: ciemne lamele i szynoprzewody.
+    # Sufit galerii: szerokie, spokojne lamele i szynoprzewody.
     import numpy as np
     n = 1024
     y, x = grid(n)
-    u = x % 64
-    col = np.ones((n, n, 3))*np.array(rgb("#4a5478"), float)
-    col[u > 40] = rgb("#232a47")
-    shade = .88+.2*noise(n, 6, 31, 4)
-    ink = ((u < 3) | ((u > 38) & (u < 42)))*.85
-    ink = np.maximum(ink, ((y % 512) < 4)*.7)
+    u = x % 128
+    col = np.ones((n, n, 3))*np.array(rgb("#39425f"), float)
+    col[u > 104] = rgb("#262d47")
+    shade = .9+.16*noise(n, 6, 31, 4)
+    ink = ((u < 2) | ((u > 103) & (u < 105)))*.6
+    ink = np.maximum(ink, ((y % 512) < 3)*.5)
     return surface(col, shade, ink)
 
 
@@ -457,6 +520,7 @@ SURFACES = {
     "run33_wall_daily": (wall_daily, "Ściana z fryzem codziennych rzeczy"), "run33_wall_robot": (wall_robot, "Ściana galerii robotów"),
     "run33_wall_planet": (wall_planet, "Ściana planetarium"), "run33_wall_legend": (wall_legend, "Ściana Gabinetu Bajek z wycinanką"),
     "run33_wall_white": (wall_white, "Ściana wystawy w montażu"), "run33_wall_shop": (wall_shop, "Ściana sklepu w pasy"),
+    "run33_wall_back": (wall_back, "Ściana zaplecza muzeum"), "run33_wall_garden": (wall_garden, "Ściana oranżerii z rycinami"),
     "run33_ceiling": (ceiling, "Sufit galerii z lameli"), "run33_parquet": (parquet, "Parkiet w jodełkę"),
     "run33_cloth": (tablecloth, "Obrus w kratę"), "run33_depth": (depth_floor, "Posadzka: mapa głębokości"),
     "run33_stars": (star_carpet, "Wykładzina planetarium"), "run33_parade": (robot_floor, "Posadzka galerii robotów"),

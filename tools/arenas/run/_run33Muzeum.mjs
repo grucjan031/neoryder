@@ -38,7 +38,7 @@ const room = (r, y, h, floor, wall, name, more = {}) => ({
 export const ROOMS = {
   foyer: room([-12, 8, 15.5, 26], 0, 4.1, FLOOR, 'hall', 'Kasa i szatnia'),
   shop: room([8, 22, 15.5, 26], 0, TOP, PARQUET, 'shop', 'Wyjście przez sklep'),
-  hall: room([-15.5, 15.5, -15.5, 15.5], 0, HALL, FLOOR, 'hall', 'Atrium', {
+  hall: room([-15.5, 15.5, -15.5, 15.5], 0, HALL, undefined, 'hall', 'Atrium', {
     ceil: undefined,
   }),
   flood: room(
@@ -73,9 +73,9 @@ export const ROOMS = {
     'robot',
     'Galeria robotów',
   ),
-  dock: room([-30, -10, -26, -15.5], 0, TOP, 'concrete', 'white', 'Rampa'),
-  lab: room([-10, 3, -26, -15.5], 0, 4.1, PARQUET, 'white', 'Pracownia'),
-  store: room([3, 30, -26, -15.5], 0, 4.1, 'concrete', 'white', 'Magazyn'),
+  dock: room([-30, -10, -26, -15.5], 0, TOP, 'concrete', 'back', 'Rampa'),
+  lab: room([-10, 3, -26, -15.5], 0, 4.1, PARQUET, 'back', 'Pracownia'),
+  store: room([3, 30, -26, -15.5], 0, 4.1, 'concrete', 'back', 'Magazyn'),
   planet: room(
     [-30, -15.5, -4, 15.5],
     UP,
@@ -89,7 +89,7 @@ export const ROOMS = {
     UP,
     4.1,
     T('garden'),
-    'white',
+    'garden',
     'Ogród ostatnich roślin',
     { ceil: undefined },
   ),
@@ -250,7 +250,7 @@ function spots(k, id, x, z, yaw = 0, color = WARM, power = 22, range = 9, o) {
   const { y, h } = ROOMS[id];
   k.deco(T('spots'), x, y + h - 0.01, z, yaw);
   if (power)
-    lit(k, id, x, h - 1.5, z, color, power, range, { priority: 3, ...o });
+    lit(k, id, x, h - 1.9, z, color, power, range, { priority: 3, ...o });
 }
 /** Ekran przewodnika audio na ścianie. */
 function voice(k, m, id, side, along, y, s = 1) {
@@ -341,6 +341,65 @@ function ringed(k, model, x, z, reason) {
   for (const rule of ['overlap', 'modelInModel'])
     k.arena.qaIgnore(rule, T(model), { x, z }, reason);
 }
+/** Ciała kopuły: szesnaście stycznych ścian i płaski wierzch, żeby nikt nie wyszedł na dach. */
+function cap(k, x, z, r, y0, y1) {
+  for (let i = 0; i < 16; i++) {
+    const a = (PI / 8) * i;
+    k.arena.block({
+      size: vec(2 * r * Math.tan(PI / 16) + 0.12, y1 - y0, 0.3),
+      position: vec(
+        x + (r + 0.12) * Math.sin(a),
+        (y0 + y1) / 2,
+        z + (r + 0.12) * Math.cos(a),
+      ),
+      rotation: vec(0, a, 0),
+      material: 'metal',
+      ...hidden,
+    });
+  }
+  k.solid(R(x - r, x + r, z - r, z + r), y1 - 0.35, y1, 'metal', hidden);
+}
+/** Ścianka działowa wystawy, 3 m; na niej obrazy po obu stronach. */
+function screenWall(k, y, axis, c, a, b, wall) {
+  const r =
+    axis === 'x' ? R(a, b, c - 0.14, c + 0.14) : R(c - 0.14, c + 0.14, a, b);
+  k.solid(r, y, y + 3, wall, still);
+  const g = 0.03;
+  k.solid(
+    R(r.minX - g, r.maxX + g, r.minZ - g, r.maxZ + g),
+    y + 3,
+    y + 3.07,
+    BRASS,
+    still,
+  );
+  k.solid(
+    R(r.minX - g, r.maxX + g, r.minZ - g, r.maxZ + g),
+    y,
+    y + 0.14,
+    NIGHT,
+    still,
+  );
+}
+/** Obraz na ściance: `s` wybiera stronę. */
+function hangBoth(k, m, y, axis, c, s, along, tex, w, h) {
+  const yaw = axis === 'x' ? (s > 0 ? 0 : PI) : s > 0 ? Q : -Q;
+  const p = (off) =>
+    axis === 'x' ? [along, c + s * off] : [c + s * off, along];
+  const [x, z] = p(0.17),
+    [px, pz] = p(0.206);
+  box(
+    k,
+    x,
+    y + 1.75,
+    z,
+    axis === 'x' ? w + 0.14 : 0.06,
+    h + 0.14,
+    axis === 'x' ? 0.06 : w + 0.14,
+    BRASS,
+    still,
+  );
+  m.print(tex, px, y + 1.75, pz, w, h, yaw);
+}
 /** Ośmiokąt ciała z czterech brył. */
 function octagon(k, x, z, r, y0, y1) {
   for (let i = 0; i < 4; i++)
@@ -366,18 +425,17 @@ function glaze(k, o) {
     g(o.c - w / 2 + (w * i) / bays, (lo + hi) / 2, 0.07, hi - lo, 0.14, NIGHT);
 }
 /** Pas wzdłuż ścian pokoju z przerwami na otwory: cokół, gzyms, listwa światła. */
-function band(k, id, y0, y1, depth, material, { skip = '' } = {}) {
+function band(k, id, y0, y1, depth, material, opts = still) {
   const { r, y } = ROOMS[id];
   const [x0, x1, z0, z1] = r;
   const lo = y + y0,
     hi = y + y1;
-  for (const [side, axis, at, a, b, s] of [
-    ['n', 'x', z0, x0, x1, 1],
-    ['s', 'x', z1, x0, x1, -1],
-    ['w', 'z', x0, z0, z1, 1],
-    ['e', 'z', x1, z0, z1, -1],
+  for (const [axis, at, a, b, s] of [
+    ['x', z0, x0, x1, 1],
+    ['x', z1, x0, x1, -1],
+    ['z', x0, z0, z1, 1],
+    ['z', x1, z0, z1, -1],
   ]) {
-    if (skip.includes(side)) continue;
     const gaps = OPENINGS.filter(
       (o) =>
         o.axis === axis &&
@@ -400,7 +458,7 @@ function band(k, id, y0, y1, depth, material, { skip = '' } = {}) {
         hi - lo,
         axis === 'x' ? depth : v - u,
         material,
-        still,
+        opts,
       );
   }
 }
@@ -409,18 +467,44 @@ function band(k, id, y0, y1, depth, material, { skip = '' } = {}) {
 
 function shell(k, m) {
   m.slabs({ noCeil: ['planet'] });
+  // Posadzka atrium z dwóch płyt: na przekątnej kwadratowej bryły gracz stojący w miejscu
+  // potrafił przelecieć przez podłogę (przypadek graniczny kontrolera Rapiera).
+  for (const [z0, z1] of [
+    [-15.5, 1.75],
+    [1.75, 15.5],
+  ])
+    k.solid(R(-15.5, 15.5, z0, z1), -0.38, 0, FLOOR, { walkable: true });
   m.walls();
   // Niebo: otwór pod kopułą planetarium; atrium: pas stropu wokół płyty kopuły.
   m.ceiling(ROOMS.planet.r, TOP, CEIL, [
     R(SKY.x - 6.4, SKY.x + 6.4, SKY.z - 6.4, SKY.z + 6.4),
   ]);
   m.ceiling(ROOMS.hall.r, HALL, CEIL, [R(-10.5, 10.5, -10.5, 10.5)], 0.3);
+  for (const s of [-1, 1]) {
+    box(k, 0, HALL - 0.02, s * 12.9, 21, 0.04, 0.16, 'light_white', still);
+    box(k, s * 12.9, HALL - 0.02, 0, 0.16, 0.04, 21, 'light_white', still);
+  }
   k.deco(T('skydome'), SKY.x, TOP + 0.02, SKY.z, 0);
   k.deco(T('dome'), 0, HALL, 0, 0);
   k.deco(T('glasshouse'), 22.75, TOP, 7.75, 0);
   // Szkło kopuł trzyma ciała, pociski liczą się z siatki modeli.
-  k.solid(R(-9, 9, -9, 9), 13.9, 14.3, 'metal', hidden);
-  k.solid(R(15.4, 30.1, -0.1, 15.6), TOP + 2.35, TOP + 2.7, 'metal', hidden);
+  cap(k, 0, 0, 10.2, HALL + 0.3, 14.3);
+  cap(k, SKY.x, SKY.z, 6, TOP, TOP + 3.9);
+  for (const [cx, cz, w, d] of [
+    [15.5, 7.75, 0.3, 15.9],
+    [30, 7.75, 0.3, 15.9],
+    [22.75, 0, 14.9, 0.3],
+    [22.75, 15.5, 14.9, 0.3],
+  ])
+    box(k, cx, TOP + 1.35, cz, w, 2.7, d, 'metal', hidden);
+  for (const s of [-1, 1])
+    k.arena.block({
+      size: vec(7.7, 0.3, 15.9),
+      position: vec(22.75 + s * 3.65, TOP + 1.4, 7.75),
+      rotation: vec(0, 0, -s * Math.atan2(2.1, 7.3)),
+      material: 'metal',
+      ...hidden,
+    });
   for (const id of Object.keys(ROOMS)) m.clad(id, null);
   for (const id of Object.keys(ROOMS)) {
     const { h } = ROOMS[id];
@@ -431,6 +515,8 @@ function shell(k, m) {
     if (h > 5) {
       band(k, id, 4.12, 4.48, 0.1, PORC);
       band(k, id, 4.06, 4.12, 0.12, BRASS);
+      // Nad gzymsem nie ma półki, na której dałoby się stanąć.
+      band(k, id, 4.48, h - 0.24, 0.12, 'metal', hidden);
     }
   }
   for (const o of OPENINGS.filter((q) => q.glass)) glaze(k, o);
@@ -446,25 +532,25 @@ function shell(k, m) {
     put(0.065, UP - 0.07, 0.02, 0.07, BRASS);
     put(0.02, UP - 0.43, 0.08, 0.04, 'light_white');
   };
-  const stairs = (from, to, w) =>
+  const stairs = (from, to, w, side) =>
     m.flight(from, to, w, {
       material: SAND,
-      side: PORC,
+      side,
       nose: BRASS,
       base: 0,
       rails: [-1, 1],
       railMaterial: BRASS,
     });
   // Sklep: podest z drzwi gabinetu i bieg na wschód.
-  stairs(vec(17.9, 0, 16.62), vec(10.2, UP, 16.62), 1.86);
+  stairs(vec(17.9, 0, 16.62), vec(10.2, UP, 16.62), 1.86, T('wall_shop'));
   lip('x', 17.6, 8.15, 10.2, 1);
   rail(k, 'x', 17.54, 8.2, 10.2, UP);
   // Burza: podest z planetarium i bieg na północ.
-  stairs(vec(-28.92, 0, -13.7), vec(-28.92, UP, -6), 1.84);
+  stairs(vec(-28.92, 0, -13.7), vec(-28.92, UP, -6), 1.84, T('wall_storm'));
   lip('z', -27.9, -6, -4.15, 1);
   rail(k, 'z', -27.96, -6, -4.2, UP);
   // Rampa: podest z wystawy i bieg na zachód.
-  stairs(vec(-19.8, 0, -17.5), vec(-12.1, UP, -17.5), 1.86);
+  stairs(vec(-19.8, 0, -17.5), vec(-12.1, UP, -17.5), 1.86, T('wall_back'));
   lip('x', -18.5, -12.1, -10.15, -1);
   rail(k, 'x', -18.44, -12.1, -10.2, UP);
   rail(k, 'x', -16.56, -12.1, -10.2, UP);
@@ -617,7 +703,7 @@ function bridge(k, axis, sign, c, half, inner) {
   const lo = Math.min(sign * inner, sign * 15.5),
     hi = Math.max(sign * inner, sign * 15.5);
   const rect = (a, b) => (axis === 'x' ? R(lo, hi, a, b) : R(a, b, lo, hi));
-  k.solid(rect(c - half, c + half), UP - 0.36, DECK, SAND, {
+  k.solid(rect(c - half, c + half), UP - 0.36, DECK, PARQUET, {
     walkable: true,
   });
   const a = Math.min(sign * 11.55, sign * 15.3),
@@ -697,6 +783,7 @@ function hall(k, m) {
   for (const [x, z] of RISERS) k.deco(T('hatch'), x, 0, z, 0);
   for (const [model, x, z] of [
     ['nest', 0, 0],
+    ['trails', 0, 0],
     ['buoy', 0.3, -0.2],
     ['tab_crane', -1.7, 4.7],
     ['tab_nest', 1.7, 4.7],
@@ -710,6 +797,8 @@ function hall(k, m) {
       z,
       'rampa jest pierścieniem, ten model stoi w jej pustym środku',
     );
+  // Ścieżki zwiedzania w posadzce: kolor prowadzi od kasy do sali, fiolet na rampę.
+  k.deco(T('trails'), 0, 0, 0, 0);
   // Przewodnik audio wita na osi wejścia.
   pylon(k, m, 6.2, 12.9, 0);
   pylon(k, m, -6.4, -12.9, 0);
@@ -799,7 +888,8 @@ function foyer(k, m) {
   m.npc('terminalGuard', -9.6, 20.8, Q, 'cowering');
   m.against('foyer', 's', -5.4, T('coats'));
   m.against('foyer', 's', -8.7, T('coats'));
-  m.put(T('headsets'), -10.6, 16.6, 0);
+  for (const z of [19.9, 21.6]) m.put(T('rope'), -5.4, z, 0);
+  m.put(T('headsets'), -11.2, 16.2, 0);
   m.against('foyer', 'n', 5.5, T('kiosk'));
   m.against('foyer', 'n', 6.9, T('kiosk'));
   for (const [x, z] of [
@@ -830,8 +920,8 @@ function shop(k, m) {
   for (const [x, z, yaw] of [
     [12.4, 19.6, 0],
     [12.4, 22, 0],
-    [20.6, 19.4, Q],
-    [20.6, 22.6, Q],
+    [21.22, 19.2, Q],
+    [21.22, 23, Q],
   ])
     m.put(T('shopshelf'), x, z, yaw);
   m.put(T('till'), 12.6, 24.2, PI);
@@ -853,7 +943,7 @@ function shop(k, m) {
   spots(k, 'shop', 18, 21, 0, WARM, 0);
   lit(k, 'shop', 16.6, 4.6, 21.6, WARM, 60, 13, { priority: 3 });
   lit(k, 'shop', 11.4, 3.4, 23, COLOR.amber, 22, 8);
-  lit(k, 'shop', 20.4, 3.2, 17.6, COLOR.violet, 18, 7);
+  lit(k, 'shop', 20.4, 3.2, 17.6, WARM, 14, 7);
 }
 
 /* ───────────── Dzielnice Dolne ───────────── */
@@ -864,7 +954,12 @@ function flood(k, m) {
     tz = 10.6;
   k.deco(T('tram'), tx, 0, tz, Q);
   box(k, tx + 2.45, 1.95, tz, 5.0, 3.9, 2.7, 'metal', hidden);
-  m.put(T('city'), -22.6, 1.3, 0);
+  // Makieta: niecka po pas i dwa pasy domów po bokach kanału.
+  solidParts(k, T('city'), -22.6, 0, 1.3, 0, [
+    [-3.62, 3.62, 0, 0.8, -2.12, 2.12],
+    [-3.3, 3.4, 0.8, 1.5, -1.85, -0.25],
+    [-3.3, 3.4, 0.8, 1.5, 0.25, 1.85],
+  ]);
   k.setPieces.push(
     {
       kind: 'waterSurface',
@@ -981,19 +1076,23 @@ function daily(k, m) {
   m.put(T('tab_chariot'), 16.6, 10.6, Q);
   m.put(T('tab_ritual'), 25.2, 11.2, -Q);
   m.put(T('rope'), 22.3, 6.2, Q);
-  m.put(T('bench'), 21.6, 12.6, 0);
+  m.put(T('bench'), 25, 14.8, 0);
+  m.put(T('bench'), 20, 7, Q);
+  screenWall(k, 0, 'z', 22.6, 11.6, 15.3, T('wall_daily'));
+  hangBoth(k, m, 0, 'z', 22.6, -1, 13.4, T('art_sock'), 1.3, 1.69);
+  hangBoth(k, m, 0, 'z', 22.6, 1, 13.4, T('art_cook'), 1.3, 1.69);
   m.art('daily', 'w', 11.4, 2.05, T('art_chair'), 1.5, 2);
-  m.art('daily', 's', 24, 2, T('intro_daily'), 1.05, 1.4);
-  m.art('daily', 's', 17.2, 2, T('art_sock'), 1.15, 1.5);
+  m.art('daily', 's', 24.6, 2, T('art_cradle'), 1.15, 1.5);
+  m.art('daily', 's', 17.2, 2, T('intro_daily'), 1.05, 1.4);
   m.art('daily', 'e', 7.4, 2.1, T('photos'), 3.6, 1.35);
-  m.art('daily', 'w', 3.2, 2, T('art_cook'), 1.15, 1.5);
+  m.art('daily', 'w', 3.2, 2, T('art_bell'), 1.15, 1.5);
   for (const [x, z] of [
     [16.1, 9.1],
     [16.1, 4.9],
   ])
     m.put(T('column'), x, z);
-  spots(k, 'daily', 23, 7, Q, WARM, 44, 9);
-  spots(k, 'daily', 20.4, 2.6, 0, COLOR.violet, 26, 7);
+  spots(k, 'daily', 23, 7, Q, WARM, 30, 9);
+  spots(k, 'daily', 20.4, 2.6, 0, COLOR.amber, 18, 7);
   spots(k, 'daily', 27.6, 12.8, 0, WARM, 30, 8);
   spots(k, 'daily', 18.6, 12.2, Q, WARM, 26, 8);
   m.npc('bioVisitor', 28.6, 1.6, -0.6, 'cowering');
@@ -1143,10 +1242,17 @@ function garden(k, m) {
   m.put(T('lawn'), 18.2, 8.2, 0.2, UP);
   m.put(T('tab_lawn'), 18.2, 9.6, 0, UP);
   m.put(T('tab_dandelion'), 21, 5.1, PI, UP);
-  m.put(T('bed_nettle'), 21.4, 12.2, 0, UP);
-  m.put(T('bed_thistle'), 26.8, 9.2, Q, UP);
-  m.put(T('bed_plantain'), 25, 13.4, 0, UP);
-  m.put(T('bed_nettle'), 23.4, 1.4, 0, UP);
+  // Zielsko nie zatrzymuje ciał, tylko koryto i gęsty środek kępy.
+  for (const [model, x, z, yaw] of [
+    ['bed_nettle', 21.4, 12.2, 0],
+    ['bed_thistle', 26.8, 9.2, Q],
+    ['bed_plantain', 25, 13.4, 0],
+    ['bed_nettle', 23.4, 1.4, 0],
+  ])
+    solidParts(k, T(model), x, UP, z, yaw, [
+      [-1.23, 1.23, 0, 0.62, -0.45, 0.45],
+      [-1, 1, 0.62, 1.3, -0.12, 0.12],
+    ]);
   m.put(T('bench'), 26.8, 5.6, Q, UP);
   m.put(T('bench'), 21.6, 14.4, 0, UP);
   for (const [x, z, yaw] of [
@@ -1162,9 +1268,9 @@ function garden(k, m) {
   m.art('garden', 'n', 19.4, 2, T('art_nettle'), 1.25, 1.62);
   k.fx('drip', 24.6, UP + 3.6, 9.4, 0.3);
   lit(k, 'garden', 22.6, 3.6, 7.6, WARM, 55, 10, { priority: 5 });
-  lit(k, 'garden', 19.2, 2.6, 12, COLOR.green, 28, 9);
+  lit(k, 'garden', 19.2, 2.6, 12, COLOR.green, 13, 9);
   lit(k, 'garden', 27, 2.6, 3, COLOR.amber, 28, 9);
-  lit(k, 'garden', 27.4, 2.6, 12.4, COLOR.green, 24, 8);
+  lit(k, 'garden', 27.4, 2.6, 12.4, COOL, 22, 8);
   m.npc('scientist', 28.4, 12.8, -2.2, 'cowering', UP);
 }
 
@@ -1185,7 +1291,12 @@ function legends(k, m) {
     blocksBullets: true,
   });
   box(k, -8.6, UP + 1.6, 18.6, 1.2, 1.2, 1.2, 'metal', hidden);
-  m.put(T('planetnik'), 4.6, 21.6, 0.35, UP);
+  solidParts(k, T('planetnik'), 4.6, UP, 21.6, 0.35, [
+    [-1.5, 1.5, 0, 0.32, -0.65, 0.65],
+    [-0.2, 0.8, 0.32, 2.1, -0.32, 0.32],
+    [-1.3, -1.1, 0.32, 2.3, -0.1, 0.1],
+    [-2.1, -0.3, 2.35, 3.3, -0.5, 0.5],
+  ]);
   m.put(T('case_circle'), -9.8, 23.8, 0.6, UP);
   m.put(T('tab_book'), 1.8, 20.4, PI, UP);
   m.put(T('tab_circle'), -8.3, 24.4, 0.6 + PI, UP);
@@ -1200,8 +1311,10 @@ function legends(k, m) {
   m.art('legends', 'w', 17.4, 2, T('intro_tales'), 1.05, 1.4);
   m.art('legends', 'w', 23.8, 2.05, T('art_dance'), 2.8, 1.575);
   voice(k, m, 'legends', 'e', 24.6, 2.5, 0.7);
-  spots(k, 'legends', -1.6, 20.2, 0, WARM, 46, 9);
-  spots(k, 'legends', 4.6, 20.6, 0, WARM, 26, 8);
+  screenWall(k, UP, 'z', -4.6, 22.2, 25.8, T('wall_legend'));
+  hangBoth(k, m, UP, 'z', -4.6, -1, 23.9, T('art_moon'), 2.4, 1.35);
+  spots(k, 'legends', -1.6, 20.2, 0, WARM, 30, 9);
+  spots(k, 'legends', 4.6, 20.6, 0, WARM, 20, 8);
   lit(k, 'legends', -8.6, 2.5, 19.2, COLOR.amber, 30, 8, { priority: 3 });
   lit(k, 'legends', -9.4, 2.4, 24, COLOR.violet, 22, 7);
 }
@@ -1211,46 +1324,9 @@ function legends(k, m) {
 function temp(k, m) {
   const at = (model, x, z, yaw = 0, scale) =>
     m.put(model, x, z, yaw, UP, scale);
-  // Białe ścianki działowe wystawy; na nich obrazy po obu stronach.
-  const stand = (axis, c, a, b) => {
-    const r =
-      axis === 'x' ? R(a, b, c - 0.14, c + 0.14) : R(c - 0.14, c + 0.14, a, b);
-    k.solid(r, UP, UP + 3, WHITE, still);
-    const g = 0.03;
-    k.solid(
-      R(r.minX - g, r.maxX + g, r.minZ - g, r.maxZ + g),
-      UP + 3,
-      UP + 3.07,
-      BRASS,
-      still,
-    );
-    k.solid(
-      R(r.minX - g, r.maxX + g, r.minZ - g, r.maxZ + g),
-      UP,
-      UP + 0.14,
-      NIGHT,
-      still,
-    );
-  };
-  const hangOn = (axis, c, s, along, tex, w, h) => {
-    const yaw = axis === 'x' ? (s > 0 ? 0 : PI) : s > 0 ? Q : -Q;
-    const p = (off) =>
-      axis === 'x' ? [along, c + s * off] : [c + s * off, along];
-    const [x, z] = p(0.17),
-      [px, pz] = p(0.206);
-    box(
-      k,
-      x,
-      UP + 1.75,
-      z,
-      axis === 'x' ? w + 0.14 : 0.06,
-      h + 0.14,
-      axis === 'x' ? 0.06 : w + 0.14,
-      BRASS,
-      still,
-    );
-    m.print(tex, px, UP + 1.75, pz, w, h, yaw);
-  };
+  const stand = (axis, c, a, b) => screenWall(k, UP, axis, c, a, b, WHITE);
+  const hangOn = (axis, c, s, along, tex, w, h) =>
+    hangBoth(k, m, UP, axis, c, s, along, tex, w, h);
   stand('z', -4.2, -23.4, -18.4);
   hangOn('z', -4.2, 1, -21.6, T('art_cranes'), 2.5, 1.4);
   hangOn('z', -4.2, -1, -20.9, T('photos'), 3.6, 1.35);
@@ -1259,6 +1335,14 @@ function temp(k, m) {
   hangOn('x', -21.6, -1, 8, T('intro_temp'), 1.05, 1.4);
   stand('z', 14.4, -24, -19.6);
   hangOn('z', 14.4, 1, -21.8, T('art_moon'), 2.4, 1.35);
+  // Taśma na podłodze czeka na resztę Prezesa.
+  for (const [x, z, yaw] of [
+    [0.6, -21.8, 0],
+    [8, -23.8, 0],
+    [16.8, -21.6, Q],
+    [-7.2, -21.6, Q],
+  ])
+    k.deco(T('tape'), x, UP, z, yaw);
   at(T('hand'), 0.6, -21.8, 0);
   at('lux_scaffold', 0.6, -24.2, 0);
   at(T('crate_a'), -7.6, -24.6, 0.2);
@@ -1299,7 +1383,7 @@ function dock(k, m) {
   m.put(T('hand'), -11.2, -20.2, 0.2, 0, 0.8);
   m.put(T('tab_head'), -17, -22.4, -Q);
   m.put(T('crate_a'), -23.6, -17, 0.15);
-  m.put(T('crate_b'), -28.8, -17, 0);
+  m.put(T('crate_b'), -29.05, -16.7, 0);
   m.put(T('crate_c'), -29, -19, Q);
   m.put(T('crate_r'), -18, -19.6, 0.3);
   m.put('trm_pallet_wrapped', -10.9, -25.2, 0);
@@ -1340,6 +1424,7 @@ function lab(k, m) {
   m.put('off_office_chair', -0.9, -24, -0.4);
   m.put(T('worktable'), -6.6, -19.4, 0);
   m.put(T('worktable'), 0.4, -18.9, 0);
+  m.put(T('worktable'), -3, -20.6, Q);
   m.against('lab', 's', 1.2, T('guard'));
   m.against('lab', 's', -7.4, T('rack_a'));
   m.put(T('crate_r'), 2, -24.8, 0);
@@ -1389,7 +1474,7 @@ function store(k, m) {
   spots(k, 'store', 7, -20.8, 0, WARM, 28, 9);
   spots(k, 'store', 15, -20.8, 0, WARM, 30, 9);
   spots(k, 'store', 22.6, -20.8, 0, WARM, 26, 9);
-  lit(k, 'store', 26.6, 2.6, -20.6, COLOR.violet, 40, 9, { priority: 5 });
+  lit(k, 'store', 26.6, 2.6, -20.6, COLOR.blue, 34, 9, { priority: 5 });
 }
 
 /* ───────────── elementy interaktywne ───────────── */

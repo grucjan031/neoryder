@@ -94,6 +94,8 @@ def run33_city(r):
     for k in SIDES:
         box(r, "bramka", 1.8, .98, .95+k*.17, .05, .28, .04, INK)
     box(r, "szlaban", 1.8, .98, .95, .03, .03, .32, AMBER)
+# Listowie bez konturu: tusz zalewałby drobne liście na czarno.
+LEAF, LIME = "mat_bio_leaf", "mat_bio_leaf_lime"
 
 
 @model(700, (.5, .4, 1))
@@ -351,7 +353,11 @@ def dais(r, rad, steps=2, mat=PORC, h=.17):
 def run33_throne(r):
     # Tron domowy: sedes na podium pod baldachimem, spłuczka z koroną, papier jak zwój dekretów.
     y = dais(r, 1.75, 3)
-    slab(r, "dywan", 0, y, .1, 1.4, .02, 1.7, .1, PLUM)
+    # Chodnik schodzi po stopniach: płat na stopniu i płat na czole.
+    for i, (z0, z1) in enumerate(((-.55, 1.03), (1.03, 1.35), (1.35, 1.67))):
+        top = y-i*.17
+        box(r, "dywan", 0, top+.012, (z0+z1)/2, .84, .024, z1-z0, PLUM)
+        box(r, "dywan", 0, top-.075, z1+.045, .84, .19, .09, PLUM)
     form(r, "noga", 0, .05, [(y, .26, .34, 0), (y+.05, .24, .32, 0), (y+.2, .17, .26, 0), (y+.32, .24, .33, 0), (y+.42, .27, .38, 0)], CREAM, 20)
     form(r, "deska", 0, .08, [(y+.42, .28, .39, 0), (y+.46, .29, .4, 0), (y+.475, .27, .38, 0)], WALNUT, 20)
     form(r, "otwor", 0, .12, [(y+.476, .17, .24, 0), (y+.48, .17, .24, 0)], INK, 18)
@@ -879,14 +885,14 @@ def run33_dandelion(r):
         a, d = rng.random()*tau, sqrt(rng.random())*.92
         h0 = y+.34-.32*d*d
         q = .1+.12*rng.random()
-        beam(r, "trawa", (d*cos(a), h0-.03, d*sin(a)), (d*cos(a)+rng.uniform(-.06, .06), h0+q, d*sin(a)+rng.uniform(-.06, .06)), .016, .006, MOSS)
+        beam(r, "trawa", (d*cos(a), h0-.03, d*sin(a)), (d*cos(a)+rng.uniform(-.06, .06), h0+q, d*sin(a)+rng.uniform(-.06, .06)), .016, .006, LEAF)
     # Liście rozety, łodyga, dmuchawiec i jeden żółty kwiat.
     for i in range(9):
         a = tau*i/9
         p = [(0, y+.36, 0), (.2*cos(a), y+.46, .2*sin(a)), (.42*cos(a), y+.36, .42*sin(a))]
         for u, v, w in ((p[0], p[1], .09), (p[1], p[2], .07)):
-            beam(r, "lisc", u, v, w, .012, SAGE)
-    wire(r, smooth([(0, y+.36, 0), (.03, y+.75, .02), (-.02, y+1.12, 0)], 4), .018, SAGE, 7)
+            beam(r, "lisc", u, v, w, .012, LIME)
+    wire(r, smooth([(0, y+.36, 0), (.03, y+.75, .02), (-.02, y+1.12, 0)], 4), .018, LIME, 7)
     c = (-.02, y+1.34, 0)
     ball(r, "dno", *c, .045, WALNUT, 10, 6)
     for i in range(70):
@@ -896,7 +902,7 @@ def run33_dandelion(r):
         d = (q*cos(a), e, q*sin(a))
         rod(r, "puch", c, tuple(c[m]+d[m]*.24 for m in range(3)), .003, CREAM, 3)
         chunk(r, "parasolik", tuple(c[m]+d[m]*.25 for m in range(3)), (.035, .035, .035), (45, a*57, 45), WHITE if i % 4 == 0 else CREAM)
-    wire(r, smooth([(.02, y+.36, .02), (.18, y+.6, .12), (.26, y+.78, .16)], 4), .013, SAGE, 6)
+    wire(r, smooth([(.02, y+.36, .02), (.18, y+.6, .12), (.26, y+.78, .16)], 4), .013, LIME, 6)
     for i in range(14):
         a = tau*i/14
         beam(r, "platek", (.26, y+.79, .16), (.26+.1*cos(a), y+.83, .16+.1*sin(a)), .035, .01, AMBER if i % 2 else OCHRE)
@@ -927,13 +933,13 @@ def run33_puff(r):
         ln = 1.42+.06*(i % 3)
         d = (q*cos(a), e, q*sin(a))
         tip = tuple(v*ln for v in d)
-        rod(r, "szypulka", tuple(v*.18 for v in d), tip, .006, BRASS, 3)
+        rod(r, "szypulka", tuple(v*.18 for v in d), tip, .006, LIME, 3)
         u = (-sin(a), 0, cos(a))
         w = (d[1]*u[2]-d[2]*u[1], d[2]*u[0]-d[0]*u[2], d[0]*u[1]-d[1]*u[0])
         for t in range(3):
             b = tau*t/3+i
             e2 = tuple(tip[m]+(u[m]*cos(b)+w[m]*sin(b))*.13+d[m]*.05 for m in range(3))
-            beam(r, "puch", tip, e2, .009, .009, CREAM)
+            beam(r, "puch", tip, e2, .012, .012, LIME)
         ball(r, "swiatelko", *tip, .022, WHITE, 5, 3)
     rod(r, "pret", (0, .15, 0), (0, 2.4, 0), .025, BRASS, 8)
 
@@ -947,10 +953,10 @@ def run33_lawn(r):
     for i in range(300):
         x, z = rng.uniform(-.55, .55), rng.uniform(-.55, .55)
         h = .08+.09*rng.random()
-        beam(r, "zdzblo", (x, .67, z), (x+rng.uniform(-.03, .03), .68+h, z+rng.uniform(-.03, .03)), .018, .006, (MOSS, SAGE)[i % 5 == 0])
+        beam(r, "zdzblo", (x, .67, z), (x+rng.uniform(-.03, .03), .68+h, z+rng.uniform(-.03, .03)), .018, .006, (LEAF, LIME)[i % 5 == 0])
     for i in range(7):
         x, z = rng.uniform(-.45, .45), rng.uniform(-.45, .45)
-        rod(r, "lodyga", (x, .67, z), (x, .85, z), .004, SAGE, 4)
+        rod(r, "lodyga", (x, .67, z), (x, .85, z), .004, LIME, 4)
         drum(r, "stokrotka", x, z, .85, .858, .032, CREAM, 8)
         drum(r, "srodek", x, z, .858, .868, .013, AMBER, 6)
     goods(r, "keep", 0, .36, .655, .9, .32)
@@ -975,26 +981,26 @@ def bed(kind):
             z = rng.uniform(-.22, .22)
             if kind == 0:  # pokrzywy
                 h = .7+.5*rng.random()
-                rod(r, "lodyga", (x, .58, z), (x+.04, .58+h, z), .012, SAGE, 5)
+                rod(r, "lodyga", (x, .58, z), (x+.04, .58+h, z), .012, LIME, 5)
                 for j in range(6):
                     for q in (0, pi):
-                        leaf((x+.04*j/6, .7+h*j/6.5, z), q+j*pi/2, .2-.015*j, .09, .05, MOSS)
+                        leaf((x+.04*j/6, .7+h*j/6.5, z), q+j*pi/2, .2-.015*j, .09, .05, LEAF)
             elif kind == 1:  # osty
                 h = .8+.5*rng.random()
-                rod(r, "lodyga", (x, .58, z), (x, .58+h, z), .016, SAGE, 6)
+                rod(r, "lodyga", (x, .58, z), (x, .58+h, z), .016, LIME, 6)
                 for j in range(5):
-                    leaf((x, .66+h*j/6, z), j*2.4, .3-.03*j, .06, .06, SAGE)
-                form(r, "koszyczek", x, z, [(.56+h, .03, .03, 0), (.62+h, .06, .06, 0), (.68+h, .045, .045, 0)], MOSS, 9)
+                    leaf((x, .66+h*j/6, z), j*2.4, .3-.03*j, .06, .06, LIME)
+                form(r, "koszyczek", x, z, [(.56+h, .03, .03, 0), (.62+h, .06, .06, 0), (.68+h, .045, .045, 0)], LEAF, 9)
                 for j in range(8):
                     a = tau*j/8
                     beam(r, "kwiat", (x+.02*cos(a), .67+h, z+.02*sin(a)), (x+.06*cos(a), .77+h, z+.06*sin(a)), .02, .012, VIOLET if j % 4 == 0 else PLUM)
             else:  # babka i rumianek
                 for j in range(6):
-                    leaf((x, .59, z), tau*j/6+i, .26, .1, .08, (MOSS, SAGE)[i % 2])
+                    leaf((x, .59, z), tau*j/6+i, .26, .1, .08, (LEAF, LIME)[i % 2])
                 for j in range(3):
                     h = .3+.35*rng.random()
                     xx, zz = x+rng.uniform(-.06, .06), z+rng.uniform(-.06, .06)
-                    rod(r, "lodyga", (x, .59, z), (xx, .6+h, zz), .006, SAGE, 4)
+                    rod(r, "lodyga", (x, .59, z), (xx, .6+h, zz), .006, LIME, 4)
                     if i % 2:
                         form(r, "klos", xx, zz, [(.6+h, .008, .008, 0), (.66+h, .016, .016, 0), (.76+h, .006, .006, 0)], WALNUT, 6)
                     else:

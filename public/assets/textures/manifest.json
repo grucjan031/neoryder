@@ -8205,9 +8205,9 @@
     "path": "surfaces/run33_ceiling.webp",
     "width": 1024,
     "height": 1024,
-    "dominantColor": "#485275",
+    "dominantColor": "#38415d",
     "description": "Sufit galerii z lameli",
-    "bytes": 10760
+    "bytes": 6396
   },
   {
     "id": "run33_parquet",
@@ -8738,5 +8738,25 @@
     "dominantColor": "#ede6d4",
     "description": "Obraz: ołtarz skarpet",
     "bytes": 99256
+  },
+  {
+    "id": "run33_wall_back",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_back.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7c8295",
+    "description": "Ściana zaplecza muzeum",
+    "bytes": 8492
+  },
+  {
+    "id": "run33_wall_garden",
+    "category": "surfaces",
+    "path": "surfaces/run33_wall_garden.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a9baa4",
+    "description": "Ściana oranżerii z rycinami",
+    "bytes": 27188
   }
 ]

@@ -8409,5 +8409,25 @@
     "subject": "Obraz: ołtarz skarpet",
     "prompt": "ComfyUI SDXL: washing machine as an altar with candles, single socks hanging on a line above it, dark chapel, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
     "set": "run33"
+  },
+  {
+    "id": "run33_wall_back",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana zaplecza muzeum",
+    "subject": "Ściana zaplecza muzeum",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_wall_garden",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana oranżerii z rycinami",
+    "subject": "Ściana oranżerii z rycinami",
+    "prompt": "Proceduralne: tools/textures/run33.py",
+    "set": "run33"
   }
 ]

@@ -19,7 +19,7 @@ PORC, NIGHT, SAND, MOSS = ("mat_run33_"+n for n in ("porcelain", "night", "sand"
 PARQUET, WALLWHITE, STARS = "mat_run33_parquet", "mat_run33_wall_white", "mat_run33_stars"
 BRASS, COPPER, CREAM, PLUM = "mat_vlt_brass", "mat_run30_copper", "mat_run30_cream", "mat_run31_plum"
 GRAPH, OCHRE, ROYAL, SAGE = "mat_run31_graphite", "mat_run31_ochre", "mat_run31_royal", "mat_run31_sage"
-STEEL, INK, WALNUT, PINE = "mat_mtr_steel", "mat_vlt_dark", "mat_res_dark_walnut", "mat_run6_plank"
+STEEL, INK, WALNUT, PINE = "mat_mtr_steel", "mat_vlt_dark", "mat_run33_walnut", "mat_run6_plank"
 SCREEN, TAB, PRINT = "mat_screen_run33", "mat_label_run33", "mat_label_run33_goods"
 for _m, _c in ((SCREEN, (.3, .4, 1, 1)), (TAB, (.95, .9, .78, 1)), (PRINT, (.8, .7, .5, 1))):
     ba.PALETTE[_m] = (_c, .35)
@@ -116,20 +116,21 @@ def run33_ramp(r):
     # Bieg i podest: płyta, jasna nawierzchnia, mosiężne krawędzie, światło pod spodem.
     for a0, a1, y in ((start, top, ramp_y), (top, end-360, deck)):
         sweep(r, "plyta", [(r0, -.02), (r1, -.02), (r1, -.34), (r1-.3, -.42), (r0+.3, -.42), (r0, -.34)], a0, a1, y, PORC)
-        sweep(r, "nawierzchnia", [(r0+.16, 0), (r1-.16, 0), (r1-.16, -.03), (r0+.16, -.03)], a0, a1, y, SAND)
+        sweep(r, "nawierzchnia", [(r0+.16, 0), (r1-.16, 0), (r1-.16, -.03), (r0+.16, -.03)], a0, a1, y, "mat_run33_parquet")
         for rad in (r0+.08, r1-.08):
             sweep(r, "krawedz", [(rad-.08, .012), (rad+.08, .012), (rad+.08, -.03), (rad-.08, -.03)], a0, a1, y, BRASS)
         for rad in (r0-.012, r1+.012):
             sweep(r, "pas", [(rad-.012, -.14), (rad+.012, -.14), (rad+.012, -.2), (rad-.012, -.2)], a0, a1, y, BRASS)
-    # Oś czasu na nawierzchni: poprzeczki co 7,5 stopnia, na biegu i podeście.
-    for i in range(1, 56):
-        a = start-7.5*i
+    # Oś czasu na nawierzchni: mosiężna listwa w poprzek co 15 stopni, na biegu i podeście.
+    for i in range(1, 28):
+        a = start-15*i
         if a < end-360+2:
             break
         y = ramp_y(a) if a > top else 4.5
-        long = .9 if i % 4 == 0 else .35
-        p, q = polar(a, r0+.2, y+.004), polar(a, r0+.2+long, y+.004)
-        beam(r, "podzialka", p, q, .05, .012, NIGHT, up=(0, 1, 0))
+        beam(r, "podzialka", polar(a, r0+.16, y+.003), polar(a, r1-.16, y+.003), .035, .012, BRASS, up=(0, 1, 0))
+    for rad in (r0+.42, r1-.42):
+        for a0, a1, y in ((start, top, ramp_y), (top, end-360, deck)):
+            sweep(r, "zylka", [(rad-.02, .007), (rad+.02, .007), (rad+.02, -.01), (rad-.02, -.01)], a0, a1, y, BRASS)
     sweep(r, "lampa", [(r0+.5, -.43), (r0+.62, -.43), (r0+.62, -.46), (r0+.5, -.46)], 62, end-360+4, lambda a: ramp_y(a) if a > top else 4.5, WHITE)
     sweep(r, "lampa", [(r1-.62, -.43), (r1-.5, -.43), (r1-.5, -.46), (r1-.62, -.46)], 62, end-360+4, lambda a: ramp_y(a) if a > top else 4.5, WHITE)
     # Cokół pod niską częścią biegu.
@@ -181,8 +182,17 @@ def run33_ramp(r):
                     p = at(-.42+i*.21, my+.05*(i % 2), .045)
                     q = at(-.42+i*.21, my+.05*(i % 2), .075)
                     rod(r, "moneta", p, q, .075, (BRASS, COPPER)[i % 2], 12)
-    # Balustrady: struny co 2,5 stopnia i poręcz; przerwy przy mostkach.
+    # Balustrady: słupki co 10 stopni, cztery linki i poręcz; przerwy przy mostkach.
     gaps = [(-6.6, 6.6), (-96.6, -83.4), (-186.6, -173.4), (end-360-1, 114.6-360)]
+
+    def flush(rad, run):
+        if len(run) < 2:
+            return
+        wire(r, [polar(b, rad, h+1.06) for b, h in run], .036, BRASS, 6)
+        for up in (.24, .44, .64, .84):
+            wire(r, [polar(b, rad, h+up) for b, h in run], .011, STEEL, 3)
+        for b, h in (run[0], run[-1]):
+            rod(r, "slupek", polar(b, rad, h), polar(b, rad, h+1.05), .03, BRASS, 6)
 
     def fence(rad, a0, a1, y, open_=()):
         n = round(abs(a1-a0)/2.5)
@@ -190,22 +200,20 @@ def run33_ramp(r):
         for i in range(n+1):
             b = a0+(a1-a0)*i/n
             if any(u < b < v for u, v in open_):
-                if len(run) > 1:
-                    wire(r, run, .036, BRASS, 6)
+                flush(rad, run)
                 run = []
                 continue
             h = y(b)
-            run.append(polar(b, rad, h+1.06))
-            thick = i % 8 == 0
-            rod(r, "struna", polar(b, rad, h), polar(b, rad, h+1.05), .026 if thick else .011, BRASS, 5 if thick else 3)
-        if len(run) > 1:
-            wire(r, run, .036, BRASS, 6)
+            run.append((b, h))
+            if i % 4 == 0:
+                rod(r, "slupek", polar(b, rad, h), polar(b, rad, h+1.05), .024, BRASS, 6)
+        flush(rad, run)
     for rad in (r0+.08, r1-.08):
         fence(rad, start, top, ramp_y)
         fence(rad, top, end-360, deck, gaps if rad > 10 else ())
-    for t in range(13):
-        rad = r0+.08+(r1-r0-.16)*t/12
-        rod(r, "struna", polar(end, rad, 4.5), polar(end, rad, 5.55), .011, BRASS, 4)
+    for up in (.24, .44, .64, .84):
+        rod(r, "linka", polar(end, r0+.08, 4.5+up), polar(end, r1-.08, 4.5+up), .011, STEEL, 4)
+    rod(r, "slupek", polar(end, (r0+r1)/2, 4.5), polar(end, (r0+r1)/2, 5.55), .024, BRASS, 6)
     rod(r, "porecz", polar(end, r0+.08, 5.56), polar(end, r1-.08, 5.56), .036, BRASS, 6)
     # Słupy: smukłe, z mosiężną obejmą; niosą podest.
     for b in (28, 52, 118, 142, 196, 225, 254, 286, 315, 344):
@@ -426,10 +434,8 @@ def run33_feeder(r):
 
 def railing(w):
     def build(r):
-        n = round(w/.125)
-        for i in range(n):
-            x = -w/2+(i+.5)*w/n
-            rod(r, "struna", (x, .02, 0), (x, 1.05, 0), .011, BRASS, 4)
+        for y in (.24, .44, .64, .84):
+            rod(r, "linka", (-w/2, y, 0), (w/2, y, 0), .011, STEEL, 4)
         for x in (-w/2+.03, w/2-.03):
             rod(r, "slupek", (x, 0, 0), (x, 1.05, 0), .026, BRASS, 6)
         rod(r, "porecz", (-w/2, 1.06, 0), (w/2, 1.06, 0), .036, BRASS, 7)
@@ -751,6 +757,50 @@ def run33_gate(r):
     for a in (0, 120, 240):
         b = radians(a)
         rod(r, "ramie", (.16, .76, -.05), (.16+.5*max(.05, cos(b)), .76-.42*abs(sin(b)), -.05+.12*sin(b)), .02, STEEL, 7)
+
+
+def trail(r, pts, mat, w=.14, y=.008, dash=0):
+    """Pasek w posadzce przez punkty (x, z); odcinki wzdłuż osi, `dash` dzieli je na kreski."""
+    for i, ((x0, z0), (x1, z1)) in enumerate(zip(pts, pts[1:])):
+        dx, dz = x1-x0, z1-z0
+        n = abs(dx)+abs(dz)
+        u, v = dx/n, dz/n
+        a, b = (w/2 if i else 0), n+w/2
+        parts = [(a, b)]
+        if dash:
+            k = max(1, round((b-a)/(dash*1.6)))
+            step = (b-a)/k
+            parts = [(a+j*step, a+j*step+step*.62) for j in range(k)]
+        for p, q in parts:
+            m = (p+q)/2
+            box(r, "pasek", x0+u*m, y/2, z0+v*m, abs(u)*(q-p)+abs(v)*w, y, abs(v)*(q-p)+abs(u)*w, mat)
+
+
+@model(1200, (0, .01, 1))
+def run33_trails(r):
+    # Ścieżki zwiedzania od bramek do sal; kropka na końcu, strzałki po drodze. Fiolet prowadzi na rampę.
+    for mat, pts in (
+        (SAGE, [(-.84, 19), (-.84, 12.5), (-12.7, 12.5), (-12.7, 6), (-14.6, 6)]),
+        (ROYAL, [(-.56, 19), (-.56, 12.24), (-12.4, 12.24), (-12.4, -10), (-14.6, -10)]),
+        (OCHRE, [(.84, 19), (.84, 12.5), (12.7, 12.5), (12.7, 7), (14.6, 7)]),
+        (PORC, [(.56, 19), (.56, 12.24), (12.4, 12.24), (12.4, -8), (14.6, -8)]),
+        (PLUM, [(0, 19), (0, 10.1), (2.4, 10.1)]),
+    ):
+        trail(r, pts, mat)
+        x, z = pts[-1]
+        drum(r, "kropka", x, z, 0, .009, .3, mat, 20)
+        drum(r, "srodek", x, z, 0, .011, .14, NIGHT, 16)
+
+
+@model(200, (.3, .3, 1))
+def run33_tape(r):
+    # Taśma na podłodze w miejscu brakującego eksponatu, 2,8 × 2,2 m, z krzyżykiem na środku.
+    for z in SIDES:
+        trail(r, [(-1.4, z*1.1), (1.4, z*1.1)], OCHRE, .07, .006, .4)
+    for x in SIDES:
+        trail(r, [(x*1.4, -1.1), (x*1.4, 1.1)], OCHRE, .07, .006, .4)
+    for k in SIDES:
+        beam(r, "krzyzyk", (-.22, .003, -.22*k), (.22, .003, .22*k), .06, .006, OCHRE, up=(0, 1, 0))
 
 
 @model(1300, (.3, .2, 1))

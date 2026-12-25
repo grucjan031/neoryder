@@ -139,6 +139,8 @@ export type SurfaceTexture =
   | 'run33_wall_legend'
   | 'run33_wall_white'
   | 'run33_wall_shop'
+  | 'run33_wall_back'
+  | 'run33_wall_garden'
   | 'run33_ceiling'
   | 'run33_parquet'
   | 'run33_cloth'
