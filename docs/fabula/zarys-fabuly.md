@@ -16,7 +16,7 @@ Neo-Ryd to miasto budowane na własnych dachach: korporacje na górze, reszta co
 2. **Nazwy rzeczowe.** Tytuły misji mają jedno do trzech słów i nazywają miejsce, rzecz albo czynność. Zakazane: „Operacja …”, „Cień”, „Mrok”, „Zemsta”, „Ostateczny”, „Przebudzenie”, „Krwawy”, angielskie wtrącenia dla efektu, kalambury w tytułach, pseudonimy w stylu „Śmierć” czy „Wilk”. Postacie mają zwykłe imiona i nazwiska albo ksywki z konkretnym pochodzeniem.
 3. **Dialogi.** Kwestie krótkie (zwykle do dwóch zdań), konkret zamiast patosu. Informacja wynika z rozmowy, a nie z wykładu. Bez one-linerów po zabójstwie, bez złoczyńców śmiejących się w głośnikach, bez „nie różnimy się tak bardzo”, bez „to dopiero początek”. Postacie przerywają sobie, mylą się, czegoś nie wiedzą.
 4. **Humor** tylko sytuacyjny i suchy (głównie Mira i Bajt), nigdy w scenach straty.
-5. **Zakaz nazw chronionych** (AGENTS.md): używamy wyłącznie _ostrze plazmowe_, _Rezonans_, _Rezonanci_, _Koalicja_.
+5. **Zakaz nazw chronionych** (AGENTS.md): używamy wyłącznie *ostrze plazmowe*, *Rezonans*, *Rezonanci*, *Koalicja*.
 6. **Kolory.** W opisach otoczenia tylko neony z palety ADR 0006: bursztyn, zieleń, fiolet, błękit królewski, ciepła biel; otoczenie ciemne i chłodne. Czerwień należy do wrogów, cyan do gracza, magenta do Rezonansu. Fabuła tę zasadę wykorzystuje (pkt 3.3).
 7. **Cywile** nigdy nie są celem gracza. W misjach są osobami do uwolnienia, ochrony albo wyprowadzenia.
 8. **Przekleństwa i brutalność.** Ludzie z dołu klną, jak klnie się naprawdę: pod ostrzałem, ze złości, ze strachu, po stracie. Przekleństwo ma wynikać z sytuacji i coś mówić o postaci, a nie zdobić co drugą kwestię; w spokojnej scenie jedno celne słowo działa mocniej niż pięć. Kto jak klnie:
@@ -48,17 +48,17 @@ Neo-Ryd to miasto budowane na własnych dachach: korporacje na górze, reszta co
 
 Pionowe miasto nad dawną deltą rzeki. Każdy poziom stoi na dachach poprzedniego, więc im niżej, tym mniej nieba.
 
-| Poziom     | Charakter                                                                                                                                                                           | Kto rządzi             |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Poziom | Charakter | Kto rządzi |
+| --- | --- | --- |
 | **Niecka** | Najstarsza część, poniżej linii powodziowej: wilgoć, pompy, zamknięte linie metra, targi pod estakadami. Kryjówka Iskry: nieczynna stacja metra **Kamienna**, zamknięta po powodzi. | nikt; patrole Kurogane |
-| **Huty**   | Pas przemysłowy na wschodzie dołu: odlewnie, magazyny portowe, kolej towarowa, bocznice, podstacje.                                                                                 | Kurogane Arms          |
-| **Bulwar** | Poziom handlowy na estakadach: targ, budki z makaronem, holoreklamy, bloki mieszkalne, bezpłatne przychodnie Helixa.                                                                | wszyscy po trochu      |
-| **Taras**  | Czyste ulice, ogrody pod kopułami, kampus Helixa Dynamics, wieże badawcze.                                                                                                          | Helixa Dynamics        |
-| **Korona** | Szczyt: wieże Koalicji, lądowiska, siedziba Orbis Grid.                                                                                                                             | Orbis Grid             |
+| **Huty** | Pas przemysłowy na wschodzie dołu: odlewnie, magazyny portowe, kolej towarowa, bocznice, podstacje. | Kurogane Arms |
+| **Bulwar** | Poziom handlowy na estakadach: targ, budki z makaronem, holoreklamy, bloki mieszkalne, bezpłatne przychodnie Helixa. | wszyscy po trochu |
+| **Taras** | Czyste ulice, ogrody pod kopułami, kampus Helixa Dynamics, wieże badawcze. | Helixa Dynamics |
+| **Korona** | Szczyt: wieże Koalicji, lądowiska, siedziba Orbis Grid. | Orbis Grid |
 
 Przez wszystkie poziomy przechodzi **Maszt**, wieża łączności Orbis: kręgosłup miasta od fundamentów w Hutach do szczytu Korony. Mniejsze maszty nasłuchowe, które Kurogane stawia na dole, są jego odnogami.
 
-Między poziomami jeździ się windami towarowymi, rampami i szybami. Kurierów, którzy tym żyją, w Niecce nazywa się **neoryderami** (od Neo-Rydu i angielskiego _rider_, z czasów pierwszych firm kurierskich). Bohater był jednym z nich.
+Między poziomami jeździ się windami towarowymi, rampami i szybami. Kurierów, którzy tym żyją, w Niecce nazywa się **neoryderami** (od Neo-Rydu i angielskiego *rider*, z czasów pierwszych firm kurierskich). Bohater był jednym z nich.
 
 ### 3.2 Rezonans
 
@@ -80,11 +80,11 @@ Między poziomami jeździ się windami towarowymi, rampami i szybami. Kurierów,
 
 Sojusz trzech korporacji. Łańcuch jest prosty i każde ogniwo uważa, że tylko wykonuje swoją część: **Kurogane łapie, Helixa produkuje, Orbis kupuje.** Ten motyw wraca w ostatnich słowach każdego dyrektora.
 
-| Korporacja          | Poziom        | Rola w spisku                                                                                   | Styl wrogów (kształt i zachowanie, zawsze czerwoni)                                | Dyrektor                                 |
-| ------------------- | ------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
-| **Kurogane Arms**   | Huty          | Maszty nasłuchowe, obławy, transport Rezonantów do Helixy, testy Akordu na własnych żołnierzach | Ciężkie pancerze, tarcze, formacje, ostrzał zaporowy                               | **Oskar Brandt**, Dyrektor Ochrony       |
-| **Helixa Dynamics** | Taras, Bulwar | Produkcja Akordu, Zakład Kalibracji, bezpłatne przychodnie wszczepiające Akord                  | Sterylne maski, pancerze z gładkich płyt, granaty-strzykawki, powolni i wytrzymali | **dr Agata Lind**, Dyrektor Laboratorium |
-| **Orbis Grid**      | Korona        | Monitoring miasta, kontrola przekazu, wykup całej produkcji Akordu, budowa Chóru                | Smukłe sylwetki, drony, snajperzy, hakowanie przestrzeni                           | **Wiktor Sarnecki**, Dyrektor Systemów   |
+| Korporacja | Poziom | Rola w spisku | Styl wrogów (kształt i zachowanie, zawsze czerwoni) | Dyrektor |
+| --- | --- | --- | --- | --- |
+| **Kurogane Arms** | Huty | Maszty nasłuchowe, obławy, transport Rezonantów do Helixy, testy Akordu na własnych żołnierzach | Ciężkie pancerze, tarcze, formacje, ostrzał zaporowy | **Oskar Brandt**, Dyrektor Ochrony |
+| **Helixa Dynamics** | Taras, Bulwar | Produkcja Akordu, Zakład Kalibracji, bezpłatne przychodnie wszczepiające Akord | Sterylne maski, pancerze z gładkich płyt, granaty-strzykawki, powolni i wytrzymali | **dr Agata Lind**, Dyrektor Laboratorium |
+| **Orbis Grid** | Korona | Monitoring miasta, kontrola przekazu, wykup całej produkcji Akordu, budowa Chóru | Smukłe sylwetki, drony, snajperzy, hakowanie przestrzeni | **Wiktor Sarnecki**, Dyrektor Systemów |
 
 ### 3.5 Iskra
 
@@ -164,16 +164,16 @@ Po epilogu gra przechodzi w freeplay: kolejne zlecenia na tablicy misji.
 
 ## 8. Wątki osobiste
 
-| Postać | Akt I                                                                        | Akt II                                                                                              | Akt III                                                                             |
-| ------ | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Szron  | Brandt rozpoznaje jego głos w M6; wychodzi na jaw jego przeszłość w Kurogane | Traci zaufanie do Wolan (M10), ale jej potrzebuje                                                   | Demaskuje Tomasza (M14), traci go (M15), prowadzi ofensywę                          |
-| Mira   | Ładunki, technika, przejęcie lokomotywy (M4)                                 | Odkrywa wybór Tymona (M7), wymusza jego odbicie (M9)                                                | Traci go ponownie (M15), odzyskuje (M18)                                            |
-| Wolan  | Za długo patrzy na aparaturę Idy (M4)                                        | Ujawnienie (M10), prowadzi przez oczyszczalnię (M12)                                                | Projektuje dysonans (M20)                                                           |
-| Bajt   | Analiza masztów, łamanie „Palacza”                                           | Nadaje dowody i przegrywa z montażem Orbis (M11)                                                    | Wraca do Sali Monitorów (M16)                                                       |
-| Tomasz | Prowadzi przez radio w M1 (ironia widoczna dopiero po M14)                   | Opiekuje się Idą                                                                                    | Zdemaskowany (M14), zostaje przy zastawce (M15)                                     |
-| Ida    | Odbita w M4                                                                  | Budzi się, prowadzi do kwarantanny (M8), stroi Tymona własnym wzorcem (po M9), czuje Lind (M12–M13) | Trzyma hamulec windy (M19), zapala ogień (epilog)                                   |
-| Tymon  | —                                                                            | Złapany (M9), w zamknięciu w kryjówce                                                               | Zabrany (M15), zsynchronizowany i odzyskany (M18), daje kody wind serwisowych (M19) |
-| Nadia  | Uwolniona (M2)                                                               | Informatorka w Bulwarze (M7, M11)                                                                   | Trasy dostaw do Sali Monitorów (M16), czasy wind (M19)                              |
+| Postać | Akt I | Akt II | Akt III |
+| --- | --- | --- | --- |
+| Szron | Brandt rozpoznaje jego głos w M6; wychodzi na jaw jego przeszłość w Kurogane | Traci zaufanie do Wolan (M10), ale jej potrzebuje | Demaskuje Tomasza (M14), traci go (M15), prowadzi ofensywę |
+| Mira | Ładunki, technika, przejęcie lokomotywy (M4) | Odkrywa wybór Tymona (M7), wymusza jego odbicie (M9) | Traci go ponownie (M15), odzyskuje (M18) |
+| Wolan | Za długo patrzy na aparaturę Idy (M4) | Ujawnienie (M10), prowadzi przez oczyszczalnię (M12) | Projektuje dysonans (M20) |
+| Bajt | Analiza masztów, łamanie „Palacza” | Nadaje dowody i przegrywa z montażem Orbis (M11) | Wraca do Sali Monitorów (M16) |
+| Tomasz | Prowadzi przez radio w M1 (ironia widoczna dopiero po M14) | Opiekuje się Idą | Zdemaskowany (M14), zostaje przy zastawce (M15) |
+| Ida | Odbita w M4 | Budzi się, prowadzi do kwarantanny (M8), stroi Tymona własnym wzorcem (po M9), czuje Lind (M12–M13) | Trzyma hamulec windy (M19), zapala ogień (epilog) |
+| Tymon | — | Złapany (M9), w zamknięciu w kryjówce | Zabrany (M15), zsynchronizowany i odzyskany (M18), daje kody wind serwisowych (M19) |
+| Nadia | Uwolniona (M2) | Informatorka w Bulwarze (M7, M11) | Trasy dostaw do Sali Monitorów (M16), czasy wind (M19) |
 
 ## 9. Motywy i symbole
 
@@ -188,18 +188,18 @@ Po epilogu gra przechodzi w freeplay: kolejne zlecenia na tablicy misji.
 
 Zmiany są środowiskowe i w kwestiach NPC (dane kryjówki), bez nowych mechanik.
 
-| Po misji | Zmiana                                                                             |
-| -------- | ---------------------------------------------------------------------------------- |
-| M2       | Nadia odzywa się przez radio przy biurku Bajta                                     |
-| M4       | W kąciku łączności łóżko z aparaturą i nieprzytomna Ida; Wolan przy niej           |
-| M6       | Mapa Hut na tablicy misji przekreślona; Szron dłużej stoi przy tablicy             |
-| M8       | Ida chodzi po kryjówce, siada przy ogniu z Tomaszem                                |
-| M9       | Tymon zamknięty w magazynie pod antresolą; Mira siedzi przy drzwiach               |
-| M10      | Wolan pracuje sama, inni jej unikają; nowe kwestie o winie                         |
-| M13      | Prycze z uwolnionymi kamertonami na antresoli                                      |
-| M15      | Tory i część peronu B pod wodą, beczka zimna, Tomasza nie ma, magazyn Tymona pusty |
-| M18      | Tymon wraca, siedzi z Mirą w wagonie-warsztacie                                    |
-| M20      | Ida zapala ogień w beczce; epilog                                                  |
+| Po misji | Zmiana |
+| --- | --- |
+| M2 | Nadia odzywa się przez radio przy biurku Bajta |
+| M4 | W kąciku łączności łóżko z aparaturą i nieprzytomna Ida; Wolan przy niej |
+| M6 | Mapa Hut na tablicy misji przekreślona; Szron dłużej stoi przy tablicy |
+| M8 | Ida chodzi po kryjówce, siada przy ogniu z Tomaszem |
+| M9 | Tymon zamknięty w magazynie pod antresolą; Mira siedzi przy drzwiach |
+| M10 | Wolan pracuje sama, inni jej unikają; nowe kwestie o winie |
+| M13 | Prycze z uwolnionymi kamertonami na antresoli |
+| M15 | Tory i część peronu B pod wodą, beczka zimna, Tomasza nie ma, magazyn Tymona pusty |
+| M18 | Tymon wraca, siedzi z Mirą w wagonie-warsztacie |
+| M20 | Ida zapala ogień w beczce; epilog |
 
 ## 11. Powiązanie z rozgrywką
 
