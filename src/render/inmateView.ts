@@ -35,32 +35,76 @@ const outfits = {
 // Detale w metrach pozy wiązania npc_civilian. attach() przenosi je do lokalnej przestrzeni kości.
 function faceDetails(closedEyes: boolean) {
   const parts: BufferGeometry[] = [];
-  const oval = (x:number,y:number,z:number,rx:number,ry:number,rz:number,yaw=0) => {
-    parts.push(new SphereGeometry(1,10,6).scale(rx,ry,rz).rotateY(yaw).translate(x,y,z));
+  const oval = (
+    x: number,
+    y: number,
+    z: number,
+    rx: number,
+    ry: number,
+    rz: number,
+    yaw = 0,
+  ) => {
+    parts.push(
+      new SphereGeometry(1, 10, 6)
+        .scale(rx, ry, rz)
+        .rotateY(yaw)
+        .translate(x, y, z),
+    );
   };
-  for (const side of [-1,1]) {
-    oval(side*0.037,1.713,0.109,0.014,closedEyes?0.0016:0.0045,0.0025,side*0.44);
-    oval(side*0.038,1.731,0.1105,0.019,0.0031,0.003,side*0.44);
+  for (const side of [-1, 1]) {
+    oval(
+      side * 0.037,
+      1.713,
+      0.109,
+      0.014,
+      closedEyes ? 0.0016 : 0.0045,
+      0.0025,
+      side * 0.44,
+    );
+    oval(side * 0.038, 1.731, 0.1105, 0.019, 0.0031, 0.003, side * 0.44);
   }
-  oval(0,1.664,0.118,0.018,0.0018,0.002);
-  const hair = new SphereGeometry(1,18,10,0,Math.PI*2,0,1.25)
-    .scale(0.094,0.106,0.119).rotateX(-0.2).translate(0,1.744,-0.002);
+  oval(0, 1.664, 0.118, 0.018, 0.0018, 0.002);
+  const hair = new SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, 1.25)
+    .scale(0.094, 0.106, 0.119)
+    .rotateX(-0.2)
+    .translate(0, 1.744, -0.002);
   parts.push(hair);
   return mergeGeometries(parts);
 }
 
-function uniformNumber(cell:number) {
-  const digits = ['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+function uniformNumber(cell: number) {
+  const digits = [
+    'abcdef',
+    'bc',
+    'abdeg',
+    'abcdg',
+    'bcfg',
+    'acdfg',
+    'acdefg',
+    'abc',
+    'abcdefg',
+    'abcdfg',
+  ];
   const strokes = [
-    ['a',0,1,true],['b',1,0.5,false],['c',1,-0.5,false],['d',0,-1,true],
-    ['e',-1,-0.5,false],['f',-1,0.5,false],['g',0,0,true],
+    ['a', 0, 1, true],
+    ['b', 1, 0.5, false],
+    ['c', 1, -0.5, false],
+    ['d', 0, -1, true],
+    ['e', -1, -0.5, false],
+    ['f', -1, 0.5, false],
+    ['g', 0, 0, true],
   ] as const;
   const parts: BufferGeometry[] = [];
-  for (const [i,char] of String(cell).padStart(2,'0').split('').entries()) {
-    for (const [segment,x,y,horizontal] of strokes) {
+  for (const [i, char] of String(cell).padStart(2, '0').split('').entries()) {
+    for (const [segment, x, y, horizontal] of strokes) {
       if (!digits[Number(char)]!.includes(segment)) continue;
-      parts.push(new BoxGeometry(horizontal?0.022:0.005,horizontal?0.005:0.020,0.001)
-        .translate(0.036*i+0.012*x,0.023*y,0));
+      parts.push(
+        new BoxGeometry(
+          horizontal ? 0.022 : 0.005,
+          horizontal ? 0.005 : 0.02,
+          0.001,
+        ).translate(0.036 * i + 0.012 * x, 0.023 * y, 0),
+      );
     }
   }
   return mergeGeometries(parts);
@@ -105,11 +149,18 @@ export class InmateView {
   async load(): Promise<void> {
     const [template, clips] = await Promise.all([loadBody(), loadClips()]);
     if (this.disposed || !template) return;
-    const faces = [faceDetails(false),faceDetails(true)];
-    faces.forEach((g)=>this.details.add(g));
-    const hair = ['#493929','#705642','#514e4c'].map(color => new MeshToonMaterial({color, gradientMap}));
-    const stencil = new MeshToonMaterial({color:'#fff0cc',emissive:'#c8b699',emissiveIntensity:0.22,gradientMap});
-    for (const mat of [...hair,stencil]) this.materials.add(mat);
+    const faces = [faceDetails(false), faceDetails(true)];
+    faces.forEach((g) => this.details.add(g));
+    const hair = ['#493929', '#705642', '#514e4c'].map(
+      (color) => new MeshToonMaterial({ color, gradientMap }),
+    );
+    const stencil = new MeshToonMaterial({
+      color: '#fff0cc',
+      emissive: '#c8b699',
+      emissiveIntensity: 0.22,
+      gradientMap,
+    });
+    for (const mat of [...hair, stencil]) this.materials.add(mat);
     for (const def of this.defs) {
       const body = clone(template);
       const root = new Group();
@@ -118,13 +169,9 @@ export class InmateView {
       this.root.add(root);
       const palette = outfits[def.outfit];
       const phase = inmatePose(def, 0, this.seed).phase;
-      const top = phase > 0.66 ? 'top_hoodie' : phase > 0.33 ? 'top_jacket' : 'top_shirt';
-      const parts = [
-        'civ_skin',
-        'civ_pants',
-        'civ_boots',
-        top,
-      ];
+      const top =
+        phase > 0.66 ? 'top_hoodie' : phase > 0.33 ? 'top_jacket' : 'top_shirt';
+      const parts = ['civ_skin', 'civ_pants', 'civ_boots', top];
       const skins: SkinnedMesh[] = [];
       const unused: Object3D[] = [];
       const materials = new Map<string, Material>();
@@ -171,14 +218,16 @@ export class InmateView {
       const chest = body.getObjectByName('DEF-spine003');
       if (head) {
         const closedEyes = def.pose === 'rest' || def.pose === 'dead';
-        head.attach(new Mesh(faces[closedEyes ? 1 : 0],hair[def.cell % hair.length]));
+        head.attach(
+          new Mesh(faces[closedEyes ? 1 : 0], hair[def.cell % hair.length]),
+        );
       }
       if (chest) {
         const geometry = uniformNumber(def.cell);
         this.details.add(geometry);
-        const number = new Mesh(geometry,stencil);
-        number.rotation.set(-0.19,0.32,0);
-        number.position.set(0.047,1.372,top === 'top_shirt' ? 0.143 : 0.166);
+        const number = new Mesh(geometry, stencil);
+        number.rotation.set(-0.19, 0.32, 0);
+        number.position.set(0.047, 1.372, top === 'top_shirt' ? 0.143 : 0.166);
         number.updateMatrixWorld();
         chest.attach(number);
       }
