@@ -3,7 +3,11 @@ import type { Object3D } from 'three';
 import type { SetPieceDefinition } from '../../world/dressingSchema';
 import { cloneCityModel } from '../cityModels';
 
-type Definition = Extract<SetPieceDefinition, { kind: 'spinner' }>;
+export type SpinnerDefinition = Extract<
+  SetPieceDefinition,
+  { kind: 'spinner' }
+>;
+type Definition = SpinnerDefinition;
 type Rider = NonNullable<Definition['riders']>[number];
 
 interface RiderPart {

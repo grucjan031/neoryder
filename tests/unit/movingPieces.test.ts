@@ -7,6 +7,8 @@ import { carrierPose, conveyorTrack } from '../../src/world/conveyors';
 import type { ConveyorDefinition } from '../../src/world/conveyors';
 import { setPieceSchema } from '../../src/world/dressingSchema';
 import { MovingPieces, movingObstacles } from '../../src/world/movingPieces';
+import { twinPieces } from '../../src/render/city/movingModels';
+import type { SetPieceDefinition } from '../../src/world/dressingSchema';
 import type { ShuttleDefinition } from '../../src/world/shuttles';
 
 const DT = 1 / 60;
@@ -173,4 +175,30 @@ it('pełna bryła bez linii jest odrzucana', () => {
   expect(setPieceSchema.safeParse(loose).success).toBe(false);
   expect(setPieceSchema.safeParse(belt).success).toBe(true);
   expect(setPieceSchema.safeParse(arm).success).toBe(true);
+});
+
+describe('bliźniacze części linii', () => {
+  const wheel: SetPieceDefinition = {
+    kind: 'spinner',
+    model: 'run32_platen',
+    position: { x: 0, y: 1, z: 0 },
+    axis: 'y',
+    periodS: 6,
+    drive: 'a',
+  };
+
+  it('łączy tylko ten sam model na linii, bez kopii na obwodzie', () => {
+    const far = { ...wheel, position: { x: 9, y: 1, z: 0 } };
+    const free: SetPieceDefinition = { ...wheel };
+    delete free.drive;
+    const pieces: SetPieceDefinition[] = [
+      wheel,
+      far,
+      free,
+      { ...wheel, scale: 2 },
+      door,
+      { ...wheel, riders: [{ model: 'run32_chip', count: 2, radiusM: 1 }] },
+    ];
+    expect(twinPieces(pieces)).toEqual([[wheel, far]]);
+  });
 });

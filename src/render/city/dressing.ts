@@ -34,7 +34,7 @@ import { Searchlight } from './searchlight';
 import { DepartureBoard } from './departureBoard';
 import { LightShaft } from './lightShaft';
 import { Mirror } from './mirror';
-import { MovingModels } from './movingModels';
+import { MovingModels, twinPieces } from './movingModels';
 import { Shuttle } from './shuttle';
 import { Spinner } from './spinner';
 import { VoiceScreens } from './voiceScreen';
@@ -140,7 +140,10 @@ export class CityDressing {
       Partial<Pick<AudioSystem, 'setFusionReactors' | 'updateAmbience'>>,
   ) {
     const roots: Object3D[] = [];
+    const twins = twinPieces(layout.setPieces ?? []);
+    const joined = new Set<SetPieceDefinition>(twins.flat());
     for (const def of layout.setPieces ?? []) {
+      if (joined.has(def)) continue;
       if (def.kind === 'fusionReactor') {
         const reactor = new FusionReactor(def);
         this.reactors.push(reactor);
@@ -173,8 +176,8 @@ export class CityDressing {
     const moving = (layout.setPieces ?? []).filter(
       (def) => def.kind === 'conveyor' || def.kind === 'arm',
     );
-    if (moving.length) {
-      this.movingModels = new MovingModels(moving);
+    if (moving.length || twins.length) {
+      this.movingModels = new MovingModels(moving, twins);
       roots.push(this.movingModels.root);
     }
     const screens = (layout.setPieces ?? []).filter(
