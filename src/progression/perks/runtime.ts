@@ -72,8 +72,7 @@ export class PerkRuntime {
   constructor(
     readonly ctx: PerkContext,
     private readonly owned: (id: string) => boolean,
-  ) {
-  }
+  ) {}
 
   /** Liczby perka albo `null`, gdy gracz go nie ma. */
   get<K extends PerkId>(id: K): PerkParams<K> | null {

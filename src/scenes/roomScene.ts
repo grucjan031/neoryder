@@ -3017,7 +3017,7 @@ export class RoomScene implements Scene {
       }
     this.renderAllies(alpha, frameDt);
     this.projectileView.render(alpha);
-    this.debrisView.render(alpha);
+    this.debrisView.render(alpha, this.ctx.camera?.position);
     this.explosionView.render(frameDt);
     this.statusView.render(alpha, frameDt);
     this.hitSparksView.render(frameDt);
@@ -3035,7 +3035,7 @@ export class RoomScene implements Scene {
     this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
-    this.perks.render(frameDt, this.ctx);
+    this.perks.render(frameDt, this.ctx, this.spellFx?.density);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
     const powers = this.powers.all;

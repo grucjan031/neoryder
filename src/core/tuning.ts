@@ -2669,6 +2669,12 @@ export const tuning = {
     lightningHandForwardM: 0.4,
     lightningNearTaperM: 2,
     lightningNearMinScale: 0.2,
+    /**
+     * Zagęszczenie efektów spelli i perków: suma pokrycia ekranu powłokami (1 = cały ekran przy pełnym
+     * kryciu), powyżej której wszystkie bledną, oraz krycie powłoki, w której środku stoi gracz.
+     */
+    spellScreenBudget: 0.35,
+    spellInsideOpacity: 0.1,
     explosionDurationS: 0.3,
     explosionOpacity: 0.4,
     explosionFlashS: 0.1,
@@ -2706,6 +2712,12 @@ export const tuning = {
     worldChipSize: 0.065,
     worldChipLifetimeS: 0.9,
     debrisSize: 0.18,
+    /**
+     * Największy odłamek na ekranie (promień do odległości od oka): bryła lecąca prosto w gracza
+     * maleje, zamiast zasłonić widok. Błysk rozpadu bliższy niż killFlashNearM blednie z tego samego powodu.
+     */
+    debrisMaxAngle: 0.12,
+    killFlashNearM: 3,
     /** Odłamki drona: mniejsze i rozpryśnięte ze środka bryły (mnożniki względem humanoida). */
     droneDebrisCountMult: 0.5,
     droneDebrisSizeMult: 0.55,
