@@ -1111,7 +1111,7 @@ function armory(L) {
     -Q,
     { glow: 0.3 },
   );
-  for (const z of [53.35, 60.4])
+  for (const z of [53.35, 60.78])
     furn(L, 'kz_lockers', r.x0 + 0.5, 0, z, Q, { scale: 0.92 });
   furn(L, 'brk_ammo_3', -24.35, 0, 56.1, 0);
   furn(L, 'kz_tool_cart', -29.3, 0, 59.6, 0.4);

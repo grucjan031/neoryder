@@ -5873,13 +5873,13 @@
     },
     {
       "size": { "x": 0.6, "y": 2.263, "z": 2.4 },
-      "position": { "x": -33.3, "y": -3.668, "z": 60.4 },
+      "position": { "x": -33.3, "y": -3.668, "z": 60.78 },
       "material": "metal",
       "visible": false
     },
     {
       "size": { "x": 0.3, "y": 2.263, "z": 0.1 },
-      "position": { "x": -32.85, "y": -3.668, "z": 60.75 },
+      "position": { "x": -32.85, "y": -3.668, "z": 61.13 },
       "material": "metal",
       "visible": false
     },
@@ -9575,7 +9575,7 @@
     },
     {
       "model": "kz_lockers",
-      "position": { "x": -33.3, "y": -4.8, "z": 60.4 },
+      "position": { "x": -33.3, "y": -4.8, "z": 60.78 },
       "yaw": 1.5708,
       "scale": 0.92
     },
