@@ -88,7 +88,7 @@ const SPOTS: Record<string, [number, number, number?]> = {
   look_rain: [-28.4, 15.6],
   look_strings: [-26.2, 17.7],
   look_marks: [-30.9, 16.2],
-  look_present: [-37.4, 22, -4.8],
+  look_present: [-36.3, 22.4, -4.8],
   look_ops: [-44.6, 52, -4.8],
   look_model: [-45.5, 59.8, -4.4],
   look_armor: [-55.2, 31.4, -4.8],
