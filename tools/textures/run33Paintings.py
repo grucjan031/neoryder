@@ -40,6 +40,16 @@ SUBJECTS = {
     "cave": (1344, 768, "prehistoric cave painting on rough sandstone, family of simple stick figures kneeling in front of a glowing television set, hand prints, ochre, black and cream pigments"),
     "band": (1024, 1024, "old photograph of five factory workers standing arm in arm in front of a harbour crane, 1930s, sepia, one person in the middle"),
     "sock": (896, 1152, "washing machine as an altar with candles, single socks hanging on a line above it, dark chapel, " + OIL),
+    "laundry": (1344, 768, "long lines of white laundry drying between old tenement houses in a sunny courtyard, women and children below, warm nostalgic mood, " + OIL),
+    "tram": (1344, 768, "old yellow tram driving through a flooded street at dusk, splashing water, passengers with umbrellas inside, amber windows, " + OIL),
+    "radio": (896, 1152, "family sitting around a huge wooden radio set in a dark living room, warm amber glow from the dial, " + OIL),
+    "rain": (896, 1152, "street merchant selling rain clouds in glass jars from a wooden stall, evening city behind, " + OIL),
+    "smoke": (1344, 768, "city skyline of factory chimneys with smoke shaped like giant flowers, two small people admiring it from a hill, " + OIL),
+    "geese": (896, 1152, "man with a big kite made of clouds standing on a village roof, geese flying around him, fields below, " + WOOD),
+    "well": (896, 1152, "village well at night with musical sound rings rising out of it, fox and hare listening, " + WOOD),
+    "thistle": (896, 1152, "milk thistle with root, spiny leaves and a purple violet flower head, bumblebee, " + PLATE),
+    "plantain": (896, 1152, "broadleaf plantain weed with roots and seed spikes, small snail, " + PLATE),
+    "strike": (1344, 768, "crowd of dock workers standing with folded arms in front of silent harbour cranes at dawn, no weapons, solemn, " + OIL),
 }
 
 

@@ -15,8 +15,9 @@ MODELS.clear()  # modele run31 mają własne skrypty
 from run31_wieszcz import atlas_uv, ball, funnel, halo, named, plane, quad, smooth  # noqa: E402,F401
 from run33 import CELLS, GOODS, LABELS, S as LS, SH, SW  # noqa: E402
 
-PORC, NIGHT, SAND, MOSS = ("mat_run33_"+n for n in ("porcelain", "night", "sand", "moss"))
+PORC, NIGHT, SAND, MOSS, MARBLE, WIRE = ("mat_run33_"+n for n in ("porcelain", "night", "sand", "moss", "marmur", "linka"))
 PARQUET, WALLWHITE, STARS = "mat_run33_parquet", "mat_run33_wall_white", "mat_run33_stars"
+WIRES = (.3, .56, .82)  # linki balustrad bez tuszu: z daleka kontur sklejał je w czarny pas
 BRASS, COPPER, CREAM, PLUM = "mat_vlt_brass", "mat_run30_copper", "mat_run30_cream", "mat_run31_plum"
 GRAPH, OCHRE, ROYAL, SAGE = "mat_run31_graphite", "mat_run31_ochre", "mat_run31_royal", "mat_run31_sage"
 STEEL, INK, WALNUT, PINE = "mat_mtr_steel", "mat_vlt_dark", "mat_run33_walnut", "mat_run6_plank"
@@ -118,7 +119,7 @@ def run33_ramp(r):
         sweep(r, "plyta", [(r0, -.02), (r1, -.02), (r1, -.34), (r1-.3, -.42), (r0+.3, -.42), (r0, -.34)], a0, a1, y, PORC)
         sweep(r, "nawierzchnia", [(r0+.16, 0), (r1-.16, 0), (r1-.16, -.03), (r0+.16, -.03)], a0, a1, y, "mat_run33_parquet")
         for rad in (r0+.08, r1-.08):
-            sweep(r, "krawedz", [(rad-.08, .012), (rad+.08, .012), (rad+.08, -.03), (rad-.08, -.03)], a0, a1, y, BRASS)
+            sweep(r, "krawedz", [(rad-.08, .012), (rad+.08, .012), (rad+.08, -.02), (rad-.08, -.02)], a0, a1, y, BRASS)
         for rad in (r0-.012, r1+.012):
             sweep(r, "pas", [(rad-.012, -.14), (rad+.012, -.14), (rad+.012, -.2), (rad-.012, -.2)], a0, a1, y, BRASS)
     # Oś czasu na nawierzchni: mosiężna listwa w poprzek co 15 stopni, na biegu i podeście.
@@ -162,7 +163,7 @@ def run33_ramp(r):
                 beam(r, "rama", at(u, y0-.03, .06), at(u, y0+h+.03, .06), .05, .1, BRASS)
             for v in (y0, y0+h):
                 beam(r, "rama", at(-w/2, v, .06), at(w/2, v, .06), .05, .1, BRASS)
-            beam(r, "swiatlo", at(-w/2+.05, y0+h-.05, .07), at(w/2-.05, y0+h-.05, .07), .03, .04, WHITE)
+            beam(r, "swiatlo", at(-w/2+.05, y0+h-.05, .078), at(w/2-.05, y0+h-.05, .078), .03, .04, WHITE)
             my = y0+h*.45
             kind = (n+(k > 0)) % 4
             if kind == 0:  # klucz
@@ -182,15 +183,15 @@ def run33_ramp(r):
                     p = at(-.42+i*.21, my+.05*(i % 2), .045)
                     q = at(-.42+i*.21, my+.05*(i % 2), .075)
                     rod(r, "moneta", p, q, .075, (BRASS, COPPER)[i % 2], 12)
-    # Balustrady: słupki co 10 stopni, cztery linki i poręcz; przerwy przy mostkach.
+    # Balustrady: słupki co 10 stopni, trzy linki i poręcz; przerwy przy mostkach.
     gaps = [(-6.6, 6.6), (-96.6, -83.4), (-186.6, -173.4), (end-360-1, 114.6-360)]
 
     def flush(rad, run):
         if len(run) < 2:
             return
         wire(r, [polar(b, rad, h+1.06) for b, h in run], .036, BRASS, 6)
-        for up in (.24, .44, .64, .84):
-            wire(r, [polar(b, rad, h+up) for b, h in run], .011, STEEL, 3)
+        for up in WIRES:
+            wire(r, [polar(b, rad, h+up) for b, h in run], .009, WIRE, 3)
         for b, h in (run[0], run[-1]):
             rod(r, "slupek", polar(b, rad, h), polar(b, rad, h+1.05), .03, BRASS, 6)
 
@@ -211,8 +212,8 @@ def run33_ramp(r):
     for rad in (r0+.08, r1-.08):
         fence(rad, start, top, ramp_y)
         fence(rad, top, end-360, deck, gaps if rad > 10 else ())
-    for up in (.24, .44, .64, .84):
-        rod(r, "linka", polar(end, r0+.08, 4.5+up), polar(end, r1-.08, 4.5+up), .011, STEEL, 4)
+    for up in WIRES:
+        rod(r, "linka", polar(end, r0+.08, 4.5+up), polar(end, r1-.08, 4.5+up), .009, WIRE, 4)
     rod(r, "slupek", polar(end, (r0+r1)/2, 4.5), polar(end, (r0+r1)/2, 5.55), .024, BRASS, 6)
     rod(r, "porecz", polar(end, r0+.08, 5.56), polar(end, r1-.08, 5.56), .036, BRASS, 6)
     # Słupy: smukłe, z mosiężną obejmą; niosą podest.
@@ -238,9 +239,9 @@ def run33_dome(r):
     for i in range(n):
         (a, k), (b, q) = outline[i], outline[(i+1) % n]
         pts = [(k*sin(a), k*cos(a)), (q*sin(b), q*cos(b)), (inner*sin(b), inner*cos(b)), (inner*sin(a), inner*cos(a))]
-        loft(r, "pacha", [[(x, y, z) for x, z in pts] for y in (0, .4)], PORC)
+        loft(r, "pacha", [[(x, y, z) for x, z in pts] for y in (.004, .4)], PORC)
     ring = lambda rad, y, m=48: [(rad*sin(tau*i/m), y, rad*cos(tau*i/m)) for i in range(m)]  # noqa: E731
-    funnel(r, "bebenek", [ring(10.2, 0), ring(10.2, .9), ring(10.36, .9), ring(10.36, .4)], NIGHT)
+    funnel(r, "bebenek", [ring(10.19, 0), ring(10.19, .9), ring(10.36, .9), ring(10.36, .4)], NIGHT)
     for y, mat in ((.04, BRASS), (.86, BRASS), (.5, WHITE)):
         halo(r, 0, y, 0, 10.17, mat, .035, 48)
 
@@ -434,8 +435,8 @@ def run33_feeder(r):
 
 def railing(w):
     def build(r):
-        for y in (.24, .44, .64, .84):
-            rod(r, "linka", (-w/2, y, 0), (w/2, y, 0), .011, STEEL, 4)
+        for y in WIRES:
+            rod(r, "linka", (-w/2, y, 0), (w/2, y, 0), .009, WIRE, 4)
         for x in (-w/2+.03, w/2-.03):
             rod(r, "slupek", (x, 0, 0), (x, 1.05, 0), .026, BRASS, 6)
         rod(r, "porecz", (-w/2, 1.06, 0), (w/2, 1.06, 0), .036, BRASS, 7)
