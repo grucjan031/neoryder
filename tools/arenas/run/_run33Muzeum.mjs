@@ -764,6 +764,7 @@ function hall(k, m) {
     periodS: 26,
     swingRad: 0.09,
     blocksBullets: true,
+    blockerTurns: true,
   });
   k.deco(T('nest'), 0, 0, 0, 0);
   for (let i = 0; i < 16; i++) {
@@ -1027,6 +1028,7 @@ function storm(k, m) {
     axis: 'y',
     periodS: 15,
     blocksBullets: true,
+    blockerTurns: true,
   });
   solidParts(k, T('sugar'), -16.9, 0, -14.1, 0.1, [
     [-1.05, 1, 0, 1.45, -0.9, 1.05],
@@ -1078,6 +1080,7 @@ function daily(k, m) {
   m.put(T('rope'), 22.3, 6.2, Q);
   m.put(T('bench'), 25, 14.8, 0);
   m.put(T('bench'), 20, 7, Q);
+  m.put(T('rope'), 20.6, 3.1, 0);
   screenWall(k, 0, 'z', 22.6, 11.6, 15.3, T('wall_daily'));
   hangBoth(k, m, 0, 'z', 22.6, -1, 13.4, T('art_sock'), 1.3, 1.69);
   hangBoth(k, m, 0, 'z', 22.6, 1, 13.4, T('art_cook'), 1.3, 1.69);
@@ -1116,6 +1119,7 @@ function robots(k, m) {
       periodS: 5.2,
       swingRad: 0.3,
       blocksBullets: true,
+      blockerTurns: true,
     },
     ...[0, 1, 2, 3].map((i) => ({
       kind: 'shuttle',
@@ -1157,7 +1161,7 @@ function robots(k, m) {
   box(k, 19.8, UP + 0.98, -15.02, 1.9, 0.06, 0.62, BRASS, still);
   lit(k, 'robots', 18.6, 6, -7, WARM, 90, 14, { priority: 5 });
   lit(k, 'robots', 25.4, 5.4, -3.4, WARM, 44, 11, { priority: 3 });
-  lit(k, 'robots', 24, 2.8, -13, COLOR.green, 22, 8);
+  lit(k, 'robots', 24, 2.8, -13, COLOR.green, 10, 8);
   lit(k, 'robots', 28.8, 2.8, -5, COLOR.amber, 22, 8);
   spots(k, 'robots', 21, -7, Q, WARM, 0);
 }
@@ -1289,6 +1293,7 @@ function legends(k, m) {
     axis: 'y',
     periodS: 18,
     blocksBullets: true,
+    blockerTurns: true,
   });
   box(k, -8.6, UP + 1.6, 18.6, 1.2, 1.2, 1.2, 'metal', hidden);
   solidParts(k, T('planetnik'), 4.6, UP, 21.6, 0.35, [
@@ -1410,7 +1415,7 @@ function dock(k, m) {
   for (const x of [-22.4, -17.6]) k.deco('trm_floor_line', x, 0.004, -24.6, Q);
   lit(k, 'dock', -15.6, 5.6, -21.6, WARM, 70, 13, { priority: 5 });
   lit(k, 'dock', -23.8, 5.4, -22.8, WARM, 60, 13, { priority: 4 });
-  lit(k, 'dock', -20, 2.8, -24.6, COLOR.green, 22, 8);
+  lit(k, 'dock', -20, 2.8, -24.6, COLOR.green, 12, 7);
   lit(k, 'dock', -27.8, 3, -18, COLOR.amber, 26, 8);
   m.npc('blmMechanic', -28.6, -24.6, 0.6, 'cowering');
 }

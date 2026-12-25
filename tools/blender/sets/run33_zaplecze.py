@@ -466,8 +466,9 @@ def run33_snowglobe(r):
     goods(r, "box_a", 0, .36, .772, .5, .36)
     form(r, "ziemia", 0, 0, [(.76, .62, .62, 0), (.9, .7, .7, 0), (1.0, .3, .3, 0), (1.02, .05, .05, 0)], CREAM, 24)
     before = set(r.children)
-    lattice(r, (0, .95, 0), (0, 1.65, 0), .16, .12, 4, OCHRE, .022, up=(0, 0, 1))
-    lattice(r, (-.25, 1.68, 0), (.55, 2.05, 0), .12, .06, 5, OCHRE, .018)
+    # Pełne bryły: kratownica tej wielkości zlewa się w kadrze w czarny kłąb konturów.
+    beam(r, "wieza", (0, .95, 0), (0, 1.65, 0), .13, .13, OCHRE)
+    beam(r, "ramie", (-.36, 1.64, 0), (.55, 2.05, 0), .09, .09, OCHRE)
     box(r, "przeciwwaga", -.32, 1.6, 0, .16, .14, .14, GRAPH, .01)
     box(r, "kabina", .06, 1.62, 0, .16, .15, .16, CREAM, .01)
     rod(r, "lina", (.5, 2.0, 0), (.5, 1.4, 0), .006, STEEL, 4)
@@ -483,7 +484,7 @@ def run33_snowglobe(r):
     for i in range(70):
         e, a, q = rng.uniform(-.5, .95), rng.random()*tau, .74*rng.random()**.4
         c = sqrt(1-e*e)
-        chunk(r, "platek", (q*c*cos(a), 1.58+q*e, q*c*sin(a)), (.022, .022, .022), (45, 45, 0), WHITE if i % 4 == 0 else CREAM)
+        chunk(r, "platek", (q*c*cos(a), 1.58+q*e, q*c*sin(a)), (.03, .03, .03), (45, 45, 0), "mat_nat_snow")
     ring = lambda rad, y, m=30: [(rad*sin(tau*i/m), y, rad*cos(tau*i/m)) for i in range(m)]  # noqa: E731
     funnel(r, "szklo", [ring(.9*cos(radians(t)), 1.58+.9*sin(radians(t))) for t in range(-60, 91, 15)], GLASS)
 

@@ -22322,10 +22322,9 @@
     "materials": [
       "mat_glass_clear",
       "mat_label_run33_goods",
-      "mat_light_white",
       "mat_mtr_steel",
+      "mat_nat_snow",
       "mat_neon_amber",
-      "mat_res_dark_walnut",
       "mat_run30_cream",
       "mat_run31_graphite",
       "mat_run31_ochre",
@@ -22333,6 +22332,7 @@
       "mat_run31_royal",
       "mat_run31_sage",
       "mat_run33_night",
+      "mat_run33_walnut",
       "mat_vlt_brass",
       "mat_vlt_dark"
     ]

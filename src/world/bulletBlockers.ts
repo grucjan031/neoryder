@@ -327,7 +327,7 @@ export function addBulletBlockers(
     if (!(def.blocksBullets ?? pieceDefaults[def.kind])) continue;
     const p = def.position;
     // Pierścień wokół osi obrotu wygląda tak samo pod każdym kątem, więc wystarcza kształt nieruchomy.
-    if (def.kind === 'spinner')
+    if (def.kind === 'spinner' && !def.blockerTurns)
       add(shapeDescriptor(def.model, p, yawRotation(def.yaw), def.scale));
     if (def.kind === 'departureBoard' || def.kind === 'voiceScreen')
       add(

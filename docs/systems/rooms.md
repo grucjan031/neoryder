@@ -337,6 +337,8 @@ Rodzaj `spinner` obraca model miasta `model` wokół lokalnej osi `axis` (`x`, `
 
 Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek, `yaw` lica, `w`, `h` w metrach), `position` punkt wspólnej sondy odbić, a `reflectBox: {min,max}` prostopadłościan wnętrza do korekty perspektywy. Sonda powstaje raz, gdy kamera podejdzie na `tuning.setPieces.mirrorProbeRangeM` i lampy się rozjaśnią, więc odbicie nie pokazuje postaci. Element nie ma kolizji; ramę i bryłę daje układ.
 
-Elementy `shuttle` (model na szynie z ruchomą bryłą pocisków) i `voiceScreen` (ekran, na którym model językowy komentuje walkę) oraz ruch ekranów z `printMotion.json` opisuje `docs/api.md`, sekcja „Szyna, głos modelu i ruchome ekrany”. Przykład: centrum danych `run31`.
+Elementy `shuttle` (model na szynie z ruchomą bryłą pocisków) i `voiceScreen` (ekran, na którym model językowy komentuje walkę) oraz ruch ekranów z `printMotion.json` opisuje `docs/api.md`, sekcja „Szyna, głos modelu i ruchome ekrany”. Przykłady: centrum danych `run31` i muzeum `run33` (`voiceScreen` z `speaker: 'guide'`, przewodnik audio).
+
+Posadzka z jednej kwadratowej bryły potrafi przepuścić gracza stojącego nieruchomo dokładnie na jej przekątnej (przypadek graniczny kontrolera Rapiera, zauważony w atrium `run33` w punkcie 12, 12). Dużą kwadratową salę kładź z dwóch prostokątów.
 
 Element `waterSurface` ma dwa pola dla basenów i balii: `tint` nadaje wodzie barwę podświetlonej niecki (siła w `tuning.setPieces.waterTintGlow`), a `round` robi z tafli elipsę wpisaną w `size`. Bez nich tafla pozostaje ciemna i prostokątna, jak na stacji metra. Przykład: łaźnia `run30`.

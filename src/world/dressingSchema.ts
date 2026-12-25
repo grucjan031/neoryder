@@ -135,6 +135,8 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('spinner'),
       blocksBullets: z.boolean().optional(),
+      /** Bryła pocisków obraca się z modelem (`shuttles.ts`); bez tego stoi nieruchomo. */
+      blockerTurns: z.boolean().optional(),
       model: textureId,
       position: vec3,
       yaw: finite.optional(),

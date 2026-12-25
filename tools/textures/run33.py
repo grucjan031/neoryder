@@ -613,7 +613,7 @@ PLAQUES = {
     "washer": ("OŁTARZ SKARPET", "1200 obrotów", "Składano mu po jednej skarpecie z pary. Drugiej nie żądał."),
     "ritual": ("RYTUAŁ WIECZORNY", "rekonstrukcja", "Rodzina zasiada przed ogniskiem i milczy. Kapłan zmienia kanał."),
     "basia": ("BASIA-1", "robot kuchenny, 2038", "W 2049 odmówiła gotowania bez soli. Zarząd nazwał to awarią."),
-    "herd": ("STADO ODKURZACZY", "Rumba domestica", "Żyły dziko pod kanapami. Samca alfa poznać po pełnym worku."),
+    "herd": ("STADO ODKURZACZY", "Pulvis domesticus", "Żyły dziko pod kanapami. Samca alfa poznać po pełnym worku."),
     "ticket": ("KONTROLER", "ostatni egzemplarz", "Nadal pyta o bilet. Zwiedzających bez biletu uważa za dekorację."),
     "orrery": ("UKŁAD SŁONECZNY", "własność od 2058", "Plutona zwrócono: brak opłacalności. Słońce świeci w abonamencie."),
     "dandelion": ("MLECZ POSPOLITY", "ostatni, 4 mln", "Rósł wszędzie i za darmo. Dlatego go nie doceniono. Nie dmuchać."),

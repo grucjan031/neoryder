@@ -42,7 +42,7 @@ const FINE_GRIDS = {
   run31_ring_b: 10,
   run31_ring_c: 10,
   run31_ring_d: 10,
-  run33_ramp: 8,
+  run33_ramp: 3,
   run33_dome: 15,
   run33_crane: 8,
   run33_nest: 10,
