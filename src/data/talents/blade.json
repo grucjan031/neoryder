@@ -116,7 +116,7 @@
           "cost": 2,
           "params": {
             "threshold": 0.12,
-            "invulnS": 1.5
+            "invulnS": 1
           }
         },
         {
@@ -146,7 +146,7 @@
           "description": "Blok przepuszcza o {reduction%} mniej obrażeń i zużywa o {energy%} mniej energii.",
           "cost": 1,
           "params": {
-            "reduction": 0.5,
+            "reduction": 0.35,
             "energy": 0.5
           },
           "effects": {
