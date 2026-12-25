@@ -17239,6 +17239,87 @@
         "position": { "x": -3.5, "y": 0.9, "z": -15.2 },
         "size": { "x": 1.7, "y": 0.5, "z": 0.8 }
       }
+    },
+    {
+      "id": "look_present",
+      "kind": "look",
+      "label": "Przeczytaj blaszki",
+      "focus": {
+        "position": { "x": -34.7, "y": -2.8, "z": 21.8 },
+        "size": { "x": 0.6, "y": 2.2, "z": 4.4 }
+      }
+    },
+    {
+      "id": "look_ops",
+      "kind": "look",
+      "label": "Przejrzyj meldunki",
+      "focus": {
+        "position": { "x": -44.6, "y": -2.5, "z": 53.4 },
+        "size": { "x": 2.7, "y": 1.8, "z": 0.4 }
+      }
+    },
+    {
+      "id": "look_model",
+      "kind": "look",
+      "label": "Pochyl się nad makietą",
+      "focus": {
+        "position": { "x": -47.2, "y": -3.4, "z": 57.2 },
+        "size": { "x": 5, "y": 0.9, "z": 3 }
+      }
+    },
+    {
+      "id": "look_armor",
+      "kind": "look",
+      "label": "Obejrzyj pancerz",
+      "focus": {
+        "position": { "x": -56.25, "y": -3.2, "z": 31 },
+        "size": { "x": 0.5, "y": 1.6, "z": 3 }
+      }
+    },
+    {
+      "id": "look_toys",
+      "kind": "look",
+      "label": "Zajrzyj do skrzyni",
+      "focus": {
+        "position": { "x": -44.2, "y": -4.4, "z": 34.9 },
+        "size": { "x": 1, "y": 0.8, "z": 0.7 }
+      }
+    },
+    {
+      "id": "look_leaflet",
+      "kind": "look",
+      "label": "Przeczytaj ulotkę",
+      "focus": {
+        "position": { "x": -28.8, "y": -2.55, "z": 44.4 },
+        "size": { "x": 3, "y": 0.8, "z": 0.3 }
+      }
+    },
+    {
+      "id": "look_issue",
+      "kind": "look",
+      "label": "Zajrzyj do książki wydań",
+      "focus": {
+        "position": { "x": -28.2, "y": -3.8, "z": 56.4 },
+        "size": { "x": 1.8, "y": 0.6, "z": 1.4 }
+      }
+    },
+    {
+      "id": "look_menu",
+      "kind": "look",
+      "label": "Przeczytaj jadłospis",
+      "focus": {
+        "position": { "x": -51, "y": -2.7, "z": 9.9 },
+        "size": { "x": 1.1, "y": 1.5, "z": 0.4 }
+      }
+    },
+    {
+      "id": "look_triage",
+      "kind": "look",
+      "label": "Przeczytaj kolejność",
+      "focus": {
+        "position": { "x": -29, "y": -2.9, "z": 36.9 },
+        "size": { "x": 1.1, "y": 1.7, "z": 0.3 }
+      }
     }
   ],
   "stations": [

@@ -530,6 +530,7 @@ export function furnishDolna(L) {
     press(T);
     armory(T);
     curtains(T);
+    traces(T);
     people(T);
   });
   shaftLife(L);
@@ -1108,6 +1109,28 @@ function curtains(L) {
     solid: false,
   });
   collider(L, HOSPITAL.x1 - 0.2, HOSPITAL.x1, 0, 2.4, 33.35, 35.65);
+}
+
+/** Ślady do obejrzenia: id, polecenie, środek i rozmiar pola wskazania (teksty: `looks.pl.json`). */
+const TRACES = [
+  ['look_present', 'Przeczytaj blaszki', -34.7, 2.0, 21.8, 0.6, 2.2, 4.4],
+  ['look_ops', 'Przejrzyj meldunki', -44.6, 2.3, 53.4, 2.7, 1.8, 0.4],
+  ['look_model', 'Pochyl się nad makietą', -47.2, 1.4, 57.2, 5, 0.9, 3],
+  ['look_armor', 'Obejrzyj pancerz', -56.25, 1.6, 31, 0.5, 1.6, 3],
+  ['look_toys', 'Zajrzyj do skrzyni', -44.2, 0.4, 34.9, 1, 0.8, 0.7],
+  ['look_leaflet', 'Przeczytaj ulotkę', -28.8, 2.25, 44.4, 3, 0.8, 0.3],
+  ['look_issue', 'Zajrzyj do książki wydań', -28.2, 1, 56.4, 1.8, 0.6, 1.4],
+  ['look_menu', 'Przeczytaj jadłospis', -51, 2.1, 9.9, 1.1, 1.5, 0.4],
+  ['look_triage', 'Przeczytaj kolejność', -29, 1.9, 36.9, 1.1, 1.7, 0.3],
+];
+function traces(L) {
+  for (const [id, label, x, y, z, sx, sy, sz] of TRACES)
+    L.props.push({
+      id,
+      kind: 'look',
+      label,
+      focus: { position: { x, y, z }, size: { x: sx, y: sy, z: sz } },
+    });
 }
 
 /** Dwanaście osób z imieniem: każda prowadzi swój kawałek Kamiennej Dolnej. */

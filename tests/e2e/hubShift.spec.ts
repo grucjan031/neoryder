@@ -88,6 +88,15 @@ const SPOTS: Record<string, [number, number, number?]> = {
   look_rain: [-28.4, 15.6],
   look_strings: [-26.2, 17.7],
   look_marks: [-30.9, 16.2],
+  look_present: [-37.4, 22, -4.8],
+  look_ops: [-44.6, 52, -4.8],
+  look_model: [-45.5, 59.8, -4.4],
+  look_armor: [-55.2, 31.4, -4.8],
+  look_toys: [-45.6, 35.6, -4.8],
+  look_leaflet: [-30.6, 45.6, -4.8],
+  look_issue: [-30.2, 56.9, -4.8],
+  look_menu: [-50.4, 12.2, -4.8],
+  look_triage: [-29.2, 34.8, -4.8],
 };
 
 test('każdy ślad mieszkańców da się obejrzeć klawiszem E', async ({ page }) => {

@@ -510,6 +510,42 @@
     {
       "id": "look_marks",
       "label": "Count the marks"
+    },
+    {
+      "id": "look_present",
+      "label": "Read the name plates"
+    },
+    {
+      "id": "look_ops",
+      "label": "Look through the reports"
+    },
+    {
+      "id": "look_model",
+      "label": "Lean over the model"
+    },
+    {
+      "id": "look_armor",
+      "label": "Look at the armour"
+    },
+    {
+      "id": "look_toys",
+      "label": "Look in the chest"
+    },
+    {
+      "id": "look_leaflet",
+      "label": "Read a leaflet"
+    },
+    {
+      "id": "look_issue",
+      "label": "Look in the issue book"
+    },
+    {
+      "id": "look_menu",
+      "label": "Read the menu"
+    },
+    {
+      "id": "look_triage",
+      "label": "Read the order"
     }
   ],
   "zones": [
