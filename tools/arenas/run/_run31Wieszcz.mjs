@@ -630,11 +630,11 @@ function core(k) {
     voicePane(k, CORE.x, 5.78, CORE.z, yaw, 2.385, 3.9);
   for (const [x, z, c] of [
     [0, 6.4, COLOR.violet],
-    [0, -4.2, COLOR.violet],
+    [0, -3.4, COLOR.violet],
     [-5.3, 1, COLOR.amber],
     [5.3, 1, COLOR.amber],
   ])
-    k.light(x, 2.1, z, c, 26, 10, {
+    k.light(x, z < 0 ? 1.3 : 2.1, z, c, 26, 10, {
       floorY: 0,
       visibleFrom: HALL_VIEW,
       priority: z === 1 ? 1.5 : 3.5,
@@ -851,10 +851,16 @@ function hall(k, m) {
   );
   m.sign('hall', 'e', 9, 3.16, 'run31_sign_olej', 1.6, 0.6, '#ffffff', 0.05);
   m.sign('hall', 'e', -8.5, 3.16, 'run31_sign_prad', 1.6, 0.6, '#ffffff', 0.05);
-  lit(k, 'hall', 10.3, 2, 9.2, COLOR.amber, 16, 7.5, { priority: 2 });
-  lit(k, 'hall', 7.6, 2.4, -7.5, COLOR.blue, 22, 8, { priority: 2 });
-  lit(k, 'hall', -8.2, 2.3, -7.5, COLOR.violet, 18, 8, { priority: 2 });
-  lit(k, 'hall', -10.3, 2.6, 9.6, WARM, 18, 8, { priority: 2 });
+  // Barwne światło każdego kwartału: ważne tylko dla gracza, który stoi w nim albo tuż obok.
+  const quarter = (x, z, color, power, x0, x1, z0, z1) =>
+    lit(k, 'hall', x, 2.2, z, color, power, 8, {
+      priority: 5.5,
+      visibleFrom: { x0, x1, z0, z1, y0: -1.6, y1: 3.9 },
+    });
+  quarter(10.3, 9.2, COLOR.amber, 16, 6, 16, 3, 18);
+  quarter(7.8, -7.5, COLOR.blue, 24, 0, 16, -12, -3);
+  quarter(-8.2, -7.5, COLOR.violet, 20, -16, 0, -12, -3);
+  quarter(-10.3, 9.6, WARM, 18, -16, -5, 3, 18);
   // Pod galerią świecą lampy pobliskiego pasa; z drugiego końca hali nie zabierają miejsca w puli.
   const under = (x, z, area, power = 22) =>
     lit(k, 'hall', x, 2.1, z, WARM, power, 9, {
@@ -960,7 +966,7 @@ function service(k, m) {
   voice(k, m, 'service', 'n', -23, 2.5, 0.8);
   lamp(k, 'service', -25.8, -6.4, Q, WARM, 27, 10);
   lamp(k, 'service', -20.4, -5.4, Q, WARM, 27, 10);
-  lamp(k, 'service', -20.8, 0, 0, COOL, 18, 8.5);
+  lamp(k, 'service', -20.8, 0, 0, COOL, 13, 8.5);
   lit(k, 'service', -23, 1.4, -12.6, COLOR.violet, 12, 6);
   m.npc('blmMechanic', -25.9, -4.8, Q, 'cowering');
   m.npc('cmdOperator', -17.2, -0.2, -2.2, 'dead');
@@ -1045,7 +1051,7 @@ function power(k, m) {
   lamp(k, 'power', 18.8, -4.6, Q, WARM, 25, 9.5);
   lamp(k, 'power', 18.8, -10.4, Q, WARM, 25, 9.5);
   lamp(k, 'power', 24.2, -11.4, 0, WARM, 22, 9);
-  lit(k, 'power', 24.6, 2, -6, COLOR.amber, 18, 7.5);
+  lit(k, 'power', 24.4, 2, -6, COLOR.amber, 20, 8.5, { priority: 4 });
   k.fx('sparks', 26.2, 2.2, -4, 0.25);
   m.npc('terminalWorker', 27.2, -1.2, -2.4, 'cowering');
 }
