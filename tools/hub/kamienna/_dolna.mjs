@@ -555,7 +555,8 @@ function lights(L) {
     const x = (r.x0 + r.x1) / 2,
       z = (r.z0 + r.z1) / 2;
     const seen = { visibleFrom: seenIn(r), floorY: FLOOR };
-    light(L, x - 2, FLOOR + 2.35, z, color, power * 0.86, 10, {
+    // Nisko, żeby nie wypalało plamy na stropie nad kloszem.
+    light(L, x - 2, FLOOR + 1.95, z, color, power * 0.72, 10, {
       ...seen,
       priority: 1.6,
     });
@@ -731,6 +732,28 @@ export function dolnaSigns(L) {
     0.34,
     PI,
     C.amber,
+  );
+  neonText(
+    L,
+    'WYJŚCIE NA AKCJE',
+    (EXIT.a + EXIT.b) / 2,
+    FLOOR + EXIT.h + 0.62,
+    DOL.z1 - 0.1,
+    3.4,
+    0.36,
+    PI,
+    C.green,
+  );
+  neonText(
+    L,
+    'SALA OPERACYJNA',
+    HOSPITAL.x1 - 0.1,
+    FLOOR + 2.8,
+    34.5,
+    2.5,
+    0.28,
+    -Q,
+    C.white,
   );
   const floor = (texture, x, z, w, yaw) =>
     decal(L, texture, x, FLOOR + 0.02, z, w, w / 2, yaw, 'floor', {
@@ -1095,7 +1118,7 @@ const TALK = 'Idle_Talking_Loop';
 const WORK = 'Interact';
 export const LEADERS = [
   ['halszka', 'blue', 4, AXIS - 0.35, 54.75, 8, TALK, DAIS.h],
-  ['zubr', 'green', 5, AXIS, 50.95, 180, TALK, 0.5],
+  ['zubr', 'green', 5, AXIS, 51.62, 180, TALK, 0.5],
   ['kminek', 'blue', 3, -55, 11.95, 0, WORK],
   ['zdzisia', 'violet', 2, -42.3, 11.55, 180, WORK],
   ['wrobel', 'blue', 1, -36.7, 20.35, 80, 'Idle_Loop'],

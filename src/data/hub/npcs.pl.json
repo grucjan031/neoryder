@@ -4406,20 +4406,20 @@
       ]
     },
     {
-      "id": "halszka_zubr_glosno",
-      "npcs": ["halszka", "zubr"],
-      "radiusM": 9,
+      "id": "pliszka_zubr_glosno",
+      "npcs": ["pliszka", "zubr"],
+      "radiusM": 14,
       "lines": [
         {
-          "npc": "halszka",
-          "text": "Żubr, ciszej. Mam Taras na linii."
+          "npc": "pliszka",
+          "text": "Żubr, ciszej. Dyktuję trasę i nikt nie słyszy, dokąd ma biec."
         },
         {
           "npc": "zubr",
           "text": "Szeptem uderzać nie umieją!"
         },
         {
-          "npc": "halszka",
+          "npc": "pliszka",
           "text": "To niech nie sapią."
         },
         {

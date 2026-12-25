@@ -10130,9 +10130,9 @@
       "priority": 1.6
     },
     {
-      "position": { "x": -29.4, "y": -2.45, "z": 31 },
+      "position": { "x": -29.4, "y": -2.85, "z": 31 },
       "color": "#fff1d6",
-      "intensity": 25.8,
+      "intensity": 21.599999999999998,
       "range": 10,
       "visibleFrom": { "x0": -42.8, "x1": -21, "z0": 25, "z1": 37 },
       "floorY": -4.8,
@@ -10147,9 +10147,9 @@
       "floorY": -4.8
     },
     {
-      "position": { "x": -30.1, "y": -2.45, "z": 44 },
+      "position": { "x": -30.1, "y": -2.85, "z": 44 },
       "color": "#ffae1a",
-      "intensity": 22.36,
+      "intensity": 18.72,
       "range": 10,
       "visibleFrom": { "x0": -42.8, "x1": -22.4, "z0": 39, "z1": 49 },
       "floorY": -4.8,
@@ -10164,9 +10164,9 @@
       "floorY": -4.8
     },
     {
-      "position": { "x": -30.1, "y": -2.45, "z": 56.5 },
+      "position": { "x": -30.1, "y": -2.85, "z": 56.5 },
       "color": "#fff1d6",
-      "intensity": 22.36,
+      "intensity": 18.72,
       "range": 10,
       "visibleFrom": { "x0": -42.8, "x1": -22.4, "z0": 51, "z1": 62 },
       "floorY": -4.8,
@@ -14693,6 +14693,20 @@
       "size": { "w": 2.3, "h": 0.34 },
       "yaw": 3.1416,
       "color": "#ffae1a"
+    },
+    {
+      "text": "WYJŚCIE NA AKCJE",
+      "position": { "x": -36.475, "y": -1.08, "z": 63.7 },
+      "size": { "w": 3.4, "h": 0.36 },
+      "yaw": 3.1416,
+      "color": "#6dff4a"
+    },
+    {
+      "text": "SALA OPERACYJNA",
+      "position": { "x": -21.1, "y": -2, "z": 34.5 },
+      "size": { "w": 2.5, "h": 0.28 },
+      "yaw": -1.5708,
+      "color": "#fff1d6"
     }
   ],
   "ambientFx": [
@@ -16311,7 +16325,7 @@
     },
     {
       "id": "zubr",
-      "position": { "x": -47.2, "y": -4.3, "z": 50.95 },
+      "position": { "x": -47.2, "y": -4.3, "z": 51.62 },
       "rotationDeg": 180,
       "animation": "Idle_Talking_Loop",
       "accent": "green",
