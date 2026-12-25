@@ -3568,5 +3568,185 @@
     "metalness": 0.1,
     "bump": 0,
     "wetness": 0
+  },
+  "run32_clean": {
+    "texture": "run32_clean",
+    "scale": 0.4,
+    "tint": "#c3c3b6",
+    "albedo": 1.0,
+    "roughness": 0.32,
+    "metalness": 0.1,
+    "bump": 0.18,
+    "wetness": 0.18
+  },
+  "run32_panel": {
+    "texture": "run32_panel",
+    "scale": 0.25,
+    "tint": "#c2c0ad",
+    "albedo": 1.0,
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0.2,
+    "wetness": 0.05
+  },
+  "run32_wet": {
+    "texture": "run32_wet",
+    "scale": 0.25,
+    "tint": "#7d8568",
+    "albedo": 1.0,
+    "roughness": 0.35,
+    "metalness": 0.05,
+    "bump": 0.25,
+    "wetness": 0.55
+  },
+  "run32_grimy": {
+    "texture": "run32_grimy",
+    "scale": 0.25,
+    "tint": "#8d8874",
+    "albedo": 1.0,
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0.15
+  },
+  "run32_glaze": {
+    "texture": "run32_glaze",
+    "scale": 0.5,
+    "tint": "#a3bd9f",
+    "albedo": 1.0,
+    "roughness": 0.3,
+    "metalness": 0.02,
+    "bump": 0.2,
+    "wetness": 0.2
+  },
+  "run32_terrazzo": {
+    "texture": "run32_terrazzo",
+    "scale": 0.5,
+    "tint": "#bfae86",
+    "albedo": 1.0,
+    "roughness": 0.35,
+    "metalness": 0.02,
+    "bump": 0.1,
+    "wetness": 0.12
+  },
+  "run32_canteen": {
+    "texture": "run32_canteen",
+    "scale": 0.25,
+    "tint": "#b0a37f",
+    "albedo": 1.0,
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.03
+  },
+  "run32_filter": {
+    "texture": "run32_filter",
+    "scale": 0.42,
+    "tint": "#7c8394",
+    "albedo": 1.0,
+    "roughness": 0.7,
+    "metalness": 0.1,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "run32_mesh": {
+    "texture": "run32_mesh",
+    "scale": 0.7,
+    "tint": "#4d5767",
+    "albedo": 1.05,
+    "roughness": 0.5,
+    "metalness": 0.45,
+    "bump": 0.3,
+    "wetness": 0.05
+  },
+  "run32_facade": {
+    "texture": "run32_facade",
+    "scale": 0.25,
+    "tint": "#8d9190",
+    "albedo": 1.0,
+    "roughness": 0.6,
+    "metalness": 0.3,
+    "bump": 0.35,
+    "wetness": 0.1
+  },
+  "run32_cream": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#d9d3bf",
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_honey": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#cf8f2c",
+    "roughness": 0.5,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_navy": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#2b3655",
+    "roughness": 0.45,
+    "metalness": 0.2,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_mint": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8fb795",
+    "roughness": 0.55,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_lilac": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#7d6db4",
+    "roughness": 0.55,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_cobalt": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3f5fbe",
+    "roughness": 0.5,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_coal": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#232632",
+    "roughness": 0.6,
+    "metalness": 0.2,
+    "bump": 0,
+    "wetness": 0
+  },
+  "run32_silver": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#a9afbb",
+    "roughness": 0.32,
+    "metalness": 0.6,
+    "bump": 0,
+    "wetness": 0
   }
 }
