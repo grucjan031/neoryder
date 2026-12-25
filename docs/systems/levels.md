@@ -541,6 +541,10 @@ i `pasmo-70` odradzają przy maszcie. Szybki podgląd w scenie
 `checkpoint przed-masztem`, `tp 120 0 -90`, przytrzymaj E, a następnie
 `uplink down polnocny`. Komenda `tp 120 -20 -90` prowadzi do naprawy.
 
+## Granice poziomu
+
+Tam, gdzie szeroki odcinek styka się z węższym, czoło szerszego musi mieć ścianę, inaczej gracz wychodzi obok bramy w pustkę. `node tools/levels/openEdges.mjs [m08 …] --probe <katalog z playerProbe>` wypisuje krawędzie podłóg, na które gracz wchodzi i za którymi nic nie ma. Poziomy na dachach i pod gołym niebem (M05, M14, M17, M20) mają ukryte ściany z `tools/levels/_envelope.mjs`: obrys sumy sekcji, `visible: false` i `bullets: false`, więc zatrzymują gracza, a pociski lecą dalej. Luki przeznaczone do skoku zostają otwarte. Po upadku gracz wraca na ostatnie miejsce, w którym stał (`src/world/footing.ts`, opis w `docs/systems/rooms.md`).
+
 ## Łączenie statyki poziomów misji
 
 Scena misji przekazuje do `RoomScene` `staticTriangleBudget = tuning.arena.batchTriangleBudget`: bryły i dekoracje tego samego materiału dzielą się przestrzennie dopiero po przekroczeniu budżetu trójkątów (jak na arenach), a nie w stałej siatce `level.staticCellSizeM`. Kadr startowy M10 spadł z 1929 do 746 wywołań rysowania, M11 z 1592 do ok. 730.

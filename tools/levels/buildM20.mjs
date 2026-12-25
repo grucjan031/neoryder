@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { envelope, planOf } from './_envelope.mjs';
 
 const id = 'm20-cisza',
   white = '#fff1d6',
@@ -198,6 +199,15 @@ for (let i = 0; i < 6; i++) {
     cycle: { onS: 2, offS: 4, offsetS: i },
   });
 }
+// Uskoki szerokości: czoła szerszych odcinków muszą być zamknięte.
+for (const side of [-1, 1]) {
+  block(v(-69.1, 2.3, side * 5.35), v(0.2, 4.6, 1.5));
+  block(v(-48.1, 2.3, side * 6.35), v(0.2, 4.6, 0.5));
+  block(v(-33.9, 2.3, side * 5.35), v(0.2, 4.6, 2.5));
+}
+// Zamknięta gródź za plecami gracza; bez niej śluza kończyła się otwartą krawędzią.
+block(v(-80.1, 2.3), v(0.2, 4.6, 9.2));
+for (const z of [-1.7, 1.7]) block(v(-79.95, 2, z), v(0.1, 4, 0.3), 'trim');
 block(v(0, 0.45, 1.4), v(1.4, 0.9, 0.65));
 // Biurko, monitor z wygaszoną matrycą i dokumenty.
 block(v(19, 0.74), v(0.8, 0.08, 1.6), 'off_wood_slat_wall');
@@ -515,6 +525,13 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 200 } },
 });
+// Ponad ścianami torów nie da się wyskoczyć na zewnątrz stacji.
+level.blocks.push(
+  ...envelope(
+    level.sections.map((s) => planOf(s.zone)),
+    { from: 4, to: 14 },
+  ),
+);
 files.set('levels/' + id, level);
 for (const [file, data] of files)
   writeFileSync(

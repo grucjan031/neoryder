@@ -6,17 +6,29 @@
   "ambience": [
     {
       "kind": "screens",
-      "position": { "x": 28, "y": 2, "z": 2 },
+      "position": {
+        "x": 28,
+        "y": 2,
+        "z": 2
+      },
       "radiusM": 21
     },
     {
       "kind": "generator",
-      "position": { "x": 134, "y": 1, "z": -3 },
+      "position": {
+        "x": 134,
+        "y": 1,
+        "z": -3
+      },
       "radiusM": 22
     },
     {
       "kind": "rumble",
-      "position": { "x": 240, "y": 2, "z": 1 },
+      "position": {
+        "x": 240,
+        "y": 2,
+        "z": 1
+      },
       "radiusM": 30
     }
   ],
@@ -3951,6 +3963,32 @@
         "z": 0.12
       },
       "material": "metal"
+    },
+    {
+      "position": {
+        "x": 221,
+        "y": 5,
+        "z": -11.5
+      },
+      "size": {
+        "x": 2,
+        "y": 10,
+        "z": 5
+      },
+      "material": "concrete"
+    },
+    {
+      "position": {
+        "x": 221,
+        "y": 5,
+        "z": 11.5
+      },
+      "size": {
+        "x": 2,
+        "y": 10,
+        "z": 5
+      },
+      "material": "concrete"
     },
     {
       "position": {

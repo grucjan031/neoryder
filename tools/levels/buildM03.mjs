@@ -1,6 +1,7 @@
 // Generator poziomu M03 „List przewozowy”. Uruchom z katalogu repo:
 //   node <ten plik>
 import { writeFileSync, readFileSync } from 'node:fs';
+import { envelope } from './_envelope.mjs';
 
 const r = (n) => Math.round(n * 1000) / 1000;
 const v = (x, y = 0, z = 0) => ({ x: r(x), y: r(y), z: r(z) });
@@ -778,6 +779,22 @@ for (const [id, x, after] of [
     ...(after ? { after } : {}),
   });
 
+// Ze stosów kontenerów nie da się zeskoczyć do kanału ani za plac.
+level.blocks.push(
+  ...envelope(
+    [
+      [0, 28, -4, 4],
+      [28, 84, -14, 14],
+      [84, 132, -12, 12],
+      [132, 176, -15, 15],
+      [HX0, HX1, -16, 16],
+      [HX1, 262, -10, 10],
+      [BX - 1.8, BX + 1.8, -12, -10],
+      [BX - 15, BX + 15, BZ - 3.8, -12],
+    ].map(([x0, x1, z0, z1]) => ({ x0, x1, z0, z1 })),
+    { from: 3, to: 16 },
+  ),
+);
 writeFileSync(
   'src/data/levels/m03-list-przewozowy.json',
   JSON.stringify(level, null, 2) + '\n',

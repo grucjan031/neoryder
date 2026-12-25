@@ -178,6 +178,8 @@ for (const stop of level.payload.stops) {
     yaw: -Math.PI / 2,
   });
 }
+// Rozjazd jest o 7 m szerszy z każdej strony niż tunel: zamknij czoło, przez które wychodziło się w pustkę.
+for (const s of [-1, 1]) B(221, 5, s * 11.5, 2, 10, 5, 'concrete');
 for (const [index, [, , from, to, width]] of sections.entries()) {
   const x = (from + to) / 2;
   const wall = width / 2;
