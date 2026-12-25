@@ -339,4 +339,6 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 
 Elementy `shuttle` (model na szynie z ruchomą bryłą pocisków) i `voiceScreen` (ekran, na którym model językowy komentuje walkę) oraz ruch ekranów z `printMotion.json` opisuje `docs/api.md`, sekcja „Szyna, głos modelu i ruchome ekrany”. Przykład: centrum danych `run31`.
 
+Elementy `conveyor` (nośniki na torze: taśma, kolej podwieszana, spirala) i `arm` (ramię robota z chwytakiem) oraz pola `drive` i `solid` opisuje `docs/api.md`, sekcja „Ruchome linie”. Przykład: fabryka chipów `run32`.
+
 Element `waterSurface` ma dwa pola dla basenów i balii: `tint` nadaje wodzie barwę podświetlonej niecki (siła w `tuning.setPieces.waterTintGlow`), a `round` robi z tafli elipsę wpisaną w `size`. Bez nich tafla pozostaje ciemna i prostokątna, jak na stacji metra. Przykład: łaźnia `run30`.

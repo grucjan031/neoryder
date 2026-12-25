@@ -33061,7 +33061,7 @@
       "position": {
         "x": 3.507,
         "y": 1.113,
-        "z": 22.4
+        "z": 20.9
       },
       "size": {
         "x": 0.387,
@@ -33077,7 +33077,7 @@
       "position": {
         "x": 3.265,
         "y": 1.113,
-        "z": 22.4
+        "z": 20.9
       },
       "size": {
         "x": 0.097,
@@ -33093,7 +33093,7 @@
       "position": {
         "x": 3.362,
         "y": 1.113,
-        "z": 21.438
+        "z": 19.938
       },
       "size": {
         "x": 0.29,
@@ -33109,7 +33109,7 @@
       "position": {
         "x": 3.362,
         "y": 1.113,
-        "z": 23.363
+        "z": 21.863
       },
       "size": {
         "x": 0.29,
@@ -33125,7 +33125,7 @@
       "position": {
         "x": 3.652,
         "y": 1.113,
-        "z": 22.4
+        "z": 20.9
       },
       "size": {
         "x": 0.097,
@@ -33141,7 +33141,7 @@
       "position": {
         "x": 3.555,
         "y": 2.247,
-        "z": 22.35
+        "z": 20.85
       },
       "size": {
         "x": 0.097,
@@ -41504,12 +41504,12 @@
       "material": "metal",
       "position": {
         "x": -30.2,
-        "y": 9.7,
+        "y": 10.7,
         "z": -24
       },
       "size": {
         "x": 0.3,
-        "y": 8.6,
+        "y": 10.6,
         "z": 8
       },
       "visible": false,
@@ -41520,12 +41520,12 @@
       "material": "metal",
       "position": {
         "x": 30.2,
-        "y": 9.7,
+        "y": 10.7,
         "z": -24
       },
       "size": {
         "x": 0.3,
-        "y": 8.6,
+        "y": 10.6,
         "z": 8
       },
       "visible": false,
@@ -41536,12 +41536,44 @@
       "material": "metal",
       "position": {
         "x": 0,
-        "y": 9.8,
+        "y": 10.8,
         "z": -28.2
       },
       "size": {
         "x": 60,
-        "y": 8.4,
+        "y": 10.4,
+        "z": 0.3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": -22.15,
+        "y": 10.375,
+        "z": -20.1
+      },
+      "size": {
+        "x": 16.1,
+        "y": 11.25,
+        "z": 0.3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "bullets": false,
+      "material": "metal",
+      "position": {
+        "x": 8.05,
+        "y": 12.175,
+        "z": -20.1
+      },
+      "size": {
+        "x": 44.3,
+        "y": 7.65,
         "z": 0.3
       },
       "visible": false,
@@ -42692,11 +42724,11 @@
       "position": {
         "x": -9.8,
         "y": 0.65,
-        "z": 9.6
+        "z": 9.55
       },
       "rotation": {
         "x": 0,
-        "y": 0,
+        "y": 3.141592653589793,
         "z": 0
       },
       "size": {
@@ -50301,7 +50333,7 @@
       "position": {
         "x": 3.7,
         "y": 0,
-        "z": 22.4
+        "z": 20.9
       },
       "yaw": -1.5707963267948966
     },
@@ -51878,9 +51910,9 @@
       "position": {
         "x": -9.8,
         "y": 0,
-        "z": 9.6
+        "z": 9.55
       },
-      "yaw": 0
+      "yaw": 3.141592653589793
     },
     {
       "model": "run32_estop",
@@ -53687,9 +53719,9 @@
           "position": {
             "x": -9.8,
             "y": 1.26,
-            "z": 9.719999999999999
+            "z": 9.430000000000001
           },
-          "yaw": 0
+          "yaw": 3.141592653589793
         },
         {
           "kind": "switch",
@@ -53766,9 +53798,9 @@
           "kind": "switch",
           "look": "valve",
           "position": {
-            "x": -17.55,
+            "x": -17.62,
             "y": -3.1000000000000005,
-            "z": 5
+            "z": -1.36
           },
           "yaw": 1.5707963267948966
         }
@@ -53955,9 +53987,9 @@
     {
       "beatS": 5.4,
       "count": 7,
+      "drive": "krzem",
       "holdShare": 0.25,
       "kind": "conveyor",
-      "line": "krzem",
       "model": "run32_ingot",
       "path": [
         {
@@ -53981,8 +54013,8 @@
       "beatS": 4.4,
       "cornerM": 0.55,
       "count": 40,
+      "drive": "pojemniki",
       "kind": "conveyor",
-      "line": "pojemniki",
       "model": "run32_pod",
       "path": [
         {
@@ -54388,9 +54420,9 @@
       }
     },
     {
+      "drive": "krzem",
       "holdShare": 0.12,
       "kind": "shuttle",
-      "line": "krzem",
       "model": "run32_crystal",
       "periodS": 22,
       "phase": 0,
@@ -54406,9 +54438,9 @@
       }
     },
     {
+      "drive": "krzem",
       "holdShare": 0.12,
       "kind": "shuttle",
-      "line": "krzem",
       "model": "run32_crystal",
       "periodS": 25,
       "phase": 0.31,
@@ -54424,9 +54456,9 @@
       }
     },
     {
+      "drive": "krzem",
       "holdShare": 0.12,
       "kind": "shuttle",
-      "line": "krzem",
       "model": "run32_crystal",
       "periodS": 28,
       "phase": 0.62,
@@ -54443,9 +54475,9 @@
     },
     {
       "cue": "steam",
+      "drive": "krzem",
       "holdShare": 0.15,
       "kind": "shuttle",
-      "line": "krzem",
       "model": "run32_sawload",
       "periodS": 9,
       "position": {
@@ -54460,6 +54492,7 @@
       }
     },
     {
+      "drive": "krzem",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -54512,7 +54545,6 @@
         }
       ],
       "kind": "arm",
-      "line": "krzem",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -54530,9 +54562,9 @@
       "yaw": 0
     },
     {
+      "drive": "pojemniki",
       "holdShare": 0.45,
       "kind": "shuttle",
-      "line": "pojemniki",
       "model": "run32_dipper",
       "periodS": 19,
       "phase": 0,
@@ -54549,9 +54581,9 @@
       }
     },
     {
+      "drive": "pojemniki",
       "holdShare": 0.45,
       "kind": "shuttle",
-      "line": "pojemniki",
       "model": "run32_dipper",
       "periodS": 23,
       "phase": 0.4,
@@ -54568,9 +54600,9 @@
       }
     },
     {
+      "drive": "pojemniki",
       "holdShare": 0.4,
       "kind": "shuttle",
-      "line": "pojemniki",
       "model": "run32_stage",
       "periodS": 10,
       "position": {
@@ -54586,6 +54618,7 @@
       }
     },
     {
+      "drive": "pojemniki",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -54638,7 +54671,6 @@
         }
       ],
       "kind": "arm",
-      "line": "pojemniki",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -54683,8 +54715,8 @@
     },
     {
       "axis": "y",
+      "drive": "pojemniki",
       "kind": "spinner",
-      "line": "pojemniki",
       "model": "run32_platen",
       "periodS": 9,
       "position": {
@@ -54695,8 +54727,8 @@
     },
     {
       "axis": "y",
+      "drive": "pojemniki",
       "kind": "spinner",
-      "line": "pojemniki",
       "model": "run32_platen",
       "periodS": -11,
       "position": {
@@ -54707,8 +54739,8 @@
     },
     {
       "axis": "y",
+      "drive": "pojemniki",
       "kind": "spinner",
-      "line": "pojemniki",
       "model": "run32_platen",
       "periodS": 13,
       "position": {
@@ -54719,8 +54751,8 @@
     },
     {
       "axis": "y",
+      "drive": "pojemniki",
       "kind": "spinner",
-      "line": "pojemniki",
       "model": "run32_platen",
       "periodS": -15,
       "position": {
@@ -54730,9 +54762,9 @@
       }
     },
     {
+      "drive": "montaz",
       "holdShare": 0.1,
       "kind": "shuttle",
-      "line": "montaz",
       "model": "run32_blade",
       "periodS": 2.6,
       "position": {
@@ -54747,9 +54779,9 @@
       }
     },
     {
+      "drive": "montaz",
       "holdShare": 0.1,
       "kind": "shuttle",
-      "line": "montaz",
       "model": "run32_blade",
       "periodS": 3.6,
       "position": {
@@ -54779,9 +54811,9 @@
     {
       "beatS": 3.2,
       "count": 4,
+      "drive": "montaz",
       "holdShare": 0.45,
       "kind": "conveyor",
-      "line": "montaz",
       "model": "run32_blank",
       "path": [
         {
@@ -54804,9 +54836,9 @@
     {
       "beatS": 3.2,
       "count": 14,
+      "drive": "montaz",
       "holdShare": 0.45,
       "kind": "conveyor",
-      "line": "montaz",
       "model": "run32_tray",
       "path": [
         {
@@ -54848,9 +54880,9 @@
     },
     {
       "cue": "impact",
+      "drive": "montaz",
       "holdShare": 0.72,
       "kind": "shuttle",
-      "line": "montaz",
       "model": "run32_presshead",
       "periodS": 3.2,
       "phase": 0.54,
@@ -54867,6 +54899,7 @@
       "yaw": 1.5707963267948966
     },
     {
+      "drive": "montaz",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -54919,7 +54952,6 @@
         }
       ],
       "kind": "arm",
-      "line": "montaz",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -54938,6 +54970,7 @@
       "yaw": 3.141592653589793
     },
     {
+      "drive": "montaz",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -54990,7 +55023,6 @@
         }
       ],
       "kind": "arm",
-      "line": "montaz",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55009,6 +55041,7 @@
       "yaw": 0
     },
     {
+      "drive": "montaz",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -55061,7 +55094,6 @@
         }
       ],
       "kind": "arm",
-      "line": "montaz",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55079,6 +55111,7 @@
       "yaw": 3.141592653589793
     },
     {
+      "drive": "montaz",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -55131,7 +55164,6 @@
         }
       ],
       "kind": "arm",
-      "line": "montaz",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55149,6 +55181,7 @@
       "yaw": 0
     },
     {
+      "drive": "montaz",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -55201,7 +55234,6 @@
         }
       ],
       "kind": "arm",
-      "line": "montaz",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55219,9 +55251,9 @@
       "yaw": 3.141592653589793
     },
     {
+      "drive": "montaz",
       "holdShare": 0.6,
       "kind": "shuttle",
-      "line": "montaz",
       "model": "run32_drawer",
       "periodS": 7,
       "phase": 0,
@@ -55237,9 +55269,9 @@
       }
     },
     {
+      "drive": "montaz",
       "holdShare": 0.6,
       "kind": "shuttle",
-      "line": "montaz",
       "model": "run32_drawer",
       "periodS": 8.7,
       "phase": 0.37,
@@ -55255,9 +55287,9 @@
       }
     },
     {
+      "drive": "montaz",
       "holdShare": 0.6,
       "kind": "shuttle",
-      "line": "montaz",
       "model": "run32_drawer",
       "periodS": 10.4,
       "phase": 0.74,
@@ -55276,9 +55308,9 @@
       "beatS": 6.4,
       "cornerM": 0.35,
       "count": 10,
+      "drive": "skrzynie",
       "holdShare": 0.2,
       "kind": "conveyor",
-      "line": "skrzynie",
       "model": "run32_crate",
       "path": [
         {
@@ -55329,6 +55361,7 @@
       }
     },
     {
+      "drive": "skrzynie",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -55381,7 +55414,6 @@
         }
       ],
       "kind": "arm",
-      "line": "skrzynie",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55413,9 +55445,9 @@
     },
     {
       "cue": "move",
+      "drive": "sluza",
       "holdShare": 0.72,
       "kind": "shuttle",
-      "line": "sluza",
       "model": "run32_airleaf",
       "periodS": 13,
       "phase": 0,
@@ -55437,9 +55469,9 @@
     },
     {
       "cue": "move",
+      "drive": "sluza",
       "holdShare": 0.72,
       "kind": "shuttle",
-      "line": "sluza",
       "model": "run32_airleaf",
       "periodS": 13,
       "phase": 0.5,
@@ -55487,8 +55519,8 @@
     },
     {
       "axis": "z",
+      "drive": "pralnia",
       "kind": "spinner",
-      "line": "pralnia",
       "model": "run32_washdrum",
       "periodS": 1.6,
       "position": {
@@ -55500,8 +55532,8 @@
     },
     {
       "axis": "z",
+      "drive": "pralnia",
       "kind": "spinner",
-      "line": "pralnia",
       "model": "run32_washdrum",
       "periodS": 1.9500000000000002,
       "position": {
@@ -55513,8 +55545,8 @@
     },
     {
       "axis": "z",
+      "drive": "pralnia",
       "kind": "spinner",
-      "line": "pralnia",
       "model": "run32_washdrum",
       "periodS": 2.3,
       "position": {
@@ -55526,8 +55558,8 @@
     },
     {
       "axis": "z",
+      "drive": "pralnia",
       "kind": "spinner",
-      "line": "pralnia",
       "model": "run32_washdrum",
       "periodS": 2.65,
       "position": {
@@ -55542,8 +55574,8 @@
       "closed": true,
       "cornerM": 0.6,
       "count": 13,
+      "drive": "pralnia",
       "kind": "conveyor",
-      "line": "pralnia",
       "model": "run32_suitride",
       "path": [
         {
@@ -55577,9 +55609,9 @@
     {
       "beatS": 4,
       "count": 6,
+      "drive": "seria-r",
       "holdShare": 0.55,
       "kind": "conveyor",
-      "line": "seria-r",
       "model": "run32_collarride",
       "path": [
         {
@@ -55600,6 +55632,7 @@
       }
     },
     {
+      "drive": "seria-r",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -55652,7 +55685,6 @@
         }
       ],
       "kind": "arm",
-      "line": "seria-r",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55670,6 +55702,7 @@
       "yaw": 3.141592653589793
     },
     {
+      "drive": "seria-r",
       "foreM": 0.95,
       "handM": 0.42,
       "item": "run32_chip",
@@ -55722,7 +55755,6 @@
         }
       ],
       "kind": "arm",
-      "line": "seria-r",
       "models": {
         "fore": "run32_arm_fore",
         "hand": "run32_arm_hand",
@@ -55754,8 +55786,8 @@
     },
     {
       "axis": "z",
+      "drive": "nawiew",
       "kind": "spinner",
-      "line": "nawiew",
       "model": "run32_fanrotor",
       "periodS": 1.9,
       "position": {
@@ -55767,8 +55799,8 @@
     },
     {
       "axis": "z",
+      "drive": "nawiew",
       "kind": "spinner",
-      "line": "nawiew",
       "model": "run32_fanrotor",
       "periodS": -2.3,
       "position": {
@@ -55780,8 +55812,8 @@
     },
     {
       "axis": "z",
+      "drive": "nawiew",
       "kind": "spinner",
-      "line": "nawiew",
       "model": "run32_fanrotor",
       "periodS": 2.1,
       "position": {
@@ -55793,8 +55825,8 @@
     },
     {
       "axis": "z",
+      "drive": "nawiew",
       "kind": "spinner",
-      "line": "nawiew",
       "model": "run32_fanrotor",
       "periodS": 2.6,
       "position": {
@@ -55806,8 +55838,8 @@
     },
     {
       "axis": "y",
+      "drive": "pojemniki",
       "kind": "spinner",
-      "line": "pojemniki",
       "model": "run32_stirrer",
       "periodS": 5,
       "position": {

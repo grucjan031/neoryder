@@ -45,7 +45,7 @@ const door: ShuttleDefinition = {
   to: v(2, 0, 0),
   periodS: 8,
   holdShare: 0.5,
-  line: 'gate',
+  drive: 'gate',
   solid: v(1, 2, 0.2),
 };
 const far = [{ position: v(50, 0, 50), radius: 0.4, halfHeight: 0.5 }];
@@ -169,7 +169,7 @@ describe('MovingPieces', () => {
 
 it('pełna bryła bez linii jest odrzucana', () => {
   expect(setPieceSchema.safeParse(door).success).toBe(true);
-  const loose = { ...door, line: undefined };
+  const loose = { ...door, drive: undefined };
   expect(setPieceSchema.safeParse(loose).success).toBe(false);
   expect(setPieceSchema.safeParse(belt).success).toBe(true);
   expect(setPieceSchema.safeParse(arm).success).toBe(true);

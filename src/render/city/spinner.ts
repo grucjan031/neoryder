@@ -71,7 +71,7 @@ export class Spinner {
   readonly line?: string;
 
   constructor(private readonly def: Definition) {
-    if (def.line) this.line = def.line;
+    if (def.drive) this.line = def.drive;
     this.root.name = 'spinner';
     this.root.position.copy(def.position);
     this.root.rotation.y = def.yaw ?? 0;

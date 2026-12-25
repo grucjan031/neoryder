@@ -145,7 +145,7 @@ export const mechanismEffectSchema = z.discriminatedUnion('kind', [
       action: z.enum(['off', 'on', 'detonate']),
     })
     .strict(),
-  /** Zatrzymuje linie ruchomych elementów (`line` w `setPieces`), dopóki mechanizm jest włączony. */
+  /** Zatrzymuje linie ruchomych elementów (`drive` w `setPieces`), dopóki mechanizm jest włączony. */
   z
     .object({
       kind: z.literal('line'),
@@ -276,7 +276,7 @@ export function validateMechanisms(
         );
       if (effect.kind === 'line')
         for (const id of effect.ids)
-          if (!room.setPieces?.some((p) => 'line' in p && p.line === id))
+          if (!room.setPieces?.some((p) => 'drive' in p && p.drive === id))
             issue(path, `Nieznana linia: ${id}.`);
       if (effect.kind === 'hazards')
         for (const id of effect.ids) {

@@ -10,7 +10,7 @@ export class Shuttle {
   readonly line?: string;
 
   constructor(private readonly def: ShuttleDefinition) {
-    if (def.line) this.line = def.line;
+    if (def.drive) this.line = def.drive;
     this.root.name = 'shuttle';
     this.root.rotation.y = def.yaw ?? 0;
     this.root.scale.setScalar(def.scale ?? 1);

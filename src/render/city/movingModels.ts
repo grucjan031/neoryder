@@ -165,7 +165,7 @@ export class MovingModels {
 
   update(time: LineTime): void {
     for (const { def, swarm } of this.belts) {
-      const t = time(def.line);
+      const t = time(def.drive);
       for (let i = 0; i < def.count; i++) {
         const pose = carrierPose(def, t, i);
         swarm.set(i, pose.position, pose.yaw);
@@ -175,7 +175,7 @@ export class MovingModels {
     for (const group of this.groups) {
       const { arms, turn, upper, fore, hand, item } = group;
       for (const [i, def] of arms.entries()) {
-        const pose = armPose(def, time(def.line));
+        const pose = armPose(def, time(def.drive));
         turn.set(i, def.position, pose.yaw);
         upper.set(i, pose.shoulder, pose.yaw, pose.upperPitch);
         fore.set(i, pose.elbow, pose.yaw, pose.forePitch);

@@ -76,7 +76,7 @@ function entry(k, m) {
       periodS: 13,
       holdShare: 0.72,
       phase,
-      line: 'sluza',
+      drive: 'sluza',
       solid: vec(2.2, 2.5, 0.14),
       cue: 'move',
     });
@@ -86,7 +86,7 @@ function entry(k, m) {
   body(k, 1.2, 1.64, 0, 2.3, 12.75, 13.7);
   for (const [side, at] of [
     ['w', 20.2],
-    ['e', 22.4],
+    ['e', 20.9],
   ]) {
     const [x, z] = m.against('entry', side, at, 'run32_suits');
     k.arena.qaIgnore(
@@ -178,7 +178,7 @@ function laundry(k, m) {
       yaw: PI,
       axis: 'z',
       periodS: 1.6 + i * 0.35,
-      line: 'pralnia',
+      drive: 'pralnia',
     });
   }
   // Kolejka kombinezonów krąży nad głowami i przejeżdża przez prasę parową.
@@ -209,7 +209,7 @@ function laundry(k, m) {
       count: 13,
       beatS: 2.6,
       scale: 0.78,
-      line: 'pralnia',
+      drive: 'pralnia',
     },
   );
   solidParts(k, 'run32_steampress', -23.4, UP, 7.8, Q, [
@@ -264,7 +264,7 @@ function liner(k, m) {
       [-20.9, y, z],
       [-27.5, y, z],
     ],
-    { count: 6, beatS: 4, holdShare: 0.55, line: 'seria-r' },
+    { count: 6, beatS: 4, holdShare: 0.55, drive: 'seria-r' },
   );
   for (const [x, side] of [
     [-23.1, 1],
@@ -280,7 +280,7 @@ function liner(k, m) {
       {
         y: UP,
         periodS: 4,
-        line: 'seria-r',
+        drive: 'seria-r',
       },
     );
     feeder(k, x - 1, z + side * 1.15, 0.9, UP, 'run32_lilac');
@@ -366,7 +366,7 @@ function fans(k, m) {
       yaw,
       axis: 'z',
       periodS: period,
-      line: 'nawiew',
+      drive: 'nawiew',
     });
   };
   fan('n', 21.6, 1.9);
@@ -407,7 +407,7 @@ function drain(k, m) {
     position: vec(-10.6, LOW + 0.66, 2.7),
     axis: 'y',
     periodS: 5,
-    line: 'pojemniki',
+    drive: 'pojemniki',
   });
   box(k, -10.6, LOW + 1.74, 2.7, 0.12, 0.08, 2.5, HONEY, still);
   for (const z of [1.45, 3.95])
@@ -494,8 +494,11 @@ function yard(k, m) {
       'facade',
       still,
     );
-  for (const s of [-1, 1]) m.edge('z', s * 30.2, -28, -20, 5.4, 14);
-  m.edge('x', -28.2, -30, 30, 5.6, 14);
+  for (const s of [-1, 1]) m.edge('z', s * 30.2, -28, -20, 5.4, 16);
+  m.edge('x', -28.2, -30, 30, 5.6, 16);
+  // Dachy od strony rampy: skok z wiaty albo skrzyń nie wynosi gracza poza obrys.
+  m.edge('x', -20.1, -30.2, -14.1, 4.75, 16);
+  m.edge('x', -20.1, -14.1, 30.2, 8.35, 16);
   // Ciężarówka: koniec linii. Skrzynia wjeżdża między skrzynie, środkowa stoi na końcu taśmy.
   const tx = 26.51,
     tz = -20.85;
@@ -633,7 +636,7 @@ function mechanisms(k) {
         holdS: 16,
         cooldownS: 22,
         triggers: [
-          stop(-9.8, 9.6, 0),
+          stop(-9.8, 9.55, PI),
           stop(19.9, -8.9, PI),
           stop(5.4, 0.4, Q, UP),
         ],
@@ -672,7 +675,7 @@ function mechanisms(k) {
           {
             kind: 'switch',
             look: 'valve',
-            position: vec(-17.55, LOW + 1.3, 5),
+            position: vec(-17.62, LOW + 1.3, -1.36),
             yaw: Q,
           },
         ],

@@ -119,14 +119,14 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       /** Przystanki po drodze (równe odcinki); brak = tylko końce. */
       stops: z.number().int().min(1).max(12).optional(),
       phase: unit.optional(),
-      line: lineId.optional(),
-      /** Bryła zatrzymująca postacie (spód w początku modelu); czeka, aż ktoś zejdzie z drogi. Wymaga `line`. */
+      drive: lineId.optional(),
+      /** Bryła zatrzymująca postacie (spód w początku modelu); czeka, aż ktoś zejdzie z drogi. Wymaga `drive`. */
       solid: size3.optional(),
       /** Dźwięk przy każdym dojeździe do `to` (prasa, drzwi). */
       cue: z.enum(['stop', 'impact', 'move', 'steam']).optional(),
     })
     .strict()
-    .refine((d) => !d.solid || d.line, 'Pełna bryła wymaga własnej linii.'),
+    .refine((d) => !d.solid || d.drive, 'Pełna bryła wymaga własnej linii.'),
   // Przenośnik: `count` nośników w równych odstępach na wspólnym torze (taśma, kolej podwieszana, spirala).
   z
     .object({
@@ -150,11 +150,11 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       face: z.enum(['path', 'fixed']).optional(),
       yaw: finite.optional(),
       scale: positive.optional(),
-      line: lineId.optional(),
+      drive: lineId.optional(),
       solid: size3.optional(),
     })
     .strict()
-    .refine((d) => !d.solid || d.line, 'Pełna bryła wymaga własnej linii.'),
+    .refine((d) => !d.solid || d.drive, 'Pełna bryła wymaga własnej linii.'),
   // Ramię robota: człony modeli biegną od przegubu ku +Z, chwytak wisi pionowo pod nadgarstkiem.
   z
     .object({
@@ -196,7 +196,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
           'Klucze ramienia muszą mieć rosnące t.',
         ),
       item: textureId.optional(),
-      line: lineId.optional(),
+      drive: lineId.optional(),
     })
     .strict(),
   // Ekran, na którym „mówi” model językowy: tekst płynie token po tokenie i odpowiada na zdarzenia walki.
@@ -224,7 +224,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       periodS: finite.refine((v) => v !== 0, 'periodS nie może być zerem'),
       /** Zamiast pełnych obrotów kołysanie o ±swingRad. */
       swingRad: positive.max(Math.PI).optional(),
-      line: lineId.optional(),
+      drive: lineId.optional(),
       riders: z
         .array(
           z

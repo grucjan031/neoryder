@@ -102,10 +102,10 @@ export class MovingPieces {
         def.kind !== 'conveyor' &&
         def.kind !== 'arm'
       ) {
-        if (def.kind === 'spinner') this.line(def.line);
+        if (def.kind === 'spinner') this.line(def.drive);
         continue;
       }
-      const line = def.line ?? '';
+      const line = def.drive ?? '';
       this.line(line);
       const bullets = def.blocksBullets !== false;
       if (def.kind === 'arm') {
