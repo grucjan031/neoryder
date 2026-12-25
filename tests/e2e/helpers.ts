@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 /** Limit dla warunków zależnych od symulacji: na wolnym GPU (CI, SwiftShader) gra zwalnia. */
 // Na runnerze CI klatka pokoju trwa kilka sekund, a pętla robi maks. 5 kroków na klatkę
@@ -36,4 +36,10 @@ export async function claimRunReward(page: Page): Promise<void> {
   await page.keyboard.press('1');
   await page.keyboard.press('Enter');
   await choice.waitFor({ state: 'detached', timeout: 15_000 });
+  // Karta z fragmentem naszywki od razu otwiera Klaser nad podsumowaniem.
+  const klaser = page.getByTestId('klaser');
+  await expect(async () => {
+    if (await klaser.isVisible()) await page.keyboard.press('Escape');
+    await expect(klaser).toBeHidden({ timeout: 500 });
+  }).toPass({ timeout: 60_000 });
 }
