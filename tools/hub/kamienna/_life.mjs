@@ -65,7 +65,8 @@ export const ROUTES = {
   wolan: [
     at(-40.7, 3, 18, 'Idle_Loop', 60),
     pt(-46.6, 3),
-    at(-46.6, 7.2, 14, 'Interact', 0),
+    pt(-46.9, 6.9),
+    at(-48.4, 6.9, 14, 'Interact', 270),
   ],
   // Zofia: stół zabiegowy, prycze, szafa z lekami, biurko.
   zofia: [
@@ -110,7 +111,7 @@ export const ROUTES = {
     at(24.5, -11.3, 10, 'Punch_Cross', 120),
   ],
   grzes: [
-    at(-31.3, 4.4, 20, 'Interact', 180),
+    at(-31.8, 4.4, 20, 'Interact', 180),
     pt(-29.7, 4.4),
     pt(-29.2, 2),
     at(-29.2, -1.4, 14, 'Idle_Torch_Loop', 90),
@@ -346,7 +347,7 @@ const LOOKS = [
     0.8,
     0.8,
   ],
-  ['look_ledger', 'Zajrzyj do księgi', -31.2, 1.1, 3.25, 0.9, 0.4, 0.6],
+  ['look_ledger', 'Zajrzyj do księgi', -32.1, 1.1, 3.25, 0.9, 0.4, 0.6],
   ['look_capes', 'Przejrzyj wieszak', -27.6, 1.2, 5.95, 0.6, 1.4, 1.6],
   ['look_scores', 'Sprawdź wyniki', 20.55, 2.15, -12.9, 2, 1.3, 0.3],
   ['look_laundry', 'Zajrzyj do kosza', 1.2, 0.6, -12.1, 1.8, 1.1, 1.2],

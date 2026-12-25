@@ -156,6 +156,17 @@ export const hubRoomSchema = z
       .optional(),
     rect: z.object(floorRect).strict(),
     door: z.object({ ...floorRect, y1: finite }).strict(),
+    /** Dodatkowe przejścia do innych pomieszczeń, gdy drzwi jest więcej niż jedne. */
+    links: z
+      .array(
+        z
+          .object({
+            room: z.string().regex(/^[a-z0-9_]+$/),
+            door: z.object({ ...floorRect, y1: finite }).strict(),
+          })
+          .strict(),
+      )
+      .optional(),
   })
   .strict()
   .refine(

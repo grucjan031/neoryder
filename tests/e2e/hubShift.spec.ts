@@ -58,7 +58,7 @@ const SPOTS: Record<string, [number, number, number?]> = {
   look_card: [-5.4, 17.8],
   look_spikes: [-21, 14.9],
   look_stars: [-16.4, 6.6],
-  look_ledger: [-31.3, 2.4],
+  look_ledger: [-32.2, 2.4],
   look_capes: [-26, 5.85],
   look_scores: [21.9, -11.2],
   look_rat: [5.9, 18.3],

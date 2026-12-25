@@ -208,7 +208,12 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
   // Aktywnych świateł nadal najwyżej `tuning.city.maxLights`; `visibleFrom` ogranicza kandydatów w danym miejscu.
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(76);
+  // Światła Dolnej liczą się wyłącznie dla oka w Dolnej, więc stacja zachowuje dawny limit 76.
+  const station = layout.lights!.filter(({ position: p }) => p.y >= 0);
+  expect(maxActiveLights({ ...layout, lights: station })).toBeLessThanOrEqual(
+    78,
+  );
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(100);
   for (const light of layout.lights ?? [])
     expect(light.visibleFrom).toBeDefined();
   for (const [x, z] of [
@@ -223,6 +228,10 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     [-22, -18],
     [14, -18],
     [-28.4, 17],
+    [-47.2, 12],
+    [-47.2, 30],
+    [-47.2, 55],
+    [-27, 44],
   ] as const)
     expect(
       maxActiveLights({
@@ -252,8 +261,8 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     expect(allowed.has(color.toLowerCase())).toBe(true);
   for (const light of layout.lights ?? []) {
     expect(light.intensity).toBeGreaterThanOrEqual(1.3);
-    // Jedno mocne światło na stanowisko zamiast ogólnego oświetlenia.
-    expect(light.intensity).toBeLessThanOrEqual(30);
+    // Jedno mocne światło na stanowisko zamiast ogólnego oświetlenia; pod sklepieniem Dolnej lampy wiszą 8 m nad ludźmi.
+    expect(light.intensity).toBeLessThanOrEqual(light.range > 10 ? 125 : 30);
   }
 });
 

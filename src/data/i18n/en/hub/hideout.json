@@ -142,6 +142,42 @@
     },
     {
       "text": "DUTY ROOM · UNTIL DAWN"
+    },
+    {
+      "text": "AIRLOCK & PLATFORMS ↑"
+    },
+    {
+      "text": "HOSPITAL"
+    },
+    {
+      "text": "PRINT SHOP"
+    },
+    {
+      "text": "ARMOURY"
+    },
+    {
+      "text": "LOWER KAMIENNA"
+    },
+    {
+      "text": "LOWER KAMIENNA"
+    },
+    {
+      "text": "THE FORGE ↑"
+    },
+    {
+      "text": "KITCHEN"
+    },
+    {
+      "text": "LAUNDRY"
+    },
+    {
+      "text": "HQ"
+    },
+    {
+      "text": "ON AIR"
+    },
+    {
+      "text": "LOWER KAMIENNA"
     }
   ],
   "props": [
@@ -542,6 +578,42 @@
     {
       "id": "mentor",
       "label": "The Intake"
+    },
+    {
+      "id": "dolna",
+      "label": "Lower Kamienna"
+    },
+    {
+      "id": "dolna_hq",
+      "label": "Headquarters"
+    },
+    {
+      "id": "dolna_camp",
+      "label": "Camp"
+    },
+    {
+      "id": "dolna_drill",
+      "label": "Drill Square"
+    },
+    {
+      "id": "dolna_train",
+      "label": "Armoured Train"
+    },
+    {
+      "id": "dolna_shaft",
+      "label": "Couriers' Stairs"
+    },
+    {
+      "id": "dolna_hospital",
+      "label": "Field Hospital"
+    },
+    {
+      "id": "dolna_press",
+      "label": "Print Shop & Transmitter"
+    },
+    {
+      "id": "dolna_armory",
+      "label": "Armoury"
     }
   ],
   "setPieces": [

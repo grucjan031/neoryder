@@ -1,0 +1,998 @@
+// Kamienna Dolna: druga stacja pod Kuźnią (docs/maps/hideout.md, „Kamienna Dolna”). Hala, taras, tunel i trzy sale.
+// Meble dolnego poziomu układa się przy podłodze y = 0, a `sink` opuszcza całość o DEPTH.
+import {
+  C,
+  PI,
+  Q,
+  R,
+  box,
+  ceiling,
+  collider,
+  decal,
+  decor,
+  fireBarrel,
+  furn,
+  fx,
+  glow,
+  hangLamp,
+  light,
+  neonText,
+  panel,
+  railBars,
+  ramp,
+  slab,
+  slopeBox,
+  wallX,
+  wallZ,
+  createLayout,
+} from './_kit.mjs';
+import { readFileSync } from 'node:fs';
+import { DOLNA_GATE, DOLNA_SHAFT, DOLNA_WINDOWS, LOCK } from './_shell.mjs';
+
+export const FLOOR = -4.8;
+const PIT = -6.4;
+/** Hala; oś x = −47,2 to oś bramy, schodów i mapy. */
+export const DOL = R(-60.2, -34.2, 9.8, 63.8);
+export const AXIS = DOLNA_GATE.x;
+export const TERRACE_Z = 13.8;
+export const STAIRS = { x0: AXIS - 2.7, x1: AXIS + 2.7, z0: 13.8, z1: 22.2 };
+/** Niecka toru: skład pancerny stoi wzdłuż zachodniej ściany. */
+export const TRACK = { x: -57.95, edge: -56.2, z0: 22 };
+export const HOSPITAL = R(-33.8, -21, 25, 37);
+export const PRESS = R(-33.8, -22.4, 39, 49);
+export const ARMORY = R(-33.8, -22.4, 51, 62);
+const DOORS = {
+  shaft: { a: 13.6, b: 15.4, h: 2.5 },
+  hospital: { a: 33.2, b: 35.6, h: 2.7 },
+  press: { a: 42.9, b: 45.3, h: 2.7 },
+  armory: { a: 55.3, b: 57.7, h: 2.7 },
+};
+/** Podest sztabu. */
+export const DAIS = { ...R(-54.8, -38, 52.8, 63.8), h: 0.4 };
+/** Schody kurierów: z hali pod śluzę i w górę, wprost do przejścia na perony. */
+const SHAFT = { ...DOLNA_SHAFT, bottom: 13.5, end: 15.5 };
+const VAULT_Y = 1;
+const BAYS = Array.from({ length: 9 }, (_, i) => DOL.z0 + 3 + i * 6);
+const WALL = 'mtr_concrete';
+const LOW = 'kz_block_wall';
+const HALL_FLOOR = 'kz_platform_paver';
+const up = { ceiling: true };
+
+const MAP = JSON.parse(
+  readFileSync(
+    new URL('../../textures/dolna-map.json', import.meta.url),
+    'utf8',
+  ),
+);
+
+/** Kamera w Dolnej albo przy oknach Kuźni. */
+const SEEN = { x0: DOL.x0, x1: DOL.x1, z0: 5, z1: DOL.z1 };
+/** Wewnątrz sal bocznych: z sali i z hali przed drzwiami. */
+const seenIn = (r) => ({ x0: r.x0 - 9, x1: r.x1, z0: r.z0, z1: r.z1 });
+
+/** Buduje przy podłodze y = 0 i opuszcza wszystko na dolny poziom. */
+export function sink(L, build, depth = FLOOR) {
+  const T = { ...createLayout(), screens: [], flyers: [], sounds: [] };
+  build(T);
+  const drop = (p) => {
+    p.y = Math.round((p.y + depth) * 1000) / 1000;
+  };
+  for (const key of [
+    'blocks',
+    'decor',
+    'lights',
+    'signs',
+    'panels',
+    'decals',
+    'neonTexts',
+    'ambientFx',
+    'setPieces',
+    'fires',
+    'screens',
+    'sounds',
+  ])
+    for (const e of T[key]) {
+      drop(e.position);
+      L[key]?.push(e);
+    }
+  for (const f of T.flyers) {
+    drop(f.center);
+    L.flyers.push(f);
+  }
+  for (const p of T.props) {
+    drop(p.focus.position);
+    if (p.sit) drop(p.sit.position);
+    L.props.push(p);
+  }
+  for (const n of T.npcs) {
+    n.position.y = Math.round(((n.position.y ?? 0) + depth) * 1000) / 1000;
+    for (const p of n.route?.points ?? [])
+      p.y = Math.round(((p.y ?? 0) + depth) * 1000) / 1000;
+    L.npcs.push(n);
+  }
+}
+
+/** Światło hali: liczy się tylko dla oka w Dolnej (albo w oknach Kuźni). */
+const lamp = (L, x, y, z, color, power, range, opts = {}) =>
+  light(L, x, y, z, color, power, range, {
+    floorY: FLOOR,
+    visibleFrom: SEEN,
+    ...opts,
+  });
+
+export function buildDolnaShell(L) {
+  hall(L);
+  terrace(L);
+  stairs(L);
+  shaft(L);
+  for (const [r, door, floor, wall] of [
+    [HOSPITAL, DOORS.hospital, 'kz_clinic_floor', 'run9_tile_moss'],
+    [PRESS, DOORS.press, 'ech_boards', 'run1_wall_sheet'],
+    [ARMORY, DOORS.armory, 'brk_parade_floor', 'lab_bunker_concrete'],
+  ])
+    cellar(L, r, door, floor, wall);
+}
+
+function hall(L) {
+  const { x0, x1, z0, z1 } = DOL;
+  // Posadzka: od krawędzi peronu na wschód cała, przed torem do kozła oporowego.
+  slab(L, R(TRACK.edge, x1, z0, z1), FLOOR - 0.4, FLOOR, HALL_FLOOR, {
+    walkable: true,
+  });
+  slab(L, R(x0, TRACK.edge, z0, TRACK.z0), FLOOR - 0.4, FLOOR, HALL_FLOOR, {
+    walkable: true,
+  });
+  slab(L, R(x0, TRACK.edge, TRACK.z0, z1), PIT - 0.4, PIT, 'met_ballast');
+  box(L, TRACK.edge, TRACK.edge + 0.4, PIT, FLOOR - 0.4, TRACK.z0, z1, LOW);
+  box(L, x0, TRACK.edge, PIT, FLOOR - 0.4, TRACK.z0 - 0.4, TRACK.z0, LOW);
+  // Północ: mur pod tarasem i wyżej ściana z bramą i oknami w linii Kuźni.
+  box(L, x0 - 0.4, x1 + 0.4, FLOOR - 0.4, 0, z0 - 0.4, z0, LOW);
+  const g = DOLNA_GATE;
+  wallX(L, x0 - 0.4, x1 + 0.4, z0 - 0.4, z0, 0, 9.3, WALL, [
+    { a: g.x - g.half, b: g.x + g.half, top: g.top },
+    ...DOLNA_WINDOWS.x.map((x) => ({
+      a: x - DOLNA_WINDOWS.w / 2,
+      b: x + DOLNA_WINDOWS.w / 2,
+      top: DOLNA_WINDOWS.y1,
+    })),
+  ]);
+  for (const x of DOLNA_WINDOWS.x) {
+    const [a, b] = [x - DOLNA_WINDOWS.w / 2, x + DOLNA_WINDOWS.w / 2];
+    box(L, a, b, 0, DOLNA_WINDOWS.y0, z0 - 0.4, z0, WALL);
+  }
+  wallX(L, x0 - 0.4, x1 + 0.4, z1, z1 + 0.4, PIT - 0.4, 9.3, LOW);
+  box(L, x0 - 0.4, x0, PIT - 0.4, VAULT_Y + 0.4, z0, z1, LOW);
+  wallZ(
+    L,
+    z0,
+    z1,
+    x1,
+    x1 + 0.4,
+    FLOOR - 0.4,
+    VAULT_Y + 0.4,
+    LOW,
+    Object.values(DOORS).map(({ a, b, h }) => ({ a, b, top: FLOOR + h })),
+  );
+  for (const { a, b } of Object.values(DOORS))
+    box(L, x1, x1 + 0.4, FLOOR - 0.4, FLOOR, a, b, HALL_FLOOR, {
+      walkable: true,
+    });
+  for (const z of BAYS) {
+    decor(L, 'dol_vault', AXIS, VAULT_Y, z, 0, { ceiling: true });
+    // Filar pod żebrem i opaska świetlna: rytm, po którym widać długość hali.
+    for (const s of [-1, 1]) {
+      const x = s < 0 ? x0 + 0.22 : x1 - 0.22;
+      const onDoor = Object.values(DOORS).some(
+        ({ a, b }) => s > 0 && z > a - 0.4 && z < b + 0.4,
+      );
+      if (onDoor) continue;
+      const base = s < 0 && z > TRACK.z0 ? PIT : FLOOR;
+      box(
+        L,
+        x - 0.22,
+        x + 0.22,
+        base,
+        VAULT_Y + 0.4,
+        z - 0.3,
+        z + 0.3,
+        'metal',
+      );
+    }
+  }
+  // Tor i skład.
+  for (let z = TRACK.z0 + 2; z < z1 - 1; z += 4)
+    decor(L, 'kz_track', TRACK.x, PIT, z, Q);
+  decor(L, 'kz_track_buffer', TRACK.x, PIT + 0.1, TRACK.z0 + 1.2, 0);
+  const rail = PIT + 0.3;
+  for (const z of [32.2, 45.75]) {
+    decor(L, 'kz_wagon', TRACK.x, rail, z, Q);
+    collider(
+      L,
+      TRACK.x - 1.75,
+      TRACK.x + 1.62,
+      rail,
+      rail + 4.2,
+      z - 6.75,
+      z + 6.75,
+    );
+  }
+  decor(L, 'dol_armor', TRACK.x, rail, 32.2, Q);
+  decor(L, 'kz_wagon_cab', TRACK.x, rail, 53.3, 0);
+  collider(L, TRACK.x - 1.45, TRACK.x + 1.45, rail, rail + 3.6, 52.5, 54.3);
+  decor(L, 'dol_ram', TRACK.x, rail, 54.1, 0);
+  // Czoło tunelu w południowej ścianie.
+  box(L, x0 + 0.3, TRACK.edge - 0.5, PIT, -1.6, z1 - 0.06, z1 - 0.02, 'rubber');
+  for (const x of [x0 + 0.2, TRACK.edge - 0.4])
+    box(L, x - 0.15, x + 0.15, PIT, -1.3, z1 - 0.35, z1, 'hivis');
+  box(L, x0 + 0.05, TRACK.edge - 0.25, -1.6, -1.2, z1 - 0.35, z1, 'hivis');
+  // Krawędź peronu.
+  box(
+    L,
+    TRACK.edge,
+    TRACK.edge + 0.55,
+    FLOOR,
+    FLOOR + 0.02,
+    TRACK.z0,
+    z1,
+    'hazard_stripes_worn',
+  );
+  L.rooms.push(
+    {
+      id: 'dolna',
+      rect: R(x0 - 0.8, x1 + 0.45, 9.45, z1 + 1),
+      parent: 'forge',
+      door: { ...R(g.x - g.half - 0.1, -34, 8.9, 9.9), y1: 4.3 },
+      links: [
+        {
+          room: 'dolna_shaft',
+          door: {
+            ...R(x1 - 0.1, x1 + 0.6, DOORS.shaft.a - 0.1, DOORS.shaft.b + 0.1),
+            y1: FLOOR + 2.8,
+          },
+        },
+      ],
+    },
+    {
+      id: 'dolna_shaft',
+      parent: 'forge',
+      rect: R(x1 + 0.4, SHAFT.x1 + 0.25, LOCK.z1 + 0.35, SHAFT.end + 0.25),
+      door: {
+        ...R(SHAFT.x0 - 0.1, SHAFT.x1 + 0.1, LOCK.z1 - 0.1, LOCK.z1 + 0.5),
+        y1: 2.8,
+      },
+    },
+  );
+  L.zones.push(
+    {
+      id: 'dolna',
+      label: 'Kamienna Dolna',
+      rect: R(x0, x1, z0, z1),
+      color: 'amber',
+    },
+    {
+      id: 'dolna_hq',
+      label: 'Sztab',
+      rect: R(DAIS.x0, DAIS.x1, DAIS.z0, DAIS.z1),
+      color: 'blue',
+    },
+    {
+      id: 'dolna_camp',
+      label: 'Obóz',
+      rect: R(-44.4, x1, 24.4, 40),
+      color: 'green',
+    },
+    {
+      id: 'dolna_drill',
+      label: 'Plac ćwiczeń',
+      rect: R(-55, -40.4, 40.6, 51.6),
+      color: 'white',
+    },
+    {
+      id: 'dolna_train',
+      label: 'Skład pancerny',
+      rect: R(x0, TRACK.edge, TRACK.z0, z1),
+      color: 'violet',
+    },
+    {
+      id: 'dolna_shaft',
+      label: 'Schody kurierów',
+      rect: R(SHAFT.x0, SHAFT.x1, LOCK.z1, SHAFT.end),
+      color: 'green',
+    },
+    {
+      id: 'dolna_hospital',
+      label: 'Szpital polowy',
+      rect: HOSPITAL,
+      color: 'white',
+    },
+    {
+      id: 'dolna_press',
+      label: 'Drukarnia i nadajnik',
+      rect: PRESS,
+      color: 'violet',
+    },
+    { id: 'dolna_armory', label: 'Zbrojownia', rect: ARMORY, color: 'blue' },
+  );
+}
+
+function terrace(L) {
+  const { x0, x1, z0 } = DOL;
+  slab(L, R(x0, x1, z0, TERRACE_Z), -0.3, 0, 'kz_floor_mesh', {
+    walkable: true,
+  });
+  slab(L, R(AXIS - 2.1, AXIS + 2.1, z0 - 0.8, z0), -0.4, 0, 'kz_forge_floor', {
+    walkable: true,
+  });
+  box(L, x0, x1, -0.62, -0.3, TERRACE_Z - 0.3, TERRACE_Z, 'metal');
+  box(L, x0, STAIRS.x0, -0.5, -0.38, TERRACE_Z, TERRACE_Z + 0.03, 'neon_amber');
+  box(L, STAIRS.x1, x1, -0.5, -0.38, TERRACE_Z, TERRACE_Z + 0.03, 'neon_amber');
+  for (const x of [-55.2, -50.5, -43.9, -39])
+    box(L, x - 0.16, x + 0.16, FLOOR, -0.3, 13.2, 13.52, 'metal');
+  for (const x of [-57.5, -53, -41.5, -36.6])
+    box(L, x - 0.1, x + 0.1, -0.55, -0.3, z0, TERRACE_Z - 0.3, 'rust');
+  railBars(L, 'x', x0, STAIRS.x0, 0, TERRACE_Z - 0.1);
+  railBars(L, 'x', STAIRS.x1, x1, 0, TERRACE_Z - 0.1);
+  decor(L, 'dol_gate', AXIS, 0, z0, 0);
+  // Odsunięte skrzydła zajmują pas przy ścianie na zachód od bramy.
+  collider(L, AXIS - 5.9, AXIS - 2.45, 0, 4, z0 + 0.6, z0 + 1.15);
+  for (const x of DOLNA_WINDOWS.x) {
+    decor(L, 'dol_window', x, DOLNA_WINDOWS.y0, z0 - 0.4, 0);
+    // Szyby nie przepuszczają ani ludzi, ani kul.
+    collider(
+      L,
+      x - DOLNA_WINDOWS.w / 2,
+      x + DOLNA_WINDOWS.w / 2,
+      DOLNA_WINDOWS.y0,
+      DOLNA_WINDOWS.y1,
+      z0 - 0.45,
+      z0 - 0.35,
+    );
+  }
+}
+
+function stairs(L) {
+  const { x0, x1, z0, z1 } = STAIRS;
+  const zc = (z0 + z1) / 2;
+  // Model rośnie ku +Z, więc na schody w dół staje obrócony.
+  decor(L, 'dol_stairs', AXIS, FLOOR, zc, PI);
+  ramp(L, 'z', z0, 0, z1, FLOOR, AXIS, x1 - x0 - 0.4, {
+    visible: false,
+    thickness: 0.2,
+  });
+  for (const x of [x0 + 0.1, x1 - 0.1])
+    slopeBox(L, x - 0.1, x + 0.1, z0, 0.35, z1, FLOOR + 0.35, 1.4, 'metal', {
+      visible: false,
+    });
+  slopeBox(
+    L,
+    AXIS - 0.04,
+    AXIS + 0.04,
+    z0 + 0.2,
+    0.5,
+    z1 - 0.2,
+    FLOOR + 0.6,
+    0.9,
+    'metal',
+    { visible: false },
+  );
+  // Pod biegiem jest skład; niski koniec zamyka blacha.
+  for (const x of [x0 + 0.03, x1 - 0.03])
+    for (let i = 0; i < 4; i++) {
+      const a = z0 + 3.8 + i * 1.15;
+      const h = ((z1 - a) / (z1 - z0)) * -FLOOR - 0.45;
+      if (h > 0.25)
+        box(
+          L,
+          x - 0.03,
+          x + 0.03,
+          FLOOR,
+          FLOOR + h,
+          a,
+          a + 1.15,
+          'kz_patch_plate',
+        );
+    }
+  box(
+    L,
+    x0 + 0.06,
+    x1 - 0.06,
+    FLOOR,
+    FLOOR + 2.1,
+    z0 + 3.8,
+    z0 + 3.9,
+    'kz_patch_plate',
+  );
+  collider(L, x0 + 0.06, x1 - 0.06, FLOOR, FLOOR + 1.6, z0 + 3.9, z1 - 3.2);
+  collider(L, x0 + 0.06, x1 - 0.06, FLOOR, FLOOR + 0.8, z1 - 3.2, z1 - 1.8);
+}
+
+function shaft(L) {
+  const { x0, x1, bottom, end } = SHAFT;
+  const W = LOW;
+  const west = DOL.x1 + 0.4;
+  const top = LOCK.z1 + 0.4;
+  // Podest przy śluzie, bieg w dół na południe, korytarz na zachód do hali.
+  slab(L, R(x0, x1, LOCK.z1, top + 1), -0.4, 0, 'kz_floor_mesh', {
+    walkable: true,
+  });
+  ramp(L, 'z', top + 1, 0, bottom, FLOOR, (x0 + x1) / 2, x1 - x0, {
+    material: 'brk_tread',
+  });
+  slab(L, R(west, x1, bottom, end), FLOOR - 0.4, FLOOR, 'kz_floor_mesh', {
+    walkable: true,
+  });
+  box(L, x1, x1 + 0.2, FLOOR - 0.4, 2.8, top, end, W);
+  box(L, x0 - 0.2, x0, FLOOR - 0.4, 2.8, top, bottom, W);
+  box(L, west, x0 - 0.2, FLOOR - 0.4, FLOOR + 2.9, bottom - 0.2, bottom, W);
+  box(L, west, x1 + 0.2, FLOOR - 0.4, FLOOR + 2.9, end, end + 0.2, W);
+  // Strop schodzi za biegiem trzema stopniami.
+  const steps = [
+    [top, 9, 2.6],
+    [9, 12.2, 0.3],
+    [12.2, end, FLOOR + 2.7],
+  ];
+  for (const [a, b, y] of steps) slab(L, R(x0, x1, a, b), y, y + 0.2, W, up);
+  slab(L, R(west, x0, bottom, end), FLOOR + 2.7, FLOOR + 2.9, W, up);
+  for (const [i, z] of [
+    [0, 9],
+    [1, 12.2],
+  ])
+    box(L, x0, x1, steps[i + 1][2], steps[i][2] + 0.2, z, z + 0.12, W, up);
+  for (const x of [x0 + 0.06, x1 - 0.06])
+    slopeBox(
+      L,
+      x - 0.03,
+      x + 0.03,
+      top + 1,
+      0.95,
+      bottom,
+      FLOOR + 0.95,
+      0.07,
+      'kz_patch_plate',
+    );
+}
+
+/** Sala boczna: podłoga na dolnym poziomie, drzwi w ścianie hali. */
+function cellar(L, r, door, floor, wall) {
+  const h = 3.7;
+  const id =
+    r === HOSPITAL
+      ? 'dolna_hospital'
+      : r === PRESS
+        ? 'dolna_press'
+        : 'dolna_armory';
+  sink(L, (T) => {
+    slab(T, r, -0.4, 0, floor, { walkable: true });
+    wallX(T, r.x0, r.x1 + 0.4, r.z0 - 0.4, r.z0, 0, h, wall);
+    wallX(T, r.x0, r.x1 + 0.4, r.z1, r.z1 + 0.4, 0, h, wall);
+    wallZ(T, r.z0, r.z1, r.x1, r.x1 + 0.4, 0, h, wall);
+    // Lico od strony hali: cienka okładzina z tym samym otworem.
+    wallZ(T, r.z0, r.z1, r.x0, r.x0 + 0.08, 0, h, wall, [
+      { a: door.a, b: door.b, top: door.h },
+    ]);
+    ceiling(T, r, h, 'concrete', { strip: null });
+    // Ościeże widoczne z drugiego końca hali.
+    const x = DOL.x1 - 0.06;
+    for (const z of [door.a - 0.1, door.b + 0.1])
+      box(T, x - 0.06, x + 0.06, 0, door.h + 0.2, z - 0.1, z + 0.1, 'hivis');
+    box(T, x - 0.06, x + 0.06, door.h, door.h + 0.2, door.a, door.b, 'hivis');
+  });
+  L.rooms.push({
+    id,
+    parent: 'dolna',
+    rect: R(r.x0 - 0.02, r.x1 + 0.8, r.z0 - 0.45, r.z1 + 0.45),
+    door: {
+      ...R(DOL.x1 - 0.2, r.x0 + 0.15, door.a - 0.1, door.b + 0.1),
+      y1: FLOOR + door.h + 0.2,
+    },
+  });
+}
+
+export function furnishDolna(L) {
+  lights(L);
+  banners(L);
+  mapWall(L);
+  sink(L, (T) => {
+    kitchen(T);
+    laundry(T);
+    fallen(T);
+    camp(T);
+    loading(T);
+    drill(T);
+    headquarters(T);
+    hospital(T);
+    press(T);
+    armory(T);
+  });
+  shaftLife(L);
+  terraceLife(L);
+}
+
+/** Barwy hali: bursztyn przy ludziach, błękit w głębi, biel na mapie. */
+function lights(L) {
+  lamp(L, AXIS, 4.6, 11.6, C.amber, 34, 14, { floorY: 0 });
+  lamp(L, -55.4, -1.4, 15.4, C.amber, 34, 12);
+  lamp(L, -39.4, -1.2, 17, C.violet, 24, 10);
+  lamp(L, AXIS, 3, 25, C.white, 120, 26, { priority: 1.5 });
+  lamp(L, -39.6, -1.6, 29, C.amber, 46, 13);
+  lamp(L, -54, -0.8, 34, C.blue, 52, 15);
+  lamp(L, AXIS, 3, 43, C.white, 105, 25, { priority: 1.4 });
+  lamp(L, -39.4, -1.4, 40.4, C.amber, 34, 12);
+  lamp(L, AXIS, 0.6, 57, C.amber, 74, 17, { priority: 1.6 });
+  for (const [r, color, power] of [
+    [HOSPITAL, C.white, 30],
+    [PRESS, C.amber, 26],
+    [ARMORY, C.white, 26],
+  ]) {
+    const x = (r.x0 + r.x1) / 2,
+      z = (r.z0 + r.z1) / 2;
+    const seen = { visibleFrom: seenIn(r), floorY: FLOOR };
+    light(L, x - 2, FLOOR + 3, z, color, power, 10, { ...seen, priority: 1.6 });
+    light(
+      L,
+      x + 3.4,
+      FLOOR + 2.7,
+      z + 2.4,
+      r === PRESS ? C.violet : r === ARMORY ? C.blue : C.green,
+      7,
+      6,
+      seen,
+    );
+  }
+  const inShaft = R(DOL.x1 - 6, SHAFT.x1, 2, SHAFT.end);
+  light(L, -30.1, FLOOR + 2.3, 14.4, C.green, 4, 7, {
+    visibleFrom: inShaft,
+    floorY: FLOOR,
+  });
+  light(L, -30.1, 2.2, 6.6, C.amber, 9, 6, {
+    visibleFrom: { ...inShaft, z0: 0 },
+    floorY: 0,
+  });
+}
+
+const BANNERS = ['niecka', 'huty', 'bulwar', 'taras', 'korona'];
+/** Sztandary dzielnic wiszą pod żebrami po obu stronach osi, przodem do schodów i do sztabu. */
+function banners(L) {
+  const hang = (name, x, z, h = 4.8) => {
+    const w = h / 3;
+    const y = 6.4 - h / 2;
+    for (const s of [-1, 1])
+      panel(
+        L,
+        'poster',
+        `dol_banner_${name}`,
+        x,
+        y,
+        z + s * 0.03,
+        w,
+        h,
+        s > 0 ? 0 : PI,
+        { glow: 0.28 },
+      );
+    box(
+      L,
+      x - w / 2 - 0.12,
+      x + w / 2 + 0.12,
+      6.4,
+      6.46,
+      z - 0.04,
+      z + 0.04,
+      'metal',
+    );
+    for (const s of [-1, 1])
+      box(
+        L,
+        x + s * (w / 2) - 0.012,
+        x + s * (w / 2) + 0.012,
+        6.46,
+        7.4,
+        z - 0.012,
+        z + 0.012,
+        'rubber',
+      );
+  };
+  BANNERS.forEach((name, i) =>
+    hang(name, AXIS + (i % 2 ? 7 : -7), 18.8 + i * 6 + (i % 2 ? 0 : 0.01)),
+  );
+  hang('iskra', AXIS + 7, 18.8, 5.4);
+  hang('iskra', AXIS - 7, 48.8, 5.4);
+}
+
+/** Mapa miasta na końcu hali. Każda ukończona misja zapala swój znak na zielono. */
+function mapWall(L) {
+  const y = -3.4;
+  const z = DOL.z1;
+  decor(L, 'dol_mapwall', AXIS, y, z, PI);
+  collider(L, AXIS - 9.2, AXIS + 9.2, FLOOR, 5.4, z - 0.6, z);
+  const [w, h] = [15.9, 6.95];
+  const cy = y + 1.2 + 3.5;
+  const face = z - 0.43;
+  panel(L, 'screen', 'screen_dolna_map', AXIS, cy, face, w, h, PI);
+  const at = ([px, py]) => ({
+    // Patrząc na południe, lewa strona obrazu leży na wschodzie.
+    x: AXIS + w / 2 - (px / MAP.size[0]) * w,
+    y: cy + h / 2 - (py / MAP.size[1]) * h,
+  });
+  for (const [mission, mark] of Object.entries(MAP.marks)) {
+    const p = at(mark);
+    panel(L, 'poster', 'dol_mark_open', p.x, p.y, face - 0.02, 0.44, 0.44, PI, {
+      glow: 0.75,
+      until: mission,
+    });
+    panel(L, 'poster', 'dol_mark_ok', p.x, p.y, face - 0.02, 0.56, 0.56, PI, {
+      glow: 1,
+      after: mission,
+    });
+    panel(L, 'glow', 'radial', p.x, p.y, face - 0.05, 1.7, 1.7, PI, {
+      tint: C.green,
+      glow: 0.4,
+      after: mission,
+    });
+  }
+  glow(L, 'soft', AXIS, cy, face - 0.3, 24, 13, PI, C.blue, 0.2);
+}
+
+/** Nad drzwiami, na posadzce i nad schodami: każdy cel widać z miejsca, w którym trzeba skręcić. */
+export function dolnaSigns(L) {
+  const east = DOL.x1 - 0.12;
+  for (const [text, door, color, w] of [
+    ['ŚLUZA I PERONY ↑', DOORS.shaft, C.green, 2.6],
+    ['SZPITAL', DOORS.hospital, C.white, 2.4],
+    ['DRUKARNIA', DOORS.press, C.violet, 2.8],
+    ['ZBROJOWNIA', DOORS.armory, C.blue, 2.9],
+  ])
+    neonText(
+      L,
+      text,
+      east,
+      FLOOR + door.h + 0.56,
+      (door.a + door.b) / 2,
+      w,
+      0.46,
+      -Q,
+      color,
+    );
+  neonText(
+    L,
+    'KAMIENNA DOLNA',
+    AXIS,
+    5.35,
+    DOL.z0 + 0.06,
+    5.4,
+    0.72,
+    0,
+    C.amber,
+  );
+  // Ta sama wysokość i lico galerii co szyldy ROZBUDOWA i TALENTY: widać go od razu ze startu.
+  neonText(L, 'KAMIENNA DOLNA', AXIS, 3.75, 6.96, 3.2, 0.42, PI, C.amber);
+  neonText(L, 'KUŹNIA ↑', AXIS, -0.16, TERRACE_Z + 0.06, 1.9, 0.34, 0, C.amber);
+  neonText(L, 'KUCHNIA', -55, -0.95, TERRACE_Z - 0.24, 2.2, 0.46, 0, C.amber);
+  neonText(L, 'PRALNIA', -39.2, -0.95, TERRACE_Z - 0.24, 2, 0.42, 0, C.violet);
+  neonText(
+    L,
+    'SZTAB',
+    DAIS.x0 + 1.6,
+    FLOOR + 3.05,
+    DAIS.z0 + 0.1,
+    1.8,
+    0.5,
+    PI,
+    C.amber,
+  );
+  neonText(
+    L,
+    'NA ANTENIE',
+    -27.4,
+    FLOOR + 3.15,
+    PRESS.z1 - 0.06,
+    2.2,
+    0.4,
+    PI,
+    C.amber,
+  );
+  neonText(
+    L,
+    'KAMIENNA DOLNA',
+    (SHAFT.x0 + SHAFT.x1) / 2,
+    2.98,
+    LOCK.z1 - 0.04,
+    2.3,
+    0.34,
+    PI,
+    C.amber,
+  );
+  const floor = (texture, x, z, w, yaw) =>
+    decal(L, texture, x, FLOOR + 0.02, z, w, w / 2, yaw, 'floor', {
+      opacity: 0.8,
+      lit: true,
+    });
+  floor('dol_floor_hq', AXIS, 25, 2.6, PI);
+  floor('dol_floor_hq', AXIS, 38.6, 2.6, PI);
+  floor('dol_floor_exit', AXIS + 1.6, 23.4, 1.9, 0);
+  floor('dol_floor_kitchen', AXIS - 1.7, 23.4, 1.9, PI);
+  floor('dol_floor_med', -45, 34.4, 2.3, PI);
+  floor('dol_floor_press', -39.6, 44.1, 2.3, PI);
+  floor('dol_floor_arms', -36.1, 53.4, 2.1, PI);
+}
+
+function kitchen(L) {
+  furn(L, 'brk_field_kitchen', -57.6, 0, 11, 0);
+  furn(L, 'kz_canteen_range', -53.4, 0, 10.3, 0, { scale: 0.9 });
+  furn(L, 'kz_canteen_counter', -54, 0, 13, PI, { scale: 0.92 });
+  furn(L, 'brk_prep_table', -51.2, 0, 10.6, 0, { scale: 0.85 });
+  panel(L, 'poster', 'dol_menu', -51, 2.1, DOL.z0 + 0.03, 1, 1.5, 0, {
+    glow: 0.3,
+  });
+  hangLamp(L, -54, 2.75, 12.2, 'amber', 4.2, 2.4);
+  hangLamp(L, -57.6, 2.9, 12.6, 'amber', 4.2, 1.2);
+  fx(L, 'steam', -57.6, 2.3, 11.2, 1.2);
+  fx(L, 'steam', -53.4, 1.6, 10.6, 0.9);
+  glow(L, 'soft', -54.6, 2, DOL.z0 + 0.05, 9, 3.6, 0, C.amber, 0.24);
+  for (const [x, z] of [
+    [-57.6, 16.4],
+    [-57.6, 18.9],
+    [-53.7, 17.6],
+    [-53.7, 20.1],
+  ]) {
+    decor(L, 'met_canteen_table', x, 0, z);
+    collider(L, x - 1.5, x + 1.5, 0, 1, z - 0.45, z + 0.45);
+    for (const s of [-1, 1]) furn(L, 'met_canteen_bench', x, 0, z + s * 0.78);
+  }
+}
+
+function laundry(L) {
+  for (const x of [-43, -42.1, -41.2]) furn(L, 'brk_washer', x, 0, 10.4, 0);
+  furn(L, 'brk_uniform_shelf', -39, 0, 10.2, 0);
+  furn(L, 'brk_uniform_shelf', -36.4, 0, 10.2, 0);
+  furn(L, 'brk_laundry_cart', -39.8, 0, 12.2, 0.0);
+  decor(L, 'kz_clothes_line', -36.6, 1.1, 12.6, 0);
+  decor(L, 'kz_clothes_line', -41.6, 1.2, 12.9, 0);
+  hangLamp(L, -40, 2.9, 11.8, 'violet', 4.2, 1.4);
+  fx(L, 'steam', -42.1, 1.8, 10.8, 0.6);
+  for (const x of [-46.2, -48.4]) furn(L, 'brk_ammo_3', x, 0, 10.4, 0);
+}
+
+/** Ściana poległych przy zejściu ze schodów: pierwsza rzecz, którą mija każdy. */
+function fallen(L) {
+  const x = DOL.x1 - 0.05;
+  panel(L, 'poster', 'dol_fallen', x, 2.35, 21.8, 5, 2.5, -Q, { glow: 0.42 });
+  for (const z of [19.24, 24.36])
+    box(L, x - 0.12, x, 0.8, 3.9, z - 0.08, z + 0.08, 'metal');
+  furn(L, 'kz_memorial_altar', x - 0.5, 0, 21.8, -Q, { scale: 0.74 });
+  for (const z of [20.2, 23.4])
+    furn(L, 'kz_shrine', x - 1.25, 0, z, -Q, { scale: 0.8 });
+  glow(L, 'up', x - 0.06, 1.7, 21.8, 5.6, 3.6, -Q, C.amber, 0.34);
+}
+
+function camp(L) {
+  // Dwa rzędy namiotów, wejściami do siebie; między nimi pralka sznurów i dzieci.
+  for (const [x, z, yaw, model] of [
+    [-36.7, 27, -Q, 'dol_tent_a'],
+    [-36.7, 31, -Q, 'dol_tent_b'],
+    [-42.6, 27, Q, 'dol_tent_b'],
+    [-42.6, 31, Q, 'dol_tent_a'],
+  ]) {
+    decor(L, model, x, 0, z, yaw);
+    collider(L, x - 1.9, x + 1.9, 0, 2.2, z - 1.55, z + 1.55);
+  }
+  fireBarrel(L, -39.7, 0, 36.6);
+  L.fires.push({ position: { x: -39.7, y: 0.95, z: 36.6 }, size: 0.8 });
+  for (const [x, z] of [
+    [-41.3, 36.4],
+    [-38.4, 37.8],
+    [-40.6, 38.2],
+  ])
+    furn(L, 'kz_crate_seat', x, 0, z, 0, { h: 0.48 });
+  for (const z of [38.4, 40.6]) furn(L, 'kz_bunk', -34.8, 0, z, -Q);
+  decor(L, 'kz_rug', -39.7, 0.005, 28.9, Q, { scale: 0.62 });
+  decor(L, 'kz_garland', -39.7, 2.9, 24.8, 0, { scale: 0.9 });
+  decor(L, 'kz_clothes_line', -39.6, 1.2, 32.9, 0);
+  furn(L, 'kz_toy_chest', -44.2, 0, 34.9, 0);
+  furn(L, 'dol_mast', -44.7, 0, 39.6, 0, { h: 5.2, scale: 0.98 });
+}
+
+function loading(L) {
+  // Przeładunek przy składzie: zostaje pas 1,2 m przy krawędzi i przejście na oś hali.
+  for (const [model, x, z, yaw] of [
+    ['trm_pallet_wrapped', -53.6, 26, 0],
+    ['brk_ammo_3', -53.6, 27.6, Q],
+    ['trm_crate_secure', -53.5, 30.4, Q],
+    ['cave_case_stack', -53.4, 33.2, Q],
+    ['trm_crate_long', -53.6, 36.6, Q],
+  ])
+    furn(L, model, x, 0, z, yaw);
+  furn(L, 'dol_mast', -52.2, 0, 24.4, 0, { h: 5.2, scale: 0.98 });
+  furn(L, 'trm_agv_lift', -53.4, 0, 39.2, Q);
+  decor(L, 'kz_departure_board', -53.2, 2.7, 28.8, Q, { scale: 0.62 });
+  for (const z of [26.7, 30.9])
+    box(L, -53.24, -53.16, 0, 2.75, z - 0.04, z + 0.04, 'metal');
+  panel(L, 'poster', 'dol_routes', -52.9, 1.75, 34.9, 1.9, 1.42, Q, {
+    glow: 0.4,
+  });
+  box(L, -53.04, -52.93, 0, 2.6, 33.9, 35.9, 'metal');
+}
+
+function drill(L) {
+  // Linie szeregów na placu.
+  for (let i = 0; i < 4; i++)
+    box(
+      L,
+      -53.2,
+      -41.2,
+      0,
+      0.012,
+      42.1 + i * 1.75,
+      42.18 + i * 1.75,
+      'light_white',
+    );
+  furn(L, 'dol_podium', AXIS, 0, 51.3, PI, { h: 0.5 });
+  furn(L, 'kz_training_dummy', -39, 0, 47.6, -Q);
+  furn(L, 'kz_training_dummy', -39, 0, 49.4, -Q);
+  furn(L, 'brk_rifle_rack', -35, 0, 48.4, -Q);
+  panel(L, 'poster', 'dol_drill', DOL.x1 - 0.03, 2, 46.6, 1.1, 1.65, -Q, {
+    glow: 0.35,
+  });
+}
+
+function headquarters(L) {
+  const d = DAIS;
+  slab(L, d, 0, d.h, 'cmd_floor_graphite', { walkable: true });
+  box(L, d.x0, d.x1, 0, d.h / 2, d.z0 - 0.45, d.z0, 'metal', {
+    walkable: true,
+  });
+  box(L, d.x1, d.x1 + 0.45, 0, d.h / 2, d.z0, d.z1 - 0.7, 'metal', {
+    walkable: true,
+  });
+  box(L, d.x0, d.x1, d.h - 0.06, d.h, d.z0 - 0.02, d.z0, 'neon_amber');
+  box(L, d.x1, d.x1 + 0.02, d.h - 0.06, d.h, d.z0, d.z1 - 0.7, 'neon_amber');
+  const y = d.h;
+  const put = (model, x, z, yaw, opts) => furn(L, model, x, y, z, yaw, opts);
+  put('dol_relief', AXIS, 57.2, PI);
+  put('met_dispatch_desk', -53.6, 58.4, Q, { scale: 0.86 });
+  put('kz_radio_rack', -40.2, 61.2, -Q + Q, {});
+  put('kz_radio_rack', -42.4, 61.6, PI);
+  put('cave_desk_rig', -41, 55, -Q);
+  put('cave_desk_rig', -41, 57.9, -Q);
+  put('kz_case_board', -51.4, 61.6, PI);
+  panel(L, 'poster', 'dol_ops', -44.6, y + 1.9, 53.5, 2.7, 1.8, 0, {
+    glow: 0.4,
+  });
+  panel(L, 'poster', 'dol_ops', -44.6, y + 1.9, 53.38, 2.7, 1.8, PI, {
+    glow: 0.4,
+  });
+  box(L, -46, -43.2, y + 0.9, y + 2.9, 53.41, 53.47, 'metal');
+  for (const x of [-45.9, -43.3])
+    box(L, x - 0.05, x + 0.05, y, y + 0.9, 53.39, 53.49, 'metal');
+  hangLamp(L, AXIS, 3.4, 57.2, 'white', 6.2, 3);
+}
+
+function hospital(L) {
+  const r = HOSPITAL;
+  for (const x of [-31.6, -28.8, -26, -23.2])
+    furn(L, 'kz_clinic_bed', x, 0, r.z0 + 1.25, 0);
+  for (const x of [-30.2, -27.4, -24.6])
+    furn(L, 'kz_clinic_curtain', x, 0, r.z0 + 1.3, Q, { solid: false });
+  for (const x of [-26, -23.2]) furn(L, 'met_field_cot', x, 0, r.z1 - 0.7, 0);
+  furn(L, 'kz_clinic_table', -28.4, 0, 31.6, Q);
+  decor(L, 'kz_clinic_lamp', -28.4, 2, 31.6, 0);
+  furn(L, 'kz_clinic_cabinet', -21.4, 0, 29, -Q);
+  furn(L, 'kz_clinic_sink', -21.5, 0, 31.6, -Q);
+  furn(L, 'brk_med_cabinet', -21.4, 0, 33.9, -Q);
+  furn(L, 'kz_clinic_desk', -31.2, 0, r.z1 - 0.65, PI);
+  furn(L, 'kz_clinic_gurney', -32.6, 0, 31.2, 0);
+  panel(L, 'poster', 'dol_triage', -29, 1.9, r.z1 - 0.03, 1.1, 1.65, PI, {
+    glow: 0.4,
+  });
+  for (const x of [-30.4, -25.2]) hangLamp(L, x, 2.45, 28.6, 'white', 3.7, 1.6);
+  hangLamp(L, -28.4, 2.7, 34.2, 'white', 3.7, 1.4);
+  glow(L, 'soft', -27.4, 1.9, r.z0 + 0.05, 12, 3, 0, C.white, 0.16);
+}
+
+function press(L) {
+  const r = PRESS;
+  furn(L, 'dol_press', -27.6, 0, 42, 0);
+  furn(L, 'dol_transmitter', -23.6, 0, 47.9, PI, { h: 2.1, scale: 0.98 });
+  furn(L, 'met_radio_booth', -27.4, 0, 47.5, PI);
+  furn(L, 'brk_prep_table', -31.9, 0, 40, 0);
+  furn(L, 'trm_parcel_shelf', -29.6, 0, r.z0 + 0.35, 0);
+  furn(L, 'trm_pallet_wrapped_b', -23.5, 0, 40.2, 0);
+  furn(L, 'trm_pallet_wrapped_b', -23.5, 0, 41.8, Q);
+  decor(L, 'kz_garland', -29.4, 2.3, 45.4, 0, { scale: 0.7 });
+  // Świeże ulotki schną na sznurach w poprzek sali.
+  for (const z of [44.4]) {
+    box(L, r.x0 + 2.6, r.x1, 2.62, 2.64, z - 0.01, z + 0.01, 'rubber');
+    for (let i = 0; i < 10; i++)
+      for (const s of [-1, 1])
+        panel(
+          L,
+          'poster',
+          'dol_leaflet',
+          r.x0 + 3.4 + i * 0.78,
+          2.28,
+          z + s * 0.012,
+          0.48,
+          0.64,
+          s > 0 ? 0 : PI,
+          { glow: 0.12 },
+        );
+  }
+  for (let i = 0; i < 3; i++)
+    panel(
+      L,
+      'poster',
+      'dol_leaflet',
+      r.x1 - 0.03,
+      1.8,
+      43.2 + i * 1.1,
+      0.9,
+      1.2,
+      -Q,
+      { glow: 0.2 },
+    );
+  hangLamp(L, -27.6, 2.7, 43.2, 'amber', 3.7, 2.6);
+  hangLamp(L, -31.8, 2.7, 41.2, 'amber', 3.7, 1.2);
+  glow(L, 'soft', -23.6, 1.7, r.z1 - 0.05, 4.4, 3, PI, C.violet, 0.4);
+}
+
+function armory(L) {
+  const r = ARMORY;
+  for (const x of [-31.4, -28.6])
+    furn(L, 'brk_rifle_rack', x, 0, r.z0 + 0.32, 0);
+  furn(L, 'kz_weapon_rack', -25.6, 0, r.z0 + 0.48, 0);
+  furn(L, 'brk_kit_wall', -30.6, 0, r.z1 - 0.24, PI);
+  furn(L, 'kz_forge_bench', -26, 0, r.z1 - 0.9, PI, { scale: 0.86 });
+  furn(L, 'brk_ammo_3', -23.1, 0, 53.4, -Q);
+  furn(L, 'brk_ammo_2', -23.1, 0, 54.9, -Q);
+  furn(L, 'pr_drone', -28.2, 0.92, 56.4, 0.5, { solid: false });
+  furn(L, 'kz_drafting_table', -23.6, 0, 57.6, -Q);
+  box(L, -29.6, -26.8, 0.8, 0.92, 55.7, 57.1, 'metal');
+  for (const x of [-29.4, -27])
+    for (const z of [55.9, 56.9])
+      box(L, x - 0.06, x + 0.06, 0, 0.8, z - 0.06, z + 0.06, 'metal');
+  panel(
+    L,
+    'poster',
+    'ech_kurogane_target',
+    r.x1 - 0.03,
+    1.9,
+    59.8,
+    1.2,
+    1.2,
+    -Q,
+    { glow: 0.3 },
+  );
+  hangLamp(L, -28.2, 2.6, 56.4, 'white', 3.7, 1.8);
+  hangLamp(L, -30, 2.7, 52.4, 'blue', 3.7, 2.4);
+  glow(L, 'soft', -29, 1.8, r.z0 + 0.05, 9, 3, 0, C.blue, 0.3);
+}
+
+function shaftLife(L) {
+  const { x0, x1 } = SHAFT;
+  for (const [z, y] of [
+    [7.4, 1.6],
+    [10.6, -1],
+  ])
+    decor(L, 'kz_lamp_amber', x1 - 0.02, y, z, -Q, { scale: 0.65 });
+  decor(L, 'kz_lamp_amber', -32, FLOOR + 2.1, SHAFT.end - 0.02, PI, {
+    scale: 0.65,
+  });
+  panel(L, 'poster', 'dol_routes', x0 + 0.02, 1.55, 6.05, 0.92, 0.69, Q, {
+    glow: 0.35,
+  });
+}
+
+function terraceLife(L) {
+  const { x0, x1, z0 } = DOL;
+  furn(L, 'kz_sandbags', -51.9, 0, TERRACE_Z - 0.65, PI, { scale: 0.9 });
+  furn(L, 'kz_sandbags', -42.6, 0, TERRACE_Z - 0.65, PI, { scale: 0.9 });
+  furn(L, 'brk_ammo_2', -59.3, 0, 10.8, Q);
+  furn(L, 'cave_case_stack', -57.2, 0, 10.6, 0);
+  furn(L, 'met_bench_station', -37.4, 0, z0 + 0.6, 0);
+  furn(L, 'met_bench_station', -41, 0, z0 + 0.6, 0);
+  panel(L, 'poster', 'dol_banner_iskra', x0 + 0.03, 3.1, 11.8, 1.5, 4.5, Q, {
+    glow: 0.3,
+  });
+  panel(L, 'poster', 'dol_banner_iskra', x1 - 0.03, 3.1, 11.8, 1.5, 4.5, -Q, {
+    glow: 0.3,
+  });
+}

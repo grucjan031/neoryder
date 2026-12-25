@@ -34,11 +34,13 @@ import { buildTram } from './_tram.mjs';
 import { buildHome } from './_home.mjs';
 import { buildFavors } from './_favors.mjs';
 import { applyCampaign } from './_campaign.mjs';
+import { buildDolnaShell, dolnaSigns, furnishDolna } from './_dolna.mjs';
 import { buildWing, wingEnglish } from './_wing.mjs';
 import { buildHideoutAmbience, buildSoundscape } from './_ambience.mjs';
 
 const L = createLayout();
 buildShell(L);
+buildDolnaShell(L);
 buildForge(L);
 buildHall(L);
 buildRooms(L);
@@ -53,6 +55,7 @@ buildTram(L);
 buildHome(L);
 buildFavors(L);
 buildGrime(L);
+furnishDolna(L);
 const layout = applyCampaign({
   id: 'hideout',
   name: 'Kryjówka Iskry',
@@ -61,6 +64,8 @@ const layout = applyCampaign({
   playerSpawnYawDeg: -90,
   ...L,
 });
+// Napisy angielskie idą po kolei, więc nowe neony stoją na końcu listy.
+dolnaSigns(layout);
 lightZones(layout);
 layout.auditIgnore = auditExceptions(layout);
 /** Każda lampa świeci tylko dla kamery w swoim pomieszczeniu i tuż przed jego wejściem. */

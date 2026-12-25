@@ -54,7 +54,8 @@ describe('hubMapModel', () => {
       expect(z.x + z.w).toBeLessThanOrEqual(1 + 1e-9);
       expect(z.y + z.h).toBeLessThanOrEqual(1 + 1e-9);
     }
-    expect(model.aspect).toBeGreaterThan(1.3);
+    // Z Dolną plan jest prawie kwadratowy.
+    expect(model.aspect).toBeGreaterThan(1);
     const hall = layout.zones!.find((z) => z.id === 'hall')!.rect;
     const mapped = model.zones.find((z) => z.id === 'hall')!;
     expect((mapped.w * model.aspect) / mapped.h).toBeCloseTo(

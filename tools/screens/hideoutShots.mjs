@@ -77,6 +77,29 @@ const FPP = [
   ['fpp-57-mentor-tea', 'hub tp -27.4 18.2 -135 -8'],
   ['fpp-58-mentor-scar', 'hub tp -29.6 16.6 90 4'],
 ];
+/** Kamienna Dolna: taras, schody, hala, sale, schody kurierów (ostatnia liczba = podłoga pod stopami). */
+FPP.push(
+  ['fpp-70-dolna-from-spawn', 'hub tp -47.5 0 180 -2'],
+  ['fpp-71-dolna-gate', 'hub tp -47.2 7.6 180 -4'],
+  ['fpp-72-dolna-terrace', 'hub tp -47.2 12.6 180 -9'],
+  ['fpp-73-dolna-terrace-e', 'hub tp -36 12.6 150 -12'],
+  ['fpp-74-dolna-terrace-w', 'hub tp -58.6 12.6 -155 -12'],
+  ['fpp-75-dolna-foot', 'hub tp -47.2 23.4 180 4 -4.8'],
+  ['fpp-76-dolna-kitchen', 'hub tp -52.4 22.4 28 -2 -4.8'],
+  ['fpp-77-dolna-fallen', 'hub tp -40.4 19.6 -95 2 -4.8'],
+  ['fpp-78-dolna-camp', 'hub tp -46 24.6 -140 0 -4.8'],
+  ['fpp-79-dolna-train', 'hub tp -49.6 24 130 2 -4.8'],
+  ['fpp-80-dolna-drill', 'hub tp -47.2 38.6 180 2 -4.8'],
+  ['fpp-81-dolna-hq', 'hub tp -47.2 50 180 6 -4.8'],
+  ['fpp-82-dolna-hq-back', 'hub tp -47.2 60.6 0 6 -4.4'],
+  ['fpp-83-dolna-hospital', 'hub tp -33 34.4 -60 -2 -4.8'],
+  ['fpp-84-dolna-press', 'hub tp -33 44.1 -75 0 -4.8'],
+  ['fpp-85-dolna-armory', 'hub tp -33 56.5 -65 -2 -4.8'],
+  ['fpp-86-dolna-shaft', 'hub tp -34.8 14.6 -90 0 -4.8'],
+  ['fpp-87-dolna-shaft-up', 'hub tp -30.1 13.6 0 22 -4.8'],
+  ['fpp-88-lock-shaft', 'hub tp -30.1 1 180 -4'],
+  ['fpp-89-dolna-camp-back', 'hub tp -39.7 35 0 2 -4.8'],
+);
 /** Skrzydło zachodnie po rozbudowie (tylko z `SHOT_UPGRADES`). */
 const WING = [
   ['fpp-60-wing-gate', 'hub tp -47 0 90 2'],

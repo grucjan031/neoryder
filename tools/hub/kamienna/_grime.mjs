@@ -263,7 +263,8 @@ function forge(wall, floor) {
   const { x0, x1, z0, z1 } = FORGE;
   for (const x of [-48.6, -40.4, -36]) {
     wall('n', z0, 'leak_streak', x, 5.4, 1.1, 2.2);
-    wall('s', z1, 'met_rust_drips', x + 1.6, 5, 1.1, 1.1);
+    // Na wschód od tej osi południową ścianę zajmują okna Dolnej.
+    if (x < -40) wall('s', z1, 'met_rust_drips', x + 1.6, 5, 1.1, 1.1);
   }
   wall('w', x0, 'leak_streak', -6.4, 4.8, 1.3, 2.6);
   wall('w', x0, 'met_rust_drips', 5.6, 4.6, 1.4, 1.3);
