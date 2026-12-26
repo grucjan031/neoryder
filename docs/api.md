@@ -3487,3 +3487,30 @@ Enemy.groundM?: number;                                     // podłoga pod lata
 // DirectorDeps.target().yaw?: kierunek patrzenia gracza, włącza limit ataków spoza kadru
 new StrandedWatch(tuning.enemies.stranded, { hidden(point), place() }).step(dt, manager);
 ```
+
+## Osłony Strzelców
+
+Opis: [systems/enemies.md](systems/enemies.md), sekcja „Strzelec przy osłonie”. Liczby: `tuning.enemies.cover`.
+
+```ts
+// src/enemies/cover/coverMap.ts (bez three i DOM)
+buildCoverMap(blocks: readonly RoomBlock[], config: CoverMapConfig): CoverMap;
+CoverMap.points: readonly CoverPoint[];           // id = indeks; low | high; peeks: left | right | over
+CoverMap.near(position, radiusM, out): CoverPoint[];
+peekPosition(point, side, config): Vec3;
+// src/enemies/cover/coverSelect.ts
+CoverReservations: reserve(pointId, owner) | release(owner) | ownerOf(pointId) | entries() | clear();
+pickCover(map, reservations, query, { losBlocked, reachable }, weights, rng): { point, side } | null;
+// src/enemies/cover/coverTactics.ts: travel | settle | hide | peekOut | peekHold | peekIn | blindFire | reload | leave
+new CoverTactics(config, mapConfig); start(choice, rng, { peekOutS?, peekHoldS? }); step(dt, input): CoverCommand; peekDue(dt); cancel();
+// step zwraca zawsze ten sam obiekt komendy
+
+// Podłączenie
+EnemyManagerOptions.cover?: CoverMap;             // pusta mapa = brak mapy
+EnemyDependencies.cover?: { map: CoverMap; reservations: CoverReservations }; // src/enemies/cover/coverUser.ts
+EnemySnapshot.cover?: { phase: CoverPhase; phaseT: number; height: 'low' | 'high';
+  side: PeekSide | null; crouch: number; yaw: number }; // crouch 0..1 wygładzone; yaw w stronę osłony
+```
+
+`RoomScene` i `ai-test` budują mapę z bloków raz przy wczytaniu. Menedżer trzyma rezerwacje i zwalnia je po śmierci,
+usunięciu i w `despawnAll`. Widok (poza kucania i przechył) czyta `EnemySnapshot.cover`.

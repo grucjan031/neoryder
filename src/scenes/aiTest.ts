@@ -63,6 +63,7 @@ import { machineMoves } from '../enemies/machineMoves';
 import { reachMoves } from '../enemies/reachQuery';
 import { zoneMoves } from '../enemies/zoneQuery';
 import { EnemyManager } from '../enemies/manager';
+import { buildCoverMap } from '../enemies/cover/coverMap';
 import { Boss } from '../enemies/boss';
 import { createEnemyView } from '../enemies/views';
 import type { EnemyViewLike } from '../enemies/views';
@@ -371,7 +372,11 @@ export class AiTest implements Scene {
           return { id, position, height, velocity };
         },
       },
-      { director: this.data.director, spawnPoints: this.data.spawnPoints },
+      {
+        director: this.data.director,
+        spawnPoints: this.data.spawnPoints,
+        cover: buildCoverMap(this.data.arena, ctx.tuning.enemies.cover.map),
+      },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
     if (this.id === 'ai-test') {
