@@ -21,7 +21,7 @@ Co trzy fale freeplay pobiera kolejny zestaw z przetasowanej puli. Wszystkie zes
 
 | Seed  | Wariant |   N | Identyczne | Jaccard | Przerwa (min) | Mutatory | Powroty | Seria | Oferty z powtórką | Światło |
 | ----- | ------- | --: | ---------: | ------: | ------------: | -------: | ------: | ----: | ----------------- | ------: |
-| F6-1  | przed   |  62 |          0 |   0.511 |          2.71 |        4 |      11 |     6 | 14/20 (70%)       |      11 |
+| F6-1  | przed   |  62 |          0 |   0.511 |          2.70 |        4 |      11 |     6 | 14/20 (70%)       |      11 |
 | F6-1  | po      |  63 |          0 |   0.266 |          2.63 |        4 |      11 |     3 | 15/21 (71%)       |      12 |
 | F6-2  | przed   |  62 |          0 |   0.530 |          3.66 |        4 |      12 |     6 | 12/20 (60%)       |      13 |
 | F6-2  | po      |  62 |          0 |   0.287 |          2.59 |        4 |      10 |     3 | 12/20 (60%)       |      10 |

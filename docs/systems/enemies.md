@@ -1065,7 +1065,7 @@ Chimera występuje w puli sektora Kurogane i w czwartej fali areny. W scenie `?s
 
 ## Dr Agata Lind
 
-Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3000 HP.
+Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3150 HP.
 
 | Wzorzec      | Działanie i kontra                                                                                                                                                                                                                                                                                                                                       |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

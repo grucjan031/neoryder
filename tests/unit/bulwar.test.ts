@@ -22,7 +22,7 @@ it('zachowuje mapę Kurogane sprzed R5d i pełny wynik meta z cenami w NOX', () 
     '661f8a15e63cdbc863ca3933218894167dd06b4d8b872f8d22d2f28719eab5d0',
   );
   expect(hash(simulateTypicalRuns())).toBe(
-    '95b76c34f1dc77b6888e78625b39a0b3172f8d633fc1ed65787bac1ffa935ba6',
+    'fc6b9c4bbd27102b8d463a3c3ebc7c97a93253c375547ffa494b7b08826602b2',
   );
 });
 
