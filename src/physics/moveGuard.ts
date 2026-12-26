@@ -6,6 +6,9 @@
  *
  * Straż sprawdza wynik niezależnym zapytaniem (rzut punktu i promień na prostopadłościan są dokładne),
  * a podejrzany krok liczy ponownie z miejsca przesuniętego o centymetr. Poprawny ruch jest nietknięty.
+ *
+ * Osobny przypadek to szew dwóch posadzek (próg windy): krok w przód ze składową w dół zużywa wszystkie
+ * iteracje o płaską podłogę i postać staje. Ten sam krok bez składowej w dół przechodzi w całości.
  */
 import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type {
@@ -63,10 +66,10 @@ export function moveCapsule(
   predicate?: (collider: Collider) => boolean,
 ): GuardedMove {
   const start = body.translation();
-  const compute = () => {
+  const compute = (step = wanted) => {
     controller.computeColliderMovement(
       collider,
-      wanted,
+      step,
       QueryFilterFlags.EXCLUDE_SENSORS,
       groups,
       predicate,
@@ -82,6 +85,10 @@ export function moveCapsule(
     !guardCapsuleMove(world, capsule, from, { ...movement }).corrected;
   const movement = compute();
   if (sound(start, movement)) return { from: start, movement, floor: false };
+  if (wanted.y < 0 && stalled(controller, wanted, movement)) {
+    const flat = compute({ x: wanted.x, y: 0, z: wanted.z });
+    if (sound(start, flat)) return { from: start, movement: flat, floor: true };
+  }
   for (const nudge of NUDGES) {
     const from = { x: start.x + nudge.x, y: start.y, z: start.z + nudge.z };
     place(from);
@@ -92,6 +99,23 @@ export function moveCapsule(
   const last = compute();
   const { floor } = guardCapsuleMove(world, capsule, start, last);
   return { from: start, movement: last, floor };
+}
+
+/**
+ * Krok wroga: przy zacięciu kontrolera na płaskiej podłodze liczy go jeszcze raz bez składowej w dół.
+ * `compute` ma uruchomić kontroler dla podanego przesunięcia; wynik odczytuje się z kontrolera.
+ */
+export function computeUnstalled(
+  controller: KinematicCharacterController,
+  wanted: Vec3,
+  compute: (step: Vec3) => void,
+): void {
+  compute(wanted);
+  if (
+    wanted.y < 0 &&
+    stalled(controller, wanted, controller.computedMovement())
+  )
+    compute({ x: wanted.x, y: 0, z: wanted.z });
 }
 
 function stalled(

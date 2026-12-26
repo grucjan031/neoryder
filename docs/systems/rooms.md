@@ -300,7 +300,7 @@ Punkt w powietrzu, poza podestem albo w bloku jest odrzucany. Osiągalność tak
 
 ### Lica na wspólnej płaszczyźnie
 
-Gdy bryły z różnych materiałów mają nakładające się lica w jednej płaszczyźnie, `separateSeams` (`src/world/blockSeams.ts`) wysuwa mniejsze lico o 2 mm, zanim powstanie siatka. Bez tego powierzchnia migocze przy ruchu kamery. Kolizja zostaje z danych mapy. Bryły obrócone, ukryte i z modelem są pominięte; sprawdza je `tools/maps/coplanarAudit.mjs`.
+Gdy bryły z różnych materiałów mają nakładające się lica w jednej płaszczyźnie, `separateSeams` (`src/world/blockSeams.ts`) wysuwa mniejsze lico o 2 mm, zanim powstanie siatka. Bez tego powierzchnia migocze przy ruchu kamery. Kolizja zostaje z danych mapy. Działa także dla brył obróconych o ten sam kąt. Modele rozsuwa `tools/maps/separateModelSeams.mjs`, a całość sprawdza `tools/maps/coplanarAudit.mjs`.
 
 ## Audyt danych i oględziny
 
@@ -343,7 +343,7 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 
 Elementy `shuttle` (model na szynie z ruchomą bryłą pocisków) i `voiceScreen` (ekran, na którym model językowy komentuje walkę) oraz ruch ekranów z `printMotion.json` opisuje `docs/api.md`, sekcja „Szyna, głos modelu i ruchome ekrany”. Przykłady: centrum danych `run31` i muzeum `run33` (`voiceScreen` z `speaker: 'guide'`, przewodnik audio).
 
-Rzut kapsuły Rapiera bywa ślepy, gdy styk leży co do milimetra na osi symetrii ściany bryły (przekątna, środek boku), niezależnie od jej wielkości. Dawniej gracz stojący tam nieruchomo wypadał przez posadzkę. Pilnuje tego `src/physics/moveGuard.ts`: każdy ruch gracza jest sprawdzany i w razie potrzeby liczony ponownie z miejsca przesuniętego o ok. 1 cm, a wrogów i cywilów trzyma jeden promień w dół. Posadzek nie trzeba dzielić. Sprawdzenie mapy: `node tools/maps/playerProbe.mjs <id> --stand`. Drugim zabezpieczeniem jest `src/world/footing.ts`: gdy gracz mimo wszystko znajdzie się pod całą mapą (`tuning.player.footing.voidM` poniżej najniższej podłogi), wraca bez obrażeń na ostatnie miejsce, w którym stał, a przy powtórnym upadku kilka miejsc wcześniej. Misja `m19` ma własną regułę szybu z obrażeniami i z tej siatki nie korzysta.
+Rzut kapsuły Rapiera bywa ślepy, gdy styk leży co do milimetra na osi symetrii ściany bryły (przekątna, środek boku), niezależnie od jej wielkości. Dawniej gracz stojący tam nieruchomo wypadał przez posadzkę. Pilnuje tego `src/physics/moveGuard.ts`: każdy ruch gracza jest sprawdzany i w razie potrzeby liczony ponownie z miejsca przesuniętego o ok. 1 cm, a wrogów i cywilów trzyma jeden promień w dół. Drugi błąd tego rzutu to szew posadzek, np. próg windy: krok ze składową w dół staje w miejscu, więc gracz i wrogowie powtarzają go wtedy na płasko (`tests/unit/elevatorExit.test.ts`). Posadzek nie trzeba dzielić. Sprawdzenie mapy: `node tools/maps/playerProbe.mjs <id> --stand`. Drugim zabezpieczeniem jest `src/world/footing.ts`: gdy gracz mimo wszystko znajdzie się pod całą mapą (`tuning.player.footing.voidM` poniżej najniższej podłogi), wraca bez obrażeń na ostatnie miejsce, w którym stał, a przy powtórnym upadku kilka miejsc wcześniej. Misja `m19` ma własną regułę szybu z obrażeniami i z tej siatki nie korzysta.
 
 Elementy `conveyor` (nośniki na torze: taśma, kolej podwieszana, spirala) i `arm` (ramię robota z chwytakiem) oraz pola `drive` i `solid` opisuje `docs/api.md`, sekcja „Ruchome linie”. Przykład: fabryka chipów `run32`.
 
