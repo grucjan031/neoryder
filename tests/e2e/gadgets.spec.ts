@@ -89,6 +89,10 @@ test('ER-7: fala EMP w stożku, odnowienie (zrzut fali)', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   await openWeaponsTest(page);
   await page.keyboard.press('Digit4');
+  // Komenda zmienia broń w bieżącym slocie, więc najpierw slot 4 musi być już wybrany.
+  await expect
+    .poll(() => query(page, 'slot'), { timeout: SIM_TIMEOUT })
+    .toBe(3);
   await command(page, 'weapon empPistol');
   await expect
     .poll(() => query(page, 'weapon'), { timeout: SIM_TIMEOUT })
