@@ -3,7 +3,7 @@
   "kind": "boss",
   "model": "enemy_kane",
   "grabbable": false,
-  "maxHealth": 1700,
+  "maxHealth": 2000,
   "moveSpeed": 6.2,
   "turnRateDegS": 300,
   "attackRange": 60,

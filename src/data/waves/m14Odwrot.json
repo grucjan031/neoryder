@@ -2,18 +2,32 @@
   "id": "m14Odwrot",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 4,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
-    { "x": 174, "y": 0, "z": 2 },
-    { "x": 182, "y": 0, "z": -3 }
+    {
+      "x": 174,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "x": 182,
+      "y": 0,
+      "z": -3
+    }
   ],
   "waves": [
     {
       "spawnIntervalS": 0.35,
       "groups": [
-        { "enemy": "assaulter", "count": 2 },
-        { "enemy": "gunner", "count": 2 }
+        {
+          "enemy": "assaulter",
+          "count": 3
+        },
+        {
+          "enemy": "gunner",
+          "count": 2
+        }
       ]
     }
   ]

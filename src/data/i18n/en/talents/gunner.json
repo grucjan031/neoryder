@@ -10,7 +10,7 @@
         {
           "id": "gunColdBlood",
           "name": "Cold Blood",
-          "description": "A headshot removes {heatShare%} of that shot’s heat from the weapon."
+          "description": "A headshot removes {heatShare%} of that shot’s heat from the weapon, and a headshot kill heals {health} health."
         },
         {
           "id": "gunWeakSpot",
@@ -52,7 +52,7 @@
         {
           "id": "gunRunCool",
           "name": "On the Run",
-          "description": "A dash vents {heatShare%} of the weapon’s heat capacity."
+          "description": "A dash vents {heatShare%} of the weapon’s heat capacity and cuts damage taken by {guard%} for {guardS} s."
         },
         {
           "id": "gunHotBarrel",

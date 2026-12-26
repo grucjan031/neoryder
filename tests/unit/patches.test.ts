@@ -293,7 +293,7 @@ describe('resolveLoadout', () => {
     expect(patchedChain.kind === 'chain' && patchedChain.jumps).toBe(4);
     expect(resolved.weapons[1]!.id).toBe('blaster');
     expect('damage' in resolved.weapons[1]! && resolved.weapons[1].damage).toBe(
-      40,
+      'damage' in blaster && blaster.damage * 2,
     );
     expect(resolved.blade.combo[0]!.damage).toBe(blade.combo[0]!.damage + 4);
     expect(resolved.loadout.cores).toEqual(cores);

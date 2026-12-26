@@ -172,6 +172,24 @@ describe('wieżyczki jezdne', () => {
     expect(ledge(0.18)).toBeGreaterThan(0.12);
   });
 
+  it('na trasie nawigacji po nieudanym podejściu powoli wspina się na próg dostępny dla pieszych', () => {
+    const c = setup([
+      { at: { x: 0, y: 0.2, z: -26 }, half: { x: 39, y: 0.2, z: 14 } },
+    ]);
+    const goal = { x: 0, y: 0.4, z: -34 };
+    c.move({ x: 0, y: 200, z: -38 });
+    const turret = c.spawn('turret', { x: 0, y: 0, z: -4 });
+    turret.routeToPlayer = true;
+    let highest = 0;
+    for (let i = 0; i < 60 * 20; i++) {
+      turret.moveGoal = goal;
+      turret.moveGoalFinal = false;
+      c.step();
+      highest = Math.max(highest, turret.current.position.y);
+    }
+    expect(highest).toBeGreaterThan(0.35);
+  });
+
   it('wieżyczka na stanowisku nie rusza się, a strzela', () => {
     const c = setup();
     const at = { x: 0, y: 0, z: -10 };

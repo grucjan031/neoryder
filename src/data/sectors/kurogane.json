@@ -57,23 +57,11 @@
     "boss": 300
   },
   "threat": {
-    "base": {
-      "combat": 4,
-      "elite": 8
-    },
-    "perLayer": {
-      "combat": 1.5,
-      "elite": 2
-    },
+    "base": { "combat": 10.5, "elite": 16.5 },
+    "perLayer": { "combat": 3.1, "elite": 3.9 },
     "waveCount": {
-      "combat": {
-        "min": 2,
-        "max": 3
-      },
-      "elite": {
-        "min": 2,
-        "max": 3
-      }
+      "combat": { "min": 3, "max": 3 },
+      "elite": { "min": 3, "max": 3 }
     },
     "pools": {
       "combat": {
@@ -139,14 +127,16 @@
     "waveWeights": [1, 1.3, 1.6],
     "pacing": {
       "combat": {
-        "firstBreakS": 2,
-        "breakS": 4,
-        "spawnIntervalS": 0.8
+        "firstBreakS": 1.5,
+        "breakS": 2.5,
+        "spawnIntervalS": 0.5,
+        "overlapAlive": 2
       },
       "elite": {
-        "firstBreakS": 2,
-        "breakS": 4,
-        "spawnIntervalS": 0.8
+        "firstBreakS": 1.5,
+        "breakS": 2.5,
+        "spawnIntervalS": 0.5,
+        "overlapAlive": 2
       }
     }
   },
@@ -243,7 +233,7 @@
     }
   },
   "economy": {
-    "creditsPerThreat": 5,
+    "creditsPerThreat": 3,
     "eliteBonusCredits": 30,
     "shopPrices": {
       "common": 40,

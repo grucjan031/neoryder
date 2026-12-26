@@ -6,13 +6,13 @@ Raport generuje `npm run balance:economy`. Wszystkie czasy oznaczają godziny ak
 
 | Profil      | 1. karabin | 6 karabinów |  Dron | Pełny zestaw drona |   50% |  100% |
 | ----------- | ---------: | ----------: | ----: | -----------------: | ----: | ----: |
-| Strzelec    |       0,13 |        2,40 |  4,70 |               5,17 |  7,72 | 36,75 |
-| Kolekcjoner |       0,13 |        4,12 | 13,32 |              14,18 |  6,27 | 35,85 |
-| Ostrze/Moc  |      22,89 |       25,85 | 30,78 |              31,57 | 10,50 | 34,87 |
+| Strzelec    |       0,13 |        2,35 |  4,82 |               5,20 |  8,11 | 38,36 |
+| Kolekcjoner |       0,13 |        4,12 | 13,71 |              15,18 |  6,62 | 37,65 |
+| Ostrze/Moc  |      24,07 |       27,10 | 32,31 |              33,02 | 11,55 | 36,21 |
 
 Katalog obejmuje 120 pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
 
-**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 119/120 pozycji i 1447 NOX. Brakuje core:feedbackLoop. Potrzeba zwycięstwa z przewagą mocy. Sama korekta cen nie wystarczy.
+**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 119/120 pozycji i 406 NOX. Brakuje core:feedbackLoop. Potrzeba zwycięstwa z przewagą mocy. Sama korekta cen nie wystarczy.
 
 ## Dochód i ograniczenia
 
@@ -20,9 +20,9 @@ Dochód brutto na godzinę obejmuje cały horyzont. Wydatki i zapas przy 100% po
 
 | Profil      |  Czas |  NOX/h | Wydano NOX | Zapas przy 100% | Brak NOX |
 | ----------- | ----: | -----: | ---------: | --------------: | -------: |
-| Strzelec    | 38,55 | 706,78 |      26059 |              12 |      172 |
-| Kolekcjoner | 38,55 | 697,44 |      25139 |              53 |      169 |
-| Ostrze/Moc  | 38,55 | 683,43 |      23829 |             195 |      165 |
+| Strzelec    | 38,55 | 674,85 |      25869 |              91 |      177 |
+| Kolekcjoner | 38,55 | 665,51 |      24959 |             157 |      175 |
+| Ostrze/Moc  | 38,55 | 655,00 |      23829 |               4 |      170 |
 
 Po 100% saldo rośnie bez kolejnych zakupów w tym katalogu. Inne wydatki, np. na sojuszników, są poza modelem.
 
@@ -30,18 +30,18 @@ Po 100% saldo rośnie bez kolejnych zakupów w tym katalogu. Inne wydatki, np. n
 
 Komórki podają NOX i liczbę posiadanych pozycji po ostatniej sesji zakończonej przed wskazaną godziną.
 
-| Godzina |   Strzelec | Kolekcjoner | Ostrze/Moc |
-| ------- | ---------: | ----------: | ---------: |
-| 1       |    80 (10) |     90 (12) |     2 (11) |
-| 2       |   145 (18) |     69 (22) |   131 (18) |
-| 5       |    53 (41) |    148 (48) |   182 (39) |
-| 8       |   125 (60) |     30 (66) |   244 (55) |
-| 10      |   170 (69) |     45 (71) |   229 (58) |
-| 15      |   214 (83) |    129 (85) |   213 (65) |
-| 20      |    95 (95) |     15 (97) |   264 (71) |
-| 25      |  319 (104) |   159 (106) |    67 (88) |
-| 30      |  117 (112) |   157 (113) |   42 (104) |
-| Koniec  | 1187 (120) |  1747 (120) | 2517 (120) |
+| Godzina |  Strzelec | Kolekcjoner | Ostrze/Moc |
+| ------- | --------: | ----------: | ---------: |
+| 1       |   73 (10) |     53 (12) |   105 (10) |
+| 2       |   70 (18) |    134 (21) |    56 (18) |
+| 5       |  120 (40) |    125 (47) |     9 (39) |
+| 8       |   83 (59) |     78 (65) |   372 (54) |
+| 10      |  117 (68) |     62 (70) |   316 (57) |
+| 15      |   99 (82) |    124 (83) |   258 (64) |
+| 20      |  246 (93) |    166 (95) |   335 (70) |
+| 25      |  85 (103) |   235 (104) |    32 (81) |
+| 30      | 336 (110) |   406 (111) |  121 (100) |
+| Koniec  | 146 (120) |   696 (120) | 1421 (120) |
 
 ### Udział źródeł dochodu
 
@@ -49,19 +49,19 @@ Każda komórka podaje kwotę i udział w przychodzie NOX. Nagrody za pierwsze p
 
 | Źródło          |       Strzelec |    Kolekcjoner |     Ostrze/Moc |
 | --------------- | -------------: | -------------: | -------------: |
-| Runy            | 14347 (52,66%) | 14347 (53,36%) | 14347 (54,46%) |
-| Misje fabularne |  4074 (14,95%) |  4074 (15,15%) |  4074 (15,46%) |
-| Misje poboczne  |    215 (0,79%) |    215 (0,80%) |    215 (0,82%) |
-| 1 z 3           |  7965 (29,23%) |  7605 (28,29%) |  7065 (26,82%) |
-| Medale          |    140 (0,51%) |    140 (0,52%) |    140 (0,53%) |
-| Osiągnięcia     |    305 (1,12%) |    305 (1,13%) |    305 (1,16%) |
-| Tydzień         |     80 (0,29%) |     80 (0,30%) |     80 (0,30%) |
-| Freeplay        |    120 (0,44%) |    120 (0,45%) |    120 (0,46%) |
+| Runy            | 13275 (51,03%) | 13275 (51,74%) | 13275 (52,57%) |
+| Misje fabularne |  4005 (15,39%) |  4005 (15,61%) |  4005 (15,86%) |
+| Misje poboczne  |    215 (0,83%) |    215 (0,84%) |    215 (0,85%) |
+| 1 z 3           |  7875 (30,27%) |  7515 (29,29%) |  7110 (28,16%) |
+| Medale          |    140 (0,54%) |    140 (0,55%) |    140 (0,55%) |
+| Osiągnięcia     |    305 (1,17%) |    305 (1,19%) |    305 (1,21%) |
+| Tydzień         |     80 (0,31%) |     80 (0,31%) |     80 (0,32%) |
+| Freeplay        |    120 (0,46%) |    120 (0,47%) |    120 (0,48%) |
 
 | Wybrane karty | Broń | NOX | Moduł |  XP | Fragment |
 | ------------- | ---: | --: | ----: | --: | -------: |
-| Strzelec      |    4 | 110 |    11 |   0 |        7 |
-| Kolekcjoner   |    4 | 105 |    16 |   0 |        7 |
+| Strzelec      |    4 | 109 |    12 |   0 |        7 |
+| Kolekcjoner   |    4 | 104 |    17 |   0 |        7 |
 | Ostrze/Moc    |    4 |  98 |    24 |   0 |        6 |
 
 ## Spelle i poziomy, 2026-12-24

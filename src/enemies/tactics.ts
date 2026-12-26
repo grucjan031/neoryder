@@ -26,6 +26,32 @@ export function clearWorld(
   );
 }
 
+/**
+ * Punkt strzału z wyprzedzeniem ruchu gracza (`lead` z poziomu trudności). Pociski są wolne i widoczne,
+ * więc zmiana kierunku po strzale zawsze wystarcza; `leadMaxS` ogranicza przewidywanie na dalekim dystansie.
+ */
+export function leadPoint(
+  deps: EnemyDependencies,
+  origin: Vec3,
+  target: Vec3,
+  speed: number,
+  maxS: number,
+): Vec3 {
+  const lead = deps.difficulty?.lead ?? 0;
+  const velocity = deps.getTarget()?.velocity;
+  if (!(lead > 0) || !velocity) return target;
+  const flight =
+    Math.min(
+      maxS,
+      Math.hypot(target.x - origin.x, target.z - origin.z) / speed,
+    ) * lead;
+  return {
+    x: target.x + velocity.x * flight,
+    y: target.y,
+    z: target.z + velocity.z * flight,
+  };
+}
+
 export function playerThreatens(
   deps: EnemyDependencies,
   id: number,
@@ -58,4 +84,39 @@ export function playerThreatens(
       ) <
         length - 1e-6,
   );
+}
+
+/**
+ * Marsz trasą zaklinowany na krawędzi mebla: gdy wróg prawie nie posuwa się naprzód, robi krok w bok,
+ * za każdym razem w przeciwną stronę. Bez zaklinowania kierunek zostaje bez zmian.
+ */
+export class RouteNudge {
+  private slowS = 0;
+  private sideS = 0;
+  private side = 1;
+  private last?: { x: number; z: number };
+
+  heading(
+    straight: number,
+    dt: number,
+    at: { x: number; z: number },
+    expected: number,
+    t: { afterS: number; sideS: number; slowFrac: number },
+  ): number {
+    const speed = this.last
+      ? Math.hypot(at.x - this.last.x, at.z - this.last.z) / dt
+      : expected;
+    this.last = { x: at.x, z: at.z };
+    if (this.sideS > 0) {
+      this.sideS -= dt;
+      return straight + (this.side * Math.PI) / 2;
+    }
+    this.slowS = speed < expected * t.slowFrac ? this.slowS + dt : 0;
+    if (this.slowS >= t.afterS) {
+      this.slowS = 0;
+      this.sideS = t.sideS;
+      this.side = -this.side;
+    }
+    return straight;
+  }
 }

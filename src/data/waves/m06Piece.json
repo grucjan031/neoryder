@@ -2,7 +2,7 @@
   "id": "m06Piece",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 4,
+  "maxAlive": 5,
   "minSpawnDistance": 6,
   "spawnPoints": [
     {
@@ -21,6 +21,10 @@
         {
           "enemy": "assaulter",
           "count": 2
+        },
+        {
+          "enemy": "gunner",
+          "count": 1
         }
       ]
     }
