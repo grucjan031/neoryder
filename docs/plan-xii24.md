@@ -117,6 +117,7 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | L poprawki z uwag       | zrobione, scalone 26 XII (mapy, misje, perki, efekty, straż ruchu kapsuły)                                                                                                                                                    |
 | etap 4                  | pula run1–run33 w obu sektorach zrobiona (elita bez run12/13/15/21; bot przeszedł 24 z 27 runów na run31–33); czeka: pełne testy z e2e, przegląd całości                                                                      |
 | M przegląd całości      | w toku, gałąź `odbior`, worktree `neoryder-run28`: przejście całej gry od menu do bossa, pełne e2e, poprawki                                                                                                                  |
+| O balans po PR 136–139  | w toku, gałąź `balans`, worktree `neoryder-run30`: pomiar po ekwipunku, ostrzach żywiołów i kryciu się strzelców, wyrównanie trudności                                                                                        |
 | N oprawa misji          | w toku, gałąź `misje-oprawa`, worktree `neoryder-run29`: najuboższe misje (na pewno M04, M08, M10) do poziomu map runu, bez zmian rozgrywki                                                                                   |
 
 ## Uwagi do etapu I i 4
