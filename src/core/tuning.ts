@@ -256,6 +256,8 @@ export const tuning = {
     exitRadioMaxWaitS: 12,
     /** Wróg misji nie pojawia się bliżej gracza (m), nawet poza kadrem; fala może podać większą odległość. */
     spawnMinM: 8,
+    /** Czas otwierania bramy z modelem (s); kolizja znika od razu. */
+    gateOpenS: 1.4,
     cisza: {
       exitRadioMaxWaitS: 60,
       consoleHeightM: 1,

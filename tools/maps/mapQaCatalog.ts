@@ -36,3 +36,17 @@ qaMaps.set('hideout', {
     'yaw' in block ? { ...block, modelYaw: block.yaw } : block,
   ),
 } as unknown as QaMapData);
+/** Poziomy misji: sprawdzane na żądanie po id (`m04-…` albo skrót `m04`), poza `--all`. */
+export const qaLevels = new Map<string, QaMapData>();
+for (const [path, data] of Object.entries(
+  import.meta.glob<unknown>('../../src/data/levels/*.json', {
+    eager: true,
+    import: 'default',
+  }),
+)) {
+  const id = path
+    .split('/')
+    .pop()!
+    .replace(/\.json$/, '');
+  qaLevels.set(id, data as QaMapData);
+}

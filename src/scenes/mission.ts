@@ -1269,6 +1269,8 @@ export class MissionScene implements Scene {
       this.room.dispose();
       return;
     }
+    await this.room.loadLevelGates(this.level.gates);
+    if (this.disposed) return;
     this.syncMissionAudio();
     if (this.level.ambience) ctx.audio?.setAmbience(this.level.ambience);
     if (this.level.staticBatching && this.room instanceof MissionRoom)

@@ -35,6 +35,17 @@ export const levelZoneSchema = z.discriminatedUnion('kind', [
     radiusM: z.number().finite().positive(),
   }),
 ]);
+/** `roll` nawija się pod nadproże, `sink` chowa w podłodze, `lift` jedzie w górę, `slide` w bok o `travelM`. */
+export const levelGateLookSchema = z.object({
+  models: z.array(decorSchema).min(1),
+  open: z.enum(['roll', 'sink', 'lift', 'slide']),
+  /** Oś `slide`; brak = `x`. */
+  axis: z.enum(['x', 'z']).optional(),
+  /** Droga otwarcia (m), ze znakiem dla `slide`; brak = wysokość modeli. */
+  travelM: z.number().finite().optional(),
+});
+export type LevelGateLook = z.infer<typeof levelGateLookSchema>;
+
 const dependency = z.object({
   kind: z.enum(['objective', 'encounter', 'alarm']),
   id,
@@ -302,6 +313,8 @@ export const levelSchema = z
         id,
         block: roomBlockSchema,
         after: dependency,
+        /** Modele zamiast jednolitej bryły `block`; `block` zostaje kolizją. */
+        look: levelGateLookSchema.optional(),
         /** Brama zamyka się ponownie na czas aktywnego spotkania (arena bossa). */
         closedDuring: id.optional(),
         closedDuringAlso: id.optional(),

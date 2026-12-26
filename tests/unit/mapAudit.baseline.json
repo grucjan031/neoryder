@@ -76,9 +76,7 @@
     "noCollisionLargeProp": 2
   },
   "m03-list-przewozowy": {},
-  "m04-ladunek-klasy-k": {
-    "noCollisionLargeProp": 6
-  },
+  "m04-ladunek-klasy-k": {},
   "m05-adiutant": {},
   "m06-odlewnia": {},
   "m07-nocny-dyzur": {
@@ -88,9 +86,7 @@
   "m09-brat": {
     "noCollisionLargeProp": 4
   },
-  "m10-archiwum": {
-    "noCollisionLargeProp": 3
-  },
+  "m10-archiwum": {},
   "m11-nadajnik": {
     "unreachable": 25
   },

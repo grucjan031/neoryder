@@ -63,10 +63,14 @@ Bramy: śluza po interakcji, szyb po zniszczeniu rdzenia, ewakuacja po blokadzie
 Checkpointy: start, pasaż, wieża, archiwum, szyb. `allies: []`: infiltracja solo,
 Bajt wyłącznie w radiu; pole drużyny nie reprezentuje zdalnych rozmówców.
 
-Oprawa używa istniejących modeli miejskich, szkła, stali, szaf z generatorów,
-pionów rur i osłon; bez nowych zasobów. Ciepła biel oświetla trasę co 10 m
-(32, zasięg 16 m), akcenty: błękit kampusu, zielone ogrody i wyjście,
-fiolet szaf, bursztyn paneli. Jasność i kompozycja wymagają oględzin Architekta.
+Oprawa (`_dress.mjs`): winda towarowa z modułami Helixy, pasaż z niskim parapetem
+i szklaną balustradą, sześć szklarni z grządkami i zielonym światłem, donice zamiast
+brył, fasady z reklamami i monogramem H. Pod galerią stoi zaplecze techniczne.
+Archiwum ma ściany teczek po gzyms, regały starych serwerów w obrysie dawnych szaf
+i rdzeń z czterech kolumn; w szybie panele osłonowe i szyny prądowe w dwóch pasach.
+Bramy to rolety. Ciepła biel oświetla trasę co 10 m (zasięg 13–22 m), akcenty: błękit kampusu,
+zielone ogrody i wyjście, bursztyn paneli. Generator domyślnie zapisuje sam poziom;
+`--data` dopisuje fale i misję.
 
 Sprawdzenie w 30 s: po `campaign complete m07-nocny-dyzur` w scenie run
 otwórz `?scene=mission&mission=m10-archiwum&debug=1`, `god`,
@@ -93,7 +97,7 @@ Nowe pola:
 | `sections`           | `{id,name,zone,radio?}`; radio jest istniejącym wyzwalaczem z danych misji.                                          |
 | `encounters`         | `{id,zone,wave,spawnPoints,after?,reinforcementFor?,bossFor?,deployment?,mounted?}`; fala wskazuje `src/data/waves`. |
 | `checkpoints`        | `{id,position,yawDeg,zone,after?}`; pierwszy jest punktem startowym.                                                 |
-| `gates`              | `{id,block,after,closedDuring?}`; collider i siatka bloku znikają razem.                                             |
+| `gates`              | `{id,block,after,closedDuring?,look?}`; collider i siatka bloku znikają razem.                                       |
 
 `zone` to `{kind:"box",position,size}` (pełne wymiary) lub
 `{kind:"sphere",position,radiusM}`. Strefy uwzględniają wysokość. `after` ma
@@ -154,6 +158,16 @@ Reguły hosta (`src/scenes/mission.ts`), potrzebne do odtworzenia przebiegu:
 - Sekcje: pierwsze wejście w `zone` sekcji wysyła jej `radio` (raz).
 - Bramy (`gates`): blok z colliderem; otwarty (niewidoczny, collider wyłączony),
   gdy `after` spełnione i nie trwa spotkanie `closedDuring`; stan przeliczany co krok.
+- Wygląd bramy (`gates[].look`, opcjonalny): `{models, open, axis?, travelM?}`. Bez niego widać
+  sam blok. Z nim blok zostaje tylko kolizją, a widok to modele (`LevelGateView`), które po
+  otwarciu odjeżdżają w `tuning.missions.gateOpenS` s: `roll` zwija roletę pod nadproże, `sink`
+  chowa w podłogę, `lift` podnosi, `slide` odsuwa wzdłuż `axis` o `travelM`. Zapora puszcza od
+  razu, animacja jest czystą kosmetyką; wznowienie z checkpointu ustawia stan bez animacji.
+- Oprawa ścian, przegród i osłon misji: wspólny moduł `tools/levels/_dress.mjs`. Bryła kolizji
+  zostaje na dawnym miejscu jako `visible: false, bullets: false`, a widok (moduły ścian, rekwizyty)
+  stoi za jej licem albo w jej obrysie; kule zatrzymują kształty modeli i widoczne płyty. Dzięki temu
+  zmiana wyglądu nie rusza tras, osłon ani punktów wejścia wrogów. Generatory korzystające z modułu
+  zapisują bez `--data` tylko plik poziomu; z `--data` także misję, fale i wrogów.
 - Boss (`bossFor`): boss powstaje jak każdy wróg spotkania, więc pasek zdrowia
   (`boss_spawned`), fazy i wezwania działają bez zmian w `src/enemies`. Wezwania
   z `placement: "spawnPoints"` używają `spawnPoints` poziomu (w M06: boczne śluzy
@@ -346,8 +360,10 @@ Generator `node tools/levels/buildM04.mjs` zapisuje poziom i cztery fale `m04*`.
 Tor biegnie w osi +X: wagon od x=12 do x=240, wyjście przy x=249. Sekcje:
 nastawnia (0–56 m), rogatka (56–104), rozjazd wschodni (104–164), rozjazd
 Egzekutora (164–220), tunel (220–260). Szerokość 14–28 m, drogi serwisowe i osłony
-po obu stronach toru, istniejące bramownice, podkłady i para. Oświetlenie:
-bursztynowe semafory, zielone zwrotnice, błękit i ciepła biel. Szron dołącza na starcie.
+po obu stronach toru, bramownice, tor na tłuczniu ze ślepymi odnogami i para. Ściany to hale z blachy,
+rampy z roletami i wnęki warsztatów dróżników, osłony to palety płyt, skrzynie i agregaty.
+Każda brama jest inna: płoty budowlane, bariera prądowa, rolety peronów, krata z wózkami.
+Oświetlenie: bursztynowe semafory, zielone zwrotnice, błękit i ciepła biel. Szron dołącza na starcie.
 
 Spotkania: patrol (2 szturmowców, strzelec), rogatka (tarczownik, 2 strzelców,
 wieżyczka), wschodni rozjazd (2 szturmowców, tarczownik, 2 drony), Egzekutor
@@ -501,9 +517,10 @@ bez broni palnej). Trasa 252 m w osi +X ma pięć sekcji:
 kordon (0–40), Skrzydło A z pralnią (40–100), Skrzydło B ze studnią i galeriami
 (100–160), dziedziniec rozładunkowy (160–212), winda (212–252).
 Galerie są scenografią; trasa ewakuacji biegnie po ciągłej podłodze.
-Motyw `neonStreet`, istniejące modele, ciepła biel lamp co 8 m i zielone
-oznaczenia szybów; bursztyn kordonu, błękit/fiolet komunikatów. Ocena jasności
-i kompozycji w grze pozostaje do wykonania przez Architekta.
+Motyw `neonStreet`. Stara kamienica (cegła, drzwi mieszkań, zamknięta apteka i spożywczak
+za kratą, galerie z praniem) i to, co dostawiła do niej Helixa: białe moduły śluzy sanitarnej,
+taśma „strefa zamknięta”, kombinezony, nosze i namiot. Pralnia ma ściany pralek, magiel i suszarnie,
+dziedziniec doki, winda żółty portal. Nad każdym przejazdem świeci zielona listwa i tablica celu.
 
 Spotkania: `kordon`, `oslona-a/b/c`, następnie `ewakuacja-1/2` przy 20/60%
 obrony windy. Osłony blokują otwarcie śluz przez `objectiveAfter`.
