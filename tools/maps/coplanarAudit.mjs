@@ -37,9 +37,8 @@ try {
   const { auditCoplanar } = await server.ssrLoadModule(
     '/tools/maps/coplanarAudit.ts',
   );
-  const { openRoom, probe } = await server.ssrLoadModule(
-    '/tools/maps/playerProbe.ts',
-  );
+  const { openRoom } = await server.ssrLoadModule('/tools/maps/openRoom.ts');
+  const { probe } = await server.ssrLoadModule('/tools/maps/playerProbe.ts');
   for (const id of positionals) {
     const saved = values.probe && join(values.probe, `${id}.json`);
     const { walked } =

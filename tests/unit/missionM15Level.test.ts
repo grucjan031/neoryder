@@ -50,7 +50,7 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
     [149, 28, 0, 14, 41, 20],
     [154, 8, 0, 37, 40, 6],
     [310, 117, 0, 35, 35, 8],
-    [318, 103, 0, 46, 80, 18],
+    [350, 84, 0, 46, 88, 18],
     [186, 16, 0, 0, 48, 7],
     [261, 33, 0, 28, 59, 14],
     [442, 87, 0, 39, 101, 35],
@@ -416,6 +416,29 @@ it('wiązkami dwóch hakerów przerywa obronę, ponawia checkpoint i przestaje z
     expect(seconds).toBeGreaterThan(36);
     expect(seconds).toBeLessThan(45);
     expect(terminal().terminalHp).toBe(0);
+  } finally {
+    scene.dispose();
+  }
+});
+it('każde stanowisko hakera w łączności ma czystą linię strzału do terminala', async () => {
+  const { scene, room } = await missionRun();
+  try {
+    const to = level.objectivePositions.lacznosc!;
+    const posts = level.encounters.find((e) => e.id === 'kladka')!.deployment!
+      .hacker!;
+    expect(posts.length).toBeGreaterThanOrEqual(4);
+    for (const post of posts.filter((p) => p.z > 14)) {
+      const d = { x: to.x - post.x, y: 0, z: to.z - post.z };
+      const length = Math.hypot(d.x, d.z);
+      expect(
+        room['castWall'](
+          { x: post.x, y: 1.4, z: post.z },
+          { x: d.x / length, y: 0, z: d.z / length },
+          length - 1,
+        ),
+        `${post.x}, ${post.z}`,
+      ).toBeNull();
+    }
   } finally {
     scene.dispose();
   }

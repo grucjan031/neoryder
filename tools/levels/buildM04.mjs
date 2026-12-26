@@ -97,7 +97,10 @@ for (const [id, name, from, to, width] of sections) {
       light(x, 5, s * (width / 2 - 1), '#fff1d6');
       if (id !== 'tunel') {
         B(x, 0.6, s * 7, 3, 1.2, 1.5, 'trim');
-        decor('city_crates', x + 5, s * 8);
+        level.blocks.push({
+          ...block(x + 5, 0.795, s * 8, 1.212, 1.59, 1.256, 'metal'),
+          model: 'city_crates',
+        });
       }
     }
   }
@@ -213,8 +216,6 @@ for (const [index, [, , from, to, width]] of sections.entries()) {
   }
   decor('city_cable_span', x - 4, -wall + 0.2, 0, 5);
   decor('city_ad_screen', x + 3, -wall + 0.5);
-  if (width >= 24)
-    decor('port_container_20_ochre', x - 7, wall - 2, Math.PI / 2);
   level.ambientFx.push(
     { kind: 'steam', position: v(x + 2, 0.05, -wall + 1), rate: 2 },
     { kind: 'drip', position: v(x - 3, 5, wall - 0.5), rate: 3 },
@@ -239,6 +240,46 @@ for (const [id, x, material] of [
     after: objective(id),
   });
 }
+// Kontenery w poprzek międzytorza: zza nich wychodzą wrogowie, więc nikt nie pojawia się w kadrze.
+for (const [x, half, near, far] of [
+  [38.3, 10, 'navy', 'graphite'],
+  [69, 12, 'olive', 'ochre'],
+  [122.3, 14, 'graphite', 'ochre'],
+  [193, 14, 'ochre', 'navy'],
+]) {
+  // Koniec przy torze zostawia wolne przejście, drugi chowa się w murze.
+  const z = Math.max(9, half - 3.1);
+  for (const [s, color] of [
+    [-1, near],
+    [1, far],
+  ]) {
+    level.blocks.push({
+      ...block(x, 1.2955, s * z, 2.438, 2.591, 6.058, 'metal'),
+      visible: false,
+    });
+    decor(`port_container_20_${color}`, x, s * z, Math.PI / 2);
+    light(x + 2.6, 2.2, s * (half - 1), '#ffae1a', 14, 8);
+  }
+}
+/** Punkty za kontenerami [x, |z|], po obu stronach toru. */
+const SPAWNS = {
+  patrol: [
+    [40.4, 9.1],
+    [43, 9.2],
+  ],
+  rogatka: [
+    [71.2, 10.8],
+    [73.2, 9.6],
+  ],
+  wschodni: [
+    [124.4, 11.5],
+    [126.5, 12],
+  ],
+  executor: [
+    [196.3, 11.5],
+    [198.5, 12],
+  ],
+};
 const encounters = [
   [
     'patrol',
@@ -288,10 +329,12 @@ const encounters = [
   ],
 ];
 for (const [id, x, length, wave, groups, after] of encounters) {
+  const hidden = SPAWNS[id];
   const spawnPoints = [
-    { x: x + 12, z: -5 },
-    { x: x + 16, z: 5 },
-    { x: x + 20, z: -4 },
+    { x: hidden[0][0], z: -hidden[0][1] },
+    { x: hidden[0][0], z: hidden[0][1] },
+    { x: hidden[1][0], z: -hidden[1][1] },
+    { x: hidden[1][0], z: hidden[1][1] },
   ];
   level.encounters.push({
     id,

@@ -5,23 +5,16 @@
  */
 import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type { RigidBody, World } from '@dimforge/rapier3d-compat';
-import { Scene } from 'three';
 import { EventBus } from '../../src/core/events';
-import { GameLoop, SIM_DT } from '../../src/core/loop';
-import { Rng } from '../../src/core/rng';
+import { SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
 import type { InputSnapshot } from '../../src/core/input';
 import { CollisionGroup, interactionGroups } from '../../src/physics';
 import { PlayerController } from '../../src/player/playerController';
-import { RoomScene } from '../../src/scenes/roomScene';
-import { roomTestRun } from '../../src/scenes/roomTest';
-import { CommandRegistry } from '../../src/ui/debugCommands';
+import type { RoomScene } from '../../src/scenes/roomScene';
+import { openRoom } from './openRoom';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
-import { roomDefinitions } from '../../src/world/rooms';
 import type { RoomDefinition } from '../../src/world/roomSchema';
-import { hubRoom } from './hubRoom';
-import { missionRoom } from './missionRoom';
-import waves from '../../src/data/waves/roomTest.json';
 
 type P = { x: number; y: number; z: number };
 export interface ProbeOptions {
@@ -53,35 +46,6 @@ const round = (p: P): P => ({
   y: +p.y.toFixed(2),
   z: +p.z.toFixed(2),
 });
-
-/** Pokój z prawdziwymi kolizjami sceny (drzwi, windy, skrzynie, ściany kuloodporne), bez wrogów. */
-export async function openRoom(id: string) {
-  const mission = missionRoom(id);
-  const room = structuredClone(
-    mission?.room ?? (id === 'hideout' ? hubRoom() : roomDefinitions.get(id)!),
-  ) as RoomDefinition;
-  delete room.bossEnemy;
-  const params = new URLSearchParams({ seed: 'probe' });
-  const scene = new RoomScene(
-    room,
-    roomTestRun(room, params),
-    { ...waves, spawnPoints: room.spawnPoints, waves: [] } as never,
-    { manualEncounter: true, loadModels: false },
-  );
-  const bus = new EventBus();
-  await scene.init(
-    {
-      bus,
-      commands: new CommandRegistry(),
-      rng: new Rng('probe'),
-      loop: new GameLoop({ step() {}, render() {} }),
-      tuning: structuredClone(tuning),
-      debug: false,
-    } as never,
-    new Scene(),
-  );
-  return { room, scene, seeds: mission?.seeds ?? [], mission: !!mission };
-}
 
 /** Kontroler gracza sondy w świecie pokoju; właściwy gracz sceny stoi z dala od mapy. */
 function probePlayer(

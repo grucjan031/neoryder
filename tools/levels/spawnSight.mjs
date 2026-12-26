@@ -43,10 +43,9 @@ const server = await createServer({
 });
 try {
   const { spawnSight, suggest } = await server.ssrLoadModule(
-    '/tools/levels/spawnSight.ts',
+    '/tools/levels/spawnView.ts',
   );
-  // Pełna nazwa z rozszerzeniem: obok leży `playerProbe.mjs`, które samo uruchamia sondę.
-  const { openRoom } = await server.ssrLoadModule('/tools/maps/playerProbe.ts');
+  const { openRoom } = await server.ssrLoadModule('/tools/maps/openRoom.ts');
   for (const id of positionals) {
     console.log(`=== ${id}`);
     if (values.suggest) {

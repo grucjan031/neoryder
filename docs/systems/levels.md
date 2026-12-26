@@ -541,6 +541,10 @@ i `pasmo-70` odradzają przy maszcie. Szybki podgląd w scenie
 `checkpoint przed-masztem`, `tp 120 0 -90`, przytrzymaj E, a następnie
 `uplink down polnocny`. Komenda `tp 120 -20 -90` prowadzi do naprawy.
 
+## Spawny poza kadrem
+
+Fala misji bierze punkt, którego gracz nie widzi (poza kadrem albo za przesłoną), co najmniej `tuning.missions.spawnMinM` od niego. Tak samo wybierane są stanowiska z `deployment` (oprócz zamontowanych wieżyczek) i punkty sabotażystów. `node tools/levels/spawnSight.mjs m04 m15 --probe <katalog z playerProbe>` podaje dla każdego spotkania, w ilu ujęciach gracza istnieje ukryty punkt, a `--suggest "x0,x1,z0,z1"` proponuje brakujące miejsca. W M04 wrogowie wychodzą zza kontenerów ustawionych w poprzek międzytorza, w M15 także z zachodniego tunelu, z galerii i z wnętrza łączności.
+
 ## Granice poziomu
 
 Tam, gdzie szeroki odcinek styka się z węższym, czoło szerszego musi mieć ścianę, inaczej gracz wychodzi obok bramy w pustkę. `node tools/levels/openEdges.mjs [m08 …] --probe <katalog z playerProbe>` wypisuje krawędzie podłóg, na które gracz wchodzi i za którymi nic nie ma. Poziomy na dachach i pod gołym niebem (M05, M14, M17, M20) mają ukryte ściany z `tools/levels/_envelope.mjs`: obrys sumy sekcji, `visible: false` i `bullets: false`, więc zatrzymują gracza, a pociski lecą dalej. Luki przeznaczone do skoku zostają otwarte. Po upadku gracz wraca na ostatnie miejsce, w którym stał (`src/world/footing.ts`, opis w `docs/systems/rooms.md`).

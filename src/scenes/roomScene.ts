@@ -2059,7 +2059,8 @@ export class RoomScene implements Scene {
   }
 
   /** Czy wróg postawiony w punkcie nie wyrośnie na oczach gracza (poza kadrem albo za przeszkodą). */
-  private spawnHidden(): (point: Vec3) => boolean {
+  /** Test punktu spawnu dla bieżącego kadru: true, gdy gracz go nie widzi. */
+  spawnHidden(): (point: Vec3) => boolean {
     const player = this.player.getState();
     const { origin, dir } = this.aim();
     const { camera, tuning } = this.ctx;
