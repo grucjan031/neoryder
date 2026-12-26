@@ -308,7 +308,7 @@ przez prowadzącego. Stary E2E `missionMaszty.spec.ts` został zastąpiony.
 
 `src/data/levels/m06-odlewnia.json` zastępuje dawny wariant runowy misji. Poziom
 biegnie wzdłuż +X, 212 m do ściany gabinetu plus 16 m gabinetu; między odcinkami
-stoją przegrody z przejściem 5 × 4 m, które wypełnia brama w pasy ostrzegawcze.
+stoją przegrody z przejściem 5 × 4 m, zamknięte roletami i płytami pancernymi z modeli (`look`).
 
 | Odcinek (`sections`) | X       | Szer. | Charakter                                                                                     |
 | -------------------- | ------- | ----- | --------------------------------------------------------------------------------------------- |
@@ -336,9 +336,14 @@ wchodzą wezwania Brandta. Radio odcinków: `enterNode:3` (hala formowania),
 `enterNode:6` (przedpokój), `enterNode:7` (arena).
 
 Oświetlenie trzyma paletę ADR 0006: bursztyn pieców, kadzi i kanałów, ciepła biel
-lamp roboczych, zieleń paneli zaworów, błękit i fiolet sztabu. Dekor to istniejące
-modele (`rail_signal_gantry`, `port_warehouse_roof_truss`, `city_*`, `power_slag_heap`).
-Dane generuje skrypt wzorowany na `tools/levels/buildM01.mjs`; test
+lamp roboczych, zieleń paneli zaworów, błękit i fiolet sztabu. Oprawa: kafle i szatnia
+w śluzie, piece z cegły z żarem w paleniskach, wanny z ciekłym metalem i kadzie na
+jednoszynówce w formierni, zbrojownia i przeszklona dyżurka przed sztabem, kanały
+odlewnicze w arenie. Osłony (formy, kęsy, skrzynie, bariery) mają dawny obrys kolizji.
+Linie na posadzce to modele bez brył (`line`, `outline` w `_dress.mjs`): płaski blok
+na trasie zamyka komórki siatki 1 m w walidacji. Neony `mis_sign_*` rysuje
+`tools/textures/misje.py`. Poziom zapisuje `node tools/levels/buildM06.mjs`
+(`--data` dopisuje fale i misję); test
 `missionM06Linear.test.ts` sprawdza walidację, prześwit 3 m trasy, obie kładki,
 pełne przejście kapsułą z walką z bossem, odrodzenie przed areną i wznowienie.
 

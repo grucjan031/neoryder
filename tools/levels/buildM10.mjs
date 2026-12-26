@@ -278,7 +278,7 @@ const BEDS = [
 for (const x of [40, 58, 76])
   for (const side of [-1, 1]) {
     // Szklarnia: dach i ściany szczytowe zatrzymują to samo co dawniej, widać ramę, szybę i rośliny.
-    box(x, 2.4, side * 10, 10, 0.1, 2.96, 'glass');
+    box(x, 2.4, side * 10, 10, 0.1, 2.96, 'glass_clear');
     for (const z of [8.55, 10, 11.45])
       box(x, 2.36, side * z, 10.1, 0.2, 0.1, 'trim');
     for (const dx of [-5, -2.5, 0, 2.5, 5])

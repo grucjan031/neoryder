@@ -2339,7 +2339,7 @@
         "y": 0.1,
         "z": 2.96
       },
-      "material": "glass"
+      "material": "glass_clear"
     },
     {
       "position": {
@@ -2638,7 +2638,7 @@
         "y": 0.1,
         "z": 2.96
       },
-      "material": "glass"
+      "material": "glass_clear"
     },
     {
       "position": {
@@ -2937,7 +2937,7 @@
         "y": 0.1,
         "z": 2.96
       },
-      "material": "glass"
+      "material": "glass_clear"
     },
     {
       "position": {
@@ -3236,7 +3236,7 @@
         "y": 0.1,
         "z": 2.96
       },
-      "material": "glass"
+      "material": "glass_clear"
     },
     {
       "position": {
@@ -3535,7 +3535,7 @@
         "y": 0.1,
         "z": 2.96
       },
-      "material": "glass"
+      "material": "glass_clear"
     },
     {
       "position": {
@@ -3834,7 +3834,7 @@
         "y": 0.1,
         "z": 2.96
       },
-      "material": "glass"
+      "material": "glass_clear"
     },
     {
       "position": {
@@ -19868,9 +19868,7 @@
           }
         ]
       },
-      "mounted": [
-        "turret"
-      ]
+      "mounted": ["turret"]
     },
     {
       "id": "transfer-1",
@@ -20163,12 +20161,7 @@
     }
   ],
   "allies": [],
-  "objectiveOrder": [
-    "sluza",
-    "transfer",
-    "rdzen",
-    "exit"
-  ],
+  "objectiveOrder": ["sluza", "transfer", "rdzen", "exit"],
   "objectivePositions": {
     "sluza": {
       "x": 150,

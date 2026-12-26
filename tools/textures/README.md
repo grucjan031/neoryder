@@ -1156,3 +1156,8 @@ Plik: `public/assets/textures/surfaces/hazard_stripes_worn.webp`.
 ```text
 Use case: stylized-concept. Generate ONE square seamless tileable game texture, hazard_stripes_worn. Worn diagonal hazard stripes, alternating amber #c8902a and graphite #24272d, chipped paint, scratches, grime. Flat orthographic head-on, evenly lit, stylized painted readable shapes, not photorealistic. Fill entire image. Opposite edges must match seamlessly. No text, perspective, border, red, cyan, magenta, neon, objects or watermark.
 ```
+
+## Neony misji (`misje.py`)
+
+`python tools/textures/misje.py [id…]` rysuje neony `mis_sign_*` (odlewnia, piece, walcownia, lądowisko itd.)
+i oznaczenie płyty lądowiska `mis_ladowisko`, a potem dopisuje je do `manifest.json` i `catalog.json`.

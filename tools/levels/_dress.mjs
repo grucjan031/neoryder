@@ -124,6 +124,31 @@ export function dresser(level) {
       ...(extra.tint ? { tint: extra.tint } : {}),
     });
 
+  /** Malowana linia na posadzce: model bez bryły, więc nie przeszkadza ani graczowi, ani siatce przejść. */
+  const line = (x0, z0, x1, z1, y = 0) => {
+    const { min, max } = boundsOf('trm_floor_line');
+    const w = max[0] - min[0],
+      len = Math.hypot(x1 - x0, z1 - z0),
+      n = Math.ceil(len / w - 0.05);
+    for (let i = 0; i < n; i++) {
+      const k = (i + 0.5) / n;
+      put(
+        'trm_floor_line',
+        x0 + (x1 - x0) * k,
+        y,
+        z0 + (z1 - z0) * k,
+        -Math.atan2(z1 - z0, x1 - x0),
+        r3(len / n / w),
+      );
+    }
+  };
+  const outline = (x, z, sx, sz) => {
+    for (const s of [-1, 1]) {
+      line(x - sx / 2, z + (s * sz) / 2, x + sx / 2, z + (s * sz) / 2);
+      line(x + (s * sx) / 2, z - sz / 2, x + (s * sx) / 2, z + sz / 2, 0.002);
+    }
+  };
+
   /**
    * Układ wzdłuż ściany. `axis`: kierunek ściany, `face`: współrzędna lica kolizji,
    * `into`: zwrot w głąb pomieszczenia (+1 albo −1).
@@ -272,7 +297,7 @@ export function dresser(level) {
       const length = b - a;
       const picked = [];
       let used = 0;
-      while (true) {
+      while (bays.length) {
         const bay = bays[(n + picked.length) % bays.length];
         const piers = Math.ceil((picked.length + 1) / group) + 1;
         if (used + bay.w + piers * pierMin > length + 1e-6) break;
@@ -421,6 +446,8 @@ export function dresser(level) {
     footprint,
     light,
     decal,
+    line,
+    outline,
     frame,
     wall,
     against,

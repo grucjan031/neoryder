@@ -9119,5 +9119,105 @@
     "subject": "Obraz: strajk portowy, o który nie wolno pytać",
     "prompt": "ComfyUI SDXL: crowd of dock workers standing with folded arms in front of silent harbour cranes at dawn, no weapons, solemn, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
     "set": "run33"
+  },
+  {
+    "id": "mis_sign_odlewnia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: odlewnia",
+    "subject": "Neon: odlewnia",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_piece",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: piece",
+    "subject": "Neon: piece",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_formiernia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: formiernia",
+    "subject": "Neon: formiernia",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_sztab",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: sztab ochrony",
+    "subject": "Neon: sztab ochrony",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_maszynownia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: maszynownia",
+    "subject": "Neon: maszynownia",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_suwnice",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: suwnice",
+    "subject": "Neon: suwnice",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_ladowisko",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: lądowisko",
+    "subject": "Neon: lądowisko",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_maszt",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: maszt radiowy",
+    "subject": "Neon: maszt radiowy",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_rozdzielnia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: rozdzielnia",
+    "subject": "Neon: rozdzielnia",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
+  },
+  {
+    "id": "mis_sign_walcownia",
+    "category": "signs",
+    "width": 1024,
+    "height": 384,
+    "description": "Neon: walcownia",
+    "subject": "Neon: walcownia",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
   }
 ]
