@@ -3031,6 +3031,9 @@ export const tuning = {
     slackM: 0.01,
     // Bliżej niż ok. 7 cm kontroler Rapiera ciągnie postać za kinematyczną bryłą i wpycha ją w ościeże.
     clearM: 0.1,
+    /** Po tylu sekundach czekania linia cofa się przez `retreatS` i robi przejście. */
+    waitS: 1.5,
+    retreatS: 2,
     beatRangeM: 16,
   },
   /** Ekrany `voiceScreen` (run31): tempo wypisywania, postój gotowego zdania, przerwa i próg „mało zdrowia”. */

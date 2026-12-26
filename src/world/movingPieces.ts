@@ -22,6 +22,9 @@ export interface LineState {
   rate: number;
   /** Kurtyna bezpieczeństwa: ktoś stoi na drodze pełnej bryły. */
   waiting: boolean;
+  /** Jak długo linia już czeka i ile jeszcze będzie się cofać. */
+  waitS: number;
+  retreatS: number;
 }
 
 export interface MovingPiecesTuning {
@@ -31,6 +34,9 @@ export interface MovingPiecesTuning {
   slackM: number;
   /** Tyle przed postacią staje czoło bryły; ciaśniej kapsuła utknęłaby między nią a ościeżem. */
   clearM: number;
+  /** Linia, która czeka tak długo, cofa się przez `retreatS`: stojący między bryłami ma którędy wyjść. */
+  waitS: number;
+  retreatS: number;
 }
 
 type Quat = { x: number; y: number; z: number; w: number };
@@ -102,6 +108,8 @@ export class MovingPieces {
       rampS: 0,
       slackM: 0,
       clearM: 0,
+      waitS: Infinity,
+      retreatS: 0,
     },
     private readonly onBeat?: (
       cue: NonNullable<ShuttleDefinition['cue']>,
@@ -148,7 +156,14 @@ export class MovingPieces {
   private line(id = ''): LineState {
     let state = this.lines.get(id);
     if (!state) {
-      state = { timeS: 0, previousS: 0, rate: 1, waiting: false };
+      state = {
+        timeS: 0,
+        previousS: 0,
+        rate: 1,
+        waiting: false,
+        waitS: 0,
+        retreatS: 0,
+      };
       this.lines.set(id, state);
     }
     return state;
@@ -279,23 +294,36 @@ export class MovingPieces {
           ? Math.min(goal, state.rate + ramp)
           : Math.max(goal, state.rate - ramp);
       const next = state.timeS + dt * state.rate;
+      // Linia zatrzymana mechanizmem stoi, także w trakcie cofania.
+      if (goal === 0) state.retreatS = 0;
       const bodies =
-        state.rate > 0 && this.solids.some((s) => s.line === id)
+        (state.rate > 0 || state.retreatS > 0) &&
+        this.solids.some((s) => s.line === id)
           ? targets()
           : [];
       const { slackM, clearM } = this.tuning;
       state.waiting = this.blocked(id, state.timeS, next, bodies, clearM);
-      if (state.waiting) {
-        state.rate = Math.min(state.rate, ramp);
-        // Ktoś wpadł na czoło w tym samym kroku: bryła cofa się, aż go puści.
-        const back = state.timeS - dt;
-        if (
-          back >= 0 &&
-          this.blocked(id, back, state.timeS, bodies, -slackM) &&
-          !this.blocked(id, state.timeS, back, bodies, clearM)
-        )
-          state.timeS = back;
-      } else state.timeS = next;
+      state.waitS = Math.max(0, state.waitS + (state.waiting ? dt : -dt));
+      if (state.waiting && state.waitS >= this.tuning.waitS) {
+        state.waitS = 0;
+        state.retreatS = this.tuning.retreatS;
+      }
+      if (!state.waiting && state.retreatS <= 0) {
+        state.timeS = next;
+        continue;
+      }
+      state.rate = Math.min(state.rate, ramp);
+      const back = state.timeS - dt;
+      // Ktoś wpadł na czoło w tym samym kroku: bryła cofa się, aż go puści.
+      const pressed =
+        back >= 0 && this.blocked(id, back, state.timeS, bodies, -slackM);
+      if (
+        back >= 0 &&
+        (pressed || state.retreatS > 0) &&
+        !this.blocked(id, state.timeS, back, bodies, clearM)
+      )
+        state.timeS = back;
+      state.retreatS = Math.max(0, state.retreatS - dt);
     }
     for (const part of this.parts) {
       const state = this.lines.get(part.line)!;
