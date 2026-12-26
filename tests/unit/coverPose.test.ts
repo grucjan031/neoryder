@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { Box3, SkinnedMesh, Vector3 } from 'three';
+import { SkinnedMesh, Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { tuning } from '../../src/core/tuning';
@@ -21,16 +21,27 @@ async function load(name: string): Promise<Object3D> {
 }
 const y = (root: Object3D, name: string) =>
   root.getObjectByName(name)!.getWorldPosition(new Vector3()).y;
-function top(root: Object3D): number {
-  const box = new Box3();
+/** Najwyższy punkt głowy; anteny i plecaki nie mają hurtboxa, więc się nie liczą. */
+function headTop(root: Object3D): number {
+  let highest = -Infinity;
+  const point = new Vector3();
   root.updateMatrixWorld(true);
   root.traverse((node) => {
     if (!(node instanceof SkinnedMesh)) return;
     node.skeleton.update();
-    node.computeBoundingBox();
-    box.union(node.boundingBox!.clone().applyMatrix4(node.matrixWorld));
+    const { position, skinIndex, skinWeight } = node.geometry.attributes;
+    const head = node.skeleton.bones.findIndex((b) => b.name === 'DEF-head');
+    for (let i = 0; i < position!.count; i++) {
+      let weight = 0;
+      for (let k = 0; k < 4; k++)
+        if (skinIndex!.getComponent(i, k) === head)
+          weight += skinWeight!.getComponent(i, k);
+      if (weight <= 0.5) continue;
+      node.getVertexPosition(i, point).applyMatrix4(node.matrixWorld);
+      highest = Math.max(highest, point.y);
+    }
   });
-  return box.max.y;
+  return highest;
 }
 /** Te same warunki co w konstruktorze Strzelca: tylko oni dostają osłonę. */
 const models = [
@@ -61,14 +72,15 @@ describe('przysiad za osłoną zgadza się z obniżonymi hurtboxami', () => {
     const c = tuning.enemies.cover;
     const pose = CoverPose.of(root)!;
     expect(pose).not.toBeNull();
-    const standing = top(root);
+    const standing = headTop(root);
+    expect(standing).toBeGreaterThan(1);
     const foot = y(root, 'DEF-footL');
     const before = root.getObjectByName('DEF-hips')!.matrixWorld.clone();
     pose.apply(1, c);
     expect(y(root, 'DEF-footL')).toBeCloseTo(foot, 3);
     expect(y(root, 'DEF-footR')).toBeCloseTo(foot, 2);
     expect(y(root, 'DEF-shinL')).toBeGreaterThan(foot);
-    const ratio = top(root) / standing;
+    const ratio = headTop(root) / standing;
     expect(ratio).toBeGreaterThan(c.crouchHeight - 0.08);
     expect(ratio).toBeLessThan(c.crouchHeight + 0.05);
     pose.restore();
@@ -76,6 +88,6 @@ describe('przysiad za osłoną zgadza się z obniżonymi hurtboxami', () => {
     expect(root.getObjectByName('DEF-hips')!.matrixWorld.equals(before)).toBe(
       true,
     );
-    expect(top(root)).toBeCloseTo(standing, 5);
+    expect(headTop(root)).toBeCloseTo(standing, 5);
   });
 });
