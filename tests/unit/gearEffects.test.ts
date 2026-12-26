@@ -109,7 +109,7 @@ it('pokazuje znak i przecinek', () => {
   expect(gearSetInfo('ghost').two).toBe('Odnowienie uniku −8%');
   expect(
     describeGearTrigger(gearDefinitions.get('ghost_core')!.trigger!),
-  ).toContain('1,5 s');
+  ).toContain('1,5\u00a0s');
   expect(
     describeGearModifier({ stat: 'damageTaken', type: 'mult', value: 0.8 }),
   ).toContain('−20%');

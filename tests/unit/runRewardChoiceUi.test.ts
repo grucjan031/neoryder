@@ -90,3 +90,23 @@ it('błąd zapisu zostawia nakładkę i pozwala wybrać ponownie', async () => {
   );
   expect(claim).toHaveBeenCalledTimes(2);
 });
+
+it('karta ekwipunku pokazuje ikonę przedmiotu w kolorze poziomu i nazwę zestawu', () => {
+  handle = showRunRewardChoice({
+    cards: [
+      {
+        id: 'gear:fang_core',
+        kind: 'gear',
+        item: { defId: 'fang_core', rarity: 4, affixes: [] },
+      },
+    ],
+    claim: async () => {},
+  });
+  const card = document.querySelector<HTMLElement>('[data-kind=gear]')!;
+  expect(card.dataset.rarity).toBe('4');
+  expect(
+    card.querySelector('.reward-card__art > .gear-icon[data-rarity="4"]'),
+  ).not.toBeNull();
+  expect(card.querySelector('.reward-card__glyph')).toBeNull();
+  expect(card.textContent).toContain('Zestaw Kieł Kurogane');
+});
