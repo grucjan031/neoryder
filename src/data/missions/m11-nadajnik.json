@@ -343,7 +343,7 @@
     {
       "id": "naprawa",
       "trigger": "uplink:*:down",
-      "text": "Przytrzymaj [E] — napraw węzeł"
+      "text": "Przytrzymaj {power2}, żeby naprawić węzeł."
     }
   ],
   "rewards": { "firstClear": { "data": 105 } }

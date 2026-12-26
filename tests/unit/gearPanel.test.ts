@@ -52,7 +52,7 @@ function setup(
   return { manager, panel, save, $, all, press, tab, status };
 }
 
-describe('Zbrojownia', () => {
+describe('panel ekwipunku', () => {
   it('pusty schowek mówi, skąd biorą się przedmioty', () => {
     const { $, all } = setup();
     expect($('.gear__blank').textContent).toBe(text.stashEmpty);
@@ -144,6 +144,35 @@ describe('Zbrojownia', () => {
     await press('retry');
     await press('equip');
     expect(manager.runGear()).toHaveLength(0);
+  });
+
+  it('kliknięcie w trakcie zapisu czeka na jego koniec, a nie przepada', async () => {
+    let finish = () => {};
+    const save = vi.fn(
+      () => new Promise<void>((resolve) => (finish = () => resolve())),
+    );
+    const { manager, press, $ } = setup(
+      [
+        ['fang_core', 1],
+        ['ghost_lens', 1],
+      ],
+      save,
+    );
+    const [core, lens] = manager.gearItems();
+    await press(`item:${core!.uid}`);
+    await press('equip');
+    await press(`item:${lens!.uid}`);
+    await press('equip');
+    expect(manager.runGear()).toHaveLength(1);
+    finish();
+    await flush();
+    expect(manager.runGear()).toHaveLength(2);
+    expect(save).toHaveBeenCalledTimes(2);
+    finish();
+    await flush();
+    expect($('[role="status"]').textContent).toContain(
+      gearDefinitions.get('ghost_lens')!.name,
+    );
   });
 
   it('szanse w panelu zgadzają się z regułą łączenia', () => {

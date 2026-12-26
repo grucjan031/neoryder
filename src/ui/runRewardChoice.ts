@@ -15,6 +15,8 @@ import type { RewardCard, RewardCardKind } from '../core/metaTypes';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { moduleDefinitions } from '../progression/moduleSchema';
 import { legendaryDefinitions } from '../progression/legendarySchema';
+import gearText from '../data/ui/gear.pl.json';
+import { createGearIcon } from './gearIcon';
 import { createFragmentGlyph } from './klaser/fragmentGlyph';
 import { loadKlaserStateFromSave, openKlaser } from './klaser/klaser';
 import { WeaponPreview, canCreateWeaponPreview } from '../render/weaponPreview';
@@ -115,7 +117,7 @@ export function rewardCardView(card: RewardCard): RewardCardView {
         ].join(' · '),
         name: def.name,
         description: [
-          gearSetInfo(def.set).name,
+          format(gearText.item.set, { name: gearSetInfo(def.set).name }),
           main,
           ...(trigger ? [describeGearTrigger(trigger)] : []),
         ].join(' · '),
@@ -296,7 +298,11 @@ export function showRunRewardChoice(
     );
     const art = el('div', 'reward-card__art');
     if (view.fragment) art.append(createFragmentGlyph(view.fragment));
-    else if (view.preview && canCreateWeaponPreview()) {
+    else if (card.kind === 'gear') {
+      const { slot, set } = gearDefinition(card.item.defId);
+      button.dataset.rarity = String(card.item.rarity);
+      art.append(createGearIcon(slot, set, card.item.rarity));
+    } else if (view.preview && canCreateWeaponPreview()) {
       try {
         const canvas = el('canvas', 'reward-card__canvas');
         art.append(canvas);

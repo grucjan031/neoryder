@@ -27,7 +27,6 @@ const text = z
   .object({
     hub: z.object({
       stations: z.record(z.enum(HUB_STATION_IDS), stationText),
-      placeholder: z.string(),
       path: z.string(),
       close: z.string(),
       toArena: z.string(),
@@ -67,7 +66,7 @@ export interface HtmlHubScreensOptions {
   host?: HubPanelHost;
 }
 
-/** Nakładki stacji: panele z rejestru (talenty, warsztat, tablica misji) i zaślepki dla pozostałych (poligon). */
+/** Nakładki stacji: panele z rejestru; stacja bez panelu (poligon) pokazuje opis i przyciski. */
 export class HtmlHubScreens implements HubScreens {
   private readonly actionBar = createActionBar([]);
   private readonly screen: UiScreen<HTMLDivElement>;
@@ -187,7 +186,7 @@ export class HtmlHubScreens implements HubScreens {
     this.hosted = null;
   }
 
-  /** Stacja bez panelu: opis i lista trybów jako przyciski z podpisem (poligon) albo zaślepka. */
+  /** Stacja bez panelu: opis i lista trybów jako przyciski z podpisem (poligon). */
   private stub(
     station: HubStationId,
     description: string,
@@ -237,8 +236,6 @@ export class HtmlHubScreens implements HubScreens {
         'freeplay',
         freeplayText.description,
       );
-    } else {
-      inner.append(el('p', 'hub-screen__note', text.placeholder));
     }
     inner.append(list);
     panel.append(inner);

@@ -49,7 +49,7 @@
     "stunned": "Interrupts the enemy and prevents further attacks while active. Duration depends on the source.",
     "slowed": "Movement ×0.65 and 1 damage every 0.25 s while in syringe mist. Leave the cloud to clear it.",
     "bleeding": "Deals 1.5 damage every 0.5 s per stack, up to 5 stacks.",
-    "brittle": "A frozen target is brittle and takes 20% more damage.",
-    "sundered": "An enemy with a broken guard takes 25% more damage."
+    "brittle": "A brittle target takes 20% more damage from every source.",
+    "sundered": "An enemy with broken armour takes 25% more damage."
   }
 }

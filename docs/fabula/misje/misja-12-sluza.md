@@ -108,7 +108,7 @@ Gracz nie zna jeszcze skali zakupów Orbis Grid ani nazwy projektu „Chór” (
 **Wolan:** Chwileczkę... widzę po skoku ciśnienia na twoim odczycie, że przenieśli kolektor. Przebudowali tę sekcję już po moim odejściu.
 **Szron:** Gdzie teraz stoi?
 **Wolan:** Nie zgaduję — patrz na główną rurę w kolorze błękitu pod sufitem, idzie w prawo. Zawór musi być na końcu tej nitki, za drugą linią laserów.
-**Bajt:** Kurwa, zgadza się, złapałem krótkie echo przekaźnika po prawej! Dobry strzał, doktorze.
+**Bajt:** Kurwa, zgadza się, złapałem krótkie echo przekaźnika po prawej! Dobry strzał, pani doktor.
 
 **Za ostatnią grodzią (warstwa 6):**
 **Wolan:** Gródź zamknięta. Automaty nie przerzucą już blokady wstecz, jesteś w suchym łączniku pod zakładem.

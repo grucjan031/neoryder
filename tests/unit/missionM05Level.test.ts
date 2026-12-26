@@ -143,7 +143,9 @@ it('waliduje pięć sekcji, trzy odcinki czasu, eskortę, samotny pościg i cią
 });
 
 it('odrzuca start bez M04 i nie pozwala przejąć karty przed pokonaniem osłony', async () => {
-  await expect(setup(false)).rejects.toThrow('Misja jest zablokowana.');
+  await expect(setup(false)).rejects.toThrow(
+    'Ta misja jest jeszcze zablokowana',
+  );
   const { scene, commands } = await setup();
   commands.execute('god');
   expect(commands.execute('objective done exit')).toBe('Cel niedostępny.');

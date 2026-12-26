@@ -19,8 +19,11 @@ canvas {
   position: fixed;
   left: 20px;
   bottom: 12px;
+  margin: 0;
+  color: rgba(237, 247, 255, 0.75);
   pointer-events: none;
-  font-size: 12px;
+  font-size: 13px;
+  text-shadow: 0 1px 2px #000;
 }
 .scene-error {
   margin: 32px;

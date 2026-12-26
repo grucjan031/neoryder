@@ -340,7 +340,7 @@ it('RailPayload: brama zatrzymuje wagon mimo braku wrogów; po interakcji rusza,
 
 it('blokuje start bez M03, exit bez wagonu; zniszczenie usuwa próbę bez nagród', async () => {
   await expect(setup(createMemorySaveStore())).rejects.toThrow(
-    'Misja jest zablokowana.',
+    'Ta misja jest jeszcze zablokowana',
   );
   const { scene, commands, store, navigate, bus } = await setup();
   expect(scene.query('allies')).toEqual(

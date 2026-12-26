@@ -408,6 +408,9 @@ describe('Settings Z6', () => {
       document
         .querySelector<HTMLButtonElement>('#settings-tab-keyboard')!
         .click();
+      expect(
+        document.querySelector('[data-action="aim"]')?.textContent,
+      ).toMatch(/\S.* \(jak Blok\)$/);
       const slider = document.querySelector<HTMLInputElement>(
         'input[aria-label="Czułość myszy"]',
       )!;

@@ -117,7 +117,9 @@ it('M08 wymaga M07, ma pięć sekcji, trzy grupy 3+3+4 i Szrona od startu', () =
 });
 
 it('brak M07 blokuje misję; śluza wymaga pokonania osłony, exit wszystkich grup i obrony', async () => {
-  await expect(setup(false)).rejects.toThrow('Misja jest zablokowana.');
+  await expect(setup(false)).rejects.toThrow(
+    'Ta misja jest jeszcze zablokowana',
+  );
   const { scene, commands } = await setup();
   commands.execute('god');
   expect(commands.execute('objective done sluza-a')).toBe('Cel niedostępny.');

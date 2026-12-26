@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import hideoutData from '../../src/data/hub/hideout.json';
 import { afterEach, expect, it } from 'vitest';
-import { HubMap } from '../../src/ui/hubMap';
+import { HubMap, wrapCaption } from '../../src/ui/hubMap';
 import { loadHubLayout } from '../../src/world/hubSchema';
 
 const layout = loadHubLayout(hideoutData);
@@ -50,4 +50,46 @@ it('Esc zamyka plan, a dispose usuwa nakładkę', () => {
   expect(map.isOpen).toBe(false);
   map.dispose();
   expect(document.querySelector('.hub-map')).toBeNull();
+});
+
+it('żaden podpis stacji nie zasłania innego podpisu ani znacznika', () => {
+  const map = new HubMap(layout, document.body);
+  map.toggle();
+  const num = (el: Element, key: string) => Number(el.getAttribute(key));
+  const stations = [...document.querySelectorAll('.hub-map__station')].map(
+    (g) => {
+      const pad = g.querySelector('rect')!;
+      const mark = g.querySelector('circle')!;
+      return {
+        id: g.getAttribute('data-station'),
+        x0: num(pad, 'x'),
+        y0: num(pad, 'y'),
+        x1: num(pad, 'x') + num(pad, 'width'),
+        y1: num(pad, 'y') + num(pad, 'height'),
+        cx: num(mark, 'cx'),
+        cy: num(mark, 'cy'),
+      };
+    },
+  );
+  const hits: string[] = [];
+  for (const a of stations)
+    for (const b of stations) {
+      if (a === b) continue;
+      if (a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0)
+        hits.push(`${a.id} na ${b.id}`);
+      if (b.cx > a.x0 && b.cx < a.x1 && b.cy > a.y0 && b.cy < a.y1)
+        hits.push(`${a.id} na znaczniku ${b.id}`);
+    }
+  expect(hits).toEqual([]);
+  map.dispose();
+});
+
+it('podpis strefy łamie się na słowa, a długie słowo maleje', () => {
+  expect(wrapCaption('Bar Ostatni Kurs', 18).lines).toEqual([
+    'Bar Ostatni',
+    'Kurs',
+  ]);
+  const long = wrapCaption('Serwerownia', 12);
+  expect(long.lines).toEqual(['Serwerownia']);
+  expect(long.font).toBeLessThan(2);
 });

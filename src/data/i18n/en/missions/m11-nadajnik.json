@@ -2,7 +2,7 @@
   "hints": [
     {
       "id": "naprawa",
-      "text": "Hold [E] to repair the node."
+      "text": "Hold {power2} to repair the node."
     }
   ],
   "title": "The Transmitter",

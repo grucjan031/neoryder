@@ -196,7 +196,7 @@ it('przerwanie transferu cofa do 0 lub 50%, zachowuje nośnik; stare misje tylko
 
 it('blokuje misję bez wymagania i nie pozwala zniszczyć rdzenia przed transferem', async () => {
   await expect(setup(createMemorySaveStore())).rejects.toThrow(
-    'Misja jest zablokowana.',
+    'Ta misja jest jeszcze zablokowana',
   );
   const { scene, commands } = await setup();
   commands.execute('god');

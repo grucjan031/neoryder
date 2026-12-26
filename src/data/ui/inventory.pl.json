@@ -16,6 +16,7 @@
   "powerLevel": "Poziom {n}",
   "powerStats": "Koszt: {cost} energii. Odnowienie: {cooldown} s.",
   "weapons": "Broń i moduły",
+  "gear": "Przedmioty",
   "noModules": "bez modułów",
   "blade": "Ostrze",
   "close": "Wróć do gry",

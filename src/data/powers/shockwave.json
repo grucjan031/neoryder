@@ -1,7 +1,7 @@
 {
   "id": "shockwave",
   "name": "Fala uderzeniowa",
-  "summary": "Pierścień wokół Ciebie odrzuca wszystkich, którzy podeszli za blisko.",
+  "summary": "Pierścień wokół ciebie odrzuca wszystkich, którzy podeszli za blisko.",
   "icon": "powers/shockwave",
   "kind": "cone",
   "cost": 40,

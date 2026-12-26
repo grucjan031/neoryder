@@ -106,10 +106,18 @@ export function bindKeyboardNavigation(doc: Document): () => void {
     if (
       event.key !== 'Tab' &&
       active?.matches(
-        'input, textarea, select, [role="tab"], [role="option"], [data-pad-adjust]',
+        'input, textarea, select, [role="option"], [data-pad-adjust]',
       )
     )
       return;
+    // Zakładki biorą strzałki wzdłuż swojej listy; w poprzek niej fokus idzie dalej, do treści.
+    const tablist = active?.matches('[role="tab"]')
+      ? active.closest('[role="tablist"]')
+      : null;
+    if (tablist && event.key !== 'Tab') {
+      const vertical = tablist.getAttribute('aria-orientation') === 'vertical';
+      if (vertical === ['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    }
     const nodes = navigationCandidates(root).filter(
       (node) => node.tabIndex >= 0,
     );

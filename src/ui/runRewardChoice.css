@@ -37,6 +37,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-4);
 }
+.reward-choice__grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 22rem);
+  justify-content: center;
+}
 .reward-choice__status {
   min-height: 1.5em;
   margin: 0;
@@ -77,6 +81,29 @@
 .reward-card--module {
   --card-accent: var(--c-success);
   --card-line: var(--c-success-line);
+}
+.reward-card--gear[data-rarity='1'] {
+  --card-accent: var(--c-rarity-common);
+  --card-line: color-mix(in srgb, var(--c-rarity-common) 45%, transparent);
+}
+.reward-card--gear[data-rarity='2'] {
+  --card-accent: var(--c-rarity-rare);
+  --card-line: color-mix(in srgb, var(--c-rarity-rare) 45%, transparent);
+}
+.reward-card--gear[data-rarity='3'] {
+  --card-accent: var(--c-rarity-epic);
+  --card-line: color-mix(in srgb, var(--c-rarity-epic) 45%, transparent);
+}
+.reward-card--gear[data-rarity='4'] {
+  --card-accent: var(--c-rarity-legendary);
+  --card-line: color-mix(in srgb, var(--c-rarity-legendary) 45%, transparent);
+}
+.reward-card--gear[data-rarity='5'] {
+  --card-accent: var(--c-warm);
+  --card-line: color-mix(in srgb, var(--c-warm) 45%, transparent);
+}
+.reward-card__art > .gear-icon {
+  height: 6.5rem;
 }
 .reward-card:hover:not(:disabled),
 .reward-card:focus-visible {

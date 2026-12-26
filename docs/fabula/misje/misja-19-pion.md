@@ -101,7 +101,7 @@ Ida schodzi razem z Kurierem w okolice dolnej hali fundamentów w Hutach. Choć 
 **Mira:** Kurwa, hamulec mechaniczny nie trzyma, czujniki poszły na zero! Trzymaj się czegoś!
 *(Platforma szarpie w dół o kilka metrów, po czym gwałtownie zwalnia i staje w miejscu. Z czarnej głębi szybu pod kratownicą rozlewa się jasna, magentowa poświata.)*
 **Tymon:** Co to, kurwa, za światło pod spodem...?
-**Ida:** *(głos napięty, ale równy)* Mam hamulec. Trzymam go od dołu.
+**Ida:** [Głos napięty, ale równy.] Mam hamulec. Trzymam go od dołu.
 **Wolan:** Ida, to za duża masa na jeden kanał, puścisz w końcu!
 **Ida:** Nie puszczę. Kurier, nie patrz w dół i czyść górę. Winda jedzie dalej, tylko wolniej.
 **Szron:** Dotarło? Nie marnuj jej czasu, Kurier. Jeszcze jedna fala i jesteś na progu Korony.
@@ -114,7 +114,7 @@ Ida schodzi razem z Kurierem w okolice dolnej hali fundamentów w Hutach. Choć 
 ### Po misji (kryjówka)
 
 **Wolan:** Moduł dysonansu jest gotowy. Zgrałam go na wytrzymały nośnik, który wepniesz prosto w konsolę węzła Chóru, kiedy Bajt otworzy kanał.
-**Ida:** *(siedzi przy brzegu suchego peronu, oddycha ciężko, dłonie ma owinięte mokrym bandażem)* Winda stoi na górnych ryglach. Nie spadnie.
+**Ida:** [Oddycha ciężko, dłonie ma owinięte mokrym bandażem.] Winda stoi na górnych ryglach. Nie spadnie.
 **Mira:** Dzięki za to tam na dole. Bez ciebie rozbiłoby platformę o fundament.
 **Ida:** Szyb był prosty. Trzeba było tylko złapać stal, zanim nabrała prędkości.
 **Tymon:** Na ile starczy nam jeszcze czasu w przychodniach na dole?

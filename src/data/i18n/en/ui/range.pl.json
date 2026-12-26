@@ -10,12 +10,12 @@
   "head": "Headshots",
   "ttk": "Time to kill",
   "build": "Loadout",
-  "terminal": "E · Release enemy",
+  "terminal": "{power2} · Release enemy",
   "reset": "Reset",
   "command": "range spawn <id> / clear / reset",
   "enemies": {
     "gunner": "Gunner",
-    "helixGuard": "Helix guard",
+    "helixGuard": "Helixa guard",
     "shielder": "Shield bearer",
     "orbisStrikeLead": "Orbis commander"
   }

@@ -1,16 +1,10 @@
 {
   "tabs": {
-    "label": "Zbrojownia",
-    "stash": "Ekwipunek",
+    "label": "Ekwipunek",
+    "stash": "Przedmioty",
     "merge": "Łączenie"
   },
-  "rarities": [
-    "Pospolity",
-    "Rzadki",
-    "Epicki",
-    "Legendarny",
-    "Mityczny"
-  ],
+  "rarities": ["Pospolity", "Rzadki", "Epicki", "Legendarny", "Mityczny"],
   "slots": {
     "core": "Rdzeń",
     "weave": "Splot",
@@ -19,7 +13,7 @@
   },
   "slotHints": {
     "core": "moc i energia",
-    "weave": "wytrzymałość",
+    "weave": "obrona",
     "servo": "ruch",
     "lens": "celność i tempo"
   },
@@ -95,7 +89,7 @@
     "slotOdds": "Slot",
     "setOdds": "Zestaw",
     "percent": "{n}%",
-    "hint": "Slot i zestaw wyniku losują się osobno, według składników. Pięć części jednego slotu i zestawu daje pewny wynik.",
+    "hint": "Slot i zestaw wyniku losują się osobno, według składników. Komplet składników z jednego slotu i zestawu daje pewny wynik.",
     "hintShort": "Dołóż jeszcze {n}, żeby zobaczyć szanse.",
     "none": "Brak wolnych przedmiotów tej rzadkości. Założone i zablokowane nie biorą udziału w łączeniu.",
     "tooFew": "Za mało przedmiotów. Potrzeba {n}.",
