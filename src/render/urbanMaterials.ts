@@ -286,6 +286,11 @@ const overhaulTextures = [
   'run33_parade',
   'run33_confetti',
   'run33_garden',
+  'run33_ceil_lamele',
+  'run33_ceil_fale',
+  'run33_ceil_kasetony',
+  'run33_ceil_ruszt',
+  'run33_marmur',
 ] as const;
 const overhaulKinds = [
   ...overhaulTextures,
@@ -353,6 +358,7 @@ const overhaulKinds = [
   'run33_porcelain',
   'run33_night',
   'run33_sand',
+  'run33_linka',
   'run33_moss',
   'run33_walnut',
 ] as const;

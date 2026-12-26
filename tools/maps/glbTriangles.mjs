@@ -35,8 +35,17 @@ function accessor(doc, bin, index, width) {
 
 /** Trójkąty GLB w układzie modelu, bez tekstur (działa w Node). Zwraca `[ax, ay, az, bx, …]`. */
 export function glbTriangles(model, { soft = false } = {}) {
-  const { doc, bin } = chunks(readFileSync(`${MODEL_DIR}${model}.glb`));
   const out = [];
+  for (const part of glbParts(model))
+    if (soft || !SOFT_MATERIALS.test(part.material))
+      for (const v of part.triangles) out.push(v);
+  return new Float32Array(out);
+}
+
+/** Te same trójkąty osobno dla każdego materiału: `[{ material, doubleSided, triangles }]`. */
+export function glbParts(model) {
+  const { doc, bin } = chunks(readFileSync(`${MODEL_DIR}${model}.glb`));
+  const parts = new Map();
   const v = new Vector3();
   const visit = (index, parent) => {
     const node = doc.nodes[index];
@@ -50,8 +59,11 @@ export function glbTriangles(model, { soft = false } = {}) {
     const world = parent.clone().multiply(local);
     for (const p of doc.meshes?.[node.mesh]?.primitives ?? []) {
       if ((p.mode ?? 4) !== 4) continue;
-      const material = doc.materials?.[p.material]?.name ?? '';
-      if (!soft && SOFT_MATERIALS.test(material)) continue;
+      const { name: material = '', doubleSided = false } =
+        doc.materials?.[p.material] ?? {};
+      if (!parts.has(material))
+        parts.set(material, { material, doubleSided, triangles: [] });
+      const out = parts.get(material).triangles;
       const position = accessor(doc, bin, p.attributes.POSITION, 3);
       const order =
         p.indices === undefined
@@ -66,5 +78,5 @@ export function glbTriangles(model, { soft = false } = {}) {
   };
   for (const root of doc.scenes[doc.scene ?? 0].nodes)
     visit(root, new Matrix4());
-  return new Float32Array(out);
+  return [...parts.values()];
 }

@@ -54,11 +54,11 @@ function wall(k, [axis, at, a, b, h, material]) {
       axis === 'x' ? box(k, c, y, at, w, hh, d, m, still) : box(k, at, y, c, d, hh, w, m, still);
     const mid = (o.y0 + o.y1) / 2, tall = o.y1 - o.y0;
     for (const s of [-1, 1]) {
-      place(o.c + s * (o.w / 2 + 0.05), mid, 0.1, tall, 0.62, 'bio_frame');
+      place(o.c + s * (o.w / 2 + 0.044), mid, 0.1, tall, 0.62, 'bio_frame');
       place(o.c + s * (o.w / 2 - 0.006), mid, 0.02, tall, 0.05, o.y0 ? 'light_white' : 'neon_green');
     }
-    place(o.c, o.y1 + 0.06, o.w + 0.2, 0.14, 0.62, 'bio_frame');
-    if (o.y0) place(o.c, o.y0 - 0.04, o.w + 0.2, 0.08, 0.62, 'bio_frame');
+    place(o.c, o.y1 + 0.054, o.w + 0.2, 0.14, 0.62, 'bio_frame');
+    if (o.y0) place(o.c, o.y0 - 0.034, o.w + 0.2, 0.08, 0.62, 'bio_frame');
   }
 }
 /** Okładziny: moduły 3 m (`run25_wall_*`) na podkładzie z płyt albo żywego mchu. */

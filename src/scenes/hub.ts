@@ -1,3 +1,4 @@
+import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers } from '../world/bulletBlockers';
 import {
   CylinderGeometry,
@@ -1246,20 +1247,24 @@ export class HubScene implements Scene {
     const solids = this.layout.blocks.concat(
       this.layout.campaignFurniture ?? [],
     );
+    const seams = separateSeams(solids);
     await Promise.all(
       solids.map(
-        async ({
-          size,
-          position,
-          model,
-          material,
-          interactive,
-          yaw,
-          shape,
-          rotation,
-          ceiling,
-          visible,
-        }) => {
+        async (
+          {
+            size,
+            position,
+            model,
+            material,
+            interactive,
+            yaw,
+            shape,
+            rotation,
+            ceiling,
+            visible,
+          },
+          index,
+        ) => {
           const quaternion = blockQuaternion(rotation);
           const collider = this.world.createCollider(
             blockCollider(
@@ -1331,8 +1336,7 @@ export class HubScene implements Scene {
           }
           await addBlockVisual(
             {
-              size,
-              position,
+              ...(seams.get(index) ?? { size, position }),
               model,
               rotation: quaternion,
               modelYaw: yaw,

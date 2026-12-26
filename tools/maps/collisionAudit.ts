@@ -47,7 +47,7 @@ const BODY_GAP_M = 0.35;
 const STRETCHED = new Set(['pillar', 'cover_low', 'wall_segment']);
 const SMALL = new Set(['crate', 'crate_small']);
 
-/** `room` i `scene` z `openRoom` (playerProbe.ts). */
+/** `room` i `scene` z `openRoom` (openRoom.ts). */
 export function auditCollisions(
   { room, scene }: { room: RoomDefinition; scene: unknown },
   {

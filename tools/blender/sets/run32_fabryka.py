@@ -206,6 +206,88 @@ def cleanmod(kind):
             monitor(r, "m%d" % rng.randint(0, 7), .95, 2.5, .07, .66, .41)
             box(r, "klawisze", .95, 2.0, .09, .6, .24, .05, COAL, .01)
             label(r, "keys", .95, 2.0, .118, .5, .2)
+        elif kind == "rinse":
+            # Stanowisko płukania: umywalka z czujnikiem, prysznic do oczu, węże na bębnach.
+            box(r, "panel", 0, 2.2, .04, 2.74, 1.94, .06, MINT, .05)
+            box(r, "dolny", 0, .62, .04, 2.7, .66, .06, CREAM, .04)
+            box(r, "niecka", -.62, 1.36, .18, 1.2, .2, .26, SILVER, .05)
+            box(r, "odplyw", -.62, 1.462, .18, 1.0, .006, .17, NAVY)
+            for x in (-.95, -.3):
+                wire(r, [(x, 1.75, .07), (x, 1.88, .1), (x, 1.9, .2), (x, 1.78, .24)], .025, SILVER, 7)
+            rod(r, "syfon", (-.62, 1.28, .16), (-.62, .2, .16), .04, SILVER, 8)
+            for x in (-.16, .16):
+                rod(r, "oczomyjka", (.85+x, 1.62, .2), (.85+x, 1.7, .2), .07, HONEY, 10)
+            rod(r, "trzon", (.69, 1.62, .2), (1.01, 1.62, .2), .022, SILVER, 6)
+            rod(r, "trzon", (.85, 1.62, .2), (.85, 1.62, .06), .03, SILVER, 6)
+            for x, c in ((-.8, COBALT), (.1, LILAC)):
+                rod(r, "beben", (x, 2.62, .07), (x, 2.62, .2), .27, c, 18)
+                rod(r, "piasta", (x, 2.62, .2), (x, 2.62, .23), .09, SILVER, 10)
+                wire(r, ringpts(x, 2.62, .215, .19, "z", 16), .022, HONEY, 6)
+                wire(r, [(x+.19, 2.6, .215), (x+.24, 2.3, .2), (x+.2, 2.12, .2)], .022, HONEY, 6)
+            label(r, "acid", .95, 2.6, .075, .6, .3)
+        elif kind == "lockers":
+            # Wieszak kombinezonów: trzy skafandry z kapturami, kosz na ochraniacze.
+            box(r, "plecy", 0, 2.2, .035, 2.74, 1.94, .05, CREAM, .05)
+            box(r, "dolny", 0, .62, .1, 2.7, .66, .18, COBALT, .04)
+            for i in range(4):
+                box(r, "schowek", -1.0+i*.667, .62, .195, .58, .5, .02, (CREAM, HONEY, CREAM, LILAC)[i], .02)
+                rod(r, "galka", (-.82+i*.667, .66, .2), (-.82+i*.667, .66, .235), .03, COAL, 8)
+            rod(r, "drazek", (-1.3, 3.02, .17), (1.3, 3.02, .17), .024, SILVER, 7)
+            for i, c in enumerate((CREAM, MINT, CREAM, LILAC)):
+                x = -1.0+i*.62
+                wire(r, [(x, 3.02, .17), (x, 2.93, .17), (x-.17, 2.82, .17), (x+.17, 2.82, .17), (x, 2.93, .17)], .011, COAL, 5)
+                form(r, "skafander", x, .16, [(1.3, .16, .06, 0), (1.5, .17, .07, 0), (2.1, .17, .075, 0), (2.55, .21, .08, 0), (2.8, .2, .07, 0), (2.88, .07, .05, 0)], c, 12)
+                for k in SIDES:
+                    form(r, "rekaw", x+k*.225, .16, [(1.95, .045, .04, 0), (2.4, .055, .05, 0), (2.76, .06, .05, 0)], c, 8)
+                rod(r, "zamek", (x, 1.5, .236), (x, 2.7, .236), .008, COAL, 4)
+                rod(r, "szybka", (x, 2.62, .23), (x, 2.62, .248), .05, HONEY, 10)
+            box(r, "swiatlo2", 0, 3.12, .1, 2.4, .03, .04, WHITE)
+        elif kind == "wafers":
+            # Ściana chwały: płytki krzemowe w ramach, każda z inną wadą.
+            box(r, "tafla", 0, 2.2, .035, 2.74, 1.94, .05, NAVY, .04)
+            box(r, "dolny", 0, .62, .04, 2.7, .66, .06, CREAM, .04)
+            for x in (-1.15, 0, 1.15):
+                box(r, "zebro", x, .62, .08, .06, .6, .04, HONEY)
+            tones = (LILAC, HONEY, MINT, COBALT, SILVER, HONEY, LILAC, MINT)
+            for i in range(8):
+                x, y = -1.02+(i % 4)*.68, 2.64-(i//4)*.86
+                rod(r, "ramka", (x, y, .06), (x, y, .085), .3, SILVER, 24)
+                rod(r, "plytka", (x, y, .085), (x, y, .1), .27, tones[i], 24)
+                for k in range(-2, 3):
+                    w = 2*(.25**2-(k*.09)**2)**.5
+                    box(r, "siatka", x+k*.09, y, .102, .008, w, .004, COAL)
+                    box(r, "siatka", x, y+k*.09, .102, w, .008, .004, COAL)
+                box(r, "podpis", x, y-.37, .07, .34, .07, .015, CREAM)
+            box(r, "swiatlo2", 0, 3.09, .12, 2.5, .03, .05, WHITE)
+        elif kind == "ducts":
+            # Laminarny nawiew: pionowe kanały z klapami i filtr przy podłodze.
+            box(r, "plecy", 0, 2.2, .03, 2.74, 1.94, .05, CREAM, .03)
+            for i, x in enumerate((-.92, 0, .92)):
+                box(r, "kanal", x, 2.32, .15, .62, 2.0, .22, SILVER, .03)
+                for y in (1.42, 2.1, 2.8):
+                    box(r, "kolnierz", x, y, .15, .68, .06, .26, COBALT, .01)
+                box(r, "okno", x, 2.45, .262, .3, .42, .01, NAVY, .01)
+                for k in range(3):
+                    box(r, "klapka", x, 2.32+k*.13, .272, .28, .035, .02, (MINT, HONEY, LILAC)[i])
+                rod(r, "silownik", (x+.2, 1.76, .26), (x+.2, 1.95, .26), .035, HONEY, 8)
+            box(r, "filtr", 0, .64, .09, 2.7, .72, .16, NAVY, .03)
+            for i in range(20):
+                box(r, "faldka", -1.24+i*.1305, .64, .175, .05, .58, .02, CREAM)
+        elif kind == "pass":
+            # Śluza podawcza: dwoje drzwiczek, lampki stanu, wózek na szynie.
+            box(r, "panel", 0, 2.2, .04, 2.74, 1.94, .06, CREAM, .05)
+            box(r, "dolny", 0, .62, .04, 2.7, .66, .06, LILAC, .04)
+            box(r, "rama", -.3, 2.1, .13, 1.7, 1.2, .2, SILVER, .05)
+            for x, c in ((-.7, GREEN), (.1, AMBER)):
+                box(r, "wneka", x, 2.1, .225, .68, .96, .02, NAVY, .02)
+                box(r, "drzwi", x, 2.1, .24, .6, .86, .02, GLASS)
+                box(r, "pudlo", x, 1.82, .236, .4, .24, .02, HONEY)
+                rod(r, "uchwyt", (x+.24, 1.95, .27), (x+.24, 2.25, .27), .018, COAL, 6)
+                rod(r, "lampka", (x, 2.82, .07), (x, 2.82, .13), .055, c, 10)
+            rod(r, "szyna", (-1.3, 1.36, .16), (1.3, 1.36, .16), .03, HONEY, 7)
+            monitor(r, "m%d" % rng.randint(0, 7), 1.02, 2.62, .07, .5, .31)
+            for i in range(4):
+                box(r, "przycisk", .86+(i % 2)*.3, 2.1-(i//2)*.28, .08, .2, .18, .04, (MINT, HONEY, LILAC, COBALT)[i], .02)
         else:
             # Interkom, tablica i poręcz.
             box(r, "panel", 0, 2.2, .04, 2.74, 1.94, .06, CREAM, .05)
@@ -219,7 +301,7 @@ def cleanmod(kind):
     return build
 
 
-for _k in ("hatch", "glove", "gauge", "screen", "plain", "cabinet"):
+for _k in ("hatch", "glove", "gauge", "screen", "plain", "cabinet", "rinse", "lockers", "wafers", "ducts", "pass"):
     named("run32_wall_"+_k, 5000, (.4, .1, 1), cleanmod(_k))
 
 
@@ -270,6 +352,33 @@ def dirtymod(kind):
                 rod(r, "slupek", (k*.8, 1.12, .32), (k*.8, 2.88, .32), .018, SILVER, 5)
             for i, c in enumerate((MINT, HONEY)):
                 form(r, "tasiemka", -.4+i*.8, .4, [(1.5, .03, .006, .1), (1.78, .03, .006, .02), (1.96, .03, .006, 0)], c, 6)
+        elif kind == "hoses":
+            # Zwoje węży na hakach, kaseta z gaśnicą i zjazd rury.
+            for x, c in ((-1.0, HONEY), (-.15, COBALT)):
+                box(r, "hak", x, 2.42, .1, .12, .12, .2, COAL)
+                for k in range(3):
+                    wire(r, [(x+(.34-.03*k)*cos(tau*q/18), 2.06+(.42-.03*k)*sin(tau*q/18), .1+.055*k) for q in range(19)], .034, c, 7)
+                wire(r, [(x+.2, 1.72, .2), (x+.26, 1.3, .22), (x+.1, 1.0, .2)], .034, c, 7)
+                rod(r, "koncowka", (x+.1, 1.0, .2), (x+.04, .84, .2), .05, SILVER, 8)
+            box(r, "kaseta", .95, 1.6, .14, .78, 1.2, .26, CREAM, .02)
+            box(r, "szyba", .95, 1.6, .275, .62, 1.0, .01, NAVY)
+            rod(r, "gasnica", (.95, 1.2, .25), (.95, 1.8, .25), .12, HONEY, 12)
+            rod(r, "glowica", (.95, 1.8, .25), (.95, 1.92, .25), .05, COAL, 8)
+            wire(r, [(.95, 1.9, .25), (1.13, 1.8, .27), (1.13, 1.4, .27)], .018, COAL, 5)
+            rod(r, "rura", (-1.5, 3.08, .16), (1.5, 3.08, .16), .09, SILVER, 10)
+            label(r, "acid", .95, 2.5, .012, .6, .3)
+        elif kind == "boards":
+            # Naprawy: blachy różnej wielkości, taśma, kratka rewizyjna i skrobana kartka.
+            for x, y, w, h, c, q in ((-.92, 1.5, .9, 1.4, SILVER, .02), (-.1, 2.2, .94, 1.2, MINT, .035), (.95, 1.35, .86, 1.1, HONEY, .028), (.1, .95, .8, .7, COBALT, .03)):
+                box(r, "blacha", x, y, q+.01, w, h, .03, c, .008)
+                for i in SIDES:
+                    for j in SIDES:
+                        rod(r, "nit", (x+i*(w/2-.06), y+j*(h/2-.06), q+.02), (x+i*(w/2-.06), y+j*(h/2-.06), q+.04), .022, COAL, 7)
+            box(r, "krata", .98, 2.5, .05, .7, .6, .08, COAL, .01)
+            for i in range(6):
+                box(r, "listwa", .98, 2.28+i*.09, .1, .6, .03, .02, SILVER)
+            wire(r, [(-1.4, 3.1, .1), (-.6, 2.95, .1), (.2, 3.08, .1), (.98, 2.8, .1)], .03, HONEY, 6)
+            label(r, "note_b", -.1, 2.3, .055, .42, .42)
         else:
             for y in (.7, 1.35, 2.0):
                 box(r, "polka", 0, y, .24, 2.6, .05, .44, SILVER, .006)
@@ -290,7 +399,7 @@ def dirtymod(kind):
     return build
 
 
-for _k in ("pipes", "fusebox", "vent", "shelf", "plain"):
+for _k in ("pipes", "fusebox", "vent", "shelf", "plain", "hoses", "boards"):
     named("run32_wall_dirty_"+_k, 5000, (.4, .1, 1), dirtymod(_k))
 
 

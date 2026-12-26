@@ -23,6 +23,7 @@ import {
   TetrahedronGeometry,
 } from 'three';
 import type { Camera } from 'three';
+import type { Vec3 } from '../core/math';
 import { tuning as defaultTuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
 import { getMaterial } from '../render/materials';
@@ -159,6 +160,7 @@ export class DebrisRenderer {
   private readonly ringGeometry = new RingGeometry(0.82, 1, 40);
   private readonly starMap = starTexture();
   private camera: Camera | null = null;
+  private eye?: Readonly<Vec3>;
   /**
    * Rozgrzewka programów: w pierwszych klatkach rysujemy niewidoczne (krycie 0) błyski
    * i jedną zerową instancję żaru, żeby kompilacja shaderów nie przypadła na pierwsze zabicie.
@@ -324,7 +326,10 @@ export class DebrisRenderer {
     return { rim, core, ring, star };
   }
 
-  render(alpha = 1): void {
+  /** `eye`: położenie kamery; bez niego odłamki i błyski mają stały rozmiar i krycie. */
+  render(alpha = 1, eye?: Readonly<Vec3>): void {
+    const { debrisMaxAngle } = this.tuning.vfx;
+    this.eye = eye;
     let count = 0;
     let envCount = 0;
     const heat = this.heat.array as Float32Array;
@@ -333,6 +338,14 @@ export class DebrisRenderer {
       this.transform.position.set(pos.x, pos.y, pos.z);
       this.transform.quaternion.set(quat.x, quat.y, quat.z, quat.w);
       this.transform.scale.set(scale.x, scale.y, scale.z);
+      if (eye) {
+        const largest = Math.max(scale.x, scale.y, scale.z);
+        const limit =
+          debrisMaxAngle *
+          Math.hypot(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z);
+        if (largest > limit)
+          this.transform.scale.multiplyScalar(limit / largest);
+      }
       this.transform.updateMatrix();
       if (tint >= 1.5) {
         envHeat[envCount * 2] = age;
@@ -410,8 +423,18 @@ export class DebrisRenderer {
   ): void {
     const v = this.tuning.vfx;
     const k = Math.min(1, age / Math.max(1e-3, flash.life));
-    const fade = 1 - k;
     const { origin } = flash;
+    const near = this.eye
+      ? Math.min(
+          1,
+          Math.hypot(
+            origin.x - this.eye.x,
+            origin.y - this.eye.y,
+            origin.z - this.eye.z,
+          ) / v.killFlashNearM,
+        )
+      : 1;
+    const fade = (1 - k) * near;
     const hot = flash.tint > 0.5 ? POWER_HOT : ENEMY_HOT;
     // Sylwetka: obrys bryły rozjaśniony na biało, gaśnie do barwy wroga.
     const rimMaterial = view.rim.material;
@@ -457,7 +480,7 @@ export class DebrisRenderer {
     view.core.scale.setScalar(
       v.killFlashCoreM * (0.45 + 0.55 * Math.sqrt(coreK)),
     );
-    view.core.material.opacity = (1 - coreK) ** 1.5;
+    view.core.material.opacity = (1 - coreK) ** 1.5 * near * near;
     view.core.material.color.copy(WHITE_HOT).lerp(hot, coreK);
     view.ring.visible = true;
     view.ring.position.set(origin.x, origin.y, origin.z);

@@ -1,6 +1,7 @@
 // Generator poziomu M03 „List przewozowy”. Uruchom z katalogu repo:
 //   node <ten plik>
 import { writeFileSync, readFileSync } from 'node:fs';
+import { envelope } from './_envelope.mjs';
 
 const r = (n) => Math.round(n * 1000) / 1000;
 const v = (x, y = 0, z = 0) => ({ x: r(x), y: r(y), z: r(z) });
@@ -428,8 +429,9 @@ for (const [x0, x1, yaw, px] of [
   // Rama i nadproże wrót.
   const out = yaw < 0 ? x0 - 0.7 : x0;
   box(out, out + 1.7, 4.5, 10, -3, 3, 'corrugated');
-  box(out, out + 1.7, 0, 4.5, -3.5, -3, 'metal');
-  box(out, out + 1.7, 0, 4.5, 3, 3.5, 'metal');
+  // Słupki 3 mm w głąb otworu: ich lica nie dzielą płaszczyzny z krawędzią paneli.
+  box(out, out + 1.7, 0, 4.5, -3.5, -2.997, 'metal');
+  box(out, out + 1.7, 0, 4.5, 2.997, 3.5, 'metal');
   box(x0, x1, 10, 13.3, -16, 16, 'corrugated');
 }
 for (const side of [-1, 1]) {
@@ -778,6 +780,24 @@ for (const [id, x, after] of [
     ...(after ? { after } : {}),
   });
 
+// Nad portalem kanału nie da się wejść na jego dach, skąd nie ma powrotu.
+hidden(27.8, 28.2, 5.5, 16, -4, 4);
+// Ze stosów kontenerów nie da się zeskoczyć do kanału ani za plac.
+level.blocks.push(
+  ...envelope(
+    [
+      [0, 28, -4, 4],
+      [28, 84, -14, 14],
+      [84, 132, -12, 12],
+      [132, 176, -15, 15],
+      [HX0, HX1, -16, 16],
+      [HX1, 262, -10, 10],
+      [BX - 1.8, BX + 1.8, -12, -10],
+      [BX - 15, BX + 15, BZ - 3.8, -12],
+    ].map(([x0, x1, z0, z1]) => ({ x0, x1, z0, z1 })),
+    { from: 3, to: 16 },
+  ),
+);
 writeFileSync(
   'src/data/levels/m03-list-przewozowy.json',
   JSON.stringify(level, null, 2) + '\n',
