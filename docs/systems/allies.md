@@ -130,6 +130,8 @@ pasek zdrowia tylko gdy ranny. Powalony leży, ma bursztynowy pierścień i puls
 podnoszony klęka. Pozycja i obrót są interpolowane w `render(alpha)`.
 Usunięcie widoku sojusznika zwalnia tekstury kości jego szkieletu i geometrie broni wczytanej dla tej postaci.
 
+Materiały stroju ściskają sumę świateł do `tuning.allies.clothMaxLight` (`softenLight`). Bez tego kilka mocnych lamp misji zamieniało jasną kurtkę Nadii w płaską białą sylwetkę.
+
 Cyanowe klamry `focus` tworzą kwadrat 0,9 m wokół środka hurtboxa, zwrócony do kamery, i pulsują
 skalą ±8%. `move` oznacza punkt dziesięcioma segmentami pierścienia i kropką 0,03 m nad podłogą.
 Przez pierwsze 0,4 s promień rośnie z 0,6 do 1,4 m. Znacznik znika po zmianie rozkazu. Przy

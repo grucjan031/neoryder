@@ -3605,6 +3605,8 @@ export const tuning = {
   /** Sojusznicy (docs/systems/allies.md). Liczby postaci (zdrowie, zasięgi, broń) są w `src/data/allies`. */
   allies: {
     maxSquad: 4,
+    /** Najjaśniejszy punkt stroju: światła lamp dochodzą do tej granicy miękko, więc jasna kurtka zachowuje cienie. */
+    clothMaxLight: 0.62,
     /** Ilu członków drużyny gracz bierze do runu, areny i trybów (kryjówka). */
     maxPicked: 2,
     /** Drużyna w runie i na arenie: +25% liczby wrogów w falach na każdego sojusznika. */
