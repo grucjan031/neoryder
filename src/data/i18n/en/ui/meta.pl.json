@@ -27,8 +27,8 @@
         "description": "Keepsakes from defeated bosses, medals and side jobs."
       },
       "equipment": {
-        "title": "Gear",
-        "description": "Equip guns, a blade, spells and cores at the rack before you head out."
+        "title": "Armory",
+        "description": "Four gear slots, a stash, and merging weaker items into better ones."
       },
       "upgrades": {
         "title": "Kamienna model",

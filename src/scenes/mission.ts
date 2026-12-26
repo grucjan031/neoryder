@@ -1,3 +1,6 @@
+import { Stats } from '../core/stats';
+import { resolveGear } from '../progression/gear';
+import { resolveTalents } from '../progression/talents';
 import copy from '../data/ui/missionStatus.pl.json';
 import { StartBlockedError } from '../core/startBlocked';
 import { format } from '../core/i18n';
@@ -1066,7 +1069,7 @@ export class MissionScene implements Scene {
         elapsedS: 0,
         kills: 0,
         completed: false,
-        ...meta.missionEquipment(),
+        ...meta.missionEquipment(this.timed),
       };
     }
     if (this.disposed) return;
@@ -1101,8 +1104,17 @@ export class MissionScene implements Scene {
       return;
     }
     prepareMissionSurfaces(this.level.blocks);
+    const startingStats = new Stats({ maxHealth: playerData.maxHealth });
+    if (this.snapshot.gear?.length) {
+      for (const mod of [
+        ...resolveTalents(this.snapshot.talents).modifiers,
+        ...resolveGear(this.snapshot.gear).modifiers,
+      ])
+        startingStats.add(mod);
+    }
     const combat: RoomCombatState = {
-      hp: playerData.maxHealth,
+      gear: this.snapshot.gear,
+      hp: startingStats.get('maxHealth'),
       energy: playerData.maxEnergy,
       credits: 0,
       loadout: this.snapshot.loadout,

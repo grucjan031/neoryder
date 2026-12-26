@@ -1,4 +1,15 @@
 {
+  "gear": {
+    "kind": "Gear",
+    "rarities": ["Common", "Rare", "Epic", "Legendary", "Mythic"],
+    "slots": {
+      "core": "Core",
+      "weave": "Weave",
+      "servo": "Servo",
+      "lens": "Lens"
+    },
+    "full": "Stash full. Salvage for {n} NOX."
+  },
   "kicker": "Post-run reward",
   "title": "Pick one card",
   "hint": "The reward waits until you claim it. Pick a card with the mouse or keys 1, 2, 3 and Enter.",

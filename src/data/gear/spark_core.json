@@ -1,0 +1,46 @@
+{
+  "id": "spark_core",
+  "name": "Akumulator pasa",
+  "description": "Płaskie ogniwa mieszczą się pod klamrą.",
+  "slot": "core",
+  "set": "spark",
+  "main": {
+    "stat": "maxEnergy",
+    "type": "percent",
+    "values": [0.02, 0.05, 0.08, 0.11, 0.14]
+  },
+  "affixPool": ["maxStamina", "energyRegen", "staminaRegen", "maxEnergy"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "execute_performed"
+    },
+    "effects": [
+      {
+        "kind": "add_energy",
+        "amount": 8
+      },
+      {
+        "kind": "heal",
+        "amount": 3
+      }
+    ],
+    "cooldownS": 4
+  },
+  "triggerV": {
+    "when": {
+      "event": "execute_performed"
+    },
+    "effects": [
+      {
+        "kind": "add_energy",
+        "amount": 14
+      },
+      {
+        "kind": "heal",
+        "amount": 5
+      }
+    ],
+    "cooldownS": 4
+  }
+}

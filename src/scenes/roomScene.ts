@@ -1,3 +1,4 @@
+import { GearSystem } from '../progression/gear';
 import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
 import { MovingPieces, movingObstacles } from '../world/movingPieces';
@@ -108,6 +109,7 @@ import {
   freezeStatic,
   partitionByTriangles,
 } from '../render/staticBatch';
+import { wallTrim } from '../world/wallTrim';
 import { FppViewModel } from '../render/fppViewModel';
 import {
   queryBladeArc,
@@ -170,7 +172,9 @@ import { cloneRoomModel } from './roomModels';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { Boss } from '../enemies/boss';
 import { EnemyManager, type SpawnOptions } from '../enemies/manager';
+import { buildCoverMap } from '../enemies/cover/coverMap';
 import type { StealthSpawn } from '../enemies/perception';
+import { prepareEnemyViews, referencedEnemies } from '../enemies/prepareViews';
 import { createEnemyView } from '../enemies/views';
 import { enemyWarmUp } from '../enemies/enemyWarmUp';
 import { renderWarmUpActive } from '../render/renderWarmUp';
@@ -266,6 +270,7 @@ export type RoomCombatState = Pick<
   | 'echoCharge'
   | 'perkCounters'
   | 'talents'
+  | 'gear'
   | 'powerLevels'
   | 'threatLevel'
   | 'credits'
@@ -374,6 +379,7 @@ export class RoomScene implements Scene {
   private resolved: ResolvedLoadout;
   private readonly initialTalentIds: string[];
   private talentSystem!: TalentSystem;
+  private gearSystem!: GearSystem;
   private weapons: Weapon[] = [];
   private weaponSlot = 0;
   private beamView!: BeamRenderer;
@@ -792,6 +798,10 @@ export class RoomScene implements Scene {
     );
     this.footing = new Footing(this.layout, ctx.tuning);
     this.applyImplants();
+    this.gearSystem = new GearSystem({
+      stats: [this.playerStats, this.player.stats],
+    });
+    this.gearSystem.set(this.run.gear ?? []);
     this.applyTalents();
     this.health.set(this.run.hp);
     this.registerPlayer();
@@ -866,6 +876,10 @@ export class RoomScene implements Scene {
     });
     this.root.add(this.spellFx.root);
 
+    const cover = buildCoverMap(
+      this.layout.blocks,
+      ctx.tuning.enemies.cover.map,
+    );
     this.manager = new EnemyManager(
       ctx,
       {
@@ -933,6 +947,7 @@ export class RoomScene implements Scene {
           y: p.y ?? 0,
           z: p.z,
         })),
+        ...(cover.points.length ? { cover } : {}),
       },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
@@ -1201,6 +1216,8 @@ export class RoomScene implements Scene {
         owner: playerId,
         team: 'player',
         damage: this.damage,
+        statuses: this.statuses,
+        targets: () => this.enemyIds(),
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
         tryExecute: () => this.execute.tryExecute(),
@@ -1313,6 +1330,18 @@ export class RoomScene implements Scene {
     ]);
     if (this.powers.barrier) this.barrierView.prepare();
     this.lightningView.prepare(this.powers.all);
+    if (this.loadModels) {
+      await prepareEnemyViews(
+        referencedEnemies(
+          this.waves.waves,
+          this.layout,
+          this.node,
+          this.options.linearMission?.definition ??
+            missionDefinitions.get(this.run.missionId ?? ''),
+        ),
+        () => this.disposed,
+      );
+    }
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -1616,6 +1645,21 @@ export class RoomScene implements Scene {
     this.retryPuzzle();
   }
 
+  /** Listwy, gzymsy i słupki ścian (`wallTrim`): tylko obraz, scalane z blokami pokoju. */
+  private addWallTrim(blocks: Group): void {
+    const pieces = wallTrim(this.layout);
+    if (!pieces.length) return;
+    const geometry = new BoxGeometry(1, 1, 1);
+    this.geometries.add(geometry);
+    for (const { material, position, size } of pieces) {
+      const mesh = new Mesh(geometry, getMaterial(material));
+      mesh.name = 'wall-trim';
+      mesh.position.copy(position);
+      mesh.scale.set(size.x, size.y, size.z);
+      blocks.add(mesh);
+    }
+  }
+
   private async buildLayout(
     bodyOnly: ReadonlySet<RoomDefinition['blocks'][number]> = new Set(),
   ): Promise<void> {
@@ -1727,6 +1771,7 @@ export class RoomScene implements Scene {
         );
       }),
     );
+    this.addWallTrim(blocks);
     if (this.props && this.props.aliveCount > 0) {
       const templates: Partial<
         Record<PropKind, ReturnType<typeof propTemplatesFromModel>>
@@ -1995,7 +2040,12 @@ export class RoomScene implements Scene {
       ...this.implantSystem.tags(),
       ...this.talentSystem.tags(),
     ]);
-    this.synergies.setImplantTriggers([...this.implantSystem.triggers()]);
+    this.synergies.setImplantTriggers([
+      ...this.implantSystem.triggers(),
+      ...this.gearSystem
+        .triggers()
+        .map(({ sourceId, trigger }) => ({ implantId: sourceId, trigger })),
+    ]);
   }
 
   private spawnPosition(): Vec3 {
@@ -3076,7 +3126,12 @@ export class RoomScene implements Scene {
     this.lights.sync();
     this.bossFx?.applyLights(this.lights);
     this.atmosphere?.sync(frameDt);
-    this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
+    this.flyingBlade.render(
+      this.blade.view(),
+      alpha,
+      this.ctx.tuning,
+      this.explosionView,
+    );
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
     this.perks.render(frameDt, this.ctx, this.spellFx?.density);

@@ -50,7 +50,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -331,6 +331,7 @@ const metaMigrations: readonly Migration[] = [
     };
   },
   (data) => ({ ...data, meta: dropTalents(data.meta) }),
+  identity, // 13→14: brak gear oznacza pusty ekwipunek.
 ];
 
 /** 12→13: nowe talenty w trzech zakładkach. Stare id znikają, a punkty wynikają z poziomu, więc wracają do puli. */
@@ -374,6 +375,7 @@ const runMigrations: readonly Migration[] = [
   identity,
   identity,
   (data) => ({ ...data, run: dropTalents(data.run) }),
+  identity, // 13→14: brak gear oznacza pusty ekwipunek.
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -385,6 +387,7 @@ missionMigrations[9] = identity;
 missionMigrations[10] = identity;
 missionMigrations[11] = identity;
 missionMigrations[12] = (data) => ({ ...data, talents: [] });
+missionMigrations[13] = identity;
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);

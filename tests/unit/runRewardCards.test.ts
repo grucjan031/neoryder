@@ -353,9 +353,29 @@ describe('nagroda po runie w MetaManager', () => {
   });
 });
 
+describe('karta ekwipunku', () => {
+  it('przy wykupionym warsztacie zajmuje miejsce XP, a karta NOX zostaje w wyborze', () => {
+    const config = { ...runRewardsConfig, gearChance: 1 };
+    for (let seed = 0; seed < 50; seed += 1) {
+      const kinds = rollRunRewardCards(
+        {
+          unlocks: everything,
+          outcome: 'victory',
+          rewardMult: 1,
+          gear: { pity: 0 },
+        },
+        new Rng('ekwipunek:' + seed),
+        config,
+      ).map((card) => card.kind);
+      expect(kinds.filter((kind) => kind === 'gear')).toHaveLength(1);
+      expect(kinds.filter((kind) => kind === 'data')).toHaveLength(1);
+    }
+  });
+});
+
 describe('wersja zapisu', () => {
-  it('SAVE_VERSION to 13 (v13 nowe talenty, v12 poziomy spelli, migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts, v10 -> v11 w save.test.ts)', () => {
-    expect(SAVE_VERSION).toBe(13);
+  it('SAVE_VERSION to 14 (v14 ekwipunek, v13 nowe talenty, v12 poziomy spelli, migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts, v10 -> v11 w save.test.ts)', () => {
+    expect(SAVE_VERSION).toBe(14);
   });
 });
 

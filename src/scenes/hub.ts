@@ -137,10 +137,7 @@ import { HubTurnstilesView } from './hubTurnstilesView';
 import { HubStarsView } from './hubStarsView';
 import type { RewardChoiceHandle } from '../ui/runRewardChoice';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
-import {
-  createEquipmentPanel,
-  createWorkshopPanel,
-} from '../ui/hub/workshopPanel';
+import { createWorkshopPanel } from '../ui/hub/workshopPanel';
 import { createTrophiesPanel } from '../ui/hub/trophiesPanel';
 import { trophyDebug } from '../world/hubTrophies';
 import { HtmlHubScreens } from '../ui/hubScreens';
@@ -198,6 +195,7 @@ import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
 import { format } from '../core/i18n';
 import { createUpgradesPanel } from '../ui/hub/upgradesPanel';
+import { createGearPanel } from '../ui/hub/gearPanel';
 import { createMentorPanel } from '../ui/hub/mentorPanel';
 import { showHideoutReport, showHideoutToast } from '../ui/hub/hideoutReport';
 import { takeIdleTime } from '../ui/idleClockHost';
@@ -270,10 +268,10 @@ const DEFAULT_PANELS: HubPanelRegistry = {
   missions: createMissionsPanel,
   talents: createTalentsPanel,
   workshop: createWorkshopPanel,
-  equipment: createEquipmentPanel,
   trophies: createTrophiesPanel,
   upgrades: createUpgradesPanel,
   mentor: createMentorPanel,
+  equipment: createGearPanel,
 };
 
 const META_EVENTS = [

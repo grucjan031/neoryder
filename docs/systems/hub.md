@@ -226,7 +226,7 @@ wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps
 - Otwarta odprawa misji (`[data-mission-debrief][open]`) działa jak otwarta stacja: `main.ts` (`ownsInterface`) nie otwiera nad nią menu pauzy, a `HubScene` wstrzymuje ruch i powitanie po powrocie do zamknięcia odprawy (opcja `debriefOpen` w testach).
 
 Stacje (`HUB_STATION_IDS`; wartości z `hideout.json`). `upgrades` otwiera panel ROZBUDOWA
-(ulepszanie kryjówki), `equipment` panel warsztatu na zakładce „Wyposażenie”. Kontrakt w `docs/api.md`.
+(ulepszanie kryjówki), `equipment` Zbrojownię (`gearPanel.ts`, `docs/systems/gear.md`). Kontrakt w `docs/api.md`.
 
 | id          | label     | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary  | napis `sign`                   |
 | ----------- | --------- | ------------------------------ | ---------------------------------- | ------------------------------ |

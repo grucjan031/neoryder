@@ -2248,7 +2248,7 @@ interface HubScreens {  // wstrzykiwane do HubScene (opcja `screens`)
 }
 // HtmlHubScreens(parent, { panels?: Partial<Record<HubStationId, HubPanelFactory>>, host?: { manager, save, navigate } })
 // montuje panel (src/ui/hub/hubPanel.ts) stacji z rejestru; HubScene opcje: metaStore?, panels?, metaBar?.
-// Stacja `equipment` otwiera panel warsztatu na zakładce „Wyposażenie” (createEquipmentPanel). Nowa stacja dodaje
+// Stacja `equipment` (Zbrojownia) otwiera panel ekwipunku (createGearPanel). Nowa stacja dodaje
 // `HubPanelFactory` pod swoim id w DEFAULT_PANELS (src/scenes/hub.ts); bez fabryki widać opis z meta.pl.json.
 // HubLayout.playerSpawnYawDeg?: kierunek patrzenia na starcie (0 = −Z, −90 = +X).
 // Pasek meta: createMetaBar(manager, bus) w src/ui/hub/metaBar.ts. Tablica misji: createMissionsPanel w src/ui/hub/missionsPanel.ts.
@@ -3487,3 +3487,77 @@ Enemy.groundM?: number;                                     // podłoga pod lata
 // DirectorDeps.target().yaw?: kierunek patrzenia gracza, włącza limit ataków spoza kadru
 new StrandedWatch(tuning.enemies.stranded, { hidden(point), place() }).step(dt, manager);
 ```
+
+## Osłony Strzelców
+
+Opis: [systems/enemies.md](systems/enemies.md), sekcja „Strzelec przy osłonie”. Liczby: `tuning.enemies.cover`.
+
+```ts
+// src/enemies/cover/coverMap.ts (bez three i DOM)
+buildCoverMap(blocks: readonly RoomBlock[], config: CoverMapConfig): CoverMap;
+CoverMap.points: readonly CoverPoint[];           // id = indeks; low | high; peeks: left | right | over
+CoverMap.near(position, radiusM, out): CoverPoint[];
+peekPosition(point, side, config): Vec3;
+// src/enemies/cover/coverSelect.ts
+CoverReservations: reserve(pointId, owner) | release(owner) | ownerOf(pointId) | entries() | clear();
+pickCover(map, reservations, query, { losBlocked, reachable }, weights, rng): { point, side } | null;
+// src/enemies/cover/coverTactics.ts: travel | settle | hide | peekOut | peekHold | peekIn | blindFire | reload | leave
+new CoverTactics(config, mapConfig); start(choice, rng, { peekOutS?, peekHoldS? }); step(dt, input): CoverCommand; peekDue(dt); cancel();
+// step zwraca zawsze ten sam obiekt komendy
+
+// Podłączenie
+EnemyManagerOptions.cover?: CoverMap;             // pusta mapa = brak mapy
+EnemyDependencies.cover?: { map: CoverMap; reservations: CoverReservations }; // src/enemies/cover/coverUser.ts
+EnemySnapshot.cover?: { phase: CoverPhase; phaseT: number; height: 'low' | 'high';
+  side: PeekSide | null; crouch: number; yaw: number }; // crouch 0..1 wygładzone; yaw w stronę osłony
+```
+
+`RoomScene` i `ai-test` budują mapę z bloków raz przy wczytaniu. Menedżer trzyma rezerwacje i zwalnia je po śmierci,
+usunięciu i w `despawnAll`. Widok (poza kucania i przechył) czyta `EnemySnapshot.cover`.
+
+## Ostrza żywiołów
+
+`BladeDefinition.element?` zawiera rodzaj żywiołu, kolory `glow` i `core`,
+aplikacje `onHit` oraz parametry `ignite` albo `chain`. Bez tego pola ostrze
+nie przekazuje dodatkowych statusów ani danych efektów.
+
+`BladeDeps.statuses?` to system statusów sceny. Ostrze sprawdza `has` przed
+trafieniem i po udanym zapłonie zdejmuje samo `burning` przez
+`StatusSystem.remove(target, id)`. `targets?()` zwraca id wrogów,
+`elementPosition?(id)` daje środek celu (domyślnie `positionOf`),
+a `castWall` sprawdza widoczność każdego przeskoku.
+Bezpośrednie i wtórne trafienia przekazują `DamageInfo.statuses`.
+Wtórne obrażenia mają tagi `#derived` i `#synergy`.
+
+Zapłon emituje `explosion` z punktem, promieniem, właścicielem i tagami ognia.
+`BladeView` opcjonalnie przekazuje `element`, punkt `ignition` i `elementArc`
+w formacie łuku Błyskawicy (`points`, `ageS`, `fork: true`). Łuk zaczyna się
+na trafionym wrogu. Renderer odczytuje jego stan tak jak dla mocy łańcuchowej.
+
+## EQ1 — ekwipunek gracza
+
+```ts
+export const GEAR_SLOTS = ['core', 'weave', 'servo', 'lens'] as const;
+export type GearSlot = (typeof GEAR_SLOTS)[number];
+export type GearRarity = 1 | 2 | 3 | 4 | 5;
+export interface GearAffix { id: string; roll: number }
+export interface GearItem { uid: string; defId: string; rarity: GearRarity; affixes: GearAffix[]; locked: boolean }
+export interface GearState {
+ items: GearItem[];
+ equipped: Partial<Record<GearSlot,string>>;
+ nextId: number;
+ pity: number;
+}
+export type GearRoll = Omit<GearItem,'uid'|'locked'>;
+```
+
+W `core/metaTypes.ts` pole `MetaState.gear?: GearState` obejmuje też założone sztuki. Brak pola oznacza pusty stan. Karta `RewardCard` ma dodatkowy wariant `{ id: string; kind: 'gear'; item: GearRoll }`. Dopiero odbiór nadaje uid g<n>. Licznik nextId rośnie, pity liczy odebrane wybory bez przedmiotu. Roll 0–1 interpoluje liniowo zakres dodatku.
+
+`MetaManager` udostępnia `gearItems(): GearItem[]`, `equipGear(uid)`, `unequipGear(slot)`, `lockGear(uid, locked)`, `salvageGear(uids): number` (NOX), `mergeGear(uids): GearItem` i `runGear(): GearItem[]`. Błąd walidacji rzuca Error przed zmianą stanu. `RunState.gear?: GearItem[]` i checkpoint misji przechowują kopię założonych na starcie, z pominięciem wyzwań i czasówek.
+
+`progression/gearCrafting.ts` eksportuje `mergeCost(rarity)` (0 dla V), `mergeOutcomes(items): { defId: string; chance: number }[]`, `mergeItems(items, rng): GearRoll` i `autoPick(state, rarity): string[]`.
+`progression/gear.ts` eksportuje gearDefinitions, gearConfig, `itemPower(item): number`, `resolveGear(items): { modifiers: StatModifier[]; triggers: { sourceId: string; trigger: ImplantTrigger }[]; sets: { setId: string; pieces: number; active: (2 | 4)[] }[] }` oraz GearSystem z set, clear i triggers. Źródła to `gear:<uid>` i `gear-set:<id>`. `itemPower` zwraca zaokrągloną sumę ważoną. `gearTrigger(item)` zwraca wyzwalacz dla poziomu przedmiotu lub undefined. Definicja rdzenia ma `trigger` (IV) i `triggerV` (V).
+
+`progression/gearText.ts` eksportuje `describeGearModifier(m: ImplantModifier): string`, `describeGearTrigger(trigger: ImplantTrigger): string` i `gearSetInfo(setId: string): { name: string, two: string, four: string }`. Opisy nie zawierają numerów progów. Odczyt schowka, karty i kopii w grze naprawia listę dodatków bez ponownego losowania.
+
+`RunManager.newDailyRun(day)` używa wyłącznie presetu i trudności wyzwania. `missionEquipment(timed = false)` pomija sprzęt dla czasówki. W kopii `MetaManager.pendingRewardChoice` karta przy pełnym schowku dostaje opcjonalne `salvageNox` do wyświetlenia. Zapis i naliczenie NOX nie zależą od tego pola.

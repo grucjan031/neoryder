@@ -62,11 +62,34 @@ export interface AllyProgress {
   outfit?: string;
 }
 
+export const GEAR_SLOTS = ['core', 'weave', 'servo', 'lens'] as const;
+export type GearSlot = (typeof GEAR_SLOTS)[number];
+export type GearRarity = 1 | 2 | 3 | 4 | 5;
+export interface GearAffix {
+  id: string;
+  roll: number;
+}
+export interface GearItem {
+  uid: string;
+  defId: string;
+  rarity: GearRarity;
+  affixes: GearAffix[];
+  locked: boolean;
+}
+export interface GearState {
+  items: GearItem[];
+  equipped: Partial<Record<GearSlot, string>>;
+  nextId: number;
+  pity: number;
+}
+export type GearRoll = Omit<GearItem, 'uid' | 'locked'>;
+
 /**
  * Karta nagrody po runie. Unia dyskryminowana po `kind`; nowy rodzaj (np. fragment legendy)
  * to nowy wariant, gałąź w `rollRunRewardCards`, `claimRewardCard` i komponent karty w UI.
  */
 export type RewardCard =
+  | { id: string; kind: 'gear'; item: GearRoll; salvageNox?: number }
   | { id: string; kind: 'weapon'; weaponId: string }
   | { id: string; kind: 'module'; moduleId: string; fits: string[] }
   | { id: string; kind: 'xp'; amount: number }
@@ -118,6 +141,7 @@ export interface MetaState {
   legendFragments?: Record<string, number[]>;
   /** Wybory nagrody odebrane od ostatniego fragmentu legendy (litość: gwarantowany fragment). */
   legendPity?: number;
+  gear?: GearState;
   /** Ekwipunek wybrany w warsztacie. */
   loadout: LoadoutChoice;
   threat: { max: number; selected: number };

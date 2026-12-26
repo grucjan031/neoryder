@@ -1,0 +1,13 @@
+{
+  "id": "fang_weave",
+  "name": "Podszycie żelowe",
+  "description": "Żel rozkłada nacisk na całe żebra.",
+  "slot": "weave",
+  "set": "fang",
+  "main": {
+    "stat": "maxHealth",
+    "type": "percent",
+    "values": [0.0125, 0.02687, 0.04125, 0.05563, 0.07]
+  },
+  "affixPool": ["moveSpeed", "maxStamina", "staminaRegen", "dashCooldown"]
+}
