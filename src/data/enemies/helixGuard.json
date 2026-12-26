@@ -61,9 +61,9 @@
   "losRequired": true,
   "strafeScale": 0.2,
   "muzzle": {
-    "x": -0.25,
-    "y": 1.44,
-    "z": 1.27
+    "x": -0.12,
+    "y": 1.43,
+    "z": 0.95
   },
   "missionOnly": true,
   "damageTakenScale": {

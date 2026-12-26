@@ -16,6 +16,7 @@ import {
   Object3D,
   RingGeometry,
   SphereGeometry,
+  TorusGeometry,
   Vector3,
 } from 'three';
 import { tuning } from '../core/tuning';
@@ -29,6 +30,8 @@ const FIRE_MID = new Color(2.8, 1.25, 0.18);
 const FIRE_TIP = new Color(2.6, 0.22, 0.04);
 const SMOKE = new Color(0x1c1816);
 const lift = 0.05;
+const QUARTER = new Matrix4().makeRotationZ(Math.PI / 2);
+const LINK_TINTS = [new Color(1, 1, 1), new Color(0.5, 0.46, 0.46)] as const;
 
 const basic = (color: number, opacity: number): MeshBasicMaterial =>
   new MeshBasicMaterial({
@@ -58,8 +61,14 @@ export class ReachView {
   private readonly groundFill: Mesh;
   private readonly wave: Mesh;
   private readonly line: Mesh;
-  private readonly chain: Mesh;
-  private readonly hookHead: Mesh;
+  private readonly chain: InstancedMesh;
+  private readonly link = new Matrix4();
+  private readonly linkPos = new Matrix4();
+  private readonly hookHead = new Group();
+  private readonly glow: Mesh;
+  private hand?: Object3D;
+  private held?: Object3D;
+  private tip?: Object3D;
   private readonly cone: Mesh;
   private readonly net: Mesh;
   private readonly sparks: InstancedMesh;
@@ -85,7 +94,6 @@ export class ReachView {
     const fill = new CircleGeometry(1, 40);
     const wall = new CylinderGeometry(1, 1, 0.4, 48, 1, true);
     const box = new BoxGeometry(1, 1, 1);
-    const head = new SphereGeometry(0.14, 10, 8);
     const cone = new ConeGeometry(1, 1, 24, 1, true);
     const netGeometry = new IcosahedronGeometry(0.5, 1);
     const spark = new SphereGeometry(0.035, 6, 4);
@@ -96,7 +104,6 @@ export class ReachView {
       fill,
       wall,
       box,
-      head,
       cone,
       netGeometry,
       spark,
@@ -140,8 +147,41 @@ export class ReachView {
     this.groundFill = this.flat(fill, redFill);
     this.wave = new Mesh(wall, wallMat);
     this.line = new Mesh(box, lineMat);
-    this.chain = new Mesh(box, chainMat);
-    this.hookHead = new Mesh(head, headMat);
+    // Ogniwo leży w płaszczyźnie XZ i jest wydłużone wzdłuż łańcucha; co drugie obraca się o 90 stopni.
+    const link = new TorusGeometry(k.linkRadiusM, k.linkRadiusM * 0.3, 4, 10);
+    link.rotateX(Math.PI / 2);
+    link.scale(1, 1, 1.6);
+    this.geometries.push(link);
+    const reachM = this.enemy.definition.pull?.maxRangeM ?? 0;
+    this.chain = new InstancedMesh(
+      link,
+      chainMat,
+      reachM ? Math.ceil((reachM + k.linkSpareM) / k.linkPitchM) : 2,
+    );
+    for (let i = 0; i < this.chain.count; i++)
+      this.chain.setColorAt(i, LINK_TINTS[i % 2]!);
+    this.line.name = 'hookAim';
+    this.chain.name = 'hookChain';
+    this.hookHead.name = 'hookAnchor';
+    const shaft = new Mesh(box, headMat);
+    shaft.scale.set(0.026, 0.026, 0.16);
+    this.hookHead.add(shaft);
+    for (const sign of [-1, 1]) {
+      const arm = new Mesh(box, headMat);
+      arm.scale.set(0.024, 0.024, 0.1);
+      arm.rotation.y = (-sign * Math.PI) / 4;
+      arm.position.set(sign * 0.035, 0, 0.038);
+      this.hookHead.add(arm);
+    }
+    this.hookHead.traverse((node) => {
+      node.userData.noOutline = true;
+    });
+    const glowMat = this.mat(RED, 0.7);
+    glowMat.blending = AdditiveBlending;
+    glowMat.userData.bloom = true;
+    this.glow = new Mesh(fill, glowMat);
+    this.glow.name = 'hookGlow';
+    this.glow.scale.setScalar(0.055);
     cone.translate(0, -0.5, 0);
     cone.rotateX(-Math.PI / 2);
     this.cone = new Mesh(cone, coneMat);
@@ -153,7 +193,7 @@ export class ReachView {
       smokeMat,
       Math.max(1, Math.round(k.flameParticles / 4)),
     );
-    for (const m of [this.sparks, this.flame, this.smoke]) {
+    for (const m of [this.sparks, this.flame, this.smoke, this.chain]) {
       m.instanceMatrix.setUsage(DynamicDrawUsage);
       m.frustumCulled = false;
     }
@@ -177,6 +217,7 @@ export class ReachView {
       this.wave,
       this.line,
       this.chain,
+      this.glow,
       this.hookHead,
       this.cone,
       this.net,
@@ -217,6 +258,35 @@ export class ReachView {
     mesh.visible = true;
   }
 
+  /**
+   * Ogniwa od dłoni do haka. Siatka ma skalę Z równą długości łańcucha (jak zwykły odcinek), a macierz każdego
+   * ogniwa ją znosi, więc ogniwa się nie rozciągają. Zwis i fala gasną na obu końcach.
+   */
+  private links(from: Vec3, to: Vec3): void {
+    const k = tuning.enemies.reach;
+    const { chain, link, linkPos } = this;
+    this.segment(chain, from, to, 1);
+    const length = chain.scale.z;
+    const max = chain.instanceMatrix.count;
+    const n = Math.min(max, Math.max(2, Math.round(length / k.linkPitchM) + 1));
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const loose = 4 * u * (1 - u);
+      const wave = Math.sin(u * length * 2.4 - this.ageS * 34);
+      linkPos.makeScale(1, 1, 1 / length);
+      linkPos.setPosition(
+        wave * loose * k.chainWaveM,
+        -loose * length * k.chainSag,
+        u - 0.5,
+      );
+      link.copy(linkPos);
+      if (i % 2) link.multiply(QUARTER);
+      chain.setMatrixAt(i, link);
+    }
+    chain.count = n;
+    chain.instanceMatrix.needsUpdate = true;
+  }
+
   render(alpha: number, frameDt: number): void {
     const { previous: a, current: s } = this.enemy;
     this.ageS += Math.max(0, frameDt);
@@ -224,6 +294,7 @@ export class ReachView {
       for (const m of this.frame.children) m.visible = false;
     };
     hide();
+    if (this.held) this.held.visible = true;
     if (s.state === 'dead' || this.enemy.removed) return;
     this.root.updateWorldMatrix(true, false);
     this.inverse.copy(this.root.matrixWorld).invert();
@@ -253,21 +324,22 @@ export class ReachView {
   ): void {
     const progress = Math.min(1, move.t / Math.max(move.durationS, 1e-6));
     if (move.kind === 'pull') {
-      const origin = {
-        x: pos.x + Math.sin(yaw) * 0.5,
-        y: pos.y + tuning.enemies.reach.hookOriginM,
-        z: pos.z + Math.cos(yaw) * 0.5,
-      };
-      const end = move.hook ?? origin;
+      // Przed załadowaniem GLB bryła zastępcza ma własny węzeł dłoni.
+      if (this.hand?.name !== 'DEF-handR') {
+        this.hand =
+          this.root.getObjectByName('DEF-handR') ??
+          this.root.getObjectByName('hand_R');
+        this.held = this.hand?.getObjectByName('baton');
+        this.tip = this.held?.getObjectByName('baton_tip');
+      }
+      if (!this.hand) return;
+      const origin = this.hand.getWorldPosition(this.a);
       if (move.phase === 'windup') {
-        // Czerwona linia celownicza do gracza, hak kręci się nad ręką.
-        const swing = this.ageS * 14;
-        this.hookHead.position.set(
-          origin.x + Math.cos(swing) * 0.35,
-          origin.y + 0.15,
-          origin.z + Math.sin(swing) * 0.35,
-        );
-        this.hookHead.visible = true;
+        if (this.tip) {
+          this.tip.getWorldPosition(this.glow.position);
+          this.tip.getWorldQuaternion(this.glow.quaternion);
+          this.glow.visible = true;
+        }
         const dir = { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) };
         this.segment(
           this.line,
@@ -281,8 +353,19 @@ export class ReachView {
         );
         return;
       }
-      this.segment(this.chain, origin, end, 0.05);
+      const end = move.hook;
+      if (!end) return;
+      if (this.held) this.held.visible = false;
+      this.links(origin, end);
       this.hookHead.position.set(end.x, end.y, end.z);
+      const previous = this.enemy.previous.move?.hook;
+      if (previous) this.b.copy(end).sub(previous);
+      if (!previous || this.b.lengthSq() < 1e-10)
+        this.b.set(Math.sin(yaw), 0, Math.cos(yaw));
+      this.hookHead.quaternion.setFromUnitVectors(
+        this.a.set(0, 0, 1),
+        this.b.normalize(),
+      );
       this.hookHead.visible = true;
       return;
     }
@@ -416,10 +499,12 @@ export class ReachView {
   }
 
   dispose(): void {
+    if (this.held) this.held.visible = true;
     this.frame.removeFromParent();
     this.sparks.dispose();
     this.flame.dispose();
     this.smoke.dispose();
+    this.chain.dispose();
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials) m.dispose();
   }

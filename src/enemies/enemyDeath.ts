@@ -1,6 +1,8 @@
 import { normalize } from '../core/math';
 import type { Vec3 } from '../core/math';
 import type { Tuning } from '../core/tuning';
+import { motionSet } from './animation/motionSet';
+import type { EnemyDefinition } from './enemySchema';
 
 export function deathDirection(dir?: Vec3 | null): Vec3 {
   const flat = normalize({ x: dir?.x ?? 0, y: 0, z: dir?.z ?? 0 });
@@ -10,8 +12,12 @@ export function deathDirection(dir?: Vec3 | null): Vec3 {
 export function deathDuration(
   tags: readonly string[],
   tuning: Tuning['enemies'],
+  definition?: EnemyDefinition,
 ): number {
-  return tags.includes('#execute') ? 0 : tuning.deathCollapseS;
+  if (tags.includes('#execute')) return 0;
+  return definition && !definition.boss && motionSet(definition)
+    ? tuning.deathCollapseClipS
+    : tuning.deathCollapseS;
 }
 
 export function deathPose(

@@ -52,6 +52,20 @@
       "z": 0.3,
       "x": 0.3
     },
+    "attackAnimations": {
+      "push": {
+        "clip": "Cast_Push"
+      },
+      "barrier": {
+        "clip": "Cast_Barrier"
+      },
+      "summon": {
+        "clip": "Cast_Summon"
+      },
+      "grab": {
+        "clip": "Cast_Grab"
+      }
+    },
     "phases": [
       {
         "hpThreshold": 1,

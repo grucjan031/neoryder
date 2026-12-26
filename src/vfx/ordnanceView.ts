@@ -1,6 +1,5 @@
 import {
   AdditiveBlending,
-  BoxGeometry,
   EdgesGeometry,
   LineBasicMaterial,
   LineSegments,
@@ -18,6 +17,7 @@ import {
   Vector3,
 } from 'three';
 import type { OrdnanceItem, OrdnanceSystem } from '../enemies/ordnance';
+import { crateGeometry, crateMaterial } from './crateMesh';
 
 const RED = 0xff3028;
 const DARK = 0x2b1012;
@@ -89,10 +89,10 @@ export class OrdnanceView {
   private readonly ringGeo = new RingGeometry(0.93, 1, 56);
   private readonly fillGeo = new CircleGeometry(1, 40);
   private readonly ballGeo = new SphereGeometry(0.11, 10, 8);
-  private readonly crateGeo = new BoxGeometry(1, 1, 1);
+  private readonly crateGeo = crateGeometry();
   private readonly crateEdgeGeo = new EdgesGeometry(this.crateGeo);
   /** Skrzynia Kolosa: szary beton z czerwoną krawędzią zapowiedzi. */
-  private readonly crateMat = new MeshBasicMaterial({ color: 0x8a8f96 });
+  private readonly crateMat = crateMaterial();
   private readonly crateEdgeMat = new LineBasicMaterial({
     color: RED,
     toneMapped: false,

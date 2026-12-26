@@ -1,5 +1,6 @@
 {
   "id": "tunnelRat",
+  "temperament": "cowardly",
   "threatCost": 1.5,
   "kind": "assaulter",
   "model": "enemy_tunnelRat",

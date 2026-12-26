@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   ColliderDesc,
   Ray,
@@ -37,7 +37,61 @@ afterEach(() => {
   for (const dispose of cleanup.splice(0)) dispose();
 });
 
+it('Granatnik mieści się przy niskiej osłonie razem z odstępem kontrolera', () => {
+  const { manager, step } = setup();
+  const enemy = manager.spawn('grenadier', { x: 0, y: 0, z: 6 });
+  const map = tuning.enemies.cover.map;
+  const body = enemy.definition.body!;
+  expect(
+    map.capsuleRadiusM + map.wallGapM - body.radius - body.controllerOffset,
+  ).toBeCloseTo(0.07);
+  step();
+  expect(enemy.current.cover?.phase).toBe('travel');
+});
+
+it('Rewolwerowiec strzela na zmianę z prawej i lewej lufy', () => {
+  const s = setup({ blocks: [floor], map: false });
+  const e = s.manager.spawn('pistolero', { x: 0, y: 0, z: 0 });
+  const { muzzle, muzzleLeft } = e.definition;
+  const spawn = vi.spyOn(s.projectiles, 'spawn');
+  const lefts: (boolean | undefined)[] = [];
+  for (let i = 0; i < 1200 && lefts.length < 4; i++) {
+    s.step();
+    if (spawn.mock.calls.length === lefts.length) continue;
+    const { position, yaw, shotLeft } = e.current;
+    const { origin } = spawn.mock.lastCall![0];
+    const dx = origin.x - position.x;
+    const dz = origin.z - position.z;
+    const from = shotLeft ? muzzleLeft! : muzzle!;
+    lefts.push(shotLeft);
+    // Ruch w tym samym kroku przesuwa ciało już po strzale.
+    expect(Math.cos(yaw) * dx - Math.sin(yaw) * dz).toBeCloseTo(from.x, 0.7);
+    expect(origin.y - position.y).toBeCloseTo(from.y, 1);
+  }
+  expect(lefts).toEqual([false, true, false, true]);
+});
+
 const AIM_S = 0.5;
+
+it.each(['pistolero', 'gunner'])(
+  '%s wycofuje się za dalszą osłonę bez Sanitariusza',
+  (kind) => {
+    const s = setup({ director: true, blocks: [floor, crate(3, 3)] });
+    const e = s.manager.spawn(kind, { x: 0, y: 0, z: 0 });
+    const victim =
+      kind === 'gunner' ? s.manager.spawn('warden', { x: -2, y: 0, z: 1 }) : e;
+    s.damage.deal(victim.id, {
+      source: s.target.id,
+      tags: ['#debug'],
+      amount: kind === 'gunner' ? 1000 : 22,
+    });
+    s.step();
+    expect(e.current.shaken).toBe(true);
+    expect(e.orders?.retreat?.z).toBeGreaterThan(1);
+    for (let i = 0; i < 60; i++) s.step();
+    expect(e.current.position.z).toBeGreaterThan(0);
+  },
+);
 const floor: RoomBlock = {
   position: { x: 0, y: -0.5, z: 0 },
   size: { x: 80, y: 1, z: 80 },
@@ -171,6 +225,7 @@ function setup(options: Options = {}) {
     hurtboxes,
     world,
     manager,
+    projectiles,
     target,
     log,
     events,

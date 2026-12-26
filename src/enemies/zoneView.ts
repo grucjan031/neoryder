@@ -1,5 +1,7 @@
 import {
   AdditiveBlending,
+  AnimationMixer,
+  type AnimationClip,
   Color,
   ShaderMaterial,
   Vector2,
@@ -22,12 +24,70 @@ import {
   Vector3,
 } from 'three';
 import { tuning } from '../core/tuning';
+import { SIM_DT } from '../core/loop';
+import { angleDelta } from './locomotion';
 import type { Vec3 } from '../core/math';
 import type { Enemy } from './types';
+import { motionClips } from './animation/motionPlayer';
+import metadata from '../data/enemyMotions.json';
+import { clamp, smooth } from './animation/motion';
+import { crateGeometry, crateMaterial } from '../vfx/crateMesh';
+
+const grips = new WeakMap<
+  AnimationClip,
+  { time: number; mid: Vector3; yaw: number }
+>();
+const unit = (u: number) => Math.min(1, Math.max(0, u));
+
+/** Próbkujemy osobny szkielet, żeby nie naruszyć pozy ani wag miksera widoku. */
+function crateGrip(clip: AnimationClip, root: Object3D, hand: Object3D) {
+  const cached = grips.get(clip);
+  if (cached) return cached;
+  let model = hand;
+  while (model.parent && model.parent !== root) model = model.parent;
+  const copy = model.clone(true);
+  const mixer = new AnimationMixer(copy);
+  mixer.clipAction(clip).play();
+  const left = copy.getObjectByName('DEF-handL')!;
+  const right = copy.getObjectByName('DEF-handR')!;
+  const a = new Vector3(),
+    b = new Vector3();
+  const end = clip.duration * metadata.Throw_Crate.windup;
+  const grip = { time: 0, mid: new Vector3(0, Infinity, 0), yaw: 0 };
+  const sample = (t: number) => {
+    mixer.setTime(t);
+    left.getWorldPosition(a);
+    right.getWorldPosition(b);
+    const y = (a.y + b.y) / 2;
+    if (y < grip.mid.y) {
+      grip.time = t / end;
+      grip.mid.copy(a).lerp(b, 0.5);
+      grip.yaw = Math.atan2(b.z - a.z, a.x - b.x);
+    }
+    return y;
+  };
+  // Najniższy klucz, potem minimum między sąsiednimi kluczami.
+  const times =
+    clip.tracks.find((track) => track.name === 'DEF-handR.quaternion')?.times ??
+    clip.tracks[0]!.times;
+  let best = 0;
+  for (let i = 0; i < times.length && times[i]! <= end; i++) {
+    const min = grip.mid.y;
+    if (sample(times[i]!) < min) best = i;
+  }
+  let lo = times[best - 1] ?? 0,
+    hi = times[best + 1] ?? end;
+  while (hi - lo > 1e-5) {
+    const third = (hi - lo) / 3;
+    if (sample(lo + third) < sample(hi - third)) hi -= third;
+    else lo += third;
+  }
+  mixer.stopAllAction();
+  grips.set(clip, grip);
+  return grip;
+}
 
 const RED = 0xff3028;
-/** Bryła Kolosa: beton w szarościach, czerwona jest tylko krawędź zapowiedzi. */
-const CONCRETE = 0x8a8f96;
 /** Bariera Orbis: biel i zieleń (akcent frakcji), bez cyanu. */
 const SHIELD = 0x8dffb4;
 const lift = 0.05;
@@ -116,6 +176,10 @@ export class ZoneView {
   private readonly halo: Mesh;
   private readonly crate: Mesh;
   private readonly crateEdges: LineSegments;
+  private left?: Object3D;
+  private right?: Object3D;
+  private groundYaw?: number;
+  private readonly groundCenter = new Vector3();
   private readonly materials: (
     MeshBasicMaterial | LineBasicMaterial | ShaderMaterial
   )[] = [];
@@ -123,6 +187,8 @@ export class ZoneView {
   private readonly inverse = new Matrix4();
   private readonly a = new Vector3();
   private readonly b = new Vector3();
+  private readonly edge = new Vector3();
+  private readonly offset = new Vector3();
   private ageS = 0;
 
   constructor(
@@ -215,7 +281,12 @@ export class ZoneView {
     this.fill = new Mesh(fill, mat(RED, 0.18));
     this.fill.rotation.x = -Math.PI / 2;
     this.halo = new Mesh(ball, mat(RED, 0.5, true));
-    this.crate = new Mesh(box, mat(CONCRETE, 1));
+    // Beton w szarościach, czerwona jest tylko krawędź zapowiedzi.
+    const crate = crateGeometry();
+    const crateMat = crateMaterial();
+    this.geometries.push(crate);
+    this.materials.push(crateMat);
+    this.crate = new Mesh(crate, crateMat);
     const edgeMat = new LineBasicMaterial({
       color: RED,
       toneMapped: false,
@@ -238,9 +309,9 @@ export class ZoneView {
       this.frame.add(mesh);
     }
     // Rzucana bryła jest w układzie wroga (dziecko korzenia), więc zawsze trzyma się jego rąk.
-    this.crate.userData.noOutline = true;
     this.crateEdges.userData.noOutline = true;
     this.prop.add(this.crate, this.crateEdges);
+    this.prop.name = 'heldCrate';
     this.prop.visible = false;
     root.add(this.prop);
     this.fill.renderOrder = this.ring.renderOrder = 2;
@@ -253,6 +324,7 @@ export class ZoneView {
     this.ageS += Math.max(0, frameDt);
     for (const m of this.frame.children) m.visible = false;
     this.prop.visible = false;
+    if (s.move?.kind !== 'throw') this.groundYaw = undefined;
     if (s.state === 'dead' || this.enemy.removed) return;
     this.root.updateWorldMatrix(true, false);
     this.inverse.copy(this.root.matrixWorld).invert();
@@ -383,18 +455,112 @@ export class ZoneView {
     this.ring.visible = this.fill.visible = true;
   }
 
-  /** Bryła nad głową Kolosa: rośnie ku górze w czasie zapowiedzi i drży tuż przed rzutem. */
+  /** Przy pełnym skręcie prognozujemy kierunek chwytu z uwzględnieniem
+   * wykładniczego wygładzania obrotu korzenia w EnemyView. */
+  private placeOnFloor(
+    move: NonNullable<Enemy['current']['move']>,
+    grip: ReturnType<typeof crateGrip>,
+    initial: number,
+  ) {
+    if (this.groundYaw === undefined) {
+      const { current, previous, definition } = this.enemy;
+      const time = grip.time * move.durationS - move.t;
+      const tau = tuning.enemies.gaitMotion.yawSmoothS;
+      const lag = 1 - Math.exp(-time / tau);
+      const rate = angleDelta(previous.yaw, current.yaw) / SIM_DT;
+      const turning =
+        Math.abs(rate) >= (definition.turnRateDegS * Math.PI) / 180 - 1e-6;
+      const facing = this.root.rotation.y;
+      const predicted =
+        facing +
+        angleDelta(facing, current.yaw) * lag +
+        (turning ? rate * (time - tau * lag) : 0);
+      this.groundYaw = predicted + grip.yaw;
+      this.groundCenter.copy(grip.mid);
+      this.groundCenter.y = definition.throw!.crateM / 2;
+      this.groundCenter.z += tuning.enemies.zone.propGripM * Math.cos(initial);
+      this.groundCenter
+        .applyAxisAngle(this.a.set(0, 1, 0), predicted)
+        .add(move.from ?? current.position);
+    }
+    this.prop.position.copy(this.groundCenter).applyMatrix4(this.inverse);
+    this.prop.rotation.set(0, this.groundYaw - this.root.rotation.y, 0, 'YXZ');
+  }
+
   private renderProp(move: NonNullable<Enemy['current']['move']>): void {
     const k = tuning.enemies.zone;
-    const size = this.enemy.definition.throw?.crateM ?? 0.8;
-    const progress = Math.min(1, move.t / Math.max(move.durationS, 1e-6));
-    const y = k.propLowM + (k.propHighM - k.propLowM) * progress;
-    const shake = progress > 0.8 ? Math.sin(this.ageS * 60) * 0.03 : 0;
-    this.prop.position.set(shake, y, 0.3);
-    this.prop.rotation.set(0.15, this.ageS * 0.8, 0.1);
+    const d = this.enemy.definition;
+    const size = d.throw!.crateM;
     this.prop.scale.setScalar(size);
     this.prop.visible = true;
     this.crate.visible = this.crateEdges.visible = true;
+    const progress = unit(move.t / move.durationS);
+    const clip = motionClips.get('Throw_Crate');
+    this.left ??= this.root.getObjectByName('DEF-handL');
+    this.right ??= this.root.getObjectByName('DEF-handR');
+    const mid = this.prop.position;
+    if (clip && this.left && this.right) {
+      const grip = crateGrip(clip, this.root, this.left);
+      const radius = k.propGripM;
+      const initial = Math.asin(clamp((size / 2 - grip.mid.y) / radius, 1));
+      if (progress < grip.time) return this.placeOnFloor(move, grip, initial);
+      this.left.getWorldPosition(this.a).applyMatrix4(this.inverse);
+      this.right.getWorldPosition(this.b).applyMatrix4(this.inverse);
+      mid.copy(this.a).lerp(this.b, 0.5);
+      const yaw = Math.atan2(this.b.z - this.a.z, this.a.x - this.b.x);
+      // Nadgarstki podnoszą tylną krawędź. Przechodząc nad hełmem
+      // podpierają spód. Obrót w poziomie wyznacza rozstaw dłoni.
+      const head = d.body!.headY;
+      const lift = smooth(unit((mid.y - grip.mid.y) / (head - grip.mid.y)));
+      const above =
+        smooth(
+          unit(
+            (k.propOverheadFromM - mid.z) /
+              (k.propOverheadFromM - k.propOverheadToM),
+          ),
+        ) * lift;
+      let angle =
+        initial +
+        (k.propLiftRad - initial) * lift +
+        (k.propOverheadRad - k.propLiftRad) * above;
+      // Dociągnięcie do wylotu z stepThrow po tym samym okręgu chwytu.
+      const release = smooth(
+        unit(1 - (move.durationS - move.t) / k.propReleaseS),
+      );
+      const target = Math.atan2(head + 0.4 - mid.y, 0.5 - mid.z);
+      angle += (Math.max(target, k.propReleaseMinRad) - angle) * release;
+      const pickup = 1 - smooth(unit((mid.y - grip.mid.y) / size));
+      // Gdy kontroler osiada na podłożu, utrzymaj dolną krawędź nad ziemią.
+      if (this.groundYaw !== undefined && pickup > 0) {
+        const floor = this.groundCenter.y - this.root.position.y;
+        angle = Math.max(angle, Math.asin(clamp((floor - mid.y) / radius, 1)));
+      }
+      const shake =
+        progress > 0.8 ? Math.sin(this.ageS * 60) * k.propShakeM : 0;
+      mid.x += shake;
+      // Dłonie w wyrzucie nie są na jednej wysokości: skrzynia zostaje prostopadle do ich osi.
+      const axis = this.edge.copy(this.b).sub(this.a).normalize();
+      this.offset.set(0, radius * Math.sin(angle), radius * Math.cos(angle));
+      mid.add(
+        this.offset
+          .addScaledVector(axis, -this.offset.dot(axis) * lift)
+          .setLength(radius),
+      );
+      if (this.groundYaw !== undefined && pickup > 0) {
+        // Po zmianie kierunku przed chwytem dopasuj miejsce podparcia
+        // wzdłuż krawędzi, tylko w granicach wolnego miejsca po bokach dłoni.
+        const margin = Math.max(0, (size - this.a.distanceTo(this.b)) / 2);
+        const edge = this.a.set(Math.cos(yaw), 0, -Math.sin(yaw));
+        const delta = this.b
+          .copy(this.groundCenter)
+          .applyMatrix4(this.inverse)
+          .sub(mid);
+        mid.addScaledVector(edge, pickup * clamp(delta.dot(edge), margin));
+      } else this.groundYaw = undefined;
+      this.prop.rotation.set((-lift * Math.PI) / 2, yaw, 0, 'YXZ');
+    } else {
+      mid.set(0, size / 2, size);
+    }
   }
 
   dispose(): void {

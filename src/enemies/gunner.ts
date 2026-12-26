@@ -1,4 +1,6 @@
 import { deathDirection, deathDuration } from './enemyDeath';
+import { Capsule, QueryFilterFlags } from '@dimforge/rapier3d-compat';
+import { CollisionGroup, interactionGroups } from '../physics';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
 import { cloneMove, leapPosition } from './assaulterMoves';
 import { Flight } from './flight';
@@ -35,6 +37,7 @@ import type {
 } from './types';
 
 const epsilon = 1e-6;
+const upright = { x: 0, y: 0, z: 0, w: 1 };
 const copy = (s: EnemySnapshot): EnemySnapshot => ({
   ...s,
   position: { ...s.position },
@@ -52,6 +55,15 @@ export class Gunner implements Enemy {
   moveGoalFinal?: boolean;
   routeToPlayer?: boolean;
   tacticalGoal?: Vec3;
+  orders?: Enemy['orders'];
+  private readonly remembered = {
+    id: -1,
+    position: { x: 0, y: 0, z: 0 },
+    height: undefined as number | undefined,
+  };
+  private indirect = false;
+  private readonly coverCenter = { x: 0, y: 0, z: 0 };
+  private readonly coverCapsule?: Capsule;
   private coverPhase: 'travel' | 'hold' | 'exit' | null = null;
   private coverExit: Vec3 | null = null;
   private coverS = 0;
@@ -84,6 +96,8 @@ export class Gunner implements Enemy {
   private stunS = 0;
   private strafe = 0;
   private shots = 0;
+  /** Następny strzał z lewej lufy (`muzzleLeft`). */
+  private leftNext = false;
   private nextShotS = 0;
   private probeS = 0;
   private readonly nudge = new RouteNudge();
@@ -173,6 +187,11 @@ export class Gunner implements Enemy {
       position,
       definition,
     );
+    if (definition.grenade && deps.cover) {
+      const b = definition.body;
+      const r = (b.moveRadius ?? b.radius) + b.controllerOffset;
+      this.coverCapsule = new Capsule(b.height / 2 - r, r);
+    }
     // Większe kadłuby, skoczkowie, sieć i laser oznaczający zostają przy własnych taktykach.
     if (
       deps.cover &&
@@ -184,8 +203,12 @@ export class Gunner implements Enemy {
       !definition.net &&
       !definition.mark &&
       !this.isDecoy &&
-      (definition.body.moveRadius ?? definition.body.radius) <=
-        deps.cover.map.config.capsuleRadiusM
+      ((definition.body.moveRadius ?? definition.body.radius) <=
+        deps.cover.map.config.capsuleRadiusM ||
+        (definition.grenade &&
+          definition.body.radius + definition.body.controllerOffset <
+            deps.cover.map.config.capsuleRadiusM +
+              deps.cover.map.config.wallGapM))
     )
       this.cover = new CoverUser(
         deps.cover,
@@ -404,7 +427,7 @@ export class Gunner implements Enemy {
         dir: deathDirection(dir ?? undefined),
         durationS: this.isDecoy
           ? this.ctx.tuning.enemies.concealment.decoyDissolveS
-          : deathDuration(tags, this.ctx.tuning.enemies),
+          : deathDuration(tags, this.ctx.tuning.enemies, this.definition),
       };
     this.transition('dead');
   }
@@ -418,12 +441,15 @@ export class Gunner implements Enemy {
       this.evadeS = 0;
       this.peekS = 0;
     }
+    if (state === 'burst') this.current.burstAgeS = 0;
+    else if (state !== 'cooldown') delete this.current.burstAgeS;
     this.current.state = state;
     this.current.stateTimeS = 0;
     delete this.current.knockdown;
     this.body.resetHurtboxes();
     // Token trzyma tylko celowanie i seria; po niej strzela następny (ostrzał zaporowy).
     if (state !== 'aim' && state !== 'burst') {
+      this.indirect = false;
       this.releaseToken();
       this.aimPoint = null;
       this.current.aim = undefined;
@@ -486,7 +512,8 @@ export class Gunner implements Enemy {
 
   private muzzle(): Vec3 {
     const { position: p, yaw } = this.current;
-    const m = this.ranged.muzzle;
+    const m =
+      (this.leftNext && this.definition.muzzleLeft) || this.ranged.muzzle;
     return {
       x: p.x + Math.cos(yaw) * m.x + Math.sin(yaw) * m.z,
       y: p.y + m.y,
@@ -671,6 +698,27 @@ export class Gunner implements Enemy {
     return this.deps.statuses?.has(this.id, 'jammed') ?? false;
   }
 
+  /** Dla szerszej kapsuły sprawdzamy też sąsiednie bryły w miejscu wychylenia. */
+  private readonly fitsCover = (feet: Vec3): boolean => {
+    const body = this.definition.body!;
+    const radius = body.moveRadius ?? body.radius;
+    if (radius <= this.deps.cover!.map.config.capsuleRadiusM) return true;
+    if (!this.coverCapsule) return false;
+    const half = body.height / 2;
+    const skin = body.controllerOffset;
+    Object.assign(this.coverCenter, feet);
+    this.coverCenter.y += half + skin;
+    return (
+      this.deps.world.intersectionWithShape(
+        this.coverCenter,
+        upright,
+        this.coverCapsule,
+        QueryFilterFlags.EXCLUDE_SENSORS,
+        interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+      ) === null
+    );
+  };
+
   /** Punkt z mapy osłon; false = brak mapy, punktu albo zagłuszenie. */
   private takeCover(target: Vec3, avoidPointId?: number): boolean {
     if (!this.cover || this.jammed()) return false;
@@ -696,6 +744,7 @@ export class Gunner implements Enemy {
       },
       {
         losBlocked: (from, to) => !clearWorld(this.deps, from, to),
+        fits: this.fitsCover,
         // Tylko prosta droga całej sylwetki, z obecnej pozycji.
         reachable: (from, to) => {
           const dx = to.x - from.x,
@@ -869,7 +918,10 @@ export class Gunner implements Enemy {
   /** Przerwa po serii; Minerka stawia miny co `intervalS`. */
   private cooldownS(): number {
     return (
-      (this.definition.mines?.intervalS ?? this.definition.cooldownS) /
+      ((this.current.role === 'suppress'
+        ? this.ctx.tuning.enemies.tactics.suppressBreak
+        : 1) *
+        (this.definition.mines?.intervalS ?? this.definition.cooldownS)) /
       attackRate(this.stats)
     );
   }
@@ -886,12 +938,14 @@ export class Gunner implements Enemy {
     const ordnance = this.deps.ordnance;
     if (!ordnance) return;
     const origin = this.muzzle();
-    const live = this.deps.getTarget();
-    const target: OrdnanceTarget = {
-      position: { ...aim },
-      ...(live?.velocity ? { velocity: live.velocity } : {}),
-      ...(live?.height !== undefined ? { height: live.height } : {}),
-    };
+    const live = this.indirect ? null : this.deps.getTarget();
+    const target: OrdnanceTarget = this.indirect
+      ? this.remembered
+      : {
+          position: { ...aim },
+          ...(live?.velocity ? { velocity: live.velocity } : {}),
+          ...(live?.height !== undefined ? { height: live.height } : {}),
+        };
     let launched = false;
     this.cooldownMul = 1;
     if (d.grenade) {
@@ -1164,7 +1218,11 @@ export class Gunner implements Enemy {
     const dx = at.x - origin.x,
       dy = at.y - origin.y,
       dz = at.z - origin.z;
-    const spread = (this.ranged.spreadDeg * Math.PI) / 180;
+    const spread =
+      ((this.ranged.spreadDeg * Math.PI) / 180) *
+      (this.current.role === 'suppress'
+        ? this.ctx.tuning.enemies.tactics.suppressSpread
+        : 1);
     const yaw =
       (this.definition.kind === 'turret'
         ? this.current.yaw
@@ -1186,6 +1244,10 @@ export class Gunner implements Enemy {
       lifetimeS: this.ranged.projectileLifetimeS,
       tags: this.ranged.projectileTags ?? ['#gun'],
     });
+    if (this.definition.muzzleLeft) {
+      this.current.shotLeft = this.leftNext;
+      this.leftNext = !this.leftNext;
+    }
   }
 
   /**
@@ -1261,6 +1323,8 @@ export class Gunner implements Enemy {
     const t = this.ctx.tuning.enemies;
     // Osłona tylko dla Strzelca: Snajper po strzale zostaje na pozycji (F2-13).
     if (
+      this.current.role === 'suppress' ||
+      this.indirect ||
       this.definition.kind !== 'gunner' ||
       this.definition.stationary ||
       this.definition.barrier ||
@@ -1435,6 +1499,7 @@ export class Gunner implements Enemy {
       r = this.ranged;
     s.stateTimeS += dt;
     if (s.shotTimeS !== undefined) s.shotTimeS += dt;
+    if (s.burstAgeS !== undefined) s.burstAgeS += dt;
     s.speed = 0;
     this.salvoTimerS = Math.max(0, this.salvoTimerS - dt);
     this.radiators?.tick(dt);
@@ -1467,12 +1532,40 @@ export class Gunner implements Enemy {
     this.sinceHitS += dt;
     this.evadeS = Math.max(0, this.evadeS - dt);
     this.peekRetryS = Math.max(0, this.peekRetryS - dt);
-    const target = this.deps.getTarget();
+    const live = this.deps.getTarget();
+    const orders = this.orders;
+    const camp = orders?.camp;
+    const artillery = !!(d.grenade || d.mortar) && !!camp;
+    const flush = artillery && camp.leftS > 0 && live?.id === camp.last.id;
+    const unseen = artillery && !camp.visible;
+    const offer = flush && !camp.used;
+    if (offer && !this.indirect) {
+      this.remembered.id = camp.last.id;
+      this.remembered.height = camp.last.height;
+      Object.assign(this.remembered.position, camp.last.position);
+    }
+    const target: ReturnType<EnemyDependencies['getTarget']> =
+      live && (this.indirect || offer) ? this.remembered : live;
     const dx = target ? target.position.x - s.position.x : 0;
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
     const los =
-      target !== null && !target.guessed && this.hasLos(target.position);
+      target !== null &&
+      !target.guessed &&
+      (this.indirect ||
+        offer ||
+        (!unseen && !flush && this.hasLos(target.position)));
+    s.targetDistanceM = los && !this.indirect && !offer ? distance : undefined;
+    const regroup = s.shaken && s.state !== 'aim' && s.state !== 'burst';
+    const maneuver = orders?.moving || regroup;
+    if (maneuver || flush || unseen || target?.guessed) {
+      this.cancelCover();
+      this.coverPhase = null;
+      this.tacticalGoal = undefined;
+      this.peekS = 0;
+      if (flush && !this.indirect && (s.state === 'aim' || s.state === 'burst'))
+        this.transition('reposition');
+    }
     // Zagłuszony albo bez celu porzuca osłonę i zwalnia punkt.
     if (this.cover?.active && (!target || this.jammed())) {
       this.cancelCover();
@@ -1495,10 +1588,12 @@ export class Gunner implements Enemy {
     const engage =
       los &&
       distance <= this.maxRange &&
-      (distance >=
-        this.ranged.preferredRange - this.ranged.rangeTolerance - epsilon ||
-        (s.state === 'reposition' &&
-          s.stateTimeS >= this.ctx.tuning.enemies.closeShotAfterS));
+      (offer
+        ? distance >= (d.grenade ?? d.mortar)!.minRangeM
+        : distance >=
+            this.ranged.preferredRange - this.ranged.rangeTolerance - epsilon ||
+          (s.state === 'reposition' &&
+            s.stateTimeS >= this.ctx.tuning.enemies.closeShotAfterS));
     if (this.peekS > epsilon) {
       this.peekS -= dt;
       const goal = this.tacticalGoal;
@@ -1533,6 +1628,8 @@ export class Gunner implements Enemy {
     if (
       target &&
       !target.guessed &&
+      !maneuver &&
+      !flush &&
       !los &&
       !this.definition.stationary &&
       !this.wheels &&
@@ -1550,21 +1647,26 @@ export class Gunner implements Enemy {
       this.coverPhase !== null ||
       (this.cover?.active ?? false) ||
       this.peekS > epsilon;
-    const march =
-      this.moveGoal &&
-      // Wieżyczka jezdna kończy przerwę po serii, zanim ruszy trasą.
-      !(this.wheels && s.state === 'cooldown') &&
-      (!target ||
-        (this.routeToPlayer
-          ? !busy &&
-            !engage &&
-            // Bez linii strzału idzie do gracza także ostatnim prostym odcinkiem, zamiast stać za osłoną.
-            (!los || this.moveGoalFinal === false || distance > this.maxRange)
-          : distance >
-            (this.carry?.defendRangeM ??
-              this.ctx.tuning.modes.conquest.detectRangeM)))
-        ? this.moveGoal
-        : undefined;
+    const march = orders?.moving
+      ? this.moveGoal
+      : this.indirect || offer
+        ? undefined
+        : this.moveGoal &&
+            // Wieżyczka jezdna kończy przerwę po serii, zanim ruszy trasą.
+            !(this.wheels && s.state === 'cooldown') &&
+            (!target ||
+              (this.routeToPlayer
+                ? !busy &&
+                  !engage &&
+                  // Bez linii strzału idzie do gracza także ostatnim prostym odcinkiem, zamiast stać za osłoną.
+                  (!los ||
+                    this.moveGoalFinal === false ||
+                    distance > this.maxRange)
+                : distance >
+                  (this.carry?.defendRangeM ??
+                    this.ctx.tuning.modes.conquest.detectRangeM)))
+          ? this.moveGoal
+          : undefined;
     // Marsz do celu trybu przerywa manewr osłony (stary punkt przesłaniałby marsz).
     if (march && busy) {
       this.cancelCover();
@@ -1573,7 +1675,17 @@ export class Gunner implements Enemy {
       this.peekS = 0;
       this.tacticalGoal = undefined;
     }
-    if (target && !march && !s.controlled && s.state !== 'stunned') {
+    if (
+      target &&
+      !target.guessed &&
+      !flush &&
+      !unseen &&
+      !this.indirect &&
+      !maneuver &&
+      !march &&
+      !s.controlled &&
+      s.state !== 'stunned'
+    ) {
       const health = this.deps.damage.health(this.id);
       // Z mapą osłon pierwsze zauważenie gracza to od razu okazja do schowania się.
       if (
@@ -1618,7 +1730,7 @@ export class Gunner implements Enemy {
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
         this.transition(target ? 'reposition' : 'idle');
-    } else if (march) {
+    } else if (march || regroup) {
       if (s.state !== 'reposition') this.transition('reposition');
     } else if (!target) {
       if (s.state !== 'idle') this.transition('idle');
@@ -1656,6 +1768,10 @@ export class Gunner implements Enemy {
         this.engage()
       ) {
         this.salvoActive = this.salvoReady(distance);
+        if (offer) {
+          this.indirect = true;
+          camp.used = true;
+        }
         this.transition('aim');
       } else if (
         s.state === 'aim' &&
@@ -1675,7 +1791,7 @@ export class Gunner implements Enemy {
         if (this.shots >= this.burstCount()) {
           this.transition('cooldown');
           this.wheels?.relocate();
-          this.seekCover(target.position);
+          if (!flush) this.seekCover(target.position);
         }
       }
     }
@@ -1697,7 +1813,11 @@ export class Gunner implements Enemy {
       const via = goal === march && this.moveGoalFinal === false;
       if (
         gap >
-        (march && !via ? this.ctx.tuning.modes.conquest.goalStopM : epsilon)
+        (march && !via
+          ? orders?.moving
+            ? this.ctx.tuning.enemies.tacticArrivalM
+            : this.ctx.tuning.modes.conquest.goalStopM
+          : epsilon)
       ) {
         // Droga do osłony jest sprawdzona z góry; próba ściany odbijałaby tuż przed nią.
         // Trasa nawigacji sama omija ściany. Krok w bok przed narożnikiem mebla odbijał wroga w kółko.
@@ -1727,6 +1847,8 @@ export class Gunner implements Enemy {
       s.state === 'reposition' &&
       !this.coverPhase &&
       !this.cover?.active &&
+      !regroup &&
+      !(s.role === 'suppress' && los && distance <= this.maxRange) &&
       target &&
       distance > epsilon
     ) {
@@ -1786,6 +1908,23 @@ export class Gunner implements Enemy {
       vz += z * strength;
     }
     const movement = this.body.move(dt, vx, vz, this.ctx.tuning);
+    if (movement.distance > 0)
+      s.heading = Math.atan2(
+        movement.position.x - s.position.x,
+        movement.position.z - s.position.z,
+      );
+    if (s.state === 'cooldown' && target) {
+      const m = this.ranged.muzzle;
+      const sin = Math.sin(s.yaw),
+        cos = Math.cos(s.yaw);
+      s.aimPitch = Math.atan2(
+        target.position.y - movement.position.y - m.y,
+        Math.hypot(
+          target.position.x - movement.position.x - cos * m.x - sin * m.z,
+          target.position.z - movement.position.z + sin * m.x - cos * m.z,
+        ),
+      );
+    } else delete s.aimPitch;
     s.position = movement.position;
     s.speed = movement.distance / dt;
     s.distance += movement.distance;

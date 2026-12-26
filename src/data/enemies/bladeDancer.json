@@ -1,5 +1,6 @@
 {
   "id": "bladeDancer",
+  "temperament": "aggressive",
   "threatCost": 1.5,
   "kind": "assaulter",
   "model": "enemy_blade_dancer",

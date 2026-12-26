@@ -1,5 +1,6 @@
 {
   "id": "spider",
+  "temperament": "machine",
   "threatCost": 3,
   "kind": "gunner",
   "view": "spider",

@@ -11,6 +11,7 @@ import {
   Vector3,
 } from 'three';
 import type { Enemy } from './types';
+import { tuning } from '../core/tuning';
 
 const green = 0x22d478;
 const pale = 0xcaffe0;
@@ -30,6 +31,12 @@ function flat<T extends Mesh>(mesh: T): T {
  * Czysto renderowy: czyta tylko `enemy.current/previous.healBeam`.
  */
 export class HealBeamView {
+  private static readonly byRoot = new WeakMap<Object3D, HealBeamView>();
+  static setHand(root: Object3D, point: Vector3) {
+    const view = this.byRoot.get(root);
+    if (view) view.origin.copy(point);
+  }
+  private readonly origin = emitterAt.clone();
   private readonly beam: Mesh;
   private readonly core: Mesh;
   private readonly glow: Mesh;
@@ -48,13 +55,20 @@ export class HealBeamView {
   constructor(
     private readonly enemy: Enemy,
     private readonly root: Object3D,
+    private readonly style: Pick<
+      typeof tuning.enemies.enemyMotions,
+      'healWidth' | 'healTaper' | 'healOpacity'
+    > = tuning.enemies.enemyMotions,
   ) {
+    HealBeamView.byRoot.set(root, this);
     const lit = this.material(green, 1);
     const white = this.material(0xe4e9e2, 1);
     const grey = this.material(0x6f7873, 1);
-    const beamMaterial = this.material(green, 0.85);
-    const coreMaterial = this.material(pale, 0.95);
-    const unit = this.geometry(new CylinderGeometry(1, 1, 1, 10, 1, true));
+    const beamMaterial = this.material(green, 0.85 * style.healOpacity);
+    const coreMaterial = this.material(pale, 0.95 * style.healOpacity);
+    const unit = this.geometry(
+      new CylinderGeometry(1, style.healTaper, 1, 10, 1, true),
+    );
     const sphere = this.geometry(new SphereGeometry(1, 12, 8));
     // Mały biały zbiornik Helixa na łopatkach (ok. 0,25 × 0,45 m) z zielonym okienkiem.
     const body = new Mesh(
@@ -90,6 +104,7 @@ export class HealBeamView {
     root.add(this.tank, hose, this.orb);
     this.beam = flat(new Mesh(unit, beamMaterial));
     this.core = flat(new Mesh(unit, coreMaterial));
+    this.beam.name = this.core.name = 'healRay';
     this.glow = flat(new Mesh(sphere, beamMaterial));
     const ring = this.geometry(new RingGeometry(0.88, 1, 40));
     for (let i = 0; i < 2; i++) {
@@ -147,17 +162,17 @@ export class HealBeamView {
         before.feet.z + (now.feet.z - before.feet.z) * alpha,
       ),
     );
-    const direction = this.c.copy(chest).sub(emitterAt);
+    const direction = this.c.copy(chest).sub(this.origin);
     const length = direction.length();
     if (length < 1e-4) return;
     direction.divideScalar(length);
     const place = (mesh: Mesh, radius: number) => {
-      mesh.position.copy(emitterAt).addScaledVector(direction, length / 2);
+      mesh.position.copy(this.origin).addScaledVector(direction, length / 2);
       mesh.quaternion.setFromUnitVectors(this.up, direction);
       mesh.scale.set(radius, length, radius);
     };
-    place(this.beam, 0.1 + 0.05 * pulse);
-    place(this.core, 0.04 + 0.016 * pulse);
+    place(this.beam, (0.1 + 0.05 * pulse) * this.style.healWidth);
+    place(this.core, (0.04 + 0.016 * pulse) * this.style.healWidth);
     this.glow.position.copy(chest);
     this.glow.scale.setScalar(0.34 + 0.16 * pulse);
     for (let i = 0; i < this.rings.length; i++) {
@@ -170,6 +185,7 @@ export class HealBeamView {
   }
 
   dispose(): void {
+    HealBeamView.byRoot.delete(this.root);
     this.tank.removeFromParent();
     this.hose.removeFromParent();
     for (const mesh of [

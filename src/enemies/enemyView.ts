@@ -1,4 +1,13 @@
 import { CoverPose } from './cover/coverPose';
+import { EnemyTrails, markLeftBlade } from './animation/enemyTrails';
+import { BodyLayers } from './animation/bodyLayers';
+import { Motion } from './animation/motion';
+import { motionSets, motionSet, watchMotions } from './animation/motionSet';
+import {
+  loadMotions,
+  prepareMotions,
+  type MotionPlayer,
+} from './animation/motionPlayer';
 import { gaitClipTime, usesGait } from './enemyAnimation';
 import {
   AdditiveBlending,
@@ -37,10 +46,14 @@ import { gaitWeights, rifleman, selectEnemyAnimation } from './enemyAnimation';
 import { angleDelta } from './locomotion';
 import {
   knockdownFrame,
+  knockdownClipFrame,
+  stunDuration,
   knockdownOffset,
   type KnockdownPose,
 } from './enemyKnockdown';
 import { EnemyFlinch } from './enemyFlinch';
+import { ReloadProp } from './reloadProp';
+import { HealBeamView } from './healBeamView';
 import { deathPose } from './enemyDeath';
 import type { EventBus } from '../core/events';
 import {
@@ -223,6 +236,9 @@ const spineWorld = new Quaternion();
 const aimAxis = new Vector3();
 
 const up = new Vector3(0, 1, 0);
+const rangedPulse = ['muzzle', 'visor'];
+const bladePulse = ['executor_blade', 'visor', 'chest_core'];
+const meleePulse = ['baton_tip', 'visor'];
 const templates = new Map<string, Promise<Object3D | null>>();
 /** Domyślny model archetypu, gdy dane nie podają pola model. */
 export const defaultModel = (kind: string): string =>
@@ -257,7 +273,9 @@ export function loadEnemyModel(name: string): Promise<Object3D | null> {
   if (cached) return cached;
   const template = new GLTFLoader()
     .loadAsync(`/assets/models/${name}.glb`)
-    .then(({ scene, animations }) => {
+    .then(async ({ scene, animations }) => {
+      if (motionSets[name] && scene.getObjectByName('DEF-hips'))
+        await loadMotions();
       scene.animations = animations ?? [];
       const materials = new Set<import('three').Material>();
       scene.traverse((node) => {
@@ -268,6 +286,7 @@ export function loadEnemyModel(name: string): Promise<Object3D | null> {
             materials.add(material);
       });
       applyStyle(scene);
+      if (motionSets[name] === 'twin') markLeftBlade(scene);
       mergeRigidParts(scene, new Set(NAMED_PARTS), rigidProxies(scene));
       mergeStaticSiblings(scene, staticKeep);
       markGlowNoOutline(scene);
@@ -301,12 +320,28 @@ export class EnemyView {
   private joints: KipJoint[];
   private articulated = false;
   private knockPose: KnockdownPose | null = null;
+  private readonly reactionBase = Array.from(
+    { length: 4 },
+    () => new Quaternion(),
+  );
   private mixer?: AnimationMixer;
+  private layers?: BodyLayers;
+  private motions?: MotionPlayer;
+  private reloadProp?: ReloadProp;
+  private trails?: EnemyTrails;
+  private readonly events?: ReturnType<typeof watchMotions>;
+  private forceAim = false;
+  private animationAlpha = 1;
+  private pitch = 0;
+  private weights: [number, number, number] = [0, 0, 0];
+  private selection?: ReturnType<typeof selectEnemyAnimation>;
   private action?: AnimationAction;
   private gait?: AnimationAction[];
   private gaitFade = 0;
   private spine?: Object3D;
   private flinchBones?: {
+    left?: Object3D;
+    right?: Object3D;
     torso: Object3D | undefined;
     head: Object3D | undefined;
   };
@@ -331,6 +366,7 @@ export class EnemyView {
   private pendingAnimationS = 0;
   private animationPending = false;
   private readonly laser?: Mesh;
+  private healEmitter?: Object3D;
   private shield?: Object3D;
   private fallbackShield?: Mesh;
   private readonly shieldRest = new Vector3();
@@ -348,7 +384,7 @@ export class EnemyView {
   private readonly heavyColor = new Color();
   private readonly heavyEndColor = new Color();
   private shieldMaterial?: MeshBasicMaterial;
-  /** Iskry lądowania z kip-upu (kosmetyka; prędkości losowane przy każdym lądowaniu). */
+  /** Iskry przy kontakcie z podłogą. */
   private sparks?: Points<PointsGeometry, PointsMaterial>;
   private sparkVelocity: number[] = [];
   private sparkSeeded = false;
@@ -368,7 +404,9 @@ export class EnemyView {
     loadModels = true,
     bus?: EventBus,
   ) {
-    this.flinch = new EnemyFlinch(enemy.id, bus);
+    this.flinch = new EnemyFlinch(enemy.id, bus, enemy);
+    if (loadModels && motionSet(enemy.definition))
+      this.events = watchMotions(enemy, bus);
     if (enemy.definition.id === 'lind' && enemy instanceof Boss) {
       this.lind = new LindView(enemy);
       this.root.add(this.lind.root);
@@ -557,6 +595,8 @@ export class EnemyView {
         this.coverPose = CoverPose.of(instance);
         this.flinch.restore();
         this.flinchBones = {
+          left: instance.getObjectByName('DEF-upper_armL'),
+          right: instance.getObjectByName('DEF-upper_armR'),
           torso: instance.getObjectByName('DEF-spine002') ?? this.spine,
           head:
             instance.getObjectByName('DEF-head') ??
@@ -568,8 +608,21 @@ export class EnemyView {
         });
         if (this.skins.length && source.animations.length) {
           this.mixer = new AnimationMixer(instance);
+          this.layers = BodyLayers.of(instance, enemy, source.animations);
+          if (this.events) {
+            this.motions = prepareMotions(
+              instance,
+              enemy,
+              this.mixer,
+              this.actions,
+            );
+            this.events.ctx.available = this.actions;
+          }
           for (const clip of source.animations)
-            this.actions.set(clip.name, this.mixer.clipAction(clip));
+            this.actions.set(
+              clip.name,
+              this.mixer.clipAction(this.layers?.clip(clip) ?? clip),
+            );
           // Konserwatywna sfera obejmuje kończyny także po zmianie pozy.
           for (const skin of this.skins) {
             skin.boundingSphere = new Sphere(
@@ -583,6 +636,8 @@ export class EnemyView {
           });
         }
         this.root.add(this.model);
+        if (enemy.definition.heal)
+          this.healEmitter = instance.getObjectByName('DEF-handR');
         if (enemy.definition.boss) {
           if (rifleman(enemy.definition)) {
             for (const name of ['monocle', 'collar', 'shoulder_pad_L']) {
@@ -596,6 +651,8 @@ export class EnemyView {
         }
         this.useModelShield();
         this.equipBlade();
+        if (this.motions)
+          this.trails = EnemyTrails.of(enemy, this.root, this.model);
         this.captureRest();
       });
   }
@@ -794,7 +851,7 @@ export class EnemyView {
     laser.scale.set(width, length, width);
   }
 
-  render(alpha: number, frameDt = 1 / 60): void {
+  render(alpha: number, frameDt = 1 / 60, aimPitch?: number): void {
     const { previous: a, current: b, definition } = this.enemy;
     const t = Math.max(0, Math.min(1, alpha));
     this.root.position.set(
@@ -811,6 +868,36 @@ export class EnemyView {
     const crouchFrom = a.cover?.crouch ?? 0;
     this.crouch = crouchFrom + ((b.cover?.crouch ?? 0) - crouchFrom) * t;
     this.torsoYaw = angleDelta(this.root.rotation.y, aimYaw);
+    const sameFrame =
+      this.animationAlpha === t && this.animationState === b.state;
+    const previousTime = this.animationTimeS;
+    this.animationAlpha = t;
+    // Pole opcjonalne także w snapshotach przekazywanych przez dekoratory widoku.
+    this.forceAim = aimPitch !== undefined;
+    aimPitch ??= b.aimPitch;
+    this.pitch = aimPitch ?? 0;
+    const channel = b.healBeam ?? b.support?.shield;
+    if (channel) {
+      const dx = channel.to.x - b.position.x,
+        dz = channel.to.z - b.position.z;
+      this.torsoYaw = angleDelta(this.root.rotation.y, Math.atan2(dx, dz));
+      this.pitch = Math.atan2(
+        channel.to.y - b.position.y - (definition.muzzle?.y ?? 0),
+        Math.hypot(dx, dz),
+      );
+    }
+    const muzzle = definition.muzzle ?? definition.boss?.muzzle;
+    if (this.layers && aimPitch === undefined && b.aim && muzzle) {
+      const sin = Math.sin(aimYaw),
+        cos = Math.cos(aimYaw);
+      this.pitch = Math.atan2(
+        b.aim.y - this.root.position.y - muzzle.y,
+        Math.hypot(
+          b.aim.x - this.root.position.x - cos * muzzle.x - sin * muzzle.z,
+          b.aim.z - this.root.position.z + sin * muzzle.x - cos * muzzle.z,
+        ),
+      );
+    }
     if (this.fallbackShield && this.shield === this.fallbackShield) {
       // Tarcza zastępcza blokuje zgodnie z kierunkiem celowania, nie korpusu.
       const sin = Math.sin(this.torsoYaw),
@@ -834,7 +921,9 @@ export class EnemyView {
       !this.enemy.removed;
     this.lind?.update(this.model);
     this.paragon?.update(frameDt, b.state);
+    this.reloadProp?.hide();
     if (collapsed) {
+      this.trails?.update(0, this.root.position, false, true, false);
       const k = Math.min(1, b.stateTimeS / (b.death?.durationS || 1));
       this.animationPending = false;
       this.model.position.y = -0.48 * k;
@@ -859,8 +948,9 @@ export class EnemyView {
       if (elbow) elbow.rotation.x = -1.95 * k;
       return;
     }
+    const { flashes, reduceMotion } = loadSettings();
     this.flinchRad =
-      (this.flinch.sample(frameDt, this.root.rotation.y) *
+      (this.flinch.sample(frameDt, this.root.rotation.y, reduceMotion) *
         tuning.vfx.enemyFlinchAngleDeg *
         Math.PI) /
       180;
@@ -869,41 +959,86 @@ export class EnemyView {
       this.restoreArticulation();
       this.flinch.restore();
     }
+    if (this.mixer) this.prepareAnimation(t, frameDt);
     this.applyKnockdown(t);
-    if (!b.knockdown && !b.controlled) {
+    if (b.healBeam && this.healEmitter) {
+      this.advanceAnimation();
+      HealBeamView.setHand(
+        this.root,
+        this.root.worldToLocal(this.healEmitter.getWorldPosition(laserFrom)),
+      );
+    }
+    // ReachView i ZoneView czytają kości dłoni przed onBeforeRender.
+    if (b.move?.kind === 'pull' || b.move?.kind === 'throw')
+      this.advanceAnimation();
+    const motion = this.motions?.sample.clip;
+    // Rekwizyt musi być widoczny już przy zbieraniu listy siatek.
+    if (motion === 'Rifle_Reload' || motion === 'Launcher_Reload')
+      this.advanceAnimation();
+    if (!motion && !b.knockdown && !b.controlled && !this.layers?.active()) {
       this.model.rotation.z +=
         (a.lean ?? 0) + ((b.lean ?? 0) - (a.lean ?? 0)) * t;
       if (!death) this.applyGaitMotion();
     }
     if (death) {
-      const pose = deathPose(
-        b.stateTimeS / death.durationS,
-        false,
-        tuning.enemies,
-      );
+      const progress = b.stateTimeS / death.durationS;
+      const slide = progress * tuning.enemies.deathCollapseSlideM;
       this.root.position.set(
-        b.position.x + death.dir.x * pose.slide,
+        b.position.x + death.dir.x * slide,
         b.position.y,
-        b.position.z + death.dir.z * pose.slide,
+        b.position.z + death.dir.z * slide,
       );
-      this.flinch.setDirection(death.dir, this.root.rotation.y);
-      knockAxis.set(this.flinch.pitch, 0, this.flinch.roll);
-      this.model.quaternion.setFromAxisAngle(knockAxis, pose.tilt);
-      this.flinchRad = pose.tilt * tuning.enemies.deathCollapseFoldRatio;
-      this.foldHead = true;
+      if (!motion) {
+        const pose = deathPose(progress, false, tuning.enemies);
+        this.flinch.setDirection(death.dir, this.root.rotation.y);
+        knockAxis.set(this.flinch.pitch, 0, this.flinch.roll);
+        this.model.quaternion.setFromAxisAngle(knockAxis, pose.tilt);
+        this.flinchRad = pose.tilt * tuning.enemies.deathCollapseFoldRatio;
+        this.foldHead = true;
+      }
     }
+    if (motion && (b.state === 'dead' || b.state === 'stunned'))
+      this.flinchRad = 0;
     if (this.shield) this.shield.visible = b.shieldUp === true;
+    if (this.paragon && b.state !== 'dead') {
+      this.advanceAnimation();
+      this.paragon.follow(frameDt);
+    }
     this.renderLaser();
     const heavy =
       b.state === 'telegraph' &&
       definition.attackTags?.includes(PIERCE_BLOCK_TAG) === true;
-    const flashes = loadSettings().flashes;
+    if (this.trails) {
+      const clear =
+        !this.root.visible ||
+        !this.model.visible ||
+        b.state === 'dead' ||
+        b.state === 'stunned' ||
+        !!b.cloak?.hidden ||
+        b.cloak?.alpha === 0 ||
+        b.move?.phase === 'gone';
+      // W tych ruchach broń nie tnie: hak i skrzynia lecą osobno, a taran prowadzi barkiem.
+      const tool = ['pull', 'throw', 'charge'].includes(b.move?.kind ?? '');
+      const swinging = !!this.motions?.sample.swinging && !tool;
+      // W pauzie pętla nadal przekazuje czas rzeczywisty, lecz stoi zarówno
+      // interpolacja, jak i zegar snapshotu. Długość śladu liczymy z frameDt.
+      const frozen = sameFrame && previousTime === this.animationTimeS;
+      // Renderer zbiera widoczne siatki przed onBeforeRender. Próbka musi już
+      // znać ostateczną pozę, również w pierwszej klatce widocznej wstęgi.
+      if (!clear && swinging && !frozen && frameDt > 0) this.advanceAnimation();
+      this.trails.update(
+        frozen ? 0 : frameDt,
+        this.root.position,
+        swinging,
+        clear,
+        reduceMotion || !flashes,
+      );
+    }
     this.updateHeavyMaterials(
       heavy,
       b.stateTimeS / Math.max(definition.telegraphS, Number.EPSILON),
     );
     const anim = definition.animation;
-    if (this.mixer) this.prepareAnimation(t);
     if (!anim) {
       if (!this.mixer) {
         this.applyFlinch();
@@ -911,38 +1046,94 @@ export class EnemyView {
       }
       return;
     }
-    for (const [node, rest] of this.rest) {
-      if (this.mixer && (node.type === 'Bone' || node instanceof SkinnedMesh))
-        continue;
-      // Korzeń modelu ustawia przewrócenie (applyKnockdown), nie poza spoczynkowa.
-      if (node === this.model) continue;
-      node.rotation.set(rest.x, rest.y, rest.z);
-      node.position.copy(rest.position);
-      node.scale.copy(rest.scale);
+    if (!this.mixer) {
+      for (const [node, rest] of this.rest) {
+        // Korzeń modelu ustawia przewrócenie (applyKnockdown), nie poza spoczynkowa.
+        if (node === this.model) continue;
+        node.rotation.set(rest.x, rest.y, rest.z);
+        node.position.copy(rest.position);
+        node.scale.copy(rest.scale);
+      }
+      const torso = this.model.getObjectByName('torso');
+      if (torso) torso.rotation.y += this.torsoYaw;
+      this.applyFlinch();
+      const rotate = (name: string, axis: 'x' | 'z', angle: number): void => {
+        const node = this.model.getObjectByName(name);
+        if (node) node.rotation[axis] += angle;
+      };
+      const phase =
+        ((a.distance + (b.distance - a.distance) * t) / anim.strideM) *
+        Math.PI *
+        2;
+      const walk =
+        Math.sin(phase) *
+        anim.walkAngle *
+        Math.min(1, (a.speed + (b.speed - a.speed) * t) / definition.moveSpeed);
+      for (const [side, sign] of [
+        ['L', 1],
+        ['R', -1],
+      ] as const) {
+        rotate(`leg_upper_${side}`, 'x', walk * sign);
+        rotate(`leg_lower_${side}`, 'x', Math.max(0, -walk * sign));
+        rotate(`arm_upper_${side}`, 'x', -walk * sign);
+      }
+      this.proceduralArms(t, rotate);
+      this.articulate();
     }
-    const torso = this.model.getObjectByName('torso');
-    if (!this.mixer && torso) torso.rotation.y += this.torsoYaw;
-    if (!this.mixer) this.applyFlinch();
-    const rotate = (name: string, axis: 'x' | 'z', angle: number): void => {
-      const node = this.model.getObjectByName(name);
-      if (node && !this.mixer) node.rotation[axis] += angle;
-    };
-    const phase =
-      ((a.distance + (b.distance - a.distance) * t) / anim.strideM) *
-      Math.PI *
-      2;
-    const walk =
-      Math.sin(phase) *
-      anim.walkAngle *
-      Math.min(1, (a.speed + (b.speed - a.speed) * t) / definition.moveSpeed);
-    for (const [side, sign] of [
-      ['L', 1],
-      ['R', -1],
-    ] as const) {
-      rotate(`leg_upper_${side}`, 'x', walk * sign);
-      rotate(`leg_lower_${side}`, 'x', Math.max(0, -walk * sign));
-      rotate(`arm_upper_${side}`, 'x', -walk * sign);
+    const time =
+      a.state === b.state
+        ? a.stateTimeS + (b.stateTimeS - a.stateTimeS) * t
+        : b.stateTimeS;
+    const rifle = this.model.getObjectByName('rifle');
+    if (rifle && anim.recoilS) {
+      const rest = this.rest.get(rifle);
+      if (rest) rifle.position.copy(rest.position);
+      if (
+        b.shotTimeS !== undefined &&
+        motion !== 'Rifle_Fire' &&
+        !motion?.startsWith('Pistols_Fire') &&
+        motion !== 'Launcher_Fire'
+      ) {
+        const recoil =
+          (anim.recoilM ?? 0) * Math.max(0, 1 - b.shotTimeS / anim.recoilS);
+        rifle.position.y += recoil * Math.sin(rifle.rotation.x);
+        rifle.position.z -= recoil * Math.cos(rifle.rotation.x);
+      }
     }
+    const tips = rifleman(definition)
+      ? rangedPulse
+      : anim.bladeSizeM
+        ? bladePulse
+        : meleePulse;
+    for (const name of tips) {
+      const tip = this.model.getObjectByName(name);
+      const scale = tip ? this.rest.get(tip)?.scale : undefined;
+      if (!tip || !scale) continue;
+      const pulse =
+        b.state === 'telegraph' || b.state === 'aim'
+          ? 1 +
+            anim.pulseScale *
+              (1 +
+                (flashes
+                  ? Math.sin(
+                      time *
+                        anim.pulseHz *
+                        (heavy ? tuning.vfx.heavyTelegraphPulseMultiplier : 1) *
+                        Math.PI *
+                        2,
+                    )
+                  : 0))
+          : 1;
+      tip.scale.set(scale.x * pulse, scale.y * pulse, scale.z * pulse);
+    }
+  }
+
+  private proceduralArms(
+    t: number,
+    rotate: (name: string, axis: 'x' | 'z', angle: number) => void,
+  ) {
+    const { previous: a, current: b, definition } = this.enemy;
+    const anim = definition.animation!;
     const time =
       a.state === b.state
         ? a.stateTimeS + (b.stateTimeS - a.stateTimeS) * t
@@ -954,14 +1145,6 @@ export class EnemyView {
       const angle = anim.aimAngle ?? 0;
       for (const side of ['L', 'R']) rotate(`arm_upper_${side}`, 'x', angle);
       rotate('rifle', 'x', -angle);
-    }
-    const rifle = this.model.getObjectByName('rifle');
-    if (rifle && anim.recoilS && b.shotTimeS !== undefined) {
-      const recoil =
-        (anim.recoilM ?? 0) * Math.max(0, 1 - b.shotTimeS / anim.recoilS);
-      // Kierunek lokalny kompensuje uniesienie ramion: odrzut wzdłuż osi karabinu.
-      rifle.position.y += recoil * Math.sin(rifle.rotation.x);
-      rifle.position.z -= recoil * Math.cos(rifle.rotation.x);
     }
     if (b.state === 'telegraph') {
       rotate(
@@ -987,43 +1170,10 @@ export class EnemyView {
       );
     } else if (b.state === 'stunned' && !this.knockPose)
       rotate('pelvis', 'z', anim.stunAngle);
-    if (!this.mixer) this.articulate();
-    // Zapowiedź: rozbłysk wizjera i broni (skala), widoczny także z daleka.
-    for (const name of rifleman(definition)
-      ? ['muzzle', 'visor']
-      : definition.animation?.bladeSizeM
-        ? ['executor_blade', 'visor', 'chest_core']
-        : ['baton_tip', 'visor']) {
-      const tip = this.model.getObjectByName(name);
-      const restScale = tip ? this.rest.get(tip)?.scale : undefined;
-      if (tip && restScale) {
-        const pulse =
-          b.state === 'telegraph' || b.state === 'aim'
-            ? 1 +
-              anim.pulseScale *
-                (1 +
-                  (flashes
-                    ? Math.sin(
-                        time *
-                          anim.pulseHz *
-                          (heavy
-                            ? tuning.vfx.heavyTelegraphPulseMultiplier
-                            : 1) *
-                          Math.PI *
-                          2,
-                      )
-                    : 0))
-            : 1;
-        tip.scale.set(
-          restScale.x * pulse,
-          restScale.y * pulse,
-          restScale.z * pulse,
-        );
-      }
-    }
   }
 
   private restoreHeavyMaterials(): void {
+    if (!this.heavyMaterials.size) return;
     for (const [mesh, { original, clones }] of this.heavyMaterials) {
       mesh.material = original;
       for (const material of clones) material.dispose();
@@ -1076,14 +1226,29 @@ export class EnemyView {
     }
   }
 
-  /**
-   * Przewrócenie przy mocnym odrzucie: obrót korzenia modelu wokół bioder w kierunku odrzutu
-   * (upadek na plecy), obniżenie do ziemi, potem kip-up z podskokiem i lądowaniem. Poza
-   * przewróceniem model wraca do pozy bazowej.
-   */
+  /** Pełny klip dostaje tylko azymut. Model bez klipu zachowuje kip-up. */
   private applyKnockdown(alpha: number): void {
     const { current: b, definition } = this.enemy;
     const k = tuning.vfx.enemyKnockdown;
+    if (b.knockdown && this.motions?.sample.clip?.endsWith('Knockdown')) {
+      const frame = knockdownClipFrame(
+        b.yaw,
+        b.knockdown,
+        this.animationTimeS,
+        stunDuration(definition, b),
+        k,
+      );
+      this.knockPose = null;
+      this.crouch = 0;
+      this.root.rotation.y = frame.yaw;
+      this.model.quaternion.identity();
+      this.model.scale.setScalar(
+        definition.boss?.modelScale ?? definition.modelScale ?? 1,
+      );
+      this.model.position.set(0, 0, 0);
+      this.renderLandingSparks(frame.landedAgoS);
+      return;
+    }
     const a = this.enemy.previous;
     const sample =
       b.knockdown &&
@@ -1154,7 +1319,7 @@ export class EnemyView {
       this.sparkSeeded = false;
     }
     if (!this.sparkSeeded) {
-      // Pył i iskry spod stóp: rozprysk po ziemi, lekko w górę; rozrzut z id wroga (bez Math.random).
+      // Rozrzut pyłu i iskier zależy od identyfikatora wroga.
       const rand = (n: number): number => {
         const x = Math.sin(n * 12.9898 + this.enemy.id * 78.233) * 43758.5453;
         return x - Math.floor(x);
@@ -1247,7 +1412,7 @@ export class EnemyView {
   }
 
   /** Zegar snapshotu pochodzi z dt świata, już po Skupieniu i hitstopie. */
-  private prepareAnimation(alpha: number): void {
+  private prepareAnimation(alpha: number, frameDt: number): void {
     const { previous: a, current: b, definition } = this.enemy;
     const time =
       a.state === b.state
@@ -1261,8 +1426,54 @@ export class EnemyView {
     this.animationTimeS = time;
     this.pendingAnimationS = dt;
     this.animationPending = this.root.visible;
-    const selection = selectEnemyAnimation(definition, b);
+    if (this.motions) {
+      this.events!.sync(frameDt);
+      const sample = this.motions.sample;
+      const was = sample.clip;
+      const shot =
+        a.shotTimeS !== undefined &&
+        b.shotTimeS !== undefined &&
+        a.shotTimeS <= b.shotTimeS
+          ? a.shotTimeS + (b.shotTimeS - a.shotTimeS) * alpha
+          : b.shotTimeS;
+      const name = sample.select(definition, b, time, shot);
+      if (definition.boss) this.flinch.restore();
+      const speedChange = Math.abs(b.speed - a.speed);
+      this.motions.before(
+        this.forceAim,
+        a.speed > 0 &&
+          b.speed > 0 &&
+          speedChange <=
+            Math.max(
+              tuning.enemies.accelerationMps2,
+              tuning.enemies.brakingMps2,
+            ) *
+              frameDt,
+      );
+      if (was !== name) {
+        this.flinch.restore();
+        this.restoreArticulation();
+        this.coverPose?.restore();
+        this.layers?.restore();
+        if (this.appliedAim && this.spine)
+          this.spine.quaternion.copy(this.spinePose);
+        this.appliedAim = false;
+        this.mixer!.stopAllAction();
+        this.gait = undefined;
+        this.action = undefined;
+        this.selection = undefined;
+      }
+      if (name) {
+        const action = this.actions.get(name)!;
+        if (action !== this.action) {
+          this.action = action.reset().play();
+        }
+        action.time = sample.seconds(action.getClip().duration);
+        return;
+      }
+    }
     const locomotion = usesGait(b);
+    if (!sameState) this.selection = undefined;
     if (locomotion && !this.gait) {
       const clips = [
         rifleman(definition) ? 'Pistol_Idle_Loop' : 'Idle_Loop',
@@ -1291,14 +1502,18 @@ export class EnemyView {
         speed,
         definition.chimera?.sprintSpeed ?? definition.moveSpeed,
         definition.animation?.jogFromSpeedFrac ?? 0.5,
+        this.weights,
       );
       this.gaitFade = Math.min(
         1,
         this.gaitFade + dt / Math.max(1e-6, tuning.enemies.animationFadeS),
       );
-      this.gait.forEach((action, i) => {
+      for (let i = 0; i < this.gait.length; i++) {
+        const action = this.gait[i]!;
         const clip = action.getClip();
-        action.setEffectiveWeight(weights[i]! * this.gaitFade);
+        action.setEffectiveWeight(
+          (this.layers?.ranged ? Number(i === 0) : weights[i]!) * this.gaitFade,
+        );
         action.time = gaitClipTime(
           definition,
           clip.name,
@@ -1307,9 +1522,12 @@ export class EnemyView {
           time,
         );
         action.setEffectiveTimeScale(0);
-      });
+      }
       return;
     }
+    const selection = this.layers?.active()
+      ? (this.selection ??= selectEnemyAnimation(definition, b))
+      : selectEnemyAnimation(definition, b);
     if (this.gait) {
       this.action = this.gait[0];
       for (const action of this.gait.slice(1))
@@ -1364,8 +1582,29 @@ export class EnemyView {
   }
 
   private applyFlinch(): void {
-    if (!this.flinchRad) return;
     const bones = this.flinchBones;
+    const b = this.enemy.current;
+    if (bones && this.motions?.sample.clip?.endsWith('Knockdown')) {
+      if (!this.flinch.active) return;
+      const joints = [bones.torso, bones.head, bones.left, bones.right];
+      joints.forEach((node, i) => {
+        if (node) this.reactionBase[i]!.copy(node.quaternion);
+      });
+      this.flinch.applyRig(bones.torso, bones.head, bones.left, bones.right);
+      joints.forEach((node, i) =>
+        node?.quaternion.slerp(
+          this.reactionBase[i]!,
+          1 - tuning.vfx.enemyKnockdown.clipFlinch,
+        ),
+      );
+      return;
+    }
+    if (bones && b.state !== 'dead' && b.state !== 'stunned') {
+      if (this.flinch.active)
+        this.flinch.applyRig(bones.torso, bones.head, bones.left, bones.right);
+      return;
+    }
+    if (!this.flinchRad) return;
     this.flinch.apply(
       bones?.torso ?? this.model.getObjectByName('torso'),
       this.flinchRad,
@@ -1392,13 +1631,64 @@ export class EnemyView {
   private advanceAnimation(): void {
     if (!this.animationPending || !this.mixer) return;
     this.animationPending = false;
+    // Cofamy nakładki od końca. Mikser → warstwy → osłona → stawy → flinch
+    // → macierze → prześwity tarczy → szkielet. Tylko przy pierwszym rysowaniu.
     this.flinch.restore();
     this.restoreArticulation();
     this.coverPose?.restore();
+    this.layers?.restore();
     if (this.spine && this.appliedAim)
       this.spine.quaternion.copy(this.spinePose);
+    this.appliedAim = false;
+    const aim = this.root.rotation.y + this.torsoYaw;
+    const sample = this.motions?.sample;
+    const layered =
+      this.layers &&
+      Motion.prepare(
+        this.layers,
+        this.enemy.previous,
+        this.enemy.current,
+        this.pendingAnimationS,
+        this.animationAlpha,
+        aim,
+        !!sample?.clip && !sample.layered,
+        !!sample?.clip && sample.layered,
+      );
+    // Wymach rąk Szturmowca pozostaje w fazie z przeciwległą nogą także wstecz.
+    if (layered && this.gait && this.layers && !this.layers.ranged) {
+      for (let i = 1; i < this.gait.length; i++) {
+        const action = this.gait[i]!;
+        action.time = this.layers.phase * action.getClip().duration;
+      }
+    }
+    if (
+      layered &&
+      this.action &&
+      (sample?.clip === 'Rifle_Run_Loop' || sample?.clip === 'Charge_Run_Loop')
+    )
+      this.action.time = this.layers!.phase * this.action.getClip().duration;
     this.mixer.update(this.pendingAnimationS);
-    if (this.spine) {
+    this.layers?.lunge(!!sample?.clip && sample.continues, this.animationTimeS);
+    if (layered)
+      this.layers!.apply(
+        aim,
+        this.pitch,
+        sample?.clip ? (this.forceAim ? 1 : sample.aim) : undefined,
+        this.flinch.drop +
+          (sample?.clip?.includes('Shaken')
+            ? tuning.enemies.enemyMotions.shakenDropM
+            : 0),
+        this.flinch.tilt,
+        sample?.clip
+          ? sample.clip === 'Rifle_Fire' ||
+              sample.clip.startsWith('Pistols_Fire') ||
+              sample.clip === 'Launcher_Fire'
+          : undefined,
+        !!sample?.clip?.endsWith('_Idle_Loop'),
+        this.flinch.displacement,
+        this.flinch.step,
+      );
+    if (this.spine && !layered && !sample?.clip) {
       this.spinePose.copy(this.spine.quaternion);
       if (this.torsoYaw && !this.knockPose) {
         this.spine.getWorldQuaternion(spineWorld).invert();
@@ -1408,9 +1698,26 @@ export class EnemyView {
       this.appliedAim = true;
     }
     if (!this.knockPose)
-      this.coverPose?.apply(this.crouch, tuning.enemies.cover);
+      this.coverPose?.apply(this.crouch, tuning.enemies.cover, true);
     this.articulate();
-    this.applyFlinch();
+    if (!this.enemy.definition.boss) this.applyFlinch();
+    this.motions?.after(this.pendingAnimationS);
+    if (this.enemy.definition.boss) this.applyFlinch();
+    if (sample?.clip === 'Knockdown')
+      this.motions!.groundKnockdown(this.model, this.root.position.y);
+    if (layered)
+      this.layers!.launch(this.root.position, this.pendingAnimationS);
+    if (!this.knockPose && this.crouch > 0)
+      this.coverPose?.plant(this.crouch, tuning.enemies.cover);
+    if (this.enemy.definition.charge) this.layers?.chargeStart();
+    if (sample?.clip === 'Rifle_Reload' || sample?.clip === 'Launcher_Reload') {
+      this.reloadProp ??= new ReloadProp(
+        this.model,
+        this.enemy.definition.id,
+        sample.clip === 'Launcher_Reload',
+      );
+      this.reloadProp.update(sample);
+    }
     this.model.updateWorldMatrix(true, true);
     this.heldShield?.update();
     this.shieldHeadClearance?.update();
@@ -1424,6 +1731,9 @@ export class EnemyView {
     this.paragon?.dispose();
     this.disposed = true;
     this.flinch.dispose();
+    this.reloadProp?.dispose();
+    this.events?.dispose();
+    this.trails?.dispose();
     this.restoreHeavyMaterials();
     if (this.mixer) {
       this.mixer.stopAllAction();

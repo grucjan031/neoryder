@@ -4,6 +4,7 @@ import type { Vec3 } from '../core/math';
 import { Health } from '../combat/damage';
 import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
+import { deathDirection, deathDuration } from './enemyDeath';
 import { turnToward, updateBodyPose } from './locomotion';
 import { clearWorld, RouteNudge } from './tactics';
 import type { EnemyDefinition } from './enemySchema';
@@ -96,12 +97,16 @@ export class Supporter implements Enemy {
     };
     this.previous = { ...this.current };
     this.off = [
-      ctx.bus.on('enemy_killed', ({ id }) => {
+      ctx.bus.on('enemy_killed', ({ id, dir, tags }) => {
         if (id !== this.id) return;
         this.body.disableCollision();
         this.deps.support?.release(this.id);
         this.cancelActivity();
         delete this.current.support;
+        this.current.death = {
+          dir: deathDirection(dir),
+          durationS: deathDuration(tags, ctx.tuning.enemies, this.definition),
+        };
         this.change('dead');
       }),
       ctx.bus.on('damage_dealt', (e) => {
@@ -203,8 +208,21 @@ export class Supporter implements Enemy {
     this.previous = { ...s, position: { ...s.position } };
     if (this.removed || !(dt > 0)) return;
     s.stateTimeS += dt;
+    delete s.targetDistanceM;
+    if (s.supportActionS !== undefined) {
+      s.supportActionS += dt;
+      if (s.supportActionS >= d.swingActiveS + d.recoveryS)
+        delete s.supportActionS;
+    }
     if (s.state === 'dead') {
-      if (s.stateTimeS >= this.ctx.tuning.enemies.corpseS) this.dispose();
+      if (
+        s.stateTimeS >=
+        Math.max(
+          this.ctx.tuning.enemies.corpseS,
+          s.death ? s.death.durationS + dt : 0,
+        )
+      )
+        this.dispose();
       return;
     }
     this.shieldCooldownS = Math.max(0, this.shieldCooldownS - dt);
@@ -244,6 +262,7 @@ export class Supporter implements Enemy {
       const range = Math.hypot(dx, dz);
       const sight =
         !target.guessed && clearWorld(this.deps, origin, target.position);
+      s.targetDistanceM = sight ? range : undefined;
       const near = d.preferredRange! - d.rangeTolerance!,
         far = d.preferredRange! + d.rangeTolerance!;
       let busy = false;
@@ -346,6 +365,7 @@ export class Supporter implements Enemy {
           };
           if (this.summonProgressS >= summon.telegraphS) {
             this.summonNow(summon);
+            s.supportActionS = 0;
             this.summonProgressS = -1;
             this.summonTimerS = summon.intervalS;
             busy = false;
@@ -524,6 +544,11 @@ export class Supporter implements Enemy {
         : undefined,
     );
     const move = this.body.move(dt, vx, vz, this.ctx.tuning);
+    if (move.distance > 0)
+      s.heading = Math.atan2(
+        move.position.x - s.position.x,
+        move.position.z - s.position.z,
+      );
     s.position = move.position;
     s.speed = move.distance / dt;
     s.distance += move.distance;

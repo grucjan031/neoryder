@@ -1,5 +1,6 @@
 {
   "id": "sentinelMech",
+  "temperament": "machine",
   "threatCost": 7,
   "maxPerWave": 1,
   "elite": true,

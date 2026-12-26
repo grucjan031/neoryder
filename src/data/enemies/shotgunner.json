@@ -1,5 +1,6 @@
 {
   "id": "shotgunner",
+  "temperament": "aggressive",
   "threatCost": 2,
   "kind": "gunner",
   "model": "enemy_shotgunner",
@@ -60,8 +61,8 @@
   "losRequired": true,
   "strafeScale": 0.3,
   "muzzle": {
-    "x": -0.25,
-    "y": 1.44,
-    "z": 1.15
+    "x": -0.12,
+    "y": 1.43,
+    "z": 0.95
   }
 }

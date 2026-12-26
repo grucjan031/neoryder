@@ -65,35 +65,23 @@
       "z": 1.4
     },
     "attackAnimations": {
-      "slam": {
-        "clip": "Sword_Attack",
-        "impact": 0.36,
-        "end": 1
-      },
       "fan": {
-        "clip": "Sword_Attack",
-        "impact": 0.3,
-        "end": 1
+        "clip": "Paragon_Fan"
+      },
+      "slam": {
+        "clip": "Paragon_Slam"
       },
       "laser": {
-        "clip": "Sword_Attack",
-        "impact": 0.3,
-        "end": 1
+        "clip": "Boss_Laser"
       },
       "gridHack": {
-        "clip": "Sword_Attack",
-        "impact": 0.15,
-        "end": 0.15
+        "clip": "Boss_Hack"
       },
       "summon": {
-        "clip": "Sword_Attack",
-        "impact": 0.15,
-        "end": 0.15
+        "clip": "Boss_Summon"
       },
       "shield": {
-        "clip": "Sword_Attack",
-        "impact": 0.15,
-        "end": 0.15
+        "clip": "Boss_Shield"
       }
     },
     "phases": [
