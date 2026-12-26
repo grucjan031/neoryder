@@ -19,7 +19,7 @@ import { InmateView } from '../render/inmateView';
 import { BroadcastView } from '../render/broadcastView';
 import { rayAabbDistance } from '../world/hubStations';
 import { padAimTargets } from './padAimTargets';
-import { StrandedWatch } from '../enemies/stranded';
+import { buriedInWorld, StrandedWatch } from '../enemies/stranded';
 import { Conquest } from '../world/conquest';
 import { conquestMode, assaultMode, heistMode } from '../world/modes';
 import { Heist, type HeistEnemy } from '../world/heist';
@@ -2146,6 +2146,7 @@ export class RoomScene implements Scene {
       this.ctx.tuning.enemies.stranded,
       {
         hidden: (point) => this.spawnHidden()(point),
+        buried: (enemy) => buriedInWorld(this.world, enemy),
         place: () =>
           this.selectWavePoint(
             this.waves.spawnPoints,

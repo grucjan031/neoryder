@@ -158,6 +158,7 @@ export class Drone implements Enemy {
       stateTimeS: 0,
       distance: 0,
     };
+    this.clearSpawn();
     this.previous = copy(this.current);
     this.off.push(
       ctx.bus.on('damage_dealt', (event) => {
@@ -208,6 +209,20 @@ export class Drone implements Enemy {
     this.body.setTranslation(at, true);
     this.body.setNextKinematicTranslation(at);
     this.current.position = { ...at };
+    this.clearSpawn();
+  }
+
+  /** Punkt przy ścianie albo meblu: kula wchodząca w bryłę nie ruszyłaby już z miejsca. */
+  private clearSpawn(): void {
+    const { radiusM, skinM } = this.flight;
+    const touching = this.deps.world.intersectionWithShape(
+      this.current.position,
+      identity,
+      new Ball(radiusM + skinM),
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+    );
+    if (touching) this.recoverClearance();
   }
 
   get groundM(): number {
@@ -223,17 +238,26 @@ export class Drone implements Enemy {
 
   /**
    * Strop nad podłogą. W niskim pokoju wysokość zawisu sięgała ponad sufit: dron pojawiał się na dachu,
-   * skąd nie widział gracza i nie dało się go zestrzelić.
+   * skąd nie widział gracza i nie dało się go zestrzelić. Punkt wewnątrz mebla liczy podłogę od jego
+   * wierzchu; inaczej mebel byłby „stropem” i dron powstawałby w jego środku.
    */
   private findCeiling(x: number, z: number): void {
     const { radiusM, hoverHeightM } = this.flight;
-    const hit = this.deps.world.castRay(
-      new Ray({ x, y: this.floorM + radiusM, z }, { x: 0, y: 1, z: 0 }),
-      hoverHeightM + 0.1,
-      true,
-      QueryFilterFlags.EXCLUDE_SENSORS,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-    );
+    const up = (solid: boolean) =>
+      this.deps.world.castRay(
+        new Ray({ x, y: this.floorM + radiusM, z }, { x: 0, y: 1, z: 0 }),
+        hoverHeightM + 0.1,
+        solid,
+        QueryFilterFlags.EXCLUDE_SENSORS,
+        interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+      );
+    let hit = up(true);
+    for (let i = 0; i < 4 && hit?.timeOfImpact === 0; i++) {
+      const exit = up(false);
+      if (!exit || exit.timeOfImpact <= 0) break;
+      this.floorM += radiusM + exit.timeOfImpact;
+      hit = up(true);
+    }
     this.ceilingM = hit
       ? Math.max(
           this.floorM + radiusM + hit.timeOfImpact,
