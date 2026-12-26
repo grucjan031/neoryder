@@ -301,7 +301,11 @@ export function watchMotions(enemy: Enemy, bus?: EventBus) {
       rushing = rush;
       const current = contexts.get(b);
       if (!current) bindMotion(b, ctx);
-      else if (current !== ctx) current.available = ctx.available;
+      else if (current !== ctx) {
+        current.available = ctx.available;
+        // Bez właściciela pętla warty zgubiłaby fazę zależną od identyfikatora.
+        current.enemy ??= ctx.enemy;
+      }
       if (!bus && !b.move && b.state === 'telegraph' && previous !== b.state)
         attack(!!d.attackTags?.includes(PIERCE_BLOCK_TAG), d.telegraphS);
       previous = b.state;

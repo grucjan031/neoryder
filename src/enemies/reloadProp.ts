@@ -67,8 +67,13 @@ function geometry(id: string, launcher: boolean) {
         .rotateX(-0.15)
         .translate(0, -0.042, 0.006),
     );
+    // Świecące okna naboi.
     accents.push(
-      new BoxGeometry(0.037, 0.011, 0.062)
+      new BoxGeometry(0.039, 0.06, 0.018).translate(0, 0.036, 0),
+      new BoxGeometry(0.039, 0.05, 0.018)
+        .rotateX(-0.15)
+        .translate(0, -0.032, 0.005),
+      new BoxGeometry(0.037, 0.014, 0.062)
         .rotateX(-0.15)
         .translate(0, -0.069, 0.01),
     );
@@ -135,7 +140,8 @@ export class ReloadProp {
     this.arm = model.getObjectByName('DEF-upper_armL')!;
     this.elbow = model.getObjectByName('DEF-forearmL')!;
     this.mesh = new Mesh(this.shape(launcher), [
-      getMaterial('enemyDark'),
+      // Ciemny korpus ginie w obrysie rękawicy i na nocnym tle.
+      getMaterial(launcher ? 'enemyDark' : 'enemy'),
       getMaterial('enemyGlow'),
     ]);
     this.mesh.name = 'reloadProp';
@@ -168,7 +174,8 @@ export class ReloadProp {
       mesh.visible =
         (time >= t.magOutS && time < t.magStowS) ||
         (time >= t.magDrawS && time < t.magSeatS);
-      mesh.position.set(0.033, 0.071, 0);
+      // Dłoń trzyma dolną połowę, żeby magazynek wystawał z chwytu.
+      mesh.position.set(0.033, 0.071, 0.04);
       mesh.quaternion.setFromUnitVectors(up, magAxis);
       if (this.id === 'shotgunner') mesh.position.set(0.031, 0.106, -0.05);
       return;

@@ -20,7 +20,7 @@ ANKLE_Z = 0.104
 WRIST_LIMIT = 62
 # Gniazdo magazynka względem prawego nadgarstka w osiach broni i środek magazynka w lewej dłoni (dłoń: x wnętrze, y palce, z kciuk).
 MAG_WELL = (0.0016, -0.1949, -0.0061)
-MAG_IN_HAND, MAG_HALF_M = (0.033, 0.071, 0.0), 0.085
+MAG_IN_HAND, MAG_HALF_M = (0.033, 0.071, 0.040), 0.085
 HAND_TURN_LIMIT = 40  # stopni na klatkę względem przedramienia
 KNEE_Z = 0.075
 GRIP_M = 0.075  # środek pięści za nadgarstkiem, w osi kości dłoni
@@ -233,7 +233,7 @@ class Poser:
             a = math.radians(max(0.0, pitch))
             heel = facing @ Vector((0, -0.149 * (1 - math.cos(a)) - 0.089 * math.sin(a) * 0.2,
                                     0.149 * math.sin(a)))
-            knee = hip_turn.slerp(facing, 0.6) @ Vector((s * p["knees"][0], -1, 0.05))
+            knee = hip_turn.slerp(facing, 0.6) @ Vector((s * p["knees"][0 if s > 0 else -1], -1, 0.05))
             self.limb(thigh, shin, foot, Vector((x, y, z)) + heel, knee, KNEE_Z)
             self.deform(foot, facing @ turn((pitch, 0, 0)))
             self.deform(toe, facing @ turn((0 if pitch > 0 else pitch, 0, 0)))
