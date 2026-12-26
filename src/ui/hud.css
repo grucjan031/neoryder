@@ -57,17 +57,17 @@
   /* Miękkie przyciemnienie pod wskaźnikami: czytelne też na jasnych mapach. */
   background:
     radial-gradient(
-      ellipse 38rem 20rem at 0 100%,
+      ellipse 52rem 30rem at 0 100%,
       rgb(4 8 16 / 74%) 45%,
       transparent
     ),
     radial-gradient(
-      ellipse 28rem 25rem at 100% 100%,
+      ellipse 34rem 34rem at 100% 100%,
       rgb(4 8 16 / 74%) 45%,
       transparent
     ),
     radial-gradient(
-      ellipse 20rem 8rem at 50% 0,
+      ellipse 24rem 12rem at 50% 0,
       rgb(4 8 16 / 74%) 45%,
       transparent
     ),
@@ -1846,9 +1846,11 @@
   position: absolute;
   bottom: clamp(120px, 21vh, 210px);
   left: 50%;
-  width: min(760px, 70vw);
+  /* Między wskaźnikami życia a uzbrojeniem; dłuższa kwestia łamie się w górę. */
+  width: max(20rem, min(760px, 100vw - 62rem));
   transform: translateX(-50%);
   text-align: center;
+  text-wrap: balance;
   font:
     500 20px/1.35 Rajdhani,
     'Segoe UI',

@@ -26,7 +26,6 @@ import {
   MARK_Y,
 } from './bossMarks';
 import { getMaterial, gradientMap } from './materials';
-import { softenLight } from './softenLight';
 import { clamp01, mutantPose, type Euler3 } from './mutantPose';
 import { assetTexture } from './surfaceTextures';
 
@@ -84,15 +83,8 @@ export class MutantView {
       this.materials.push(m);
       return m;
     };
-    const toon = (color: string) => {
-      const material = new MeshToonMaterial({
-        color,
-        gradientMap,
-        vertexColors: true,
-      });
-      softenLight(material, t.maxLight);
-      return keep(material);
-    };
+    const toon = (color: string) =>
+      keep(new MeshToonMaterial({ color, gradientMap, vertexColors: true }));
     const glow = (color: string | Color) =>
       keep(new MeshBasicMaterial({ color, toneMapped: false }));
     const skin = toon(t.skinColor);
