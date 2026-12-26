@@ -87,6 +87,24 @@ wysokie p99 na run2 i run8 nie powtórzyły się w drugim przebiegu. run10 i run
 | run4       | 7,2 (7,1–7,3) → 4,1 (3,3–4,9)    | 9,6 (9,3–9,9) → 6,0 (5,2–6,9)       | 7,1 (7,0–7,1) → 4,1 (3,2–4,9)    | 6,4 (6,4–6,5) → 3,8 (3,1–4,4)    | 784 → 643           | 18,5 (18,4–18,5) → 15,4 (15,2–15,6) | 28 (23–33) → 20 (19–21)   | 0 → 0              | 3,3 (3,1–3,5) → 3,6 (3,1–4,2) |
 | hub        | 9,7 → 7,6 (7,5–7,7)              | 12,9 (12,8–12,9) → 10,4 (10,1–10,7) | 7,7 (7,7–7,8) → 5,7 (5,7–5,8)    | 9,1 (9,0–9,2) → 6,7 (6,6–6,7)    | 980 → 906           | – → –                               | – → –                     | – → –              | 5,8 (4,7–6,9) → 4,9 (4,8–5,0) |
 
+### Dlaczego M01, M07 i M14 pokazują 4–5 ms
+
+Te misje nie są cięższe od map runu. Przy lekkiej scenie sterownik obniża zegar karty, więc ta sama praca trwa dłużej.
+Pomiar z 26 XII z odczytem zegara, średnia z kadrów mapy; cykle to milisekundy razy zegar. Komputer liczył wtedy także
+inne zadania, dlatego same milisekundy są wyższe niż w tabelach powyżej.
+
+| Mapa  | GPU, ms | Zegar, GHz | Praca, mln cykli | w tym kolor | Wywołania |
+| ----- | ------- | ---------- | ---------------- | ----------- | --------- |
+| M01   | 8,2     | 0,57       | 4,7              | 1,5         | 317       |
+| M07   | 9,3     | 0,66       | 6,4              | 2,1         | 435       |
+| M14   | 8,8     | 0,70       | 6,1              | 2,1         | 293       |
+| run1  | 5,6     | 1,77       | 9,9              | 5,9         | 564       |
+| run12 | 5,4     | 1,53       | 8,5              | 4,9         | 430       |
+| run30 | 6,3     | 1,65       | 10,5             | 6,6         | 736       |
+
+Misje wykonują o 25–55% mniej pracy niż te mapy, więc nie ma w nich nic do odchudzenia bez zmiany obrazu.
+`tools/perf/maps.mjs` zapisuje teraz zegar obok czasu GPU.
+
 ## Co dało zysk
 
 | Zmiana                                                                                        | Pomiar                                                                     |
@@ -133,6 +151,7 @@ Różnice, które zostały świadomie:
 - **run25 (szczeliny w szafie) i boss6 (pas przy biurkach):** dwie powierzchnie mapy leżą w jednej płaszczyźnie, a wygrywa
   ta, której model wczytał się wcześniej. Zdarza się to także w bazie (run25: 1 z 9 wczytań, po zmianach 3 z 7). To
   usterka danych map, nie tej zmiany.
+  Naprawione 26 XII: lica rozsunięte w modelach i bryłach wszystkich map (`docs/maps/qa.md`, audyt migotania).
 
 Porównanie wykryło po drodze trzy błędy tej pracy, wszystkie naprawione: próbki wrogów na zdjęciu sondy wody (run30),
 kolejność kopii materiałów w masce odbić (run5) i test głębi plam lamp (run29).

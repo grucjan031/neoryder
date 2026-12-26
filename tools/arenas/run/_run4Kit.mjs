@@ -420,11 +420,12 @@ export function glassFacade(
         const c = s0 + inset + (i + 0.5) * width;
         const x = axis === 'x' ? c : at;
         const z = axis === 'x' ? at : c;
+        // 3 mm nad płytą: ruszt i rama nie dzielą płaszczyzny ze szkłem ani stropem.
         deco(
           k,
           'off_facade_mullion',
           x,
-          y,
+          y + 0.003,
           z,
           yaw,
           scale === 1 ? undefined : scale,

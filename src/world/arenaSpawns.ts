@@ -109,6 +109,24 @@ export function pickHiddenSpawn(
   return { ...rng.pick(deep.slice(0, Math.ceil(deep.length / 2))) };
 }
 
+/**
+ * Stanowisko wroga o stałym rozstawieniu: pierwsze wolne od `index`, którego gracz nie widzi, a gdy widzi
+ * wszystkie wolne, zwykła kolejność. `taken` pamięta zajęte i zeruje się po obsadzeniu kompletu.
+ */
+export function pickPost<T extends Vec3>(
+  posts: readonly T[],
+  index: number,
+  taken: Set<T>,
+  hidden: (point: Vec3) => boolean,
+): T {
+  if (taken.size >= posts.length) taken.clear();
+  const order = posts.map((_, i) => posts[(index + i) % posts.length]!);
+  const free = order.filter((post) => !taken.has(post));
+  const post = free.find(hidden) ?? free[0]!;
+  taken.add(post);
+  return post;
+}
+
 export function selectArenaSpawn(
   ring: { minM: number; maxM: number },
   safe: readonly Vec3[],

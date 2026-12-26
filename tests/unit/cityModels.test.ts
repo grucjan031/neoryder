@@ -25,6 +25,11 @@ import {
   PORT_RAIL_PROP_MODELS,
 } from '../../src/scenes/cityPropsTest';
 
+/** Zapas na lica wysunięte przez `separateModelSeams.mjs`: 2–4 mm z każdej strony ponad wymiar nominalny. */
+const SEAM_M = 0.008;
+const expectNear = (value: number, nominal: number) =>
+  expect(Math.abs(value - nominal)).toBeLessThan(SEAM_M);
+
 const folder = join(__dirname, '../../public/assets/models/city');
 const colliders = {
   city_dumpster: [2, 1.3, 1.1],
@@ -446,12 +451,12 @@ it.each(names)('%s: geometria, paleta, budżet i montaż GLB', async (name) => {
         });
     }
   } else {
-    expect(box.min.y).toBeCloseTo(0, 5);
+    expectNear(box.min.y, 0);
     if (wallModels.includes(name)) {
-      expect(box.min.z).toBeCloseTo(0, 5);
+      expectNear(box.min.z, 0);
     } else {
-      expect((box.max.x + box.min.x) / 2).toBeCloseTo(0, 5);
-      expect((box.max.z + box.min.z) / 2).toBeCloseTo(0, 5);
+      expectNear((box.max.x + box.min.x) / 2, 0);
+      expectNear((box.max.z + box.min.z) / 2, 0);
     }
   }
   if (collision) {
@@ -495,9 +500,10 @@ it.each(names)('%s: geometria, paleta, budżet i montaż GLB', async (name) => {
       .getSize(new Vector3())
       .toArray()
       .forEach((dimension, axis) => {
-        expect(dimension).toBeCloseTo(walkable[axis]!, 5);
+        expectNear(dimension, walkable[axis]!);
       });
-    expect(slabBox.min.y).toBeCloseTo(0, 5);
+    expectNear(slabBox.min.y, 0);
+    expect(slabBox.max.y).toBeCloseTo(walkable[1]!, 5);
     let topArea = 0;
     const a = new Vector3(),
       b = new Vector3(),
@@ -998,13 +1004,10 @@ describe('magazyn Kurogane', () => {
       box
         .getSize(new Vector3())
         .toArray()
-        .forEach((v, i) => expect(v).toBeCloseTo(size[i]!, 4));
-      expect(box.min.y).toBeCloseTo(0, 4);
-      expect(box.min.x).toBeCloseTo(-size[0] / 2, 4);
-      expect(box.min.z).toBeCloseTo(
-        id === 'wh_wall_terminal' ? 0 : -size[2] / 2,
-        4,
-      );
+        .forEach((v, i) => expectNear(v, size[i]!));
+      expectNear(box.min.y, 0);
+      expectNear(box.min.x, -size[0] / 2);
+      expectNear(box.min.z, id === 'wh_wall_terminal' ? 0 : -size[2] / 2);
       let triangles = 0;
       scene.traverse((node) => {
         if (!(node instanceof Mesh)) return;
@@ -1032,8 +1035,10 @@ describe('magazyn Kurogane', () => {
   it('dwa zęby wideł wystają przed kabinę w kierunku +X', async () => {
     const scene = await loadSet('wh_forklift');
     const cast = (z: number) =>
-      new Raycaster(new Vector3(1.2, 2.1, z), new Vector3(0, -1, 0))
-        .intersectObject(scene, true)[0];
+      new Raycaster(
+        new Vector3(1.2, 2.1, z),
+        new Vector3(0, -1, 0),
+      ).intersectObject(scene, true)[0];
     for (const z of [-0.3, 0.3]) {
       const tip = cast(z);
       expect(tip).toBeDefined();
@@ -1119,8 +1124,8 @@ describe('tajne laboratorium Kurogane Arms', () => {
     const bounds = [...box.min.toArray(), ...box.max.toArray()];
     const registered = [...modelBounds[id].min, ...modelBounds[id].max];
     bounds.forEach((value, i) => {
-      expect(value).toBeCloseTo(expected[i]!, 3);
-      expect(value).toBeCloseTo(registered[i]!, 3);
+      expectNear(value, expected[i]!);
+      expectNear(value, registered[i]!);
     });
 
     expect(
@@ -1213,8 +1218,8 @@ describe('galeria handlowa Atrium Nova', () => {
       const expected = [-width / 2, 0, back, width / 2, height, back + depth];
       const registered = [...modelBounds[id].min, ...modelBounds[id].max];
       measured.forEach((v, i) => {
-        expect(v).toBeCloseTo(expected[i]!, 3);
-        expect(v).toBeCloseTo(registered[i]!, 3);
+        expectNear(v, expected[i]!);
+        expectNear(v, registered[i]!);
       });
       expect(
         existsSync(join(__dirname, '../../artifacts/models/mall', id + '.png')),

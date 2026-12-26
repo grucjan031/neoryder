@@ -13,6 +13,13 @@ async function activate(page: Page, target: Locator) {
   }
   throw new Error('Fokus nie dotarł do ' + target);
 }
+/** Obwódka elementu z fokusem i jego znacznik. */
+const focusRing = (page: Page) =>
+  page.evaluate(() => {
+    const node = document.activeElement!;
+    const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(node);
+    return { tag: node.tagName, outlineStyle, outlineWidth, boxShadow };
+  });
 const query = (page: Page, key: string) =>
   page.evaluate((k) => window.__neoryder?.query(k), key);
 const command = (page: Page, line: string) =>
@@ -20,10 +27,15 @@ const command = (page: Page, line: string) =>
 
 test('Klawiatura od menu do misji i ustawień pauzy', async ({ page }) => {
   await page.goto('/?debug=1&fx=lite');
-  await activate(
-    page,
-    page.getByRole('button', { name: 'Kryjówka', exact: true }),
-  );
+  const hideout = page.getByRole('button', { name: 'Kryjówka', exact: true });
+  await expect(hideout).toBeVisible();
+  await page.keyboard.press('Tab');
+  // Menu z klawiatury pokazuje fokus, a płótno gry (niżej) nie.
+  const menuRing = await focusRing(page);
+  expect(menuRing.tag).not.toBe('CANVAS');
+  // Przyciski menu rysują fokus cieniem do wewnątrz, bo ścięte rogi przycięłyby outline.
+  expect(menuRing.boxShadow).toContain('3px inset');
+  await activate(page, hideout);
   await page.waitForURL(/scene=hub/);
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.sceneId()), {
@@ -55,6 +67,12 @@ test('Klawiatura od menu do misji i ustawień pauzy', async ({ page }) => {
   await waitSimSteps(page, 120);
   await page.keyboard.up('ArrowRight');
   await page.keyboard.up('w');
+  await page.locator('canvas[tabindex]').focus();
+  await page.keyboard.press('w');
+  expect(await focusRing(page)).toMatchObject({
+    tag: 'CANVAS',
+    outlineStyle: 'none',
+  });
   expect(await query(page, 'playerPos')).not.toEqual(start);
   expect(await query(page, 'playerLook')).not.toEqual(look);
   await page.keyboard.press('Escape');

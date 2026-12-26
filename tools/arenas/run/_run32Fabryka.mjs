@@ -143,36 +143,62 @@ function shell(k, m) {
   ])
     k.solid(r, UP - 0.38, UP, 'roof_tar', { ceiling: true, walkable: false });
   // Lica: w sali czystej moduły z ekranami i komorami, na zapleczu goły beton z rurami.
-  const clean = ['hatch', 'gauge', 'screen', 'cabinet', 'glove'].map(
-      (n) => `run32_wall_${n}`,
-    ),
-    dirty = ['pipes', 'fusebox', 'vent', 'shelf'].map(
-      (n) => `run32_wall_dirty_${n}`,
-    ),
+  const [
+      hatch,
+      gauge,
+      screen,
+      cabinet,
+      glove,
+      rinse,
+      lockers,
+      wafers,
+      ducts,
+      pass,
+    ] = [
+      'hatch',
+      'gauge',
+      'screen',
+      'cabinet',
+      'glove',
+      'rinse',
+      'lockers',
+      'wafers',
+      'ducts',
+      'pass',
+    ].map((n) => `run32_wall_${n}`),
+    [pipes, fusebox, vent, shelf, hoses, boards] = [
+      'pipes',
+      'fusebox',
+      'vent',
+      'shelf',
+      'hoses',
+      'boards',
+    ].map((n) => `run32_wall_dirty_${n}`),
     mess = ['shelf', 'cork'].map((n) => `run32_mess_${n}`);
-  m.clad('entry', [clean[0], clean[2]]);
-  m.clad('crystal', [clean[1], clean[0], clean[2]], { h: UP });
-  m.clad('saw', [clean[1], clean[0], clean[3]], { salt: 1 });
-  m.clad('wet', [clean[3], clean[4], clean[1]]);
-  m.clad('hall', clean, { h: 3.98 });
-  m.clad('etch', [clean[1], clean[4], clean[0], clean[3]]);
-  m.clad('chem', dirty);
-  m.clad('inspect', [clean[4], clean[3], clean[0], clean[1]]);
-  m.clad('mount', [clean[0], clean[1], clean[3], clean[1]], { h: UP });
-  m.clad('pack', [clean[2], clean[0], clean[1]], { h: UP });
-  m.clad('crystalTop', [clean[0]], { h: 3.6 });
-  m.clad('mountTop', [clean[0], clean[1]], { h: 3.6 });
-  m.clad('packTop', [clean[0], clean[1]], { h: 3.6, salt: 1 });
-  m.clad('gallery', [clean[0], clean[1], clean[4], clean[3]], {
+  // Każda sala ma własny zestaw modułów; najwyżej dwa wspólne z sąsiadką.
+  m.clad('entry', [lockers, screen, hatch]);
+  m.clad('crystal', [gauge, ducts, screen], { h: UP });
+  m.clad('saw', [rinse, hatch, wafers], { salt: 1 });
+  m.clad('wet', [rinse, glove, gauge, pass]);
+  m.clad('hall', [hatch, gauge, wafers, screen, ducts, pass], { h: 3.98 });
+  m.clad('etch', [ducts, gauge, pass, glove]);
+  m.clad('chem', [pipes, hoses, vent, fusebox, boards]);
+  m.clad('inspect', [cabinet, wafers, glove, screen]);
+  m.clad('mount', [pass, gauge, hatch, lockers], { h: UP });
+  m.clad('pack', [screen, hatch, pass], { h: UP });
+  m.clad('crystalTop', [ducts, hatch], { h: 3.6 });
+  m.clad('mountTop', [hatch, wafers], { h: 3.6 });
+  m.clad('packTop', [ducts, screen], { h: 3.6, salt: 1 });
+  m.clad('gallery', [hatch, ducts, gauge, wafers, cabinet], {
     h: 3.6,
     salt: 1,
   });
   m.clad('canteen', mess);
-  m.clad('laundry', [mess[0], dirty[0]]);
-  m.clad('liner', [clean[1], clean[0]]);
-  m.clad('fans', [dirty[1], dirty[0]]);
-  m.clad('drain', dirty, { salt: 1 });
-  m.clad('vac', [dirty[1], dirty[0], dirty[2]], { salt: 1 });
+  m.clad('laundry', [mess[0], lockers, hoses]);
+  m.clad('liner', [ducts, pass, screen]);
+  m.clad('fans', [fusebox, vent, boards]);
+  m.clad('drain', [pipes, boards, shelf, hoses], { salt: 1 });
+  m.clad('vac', [fusebox, pipes, vent, boards], { salt: 1 });
   for (const o of OPENINGS.filter((q) => q.glass)) glaze(k, o);
   for (const o of OPENINGS.filter((q) => q.hatch)) collar(k, o);
   // Elewacja od rampy.
@@ -572,18 +598,20 @@ function hall(k, m) {
     m.put('run32_column', cx, cz);
   for (const cx of [-14.6, -8.2, 11.6]) m.put('run32_column', cx, 11.9);
   for (const cx of [-6, 0.6, 7.6]) m.put('run32_column', cx, -5.7);
+  // Stopnie 15 cm, nachylenie 31°: podwozie wieżyczki rusza z każdego stopnia (na 20 cm i 37° stawało w połowie).
   const steps = {
+    stepRise: 0.15,
     material: MESH,
     side: PANEL,
     nose: HONEY,
     railMaterial: HONEY,
     base: 0,
   };
-  m.flight(vec(-16.95, 0, 5.66), vec(-16.95, UP, 11.6), 1.7, {
+  m.flight(vec(-16.95, 0, 4.2), vec(-16.95, UP, 11.6), 1.7, {
     ...steps,
     rails: [1],
   });
-  m.flight(vec(16.95, 0, 0.34), vec(16.95, UP, -5.6), 1.7, {
+  m.flight(vec(16.95, 0, 1.8), vec(16.95, UP, -5.6), 1.7, {
     ...steps,
     rails: [-1],
   });
@@ -677,12 +705,12 @@ function etch(k, m) {
   m.sign('etch', 's', -23.6, 3.2, 'run32_sign_1', 1.5, 0.56, '#ffffff', 0.05);
   m.sign('etch', 'n', -21, 3.25, 'run32_sign_6', 1.5, 0.56, '#ffffff', 0.05);
   m.art('etch', 'e', 11.6, 2, 'run32_robot', 1.05, 1.4);
-  lamp(k, 'etch', -24.6, 12, 0, WARM, 22, 9);
-  lamp(k, 'etch', -22.4, 6, 0, COOL, 20, 9);
-  lamp(k, 'etch', -23.4, -4.6, Q, WARM, 22, 9);
-  lit(k, 'etch', -24.4, 1.6, 9.2, COLOR.violet, 16, 6.5, { priority: 4 });
-  lit(k, 'etch', -23.6, 1.6, 2, COLOR.violet, 20, 7, { priority: 4 });
-  lit(k, 'etch', -24.8, 1.6, -4.6, COLOR.violet, 14, 6);
+  lamp(k, 'etch', -24.6, 12, 0, WARM, 17, 9);
+  lamp(k, 'etch', -22.4, 6, 0, COOL, 11, 9);
+  lamp(k, 'etch', -23.4, -4.6, Q, WARM, 17, 9);
+  lit(k, 'etch', -24.4, 1.1, 9.2, COLOR.violet, 9, 6, { priority: 4 });
+  lit(k, 'etch', -23.6, 1.1, 2, COLOR.violet, 11, 6.5, { priority: 4 });
+  lit(k, 'etch', -24.8, 1.1, -4.6, COLOR.violet, 9, 6);
 }
 
 /* ───────────── 6. badanie i cięcie na układy ───────────── */

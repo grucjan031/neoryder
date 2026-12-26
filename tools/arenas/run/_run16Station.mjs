@@ -156,6 +156,11 @@ function hall(k) {
     k.solid(R(Math.min(e * 16, e * 32.4), Math.max(e * 16, e * 32.4), -WALL, WALL), TOP, TOP + 0.4, 'mtr_ceiling', overhead);
   k.deco('mtr_dome', 0, TOP, 0);
   box(k, 0, TOP + 2.6, 0, 32, 0.4, 28, 'mtr_ceiling', overhead);
+  // Boki kopuły są modelem bez kolizji: bez tych brył podwójny skok z gzymsu wynosił gracza na dach i poza mapę.
+  for (const s of [-1, 1]) {
+    box(k, 0, TOP + 1.4, s * (WALL + 0.2), 32.8, 2.8, 0.4, 'mtr_concrete', { ...hidden, bullets: false });
+    box(k, s * 16.2, TOP + 1.4, 0, 0.4, 2.8, WALL * 2, 'mtr_concrete', { ...hidden, bullets: false });
+  }
   for (const x of [-30, -22, -14, 14, 22, 30]) {
     k.deco('mtr_column_tall', x, BED, 0);
     hit(k, x, BED, 0, 0.8, 12.1, 0.8);

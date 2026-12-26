@@ -53,8 +53,9 @@ Nowe elementy scenografii (opis w `docs/api.md` i `docs/systems/rooms.md`): `voi
 ## Weryfikacja (25 grudnia 2026)
 
 - `map:qa`: 0 błędów, 0 ostrzeżeń.
-- `playerProbe --advanced`: 5352 komórki chodem, najwyżej 8,36 m, bez pułapek, upadków i wyjść poza obrys. Nieosiągalne 3 komórki to Zbiór R za zasuniętym regałem taśm (celowo). Dwa punkty bez trasy wroga leżą przy krawędzi studni.
+- `playerProbe --advanced`: 5298 komórek chodem, najwyżej 8,38 m, bez pułapek, upadków i wyjść poza obrys. Nieosiągalne 3 komórki to Zbiór R za zasuniętym regałem taśm (celowo). Trzy punkty bez trasy wroga leżą przy krawędzi studni.
 - `collisionAudit`: 0 przestrzałów przez widoczne modele, strzały zatrzymane w powietrzu najwyżej 0,22 m (automat, pierścienie, wanny z olejem). Niewidzialne ściany do 0,77 m tylko na granicy mapy przy fasadzie, 0,61 m przy rdzeniu, reszta do 0,57 m.
+- `coplanarAudit`: 0 widocznych par powierzchni w jednej płaszczyźnie (przed poprawką 58: dach przy ścianach szczytowych, tuby rdzenia, słupki szaf, bortnice balustrad); zostają pojedyncze promienie w spodach żaluzji i regału dysków.
 - Testy: nawigacja, audyt i QA map, pociski, wieżyczki, minimapa, tłumaczenia, materiały, głos modelu, wahadło, pogoda, motywy, mechanizmy, modele, pokoje: 38 plików, 840 testów. `tsc` i ESLint bez uwag.
 - Żywa gra: pięć mechanizmów klawiszem E (wszystkie przełączniki), 0 błędów strony. Fala wrogów sprawdzona w pięciu miejscach na trzech poziomach: szturmowcy dochodzą do gracza, najdłuższa trasa trwa nieco ponad 16 s.
 - Czas klatki (1920 × 1080, bez limitu, mapy mierzone na przemian): 6,1 ms mediany i 10,4 ms p95; run30 5,9 i 10,6 ms w tym samym przebiegu. Średnio 542 wywołania rysowania (run28–30: 584–639).
@@ -66,4 +67,6 @@ Pułapka pomiaru: po komendzie `kill all` pokój liczy się jako ukończony i wr
 
 8,8/10: bezsensy 1,8; detal 1,7; nastrój 1,8; czytelność 1,7; charakter 1,8.
 
-Znane słabe miejsca: serwis i zasilanie mają duże połacie gołej podłogi; przy limicie ośmiu świateł dalsze kąty hali i piwnic ciemnieją; moduły ścian w piwnicach się powtarzają; hologram widać tylko z tarasu i podwórza; cywilów jest sześciu, bo piętnastu wydłużało klatkę. Nie sprawdzono ręcznej rozgrywki, pełnego e2e, dźwięku na słuch ani innego komputera.
+Po odbiorze (25 grudnia): Serwis ma matę antystatyczną, rozłożone części z opisem kolejności, obrysy pod sprzęt, szafę na wciągniku i wózek; Zasilanie żółte pola odstępu pod napięciem, napisy i kable; Kablownia i Pompownia strzałki tras, obrysy i pęknięcia. Dalsze kąty hali i piwnic dostały lampy z plamami światła na posadzce (naklejka `light_pool`, bez kosztu świateł).
+
+Znane słabe miejsca: moduły ścian w piwnicach się powtarzają; hologram widać tylko z tarasu i podwórza; cywilów jest sześciu, bo piętnastu wydłużało klatkę. Nie sprawdzono ręcznej rozgrywki, pełnego e2e, dźwięku na słuch ani innego komputera.

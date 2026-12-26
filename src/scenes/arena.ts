@@ -1702,7 +1702,7 @@ export class Arena implements Scene {
     );
     this.projectileView.render(alpha);
     this.propView?.render(alpha);
-    this.debrisView.render(alpha);
+    this.debrisView.render(alpha, this.ctx.camera?.position);
     this.explosionView.render(frameDt);
     this.statusView.render(alpha, frameDt);
     this.hitSparksView.render(frameDt);
@@ -1716,7 +1716,7 @@ export class Arena implements Scene {
     );
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
-    this.perks.render(frameDt, this.ctx);
+    this.perks.render(frameDt, this.ctx, this.spellFx?.density);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
     const powers = this.powers.all;

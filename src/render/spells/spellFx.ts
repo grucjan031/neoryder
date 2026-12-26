@@ -44,6 +44,7 @@ import type { Vec3 } from '../../core/math';
 import { loadSettings } from '../../core/save';
 import type { Tuning } from '../../core/tuning';
 import { frameStep } from '../frameClock';
+import { FxDensity } from './fxDensity';
 import { getLiteFx } from '../fxMode';
 import { WarmShow } from '../warmShow';
 import { ResonantFigure, WolfFigure, loadSpellModel } from './spellFigures';
@@ -293,6 +294,8 @@ const LOOKS: Partial<Record<PowerDefinition['kind'], Look>> = {
  */
 export class SpellFx {
   readonly root = new Group();
+  /** Wspólne z efektami perków, bo liczy się suma na ekranie. */
+  readonly density: FxDensity;
   private readonly particles = new SpellParticles(900);
   private readonly sphere = new SphereGeometry(1, 40, 24);
   private readonly plane = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
@@ -356,6 +359,7 @@ export class SpellFx {
   private trickle = 0;
 
   constructor(private readonly options: SpellFxOptions) {
+    this.density = new FxDensity(options.tuning);
     const slot = (
       material: ShaderMaterial,
       geometry: BufferGeometry,
@@ -948,6 +952,7 @@ export class SpellFx {
       this.hand.set(-0.42, -0.34, 0).transformDirection(camera.matrixWorld);
       this.hand.multiplyScalar(HAND_OFFSET_M);
     }
+    this.density.begin(this.eye);
     const flash = this.flashes ? 1 : 0.45;
     this.stepSlots(this.shells, flash);
     this.stepSlots(this.rings, flash);
@@ -1011,10 +1016,16 @@ export class SpellFx {
       const u = slot.mesh.material.uniforms;
       u.uProgress!.value = k;
       u.uTime!.value = this.time;
-      u.uOpacity!.value =
+      const opacity =
         slot.opacity *
         flash *
         (slot.implode ? Math.min(1, k * 4) : (1 - k) ** 1.3);
+      // Pierścienie leżą na podłodze: przy oku gasi je sam shader.
+      u.uOpacity!.value =
+        slots === this.shells
+          ? opacity *
+            this.density.sphere(slot.mesh.position, slot.mesh.scale.x, opacity)
+          : opacity;
       if (u.uRadius) u.uRadius.value = slot.radius;
     }
   }
@@ -1136,10 +1147,23 @@ export class SpellFx {
 
   private renderPatches(power: FireballPower | null): void {
     const live = power?.patches ?? [];
+    const first = Math.max(0, live.length - PATCHES);
+    /** Czy punkt leży w nowszej plamie: nakładające się pożary to jeden ogień, nie suma świateł. */
+    const covered = (x: number, z: number, y: number, from: number) => {
+      for (let i = from + 1; i < live.length; i++) {
+        const { point, radiusM } = live[i]!;
+        if (
+          Math.hypot(point.x - x, point.z - z) < radiusM * 0.9 &&
+          Math.abs(point.y - y) < 0.5
+        )
+          return true;
+      }
+      return false;
+    };
     this.flames.count = 0;
     this.patches.forEach((mesh, index) => {
       // Przy nadmiarze widać najnowsze plamy.
-      const patch = live[Math.max(0, live.length - PATCHES) + index];
+      const patch = live[first + index];
       mesh.visible = !!patch;
       if (!patch) return;
       const age = patch.durationS - patch.remainingS;
@@ -1151,7 +1175,11 @@ export class SpellFx {
       u.uLook!.value = LOOK.burning;
       u.uRadius!.value = patch.radiusM;
       u.uTime!.value = this.time;
-      u.uOpacity!.value = grow;
+      u.uOpacity!.value =
+        grow *
+        (covered(patch.point.x, patch.point.z, patch.point.y, first + index)
+          ? 0.25
+          : 1);
       for (let i = 0; i < FLAMES_PER_PATCH; i++) {
         const r =
           Math.sqrt((i + 0.5) / FLAMES_PER_PATCH) * patch.radiusM * 0.92;
@@ -1163,6 +1191,8 @@ export class SpellFx {
           patch.point.y,
           patch.point.z + Math.sin(a) * r,
         );
+        const { x, y, z } = this.o.position;
+        if (covered(x, z, y, first + index)) continue;
         this.o.quaternion.identity();
         this.o.scale.set(0.95 * grow + 0.01, height + 0.01, 1);
         this.o.updateMatrix();

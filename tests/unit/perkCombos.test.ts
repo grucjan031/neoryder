@@ -6,7 +6,6 @@ import { Rng } from '../../src/core/rng';
 import type { Action } from '../../src/core/input';
 import type { PerkId } from '../../src/progression/talentSchema';
 import { talentIndex, talentTrees } from '../../src/progression/talentSchema';
-import { emptyPerkCarry } from '../../src/progression/perks/runtime';
 import { DUMMY_HP, numbers, perkRig, press } from './perkRig';
 import type { PerkRig } from './perkRig';
 
@@ -181,16 +180,33 @@ describe('perki Rezonanta razem', () => {
 });
 
 describe('liczniki między pokojami', () => {
-  it('ten sam run zachowuje licznik, nowy zaczyna od zera', async () => {
-    const r = await rig(['resCataclysm']);
-    r.step(press('power'));
-    const ctx = (
-      r.perks as unknown as { rt: { carry: ReturnType<typeof emptyPerkCarry> } }
-    ).rt;
-    expect(ctx.carry.casts).toBe(1);
-    r.perks.reset();
-    expect(ctx.carry.casts).toBe(0);
-    expect(ctx.carry.key).not.toBe('');
+  it('pokój oddaje liczniki do stanu runu, a następny z nimi startuje', async () => {
+    const first = await rig(['resCataclysm', 'gunSparkArsenal']);
+    expect(first.scene.exportState().perkCounters).toBeUndefined();
+    first.step(press('power'));
+    first.gun(first.spawn('gunner', 6, -14), 9999);
+    first.run(0.1);
+    const saved = first.scene.exportState().perkCounters;
+    expect(saved).toEqual({ casts: 1, spentEnergy: 0, sparkKills: 1 });
+    first.perks.reset();
+    expect(first.scene.exportState().perkCounters).toBeUndefined();
+
+    const next = await rig(['resCataclysm', 'gunSparkArsenal']);
+    next.perks.restoreCounters(saved);
+    next.step(press('power'));
+    expect(next.scene.exportState().perkCounters).toMatchObject({ casts: 2 });
+  });
+
+  it('naładowany strzał Arsenału czeka po wznowieniu, a po oddaniu licznik rusza od zera', async () => {
+    const { kills } = numbers('gunSparkArsenal');
+    const r = await rig(['gunSparkArsenal'], { held: 'gun' });
+    r.perks.restoreCounters({ casts: 0, spentEnergy: 0, sparkKills: kills });
+    expect(r.perks.weapon.armed.explosive).toBe(true);
+    expect(r.fired('gunSparkArsenal').at(-1)?.activeS).toBe(Infinity);
+    expect(r.scene.exportState().perkCounters?.sparkKills).toBe(kills);
+    r.step(press('attack'));
+    expect(r.perks.weapon.armed.explosive).toBe(false);
+    expect(r.scene.exportState().perkCounters).toBeUndefined();
   });
 });
 
