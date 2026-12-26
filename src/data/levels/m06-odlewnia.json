@@ -17085,8 +17085,8 @@
         "z": -10.5
       },
       "color": "#fff1d6",
-      "intensity": 15,
-      "range": 10
+      "intensity": 24,
+      "range": 12
     },
     {
       "position": {
@@ -17095,8 +17095,8 @@
         "z": -10.5
       },
       "color": "#fff1d6",
-      "intensity": 15,
-      "range": 10
+      "intensity": 24,
+      "range": 12
     },
     {
       "position": {
@@ -17115,8 +17115,8 @@
         "z": 10.5
       },
       "color": "#fff1d6",
-      "intensity": 15,
-      "range": 10
+      "intensity": 24,
+      "range": 12
     },
     {
       "position": {
@@ -17125,8 +17125,8 @@
         "z": 10.5
       },
       "color": "#fff1d6",
-      "intensity": 15,
-      "range": 10
+      "intensity": 24,
+      "range": 12
     },
     {
       "position": {
@@ -17205,8 +17205,8 @@
         "z": -5.4
       },
       "color": "#fff1d6",
-      "intensity": 40,
-      "range": 21
+      "intensity": 60,
+      "range": 23
     },
     {
       "position": {
@@ -17215,8 +17215,8 @@
         "z": 5.4
       },
       "color": "#fff1d6",
-      "intensity": 40,
-      "range": 21
+      "intensity": 60,
+      "range": 23
     },
     {
       "position": {
@@ -17225,8 +17225,8 @@
         "z": -5.4
       },
       "color": "#fff1d6",
-      "intensity": 40,
-      "range": 21
+      "intensity": 60,
+      "range": 23
     },
     {
       "position": {
@@ -17235,8 +17235,8 @@
         "z": 5.4
       },
       "color": "#fff1d6",
-      "intensity": 40,
-      "range": 21
+      "intensity": 60,
+      "range": 23
     },
     {
       "position": {
@@ -17245,8 +17245,8 @@
         "z": -5.4
       },
       "color": "#fff1d6",
-      "intensity": 40,
-      "range": 21
+      "intensity": 60,
+      "range": 23
     },
     {
       "position": {
@@ -17255,8 +17255,8 @@
         "z": 5.4
       },
       "color": "#fff1d6",
-      "intensity": 40,
-      "range": 21
+      "intensity": 60,
+      "range": 23
     },
     {
       "position": {
@@ -17285,8 +17285,8 @@
         "z": 0
       },
       "color": "#fff1d6",
-      "intensity": 24,
-      "range": 13
+      "intensity": 32,
+      "range": 14
     },
     {
       "position": {
@@ -17295,8 +17295,8 @@
         "z": 0
       },
       "color": "#fff1d6",
-      "intensity": 24,
-      "range": 13
+      "intensity": 32,
+      "range": 14
     },
     {
       "position": {
@@ -17305,8 +17305,8 @@
         "z": 0
       },
       "color": "#fff1d6",
-      "intensity": 24,
-      "range": 13
+      "intensity": 32,
+      "range": 14
     },
     {
       "position": {

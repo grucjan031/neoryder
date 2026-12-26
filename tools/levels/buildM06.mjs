@@ -681,7 +681,7 @@ for (const s of [-1, 1]) {
   }
   for (const x of [100, 120]) {
     put('wh_ceiling_lamp', x, 3.24, z, 0);
-    light(x, 3, z, WHITE, 15, 10);
+    light(x, 3, z, WHITE, 24, 12);
   }
   box(110, 0.7, s * 13.3, 1.6, 1.4, 1, 'metal', { model: 'city_generator' });
   f.mount('trm_led_bar_green', 110, 2.3, 0.2, 0.6);
@@ -770,7 +770,7 @@ for (const x of [92, 110, 128])
   for (const z of [-5.4, 5.4]) {
     put('brk_highbay', x, 10.4, z, 0, 1.2);
     box(x, 10.7, z, 0.06, 0.66, 0.06, 'metal');
-    light(x, 8.4, z, WHITE, 40, 21);
+    light(x, 8.4, z, WHITE, 60, 23);
   }
 {
   const f = D.frame({ face: 14, into: -1 });
@@ -873,7 +873,7 @@ cover(164, -2.5, 3, 1, 1.2, cases);
 crates(158, 5.5);
 for (const x of [140, 151.5, 163]) {
   put('wh_ceiling_lamp', x, 5.5, 0, HALF_PI);
-  light(x, 5.2, 0, WHITE, 24, 13);
+  light(x, 5.2, 0, WHITE, 32, 14);
 }
 for (const [x, s, color, bar] of [
   [141, -1, BLUE, 'trm_led_bar_blue'],

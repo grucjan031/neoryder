@@ -345,7 +345,7 @@ for (const x of [36, 62, 104, 156, 178, 220]) {
 }
 for (const x of [88, 146]) {
   if (x === 88) stand('city_generator', x, -7);
-  light(x, 2, -6, GREEN, 12, 12);
+  light(x, 2, -6, GREEN, 8, 11);
 }
 for (const x of [30, 114, 170, 208]) {
   put('city_vent_grate', x, 0, -5);
@@ -358,7 +358,7 @@ for (let x = 8, index = 0; x < 260; x += 14, index++) {
   // Lampa przy bramie stoi metr przed nią, żeby nie wchodzić w skrzydło.
   const lampX = [50, 92, 204, 246].includes(x) ? x - 1.2 : x;
   put('city_street_lamp', lampX, 0, side * 5.8, side > 0 ? Math.PI : 0);
-  light(lampX, 4.2, side * 4.9, index % 3 === 0 ? AMBER : WHITE, 46, 21);
+  light(lampX, 4.2, side * 4.9, index % 3 === 0 ? AMBER : WHITE, 62, 23);
   for (const z of [-2.75, 2.75]) decal('floor_hazard', x, z, 6, 0.3, 0, 0.75);
 }
 for (const [id, , from, to, width] of sections) {
@@ -392,7 +392,7 @@ for (const stop of level.payload.stops) {
 for (const x of [85, 143]) {
   // Zwrotnica ręczna: latarnia, skrzynia napędu i przechylona dźwignia.
   stand('kz_signal_lamp', x + 0.75, -5.3, HALF_PI);
-  light(x + 0.75, 1.9, -4.9, GREEN, 16, 11);
+  light(x + 0.75, 1.9, -4.9, GREEN, 10, 10);
   box(x - 0.2, 0.15, -5.3, 0.9, 0.3, 0.6, 'metal');
   level.blocks.push({
     ...block(x - 0.2, 0.75, -5.3, 0.09, 1.2, 0.09, 'crane_paint'),

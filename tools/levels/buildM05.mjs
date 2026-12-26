@@ -436,7 +436,7 @@ for (const s of [-1, 1]) {
 }
 for (const x of [44, 60, 80, 92]) {
   portal(x, 7.55, 7.4, [-4.4, 4.4]);
-  for (const z of [-4.4, 4.4]) light(x, 5.9, z, WHITE, 36, 18);
+  for (const z of [-4.4, 4.4]) light(x, 5.9, z, WHITE, 46, 19);
 }
 // Główna gródź po tylnej straży; skrót pod boczną roletą działa bez walki.
 gate('grodz-estakada', 70, encounter('tylna-straz'), 4, 4, 0, {
@@ -482,7 +482,7 @@ for (const into of [-1, 1]) {
 }
 box(70, 3.075, -6.5, 0.8, 3.85, 3, 'corrugated'); // prześwit 1,15 m
 sign('arrow', 69.2, 4.0, -3.5, 1.7, 0.85, GREEN, { yaw: -HALF_PI });
-light(68.6, 1.2, -6.5, GREEN, 12, 9);
+light(68.6, 1.8, -6.5, GREEN, 7, 9);
 decal('floor_hazard', 68.4, -6.5, 2.8, 1, HALF_PI, 0.9);
 put('trm_led_bar_amber', 69.4, 4.72, 0, -HALF_PI, 0.9);
 light(68, 4, 0, AMBER, 14, 10);
@@ -830,7 +830,7 @@ for (const [x, z] of [
   [231, 9.4],
 ]) {
   stand('wh_task_lamp', x, z, x < 220 ? 0 : Math.PI);
-  light(x + (x < 220 ? 1.6 : -1.6), 3, z * 0.85, WHITE, 30, 16);
+  light(x + (x < 220 ? 1.6 : -1.6), 3, z * 0.85, WHITE, 42, 17);
 }
 for (const s of [-1, 1]) D.line(242, -7 + s * 1.3, 253.4, -7 + s * 1.3);
 level.signs.push({
@@ -843,8 +843,8 @@ level.signs.push({
 });
 light(246, 5, -13, VIOLET, 18, 16);
 light(246, 5, 13, BLUE, 16, 15);
-light(248.5, 4.4, -2, WHITE, 26, 15);
-light(248.5, 4.4, 6, WHITE, 26, 15);
+light(248.5, 4.4, -2, WHITE, 38, 16);
+light(248.5, 4.4, 6, WHITE, 38, 16);
 // Reling poddania i oznaczona droga do szybu ewakuacyjnego.
 hull(244, 0.6, 1.5, 5, 1.2, 0.2);
 for (const d of [-1.25, 1.25])
