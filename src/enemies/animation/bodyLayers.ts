@@ -1,5 +1,6 @@
 import { Quaternion, Vector3, type AnimationClip, type Object3D } from 'three';
 import { tuning } from '../../core/tuning';
+import type { CatchStep } from '../enemyFlinch';
 import type { Enemy } from '../types';
 import { rifleman, usesGait } from '../enemyAnimation';
 import {
@@ -273,6 +274,7 @@ export class BodyLayers {
     kick?: boolean,
     guard = false,
     shift?: Vector3,
+    step?: CatchStep,
   ) {
     const { definition: def, current: b } = this.enemy;
     const t = tuning.enemies.directionalGait;
@@ -376,6 +378,23 @@ export class BodyLayers {
             scale,
           ),
         );
+      const stand = 1 - smooth(m.moving ? m.weight : 0);
+      if (step && (step.reach > 0 || step.lift > 0) && stand > 0) {
+        // Kroczy stopa, która już jest bliżej kierunku upadku, więc nogi się nie krzyżują.
+        if (!step.side)
+          step.side =
+            this.legs[0]!.along(step.dir) >= this.legs[1]!.along(step.dir)
+              ? 1
+              : 2;
+        drop = Math.max(
+          drop,
+          this.legs[step.side - 1]!.catchStep(
+            step.dir,
+            (step.reach * stand) / scale,
+            (step.lift * stand) / scale,
+          ),
+        );
+      }
       drop = Math.max(drop, dip / scale);
       position.y -= drop;
       for (const leg of this.legs) leg.solve(pelvis, drop);

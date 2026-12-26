@@ -99,7 +99,7 @@ async function reactionRows(
         });
       a.draw();
     }
-    for (let i = 0; i < 54 + (count - 1) * 12; i++) {
+    for (let i = 0; i < 78 + (count - 1) * 12; i++) {
       if (i % 12 === 0 && i < 12 * count)
         hit.bus.emit('damage_dealt', {
           source: null,
@@ -140,7 +140,9 @@ async function reactionRows(
         torso: angle('spine003'),
         arm: angle(offset < 0 ? 'upper_armR' : 'upper_armL'),
         pitch: (-2 * Math.asin(rotation('head').x)) / rad,
-        foot: Math.max(gap('footL'), gap('footR')),
+        footL: gap('footL'),
+        footR: gap('footR'),
+        sole: Math.min(hit.pos('footL').y, hit.pos('footR').y),
         tip: delta.length(),
         drop: delta.y,
         hand: base.pos('handR').y - hit.pos('handR').y,
@@ -155,6 +157,19 @@ async function reactionRows(
 type Row = Awaited<ReturnType<typeof reactionRows>>[number];
 const peakOf = (rows: Row[], key: keyof Row) =>
   Math.max(...rows.map((r) => r[key]));
+const { catchStep } = tuning.enemies.enemyMotions;
+// Jedna stopa stoi, druga robi krok w kierunku pchnięcia i wraca na miejsce.
+const expectCatchStep = (rows: Row[], scale: number) => {
+  const feet = [peakOf(rows, 'footL'), peakOf(rows, 'footR')].sort(
+    (a, b) => a - b,
+  );
+  expect(feet[0]).toBeLessThan(0.01);
+  const reach = Math.hypot(catchStep.reachM, catchStep.liftM) * scale;
+  expect(feet[1]).toBeGreaterThan(catchStep.reachM * scale * 0.95);
+  expect(feet[1]).toBeLessThanOrEqual(reach + 0.001);
+  expect(Math.min(...rows.map((r) => r.sole))).toBeGreaterThanOrEqual(0.1);
+  expect(Math.max(rows.at(-1)!.footL, rows.at(-1)!.footR)).toBeLessThan(0.001);
+};
 // Kąty GLB z A8 co 50 ms, odpowiednio tułów, głowa i lewe ramię.
 it.each(['gunner', 'assaulter'])('A9 %s zachowuje reakcje A8', async (id) => {
   const chest = [
@@ -258,13 +273,15 @@ it.each(['securityChief', 'orbisDirector', 'paragon', 'lind'])(
       peakOf(single, 'head'),
       peakOf(single, 'torso'),
       peakOf(single, 'arm'),
-      peakOf(single, 'foot'),
+      peakOf(single, 'footL'),
+      peakOf(single, 'footR'),
       dip('head'),
       dip('torso'),
       dip('arm'),
       peakOf(burst, 'torso'),
       peakOf(burst, 'tip'),
-      peakOf(burst, 'foot'),
+      peakOf(burst, 'footL'),
+      peakOf(burst, 'footR'),
       single.reduce(
         (last, r, i) =>
           Math.max(r.head, r.arm, r.torso) > 0.1 ? (i + 2) / 120 : last,
@@ -275,15 +292,14 @@ it.each(['securityChief', 'orbisDirector', 'paragon', 'lind'])(
     range(peakOf(single, 'head'), 28, 38);
     range(peakOf(single, 'torso'), 17, 25);
     range(peakOf(single, 'arm'), 27, 38);
-    expect(
-      Math.max(peakOf(single, 'foot'), peakOf(burst, 'foot')),
-    ).toBeLessThanOrEqual(0.01);
+    expectCatchStep(single, catchStep.bossScale);
+    expectCatchStep(burst, catchStep.bossScale);
     for (const key of ['head', 'torso', 'arm'] as const) {
       expect(peakOf(single.slice(47), key)).toBeLessThan(0.1);
       expect(dip(key)).toBeGreaterThanOrEqual(0.25);
     }
     expect(peakOf(burst, 'torso')).toBeLessThanOrEqual(28);
-    expect(peakOf(burst, 'tip')).toBeLessThanOrEqual(0.3);
+    expect(peakOf(burst, 'tip')).toBeLessThanOrEqual(0.35);
     const attack = previewCases(enemyDefinitions.get(id)!).find((c) =>
       c.phases.some((p) => p.attack),
     )!;
@@ -312,7 +328,8 @@ it.each([
     Math.min(...rows.map((r) => r.pitch)),
     peakOf(rows, 'drop'),
     peakOf(rows, 'hand'),
-    peakOf(rows, 'foot'),
+    peakOf(rows, 'footL'),
+    peakOf(rows, 'footR'),
   ];
   console.log('A9 head', id, name, metrics.map((x) => +x.toFixed(5)).join(' '));
   range(peak, 32, 40);
@@ -327,7 +344,12 @@ it.each([
   ).toHaveLength(1);
   range(peakOf(rows, 'drop'), 0.08, 0.18);
   range(peakOf(rows, 'hand'), 0.08, 0.17);
-  expect(peakOf(rows, 'foot')).toBeLessThan(0.01);
+  // Celujący strzelec nie gubi pozycji; pozostali łapią równowagę.
+  if (name === 'aim')
+    expect(Math.max(peakOf(rows, 'footL'), peakOf(rows, 'footR'))).toBeLessThan(
+      0.01,
+    );
+  else expectCatchStep(rows, 1);
 });
 it('A9 ograniczenie ruchu skaluje oba nowe rodzaje reakcji', async () => {
   const settings = { ...save.loadSettings(), reduceMotion: true };
@@ -561,7 +583,7 @@ it('A7 opóźnienie głowy, kierunek, ugięcie nogi i stabilne podparcie', async
         knockback: 0,
       });
       const rows: number[][] = [];
-      for (let i = 1; i <= 60; i++) {
+      for (let i = 1; i <= 78; i++) {
         track.enemy.current.stateTimeS = base.track.enemy.current.stateTimeS =
           i / 120;
         draw(1 / 120);
@@ -590,15 +612,34 @@ it('A7 opóźnienie głowy, kierunek, ugięcie nogi i stabilne podparcie', async
       expect(peak / 120).toBeLessThanOrEqual(0.07);
       expect(rows.findIndex((r) => r[1] === max[1]) + 1 - peak).toBe(4);
       expect(max[0]).toBeGreaterThanOrEqual(heavy ? 6 : 10);
-      expect(max[5]).toBeLessThan(0.001);
-      expect(max[6]).toBeLessThan(0.001);
+      const reach =
+        catchStep.reachM *
+        (injured.def.boss
+          ? catchStep.bossScale
+          : heavy
+            ? catchStep.heavyScale
+            : 1);
+      const [planted, stepping] = [max[5]!, max[6]!].sort((a, b) => a - b);
+      expect(planted).toBeLessThan(0.001);
+      if (name === 'weak') expect(stepping).toBeLessThan(0.001);
+      else {
+        expect(stepping).toBeGreaterThan(reach * 0.95);
+        expect(Math.max(rows.at(-1)![5]!, rows.at(-1)![6]!)).toBeLessThan(
+          0.001,
+        );
+      }
       if (name === 'leg') {
         expect(max[7]).toBeCloseTo(weight * 10, 1);
         expect(max[8]).toBeGreaterThan(0);
       } else if (name !== 'weak') {
         expect(max[0]).toBeCloseTo(32 * weight, 1);
         expect(max[1]).toBeCloseTo(38 * weight * (boss ? 1.4 : 1), 1);
-        expect(max[3]).toBeCloseTo(0.09 * weight, 3);
+        // Biodra: pchnięcie sprężyny, a potem przejście za krokiem.
+        range(
+          max[3]!,
+          0.09 * weight,
+          0.09 * weight + catchStep.hipShare * reach,
+        );
         expect(max[4]).toBeCloseTo(0.08 * weight, 3);
         if (name === 'shoulder')
           expect(max[2]).toBeCloseTo(32 * weight * (boss ? 1.25 : 1), 1);

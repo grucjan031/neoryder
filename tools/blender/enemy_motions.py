@@ -1576,6 +1576,11 @@ MOTIONS = {
     "Rifle_Death_R": _death_with_rifle(lambda: _death_spin(-1)),
 }
 
+# Trzymany zamach ciosów wręcz napina się aż do uwolnienia.
+for _name in ("Melee_SlashR", "Melee_SlashL", "Melee_Overhead", "Melee_Rising", "Twin_Cross", "Twin_Open",
+              "Hammer_Slam", "Hammer_Sweep", "Shield_Bash", "Shield_Strike"):
+    MOTIONS[_name] = (lambda build: lambda: build().straining(0.28, 0.55))(MOTIONS[_name])
+
 # Pętle bezruchu z ciągłym oddechem: (sekundy na oddech, siła).
 for _name, _breath in {
     "Melee_Idle_Loop": (2.4, 1.2), "Hammer_Idle_Loop": (3.0, 1.4), "Rifle_Idle_Loop": (2.2, 1.1),

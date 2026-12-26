@@ -2764,6 +2764,22 @@ export const tuning = {
         shiftM: 0.095,
         armDeg: 1.6,
       },
+      /** Krok łapiący równowagę po mocnym trafieniu lub serii (tylko widok). */
+      catchStep: {
+        triggerM: 0.06,
+        /** Świeże obrażenia względem `enemyFlinchReferenceDamage`; drobne trafienie nie ruszy bossa. */
+        minLoad: 0.5,
+        reachM: 0.27,
+        liftM: 0.075,
+        outS: 0.13,
+        holdS: 0.1,
+        backS: 0.24,
+        restS: 0.35,
+        /** Część kroku, o którą za stopą idą biodra. */
+        hipShare: 0.6,
+        heavyScale: 0.6,
+        bossScale: 0.7,
+      },
       reducedFlinch: 0.45,
       torsoLimitDeg: 38,
       headLimitDeg: 38,

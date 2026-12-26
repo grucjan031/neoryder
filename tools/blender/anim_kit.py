@@ -119,6 +119,7 @@ class Motion:
         self.length = beats[-1][0]
         self.loop = loop
         self.breath = None
+        self.strain = None
         self.lead = {**LEAD, **(lead or {})}
         self.tracks = {}
         for name, value in stance.items():
@@ -128,6 +129,26 @@ class Motion:
             if loop and keys[-1][0] < self.length:
                 keys.append((self.length, keys[0][1]))
             self.tracks[name] = Track(keys, loop)
+
+    def straining(self, start, end, gain=1.0):
+        """Trzymany zamach nie zamiera: tułów dokręca się, biodra siadają, a mięśnie drżą coraz mocniej aż do uwolnienia."""
+        self.strain = (start, end, gain)
+        return self
+
+    def tense(self, t, out):
+        start, end, gain = self.strain
+        u = (t - start) / (end - start)
+        if not 0 < u < 1:
+            return
+        # Narasta do 80% trzymania, potem oddaje energię w cios.
+        hold = gain * (math.sin(math.pi / 2 * u / 0.8) if u < 0.8 else math.cos(math.pi / 2 * (u - 0.8) / 0.2))
+        shake = math.sin(2 * math.pi * 13 * (t - start)) * hold
+        turn = 1.0 if out["chest"][2] > 0 else -1.0
+        for name, shift in (("hip", (0.004 * shake, 0.018 * hold, -0.024 * hold)), ("hipr", (0, 0, 5 * turn * hold)),
+                            ("chest", (0.5 * shake, 0, 9 * turn * hold + 0.6 * shake)), ("head", (0.4 * shake, 0, -10 * turn * hold)),
+                            ("hr", (0.003 * shake, 0.012 * hold, 0.018 * hold)), ("sh", (4 * hold, 5 * hold, 0))):
+            if name in out:
+                out[name] = tuple(v + d for v, d in zip(out[name], shift))
 
     def breathing(self, period=2.1, gain=1.0):
         """Ciągły oddech i przenoszenie ciężaru pod kluczami pętli, żeby żadna poza nie zamierała."""
@@ -155,6 +176,8 @@ class Motion:
             out[name] = track.at(t + lead * max(0.0, fade))
         if self.breath:
             self.breathe(t, out)
+        if self.strain:
+            self.tense(t, out)
         return out
 
 

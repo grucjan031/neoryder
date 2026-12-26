@@ -5,7 +5,7 @@ import type { Vec3 } from '../core/math';
 import { tuning } from '../core/tuning';
 
 import type { Enemy } from './types';
-import { rad, clamp } from './animation/motion';
+import { rad, clamp, smooth } from './animation/motion';
 
 const stepS = 1 / 120;
 const slots = 120;
@@ -152,6 +152,13 @@ export class FlinchSprings {
     }
   }
 }
+/** Krok w kierunku pchnięcia: `side` wybiera warstwa nóg przy oderwaniu stopy. */
+export interface CatchStep {
+  readonly dir: Vector3;
+  side: number;
+  reach: number;
+  lift: number;
+}
 export class EnemyFlinch {
   private readonly off?: () => void;
   readonly springs: FlinchSprings;
@@ -167,6 +174,16 @@ export class EnemyFlinch {
   private snapAge = Infinity;
   private snapPitch = 0;
   private snapRoll = 0;
+  private stepAge = Infinity;
+  private stepRest = 0;
+  private load = 0;
+  private stepScale = 1;
+  readonly step: CatchStep = {
+    dir: new Vector3(),
+    side: 0,
+    reach: 0,
+    lift: 0,
+  };
   private yaw = 0;
   private readonly axis = new Vector3();
   private readonly worldAxis = new Vector3();
@@ -196,6 +213,7 @@ export class EnemyFlinch {
         return;
       }
       if (e.amount <= 0) return;
+      this.load += e.amount / tuning.vfx.enemyFlinchReferenceDamage;
       const yaw = b?.bodyYaw ?? b?.yaw ?? this.yaw;
       this.setDirection(e.dir, yaw);
       const body = enemy?.definition.body;
@@ -248,7 +266,15 @@ export class EnemyFlinch {
   sample(dt: number, yaw: number, reduced = false) {
     this.yaw = yaw;
     const t = tuning.enemies.enemyMotions;
-    if (this.springs.age === Infinity && this.snapAge === Infinity) return 0;
+    this.stepRest = Math.max(0, this.stepRest - dt);
+    if (
+      this.springs.age === Infinity &&
+      this.snapAge === Infinity &&
+      this.stepAge === Infinity
+    ) {
+      this.load = 0;
+      return 0;
+    }
     this.springs.step(dt);
     this.snapAge += Math.max(0, dt);
     if (this.snapAge >= t.flinchSettleS) this.snapAge = Infinity;
@@ -276,6 +302,7 @@ export class EnemyFlinch {
       if (state === 'recovery')
         this.weight *= Math.min(1, time / t.reactionFadeS);
     }
+    this.catchBalance(dt, reduced);
     // Bryły zastępcze i drony mają krótki czas reakcji z poprzedniego widoku.
     if (this.springs.age >= tuning.vfx.enemyFlinchDurationS) return 0;
     const x = this.springs.x;
@@ -284,8 +311,48 @@ export class EnemyFlinch {
       (tuning.vfx.enemyFlinchAngleDeg * rad)
     );
   }
+  private catchBalance(dt: number, reduced: boolean) {
+    const t = tuning.enemies.enemyMotions;
+    const c = t.catchStep;
+    const step = this.step;
+    const state = this.enemy?.current.state;
+    const free =
+      state === 'chase' || state === 'idle' || state === 'reposition';
+    if (this.stepAge === Infinity) {
+      if (!free || this.stepRest > 0 || this.load < c.minLoad) return;
+      const push = this.push();
+      if (push.length() < c.triggerM) return;
+      step.dir.copy(push).normalize();
+      step.side = 0;
+      this.stepAge = 0;
+      this.stepScale =
+        (this.boss
+          ? c.bossScale
+          : this.enemy?.definition.id === 'colossus' ||
+              this.enemy?.definition.id === 'crusher'
+            ? c.heavyScale
+            : 1) * (reduced ? t.reducedFlinch : 1);
+    } else this.stepAge += Math.max(0, dt);
+    const back = c.outS + c.holdS;
+    // Atak przerywa oczekiwanie, ale stopa i tak wraca krokiem, a nie poślizgiem.
+    if (!free && this.stepAge > c.outS)
+      this.stepAge = Math.max(this.stepAge, back);
+    const out = clamp(this.stepAge / c.outS, 1);
+    const home = clamp(Math.max(0, this.stepAge - back) / c.backS, 1);
+    step.reach = c.reachM * this.stepScale * (smooth(out) - smooth(home));
+    step.lift =
+      c.liftM *
+      this.stepScale *
+      Math.sin(Math.PI * (home > 0 ? home : out)) ** 2;
+    if (home === 1) {
+      this.stepAge = Infinity;
+      this.stepRest = c.restS;
+      step.reach = step.lift = 0;
+    }
+  }
   private readonly shift = new Vector3();
-  get displacement() {
+  /** Pchnięcie bioder w świecie, przed wagą stanu. */
+  private push() {
     const x = this.springs.x;
     const c = Math.cos(this.yaw),
       s = Math.sin(this.yaw);
@@ -294,8 +361,15 @@ export class EnemyFlinch {
       dz = x[Channel.ShiftZ]! + this.snapPitch * push;
     return this.shift
       .set(dx * c + dz * s, 0, dz * c - dx * s)
-      .clampLength(0, tuning.enemies.enemyMotions.hipShiftM)
-      .multiplyScalar(this.weight);
+      .clampLength(0, tuning.enemies.enemyMotions.hipShiftM);
+  }
+  get displacement() {
+    return this.push()
+      .multiplyScalar(this.weight)
+      .addScaledVector(
+        this.step.dir,
+        this.step.reach * tuning.enemies.enemyMotions.catchStep.hipShare,
+      );
   }
   get drop() {
     return (

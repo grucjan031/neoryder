@@ -295,6 +295,28 @@ export class Leg {
     return drop * (1 - airborne);
   }
 
+  /** Wysunięcie stopy w kierunku `dir` względem biodra, po `plan`. */
+  along(dir: Vector3) {
+    return offset.subVectors(this.target, this.hip).dot(dir);
+  }
+
+  /** Krok łapiący równowagę: przesuwa zaplanowaną stopę i zwraca brakujący zasięg. */
+  catchStep(dir: Vector3, reach: number, lift: number) {
+    this.target.addScaledVector(dir, reach);
+    this.target.y += lift;
+    const length =
+      (this.shin.position.length() + this.foot.position.length()) *
+      tuning.enemies.directionalGait.reachFraction;
+    const horizontal =
+      (this.hip.x - this.target.x) ** 2 + (this.hip.z - this.target.z) ** 2;
+    return Math.max(
+      0,
+      this.hip.y -
+        this.target.y -
+        Math.sqrt(Math.max(0, length * length - horizontal)),
+    );
+  }
+
   solve(q: Quaternion, drop: number) {
     this.hip.y -= drop;
     axis.subVectors(this.target, this.hip);

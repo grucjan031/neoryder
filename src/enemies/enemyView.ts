@@ -1686,6 +1686,7 @@ export class EnemyView {
           : undefined,
         !!sample?.clip?.endsWith('_Idle_Loop'),
         this.flinch.displacement,
+        this.flinch.step,
       );
     if (this.spine && !layered && !sample?.clip) {
       this.spinePose.copy(this.spine.quaternion);

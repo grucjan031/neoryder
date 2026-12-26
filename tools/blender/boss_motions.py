@@ -529,6 +529,11 @@ MOTIONS = {
     "Rifle_Hack": _rifle_hack,
 }
 
+# Trzymane zapowiedzi napinają się aż do uwolnienia.
+for _name, _hold in {"Paragon_Fan": (0.50, 0.97), "Boss_Fan": (0.44, 0.96), "Boss_Hack": (0.46, 0.96),
+                     "Boss_Summon": (0.56, 0.98), "Cast_Summon": (0.60, 0.98)}.items():
+    MOTIONS[_name] = (lambda build, hold: lambda: build().straining(*hold))(MOTIONS[_name], _hold)
+
 # Pętle bezruchu z ciągłym oddechem: (sekundy na oddech, siła).
 for _name, _breath in {
     "Boss_Ready_Loop": (2.2, 1.2), "Paragon_Ready_Loop": (1.8, 1.0), "Cast_Ready_Loop": (2.4, 1.2),
