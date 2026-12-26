@@ -59,7 +59,7 @@ Nowy albo zmieniony GLB wymaga `node tools/maps/bakeDecorShapes.mjs <model…>`;
 
 ## A4. Audyt migotania
 
-`node tools/maps/coplanarAudit.mjs <id...> --probe <katalog z playerProbe --out>` szuka dwóch widocznych powierzchni z różnych materiałów w jednej płaszczyźnie (także wewnątrz jednego GLB), patrząc promieniami z oczu gracza. Parę wewnątrz modelu rozsuwa się w skrypcie Blendera, parę modeli lub bloków w generatorze mapy, o co najmniej 5 mm.
+`node tools/maps/coplanarAudit.mjs <id...> --probe <katalog z playerProbe --out>` szuka dwóch widocznych powierzchni z różnych materiałów w jednej płaszczyźnie (także wewnątrz jednego GLB), patrząc promieniami z oczu gracza. Parę wewnątrz modelu rozsuwa `node tools/maps/separateModelSeams.mjs <model…>`: uruchom je po każdym eksporcie z Blendera, przed `bakeDecorShapes.mjs`; lampy ze spodem w `y = 0` z `--hanging`. Bryły mapy rozsuwa sama gra (`src/world/blockSeams.ts`). Zostaje para model i bryła: tę odsuń w generatorze o co najmniej 3 mm. Trafienia, w których oko stoi wewnątrz modelu, pomiń.
 
 ## B. Kontrola obrazu (oko, nie automat)
 

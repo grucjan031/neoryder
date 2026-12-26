@@ -715,7 +715,16 @@ const inkCleanShader = /* glsl */ `
         vec2 side = texelFetch(source, clamp(at + ivec2(i % 3, i / 3) - 1, ivec2(0), last), 0).rg;
         near += step(1e-3, max(side.r, side.g));
       }
-      if (near < 2.0) ink.rg = vec2(0.0);
+      // Grupka do 4 px z pustym pierścieniem wokół to też kropka: tak wygląda próg cieńszy od piksela.
+      float around = 0.0;
+      if (near >= 2.0)
+        for (int i = 0; i < 32 && around == 0.0; i++) {
+          int k = i % 8 - 4;
+          ivec2 ring = i < 8 ? ivec2(k, -4) : i < 16 ? ivec2(4, k) : i < 24 ? ivec2(-k, 4) : ivec2(-4, -k);
+          vec2 side = texelFetch(source, clamp(at + ring, ivec2(0), last), 0).rg;
+          around = step(1e-3, max(side.r, side.g));
+        }
+      if (near < 2.0 || around == 0.0) ink.rg = vec2(0.0);
     }
     gl_FragColor = ink;
   }

@@ -14,6 +14,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { describe, expect, it } from 'vitest';
 import registeredBounds from '../../src/data/render/mapModelBounds.json';
 
+/** Zapas na lica wysunięte przez `separateModelSeams.mjs`: 2–4 mm z każdej strony ponad wymiar nominalny. */
+const SEAM_M = 0.008;
+const expectNear = (value: number, nominal: number) =>
+  expect(Math.abs(value - nominal)).toBeLessThan(SEAM_M);
+
 const root = join(__dirname, '../..');
 const folder = join(root, 'public/assets/models/city');
 const document = readFileSync(join(root, 'docs/maps/run8.md'), 'utf8');
@@ -93,8 +98,8 @@ describe('Kurogane Fusion — katalog §6.1 run8', () => {
       const expected = [-x / 2, 0, -z / 2, x / 2, y, z / 2];
       const registered = bounds[model]!;
       [...aabb.min.toArray(), ...aabb.max.toArray()].forEach((n, i) => {
-        expect(n).toBeCloseTo(expected[i]!, 4);
-        expect(n).toBeCloseTo([...registered.min, ...registered.max][i]!, 4);
+        expectNear(n, expected[i]!);
+        expectNear(n, [...registered.min, ...registered.max][i]!);
       });
       let triangles = 0;
       const materials = new Set<string>();

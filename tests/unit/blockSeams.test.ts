@@ -50,3 +50,15 @@ it('pomija ten sam materiał, sam styk, modele, bryły ukryte i odległe lica', 
     ]).size,
   ).toBe(0);
 });
+
+it('rozsuwa też bryły obrócone o ten sam kąt', () => {
+  const rotation = { x: 0.4, y: 0, z: 0 };
+  const deck = block([0, 0, 0], [3, 0.4, 6], 'tread_plate', { rotation });
+  const strip = block([1.43, 0, 0], [0.14, 0.4, 5], 'trim', { rotation });
+  const moved = separateSeams([deck, strip]).get(1)!;
+  expect(moved.size.x).toBeCloseTo(0.142, 6);
+  expect(moved.size.y).toBeCloseTo(0.404, 6);
+  // Góra i dół wysuwają się tak samo, więc środek rusza się tylko w bok.
+  expect(moved.position.x).toBeCloseTo(1.431, 6);
+  expect(moved.position.y).toBeCloseTo(0, 6);
+});

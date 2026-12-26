@@ -429,8 +429,9 @@ for (const [x0, x1, yaw, px] of [
   // Rama i nadproże wrót.
   const out = yaw < 0 ? x0 - 0.7 : x0;
   box(out, out + 1.7, 4.5, 10, -3, 3, 'corrugated');
-  box(out, out + 1.7, 0, 4.5, -3.5, -3, 'metal');
-  box(out, out + 1.7, 0, 4.5, 3, 3.5, 'metal');
+  // Słupki 3 mm w głąb otworu: ich lica nie dzielą płaszczyzny z krawędzią paneli.
+  box(out, out + 1.7, 0, 4.5, -3.5, -2.997, 'metal');
+  box(out, out + 1.7, 0, 4.5, 2.997, 3.5, 'metal');
   box(x0, x1, 10, 13.3, -16, 16, 'corrugated');
 }
 for (const side of [-1, 1]) {

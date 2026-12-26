@@ -59,7 +59,8 @@ export const HALL_BOX = {
 };
 const DARK = 'kz_block_wall';
 /** Brama i okna do Kamiennej Dolnej w południowej ścianie Kuźni (`_dolna.mjs`); ta sama dziura w obu murach. */
-export const DOLNA_GATE = { x: -47.2, half: 2.1, top: 4.1 };
+// Otwory bram są o 3 mm szersze od ościeżnic: wspólna płaszczyzna migotałaby.
+export const DOLNA_GATE = { x: -47.2, half: 2.103, top: 4.103 };
 export const DOLNA_WINDOWS = {
   x: [-42.7, -39.25, -35.8],
   w: 3.4,
@@ -98,7 +99,9 @@ function forge(L) {
   for (const x of w.x)
     box(L, x - w.w / 2, x + w.w / 2, 0, w.y0, r.z1, r.z1 + 0.4, DARK);
   wallZ(L, r.z0, r.z1, r.x0 - 0.4, r.x0, 0, 8, DARK);
-  wallZ(L, r.z0, r.z1, r.x1, r.x1 + 0.4, 0, 8, DARK, [{ a: -4, b: 4, top: 5 }]);
+  wallZ(L, r.z0, r.z1, r.x1, r.x1 + 0.4, 0, 8, DARK, [
+    { a: -4.003, b: 4.003, top: 5.003 },
+  ]);
   slab(L, r, 8, 8.3, DARK, up);
   for (const x of [-46, -42, -38])
     box(L, x - 0.2, x + 0.2, 7.4, 8, r.z0, r.z1, 'rust', up);
@@ -182,7 +185,9 @@ function hall(L) {
     [DORM_DOOR.x0, DORM_DOOR.x1, -14, -13],
   ])
     slab(L, R(a, b, z0, z1), -0.4, 0, DARK);
-  wallZ(L, -14, 14, x0 - 1, x0, 0, 15.5, DARK, [{ a: -4, b: 4, top: 5 }]);
+  wallZ(L, -14, 14, x0 - 1, x0, 0, 15.5, DARK, [
+    { a: -4.003, b: 4.003, top: 5.003 },
+  ]);
   wallZ(L, -14, 14, x1, x1 + 1, Y.pit, 15.5, DARK, [{ a: -6, b: 6, top: 2.6 }]);
   slab(L, R(x0, x1, -14, 14), 15.2, 15.5, DARK, up);
   // Nawa: filary nad krawędziami peronów, arkady wzdłuż torów i ściany z łukami w poprzek hali.

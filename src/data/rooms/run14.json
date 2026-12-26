@@ -29257,10 +29257,7 @@
       },
       "surface": "wall",
       "texture": "pr_levels",
-      "textureBand": [
-        0,
-        0.125
-      ],
+      "textureBand": [0, 0.125],
       "yaw": 3.141592653589793
     },
     {
@@ -29276,10 +29273,7 @@
       },
       "surface": "wall",
       "texture": "pr_levels",
-      "textureBand": [
-        0,
-        0.125
-      ],
+      "textureBand": [0, 0.125],
       "yaw": 3.141592653589793
     },
     {
@@ -29295,10 +29289,7 @@
       },
       "surface": "wall",
       "texture": "pr_levels",
-      "textureBand": [
-        0.125,
-        0.25
-      ],
+      "textureBand": [0.125, 0.25],
       "yaw": 3.141592653589793
     },
     {
@@ -29314,10 +29305,7 @@
       },
       "surface": "wall",
       "texture": "pr_levels",
-      "textureBand": [
-        0.125,
-        0.25
-      ],
+      "textureBand": [0.125, 0.25],
       "yaw": 3.141592653589793
     },
     {
@@ -29333,10 +29321,7 @@
       },
       "surface": "wall",
       "texture": "pr_levels",
-      "textureBand": [
-        0.25,
-        0.375
-      ],
+      "textureBand": [0.25, 0.375],
       "yaw": 3.141592653589793
     },
     {
@@ -29352,10 +29337,7 @@
       },
       "surface": "wall",
       "texture": "pr_levels",
-      "textureBand": [
-        0.25,
-        0.375
-      ],
+      "textureBand": [0.25, 0.375],
       "yaw": 3.141592653589793
     },
     {
@@ -31074,7 +31056,7 @@
       "model": "pr_tower",
       "position": {
         "x": 0,
-        "y": 0,
+        "y": 0.003,
         "z": 0
       },
       "yaw": 0

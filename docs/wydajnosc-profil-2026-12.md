@@ -151,6 +151,7 @@ Różnice, które zostały świadomie:
 - **run25 (szczeliny w szafie) i boss6 (pas przy biurkach):** dwie powierzchnie mapy leżą w jednej płaszczyźnie, a wygrywa
   ta, której model wczytał się wcześniej. Zdarza się to także w bazie (run25: 1 z 9 wczytań, po zmianach 3 z 7). To
   usterka danych map, nie tej zmiany.
+  Naprawione 26 XII: lica rozsunięte w modelach i bryłach wszystkich map (`docs/maps/qa.md`, audyt migotania).
 
 Porównanie wykryło po drodze trzy błędy tej pracy, wszystkie naprawione: próbki wrogów na zdjęciu sondy wody (run30),
 kolejność kopii materiałów w masce odbić (run5) i test głębi plam lamp (run29).

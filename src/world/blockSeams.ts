@@ -1,3 +1,4 @@
+import { orientedBox } from './mapAuditGeometry';
 import type { RoomDefinition } from './roomSchema';
 
 type Block = Pick<
@@ -6,15 +7,13 @@ type Block = Pick<
 >;
 type Vec = Block['size'];
 type Axis = 'x' | 'y' | 'z';
+/** Lico bryły: środek, normalna i dwa wektory od środka do krawędzi. */
 interface Face {
   block: number;
   axis: Axis;
-  side: 1 | -1;
-  at: number;
-  u0: number;
-  u1: number;
-  v0: number;
-  v1: number;
+  normal: Vec;
+  center: Vec;
+  edges: [Vec, Vec];
   area: number;
   level: number;
 }
@@ -24,12 +23,31 @@ const LIFT_M = 0.002;
 /** Lica bliżej siebie niż tyle karta uznaje za wspólną płaszczyznę. */
 const PLANE_M = 0.0008;
 /** Styk krawędzi to nie nakładanie. */
-const OVERLAP_M = 0.01;
-const PLANES: Record<Axis, [Axis, Axis]> = {
-  x: ['z', 'y'],
-  y: ['x', 'z'],
-  z: ['x', 'y'],
-};
+const OVERLAP_M = 0.004;
+const AXES = ['x', 'y', 'z'] as const;
+const dot = (a: Vec, b: Vec): number => a.x * b.x + a.y * b.y + a.z * b.z;
+const scaled = (a: Vec, k: number): Vec => ({
+  x: a.x * k,
+  y: a.y * k,
+  z: a.z * k,
+});
+
+/** Prostokąty jednej płaszczyzny zachodzą na siebie, gdy zachodzą ich rzuty na każdą krawędź. */
+function overlaps(a: Face, b: Face): boolean {
+  const between = {
+    x: a.center.x - b.center.x,
+    y: a.center.y - b.center.y,
+    z: a.center.z - b.center.z,
+  };
+  return [...a.edges, ...b.edges].every((edge) => {
+    const direction = scaled(edge, 1 / Math.hypot(edge.x, edge.y, edge.z));
+    const reach = [...a.edges, ...b.edges].reduce(
+      (sum, e) => sum + Math.abs(dot(e, direction)),
+      0,
+    );
+    return reach - Math.abs(dot(between, direction)) > OVERLAP_M;
+  });
+}
 
 /**
  * Gdy dwie bryły z różnych materiałów mają nakładające się lica w jednej płaszczyźnie, karta wybiera
@@ -41,28 +59,38 @@ export function separateSeams(
 ): Map<number, { size: Vec; position: Vec }> {
   const planes = new Map<string, Face[]>();
   for (const [index, block] of blocks.entries()) {
-    const { rotation: r, size, position } = block;
+    const { size, position } = block;
     if (block.visible === false || block.model) continue;
-    if (r && (r.x || r.y || r.z)) continue;
-    for (const axis of ['x', 'y', 'z'] as const) {
-      const [u, v] = PLANES[axis];
+    const { axes } = orientedBox(position, size, block.rotation);
+    for (const [a, axis] of AXES.entries()) {
+      const [u, v] = [(a + 1) % 3, (a + 2) % 3];
       for (const side of [1, -1] as const) {
-        const at = position[axis] + (side * size[axis]) / 2;
-        const key = `${axis}${side}:${Math.round(at / 0.01 + 0.37)}`;
-        const list = planes.get(key) ?? [];
-        list.push({
+        const normal = scaled(axes[a]!, side);
+        const reach = size[axis] / 2;
+        const center = {
+          x: position.x + normal.x * reach,
+          y: position.y + normal.y * reach,
+          z: position.z + normal.z * reach,
+        };
+        const key = [
+          ...AXES.map((k) => Math.round(normal[k] * 200)),
+          Math.round(dot(center, normal) / 0.01 + 0.37),
+        ].join();
+        const face: Face = {
           block: index,
           axis,
-          side,
-          at,
-          u0: position[u] - size[u] / 2,
-          u1: position[u] + size[u] / 2,
-          v0: position[v] - size[v] / 2,
-          v1: position[v] + size[v] / 2,
-          area: size[u] * size[v],
+          normal,
+          center,
+          edges: [
+            scaled(axes[u]!, size[AXES[u]!] / 2),
+            scaled(axes[v]!, size[AXES[v]!] / 2),
+          ],
+          area: size[AXES[u]!] * size[AXES[v]!],
           level: 0,
-        });
-        planes.set(key, list);
+        };
+        const list = planes.get(key);
+        if (list) list.push(face);
+        else planes.set(key, [face]);
       }
     }
   }
@@ -75,13 +103,15 @@ export function separateSeams(
       for (let k = 0; k < i; k++) {
         const under = faces[k]!;
         if (
+          under.level >= face.level &&
           blocks[under.block]!.material !== blocks[face.block]!.material &&
-          Math.abs(under.at - face.at) < PLANE_M &&
-          Math.min(under.u1, face.u1) - Math.max(under.u0, face.u0) >
-            OVERLAP_M &&
-          Math.min(under.v1, face.v1) - Math.max(under.v0, face.v0) > OVERLAP_M
+          Math.abs(
+            dot(under.center, under.normal) - dot(face.center, under.normal),
+          ) < PLANE_M &&
+          dot(under.normal, face.normal) > 0.99999 &&
+          overlaps(under, face)
         )
-          face.level = Math.max(face.level, under.level + 1);
+          face.level = under.level + 1;
       }
       if (!face.level) continue;
       const block = blocks[face.block]!;
@@ -91,7 +121,7 @@ export function separateSeams(
       };
       const lift = face.level * LIFT_M;
       moved.size[face.axis] += lift;
-      moved.position[face.axis] += (face.side * lift) / 2;
+      for (const k of AXES) moved.position[k] += (face.normal[k] * lift) / 2;
       out.set(face.block, moved);
     }
   }
