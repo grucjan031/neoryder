@@ -4566,8 +4566,8 @@
     "semantic_hash": ""
   },
   "docs/balance.md": {
-    "mtime": 1798287923.5863855,
-    "seen": 1798299144.3455222,
+    "mtime": 1798316109.888251,
+    "seen": 1798316197.5550737,
     "ast_hash": "37ecff03a2765921f05ac918803aad43",
     "semantic_hash": ""
   },
@@ -76993,8 +76993,8 @@
   },
   "src/world/decorShapes.json": {
     "mtime": 1798297311.7862706,
-    "seen": 1798304217.8295314,
-    "ast_hash": "",
+    "seen": 1798316197.5530121,
+    "ast_hash": "95c0831ab277873555027ee2ea56092f",
     "semantic_hash": ""
   },
   "public/assets/ui/hud/icon_nox.svg": {
@@ -77892,9 +77892,9 @@
     "semantic_hash": ""
   },
   "docs/plan-xii24.md": {
-    "mtime": 1798304121.9300704,
-    "seen": 1798304217.8332338,
-    "ast_hash": "d8585d78dd4dd61904d9b85ecacacab3",
+    "mtime": 1798316131.6617131,
+    "seen": 1798316197.555197,
+    "ast_hash": "6bb2859daae6b47691c3090026c0bad7",
     "semantic_hash": ""
   },
   "artifacts/icons/all.json": {
@@ -81265,8 +81265,8 @@
   },
   "src/data/rooms/run32.json": {
     "mtime": 1798297311.7372694,
-    "seen": 1798304217.8264647,
-    "ast_hash": "",
+    "seen": 1798316197.5506744,
+    "ast_hash": "2ee3cb24698d8c8473d87457a062d421",
     "semantic_hash": ""
   },
   "src/data/themes/fabRain.json": {
@@ -81360,21 +81360,21 @@
     "semantic_hash": ""
   },
   "artifacts/icons/g_1.txt": {
-    "mtime": 1798315668.6047027,
-    "seen": 1798315702.6216645,
-    "ast_hash": "7b522239f6bd646f1e83ecca8c404fa1",
+    "mtime": 1798315719.6665373,
+    "seen": 1798316197.554946,
+    "ast_hash": "279aaccbc9031c0dc6db986752f69af9",
     "semantic_hash": ""
   },
   "artifacts/icons/g_2.txt": {
-    "mtime": 1798315657.4782772,
-    "seen": 1798315702.6216674,
-    "ast_hash": "60892689c0d12cc8bfbc117c29e65563",
+    "mtime": 1798315822.705902,
+    "seen": 1798316197.5549476,
+    "ast_hash": "86f1a4e701da781b5afebfe14984ae05",
     "semantic_hash": ""
   },
   "artifacts/icons/g_3.txt": {
-    "mtime": 1798205149.968919,
-    "seen": 1798205479.5126872,
-    "ast_hash": "16814fd8e9ccebdcdfd61d580f21400f",
+    "mtime": 1798316064.0178452,
+    "seen": 1798316197.5549488,
+    "ast_hash": "7044366dfcfeeb4169a54cc84c2e4b91",
     "semantic_hash": ""
   },
   "artifacts/icons/qa32.txt": {
@@ -83727,6 +83727,18 @@
     "mtime": 1798315297.9194787,
     "seen": 1798315702.665031,
     "ast_hash": "dabed900de0f16761516056710e0c906",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/g_4.txt": {
+    "mtime": 1798316004.6425467,
+    "seen": 1798316197.5549505,
+    "ast_hash": "381e463606d7a757b7573faeae7ae262",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/g_balance.txt": {
+    "mtime": 1798316109.8912518,
+    "seen": 1798316197.554952,
+    "ast_hash": "bf0b1f25bfead40c90378b3cc8bc3d25",
     "semantic_hash": ""
   },
   "package-lock.json": {
