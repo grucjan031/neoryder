@@ -3513,3 +3513,22 @@ EnemySnapshot.cover?: { phase: CoverPhase; phaseT: number; height: 'low' | 'high
 
 `RoomScene` i `ai-test` budują mapę z bloków raz przy wczytaniu. Menedżer trzyma rezerwacje i zwalnia je po śmierci,
 usunięciu i w `despawnAll`. Widok (poza kucania i przechył) czyta `EnemySnapshot.cover`.
+
+## Ostrza żywiołów
+
+`BladeDefinition.element?` zawiera rodzaj żywiołu, kolory `glow` i `core`,
+aplikacje `onHit` oraz parametry `ignite` albo `chain`. Bez tego pola ostrze
+nie przekazuje dodatkowych statusów ani danych efektów.
+
+`BladeDeps.statuses?` to system statusów sceny. Ostrze sprawdza `has` przed
+trafieniem i po udanym zapłonie zdejmuje samo `burning` przez
+`StatusSystem.remove(target, id)`. `targets?()` zwraca id wrogów,
+`elementPosition?(id)` daje środek celu (domyślnie `positionOf`),
+a `castWall` sprawdza widoczność każdego przeskoku.
+Bezpośrednie i wtórne trafienia przekazują `DamageInfo.statuses`.
+Wtórne obrażenia mają tagi `#derived` i `#synergy`.
+
+Zapłon emituje `explosion` z punktem, promieniem, właścicielem i tagami ognia.
+`BladeView` opcjonalnie przekazuje `element`, punkt `ignition` i `elementArc`
+w formacie łuku Błyskawicy (`points`, `ageS`, `fork: true`). Łuk zaczyna się
+na trafionym wrogu. Renderer odczytuje jego stan tak jak dla mocy łańcuchowej.

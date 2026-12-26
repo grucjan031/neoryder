@@ -119,6 +119,8 @@
     "slotLimitHint": "Limit: {n} attachments per weapon. Remove one to use this socket."
   },
   "bladeNames": {
+    "voltBlade": "Electric blade",
+    "infernoBlade": "Inferno blade",
     "plasmaBlade": "Plasma blade",
     "twinBlades": "Twin blades",
     "staffBlade": "Double-ended blade"
@@ -302,6 +304,8 @@
     "selectLabel": "Weapon in slot {n}"
   },
   "bladeDescriptions": {
+    "voltBlade": "Builds overload to stun enemies and arcs between them on finishers, heavy strikes and dash cuts.",
+    "infernoBlade": "Sets enemies on fire and detonates burning targets with a heavy strike.",
     "plasmaBlade": "Balanced plasma blade: fast combo, reliable throw and parry.",
     "twinBlades": "Two shorter blades: faster strikes with less reach, strong finisher.",
     "staffBlade": "Double-ended blade: wide sweeps and long reach at a slower pace."

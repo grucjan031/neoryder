@@ -776,6 +776,8 @@ export class Arena implements Scene {
         owner: playerId,
         team: 'player',
         damage: this.damage,
+        statuses: this.statuses,
+        targets: () => this.enemyIds(),
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
         tryExecute: () => this.execute.tryExecute(),
@@ -1706,7 +1708,12 @@ export class Arena implements Scene {
     this.hitSparksView.render(frameDt);
     this.lights.sync(this.playerStats.get('arenaLightScale'));
     this.atmosphere?.sync(frameDt);
-    this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
+    this.flyingBlade.render(
+      this.blade.view(),
+      alpha,
+      this.ctx.tuning,
+      this.explosionView,
+    );
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
     this.perks.render(frameDt, this.ctx);

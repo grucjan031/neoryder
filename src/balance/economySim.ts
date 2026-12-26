@@ -22,7 +22,7 @@ import { TYPICAL_RUNS, typicalSummary } from './metaSim';
 
 export const settings = {
   seed: 'R28-Z3',
-  runs: 120,
+  runs: 130,
   baseWin: 0.2,
   gain: 0.025,
   cap: 0.65,
