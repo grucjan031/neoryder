@@ -261,6 +261,11 @@ export class BloomPass {
     return this.blurB.texture;
   }
 
+  /** Maska przed rozmyciem: alfa = pokrycie emisją (cień otoczenia ją omija). */
+  get maskTexture(): Texture {
+    return this.mask.texture;
+  }
+
   render(
     renderer: WebGLRenderer,
     scene: Scene,

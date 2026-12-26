@@ -505,7 +505,7 @@ describe('Iluzjonista: kopie-hologramy', () => {
     const host = (contact: boolean) => ({
       contact,
       here: { x: 0, y: 0, z: 0 },
-      canStand: () => true,
+      stand: (point: { x: number; y: number; z: number }) => point,
       spawn: (id: string) => {
         spawned.push(id);
         return {

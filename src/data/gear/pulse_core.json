@@ -1,0 +1,46 @@
+{
+  "id": "pulse_core",
+  "name": "Bank ładunku",
+  "description": "Rząd kondensatorów zasila emiter.",
+  "slot": "core",
+  "set": "pulse",
+  "main": {
+    "stat": "maxEnergy",
+    "type": "percent",
+    "values": [0.02, 0.0525, 0.085, 0.1175, 0.15]
+  },
+  "affixPool": ["energyRegen", "maxEnergy", "maxStamina", "moveSpeed"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "enemy_killed",
+      "tagsAny": ["#power"]
+    },
+    "effects": [
+      {
+        "kind": "explode",
+        "at": "target",
+        "damage": 18,
+        "radiusM": 3,
+        "tags": ["#power"]
+      }
+    ],
+    "cooldownS": 4
+  },
+  "triggerV": {
+    "when": {
+      "event": "enemy_killed",
+      "tagsAny": ["#power"]
+    },
+    "effects": [
+      {
+        "kind": "explode",
+        "at": "target",
+        "damage": 28,
+        "radiusM": 3,
+        "tags": ["#power"]
+      }
+    ],
+    "cooldownS": 4
+  }
+}

@@ -10,6 +10,7 @@ import ram from '../../src/data/enemies/ram.json';
 import assaulter from '../../src/data/enemies/assaulter.json';
 import bladeDancer from '../../src/data/enemies/bladeDancer.json';
 import hunter from '../../src/data/enemies/hunter.json';
+import { ENEMY_TRIANGLE_BUDGET } from './enemyModelBudget';
 
 async function load(name: string) {
   const file = readFileSync(
@@ -53,13 +54,14 @@ describe('modele mechanik wrogów (B-Z11)', () => {
       const gltf = await load(model);
       let skin: SkinnedMesh | undefined;
       gltf.scene.traverse((node) => {
-        if (node instanceof SkinnedMesh) skin = node;
+        if (node instanceof SkinnedMesh && node.name === 'armored_body')
+          skin = node;
       });
       expect(skin).toBeDefined();
       expect(skin!.skeleton.bones).toHaveLength(53);
       const total = triangles(gltf.scene);
       expect(total).toBeGreaterThanOrEqual(3570);
-      expect(total).toBeLessThanOrEqual(6630);
+      expect(total).toBeLessThanOrEqual(ENEMY_TRIANGLE_BUDGET);
       const clips = new Set(gltf.animations.map((c) => c.name));
       for (const clip of ['Idle_Loop', 'Sword_Idle', 'Sword_Attack'])
         expect(clips.has(clip), clip).toBe(true);

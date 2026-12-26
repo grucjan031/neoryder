@@ -1,0 +1,63 @@
+{
+  "id": "infernoBlade",
+  "model": "plasma_blade",
+  "combo": [
+    {
+      "damage": 25,
+      "knockback": 1.8,
+      "reach": 2.2,
+      "width": 2.2
+    },
+    {
+      "damage": 25,
+      "knockback": 2.2,
+      "reach": 2.2,
+      "width": 2.2
+    },
+    {
+      "damage": 40,
+      "knockback": 7,
+      "reach": 2.4,
+      "width": 2.6
+    }
+  ],
+  "heavy": {
+    "damage": 84,
+    "knockback": 10,
+    "reach": 2.8,
+    "width": 2.0
+  },
+  "throw": {
+    "damage": 35,
+    "speed": 20,
+    "rangeM": 16,
+    "radiusM": 0.35,
+    "returnSpeed": 26
+  },
+  "dashCut": {
+    "damage": 50,
+    "widthM": 2,
+    "knockback": 7
+  },
+  "blockDamageMult": 0.3,
+  "blockEnergyPerHit": 6,
+  "blockEnergyPerDamage": 0.4,
+  "tags": ["#melee"],
+  "timeScale": 1.08,
+  "element": {
+    "kind": "fire",
+    "glow": "#ff7a1f",
+    "core": "#fff0d0",
+    "onHit": [
+      {
+        "id": "burning",
+        "durationS": 3
+      }
+    ],
+    "ignite": {
+      "radiusM": 2.6,
+      "damage": 30,
+      "knockback": 5
+    }
+  }
+}

@@ -1199,6 +1199,8 @@ export class Assaulter implements Enemy {
         anglesDeg: k.landingAnglesDeg,
         shrink: k.landingShrink,
         groundProbeM: k.landingProbeM,
+        riseM: k.landingRiseM,
+        radiusM: this.geometry.radius,
         centerY: this.geometry.centerY,
         heightM: this.geometry.height,
       },
@@ -1695,6 +1697,8 @@ export class Assaulter implements Enemy {
       k.reach.hatchRings,
       {
         groundProbeM: k.concealment.landingProbeM,
+        riseM: k.concealment.landingRiseM,
+        radiusM: this.geometry.radius,
         centerY: this.geometry.centerY,
         heightM: this.geometry.height,
       },

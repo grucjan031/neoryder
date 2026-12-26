@@ -1,3 +1,5 @@
+import { BladeElement } from './bladeElement';
+import type { StatusSystem } from '../status';
 import type { EntityId, EventBus, GameEvents, Team } from '../../core/events';
 import type { InputSnapshot } from '../../core/input';
 import type { Vec3 } from '../../core/math';
@@ -42,6 +44,9 @@ export interface BladePerks {
 }
 
 export interface BladeDeps {
+  statuses?: StatusSystem;
+  targets?(): readonly EntityId[];
+  elementPosition?(id: EntityId): Vec3 | null;
   perks?: BladePerks;
   tryExecute?(): boolean;
   attackSpeed?(): number;
@@ -83,6 +88,9 @@ export interface BladeDeps {
 
 /** Stan do animacji ostrza (render) i do testów. */
 export interface BladeView {
+  element?: BladeDefinition['element'];
+  elementArc?: BladeElement['arc'];
+  ignition?: Vec3;
   wave?: {
     previous: Vec3;
     position: Vec3;
@@ -169,6 +177,12 @@ export class PlasmaBlade {
   private guardBrokenS = 0;
   private hitbox: Hitbox | null = null;
   private hitstopSent = false;
+  private element?: BladeElement;
+  private beginElement() {
+    this.element = this.def.element
+      ? new BladeElement(this.def.element, this.deps, this.bus)
+      : undefined;
+  }
   private readonly off: () => void;
 
   constructor(
@@ -215,6 +229,9 @@ export class PlasmaBlade {
     const recoveryS = Math.max(0, executeRecoveryS) * this.def.timeScale;
     return {
       animationTimeS: this.animationTimeS,
+      ...(this.element?.ignition ? { ignition: this.element.ignition } : {}),
+      ...(this.element?.arc ? { elementArc: this.element.arc } : {}),
+      ...(this.def.element ? { element: this.def.element } : {}),
       ...(this.waveActive
         ? {
             wave: {
@@ -384,6 +401,7 @@ export class PlasmaBlade {
     this.stepWave(dt);
     if (dt > 0) {
       this.animationTimeS += dt;
+      this.element?.step(dt, this.tuning.vfx.explosionDurationS);
       if (this.executionS !== null) {
         this.executionS += dt;
         if (
@@ -451,6 +469,7 @@ export class PlasmaBlade {
         this.endSwing();
         this.clearAttack();
         this.specialHits.clear();
+        this.beginElement();
         this.dashUsed = true;
         this.state = 'dashCut';
         this.bus.emit('melee_swing', { attacker: this.deps.owner, stage: 1 });
@@ -535,6 +554,7 @@ export class PlasmaBlade {
       previousAgeS: 0,
       returning: false,
     };
+    this.beginElement();
     this.flightDistance = 0;
     this.specialHits.clear();
     this.state = 'throwing';
@@ -543,6 +563,7 @@ export class PlasmaBlade {
 
   /** Stan początkowy (nowy run): bez zamachu, bloku, buforów i blokady gardy. */
   reset(): void {
+    this.element = undefined;
     this.waveActive = false;
     this.waveCooldown = 0;
     this.waveHits.clear();
@@ -714,7 +735,9 @@ export class PlasmaBlade {
           continue;
       }
       this.specialHits.add(box.entity);
+      const hit = this.element?.prepare(box.entity, dash ? 'dash' : 'throw');
       const dealt = this.deps.damage.deal(box.entity, {
+        ...hit?.extra,
         amount,
         source: this.deps.owner,
         tags: dash ? [...this.def.tags, '#bladeCut'] : this.def.tags,
@@ -723,6 +746,7 @@ export class PlasmaBlade {
         knockback,
       });
       if (dealt > 0) {
+        hit?.resolve(dealt);
         dealtAny = true;
         killed ||= this.deps.damage.health(box.entity)?.dead ?? false;
       }
@@ -819,6 +843,7 @@ export class PlasmaBlade {
         const wave = this.deps.perks?.comboWave(strike.damage);
         if (wave) this.launchWave(wave);
       }
+      this.beginElement();
       this.hitbox = new Hitbox({
         owner: this.deps.owner,
         team: this.deps.team,
@@ -941,7 +966,16 @@ export class PlasmaBlade {
       spin ? 'spin' : 'arc',
     )) {
       const hitDir = spin ? this.radialDir(box, origin, dir) : dir;
+      const hit = this.element?.prepare(
+        box.entity,
+        this.state === 'heavy'
+          ? 'heavy'
+          : this.stage === this.def.combo.length
+            ? 'finisher'
+            : 'light',
+      );
       const dealt = hitbox.strike(box.entity, this.deps.damage, {
+        ...hit?.extra,
         multiplier: box.multiplier,
         ...(box.headshot ? { headshot: true } : {}),
         point: spin ? (this.deps.hurtboxPosition?.(box) ?? point) : point,
@@ -949,6 +983,7 @@ export class PlasmaBlade {
         knockback: strike.knockback,
       });
       if (dealt > 0) {
+        hit?.resolve(dealt);
         dealtAny = true;
         if (this.deps.damage.health(box.entity)?.dead) killed = true;
       }

@@ -1,0 +1,13 @@
+{
+  "id": "echo_weave",
+  "name": "Osłona mostka",
+  "description": "Elastyczny wkład osłania mostek.",
+  "slot": "weave",
+  "set": "echo",
+  "main": {
+    "stat": "maxHealth",
+    "type": "percent",
+    "values": [0.0154, 0.03125, 0.0475, 0.06375, 0.08]
+  },
+  "affixPool": ["maxEnergy", "energyRegen", "dashCooldown", "moveSpeed"]
+}

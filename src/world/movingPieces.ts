@@ -4,6 +4,8 @@ import type { Vec3 } from '../core/math';
 import { armPose } from './arms';
 import type { ArmDefinition } from './arms';
 import { blockGroups, movingShape, yawRotation } from './bulletBlockers';
+import { inTheWay } from './movingClearance';
+import type { ClearanceTarget } from './movingClearance';
 import { carrierPose } from './conveyors';
 import type { ConveyorDefinition } from './conveyors';
 import type { SetPieceDefinition } from './dressingSchema';
@@ -11,11 +13,7 @@ import { shuttleArrivals, shuttlePosition, spinnerRotation } from './shuttles';
 import type { ShuttleDefinition, SpinnerDefinition } from './shuttles';
 
 /** Postać, która może wejść ruchomej bryle w drogę: środek kapsuły. */
-export interface MovingTarget {
-  position: Vec3;
-  radius: number;
-  halfHeight: number;
-}
+export type MovingTarget = ClearanceTarget;
 
 export interface LineState {
   timeS: number;
@@ -24,13 +22,21 @@ export interface LineState {
   rate: number;
   /** Kurtyna bezpieczeństwa: ktoś stoi na drodze pełnej bryły. */
   waiting: boolean;
+  /** Jak długo linia już czeka i ile jeszcze będzie się cofać. */
+  waitS: number;
+  retreatS: number;
 }
 
 export interface MovingPiecesTuning {
   /** Czas hamowania i ruszania linii. */
   rampS: number;
-  /** Luz na styk postaci z bryłą. */
+  /** Luz na styk postaci z bokiem bryły. */
   slackM: number;
+  /** Tyle przed postacią staje czoło bryły; ciaśniej kapsuła utknęłaby między nią a ościeżem. */
+  clearM: number;
+  /** Linia, która czeka tak długo, cofa się przez `retreatS`: stojący między bryłami ma którędy wyjść. */
+  waitS: number;
+  retreatS: number;
 }
 
 type Quat = { x: number; y: number; z: number; w: number };
@@ -98,7 +104,13 @@ export class MovingPieces {
   constructor(
     world: World,
     pieces: readonly SetPieceDefinition[] = [],
-    private readonly tuning: MovingPiecesTuning = { rampS: 0, slackM: 0 },
+    private readonly tuning: MovingPiecesTuning = {
+      rampS: 0,
+      slackM: 0,
+      clearM: 0,
+      waitS: Infinity,
+      retreatS: 0,
+    },
     private readonly onBeat?: (
       cue: NonNullable<ShuttleDefinition['cue']>,
       point: Vec3,
@@ -144,7 +156,14 @@ export class MovingPieces {
   private line(id = ''): LineState {
     let state = this.lines.get(id);
     if (!state) {
-      state = { timeS: 0, previousS: 0, rate: 1, waiting: false };
+      state = {
+        timeS: 0,
+        previousS: 0,
+        rate: 1,
+        waiting: false,
+        waitS: 0,
+        retreatS: 0,
+      };
       this.lines.set(id, state);
     }
     return state;
@@ -223,29 +242,37 @@ export class MovingPieces {
     });
   }
 
+  /** Czy przejście linii z chwili `fromS` do `toS` zbliża bryłę do postaci na mniej niż `leadM`. */
   private blocked(
     line: string,
-    timeS: number,
+    fromS: number,
+    toS: number,
     targets: readonly MovingTarget[],
+    leadM: number,
   ): boolean {
-    const slack = this.tuning.slackM;
     for (const solid of this.solids) {
       if (solid.line !== line) continue;
-      const { position: p, yaw } = solid.pose(timeS);
-      const c = Math.cos(yaw),
-        s = Math.sin(yaw);
-      for (const { position: q, radius, halfHeight } of targets) {
-        const dx = q.x - p.x,
-          dz = q.z - p.z;
-        const reach = radius - slack;
-        if (
-          Math.abs(dx * c - dz * s) < solid.size.x / 2 + reach &&
-          Math.abs(dx * s + dz * c) < solid.size.z / 2 + reach &&
-          Math.abs(q.y - p.y - solid.size.y / 2) <
-            solid.size.y / 2 + halfHeight + reach
-        )
-          return true;
-      }
+      const a = solid.pose(fromS),
+        b = solid.pose(toS);
+      // Powrót na początek toru to przeskok, nie ruch.
+      if (a.lap !== b.lap) continue;
+      const { x, y, z } = b.position;
+      const box = {
+        at: { x, y: y + solid.size.y / 2, z },
+        half: {
+          x: solid.size.x / 2,
+          y: solid.size.y / 2,
+          z: solid.size.z / 2,
+        },
+        yaw: b.yaw,
+      };
+      const move = {
+        x: x - a.position.x,
+        y: y - a.position.y,
+        z: z - a.position.z,
+      };
+      for (const target of targets)
+        if (inTheWay(box, move, target, this.tuning.slackM, leadM)) return true;
     }
     return false;
   }
@@ -267,12 +294,36 @@ export class MovingPieces {
           ? Math.min(goal, state.rate + ramp)
           : Math.max(goal, state.rate - ramp);
       const next = state.timeS + dt * state.rate;
-      state.waiting =
-        state.rate > 0 &&
-        this.solids.some((s) => s.line === id) &&
-        this.blocked(id, next, targets());
-      if (state.waiting) state.rate = Math.min(state.rate, ramp);
-      else state.timeS = next;
+      // Linia zatrzymana mechanizmem stoi, także w trakcie cofania.
+      if (goal === 0) state.retreatS = 0;
+      const bodies =
+        (state.rate > 0 || state.retreatS > 0) &&
+        this.solids.some((s) => s.line === id)
+          ? targets()
+          : [];
+      const { slackM, clearM } = this.tuning;
+      state.waiting = this.blocked(id, state.timeS, next, bodies, clearM);
+      state.waitS = Math.max(0, state.waitS + (state.waiting ? dt : -dt));
+      if (state.waiting && state.waitS >= this.tuning.waitS) {
+        state.waitS = 0;
+        state.retreatS = this.tuning.retreatS;
+      }
+      if (!state.waiting && state.retreatS <= 0) {
+        state.timeS = next;
+        continue;
+      }
+      state.rate = Math.min(state.rate, ramp);
+      const back = state.timeS - dt;
+      // Ktoś wpadł na czoło w tym samym kroku: bryła cofa się, aż go puści.
+      const pressed =
+        back >= 0 && this.blocked(id, back, state.timeS, bodies, -slackM);
+      if (
+        back >= 0 &&
+        (pressed || state.retreatS > 0) &&
+        !this.blocked(id, state.timeS, back, bodies, clearM)
+      )
+        state.timeS = back;
+      state.retreatS = Math.max(0, state.retreatS - dt);
     }
     for (const part of this.parts) {
       const state = this.lines.get(part.line)!;

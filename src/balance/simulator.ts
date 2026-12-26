@@ -113,7 +113,7 @@ export interface SimulationOptions {
   implants?: readonly string[];
   synergies?: readonly SynergyDefinition[];
   buildTags?: readonly string[];
-  /** Cele Łukomiotu stoją co metr w otwartej przestrzeni. */
+  /** Cele stoją co metr. Dla ostrza zakładamy, że każdy cel mieści się w cięciu. */
   arcGroupSize?: number;
   maxTimeS?: number;
   playerStats?: Partial<Record<StatId, number>>;
@@ -227,15 +227,15 @@ export function simulate(
   const grouped = options.arcGroupSize !== undefined;
   if (
     grouped &&
-    (attack.kind !== 'weapon' ||
-      attack.definition.fireMode !== 'arc' ||
+    ((attack.kind !== 'blade' &&
+      (attack.kind !== 'weapon' || attack.definition.fireMode !== 'arc')) ||
       enemy.kind === 'boss' ||
       options.count !== undefined ||
       !Number.isSafeInteger(options.arcGroupSize) ||
       options.arcGroupSize! < 1)
   )
     throw new Error(
-      'Grupa wymaga Łukomiotu i zwykłych wrogów w jednym starciu.',
+      'Grupa wymaga ostrza lub Łukomiotu i zwykłych wrogów w jednym starciu.',
     );
   const count = Math.max(
     1,
@@ -573,6 +573,10 @@ export function simulate(
   let box = hurtboxes.add(target, 0, hurtboxMultiplier);
   // Następca nie dostaje cięcia, które zabiło poprzednika: jedno cięcie = jeden cel.
   let bladeLocked = false;
+  const groupBoxes =
+    grouped && attack.kind === 'blade'
+      ? group.map(({ id }) => ({ ...box, entity: id }))
+      : null;
   const blade =
     attack.kind === 'blade'
       ? new PlasmaBlade(
@@ -583,7 +587,12 @@ export function simulate(
             damage,
             stats,
             energy: energy.pool,
-            queryArc: () => (bladeLocked ? [] : [box]),
+            statuses,
+            targets: () =>
+              grouped ? liveTargets().map((t) => t.id) : [target],
+            positionOf: (id) =>
+              groupPositions.get(id) ?? (id === target ? position : null),
+            queryArc: () => (bladeLocked ? [] : (groupBoxes ?? [box])),
             attackSpeed: () => stats.get('attackSpeed'),
             aim,
           },

@@ -16,6 +16,7 @@ import { CollisionGroup, interactionGroups } from '../physics';
 import type { MovingPlatform } from '../physics/platformMotion';
 import type { HazardTarget } from './hazards';
 import { rayAabbDistance, type HubFocusBox } from './hubStations';
+import { inTheWay } from './movingClearance';
 import {
   isCarrier,
   moverHalf,
@@ -561,17 +562,17 @@ export class MechanismSystem {
     }
   }
 
-  /** Postać w bryle po przesunięciu na `at` (z luzem na styk ścian i podłogi). */
-  private overlapping(mover: Mover, at: Vec3): HazardTarget[] {
-    const slack = this.o.tuning.moverSlackM;
-    const { half } = mover;
-    return this.o.targets().filter(({ position: p, radius, halfHeight }) => {
-      const reach = halfHeight + radius;
-      return (
-        Math.abs(p.x - at.x) < half.x + radius - slack &&
-        Math.abs(p.z - at.z) < half.z + radius - slack &&
-        Math.abs(p.y - at.y) < half.y + reach - slack
-      );
+  /** Czy przesunięcie bryły z `from` na `at` zbliża ją do kogoś na mniej niż `leadM`. */
+  private obstructed(mover: Mover, from: Vec3, at: Vec3, leadM: number) {
+    const { half, platform } = mover;
+    const move = { x: at.x - from.x, y: at.y - from.y, z: at.z - from.z };
+    const top = from.y + half.y;
+    return this.o.targets().some((target) => {
+      const feet = target.position.y - target.halfHeight - target.radius;
+      // Pasażer stoi na platformie i jedzie z nią.
+      if (platform && move.y > 0 && feet > top - this.o.tuning.moverSlackM)
+        return false;
+      return inTheWay({ at, half }, move, target, 0, leadM);
     });
   }
 
@@ -593,14 +594,30 @@ export class MechanismSystem {
           ? Math.min(1, before + step)
           : Math.max(0, before - step);
     }
-    const k = drop ? level : level * level * (3 - 2 * level);
-    const at = {
-      x: effect.from.x + (effect.to.x - effect.from.x) * k,
-      y: effect.from.y + (effect.to.y - effect.from.y) * k,
-      z: effect.from.z + (effect.to.z - effect.from.z) * k,
+    const place = (share: number): Vec3 => {
+      const k = drop ? share : share * share * (3 - 2 * share);
+      return {
+        x: effect.from.x + (effect.to.x - effect.from.x) * k,
+        y: effect.from.y + (effect.to.y - effect.from.y) * k,
+        z: effect.from.z + (effect.to.z - effect.from.z) * k,
+      };
     };
+    let at = place(level);
     // Drzwi i platformy czekają, aż ktoś zejdzie z drogi; spadający ładunek nie czeka.
-    if (!drop && this.overlapping(mover, at).length > 0) return;
+    if (
+      !drop &&
+      this.obstructed(mover, mover.position, at, this.o.tuning.moverClearM)
+    ) {
+      // Ktoś wpadł na czoło w tym samym kroku: bryła cofa się, aż go puści.
+      level = Math.min(1, Math.max(0, 2 * before - level));
+      at = place(level);
+      if (
+        level === before ||
+        !this.obstructed(mover, at, mover.position, 0) ||
+        this.obstructed(mover, mover.position, at, this.o.tuning.moverClearM)
+      )
+        return;
+    }
     mover.level = level;
     Object.assign(mover.position, at);
     if (mover.platform) mover.platform.state.y = at.y + mover.half.y;
@@ -650,6 +667,18 @@ export class MechanismSystem {
       );
     }
     for (const target of this.overlapping(mover, to)) this.eject(mover, target);
+  }
+
+  /** Postacie, w które weszła bryła stojąca w `at`. */
+  private overlapping({ half }: Mover, at: Vec3): HazardTarget[] {
+    return this.o
+      .targets()
+      .filter(
+        ({ position: p, radius, halfHeight }) =>
+          Math.abs(p.x - at.x) < half.x + radius &&
+          Math.abs(p.z - at.z) < half.z + radius &&
+          Math.abs(p.y - at.y) < half.y + halfHeight + radius,
+      );
   }
 
   private eject(mover: Mover, target: HazardTarget): void {

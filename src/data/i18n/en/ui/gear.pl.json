@@ -1,0 +1,112 @@
+{
+  "tabs": {
+    "label": "Armory",
+    "stash": "Gear",
+    "merge": "Merging"
+  },
+  "rarities": [
+    "Common",
+    "Rare",
+    "Epic",
+    "Legendary",
+    "Mythic"
+  ],
+  "slots": {
+    "core": "Core",
+    "weave": "Weave",
+    "servo": "Servo",
+    "lens": "Lens"
+  },
+  "slotHints": {
+    "core": "power and energy",
+    "weave": "toughness",
+    "servo": "movement",
+    "lens": "aim and tempo"
+  },
+  "worn": "Equipped",
+  "empty": "Empty slot",
+  "totals": "Total from gear",
+  "noTotals": "Equip an item to see your combined bonuses here.",
+  "sets": "Sets",
+  "noSets": "Two pieces of the same set grant the first bonus.",
+  "pieces": "{n} of 4",
+  "two": "2 pieces",
+  "four": "4 pieces",
+  "stash": "Stash",
+  "capacity": "{n} / {total}",
+  "filter": "Show",
+  "all": "All",
+  "stashEmpty": "Your stash is empty. Items appear among the reward cards after runs and missions.",
+  "filterEmpty": "You have no item for this slot yet.",
+  "power": "Power {n}",
+  "powerLabel": "Item power",
+  "tile": "{name}, {rarity}, {slot}, power {n}",
+  "tileWorn": "equipped",
+  "tileLocked": "locked",
+  "item": {
+    "main": "Main bonus",
+    "affixes": "Extras",
+    "trigger": "Core effect",
+    "triggerLater": "The core effect works from Legendary up.",
+    "set": "{name} set",
+    "change": "If equipped",
+    "noChange": "No stat changes.",
+    "current": "This item is equipped."
+  },
+  "actions": {
+    "equip": "Equip",
+    "unequip": "Unequip",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "salvage": "Salvage",
+    "salvageSide": "+{n} NOX",
+    "retry": "Save again"
+  },
+  "blocked": {
+    "worn": "Unequip the item first.",
+    "locked": "Unlock the item first."
+  },
+  "confirm": {
+    "title": "Salvage {name}?",
+    "message": "The item is gone for good and you get {n} NOX.",
+    "ok": "Salvage",
+    "cancel": "Keep"
+  },
+  "done": {
+    "equipped": "Equipped: {name}.",
+    "unequipped": "Unequipped: {name}.",
+    "locked": "{name}: safe from salvaging and merging.",
+    "unlocked": "{name}: unlocked.",
+    "salvaged": "Salvaged: {name}. You get {n} NOX.",
+    "merged": "New item: {name} ({rarity})."
+  },
+  "merge": {
+    "rarity": "What to merge",
+    "rarityOption": "{name}, {n} available, {cost} needed",
+    "recipe": "{n} × {from} → 1 × {to}",
+    "pick": "Ingredients",
+    "picked": "{n} / {cost}",
+    "emptyCell": "Free space",
+    "remove": "Take out: {name}",
+    "auto": "Pick the weakest",
+    "clear": "Clear",
+    "go": "Merge",
+    "result": "What you get",
+    "slotOdds": "Slot",
+    "setOdds": "Set",
+    "percent": "{n}%",
+    "hint": "The slot and set of the result are rolled separately, based on the ingredients. Five pieces of one slot and set guarantee the result.",
+    "hintShort": "Add {n} more to see the odds.",
+    "none": "No free items of this rarity. Equipped and locked items cannot be merged.",
+    "tooFew": "Not enough items. You need {n}.",
+    "full": "You already have all the ingredients.",
+    "created": "New item",
+    "show": "Show in stash"
+  },
+  "hints": {
+    "cycle": "Tab",
+    "select": "Select"
+  },
+  "saveError": "Saving failed. The change is active, but try saving again.",
+  "error": "Something went wrong."
+}

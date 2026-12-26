@@ -173,6 +173,7 @@ export class FppBlade {
   };
 
   private skinId?: string;
+  private readonly elementalGlow = new MeshBasicMaterial({ toneMapped: false });
   private finish?: {
     hilt: MeshStandardMaterial;
     trim: MeshStandardMaterial;
@@ -185,7 +186,7 @@ export class FppBlade {
     for (const material of Object.values(this.finish ?? {})) material.dispose();
     this.finish = undefined;
     const skin = bladeSkins.get(skinId ?? '');
-    this.fx.setColors(skin?.glow, skin?.core);
+    this.fx.setColors(skin?.glow, skin?.core, this.def.element);
     if (skin) {
       const surface = (color: string) =>
         new MeshStandardMaterial({
@@ -248,6 +249,8 @@ export class FppBlade {
     fallback: boolean,
   ): void {
     this.def = def;
+    const skin = bladeSkins.get(this.skinId ?? '');
+    this.fx.setColors(skin?.glow, skin?.core, def.element);
     for (const hand of Object.values(this.hands)) {
       for (const child of hand.children.slice()) {
         this.disposeBuilt(child);
@@ -270,13 +273,15 @@ export class FppBlade {
   private build(scene: Object3D | null, fallback: boolean): Object3D {
     const def = this.def;
     const length = def.lengthScale;
+    if (def.element) this.elementalGlow.color.set(def.element.glow);
     if (!scene) {
       const group = new Group();
       group.userData.fallbackShape = true;
       const bar = (z: number) => {
         const blade = new Mesh(
           new BoxGeometry(0.03, 0.03, 1.1 * length),
-          this.finish?.glow ?? getMaterial('player'),
+          this.finish?.glow ??
+            (def.element ? this.elementalGlow : getMaterial('player')),
         );
         blade.position.z = z;
         return blade;
@@ -468,6 +473,7 @@ export class FppBlade {
     this.mainHand.dispose();
     this.offHand.dispose();
     for (const material of Object.values(this.finish ?? {})) material.dispose();
+    this.elementalGlow.dispose();
     this.fx.dispose();
     for (const hand of Object.values(this.hands))
       for (const child of hand.children) this.disposeBuilt(child);

@@ -124,6 +124,18 @@ export interface EnemySnapshot {
   chassis?: ChassisSnapshot;
   /** B-Z19: stożek ognia Miotacza i sieć Łapacza (zapowiedź, lot); brak u pozostałych. */
   reach?: ReachSnapshot;
+  /**
+   * Strzelec przy osłonie: faza i jej postęp 0..1, wysokość osłony, strona wychylenia, wygładzony
+   * przysiad 0..1 i kierunek do osłony (rad). Brak poza osłoną.
+   */
+  cover?: {
+    phase: import('./cover/coverTactics').CoverPhase;
+    phaseT: number;
+    height: 'low' | 'high';
+    side: import('./cover/coverMap').PeekSide | null;
+    crouch: number;
+    yaw: number;
+  };
   /** B-Z20: bariera Bastionu, laser Znacznika, strefa Zagłuszacza, zbiornik Pochłaniacza; brak u pozostałych. */
   zone?: ZoneSnapshot;
 }
@@ -282,6 +294,8 @@ export interface EnemyDependencies {
   attackGate?(id: EntityId, leadS: number): boolean;
   onAttackStart?(id: EntityId): void;
   los?(from: Vec3, to: Vec3): boolean;
+  /** Mapa osłon pokoju i wspólne rezerwacje; dostarcza EnemyManager. Bez nich Strzelec szuka sam. */
+  cover?: import('./cover/coverUser').SharedCover;
   vulnerableToBlade?(source: EntityId | null): boolean;
   difficulty?: DifficultyProfile;
   /** ADR 0011: autostep po schodach tylko na dużych arenach z nawigacją powierzchni; w pokojach i testach wyłączony. */

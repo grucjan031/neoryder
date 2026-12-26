@@ -1,3 +1,4 @@
+import { gearRollSchema, gearStateSchema } from './gearSchema';
 import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
@@ -55,6 +56,7 @@ export const metaRunRecordSchema = z.object({
 const cardId = z.string().min(1);
 /** Karty nagrody po runie; nowy rodzaj karty = nowy wariant unii (i `RewardCard` w `metaTypes`). */
 export const rewardCardSchema = z.discriminatedUnion('kind', [
+  z.object({ id: cardId, kind: z.literal('gear'), item: gearRollSchema }),
   z.object({
     id: cardId,
     kind: z.literal('weapon'),
@@ -170,6 +172,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
       )
       .catch({}),
     legendPity: count.catch(0),
+    gear: gearStateSchema,
     loadout: loadoutChoiceSchema,
     savedBuilds: z
       .array(

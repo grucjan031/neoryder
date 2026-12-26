@@ -1,0 +1,46 @@
+{
+  "id": "salvo_core",
+  "name": "Regulator ciśnienia",
+  "description": "Zawór wyrównuje ciśnienie między strzałami.",
+  "slot": "core",
+  "set": "salvo",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.0175, 0.03375, 0.0525, 0.07125, 0.09]
+  },
+  "affixPool": ["heatCapacity", "coolingRate", "maxStamina", "dashCooldown"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "enemy_killed",
+      "tagsAny": ["#gun"]
+    },
+    "effects": [
+      {
+        "kind": "stat_modifier_timed",
+        "stat": "attackSpeed",
+        "value": 0.12,
+        "type": "percent",
+        "durationS": 4
+      }
+    ],
+    "cooldownS": 6
+  },
+  "triggerV": {
+    "when": {
+      "event": "enemy_killed",
+      "tagsAny": ["#gun"]
+    },
+    "effects": [
+      {
+        "kind": "stat_modifier_timed",
+        "stat": "attackSpeed",
+        "value": 0.18,
+        "type": "percent",
+        "durationS": 4
+      }
+    ],
+    "cooldownS": 6
+  }
+}

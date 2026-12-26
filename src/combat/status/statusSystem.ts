@@ -208,7 +208,8 @@ export class StatusSystem implements StatusQuery {
     this.reset();
   }
 
-  private remove(target: EntityId, id: string): void {
+  /** Zdejmuje jeden status, reszta zostaje (np. zapłon zużywa podpalenie). */
+  remove(target: EntityId, id: string): void {
     const statuses = this.active.get(target);
     if (!statuses?.delete(id)) return;
     if (statuses.size === 0) this.active.delete(target);

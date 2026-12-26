@@ -281,7 +281,7 @@ it('normalne kodują mokry materiał i zawsze przywracają materiały po błędz
   mesh.geometry.dispose();
 });
 
-it('neon dodaje tylko trzy passy odbić w 1/2, a white nie tworzy ich ani nie renderuje', () => {
+it('neon dodaje tylko trzy passy odbić i trzy cienia otoczenia w 1/2, a white nie tworzy ich ani nie renderuje', () => {
   let target: WebGLRenderTarget | null = null;
   const sizes: string[] = [];
   const renderer = {
@@ -311,8 +311,8 @@ it('neon dodaje tylko trzy passy odbić w 1/2, a white nie tworzy ich ani nie re
   sizes.length = 0;
   const restore = applyTheme(themeDefinitions.get('neonStreet')!);
   pipeline.render(scene, camera, 0.016);
-  expect(sizes).toHaveLength(11);
-  expect(sizes.filter((s) => s === '160x90')).toHaveLength(4);
+  expect(sizes).toHaveLength(14);
+  expect(sizes.filter((s) => s === '160x90')).toHaveLength(7);
   expect(renderer.clippingPlanes).toEqual([]);
   expect(scene.overrideMaterial).toBeNull();
   restore();

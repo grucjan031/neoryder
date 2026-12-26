@@ -10,7 +10,50 @@ const strikeSchema = z.object({
   width: z.number().finite().positive(),
 });
 
+const tint = z.string().regex(/^#[0-9a-f]{6}$/i);
+const ratio = z.number().finite().min(0).max(1);
+const jump = z.object({
+  count: z.number().int().min(1).max(4),
+  fraction: ratio,
+});
+const positive = z.number().finite().positive();
+const elementSchema = z
+  .object({
+    kind: z.enum(['fire', 'electric']),
+    glow: tint,
+    core: tint,
+    onHit: z
+      .array(
+        z.object({
+          id: z.enum(['burning', 'overload']),
+          durationS: positive,
+          stacks: z.number().int().positive().optional(),
+        }),
+      )
+      .optional(),
+    /** Status z ostrza dostaje tylko pierwszy cel zamachu; łuk nakłada go osobno. */
+    onHitFirstOnly: z.boolean().optional(),
+    ignite: z
+      .object({
+        radiusM: positive,
+        damage: positive,
+        knockback: z.number().finite().nonnegative(),
+      })
+      .optional(),
+    chain: z
+      .object({
+        finisher: jump,
+        heavy: jump,
+        dash: jump,
+        falloff: ratio,
+        jumpRangeM: positive,
+      })
+      .optional(),
+  })
+  .refine((e) => (e.kind === 'fire' ? !e.chain : !e.ignite));
+
 export const bladeSchema = z.object({
+  element: elementSchema.optional(),
   id: z.string().min(1),
   hidden: z.boolean().default(false),
   upgradeable: z.boolean().default(true),

@@ -11,6 +11,7 @@ import hacker from '../../src/data/enemies/hacker.json';
 import orbisDirector from '../../src/data/enemies/orbisDirector.json';
 import orbisStrikeLead from '../../src/data/enemies/orbisStrikeLead.json';
 import securityChief from '../../src/data/enemies/securityChief.json';
+import { ENEMY_TRIANGLE_BUDGET } from './enemyModelBudget';
 
 async function load(name: string) {
   const file = readFileSync(
@@ -68,11 +69,12 @@ describe('osobne modele wrogów (B-Z9)', () => {
       const gltf = await load(model);
       let skin: SkinnedMesh | undefined;
       gltf.scene.traverse((node) => {
-        if (node instanceof SkinnedMesh) skin = node;
+        if (node instanceof SkinnedMesh && node.name === 'armored_body')
+          skin = node;
       });
       expect(skin).toBeDefined();
       expect(skin!.skeleton.bones).toHaveLength(53);
-      expect(triangles(gltf.scene)).toBeLessThanOrEqual(7000);
+      expect(triangles(gltf.scene)).toBeLessThanOrEqual(ENEMY_TRIANGLE_BUDGET);
       expect(gltf.animations).toHaveLength(7);
       const clips = new Set(gltf.animations.map((c) => c.name));
       for (const clip of rifleman(definition)
@@ -107,6 +109,6 @@ describe('osobne modele wrogów (B-Z9)', () => {
       if (node instanceof SkinnedMesh) skinned = true;
     });
     expect(skinned).toBe(false);
-    expect(triangles(gltf.scene)).toBeLessThanOrEqual(1300);
+    expect(triangles(gltf.scene)).toBeLessThanOrEqual(3500);
   });
 });

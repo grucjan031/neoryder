@@ -1,3 +1,5 @@
+import { gearDefinitions, rollGear } from './gear';
+import type { GearRoll, GearRarity } from '../core/metaTypes';
 import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { RewardCard, RewardCardKind } from '../core/metaTypes';
@@ -29,6 +31,23 @@ export const runRewardsConfigSchema = z
     legendChance: z.number().finite().min(0).max(1),
     /** Litość: po tylu odebranych wyborach bez fragmentu następny go zawiera na pewno. */
     legendPityRuns: z.number().int().min(1),
+    gearChance: weight.max(1),
+    gearPityRuns: amount.min(1),
+    gearWeights: z
+      .array(
+        z.object({
+          minMult: weight,
+          victory: z
+            .array(weight)
+            .length(4)
+            .refine((a) => a.some(Boolean)),
+          death: z
+            .array(weight)
+            .length(3)
+            .refine((a) => a.some(Boolean)),
+        }),
+      )
+      .min(1),
   })
   .strict();
 export type RunRewardsConfig = z.infer<typeof runRewardsConfigSchema>;
@@ -46,6 +65,7 @@ export interface RewardRollState {
    * Stan Klasera: zebrane fragmenty i licznik litości. Brak pola = bez fragmentów w losowaniu.
    * `force` (debug) wymusza kartę fragmentu.
    */
+  gear?: { pity: number };
   legend?: {
     fragments: Readonly<Record<string, readonly number[]>>;
     pity: number;
@@ -71,6 +91,7 @@ export function missingLegendFragments(
 /** Kolejność ważności kart w wyborze (rosnąco). */
 const KIND_RANK: Record<RewardCardKind, number> = {
   legendFragment: -1,
+  gear: 1,
   weapon: 0,
   module: 1,
   xp: 2,
@@ -172,6 +193,7 @@ export function rollRunRewardCards(
     });
   }
   rollLegendFragmentCard(state, rng, config, cards);
+  rollGearCard(state, rng.fork('gear'), config, cards);
   return cards
     .map((card, index) => ({ card, index }))
     .sort(
@@ -211,6 +233,7 @@ function rollLegendFragmentCard(
 
 /** Skutek odebrania karty: lista nowych odblokowań i przyrost walut (stosuje `MetaManager`). */
 export interface RewardCardGrant {
+  gear?: GearRoll;
   unlock?: string;
   xp?: number;
   data?: number;
@@ -220,6 +243,8 @@ export interface RewardCardGrant {
 /** Co daje karta. Nowy rodzaj karty dopisuje tu gałąź (kompilator pilnuje kompletności). */
 export function claimRewardCard(card: RewardCard): RewardCardGrant {
   switch (card.kind) {
+    case 'gear':
+      return { gear: card.item };
     case 'weapon':
       return { unlock: `weapon:${card.weaponId}` };
     case 'module':
@@ -237,4 +262,38 @@ export function claimRewardCard(card: RewardCard): RewardCardGrant {
       throw new Error(`Nieznana karta nagrody: ${JSON.stringify(unknown)}`);
     }
   }
+}
+
+function rollGearCard(
+  state: RewardRollState,
+  rng: Rng,
+  config: RunRewardsConfig,
+  cards: RewardCard[],
+) {
+  if (
+    !state.gear ||
+    (state.gear.pity < config.gearPityRuns && !rng.chance(config.gearChance))
+  )
+    return;
+  const slotsOf = (fits: (kind: RewardCardKind) => boolean) =>
+    cards.flatMap((card, i) => (fits(card.kind) ? [i] : []));
+  // Najpierw zapas XP: karta NOX zostaje w wyborze, więc ekwipunek nie spowalnia warsztatu.
+  const stock = slotsOf((kind) => kind === 'xp');
+  const slots = stock.length
+    ? stock
+    : slotsOf((kind) => kind !== 'legendFragment');
+  if (!slots.length) return;
+  const tier =
+    config.gearWeights.filter((t) => state.rewardMult >= t.minMult).at(-1) ??
+    config.gearWeights[0]!;
+  const weights = tier[state.outcome];
+  let roll = rng.next() * weights.reduce((a, b) => a + b, 0);
+  const index = weights.findIndex((w) => (roll -= w) < 0);
+  const rarity = (index < 0 ? weights.length : index + 1) as GearRarity;
+  const defId = rng.pick([...gearDefinitions.keys()]);
+  cards[rng.pick(slots)] = {
+    id: 'gear:' + defId,
+    kind: 'gear',
+    item: rollGear(defId, rarity, rng),
+  };
 }

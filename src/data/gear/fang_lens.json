@@ -1,0 +1,13 @@
+{
+  "id": "fang_lens",
+  "name": "Pryzmat nadgarstka",
+  "description": "Pryzmat śledzi kąt obrotu dłoni.",
+  "slot": "lens",
+  "set": "fang",
+  "main": {
+    "stat": "attackSpeed",
+    "type": "percent",
+    "values": [0.0125, 0.02687, 0.04125, 0.05563, 0.07]
+  },
+  "affixPool": ["moveSpeed", "maxStamina", "staminaRegen", "dashCooldown"]
+}

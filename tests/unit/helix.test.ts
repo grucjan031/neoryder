@@ -8,6 +8,7 @@ import gunner from '../../src/data/enemies/gunner.json';
 import { enemySchema } from '../../src/enemies/enemySchema';
 import guard from '../../src/data/enemies/helixGuard.json';
 import medic from '../../src/data/enemies/helixMedic.json';
+import { ENEMY_TRIANGLE_BUDGET } from './enemyModelBudget';
 
 describe('Helixa Dynamics', () => {
   it('waliduje dane i ogranicza budżet modeli', () => {
@@ -46,7 +47,7 @@ describe('Helixa Dynamics', () => {
       const tris = gltf.meshes
         .flatMap((m) => m.primitives)
         .reduce((n, p) => n + gltf.accessors[p.indices]!.count / 3, 0);
-      expect(tris).toBeLessThanOrEqual(6000);
+      expect(tris).toBeLessThanOrEqual(ENEMY_TRIANGLE_BUDGET);
     }
   });
   it('TTK pojedynczego celu z karabinu i pistoletu rośnie, z ostrza mieści się w limicie', () => {

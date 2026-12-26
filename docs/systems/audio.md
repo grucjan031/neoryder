@@ -92,6 +92,13 @@ przechodzą 1:1).
   rozpraszacz i snajperka −28, rewolwer −29, karabin −30, łuk i granatnik −31, pistolet −33, SMG i kusza −34,
   blaster −35, promień i strzał wroga −36, EMP −37 (ogranicza go szczyt). `shot_crossbow_2` jest niemal puste
   i nie jest używane. Nowe nagranie dostrój do tej skali.
+- Wszystkie karabiny poza M417N (`shot_rifle`) buduje
+  `tools/audio/rifleShots.py`: przestrojone i skrócone nagrania `shot_rifle_*` plus własne warstwy (dół, mechanizm,
+  opadający ton). AR-19 krótki i jasny (−31 dBA), AK-94 chropowaty z mechanicznym stukiem (−29), AUG-A9 głuchy
+  i tonalny (−31), SCAR-X najniższy i najdłuższy (−28), FAMAS-F3 ostry trzask krótszy niż odstęp w serii (−31),
+  ACR-X metaliczne dźwięczenie (−30), M260 stłumiony łomot z klekotem (−30), QBZ-195 najkrótszy, suchy stuk (−32),
+  SVD-30 ostry trzask z długim echem (−28), Halny ton narastający zamiast opadającego (−29).
+  Skrypt wypisuje `sampleGains`. Pochodzą od nagrań ElevenLabs, więc obejmuje je ta sama uwaga o licencji.
 - Próbki wczytują się w tle (`fetch` + `decodeAudioData`) zaraz po utworzeniu kontekstu audio. Dopóki
   próbka danego dźwięku się nie wczyta, albo gdy jej pobranie się nie uda, gra przepis syntezy z `variants`,
   który pozostaje obowiązkowy.
@@ -100,7 +107,7 @@ przechodzą 1:1).
   licencję komercyjną i w razie potrzeby wygenerować pliki ponownie** (wyjątek od zasady CC0/własne,
   decyzja właściciela projektu).
 - Strzał gracza ma osobny dźwięk dla każdej broni (`when.weapon` = id broni: `shot_pistol`, `shot_revolver`,
-  `shot_rifle`, `shot_smg`, `shot_scatter`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
+  `shot_rifle`, `shot_ar19`, `shot_ak94`, `shot_augA9`, `shot_scarX`, `shot_famasF3`, `shot_acrX`, `shot_m260`, `shot_qbz195`, `shot_svd30`, `shot_halny`, `shot_smg`, `shot_scatter`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
   `shot_grenade` dla `clusterLauncher`, `emp`), a moc — dla każdej mocy (`when.power`: `power_grab`,
   `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`, `spell_<id>` dla nowych spelli). Broń lub moc bez własnej reguły gra
   `blasterShot` / `push`. Egzekucja gra `execute`.

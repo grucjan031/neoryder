@@ -310,6 +310,20 @@
     "minLevel": 4
   },
   {
+    "id": "blade:infernoBlade",
+    "cost": {
+      "data": 120
+    },
+    "minLevel": 8
+  },
+  {
+    "id": "blade:voltBlade",
+    "cost": {
+      "data": 168
+    },
+    "minLevel": 14
+  },
+  {
     "id": "blade:staffBlade",
     "cost": {
       "data": 350

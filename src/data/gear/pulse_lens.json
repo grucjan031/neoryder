@@ -1,0 +1,13 @@
+{
+  "id": "pulse_lens",
+  "name": "Soczewka łukowa",
+  "description": "Soczewka skupia wyładowanie w jednym punkcie.",
+  "slot": "lens",
+  "set": "pulse",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.0161, 0.03625, 0.0575, 0.07875, 0.1]
+  },
+  "affixPool": ["damage", "energyRegen", "maxEnergy"]
+}

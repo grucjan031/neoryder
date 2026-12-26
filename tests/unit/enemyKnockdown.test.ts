@@ -227,10 +227,9 @@ describe('przewrócenie i kip-up wroga (symulacja i widok)', () => {
     f.world.forEachCollider((c) => {
       const box = f.hurtboxes.get(c.handle);
       if (box?.entity === f.enemy.id && box.headshot) {
-        expect(c.translation().y - f.enemy.current.position.y).toBeCloseTo(
-          f.enemy.definition.body!.headY,
-          2,
-        );
+        // Znów stoi: strefa wróciła na wysokość głowy z dokładnością do pozy klipu.
+        const y = c.translation().y - f.enemy.current.position.y;
+        expect(Math.abs(y - f.enemy.definition.body!.headY)).toBeLessThan(0.03);
       }
     });
   });

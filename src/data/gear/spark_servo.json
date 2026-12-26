@@ -1,0 +1,13 @@
+{
+  "id": "spark_servo",
+  "name": "Ścięgno wspomagające",
+  "description": "Linka przejmuje część obciążenia łydki.",
+  "slot": "servo",
+  "set": "spark",
+  "main": {
+    "stat": "staminaRegen",
+    "type": "percent",
+    "values": [0.02, 0.05, 0.08, 0.11, 0.14]
+  },
+  "affixPool": ["maxStamina", "energyRegen", "staminaRegen", "maxEnergy"]
+}

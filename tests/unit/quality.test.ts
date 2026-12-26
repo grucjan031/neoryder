@@ -174,8 +174,9 @@ function fixture() {
 
 it.each([
   ['low', 0.75, 1, 0],
-  ['medium', 1, 8, 80],
-  ['high', 2, 11, 320],
+  // W tym 3 przebiegi cienia otoczenia (1/2 rozdzielczości).
+  ['medium', 1, 11, 80],
+  ['high', 2, 14, 320],
 ] as const)(
   'applyQuality %s zmienia prawdziwy pipeline bez WebGL',
   (profile, ratio, passes, maskWidth) => {
@@ -215,6 +216,7 @@ it('high zachowuje zapisane wartości sprzed Z9, motyw i pełne DPR', () => {
   expect(getQuality()).toEqual({
     pixelRatio: 0,
     outline: 1,
+    aoSamples: 16,
     bloom: 1,
     bloomResolution: 1,
     reflections: 1,

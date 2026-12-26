@@ -10,13 +10,14 @@ import {
   RingGeometry,
 } from 'three';
 import { DroneView } from './droneView';
-import { EnemyView, loadEnemyModel } from './enemyView';
+import { EnemyView, defaultModel, loadEnemyModel } from './enemyView';
 import { TurretView } from './turretView';
 import { KaneView } from '../render/kaneView';
 import { TwinView } from '../render/twinView';
 import { InfernexView } from '../render/infernexView';
 import { MutantView } from '../render/mutantView';
 import { ScrapMechView } from '../render/scrapMechView';
+import type { EnemyDefinition } from './enemySchema';
 import type { Enemy } from './types';
 import type { EventBus } from '../core/events';
 import { MoveTelegraphView } from './moveTelegraphView';
@@ -104,6 +105,41 @@ export function executeMarker(): Mesh<RingGeometry, MeshBasicMaterial> {
       toneMapped: false,
     }),
   );
+}
+
+/**
+ * Przygotowuje wygląd archetypu za ekranem ładowania: wczytuje model GLB i liczy wspólne bryły
+ * maszyn, żeby pierwszy taki wróg nie przycinał walki. Bossowie z własnym widokiem ładują się sami.
+ */
+export async function prepareEnemyView(
+  definition: EnemyDefinition,
+): Promise<void> {
+  if (definition.boss?.view || definition.kind === 'swarmNest') return;
+  // Konstruktory maszyn czytają tylko definicję; stan wroga jest potrzebny dopiero w render().
+  const model = { definition } as unknown as Enemy;
+  if (definition.kind === 'beamTurret') new LaserTurretView(model).dispose();
+  else if (definition.view === 'spider') new SpiderView(model).dispose();
+  else if (definition.view === 'sentinelMech')
+    new SentinelMechView(model).dispose();
+  else if (
+    (definition.kind === 'drone' || definition.kind === 'hacker') &&
+    (!definition.model || definition.drone?.look)
+  )
+    new DroneView(model, false).dispose();
+  else {
+    if (
+      definition.model?.startsWith('enemy_helix_') ||
+      definition.model === 'enemy_poisoner'
+    )
+      prepareHelixModel(definition.model, definition.telegraphS);
+    const machine =
+      definition.kind === 'turret' ||
+      definition.kind === 'drone' ||
+      definition.kind === 'hacker';
+    const name =
+      definition.model ?? (machine ? undefined : defaultModel(definition.kind));
+    if (name) await loadEnemyModel(name);
+  }
 }
 
 export function createEnemyView(

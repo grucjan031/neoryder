@@ -1,3 +1,4 @@
+import { runGearSchema } from '../progression/gearSchema';
 import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { moduleLootSchema } from '../progression/moduleSchema';
@@ -73,6 +74,7 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
         (ids) => new Set(ids).size === ids.length,
         'Powtórzone id talentu w stanie runu.',
       ),
+    gear: runGearSchema,
     powerLevels: powerLevelsSchema.optional(),
     threatLevel: z.number().int().nonnegative(),
     startedAtMs: z.number().finite().nonnegative(),

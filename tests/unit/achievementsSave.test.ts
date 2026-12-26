@@ -55,8 +55,8 @@ function legacyMeta() {
 }
 
 describe('zapis v5: osiągnięcia', () => {
-  it('SAVE_VERSION to 13 (v13 nowe talenty, v12 poziomy spelli, v11 NOX, v5 naszywki, v6 checkpoint misji, v7 wydobycie modułu, v8 dron, v9 nagroda po runie, v10 Klaser legend)', () => {
-    expect(SAVE_VERSION).toBe(13);
+  it('SAVE_VERSION to 14 (v14 ekwipunek, v13 nowe talenty, v12 poziomy spelli, v11 NOX, v5 naszywki, v6 checkpoint misji, v7 wydobycie modułu, v8 dron, v9 nagroda po runie, v10 Klaser legend)', () => {
+    expect(SAVE_VERSION).toBe(14);
   });
 
   it('migruje meta v4 -> v5: puste osiągnięcia, reszta nietknięta', async () => {

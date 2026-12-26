@@ -154,6 +154,40 @@ export function registerMetaCommands(
       return `Naszywki: ${manager.state.achievements.unlocked.length}`;
     },
   );
+  for (const action of ['give', 'fill', 'clear', 'list']) {
+    const usage =
+      'gear ' +
+      action +
+      (action === 'give'
+        ? ' <defId> <1-5>'
+        : action === 'fill'
+          ? ' <1-5> <ile>'
+          : '');
+    register('gear ' + action, usage, (args) => {
+      if (args.length !== (action === 'give' || action === 'fill' ? 2 : 0))
+        return 'Użycie: ' + usage;
+      if (action === 'list')
+        return (
+          manager
+            .gearItems()
+            .map((i) =>
+              [i.uid, i.defId, i.rarity, i.locked ? '🔒' : ''].join(' '),
+            )
+            .join(' | ') || 'Pusty schowek.'
+        );
+      try {
+        if (action === 'clear') manager.debugClearGear();
+        else if (action === 'give')
+          manager.debugGiveGear(args[0]!, Number(args[1]));
+        else manager.debugGiveGear(null, Number(args[0]), Number(args[1]));
+        persist();
+        options.onRewardChoice?.();
+        return 'Przedmioty: ' + manager.gearItems().length;
+      } catch (error) {
+        return error instanceof Error ? error.message : String(error);
+      }
+    });
+  }
   const describeChoice = (): string => {
     const pending = manager.pendingRewardChoice;
     if (!pending) return rewardChoiceText.debugEmpty;

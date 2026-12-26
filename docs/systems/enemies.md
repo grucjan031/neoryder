@@ -68,7 +68,7 @@ Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych n
 | Strzelec dostawał od `HuntTracker` pozycję zgadywaną i próbował do niej celować albo obok niej krążyć.                                                                                               | `getTarget().guessed`: przy pozycji zgadywanej wróg tylko maszeruje trasą.                                                                                                                                                                                                                                                               |
 | Sanitariusz i wsparcie szły prosto do sojusznika lub gracza, przez ściany.                                                                                                                           | Bez wolnej linii idą trasą (`moveGoal`).                                                                                                                                                                                                                                                                                                 |
 | Gdy `steer` nie znał trasy, zwracał pozycję wroga, czyli rozkaz „stój”.                                                                                                                              | Bez trasy wróg idzie wprost do celu.                                                                                                                                                                                                                                                                                                     |
-| Kule roju pojawiały się w ścianie, gdy punkt na pierścieniu gniazda był zasłonięty.                                                                                                                  | Taka kula startuje ze środka gniazda.                                                                                                                                                                                                                                                                                                    |
+| Kule roju pojawiały się w ścianie, gdy punkt na pierścieniu gniazda był zasłonięty.                                                                                                                  | Taka kula startuje ze środka gniazda. Punkt wewnątrz mebla liczy podłogę od jego wierzchu, a kula dotykająca bryły od razu się od niej odsuwa (`Drone.findCeiling`, `clearSpawn`). Wcześniej mebel był dla niej „stropem” i powstawała w jego środku (run21, rower).                                                                     |
 | Wieżyczka jezdna traciła całą prędkość na każdej spoinie klocków podłogi i dalej pełzła.                                                                                                             | Poślizg musi trwać `wheels.slipS` (0,08 s), zanim zetnie prędkość.                                                                                                                                                                                                                                                                       |
 | Do gracza w ciasnym kącie poza siatką nawigacji, na stole albo skrzyni trasa nie miała końca, więc wrogowie wręcz szli i szli, zamiast bić. Takie miejsce dawało nietykalność.                       | `Assaulter.atHand`: cel w zasięgu ciosu, z wolną linią i najwyżej `reachUpM` ponad zasięgiem pionowym, kończy marsz. Piętro wyżej dalej jest bezpieczne.                                                                                                                                                                                 |
 | Truciciel, Sanitariusz i wsparcie cofały się od gracza bliższego niż ich zasięg, nawet gdy stał za ścianą. Trasa ciągnęła je do przodu, cofanie do tyłu, a drżący wróg zatykał przejście całej fali. | Cofanie tylko przed graczem, którego widać (`medic.ts`, `support.ts`).                                                                                                                                                                                                                                                                   |
@@ -79,7 +79,7 @@ Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych n
 | Dron jest szerszy niż człowiek i w wąskiej komórce przy regale nie docierał do jej środka, więc nie dostawał następnego węzła.                                                                       | `EnemyBatch`: latający bliżej niż `arena.flierPassM` od środka własnej komórki leci do kolejnej.                                                                                                                                                                                                                                         |
 | Ostatni wróg szedł przez całą mapę krokiem walki.                                                                                                                                                    | Dobieg `enemies.hurry`: dalej niż 18 m od gracza prędkość ×1,4 (wieżyczki: `hurryScale` 2,4 i 2,6 w danych), zwykły krok od 13 m. Modyfikator `Stats` o źródle `hurry`.                                                                                                                                                                  |
 
-`StrandedWatch` (`src/enemies/stranded.ts`) to siatka bezpieczeństwa pokoi runu. Wróg z trasą do gracza, który przez 9 s nie oddalił się w poziomie o 0,8 m, nie atakuje i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu. Nigdy nie znika ani nie pojawia się w kadrze. Bossowie i stacjonarne wieżyczki są wyłączone.
+`StrandedWatch` (`src/enemies/stranded.ts`) to siatka bezpieczeństwa pokoi runu. Wróg z trasą do gracza, który przez 9 s nie oddalił się w poziomie o 0,8 m, nie atakuje i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu. Nigdy nie znika ani nie pojawia się w kadrze. Wyjątkiem jest wróg tkwiący w nieruchomej bryle (`buriedInWorld`): po `stranded.buriedS` (1,5 s) wchodzi od nowa także na oczach gracza, bo nie da się go trafić, a sam nie wyjdzie. Bossowie i stacjonarne wieżyczki są wyłączone.
 
 ## Uczciwość ataków
 
@@ -360,6 +360,7 @@ Kolejność losowań wroga (zmiana kolejności zmienia przebieg tego samego seed
   dron przy wyborze drogi z narożnika losuje `float(0, 2π)` jako przesunięcie kątowe próbek.
 - Strzelec/Snajper/Wieżyczka: wejście w `reposition` — `chance(0.5)` (strafe); `fire` — yaw, potem pitch (`float(−s, s)`);
   próba ściany `steer`: `float(0, repathJitter)` po każdej próbie; osłona: `chance(coverUse)`, potem `float(0, 2π)`; wychylenie bez losowania;
+  z mapą osłon wybór punktu i czasy ukrycia biorą osobny strumień `fork('cover')`;
   unik doskoku: `chance(dashDodgeChance)`, `chance(0.5)`; początek okna presji: `chance(groupAttack)`;
 - Szturmowiec/Tarczownik/Egzekutor: próba ściany — `chance(0.5)` (strona omijania) tylko gdy ściana, i zawsze `float(0, repathJitter)`;
   flankowanie: `chance(flankChance)`, `chance(0.5)`, `float(flankMinDeg, flankMaxDeg)`; unik: `chance(heavyDodgeChance)`;
@@ -431,6 +432,11 @@ rozbłysk widać również wtedy, gdy broń zasłania tułów. Siatki z `mat_ene
 ostrze Egzekutora i lasery celowania mają `userData.noOutline` (bez ciemnego konturu),
 żeby z odległości czytały się jak źródła światła. Żadne klipy nie sterują AI,
 hitboxami, czasem zadawania obrażeń ani rozpadem.
+
+Strefy trafień humanoidów (`src/data/hitboxes/`) wypieka z modeli i klipów `tools/hitboxes/bake.mjs`
+(po każdej zmianie GLB; `node tools/hitboxes/bake.mjs 0/4` … `3/4` w czterech procesach naraz).
+Środek głowy to czaszka wspólnego manekina, więc grzebień, rogi lub rura nad głową nie przesuwają
+strefy (`tests/unit/hitboxHead.test.ts`).
 
 Testy: `enemyAnimation.test.ts` (wybór klipów), `enemySkeleton.test.ts`
 (rzeczywiste GLB, skin, kości, wyposażenie, budżet, celowanie, 30 klonów,
@@ -548,6 +554,34 @@ i ich czyszczenie przy resecie, a `enemyView.test.ts` — osobny cache Strzelca,
 celowanie, pulsowanie i odrzut. Playwright `aiTest.spec.ts` sprawdza
 `spawn gunner 1` oraz utratę HP od pocisków z wyłączonym `god`, czekając
 na kroki symulacji przez `waitSimSteps` i `SIM_TIMEOUT`.
+
+### Strzelec przy osłonie
+
+Gdy scena daje mapę osłon (`EnemyManagerOptions.cover`), Strzelec przykleja się do osłony i wychyla zza niej.
+Mapa powstaje raz z bloków pokoju: osłona niska (wierzch 0,85–1,3 m, wychylenie górą i przy rogach) albo wysoka
+(od 1,7 m, tylko rogi). Bloki przepuszczające pociski, szklane, pochylone, sufity i `crate_small` nie są osłoną.
+Pokój bez punktów (np. `run19`) działa po staremu.
+
+- **Kiedy.** Te same warunki i szansa `coverUse` co dotąd, a dodatkowo raz przy pierwszym zauważeniu gracza.
+  Do punktu prowadzi tylko prosta droga całej sylwetki; bez takiego punktu działa dawne `findSpot`.
+- **Cykl.** Dojście → ukrycie 0,6–1,4 s (przysiad za niską) → wychylenie `aim` z zapowiedzią i tokenem `shot`
+  (nie krótsze niż `aimTelegraphS`) → seria `burst` przez co najmniej 0,9 s (łatwy: × `burstBreak`) → powrót `cooldown`.
+  Następne wychylenie najwcześniej po `cooldownS` od serii. Trafienie skraca wychylenie.
+- **Zmiana miejsca.** Po 3 wychyleniach, po 12 s, gdy gracz widzi go w ukryciu (0,35 s) albo dojście trwa ponad 4 s.
+- **Przerwania.** Ogłuszenie, chwyt, unik przed doskokiem, marsz trybu, teleport kopii Iluzjonisty, `jammed`,
+  brak celu i śmierć zwalniają punkt i token.
+- **Hurtboxy.** W przysiadzie są ściśnięte pionowo od stóp do 0,62 wysokości; kapsuła ruchu zostaje.
+- **Bez mapy osłon:** Bastion, Pająk, Łapacz, Znacznik, kopie, wrogowie stacjonarni, na podwoziu i szersi niż 0,35 m.
+- Strzał na ślepo jest wyłączony: wylot leży 1,27 m przed Strzelcem, więc pocisk startowałby za licem osłony lub w niej,
+  a widok nie ma czytelnej pozy.
+
+Kontrola w 30 sekund: `?scene=ai-test&debug=1&seed=gunner`, `kill all`, `spawn gunner 2`; Strzelcy chowają się za
+`cover_low`. Testy: `tests/unit/gunnerCover.test.ts`, `tests/unit/cover*.test.ts`.
+
+Przysiad widać na modelu (`cover/coverPose.ts`): biodra schodzą, stopy zostają na
+ziemi, wróg klęka, a lufa wystaje tuż nad niską osłoną. Kąty są w
+`tuning.enemies.cover` (`pose*`). `coverPose.test.ts` pilnuje na każdym modelu Strzelca,
+żeby czubek głowy zgadzał się z wysokością obniżonych hurtboxów.
 
 ## Dyrektor wrogów — F2-12
 
@@ -1174,7 +1208,7 @@ Pule: Bulwar (Osłaniacz, Dron-tarcza, Wzywacz, Inżynier; warstwy odblokowania 
 ### Ukrycie (B-Z17): kamuflaż, teleport, kopie
 
 - **Cień** (`shade`, #8): Szturmowiec z blokiem `cloak` (`hiddenAlpha` 0,1, `revealS` 0,6, `hitRevealS` 1,5, `fadeInS`/`fadeOutS`, `stepM` 1,7). W ruchu widoczność ~0,1 z migotaniem krawędzi (`tuning.enemies.concealment.flickerHz/flickerDepth`); odsłania się w ostatnich `revealS` zapowiedzi, w ciosie i po trafieniu na `hitRevealS`. Co `stepM` drogi emituje `enemy_footstep` (dźwięk `enemyStep` przestrzenny + napis dla niesłyszących, bez nowego ustawienia). Ukryty: bez paska HP, znaczników percepcji i egzekucji, pomijany przez wspomaganie celowania pada (`snapshot.cloak.hidden`).
-- **Mignięcie** (`blinker`, #47): Szturmowiec z blokiem `blink` (`cooldownS` 6, `windupS` 0,5, `goneS` 0,15, `behindM` 2,5, `minRangeM` 6, `gazeDot` 0,5). Gdy gracz patrzy albo dystans > `minRangeM`: zapowiedź z zakłóceniem obrazu i dźwiękiem z kierunku (`enemy_telegraph` `blink` z `point`), potem teleport za plecy gracza (`blinkArrive`, sygnał z tyłu i znacznik zagrożenia), a po `goneS` zwykły cios z zapowiedzią 0,35 s. Punkt lądowania walidowany raycastami (widoczność od gracza, prześwit, podłoże), kąty zapasowe z `landingAnglesDeg`; brak miejsca = zapowiedź przepada i próba wraca po `blinkRetryS`. Jest to odstępstwo od nawigacji: `EnemyDependencies` jej nie udostępnia.
+- **Mignięcie** (`blinker`, #47): Szturmowiec z blokiem `blink` (`cooldownS` 6, `windupS` 0,5, `goneS` 0,15, `behindM` 2,5, `minRangeM` 6, `gazeDot` 0,5). Gdy gracz patrzy albo dystans > `minRangeM`: zapowiedź z zakłóceniem obrazu i dźwiękiem z kierunku (`enemy_telegraph` `blink` z `point`), potem teleport za plecy gracza (`blinkArrive`, sygnał z tyłu i znacznik zagrożenia), a po `goneS` zwykły cios z zapowiedzią 0,35 s. Punkt lądowania sprawdza `landingFeet`: podłoga musi biec od gracza do punktu bez uskoku wyższego niż `landingRiseM` (0,45 m) i głębszego niż `landingProbeM`, linia nie może trafiać w ścianę, a w punkcie musi zmieścić się cała sylwetka. Stopy wroga stają na znalezionym podłożu, nie na wysokości gracza, więc na schodach i pochylniach nie utyka w stopniach i zawsze da się do niego dojść z ostrzem. Tej samej reguły używają właz Szczura i kopie Iluzjonisty. Kąty zapasowe z `landingAnglesDeg`; brak miejsca = zapowiedź przepada i próba wraca po `blinkRetryS`. Jest to odstępstwo od nawigacji: `EnemyDependencies` jej nie udostępnia.
 - **Iluzjonista** (`illusionist`, #48): Strzelec z blokiem `decoys` (`decoyId` `illusionistDecoy`, `count` 2, `maxCopies` 2, `intervalS` 14, `radiusM` 2,4). Przy pierwszym kontakcie i co `intervalS` tworzy kopie, tasuje miejsca przez `Rng` (prawdziwy skacze na jedno z trzech). Kopia (`decoy: true`, `bossMinion`, 1 HP, `deathEvent: 'none'`): porusza się i strzela bez obrażeń, ginie od jednego trafienia, nie liczy się do fali, nagród, combo ani XP. Tylko prawdziwy ma plamę cienia pod nogami (`CloakView`), kopie są przezroczyste i bez cienia.
 - Pule: Kurogane (brak puli Chóru; `shade` 3, `blinker` 4, `illusionist` 3 jako warstwy odblokowania), areny: fale 8, 10, 11, 12. Debug: `spawn shade|blinker|illusionist`, `enemyMoves` (`cloakMoves.ts`), `freeze`. Testy: `tests/unit/concealmentZ17.test.ts`, `tests/unit/enemyModelsZ17.test.ts`. Zrzuty: `tools/screens/z17Shots.mjs`.
 
@@ -1194,7 +1228,7 @@ Bloki Szturmowca (`pullFields`, `dodgeFields`, `burrowFields`, `shockwaveFields`
 - **Kontrola gracza bez nowego API w `src/player/`:** `PlayerControl` (`playerControl.ts`, dostarczany przez `EnemyManager` jako `deps.control`) nakłada na `Stats` gracza modyfikator `moveSpeed` (`mult`, źródło `enemyControl:net|slow`) i sam odlicza czas, więc efekt przeżywa śmierć wroga. Sieć: mnożnik 0 przez `rootS`; strzelanie i cięcie działają, a `melee_swing` gracza zdejmuje sieć natychmiast. Spowolnienie: `slowScale` przez `slowS`. Przyciąganie haka idzie przez `physicsArena(...).moveTarget`, jak `push` Taran i bossa Linda. Nie blokuje skoku ani zrywu (ruch 0 obejmuje chód).
 - **Łańcuchowiec** (`chainer`, #7, Bulwar): `pull` — z 6–12 m (celowanie, linia wolna) zapowiedź 0,7 s (czerwona linia do gracza, wirujący hak; `enemy_telegraph` `aim`); obrażenia ≥ `interruptFrac` 15% maxHP zebrane w zapowiedzi przerywają rzut (`recovery`, odnowienie 6 s). Hak 25 m/s (promień trafienia 0,45) zadaje 6 i przyciąga gracza do `pullToM` 2 m w `pullS` 0,4 s, po czym od razu zapowiedź ciosu 0,45 s.
 - **Mnich Chóru** (`monk`, #9, Kurogane — brak puli Chóru): `dodge` — celownik gracza (poziomy kąt między kierunkiem patrzenia a wrogiem) w stożku 6° przez 0,15 s albo strzał (`weapon_fired`) w stożku 18° wywołuje zryw 2,5 m w `dodgeS` 0,22 s w wolną stronę (losowanie `Rng`, prześwit sprawdzany raycastem), potem `cooldownS` 3 s. Poza 3–25 m nie robi uników (pod ręką walczy wręcz). Body bez `locomotionScale`, żeby zryw nie rozpędzał się łagodnie.
-- **Szczur tunelowy** (`tunnelRat`, #10, Bulwar): `burrow` — przy pierwszym kontakcie znika z miejsca spawnu i wychodzi z włazu 4–8 m od gracza (`pickHatch`: 16 kątów × 3 pierścienie, walidacja jak Mignięcie: widoczność od gracza, podłoże, prześwit). Zapowiedź `warnS` 0,8 s: czerwony krąg i iskry na ziemi, dźwięk metalu (`enemy_telegraph` `hatch` z `point`, `telegraphHatch`, napis dla niesłyszących), pod ziemią jest niewidoczny i nietykalny (`invulnerable`, `cloak.alpha` 0), potem wynurza się 0,3 s. Po `hideAfterS` 10 s bez kontaktu (gracz dalej niż 3 m i brak trafień w którąkolwiek stronę) nurkuje 0,35 s i wychodzi gdzie indziej; brak poprawnego punktu = ponowna próba po `retryS`. Model ×0,5 (0,9 m).
+- **Szczur tunelowy** (`tunnelRat`, #10, Bulwar): `burrow` — przy pierwszym kontakcie znika z miejsca spawnu i wychodzi z włazu 4–8 m od gracza (`pickHatch`: 16 kątów × 3 pierścienie, walidacja jak Mignięcie, `landingFeet`). Zapowiedź `warnS` 0,8 s: czerwony krąg i iskry na ziemi, dźwięk metalu (`enemy_telegraph` `hatch` z `point`, `telegraphHatch`, napis dla niesłyszących), pod ziemią jest niewidoczny i nietykalny (`invulnerable`, `cloak.alpha` 0), potem wynurza się 0,3 s. Po `hideAfterS` 10 s bez kontaktu (gracz dalej niż 3 m i brak trafień w którąkolwiek stronę) nurkuje 0,35 s i wychodzi gdzie indziej; brak poprawnego punktu = ponowna próba po `retryS`. Model ×0,5 (0,9 m).
 - **Miażdżyciel** (`crusher`, #15, Kurogane): `shockwave` — w zasięgu 5 m zapowiedź 0,9 s (młot w górze, krąg zasięgu z narastającym wypełnieniem), potem pierścień rośnie `waveSpeedMS` 8 m/s do 5 m (pas 0,7 m, wysokość 0,4 m). Gracz, którego stopy są wyżej niż `heightM`, nie dostaje obrażeń; trafiony 20 + spowolnienie ×0,5 na 1,2 s. Zapowiedź nie jest przerywana strzałem (jak Taran), ciężki cios przerywa. HP 85 (górna granica bramki balansu).
 - **Miotacz** (`flamer`, #25, Kurogane): `cone` — Strzelec; jego seria to tiki ognia (`burstCount` 6 co 0,3 s). Tik rani tylko w stożku 35° (`inCone`), do 7 m i z linią ognia, 5 obrażeń i status `burning` (istniejący, 4 co 0,5 s, 3 s). Widok: półprzezroczysty stożek świetlny i pula 36 cząstek ognia (`InstancedMesh`), kolor czerwono-pomarańczowy (dozwolony jako efekt wroga).
 - **Łapacz** (`netter`, #49, Bulwar): `net` — Strzelec; zapowiedź 0,5 s (linia celownicza, cel zamrożony na ostatnie 0,25 s), sieć 18 m/s po łuku 1,2 m w zamrożony punkt (wyprzedzenia brak: uskok w bok ją ominie). Trafiony gracz traci ruch na 1,5 s; odnowienie 8 s (`cooldownS`).

@@ -1,0 +1,13 @@
+{
+  "id": "salvo_lens",
+  "name": "Licznik serii",
+  "description": "Fotodioda liczy błyski u wylotu lufy.",
+  "slot": "lens",
+  "set": "salvo",
+  "main": {
+    "stat": "attackSpeed",
+    "type": "percent",
+    "values": [0.0175, 0.03125, 0.0475, 0.06375, 0.08]
+  },
+  "affixPool": ["heatCapacity", "coolingRate", "maxStamina", "dashCooldown"]
+}

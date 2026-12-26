@@ -1,0 +1,13 @@
+{
+  "id": "scope_servo",
+  "name": "Podpora ramienia",
+  "description": "Siłownik podtrzymuje łokieć podczas celowania.",
+  "slot": "servo",
+  "set": "scope",
+  "main": {
+    "stat": "staminaRegen",
+    "type": "percent",
+    "values": [0.02, 0.055, 0.09, 0.125, 0.16]
+  },
+  "affixPool": ["heatCapacity", "coolingRate", "moveSpeed", "staminaRegen"]
+}

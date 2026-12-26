@@ -1,0 +1,46 @@
+{
+  "id": "echo_core",
+  "name": "Ogniwo zwrotne",
+  "description": "Ogniwo odzyskuje prąd z wygasającego pola.",
+  "slot": "core",
+  "set": "echo",
+  "main": {
+    "stat": "energyRegen",
+    "type": "percent",
+    "values": [0.02, 0.055, 0.09, 0.125, 0.16]
+  },
+  "affixPool": ["maxEnergy", "energyRegen", "dashCooldown", "moveSpeed"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "power_used"
+    },
+    "effects": [
+      {
+        "kind": "stat_modifier_timed",
+        "stat": "damage",
+        "value": 0.12,
+        "type": "percent",
+        "durationS": 4,
+        "hitTags": ["#power"]
+      }
+    ],
+    "cooldownS": 6
+  },
+  "triggerV": {
+    "when": {
+      "event": "power_used"
+    },
+    "effects": [
+      {
+        "kind": "stat_modifier_timed",
+        "stat": "damage",
+        "value": 0.18,
+        "type": "percent",
+        "durationS": 4,
+        "hitTags": ["#power"]
+      }
+    ],
+    "cooldownS": 6
+  }
+}

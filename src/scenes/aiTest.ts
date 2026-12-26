@@ -6,9 +6,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { z } from 'zod';
 import { ProjectileSystem } from '../combat/weapons/projectiles';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
-import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
+import { resolveBlade } from '../combat/melee/bladeSchema';
 import { queryBladeArc, queryBladeSpin } from '../combat/melee/bladeQueries';
 import { FppBlade } from '../render/fppBlade';
+import { ExplosionRenderer } from '../render/explosionRenderer';
 import { FlyingBlade } from '../render/flyingBlade';
 import type { BossPattern } from '../enemies/enemySchema';
 
@@ -63,6 +64,7 @@ import { machineMoves } from '../enemies/machineMoves';
 import { reachMoves } from '../enemies/reachQuery';
 import { zoneMoves } from '../enemies/zoneQuery';
 import { EnemyManager } from '../enemies/manager';
+import { buildCoverMap } from '../enemies/cover/coverMap';
 import { Boss } from '../enemies/boss';
 import { createEnemyView } from '../enemies/views';
 import type { EnemyViewLike } from '../enemies/views';
@@ -154,6 +156,7 @@ export class AiTest implements Scene {
   private blade?: PlasmaBlade;
   private bladeView?: FppBlade;
   private flyingBlade?: FlyingBlade;
+  private explosionView?: ExplosionRenderer;
   private barrierRenderer?: BarrierRenderer;
   private statusVfx!: StatusVfx;
   private statusView!: StatusVfxRenderer;
@@ -243,16 +246,31 @@ export class AiTest implements Scene {
       };
       if (this.id === 'boss-test') {
         this.blade = new PlasmaBlade(
-          plasmaBladeDefinition,
+          resolveBlade(
+            'plasmaBlade',
+            typeof location === 'undefined'
+              ? null
+              : new URLSearchParams(location.search).get('blade'),
+          ),
           {
             owner: id,
             team: 'player',
             stats: this.stats,
             damage: this.damage,
+            statuses: this.statuses,
+            targets: () => this.enemyIds(),
             projectiles: this.projectiles,
             energy: energy.pool,
             aim,
             positionOf: (target) => this.enemyPosition(target),
+            castWall: (pos, dir, dist) =>
+              this.world.castRay(
+                new Ray(pos, dir),
+                dist,
+                true,
+                QueryFilterFlags.EXCLUDE_SENSORS,
+                interactionGroups(CollisionGroup.Debris, CollisionGroup.World),
+              )?.timeOfImpact ?? null,
             queryArc: (reach, width, shape) => {
               const { origin, dir } = aim();
               if (shape === 'spin')
@@ -283,7 +301,11 @@ export class AiTest implements Scene {
         this.off.push(
           this.projectiles.addInterceptor(this.blade.interceptProjectile),
         );
-        this.bladeView = new FppBlade();
+        this.bladeView = new FppBlade(this.blade.definition);
+        if (this.blade.definition.element?.ignite) {
+          this.explosionView = new ExplosionRenderer(ctx.bus);
+          this.root.add(this.explosionView.root);
+        }
         this.flyingBlade = new FlyingBlade();
         this.root.add(this.flyingBlade.root);
         this.root.add(this.bladeView.root);
@@ -371,7 +393,11 @@ export class AiTest implements Scene {
           return { id, position, height, velocity };
         },
       },
-      { director: this.data.director, spawnPoints: this.data.spawnPoints },
+      {
+        director: this.data.director,
+        spawnPoints: this.data.spawnPoints,
+        cover: buildCoverMap(this.data.arena, ctx.tuning.enemies.cover.map),
+      },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
     if (this.id === 'ai-test') {
@@ -898,7 +924,13 @@ export class AiTest implements Scene {
     if (this.blade && this.bladeView) {
       camera.updateMatrixWorld();
       this.bladeView.place(camera.matrixWorld, this.blade.view(), frameDt);
-      this.flyingBlade?.render(this.blade.view(), alpha, this.ctx.tuning);
+      this.explosionView?.render(frameDt);
+      this.flyingBlade?.render(
+        this.blade.view(),
+        alpha,
+        this.ctx.tuning,
+        this.explosionView,
+      );
     }
     const barriers = [this.powers?.get(0), this.powers?.get(1)].filter(
       (power): power is BarrierPower => power instanceof BarrierPower,
@@ -992,6 +1024,7 @@ export class AiTest implements Scene {
     this.disposed = true;
     this.blade?.dispose();
     this.bladeView?.dispose();
+    this.explosionView?.dispose();
     this.flyingBlade?.dispose();
     this.powers?.reset();
     this.energy?.dispose();

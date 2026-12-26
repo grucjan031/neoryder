@@ -24,7 +24,7 @@ import sceneData from '../data/scenes/weaponsTest.json';
 import playerData from '../data/scenes/roomPlayer.json';
 import { add, scale, sub, type Vec3 } from '../core/math';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
-import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
+import { resolveBlade } from '../combat/melee/bladeSchema';
 import { queryBladeArc, queryBladeSegment } from '../combat/melee/bladeQueries';
 import { FlyingBlade } from '../render/flyingBlade';
 import { PowerSlots } from '../combat/powers/slots';
@@ -332,12 +332,19 @@ export class WeaponsTest implements Scene {
       )?.timeOfImpact ?? null;
     this.energy = new PlayerEnergy(playerId, stats, ctx.bus, ctx.tuning);
     this.blade = new PlasmaBlade(
-      plasmaBladeDefinition,
+      resolveBlade(
+        'plasmaBlade',
+        typeof location === 'undefined'
+          ? null
+          : new URLSearchParams(location.search).get('blade'),
+      ),
       {
         owner: playerId,
         team: 'player',
         stats,
         damage: this.damage,
+        statuses: this.statuses,
+        targets: () => this.dummies.map((d) => d.id),
         energy: this.energy.pool,
         projectiles: this.projectiles,
         aim,
@@ -448,6 +455,7 @@ export class WeaponsTest implements Scene {
       this.dummies.push({ id, health, model, collider, head });
     }
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      bladeDefinition: this.blade.definition,
       modelOf: weaponModelOf,
       skinOf: (id) => this.skins.get(id),
       modulesOf: (id) => {
@@ -830,7 +838,13 @@ export class WeaponsTest implements Scene {
     }
     this.lights.sync();
     this.projectileRenderer.render(alpha);
-    this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
+    this.explosionRenderer.render(frameDt);
+    this.flyingBlade.render(
+      this.blade.view(),
+      alpha,
+      this.ctx.tuning,
+      this.explosionRenderer,
+    );
     if (camera) {
       camera.updateMatrixWorld();
       this.fppView.place(camera.matrixWorld, frameDt, {
@@ -851,7 +865,7 @@ export class WeaponsTest implements Scene {
       camera ? this.fppView.beamOriginFor(camera) : this.fppView.beamOrigin,
       camera?.position,
     );
-    this.explosionRenderer.render(frameDt);
+
     if (this.bar) {
       this.bar.style.width = `${this.weapon.heat.fraction * 100}%`;
       this.bar.style.background = `#${new Color(this.ctx.tuning.render.player).lerp(new Color(this.ctx.tuning.render.enemy), this.weapon.heat.fraction).getHexString()}`;

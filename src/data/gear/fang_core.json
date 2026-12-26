@@ -1,0 +1,38 @@
+{
+  "id": "fang_core",
+  "name": "Kieł zapłonowy",
+  "description": "Ceramiczny ząb zamyka obwód ostrza.",
+  "slot": "core",
+  "set": "fang",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.0125, 0.02687, 0.04125, 0.05563, 0.07]
+  },
+  "affixPool": ["moveSpeed", "maxStamina", "staminaRegen", "dashCooldown"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "execute_performed"
+    },
+    "effects": [
+      {
+        "kind": "heal",
+        "amount": 6
+      }
+    ],
+    "cooldownS": 4
+  },
+  "triggerV": {
+    "when": {
+      "event": "execute_performed"
+    },
+    "effects": [
+      {
+        "kind": "heal",
+        "amount": 10
+      }
+    ],
+    "cooldownS": 4
+  }
+}

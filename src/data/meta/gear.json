@@ -1,0 +1,335 @@
+{
+  "capacity": 120,
+  "mergeCosts": [5, 5, 5, 3],
+  "salvage": [15, 40, 120, 350, 900],
+  "affixCounts": [0, 1, 2, 3, 3],
+  "affixes": [
+    {
+      "id": "damage",
+      "stat": "damage",
+      "type": "percent",
+      "min": 0.0099,
+      "max": 0.018
+    },
+    {
+      "id": "moveSpeed",
+      "stat": "moveSpeed",
+      "type": "percent",
+      "min": 0.01045,
+      "max": 0.019
+    },
+    {
+      "id": "maxStamina",
+      "stat": "maxStamina",
+      "type": "percent",
+      "min": 0.01925,
+      "max": 0.035
+    },
+    {
+      "id": "staminaRegen",
+      "stat": "staminaRegen",
+      "type": "percent",
+      "min": 0.0187,
+      "max": 0.034
+    },
+    {
+      "id": "maxEnergy",
+      "stat": "maxEnergy",
+      "type": "percent",
+      "min": 0.01815,
+      "max": 0.033
+    },
+    {
+      "id": "energyRegen",
+      "stat": "energyRegen",
+      "type": "percent",
+      "min": 0.0176,
+      "max": 0.032
+    },
+    {
+      "id": "coolingRate",
+      "stat": "coolingRate",
+      "type": "percent",
+      "min": 0.0198,
+      "max": 0.036
+    },
+    {
+      "id": "dashCooldown",
+      "stat": "dashCooldown",
+      "type": "percent",
+      "min": -0.0165,
+      "max": -0.03
+    },
+    {
+      "id": "heatCapacity",
+      "stat": "heatCapacity",
+      "type": "percent",
+      "min": 0.02035,
+      "max": 0.037
+    }
+  ],
+  "sets": {
+    "fang": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "attackSpeed",
+            "value": 0.04,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "parry_success"
+          },
+          "effects": [
+            {
+              "kind": "stat_modifier_timed",
+              "stat": "damage",
+              "value": 0.25,
+              "type": "percent",
+              "durationS": 4,
+              "hitTags": ["#melee"]
+            }
+          ],
+          "cooldownS": 8
+        }
+      },
+      "name": "Kieł Kurogane"
+    },
+    "edge": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "maxStamina",
+            "value": 0.12,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "enemy_killed",
+            "tagsAny": ["#melee"]
+          },
+          "effects": [
+            {
+              "kind": "stat_modifier_timed",
+              "stat": "moveSpeed",
+              "value": 0.18,
+              "type": "percent",
+              "durationS": 3
+            },
+            {
+              "kind": "stat_modifier_timed",
+              "stat": "damage",
+              "value": 0.15,
+              "type": "percent",
+              "durationS": 3,
+              "hitTags": ["#melee"]
+            }
+          ],
+          "cooldownS": 5
+        }
+      },
+      "name": "Szlif Iskry"
+    },
+    "echo": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "maxEnergy",
+            "value": 0.1,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "enemy_killed",
+            "tagsAny": ["#power"]
+          },
+          "effects": [
+            {
+              "kind": "add_energy",
+              "amount": 15
+            }
+          ],
+          "cooldownS": 3
+        }
+      },
+      "name": "Echo Orbis"
+    },
+    "pulse": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "energyRegen",
+            "value": 0.1,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "damage_dealt",
+            "tagsAny": ["#power"]
+          },
+          "effects": [
+            {
+              "kind": "chain_on_hit",
+              "jumpRangeM": 5,
+              "damageMult": 0.4,
+              "tags": ["#elektrycznosc"]
+            }
+          ],
+          "cooldownS": 3
+        }
+      },
+      "name": "Puls Helixy"
+    },
+    "scope": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "damage",
+            "value": 0.03,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "before_hit"
+          },
+          "effects": [
+            {
+              "kind": "hit_bonus",
+              "type": "percent",
+              "value": 0.6,
+              "cadence": {
+                "hits": 6,
+                "windowS": 6
+              }
+            }
+          ]
+        }
+      },
+      "name": "Sokół Orbis"
+    },
+    "salvo": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "coolingRate",
+            "value": 0.1,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "overheated"
+          },
+          "effects": [
+            {
+              "kind": "explode",
+              "at": "user",
+              "damage": 25,
+              "radiusM": 4,
+              "knockback": 4,
+              "tags": ["#gun"]
+            },
+            {
+              "kind": "cool_weapon",
+              "amount": "full"
+            }
+          ],
+          "cooldownS": 20
+        }
+      },
+      "name": "Salwa Kurogane"
+    },
+    "spark": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "maxHealth",
+            "value": 0.04,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "damage_dealt",
+            "targetIsUser": true
+          },
+          "effects": [
+            {
+              "kind": "stat_modifier_timed",
+              "stat": "damageTaken",
+              "value": 0.8,
+              "type": "mult",
+              "durationS": 3
+            }
+          ],
+          "cooldownS": 10
+        }
+      },
+      "name": "Węzeł Iskry"
+    },
+    "ghost": {
+      "two": {
+        "modifiers": [
+          {
+            "stat": "dashCooldown",
+            "value": -0.08,
+            "type": "percent"
+          }
+        ]
+      },
+      "four": {
+        "trigger": {
+          "when": {
+            "event": "dash_used"
+          },
+          "effects": [
+            {
+              "kind": "stat_modifier_timed",
+              "stat": "damage",
+              "value": 0.2,
+              "type": "percent",
+              "durationS": 3
+            }
+          ],
+          "cooldownS": 6
+        }
+      },
+      "name": "Widmo Helixy"
+    }
+  },
+  "weights": {
+    "damage": 920,
+    "maxHealth": 970,
+    "attackSpeed": 980,
+    "damageTaken": -935,
+    "moveSpeed": 970,
+    "maxStamina": 560,
+    "staminaRegen": 550,
+    "maxEnergy": 570,
+    "energyRegen": 580,
+    "coolingRate": 540,
+    "dashCooldown": -590,
+    "heatCapacity": 530
+  },
+  "affixScale": [0.2, 0.35, 0.55, 0.75, 1]
+}

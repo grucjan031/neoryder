@@ -45,6 +45,7 @@ import type { PowerDeps } from '../combat/powers/power';
 import { createPower, powerDefinitions } from '../combat/powers/registry';
 import { PowerSlots } from '../combat/powers/slots';
 import { ProjectileSystem } from '../combat/weapons/projectiles';
+import { ExplosionRenderer } from '../render/explosionRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
@@ -131,6 +132,7 @@ export class MeleeTest implements Scene {
   private entities!: EntityRegistry;
   private damage!: DamageSystem;
   protected statuses!: StatusSystem;
+  private explosionView!: ExplosionRenderer;
   protected lightningView!: LightningRenderer;
   private readonly hurtboxes = new Hurtboxes();
   private player!: PlayerController;
@@ -177,6 +179,8 @@ export class MeleeTest implements Scene {
   async init(ctx: GameContext, three: ThreeScene): Promise<void> {
     this.ctx = ctx;
     this.three = three;
+    this.explosionView = new ExplosionRenderer(ctx.bus);
+    this.root.add(this.explosionView.root);
     this.lightningView = new LightningRenderer(ctx.tuning, ctx.bus);
     this.rapier = await initPhysics();
     if (this.disposed) return;
@@ -278,6 +282,11 @@ export class MeleeTest implements Scene {
         owner: playerId,
         team: 'player',
         damage: this.damage,
+        statuses: this.statuses,
+        targets: () =>
+          this.dummies.filter((d) => d.respawnS === null).map((d) => d.id),
+        elementPosition: (id) =>
+          this.dummies.find((d) => d.id === id)?.position ?? null,
         stats: this.playerStats,
         energy: this.energy.pool,
         tryExecute: () => this.execute?.tryExecute() ?? false,
@@ -754,7 +763,8 @@ export class MeleeTest implements Scene {
     this.lights?.sync();
     this.arcHideS -= frameDt;
     if (this.arcHideS <= 0) this.arcDebug.visible = false;
-    this.flyingBlade.render(view, alpha, this.ctx.tuning);
+    this.explosionView.render(frameDt);
+    this.flyingBlade.render(view, alpha, this.ctx.tuning, this.explosionView);
     if (!camera) return;
     const playerState = this.player.getState();
     this.legs?.update(this.previous, playerState, alpha, frameDt);
@@ -801,6 +811,7 @@ export class MeleeTest implements Scene {
     this.flyingBlade?.dispose();
     this.execute?.dispose();
     this.statuses?.dispose();
+    this.explosionView?.dispose();
     this.lightningView?.dispose();
     this.projectiles?.dispose();
     this.projectileView?.dispose();

@@ -1,0 +1,13 @@
+{
+  "id": "echo_lens",
+  "name": "Lustro fazowe",
+  "description": "Lustro kieruje odbitą falę z powrotem do emitera.",
+  "slot": "lens",
+  "set": "echo",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.0154, 0.03375, 0.0525, 0.07125, 0.09]
+  },
+  "affixPool": ["damage", "energyRegen", "maxEnergy"]
+}

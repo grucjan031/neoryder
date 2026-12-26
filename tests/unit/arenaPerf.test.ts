@@ -378,10 +378,10 @@ it.each(['arenaConstructionSite', 'arenaRailYard'])(
 );
 
 it.each([
-  ['arenaOverpass', 12, 2],
+  ['arenaOverpass', 12, STEP_BUDGET_MS],
   ['arenaRooftops', 30, 6],
-  ['arenaContainerPort', 12, 2],
-  ['arenaPowerPlant', 12, 2],
+  ['arenaContainerPort', 12, STEP_BUDGET_MS],
+  ['arenaPowerPlant', 12, STEP_BUDGET_MS],
 ] as const)(
   '%s: %i wrogów, nawigacja i Rapier poniżej %i ms/krok',
   async (id, limit, budget) => {

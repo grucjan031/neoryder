@@ -119,6 +119,8 @@
     "slotLimitHint": "Limit {n} dodatków na broń. Zdejmij inny, żeby zająć to gniazdo."
   },
   "bladeNames": {
+    "voltBlade": "Ostrze elektryczne",
+    "infernoBlade": "Ostrze inferno",
     "plasmaBlade": "Ostrze plazmowe",
     "twinBlades": "Ostrza bliźniacze",
     "staffBlade": "Ostrze dwustronne"
@@ -302,6 +304,8 @@
     "selectLabel": "Broń w slocie {n}"
   },
   "bladeDescriptions": {
+    "voltBlade": "Ogłusza przez przeciążenie, a na koniec combo, przy ciężkim ciosie i cięciu w biegu razi pobliskich wrogów łukiem.",
+    "infernoBlade": "Podpala wrogów, a ciężkim ciosem wywołuje wybuch na płonącym celu.",
     "plasmaBlade": "Zrównoważone ostrze plazmowe: szybkie combo, pewny rzut i parowanie.",
     "twinBlades": "Dwa krótsze ostrza: szybsze ciosy o mniejszym zasięgu, mocny cios kończący.",
     "staffBlade": "Ostrze dwustronne: szerokie zamachy i duży zasięg kosztem tempa."

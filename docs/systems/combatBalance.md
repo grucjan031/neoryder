@@ -53,7 +53,7 @@ W nawiasach kolejno Rezonans, Strzelec, Ostrze.
 
 Ostrze i Rezonans wypadają u bota lepiej, a Strzelec gorzej niż u człowieka ([bot.md](bot.md)), więc różnicę ścieżek trzeba potwierdzić ręczną grą, zanim liczby zmienią się po raz kolejny.
 
-Postoje wrogów dłuższe niż 6 s: 674 na 2415 pokoi przed, 494 na 2329 po. Runów przerwanych po 420 s: 19 przed, 3 po: na run21 mały wróg roju stoi ukryty 1 m od gracza, na run2 Migacz stoi 2,2 m nad botem z ostrzem, a na run32 bot zaklinował się w skrzydle śluzy (−11; 14,3).
+Postoje wrogów dłuższe niż 6 s: 674 na 2415 pokoi przed, 494 na 2329 po. Runów przerwanych po 420 s: 19 przed, 3 po: na run21 mały wróg roju stoi ukryty 1 m od gracza, na run2 Migacz stoi 2,2 m nad botem z ostrzem, a na run32 bot zaklinował się w skrzydle śluzy (−11; 14,3). Wszystkie trzy blokady usunięto po pomiarze ([enemies.md](enemies.md), „Postoje”; [rooms.md](rooms.md), „straż ruchu”), liczby w tabelach pochodzą sprzed tej naprawy.
 
 ### Sektory
 

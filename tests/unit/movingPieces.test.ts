@@ -123,6 +123,9 @@ describe('MovingPieces', () => {
       moving: new MovingPieces(world, [door, belt], {
         rampS: 0.5,
         slackM: 0.04,
+        clearM: 0.06,
+        waitS: 1.5,
+        retreatS: 1,
       }),
     };
   };
@@ -158,6 +161,23 @@ describe('MovingPieces', () => {
     expect(at).toBeLessThan(2);
     for (let i = 0; i < 120; i++) moving.step(DT, undefined, () => far);
     expect(moving.time('gate')).toBeGreaterThan(at + 1);
+    world.free();
+  });
+
+  it('zagrodzona dłużej linia cofa się i robi przejście, a wolna rusza dalej', () => {
+    const { world, moving } = build();
+    const inWay = [{ position: v(1.6, 0.9, 0), radius: 0.4, halfHeight: 0.5 }];
+    const times: number[] = [];
+    for (let i = 0; i < 300; i++) {
+      moving.step(DT, undefined, () => inWay);
+      times.push(moving.time('gate'));
+    }
+    const peak = Math.max(...times);
+    expect(Math.min(...times.slice(times.indexOf(peak)))).toBeLessThan(
+      peak * 0.2,
+    );
+    for (let i = 0; i < 240; i++) moving.step(DT, undefined, () => far);
+    expect(moving.time('gate')).toBeGreaterThan(peak + 1);
     world.free();
   });
 

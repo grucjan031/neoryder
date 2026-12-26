@@ -1,3 +1,13 @@
+import {
+  gearDefinition,
+  gearModifiers,
+  gearTrigger,
+} from '../progression/gear';
+import {
+  describeGearModifier,
+  describeGearTrigger,
+  gearSetInfo,
+} from '../progression/gearText';
 import { z } from 'zod';
 import textData from '../data/ui/runRewardChoice.pl.json';
 import { format } from '../core/i18n';
@@ -16,6 +26,12 @@ import './klaser/klaser.css';
 
 const text = z
   .object({
+    gear: z.object({
+      kind: z.string(),
+      rarities: z.array(z.string()).length(5),
+      slots: z.record(z.string(), z.string()),
+      full: z.string(),
+    }),
     kicker: z.string(),
     title: z.string(),
     hint: z.string(),
@@ -82,6 +98,36 @@ function weaponNames(ids: readonly string[]): string {
 
 export function rewardCardView(card: RewardCard): RewardCardView {
   switch (card.kind) {
+    case 'gear': {
+      const { item } = card;
+      const def = gearDefinition(item.defId);
+      const labels = text.gear;
+      const [main, ...extras] = gearModifiers(item, '').map(
+        describeGearModifier,
+      );
+      const trigger = gearTrigger(item);
+      return {
+        kind: card.kind,
+        rarity: [
+          labels.kind,
+          labels.rarities[item.rarity - 1],
+          labels.slots[def.slot],
+        ].join(' · '),
+        name: def.name,
+        description: [
+          gearSetInfo(def.set).name,
+          main,
+          ...(trigger ? [describeGearTrigger(trigger)] : []),
+        ].join(' · '),
+        detail:
+          [
+            ...(card.salvageNox !== undefined
+              ? [format(labels.full, { n: card.salvageNox })]
+              : []),
+            ...extras,
+          ].join(' · ') || undefined,
+      };
+    }
     case 'weapon': {
       const weapon = weaponDefinitions.get(card.weaponId);
       return {
@@ -239,7 +285,14 @@ export function showRunRewardChoice(
     button.style.setProperty('--reveal-index', String(index));
     button.setAttribute(
       'aria-label',
-      `${format(text.choose, { n: index + 1 })}: ${view.name}`,
+      [
+        `${format(text.choose, { n: index + 1 })}: ${view.name}`,
+        ...(card.kind === 'gear'
+          ? [view.rarity, view.description, view.detail]
+          : []),
+      ]
+        .filter(Boolean)
+        .join(' · '),
     );
     const art = el('div', 'reward-card__art');
     if (view.fragment) art.append(createFragmentGlyph(view.fragment));

@@ -1,0 +1,40 @@
+{
+  "id": "scope_core",
+  "name": "Stabilizator lufy",
+  "description": "Ciężarek tłumi drgania wylotu lufy.",
+  "slot": "core",
+  "set": "scope",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.018, 0.03375, 0.0525, 0.07125, 0.09]
+  },
+  "affixPool": ["heatCapacity", "coolingRate", "moveSpeed", "staminaRegen"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "enemy_killed",
+      "tagsAny": ["#gun"]
+    },
+    "effects": [
+      {
+        "kind": "cool_weapon",
+        "amount": 20
+      }
+    ],
+    "cooldownS": 3
+  },
+  "triggerV": {
+    "when": {
+      "event": "enemy_killed",
+      "tagsAny": ["#gun"]
+    },
+    "effects": [
+      {
+        "kind": "cool_weapon",
+        "amount": 35
+      }
+    ],
+    "cooldownS": 3
+  }
+}

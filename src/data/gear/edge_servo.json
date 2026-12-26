@@ -1,0 +1,13 @@
+{
+  "id": "edge_servo",
+  "name": "Tłok kolanowy",
+  "description": "Tłok prostuje nogę po wykroku.",
+  "slot": "servo",
+  "set": "edge",
+  "main": {
+    "stat": "staminaRegen",
+    "type": "percent",
+    "values": [0.02, 0.0525, 0.085, 0.1175, 0.15]
+  },
+  "affixPool": ["maxStamina", "staminaRegen", "dashCooldown", "moveSpeed"]
+}

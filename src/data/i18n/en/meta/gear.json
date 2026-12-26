@@ -1,0 +1,28 @@
+{
+  "sets": {
+    "fang": {
+      "name": "Kurogane Fang"
+    },
+    "edge": {
+      "name": "Iskra Edge"
+    },
+    "echo": {
+      "name": "Orbis Echo"
+    },
+    "pulse": {
+      "name": "Helixa Pulse"
+    },
+    "scope": {
+      "name": "Orbis Falcon"
+    },
+    "salvo": {
+      "name": "Kurogane Salvo"
+    },
+    "spark": {
+      "name": "Iskra Node"
+    },
+    "ghost": {
+      "name": "Helixa Phantom"
+    }
+  }
+}

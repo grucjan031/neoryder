@@ -54,6 +54,8 @@ export const themeSchema = z.object({
       hemiGround: color,
       keyColor: color,
       citySurfaceDetail: unit,
+      aoScale: unit.default(1),
+      surfaceShaping: unit.default(1),
       cityBumpStrength: nonnegative,
       cityHazardPeriod: z.number().finite().positive(),
       enemyRimStrength: nonnegative,

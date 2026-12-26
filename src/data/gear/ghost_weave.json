@@ -1,0 +1,13 @@
+{
+  "id": "ghost_weave",
+  "name": "Splot ślizgowy",
+  "description": "Gładkie włókna odchylają ostrze przy płytkim cięciu.",
+  "slot": "weave",
+  "set": "ghost",
+  "main": {
+    "stat": "damageTaken",
+    "type": "percent",
+    "values": [-0.0189, -0.03625, -0.0575, -0.07875, -0.1]
+  },
+  "affixPool": ["moveSpeed", "dashCooldown", "staminaRegen", "coolingRate"]
+}

@@ -9,6 +9,8 @@
  *
  * Osobny przypadek to szew dwóch posadzek (próg windy): krok w przód ze składową w dół zużywa wszystkie
  * iteracje o płaską podłogę i postać staje. Ten sam krok bez składowej w dół przechodzi w całości.
+ * Tak samo kończy się krok z wnęki między dwiema krawędziami (ościeże i słupek), choć żadna nie zagradza
+ * drogi: wtedy straż ponawia go po odsunięciu od ścian.
  */
 import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type {
@@ -25,8 +27,12 @@ const TOLERANCE_M = 0.001;
 /** Powierzchnia o takiej składowej pionowej normalnej niesie postać. */
 const FLOOR_NORMAL_Y = 0.7;
 const MAX_PUSHES = 4;
-/** Krótszy ruch poziomy bez ściany w kontaktach to zacięcie kontrolera, nie przeszkoda. */
+/** Krótszy ruch, niż pozwalają ściany w kontaktach, to zacięcie kontrolera, nie przeszkoda. */
 const STALL_FRACTION = 0.5;
+/** Mniejsza część kroku, która zostaje po ześlizgu o ściany, nie jest warta ponawiania. */
+const SLIDE_MIN_FRACTION = 0.2;
+/** Odsunięcie od ścian narożnika, w którym kontroler zużył wszystkie iteracje (m). */
+const CORNER_NUDGE_M = 0.01;
 /** Przesunięcia poza pas błędu. Krótsze niż odstęp kontrolera (2 cm), więc nie wprowadzą kapsuły w ścianę. */
 const NUDGES = [
   { x: 0.012, z: 0.005 },
@@ -89,7 +95,8 @@ export function moveCapsule(
     const flat = compute({ x: wanted.x, y: 0, z: wanted.z });
     if (sound(start, flat)) return { from: start, movement: flat, floor: true };
   }
-  for (const nudge of NUDGES) {
+  const away = wallsAway(controller);
+  for (const nudge of away ? [away, ...NUDGES] : NUDGES) {
     const from = { x: start.x + nudge.x, y: start.y, z: start.z + nudge.z };
     place(from);
     const retried = compute();
@@ -118,21 +125,60 @@ export function computeUnstalled(
     compute({ x: wanted.x, y: 0, z: wanted.z });
 }
 
+/** Poziome kierunki od ścian, zboczy i skośnych krawędzi z ostatniego kroku kontrolera. */
+function wallNormals(
+  controller: KinematicCharacterController,
+): { x: number; z: number }[] {
+  const walls: { x: number; z: number }[] = [];
+  for (let i = 0; i < controller.numComputedCollisions(); i++) {
+    const n = controller.computedCollision(i)?.normal1;
+    const length = n ? Math.hypot(n.x, n.z) : 0;
+    if (n && n.y < FLOOR_NORMAL_Y && length > TOLERANCE_M)
+      walls.push({ x: n.x / length, z: n.z / length });
+  }
+  return walls;
+}
+
+function wallsAway(
+  controller: KinematicCharacterController,
+): { x: number; z: number } | null {
+  let x = 0,
+    z = 0;
+  for (const wall of wallNormals(controller)) {
+    x += wall.x;
+    z += wall.z;
+  }
+  const length = Math.hypot(x, z);
+  if (length < TOLERANCE_M) return null;
+  return {
+    x: (x / length) * CORNER_NUDGE_M,
+    z: (z / length) * CORNER_NUDGE_M,
+  };
+}
+
+/** Kontroler zatrzymał postać, choć ściany z jego kontaktów zostawiają jej drogę. */
 function stalled(
   controller: KinematicCharacterController,
   wanted: Vec3,
   movement: Vec3,
 ): boolean {
   const length = Math.hypot(wanted.x, wanted.z);
-  if (
-    length < TOLERANCE_M ||
-    Math.hypot(movement.x, movement.z) >= length * STALL_FRACTION
-  )
-    return false;
-  for (let i = 0; i < controller.numComputedCollisions(); i++)
-    if ((controller.computedCollision(i)?.normal1.y ?? 0) < FLOOR_NORMAL_Y)
-      return false;
-  return true;
+  const moved = Math.hypot(movement.x, movement.z);
+  if (length < TOLERANCE_M || moved >= length * STALL_FRACTION) return false;
+  const walls = wallNormals(controller);
+  let x = wanted.x,
+    z = wanted.z;
+  for (const n of walls) {
+    const into = x * n.x + z * n.z;
+    if (into >= 0) continue;
+    x -= n.x * into;
+    z -= n.z * into;
+  }
+  const slide = Math.hypot(x, z);
+  if (slide < length * SLIDE_MIN_FRACTION) return false;
+  // Druga ściana zamyka drogę wzdłuż pierwszej: to prawdziwy narożnik.
+  if (walls.some((n) => x * n.x + z * n.z < -TOLERANCE_M * slide)) return false;
+  return moved < slide * STALL_FRACTION;
 }
 
 /** Sprawdza podłogę, ściany i sufit. Zmienia `movement` w miejscu, gdy kapsuła weszłaby w bryłę. */

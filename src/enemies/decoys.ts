@@ -31,8 +31,8 @@ export interface DecoyHost {
   /** Cel w zasięgu kontaktu i w linii wzroku. */
   contact: boolean;
   here: Vec3;
-  /** Czy w miejscu da się stanąć (podłoże, brak ściany między prawdziwym a punktem). */
-  canStand(point: Vec3): boolean;
+  /** Podłoże w miejscu, do którego da się dojść od prawdziwego; `null`, gdy nie ma gdzie stanąć. */
+  stand(point: Vec3): Vec3 | null;
   spawn(id: string, position: Vec3): Enemy | undefined;
   /** Prawdziwy wróg przeskakuje na wylosowane miejsce. */
   moveTo(point: Vec3): void;
@@ -81,7 +81,10 @@ export class DecoyMaster {
     const angle = this.rng.float(0, Math.PI * 2);
     const slots = formationSlots(host.here, this.cfg.radiusM, angle);
     // Pierwsze miejsce to dotychczasowa pozycja prawdziwego; pozostałe muszą być do zajęcia.
-    const usable = slots.filter((slot, i) => i === 0 || host.canStand(slot));
+    const usable = slots.flatMap((slot, i) => {
+      const feet = i === 0 ? slot : host.stand(slot);
+      return feet ? [feet] : [];
+    });
     const copies = Math.min(missing, usable.length - 1);
     if (copies <= 0) return false;
     // Tylko tyle miejsc, ilu uczestników: prawdziwy + `copies` kopii.

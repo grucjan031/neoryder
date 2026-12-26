@@ -7,6 +7,7 @@ export const FRAME_STAGES = [
   'pipeline',
   'color',
   'normals',
+  'ao',
   'reflections',
   'reflectionMask',
   'reflectionBlurX',

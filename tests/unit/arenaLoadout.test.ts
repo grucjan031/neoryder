@@ -26,6 +26,8 @@ const idle: InputSnapshot = {
   released: new Set(),
   lookDelta: { x: 0, y: 0 },
 };
+/** Ruch myszy opuszczający celownik z wysokości oczu na głowę pochylonego Szturmowca. */
+const AIM_AT_HEAD_PX = 20;
 const firing: InputSnapshot = { ...idle, held: new Set(['attack']) };
 const press = (action: Action): InputSnapshot => ({
   ...idle,
@@ -435,7 +437,8 @@ it('casts arena beams against the first world collider or enemy hurtbox, excludi
   scene.step(SIM_DT, firing);
   expect((scene.query('beam') as Weapon['beam'])?.to.z).toBeCloseTo(-18.845, 2); // wiązka staje na licu siatki dekoracji przy ścianie (decorShapes)
   commands.execute('spawn assaulter 1');
-  scene.step(SIM_DT, idle);
+  // W pozie bojowej wróg się pochyla, więc strzał na wysokości oczu idzie nad głową: celownik niżej.
+  scene.step(SIM_DT, { ...idle, lookDelta: { x: 0, y: AIM_AT_HEAD_PX } });
   const damage = vi.fn();
   bus.on('damage_dealt', damage);
   for (let i = 0; i < 6; i++) scene.step(SIM_DT, firing);

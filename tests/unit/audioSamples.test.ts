@@ -162,7 +162,22 @@ describe('nagrane próbki dźwięków', () => {
   it('strzał i moc gracza wybierają dźwięk po id broni i mocy', () => {
     const { bus, audio } = setup();
     const play = vi.spyOn(audio, 'play').mockReturnValue(true);
-    for (const weapon of ['pistol', 'clusterLauncher', 'blaster', 'nowa'])
+    for (const weapon of [
+      'pistol',
+      'ar19',
+      'ak94',
+      'augA9',
+      'scarX',
+      'famasF3',
+      'acrX',
+      'm260',
+      'qbz195',
+      'svd30',
+      'halny',
+      'clusterLauncher',
+      'blaster',
+      'nowa',
+    ])
       bus.emit('weapon_fired', { weapon, owner: 1 });
     for (const power of ['grab', 'push', 'nowa'])
       bus.emit('power_used', { power, user: 1 });
@@ -173,6 +188,16 @@ describe('nagrane próbki dźwięków', () => {
     });
     expect(play.mock.calls.map((c) => c[0])).toEqual([
       'shot_pistol',
+      'shot_ar19',
+      'shot_ak94',
+      'shot_augA9',
+      'shot_scarX',
+      'shot_famasF3',
+      'shot_acrX',
+      'shot_m260',
+      'shot_qbz195',
+      'shot_svd30',
+      'shot_halny',
       'shot_grenade',
       'blasterShot',
       'blasterShot',

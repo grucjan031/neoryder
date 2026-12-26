@@ -1,4 +1,15 @@
 {
+  "gear": {
+    "kind": "Ekwipunek",
+    "rarities": ["Pospolity", "Rzadki", "Epicki", "Legendarny", "Mityczny"],
+    "slots": {
+      "core": "Rdzeń",
+      "weave": "Splot",
+      "servo": "Serwo",
+      "lens": "Soczewka"
+    },
+    "full": "Pełny schowek. Zamiast przedmiotu otrzymasz {n} NOX."
+  },
   "kicker": "Nagroda po runie",
   "title": "Wybierz jedną kartę",
   "hint": "Nagroda czeka, aż ją odbierzesz. Wybierz kartę myszą albo klawiszami 1, 2, 3 i Enter.",
