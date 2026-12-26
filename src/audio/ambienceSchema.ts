@@ -22,7 +22,6 @@ export const ambienceKindSchema = z.enum([
   'keys',
   'snore',
   'murmur',
-  'drill',
   'press',
   'hammer',
 ]);

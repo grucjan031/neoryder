@@ -39,3 +39,41 @@ Pełne serie z tym samym seedem i trudnością składają tabelę w `docs/bot-mi
 Przy porażce runner podaje ostatni cel, pozycję i przyczynę zatrzymania. Plik w `bot-replays/normal/` albo `bot-replays/assist/` można otworzyć w konsoli debug poleceniem `replay load`, a następnie odtworzyć poleceniem `replay play 4`. Nagłówek `bot.peaceful` zachowuje ustawienie spotkań. Obecność `bot` odtwarza misję z `loadModels: false`, zgodnie z jej startem w Node. Parametry `debug=1&fx=lite` i stan profilu pochodzą z nagrania.
 
 CI uruchamia `npm run bot:missions -- --smoke` dla czterech misji o najkrótszym czasie modelowym. Limit całego joba wynosi sześć minut. Każda porażka daje niezerowy kod wyjścia i plik do artefaktu. Długi test dwóch pełnych przejść M12 uruchamia się osobno poleceniem `node tests/bot/m12.mjs`. Test Playwright generuje własny dziesięciosekundowy plik bota i wczytuje go przez przeglądarkowy importer.
+
+# Bot walki w runie
+
+`npm run balance:run` przechodzi pełne runy bez przeglądarki: prawdziwa `RunScene` i `RoomScene`, Rapier, mapa sektora, nagrody, sklep, odpoczynek, boss. Bot steruje wyłącznie wejściem gracza (klawisze, przyciski, ruch myszy). Kod: `src/bot/fighter/`, zachowanie: `src/data/balance/fighterBot.json`, zestawy postaci dla poziomów 1–30: `src/data/balance/fighterKits.json`. Cele i wyniki: [combatBalance.md](combatBalance.md).
+
+```
+npm run balance:run -- --levels 1,10,20,30 --paths resonance,gunner,blade --skills average,good \
+  --sectors kurogane,bulwar --difficulty hard --seeds 4 --jobs 4 --out perf-report/wynik.jsonl
+npm run balance:run -- --summary perf-report/wynik.jsonl
+```
+
+Bez `--threat` każdy poziom gra na zagrożeniu z `threatByLevel`. Ten sam seed daje ten sam przebieg co do trafienia (`tests/unit/fighterBot.test.ts`). Run przerywa się, gdy pokój trwa ponad 420 s; liczy się wtedy jako przegrany i trafia do osobnej listy.
+
+## Dwa poziomy umiejętności
+
+|                                    | Średni          | Dobry           |
+| ---------------------------------- | --------------- | --------------- |
+| Reakcja / błąd celowania           | 0,30 s / 1,7°   | 0,20 s / 0,9°   |
+| Parowanie, unik, wyjście ze strefy | 35% / 45% / 65% | 75% / 80% / 92% |
+| Strzały w głowę                    | 18%             | 40%             |
+| Reakcja na zapowiedź spoza kadru   | +0,35 s         | +0,12 s         |
+
+Błąd celowania ustawiono tak, żeby średni bot trafiał z karabinu ok. jedną trzecią strzałów. Dobry bot wybiera pokoje elitarne dopiero od 10. poziomu.
+
+`--rooms run7` gra wszystkie walki na jednej mapie, a `--bosses boss1,…,boss6` podstawia bossa na końcu runu; obie opcje zmieniają pule tylko w pomiarze.
+
+Bot widzi tylko wrogów z wolną linią wzroku, słyszy zapowiedzi i zna strefy na ziemi, a bez kontaktu idzie za wskazaniem minimapy. Chowa się przy niskim zdrowiu, leczy się spellem, używa perków z zestawu i bierze implanty pasujące do ścieżki.
+
+## Ograniczenia bota
+
+- Nie planuje: nie wabi wrogów w wąskie przejścia, nie wybiera kolejności celów pod fale ani nie oszczędza spelli na elitę. Człowiek zagra lepiej tam, gdzie liczy się plan.
+- Ostrzem utrzymuje kontakt lepiej niż człowiek: zawsze zna dystans i nie gubi celu po odrzucie. Wyniki ostrza są zawyżone, najbardziej na bossach.
+- Bronią palną gra gorzej niż człowiek: strzela dopiero, gdy celownik leży na celu, nie kontroluje odrzutu serią i rzadko zmienia broń z powodu ciepła. Wyniki Strzelca są zaniżone.
+- Nie używa elementów interaktywnych pokoi, gadżetów ani drużyny sojuszników, a egzekucje wykonuje tylko przy okazji zwykłych cięć.
+- Zestaw postaci to jeden sensowny build na ścieżkę, nie najlepszy możliwy.
+- Nie ocenia czytelności, strachu ani zmęczenia. Mówi, ile gracz ma pracy i kiedy ginie, a nie czy to przyjemne.
+
+Porównuj wyniki przed i po zmianie, a nie z bezwzględną szansą człowieka.

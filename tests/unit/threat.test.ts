@@ -168,7 +168,10 @@ describe('budżet zagrożenia', () => {
     });
     const plan = planWaves(room, low, node('elite'), new Rng('low'));
     expect(plan.waves).toEqual([
-      { spawnIntervalS: 0.8, groups: [{ enemy: 'executor', count: 1 }] },
+      {
+        spawnIntervalS: sectorRaw.threat.pacing.elite.spawnIntervalS,
+        groups: [{ enemy: 'executor', count: 1 }],
+      },
     ]);
     expect(total(plan)).toBe(6);
     expect(wavesSchema.safeParse(plan).success).toBe(true);

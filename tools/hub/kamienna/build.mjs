@@ -115,7 +115,10 @@ const expansion = buildWing(layout);
 await save('expansion', expansion);
 await save('../i18n/en/hub/expansion', wingEnglish(expansion));
 await save('hideoutAmbience', buildHideoutAmbience(layout));
-await save('crowd', buildCrowd(layout));
+const staged = expansion.pieces.flatMap(({ when, blocks }) =>
+  when.strength || when.strengthBelow ? (blocks ?? []) : [],
+);
+await save('crowd', buildCrowd(layout, staged));
 await save('ambience', buildSoundscape());
 await save('shifts', buildShifts());
 console.log(

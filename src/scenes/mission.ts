@@ -98,7 +98,7 @@ import {
   type MissionObjectives,
 } from '../world/missionObjectives';
 import { combatDifficulty } from '../world/difficulty';
-import { scaledCount, WaveDirector } from '../world/waves';
+import { scaledCounts, WaveDirector } from '../world/waves';
 import { preserveLiteFx } from '../render/fxMode';
 import {
   loadMetaManagerStrict,
@@ -2123,15 +2123,14 @@ export class MissionScene implements Scene {
       const fixed = encounter.id === this.level.chorusCore?.turrets;
       for (const enemy of encounter.mounted ?? []) {
         const positions = encounter.deployment![enemy]!;
-        const count = waves
-          .flatMap((wave) => wave.groups)
-          .filter((group) => group.enemy === enemy)
-          .reduce(
-            (sum, group) =>
-              sum +
-              (fixed ? group.count : scaledCount(group.count, difficulty)),
-            0,
-          );
+        let count = 0;
+        for (const { groups } of waves) {
+          const scaled = scaledCounts(groups, difficulty);
+          groups.forEach((group, g) => {
+            if (group.enemy === enemy)
+              count += fixed ? group.count : scaled[g]!;
+          });
+        }
         positions
           .slice(0, count)
           .forEach((position) =>

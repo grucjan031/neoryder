@@ -166,6 +166,9 @@ Nocna drezyna emituje `hub_night_train: { kind: 'joint' | 'stop'; point: Vec3 }`
 `use(id, yaw, interruptRadio = false): boolean`, `snapshot` oraz `bags` (kąt X/Z, poprzedni kąt,
 prędkość). Przy zaakceptowanym użyciu emituje
 `hub_prop_used: { prop: string; kind: 'jukebox' | 'noodles' | 'radio' | 'bag' }`.
+Musztra w Kamiennej Dolnej emituje `hub_drill: { kind: 'jab' | 'cross'; point: Vec3 }` w chwili ciosu szeregu, gdy gracz jest bliżej niż
+`tuning.hub.crowdStrikeHearM`. Kawałki `expansion.json` przyjmują `when.strength` (od tylu ludzi) i `when.strengthBelow` (poniżej tylu),
+a `rooms[].openings` to otwory, przez które widać pomieszczenie z sąsiedniego (`{ x0, x1, z0, z1, y0, y1 }`).
 Cooldown jest osobny dla każdego id; radio może zostać przerwane również w
 czasie cooldownu. `HubChatter.activeId` identyfikuje rozmowę także w przerwach
 między kwestiami. `interrupt(true)` nakłada cooldown przerwanej rozmowy;
@@ -247,7 +250,7 @@ powitanie (klucz debug `debug:<kind>`). `query('hubArrival')` zwraca
 
 `AudioSystem.setAmbience(sources | null)` przyjmuje źródła `{ kind, position: Vec3,
 radiusM, gain? }` (fire, generator, drip, steam, screens, crowd, radio, jukebox,
-cooking; w Kamiennej Dolnej także murmur, drill, press, hammer z `stationSounds.ts`). `updateAmbience(paused = false)` aktualizuje panoramę i głośność względem
+cooking; w Kamiennej Dolnej także murmur, press, hammer z `stationSounds.ts`). `updateAmbience(paused = false)` aktualizuje panoramę i głośność względem
 istniejącego listenera; pauza zatrzymuje grafy. `activeAmbience` zwraca aktywne
 `{ kind, gain }`. `setTrainPass(progress | null, hubTuning)` steruje kosmetycznym
 dudnieniem (postęp 0..1, kierunek świata zachód → wschód). Wszystkie grafy należą
@@ -3455,3 +3458,32 @@ Zdarzenia: `power_active { power, user, remainingS }` (0 = koniec), `power_coold
 `power_effect { power, user, effect, point, dir?, radiusM? }` (tylko obraz i dźwięk), `power_upgraded { power, level }`.
 `power_denied.reason` zna też `full_health` i `no_space`.
 `Explosion.wallsShield` chroni cele za ścianą; wybuchy broni go nie używają.
+
+## Balans walki i presja fal
+
+Opis: [systems/combatBalance.md](systems/combatBalance.md), [systems/threat.md](systems/threat.md), [systems/enemies.md](systems/enemies.md).
+
+```ts
+// src/world/waves.ts
+WavesDefinition.overlapAlive?: number;                      // domyślnie 0
+scaledCounts(groups, difficulty): number[]; scaledMaxAlive(maxAlive, difficulty): number;
+// wave_started.count obejmuje niedobitki poprzedniej fali
+
+// src/progression/threatSchema.ts (threat.json), wszystkie pola opcjonalne
+ThreatLevel.bossHealth?: number;                            // zamiast enemyHealth dla kind 'boss'
+ThreatLevel.overlapAlive, .attackTokens, .shotTokens: number; // domyślnie 0
+// src/world/threat.ts
+threatModifiers(level, boss = false): StatModifier[]; threatDirector(director, level): director;
+// src/enemies/manager.ts
+EnemyManager.setSpawnModifiers(mods, bossMods = mods): void;
+
+// src/world/difficulty.ts
+DifficultyProfile.lead: number;                             // 0–1, wyprzedzenie strzału
+
+// src/enemies/types.ts
+getTarget(): { …; guessed?: boolean } | null;               // pozycja przypuszczalna: marsz, bez ataku
+Enemy.groundM?: number;                                     // podłoga pod latającym, dla nawigacji
+// Dane wroga: lunge?: { rangeM, speedMS, approachScale, trackDegS, lockS }, hurryScale?: number
+// DirectorDeps.target().yaw?: kierunek patrzenia gracza, włącza limit ataków spoza kadru
+new StrandedWatch(tuning.enemies.stranded, { hidden(point), place() }).step(dt, manager);
+```

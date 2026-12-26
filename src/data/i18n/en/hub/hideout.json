@@ -180,6 +180,9 @@
       "text": "LOWER KAMIENNA"
     },
     {
+      "text": "RETURN IT CLEAN"
+    },
+    {
       "text": "TO THE STREETS"
     },
     {
@@ -542,6 +545,10 @@
     {
       "id": "look_menu",
       "label": "Read the menu"
+    },
+    {
+      "id": "look_bulbs",
+      "label": "Look at the mural"
     },
     {
       "id": "look_triage",

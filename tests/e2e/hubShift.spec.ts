@@ -96,6 +96,7 @@ const SPOTS: Record<string, [number, number, number?]> = {
   look_leaflet: [-30.6, 45.6, -4.8],
   look_issue: [-30.2, 56.9, -4.8],
   look_menu: [-50.4, 12.2, -4.8],
+  look_bulbs: [-37.6, 39.8, -4.8],
   look_triage: [-29.2, 34.8, -4.8],
 };
 

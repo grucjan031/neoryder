@@ -109,7 +109,7 @@ function setup(pattern: BossPattern, distance: number, wallZ?: number) {
     }
     return false;
   };
-  return { bus, boss, health, knocked, until, position, collider };
+  return { bus, boss, damage, health, knocked, until, position, collider };
 }
 
 describe('boss3 — Laboratorium projektu GOLIAT', () => {
@@ -162,6 +162,24 @@ describe('boss3 — Laboratorium projektu GOLIAT', () => {
     expect(t.until(() => t.knocked.mock.calls.length > 0)).toBe(true);
     expect(t.knocked.mock.calls[0]![0].downS).toBeGreaterThan(0.5);
     expect(t.health.current).toBeLessThan(1000);
+  });
+
+  it('zabity w trakcie własnego ciosu (parowanie, odbicie) kończy krok bez ruszania usuniętych brył', () => {
+    const t = setup(
+      pick('swipe', (p) => p.downS > 0),
+      2.6,
+    );
+    t.bus.on('damage_dealt', ({ target }) => {
+      if (target === t.boss.id) return;
+      t.damage.deal(t.boss.id, {
+        amount: 1e6,
+        source: target,
+        tags: ['#melee'],
+        knockback: 0,
+      });
+    });
+    expect(t.until(() => t.boss.current.state === 'dead')).toBe(true);
+    expect(t.until(() => t.boss.removed)).toBe(true);
   });
 
   it('fala Rezonansu przewraca na ziemi, a skok ją omija', () => {

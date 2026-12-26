@@ -2,6 +2,7 @@
 // Plik z prefiksem `_` nie jest generatorem; punkt wejścia to `build.mjs`.
 // Układ: X na wschód, +Z na południe, poziom główny y = 0. Wszystko deterministyczne (bez Math.random).
 import { readFileSync } from 'node:fs';
+import { footprint } from './_footprint.mjs';
 
 export const PI = Math.PI;
 export const Q = Math.PI / 2;
@@ -523,20 +524,29 @@ export function furn(L, model, x, y, z, yaw = 0, opts = {}) {
     mz = ((min[2] + max[2]) / 2) * scale;
   const d = dims(model);
   const turned = n !== 0;
+  const top = y + (h ?? d.h * scale);
+  // Mebel z wnęką albo szerokim daszkiem: kilka pudełek po obrysie zamiast jednego wokół całości.
+  const parts = inset ? null : footprint(model, scale, d.w * d.d * scale ** 2);
+  if (parts)
+    return parts.map(([a, b, e, f]) => {
+      const xs = [a * c + e * n, b * c + f * n].sort((p, q) => p - q);
+      const zs = [-a * n + e * c, -b * n + f * c].sort((p, q) => p - q);
+      return collider(
+        L,
+        x + xs[0],
+        x + xs[1],
+        y,
+        top,
+        z + zs[0],
+        z + zs[1],
+        block,
+      );
+    });
   const cx = x + mx * c + mz * n,
     cz = z - mx * n + mz * c;
   const sx = ((turned ? d.d : d.w) * scale) / 2 - inset,
     sz = ((turned ? d.w : d.d) * scale) / 2 - inset;
-  return collider(
-    L,
-    cx - sx,
-    cx + sx,
-    y,
-    y + (h ?? d.h * scale),
-    cz - sz,
-    cz + sz,
-    block,
-  );
+  return collider(L, cx - sx, cx + sx, y, top, cz - sz, cz + sz, block);
 }
 
 /** Ława z wierzchem 0,48 m. */

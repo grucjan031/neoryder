@@ -11,7 +11,7 @@ import { SwarmCoordinator } from './swarm';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
-import { createEnemy } from './registry';
+import { createEnemy, enemyDefinitions } from './registry';
 import type { AllyView, Enemy, EnemyDependencies } from './types';
 import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
@@ -28,6 +28,9 @@ import {
   type DifficultyId,
   type DifficultyProfile,
 } from '../world/difficulty';
+
+/** Źródło modyfikatora prędkości dobiegu. */
+const HURRY = 'hurry';
 
 /** Liczba tokenów typowego pokoju walki dziś (`src/data/rooms/*.json`). */
 export const REFERENCE_TOKENS = { melee: 3, shot: 2 } as const;
@@ -62,12 +65,15 @@ export class EnemyManager {
   frozen = false;
   readonly difficulty: DifficultyId;
   private enemies: Enemy[] = [];
+  private readonly hurried = new WeakSet<Enemy>();
   private stealth?: StealthEncounter;
   private readonly batch = new EnemyBatch();
   private nearby?: Enemy[];
   /** Numer spawnu w runie — źródło losowości AI niezależne od rosnących ID encji. */
   private sequence = 0;
   private spawnModifiers: readonly StatModifier[] = [];
+  private bossSpawnModifiers: readonly StatModifier[] = [];
+  private readonly difficultyMods: readonly StatModifier[];
   private readonly deps: EnemyDependencies;
   readonly director: EnemyDirector | null;
   readonly hunt: HuntTracker | null;
@@ -137,8 +143,11 @@ export class EnemyManager {
             ctx.bus,
           )
         : null;
-    const baseModifiers = difficultyModifiers(profile);
-    const readModifiers = () => [...baseModifiers, ...this.spawnModifiers];
+    this.difficultyMods = difficultyModifiers(profile);
+    const readModifiers = () => [
+      ...this.difficultyMods,
+      ...this.spawnModifiers,
+    ];
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
     this.ordnance = new OrdnanceSystem(ctx, deps, () => this.enemies);
     this.support = new SupportHub(ctx.bus, deps.damage, deps.entities);
@@ -196,9 +205,37 @@ export class EnemyManager {
       if (enemy.id === id && !enemy.removed) return enemy.current.position;
     return null;
   }
-  /** Modyfikatory nakładane na Stats każdego nowo spawnowanego wroga (także pomocnicy i boss). */
-  setSpawnModifiers(mods: readonly StatModifier[]): void {
+  /** Daleko od gracza wróg dobiega, zamiast iść krokiem walki. */
+  private hurry(enemy: Enemy, player: Vec3): void {
+    if (!enemy.stats || !enemy.routeToPlayer) return;
+    const t = this.ctx.tuning.enemies.hurry;
+    const p = enemy.current.position;
+    const distance = Math.hypot(player.x - p.x, player.z - p.z);
+    const hurried = this.hurried.has(enemy);
+    if (hurried ? distance >= t.untilM : distance <= t.fromM) return;
+    if (hurried) {
+      this.hurried.delete(enemy);
+      enemy.stats.removeBySource(HURRY);
+      return;
+    }
+    this.hurried.add(enemy);
+    enemy.stats.add({
+      stat: 'moveSpeed',
+      type: 'mult',
+      value: enemy.definition.hurryScale ?? t.scale,
+      source: HURRY,
+    });
+  }
+  /**
+   * Modyfikatory nakładane na Stats każdego nowo spawnowanego wroga (także pomocników). `bossMods`
+   * zastępują je dla bossów; bez nich boss dostaje te same.
+   */
+  setSpawnModifiers(
+    mods: readonly StatModifier[],
+    bossMods: readonly StatModifier[] = mods,
+  ): void {
     this.spawnModifiers = [...mods];
+    this.bossSpawnModifiers = [...bossMods];
   }
   forceAlarm(groupId: string): void {
     this.stealth?.force(groupId);
@@ -241,7 +278,12 @@ export class EnemyManager {
                 position: self.current.position,
               });
               return goal
-                ? { ...real, position: goal, velocity: { x: 0, y: 0, z: 0 } }
+                ? {
+                    ...real,
+                    position: goal,
+                    velocity: { x: 0, y: 0, z: 0 },
+                    guessed: true,
+                  }
                 : real;
             },
           }
@@ -275,6 +317,11 @@ export class EnemyManager {
       };
     }
     if (options.mounted) localDeps = { ...localDeps, mounted: true };
+    if (enemyDefinitions.get(id)?.kind === 'boss')
+      localDeps = {
+        ...localDeps,
+        spawnModifiers: [...this.difficultyMods, ...this.bossSpawnModifiers],
+      };
     const enemy = createEnemy({ ...this.ctx, rng }, localDeps, id, position);
     if (options.yaw !== undefined)
       enemy.current.yaw = enemy.previous.yaw = options.yaw;
@@ -321,6 +368,7 @@ export class EnemyManager {
           : this.batch.run(this.enemies, radius + margin, 0)
         : undefined;
     let valid = !!packed;
+    const player = this.deps.getTarget();
     const local: Enemy[] = [];
     for (let i = 0; i < this.enemies.length; i++) {
       const enemy = this.enemies[i]!;
@@ -331,6 +379,7 @@ export class EnemyManager {
         this.nearby = local;
       }
       const { x, z } = enemy.current.position;
+      if (player) this.hurry(enemy, player.position);
       enemy.step(dt);
       if (
         count !== this.enemies.length ||

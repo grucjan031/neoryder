@@ -1810,6 +1810,13 @@ export const tuning = {
     instanceMergeTriangles: 30000,
     /** Promień (komórki siatki), w którym nawigacja szuka najbliższej przejezdnej komórki dla startu/celu poza siatką. */
     navFallbackCells: 2,
+    /** Promień (komórki siatki), w którym latający szuka podłogi pod sobą: nad meblem albo szybem nie ma komórki. */
+    flierCells: 5,
+    /** Latający bliżej niż tyle od środka własnej komórki leci już do następnej. */
+    flierPassM: 0.9,
+    /** Krawędź siatki z progiem wyższym niż to (bok schodów) znika, gdy łagodny objazd ma najwyżej `navSteepDetour` komórek. */
+    navWheelStepM: 0.27,
+    navSteepDetour: 24,
     /** Odsunięcie próbnego punktu od środka zablokowanej komórki nawigacji (ułamek boku). */
     navNudgeCells: 0.4,
     /** Największy bok komórki wnętrza (map runu); większe siatki wielkich aren działają po staremu. */
@@ -1918,7 +1925,7 @@ export const tuning = {
       softest: 0.65,
       exhaleGain: 0.22,
     },
-    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, musztra, druk, młotek i pogłos sklepienia. */
+    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, druk, młotek i pogłos sklepienia. */
     ambienceStation: {
       peak: 0.85,
       softest: 0.35,
@@ -1941,14 +1948,6 @@ export const tuning = {
       syllableStep: 0.88,
       pauseMinS: 0.35,
       pauseMaxS: 1.9,
-      drillBeatS: 0.6,
-      drillFeet: 7,
-      drillSpreadS: 0.035,
-      drillStepS: 0.2,
-      drillDecayS: 0.045,
-      drillHz: 82,
-      drillWeak: 0.6,
-      drillScuff: 0.35,
       pressTurnS: 0.48,
       pressLowHz: 150,
       pressHighHz: 410,
@@ -2011,7 +2010,6 @@ export const tuning = {
       keys: { radiusM: 9, gain: 0.3, filterHz: 4200, toneHz: 0 },
       snore: { radiusM: 6, gain: 0.32, filterHz: 420, toneHz: 0 },
       murmur: { radiusM: 26, gain: 0.9, filterHz: 1900, toneHz: 0 },
-      drill: { radiusM: 24, gain: 0.5, filterHz: 1400, toneHz: 0 },
       press: { radiusM: 12, gain: 0.5, filterHz: 2600, toneHz: 0 },
       hammer: { radiusM: 20, gain: 0.28, filterHz: 3600, toneHz: 0 },
     },
@@ -2285,7 +2283,7 @@ export const tuning = {
     /**
      * Podwozia wieżyczek jezdnych (src/enemies/wheelDrive.ts); prędkości, dystanse i progi terenu są w danych
      * wroga (`drive`). `reverseM`/`reverseRad` kiedy cofa zamiast zawracać, `pivotRad` od tej odchyłki skręca
-     * w miejscu, `probeM` rozstaw prób terenu, `wallM` od tej wysokości przeszkoda to ściana, `barredS`
+     * w miejscu, `slipFrac`/`slipS` poślizg przed ścianą, `probeM` rozstaw prób terenu, `wallM` od tej wysokości przeszkoda to ściana, `barredS`
      * przerwa przed kolejną próbą nieprzejezdnej trasy, `passageM` wolne przejście obok zaparkowanego
      * podwozia, `narrowPenalty` kara za stanowisko w wąskim gardle, `yieldS` po tylu sekundach ustępuje
      * napierającemu wrogowi, `contactS` jak długo musi widzieć cel, zanim stanie, `jamS`/`jamScale` przeciskanie się w zatorze,
@@ -2296,6 +2294,7 @@ export const tuning = {
       arriveM: 0.2,
       restMps: 0.05,
       slipFrac: 0.35,
+      slipS: 0.08,
       crawlMps: 1,
       reverseM: 3.2,
       reverseRad: 2,
@@ -2311,6 +2310,7 @@ export const tuning = {
       slopeScale: 0.62,
       steepS: 0.35,
       barredS: 5,
+      climbS: 2.5,
       roamS: 3,
       retreatRetryS: 5,
       lookAheadM: 1.5,
@@ -2345,6 +2345,24 @@ export const tuning = {
       gradeS: 0.12,
       soundM: 0.9,
     },
+    /**
+     * Uczciwość ataków spoza kadru: naraz atakuje najwyżej `attackers` wrogów stojących poza stożkiem
+     * `viewHalfDeg` od kierunku patrzenia gracza (wręcz i strzał razem).
+     */
+    rear: { viewHalfDeg: 55, attackers: 1 },
+    /**
+     * Wypad ciosu wręcz (dane wroga: `lunge`): `stopFrac` część zasięgu ciosu, na której wróg staje przed
+     * graczem, `levelM` największa różnica wysokości, przy której wolno zacząć. Gracz biegnący na wroga
+     * wydłuża zasięg o drogę z `anticipateS`, najwyżej o `anticipateM`.
+     */
+    lunge: { stopFrac: 0.7, levelM: 0.9, anticipateS: 0.35, anticipateM: 3 },
+    /**
+     * Dobieg: wróg pokoju prowadzony trasą do gracza przyspiesza (`scale`, w danych wroga `hurryScale`), gdy
+     * jest dalej niż `fromM`, a wraca do zwykłego kroku poniżej `untilM`.
+     */
+    hurry: { fromM: 18, untilM: 13, scale: 1.4 },
+    /** Najdalsze przewidywanie ruchu gracza przy strzale (s); siła wyprzedzenia: `lead` w difficulty.json. */
+    leadMaxS: 0.8,
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
     /**
      * Pociski wrogów z kontrolą gracza (B-Z14: granat, moździerz, rakieta, mina; src/enemies/ordnance.ts).
@@ -2498,7 +2516,7 @@ export const tuning = {
     /** Odstęp sprawdzania widoczności z osłony (raycast z cache). */
     coverCheckS: 0.25,
     coverTravelS: 3,
-    coverGroundProbeM: 2,
+    coverGroundProbeM: 0.5,
     coverLowHp: 0.35,
     /** Promień szukania miejsca z linią strzału, gdy strzelec nie widzi celu (wychylenie zamiast pościgu). */
     peekRadiusM: 6,
@@ -2506,6 +2524,25 @@ export const tuning = {
     strafeFlipS: 1.4,
     /** Strzelec bliżej niż pasmo dystansu strzela, gdy odwrót trwa już tyle sekund. */
     closeShotAfterS: 2.5,
+    /** Latający bez widoku gracza: po `lostS` leci trasą nawigacji, `hoverM` nad podłogą, także na inne piętro. */
+    flierRoute: {
+      lostS: 0.6,
+      hoverM: 1.5,
+      floorProbeS: 0.15,
+      floorProbeM: 6,
+      /** Zaklinowany na trasie co `stuckS` próbuje kolejnej wysokości nad podłogą. */
+      stuckS: 0.7,
+      liftsM: [1.5, 0.9, 2.3],
+    },
+    /** Marsz trasą (`RouteNudge`): wolniej niż `slowFrac` prędkości przez `afterS` daje krok w bok na `sideS`. */
+    nudge: { afterS: 0.25, sideS: 0.3, slowFrac: 0.3 },
+    /** Cios wręcz sięga gracza stojącego na meblu: zapas ponad połowę wysokości ciosu, liczony od środka ciała gracza. */
+    reachUpM: 0.7,
+    /**
+     * Siatka bezpieczeństwa (`src/enemies/stranded.ts`): wróg z trasą do gracza, który przez `afterS` nie
+     * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
+     */
+    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2 },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,
@@ -2619,9 +2656,10 @@ export const tuning = {
     heavyTelegraphEndColor: '#fff4dc',
     heavyTelegraphEndFraction: 0.3,
     heavyTelegraphPulseMultiplier: 2,
-    threatRadiusM: 22,
+    /** Obejmuje strzelców z daleka (snajper, moździerz), żeby każdy strzał spoza kadru miał znacznik. */
+    threatRadiusM: 40,
     threatHalfAngleDeg: 40,
-    threatMaxIndicators: 4,
+    threatMaxIndicators: 6,
     /** Siatka heksów Rezonansu na Barierze: kolor, krycie, gęstość (komórki na metr). */
     barrierLatticeOpacity: 0.75,
     barrierLatticeCells: 7,
@@ -3503,28 +3541,50 @@ export const tuning = {
     guardGreetPauseS: 25,
     /**
      * Tłum Kamiennej Dolnej: z ilu metrów patrzy na gracza, z ilu odpowiada, skręt tułowia (rad), odstępy
-     * idących (m) i połowa szerokości pasa, w którym ustępują; tempo zwrotu (rad/s). Zza drzwi nie wychodzi
-     * graczowi bliżej niż `crowdDoorM`.
+     * idących (m) i połowa szerokości pasa, w którym ustępują sobie; tempo zwrotu (rad/s). Zza drzwi nie
+     * wychodzi graczowi bliżej niż `crowdDoorM`.
      */
     crowdLookM: 3.2,
     crowdTalkM: 2.4,
     crowdTurnMaxRad: 0.9,
-    crowdYieldM: 1.15,
+    crowdYieldM: 1.3,
     crowdGapM: 1.1,
     crowdLaneHalfM: 0.62,
     crowdDoorM: 2.2,
     crowdWalkTurnRadS: 5,
+    /**
+     * Miejsce dla gracza (m): odstęp, który tłum chce trzymać; najmniejszy, przy którym mija bez zatrzymania;
+     * granica zetknięcia; odstęp, na jaki odsuwa się ktoś, do kogo gracz podszedł mimo to; o ile gracz musi odejść dalej, żeby stojący wrócił; najdłuższy krok w tył stojącego
+     * i zejście idącego z trasy; z ilu metrów (plus sekunda marszu) idący zaczyna obchodzić. Tempo kroku (m/s).
+     */
+    crowdClearM: 1.15,
+    crowdNarrowM: 0.85,
+    crowdTouchM: 0.66,
+    crowdKeepM: 0.95,
+    crowdReturnM: 0.45,
+    crowdStepMaxM: 0.8,
+    crowdAsideMaxM: 1.6,
+    crowdAsideLookM: 2.6,
+    crowdStepMs: 1.3,
     /** Rzucane w przejściu słowo tłumu: przerwa (s). Komunikaty z megafonu: przerwa od–do (s). */
     crowdBarkPauseS: 14,
     crowdMegaphoneS: [50, 90],
     /** Obraz tłumu: klatki wypalonych póz na sekundę, przejście między pozami (s), progi szczegółu (m). */
     crowdBakeFps: 15,
+    /** Musztra: chwile ciosów w klipie `jab` (lewa i prawa pięść najdalej z przodu, s) i zasięg odgłosu. */
+    crowdStrikeS: [0.2, 1.117],
+    crowdStrikeHearM: 26,
+    /** Tyle przed końcem postoju (s) ładunek trafia w ręce albo na półkę; reszta to sięganie. */
+    crowdCargoS: { load: 0.7, unload: 2.1 },
     crowdFadeS: 0.25,
     crowdNearM: 8,
     crowdMidM: 24,
+    crowdFarM: 36,
     crowdLodMarginM: 1,
-    /** Oczko siatki, do którego zlepia się postać na dystans (m). */
-    crowdLowCellM: 0.045,
+    /** Oczko siatki, do którego zlepia się postać na dystans i w głębi hali oraz jej rekwizyt (m). */
+    crowdLowCellM: 0.05,
+    crowdFarCellM: 0.09,
+    crowdPropCellM: 0.022,
     /** Ilu mieszkańców rzuci w przejściu słowo o graczu w czasie jednej wizyty. */
     respectGreetsPerVisit: 5,
     /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */
@@ -3546,6 +3606,11 @@ export const tuning = {
     /** Do tej odległości (m) mieszkaniec ma pełną twarz i detale stroju; margines przeciw migotaniu. */
     npcDetailM: 9,
     npcDetailMarginM: 1,
+    /** Od tylu metrów (+ margines) giną świecące drobiazgi stroju mniejsze niż `npcGlintSizeM`: na ekranie to jeden piksel. */
+    npcGlintM: 22,
+    npcGlintSizeM: 0.16,
+    /** Oczko, do którego zlepia się broń straży z dystansu (m). */
+    npcRifleCellM: 0.022,
     /** Drobne rekwizyty interaktywne (miski, księga, worek) znikają dalej niż tyle metrów od kamery. */
     propCullM: 26,
     /** Podnoszenie wzroku na gracza: limit (rad), szybkość (1/s) i wysokość oczu nad kością głowy (m). */

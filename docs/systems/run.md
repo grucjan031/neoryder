@@ -101,7 +101,7 @@ być już posiadany. `rest_used.implant` wskazuje zastępowany implant (`null` p
 leczeniu). Ulepszenie emituje `implant_acquired` z `source: 'upgrade'`. Nie ma leczenia
 pasywnego; zwiększenie maksimum przez implant zachowuje regułę dodania różnicy HP.
 
-RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` = 5)
+RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 3, Bulwar 4)
 oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30).
 Pusta pula implantów daje `puzzleCredits` = 60. Wszystkie wartości są w sekcji `economy`
 sektora. Tymczasowe ekrany pokazują rzeczywiste oferty i ceny, obsługują

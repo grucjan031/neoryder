@@ -3,6 +3,7 @@ import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
 import { pickWaveSpawnByDistance } from './arenaSpawns';
+import { enemyMaxPerWave } from './sectorSchema';
 import {
   combatDifficulty,
   difficulties,
@@ -21,6 +22,11 @@ export const wavesSchema = z.object({
   firstBreakS: z.number().finite().nonnegative(),
   /** Przerwa między falami (s). */
   breakS: z.number().finite().nonnegative(),
+  /**
+   * Zazębianie fal: gdy cała fala weszła i zostało z niej najwyżej tylu żywych, po `breakS` wchodzi
+   * następna. 0 = kolejna fala dopiero po śmierci ostatniego wroga.
+   */
+  overlapAlive: z.number().int().nonnegative().default(0),
   /** Limit wrogów żywych naraz (reszta czeka w kolejce). */
   maxAlive: z.number().int().positive(),
   /** Punkt spawnu bliżej gracza niż to jest pomijany, jeśli jest inny. */
@@ -42,7 +48,9 @@ export const wavesSchema = z.object({
     )
     .min(1),
 });
-export type WavesDefinition = z.infer<typeof wavesSchema>;
+type ParsedWaves = z.infer<typeof wavesSchema>;
+export type WavesDefinition = Omit<ParsedWaves, 'overlapAlive'> &
+  Partial<Pick<ParsedWaves, 'overlapAlive'>>;
 
 export function loadWaves(data: unknown): WavesDefinition {
   const result = wavesSchema.safeParse(data);
@@ -54,6 +62,34 @@ export function loadWaves(data: unknown): WavesDefinition {
 /** Liczebność grupy na danym poziomie trudności (co najmniej 1). */
 export const scaledCount = (count: number, difficulty: DifficultyId): number =>
   Math.max(1, Math.round(count * difficulties[difficulty].count));
+
+/**
+ * Liczności grup jednej fali na danym poziomie trudności. Ułamki przechodzą na następną grupę, więc
+ * fala z samych pojedynczych wrogów też rośnie. Jednostki z `maxPerWave` zostają bez zmian.
+ */
+export function scaledCounts(
+  groups: readonly { enemy: string; count: number }[],
+  difficulty: DifficultyId,
+): number[] {
+  const { count: scale } = difficulties[difficulty];
+  if (scale <= 1)
+    return groups.map((group) => scaledCount(group.count, difficulty));
+  let carry = 0;
+  return groups.map(({ enemy, count }) => {
+    carry += count * (scale - 1);
+    if (enemyMaxPerWave(enemy) !== undefined) return count;
+    const extra = Math.floor(carry + 0.5);
+    carry -= extra;
+    return count + extra;
+  });
+}
+
+/** Limit żywych naraz na danym poziomie trudności (co najmniej 1). */
+export const scaledMaxAlive = (
+  maxAlive: number,
+  difficulty: DifficultyId,
+): number =>
+  Math.max(1, Math.round(maxAlive * difficulties[difficulty].maxAlive));
 
 export type WavePhase = 'break' | 'spawning' | 'fighting' | 'done' | 'stopped';
 
@@ -78,6 +114,8 @@ export interface WaveDirectorDeps {
  * spawn co spawnIntervalS z limitem maxAlive, punkt spawnu z dala od gracza.
  * Fala kończy się, gdy kolejka jest pusta i zginął ostatni jej wróg: emituje
  * wave_last_kill (spowolnienie, FeelSystem) i wave_cleared, potem przerwa breakS.
+ * Przy `overlapAlive` > 0 przerwa zaczyna się już, gdy z fali zostanie tylu wrogów, więc niedobitki
+ * dołączają do następnej fali (samo wave_cleared, bez spowolnienia).
  * Po ostatniej zdefiniowanej fali — faza 'done'.
  */
 export class WaveDirector {
@@ -162,18 +200,24 @@ export class WaveDirector {
       if (this.timerS <= 0) this.beginNextWave();
       return;
     }
+    if (this.phase === 'fighting') {
+      if (
+        this.waveIndex + 1 >= this.totalWaves ||
+        this.alive.size > (this.def.overlapAlive ?? 0)
+      )
+        return;
+      this.timerS -= dt;
+      if (this.timerS > 0) return;
+      this.bus.emit('wave_cleared', { wave: this.wave });
+      this.beginNextWave();
+      return;
+    }
     if (this.phase !== 'spawning') return;
     this.timerS -= dt;
     while (
       this.timerS <= 0 &&
       this.queue.length > 0 &&
-      this.alive.size <
-        Math.max(
-          1,
-          Math.round(
-            this.def.maxAlive * difficulties[this.difficulty].maxAlive,
-          ),
-        )
+      this.alive.size < scaledMaxAlive(this.def.maxAlive, this.difficulty)
     ) {
       const enemy = this.queue[0] as string;
       const point = this.pickSpawnPoint();
@@ -189,7 +233,10 @@ export class WaveDirector {
       this.timerS += this.spawnIntervalS;
     }
     if (this.timerS < 0) this.timerS = 0;
-    if (this.queue.length === 0) this.phase = 'fighting';
+    if (this.queue.length === 0) {
+      this.phase = 'fighting';
+      this.timerS = this.def.breakS;
+    }
   }
 
   dispose(): void {
@@ -214,20 +261,20 @@ export class WaveDirector {
       this.currentWave();
     this.spawnIntervalS = wave.spawnIntervalS;
     const queue: string[] = [];
-    for (const group of wave.groups)
-      for (
-        let i = 0;
-        i <
-        (this.deps.endlessWave
-          ? group.count
-          : scaledCount(group.count, this.difficulty));
-        i++
-      )
-        queue.push(group.enemy);
+    const counts = this.deps.endlessWave
+      ? wave.groups.map((group) => group.count)
+      : scaledCounts(wave.groups, this.difficulty);
+    wave.groups.forEach((group, g) => {
+      for (let i = 0; i < counts[g]!; i++) queue.push(group.enemy);
+    });
     this.queue = this.rng.shuffle(queue);
     this.phase = 'spawning';
     this.timerS = 0;
-    this.bus.emit('wave_started', { wave: this.wave, count: queue.length });
+    // Niedobitki poprzedniej fali doliczają się do licznika pozostałych.
+    this.bus.emit('wave_started', {
+      wave: this.wave,
+      count: queue.length + this.alive.size,
+    });
   }
 
   private onKilled(id: EntityId): void {
@@ -241,8 +288,12 @@ export class WaveDirector {
       this.bus.emit('wave_cleared', { wave: this.wave });
       if (this.waveIndex + 1 >= this.totalWaves) this.phase = 'done';
       else {
+        // Przerwa zaczęta przy niedobitkach liczy się do przerwy między falami.
+        this.timerS =
+          this.phase === 'fighting' && this.def.overlapAlive
+            ? this.timerS
+            : this.def.breakS;
         this.phase = 'break';
-        this.timerS = this.def.breakS;
       }
     }
   }

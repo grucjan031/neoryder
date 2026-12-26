@@ -220,6 +220,7 @@ export class BeamTurret implements Enemy {
     const lens = this.lens();
     const seen =
       !!target &&
+      !target.guessed &&
       distance <= beam.rangeM &&
       clearWorld(this.deps, lens, {
         x: target.position.x,

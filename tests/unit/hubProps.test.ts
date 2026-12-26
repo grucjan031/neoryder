@@ -141,6 +141,52 @@ describe('dane rekwizytów', () => {
       ]),
     ).toEqual({ kind: 'station', id: 'missions' });
   });
+
+  it('przechodzień z tłumu nie przejmuje celu stacji, postaci z imieniem ani śladu', () => {
+    const at = (id: string, z: number) => ({
+      id,
+      focus: { position: { x: 0, y: 1.6, z }, size: { x: 1, y: 1, z: 0.4 } },
+    });
+    const station = {
+      ...at('missions', -3),
+      id: 'missions' as const,
+      position: { x: 0, z: -3 },
+      radius: 1,
+    };
+    const eye = { x: 0, y: 1.6, z: 0 };
+    const pick = (
+      stations: (typeof station)[],
+      npcs: ReturnType<typeof at>[],
+      props: ReturnType<typeof at>[],
+    ) =>
+      selectHubTarget(
+        stations,
+        // Stoi najbliżej, tuż przed twarzą gracza.
+        [at('tłum', -0.8), ...npcs],
+        eye,
+        0,
+        0,
+        3.5,
+        0,
+        props,
+        undefined,
+        undefined,
+        new Set(['tłum']),
+      );
+    expect(pick([station], [], [])).toEqual({
+      kind: 'station',
+      id: 'missions',
+    });
+    expect(pick([station], [at('iskra', -2)], [])).toEqual({
+      kind: 'npc',
+      id: 'iskra',
+    });
+    expect(pick([], [], [at('slad', -2.5)])).toEqual({
+      kind: 'prop',
+      id: 'slad',
+    });
+    expect(pick([], [], [])).toEqual({ kind: 'npc', id: 'tłum' });
+  });
 });
 
 it('odnowienie jest per id, miska ma dłuższe; jukebox obiega 0→1→2→0', () => {

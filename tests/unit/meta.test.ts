@@ -88,7 +88,9 @@ describe('computeRunRewards', () => {
     const death = computeRunRewards(summary(), threat[0]!, rules);
     expect(death).toEqual({
       xp: 3 * rules.xpPerRoom + rules.xpPerElite,
-      data: 3 * rules.dataPerRoom + rules.dataPerElite + 10 * rules.dataPerKill,
+      data: Math.round(
+        3 * rules.dataPerRoom + rules.dataPerElite + 10 * rules.dataPerKill,
+      ),
     });
     const t = threat[1]!;
     const win = computeRunRewards(summary({ outcome: 'victory' }), t, rules);

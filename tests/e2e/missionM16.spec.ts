@@ -88,7 +88,9 @@ test('Sala monitorów — eskorta, transfer planów i powrót na Kamienną', asy
     115 +
       35 +
       rewards.rewards.dataVictory +
-      (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
+      Math.round(
+        (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
+      ),
   );
   expect(errors).toEqual([]);
 });

@@ -490,6 +490,7 @@ it('ponawia 60 sekund po śmierci i wycofuje żywy oddział bez zabójstw i łup
     });
     expect([...group.values()].sort()).toEqual([
       'drone',
+      'drone',
       'executor',
       'shielder',
       'shielder',

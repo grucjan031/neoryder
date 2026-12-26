@@ -135,7 +135,9 @@ test('M01: debug start, checkpoint, śmierć, wznowienie i jednokrotny bonus', a
   // Jedno zabójstwo gracza w każdej próbie, bez punktów za pokoje i elity.
   const ordinary = {
     xp: progression.rewards.xpVictory,
-    data: progression.rewards.dataVictory + progression.rewards.dataPerKill,
+    data: Math.round(
+      progression.rewards.dataVictory + progression.rewards.dataPerKill,
+    ),
   };
   // Naszywki Iskry mogą dodać własną nagrodę poza zwykłymi nagrodami i firstClear.
   await expect

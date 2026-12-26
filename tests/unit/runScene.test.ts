@@ -792,7 +792,7 @@ it('węzeł boss: pokój bossa bez fal, boss pojawia się po wejściu, śmierć 
   expect(scene.query('room')).toBe('boss1');
   expect(scene.query('screen')).toBe('room');
   expect(scene.query('phase')).toBe('stopped');
-  expect(scene.query('boss')).toMatchObject({ phase: 1, hp: 1100 });
+  expect(scene.query('boss')).toMatchObject({ phase: 1, hp: 1600 });
   commands.execute('god');
   for (let i = 0; i < 120; i++) scene.step(SIM_DT, idle);
   expect(scene.query('screen')).toBe('room');

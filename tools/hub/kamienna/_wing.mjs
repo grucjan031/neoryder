@@ -25,7 +25,7 @@ import { FORGE } from './_shell.mjs';
 import { DORM_STAGES } from './_dorm.mjs';
 import { GUARD_STAGES } from './_guards.mjs';
 import { STOCK_SCREEN, STORE_STAGES } from './_store.mjs';
-import { DOLNA_STAGES } from './_dolna.mjs';
+import { DOLNA_STAGES, DOLNA_WAITING } from './_dolna.mjs';
 
 export const WING = R(-70, -50.4, -9, 9);
 const HEIGHT = 6.4;
@@ -89,6 +89,22 @@ function bay(index, south) {
     neon(L, text, u, y, d, w, h, a, color, opts) {
       const p = at(u, d);
       neonText(L, text, p.x, y, p.z, w, h, yaw(a), color, opts);
+    },
+    /** Szyld sali nad belką; ciemna płyta odcina go od korytek i lamp w głębi. */
+    sign(L, text, w, color) {
+      const p = at(0, DEPTH + 0.17);
+      const back = at(0, DEPTH + 0.12);
+      neonText(L, text, p.x, 4.62, p.z, w, 0.46, yaw(0), color);
+      box(
+        L,
+        p.x - w / 2 - 0.08,
+        p.x + w / 2 + 0.08,
+        4.36,
+        4.88,
+        back.z - 0.02,
+        back.z + 0.02,
+        DARK,
+      );
     },
     glow(L, shape, u, y, d, w, h, a, tint, strength) {
       const p = at(u, d);
@@ -254,7 +270,7 @@ function hackers(b) {
         seed: 20,
       });
       b.glow(L, 'soft', 0, 3.1, 0.06, 5.4, 3, 0, C.green, 0.3);
-      b.neon(L, 'GRUPA HAKERSKA', 0, 4.62, DEPTH + 0.17, 3.4, 0.46, 0, C.blue);
+      b.sign(L, 'GRUPA HAKERSKA', 3.4, C.blue);
       b.light(L, 0, 2.5, 2.4, C.blue, 24, 9, MAIN);
       b.lamp(L, 0, 4.1, 3.6, 'blue');
       b.decor(L, 'kz_floor_cables', 0.6, 2.9, 0.1, { y: 0.01, scale: 0.7 });
@@ -339,7 +355,7 @@ function radio(b) {
       b.neon(L, 'NA ANTENIE', 0, 3.25, 0.06, 2.4, 0.42, 0, C.amber, {
         flicker: { pattern: 'pulse', strength: 0.2, periodS: 4 },
       });
-      b.neon(L, 'PIRACKIE RADIO', 0, 4.62, DEPTH + 0.17, 3.4, 0.46, 0, C.amber);
+      b.sign(L, 'PIRACKIE RADIO', 3.4, C.amber);
       b.decor(L, 'kz_rug', 0, 3.7, 0, { y: 0.005, scale: 0.95 });
       b.light(L, 0, 2.6, 3.1, C.amber, 21, 9, MAIN);
       b.sound(L, 'radio', 0, 1.6, 2, 0.34);
@@ -402,7 +418,7 @@ function miners(b) {
         frame: true,
         seed: 40,
       });
-      b.neon(L, 'KOPALNIA NOX', 0, 4.62, DEPTH + 0.17, 3, 0.46, 0, C.green);
+      b.sign(L, 'KOPALNIA NOX', 3, C.green);
       b.furn(L, 'kz_switchgear', 2.7, 5, -Q);
       b.decor(L, 'kz_floor_cables', 0.4, 2, 0, { y: 0.01, scale: 0.8 });
       b.light(L, 0, 2.2, 2.2, C.green, 18, 8, MAIN);
@@ -474,7 +490,7 @@ function drones(b) {
           colors: { outer: '#6c7078', shirt: '#9d7126', pants: '#2b2f3a' },
         },
       });
-      b.neon(L, 'GNIAZDO DRONÓW', 0, 4.62, DEPTH + 0.17, 3.4, 0.46, 0, C.white);
+      b.sign(L, 'GNIAZDO DRONÓW', 3.4, C.white);
       b.screen(L, 'radar', 0, 3.2, 0.14, 2.2, 1.3, 0, C.blue, {
         frame: true,
         seed: 50,
@@ -539,7 +555,7 @@ function smugglers(b) {
           colors: { outer: '#574733', shirt: '#6d7f4a', pants: '#2f2b28' },
         },
       });
-      b.neon(L, 'PRZEMYTNICY', 0, 4.62, DEPTH + 0.17, 3, 0.46, 0, C.amber);
+      b.sign(L, 'PRZEMYTNICY', 3, C.amber);
       b.screen(L, 'cargo', 3.0, 3.2, 3.5, 2.2, 1.2, -Q, C.amber, {
         frame: true,
         seed: 60,
@@ -596,17 +612,7 @@ function intel(b) {
           colors: { outer: '#3a3350', shirt: '#c9c1b0', pants: '#22222c' },
         },
       });
-      b.neon(
-        L,
-        'GIEŁDA SEKRETÓW',
-        0,
-        4.62,
-        DEPTH + 0.17,
-        3.6,
-        0.46,
-        0,
-        C.violet,
-      );
+      b.sign(L, 'GIEŁDA SEKRETÓW', 3.6, C.violet);
       b.poster(L, 'ech_kurogane_target', 2.4, 1.9, 0.02, 1.1, 1.5, 0);
       b.glow(L, 'soft', 0, 1.9, 0.3, 4, 2.6, 0, C.white, 0.18);
       b.light(L, 0, 2.6, 2.2, C.violet, 24, 9, MAIN);
@@ -759,7 +765,7 @@ function shell(L) {
       column(L, x, s * AISLE, 4.2, s < 0 ? 0 : PI);
     box(L, r.x0, r.x1, 4.2, 4.36, s * AISLE - 0.12, s * AISLE + 0.12, 'rust');
     for (const x of [-68.6, -62, -55.4]) {
-      decor(L, 'kz_cable_tray', x, 5.3, s * 3.9, 0);
+      decor(L, 'kz_cable_tray', x, 5.3, s * 5.2, 0);
       decor(L, 'kz_pipe_run', x, 5.4, s * 7.6, 0);
     }
   }
@@ -960,6 +966,10 @@ export function buildWing(base) {
       // Kamienna Dolna rośnie ze stanem osobowym ruchu.
       ...Object.entries(DOLNA_STAGES).map(([strength, fill]) =>
         piece({ strength: Number(strength) }, fill),
+      ),
+      // Dopóki ludzi jest mało, w tych samych miejscach czekają obrysy i zwinięty sprzęt.
+      ...Object.entries(DOLNA_WAITING).map(([strengthBelow, fill]) =>
+        piece({ strengthBelow: Number(strengthBelow) }, fill),
       ),
     ],
   };

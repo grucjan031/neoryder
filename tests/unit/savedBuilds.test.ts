@@ -13,8 +13,8 @@ it('zapisuje niezależny zestaw modułów i porównuje skutki modułu na tej sam
   const saved = manager.state.savedBuilds![0]!.loadout;
   const [weapon] = compareBuilds(manager.state.loadout, saved).weapons;
   expect(weapon?.lines.find((line) => line.key === 'damage')).toMatchObject({
-    before: '20',
-    after: '28',
+    before: '26',
+    after: '36,4',
     trend: 'better',
   });
   expect(weapon?.lines.find((line) => line.key === 'fireRate')?.trend).toBe(

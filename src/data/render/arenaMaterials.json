@@ -2485,6 +2485,25 @@
     "wetness": 0.1,
     "tint": "#6a7290"
   },
+  "dol_hall_paver": {
+    "texture": "kz_platform_paver",
+    "scale": 0.3,
+    "roughness": 0.74,
+    "metalness": 0.02,
+    "bump": 0.4,
+    "wetness": 0.3,
+    "tint": "#7a7484"
+  },
+  "dol_night_paint": {
+    "texture": "grime",
+    "scale": 0.4,
+    "flat": true,
+    "tint": "#1f2d66",
+    "roughness": 1,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
   "kz_platform_paver": {
     "texture": "kz_platform_paver",
     "scale": 0.3,

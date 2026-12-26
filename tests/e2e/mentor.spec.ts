@@ -52,6 +52,13 @@ test('mentor: zakup i ulepszenie klawiaturą przeżywają odświeżenie strony',
   await expect(panel(page)).toBeVisible();
   await expect(panel(page).locator('.mentor__tile')).toHaveCount(17);
 
+  // Ostatni spell zajmuje cały dolny wiersz: strzałka w dół trafia na niego z każdej kolumny.
+  const tiles = panel(page).locator('.mentor__tile');
+  await tiles.nth(14).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(tiles.nth(16)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(tiles.nth(12)).toBeFocused();
   await tile(page, 'grab').focus();
   await page.keyboard.press('Enter');
   const buy = panel(page).locator('[data-action=buy]');
