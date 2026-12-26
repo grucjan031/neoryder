@@ -9219,5 +9219,15 @@
     "subject": "Neon: walcownia",
     "prompt": "Proceduralne: tools/textures/misje.py",
     "set": "misje"
+  },
+  {
+    "id": "mis_ladowisko",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Oznaczenie płyty lądowiska M05",
+    "subject": "Oznaczenie płyty lądowiska M05",
+    "prompt": "Proceduralne: tools/textures/misje.py",
+    "set": "misje"
   }
 ]

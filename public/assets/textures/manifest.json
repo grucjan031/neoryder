@@ -9548,5 +9548,15 @@
     "dominantColor": "#241903",
     "description": "Neon: walcownia",
     "bytes": 19322
+  },
+  {
+    "id": "mis_ladowisko",
+    "category": "decals",
+    "path": "decals/mis_ladowisko.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1c1f2a",
+    "description": "Oznaczenie płyty lądowiska M05",
+    "bytes": 128402
   }
 ]

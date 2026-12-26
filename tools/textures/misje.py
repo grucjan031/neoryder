@@ -68,20 +68,49 @@ SIGNS = {
 }
 
 
+def pad():
+    """Płyta lądowiska: koło, H, narożniki i starta farba."""
+    import random
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    n, rng = 1024, random.Random(5)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d, c, white, amber = ImageDraw.Draw(img), n // 2, (240, 230, 204, 255), (240, 160, 30, 255)
+    d.ellipse((c-440, c-440, c+440, c+440), fill=(28, 32, 42, 150), outline=white, width=26)
+    for i in range(1, 24, 2):
+        d.arc((c-398, c-398, c+398, c+398), i*15, i*15+15, fill=amber, width=12)
+    for s in (-1, 1):
+        d.rectangle((c+s*130-32, c-215, c+s*130+32, c+215), fill=white)
+        for t in (-1, 1):
+            x, y = c+s*488, c+t*488
+            d.line([(x-s*110, y), (x, y), (x, y-t*110)], fill=amber, width=18)
+    d.rectangle((c-130, c-32, c+130, c+32), fill=white)
+    wear = Image.new("L", (n, n), 255)
+    w = ImageDraw.Draw(wear)
+    for _ in range(900):
+        x, y, r = rng.random()*n, rng.random()*n, rng.choice((2, 3, 5, 8, 13))
+        w.ellipse((x-r*2, y-r, x+r*2, y+r), fill=rng.randrange(60, 200))
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), wear.filter(ImageFilter.GaussianBlur(1.4))))
+    return img
+
+
+DECALS = {"mis_ladowisko": (pad, "Oznaczenie płyty lądowiska M05")}
+
+
 def main():
     from PIL import Image
     from process import dominant
     wanted = set(sys.argv[1:])
-    for id_, (draw, text) in SIGNS.items():
+    rows = [("signs", *row) for row in SIGNS.items()] + [("decals", *row) for row in DECALS.items()]
+    for category, id_, (draw, text) in rows:
         if wanted and id_ not in wanted:
             continue
-        image, file = draw(), OUT / "signs" / f"{id_}.webp"
+        image, file = draw(), OUT / category / f"{id_}.webp"
         image.save(file, "WEBP", quality=88, method=6, exact=True)
         with Image.open(file) as saved:
             tone = dominant(saved.convert("RGB"))
-        row = {"id": id_, "category": "signs"}
+        row = {"id": id_, "category": category}
         size = {"width": image.width, "height": image.height}
-        register(OUT / "manifest.json", {**row, "path": f"signs/{id_}.webp", **size, "dominantColor": tone,
+        register(OUT / "manifest.json", {**row, "path": f"{category}/{id_}.webp", **size, "dominantColor": tone,
                  "description": text, "bytes": file.stat().st_size})
         register(HERE / "catalog.json", {**row, **size, "description": text, "subject": text,
                  "prompt": "Proceduralne: tools/textures/misje.py", "set": "misje"})
