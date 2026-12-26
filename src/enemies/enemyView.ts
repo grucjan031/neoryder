@@ -1,3 +1,4 @@
+import { CoverPose } from './cover/coverPose';
 import { gaitClipTime, usesGait } from './enemyAnimation';
 import {
   AdditiveBlending,
@@ -320,6 +321,8 @@ export class EnemyView {
   private gaitPhase = 0;
   private readonly spinePose = new Quaternion();
   private appliedAim = false;
+  private coverPose: CoverPose | null = null;
+  private crouch = 0;
   private readonly actions = new Map<string, AnimationAction>();
   private readonly skins: SkinnedMesh[] = [];
   private animationState?: Enemy['current']['state'];
@@ -551,6 +554,7 @@ export class EnemyView {
         this.articulated = false;
         this.joints = kipJoints(instance);
         this.spine = instance.getObjectByName('DEF-spine003');
+        this.coverPose = CoverPose.of(instance);
         this.flinch.restore();
         this.flinchBones = {
           torso: instance.getObjectByName('DEF-spine002') ?? this.spine,
@@ -804,6 +808,8 @@ export class EnemyView {
     const bodyYaw = oldBody + angleDelta(oldBody, b.bodyYaw ?? b.yaw) * t;
     this.root.rotation.y = this.spine || !this.mixer ? bodyYaw : aimYaw;
     this.smoothGait(frameDt, t);
+    const crouchFrom = a.cover?.crouch ?? 0;
+    this.crouch = crouchFrom + ((b.cover?.crouch ?? 0) - crouchFrom) * t;
     this.torsoYaw = angleDelta(this.root.rotation.y, aimYaw);
     if (this.fallbackShield && this.shield === this.fallbackShield) {
       // Tarcza zastępcza blokuje zgodnie z kierunkiem celowania, nie korpusu.
@@ -1388,6 +1394,7 @@ export class EnemyView {
     this.animationPending = false;
     this.flinch.restore();
     this.restoreArticulation();
+    this.coverPose?.restore();
     if (this.spine && this.appliedAim)
       this.spine.quaternion.copy(this.spinePose);
     this.mixer.update(this.pendingAnimationS);
@@ -1400,6 +1407,8 @@ export class EnemyView {
       }
       this.appliedAim = true;
     }
+    if (!this.knockPose)
+      this.coverPose?.apply(this.crouch, tuning.enemies.cover);
     this.articulate();
     this.applyFlinch();
     this.model.updateWorldMatrix(true, true);

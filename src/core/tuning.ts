@@ -2550,6 +2550,61 @@ export const tuning = {
     coverTravelS: 3,
     coverGroundProbeM: 0.5,
     coverLowHp: 0.35,
+    /** Mapa osłon i taktyka Strzelca przy osłonie (docs/systems/enemies.md). */
+    cover: {
+      /** Kształt mapy: zmiana działa od następnego wczytania pokoju. */
+      map: {
+        lowMinM: 0.85,
+        /** Poniżej lufy (1,44 m), żeby strzał z wychylenia górą szedł nad osłoną. */
+        lowMaxM: 1.3,
+        highMinM: 1.7,
+        capsuleRadiusM: 0.35,
+        capsuleHeightM: 1.8,
+        wallGapM: 0.1,
+        spacingM: 1.2,
+        cornerInsetM: 0.35,
+        floorToleranceM: 0.08,
+        peekStepM: 0.8,
+      },
+      /** Ocena punktów przy wyborze osłony. */
+      weights: {
+        travel: 1,
+        angle: 1,
+        range: 0.8,
+        spacing: 1.2,
+        spacingM: 3,
+        approach: 1.5,
+        minFacing: 0.35,
+        maxRayCandidates: 6,
+      },
+      searchRadiusM: 10,
+      arrivalM: 0.1,
+      crouchS: 0.2,
+      /** Ułamek wysokości hurtboxów w pełnym przysiadzie. */
+      crouchHeight: 0.62,
+      crouchEyeM: 0.8,
+      /** Poza modelu w przysiadzie; głowa ma zejść do `crouchHeight`. */
+      poseDrop: 0.62,
+      poseLeanDeg: 38,
+      /** Uniesienie ramion: lufa w górę przy ciele, nie w osłonę. */
+      poseArmsDeg: 54,
+      poseStanceM: 0.34,
+      travelTimeoutS: 4,
+      settleS: 0.2,
+      hideMinS: 0.6,
+      hideMaxS: 1.4,
+      peekOutS: 0.25,
+      minTelegraphS: 0.45,
+      /** Najkrótsze wychylenie; na poziomie łatwym mnożone przez `burstBreak`. */
+      peekHoldS: 0.9,
+      hitHoldS: 0.15,
+      peekInS: 0.25,
+      reloadS: 1.5,
+      leaveS: 0.2,
+      flankReactionS: 0.35,
+      maxPeeks: 3,
+      maxStayS: 12,
+    },
     /** Promień szukania miejsca z linią strzału, gdy strzelec nie widzi celu (wychylenie zamiast pościgu). */
     peekRadiusM: 6,
     /** Co tyle sekund strzelec czekający na strzał zmienia stronę kroku w bok (bez krążenia wokół gracza). */
