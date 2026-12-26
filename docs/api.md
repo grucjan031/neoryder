@@ -3533,3 +3533,31 @@ Zapłon emituje `explosion` z punktem, promieniem, właścicielem i tagami ognia
 `BladeView` opcjonalnie przekazuje `element`, punkt `ignition` i `elementArc`
 w formacie łuku Błyskawicy (`points`, `ageS`, `fork: true`). Łuk zaczyna się
 na trafionym wrogu. Renderer odczytuje jego stan tak jak dla mocy łańcuchowej.
+
+## EQ1 — ekwipunek gracza
+
+```ts
+export const GEAR_SLOTS = ['core', 'weave', 'servo', 'lens'] as const;
+export type GearSlot = (typeof GEAR_SLOTS)[number];
+export type GearRarity = 1 | 2 | 3 | 4 | 5;
+export interface GearAffix { id: string; roll: number }
+export interface GearItem { uid: string; defId: string; rarity: GearRarity; affixes: GearAffix[]; locked: boolean }
+export interface GearState {
+ items: GearItem[];
+ equipped: Partial<Record<GearSlot,string>>;
+ nextId: number;
+ pity: number;
+}
+export type GearRoll = Omit<GearItem,'uid'|'locked'>;
+```
+
+W `core/metaTypes.ts` pole `MetaState.gear?: GearState` obejmuje też założone sztuki. Brak pola oznacza pusty stan. Karta `RewardCard` ma dodatkowy wariant `{ id: string; kind: 'gear'; item: GearRoll }`. Dopiero odbiór nadaje uid g<n>. Licznik nextId rośnie, pity liczy odebrane wybory bez przedmiotu. Roll 0–1 interpoluje liniowo zakres dodatku.
+
+`MetaManager` udostępnia `gearItems(): GearItem[]`, `equipGear(uid)`, `unequipGear(slot)`, `lockGear(uid, locked)`, `salvageGear(uids): number` (NOX), `mergeGear(uids): GearItem` i `runGear(): GearItem[]`. Błąd walidacji rzuca Error przed zmianą stanu. `RunState.gear?: GearItem[]` i checkpoint misji przechowują kopię założonych na starcie, z pominięciem wyzwań i czasówek.
+
+`progression/gearCrafting.ts` eksportuje `mergeCost(rarity)` (0 dla V), `mergeOutcomes(items): { defId: string; chance: number }[]`, `mergeItems(items, rng): GearRoll` i `autoPick(state, rarity): string[]`.
+`progression/gear.ts` eksportuje gearDefinitions, gearConfig, `itemPower(item): number`, `resolveGear(items): { modifiers: StatModifier[]; triggers: { sourceId: string; trigger: ImplantTrigger }[]; sets: { setId: string; pieces: number; active: (2 | 4)[] }[] }` oraz GearSystem z set, clear i triggers. Źródła to `gear:<uid>` i `gear-set:<id>`. `itemPower` zwraca zaokrągloną sumę ważoną. `gearTrigger(item)` zwraca wyzwalacz dla poziomu przedmiotu lub undefined. Definicja rdzenia ma `trigger` (IV) i `triggerV` (V).
+
+`progression/gearText.ts` eksportuje `describeGearModifier(m: ImplantModifier): string`, `describeGearTrigger(trigger: ImplantTrigger): string` i `gearSetInfo(setId: string): { name: string, two: string, four: string }`. Opisy nie zawierają numerów progów. Odczyt schowka, karty i kopii w grze naprawia listę dodatków bez ponownego losowania.
+
+`RunManager.newDailyRun(day)` używa wyłącznie presetu i trudności wyzwania. `missionEquipment(timed = false)` pomija sprzęt dla czasówki. W kopii `MetaManager.pendingRewardChoice` karta przy pełnym schowku dostaje opcjonalne `salvageNox` do wyświetlenia. Zapis i naliczenie NOX nie zależą od tego pola.

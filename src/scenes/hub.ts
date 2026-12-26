@@ -195,6 +195,7 @@ import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
 import { format } from '../core/i18n';
 import { createUpgradesPanel } from '../ui/hub/upgradesPanel';
+import { createGearPanel } from '../ui/hub/gearPanel';
 import { createMentorPanel } from '../ui/hub/mentorPanel';
 import { showHideoutReport, showHideoutToast } from '../ui/hub/hideoutReport';
 import { takeIdleTime } from '../ui/idleClockHost';
@@ -270,6 +271,7 @@ const DEFAULT_PANELS: HubPanelRegistry = {
   trophies: createTrophiesPanel,
   upgrades: createUpgradesPanel,
   mentor: createMentorPanel,
+  equipment: createGearPanel,
 };
 
 const META_EVENTS = [

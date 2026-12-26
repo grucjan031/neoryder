@@ -1,0 +1,46 @@
+{
+  "id": "edge_core",
+  "name": "Cewka tnąca",
+  "description": "Cewka skupia plazmę na krawędzi.",
+  "slot": "core",
+  "set": "edge",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.0147, 0.03125, 0.0475, 0.06375, 0.08]
+  },
+  "affixPool": ["maxStamina", "staminaRegen", "dashCooldown", "moveSpeed"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "damage_dealt",
+      "tagsAny": ["#melee"]
+    },
+    "effects": [
+      {
+        "kind": "apply_status_area",
+        "status": "bleeding",
+        "durationS": 3,
+        "radiusM": 0,
+        "at": "target"
+      }
+    ],
+    "cooldownS": 5
+  },
+  "triggerV": {
+    "when": {
+      "event": "damage_dealt",
+      "tagsAny": ["#melee"]
+    },
+    "effects": [
+      {
+        "kind": "apply_status_area",
+        "status": "bleeding",
+        "durationS": 5,
+        "radiusM": 0,
+        "at": "target"
+      }
+    ],
+    "cooldownS": 5
+  }
+}
