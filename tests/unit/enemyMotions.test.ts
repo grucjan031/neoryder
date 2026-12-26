@@ -560,6 +560,39 @@ it.each([trooper, gunner])(
   },
 );
 
+it.each(['sniper', 'rocketeer', 'gunner'])(
+  'odrzut %s jest ostry: szczyt najdalej w trzeciej klatce, także przy kolejnym strzale',
+  async (id) => {
+    const { view, find, b, draw } = await fixture(
+      enemyDefinitions.get(id)!,
+      'aim',
+    );
+    const lift = () =>
+      (Math.asin(
+        new Vector3(0, 0, 1).transformDirection(find('rifle').matrixWorld).y,
+      ) *
+        180) /
+      Math.PI;
+    try {
+      b.stateTimeS = 1;
+      for (let i = 0; i < 30; i++) draw();
+      b.state = 'burst';
+      for (let shot = 0; shot < 2; shot++) {
+        const rise: number[] = [];
+        for (let i = 0; i < 12; i++) {
+          b.shotTimeS = b.stateTimeS = i * dt;
+          draw();
+          rise.push(lift());
+        }
+        const peak = Math.max(...rise);
+        expect(peak).toBeGreaterThan(12);
+        expect(rise[3]!).toBeGreaterThan(peak * 0.9);
+      }
+    } finally {
+      view.dispose();
+    }
+  },
+);
 it.each([false, true])(
   'podrzut ma tylko lufa, z której padł strzał (lewa: %s)',
   async (shotLeft) => {

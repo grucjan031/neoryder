@@ -79,6 +79,8 @@ export function prepareMotions(
   return new MotionPlayer(model);
 }
 
+const isRifleShot = (clip: MotionName | undefined) =>
+  clip === 'Rifle_Fire' || clip === 'Launcher_Fire';
 function fadeDuration(
   last: MotionName | undefined,
   clip: MotionName | undefined,
@@ -99,7 +101,7 @@ function fadeDuration(
     return t.shakenFadeS;
   if (clip?.includes('Death_')) return t.deathFadeS;
   if (clip?.startsWith('Pistols_Fire')) return 0;
-  if (clip === 'Rifle_Fire') return t.fireFadeS;
+  if (isRifleShot(clip)) return t.fireFadeS;
   if (clip === 'Melee_Ready_Loop' || last === 'Melee_Ready_Loop')
     return t.readyFadeS;
   return t.reactionFadeS;
@@ -157,14 +159,14 @@ export class MotionPlayer {
   }
   before(forceAim: boolean, walking = false) {
     const { clip, time } = this.sample;
-    const firing = clip === 'Rifle_Fire' || !!clip?.startsWith('Pistols_Fire');
+    const firing = isRifleShot(clip) || !!clip?.startsWith('Pistols_Fire');
     const restart = firing && time < this.lastShot;
     const aligned =
       (this.last === 'Pistols_Raise' && clip === 'Pistols_Aim_Loop') ||
       (this.last === 'Pistols_Ready_Loop' && clip === 'Pistols_Raise') ||
       (this.last === 'Rifle_Raise' && clip === 'Rifle_Aim_Loop') ||
       (this.last === 'Rifle_Ready_Loop' && clip === 'Rifle_Raise') ||
-      (this.last === 'Rifle_Aim_Loop' && clip === 'Rifle_Fire');
+      (this.last === 'Rifle_Aim_Loop' && isRifleShot(clip));
     if (
       this.drawn &&
       !forceAim &&
