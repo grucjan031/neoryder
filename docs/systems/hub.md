@@ -289,7 +289,7 @@ Trzy rzeczy podstawowe: są od pierwszego wejścia, bez zakupów.
 Panel `src/ui/hub/mentorPanel.ts` pokazuje 17 spelli z obrazkami `public/assets/ui/powers/<id>.webp`, a dla wybranego trzy poziomy obok
 siebie: opis, energia, odnowienie, cena, wymagany poziom gracza. Stan kafla (`locked`, `poor`, `available`, `maxed`) i kolumn liczy
 `mentorState.ts` bez DOM. Zakup i ulepszenie przechodzą przez okno potwierdzenia, `MetaManager.buyPower`/`upgradePower` i zapis; gdy zapis
-się nie uda, panel blokuje dalsze zakupy i pokazuje „Ponów zapis”. Kupiony spell trafia do pierwszego wolnego slotu. Sloty obsadza się
+się nie uda, panel blokuje dalsze zakupy i pokazuje „Ponów zapis”. Zakup kliknięty w trakcie zapisu poprzedniego (także w Terminalu talentów) czeka na niego, zamiast przepaść. Kupiony spell trafia do pierwszego wolnego slotu. Sloty obsadza się
 w tym samym panelu (2, z perkiem `thirdPower` 3); ostatniego spella nie da się wyjąć. Q/E i zakładki pada zmieniają spell, strzałki chodzą
 po siatce kafli. „Wypróbuj” prowadzi do `?scene=spell-test&trial=1` (`powers.md`), a powrót stawia gracza przy warsztacie (`?at=mentor`).
 

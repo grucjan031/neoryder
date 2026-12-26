@@ -182,6 +182,30 @@ describe('createTalentsPanel', () => {
     ).toHaveLength(1);
   });
 
+  it('perk kupowany w trakcie zapisu poprzedniego czeka, a wybór zostaje przy nim', async () => {
+    const meta = managerWithPoints(2);
+    let finish = (): void => {};
+    const save = vi.fn(
+      () => new Promise<void>((resolve) => (finish = resolve)),
+    );
+    mount(meta, save);
+    card('melPerfectParry').click();
+    buyButton().click();
+    await flush();
+    card('melRiposte').click();
+    buyButton().click();
+    await flush();
+    expect(meta.state.talents).toEqual(['melPerfectParry']);
+    finish();
+    await flush();
+    expect(meta.state.talents).toEqual(['melPerfectParry', 'melRiposte']);
+    finish();
+    await flush();
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(status()).toBe(`Kupiono: ${nodeOf('melRiposte').name}.`);
+    expect(document.activeElement).toBe(card('melRiposte'));
+  });
+
   it('całą ścieżkę da się kupić z panelu, a postęp i zakładka to pokazują', async () => {
     const meta = managerWithPoints(9);
     mount(meta);

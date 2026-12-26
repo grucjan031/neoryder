@@ -159,6 +159,9 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
   const progress = new Map<string, HTMLElement>();
   let disposed = false;
   let busy = false;
+  /** Trwający zapis; perk kliknięty w tym czasie czeka na niego, zamiast przepaść. */
+  let saving: Promise<void> = Promise.resolve();
+  let queued = false;
   let selected: Card | undefined;
 
   const view = () => ({
@@ -319,6 +322,12 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
   };
 
   const buy = async (card: Card): Promise<void> => {
+    if (busy) {
+      if (queued) return;
+      queued = true;
+      await saving;
+      queued = false;
+    }
     if (disposed || busy) return;
     const state = stateOf(card);
     if (state !== 'available') {
@@ -340,11 +349,13 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
     }
     playUiSound('purchase');
     setStatus(fill(text.bought, { name: card.place.node.name }));
-    await save();
+    saving = save();
+    await saving;
     busy = false;
     if (disposed) return;
     refresh();
-    card.button.focus();
+    // W trakcie zapisu gracz mógł już wybrać inny perk: wybór zostaje przy nim.
+    if (selected === card) card.button.focus();
     card.button.classList.remove('talents-node--new');
     void card.button.offsetWidth;
     card.button.classList.add('talents-node--new');

@@ -162,6 +162,29 @@ describe('nauka u Seweryna', () => {
     expect(manager.powerLevel(second!)).toBe(1);
   });
 
+  it('ulepszenie kliknięte w trakcie zapisu zakupu czeka na niego, zamiast przepaść', async () => {
+    let finish = (): void => {};
+    const save = vi.fn(
+      () => new Promise<void>((resolve) => (finish = resolve)),
+    );
+    const { manager, pick, learn } = setup({ nox: 1_000_000, save });
+    const id = paid[0]![0];
+    pick(id);
+    await learn();
+    expect(manager.powerLevel(id)).toBe(1);
+    await learn();
+    await learn();
+    expect(confirm).toHaveBeenCalledTimes(1);
+    finish();
+    await flush();
+    await flush();
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(manager.powerLevel(id)).toBe(2);
+    finish();
+    await flush();
+    expect(save).toHaveBeenCalledTimes(2);
+  });
+
   it('sloty: podmiana, wyjęcie, ostatni spell zostaje, trzeci slot zamknięty bez perka', async () => {
     const { manager, pick, learn, $, panel, status } = setup();
     const base = starter(manager);
