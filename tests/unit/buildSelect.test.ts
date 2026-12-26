@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
+import dataEn from '../../src/data/i18n/en/ui/buildSelect.pl.json';
 import data from '../../src/data/ui/buildSelect.pl.json';
 import { BuildSelect, buildOptions } from '../../src/ui/buildSelect';
 
@@ -104,4 +105,11 @@ it('odrzuca nieznane ostrze w danych ekranu', () => {
       },
     }),
   ).toThrow();
+});
+
+it('nazwy ostrzy nie powtarzają etykiety „Ostrze:” / „Blade:”', () => {
+  for (const option of data.blade.options)
+    expect(option.name).not.toMatch(/ostrze/i);
+  for (const option of dataEn.blade.options)
+    expect(option.name).not.toMatch(/blade/i);
 });
