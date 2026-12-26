@@ -1,7 +1,7 @@
 {
   "title": "Drużyna",
   "hint": "Weź do 2 towarzyszy. Wchodzą z tobą do każdego pokoju, a wrogów jest wtedy więcej.",
-  "roles": { "rifleman": "Strzelec", "support": "Wsparcie" },
+  "roles": { "rifleman": "Zwiadowczyni", "support": "Wsparcie" },
   "selected": "W drużynie",
   "available": "Kliknij, aby wziąć",
   "locked": "Zablokowana — ukończ misję: {mission}",

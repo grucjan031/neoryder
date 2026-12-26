@@ -379,6 +379,10 @@
   color: var(--c-success);
   font-size: var(--fs-16);
 }
+.run-screen button.run-screen__heal.ui-button--primary[data-key]::after {
+  color: var(--c-success);
+  border-color: var(--c-success-line);
+}
 
 /* Podpowiedź klawiszy pod kartami (pasek akcji, tylko do odczytu). */
 .run-screen__bar-hint {
@@ -530,7 +534,7 @@
 }
 .run-screen__stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--sp-2);
 }
 .run-screen__stat {

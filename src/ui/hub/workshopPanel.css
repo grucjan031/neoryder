@@ -11,7 +11,7 @@
 .workshop__skins {
   margin-top: var(--sp-3);
 }
-.workshop__skins > h3 {
+.workshop .workshop__skins > h3 {
   margin: 0 0 var(--sp-2);
 }
 .workshop__skin-grid {

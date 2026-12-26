@@ -75,6 +75,7 @@ const text = z
     keys: z.string(),
     hp: z.string(),
     credits: z.string(),
+    price: z.string(),
     layer: z.string(),
     kills: z.string(),
     headshots: z.string(),
@@ -547,7 +548,7 @@ export class HtmlRunScreens implements RunScreens {
       }
       const row = this.group('run-screen__actions');
       const heal = this.button(
-        `${this.healLabel(view)} — ${view.healPrice ?? 0} ${text.credits}`,
+        `${this.healLabel(view)} — ${fill(text.price, { n: view.healPrice ?? 0 })}`,
         () =>
           void this.confirmBuy(text.heal, view.healPrice ?? 0, view, () =>
             actions.buy?.('heal'),
@@ -564,7 +565,8 @@ export class HtmlRunScreens implements RunScreens {
         actions.rest?.('heal'),
       );
       heal.classList.add('run-screen__heal');
-      this.primary(heal);
+      // Przy pełnym zdrowiu lepszym wyborem jest ulepszenie, więc leczenie nie jest wyróżnione.
+      if (view.healAmount !== 0 || !view.offers?.length) this.primary(heal);
       const cards = this.group('run-screen__offers');
       for (const offer of view.offers ?? [])
         this.offer(
@@ -864,7 +866,7 @@ export class HtmlRunScreens implements RunScreens {
     if (offer.price !== undefined)
       this.detail(
         button,
-        `${offer.price} ${text.credits}`,
+        fill(text.price, { n: offer.price }),
         'price',
       ).dataset.disabledHint = copy.insufficient;
     return button;

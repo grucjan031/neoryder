@@ -46,6 +46,7 @@
   "padKeys": "{navigate} — wybierz węzeł. {confirm} — zatwierdź.",
   "hp": "Zdrowie",
   "credits": "Kredyty",
+  "price": "{n} kredytów",
   "layer": "Warstwa",
   "headshots": "Trafienia w głowę",
   "headshotData": "{n} (+{data} NOX)",

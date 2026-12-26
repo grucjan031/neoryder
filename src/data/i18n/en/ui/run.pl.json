@@ -46,6 +46,7 @@
   "padKeys": "{navigate} to select a node. Press {confirm} to confirm.",
   "hp": "Health",
   "credits": "Credits",
+  "price": "{n} credits",
   "layer": "Layer",
   "headshots": "Headshots",
   "headshotData": "{n} (+{data} NOX)",
