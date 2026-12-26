@@ -12,6 +12,7 @@ import type { TreeId } from '../core/metaTypes';
 import { Rng } from '../core/rng';
 import { talentIndex } from '../progression/talentSchema';
 import type { PerkId } from '../progression/talentSchema';
+import type { FxDensity } from './spells/fxDensity';
 import { floorMaterial, LOOK, shellMaterial } from './spells/spellMaterials';
 import { SpellRibbon } from './spells/spellRibbon';
 
@@ -151,7 +152,7 @@ export class PerkFxRenderer {
     wave.leftS = wave.lifeS = event.durationS ?? BURST_LIFE_S;
   }
 
-  advance(dt: number, eye?: Vector3): void {
+  advance(dt: number, eye?: Vector3, density?: FxDensity): void {
     if (!(dt >= 0)) return;
     this.timeS += dt;
     if (eye) this.eye.copy(eye);
@@ -182,7 +183,12 @@ export class PerkFxRenderer {
       const { uniforms } = wave.mesh.material;
       uniforms.uTime!.value = this.timeS;
       uniforms.uProgress!.value = progress;
-      uniforms.uOpacity!.value = (1 - progress) * 0.85;
+      const opacity = (1 - progress) * 0.85;
+      uniforms.uOpacity!.value =
+        density && this.bursts.includes(wave)
+          ? opacity *
+            density.sphere(wave.mesh.position, wave.mesh.scale.x, opacity)
+          : opacity;
       if (uniforms.uRadius) uniforms.uRadius.value = wave.radiusM;
     }
   }

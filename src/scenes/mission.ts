@@ -33,6 +33,7 @@ import { withoutAction } from '../allies/squadPresenter';
 import type { ShutdownHostile } from '../world/missionObjectives';
 import type { Collider } from '@dimforge/rapier3d-compat';
 import { directionInCone, type Vec3 } from '../core/math';
+import { pickPost } from '../world/arenaSpawns';
 import type { ResolvedLoadout } from '../progression/patches';
 import { Health } from '../combat/damage';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
@@ -444,6 +445,8 @@ class PionRoom extends MissionRoom {
       z: c.def.z + spawn.side * this.ctx.tuning.missions.pion.edgeOffsetM,
     };
   }
+  /** Szyb ma własną regułę upadku: powrót z obrażeniami. */
+  protected override recoverFall(): void {}
   override step(dt: number, input: InputSnapshot) {
     const p = this.player.getState(),
       t = this.ctx.tuning.missions.pion;
@@ -1444,6 +1447,7 @@ export class MissionScene implements Scene {
       checkpoint.yawDeg,
       this.snapshot.echoCharge,
     );
+    this.room.restorePerkCounters(this.snapshot.perkCounters);
     if (this.room instanceof FloodMissionRoom)
       this.room.restoreFlood(this.snapshot.floodElapsedS ?? 0);
     if (this.room instanceof UplinkMissionRoom) {
@@ -2094,7 +2098,9 @@ export class MissionScene implements Scene {
       this.snapshot.escort = this.escortRoom.escort.checkpoint();
     this.snapshot.objectives = { ...this.objectives() };
     this.snapshot.checkpointId = id;
-    this.snapshot.echoCharge = this.room?.exportState().echoCharge;
+    const exported = this.room?.exportState();
+    this.snapshot.echoCharge = exported?.echoCharge;
+    this.snapshot.perkCounters = exported?.perkCounters;
     this.snapshot.wipe = structuredClone(this.room?.objectiveModel()?.wipe);
     this.signal(`checkpoint:${id}`);
     if (this.countdown) this.snapshot.countdown = this.countdown.snapshot();
@@ -2194,6 +2200,12 @@ export class MissionScene implements Scene {
       droneIndex = 0;
     let patrolIndex = 0;
     const deployments = new Map<string, number>();
+    const taken = new Map<string, Set<Vec3>>();
+    const postsOf = (enemy: string) => {
+      let posts = taken.get(enemy);
+      if (!posts) taken.set(enemy, (posts = new Set()));
+      return posts;
+    };
     let turn = 0;
     // Muzyka i efekty walki słuchają globalnego wave_started. Patrol ma lokalny cykl fali.
     const waveBus = encounter.stealth ? new EventBus() : this.ctx.bus;
@@ -2217,6 +2229,7 @@ export class MissionScene implements Scene {
               (this.room instanceof ShutdownMissionRoom
                 ? this.room
                 : undefined));
+          const hidden = this.room!.spawnHidden();
           const groupId = encounter.stealth?.alarmGroup ?? encounter.id;
           const stations = encounter.stealth?.patrols?.filter(
             (p) => p.enemy === enemy,
@@ -2226,14 +2239,26 @@ export class MissionScene implements Scene {
           const station = encounter.stealth?.visibleCone
             ? stations?.[index % (stations.length || 1)]
             : stations?.[0];
-          const deployment = positions?.[index % positions.length];
           const mounted = encounter.mounted?.includes(enemy) ?? false;
+          // Zamontowane wieżyczki stoją tam od początku misji; pozostali wybierają stanowisko poza kadrem.
+          const deployment =
+            positions &&
+            (mounted
+              ? positions[index % positions.length]
+              : pickPost(positions, index, postsOf(enemy), hidden));
+          const assaultPoint = assaultPoints[marked % assaultPoints.length]!;
           const spawn =
             deployment ??
             (station
               ? station.points[0]!
               : assault
-                ? assaultPoints[marked % assaultPoints.length]!
+                ? hidden({
+                    x: assaultPoint.x,
+                    y: assaultPoint.y ?? position.y,
+                    z: assaultPoint.z,
+                  })
+                  ? assaultPoint
+                  : position
                 : position);
           const id = this.room!.spawnEncounterEnemy(
             enemy,
@@ -2361,7 +2386,7 @@ export class MissionScene implements Scene {
               y: encounter.spawnHeightM ?? y ?? 0,
               z,
             })),
-            minM,
+            Math.max(minM, this.ctx.tuning.missions.spawnMinM),
             rng,
           ),
         // Boss oraz obsadzone stanowiska patrolu mają stałą liczebność.
@@ -2469,6 +2494,7 @@ export class MissionScene implements Scene {
       point.yawDeg,
       this.snapshot.echoCharge,
     );
+    this.room!.restorePerkCounters(this.snapshot.perkCounters);
     if (this.room instanceof CiszaRoom) this.room.restore();
     if (this.room instanceof PionRoom)
       this.room.restore(point.position, this.objectives());
@@ -2530,6 +2556,7 @@ export class MissionScene implements Scene {
       else if (this.countdown.config.onExpiry) {
         this.snapshot.checkpointId = this.countdown.config.onExpiry.resetTo;
         delete this.snapshot.echoCharge;
+        delete this.snapshot.perkCounters;
         for (const id of this.level.objectiveOrder)
           this.snapshot.objectives[id] = 'pending';
         this.snapshot.countdown = undefined;

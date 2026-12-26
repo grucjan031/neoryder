@@ -60,12 +60,19 @@
   outline-offset: -3px;
 }
 
-/* Scena dostaje fokus razem z myszą; obwódka biegłaby dookoła całego obrazu gry. */
-:root #app > canvas:focus-visible {
-  outline: none;
-}
-
 /* Karty o ściętych rogach przycinają obwódkę po zewnętrznej stronie. */
 :root .ui-interactive:focus-visible {
   box-shadow: inset 0 0 0 3px #ffc778 !important;
+}
+
+/* Na bursztynowym przycisku głównym bursztynowa obwódka znika, więc dostaje ciemny pierścień w środku. */
+:root .ui-button--primary.ui-interactive:focus-visible {
+  box-shadow:
+    inset 0 0 0 3px #ffc778,
+    inset 0 0 0 6px var(--c-accent-ink) !important;
+}
+
+/* Płótno gry trzyma fokus przez całą walkę: obwódka na nim to ramka na cały ekran, nie wskazówka. */
+:root canvas[tabindex]:is(:focus, :focus-visible) {
+  outline: none !important;
 }

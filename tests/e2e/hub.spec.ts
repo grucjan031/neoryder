@@ -36,14 +36,17 @@ const openHub = async (page: Page, extra = '') => {
   await waitSimSteps(page, 5);
 };
 
-test('rozmowę w Kuźni po Bracie zastępuje rozmowa o Archiwum', async ({
-  page,
-}) => {
-  await openHub(page);
-  for (const [missions, id] of [
-    ['m09-brat', 'druzyna_m09'],
-    ['m09-brat m10-archiwum', 'druzyna_m10'],
-  ] as const) {
+// Dwa osobne testy: każdy wczytuje kryjówkę dwa razy, razem nie mieściły się pewnie w limicie czasu.
+for (const [missions, id, title] of [
+  ['m09-brat', 'druzyna_m09', 'po Bracie drużyna rozmawia w Kuźni o tej misji'],
+  [
+    'm09-brat m10-archiwum',
+    'druzyna_m10',
+    'rozmowę w Kuźni po Bracie zastępuje rozmowa o Archiwum',
+  ],
+] as const)
+  test(title, async ({ page }) => {
+    await openHub(page);
     await command(page, 'hub campaign ' + missions);
     await page.waitForURL(
       (url) =>
@@ -65,9 +68,11 @@ test('rozmowę w Kuźni po Bracie zastępuje rozmowa o Archiwum', async ({
       id,
       { timeout: LOAD_TIMEOUT },
     );
-  }
-  expect(await command(page, 'hub chatter druzyna_m09')).toContain('Użycie');
-});
+    if (id === 'druzyna_m10')
+      expect(await command(page, 'hub chatter druzyna_m09')).toContain(
+        'Użycie',
+      );
+  });
 
 test('hub: świeży zapis prowadzi do Tablicy misji i chowa przewodnik przy nakładkach', async ({
   page,

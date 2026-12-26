@@ -254,6 +254,8 @@ export const tuning = {
   missions: {
     /** Najdłuższe czekanie na radio przed podsumowaniem misji (`waitForExitRadio`). */
     exitRadioMaxWaitS: 12,
+    /** Wróg misji nie pojawia się bliżej gracza (m), nawet poza kadrem; fala może podać większą odległość. */
+    spawnMinM: 8,
     cisza: {
       exitRadioMaxWaitS: 60,
       consoleHeightM: 1,
@@ -1445,6 +1447,17 @@ export const tuning = {
     dashStaminaCost: 30,
     doubleJumpStaminaCost: 25,
     sprintMinStamina: 15,
+    /** Powrót gracza, który spadł pod mapę: głębokość, próbkowanie i pamięć miejsc (`src/world/footing.ts`). */
+    footing: {
+      voidM: 4,
+      checkS: 0.25,
+      apartM: 1,
+      toleranceM: 0.15,
+      remembered: 40,
+      /** Drugi upadek w tym czasie po powrocie cofa o `stepBack` miejsc. */
+      againS: 5,
+      stepBack: 8,
+    },
     /** Pomija mikrokorekty kontaktu Rapiera przy rozliczaniu sprintu (metry/krok). */
     sprintMovementEpsilonM: 0.001,
     walkSpeed: 7,
@@ -2707,6 +2720,12 @@ export const tuning = {
     lightningHandForwardM: 0.4,
     lightningNearTaperM: 2,
     lightningNearMinScale: 0.2,
+    /**
+     * Zagęszczenie efektów spelli i perków: suma pokrycia ekranu powłokami (1 = cały ekran przy pełnym
+     * kryciu), powyżej której wszystkie bledną, oraz krycie powłoki, w której środku stoi gracz.
+     */
+    spellScreenBudget: 0.35,
+    spellInsideOpacity: 0.1,
     explosionDurationS: 0.3,
     explosionOpacity: 0.4,
     explosionFlashS: 0.1,
@@ -2744,6 +2763,12 @@ export const tuning = {
     worldChipSize: 0.065,
     worldChipLifetimeS: 0.9,
     debrisSize: 0.18,
+    /**
+     * Największy odłamek na ekranie (promień do odległości od oka): bryła lecąca prosto w gracza
+     * maleje, zamiast zasłonić widok. Błysk rozpadu bliższy niż killFlashNearM blednie z tego samego powodu.
+     */
+    debrisMaxAngle: 0.12,
+    killFlashNearM: 3,
     /** Odłamki drona: mniejsze i rozpryśnięte ze środka bryły (mnożniki względem humanoida). */
     droneDebrisCountMult: 0.5,
     droneDebrisSizeMult: 0.55,
@@ -3645,6 +3670,8 @@ export const tuning = {
   /** Sojusznicy (docs/systems/allies.md). Liczby postaci (zdrowie, zasięgi, broń) są w `src/data/allies`. */
   allies: {
     maxSquad: 4,
+    /** Najjaśniejszy punkt stroju: światła lamp dochodzą do tej granicy miękko, więc jasna kurtka zachowuje cienie. */
+    clothMaxLight: 0.62,
     /** Ilu członków drużyny gracz bierze do runu, areny i trybów (kryjówka). */
     maxPicked: 2,
     /** Drużyna w runie i na arenie: +25% liczby wrogów w falach na każdego sojusznika. */

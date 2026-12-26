@@ -41272,8 +41272,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -14,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41281,8 +41281,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -10,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41290,8 +41290,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -6,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41299,8 +41299,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -2,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41308,8 +41308,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 2,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41317,8 +41317,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 6,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41326,8 +41326,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 10,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41335,8 +41335,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 14,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41344,8 +41344,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -28,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41353,8 +41353,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -24,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41362,8 +41362,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -20,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41371,8 +41371,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 18,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41380,8 +41380,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 22,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41389,16 +41389,16 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 26,
-        "y": 0,
-        "z": -18
+        "y": 0.003,
+        "z": -18.003
       },
       "yaw": 0
     },
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 0,
+        "x": -30.003,
+        "y": 0.003,
         "z": -16
       },
       "yaw": 1.5707963267948966
@@ -41406,8 +41406,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 0,
+        "x": -30.003,
+        "y": 0.003,
         "z": -12
       },
       "yaw": 1.5707963267948966
@@ -41415,8 +41415,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 0,
+        "x": -30.003,
+        "y": 0.003,
         "z": -8
       },
       "yaw": 1.5707963267948966
@@ -41424,8 +41424,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 0,
+        "x": -30.003,
+        "y": 0.003,
         "z": -4
       },
       "yaw": 1.5707963267948966
@@ -41433,8 +41433,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 0,
+        "x": -30.003,
+        "y": 0.003,
         "z": 0
       },
       "yaw": 1.5707963267948966
@@ -41442,8 +41442,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 30,
-        "y": 0,
+        "x": 30.003,
+        "y": 0.003,
         "z": -16
       },
       "yaw": -1.5707963267948966
@@ -41451,8 +41451,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 30,
-        "y": 0,
+        "x": 30.003,
+        "y": 0.003,
         "z": -12
       },
       "yaw": -1.5707963267948966
@@ -41460,8 +41460,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 30,
-        "y": 0,
+        "x": 30.003,
+        "y": 0.003,
         "z": -8
       },
       "yaw": -1.5707963267948966
@@ -41469,8 +41469,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 30,
-        "y": 0,
+        "x": 30.003,
+        "y": 0.003,
         "z": -4
       },
       "yaw": -1.5707963267948966
@@ -41478,8 +41478,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 30,
-        "y": 0,
+        "x": 30.003,
+        "y": 0.003,
         "z": 0
       },
       "yaw": -1.5707963267948966
@@ -41487,8 +41487,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -8.6,
-        "y": 0,
+        "x": -8.603,
+        "y": 0.003,
         "z": 18
       },
       "yaw": 1.5707963267948966
@@ -41496,8 +41496,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -8.6,
-        "y": 0,
+        "x": -8.603,
+        "y": 0.003,
         "z": 22
       },
       "yaw": 1.5707963267948966
@@ -41505,8 +41505,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -5,
-        "y": 0,
+        "x": -4.997,
+        "y": 0.003,
         "z": 18
       },
       "yaw": -1.5707963267948966
@@ -41514,8 +41514,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -5,
-        "y": 0,
+        "x": -4.997,
+        "y": 0.003,
         "z": 22
       },
       "yaw": -1.5707963267948966
@@ -41523,8 +41523,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 5,
-        "y": 0,
+        "x": 4.997,
+        "y": 0.003,
         "z": 18
       },
       "yaw": 1.5707963267948966
@@ -41532,8 +41532,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 5,
-        "y": 0,
+        "x": 4.997,
+        "y": 0.003,
         "z": 22
       },
       "yaw": 1.5707963267948966
@@ -41541,8 +41541,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 8.6,
-        "y": 0,
+        "x": 8.603,
+        "y": 0.003,
         "z": 18
       },
       "yaw": -1.5707963267948966
@@ -41550,8 +41550,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 8.6,
-        "y": 0,
+        "x": 8.603,
+        "y": 0.003,
         "z": 22
       },
       "yaw": -1.5707963267948966
@@ -41659,8 +41659,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -14,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41668,8 +41668,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -10,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41677,8 +41677,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -6,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41686,8 +41686,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -2,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41695,8 +41695,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 2,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41704,8 +41704,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 6,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41713,8 +41713,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 10,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
@@ -41722,16 +41722,16 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 14,
-        "y": 4.8,
-        "z": 4
+        "y": 4.803,
+        "z": 4.003
       },
       "yaw": 3.141592653589793
     },
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -16,
-        "y": 4.8,
+        "x": -16.003,
+        "y": 4.803,
         "z": -15.8
       },
       "yaw": 1.5707963267948966
@@ -41739,8 +41739,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -16,
-        "y": 4.8,
+        "x": -16.003,
+        "y": 4.803,
         "z": -11.8
       },
       "yaw": 1.5707963267948966
@@ -41748,8 +41748,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -16,
-        "y": 4.8,
+        "x": -16.003,
+        "y": 4.803,
         "z": -7.800000000000001
       },
       "yaw": 1.5707963267948966
@@ -41757,8 +41757,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -16,
-        "y": 4.8,
+        "x": -16.003,
+        "y": 4.803,
         "z": -3.8000000000000007
       },
       "yaw": 1.5707963267948966
@@ -41766,8 +41766,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -16,
-        "y": 4.8,
+        "x": -16.003,
+        "y": 4.803,
         "z": 0.1999999999999993
       },
       "yaw": 1.5707963267948966
@@ -41775,8 +41775,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 16,
-        "y": 4.8,
+        "x": 16.003,
+        "y": 4.803,
         "z": -15.8
       },
       "yaw": -1.5707963267948966
@@ -41784,8 +41784,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 16,
-        "y": 4.8,
+        "x": 16.003,
+        "y": 4.803,
         "z": -11.8
       },
       "yaw": -1.5707963267948966
@@ -41793,8 +41793,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 16,
-        "y": 4.8,
+        "x": 16.003,
+        "y": 4.803,
         "z": -7.800000000000001
       },
       "yaw": -1.5707963267948966
@@ -41802,8 +41802,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 16,
-        "y": 4.8,
+        "x": 16.003,
+        "y": 4.803,
         "z": -3.8000000000000007
       },
       "yaw": -1.5707963267948966
@@ -41811,8 +41811,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 16,
-        "y": 4.8,
+        "x": 16.003,
+        "y": 4.803,
         "z": 0.1999999999999993
       },
       "yaw": -1.5707963267948966
@@ -41821,8 +41821,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -10,
-        "y": 4.8,
-        "z": -18
+        "y": 4.803,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41830,8 +41830,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -6,
-        "y": 4.8,
-        "z": -18
+        "y": 4.803,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41839,8 +41839,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 4,
-        "y": 4.8,
-        "z": -18
+        "y": 4.803,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41848,8 +41848,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 8,
-        "y": 4.8,
-        "z": -18
+        "y": 4.803,
+        "z": -18.003
       },
       "yaw": 0
     },
@@ -41884,8 +41884,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -28,
-        "y": 4.8,
-        "z": -18.2
+        "y": 4.803,
+        "z": -18.197
       },
       "yaw": 3.141592653589793
     },
@@ -41893,8 +41893,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -24,
-        "y": 4.8,
-        "z": -18.2
+        "y": 4.803,
+        "z": -18.197
       },
       "yaw": 3.141592653589793
     },
@@ -41902,8 +41902,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -20,
-        "y": 4.8,
-        "z": -18.2
+        "y": 4.803,
+        "z": -18.197
       },
       "yaw": 3.141592653589793
     },
@@ -41911,8 +41911,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 18,
-        "y": 4.8,
-        "z": -18.2
+        "y": 4.803,
+        "z": -18.197
       },
       "yaw": 3.141592653589793
     },
@@ -41920,8 +41920,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 22,
-        "y": 4.8,
-        "z": -18.2
+        "y": 4.803,
+        "z": -18.197
       },
       "yaw": 3.141592653589793
     },
@@ -41929,16 +41929,16 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 26,
-        "y": 4.8,
-        "z": -18.2
+        "y": 4.803,
+        "z": -18.197
       },
       "yaw": 3.141592653589793
     },
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 4.8,
+        "x": -30.003,
+        "y": 4.803,
         "z": -28
       },
       "yaw": 1.5707963267948966
@@ -41946,8 +41946,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 4.8,
+        "x": -30.003,
+        "y": 4.803,
         "z": -24
       },
       "yaw": 1.5707963267948966
@@ -41955,8 +41955,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -30,
-        "y": 4.8,
+        "x": -30.003,
+        "y": 4.803,
         "z": -20
       },
       "yaw": 1.5707963267948966
@@ -42028,8 +42028,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -22,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42037,8 +42037,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -18,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42046,8 +42046,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -14,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42055,8 +42055,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -10,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42064,8 +42064,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -6,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42073,8 +42073,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": -2,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42082,8 +42082,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 2,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42091,8 +42091,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 6,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42100,8 +42100,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 10,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42109,8 +42109,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 14,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42118,8 +42118,8 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 18,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
@@ -42127,16 +42127,16 @@
       "model": "res_forest_glass_facade",
       "position": {
         "x": 22,
-        "y": 4.8,
-        "z": -42
+        "y": 4.803,
+        "z": -42.003
       },
       "yaw": 0
     },
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -24,
-        "y": 4.8,
+        "x": -24.003,
+        "y": 4.803,
         "z": -40
       },
       "yaw": 1.5707963267948966
@@ -42144,8 +42144,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -24,
-        "y": 4.8,
+        "x": -24.003,
+        "y": 4.803,
         "z": -36
       },
       "yaw": 1.5707963267948966
@@ -42153,8 +42153,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": -24,
-        "y": 4.8,
+        "x": -24.003,
+        "y": 4.803,
         "z": -32
       },
       "yaw": 1.5707963267948966
@@ -42162,8 +42162,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 24,
-        "y": 4.8,
+        "x": 24.003,
+        "y": 4.803,
         "z": -40
       },
       "yaw": -1.5707963267948966
@@ -42171,8 +42171,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 24,
-        "y": 4.8,
+        "x": 24.003,
+        "y": 4.803,
         "z": -36
       },
       "yaw": -1.5707963267948966
@@ -42180,8 +42180,8 @@
     {
       "model": "res_forest_glass_facade",
       "position": {
-        "x": 24,
-        "y": 4.8,
+        "x": 24.003,
+        "y": 4.803,
         "z": -32
       },
       "yaw": -1.5707963267948966

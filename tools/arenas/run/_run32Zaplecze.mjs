@@ -300,12 +300,12 @@ function liner(k, m) {
     gap: 0.1,
     frame: HONEY,
   });
-  m.sign('liner', 'e', -2.4, 2.7, 'run32_sign_7', 1.5, 0.56, '#ffffff', 0.3);
+  m.sign('liner', 'e', -2.4, 2.7, 'run32_sign_r', 1.6, 0.6, '#ffffff', 0.3);
   voice(k, m, 'liner', 's', -25, 2.6, 0.8);
-  lamp(k, 'liner', -24, 0.6, 0, COOL, 22, 9);
-  lamp(k, 'liner', -21, -5.8, 0, COOL, 20, 8.5);
-  lit(k, 'liner', -24.4, 1.9, -3.2, COLOR.violet, 26, 8, { priority: 4 });
-  lit(k, 'liner', -26, 2, 1.4, COLOR.violet, 14, 6);
+  lamp(k, 'liner', -24, 0.6, 0, WARM, 14, 9);
+  lamp(k, 'liner', -21, -5.8, 0, COOL, 10, 8.5);
+  lit(k, 'liner', -24.4, 1.5, -3.2, COLOR.violet, 13, 7.5, { priority: 4 });
+  lit(k, 'liner', -26, 1.6, 1.4, COLOR.violet, 8, 6);
 }
 
 /* ───────────── media ───────────── */
@@ -562,6 +562,48 @@ function yard(k, m) {
   m.put('run32_barrier', 21.6, -21.6, Q);
   m.put('run32_barrier', 21.6, -23.8, Q);
   m.put('run32_toolbox', 3.6, -21, 0);
+  // Nawierzchnia: łaty po naprawach, przejście do wyjścia, ponumerowane pola załadunku, plamy światła lamp.
+  for (const [x, yaw, w, h] of [
+    [-24.6, 0, 9, 4.5],
+    [-9.4, PI, 9, 4.5],
+    [1.6, 0, 9, 4.5],
+    [21.4, PI, 8, 4.4],
+  ])
+    k.decal('run32_laty', x, 0.009, -23.8, w, h, yaw, 'floor', 0.9);
+  k.decal('run32_piesi', EXIT_X, 0.013, -23.8, 4.6, 2.3, Q, 'floor', 0.85);
+  for (const [i, x] of [5, 8.9, 12.8].entries())
+    k.decals.push({
+      texture: 'run32_doki',
+      textureBand: [i / 3, (i + 1) / 3],
+      surface: 'floor',
+      position: vec(x, 0.013, -24.2),
+      yaw: PI,
+      size: { w: 3.2, h: 2.4 },
+      opacity: 0.85,
+    });
+  for (const [x, z] of [
+    [-26.8, -26],
+    [-6.4, -26],
+    [8.8, -26],
+    [17.6, -26],
+    [-18, -22.2],
+    [2, -22.4],
+  ])
+    k.decals.push({
+      texture: 'light_pool',
+      surface: 'floor',
+      position: vec(x, 0.02, z),
+      yaw: 0,
+      size: { w: 6.4, h: 4 },
+      tint: WARM,
+      opacity: 0.2,
+      grounded: true,
+    });
+  for (const [x, z] of [
+    [-11.8, -22.4],
+    [12.6, -25.6],
+  ])
+    k.fx('steam', x, 0.05, z, 0.5);
   // Asfalt: ślady opon, plamy oleju, pęknięcia i pola palet.
   for (const [texture, x, z, w, h, yaw = 0, opacity = 0.7] of [
     ['tire_marks', -10.8, -24.8, 7, 1.8, 0.08, 0.6],

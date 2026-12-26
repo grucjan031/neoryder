@@ -1,7 +1,7 @@
 {
   "powers": {
     "barrier": "Kopuła o promieniu 2,4 m gasi wrogie pociski przez 3,5 s, a Ty strzelasz z niej swobodnie. Koszt: 30 energii. Odnowienie: 11 s.",
-    "chain": "50 obrażeń, zasięg 14 m; 3 przeskoki do 5 m, każdy −45% obrażeń. Przeciążenie: 4 s. Koszt: 10 energii. Odnowienie: 0,7 s.",
+    "chain": "60 obrażeń, zasięg 14 m; 3 przeskoki do 5 m, każdy −70% obrażeń. Przeciążenie: 4 s. Koszt: 10 energii. Odnowienie: 0,7 s.",
     "focus": "Świat działa z 30% prędkości przez maks. 3 s. Koszt: 20 energii +15/s. Odnowienie: 4 s.",
     "grab": "Chwyt do 12 m i 100 kg przez maks. 5 s; rzut zadaje 35 obrażeń przy zderzeniu. Koszt: 20 energii +12/s. Odnowienie: 1,5 s.",
     "push": "Odpycha w stożku 70° do 7 m: 35 obrażeń, +30 za zderzenie ze ścianą. Koszt: 10 energii. Odnowienie: 0,6 s.",
