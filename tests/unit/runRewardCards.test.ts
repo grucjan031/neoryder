@@ -358,3 +358,12 @@ describe('wersja zapisu', () => {
     expect(SAVE_VERSION).toBe(13);
   });
 });
+
+it('na najwyższym poziomie wybór nie zawiera bezużytecznych kart doświadczenia', () => {
+  const roll = (extra: Partial<RewardRollState>) =>
+    rollRunRewardCards(state(everything, extra), new Rng('max')).map(
+      (card) => card.kind,
+    );
+  expect(roll({})).toEqual(['xp', 'data', 'xp']);
+  expect(roll({ maxLevel: true })).toEqual(['data']);
+});

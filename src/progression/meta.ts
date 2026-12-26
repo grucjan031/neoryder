@@ -639,6 +639,7 @@ export class MetaManager {
         unlocks: s.unlocks,
         outcome: 'victory',
         rewardMult: level?.rewardMult ?? 1,
+        maxLevel: this.xpProgress.xpForNext === null,
         legend: {
           fragments: s.legendFragments ?? {},
           pity: s.legendPity ?? 0,
@@ -801,6 +802,7 @@ export class MetaManager {
           unlocks: s.unlocks,
           outcome: summary.outcome,
           rewardMult: entry.rewardMult,
+          maxLevel: this.xpProgress.xpForNext === null,
           legend: {
             fragments: s.legendFragments ?? {},
             pity: s.legendPity ?? 0,

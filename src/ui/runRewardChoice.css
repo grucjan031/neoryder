@@ -37,6 +37,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-4);
 }
+.reward-choice__grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 22rem);
+  justify-content: center;
+}
 .reward-choice__status {
   min-height: 1.5em;
   margin: 0;

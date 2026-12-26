@@ -42,6 +42,8 @@ export interface RewardRollState {
   outcome: 'victory' | 'death';
   /** `rewardMult` poziomu zagrożenia runu (jak w `computeRunRewards`). */
   rewardMult: number;
+  /** Najwyższy poziom postaci: karty doświadczenia nic by nie dały, więc nie wchodzą do wyboru. */
+  maxLevel?: boolean;
   /**
    * Stan Klasera: zebrane fragmenty i licznik litości. Brak pola = bez fragmentów w losowaniu.
    * `force` (debug) wymusza kartę fragmentu.
@@ -159,12 +161,15 @@ export function rollRunRewardCards(
     }
   }
   const mult = state.outcome === 'death' ? config.deathStockMult : 1;
+  const stock = state.maxLevel
+    ? config.stock.filter((entry) => entry.kind !== 'xp')
+    : config.stock;
   for (
     let index = 0;
-    cards.length < config.cardCount && index < config.cardCount;
+    cards.length < config.cardCount && index < stock.length;
     index += 1
   ) {
-    const entry = config.stock[index % config.stock.length]!;
+    const entry = stock[index]!;
     cards.push({
       id: `${entry.kind}:stock${index}`,
       kind: entry.kind,
