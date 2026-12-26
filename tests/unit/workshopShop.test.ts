@@ -543,15 +543,15 @@ describe('stan sklepu', () => {
       ),
     ).toMatchObject({ trend: 'better' });
     expect(line('pulseCell', 'damage')).toMatchObject({
-      before: '20',
-      after: '28',
+      before: '26',
+      after: '36,4',
       trend: 'better',
     });
     expect(line('pulseCell', 'fireRate')).toMatchObject({ trend: 'worse' });
     expect(line('pulseCell', 'heatPerShot')).toMatchObject({ trend: 'worse' });
     expect(line('extendedCell', 'shots')).toMatchObject({
-      before: '8',
-      after: '10',
+      before: '12',
+      after: '15',
       trend: 'better',
     });
     expect(line('extendedCell', 'heatCapacity')).toMatchObject({
@@ -599,7 +599,7 @@ describe('stan sklepu', () => {
     const pistol = shopCard(manager, 'weapon:pistol')!;
     expect(pistol.baseline).toBe('Blaster');
     expect(pistol.lines.find((entry) => entry.key === 'damage')).toMatchObject({
-      before: '20',
+      before: '26',
       after: '32',
       trend: 'better',
     });

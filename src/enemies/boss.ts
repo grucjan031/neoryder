@@ -444,6 +444,8 @@ export class Boss implements Enemy {
   }
 
   private transition(state: EnemyState): void {
+    // Boss może zginąć w środku własnego kroku; reszta kroku go nie ożywia.
+    if (this.current.state === 'dead') return;
     this.current.state = state;
     this.current.stateTimeS = 0;
   }

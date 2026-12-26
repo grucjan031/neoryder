@@ -30,6 +30,7 @@ import { loadSector } from '../../src/world/sectorSchema';
 import {
   planWaves,
   threatLevelDef,
+  threatDirector,
   threatModifiers,
 } from '../../src/world/threat';
 import type { WavesDefinition } from '../../src/world/waves';
@@ -76,6 +77,29 @@ describe('Poziom zagrożenia: dane i modyfikatory', () => {
       ]);
     }
   });
+  it('boss dostaje własny mnożnik zdrowia, a obrażenia te same co reszta', () => {
+    for (const def of threatLevels.slice(1)) {
+      const [health, damage] = threatModifiers(def.level, true);
+      expect(health!.value).toBe(def.bossHealth ?? def.enemyHealth);
+      expect(health!.value).toBeGreaterThan(def.enemyHealth);
+      expect(damage!.value).toBe(def.enemyDamage);
+    }
+  });
+  it('presja grupy: tokeny pokoju i zazębianie fal rosną z poziomem', () => {
+    const base = { attackTokens: 3, shotTokens: 2, encircle: true };
+    expect(threatDirector(base, 0)).toEqual(base);
+    const top = threatLevelDef(threatLevels.length - 1);
+    expect(threatDirector(base, top.level)).toEqual({
+      ...base,
+      attackTokens: 3 + top.attackTokens,
+      shotTokens: 2 + top.shotTokens,
+    });
+    const overlap = (level: number) =>
+      planWaves(room, sector, node('combat', 4), new Rng('seed'), level)
+        .overlapAlive ?? 0;
+    expect(overlap(top.level)).toBe(overlap(0) + top.overlapAlive);
+    expect(top.overlapAlive).toBeGreaterThan(0);
+  });
   it('mnożniki rosną monotonicznie z poziomem', () => {
     for (let i = 1; i < threatLevels.length; i++) {
       const a = threatLevels[i - 1]!;
@@ -83,6 +107,8 @@ describe('Poziom zagrożenia: dane i modyfikatory', () => {
       expect(b.budgetMult).toBeGreaterThanOrEqual(a.budgetMult);
       expect(b.enemyHealth).toBeGreaterThanOrEqual(a.enemyHealth);
       expect(b.enemyDamage).toBeGreaterThanOrEqual(a.enemyDamage);
+      for (const key of ['overlapAlive', 'attackTokens', 'shotTokens'] as const)
+        expect(b[key]).toBeGreaterThanOrEqual(a[key]);
     }
   });
 });
@@ -285,7 +311,7 @@ describe('Poziom zagrożenia: pokój (RoomScene)', () => {
     cleanup.push(() => scene.dispose());
     scene.step(SIM_DT, idle);
     expect(scene.query('boss')).toMatchObject({
-      hp: expect.closeTo(900 * (1 + threatLevelDef(3).enemyHealth), 5),
+      hp: expect.closeTo(900 * (1 + threatModifiers(3, true)[0]!.value), 5),
     });
   });
 });

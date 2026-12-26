@@ -174,6 +174,17 @@ const combat = new Set(
   ),
 );
 const COARSE_BUDGETS = [12, 24];
+/** Modele Kryjówki, przy których zgrubne pudełka zatrzymywały kule nawet metr od łuku albo stopni. */
+const hubPrecise = new Set([
+  'dol_armor',
+  'dol_mapwall',
+  'dol_press',
+  'dol_relief',
+  'dol_stairs',
+  'dol_tent_a',
+  'dol_tent_b',
+  'dol_vault',
+]);
 
 function bake(model) {
   const tri = glbTriangles(model);
@@ -185,7 +196,7 @@ function bake(model) {
     max[i % 3] = Math.max(max[i % 3], tri[i]);
   }
   const mesh = trimeshWorld(tri);
-  const precise = combat.has(model);
+  const precise = combat.has(model) || hubPrecise.has(model);
   const budgets = precise ? BUDGETS : COARSE_BUDGETS;
   let best;
   // Kraty, siatki i skosy dostają drugie podejście z drobniejszą siatką wokseli.

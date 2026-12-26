@@ -239,7 +239,7 @@ function attackFrames(kind: string, gate: 'none' | 'open' | 'chorus') {
 }
 
 it.each([
-  ['assaulter', [25, 111, 197, 283, 369]],
+  ['assaulter', [31, 123, 215, 307, 399]],
   ['gunner', [31, 185, 339]],
   ['shielder', [25, 111, 197, 283, 369]],
   ['executor', [43, 147, 251, 355]],

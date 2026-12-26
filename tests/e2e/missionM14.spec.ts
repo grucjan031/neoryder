@@ -122,7 +122,9 @@ test('Palacz — zasadzka, przejęcie rozkazu i nagrody na Kamiennej', async ({
   expect(after.data - before.data).toBe(
     195 +
       progression.rewards.dataVictory +
-      (after.stats.kills - before.stats.kills) *
-        progression.rewards.dataPerKill,
+      Math.round(
+        (after.stats.kills - before.stats.kills) *
+          progression.rewards.dataPerKill,
+      ),
   );
 });

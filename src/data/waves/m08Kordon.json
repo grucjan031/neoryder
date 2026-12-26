@@ -14,9 +14,22 @@
     {
       "spawnIntervalS": 0.6,
       "groups": [
-        { "enemy": "poisoner", "count": 1 },
-        { "enemy": "gunner", "count": 1 },
-        { "enemy": "shielder", "count": 1 }
+        {
+          "enemy": "poisoner",
+          "count": 1
+        },
+        {
+          "enemy": "gunner",
+          "count": 1
+        },
+        {
+          "enemy": "shielder",
+          "count": 1
+        },
+        {
+          "enemy": "rozstrojony",
+          "count": 1
+        }
       ]
     }
   ]

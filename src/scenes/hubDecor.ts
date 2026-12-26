@@ -57,8 +57,10 @@ const posterTextures = new Map<string, Texture>();
  * 20 m zamiast 10 m: hala 815 → 656 wywołań rysowania, kosztem ok. +9–26% trójkątów (docs/systems/render.md).
  */
 export const HUB_BATCH_CELL_M = 20;
-/** Podział siatek w pomieszczeniu dłuższym niż komórka hali. */
-export const LONG_ROOM_BATCH = { cellSize: 8, triangleBudget: 3000 };
+/** Od tej długości (m) pomieszczenie dzieli się na części, żeby nie rysować tego, co za plecami. */
+export const LONG_ROOM_M = 22;
+/** Podział siatek w długim pomieszczeniu: części po mniej więcej tyle trójkątów na materiał. */
+export const LONG_ROOM_BATCH = { cellSize: 8, triangleBudget: 8000 };
 
 /**
  * Kosmetyczna oprawa kryjówki spoza `dressingSchema`: okładziny ścian, ekrany

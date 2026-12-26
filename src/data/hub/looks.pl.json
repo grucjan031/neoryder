@@ -996,6 +996,15 @@
       ]
     },
     {
+      "id": "look_bulbs",
+      "name": "Mural z lampionami",
+      "lines": [
+        "Setka rąk i setka światełek, malowane wałkiem do ścian. Podpis: „każdy wkręca jedną”.",
+        "Pod sklepieniem wiszą te prawdziwe. Kto zostaje w Kamiennej, dostaje żarówkę i drabinę. Zdejmować nie wolno, nawet przepalonych.",
+        "Jedna w kącie mruga. Podobno czyjaś, kto obiecał wrócić i jest w drodze."
+      ]
+    },
+    {
       "id": "look_triage",
       "name": "Kolejność przyjęć",
       "lines": [

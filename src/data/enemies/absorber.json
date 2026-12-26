@@ -13,6 +13,13 @@
   "recoveryS": 0.7,
   "cooldownS": 1.2,
   "damage": 12,
+  "lunge": {
+    "rangeM": 3.0,
+    "speedMS": 9,
+    "approachScale": 0.7,
+    "trackDegS": 240,
+    "lockS": 0.12
+  },
   "knockbackResist": 0.2,
   "stunOnHeavyS": 0.6,
   "repathJitter": 0.15,

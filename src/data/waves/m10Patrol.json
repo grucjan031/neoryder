@@ -14,8 +14,18 @@
     {
       "spawnIntervalS": 0.5,
       "groups": [
-        { "enemy": "carapace", "count": 1 },
-        { "enemy": "sniper", "count": 2 }
+        {
+          "enemy": "carapace",
+          "count": 1
+        },
+        {
+          "enemy": "sniper",
+          "count": 2
+        },
+        {
+          "enemy": "helixGuard",
+          "count": 1
+        }
       ]
     }
   ]

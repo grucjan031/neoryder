@@ -70,7 +70,11 @@ export class WheelDrive {
   private retreatS = 0;
   private roamS = 0;
   private barredS = 0;
+  /** Zostało tyle sekund powolnej wspinaczki na próg wyższy od koła. */
+  private climbS = 0;
+  private climbed = false;
   private steepS = 0;
+  private slipS = 0;
   private crowdS = 0;
   private jamS = 0;
   private contactS = 0;
@@ -140,6 +144,7 @@ export class WheelDrive {
       'retreatS',
       'roamS',
       'barredS',
+      'climbS',
       'backOffS',
       'detourS',
     ] as const)
@@ -176,10 +181,13 @@ export class WheelDrive {
       (to.z - from.z) * Math.cos(this.yaw);
     // Przed ścianą koła nie mielą na pełnych obrotach: zostaje najwyżej prędkość pełzania.
     // Na schodach zostaje pęd, bo pełzając, podwozie zsuwa się z krawędzi stopnia.
-    if (
+    // Pojedynczy krok zatrzymany na spoinie klocków podłogi to nie ściana: poślizg musi potrwać.
+    this.slipS =
       !this.sloped &&
       Math.abs(along / dt) < Math.abs(this.velocity) * t.slipFrac
-    )
+        ? this.slipS + dt
+        : 0;
+    if (this.slipS >= t.slipS)
       this.velocity =
         Math.sign(this.velocity) *
         Math.min(Math.abs(this.velocity), t.crawlMps);
@@ -318,6 +326,8 @@ export class WheelDrive {
       } else {
         this.steepS = 0;
         if (terrain === 'slope') want *= t.slopeScale;
+        else if (this.climbS > 0)
+          want = Math.max(-t.crawlMps, Math.min(t.crawlMps, want));
       }
       const flow = this.traffic(from, course);
       // Zator z wrogiem, który też nie ustępuje: po chwili powoli przeciska się obok.
@@ -346,7 +356,10 @@ export class WheelDrive {
     return push;
   }
 
-  /** Droga dalej jest za stroma lub urywa się: zjedź z trasy i spróbuj później. */
+  /**
+   * Droga dalej jest za stroma lub urywa się. Na trasie nawigacji najpierw powoli wspina się na próg,
+   * na który wchodzą piesi; dopiero gdy i to zawiedzie, zjeżdża z trasy i próbuje później.
+   */
   private bar(from: Vec3, input: DriveInput): void {
     const t = this.ctx.tuning.enemies.wheels;
     this.steepS = 0;
@@ -356,6 +369,12 @@ export class WheelDrive {
     }
     this.barredS = t.barredS;
     this.post = null;
+    this.climbed = input.guided && !this.climbed;
+    if (this.climbed) {
+      this.climbS = t.climbS;
+      this.barredS = 0;
+      return;
+    }
     this.pickPost(from, input, {
       minM: this.cfg.relocateM[0],
       maxM: this.cfg.relocateM[1],
@@ -364,7 +383,7 @@ export class WheelDrive {
   }
 
   /**
-   * Teren przed kołami: próg wyższy niż `maxStepM`, urwisko lub bieg stromszy niż `maxSlopeDeg` zatrzymuje
+   * Teren przed kołami: próg wyższy niż `maxStepM` (na trasie po nieudanym podejściu: `stepHeight`), urwisko lub bieg stromszy niż `maxSlopeDeg` zatrzymuje
    * podwozie. Ściany zostawia kolizji ciała. Stojąc już na pochyłości, zawsze może z niej zjechać.
    */
   private terrain(
@@ -373,7 +392,9 @@ export class WheelDrive {
     leadM = 0,
   ): 'flat' | 'slope' | 'barred' {
     const t = this.ctx.tuning.enemies.wheels;
-    const { maxStepM, maxSlopeDeg } = this.cfg;
+    const { maxSlopeDeg } = this.cfg;
+    const stepM =
+      this.climbS > 0 ? this.ctx.tuning.enemies.stepHeight : this.cfg.maxStepM;
     const sloped = this.sloped;
     const drop = sloped ? t.slopeDropM : t.wallM;
     const heights: number[] = [];
@@ -386,8 +407,7 @@ export class WheelDrive {
         if (i <= 2) return 'barred';
         break;
       }
-      if (i === 1 && !sloped && Math.abs(h) > maxStepM + t.stepSlackM)
-        return 'barred';
+      if (i === 1 && !sloped && h > stepM + t.stepSlackM) return 'barred';
       heights.push(h);
       last = h;
     }

@@ -56,6 +56,7 @@ interface EventFacts {
     | GameEvents['hub_prop_used']['kind']
     | GameEvents['hub_night_train']['kind']
     | GameEvents['hub_ferry']['kind']
+    | GameEvents['hub_drill']['kind']
     | GameEvents['hub_toy']['kind']
     | GameEvents['enemy_drive']['cue'];
   channel?: GameEvents['radio_line']['channel'];
@@ -458,6 +459,8 @@ export class AudioSystem {
         return p as GameEvents['hub_night_train'];
       case 'hub_ferry':
         return p as GameEvents['hub_ferry'];
+      case 'hub_drill':
+        return p as GameEvents['hub_drill'];
       case 'hub_concert':
         return p as GameEvents['hub_concert'];
       case 'hub_favor':

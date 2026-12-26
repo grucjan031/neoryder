@@ -1,4 +1,5 @@
 import type { Vec3 } from '../core/math';
+import { tuning } from '../core/tuning';
 import type { SimGraph } from '../wasm/neoryder-sim/neoryder_sim';
 
 let NativeGraph: typeof SimGraph | undefined;
@@ -27,6 +28,8 @@ export interface RouteGraph {
   offsets: Uint32Array;
   edges: Uint32Array;
   locate(p: Vec3): number | undefined;
+  /** Komórka pod latającym na wysokości `p`, z której da się dojść do `goal`; meble się nie liczą. */
+  below(p: Vec3, goal: number): number | undefined;
   // Prefix of the canonical descending path, excluding the origin.
   prefix(origin: number, goal: number, depth: number): number[];
   steer(
@@ -43,7 +46,14 @@ export interface MovingAgent {
   moveGoal?: Vec3;
   /** Ustawiane przez wsad: false, gdy `moveGoal` to węzeł pośredni trasy, nie cel końcowy. */
   moveGoalFinal?: boolean;
+  /** Podłoga pod latającym; brak = `current.position` to stopy. */
+  readonly groundM?: number;
 }
+
+const footing = (agent: MovingAgent): Vec3 =>
+  agent.groundM === undefined
+    ? agent.current.position
+    : { ...agent.current.position, y: agent.groundM };
 
 /** CSR graph uploaded once. Per tick the packed result contains route prefixes and a CSR neighbor list. */
 export class EnemyBatch {
@@ -71,15 +81,17 @@ export class EnemyBatch {
       : 0;
     this.pairs.fill(NO_CELL);
     for (let i = 0; i < count; i++) {
-      const {
-        current: { position },
-        moveGoal,
-      } = agents[i]!;
+      const { moveGoal, groundM } = agents[i]!;
+      const position = footing(agents[i]!);
       this.positions[2 * i] = position.x;
       this.positions[2 * i + 1] = position.z;
       if (moveGoal && this.graph) {
-        this.pairs[2 * i] = this.graph.locate(position) ?? NO_CELL;
-        this.pairs[2 * i + 1] = this.graph.locate(moveGoal) ?? NO_CELL;
+        const goal = this.graph.locate(moveGoal);
+        this.pairs[2 * i] =
+          (groundM === undefined || goal === undefined
+            ? this.graph.locate(position)
+            : this.graph.below(position, goal)) ?? NO_CELL;
+        this.pairs[2 * i + 1] = goal ?? NO_CELL;
       }
     }
     if (NativeGraph && !this.reference)
@@ -95,13 +107,27 @@ export class EnemyBatch {
         const agent = agents[i]!;
         if (!agent.moveGoal) continue;
         const goal = agent.moveGoal;
-        agent.moveGoal = this.graph.steer(
-          agent.current.position,
-          goal,
-          this.pairs[2 * i]!,
-          this.pairs[2 * i + 1]!,
-          packed.subarray(i * depth, (i + 1) * depth),
-        );
+        const start = footing(agent);
+        const steer = (from: Vec3): Vec3 =>
+          this.graph!.steer(
+            from,
+            goal,
+            this.pairs[2 * i]!,
+            this.pairs[2 * i + 1]!,
+            packed.subarray(i * depth, (i + 1) * depth),
+          );
+        let next = steer(start);
+        // Dron jest szerszy niż człowiek i w komórce przy ścianie nie dotrze do jej środka: mija ją.
+        if (
+          agent.groundM !== undefined &&
+          next !== goal &&
+          Math.hypot(next.x - start.x, next.z - start.z) <
+            tuning.arena.flierPassM &&
+          this.graph.locate(next) === this.pairs[2 * i]
+        )
+          next = steer(next);
+        // Brak trasy (wróg na meblu, gracz na niedostępnej półce): idzie wprost, zamiast stać bez końca.
+        agent.moveGoal = next === start ? goal : next;
         agent.moveGoalFinal =
           agent.moveGoal.x === goal.x && agent.moveGoal.z === goal.z;
       }

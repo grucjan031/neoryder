@@ -127,6 +127,38 @@ const atEase: Pose = (rig) => {
   reach(rig, 1, [0.06, 1.0 + y, -0.23], [-0.02, 0.96 + y, -0.24], [1, 0, -0.4]);
 };
 
+/** Ręce skrzyżowane na piersi: prawa na wierzchu, lewa dłoń pod łokciem. */
+const folded: Pose = (rig) => {
+  const { y } = sway(rig);
+  reach(
+    rig,
+    0,
+    [-0.08, 1.2 + y, 0.25],
+    [-0.16, 1.22 + y, 0.21],
+    [1, -0.5, 0.1],
+  );
+  reach(
+    rig,
+    1,
+    [-0.06, 1.27 + y, 0.29],
+    [-0.14, 1.3 + y, 0.26],
+    [1, -0.5, 0.1],
+  );
+};
+
+/** Dłonie na biodrach, łokcie na boki. */
+const hips: Pose = (rig) => {
+  const { y } = sway(rig);
+  for (const side of [0, 1] as const)
+    reach(
+      rig,
+      side,
+      [0.2, 1.03 + y, 0.05],
+      [0.13, 1.0 + y, 0.11],
+      [1, 0, -0.35],
+    );
+};
+
 const type: Pose = (rig, turn) => {
   for (const side of [0, 1] as const) {
     const beat = turn * TAU * 7 + side * 2.1;
@@ -222,6 +254,8 @@ const RECIPES: Readonly<Record<CrowdClip, Recipe>> = {
   idle: { base: 'Idle_Loop' },
   talk: { base: 'Idle_Talking_Loop' },
   atEase: { base: 'Idle_Loop', pose: atEase },
+  folded: { base: 'Idle_Loop', pose: folded },
+  hips: { base: 'Idle_Loop', pose: hips },
   work: { base: 'Idle_Loop', repeat: 2, pose: work },
   pick: { base: 'PickUp_Table', holdS: 1.1 },
   kneel: { base: 'Fixing_Kneeling' },

@@ -127,6 +127,8 @@ export class GunnerPerks implements WeaponPerks {
         rt.notify('gunColdBlood');
       }
     }
+    if (cold && event.killed && rt.heal(cold.health) > 0)
+      rt.notify('gunColdBlood');
     const mark = rt.get('gunDeathMark');
     const from = rt.target(event.target)?.position ?? event.point;
     if (!mark || !event.killed || !from) return;
@@ -168,8 +170,14 @@ export class GunnerPerks implements WeaponPerks {
 
   dashed(): void {
     const run = this.rt.get('gunRunCool');
+    if (!run) return;
+    this.rt.buff(
+      'gunRunCool',
+      [{ stat: 'damageTaken', type: 'mult', value: 1 - run.guard }],
+      run.guardS,
+    );
     const weapon = this.rt.ctx.weapon();
-    if (!run || !weapon || weapon.heat.current <= 0) return;
+    if (!weapon || weapon.heat.current <= 0) return;
     weapon.vent(weapon.heat.max * run.heatShare);
     this.rt.notify('gunRunCool');
   }

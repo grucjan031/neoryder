@@ -156,6 +156,11 @@ export const hubRoomSchema = z
       .optional(),
     rect: z.object(floorRect).strict(),
     door: z.object({ ...floorRect, y1: finite }).strict(),
+    /** Prześwity w obrysie `door`, gdy to kilka otworów (brama i okna); widać tylko to, co mieści się w którymś. */
+    openings: z
+      .array(z.object({ ...floorRect, y0: finite, y1: finite }).strict())
+      .min(1)
+      .optional(),
     /** Drugi próg za drzwiami (koniec śluzy): co widać w głębi, musi zmieścić się w obu otworach. */
     inner: z.object(floorRect).strict().optional(),
     /** Dodatkowe przejścia do innych pomieszczeń, gdy drzwi jest więcej niż jedne. */

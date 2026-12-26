@@ -278,8 +278,8 @@ it('przekazuje strojenie tuszu do obu przebiegów i zachowuje osobny dawny tusz 
   tuning.render.skyGradient = 0;
   tuning.render.inkMinScale = 0.2;
   pipeline.render(new Scene(), new PerspectiveCamera());
-  // krawędzie, mapa kafli (dwa przebiegi), kompozycja
-  expect(passes).toHaveLength(4);
+  // krawędzie, usunięcie pojedynczych pikseli, mapa kafli (dwa przebiegi), kompozycja
+  expect(passes).toHaveLength(5);
   expect(targets[0]?.texture.type).toBe(HalfFloatType);
   const keys = [
     'inkWidth',
@@ -295,10 +295,10 @@ it('przekazuje strojenie tuszu do obu przebiegów i zachowuje osobny dawny tusz 
     'inkViewmodelWidth',
     'inkViewmodelMaxRadiusPx',
   ] as const;
-  for (const pass of [passes[0]!, passes[3]!])
+  for (const pass of [passes[0]!, passes[4]!])
     for (const key of keys)
       expect(pass.uniforms[key]?.value).toBe(tuning.render[key]);
-  const composite = passes[3]!;
+  const composite = passes[4]!;
   expect(composite.uniforms.inkTilesActive?.value).toBe(true);
   expect(composite.fragmentShader).toContain('if (viewmodelInk)');
   expect(composite.fragmentShader).toContain(

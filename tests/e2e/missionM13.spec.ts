@@ -96,7 +96,9 @@ test('Kamerton — trzy konsole, Lind i ewakuacja', async ({ page }) => {
   expect(after.data - before.data).toBe(
     progression.rewards.dataVictory +
       185 +
-      (after.stats.kills - before.stats.kills) *
-        progression.rewards.dataPerKill,
+      Math.round(
+        (after.stats.kills - before.stats.kills) *
+          progression.rewards.dataPerKill,
+      ),
   );
 });

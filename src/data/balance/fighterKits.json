@@ -1,0 +1,112 @@
+{
+  "threatByLevel": {
+    "1": 0,
+    "5": 1,
+    "10": 2,
+    "15": 4,
+    "20": 6,
+    "25": 8,
+    "30": 10
+  },
+  "paths": {
+    "resonance": {
+      "tags": ["#power", "#elektrycznosc"],
+      "talents": [
+        "resCapacitor",
+        "resFlow",
+        "resThirdPower",
+        "resConduct",
+        "resSplit",
+        "resMindShield",
+        "resBrittle",
+        "resPhaseReturn",
+        "resBloodCast",
+        "resSoulBurst",
+        "resLifeEcho",
+        "resOverflow",
+        "resWarp",
+        "resCataclysm",
+        "resAvatar"
+      ],
+      "blades": [[1, "plasmaBlade"]],
+      "weapons": [
+        [1, ["blaster", "pistol"]],
+        [5, ["ar19", "pistol"]],
+        [10, ["scarX", "pistol"]]
+      ],
+      "powers": [
+        [1, ["push"]],
+        [5, ["chain", "fireball", "push"]],
+        [10, ["chain", "heal", "fireball"]],
+        [15, ["chain", "heal", "gravityWell"]],
+        [20, ["chain", "heal", "gravityWell"]]
+      ]
+    },
+    "gunner": {
+      "tags": ["#gun"],
+      "talents": [
+        "gunColdBlood",
+        "gunRapidLock",
+        "gunWeakSpot",
+        "gunDualPrimary",
+        "gunRunCool",
+        "gunHotBarrel",
+        "gunPierce",
+        "gunShrapnel",
+        "gunThermal",
+        "gunOverdrive",
+        "gunDeadeye",
+        "gunArcRelay",
+        "gunDeathMark",
+        "gunChainReaction",
+        "gunSparkArsenal"
+      ],
+      "blades": [[1, "plasmaBlade"]],
+      "weapons": [
+        [1, ["blaster", "pistol"]],
+        [5, ["ak94", "scatter"]],
+        [10, ["scarX", "scatter"]],
+        [15, ["famasF3", "scatter"]]
+      ],
+      "powers": [
+        [1, ["push"]],
+        [5, ["push", "stun"]],
+        [10, ["push", "heal"]],
+        [15, ["spectralArmor", "heal"]]
+      ]
+    },
+    "blade": {
+      "tags": ["#melee"],
+      "talents": [
+        "melPerfectParry",
+        "melLightStep",
+        "melBloodPulse",
+        "melRiposte",
+        "melReturnFire",
+        "melThroatLeap",
+        "melHardGuard",
+        "melRhythm",
+        "melExecutioner",
+        "melTitanArm",
+        "melBladeWave",
+        "melFrenzy",
+        "melBoomerang",
+        "melQuake",
+        "melUndying"
+      ],
+      "blades": [
+        [1, "plasmaBlade"],
+        [5, "twinBlades"]
+      ],
+      "weapons": [
+        [1, ["pistol"]],
+        [5, ["scatter"]]
+      ],
+      "powers": [
+        [1, ["push"]],
+        [5, ["push", "stun"]],
+        [10, ["spectralArmor", "heal"]]
+      ]
+    }
+  }
+}
