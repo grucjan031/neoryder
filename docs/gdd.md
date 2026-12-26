@@ -229,7 +229,7 @@ Jedna arena z falami wrogów, grywalna 15 minut tak, żeby chciało się kolejn�
 - Pełna lokalizacja (pierwsza wersja: polski).
 - Własne, wysokiej jakości modele 3D i animacje motion-capture.
 - Edytor poziomów dla graczy, mody.
-- Crafting rozbudowany poza modułami i implantami.
+- Crafting rozbudowany poza modułami, implantami i łączeniem ekwipunku (EQ1).
 
 Szczegółowa lista pomysłów odłożonych: `docs/backlog.md`.
 

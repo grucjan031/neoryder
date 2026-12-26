@@ -1,3 +1,4 @@
+import { runGearSchema } from '../progression/gearSchema';
 import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { squadStateSchema } from '../allies/roster';
@@ -68,6 +69,7 @@ export const missionCheckpointSchema = z.object({
   failed: z.boolean().optional(),
   loadout: savedLoadoutSchema,
   talents: z.array(z.string()),
+  gear: runGearSchema,
   powerLevels: powerLevelsSchema.optional(),
   implants: z.array(z.string()),
   threatLevel: z.number().int().nonnegative(),

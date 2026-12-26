@@ -1,3 +1,5 @@
+import { dailyChallenge } from './dailyChallenge';
+import { resolveGear } from '../progression/gear';
 import type { PowerLevels } from '../combat/powers/powerSchema';
 import { moduleDefinitions } from '../progression/moduleSchema';
 import { allyDefinitions } from '../allies/allySchema';
@@ -76,6 +78,7 @@ export interface NewRunOptions {
   loadout?: Loadout;
   /** Id kupionych talentów; domyślnie brak. */
   talents?: readonly string[];
+  gear?: RunState['gear'];
   /** Poziomy spelli z kryjówki; domyślnie wszystkie 1. */
   powerLevels?: PowerLevels;
   /** Poziom zagrożenia; domyślnie 0. */
@@ -250,6 +253,11 @@ export class RunManager {
     return this.nodeIndex.get(this.currentState.currentNodeId) ?? null;
   }
 
+  newDailyRun(day: string): RunState {
+    return this.newRun(day, dailyChallenge.loadoutId, {
+      difficulty: dailyChallenge.difficulty,
+    });
+  }
   /**
    * Rozpoczyna nowy run z podanym seedem i ekwipunkiem: generuje mapę sektora,
    * ustawia ekran `map` i emituje `run_started`.
@@ -299,7 +307,11 @@ export class RunManager {
       maxHealth: baseMaxHealth,
       maxEnergy: this.initialEnergy,
     });
-    for (const modifier of resolveTalents(talents).modifiers)
+    const gear = structuredClone(options.gear ?? []);
+    for (const modifier of [
+      ...resolveTalents(talents).modifiers,
+      ...resolveGear(gear).modifiers,
+    ])
       startStats.add(modifier);
     const squad: SquadMemberState[] = [...new Set(options.squad ?? [])].flatMap(
       (id) => {
@@ -335,6 +347,7 @@ export class RunManager {
       loadoutId,
       loadout: structuredClone(loadout),
       talents,
+      ...(gear.length ? { gear } : {}),
       ...(options.powerLevels
         ? { powerLevels: { ...options.powerLevels } }
         : {}),

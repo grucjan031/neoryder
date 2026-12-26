@@ -1,0 +1,75 @@
+{
+  "sets": {
+    "fang": {
+      "name": "Kurogane Fang"
+    },
+    "edge": {
+      "name": "Spark Edge"
+    },
+    "echo": {
+      "name": "Orbis Echo"
+    },
+    "pulse": {
+      "name": "Helix Pulse"
+    },
+    "scope": {
+      "name": "Orbis Falcon"
+    },
+    "salvo": {
+      "name": "Kurogane Salvo"
+    },
+    "spark": {
+      "name": "Spark Node"
+    },
+    "ghost": {
+      "name": "Helix Ghost"
+    }
+  },
+  "stats": {
+    "damage": "Damage",
+    "maxHealth": "Health",
+    "damageTaken": "Damage taken",
+    "moveSpeed": "Movement speed",
+    "attackSpeed": "Attack speed",
+    "dashCooldown": "Dash cooldown",
+    "maxStamina": "Stamina",
+    "staminaRegen": "Stamina regeneration",
+    "maxEnergy": "Energy",
+    "energyRegen": "Energy regeneration",
+    "coolingRate": "Cooling",
+    "heatCapacity": "Heat capacity"
+  },
+  "events": {
+    "parry_success": "On parry",
+    "execute_performed": "On execution",
+    "enemy_killed": "On kill",
+    "damage_dealt": "On hit",
+    "incoming": "On taking damage",
+    "power_used": "On power use",
+    "overheated": "On overheat",
+    "dash_used": "On dash",
+    "before_hit": "On impact"
+  },
+  "tags": {
+    "#melee": "melee",
+    "#power": "power",
+    "#gun": "gun",
+    "#elektrycznosc": "electricity"
+  },
+  "effects": {
+    "heal": "heal {n} HP",
+    "add_energy": "+{n} energy",
+    "cool_weapon": "heat −{n}",
+    "full": "full cooling",
+    "bleeding": "target bleeds for {s} s",
+    "slowed": "slow within {r} m for {s} s",
+    "explode": "blast {where} ({r} m, {n} damage)",
+    "knockback": "knockback {n}",
+    "chain_on_hit": "jump up to {r} m for {n}% damage",
+    "hit_bonus": "+{n}% damage every {hits} hits in {s} s",
+    "timed": "{stat} for {s} s",
+    "cooldown": "Cooldown {s} s",
+    "target": "at target",
+    "user": "around you"
+  }
+}

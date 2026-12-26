@@ -1,0 +1,13 @@
+{
+  "id": "pulse_servo",
+  "name": "Wirnik biodrowy",
+  "description": "Wirnik wspiera obrót biodra podczas biegu.",
+  "slot": "servo",
+  "set": "pulse",
+  "main": {
+    "stat": "moveSpeed",
+    "type": "percent",
+    "values": [0.0161, 0.02875, 0.0425, 0.05625, 0.07]
+  },
+  "affixPool": ["energyRegen", "maxEnergy", "maxStamina", "moveSpeed"]
+}

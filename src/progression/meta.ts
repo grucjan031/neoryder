@@ -1,3 +1,13 @@
+import {
+  GEAR_SLOTS,
+  type GearItem,
+  type GearState,
+  type GearSlot,
+  type GearRoll,
+} from '../core/metaTypes';
+import { gearConfig, gearDefinition, gearDefinitions, rollGear } from './gear';
+import { gearRaritySchema, gearRollSchema } from './gearSchema';
+import { mergeItems } from './gearCrafting';
 import copy from '../data/ui/loadoutErrors.pl.json';
 import { format } from '../core/i18n';
 import workshopLabels from '../data/ui/workshop.pl.json';
@@ -528,9 +538,118 @@ export class MetaManager {
     this.removeUnlockedModulesFromOffers();
   }
 
-  /** Nagroda po runie czekająca na odebranie (kopia) albo `null`. */
+  private gearState(): GearState {
+    return this.current.gear ?? { items: [], equipped: {}, nextId: 1, pity: 0 };
+  }
+  gearItems() {
+    return structuredClone(this.gearState().items);
+  }
+  private gearById(uid: string) {
+    const item = this.gearState().items.find((i) => i.uid === uid);
+    if (!item) throw new Error('Nie znaleziono przedmiotu.');
+    return item;
+  }
+  equipGear(uid: string) {
+    const item = this.gearById(uid);
+    this.gearState().equipped[gearDefinition(item.defId).slot] = uid;
+  }
+  unequipGear(slot: GearSlot) {
+    if (!GEAR_SLOTS.includes(slot)) throw new Error('Nieznany slot.');
+    delete this.gearState().equipped[slot];
+  }
+  lockGear(uid: string, locked: boolean) {
+    if (typeof locked !== 'boolean') throw new Error('Nieprawidłowa blokada.');
+    this.gearById(uid).locked = locked;
+  }
+  runGear(): GearItem[] {
+    const state = this.gearState();
+    return structuredClone(
+      GEAR_SLOTS.flatMap((slot) => {
+        const uid = state.equipped[slot];
+        return uid ? [this.gearById(uid)] : [];
+      }),
+    );
+  }
+  private ingredients(uids: readonly string[]) {
+    if (
+      !Array.isArray(uids) ||
+      !uids.length ||
+      new Set(uids).size !== uids.length
+    )
+      throw new Error('Wybierz różne przedmioty.');
+    const equipped = new Set(Object.values(this.gearState().equipped));
+    return uids.map((uid) => {
+      const item = this.gearById(uid);
+      if (item.locked || equipped.has(uid))
+        throw new Error('Przedmiot jest założony lub zablokowany.');
+      return item;
+    });
+  }
+  salvageGear(uids: readonly string[]) {
+    const value = this.ingredients(uids).reduce(
+      (sum, i) => sum + gearConfig.salvage[i.rarity - 1]!,
+      0,
+    );
+    const gear = this.gearState();
+    gear.items = gear.items.filter((i) => !uids.includes(i.uid));
+    this.current.data += value;
+    return value;
+  }
+  private insertGear(state: GearState, item: GearRoll) {
+    if (!Number.isSafeInteger(state.nextId + 1))
+      throw new Error('Wyczerpano identyfikatory przedmiotów.');
+    const created = { ...item, uid: 'g' + state.nextId++, locked: false };
+    state.items.push(created);
+    return created;
+  }
+  mergeGear(uids: readonly string[]) {
+    const gear = this.gearState();
+    const result = mergeItems(
+      this.ingredients(uids),
+      new Rng('gear-merge:' + gear.nextId),
+    );
+    const next = {
+      ...gear,
+      items: gear.items.filter((i) => !uids.includes(i.uid)),
+    };
+    const created = this.insertGear(next, result);
+    this.current.gear = next;
+    return structuredClone(created);
+  }
+  debugGiveGear(defId: string | null, level: number, count = 1) {
+    const rarity = gearRaritySchema.safeParse(level);
+    const state = structuredClone(this.gearState());
+    if (
+      !rarity.success ||
+      !Number.isInteger(count) ||
+      count < 1 ||
+      count + state.items.length > gearConfig.capacity
+    )
+      throw new Error('Sprawdź poziom, liczbę i miejsce w schowku.');
+    const rng = new Rng('gear-debug:' + state.nextId);
+    for (let i = 0; i < count; i++)
+      this.insertGear(
+        state,
+        rollGear(
+          defId ?? rng.pick([...gearDefinitions.keys()]),
+          rarity.data,
+          rng,
+        ),
+      );
+    this.current.gear = state;
+  }
+  debugClearGear() {
+    this.current.gear = { ...this.gearState(), items: [], equipped: {} };
+  }
+
   get pendingRewardChoice(): PendingRewardChoice | null {
-    return structuredClone(this.current.pendingRewardChoice ?? null);
+    const pending = structuredClone(this.current.pendingRewardChoice ?? null);
+    if (pending && this.gearState().items.length >= gearConfig.capacity) {
+      for (const card of pending.cards)
+        if (card.kind === 'gear')
+          card.salvageNox = gearConfig.salvage[card.item.rarity - 1]!;
+    }
+    return pending;
   }
 
   /**
@@ -544,6 +663,17 @@ export class MetaManager {
     if (!card) throw new Error(copy.unknownRewardCard);
     const levelBefore = this.level;
     const grant = claimRewardCard(card);
+    const gear = this.gearState();
+    if (grant.gear) {
+      const parsed = gearRollSchema.safeParse(grant.gear);
+      if (!parsed.success)
+        throw new Error('Nieprawidłowy przedmiot na karcie.');
+      if (gear.items.length >= gearConfig.capacity)
+        grant.data = gearConfig.salvage[parsed.data.rarity - 1]!;
+      else this.insertGear(gear, parsed.data);
+    }
+    gear.pity = grant.gear ? 0 : gear.pity + 1;
+    this.current.gear = gear;
     if (grant.unlock && !this.isUnlocked(grant.unlock))
       this.current.unlocks.push(grant.unlock);
     // Litość Klasera: fragment zeruje licznik, każdy inny odebrany wybór go zwiększa.
@@ -639,6 +769,7 @@ export class MetaManager {
         unlocks: s.unlocks,
         outcome: 'victory',
         rewardMult: level?.rewardMult ?? 1,
+        gear: { pity: s.gear?.pity ?? 0 },
         legend: {
           fragments: s.legendFragments ?? {},
           pity: s.legendPity ?? 0,
@@ -649,7 +780,7 @@ export class MetaManager {
       runRewardsConfig,
     );
     s.pendingRewardChoice = { runId, cards };
-    return structuredClone(s.pendingRewardChoice);
+    return this.pendingRewardChoice!;
   }
 
   private removeUnlockedModulesFromOffers(): void {
@@ -690,8 +821,9 @@ export class MetaManager {
     };
   }
 
-  missionEquipment() {
+  missionEquipment(timed = false) {
     return {
+      gear: timed ? [] : this.runGear(),
       loadout: this.loadout(),
       talents: [...this.current.talents],
       powerLevels: this.runPowerLevels(),
@@ -801,6 +933,7 @@ export class MetaManager {
           unlocks: s.unlocks,
           outcome: summary.outcome,
           rewardMult: entry.rewardMult,
+          gear: { pity: s.gear?.pity ?? 0 },
           legend: {
             fragments: s.legendFragments ?? {},
             pity: s.legendPity ?? 0,

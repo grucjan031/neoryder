@@ -1,0 +1,44 @@
+{
+  "id": "ghost_core",
+  "name": "Moduł udarowy",
+  "description": "Ruchomy trzpień wzmacnia uderzenie.",
+  "slot": "core",
+  "set": "ghost",
+  "main": {
+    "stat": "damage",
+    "type": "percent",
+    "values": [0.0189, 0.03625, 0.0575, 0.07875, 0.1]
+  },
+  "affixPool": ["moveSpeed", "dashCooldown", "staminaRegen", "coolingRate"],
+  "triggerFromRarity": 4,
+  "trigger": {
+    "when": {
+      "event": "dash_used"
+    },
+    "effects": [
+      {
+        "kind": "apply_status_area",
+        "status": "slowed",
+        "durationS": 1.5,
+        "radiusM": 3,
+        "at": "user"
+      }
+    ],
+    "cooldownS": 6
+  },
+  "triggerV": {
+    "when": {
+      "event": "dash_used"
+    },
+    "effects": [
+      {
+        "kind": "apply_status_area",
+        "status": "slowed",
+        "durationS": 2.5,
+        "radiusM": 3,
+        "at": "user"
+      }
+    ],
+    "cooldownS": 6
+  }
+}

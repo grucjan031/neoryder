@@ -1,0 +1,13 @@
+{
+  "id": "edge_weave",
+  "name": "Siatka ceramiczna",
+  "description": "Drobne płytki rozpraszają siłę ciosu.",
+  "slot": "weave",
+  "set": "edge",
+  "main": {
+    "stat": "damageTaken",
+    "type": "percent",
+    "values": [-0.0147, -0.02875, -0.0425, -0.05625, -0.07]
+  },
+  "affixPool": ["maxStamina", "staminaRegen", "dashCooldown", "moveSpeed"]
+}
