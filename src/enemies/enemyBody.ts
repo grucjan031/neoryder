@@ -39,6 +39,8 @@ export class EnemyBody {
   private verticalSpeed = 0;
   private stepping = false;
   private knockdownHurtboxes = false;
+  /** Collidery już usunięte: wróg zginął, być może w trakcie własnego kroku (parowanie, odbicie). */
+  private gone = false;
 
   constructor(
     private readonly deps: EnemyDependencies,
@@ -124,7 +126,7 @@ export class EnemyBody {
     pose: KnockdownPose | null = null,
     restM = 0,
   ): void {
-    if (!this.definition || !this.extra.length) return;
+    if (this.gone || !this.definition || !this.extra.length) return;
     const frame = sampleHitboxPose(this.definition, snapshot);
     if (!frame) return;
     const scale =
@@ -216,6 +218,7 @@ export class EnemyBody {
     pose: KnockdownPose | null,
     tuning: KnockdownTuning,
   ): void {
+    if (this.gone) return;
     const g = this.geometry;
     const centerY = g.height / 2;
     const dir = snapshot.knockdown;
@@ -276,7 +279,7 @@ export class EnemyBody {
   }
 
   resetHurtboxes(): void {
-    if (!this.knockdownHurtboxes) return;
+    if (this.gone || !this.knockdownHurtboxes) return;
     const g = this.geometry;
     this.torso.setHalfHeight(g.halfHeight);
     this.torso.setRotationWrtParent({ x: 0, y: 0, z: 0, w: 1 });
@@ -294,6 +297,8 @@ export class EnemyBody {
   }
 
   disableCollision(): void {
+    if (this.gone) return;
+    this.gone = true;
     this.knockdownHurtboxes = false;
     this.deps.hurtboxes.removeEntity(this.id);
     // Samo setEnabled zostawia collider w wynikach zapytań do następnego world.step().
@@ -395,6 +400,8 @@ export class EnemyBody {
     vz: number,
     tuning: Tuning,
   ): { position: Vec3; distance: number; wallSlam: WallSlam | null } {
+    if (this.gone)
+      return { position: this.position(), distance: 0, wallSlam: null };
     if (!this.stepping) {
       // Wróg wchodzi po stopniach tak jak gracz: nawigacja aren prowadzi go schodami.
       const t = tuning.enemies;

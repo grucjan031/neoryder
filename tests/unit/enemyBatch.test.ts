@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { tuning } from '../../src/core/tuning';
 import { Rng } from '../../src/core/rng';
 import { SimGraph } from '../../src/wasm/neoryder-sim/neoryder_sim';
 import { ArenaSurfaceNavigation } from '../../src/world/arenaSurfaceNavigation';
@@ -101,5 +102,48 @@ it('skraca zakręt w otwartym prostokącie i respektuje przerwę w powierzchni',
     } finally {
       batch.dispose();
     }
+  }
+});
+
+it('latający przy ścianie mija środek własnej komórki, do którego się nie zmieści', async () => {
+  await initEnemySim();
+  const room = structuredClone(roomDefinitions.get('arenaPowerPlant')!);
+  room.arena!.navigationCellM = 0.5;
+  const floor = room.blocks.find((b) => b.walkable)!;
+  room.blocks = [
+    {
+      ...floor,
+      position: { x: 0, y: -0.5, z: 0 },
+      size: { x: 16, y: 1, z: 16 },
+      rotation: undefined,
+    },
+    // Regał na drodze do celu: bliżej niż promień drona, dalej niż promień człowieka.
+    {
+      ...floor,
+      walkable: false,
+      position: { x: 0, y: 1.5, z: 0 },
+      size: { x: 6, y: 3, z: 1 },
+      rotation: undefined,
+    },
+  ];
+  const nav = new ArenaSurfaceNavigation(room);
+  const batch = new EnemyBatch(nav.batchGraph());
+  const goal = { x: 0.25, y: 0, z: -4 };
+  try {
+    // Pozycja poza siatką (przy samym regale) wskazuje komórkę obok.
+    const position = { x: 3.35, y: 1.5, z: 0.3 };
+    const walker = {
+      current: { position: { ...position, y: 0 } },
+      moveGoal: { ...goal },
+    };
+    const drone = { current: { position }, moveGoal: { ...goal }, groundM: 0 };
+    batch.run([walker], 1, 24);
+    batch.run([drone], 1, 24);
+    const reach = (p: { x: number; z: number }) =>
+      Math.hypot(p.x - position.x, p.z - position.z);
+    expect(reach(walker.moveGoal)).toBeLessThan(tuning.arena.flierPassM);
+    expect(reach(drone.moveGoal)).toBeGreaterThan(reach(walker.moveGoal));
+  } finally {
+    batch.dispose();
   }
 });

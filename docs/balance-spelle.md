@@ -4,9 +4,9 @@ Generator: `npm run balance:spells`. Pomiar na prawdziwej fizyce i prawdziwych k
 
 | Spell                                | Poziom | Energia | Odnowienie (s) | 1 cel | Grupa | DPS 1 cel | DPS grupa | Obrażenia grupy na 1 energię |
 | ------------------------------------ | -----: | ------: | -------------: | ----: | ----: | --------: | --------: | ---------------------------: |
-| Błyskawica (chain)                   |      1 |      10 |            0,4 |    60 |   164 |      40,0 |     147,8 |                         16,4 |
-| Błyskawica (chain)                   |      2 |      10 |            0,4 |    60 |   209 |      40,0 |     187,4 |                         20,9 |
-| Błyskawica (chain)                   |      3 |      10 |            0,4 |    95 |   352 |      63,3 |     282,6 |                         35,2 |
+| Błyskawica (chain)                   |      1 |      10 |            0,7 |    50 |   101 |      31,7 |     102,3 |                         10,1 |
+| Błyskawica (chain)                   |      2 |      10 |            0,7 |    50 |   128 |      31,7 |     129,3 |                         12,8 |
+| Błyskawica (chain)                   |      3 |      10 |            0,7 |    85 |   271 |      53,8 |     219,9 |                         27,1 |
 | Kula ognia (fireball)                |      1 |      25 |            3,0 |   102 |   410 |      31,2 |     122,7 |                         16,4 |
 | Kula ognia (fireball)                |      2 |      25 |            3,0 |   162 |   710 |      49,2 |     212,5 |                         28,4 |
 | Kula ognia (fireball)                |      3 |      25 |            3,0 |   209 |   945 |      61,5 |     274,3 |                         37,8 |

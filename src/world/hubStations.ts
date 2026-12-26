@@ -103,6 +103,8 @@ export function selectHubTarget(
   blocked?: (candidate: HubTargetCandidate) => boolean,
   /** Drobne cele, które wygrywają z dużą bryłą, gdy gracz stoi w jej środku. */
   precise?: ReadonlySet<string>,
+  /** Przechodnie: liczą się dopiero, gdy promień nie trafia w żadną stację, ślad ani postać z imieniem. */
+  passersBy?: ReadonlySet<string>,
 ): HubTarget | null {
   const candidates = hubTargetCandidates(
     stations,
@@ -119,6 +121,11 @@ export function selectHubTarget(
       a.distanceM > 0 && b.distanceM > 0
         ? 0
         : Number(precise.has(b.target.id)) - Number(precise.has(a.target.id)),
+    );
+  if (passersBy?.size)
+    candidates.sort(
+      (a, b) =>
+        Number(passersBy.has(a.target.id)) - Number(passersBy.has(b.target.id)),
     );
   for (const candidate of candidates)
     if (!blocked?.(candidate)) return candidate.target;

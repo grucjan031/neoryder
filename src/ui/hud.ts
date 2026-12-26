@@ -423,7 +423,7 @@ export class Hud {
     this.damageDir.node.setAttribute('aria-hidden', 'true');
     this.damageDir.node.append(element('span', 'hud__dmgdir-arc'));
     if (opts.threats && opts.threatOrigin) {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < tuning.vfx.threatMaxIndicators; i++) {
         const node = element('div', 'hud__threat');
         node.hidden = true;
         node.setAttribute('aria-hidden', 'true');

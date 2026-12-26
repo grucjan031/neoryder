@@ -665,6 +665,16 @@ Mniej wywołań: `mergeBody` (`npcBody.ts`) składa cywila lub więźnia w jedn�
 i świecenie w wierzchołkach), `NpcSleep` usypia kości postaci poza kadrem, a `GlowQuads` (`city/glowQuads.ts`) rysuje
 wszystkie plamy lamp i poświaty szyldów jako instancje. Powtórzone kopie na obwodzie karuzel i kół też są instancjami.
 
+### Pojedyncze kropki tuszu
+
+Drobny detal z daleka (szwy, frędzle, palce tłumu) zostawiał w masce krawędzi samotne piksele, a pogrubienie robiło z nich kropkowany
+kontur. Przebieg `inkCleanPass` usuwa piksel maski, który ma mniej niż dwóch sąsiadów; kafle i kompozycja czytają już wynik (`inkTarget`).
+
+### Obiekty schowane przez scenę
+
+`userData.culled` chowa obiekt na czas rysowania bez ruszania `visible`, które należy do jego modułu. `userData.noMirror` pomija go w odbiciu.
+Oko pod posadzką z odbiciami nie rysuje ich wcale (`frameScene.ts`).
+
 ### Mapa kafli tuszu
 
 Kompozycja czytała ok. 100 próbek na każdy piksel, także na gładkiej ścianie. Teraz po masce krawędzi idą dwa małe

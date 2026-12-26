@@ -180,7 +180,6 @@ it.each([
   'keys',
   'snore',
   'murmur',
-  'drill',
   'press',
   'hammer',
 ] as const)(

@@ -20,6 +20,7 @@
   "grabbable": false,
   "maxHealth": 70,
   "moveSpeed": 2.8,
+  "hurryScale": 2.4,
   "turnRateDegS": 45,
   "attackRange": 20,
   "telegraphS": 0.9,

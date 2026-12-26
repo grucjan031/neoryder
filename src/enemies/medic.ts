@@ -9,7 +9,7 @@ import { EnemyBody } from './enemyBody';
 import { turnToward, updateBodyPose } from './locomotion';
 import type { Enemy, EnemySnapshot, EnemyState } from './types';
 import type { EntityId } from '../core/events';
-import { clearWorld } from './tactics';
+import { clearWorld, RouteNudge } from './tactics';
 import { chestOf, pickHealTarget } from './medicHeal';
 import type { HealParams } from './medicHeal';
 import type { EnemyDefinition } from './enemySchema';
@@ -163,6 +163,10 @@ export class Medic implements Enemy {
   readonly current: EnemySnapshot;
   previous: EnemySnapshot;
   removed = false;
+  moveGoal?: Vec3;
+  moveGoalFinal?: boolean;
+  private readonly nudge = new RouteNudge();
+  routeToPlayer?: boolean;
   private readonly body: EnemyBody;
   private readonly off: (() => void)[];
   private wait = 0;
@@ -448,7 +452,8 @@ export class Medic implements Enemy {
         dz = target.position.z - s.position.z;
       const range = Math.hypot(dx, dz);
       const origin = { ...s.position, y: s.position.y + d.muzzle!.y };
-      const sight = clearWorld(this.deps, origin, target.position);
+      const sight =
+        !target.guessed && clearWorld(this.deps, origin, target.position);
       const heal = d.heal;
       // Gracz tuż obok: Sanitariusz porzuca leczenie i ucieka jak zwykle.
       if (heal && range < m.panicRangeM && this.healTarget !== null)
@@ -477,7 +482,13 @@ export class Medic implements Enemy {
         this.change('telegraph');
       } else if (plan?.mode === 'approach' && plan.goal) {
         goal = plan.goal;
-      } else if (range < near) {
+      } else if (
+        // Odsuwa się tylko od gracza, którego widzi, i gdy nie ma czym rzucić: za ścianą cofanie
+        // i trasa znosiły się nawzajem, a wróg drżał w miejscu.
+        sight &&
+        range < near &&
+        (this.wait > 0 || range < m.panicRangeM)
+      ) {
         const length = range || 1;
         goal = {
           x: s.position.x - (range ? dx / length : Math.sin(s.yaw)) * near,
@@ -493,7 +504,7 @@ export class Medic implements Enemy {
           this.ctx.tuning.enemies.tacticArrivalM
         )
           this.exit = undefined;
-      } else if (range > far || !sight) goal = target.position;
+      } else if (range > far || !sight) goal = this.moveGoal ?? target.position;
       if (goal) {
         this.change('reposition');
         const x = goal.x - s.position.x,
@@ -501,8 +512,19 @@ export class Medic implements Enemy {
           len = Math.hypot(x, z);
         if (len > 0) {
           const speed = Math.min(this.stats.get('moveSpeed'), len / dt);
-          vx = (x / len) * speed;
-          vz = (z / len) * speed;
+          const straight = Math.atan2(x, z);
+          const heading =
+            goal === this.moveGoal
+              ? this.nudge.heading(
+                  straight,
+                  dt,
+                  s.position,
+                  this.stats.get('moveSpeed'),
+                  this.ctx.tuning.enemies.nudge,
+                )
+              : straight;
+          vx = Math.sin(heading) * speed;
+          vz = Math.cos(heading) * speed;
         }
       } else if (s.state === 'swing' && s.stateTimeS < d.swingActiveS) {
         // Końcówka zamachu po wypuszczeniu strzykawki.

@@ -102,11 +102,10 @@ export function buildSoundscape() {
       at('fire', DORM_STOVE.x, 0.7, DORM_STOVE.z, 6, 0.22),
       at('snore', DORM_BUNKS[2], 0.8, DORM_Z.n, 6),
       at('generator', STORE.x1 - 1.2, 1.2, STORE.z0 + 2, 9, 0.12),
-      // Kamienna Dolna: gwar słychać już z progu Kuźni, w głębi musztra, młotki i druk.
+      // Kamienna Dolna: gwar słychać już z progu Kuźni, w głębi młotki i druk.
       at('murmur', AXIS, FLOOR + 4, 19, 24, 0.75),
       at('murmur', -52, FLOOR + 1.6, 34, 20, 0.5),
       at('murmur', AXIS, FLOOR + 2, 55, 20, 0.55),
-      at('drill', AXIS, FLOOR + 0.4, 46.5, 24, 0.5),
       at('hammer', -56.4, FLOOR + 1, 33, 19, 0.24),
       at('hammer', -26, FLOOR + 1, ARMORY.z1 - 1, 9, 0.2),
       at('generator', -56.6, FLOOR + 0.6, 51, 14, 0.18),

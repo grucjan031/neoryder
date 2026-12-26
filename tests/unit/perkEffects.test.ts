@@ -317,6 +317,15 @@ describe('Strzelec: Snajper', () => {
     expect(weapon.heat.current).toBeGreaterThan(after - shot * 3);
   });
 
+  it('gunColdBlood leczy tylko za zabójstwo strzałem w głowę', async () => {
+    const r = await shooter('gunColdBlood');
+    r.health.set(40);
+    r.gun(r.spawn('dummy', 0, -5), 1e6);
+    expect(r.health.current).toBeCloseTo(40);
+    r.gun(r.spawn('dummy', 2, -5), 1e6, { headshot: true });
+    expect(r.health.current).toBeCloseTo(40 + numbers('gunColdBlood').health);
+  });
+
   it('gunWeakSpot wzmacnia tylko strzały w głowę', async () => {
     const r = await shooter('gunWeakSpot');
     const id = r.spawn('dummy', 0, -5);
@@ -408,6 +417,26 @@ describe('Strzelec: Szturm', () => {
     const { off, on } = await compare('gunRunCool', heatAfterDash);
     const max = weaponOf(open[0]!).heat.max;
     expect(off - on).toBeCloseTo(max * numbers('gunRunCool').heatShare, 0);
+  });
+
+  it('gunRunCool: po doskoku gracz przez chwilę dostaje mniej', async () => {
+    const r = await shooter('gunRunCool');
+    const taken = () => {
+      const before = r.health.current;
+      r.damage.deal(r.playerId, {
+        amount: 10,
+        source: null,
+        tags: ['#gun'],
+        knockback: 0,
+      });
+      r.run(1);
+      return (before - r.health.current) / 10;
+    };
+    expect(taken()).toBeCloseTo(1);
+    r.step(press('dash', 'moveForward'));
+    expect(taken()).toBeCloseTo(1 - numbers('gunRunCool').guard);
+    r.run(numbers('gunRunCool').guardS);
+    expect(taken()).toBeCloseTo(1);
   });
 
   it('gunHotBarrel rośnie z ciepłem broni', async () => {
@@ -508,12 +537,12 @@ describe('Strzelec: Saper', () => {
     expect(DUMMY_HP - r.hp(c)).toBeLessThan(damage);
     // Zabity wybuchem nie płonął przed trafieniem, więc łańcuch wymaga wcześniejszego ognia.
     const d = r.spawn('gunner', -8, -5, 10);
-    const e = r.spawn('gunner', -10, -5);
+    const e = r.spawn('dummy', -10, -5);
     r.statuses.apply(d, { id: 'burning', durationS: 5 }, r.playerId);
     r.statuses.apply(e, { id: 'burning', durationS: 5 }, r.playerId);
     r.gun(d, 9999);
     r.run(0.25);
-    expect(45 - r.hp(e)).toBeGreaterThanOrEqual(damage - 1);
+    expect(DUMMY_HP - r.hp(e)).toBeGreaterThanOrEqual(damage - 1);
     expect(r.statuses.has(e, 'burning')).toBe(true);
   });
 

@@ -257,7 +257,7 @@ it('keeps the F1 loadout without a parameter and ignores empty weapon and power 
   scene.step(0, firing);
   expect(scene.query('heat')).toBe(0);
   scene.step(SIM_DT, firing);
-  expect(scene.query('heat')).toBe(14);
+  expect(scene.query('heat')).toBe(9);
   scene.step(SIM_DT, press('power'));
   expect(used).toHaveBeenCalledExactlyOnceWith({ user: 1, power: 'push' });
   expect(scene.query('energy')).toBe(90);

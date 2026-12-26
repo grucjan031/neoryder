@@ -398,7 +398,10 @@ it.each([false, true])(
         rewards.rewards.dataVictory +
           185 +
           (interrupted ? 0 : 10) +
-          (result.stats.kills - meta.stats.kills) * rewards.rewards.dataPerKill,
+          Math.round(
+            (result.stats.kills - meta.stats.kills) *
+              rewards.rewards.dataPerKill,
+          ),
       );
     } finally {
       scene.dispose();

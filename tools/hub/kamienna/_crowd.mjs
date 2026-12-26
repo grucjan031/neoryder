@@ -601,6 +601,24 @@ function spread(entries) {
   });
 }
 
+/** Zwykłe stanie ma cztery sylwetki; sąsiad w zasięgu wzroku dostaje inną. */
+const STANCES = ['idle', 'folded', 'atEase', 'hips'];
+function varyStances() {
+  const done = [];
+  for (const f of figures) {
+    if (f.phase === 0 || f.prop || !['idle', 'atEase'].includes(f.clip))
+      continue;
+    const near = done.filter((d) => Math.hypot(d.x - f.x, d.z - f.z) < 6);
+    const count = (c) => near.filter(({ clip }) => clip === c).length;
+    // Przy ścianie poległych i na warcie ręce zostają z tyłu.
+    if (f.group !== 'fallen' && f.group !== 'gate')
+      f.clip = [f.clip, ...STANCES].reduce((best, c) =>
+        count(c) < count(best) ? c : best,
+      );
+    done.push(f);
+  }
+}
+
 /** Sylwetka najdalej od swoich kopii: nikt nie stoi obok bliźniaka. */
 function castAll(people) {
   const used = [];
@@ -716,7 +734,8 @@ function validate(L) {
   return [...new Set(errors)];
 }
 
-export function buildCrowd(L) {
+/** `staged` to bryły dokładane z rozwojem ruchu: nikt nie może w nich stać na żadnym etapie. */
+export function buildCrowd(L, staged = []) {
   kitchen();
   terrace();
   memorial();
@@ -743,8 +762,9 @@ export function buildCrowd(L) {
       ),
     ),
   );
+  varyStances();
   castAll([...figures, ...members]);
-  const errors = validate(L);
+  const errors = validate({ ...L, blocks: [...L.blocks, ...staged] });
   if (errors.length) {
     console.error(`Tłum: ${errors.length} błędów\n  ${errors.join('\n  ')}`);
     process.exitCode = 1;

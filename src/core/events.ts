@@ -91,6 +91,8 @@ export interface GameEvents {
   hideout_train_light_started: { point: Vec3; durationS: number };
   hub_power_dip: { durationS: number };
   hub_night_train: { kind: 'joint' | 'stop'; point: Vec3 };
+  /** Musztra w Kamiennej Dolnej: szereg uderza lewą albo prawą, w chwili ciosu z klatki animacji. */
+  hub_drill: { kind: 'jab' | 'cross'; point: Vec3 };
   /** Poranna łódź: pchnięcie drągiem, dobicie, wciągarka żurawika, skrzynka na peronie. */
   hub_ferry: { kind: 'pole' | 'dock' | 'winch' | 'crate'; point: Vec3 };
   /** Wieczorny koncert: początek, wyjście z zasięgu i powrót, koniec. */

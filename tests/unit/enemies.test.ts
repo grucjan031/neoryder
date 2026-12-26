@@ -149,7 +149,8 @@ describe('Nosiciel rdzenia — regresja AI', () => {
         (_, step) =>
           Math.min(cruise, acceleration * (step + 1) * SIM_DT) * SIM_DT,
       ).reduce((sum, distance) => sum + distance, 0);
-      expect(enemy.current.position.x).toBeCloseTo(expected, 1);
+      // Rozpęd zaczyna się po obrocie, więc szybszy wróg traci na starcie do 10 cm.
+      expect(Math.abs(enemy.current.position.x - expected)).toBeLessThan(0.1);
       expect(Math.abs(enemy.current.position.z)).toBeLessThan(0.1);
       for (let i = 0; i < 240 && heist.state === 'enemy'; i++) {
         steps();
@@ -356,7 +357,7 @@ describe('Szturmowiec — prawdziwy Rapier', () => {
   it('validates data and exposes a factory per archetype', () => {
     expect(enemySchema.parse(raw)).toMatchObject({
       maxHealth: 60,
-      moveSpeed: 4.2,
+      moveSpeed: 4.8,
       damage: 15,
     });
     for (const patch of [
@@ -376,7 +377,7 @@ describe('Szturmowiec — prawdziwy Rapier', () => {
     ).toThrow();
   });
 
-  it('registers torso/head hurtboxes and health, chases and stops in attack range', () => {
+  it('registers torso/head hurtboxes and health, chases and winds up from lunge range', () => {
     const f = setup('chase', 8);
     const boxes = queryHurtboxes(
       f.world,
@@ -397,9 +398,14 @@ describe('Szturmowiec — prawdziwy Rapier', () => {
       f.steps();
     expect(f.enemy.current.state).toBe('telegraph');
     const position = { ...f.enemy.current.position };
-    expect(8 - position.z).toBeCloseTo(raw.attackRange, 3);
+    expect(8 - position.z).toBeGreaterThan(raw.attackRange);
+    expect(8 - position.z).toBeLessThanOrEqual(raw.lunge.rangeM + 0.001);
+    // Podchodzi w trakcie zapowiedzi, ale nie wchodzi w gracza.
     f.steps(10);
-    expect(f.enemy.current.position.z).toBeCloseTo(position.z, 5);
+    expect(f.enemy.current.position.z).toBeGreaterThan(position.z);
+    expect(8 - f.enemy.current.position.z).toBeGreaterThan(
+      raw.attackRange * f.settings.enemies.lunge.stopFrac - 0.01,
+    );
     expect(f.enemy.current.position.y).toBeGreaterThanOrEqual(0);
   });
 
@@ -439,8 +445,8 @@ describe('Szturmowiec — prawdziwy Rapier', () => {
     const dealt = vi.fn();
     f.bus.on('damage_dealt', dealt);
     f.steps();
-    // Hurtbox gracza nadal przecina prostopadłościan ciosu, ale środek celu jest poza zasięgiem.
-    f.moveTarget(raw.attackRange + 0.1);
+    // Doskok gracza zabiera go dalej niż podejście i wypad razem.
+    f.moveTarget(raw.lunge.rangeM + 4);
     f.steps(
       Math.round(raw.telegraphS / SIM_DT) +
         Math.ceil(raw.swingActiveS / SIM_DT),

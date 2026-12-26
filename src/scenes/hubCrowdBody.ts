@@ -51,6 +51,7 @@ export interface CrowdBody {
   near: BufferGeometry;
   mid: BufferGeometry;
   low: BufferGeometry;
+  far: BufferGeometry;
 }
 
 /** Strefa wierzchołka: x = barwiona odcieniem osoby, a przy −1 świeci; y = ile obrotu głowy przejmuje. */
@@ -158,11 +159,12 @@ export function clusterGeometry(
         out[n]![id * size + k] = sum[at++]! / length;
     });
   });
-  const index = source.getIndex()!;
+  const index = source.getIndex();
+  const corners = index?.count ?? count;
   const triangles: number[] = [];
   const seen = new Set<string>();
-  for (let i = 0; i < index.count; i += 3) {
-    const t = [0, 1, 2].map((k) => cluster[index.getX(i + k)]!);
+  for (let i = 0; i < corners; i += 3) {
+    const t = [0, 1, 2].map((k) => cluster[index ? index.getX(i + k) : i + k]!);
     if (t[0] === t[1] || t[1] === t[2] || t[0] === t[2]) continue;
     const key = [...t].sort((a, b) => a - b).join();
     if (seen.has(key)) continue;
@@ -292,7 +294,12 @@ export function buildCrowdBody(
   glow.dispose();
   solid.dispose();
   if (!mid || !near) return null;
-  return { near, mid, low: clusterGeometry(mid, tuning.crowdLowCellM) };
+  return {
+    near,
+    mid,
+    low: clusterGeometry(mid, tuning.crowdLowCellM),
+    far: clusterGeometry(mid, tuning.crowdFarCellM),
+  };
 }
 
 /** Rekwizyt jako siatka na jednej kości: te same atrybuty co postać, więc ten sam materiał. */

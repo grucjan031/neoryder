@@ -3,7 +3,7 @@
   "kind": "boss",
   "model": "enemy_twin",
   "grabbable": false,
-  "maxHealth": 1600,
+  "maxHealth": 2100,
   "moveSpeed": 6.6,
   "turnRateDegS": 340,
   "attackRange": 60,
