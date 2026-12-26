@@ -83,6 +83,7 @@ describe('RunInventoryMenu', () => {
           synergies: [],
           powers: [],
           weapons: [],
+          gear: [],
         }) as never,
     );
     return { ctx, menu };

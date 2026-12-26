@@ -386,4 +386,9 @@ it('na najwyższym poziomie wybór nie zawiera bezużytecznych kart doświadczen
     );
   expect(roll({})).toEqual(['xp', 'data', 'xp']);
   expect(roll({ maxLevel: true })).toEqual(['data']);
+  // Przedmiot staje obok NOX, zamiast go wypierać.
+  expect(roll({ maxLevel: true, gear: { pity: 99 } }).sort()).toEqual([
+    'data',
+    'gear',
+  ]);
 });
