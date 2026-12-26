@@ -365,7 +365,9 @@ test('hub: hub map pokazuje i chowa plan stacji', async ({ page }) => {
   await expect(map).toBeHidden();
   await command(page, 'hub map');
   await expect(map).toBeVisible();
-  await expect(map.getByRole('heading')).toHaveText('Plan stacji Kamienna');
+  await expect(map.getByRole('heading', { level: 2 })).toHaveText(
+    'Plan stacji Kamienna',
+  );
   expect(await query(page, 'hubMap')).toEqual({ open: true });
   await command(page, 'hub map');
   await expect(map).toBeHidden();
