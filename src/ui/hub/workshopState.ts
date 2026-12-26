@@ -1144,9 +1144,9 @@ function formatStat(key: StatKey, sheet: WeaponSheet): string {
   const value = sheet[key];
   if (value === null) return '—';
   if (key === 'clusterCount')
-    return `${value} × ${String(sheet.clusterDamage).replace('.', ',')}`;
+    return `${value} × ${sheet.clusterDamage?.toLocaleString(getLanguage())}`;
   const unit = workshopText.units[STAT_RULES[key].unit];
-  return `${String(value).replace('.', ',')}${unit}`;
+  return `${value.toLocaleString(getLanguage())}${unit}`;
 }
 
 function dpsHint(sheet: WeaponSheet | null): string | undefined {

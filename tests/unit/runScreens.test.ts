@@ -237,7 +237,7 @@ it('shows implant details, rarity and new synergies on reward cards', () => {
           label: 'Implant',
           description: 'Opis',
           rarity: 'rare',
-          tags: ['#power'],
+          tags: ['#power', '#elektrycznosc'],
           synergies: ['Reakcja'],
         },
       ],
@@ -248,7 +248,10 @@ it('shows implant details, rarity and new synergies on reward cards', () => {
     document.querySelector<HTMLButtonElement>('.run-screen button')!;
   expect(button.dataset.rarity).toBe('rare');
   expect(button.textContent).toContain('Opis');
-  expect(button.textContent).toContain('#power');
+  expect(
+    [...button.querySelectorAll('.run-screen__tag')].map((t) => t.textContent),
+  ).toEqual(['Moc', 'Elektryczność']);
+  expect(button.textContent).not.toContain('#');
   expect(button.textContent).toContain('Reakcja');
 });
 
@@ -478,4 +481,39 @@ it('podsumowanie zaokrągla ułamkowe obrażenia na ścieżkę', () => {
   expect(labels).toContain('74');
   expect(labels).not.toContain('73.6');
   expect(labels).not.toContain('30.4');
+});
+
+it('każdy tag implantów ma czytelną nazwę na kartach', async () => {
+  const { implantDefinitions } = await import('../../src/progression/implants');
+  const { default: run } = await import('../../src/data/ui/run.pl.json');
+  const known = new Set([...Object.keys(run.tags), 'melee', 'power', 'gun']);
+  const missing = [...implantDefinitions.values()]
+    .flatMap((def) => def.tags.map((tag) => tag.slice(1)))
+    .filter((tag) => !known.has(tag));
+  expect([...new Set(missing)]).toEqual([]);
+});
+
+it('leczenie podaje liczbę punktów, a w sklepie przy pełnym zdrowiu jest wyłączone', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const actions = { selectNode() {}, next() {}, menu() {} };
+  const heal = () =>
+    document.querySelector<HTMLButtonElement>('.run-screen__heal')!;
+  screens.show(
+    { ...view, screen: 'rest', offers: [], healAmount: 40 },
+    actions,
+  );
+  expect(heal().textContent).toContain('Leczenie: +40 zdrowia');
+  screens.show(
+    {
+      ...view,
+      state: { ...view.state, credits: 99 },
+      screen: 'shop',
+      healPrice: 35,
+      healAmount: 0,
+    },
+    actions,
+  );
+  expect(heal().textContent).toContain('masz pełne zdrowie');
+  expect(heal().disabled).toBe(true);
 });

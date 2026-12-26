@@ -1,4 +1,5 @@
 import type { GearRarity, GearSlot } from '../core/metaTypes';
+import './gearIcon.css';
 
 const NS = 'http://www.w3.org/2000/svg';
 

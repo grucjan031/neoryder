@@ -50,7 +50,7 @@
   position: relative;
   width: min(
     calc(90vw - 3rem),
-    calc((100dvh - var(--meta-bar-h, 0px) - 14rem) * var(--map-aspect, 1.5))
+    calc((100dvh - var(--meta-bar-h, 0px) - 16.5rem) * var(--map-aspect, 1.5))
   );
   container-type: inline-size;
   aspect-ratio: var(--map-aspect, 1.5);
@@ -140,13 +140,13 @@
   dominant-baseline: central;
   fill: #050a14;
 }
-/* Wolny lewy górny róg planu, nad Kuźnią; rozmiary liczone od szerokości planu. */
+/* Wolna prawa dolna ćwiartka planu; rozmiary liczone od szerokości planu. */
 .hub-map__favors {
   position: absolute;
-  left: 1.4%;
-  top: 2.4%;
-  width: 41%;
-  font-size: 1.35cqw;
+  left: 46%;
+  right: 2.4%;
+  top: 57%;
+  font-size: clamp(0.75rem, 1.9cqw, 1rem);
   line-height: 1.25;
   text-align: left;
 }
@@ -155,7 +155,7 @@
   justify-content: space-between;
   margin: 0 0 0.45em;
   color: #6dff4a;
-  font: 600 1.2cqw / 1.2 var(--font-display);
+  font: 600 clamp(0.75rem, 1.7cqw, 0.9rem) / 1.2 var(--font-display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }

@@ -40,6 +40,31 @@ describe('widok menu ulepszeń', () => {
     );
   });
 
+  it('pokazuje założone przedmioty, a po nich działające premie zestawów', () => {
+    const item = (defId: string, rarity: 1 | 4) => ({
+      uid: defId,
+      defId,
+      rarity,
+      affixes: [],
+      locked: false,
+    });
+    expect(buildRunInventoryView({ loadout }).gear).toEqual([]);
+    const { gear } = buildRunInventoryView({
+      loadout,
+      gear: [
+        item('fang_core', 4),
+        item('fang_lens', 1),
+        item('ghost_servo', 1),
+      ],
+    });
+    expect(gear).toHaveLength(4);
+    expect(gear[0]!.name).toBe('Kieł zapłonowy');
+    expect(gear[0]!.description).toContain('Po egzekucji');
+    expect(gear[0]!.gear).toEqual({ slot: 'core', set: 'fang', rarity: 4 });
+    expect(gear[3]!.name).toBe('Zestaw Kieł Kurogane');
+    expect(gear[3]!.gear).toBeUndefined();
+  });
+
   it('nieznany implant nie psuje widoku', () => {
     const view = buildRunInventoryView({ loadout, implants: ['nie-ma'] });
     expect(view.implants[0]!.name).toBe('nie-ma');

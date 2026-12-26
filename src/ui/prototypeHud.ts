@@ -1,3 +1,4 @@
+import { setInputHint } from './inputGlyphs';
 import './prototypeHud.css';
 
 export interface PrototypeHudState {
@@ -45,7 +46,7 @@ export class PrototypeHud {
   update(state: PrototypeHudState): void {
     this.title.textContent = state.title;
     this.detail.textContent = state.detail;
-    this.status.textContent = state.status;
+    setInputHint(this.status, state.status);
     this.hpLabel.firstChild!.textContent = `${state.hp.label}: ${Math.ceil(state.hp.current)}/${state.hp.max}`;
     this.hp.value = state.hp.max > 0 ? state.hp.current / state.hp.max : 0;
     this.barLabel.hidden = state.bar === null;

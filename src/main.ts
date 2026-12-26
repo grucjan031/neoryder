@@ -63,6 +63,7 @@ import { FrameProfiler, setFrameProfiler } from './render/frameProfiler';
 import { RenderInfoProbe } from './render/renderInfo';
 import { readSplashAct, showBootSplash } from './ui/bootSplash';
 import type { BootSplash } from './ui/bootSplash';
+import { showStartError } from './ui/startError';
 import { bindInputGlyphs, setInputHint } from './ui/inputGlyphs';
 import { applyUiSettings } from './ui/theme/applySettings';
 import { uiSounds } from './audio/uiSounds';
@@ -507,8 +508,8 @@ async function main(): Promise<void> {
   hint.className = 'hint';
   const keyboardHint = debug
     ? format(copy.pointerDebug, { scene: scene.id })
-    : format(copy.pointer, { scene: scene.id });
-  const padHint = format(copy.pad, { scene: scene.id });
+    : copy.pointer;
+  const padHint = debug ? format(copy.pad, { scene: scene.id }) : copy.padPause;
   setInputHint(hint, keyboardHint, padHint);
   const hintOff = bus.on('input:deviceChanged', ({ device }) => {
     if (device === 'keyboardMouse' && !input.pointerLocked)
@@ -625,9 +626,7 @@ async function main(): Promise<void> {
     if (input.activeDevice.device === 'keyboardMouse')
       setInputHint(
         hint,
-        debug
-          ? format(copy.consoleHint, { scene: scene.id })
-          : `NEORYDER / ${scene.id}`,
+        debug ? format(copy.consoleHint, { scene: scene.id }) : '',
         padHint,
       );
   };
@@ -866,8 +865,5 @@ async function main(): Promise<void> {
 void main().catch((error: unknown) => {
   console.error(error);
   bootSplash?.dismiss();
-  const message = document.createElement('p');
-  message.className = 'scene-error';
-  message.textContent = copy.bootFailed;
-  document.body.append(message);
+  showStartError(error);
 });

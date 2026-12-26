@@ -279,7 +279,7 @@
       "melee": "Key 1. A blade always fills this slot.",
       "primary": "Key 2. Rifles, sniper rifles, shotguns and heavy weapons. The slot starts empty — buy your first primary weapon.",
       "sidearm": "Key 3. Pistols and revolvers.",
-      "sidearmDual": "Key 3. Pistols and revolvers — or, with the Double Arsenal talent, a second primary weapon.",
+      "sidearmDual": "Key 3. Pistols and revolvers — or, with the Dual Arsenal talent, a second primary weapon.",
       "gadget": "Key 4. Gadgets: one charge that recharges after a few seconds."
     },
     "categories": {
@@ -300,7 +300,7 @@
     "replaces": "Replaces: {name}",
     "equippedBlade": "Blade in slot 1",
     "chooseBlade": "Use this blade",
-    "dualPerk": "Double Arsenal talent: slot 3 also accepts a primary weapon.",
+    "dualPerk": "Dual Arsenal talent: slot 3 also accepts a primary weapon.",
     "selectLabel": "Weapon in slot {n}"
   },
   "bladeDescriptions": {

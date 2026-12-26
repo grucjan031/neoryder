@@ -73,14 +73,29 @@ interface Label {
   w: number;
 }
 
-/** Podpisy stacji pod, nad albo obok znacznika: pierwsze miejsce, które nie zasłania innych. */
+/** Najwięcej prób układania podpisów; przy zwykłym układzie wystarcza kilkanaście. */
+const LABEL_TRIES = 20000;
+
+/**
+ * Podpisy stacji przy znacznikach: pierwszy układ, w którym żaden nie zasłania
+ * innego podpisu ani cudzego znacznika. Gdy takiego nie ma, każdy bierze pierwsze wolne miejsce.
+ */
 export function placeLabels(
   marks: readonly { x: number; y: number; w: number }[],
   width: number,
 ): Label[] {
   const gap = MARK_R + 0.8;
-  const placed: Label[] = [];
-  const free = (a: Label, own: number): boolean =>
+  const spotsOf = ({ x, y, w }: (typeof marks)[number]): Label[] => [
+    { x: x - w / 2, y: y + gap, w },
+    { x: x - w / 2, y: y - gap - LABEL_H, w },
+    { x: x + gap, y: y - LABEL_H / 2, w },
+    { x: x - gap - w, y: y - LABEL_H / 2, w },
+    { x: x - MARK_R, y: y + gap, w },
+    { x: x + MARK_R - w, y: y + gap, w },
+    { x: x - MARK_R, y: y - gap - LABEL_H, w },
+    { x: x + MARK_R - w, y: y - gap - LABEL_H, w },
+  ];
+  const free = (a: Label, own: number, placed: readonly Label[]): boolean =>
     a.x >= 0 &&
     a.x + a.w <= width &&
     placed.every(
@@ -98,16 +113,55 @@ export function placeLabels(
         m.y + MARK_R <= a.y ||
         m.y - MARK_R >= a.y + LABEL_H,
     );
-  marks.forEach(({ x, y, w }, own) => {
-    const spots: Label[] = [
-      { x: x - w / 2, y: y + gap, w },
-      { x: x - w / 2, y: y - gap - LABEL_H, w },
-      { x: x + gap, y: y - LABEL_H / 2, w },
-      { x: x - gap - w, y: y - LABEL_H / 2, w },
-    ];
-    placed.push(spots.find((spot) => free(spot, own)) ?? spots[0]!);
+  let tries = LABEL_TRIES;
+  const fit = (placed: readonly Label[]): readonly Label[] | null => {
+    const own = placed.length;
+    const mark = marks[own];
+    if (!mark) return placed;
+    for (const spot of spotsOf(mark)) {
+      if (tries-- <= 0) return null;
+      if (!free(spot, own, placed)) continue;
+      const done = fit([...placed, spot]);
+      if (done) return done;
+    }
+    return null;
+  };
+  const full = fit([]);
+  if (full) return [...full];
+  const placed: Label[] = [];
+  marks.forEach((mark, own) => {
+    const spots = spotsOf(mark);
+    placed.push(spots.find((spot) => free(spot, own, placed)) ?? spots[0]!);
   });
   return placed;
+}
+
+const ZONE_FONT = 2;
+const ZONE_FONT_MIN = 1.35;
+/** Szerokość wielkiej litery względem rozmiaru pisma (z odstępem). */
+const ZONE_CHAR = 0.74;
+
+/** Podpis strefy mieści się w jej prostokącie: łamie się na słowa, a potem maleje. */
+export function wrapCaption(
+  label: string,
+  width: number,
+): { lines: string[]; font: number } {
+  // Jednoliterowe „i”, „z” trzyma się następnego słowa.
+  const words = label.replace(/(^| )(\p{L}) /gu, '$1$2\u00a0').split(' ');
+  const longest = Math.max(...words.map((word) => word.length));
+  const font = Math.max(
+    ZONE_FONT_MIN,
+    Math.min(ZONE_FONT, width / (longest * ZONE_CHAR)),
+  );
+  const chars = Math.max(longest, Math.floor(width / (font * ZONE_CHAR)));
+  const lines: string[] = [];
+  for (const word of words) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length + 1 + word.length <= chars)
+      lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return { lines, font };
 }
 
 /** Nakładka „Plan stacji” (M): SVG budowany raz, w klatce przesuwa się tylko znacznik gracza. */
@@ -263,14 +317,21 @@ export class HubMap implements HubMapView {
       tip.textContent = zone.label;
       g.append(tip, rect);
       if (zone.caption) {
-        const label = svgEl('text', {
-          x: num(zone.caption.x * sx),
-          y: num(zone.caption.y * VIEW),
-          class: 'hub-map__zone-label',
-          'text-anchor': zone.caption.anchor,
+        const x = zone.caption.x * sx;
+        const { lines, font } = wrapCaption(zone.label, zone.w * sx - 1);
+        const fits = lines.length * font * 1.15 <= zone.h * VIEW;
+        // Podpis wyższy niż strefa zostaje tylko w <title>.
+        (fits ? lines : []).forEach((line, i) => {
+          const label = svgEl('text', {
+            x: num(x),
+            y: num(zone.caption!.y * VIEW + i * font * 1.15),
+            class: 'hub-map__zone-label',
+            'text-anchor': zone.caption!.anchor,
+          });
+          label.style.fontSize = `${num(font)}px`;
+          label.textContent = line;
+          g.append(label);
         });
-        label.textContent = zone.label;
-        g.append(label);
       }
       svg.append(g);
     }

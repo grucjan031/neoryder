@@ -135,7 +135,6 @@ export function createTrophiesPanel(ctx: {
       return section;
     });
     root.replaceChildren(
-      el('h2', 'trophy-panel__heading', text.heading),
       count,
       el('p', 'trophy-panel__intro', text.intro),
       ...sections,

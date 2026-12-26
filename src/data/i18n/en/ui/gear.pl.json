@@ -4,13 +4,7 @@
     "stash": "Gear",
     "merge": "Merging"
   },
-  "rarities": [
-    "Common",
-    "Rare",
-    "Epic",
-    "Legendary",
-    "Mythic"
-  ],
+  "rarities": ["Common", "Rare", "Epic", "Legendary", "Mythic"],
   "slots": {
     "core": "Core",
     "weave": "Weave",
@@ -95,7 +89,7 @@
     "slotOdds": "Slot",
     "setOdds": "Set",
     "percent": "{n}%",
-    "hint": "The slot and set of the result are rolled separately, based on the ingredients. Five pieces of one slot and set guarantee the result.",
+    "hint": "The slot and set of the result are rolled separately, based on the ingredients. Ingredients that all share one slot and set guarantee the result.",
     "hintShort": "Add {n} more to see the odds.",
     "none": "No free items of this rarity. Equipped and locked items cannot be merged.",
     "tooFew": "Not enough items. You need {n}.",

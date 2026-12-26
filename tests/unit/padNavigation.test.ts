@@ -9,7 +9,11 @@ import {
   inputGlyphLabel,
   setInputHint,
 } from '../../src/ui/inputGlyphs';
-import { PadNavigation } from '../../src/ui/padNavigation';
+import {
+  PadNavigation,
+  bindKeyboardNavigation,
+} from '../../src/ui/padNavigation';
+import { createTabs } from '../../src/ui/components/tabs';
 import { SettingsScreen } from '../../src/ui/settingsScreen';
 
 const point = { x: 0, y: 0 };
@@ -175,4 +179,38 @@ it('w ustawieniach A otwiera przechwytywanie a B może być nowym przypisaniem',
   } finally {
     screen.dispose();
   }
+});
+
+it('strzałka w poprzek listy zakładek przenosi fokus do treści, a wzdłuż zmienia zakładkę', () => {
+  const off = bindKeyboardNavigation(document);
+  for (const vertical of [false, true]) {
+    const root = document.createElement('div');
+    root.className = 'main-menu';
+    document.body.replaceChildren(root);
+    const tabs = createTabs({
+      prefix: 'test',
+      label: 'Test',
+      vertical,
+      tabs: [
+        { id: 'a', label: 'A' },
+        { id: 'b', label: 'B' },
+      ],
+      onSelect: () => {},
+    });
+    root.append(tabs.root);
+    const content = document.createElement('button');
+    root.append(content);
+    tabs.select('a', true);
+    const press = (key: string) =>
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
+    press(vertical ? 'ArrowDown' : 'ArrowRight');
+    expect(tabs.selected).toBe('b');
+    expect(document.activeElement).toBe(tabs.buttons.get('b'));
+    press(vertical ? 'ArrowRight' : 'ArrowDown');
+    expect(tabs.selected).toBe('b');
+    expect(document.activeElement).toBe(content);
+  }
+  off();
 });

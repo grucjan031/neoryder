@@ -88,19 +88,47 @@ Na miejscu dowodzi doktor Agata Lind, dawna uczennica Wolan. Traktuje kamertony 
 **Wejście do Zakładu Kalibracji (warstwa 1):**
 **Wolan:** Jesteś wewnątrz. Śluza zamknęła się za tobą, alarm jeszcze śpi na głównym piętrze. Kieruj się w prawo, na Skrzydło Wschodnie.
 
+**Magazyn (warstwa 2):**
+**Szron:** W magazynie zawsze ktoś siedzi. Idź wzdłuż regałów i nie daj się zamknąć pod ścianą.
+
+**Skrzydło Wschodnie — wejście:**
+**Wolan:** To oni. Sześć kapsuł, sześć osób. Znajdź konsolę skrzydła i podepnij skrypt, resztę zrobi sam.
+
 **Skrzydło Wschodnie — start procedury (warstwa 3):**
 **Bajt:** Widzę skok obciążenia na sieci zakładu. Jak wpinasz skrypt, ochrona dostaje żółtą lampę na piętrze — masz kilkanaście sekund utrzymania, zanim kapsuły puszczą blokadę.
 **Wolan:** Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli.
+
+**Dowolne skrzydło — przerwane połączenie:**
+**Wolan:** Zerwali połączenie, licznik się cofnął. Odsuń ich od konsoli, zanim komuś stanie serce.
 
 **Skrzydło Wschodnie — po odłączeniu:**
 **Wolan:** Pierwsza szóstka jest czysta, funkcje życiowe w normie.
 **Mira:** Słyszysz ten trzask w eterze? Ich ludzie przy drzwiach stracili czerwone tarcze, kurwa, wreszcie. Wykorzystaj to, zanim zresetują układy!
 
+**Skrzydło Zachodnie — wejście:**
+**Bajt:** Drugie skrzydło, taka sama konsola. Tylko że teraz już wiedzą, po co tu jesteś.
+
+**Skrzydło Zachodnie — start procedury:**
+**Wolan:** Skrypt wszedł, licznik ruszył. Stań między nimi a konsolą.
+
+**Bufor przed halą:**
+**Bajt:** Główny terminal stoi w hali, tuż obok. Najpierw ostatnie skrzydło, potem rejestry.
+
+**Skrzydło Północne — wejście:**
+**Ida:** Tu leżą ci, których podłączyli najwcześniej. Słyszę ich słabiej niż resztę.
+
+**Skrzydło Północne — start procedury:**
+**Wolan:** Ostatni rząd. Tętna ledwo trzymają, więc nie dopuść nikogo do konsoli.
+
 **Skrzydło Zachodnie i Północne (warstwy 4–6):**
 **Bajt:** Dwa skrzydła wygaszone. Na korytarzach robi się tłoczno, ściągają wszystkich z górnego skrzydła kampusu.
 **Ida:** ...Została jeszcze północna sala. Ona już wie. Czuję, jak ciągnie sygnał przez całą halę, szuka mojego starego stanowiska.
 
+**Skrzydło Północne — po odłączeniu:**
+**Mira:** Wszystkie trzy skrzydła odłączone. Nosze czekają przy windzie, została tylko ta w hali.
+
 **Wejście do Centralnej Hali — spotkanie z dr Agatą Lind (warstwa 7):**
+**Ida:** To ta sala. Tam, gdzie ona stoi, było moje łóżko.
 **Agata Lind (głośniki w hali):** Proszę. Bez przepustki i bez rejestracji w systemie. A jednak widzę wzorzec mojej dawnej promotorki w samym kodzie przejęcia.
 **Wolan (radio):** Agata... wyłącz resztę stanowisk rezerwowych. Sama wiesz, co dzieje się przy takim poborze bez kamertonu.
 **Agata Lind:** Heleno, piętnaście lat minęło, a ty nadal liczysz pojedyncze przypadki zamiast tysięcy stabilnych implantów na rynku. Zobaczymy, ile wart jest oryginał bez zaplecza klinicznego.

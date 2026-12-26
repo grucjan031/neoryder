@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import texts from '../../src/data/hub/favors.pl.json' with { type: 'json' };
 import hideout from '../../src/data/hub/hideout.json' with { type: 'json' };
-import { LOAD_TIMEOUT, waitSimSteps } from './helpers';
+import { LOAD_TIMEOUT, savedMeta, waitSimSteps } from './helpers';
 
 const EYE_M = 1.65;
 const command = (page: Page, line: string) =>
@@ -34,7 +34,6 @@ const talkUntil = async (page: Page, npc: string, text: string) => {
     if (String(await command(page, `hub talk ${npc}`)).includes(text)) return;
   throw new Error(`${npc} nie mówi: ${text}`);
 };
-
 test('sprawa zęba: rozmowa, przedmiot, rozmowa, ślad po przeładowaniu', async ({
   page,
 }) => {
@@ -58,6 +57,9 @@ test('sprawa zęba: rozmowa, przedmiot, rozmowa, ślad po przeładowaniu', async
 
   await talkUntil(page, 'stas', thank!.lines.at(-1)!);
   await expect(page.locator('.hub-favor')).toHaveClass(/is-done/);
+  await expect
+    .poll(async () => (await savedMeta(page))?.hubFavors?.[favor.id])
+    .toBe(favor.steps.length);
 
   await openHub(page);
   expect(

@@ -138,7 +138,7 @@ test('menu → Kryjówka → scena hub startuje bez błędów konsoli', async ({
   await page.getByRole('button', { name: 'Kryjówka' }).click();
   await expect(page).toHaveURL(/scene=hub/);
   await expect(page.locator('canvas')).toBeVisible();
-  await expect(page.locator('.hint')).toContainText('hub', {
+  await expect(page.locator('.hint')).toContainText('przechwycić mysz', {
     timeout: LOAD_TIMEOUT,
   });
   await expect(page.locator('.hub-screen')).toBeHidden();

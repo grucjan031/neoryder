@@ -267,6 +267,13 @@ describe('ekwipunek runu (Tab): trzy kolumny', () => {
       },
     ],
     blade: 'Plazmowe',
+    gear: [
+      {
+        name: 'Rdzeń',
+        description: 'Obrażenia +5%',
+        gear: { slot: 'core', set: 'fang', rarity: 4 },
+      },
+    ],
   };
   function open() {
     const resume = vi.fn();
@@ -297,6 +304,10 @@ describe('ekwipunek runu (Tab): trzy kolumny', () => {
     expect(columns[1]!.textContent).toContain('Moce');
     expect(columns[2]!.textContent).toContain('Optyka');
     expect(columns[2]!.textContent).toContain('Celność');
+    expect(columns[2]!.textContent).toContain('Obrażenia +5%');
+    expect(
+      columns[2]!.querySelector('[data-gear-rarity="4"] .gear-icon'),
+    ).not.toBeNull();
     expect(
       document.querySelector('.run-inventory__item[data-rarity="epic"]'),
     ).not.toBeNull();

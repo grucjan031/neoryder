@@ -379,6 +379,10 @@
   color: var(--c-success);
   font-size: var(--fs-16);
 }
+.run-screen button.run-screen__heal.ui-button--primary[data-key]::after {
+  color: var(--c-success);
+  border-color: var(--c-success-line);
+}
 
 /* Podpowiedź klawiszy pod kartami (pasek akcji, tylko do odczytu). */
 .run-screen__bar-hint {
@@ -530,7 +534,7 @@
 }
 .run-screen__stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--sp-2);
 }
 .run-screen__stat {
@@ -889,8 +893,26 @@
   font: 600 var(--fs-12) / 1.2 var(--font-display);
   letter-spacing: 0.14em;
 }
+.run-inventory__item[data-gear-rarity='1'] {
+  --rarity: var(--c-rarity-common);
+}
+.run-inventory__item[data-gear-rarity='2'] {
+  --rarity: var(--c-rarity-rare);
+}
+.run-inventory__item[data-gear-rarity='3'] {
+  --rarity: var(--c-rarity-epic);
+}
+.run-inventory__item[data-gear-rarity='4'] {
+  --rarity: var(--c-rarity-legendary);
+}
+.run-inventory__item[data-gear-rarity='5'] {
+  --rarity: var(--c-warm);
+}
 .run-inventory__item--power {
   --rarity: #ff7ae6;
+}
+.run-inventory__item--power,
+.run-inventory__item--gear {
   display: grid;
   grid-template-columns: 44px 1fr;
   column-gap: var(--sp-3);
