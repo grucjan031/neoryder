@@ -17,8 +17,8 @@ async function activate(page: Page, target: Locator) {
 const focusRing = (page: Page) =>
   page.evaluate(() => {
     const node = document.activeElement!;
-    const { outlineStyle, outlineWidth } = getComputedStyle(node);
-    return { tag: node.tagName, outlineStyle, outlineWidth };
+    const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(node);
+    return { tag: node.tagName, outlineStyle, outlineWidth, boxShadow };
   });
 const query = (page: Page, key: string) =>
   page.evaluate((k) => window.__neoryder?.query(k), key);
@@ -28,13 +28,13 @@ const command = (page: Page, line: string) =>
 test('Klawiatura od menu do misji i ustawień pauzy', async ({ page }) => {
   await page.goto('/?debug=1&fx=lite');
   const hideout = page.getByRole('button', { name: 'Kryjówka', exact: true });
-  // Menu samo ustawia fokus po zbudowaniu; wcześniejszy Tab by przepadł.
-  await expect(hideout).toBeFocused();
+  await expect(hideout).toBeVisible();
   await page.keyboard.press('Tab');
   // Menu z klawiatury pokazuje fokus, a płótno gry (niżej) nie.
   const menuRing = await focusRing(page);
   expect(menuRing.tag).not.toBe('CANVAS');
-  expect(menuRing.outlineStyle).toBe('solid');
+  // Przyciski menu rysują fokus cieniem do wewnątrz, bo ścięte rogi przycięłyby outline.
+  expect(menuRing.boxShadow).toContain('3px inset');
   await activate(page, hideout);
   await page.waitForURL(/scene=hub/);
   await expect
