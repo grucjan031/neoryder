@@ -2,7 +2,7 @@
   "id": "m06Sluza",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 5,
+  "maxAlive": 4,
   "minSpawnDistance": 6,
   "spawnPoints": [
     {
@@ -20,7 +20,7 @@
         },
         {
           "enemy": "assaulter",
-          "count": 3
+          "count": 2
         }
       ]
     }

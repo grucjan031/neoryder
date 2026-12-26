@@ -257,7 +257,9 @@ it('śmierć dowódcy upuszcza tablet podczas starcia, a wznowiony zapis zachowu
     expect(result.data - meta.data).toBe(
       195 +
         rewards.rewards.dataVictory +
-        (result.stats.kills - meta.stats.kills) * rewards.rewards.dataPerKill,
+        Math.round(
+          (result.stats.kills - meta.stats.kills) * rewards.rewards.dataPerKill,
+        ),
     );
   } finally {
     scene.dispose();

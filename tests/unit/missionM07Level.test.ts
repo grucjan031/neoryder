@@ -241,7 +241,7 @@ it('waliduje grupę i liczy wrogów wszystkich fal', () => {
   const count = level.encounters
     .flatMap((e) => levelWaves.get(e.wave)!.waves.flatMap((w) => w.groups))
     .reduce((total, g) => total + g.count, 0);
-  expect(count).toBe(34);
+  expect(count).toBe(32);
 });
 
 it('przywraca alarm i premię z checkpointu; późny alarm nie odbiera zdobytej premii', async () => {

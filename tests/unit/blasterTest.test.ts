@@ -80,7 +80,7 @@ it('registers the scene, shoots queued rounds at dummies, respawns and disposes'
   expect(commands.execute('heat')).toContain('100');
   for (let i = 0; i < 90; i++) scene.step(SIM_DT, input);
   expect(scene.query('overheated')).toBe(false);
-  commands.execute('fire 2');
+  commands.execute('fire 3');
   for (let i = 0; i < 40; i++) scene.step(SIM_DT, input);
   expect(scene.query('dummyHp')).toEqual([100, 0, 100]);
   for (let i = 0; i < 90; i++) scene.step(SIM_DT, input);

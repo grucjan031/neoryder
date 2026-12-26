@@ -25,10 +25,6 @@
         {
           "enemy": "turret",
           "count": 1
-        },
-        {
-          "enemy": "gunner",
-          "count": 1
         }
       ]
     }

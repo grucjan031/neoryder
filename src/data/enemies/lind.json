@@ -3,7 +3,7 @@
   "kind": "boss",
   "model": "enemy_lind",
   "grabbable": false,
-  "maxHealth": 2600,
+  "maxHealth": 3000,
   "moveSpeed": 4.2,
   "turnRateDegS": 360,
   "attackRange": 12,

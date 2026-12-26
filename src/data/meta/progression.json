@@ -32,7 +32,7 @@
     "xpPerElite": 40,
     "xpVictory": 50,
     "dataPerRoom": 5,
-    "dataPerKill": 0.6,
+    "dataPerKill": 0.75,
     "dataPerHeadshotKill": 1,
     "xpPerHeadshotKill": 2,
     "dataPerElite": 10,

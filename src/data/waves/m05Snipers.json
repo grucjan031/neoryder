@@ -2,7 +2,7 @@
   "id": "m05Snipers",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 5,
+  "maxAlive": 4,
   "minSpawnDistance": 3,
   "spawnPoints": [
     {
@@ -24,7 +24,7 @@
         },
         {
           "enemy": "assaulter",
-          "count": 2
+          "count": 1
         }
       ]
     }

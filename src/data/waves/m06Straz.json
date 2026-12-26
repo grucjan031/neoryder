@@ -29,10 +29,6 @@
         {
           "enemy": "gunner",
           "count": 1
-        },
-        {
-          "enemy": "assaulter",
-          "count": 1
         }
       ]
     }

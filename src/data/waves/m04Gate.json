@@ -2,7 +2,7 @@
   "id": "m04Gate",
   "firstBreakS": 1,
   "breakS": 1,
-  "maxAlive": 4,
+  "maxAlive": 3,
   "minSpawnDistance": 0,
   "spawnPoints": [
     {

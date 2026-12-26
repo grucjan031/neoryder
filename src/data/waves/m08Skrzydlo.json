@@ -14,24 +14,13 @@
     {
       "spawnIntervalS": 0.6,
       "groups": [
-        {
-          "enemy": "rozstrojony",
-          "count": 2
-        },
-        {
-          "enemy": "gunner",
-          "count": 2
-        }
+        { "enemy": "rozstrojony", "count": 1 },
+        { "enemy": "gunner", "count": 2 }
       ]
     },
     {
       "spawnIntervalS": 0.6,
-      "groups": [
-        {
-          "enemy": "rozstrojony",
-          "count": 2
-        }
-      ]
+      "groups": [{ "enemy": "rozstrojony", "count": 2 }]
     }
   ]
 }
