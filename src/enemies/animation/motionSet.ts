@@ -118,7 +118,7 @@ export function variants(d: EnemyDefinition): readonly Strike[] {
   }
 }
 const launchers = new Set(['rocketeer', 'grenadier', 'mortarman', 'netter']);
-const heavyFire = new Set([...launchers, 'sniper', 'shotgunner']);
+export const heavyFire = new Set([...launchers, 'sniper', 'shotgunner']);
 export function alertClip(set: SetName | undefined) {
   if (set === 'hammer') return 'Hammer_Alert';
   return set === 'rifle' || set === 'pistols' ? 'Rifle_Alert' : 'Melee_Alert';

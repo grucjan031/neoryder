@@ -2779,6 +2779,8 @@ export const tuning = {
         hipShare: 0.6,
         heavyScale: 0.6,
         bossScale: 0.7,
+        /** Półkrok w tył po strzale z ciężkiej broni. */
+        recoilScale: 0.6,
       },
       reducedFlinch: 0.45,
       torsoLimitDeg: 38,

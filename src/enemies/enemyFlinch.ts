@@ -6,6 +6,7 @@ import { tuning } from '../core/tuning';
 
 import type { Enemy } from './types';
 import { rad, clamp, smooth } from './animation/motion';
+import { heavyFire } from './animation/motionSet';
 
 const stepS = 1 / 120;
 const slots = 120;
@@ -178,6 +179,8 @@ export class EnemyFlinch {
   private stepRest = 0;
   private load = 0;
   private stepScale = 1;
+  private bracing = false;
+  private lastShot = Infinity;
   readonly step: CatchStep = {
     dir: new Vector3(),
     side: 0,
@@ -267,6 +270,7 @@ export class EnemyFlinch {
     this.yaw = yaw;
     const t = tuning.enemies.enemyMotions;
     this.stepRest = Math.max(0, this.stepRest - dt);
+    this.brace(reduced);
     if (
       this.springs.age === Infinity &&
       this.snapAge === Infinity &&
@@ -311,13 +315,32 @@ export class EnemyFlinch {
       (tuning.vfx.enemyFlinchAngleDeg * rad)
     );
   }
+  /** Ciężki strzał cofa strzelca o półkrok, tą samą drogą co krok po trafieniu.
+   * Przy osłonie nie: tam nogi prowadzi wychylenie i klęk. */
+  private brace(reduced: boolean) {
+    const shot = this.enemy?.current.shotTimeS ?? Infinity;
+    const fired = shot < this.lastShot;
+    this.lastShot = shot;
+    if (!fired || this.stepAge !== Infinity || this.enemy?.current.cover)
+      return;
+    if (!heavyFire.has(this.enemy!.definition.id)) return;
+    const t = tuning.enemies.enemyMotions;
+    this.step.dir.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
+    this.step.side = 0;
+    this.stepAge = 0;
+    this.bracing = true;
+    this.stepScale = t.catchStep.recoilScale * (reduced ? t.reducedFlinch : 1);
+  }
   private catchBalance(dt: number, reduced: boolean) {
     const t = tuning.enemies.enemyMotions;
     const c = t.catchStep;
     const step = this.step;
     const state = this.enemy?.current.state;
     const free =
-      state === 'chase' || state === 'idle' || state === 'reposition';
+      this.bracing ||
+      state === 'chase' ||
+      state === 'idle' ||
+      state === 'reposition';
     if (this.stepAge === Infinity) {
       if (!free || this.stepRest > 0 || this.load < c.minLoad) return;
       const push = this.push();
@@ -348,6 +371,7 @@ export class EnemyFlinch {
       this.stepAge = Infinity;
       this.stepRest = c.restS;
       step.reach = step.lift = 0;
+      this.bracing = false;
     }
   }
   private readonly shift = new Vector3();

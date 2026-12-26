@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import {
+  Box3,
   Vector3,
   Quaternion,
   CylinderGeometry,
@@ -799,6 +800,69 @@ it.each(['assaulter', 'gunner', 'crusher'])(
     );
   },
 );
+it.each([
+  ['shielder', 0.28],
+  ['carapace', 0.35],
+] as const)(
+  '%s trzyma tarczę przy dłoni przez całe combo',
+  async (id, limit) => {
+    const { track, draw, view, find, pos } = await take(id, 'melee-combo');
+    draw();
+    const shield = find('shield');
+    const inverse = shield.matrixWorld.clone().invert();
+    const box = new Box3();
+    shield.traverse((node) => {
+      if (!(node instanceof Mesh)) return;
+      node.geometry.computeBoundingBox();
+      box.union(
+        node.geometry
+          .boundingBox!.clone()
+          .applyMatrix4(inverse.clone().multiply(node.matrixWorld)),
+      );
+    });
+    let gap = 0;
+    track.advance(track.length, () => {
+      draw();
+      gap = Math.max(
+        gap,
+        box.distanceToPoint(shield.worldToLocal(pos('handL'))),
+      );
+    });
+    view.dispose();
+    expect(gap).toBeLessThan(limit);
+  },
+);
+it.each([
+  ['rocketeer', true],
+  ['sniper', true],
+  ['gunner', false],
+] as const)('%s: półkrok w tył po ciężkim strzale (%s)', async (id, heavy) => {
+  const { track, draw, view, pos } = await take(id, 'aim-fire-reload');
+  const rest = [new Vector3(), new Vector3()];
+  let travel = [0, 0],
+    back = 0,
+    low = Infinity;
+  track.advance(track.length, () => {
+    draw();
+    const feet = [pos('footL'), pos('footR')];
+    if (track.enemy.current.state === 'aim') {
+      rest.forEach((p, i) => p.copy(feet[i]!));
+      travel = [0, 0];
+    }
+    feet.forEach((p, i) => {
+      if (rest[i]!.lengthSq() === 0) return;
+      travel[i] = Math.max(travel[i]!, p.distanceTo(rest[i]!));
+      back = Math.max(back, rest[i]!.z - p.z);
+      low = Math.min(low, p.y);
+    });
+  });
+  view.dispose();
+  travel.sort((a, b) => a - b);
+  expect(travel[0]).toBeLessThan(0.01);
+  expect(low).toBeGreaterThan(0.09);
+  if (heavy) expect(back).toBeGreaterThan(catchStep.reachM * 0.5);
+  else expect(travel[1]).toBeLessThan(0.01);
+});
 it('A7 Rakietnik kończy odrzut i przeładowuje w oknie odnowienia', async () => {
   const { track, draw, view, def } = await take('rocketeer', 'aim-fire-reload');
   const sample = new MotionSample(),
