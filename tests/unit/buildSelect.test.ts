@@ -77,7 +77,11 @@ it('rząd „Ostrze:” pokazuje tylko dostępne ostrze i przekazuje jawny wybó
   const buttons = [
     ...document.querySelectorAll<HTMLButtonElement>('[data-blade]'),
   ];
-  expect(buttons.map((b) => b.dataset.blade)).toEqual(['plasmaBlade']);
+  expect(buttons.map((b) => b.dataset.blade)).toEqual([
+    'plasmaBlade',
+    'infernoBlade',
+    'voltBlade',
+  ]);
   expect(buttons[0]?.querySelector('span')?.textContent).toBe('Plazmowe');
   expect(
     document.querySelector('.build-select__blades-label')?.textContent,
