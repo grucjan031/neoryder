@@ -4,13 +4,7 @@
     "stash": "Ekwipunek",
     "merge": "Łączenie"
   },
-  "rarities": [
-    "Pospolity",
-    "Rzadki",
-    "Epicki",
-    "Legendarny",
-    "Mityczny"
-  ],
+  "rarities": ["Pospolity", "Rzadki", "Epicki", "Legendarny", "Mityczny"],
   "slots": {
     "core": "Rdzeń",
     "weave": "Splot",
@@ -19,7 +13,7 @@
   },
   "slotHints": {
     "core": "moc i energia",
-    "weave": "wytrzymałość",
+    "weave": "obrona",
     "servo": "ruch",
     "lens": "celność i tempo"
   },

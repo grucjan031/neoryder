@@ -99,7 +99,7 @@ it.each(['pl', 'en'])(
     }
     expect(names.size).toBe(32);
     expect(texts.gearSetInfo('ghost').name).toBe(
-      lang === 'pl' ? 'Widmo Helixy' : 'Helix Ghost',
+      lang === 'pl' ? 'Widmo Helixy' : 'Helixa Phantom',
     );
     i18n.setLanguageForTests('pl');
     vi.resetModules();
