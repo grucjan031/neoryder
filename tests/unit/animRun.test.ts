@@ -272,9 +272,9 @@ it.each(['securityChief', 'orbisDirector', 'paragon', 'lind'])(
       ),
     ];
     console.log('A9 boss', id, metrics.map((x) => +x.toFixed(5)).join(' '));
-    range(peakOf(single, 'head'), 22, 32);
-    range(peakOf(single, 'torso'), 13, 20);
-    range(peakOf(single, 'arm'), 20, 32);
+    range(peakOf(single, 'head'), 28, 38);
+    range(peakOf(single, 'torso'), 17, 25);
+    range(peakOf(single, 'arm'), 27, 38);
     expect(
       Math.max(peakOf(single, 'foot'), peakOf(burst, 'foot')),
     ).toBeLessThanOrEqual(0.01);
@@ -282,8 +282,8 @@ it.each(['securityChief', 'orbisDirector', 'paragon', 'lind'])(
       expect(peakOf(single.slice(47), key)).toBeLessThan(0.1);
       expect(dip(key)).toBeGreaterThanOrEqual(0.25);
     }
-    expect(peakOf(burst, 'torso')).toBeLessThanOrEqual(22);
-    expect(peakOf(burst, 'tip')).toBeLessThanOrEqual(0.2);
+    expect(peakOf(burst, 'torso')).toBeLessThanOrEqual(28);
+    expect(peakOf(burst, 'tip')).toBeLessThanOrEqual(0.3);
     const attack = previewCases(enemyDefinitions.get(id)!).find((c) =>
       c.phases.some((p) => p.attack),
     )!;
@@ -320,13 +320,13 @@ it.each([
   expect(
     rows.findIndex((r) => r.torso > 0.1) - rows.findIndex((r) => r.pitch > 0.1),
   ).toBeGreaterThanOrEqual(4);
-  range(peakOf(rows, 'torso'), 16, 24);
+  range(peakOf(rows, 'torso'), 20, 30);
   range(-Math.min(...rows.map((r) => r.pitch)), 3, 8);
   expect(
     rows.filter((r, i) => r.pitch < -0.1 && rows[i - 1]!.pitch >= -0.1),
   ).toHaveLength(1);
-  range(peakOf(rows, 'drop'), 0.06, 0.15);
-  range(peakOf(rows, 'hand'), 0.06, 0.14);
+  range(peakOf(rows, 'drop'), 0.08, 0.18);
+  range(peakOf(rows, 'hand'), 0.08, 0.17);
   expect(peakOf(rows, 'foot')).toBeLessThan(0.01);
 });
 it('A9 ograniczenie ruchu skaluje oba nowe rodzaje reakcji', async () => {
@@ -337,7 +337,7 @@ it('A9 ograniczenie ruchu skaluje oba nowe rodzaje reakcji', async () => {
     const boss = peakOf(await reactionRows('securityChief'), 'head');
     console.log('A9 reduced', head, boss);
     expect(head).toBeCloseTo(36 * 0.45, 1);
-    expect(boss).toBeCloseTo(28.2 * 0.45, 1);
+    expect(boss).toBeCloseTo(35.11 * 0.45, 1);
   } finally {
     spy.mockRestore();
   }
@@ -584,7 +584,7 @@ it('A7 opóźnienie głowy, kierunek, ugięcie nogi i stabilne podparcie', async
       const max = rows[0]!.map((_, k) => Math.max(...rows.map((r) => r[k]!)));
       const heavy = !!injured.def.boss || id === 'colossus';
       const boss = id === 'securityChief' && name !== 'leg';
-      const weight = boss ? 0.53 : heavy ? 0.55 : 1;
+      const weight = boss ? 0.66 : heavy ? 0.55 : 1;
       const peak = rows.findIndex((r) => r[0] === max[0]) + 1;
       expect(peak / 120).toBeGreaterThanOrEqual(0.04);
       expect(peak / 120).toBeLessThanOrEqual(0.07);

@@ -234,9 +234,7 @@ it.each(
     expect.soft(toe).toBeGreaterThanOrEqual(0);
     expect.soft(jump).toBeLessThanOrEqual(0.12);
     expect.soft(kneelingStep).toBeLessThanOrEqual(0.12);
-    expect
-      .soft(Math.abs(head - (id === 'pistolero' ? 0.84115 : 0.8051)))
-      .toBeLessThanOrEqual(0.02);
+    expect.soft(Math.abs(head - 0.8051)).toBeLessThanOrEqual(0.02);
   } finally {
     view.dispose();
   }

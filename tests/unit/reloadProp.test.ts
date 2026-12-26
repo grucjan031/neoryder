@@ -134,7 +134,7 @@ it.each(['gunner', 'sniper', 'shotgunner', 'rocketeer', 'netter'])(
           if (!mesh.visible && !(launcher && t === 1.62)) continue;
           expect(mesh.parent).toBe(hand);
           expect(mesh.material).toEqual([
-            getMaterial('enemy'),
+            getMaterial('neon_amber'),
             getMaterial('enemyGlow'),
           ]);
           const center = mesh.getWorldPosition(new Vector3());

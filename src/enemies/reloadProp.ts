@@ -140,8 +140,8 @@ export class ReloadProp {
     this.arm = model.getObjectByName('DEF-upper_armL')!;
     this.elbow = model.getObjectByName('DEF-forearmL')!;
     this.mesh = new Mesh(this.shape(launcher), [
-      // Ciemny korpus ginie w obrysie rękawicy i na nocnym tle.
-      getMaterial('enemy'),
+      // Czerwony i ciemny korpus giną na tle zbroi; bursztyn jest już na pasach rakietnika.
+      getMaterial('neon_amber'),
       getMaterial('enemyGlow'),
     ]);
     this.mesh.name = 'reloadProp';
