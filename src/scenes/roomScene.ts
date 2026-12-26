@@ -1,3 +1,4 @@
+import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
 import { MovingPieces, movingObstacles } from '../world/movingPieces';
 import {
@@ -78,6 +79,7 @@ import { ScatterProps, isScatterModel } from '../world/scatterProps';
 import { ScatterRenderer } from '../render/scatterRenderer';
 import { getLiteFx } from '../render/fxMode';
 import type { HazardTarget } from '../world/hazards';
+import { Footing } from '../world/footing';
 import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
 import { DoorView } from '../render/doorView';
@@ -225,7 +227,6 @@ import type { DefinitionPatch } from '../core/metaTypes';
 import { SynergySystem } from '../progression/synergies';
 import { talentIndex } from '../progression/talentSchema';
 import { TalentSystem } from '../progression/talents';
-import { perkCarry } from '../progression/perks';
 import { ScenePerks } from './scenePerks';
 import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
@@ -265,6 +266,7 @@ export type RoomCombatState = Pick<
   | 'energy'
   | 'loadout'
   | 'echoCharge'
+  | 'perkCounters'
   | 'talents'
   | 'powerLevels'
   | 'threatLevel'
@@ -357,6 +359,7 @@ export class RoomScene implements Scene {
   /** Oprawa walki z bossem (kosmetyka); tylko w pokoju bossa. */
   private bossFx?: BossArenaFx;
   protected player!: PlayerController;
+  private footing!: Footing;
   private legs?: FppLegs;
   private previous!: PlayerState;
   private fpsCamera!: FpsCamera;
@@ -789,6 +792,7 @@ export class RoomScene implements Scene {
       playerDefaults,
       this.platformFloors,
     );
+    this.footing = new Footing(this.layout, ctx.tuning);
     this.applyImplants();
     this.applyTalents();
     this.health.set(this.run.hp);
@@ -1191,9 +1195,6 @@ export class RoomScene implements Scene {
       held: () => this.heldItem?.held ?? this.loadout.startHeld ?? 'blade',
       aim: () => this.heldItem?.aim ?? 0,
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
-      ...('seed' in this.run
-        ? { carry: perkCarry(ctx, `${this.run.seed}:${this.run.startedAtMs}`) }
-        : {}),
     });
     this.createExecute();
     this.blade = new PlasmaBlade(
@@ -1544,6 +1545,7 @@ export class RoomScene implements Scene {
       else this.pendingAllies.push(ally);
     }
     this.emitHealth();
+    this.perks.restoreCounters(this.run.perkCounters);
     this.heldItem.reset(this.loadout.startHeld);
     this.world.step();
     // Drużyna z kryjówki wchodzi z graczem do każdego pokoju, ze zdrowiem z zapisu runu.
@@ -1662,11 +1664,12 @@ export class RoomScene implements Scene {
         matrices: Matrix4[];
       }
     >();
+    const seams = separateSeams(this.layout.blocks);
     await Promise.all(
-      this.layout.blocks.map(async (block) => {
+      this.layout.blocks.map(async (block, index) => {
         const {
-          size,
-          position,
+          size: solidSize,
+          position: solidPosition,
           model,
           material: blockMaterial,
           rotation,
@@ -1678,8 +1681,8 @@ export class RoomScene implements Scene {
         } = block;
         if (
           this.props?.claim({
-            size,
-            position,
+            size: solidSize,
+            position: solidPosition,
             ...(rotation ? { rotation } : {}),
             ...(model ? { model } : {}),
             ...(destructible !== undefined ? { destructible } : {}),
@@ -1696,14 +1699,15 @@ export class RoomScene implements Scene {
         this.world.createCollider(
           blockCollider(
             this.rapier.ColliderDesc,
-            size,
-            position,
+            solidSize,
+            solidPosition,
             quaternion,
             false,
             bodyOnly.has(block),
           ),
         );
         if (visible === false) return;
+        const { size, position } = seams.get(index) ?? block;
         if (
           instance &&
           this.staticWorld &&
@@ -2096,7 +2100,8 @@ export class RoomScene implements Scene {
   }
 
   /** Czy wróg postawiony w punkcie nie wyrośnie na oczach gracza (poza kadrem albo za przeszkodą). */
-  private spawnHidden(): (point: Vec3) => boolean {
+  /** Test punktu spawnu dla bieżącego kadru: true, gdy gracz go nie widzi. */
+  spawnHidden(): (point: Vec3) => boolean {
     const player = this.player.getState();
     const { origin, dir } = this.aim();
     const { camera, tuning } = this.ctx;
@@ -2639,6 +2644,7 @@ export class RoomScene implements Scene {
     this.mechanisms?.step(dt);
     this.metro?.step(dt);
     this.player.step(pdt, input, wind);
+    this.recoverFall(pdt);
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));
@@ -3084,7 +3090,7 @@ export class RoomScene implements Scene {
       }
     this.renderAllies(alpha, frameDt);
     this.projectileView.render(alpha);
-    this.debrisView.render(alpha);
+    this.debrisView.render(alpha, this.ctx.camera?.position);
     this.explosionView.render(frameDt);
     this.statusView.render(alpha, frameDt);
     this.hitSparksView.render(frameDt);
@@ -3102,7 +3108,7 @@ export class RoomScene implements Scene {
     this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
     this.flyingBlade.root.visible &&= this.state === 'playing';
     this.barrierView.advance(frameDt);
-    this.perks.render(frameDt, this.ctx);
+    this.perks.render(frameDt, this.ctx, this.spellFx?.density);
     this.lightningView.advance(frameDt);
     const camera = this.ctx.camera;
     const powers = this.powers.all;
@@ -3474,6 +3480,17 @@ export class RoomScene implements Scene {
     gate.collider.setEnabled(!open);
   }
 
+  /** Dziura w mapie nie kończy gry: gracz wraca na ostatnią podłogę, na której stał. */
+  protected recoverFall(dt: number): void {
+    const p = this.player.getState();
+    const back = this.footing.step(
+      dt,
+      { ...p.position, y: p.position.y - p.height / 2 },
+      p.grounded,
+    );
+    if (back) this.teleportPlayer(back, (p.yaw * 180) / Math.PI);
+  }
+
   teleportPlayer(position: Vec3, yawDeg: number): void {
     this.player.teleport({
       ...position,
@@ -3598,7 +3615,15 @@ export class RoomScene implements Scene {
     );
   }
 
-  exportState(): Pick<RunState, 'hp' | 'energy' | 'echoCharge'> & {
+  /** Liczniki perków z punktu kontrolnego; wołać po `resetLevelCombat`. */
+  restorePerkCounters(counters: RunState['perkCounters']): void {
+    this.perks.restoreCounters(counters);
+  }
+
+  exportState(): Pick<
+    RunState,
+    'hp' | 'energy' | 'echoCharge' | 'perkCounters'
+  > & {
     squad?: SquadMemberState[];
   } {
     return {
@@ -3607,6 +3632,7 @@ export class RoomScene implements Scene {
       ...(this.powers?.storedEchoCharge
         ? { echoCharge: this.powers.storedEchoCharge }
         : {}),
+      ...(this.perks?.counters ? { perkCounters: this.perks.counters } : {}),
       ...(this.squad.size > 0 ? { squad: this.squad.exportState() } : {}),
     };
   }

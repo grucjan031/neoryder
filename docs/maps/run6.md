@@ -19,6 +19,7 @@ Jeden styl: **ciasny, ciepły, prowizoryczny targ azjatycko-słowiański pod bet
 - Strefy mają własne barwy (`run6_wall`, `run6_plank`, `run6_tile`, `run6_mint`, `run6_tin`, `run6_floor`, `run6_ceiling`): drewno w bramie, garkuchniach i herbaciarni, kobaltowe kafle w hali rybnej, mięta w gabinecie, fioletowa blacha w pasażu i doku. Pole `wash` w `arenaMaterials.json` barwi wspólną teksturę bez nowego pliku.
 - Gołe ściany i galerie zabudowują moduły `run6_wall_shutter`, `_lantern`, `_parts`, `_fish`, `_tea` (`cladding()` w `_run6Kit.mjs`).
 - Elementy interaktywne: `great-kettle` (zawór na słupie galerii, x −9,1, z 11) zalewa środek placu parą, odnawia się po 26 s; `tuna-hook` (dźwignia przy wejściu do hali, x 10,3, z 19) zrzuca trzymetrowego tuńczyka, który ogłusza wrogów i zostaje jako osłona; `no-questions-kit` (dozownik na ladzie gabinetu) wydaje jednorazowy zapas.
+- Świetliki dachu mają od 25 XII niewidoczne pokrywy: deszcz i światło przechodzą, gracz ani wróg nie.
 - Modele: `tools/blender/sets/run6_targ.py`.
 
 ## 2. Układ

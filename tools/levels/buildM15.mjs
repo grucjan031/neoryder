@@ -200,23 +200,31 @@ const encounter = (id, wave, spawnPoints, after, extra = {}) => ({
   ...extra,
 });
 const encounters = [
-  encounter('wylom', 'm15Wylom', east, undefined, {
+  encounter('wylom', 'm15Wylom', [...east, west], undefined, {
     untilObjective: 'antresola',
   }),
-  encounter('kladka', 'm15Kladka', east, 'antresola', {
+  encounter('kladka', 'm15Kladka', [...east, west], 'antresola', {
     untilObjective: 'lacznosc',
     hackerTarget: 'lacznosc',
     deployment: {
-      sniper: [v(6, 5.5, 1)],
-      hacker: [floor(1.4, 12.3), floor(2.6, 12.6)],
-      shielder: [east[1]],
+      // Gra bierze pierwsze stanowisko poza kadrem gracza.
+      sniper: [v(6, 5.5, 1), v(20, 5.5, -9.5), v(9, 5.5, 12)],
+      // Każde ma czystą linię strzału do terminala.
+      hacker: [
+        floor(1.4, 12.3),
+        floor(2.6, 12.6),
+        // Wewnątrz łączności: ze stacji nie widać, jak wchodzą.
+        floor(2.5, 15.5),
+        floor(8.5, 19.5),
+      ],
+      shielder: [east[1], west],
     },
   }),
-  encounter('ekstrakcja', 'm15Magazyn', east, 'lacznosc', {
+  encounter('ekstrakcja', 'm15Magazyn', [...east, west], 'lacznosc', {
     bossFor: 'magazyn',
     untilObjective: 'magazyn',
   }),
-  encounter('napor', 'm15Zastawka', [east[0], west], 'magazyn', {
+  encounter('napor', 'm15Zastawka', [...east, west], 'magazyn', {
     repeatUntil: 'zastawka',
     deployment: { turret: [west] },
   }),

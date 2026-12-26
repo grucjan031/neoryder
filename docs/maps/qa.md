@@ -37,6 +37,8 @@ Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapi
 
 Kryjówkę sprawdza się tak samo, id `hideout` (`tools/maps/hubRoom.ts`; wrogowie i ich trasy nic tam nie znaczą).
 
+Id misji (`m01`…`m20`) działają tak samo (`tools/maps/missionRoom.ts`); sonda startuje też ze wszystkich punktów kontrolnych. Szybki wariant `--stand` stawia gracza na osiach i przekątnych każdej posadzki i liczy przeloty przez podłogę (wymagane 0).
+
 - **UPADEK, POZA OBRYSEM:** gracz wydostał się z mapy. Zawsze błąd do naprawy; `--trace` wypisuje drogę do wskazanego punktu.
 - **PUŁAPKA:** miejsce, z którego nie da się wrócić do startu. Zwykle kieszeń szersza niż 0,7 m za meblem: dosuń mebel do ściany albo zostaw ≥ 1 m.
 - **azyl bez wrogów:** obszar, do którego gracz dochodzi, a wrogowie nie mają trasy. Dopuszczalny tylko celowo (tory metra). Przejście między meblami musi mieć ≥ 1 m (kapsuła wroga 0,8 m + luz siatki).
@@ -54,6 +56,10 @@ Kryjówkę sprawdza się tak samo, id `hideout` (`tools/maps/hubRoom.ts`; wrogow
 - **Niewidzialna ściana dla ciała:** kapsuła staje dalej niż 0,35 m od widocznej powierzchni. Dopuszczalna przy granicy mapy i przy okrągłych lub ażurowych modelach.
 
 Nowy albo zmieniony GLB wymaga `node tools/maps/bakeDecorShapes.mjs <model…>`; bez kształtu kule przelatują przez model, a test `bulletBlockers` nie przechodzi.
+
+## A4. Audyt migotania
+
+`node tools/maps/coplanarAudit.mjs <id...> --probe <katalog z playerProbe --out>` szuka dwóch widocznych powierzchni z różnych materiałów w jednej płaszczyźnie (także wewnątrz jednego GLB), patrząc promieniami z oczu gracza. Parę wewnątrz modelu rozsuwa `node tools/maps/separateModelSeams.mjs <model…>`: uruchom je po każdym eksporcie z Blendera, przed `bakeDecorShapes.mjs`; lampy ze spodem w `y = 0` z `--hanging`. Bryły mapy rozsuwa sama gra (`src/world/blockSeams.ts`). Zostaje para model i bryła: tę odsuń w generatorze o co najmniej 3 mm. Trafienia, w których oko stoi wewnątrz modelu, pomiń.
 
 ## B. Kontrola obrazu (oko, nie automat)
 

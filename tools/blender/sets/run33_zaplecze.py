@@ -19,7 +19,7 @@ MODELS.clear()
 def run33_head(r):
     # Marmurowa głowa Prezesa, ok. 3,1 m, na podkładach; miejsce na uśmiech czeka na dostawę.
     before = set(r.children)
-    M = PORC
+    M = MARBLE
 
     bell = lambda u, v: exp(-u*u-v*v)  # noqa: E731
     # Profil: wysokość, półszerokość, przód, tył.
@@ -109,14 +109,14 @@ def run33_hand(r):
     for i in range(6):
         box(r, "deska", 0, .14, -.5+i*.2, 1.8, .035, .16, PINE)
     before = set(r.children)
-    form(r, "mankiet", 0, 0, [(0, .42, .36, 0), (.08, .44, .38, 0), (.3, .42, .36, 0), (.34, .3, .24, 0)], PORC, 18)
+    form(r, "mankiet", 0, 0, [(0, .42, .36, 0), (.08, .44, .38, 0), (.3, .42, .36, 0), (.34, .3, .24, 0)], MARBLE, 18)
     rod(r, "spinka", (.4, .18, .05), (.47, .18, .05), .07, BRASS, 12)
-    form(r, "nadgarstek", 0, 0, [(.3, .27, .2, 0), (.55, .27, .19, 0), (.85, .38, .2, 0), (1.15, .42, .2, 0), (1.3, .38, .17, 0)], PORC, 16)
+    form(r, "nadgarstek", 0, 0, [(.3, .27, .2, 0), (.55, .27, .19, 0), (.85, .38, .2, 0), (1.15, .42, .2, 0), (1.3, .38, .17, 0)], MARBLE, 16)
 
     def finger(pts, w):
         for i, (p, q) in enumerate(zip(pts, pts[1:])):
-            rod(r, "czlon", p, q, w*(1-.08*i), PORC, 10)
-            ball(r, "staw", *q, w*(1.02-.08*i), PORC, 10, 6)
+            rod(r, "czlon", p, q, w*(1-.08*i), MARBLE, 10)
+            ball(r, "staw", *q, w*(1.02-.08*i), MARBLE, 10, 6)
     finger([(-.28, 1.2, 0), (-.3, 1.6, .02), (-.31, 1.88, .02), (-.31, 2.1, .0)], .105)
     for i, x in enumerate((-.06, .15, .34)):
         finger([(x, 1.22, 0), (x, 1.44-.04*i, .16), (x, 1.24-.03*i, .32), (x, 1.05, .24)], .1-.008*i)

@@ -23,7 +23,7 @@ const RING = 4.6;
 const BRIDGE_Y = floors[1];
 
 function tower(k) {
-  k.deco('pr_tower', 0, 0, 0);
+  k.deco('pr_tower', 0, 0.003, 0);
   // Ośmiokąt przybliżony trzema prostopadłościanami.
   const octagon = (span, y0, y1) => {
     for (const [w, d] of [

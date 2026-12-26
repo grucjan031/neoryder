@@ -1128,6 +1128,11 @@ PAINTINGS = {
     "cook": (332, 640, 832, "Reklama robota kuchennego"), "moon": (331, 1024, 576, "Obraz: Księżyc w leasingu"),
     "dandelion": (331, 640, 832, "Tablica botaniczna: mlecz"), "nettle": (330, 640, 832, "Tablica botaniczna: pokrzywa"),
     "cave": (332, 1024, 576, "Malowidło: rodzina przy telewizorze"), "sock": (330, 640, 832, "Obraz: ołtarz skarpet"),
+    "laundry": (340, 1024, 576, "Obraz: pranie na ulicy"), "tram": (340, 1024, 576, "Obraz: tramwaj w deszczu"),
+    "radio": (341, 640, 832, "Obraz: rodzina słucha radia"), "rain": (341, 640, 832, "Obraz: sprzedawca deszczu w słoikach"),
+    "smoke": (340, 1024, 576, "Obraz: dymy nad miastem"), "geese": (341, 640, 832, "Drzeworyt: płanetnik nad wsią"),
+    "well": (341, 640, 832, "Drzeworyt: grająca studnia"), "thistle": (341, 640, 832, "Tablica botaniczna: ostropest"),
+    "plantain": (341, 640, 832, "Tablica botaniczna: babka"), "strike": (340, 1024, 576, "Obraz: strajk portowy, o który nie wolno pytać"),
 }
 
 
@@ -1152,7 +1157,9 @@ def painting(key, w, h):
     from PIL import Image, ImageOps
     seed = PAINTINGS[key][0] if key in PAINTINGS else BAND_SEED
     with Image.open(RAW / f"{key}_{seed}.png") as im:
-        return ImageOps.fit(tame(im.convert("RGB")), (w, h), Image.LANCZOS)
+        # Tablice z rycin mają u dołu udawane pismo modelu obrazów: przycięcie brzegu je usuwa.
+        bleed = .045 if key in ("thistle", "plantain") else 0
+        return ImageOps.fit(tame(im.convert("RGB")), (w, h), Image.LANCZOS, bleed)
 
 
 BAND_SEED = 331
