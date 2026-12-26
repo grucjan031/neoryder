@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { PerspectiveCamera, Scene } from 'three';
+import { InstancedMesh, PerspectiveCamera, Scene } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { describe, expect, it, vi } from 'vitest';
 import { EventBus } from '../../src/core/events';
@@ -17,6 +17,76 @@ import {
 const d = enemyDefinitions.get('assaulter')!;
 const cases = animationCases(d);
 describe('anim-test', () => {
+  it.each(['death-head', 'death-b', 'death-f', 'death-l', 'death-r'])(
+    'A9 %s rozpad na pierwszej klatce po upadku i deterministyczny restart',
+    async (id) => {
+      const scene = new AnimTest();
+      const three = new Scene();
+      const commands = new CommandRegistry();
+      const load = vi
+        .spyOn(GLTFLoader.prototype, 'loadAsync')
+        .mockImplementation((url) =>
+          new GLTFLoader().parseAsync(
+            Uint8Array.from(readFileSync('public' + url)).buffer,
+            '',
+          ),
+        );
+      vi.stubGlobal('location', { search: '?case=' + id });
+      const fragments = () => {
+        const mesh = three.getObjectByName('combat-flashes')!.parent!;
+        if (!(mesh instanceof InstancedMesh)) throw Error('Brak odłamków');
+        return mesh.instanceMatrix.array.slice(0, mesh.count * 16);
+      };
+      try {
+        await scene.init(
+          {
+            camera: new PerspectiveCamera(),
+            commands,
+            tuning,
+            loop: new GameLoop({ step() {}, render: () => scene.render() }),
+            debug: true,
+            rng: new Rng(1),
+            bus: new EventBus(),
+          },
+          three,
+        );
+        const length = Number(scene.query('animLength'));
+        const fall = Math.ceil(0.52 / SIM_DT);
+        expect(length).toBe(fall + 30);
+        const first = fragments();
+        commands.execute('anim step ' + (length - 31));
+        const chips = fragments().length;
+        expect(chips).toBeGreaterThan(0);
+        commands.execute('anim step 1');
+        const burst = fragments();
+        expect(burst.length).toBeGreaterThan(chips);
+        commands.execute('anim step 29');
+        const last = fragments();
+        expect(last).not.toEqual(burst);
+        scene.render();
+        expect(fragments()).toEqual(last);
+        const old = three.getObjectByName('combat-flashes')!;
+        commands.execute('anim restart');
+        expect(three.getObjectByName('combat-flashes')).not.toBe(old);
+        expect(fragments()).toEqual(first);
+        for (let i = 1; i < length; i++) commands.execute('anim step 1');
+        expect(fragments()).toEqual(last);
+        console.log(
+          'A9',
+          id,
+          length,
+          chips / 16,
+          burst.length / 16,
+          last.length / 16,
+        );
+      } finally {
+        scene.dispose();
+        load.mockRestore();
+        vi.unstubAllGlobals();
+      }
+      expect(three.getObjectByName('combat-flashes')).toBeUndefined();
+    },
+  );
   it('odtwarza tę samą pozę GLB po restart, step 60 i 60 razy step 1', async () => {
     const scene = new AnimTest();
     const camera = new PerspectiveCamera();

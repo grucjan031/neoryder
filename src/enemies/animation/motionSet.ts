@@ -533,7 +533,12 @@ export class MotionSample {
         shot < metadata.Pistols_Fire.durationS &&
         (state === 'burst' || state === 'swing' || state === 'cooldown')
       )
-        return this.play('Pistols_Fire', shot, true, 1);
+        return this.play(
+          b.shotLeft ? 'Pistols_Fire_L' : 'Pistols_Fire',
+          shot,
+          true,
+          1,
+        );
       if (cover?.phase === 'peekOut' || cover?.phase === 'peekIn') {
         const u = cover.phase === 'peekOut' ? cover.phaseT : 1 - cover.phaseT;
         return this.play('Pistols_Raise', u, true, u);

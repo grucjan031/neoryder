@@ -23,6 +23,9 @@ import { SIM_DT } from '../core/loop';
 import { tuning } from '../core/tuning';
 import { deathDirection, deathDuration } from '../enemies/enemyDeath';
 import { advanceGait } from '../enemies/enemyAnimation';
+import { DebrisSystem } from '../vfx/debris';
+import { DebrisRenderer } from '../vfx/debrisRenderer';
+import { EnemyShatter } from '../vfx/enemyShatter';
 import {
   bindMotion,
   alertClip,
@@ -67,6 +70,8 @@ interface AnimCase {
 }
 const ticks = (seconds: number) => Math.round(seconds / SIM_DT);
 const idle = (seconds: number): Phase => ({ seconds, state: 'idle' });
+const deathPreviewS = (d: EnemyDefinition) =>
+  Math.ceil(deathDuration([], tuning.enemies, d) / SIM_DT) * SIM_DT + 0.5;
 
 export function animationCases(d: EnemyDefinition): AnimCase[] {
   const c = tuning.enemies.cover;
@@ -81,11 +86,9 @@ export function animationCases(d: EnemyDefinition): AnimCase[] {
   ): AnimCase => ({
     id,
     phases: [
-      idle(lethal ? 0.3 : 0.5),
+      ...(lethal ? [] : [idle(0.5)]),
       {
-        seconds: lethal
-          ? Math.ceil(deathDuration([], tuning.enemies, d) / SIM_DT) * SIM_DT
-          : 1,
+        seconds: lethal ? deathPreviewS(d) : 1,
         state: lethal ? 'dead' : 'idle',
         hit: { from, zone, lethal },
       },
@@ -223,7 +226,11 @@ export function previewCases(d: EnemyDefinition): AnimCase[] {
           state: 'cooldown',
           seconds: Math.max(
             d.cooldownS,
-            t.aimHoldS + metadata[reloadClip(d)].durationS + t.reloadMarginS,
+            (d.id === 'shotgunner'
+              ? metadata.Launcher_Fire.durationS
+              : t.aimHoldS) +
+              metadata[reloadClip(d)].durationS +
+              t.reloadMarginS,
           ),
         },
       ],
@@ -248,11 +255,9 @@ export function previewCases(d: EnemyDefinition): AnimCase[] {
       cases.push({
         id: 'death-' + to,
         phases: [
-          idle(d.telegraphS),
           {
             state: 'dead',
-            seconds:
-              Math.ceil(deathDuration([], tuning.enemies, d) / SIM_DT) * SIM_DT,
+            seconds: deathPreviewS(d),
             hit: { ...hit, lethal: true },
           },
         ],
@@ -444,9 +449,12 @@ export function previewCases(d: EnemyDefinition): AnimCase[] {
   );
 }
 
-function impact(hit: Hit, d: EnemyDefinition, bus: EventBus) {
+function hitDirection(hit: Hit) {
   const angle = (directions[hit.from] * Math.PI) / 180;
-  const dir = { x: -Math.sin(angle), y: 0, z: -Math.cos(angle) };
+  return { x: -Math.sin(angle), y: 0, z: -Math.cos(angle) };
+}
+function impact(hit: Hit, d: EnemyDefinition, bus: EventBus) {
+  const dir = hitDirection(hit);
   const headshot = hit.zone === 'head';
   const leg = hit.zone.startsWith('leg');
   const point = {
@@ -603,7 +611,8 @@ export function animationTrack(
     if (id === 'aim-fire-reload' && p.state === 'cooldown')
       bindMotion(s, { cooldownS: p.seconds });
     if (p.hit) {
-      if (i === 0) lastDir = impact(p.hit, definition, bus);
+      if (i === 0)
+        lastDir = frame ? impact(p.hit, definition, bus) : hitDirection(p.hit);
       const dir = lastDir;
       bindMotion(s, { dir, headshot: p.hit.zone === 'head' && p.hit.lethal });
       if (p.hit.lethal)
@@ -639,6 +648,12 @@ export function animationTrack(
   }
   let lastDir: ReturnType<typeof impact> | undefined;
   const first = sample();
+  // Śmierć zaczyna się w klatce 0. Widok i rozpad muszą już słuchać zdarzeń.
+  let firstHit = frames[0]!.phase.hit;
+  function start() {
+    if (firstHit) impact(firstHit, definition, bus);
+    firstHit = undefined;
+  }
   // Widok wyznacza kierunek chodu z przesunięcia także w klatce 0.
   const heading = ((frames[0]!.phase.heading ?? 0) * Math.PI) / 180;
   const previous = {
@@ -660,11 +675,13 @@ export function animationTrack(
   };
   return {
     enemy,
+    start,
     length: frames.length,
     get frame() {
       return frame;
     },
     advance(n: number, draw?: () => void) {
+      start();
       for (let j = 0; j < n && frame < frames.length - 1; j++) {
         frame++;
         enemy.previous = enemy.current;
@@ -764,16 +781,54 @@ function makeTake(d: EnemyDefinition, id: string) {
   const bus = new EventBus();
   const track = animationTrack(d, id, bus);
   const view = createEnemyView(track.enemy, true, bus);
+  const root = new Group();
+  root.add(view.root);
+  const debris = id.startsWith('death-')
+    ? new DebrisSystem({
+        maxDebris: tuning.vfx.maxDebris,
+        tuning: tuning.vfx,
+        seed: track.enemy.id,
+      })
+    : undefined;
+  const renderer = debris && new DebrisRenderer(debris);
+  const shatter =
+    debris &&
+    new EnemyShatter(bus, debris, {
+      tuning,
+      positionOf: () => track.enemy.current.position,
+      keepsBody: () => d.boss?.deathStyle === 'collapse',
+      collapse: {
+        tuning: tuning.enemies,
+        ageOf: () => track.enemy.current.stateTimeS,
+      },
+    });
+  if (renderer) {
+    root.add(renderer.root);
+    bus.emit('entity_spawned', { id: track.enemy.id, kind: d.kind });
+  }
   let feet: ReturnType<typeof probe> | undefined;
   function draw() {
+    if (!track.frame) track.start();
     view.render(1, track.frame === 0 ? 0 : SIM_DT);
     // EnemyView odkłada mikser do onBeforeRender. Każdy pośredni
     // krok musi zużyć tę kolejkę, również przy jednym „step 60”.
     const flush: unknown = Reflect.get(view, 'advanceAnimation');
     if (typeof flush === 'function') flush.call(view);
     view.root.updateMatrixWorld(true);
+    if (track.frame) {
+      debris?.step(SIM_DT);
+      shatter?.step(SIM_DT);
+    }
+    renderer?.render(1);
   }
-  return { track, view, draw, read: () => (feet ??= probe(view))() };
+  function dispose() {
+    root.removeFromParent();
+    shatter?.dispose();
+    debris?.clear();
+    renderer?.dispose();
+    view.dispose();
+  }
+  return { track, root, draw, dispose, read: () => (feet ??= probe(view))() };
 }
 
 const cameras = { front: 0, side: 90, back: 180, three: 45, player: 0 };
@@ -853,7 +908,7 @@ export class AnimTest implements Scene {
     // mikser i nakładki synchronicznie w komendzie restart.
     this.spare = this.create();
     await Promise.resolve();
-    this.root.add(this.take.view.root);
+    this.root.add(this.take.root);
     three.add(this.root);
     this.take.draw();
     this.render();
@@ -880,10 +935,10 @@ export class AnimTest implements Scene {
       );
   }
   private restart() {
-    this.take.view.dispose();
+    this.take.dispose();
     this.take = this.spare;
     this.spare = this.create();
-    this.root.add(this.take.view.root);
+    this.root.add(this.take.root);
     this.take.draw();
   }
   step(dt: number) {
@@ -918,8 +973,8 @@ export class AnimTest implements Scene {
   }
   dispose() {
     for (const off of this.off) off();
-    this.take?.view.dispose();
-    this.spare?.view.dispose();
+    this.take?.dispose();
+    this.spare?.dispose();
     this.grid.dispose();
     if (this.atmosphere) Object.assign(tuning.render, this.atmosphere);
     this.root.removeFromParent();

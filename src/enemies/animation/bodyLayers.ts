@@ -412,9 +412,13 @@ export class BodyLayers {
     for (const bone of this.spine) rotateWorld(bone, part);
     if (aimWeight === 0) return;
     if (this.ranged && this.rifle) {
+      // Podrzut ma tylko ta lufa, z której padł strzał.
+      const fromLeft = !!(this.leftPistol && b.shotLeft);
       forward
         .set(0, 0, 1)
-        .applyQuaternion(this.rifle.getWorldQuaternion(parent));
+        .applyQuaternion(
+          (fromLeft ? this.leftPistol! : this.rifle).getWorldQuaternion(parent),
+        );
       // Klip strzału trwa dłużej niż faza ataku, więc o odrzucie decyduje klip, a nie sam stan.
       const recoil =
         (kick ??
@@ -436,7 +440,11 @@ export class BodyLayers {
           .set(0, 0, 1)
           .applyQuaternion(this.rifle.getWorldQuaternion(parent));
       }
-      const elevation = pitch + recoil;
+      if (fromLeft)
+        forward
+          .set(0, 0, 1)
+          .applyQuaternion(this.rifle.getWorldQuaternion(parent));
+      const elevation = pitch + (fromLeft ? 0 : recoil);
       lateral.set(
         Math.sin(aim) * Math.cos(elevation),
         Math.sin(elevation),
@@ -447,11 +455,11 @@ export class BodyLayers {
         turn.slerp(local.identity(), 1 - aimWeight);
       if (this.leftPistol) {
         rotateWorld(this.elbows[1]!, turn);
-        // W Pistols_Fire odrzut ma tylko prawa lufa.
+        const raised = pitch + (fromLeft ? recoil : 0);
         lateral.set(
-          Math.sin(aim) * Math.cos(pitch),
-          Math.sin(pitch),
-          Math.cos(aim) * Math.cos(pitch),
+          Math.sin(aim) * Math.cos(raised),
+          Math.sin(raised),
+          Math.cos(aim) * Math.cos(raised),
         );
         forward
           .set(0, 0, 1)

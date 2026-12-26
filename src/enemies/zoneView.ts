@@ -187,6 +187,8 @@ export class ZoneView {
   private readonly inverse = new Matrix4();
   private readonly a = new Vector3();
   private readonly b = new Vector3();
+  private readonly edge = new Vector3();
+  private readonly offset = new Vector3();
   private ageS = 0;
 
   constructor(
@@ -536,8 +538,14 @@ export class ZoneView {
       const shake =
         progress > 0.8 ? Math.sin(this.ageS * 60) * k.propShakeM : 0;
       mid.x += shake;
-      mid.y += radius * Math.sin(angle);
-      mid.z += radius * Math.cos(angle);
+      // Dłonie w wyrzucie nie są na jednej wysokości: skrzynia zostaje prostopadle do ich osi.
+      const axis = this.edge.copy(this.b).sub(this.a).normalize();
+      this.offset.set(0, radius * Math.sin(angle), radius * Math.cos(angle));
+      mid.add(
+        this.offset
+          .addScaledVector(axis, -this.offset.dot(axis) * lift)
+          .setLength(radius),
+      );
       if (this.groundYaw !== undefined && pickup > 0) {
         // Po zmianie kierunku przed chwytem dopasuj miejsce podparcia
         // wzdłuż krawędzi, tylko w granicach wolnego miejsca po bokach dłoni.

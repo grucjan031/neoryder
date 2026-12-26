@@ -1474,7 +1474,7 @@ Boss z `counterOnReflect` po trafieniu własnym odbitym pociskiem emituje
 **Boss2.** Wzorce `swarm` (pola `summon` + `heightM`) i `malfunction` (`shotCount`,
 `projectileSpeed`, `projectileLifetimeS`, `stallS`, `vulnerableMult`, pola ciężkiego pocisku);
 `fan` i `malfunction` mają opcjonalne `visualScale`, `projectileTags`, `explode`.
-`bossSchema`: `view: 'scrapMech'` (widok bez GLB, `createEnemyView`), `alternateMuzzle`.
+`bossSchema`: `view: 'scrapMech'` (widok bez GLB, `createEnemyView`), `alternateMuzzle`. Strzelec z dwoma pistoletami ma w danych `muzzleLeft`: kolejne strzały idą na zmianę z `muzzle` i `muzzleLeft`, a snapshot podaje `shotLeft` dla ostatniego strzału.
 `droneFields`: `look` (`scrapBot` | `kamikaze` | `bomb`) i `kamikaze` (`triggerM`, `blastRadiusM`, `fuseS`,
 `weaveRadS`). `enemySchema.bossMinion`. `ProjectileSpec.visualScale`; `forEachActive` podaje ją
 jako piąty argument. Telegrafy `enemy_telegraph.kind` = `'swarm'` / `'malfunction'`. Debug:

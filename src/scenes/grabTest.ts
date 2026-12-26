@@ -480,6 +480,7 @@ export class GrabTest implements Scene {
 
   dispose(): void {
     this.clearTargets();
+    this.manager.dispose();
     for (const off of this.off.splice(0)) off();
     this.energy.dispose();
     this.statuses.dispose();

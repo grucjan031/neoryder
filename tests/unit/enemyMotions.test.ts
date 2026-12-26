@@ -554,6 +554,37 @@ it.each([trooper, gunner])(
   },
 );
 
+it.each([false, true])(
+  'podrzut ma tylko lufa, z której padł strzał (lewa: %s)',
+  async (shotLeft) => {
+    const d = enemyDefinitions.get('pistolero')!;
+    const { view, find, b, draw } = await fixture(d, 'aim');
+    try {
+      b.stateTimeS = 1;
+      for (let i = 0; i < 30; i++) draw();
+      Object.assign(b, { state: 'burst', shotLeft });
+      const lift = [0, 0];
+      for (const age of [0, dt, 2 * dt, 3 * dt]) {
+        b.shotTimeS = age;
+        draw();
+        for (const [j, name] of ['rifle', 'pistol_L'].entries())
+          lift[j] = Math.max(
+            lift[j]!,
+            (Math.asin(
+              new Vector3(0, 0, 1).transformDirection(find(name).matrixWorld).y,
+            ) *
+              180) /
+              Math.PI,
+          );
+      }
+      expect(lift[shotLeft ? 1 : 0]).toBeGreaterThan(25);
+      expect(lift[shotLeft ? 0 : 1]).toBeLessThan(2);
+    } finally {
+      view.dispose();
+    }
+  },
+);
+
 it('A5 obie lufy w ruchu, kolejne strzały oraz koniec odrzutu', async () => {
   const d = enemyDefinitions.get('pistolero')!;
   const { view, find, a, b, draw } = await fixture(d, 'aim');

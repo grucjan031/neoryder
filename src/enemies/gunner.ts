@@ -96,6 +96,8 @@ export class Gunner implements Enemy {
   private stunS = 0;
   private strafe = 0;
   private shots = 0;
+  /** Następny strzał z lewej lufy (`muzzleLeft`). */
+  private leftNext = false;
   private nextShotS = 0;
   private probeS = 0;
   private readonly nudge = new RouteNudge();
@@ -510,7 +512,8 @@ export class Gunner implements Enemy {
 
   private muzzle(): Vec3 {
     const { position: p, yaw } = this.current;
-    const m = this.ranged.muzzle;
+    const m =
+      (this.leftNext && this.definition.muzzleLeft) || this.ranged.muzzle;
     return {
       x: p.x + Math.cos(yaw) * m.x + Math.sin(yaw) * m.z,
       y: p.y + m.y,
@@ -1241,6 +1244,10 @@ export class Gunner implements Enemy {
       lifetimeS: this.ranged.projectileLifetimeS,
       tags: this.ranged.projectileTags ?? ['#gun'],
     });
+    if (this.definition.muzzleLeft) {
+      this.current.shotLeft = this.leftNext;
+      this.leftNext = !this.leftNext;
+    }
   }
 
   /**

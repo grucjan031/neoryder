@@ -25,10 +25,15 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
+import * as save from '../../src/core/save';
 import { enemyDefinitions } from '../../src/enemies/registry';
 import { advanceGait } from '../../src/enemies/enemyAnimation';
 import { createEnemyView, prepareEnemyView } from '../../src/enemies/views';
-import { animationTrack, shoeHeight } from '../../src/scenes/animTest';
+import {
+  animationTrack,
+  previewCases,
+  shoeHeight,
+} from '../../src/scenes/animTest';
 import { EventBus } from '../../src/core/events';
 
 beforeAll(() => {
@@ -63,6 +68,280 @@ async function take(id: string, name: string, speed?: number) {
 }
 
 const gait = tuning.enemies.directionalGait;
+async function reactionRows(
+  id: string,
+  count = 1,
+  headshot = false,
+  offset = 0.18,
+  name = 'idle',
+) {
+  const hit = await take(id, name);
+  const base = await take(id, name);
+  const tip = (a: typeof hit) => {
+    const blade = a.def.animation?.bladeSizeM;
+    if (blade) return a.find('hand_R').localToWorld(new Vector3(0, 0, blade.z));
+    return (
+      a.find('muzzle') ??
+      a.find('baton_tip') ??
+      a.bone('handR')
+    ).getWorldPosition(new Vector3());
+  };
+  const rows = [];
+  const phase = previewCases(hit.def)
+    .find((c) => c.id === name)
+    ?.phases.find((p) => p.attack);
+  try {
+    for (const a of [hit, base]) {
+      if (phase)
+        Object.assign(a.track.enemy.current, {
+          state: 'telegraph',
+          attack: phase.attack,
+        });
+      a.draw();
+    }
+    for (let i = 0; i < 54 + (count - 1) * 12; i++) {
+      if (i % 12 === 0 && i < 12 * count)
+        hit.bus.emit('damage_dealt', {
+          source: null,
+          target: 1,
+          amount: 25,
+          knockback: 0,
+          killed: false,
+          tags: ['#gun'],
+          point: {
+            x: offset,
+            y:
+              name === 'hit-leg-l'
+                ? 0.45
+                : headshot
+                  ? hit.def.body!.headY
+                  : hit.def.body!.centerY,
+            z: 0,
+          },
+          dir: { x: 0, y: 0, z: -1 },
+          headshot,
+        });
+      for (const a of [hit, base]) {
+        if (phase && i === 18) a.track.enemy.current.state = 'swing';
+        a.track.enemy.current.stateTimeS =
+          (phase && i >= 18 ? i - 18 : i + 1) / 120;
+        a.draw(1 / 120);
+      }
+      const rotation = (n: string) =>
+        hit
+          .bone(n)
+          .getWorldQuaternion(new Quaternion())
+          .multiply(base.bone(n).getWorldQuaternion(new Quaternion()).invert());
+      const angle = (n: string) => rotation(n).angleTo(new Quaternion()) / rad;
+      const gap = (n: string) => hit.pos(n).distanceTo(base.pos(n));
+      const delta = tip(base).sub(tip(hit));
+      rows.push({
+        head: angle('head'),
+        torso: angle('spine003'),
+        arm: angle(offset < 0 ? 'upper_armR' : 'upper_armL'),
+        pitch: (-2 * Math.asin(rotation('head').x)) / rad,
+        foot: Math.max(gap('footL'), gap('footR')),
+        tip: delta.length(),
+        drop: delta.y,
+        hand: base.pos('handR').y - hit.pos('handR').y,
+      });
+    }
+    return rows;
+  } finally {
+    hit.view.dispose();
+    base.view.dispose();
+  }
+}
+type Row = Awaited<ReturnType<typeof reactionRows>>[number];
+const peakOf = (rows: Row[], key: keyof Row) =>
+  Math.max(...rows.map((r) => r[key]));
+// Kąty GLB z A8 co 50 ms, odpowiednio tułów, głowa i lewe ramię.
+it.each(['gunner', 'assaulter'])('A9 %s zachowuje reakcje A8', async (id) => {
+  const chest = [
+    [31.35, 19.89, 16.54],
+    [25, 37.7, 13.25],
+    [9.81, 23.63, 5.23],
+    [0.26, 6.67, 0.14],
+    [3.37, 2.32, 1.8],
+    [2.61, 4, 1.39],
+    [0.99, 2.44, 0.53],
+    [0, 0, 0],
+  ];
+  const leg = [
+    [15.67, 9.95, 15.67],
+    [12.5, 18.85, 12.5],
+    [4.9, 11.82, 4.9],
+    [0.13, 3.33, 0.13],
+    [1.69, 1.16, 1.69],
+    [1.3, 2, 1.3],
+    [0.49, 1.22, 0.49],
+    [0, 0, 0],
+  ];
+  const burst = [
+    ...chest.slice(0, 2),
+    [37.47, 38, 19.82],
+    [22.78, 35, 14.09],
+    [37.37, 37.65, 18.98],
+    [22.45, 35.1, 11.75],
+    [37.17, 37.79, 19.61],
+    [22.39, 35.08, 13.74],
+    [37.19, 37.77, 18.89],
+    [22.42, 35.09, 11.74],
+    [37.21, 37.78, 19.63],
+    [22.43, 35.09, 13.77],
+    [5.86, 17.88, 5.32],
+    [2.57, 2.92, 1.69],
+    [3.95, 3.45, 2.11],
+    [2.32, 3.69, 1.43],
+    [0.57, 1.83, 0.54],
+    [0, 0, 0],
+  ];
+  for (const ref of [chest, leg, burst]) {
+    const rows = await reactionRows(
+      id,
+      ref === burst ? 6 : 1,
+      false,
+      0.18,
+      ref === leg ? 'hit-leg-l' : 'idle',
+    );
+    const error = Math.max(
+      ...ref.flatMap((expected, i) => {
+        const r = rows[i * 6 + 5]!;
+        return [r.torso, r.head, r.arm].map((v, j) =>
+          Math.abs(v - expected[j]!),
+        );
+      }),
+    );
+    console.log('A9 diff', id, error);
+    expect(error).toBeLessThanOrEqual(1);
+  }
+});
+function range(value: number, min: number, max: number) {
+  expect(value).toBeGreaterThanOrEqual(min);
+  expect(value).toBeLessThanOrEqual(max);
+}
+it.each([
+  ['colossus', 0.55],
+  ['crusher', 1],
+] as const)('A9 %s zachowuje wagę reakcji A8', async (id, weight) => {
+  const rows = await reactionRows(id, 1, false, 0);
+  const head = peakOf(rows, 'head');
+  const torso = peakOf(rows, 'torso');
+  console.log('A9 heavy', id, head, torso);
+  expect(head).toBeCloseTo(38 * weight, 1);
+  expect(torso).toBeCloseTo(32 * weight, 1);
+});
+it.each(['securityChief', 'orbisDirector', 'paragon', 'lind'])(
+  'A9 boss %s',
+  async (id) => {
+    const single = await reactionRows(id);
+    const burst = await reactionRows(id, 6, false, -0.18);
+    const dip = (key: keyof Row) => {
+      const peaks = Array.from({ length: 6 }, (_, i) =>
+        peakOf(burst.slice(i * 12, i * 12 + 12), key),
+      );
+      const indices = peaks.map((v, i) =>
+        burst.findIndex((r, k) => k >= i * 12 && r[key] === v),
+      );
+      return Math.min(
+        ...indices
+          .slice(1)
+          .map(
+            (end, i) =>
+              1 -
+              Math.min(...burst.slice(indices[i], end).map((r) => r[key])) /
+                Math.min(peaks[i]!, peaks[i + 1]!),
+          ),
+      );
+    };
+    const metrics = [
+      peakOf(single, 'head'),
+      peakOf(single, 'torso'),
+      peakOf(single, 'arm'),
+      peakOf(single, 'foot'),
+      dip('head'),
+      dip('torso'),
+      dip('arm'),
+      peakOf(burst, 'torso'),
+      peakOf(burst, 'tip'),
+      peakOf(burst, 'foot'),
+      single.reduce(
+        (last, r, i) =>
+          Math.max(r.head, r.arm, r.torso) > 0.1 ? (i + 2) / 120 : last,
+        0,
+      ),
+    ];
+    console.log('A9 boss', id, metrics.map((x) => +x.toFixed(5)).join(' '));
+    range(peakOf(single, 'head'), 9, 15);
+    range(peakOf(single, 'torso'), 5, 9);
+    range(peakOf(single, 'arm'), 8, 14);
+    expect(
+      Math.max(peakOf(single, 'foot'), peakOf(burst, 'foot')),
+    ).toBeLessThanOrEqual(0.01);
+    for (const key of ['head', 'torso', 'arm'] as const) {
+      expect(peakOf(single.slice(47), key)).toBeLessThan(0.1);
+      expect(dip(key)).toBeGreaterThanOrEqual(0.25);
+    }
+    expect(peakOf(burst, 'torso')).toBeLessThanOrEqual(16);
+    expect(peakOf(burst, 'tip')).toBeLessThanOrEqual(0.2);
+    const attack = previewCases(enemyDefinitions.get(id)!).find((c) =>
+      c.phases.some((p) => p.attack),
+    )!;
+    const rows = await reactionRows(id, 1, false, -0.18, attack.id);
+    const telegraph = peakOf(rows.slice(0, 18), 'head');
+    const swing = peakOf(rows.slice(18), 'tip');
+    console.log('A9 attack', id, attack.id, telegraph, swing);
+    expect(telegraph).toBeGreaterThanOrEqual(5);
+    expect(swing).toBeLessThan(0.00001);
+    expect(peakOf(rows.slice(18), 'head')).toBeLessThan(0.1);
+  },
+);
+it.each([
+  ['gunner', 'idle'],
+  ['assaulter', 'idle'],
+  ['gunner', 'aim'],
+  ['sniper', 'idle'],
+] as const)('A9 głowa %s %s', async (id, name) => {
+  const rows = await reactionRows(id, 1, true, 0, name);
+  const peak = peakOf(rows, 'pitch');
+  const metrics = [
+    peak,
+    rows.findIndex((r) => r.pitch === peak) + 1,
+    rows.findIndex((r) => r.torso > 0.1) + 1,
+    peakOf(rows, 'torso'),
+    Math.min(...rows.map((r) => r.pitch)),
+    peakOf(rows, 'drop'),
+    peakOf(rows, 'hand'),
+    peakOf(rows, 'foot'),
+  ];
+  console.log('A9 head', id, name, metrics.map((x) => +x.toFixed(5)).join(' '));
+  range(peak, 26, 34);
+  expect(rows.findIndex((r) => r.pitch === peak) + 1).toBeLessThanOrEqual(6);
+  expect(
+    rows.findIndex((r) => r.torso > 0.1) - rows.findIndex((r) => r.pitch > 0.1),
+  ).toBeGreaterThanOrEqual(4);
+  range(peakOf(rows, 'torso'), 8, 14);
+  range(-Math.min(...rows.map((r) => r.pitch)), 3, 8);
+  expect(
+    rows.filter((r, i) => r.pitch < -0.1 && rows[i - 1]!.pitch >= -0.1),
+  ).toHaveLength(1);
+  range(peakOf(rows, 'drop'), 0.04, 0.1);
+  range(peakOf(rows, 'hand'), 0.04, 0.1);
+  expect(peakOf(rows, 'foot')).toBeLessThan(0.01);
+});
+it('A9 ograniczenie ruchu skaluje oba nowe rodzaje reakcji', async () => {
+  const settings = { ...save.loadSettings(), reduceMotion: true };
+  const spy = vi.spyOn(save, 'loadSettings').mockReturnValue(settings);
+  try {
+    const head = peakOf(await reactionRows('gunner', 1, true, 0), 'pitch');
+    const boss = peakOf(await reactionRows('securityChief'), 'head');
+    console.log('A9 reduced', head, boss);
+    expect(head).toBeCloseTo(30 * 0.45, 1);
+    expect(boss).toBeCloseTo(11.7 * 0.45, 1);
+  } finally {
+    spy.mockRestore();
+  }
+});
 it.each(['gunner', 'assaulter'])(
   'A7 %s, pełny cykl biegu GLB w skali 1',
   async (id) => {
@@ -302,7 +581,8 @@ it('A7 opóźnienie głowy, kierunek, ugięcie nogi i stabilne podparcie', async
       }
       const max = rows[0]!.map((_, k) => Math.max(...rows.map((r) => r[k]!)));
       const heavy = !!injured.def.boss || id === 'colossus';
-      const weight = heavy ? 0.55 : 1;
+      const boss = id === 'securityChief' && name !== 'leg';
+      const weight = boss ? 0.22 : heavy ? 0.55 : 1;
       const peak = rows.findIndex((r) => r[0] === max[0]) + 1;
       expect(peak / 120).toBeGreaterThanOrEqual(0.04);
       expect(peak / 120).toBeLessThanOrEqual(0.07);
@@ -315,10 +595,11 @@ it('A7 opóźnienie głowy, kierunek, ugięcie nogi i stabilne podparcie', async
         expect(max[8]).toBeGreaterThan(0);
       } else if (name !== 'weak') {
         expect(max[0]).toBeCloseTo(32 * weight, 1);
-        expect(max[1]).toBeCloseTo(38 * weight, 1);
+        expect(max[1]).toBeCloseTo(38 * weight * (boss ? 1.4 : 1), 1);
         expect(max[3]).toBeCloseTo(0.09 * weight, 3);
         expect(max[4]).toBeCloseTo(0.08 * weight, 3);
-        if (name === 'shoulder') expect(max[2]).toBeCloseTo(32 * weight, 1);
+        if (name === 'shoulder')
+          expect(max[2]).toBeCloseTo(32 * weight * (boss ? 1.25 : 1), 1);
       }
       expect(rows.at(-1)![0]).toBeLessThan(0.01);
       view.dispose();

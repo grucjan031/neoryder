@@ -52,6 +52,7 @@ import {
   type KnockdownPose,
 } from './enemyKnockdown';
 import { EnemyFlinch } from './enemyFlinch';
+import { ReloadProp } from './reloadProp';
 import { HealBeamView } from './healBeamView';
 import { deathPose } from './enemyDeath';
 import type { EventBus } from '../core/events';
@@ -326,6 +327,7 @@ export class EnemyView {
   private mixer?: AnimationMixer;
   private layers?: BodyLayers;
   private motions?: MotionPlayer;
+  private reloadProp?: ReloadProp;
   private trails?: EnemyTrails;
   private readonly events?: ReturnType<typeof watchMotions>;
   private forceAim = false;
@@ -919,6 +921,7 @@ export class EnemyView {
       !this.enemy.removed;
     this.lind?.update(this.model);
     this.paragon?.update(frameDt, b.state);
+    this.reloadProp?.hide();
     if (collapsed) {
       this.trails?.update(0, this.root.position, false, true, false);
       const k = Math.min(1, b.stateTimeS / (b.death?.durationS || 1));
@@ -969,6 +972,9 @@ export class EnemyView {
     if (b.move?.kind === 'pull' || b.move?.kind === 'throw')
       this.advanceAnimation();
     const motion = this.motions?.sample.clip;
+    // Rekwizyt musi być widoczny już przy zbieraniu listy siatek.
+    if (motion === 'Rifle_Reload' || motion === 'Launcher_Reload')
+      this.advanceAnimation();
     if (!motion && !b.knockdown && !b.controlled && !this.layers?.active()) {
       this.model.rotation.z +=
         (a.lean ?? 0) + ((b.lean ?? 0) - (a.lean ?? 0)) * t;
@@ -1085,7 +1091,7 @@ export class EnemyView {
       if (
         b.shotTimeS !== undefined &&
         motion !== 'Rifle_Fire' &&
-        motion !== 'Pistols_Fire' &&
+        !motion?.startsWith('Pistols_Fire') &&
         motion !== 'Launcher_Fire'
       ) {
         const recoil =
@@ -1431,6 +1437,7 @@ export class EnemyView {
           ? a.shotTimeS + (b.shotTimeS - a.shotTimeS) * alpha
           : b.shotTimeS;
       const name = sample.select(definition, b, time, shot);
+      if (definition.boss) this.flinch.restore();
       const speedChange = Math.abs(b.speed - a.speed);
       this.motions.before(
         this.forceAim,
@@ -1674,7 +1681,7 @@ export class EnemyView {
         this.flinch.tilt,
         sample?.clip
           ? sample.clip === 'Rifle_Fire' ||
-              sample.clip === 'Pistols_Fire' ||
+              sample.clip.startsWith('Pistols_Fire') ||
               sample.clip === 'Launcher_Fire'
           : undefined,
         !!sample?.clip?.endsWith('_Idle_Loop'),
@@ -1692,8 +1699,9 @@ export class EnemyView {
     if (!this.knockPose)
       this.coverPose?.apply(this.crouch, tuning.enemies.cover, true);
     this.articulate();
-    this.applyFlinch();
+    if (!this.enemy.definition.boss) this.applyFlinch();
     this.motions?.after(this.pendingAnimationS);
+    if (this.enemy.definition.boss) this.applyFlinch();
     if (sample?.clip === 'Knockdown')
       this.motions!.groundKnockdown(this.model, this.root.position.y);
     if (layered)
@@ -1701,6 +1709,14 @@ export class EnemyView {
     if (!this.knockPose && this.crouch > 0)
       this.coverPose?.plant(this.crouch, tuning.enemies.cover);
     if (this.enemy.definition.charge) this.layers?.chargeStart();
+    if (sample?.clip === 'Rifle_Reload' || sample?.clip === 'Launcher_Reload') {
+      this.reloadProp ??= new ReloadProp(
+        this.model,
+        this.enemy.definition.id,
+        sample.clip === 'Launcher_Reload',
+      );
+      this.reloadProp.update(sample);
+    }
     this.model.updateWorldMatrix(true, true);
     this.heldShield?.update();
     this.shieldHeadClearance?.update();
@@ -1714,6 +1730,7 @@ export class EnemyView {
     this.paragon?.dispose();
     this.disposed = true;
     this.flinch.dispose();
+    this.reloadProp?.dispose();
     this.events?.dispose();
     this.trails?.dispose();
     this.restoreHeavyMaterials();

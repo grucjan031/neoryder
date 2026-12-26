@@ -536,6 +536,10 @@ export const gunnerFields = z.object({
   losRequired: z.boolean(),
   strafeScale: nonnegative.max(1),
   muzzle: z.object({ x: z.number().finite(), y: positive, z: positive }),
+  /** Druga lufa: kolejne strzały idą na zmianę z `muzzle` i stąd. */
+  muzzleLeft: z
+    .object({ x: z.number().finite(), y: positive, z: positive })
+    .optional(),
   /** F2-13: ostatnie sekundy telegrafu z zablokowanym celem (unik przed strzałem). */
   aimLockS: nonnegative.optional(),
   /** F2-13: widoczna linia lasera od lufy do celu podczas celowania (render). */

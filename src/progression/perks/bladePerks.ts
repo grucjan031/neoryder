@@ -288,11 +288,20 @@ export class MeleePerks implements BladePerks {
     const back = this.rt.get('melReturnFire');
     for (let i = this.homing.length - 1; i >= 0; i--) {
       const { projectile, target } = this.homing[i]!;
-      const position = this.rt.target(target)?.position;
+      const body = this.rt.target(target);
+      // Środek ciała zasłaniają ręce trzymające broń; pocisk ma dojść w tors.
+      const lift = this.rt.ctx.tuning.melee.returnAimLift;
       if (
         !back ||
-        !position ||
-        !this.rt.ctx.projectiles.steer(projectile, position, back.turnRadS * dt)
+        !body ||
+        !this.rt.ctx.projectiles.steer(
+          projectile,
+          {
+            ...body.position,
+            y: body.position.y + (body.position.y - body.footY) * lift,
+          },
+          back.turnRadS * dt,
+        )
       )
         this.homing.splice(i, 1);
     }

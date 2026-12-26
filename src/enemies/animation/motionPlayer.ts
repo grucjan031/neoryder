@@ -98,7 +98,7 @@ function fadeDuration(
   if (clip?.includes('Shaken') || last?.includes('Shaken'))
     return t.shakenFadeS;
   if (clip?.includes('Death_')) return t.deathFadeS;
-  if (clip === 'Pistols_Fire') return 0;
+  if (clip?.startsWith('Pistols_Fire')) return 0;
   if (clip === 'Rifle_Fire') return t.fireFadeS;
   if (clip === 'Melee_Ready_Loop' || last === 'Melee_Ready_Loop')
     return t.readyFadeS;
@@ -157,7 +157,7 @@ export class MotionPlayer {
   }
   before(forceAim: boolean, walking = false) {
     const { clip, time } = this.sample;
-    const firing = clip === 'Rifle_Fire' || clip === 'Pistols_Fire';
+    const firing = clip === 'Rifle_Fire' || !!clip?.startsWith('Pistols_Fire');
     const restart = firing && time < this.lastShot;
     const aligned =
       (this.last === 'Pistols_Raise' && clip === 'Pistols_Aim_Loop') ||

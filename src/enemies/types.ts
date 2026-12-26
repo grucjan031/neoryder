@@ -44,6 +44,8 @@ export interface EnemySnapshot {
   stateTimeS: number;
   distance: number;
   shotTimeS?: number;
+  /** Ostatni strzał padł z lewej lufy (dwa pistolety). */
+  shotLeft?: boolean;
   shieldUp?: boolean;
   controlled?: boolean;
   /** Punkt celowania podczas aim/burst (linia lasera Snajpera). */

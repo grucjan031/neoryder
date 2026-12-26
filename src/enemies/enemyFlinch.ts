@@ -27,6 +27,7 @@ const enum Channel {
 }
 
 export class FlinchSprings {
+  constructor(private readonly boss = false) {}
   readonly x = new Float64Array(Channel.Count);
   private readonly v = new Float64Array(Channel.Count);
   private readonly delayed = new Float64Array(slots * 3);
@@ -49,10 +50,10 @@ export class FlinchSprings {
   ) {
     const t = tuning.enemies.enemyMotions;
     const power = Math.max(
-      t.flinchFloor,
+      this.boss ? t.bossFlinchFloor : t.flinchFloor,
       Math.min(1, amount / tuning.vfx.enemyFlinchReferenceDamage),
     );
-    const w = Math.PI * 2 * t.flinchHz;
+    const w = Math.PI * 2 * (this.boss ? t.bossFlinchHz : t.flinchHz);
     const damping = Math.max(0, Math.min(1, t.flinchDamping));
     const impulse =
       power *
@@ -95,7 +96,7 @@ export class FlinchSprings {
   step(dt: number) {
     if (this.age === Infinity) return;
     const t = tuning.enemies.enemyMotions;
-    const w = 2 * Math.PI * t.flinchHz;
+    const w = 2 * Math.PI * (this.boss ? t.bossFlinchHz : t.flinchHz);
     // Dokładny krok tłumionego oscylatora. Normalizacja impulsu w hit()
     // daje zadaną amplitudę również przy dyskretnym próbkowaniu.
     const decay = w * Math.max(0, Math.min(t.flinchDamping, 1));
@@ -153,14 +154,19 @@ export class FlinchSprings {
 }
 export class EnemyFlinch {
   private readonly off?: () => void;
-  readonly springs = new FlinchSprings();
-  private readonly saved = Array.from({ length: 6 }, () => ({
+  readonly springs: FlinchSprings;
+  private readonly saved = Array.from({ length: 9 }, () => ({
     node: undefined as Object3D | undefined,
     base: new Quaternion(),
   }));
   private count = 0;
 
   private weight = 1;
+  private readonly boss: boolean;
+  private bossLeg = false;
+  private snapAge = Infinity;
+  private snapPitch = 0;
+  private snapRoll = 0;
   private yaw = 0;
   private readonly axis = new Vector3();
   private readonly worldAxis = new Vector3();
@@ -174,6 +180,8 @@ export class EnemyFlinch {
     bus?: EventBus,
     private readonly enemy?: Enemy,
   ) {
+    this.boss = !!enemy?.definition.boss;
+    this.springs = new FlinchSprings(this.boss);
     if (!bus) return;
     const block = (amount: number) =>
       this.springs.hit(0, 0, 0, amount, 1, false, false, true);
@@ -203,6 +211,23 @@ export class EnemyFlinch {
       this.headshot =
         !!e.headshot ||
         (!!body && h !== undefined && h >= body.headY - body.headRadius);
+      this.bossLeg = leg;
+      // W serii pozostaje dotychczasowe sumowanie impulsów wszystkich stref.
+      if (
+        this.headshot &&
+        enemy &&
+        !this.boss &&
+        !b?.knockdown &&
+        enemy.definition.id !== 'colossus' &&
+        enemy.definition.id !== 'crusher' &&
+        this.springs.age === Infinity &&
+        this.snapAge === Infinity
+      ) {
+        this.snapAge = 0;
+        this.snapPitch = this.pitch;
+        this.snapRoll = this.roll;
+        return;
+      }
       this.springs.hit(
         this.pitch,
         twist,
@@ -222,20 +247,26 @@ export class EnemyFlinch {
   }
   sample(dt: number, yaw: number, reduced = false) {
     this.yaw = yaw;
-    if (this.springs.age === Infinity) return 0;
-    this.springs.step(dt);
     const t = tuning.enemies.enemyMotions;
+    if (this.springs.age === Infinity && this.snapAge === Infinity) return 0;
+    this.springs.step(dt);
+    this.snapAge += Math.max(0, dt);
+    if (this.snapAge >= t.flinchSettleS) this.snapAge = Infinity;
     const state = this.enemy?.current.state;
-    this.weight =
-      state === 'swing'
-        ? t.swingFlinch
-        : state === 'telegraph' || state === 'aim'
-          ? t.telegraphFlinch
-          : 1;
-    if (state === 'aim' || state === 'burst' || state === 'cooldown')
+    this.weight = 1;
+    if (state === 'swing') this.weight = this.boss ? 0 : t.swingFlinch;
+    else if (state === 'telegraph') this.weight = t.telegraphFlinch;
+    else if (
+      this.snapAge === Infinity &&
+      !this.boss &&
+      (state === 'aim' || state === 'burst' || state === 'cooldown')
+    ) {
+      if (state === 'aim') this.weight = t.telegraphFlinch;
       this.weight *= Math.max(0, 1 - this.springs.age / t.aimHoldS);
+    }
     const def = this.enemy?.definition;
-    if (def?.boss || def?.id === 'colossus') this.weight *= t.heavyFlinch;
+    if (this.boss && !this.bossLeg) this.weight *= t.bossFlinch;
+    else if (this.boss || def?.id === 'colossus') this.weight *= t.heavyFlinch;
     if (reduced) this.weight *= t.reducedFlinch;
     // Wygaszamy odrzut przy kontakcie i wracamy do sprężyny w recovery.
     if (def && this.enemy) {
@@ -266,13 +297,27 @@ export class EnemyFlinch {
       .multiplyScalar(this.weight);
   }
   get drop() {
-    return Math.max(0, this.springs.x[Channel.Hip]!) * this.weight;
+    return (
+      (Math.max(0, this.springs.x[Channel.Hip]!) +
+        this.bodyFollow * tuning.enemies.enemyMotions.headshot.dipM) *
+      this.weight
+    );
   }
   get tilt() {
     return this.springs.x[Channel.Leg]! * this.weight;
   }
   get active() {
-    return this.springs.age !== Infinity && this.weight > 0;
+    return (
+      (this.springs.age !== Infinity || this.snapAge !== Infinity) &&
+      this.weight > 0
+    );
+  }
+  private get bodyFollow() {
+    const t = tuning.enemies.enemyMotions.headshot;
+    const u = (this.snapAge - t.bodyDelayS) / t.peakS;
+    return u > 0 && u < 4
+      ? Math.sin((Math.PI * (u < 1 ? u : (4 - u) / 3)) / 2)
+      : 0;
   }
   applyRig(
     torso: Object3D | undefined,
@@ -281,10 +326,39 @@ export class EnemyFlinch {
     right: Object3D | undefined,
   ) {
     const x = this.springs.x;
-    this.rotate(torso, x[0]!, x[1]!, x[2]!);
+    const t = tuning.enemies.enemyMotions;
+    const snap = t.headshot;
+    const follow = this.bodyFollow;
+    const body = follow * snap.torsoDeg * rad;
+    const pitch = x[0]! + this.snapPitch * body;
+    const roll = x[2]! + this.snapRoll * body;
+    this.rotate(torso, pitch, x[1]!, roll);
     // Głowa ma własny opóźniony impuls w świecie. Cofnij odziedziczony obrót.
-    if (torso) this.rotate(head, -x[0]!, -x[1]!, -x[2]!);
-    this.rotate(head, x[3]!, x[4]!, x[5]!);
+    if (torso) this.rotate(head, -pitch, -x[1]!, -roll);
+    const u = this.snapAge / snap.peakS;
+    const kick =
+      u < 2
+        ? snap.headDeg * Math.sin((Math.PI * u) / 2)
+        : u < 5
+          ? -snap.reboundDeg * Math.sin((Math.PI * (u - 2)) / 3)
+          : 0;
+    const gain = this.boss && !this.bossLeg ? t.bossHeadMult : 1;
+    this.rotate(
+      head,
+      gain * x[3]! + kick * rad * this.snapPitch,
+      gain * x[4]!,
+      gain * x[5]! + kick * rad * this.snapRoll,
+    );
+    if (this.boss && !this.bossLeg) {
+      this.bossArm(left, x[Channel.Left]!, 1);
+      this.bossArm(right, x[Channel.Right]!, -1);
+      return;
+    }
+    if (follow) {
+      const down = snap.armDeg * rad * follow - this.snapPitch * body;
+      this.rotate(left, down, 0, -this.snapRoll * body);
+      this.rotate(right, down, 0, -this.snapRoll * body);
+    }
     this.rotate(
       left,
       clamp(
@@ -295,6 +369,25 @@ export class EnemyFlinch {
       0,
     );
     this.rotate(right, x[Channel.Right]!, 0, 0);
+  }
+  // Bark poddaje się trafieniu, przedramię utrzymuje kierunek długiego ostrza.
+  private bossArm(arm: Object3D | undefined, angle: number, side: number) {
+    if (!arm) return;
+    const elbow = arm.getObjectByName(
+      side > 0 ? 'DEF-forearmL' : 'DEF-forearmR',
+    );
+    const x = this.springs.x;
+    const amount =
+      angle ||
+      (!x[Channel.Left] && !x[Channel.Right]
+        ? Math.hypot(x[0]!, x[1]!, x[2]!)
+        : 0);
+    const a = amount * tuning.enemies.enemyMotions.bossShoulderMult * side;
+    this.rotate(arm, this.roll * a, 0, -this.pitch * a);
+    if (elbow) {
+      this.rotate(elbow, -this.roll * a, 0, this.pitch * a);
+      this.rotate(elbow, -x[0]!, -x[1]!, -x[2]!);
+    }
   }
   private rotate(node: Object3D | undefined, x: number, y: number, z: number) {
     const n = Math.hypot(x, y, z);

@@ -67,7 +67,9 @@ Porównaj [bieg strzelca](http://127.0.0.1:5173/?scene=anim-test&case=run-rifle&
 
 - `advanceGait` w kroku symulacji sumuje przyrosty drogi podzielone przez bieżącą długość cyklu. `EnemyBody` i podgląd zapisują narastającą fazę `gaitPhase` w snapshocie. `Motion` interpoluje ją przed zawinięciem do zakresu 0–1. Waga `jog` łączy chód z biegiem. Pełny cykl biegu ma długość `max(Walk_Loop, speed / runCadenceHz)` w metrach, czyli przy 1,54 Hz przypadają 3,08 kroku/s powyżej dolnego ograniczenia. Skrócenie wymachu w bok i w tył zachowuje kadencję. Szarża nadal korzysta z osobnego zegara A6.
 - Po odbiciu pięta idzie w górę, a kostki osiągają największy rozstaw podczas lotu. Miednica obniża się nad nogą podporową i podąża za wykrokiem. Kręgosłup kontruje obrót przed korektą lufy. Przy ruszaniu z postoju IK po przenikaniu klipów wykorzystuje ostatnie pozycje stóp w świecie.
-- `EnemyFlinch` sumuje impulsy tłumionej sprężyny. Pojedynczy impuls obraca tułów do 32°, seria do 38°. Głowa ma własny opóźniony impuls. Przesunięcie bioder do 9 cm i obniżenie do 8 cm poprzedzają rozwiązanie nóg. Trafienie nogi przechyla miednicę w jej stronę. Na szkieletach humanoidalnych bossów i Kolosa mnożnik wynosi 0,55. Ograniczenie ruchu stosuje mnożnik 0,45. Reakcja wygasa przy kontakcie broni, a po 0,4 s od ostatniego impulsu sprężyna wraca do spoczynku. Nie zmienia stref trafień.
+- `EnemyFlinch` sumuje impulsy tłumionej sprężyny. Pojedynczy impuls w tułów obraca go do 32°, seria do 38°. Głowa ma własny opóźniony impuls. Przesunięcie bioder do 9 cm i obniżenie do 8 cm poprzedzają rozwiązanie nóg. Trafienie nogi przechyla miednicę w jej stronę. Kolos zachowuje mnożnik 0,55, Miażdżyciel zwykłą wagę. Ograniczenie ruchu stosuje mnożnik 0,45. Po 0,4 s od ostatniego impulsu sprężyna wraca do spoczynku. Reakcje nie zmieniają stref trafień.
+- W `case=hit-head` pojedyncze trafienie zwykłego humanoida odchyla głowę w kierunku strzału o 30° w 0,042 s. Tułów zaczyna ruch po 0,042 s i dochodzi do 10°. Barki opuszczają broń, głowa wraca z jednym wychyleniem o 5° w drugą stronę. Kolejne trafienia w trwającej serii korzystają ze sprężyny. Parametry są w `enemies.enemyMotions.headshot`.
+- Sprawdź `case=hit-chest-f` i `case=flinch-burst` dla `securityChief`, `orbisDirector`, `paragon` i `lind`. Trafienia w górę ciała korzystają z `bossFlinch` (0,22), częstotliwości 4,5 Hz i osobnych wzmocnień głowy i barku. Przedramię kompensuje ruch barku, żeby utrzymać kierunek broni. Reakcja nakłada się po przenikaniu klipów. W zapowiedzi ma 60% wagi, w `swing` znika. Trafienie nogi zachowuje ciężką wagę.
 - W `enemy=helixMedic&case=support-channel` cel znajduje się w punkcie (1,5 m, 1,2 m, 4 m). Po obliczeniu pozy GLB `EnemyView` przekazuje pozycję `DEF-handR` w przestrzeni korzenia. `HealBeamView` interpoluje cel i ustawia puls, szerokość, krycie i zwężenie obu warstw (`healWidth`, `healOpacity`, `healTaper`). Przy braku szkieletu zostaje emiter na plecaku.
 
 ### Skrzynia, hak i szarża
@@ -82,13 +84,21 @@ Wybierz `case=special&cam=side` i zmieniaj parametr `enemy`.
 
 W [próbie warty](http://127.0.0.1:5173/?scene=anim-test&case=guard&enemy=trooper&auto=1) wróg stoi, patroluje i znów się zatrzymuje. Przed alarmem (`unaware`, `suspicious`) lub w `idle` bez celu używa `Melee_Idle_Loop` albo `Rifle_Idle_Loop`. Faza zależy od identyfikatora. W marszu nogi przejmują krok kierunkowy. Wyjście do gotowości trwa 0,25 s. Gest alarmu ma pierwszeństwo. Bossowie i wsparcie zachowują własne pozy.
 
-[Próba rewolwerowca](http://127.0.0.1:5173/?scene=anim-test&case=pistols&cam=three&auto=1) korzysta z faz `aim-fire-reload`. W walce i podczas ruchu obowiązuje `Pistols_Ready_Loop`. Zapowiedź odtwarza `Pistols_Raise` i `Pistols_Aim_Loop`. Każde wyzerowanie `shotTimeS` rozpoczyna `Pistols_Fire` (0,28 s). Po ostatnim odrzucie powrót do gotowości trwa 0,2 s. Lewy chwyt jest lustrzanym odbiciem prawego. `node tools/enemies/measureMuzzles.mjs` mierzy prawy wylot w pierwszej klatce celowania. Zatoczenia i śmierć korzystają z `Stagger_*` i `Death_*`.
+[Próba rewolwerowca](http://127.0.0.1:5173/?scene=anim-test&case=pistols&cam=three&auto=1) korzysta z faz `aim-fire-reload`. W walce i podczas ruchu obowiązuje `Pistols_Ready_Loop`. Zapowiedź odtwarza `Pistols_Raise` i `Pistols_Aim_Loop`. Każde wyzerowanie `shotTimeS` rozpoczyna `Pistols_Fire` albo, gdy `shotLeft`, `Pistols_Fire_L` (0,28 s): strzały idą na zmianę z obu luf (`muzzle`, `muzzleLeft`), a podrzut ma tylko ta, która wystrzeliła. Po ostatnim odrzucie powrót do gotowości trwa 0,2 s. Lewy chwyt jest lustrzanym odbiciem prawego. `node tools/enemies/measureMuzzles.mjs` mierzy prawy wylot w pierwszej klatce celowania. Zatoczenia i śmierć korzystają z `Stagger_*` i `Death_*`.
 
 W [próbie klęku](http://127.0.0.1:5173/?scene=anim-test&case=cover-peek&enemy=sniper&cam=side&auto=1) sprawdź zejście po dobiegu, wychylenie i powrót. Przedni but spoczywa płasko, tylny opiera się na czubku. Po przenikaniu klipów widok rozwiązuje pozycje kolan i kostek z długości kości w skali modelu. Parametry `enemies.cover.poseKneeM`, `poseHeelDeg` i `poseToeM` określają wysokość tylnego kolana, kąt uniesienia pięty i odległość czubka buta od kostki w poziomie przy płaskim podparciu.
 
 ### Smuga broni białej
 
 Ślad pojawia się w ostatnich 25% zamachu i podczas `swing`. Sprawdź `enemy=bladeDancer&case=melee-1` (dwa ostrza), `enemy=shielder&case=melee-combo` (tylko Strike) oraz `enemy=paragon` z `boss-slam`, `boss-fan` i `boss-laser` (laser bez śladu). Widok pobiera próbki po ustawieniu pozy. Czas życia wynosi 0,11 s czasu renderu z pominięciem pauzy. Śmierć, ogłuszenie, ukrycie i przeskok powyżej 1,5 m czyszczą ślad. Panel `enemies.enemyMotions.trail` udostępnia `lifeS`, `opacity` i `innerFrac`. Ograniczenie ruchu lub wyłączenie błysków zmniejsza krycie o połowę.
+
+### Przeładowanie
+
+W `case=aim-fire-reload` sprawdź lewą dłoń z kamerą `three` i `side`. Podgląd śrutówki rezerwuje również czas na odrzut. W grze nadal decyduje dostępne okno odnowienia.
+
+- `ReloadProp` tworzy jedną siatkę na `DEF-handL` przy pierwszym przeładowaniu. Okna z `enemies.enemyMotions.reload` używają sekund klipu `MotionSample`. Koniec okna jest pierwszą chwilą bez przedmiotu. Przerwanie klipu natychmiast przywraca pełną broń.
+- W `Rifle_Reload` stary magazynek widać od 0,30 do 0,46 s, nowy od 0,52 do 0,80 s. W czasie wymiany `gunner` i `sniper` używają kopii ramy bez wbudowanego magazynka. Dłoń prowadzi w osi gniazda sam klip (kanał `well` w `anim_kit.py`: waga i wysunięcie magazynka), kod tylko przyczepia rekwizyt. Po zmianie GLB sprawdź w `reloadProp.test.ts` liczbę trójkątów ramy, kierunek wbicia względem broni i położenie końca magazynka. Śrutówka używa dwóch nabojów. Rewolwerowiec nie ma rekwizytu.
+- W `Launcher_Reload` od 0,72 do 1,62 s rakietnik trzyma rakietę, grenadier i moździerz granat, a sieciarz kanister. Od 1,40 s pocisk przechodzi z chwytu na oś lufy. Dłuższy zasięg ramienia rakietnika utrzymuje rakietę nad wyrzutnią przy podnoszeniu.
 
 ### Pozostałe klipy i strefy
 
@@ -101,6 +111,12 @@ Humanoidy z klipem śmierci odtwarzają pełny upadek przez `enemies.deathCollap
 Snapshot AI nie przenosi licznika ciosów, czasu zmodyfikowanej zapowiedzi i ogłuszenia, kierunku ostatniego trafienia ani flagi trafienia w głowę. Dla stabilnego obiektu `enemy.current` kontekst zdarzeń przechowuje te dane w `WeakMap`. Kopia snapshotu bez kontekstu korzysta z wartości definicji, domyślnego ciosu i kierunku B dla ogłuszenia. Prywatny mnożnik przerwy strzelca pozostaje niedostępny. Decyzja o przeładowaniu uwzględnia rolę i tempo ataku przy zapowiedzi. Zmiana stanu AI przerywa klip.
 
 Polecenie `node tools/hitboxes/bake.mjs --motions-only` odtwarza wspólne strefy na szkielecie `enemy_trooper` z częstotliwością 30 Hz. Brak próbki klipu z zestawu zgłasza błąd. Wypiek obejmuje 82 klipy. W ruchu kierunkowym biodra pochodzą z wypieku chodu i biegu z korektą przeniesienia ciężaru. Strefy nóg korzystają z fazy symulacji, rzeczywistej prędkości, długości cyklu i kierunku wymachu. Histereza kierunku zapobiega ciągłemu przełączaniu przy cofaniu. Starsze snapshoty bez `gaitPhase` zachowują przeliczanie dystansu. Dźwięki `enemy_footstep` Cienia zależą od `cloak.stepM` w symulacji. Przy gwałtownej zmianie kierunku lub prędkości widok dodatkowo wygładza obrót i zmianę podporu. Parametry chodu znajdują się w `enemies.directionalGait`.
+
+### Rozpad w podglądzie
+
+W `death-f`, `death-b`, `death-l`, `death-r` i `death-head` trafienie następuje w klatce 0. Przypadek obejmuje upadek zaokrąglony w górę do pełnej klatki i 30 klatek odłamków. Dla szturmowca porównaj klatki 31 i 32 poleceniami `anim step 31` i `anim step 1`. Zniknięcie ciała i właściwy rozpad przypadają na tę samą klatkę. Bossowie z `deathStyle: collapse` zachowują ciało.
+
+Każde ujęcie ma własne `EnemyShatter`, `DebrisSystem` i `DebrisRenderer`. Krok podglądu przesuwa odłamki o 1/60 s, również przy skoku o wiele klatek. Sam render kamery nie przesuwa czasu. Restart zwalnia poprzednią pulę i odtwarza ten sam rozrzut.
 
 ## Nagrywanie
 
