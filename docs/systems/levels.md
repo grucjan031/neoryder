@@ -194,12 +194,17 @@ jest statyczny. Bramy pozostają osobno, ponieważ zmieniają widoczność i kol
 Liczby spotkań i geometrii są w danych. Limit wrogów, komórka statyki i opóźnienie
 odrodzenia są widoczne w folderze `level` panelu lil-gui.
 
-M01 generuje `node tools/levels/buildM01.mjs`; wynik JSON i sześć definicji fal
-trafiają do repo. Siedem odcinków (`sluza`, `targ`, `tunel`, `dziedziniec`, `zaplecze`, `plac`, `kanal`)
+M01 generuje `node tools/levels/buildM01.mjs`; sześć definicji fal zapisuje dopiero
+z `--data`, żeby nie cofnąć strojenia. Siedem odcinków (`sluza`, `targ`, `tunel`, `dziedziniec`, `zaplecze`, `plac`, `kanal`)
 ma łącznie 320 m; w danych jest 7 spotkań patrolowych/osłonowych (`patrol-*`,
 `oslona-*`) i 3 spotkania posiłków (`reinforce-mast-1..3`, fala `missionPatrol`, po 2 punkty); szerokości zmieniają się od
 10 m w tunelu do 28 m na placu. Neon Noir: ciemne fasady, mokry asfalt, dach
 przejścia, stragany, rusztowania, istniejące neony z dozwolonej palety i deszcz.
+
+Parter każdej ulicy to przęsła z modeli (warsztaty, stragany, kraty, drzwi, rury),
+wyżej fasada z oknami, gzymsem i klimatyzatorami; odcinki różnią się murem, chodnikiem
+i neonami. Bramy mają dawną kolizję na 12 m, a widok to rolety, kraty albo wrota
+śluzy w portalu z belką i bursztynową lampą.
 
 Każdy odcinek ma ręcznie rozmieszczone osłony i rekwizyty. Śluza ma bariery
 i skrzynie, targ wyspy straganów, tunel rury i kratki, dziedziniec wrak oraz
@@ -446,7 +451,7 @@ Pełne przejście kapsułą, kolizje bram, dołączenie i wznowienie Nadii spraw
 
 ## M05 — Adiutant
 
-Generator `node tools/levels/buildM05.mjs` zapisuje poziom i cztery fale `m05*`.
+Generator `node tools/levels/buildM05.mjs` zapisuje poziom (`--data` także cztery fale `m05*`).
 Trasa ma 254 m, motyw `neonStreet`, pięć sekcji:
 
 | Sekcja        | x (m)   | Trasa i starcia                                                                                                               |
@@ -465,6 +470,12 @@ obejścia. `allies: []`: pościg solo, rozmowy z kryjówką tylko w radiu.
 Wirska używa istniejącego neutralnego widoku NPC bez broni, obrażeń i AI drużyny.
 Brak animowanego konwoju i śmigłowca; ruch przekazuje radio. Opcjonalna walizka
 i premie za skróty pozostają poza tym wariantem.
+
+Oprawa: ryflowany pomost z żółtymi liniami prowadzi środkiem dachów, dalej kratownice
+i rurociąg wzdłuż estakady, wciągarki z kołami linowymi w maszynowni, most suwnicy
+i kadzie z żarem nad przepaścią, płyta lądowiska z kołem i H (`mis_ladowisko`)
+oraz szyb windy ewakuacyjnej. Za attyką stoją sąsiednie hale i kominy Hut, poza
+zasięgiem gracza. Grodzie to rolety i kraty z modeli. Bryły rozgrywki się nie zmieniły.
 
 Rozszerzenia formatu: `objectiveAfter` wiąże cel ze spotkaniem (karta po
 `oslona-ladowiska`); warunek blokuje ukończenie również przez debug, ale zachowuje
