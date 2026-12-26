@@ -39,6 +39,7 @@ test('po runie wybierasz 1 z 3 kart, a odblokowanie trafia do zapisu', async ({
     unlocks: string[];
     xp: number;
     data: number;
+    gear?: { items: { defId: string }[] };
   };
   expect(pending.pendingRewardChoice.cards).toHaveLength(3);
   if (shots) await shot(page, 'wybor-nagrody-run');
@@ -57,6 +58,10 @@ test('po runie wybierasz 1 z 3 kart, a odblokowanie trafia do zapisu', async ({
   const after = (await query(page, 'meta')) as typeof pending;
   if (chosen.kind === 'weapon' || chosen.kind === 'module')
     expect(after.unlocks).toContain(chosen.id);
+  else if (chosen.kind === 'gear')
+    expect(after.gear?.items.map((item) => `gear:${item.defId}`)).toEqual([
+      chosen.id,
+    ]);
   else expect(after.xp + after.data).toBeGreaterThan(pending.xp + pending.data);
   expect(errors).toEqual([]);
 });
