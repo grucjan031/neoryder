@@ -241,14 +241,21 @@ export function shell(k) {
       i === 6 ? 'run6_plank' : [2, 4].includes(i) ? 'run6_tile' : 'run6_floor',
       1,
     );
-    if (i === 5)
+    if (i === 5) {
       for (const [a, b] of [
         [-10, -3],
         [-1, 1],
         [3, 10],
       ])
         roof(k, R(a, b, -14, 22), 10, 'run6_ceiling');
-    else if (i === 7) roof(k, R(-4, 24, -38, -14), 10, 'run6_ceiling');
+      // Świetliki: niebo widać, ale podwójny skok z szyldu nie wynosi gracza na dach.
+      for (const x of [-2, 2])
+        box(k, x, 10.2, 4, 2, 0.4, 36, 'metal', {
+          visible: false,
+          walkable: false,
+          bullets: false,
+        });
+    } else if (i === 7) roof(k, R(-4, 24, -38, -14), 10, 'run6_ceiling');
     // Stropy ciemne i matowe: na jasnym oprawy zostawiały białe owalne plamy.
     else roof(k, r, h, 'run6_ceiling');
     for (const [axis, at, a, b, side] of [

@@ -233,6 +233,31 @@ it('checkpoint przywraca ładunek Echa po śmierci i po wznowieniu z dysku', asy
   expect(charges.at(-1)).toBe(2);
 });
 
+it('checkpoint przywraca liczniki perków po śmierci i po wznowieniu z dysku', async () => {
+  const store = createMemorySaveStore();
+  const { scene, commands } = await setup(store);
+  const counters = async () => (await store.loadMission!())?.perkCounters;
+  commands.execute('talent resCataclysm');
+  scene.step(SIM_DT, { ...idle, pressed: new Set(['power']) });
+  commands.execute('checkpoint po-maszcie-1');
+  await vi.waitFor(async () => expect((await counters())?.casts).toBe(1));
+  commands.execute('hurt 9999');
+  steps(scene, Math.ceil(tuning.level.respawnDelayS / SIM_DT) + 2);
+  expect(state(scene).state).toBe('playing');
+  commands.execute('checkpoint start');
+  await vi.waitFor(async () =>
+    expect((await store.loadMission!())?.checkpointId).toBe('start'),
+  );
+  expect((await counters())?.casts).toBe(1);
+  scene.dispose();
+  const resumed = await setup(store, true);
+  resumed.commands.execute('checkpoint po-maszcie-1');
+  await vi.waitFor(async () =>
+    expect((await store.loadMission!())?.checkpointId).toBe('po-maszcie-1'),
+  );
+  expect((await counters())?.casts).toBe(1);
+});
+
 it('zabójstwa gracza sumują się przez odrodzenie i wznowienie checkpointu', async () => {
   const { scene, commands, bus, store } = await setup();
   expect(commands.execute('spawn assaulter')).toBe('Utworzono: 1');

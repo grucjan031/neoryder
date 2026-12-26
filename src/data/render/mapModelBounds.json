@@ -8950,7 +8950,7 @@
   },
   "cave_grate_deck": {
     "min": [-3.0475, 0, -1.54],
-    "max": [3.0475, 0.323, 1.85],
+    "max": [3.0475, 0.326, 1.85],
     "materials": [
       "mat_brk_dark",
       "mat_cave_grate",
@@ -9010,7 +9010,7 @@
   },
   "cave_power_box": {
     "min": [-1.311, 0, -0.6164],
-    "max": [1.213, 1.3, 1.4099],
+    "max": [1.213, 1.306, 1.4099],
     "materials": [
       "mat_brk_dark",
       "mat_cable",
@@ -20072,7 +20072,7 @@
   },
   "run31_ext_louvre": {
     "min": [-1.5, 0, 0],
-    "max": [1.5, 4, 0.29],
+    "max": [1.5, 4, 0.297],
     "materials": [
       "mat_label_run31",
       "mat_run31_concrete",
@@ -20084,7 +20084,7 @@
     ]
   },
   "run31_roof": {
-    "min": [-16.098, -0.393, -15.15],
+    "min": [-16.098, -0.393, -15.13],
     "max": [16.098, 3.45, 15.3],
     "materials": [
       "mat_light_white",
@@ -20198,7 +20198,7 @@
   },
   "run31_rack_blade": {
     "min": [-0.622, 0, -0.566],
-    "max": [0.622, 2.458, 0.5],
+    "max": [0.622, 2.458, 0.506],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20215,7 +20215,7 @@
   },
   "run31_rack_memory": {
     "min": [-0.622, 0, -0.566],
-    "max": [0.622, 2.608, 0.5],
+    "max": [0.622, 2.608, 0.506],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -20231,7 +20231,7 @@
   },
   "run31_rack_tall": {
     "min": [-0.622, 0, -0.566],
-    "max": [0.622, 2.958, 0.5],
+    "max": [0.622, 2.958, 0.506],
     "materials": [
       "mat_mtr_steel",
       "mat_neon_amber",
@@ -22550,6 +22550,7 @@
       "mat_mtr_steel",
       "mat_run30_copper",
       "mat_run30_cream",
+      "mat_run33_linka",
       "mat_run33_night",
       "mat_run33_parquet",
       "mat_run33_porcelain",
@@ -22621,17 +22622,17 @@
   "run33_rail": {
     "min": [-1, 0, -0.035],
     "max": [1, 1.096, 0.035],
-    "materials": ["mat_mtr_steel", "mat_run33_night", "mat_vlt_brass"]
+    "materials": ["mat_run33_linka", "mat_run33_night", "mat_vlt_brass"]
   },
   "run33_rail_15": {
     "min": [-0.75, 0, -0.035],
     "max": [0.75, 1.096, 0.035],
-    "materials": ["mat_mtr_steel", "mat_run33_night", "mat_vlt_brass"]
+    "materials": ["mat_run33_linka", "mat_run33_night", "mat_vlt_brass"]
   },
   "run33_rail_10": {
     "min": [-0.5, 0, -0.035],
     "max": [0.5, 1.096, 0.035],
-    "materials": ["mat_mtr_steel", "mat_run33_night", "mat_vlt_brass"]
+    "materials": ["mat_run33_linka", "mat_run33_night", "mat_vlt_brass"]
   },
   "run33_spots": {
     "min": [-1.2, -0.382, -0.145],
@@ -23218,8 +23219,8 @@
       "mat_run31_ochre",
       "mat_run31_plum",
       "mat_run31_royal",
+      "mat_run33_marmur",
       "mat_run33_night",
-      "mat_run33_porcelain",
       "mat_run33_sand",
       "mat_run33_walnut",
       "mat_vlt_brass",
@@ -23451,7 +23452,7 @@
     "materials": [
       "mat_label_run33_goods",
       "mat_mtr_steel",
-      "mat_run33_porcelain",
+      "mat_run33_marmur",
       "mat_run6_plank",
       "mat_vlt_brass",
       "mat_vlt_dark"
@@ -23463,7 +23464,7 @@
     "materials": [
       "mat_label_run33_goods",
       "mat_run31_ochre",
-      "mat_run33_porcelain",
+      "mat_run33_marmur",
       "mat_run6_plank",
       "mat_vlt_brass"
     ]
@@ -23857,6 +23858,109 @@
     "min": [-1.435, 0, -1.135],
     "max": [1.435, 0.006, 1.135],
     "materials": ["mat_run31_ochre"]
+  },
+  "run32_wall_rinse": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.6, 0.31],
+    "materials": [
+      "mat_label_run32",
+      "mat_light_white",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_lilac",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_lockers": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.6, 0.248],
+    "materials": [
+      "mat_light_white",
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_lilac",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_wafers": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.6, 0.145],
+    "materials": [
+      "mat_light_white",
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_lilac",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_ducts": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.6, 0.295],
+    "materials": [
+      "mat_light_white",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_lilac",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_pass": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.6, 0.288],
+    "materials": [
+      "mat_glass_clear",
+      "mat_light_white",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_lilac",
+      "mat_run32_mint",
+      "mat_run32_navy",
+      "mat_run32_silver",
+      "mat_screen_run32"
+    ]
+  },
+  "run32_wall_dirty_hoses": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.5, 0.37],
+    "materials": [
+      "mat_label_run32",
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_cream",
+      "mat_run32_honey",
+      "mat_run32_navy",
+      "mat_run32_silver"
+    ]
+  },
+  "run32_wall_dirty_boards": {
+    "min": [-1.5, 0, 0],
+    "max": [1.5, 3.5, 0.2],
+    "materials": [
+      "mat_label_run32",
+      "mat_run32_coal",
+      "mat_run32_cobalt",
+      "mat_run32_honey",
+      "mat_run32_mint",
+      "mat_run32_silver"
+    ]
   },
   "dol_bulbs": {
     "min": [-9.224, 5.036, -0.1],

@@ -1,4 +1,5 @@
 // Sonda fizyczna map: node tools/maps/playerProbe.mjs <roomId...> [--advanced] [--out katalog] [--trace x,y,z]
+// Id: pokój, `hideout` albo misja (`m07`). `--stand` sprawdza same podłogi (przekątne i osie płyt).
 import { createServer } from 'vite';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -11,6 +12,7 @@ const { values, positionals } = parseArgs({
     out: { type: 'string' },
     cell: { type: 'string', default: '1' },
     trace: { type: 'string' },
+    stand: { type: 'boolean' },
   },
 });
 if (!positionals.length)
@@ -50,9 +52,22 @@ const show = (name, points) => {
 const [tx, ty, tz] = values.trace?.split(',').map(Number) ?? [];
 const trace = values.trace ? { x: tx, y: ty, z: tz } : undefined;
 try {
-  const { probe } = await server.ssrLoadModule('/tools/maps/playerProbe.ts');
+  const { probe, probeFloors } = await server.ssrLoadModule(
+    '/tools/maps/playerProbe.ts',
+  );
   for (const id of positionals) {
     const t = Date.now();
+    if (values.stand) {
+      const { tested, lost } = await probeFloors(id);
+      console.log(
+        `=== ${id}: miejsc na osiach płyt ${tested}, przelotów przez podłogę ${lost.length} (${((Date.now() - t) / 1000).toFixed(0)} s)`,
+      );
+      show(
+        'WYPADA',
+        lost.map((l) => l.at),
+      );
+      continue;
+    }
     const r = await probe(id, {
       advanced: values.advanced,
       cellM: Number(values.cell),

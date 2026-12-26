@@ -109,4 +109,5 @@ it('spacer po klinice wyświetla personel i symuluje cywili przy zatrzymanych fa
     assets.mockRestore();
     vi.unstubAllGlobals();
   }
-});
+  // Wczytuje komplet modeli postaci: sam trwa ok. 18 s, przy obciążonym procesorze dłużej.
+}, 60_000);

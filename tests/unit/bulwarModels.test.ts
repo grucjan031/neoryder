@@ -6,6 +6,11 @@ import bounds from '../../src/data/render/mapModelBounds.json';
 import { isCityModelFile } from '../../src/render/cityModels';
 import { applyStyle } from '../../src/render/materials';
 
+/** Zapas na lica wysunięte przez `separateModelSeams.mjs`: 2–4 mm z każdej strony ponad wymiar nominalny. */
+const SEAM_M = 0.008;
+const expectNear = (value: number, nominal: number) =>
+  expect(Math.abs(value - nominal)).toBeLessThan(SEAM_M);
+
 const sizes = {
   bw_stn_ticket_gate: [1.3, 1.1, 1.6],
   bw_stn_ticket_machine: [0.9, 1.9, 0.7],
@@ -95,14 +100,14 @@ it.each(Object.keys(sizes) as (keyof typeof sizes)[])(
     );
     scene.updateMatrixWorld(true);
     const box = new Box3().setFromObject(scene, true);
-    expect(box.min.y).toBeCloseTo(id === 'bw_elevator_cab' ? -0.08 : 0, 4);
+    expectNear(box.min.y, id === 'bw_elevator_cab' ? -0.08 : 0);
     const center = box.getCenter(new Vector3());
-    expect(Math.hypot(center.x, center.z)).toBeLessThan(0.001);
+    expect(Math.hypot(center.x, center.z)).toBeLessThan(0.003);
     const size = box.getSize(new Vector3()).toArray();
     sizes[id].forEach((target, axis) => {
       expect(Math.abs(size[axis]! / target - 1)).toBeLessThanOrEqual(0.03);
-      expect(box.min.toArray()[axis]).toBeCloseTo(bounds[id].min[axis]!, 3);
-      expect(box.max.toArray()[axis]).toBeCloseTo(bounds[id].max[axis]!, 3);
+      expectNear(box.min.toArray()[axis]!, bounds[id].min[axis]!);
+      expectNear(box.max.toArray()[axis]!, bounds[id].max[axis]!);
     });
     applyStyle(scene);
     const names = new Set<string>();

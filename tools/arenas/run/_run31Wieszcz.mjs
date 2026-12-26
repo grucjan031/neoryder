@@ -314,6 +314,25 @@ function lamp(k, id, x, z, yaw = 0, color = WARM, power = 15, range = 9, opts) {
   if (power)
     lit(k, id, x, h - 1.55, z, color, power, range, { priority: 3, ...opts });
 }
+/** Naklejka na posadzce poziomu `y` (tools/textures/mapTouches.py). */
+function floorPrint(k, name, x, y, z, w, h, yaw = 0, opacity = 1) {
+  k.decal(`run31_${name}`, x, y + 0.012, z, w, h, yaw, 'floor', opacity);
+}
+/** Oprawa z namalowaną plamą światła: rozjaśnia dalekie kąty bez miejsca w puli ośmiu świateł kadru. */
+function glow(k, id, x, z, yaw = 0, size = 4.6, opacity = 0.3, fixture = true) {
+  const { y, h } = ROOMS[id];
+  if (fixture) k.deco('run31_lamp', x, y + h - 0.02, z, yaw);
+  k.decals.push({
+    texture: 'light_pool',
+    surface: 'floor',
+    position: vec(x, y + 0.02, z),
+    yaw,
+    size: { w: size * 1.35, h: size },
+    tint: '#ffe0ad',
+    opacity,
+    grounded: true,
+  });
+}
 /** Ekran mówiącego modelu na ścianie: rama i płótno `voiceScreen` w proporcji 3,2 : 1. */
 function voice(k, m, id, side, along, y, s = 1) {
   const [x, z] = m.hang(id, side, along, y, 'run31_voice', {
@@ -861,7 +880,7 @@ function hall(k, m) {
   quarter(-8.2, -7.5, COLOR.violet, 20, -16, 0, -12, -3);
   quarter(-10.3, 9.6, WARM, 18, -16, -5, 3, 18);
   // Pod galerią świecą lampy pobliskiego pasa; z drugiego końca hali nie zabierają miejsca w puli.
-  const under = (x, z, area, power = 22) =>
+  const under = (x, z, area, power = 26) =>
     lit(k, 'hall', x, 2.1, z, WARM, power, 9, {
       priority: 5,
       visibleFrom: { ...area, y0: -1.6, y1: 3.9 },
@@ -885,6 +904,25 @@ function hall(k, m) {
     [-14.8, 9.4],
   ])
     k.deco('run31_lamp', x, 3.56, z, Math.abs(x) > 10 ? Q : 0);
+  // Pasy pod galerią, gdzie światła puli nie sięgają z drugiego końca hali.
+  for (const [x, z] of [
+    [-7, 14.8],
+    [7, 14.8],
+    [-6.4, -12.9],
+    [6.4, -12.9],
+    [-11.2, -13],
+    [11, -13],
+    [14.8, 11],
+    [14.8, -3.4],
+    [-14.8, 5],
+    [-14.8, -5],
+    [14.8, 14.4],
+    [-14.8, 14.4],
+  ]) {
+    const side = Math.abs(x) > 12;
+    k.deco('run31_lamp', x, 3.56, z, side ? Q : 0);
+    glow(k, 'hall', x, z, side ? Q : 0, 4.2, 0.24, false);
+  }
 }
 
 /* ───────────── Dział Ocen ───────────── */
@@ -959,6 +997,16 @@ function service(k, m) {
   m.put('kz_ladder', -16.6, -11.6, -Q);
   m.put('off_office_chair', -26, -8.4, 0.9);
   k.deco('kz_floor_cables', -21.4, 0.004, -7.6, 0.2);
+  // Podłoga warsztatu: mata pod szafą, rozebrany serwer na płachcie, obrys po wyjętej szafie, wciągnik.
+  floorPrint(k, 'mata', -23, 0, -4.4, 4.4, 3.3);
+  floorPrint(k, 'czesci', -18.6, 0, -1.9, 3, 2.1, 0.12);
+  floorPrint(k, 'obrys', -17.6, 0, -8.2, 1.5, 1.5);
+  floorPrint(k, 'obrys', -26.4, 0, -11, 1.4, 1.4, Q);
+  m.put('run31_hoist', -18.4, -6.5, 0.2);
+  m.put('trm_tool_cart', -20.5, -1.4, 0.5);
+  glow(k, 'service', -25.4, -10.6, 0, 4.6, 0.32);
+  glow(k, 'service', -17.7, -9.4, Q, 4.2, 0.3);
+  glow(k, 'service', -25.4, 0.4, 0, 4, 0.22, false);
   voice(k, m, 'service', 'n', -23, 2.5, 0.8);
   lamp(k, 'service', -25.8, -6.4, Q, WARM, 27, 10);
   lamp(k, 'service', -19.2, -4.2, Q, WARM, 24, 10);
@@ -1040,6 +1088,17 @@ function power(k, m) {
   m.put('run31_cart', 23.6, -6.6, 1.1);
   m.put('run31_crate', 18.4, -6.2, 0.2);
   m.against('power', 'e', -11.8, 'run31_shelf');
+  // Pola napięcia wokół baterii i transformatorów z ostrzeżeniem od strony obu wejść.
+  for (const z of [-4.12, -9.22]) floorPrint(k, 'wolty', 21.36, 0, z, 2.7, 4.6);
+  for (const z of [-4, -8.2]) floorPrint(k, 'wolty', 26.2, 0, z, 2.1, 3.1);
+  floorPrint(k, 'wolty_napis', 18.7, 0, -2.6, 2.6, 0.65);
+  floorPrint(k, 'wolty_napis', 24.1, 0, -9.4, 2.6, 0.65, Q);
+  floorPrint(k, 'wolty_napis', 18.4, 0, -9, 2.6, 0.65, -Q);
+  k.deco('kz_floor_cables', 24, 0.004, -10.7, 0.06, 0.55);
+  m.put('trm_tool_cart', 18.2, -11.4, 0.7);
+  glow(k, 'power', 18.8, -7.4, Q, 4.4, 0.22, false);
+  glow(k, 'power', 26.6, -11, Q, 4.2, 0.28);
+  glow(k, 'power', 26.6, -1.6, 0, 3.8, 0.24, false);
   for (const z of [-3, -6, -9]) k.deco('run31_busbar', 23.8, 3, z, Q);
   for (const x of [18, 21]) k.deco('run31_busbar', x, 3, -11.6, 0);
   voice(k, m, 'power', 's', 18.8, 2.4, 0.8);
@@ -1327,11 +1386,27 @@ function cables(k, m) {
     [-13, -12, WARM, 13],
   ])
     lampLow(k, 'cables', x, z, c, p);
+  // Pas do studni rdzenia, ślady pracy i lampy w kątach.
+  floorPrint(k, 'trasa', -17.4, LOW, -11.2, 4.2, 0.78);
+  floorPrint(k, 'trasa', -10.4, LOW, -4.4, 4.2, 0.78);
+  floorPrint(k, 'obrys', -24.8, LOW, -12.2, 1.5, 1.5);
+  floorPrint(k, 'czesci', -22, LOW, -7.7, 2.8, 1.96, 0.25);
+  k.decal('oil_stain', -19.4, LOW + 0.01, -3, 2.4, 1.6, 0.5, 'floor', 0.6);
+  k.decal('crack_floor', -11.4, LOW + 0.01, -0.6, 3, 3, 1.1, 'floor', 0.5);
+  for (const [x, z, yaw] of [
+    [-26, -11.8, 0],
+    [-9.4, -11, Q],
+    [-9.6, 0.6, Q],
+    [-20.4, 0.2, 0],
+    [-26.4, -6.4, Q],
+    [-16.6, -8.4, 0],
+  ])
+    glow(k, 'cables', x, z, yaw, 5, 0.26);
   k.fx('sparks', -21, LOW + 1, -5.2, 0.3);
 }
 function lampLow(k, id, x, z, c, p, yaw = 0) {
   k.deco('run31_lamp', x, LOW + 3.98, z, yaw);
-  lit(k, id, x, 2.1, z, c, p * 1.25, 9);
+  lit(k, id, x, 2.1, z, c, p * (c === WARM ? 1.7 : 1.25), 9);
 }
 
 function chill(k, m) {
@@ -1374,6 +1449,21 @@ function chill(k, m) {
     [12, 14, WARM, 12],
   ])
     lampLow(k, 'chill', x, z, c, p);
+  floorPrint(k, 'trasa', 20.4, LOW, 14.9, 4.2, 0.78, PI);
+  floorPrint(k, 'trasa', 10.6, LOW, 3.6, 4.2, 0.78, PI);
+  floorPrint(k, 'obrys', 23.8, LOW, 12.8, 1.5, 1.5, 0.1);
+  k.decal('oil_stain', 19.4, LOW + 0.01, 10.6, 2.8, 1.9, 2.2, 'floor', 0.6);
+  k.decal('oil_stain', 11, LOW + 0.01, 11.2, 2, 1.4, 0.4, 'floor', 0.5);
+  k.decal('crack_floor', 14.6, LOW + 0.01, 3.4, 3, 3, 0.3, 'floor', 0.5);
+  for (const [x, z, yaw] of [
+    [9.6, 12, Q],
+    [9.8, 5.6, Q],
+    [16, 14.6, 0],
+    [26.6, 11.4, Q],
+    [20, 3.4, 0],
+    [26.4, 3.4, 0],
+  ])
+    glow(k, 'chill', x, z, yaw, 5, 0.26);
 }
 
 /* ───────────── taras wież chłodu ───────────── */
