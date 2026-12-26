@@ -779,6 +779,8 @@ for (const [id, x, after] of [
     ...(after ? { after } : {}),
   });
 
+// Nad portalem kanału nie da się wejść na jego dach, skąd nie ma powrotu.
+hidden(27.8, 28.2, 5.5, 16, -4, 4);
 // Ze stosów kontenerów nie da się zeskoczyć do kanału ani za plac.
 level.blocks.push(
   ...envelope(

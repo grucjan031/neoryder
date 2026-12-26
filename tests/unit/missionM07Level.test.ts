@@ -326,7 +326,8 @@ const route: Record<string, [number, number][]> = {
   exit: [
     // Szafa serwera stoi w osi pomieszczenia: obchodzimy ją od północy.
     [242, 3.2],
-    [247, 3.2],
+    // Ściana działowa zaczyna się na x = 247,2; kapsuła staje 0,37 m przed nią.
+    [246.7, 3.2],
     [250, 0],
     [270, 0],
     [310, 0],

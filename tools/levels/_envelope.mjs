@@ -1,5 +1,8 @@
 /** Ukryte ściany wokół sumy prostokątów `{ x0, x1, z0, z1 }`: zatrzymują gracza, przepuszczają pociski. */
-export function envelope(rects, { from, to, thickness = 0.4, gap = 0.05 }) {
+export function envelope(
+  rects,
+  { from, to, thickness = 0.4, gap = 0.05, material = 'concrete' },
+) {
   const out = [];
   const cut = (spans, a, b) =>
     spans.flatMap(([p, q]) =>
@@ -30,7 +33,7 @@ export function envelope(rects, { from, to, thickness = 0.4, gap = 0.05 }) {
         out.push({
           position: { x: position.x, y: position.y, z: position.z },
           size: { x: size.x, y: size.y, z: size.z },
-          material: 'concrete',
+          material,
           visible: false,
           bullets: false,
         });

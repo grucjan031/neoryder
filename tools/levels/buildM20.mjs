@@ -207,7 +207,7 @@ for (const side of [-1, 1]) {
 }
 // Zamknięta gródź za plecami gracza; bez niej śluza kończyła się otwartą krawędzią.
 block(v(-80.1, 2.3), v(0.2, 4.6, 9.2));
-for (const z of [-1.7, 1.7]) block(v(-79.95, 2, z), v(0.1, 4, 0.3), 'trim');
+for (const z of [-1.7, 1.7]) block(v(-79.95, 2, z), v(0.1, 4, 0.3));
 block(v(0, 0.45, 1.4), v(1.4, 0.9, 0.65));
 // Biurko, monitor z wygaszoną matrycą i dokumenty.
 block(v(19, 0.74), v(0.8, 0.08, 1.6), 'off_wood_slat_wall');
@@ -529,7 +529,7 @@ files.set('missions/' + id, {
 level.blocks.push(
   ...envelope(
     level.sections.map((s) => planOf(s.zone)),
-    { from: 4, to: 14 },
+    { from: 4, to: 14, material: 'metal' },
   ),
 );
 files.set('levels/' + id, level);
