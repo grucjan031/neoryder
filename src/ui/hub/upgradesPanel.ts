@@ -181,10 +181,18 @@ export const createUpgradesPanel: HubPanelFactory = (ctx) => {
         ctx.manager.state.data,
       );
       const card = el('article', 'upgrades__card');
+      const closed =
+        busy ||
+        (pendingSave !== facility.id &&
+          (Boolean(lock) || Boolean(pendingSave)));
+      // Zablokowany przycisk wypada z nawigacji, więc fokus bierze karta: bez niej klawiatura i pad nie przewiną listy.
+      if (closed) card.tabIndex = 0;
       card.dataset.facility = facility.id;
       card.style.setProperty('--facility-accent', accents[facility.accent]);
       if (flash === facility.id) card.classList.add('upgrades__flash');
       const title = el('h3', 'ui-heading', copy.name);
+      title.id = `hideout-name-${facility.id}`;
+      card.setAttribute('aria-labelledby', title.id);
       title.prepend(icon(facility.id));
       const tiers = el('div', 'upgrades__tiers');
       tiers.setAttribute('role', 'img');
@@ -243,20 +251,22 @@ export const createUpgradesPanel: HubPanelFactory = (ctx) => {
         },
       });
       button.dataset.facility = facility.id;
-      button.setAttribute(
-        'aria-disabled',
-        String(busy || (!retry && (!!lock || !!pendingSave))),
-      );
+      button.setAttribute('aria-disabled', String(closed));
       button.setAttribute('aria-describedby', reasonNode.id);
       offer.append(reasonNode, button);
       card.append(offer);
       grid.append(card);
     }
     root.replaceChildren(head, grid, status);
-    if (focusId && root.isConnected)
-      root
-        .querySelector<HTMLButtonElement>(`button[data-facility="${focusId}"]`)
-        ?.focus();
+    if (focusId && root.isConnected) {
+      const button = root.querySelector<HTMLButtonElement>(
+        `button[data-facility="${focusId}"]`,
+      );
+      (button?.getAttribute('aria-disabled') === 'true'
+        ? button.closest<HTMLElement>('article')
+        : button
+      )?.focus();
+    }
     flash = undefined;
     flashLevel = false;
   }

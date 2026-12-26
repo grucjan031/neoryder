@@ -328,6 +328,11 @@
   .sector-map__node[data-type='elite'] span {
     margin: 0 0.15rem;
   }
+  /* Podpis obok węzła ostatniej kolumny mieści się w ramce. */
+  .sector-map__node small {
+    padding: 0.05rem 0.25rem;
+    letter-spacing: 0.02em;
+  }
   .sector-map__graph {
     height: clamp(15rem, calc(100dvh - 22rem), 36rem);
   }

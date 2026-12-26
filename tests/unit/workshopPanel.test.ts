@@ -4,7 +4,10 @@ import { MetaManager } from '../../src/progression/meta';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { isWorkshopOffer } from '../../src/progression/unlocksSchema';
 import type { HubPanel } from '../../src/ui/hub/hubPanel';
-import { createWorkshopPanel } from '../../src/ui/hub/workshopPanel';
+import {
+  createEquipmentPanel,
+  createWorkshopPanel,
+} from '../../src/ui/hub/workshopPanel';
 import {
   equipWeaponLoadout,
   equipmentState,
@@ -637,6 +640,22 @@ describe('warsztat: nawigacja klawiaturą i padem, porównanie statystyk', () =>
     root
       .querySelector('[role="tab"][aria-selected="true"]')!
       .getAttribute('data-tab');
+
+  it('stacja „Ekwipunek” otwiera ten sam panel na założonym sprzęcie', () => {
+    const { manager } = setup();
+    const panel = createEquipmentPanel({
+      manager,
+      save: () => Promise.resolve(),
+      navigate: vi.fn(),
+      close: vi.fn(),
+    });
+    panels.push(panel);
+    document.body.append(panel.root);
+    expect(selectedTab(panel.root)).toBe('equipment');
+    expect(
+      panel.root.querySelector<HTMLElement>('[data-pane="equipment"]')!.hidden,
+    ).toBe(false);
+  });
 
   it('kategorie to pionowa lista zakładek: strzałki góra/dół, Home/End i cycleTab (Q/E, LB/RB)', () => {
     const { panel } = setup((m) => m.debugAddData(100));

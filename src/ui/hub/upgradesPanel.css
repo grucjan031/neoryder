@@ -68,6 +68,10 @@
   border: 1px solid var(--c-line);
   border-top: 3px solid var(--facility-accent);
 }
+.upgrades__card:focus-visible {
+  outline: 2px solid var(--c-accent-strong);
+  outline-offset: 2px;
+}
 .upgrades__card h3 {
   display: flex;
   align-items: center;

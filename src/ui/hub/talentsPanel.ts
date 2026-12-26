@@ -253,6 +253,9 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
   };
 
   const select = (card: Card): void => {
+    // Odmowa dotyczyła poprzedniego perku; nieudany zapis zostaje na widoku.
+    if (selected !== card && statusEl.textContent !== text.saveFailed)
+      setStatus('');
     selected = card;
     side.dataset.tree = card.place.tree.tree;
     for (const other of cards)

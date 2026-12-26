@@ -27,8 +27,8 @@
         "description": "Keepsakes from defeated bosses, medals and side jobs."
       },
       "equipment": {
-        "title": "Armory",
-        "description": "This rack will hold armor and gear. Mira is still fitting the clamps."
+        "title": "Gear",
+        "description": "Equip guns, a blade, spells and cores at the rack before you head out."
       },
       "upgrades": {
         "title": "Kamienna model",
@@ -39,7 +39,6 @@
         "description": "The old tuner in the intake shaft teaches spells for NOX. Each one has three levels."
       }
     },
-    "placeholder": "Temporary screen. The full station will be available in a future update.",
     "path": "Iskra Hideout",
     "close": "Close",
     "closeHint": "Press {back} to close. Look at the station and press {power2} to open it again.",

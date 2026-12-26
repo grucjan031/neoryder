@@ -136,7 +136,10 @@ import { HubTurnstilesView } from './hubTurnstilesView';
 import { HubStarsView } from './hubStarsView';
 import type { RewardChoiceHandle } from '../ui/runRewardChoice';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
-import { createWorkshopPanel } from '../ui/hub/workshopPanel';
+import {
+  createEquipmentPanel,
+  createWorkshopPanel,
+} from '../ui/hub/workshopPanel';
 import { createTrophiesPanel } from '../ui/hub/trophiesPanel';
 import { trophyDebug } from '../world/hubTrophies';
 import { HtmlHubScreens } from '../ui/hubScreens';
@@ -266,6 +269,7 @@ const DEFAULT_PANELS: HubPanelRegistry = {
   missions: createMissionsPanel,
   talents: createTalentsPanel,
   workshop: createWorkshopPanel,
+  equipment: createEquipmentPanel,
   trophies: createTrophiesPanel,
   upgrades: createUpgradesPanel,
   mentor: createMentorPanel,

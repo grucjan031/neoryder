@@ -7,7 +7,7 @@
     "push": "Odpycha w stożku 70° do 7 m: 35 obrażeń, +30 za zderzenie ze ścianą. Koszt: 10 energii. Odnowienie: 0,6 s.",
     "shockwave": "Odpycha dookoła do 4 m: 10 obrażeń, +20 za zderzenie ze ścianą. Koszt: 40 energii. Odnowienie: 1,5 s.",
     "fireball": "25 obrażeń od trafienia, 45 w promieniu 3 m i podpalenie na 4 s. Koszt: 25 energii. Odnowienie: 3 s.",
-    "timeRewind": "Cofa Cię o 3 s, oddaje do 40 utraconego zdrowia i rani wrogów za 45. Koszt: 40 energii. Odnowienie: 16 s.",
+    "timeRewind": "Cofa cię o 3 s, oddaje do 40 utraconego zdrowia i rani wrogów za 45. Koszt: 40 energii. Odnowienie: 16 s.",
     "heal": "18 zdrowia od razu i 17 w ciągu 5 s. Odnawia się tylko w walce. Koszt: 50 energii. Odnowienie: 24 s.",
     "quantumAllies": "Przez 3 s 3 rezonantów szarżuje na wrogów, każdy cios za 32 obrażenia. Koszt: 55 energii. Odnowienie: 20 s.",
     "stun": "Ogłusza na 2,2 s w stożku 70° do 9 m; bossów na 0,5 s. Koszt: 30 energii. Odnowienie: 8 s.",

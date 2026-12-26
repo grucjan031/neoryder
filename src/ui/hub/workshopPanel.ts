@@ -140,9 +140,14 @@ function statRows(lines: StatLine[], compared: boolean) {
   return body;
 }
 
-export const createWorkshopPanel: HubPanelFactory = (
-  ctx: HubPanelContext,
-): HubPanel => {
+export const createWorkshopPanel: HubPanelFactory = (ctx) =>
+  workshopPanel(ctx, 'weapon');
+
+/** Stacja „Ekwipunek”: ten sam panel, od razu na zakładce z założonym sprzętem. */
+export const createEquipmentPanel: HubPanelFactory = (ctx) =>
+  workshopPanel(ctx, 'equipment');
+
+function workshopPanel(ctx: HubPanelContext, start: Category): HubPanel {
   const root = el('div', 'workshop');
   root.dataset.panel = 'workshop';
   let status = '';
@@ -165,7 +170,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       : ctx.manager.state.loadout.skins[weapon];
   let tab: Category = ctx.manager.state.pendingExtractions.length
     ? 'extraction'
-    : 'weapon';
+    : start;
   /** Wybrany przedmiot każdej zakładki (id odblokowania); brak = pozycja domyślna. */
   const selected: Partial<Record<ShopTab, string>> = {};
 
@@ -1987,4 +1992,4 @@ export const createWorkshopPanel: HubPanelFactory = (
       }
     },
   };
-};
+}

@@ -507,8 +507,8 @@ async function main(): Promise<void> {
   hint.className = 'hint';
   const keyboardHint = debug
     ? format(copy.pointerDebug, { scene: scene.id })
-    : format(copy.pointer, { scene: scene.id });
-  const padHint = format(copy.pad, { scene: scene.id });
+    : copy.pointer;
+  const padHint = debug ? format(copy.pad, { scene: scene.id }) : copy.padPause;
   setInputHint(hint, keyboardHint, padHint);
   const hintOff = bus.on('input:deviceChanged', ({ device }) => {
     if (device === 'keyboardMouse' && !input.pointerLocked)
@@ -625,9 +625,7 @@ async function main(): Promise<void> {
     if (input.activeDevice.device === 'keyboardMouse')
       setInputHint(
         hint,
-        debug
-          ? format(copy.consoleHint, { scene: scene.id })
-          : `NEORYDER / ${scene.id}`,
+        debug ? format(copy.consoleHint, { scene: scene.id }) : '',
         padHint,
       );
   };

@@ -143,6 +143,9 @@ describe('createTalentsPanel', () => {
     buyButton().click();
     await flush();
     expect(status()).toBe('Brakuje punktów: 2.');
+    // Odmowa nie zostaje na ekranie, gdy gracz przejdzie do perku, na który go stać.
+    card('resConduct').click();
+    expect(status()).toBe('');
     expect(save).not.toHaveBeenCalled();
   });
 
