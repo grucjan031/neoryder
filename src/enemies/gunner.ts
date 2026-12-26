@@ -24,7 +24,7 @@ import { attackRate } from './supportAura';
 import { DecoyMaster } from './decoys';
 import { snapshotOf } from './cloak';
 import { WheelDrive } from './wheelDrive';
-import { validLanding } from './blink';
+import { landingFeet } from './blink';
 import type { OrdnanceTarget } from './ordnance';
 import type {
   Enemy,
@@ -342,9 +342,11 @@ export class Gunner implements Enemy {
       const placed = this.decoys.step(dt, {
         contact: seen && distance <= cfg.contactRangeM,
         here,
-        canStand: (point) =>
-          validLanding(this.deps, here, point, {
+        stand: (point) =>
+          landingFeet(this.deps, here, point, {
             groundProbeM: k.landingProbeM,
+            riseM: k.landingRiseM,
+            radiusM: body.radius,
             centerY: body.centerY,
             heightM: body.height,
           }),
