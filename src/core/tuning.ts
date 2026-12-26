@@ -2734,7 +2734,7 @@ export const tuning = {
       readyFadeS: 0.15,
       buildFadeS: 0.25,
       shakenFadeS: 0.2,
-      shakenDropM: 0.055,
+      shakenDropM: 0.1,
       alertIntervalS: 6,
       tauntRangeM: 5,
       chargeCadence: 1.6,
