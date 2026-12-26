@@ -1,7 +1,7 @@
 import { Group, Quaternion } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import type { ScatterProps } from '../world/scatterProps';
-import { batchStaticGeometry } from './staticBatch';
+import { batchInstancedTemplate } from './staticBatch';
 
 /** Rysuje wywracalne dekoracje poza scaloną statyką: każda jest osobna, z jedną siatką na materiał. */
 export class ScatterRenderer {
@@ -17,7 +17,7 @@ export class ScatterRenderer {
   ) {
     this.root.name = 'scatter-props';
     for (const object of objects) {
-      batchStaticGeometry(object, this.geometries);
+      batchInstancedTemplate(object, this.geometries);
       this.root.add(object);
     }
   }
