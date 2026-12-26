@@ -1184,6 +1184,8 @@ export const tuning = {
       thrownBladeGlowOpacity: 0.35,
     },
     mutant: {
+      /** Najjaśniejszy punkt ciała: boss ma głowę 2 m pod lampą hali, bez tej granicy bieleje. */
+      maxLight: 0.8,
       skinColor: '#b9c79a',
       burntColor: '#8d8078',
       clothColor: '#39405a',

@@ -34,6 +34,28 @@ const talkUntil = async (page: Page, npc: string, text: string) => {
     if (String(await command(page, `hub talk ${npc}`)).includes(text)) return;
   throw new Error(`${npc} nie mówi: ${text}`);
 };
+/** Kroki sprawy zapisane już w IndexedDB: przeładowanie strony w trakcie transakcji ją przerywa. */
+const savedSteps = (page: Page, id: string) =>
+  page.evaluate(
+    (id) =>
+      new Promise<number>((resolve, reject) => {
+        const request = indexedDB.open('neoryder');
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const get = db
+            .transaction('saves', 'readonly')
+            .objectStore('saves')
+            .get('meta');
+          get.onerror = () => reject(get.error);
+          get.onsuccess = () => {
+            db.close();
+            resolve(get.result?.meta.hubFavors?.[id] ?? 0);
+          };
+        };
+      }),
+    id,
+  );
 
 test('sprawa zęba: rozmowa, przedmiot, rozmowa, ślad po przeładowaniu', async ({
   page,
@@ -58,6 +80,7 @@ test('sprawa zęba: rozmowa, przedmiot, rozmowa, ślad po przeładowaniu', async
 
   await talkUntil(page, 'stas', thank!.lines.at(-1)!);
   await expect(page.locator('.hub-favor')).toHaveClass(/is-done/);
+  await expect.poll(() => savedSteps(page, favor.id)).toBe(favor.steps.length);
 
   await openHub(page);
   expect(

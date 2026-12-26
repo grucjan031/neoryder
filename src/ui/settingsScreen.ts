@@ -21,7 +21,7 @@ import { applyQuality } from '../render/quality';
 import text from '../data/ui/settings.pl.json';
 import uiText from '../data/ui/ui.pl.json';
 import languageText from '../data/ui/language.pl.json';
-import { getLanguage, languageKey, type Language } from '../core/i18n';
+import { format, getLanguage, languageKey, type Language } from '../core/i18n';
 import defaults from '../data/inputBindings.json';
 import { tuning } from '../core/tuning';
 import { playUiSound } from '../audio/uiSounds';
@@ -783,6 +783,18 @@ export class SettingsScreen {
     this.refreshBindings();
   }
 
+  /** Bez własnego klawisza celuje się blokiem, więc wiersz podaje klawisz bloku zamiast „Brak klawisza”. */
+  private unboundLabel(action: Action): string {
+    const block =
+      action === 'aim' &&
+      inputGlyphLabel(
+        'block',
+        { device: 'keyboardMouse', layout: this.padLayout },
+        this.settings,
+      );
+    return block ? format(text.aimAsBlock, { key: block }) : text.unbound;
+  }
+
   private refreshBindings(): void {
     const resolved = resolveBindings(this.settings.bindings);
     const pad = this.tab === 'pad';
@@ -804,7 +816,7 @@ export class SettingsScreen {
               { device: 'gamepad', layout: this.padLayout },
               this.settings,
             ) ?? text.padUnbound)
-          : [...keys, ...mouse].join(' / ') || text.unbound;
+          : [...keys, ...mouse].join(' / ') || this.unboundLabel(action);
       button.classList.toggle('is-capturing', capturing);
       button.setAttribute(
         'aria-label',

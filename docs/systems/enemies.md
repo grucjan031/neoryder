@@ -963,7 +963,9 @@ Sługi (`bossMinion: true` — poza falami areny i bramką TTK):
 
 Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1900 HP, 7,6 m/s, trzy fazy).
 Widok: `src/render/mutantView.ts`, pozy w czystej funkcji `mutantPose`, strojenie `render.mutant`,
-model `enemy_goliat.glb` z `tools/models/goliat.py`.
+model `enemy_goliat.glb` z `tools/models/goliat.py`. Materiały ciała ściskają sumę świateł do
+`render.mutant.maxLight` (`src/render/softenLight.ts`, wspólne ze strojami drużyny): lampa na środku
+hali wisi 2 m nad jego głową i bez tej granicy zielony mutant był białą plamą.
 
 | Wzorzec                  | Działanie                                                            | Odpowiedź gracza                     |
 | ------------------------ | -------------------------------------------------------------------- | ------------------------------------ |
