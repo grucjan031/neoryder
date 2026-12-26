@@ -542,6 +542,11 @@ Pokój bez punktów (np. `run19`) działa po staremu.
 Kontrola w 30 sekund: `?scene=ai-test&debug=1&seed=gunner`, `kill all`, `spawn gunner 2`; Strzelcy chowają się za
 `cover_low`. Testy: `tests/unit/gunnerCover.test.ts`, `tests/unit/cover*.test.ts`.
 
+Przysiad widać na modelu (`cover/coverPose.ts`): biodra schodzą, stopy zostają na
+ziemi, wróg klęka, a lufa wystaje tuż nad niską osłoną. Kąty są w
+`tuning.enemies.cover` (`pose*`). `coverPose.test.ts` pilnuje na każdym modelu Strzelca,
+żeby czubek głowy zgadzał się z wysokością obniżonych hurtboxów.
+
 ## Dyrektor wrogów — F2-12
 
 `EnemyDirector` (`src/enemies/director.ts`) koordynuje grupę, żeby walka z wieloma

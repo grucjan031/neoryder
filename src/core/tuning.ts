@@ -2520,6 +2520,12 @@ export const tuning = {
       /** Ułamek wysokości hurtboxów w pełnym przysiadzie. */
       crouchHeight: 0.62,
       crouchEyeM: 0.8,
+      /** Poza modelu w przysiadzie; głowa ma zejść do `crouchHeight`. */
+      poseDrop: 0.62,
+      poseLeanDeg: 38,
+      /** Uniesienie ramion: lufa w górę przy ciele, nie w osłonę. */
+      poseArmsDeg: 54,
+      poseStanceM: 0.34,
       travelTimeoutS: 4,
       settleS: 0.2,
       hideMinS: 0.6,
