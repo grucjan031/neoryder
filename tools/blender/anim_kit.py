@@ -18,6 +18,9 @@ SPINE = (("DEF-spine.001", 0.3), ("DEF-spine.002", 0.65), (CHEST, 1.0))
 SIDES = (("R", -1), ("L", 1))
 ANKLE_Z = 0.104
 WRIST_LIMIT = 62
+# Gniazdo magazynka względem prawego nadgarstka w osiach broni i środek magazynka w lewej dłoni (dłoń: x wnętrze, y palce, z kciuk).
+MAG_WELL = (0.0016, -0.1949, -0.0061)
+MAG_IN_HAND, MAG_HALF_M = (0.033, 0.071, 0.0), 0.085
 HAND_TURN_LIMIT = 40  # stopni na klatkę względem przedramienia
 KNEE_Z = 0.075
 GRIP_M = 0.075  # środek pięści za nadgarstkiem, w osi kości dłoni
@@ -98,6 +101,14 @@ class Track:
         c, d = u * (1 - u) ** 2 * h, u * u * (u - 1) * h
         return tuple(a * self.vs[i][k] + b * self.vs[i + 1][k] + c * m[i] + d * m[i + 1]
                      for k, m in enumerate(self.ms))
+
+
+def livelier(stance, beats, gain):
+    """Te same punkty w czasie, odchylone od pozy wyjściowej `gain` razy mocniej (stopy bez zmian)."""
+    still = {"fl", "fr", "knees", "gl", "gr", "free"}
+    return [(t, {k: v if k in still or k not in stance else
+                 tuple(s + (x - s) * gain for s, x in zip(stance[k], v)) for k, v in beat.items()})
+            for t, beat in beats]
 
 
 class Motion:
@@ -329,6 +340,14 @@ class Poser:
         if "xl" in p:
             x, y, z, w = p["xl"]
             left.translation = left.translation.lerp(Vector((x, y, z)), max(0.0, min(1.0, w)))
+        held = 0.0
+        if "well" in p:
+            # Lewa dłoń trzyma magazynek w osi gniazda: waga i wysunięcie w dół w metrach.
+            held, drop = max(0.0, min(1.0, p["well"][0])), max(0.0, p["well"][1])
+            y, z = (aim @ Vector((-0.45, -0.89, 0))).normalized(), aim @ Vector((0, 0, 1))
+            grip = Matrix((y.cross(z), y, z)).transposed()
+            wrist = right.translation + aim @ Vector(MAG_WELL) - grip @ (Vector(MAG_IN_HAND) + Vector((0, 0, MAG_HALF_M + drop)))
+            left = Matrix.LocRotScale(left.translation.lerp(wrist, held), left.to_quaternion().slerp(grip.to_quaternion(), held), None)
         for side, target, pole in (("R", right, p["er"]), ("L", left, p["el"])):
             arm, fore, hand = (f"DEF-{n}.{side}" for n in ("upper_arm", "forearm", "hand"))
             self.limb(arm, fore, hand, target.translation, chest_turn @ Vector(pole))
@@ -337,7 +356,7 @@ class Poser:
                 if name.endswith(side):
                     bone = self.rig.pose.bones[name]
                     bone.rotation_mode = "QUATERNION"
-                    bone.rotation_quaternion = Quaternion().slerp(Quaternion(q), 1 - (0.5 * free if side == "L" else 0))
+                    bone.rotation_quaternion = Quaternion().slerp(Quaternion(q), 1 - (0.5 * free * (1 - held) if side == "L" else 0))
                     bone.keyframe_insert(data_path="rotation_quaternion", frame=frame, group=name)
 
 

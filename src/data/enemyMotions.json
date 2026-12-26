@@ -23,6 +23,10 @@
     "durationS": 0.28,
     "loop": false
   },
+  "Pistols_Fire_L": {
+    "durationS": 0.28,
+    "loop": false
+  },
   "Melee_Ready_Loop": {
     "durationS": 2.2,
     "loop": true
@@ -200,8 +204,8 @@
   "Throw_Crate": {
     "durationS": 1.9,
     "loop": false,
-    "windup": 0.5263,
-    "impact": 0.5895
+    "windup": 0.5589,
+    "impact": 0.6053
   },
   "Pull_Chain": {
     "durationS": 1.66,
@@ -234,7 +238,7 @@
     "impact": 0.7101
   },
   "Support_Build_Loop": {
-    "durationS": 2.28,
+    "durationS": 2.8,
     "loop": true
   },
   "Launcher_Fire": {
