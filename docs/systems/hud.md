@@ -476,6 +476,9 @@ zatrzymuje się w hitstopie i pauzie oraz zgadza się z czasem mocy w Skupieniu.
 Wyświetla dziesiąte części sekundy („1.4 s”). `setViewYaw` i `step` odświeżają też
 klasę `hud--no-flashes`.
 
+Czytelność na jasnych mapach: `.hud` ma miękkie, ciemne gradienty w rogach i pod licznikiem fal,
+a małe podpisy 11–12 px z ciemną obwódką (sprawdź `?scene=room-test&room=run16` i `run5`).
+
 ## Kontrola w 30 sekund
 
 `?scene=arena&loadout=gunner&debug=1`: sprawdź segmenty zdrowia po obrażeniach,

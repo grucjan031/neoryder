@@ -52,6 +52,8 @@
   "kills": "Zabójstwa",
   "time": "Czas",
   "heal": "Leczenie",
+  "healAmount": "Leczenie: +{n} zdrowia",
+  "healFull": "Leczenie: masz pełne zdrowie",
   "upgrade": "Ulepszenie",
   "map": {
     "legend": "Typy pokoi",
@@ -124,6 +126,20 @@
     "rare": "Rzadki",
     "epic": "Epicki",
     "legendary": "Legendarny"
+  },
+  "tags": {
+    "elektrycznosc": "Elektryczność",
+    "fire": "Ogień",
+    "laser": "Laser",
+    "cursed": "Przeklęty",
+    "drone": "Dron",
+    "druzyna": "Drużyna",
+    "grawitacja": "Grawitacja",
+    "halny": "Halny",
+    "pancerz": "Pancerz",
+    "przegrzanie": "Przegrzanie",
+    "tempo": "Tempo",
+    "wybuch": "Wybuch"
   },
   "paths": {
     "melee": "Ostrze",

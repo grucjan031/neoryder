@@ -827,6 +827,7 @@ export class RunScene implements Scene {
           return [];
         })(),
         healPrice: this.sector.economy?.shopHealPrice,
+        healAmount: this.economy.healAmount(),
         fallbackCredits: this.sector.economy?.puzzleCredits,
       },
       {

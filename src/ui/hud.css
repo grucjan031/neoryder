@@ -51,8 +51,31 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
   text-shadow:
-    0 1px 3px #000,
-    0 0 9px #00e5ff45;
+    0 0 2px #000,
+    0 0 3px #000,
+    0 1px 4px #000;
+  /* Miękkie przyciemnienie pod wskaźnikami: czytelne też na jasnych mapach. */
+  background:
+    radial-gradient(
+      ellipse 38rem 20rem at 0 100%,
+      rgb(4 8 16 / 74%) 45%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 28rem 25rem at 100% 100%,
+      rgb(4 8 16 / 74%) 45%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 20rem 8rem at 50% 0,
+      rgb(4 8 16 / 74%) 45%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 20rem 14rem at 100% 0,
+      rgb(4 8 16 / 74%) 45%,
+      transparent
+    );
 }
 .hud [hidden] {
   display: none;
@@ -119,12 +142,12 @@
 .hud__power-list::before,
 .run-hud__implants::before {
   font:
-    500 9px/1.3 Rajdhani,
+    600 11px/1.3 Rajdhani,
     'Segoe UI',
     sans-serif;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8faebc;
+  color: #cfdde6;
 }
 .hud__vitals,
 .hud__arsenal,
@@ -973,8 +996,8 @@
   transform: scaleX(-1);
 }
 .hud__wave-left {
-  color: #b2c7d2;
-  font-size: 10px;
+  color: #dbe7ee;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
