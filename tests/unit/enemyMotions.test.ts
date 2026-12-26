@@ -1774,3 +1774,37 @@ it('A4 odłamki trafiają w głowę i środek ostatniej pozy, z obrotem i przesu
   }
   expect(deathOrigins(bus, 4, 0)).toBeUndefined();
 });
+
+it('inżynier klęka przed budową i wstaje tym samym klipem od końca', () => {
+  const definition = enemyDefinitions.get('engineer')!;
+  const track = animationTrack(definition, 'support-build');
+  const sample = new MotionSample();
+  const kneelS = metadata.Support_Kneel.durationS;
+  const seen: { clip?: string; time: number; progress: number }[] = [];
+  const look = () => {
+    const b = track.enemy.current;
+    if (!b.support?.deploy) return;
+    sample.select(definition, b);
+    seen.push({
+      clip: sample.clip,
+      time: sample.time,
+      progress: b.support.deploy.progress,
+    });
+  };
+  look();
+  track.advance(track.length, look);
+  const clips = seen.map((s) => s.clip);
+  const from = clips.indexOf('Support_Build_Loop');
+  const to = clips.lastIndexOf('Support_Build_Loop');
+  expect(from * dt).toBeCloseTo(kneelS, 1);
+  expect((seen.length - 1 - to) * dt).toBeCloseTo(kneelS, 1);
+  expect(new Set(clips.slice(from, to + 1)).size).toBe(1);
+  // Zejście i wstanie nie przeskakują: kolejne próbki dzieli najwyżej krok symulacji.
+  for (const part of [seen.slice(0, from), seen.slice(to + 1)])
+    part.slice(1).forEach((s, i) => {
+      expect(s.clip).toBe('Support_Kneel');
+      expect(Math.abs(s.time - part[i]!.time)).toBeLessThan(dt * 1.5);
+    });
+  expect(seen[0]!.time).toBeLessThan(dt);
+  expect(seen.at(-1)!.time).toBeLessThan(dt * 1.5);
+});

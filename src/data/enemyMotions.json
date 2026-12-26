@@ -228,7 +228,7 @@
     "impact": 0.7222
   },
   "Support_Channel_Loop": {
-    "durationS": 0.9,
+    "durationS": 1.6,
     "loop": true
   },
   "Support_Throw": {
@@ -236,6 +236,10 @@
     "loop": false,
     "windup": 0.5556,
     "impact": 0.7101
+  },
+  "Support_Kneel": {
+    "durationS": 0.55,
+    "loop": false
   },
   "Support_Build_Loop": {
     "durationS": 2.8,

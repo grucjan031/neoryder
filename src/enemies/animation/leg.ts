@@ -224,12 +224,14 @@ export class Leg {
     }
     this.target.applyQuaternion(rotation);
     this.orientation.premultiply(rotation);
+    let airborne = 0;
     if (m.moving) {
       this.settling = false;
       const phase = m.footPhase(this.side);
       const swing = footSwing(phase, m.jog, m.charge);
       // Podczas podparcia pochodna po dystansie wynosi dokładnie -1.
       const run = m.charge ? 0 : m.jog;
+      if (swing.u > 0 && swing.u < 1) airborne = run * smooth(m.weight);
       const stride =
         m.stride / (run ? scale + (rigScale - scale) * run : scale);
       const along =
@@ -276,12 +278,21 @@ export class Leg {
         : 1);
     const horizontal =
       (this.hip.x - this.target.x) ** 2 + (this.hip.z - this.target.z) ** 2;
-    return Math.max(
+    const drop = Math.max(
       0,
       this.hip.y -
         this.target.y -
         Math.sqrt(Math.max(0, length * length - horizontal)),
     );
+    if (!drop || !airborne) return drop;
+    // Noga zakroczna nie ściąga miednicy przy odbiciu: to stopa odrywa się wcześniej.
+    offset
+      .subVectors(this.target, this.hip)
+      .clampLength(0, length)
+      .add(this.hip);
+    this.target.lerp(offset, airborne);
+    this.last.copy(this.target);
+    return drop * (1 - airborne);
   }
 
   solve(q: Quaternion, drop: number) {

@@ -141,7 +141,7 @@ export class ReloadProp {
     this.elbow = model.getObjectByName('DEF-forearmL')!;
     this.mesh = new Mesh(this.shape(launcher), [
       // Ciemny korpus ginie w obrysie rękawicy i na nocnym tle.
-      getMaterial(launcher ? 'enemyDark' : 'enemy'),
+      getMaterial('enemy'),
       getMaterial('enemyGlow'),
     ]);
     this.mesh.name = 'reloadProp';

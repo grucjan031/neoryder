@@ -45,7 +45,9 @@ for name, build in {**enemy_motions.MOTIONS, **boss_motions.MOTIONS}.items():
     motion = build()
     action = anim_kit.bake(rig, grip, name, motion, enemy_motions.FPS)
     check = anim_kit.measure(rig, action, enemy_motions.FPS)
-    if check["kostka_min_m"] < 0.09 or check["kolano_min_m"] < 0.05 or check["obrot_max_st_na_klatke"][0] > 75:
+    # W klęku na podbiciu kostka leży niżej niż przy stopie postawionej na podeszwie.
+    ankle = 0.05 if name in ("Support_Kneel", "Support_Build_Loop") else 0.09
+    if check["kostka_min_m"] < ankle or check["kolano_min_m"] < 0.05 or check["obrot_max_st_na_klatke"][0] > 75:
         bad.append((name, check))
     data[name] = {"durationS": round(motion.length, 4), "loop": motion.loop}
     if name in phases:

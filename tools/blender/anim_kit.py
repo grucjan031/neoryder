@@ -236,7 +236,9 @@ class Poser:
             knee = hip_turn.slerp(facing, 0.6) @ Vector((s * p["knees"][0 if s > 0 else -1], -1, 0.05))
             self.limb(thigh, shin, foot, Vector((x, y, z)) + heel, knee, KNEE_Z)
             self.deform(foot, facing @ turn((pitch, 0, 0)))
-            self.deform(toe, facing @ turn((0 if pitch > 0 else pitch, 0, 0)))
+            # Przy klęku na podbiciu palce leżą w linii stopy, inaczej zostają płasko na podłodze.
+            bend = pitch if pitch <= 0 else pitch * max(0.0, min(1.0, (pitch - 90) / 60))
+            self.deform(toe, facing @ turn((bend, 0, 0)))
 
         if "rp" in p:
             self.rifle(p, chest_turn, frame)

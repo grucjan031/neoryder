@@ -462,7 +462,15 @@ export class MotionSample {
       return this.special(d, b, time);
     if (set === 'support') {
       const s = b.support;
-      if (s?.deploy) return this.play('Support_Build_Loop', time);
+      if (s?.deploy) {
+        // Uklęknięcie na początku, ten sam klip od końca przy wstawaniu.
+        const kneelS = metadata.Support_Kneel.durationS;
+        const p = s.deploy.progress;
+        const leftS = p > 0 ? (time * (1 - p)) / p : Infinity;
+        if (time < kneelS || leftS < kneelS)
+          return this.play('Support_Kneel', Math.min(time, leftS));
+        return this.play('Support_Build_Loop', time - kneelS);
+      }
       if (b.healBeam || s?.shield)
         return this.play('Support_Channel_Loop', time, true, 1);
       const name = d.summonAllies ? 'Support_Call' : 'Support_Throw';

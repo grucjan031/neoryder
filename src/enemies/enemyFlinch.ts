@@ -289,8 +289,9 @@ export class EnemyFlinch {
     const x = this.springs.x;
     const c = Math.cos(this.yaw),
       s = Math.sin(this.yaw);
-    const dx = x[Channel.ShiftX]!,
-      dz = x[Channel.ShiftZ]!;
+    const push = this.bodyFollow * tuning.enemies.enemyMotions.headshot.shiftM;
+    const dx = x[Channel.ShiftX]! - this.snapRoll * push,
+      dz = x[Channel.ShiftZ]! + this.snapPitch * push;
     return this.shift
       .set(dx * c + dz * s, 0, dz * c - dx * s)
       .clampLength(0, tuning.enemies.enemyMotions.hipShiftM)
@@ -314,9 +315,9 @@ export class EnemyFlinch {
   }
   private get bodyFollow() {
     const t = tuning.enemies.enemyMotions.headshot;
-    const u = (this.snapAge - t.bodyDelayS) / t.peakS;
-    return u > 0 && u < 4
-      ? Math.sin((Math.PI * (u < 1 ? u : (4 - u) / 3)) / 2)
+    const u = (this.snapAge - t.bodyDelayS) / t.bodyPeakS;
+    return u > 0 && u < 5
+      ? Math.sin((Math.PI * (u < 1 ? u : (5 - u) / 4)) / 2)
       : 0;
   }
   applyRig(
