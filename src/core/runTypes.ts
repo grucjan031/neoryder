@@ -3,6 +3,7 @@ import type { PowerLevels } from '../combat/powers/powerSchema';
 import type { ModeId } from '../world/modeSchema';
 import type { Rng } from './rng';
 import type { Loadout } from '../progression/loadout';
+import type { PerkCounters } from '../progression/perks';
 import type { RoomDefinition } from '../world/roomSchema';
 import type { SectorDefinition } from '../world/sectorSchema';
 import type { WavesDefinition } from '../world/waves';
@@ -71,6 +72,8 @@ export interface RunState {
   energy: number;
   /** Udane aktywacje od ostatniego Echa; zapisywany jest tylko częściowy ładunek. */
   echoCharge?: number;
+  /** Liczniki perków (Kataklizm, Awatar, Arsenał Iskry); brak = zera. */
+  perkCounters?: PerkCounters;
   credits: number;
   /** Id posiadanych implantów, bez duplikatów. */
   implants: string[];

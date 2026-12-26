@@ -1,6 +1,6 @@
 import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
-import { validLanding } from './blink';
+import { landingFeet } from './blink';
 import type { EnemyDefinition } from './enemySchema';
 import { clearWorld } from './tactics';
 import type { EnemyDependencies } from './types';
@@ -42,8 +42,8 @@ export function aimOffsetDeg(
 
 /**
  * Punkt włazu Szczura: losowy z poprawnych (pierścienie `minRangeM`..`maxRangeM`, kierunki od losowego
- * przesunięcia), walidowany jak lądowanie Mignięcia: widoczny od gracza, podłoże pod stopami, prześwit
- * nad głową. Null, gdy żaden punkt nie przechodzi.
+ * przesunięcia), walidowany jak lądowanie Mignięcia: osiągalny od gracza po ciągłej podłodze, z miejscem
+ * na sylwetkę. Null, gdy żaden punkt nie przechodzi.
  */
 export function pickHatch(
   deps: EnemyDependencies,
@@ -52,7 +52,7 @@ export function pickHatch(
   playerFeet: Vec3,
   samples: number,
   rings: number,
-  options: { groundProbeM: number; centerY: number; heightM: number },
+  options: Parameters<typeof landingFeet>[3],
 ): Vec3 | null {
   const offset = rng.float(0, Math.PI * 2);
   const valid: Vec3[] = [];
@@ -68,7 +68,8 @@ export function pickHatch(
         y: playerFeet.y,
         z: playerFeet.z + Math.cos(angle) * radius,
       };
-      if (validLanding(deps, playerFeet, point, options)) valid.push(point);
+      const feet = landingFeet(deps, playerFeet, point, options);
+      if (feet) valid.push(feet);
     }
   }
   return valid.length > 0 ? rng.pick(valid) : null;

@@ -680,8 +680,8 @@ def run32_truss(r):
         x0, x1 = -18+i*2, -16+i*2
         a, b = (.15, 1.15) if i % 2 else (1.15, .15)
         beam(r, "krzyzulec", (x0, a, 0), (x1, b, 0), .34, .09, HONEY, up=(0, 0, 1))
-        box(r, "slupek", x0 if i else -17.9, .65, 0, .1, 1.0, .4, COAL)
-    box(r, "slupek", 17.9, .65, 0, .1, 1.0, .4, COAL)
+        box(r, "slupek", x0 if i else -17.88, .65, 0, .1, 1.0, .4, COAL)
+    box(r, "slupek", 17.88, .65, 0, .1, 1.0, .4, COAL)
 
 
 @model(3000, (.3, -.5, 1))

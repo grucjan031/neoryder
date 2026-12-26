@@ -210,6 +210,9 @@ describe('slide', () => {
     const t = ctx.tuning.player;
     step(input(['moveForward', 'sprint']), 15);
     step(input(['moveForward', 'sprint', 'crouch'], ['crouch']));
+    // Kucanie puszczone dopiero pod sufitem: wcześniej gracz po prostu by wstał.
+    step(input(['moveForward', 'crouch']), 20);
+    expect(player.getState().position.z).toBeLessThan(-3);
     step(input(['moveForward']), steps(t.slideMaxS) + 6);
     const under = player.getState();
     expect(under.position.z).toBeLessThan(-3.2);

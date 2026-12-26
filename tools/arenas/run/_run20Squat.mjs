@@ -522,7 +522,7 @@ function scatter(
       const n = Math.max(1, Math.floor((b - a) / 4));
       for (let i = 0; i < n; i++) {
         const c = a + ((i + 0.5) * (b - a)) / n;
-        const [x, z, yaw] = onWall(room, side, c, 0.0);
+        const [x, z, yaw] = onWall(room, side, c, 0.003);
         if (hits(keepOut(room, lv), x, z, 1, 1)) continue;
         k.deco(r() < 0.5 ? 'pst_window' : 'pst_window_b', x, y + 1, z, yaw);
         covered.push([side, c, 1]);

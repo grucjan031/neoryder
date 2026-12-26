@@ -285,10 +285,10 @@ def ext(kind):
             box(r, "rama", 0, 1.9, .1, 2.7, 2.4, .12, IVORY, .02)
             box(r, "wneka", 0, 1.9, .165, 2.44, 2.14, .02, INK)
             for i in range(10):
-                chunk(r, "zaluzja", (0, .95+i*.21, .2), (2.44, .03, .16), (32, 0, 0), SAGE)
+                chunk(r, "zaluzja", (0, .95+i*.21, .2), (2.42, .03, .16), (32, 0, 0), SAGE)
             for x in (-.8, 0, .8):
                 box(r, "slupek", x, 1.9, .27, .05, 2.2, .04, IVORY)
-            label(r, "volt", 1.02, 3.0, .29, .5, .25)
+            label(r, "volt", 1.02, 3.0, .297, .5, .25)
     return build
 
 
@@ -306,7 +306,8 @@ def run31_roof(r):
         loft(r, "plaszcz", [[(x0, y0, z), (x1, y1, z), (x1, y1+.14, z), (x0, y0+.14, z)] for z in (RZ0, RZ1)], "mat_run31_ceiling" if i in (1, 2, 3) else CONC)
     bays = 6
     for j in range(bays+1):
-        z = RZ0+(RZ1-RZ0)*j/bays
+        # Skrajne żebra cofnięte o 2 cm od lica ściany szczytowej.
+        z = RZ0+(RZ1-RZ0)*j/bays+{0: .02, bays: -.02}.get(j, 0)
         for (x0, y0), (x1, y1) in zip(prof, prof[1:]):
             beam(r, "zebro", (x0, y0-.1, z), (x1, y1-.1, z), .5, .3, IVORY, up=(0, 0, 1))
             beam(r, "listwa", (x0, y0-.37, z), (x1, y1-.37, z), .05, .1, OCHRE, up=(0, 0, 1))
@@ -331,7 +332,7 @@ def run31_roof(r):
             rod(r, "pierscien", (k*7.1, 2.45, z-.04), (k*7.1, 2.45, z+.04), .46, GRAPH, 14)
             chunk(r, "nawiewnik", (k*6.9, 2.02, z+1.1), (.5, .16, .8), (0, 0, k*18), INK)
     # Korona: pierścień, z którego wyrastają korzenie rdzenia (środek w z 0).
-    form(r, "korona", 0, 0, [(3.3, 4.2, 4.2, 0), (2.9, 4.2, 4.2, 0), (2.7, 3.7, 3.7, 0), (2.7, 3.2, 3.2, 0), (3.3, 3.2, 3.2, 0)], IVORY, 32)
+    form(r, "korona", 0, 0, [(3.36, 4.2, 4.2, 0), (2.9, 4.2, 4.2, 0), (2.7, 3.7, 3.7, 0), (2.7, 3.2, 3.2, 0), (3.36, 3.2, 3.2, 0)], IVORY, 32)
     halo(r, 0, 2.72, 0, 3.95, VIOLET, .05, 48)
     for i in range(16):
         a = tau*i/16
@@ -347,7 +348,7 @@ def railing(r, w):
         box(r, "slupek", x, .53, 0, .05, 1.06, .06, GRAPH, .008)
     rod(r, "porecz", (-h, 1.07, 0), (h, 1.07, 0), .032, OCHRE, 8)
     rod(r, "srodek", (-h+.04, .78, 0), (h-.04, .78, 0), .018, OCHRE, 6)
-    box(r, "bortnica", 0, .08, 0, w-.08, .16, .02, OCHRE)
+    box(r, "bortnica", 0, .0975, 0, w-.08, .125, .02, OCHRE)
     box(r, "ramka", 0, .45, 0, w-.14, .035, .03, STEEL)
     box(r, "ramka", 0, .2, 0, w-.14, .035, .03, STEEL)
     n = round(w*6)
@@ -462,17 +463,18 @@ def fins(r, y0, y1, r0, r1, n, seed, tilt=0):
 def horn(r, a, y, r0, r1, mouth, rise, mat):
     """Tuba gramofonu wyrastająca z rdzenia pod kątem `a`."""
     c, s = cos(a), sin(a)
-    rings = []
+    rings, inner = [], []
     for t, w in ((0, .1), (.35, .13), (.6, .2), (.8, .34), (.93, .52), (1, .72)):
         q = r0+(r1-r0)*t
         cy = y+rise*t*t
         up = 2*rise*t/(r1-r0)
         ln = sqrt(1+up*up)
         # Pierścień prostopadły do osi tuby.
-        rings.append([(q*c+mouth*w*(-s*cos(b)-c*up/ln*sin(b)), cy+mouth*w*sin(b)/ln, q*s+mouth*w*(c*cos(b)-s*up/ln*sin(b))) for b in (tau*i/14 for i in range(14))])
+        for out, g in ((rings, mouth*w), (inner, mouth*w-.012)):
+            out.append([(q*c+g*(-s*cos(b)-c*up/ln*sin(b)), cy+g*sin(b)/ln, q*s+g*(c*cos(b)-s*up/ln*sin(b))) for b in (tau*i/14 for i in range(14))])
     # Powłoka zewnętrzna i odwrócona wewnętrzna: widać głąb tuby, nie zaślepkę.
     funnel(r, "tuba", rings, mat)
-    funnel(r, "gardlo", [e[::-1] for e in rings[2:]], OCHRE if mat != OCHRE else INK)
+    funnel(r, "gardlo", [e[::-1] for e in inner[2:]], OCHRE if mat != OCHRE else INK)
     e = rings[-1]
     wire(r, e+e[:1], .035, OCHRE, 5)
     m = [sum(p[k] for p in rings[3])/14 for k in range(3)]
@@ -574,7 +576,8 @@ def shell(r, x, h, side=GRAPH, top=True):
     """Rama kolumny .6 m: boki, cokół, wieniec; lico +Z, tył −Z."""
     for k in SIDES:
         box(r, "bok", x+k*(CW/2-.015), h/2, 0, .03, h, RD, side)
-        for z in (RD/2-.025, -RD/2+.025):
+        # Słupki wystają 6 mm przed lico boków.
+        for z in (RD/2-.019, -RD/2+.019):
             box(r, "slupek", x+k*(CW/2-.045), h/2, z, .05, h-.12, .05, STEEL)
     box(r, "cokol", x, .05, 0, CW-.03, .1, RD-.04, INK)
     if top:
@@ -690,7 +693,7 @@ def run31_rack_disk(r):
     h = 2.3
     rng = random.Random(8)
     box(r, "korpus", 0, h/2, -.06, 1.2, h, .86, GRAPH)
-    box(r, "cokol", 0, .05, 0, 1.2, .1, 1.0, INK)
+    box(r, "cokol", 0, .05, 0, 1.188, .1, .988, INK)
     for x in (-.59, 0, .59):
         box(r, "slupek", x, h/2, .42, .035, h, .14, IVORY)
     rows = 11

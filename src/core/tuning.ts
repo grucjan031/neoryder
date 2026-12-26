@@ -254,6 +254,8 @@ export const tuning = {
   missions: {
     /** Najdłuższe czekanie na radio przed podsumowaniem misji (`waitForExitRadio`). */
     exitRadioMaxWaitS: 12,
+    /** Wróg misji nie pojawia się bliżej gracza (m), nawet poza kadrem; fala może podać większą odległość. */
+    spawnMinM: 8,
     cisza: {
       exitRadioMaxWaitS: 60,
       consoleHeightM: 1,
@@ -1495,6 +1497,17 @@ export const tuning = {
     dashStaminaCost: 30,
     doubleJumpStaminaCost: 25,
     sprintMinStamina: 15,
+    /** Powrót gracza, który spadł pod mapę: głębokość, próbkowanie i pamięć miejsc (`src/world/footing.ts`). */
+    footing: {
+      voidM: 4,
+      checkS: 0.25,
+      apartM: 1,
+      toleranceM: 0.15,
+      remembered: 40,
+      /** Drugi upadek w tym czasie po powrocie cofa o `stepBack` miejsc. */
+      againS: 5,
+      stepBack: 8,
+    },
     /** Pomija mikrokorekty kontaktu Rapiera przy rozliczaniu sprintu (metry/krok). */
     sprintMovementEpsilonM: 0.001,
     walkSpeed: 7,
@@ -1755,9 +1768,10 @@ export const tuning = {
     warnS: 0.9,
     cooldownS: 12,
     targetHealth: 20,
-    /** Drzwi i platformy: prędkość oraz luz, poniżej którego styk nie zatrzymuje ruchu. */
+    /** Drzwi i platformy: prędkość, zapas na stopy pasażera i odstęp, w którym bryła staje przed postacią. */
     moveSpeedMps: 1.8,
     moverSlackM: 0.12,
+    moverClearM: 0.1,
     /** Spadający ładunek. */
     dropDamage: 220,
     dropMarginM: 1.2,
@@ -2420,7 +2434,8 @@ export const tuning = {
      * `decoyDissolveS` czas rozpadu kopii w szum, `spawnGlitchS` zakłócenie przy rozstawieniu formacji, `blinkFadeInS` pojawianie się Mignięcia po teleporcie, `blinkWindupFade` o ile gaśnie w zapowiedzi, `blinkRetryS` przerwa po nieudanej próbie wyboru punktu, `glitchHz` i `flickerHz` częstotliwość migotania modelu
      * (render), `flickerDepth` głębokość migotania ukrytego Cienia (ułamek jego widoczności),
      * `landingAnglesDeg` kolejne kąty od kierunku „za plecami” próbowane przy teleporcie (`landingShrink`
-     * skraca promień w drugim przebiegu), `landingProbeM` zasięg szukania podłoża pod punktem lądowania,
+     * skraca promień w drugim przebiegu), `landingProbeM` zasięg szukania podłoża pod punktem lądowania, `landingRiseM` największy uskok w górę
+     * na drodze od gracza do tego punktu,
      * `blobRadiusM` i `blobOpacity` plama cienia pod prawdziwym Iluzjonistą.
      */
     concealment: {
@@ -2435,6 +2450,7 @@ export const tuning = {
       landingAnglesDeg: [0, 35, -35, 70, -70, 110, -110],
       landingShrink: 0.7,
       landingProbeM: 0.7,
+      landingRiseM: 0.45,
       blobRadiusM: 0.62,
       blobOpacity: 0.75,
     },
@@ -2670,8 +2686,9 @@ export const tuning = {
     /**
      * Siatka bezpieczeństwa (`src/enemies/stranded.ts`): wróg z trasą do gracza, który przez `afterS` nie
      * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
+     * Tkwiący w bryle przez `buriedS` wchodzi od nowa zawsze.
      */
-    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2 },
+    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2, buriedS: 1.5 },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,
@@ -2961,6 +2978,12 @@ export const tuning = {
     lightningHandForwardM: 0.4,
     lightningNearTaperM: 2,
     lightningNearMinScale: 0.2,
+    /**
+     * Zagęszczenie efektów spelli i perków: suma pokrycia ekranu powłokami (1 = cały ekran przy pełnym
+     * kryciu), powyżej której wszystkie bledną, oraz krycie powłoki, w której środku stoi gracz.
+     */
+    spellScreenBudget: 0.35,
+    spellInsideOpacity: 0.1,
     explosionDurationS: 0.3,
     explosionOpacity: 0.4,
     explosionFlashS: 0.1,
@@ -2998,6 +3021,12 @@ export const tuning = {
     worldChipSize: 0.065,
     worldChipLifetimeS: 0.9,
     debrisSize: 0.18,
+    /**
+     * Największy odłamek na ekranie (promień do odległości od oka): bryła lecąca prosto w gracza
+     * maleje, zamiast zasłonić widok. Błysk rozpadu bliższy niż killFlashNearM blednie z tego samego powodu.
+     */
+    debrisMaxAngle: 0.12,
+    killFlashNearM: 3,
     /** Odłamki drona: mniejsze i rozpryśnięte ze środka bryły (mnożniki względem humanoida). */
     droneDebrisCountMult: 0.5,
     droneDebrisSizeMult: 0.55,
@@ -3255,10 +3284,15 @@ export const tuning = {
     mirrorProbeDelayFrames: 40,
     dripPeriodS: 1.8,
   },
-  /** Ruchome elementy scenografii: hamowanie linii, luz pełnych brył, zasięg odgłosów rytmu. */
+  /** Ruchome elementy scenografii: hamowanie linii, luz na bok i odstęp przed czołem pełnych brył, zasięg odgłosów rytmu. */
   movingPieces: {
     rampS: 0.7,
-    slackM: 0.04,
+    slackM: 0.01,
+    // Bliżej niż ok. 7 cm kontroler Rapiera ciągnie postać za kinematyczną bryłą i wpycha ją w ościeże.
+    clearM: 0.1,
+    /** Po tylu sekundach czekania linia cofa się przez `retreatS` i robi przejście. */
+    waitS: 1.5,
+    retreatS: 2,
     beatRangeM: 16,
   },
   /** Ekrany `voiceScreen` (run31): tempo wypisywania, postój gotowego zdania, przerwa i próg „mało zdrowia”. */
@@ -3904,6 +3938,8 @@ export const tuning = {
   /** Sojusznicy (docs/systems/allies.md). Liczby postaci (zdrowie, zasięgi, broń) są w `src/data/allies`. */
   allies: {
     maxSquad: 4,
+    /** Najjaśniejszy punkt stroju: światła lamp dochodzą do tej granicy miękko, więc jasna kurtka zachowuje cienie. */
+    clothMaxLight: 0.62,
     /** Ilu członków drużyny gracz bierze do runu, areny i trybów (kryjówka). */
     maxPicked: 2,
     /** Drużyna w runie i na arenie: +25% liczby wrogów w falach na każdego sojusznika. */

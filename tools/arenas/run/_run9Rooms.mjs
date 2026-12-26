@@ -217,7 +217,7 @@ function centerpiece(k) {
   k.deco('run9_cranes', 0, 11.84, 11.5, 0, 0.88);
   for (let z = -12; z <= 20; z += 4)
     for (const s of [-1, 1])
-      k.deco('run9_bracket', s * 9.8, 8.72, z, s < 0 ? 0 : Math.PI);
+      k.deco('run9_bracket', s * 9.8, 8.72, z + 0.003, s < 0 ? 0 : Math.PI);
   box(k, 0, 8.3, 21.76, 9.3, 6.3, 0.12, 'vlt_brass');
   wallArt(k, 'run9_mosaic', 0, 8.3, 21.69, 9, 6, Math.PI);
 }

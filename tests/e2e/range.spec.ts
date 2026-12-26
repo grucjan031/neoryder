@@ -17,6 +17,26 @@ async function openStation(page: Page, station: string) {
   await command(page, `hub open ${station}`);
 }
 
+/** Wróg schodzi z linii strzału, więc celownik prowadzi jego tułów. */
+async function aimAtEnemy(page: Page) {
+  await page.evaluate(() => {
+    const game = window.__neoryder!;
+    type Point = { x: number; y: number; z: number };
+    const { targets } = game.query('botTargets') as { targets: Point[] };
+    const eye = game.query('playerPos') as Point;
+    const target = targets[0];
+    if (!target) return;
+    const dx = target.x - eye.x;
+    const dz = target.z - eye.z;
+    // `playerPos` to środek kapsuły, oczy są 0,75 m wyżej; cel jest 0,35 m pod środkiem głowy.
+    const dy = target.y - 0.35 - (eye.y + 0.75);
+    const deg = 180 / Math.PI;
+    const yaw = Math.atan2(-dx, -dz) * deg;
+    const pitch = Math.atan2(dy, Math.hypot(dx, dz)) * deg;
+    game.command(`look ${yaw} ${pitch}`);
+  });
+}
+
 test('wejście z poligonu, pomiar trafień i walka ze strzelcem', async ({
   page,
 }) => {
@@ -48,7 +68,13 @@ test('wejście z poligonu, pomiar trafień i walka ze strzelcem', async ({
   await page.mouse.down();
   try {
     await expect
-      .poll(() => query(page, 'kills'), { timeout: SIM_TIMEOUT })
+      .poll(
+        async () => {
+          await aimAtEnemy(page);
+          return query(page, 'kills');
+        },
+        { timeout: SIM_TIMEOUT, intervals: [100] },
+      )
       .toBe(1);
   } finally {
     await page.mouse.up();

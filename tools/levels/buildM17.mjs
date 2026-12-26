@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { envelope, planOf } from './_envelope.mjs';
 const id = 'm17-przerwa-w-dostawie';
 const v = (x, y, z) => ({ x, y, z });
 const box = (position, size) => ({ kind: 'box', position, size });
@@ -710,6 +711,13 @@ const radio = (trigger, a, b, extra = {}) => ({
   lines: r.slice(a, b),
   ...extra,
 });
+// Ponad murami i dachami nie da się wyskoczyć poza dzielnicę.
+level.blocks.push(
+  ...envelope(
+    level.sections.map((s) => planOf(s.zone)),
+    { from: 4, to: 14 },
+  ),
+);
 files.set('levels/' + id, level);
 files.set('missions/' + id, {
   id,

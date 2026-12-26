@@ -81,10 +81,11 @@ export function placeKit(k, cfg) {
           ? box(k, c, y, at, w, h, d, m, still)
           : box(k, at, y, c, d, h, w, m, still);
       for (const s of [-1, 1]) {
+        // 6 mm przed czołem ściany: opaska i mur w jednej płaszczyźnie migotałyby w każdym przejściu.
         place(
-          o.c + s * (o.w / 2 + 0.05),
+          o.c + s * (o.w / 2 + 0.047),
           (lo + hi) / 2,
-          0.1,
+          0.106,
           hi - lo,
           deep,
           frame,
@@ -99,7 +100,7 @@ export function placeKit(k, cfg) {
         );
       }
       place(o.c, hi + 0.054, o.w + 0.2, 0.12, deep + 0.02, frame);
-      if (o.sill) place(o.c, lo - 0.04, o.w + 0.2, 0.08, deep + 0.02, frame);
+      if (o.sill) place(o.c, lo - 0.034, o.w + 0.2, 0.08, deep + 0.02, frame);
     }
   }
 

@@ -648,9 +648,11 @@ export function forestGlassFacade(
     for (let y = yBottom; y + 4.8 <= yTop + 1e-5; y += 4.8) {
       for (let i = 0; i < count; i++) {
         const c = s0 + i * 4 + 2;
-        const x = axis === 'x' ? c : at;
-        const z = axis === 'x' ? at : c;
-        deco(k, 'res_forest_glass_facade', x, y, z, yaw);
+        // 3 mm przed czołem i nad płytą stropu: wspólna płaszczyzna migotałaby.
+        const face = at + outwardSign * 0.003;
+        const x = axis === 'x' ? c : face;
+        const z = axis === 'x' ? face : c;
+        deco(k, 'res_forest_glass_facade', x, y + 0.003, z, yaw);
       }
     }
   }

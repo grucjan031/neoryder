@@ -33,6 +33,7 @@ export class GunnerPerks implements WeaponPerks {
     const spark = this.loaded ? this.rt.get('gunSparkArsenal') : null;
     if (this.charged) this.rt.notify('gunDeadeye', 0);
     if (this.loaded) this.rt.notify('gunSparkArsenal', 0);
+    if (this.loaded) this.rt.carry.sparkKills = 0;
     this.charged = this.loaded = false;
     if (!deadeye && !spark) return null;
     return {
@@ -162,8 +163,14 @@ export class GunnerPerks implements WeaponPerks {
       isTick(event.tags)
     )
       return;
-    if (++this.rt.carry.sparkKills < spark.kills) return;
-    this.rt.carry.sparkKills = 0;
+    this.rt.carry.sparkKills++;
+    this.rearm();
+  }
+
+  /** Pełny licznik ładuje strzał wybuchowy, także po wejściu do pokoju i po wznowieniu z dysku. */
+  rearm(): void {
+    const spark = this.rt.get('gunSparkArsenal');
+    if (!spark || this.loaded || this.rt.carry.sparkKills < spark.kills) return;
     this.loaded = true;
     this.rt.notify('gunSparkArsenal', Infinity);
   }

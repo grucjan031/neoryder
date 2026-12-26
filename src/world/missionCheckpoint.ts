@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { squadStateSchema } from '../allies/roster';
 import { echoChargeSchema } from '../progression/coreDefinitions';
+import { perkCountersSchema } from '../progression/perks/counters';
 import { savedLoadoutSchema } from '../progression/loadout';
 
 export const missionCheckpointSchema = z.object({
@@ -14,6 +15,7 @@ export const missionCheckpointSchema = z.object({
   objectives: z.record(z.string(), z.enum(['pending', 'active', 'done'])),
   completedEncounters: z.array(z.string()),
   echoCharge: echoChargeSchema,
+  perkCounters: perkCountersSchema.optional(),
   squad: squadStateSchema.optional(),
   raisedAlarms: z.array(z.string()).optional(),
   escort: z

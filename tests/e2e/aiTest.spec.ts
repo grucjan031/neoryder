@@ -56,16 +56,16 @@ test('spawn gunner adds a ranged enemy whose projectiles damage the player with 
     return { before, after, god, hp: window.__neoryder?.query('playerHp') };
   });
   expect(result).toMatchObject({ before: 0, after: 1 });
-  // Startowi wrogowie mogą trafić gracza, zanim test ich usunie; liczy się ubytek od Strzelca.
-  const startHp = Number(result.hp);
-  expect(startHp).toBeGreaterThan(0);
   expect(result.god).toContain('wyłączona');
+  // Szturmowcy ze startu sceny mogą trafić, zanim `god` się włączy; liczy się dalszy spadek.
+  const hp = result.hp as number;
+  expect(hp).toBeGreaterThan(0);
   await waitSimSteps(page, 240);
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('playerHp')), {
       timeout: SIM_TIMEOUT,
     })
-    .toBeLessThan(startHp);
+    .toBeLessThan(hp);
   expect(await page.evaluate(() => window.__neoryder?.query('enemies'))).toBe(
     1,
   );

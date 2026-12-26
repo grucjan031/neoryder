@@ -36,7 +36,9 @@ const room = (r, y, h, floor, wall, name, more = {}) => ({
   ...more,
 });
 export const ROOMS = {
-  foyer: room([-12, 8, 15.5, 26], 0, 4.1, FLOOR, 'hall', 'Kasa i szatnia'),
+  foyer: room([-12, 8, 15.5, 26], 0, 4.1, FLOOR, 'hall', 'Kasa i szatnia', {
+    ceil: T('ceil_kasetony'),
+  }),
   shop: room([8, 22, 15.5, 26], 0, TOP, PARQUET, 'shop', 'Wyjście przez sklep'),
   hall: room([-15.5, 15.5, -15.5, 15.5], 0, HALL, undefined, 'hall', 'Atrium', {
     ceil: undefined,
@@ -48,6 +50,7 @@ export const ROOMS = {
     T('depth'),
     'flood',
     'Dzielnice Dolne',
+    { ceil: T('ceil_fale') },
   ),
   storm: room(
     [-30, -15.5, -15.5, -4],
@@ -64,6 +67,7 @@ export const ROOMS = {
     T('confetti'),
     'daily',
     'Życie codzienne',
+    { ceil: T('ceil_lamele') },
   ),
   robots: room(
     [15.5, 30, -15.5, 0],
@@ -74,8 +78,12 @@ export const ROOMS = {
     'Galeria robotów',
   ),
   dock: room([-30, -10, -26, -15.5], 0, TOP, 'concrete', 'back', 'Rampa'),
-  lab: room([-10, 3, -26, -15.5], 0, 4.1, PARQUET, 'back', 'Pracownia'),
-  store: room([3, 30, -26, -15.5], 0, 4.1, 'concrete', 'back', 'Magazyn'),
+  lab: room([-10, 3, -26, -15.5], 0, 4.1, PARQUET, 'back', 'Pracownia', {
+    ceil: T('ceil_ruszt'),
+  }),
+  store: room([3, 30, -26, -15.5], 0, 4.1, 'concrete', 'back', 'Magazyn', {
+    ceil: 'concrete',
+  }),
   planet: room(
     [-30, -15.5, -4, 15.5],
     UP,
@@ -244,6 +252,10 @@ function lit(k, id, x, y, z, color, power, range, opts = {}) {
     },
     ...opts,
   });
+}
+/** Naklejka na podłodze: `name` z tools/textures/mapTouches.py. */
+function floorPrint(k, name, x, y, z, w, h, yaw = 0, opacity = 1) {
+  k.decal(T(name), x, y, z, w, h, yaw, 'floor', opacity);
 }
 /** Szyna z reflektorami pod stropem i ich wspólne światło. */
 function spots(k, id, x, z, yaw = 0, color = WARM, power = 22, range = 9, o) {
@@ -987,7 +999,7 @@ function flood(k, m) {
   m.put(T('bench'), -23.6, 6.9, 0);
   m.art('flood', 'n', -24.4, 2.1, T('art_flood'), 3.2, 1.8);
   m.art('flood', 'e', 11.4, 1.95, T('intro_flood'), 1.05, 1.4);
-  m.art('flood', 'w', 2.4, 2.1, T('photos'), 4.2, 1.575);
+  m.art('flood', 'w', 2.4, 2.1, T('art_tram'), 3.2, 1.8);
   k.deco(T('banner_knot'), -29.5, 0.06, 6.6, Q, 0.93);
   for (const [x, z] of [
     [-16.1, 9],
@@ -1084,11 +1096,10 @@ function daily(k, m) {
   screenWall(k, 0, 'z', 22.6, 11.6, 15.3, T('wall_daily'));
   hangBoth(k, m, 0, 'z', 22.6, -1, 13.4, T('art_sock'), 1.3, 1.69);
   hangBoth(k, m, 0, 'z', 22.6, 1, 13.4, T('art_cook'), 1.3, 1.69);
-  m.art('daily', 'w', 11.4, 2.05, T('art_chair'), 1.5, 2);
-  m.art('daily', 's', 24.6, 2, T('art_cradle'), 1.15, 1.5);
+  m.art('daily', 'w', 11.4, 2.05, T('art_radio'), 1.5, 1.95);
+  m.art('daily', 's', 24.6, 2, T('art_rain'), 1.25, 1.62);
   m.art('daily', 's', 17.2, 2, T('intro_daily'), 1.05, 1.4);
-  m.art('daily', 'e', 7.4, 2.1, T('photos'), 3.6, 1.35);
-  m.art('daily', 'w', 3.2, 2, T('art_bell'), 1.15, 1.5);
+  m.art('daily', 'e', 7.4, 2.1, T('art_laundry'), 3, 1.69);
   for (const [x, z] of [
     [16.1, 9.1],
     [16.1, 4.9],
@@ -1098,6 +1109,15 @@ function daily(k, m) {
   spots(k, 'daily', 20.4, 2.6, 0, COLOR.amber, 18, 7);
   spots(k, 'daily', 27.6, 12.8, 0, WARM, 30, 8);
   spots(k, 'daily', 18.6, 12.2, Q, WARM, 26, 8);
+  // Środek sali: dywan pod punktem B, jadalnia „jak u ludzi”, klasy z kredy i ślady od wejścia.
+  floorPrint(k, 'dywan', 20.9, 0.012, 9.9, 4.2, 4.2, 0.35);
+  m.put('blk_dining_table', 18.5, 4.7, 0.35);
+  m.put('blk_dining_chair', 17.4, 5.1, Q + 0.35);
+  m.put('blk_dining_chair', 19.6, 4.3, -Q + 0.35);
+  k.deco('blk_pot', 18.5, 0.78, 4.7, 0.9);
+  floorPrint(k, 'klasy', 25.8, 0.014, 2.9, 1.25, 3.75, Q + 0.12, 0.9);
+  floorPrint(k, 'slady', 18.2, 0.016, 7.7, 3.4, 0.85, 0.12, 0.85);
+  m.put('kz_bike', 29, 6.7, Q);
   m.npc('bioVisitor', 28.6, 1.6, -0.6, 'cowering');
 }
 
@@ -1144,7 +1164,7 @@ function robots(k, m) {
   m.art('robots', 'n', 26, 2, T('intro_robots'), 1.05, 1.4);
   m.art('robots', 'e', -9.6, 2.1, T('frieze'), 5.2, 1.3);
   m.art('robots', 's', 21.6, 6.2, T('art_dance'), 4.4, 2.475);
-  m.art('robots', 'n', 23.4, UP + 2, T('art_cook'), 1.3, 1.7);
+  m.art('robots', 'n', 23.4, UP + 2, T('exit'), 1.05, 1.4);
   m.art('robots', 'e', -7, UP + 2, T('intro_planet'), 1.05, 1.4);
   m.sign(
     'robots',
@@ -1220,7 +1240,7 @@ function planet(k, m) {
   m.put(T('tab_orrery'), -17.4, -2.4, Q, UP);
   m.art('planet', 'e', 5.6, 2, T('intro_planet'), 1.05, 1.4);
   m.art('planet', 's', -22.7, 2.05, T('art_moon'), 3.4, 1.9);
-  m.art('planet', 'w', 5.7, 2.05, T('art_flood'), 2.8, 1.575);
+  m.art('planet', 'w', 5.7, 2.05, T('art_smoke'), 2.8, 1.575);
   m.art('planet', 'n', -20.4, 2.05, T('map_r'), 2, 1.5);
   voice(k, m, 'planet', 'e', 10.6, 2.4, 0.9);
   lit(k, 'planet', x, 3.2, z, COLOR.amber, 60, 11, { priority: 5 });
@@ -1270,6 +1290,26 @@ function garden(k, m) {
   m.art('garden', 'w', 7.2, 2, T('intro_garden'), 1.05, 1.4);
   m.art('garden', 'w', 10.6, 2, T('art_dandelion'), 1.25, 1.62);
   m.art('garden', 'n', 19.4, 2, T('art_nettle'), 1.25, 1.62);
+  m.art('garden', 'n', 25.4, 2, T('art_thistle'), 1.25, 1.62);
+  m.art('garden', 'w', 3.6, 2, T('art_plantain'), 1.25, 1.62);
+  // Między korytami: grządki w posadzce, opadłe liście i kwiaty; kępy zatrzymują tylko środkiem.
+  floorPrint(k, 'grzadka', 17.5, UP + 0.012, 5.2, 3, 1.5, Q);
+  floorPrint(k, 'grzadka', 24.2, UP + 0.012, 4.4, 3, 1.5, 0.3);
+  k.deco('pst_gnome', 17.3, UP, 4.2, 1.2);
+  k.deco('pst_gnome', 25, UP, 4.3, -0.4);
+  floorPrint(k, 'liscie', 23.6, UP + 0.014, 9.6, 5.4, 5.4, 0.7, 0.95);
+  floorPrint(k, 'liscie', 19, UP + 0.014, 12.6, 4, 4, 2.4, 0.95);
+  floorPrint(k, 'liscie', 28, UP + 0.014, 7, 3.6, 3.6, 4, 0.95);
+  for (const [tone, x, z] of [
+    ['violet', 17.4, 6],
+    ['gold', 23.5, 4.4],
+    ['violet', 25.2, 10.7],
+    ['gold', 19.2, 13.8],
+    ['gold', 28.9, 10.8],
+  ]) {
+    k.deco(`bio_flowers_${tone}`, x, UP, z, x * z);
+    box(k, x, UP + 0.2, z, 0.6, 0.4, 0.6, 'metal', hidden);
+  }
   k.fx('drip', 24.6, UP + 3.6, 9.4, 0.3);
   lit(k, 'garden', 22.6, 3.6, 7.6, WARM, 55, 10, { priority: 5 });
   lit(k, 'garden', 19.2, 2.6, 12, COLOR.green, 13, 9);
@@ -1310,14 +1350,14 @@ function legends(k, m) {
   m.put(T('bench'), 5.6, 24.6, 0, UP);
   m.put(T('bench'), -10.9, 21, Q, UP);
   m.art('legends', 's', -8.6, 2.05, T('art_wander'), 1.35, 1.75);
-  m.art('legends', 's', -5.6, 2.05, T('art_cradle'), 1.35, 1.75);
+  m.art('legends', 's', -5.6, 2.05, T('art_geese'), 1.35, 1.75);
   m.art('legends', 's', 3.4, 2.05, T('art_bell'), 1.35, 1.75);
   m.art('legends', 'e', 21.8, 2.05, T('art_cave'), 3, 1.69);
   m.art('legends', 'w', 17.4, 2, T('intro_tales'), 1.05, 1.4);
-  m.art('legends', 'w', 23.8, 2.05, T('art_dance'), 2.8, 1.575);
+  m.art('legends', 'w', 23.8, 2.05, T('art_cradle'), 1.35, 1.75);
   voice(k, m, 'legends', 'e', 24.6, 2.5, 0.7);
   screenWall(k, UP, 'z', -4.6, 22.2, 25.8, T('wall_legend'));
-  hangBoth(k, m, UP, 'z', -4.6, -1, 23.9, T('art_moon'), 2.4, 1.35);
+  hangBoth(k, m, UP, 'z', -4.6, -1, 23.9, T('art_well'), 1.35, 1.75);
   spots(k, 'legends', -1.6, 20.2, 0, WARM, 30, 9);
   spots(k, 'legends', 4.6, 20.6, 0, WARM, 20, 8);
   lit(k, 'legends', -8.6, 2.5, 19.2, COLOR.amber, 30, 8, { priority: 3 });
@@ -1333,11 +1373,11 @@ function temp(k, m) {
   const hangOn = (axis, c, s, along, tex, w, h) =>
     hangBoth(k, m, UP, axis, c, s, along, tex, w, h);
   stand('z', -4.2, -23.4, -18.4);
-  hangOn('z', -4.2, 1, -21.6, T('art_cranes'), 2.5, 1.4);
+  hangOn('z', -4.2, 1, -21.6, T('art_strike'), 2.6, 1.46);
   hangOn('z', -4.2, -1, -20.9, T('photos'), 3.6, 1.35);
   stand('x', -21.6, 5.4, 10.6);
   hangOn('x', -21.6, 1, 8, T('frieze'), 4.6, 1.15);
-  hangOn('x', -21.6, -1, 8, T('intro_temp'), 1.05, 1.4);
+  hangOn('x', -21.6, -1, 8, T('art_cook'), 1.15, 1.5);
   stand('z', 14.4, -24, -19.6);
   hangOn('z', 14.4, 1, -21.8, T('art_moon'), 2.4, 1.35);
   // Taśma na podłodze czeka na resztę Prezesa.
@@ -1363,9 +1403,9 @@ function temp(k, m) {
   m.art('temp', 'n', 7.6, 2.05, T('art_cranes'), 3.2, 1.8);
   m.art('temp', 'w', -22.6, 2, T('intro_temp'), 1.05, 1.4);
   m.art('temp', 'e', -21, 2.05, T('art_chair'), 1.5, 2);
-  m.art('temp', 's', -6.4, 2, T('deliveries'), 1.05, 1.4);
+  m.art('temp', 's', -6.4, 2, T('art_teastorm'), 1.4, 1.4);
   m.sign('temp', 'n', 0.6, 3.2, T('sign_prezes'), 3.2, 1, '#ffffff', 0.08);
-  spots(k, 'temp', 0.6, -20.6, 0, WARM, 44, 10);
+  spots(k, 'temp', 0.6, -20.6, 0, WARM, 30, 10);
   spots(k, 'temp', -7, -21, Q, WARM, 26, 8);
   spots(k, 'temp', 8, -19.6, 0, WARM, 34, 9);
   spots(k, 'temp', 16.6, -21.6, Q, WARM, 28, 8);
@@ -1433,8 +1473,8 @@ function lab(k, m) {
   m.against('lab', 's', 1.2, T('guard'));
   m.against('lab', 's', -7.4, T('rack_a'));
   m.put(T('crate_r'), 2, -24.8, 0);
-  m.art('lab', 'n', -3.7, 2, T('intro_temp'), 1.05, 1.4);
-  m.art('lab', 'w', -18.6, 2, T('art_bell'), 1.15, 1.5);
+  m.art('lab', 'n', -3.7, 2, T('art_strike'), 1.6, 0.9);
+  m.art('lab', 'w', -18.6, 2, T('art_chair'), 1.05, 1.4);
   m.art('lab', 'e', -24, 2, T('map_r'), 1.8, 1.35);
   spots(k, 'lab', -6.4, -20.6, 0, WARM, 34, 9);
   spots(k, 'lab', -0.4, -20.6, 0, WARM, 34, 9);
@@ -1473,13 +1513,20 @@ function store(k, m) {
   m.put(T('crate_b'), 15, -20.4, 0.25);
   m.put(T('crate_a'), 23.6, -24.8, -0.2);
   m.put(T('cart'), 6.4, -23, 0.7, 0, 0.8);
-  m.art('store', 's', 26.2, 2, T('map_r'), 1.9, 1.42);
+  m.art('store', 's', 28.6, 2.6, T('art_dance'), 1.6, 0.9);
   m.art('store', 'n', 26.2, 2.05, T('art_cave'), 2.4, 1.35);
   m.art('store', 'e', -24.9, 2, T('deliveries'), 1.05, 1.4);
   spots(k, 'store', 7, -20.8, 0, WARM, 28, 9);
   spots(k, 'store', 15, -20.8, 0, WARM, 30, 9);
   spots(k, 'store', 22.6, -20.8, 0, WARM, 26, 9);
-  lit(k, 'store', 26.6, 2.6, -20.6, COLOR.blue, 34, 9, { priority: 5 });
+  // Koniec za siatką laserową: ciepła lampa nad robotem zero, chłodny tylko refleks z boku.
+  spots(k, 'store', 27.9, -20.6, Q, WARM, 40, 9, { priority: 6 });
+  lit(k, 'store', 28.4, 2.2, -17, COLOR.blue, 10, 6, { priority: 4 });
+  for (const x of [11.1, 18.8, 25.2])
+    box(k, x, 3.97, -20.75, 0.22, 0.26, 10.4, NIGHT, {
+      ...still,
+      ceiling: true,
+    });
 }
 
 /* ───────────── elementy interaktywne ───────────── */

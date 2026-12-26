@@ -2352,10 +2352,11 @@ class PerkSystem {
   readonly blade: BladePerks;    // zaczep ostrza: okno parady, blok, fala kombo, powrót rzutu
   readonly invulnerable: boolean;
   attach(): void;                // po rejestracji gracza w DamageSystem i po zmianie zestawu
+  readonly counters?: PerkCounters;                 // { casts, spentEnergy, sparkKills }; brak = same zera
+  restoreCounters(counters?: PerkCounters): void;   // z `RunState.perkCounters` lub punktu kontrolnego, po `reset`
   step(dt: number): void;        // czas gracza, po ruchu, ostrzu i mocach
   reset(): void; dispose(): void;
 }
-perkCarry(ctx: GameContext, key: string): PerkCarry; // liczniki między pokojami runu
 ```
 
 Zdarzenia:
@@ -3281,7 +3282,7 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 - `conveyor` rozstawia `count` nośników `model` w równych odstępach na torze `path` (punkty względem `position`; `closed`, `cornerM`). `beatS` to czas przejazdu o jeden odstęp, `holdShare` udział postoju w takcie. Stany nośników liczy czysta funkcja w `world/conveyors.ts`; rysuje je jedna instancjonowana siatka na model.
 - `arm` to ramię robota o czterech członach (`models`: `turn`, `upper`, `fore`, `hand`). `keys[]` podaje położenia chwytaka w układzie podstawy w ułamku okresu `t`; `hold` niesie `item`. Kinematykę odwrotną liczy `world/arms.ts`. Podstawę i bryłę ciała daje układ.
 - `drive` (w `shuttle`, `conveyor`, `arm`, `spinner`) łączy elementy we wspólny zegar. Mechanizm z efektem `{ kind: 'line', ids }` hamuje linie i trzyma je, dopóki jest włączony; rozruch i hamowanie trwają `tuning.movingPieces.rampS`. Elementy `shuttle` i `spinner` (bez `riders`) z polem `drive` i tym samym modelem oraz skalą rysuje wspólna instancjonowana siatka (`twinPieces`), podobnie części wszystkich ramion.
-- `solid: {x, y, z}` (`shuttle`, `conveyor`, wymaga `drive`) to kinematyczna bryła zatrzymująca postacie i pociski. Kurtyna bezpieczeństwa: gdy ktoś stoi na drodze bryły, cała linia czeka, więc element nikogo nie zgniata ani nie rani. `MovingPieces.step` (`world/movingPieces.ts`) działa w kroku symulacji, a `movingObstacles` podaje nawigacji oba skrajne położenia pełnych `shuttle`.
+- `solid: {x, y, z}` (`shuttle`, `conveyor`, wymaga `drive`) to kinematyczna bryła zatrzymująca postacie i pociski. Kurtyna bezpieczeństwa: gdy ktoś stoi na drodze bryły, cała linia czeka, więc element nikogo nie zgniata ani nie rani. Czoło bryły staje `tuning.movingPieces.clearM` (10 cm) przed postacią, a gdy ktoś wpadnie na nie w tym samym kroku, linia cofa się, aż go puści. Linia czekająca dłużej niż `waitS` (1,5 s) cofa się przez `retreatS` (2 s), więc nikt nie zostaje zamknięty między skrzyniami a słupami portalu. Bliżej niż ok. 7 cm Rapier ciągnie postać za kinematyczną bryłą i wpycha ją w ościeże. Regułę liczy `inTheWay` (`world/movingClearance.ts`), wspólna dla linii i dla efektu `mover`. `MovingPieces.step` (`world/movingPieces.ts`) działa w kroku symulacji, a `movingObstacles` podaje nawigacji oba skrajne położenia pełnych `shuttle`.
 - `shuttle.cue` gra dźwięk przy dojeździe do `to`, gdy gracz jest bliżej niż `tuning.movingPieces.beatRangeM`.
 
 ### Szyna, głos modelu i ruchome ekrany (run31)
@@ -3573,8 +3574,8 @@ W `core/metaTypes.ts` pole `MetaState.gear?: GearState` obejmuje też założone
 
 `RunManager.newDailyRun(day)` używa wyłącznie presetu i trudności wyzwania. `missionEquipment(timed = false)` pomija sprzęt dla czasówki. W kopii `MetaManager.pendingRewardChoice` karta przy pełnym schowku dostaje opcjonalne `salvageNox` do wyświetlenia. Zapis i naliczenie NOX nie zależą od tego pola.
 
-### Dane pozy przeciwnika (A4)
+### Dane pozy przeciwnika
 
-W A5 `MotionSample.swinging` oznacza ostatnią ćwiartkę zamachu lub aktywny wymach broni białej. Widok odczytuje to pole po wyborze klipu. Parametry `enemies.enemyMotions.trail` to czas życia `lifeS`, krycie `opacity` i ułamek długości do początku śladu `innerFrac`. Czasy przejść określają `guardFadeS` i `pistolsFadeS`. Snapshot pozostaje bez zmian.
+`MotionSample.swinging` oznacza ostatnią ćwiartkę zamachu lub aktywny wymach broni białej. Widok odczytuje to pole po wyborze klipu. Parametry `enemies.enemyMotions.trail` to czas życia `lifeS`, krycie `opacity` i ułamek długości do początku śladu `innerFrac`. Czasy przejść określają `guardFadeS` i `pistolsFadeS`. Snapshot pozostaje bez zmian.
 
 Pola opcjonalne `EnemySnapshot` opisują wyłącznie animację. `heading?: number` to azymut faktycznego kroku w świecie w radianach (od +Z ku +X), publikowany przez Assaulter, Gunner, Support i Medic. Te same klasy przekazują `targetDistanceM?: number` w metrach do rozpoznanego celu dla gestów kontaktu i rozkazu `rushing`. Assaulter wystawia `finishedMove?: EnemyMoveState['kind']` podczas regeneracji lub ogłuszenia po ruchu specjalnym. Gunner podaje `aimPitch?: number` w radianach od poziomu lufy podczas przerwy oraz `burstAgeS?: number` od początku serii do końca przerwy. Support i Medic podają `supportActionS?: number` od wezwania lub rzutu, na czas skutku i powrotu.

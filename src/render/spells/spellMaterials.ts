@@ -50,6 +50,13 @@ const noise = /* glsl */ `
   }
 `;
 
+/** Efekt tuż przy oku blednie, zamiast zalewać ekran kolorem (`d` = odległość fragmentu w metrach). */
+const nearFade = /* glsl */ `
+  float nearFade(float d, float floorValue) {
+    return mix(floorValue, 1.0, smoothstep(0.7, 2.6, d));
+  }
+`;
+
 const palette = {
   uHot: { value: SPELL_COLOR.hot },
   uPale: { value: SPELL_COLOR.pale },
@@ -90,7 +97,7 @@ export function spectralMaterial(): ShaderMaterial {
       #include <common>
       #include <skinning_pars_vertex>
       varying vec3 vN, vV, vRest;
-      varying float vGlow;
+      varying float vGlow, vDepth;
       void main() {
         #include <beginnormal_vertex>
         #include <skinbase_vertex>
@@ -110,6 +117,7 @@ export function spectralMaterial(): ShaderMaterial {
         vec4 mv = modelViewMatrix * local;
         vN = normalize(normalMatrix * objectNormal);
         vV = normalize(-mv.xyz);
+        vDepth = length(mv.xyz);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -117,8 +125,9 @@ export function spectralMaterial(): ShaderMaterial {
       ${paletteGlsl}
       uniform float uTime, uAlpha, uForm, uEcho, uFlash;
       varying vec3 vN, vV, vRest;
-      varying float vGlow;
+      varying float vGlow, vDepth;
       ${noise}
+      ${nearFade}
       void main() {
         float body = vnoise(vRest * 9.0 + vec3(0.0, -uTime * 0.8, uTime * 0.3));
         float edge = uForm * 1.25 - 0.12 - body * 0.55 - fract(vRest.y * 0.37) * 0.35;
@@ -132,7 +141,7 @@ export function spectralMaterial(): ShaderMaterial {
         c += uPale * uFlash * 0.7;
         float a = mix(0.74 + rim * 0.26, rim * 0.85 + 0.05, uEcho);
         a = max(a, max(vGlow * (1.0 - uEcho), burn));
-        gl_FragColor = vec4(c, clamp(a, 0.0, 1.0) * uAlpha);
+        gl_FragColor = vec4(c, clamp(a, 0.0, 1.0) * uAlpha * nearFade(vDepth, 0.22));
       }
     `,
   });
@@ -153,11 +162,13 @@ export function shellMaterial(): ShaderMaterial {
     },
     vertexShader: /* glsl */ `
       varying vec3 vP, vN, vV;
+      varying float vDepth;
       void main() {
         vP = position;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vN = normalize(normalMatrix * normal);
         vV = normalize(-mv.xyz);
+        vDepth = length(mv.xyz);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -166,7 +177,9 @@ export function shellMaterial(): ShaderMaterial {
       uniform float uTime, uOpacity, uProgress, uLook, uCos;
       uniform vec3 uDir;
       varying vec3 vP, vN, vV;
+      varying float vDepth;
       ${noise}
+      ${nearFade}
       void main() {
         vec3 n = normalize(vP);
         float along = dot(n, uDir);
@@ -202,7 +215,7 @@ export function shellMaterial(): ShaderMaterial {
           a = rim * 0.38 + smoothstep(0.72, 0.95, m) * 0.18;
           c = mix(uDeep, uHot, rim);
         }
-        gl_FragColor = vec4(c, clamp((a + lip * 0.55) * cone * uOpacity, 0.0, 1.0));
+        gl_FragColor = vec4(c, clamp((a + lip * 0.55) * cone * uOpacity * nearFade(vDepth, 0.15), 0.0, 1.0));
       }
     `,
   });
@@ -223,9 +236,12 @@ export function floorMaterial(): ShaderMaterial {
     },
     vertexShader: /* glsl */ `
       varying vec2 vP;
+      varying float vDepth;
       void main() {
         vP = position.xz;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vDepth = length(mv.xyz);
+        gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: /* glsl */ `
@@ -233,7 +249,9 @@ export function floorMaterial(): ShaderMaterial {
       uniform float uTime, uOpacity, uProgress, uLook, uCos, uRadius;
       uniform vec3 uDir;
       varying vec2 vP;
+      varying float vDepth;
       ${noise}
+      ${nearFade}
       void main() {
         float r = length(vP);
         if (r > 1.0) discard;
@@ -289,7 +307,7 @@ export function floorMaterial(): ShaderMaterial {
           c = mix(uDeep, uHot, clamp(1.2 - r, 0.0, 1.0));
           c = mix(c, uPale, smoothstep(0.35, 0.12, r));
         }
-        gl_FragColor = vec4(c, clamp(a * cone * uOpacity, 0.0, 1.0));
+        gl_FragColor = vec4(c, clamp(a * cone * uOpacity * (uLook > 3.5 && uLook < 4.5 ? nearFade(vDepth * 0.5, 0.35) : nearFade(vDepth, 0.35)), 0.0, 1.0));
       }
     `,
   });
@@ -303,6 +321,7 @@ export function fireballMaterial(): ShaderMaterial {
     vertexShader: /* glsl */ `
       uniform float uTime;
       varying vec3 vP, vN, vV;
+      varying float vDepth;
       ${noise}
       void main() {
         vP = position;
@@ -312,6 +331,7 @@ export function fireballMaterial(): ShaderMaterial {
         vec4 mv = modelViewMatrix * local;
         vN = normalize(normalMatrix * mat3(instanceMatrix) * normal);
         vV = normalize(-mv.xyz);
+        vDepth = length(mv.xyz);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -319,13 +339,15 @@ export function fireballMaterial(): ShaderMaterial {
       ${paletteGlsl}
       uniform float uTime;
       varying vec3 vP, vN, vV;
+      varying float vDepth;
       ${noise}
+      ${nearFade}
       void main() {
         float f = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
         float n = ridge(vP * 3.6 + vec3(0.0, -uTime * 3.0, uTime));
         vec3 c = mix(uHot, uFlame, smoothstep(0.1, 0.62, f + n * 0.25));
         c = mix(c, uPale, smoothstep(0.86, 1.12, f * 0.8 + n * 0.35));
-        gl_FragColor = vec4(c * 1.1, smoothstep(0.02, 0.4, f + n * 0.3));
+        gl_FragColor = vec4(c * 1.1, smoothstep(0.02, 0.4, f + n * 0.3) * nearFade(vDepth, 0.12));
       }
     `,
   });
@@ -338,7 +360,7 @@ export function flameMaterial(): ShaderMaterial {
     uniforms: { uTime: { value: 0 } },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
-      varying float vSeed;
+      varying float vSeed, vDepth;
       void main() {
         vUv = uv;
         vec4 centre = instanceMatrix[3];
@@ -348,6 +370,7 @@ export function flameMaterial(): ShaderMaterial {
         vec3 p = centre.xyz;
         p.xz += side * position.x * length(instanceMatrix[0].xyz);
         p.y += (position.y + 0.5) * length(instanceMatrix[1].xyz);
+        vDepth = distance(cameraPosition, p);
         gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
       }
     `,
@@ -355,8 +378,9 @@ export function flameMaterial(): ShaderMaterial {
       ${paletteGlsl}
       uniform float uTime;
       varying vec2 vUv;
-      varying float vSeed;
+      varying float vSeed, vDepth;
       ${noise}
+      ${nearFade}
       void main() {
         // Język ognia: brzuch przy ziemi, wijący się czubek i poszarpany brzeg.
         float y = vUv.y;
@@ -370,7 +394,8 @@ export function flameMaterial(): ShaderMaterial {
         vec3 c = mix(uHot, uFlame, smoothstep(0.04, -0.1, d));
         c = mix(c, uPale, core * 0.75);
         body *= smoothstep(0.0, 0.14, y) * smoothstep(1.0, 0.8, y);
-        gl_FragColor = vec4(c, body * 0.8);
+        // Ogień pod nogami gracza prześwituje: widać podłogę i wrogów za nim.
+        gl_FragColor = vec4(c, body * 0.8 * nearFade(vDepth * 0.5, 0.2));
       }
     `,
   });

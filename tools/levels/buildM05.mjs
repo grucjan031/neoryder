@@ -1,5 +1,6 @@
 // Generator M05 „Adiutant”; uruchom: node tools/levels/buildM05.mjs.
 import { writeFileSync } from 'node:fs';
+import { envelope } from './_envelope.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'metal', extra = {}) => ({
@@ -315,6 +316,19 @@ for (const [id, x, length, wave, points, after] of [
     ...(after ? { after } : {}),
   });
 
+// Krawędzie dachów: gracz nie przeskoczy attyki, a pociski lecą dalej. Luki dolnego szlaku zostają otwarte.
+level.blocks.push(
+  ...envelope(
+    [
+      [0, 40, 10],
+      [40, 96, 8],
+      [96, 120, 10],
+      [120, 184, 8],
+      [184, 254, 16],
+    ].map(([x0, x1, half]) => ({ x0, x1, z0: -half, z1: half })),
+    { from: -1, to: 14 },
+  ),
+);
 writeFileSync(
   'src/data/levels/m05-adiutant.json',
   JSON.stringify(level, null, 2) + '\n',

@@ -44,6 +44,8 @@ Modele `mtr_*` z `tools/arenas/run/_run16Models.mjs` i `_run16Train.mjs`; tekstu
 `tools/textures/mtrProcedural.py` (napisy, szkło) i Codexa (posadzka, okładziny, plakaty).
 Motyw i pogoda `metroStation`. Znak stacji jest własny, bez logo prawdziwego przewoźnika.
 
+Boki szklanej kopuły zamykają od 25 XII niewidoczne granice, więc ze skoku nie da się wyjść poza dach.
+
 ## Easter eggi
 
 | Gdzie | Odkrycie |
