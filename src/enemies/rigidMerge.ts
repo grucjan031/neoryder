@@ -23,7 +23,10 @@ function mergeKey(mesh: Mesh): string | null {
   const material = mesh.material as Material | Material[];
   if (Array.isArray(material)) return null;
   const geometry = mesh.geometry;
-  if (Object.keys(geometry.morphAttributes).length || geometry.groups.length > 1)
+  if (
+    Object.keys(geometry.morphAttributes).length ||
+    geometry.groups.length > 1
+  )
     return null;
   // Przekształcenie wierzchołków wymaga pozycji i normalnych bez kwantyzacji.
   for (const name of ['position', 'normal', 'tangent']) {
@@ -77,9 +80,50 @@ function padUvs(geometries: BufferGeometry[]): boolean {
       const Array = a.array.constructor as Float32ArrayConstructor;
       g.setAttribute(
         name,
-        new BufferAttribute(new Array(count * a.itemSize), a.itemSize, a.normalized),
+        new BufferAttribute(
+          new Array(count * a.itemSize),
+          a.itemSize,
+          a.normalized,
+        ),
       );
     }
+  return true;
+}
+
+/** Czy druga skóra wisi na tym samym szkielecie i w tym samym miejscu, więc jej wierzchołki pasują wprost. */
+function sharesRig(skin: SkinnedMesh, other: SkinnedMesh): boolean {
+  const a = skin.skeleton;
+  const b = other.skeleton;
+  if (
+    other.bindMode !== AttachedBindMode ||
+    other.parent !== skin.parent ||
+    other.children.length ||
+    !other.bindMatrix.equals(skin.bindMatrix) ||
+    !other.position.equals(skin.position) ||
+    !other.quaternion.equals(skin.quaternion) ||
+    !other.scale.equals(skin.scale)
+  )
+    return false;
+  if (
+    a !== b &&
+    (a.bones.length !== b.bones.length ||
+      a.bones.some(
+        (bone, i) =>
+          bone !== b.bones[i] || !a.boneInverses[i]!.equals(b.boneInverses[i]!),
+      ))
+  )
+    return false;
+  for (const name of SKIN_ATTRIBUTES) {
+    const x = skin.geometry.getAttribute(name);
+    const y = other.geometry.getAttribute(name);
+    if (
+      !x ||
+      !y ||
+      x.normalized !== y.normalized ||
+      x.array.constructor !== y.array.constructor
+    )
+      return false;
+  }
   return true;
 }
 
@@ -89,7 +133,8 @@ function skinnedPart(
   boneIndex: number,
   skin: SkinnedMesh,
   indexType: ArrayConstructor16,
-  weightType: Float32ArrayConstructor | Uint8ArrayConstructor | Uint16ArrayConstructor,
+  weightType:
+    Float32ArrayConstructor | Uint8ArrayConstructor | Uint16ArrayConstructor,
   weightNormalized: boolean,
 ): BufferGeometry {
   // Skóra w trybie attached: świat = kość.matrixWorld · boneInverse · bindMatrix · v.
@@ -106,11 +151,12 @@ function skinnedPart(
   const count = geometry.getAttribute('position').count;
   const index = new indexType(count * 4);
   const weight = new weightType(count * 4);
-  const one = weightNormalized && !(weight instanceof Float32Array)
-    ? weight instanceof Uint8Array
-      ? 255
-      : 65535
-    : 1;
+  const one =
+    weightNormalized && !(weight instanceof Float32Array)
+      ? weight instanceof Uint8Array
+        ? 255
+        : 65535
+      : 1;
   for (let i = 0; i < count; i++) {
     index[i * 4] = boneIndex;
     weight[i * 4] = one;
@@ -126,15 +172,15 @@ function skinnedPart(
 type ArrayConstructor16 = Uint8ArrayConstructor | Uint16ArrayConstructor;
 
 export interface RigidMergeResult {
-  /** Siatki sztywne wchłonięte przez skórę. */
+  /** Siatki (sztywne i dodatkowe skóry) wchłonięte przez skórę. */
   merged: number;
   /** Siatki w modelu po scaleniu (z ciałem i niewidocznymi węzłami pomiarowymi). */
   meshes: number;
 }
 
 /**
- * Scala sztywne części modelu przypięte bezpośrednio do kości jedynej skóry (`SkinnedMesh`)
- * w skóry o tym samym materiale: każda część dostaje wagę 1 na swojej kości, więc rusza się
+ * Scala sztywne części modelu przypięte bezpośrednio do kości skóry (`SkinnedMesh`) oraz
+ * pozostałe skóry tego samego szkieletu (poły, peleryny) w skóry o tym samym materiale: każda część dostaje wagę 1 na swojej kości, więc rusza się
  * dokładnie jak przedtem, a model zamiast kilkudziesięciu wywołań rysowania ma kilka.
  * Pomija części z listy `keep` (kod odwołuje się do nich po nazwie), części z dziećmi,
  * siatki wielomateriałowe i części, których rodzic nie jest kością skóry.
@@ -154,12 +200,23 @@ export function mergeRigidParts(
     if (node instanceof SkinnedMesh) skins.push(node);
     if (node instanceof Mesh) meshes++;
   });
-  const skin = skins[0];
-  if (skins.length !== 1 || !skin || skin.bindMode !== AttachedBindMode)
-    return { merged: 0, meshes };
+  const skin = skins.find((s) => s.name === 'armored_body') ?? skins[0];
+  if (!skin || skin.bindMode !== AttachedBindMode) return { merged: 0, meshes };
   const bodyKey = mergeKey(skin);
   const bones = new Map(skin.skeleton.bones.map((bone, i) => [bone, i]));
-  const groups = new Map<string, { index: number; mesh: Mesh }[]>();
+  /** `index` = kość-rodzic części sztywnej; brak = skóra z własnymi wagami. */
+  const groups = new Map<string, { index?: number; mesh: Mesh }[]>();
+  const push = (key: string, part: { index?: number; mesh: Mesh }) => {
+    const group = groups.get(key);
+    if (group) group.push(part);
+    else groups.set(key, [part]);
+  };
+  for (const other of skins) {
+    if (other === skin || keep.has(other.name) || !sharesRig(skin, other))
+      continue;
+    const key = mergeKey(other);
+    if (key) push(key, { mesh: other });
+  }
   root.traverse((node) => {
     if (!(node instanceof Mesh) || node instanceof SkinnedMesh) return;
     if (keep.has(node.name) || node.children.length) return;
@@ -167,10 +224,7 @@ export function mergeRigidParts(
     const index = parent instanceof Bone ? bones.get(parent) : undefined;
     if (index === undefined || !(parent instanceof Bone)) return;
     const key = mergeKey(node);
-    if (!key) return;
-    let group = groups.get(key);
-    if (!group) groups.set(key, (group = []));
-    group.push({ index, mesh: node });
+    if (key) push(key, { index, mesh: node });
   });
 
   const skinIndex = skin.geometry.getAttribute('skinIndex');
@@ -196,7 +250,16 @@ export function mergeRigidParts(
     const withBody = key === bodyKey;
     if (parts.length + (withBody ? 1 : 0) < 2) continue;
     const geometries = parts.map(({ mesh, index }) =>
-      skinnedPart(mesh, index, skin, indexType, weightType, weightNormalized),
+      index === undefined
+        ? mesh.geometry.clone()
+        : skinnedPart(
+            mesh,
+            index,
+            skin,
+            indexType,
+            weightType,
+            weightNormalized,
+          ),
     );
     // Ciało dostaje nową geometrię; oryginał (np. we wzorcu GLB) zostaje nietknięty.
     if (withBody) geometries.unshift(skin.geometry.clone());

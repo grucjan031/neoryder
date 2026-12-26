@@ -433,6 +433,11 @@ ostrze Egzekutora i lasery celowania mają `userData.noOutline` (bez ciemnego ko
 żeby z odległości czytały się jak źródła światła. Żadne klipy nie sterują AI,
 hitboxami, czasem zadawania obrażeń ani rozpadem.
 
+Strefy trafień humanoidów (`src/data/hitboxes/`) wypieka z modeli i klipów `tools/hitboxes/bake.mjs`
+(po każdej zmianie GLB; `node tools/hitboxes/bake.mjs 0/4` … `3/4` w czterech procesach naraz).
+Środek głowy to czaszka wspólnego manekina, więc grzebień, rogi lub rura nad głową nie przesuwają
+strefy (`tests/unit/hitboxHead.test.ts`).
+
 Testy: `enemyAnimation.test.ts` (wybór klipów), `enemySkeleton.test.ts`
 (rzeczywiste GLB, skin, kości, wyposażenie, budżet, celowanie, 30 klonów,
 przenikanie i czas świata), `enemyView.test.ts` (fallback i cache).

@@ -41581,11 +41581,7 @@
       "effects": [
         {
           "action": "off",
-          "ids": [
-            "zero-a",
-            "zero-b",
-            "zero-c"
-          ],
+          "ids": ["zero-a", "zero-b", "zero-c"],
           "kind": "hazards"
         },
         {

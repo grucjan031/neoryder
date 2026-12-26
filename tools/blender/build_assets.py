@@ -28,6 +28,7 @@ OUT_DIR = os.path.join(ROOT, "public", "assets", "models")
 PREVIEW_DIR = os.path.join(ROOT, "tools", "blender", "previews")
 sys.path.insert(0, os.path.dirname(__file__))
 import enemies_v2
+import enemies_v3
 import kane
 import summit_nature
 import turret_rover
@@ -479,6 +480,11 @@ def build_enemy_cc0(archetype):
     # Ciemny kombinezon: czerwone płyty i świecące akcenty odcinają się od niego.
     body.data.materials.append(material(DARK))
     before = sum(len(p.vertices) - 2 for p in body.data.polygons)
+    source = None
+    if enemies_v3.has(archetype):
+        source = body.copy()  # pelna rozdzielczosc dla plyt odlewanych z ciala
+        source.data = body.data.copy()
+        source.parent = None  # poza hierarchia riga: nie trafia do eksportu ani do wypieku cienia
     bpy.context.view_layer.objects.active = body
     body.select_set(True)
     decimate = body.modifiers.new("enemy_budget", "DECIMATE")
@@ -530,6 +536,12 @@ def build_enemy_cc0(archetype):
         twin.dress(sys.modules[__name__], rig, piece)
         root = _finish_enemy(archetype, rig, root, scale, keep, before, after)
         twin.animate(rig)
+        return root
+
+    if source:
+        enemies_v3.dress(sys.modules[__name__], archetype, rig, source, plate, piece, at)
+        root = _finish_enemy(role, rig, root, scale, keep, before, after)
+        enemies_v3.finish(sys.modules[__name__], archetype, rig, root)
         return root
 
     if archetype in enemies_v2.ROLE:
@@ -5469,6 +5481,8 @@ def export_glb(root, path: str, animations: bool = True, *, tangents: bool = Fal
         export_yup=True, export_extras=False, export_cameras=False, export_lights=False,
         export_materials="EXPORT", export_animations=animations,
         export_tangents=tangents,
+        # Atrybuty z podkresleniem: `_SURF` wrogow v3 (enemy_kit.bake_surface).
+        export_attributes=any(o.type == "MESH" and "_SURF" in o.data.attributes for o in root.children_recursive),
     )
 
 
@@ -5740,6 +5754,7 @@ def main() -> None:
         "plasma_blade": build_plasma_blade,
         **enemies_v2.builders(sys.modules[__name__]),
         **turret_rover.builders(sys.modules[__name__]),
+        **enemies_v3.builders(sys.modules[__name__]),
         **weapons_v2.builders(sys.modules[__name__]),
         "scatter": build_scatter,
         "sniper_rifle": build_sniper_rifle,
