@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -91,6 +91,9 @@ function meshCount(root: Object3D): number {
   return n;
 }
 
+/** Materiały stroju + wizjer + broń w dłoni; bez scalania wróg w płaszczu miał ich 60–100. */
+const MAX_ENEMY_MESHES = 24;
+
 const MODELS = [
   'enemy_gunner',
   'enemy_trooper',
@@ -100,6 +103,11 @@ const MODELS = [
   'enemy_helix_guard',
   'enemy_helix_medic',
   'enemy_lind',
+  // Stroje z tkaniny: kilkanaście skór na jednym szkielecie.
+  'enemy_hunter',
+  'enemy_warden',
+  'enemy_shotgunner',
+  'enemy_monk',
 ];
 
 describe('mergeRigidParts', () => {
@@ -144,11 +152,38 @@ describe('mergeRigidParts', () => {
     },
   );
 
+  it.each(
+    readdirSync(join(__dirname, '../../public/assets/models'))
+      .filter((file) => /^enemy_.*\.glb$/.test(file))
+      // Bossowie z własnym widokiem (KaneView, TwinView) nie przechodzą przez loadEnemyModel.
+      .filter((file) => !/_(kane|twin)\.glb$/.test(file))
+      .map((file) => file.replace('.glb', '')),
+  )(
+    '%s: po scaleniu zostaje najwyżej kilka wywołań rysowania',
+    async (name) => {
+      const { scene } = await load(name);
+      let skins = 0;
+      scene.traverse((node) => {
+        if (node instanceof SkinnedMesh) skins++;
+      });
+      if (!skins) return;
+      const { meshes } = mergeRigidParts(
+        scene,
+        new Set(['visor', 'baton_tip']),
+      );
+      mergeStaticSiblings(scene, () => false);
+      expect(meshCount(scene)).toBeLessThanOrEqual(meshes);
+      expect(meshCount(scene)).toBeLessThanOrEqual(MAX_ENEMY_MESHES);
+    },
+  );
+
   it('węzły pomiarowe zostają w drzewie niewidoczne, z tą samą obwiednią w świecie', async () => {
     const { scene } = await load('enemy_shielder');
     const original = clone(scene);
     const names = ['chest_plate', 'helmet'];
     mergeRigidParts(scene, new Set(), new Set(names));
+    // Jak w loadEnemyModel: części tarczy wiszą pod jednym węzłem i scala je drugi krok.
+    mergeStaticSiblings(scene, () => false);
     scene.updateMatrixWorld(true);
     original.updateMatrixWorld(true);
     let visible = 0;

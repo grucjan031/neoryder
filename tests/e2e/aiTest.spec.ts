@@ -55,14 +55,17 @@ test('spawn gunner adds a ranged enemy whose projectiles damage the player with 
     const god = window.__neoryder?.command('god');
     return { before, after, god, hp: window.__neoryder?.query('playerHp') };
   });
-  expect(result).toMatchObject({ before: 0, after: 1, hp: 100 });
+  expect(result).toMatchObject({ before: 0, after: 1 });
+  // Startowi wrogowie mogą trafić gracza, zanim test ich usunie; liczy się ubytek od Strzelca.
+  const startHp = Number(result.hp);
+  expect(startHp).toBeGreaterThan(0);
   expect(result.god).toContain('wyłączona');
   await waitSimSteps(page, 240);
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('playerHp')), {
       timeout: SIM_TIMEOUT,
     })
-    .toBeLessThan(100);
+    .toBeLessThan(startHp);
   expect(await page.evaluate(() => window.__neoryder?.query('enemies'))).toBe(
     1,
   );

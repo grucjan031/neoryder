@@ -62,6 +62,7 @@ Promienie taktyczne (`src/enemies/tactics.ts`, `clearWorld`) widzą tylko geomet
    osiągalnego prostą drogą, z podłożem i dość szerokiego dla kapsuły. Bierze najbliższy pierścień z wynikiem; w nim punkt najmniej zbliżający do gracza poniżej dolnej granicy pasma. Idzie tam, czeka 1,2 s za osłoną (bez celowania),
    potem wychyla się w najbliższe miejsce z linią strzału w promieniu `peekRadiusM` = 6 m (pierwsza próbka w stronę gracza; bez takiego miejsca wraca na poprzednią pozycję) i strzela kolejną serią. Wyjście kończy się, gdy tylko widzi gracza. Bez osłony zostaje jak dziś. Snajper nie korzysta z osłony.
    Widoczność z osłony jest sprawdzana co `coverCheckS` = 0,25 s (cache), szukanie najwyżej raz na `tacticRetryS` = 1,5 s; dojście do osłony i powrót mają limit `coverTravelS` = 3 s, podłoże sprawdza promień `coverGroundProbeM` = 2 m. Osłonę zakłada tylko `kind: 'gunner'` (nie Snajper, nie Wieżyczka).
+   Na mapach z punktami osłon zamiast tego działa cykl z `docs/systems/enemies.md`, „Strzelec przy osłonie”; powyższe jest zapasem.
 3. **Atak grupowy**, `src/enemies/director.ts` (`requestGroupToken`, `pressure`).
    Wróg wręcz, który już ma token i jest obrócony do gracza w zasięgu ciosu, przy pierwszym zgłoszeniu losuje `coordination.chance(groupAttack)`; jeśli wypadnie,
    czeka do `groupWindowS` = 0,35 s na partnera z innej strony (kąt ≥ `groupMinAngleDeg` = 60°). Po oknie atakuje sam. Obaj dostają token w tym samym kroku,

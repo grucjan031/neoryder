@@ -157,3 +157,27 @@ Host zarządza własnymi WaveDirector, checkpointami i bramami przez API opisane
 w `docs/api.md`. `staticCellSize` włącza komórki istniejącego batchera statyki.
 HUD nie pokazuje Kredytów runu ani nakładki śmierci. Standardowy konstruktor
 z RunState i wszystkie domyślne opcje zachowują dotychczasowe działanie.
+
+## Przygotowanie wrogów za ekranem ładowania
+
+`RoomScene.init` zbiera archetypy z fal, układu, węzła mapy i misji (`referencedEnemies`,
+`src/enemies/prepareViews.ts`), razem z tymi, które same przyzywają innych, i po kolei wczytuje ich
+modele GLB oraz liczy bryły maszyn z kodu. Bez tego pierwszy pająk lub mech przycinał walkę o 50–180 ms,
+a humanoid pojawiał się na chwilę jako bryła zastępcza. Wzorce są wspólne dla wszystkich pokoi, więc
+kolejne wejścia nic nie kosztują. Bossowie z własnym widokiem (`boss.view`) ładują się sami.
+Pominięte przy `loadModels: false`.
+
+## Wykończenie ścian (`src/world/wallTrim.ts`)
+
+`RoomScene` dokłada do bloków pokoju listwy przypodłogowe, gzymsy pod sufitem i słupki długich ścian. Czysta funkcja
+`wallTrim(room)` wylicza je z danych: szuka podłogi i sufitu tuż przed licem ściany, więc działa na każdej kondygnacji,
+a listwa kończy się przy drzwiach (gzyms biegnie nad nadprożem dalej). Omija naklejki, szyldy, drzwi i wyposażenie
+stojące przy ścianie (`decorBounds.json`).
+
+- Profile (materiał ściany → materiał i wymiary listew) są w `src/data/render/wallTrim.json`. Materiał bez profilu
+  (np. szkło, elewacja) nie dostaje nic. Nowy materiał ścian wystarczy dopisać do `walls` odpowiedniego profilu.
+- Elementy nie mają colliderów i wystają najwyżej kilka centymetrów. Nie zmieniają nawigacji ani trafień.
+- Listwy scalają się z blokami pokoju. Pomiar: run24 696 → 700 wywołań rysowania, run20 1190 → 1183.
+- Bloki obrócone, z modelem, ukryte i podłogi są pomijane. Kryjówka ma własną scenę i z tego nie korzysta.
+
+Kontrola: `?scene=map-walk&map=run18` (koszary) i `map=run20` (kamienica, dwie kondygnacje).

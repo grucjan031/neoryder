@@ -1,5 +1,7 @@
 import {
   AdditiveBlending,
+  LineSegments,
+  LineBasicMaterial,
   BufferAttribute,
   BufferGeometry,
   Color,
@@ -11,6 +13,8 @@ import {
   PlaneGeometry,
   Vector3,
 } from 'three';
+import { getLiteFx } from './fxMode';
+import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import type { Object3D } from 'three';
 import { loadSettings } from '../core/save';
 import type { Settings } from '../core/save';
@@ -74,6 +78,7 @@ interface BladeUniforms {
   bladeBandWidth: { value: number };
   bladeBandSwell: { value: number };
   bladeCoreColor: { value: Color };
+  bladeBandTint: { value: Color };
   bladeInnerColor: { value: Color };
   bladeOuterColor: { value: Color };
 }
@@ -92,6 +97,7 @@ uniform float bladeBands;
 uniform float bladeBandWidth;
 uniform float bladeBandSwell;
 uniform vec3 bladeCoreColor;
+uniform vec3 bladeBandTint;
 uniform vec3 bladeInnerColor;
 uniform vec3 bladeOuterColor;`;
 
@@ -114,7 +120,7 @@ const bladeFragment = /* glsl */ `#include <map_fragment>
   float bladeInnerZone = 1.0 - smoothstep(bladeInner - bladeAa, bladeInner + bladeAa, bladeU);
   float bladeOuterZone = 1.0 - smoothstep(bladeOuter - bladeAa, bladeOuter + bladeAa, bladeU);
   // Pasmo: jaśniejszy cyjan (#7ff8ff w sRGB; tu w przestrzeni liniowej), nie biel.
-  vec3 bladeInnerTint = mix(bladeInnerColor, vec3(0.212, 0.94, 1.0), bladeBand * 0.6);
+  vec3 bladeInnerTint = mix(bladeInnerColor, bladeBandTint, bladeBand * 0.6);
   vec3 bladeColor = mix(mix(bladeOuterColor, bladeInnerTint, bladeInnerZone), bladeCoreColor, bladeCoreZone);
 #ifdef BLADE_SOLID
   // Rdzeń i jasny cyjan: nieprzezroczyste, z zapisem głębi (mgła kompozycji ich nie przygasza).
@@ -221,6 +227,7 @@ export class FppBladeFx {
     bladeBandWidth: { value: 0.35 },
     bladeBandSwell: { value: 0.02 },
     bladeCoreColor: { value: new Color(0xffffff) },
+    bladeBandTint: { value: new Color(0.212, 0.94, 1) },
     bladeInnerColor: { value: new Color(BLADE_INNER_COLOR) },
     bladeOuterColor: { value: new Color(BLADE_OUTER_COLOR) },
   };
@@ -277,16 +284,86 @@ export class FppBladeFx {
     this.root.name = 'blade_fx';
     this.root.matrixAutoUpdate = false;
     this.trailRoot.matrixAutoUpdate = false;
-    this.root.add(this.trailRoot);
+    this.sparks.geometry.setAttribute('position', this.segments);
+    this.sparks.frustumCulled = false;
+    this.sparks.visible = false;
+    this.root.add(this.trailRoot, this.sparks);
     markGlow(this.root);
   }
 
-  setColors(glow?: string, core?: string): void {
+  private element?: BladeDefinition['element'];
+  private readonly trailBase = new Color(0, 0.55, 0.7);
+  private readonly trailTip = new Color(0.6, 0.97, 1);
+  private readonly segments = new BufferAttribute(
+    new Float32Array(3 * 6 * 2 * 3),
+    3,
+  );
+  private readonly sparks = new LineSegments(
+    new BufferGeometry(),
+    new LineBasicMaterial({
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+  );
+  private readonly sparkA = new Vector3();
+  private readonly sparkB = new Vector3();
+  private updateSparks(a: Vector3, b: Vector3, inv: Matrix4) {
+    const fire = this.element?.kind === 'fire';
+    const count = fire ? 14 : 3;
+    const steps = fire ? 1 : 6;
+    const tick = Math.floor(this.time / 0.06);
+    let n = 0;
+    for (let i = 0; i < count; i++) {
+      const phase = (i * 0.618 + (fire ? this.time * 1.8 : tick * 0.173)) % 1;
+      const start = fire ? (i * 0.37) % 1 : phase * 0.76;
+      const v = this.sparkA.copy(a).lerp(b, start);
+      if (fire) v.y += phase * 0.12;
+      v.applyMatrix4(inv);
+      for (let j = 1; j <= steps; j++) {
+        this.segments.setXYZ(n++, v.x, v.y, v.z);
+        const w = this.sparkB.copy(a).lerp(b, start + (fire ? 0 : j * 0.04));
+        if (fire) {
+          w.y += phase * 0.12 + 0.014;
+          w.x += 0.004 * Math.sin(i);
+        } else if (j < steps) {
+          const angle = tick * 13 + i * 17 + j * 41;
+          w.x += 0.026 * Math.sin(angle);
+          w.y += 0.026 * Math.cos(angle);
+        }
+        v.copy(w).applyMatrix4(inv);
+        this.segments.setXYZ(n++, v.x, v.y, v.z);
+      }
+    }
+    this.segments.needsUpdate = true;
+    this.sparks.geometry.setDrawRange(0, n);
+    this.sparks.visible = true;
+  }
+  setColors(
+    glow?: string,
+    core?: string,
+    element?: BladeDefinition['element'],
+  ): void {
+    this.element = element;
+    glow ??= element?.glow;
+    core ??= element?.core;
+    if (element) {
+      this.trailBase.set(element.glow);
+      this.trailTip.set(element.core);
+      this.sparks.material.color.set(element.glow);
+      this.bladeUniforms.bladeBandTint.value.set(core ?? element.core);
+    } else {
+      this.trailBase.setRGB(0, 0.55, 0.7);
+      this.trailTip.setRGB(0.6, 0.97, 1);
+      this.bladeUniforms.bladeBandTint.value.setRGB(0.212, 0.94, 1);
+    }
+
     this.coreMaterial.color.set(core ?? CORE_COLOR);
     this.bladeUniforms.bladeCoreColor.value.set(core ?? 0xffffff);
     this.bladeUniforms.bladeInnerColor.value.set(glow ?? BLADE_INNER_COLOR);
     this.bladeUniforms.bladeOuterColor.value.set(glow ?? BLADE_OUTER_COLOR);
-    this.flareMaterial.color.set(glow ?? '#7ff4ff');
+    this.flareMaterial.color.set(element?.glow ?? glow ?? '#7ff4ff');
   }
 
   /** Zwęża rdzeń i nadaje mu biało-gorący materiał; rdzeń nie dostaje konturu. */
@@ -369,6 +446,7 @@ export class FppBladeFx {
 
   /** Ukrywa wszystkie efekty i czyści smugi (ostrze niewidoczne — bez liczenia). */
   hide(): void {
+    this.sparks.visible = false;
     for (const mesh of this.glows) showQuad(mesh, false);
     for (const mesh of this.flares) mesh.visible = false;
     for (const trail of this.trails.values()) {
@@ -392,7 +470,13 @@ export class FppBladeFx {
     this.trailRoot.matrixWorldNeedsUpdate = true;
     let glow = 0;
     let flare = 0;
-    const flashes = (this.settings ?? loadSettings()).flashes;
+    const settings = this.settings ?? loadSettings();
+    const flashes = settings.flashes;
+    this.sparks.visible = false;
+    const particles =
+      this.element &&
+      !getLiteFx() &&
+      !('reduceMotion' in settings && settings.reduceMotion);
     // Bez błysków: szerokość stała (bez migotania), pasma tylko powoli dryfują.
     const pulse = flashes
       ? 1 +
@@ -463,6 +547,7 @@ export class FppBladeFx {
         );
         t.m.setPosition(t.a);
         f.matrix.multiplyMatrices(t.inv, t.m);
+        if (particles && e === 0) this.updateSparks(t.a, t.b, t.inv);
         if (item.slashing && e === 0) {
           const base = t.base.copy(t.a).lerp(t.b, TRAIL_INNER);
           base.applyMatrix4(t.camInv);
@@ -523,14 +608,28 @@ export class FppBladeFx {
       position.setXYZ(i * 2, s.base.x, s.base.y, s.base.z);
       position.setXYZ(i * 2 + 1, s.tip.x, s.tip.y, s.tip.z);
       // Wnętrze smugi słabsze, krawędź przy czubku biało-cyjanowa.
-      color.setXYZW(i * 2, 0, 0.55, 0.7, 0.45 * fade);
-      color.setXYZW(i * 2 + 1, 0.6, 0.97, 1.0, fade);
+      color.setXYZW(
+        i * 2,
+        this.trailBase.r,
+        this.trailBase.g,
+        this.trailBase.b,
+        0.45 * fade,
+      );
+      color.setXYZW(
+        i * 2 + 1,
+        this.trailTip.r,
+        this.trailTip.g,
+        this.trailTip.b,
+        fade,
+      );
     }
     position.needsUpdate = true;
     color.needsUpdate = true;
   }
 
   dispose(): void {
+    this.sparks.geometry.dispose();
+    this.sparks.material.dispose();
     this.quadGeometry.dispose();
     this.glowMaterial.dispose();
     this.haloMaterial.dispose();

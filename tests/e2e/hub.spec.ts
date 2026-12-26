@@ -63,15 +63,24 @@ for (const [missions, id, title] of [
     await expect(page.locator('.hub-chatter')).toBeVisible({
       timeout: LOAD_TIMEOUT,
     });
+    // Po M10 w Kuźni czekają dwie rozmowy o tej misji. Pierwsza jest bliższa grupa, a Wolan chodzi.
     await expect(page.locator('.hub-chatter')).toHaveAttribute(
       'data-conversation',
-      id,
+      id === 'druzyna_m10' ? /^(druzyna_m10|mira_wolan_signature)$/ : id,
       { timeout: LOAD_TIMEOUT },
     );
-    if (id === 'druzyna_m10')
+    if (id === 'druzyna_m10') {
       expect(await command(page, 'hub chatter druzyna_m09')).toContain(
         'Użycie',
       );
+      expect(await command(page, 'hub chatter druzyna_m10')).not.toContain(
+        'Użycie',
+      );
+      await expect(page.locator('.hub-chatter')).toHaveAttribute(
+        'data-conversation',
+        'druzyna_m10',
+      );
+    }
   });
 
 test('hub: świeży zapis prowadzi do Tablicy misji i chowa przewodnik przy nakładkach', async ({
@@ -370,7 +379,9 @@ test('hub: hub map pokazuje i chowa plan stacji', async ({ page }) => {
   await expect(map).toBeHidden();
   await command(page, 'hub map');
   await expect(map).toBeVisible();
-  await expect(map.getByRole('heading')).toHaveText('Plan stacji Kamienna');
+  await expect(map.getByRole('heading', { level: 2 })).toHaveText(
+    'Plan stacji Kamienna',
+  );
   expect(await query(page, 'hubMap')).toEqual({ open: true });
   await command(page, 'hub map');
   await expect(map).toBeHidden();

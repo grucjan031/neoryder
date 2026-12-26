@@ -44,7 +44,7 @@ await withBalanceModule(
     lines.push(
       `Katalog obejmuje ${results[0].total} pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.`,
       '',
-      `**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po ${fmt(last(specialist).hours)} h ma ${last(specialist).owned}/${specialist.total} pozycji i ${last(specialist).data} NOX. Brakuje ${specialist.missing.join(', ')}. Potrzeba zwycięstwa z przewagą mocy. Sama korekta cen nie wystarczy.`,
+      `**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po ${fmt(last(specialist).hours)} h ma ${last(specialist).owned}/${specialist.total} pozycji i ${last(specialist).data} NOX. Brakuje ${specialist.missing.join(', ')}. Potrzeba osiągnięć za zwycięstwo z przewagą mocy i za parowania. Sama korekta cen nie wystarczy.`,
       '',
       '## Dochód i ograniczenia',
       '',
