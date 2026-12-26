@@ -1,7 +1,6 @@
 {
   "text": {
-    "heading": "Ściana trofeów",
-    "intro": "Pamiątki po tym, co zostawiłeś za sobą. Każda pojawia się na ścianie, gdy zapis potwierdzi dokonanie.",
+    "intro": "Pamiątki z runów i misji. Każda zawiśnie na ścianie, gdy na nią zapracujesz.",
     "count": "Zdobyte: {done} z {total}",
     "locked": "???",
     "lockedHint": "Jeszcze nie zdobyte.",

@@ -1,7 +1,6 @@
 {
   "text": {
-    "heading": "Trophy wall",
-    "intro": "Keepsakes from what you've left behind. Each one goes up once your save confirms the feat.",
+    "intro": "Keepsakes from runs and missions. Each one goes up on the wall once you've earned it.",
     "count": "Earned: {done} of {total}",
     "lockedHint": "Not earned yet.",
     "earned": "Earned",

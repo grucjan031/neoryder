@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, waitSimSteps } from './helpers';
+import { LOAD_TIMEOUT, savedMeta, waitSimSteps } from './helpers';
 
 test('Nocny karbon można przymierzyć, kupić i zachować po przeładowaniu', async ({
   page,
@@ -33,6 +33,9 @@ test('Nocny karbon można przymierzyć, kupić i zachować po przeładowaniu', a
   await expect(
     tile.getByRole('button', { name: 'Założony', exact: true }),
   ).toBeDisabled();
+  await expect
+    .poll(async () => (await savedMeta(page))?.loadout.skins?.blaster)
+    .toBe('nocny-karbon');
   await page.reload();
   await open();
   await expect(

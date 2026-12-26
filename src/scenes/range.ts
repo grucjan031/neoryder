@@ -28,6 +28,7 @@ import { batchStaticGeometry } from '../render/staticBatch';
 import { roomBlockSchema, roomSchema } from '../world/roomSchema';
 import { lookDirection, rayAabbDistance } from '../world/hubStations';
 import { itemName } from '../ui/hub/workshopState';
+import { setInputHint } from '../ui/inputGlyphs';
 import gunner from '../data/enemies/gunner.json';
 import player from '../data/scenes/roomPlayer.json';
 import raw from '../data/scenes/range.json';
@@ -468,8 +469,7 @@ export class RangeScene implements Scene {
       if (node.textContent !== v) node.textContent = v;
     });
     const target = this.room.terminalHint();
-    const hint = target ? t.terminal + ' · ' + target : '';
-    if (this.hint.textContent !== hint) this.hint.textContent = hint;
+    setInputHint(this.hint, target ? `${t.terminal} · ${target}` : '');
   }
   query(name: string) {
     return name === 'range' ? this.room?.reading() : this.room?.query(name);

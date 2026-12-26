@@ -35,7 +35,7 @@
     {
       "id": "mira",
       "lines": {
-        "obcy": "I don't know you. Stay off the vise until I do.",
+        "obcy": "I don't know you. Stay off the vice until I do.",
         "swoj": "There's a thirteen spanner on the third hook. Take it without asking. Return it without asking too.",
         "uznanie": "I don't lend my spanners. Here. Two days.",
         "podziw": "I made you a grip that fits your hand. Tuesday's scrap. Stop looking at it like that.",
@@ -58,7 +58,7 @@
       "id": "szron",
       "lines": {
         "obcy": "Name, sector, who vouched for you. Then tea.",
-        "swoj": "Report received. Your hook on the board: fourteen. Don't lose it.",
+        "swoj": "Report received. Your hook on the board: still seven. Don't lose it.",
         "uznanie": "You get the harder door. The easy ones go to people still learning.",
         "podziw": "I show your routes at briefings. I've stopped drawing anyone else's.",
         "filar": "If I'm not at the board one day, the chalk is on the left. People will listen.",
@@ -113,7 +113,7 @@
       "id": "ewa",
       "lines": {
         "obcy": "You're heavy on the heel. I'll remember that.",
-        "swoj": "I know your tracks now. Left heel, lighter. Good.",
+        "swoj": "I know your tracks now. Right heel, lighter. Good.",
         "uznanie": "You take point. I'll watch the sides.",
         "podziw": "I followed your trail in Huty. Half a day. Never found the end.",
         "filar": "I show newcomers your tracks. I say: like this. That's enough.",

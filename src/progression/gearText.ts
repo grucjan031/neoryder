@@ -7,6 +7,10 @@ import type { SynergyEffect } from './synergies';
 function number(n: number) {
   return n.toLocaleString(getLanguage(), { maximumFractionDigits: 2 });
 }
+/** Liczba i jej jednostka nie rozchodzą się na dwa wiersze. */
+function keepUnits(text: string) {
+  return text.replace(/(\d) (?=(?:s|m|HP)(?![\p{L}]))/gu, '$1\u00a0');
+}
 function label(table: Record<string, string>, key: string) {
   if (!Object.hasOwn(table, key))
     throw new Error('Brak opisu ekwipunku ' + key);
@@ -81,14 +85,18 @@ export function describeGearTrigger({
   cooldownS,
 }: ImplantTrigger) {
   const event = label(text.events, when.targetIsUser ? 'incoming' : when.event);
-  return (
+  return keepUnits(
     event +
-    tags(when.tagsAny) +
-    ' → ' +
-    effects.map(effectText).join(', ') +
-    (cooldownS
-      ? ' · ' + format(text.effects.cooldown, { s: number(cooldownS) })
-      : '')
+      tags(when.tagsAny) +
+      ' → ' +
+      effects.map(effectText).join(', ') +
+      (cooldownS
+        ? ' · ' +
+          format(text.effects.cooldown, { s: number(cooldownS) }).replaceAll(
+            ' ',
+            '\u00a0',
+          )
+        : ''),
   );
 }
 export function gearSetInfo(setId: string) {

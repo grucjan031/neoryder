@@ -46,12 +46,15 @@
   "padKeys": "{navigate} to select a node. Press {confirm} to confirm.",
   "hp": "Health",
   "credits": "Credits",
+  "price": "{n} credits",
   "layer": "Layer",
   "headshots": "Headshots",
   "headshotData": "{n} (+{data} NOX)",
   "kills": "Kills",
   "time": "Time",
   "heal": "Healing",
+  "healAmount": "Heal: +{n} health",
+  "healFull": "Heal: you are at full health",
   "upgrade": "Upgrade",
   "map": {
     "legend": "Room types",
@@ -124,6 +127,20 @@
     "rare": "Rare",
     "epic": "Epic",
     "legendary": "Legendary"
+  },
+  "tags": {
+    "elektrycznosc": "Electricity",
+    "fire": "Fire",
+    "laser": "Laser",
+    "cursed": "Cursed",
+    "drone": "Drone",
+    "druzyna": "Squad",
+    "grawitacja": "Gravity",
+    "halny": "Halny",
+    "pancerz": "Armor",
+    "przegrzanie": "Overheat",
+    "tempo": "Tempo",
+    "wybuch": "Explosion"
   },
   "paths": {
     "melee": "Blade",

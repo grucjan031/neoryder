@@ -86,7 +86,7 @@
   ],
   "debrief": [
     {
-      "text": "*(in the workshop car, handing over a cup of water)* Sip it. Your hands'll stop shaking in ten minutes."
+      "text": "[Hands him a cup of water.] Sip it. Your hands'll stop shaking in ten minutes."
     },
     {
       "text": "It's not the cold. I keep thinking about the people in those clinics. What happens when the lights go out for good?"
@@ -189,7 +189,7 @@
           "text": "Most of the civilians are coming round. A few of the older ones won't get up. Their hearts couldn't take the loop. Leave them to the stall medics. Check if Tymon's breathing."
         },
         {
-          "text": "*(quietly, short of breath, over Courier's open channel)* What... where are we? What the fuck happened to the power in Bulwar?"
+          "text": "[Quietly, short of breath.] What... where are we? What the fuck happened to the power in Bulwar?"
         },
         {
           "text": "Tymon. Stay on your feet. We're going down."

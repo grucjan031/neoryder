@@ -226,7 +226,7 @@ wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps
 - Otwarta odprawa misji (`[data-mission-debrief][open]`) działa jak otwarta stacja: `main.ts` (`ownsInterface`) nie otwiera nad nią menu pauzy, a `HubScene` wstrzymuje ruch i powitanie po powrocie do zamknięcia odprawy (opcja `debriefOpen` w testach).
 
 Stacje (`HUB_STATION_IDS`; wartości z `hideout.json`). `upgrades` otwiera panel ROZBUDOWA
-(ulepszanie kryjówki). Kontrakt w `docs/api.md`.
+(ulepszanie kryjówki), `equipment` panel „Ekwipunek” (`gearPanel.ts`, `docs/systems/gear.md`). Kontrakt w `docs/api.md`.
 
 | id          | label     | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary  | napis `sign`                   |
 | ----------- | --------- | ------------------------------ | ---------------------------------- | ------------------------------ |
@@ -289,7 +289,7 @@ Trzy rzeczy podstawowe: są od pierwszego wejścia, bez zakupów.
 Panel `src/ui/hub/mentorPanel.ts` pokazuje 17 spelli z obrazkami `public/assets/ui/powers/<id>.webp`, a dla wybranego trzy poziomy obok
 siebie: opis, energia, odnowienie, cena, wymagany poziom gracza. Stan kafla (`locked`, `poor`, `available`, `maxed`) i kolumn liczy
 `mentorState.ts` bez DOM. Zakup i ulepszenie przechodzą przez okno potwierdzenia, `MetaManager.buyPower`/`upgradePower` i zapis; gdy zapis
-się nie uda, panel blokuje dalsze zakupy i pokazuje „Ponów zapis”. Kupiony spell trafia do pierwszego wolnego slotu. Sloty obsadza się
+się nie uda, panel blokuje dalsze zakupy i pokazuje „Ponów zapis”. Zakup kliknięty w trakcie zapisu poprzedniego (także w Terminalu talentów) czeka na niego, zamiast przepaść. Kupiony spell trafia do pierwszego wolnego slotu. Sloty obsadza się
 w tym samym panelu (2, z perkiem `thirdPower` 3); ostatniego spella nie da się wyjąć. Q/E i zakładki pada zmieniają spell, strzałki chodzą
 po siatce kafli. „Wypróbuj” prowadzi do `?scene=spell-test&trial=1` (`powers.md`), a powrót stawia gracza przy warsztacie (`?at=mentor`).
 
@@ -606,10 +606,10 @@ trafiają do zapisu, więc migracja jest zbędna).
 
 Interfejs `show(station, actions) / hide() / dispose()` wstrzykiwany przez opcję `screens` (w testach atrapa).
 `HtmlHubScreens` (`src/ui/hubScreens.ts` + `hubScreens.css`) hostuje panele stacji (sekcja „Panele stacji”);
-stacja bez fabryki w rejestrze (`arena`) zostaje zaślepką: tytuł, opis, notka „Ekran tymczasowy — pełna wersja trafi do kryjówki w kolejnych
-zadaniach.”, przycisk „Przejdź na poligon” → `?scene=arena` (tylko `arena`) oraz „Zamknij” (Esc też zamyka, zdarzenie `keydown` na `window`,
+stacja bez fabryki w rejestrze (`arena`) pokazuje tytuł, opis i przyciski trybów, w tym
+przycisk „Przejdź na poligon” → `?scene=arena` (tylko `arena`) oraz „Zamknij” (Esc też zamyka, zdarzenie `keydown` na `window`,
 bez powtórzeń). Stacja z panelem pokazuje tytuł (bez opisu), panel, „Zamknij” i podpowiedź „Esc zamyka okno. Spójrz na stację i naciśnij E,
-by otworzyć ją ponownie.”; fokus trafia na pierwszy przycisk panelu (zaślepki: pierwszy przycisk). Nawigacja zachowuje `?debug=1`
+by otworzyć ją ponownie.”; fokus trafia na pierwszy przycisk panelu (poligon: pierwszy przycisk). Nawigacja zachowuje `?debug=1`
 (i tryb lite FX). Teksty: `src/data/ui/meta.pl.json`, sekcja `hub` (tytuły: „Terminal talentów”, „Warsztat”, „Tablica misji”, „Poligon”, „Ściana trofeów”;
 opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na perki Rezonanta, Strzelca i Walki wręcz.”, warsztat — „Za NOX kupisz
 trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie.”, misje — „Tu wybierzesz sektor i Poziom zagrożenia,
@@ -629,7 +629,7 @@ Klawisz M (akcja `map`, `src/data/inputBindings.json`; M było wolne, więc Tab 
   w `hubSchema.ts`). Prostokąty są w osiach świata (x0 < x1, z0 < z1), muszą mieścić się w obrysie bloków układu,
   `id` są unikalne, `color` to wyłącznie `amber|green|violet|blue|white` (domyślnie `white`; cyan, czerwień i magenta
   są zarezerwowane). Strefy (13): `hall` Hala Kamienna, `forge` Kuźnia, `lock` Śluza trofeów, `platform_n` Peron 1, `tracks` Kanał, `platform_s` Peron 2, `mezzanine` Antresola, `gallery_s` Zejście z kładki, `bar` Bar Ostatni Kurs, `server` Serwerownia i radio, `power` Pompy, `memorial` Ściana zaginionych, `portal_e` Tunel na poligon. Strefy zagnieżdżone (np. Antresola w hali) są rysowane później, więc leżą na wierzchu.
-- Model: `hubMapModel(layout, playerPos, playerYaw)` w `src/world/hubMap.ts` (czysta funkcja). Plan północą w górę (−Z u góry, +X w prawo), współrzędne x i y w 0..1 osobno dla osi względem obszaru stref z marginesem `tuning.hub.mapPaddingM`; proporcje niesie `aspect` (ramka UI ma te same proporcje i może być szersza niż wyższa). Strefy są posortowane od największej, więc zagnieżdżone rysują się nad rodzicem. Podpis strefy (`caption`) leży w lewym górnym rogu, a gdy zajmuje go strefa zagnieżdżona albo stacja, w prawym; strefa węższa niż 5 m lub płytsza niż 3 m nie ma podpisu (tylko `<title>`; progi w `tuning.hub.mapLabel*`). Zwraca też stacje (kolor napisu: misje bursztyn, warsztat zieleń, talenty fiolet, poligon błękit), rekwizyty (bez siedzisk) jako punkty w środku ich `focus` i gracza (punkt, `headingRad` = −yaw). Obszar planu to obwiednia stref z marginesem 2 m. NPC nie są na planie. Podpisy stacji: na ciemnej podkładce pod, nad albo obok znacznika, w pierwszym miejscu, które nie zasłania innych (`placeLabels`). Strefa przykryta w obu rogach przez własne części (hala) nie ma podpisu.
+- Model: `hubMapModel(layout, playerPos, playerYaw)` w `src/world/hubMap.ts` (czysta funkcja). Plan północą w górę (−Z u góry, +X w prawo), współrzędne x i y w 0..1 osobno dla osi względem obszaru stref z marginesem `tuning.hub.mapPaddingM`; proporcje niesie `aspect` (ramka UI ma te same proporcje i może być szersza niż wyższa). Strefy są posortowane od największej, więc zagnieżdżone rysują się nad rodzicem. Podpis strefy (`caption`) leży w lewym górnym rogu, a gdy zajmuje go strefa zagnieżdżona albo stacja, w prawym; strefa węższa niż 5 m lub płytsza niż 3 m nie ma podpisu (tylko `<title>`; progi w `tuning.hub.mapLabel*`). Zwraca też stacje (kolor napisu: misje bursztyn, warsztat zieleń, talenty fiolet, poligon błękit), rekwizyty (bez siedzisk) jako punkty w środku ich `focus` i gracza (punkt, `headingRad` = −yaw). Obszar planu to obwiednia stref z marginesem 2 m. NPC nie są na planie. Podpisy stacji: na ciemnej podkładce pod, nad albo obok znacznika, w pierwszym układzie, w którym żaden nie zasłania innego podpisu ani znacznika (`placeLabels`). Podpis strefy łamie się na słowa i maleje, żeby zmieścić się w jej prostokącie (`wrapCaption`). Drobne sprawy leżą w wolnej prawej dolnej ćwiartce planu. Strefa przykryta w obu rogach przez własne części (hala) nie ma podpisu.
 - UI: SVG o wysokości `viewBox` 100 (szerokość = 100 × `aspect`) budowany raz przy pierwszym otwarciu (obrysy stref 1,5 px w kolorze strefy
   `amber #ffae1a`, `green #6dff4a`, `violet #ad92ff`, `blue #7aa4ff`, `white #fff1d6`, wypełnienie `rgba(5,10,20,.72)`; podpisy 2,3 jednostki, wielkie litery,
   krycie 0,75; znaczniki stacji — kółko r 1,6 z obwódką w kolorze stacji i podpisem 3,2 jednostki na podkładce; kropki rekwizytów r 0,7 `#a9bccb`;

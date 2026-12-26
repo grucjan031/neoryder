@@ -129,7 +129,7 @@
     "id": "upadek-brandta",
     "title": "Brandt’s Fall",
     "description": "Defeat the Kurogane Arms Security Director.",
-    "hint": "Reach the boss room and defeat him."
+    "hint": "He waits in his office in mission 06, “The Foundry”."
   },
   {
     "id": "zagrozenie-3",
@@ -146,8 +146,8 @@
   {
     "id": "pierwszy-zakup",
     "title": "First Purchase",
-    "description": "Buy your first workshop unlock.",
-    "hint": "Spend NOX at the hideout workshop."
+    "description": "Buy your first item with NOX.",
+    "hint": "Spend NOX in the hideout: at the workshop or with Seweryn."
   },
   {
     "id": "poziom-10",

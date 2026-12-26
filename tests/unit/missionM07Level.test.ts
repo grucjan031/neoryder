@@ -197,7 +197,7 @@ it('LevelRuntime: alarm tylko w korytarzu środkowym hali; pościg dopiero po se
 
 it('misja wymaga M06, a cele są ułożone w kolejności', async () => {
   await expect(setup(createMemorySaveStore())).rejects.toThrow(
-    'Misja jest zablokowana.',
+    'Ta misja jest jeszcze zablokowana',
   );
   const { scene, commands } = await setup();
   commands.execute('god');

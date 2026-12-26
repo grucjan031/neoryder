@@ -1,6 +1,8 @@
 /* Ustawienia: pełny ekran z zakładkami. Komponenty i tokeny: theme/components.css. */
 .settings-screen__content {
   display: grid;
+  /* Bez tego długa zakładka ściska wiersze do `min-height`, a treść wychodzi za krawędź. */
+  grid-auto-rows: max-content;
   align-content: start;
   gap: var(--sp-1);
   padding-right: var(--sp-3);

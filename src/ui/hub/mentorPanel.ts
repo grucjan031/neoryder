@@ -58,6 +58,9 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
   let selected =
     manager.state.loadout.powers[0] ?? spellTiles(manager)[0]?.id ?? 'push';
   let busy = false;
+  /** Trwająca zmiana z zapisem; zakup kliknięty w tym czasie czeka na nią, zamiast przepaść. */
+  let current: Promise<void> = Promise.resolve();
+  let queued = false;
   let disposed = false;
   /** Zmiana jest w stanie gry, ale zapis się nie powiódł; do ponowienia blokuje kolejne zakupy. */
   let unsaved = false;
@@ -84,9 +87,13 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
   }
 
   /** Zmiana w `MetaManager`, a potem zapis; komunikat dopiero po udanym zapisie. */
-  async function run(change: () => string): Promise<void> {
-    if (busy || disposed || unsaved) return;
+  function run(change: () => string): Promise<void> {
+    if (busy || disposed || unsaved) return Promise.resolve();
     busy = true;
+    return (current = apply(change));
+  }
+
+  async function apply(change: () => string): Promise<void> {
     try {
       const done = change();
       refresh();
@@ -122,6 +129,12 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
   }
 
   async function learn(id: string): Promise<void> {
+    if (busy) {
+      if (queued) return;
+      queued = true;
+      await current;
+      queued = false;
+    }
     const tile = spellTile(manager, id);
     const { name, next, owned } = tile;
     if (busy || disposed || unsaved || !next) return;
@@ -388,7 +401,7 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
       buy.dataset.action = 'buy';
       buy.setAttribute(
         'aria-disabled',
-        String(busy || unsaved || tile.state !== 'available'),
+        String(unsaved || tile.state !== 'available'),
       );
       buy.setAttribute('aria-describedby', reason.id);
       foot.append(reason, buy);

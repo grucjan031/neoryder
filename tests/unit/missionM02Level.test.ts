@@ -168,7 +168,7 @@ it('posiłki wymagają otwarcia cel; dowódca nie pojawia się przed trzecią ce
 
 it('blokuje start bez M01 i przejście zamkniętej bramy; otwiera kolizję razem z widokiem', async () => {
   await expect(setup(createMemorySaveStore())).rejects.toThrow(
-    'Misja jest zablokowana.',
+    'Ta misja jest jeszcze zablokowana',
   );
   const { scene, commands, three } = await setup();
   commands.execute('god');

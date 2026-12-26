@@ -198,3 +198,20 @@ test('F5 w runie zachowuje zapisane kredyty i implanty', async ({ page }) => {
     implants: before.implants,
   });
 });
+
+test('zablokowana misja z adresu pokazuje powód i drogę do kryjówki', async ({
+  page,
+}) => {
+  await page.goto(
+    '/?scene=mission&mission=m08-kwarantanna&debug=1&fx=lite&stats=0',
+    { waitUntil: 'commit', timeout: 15_000 },
+  );
+  const screen = page.locator('.start-error');
+  await expect(screen).toBeVisible({ timeout: LOAD_TIMEOUT });
+  await expect(screen).toContainText('Ta misja jest jeszcze zablokowana');
+  // Ekran musi leżeć nad płótnem, a nie pod nim, poza kadrem.
+  await expect(screen).toBeInViewport({ ratio: 1 });
+  await expect(screen.locator('a').first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.waitForURL((url) => url.searchParams.get('scene') === 'hub');
+});

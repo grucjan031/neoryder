@@ -27,19 +27,18 @@
         "description": "Pamiątki po pokonanych przeciwnikach, medalach i zleceniach pobocznych."
       },
       "equipment": {
-        "title": "Zbrojownia",
+        "title": "Ekwipunek",
         "description": "Cztery sloty ekwipunku, schowek i łączenie słabszych przedmiotów w lepsze."
       },
       "upgrades": {
         "title": "Makieta Kamiennej",
-        "description": "Plan rozbudowy kryjówki. Każda nowa ekipa zajmuje salę w skrzydle zachodnim i zarabia NOX, także gdy Cię nie ma."
+        "description": "Plan rozbudowy kryjówki. Każda nowa ekipa zajmuje salę w skrzydle zachodnim i zarabia NOX, także gdy cię nie ma."
       },
       "mentor": {
         "title": "Nauka u Seweryna",
         "description": "Stary stroiciel z czerpni uczy spelli za NOX. Każdy ma trzy poziomy."
       }
     },
-    "placeholder": "Ekran tymczasowy — pełna wersja trafi do kryjówki w kolejnych zadaniach.",
     "path": "Kryjówka Iskry",
     "close": "Zamknij",
     "closeHint": "{back} zamyka okno. Spójrz na stację i naciśnij {power2}, by otworzyć ją ponownie.",

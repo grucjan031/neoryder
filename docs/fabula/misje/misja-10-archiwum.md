@@ -130,7 +130,7 @@ Szron zatwierdza pierwsze wyjście Iskry powyżej estakad Bulwaru, na poziom Tar
 **Szron:** Tydzień. I nikomu ani słowa.
 **Wolan:** Nikomu.
 **Szron:** Kazałaś spalić serwer, żeby spalić nazwisko.
-**Wolan:** Tak. *(pauza)* Nie proszę, żebyś mi wierzył. Proszę, żeby ktoś policzył te równania. Nikt inny tego nie umie.
+**Wolan:** Tak. Nie proszę, żebyś mi wierzył. Proszę, żeby ktoś policzył te równania. Nikt inny tego nie umie.
 **Mira:** Jeśli zostajesz, zaczynasz od mojego brata. Gówno mnie obchodzi twoje sumienie.
 **Wolan:** Zaczynam od Tymona.
 **Szron:** Zostajesz w kąciku technicznym. Każdy raport najpierw u mnie i u Bajta.

@@ -21,48 +21,20 @@
   padding: 0;
   list-style: none;
 }
-.gear [data-rarity='1'],
-.gear-icon[data-rarity='1'] {
+.gear [data-rarity='1'] {
   --rarity: var(--c-rarity-common);
 }
-.gear [data-rarity='2'],
-.gear-icon[data-rarity='2'] {
+.gear [data-rarity='2'] {
   --rarity: var(--c-rarity-rare);
 }
-.gear [data-rarity='3'],
-.gear-icon[data-rarity='3'] {
+.gear [data-rarity='3'] {
   --rarity: var(--c-rarity-epic);
 }
-.gear [data-rarity='4'],
-.gear-icon[data-rarity='4'] {
+.gear [data-rarity='4'] {
   --rarity: var(--c-rarity-legendary);
 }
-.gear [data-rarity='5'],
-.gear-icon[data-rarity='5'] {
+.gear [data-rarity='5'] {
   --rarity: var(--c-warm);
-}
-
-/* Ikona */
-.gear-icon {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--rarity, var(--c-line-strong));
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.gear-icon__body {
-  fill: color-mix(in srgb, var(--rarity, transparent) 16%, transparent);
-  stroke-width: 2.2;
-}
-.gear-icon__line {
-  stroke-width: 1.2;
-  opacity: 0.55;
-}
-.gear-icon__emblem {
-  stroke: var(--c-text);
-  stroke-width: 2;
 }
 
 .gear__body {
@@ -89,6 +61,7 @@
   flex-direction: column;
   gap: var(--sp-2);
   min-height: 0;
+  padding-right: var(--sp-2);
   overflow-y: auto;
 }
 .gear__slots {
@@ -395,7 +368,20 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--sp-2);
-  margin-top: auto;
+}
+/* Przy 720p treść się przewija, a przyciski zostają w zasięgu wzroku. */
+.gear__actions,
+.gear__go {
+  position: sticky;
+  bottom: calc(-1 * var(--sp-4));
+  z-index: 1;
+  flex: none;
+  margin: auto 0 calc(-1 * var(--sp-4));
+  padding-block: var(--sp-4);
+  background: linear-gradient(transparent, var(--c-panel-solid) var(--sp-4));
+}
+.gear__go > * {
+  width: 100%;
 }
 .gear__actions > :first-child {
   grid-column: 1 / -1;
@@ -510,9 +496,6 @@
 .gear__created strong {
   font: 600 var(--fs-20) / 1.2 var(--font-display);
 }
-.gear__bench > :last-child {
-  margin-top: auto;
-}
 @keyframes gear-created {
   from {
     box-shadow:
@@ -536,6 +519,25 @@
   font-size: var(--fs-14);
 }
 
+/* Niskie okno: węższe sloty, żeby suma premii i zestawy mieściły się pod nimi. */
+@media (max-height: 800px) and (min-width: 1001px) {
+  .gear__slots {
+    gap: var(--sp-1);
+  }
+  .gear__slot {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    padding-block: var(--sp-1);
+  }
+  .gear__slot .gear-icon {
+    height: 2.4rem;
+  }
+  .gear__slot-text {
+    gap: 0;
+  }
+  .gear__worn .gear__mods {
+    gap: 0;
+  }
+}
 @media (max-width: 1000px) {
   .hub-screen[data-station='equipment'] .ui-screen__body {
     overflow-y: auto;
@@ -558,6 +560,10 @@
   }
   .gear__slots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gear__actions,
+  .gear__go {
+    position: static;
   }
   .gear__grid {
     max-height: 22rem;

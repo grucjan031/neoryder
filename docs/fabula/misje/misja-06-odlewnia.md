@@ -99,7 +99,7 @@ Gracz nie wie jeszcze, czym są wymienione w kontraktach „Akord” i „kamert
 **Brandt:** Wirska mówiła, że w eterze kręci się stary głos z Kurogane. Dziewięć lat, Szron. Cały ten czas siedziałeś w kanałach pod Niecką?
 **Szron:** Ktoś musiał pilnować dołu, skoro ty zająłeś się łapankami na zlecenie korporacji.
 **Brandt:** Pilnowałem kontraktu. Wtedy przy przepompowni i dzisiaj tutaj. Kiedy zamknąłem twoje akta z adnotacją o utonięciu, zrobiłem ci przysługę — przynajmniej nikt z góry nie szukał cię przez dekadę.
-**Szron:** Szkoda tylko, że za ten spokój płacą kurierzy z ulicy. Zrobiłeś z oddziału ochronę transportu dla laboratoriów Helixa.
+**Szron:** Szkoda tylko, że za ten spokój płacą kurierzy z ulicy. Zrobiłeś z oddziału ochronę transportu dla laboratoriów Helixy.
 **Brandt:** Zrobiłem to, co było w zleceniu. A teraz zobaczę, kogo właściwie przysłałeś zamiast siebie.
 *(Pancerne wrota podestu otwierają się; Oskar Brandt schodzi na główną płytę hali w ciężkim pancerzu bojowym.)*
 
@@ -139,7 +139,7 @@ Gracz nie wie jeszcze, czym są wymienione w kontraktach „Akord” i „kamert
 **Szron:** Jakie to słowa?
 **Bajt:** „Akord” i „kamerton”. Całe rozliczenie z Helixą opiera się na liczbie sprawnych kamertonów i partiach Akordu schodzących z Zakładu Kalibracji.
 **Wolan *(patrzy w ekran bardzo uważnie, głosem opanowanym, choć sztywniejszym niż zwykle)*:** ...Zatem zmienili nazewnictwo handlowe. Ale nie ma tu jeszcze opisu samej procedury z Tarasu?
-**Bajt:** Nie, to tylko logistyka z Hut: kto, kiedy i ile ton. Żeby zrozumieć, co robią w środku, musimy wejść wyżej — na Bulwar i Taras, prosto do laboratoriów Helixa.
+**Bajt:** Nie, to tylko logistyka z Hut: kto, kiedy i ile ton. Żeby zrozumieć, co robią w środku, musimy wejść wyżej — na Bulwar i Taras, prosto do laboratoriów Helixy.
 **Tomasz:** Przynajmniej Huty mamy na razie z głowy. Bez Brandta miną tygodnie, zanim złoży im się nowa komenda na dole.
 **Bajt:** Jest jeszcze jedna rzecz. Na samym dole partycji Brandta leży ukryty folder z lokalnym szyfrem, niepodpiętym do sieci Kurogane. Nazwa pliku: „Palacz”.
 **Mira:** Nazwisko? Kryptonim?

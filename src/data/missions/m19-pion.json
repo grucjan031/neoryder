@@ -155,7 +155,7 @@
     },
     {
       "speaker": "ida",
-      "text": "*(siedzi przy brzegu suchego peronu, oddycha ciężko, dłonie ma owinięte mokrym bandażem)* Winda stoi na górnych ryglach. Nie spadnie."
+      "text": "[Oddycha ciężko, dłonie ma owinięte mokrym bandażem.] Winda stoi na górnych ryglach. Nie spadnie."
     },
     {
       "speaker": "mira",
@@ -252,7 +252,7 @@
         },
         {
           "speaker": "ida",
-          "text": "*(głos napięty, ale równy)* Mam hamulec. Trzymam go od dołu."
+          "text": "[Głos napięty, ale równy.] Mam hamulec. Trzymam go od dołu."
         },
         {
           "speaker": "wolan",

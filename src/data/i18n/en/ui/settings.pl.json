@@ -47,6 +47,7 @@
   "capture": "Press a key…",
   "reserved": "That key is reserved or unsupported. Choose another or press Esc to cancel.",
   "unbound": "Unbound",
+  "aimAsBlock": "{key} (same as Block)",
   "bindingHint": "New bindings take priority. The previous action returns to a free default key. Esc and ` are reserved.",
   "qualities": {
     "low": "Low",

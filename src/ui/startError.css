@@ -1,0 +1,28 @@
+/* Leży nad płótnem: scena, która nie wstała, zostawia pod spodem pusty obraz. */
+.scene-error.start-error {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-blocking);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: clamp(1.5rem, 8vw, 8rem);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: 400 var(--fs-16) / 1.5 var(--font-body);
+}
+.start-error p {
+  max-width: 40rem;
+  margin: 0;
+}
+.start-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+.start-error__actions .ui-button {
+  min-height: calc(var(--hit) * 1.5);
+  text-decoration: none;
+}

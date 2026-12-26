@@ -40,7 +40,6 @@ const CATEGORY_OF_UNLOCK: Record<TrophyUnlock['type'], TrophyCategory> = {
 export const trophyDataSchema = z
   .strictObject({
     text: z.strictObject({
-      heading: text,
       intro: text,
       count: text,
       locked: text,

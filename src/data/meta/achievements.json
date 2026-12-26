@@ -271,7 +271,7 @@
     "id": "upadek-brandta",
     "title": "Upadek Brandta",
     "description": "Pokonaj Dyrektora Ochrony Kurogane Arms.",
-    "hint": "Dotrzyj do pokoju bossa i zniszcz go.",
+    "hint": "Czeka w swoim gabinecie w misji 06, „Odlewnia”.",
     "category": "progres",
     "kind": "flag",
     "reward": {
@@ -310,8 +310,8 @@
   {
     "id": "pierwszy-zakup",
     "title": "Pierwszy zakup",
-    "description": "Kup pierwsze odblokowanie w warsztacie.",
-    "hint": "Wydaj NOX w warsztacie w kryjówce.",
+    "description": "Kup pierwszą rzecz za NOX.",
+    "hint": "Wydaj NOX w kryjówce: w warsztacie albo u Seweryna.",
     "category": "progres",
     "kind": "flag",
     "reward": {},

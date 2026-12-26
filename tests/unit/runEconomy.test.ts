@@ -185,6 +185,7 @@ describe('run economy', () => {
     const { run, economy } = setup('rest');
     run.step(1000);
     expect(run.state.hp).toBe(37);
+    expect(economy.healAmount()).toBe(40);
     expect(economy.rest('heal')).toBe(true);
     expect(run.state.hp).toBe(77);
     run.step(1000);

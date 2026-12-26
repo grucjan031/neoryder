@@ -2,6 +2,7 @@ import { Stats } from '../core/stats';
 import { resolveGear } from '../progression/gear';
 import { resolveTalents } from '../progression/talents';
 import copy from '../data/ui/missionStatus.pl.json';
+import { StartBlockedError } from '../core/startBlocked';
 import { format } from '../core/i18n';
 import { actPalettesSchema } from '../audio/musicSchema';
 import acts from '../data/audio/acts.json';
@@ -1028,7 +1029,7 @@ export class MissionScene implements Scene {
         meta.state.campaign.completed.includes(id),
       )
     )
-      throw new Error(copy.missionLocked);
+      throw new StartBlockedError(copy.missionLocked);
     this.timed = params.get('speedrun') === '1';
     if (this.timed && !Object.hasOwn(speedrun.missions, missionId))
       throw new Error('Tryb Na czas jest niedostępny dla tej misji.');
@@ -1038,7 +1039,7 @@ export class MissionScene implements Scene {
       !ctx.debug &&
       !meta.state.campaign.completed.includes(missionId)
     )
-      throw new Error(copy.finishFirst);
+      throw new StartBlockedError(copy.finishFirst);
     if (!this.timed && params.get('continue') === '1') {
       const saved = await this.store.loadMission();
       if (
@@ -1046,7 +1047,7 @@ export class MissionScene implements Scene {
         saved.missionId !== missionId ||
         saved.levelId !== this.level.id
       )
-        throw new Error(copy.noCheckpoint);
+        throw new StartBlockedError(copy.noCheckpoint);
       this.snapshot = { ...saved, kills: saved.kills ?? 0 };
     } else {
       const existing = this.timed ? null : await this.store.loadMission();

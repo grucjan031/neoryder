@@ -115,7 +115,7 @@
     "explosion": {
       "label": "Wybuch otoczenia",
       "tips": [
-        "Zachowaj dystans od wybuchowych obiektów, także gdy sam je ostrzeliwujesz."
+        "Zachowaj dystans od wybuchowych obiektów, także gdy do nich strzelasz."
       ]
     },
     "hazard": {

@@ -1,8 +1,10 @@
 .squad-hud {
+  /* Ten sam margines co w `.hud` (ta nakładka leży poza nim). */
+  --hud-inset: clamp(26px, 3vw, 58px);
   position: fixed;
-  left: var(--hud-inset, 28px);
+  left: var(--hud-inset);
   /* Nad blokiem zdrowia/energii, z dala od celów misji i panelu eskorty u góry. */
-  bottom: calc(var(--hud-inset, 28px) + 200px);
+  bottom: calc(var(--hud-inset) + 200px);
   z-index: var(--z-hud-top);
   width: 248px;
   pointer-events: none;
@@ -164,7 +166,7 @@
   }
   .squad-hud__bark {
     box-sizing: border-box;
-    max-width: min(160px, calc(100vw - 100% - var(--hud-inset, 28px) - 16px));
+    max-width: min(160px, calc(100vw - 100% - var(--hud-inset) - 16px));
   }
 }
 

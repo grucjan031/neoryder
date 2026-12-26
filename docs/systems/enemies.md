@@ -997,7 +997,8 @@ Sługi (`bossMinion: true` — poza falami areny i bramką TTK):
 
 Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1900 HP, 7,6 m/s, trzy fazy).
 Widok: `src/render/mutantView.ts`, pozy w czystej funkcji `mutantPose`, strojenie `render.mutant`,
-model `enemy_goliat.glb` z `tools/models/goliat.py`.
+model `enemy_goliat.glb` z `tools/models/goliat.py`. Lampa na środku hali wisi
+2 m nad jego głową; przed bielą chroni go wspólne kolano jasności (`tuning.surfaceLight`).
 
 | Wzorzec                  | Działanie                                                            | Odpowiedź gracza                     |
 | ------------------------ | -------------------------------------------------------------------- | ------------------------------------ |
