@@ -6,13 +6,29 @@
   "ambience": [
     {
       "kind": "rumble",
-      "position": { "x": 14, "y": 2, "z": 1 },
+      "position": {
+        "x": 14,
+        "y": 2,
+        "z": 1
+      },
       "radiusM": 22
     },
-    { "kind": "hum", "position": { "x": 126, "y": 5, "z": -2 }, "radiusM": 25 },
+    {
+      "kind": "hum",
+      "position": {
+        "x": 126,
+        "y": 5,
+        "z": -2
+      },
+      "radiusM": 25
+    },
     {
       "kind": "screens",
-      "position": { "x": 178, "y": 5, "z": 1 },
+      "position": {
+        "x": 178,
+        "y": 5,
+        "z": 1
+      },
       "radiusM": 24
     }
   ],
@@ -1780,6 +1796,112 @@
         "x": 3,
         "y": 1.1,
         "z": 1.2
+      },
+      "material": "metal"
+    },
+    {
+      "position": {
+        "x": 27.6,
+        "y": 1,
+        "z": -9.3
+      },
+      "size": {
+        "x": 0.8,
+        "y": 2,
+        "z": 7
+      },
+      "material": "metal"
+    },
+    {
+      "position": {
+        "x": 27.6,
+        "y": 6,
+        "z": -9.3
+      },
+      "size": {
+        "x": 0.8,
+        "y": 8,
+        "z": 7
+      },
+      "material": "concrete",
+      "visible": false
+    },
+    {
+      "position": {
+        "x": 155.6,
+        "y": 6.5,
+        "z": -13.4
+      },
+      "size": {
+        "x": 0.8,
+        "y": 13,
+        "z": 2.8
+      },
+      "material": "metal"
+    },
+    {
+      "position": {
+        "x": 204.65,
+        "y": 6.5,
+        "z": -11.8
+      },
+      "size": {
+        "x": 0.8,
+        "y": 13,
+        "z": 6
+      },
+      "material": "metal"
+    },
+    {
+      "position": {
+        "x": 27.6,
+        "y": 1,
+        "z": 9.3
+      },
+      "size": {
+        "x": 0.8,
+        "y": 2,
+        "z": 7
+      },
+      "material": "metal"
+    },
+    {
+      "position": {
+        "x": 27.6,
+        "y": 6,
+        "z": 9.3
+      },
+      "size": {
+        "x": 0.8,
+        "y": 8,
+        "z": 7
+      },
+      "material": "concrete",
+      "visible": false
+    },
+    {
+      "position": {
+        "x": 155.6,
+        "y": 6.5,
+        "z": 13.4
+      },
+      "size": {
+        "x": 0.8,
+        "y": 13,
+        "z": 2.8
+      },
+      "material": "metal"
+    },
+    {
+      "position": {
+        "x": 204.65,
+        "y": 6.5,
+        "z": 11.8
+      },
+      "size": {
+        "x": 0.8,
+        "y": 13,
+        "z": 6
       },
       "material": "metal"
     },
@@ -10503,9 +10625,21 @@
       "id": "straz-archiwum",
       "deployment": {
         "turret": [
-          { "x": 146, "y": 4, "z": -4 },
-          { "x": 146, "y": 4, "z": 4 },
-          { "x": 141.5, "y": 4, "z": 0 }
+          {
+            "x": 146,
+            "y": 4,
+            "z": -4
+          },
+          {
+            "x": 146,
+            "y": 4,
+            "z": 4
+          },
+          {
+            "x": 141.5,
+            "y": 4,
+            "z": 0
+          }
         ]
       },
       "mounted": ["turret"],

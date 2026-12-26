@@ -1,18 +1,10 @@
-import type { GameContext } from '../../core/context';
 import { GunnerPerks } from './gunnerPerks';
 import { MeleePerks } from './bladePerks';
 import { ResonancePerks } from './resonancePerks';
-import type { PerkCarry, PerkContext } from './runtime';
-import { emptyPerkCarry, PerkRuntime } from './runtime';
-
-/** Liczniki perków runu: ten sam klucz to ten sam run, nowy klucz zaczyna od zera. */
-export function perkCarry(
-  ctx: Pick<GameContext, 'perkCarry'>,
-  key: string,
-): PerkCarry {
-  if (ctx.perkCarry?.key !== key) ctx.perkCarry = emptyPerkCarry(key);
-  return ctx.perkCarry!;
-}
+import { emptyPerkCounters } from './counters';
+import type { PerkCounters } from './counters';
+import type { PerkContext } from './runtime';
+import { PerkRuntime } from './runtime';
 
 /**
  * Perki talentów w walce: jedna instancja na scenę. Słucha `EventBus`, a do mocy, broni, ostrza
@@ -96,6 +88,20 @@ export class PerkSystem {
     this.weapon.held(held());
   }
 
+  /** Liczniki do zapisu; brak, gdy wszystkie są zerowe. */
+  get counters(): PerkCounters | undefined {
+    const { carry } = this.rt;
+    return carry.casts || carry.spentEnergy || carry.sparkKills
+      ? { ...carry }
+      : undefined;
+  }
+
+  /** Stan z zapisu runu albo punktu kontrolnego; po utworzeniu HUD, który pokaże gotowy ładunek. */
+  restoreCounters(counters?: PerkCounters): void {
+    Object.assign(this.rt.carry, emptyPerkCounters(), counters);
+    this.weapon.rearm();
+  }
+
   get invulnerable(): boolean {
     return this.blade.invulnerable;
   }
@@ -115,7 +121,7 @@ export class PerkSystem {
     this.weapon.reset();
     this.blade.reset();
     this.rt.reset();
-    Object.assign(this.rt.carry, emptyPerkCarry(this.rt.carry.key));
+    Object.assign(this.rt.carry, emptyPerkCounters());
     this.attach();
   }
 

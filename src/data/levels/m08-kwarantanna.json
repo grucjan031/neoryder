@@ -6,11 +6,31 @@
   "ambience": [
     {
       "kind": "radio",
-      "position": { "x": 20, "y": 2, "z": -3 },
+      "position": {
+        "x": 20,
+        "y": 2,
+        "z": -3
+      },
       "radiusM": 20
     },
-    { "kind": "beep", "position": { "x": 70, "y": 2, "z": 2 }, "radiusM": 24 },
-    { "kind": "hum", "position": { "x": 130, "y": 2, "z": -3 }, "radiusM": 24 }
+    {
+      "kind": "beep",
+      "position": {
+        "x": 70,
+        "y": 2,
+        "z": 2
+      },
+      "radiusM": 24
+    },
+    {
+      "kind": "hum",
+      "position": {
+        "x": 130,
+        "y": 2,
+        "z": -3
+      },
+      "radiusM": 24
+    }
   ],
   "playerSpawn": {
     "x": 5,
@@ -2492,6 +2512,84 @@
         "z": 4
       },
       "material": "concrete"
+    },
+    {
+      "position": {
+        "x": 39.5,
+        "y": 6,
+        "z": -9.5
+      },
+      "size": {
+        "x": 1,
+        "y": 12,
+        "z": 3
+      },
+      "material": "facade"
+    },
+    {
+      "position": {
+        "x": 99.5,
+        "y": 6,
+        "z": -12
+      },
+      "size": {
+        "x": 1,
+        "y": 12,
+        "z": 2
+      },
+      "material": "facade"
+    },
+    {
+      "position": {
+        "x": 159.5,
+        "y": 6,
+        "z": -14
+      },
+      "size": {
+        "x": 1,
+        "y": 12,
+        "z": 2
+      },
+      "material": "facade"
+    },
+    {
+      "position": {
+        "x": 39.5,
+        "y": 6,
+        "z": 9.5
+      },
+      "size": {
+        "x": 1,
+        "y": 12,
+        "z": 3
+      },
+      "material": "facade"
+    },
+    {
+      "position": {
+        "x": 99.5,
+        "y": 6,
+        "z": 12
+      },
+      "size": {
+        "x": 1,
+        "y": 12,
+        "z": 2
+      },
+      "material": "facade"
+    },
+    {
+      "position": {
+        "x": 159.5,
+        "y": 6,
+        "z": 14
+      },
+      "size": {
+        "x": 1,
+        "y": 12,
+        "z": 2
+      },
+      "material": "facade"
     },
     {
       "position": {

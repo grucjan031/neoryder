@@ -191,6 +191,12 @@ B(-0.5, 6, 0, 1, 12, 16);
 B(252.5, 6, 0, 1, 12, 22);
 // Zamknięcie uskoku szerokości przed windą.
 for (const s of [-1, 1]) B(212, 6, s * 12, 1, 12, 4);
+// Czoła szerszych odcinków przy kordonie, studni i dziedzińcu: bez nich obok bramy wychodziło się w pustkę.
+for (const s of [-1, 1]) {
+  B(39.5, 6, s * 9.5, 1, 12, 3, 'facade');
+  B(99.5, 6, s * 12, 1, 12, 2, 'facade');
+  B(159.5, 6, s * 14, 1, 12, 2, 'facade');
+}
 gate('gate-kordon', 39, 7, encounter('kordon'));
 sign('implants', 16, 4, -6.8, '#3d7bff');
 sign('metro', 28, 4, 6.8, '#8a5cff', Math.PI);

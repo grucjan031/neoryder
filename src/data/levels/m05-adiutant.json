@@ -4,15 +4,31 @@
   "type": "combat",
   "theme": "neonStreet",
   "ambience": [
-    { "kind": "wind", "position": { "x": 20, "y": 3, "z": -3 }, "radiusM": 45 },
+    {
+      "kind": "wind",
+      "position": {
+        "x": 20,
+        "y": 3,
+        "z": -3
+      },
+      "radiusM": 45
+    },
     {
       "kind": "generator",
-      "position": { "x": 108, "y": 2, "z": 2 },
+      "position": {
+        "x": 108,
+        "y": 2,
+        "z": 2
+      },
       "radiusM": 25
     },
     {
       "kind": "steam",
-      "position": { "x": 152, "y": 2, "z": -2 },
+      "position": {
+        "x": 152,
+        "y": 2,
+        "z": -2
+      },
       "radiusM": 22
     }
   ],
@@ -2227,6 +2243,306 @@
         "z": 32
       },
       "material": "concrete"
+    },
+    {
+      "position": {
+        "x": -0.25,
+        "y": 6.5,
+        "z": 0
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 20
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 40.25,
+        "y": 6.5,
+        "z": -9
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 2
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 40.25,
+        "y": 6.5,
+        "z": 9
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 2
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 20,
+        "y": 6.5,
+        "z": -10.25
+      },
+      "size": {
+        "x": 40,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 20,
+        "y": 6.5,
+        "z": 10.25
+      },
+      "size": {
+        "x": 40,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 68,
+        "y": 6.5,
+        "z": -8.25
+      },
+      "size": {
+        "x": 56,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 68,
+        "y": 6.5,
+        "z": 8.25
+      },
+      "size": {
+        "x": 56,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 95.75,
+        "y": 6.5,
+        "z": -9
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 2
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 95.75,
+        "y": 6.5,
+        "z": 9
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 2
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 120.25,
+        "y": 6.5,
+        "z": -9
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 2
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 120.25,
+        "y": 6.5,
+        "z": 9
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 2
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 108,
+        "y": 6.5,
+        "z": -10.25
+      },
+      "size": {
+        "x": 24,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 108,
+        "y": 6.5,
+        "z": 10.25
+      },
+      "size": {
+        "x": 24,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 152,
+        "y": 6.5,
+        "z": -8.25
+      },
+      "size": {
+        "x": 64,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 152,
+        "y": 6.5,
+        "z": 8.25
+      },
+      "size": {
+        "x": 64,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 183.75,
+        "y": 6.5,
+        "z": -12
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 8
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 183.75,
+        "y": 6.5,
+        "z": 12
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 8
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 254.25,
+        "y": 6.5,
+        "z": 0
+      },
+      "size": {
+        "x": 0.4,
+        "y": 15,
+        "z": 32
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 219,
+        "y": 6.5,
+        "z": -16.25
+      },
+      "size": {
+        "x": 70,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": {
+        "x": 219,
+        "y": 6.5,
+        "z": 16.25
+      },
+      "size": {
+        "x": 70,
+        "y": 15,
+        "z": 0.4
+      },
+      "material": "concrete",
+      "visible": false,
+      "bullets": false
     }
   ],
   "spawnPoints": [],

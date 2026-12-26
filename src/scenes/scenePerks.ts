@@ -6,6 +6,7 @@ import type { PlayerController } from '../player/playerController';
 import { PerkSystem } from '../progression/perks';
 import type { PerkContext, PerkTarget } from '../progression/perks';
 import { PerkFxRenderer } from '../render/perkFxRenderer';
+import type { FxDensity } from '../render/spells/fxDensity';
 
 export interface ScenePerksDeps extends Omit<
   PerkContext,
@@ -80,8 +81,8 @@ export class ScenePerks extends PerkSystem {
     this.prepare?.();
   }
 
-  render(frameDt: number, ctx: GameContext): void {
-    this.fx.advance(frameDt, ctx.camera?.position);
+  render(frameDt: number, ctx: GameContext, density?: FxDensity): void {
+    this.fx.advance(frameDt, ctx.camera?.position, density);
   }
 
   override dispose(): void {

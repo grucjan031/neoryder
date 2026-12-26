@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { envelope, planOf } from './_envelope.mjs';
 
 const id = 'm14-palacz';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -943,6 +944,13 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 165 } },
 });
+// Ponad murami i dachami nie da się wyskoczyć poza dzielnicę.
+level.blocks.push(
+  ...envelope(
+    level.sections.map((s) => planOf(s.zone)),
+    { from: 4, to: 14 },
+  ),
+);
 files.set('levels/' + id, level);
 for (const [file, data] of files) {
   const path = 'src/data/' + file + '.json';

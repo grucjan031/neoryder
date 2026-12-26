@@ -12,6 +12,7 @@ import { Stats } from '../core/stats';
 import { Health } from '../combat/damage';
 import type { DamageSystem, Hurtboxes } from '../combat/damage';
 import { CollisionGroup, interactionGroups } from '../physics';
+import { guardFloor } from '../physics/moveGuard';
 import type { RoomDefinition } from '../world/roomSchema';
 import type { AllyNavigation } from '../allies/ally';
 import { Civilian } from './civilian';
@@ -237,6 +238,17 @@ export class CivilianPopulation {
             interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
           );
           const moved = controller.computedMovement();
+          guardFloor(
+            world,
+            {
+              halfSegment: t.bodyHeightM / 2 - t.radiusM,
+              radius: t.radiusM,
+              offset: t.controllerOffsetM,
+              member: CollisionGroup.Enemy,
+            },
+            collider.translation(),
+            moved,
+          );
           const result = {
             x: from.x + moved.x,
             y: from.y + moved.y,
