@@ -332,18 +332,36 @@ const clipNames = [
   'Hit_Chest',
   'Hit_Head',
 ] as const;
-/**
- * Animacja wzorca ataku bossa w klipie jednorazowym: zapowiedź odtwarza ułamki [0, impact]
- * klipu, dokładnie do chwili skutku (efekt i obrażenia w symulacji), a wymach i regeneracja
- * [impact, end]. `end` = `impact` zatrzymuje pozę (np. wezwanie, tarcza).
- */
+const motionNames = [
+  'Boss_Slam',
+  'Boss_Fan',
+  'Boss_Laser',
+  'Boss_Hack',
+  'Boss_Summon',
+  'Boss_Shield',
+  'Cast_Push',
+  'Cast_Summon',
+  'Cast_Grab',
+  'Cast_Barrier',
+  'Rifle_Order',
+  'Rifle_Hack',
+  'Rifle_Fan',
+  'Rifle_Laser',
+  'Paragon_Fan',
+  'Paragon_Slam',
+] as const;
 export const bossAttackAnimationSchema = z
   .object({
-    clip: z.enum(clipNames),
-    impact: z.number().finite().min(0).max(1),
-    end: z.number().finite().min(0).max(1),
+    clip: z.enum([...clipNames, ...motionNames]),
+    impact: z.number().finite().min(0).max(1).optional(),
+    end: z.number().finite().min(0).max(1).optional(),
   })
-  .refine((a) => a.end >= a.impact, 'Koniec klipu przed chwilą skutku.');
+  .refine(
+    (a) =>
+      motionNames.some((name) => name === a.clip) ||
+      (a.end !== undefined && a.impact !== undefined && a.end >= a.impact),
+    'Niepoprawne granice starego klipu.',
+  );
 export type BossAttackAnimation = z.infer<typeof bossAttackAnimationSchema>;
 export const bossSchema = z
   .object({
@@ -406,6 +424,9 @@ export const bossSchema = z
     /** Animacja ataku wg rodzaju wzorca; bez wpisu obowiązuje klip domyślny. */
     attackAnimations: z
       .object({
+        push: bossAttackAnimationSchema.optional(),
+        grab: bossAttackAnimationSchema.optional(),
+        barrier: bossAttackAnimationSchema.optional(),
         slam: bossAttackAnimationSchema.optional(),
         fan: bossAttackAnimationSchema.optional(),
         summon: bossAttackAnimationSchema.optional(),
@@ -1071,6 +1092,9 @@ export const enemySchema = z
     threatCost: positive.optional(),
     grabbable: z.boolean().optional(),
     elite: z.boolean().optional(),
+    temperament: z
+      .enum(['disciplined', 'aggressive', 'cowardly', 'machine'])
+      .optional(),
     /** Tropiciel: nie gubi gracza przy polowaniu (src/enemies/hunt.ts). */
     tracker: z.boolean().optional(),
     /** Szansa flankowania Szturmowca; bez pola — z profilu trudności. */

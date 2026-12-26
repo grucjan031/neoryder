@@ -19,6 +19,7 @@ import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
 import { StealthEncounter } from './stealthEncounter';
 import { HuntTracker } from './hunt';
+import { SquadTactics } from './tactics/squad';
 import { weakPointMultiplier } from './weakPoint';
 import type { ArenaNavigation } from '../world/arenaNavigation';
 import {
@@ -38,6 +39,8 @@ const HURRY = 'hurry';
 export const REFERENCE_TOKENS = { melee: 3, shot: 2 } as const;
 
 export interface EnemyManagerOptions {
+  /** Symulacja porównawcza sprzed wprowadzenia taktyki oddziału. */
+  squadTactics?: boolean;
   difficulty?: DifficultyId;
   /** Stan runu (zamrożona trudność) albo stan walki misji. */
   run?: object;
@@ -82,8 +85,13 @@ export class EnemyManager {
   private readonly deps: EnemyDependencies;
   readonly director: EnemyDirector | null;
   readonly hunt: HuntTracker | null;
+  private readonly offRoles?: () => void;
+  private readonly offWave?: () => void;
   constructor(
-    private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
+    private readonly ctx: Pick<
+      GameContext,
+      'bus' | 'rng' | 'tuning' | 'commands'
+    >,
     deps: EnemyDependencies,
     options: EnemyManagerOptions = {},
   ) {
@@ -190,6 +198,34 @@ export class EnemyManager {
       ...(options.spawnPoints ? { spawnPoints: options.spawnPoints } : {}),
       ...(this.director ? { director: this.director } : {}),
     };
+    if (this.director && options.squadTactics !== false) {
+      const squad = new SquadTactics(
+        ctx.tuning.enemies,
+        profile,
+        this.difficulty === 'easy',
+        ctx.rng.fork('squad'),
+        this.deps,
+        () => this.enemies,
+      );
+      this.director.squad = squad;
+      this.offWave = ctx.bus.on('wave_started', ({ wave }) =>
+        squad.startWave(wave),
+      );
+    }
+    this.offRoles = ctx.commands?.register(
+      'ai roles',
+      'ai roles — przydział, temperament i wypieranie',
+      () => {
+        const left = this.director?.squad?.camp.leftS ?? 0;
+        const lines = [`flush ${left.toFixed(2)} s`];
+        for (const e of this.enemies)
+          if (!e.removed && e.current.state !== 'dead')
+            lines.push(
+              `${e.id} ${e.definition.id} ${e.current.role ?? '—'} ${e.definition.temperament ?? 'disciplined'}${e.current.shaken ? ' shaken' : e.orders?.rushing ? ' rush' : ''}`,
+            );
+        return lines.join('\n');
+      },
+    );
   }
   /** Widok żywych wrogów dla Sanitariusza (leczenie wiązką). */
   private allyViews(): AllyView[] {
@@ -353,6 +389,7 @@ export class EnemyManager {
       );
     this.nearby = undefined;
     this.enemies.push(enemy);
+    this.director?.squad?.spawn(enemy);
     return enemy;
   }
   step(dt: number, navigation?: ArenaNavigation): void {
@@ -362,6 +399,9 @@ export class EnemyManager {
     this.control.step(dt);
     this.stealth?.step(dt);
     this.hunt?.step(dt);
+    const player = this.deps.getTarget();
+    const squad = this.director?.squad;
+    squad?.step(dt, player, !!navigation);
     const count = this.enemies.length;
     const settings = this.ctx.tuning.enemies;
     let radius = settings.separationRadius;
@@ -381,7 +421,6 @@ export class EnemyManager {
           : this.batch.run(this.enemies, radius + margin, 0)
         : undefined;
     let valid = !!packed;
-    const player = this.deps.getTarget();
     const local: Enemy[] = [];
     for (let i = 0; i < this.enemies.length; i++) {
       const enemy = this.enemies[i]!;
@@ -394,6 +433,7 @@ export class EnemyManager {
       const { x, z } = enemy.current.position;
       if (player) this.hurry(enemy, player.position);
       enemy.step(dt);
+      squad?.restore(enemy);
       if (
         count !== this.enemies.length ||
         Math.abs(enemy.current.position.x - x) >= margin ||
@@ -439,6 +479,8 @@ export class EnemyManager {
     this.director?.reset();
   }
   dispose(): void {
+    this.offRoles?.();
+    this.offWave?.();
     this.batch.dispose();
     this.despawnAll();
     this.ordnance.dispose();

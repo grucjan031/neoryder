@@ -1,5 +1,6 @@
 {
   "id": "shieldDrone",
+  "temperament": "machine",
   "threatCost": 1.5,
   "kind": "drone",
   "tags": ["#drone"],

@@ -1,5 +1,6 @@
 {
   "id": "pistolero",
+  "temperament": "cowardly",
   "threatCost": 1.5,
   "kind": "gunner",
   "model": "enemy_pistolero",
@@ -60,8 +61,8 @@
   "losRequired": true,
   "strafeScale": 0.85,
   "muzzle": {
-    "x": -0.25,
-    "y": 1.44,
-    "z": 1.0
+    "x": -0.41,
+    "y": 1.39,
+    "z": 0.81
   }
 }

@@ -4,6 +4,7 @@ import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
 import type { DifficultyProfile } from '../world/difficulty';
+import type { SquadTactics } from './tactics/squad';
 
 const positive = z.number().finite().positive();
 const slotPool = z.object({
@@ -76,6 +77,7 @@ interface Pool {
  * Właściciel (EnemyManager) woła `step` raz na krok symulacji, po krokach wrogów.
  */
 export class EnemyDirector implements EnemyDirectorApi {
+  squad?: SquadTactics;
   private clockS = 0;
   private pressureS = 0;
   private readonly grouping = new Map<
@@ -121,11 +123,14 @@ export class EnemyDirector implements EnemyDirectorApi {
       shot: pool(config.slots.shot),
     };
     this.off = [
-      bus.on('enemy_killed', ({ id }) => this.forget(id)),
+      bus.on('enemy_killed', ({ id }) => {
+        this.squad?.killed(id);
+        this.forget(id);
+      }),
       bus.on('entity_despawned', ({ id }) => this.forget(id)),
-      bus.on('enemy_stunned', ({ id }) => this.releaseToken(id)),
+      bus.on('enemy_stunned', ({ id }) => this.interrupt(id)),
       bus.on('status_applied', ({ target, status }) => {
-        if (status === 'stunned') this.releaseToken(target);
+        if (status === 'stunned') this.interrupt(target);
       }),
       bus.on('melee_blocked', ({ defender, attacker }) => {
         if (
@@ -137,6 +142,11 @@ export class EnemyDirector implements EnemyDirectorApi {
           this.pressureS = this.tactics.tuning.blockPressureS;
       }),
     ];
+  }
+
+  private interrupt(id: EntityId): void {
+    this.squad?.interrupt(id);
+    this.releaseToken(id);
   }
 
   private capacity(kind: TokenKind): number {
@@ -272,6 +282,10 @@ export class EnemyDirector implements EnemyDirectorApi {
   }
 
   slot(id: EntityId, kind: TokenKind, radiusM: number): Vec3 | null {
+    if (kind === 'shot') {
+      const flank = this.squad?.shotSlot(id, radiusM);
+      if (flank) return flank;
+    }
     const target = this.deps.target();
     if (!target) return null;
     const pool = this.pools[kind];
@@ -345,6 +359,7 @@ export class EnemyDirector implements EnemyDirectorApi {
   }
 
   reset(): void {
+    this.squad?.reset();
     this.grouping.clear();
     this.clockS = 0;
     this.pressureS = 0;

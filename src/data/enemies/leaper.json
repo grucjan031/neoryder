@@ -1,5 +1,6 @@
 {
   "id": "leaper",
+  "temperament": "aggressive",
   "threatCost": 2,
   "kind": "assaulter",
   "model": "enemy_leaper",

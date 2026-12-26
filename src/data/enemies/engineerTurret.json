@@ -1,5 +1,6 @@
 {
   "id": "engineerTurret",
+  "temperament": "machine",
   "kind": "turret",
   "model": "enemy_turret",
   "threatCost": 2,

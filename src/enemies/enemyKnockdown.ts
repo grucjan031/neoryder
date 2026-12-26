@@ -1,6 +1,8 @@
 import { tuning, type Tuning } from '../core/tuning';
 import type { EnemyDefinition } from './enemySchema';
 import type { EnemySnapshot } from './types';
+import metadata from '../data/enemyMotions.json';
+import { angleDelta } from './locomotion';
 
 /** Wrogowie humanoidalni chodzący: tylko oni przewracają się przy mocnym odrzucie (bez dronów, wieżyczek i bossa). */
 const HUMANOID_KINDS = new Set([
@@ -20,6 +22,34 @@ export function canKnockDown(definition: EnemyDefinition): boolean {
 }
 
 export type KnockdownTuning = Tuning['vfx']['enemyKnockdown'];
+
+/** Zegar i obrót wspólne dla klipu GLB i jego wypieku. */
+export function knockdownClipFrame(
+  yaw: number,
+  direction: NonNullable<EnemySnapshot['knockdown']> & { startYaw?: number },
+  elapsed: number,
+  duration: number,
+  k = tuning.vfx.enemyKnockdown,
+) {
+  const length = metadata.Knockdown.durationS;
+  const time =
+    Math.min(1, elapsed / Math.max(Number.EPSILON, duration)) * length;
+  const start = direction.startYaw ?? yaw;
+  const back = Math.atan2(-direction.x, -direction.z);
+  const heading =
+    time < k.clipImpactS
+      ? start + (angleDelta(start, back) * time) / k.clipImpactS
+      : back +
+        angleDelta(back, yaw) *
+          smooth(
+            Math.max(0, (time - k.clipTurnBackS) / (length - k.clipTurnBackS)),
+          );
+  const ago = elapsed - (duration * k.clipImpactS) / length;
+  return {
+    yaw: heading,
+    landedAgoS: ago >= 0 ? ago : null,
+  };
+}
 
 export interface KnockdownTiming {
   fallS: number;

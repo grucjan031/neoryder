@@ -55,6 +55,7 @@ export interface CoverQuery {
 }
 
 export interface CoverDeps {
+  fits?(feet: Vec3): boolean;
   losBlocked(from: Vec3, to: Vec3): boolean;
   reachable(from: Vec3, to: Vec3): boolean;
 }
@@ -140,12 +141,13 @@ export function pickCover(
   for (let i = 0; i < count; i++) {
     const { point } = ranked[i]!;
     const p = point.position;
-    if (!deps.reachable(from, p)) continue;
+    if (deps.fits?.(p) === false || !deps.reachable(from, p)) continue;
     const hideM =
       point.height === 'low' ? weights.crouchEyeM : weights.standEyeM;
     if (!deps.losBlocked({ x: p.x, y: p.y + hideM, z: p.z }, threat)) continue;
     const open = point.peeks.filter((side) => {
       const peek = peekPosition(point, side, map.config);
+      if (deps.fits?.(peek) === false) return false;
       peek.y += weights.standEyeM;
       return !deps.losBlocked(peek, threat);
     });

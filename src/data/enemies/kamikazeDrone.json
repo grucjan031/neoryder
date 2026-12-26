@@ -1,5 +1,6 @@
 {
   "id": "kamikazeDrone",
+  "temperament": "machine",
   "threatCost": 0.5,
   "kind": "drone",
   "grabbable": true,

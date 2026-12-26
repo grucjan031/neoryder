@@ -59,10 +59,18 @@
       "x": 0
     },
     "attackAnimations": {
-      "slam": { "clip": "Sword_Attack", "impact": 0.36, "end": 1 },
-      "fan": { "clip": "Sword_Attack", "impact": 0.3, "end": 1 },
-      "summon": { "clip": "Sword_Attack", "impact": 0.15, "end": 0.15 },
-      "shield": { "clip": "Sword_Attack", "impact": 0.15, "end": 0.15 }
+      "slam": {
+        "clip": "Boss_Slam"
+      },
+      "fan": {
+        "clip": "Boss_Fan"
+      },
+      "summon": {
+        "clip": "Boss_Summon"
+      },
+      "shield": {
+        "clip": "Boss_Shield"
+      }
     },
     "name": "Dyrektor Ochrony Kurogane Arms",
     "phases": [

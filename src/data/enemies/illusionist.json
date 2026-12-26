@@ -60,9 +60,9 @@
   "losRequired": true,
   "strafeScale": 0.5,
   "muzzle": {
-    "x": -0.25,
-    "y": 1.44,
-    "z": 1.0
+    "x": -0.12,
+    "y": 1.43,
+    "z": 0.68
   },
   "decoys": {
     "decoyId": "illusionistDecoy",

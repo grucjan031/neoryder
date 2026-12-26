@@ -25,6 +25,14 @@ export type EnemyState =
   | 'stunned'
   | 'dead';
 export interface EnemySnapshot {
+  heading?: number;
+  targetDistanceM?: number;
+  finishedMove?: EnemyMoveState['kind'];
+  aimPitch?: number;
+  burstAgeS?: number;
+  supportActionS?: number;
+  role?: 'suppress' | 'flank' | 'hold';
+  shaken?: boolean;
   position: Vec3;
   yaw: number;
   chimeraMode?: 'stalk' | 'sprint' | 'lost';
@@ -245,6 +253,7 @@ export interface EnemyCarry {
   defendRangeM: number;
 }
 export interface Enemy {
+  orders?: import('./tactics/orders').Orders;
   readonly stats?: Stats;
   perception?: import('./perception').Perception;
   /** Bieżący cel taktyczny (debug i testy symulacji). */

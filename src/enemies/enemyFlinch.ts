@@ -4,56 +4,306 @@ import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 import { tuning } from '../core/tuning';
 
-/** Nakładka widoku. Przywracamy pozę przed mikserem, także dla kości bez ścieżki animacji. */
+import type { Enemy } from './types';
+import { rad, clamp } from './animation/motion';
+
+const stepS = 1 / 120;
+const slots = 120;
+const enum Channel {
+  Pitch,
+  Twist,
+  Roll,
+  HeadPitch,
+  HeadTwist,
+  HeadRoll,
+  Hip,
+  Left,
+  Right,
+  Leg,
+  ShiftX,
+  ShiftZ,
+  Shield,
+  Count,
+}
+
+export class FlinchSprings {
+  readonly x = new Float64Array(Channel.Count);
+  private readonly v = new Float64Array(Channel.Count);
+  private readonly delayed = new Float64Array(slots * 3);
+  private cursor = 0;
+  private remainder = 0;
+  age = Infinity;
+  private impulse(index: number, value: number) {
+    this.v[index]! += value;
+  }
+  hit(
+    pitch: number,
+    twist: number,
+    roll: number,
+    amount: number,
+    side: number,
+    leg: boolean,
+    head: boolean,
+    blocked: boolean,
+    pushRoll = roll,
+  ) {
+    const t = tuning.enemies.enemyMotions;
+    const power = Math.max(
+      t.flinchFloor,
+      Math.min(1, amount / tuning.vfx.enemyFlinchReferenceDamage),
+    );
+    const w = Math.PI * 2 * t.flinchHz;
+    const damping = Math.max(0, Math.min(1, t.flinchDamping));
+    const impulse =
+      power *
+      w *
+      Math.exp(
+        damping === 1
+          ? 1
+          : (damping * Math.acos(damping)) / Math.sqrt(1 - damping ** 2),
+      );
+    this.age = 0;
+    if (blocked) {
+      this.impulse(Channel.Shield, impulse * t.shoulderLimitDeg * rad);
+      return;
+    }
+    const strength = impulse / Math.max(1, Math.hypot(pitch, twist, roll));
+    const a =
+      strength * tuning.vfx.enemyFlinchAngleDeg * rad * (leg ? t.legFlinch : 1);
+    this.impulse(Channel.ShiftX, -pushRoll * impulse * t.hipShiftM);
+    this.impulse(Channel.ShiftZ, pitch * impulse * t.hipShiftM);
+    this.impulse(Channel.Pitch, a * pitch);
+    this.impulse(Channel.Twist, a * twist);
+    this.impulse(Channel.Roll, a * roll);
+    this.impulse(Channel.Hip, impulse * t.hipDropM);
+    if (leg) this.impulse(Channel.Leg, -side * impulse * t.hipTiltDeg * rad);
+    else if (side)
+      this.impulse(
+        side > 0 ? Channel.Left : Channel.Right,
+        impulse * t.shoulderLimitDeg * rad,
+      );
+    const slot =
+      (this.cursor + Math.min(slots - 1, Math.round(t.headDelayS / stepS))) %
+      slots;
+    const h = head
+      ? strength * t.headLimitDeg * rad
+      : a * tuning.vfx.enemyFlinchHeadMult;
+    this.delayed[slot * 3]! += h * pitch;
+    this.delayed[slot * 3 + 1]! += h * twist;
+    this.delayed[slot * 3 + 2]! += h * roll;
+  }
+  step(dt: number) {
+    if (this.age === Infinity) return;
+    const t = tuning.enemies.enemyMotions;
+    const w = 2 * Math.PI * t.flinchHz;
+    // Dokładny krok tłumionego oscylatora. Normalizacja impulsu w hit()
+    // daje zadaną amplitudę również przy dyskretnym próbkowaniu.
+    const decay = w * Math.max(0, Math.min(t.flinchDamping, 1));
+    const frequency = Math.sqrt(Math.max(0, w * w - decay * decay));
+    const envelope = Math.exp(-decay * stepS);
+    const c = envelope * Math.cos(frequency * stepS);
+    const s =
+      envelope * (frequency ? Math.sin(frequency * stepS) / frequency : stepS);
+    this.remainder += Math.max(0, dt);
+    while (this.remainder + 1e-10 >= stepS) {
+      this.age += stepS;
+      this.remainder -= stepS;
+      if (this.age + 1e-10 >= t.flinchSettleS) {
+        this.age = Infinity;
+        this.remainder = 0;
+        this.x.fill(0);
+        this.v.fill(0);
+        this.delayed.fill(0);
+        return;
+      }
+      for (let i = 0; i < 3; i++) {
+        const index = this.cursor * 3 + i;
+        this.impulse(Channel.HeadPitch + i, this.delayed[index]!);
+        this.delayed[index] = 0;
+      }
+      this.cursor = (this.cursor + 1) % slots;
+      for (let i = 0; i < Channel.Count; i++) {
+        const x = this.x[i]!,
+          velocity = this.v[i]!;
+        const v = velocity * (c - decay * s) - x * w * w * s;
+        const limit =
+          i < 3
+            ? t.torsoLimitDeg * rad
+            : i < 6
+              ? t.headLimitDeg * rad
+              : i === Channel.Hip
+                ? t.hipDropM
+                : i === Channel.Leg
+                  ? t.hipTiltDeg * rad
+                  : i === Channel.ShiftX || i === Channel.ShiftZ
+                    ? t.hipShiftM
+                    : t.shoulderLimitDeg * rad;
+        const next = x * (c + decay * s) + velocity * s;
+        this.x[i] = clamp(next, limit);
+        this.v[i] = this.x[i] === next ? v : 0;
+      }
+      for (let i = 0; i <= 3; i += 3) {
+        const size = Math.hypot(this.x[i]!, this.x[i + 1]!, this.x[i + 2]!);
+        const limit = (i === 0 ? t.torsoLimitDeg : t.headLimitDeg) * rad;
+        if (size > limit)
+          for (let k = i; k < i + 3; k++) this.x[k]! *= limit / size;
+      }
+    }
+  }
+}
 export class EnemyFlinch {
   private readonly off?: () => void;
-  private readonly applied: { node: Object3D; base: Quaternion }[] = [];
+  readonly springs = new FlinchSprings();
+  private readonly saved = Array.from({ length: 6 }, () => ({
+    node: undefined as Object3D | undefined,
+    base: new Quaternion(),
+  }));
+  private count = 0;
+
+  private weight = 1;
+  private yaw = 0;
   private readonly axis = new Vector3();
   private readonly worldAxis = new Vector3();
   private readonly parentAxis = new Vector3();
   private readonly parentRotation = new Quaternion();
   private readonly rotation = new Quaternion();
-  private elapsed = 0;
-  private dir: Vec3 | null = null;
-  private strength = 0;
+
   headshot = false;
-
-  constructor(id: EntityId, bus?: EventBus) {
-    this.off = bus?.on('damage_dealt', (event) => {
-      if (
-        event.target !== id ||
-        event.killed ||
-        event.amount <= 0 ||
-        event.tags.includes('#status')
-      )
-        return;
-      this.elapsed = 0;
-      this.dir = event.dir;
-      this.strength = Math.min(
-        1,
-        event.amount / tuning.vfx.enemyFlinchReferenceDamage,
-      );
-      this.headshot = event.headshot === true;
+  constructor(
+    id: EntityId,
+    bus?: EventBus,
+    private readonly enemy?: Enemy,
+  ) {
+    if (!bus) return;
+    const block = (amount: number) =>
+      this.springs.hit(0, 0, 0, amount, 1, false, false, true);
+    const unblock = bus.on('melee_blocked', (e) => {
+      if (e.defender === id && enemy?.current.shieldUp) block(e.amount);
     });
+    const unhit = bus.on('damage_dealt', (e) => {
+      if (e.target !== id || e.killed || e.tags.includes('#status')) return;
+      const b = enemy?.current;
+      if (e.blocked && b?.shieldUp) {
+        block(e.blocked);
+        return;
+      }
+      if (e.amount <= 0) return;
+      const yaw = b?.bodyYaw ?? b?.yaw ?? this.yaw;
+      this.setDirection(e.dir, yaw);
+      const body = enemy?.definition.body;
+      const h = e.point && b ? e.point.y - b.position.y : undefined;
+      const lateral =
+        e.point && b
+          ? (e.point.x - b.position.x) * Math.cos(yaw) -
+            (e.point.z - b.position.z) * Math.sin(yaw)
+          : 0;
+      const twist = body ? clamp(lateral / body.radius, 1) : 0;
+      const side = Math.sign(twist);
+      const leg = !!body && h !== undefined && h < body.centerY;
+      this.headshot =
+        !!e.headshot ||
+        (!!body && h !== undefined && h >= body.headY - body.headRadius);
+      this.springs.hit(
+        this.pitch,
+        twist,
+        leg && side ? -side : this.roll,
+        e.amount,
+        side,
+        leg,
+        this.headshot,
+        false,
+        this.roll,
+      );
+    });
+    this.off = () => {
+      unblock();
+      unhit();
+    };
   }
-
-  sample(dt: number, yaw: number): number {
-    if (!this.strength) return 0;
-    const { enemyFlinchDurationS, enemyFlinchDecay } = tuning.vfx;
-    this.elapsed += Math.max(0, dt);
-    const u = this.elapsed / enemyFlinchDurationS;
-    if (!(u < 1)) {
-      this.strength = 0;
-      return 0;
+  sample(dt: number, yaw: number, reduced = false) {
+    this.yaw = yaw;
+    if (this.springs.age === Infinity) return 0;
+    this.springs.step(dt);
+    const t = tuning.enemies.enemyMotions;
+    const state = this.enemy?.current.state;
+    this.weight =
+      state === 'swing'
+        ? t.swingFlinch
+        : state === 'telegraph' || state === 'aim'
+          ? t.telegraphFlinch
+          : 1;
+    if (state === 'aim' || state === 'burst' || state === 'cooldown')
+      this.weight *= Math.max(0, 1 - this.springs.age / t.aimHoldS);
+    const def = this.enemy?.definition;
+    if (def?.boss || def?.id === 'colossus') this.weight *= t.heavyFlinch;
+    if (reduced) this.weight *= t.reducedFlinch;
+    // Wygaszamy odrzut przy kontakcie i wracamy do sprężyny w recovery.
+    if (def && this.enemy) {
+      const time = this.enemy.current.stateTimeS;
+      if (state === 'swing')
+        this.weight *= Math.max(0, 1 - time / def.swingActiveS);
+      if (state === 'recovery')
+        this.weight *= Math.min(1, time / t.reactionFadeS);
     }
-    this.setDirection(this.dir, yaw);
-    const peak = Math.atan2(Math.PI, enemyFlinchDecay) / Math.PI;
+    // Bryły zastępcze i drony mają krótki czas reakcji z poprzedniego widoku.
+    if (this.springs.age >= tuning.vfx.enemyFlinchDurationS) return 0;
+    const x = this.springs.x;
     return (
-      ((this.strength * Math.sin(Math.PI * u)) / Math.sin(Math.PI * peak)) *
-      Math.exp(-enemyFlinchDecay * (u - peak))
+      (this.weight * (x[0]! * this.pitch + x[2]! * this.roll)) /
+      (tuning.vfx.enemyFlinchAngleDeg * rad)
     );
   }
-
+  private readonly shift = new Vector3();
+  get displacement() {
+    const x = this.springs.x;
+    const c = Math.cos(this.yaw),
+      s = Math.sin(this.yaw);
+    const dx = x[Channel.ShiftX]!,
+      dz = x[Channel.ShiftZ]!;
+    return this.shift
+      .set(dx * c + dz * s, 0, dz * c - dx * s)
+      .clampLength(0, tuning.enemies.enemyMotions.hipShiftM)
+      .multiplyScalar(this.weight);
+  }
+  get drop() {
+    return Math.max(0, this.springs.x[Channel.Hip]!) * this.weight;
+  }
+  get tilt() {
+    return this.springs.x[Channel.Leg]! * this.weight;
+  }
+  get active() {
+    return this.springs.age !== Infinity && this.weight > 0;
+  }
+  applyRig(
+    torso: Object3D | undefined,
+    head: Object3D | undefined,
+    left: Object3D | undefined,
+    right: Object3D | undefined,
+  ) {
+    const x = this.springs.x;
+    this.rotate(torso, x[0]!, x[1]!, x[2]!);
+    // Głowa ma własny opóźniony impuls w świecie. Cofnij odziedziczony obrót.
+    if (torso) this.rotate(head, -x[0]!, -x[1]!, -x[2]!);
+    this.rotate(head, x[3]!, x[4]!, x[5]!);
+    this.rotate(
+      left,
+      clamp(
+        x[Channel.Left]! + x[Channel.Shield]!,
+        tuning.enemies.enemyMotions.shoulderLimitDeg * rad,
+      ),
+      0,
+      0,
+    );
+    this.rotate(right, x[Channel.Right]!, 0, 0);
+  }
+  private rotate(node: Object3D | undefined, x: number, y: number, z: number) {
+    const n = Math.hypot(x, y, z);
+    if (!node || !n) return;
+    const c = Math.cos(this.yaw),
+      s = Math.sin(this.yaw);
+    this.worldAxis.set(x * c + z * s, y, z * c - x * s).multiplyScalar(1 / n);
+    this.apply(node, n * this.weight);
+  }
   setDirection(dir: Vec3 | null, yaw: number): void {
     const x = dir?.x ?? 0;
     const z = dir?.z ?? 0;
@@ -78,7 +328,9 @@ export class EnemyFlinch {
 
   apply(node: Object3D | undefined, radians: number): void {
     if (!node || !radians) return;
-    this.applied.push({ node, base: node.quaternion.clone() });
+    const saved = this.saved[this.count++]!;
+    saved.node = node;
+    saved.base.copy(node.quaternion);
     this.parentAxis.copy(this.worldAxis);
     if (node.parent)
       this.parentAxis.applyQuaternion(
@@ -90,8 +342,10 @@ export class EnemyFlinch {
   }
 
   restore(): void {
-    for (const { node, base } of this.applied) node.quaternion.copy(base);
-    this.applied.length = 0;
+    while (this.count) {
+      const { node, base } = this.saved[--this.count]!;
+      node!.quaternion.copy(base);
+    }
   }
 
   dispose(): void {

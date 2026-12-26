@@ -53,6 +53,20 @@
       "y": 1.73,
       "z": 1.52
     },
+    "attackAnimations": {
+      "fan": {
+        "clip": "Rifle_Fan"
+      },
+      "summon": {
+        "clip": "Rifle_Order"
+      },
+      "laser": {
+        "clip": "Rifle_Laser"
+      },
+      "gridHack": {
+        "clip": "Rifle_Hack"
+      }
+    },
     "phases": [
       {
         "hpThreshold": 1,
