@@ -234,7 +234,7 @@
       "lines": [
         {
           "speaker": "szron",
-          "text": "Jeśli jest tak dobra, jak mówią akta, ma na sobie kopię twoich ruchów. Nie dawaj się zamykać pod ścianą."
+          "text": "W magazynie zawsze ktoś siedzi. Idź wzdłuż regałów i nie daj się zamknąć pod ścianą."
         }
       ]
     },
@@ -243,7 +243,7 @@
       "lines": [
         {
           "speaker": "wolan",
-          "text": "Wrzucam na twój czytnik skrypt wygaszania. Przy każdej grupie kapsuł podepnij go do głównej konsoli skrzydła i nie wyrywaj kabli siłą — przy nagłym odcięciu serce dawcy staje w pół minuty."
+          "text": "To oni. Sześć kapsuł, sześć osób. Znajdź konsolę skrzydła i podepnij skrypt, resztę zrobi sam."
         }
       ]
     },
@@ -252,7 +252,7 @@
       "lines": [
         {
           "speaker": "bajt",
-          "text": "Widzę skok obciążenia na sieci zakładu. Jak wpinasz skrypt, ochrona dostaje żółtą lampę na piętrze — masz kilkanaście sekund utrzymania, zanim kapsuły puszczą blokadę."
+          "text": "Drugie skrzydło, taka sama konsola. Tylko że teraz już wiedzą, po co tu jesteś."
         }
       ]
     },
@@ -261,7 +261,7 @@
       "lines": [
         {
           "speaker": "bajt",
-          "text": "Pamiętaj o głównym terminalu w centrum. Jeśli Helixa ma tam bazę odbiorców Akordu, chcę widzieć każdy rachunek z ostatnich dwóch lat."
+          "text": "Główny terminal stoi w hali, tuż obok. Najpierw ostatnie skrzydło, potem rejestry."
         }
       ]
     },
@@ -270,7 +270,7 @@
       "lines": [
         {
           "speaker": "ida",
-          "text": "...Została jeszcze północna sala. Ona już wie. Czuję, jak ciągnie sygnał przez całą halę, szuka mojego starego stanowiska."
+          "text": "Tu leżą ci, których podłączyli najwcześniej. Słyszę ich słabiej niż resztę."
         }
       ]
     },
@@ -366,7 +366,7 @@
       "lines": [
         {
           "speaker": "mira",
-          "text": "Słyszysz ten trzask w eterze? Ich ludzie przy drzwiach stracili czerwone tarcze, kurwa, wreszcie. Wykorzystaj to, zanim zresetują układy!"
+          "text": "Wszystkie trzy skrzydła odłączone. Nosze czekają przy windzie, została tylko ta w hali."
         }
       ]
     },
@@ -375,7 +375,7 @@
       "lines": [
         {
           "speaker": "ida",
-          "text": "Doktor Lind nie zejdzie sama do skrzydeł, dopóki nie wyłączysz pierwszego rzędu. Będzie czekać w sali pośrodku — tam, gdzie stało moje łóżko."
+          "text": "To ta sala. Tam, gdzie ona stoi, było moje łóżko."
         },
         {
           "speaker": "lind",
