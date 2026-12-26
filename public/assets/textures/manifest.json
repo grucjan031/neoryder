@@ -9138,5 +9138,315 @@
     "dominantColor": "#a9baa4",
     "description": "Ściana oranżerii z rycinami",
     "bytes": 27188
+  },
+  {
+    "id": "light_pool",
+    "category": "decals",
+    "path": "decals/light_pool.webp",
+    "width": 256,
+    "height": 256,
+    "dominantColor": "#ffffff",
+    "description": "Plama światła lampy na podłodze",
+    "bytes": 3022
+  },
+  {
+    "id": "run31_mata",
+    "category": "decals",
+    "path": "decals/run31_mata.webp",
+    "width": 1024,
+    "height": 768,
+    "dominantColor": "#32514b",
+    "description": "Mata uziemiająca serwisu",
+    "bytes": 25502
+  },
+  {
+    "id": "run31_czesci",
+    "category": "decals",
+    "path": "decals/run31_czesci.webp",
+    "width": 1280,
+    "height": 896,
+    "dominantColor": "#c9c1ad",
+    "description": "Rozebrany serwer na płachcie",
+    "bytes": 52404
+  },
+  {
+    "id": "run31_obrys",
+    "category": "decals",
+    "path": "decals/run31_obrys.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#d99b2e",
+    "description": "Obrys po wyjętej szafie 212",
+    "bytes": 35756
+  },
+  {
+    "id": "run31_wolty",
+    "category": "decals",
+    "path": "decals/run31_wolty.webp",
+    "width": 1024,
+    "height": 1536,
+    "dominantColor": "#d99b2e",
+    "description": "Kreskowane pole pod bateriami",
+    "bytes": 85872
+  },
+  {
+    "id": "run31_wolty_napis",
+    "category": "decals",
+    "path": "decals/run31_wolty_napis.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#d99b2e",
+    "description": "Ostrzeżenie na podłodze zasilania",
+    "bytes": 31322
+  },
+  {
+    "id": "run31_trasa",
+    "category": "decals",
+    "path": "decals/run31_trasa.webp",
+    "width": 1024,
+    "height": 192,
+    "dominantColor": "#e8dec6",
+    "description": "Pas z grotami do zejść",
+    "bytes": 13552
+  },
+  {
+    "id": "run32_laty",
+    "category": "decals",
+    "path": "decals/run32_laty.webp",
+    "width": 2048,
+    "height": 1024,
+    "dominantColor": "#262931",
+    "description": "Łatany asfalt rampy",
+    "bytes": 48710
+  },
+  {
+    "id": "run32_doki",
+    "category": "decals",
+    "path": "decals/run32_doki.webp",
+    "width": 1024,
+    "height": 2304,
+    "dominantColor": "#d99b2e",
+    "description": "Pola załadunku 1–3, wybiera textureBand",
+    "bytes": 186050
+  },
+  {
+    "id": "run32_piesi",
+    "category": "decals",
+    "path": "decals/run32_piesi.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#e8dec6",
+    "description": "Przejście dla pieszych przez drogę wózków",
+    "bytes": 91412
+  },
+  {
+    "id": "run32_sign_r",
+    "category": "signs",
+    "path": "signs/run32_sign_r.webp",
+    "width": 768,
+    "height": 288,
+    "dominantColor": "#a785ff",
+    "description": "Neon: Seria R",
+    "bytes": 9636
+  },
+  {
+    "id": "run33_dywan",
+    "category": "decals",
+    "path": "decals/run33_dywan.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#38467f",
+    "description": "Okrągły dywan salonowy",
+    "bytes": 88218
+  },
+  {
+    "id": "run33_klasy",
+    "category": "decals",
+    "path": "decals/run33_klasy.webp",
+    "width": 512,
+    "height": 1536,
+    "dominantColor": "#2b3a4e",
+    "description": "Klasy z kredy na macie",
+    "bytes": 20618
+  },
+  {
+    "id": "run33_slady",
+    "category": "decals",
+    "path": "decals/run33_slady.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#5b4a87",
+    "description": "Ślady but i bosa stopa",
+    "bytes": 14436
+  },
+  {
+    "id": "run33_liscie",
+    "category": "decals",
+    "path": "decals/run33_liscie.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#192618",
+    "description": "Rozsypane liście i puch",
+    "bytes": 57420
+  },
+  {
+    "id": "run33_grzadka",
+    "category": "decals",
+    "path": "decals/run33_grzadka.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#4a3a2e",
+    "description": "Grządka w posadzce ogrodu",
+    "bytes": 53452
+  },
+  {
+    "id": "run33_ceil_lamele",
+    "category": "surfaces",
+    "path": "surfaces/run33_ceil_lamele.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#97734a",
+    "description": "Sufit: drewniane lamele",
+    "bytes": 24884
+  },
+  {
+    "id": "run33_ceil_fale",
+    "category": "surfaces",
+    "path": "surfaces/run33_ceil_fale.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2c4b6c",
+    "description": "Sufit: spód wody",
+    "bytes": 18880
+  },
+  {
+    "id": "run33_ceil_kasetony",
+    "category": "surfaces",
+    "path": "surfaces/run33_ceil_kasetony.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a6a08d",
+    "description": "Sufit: kasetony z rozetą",
+    "bytes": 26732
+  },
+  {
+    "id": "run33_ceil_ruszt",
+    "category": "surfaces",
+    "path": "surfaces/run33_ceil_ruszt.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#848b9b",
+    "description": "Sufit: ruszt pracowni",
+    "bytes": 21940
+  },
+  {
+    "id": "run33_marmur",
+    "category": "surfaces",
+    "path": "surfaces/run33_marmur.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#cac4b3",
+    "description": "Marmur rzeźb Prezesa",
+    "bytes": 32976
+  },
+  {
+    "id": "run33_art_laundry",
+    "category": "posters",
+    "path": "posters/run33_art_laundry.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#13131c",
+    "description": "Obraz: pranie na ulicy",
+    "bytes": 114100
+  },
+  {
+    "id": "run33_art_tram",
+    "category": "posters",
+    "path": "posters/run33_art_tram.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#eecc8e",
+    "description": "Obraz: tramwaj w deszczu",
+    "bytes": 123352
+  },
+  {
+    "id": "run33_art_radio",
+    "category": "posters",
+    "path": "posters/run33_art_radio.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#080a1c",
+    "description": "Obraz: rodzina słucha radia",
+    "bytes": 111256
+  },
+  {
+    "id": "run33_art_rain",
+    "category": "posters",
+    "path": "posters/run33_art_rain.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#413e5d",
+    "description": "Obraz: sprzedawca deszczu w słoikach",
+    "bytes": 131918
+  },
+  {
+    "id": "run33_art_smoke",
+    "category": "posters",
+    "path": "posters/run33_art_smoke.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#e8b258",
+    "description": "Obraz: dymy nad miastem",
+    "bytes": 106664
+  },
+  {
+    "id": "run33_art_geese",
+    "category": "posters",
+    "path": "posters/run33_art_geese.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#e8d5b1",
+    "description": "Drzeworyt: płanetnik nad wsią",
+    "bytes": 166188
+  },
+  {
+    "id": "run33_art_well",
+    "category": "posters",
+    "path": "posters/run33_art_well.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#47355e",
+    "description": "Drzeworyt: grająca studnia",
+    "bytes": 144236
+  },
+  {
+    "id": "run33_art_thistle",
+    "category": "posters",
+    "path": "posters/run33_art_thistle.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#f1e3bd",
+    "description": "Tablica botaniczna: ostropest",
+    "bytes": 114432
+  },
+  {
+    "id": "run33_art_plantain",
+    "category": "posters",
+    "path": "posters/run33_art_plantain.webp",
+    "width": 640,
+    "height": 832,
+    "dominantColor": "#f1e2be",
+    "description": "Tablica botaniczna: babka",
+    "bytes": 100770
+  },
+  {
+    "id": "run33_art_strike",
+    "category": "posters",
+    "path": "posters/run33_art_strike.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#ddb579",
+    "description": "Obraz: strajk portowy, o który nie wolno pytać",
+    "bytes": 104998
   }
 ]

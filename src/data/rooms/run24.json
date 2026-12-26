@@ -11418,7 +11418,7 @@
     {
       "material": "metal",
       "position": {
-        "x": -10,
+        "x": -9.996,
         "y": 1,
         "z": -3.2
       },
@@ -16774,7 +16774,7 @@
     {
       "model": "lux_holo_screen_violet",
       "position": {
-        "x": -10,
+        "x": -9.996,
         "y": 0,
         "z": -3.2
       },

@@ -511,6 +511,27 @@ async function compareShots(browser, servers, maps) {
 }
 
 const ids = values.maps ? values.maps.split(',') : values.quick ? QUICK : ALL;
+// Zegar karty: przy lekkiej scenie sterownik go obniża, więc ta sama praca trwa dłużej. Bez niego
+// milisekundy GPU dwóch map nie dają się porównać. Karty bez `nvidia-smi` zostawiają pole puste.
+let clocks = [];
+const smi =
+  values.gpu === 'low'
+    ? null
+    : spawn(
+        'nvidia-smi',
+        [
+          '--query-gpu=clocks.gr',
+          '--format=csv,noheader,nounits',
+          '-lms',
+          '200',
+        ],
+        { stdio: ['ignore', 'pipe', 'ignore'] },
+      );
+smi?.on('error', () => {});
+smi?.stdout.on('data', (data) => {
+  for (const mhz of String(data).split('\n'))
+    if (+mhz) clocks.push(+mhz / 1000);
+});
 const maps = [];
 for (const id of ids) maps.push(await describe(id));
 const servers = [];
@@ -557,7 +578,9 @@ try {
             const session = await open(browser, server.base, map, false);
             const { page, cdp, errors, loadMs } = session;
             context = session.context;
+            clocks = [];
             const views = await measureViews(page, map);
+            const clockGhz = clocks.length ? mean(clocks) : null;
             const cost = (v) => Math.max(v.cpu, v.gpu) + 0.001 * v.calls;
             const reference = rows.find((r) => r.map === map.id);
             const worst = reference
@@ -579,6 +602,7 @@ try {
               build,
               run,
               loadMs,
+              clockGhz,
               views,
               worst,
               worstIndex: views.indexOf(worst),
@@ -596,7 +620,7 @@ try {
             await appendFile(journal, JSON.stringify(row) + '\n');
             const f = (v, d = 2) => (v ?? 0).toFixed(d);
             console.log(
-              `${map.id.padEnd(12)} ${row.build.padEnd(12)} śr. ${f(row.avg.frameMs)} ms (CPU ${f(row.avg.cpu)} GPU ${f(row.avg.gpu)}, ${f(row.avg.calls, 0)} wyw., ${f(row.avg.triangles / 1e6)} mln) | max ${f(worst.frameMs)} ms (CPU ${f(worst.cpu)} GPU ${f(worst.gpu)}, ${f(worst.calls, 0)} wyw.)` +
+              `${map.id.padEnd(12)} ${row.build.padEnd(12)} śr. ${f(row.avg.frameMs)} ms (CPU ${f(row.avg.cpu)} GPU ${f(row.avg.gpu)}${clockGhz ? ` przy ${f(clockGhz)} GHz` : ''}, ${f(row.avg.calls, 0)} wyw., ${f(row.avg.triangles / 1e6)} mln) | max ${f(worst.frameMs)} ms (CPU ${f(worst.cpu)} GPU ${f(worst.gpu)}, ${f(worst.calls, 0)} wyw.)` +
                 (combat
                   ? ` | walka p50 ${f(combat.p50Ms)} p99 ${f(combat.p99Ms)} max ${f(combat.maxMs, 0)}, >16,7: ${combat.over17}, link ${combat.links}, tekstury ${combat.uploads}/${f(combat.uploadMs, 0)} ms, wrogowie ${combat.enemies}`
                   : '') +
@@ -615,6 +639,7 @@ try {
 } finally {
   await browser?.close();
   for (const { child } of servers) child.kill();
+  smi?.kill();
 }
 
 async function cdpProfile(cdp, page, map, view) {
@@ -655,13 +680,13 @@ if (!values.shots) {
           : m;
       };
       table.push(
-        `| ${map.id} | ${server.name} | ${summary((r) => r.avg.frameMs)} | ${summary((r) => r.avg.cpu)} | ${summary((r) => r.avg.gpu)} | ${summary((r) => r.avg.calls, 0)} | ${summary((r) => r.worst.frameMs)} | ${summary((r) => r.worst.cpu)} | ${summary((r) => r.worst.gpu)} | ${summary((r) => r.worst.calls, 0)} | ${summary((r) => r.combat?.p50Ms)} | ${summary((r) => r.combat?.p99Ms)} | ${summary((r) => r.combat?.maxMs, 0)} | ${summary((r) => r.combat?.links, 0)} | ${summary((r) => r.loadMs / 1000, 1)} |`,
+        `| ${map.id} | ${server.name} | ${summary((r) => r.avg.frameMs)} | ${summary((r) => r.avg.cpu)} | ${summary((r) => r.avg.gpu)} | ${summary((r) => r.clockGhz)} | ${summary((r) => r.avg.calls, 0)} | ${summary((r) => r.worst.frameMs)} | ${summary((r) => r.worst.cpu)} | ${summary((r) => r.worst.gpu)} | ${summary((r) => r.worst.calls, 0)} | ${summary((r) => r.combat?.p50Ms)} | ${summary((r) => r.combat?.p99Ms)} | ${summary((r) => r.combat?.maxMs, 0)} | ${summary((r) => r.combat?.links, 0)} | ${summary((r) => r.loadMs / 1000, 1)} |`,
       );
     }
   const dir = resolve(ROOT, values.out);
   await mkdir(dir, { recursive: true });
   const header =
-    '| Mapa | Build | Klatka śr. ms | CPU śr. | GPU śr. | Wywołania śr. | Klatka max ms | CPU max | GPU max | Wywołania max | Walka p50 | p99 | max | Kompilacje | Start s |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n';
+    '| Mapa | Build | Klatka śr. ms | CPU śr. | GPU śr. | Zegar GPU, GHz | Wywołania śr. | Klatka max ms | CPU max | GPU max | Wywołania max | Walka p50 | p99 | max | Kompilacje | Start s |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n';
   await writeFile(join(dir, `${name}.md`), header + table.join('\n') + '\n');
   await writeFile(join(dir, `${name}.json`), JSON.stringify(rows, null, 1));
   console.log('\n' + header + table.join('\n'));

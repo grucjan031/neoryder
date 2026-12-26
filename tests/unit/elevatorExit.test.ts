@@ -66,11 +66,13 @@ it.each(['run4', 'run7', 'run9'])(
         const yaw =
           (Math.atan2(-(out.x - p.x), -(out.z - p.z)) * 180) / Math.PI;
         scene.teleportPlayer({ x: p.x, y, z: p.z }, yaw);
-        for (let i = 0; i < 80; i++)
+        const left = () => Math.hypot(at().x - out.x, at().z - out.z);
+        for (let i = 0; i < 80 && left() > 0.6; i++)
           scene.step(SIM_DT, snapshot('moveForward'));
         const q = at();
         console.log('wyjście', stop, JSON.stringify(q), JSON.stringify(out));
-        expect(Math.hypot(q.x - out.x, q.z - out.z)).toBeLessThan(2.5);
+        // Na szwie progu kontroler Rapiera potrafi stanąć w miejscu (`moveGuard.ts`).
+        expect(left()).toBeLessThan(0.6);
         expect(q.y - tuning.player.capsuleHeight / 2).toBeCloseTo(y, 1);
         // Powrót do kabiny przed kolejną jazdą.
         cabin.request(stop);

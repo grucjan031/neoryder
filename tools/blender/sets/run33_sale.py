@@ -345,7 +345,7 @@ def run33_lemon(r):
 def dais(r, rad, steps=2, mat=PORC, h=.17):
     for i in range(steps):
         drum(r, "podest", 0, 0, i*h, (i+1)*h, rad-i*.32, mat, 32)
-        halo(r, 0, (i+1)*h-.015, 0, rad-i*.32, BRASS, .018, 32)
+        halo(r, 0, (i+1)*h-.011, 0, rad-i*.32, BRASS, .018, 32)
     return steps*h
 
 
@@ -369,10 +369,10 @@ def run33_throne(r):
     rod(r, "przycisk", (0, y+1.17, -.42), (0, y+1.2, -.42), .05, BRASS, 12)
     # Oparcie tronu z promieniami.
     box(r, "oparcie", 0, y+1.35, -.66, 1.3, 2.5, .1, WALNUT, .02)
-    box(r, "obicie", 0, y+1.75, -.6, 1.02, 1.5, .04, PLUM, .01)
+    box(r, "obicie", 0, y+1.75, -.597, 1.02, 1.5, .046, PLUM, .01)
     for i in range(5):
         for j in range(3):
-            ball(r, "guzik", -.4+i*.2+(.1 if j % 2 else 0)*(i < 4), y+1.3+j*.42, -.575, .022, BRASS, 7, 4)
+            ball(r, "guzik", -.4+i*.2+(.1 if j % 2 else 0)*(i < 4), y+1.3+j*.42, -.572, .022, BRASS, 7, 4)
     for i in range(9):
         a = radians(20+17.5*i)
         beam(r, "promien", (.25*cos(a), y+2.62+.25*sin(a), -.66), (.95*cos(a), y+2.62+.95*sin(a)*.72, -.66), .07, .04, BRASS)
@@ -486,7 +486,7 @@ def run33_altar(r):
         chunk(r, "stos", (rng.uniform(-1.1, -.55), y+.04+.03*(i % 4), .5+rng.random()*.6), (.26, .05, .1), (0, rng.uniform(0, 180), rng.uniform(-10, 10)), mats[i % 8])
 
 
-def figure(r, x, z, yaw, mat=PORC, arm=0, s=1.0, sit=True):
+def figure(r, x, z, yaw, mat=MARBLE, arm=0, s=1.0, sit=True):
     """Gipsowy manekin bez twarzy; siedzi na wysokości 0,45 m."""
     before = set(r.children)
     y = .5
@@ -1021,7 +1021,7 @@ def run33_glasshouse(r):
     # Szklany dach ogrodu 14,6 × 15,6 m, kalenica wzdłuż Z; y = 0 to wieniec, kalenica y = 2,3.
     W, L, H = 7.3, 7.8, 2.3
     for x in SIDES:
-        box(r, "wieniec", x*(W-.1), .1, 0, .2, .22, 2*L, NIGHT)
+        box(r, "wieniec", x*(W-.105), .1, 0, .21, .22, 2*L, NIGHT)
     for z in SIDES:
         box(r, "wieniec", 0, .1, z*(L-.1), 2*W, .22, .2, NIGHT)
     for i in range(7):
