@@ -114,27 +114,27 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | I balans                | zrobione, scalone (tabele w `docs/systems/combatBalance.md`), bramka F2 zaliczona; w toku na gałęzi `balans`: zakleszczenie na run32, ukryty wróg roju na run21, Migacz poza zasięgiem na run2. Do oceny ręczną grą: rozjazd ścieżek (Strzelec u bota najsłabszy) i Rezonans na poziomach 20–30 |
 | H run33                 | zrobione, scalone: Muzeum Dobrej Pamięci; do puli dopiero w etapie 4                                                                                                                                                                                                                            |
 | K kryjówka 9/10         | zrobione, scalone (`20bbcd5d`): cel E, ustępujący przechodnie, zapełnione podłogi, światło, wycinanie wnętrz, kolizje po obrysie, panel Seweryna                                                                                                                                                |
-| L poprawki z uwag       | zrobione, scalone 26 XII (mapy, misje, perki, efekty, straż ruchu kapsuły); czeka raport końcowy                                                                                                                                                                                                |
+| L poprawki z uwag       | zrobione, scalone 26 XII (mapy, misje, perki, efekty, straż ruchu kapsuły)                                                                                                                                                                                                                      |
 | etap 4                  | pula run1–run33 w obu sektorach zrobiona (elita bez run12/13/15/21; bot przeszedł 24 z 27 runów na run31–33); czeka: pełne testy z e2e, przegląd całości                                                                                                                                        |
 | M przegląd całości      | w toku, gałąź `odbior`, worktree `neoryder-run28`: przejście całej gry od menu do bossa, pełne e2e, poprawki                                                                                                                                                                                    |
+| N oprawa misji          | w toku, gałąź `misje-oprawa`, worktree `neoryder-run29`: najuboższe misje (na pewno M04, M08, M10) do poziomu map runu, bez zmian rozgrywki                                                                                                                                                     |
 
 ## Uwagi do etapu I i 4
 
-- Balans (I): zwykli piesi wrogowie miewają długie postoje (Strzelec 58 s na run29, 37 s na run13); jezdne wieżyczki nie doganiają gracza na arenaRailYard.
-- Misje: w m15 (46%) i m04 (44%) część wrogów nadal pojawia się w kadrze, trzeba dodać zasłonięte punkty w danych misji.
-- m07: postać drużyny blisko kamery bywa na zrzutach cała biała, sprawdzić materiał i światło.
-- `tests/e2e/hub.spec.ts:39` jest na granicy limitu 2 minut.
-- Wilk na 3. poziomie lądujący tuż przy graczu na moment zasłania ekran fioletem.
-- Obrazki z ComfyUI (37) można podmienić na wersje Codexa po resecie jego limitu.
-- Perki: liczniki Kataklizmu, Awatara i Arsenału giną po odświeżeniu strony; przy komplecie perków i spelli na ekranie jest gęsto.
-- Obrazki do wymiany w pierwszej kolejności: `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
-- Po użyciu klawisza płótno gry dostaje żółtą obwódkę fokusu (`soundCaptions.css`), sprawdzić w zwykłej grze.
-- run25 i boss6: dwie powierzchnie w jednej płaszczyźnie migoczą losowo po wczytaniu, rozsunąć w danych map.
-- Misje M01, M07 i M14 nic nie zyskały na optymalizacji (4–5 ms przy ok. 300 wywołaniach), sprawdzić, co obciąża kartę.
-- run31: gołe połacie podłogi w Serwisie i Zasilaniu, dalsze kąty hali i piwnic ciemne.
-- Zrzuty map: po teleportacji światła potrzebują kilku sekund, `mapTour.mjs` uruchamiać z `--wait 5000`, inaczej alejki wychodzą za ciemne.
-- `arenaPerf` puszczać osobno od reszty testów.
-- run32: goły asfalt na placu przed rampą, ściany w trawialni i linii R bliskie prześwietlenia, powtarzalne moduły ścian, wieżyczka raz utknęła u szczytu zachodnich schodów hali.
+Załatwione w L (26 XII): wypadanie z mapy, dziury w granicach M04/M08/M10/M20, migotanie, run31–33, wejścia wrogów w M04 i M15, stroje w M07, zasłanianie ekranu efektami, liczniki perków, fokus płótna, podział `hub.spec.ts`.
+
+Otwarte:
+
+- Migotanie resztkowe: `fus_junction_box` (M17), `gol_alcove` (boss3), panele M03, drobne kreski na kracie w M11.
+- Generatory M03, M10 i M20 nie odtwarzają dokładnie swoich plików poziomów (rozjazd sprzed zlecenia).
+- `map:qa` ostrzega o pustych połaciach podłogi w run9 i run14 oraz o starszych drobiazgach w run20, run24, run25 i boss6; błędów nie ma.
+- Obrazki z ComfyUI (37) podmienić na wersje Codexa po resecie jego limitu; najpierw `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
+- Misje wyglądają ubożej od map runu (gładkie ściany, mało detalu), najwyraźniej M04, M08 i M10.
+- Do oceny ręczną grą: rozjazd ścieżek (Strzelec), Rezonans na poziomach 20–30, dźwięki.
+
+Praktyczne:
+
+- Zrzuty map: `mapTour.mjs` uruchamiać z `--wait 5000`, bo światła po teleportacji potrzebują kilku sekund.
+- `arenaPerf` puszczać osobno; przy obciążonym komputerze `arenaContainerPort` bywa minimalnie ponad progiem 2 ms.
 - Dysk C: bywa prawie pełny; buildy i zrzuty robocze zapisywać na D: i usuwać po pomiarze.
-- run33: otwarte podłogi w Życiu codziennym i Ogrodzie, podobne sufity parteru, ciemny koniec magazynu, linki balustrad zlewające się z daleka w czarny pas, powtarzające się plansze.
-- Gracz stojący dokładnie na przekątnej dużej kwadratowej płyty podłogi może wypaść z mapy (szczegóły w `docs/systems/rooms.md`): sprawdzić wszystkie mapy i misje.
+- Po dużym scaleniu sprawdzić, czy graf objął nowe pliki: hook ma limit 600 s.
