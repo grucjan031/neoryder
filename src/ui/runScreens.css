@@ -893,8 +893,26 @@
   font: 600 var(--fs-12) / 1.2 var(--font-display);
   letter-spacing: 0.14em;
 }
+.run-inventory__item[data-gear-rarity='1'] {
+  --rarity: var(--c-rarity-common);
+}
+.run-inventory__item[data-gear-rarity='2'] {
+  --rarity: var(--c-rarity-rare);
+}
+.run-inventory__item[data-gear-rarity='3'] {
+  --rarity: var(--c-rarity-epic);
+}
+.run-inventory__item[data-gear-rarity='4'] {
+  --rarity: var(--c-rarity-legendary);
+}
+.run-inventory__item[data-gear-rarity='5'] {
+  --rarity: var(--c-warm);
+}
 .run-inventory__item--power {
   --rarity: #ff7ae6;
+}
+.run-inventory__item--power,
+.run-inventory__item--gear {
   display: grid;
   grid-template-columns: 44px 1fr;
   column-gap: var(--sp-3);

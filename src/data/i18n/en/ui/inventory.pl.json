@@ -16,6 +16,7 @@
   "powerLevel": "Level {n}",
   "powerStats": "Costs {cost} energy. Cooldown {cooldown} s.",
   "weapons": "Weapons and modules",
+  "gear": "Gear",
   "noModules": "no modules",
   "blade": "Blade",
   "close": "Return to game",

@@ -600,7 +600,8 @@ nakłada się na nie. Zamykają je ten sam klawisz, Tab, Esc lub przycisk „Wr�
 „Implanty (n)” (nazwa, etykieta rzadkości Zwykły/Rzadki/Epicki/Legendarny, opis;
 pusto: „Brak implantów. Zdobywaj je w nagrodach, sklepach i na odpoczynku.”),
 „Synergie (n)” (aktywne; pusto: „Brak aktywnych synergii.”), „Moce” i „Broń i moduły”
-(ostrze oraz bronie z modułami: `nazwa: opis`, albo „bez modułów”). Opisy mocy i synergii
+(ostrze oraz bronie z modułami: `nazwa: opis`, albo „bez modułów”),
+a gdy gracz ma założone przedmioty, „Przedmioty” (ikona, poziom, premie i działające premie zestawów). Opisy mocy i synergii
 pochodzą z `descriptions.pl.json`. Stopka: „Tab lub Esc: wróć do gry”. Węzeł DOM
 istnieje tylko w czasie otwarcia.
 
