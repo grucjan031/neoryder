@@ -155,19 +155,27 @@ albo przy oknach Kuźni (`visibleFrom`). Resztę robi emisja neonów, map i tabl
 żarówek robią z niego niebo. Światła sal wiszą nisko, żeby nie wypalały plam na stropie. Każda strefa ma swoją barwę: bursztyn przy
 ludziach, błękit przy składzie, fiolet przy placu ćwiczeń, biel na osi. Ściany do 1,72 m mają zieloną lamperię, wyżej cztery murale.
 
-**Płynność** (25 XII, build produkcyjny, 1920×1080, jakość wysoka bez auto-rozdzielczości, RTX 4070, bez vsync, spokojny komputer;
-średnie FPS przed i po, cztery sekundy na punkt). Pierwsza para to nowy zapis, druga to koniec gry z tłumem 218 osób.
+**Płynność** (26 XII, build produkcyjny, 1920×1080, jakość wysoka bez auto-rozdzielczości, RTX 4070, bez vsync; średnie FPS
+przed i po zadaniu K). Na komputerze pracowały równolegle inne zadania, więc liczby bezwzględne są zaniżone: porównywać tylko pary.
+Nowy zapis to jedna runda, obciążenia procesora w niej nie zapisano. Koniec gry (poziom 30, 384 osoby) to runda przy obciążeniu 38–63%.
+Bez wpływu obciążenia zostają wywołania rysowania.
 
-| Punkt              | Nowy zapis: przed / po | Koniec gry: przed / po |
-| ------------------ | ---------------------- | ---------------------- |
-| start w Kuźni      | 86 / 87                | 75 / 75                |
-| brama hali         | 88 / 90                | 88 / 82                |
-| peron 1 na zachód  | 76 / 75                | 65 / 65                |
-| antresola          | 74 / 74                | 65 / 63                |
-| Kuźnia na południe | 129 / 80               | 92 / 71                |
+| Punkt              | Nowy zapis: FPS | Koniec gry: FPS | Wywołania, koniec gry |
+| ------------------ | --------------- | --------------- | --------------------- |
+| start w Kuźni      | 60 → 90         | 40 → 63 (\*)    | 1789 → 1655           |
+| Kuźnia na południe | 76 → 105        | 45 → 48         | 1884 → 1412           |
+| brama hali         | 79 → 91         | —               | 1478 → 1345           |
+| peron 1 na zachód  | 66 → 71         | 44 → 48         | 2431 → 2221           |
+| antresola          | 68 → 78         | —               | 2489 → 2312           |
+| Dolna: brama       | 89 → 85         | —               | 1208 → 1077           |
+| Dolna: taras       | 92 → 90         | —               | 1267 → 1093           |
+| Dolna: aleja       | 103 → 113       | —               | 1093 → 701            |
+| Dolna: obóz        | 84 → 114        | 51 → 81         | 1353 → 682            |
+| Dolna: tył sztabu  | —               | 36 → 71         | 2160 → 1116           |
+| Dolna: szpital     | —               | 71 → 82         | 805 → 257             |
 
-Nowe sale na końcu gry: brama 89, taras 93, aleja 102, obóz 79, sztab z widokiem na całą halę 71, szpital 120, drukarnia 118,
-zbrojownia 123. Kuźnia patrząca na południe płaci za widok na Dolną przez bramę i okna.
+(\*) Pomiar „przed” trafił na większe obciążenie; w rundzie o zbliżonym obciążeniu start na końcu gry miał 33 → 33. Kreska: brak pary
+zmierzonej w porównywalnych warunkach. Najcięższe miejsca to nadal start, peron 1 i antresola na końcu gry.
 
 ## Historia: projekt z XI 2026
 
