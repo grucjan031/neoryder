@@ -88,6 +88,7 @@ import { Footing } from '../world/footing';
 import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
 import { DoorView } from '../render/doorView';
+import { emissionOf } from '../render/bloom';
 import { LevelGateView } from '../render/levelGateView';
 import { ElevatorView } from '../render/elevatorView';
 import { MechanismView } from '../render/mechanismView';
@@ -112,6 +113,7 @@ import {
   batchInstancedTemplate,
   batchStaticGeometry,
   freezeStatic,
+  mergeModelPanes,
   partitionByTriangles,
 } from '../render/staticBatch';
 import { wallTrim } from '../world/wallTrim';
@@ -131,6 +133,7 @@ import {
   Mesh,
   Quaternion,
   Vector3,
+  Material,
 } from 'three';
 import type { BufferGeometry, Object3D, Scene as ThreeScene } from 'three';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
@@ -696,11 +699,23 @@ export class RoomScene implements Scene {
         triangleBudget: ctx.tuning.arena.batchTriangleBudget,
       });
       freezeStatic(this.staticWorld);
-    } else
+    } else {
+      mergeModelPanes(decor, this.geometries);
       batchStaticGeometry(decor, this.geometries, {
         cellSize: this.options.staticCellSize,
         triangleBudget: this.options.staticTriangleBudget,
       });
+      // Długa ulica: ciemne rekwizyty w rozmytym odbiciu tylko zasłaniałyby neony, a to robią już ściany.
+      if (this.options.linearMission)
+        decor.traverse((object) => {
+          if (
+            object instanceof Mesh &&
+            object.material instanceof Material &&
+            !emissionOf(object.material)
+          )
+            object.userData.noMirror = true;
+        });
+    }
     this.dressing = new CityDressing(
       this.root,
       this.layout,
@@ -4743,6 +4758,8 @@ export class RoomScene implements Scene {
     this.world?.free();
     for (const door of this.doors.values()) door.view.dispose();
     this.doors.clear();
+    for (const gate of this.levelGateViews.values()) gate.dispose();
+    this.levelGateViews.clear();
     for (const g of this.geometries) g.dispose();
     this.geometries.clear();
   }

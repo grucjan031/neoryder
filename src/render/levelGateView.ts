@@ -1,7 +1,8 @@
 import { Box3, Group, Vector3 } from 'three';
-import type { Object3D } from 'three';
+import type { BufferGeometry, Object3D } from 'three';
 import type { LevelGateLook } from '../world/levelSchema';
 import { cloneCityModel } from './cityModels';
+import { batchStaticGeometry } from './staticBatch';
 
 /**
  * Wygląd bramy misji: modele zamiast jednolitej płyty. Sama zapora (kolizja) otwiera się od razu,
@@ -13,7 +14,9 @@ export class LevelGateView {
   private amount = 0;
   private target = 0;
   private settled = false;
-  private readonly leaves: { object: Object3D; top: number; y: number }[] = [];
+  /** Skrzydła o wspólnej górnej krawędzi zwijają się razem, więc są jedną siatką na materiał. */
+  private readonly leaves = new Map<number, { holder: Group; top: number }>();
+  private readonly geometries = new Set<BufferGeometry>();
   private travel = 0;
 
   constructor(
@@ -25,22 +28,40 @@ export class LevelGateView {
 
   async load(): Promise<boolean> {
     const models = await Promise.all(
-      this.look.models.map(async (def) => {
-        const object = await cloneCityModel(def.model);
-        if (!object) return false;
-        object.position.copy(def.position);
-        object.rotation.y = def.yaw ?? 0;
-        object.scale.setScalar(def.scale ?? 1);
-        this.root.add(object);
-        const box = new Box3().setFromObject(object);
-        this.leaves.push({ object, top: box.max.y, y: def.position.y });
-        return true;
-      }),
+      this.look.models.map((def) => cloneCityModel(def.model)),
     );
+    models.forEach((object, i) => {
+      if (!object) return;
+      const def = this.look.models[i]!;
+      object.position.copy(def.position);
+      object.rotation.y = def.yaw ?? 0;
+      object.scale.setScalar(def.scale ?? 1);
+      this.leafFor(object).add(object);
+    });
+    for (const { holder } of this.leaves.values())
+      batchStaticGeometry(holder, this.geometries);
     const size = new Box3().setFromObject(this.root).getSize(new Vector3());
     this.travel = this.look.travelM ?? size.y + 0.1;
     this.apply();
     return models.some(Boolean);
+  }
+
+  private leafFor(object: Object3D): Group {
+    const top =
+      this.look.open === 'roll' ? new Box3().setFromObject(object).max.y : 0;
+    const key = Math.round(top * 100);
+    let leaf = this.leaves.get(key);
+    if (!leaf) {
+      leaf = { holder: new Group(), top };
+      this.leaves.set(key, leaf);
+      this.root.add(leaf.holder);
+    }
+    return leaf.holder;
+  }
+
+  dispose(): void {
+    for (const geometry of this.geometries) geometry.dispose();
+    this.geometries.clear();
   }
 
   /** Pierwsze ustawienie jest natychmiastowe (wznowienie z punktu kontrolnego). */
@@ -69,10 +90,10 @@ export class LevelGateView {
     const { open, axis } = this.look;
     if (open === 'roll') {
       // Pancerz nawija się pod nadproże: dół idzie w górę, góra zostaje.
-      for (const { object, top, y } of this.leaves) {
-        const rest = 1 - 0.97 * t;
-        object.scale.y = object.scale.x * rest;
-        object.position.y = top - (top - y) * rest;
+      const rest = 1 - 0.97 * t;
+      for (const { holder, top } of this.leaves.values()) {
+        holder.scale.y = rest;
+        holder.position.y = top * (1 - rest);
       }
       return;
     }

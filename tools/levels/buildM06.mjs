@@ -1,7 +1,7 @@
 // Generator poziomu M06 (wzorzec: tools/levels/buildM01.mjs). Uruchamiać z katalogu repo.
 // Domyślnie zapisuje sam poziom; `--data` dopisuje fale i misję.
 import { writeFileSync, readFileSync } from 'node:fs';
-import { boundsOf, dresser, LEVEL_ONLY } from './_dress.mjs';
+import { boundsOf, dresser, LEVEL_ONLY, groundDecals } from './_dress.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'concrete', model) => ({
@@ -90,7 +90,7 @@ const cases = ({ x, y, z, sx, sz, put: place }) => {
   const alongX = sx >= sz;
   for (const s of [-0.75, 0.75])
     place(
-      'wh_weapon_case_stack',
+      'run32_rejects',
       x + (alongX ? s : 0),
       y,
       z + (alongX ? 0 : s),
@@ -363,7 +363,7 @@ const TILE = {
 };
 const lockers = roller('run32_lockers');
 const chill = [
-  bay('run8_wall_coolant', { proud: 0.12 }),
+  bay('run32_wall_dirty_pipes'),
   bay('run32_wall_dirty_vent'),
   roller('trm_shutter', 0.72),
   bay('run32_wall_dirty_pipes', { proud: 0.1 }),
@@ -1077,7 +1077,7 @@ D.wall({
   to: 8,
   bays: [
     bay('run24_wall_slat'),
-    bay('run4_wall_library', { proud: 0.1 }),
+    bay('run32_wall_dirty_pipes'),
     bay('run24_wall_slat'),
   ],
 });
@@ -1085,16 +1085,9 @@ box(213.25, 3, -8.25, 1.5, 6, 0.5, NAVY);
 box(223, 3, -8.25, 10, 6, 0.5, NAVY);
 box(216, 5, -8.25, 4, 2, 0.5, NAVY);
 D.frame({ face: -8, into: 1 }).slab(212.5, 228, 4.1, 4.2, 0.05, 0, 'neon_blue');
-for (const [i, x] of [219, 221.5, 224, 226.5].entries()) {
+for (const x of [219, 221.5, 224, 226.5]) {
   hull(x, 1.2, 7.4, 1.4, 2.4, 0.9);
-  put(
-    ['run31_rack_memory', 'vlt_server', 'run31_rack_disk', 'vlt_server'][i],
-    x,
-    0,
-    7.4,
-    Math.PI,
-    0.92,
-  );
+  put('vlt_server', x, 0, 7.4, Math.PI, 0.92);
 }
 hull(226.6, 0.45, -1, 1.4, 0.9, 3.2);
 put('res_colonel_desk', 226.6, 0, -1, -HALF_PI);
@@ -1356,6 +1349,7 @@ level.checkpoints.push({
   zone: boxZone(200, 0, 56, 36),
   after: objective('brandt'),
 });
+groundDecals(level);
 writeFileSync(
   'src/data/levels/m06-odlewnia.json',
   JSON.stringify(level, null, 2) + '\n',

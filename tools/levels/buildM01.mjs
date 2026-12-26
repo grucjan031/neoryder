@@ -1,7 +1,13 @@
 // Generator poziomu M01; uruchamiać z katalogu repo.
 // Domyślnie zapisuje sam poziom; `--data` dopisuje fale.
 import { writeFileSync, readFileSync } from 'node:fs';
-import { boundsOf, dresser, LEVEL_ONLY, pile } from './_dress.mjs';
+import {
+  boundsOf,
+  dresser,
+  LEVEL_ONLY,
+  pile,
+  groundDecals,
+} from './_dress.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'concrete', model) => ({
@@ -116,7 +122,7 @@ const definitions = [
       bay('run32_wall_dirty_pipes', { proud: 0.1 }),
       DOOR,
       ROLLER,
-      bay('run32_wall_dirty_shelf', { proud: 0.1 }),
+      bay('run32_wall_dirty_vent'),
     ],
   },
   {
@@ -145,7 +151,7 @@ const definitions = [
     pier: 'kz_clinic_tile',
     upper: 'kz_clinic_tile',
     bays: [
-      bay('run8_wall_coolant', { proud: 0.12 }),
+      bay('run32_wall_dirty_pipes'),
       GRILLE,
       bay('run32_wall_dirty_vent'),
       DOOR,
@@ -195,7 +201,7 @@ const definitions = [
     bays: [
       flat('mall_entrance_doors', 1, 'facade'),
       flat('mall_shutter_grille', 1, 'facade'),
-      bay('run8_wall_tiles', { proud: 0.1 }),
+      bay('run32_wall_dirty_vent'),
     ],
   },
   {
@@ -209,7 +215,7 @@ const definitions = [
     bays: [
       bay('kz_pipe_manifold', { proud: 0.1 }),
       GRILLE,
-      bay('run8_wall_coolant', { proud: 0.12 }),
+      bay('run32_wall_dirty_pipes'),
       bay('run32_ext_pipes'),
     ],
   },
@@ -606,11 +612,7 @@ covered(
   2.5,
   1.6,
   2,
-  pile(
-    ['city_dumpster', 0, 0.3, 0, 0, 1.22],
-    ['city_trash_bags', -0.6, -0.55],
-    ['city_trash_bags', 0.6, -0.5, 1],
-  ),
+  pile(['city_dumpster', 0, 0.3, 0, 0, 1.22], ['city_trash_bags', 0, -0.55]),
 );
 covered(
   207,
@@ -644,8 +646,8 @@ covered(
   1.3,
   2,
   pile(
-    ['trm_pallet_wrapped', -0.5, 0, HALF_PI, 0, 0.94],
-    ['trm_pallet_wrapped_b', 0.5, 0, HALF_PI, 0, 0.94],
+    ['bw_targ_crate_stack', -0.5, 0, HALF_PI, 0, 0.94],
+    ['kz_barrels', 0.5, 0, HALF_PI, 0, 0.94],
   ),
 );
 /** Dwa kontenery w szeregu, między nimi agregat pod plandeką. */
@@ -684,11 +686,7 @@ covered(
   2.5,
   1.6,
   2,
-  pile(
-    ['city_dumpster', 0, 0.3, 0, 0, 1.22],
-    ['city_trash_bags', -0.6, -0.55],
-    ['city_trash_bags', 0.6, -0.5, 1],
-  ),
+  pile(['city_dumpster', 0, 0.3, 0, 0, 1.22], ['city_trash_bags', 0, -0.55]),
 );
 covered(305, 0.65, -4.5, 4, 1.3, 1.3, pile(['city_highway_barrier', 0, 0]));
 // „Transformator” z radia: zasłania właz przy wschodnim murze.
@@ -724,7 +722,7 @@ row(6, -1, [
 ]);
 row(6, 1, [
   ['city_dumpster', 9.6, { scale: 0.8 }],
-  ['trm_pallet_wrapped', 19.6],
+  ['bw_targ_crate_stack', 19.6],
 ]);
 D.frame({ face: 6, into: -1 }).poster(
   'met_iskra_metro_jest_nasze',
@@ -752,7 +750,7 @@ for (const [x, z] of [
 stand('bw_targ_neon_totem', 90, 9.6, Math.PI, { height: 6 });
 row(11, -1, [
   ['bw_targ_wok_station', 51],
-  ['city_trash_bags', 65],
+  ['kz_barrels', 65],
   ['bw_targ_noodle_cart', 69.6],
   ['city_vending', 80],
   ['bw_targ_shrine', 85],
@@ -783,8 +781,8 @@ for (const x of [98, 109, 120, 131])
   light(x, 2.6, x % 2 ? -3.6 : 3.6, BLUE, 12, 10);
 // Podwórze: maszty radiowe, anteny i warsztat nadajników.
 stand('city_antenna', 146, -11.4);
-stand('dol_transmitter', 158.4, -11.9);
-stand('dol_transmitter', 172, 12, Math.PI);
+stand('met_radio_rack', 158.4, -11.9);
+stand('met_radio_rack', 172, 12, Math.PI);
 stand('city_satellite_cluster', 144.4, 11.4);
 stand('kz_dish', 178, -11.6, 0.5);
 row(13, -1, [
@@ -793,7 +791,7 @@ row(13, -1, [
 ]);
 row(13, 1, [
   ['kz_forge_bench', 151],
-  ['trm_pallet_wrapped_b', 162],
+  ['kz_barrels', 162],
   ['met_radio_rack', 176.6, { scale: 0.9 }],
 ]);
 for (const x of [150, 162, 174])
@@ -801,7 +799,7 @@ for (const x of [150, 162, 174])
 // Zaplecze: rusztowania, zbrojenie i prefabrykaty.
 row(7, -1, [['build_rebar_bundle', 201, { scale: 0.65, gap: 0.1 }]]);
 stand('build_pipe_stack', 213, 5.9, 0, { scale: 0.6 });
-stand('trm_pallet_wrapped', 197, 6.2);
+stand('bw_targ_crate_stack', 197, 6.2);
 for (const [x, z] of [
   [186.8, -5.6],
   [186.8, 5.6],
@@ -869,7 +867,7 @@ row(6, -1, [
 ]);
 row(6, 1, [
   ['kz_barrels', 293],
-  ['city_trash_bags', 310],
+  ['kz_barrels', 310],
   ['met_sandbag_wall', 303.4],
 ]);
 stand('city_street_lamp', 316.6, -5.2);
@@ -1150,6 +1148,7 @@ for (const [id, x, after] of [
     zone: zone(x, 6),
     ...(after ? { after } : {}),
   });
+groundDecals(level);
 writeFileSync(
   'src/data/levels/m01-maszty.json',
   JSON.stringify(level, null, 2) + '\n',

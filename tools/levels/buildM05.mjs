@@ -2,7 +2,7 @@
 // Domyślnie zapisuje sam poziom; `--data` dopisuje fale.
 import { writeFileSync } from 'node:fs';
 import { envelope } from './_envelope.mjs';
-import { boundsOf, dresser, LEVEL_ONLY } from './_dress.mjs';
+import { boundsOf, dresser, LEVEL_ONLY, groundDecals } from './_dress.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'metal', extra = {}) => ({
@@ -1044,6 +1044,7 @@ level.blocks.push(
     { from: -1, to: 14 },
   ),
 );
+groundDecals(level);
 writeFileSync(
   'src/data/levels/m05-adiutant.json',
   JSON.stringify(level, null, 2) + '\n',

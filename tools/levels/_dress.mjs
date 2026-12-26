@@ -39,6 +39,11 @@ export function boundsOf(model) {
   return m;
 }
 
+/** Naklejki misji leżą na podłogach i pełnych ścianach, więc renderer może je scalić między płaszczyznami. */
+export const groundDecals = (level) => {
+  for (const decal of level.decals) decal.grounded = true;
+};
+
 export function dresser(level) {
   const seen = new Map();
   /** Kolejny element listy; każda lista ma własny licznik, więc układ jest powtarzalny. */

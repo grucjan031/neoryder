@@ -2870,12 +2870,12 @@
       "position": {
         "x": 41.757,
         "y": 1.06,
-        "z": 11.28
+        "z": 11.273
       },
       "size": {
         "x": 2.26,
         "y": 2.12,
-        "z": 1.24
+        "z": 1.255
       },
       "material": "metal"
     },
@@ -3117,12 +3117,12 @@
       "position": {
         "x": 64.648,
         "y": 1.06,
-        "z": 11.28
+        "z": 11.273
       },
       "size": {
         "x": 2.26,
         "y": 2.12,
-        "z": 1.24
+        "z": 1.255
       },
       "material": "metal"
     },
@@ -3377,12 +3377,12 @@
       "position": {
         "x": 88.166,
         "y": 1.06,
-        "z": 11.28
+        "z": 11.273
       },
       "size": {
         "x": 2.26,
         "y": 2.12,
-        "z": 1.24
+        "z": 1.255
       },
       "material": "metal"
     },
@@ -3676,12 +3676,12 @@
       "position": {
         "x": 111.579,
         "y": 1.06,
-        "z": -13.28
+        "z": -13.272
       },
       "size": {
         "x": 2.26,
         "y": 2.12,
-        "z": 1.24
+        "z": 1.255
       },
       "material": "metal"
     },
@@ -3871,12 +3871,12 @@
       "position": {
         "x": 128.448,
         "y": 1.06,
-        "z": -13.28
+        "z": -13.272
       },
       "size": {
         "x": 2.26,
         "y": 2.12,
-        "z": 1.24
+        "z": 1.255
       },
       "material": "metal"
     },
@@ -4079,12 +4079,12 @@
       "position": {
         "x": 145.861,
         "y": 1.06,
-        "z": -13.28
+        "z": -13.272
       },
       "size": {
         "x": 2.26,
         "y": 2.12,
-        "z": 1.24
+        "z": 1.255
       },
       "material": "metal"
     },
@@ -10060,13 +10060,13 @@
     {
       "position": {
         "x": 16.4,
-        "y": 0.528,
-        "z": 6.55
+        "y": 0.525,
+        "z": 6.545
       },
       "size": {
-        "x": 2.102,
-        "y": 1.056,
-        "z": 0.84
+        "x": 2,
+        "y": 1.05,
+        "z": 0.85
       },
       "material": "metal",
       "visible": false,
@@ -10208,13 +10208,13 @@
     {
       "position": {
         "x": 58.1,
-        "y": 0.515,
-        "z": -9.542
+        "y": 0.525,
+        "z": -9.538
       },
       "size": {
-        "x": 1.247,
-        "y": 1.029,
-        "z": 0.855
+        "x": 1.197,
+        "y": 1.05,
+        "z": 0.863
       },
       "material": "metal",
       "visible": false,
@@ -10253,13 +10253,13 @@
     {
       "position": {
         "x": 53.8,
-        "y": 0.515,
-        "z": 9.543
+        "y": 0.525,
+        "z": 9.539
       },
       "size": {
-        "x": 1.247,
-        "y": 1.029,
-        "z": 0.855
+        "x": 1.197,
+        "y": 1.05,
+        "z": 0.863
       },
       "material": "metal",
       "visible": false,
@@ -10283,13 +10283,13 @@
     {
       "position": {
         "x": 72.6,
-        "y": 0.26,
-        "z": 9.69
+        "y": 0.25,
+        "z": 9.57
       },
       "size": {
-        "x": 2,
-        "y": 0.52,
-        "z": 0.56
+        "x": 2.2,
+        "y": 0.5,
+        "z": 0.8
       },
       "material": "metal",
       "visible": false,
@@ -10358,13 +10358,13 @@
     {
       "position": {
         "x": 97,
-        "y": 0.515,
-        "z": -9.542
+        "y": 0.525,
+        "z": -9.538
       },
       "size": {
-        "x": 1.247,
-        "y": 1.029,
-        "z": 0.855
+        "x": 1.197,
+        "y": 1.05,
+        "z": 0.863
       },
       "material": "metal",
       "visible": false,
@@ -10798,13 +10798,13 @@
     {
       "position": {
         "x": 119.6,
-        "y": 0.528,
-        "z": -11.55
+        "y": 0.525,
+        "z": -11.545
       },
       "size": {
-        "x": 2.102,
-        "y": 1.056,
-        "z": 0.84
+        "x": 2,
+        "y": 1.05,
+        "z": 0.85
       },
       "material": "metal",
       "visible": false,
@@ -10813,13 +10813,13 @@
     {
       "position": {
         "x": 104.4,
-        "y": 0.26,
-        "z": -11.69
+        "y": 0.25,
+        "z": -11.57
       },
       "size": {
-        "x": 2,
-        "y": 0.52,
-        "z": 0.56
+        "x": 2.2,
+        "y": 0.5,
+        "z": 0.8
       },
       "material": "metal",
       "visible": false,
@@ -10888,13 +10888,13 @@
     {
       "position": {
         "x": 154.8,
-        "y": 0.26,
-        "z": 11.69
+        "y": 0.25,
+        "z": 11.57
       },
       "size": {
-        "x": 2,
-        "y": 0.52,
-        "z": 0.56
+        "x": 2.2,
+        "y": 0.5,
+        "z": 0.8
       },
       "material": "metal",
       "visible": false,
@@ -10961,13 +10961,13 @@
     {
       "position": {
         "x": 181.6,
-        "y": 1.05,
-        "z": 13.37
+        "y": 0.95,
+        "z": 13.345
       },
       "size": {
-        "x": 2.8,
-        "y": 2.1,
-        "z": 1.2
+        "x": 2.32,
+        "y": 1.9,
+        "z": 1.25
       },
       "material": "metal",
       "visible": false,
@@ -11624,13 +11624,13 @@
     {
       "position": {
         "x": 215.6,
-        "y": 0.528,
-        "z": 9.55
+        "y": 0.525,
+        "z": 9.545
       },
       "size": {
-        "x": 2.102,
-        "y": 1.056,
-        "z": 0.84
+        "x": 2,
+        "y": 1.05,
+        "z": 0.85
       },
       "material": "metal",
       "visible": false,
@@ -13289,11 +13289,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run33_shopshelf",
+      "model": "blm_tech_shelf",
       "position": {
         "x": 11.665,
         "y": 0,
-        "z": 7.97
+        "z": 8.12
       },
       "yaw": 3.142
     },
@@ -13400,11 +13400,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run33_shopshelf",
+      "model": "blm_tech_shelf",
       "position": {
         "x": 33.195,
         "y": 0,
-        "z": 7.97
+        "z": 8.12
       },
       "yaw": 3.142
     },
@@ -14147,13 +14147,14 @@
       "scale": 0.925
     },
     {
-      "model": "run30_lockers",
+      "model": "lab_locker_bank",
       "position": {
         "x": 41.757,
         "y": 0,
-        "z": 10.36
+        "z": 10.353
       },
-      "yaw": 3.142
+      "yaw": 3.142,
+      "scale": 0.9
     },
     {
       "model": "blk_washer",
@@ -14419,13 +14420,14 @@
       "yaw": 3.142
     },
     {
-      "model": "run30_lockers",
+      "model": "lab_locker_bank",
       "position": {
         "x": 64.648,
         "y": 0,
-        "z": 10.36
+        "z": 10.353
       },
-      "yaw": 3.142
+      "yaw": 3.142,
+      "scale": 0.9
     },
     {
       "model": "blk_washer",
@@ -14691,13 +14693,14 @@
       "yaw": 3.142
     },
     {
-      "model": "run30_lockers",
+      "model": "lab_locker_bank",
       "position": {
         "x": 88.166,
         "y": 0,
-        "z": 10.36
+        "z": 10.353
       },
-      "yaw": 3.142
+      "yaw": 3.142,
+      "scale": 0.9
     },
     {
       "model": "blk_washer",
@@ -14869,12 +14872,13 @@
       }
     },
     {
-      "model": "run30_lockers",
+      "model": "lab_locker_bank",
       "position": {
         "x": 111.579,
         "y": 0,
-        "z": -12.36
-      }
+        "z": -12.352
+      },
+      "scale": 0.9
     },
     {
       "model": "kz_home_door",
@@ -14934,12 +14938,13 @@
       }
     },
     {
-      "model": "run30_lockers",
+      "model": "lab_locker_bank",
       "position": {
         "x": 128.448,
         "y": 0,
-        "z": -12.36
-      }
+        "z": -12.352
+      },
+      "scale": 0.9
     },
     {
       "model": "kz_home_door",
@@ -14999,12 +15004,13 @@
       }
     },
     {
-      "model": "run30_lockers",
+      "model": "lab_locker_bank",
       "position": {
         "x": 145.861,
         "y": 0,
-        "z": -12.36
-      }
+        "z": -12.352
+      },
+      "scale": 0.9
     },
     {
       "model": "kz_home_door",
@@ -15102,11 +15108,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run33_shopshelf",
+      "model": "blm_tech_shelf",
       "position": {
         "x": 113.72,
         "y": 0,
-        "z": 12.97
+        "z": 13.12
       },
       "yaw": 3.142
     },
@@ -15194,11 +15200,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run33_shopshelf",
+      "model": "blm_tech_shelf",
       "position": {
         "x": 130.12,
         "y": 0,
-        "z": 12.97
+        "z": 13.12
       },
       "yaw": 3.142
     },
@@ -15286,11 +15292,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run33_shopshelf",
+      "model": "blm_tech_shelf",
       "position": {
         "x": 146.52,
         "y": 0,
-        "z": 12.97
+        "z": 13.12
       },
       "yaw": 3.142
     },
@@ -16424,7 +16430,7 @@
       }
     },
     {
-      "model": "run30_cart",
+      "model": "run32_hamper",
       "position": {
         "x": 77.6,
         "y": 0,
@@ -16448,7 +16454,7 @@
       }
     },
     {
-      "model": "run30_cart",
+      "model": "run32_hamper",
       "position": {
         "x": 137.5,
         "y": 0,
@@ -16472,7 +16478,7 @@
       }
     },
     {
-      "model": "run30_cart",
+      "model": "run32_hamper",
       "position": {
         "x": 197.4,
         "y": 0,
@@ -16514,11 +16520,11 @@
       "yaw": 3.142
     },
     {
-      "model": "kz_clinic_gurney",
+      "model": "bw_treatment_bed",
       "position": {
         "x": 16.4,
         "y": 0,
-        "z": 6.55
+        "z": 6.545
       },
       "yaw": 4.712
     },
@@ -16566,7 +16572,7 @@
       "yaw": 3.142
     },
     {
-      "model": "run30_washer",
+      "model": "run32_washer",
       "position": {
         "x": 46,
         "y": 0,
@@ -16574,7 +16580,7 @@
       }
     },
     {
-      "model": "run30_washer",
+      "model": "run32_washer",
       "position": {
         "x": 50,
         "y": 0,
@@ -16582,7 +16588,7 @@
       }
     },
     {
-      "model": "run30_washer",
+      "model": "run32_washer",
       "position": {
         "x": 54,
         "y": 0,
@@ -16590,11 +16596,11 @@
       }
     },
     {
-      "model": "run30_cart",
+      "model": "run32_hamper",
       "position": {
-        "x": 58.107,
+        "x": 58.062,
         "y": 0,
-        "z": -9.54
+        "z": -9.586
       }
     },
     {
@@ -16616,11 +16622,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run30_cart",
+      "model": "run32_hamper",
       "position": {
-        "x": 53.793,
+        "x": 53.838,
         "y": 0,
-        "z": 9.54
+        "z": 9.586
       },
       "yaw": 3.142
     },
@@ -16634,11 +16640,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run30_bench",
+      "model": "lab_locker_bench",
       "position": {
         "x": 72.6,
         "y": 0,
-        "z": 9.69
+        "z": 9.57
       },
       "yaw": 3.142
     },
@@ -16678,11 +16684,11 @@
       }
     },
     {
-      "model": "run30_cart",
+      "model": "run32_hamper",
       "position": {
-        "x": 97.007,
+        "x": 96.962,
         "y": 0,
-        "z": -9.54
+        "z": -9.586
       }
     },
     {
@@ -17229,20 +17235,20 @@
       "yaw": 4.712
     },
     {
-      "model": "kz_clinic_gurney",
+      "model": "bw_treatment_bed",
       "position": {
         "x": 119.6,
         "y": 0,
-        "z": -11.55
+        "z": -11.545
       },
       "yaw": 1.571
     },
     {
-      "model": "run30_bench",
+      "model": "lab_locker_bench",
       "position": {
         "x": 104.4,
         "y": 0,
-        "z": -11.69
+        "z": -11.57
       }
     },
     {
@@ -17282,11 +17288,11 @@
       "yaw": 0.3
     },
     {
-      "model": "run30_bench",
+      "model": "lab_locker_bench",
       "position": {
         "x": 154.8,
         "y": 0,
-        "z": 11.69
+        "z": 11.57
       },
       "yaw": 3.142
     },
@@ -17307,11 +17313,11 @@
       }
     },
     {
-      "model": "wh_forklift",
+      "model": "run32_pallet",
       "position": {
-        "x": 181.6,
+        "x": 181.61,
         "y": 0,
-        "z": 13.37
+        "z": 13.345
       },
       "yaw": 3.142
     },
@@ -17504,11 +17510,11 @@
       "yaw": 3.142
     },
     {
-      "model": "kz_clinic_gurney",
+      "model": "bw_treatment_bed",
       "position": {
         "x": 215.6,
         "y": 0,
-        "z": 9.55
+        "z": 9.545
       },
       "yaw": 4.712
     },
@@ -18093,7 +18099,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -18110,7 +18117,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -18127,7 +18135,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -18144,7 +18153,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -18161,7 +18171,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -18178,7 +18189,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -18195,7 +18207,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -18212,7 +18225,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -18229,7 +18243,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -18246,7 +18261,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -18263,7 +18279,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -18280,7 +18297,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -18297,7 +18315,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -18314,7 +18333,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_laundry_note",
@@ -18331,7 +18351,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run30_laundry",
@@ -18348,7 +18369,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_ksero",
@@ -18365,7 +18387,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_laundry_note",
@@ -18382,7 +18405,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run30_laundry",
@@ -18399,7 +18423,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_ksero",
@@ -18416,7 +18441,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_laundry_note",
@@ -18433,7 +18459,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run30_laundry",
@@ -18450,7 +18477,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_ksero",
@@ -18467,7 +18495,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_laundry_note",
@@ -18484,7 +18513,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run30_laundry",
@@ -18501,7 +18531,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_ksero",
@@ -18518,7 +18549,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_laundry_note",
@@ -18535,7 +18567,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run30_laundry",
@@ -18552,7 +18585,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_ksero",
@@ -18569,7 +18603,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -18586,7 +18621,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -18603,7 +18639,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -18620,7 +18657,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -18637,7 +18675,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -18654,7 +18693,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -18671,7 +18711,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -18688,7 +18729,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -18705,7 +18747,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -18722,7 +18765,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -18739,7 +18783,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -18756,7 +18801,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -18773,7 +18819,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -18790,7 +18837,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -18807,7 +18855,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -18824,7 +18873,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -18841,7 +18891,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -18858,7 +18909,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -18875,7 +18927,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -18892,7 +18945,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -18909,7 +18963,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -18926,7 +18981,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -18943,7 +18999,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -18959,7 +19016,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -18975,7 +19033,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -18992,7 +19051,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -19009,7 +19069,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19025,7 +19086,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19041,7 +19103,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -19058,7 +19121,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -19075,7 +19139,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19091,7 +19156,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19107,7 +19173,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19123,7 +19190,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -19140,7 +19208,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19157,7 +19226,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19173,7 +19243,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19189,7 +19260,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -19206,7 +19278,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -19223,7 +19296,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19239,7 +19313,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -19255,7 +19330,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -19272,7 +19348,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -19289,7 +19366,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19306,7 +19384,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "bio_hazard_sign",
@@ -19323,7 +19402,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -19340,7 +19420,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -19357,7 +19438,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -19374,7 +19456,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19391,7 +19474,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -19408,7 +19492,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -19425,7 +19510,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -19442,7 +19528,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -19459,7 +19546,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -19476,7 +19564,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -19493,7 +19582,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -19510,7 +19600,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19527,7 +19618,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "med_floor_cross",
@@ -19543,7 +19635,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -19559,7 +19652,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.35,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "run18_mural_medic",
@@ -19576,7 +19670,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19593,7 +19688,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19610,7 +19706,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "bio_hazard_sign",
@@ -19627,7 +19724,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "med_floor_cross",
@@ -19643,7 +19741,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -19659,7 +19758,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.35,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -19676,7 +19776,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -19693,7 +19794,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -19710,7 +19812,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -19727,7 +19830,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -19744,7 +19848,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -19761,7 +19866,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "boss2_banner",
@@ -19778,7 +19884,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_dalejtor",
@@ -19795,7 +19902,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_oslonik",
@@ -19812,7 +19920,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_helixa",
@@ -19829,7 +19938,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -19846,7 +19956,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -19863,7 +19974,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mtr_ad_ramen",
@@ -19880,7 +19992,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "run29_poster_park",
@@ -19897,7 +20010,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "mural_spark",
@@ -19914,7 +20028,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_poster_boots",
@@ -19931,7 +20046,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "med_floor_cross",
@@ -19947,7 +20063,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -19963,7 +20080,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.35,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_quarantine_tape",
@@ -19979,7 +20097,8 @@
       "yaw": 1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_quarantine_tape",
@@ -19995,7 +20114,8 @@
       "yaw": 1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_floor_helix_logo",
@@ -20011,7 +20131,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "lab_biohazard_warning",
@@ -20027,7 +20148,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.85,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -20043,7 +20165,8 @@
       "yaw": 0.4,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "ab_glass_shards",
@@ -20059,7 +20182,8 @@
       "yaw": 0.8,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -20075,7 +20199,8 @@
       "yaw": 0.2,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -20091,7 +20216,8 @@
       "yaw": 0.2,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -20107,7 +20233,8 @@
       "yaw": 0.2,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "mall_wet_footprints",
@@ -20123,7 +20250,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "res_drain_stain",
@@ -20139,7 +20267,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "run33_klasy",
@@ -20155,7 +20284,8 @@
       "yaw": 1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "met_kids_chalk",
@@ -20171,7 +20301,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_quarantine_tape",
@@ -20187,7 +20318,8 @@
       "yaw": 1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_floor_helix_logo",
@@ -20203,7 +20335,8 @@
       "yaw": 3.142,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_plaque_k112",
@@ -20219,7 +20352,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 1,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -20235,7 +20369,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -20251,7 +20386,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -20267,7 +20403,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -20283,7 +20420,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -20299,7 +20437,8 @@
       "yaw": 0.1,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -20315,7 +20454,8 @@
       "yaw": -0.15,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -20331,7 +20471,8 @@
       "yaw": 0.7,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "mtr_ee_cat",
@@ -20348,7 +20489,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "poster_iskra_recruit",
@@ -20365,7 +20507,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -20381,7 +20524,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.6,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "med_floor_wayline",
@@ -20397,7 +20541,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20413,7 +20558,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20429,7 +20575,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20445,7 +20592,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20461,7 +20609,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20477,7 +20626,8 @@
       "yaw": 1,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20493,7 +20643,8 @@
       "yaw": 1,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20509,7 +20660,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20525,7 +20677,8 @@
       "yaw": 4,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20541,7 +20694,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20557,7 +20711,8 @@
       "yaw": 1,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20573,7 +20728,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20589,7 +20745,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20605,7 +20762,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20621,7 +20779,8 @@
       "yaw": 3,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20637,7 +20796,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20653,7 +20813,8 @@
       "yaw": 2,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20669,7 +20830,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20685,7 +20847,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -20701,7 +20864,8 @@
       "yaw": 1,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -20717,7 +20881,8 @@
       "yaw": 1,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20733,7 +20898,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20749,7 +20915,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20765,7 +20932,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20781,7 +20949,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20797,7 +20966,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20813,7 +20983,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "manhole",
@@ -20829,7 +21000,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_arrow",
@@ -20845,7 +21017,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -20861,7 +21034,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_arrow",
@@ -20877,7 +21051,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -20893,7 +21068,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_arrow",
@@ -20909,7 +21085,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -20925,7 +21102,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_arrow",
@@ -20941,7 +21119,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -20957,7 +21136,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.9,
-      "lit": true
+      "lit": true,
+      "grounded": true
     }
   ],
   "ambientFx": [

@@ -1,6 +1,12 @@
 // M08: node tools/levels/buildM08.mjs (z katalogu repo); `--data` zapisuje też fale, wroga i misję.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { boundsOf, dresser, LEVEL_ONLY, pile } from './_dress.mjs';
+import {
+  boundsOf,
+  dresser,
+  LEVEL_ONLY,
+  pile,
+  groundDecals,
+} from './_dress.mjs';
 
 const ID = 'm08-kwarantanna';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -254,7 +260,7 @@ const lockers = {
   w: 2.26,
   h: 2.12,
   back: 'metal',
-  items: [{ model: 'run30_lockers', flush: true }],
+  items: [{ model: 'lab_locker_bank', flush: true, scale: 0.9 }],
 };
 const pipes = {
   w: 4.05,
@@ -332,7 +338,7 @@ const APTEKA = {
 };
 const SPOZYWCZY = shop(
   [
-    ['run33_shopshelf', -0.9],
+    ['blm_tech_shelf', -0.9],
     ['blm_tech_shelf', 1],
   ],
   'trm_led_bar_amber',
@@ -715,7 +721,7 @@ for (const [x, half] of [
   const at = { face: -half, into: 1 };
   against('blk_suitcase', at, x);
   against('blk_bags', at, x + 7.4);
-  D.frame(at).mount('run30_cart', x - 0.4 + 9.6, 0, 0.48);
+  D.frame(at).mount('run32_hamper', x - 0.4 + 9.6, 0, 0.48);
 }
 
 // ---------- Kordon: porzucony wóz, śluza sanitarna, płoty i taśma.
@@ -727,7 +733,7 @@ hull(24, 0.8, 4, 2.2, 1.6, 4);
   against('lab_hazmat_suit_rack', north, 13.9);
   against('bw_med_cart', north, 16.2, { turn: HALF_PI });
   against('lab_decon_shower', south, 13.4);
-  against('kz_clinic_gurney', south, 16.4, { turn: HALF_PI });
+  against('bw_treatment_bed', south, 16.4, { turn: HALF_PI });
   against('city_dumpster', north, 33.8);
   against('city_trash_bags', north, 35.4);
   against('blk_bicycle', south, 33.6);
@@ -743,24 +749,24 @@ decal('ab_glass_shards', 26.6, 2.8, 2, 2, 0.8, 0.9);
 
 // ---------- Pralnia: bęben, magiel, suszarnie; wzdłuż ścian, środek wolny jak dotąd.
 for (const x of [46, 50, 54]) {
-  put('run30_washer', x, 0, -8.1);
+  put('run32_washer', x, 0, -8.1);
   hull(x, 0.9, -8, 2, 1.8, 1.6);
 }
 box(50, 2.55, -8.1, 10.4, 0.16, 0.3, 'rust');
 {
   const north = { face: -10, into: 1 },
     south = { face: 10, into: -1 };
-  against('run30_cart', north, 58.1);
+  against('run32_hamper', north, 58.1);
   against('run30_mangle', south, 57.2);
   against('run30_sheets', south, 61.8, { gap: 0.9 });
-  against('run30_cart', south, 53.8);
+  against('run32_hamper', south, 53.8);
   against('run30_sheets', south, 77.5, { gap: 0.9 });
-  against('run30_bench', south, 72.6);
+  against('lab_locker_bench', south, 72.6);
   against('blk_drying_rack', south, 80.4);
   against('blk_stroller', north, 80.6, { turn: 0.4 });
   against('run30_sheets', south, 95.4, { gap: 0.9 });
   against('blk_bicycle', north, 93.6);
-  against('run30_cart', north, 97);
+  against('run32_hamper', north, 97);
   put('run30_cat', 72.9, 0.53, 9.68, 2.6);
 }
 for (const [x, z, w] of [
@@ -823,13 +829,13 @@ for (const s of [-1, 1]) {
   against('hw_camp_tent_ridge', south, 133.4, { turn: HALF_PI });
   against('lab_hazmat_suit_rack', south, 136.9);
   against('bw_med_cart', south, 130.4, { turn: HALF_PI });
-  against('kz_clinic_gurney', north, 119.6, { turn: HALF_PI });
-  against('run30_bench', north, 104.4);
+  against('bw_treatment_bed', north, 119.6, { turn: HALF_PI });
+  against('lab_locker_bench', north, 104.4);
   against('blk_bicycle', south, 104.2);
   against('city_dumpster', south, 117.4);
   against('city_trash_bags', south, 119.2);
   against('blk_stroller', north, 145.6, { turn: 0.3 });
-  against('run30_bench', south, 154.8);
+  against('lab_locker_bench', south, 154.8);
   against('blk_plant', north, 153.4);
 }
 decal('run33_klasy', 112.6, -5.4, 1.5, 4.2, HALF_PI, 0.8);
@@ -877,7 +883,7 @@ level.blocks.push(
     );
   }
   against('trm_pallet_wrapped_b', north, 178.6);
-  against('wh_forklift', south, 181.6);
+  against('run32_pallet', south, 181.6);
   against('trm_pallet_wrapped', south, 165);
   against('run32_drums', south, 197.6);
   against('trm_pallet_wrapped_b', north, 206.8);
@@ -945,7 +951,7 @@ box(245, 5.02, 0, 1, 0.44, 9.5, 'crane_paint');
     south = { face: 10, into: -1 };
   against('trm_pallet_wrapped', north, 227.4);
   against('run32_drums', south, 226.6);
-  against('kz_clinic_gurney', south, 215.6, { turn: HALF_PI });
+  against('bw_treatment_bed', south, 215.6, { turn: HALF_PI });
   against('bw_med_cart', north, 216, { turn: HALF_PI });
   against('trm_pallet_wrapped_b', south, 240.4);
   against('run32_pallet', north, 241);
@@ -1080,6 +1086,7 @@ for (const [id, x, after] of [
     zone: zone(x, 4),
     ...(after ? { after } : {}),
   });
+groundDecals(level);
 write(`src/data/levels/${ID}.json`, level);
 
 if (!LEVEL_ONLY) {

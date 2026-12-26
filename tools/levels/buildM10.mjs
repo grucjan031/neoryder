@@ -1,6 +1,13 @@
 // M10: node tools/levels/buildM10.mjs (z katalogu repozytorium); `--data` zapisuje też fale i misję.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { aspectOf, boundsOf, dresser, LEVEL_ONLY, pile } from './_dress.mjs';
+import {
+  aspectOf,
+  boundsOf,
+  dresser,
+  LEVEL_ONLY,
+  pile,
+  groundDecals,
+} from './_dress.mjs';
 
 const ID = 'm10-archiwum';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -1022,6 +1029,7 @@ for (const [id, x, y, after] of [
 
 const write = (path, data) =>
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
+groundDecals(level);
 write(`src/data/levels/${ID}.json`, level);
 if (!LEVEL_ONLY) {
   for (const [id, groups] of [

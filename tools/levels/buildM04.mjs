@@ -1,6 +1,13 @@
 // Uruchomienie z katalogu repo: node tools/levels/buildM04.mjs.
 import { writeFileSync } from 'node:fs';
-import { boundsOf, dresser, LEVEL_ONLY, pile, slabStack } from './_dress.mjs';
+import {
+  boundsOf,
+  dresser,
+  LEVEL_ONLY,
+  pile,
+  slabStack,
+  groundDecals,
+} from './_dress.mjs';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'metal') => ({
   position: v(x, y, z),
@@ -173,7 +180,7 @@ const YARD_BAYS = {
   ],
 };
 const HALL_BAYS = [
-  shop('run32_wall_dirty_shelf', 'run32_wall_dirty_hoses'),
+  shop('run32_wall_dirty_vent', 'run32_wall_dirty_pipes'),
   shop('run32_wall_dirty_pipes', 'run32_wall_dirty_boards'),
   shop('run32_wall_dirty_fusebox', 'run32_wall_dirty_vent'),
 ];
@@ -261,10 +268,7 @@ for (const [id, name, from, to, width, floor] of sections) {
 // ---------- Osłony przy torze: kolizja jak dotąd, w środku to, co leży na bocznicy.
 const COVERS = [
   slabStack('rail_sleeper_concrete'),
-  pile(
-    ['trm_pallet_wrapped_b', -0.72, 0, 0.06],
-    ['trm_pallet_wrapped_b', 0.72, 0.05, -0.04],
-  ),
+  pile(['trm_crate_bio', -0.72, 0, 0.06], ['trm_crate_bio', 0.72, 0.05, -0.04]),
   pile(['run32_drums', -0.74, -0.12, 0], ['run32_drums', 0.72, 0.12, Math.PI]),
   slabStack('container_navy', 3),
   pile(['trm_crate_secure', -0.65, 0.05], ['trm_crate_bio', 0.88, -0.05]),
@@ -273,7 +277,7 @@ let coverIndex = 0;
 // Pod tą osłoną od początku stał agregat bocznicy; teraz go widać.
 const GENERATOR_COVER = pile(
   ['city_generator', -0.62, 0],
-  ['trm_pallet_wrapped_b', 0.86, 0],
+  ['trm_crate_bio', 0.86, 0],
 );
 for (const [id, , from, to] of sections) {
   if (id === 'tunel') continue;
@@ -305,9 +309,9 @@ D.wall({
   to: 12,
   top: 10,
   bays: [
-    shop('run32_wall_dirty_shelf', 'run32_wall_dirty_boards'),
+    shop('run32_wall_dirty_vent', 'run32_wall_dirty_boards'),
     dock('ab_shutter_door_closed'),
-    shop('run32_wall_dirty_hoses', 'run32_wall_dirty_fusebox'),
+    shop('run32_wall_dirty_pipes', 'run32_wall_dirty_fusebox'),
   ],
   pier: 'overpass_concrete',
 });
@@ -405,25 +409,25 @@ stand('fus_junction_box', 249, 5.5, Math.PI);
 // ---------- Rekwizyty przy ścianach i scenki.
 for (const [model, x, s, options] of [
   // Hala nastawni: szafy przekaźników, pulpit dyspozytora, warsztat, termos przy tablicy.
-  ['mtr_control_desk', 4.2, 1],
+  ['run31_fuel', 4.2, 1],
   ['kz_switchgear', 7.6, 1],
   ['kz_switchgear', 9.3, 1],
   ['kz_lockers', 3.6, -1],
-  ['run31_workbench', 7, -1],
+  ['kz_lockers', 7, -1],
   ['kz_tool_cart', 9.4, -1],
   ['kz_radio_rack', 20.6, 1],
   ['trm_control_cabinet', 22.6, 1],
   ['run32_lockers', 20.6, -1],
   // Bocznica załadunkowa.
-  ['city_vending', 25.4, 1],
-  ['trm_pallet_wrapped', 35.2, 1],
-  ['trm_pallet_wrapped_b', 36.8, 1],
+  ['trm_control_cabinet', 25.4, 1],
+  ['trm_crate_bio', 35.2, 1],
+  ['trm_crate_bio', 36.8, 1],
   ['run31_fuel', 34.2, -1],
   ['kz_barrels', 46.8, -1],
   ['run32_reels', 53.4, 1],
   // Rogatka.
   ['build_rebar_bundle', 60.4, 1],
-  ['run32_pallet', 58.4, -1],
+  ['run31_fuel', 58.4, -1],
   ['kz_pump_unit', 79.4, 1],
   ['run31_genset', 88.6, 1],
   ['wh_forklift', 80, -1],
@@ -432,21 +436,21 @@ for (const [model, x, s, options] of [
   ['kz_bench', 99.8, -1],
   // Rozjazd wschodni.
   ['run32_reels', 107.6, 1],
-  ['run31_transformer', 109, -1],
+  ['kz_lockers', 109, -1],
   ['junk_tire_pile', 117.6, 1],
   ['wh_forklift', 118, -1],
   ['kz_barrel_rack', 134.6, 1],
   ['power_transformer', 137, 1, { scale: 0.62 }],
-  ['trm_pallet_wrapped', 151.4, 1],
+  ['trm_crate_bio', 151.4, 1],
   // Rozjazd zjazdowy.
-  ['run32_pallet', 168, 1],
+  ['run31_fuel', 168, 1],
   ['run31_genset', 186, 1],
   ['run32_reels', 188.4, -1],
   ['trm_crate_long', 201.4, 1],
-  ['run31_exchanger', 208, 1],
+  ['kz_lockers', 208, 1],
   ['kz_generator', 214, -1],
   // Tunel.
-  ['run31_pump', 226, 1],
+  ['fus_junction_box', 226, 1],
   ['kz_barrels', 232, -1],
   ['trm_control_cabinet', 239.4, 1],
   ['kz_fire_barrel', 256.6, -1],
@@ -676,7 +680,7 @@ for (const [id, x, material] of [
       // Przy bramie prądowej wróg wchodzi tuż pod ścianą.
       const reserved = x === 75 || x === 92;
       if (wide > 5 && !reserved) {
-        const model = D.next(['fus_wall_power_busbar', 'kz_pipe_manifold']);
+        const model = D.next(['fus_wall_pipe_manifold', 'kz_pipe_manifold']);
         const [px, , pz] = f.at(at, 0, 0.3);
         f.mount(
           model,
@@ -859,6 +863,7 @@ for (const [id, x, distance, after] of [
     payloadDistanceM: distance,
     ...(after ? { after: objective(after) } : {}),
   });
+groundDecals(level);
 writeFileSync(
   `src/data/levels/${ID}.json`,
   JSON.stringify(level, null, 2) + '\n',

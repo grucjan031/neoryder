@@ -616,12 +616,12 @@
       "position": {
         "x": 4.475,
         "y": 1.85,
-        "z": -10.695
+        "z": -10.729
       },
       "size": {
         "x": 6.1,
         "y": 3.7,
-        "z": 0.91
+        "z": 0.841
       },
       "material": "mtr_tunnel_lining"
     },
@@ -839,12 +839,12 @@
       "position": {
         "x": 19.525,
         "y": 1.85,
-        "z": 10.695
+        "z": 10.73
       },
       "size": {
         "x": 6.1,
         "y": 3.7,
-        "z": 0.91
+        "z": 0.841
       },
       "material": "mtr_tunnel_lining"
     },
@@ -7613,12 +7613,12 @@
     },
     {
       "position": {
-        "x": -0.695,
+        "x": -0.717,
         "y": 1.85,
         "z": -7.3
       },
       "size": {
-        "x": 0.91,
+        "x": 0.865,
         "y": 3.7,
         "z": 6.1
       },
@@ -7691,12 +7691,12 @@
     },
     {
       "position": {
-        "x": -0.675,
+        "x": -0.729,
         "y": 1.85,
         "z": 7.3
       },
       "size": {
-        "x": 0.95,
+        "x": 0.841,
         "y": 3.7,
         "z": 6.1
       },
@@ -8124,13 +8124,13 @@
     {
       "position": {
         "x": 4.2,
-        "y": 0.685,
-        "z": 9.47
+        "y": 0.925,
+        "z": 9.35
       },
       "size": {
-        "x": 3,
-        "y": 1.37,
-        "z": 1
+        "x": 2.999,
+        "y": 1.85,
+        "z": 1.24
       },
       "material": "metal",
       "visible": false,
@@ -8184,13 +8184,13 @@
     {
       "position": {
         "x": 7,
-        "y": 1.063,
-        "z": -9.57
+        "y": 1.23,
+        "z": -9.548
       },
       "size": {
-        "x": 2.4,
-        "y": 2.125,
-        "z": 0.8
+        "x": 2.64,
+        "y": 2.46,
+        "z": 0.845
       },
       "material": "metal",
       "visible": false,
@@ -8259,13 +8259,13 @@
     {
       "position": {
         "x": 25.4,
-        "y": 1,
-        "z": 9.562
+        "y": 1.25,
+        "z": 9.64
       },
       "size": {
-        "x": 1.014,
-        "y": 2,
-        "z": 0.816
+        "x": 1.2,
+        "y": 2.5,
+        "z": 0.66
       },
       "material": "metal",
       "visible": false,
@@ -8274,13 +8274,13 @@
     {
       "position": {
         "x": 35.2,
-        "y": 0.697,
-        "z": 9.47
+        "y": 0.515,
+        "z": 9.45
       },
       "size": {
-        "x": 1.2,
-        "y": 1.394,
-        "z": 1
+        "x": 1.31,
+        "y": 1.03,
+        "z": 1.04
       },
       "material": "metal",
       "visible": false,
@@ -8289,13 +8289,13 @@
     {
       "position": {
         "x": 36.8,
-        "y": 0.55,
-        "z": 9.47
+        "y": 0.515,
+        "z": 9.45
       },
       "size": {
-        "x": 1.2,
-        "y": 1.099,
-        "z": 1
+        "x": 1.31,
+        "y": 1.03,
+        "z": 1.04
       },
       "material": "metal",
       "visible": false,
@@ -8364,13 +8364,13 @@
     {
       "position": {
         "x": 58.4,
-        "y": 0.95,
-        "z": -11.345
+        "y": 0.925,
+        "z": -11.35
       },
       "size": {
-        "x": 2.32,
-        "y": 1.9,
-        "z": 1.25
+        "x": 2.999,
+        "y": 1.85,
+        "z": 1.24
       },
       "material": "metal",
       "visible": false,
@@ -8484,13 +8484,13 @@
     {
       "position": {
         "x": 109,
-        "y": 1.16,
-        "z": -13.439
+        "y": 1.23,
+        "z": -13.548
       },
       "size": {
-        "x": 2.06,
-        "y": 2.32,
-        "z": 1.063
+        "x": 2.64,
+        "y": 2.46,
+        "z": 0.845
       },
       "material": "metal",
       "visible": false,
@@ -8559,13 +8559,13 @@
     {
       "position": {
         "x": 151.4,
-        "y": 0.697,
-        "z": 13.47
+        "y": 0.515,
+        "z": 13.45
       },
       "size": {
-        "x": 1.2,
-        "y": 1.394,
-        "z": 1
+        "x": 1.31,
+        "y": 1.03,
+        "z": 1.04
       },
       "material": "metal",
       "visible": false,
@@ -8574,13 +8574,13 @@
     {
       "position": {
         "x": 168,
-        "y": 0.95,
-        "z": 13.345
+        "y": 0.925,
+        "z": 13.35
       },
       "size": {
-        "x": 2.32,
-        "y": 1.9,
-        "z": 1.25
+        "x": 2.999,
+        "y": 1.85,
+        "z": 1.24
       },
       "material": "metal",
       "visible": false,
@@ -8634,13 +8634,13 @@
     {
       "position": {
         "x": 208,
-        "y": 0.925,
-        "z": 13.47
+        "y": 1.23,
+        "z": 13.548
       },
       "size": {
-        "x": 1.62,
-        "y": 1.85,
-        "z": 1
+        "x": 2.64,
+        "y": 2.46,
+        "z": 0.845
       },
       "material": "metal",
       "visible": false,
@@ -8664,13 +8664,13 @@
     {
       "position": {
         "x": 226,
-        "y": 0.635,
-        "z": 6.541
+        "y": 0.575,
+        "z": 6.545
       },
       "size": {
-        "x": 1.7,
-        "y": 1.27,
-        "z": 0.859
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
       },
       "material": "metal",
       "visible": false,
@@ -11449,19 +11449,19 @@
   ],
   "decor": [
     {
-      "model": "run32_wall_dirty_shelf",
+      "model": "run32_wall_dirty_vent",
       "position": {
         "x": 2.955,
         "y": 0,
-        "z": -10.236
+        "z": -10.305
       }
     },
     {
-      "model": "run32_wall_dirty_hoses",
+      "model": "run32_wall_dirty_pipes",
       "position": {
         "x": 5.995,
         "y": 0,
-        "z": -10.236
+        "z": -10.305
       }
     },
     {
@@ -11533,20 +11533,20 @@
       "yaw": 3.142
     },
     {
-      "model": "run32_wall_dirty_shelf",
+      "model": "run32_wall_dirty_vent",
       "position": {
         "x": 21.045,
         "y": 0,
-        "z": 10.236
+        "z": 10.305
       },
       "yaw": 3.142
     },
     {
-      "model": "run32_wall_dirty_hoses",
+      "model": "run32_wall_dirty_pipes",
       "position": {
         "x": 18.005,
         "y": 0,
-        "z": 10.236
+        "z": 10.305
       },
       "yaw": 3.142
     },
@@ -13114,7 +13114,7 @@
       "yaw": 1.571
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 25.28,
         "y": 0,
@@ -13123,7 +13123,7 @@
       "yaw": 0.06
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 26.72,
         "y": 0,
@@ -13165,7 +13165,7 @@
       }
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 65.28,
         "y": 0,
@@ -13174,7 +13174,7 @@
       "yaw": 0.06
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 66.72,
         "y": 0,
@@ -13216,7 +13216,7 @@
       }
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 97.28,
         "y": 0,
@@ -13225,7 +13225,7 @@
       "yaw": 0.06
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 98.72,
         "y": 0,
@@ -13259,7 +13259,7 @@
       }
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 146.86,
         "y": 0,
@@ -13283,7 +13283,7 @@
       }
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 145.28,
         "y": 0,
@@ -13292,7 +13292,7 @@
       "yaw": 0.06
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 146.72,
         "y": 0,
@@ -13334,7 +13334,7 @@
       }
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 189.28,
         "y": 0,
@@ -13343,7 +13343,7 @@
       "yaw": 0.06
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 190.72,
         "y": 0,
@@ -13369,9 +13369,9 @@
       "yaw": 3.142
     },
     {
-      "model": "run32_wall_dirty_shelf",
+      "model": "run32_wall_dirty_vent",
       "position": {
-        "x": -0.236,
+        "x": -0.281,
         "y": 0,
         "z": -5.78
       },
@@ -13380,7 +13380,7 @@
     {
       "model": "run32_wall_dirty_boards",
       "position": {
-        "x": -0.236,
+        "x": -0.281,
         "y": 0,
         "z": -8.82
       },
@@ -13405,9 +13405,9 @@
       "yaw": 1.571
     },
     {
-      "model": "run32_wall_dirty_hoses",
+      "model": "run32_wall_dirty_pipes",
       "position": {
-        "x": -0.196,
+        "x": -0.305,
         "y": 0,
         "z": 8.82
       },
@@ -13416,7 +13416,7 @@
     {
       "model": "run32_wall_dirty_fusebox",
       "position": {
-        "x": -0.196,
+        "x": -0.305,
         "y": 0,
         "z": 5.78
       },
@@ -14336,11 +14336,11 @@
       "yaw": 3.142
     },
     {
-      "model": "mtr_control_desk",
+      "model": "run31_fuel",
       "position": {
-        "x": 4.2,
+        "x": 4.25,
         "y": 0,
-        "z": 9.47
+        "z": 9.35
       },
       "yaw": 3.142
     },
@@ -14371,11 +14371,11 @@
       }
     },
     {
-      "model": "run31_workbench",
+      "model": "kz_lockers",
       "position": {
         "x": 7,
         "y": 0,
-        "z": -9.57
+        "z": -9.72
       }
     },
     {
@@ -14413,29 +14413,29 @@
       }
     },
     {
-      "model": "city_vending",
+      "model": "trm_control_cabinet",
       "position": {
         "x": 25.4,
         "y": 0,
-        "z": 9.562
+        "z": 9.67
       },
       "yaw": 3.142
     },
     {
-      "model": "trm_pallet_wrapped",
+      "model": "trm_crate_bio",
       "position": {
         "x": 35.2,
         "y": 0,
-        "z": 9.47
+        "z": 9.45
       },
       "yaw": 3.142
     },
     {
-      "model": "trm_pallet_wrapped_b",
+      "model": "trm_crate_bio",
       "position": {
         "x": 36.8,
         "y": 0,
-        "z": 9.47
+        "z": 9.45
       },
       "yaw": 3.142
     },
@@ -14474,11 +14474,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run32_pallet",
+      "model": "run31_fuel",
       "position": {
-        "x": 58.39,
+        "x": 58.351,
         "y": 0,
-        "z": -11.345
+        "z": -11.35
       }
     },
     {
@@ -14542,11 +14542,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run31_transformer",
+      "model": "kz_lockers",
       "position": {
         "x": 109,
         "y": 0,
-        "z": -13.45
+        "z": -13.72
       }
     },
     {
@@ -14586,20 +14586,20 @@
       "scale": 0.62
     },
     {
-      "model": "trm_pallet_wrapped",
+      "model": "trm_crate_bio",
       "position": {
         "x": 151.4,
         "y": 0,
-        "z": 13.47
+        "z": 13.45
       },
       "yaw": 3.142
     },
     {
-      "model": "run32_pallet",
+      "model": "run31_fuel",
       "position": {
-        "x": 168.01,
+        "x": 168.05,
         "y": 0,
-        "z": 13.345
+        "z": 13.35
       },
       "yaw": 3.142
     },
@@ -14630,11 +14630,11 @@
       "yaw": 3.142
     },
     {
-      "model": "run31_exchanger",
+      "model": "kz_lockers",
       "position": {
-        "x": 208.07,
+        "x": 208,
         "y": 0,
-        "z": 13.47
+        "z": 13.72
       },
       "yaw": 3.142
     },
@@ -14647,11 +14647,11 @@
       }
     },
     {
-      "model": "run31_pump",
+      "model": "fus_junction_box",
       "position": {
         "x": 226,
         "y": 0,
-        "z": 6.531
+        "z": 6.545
       },
       "yaw": 3.142
     },
@@ -15023,9 +15023,9 @@
       "yaw": -1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 129.265,
+        "x": 129.215,
         "y": 0,
         "z": -9.4
       },
@@ -15050,9 +15050,9 @@
       "yaw": 1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 130.735,
+        "x": 130.785,
         "y": 0,
         "z": -9.4
       },
@@ -15077,9 +15077,9 @@
       "yaw": -1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 129.265,
+        "x": 129.215,
         "y": 0,
         "z": 9.4
       },
@@ -15104,9 +15104,9 @@
       "yaw": 1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 130.735,
+        "x": 130.785,
         "y": 0,
         "z": 9.4
       },
@@ -15149,9 +15149,9 @@
       "yaw": -1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 149.265,
+        "x": 149.215,
         "y": 0,
         "z": 9.4
       },
@@ -15176,9 +15176,9 @@
       "yaw": 1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 150.735,
+        "x": 150.785,
         "y": 0,
         "z": 9.4
       },
@@ -15203,9 +15203,9 @@
       "yaw": -1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 203.265,
+        "x": 203.215,
         "y": 0,
         "z": -9.4
       },
@@ -15230,9 +15230,9 @@
       "yaw": 1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 204.735,
+        "x": 204.785,
         "y": 0,
         "z": -9.4
       },
@@ -15257,9 +15257,9 @@
       "yaw": -1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 203.265,
+        "x": 203.215,
         "y": 0,
         "z": 9.4
       },
@@ -15284,9 +15284,9 @@
       "yaw": 1.571
     },
     {
-      "model": "fus_wall_power_busbar",
+      "model": "fus_wall_pipe_manifold",
       "position": {
-        "x": 204.735,
+        "x": 204.785,
         "y": 0,
         "z": 9.4
       },
@@ -15460,7 +15460,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15476,7 +15477,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15492,7 +15494,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15508,7 +15511,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15524,7 +15528,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15540,7 +15545,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15556,7 +15562,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15572,7 +15579,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15588,7 +15596,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15604,7 +15613,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15620,7 +15630,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15636,7 +15647,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15652,7 +15664,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15668,7 +15681,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15684,7 +15698,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15700,7 +15715,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15716,7 +15732,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15732,7 +15749,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15748,7 +15766,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15764,7 +15783,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15780,7 +15800,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15796,7 +15817,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15812,7 +15834,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15828,7 +15851,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15844,7 +15868,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15860,7 +15885,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "leak_streak",
@@ -15876,7 +15902,8 @@
       "yaw": 1.571,
       "surface": "wall",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15892,7 +15919,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15908,7 +15936,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15924,7 +15953,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15940,7 +15970,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15956,7 +15987,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15972,7 +16004,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -15988,7 +16021,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16004,7 +16038,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16020,7 +16055,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16036,7 +16072,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16052,7 +16089,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16068,7 +16106,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16084,7 +16123,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16100,7 +16140,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16116,7 +16157,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16132,7 +16174,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16148,7 +16191,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16164,7 +16208,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16180,7 +16225,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16196,7 +16242,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16212,7 +16259,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16228,7 +16276,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16244,7 +16293,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16260,7 +16310,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16276,7 +16327,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16292,7 +16344,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16308,7 +16361,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16324,7 +16378,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16340,7 +16395,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16356,7 +16412,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16372,7 +16429,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16388,7 +16446,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16404,7 +16463,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16420,7 +16480,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16436,7 +16497,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_hazard",
@@ -16452,7 +16514,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -16468,7 +16531,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16484,7 +16548,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -16500,7 +16565,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -16516,7 +16582,8 @@
       "yaw": 1.3,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16532,7 +16599,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -16548,7 +16616,8 @@
       "yaw": 2.6,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16564,7 +16633,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -16580,7 +16650,8 @@
       "yaw": 3.9,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16596,7 +16667,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -16612,7 +16684,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -16628,7 +16701,8 @@
       "yaw": 5.2,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16644,7 +16718,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -16660,7 +16735,8 @@
       "yaw": 6.5,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16676,7 +16752,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -16692,7 +16769,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -16708,7 +16786,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16724,7 +16803,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -16740,7 +16820,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -16756,7 +16837,8 @@
       "yaw": 1.3,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16772,7 +16854,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -16788,7 +16871,8 @@
       "yaw": 2.6,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16804,7 +16888,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -16820,7 +16905,8 @@
       "yaw": 3.9,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16836,7 +16922,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -16852,7 +16939,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -16868,7 +16956,8 @@
       "yaw": 5.2,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16884,7 +16973,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -16900,7 +16990,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -16916,7 +17007,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16932,7 +17024,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -16948,7 +17041,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -16964,7 +17058,8 @@
       "yaw": 1.3,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -16980,7 +17075,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -16996,7 +17092,8 @@
       "yaw": 2.6,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17012,7 +17109,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -17028,7 +17126,8 @@
       "yaw": 3.9,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17044,7 +17143,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -17060,7 +17160,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -17076,7 +17177,8 @@
       "yaw": 5.2,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17092,7 +17194,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -17108,7 +17211,8 @@
       "yaw": 6.5,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17124,7 +17228,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -17140,7 +17245,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -17156,7 +17262,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17172,7 +17279,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -17188,7 +17296,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -17204,7 +17313,8 @@
       "yaw": 1.3,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17220,7 +17330,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -17236,7 +17347,8 @@
       "yaw": 2.6,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17252,7 +17364,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -17268,7 +17381,8 @@
       "yaw": 3.9,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17284,7 +17398,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_pallet_bay",
@@ -17300,7 +17415,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.7,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -17316,7 +17432,8 @@
       "yaw": 5.2,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17332,7 +17449,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -17348,7 +17466,8 @@
       "yaw": 6.5,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17364,7 +17483,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -17380,7 +17500,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "oil_stain",
@@ -17396,7 +17517,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17412,7 +17534,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle1",
@@ -17428,7 +17551,8 @@
       "yaw": 1.3,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17444,7 +17568,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "crack_floor",
@@ -17460,7 +17585,8 @@
       "yaw": 2.6,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17476,7 +17602,8 @@
       "yaw": -0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -17492,7 +17619,8 @@
       "yaw": 3.9,
       "surface": "floor",
       "opacity": 0.75,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "tire_marks",
@@ -17508,7 +17636,8 @@
       "yaw": 0.08,
       "surface": "floor",
       "opacity": 0.5,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "puddle2",
@@ -17524,7 +17653,8 @@
       "yaw": 0,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_sector_k09",
@@ -17540,7 +17670,8 @@
       "yaw": -1.571,
       "surface": "floor",
       "opacity": 0.8,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -17555,7 +17686,8 @@
       },
       "yaw": -1.571,
       "surface": "floor",
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -17570,7 +17702,8 @@
       },
       "yaw": -1.571,
       "surface": "floor",
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -17585,7 +17718,8 @@
       },
       "yaw": -1.571,
       "surface": "floor",
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -17600,7 +17734,8 @@
       },
       "yaw": -1.571,
       "surface": "floor",
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -17615,7 +17750,8 @@
       },
       "yaw": -1.571,
       "surface": "floor",
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "floor_stop",
@@ -17630,7 +17766,8 @@
       },
       "yaw": -1.571,
       "surface": "floor",
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "graffiti_iskra",
@@ -17646,7 +17783,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.95,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "met_graffiti_wegielek",
@@ -17662,7 +17800,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.95,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "graffiti_resist",
@@ -17678,7 +17817,8 @@
       "yaw": 3.142,
       "surface": "wall",
       "opacity": 0.95,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "met_graffiti_kamienna_zyje",
@@ -17694,7 +17834,8 @@
       "yaw": 0,
       "surface": "wall",
       "opacity": 0.95,
-      "lit": true
+      "lit": true,
+      "grounded": true
     },
     {
       "texture": "dol_mural_train",
@@ -17711,7 +17852,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "gol_note_safety",
@@ -17728,7 +17870,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_banner_huty",
@@ -17745,7 +17888,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_mural_lamps",
@@ -17762,7 +17906,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_dalejtor",
@@ -17779,7 +17924,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "gol_note_safety",
@@ -17796,7 +17942,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "boss2_banner",
@@ -17813,7 +17960,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_poster_boots",
@@ -17830,7 +17978,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -17847,7 +17996,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -17864,7 +18014,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_iskra_nie_gasniemy",
@@ -17881,7 +18032,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_dalejtor",
@@ -17898,7 +18050,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "gol_note_safety",
@@ -17915,7 +18068,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "boss2_banner",
@@ -17932,7 +18086,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_poster_boots",
@@ -17949,7 +18104,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -17966,7 +18122,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -17983,7 +18140,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_iskra_nie_gasniemy",
@@ -18000,7 +18158,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_dalejtor",
@@ -18017,7 +18176,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "gol_note_safety",
@@ -18034,7 +18194,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "boss2_banner",
@@ -18051,7 +18212,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "brk_poster_boots",
@@ -18068,7 +18230,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_bryzolyk",
@@ -18085,7 +18248,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "dol_leaflet",
@@ -18102,7 +18266,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_iskra_nie_gasniemy",
@@ -18119,7 +18284,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "met_ad_dalejtor",
@@ -18136,7 +18302,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "gol_note_safety",
@@ -18153,7 +18320,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     },
     {
       "texture": "boss2_banner",
@@ -18170,7 +18338,8 @@
       "surface": "wall",
       "opacity": 1,
       "lit": true,
-      "textureFolder": "posters"
+      "textureFolder": "posters",
+      "grounded": true
     }
   ],
   "ambientFx": [
