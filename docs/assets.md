@@ -1049,6 +1049,15 @@ zmieszczoną w obrysie rufy, tablicę kozła zwróconą do toru, nieregularne za
 wagonu krytego (3,0 m), reflektory czoła maglevu wysunięte z poszycia, nienakładające się
 wierzchy kontenerów na platformie oraz punkt odniesienia modułu ściany (wnętrze z = 0).
 
+## Ruchy wrogów (`enemy_motions.glb`)
+
+89 własnych klipów (same obroty kości i ruch bioder, bez siatek) na szkielecie manekina UAL.
+Pozy są zapisane w `tools/blender/enemy_motions.py` i `boss_motions.py`, wspólne narzędzia w `anim_kit.py`.
+Budowa: `tools/blender/export_motions.py`, potem `node tools/enemies/compactMotions.mjs` (usuwa zbędne klucze)
+i `node tools/hitboxes/bake.mjs --motions-only` (strefy trafień). Chód, bieg i pozy bazowe z UAL (CC0)
+są osobno w `enemy_animations.glb`, wycinane przez `tools/enemies/extractEnemyAnimations.mjs`.
+Opis użycia w grze: `docs/systems/animation.md`.
+
 ## Uwagi do F1
 
 - Modele to placeholdery w docelowym stylu. Dopracowanie (więcej archetypów, warianty frakcji) w kolejnych fazach.
