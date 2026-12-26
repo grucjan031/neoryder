@@ -16,15 +16,15 @@ Wynik: `public/assets/models/<nazwa>.glb` oraz podglądy `tools/blender/previews
 
 ## Konwencje (obowiązkowe dla nowych modeli)
 
-| Zasada               | Wartość                                                                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Jednostki            | metry, glTF Y-up                                                                                                                     |
-| Postacie i rekwizyty | patrzą w **+Z** (zgodnie z `Object3D.lookAt`), spód / stopy na `y = 0`, środek w `x = z = 0`                                         |
-| Broń gracza          | celuje w **-Z** (kierunek kamery), początek układu w punkcie chwytu                                                                  |
-| Ręce gracza (FPP)    | początek = nadgarstek, palce w spoczynku w **-Z**, wnętrze dłoni w **+Y**, przedramię w **+Z**                                       |
-| Strona prawa postaci | **-X** (postać patrzy w +Z)                                                                                                          |
-| Cieniowanie          | płaskie (flat), low-poly, bez tekstur                                                                                                |
-| Budżet               | humanoid ≤ 6000 trójkątów (ciało ≈ 4000), dron ≤ 1500, rekwizyt ≤ 500, broń ≤ 1000 (szlif komiksowy 18.11: 488–940), ręka FPP ≤ 3000 |
+| Zasada               | Wartość                                                                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jednostki            | metry, glTF Y-up                                                                                                                                |
+| Postacie i rekwizyty | patrzą w **+Z** (zgodnie z `Object3D.lookAt`), spód / stopy na `y = 0`, środek w `x = z = 0`                                                    |
+| Broń gracza          | celuje w **-Z** (kierunek kamery), początek układu w punkcie chwytu                                                                             |
+| Ręce gracza (FPP)    | początek = nadgarstek, palce w spoczynku w **-Z**, wnętrze dłoni w **+Y**, przedramię w **+Z**                                                  |
+| Strona prawa postaci | **-X** (postać patrzy w +Z)                                                                                                                     |
+| Cieniowanie          | płaskie (flat), low-poly, bez tekstur                                                                                                           |
+| Budżet               | humanoid ≤ 13 800 trójkątów (ciało ≈ 4000), maszyna wroga ≤ 5000, rekwizyt ≤ 500, broń ≤ 1000 (szlif komiksowy 18.11: 488–940), ręka FPP ≤ 3000 |
 
 ### Materiały (rozpoznawane po nazwie — shader stylu może je podmienić)
 
@@ -718,20 +718,27 @@ normalizuje cztery największe wagi każdego wierzchołka. Ciało ma gładkie
 cieniowanie z ostrymi krawędziami powyżej 50° (kontur rysuje sylwetkę i płyty,
 a nie fasetki po decymacji) i ciemny kombinezon `mat_enemy_dark`; płyty pancerza
 (`mat_enemy`) i broń mają płaskie normalne i fazowane krawędzie, akcenty świetlne
-(`mat_enemy_glow`: wizjer, linie na piersi, naramiennikach i kolanach, klamra) nie
-mają konturu w grze. Wspólne: kask z wizjerem, kołnierz, pas z klamrą. Wyposażenie
-to duże, płaskie płyty bez drobnicy (małe ciemne elementy tusz zamieniał w plamy);
-role rozróżnia sylwetka czytelna z 20–30 m, a we mgle — kształt świecących akcentów.
-Sylwetki ról: Szturmowiec — legionista: poprzeczny grzebień-wachlarz ze świecącym
-rdzeniem, okrągłe naramienniki, fartuchy ud, długa pałka z dużą głowicą; Strzelec —
-piechur: kanciasty hełm z daszkiem, goglami i nausznikami, płaskie naramienniki, płyty ud,
-plecak z radiem i wysoką anteną ze świecącym szczytem, karabin; Snajper — smukły: wysoki
-szpiczasty kaptur z monokularem, wąskie barki, płaszcz i poły do łydek ze świecącymi
-krawędziami z przodu, długi karabin; Tarczownik — szeroki: piętrowe naramienniki, garb
-nad karkiem, hełm prewencyjny z płaską osłoną twarzy, tarcza z ciemnym licem, wizjerem,
-szewronem i szynami światła; Egzekutor — masywny: zakręcone rogi z trzech segmentów,
-ogromne naramienniki z dwoma kolcami, fartuch kata z przodu i z tyłu, rdzeń w ramie
-i świecący kręgosłup. Wysokość ciała w pozycji wiązania to 1,84 m; Egzekutor
+(`mat_enemy_glow`: wizjer, linie, rdzenie, końcówki broni) nie mają konturu w grze.
+
+**Stroje v3** (`tools/blender/enemies_v3/`, narzędzia `tools/blender/enemy_kit.py`) zastępują zestawy
+z prostopadłościanów. Płyty pancerza są odlewane z powierzchni ciała, więc leżą na mięśniach zamiast
+wisieć obok; płaszcze, peleryny i fartuchy mają fałdy i własne wagi kości; hełmy są osobnymi bryłami
+z wizjerem w ciemnej ramce. Każdy wróg ma jeden znak sylwetki czytelny z ok. 20 m i temat na plecach.
+Zasady wyglądu i techniki: `tools/blender/enemies_v3/README.md`. Moduły: `wzorzec` (Szturmowiec, Łowca),
+`strzelcy`, `napastnicy`, `ciezcy`, `ladunki` (ładunki i technicy), `helixa_chor`, `orbis`, `maszyny`.
+Goliat, Kane i Bliźniaczka mają własne generatory i nie należą do v3.
+
+- **`_SURF`** (atrybut wierzchołka, 3 składowe): cień szczelin, przetarta krawędź i odcień płyty,
+  wypiekane przy budowie z promieni rzuconych w siatkę. Czyta go `src/render/enemyRim.ts`
+  (`enemySurfShade/Edge/Tint` w `tuning.ts`), więc detal nie kosztuje tekstury ani wywołania rysowania.
+- **Pulsujące węzły** (`visor`, `chest_core`, `eye`, `baton_tip`) mają początek w środku własnej
+  siatki, bo gra skaluje je w zapowiedzi ataku (`tests/unit/enemyPulseOrigin.test.ts`).
+- **Scalanie**: `mergeRigidParts` łączy sztywne części i dodatkowe skóry (poły, peleryny) tego
+  samego szkieletu według materiału. Wróg z 60–120 siatkami w pliku rysuje się najwyżej 24 siatkami
+  (`tests/unit/rigidMerge.test.ts`).
+- **Budżet 13 800 trójkątów**: ciało 4000, reszta to strój. Pilnuje go `tests/unit/enemyModelBudget.ts`.
+
+Wysokość ciała w pozycji wiązania to 1,84 m; Egzekutor
 ma 2,208 m (1,2×). Dodatkowa skala `boss.modelScale` nadal działa w widoku.
 Stopy w pozycji wiązania leżą na y=0, przód to +Z glTF, prawa strona to -X.
 
@@ -826,25 +833,25 @@ Testy: `tests/unit/hubNpcView.test.ts`, `hubSeating.test.ts`, `hubCatView.test.t
 
 ## Katalog
 
-| Plik                                   | Co to                                                                                                                                                                                                      | Węzły dla kodu                                                                                                                      |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `enemy_trooper.glb`                    | Szturmowiec (5107 tri): grzebień-wachlarz ze świecącym rdzeniem, okrągłe naramienniki, fartuchy ud, akumulator na plecach, długa pałka z cewkami                                                           | `hand_R`, `baton`, `baton_tip`, `baton_hit`, `visor`                                                                                |
-| `enemy_gunner.glb`                     | Strzelec (5251 tri): kanciasty hełm z daszkiem i goglami, płyty ud, plecak z radiem i anteną ze świecącym szczytem, karabin                                                                                | `hand_R`, `rifle`, `muzzle`, `visor`                                                                                                |
-| `enemy_sniper.glb`                     | Snajper (5268 tri): wysoki szpiczasty kaptur z monokularem, wąskie barki, płaszcz i poły do łydek ze świecącymi krawędziami, długi karabin                                                                 | `hand_R`, `rifle`, `muzzle`, `visor`, `eye` (soczewka lunety)                                                                       |
-| `enemy_shielder.glb`                   | Tarczownik (5299 tri): piętrowe naramienniki, garb, hełm z osłoną twarzy, pałka i tarcza (ciemne lico, wizjer, szewron, szyny światła — dzieci `shield`)                                                   | `hand_R`, `shield` (widoczność wg `shieldUp`), `baton`, `baton_tip`, `baton_hit`, `visor`                                           |
-| `enemy_executor.glb`                   | Egzekutor (5395 tri): manekin 1,2×, zakręcone rogi, ogromne naramienniki z kolcami, fartuch kata, świecący kręgosłup, rdzeń w ramie                                                                        | `hand_R`, `blade_hilt`, `chest_core`, `visor`; kod dodaje `executor_blade` wg `bladeSizeM`                                          |
-| `enemy_drone.glb`                      | Dron (936 tri): kadłub z kopułą czujnika, ciemne ramiona ze światłami pod silnikami, boczne i tylne światła, duże oko, lufa; początek układu w środku kadłuba, oko z przodu (+Z)                           | `eye` (pulsuje przy celowaniu), `rotor_LF/RF/LB/RB` (pivot w środku, obrót wokół Y), `muzzle`                                       |
-| `enemy_turret.glb`                     | Wieżyczka (1104 tri): ośmiokątny cokół z trzema łapami i siłownikami, kolumna z pierścieniem światła, głowica z osłonami, zasobnikami i radiatorem, podwójne lufy, oko nad lufami; spód na y = 0, przód +Z | `turret_head` (pivot w osi pionowej, obrót wokół Y), `barrels` (odrzut wzdłuż Z), `eye` (pulsuje przy celowaniu), `muzzle` (= dane) |
+| Plik                                   | Co to                                                                                                                                                                                                         | Węzły dla kodu                                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `enemy_trooper.glb`                    | Szturmowiec (13 541 tri): hełm legionisty z kilem i brwią nad wizjerem, poprzeczny grzebień centuriona ze świecącym rdzeniem, okrągłe naramienniki, fartuchy ud, akumulator na plecach, długa pałka z cewkami | `hand_R`, `baton`, `baton_tip`, `baton_hit`, `visor`                                                                                |
+| `enemy_gunner.glb`                     | Strzelec (13 347 tri): kanciasty hełm piechoty z głębokim daszkiem, goglami i lamami karku, płyty ud, plecak z radiem i anteną ze świecącym szczytem, karabin                                                 | `hand_R`, `rifle`, `muzzle`, `visor`                                                                                                |
+| `enemy_sniper.glb`                     | Snajper (12 704 tri): kaptur z tkaniny o ostrołukowym otworze i szpicu zgiętym do tyłu, monokular, wąskie barki, płaszcz i poły do łydek ze świecącymi krawędziami, długi karabin                             | `hand_R`, `rifle`, `muzzle`, `visor`, `eye` (soczewka lunety)                                                                       |
+| `enemy_shielder.glb`                   | Tarczownik (13 726 tri): hełm z nakarczkiem z lam, garb zasilacza, piętrowy lewy bark, wysoki karwasz, pałka i tarcza-wieża (ciemne lico, wizjer, szewron, szyny światła — dzieci `shield`)                   | `hand_R`, `shield` (widoczność wg `shieldUp`), `baton`, `baton_tip`, `baton_hit`, `visor`                                           |
+| `enemy_executor.glb`                   | Egzekutor (13 593 tri): manekin 1,2×, rogi byka z pasem światła, przyłbica z wizjerem w kształcie T, warstwowe barki z kolcami, skórzany fartuch kata, świecący kręgosłup, rdzeń w ramie                      | `hand_R`, `blade_hilt`, `chest_core`, `visor`; kod dodaje `executor_blade` wg `bladeSizeM`                                          |
+| `enemy_drone.glb`                      | Dron (3476 tri): garbaty kadłub z dziobem nad okiem, uniesione wirniki w pierścieniach (przechył niesie `pivot_*`), szpony, działko; początek układu w środku kadłuba, oko z przodu (+Z)                      | `eye` (pulsuje przy celowaniu), `rotor_LF/RF/LB/RB` (pivot w środku, obrót wokół Y), `muzzle`                                       |
+| `enemy_turret.glb`                     | Wieżyczka (4914 tri): trójnóg z siłownikami i trzema płytami osłony, klinowa głowica z policzkami pancerza wokół podwójnych luf, bęben z taśmą tylko z lewej, oko nad lufami; spód na y = 0, przód +Z         | `turret_head` (pivot w osi pionowej, obrót wokół Y), `barrels` (odrzut wzdłuż Z), `eye` (pulsuje przy celowaniu), `muzzle` (= dane) |
 | `enemy_turret_rover.glb`               | Wieżyczka jezdna (2744 tri): głowica jak wyżej na kadłubie z zasobnikami, błotniki, cztery terenowe koła, światła przejazdowe; `tools/blender/turret_rover.py`                                             | `undercarriage`, `hull` (zawieszenie), `wheel_FL/FR/RL/RR` (obrót X), `turret_head`, `barrels`, `eye`, `muzzle`                     |
 | `enemy_laser_rover.glb`                | Wieżyczka laserowa jezdna (2748 tri): kopuła z soczewką i chłodzeniem na tym samym podwoziu                                                                                                                | jak wyżej; `dome`, `charge`, `status` w `turret_head`                                                                               |
-| `enemy_projectile.glb`                 | wolny, dobrze widoczny pocisk wroga, wydłużony wzdłuż Z                                                                                                                                                    | — (do `InstancedMesh`)                                                                                                              |
-| `plasma_blade.glb`                     | ostrze plazmowe (872 tri): rękojeść z owijką 4 pasów, widełkami emitera, szczeliną mocy i pierścieniem głowicy                                                                                             | `hilt`, `grip`, `trim`, `emitter_ring`, `blade` (pivot u emitera — skaluj po Z do wysuwania), `blade_core`, `blade_tip`             |
-| `blaster.glb`                          | blaster z przegrzaniem                                                                                                                                                                                     | `frame`, `heat_vents` i `heat_cell` (kolor/emisja = poziom ciepła), `muzzle`                                                        |
-| `player_arm_R.glb`, `player_arm_L.glb` | rękawica taktyczna z rękawem i cybernetycznym karwaszem FPP (10 264 tri na rękę)                                                                                                                           | `forearm`, `wrist`, `palm`, 15 przegubów palców, `palm_center`, `resonance_core`, `socket_blade`, `socket_gun`, `socket_support`    |
-| `crate.glb`, `crate_small.glb`         | skrzynie 1 m i 0,5 m (interaktywne: chwyt i rzut), obręcze, narożniki i ukośne zastrzały na bokach (356 tri)                                                                                               | —                                                                                                                                   |
-| `pillar.glb`                           | filar 4 m z pilastrami, opaską w połowie i stopniowanymi głowicami (360 tri)                                                                                                                               | —                                                                                                                                   |
-| `wall_segment.glb`                     | ściana 4 × 3 m, grubość 0,4 m                                                                                                                                                                              | —                                                                                                                                   |
-| `cover_low.glb`                        | niska osłona 2 × 1 m z koroną, bocznym pasem i cokołem (176 tri)                                                                                                                                           | —                                                                                                                                   |
+| `enemy_projectile.glb`                 | wolny, dobrze widoczny pocisk wroga, wydłużony wzdłuż Z                                                                                                                                                       | — (do `InstancedMesh`)                                                                                                              |
+| `plasma_blade.glb`                     | ostrze plazmowe (872 tri): rękojeść z owijką 4 pasów, widełkami emitera, szczeliną mocy i pierścieniem głowicy                                                                                                | `hilt`, `grip`, `trim`, `emitter_ring`, `blade` (pivot u emitera — skaluj po Z do wysuwania), `blade_core`, `blade_tip`             |
+| `blaster.glb`                          | blaster z przegrzaniem                                                                                                                                                                                        | `frame`, `heat_vents` i `heat_cell` (kolor/emisja = poziom ciepła), `muzzle`                                                        |
+| `player_arm_R.glb`, `player_arm_L.glb` | rękawica taktyczna z rękawem i cybernetycznym karwaszem FPP (10 264 tri na rękę)                                                                                                                              | `forearm`, `wrist`, `palm`, 15 przegubów palców, `palm_center`, `resonance_core`, `socket_blade`, `socket_gun`, `socket_support`    |
+| `crate.glb`, `crate_small.glb`         | skrzynie 1 m i 0,5 m (interaktywne: chwyt i rzut), obręcze, narożniki i ukośne zastrzały na bokach (356 tri)                                                                                                  | —                                                                                                                                   |
+| `pillar.glb`                           | filar 4 m z pilastrami, opaską w połowie i stopniowanymi głowicami (360 tri)                                                                                                                                  | —                                                                                                                                   |
+| `wall_segment.glb`                     | ściana 4 × 3 m, grubość 0,4 m                                                                                                                                                                                 | —                                                                                                                                   |
+| `cover_low.glb`                        | niska osłona 2 × 1 m z koroną, bocznym pasem i cokołem (176 tri)                                                                                                                                              | —                                                                                                                                   |
 
 Model wroga wybiera pole `model` w `src/data/enemies/<id>.json` (nazwa pliku bez `.glb`). Brak pola: Strzelec i Snajper używają `enemy_gunner`, pozostałe humanoidy `enemy_trooper`; przy błędzie ładowania zostają bryły zastępcze (`EnemyView`, `DroneView`). Test `tests/unit/enemyModels.test.ts` pilnuje, że plik istnieje. Humanoidy używają skinningu i klipów; test `enemySkeleton.test.ts` sprawdza skin, budżet, komplet klipów i węzłów, kierunek lufy oraz niezależność 30 klonów.
 

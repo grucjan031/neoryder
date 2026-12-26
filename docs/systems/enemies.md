@@ -360,6 +360,7 @@ Kolejność losowań wroga (zmiana kolejności zmienia przebieg tego samego seed
   dron przy wyborze drogi z narożnika losuje `float(0, 2π)` jako przesunięcie kątowe próbek.
 - Strzelec/Snajper/Wieżyczka: wejście w `reposition` — `chance(0.5)` (strafe); `fire` — yaw, potem pitch (`float(−s, s)`);
   próba ściany `steer`: `float(0, repathJitter)` po każdej próbie; osłona: `chance(coverUse)`, potem `float(0, 2π)`; wychylenie bez losowania;
+  z mapą osłon wybór punktu i czasy ukrycia biorą osobny strumień `fork('cover')`;
   unik doskoku: `chance(dashDodgeChance)`, `chance(0.5)`; początek okna presji: `chance(groupAttack)`;
 - Szturmowiec/Tarczownik/Egzekutor: próba ściany — `chance(0.5)` (strona omijania) tylko gdy ściana, i zawsze `float(0, repathJitter)`;
   flankowanie: `chance(flankChance)`, `chance(0.5)`, `float(flankMinDeg, flankMaxDeg)`; unik: `chance(heavyDodgeChance)`;
@@ -431,6 +432,11 @@ rozbłysk widać również wtedy, gdy broń zasłania tułów. Siatki z `mat_ene
 ostrze Egzekutora i lasery celowania mają `userData.noOutline` (bez ciemnego konturu),
 żeby z odległości czytały się jak źródła światła. Żadne klipy nie sterują AI,
 hitboxami, czasem zadawania obrażeń ani rozpadem.
+
+Strefy trafień humanoidów (`src/data/hitboxes/`) wypieka z modeli i klipów `tools/hitboxes/bake.mjs`
+(po każdej zmianie GLB; `node tools/hitboxes/bake.mjs 0/4` … `3/4` w czterech procesach naraz).
+Środek głowy to czaszka wspólnego manekina, więc grzebień, rogi lub rura nad głową nie przesuwają
+strefy (`tests/unit/hitboxHead.test.ts`).
 
 Testy: `enemyAnimation.test.ts` (wybór klipów), `enemySkeleton.test.ts`
 (rzeczywiste GLB, skin, kości, wyposażenie, budżet, celowanie, 30 klonów,
@@ -548,6 +554,34 @@ i ich czyszczenie przy resecie, a `enemyView.test.ts` — osobny cache Strzelca,
 celowanie, pulsowanie i odrzut. Playwright `aiTest.spec.ts` sprawdza
 `spawn gunner 1` oraz utratę HP od pocisków z wyłączonym `god`, czekając
 na kroki symulacji przez `waitSimSteps` i `SIM_TIMEOUT`.
+
+### Strzelec przy osłonie
+
+Gdy scena daje mapę osłon (`EnemyManagerOptions.cover`), Strzelec przykleja się do osłony i wychyla zza niej.
+Mapa powstaje raz z bloków pokoju: osłona niska (wierzch 0,85–1,3 m, wychylenie górą i przy rogach) albo wysoka
+(od 1,7 m, tylko rogi). Bloki przepuszczające pociski, szklane, pochylone, sufity i `crate_small` nie są osłoną.
+Pokój bez punktów (np. `run19`) działa po staremu.
+
+- **Kiedy.** Te same warunki i szansa `coverUse` co dotąd, a dodatkowo raz przy pierwszym zauważeniu gracza.
+  Do punktu prowadzi tylko prosta droga całej sylwetki; bez takiego punktu działa dawne `findSpot`.
+- **Cykl.** Dojście → ukrycie 0,6–1,4 s (przysiad za niską) → wychylenie `aim` z zapowiedzią i tokenem `shot`
+  (nie krótsze niż `aimTelegraphS`) → seria `burst` przez co najmniej 0,9 s (łatwy: × `burstBreak`) → powrót `cooldown`.
+  Następne wychylenie najwcześniej po `cooldownS` od serii. Trafienie skraca wychylenie.
+- **Zmiana miejsca.** Po 3 wychyleniach, po 12 s, gdy gracz widzi go w ukryciu (0,35 s) albo dojście trwa ponad 4 s.
+- **Przerwania.** Ogłuszenie, chwyt, unik przed doskokiem, marsz trybu, teleport kopii Iluzjonisty, `jammed`,
+  brak celu i śmierć zwalniają punkt i token.
+- **Hurtboxy.** W przysiadzie są ściśnięte pionowo od stóp do 0,62 wysokości; kapsuła ruchu zostaje.
+- **Bez mapy osłon:** Bastion, Pająk, Łapacz, Znacznik, kopie, wrogowie stacjonarni, na podwoziu i szersi niż 0,35 m.
+- Strzał na ślepo jest wyłączony: wylot leży 1,27 m przed Strzelcem, więc pocisk startowałby za licem osłony lub w niej,
+  a widok nie ma czytelnej pozy.
+
+Kontrola w 30 sekund: `?scene=ai-test&debug=1&seed=gunner`, `kill all`, `spawn gunner 2`; Strzelcy chowają się za
+`cover_low`. Testy: `tests/unit/gunnerCover.test.ts`, `tests/unit/cover*.test.ts`.
+
+Przysiad widać na modelu (`cover/coverPose.ts`): biodra schodzą, stopy zostają na
+ziemi, wróg klęka, a lufa wystaje tuż nad niską osłoną. Kąty są w
+`tuning.enemies.cover` (`pose*`). `coverPose.test.ts` pilnuje na każdym modelu Strzelca,
+żeby czubek głowy zgadzał się z wysokością obniżonych hurtboxów.
 
 ## Dyrektor wrogów — F2-12
 

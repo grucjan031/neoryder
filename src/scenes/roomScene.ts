@@ -108,6 +108,7 @@ import {
   freezeStatic,
   partitionByTriangles,
 } from '../render/staticBatch';
+import { wallTrim } from '../world/wallTrim';
 import { FppViewModel } from '../render/fppViewModel';
 import {
   queryBladeArc,
@@ -170,7 +171,9 @@ import { cloneRoomModel } from './roomModels';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { Boss } from '../enemies/boss';
 import { EnemyManager, type SpawnOptions } from '../enemies/manager';
+import { buildCoverMap } from '../enemies/cover/coverMap';
 import type { StealthSpawn } from '../enemies/perception';
+import { prepareEnemyViews, referencedEnemies } from '../enemies/prepareViews';
 import { createEnemyView } from '../enemies/views';
 import { enemyWarmUp } from '../enemies/enemyWarmUp';
 import { renderWarmUpActive } from '../render/renderWarmUp';
@@ -866,6 +869,10 @@ export class RoomScene implements Scene {
     });
     this.root.add(this.spellFx.root);
 
+    const cover = buildCoverMap(
+      this.layout.blocks,
+      ctx.tuning.enemies.cover.map,
+    );
     this.manager = new EnemyManager(
       ctx,
       {
@@ -933,6 +940,7 @@ export class RoomScene implements Scene {
           y: p.y ?? 0,
           z: p.z,
         })),
+        ...(cover.points.length ? { cover } : {}),
       },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
@@ -1315,6 +1323,18 @@ export class RoomScene implements Scene {
     ]);
     if (this.powers.barrier) this.barrierView.prepare();
     this.lightningView.prepare(this.powers.all);
+    if (this.loadModels) {
+      await prepareEnemyViews(
+        referencedEnemies(
+          this.waves.waves,
+          this.layout,
+          this.node,
+          this.options.linearMission?.definition ??
+            missionDefinitions.get(this.run.missionId ?? ''),
+        ),
+        () => this.disposed,
+      );
+    }
     if (this.disposed) {
       this.fppView.dispose();
       return;
@@ -1618,6 +1638,21 @@ export class RoomScene implements Scene {
     this.retryPuzzle();
   }
 
+  /** Listwy, gzymsy i słupki ścian (`wallTrim`): tylko obraz, scalane z blokami pokoju. */
+  private addWallTrim(blocks: Group): void {
+    const pieces = wallTrim(this.layout);
+    if (!pieces.length) return;
+    const geometry = new BoxGeometry(1, 1, 1);
+    this.geometries.add(geometry);
+    for (const { material, position, size } of pieces) {
+      const mesh = new Mesh(geometry, getMaterial(material));
+      mesh.name = 'wall-trim';
+      mesh.position.copy(position);
+      mesh.scale.set(size.x, size.y, size.z);
+      blocks.add(mesh);
+    }
+  }
+
   private async buildLayout(
     bodyOnly: ReadonlySet<RoomDefinition['blocks'][number]> = new Set(),
   ): Promise<void> {
@@ -1729,6 +1764,7 @@ export class RoomScene implements Scene {
         );
       }),
     );
+    this.addWallTrim(blocks);
     if (this.props && this.props.aliveCount > 0) {
       const templates: Partial<
         Record<PropKind, ReturnType<typeof propTemplatesFromModel>>

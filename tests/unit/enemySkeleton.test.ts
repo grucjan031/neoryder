@@ -23,6 +23,7 @@ import gunner from '../../src/data/enemies/gunner.json';
 import sniper from '../../src/data/enemies/sniper.json';
 import shielder from '../../src/data/enemies/shielder.json';
 import executor from '../../src/data/enemies/executor.json';
+import { ENEMY_TRIANGLE_BUDGET } from './enemyModelBudget';
 
 async function load(name: string) {
   const file = readFileSync(
@@ -124,7 +125,8 @@ it.each([
           ),
         ).toBe(true);
       }
-      if (node instanceof SkinnedMesh) skin = node;
+      if (node instanceof SkinnedMesh && node.name === 'armored_body')
+        skin = node;
     });
     expect(skin).toBeDefined();
     expect(skin!.skeleton.bones).toHaveLength(53);
@@ -133,7 +135,7 @@ it.each([
     expect(skin!.geometry.getAttribute('skinWeight').count).toBe(
       skin!.geometry.getAttribute('position').count,
     );
-    expect(triangles).toBeLessThanOrEqual(6000);
+    expect(triangles).toBeLessThanOrEqual(ENEMY_TRIANGLE_BUDGET);
     expect(gltf.animations).toHaveLength(7);
     expect(gltf.animations.some((clip) => clip.name === 'Death01')).toBe(false);
     const names = new Set(gltf.animations.map((clip) => clip.name));
