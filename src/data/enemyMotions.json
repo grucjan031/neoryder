@@ -55,6 +55,30 @@
     "windup": 0.4098,
     "impact": 0.5082
   },
+  "Giant_Haymaker": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Giant_Smash": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Execute_Cleave": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Execute_Reap": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
   "Twin_Cross": {
     "durationS": 1.22,
     "loop": false,

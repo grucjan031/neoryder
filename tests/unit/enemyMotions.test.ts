@@ -268,6 +268,14 @@ it('kierunek ciała w dwóch orientacjach', () => {
     expect(strikeFor(77, i, false)).not.toBe(strikeFor(77, i + 1, false));
   }
 });
+it('kolos i egzekutor mają własne ciosy, a ciężki cios żołnierza zostaje wspólny', () => {
+  const own = (id: string) => variants(enemyDefinitions.get(id)!);
+  expect(own('colossus')).toEqual(['Giant_Haymaker', 'Giant_Smash']);
+  expect(own('executor')).toEqual(['Execute_Cleave', 'Execute_Reap']);
+  expect(own('assaulter')).toEqual([...strikes]);
+  for (const id of ['colossus', 'executor'])
+    for (const name of own(id)) expect(own('assaulter')).not.toContain(name);
+});
 it('podgląd wymusza wariant i kierunek', () => {
   const sample = new MotionSample();
   const ids = previewCases(trooper).map((c) => c.id);

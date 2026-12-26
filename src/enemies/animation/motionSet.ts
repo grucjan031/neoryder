@@ -91,8 +91,16 @@ const twin = [
   'Melee_SlashL',
   'Melee_Rising',
 ] as const;
+// Kolos i egzekutor biją własnym torem, a nie wspólną czwórką żołnierza.
+const giant = ['Giant_Haymaker', 'Giant_Smash'] as const;
+const executor = ['Execute_Cleave', 'Execute_Reap'] as const;
 export type Strike = (
-  typeof strikes | typeof hammer | typeof shield | typeof twin
+  | typeof strikes
+  | typeof hammer
+  | typeof shield
+  | typeof twin
+  | typeof giant
+  | typeof executor
 )[number];
 export function variants(d: EnemyDefinition): readonly Strike[] {
   switch (motionSet(d)) {
@@ -103,7 +111,8 @@ export function variants(d: EnemyDefinition): readonly Strike[] {
     case 'twin':
       return twin;
     case 'melee':
-      return strikes;
+      if (d.id === 'colossus') return giant;
+      return d.kind === 'executor' ? executor : strikes;
     default:
       return [];
   }
@@ -230,8 +239,8 @@ export function watchMotions(enemy: Enemy, bus?: EventBus) {
   const attack = (heavy: boolean, durationS: number) => {
     if (!choices.length) return;
     ctx.strike =
-      set === 'melee'
-        ? strikeFor(id, count, heavy && d.kind !== 'executor')
+      choices === strikes
+        ? strikeFor(id, count, heavy)
         : choices[count % choices.length];
     count++;
     ctx.telegraphS = durationS;
@@ -581,11 +590,10 @@ export class MotionSample {
     if (set !== 'rifle') {
       if (attacking) {
         const heavy =
-          set === 'melee' && !!d.attackTags?.includes(PIERCE_BLOCK_TAG);
-        const name =
-          heavy && d.kind !== 'executor'
-            ? 'Melee_Overhead'
-            : (ctx?.strike ?? variants(d)[0]!);
+          variants(d) === strikes && !!d.attackTags?.includes(PIERCE_BLOCK_TAG);
+        const name = heavy
+          ? 'Melee_Overhead'
+          : (ctx?.strike ?? variants(d)[0]!);
         this.continues = state !== 'telegraph';
         return this.phases(
           name,
