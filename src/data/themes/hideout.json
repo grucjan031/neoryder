@@ -42,6 +42,8 @@
     "hemiGround": "#35344e",
     "keyColor": "#7f8fc0",
     "citySurfaceDetail": 1,
+    "aoScale": 0.5,
+    "surfaceShaping": 0,
     "cityBumpStrength": 1,
     "cityHazardPeriod": 0.3,
     "enemyRimStrength": 0.85,

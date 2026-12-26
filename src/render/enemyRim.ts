@@ -51,6 +51,10 @@ const uniforms = {
   enemyRimFogStrength: { value: 0 },
   enemyRimHeightFog: { value: 0 },
   enemyRimFogCompensation: { value: 1 },
+  enemyFormShade: { value: 0 },
+  enemySurfShade: { value: 0 },
+  enemySurfEdge: { value: 0 },
+  enemySurfTint: { value: 0 },
 };
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
@@ -132,7 +136,14 @@ export function syncEnemyRim(): void {
   uniforms.enemyRimFogStrength.value = p.fogStrength;
   uniforms.enemyRimHeightFog.value = heightFogPerM(p);
   uniforms.enemyRimFogCompensation.value = p.fogCompensation;
+  const v = tuning.vfx;
+  uniforms.enemyFormShade.value = clamp01(v.enemyFormShade);
+  uniforms.enemySurfShade.value = clamp01(v.enemySurfShade);
+  uniforms.enemySurfEdge.value = clamp01(v.enemySurfEdge);
+  uniforms.enemySurfTint.value = clamp01(v.enemySurfTint);
 }
+
+const clamp01 = (x: number): number => Math.min(Math.max(x, 0), 1);
 
 const declarations = /* glsl */ `
 uniform float enemyRimStrength;
@@ -147,7 +158,32 @@ uniform float enemyRimFogNear;
 uniform float enemyRimFogFar;
 uniform float enemyRimFogStrength;
 uniform float enemyRimHeightFog;
-uniform float enemyRimFogCompensation;`;
+uniform float enemyRimFogCompensation;
+uniform float enemyFormShade;
+uniform float enemySurfShade;
+uniform float enemySurfEdge;
+uniform float enemySurfTint;
+varying vec3 vEnemySurf;`;
+
+/**
+ * Powierzchnia pancerza z atrybutu `_SURF` modeli v3 (`tools/blender/enemy_kit.py`): x = cień
+ * szczelin, y = wypukła krawędź (przetarta farba), z = odcień części. Model bez atrybutu dostaje
+ * z WebGL stałe zero, czyli brak zmian. Cieniowanie formy (światło z góry w trzech stopniach)
+ * działa na wszystkich wrogach; z odległością słabnie, żeby sylwetka zostawała czerwona.
+ */
+const surface = /* glsl */ `
+  {
+    float surfNear = 1.0 - 0.6 * smoothstep(enemyRimNear, enemyRimFar, vViewPosition.z);
+    vec3 surfNormal = inverseTransformDirection(normal, viewMatrix);
+    float surfTop = surfNormal.y * 0.5 + 0.5;
+    float surfBand = 0.5 * smoothstep(0.30, 0.36, surfTop) + 0.5 * smoothstep(0.60, 0.66, surfTop);
+    diffuseColor.rgb *= 1.0 - enemyFormShade * surfNear * (1.0 - surfBand);
+    float surfHas = step(1e-4, vEnemySurf.z);
+    diffuseColor.rgb *= 1.0 + enemySurfTint * surfHas * (vEnemySurf.z * 2.0 - 1.0);
+    diffuseColor.rgb *= 1.0 - enemySurfShade * surfNear * smoothstep(0.12, 0.85, vEnemySurf.x);
+    float surfEdge = enemySurfEdge * surfNear * smoothstep(0.35, 0.95, vEnemySurf.y) * (1.0 - vEnemySurf.x);
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.5 + vec3(0.10, 0.06, 0.05), surfEdge);
+  }`;
 
 function emission(rimScale: string): string {
   return /* glsl */ `
@@ -173,11 +209,20 @@ export function addEnemyRim(material: Material, rimScale: number): void {
   const scale = rimScale.toFixed(2);
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute vec3 _surf;\nvarying vec3 vEnemySurf;',
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvEnemySurf = _surf;',
+      );
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>${declarations}`)
       .replace(
         '#include <emissivemap_fragment>',
-        `#include <emissivemap_fragment>${emission(scale)}`,
+        `#include <emissivemap_fragment>${surface}${emission(scale)}`,
       );
   };
   material.customProgramCacheKey = () => `enemyRim${scale}`;

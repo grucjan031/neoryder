@@ -224,7 +224,7 @@ const aimAxis = new Vector3();
 const up = new Vector3(0, 1, 0);
 const templates = new Map<string, Promise<Object3D | null>>();
 /** Domyślny model archetypu, gdy dane nie podają pola model. */
-const defaultModel = (kind: string): string =>
+export const defaultModel = (kind: string): string =>
   rifleman({ kind }) ? 'enemy_gunner' : 'enemy_trooper';
 /** Wczytuje i stylizuje model GLB wroga (cache po nazwie); null przy błędzie. */
 /** Pył i iskry spod powalonego wroga. */
@@ -636,8 +636,8 @@ export class EnemyView {
   }
 
   /**
-   * Boss dzieli model z Egzekutorem; wyróżnia go korona ostrzy z czerwonym pierścieniem za głową
-   * i peleryna z płyt. Części siedzą na kości tułowia (ruszają się z klipami), układ w metrach modelu.
+   * Szefa wyróżnia korona ostrzy z czerwonym pierścieniem za głową (pelerynę ma w modelu).
+   * Części siedzą na kości tułowia (ruszają się z klipami), układ w metrach modelu.
    */
   private decorateBoss(instance: Object3D): void {
     instance.updateWorldMatrix(true, true);
@@ -650,18 +650,11 @@ export class EnemyView {
       kind: 'enemy' | 'enemyDark' | 'enemyGlow',
       position: [number, number, number],
       rotation: [number, number, number] = [0, 0, 0],
-      parent?: Object3D,
-    ): Mesh => {
+    ): void => {
       this.fallbackGeometries.push(geometry);
       const mesh = new Mesh(geometry, getMaterial(kind));
       mesh.name = 'boss_decor';
       if (kind === 'enemyGlow') mesh.userData.noOutline = true;
-      if (parent) {
-        mesh.position.set(...position);
-        mesh.rotation.set(...rotation);
-        parent.add(mesh);
-        return mesh;
-      }
       new Matrix4()
         .copy(boneInverse)
         .multiply(
@@ -671,7 +664,6 @@ export class EnemyView {
         )
         .decompose(mesh.position, mesh.quaternion, mesh.scale);
       spine.add(mesh);
-      return mesh;
     };
     const [hx, hy, hz] = BOSS_HALO;
     place(new TorusGeometry(hx, 0.04, 4, 32), 'enemyGlow', [0, hy, hz]);
@@ -685,28 +677,6 @@ export class EnemyView {
         'enemy',
         [Math.cos(angle) * r, hy + Math.sin(angle) * r, hz - 0.01],
         [0, 0, angle - Math.PI / 2],
-      );
-    }
-    for (const side of [-1, 1]) {
-      const cape = place(
-        new BoxGeometry(0.36, 1.05, 0.04),
-        'enemyDark',
-        [side * 0.19, 1.2, -0.27],
-        [0.16, 0, side * 0.05],
-      );
-      place(
-        new BoxGeometry(0.34, 0.03, 0.05),
-        'enemyGlow',
-        [0, -0.5, 0],
-        [0, 0, 0],
-        cape,
-      );
-      place(
-        new BoxGeometry(0.03, 0.9, 0.05),
-        'enemyGlow',
-        [side * 0.16, 0, 0],
-        [0, 0, 0],
-        cape,
       );
     }
   }
