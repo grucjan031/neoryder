@@ -1718,9 +1718,10 @@ export const tuning = {
     warnS: 0.9,
     cooldownS: 12,
     targetHealth: 20,
-    /** Drzwi i platformy: prędkość oraz luz, poniżej którego styk nie zatrzymuje ruchu. */
+    /** Drzwi i platformy: prędkość, zapas na stopy pasażera i odstęp, w którym bryła staje przed postacią. */
     moveSpeedMps: 1.8,
     moverSlackM: 0.12,
+    moverClearM: 0.1,
     /** Spadający ładunek. */
     dropDamage: 220,
     dropMarginM: 1.2,
@@ -2383,7 +2384,8 @@ export const tuning = {
      * `decoyDissolveS` czas rozpadu kopii w szum, `spawnGlitchS` zakłócenie przy rozstawieniu formacji, `blinkFadeInS` pojawianie się Mignięcia po teleporcie, `blinkWindupFade` o ile gaśnie w zapowiedzi, `blinkRetryS` przerwa po nieudanej próbie wyboru punktu, `glitchHz` i `flickerHz` częstotliwość migotania modelu
      * (render), `flickerDepth` głębokość migotania ukrytego Cienia (ułamek jego widoczności),
      * `landingAnglesDeg` kolejne kąty od kierunku „za plecami” próbowane przy teleporcie (`landingShrink`
-     * skraca promień w drugim przebiegu), `landingProbeM` zasięg szukania podłoża pod punktem lądowania,
+     * skraca promień w drugim przebiegu), `landingProbeM` zasięg szukania podłoża pod punktem lądowania, `landingRiseM` największy uskok w górę
+     * na drodze od gracza do tego punktu,
      * `blobRadiusM` i `blobOpacity` plama cienia pod prawdziwym Iluzjonistą.
      */
     concealment: {
@@ -2398,6 +2400,7 @@ export const tuning = {
       landingAnglesDeg: [0, 35, -35, 70, -70, 110, -110],
       landingShrink: 0.7,
       landingProbeM: 0.7,
+      landingRiseM: 0.45,
       blobRadiusM: 0.62,
       blobOpacity: 0.75,
     },
@@ -2541,8 +2544,9 @@ export const tuning = {
     /**
      * Siatka bezpieczeństwa (`src/enemies/stranded.ts`): wróg z trasą do gracza, który przez `afterS` nie
      * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
+     * Tkwiący w bryle przez `buriedS` wchodzi od nowa zawsze.
      */
-    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2 },
+    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2, buriedS: 1.5 },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,
@@ -3021,10 +3025,12 @@ export const tuning = {
     mirrorProbeDelayFrames: 40,
     dripPeriodS: 1.8,
   },
-  /** Ruchome elementy scenografii: hamowanie linii, luz pełnych brył, zasięg odgłosów rytmu. */
+  /** Ruchome elementy scenografii: hamowanie linii, luz na bok i odstęp przed czołem pełnych brył, zasięg odgłosów rytmu. */
   movingPieces: {
     rampS: 0.7,
-    slackM: 0.04,
+    slackM: 0.01,
+    // Bliżej niż ok. 7 cm kontroler Rapiera ciągnie postać za kinematyczną bryłą i wpycha ją w ościeże.
+    clearM: 0.1,
     beatRangeM: 16,
   },
   /** Ekrany `voiceScreen` (run31): tempo wypisywania, postój gotowego zdania, przerwa i próg „mało zdrowia”. */

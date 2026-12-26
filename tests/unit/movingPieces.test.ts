@@ -123,6 +123,7 @@ describe('MovingPieces', () => {
       moving: new MovingPieces(world, [door, belt], {
         rampS: 0.5,
         slackM: 0.04,
+        clearM: 0.06,
       }),
     };
   };
