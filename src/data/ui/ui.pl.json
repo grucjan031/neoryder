@@ -12,8 +12,16 @@
   "reset": "Przywróć domyślne",
   "resume": "Wznów",
   "leave": {
-    "hub": { "title": "Wrócić do kryjówki?", "message": "Bieżący run lub misja zostanie przerwany. Postęp zapisany do tej pory zostaje.", "confirm": "Wróć do kryjówki" },
-    "menu": { "title": "Wyjść do menu głównego?", "message": "Bieżąca rozgrywka zostanie przerwana. Postęp zapisany do tej pory zostaje.", "confirm": "Menu główne" }
+    "hub": {
+      "title": "Wrócić do kryjówki?",
+      "message": "Bieżący run lub misja zostanie przerwany. Postęp zapisany do tej pory zostaje.",
+      "confirm": "Wróć do kryjówki"
+    },
+    "menu": {
+      "title": "Wyjść do menu głównego?",
+      "message": "Bieżąca rozgrywka zostanie przerwana. Postęp zapisany do tej pory zostaje.",
+      "confirm": "Menu główne"
+    }
   },
   "path": {
     "mainMenu": "Menu główne",

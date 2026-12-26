@@ -75,12 +75,16 @@ const text = z
     keys: z.string(),
     hp: z.string(),
     credits: z.string(),
+    price: z.string(),
     layer: z.string(),
     kills: z.string(),
     headshots: z.string(),
     headshotData: z.string(),
     time: z.string(),
     heal: z.string(),
+    healAmount: z.string(),
+    healFull: z.string(),
+    tags: z.record(z.string(), z.string()),
     upgrade: z.string(),
     rooms: z.string(),
     implants: z.string(),
@@ -173,6 +177,8 @@ export interface RunScreenView {
     synergies?: string[];
   }[];
   healPrice?: number;
+  /** Ile zdrowia przywróci leczenie na tym ekranie; 0 = zdrowie pełne. */
+  healAmount?: number;
   fallbackCredits?: number;
 }
 
@@ -370,12 +376,14 @@ export class HtmlRunScreens implements RunScreens {
           [text.kills, String(summary.kills)],
           [
             text.headshots,
-            fill(text.headshotData, {
-              n: summary.headshotKills ?? 0,
-              data:
-                (summary.headshotKills ?? 0) *
-                progression.rewards.dataPerHeadshotKill,
-            }),
+            summary.headshotKills
+              ? fill(text.headshotData, {
+                  n: summary.headshotKills,
+                  data:
+                    summary.headshotKills *
+                    progression.rewards.dataPerHeadshotKill,
+                })
+              : '0',
           ],
           [text.rooms, String(summary.roomsCleared)],
           [text.layer, String(summary.layerReached)],
@@ -540,7 +548,7 @@ export class HtmlRunScreens implements RunScreens {
       }
       const row = this.group('run-screen__actions');
       const heal = this.button(
-        `${text.heal} — ${view.healPrice ?? 0} ${text.credits}`,
+        `${this.healLabel(view)} — ${fill(text.price, { n: view.healPrice ?? 0 })}`,
         () =>
           void this.confirmBuy(text.heal, view.healPrice ?? 0, view, () =>
             actions.buy?.('heal'),
@@ -548,13 +556,17 @@ export class HtmlRunScreens implements RunScreens {
         row,
       );
       heal.classList.add('run-screen__heal');
-      heal.disabled = view.state.credits < (view.healPrice ?? 0);
+      heal.disabled =
+        view.state.credits < (view.healPrice ?? 0) || view.healAmount === 0;
       this.button(text.leave, () => actions.next(), row);
       this.barHint();
     } else if (view.screen === 'rest') {
-      const heal = this.button(text.heal, () => actions.rest?.('heal'));
+      const heal = this.button(this.healLabel(view), () =>
+        actions.rest?.('heal'),
+      );
       heal.classList.add('run-screen__heal');
-      this.primary(heal);
+      // Przy pełnym zdrowiu lepszym wyborem jest ulepszenie, więc leczenie nie jest wyróżnione.
+      if (view.healAmount !== 0 || !view.offers?.length) this.primary(heal);
       const cards = this.group('run-screen__offers');
       for (const offer of view.offers ?? [])
         this.offer(
@@ -569,6 +581,13 @@ export class HtmlRunScreens implements RunScreens {
       this.line(text.placeholder);
       this.button(text.next, () => actions.next());
     }
+  }
+
+  private healLabel({ healAmount }: RunScreenView): string {
+    if (healAmount === undefined) return text.heal;
+    return healAmount > 0
+      ? fill(text.healAmount, { n: healAmount })
+      : text.healFull;
   }
 
   private clearSplash(): void {
@@ -818,13 +837,13 @@ export class HtmlRunScreens implements RunScreens {
         const chip = document.createElement('span');
         chip.className = 'run-screen__tag';
         const path = tag.replace(/^#/, '');
+        chip.dataset.tag = path;
         if (path === 'melee' || path === 'power' || path === 'gun') {
           chip.dataset.path = path;
           const label = document.createElement('b');
           label.textContent = text.paths[path];
-          chip.append(label, ' ');
-        }
-        chip.append(tag);
+          chip.append(label);
+        } else chip.append(text.tags[path] ?? path);
         tags.append(chip);
         if (index < tagList.length - 1) tags.append(' ');
       });
@@ -847,7 +866,7 @@ export class HtmlRunScreens implements RunScreens {
     if (offer.price !== undefined)
       this.detail(
         button,
-        `${offer.price} ${text.credits}`,
+        fill(text.price, { n: offer.price }),
         'price',
       ).dataset.disabledHint = copy.insufficient;
     return button;

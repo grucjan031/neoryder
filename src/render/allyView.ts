@@ -32,6 +32,7 @@ import { inOutfit, loadBody, loadClips } from '../scenes/hubNpcs';
 import { allyOutfits } from '../progression/cosmetics';
 import { readCosmeticSelection } from '../progression/cosmeticSave';
 import { getMaterial, gradientMap } from './materials';
+import { softenLight } from './softenLight';
 import { loadWeaponScene } from './weaponModelLoader';
 
 /** Siatki `npc_civilian.glb` noszone przez każdego sojusznika i warianty góry stroju. */
@@ -56,23 +57,6 @@ const CLIP = {
 } as const;
 // GLTFLoader usuwa kropki z nazw węzłów (PropertyBinding.sanitizeNodeName): DEF-hand.R → DEF-handR.
 const HAND_BONE = 'DEF-handR';
-
-/**
- * Ściska sumę świateł do `max` z zachowaniem barwy. Kilka mocnych lamp misji naraz dawało jasnym
- * ubraniom wartości dużo powyżej 1, czyli płaską białą sylwetkę bez cieni.
- */
-function softenLight(material: Material, max: number): void {
-  const limit = max.toFixed(3);
-  material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <opaque_fragment>',
-      `float allyPeak = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b));
-      outgoingLight *= ${limit} * (1.0 - exp(-allyPeak / ${limit})) / max(allyPeak, 1e-4);
-      #include <opaque_fragment>`,
-    );
-  };
-  material.customProgramCacheKey = () => `ally-soft-light:${limit}`;
-}
 
 /**
  * Widok sojusznika: postać z `npc_civilian.glb` w stroju z danych, broń w dłoni, cyanowy znacznik

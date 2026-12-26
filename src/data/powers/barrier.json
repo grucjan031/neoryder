@@ -1,7 +1,7 @@
 {
   "id": "barrier",
   "name": "Bariera",
-  "summary": "Kopuła wokół Ciebie zatrzymuje wrogie pociski, a Ty możesz z niej strzelać.",
+  "summary": "Kopuła wokół ciebie zatrzymuje wrogie pociski, a Ty możesz z niej strzelać.",
   "icon": "powers/barrier",
   "kind": "barrier",
   "cost": 30,

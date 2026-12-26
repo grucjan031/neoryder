@@ -50,6 +50,8 @@ for (const kind of ['noodles', 'cat']) {
     async ({ page }) => {
       // Kot staje przy postaci tylko w swoim rejonie peronu.
       if (kind === 'cat') await command(page, CAT_SPOT);
+      // Zwolniony czas: przy obciążonym komputerze jedna klatka nie przeskakuje całego okna pomiaru.
+      await command(page, 'timescale 0.3');
       expect(await command(page, 'cutaway ' + kind)).toBe('true');
       await expect
         .poll(() => query(page, 'hubCutaway'))
@@ -68,6 +70,7 @@ for (const kind of ['noodles', 'cat']) {
       );
       const d = await sample.jsonValue();
       if (!d) throw new Error('Brak pomiaru w połowie ujęcia');
+      await command(page, 'timescale 1');
       expect(d.t).toBeLessThan(0.58);
       const noodles = kind === 'noodles';
       const contact = distance(d.hand, noodles ? d.chin : d.cat);

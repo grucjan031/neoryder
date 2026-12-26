@@ -116,7 +116,7 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | K kryjówka 9/10         | zrobione, scalone (`20bbcd5d`): cel E, ustępujący przechodnie, zapełnione podłogi, światło, wycinanie wnętrz, kolizje po obrysie, panel Seweryna                                                                              |
 | L poprawki z uwag       | zrobione, scalone 26 XII (mapy, misje, perki, efekty, straż ruchu kapsuły)                                                                                                                                                    |
 | etap 4                  | pula run1–run33 w obu sektorach zrobiona (elita bez run12/13/15/21; bot przeszedł 24 z 27 runów na run31–33); czeka: pełne testy z e2e, przegląd całości                                                                      |
-| M przegląd całości      | w toku, gałąź `odbior`, worktree `neoryder-run28`: przejście całej gry od menu do bossa, pełne e2e, poprawki                                                                                                                  |
+| M przegląd całości      | zrobione, scalone 26 XII: przejście gry od menu do bossów (PL i EN, 720p i 1080p), poprawki ekranów, HUD, tekstów i Zbrojowni; fabuła spójna. Pełne e2e do puszczenia na końcowej wersji po N i O                             |
 | O balans po PR 136–139  | w toku, gałąź `balans`, worktree `neoryder-run30`: pomiar po ekwipunku, ostrzach żywiołów i kryciu się strzelców, wyrównanie trudności                                                                                        |
 | N oprawa misji          | w toku, gałąź `misje-oprawa`, worktree `neoryder-run29`: najuboższe misje (na pewno M04, M08, M10) do poziomu map runu, bez zmian rozgrywki                                                                                   |
 
@@ -131,6 +131,8 @@ Otwarte:
 - `map:qa` ostrzega o pustych połaciach podłogi w run9 i run14 oraz o starszych drobiazgach w run20, run24, run25 i boss6; błędów nie ma.
 - Obrazki z ComfyUI (37) podmienić na wersje Codexa po resecie jego limitu; najpierw `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
 - Misje wyglądają ubożej od map runu (gładkie ściany, mało detalu), najwyraźniej M04, M08 i M10.
+- `runRewards.json`: karty +120 XP i +180 XP mogą stanąć obok siebie, jedna jest wtedy zawsze gorsza.
+- Teksty: „spell” i „moc” używane zamiennie; „Testy map”, narzędzia debug w pauzie i „Nieznana scena” tylko po polsku.
 - Do oceny ręczną grą: rozjazd ścieżek (Strzelec), Rezonans na poziomach 20–30, dźwięki.
 
 Praktyczne:

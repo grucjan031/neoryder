@@ -476,6 +476,9 @@ zatrzymuje się w hitstopie i pauzie oraz zgadza się z czasem mocy w Skupieniu.
 Wyświetla dziesiąte części sekundy („1.4 s”). `setViewYaw` i `step` odświeżają też
 klasę `hud--no-flashes`.
 
+Czytelność na jasnych mapach: `.hud` ma miękkie, ciemne gradienty w rogach i pod licznikiem fal,
+a małe podpisy 11–12 px z ciemną obwódką (sprawdź `?scene=room-test&room=run16` i `run5`).
+
 ## Kontrola w 30 sekund
 
 `?scene=arena&loadout=gunner&debug=1`: sprawdź segmenty zdrowia po obrażeniach,
@@ -597,7 +600,8 @@ nakłada się na nie. Zamykają je ten sam klawisz, Tab, Esc lub przycisk „Wr�
 „Implanty (n)” (nazwa, etykieta rzadkości Zwykły/Rzadki/Epicki/Legendarny, opis;
 pusto: „Brak implantów. Zdobywaj je w nagrodach, sklepach i na odpoczynku.”),
 „Synergie (n)” (aktywne; pusto: „Brak aktywnych synergii.”), „Moce” i „Broń i moduły”
-(ostrze oraz bronie z modułami: `nazwa: opis`, albo „bez modułów”). Opisy mocy i synergii
+(ostrze oraz bronie z modułami: `nazwa: opis`, albo „bez modułów”),
+a gdy gracz ma założone przedmioty, „Przedmioty” (ikona, poziom, premie i działające premie zestawów). Opisy mocy i synergii
 pochodzą z `descriptions.pl.json`. Stopka: „Tab lub Esc: wróć do gry”. Węzeł DOM
 istnieje tylko w czasie otwarcia.
 
@@ -617,6 +621,12 @@ Tekst dekoracyjny ma `aria-hidden`, ciepłą biel, bursztynowy nagłówek i ciem
 gradient pod spodem. Pasek przy napisie ładowania sygnalizuje pracę.
 `prefers-reduced-motion` wyłącza animację zmiany i paska; `fx=lite` wyłącza
 obrazy, porady i pasek splashu.
+
+Gdy scena nie wstanie, zamiast niej jest ekran `src/ui/startError.ts` nad płótnem gry: powód
+i dwa wyjścia (kryjówka, menu główne), z fokusem na pierwszym. Powód zrozumiały dla gracza
+(misja zablokowana, brak punktu kontrolnego, „Na czas” przed ukończeniem misji) scena zgłasza
+przez `StartBlockedError` (`src/core/startBlocked.ts`); każdy inny błąd daje ogólną radę, a jego
+treść zostaje w konsoli.
 
 `pickSplash(maxAct = 1, all = getSplashes(), random = Math.random)` wybiera
 jednostajnie losowo spośród wszystkich odblokowanych splashartów (`entry.act <= maxAct`),

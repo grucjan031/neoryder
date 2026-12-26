@@ -22,12 +22,12 @@
       },
       {
         "id": "infernoBlade",
-        "name": "Ostrze inferno",
+        "name": "Inferno",
         "description": "Podpala wrogów, a ciężkim ciosem wywołuje wybuch na płonącym celu."
       },
       {
         "id": "voltBlade",
-        "name": "Ostrze elektryczne",
+        "name": "Elektryczne",
         "description": "Ogłusza przez przeciążenie, a na koniec combo, przy ciężkim ciosie i cięciu w biegu razi pobliskich wrogów łukiem."
       },
       {

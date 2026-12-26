@@ -41,7 +41,7 @@ const MERGE_RARITIES = [1, 2, 3, 4] as const;
 const nameOf = (item: GearItem): string => gearDefinition(item.defId).name;
 const rarityName = (rarity: GearRarity): string => text.rarities[rarity - 1]!;
 
-/** Zbrojownia: zakładanie ekwipunku, porównanie, rozbiórka i łączenie. */
+/** Panel „Ekwipunek”: zakładanie przedmiotów, porównanie, rozbiórka i łączenie. */
 export const createGearPanel: HubPanelFactory = (ctx) => {
   const { manager } = ctx;
   const root = el('div', 'gear');
@@ -67,6 +67,10 @@ export const createGearPanel: HubPanelFactory = (ctx) => {
   const percent = (n: number): string =>
     format(text.merge.percent, { n: number(Math.round(n * 100)) });
 
+  /** Zmiana w toku; kliknięcie w trakcie zapisu czeka na jej koniec, zamiast przepaść bez śladu. */
+  let current: Promise<void> = Promise.resolve();
+  let queued = false;
+
   async function store(): Promise<boolean> {
     try {
       await ctx.save();
@@ -81,8 +85,19 @@ export const createGearPanel: HubPanelFactory = (ctx) => {
   }
 
   async function run(change: () => string): Promise<void> {
+    if (busy) {
+      if (queued) return;
+      queued = true;
+      await current;
+      queued = false;
+    }
     if (busy || disposed || unsaved) return;
     busy = true;
+    current = apply(change);
+    await current;
+  }
+
+  async function apply(change: () => string): Promise<void> {
     try {
       const done = change();
       refresh();
@@ -110,7 +125,7 @@ export const createGearPanel: HubPanelFactory = (ctx) => {
   }
 
   async function salvage(item: GearItem): Promise<void> {
-    if (busy || disposed || unsaved) return;
+    if (disposed || unsaved) return;
     const name = nameOf(item);
     const n = number(gearConfig.salvage[item.rarity - 1]!);
     const confirmed = await uiConfirm({
@@ -186,7 +201,7 @@ export const createGearPanel: HubPanelFactory = (ctx) => {
   /* ---------- Zakładka „Ekwipunek” ---------- */
 
   function renderWorn(): HTMLElement {
-    const box = el('section', 'gear__worn');
+    const box = el('section', 'gear__worn ui-scroll');
     box.setAttribute('aria-label', text.worn);
     box.append(el('h3', 'ui-kicker', text.worn));
     const worn = equippedBySlot(manager);
@@ -710,7 +725,9 @@ export const createGearPanel: HubPanelFactory = (ctx) => {
     });
     go.dataset.key = 'merge';
     go.disabled = picked.length !== cost || unsaved;
-    bench.append(head, cells, tools, renderOdds(chosen), go);
+    const foot = el('div', 'gear__go');
+    foot.append(go);
+    bench.append(head, cells, tools, renderOdds(chosen), foot);
     return [source, bench];
   }
 

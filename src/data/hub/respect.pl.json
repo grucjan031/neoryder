@@ -4,7 +4,7 @@
       "id": "obcy",
       "minLevel": 1,
       "title": "Ktoś z zewnątrz",
-      "caption": "Na peronie jeszcze nikt Cię nie zna."
+      "caption": "Na peronie jeszcze nikt cię nie zna."
     },
     {
       "id": "swoj",
@@ -16,25 +16,25 @@
       "id": "uznanie",
       "minLevel": 10,
       "title": "Pewne ręce",
-      "caption": "Na Kamiennej mówi się o Tobie przy zupie."
+      "caption": "Na Kamiennej mówi się o tobie przy zupie."
     },
     {
       "id": "podziw",
       "minLevel": 15,
       "title": "Nadzieja peronu",
-      "caption": "Kiedy wracasz, ktoś zawsze zapala Ci światło."
+      "caption": "Kiedy wracasz, ktoś zawsze zapala ci światło."
     },
     {
       "id": "filar",
       "minLevel": 20,
       "title": "Filar Kamiennej",
-      "caption": "Nowi pytają o Ciebie, zanim zapytają o drogę."
+      "caption": "Nowi pytają o ciebie, zanim zapytają o drogę."
     },
     {
       "id": "legenda",
       "minLevel": 26,
       "title": "Legenda Iskry",
-      "caption": "Na górze opowiadają o Tobie ludzie, którzy nigdy tu nie zeszli."
+      "caption": "Na górze opowiadają o tobie ludzie, którzy nigdy tu nie zeszli."
     }
   ],
   "npcs": [
@@ -64,7 +64,7 @@
       "id": "szron",
       "lines": {
         "obcy": "Nazwisko, sektor, kto poręczył. Potem herbata.",
-        "swoj": "Meldunek przyjęty. Twój haczyk na tablicy: czternasty. Nie gubić.",
+        "swoj": "Meldunek przyjęty. Twój haczyk na tablicy: dalej siódmy. Nie gubić.",
         "uznanie": "Daję ci trudniejsze drzwi. Łatwe biorą ci, którzy się uczą.",
         "podziw": "Na odprawie pokazuję twoje trasy. Cudzych już nie rysuję.",
         "filar": "Jak mnie zabraknie przy tablicy, kreda leży po lewej. Ludzie posłuchają.",
@@ -119,7 +119,7 @@
       "id": "ewa",
       "lines": {
         "obcy": "Stawiasz ciężko piętę. Zapamiętam.",
-        "swoj": "Twój ślad już znam. Lewa pięta lżej. Dobrze.",
+        "swoj": "Twój ślad już znam. Prawa pięta lżej. Dobrze.",
         "uznanie": "Idziesz przodem. Ja patrzę na boki.",
         "podziw": "Byłam na twoim szlaku w Hutach. Pół dnia. Końca nie znalazłam.",
         "filar": "Nowym pokazuję twoje ślady. Mówię: tak. Więcej nie trzeba.",

@@ -109,14 +109,14 @@ Wśród przywiezionych na plac akordowców jest Tymon, zabrany podczas nalotu na
 **Zniszczenie przekaźnika Chóru (Warstwa 7):**
 **Bajt:** Nośna spadła do zera! Wszystkie czerwone sygnatury wokół targu właśnie zgasły.
 **Wolan:** Większość cywili wraca do siebie. Kilku starszych ludzi już nie wstanie, ich serca nie wytrzymały pętli. Zostaw ich medykom z budek i podejdź do Tymona, sprawdź czy oddycha.
-**Tymon:** *(cicho, z trudem łapiąc oddech, na otwartym kanale z nadajnika Kuriera)* Co... gdzie jesteśmy? Co się, kurwa, stało z prądem na Bulwarze?
+**Tymon:** [Cicho, z trudem łapie oddech.] Co... gdzie jesteśmy? Co się, kurwa, stało z prądem na Bulwarze?
 **Mira:** Tymon. Trzymaj się pionu, jedziemy na dół.
 **Tymon:** Słyszałem ich wszystkich naraz. To było… spokojne. Pierwszy raz w głowie nie było żadnego szumu, tylko jeden takt.
 **Szron:** Przekaźnik padł. Zabierz go w stronę wschodniej rampy, Kurier. Zanim Orbis przyśle nowy oddział z góry.
 
 ### Po misji (kryjówka)
 
-**Mira:** *(w wagonie-warsztacie, podając kubek z wodą)* Pij powoli. Ręce przestaną się trząść za dziesięć minut.
+**Mira:** [Podaje mu kubek z wodą.] Pij powoli. Ręce przestaną się trząść za dziesięć minut.
 **Tymon:** Nie trzęsą się z zimna. Zastanawiam się tylko, co im jest w tych przychodniach, kiedy światło zgaśnie do końca.
 **Wolan:** Zostały jeszcze cztery godziny zapasu, zanim wyłączą awaryjne generatory. Musimy wejść na Maszt przed świtem, żeby nie trzymać dołu miasta bez sieci przez kolejny dzień.
 **Szron:** Potrzebujemy wejścia do środka Masztu od fundamentów w Hutach. Osłony zewnętrzne padły, ale wszystkie główne bramy i szyby towarowe mają osobne szyfrowanie.

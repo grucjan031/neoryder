@@ -99,7 +99,7 @@ it.each(['pl', 'en'])(
     }
     expect(names.size).toBe(32);
     expect(texts.gearSetInfo('ghost').name).toBe(
-      lang === 'pl' ? 'Widmo Helixy' : 'Helix Ghost',
+      lang === 'pl' ? 'Widmo Helixy' : 'Helixa Phantom',
     );
     i18n.setLanguageForTests('pl');
     vi.resetModules();
@@ -109,7 +109,7 @@ it('pokazuje znak i przecinek', () => {
   expect(gearSetInfo('ghost').two).toBe('Odnowienie uniku −8%');
   expect(
     describeGearTrigger(gearDefinitions.get('ghost_core')!.trigger!),
-  ).toContain('1,5 s');
+  ).toContain('1,5\u00a0s');
   expect(
     describeGearModifier({ stat: 'damageTaken', type: 'mult', value: 0.8 }),
   ).toContain('−20%');

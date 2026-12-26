@@ -61,6 +61,8 @@ export interface RewardRollState {
   outcome: 'victory' | 'death';
   /** `rewardMult` poziomu zagrożenia runu (jak w `computeRunRewards`). */
   rewardMult: number;
+  /** Najwyższy poziom postaci: karty doświadczenia nic by nie dały, więc nie wchodzą do wyboru. */
+  maxLevel?: boolean;
   /**
    * Stan Klasera: zebrane fragmenty i licznik litości. Brak pola = bez fragmentów w losowaniu.
    * `force` (debug) wymusza kartę fragmentu.
@@ -180,12 +182,15 @@ export function rollRunRewardCards(
     }
   }
   const mult = state.outcome === 'death' ? config.deathStockMult : 1;
+  const stock = state.maxLevel
+    ? config.stock.filter((entry) => entry.kind !== 'xp')
+    : config.stock;
   for (
     let index = 0;
-    cards.length < config.cardCount && index < config.cardCount;
+    cards.length < config.cardCount && index < stock.length;
     index += 1
   ) {
-    const entry = config.stock[index % config.stock.length]!;
+    const entry = stock[index]!;
     cards.push({
       id: `${entry.kind}:stock${index}`,
       kind: entry.kind,
@@ -279,10 +284,12 @@ function rollGearCard(
     cards.flatMap((card, i) => (fits(card.kind) ? [i] : []));
   // Najpierw zapas XP: karta NOX zostaje w wyborze, więc ekwipunek nie spowalnia warsztatu.
   const stock = slotsOf((kind) => kind === 'xp');
+  // Na najwyższym poziomie kart XP nie ma: przedmiot zajmuje puste miejsce po nich.
+  const free = !!state.maxLevel && cards.length < config.cardCount;
   const slots = stock.length
     ? stock
     : slotsOf((kind) => kind !== 'legendFragment');
-  if (!slots.length) return;
+  if (!free && !slots.length) return;
   const tier =
     config.gearWeights.filter((t) => state.rewardMult >= t.minMult).at(-1) ??
     config.gearWeights[0]!;
@@ -291,7 +298,7 @@ function rollGearCard(
   const index = weights.findIndex((w) => (roll -= w) < 0);
   const rarity = (index < 0 ? weights.length : index + 1) as GearRarity;
   const defId = rng.pick([...gearDefinitions.keys()]);
-  cards[rng.pick(slots)] = {
+  cards[free ? cards.length : rng.pick(slots)] = {
     id: 'gear:' + defId,
     kind: 'gear',
     item: rollGear(defId, rarity, rng),

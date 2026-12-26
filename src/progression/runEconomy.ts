@@ -57,6 +57,18 @@ export class RunEconomy {
     implants.set(this.run.state.implants, { adjustHealth: false });
     return stats.get('maxHealth');
   }
+  /** Ile zdrowia faktycznie przybędzie po leczeniu w sklepie albo na odpoczynku. */
+  healAmount(): number | undefined {
+    const { economy } = this.sector;
+    const { screen } = this.run;
+    if (!economy || (screen !== 'shop' && screen !== 'rest')) return undefined;
+    const max = this.maxHealth();
+    const share =
+      screen === 'shop' ? economy.shopHealFraction : economy.restHealFraction;
+    return Math.ceil(
+      Math.max(0, Math.min(max * share, max - this.run.state.hp)),
+    );
+  }
   offerReward(): readonly string[] {
     if (this.run.screen !== 'reward') return [];
     if (this.rewardNode !== this.run.state.currentNodeId) {

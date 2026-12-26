@@ -188,7 +188,7 @@
         {
           "id": "melUndying",
           "name": "Nieśmiertelny",
-          "description": "Raz na pokój śmiertelny cios zostawia Ci 1 pkt zdrowia, odrzuca wrogów w promieniu {radiusM} m i daje {invulnS} s odporności.",
+          "description": "Raz na pokój śmiertelny cios zostawia ci 1 pkt zdrowia, odrzuca wrogów w promieniu {radiusM} m i daje {invulnS} s odporności.",
           "cost": 3,
           "params": {
             "radiusM": 7,

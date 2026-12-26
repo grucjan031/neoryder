@@ -599,6 +599,8 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   });
   start.classList.add('missions-panel__start');
   start.dataset.action = 'start-run';
+  const footer = el('div', 'missions-panel__footer');
+  footer.append(start);
   const setStartLabel = (label: string): void => {
     const node = start.querySelector('.ui-button__label');
     if (node) node.textContent = label;
@@ -615,7 +617,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     squadPicker.root,
     status,
     seedLabel,
-    start,
+    footer,
   );
   root.append(mainCol, side);
 

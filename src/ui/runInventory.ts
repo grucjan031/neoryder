@@ -15,6 +15,21 @@ import descriptionData from '../data/ui/descriptions.pl.json';
 import bladeText from '../data/ui/buildSelect.pl.json';
 import textData from '../data/ui/inventory.pl.json';
 import './runScreens.css';
+import gearText from '../data/ui/gear.pl.json';
+import { format } from '../core/i18n';
+import type { GearItem, GearRarity, GearSlot } from '../core/metaTypes';
+import {
+  gearDefinition,
+  gearModifiers,
+  gearTrigger,
+  resolveGear,
+} from '../progression/gear';
+import {
+  describeGearModifier,
+  describeGearTrigger,
+  gearSetInfo,
+} from '../progression/gearText';
+import { createGearIcon } from './gearIcon';
 import { createRunPanel } from './runPanel';
 import { getLanguage } from '../core/i18n';
 import { createPowerIcon } from './powerIcon';
@@ -40,6 +55,7 @@ const text = z
     powerLevel: z.string(),
     powerStats: z.string(),
     weapons: z.string(),
+    gear: z.string(),
     noModules: z.string(),
     blade: z.string(),
     close: z.string(),
@@ -61,6 +77,8 @@ export interface InventoryEntry {
   tags?: string[];
   /** Moc: id do ikony i jej poziom. */
   power?: { id: string; level: number };
+  /** Założony przedmiot z ekwipunku: dane ikony i poziom. */
+  gear?: { slot: GearSlot; set: string; rarity: GearRarity };
 }
 
 export interface RunInventoryView {
@@ -70,6 +88,8 @@ export interface RunInventoryView {
   synergies: InventoryEntry[];
   powers: InventoryEntry[];
   weapons: { name: string; modules: InventoryEntry[] }[];
+  /** Założone przedmioty, a po nich działające premie zestawów. */
+  gear: InventoryEntry[];
   blade?: string;
 }
 
@@ -84,6 +104,34 @@ const tagsActive = (
     ([tag, count]) => tags.filter((entry) => entry === tag).length >= count,
   );
 
+function gearEntries(items: readonly GearItem[]): InventoryEntry[] {
+  return [
+    ...items.map((item): InventoryEntry => {
+      const def = gearDefinition(item.defId);
+      const trigger = gearTrigger(item);
+      return {
+        name: def.name,
+        description: [
+          ...gearModifiers(item, '').map(describeGearModifier),
+          ...(trigger ? [describeGearTrigger(trigger)] : []),
+        ].join(' · '),
+        gear: { slot: def.slot, set: def.set, rarity: item.rarity },
+      };
+    }),
+    ...resolveGear(items)
+      .sets.filter(({ active }) => active.length > 0)
+      .map(({ setId, active }): InventoryEntry => {
+        const set = gearSetInfo(setId);
+        return {
+          name: format(gearText.item.set, { name: set.name }),
+          description: active
+            .map((pieces) => (pieces === 2 ? set.two : set.four))
+            .join(' · '),
+        };
+      }),
+  ];
+}
+
 /** Widok ekwipunku z danych runu lub areny; czysta funkcja, bez DOM. */
 export function buildRunInventoryView(
   source: {
@@ -91,6 +139,7 @@ export function buildRunInventoryView(
     implants?: readonly string[];
     credits?: number;
     powerLevels?: PowerLevels;
+    gear?: readonly GearItem[];
   },
   definitions: ReadonlyMap<string, ImplantDefinition> = implantDefinitions,
 ): RunInventoryView {
@@ -148,12 +197,13 @@ export function buildRunInventoryView(
       }),
     })),
     blade: blade?.name ?? source.loadout.blade,
+    gear: gearEntries(source.gear ?? []),
   };
 }
 
 export type RunInventoryState = Pick<
   RunState,
-  'loadout' | 'implants' | 'credits' | 'powerLevels'
+  'loadout' | 'implants' | 'credits' | 'powerLevels' | 'gear'
 >;
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -320,6 +370,21 @@ export class RunInventoryMenu {
             ),
           );
         }
+        if (entry.gear) {
+          const { slot, set, rarity } = entry.gear;
+          li.classList.add('run-inventory__item--gear');
+          li.dataset.gearRarity = String(rarity);
+          const icon = createGearIcon(slot, set, rarity);
+          icon.classList.add('run-inventory__icon');
+          li.append(icon);
+          head.append(
+            element(
+              'span',
+              'run-inventory__rarity',
+              gearText.rarities[rarity - 1],
+            ),
+          );
+        }
         li.append(head, element('p', undefined, entry.description));
         ul.append(li);
       }
@@ -390,6 +455,11 @@ export class RunInventoryMenu {
     middle.append(synergies, powers);
     const right = column(text.columns.weapons);
     right.append(weapons);
+    if (view.gear.length) {
+      const gear = section(text.gear);
+      gear.append(list(view.gear, ''));
+      right.append(gear);
+    }
     this.body.replaceChildren(left, middle, right);
   }
 

@@ -4,7 +4,7 @@ Schowek mieści 120 sztuk, wliczając założone. Po jednej sztuce trafia do rdz
 
 ## Nagrody
 
-Po losowaniu legendy niezależny strumień gear może zastąpić jedną zwykłą kartę (65%). Zastępuje najpierw kartę XP z zapasu, a dopiero bez niej inną zwykłą kartę, więc nie odbiera dochodu NOX i nie spowalnia warsztatu. Po dwóch odebranych wyborach bez przedmiotu kolejny zawiera go na pewno. Wybranie przedmiotu zeruje licznik, także przy automatycznej rozbiórce. Po śmierci wypadają poziomy I–III, po zwycięstwie I–IV. Progi mnożnika zagrożenia i wagi zawiera `src/data/meta/runRewards.json`.
+Po losowaniu legendy niezależny strumień gear może zastąpić jedną zwykłą kartę (65%). Zastępuje najpierw kartę XP z zapasu, a dopiero bez niej inną zwykłą kartę, więc nie odbiera dochodu NOX i nie spowalnia warsztatu. Na najwyższym poziomie kart XP nie ma, więc przedmiot staje w pustym miejscu obok karty NOX. Po dwóch odebranych wyborach bez przedmiotu kolejny zawiera go na pewno. Wybranie przedmiotu zeruje licznik, także przy automatycznej rozbiórce. Po śmierci wypadają poziomy I–III, po zwycięstwie I–IV. Progi mnożnika zagrożenia i wagi zawiera `src/data/meta/runRewards.json`.
 
 Odbiór przy pełnym schowku daje NOX według poziomu, odpowiednio 15, 40, 120, 350 lub 900. Karta pokazuje tę kwotę. Odbiór zajmuje oczekujący wybór tylko raz. Zapis v14 zachowuje starsze dane bez ekwipunku, odrzuca indywidualnie wadliwe sztuki i czyści błędne sloty.
 
@@ -21,7 +21,7 @@ Dwie części dają stałą premię, cztery uruchamiają dodatkową synergię. R
 | Zestaw         | 2 części                 | 4 części                                                                                       | Rdzeń IV / V                                                         |
 | -------------- | ------------------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Kieł Kurogane  | atak szybciej o 4%       | parowanie daje +25% obrażeń wręcz na 4 s (8 s)                                                 | egzekucja leczy 6 / 10 HP (4 s)                                      |
-| Szlif Iskry    | +12% kondycji            | zabójstwo wręcz daje +18% ruchu i +15% obrażeń wręcz na 3 s (5 s)                              | trafienie wręcz powoduje krwawienie przez 3 / 5 s (5 s)              |
+| Szlif Iskry    | +12% wytrzymałości       | zabójstwo wręcz daje +18% ruchu i +15% obrażeń wręcz na 3 s (5 s)                              | trafienie wręcz powoduje krwawienie przez 3 / 5 s (5 s)              |
 | Echo Orbis     | +10% energii             | zabójstwo mocą zwraca 15 energii (3 s)                                                         | użycie mocy daje +12 / 18% obrażeń mocy na 4 s (6 s)                 |
 | Puls Helixy    | +10% regeneracji energii | trafienie mocą przenosi 40% obrażeń na kolejny cel do 5 m (3 s)                                | zabójstwo mocą wywołuje wybuch przy celu, 3 m, 18 / 28 obrażeń (4 s) |
 | Sokół Orbis    | +3% obrażeń              | co szóste trafienie w ciągu 6 s zadaje +60% obrażeń                                            | zabójstwo bronią palną usuwa 20 / 35 ciepła (3 s)                    |
@@ -46,4 +46,4 @@ Chłodzenie dotyczy aktywnej broni z ciepłem. Halny i Grawiton nie przegrzewaj�
 
 ## Sprawdzenie ręczne
 
-W konsoli debug kryjówki użyj `gear give fang_core 4`, `gear fill 1 119`, `gear list` i `reward roll`. Na karcie sprzętu sprawdź komunikat o NOX, następnie odbierz ją i sprawdź saldo. `gear clear` opróżnia schowek bez cofania licznika. Panel stacji należy do osobnego etapu.
+W konsoli debug kryjówki użyj `gear give fang_core 4`, `gear fill 1 119`, `gear list` i `reward roll`. Na karcie sprzętu sprawdź komunikat o NOX, następnie odbierz ją i sprawdź saldo. `gear clear` opróżnia schowek bez cofania licznika. Panel stacji: `src/ui/hub/gearPanel.ts`.

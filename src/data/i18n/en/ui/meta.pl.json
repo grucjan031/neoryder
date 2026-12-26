@@ -27,7 +27,7 @@
         "description": "Keepsakes from defeated bosses, medals and side jobs."
       },
       "equipment": {
-        "title": "Armory",
+        "title": "Gear",
         "description": "Four gear slots, a stash, and merging weaker items into better ones."
       },
       "upgrades": {
@@ -39,7 +39,6 @@
         "description": "The old tuner in the intake shaft teaches spells for NOX. Each one has three levels."
       }
     },
-    "placeholder": "Temporary screen. The full station will be available in a future update.",
     "path": "Iskra Hideout",
     "close": "Close",
     "closeHint": "Press {back} to close. Look at the station and press {power2} to open it again.",

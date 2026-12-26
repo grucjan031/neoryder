@@ -1,7 +1,7 @@
 {
   "id": "spectralArmor",
   "name": "Widmowy pancerz",
-  "summary": "Przez kilka sekund widmowe płyty przyjmują ciosy za Ciebie.",
+  "summary": "Przez kilka sekund widmowe płyty przyjmują ciosy za ciebie.",
   "icon": "powers/spectralArmor",
   "kind": "spectralArmor",
   "cost": 30,
@@ -15,7 +15,7 @@
       "patches": []
     },
     {
-      "description": "Trwa 6 s i pochłania 60%. Kto uderzy Cię wręcz, sam dostaje 25 obrażeń.",
+      "description": "Trwa 6 s i pochłania 60%. Kto uderzy cię wręcz, sam dostaje 25 obrażeń.",
       "patches": [
         {
           "op": "add",

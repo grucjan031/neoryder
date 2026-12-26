@@ -4,13 +4,13 @@
       "name": "Kurogane Fang"
     },
     "edge": {
-      "name": "Spark Edge"
+      "name": "Iskra Edge"
     },
     "echo": {
       "name": "Orbis Echo"
     },
     "pulse": {
-      "name": "Helix Pulse"
+      "name": "Helixa Pulse"
     },
     "scope": {
       "name": "Orbis Falcon"
@@ -19,10 +19,10 @@
       "name": "Kurogane Salvo"
     },
     "spark": {
-      "name": "Spark Node"
+      "name": "Iskra Node"
     },
     "ghost": {
-      "name": "Helix Ghost"
+      "name": "Helixa Phantom"
     }
   },
   "stats": {

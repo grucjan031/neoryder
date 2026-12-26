@@ -385,6 +385,8 @@ export class MainMenu {
       second.classList.remove('ui-button--primary');
       second.classList.add('ui-button--secondary');
       primary.append(first, second);
+      // Stan zapisanego runu stoi przy „Kontynuuj run”, nie pod Kryjówką.
+      if (continueIsPrimary) resume.after(status);
     };
     const runReady = saveStore
       .loadRun()

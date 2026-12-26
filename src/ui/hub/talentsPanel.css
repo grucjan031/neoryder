@@ -251,7 +251,7 @@
 }
 .talents-node[aria-pressed='true'] .talents-node__medal {
   outline: 2px solid var(--c-text);
-  outline-offset: 4px;
+  outline-offset: 1px;
 }
 /* Fokus klawiatury i pada: pierścień wokół obrazka zamiast ramki przycisku. */
 .talents-panel .talents-node.ui-interactive:focus-visible {
@@ -259,8 +259,8 @@
   box-shadow: none !important;
 }
 .talents-node:focus-visible .talents-node__medal {
-  outline: 4px solid var(--c-accent-strong);
-  outline-offset: 4px;
+  outline: 3px solid var(--c-accent-strong);
+  outline-offset: 1px;
 }
 .talents-node--new .talents-node__medal {
   animation: talents-bought 0.5s var(--ease);

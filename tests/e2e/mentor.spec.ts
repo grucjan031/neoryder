@@ -1,7 +1,7 @@
 import hideout from '../../src/data/hub/hideout.json' with { type: 'json' };
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { LOAD_TIMEOUT, waitSimSteps } from './helpers';
+import { LOAD_TIMEOUT, savedMeta, waitSimSteps } from './helpers';
 
 const command = (page: Page, line: string) =>
   page.evaluate((l) => window.__neoryder?.command(l), line);
@@ -82,6 +82,9 @@ test('mentor: zakup i ulepszenie klawiaturą przeżywają odświeżenie strony',
   expect(bought.powerLevels?.grab).toBe(2);
   expect(bought.loadout.powers).toContain('grab');
   expect(bought.data).toBeLessThan(before);
+  await expect
+    .poll(async () => (await savedMeta(page))?.data)
+    .toBe(bought.data);
 
   await page.reload();
   await ready(page, 'hub');

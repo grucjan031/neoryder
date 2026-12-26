@@ -309,7 +309,17 @@
 }
 .missions-panel__start {
   justify-content: center;
+  width: 100%;
+}
+/* Przy 720p kolumna się przewija; start runu zostaje w zasięgu wzroku, a karty pod nim gasną. */
+.missions-panel__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex: none;
   margin-top: auto;
+  padding-top: var(--sp-4);
+  background: linear-gradient(transparent, var(--c-panel-solid) var(--sp-4));
 }
 .missions-panel__briefing {
   display: grid;
