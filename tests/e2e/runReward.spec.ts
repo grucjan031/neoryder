@@ -85,7 +85,14 @@ test('nieodebrany wybór czeka w kryjówce, a komenda reward roll go odnawia', a
   await command(page, 'reward roll');
   const cards = page.getByTestId('reward-card');
   await expect(cards).toHaveCount(3);
-  await expect(cards.first()).toHaveAttribute('data-kind', 'xp');
+  // Wszystko odblokowane: bez broni i dodatków, najwyżej jeden przedmiot, resztę wypełnia zapas.
+  const kinds = await cards.evaluateAll((items) =>
+    items.map((item) => item.getAttribute('data-kind')),
+  );
+  expect(kinds).not.toContain('weapon');
+  expect(kinds).not.toContain('module');
+  expect(kinds.filter((kind) => kind === 'gear').length).toBeLessThan(2);
+  expect(kinds.some((kind) => kind === 'xp' || kind === 'data')).toBe(true);
   if (shots) await shot(page, 'wybor-nagrody-wszystko');
   await command(page, 'reward claim 1');
   await expect(page.getByTestId('reward-choice')).toHaveCount(0);

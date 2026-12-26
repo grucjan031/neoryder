@@ -6,13 +6,13 @@ Raport generuje `npm run balance:economy`. Wszystkie czasy oznaczają godziny ak
 
 | Profil      | 1. karabin | 6 karabinów |  Dron | Pełny zestaw drona |   50% |  100% |
 | ----------- | ---------: | ----------: | ----: | -----------------: | ----: | ----: |
-| Strzelec    |       0,13 |        2,40 |  4,70 |               5,17 |  7,72 | 36,75 |
-| Kolekcjoner |       0,13 |        4,12 | 13,32 |              14,18 |  6,27 | 35,85 |
+| Strzelec    |       0,13 |        2,40 |  4,82 |               5,20 |  7,72 | 36,95 |
+| Kolekcjoner |       0,13 |        4,12 | 13,32 |              14,18 |  6,62 | 35,85 |
 | Ostrze/Moc  |      22,89 |       25,85 | 30,78 |              31,57 | 10,50 | 34,87 |
 
 Katalog obejmuje 120 pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
 
-**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 119/120 pozycji i 1447 NOX. Brakuje core:feedbackLoop. Potrzeba zwycięstwa z przewagą mocy. Sama korekta cen nie wystarczy.
+**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 119/120 pozycji i 1282 NOX. Brakuje core:feedbackLoop. Potrzeba zwycięstwa z przewagą mocy. Sama korekta cen nie wystarczy.
 
 ## Dochód i ograniczenia
 
@@ -20,8 +20,8 @@ Dochód brutto na godzinę obejmuje cały horyzont. Wydatki i zapas przy 100% po
 
 | Profil      |  Czas |  NOX/h | Wydano NOX | Zapas przy 100% | Brak NOX |
 | ----------- | ----: | -----: | ---------: | --------------: | -------: |
-| Strzelec    | 38,55 | 706,78 |      26059 |              12 |      172 |
-| Kolekcjoner | 38,55 | 697,44 |      25139 |              53 |      169 |
+| Strzelec    | 38,55 | 706,78 |      26119 |              60 |      173 |
+| Kolekcjoner | 38,55 | 696,27 |      25129 |              18 |      169 |
 | Ostrze/Moc  | 38,55 | 683,43 |      23829 |             195 |      165 |
 
 Po 100% saldo rośnie bez kolejnych zakupów w tym katalogu. Inne wydatki, np. na sojuszników, są poza modelem.
@@ -33,15 +33,15 @@ Komórki podają NOX i liczbę posiadanych pozycji po ostatniej sesji zakończon
 | Godzina |   Strzelec | Kolekcjoner | Ostrze/Moc |
 | ------- | ---------: | ----------: | ---------: |
 | 1       |    80 (10) |     90 (12) |     2 (11) |
-| 2       |   145 (18) |     69 (22) |   131 (18) |
-| 5       |    53 (41) |    148 (48) |   182 (39) |
-| 8       |   125 (60) |     30 (66) |   244 (55) |
-| 10      |   170 (69) |     45 (71) |   229 (58) |
-| 15      |   214 (83) |    129 (85) |   213 (65) |
-| 20      |    95 (95) |     15 (97) |   264 (71) |
-| 25      |  319 (104) |   159 (106) |    67 (88) |
-| 30      |  117 (112) |   157 (113) |   42 (104) |
-| Koniec  | 1187 (120) |  1747 (120) | 2517 (120) |
+| 2       |   145 (19) |     69 (23) |   131 (19) |
+| 5       |   133 (40) |    128 (48) |   182 (39) |
+| 8       |    65 (60) |    215 (65) |   244 (55) |
+| 10      |    20 (69) |     10 (71) |   229 (58) |
+| 15      |   154 (83) |     94 (85) |   213 (65) |
+| 20      |    35 (95) |    300 (96) |   264 (71) |
+| 25      |  259 (104) |   124 (106) |    67 (88) |
+| 30      |   57 (112) |   122 (113) |   42 (104) |
+| Koniec  | 1127 (120) |  1712 (120) | 2517 (120) |
 
 ### Udział źródeł dochodu
 
@@ -49,12 +49,12 @@ Każda komórka podaje kwotę i udział w przychodzie NOX. Nagrody za pierwsze p
 
 | Źródło          |       Strzelec |    Kolekcjoner |     Ostrze/Moc |
 | --------------- | -------------: | -------------: | -------------: |
-| Runy            | 14347 (52,66%) | 14347 (53,36%) | 14347 (54,46%) |
-| Misje fabularne |  4074 (14,95%) |  4074 (15,15%) |  4074 (15,46%) |
+| Runy            | 14347 (52,66%) | 14347 (53,45%) | 14347 (54,46%) |
+| Misje fabularne |  4074 (14,95%) |  4074 (15,18%) |  4074 (15,46%) |
 | Misje poboczne  |    215 (0,79%) |    215 (0,80%) |    215 (0,82%) |
-| 1 z 3           |  7965 (29,23%) |  7605 (28,29%) |  7065 (26,82%) |
+| 1 z 3           |  7965 (29,23%) |  7560 (28,17%) |  7065 (26,82%) |
 | Medale          |    140 (0,51%) |    140 (0,52%) |    140 (0,53%) |
-| Osiągnięcia     |    305 (1,12%) |    305 (1,13%) |    305 (1,16%) |
+| Osiągnięcia     |    305 (1,12%) |    305 (1,14%) |    305 (1,16%) |
 | Tydzień         |     80 (0,29%) |     80 (0,30%) |     80 (0,30%) |
 | Freeplay        |    120 (0,44%) |    120 (0,45%) |    120 (0,46%) |
 

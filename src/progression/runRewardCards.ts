@@ -275,9 +275,13 @@ function rollGearCard(
     (state.gear.pity < config.gearPityRuns && !rng.chance(config.gearChance))
   )
     return;
-  const slots = cards.flatMap((card, i) =>
-    card.kind === 'legendFragment' ? [] : [i],
-  );
+  const slotsOf = (fits: (kind: RewardCardKind) => boolean) =>
+    cards.flatMap((card, i) => (fits(card.kind) ? [i] : []));
+  // Najpierw zapas XP: karta NOX zostaje w wyborze, więc ekwipunek nie spowalnia warsztatu.
+  const stock = slotsOf((kind) => kind === 'xp');
+  const slots = stock.length
+    ? stock
+    : slotsOf((kind) => kind !== 'legendFragment');
   if (!slots.length) return;
   const tier =
     config.gearWeights.filter((t) => state.rewardMult >= t.minMult).at(-1) ??

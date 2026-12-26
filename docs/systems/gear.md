@@ -4,7 +4,7 @@ Schowek mieści 120 sztuk, wliczając założone. Po jednej sztuce trafia do rdz
 
 ## Nagrody
 
-Po losowaniu legendy niezależny strumień gear może zastąpić jedną zwykłą kartę (65%). Po dwóch odebranych wyborach bez przedmiotu kolejny zawiera go na pewno. Wybranie przedmiotu zeruje licznik, także przy automatycznej rozbiórce. Po śmierci wypadają poziomy I–III, po zwycięstwie I–IV. Progi mnożnika zagrożenia i wagi zawiera `src/data/meta/runRewards.json`.
+Po losowaniu legendy niezależny strumień gear może zastąpić jedną zwykłą kartę (65%). Zastępuje najpierw kartę XP z zapasu, a dopiero bez niej inną zwykłą kartę, więc nie odbiera dochodu NOX i nie spowalnia warsztatu. Po dwóch odebranych wyborach bez przedmiotu kolejny zawiera go na pewno. Wybranie przedmiotu zeruje licznik, także przy automatycznej rozbiórce. Po śmierci wypadają poziomy I–III, po zwycięstwie I–IV. Progi mnożnika zagrożenia i wagi zawiera `src/data/meta/runRewards.json`.
 
 Odbiór przy pełnym schowku daje NOX według poziomu, odpowiednio 15, 40, 120, 350 lub 900. Karta pokazuje tę kwotę. Odbiór zajmuje oczekujący wybór tylko raz. Zapis v14 zachowuje starsze dane bez ekwipunku, odrzuca indywidualnie wadliwe sztuki i czyści błędne sloty.
 
