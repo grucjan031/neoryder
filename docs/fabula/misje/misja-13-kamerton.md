@@ -92,9 +92,18 @@ Na miejscu dowodzi doktor Agata Lind, dawna uczennica Wolan. Traktuje kamertony 
 **Bajt:** Widzę skok obciążenia na sieci zakładu. Jak wpinasz skrypt, ochrona dostaje żółtą lampę na piętrze — masz kilkanaście sekund utrzymania, zanim kapsuły puszczą blokadę.
 **Wolan:** Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli.
 
+**Dowolne skrzydło — przerwane połączenie:**
+**Wolan:** Zerwali połączenie, licznik się cofnął. Odsuń ich od konsoli, zanim komuś stanie serce.
+
 **Skrzydło Wschodnie — po odłączeniu:**
 **Wolan:** Pierwsza szóstka jest czysta, funkcje życiowe w normie.
 **Mira:** Słyszysz ten trzask w eterze? Ich ludzie przy drzwiach stracili czerwone tarcze, kurwa, wreszcie. Wykorzystaj to, zanim zresetują układy!
+
+**Skrzydło Zachodnie — start procedury:**
+**Wolan:** Skrypt wszedł, licznik ruszył. Stań między nimi a konsolą.
+
+**Skrzydło Północne — start procedury:**
+**Wolan:** Ostatni rząd. Tętna ledwo trzymają, więc nie dopuść nikogo do konsoli.
 
 **Skrzydło Zachodnie i Północne (warstwy 4–6):**
 **Bajt:** Dwa skrzydła wygaszone. Na korytarzach robi się tłoczno, ściągają wszystkich z górnego skrzydła kampusu.
