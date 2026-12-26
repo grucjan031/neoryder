@@ -193,7 +193,9 @@ it('lifts the enemy, moves its head hurtbox into the prone pose and restores it 
     (collider) => f.hurtboxes.get(collider.handle)?.headshot,
   )!;
   f.hit(14, { ...east, y: 0.15 });
-  const proneStep = Math.ceil(f.settings.vfx.enemyKnockdown.fallS / SIM_DT) + 1;
+  // Pozycja leżąca zaczyna się od uderzenia pleców w klipie.
+  const proneStep =
+    Math.ceil(f.settings.vfx.enemyKnockdown.clipImpactS / SIM_DT) + 1;
   const recoveryStep = Math.ceil(f.settings.enemies.knockdownStunS / SIM_DT);
   let peak = 0;
   for (let i = 0; i < proneStep; i++) {

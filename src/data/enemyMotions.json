@@ -1,10 +1,10 @@
 {
   "Melee_Idle_Loop": {
-    "durationS": 4.8,
+    "durationS": 6.0,
     "loop": true
   },
   "Rifle_Idle_Loop": {
-    "durationS": 4.8,
+    "durationS": 5.8,
     "loop": true
   },
   "Pistols_Ready_Loop": {

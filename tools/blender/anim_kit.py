@@ -118,6 +118,7 @@ class Motion:
         self.beats = beats
         self.length = beats[-1][0]
         self.loop = loop
+        self.breath = None
         self.lead = {**LEAD, **(lead or {})}
         self.tracks = {}
         for name, value in stance.items():
@@ -128,6 +129,23 @@ class Motion:
                 keys.append((self.length, keys[0][1]))
             self.tracks[name] = Track(keys, loop)
 
+    def breathing(self, period=2.1, gain=1.0):
+        """Ciągły oddech i przenoszenie ciężaru pod kluczami pętli, żeby żadna poza nie zamierała."""
+        self.breath = (max(1, round(self.length / period)), max(1, round(self.length / (2.3 * period))), gain)
+        return self
+
+    def breathe(self, t, out):
+        breaths, sways, gain = self.breath
+        turn_of = 2 * math.pi * t / self.length
+        # W chwili zero wszystko jest zerem, więc wejście z innych klipów zostaje bez skoku.
+        b, s = math.sin(breaths * turn_of) * gain, math.sin(sways * turn_of) * gain
+        late = (math.cos(breaths * turn_of) - 1) * 0.5 * gain
+        for name, shift in (("hip", (0.014 * s, 0.006 * late, 0.012 * late)), ("hipr", (0.6 * b, 1.4 * s, 1.2 * s)),
+                            ("chest", (-2.8 * b, -1.6 * s, 1.8 * s)), ("head", (1.6 * late, 0.8 * s, -2.4 * s)),
+                            ("sh", (2.4 * b, 1.2 * b, 2.4 * b))):
+            if name in out:
+                out[name] = tuple(v + d for v, d in zip(out[name], shift))
+
     def pose(self, t):
         out = {}
         for name, track in self.tracks.items():
@@ -135,6 +153,8 @@ class Motion:
             # Na końcach klipu przesunięcie zanika, żeby początek i koniec były dokładnie pozą wyjściową.
             fade = 1.0 if self.loop else min(1.0, t / 0.08, (self.length - t) / 0.08)
             out[name] = track.at(t + lead * max(0.0, fade))
+        if self.breath:
+            self.breathe(t, out)
         return out
 
 

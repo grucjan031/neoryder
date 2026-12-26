@@ -440,7 +440,7 @@ it.each([trooper, gunner])(
         error,
         impact,
       });
-      expect(impact).toBe(Math.ceil(0.27 / dt));
+      expect(impact).toBe(Math.ceil(0.34 / dt));
       expect(peak).toBeLessThanOrEqual(standing);
       expect(low).toBeGreaterThanOrEqual(-0.03);
       expect(gap).toBeLessThanOrEqual(0.12);

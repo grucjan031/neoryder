@@ -432,7 +432,7 @@ def _cast_grab():
 
 
 def _cast_summon():
-    """Wezwanie bez broni: dłonie ciągną coś ciężkiego spod ziemi aż nad głowę i ciskają w stronę gracza."""
+    """Wezwanie bez broni: dłonie ciągną coś ciężkiego spod ziemi aż nad głowę i rozrywają to na boki."""
     return Motion(CAST, [
         (0.00, CAST),
         (0.24, {"hip": (0.0, 0.020, -0.240), "hipr": (12, 0, -6), "chest": (34, 0, -6), "head": (12, 0, 0),
@@ -447,13 +447,13 @@ def _cast_summon():
                 "fr": (-0.140, 0.140, ANKLE_Z, 12, -28)}),
         (WINDUP, {"hip": (0.0, 0.020, -0.060), "chest": (-10, 0, -10), "head": (-4, 0, 0), "hr": (-0.200, -0.170, 0.440),
                   "hl": (0.200, -0.170, 0.440), "fl": (0.125, -0.230, ANKLE_Z + 0.050, -8, 10)}),
-        (IMPACT, {"hip": (0.0, -0.130, -0.170), "hipr": (12, 0, -2), "chest": (28, 0, 0), "head": (0, 0, 0),
-                  "hr": (0.000, -0.520, -0.020), "wr": (0.85, -0.20, 0.45), "er": (-0.80, 0.15, -0.55), "gr": (0.0,), "br": (45.0,),
-                  "hl": (0.000, -0.520, -0.030), "wl": (-0.85, -0.20, 0.45), "el": (0.80, 0.15, -0.55), "gl": (0.0,), "bl": (45.0,),
-                  "fl": (0.135, -0.350, ANKLE_Z, 0, 8), "fr": (-0.140, 0.140, ANKLE_Z, 26, -28)}),
-        (1.12, {"hip": (0.0, -0.140, -0.180), "chest": (32, 0, 0), "hr": (0.000, -0.500, -0.070), "hl": (0.000, -0.500, -0.080)}),
-        (1.32, {"hip": (0.0, -0.130, -0.165), "chest": (26, 0, -2), "head": (0, 0, 0), "fl": (0.135, -0.350, ANKLE_Z, 0, 8)}),
-        (1.50, {"hip": (0.0, -0.040, -0.090), "hipr": (4, 0, -8), "chest": (12, 0, -8), "fl": (0.128, -0.230, ANKLE_Z + 0.040, 6, 10)}),
+        (IMPACT, {"hip": (0.0, 0.050, -0.020), "hipr": (-8, 0, -8), "chest": (-24, 0, -8), "head": (-20, 0, 0),
+                  "hr": (-0.440, -0.060, 0.330), "wr": (-0.70, 0.10, 0.70), "er": (-0.70, 0.35, -0.60), "gr": (0.0,), "br": (30.0,),
+                  "hl": (0.440, -0.060, 0.330), "wl": (0.70, 0.10, 0.70), "el": (0.70, 0.35, -0.60), "gl": (0.0,), "bl": (30.0,),
+                  "fl": (0.150, -0.230, ANKLE_Z, 0, 10), "fr": (-0.160, 0.170, ANKLE_Z, 4, -28)}),
+        (1.12, {"hip": (0.0, 0.058, -0.030), "chest": (-28, 0, -8), "head": (-23, 0, 0), "hr": (-0.465, -0.020, 0.300), "hl": (0.465, -0.020, 0.300)}),
+        (1.32, {"hip": (0.0, 0.040, -0.040), "chest": (-20, 0, -8), "head": (-14, 0, 0), "hr": (-0.440, -0.080, 0.240), "hl": (0.440, -0.080, 0.240)}),
+        (1.50, {"hip": (0.0, -0.040, -0.090), "hipr": (4, 0, -8), "chest": (12, 0, -8), "fl": (0.135, -0.220, ANKLE_Z, 0, 10)}),
         (1.60, {"fl": CAST["fl"], "fr": CAST["fr"]}),
         (END, CAST),
     ])
@@ -528,6 +528,12 @@ MOTIONS = {
     "Rifle_Order": _rifle_order,
     "Rifle_Hack": _rifle_hack,
 }
+
+# Pętle bezruchu z ciągłym oddechem: (sekundy na oddech, siła).
+for _name, _breath in {
+    "Boss_Ready_Loop": (2.2, 1.2), "Paragon_Ready_Loop": (1.8, 1.0), "Cast_Ready_Loop": (2.4, 1.2),
+}.items():
+    MOTIONS[_name] = (lambda build, breath: lambda: build().breathing(*breath))(MOTIONS[_name], _breath)
 
 # Boss zadaje obrażenia w chwili końca zapowiedzi, więc pierwsza granica to moment kontaktu, a nie szczyt zamachu.
 # Druga to dociśnięcie po uderzeniu.

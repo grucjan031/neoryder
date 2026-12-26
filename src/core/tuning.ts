@@ -2748,7 +2748,7 @@ export const tuning = {
       hipShiftM: 0.09,
       hipTiltDeg: 10,
       heavyFlinch: 0.55,
-      bossFlinch: 0.42,
+      bossFlinch: 0.53,
       bossFlinchHz: 4.5,
       bossFlinchFloor: 0.88,
       bossHeadMult: 1.4,
@@ -3172,7 +3172,7 @@ export const tuning = {
      * nóg (`tuckAt`) i lądowanie (`landAt`). Iskry przy lądowaniu w czerwieni wroga.
      */
     enemyKnockdown: {
-      clipImpactS: 0.27,
+      clipImpactS: 0.34,
       clipTurnBackS: 0.72,
       clipFlinch: 0.4,
       clipFadeS: 0.05,
