@@ -28,7 +28,8 @@ const command = (page: Page, line: string) =>
 test('Klawiatura od menu do misji i ustawień pauzy', async ({ page }) => {
   await page.goto('/?debug=1&fx=lite');
   const hideout = page.getByRole('button', { name: 'Kryjówka', exact: true });
-  await expect(hideout).toBeVisible();
+  // Menu samo ustawia fokus po zbudowaniu; wcześniejszy Tab by przepadł.
+  await expect(hideout).toBeFocused();
   await page.keyboard.press('Tab');
   // Menu z klawiatury pokazuje fokus, a płótno gry (niżej) nie.
   const menuRing = await focusRing(page);
