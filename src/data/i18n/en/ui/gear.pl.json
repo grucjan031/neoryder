@@ -4,13 +4,7 @@
     "stash": "Gear",
     "merge": "Merging"
   },
-  "rarities": [
-    "Common",
-    "Rare",
-    "Epic",
-    "Legendary",
-    "Mythic"
-  ],
+  "rarities": ["Common", "Rare", "Epic", "Legendary", "Mythic"],
   "slots": {
     "core": "Core",
     "weave": "Weave",

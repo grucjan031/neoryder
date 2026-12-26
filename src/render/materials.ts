@@ -68,6 +68,8 @@ type StyleMaterial =
 
 const names = new Map<string, StyleKind>([
   ['mat_world', 'world'],
+  // Nazwa tekstury zamiast materiału w modelach areny Infernexa (`inf_gate`, `inf_spore`).
+  ['mat_cav_rock', 'cave_rock'],
   ['mat_enemy', 'enemy'],
   ['mat_enemy_glow', 'enemyGlow'],
   ['mat_enemy_dark', 'enemyDark'],
