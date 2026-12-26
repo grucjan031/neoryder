@@ -181,7 +181,6 @@ export class AmbienceSynth {
         case 'concert':
         case 'jukebox':
         case 'murmur':
-        case 'drill':
         case 'press':
         case 'hammer':
           layer('buffer', 0, 'lowpass', p.filterHz);

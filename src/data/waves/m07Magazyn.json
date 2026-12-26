@@ -2,7 +2,7 @@
   "id": "m07Magazyn",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 4,
+  "maxAlive": 5,
   "minSpawnDistance": 6,
   "spawnPoints": [
     {
@@ -20,6 +20,10 @@
         },
         {
           "enemy": "drone",
+          "count": 1
+        },
+        {
+          "enemy": "gunner",
           "count": 1
         }
       ]

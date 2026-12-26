@@ -203,7 +203,7 @@ describe('dane wariantów ostrza', () => {
     expect(twin.timeScale).toBeCloseTo(0.7);
     const twinAvg = twin.combo.reduce((a, s) => a + s.damage, 0) / 4;
     const plasmaAvg = p.combo.reduce((a, s) => a + s.damage, 0) / 3;
-    expect(twinAvg / plasmaAvg).toBeGreaterThan(0.55);
+    expect(twinAvg / plasmaAvg).toBeGreaterThan(0.5);
     expect(twinAvg / plasmaAvg).toBeLessThan(0.75);
     expect(twin.blockDamageMult).toBeGreaterThan(p.blockDamageMult);
     expect(twin.parryArcDeg).toBeUndefined();

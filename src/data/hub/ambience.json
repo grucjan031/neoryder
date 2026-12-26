@@ -196,12 +196,6 @@
       "gain": 0.55
     },
     {
-      "kind": "drill",
-      "position": { "x": -47.2, "y": -4.3999999999999995, "z": 46.5 },
-      "radiusM": 24,
-      "gain": 0.5
-    },
-    {
       "kind": "hammer",
       "position": { "x": -56.4, "y": -3.8, "z": 33 },
       "radiusM": 19,

@@ -96,10 +96,14 @@ export class FrameScene {
     world: [],
     hands: this.color.hands,
   };
-  /** Odbicia: cały widoczny świat bez rąk. */
+  private readonly reflected: Object3D[] = [];
+  /**
+   * Odbicia w posadzce: widoczny świat bez rąk i bez tego, co ma `userData.noMirror`
+   * (dalecy ludzie niczym nie świecą, a w rozmytym odbiciu ich nie widać).
+   */
   readonly mirror: PassLists = {
-    objects: this.color.world,
-    world: this.color.world,
+    objects: this.reflected,
+    world: this.reflected,
     hands: [],
   };
   private readonly frustum = new Frustum();
@@ -135,15 +139,18 @@ export class FrameScene {
 
   private clear(): void {
     this.color.world.length = 0;
+    this.reflected.length = 0;
     this.color.hands.length = 0;
     this.view.world.length = 0;
     this.view.objects.length = 0;
   }
 
-  private visit(object: Object3D, camera: Camera): void {
-    if (!object.visible) return;
+  private visit(object: Object3D, camera: Camera, dry = false): void {
+    // `culled`: scena wie, że zasłania go ściana; `visible` zostaje w rękach modułu, do którego należy.
+    if (!object.visible || object.userData.culled === true) return;
     const node = object as Kind;
     const { children } = node;
+    dry ||= node.userData.noMirror === true;
     if (node.isMesh || node.isSprite || node.isPoints || node.isLine) {
       drawBothSidesAtOnce(node);
       if (node.isSkinnedMesh) {
@@ -160,6 +167,7 @@ export class FrameScene {
       let inView = false;
       if (node.layers.mask & ~(1 << VIEWMODEL_LAYER)) {
         this.color.world.push(node);
+        if (!dry) this.reflected.push(node);
         inView = !node.frustumCulled || node.intersectsFrustum(this.frustum);
         if (inView) this.view.world.push(node);
       }
@@ -182,11 +190,13 @@ export class FrameScene {
       this.shared(node);
       return;
     }
-    for (let i = 0; i < children.length; i++) this.visit(children[i]!, camera);
+    for (let i = 0; i < children.length; i++)
+      this.visit(children[i]!, camera, dry);
   }
 
   private shared(object: Object3D): void {
     this.color.world.push(object);
+    this.reflected.push(object);
     this.color.hands.push(object);
     this.view.world.push(object);
     this.view.objects.push(object);

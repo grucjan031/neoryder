@@ -18,6 +18,7 @@ import { InmateView } from '../render/inmateView';
 import { BroadcastView } from '../render/broadcastView';
 import { rayAabbDistance } from '../world/hubStations';
 import { padAimTargets } from './padAimTargets';
+import { StrandedWatch } from '../enemies/stranded';
 import { Conquest } from '../world/conquest';
 import { conquestMode, assaultMode, heistMode } from '../world/modes';
 import { Heist, type HeistEnemy } from '../world/heist';
@@ -54,7 +55,7 @@ import { MissionObjectives } from '../world/missionObjectives';
 import { missionDefinitions } from '../world/missions';
 import { MissionView } from '../render/missionView';
 import { MissionHud } from '../ui/missionUi';
-import { loadWaves } from '../world/waves';
+import { loadWaves, scaledMaxAlive } from '../world/waves';
 import type {
   MissionDefinition,
   MissionObjective,
@@ -240,7 +241,7 @@ import { HitSparks } from '../vfx/hitSparks';
 import { HitSparksRenderer, StatusVfxRenderer } from '../vfx/fxRenderer';
 import { StatusVfx } from '../vfx/statusVfx';
 import { WaveDirector } from '../world/waves';
-import { threatModifiers } from '../world/threat';
+import { threatDirector, threatModifiers } from '../world/threat';
 import type { Scene } from './index';
 
 const playerDefaults = z
@@ -913,7 +914,14 @@ export class RoomScene implements Scene {
         },
       },
       {
-        ...(this.layout.director ? { director: this.layout.director } : {}),
+        ...(this.layout.director
+          ? {
+              director: threatDirector(
+                this.layout.director,
+                this.run.threatLevel,
+              ),
+            }
+          : {}),
         run: this.run,
         hunt: true,
         spawnPoints: this.layout.spawnPoints.map((p) => ({
@@ -924,7 +932,7 @@ export class RoomScene implements Scene {
       },
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
-    this.manager.setSpawnModifiers(this.baseSpawnModifiers());
+    this.applySpawnModifiers();
     const squadHost: SquadHost = {
       ctx,
       rapier: this.rapier,
@@ -2091,6 +2099,26 @@ export class RoomScene implements Scene {
     );
   }
 
+  private strandedWatch?: StrandedWatch;
+  private get stranded(): StrandedWatch {
+    return (this.strandedWatch ??= new StrandedWatch(
+      this.ctx.tuning.enemies.stranded,
+      {
+        hidden: (point) => this.spawnHidden()(point),
+        place: () =>
+          this.selectWavePoint(
+            this.waves.spawnPoints,
+            this.waves.minSpawnDistance,
+            this.strandedRng,
+          ) ?? null,
+      },
+    ));
+  }
+  private strandedRngSource?: Rng;
+  private get strandedRng(): Rng {
+    return (this.strandedRngSource ??= this.ctx.rng.fork('stranded'));
+  }
+
   private readonly selectWavePoint: NonNullable<
     WaveDirectorDeps['selectSpawn']
   > = (points, minM, rng) => {
@@ -2133,7 +2161,13 @@ export class RoomScene implements Scene {
   ): EntityId | null {
     if (
       this.aliveEnemies() >=
-      Math.min(this.waves.maxAlive, this.layout.maxAlive ?? this.waves.maxAlive)
+      scaledMaxAlive(
+        Math.min(
+          this.waves.maxAlive,
+          this.layout.maxAlive ?? this.waves.maxAlive,
+        ),
+        this.manager.difficulty,
+      )
     )
       return null;
     if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies) {
@@ -2713,6 +2747,7 @@ export class RoomScene implements Scene {
             target && target.id !== this.playerId ? target.position : feet;
           enemy.moveGoalFinal = true;
         });
+        this.stranded.step(dt, this.manager);
       }
       this.mission?.step(dt, this.player.getState().position);
       this.openMissionDock();
@@ -3547,9 +3582,9 @@ export class RoomScene implements Scene {
   }
 
   /** Wrogowie trybów bez fal dostają więcej zdrowia za każdego sojusznika; fale rosną w planie. */
-  private baseSpawnModifiers(): StatModifier[] {
+  private baseSpawnModifiers(boss = false): StatModifier[] {
     return [
-      ...threatModifiers(this.run.threatLevel),
+      ...threatModifiers(this.run.threatLevel, boss),
       ...(this.run.modeId
         ? squadHealthModifiers(
             squadOf(this.run).length,
@@ -3557,6 +3592,13 @@ export class RoomScene implements Scene {
           )
         : []),
     ];
+  }
+
+  private applySpawnModifiers(extra: readonly StatModifier[] = []): void {
+    this.manager.setSpawnModifiers(
+      [...this.baseSpawnModifiers(), ...extra],
+      [...this.baseSpawnModifiers(true), ...extra],
+    );
   }
 
   get playerId(): EntityId {
@@ -3623,10 +3665,7 @@ export class RoomScene implements Scene {
     stealth?: StealthSpawn,
     options?: SpawnOptions,
   ): EntityId | null {
-    this.manager.setSpawnModifiers([
-      ...this.baseSpawnModifiers(),
-      ...modifiers,
-    ]);
+    this.applySpawnModifiers(modifiers);
     try {
       const id = this.spawnEnemy(kind, position, stealth, options);
       // Gniazdo roju nie ma własnego zdrowia — mają je dopiero jego kule.
@@ -3641,7 +3680,7 @@ export class RoomScene implements Scene {
       }
       return id;
     } finally {
-      this.manager.setSpawnModifiers(this.baseSpawnModifiers());
+      this.applySpawnModifiers();
     }
   }
 

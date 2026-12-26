@@ -219,9 +219,9 @@ it('run7: osłony w salonie nie zostawiają pustego kwadratu większego niż 8 m
   expect(largest * step).toBeLessThanOrEqual(8);
 });
 
-it('pula walk Kurogane zawiera run1–run26, elita bez małych map', () => {
+it('pula walk Kurogane zawiera run1–run33, elita bez małych map', () => {
   expect(sector.roomPools.combat).toEqual(
-    Array.from({ length: 30 }, (_, i) => `run${i + 1}`),
+    Array.from({ length: 33 }, (_, i) => `run${i + 1}`),
   );
   // Małe lub jednopoziomowe mapy (audyt map) są tylko w puli walk.
   expect(sector.roomPools.elite).toEqual(

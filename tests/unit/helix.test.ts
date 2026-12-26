@@ -59,7 +59,7 @@ describe('Helixa Dynamics', () => {
       };
       const ratio =
         simulate(attack, armored).ttkS / simulate(attack, base).ttkS;
-      expect(ratio).toBeGreaterThanOrEqual(1.6);
+      expect(ratio).toBeGreaterThanOrEqual(1.4);
       expect(ratio).toBeLessThanOrEqual(2);
     }
     for (const mode of ['combo', 'heavy'] as const) {

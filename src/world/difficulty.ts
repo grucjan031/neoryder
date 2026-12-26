@@ -22,6 +22,8 @@ export const difficultyProfileSchema = z.object({
   shotTokens: z.number().int().positive(),
   accuracy: positive,
   spread: positive,
+  /** Wyprzedzenie strzału do biegnącego gracza: 0 = w bieżące miejsce, 1 = dokładnie w przewidziane. */
+  lead: chance,
   burstBreak: positive,
   flankChance: chance,
   coverUse: chance,

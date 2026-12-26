@@ -97,7 +97,7 @@ it.each([120, 480])(
     try {
       fire();
       projectiles.step(SIM_DT);
-      expect(player.hp.current).toBe(70);
+      expect(player.hp.current).toBe(100 - sniper.projectileDamage);
       expect(projectiles.activeCount).toBe(0);
       projectiles.addInterceptor(blade.interceptProjectile);
       blade.step(SIM_DT, {
@@ -108,7 +108,7 @@ it.each([120, 480])(
       });
       fire();
       projectiles.step(SIM_DT);
-      expect(player.hp.current).toBe(70);
+      expect(player.hp.current).toBe(100 - sniper.projectileDamage);
       expect(projectiles.activeCount).toBe(1);
       projectiles.step(SIM_DT);
       expect(shooter.hp.current).toBeCloseTo(
@@ -124,7 +124,7 @@ it.each([120, 480])(
       world.step();
       fire();
       projectiles.step(SIM_DT);
-      expect(player.hp.current).toBe(70);
+      expect(player.hp.current).toBe(100 - sniper.projectileDamage);
       expect(projectiles.activeCount).toBe(0);
     } finally {
       blade.dispose();

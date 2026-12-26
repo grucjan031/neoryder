@@ -4,7 +4,17 @@ import crowdTextData from '../data/hub/crowd.pl.json';
 import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
+import {
+  easeShift,
+  freshPassing,
+  keepOff,
+  mustHalt,
+  passAside,
+  standAside,
+} from './hubGiveWay';
+import type { FreeFloor, Passing, Shift } from './hubGiveWay';
 import { wrapAngle } from './hubNpcs';
+import { lookDirection, rayAabbDistance } from './hubStations';
 import type { HubFocusBox } from './hubStations';
 
 /** Pozy i czynności tłumu; każda jest wypalana do tekstury kości (`src/scenes/hubCrowdView.ts`). */
@@ -12,6 +22,8 @@ export const CROWD_CLIPS = [
   'idle',
   'talk',
   'atEase',
+  'folded',
+  'hips',
   'work',
   'pick',
   'kneel',
@@ -249,6 +261,26 @@ const LOW: ReadonlySet<CrowdClip> = new Set([
   'crouch',
 ]);
 
+/** Stoją luzem, więc robią graczowi miejsce; reszta jest przy robocie albo przy meblu. */
+const LOOSE: ReadonlySet<CrowdClip> = new Set([
+  'idle',
+  'talk',
+  'atEase',
+  'folded',
+  'hips',
+  'phone',
+  'read',
+  'cheer',
+  'guard',
+]);
+/** Krok w bok ma sens tylko z pustymi rękami albo z bronią; z kartkami w dłoniach osoba przesuwa się w swojej pozie. */
+const stepClip = (p: CrowdPerson): CrowdClip | null =>
+  p.prop === 'rifle'
+    ? 'march'
+    : p.prop === null || p.prop === 'satchel'
+      ? 'walk'
+      : null;
+
 export const crowdHeight = (clip: CrowdClip, scale = 1): number =>
   (clip === 'lie' ? 0.35 : LOW.has(clip) ? 1.3 : 1.78) * scale;
 
@@ -270,6 +302,14 @@ export interface CrowdPerson {
   /** Obrót głowy względem tułowia (rad). */
   headYaw: number;
   clip: CrowdClip;
+  /** Prędkość w kierunku, w którym patrzy (m/s, ujemna = cofa się): z niej wynika tempo kroku. */
+  strideMs: number;
+  /** Stojący luzem: jego miejsce, poza i chwilowe odsunięcie przed graczem. */
+  readonly stand: {
+    readonly home: Vec3;
+    readonly clip: CrowdClip;
+    readonly shift: Shift;
+  } | null;
   hidden: boolean;
   /** Rekwizyt jest teraz w rękach. */
   holding: boolean;
@@ -290,6 +330,10 @@ export interface CrowdWalker {
   moving: boolean;
   loaded: boolean;
   yaw: number;
+  /** Punkt na trasie; `position` jest od niego odsunięte, gdy ktoś mija gracza. */
+  readonly base: Vec3;
+  readonly shift: Shift;
+  readonly passing: Passing;
   readonly position: Vec3;
   readonly people: CrowdPerson[];
 }
@@ -358,6 +402,11 @@ export class HubCrowd {
         previousYaw: yaw,
         headYaw: 0,
         clip,
+        strideMs: 0,
+        stand:
+          !extra.walker && !extra.far && LOOSE.has(clip)
+            ? { home: { ...at }, clip, shift: { x: 0, z: 0 } }
+            : null,
         hidden: false,
         holding: true,
         walker: extra.walker ?? null,
@@ -387,6 +436,9 @@ export class HubCrowd {
           moving: true,
           loaded: true,
           yaw: 0,
+          base: { x: 0, y: 0, z: 0 },
+          shift: { x: 0, z: 0 },
+          passing: freshPassing(),
           position: { x: 0, y: 0, z: 0 },
           people: [],
         };
@@ -438,9 +490,16 @@ export class HubCrowd {
     const b = def.points[(i + 1) % def.points.length]!;
     const span = (marks[i + 1] ?? length) - marks[i]!;
     const t = span > 0 ? (walker.s - marks[i]!) / span : 0;
-    walker.position.x = a.x + (b.x - a.x) * t;
-    walker.position.y = a.y + (b.y - a.y) * t;
-    walker.position.z = a.z + (b.z - a.z) * t;
+    walker.base.x = a.x + (b.x - a.x) * t;
+    walker.base.y = a.y + (b.y - a.y) * t;
+    walker.base.z = a.z + (b.z - a.z) * t;
+    this.settle(walker);
+  }
+
+  private settle({ position, base, shift }: CrowdWalker): void {
+    position.x = base.x + shift.x;
+    position.y = base.y;
+    position.z = base.z + shift.z;
   }
 
   private formation(walker: CrowdWalker): void {
@@ -459,12 +518,16 @@ export class HubCrowd {
     });
   }
 
-  /** `player` = środek kapsuły; `feet` = wysokość stóp; `others` = mieszkańcy, których się omija. */
+  /**
+   * `player` = środek kapsuły; `feet` = wysokość stóp; `others` = mieszkańcy, których się omija; `free` mówi,
+   * ile jest miejsca obok (bez niego wszędzie jest wolno).
+   */
   step(
     dt: number,
     player: Vec3,
     feet: number,
     others: readonly Readonly<Vec3>[] = [],
+    free: FreeFloor<CrowdPerson> = (_who, _from, _dx, _dz, reach) => reach,
   ): void {
     if (!(dt > 0)) return;
     if (this.speaking && (this.speaking.left -= dt) <= 0) this.speaking = null;
@@ -474,12 +537,66 @@ export class HubCrowd {
         p.previous.x = p.position.x;
         p.previous.y = p.position.y;
         p.previous.z = p.position.z;
-      } else this.look(p, dt, player, feet);
+      } else {
+        this.look(p, dt, player, feet);
+        this.makeRoom(p, dt, player, feet, free);
+      }
     }
     this.lanes.forEach((lane) => {
-      for (const walker of lane.walkers)
-        this.walk(lane, walker, dt, player, feet, others);
+      for (const walker of lane.walkers) {
+        const { s, segment, pauseS, shift, yaw } = walker;
+        const { x, z } = shift;
+        this.walk(lane, walker, dt, player, feet, others, free);
+        if (this.clearOfPlayer(walker, dt, player, feet, free)) continue;
+        // Nie ma dokąd się odsunąć: cały krok przepada.
+        Object.assign(walker, { s, segment, pauseS, yaw, moving: false });
+        shift.x = x;
+        shift.z = z;
+        this.place(lane, walker);
+        walker.segment = segment;
+        this.pose(walker);
+        this.formation(walker);
+      }
     });
+  }
+
+  /** Stojący luzem cofa się o krok, gdy gracz podchodzi za blisko, i wraca, gdy odejdzie. */
+  private makeRoom(
+    p: CrowdPerson,
+    dt: number,
+    player: Vec3,
+    feet: number,
+    free: FreeFloor<CrowdPerson>,
+  ): void {
+    const { stand, position, previous } = p;
+    if (!stand) return;
+    previous.x = position.x;
+    previous.z = position.z;
+    const { home, shift } = stand;
+    const near =
+      Math.hypot(player.x - home.x, player.z - home.z) <
+      this.tuning.crowdClearM + this.tuning.crowdReturnM;
+    if (!near && shift.x === 0 && shift.z === 0) return;
+    const target =
+      Math.abs(feet - home.y) < LEVEL_M
+        ? standAside(home, shift, player, this.tuning, (dx, dz, reach) =>
+            free(p, home, dx, dz, reach),
+          )
+        : { x: 0, z: 0 };
+    const moved = easeShift(shift, target, this.tuning.crowdStepMs * dt);
+    position.x = p.focus.position.x = home.x + shift.x;
+    position.z = p.focus.position.z = home.z + shift.z;
+    this.stride(p, position.x - previous.x, position.z - previous.z, dt);
+    const left = Math.hypot(target.x - shift.x, target.z - shift.z);
+    p.clip =
+      moved > 0 && left > 0.02 ? (stepClip(p) ?? stand.clip) : stand.clip;
+  }
+
+  /** Tempo kroku z drogi przebytej w tym takcie: przód, tył albo krok w bok. */
+  private stride(p: CrowdPerson, dx: number, dz: number, dt: number): void {
+    const forward = dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw);
+    const speed = Math.hypot(dx, dz) / dt;
+    p.strideMs = forward < -0.2 * speed * dt ? -speed : speed;
   }
 
   private look(p: CrowdPerson, dt: number, player: Vec3, feet: number): void {
@@ -523,11 +640,28 @@ export class HubCrowd {
     player: Vec3,
     feet: number,
     others: readonly Readonly<Vec3>[],
+    free: FreeFloor<CrowdPerson>,
   ): void {
     const t = this.tuning;
     const { points } = lane.def;
+    const lead = walker.people[0]!;
+    const level = Math.abs(feet - walker.base.y) < LEVEL_M;
+    const room = (
+      from: Readonly<Vec3>,
+      dx: number,
+      dz: number,
+      reach: number,
+    ): number => free(lead, from, dx, dz, reach);
     walker.moving = false;
     if (walker.pauseS > 0) {
+      const aside =
+        level && !lead.hidden && STEADY.has(lead.clip)
+          ? standAside(walker.base, walker.shift, player, t, (dx, dz, reach) =>
+              room(walker.base, dx, dz, reach),
+            )
+          : { x: 0, z: 0 };
+      easeShift(walker.shift, aside, t.crowdStepMs * dt);
+      this.settle(walker);
       walker.pauseS -= dt;
       const stop = points[walker.segment]!.stop;
       if (stop?.yaw !== undefined)
@@ -541,17 +675,78 @@ export class HubCrowd {
           ) < t.crowdDoorM;
         if (near) walker.pauseS = dt;
       }
-      if (walker.pauseS <= 0 && stop?.cargo)
+      // Ładunek zmienia właściciela w trakcie postoju, a nie w chwili ruszenia.
+      if (
+        stop?.cargo &&
+        walker.pauseS <= Math.min(stop.s / 2, t.crowdCargoS[stop.cargo])
+      )
         walker.loaded = stop.cargo === 'load';
       this.pose(walker, stop?.clip);
       this.formation(walker);
       return;
     }
     const next = points[(walker.segment + 1) % points.length]!;
-    const dx = next.x - walker.position.x;
-    const dz = next.z - walker.position.z;
-    if (this.blocked(lane, walker, dx, dz, player, feet, others)) {
-      this.pose(walker);
+    const dx = next.x - walker.base.x;
+    const dz = next.z - walker.base.z;
+    const straightM = Math.hypot(dx, dz);
+    const hx = straightM > 1e-6 ? dx / straightM : Math.sin(walker.yaw);
+    const hz = straightM > 1e-6 ? dz / straightM : Math.cos(walker.yaw);
+    const half = this.half(walker);
+    let halt = false;
+    let lateral = 0;
+    if (level) {
+      const plan = passAside(
+        walker.base,
+        hx,
+        hz,
+        player,
+        walker.passing,
+        {
+          lookM: half + t.crowdAsideLookM + lane.def.speed,
+          behindM: half + t.crowdClearM + 0.2,
+          straightM,
+        },
+        t,
+        room,
+      );
+      lateral = plan.lateral;
+      const now = walker.shift.x * hz - walker.shift.z * hx;
+      const at =
+        (player.x - walker.base.x) * hz - (player.z - walker.base.z) * hx;
+      halt = mustHalt(plan, now, at, walker.passing, half, t);
+    } else walker.passing.halted = false;
+    // Zagadnięty przystaje i słucha; biegnący kurier odpowiada w biegu.
+    const asked =
+      walker.def.clip !== 'jog' &&
+      walker.people.some(({ id }) => id === this.speaking?.id);
+    const [fromX, fromZ] = [walker.shift.x, walker.shift.z];
+    easeShift(
+      walker.shift,
+      asked && level
+        ? standAside(walker.base, walker.shift, player, t, (x, z, reach) =>
+            room(walker.base, x, z, reach),
+          )
+        : { x: hz * lateral, z: -hx * lateral },
+      t.crowdStepMs * dt,
+    );
+    const vx = (walker.shift.x - fromX) / dt;
+    const vz = (walker.shift.z - fromZ) / dt;
+    const sideMs = Math.hypot(vx, vz);
+    if (halt || asked || this.blocked(lane, walker, hx, hz, others)) {
+      this.settle(walker);
+      walker.moving = sideMs > 0.2;
+      if (walker.moving && half === 0)
+        this.turn(walker, Math.atan2(vx, vz), dt);
+      else if (asked)
+        this.turn(
+          walker,
+          Math.atan2(
+            player.x - walker.position.x,
+            player.z - walker.position.z,
+          ),
+          dt,
+        );
+      this.pose(walker, undefined, sideMs);
       this.formation(walker);
       return;
     }
@@ -570,10 +765,58 @@ export class HubCrowd {
     } else {
       walker.s = s;
       this.place(lane, walker);
-      this.turn(walker, Math.atan2(dx, dz), dt);
+      this.turn(
+        walker,
+        // Długi zespół idzie bokiem: obrót wprowadziłby jego koniec prosto na gracza.
+        half > 0
+          ? Math.atan2(hx, hz)
+          : Math.atan2(hx * lane.def.speed + vx, hz * lane.def.speed + vz),
+        dt,
+      );
     }
-    this.pose(walker);
+    this.pose(walker, undefined, Math.hypot(lane.def.speed, sideMs));
     this.formation(walker);
+  }
+
+  /** Po kroku nikt z zespołu nie jest za blisko gracza; `false` = krok trzeba cofnąć. */
+  private clearOfPlayer(
+    walker: CrowdWalker,
+    dt: number,
+    player: Vec3,
+    feet: number,
+    free: FreeFloor<CrowdPerson>,
+  ): boolean {
+    const { passing, people, base, shift, position } = walker;
+    const t = this.tuning;
+    let ok = true;
+    if (Math.abs(feet - base.y) < LEVEL_M && !people[0]!.hidden) {
+      const gap = (p: Vec3): number =>
+        Math.hypot(p.x - player.x, p.z - player.z);
+      const nearest = people.reduce((a, b) =>
+        gap(b.position) < gap(a.position) ? b : a,
+      );
+      if (gap(nearest.position) < t.crowdKeepM) {
+        ok = keepOff(
+          base,
+          shift,
+          {
+            x: nearest.position.x - position.x,
+            z: nearest.position.z - position.z,
+          },
+          gap(nearest.previous),
+          player,
+          t.crowdStepMs * dt,
+          t,
+          (dx, dz, reach) => free(people[0]!, base, dx, dz, reach),
+        );
+        if (ok) {
+          this.settle(walker);
+          this.formation(walker);
+        }
+      }
+    }
+    passing.stuckS = passing.halted || !ok ? passing.stuckS + dt : 0;
+    return ok;
   }
 
   private turn(walker: CrowdWalker, yaw: number, dt: number): void {
@@ -583,7 +826,7 @@ export class HubCrowd {
   }
 
   /** Niosący nie wypuszcza ładunku na postoju, idący po prostu staje. */
-  private pose(walker: CrowdWalker, stop?: CrowdClip): void {
+  private pose(walker: CrowdWalker, stop?: CrowdClip, speedMs = 0): void {
     const away =
       walker.pauseS > 0 &&
       this.lanes[walker.lane]!.def.points[walker.segment]!.stop?.hidden ===
@@ -593,41 +836,37 @@ export class HubCrowd {
       const full = member.clip ?? walker.def.clip;
       person.holding = walker.loaded || !BURDENED.has(full);
       person.hidden = away || (member.cargo === true && !walker.loaded);
+      person.strideMs = walker.moving ? speedMs : 0;
       if (member.cargo) return;
       const move = person.holding ? full : 'walk';
-      person.clip = walker.moving ? move : (stop ?? STANDING[move] ?? move);
+      // Skrzynia w rękach: dopóki jej nie odstawi, stoi z nią, a nie sięga pustą dłonią do półki.
+      const still =
+        move === 'carry' ? STANDING.carry! : (stop ?? STANDING[move] ?? move);
+      person.clip = walker.moving ? move : still;
     });
   }
 
-  /** Ktoś stoi na drodze: gracz, poprzednik z tej samej pętli albo idący z pętli o pierwszeństwie. */
+  /** Ktoś inny niż gracz stoi na drodze: mieszkaniec, poprzednik z pętli albo idący z pętli o pierwszeństwie. */
   private blocked(
     lane: Lane,
     walker: CrowdWalker,
-    dx: number,
-    dz: number,
-    player: Vec3,
-    feet: number,
+    hx: number,
+    hz: number,
     others: readonly Readonly<Vec3>[],
   ): boolean {
     const t = this.tuning;
-    const length = Math.hypot(dx, dz) || 1;
     const reach = this.half(walker);
     const ahead = (x: number, z: number, radius: number): boolean => {
       const ox = x - walker.position.x;
       const oz = z - walker.position.z;
-      const along = (ox * dx + oz * dz) / length;
-      const side = Math.abs(ox * dz - oz * dx) / length;
+      const along = ox * hx + oz * hz;
+      const side = Math.abs(ox * hz - oz * hx);
       return along > 0 && along < reach + radius && side < t.crowdLaneHalfM;
     };
-    if (
-      Math.abs(feet - walker.position.y) < LEVEL_M &&
-      ahead(player.x, player.z, t.crowdYieldM)
-    )
-      return true;
     for (const other of others)
       if (
         Math.abs(other.y - walker.position.y) < LEVEL_M &&
-        ahead(other.x, other.z, t.crowdYieldM)
+        ahead(other.x, other.z, t.crowdGapM)
       )
         return true;
     for (const other of lane.walkers) {
@@ -652,14 +891,12 @@ export class HubCrowd {
     return false;
   }
 
-  /** Połowa długości zespołu: nosze zajmują więcej miejsca niż jedna osoba. */
+  /** Połowa długości zespołu: nosze i pchany wózek zajmują więcej miejsca niż jedna osoba. */
   private half(walker: CrowdWalker): number {
-    return Math.max(...walker.def.team.map(({ dz = 0 }) => Math.abs(dz)));
-  }
-
-  /** Bieżąca prędkość idącego (m/s): z niej wynika tempo kroku. */
-  speedOf(walker: CrowdWalker): number {
-    return walker.moving ? this.lanes[walker.lane]!.def.speed : 0;
+    return Math.max(
+      walker.def.clip === 'push' ? CART_M : 0,
+      ...walker.def.team.map(({ dz = 0 }) => Math.abs(dz)),
+    );
   }
 
   /** Najbliższa osoba, która może się odezwać do gracza. */
@@ -677,6 +914,35 @@ export class HubCrowd {
         best = p;
         bestM = distance;
       }
+    }
+    return best;
+  }
+
+  /** Osoba w zasięgu rozmowy, na którą gracz patrzy (kąty w radianach). */
+  aimed(
+    eye: Vec3,
+    yaw: number,
+    pitch: number,
+    feet: number,
+    radiusM: number,
+  ): CrowdPerson | null {
+    const direction = lookDirection(yaw, pitch);
+    let best: CrowdPerson | null = null;
+    let bestM = Infinity;
+    for (const p of this.people) {
+      if (p.far || p.hidden || p.clip === 'lie') continue;
+      if (Math.abs(feet - p.position.y) > LEVEL_M) continue;
+      if (Math.hypot(eye.x - p.position.x, eye.z - p.position.z) > radiusM)
+        continue;
+      const distance = rayAabbDistance(
+        eye,
+        direction,
+        p.focus,
+        this.tuning.focusPaddingM,
+      );
+      if (distance === null || distance >= bestM) continue;
+      best = p;
+      bestM = distance;
     }
     return best;
   }
@@ -705,6 +971,10 @@ export class HubCrowd {
 
 /** Chody z ładunkiem w rękach: bez niego człowiek idzie zwykłym krokiem. */
 const BURDENED: ReadonlySet<CrowdClip> = new Set(['carry', 'bear', 'push']);
+/** Od środka pchającego do przodu wózka (m). */
+const CART_M = 1.5;
+/** Na postoju z taką pozą można zejść graczowi z drogi. */
+const STEADY: ReadonlySet<CrowdClip> = new Set([...LOOSE, 'hold']);
 const STANDING: Partial<Record<CrowdClip, CrowdClip>> = {
   walk: 'idle',
   jog: 'idle',

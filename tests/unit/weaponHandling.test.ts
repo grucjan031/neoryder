@@ -129,8 +129,8 @@ it('premia za dwa zabójstwa i odczyt stanu bez licznika', () => {
     );
   expect(calc(2)).toEqual({
     ...calc(0),
-    data: calc(0).data + 4,
-    xp: calc(0).xp + 6,
+    data: calc(0).data + 2,
+    xp: calc(0).xp + 4,
   });
   const manager = new RunManager(new EventBus(), () => ({
     sectorId: 'bz1',

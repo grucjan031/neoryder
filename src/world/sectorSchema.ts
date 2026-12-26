@@ -80,6 +80,8 @@ export const threatPacingSchema = z.object({
   firstBreakS: nonnegative.default(2),
   breakS: nonnegative.default(4),
   spawnIntervalS: positive.default(0.8),
+  /** Następna fala wchodzi, gdy z bieżącej zostanie najwyżej tylu wrogów; 0 = dopiero po ostatnim. */
+  overlapAlive: z.number().int().nonnegative().default(0),
 });
 
 export const sectorThreatSchema = z.object({
