@@ -11,23 +11,23 @@ W M16 i M18 odległości pochodzą z grafu ArenaNavigation używanego przez esko
 | Misja                  | Model przed | Model po | Bot normal | Bot assist | Przed Z/S/B | Po Z/S/B    | Źródło             | Trasa / timery / walka (s) |
 | ---------------------- | ----------: | -------: | ---------- | ---------- | ----------- | ----------- | ------------------ | -------------------------- |
 | m01-maszty             |       125.1 |    119.3 | 106.5      | 96.2       | 140/190/250 | 120/160/215 | bot                | 31.7 / 27.5 / 60.1         |
-| m02-punkt-kontrolny    |        51.4 |     53.5 | 53.5       | 41.8       | 60/80/105   | 60/80/110   | model              | 26.0 / 8.0 / 19.4          |
-| m03-list-przewozowy    |       148.8 |    150.1 | 203.1      | 161.3      | 165/225/295 | 170/225/300 | model              | 29.1 / 94.0 / 27.0         |
-| m04-ladunek-klasy-k    |        86.4 |    109.4 | 418.3      | 423.6      | 95/130/175  | 125/165/465 | model, brąz z bota | 2.1 / 77.1 / 30.1          |
+| m02-punkt-kontrolny    |        51.4 |     53.0 | 53.5       | 41.8       | 60/80/105   | 60/80/110   | model              | 26.0 / 8.0 / 19.0          |
+| m03-list-przewozowy    |       148.8 |    149.6 | 203.1      | 161.3      | 165/225/295 | 165/225/300 | model              | 29.1 / 94.0 / 26.5         |
+| m04-ladunek-klasy-k    |        86.4 |    108.8 | 418.3      | 423.6      | 95/130/175  | 120/165/465 | model, brąz z bota | 2.1 / 77.1 / 29.5          |
 | m05-adiutant           |        46.4 |     46.0 | 49.9       | 41.6       | 55/70/95    | 55/70/95    | model              | 29.3 / 2.0 / 14.7          |
-| m06-odlewnia           |        82.6 |     80.4 | 92.1       | 94.6       | 95/125/165  | 90/120/160  | model              | 27.4 / 5.0 / 48.0          |
-| m07-nocny-dyzur        |        71.5 |     74.2 | 79.5       | 68.4       | 80/110/145  | 85/115/150  | model              | 38.7 / 13.5 / 21.9         |
+| m06-odlewnia           |        82.6 |     79.3 | 92.1       | 94.6       | 95/125/165  | 90/120/160  | model              | 27.4 / 5.0 / 46.9          |
+| m07-nocny-dyzur        |        71.5 |     73.8 | 79.5       | 68.4       | 80/110/145  | 85/110/150  | model              | 38.7 / 13.5 / 21.5         |
 | m08-kwarantanna        |        94.4 |     94.0 | 95.3       | 79.6       | 105/145/190 | 105/140/190 | model              | 27.8 / 35.0 / 31.2         |
 | m09-brat               |       116.2 |    118.7 | 116.7      | 115.5      | 130/175/235 | 130/175/235 | bot                | 26.9 / 63.5 / 28.3         |
 | m10-archiwum           |        86.8 |     86.6 | 87.1       | 82.6       | 100/130/175 | 100/130/175 | model              | 24.5 / 45.0 / 17.1         |
 | m11-nadajnik           |       237.4 |    237.4 | 271.4      | 235.5      | 265/355/475 | 265/355/475 | model              | 23.4 / 214.0 / 0.0         |
 | m12-sluza              |        44.9 |     45.0 | 90.0       | 66.1       | 50/70/90    | 50/70/100   | model, brąz z bota | 35.0 / 10.0 / 0.0          |
-| m13-kamerton           |       106.0 |    115.5 | 285.1      | 128.8      | 120/160/210 | 130/175/315 | model, brąz z bota | 24.3 / 56.5 / 34.7         |
-| m14-palacz             |        80.5 |     89.4 | 98.8       | 89.4       | 90/120/160  | 100/135/180 | model              | 26.3 / 34.0 / 29.0         |
-| m15-kamienna           |       210.7 |    210.4 | 287.1      | 281.6      | 235/315/420 | 235/315/420 | model              | 13.3 / 187.0 / 10.2        |
+| m13-kamerton           |       106.0 |    116.3 | 285.1      | 128.8      | 120/160/210 | 130/175/315 | model, brąz z bota | 24.3 / 56.5 / 35.5         |
+| m14-palacz             |        80.5 |     89.3 | 98.8       | 89.4       | 90/120/160  | 100/135/180 | model              | 26.3 / 34.0 / 28.9         |
+| m15-kamienna           |       210.7 |    209.5 | 287.1      | 281.6      | 235/315/420 | 235/315/415 | model              | 13.3 / 187.0 / 9.3         |
 | m16-sala-monitorow     |        76.4 |     55.6 | 67.1       | 62.3       | 85/115/155  | 65/85/115   | model              | 27.6 / 28.0 / 0.0          |
-| m17-przerwa-w-dostawie |        56.2 |     58.0 | 102.4      | 92.3       | 65/85/115   | 65/90/115   | model              | 41.3 / 8.5 / 8.2           |
-| m18-strojenie          |        43.9 |     55.1 | 65.9       | 49.3       | 50/70/90    | 65/85/110   | model              | 28.2 / 1.0 / 25.9          |
+| m17-przerwa-w-dostawie |        56.2 |     56.5 | 102.4      | 92.3       | 65/85/115   | 65/85/115   | model              | 41.3 / 8.5 / 6.7           |
+| m18-strojenie          |        43.9 |     54.3 | 65.9       | 49.3       | 50/70/90    | 60/85/110   | model              | 28.2 / 1.0 / 25.1          |
 | m19-pion               |       210.8 |    210.9 | 211.1      | 210.0      | 235/315/420 | 235/315/420 | model              | 198.8 / 7.0 / 5.1          |
 | m20-cisza              |        61.5 |     57.7 | 90.0       | 75.1       | 70/95/125   | 65/90/115   | model              | 11.3 / 29.5 / 16.9         |
 
@@ -43,7 +43,7 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 217.9 m: start → cp-bocznica → cp-plac → cell-1 → cell-2 → cp-zbiorka → cell-3 → executor → cp-ewakuacja → exit.
 
-Timery: cell-1 2.0 s, cell-2 2.0 s, cell-3 2.0 s, exit 2.0 s. Walka: patrol-kordon 5.0 s, rampa 6.7 s, egzekutor 7.7 s. Omijalne (0 s): straz-cel, poscig-1, poscig-2, oslona-suwnicy, poscig-3. Podczas obrony lub transferu (0 dodatkowych s): —.
+Timery: cell-1 2.0 s, cell-2 2.0 s, cell-3 2.0 s, exit 2.0 s. Walka: patrol-kordon 5.0 s, rampa 6.7 s, egzekutor 7.3 s. Omijalne (0 s): straz-cel, poscig-1, poscig-2, oslona-suwnicy, poscig-3. Podczas obrony lub transferu (0 dodatkowych s): —.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-bocznica 5.3/1.1/0.0, cp-plac 7.3/5.4/0.0, cell-1 3.8/3.8/2.0, cell-2 11.3/6.8/2.0, cp-zbiorka 3.8/3.7/0.0, cell-3 4.2/4.2/2.0, executor 11.4/11.4/0.0, cp-ewakuacja 2.3/2.3/0.0, exit 4.2/4.2/2.0.
 
@@ -51,21 +51,21 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 243.8 m: start → cp-plac-celny → cp-przedpole → cp-magazyn → terminal → cp-dok → exit.
 
-Timery: terminal 92.0 s, exit 2.0 s. Walka: patrol-nabrzeze 7.0 s, oslona-celna 8.9 s, posterunek-magazynu 11.1 s. Omijalne (0 s): pierwsza-zmiana, poscig. Podczas obrony lub transferu (0 dodatkowych s): transfer-1, transfer-2, transfer-3.
+Timery: terminal 92.0 s, exit 2.0 s. Walka: patrol-nabrzeze 7.0 s, oslona-celna 8.6 s, posterunek-magazynu 11.0 s. Omijalne (0 s): pierwsza-zmiana, poscig. Podczas obrony lub transferu (0 dodatkowych s): transfer-1, transfer-2, transfer-3.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-plac-celny 23.0/7.9/0.0, cp-przedpole 35.6/27.9/0.0, cp-magazyn 19.3/15.0/0.0, terminal 104.0/16.4/90.0, cp-dok 17.3/11.5/0.0, exit 3.8/0.0/2.0.
 
-Odchylenie 35%. Najdłuższy odcinek prowadzi do `terminal` i zajmuje 104.0 s, w tym 16.4 s z widocznym wrogiem i 90.0 s rosnącego postępu celu. Model całej misji przewiduje 29.1 s ruchu, 94.0 s timerów i 27.0 s blokujących walk.
+Odchylenie 36%. Najdłuższy odcinek prowadzi do `terminal` i zajmuje 104.0 s, w tym 16.4 s z widocznym wrogiem i 90.0 s rosnącego postępu celu. Model całej misji przewiduje 29.1 s ruchu, 94.0 s timerów i 26.5 s blokujących walk.
 
 ## m04-ladunek-klasy-k
 
 246.0 m: start → barricade → laser → switch-1 → cp-za-rogatka → carts → switch-2 → cp-przed-rozjazdem → executor → cp-tunel → payload → exit.
 
-Timery: barricade 2.0 s, laser 2.0 s, switch-1 2.0 s, carts 2.0 s, switch-2 2.0 s, exit 2.0 s, payload 65.1 s. Walka: patrol 7.0 s, rogatka 6.9 s, wschodni 8.6 s, executor 7.7 s. Omijalne (0 s): —. Podczas obrony lub transferu (0 dodatkowych s): —. Przejazd wagonu: 228 m przy 3.5 m/s; gracz musi pozostać w promieniu 9 m. Wspólny odcinek eskorty: 228.0 m. Wagon stoi przy wrogu w promieniu 22 m. Model przewiduje usunięcie fal sabotażystów. Odjazd z postojów zależy od celów: barricade, laser, switch-1, carts, switch-2, executor.
+Timery: barricade 2.0 s, laser 2.0 s, switch-1 2.0 s, carts 2.0 s, switch-2 2.0 s, exit 2.0 s, payload 65.1 s. Walka: patrol 7.0 s, rogatka 6.9 s, wschodni 8.4 s, executor 7.3 s. Omijalne (0 s): —. Podczas obrony lub transferu (0 dodatkowych s): —. Przejazd wagonu: 228 m przy 3.5 m/s; gracz musi pozostać w promieniu 9 m. Wspólny odcinek eskorty: 228.0 m. Wagon stoi przy wrogu w promieniu 22 m. Model przewiduje usunięcie fal sabotażystów. Odjazd z postojów zależy od celów: barricade, laser, switch-1, carts, switch-2, executor.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): barricade 18.1/5.5/2.0, laser 72.2/6.4/2.0, switch-1 13.9/0.8/2.0, cp-za-rogatka 4.1/0.0/0.0, carts 231.7/16.3/2.0, switch-2 22.2/1.4/2.0, cp-przed-rozjazdem 4.2/0.0/0.0, executor 17.8/12.8/0.0, cp-tunel 23.6/0.0/0.0, payload 7.7/0.0/0.0, exit 2.8/0.0/2.0.
 
-Odchylenie 282%. Najdłuższy odcinek prowadzi do `carts` i zajmuje 231.7 s, w tym 16.3 s z widocznym wrogiem i 2.0 s rosnącego postępu celu. Model całej misji przewiduje 2.1 s ruchu, 77.1 s timerów i 30.1 s blokujących walk. Stany wagonu w całej próbie (s) — waitingPlayer 194.4, moving 65.1, contested 151.7, holding 4.5, arrived 2.8.
+Odchylenie 285%. Najdłuższy odcinek prowadzi do `carts` i zajmuje 231.7 s, w tym 16.3 s z widocznym wrogiem i 2.0 s rosnącego postępu celu. Model całej misji przewiduje 2.1 s ruchu, 77.1 s timerów i 29.5 s blokujących walk. Stany wagonu w całej próbie (s) — waitingPlayer 194.4, moving 65.1, contested 151.7, holding 4.5, arrived 2.8.
 
 ## m05-adiutant
 
@@ -79,7 +79,7 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 229.4 m: start → cp-piece → cp-formowanie → cp-przedpokoj → cp-przed-arena → brandt → cp-po-brandcie → server → exit.
 
-Timery: server 3.0 s, exit 2.0 s. Walka: patrol-sluza 5.0 s, piece 6.8 s, formowanie-front 9.0 s, formowanie-tyl 10.1 s, straz 7.3 s, brandt 9.9 s. Omijalne (0 s): —. Podczas obrony lub transferu (0 dodatkowych s): —.
+Timery: server 3.0 s, exit 2.0 s. Walka: patrol-sluza 5.0 s, piece 6.6 s, formowanie-front 8.8 s, formowanie-tyl 9.9 s, straz 6.8 s, brandt 9.9 s. Omijalne (0 s): —. Podczas obrony lub transferu (0 dodatkowych s): —.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-piece 8.2/4.3/0.0, cp-formowanie 12.2/4.3/0.0, cp-przedpokoj 38.1/21.4/0.0, cp-przed-arena 7.9/4.7/0.0, brandt 16.5/10.1/0.0, cp-po-brandcie 1.1/0.0/0.0, server 4.9/0.0/3.0, exit 3.3/0.0/2.0.
 
@@ -87,7 +87,7 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 324.5 m: start → cp-ulica → cp-kuchnia → krata → cp-pomost → cp-hala → cp-magazyn → kapsula → cp-serwerownia → serwer → cp-targ → cp-winda → exit.
 
-Timery: krata 1.5 s, serwer 9.0 s, exit 3.0 s. Walka: poscig-targ-1 8.7 s, poscig-targ-2 6.1 s, blokada-windy 7.2 s. Omijalne (0 s): cisza-hala, cisza-magazyn, alarm-hala, wieza-magazynu, alarm-serwerownia. Podczas obrony lub transferu (0 dodatkowych s): czujnik-serwera.
+Timery: krata 1.5 s, serwer 9.0 s, exit 3.0 s. Walka: poscig-targ-1 8.7 s, poscig-targ-2 6.1 s, blokada-windy 6.8 s. Omijalne (0 s): cisza-hala, cisza-magazyn, alarm-hala, wieza-magazynu, alarm-serwerownia. Podczas obrony lub transferu (0 dodatkowych s): czujnik-serwera.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-ulica 1.6/0.0/0.0, cp-kuchnia 2.6/0.0/0.0, krata 3.0/0.0/1.5, cp-pomost 0.8/0.0/0.0, cp-hala 5.7/0.0/0.0, cp-magazyn 7.0/2.0/0.0, kapsula 7.8/2.3/0.0, cp-serwerownia 1.4/0.0/0.0, serwer 11.8/3.2/8.0, cp-targ 2.2/1.6/0.0, cp-winda 32.1/31.9/0.0, exit 3.4/3.4/3.0.
 
@@ -137,17 +137,17 @@ Odchylenie 100%. Najdłuższy odcinek prowadzi do `cp-przed-a` i zajmuje 12.8 s,
 
 203.6 m: start → cp-przed-wsch → skrzydlo-wsch → cp-przed-zach → skrzydlo-zach → cp-przed-pln → skrzydlo-pln → cp-przed-hala → lind → cp-po-walce → dokumenty → ewakuacja.
 
-Timery: skrzydlo-wsch 17.5 s, skrzydlo-zach 17.5 s, skrzydlo-pln 17.5 s, dokumenty 3.0 s, ewakuacja 1.0 s. Walka: Magazyn 10.3 s, Lind 24.4 s. Omijalne (0 s): Galeria, Obstawa, Wieze, Wieza-wschodnia. Podczas obrony lub transferu (0 dodatkowych s): Wsch1, Wsch2, Zach1, Zach2, Pln1, Pln2.
+Timery: skrzydlo-wsch 17.5 s, skrzydlo-zach 17.5 s, skrzydlo-pln 17.5 s, dokumenty 3.0 s, ewakuacja 1.0 s. Walka: Magazyn 10.3 s, Lind 25.3 s. Omijalne (0 s): Galeria, Obstawa, Wieze, Wieza-wschodnia. Podczas obrony lub transferu (0 dodatkowych s): Wsch1, Wsch2, Zach1, Zach2, Pln1, Pln2.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-przed-wsch 33.3/31.6/0.0, skrzydlo-wsch 41.4/22.7/15.0, cp-przed-zach 4.6/0.0/0.0, skrzydlo-zach 23.7/9.4/15.0, cp-przed-pln 2.2/0.0/0.0, skrzydlo-pln 119.5/87.5/15.0, cp-przed-hala 4.6/0.0/0.0, lind 47.6/38.5/0.0, cp-po-walce 2.0/0.0/0.0, dokumenty 3.5/0.0/3.0, ewakuacja 2.8/0.0/1.0.
 
-Odchylenie 147%. Najdłuższy odcinek prowadzi do `skrzydlo-pln` i zajmuje 119.5 s, w tym 87.5 s z widocznym wrogiem i 15.0 s rosnącego postępu celu. Model całej misji przewiduje 24.3 s ruchu, 56.5 s timerów i 34.7 s blokujących walk.
+Odchylenie 145%. Najdłuższy odcinek prowadzi do `skrzydlo-pln` i zajmuje 119.5 s, w tym 87.5 s z widocznym wrogiem i 15.0 s rosnącego postępu celu. Model całej misji przewiduje 24.3 s ruchu, 56.5 s timerów i 35.5 s blokujących walk.
 
 ## m14-palacz
 
 220.6 m: start → cp-przed-pompami → przekaznik-a → punkt-a → cp-przed-nastawnia → cp-przed-wezlem → przekaznik-b → dowodca → tablet → cp-po-walce → zejscie.
 
-Timery: przekaznik-a 1.5 s, punkt-a 30.0 s, przekaznik-b 1.5 s, zejscie 1.0 s. Walka: zasadzka 16.8 s, dowodca 12.3 s. Omijalne (0 s): uliczka, obstawa, niedobitki. Podczas obrony lub transferu (0 dodatkowych s): przelot.
+Timery: przekaznik-a 1.5 s, punkt-a 30.0 s, przekaznik-b 1.5 s, zejscie 1.0 s. Walka: zasadzka 16.7 s, dowodca 12.3 s. Omijalne (0 s): uliczka, obstawa, niedobitki. Podczas obrony lub transferu (0 dodatkowych s): przelot.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-przed-pompami 12.4/7.4/0.0, przekaznik-a 2.5/0.0/1.5, punkt-a 30.3/0.3/30.0, cp-przed-nastawnia 4.0/0.0/0.0, cp-przed-wezlem 6.2/6.0/0.0, przekaznik-b 3.5/3.5/1.5, dowodca 27.2/26.4/0.0, tablet 1.7/1.7/0.0, cp-po-walce 1.9/1.9/0.0, zejscie 9.0/8.1/1.0.
 
@@ -155,11 +155,11 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 111.2 m: start → antresola → lacznosc → magazyn → zastawka → szyb.
 
-Timery: antresola 75.0 s, lacznosc 35.0 s, zastawka 72.0 s, szyb 1.0 s, zalanie 4.0 s. Walka: ekstrakcja 10.2 s. Omijalne (0 s): —. Podczas obrony lub transferu (0 dodatkowych s): wylom, kladka, napor.
+Timery: antresola 75.0 s, lacznosc 35.0 s, zastawka 72.0 s, szyb 1.0 s, zalanie 4.0 s. Walka: ekstrakcja 9.3 s. Omijalne (0 s): —. Podczas obrony lub transferu (0 dodatkowych s): wylom, kladka, napor.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): schody-antresoli-0 6.6/1.3/0.0, schody-antresoli-1 6.4/1.4/0.0, schody-antresoli-2 0.1/0.0/0.0, schody-antresoli-3 1.7/0.1/0.0, antresola 64.9/0.0/64.9, przejście-0 1.6/0.9/0.0, przejście-1 6.8/4.5/0.0, przejście-2 0.5/0.0/0.0, przejście-3 8.5/4.7/0.0, przejście-4 3.3/3.2/0.0, lacznosc 35.2/0.5/35.0, magazyn 60.0/1.4/60.0, zastawka 72.0/0.0/0.0, powrót-0 0.8/0.0/0.0, powrót-1 0.8/0.3/0.0, powrót-2 7.8/0.9/0.0, powrót-3 0.4/0.0/0.0, powrót-4 2.0/0.0/0.0, powrót-5 2.6/0.0/0.0, powrót-6 3.0/0.0/0.0, szyb 2.2/0.0/1.0.
 
-Odchylenie 36%. Najdłuższy odcinek prowadzi do `zastawka` i zajmuje 72.0 s, w tym 0.0 s z widocznym wrogiem i 0.0 s rosnącego postępu celu. Model całej misji przewiduje 13.3 s ruchu, 187.0 s timerów i 10.2 s blokujących walk.
+Odchylenie 37%. Najdłuższy odcinek prowadzi do `zastawka` i zajmuje 72.0 s, w tym 0.0 s z widocznym wrogiem i 0.0 s rosnącego postępu celu. Model całej misji przewiduje 13.3 s ruchu, 187.0 s timerów i 9.3 s blokujących walk.
 
 ## m16-sala-monitorow
 
@@ -175,19 +175,21 @@ Odchylenie 21%. Najdłuższy odcinek prowadzi do `pobieranie` i zajmuje 25.8 s, 
 
 346.1 m: start → huty → szyna-1 → bulwar → szyna-2 → tama → szyna-3 → szyb.
 
-Timery: huty 2.5 s, bulwar 2.5 s, tama 2.5 s, szyb 1.0 s. Walka: huty-elita 2.7 s, bulwar-elita 2.7 s, tama-elita 2.7 s. Omijalne (0 s): huty-patrol, huty-obstawa, bulwar-patrol, bulwar-obstawa, tama-patrol, tama-obstawa. Podczas obrony lub transferu (0 dodatkowych s): —.
+Timery: huty 2.5 s, bulwar 2.5 s, tama 2.5 s, szyb 1.0 s. Walka: huty-elita 2.2 s, bulwar-elita 2.2 s, tama-elita 2.2 s. Omijalne (0 s): huty-patrol, huty-obstawa, bulwar-patrol, bulwar-obstawa, tama-patrol, tama-obstawa. Podczas obrony lub transferu (0 dodatkowych s): —.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): huty 29.0/15.8/2.5, szyna-1 14.9/0.0/0.0, bulwar 26.1/14.8/2.6, szyna-2 6.6/0.4/0.0, tama 17.7/12.6/2.5, szyna-3 6.2/4.7/0.0, szyb 1.9/0.0/1.0.
 
-Odchylenie 77%. Najdłuższy odcinek prowadzi do `huty` i zajmuje 29.0 s, w tym 15.8 s z widocznym wrogiem i 2.5 s rosnącego postępu celu. Model całej misji przewiduje 41.3 s ruchu, 8.5 s timerów i 8.2 s blokujących walk.
+Odchylenie 81%. Najdłuższy odcinek prowadzi do `huty` i zajmuje 29.0 s, w tym 15.8 s z widocznym wrogiem i 2.5 s rosnącego postępu celu. Model całej misji przewiduje 41.3 s ruchu, 8.5 s timerów i 6.7 s blokujących walk.
 
 ## m18-strojenie
 
 234.6 m: start → cp-przed-targiem → targ → cp-przed-wezlem → wezel → cp-przed-placem → tymon → przekaznik → winda.
 
-Timery: winda 1.0 s. Walka: wezel 22.8 s, tymon 2.4 s, przekaźnik 0.6 s. Omijalne (0 s): krag, pasaz, obstawa. Podczas obrony lub transferu (0 dodatkowych s): —. Dogonienie prowadzącego: 38.1 m przy 8 m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC. Wspólny odcinek eskorty: 38.1 m. Pojmanie przy 10% HP, liniowa część TTK. Obiekt neutralny (przekaźnik): 45 HP / 71.0 DPS blastera na bossach.
+Timery: winda 1.0 s. Walka: wezel 22.4 s, tymon 2.0 s, przekaźnik 0.6 s. Omijalne (0 s): krag, pasaz, obstawa. Podczas obrony lub transferu (0 dodatkowych s): —. Dogonienie prowadzącego: 38.1 m przy 8 m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC. Wspólny odcinek eskorty: 38.1 m. Pojmanie przy 10% HP, liniowa część TTK. Obiekt neutralny (przekaźnik): 45 HP / 70.7 DPS blastera na bossach.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-przed-targiem 4.4/0.0/0.0, targ 0.9/0.0/0.0, cp-przed-wezlem 17.0/9.9/0.0, wezel 23.0/18.9/0.0, podejście-0 0.6/0.0/0.0, podejście-1 0.4/0.0/0.0, podejście-2 0.7/0.0/0.0, cp-przed-placem 3.2/0.0/0.0, tymon 1.2/1.1/0.0, przekaznik 1.3/1.3/0.0, winda 13.2/5.2/1.0.
+
+Odchylenie 21%. Najdłuższy odcinek prowadzi do `wezel` i zajmuje 23.0 s, w tym 18.9 s z widocznym wrogiem i 0.0 s rosnącego postępu celu. Model całej misji przewiduje 28.2 s ruchu, 1.0 s timerów i 25.1 s blokujących walk.
 
 ## m19-pion
 
@@ -201,7 +203,7 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 94.8 m: start → cp-hala → obrona → nosnik → transfer → rdzen → transmisja.
 
-Timery: nosnik 1.5 s, transfer 28.0 s. Walka: obstawa 10.1 s, rdzeń 6.8 s. Omijalne (0 s): anteny, bufor, galeria, szyny. Podczas obrony lub transferu (0 dodatkowych s): port, desant. Obiekt neutralny (rdzeń): 480 HP / 71.0 DPS blastera na bossach.
+Timery: nosnik 1.5 s, transfer 28.0 s. Walka: obstawa 10.1 s, rdzeń 6.8 s. Omijalne (0 s): anteny, bufor, galeria, szyny. Podczas obrony lub transferu (0 dodatkowych s): port, desant. Obiekt neutralny (rdzeń): 480 HP / 70.7 DPS blastera na bossach.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-hala 33.2/24.6/0.0, obrona 18.4/15.6/0.0, nosnik 1.7/0.0/1.5, transfer 28.4/28.4/28.0, rdzen 6.4/6.4/0.0, transmisja 1.9/0.0/0.0.
 
