@@ -3462,8 +3462,8 @@ aplikacje `onHit` oraz parametry `ignite` albo `chain`. Bez tego pola ostrze
 nie przekazuje dodatkowych statusów ani danych efektów.
 
 `BladeDeps.statuses?` to system statusów sceny. Ostrze sprawdza `has` przed
-trafieniem i po udanym zapłonie usuwa wyłącznie `burning`. W tej wersji
-`StatusSystem.remove` jest metodą prywatną. `targets?()` zwraca id wrogów,
+trafieniem i po udanym zapłonie zdejmuje samo `burning` przez
+`StatusSystem.remove(target, id)`. `targets?()` zwraca id wrogów,
 `elementPosition?(id)` daje środek celu (domyślnie `positionOf`),
 a `castWall` sprawdza widoczność każdego przeskoku.
 Bezpośrednie i wtórne trafienia przekazują `DamageInfo.statuses`.
