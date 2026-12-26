@@ -2,6 +2,7 @@ import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { EnemyDefinition } from './enemySchema';
+import { clearWorld } from './tactics';
 import type {
   Enemy,
   EnemyDependencies,
@@ -127,11 +128,19 @@ export class SwarmNest implements Enemy {
     const count = cfg.countMax ? rng.int(cfg.count, cfg.countMax) : cfg.count;
     for (let i = 0; i < count; i++) {
       const angle = start + (i / count) * Math.PI * 2;
-      const member = deps.spawnEnemy?.(cfg.memberId, {
+      const at = {
         x: position.x + Math.sin(angle) * cfg.radiusM,
         y: position.y,
         z: position.z + Math.cos(angle) * cfg.radiusM,
-      });
+      };
+      // Kula za ścianą albo w meblu nie mogłaby się wydostać: startuje wtedy ze środka gniazda.
+      const lift = ctx.tuning.enemies.flierRoute.hoverM;
+      const free = clearWorld(
+        deps,
+        { ...position, y: position.y + lift },
+        { ...at, y: at.y + lift },
+      );
+      const member = deps.spawnEnemy?.(cfg.memberId, free ? at : position);
       if (!member) continue;
       this.members.add(member.id);
       deps.swarm?.join(this.id, member.id);

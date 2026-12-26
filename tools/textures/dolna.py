@@ -370,6 +370,102 @@ def floor_decals():
         print("decals", name)
 
 
+def murals():
+    """Murale z `comfyDolna.py` (raw/ poza repozytorium): poskromiona paleta, podpis i nierówny brzeg farby."""
+    from boss2 import tame_palette
+    raw = Path(__file__).with_name("raw")
+    for i, (name, (w, h), text) in enumerate((
+        ("bread", (1344, 704), "NIKT NIE JE SAM"),
+        ("lamps", (1536, 640), "KAŻDY WKRĘCA JEDNĄ"),
+        ("train", (1536, 640), "BEZ WAS NIE ODJEŻDŻA"),
+        ("city", (1536, 640), "KORZENIE MAMY TUTAJ"),
+        ("medic", (1024, 1024), "NAJPIERW RĘCE, POTEM PYTANIA"),
+    )):
+        src = raw / f"dol_mural_{name}.png"
+        if not src.exists():
+            print("brak", src)
+            continue
+        im = Image.fromarray(tame_palette(np.asarray(Image.open(src).convert("RGB"), dtype=float)).astype("uint8")).resize((w, h), Image.LANCZOS)
+        size = 96
+        while (tw := ImageDraw.Draw(im).textlength(text, font=font(size, "Rajdhani-SemiBold"))) > w * .86:
+            size -= 4
+        band = Image.new("L", (w, h), 0)
+        d = ImageDraw.Draw(band)
+        y = h - size * .95
+        rng = random.Random(i)
+        for k in range(5):
+            e = 34 + rng.randint(-14, 20)
+            d.rectangle((w / 2 - tw / 2 - e, y - size * .5 + k * size * .2, w / 2 + tw / 2 + rng.randint(20, 54), y - size * .3 + k * size * .2 + 2), fill=255)
+        im.paste((22, 20, 52), mask=band.filter(ImageFilter.GaussianBlur(1.5)))
+        centre(ImageDraw.Draw(im), w / 2, y, text, font(size, "Rajdhani-SemiBold"), AMBER if i % 2 else (246, 232, 204))
+        im = worn(im, 60 + i, .3, .1)
+        # Brzeg farby: wałek nie dojeżdża równo.
+        yy, xx = np.mgrid[0:h, 0:w]
+        edge = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+        a = (edge > 4 + 26 * noise(w, h, 90 + i, 14)) * 255
+        im = im.convert("RGBA")
+        im.putalpha(Image.fromarray(a.astype("uint8")).filter(ImageFilter.GaussianBlur(1.2)))
+        save(f"dol_mural_{name}", im, quality=84)
+
+
+def stencil(name, w, h, draw, seed, ink=(232, 210, 150), alpha=225):
+    """Farba z szablonu na posadzce: przetarta maska, jeden kolor."""
+    m = Image.new("L", (w, h), 0)
+    draw(ImageDraw.Draw(m), w, h)
+    a = np.asarray(m, dtype=float) / 255 * np.clip(noise(w, h, seed, 7) * 1.8 - .15, .12, 1) * (.6 + .4 * noise(w, h, seed + 1, 1))
+    rgb = np.ones((h, w, 3)) * np.array(ink)
+    Image.fromarray(np.dstack([rgb, a * alpha]).astype("uint8"), "RGBA").save(TEX / "decals" / f"{name}.webp", quality=86, method=6)
+    print("decals", name)
+
+
+def places():
+    """Wolne miejsca pierwszych tygodni: obrysy namiotów, prycz i ław, stopy drugiego szeregu."""
+    def frame(d, w, h, m=16, t=12, dash=90, gap=46):
+        for x in range(m, w - m, dash + gap):
+            for y in (m, h - m - t):
+                d.rectangle((x, y, min(x + dash, w - m), y + t), fill=255)
+        for y in range(m, h - m, dash + gap):
+            for x in (m, w - m - t):
+                d.rectangle((x, y, x + t, min(y + dash, h - m)), fill=255)
+
+    def tent(n, who):
+        def draw(d, w, h):
+            frame(d, w, h)
+            centre(d, w / 2, h * .36, f"NAMIOT {n}", font(150, "Rajdhani-SemiBold"), 255)
+            centre(d, w / 2, h * .64, who, font(96, HAND), 255)
+        return draw
+    stencil("dol_spot_tent_a", 1024, 832, tent(3, "dla tych, co dopiero idą"), 71)
+    stencil("dol_spot_tent_b", 1024, 832, tent(4, "zajęty: Hutnicy, od piątku"), 72)
+
+    def table(d, w, h):
+        frame(d, w, h, dash=80, gap=40)
+        centre(d, w / 2, h * .36, "TU STANIE STÓŁ", font(118, "Rajdhani-SemiBold"), 255)
+        centre(d, w / 2, h * .68, "(jak przyjdzie dwunasty głodny)", font(70, HAND), 255)
+    stencil("dol_spot_table", 1024, 512, table, 73)
+
+    def bed(d, w, h):
+        frame(d, w, h, dash=70, gap=36)
+        c = w / 2
+        d.rectangle((c - 26, h * .2, c + 26, h * .2 + 200), fill=255)
+        d.rectangle((c - 100, h * .2 + 74, c + 100, h * .2 + 126), fill=255)
+        centre(d, c, h * .62, "WOLNE", font(120, "Rajdhani-SemiBold"), 255)
+        centre(d, c, h * .77, "i oby tak zostało", font(66, HAND), 255)
+    stencil("dol_spot_bed", 512, 1024, bed, 74, (214, 222, 206))
+
+    def feet(d, w, h):
+        for s in (-1, 1):
+            c = w / 2 + s * 92
+            d.ellipse((c - 52, 70, c + 52, 330), fill=255)
+            d.rounded_rectangle((c - 42, 300, c + 42, 440), 36, fill=255)
+            d.rectangle((c - 60, 292, c + 60, 318), fill=0)
+    stencil("dol_spot_feet", 512, 512, feet, 75)
+
+    def row(d, w, h):
+        centre(d, w / 2, h * .36, "DRUGI SZEREG", font(170, "Rajdhani-SemiBold"), 255)
+        centre(d, w / 2, h * .74, "szukamy ludzi. Może być Twój sąsiad.", font(72, HAND), 255)
+    stencil("dol_spot_row", 1024, 320, row, 76)
+
+
 INK = (40, 36, 40)
 PEN = (52, 60, 128)
 JOBS = {
@@ -381,6 +477,8 @@ JOBS = {
     "leaflet": leaflet,
     "routes": routes,
     "floor": floor_decals,
+    "murals": murals,
+    "places": places,
     "sheets": lambda: (
         sheet("dol_menu", (640, 960), [("KUCHNIA DOLNA", 84, None, INK, 80), ("dziś", 70, HAND, PEN, 170), ("ZUPA", 150, None, INK, 290), ("jutro", 70, HAND, PEN, 410), ("ZUPA", 150, None, INK, 530), ("w niedzielę", 70, HAND, PEN, 650), ("ZUPA Z CZYMŚ", 88, None, INK, 750), ("dokładka: zapytaj oczami", 56, HAND, PEN, 870)], 41),
         sheet("dol_drill", (640, 960), [("PLAC ĆWICZEŃ", 88, None, INK, 80), ("06:00  bieg", 66, None, INK, 210), ("07:00  też bieg", 66, None, INK, 300), ("09:00  osłony", 66, None, INK, 390), ("11:00  nosze", 66, None, INK, 480), ("13:00  cisza", 66, None, INK, 570), ("Kto padnie, temu", 72, HAND, PEN, 710), ("ktoś poda rękę.", 72, HAND, PEN, 780), ("To też ćwiczenie.", 72, HAND, PEN, 850)], 42),

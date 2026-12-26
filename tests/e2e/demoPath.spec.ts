@@ -500,7 +500,8 @@ function expectRewards(
   expect(run).toEqual({
     xp: rules.xpVictory,
     data:
-      rules.dataVictory + kills * rules.dataPerKill + (firstClear?.data ?? 0),
+      Math.round(rules.dataVictory + kills * rules.dataPerKill) +
+      (firstClear?.data ?? 0),
   });
   const badges = achievements.filter(
     (badge) =>

@@ -336,7 +336,7 @@
       "y": -4.8,
       "z": 14.52,
       "yaw": -76,
-      "clip": "idle",
+      "clip": "folded",
       "group": "queue",
       "from": 109
     },
@@ -360,7 +360,7 @@
       "y": -4.8,
       "z": 14.52,
       "yaw": -76,
-      "clip": "atEase",
+      "clip": "hips",
       "group": "queue",
       "from": 169
     },
@@ -758,7 +758,7 @@
       "y": 0,
       "z": 13.2,
       "yaw": 10,
-      "clip": "idle",
+      "clip": "hips",
       "group": "terrace",
       "from": 181
     },
@@ -1075,7 +1075,7 @@
       "y": -4.8,
       "z": 26.1,
       "yaw": 180,
-      "clip": "idle",
+      "clip": "folded",
       "group": "camp",
       "from": 129
     },
@@ -2295,7 +2295,7 @@
       "y": 0,
       "z": 8.35,
       "yaw": 12,
-      "clip": "idle",
+      "clip": "folded",
       "group": "window",
       "from": 155
     },
@@ -2319,7 +2319,7 @@
       "y": -4.8,
       "z": 17.767,
       "yaw": -140,
-      "clip": "idle",
+      "clip": "folded",
       "group": "hall",
       "from": 0
     },
@@ -2355,7 +2355,7 @@
       "y": -4.8,
       "z": 17.706,
       "yaw": -140,
-      "clip": "idle",
+      "clip": "folded",
       "group": "hall",
       "from": 159
     },
@@ -2367,7 +2367,7 @@
       "y": -4.8,
       "z": 16.562,
       "yaw": -15,
-      "clip": "atEase",
+      "clip": "hips",
       "group": "hall",
       "from": 222
     },
@@ -2427,7 +2427,7 @@
       "y": -4.8,
       "z": 20.952,
       "yaw": -140,
-      "clip": "idle",
+      "clip": "hips",
       "group": "hall",
       "from": 308
     },
@@ -2439,7 +2439,7 @@
       "y": -4.8,
       "z": 19.705,
       "yaw": -15,
-      "clip": "atEase",
+      "clip": "idle",
       "group": "hall",
       "from": 375
     },
@@ -2475,7 +2475,7 @@
       "y": -4.8,
       "z": 58.4,
       "yaw": 60,
-      "clip": "idle",
+      "clip": "folded",
       "group": "hall",
       "from": 378
     }

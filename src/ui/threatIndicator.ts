@@ -83,5 +83,5 @@ export function selectThreatIndicators(
   }
   return result
     .sort((a, b) => a.distanceM - b.distanceM || a.id - b.id)
-    .slice(0, Math.max(0, Math.min(4, Math.floor(options.maxIndicators))));
+    .slice(0, Math.max(0, Math.floor(options.maxIndicators)));
 }

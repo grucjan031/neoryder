@@ -478,6 +478,53 @@ export class Assaulter implements Enemy {
       this.cooldown = this.definition.cooldownS / attackRate(this.stats);
   }
 
+  /**
+   * Dystans, z którego wolno zacząć zapowiedź zwykłego ciosu. Wypad liczy się z prędkością zbliżania
+   * gracza: na szarżę wróg odpowiada wcześniej, zamiast czekać, aż gracz stanie przed nim.
+   */
+  private strikeRange(): number {
+    const { lunge, attackRange } = this.definition;
+    const target = this.deps.getTarget();
+    if (!lunge || !target) return attackRange;
+    const { x, z } = this.current.position;
+    const dx = x - target.position.x,
+      dz = z - target.position.z;
+    const t = this.ctx.tuning.enemies.lunge;
+    const v = target.velocity;
+    const closing = v
+      ? (v.x * dx + v.z * dz) / Math.max(Math.hypot(dx, dz), epsilon)
+      : 0;
+    return (
+      lunge.rangeM +
+      Math.min(t.anticipateM, Math.max(0, closing) * t.anticipateS)
+    );
+  }
+
+  /** Wypad tylko po równym i wolnym odcinku: nie przez ścianę ani w górę schodów. */
+  private lungeClear(target: Vec3): boolean {
+    const { x, y, z } = this.current.position;
+    const lift = this.geometry.centerY;
+    return (
+      Math.abs(target.y - (y + lift)) <= this.ctx.tuning.enemies.lunge.levelM &&
+      clearWorld(this.deps, { x, y: y + lift, z }, { ...target, y: y + lift })
+    );
+  }
+
+  /**
+   * Gracz w zasięgu ciosu, choć trasa się nie kończy: stoi na stole, skrzyni albo barierce.
+   * Bez tego mebel chronił go przed każdym atakiem wręcz.
+   */
+  private atHand(target: Vec3): boolean {
+    const { x, y, z } = this.current.position;
+    const chest = { x, y: y + this.geometry.centerY, z };
+    return (
+      Math.hypot(target.x - x, target.z - z) <= this.definition.attackRange &&
+      Math.abs(target.y - chest.y) <=
+        this.geometry.attackHalfHeight + this.ctx.tuning.enemies.reachUpM &&
+      clearWorld(this.deps, chest, target)
+    );
+  }
+
   private releaseToken(): void {
     this.deps.director?.releaseToken(this.id);
     this.token = false;
@@ -514,7 +561,7 @@ export class Assaulter implements Enemy {
       this.token =
         director.requestGroupToken?.(
           this.id,
-          ready && distance <= this.definition.attackRange + epsilon,
+          ready && distance <= this.strikeRange() + epsilon,
         ) ?? this.token;
     return this.token;
   }
@@ -654,7 +701,9 @@ export class Assaulter implements Enemy {
       !this.chimera?.friendlyStrike &&
       this.moveGoal &&
       (!target ||
-        (this.routeToPlayer && this.moveGoalFinal === false) ||
+        (this.routeToPlayer &&
+          (target.guessed ||
+            (this.moveGoalFinal === false && !this.atHand(target.position)))) ||
         Math.hypot(
           target.position.x - s.position.x,
           target.position.z - s.position.z,
@@ -725,9 +774,11 @@ export class Assaulter implements Enemy {
       if (
         !s.move &&
         engaged &&
-        distance <= d.attackRange + epsilon &&
+        distance <= this.strikeRange() + epsilon &&
         this.cooldown <= epsilon &&
         Math.abs(delta) <= turn + epsilon &&
+        (distance <= d.attackRange + epsilon ||
+          this.lungeClear(target.position)) &&
         this.deps.attackGate?.(this.id, d.telegraphS) !== false
       )
         this.transition('telegraph');
@@ -742,6 +793,25 @@ export class Assaulter implements Enemy {
       if (this.moveVelocity) {
         vx = this.moveVelocity.x;
         vz = this.moveVelocity.z;
+      }
+    } else if (
+      d.lunge &&
+      target &&
+      (s.state === 'telegraph' || s.state === 'swing')
+    ) {
+      const { approachScale, trackDegS, lockS, speedMS } = d.lunge;
+      const winding = s.state === 'telegraph';
+      if (winding && s.stateTimeS < d.telegraphS - lockS)
+        s.yaw = turnToward(s.yaw, Math.atan2(dx, dz), trackDegS, dt);
+      const gap =
+        distance - d.attackRange * this.ctx.tuning.enemies.lunge.stopFrac;
+      if (gap > 0) {
+        const v = Math.min(
+          winding ? this.stats.get('moveSpeed') * approachScale : speedMS,
+          gap / dt,
+        );
+        vx = Math.sin(s.yaw) * v;
+        vz = Math.cos(s.yaw) * v;
       }
     } else if (march && s.state === 'chase') {
       const gx = march.x - s.position.x,

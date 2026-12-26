@@ -77,12 +77,15 @@ const pieceSchema = z
         bought: z.number().int().positive().optional(),
         /** Najmniejszy stan osobowy ruchu (`src/world/hubMovement.ts`). */
         strength: z.number().int().positive().optional(),
+        /** Znika, gdy ruch dojdzie do tylu ludzi (przygotowane miejsca pierwszych tygodni). */
+        strengthBelow: z.number().int().positive().optional(),
       })
       .strict(),
     blocks: layout.blocks.optional(),
     decor: layout.decor,
     lights: layout.lights,
     panels: layout.panels,
+    decals: layout.decals,
     neonTexts: layout.neonTexts,
     ambientFx: layout.ambientFx,
     npcs: layout.npcs,
@@ -175,6 +178,7 @@ const LISTS = [
   'decor',
   'lights',
   'panels',
+  'decals',
   'neonTexts',
   'ambientFx',
   'npcs',
@@ -222,6 +226,7 @@ export function applyHubExpansion(
       level >= (when.level ?? 1) &&
       bought >= (when.bought ?? 0) &&
       headcount >= (when.strength ?? 0) &&
+      headcount < (when.strengthBelow ?? Infinity) &&
       // Sale stoją dopiero za otwartą bramą.
       (when.facility === undefined || bought > 0)
     );

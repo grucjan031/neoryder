@@ -674,6 +674,7 @@ trybie debug (`?debug=1` albo `npm run dev`). Bez `?scene=` gra zawsze pokazuje 
 - komendy meta (`registerMetaCommands`): `meta state|xp|data|threat|unlock all|reset`; `meta threat <n>` ustawia
   `threat.max` (odblokowanie kolejnych Poziomów zagrożenia bez grania); po każdej komendzie pasek i panel się odświeżają;
 - `hub campaign <missionId...|clear>`, `hub arrive mission <missionId>` — patrz „Kryjówka po misjach”;
+- `hub cull on|off`: wycinanie niewidocznych wnętrz (off rysuje wszystko);
 - `hub map` — przełącza plan stacji, `query('hubMap')` → `{ open }`;
 - `hub sit <seatId>` / `hub stand` — siadanie i wstawanie (patrz „Siadanie”), `query('hubSeat')` → id siedziska albo `null`,
   `query('playerLook')` → `{ yaw, pitch }`;
@@ -1283,6 +1284,11 @@ razem 60…384. Wagi i progi pięciu etapów są w `src/data/hub/movement.json`.
 - **Kto wypełnia halę:** 12 osób z imieniem to zwykłe `npcs` z pełnymi kwestiami. Reszta to `HubCrowd` (`src/world/hubCrowd.ts`):
   czysta symulacja bez Three.js. Stojący mają miejsce i pozę, idący krążą po zamkniętych pętlach (`lanes`) z postojami, ładunkiem
   (`stop.cargo`), noszami dla dwojga i zniknięciem za kotarą (`stop.hidden`: wyjście na akcje, sala operacyjna).
+- **Miejsca w oczekiwaniu:** `when.strengthBelow` działa odwrotnie niż `when.strength`: kawałek nakładki znika od tylu ludzi.
+- **Ustępowanie (`src/world/hubGiveWay.ts`, `hubFreeFloor.ts`):** idący i luźno stojący odsuwają się graczowi z drogi, jeśli obok jest wolna
+  podłoga, i trzymają odstęp `crowdKeepM`, więc nikt nie wchodzi w kamerę. Z miejsca bez luzu (wąskie schody) idący czeka, a po dłuższym
+  postoju rusza dalej. Ustępują też zwykli przechodnie z `npcs`.
+- **Ładunek:** tragarz stoi ze skrzynią w rękach, dopóki jej nie odstawi (`crowdCargoS`), a potem sięga do półki bez niej.
 - **Mijanie:** idący staje przed graczem, mieszkańcem, poprzednikiem na trasie i kimś z trasy o niższym numerze. Zza kotary nie wychodzi
   graczowi przed nosem. Test przechodzi dziesięć minut ruchu i pilnuje, że nikt nie utyka.
 - **Reakcja:** najbliżsi patrzą na gracza, z `crowdTalkM` można zagadać (E). Co `crowdBarkPauseS` ktoś rzuci słowo sam, a megafon
@@ -1293,8 +1299,11 @@ razem 60…384. Wagi i progi pięciu etapów są w `src/data/hub/movement.json`.
 - **Dodawanie ludzi:** tylko w `tools/hub/kamienna/_crowd.mjs`. Generator sprawdza podłogę, meble, trasy i bliźniaków.
 - **Debug:** `?scene=hub&debug=1&strength=<liczba>` podmienia stan osobowy; `query('hubCrowd')` zwraca `{ headcount, people, visible }`.
 
-Dźwięk: rodzaje `murmur`, `drill`, `press` i `hammer` (`src/audio/stationSounds.ts`) z pogłosem sklepienia liczonym po pętli.
-Rytm musztry nie jest zgrany z animacją ćwiczących.
+Dźwięk: rodzaje `murmur`, `press` i `hammer` (`src/audio/stationSounds.ts`) z pogłosem sklepienia liczonym po pętli. Musztra nie jest
+pętlą: `HubCrowdView` zgłasza klatkę ciosu szeregu (`crowdStrikeS`), a scena emituje `hub_drill`, więc odgłos trafia w ruch pięści.
+
+**Cel klawisza E.** Stacja, ślad i osoba z imieniem mają pierwszeństwo przed tłumem: anonimowy przechodzień nie przejmuje podpowiedzi,
+gdy w zasięgu jest coś ważniejszego.
 
 ## Pomieszczenia i wydajność
 
@@ -1308,7 +1317,12 @@ Pokój w głębi ma `parent` (sale Dolnej → Dolna → Kuźnia), a `links` opis
 i ze śluzą, więc z góry widać ją przez bramę i okna, a z dołu nie rysuje się hala z peronami (`hubHallVisible`).
 `inner` to drugi próg na drodze w głąb: Kuźnia ma nim koniec śluzy, więc z peronów Dolna rysuje się tylko wtedy, gdy promień
 przechodzi przez oba otwory. Neony, okładziny i naklejki przypisuje do pomieszczeń `HubRoomView.trackLoose`; siatka na granicy
-dwóch pomieszczeń zostaje zawsze widoczna. Mieszkaniec ukryty razem z salą nie liczy macierzy kości.
+dwóch pomieszczeń należy do obu i widać ją z każdej strony. Mieszkaniec ukryty razem z salą nie liczy macierzy kości.
+
+**Wycinanie przez otwory.** Z sąsiedniego pomieszczenia rysuje się tylko to, co mieści się w obrysie jego otworu na ekranie (`openings`:
+brama i trzy okna Kuźni). Mur albo strop leżący w dwóch pomieszczeniach naraz trafia do `HubRoomView.borders` i znika dopiero wtedy, gdy
+nie widać go z żadnego z nich; bez tego ściana za kuchnią Dolnej znikała, gdy brama wychodziła z kadru. `hub cull off` rysuje wszystko,
+więc każde podejrzenie sprawdza się dwoma zrzutami.
 
 ## Interfejs stacji (U2)
 

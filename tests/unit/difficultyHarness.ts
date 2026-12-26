@@ -36,6 +36,7 @@ export const baselineProfile: DifficultyProfile = {
   telegraph: 1,
   accuracy: 1,
   spread: 1,
+  lead: 0,
   burstBreak: 1,
   attackTokens: 3,
   shotTokens: 2,

@@ -20,16 +20,20 @@ export function threatLevelDef(level: number): ThreatLevel {
   return def;
 }
 
-/** Modyfikatory wrogów dla poziomu (źródło `threat:<poziom>`); poziom 0 nic nie zmienia. */
-export function threatModifiers(level: number): StatModifier[] {
+/**
+ * Modyfikatory wrogów dla poziomu (źródło `threat:<poziom>`); poziom 0 nic nie zmienia. Bossowie mają
+ * osobny przyrost zdrowia (`bossHealth`).
+ */
+export function threatModifiers(level: number, boss = false): StatModifier[] {
   const def = threatLevelDef(level);
+  const health = (boss ? def.bossHealth : undefined) ?? def.enemyHealth;
   const source = `threat:${level}`;
   const mods: StatModifier[] = [];
-  if (def.enemyHealth !== 0)
+  if (health !== 0)
     mods.push({
       stat: 'maxHealth',
       type: 'percent',
-      value: def.enemyHealth,
+      value: health,
       source,
     });
   if (def.enemyDamage !== 0)
@@ -40,6 +44,18 @@ export function threatModifiers(level: number): StatModifier[] {
       source,
     });
   return mods;
+}
+
+/** Tokeny ataku pokoju powiększone o presję Poziomu zagrożenia. */
+export function threatDirector<
+  T extends { attackTokens: number; shotTokens: number },
+>(director: T, level: number): T {
+  const def = threatLevelDef(level);
+  return {
+    ...director,
+    attackTokens: director.attackTokens + def.attackTokens,
+    shotTokens: director.shotTokens + def.shotTokens,
+  };
 }
 
 export const planWaves: RoomPlanner['planWaves'] = (
@@ -155,6 +171,8 @@ export const planWaves: RoomPlanner['planWaves'] = (
     id: `room:${node.id}`,
     firstBreakS: pacing.firstBreakS,
     breakS: pacing.breakS,
+    overlapAlive:
+      pacing.overlapAlive + threatLevelDef(threatLevel).overlapAlive,
     maxAlive: Math.min(
       room.maxAlive ?? tuning.arena.maxEnemies,
       tuning.arena.maxEnemies,

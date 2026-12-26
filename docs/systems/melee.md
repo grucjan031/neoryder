@@ -88,7 +88,7 @@ przez `timeScale` wariantu, biegną w czasie gracza i zatrzymują się w hitstop
 Kolejne akcje mogą przerwać widok wykończenia.
 Tarcza Tarczownika i parowanie Egzekutora przepuszczają `#execute`;
 zwykły lekki cios nadal jest blokowany. Po śmierci celu system przyznaje 20
-energii Rezonansu i 6 zdrowia z zachowaniem limitów zasobów. Zod waliduje obie
+energii Rezonansu i 3 zdrowia z zachowaniem limitów zasobów. Zod waliduje obie
 wartości z `src/data/melee/executeRewards.json` przy ładowaniu.
 Zwykła nagroda energii za zabójstwo wręcz nadal działa niezależnie.
 Ochrona gracza trwa 0,4 s czasu świata i obejmuje synchroniczne skutki
@@ -277,9 +277,9 @@ Wartości startowe (do strojenia w playteście):
 
 |                            | Plazmowe          | Bliźniacze (`twinBlades`)          | Dwustronne (`staffBlade`)      |
 | -------------------------- | ----------------- | ---------------------------------- | ------------------------------ |
-| Combo (obrażenia)          | 25 / 25 / 40      | 16 / 16 / 16 / 26 (4 etapy)        | 28 / 28 / 44                   |
+| Combo (obrażenia)          | 25 / 25 / 40      | 14 / 14 / 14 / 23 (4 etapy)        | 28 / 28 / 44                   |
 | Zasięg × szerokość lekkich | 2,2–2,4 × 2,2–2,6 | 1,8–2,0 × 2,0–2,4 (krótsze ostrze) | 2,2–2,4 × 3,5–4,2 (+60%)       |
-| Ciężki                     | 80, łuk           | 52, łuk                            | 88, obrót 360° (promień 2,8 m) |
+| Ciężki                     | 80, łuk           | 48, łuk                            | 88, obrót 360° (promień 2,8 m) |
 | Czas faz                   | ×1                | ×0,7                               | ×1,2                           |
 | Blok (`blockDamageMult`)   | 0,3               | 0,55                               | 0,3                            |
 | Kąt odbijania              | 160°              | 160°                               | 240°                           |

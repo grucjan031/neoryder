@@ -19,6 +19,7 @@ const snapshot = (...held: Action[]): InputSnapshot => ({
 interface Internals {
   cabins: Map<string, ElevatorCabin>;
   player: PlayerController;
+  health: { heal(n: number): void };
 }
 
 it.each(['run4', 'run7', 'run9'])(
@@ -41,7 +42,11 @@ it.each(['run4', 'run7', 'run9'])(
       const { def, state } = cabin;
       const at = () => inner.player.getState().position;
       const wait = (done: () => boolean, n = 1800) => {
-        for (let i = 0; i < n && !done(); i++) scene.step(SIM_DT, snapshot());
+        for (let i = 0; i < n && !done(); i++) {
+          // Wrogowie wsiadają z graczem; śmierć zatrzymałaby scenę razem z windą.
+          inner.health.heal(1000);
+          scene.step(SIM_DT, snapshot());
+        }
         expect(done()).toBe(true);
       };
       const first = state.stop;

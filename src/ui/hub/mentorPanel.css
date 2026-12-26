@@ -54,6 +54,13 @@
     border-color var(--t-fast) var(--ease),
     transform var(--t-fast) var(--ease);
 }
+/* Siedemnasty spell nie zostaje sam w rogu: dostaje cały dolny wiersz. */
+.mentor__tile:last-child:nth-child(4n + 1) {
+  grid-column: 1 / -1;
+}
+.mentor__tile:last-child:nth-child(4n + 1) .mentor__tile-art {
+  background-position: center 9%;
+}
 .mentor__tile-art.power-icon {
   position: absolute;
   inset: 0;
@@ -139,7 +146,7 @@
 .mentor__hero {
   display: grid;
   /* Na wysokim ekranie obrazek rośnie; przy dużej skali tekstu zostaje mały. */
-  grid-template-columns: clamp(14rem, calc(100vh - 46rem), 22rem) minmax(0, 1fr);
+  grid-template-columns: clamp(14rem, calc(100vh - 38rem), 28rem) minmax(0, 1fr);
   gap: var(--sp-5);
 }
 .mentor__art {
@@ -160,7 +167,7 @@
 }
 .mentor__info {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   gap: var(--sp-2);
   min-width: 0;
 }
@@ -235,7 +242,7 @@
 /* Trzy poziomy obok siebie */
 .mentor__levels {
   display: grid;
-  min-height: min(24rem, calc(100vh - 44rem));
+  flex: 1 1 auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-3);
 }
@@ -350,8 +357,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  align-self: end;
   gap: var(--sp-2) var(--sp-4);
-  margin-top: auto;
 }
 .mentor__quote {
   padding: var(--sp-2) var(--sp-4);
@@ -414,6 +421,23 @@
   }
 }
 
+/* Wysoki ekran: opis poziomu większy, żeby kolumny nie były w połowie puste. */
+@media (min-height: 950px) {
+  .mentor__summary,
+  .mentor__quote p {
+    font-size: var(--fs-20);
+  }
+  .mentor__info {
+    gap: var(--sp-3);
+  }
+  .mentor__level-text {
+    font-size: var(--fs-16);
+  }
+  .mentor__facts {
+    gap: var(--sp-1);
+    font-size: var(--fs-16);
+  }
+}
 @media (max-width: 1000px) {
   .hub-screen[data-station='mentor'] .ui-screen__body {
     overflow-y: auto;

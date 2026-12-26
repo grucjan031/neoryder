@@ -14,8 +14,18 @@
     {
       "spawnIntervalS": 0.5,
       "groups": [
-        { "enemy": "gunner", "count": 2 },
-        { "enemy": "signaler", "count": 1 }
+        {
+          "enemy": "gunner",
+          "count": 2
+        },
+        {
+          "enemy": "signaler",
+          "count": 1
+        },
+        {
+          "enemy": "assaulter",
+          "count": 1
+        }
       ]
     }
   ]

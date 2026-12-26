@@ -2,7 +2,7 @@
 
 ## Bronie — skuteczność realna (R28)
 
-Raport generuje `npm run balance:weapons`. N = 4096 dla każdej paczki, seed R28 i indeks próby. Maksymalny względny półprzedział 95% dla średniego TTK pojedynczego typu wroga (1,96 × błąd standardowy) wynosi 1.46%. To oszacowanie dla pojedynczej średniej, bez korekty na liczbę porównań.
+Raport generuje `npm run balance:weapons`. N = 4096 dla każdej paczki, seed R28 i indeks próby. Maksymalny względny półprzedział 95% dla średniego TTK pojedynczego typu wroga (1,96 × błąd standardowy) wynosi 1.54%. To oszacowanie dla pojedynczej średniej, bez korekty na liczbę porównań.
 
 Cel stoi w miejscu. Tułów to elipsa 0.5 × 0.7 m, głowa to styczne koło o średnicy 0.24 m. T i G oznaczają celowanie w środek tułowia i głowy. B oznacza biodro, cel w środek tułowia. Pocisk może trafić drugą strefę. Liczymy bezpośrednie trafienia w płaszczyznę celu, bez czasu lotu, osłon, przebicia i efektów dodatkowych.
 
@@ -29,7 +29,7 @@ Kolejno 5 celów tego samego typu, bez przerwy i zerowania ciepła. Typy to gunn
 
 | Broń               |                 8 m T |                 8 m G |                20 m T |                 20 m G |                 35 m T |                 35 m G |                 55 m T |                 55 m G |                 8 m B |
 | ------------------ | --------------------: | --------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: | --------------------: |
-| Blaster            | 9.304 / 100.0% / 5.00 | 4.539 / 100.0% / 2.33 | 9.304 / 100.0% / 5.00 |  4.539 / 100.0% / 2.33 |  9.304 / 100.0% / 5.00 |   7.016 / 70.4% / 3.80 |  9.304 / 100.0% / 5.00 |  16.081 / 39.9% / 8.58 | 9.304 / 100.0% / 5.00 |
+| Blaster            | 4.991 / 100.0% / 2.33 | 1.906 / 100.0% / 0.67 | 4.991 / 100.0% / 2.33 |  1.906 / 100.0% / 0.67 |  4.991 / 100.0% / 2.33 |   3.477 / 70.4% / 1.67 |  4.991 / 100.0% / 2.33 |   9.690 / 39.9% / 4.53 | 4.991 / 100.0% / 2.33 |
 | Pistolet           | 5.274 / 100.0% / 1.67 | 2.560 / 100.0% / 0.67 | 5.274 / 100.0% / 1.67 |  2.560 / 100.0% / 0.67 |  5.274 / 100.0% / 1.67 |  2.560 / 100.0% / 0.67 |  5.274 / 100.0% / 1.67 |   3.373 / 81.5% / 0.98 | 5.274 / 100.0% / 1.67 |
 | Rewolwer           | 5.002 / 100.0% / 0.67 | 2.813 / 100.0% / 0.00 | 5.002 / 100.0% / 0.67 |  2.813 / 100.0% / 0.00 |  5.002 / 100.0% / 0.67 |  2.813 / 100.0% / 0.00 |  5.002 / 100.0% / 0.67 |  2.813 / 100.0% / 0.00 | 5.002 / 100.0% / 0.67 |
 | Pistolet maszynowy | 8.630 / 100.0% / 5.67 |  4.782 / 81.6% / 2.99 | 12.880 / 76.8% / 7.48 | 25.922 / 30.0% / 14.73 | 32.754 / 29.6% / 18.69 | 44.295 / 21.4% / 25.16 | 84.291 / 12.0% / 47.94 | 84.450 / 12.0% / 47.98 | 12.893 / 76.7% / 7.49 |

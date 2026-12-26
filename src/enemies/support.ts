@@ -5,7 +5,7 @@ import { Health } from '../combat/damage';
 import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
 import { turnToward, updateBodyPose } from './locomotion';
-import { clearWorld } from './tactics';
+import { clearWorld, RouteNudge } from './tactics';
 import type { EnemyDefinition } from './enemySchema';
 import { chestOf } from './medicHeal';
 import { pickFollowAnchor, pickShieldTarget } from './supportPick';
@@ -32,6 +32,10 @@ export class Supporter implements Enemy {
   readonly current: EnemySnapshot;
   previous: EnemySnapshot;
   removed = false;
+  moveGoal?: Vec3;
+  moveGoalFinal?: boolean;
+  private readonly nudge = new RouteNudge();
+  routeToPlayer?: boolean;
   private readonly body: EnemyBody;
   private readonly off: (() => void)[];
   private readonly rng;
@@ -238,7 +242,8 @@ export class Supporter implements Enemy {
       const dx = target.position.x - s.position.x,
         dz = target.position.z - s.position.z;
       const range = Math.hypot(dx, dz);
-      const sight = clearWorld(this.deps, origin, target.position);
+      const sight =
+        !target.guessed && clearWorld(this.deps, origin, target.position);
       const near = d.preferredRange! - d.rangeTolerance!,
         far = d.preferredRange! + d.rangeTolerance!;
       let busy = false;
@@ -461,7 +466,7 @@ export class Supporter implements Enemy {
       else {
         if (!goal) {
           const length = range || 1;
-          if (range < near) {
+          if (sight && range < near) {
             goal = {
               x: s.position.x - (range ? dx / length : Math.sin(s.yaw)) * near,
               y: s.position.y,
@@ -481,8 +486,12 @@ export class Supporter implements Enemy {
               Math.hypot(desired.x - s.position.x, desired.z - s.position.z) >
                 this.ctx.tuning.enemies.tacticArrivalM
             )
-              goal = desired;
-            else if (!anchor && (range > far || !sight)) goal = target.position;
+              // Sojusznik za ścianą: trasa do gracza prowadzi tam, gdzie idzie front.
+              goal = clearWorld(this.deps, origin, { ...desired, y: origin.y })
+                ? desired
+                : (this.moveGoal ?? desired);
+            else if (!anchor && (range > far || !sight))
+              goal = this.moveGoal ?? target.position;
           }
         }
         if (goal) {
@@ -492,8 +501,19 @@ export class Supporter implements Enemy {
             len = Math.hypot(x, z);
           if (len > epsilon) {
             const speed = Math.min(this.stats.get('moveSpeed'), len / dt);
-            vx = (x / len) * speed;
-            vz = (z / len) * speed;
+            const straight = Math.atan2(x, z);
+            const heading =
+              goal === this.moveGoal
+                ? this.nudge.heading(
+                    straight,
+                    dt,
+                    s.position,
+                    this.stats.get('moveSpeed'),
+                    this.ctx.tuning.enemies.nudge,
+                  )
+                : straight;
+            vx = Math.sin(heading) * speed;
+            vz = Math.cos(heading) * speed;
           }
         } else this.change('cooldown');
       }

@@ -6,13 +6,13 @@ Raport generuje `npm run balance:economy`. Wszystkie czasy oznaczają godziny ak
 
 | Profil      | 1. karabin | 6 karabinów |  Dron | Pełny zestaw drona |   50% |  100% |
 | ----------- | ---------: | ----------: | ----: | -----------------: | ----: | ----: |
-| Strzelec    |       0,13 |        2,40 |  4,70 |               5,17 |  8,11 | 38,36 |
-| Kolekcjoner |       0,13 |        4,12 | 13,71 |              14,80 |  6,66 | 37,65 |
-| Ostrze/Moc  |      24,69 |       27,53 | 32,67 |              33,37 | 11,55 | 36,56 |
+| Strzelec    |       0,13 |        2,35 |  4,82 |               5,20 |  8,50 | 40,15 |
+| Kolekcjoner |       0,13 |        4,12 | 14,18 |              15,18 |  6,66 | 38,90 |
+| Ostrze/Moc  |      25,58 |       28,68 | 34,08 |              34,87 | 12,06 | 38,36 |
 
 Katalog obejmuje 124 pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
 
-**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 122/124 pozycji i 769 NOX. Brakuje core:feedbackLoop, core:homingMirror. Potrzeba osiągnięć za zwycięstwo z przewagą mocy i za parowania. Sama korekta cen nie wystarczy.
+**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 41,63 h ma 122/124 pozycji i 1629 NOX. Brakuje core:feedbackLoop, core:homingMirror. Potrzeba osiągnięć za zwycięstwo z przewagą mocy i za parowania. Sama korekta cen nie wystarczy.
 
 ## Dochód i ograniczenia
 
@@ -20,9 +20,9 @@ Dochód brutto na godzinę obejmuje cały horyzont. Wydatki i zapas przy 100% po
 
 | Profil      |  Czas |  NOX/h | Wydano NOX | Zapas przy 100% | Brak NOX |
 | ----------- | ----: | -----: | ---------: | --------------: | -------: |
-| Strzelec    | 38,55 | 706,78 |      27127 |              64 |      177 |
-| Kolekcjoner | 38,55 | 695,10 |      26027 |             208 |      175 |
-| Ostrze/Moc  | 38,55 | 685,77 |      25037 |             121 |      171 |
+| Strzelec    | 41,63 | 670,59 |      26937 |             142 |      183 |
+| Kolekcjoner | 41,63 | 658,70 |      25677 |              85 |      179 |
+| Ostrze/Moc  | 41,63 | 653,30 |      25037 |             203 |      177 |
 
 Po 100% saldo rośnie bez kolejnych zakupów w tym katalogu. Inne wydatki, np. na sojuszników, są poza modelem.
 
@@ -32,16 +32,16 @@ Komórki podają NOX i liczbę posiadanych pozycji po ostatniej sesji zakończon
 
 | Godzina |  Strzelec | Kolekcjoner | Ostrze/Moc |
 | ------- | --------: | ----------: | ---------: |
-| 1       |   80 (10) |     90 (12) |     2 (11) |
-| 2       |  145 (18) |     89 (22) |    11 (19) |
-| 5       |   53 (41) |     10 (49) |   194 (40) |
-| 8       |    5 (61) |     52 (67) |   346 (56) |
-| 10      |   50 (70) |     87 (72) |   351 (59) |
-| 15      |  146 (84) |    111 (86) |    15 (67) |
-| 20      |  122 (96) |    137 (98) |   226 (73) |
-| 25      |  51 (106) |   301 (107) |    58 (82) |
-| 30      |  49 (114) |   219 (115) |  104 (103) |
-| Koniec  | 119 (124) |   769 (124) | 1399 (124) |
+| 1       |   73 (10) |     53 (12) |   105 (10) |
+| 2       |   70 (18) |     14 (22) |   116 (18) |
+| 5       |  120 (40) |    177 (47) |    21 (40) |
+| 8       |   83 (59) |      5 (67) |    84 (56) |
+| 10      |  157 (68) |    229 (71) |    38 (59) |
+| 15      |   31 (83) |     51 (85) |    60 (66) |
+| 20      |  178 (94) |     93 (97) |   207 (72) |
+| 25      | 197 (104) |   182 (106) |   416 (77) |
+| 30      |  68 (112) |    33 (114) |    23 (99) |
+| Koniec  | 979 (124) |  1744 (124) | 2159 (124) |
 
 ### Udział źródeł dochodu
 
@@ -49,20 +49,20 @@ Każda komórka podaje kwotę i udział w przychodzie NOX. Nagrody za pierwsze p
 
 | Źródło          |       Strzelec |    Kolekcjoner |     Ostrze/Moc |
 | --------------- | -------------: | -------------: | -------------: |
-| Runy            | 14347 (52,66%) | 14347 (53,54%) | 14347 (54,27%) |
-| Misje fabularne |  4074 (14,95%) |  4074 (15,20%) |  4074 (15,41%) |
-| Misje poboczne  |    215 (0,79%) |    215 (0,80%) |    215 (0,81%) |
-| 1 z 3           |  7965 (29,23%) |  7515 (28,05%) |  7155 (27,07%) |
-| Medale          |    140 (0,51%) |    140 (0,52%) |    140 (0,53%) |
-| Osiągnięcia     |    305 (1,12%) |    305 (1,14%) |    305 (1,15%) |
-| Tydzień         |     80 (0,29%) |     80 (0,30%) |     80 (0,30%) |
-| Freeplay        |    120 (0,44%) |    120 (0,45%) |    120 (0,45%) |
+| Runy            | 14401 (51,59%) | 14401 (52,52%) | 14401 (52,95%) |
+| Misje fabularne |  4005 (14,35%) |  4005 (14,61%) |  4005 (14,73%) |
+| Misje poboczne  |    215 (0,77%) |    215 (0,78%) |    215 (0,79%) |
+| 1 z 3           |  8640 (30,95%) |  8145 (29,70%) |  7920 (29,12%) |
+| Medale          |    140 (0,50%) |    140 (0,51%) |    140 (0,51%) |
+| Osiągnięcia     |    305 (1,09%) |    305 (1,11%) |    305 (1,12%) |
+| Tydzień         |     80 (0,29%) |     80 (0,29%) |     80 (0,29%) |
+| Freeplay        |    130 (0,47%) |    130 (0,47%) |    130 (0,48%) |
 
 | Wybrane karty | Broń | NOX | Moduł |  XP | Fragment |
 | ------------- | ---: | --: | ----: | --: | -------: |
-| Strzelec      |    4 | 110 |    11 |   0 |        7 |
-| Kolekcjoner   |    4 | 104 |    17 |   0 |        7 |
-| Ostrze/Moc    |    4 |  98 |    23 |   0 |        7 |
+| Strzelec      |    4 | 120 |    12 |   0 |        7 |
+| Kolekcjoner   |    4 | 113 |    19 |   0 |        7 |
+| Ostrze/Moc    |    4 | 110 |    23 |   0 |        6 |
 
 ## Spelle i poziomy, 2026-12-24
 
@@ -84,7 +84,7 @@ Przy poziomach 1–6 Strzelec kupował dwa karabiny po pierwszej sesji, a komple
 
 ## Założenia i ograniczenia
 
-- Jeden seed R28-Z3, 120 runów na profilu, zagrożenie 0, bez czasu menu. Pierwsze pięć wyników jak w F4 (śmierć 3, śmierć 5, wygrana, śmierć 6, wygrana). Później szansa wygranej wynosi 20% na poziomie 1 i rośnie o 2.5 pkt proc. na poziom do 65%. Po porażce warstwa 3, 5 lub 6 jest jednakowo prawdopodobna. Czas, pokoje i zabójstwa bierze typicalSummary. To scenariusz, nie średnia populacji.
+- Jeden seed R28-Z3, 130 runów na profilu, zagrożenie 0, bez czasu menu. Pierwsze pięć wyników jak w F4 (śmierć 3, śmierć 5, wygrana, śmierć 6, wygrana). Później szansa wygranej wynosi 20% na poziomie 1 i rośnie o 2.5 pkt proc. na poziom do 65%. Po porażce warstwa 3, 5 lub 6 jest jednakowo prawdopodobna. Czas, pokoje i zabójstwa bierze typicalSummary. To scenariusz, nie średnia populacji.
 - Każdy profil rotuje dominującą ścieżkę (gun, melee, power), przypisuje jej wszystkie obrażenia i zabójstwa, zakłada 3 parowania na run oraz pierwszą krew. Bez headshotów, ekstrakcji, synergii, egzekucji i liczników konkretnych broni. Moduły mogą wypaść z kart mimo warunku osiągnięcia przy zakupie.
 - Po każdym runie jedna misja w kolejności ID (20 fabularnych, potem 6 pobocznych). Jedno udane przejście, czas normal z docs/bot-misje.json ×1,50, dla pobocznych zastępczo czas wspólnego poziomu. Szacunek 4 zabójstw/min, zero pokoi i elit jak w scenie misji. Bez bonusów opcjonalnych. Następnie osobna próba Na czas po każdym z kolejnych 20 runów, ten sam czas co w fabule, wyłącznie rozliczenie medalu.
 - Co 10 runów freeplay do fali 15 (endlessRewardRooms), po pierwszym także jedno udane wyzwanie 2026-W01. Szacunek 45 s/falę. Sesje dodatkowe wliczają się do czasu.

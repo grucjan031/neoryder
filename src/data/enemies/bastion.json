@@ -54,7 +54,7 @@
   "burstCount": 4,
   "burstIntervalS": 0.18,
   "projectileSpeed": 20,
-  "projectileDamage": 7,
+  "projectileDamage": 6,
   "projectileLifetimeS": 2,
   "spreadDeg": 3,
   "losRequired": true,

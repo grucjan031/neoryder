@@ -2,7 +2,7 @@
   "id": "m03Forecourt",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 4,
+  "maxAlive": 5,
   "minSpawnDistance": 6,
   "spawnPoints": [
     {

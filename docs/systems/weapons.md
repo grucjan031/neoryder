@@ -88,9 +88,9 @@ Wariant broni powstaje przez dane zgodne ze schematem.
 | name                | Blaster            | nazwa UI                  |
 | fireMode            | projectile         | tryb strzału              |
 | automatic           | true               | ogień ciągły              |
-| damage              | 20                 | obrażenia                 |
+| damage              | 26                 | obrażenia                 |
 | fireRateHz          | 6                  | strzały/s                 |
-| heatPerShot         | 14                 | ciepło/strzał             |
+| heatPerShot         | 9                  | ciepło/strzał             |
 | projectileSpeed     | 60                 | m/s                       |
 | projectileLifetimeS | 2                  | s                         |
 | spreadDeg           | 0.6                | półkąt stożka w stopniach |
