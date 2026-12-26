@@ -239,7 +239,8 @@ export class Drone implements Enemy {
   /**
    * Strop nad podłogą. W niskim pokoju wysokość zawisu sięgała ponad sufit: dron pojawiał się na dachu,
    * skąd nie widział gracza i nie dało się go zestrzelić. Punkt wewnątrz mebla liczy podłogę od jego
-   * wierzchu; inaczej mebel byłby „stropem” i dron powstawałby w jego środku.
+   * wierzchu; inaczej mebel byłby „stropem” i dron powstawałby w jego środku. Bryła wyższa niż pułap
+   * lotu to ściana: jej wierzch bywa już dachem, więc podłoga zostaje, a z muru wypycha `clearSpawn`.
    */
   private findCeiling(x: number, z: number): void {
     const { radiusM, hoverHeightM } = this.flight;
@@ -251,11 +252,16 @@ export class Drone implements Enemy {
         QueryFilterFlags.EXCLUDE_SENSORS,
         interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
       );
+    const floorM = this.floorM;
     let hit = up(true);
     for (let i = 0; i < 4 && hit?.timeOfImpact === 0; i++) {
       const exit = up(false);
       if (!exit || exit.timeOfImpact <= 0) break;
       this.floorM += radiusM + exit.timeOfImpact;
+      hit = up(true);
+    }
+    if (this.floorM - floorM > hoverHeightM) {
+      this.floorM = floorM;
       hit = up(true);
     }
     this.ceilingM = hit

@@ -40,7 +40,56 @@
         [10, ["chain", "heal", "fireball"]],
         [15, ["chain", "heal", "gravityWell"]],
         [20, ["chain", "heal", "gravityWell"]]
-      ]
+      ],
+      "gear": [
+        [1, []],
+        [5, [["pulse_lens", 1]]],
+        [
+          10,
+          [
+            ["pulse_lens", 2],
+            ["echo_weave", 1],
+            ["echo_core", 1]
+          ]
+        ],
+        [
+          15,
+          [
+            ["pulse_lens", 2],
+            ["echo_weave", 2],
+            ["echo_core", 1],
+            ["spark_servo", 1]
+          ]
+        ],
+        [
+          20,
+          [
+            ["pulse_lens", 3],
+            ["echo_core", 2],
+            ["echo_weave", 1],
+            ["ghost_servo", 1]
+          ]
+        ],
+        [
+          25,
+          [
+            ["echo_lens", 3],
+            ["echo_core", 3],
+            ["echo_weave", 2],
+            ["pulse_servo", 1]
+          ]
+        ],
+        [
+          30,
+          [
+            ["echo_lens", 3],
+            ["echo_weave", 3],
+            ["echo_core", 2],
+            ["pulse_servo", 2]
+          ]
+        ]
+      ],
+      "gearMax": ["echo_core", "echo_weave", "echo_servo", "echo_lens"]
     },
     "gunner": {
       "tags": ["#gun"],
@@ -73,7 +122,56 @@
         [5, ["push", "stun"]],
         [10, ["push", "heal"]],
         [15, ["spectralArmor", "heal"]]
-      ]
+      ],
+      "gear": [
+        [1, []],
+        [5, [["scope_core", 1]]],
+        [
+          10,
+          [
+            ["scope_core", 2],
+            ["salvo_weave", 1],
+            ["salvo_lens", 1]
+          ]
+        ],
+        [
+          15,
+          [
+            ["scope_core", 2],
+            ["scope_weave", 1],
+            ["salvo_lens", 1],
+            ["salvo_servo", 1]
+          ]
+        ],
+        [
+          20,
+          [
+            ["scope_core", 3],
+            ["scope_weave", 2],
+            ["salvo_lens", 1],
+            ["salvo_servo", 1]
+          ]
+        ],
+        [
+          25,
+          [
+            ["salvo_core", 3],
+            ["salvo_lens", 3],
+            ["scope_weave", 2],
+            ["scope_servo", 1]
+          ]
+        ],
+        [
+          30,
+          [
+            ["salvo_core", 3],
+            ["salvo_lens", 3],
+            ["scope_weave", 2],
+            ["ghost_servo", 2]
+          ]
+        ]
+      ],
+      "gearMax": ["salvo_core", "salvo_weave", "salvo_servo", "salvo_lens"]
     },
     "blade": {
       "tags": ["#melee"],
@@ -106,7 +204,56 @@
         [1, ["push"]],
         [5, ["push", "stun"]],
         [10, ["spectralArmor", "heal"]]
-      ]
+      ],
+      "gear": [
+        [1, []],
+        [5, [["fang_core", 1]]],
+        [
+          10,
+          [
+            ["fang_core", 2],
+            ["fang_lens", 1],
+            ["ghost_weave", 1]
+          ]
+        ],
+        [
+          15,
+          [
+            ["fang_core", 2],
+            ["fang_lens", 2],
+            ["edge_weave", 1],
+            ["fang_servo", 1]
+          ]
+        ],
+        [
+          20,
+          [
+            ["fang_core", 3],
+            ["fang_lens", 2],
+            ["ghost_weave", 2],
+            ["edge_servo", 1]
+          ]
+        ],
+        [
+          25,
+          [
+            ["fang_core", 3],
+            ["fang_lens", 3],
+            ["edge_weave", 2],
+            ["fang_servo", 2]
+          ]
+        ],
+        [
+          30,
+          [
+            ["fang_core", 4],
+            ["fang_lens", 3],
+            ["ghost_weave", 3],
+            ["fang_servo", 2]
+          ]
+        ]
+      ],
+      "gearMax": ["fang_core", "fang_weave", "fang_servo", "fang_lens"]
     }
   }
 }

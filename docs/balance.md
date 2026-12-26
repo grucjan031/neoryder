@@ -577,29 +577,29 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | blinker        |   0.183 |    229.091 |             1.517 |           138.462 |
 | Blaster (blaster)                        | bombDrone      |   0.017 |   1200.000 |             0.683 |           146.341 |
 | Blaster (blaster)                        | bomber         |   0.183 |    218.182 |             1.517 |           131.868 |
-| Blaster (blaster)                        | broodMother    |   0.517 |    154.839 |             5.850 |            68.376 |
+| Blaster (blaster)                        | broodMother    |   0.350 |    228.571 |             3.683 |           108.597 |
 | Blaster (blaster)                        | caller         |   0.183 |    218.182 |             1.517 |           131.868 |
 | Blaster (blaster)                        | carapace       |   0.683 |    175.610 |             6.683 |            89.776 |
 | Blaster (blaster)                        | chainer        |   0.350 |    177.143 |             3.683 |            84.163 |
-| Blaster (blaster)                        | chimera        |   1.350 |    162.963 |            14.017 |            78.478 |
+| Blaster (blaster)                        | chimera        |   1.183 |    185.915 |            11.850 |            92.827 |
 | Blaster (blaster)                        | colossus       |   0.517 |    174.194 |             5.850 |            76.923 |
 | Blaster (blaster)                        | crawler        |   0.017 |   1080.000 |             0.683 |           131.707 |
 | Blaster (blaster)                        | crusher        |   0.517 |    164.516 |             5.850 |            72.650 |
 | Blaster (blaster)                        | drone          |   0.017 |   1080.000 |             0.683 |           131.707 |
-| Blaster (blaster)                        | engineer       |   0.350 |    157.143 |             3.683 |            74.661 |
+| Blaster (blaster)                        | engineer       |   0.183 |    300.000 |             1.517 |           181.319 |
 | Blaster (blaster)                        | engineerTurret |   0.183 |    218.182 |             1.517 |           131.868 |
-| Blaster (blaster)                        | executor       |   1.350 |    162.963 |            14.017 |            78.478 |
+| Blaster (blaster)                        | executor       |   1.183 |    185.915 |            11.850 |            92.827 |
 | Blaster (blaster)                        | flamer         |   0.350 |    171.429 |             3.683 |            81.448 |
-| Blaster (blaster)                        | grenadier      |   0.350 |    157.143 |             3.683 |            74.661 |
+| Blaster (blaster)                        | grenadier      |   0.183 |    300.000 |             1.517 |           181.319 |
 | Blaster (blaster)                        | gunner         |   0.183 |    245.455 |             1.517 |           148.352 |
 | Blaster (blaster)                        | hacker         |   0.017 |   1440.000 |             0.683 |           175.610 |
-| Blaster (blaster)                        | heavyGunner    |   0.517 |    154.839 |             5.850 |            68.376 |
+| Blaster (blaster)                        | heavyGunner    |   0.350 |    228.571 |             3.683 |           108.597 |
 | Blaster (blaster)                        | helixGuard     |   0.350 |    185.714 |             3.683 |            88.235 |
 | Blaster (blaster)                        | helixMedic     |   0.183 |    174.545 |             1.517 |           105.495 |
 | Blaster (blaster)                        | hunter         |   0.183 |    261.818 |             1.517 |           158.242 |
-| Blaster (blaster)                        | illusionist    |   0.350 |    157.143 |             3.683 |            74.661 |
-| Blaster (blaster)                        | jammer         |   0.350 |    157.143 |             3.683 |            74.661 |
-| Blaster (blaster)                        | laserTurret    |   0.517 |    154.839 |             5.850 |            68.376 |
+| Blaster (blaster)                        | illusionist    |   0.183 |    300.000 |             1.517 |           181.319 |
+| Blaster (blaster)                        | jammer         |   0.183 |    300.000 |             1.517 |           181.319 |
+| Blaster (blaster)                        | laserTurret    |   0.350 |    228.571 |             3.683 |           108.597 |
 | Blaster (blaster)                        | leaper         |   0.183 |    240.000 |             1.517 |           145.055 |
 | Blaster (blaster)                        | minelayer      |   0.183 |    229.091 |             1.517 |           138.462 |
 | Blaster (blaster)                        | monk           |   0.183 |    250.909 |             1.517 |           151.648 |
@@ -617,7 +617,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | shotgunner     |   0.183 |    283.636 |             1.517 |           171.429 |
 | Blaster (blaster)                        | signaler       |   0.183 |    218.182 |             1.517 |           131.868 |
 | Blaster (blaster)                        | sniper         |   0.183 |    190.909 |             1.517 |           115.385 |
-| Blaster (blaster)                        | spider         |   0.350 |    157.143 |             3.683 |            74.661 |
+| Blaster (blaster)                        | spider         |   0.183 |    300.000 |             1.517 |           181.319 |
 | Blaster (blaster)                        | spotter        |   0.183 |    207.273 |             1.517 |           125.275 |
 | Blaster (blaster)                        | swarmNest      |   0.183 |    229.091 |             1.517 |           138.462 |
 | Blaster (blaster)                        | tunnelRat      |   0.017 |   1560.000 |             0.683 |           190.244 |
@@ -2125,17 +2125,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Laser ciągły (beam)                      | securityChief   |  95.183 |      9.455 | 1 (0.000) → 2 (20.283) → 3 (43.683)  |
 | Laser ciągły (beam)                      | twin            |       ∞ |     13.058 | 1 (0.000) → 2 (52.583) → 3 (107.133) |
 | Laser ciągły (beam)                      | twin_echo       |  33.683 |     14.250 | 1 (0.000)                            |
-| Blaster (blaster)                        | goliat          |  26.350 |     72.106 | 1 (0.000) → 2 (6.683) → 3 (16.350)   |
-| Blaster (blaster)                        | infernex        |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
-| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.850) → 3 (19.017)   |
-| Blaster (blaster)                        | lind            |  53.683 |     58.677 | 1 (0.000) → 2 (23.517) → 3 (40.850)  |
-| Blaster (blaster)                        | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.517) → 3 (6.183)    |
-| Blaster (blaster)                        | orbisStrikeLead |   8.350 |     82.036 | 1 (0.000)                            |
-| Blaster (blaster)                        | paragon         |  23.850 |     67.086 | 1 (0.000) → 2 (6.183) → 3 (15.850)   |
-| Blaster (blaster)                        | scrapMech       |  24.183 |     78.567 | 1 (0.000) → 2 (6.683) → 3 (16.183)   |
-| Blaster (blaster)                        | securityChief   |  21.850 |     41.190 | 1 (0.000) → 2 (3.350) → 3 (9.017)    |
-| Blaster (blaster)                        | twin            |  31.850 |     65.934 | 1 (0.000) → 2 (8.850) → 3 (20.850)   |
-| Blaster (blaster)                        | twin_echo       |   4.350 |    110.345 | 1 (0.000)                            |
+| Blaster (blaster)                        | goliat          |  26.017 |     73.030 | 1 (0.000) → 2 (6.517) → 3 (16.017)   |
+| Blaster (blaster)                        | infernex        |  26.350 |     79.696 | 1 (0.000) → 2 (6.850) → 3 (16.350)   |
+| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.517) → 3 (18.683)   |
+| Blaster (blaster)                        | lind            |  48.517 |     64.926 | 1 (0.000) → 2 (21.683) → 3 (36.517)  |
+| Blaster (blaster)                        | orbisDirector   |  10.850 |     66.359 | 1 (0.000) → 2 (1.350) → 3 (6.017)    |
+| Blaster (blaster)                        | orbisStrikeLead |   6.683 |    102.494 | 1 (0.000)                            |
+| Blaster (blaster)                        | paragon         |  21.350 |     74.941 | 1 (0.000) → 2 (5.850) → 3 (14.017)   |
+| Blaster (blaster)                        | scrapMech       |  23.683 |     80.225 | 1 (0.000) → 2 (6.350) → 3 (15.850)   |
+| Blaster (blaster)                        | securityChief   |  11.183 |     80.477 | 1 (0.000) → 2 (1.850) → 3 (6.517)    |
+| Blaster (blaster)                        | twin            |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
+| Blaster (blaster)                        | twin_echo       |   4.183 |    114.741 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | goliat          |  31.750 |     59.843 | 1 (0.000) → 2 (10.017) → 3 (20.500)  |
 | Granatnik kasetowy (clusterLauncher)     | infernex        |  34.100 |     61.584 | 1 (0.000) → 2 (10.617) → 3 (22.517)  |
 | Granatnik kasetowy (clusterLauncher)     | kane            |  34.350 |     58.224 | 1 (0.000) → 2 (11.267) → 3 (22.517)  |
@@ -2444,17 +2444,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Laser ciągły (beam)                      | securityChief   |  95.183 |      9.455 | 1 (0.000) → 2 (20.283) → 3 (43.683)  |
 | Laser ciągły (beam)                      | twin            |       ∞ |     13.058 | 1 (0.000) → 2 (52.583) → 3 (107.133) |
 | Laser ciągły (beam)                      | twin_echo       |  33.683 |     14.250 | 1 (0.000)                            |
-| Blaster (blaster)                        | goliat          |  26.350 |     72.106 | 1 (0.000) → 2 (6.683) → 3 (16.350)   |
-| Blaster (blaster)                        | infernex        |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
-| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.850) → 3 (19.017)   |
-| Blaster (blaster)                        | lind            |  53.683 |     58.677 | 1 (0.000) → 2 (23.517) → 3 (40.850)  |
-| Blaster (blaster)                        | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.517) → 3 (6.183)    |
-| Blaster (blaster)                        | orbisStrikeLead |   8.350 |     82.036 | 1 (0.000)                            |
-| Blaster (blaster)                        | paragon         |  23.850 |     67.086 | 1 (0.000) → 2 (6.183) → 3 (15.850)   |
-| Blaster (blaster)                        | scrapMech       |  24.183 |     78.567 | 1 (0.000) → 2 (6.683) → 3 (16.183)   |
-| Blaster (blaster)                        | securityChief   |  21.850 |     41.190 | 1 (0.000) → 2 (3.350) → 3 (9.017)    |
-| Blaster (blaster)                        | twin            |  31.850 |     65.934 | 1 (0.000) → 2 (8.850) → 3 (20.850)   |
-| Blaster (blaster)                        | twin_echo       |   4.350 |    110.345 | 1 (0.000)                            |
+| Blaster (blaster)                        | goliat          |  26.017 |     73.030 | 1 (0.000) → 2 (6.517) → 3 (16.017)   |
+| Blaster (blaster)                        | infernex        |  26.350 |     79.696 | 1 (0.000) → 2 (6.850) → 3 (16.350)   |
+| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.517) → 3 (18.683)   |
+| Blaster (blaster)                        | lind            |  48.517 |     64.926 | 1 (0.000) → 2 (21.683) → 3 (36.517)  |
+| Blaster (blaster)                        | orbisDirector   |  10.850 |     66.359 | 1 (0.000) → 2 (1.350) → 3 (6.017)    |
+| Blaster (blaster)                        | orbisStrikeLead |   6.683 |    102.494 | 1 (0.000)                            |
+| Blaster (blaster)                        | paragon         |  21.350 |     74.941 | 1 (0.000) → 2 (5.850) → 3 (14.017)   |
+| Blaster (blaster)                        | scrapMech       |  23.683 |     80.225 | 1 (0.000) → 2 (6.350) → 3 (15.850)   |
+| Blaster (blaster)                        | securityChief   |  11.183 |     80.477 | 1 (0.000) → 2 (1.850) → 3 (6.517)    |
+| Blaster (blaster)                        | twin            |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
+| Blaster (blaster)                        | twin_echo       |   4.183 |    114.741 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | goliat          |  31.750 |     59.843 | 1 (0.000) → 2 (10.017) → 3 (20.500)  |
 | Granatnik kasetowy (clusterLauncher)     | infernex        |  34.100 |     61.584 | 1 (0.000) → 2 (10.617) → 3 (22.517)  |
 | Granatnik kasetowy (clusterLauncher)     | kane            |  34.350 |     58.224 | 1 (0.000) → 2 (11.267) → 3 (22.517)  |

@@ -19,7 +19,7 @@
     "m17-przerwa-w-dostawie": { "gold": 65, "silver": 85, "bronze": 115 },
     "m18-strojenie": { "gold": 60, "silver": 85, "bronze": 110 },
     "m19-pion": { "gold": 235, "silver": 315, "bronze": 420 },
-    "m20-cisza": { "gold": 65, "silver": 90, "bronze": 115 }
+    "m20-cisza": { "gold": 65, "silver": 85, "bronze": 115 }
   },
   "rewards": {
     "bronze": { "data": 10 },

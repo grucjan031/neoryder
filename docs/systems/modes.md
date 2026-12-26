@@ -397,9 +397,9 @@ Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 n
 | m15-kamienna           |   235 |    315 |  415 | 13.3 / 187.0 / 9.3         |
 | m16-sala-monitorow     |    65 |     85 |  115 | 27.6 / 28.0 / 0.0          |
 | m17-przerwa-w-dostawie |    65 |     85 |  115 | 41.3 / 8.5 / 6.7           |
-| m18-strojenie          |    60 |     85 |  110 | 28.2 / 1.0 / 25.1          |
+| m18-strojenie          |    60 |     85 |  110 | 28.2 / 1.0 / 25.0          |
 | m19-pion               |   235 |    315 |  420 | 198.8 / 7.0 / 5.1          |
-| m20-cisza              |    65 |     90 |  115 | 11.3 / 29.5 / 16.9         |
+| m20-cisza              |    65 |     85 |  115 | 11.3 / 29.5 / 16.1         |
 
 ## Wyzwanie tygodnia
 
