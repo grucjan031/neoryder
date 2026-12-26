@@ -1,0 +1,637 @@
+import { readFileSync } from 'node:fs';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import {
+  Vector3,
+  Quaternion,
+  CylinderGeometry,
+  Mesh,
+  MeshBasicMaterial,
+} from 'three';
+import {
+  MotionSample,
+  watchMotions,
+  reloadClip,
+} from '../../src/enemies/animation/motionSet';
+import metadata from '../../src/data/enemyMotions.json';
+import pistol from '../../src/data/weapons/pistol.json';
+import { EnemyFlinch, FlinchSprings } from '../../src/enemies/enemyFlinch';
+import {
+  Motion,
+  stepStride,
+  footSwing,
+  footTravel,
+  swingHeight,
+} from '../../src/enemies/animation/motion';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { SIM_DT } from '../../src/core/loop';
+import { tuning } from '../../src/core/tuning';
+import { enemyDefinitions } from '../../src/enemies/registry';
+import { advanceGait } from '../../src/enemies/enemyAnimation';
+import { createEnemyView, prepareEnemyView } from '../../src/enemies/views';
+import { animationTrack, shoeHeight } from '../../src/scenes/animTest';
+import { EventBus } from '../../src/core/events';
+
+beforeAll(() => {
+  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation((url) =>
+    new GLTFLoader().parseAsync(
+      Uint8Array.from(readFileSync('public' + url)).buffer,
+      '',
+    ),
+  );
+});
+afterAll(() => vi.restoreAllMocks());
+
+const rad = Math.PI / 180;
+async function take(id: string, name: string, speed?: number) {
+  const def = { ...enemyDefinitions.get(id)! };
+  if (speed) def.moveSpeed = speed;
+  await prepareEnemyView(def);
+  const bus = new EventBus(),
+    track = animationTrack(def, name, bus),
+    view = createEnemyView(track.enemy, true, bus);
+  await Promise.resolve();
+  const find = (n: string) => view.root.getObjectByName(n)!;
+  const bone = (n: string) => find('DEF-' + n);
+  const pos = (n: string) => bone(n).getWorldPosition(new Vector3());
+  function draw(dt = SIM_DT) {
+    view.render(1, dt);
+    const skin = find('armored_body');
+    Reflect.apply(skin.onBeforeRender, skin, []);
+    view.root.updateMatrixWorld(true);
+  }
+  return { track, view, find, bone, pos, draw, bus, def };
+}
+
+const gait = tuning.enemies.directionalGait;
+it.each(['gunner', 'assaulter'])(
+  'A7 %s, pełny cykl biegu GLB w skali 1',
+  async (id) => {
+    const ready = await take(id, 'idle');
+    ready.track.enemy.current.state = 'chase';
+    ready.draw();
+    const standing = ready.pos('hips').y;
+    ready.view.dispose();
+    for (const speed of [3.4, 4, 4.8, 5.5]) {
+      const { track, draw, view, pos, bone, def } = await take(
+        id,
+        'run-f',
+        speed,
+      );
+      try {
+        const soles = [shoeHeight(view, 'L'), shoeHeight(view, 'R')];
+        const hz = speed / stepStride(def, 1, 0);
+        const n = 1000,
+          dt = 1 / (n * hz);
+        const s = track.enemy.current;
+        const yaw = (name: string) => {
+          const dir = new Vector3(1, 0, 0).transformDirection(
+            bone(name).matrixWorld,
+          );
+          return Math.atan2(-dir.z, dir.x) / rad;
+        };
+        let lowest = Infinity,
+          highest = 0,
+          lowPhase = 0,
+          spread = 0,
+          air = 0,
+          minSole = Infinity,
+          minKnee = Infinity,
+          reach = 0,
+          slip = 0,
+          landing = 0,
+          shin = 0,
+          contacts = 0,
+          ankle = 0,
+          thigh = 0,
+          twist = 0,
+          counter = 0;
+        const prev = [new Vector3(), new Vector3()];
+        const paths = [0, 0];
+        // Pierwsza próbka w środku lotu. Żaden podpór nie przecina końca pomiaru.
+        for (let i = 0; i < n; i++) {
+          const phase = i / n + 0.25;
+          s.position.z = s.distance =
+            (speed * (phase + gait.jogMidstance)) / hz;
+          s.stateTimeS = i * dt;
+          advanceGait(def, s, s);
+          draw(dt);
+          const hips = pos('hips'),
+            left = pos('footL'),
+            right = pos('footR');
+          const a = soles[0]!()!,
+            b = soles[1]!()!;
+          minSole = Math.min(minSole, a, b);
+          if (hips.y < lowest) {
+            lowest = hips.y;
+            lowPhase = phase;
+          }
+          highest = Math.max(highest, hips.y);
+          const gap = Math.abs(left.z - right.z);
+          if (gap > spread) {
+            spread = gap;
+            air = Math.min(a, b);
+          }
+          const pelvis = yaw('hips'),
+            chest = yaw('spine003');
+          if (Math.abs(pelvis) > twist) {
+            twist = Math.abs(pelvis);
+            counter = -Math.sign(pelvis) * chest;
+          }
+          for (const [k, side] of ['L', 'R'].entries()) {
+            const foot = k ? right : left,
+              knee = pos('shin' + side),
+              hip = pos('thigh' + side);
+            const last = prev[k]!;
+            minKnee = Math.min(minKnee, knee.y);
+            reach = Math.max(reach, hip.distanceTo(foot));
+            ankle = Math.max(ankle, foot.y);
+            thigh = Math.max(
+              thigh,
+              Math.atan2(knee.z - hip.z, hip.y - knee.y) / rad,
+            );
+            if ((k ? b : a) > 0.003) {
+              last.setScalar(0);
+              continue;
+            }
+            contacts++;
+            if (!last.y) {
+              paths[k] = 0;
+              landing = Math.max(landing, foot.z - hips.z);
+              shin = Math.max(
+                shin,
+                Math.atan2(
+                  Math.hypot(foot.x - knee.x, foot.z - knee.z),
+                  knee.y - foot.y,
+                ) / rad,
+              );
+            } else {
+              paths[k]! += Math.hypot(foot.z - last.z, foot.x - last.x);
+              slip = Math.max(slip, paths[k]!);
+            }
+            last.copy(foot);
+          }
+        }
+        const support = contacts / (2 * n),
+          bob = highest - lowest;
+        console.log(id, speed, {
+          standing,
+          hz,
+          support,
+          slip,
+          landing,
+          shin,
+          ankle,
+          thigh,
+          spread,
+          air,
+          lowest,
+          bob,
+          lowPhase,
+          twist,
+          counter,
+          minSole,
+          minKnee,
+          reach,
+        });
+        expect(hz * 2).toBeGreaterThanOrEqual(2.6);
+        expect(hz * 2).toBeLessThanOrEqual(3.1);
+        expect(support).toBeGreaterThanOrEqual(0.28);
+        expect(support).toBeLessThanOrEqual(0.37);
+        expect(slip).toBeLessThanOrEqual(0.01);
+        expect(landing).toBeLessThanOrEqual(0.38);
+        expect(shin).toBeLessThanOrEqual(20);
+        expect(ankle).toBeGreaterThanOrEqual(0.38);
+        expect(thigh).toBeGreaterThanOrEqual(45);
+        expect(spread).toBeGreaterThanOrEqual(0.75);
+        expect(spread).toBeLessThanOrEqual(1.05);
+        expect(air).toBeGreaterThanOrEqual(0.06);
+        expect(standing - lowest).toBeLessThanOrEqual(0.06);
+        expect(bob).toBeGreaterThanOrEqual(0.04);
+        expect(bob).toBeLessThanOrEqual(0.07);
+        expect(lowPhase * 2).toBeCloseTo(Math.round(lowPhase * 2), 1);
+        expect(twist).toBeGreaterThanOrEqual(6);
+        expect(twist).toBeLessThanOrEqual(10);
+        expect(counter).toBeGreaterThan(0);
+        expect(minSole).toBeGreaterThanOrEqual(0);
+        expect(minKnee).toBeGreaterThanOrEqual(0);
+        expect(reach).toBeLessThanOrEqual(
+          gait.legLengthM * gait.reachFraction + 1e-6,
+        );
+      } finally {
+        view.dispose();
+      }
+    }
+  },
+);
+it('A7 styczne podporu i ciągłość fazy od chodu do biegu', () => {
+  const def = enemyDefinitions.get('gunner')!;
+  const m = new Motion();
+  let distance = 0;
+  for (let i = 0; i <= 120; i++) {
+    const speed = def.moveSpeed * (0.5 + i / 240);
+    const before = m.phase;
+    distance += speed * SIM_DT;
+    m.update(def, SIM_DT, 0, 0, 1, speed, distance);
+    expect((m.phase - before + 1) % 1).toBeCloseTo(
+      (speed * SIM_DT) / m.stride,
+      8,
+    );
+  }
+  for (const jog of [0.25, 0.5, 1]) {
+    const half = 0.5 / ((1 - jog) / gait.walkContact + jog / gait.jogContact);
+    for (const p of [half, 1 - half])
+      for (const h of [-1e-8, 1e-8]) {
+        const sample = (x: number) =>
+          footTravel(x, footSwing(x, jog), false, 3);
+        expect((sample(p + h) - sample(p)) / h).toBeCloseTo(-1, 4);
+        expect(swingHeight(footSwing(p + h, jog), false) / h).toBeCloseTo(0, 4);
+      }
+  }
+});
+it('A7 opóźnienie głowy, kierunek, ugięcie nogi i stabilne podparcie', async () => {
+  for (const id of ['assaulter', 'gunner', 'colossus', 'securityChief']) {
+    for (const [name, damage, x, y] of [
+      ['weak', 1, 0, 1.3],
+      ['chest', 25, 0, 1.3],
+      ['pistol', pistol.damage, 0, 1.3],
+      ['leg', 25, 0.15, 0.45],
+      ['shoulder', 25, 0.35, 1.3],
+    ] as const) {
+      const injured = await take(id, 'idle'),
+        base = await take(id, 'idle');
+      const { view, bone, pos, draw, bus, track } = injured;
+      const diff = (n: string) => pos(n).sub(base.pos(n));
+      const angle = (n: string) =>
+        bone(n)
+          .getWorldQuaternion(new Quaternion())
+          .angleTo(base.bone(n).getWorldQuaternion(new Quaternion())) / rad;
+      const knee = (side: string) =>
+        pos('thigh' + side).distanceTo(pos('foot' + side));
+      draw();
+      base.draw();
+      bus.emit('damage_dealt', {
+        target: 1,
+        source: null,
+        amount: damage,
+        point: { x, y: y < 1 ? y : injured.def.body!.centerY, z: 0 },
+        dir: { x: 0, y: 0, z: -1 },
+        tags: ['#gun'],
+        killed: false,
+        knockback: 0,
+      });
+      const rows: number[][] = [];
+      for (let i = 1; i <= 60; i++) {
+        track.enemy.current.stateTimeS = base.track.enemy.current.stateTimeS =
+          i / 120;
+        draw(1 / 120);
+        base.draw(1 / 120);
+        const hip = diff('hips');
+        rows.push([
+          angle('spine003'),
+          angle('head'),
+          bone('upper_armL').quaternion.angleTo(
+            base.bone('upper_armL').quaternion,
+          ) / rad,
+          -hip.z,
+          -hip.y,
+          diff('footL').length(),
+          diff('footR').length(),
+          angle('hips'),
+          knee('R') - knee('L'),
+        ]);
+      }
+      const max = rows[0]!.map((_, k) => Math.max(...rows.map((r) => r[k]!)));
+      const heavy = !!injured.def.boss || id === 'colossus';
+      const weight = heavy ? 0.55 : 1;
+      const peak = rows.findIndex((r) => r[0] === max[0]) + 1;
+      expect(peak / 120).toBeGreaterThanOrEqual(0.04);
+      expect(peak / 120).toBeLessThanOrEqual(0.07);
+      expect(rows.findIndex((r) => r[1] === max[1]) + 1 - peak).toBe(4);
+      expect(max[0]).toBeGreaterThanOrEqual(heavy ? 6 : 10);
+      expect(max[5]).toBeLessThan(0.001);
+      expect(max[6]).toBeLessThan(0.001);
+      if (name === 'leg') {
+        expect(max[7]).toBeCloseTo(weight * 10, 1);
+        expect(max[8]).toBeGreaterThan(0);
+      } else if (name !== 'weak') {
+        expect(max[0]).toBeCloseTo(32 * weight, 1);
+        expect(max[1]).toBeCloseTo(38 * weight, 1);
+        expect(max[3]).toBeCloseTo(0.09 * weight, 3);
+        expect(max[4]).toBeCloseTo(0.08 * weight, 3);
+        if (name === 'shoulder') expect(max[2]).toBeCloseTo(32 * weight, 1);
+      }
+      expect(rows.at(-1)![0]).toBeLessThan(0.01);
+      view.dispose();
+      base.view.dispose();
+    }
+  }
+});
+
+it('wiązka', async () => {
+  const { view, draw, track, pos } = await take(
+    'helixMedic',
+    'support-channel',
+  );
+  const beams = view.root.children.filter((node) => node.name === 'healRay');
+  expect(beams).toHaveLength(2);
+  for (const [i, beam] of beams.entries()) {
+    if (!(
+      beam instanceof Mesh &&
+      beam.geometry instanceof CylinderGeometry &&
+      beam.material instanceof MeshBasicMaterial
+    ))
+      throw Error('Brak warstwy wiązki');
+    expect(beam.geometry.parameters.radiusBottom).toBe(0.26);
+    expect(beam.geometry.parameters.radiusTop).toBe(1);
+    expect(beam.material.opacity).toBeCloseTo((i ? 0.95 : 0.85) * 0.58);
+  }
+  let error = 0,
+    distance = 0,
+    frames = 0;
+  track.advance(track.length, () => {
+    draw();
+    const target = track.enemy.current.healBeam;
+    if (!target) return;
+    frames++;
+    for (const [index, beam] of beams.entries()) {
+      expect(beam.scale.x).toBeGreaterThanOrEqual((index ? 0.04 : 0.1) * 0.38);
+      expect(beam.scale.x).toBeLessThanOrEqual((index ? 0.056 : 0.15) * 0.38);
+      const from = beam.localToWorld(new Vector3(0, -0.5, 0));
+      const end = beam.localToWorld(new Vector3(0, 0.5, 0));
+      error = Math.max(error, from.distanceTo(pos('handR')));
+      distance = Math.max(distance, end.distanceTo(target.to));
+      expect(target.to).toEqual({ x: 1.5, y: 1.2, z: 4 });
+    }
+  });
+  console.log(frames, error, distance);
+  expect(frames).toBe(120);
+  expect(error).toBeLessThan(0.05);
+  expect(distance).toBeLessThan(0.001);
+  view.dispose();
+});
+
+it('A7 jedno przeregulowanie i kumulacja serii', () => {
+  const s = new FlinchSprings();
+  const hit = () => s.hit(-1, 0, 0, 25, 0, false, false, false);
+  hit();
+  const angles = [];
+  for (let i = 0; i < 60; i++) {
+    s.step(1 / 120);
+    angles.push(-s.x[0]! / rad);
+  }
+  const over = Math.min(...angles);
+  expect(over).toBeLessThan(0);
+  expect(over).toBeGreaterThan(-4);
+  expect(angles.slice(angles.indexOf(over)).every((a) => a <= 0)).toBe(true);
+  let burst = 0;
+  for (let i = 0; i < 60; i++) {
+    if (i % 10 === 0) hit();
+    s.step(1 / 120);
+    burst = Math.max(burst, -s.x[0]! / rad);
+  }
+  console.log({ over, burst });
+  expect(burst).toBeGreaterThan(32);
+  expect(burst).toBeLessThanOrEqual(38);
+});
+it('A7 trafienie przed kontaktem zachowuje pozycję broni', async () => {
+  const a = await take('assaulter', 'melee-1'),
+    b = await take('assaulter', 'melee-1');
+  const tip = (f: typeof a) =>
+    f.find('baton_tip').getWorldPosition(new Vector3());
+  let error = 0,
+    impact = 0;
+  a.track.advance(a.track.length, () => {
+    b.track.advance(1);
+    const s = a.track.enemy.current;
+    if (s.state === 'swing' && s.stateTimeS === 0)
+      a.bus.emit('damage_dealt', {
+        target: 1,
+        source: null,
+        amount: 25,
+        point: { x: -0.3, y: 1.3, z: 0 },
+        dir: { x: 0, y: 0, z: -1 },
+        tags: ['#gun'],
+        killed: false,
+        knockback: 0,
+      });
+    a.draw();
+    b.draw();
+    if (s.state === 'swing') error = Math.max(error, tip(a).distanceTo(tip(b)));
+    if (s.state === 'recovery' && s.stateTimeS === 0)
+      impact = tip(a).distanceTo(tip(b));
+  });
+  a.view.dispose();
+  b.view.dispose();
+  console.log({ error, impact });
+  expect(error).toBeGreaterThan(0.01);
+  expect(impact).toBeLessThanOrEqual(0.03);
+});
+it.each(['assaulter', 'gunner', 'crusher'])(
+  'A7 %s warta, zauważenie, gotowość w grze i podglądzie',
+  (id) => {
+    const def = enemyDefinitions.get(id)!,
+      sample = new MotionSample();
+    const track = animationTrack(def, 'alert');
+    const prefix =
+      id === 'gunner' ? 'Rifle' : id === 'crusher' ? 'Hammer' : 'Melee';
+    const clip = () => sample.select(def, track.enemy.current);
+    const watch = tuning.enemies.enemyMotions.alertWatchS;
+    const duration = metadata[`${prefix}_Alert` as const].durationS;
+    track.advance(Math.round(watch / SIM_DT) - 1);
+    expect(clip()).toBe(prefix + '_Idle_Loop');
+    track.advance(1);
+    expect(clip()).toBe(prefix + '_Alert');
+    expect(sample.time).toBe(0);
+    track.advance(Math.ceil(duration / SIM_DT) - 1);
+    expect(clip()).toBe(prefix + '_Alert');
+    track.advance(1);
+    expect(clip()).toBe(prefix + '_Ready_Loop');
+    const { enemy } = animationTrack(def, 'idle');
+    const perception = { state: 'unaware', seesTarget: false };
+    Object.assign(enemy, { perception });
+    const watcher = watchMotions(enemy);
+    watcher.sync(watch);
+    expect(sample.select(def, enemy.current)).toBe(prefix + '_Idle_Loop');
+    perception.state = 'alerted';
+    perception.seesTarget = true;
+    watcher.sync(SIM_DT);
+    expect(sample.select(def, enemy.current)).toBe(prefix + '_Alert');
+    expect(sample.time).toBe(0);
+    watcher.sync(duration);
+    expect(sample.select(def, enemy.current)).toBe(prefix + '_Ready_Loop');
+    perception.seesTarget = false;
+    watcher.sync(tuning.enemies.enemyMotions.alertIntervalS);
+    perception.seesTarget = true;
+    watcher.sync(SIM_DT);
+    expect(sample.select(def, enemy.current)).toBe(prefix + '_Alert');
+    // Z gotowości młot jest już uniesiony, więc gest zaczyna się od zrzutu w chwyt.
+    expect(sample.time).toBe(id === 'crusher' ? 0.24 : 0.09);
+    watcher.dispose();
+    const run = animationTrack(def, id === 'gunner' ? 'run-rifle' : 'run');
+    expect(run.length).toBe(120);
+    run.advance(119);
+    expect(run.enemy.current.position.z).toBeCloseTo(
+      (def.moveSpeed * 119) / 60,
+    );
+  },
+);
+it('A7 Rakietnik kończy odrzut i przeładowuje w oknie odnowienia', async () => {
+  const { track, draw, view, def } = await take('rocketeer', 'aim-fire-reload');
+  const sample = new MotionSample(),
+    clips = new Set<string>();
+  let frames = 0;
+  track.advance(track.length, () => {
+    draw();
+    const s = track.enemy.current;
+    if (s.state !== 'cooldown') return;
+    const name = sample.select(def, s)!;
+    clips.add(name);
+    if (name === reloadClip(def)) frames++;
+  });
+  view.dispose();
+  expect([...clips]).toEqual([
+    'Launcher_Fire',
+    reloadClip(def),
+    'Rifle_Ready_Loop',
+  ]);
+  expect(frames * SIM_DT).toBeGreaterThanOrEqual(
+    metadata[reloadClip(def)].durationS - SIM_DT,
+  );
+  expect(reloadClip(def, new Map())).toBe('Rifle_Reload');
+});
+it('A7 lufa w biegu', async () => {
+  for (const speed of [3.4, 4, 4.8, 5.5]) {
+    const { track, draw, view, find } = await take(
+      'gunner',
+      'run-rifle',
+      speed,
+    );
+    let error = 0;
+    track.advance(119, () => {
+      track.enemy.current.state = 'aim';
+      track.enemy.current.stateTimeS = track.frame * SIM_DT;
+      draw();
+      if (track.frame < 30) return;
+      const axis = new Vector3(0, 0, 1).transformDirection(
+        find('rifle').matrixWorld,
+      );
+      error = Math.max(error, Math.acos(Math.min(1, axis.z)) / rad);
+    });
+    view.dispose();
+    console.log('błąd lufy', speed, error);
+    expect(error).toBeLessThan(0.01);
+  }
+});
+
+it.each(['gunner', 'assaulter'])(
+  'A7 %s, ruszenie i zatrzymanie',
+  async (id) => {
+    const { track, draw, view, pos, def } = await take(id, 'start-stop');
+    const soles = ['L', 'R'].map((s) => shoeHeight(view, s)),
+      prev = [new Vector3(), new Vector3()];
+    let start = 0,
+      stop = 0,
+      jump = 0,
+      low = Infinity;
+    const last = [new Vector3(), new Vector3()];
+    const next = () => {
+      const s = track.enemy.current;
+      if (s.speed) {
+        s.speed = def.moveSpeed;
+        s.distance = track.enemy.previous.distance + s.speed * SIM_DT;
+        s.position.z = s.distance;
+        advanceGait(def, track.enemy.previous, s);
+      }
+      draw();
+      for (const [i, side] of ['L', 'R'].entries()) {
+        const p = pos('foot' + side);
+        const height = soles[i]!()!;
+        low = Math.min(low, height);
+        if (track.frame) jump = Math.max(jump, last[i]!.distanceTo(p));
+        last[i]!.copy(p);
+        if (height < 0.003) {
+          if (prev[i]!.y) {
+            const step = Math.hypot(p.z - prev[i]!.z, p.x - prev[i]!.x);
+            if (track.frame >= 30 && track.frame < 55) start += step;
+            if (track.frame >= 80) stop += step;
+          }
+          prev[i]!.copy(p);
+        } else prev[i]!.setScalar(0);
+      }
+    };
+    next();
+    track.advance(track.length, next);
+    view.dispose();
+    console.log(id, { start, stop, jump, low });
+    expect(start).toBeLessThan(0.01);
+    expect(stop).toBeLessThan(0.01);
+    expect(jump).toBeLessThan(0.25);
+    expect(low).toBeGreaterThanOrEqual(0);
+  },
+);
+
+it('A7 kierunek przesunięcia w świecie i ograniczenie ruchu', () => {
+  const bus = new EventBus();
+  const reaction = new EnemyFlinch(1, bus);
+  reaction.setDirection({ x: 1, y: 0, z: 0 }, Math.PI / 2);
+  reaction.springs.hit(
+    reaction.pitch,
+    0,
+    reaction.roll,
+    25,
+    0,
+    false,
+    false,
+    false,
+  );
+  reaction.sample(7 / 120, Math.PI / 2);
+  const shift = reaction.displacement.clone();
+  expect(shift.x).toBeCloseTo(0.09, 3);
+  expect(shift.z).toBeCloseTo(0);
+  reaction.sample(0, Math.PI / 2, true);
+  expect(reaction.displacement.x / shift.x).toBeCloseTo(0.45);
+  reaction.dispose();
+});
+
+it('A7 krótszy wymach w bok i w tył przy tej samej kadencji', () => {
+  const def = enemyDefinitions.get('assaulter')!;
+  const stride = stepStride(def, 1, 0);
+  const arc = (angle: number) =>
+    footTravel(0.75, footSwing(0.75, 1), false, stride, angle);
+  for (const angle of [Math.PI / 2, -Math.PI / 2, Math.PI]) {
+    expect(stepStride(def, 1, angle)).toBeCloseTo(stride);
+    expect(arc(angle)).toBeLessThan(arc(0));
+    const m = new Motion();
+    m.update(
+      def,
+      SIM_DT,
+      0,
+      Math.sin(angle),
+      Math.cos(angle),
+      def.moveSpeed,
+      def.moveSpeed * SIM_DT,
+    );
+    expect(Math.abs(m.yaw)).toBeLessThanOrEqual(gait.hipsDeg * rad);
+    expect(m.phase > 0.5).toBe(angle === Math.PI);
+  }
+});
+
+// Próbki GLB zapisane przed A7. Pozycje światowe kostek w klatce 58.
+it.each([
+  [
+    'assaulter',
+    'walk-f',
+    [0.10567, 0.22093, 2.13752, -0.10567, 0.10286, 2.41168],
+  ],
+  ['gunner', 'walk-l', [1.50898, 0.20077, -0.09577, 1.69193, 0.10286, 0.09577]],
+  ['ram', 'special', [0.10567, 0.4653, 2.74908, -0.10567, 0.20725, 3.50835]],
+] as const)('A7 zachowuje krok %s %s', async (id, name, reference) => {
+  const { view, draw, track, pos } = await take(id, name);
+  draw();
+  track.advance(58, () => draw());
+  for (const [i, side] of ['L', 'R'].entries()) {
+    const original = new Vector3().fromArray(reference, 3 * i);
+    expect(pos('foot' + side).distanceTo(original)).toBeLessThan(0.001);
+  }
+  view.dispose();
+});

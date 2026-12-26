@@ -3487,6 +3487,18 @@ Enemy.groundM?: number;                                     // podłoga pod lata
 new StrandedWatch(tuning.enemies.stranded, { hidden(point), place() }).step(dt, manager);
 ```
 
+## Taktyka oddziału
+
+`EnemySnapshot.role?: 'suppress' | 'flank' | 'hold'` oraz `shaken?: boolean` opisują
+bieżący przydział i reakcję morale. Widok tylko odczytuje te pola. Definicja wroga
+przyjmuje `temperament` (disciplined domyślnie, aggressive, cowardly, machine).
+Profil trudności zawiera `campThresholdS`, `roleFlankChance` i `moraleStrength`.
+Manager przyjmuje opcjonalny rejestr `commands` kontekstu dla `ai roles`.
+Taktyki słuchają `wave_started` (numeracja od 1), `enemy_killed` i ogłuszeń.
+Ruch używa tego samego wsadu nawigacji co pościg. Cel misji i bramka
+`attackGate` zachowują pierwszeństwo. Tylko zapamiętany kontakt wzrokowy
+może być celem dodatkowego rzutu przy utracie widoczności.
+
 ## Osłony Strzelców
 
 Opis: [systems/enemies.md](systems/enemies.md), sekcja „Strzelec przy osłonie”. Liczby: `tuning.enemies.cover`.
@@ -3560,3 +3572,9 @@ W `core/metaTypes.ts` pole `MetaState.gear?: GearState` obejmuje też założone
 `progression/gearText.ts` eksportuje `describeGearModifier(m: ImplantModifier): string`, `describeGearTrigger(trigger: ImplantTrigger): string` i `gearSetInfo(setId: string): { name: string, two: string, four: string }`. Opisy nie zawierają numerów progów. Odczyt schowka, karty i kopii w grze naprawia listę dodatków bez ponownego losowania.
 
 `RunManager.newDailyRun(day)` używa wyłącznie presetu i trudności wyzwania. `missionEquipment(timed = false)` pomija sprzęt dla czasówki. W kopii `MetaManager.pendingRewardChoice` karta przy pełnym schowku dostaje opcjonalne `salvageNox` do wyświetlenia. Zapis i naliczenie NOX nie zależą od tego pola.
+
+### Dane pozy przeciwnika (A4)
+
+W A5 `MotionSample.swinging` oznacza ostatnią ćwiartkę zamachu lub aktywny wymach broni białej. Widok odczytuje to pole po wyborze klipu. Parametry `enemies.enemyMotions.trail` to czas życia `lifeS`, krycie `opacity` i ułamek długości do początku śladu `innerFrac`. Czasy przejść określają `guardFadeS` i `pistolsFadeS`. Snapshot pozostaje bez zmian.
+
+Pola opcjonalne `EnemySnapshot` opisują wyłącznie animację. `heading?: number` to azymut faktycznego kroku w świecie w radianach (od +Z ku +X), publikowany przez Assaulter, Gunner, Support i Medic. Te same klasy przekazują `targetDistanceM?: number` w metrach do rozpoznanego celu dla gestów kontaktu i rozkazu `rushing`. Assaulter wystawia `finishedMove?: EnemyMoveState['kind']` podczas regeneracji lub ogłuszenia po ruchu specjalnym. Gunner podaje `aimPitch?: number` w radianach od poziomu lufy podczas przerwy oraz `burstAgeS?: number` od początku serii do końca przerwy. Support i Medic podają `supportActionS?: number` od wezwania lub rzutu, na czas skutku i powrotu.

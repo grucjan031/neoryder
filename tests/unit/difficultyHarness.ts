@@ -41,6 +41,9 @@ export const baselineProfile: DifficultyProfile = {
   attackTokens: 3,
   shotTokens: 2,
   flankChance: 0,
+  roleFlankChance: 0,
+  campThresholdS: Number.MAX_VALUE,
+  moraleStrength: 0,
   coverUse: 0,
   groupAttack: 0,
   heavyDodgeChance: 0,
@@ -53,6 +56,10 @@ export async function difficultyArena(
   seed = 'difficulty',
   block = false,
   profile?: DifficultyProfile,
+  hooks?: Pick<
+    import('../../src/enemies/types').EnemyDependencies,
+    'los' | 'attackGate'
+  >,
 ) {
   const rapier = await initPhysics();
   const bus = new EventBus();
@@ -113,10 +120,12 @@ export async function difficultyArena(
       hurtboxes,
       projectiles,
       los: () => true,
+      ...hooks,
       getTarget: () => ({ id: player, position, yaw }),
     },
     {
       difficulty,
+      squadTactics: profile !== baselineProfile,
       ...(profile ? { profile } : {}),
       director: {
         attackTokens: 3,

@@ -43,6 +43,15 @@ async function setup(scene: AiTest = new AiTest(false)) {
   return { scene, commands, bus, three };
 }
 
+it('ai roles wypisuje aktywne role, temperament i stan wypierania', async () => {
+  const { scene, commands } = await setup();
+  scene.step(SIM_DT, input);
+  const report = commands.execute('ai roles');
+  expect(report).toContain('flush 0.00 s');
+  expect(report).toContain('gunner suppress disciplined');
+  expect(report).toContain('assaulter');
+});
+
 it('registers ai-test, handles commands/queries and disposes all owned resources', async () => {
   expect((await scenes['ai-test']?.())?.().id).toBe('ai-test');
   const { scene, commands, three } = await setup();

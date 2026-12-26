@@ -37,7 +37,39 @@ afterEach(() => {
   for (const dispose of cleanup.splice(0)) dispose();
 });
 
+it('Granatnik mieści się przy niskiej osłonie razem z odstępem kontrolera', () => {
+  const { manager, step } = setup();
+  const enemy = manager.spawn('grenadier', { x: 0, y: 0, z: 6 });
+  const map = tuning.enemies.cover.map;
+  const body = enemy.definition.body!;
+  expect(
+    map.capsuleRadiusM + map.wallGapM - body.radius - body.controllerOffset,
+  ).toBeCloseTo(0.07);
+  step();
+  expect(enemy.current.cover?.phase).toBe('travel');
+});
+
 const AIM_S = 0.5;
+
+it.each(['pistolero', 'gunner'])(
+  '%s wycofuje się za dalszą osłonę bez Sanitariusza',
+  (kind) => {
+    const s = setup({ director: true, blocks: [floor, crate(3, 3)] });
+    const e = s.manager.spawn(kind, { x: 0, y: 0, z: 0 });
+    const victim =
+      kind === 'gunner' ? s.manager.spawn('warden', { x: -2, y: 0, z: 1 }) : e;
+    s.damage.deal(victim.id, {
+      source: s.target.id,
+      tags: ['#debug'],
+      amount: kind === 'gunner' ? 1000 : 22,
+    });
+    s.step();
+    expect(e.current.shaken).toBe(true);
+    expect(e.orders?.retreat?.z).toBeGreaterThan(1);
+    for (let i = 0; i < 60; i++) s.step();
+    expect(e.current.position.z).toBeGreaterThan(0);
+  },
+);
 const floor: RoomBlock = {
   position: { x: 0, y: -0.5, z: 0 },
   size: { x: 80, y: 1, z: 80 },

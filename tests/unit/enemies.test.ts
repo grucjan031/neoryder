@@ -575,7 +575,12 @@ describe('Szturmowiec — prawdziwy Rapier', () => {
     });
     expect(killed).toHaveBeenCalledOnce();
     expect(f.enemy.current.state).toBe('dead');
-    f.steps(Math.round(f.settings.enemies.corpseS / SIM_DT) - 1);
+    // Ciało zostaje do końca klipu upadku i jeszcze jeden krok, nie krócej niż `corpseS`.
+    const bodyS = Math.max(
+      f.settings.enemies.corpseS,
+      f.enemy.current.death!.durationS + SIM_DT,
+    );
+    f.steps(Math.ceil(bodyS / SIM_DT - 1e-6) - 1);
     expect(f.entities.alive(f.enemy.id)).toBe(true);
     f.steps();
     expect(f.enemy.removed).toBe(true);
@@ -837,7 +842,7 @@ describe('Strzelec — prawdziwy Rapier i ProjectileSystem', () => {
       amount: 1000,
       tags: ['#debug'],
     });
-    f.steps(30);
+    f.steps(Math.ceil(f.enemy.current.death!.durationS / SIM_DT) + 1);
     expect(f.enemy.removed).toBe(true);
     expect(f.entities.alive(f.enemy.id)).toBe(false);
     expect(f.damage.health(f.enemy.id)).toBeUndefined();

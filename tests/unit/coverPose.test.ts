@@ -67,6 +67,27 @@ const models = [
 describe('przysiad za osłoną zgadza się z obniżonymi hurtboxami', () => {
   it('są modele do sprawdzenia', () =>
     expect(models).toContain('enemy_gunner'));
+  it.each([0.9, 1.1])(
+    'klęk przy skali %s i obrocie nad poziomem świata',
+    async (scale) => {
+      const root = await load('enemy_gunner');
+      root.rotation.y = 1.2;
+      root.position.set(1, 2, 3);
+      root.scale.setScalar(scale);
+      const c = tuning.enemies.cover;
+      const pose = CoverPose.of(root)!;
+      for (let i = 0; i <= 60; i++) {
+        pose.restore();
+        pose.apply(i / 60, c);
+        for (const side of ['L', 'R']) {
+          expect(y(root, 'DEF-shin' + side) - 2).toBeGreaterThanOrEqual(0.06);
+          expect(y(root, 'DEF-foot' + side) - 2).toBeGreaterThanOrEqual(0.06);
+          expect(y(root, 'DEF-toe' + side) - 2).toBeGreaterThanOrEqual(0);
+        }
+      }
+      expect(y(root, 'DEF-shinR') - 2).toBeCloseTo(scale * c.poseKneeM, 3);
+    },
+  );
   it.each(models)('%s', async (name) => {
     const root = await load(name);
     const c = tuning.enemies.cover;
@@ -78,7 +99,13 @@ describe('przysiad za osłoną zgadza się z obniżonymi hurtboxami', () => {
     const before = root.getObjectByName('DEF-hips')!.matrixWorld.clone();
     pose.apply(1, c);
     expect(y(root, 'DEF-footL')).toBeCloseTo(foot, 3);
-    expect(y(root, 'DEF-footR')).toBeCloseTo(foot, 2);
+    const heel = (c.poseHeelDeg * Math.PI) / 180;
+    expect(y(root, 'DEF-footR')).toBeCloseTo(
+      foot * Math.cos(heel) + c.poseToeM * Math.sin(heel),
+      3,
+    );
+    expect(y(root, 'DEF-shinR')).toBeCloseTo(c.poseKneeM, 3);
+    expect(y(root, 'DEF-toeR')).toBeGreaterThanOrEqual(0);
     expect(y(root, 'DEF-shinL')).toBeGreaterThan(foot);
     const ratio = headTop(root) / standing;
     expect(ratio).toBeGreaterThan(c.crouchHeight - 0.08);
