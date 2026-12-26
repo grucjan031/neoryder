@@ -36,6 +36,7 @@ import { Stats } from '../core/stats';
 import { loadoutDefinitions } from '../progression/loadout';
 import { resolveTalents } from '../progression/talents';
 import type { Loadout } from '../progression/loadout';
+import type { PerkCounters } from '../progression/perks';
 import type { SectorDefinition } from './sectorSchema';
 import type { PuzzleOutcome } from './grabPuzzle';
 
@@ -95,6 +96,7 @@ export interface NewRunOptions {
 
 export interface RoomExportState {
   echoCharge?: number;
+  perkCounters?: PerkCounters;
   hp?: number;
   energy?: number;
   /** Stan drużyny na wyjściu z pokoju. */
@@ -477,6 +479,9 @@ export class RunManager {
       if (roomState.echoCharge)
         this.currentState.echoCharge = roomState.echoCharge;
       else delete this.currentState.echoCharge;
+      if (roomState.perkCounters)
+        this.currentState.perkCounters = { ...roomState.perkCounters };
+      else delete this.currentState.perkCounters;
     }
     if (roomState?.squad && this.currentState.squad)
       this.currentState.squad = roomState.squad.map((member) => ({

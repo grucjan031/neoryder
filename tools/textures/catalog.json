@@ -8809,5 +8809,315 @@
     "subject": "Ściana oranżerii z rycinami",
     "prompt": "Proceduralne: tools/textures/run33.py",
     "set": "run33"
+  },
+  {
+    "id": "light_pool",
+    "category": "decals",
+    "width": 256,
+    "height": 256,
+    "description": "Plama światła lampy na podłodze",
+    "subject": "Plama światła lampy na podłodze",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_mata",
+    "category": "decals",
+    "width": 1024,
+    "height": 768,
+    "description": "Mata uziemiająca serwisu",
+    "subject": "Mata uziemiająca serwisu",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_czesci",
+    "category": "decals",
+    "width": 1280,
+    "height": 896,
+    "description": "Rozebrany serwer na płachcie",
+    "subject": "Rozebrany serwer na płachcie",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_obrys",
+    "category": "decals",
+    "width": 768,
+    "height": 768,
+    "description": "Obrys po wyjętej szafie 212",
+    "subject": "Obrys po wyjętej szafie 212",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_wolty",
+    "category": "decals",
+    "width": 1024,
+    "height": 1536,
+    "description": "Kreskowane pole pod bateriami",
+    "subject": "Kreskowane pole pod bateriami",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_wolty_napis",
+    "category": "decals",
+    "width": 1024,
+    "height": 256,
+    "description": "Ostrzeżenie na podłodze zasilania",
+    "subject": "Ostrzeżenie na podłodze zasilania",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run31_trasa",
+    "category": "decals",
+    "width": 1024,
+    "height": 192,
+    "description": "Pas z grotami do zejść",
+    "subject": "Pas z grotami do zejść",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run31"
+  },
+  {
+    "id": "run32_laty",
+    "category": "decals",
+    "width": 2048,
+    "height": 1024,
+    "description": "Łatany asfalt rampy",
+    "subject": "Łatany asfalt rampy",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_doki",
+    "category": "decals",
+    "width": 1024,
+    "height": 2304,
+    "description": "Pola załadunku 1–3, wybiera textureBand",
+    "subject": "Pola załadunku 1–3, wybiera textureBand",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_piesi",
+    "category": "decals",
+    "width": 1536,
+    "height": 768,
+    "description": "Przejście dla pieszych przez drogę wózków",
+    "subject": "Przejście dla pieszych przez drogę wózków",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run32"
+  },
+  {
+    "id": "run32_sign_r",
+    "category": "signs",
+    "width": 768,
+    "height": 288,
+    "description": "Neon: Seria R",
+    "subject": "Neon: Seria R",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run32"
+  },
+  {
+    "id": "run33_dywan",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Okrągły dywan salonowy",
+    "subject": "Okrągły dywan salonowy",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_klasy",
+    "category": "decals",
+    "width": 512,
+    "height": 1536,
+    "description": "Klasy z kredy na macie",
+    "subject": "Klasy z kredy na macie",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_slady",
+    "category": "decals",
+    "width": 1024,
+    "height": 256,
+    "description": "Ślady but i bosa stopa",
+    "subject": "Ślady but i bosa stopa",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_liscie",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Rozsypane liście i puch",
+    "subject": "Rozsypane liście i puch",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_grzadka",
+    "category": "decals",
+    "width": 1024,
+    "height": 512,
+    "description": "Grządka w posadzce ogrodu",
+    "subject": "Grządka w posadzce ogrodu",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_ceil_lamele",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit: drewniane lamele",
+    "subject": "Sufit: drewniane lamele",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_ceil_fale",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit: spód wody",
+    "subject": "Sufit: spód wody",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_ceil_kasetony",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit: kasetony z rozetą",
+    "subject": "Sufit: kasetony z rozetą",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_ceil_ruszt",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit: ruszt pracowni",
+    "subject": "Sufit: ruszt pracowni",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_marmur",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Marmur rzeźb Prezesa",
+    "subject": "Marmur rzeźb Prezesa",
+    "prompt": "Proceduralne: tools/textures/mapTouches.py",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_laundry",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: pranie na ulicy",
+    "subject": "Obraz: pranie na ulicy",
+    "prompt": "ComfyUI SDXL: long lines of white laundry drying between old tenement houses in a sunny courtyard, women and children below, warm nostalgic mood, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_tram",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: tramwaj w deszczu",
+    "subject": "Obraz: tramwaj w deszczu",
+    "prompt": "ComfyUI SDXL: old yellow tram driving through a flooded street at dusk, splashing water, passengers with umbrellas inside, amber windows, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_radio",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Obraz: rodzina słucha radia",
+    "subject": "Obraz: rodzina słucha radia",
+    "prompt": "ComfyUI SDXL: family sitting around a huge wooden radio set in a dark living room, warm amber glow from the dial, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_rain",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Obraz: sprzedawca deszczu w słoikach",
+    "subject": "Obraz: sprzedawca deszczu w słoikach",
+    "prompt": "ComfyUI SDXL: street merchant selling rain clouds in glass jars from a wooden stall, evening city behind, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_smoke",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: dymy nad miastem",
+    "subject": "Obraz: dymy nad miastem",
+    "prompt": "ComfyUI SDXL: city skyline of factory chimneys with smoke shaped like giant flowers, two small people admiring it from a hill, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_geese",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Drzeworyt: płanetnik nad wsią",
+    "subject": "Drzeworyt: płanetnik nad wsią",
+    "prompt": "ComfyUI SDXL: man with a big kite made of clouds standing on a village roof, geese flying around him, fields below, old folk woodcut print, bold black carved lines, flat colours: cream paper, amber, deep violet, simple shapes",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_well",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Drzeworyt: grająca studnia",
+    "subject": "Drzeworyt: grająca studnia",
+    "prompt": "ComfyUI SDXL: village well at night with musical sound rings rising out of it, fox and hare listening, old folk woodcut print, bold black carved lines, flat colours: cream paper, amber, deep violet, simple shapes",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_thistle",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Tablica botaniczna: ostropest",
+    "subject": "Tablica botaniczna: ostropest",
+    "prompt": "ComfyUI SDXL: milk thistle with root, spiny leaves and a purple violet flower head, bumblebee, nineteenth century natural history plate, fine ink engraving with watercolour, cream paper background, centered specimen",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_plantain",
+    "category": "posters",
+    "width": 640,
+    "height": 832,
+    "description": "Tablica botaniczna: babka",
+    "subject": "Tablica botaniczna: babka",
+    "prompt": "ComfyUI SDXL: broadleaf plantain weed with roots and seed spikes, small snail, nineteenth century natural history plate, fine ink engraving with watercolour, cream paper background, centered specimen",
+    "set": "run33"
+  },
+  {
+    "id": "run33_art_strike",
+    "category": "posters",
+    "width": 1024,
+    "height": 576,
+    "description": "Obraz: strajk portowy, o który nie wolno pytać",
+    "subject": "Obraz: strajk portowy, o który nie wolno pytać",
+    "prompt": "ComfyUI SDXL: crowd of dock workers standing with folded arms in front of silent harbour cranes at dawn, no weapons, solemn, museum oil painting, visible brush strokes, strong ink outlines, graphic novel feeling, limited palette of deep navy, amber, cream and violet, dramatic light",
+    "set": "run33"
   }
 ]

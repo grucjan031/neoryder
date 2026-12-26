@@ -245,6 +245,14 @@ for (const [i, x] of [
   if (i % 3 === 1) marking('floor_arrow', x + 3, y, side * 5.5, 1.6, 2.6);
 }
 
+// Czoła szerszych odcinków obok windy, serwerowni i szybu; bez nich wychodziło się w pustkę.
+for (const s of [-1, 1]) {
+  B(27.6, 1, s * 9.3, 0.8, 2, 7, 'metal');
+  B(27.6, 6, s * 9.3, 0.8, 8, 7, 'concrete', { visible: false });
+  B(155.6, 6.5, s * 13.4, 0.8, 13, 2.8, 'metal');
+  B(204.65, 6.5, s * 11.8, 0.8, 13, 6, 'metal');
+}
+
 // Monogram H widziany z kierunku marszu: dwa trzony i poprzeczka z farby drogowej.
 for (const [x, y] of [
   [55, 0],

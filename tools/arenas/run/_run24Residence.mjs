@@ -607,7 +607,7 @@ function commons(k) {
   against(k, 'commons', 'w', 4.4, 'blk_aquarium');
   against(k, 'commons', 'n', -10.2, 'res_decor_shelf');
   against(k, 'commons', 's', -16.0, 'res_bookshelf_wall');
-  put(k, 'lux_holo_screen_violet', -10.0, 0, -3.2, -Q);
+  put(k, 'lux_holo_screen_violet', -9.996, 0, -3.2, -Q);
   box(k, -10.01, 1.6, -3.2, 0.03, 0.84, 1.44, 'brk_dark', still);
   decal(k, 'lux_monitoring', -10.03, 1.6, -3.2, 1.36, 0.77, -Q);
   decal(k, 'lux_monitoring', -9.99, 1.6, -3.2, 1.36, 0.77, Q);

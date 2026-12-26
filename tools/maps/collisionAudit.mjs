@@ -43,9 +43,8 @@ try {
   const { auditCollisions } = await server.ssrLoadModule(
     '/tools/maps/collisionAudit.ts',
   );
-  const { openRoom, probe } = await server.ssrLoadModule(
-    '/tools/maps/playerProbe.ts',
-  );
+  const { openRoom } = await server.ssrLoadModule('/tools/maps/openRoom.ts');
+  const { probe } = await server.ssrLoadModule('/tools/maps/playerProbe.ts');
   for (const id of positionals) {
     const t = Date.now();
     const saved = values.probe && join(values.probe, `${id}.json`);

@@ -535,7 +535,7 @@ def conference_table(r):
     slab(r, "projection_rim", 0, 0.809, 0, 3.30, 0.010, 0.62, 0.15, AMBER)
     slab(r, "projection_glass", 0, 0.819, 0, 3.27, 0.005, 0.59, 0.145, ENAMEL)
     box(r, "inset_glass", 0, 0.820, 0, 2.99, 0.015, 0.55, ENAMEL)
-    print_on(r, MAP, 0, 0.828, 0, 2.95, 0.495, "+y")
+    print_on(r, MAP, 0, 0.834, 0, 2.95, 0.495, "+y")
     for x in (-1.64, 0, 1.64):
         for side in (-1, 1):
             z = side * 0.61

@@ -48,7 +48,9 @@ Krąg Echa jest jednym eksponatem: „Przedmiot nieznany, brąz, siedem kresek. 
 
 ## Modele, tekstury, silnik
 
-121 modeli `run33_*` (`tools/blender/sets/run33_muzeum.py`, `run33_sale.py`, `run33_zaplecze.py`), 13 MB. 66 obrazów: `tools/textures/run33.py` rysuje powierzchnie, plansze, tabliczki, neony i ekrany, a 14 obrazów wystawowych powstało w lokalnym ComfyUI (SDXL, opisy w `run33Paintings.py`).
+121 modeli `run33_*` (`tools/blender/sets/run33_muzeum.py`, `run33_sale.py`, `run33_zaplecze.py`), 13 MB. 85 obrazów: `tools/textures/run33.py` rysuje powierzchnie, plansze, tabliczki, neony i ekrany, a 24 obrazy wystawowe powstały w lokalnym ComfyUI (SDXL, opisy w `run33Paintings.py`).
+
+Sufity parteru: kasetony z rozetą (kasa), spód wody (Dzielnice), drewniane lamele (Życie codzienne), ruszt z wyjętymi płytami (pracownia), beton z belkami (magazyn). Sufity, dywan, klasy, ślady, liście i grządki rysuje `tools/textures/mapTouches.py`. Linki balustrad mają materiał `run33_linka` bez tuszu, bo kontur sklejał je z daleka w czarny pas. Rzeźby Prezesa i manekiny są z `run33_marmur` (przygaszona kość z żyłami), który nie prześwietla się pod reflektorem.
 
 Zmiany w silniku: `voiceScreen.speaker`, `spinner.blockerTurns` (bryła pocisków obraca się z modelem; opis w `docs/api.md`), a `collisionAudit` uwzględnia `yaw` elementu `spinner`.
 
@@ -68,4 +70,6 @@ Posadzka atrium to dwie płyty. Przy jednej kwadratowej gracz stojący nieruchom
 
 8,6/10: bezsensy 1,8; detal 1,7; nastrój 1,7; czytelność 1,7; charakter 1,7.
 
-Znane słabe miejsca: Życie codzienne i Ogród mają najwięcej otwartej podłogi; sufity sal parteru są do siebie podobne; daleki koniec magazynu ciemnieje; drobne linki balustrad z daleka zlewają się w czarny pas; część obrazów i plansz się powtarza. Nie sprawdzono ręcznej rozgrywki, pełnego e2e, dźwięku na słuch, strzału w cel kontenera ani innego komputera.
+Poprawione po odbiorze: jadalnia, dywan pod punktem B, klasy i rower w Życiu codziennym; grządki, kwiaty, krasnale i liście w Ogrodzie; różne sufity parteru; ciepłe światło w końcu magazynu; dziesięć nowych obrazów w miejsce powtórzeń; 77 miejsc, w których dwie powierzchnie leżały w jednej płaszczyźnie (ościeża drzwi, kopuła, rampa, podia).
+
+Znane słabe miejsca: obrazy „taniec nad powodzią”, „drzeworyt z bajką”, zdjęcia załogi i trasa zwiedzania wiszą w dwóch lub trzech salach. Nie sprawdzono ręcznej rozgrywki, dźwięku na słuch, strzału w cel kontenera ani innego komputera.

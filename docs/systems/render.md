@@ -664,7 +664,8 @@ wszystkie plamy lamp i poświaty szyldów jako instancje. Powtórzone kopie na o
 ### Pojedyncze kropki tuszu
 
 Drobny detal z daleka (szwy, frędzle, palce tłumu) zostawiał w masce krawędzi samotne piksele, a pogrubienie robiło z nich kropkowany
-kontur. Przebieg `inkCleanPass` usuwa piksel maski, który ma mniej niż dwóch sąsiadów; kafle i kompozycja czytają już wynik (`inkTarget`).
+kontur. Przebieg `inkCleanPass` usuwa piksel maski, który ma mniej niż dwóch sąsiadów, oraz grupkę do 4 px z pustym pierścieniem
+wokół (tak wychodzi próg cieńszy od piksela, np. detal wysunięty o 2 mm); kafle i kompozycja czytają już wynik (`inkTarget`).
 
 ### Obiekty schowane przez scenę
 

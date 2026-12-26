@@ -58,6 +58,23 @@ const CLIP = {
 const HAND_BONE = 'DEF-handR';
 
 /**
+ * Ściska sumę świateł do `max` z zachowaniem barwy. Kilka mocnych lamp misji naraz dawało jasnym
+ * ubraniom wartości dużo powyżej 1, czyli płaską białą sylwetkę bez cieni.
+ */
+function softenLight(material: Material, max: number): void {
+  const limit = max.toFixed(3);
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float allyPeak = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b));
+      outgoingLight *= ${limit} * (1.0 - exp(-allyPeak / ${limit})) / max(allyPeak, 1e-4);
+      #include <opaque_fragment>`,
+    );
+  };
+  material.customProgramCacheKey = () => `ally-soft-light:${limit}`;
+}
+
+/**
  * Widok sojusznika: postać z `npc_civilian.glb` w stroju z danych, broń w dłoni, cyanowy znacznik
  * drużyny nad głową, pasek zdrowia tylko gdy ranny, bursztynowy pierścień przy powalonym.
  * Bez modeli (testy, błąd wczytania) zostaje kapsuła zastępcza.
@@ -351,6 +368,7 @@ export class AllyView {
         ),
         emissiveIntensity: accent ? 0.7 : outer ? 0.22 : 0,
       });
+      if (!accent) softenLight(material, this.tuning.allies.clothMaxLight);
       this.materials.set(key, material);
     }
     return material;

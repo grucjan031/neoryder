@@ -128,8 +128,9 @@ it('rozwiązuje pule i mierzy większą presję przy tym samym czasie trasy', ()
     simulateSectorPath(sector, TYPICAL_PATH, 'r5d'),
   );
   expect(act2!.elapsedS).toBe(base!.elapsedS);
-  // Bulwar jest trudniejszy składem (Helix, wieżyczki, moździerze), nie budżetem fal.
-  expect(act2!.pressure / base!.pressure).toBeGreaterThanOrEqual(0.8);
+  // Bulwar jest co najmniej tak trudny dzięki składowi, nie budżetowi fal: bot wygrywa tam
+  // nie częściej niż w Kurogane (docs/systems/combatBalance.md, „Sektory”).
+  expect(act2!.pressure / base!.pressure).toBeGreaterThanOrEqual(0.88);
   expect(act2!.pressure / base!.pressure).toBeLessThanOrEqual(1.25);
 });
 
