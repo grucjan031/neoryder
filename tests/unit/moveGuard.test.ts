@@ -88,6 +88,50 @@ describe('Straż ruchu kapsuły', () => {
     },
   );
 
+  it('wychodzi z wnęki między ościeżem, słupkiem i ruchomym skrzydłem (śluza run32)', async () => {
+    const { rapier, world } = await setup([
+      slab(24, 0.5),
+      { size: [0.106, 2.5, 0.5], at: [-0.41, 1.25, -0.347] },
+      { size: [0.25, 2.6, 1], at: [-0.338, 1.3, 0.803] },
+    ]);
+    const leaf = world.createRigidBody(
+      rapier.RigidBodyDesc.kinematicPositionBased().setTranslation(
+        t.capsuleRadius + 0.063 + 1.1,
+        1.27,
+        0.113,
+      ),
+    );
+    world.createCollider(
+      rapier.ColliderDesc.cuboid(1.1, 1.25, 0.07).setCollisionGroups(
+        interactionGroups(CollisionGroup.World, 0xffff),
+      ),
+      leaf,
+    );
+    world.step();
+    const y = reach + t.controllerOffset;
+    const player = new PlayerController(
+      1,
+      world,
+      { bus: new EventBus(), tuning: structuredClone(tuning) },
+      { x: 0, y, z: 0 },
+    );
+    const stuck: string[] = [];
+    for (let ix = -8; ix <= 8; ix += 2)
+      for (let iz = -8; iz <= 8; iz += 2) {
+        const at = { x: ix * 0.002, y, z: iz * 0.002 };
+        player.teleport(at);
+        for (let i = 0; i < 30; i++) {
+          player.step(SIM_DT, { ...idle, held: new Set(['moveForward']) });
+          world.step();
+        }
+        const { position: p } = player.getState();
+        if (Math.hypot(p.x - at.x, p.z - at.z) < 0.8)
+          stuck.push(`${at.x.toFixed(3)}; ${at.z.toFixed(3)}`);
+      }
+    player.dispose();
+    expect(stuck).toEqual([]);
+  });
+
   it('ląduje z dużą prędkością na przekątnej płyty', async () => {
     const { world } = await setup([slab(24, 0.5)]);
     const player = new PlayerController(
