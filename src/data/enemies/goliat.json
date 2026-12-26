@@ -3,7 +3,7 @@
   "kind": "boss",
   "model": "enemy_executor",
   "grabbable": false,
-  "maxHealth": 1450,
+  "maxHealth": 1900,
   "moveSpeed": 7.6,
   "turnRateDegS": 210,
   "attackRange": 60,

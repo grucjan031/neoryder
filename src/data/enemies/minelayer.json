@@ -54,7 +54,7 @@
   "burstCount": 1,
   "burstIntervalS": 0.1,
   "projectileSpeed": 1,
-  "projectileDamage": 35,
+  "projectileDamage": 28,
   "projectileLifetimeS": 1,
   "spreadDeg": 0,
   "losRequired": false,
@@ -75,7 +75,7 @@
     "hp": 3,
     "hitRadiusM": 0.3,
     "radiusM": 2.6,
-    "damage": 35,
+    "damage": 28,
     "falloff": 0.5,
     "hurtsEnemies": true
   }

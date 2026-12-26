@@ -983,6 +983,15 @@
       ]
     },
     {
+      "id": "look_bulbs",
+      "name": "Lantern mural",
+      "lines": [
+        "A hundred hands and a hundred little lights, painted with a wall roller. The caption reads: “everyone screws one in”.",
+        "The real ones hang under the vault. Whoever stays at Kamienna gets a bulb and a ladder. Nobody is allowed to take one down, not even a dead one.",
+        "One in the corner flickers. They say it belongs to someone who promised to come back and is on the way."
+      ]
+    },
+    {
       "id": "look_triage",
       "name": "Order of Admission",
       "lines": [

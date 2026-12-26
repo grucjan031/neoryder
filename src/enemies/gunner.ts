@@ -18,7 +18,7 @@ import type { EnemyDefinition } from './enemySchema';
 import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
-import { clearWorld } from './tactics';
+import { clearWorld, leadPoint, RouteNudge } from './tactics';
 import { CoverUser } from './cover/coverUser';
 import { attackRate } from './supportAura';
 import { DecoyMaster } from './decoys';
@@ -86,6 +86,7 @@ export class Gunner implements Enemy {
   private shots = 0;
   private nextShotS = 0;
   private probeS = 0;
+  private readonly nudge = new RouteNudge();
   private avoid = 0;
   /** Token strzału od dyrektora (F2-12). */
   private token = false;
@@ -1147,9 +1148,20 @@ export class Gunner implements Enemy {
       return;
     }
     const origin = this.muzzle();
-    const dx = target.x - origin.x,
-      dy = target.y - origin.y,
-      dz = target.z - origin.z;
+    // Zamrożony punkt strzału (`aimLockS`) to obietnica dla gracza: bez wyprzedzenia.
+    const at =
+      this.ranged.aimLockS === undefined
+        ? leadPoint(
+            this.deps,
+            origin,
+            target,
+            this.ranged.projectileSpeed,
+            this.ctx.tuning.enemies.leadMaxS,
+          )
+        : target;
+    const dx = at.x - origin.x,
+      dy = at.y - origin.y,
+      dz = at.z - origin.z;
     const spread = (this.ranged.spreadDeg * Math.PI) / 180;
     const yaw =
       (this.definition.kind === 'turret'
@@ -1457,7 +1469,8 @@ export class Gunner implements Enemy {
     const dx = target ? target.position.x - s.position.x : 0;
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
-    const los = target !== null && this.hasLos(target.position);
+    const los =
+      target !== null && !target.guessed && this.hasLos(target.position);
     // Zagłuszony albo bez celu porzuca osłonę i zwalnia punkt.
     if (this.cover?.active && (!target || this.jammed())) {
       this.cancelCover();
@@ -1517,6 +1530,7 @@ export class Gunner implements Enemy {
       this.guardPost(target.position);
     if (
       target &&
+      !target.guessed &&
       !los &&
       !this.definition.stationary &&
       !this.wheels &&
@@ -1542,7 +1556,8 @@ export class Gunner implements Enemy {
         (this.routeToPlayer
           ? !busy &&
             !engage &&
-            (this.moveGoalFinal === false || distance > this.maxRange)
+            // Bez linii strzału idzie do gracza także ostatnim prostym odcinkiem, zamiast stać za osłoną.
+            (!los || this.moveGoalFinal === false || distance > this.maxRange)
           : distance >
             (this.carry?.defendRangeM ??
               this.ctx.tuning.modes.conquest.detectRangeM)))
@@ -1683,9 +1698,19 @@ export class Gunner implements Enemy {
         (march && !via ? this.ctx.tuning.modes.conquest.goalStopM : epsilon)
       ) {
         // Droga do osłony jest sprawdzona z góry; próba ściany odbijałaby tuż przed nią.
+        // Trasa nawigacji sama omija ściany. Krok w bok przed narożnikiem mebla odbijał wroga w kółko.
+        const straight = Math.atan2(gx, gz);
         const heading = this.cover?.active
-          ? Math.atan2(gx, gz)
-          : this.steer(dt, Math.atan2(gx, gz), this.strafe);
+          ? straight
+          : via
+            ? this.nudge.heading(
+                straight,
+                dt,
+                s.position,
+                this.stats.get('moveSpeed'),
+                this.ctx.tuning.enemies.nudge,
+              )
+            : this.steer(dt, straight, this.strafe);
         if (march) s.yaw = turnToward(s.yaw, heading, d.turnRateDegS, dt);
         const braking =
           this.ctx.tuning.enemies.brakingMps2 * (d.body?.locomotionScale ?? 1);

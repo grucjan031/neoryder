@@ -287,7 +287,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -68.6, "y": 5.3, "z": -3.9 }
+          "position": { "x": -68.6, "y": 5.3, "z": -5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -295,7 +295,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -62, "y": 5.3, "z": -3.9 }
+          "position": { "x": -62, "y": 5.3, "z": -5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -303,7 +303,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -55.4, "y": 5.3, "z": -3.9 }
+          "position": { "x": -55.4, "y": 5.3, "z": -5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -321,7 +321,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -68.6, "y": 5.3, "z": 3.9 }
+          "position": { "x": -68.6, "y": 5.3, "z": 5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -329,7 +329,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -62, "y": 5.3, "z": 3.9 }
+          "position": { "x": -62, "y": 5.3, "z": 5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -337,7 +337,7 @@
         },
         {
           "model": "kz_cable_tray",
-          "position": { "x": -55.4, "y": 5.3, "z": 3.9 }
+          "position": { "x": -55.4, "y": 5.3, "z": 5.2 }
         },
         {
           "model": "kz_pipe_run",
@@ -459,8 +459,14 @@
           "visible": false
         },
         {
-          "size": { "x": 2.613, "y": 0.674, "z": 0.782 },
-          "position": { "x": -52.199, "y": 0.337, "z": -5.403 },
+          "size": { "x": 2.8, "y": 0.674, "z": 0.5 },
+          "position": { "x": -52.2, "y": 0.337, "z": -5.55 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.4, "y": 0.674, "z": 0.3 },
+          "position": { "x": -51.2, "y": 0.337, "z": -5.15 },
           "material": "metal",
           "visible": false
         },
@@ -542,6 +548,11 @@
           "size": { "x": 3.74, "y": 1.64, "z": 0.09 },
           "position": { "x": -53.6, "y": 3.1, "z": -8.925 },
           "material": "metal"
+        },
+        {
+          "size": { "x": 3.56, "y": 0.52, "z": 0.04 },
+          "position": { "x": -53.6, "y": 4.62, "z": -2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
@@ -1118,6 +1129,11 @@
           "visible": false
         },
         {
+          "size": { "x": 3.56, "y": 0.52, "z": 0.04 },
+          "position": { "x": -53.6, "y": 4.62, "z": 2.78 },
+          "material": "kz_block_wall"
+        },
+        {
           "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
           "position": { "x": -54.052, "y": 5.751, "z": 5.4 },
           "material": "rubber"
@@ -1413,8 +1429,14 @@
           "visible": false
         },
         {
-          "size": { "x": 2.613, "y": 0.674, "z": 0.782 },
-          "position": { "x": -58.799, "y": 0.337, "z": -5.403 },
+          "size": { "x": 2.8, "y": 0.674, "z": 0.5 },
+          "position": { "x": -58.8, "y": 0.337, "z": -5.55 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.4, "y": 0.674, "z": 0.3 },
+          "position": { "x": -57.8, "y": 0.337, "z": -5.15 },
           "material": "metal",
           "visible": false
         },
@@ -1490,6 +1512,11 @@
           "size": { "x": 2.94, "y": 1.34, "z": 0.09 },
           "position": { "x": -60.2, "y": 3.15, "z": -8.925 },
           "material": "metal"
+        },
+        {
+          "size": { "x": 3.16, "y": 0.52, "z": 0.04 },
+          "position": { "x": -60.2, "y": 4.62, "z": -2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 0.8, "y": 2.399, "z": 1.5 },
@@ -1667,8 +1694,20 @@
       "when": { "facility": "miners", "min": 3 },
       "blocks": [
         {
-          "size": { "x": 2.46, "y": 2.952, "z": 2.462 },
-          "position": { "x": -59.65, "y": 1.476, "z": -5.849 },
+          "size": { "x": 0.4, "y": 2.952, "z": 1.8 },
+          "position": { "x": -60.75, "y": 1.476, "z": -5.85 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.8, "y": 2.952, "z": 2.6 },
+          "position": { "x": -59.65, "y": 1.476, "z": -5.85 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.4, "y": 2.952, "z": 1.8 },
+          "position": { "x": -58.55, "y": 1.476, "z": -5.85 },
           "material": "metal",
           "visible": false
         },
@@ -1828,8 +1867,14 @@
       "when": { "facility": "drones", "min": 1 },
       "blocks": [
         {
-          "size": { "x": 4.767, "y": 2.105, "z": 1.063 },
-          "position": { "x": -60.206, "y": 1.053, "z": 8.354 },
+          "size": { "x": 4.4, "y": 2.105, "z": 1.1 },
+          "position": { "x": -59.95, "y": 1.053, "z": 8.35 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 2.105, "z": 0.4 },
+          "position": { "x": -62.4, "y": 1.053, "z": 8.2 },
           "material": "metal",
           "visible": false
         },
@@ -1838,6 +1883,11 @@
           "position": { "x": -58.5, "y": 0.481, "z": 5.8 },
           "material": "metal",
           "visible": false
+        },
+        {
+          "size": { "x": 3.56, "y": 0.52, "z": 0.04 },
+          "position": { "x": -60.2, "y": 4.62, "z": 2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 2.34, "y": 1.44, "z": 0.09 },
@@ -2116,8 +2166,14 @@
           "visible": false
         },
         {
-          "size": { "x": 2.613, "y": 0.674, "z": 0.782 },
-          "position": { "x": -65.399, "y": 0.337, "z": -5.403 },
+          "size": { "x": 2.8, "y": 0.674, "z": 0.5 },
+          "position": { "x": -65.4, "y": 0.337, "z": -5.55 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.4, "y": 0.674, "z": 0.3 },
+          "position": { "x": -64.4, "y": 0.337, "z": -5.15 },
           "material": "metal",
           "visible": false
         },
@@ -2188,6 +2244,11 @@
           "position": { "x": -69, "y": 0.771, "z": -8.772 },
           "material": "metal",
           "visible": false
+        },
+        {
+          "size": { "x": 3.76, "y": 0.52, "z": 0.04 },
+          "position": { "x": -66.8, "y": 4.62, "z": -2.78 },
+          "material": "kz_block_wall"
         },
         {
           "size": { "x": 0.02, "y": 1.298, "z": 0.02 },
@@ -2373,8 +2434,14 @@
       "when": { "facility": "intel", "min": 3 },
       "blocks": [
         {
-          "size": { "x": 0.845, "y": 2.46, "z": 2.64 },
-          "position": { "x": -69.427, "y": 1.23, "z": -4.8 },
+          "size": { "x": 0.6, "y": 2.46, "z": 2.8 },
+          "position": { "x": -69.6, "y": 1.23, "z": -4.8 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 2.46, "z": 0.2 },
+          "position": { "x": -69.15, "y": 1.23, "z": -4.4 },
           "material": "metal",
           "visible": false
         },
@@ -2628,6 +2695,11 @@
           "visible": false
         },
         {
+          "size": { "x": 3.16, "y": 0.52, "z": 0.04 },
+          "position": { "x": -66.8, "y": 4.62, "z": 2.78 },
+          "material": "kz_block_wall"
+        },
+        {
           "size": { "x": 0.09, "y": 1.34, "z": 2.34 },
           "position": { "x": -69.865, "y": 3.2, "z": 5.5 },
           "material": "metal"
@@ -2736,8 +2808,20 @@
       "when": { "facility": "smugglers", "min": 2 },
       "blocks": [
         {
-          "size": { "x": 2.377, "y": 1.769, "z": 0.656 },
-          "position": { "x": -66.427, "y": 0.885, "z": 3.65 },
+          "size": { "x": 0.8, "y": 1.769, "z": 0.4 },
+          "position": { "x": -65.55, "y": 0.885, "z": 3.65 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.2, "y": 1.769, "z": 0.8 },
+          "position": { "x": -66.05, "y": 0.885, "z": 3.65 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.5, "y": 1.769, "z": 0.6 },
+          "position": { "x": -66.9, "y": 0.885, "z": 3.65 },
           "material": "metal",
           "visible": false
         },
@@ -3486,6 +3570,35 @@
           "material": "metal"
         }
       ],
+      "decor": [
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 14.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 20.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 26.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 32.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 38.1 },
+          "ceiling": true
+        }
+      ],
       "neonTexts": [
         {
           "text": "JEST NAS {people}",
@@ -3499,6 +3612,18 @@
     {
       "when": { "strength": 100 },
       "blocks": [
+        {
+          "size": { "x": 3.8, "y": 2.2, "z": 3.1 },
+          "position": { "x": -36.7, "y": -3.7, "z": 31 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3.8, "y": 2.2, "z": 3.1 },
+          "position": { "x": -42.6, "y": -3.7, "z": 31 },
+          "material": "metal",
+          "visible": false
+        },
         {
           "size": { "x": 0.03, "y": 4, "z": 0.03 },
           "position": { "x": -52.102, "y": 5.4, "z": 22.384 },
@@ -3534,6 +3659,33 @@
       ],
       "decor": [
         {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 44.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 50.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 56.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_tent_b",
+          "position": { "x": -36.7, "y": -4.8, "z": 31 },
+          "yaw": -1.5708
+        },
+        {
+          "model": "dol_tent_a",
+          "position": { "x": -42.6, "y": -4.8, "z": 31 },
+          "yaw": 1.5708
+        },
+        {
           "model": "pr_drone",
           "position": { "x": -51.4, "y": 3.1, "z": 22 },
           "yaw": 0.5,
@@ -3558,7 +3710,106 @@
     },
     {
       "when": { "strength": 160 },
+      "blocks": [
+        {
+          "size": { "x": 3, "y": 1, "z": 0.9 },
+          "position": { "x": -57.6, "y": -4.3, "z": 16.4 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3, "y": 0.48, "z": 0.5 },
+          "position": { "x": -57.6, "y": -4.56, "z": 15.62 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3, "y": 0.48, "z": 0.5 },
+          "position": { "x": -57.6, "y": -4.56, "z": 17.18 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3, "y": 1, "z": 0.9 },
+          "position": { "x": -57.6, "y": -4.3, "z": 18.9 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3, "y": 0.48, "z": 0.5 },
+          "position": { "x": -57.6, "y": -4.56, "z": 18.12 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 3, "y": 0.48, "z": 0.5 },
+          "position": { "x": -57.6, "y": -4.56, "z": 19.68 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 1.111, "y": 0.55, "z": 2.092 },
+          "position": { "x": -28.8, "y": -4.525, "z": 26.27 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
       "decor": [
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 62.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 10.5 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 16.5 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 22.5 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 28.5 },
+          "ceiling": true
+        },
+        {
+          "model": "met_canteen_table",
+          "position": { "x": -57.6, "y": -4.8, "z": 16.4 }
+        },
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -57.6, "y": -4.8, "z": 15.62 }
+        },
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -57.6, "y": -4.8, "z": 17.18 }
+        },
+        {
+          "model": "met_canteen_table",
+          "position": { "x": -57.6, "y": -4.8, "z": 18.9 }
+        },
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -57.6, "y": -4.8, "z": 18.12 }
+        },
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -57.6, "y": -4.8, "z": 19.68 }
+        },
+        {
+          "model": "kz_clinic_bed",
+          "position": { "x": -28.8, "y": -4.8, "z": 26.25 }
+        },
         {
           "model": "kz_garland",
           "position": { "x": -47.2, "y": 2.6, "z": 28.6 },
@@ -3585,6 +3836,12 @@
       "when": { "strength": 230 },
       "blocks": [
         {
+          "size": { "x": 1.111, "y": 0.55, "z": 2.092 },
+          "position": { "x": -23.2, "y": -4.525, "z": 26.27 },
+          "material": "metal",
+          "visible": false
+        },
+        {
           "size": { "x": 0.03, "y": 3.8, "z": 0.03 },
           "position": { "x": -50.329, "y": 5.5, "z": 46.647 },
           "material": "metal"
@@ -3606,6 +3863,43 @@
         }
       ],
       "decor": [
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 34.5 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 40.5 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 46.5 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 52.5 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 58.5 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 15.1 },
+          "ceiling": true
+        },
+        {
+          "model": "kz_clinic_bed",
+          "position": { "x": -23.2, "y": -4.8, "z": 26.25 }
+        },
         {
           "model": "pr_drone",
           "position": { "x": -50.8, "y": 3.3, "z": 46 },
@@ -3652,6 +3946,12 @@
       "when": { "strength": 310 },
       "blocks": [
         {
+          "size": { "x": 1.9, "y": 0.62, "z": 0.8 },
+          "position": { "x": -23.2, "y": -4.49, "z": 36.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
           "size": { "x": 0.03, "y": 2.9, "z": 0.03 },
           "position": { "x": -47.984, "y": 5.95, "z": 52.559 },
           "material": "metal"
@@ -3663,6 +3963,49 @@
         }
       ],
       "decor": [
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 21.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 27.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 33.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 39.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 45.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 51.1 },
+          "ceiling": true
+        },
+        {
+          "model": "dol_bulbs",
+          "position": { "x": -47.2, "y": 1, "z": 57.1 },
+          "yaw": 3.1416,
+          "ceiling": true
+        },
+        {
+          "model": "met_field_cot",
+          "position": { "x": -23.2, "y": -4.8, "z": 36.3 }
+        },
         {
           "model": "kz_lantern_amber",
           "position": { "x": -52.8, "y": 4.4, "z": 24.6 }
@@ -3706,6 +4049,186 @@
           "size": { "w": 6.2, "h": 1.25 },
           "yaw": 3.1416,
           "color": "#ffae1a"
+        }
+      ]
+    },
+    {
+      "when": { "strengthBelow": 100 },
+      "blocks": [
+        {
+          "size": { "x": 0.5, "y": 0.51, "z": 0.3 },
+          "position": { "x": -34.95, "y": -4.545, "z": 31.75 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 2.2, "y": 0.51, "z": 0.6 },
+          "position": { "x": -35.7, "y": -4.545, "z": 32.2 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.3, "y": 0.51, "z": 0.5 },
+          "position": { "x": -43.85, "y": -4.545, "z": 29.25 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.6, "y": 0.51, "z": 2.2 },
+          "position": { "x": -43.4, "y": -4.545, "z": 30 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "dol_tent_roll",
+          "position": { "x": -35.7, "y": -4.8, "z": 32.2 },
+          "yaw": 0.2
+        },
+        {
+          "model": "dol_tent_roll",
+          "position": { "x": -43.4, "y": -4.8, "z": 30 },
+          "yaw": 1.7208
+        }
+      ],
+      "decals": [
+        {
+          "texture": "dol_spot_tent_a",
+          "position": { "x": -36.7, "y": -4.78, "z": 31 },
+          "size": { "w": 3.4, "h": 3.8 },
+          "yaw": -1.5708,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_tent_b",
+          "position": { "x": -42.6, "y": -4.78, "z": 31 },
+          "size": { "w": 3.4, "h": 3.8 },
+          "yaw": 1.5708,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_row",
+          "position": { "x": -47.2, "y": -4.755, "z": 45 },
+          "size": { "w": 5.2, "h": 1.62 },
+          "yaw": 3.1416,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_feet",
+          "position": { "x": -49.3, "y": -4.755, "z": 46.8 },
+          "size": { "w": 0.62, "h": 0.62 },
+          "yaw": 3.1416,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_feet",
+          "position": { "x": -47.2, "y": -4.755, "z": 46.8 },
+          "size": { "w": 0.62, "h": 0.62 },
+          "yaw": 3.1416,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_feet",
+          "position": { "x": -45.1, "y": -4.755, "z": 46.8 },
+          "size": { "w": 0.62, "h": 0.62 },
+          "yaw": 3.1416,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        }
+      ]
+    },
+    {
+      "when": { "strengthBelow": 160 },
+      "blocks": [
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 3 },
+          "position": { "x": -59.58, "y": -4.56, "z": 21.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 3 },
+          "position": { "x": -59.55, "y": -4.06, "z": 21.3 },
+          "material": "metal",
+          "visible": false
+        },
+        {
+          "size": { "x": 0.5, "y": 0.48, "z": 3 },
+          "position": { "x": -59.52, "y": -3.56, "z": 21.3 },
+          "material": "metal",
+          "visible": false
+        }
+      ],
+      "decor": [
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -59.58, "y": -4.8, "z": 21.3 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -59.55, "y": -4.3, "z": 21.3 },
+          "yaw": 1.5708
+        },
+        {
+          "model": "met_canteen_bench",
+          "position": { "x": -59.52, "y": -3.8, "z": 21.3 },
+          "yaw": 1.5708
+        }
+      ],
+      "decals": [
+        {
+          "texture": "dol_spot_table",
+          "position": { "x": -57.6, "y": -4.78, "z": 16.4 },
+          "size": { "w": 3.4, "h": 1.9 },
+          "yaw": 0,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_table",
+          "position": { "x": -57.6, "y": -4.78, "z": 18.9 },
+          "size": { "w": 3.4, "h": 1.9 },
+          "yaw": 0,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        },
+        {
+          "texture": "dol_spot_bed",
+          "position": { "x": -28.8, "y": -4.78, "z": 26.35 },
+          "size": { "w": 1.1, "h": 2.2 },
+          "yaw": 0,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
+        }
+      ]
+    },
+    {
+      "when": { "strengthBelow": 230 },
+      "decals": [
+        {
+          "texture": "dol_spot_bed",
+          "position": { "x": -23.2, "y": -4.78, "z": 26.35 },
+          "size": { "w": 1.1, "h": 2.2 },
+          "yaw": 0,
+          "surface": "floor",
+          "opacity": 0.85,
+          "lit": true
         }
       ]
     }

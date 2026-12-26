@@ -192,8 +192,8 @@ describe('wykończenia', () => {
     expect(enemy.health.dead).toBe(true);
     expect(f.system.readyIds()).toEqual([]);
     expect(f.addEnergy).toHaveBeenCalledExactlyOnceWith(20);
-    expect(f.heal).toHaveBeenCalledExactlyOnceWith(6);
-    expect(f.player.current).toBe(56);
+    expect(f.heal).toHaveBeenCalledExactlyOnceWith(3);
+    expect(f.player.current).toBe(53);
     expect(performed).toHaveBeenCalledExactlyOnceWith({
       attacker: f.owner,
       target: enemy.id,

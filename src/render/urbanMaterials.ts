@@ -476,6 +476,8 @@ const metroStationKinds = [
   'mtr_yellow',
   'mtr_black',
   'mtr_navy',
+  'dol_hall_paver',
+  'dol_night_paint',
   'mtr_steel',
   'mtr_rubber',
 ] as const;

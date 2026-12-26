@@ -30,6 +30,7 @@ const weapon = (overrides: Record<string, unknown> = {}) => ({
   kind: 'weapon' as const,
   definition: loadWeapon({
     ...blasterDefinition,
+    damage: 20,
     fireRateHz: 2,
     heatPerShot: 1,
     ...overrides,

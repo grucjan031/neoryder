@@ -79,7 +79,9 @@ test('trzy podstacje, zaciemnienie i powrót szybem do kryjówki', async ({
     120 +
       30 +
       rewards.rewards.dataVictory +
-      (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
+      Math.round(
+        (after.stats.kills - before.stats.kills) * rewards.rewards.dataPerKill,
+      ),
   );
   await page.locator('[data-mission-debrief] button').last().click();
   await expect(page.locator('[data-mission-debrief]')).toHaveCount(0);

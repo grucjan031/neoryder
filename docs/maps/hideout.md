@@ -122,18 +122,27 @@ Plan stacji (M) ma dziewięć nowych stref.
 (`src/world/hubMovement.ts`, wagi i progi w `src/data/hub/movement.json`). Kawałki nakładki `expansion.json` i wpisy tłumu mają warunek
 `strength` / `from`. Liczba świeci na tablicy „JEST NAS …” na wprost bramy, więc gracz widzi, że to jego robota.
 
-| Gracz (przykład)                 | Stan osobowy | Etap | Tłum w Dolnej | Co dochodzi                                                                  |
-| -------------------------------- | ------------ | ---- | ------------- | ---------------------------------------------------------------------------- |
-| poziom 1, początek               | 60           | 1    | 50            | pojedyncze osoby przy stołach, dwoje ćwiczących, puste prycze                |
-| poziom 10, kryjówka 3, 7–8 misji | ok. 160      | 3    | 97            | girlandy, dron zwiadowczy pod sklepieniem, pancerze na ścianie, kolejki      |
-| poziom 20, kryjówka 6, 16 misji  | ok. 276      | 4    | 170           | pełne stoły, szereg ćwiczących, kolejne zdobycze, wielkie sztandary sztabu   |
-| poziom 30, kryjówka 10, 20 misji | 384          | 5    | 218           | tłum na całej alei, neon „KAMIENNA STOI”, lampiony, wszystkie znaki na mapie |
+| Gracz (przykład)                 | Stan osobowy | Etap | Tłum w Dolnej | Co dochodzi                                                                    |
+| -------------------------------- | ------------ | ---- | ------------- | ------------------------------------------------------------------------------ |
+| poziom 1, początek               | 60           | 1    | 50            | dwa namioty i zwinięte płótna, miejsca wyrysowane na podłodze, pierwszy szereg |
+| poziom 10, kryjówka 3, 7–8 misji | ok. 160      | 3    | 97            | girlandy, dron zwiadowczy pod sklepieniem, pancerze na ścianie, kolejki        |
+| poziom 20, kryjówka 6, 16 misji  | ok. 276      | 4    | 170           | pełne stoły, szereg ćwiczących, kolejne zdobycze, wielkie sztandary sztabu     |
+| poziom 30, kryjówka 10, 20 misji | 384          | 5    | 218           | tłum na całej alei, neon „KAMIENNA STOI”, lampiony, wszystkie znaki na mapie   |
 
-Do tego dwanaście osób z imieniem (`LEADERS`), obecnych zawsze, i dziewięć śladów do obejrzenia (`TRACES`).
+Do tego dwanaście osób z imieniem (`LEADERS`), obecnych zawsze, i ślady do obejrzenia (`TRACES`).
+
+**Miejsca, które czekają.** Pusta podłoga na początku gry ma być obietnicą, a nie brakiem. Tam, gdzie później staną namioty, stoły, łóżka
+i drugi szereg, leżą napisy i obrysy farbą („tu stanie stół”). Rysuje je `DOLNA_WAITING` warunkiem `when.strengthBelow`: znikają dokładnie
+wtedy, gdy pojawia się właściwa rzecz. Etapy wyżej dokładają sznury żarówek pod sklepieniem (5, 8, 13, 19 i 26 sznurów).
 
 **Tłum.** Reszta to figury z `src/data/hub/crowd.json`: jeden szkielet wypalony do tekstury kości i instancje na karcie graficznej,
 każda z własnym strojem, odcieniem i fazą ruchu. Generator przerywa pracę, gdy ktoś stoi w meblu, trasa przechodzi przez człowieka
 albo dwie te same sylwetki są bliżej niż 3 m. Szczegóły: `docs/systems/hub.md` („Ruch i tłum”).
+
+**Mebel z wnęką** dostaje kilka pudełek po obrysie zamiast jednego (`_footprint.mjs`, wołane przez `furn`), więc przy narożniku stołu
+albo prasy nie ma niewidzialnej ściany. Sklepienie, schody, namioty, prasa i makieta mają dokładną siatkę dla pocisków
+(`hubPrecise` w `bakeDecorShapes.mjs`): w `collisionAudit` strzałów zatrzymanych w powietrzu jest 1225 zamiast 9154, a najdalszy
+staje 0,5 m od powierzchni zamiast 1,4 m.
 
 **Kolizje.** Sklepienie ma schodkowe bryły dla ciała (`vaultColliders`), bo z barierki tarasu da się podwójnym skokiem dosięgnąć
 wezgłowia. Sonda gracza z `--advanced`: zero upadków, wyjść poza obrys i pułapek.
@@ -142,21 +151,31 @@ wezgłowia. Sonda gracza z `--advanced`: zero upadków, wyjść poza obrys i pu�
 `buildM15.mjs` pomija wszystko, co leży w Dolnej, i stawia płyty w bramie, oknach i na schodach kurierów (`dolnaPlates`).
 
 **Światło.** Układ ma 95 świateł z limitem 100 w schemacie; pula rysuje 8 naraz, a światła Dolnej liczą się tylko dla oka w Dolnej
-albo przy oknach Kuźni (`visibleFrom`). Resztę robi emisja neonów, map i tablic oraz plamy światła na ścianach.
+albo przy oknach Kuźni (`visibleFrom`). Resztę robi emisja neonów, map i tablic oraz plamy światła na ścianach. Sklepienie jest granatowe i matowe (`dol_night_paint`), a sznury
+żarówek robią z niego niebo. Światła sal wiszą nisko, żeby nie wypalały plam na stropie. Każda strefa ma swoją barwę: bursztyn przy
+ludziach, błękit przy składzie, fiolet przy placu ćwiczeń, biel na osi. Ściany do 1,72 m mają zieloną lamperię, wyżej cztery murale.
 
-**Płynność** (25 XII, build produkcyjny, 1920×1080, jakość wysoka bez auto-rozdzielczości, RTX 4070, bez vsync, spokojny komputer;
-średnie FPS przed i po, cztery sekundy na punkt). Pierwsza para to nowy zapis, druga to koniec gry z tłumem 218 osób.
+**Płynność** (26 XII, build produkcyjny, 1920×1080, jakość wysoka bez auto-rozdzielczości, RTX 4070, bez vsync; średnie FPS
+przed i po zadaniu K). Na komputerze pracowały równolegle inne zadania, więc liczby bezwzględne są zaniżone: porównywać tylko pary.
+Nowy zapis to jedna runda, obciążenia procesora w niej nie zapisano. Koniec gry (poziom 30, 384 osoby) to runda przy obciążeniu 38–63%.
+Bez wpływu obciążenia zostają wywołania rysowania.
 
-| Punkt              | Nowy zapis: przed / po | Koniec gry: przed / po |
-| ------------------ | ---------------------- | ---------------------- |
-| start w Kuźni      | 86 / 87                | 75 / 75                |
-| brama hali         | 88 / 90                | 88 / 82                |
-| peron 1 na zachód  | 76 / 75                | 65 / 65                |
-| antresola          | 74 / 74                | 65 / 63                |
-| Kuźnia na południe | 129 / 80               | 92 / 71                |
+| Punkt              | Nowy zapis: FPS | Koniec gry: FPS | Wywołania, koniec gry |
+| ------------------ | --------------- | --------------- | --------------------- |
+| start w Kuźni      | 60 → 90         | 40 → 63 (\*)    | 1789 → 1655           |
+| Kuźnia na południe | 76 → 105        | 45 → 48         | 1884 → 1412           |
+| brama hali         | 79 → 91         | —               | 1478 → 1345           |
+| peron 1 na zachód  | 66 → 71         | 44 → 48         | 2431 → 2221           |
+| antresola          | 68 → 78         | —               | 2489 → 2312           |
+| Dolna: brama       | 89 → 85         | —               | 1208 → 1077           |
+| Dolna: taras       | 92 → 90         | —               | 1267 → 1093           |
+| Dolna: aleja       | 103 → 113       | —               | 1093 → 701            |
+| Dolna: obóz        | 84 → 114        | 51 → 81         | 1353 → 682            |
+| Dolna: tył sztabu  | —               | 36 → 71         | 2160 → 1116           |
+| Dolna: szpital     | —               | 71 → 82         | 805 → 257             |
 
-Nowe sale na końcu gry: brama 89, taras 93, aleja 102, obóz 79, sztab z widokiem na całą halę 71, szpital 120, drukarnia 118,
-zbrojownia 123. Kuźnia patrząca na południe płaci za widok na Dolną przez bramę i okna.
+(\*) Pomiar „przed” trafił na większe obciążenie; w rundzie o zbliżonym obciążeniu start na końcu gry miał 33 → 33. Kreska: brak pary
+zmierzonej w porównywalnych warunkach. Najcięższe miejsca to nadal start, peron 1 i antresola na końcu gry.
 
 ## Historia: projekt z XI 2026
 

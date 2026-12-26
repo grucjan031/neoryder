@@ -1,0 +1,55 @@
+{
+  "skills": {
+    "average": {
+      "reactionS": 0.3,
+      "decideS": 0.18,
+      "turnDegS": 420,
+      "aimErrorDeg": 1.7,
+      "aimDriftS": 0.35,
+      "settleS": 0.3,
+      "headChance": 0.18,
+      "parryChance": 0.35,
+      "parryErrorS": 0.09,
+      "blockChance": 0.4,
+      "dodgeChance": 0.45,
+      "zoneChance": 0.65,
+      "rearNoticeS": 0.35,
+      "coverHp": 0.35,
+      "coverChance": 0.45,
+      "waitContactS": 3,
+      "strafeFlipS": 1.1,
+      "spellDelayS": 1.1,
+      "heatStop": 0.97,
+      "healHp": 0.45,
+      "leadSkill": 0.6
+    },
+    "good": {
+      "reactionS": 0.2,
+      "decideS": 0.1,
+      "turnDegS": 720,
+      "aimErrorDeg": 0.9,
+      "aimDriftS": 0.25,
+      "settleS": 0.16,
+      "headChance": 0.4,
+      "parryChance": 0.75,
+      "parryErrorS": 0.045,
+      "blockChance": 0.75,
+      "dodgeChance": 0.8,
+      "zoneChance": 0.92,
+      "rearNoticeS": 0.12,
+      "coverHp": 0.45,
+      "coverChance": 0.8,
+      "waitContactS": 1.5,
+      "strafeFlipS": 0.8,
+      "spellDelayS": 0.45,
+      "heatStop": 0.85,
+      "healHp": 0.6,
+      "leadSkill": 0.9
+    }
+  },
+  "styles": {
+    "resonance": { "nearM": 6, "farM": 11, "held": "gun" },
+    "gunner": { "nearM": 8, "farM": 15, "held": "gun" },
+    "blade": { "nearM": 0, "farM": 1.7, "held": "blade" }
+  }
+}

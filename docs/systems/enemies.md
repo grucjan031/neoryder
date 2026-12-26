@@ -58,6 +58,37 @@ Poziom liczy czysta funkcja `enemyLevel` (`src/enemies/enemyLevel.ts`): `1 + Poz
 
 Boss, wrogowie skradania (własna `Perception`) i tropiciele (`tracker: true`) zawsze dostają prawdziwy cel. Liczby: `tuning.enemies.hunt`. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, schowaj się za kontenerem i obserwuj, jak wrogowie idą tam, gdzie zniknąłeś, i rozchodzą się wokół.
 
+## Postoje: dlaczego wróg nie dochodził i co to usuwa
+
+Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych niż 6 s na 3318 walk, a 20 runów stanęło na wrogu, który nie miał jak dojść do gracza. Przyczyny i poprawki:
+
+| Przyczyna                                                                                                                                                                                            | Poprawka                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Drony, Haker i kule roju latały na stałej wysokości nad spawnem i nie znały trasy, więc wisiały za ścianą albo piętro wyżej.                                                                         | `Drone.route`: po `flierRoute.lostS` bez widoku gracza dron leci punktami tej samej nawigacji co piesi. Wysokość liczy od podłogi pod sobą (`groundM`), a zaklinowany na półce próbuje kolejnych pułapów `liftsM`. Komórkę pod dronem wybiera `RouteGraph.below`: musi leżeć w tym samym obszarze co cel, więc dach szafy się nie liczy. |
+| Strzelec dostawał od `HuntTracker` pozycję zgadywaną i próbował do niej celować albo obok niej krążyć.                                                                                               | `getTarget().guessed`: przy pozycji zgadywanej wróg tylko maszeruje trasą.                                                                                                                                                                                                                                                               |
+| Sanitariusz i wsparcie szły prosto do sojusznika lub gracza, przez ściany.                                                                                                                           | Bez wolnej linii idą trasą (`moveGoal`).                                                                                                                                                                                                                                                                                                 |
+| Gdy `steer` nie znał trasy, zwracał pozycję wroga, czyli rozkaz „stój”.                                                                                                                              | Bez trasy wróg idzie wprost do celu.                                                                                                                                                                                                                                                                                                     |
+| Kule roju pojawiały się w ścianie, gdy punkt na pierścieniu gniazda był zasłonięty.                                                                                                                  | Taka kula startuje ze środka gniazda.                                                                                                                                                                                                                                                                                                    |
+| Wieżyczka jezdna traciła całą prędkość na każdej spoinie klocków podłogi i dalej pełzła.                                                                                                             | Poślizg musi trwać `wheels.slipS` (0,08 s), zanim zetnie prędkość.                                                                                                                                                                                                                                                                       |
+| Do gracza w ciasnym kącie poza siatką nawigacji, na stole albo skrzyni trasa nie miała końca, więc wrogowie wręcz szli i szli, zamiast bić. Takie miejsce dawało nietykalność.                       | `Assaulter.atHand`: cel w zasięgu ciosu, z wolną linią i najwyżej `reachUpM` ponad zasięgiem pionowym, kończy marsz. Piętro wyżej dalej jest bezpieczne.                                                                                                                                                                                 |
+| Truciciel, Sanitariusz i wsparcie cofały się od gracza bliższego niż ich zasięg, nawet gdy stał za ścianą. Trasa ciągnęła je do przodu, cofanie do tyłu, a drżący wróg zatykał przejście całej fali. | Cofanie tylko przed graczem, którego widać (`medic.ts`, `support.ts`).                                                                                                                                                                                                                                                                   |
+| Strzelec na trasie odbijał się krokiem w bok od narożników mebli.                                                                                                                                    | Na węzłach trasy idzie prosto; próba ściany działa tylko poza trasą.                                                                                                                                                                                                                                                                     |
+| W pokojach z niskim stropem (mieszkania run21) wysokość zawisu sięgała ponad sufit. Drony krążyły po dachu, nie dało się ich zabić i fala nie miała końca.                                           | `Drone.findCeiling`: zawis zatrzymuje się pod stropem, także po przestawieniu i na trasie.                                                                                                                                                                                                                                               |
+| Trasa wchodziła na schody z boku, na próg 0,4 m. Pieszy sobie radził, a wieżyczka na kołach podjeżdżała tam bez końca (run28: 44 s na dolnym pokładzie).                                             | Krawędź siatki z progiem wyższym od koła znika, jeśli istnieje łagodny objazd (`arena.navWheelStepM`, `navSteepDetour`). Gdy próg jest jedyną drogą, podwozie po nieudanym podejściu powoli się na niego wspina (`wheels.climbS`). Zjazd z progu do 0,5 m jest zawsze dozwolony.                                                         |
+| Strzelec na schodach szukał miejsca do wychylenia na wysokości swoich stóp, czyli w powietrzu nad niższymi stopniami. Zbiegał na dół i zaczynał od nowa (run10).                                     | Punkt taktyczny musi mieć podłogę najwyżej 0,5 m niżej (`coverGroundProbeM`).                                                                                                                                                                                                                                                            |
+| Dron jest szerszy niż człowiek i w wąskiej komórce przy regale nie docierał do jej środka, więc nie dostawał następnego węzła.                                                                       | `EnemyBatch`: latający bliżej niż `arena.flierPassM` od środka własnej komórki leci do kolejnej.                                                                                                                                                                                                                                         |
+| Ostatni wróg szedł przez całą mapę krokiem walki.                                                                                                                                                    | Dobieg `enemies.hurry`: dalej niż 18 m od gracza prędkość ×1,4 (wieżyczki: `hurryScale` 2,4 i 2,6 w danych), zwykły krok od 13 m. Modyfikator `Stats` o źródle `hurry`.                                                                                                                                                                  |
+
+`StrandedWatch` (`src/enemies/stranded.ts`) to siatka bezpieczeństwa pokoi runu. Wróg z trasą do gracza, który przez 9 s nie oddalił się w poziomie o 0,8 m, nie atakuje i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu. Nigdy nie znika ani nie pojawia się w kadrze. Bossowie i stacjonarne wieżyczki są wyłączone.
+
+## Uczciwość ataków
+
+- **Wypad wręcz** (`lunge` w danych wroga: `rangeM`, `speedMS`, `approachScale`, `trackDegS`, `lockS`). Wróg zaczyna zapowiedź z `rangeM`, w jej trakcie podchodzi i obraca się za graczem, a na `lockS` przed ciosem zamraża kierunek i doskakuje. Wcześniej stał przez całą zapowiedź, więc idący gracz (7 m/s) zawsze był poza zasięgiem i wrogowie wręcz nie zadawali prawie nic. Wypad wymaga wolnej linii i różnicy wysokości do `lunge.levelM`. Na szarżę gracza wróg odpowiada wcześniej: zasięg rośnie o drogę z `anticipateS`, najwyżej o `anticipateM`. Doskok w bok, blok i parowanie działają jak przy zwykłym ciosie.
+- **Wyprzedzenie strzału** (`lead` w `difficulty.json`, `tactics.leadPoint`): Strzelec i dron celują częściowo tam, gdzie gracz będzie. Pociski są wolne i widoczne, więc zmiana kierunku wystarcza. `leadMaxS` ogranicza przewidywanie. Wrogowie z `aimLockS` strzelają dokładnie w zapowiedziany punkt.
+- **Ataki spoza kadru** (`enemies.rear`): spoza stożka ±55° od kierunku patrzenia atakuje naraz najwyżej jeden wróg. Pozostali podchodzą i czekają, nie blokując kolejki tokenów wrogom przed graczem.
+- **Znaczniki ataków** (`vfx.threatRadiusM` 40, `threatMaxIndicators` 6): każda zapowiedź i każde celowanie spoza ±40° ma znacznik kierunku na HUD, także od snajpera i moździerza z daleka.
+- **Śmierć w środku kroku**: wróg zabity przez własny cios (parowanie, odbicie) kończy krok bez ruszania usuniętych brył. Wcześniej boss zabity w ten sposób zawieszał fizykę i cały run.
+
 ## Łowca (`hunter`)
 
 Szybki tropiciel wręcz (dane `src/data/enemies/hunter.json`, archetyp `assaulter`, osobny model `enemy_hunter` w skali `modelScale` 0,92: smukły, bez grzebienia, antenka-tracker, pazury na przedramionach, peleryna): mało zdrowia, krótka zapowiedź ciosu, zawsze próbuje zajść z flanki (`flankChance: 1`) i nie gubi tropu przy polowaniu (`tracker: true`). W pulach Kurogane i Bulwaru od warstwy 2. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, w konsoli `spawn hunter`.
@@ -898,7 +929,7 @@ Skale z danych zostają (Łowca 0,92, Dyrektor 1,2, Dowódca 1,07, Szef ochrony 
 ## Wzorzec — strażnik symulacji (boss1)
 
 Boss runu na mapie `boss1` („Wnętrze symulacji”). Test: `?scene=room-test&room=boss1&debug=1`.
-Dane: `src/data/enemies/paragon.json` — 1100 HP, rig Egzekutora w skali 1,5,
+Dane: `src/data/enemies/paragon.json` — 1600 HP, rig Egzekutora w skali 1,5,
 `counterOnReflect` jak u Dyrektora Orbis. Wygląd (`src/render/paragonView.ts`, strojenie
 `render.paragon`): ciemne szkło z czerwoną krawędzią Fresnela, siatką konstrukcyjną i pasem
 skanu, aureola i 14 orbitujących odłamków. Przy zapowiedzi odłamki przyspieszają i zbliżają
@@ -920,7 +951,7 @@ szyk monolitów oraz puszcza falę skanu, `enemy_telegraph` rozjaśnia podłogę
 Boss runu na mapie `boss2` („Złomowisko Kurogane Arms”). Test:
 `?scene=room-test&room=boss2&debug=1`, potem `god`, `boss respawn`, `boss pattern <rodzaj>`
 (`fan`, `slam`, `summon`, `swarm`, `malfunction`), `boss phase 2|3`.
-Dane: `src/data/enemies/scrapMech.json` — 1300 HP, 1,5 m/s, obrót 55°/s, ciało 4,4 m
+Dane: `src/data/enemies/scrapMech.json` — 1900 HP, 1,5 m/s, obrót 55°/s, ciało 4,4 m
 (kapsuła r = 0,95 m). Własny widok zamiast GLB (`boss.view: "scrapMech"`,
 `src/render/scrapMechView.ts`, strojenie `render.scrapMech`): bryła z prymitywów z teksturą
 `mech_armor`, barwy Kurogane (grafit, ochra, bursztynowe oko i pasy świetlne, reflektor na głowie z addytywnym snopem omiatającym teren, płyty bioder,
@@ -959,7 +990,7 @@ Sługi (`bossMinion: true` — poza falami areny i bramką TTK):
 
 ## GOLIAT — mutant z laboratorium (boss3)
 
-Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1450 HP, 7,6 m/s, trzy fazy).
+Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1900 HP, 7,6 m/s, trzy fazy).
 Widok: `src/render/mutantView.ts`, pozy w czystej funkcji `mutantPose`, strojenie `render.mutant`,
 model `enemy_goliat.glb` z `tools/models/goliat.py`.
 
@@ -1063,7 +1094,7 @@ Chimera występuje w puli sektora Kurogane i w czwartej fali areny. W scenie `?s
 
 ## Dr Agata Lind
 
-Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 5000 HP.
+Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3150 HP.
 
 | Wzorzec      | Działanie i kontra                                                                                                                                                                                                                                                                                                                                       |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1214,7 +1245,7 @@ Bloki Szturmowca: `throw` (`throwFields` = `grenadeFields` + `windupS`, `cooldow
 
 ## INFERNEX — ognisty wirus (boss4)
 
-Boss runu na mapie `boss4`. Dane: `src/data/enemies/infernex.json` (1500 HP, 5,6 m/s, trzy fazy: 100/66/33%).
+Boss runu na mapie `boss4`. Dane: `src/data/enemies/infernex.json` (2100 HP, 5,6 m/s, trzy fazy: 100/66/33%).
 Bryła bakteriofaga (`src/render/infernexView.ts`, pozy w `infernexPose.ts`): kapsyd z płyt wokół płonącego rdzenia
 z okiem, kurczliwy trzon z zębatych pierścieni, płyta podstawy z igłą i sześć nóg z IK, które stawiają kroki trójkami.
 Główny motyw: **każde trafienie podpala** (status `burning`).

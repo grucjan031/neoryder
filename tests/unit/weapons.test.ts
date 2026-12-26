@@ -287,23 +287,23 @@ describe('blaster heat and timing', () => {
     blaster.step(0, input);
     expect(blaster.shots).toBe(0);
     blaster.step(SIM_DT, input);
-    expect(blaster.heat.current).toBe(14);
+    expect(blaster.heat.current).toBe(9);
     expect(fired).toHaveBeenCalledExactlyOnceWith({
       owner: 1,
       weapon: 'blaster',
     });
     expect(heat).toHaveBeenLastCalledWith({
       id: 1,
-      current: 14,
+      current: 9,
       max: 100,
       overheated: false,
     });
     for (let i = 0; i < 15; i++)
       blaster.step(SIM_DT, { ...input, triggerHeld: false });
-    expect(blaster.heat.current).toBeCloseTo(14);
+    expect(blaster.heat.current).toBeCloseTo(9);
     for (let i = 0; i < 6; i++)
       blaster.step(SIM_DT, { ...input, triggerHeld: false });
-    expect(blaster.heat.current).toBeCloseTo(9.5);
+    expect(blaster.heat.current).toBeCloseTo(4.5);
     heat.mockClear();
     for (let i = 0; i < 60; i++)
       blaster.step(SIM_DT, { ...input, triggerHeld: false });
@@ -324,7 +324,7 @@ describe('blaster heat and timing', () => {
   it('reaching capacity locks shots for overheatLockS while heat cools, then permits firing', () => {
     const { blaster, input, settings, bus } = weapon(
       'heat',
-      new Stats({ heatCapacity: 28, coolingRate: 45 }),
+      new Stats({ heatCapacity: 18, coolingRate: 45 }),
     );
     const heat = vi.fn();
     bus.on('heat_changed', heat);
@@ -332,7 +332,7 @@ describe('blaster heat and timing', () => {
     for (let i = 0; i < 10; i++) blaster.step(SIM_DT, input);
     expect(blaster.shots).toBe(2);
     expect(blaster.overheated).toBe(true);
-    expect(blaster.heat.current).toBe(28);
+    expect(blaster.heat.current).toBe(18);
     for (let i = 1; i < settings.weapons.overheatLockS / SIM_DT; i++)
       blaster.step(SIM_DT, input);
     expect(blaster.shots).toBe(2);

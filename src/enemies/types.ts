@@ -253,6 +253,8 @@ export interface Enemy {
   /** false, gdy `moveGoal` jest węzłem pośrednim trasy (bez hamowania i zatrzymania). */
   moveGoalFinal?: boolean;
   routeToPlayer?: boolean;
+  /** Podłoga, nad którą wisi latający: od niej nawigacja liczy jego trasę. Brak = stopy w `current.position`. */
+  readonly groundM?: number;
   setCarry?(carry: EnemyCarry | null): void;
   readonly id: EntityId;
   readonly definition: EnemyDefinition;
@@ -313,6 +315,8 @@ export interface EnemyDependencies {
     position: Vec3;
     yaw?: number;
     height?: number;
+    /** Oddział stracił gracza: `position` to przypuszczenie, więc nie ma w co celować ani uderzać. */
+    guessed?: boolean;
   } | null;
   /**
    * Cel konkretnego wroga (drużyna gracza: gracz albo sojusznik). Gdy podane, `EnemyManager`
@@ -323,6 +327,7 @@ export interface EnemyDependencies {
     position: Vec3;
     yaw?: number;
     height?: number;
+    velocity?: Vec3;
   } | null;
   getNeighbors?(): readonly Enemy[];
   getLocalNeighbors?(): readonly Enemy[];

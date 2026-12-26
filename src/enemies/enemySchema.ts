@@ -597,6 +597,18 @@ export const leapFields = z.object({
   landRecoverS: nonnegative,
   cooldownS: nonnegative,
 });
+/**
+ * Wypad zwykłego ciosu: zapowiedź zaczyna się już z `rangeM`, w jej trakcie wróg podchodzi krokiem
+ * (`approachScale` × prędkość) i skręca za celem do `lockS` przed ciosem, a w wymachu skraca dystans
+ * z prędkością `speedMS`. Po zablokowaniu kierunku krok w bok, zryw albo parowanie zawsze wystarcza.
+ */
+export const lungeFields = z.object({
+  rangeM: positive,
+  speedMS: positive,
+  approachScale: nonnegative,
+  trackDegS: nonnegative,
+  lockS: nonnegative,
+});
 /** Szarża: zapowiedź z linią na ziemi, bieg w linii prostej bez skręcania, ogłuszenie na ścianie. */
 export const chargeFields = z.object({
   minRangeM: positive,
@@ -1137,6 +1149,8 @@ export const enemySchema = z
     model: z.string().min(1).optional(),
     maxHealth: positive,
     moveSpeed: positive,
+    /** Dobieg z daleka: mnożnik prędkości; brak = `tuning.enemies.hurry.scale`. */
+    hurryScale: z.number().min(1).optional(),
     turnRateDegS: positive,
     attackRange: positive,
     telegraphS: positive,
@@ -1178,6 +1192,7 @@ export const enemySchema = z
     beam: beamFields.optional(),
     explode: explodeFields.optional(),
     leap: leapFields.optional(),
+    lunge: lungeFields.optional(),
     charge: chargeFields.optional(),
     /** B-Z17: ukrycie (kamuflaż, teleport za plecy, kopie-hologramy). */
     cloak: cloakFields.optional(),
@@ -1410,6 +1425,17 @@ export const enemySchema = z
         code: 'custom',
         path: ['flankDistanceM'],
         message: 'Promień krążenia musi być większy niż zasięg ataku.',
+      });
+    if (
+      definition.lunge &&
+      (definition.lunge.rangeM <= definition.attackRange ||
+        !['assaulter', 'executor', 'shielder'].includes(definition.kind))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lunge'],
+        message:
+          'Wypad dotyczy wrogów wręcz i musi sięgać dalej niż zwykły cios.',
       });
     if (
       definition.kind === 'chimera' &&
