@@ -5,6 +5,7 @@
  */
 import { ColliderDesc, Ray, World } from '@dimforge/rapier3d-compat';
 import type { ColliderDesc as Desc } from '@dimforge/rapier3d-compat';
+import { separateSeams } from '../../src/world/blockSeams';
 import { quatFromEuler } from '../../src/world/propPhysics';
 import { orientedBox } from '../../src/world/mapAuditGeometry';
 import type { RoomDefinition } from '../../src/world/roomSchema';
@@ -97,7 +98,9 @@ export function auditCoplanar(
       d.position,
       quatFromEuler({ x: 0, y: d.yaw ?? 0, z: 0 }),
     );
-  for (const [i, b] of room.blocks.entries()) {
+  const seams = separateSeams(room.blocks);
+  for (const [i, solid] of room.blocks.entries()) {
+    const b = { ...solid, ...seams.get(i) };
     if (b.visible === false) continue;
     const rotation = quatFromEuler(b.rotation);
     const name = `blocks[${i}] ${b.model ?? b.material ?? 'bryła'}`;

@@ -1,3 +1,4 @@
+import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
 import { MovingPieces, movingObstacles } from '../world/movingPieces';
 import {
@@ -1626,11 +1627,12 @@ export class RoomScene implements Scene {
         matrices: Matrix4[];
       }
     >();
+    const seams = separateSeams(this.layout.blocks);
     await Promise.all(
-      this.layout.blocks.map(async (block) => {
+      this.layout.blocks.map(async (block, index) => {
         const {
-          size,
-          position,
+          size: solidSize,
+          position: solidPosition,
           model,
           material: blockMaterial,
           rotation,
@@ -1642,8 +1644,8 @@ export class RoomScene implements Scene {
         } = block;
         if (
           this.props?.claim({
-            size,
-            position,
+            size: solidSize,
+            position: solidPosition,
             ...(rotation ? { rotation } : {}),
             ...(model ? { model } : {}),
             ...(destructible !== undefined ? { destructible } : {}),
@@ -1660,14 +1662,15 @@ export class RoomScene implements Scene {
         this.world.createCollider(
           blockCollider(
             this.rapier.ColliderDesc,
-            size,
-            position,
+            solidSize,
+            solidPosition,
             quaternion,
             false,
             bodyOnly.has(block),
           ),
         );
         if (visible === false) return;
+        const { size, position } = seams.get(index) ?? block;
         if (
           instance &&
           this.staticWorld &&

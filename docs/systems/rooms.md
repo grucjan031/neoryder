@@ -298,6 +298,10 @@ Punkt w powietrzu, poza podestem albo w bloku jest odrzucany. Osiągalność tak
 
 `glass_clear` (`mat_glass_clear`) to przezroczyste szkło (`opacity` w `arenaMaterials.json`, `depthWrite: false`, poświata Fresnela) dostępne jako `block.material` i w modelach glTF; kolizja bloku z takim materiałem jest pełna. Wnętrza galerii (run2) używają `mall_stone_floor`, `mall_terrazzo_inlay` i `mall_acoustic_ceiling` oraz profilu pogody `mallAfterHours`.
 
+### Lica na wspólnej płaszczyźnie
+
+Gdy bryły z różnych materiałów mają nakładające się lica w jednej płaszczyźnie, `separateSeams` (`src/world/blockSeams.ts`) wysuwa mniejsze lico o 2 mm, zanim powstanie siatka. Bez tego powierzchnia migocze przy ruchu kamery. Kolizja zostaje z danych mapy. Bryły obrócone, ukryte i z modelem są pominięte; sprawdza je `tools/maps/coplanarAudit.mjs`.
+
 ## Audyt danych i oględziny
 
 `node tools/levels/mapAudit.mjs` podaje liczbę znalezisk dla każdej mapy. Po podaniu id wypisuje ścieżki JSON i współrzędne. Opcja `--json` zwraca pełne wyniki, a `--report` odświeża tabele i listy w raporcie. Test jednostkowy sprawdza osobny limit błędów dla każdej mapy w `tests/unit/mapAudit.baseline.json`. Po usunięciu błędów należy obniżyć odpowiedni limit.
