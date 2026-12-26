@@ -1,7 +1,7 @@
 {
   "tabs": {
-    "label": "Zbrojownia",
-    "stash": "Ekwipunek",
+    "label": "Ekwipunek",
+    "stash": "Przedmioty",
     "merge": "Łączenie"
   },
   "rarities": ["Pospolity", "Rzadki", "Epicki", "Legendarny", "Mityczny"],

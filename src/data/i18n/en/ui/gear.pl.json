@@ -1,7 +1,7 @@
 {
   "tabs": {
-    "label": "Armory",
-    "stash": "Gear",
+    "label": "Gear",
+    "stash": "Items",
     "merge": "Merging"
   },
   "rarities": ["Common", "Rare", "Epic", "Legendary", "Mythic"],

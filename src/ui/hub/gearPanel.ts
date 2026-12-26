@@ -41,7 +41,7 @@ const MERGE_RARITIES = [1, 2, 3, 4] as const;
 const nameOf = (item: GearItem): string => gearDefinition(item.defId).name;
 const rarityName = (rarity: GearRarity): string => text.rarities[rarity - 1]!;
 
-/** Zbrojownia: zakładanie ekwipunku, porównanie, rozbiórka i łączenie. */
+/** Panel „Ekwipunek”: zakładanie przedmiotów, porównanie, rozbiórka i łączenie. */
 export const createGearPanel: HubPanelFactory = (ctx) => {
   const { manager } = ctx;
   const root = el('div', 'gear');

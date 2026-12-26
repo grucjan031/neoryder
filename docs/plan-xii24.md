@@ -131,7 +131,6 @@ Otwarte:
 - `map:qa` ostrzega o pustych połaciach podłogi w run9 i run14 oraz o starszych drobiazgach w run20, run24, run25 i boss6; błędów nie ma.
 - Obrazki z ComfyUI (37) podmienić na wersje Codexa po resecie jego limitu; najpierw `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
 - Misje wyglądają ubożej od map runu (gładkie ściany, mało detalu), najwyraźniej M04, M08 i M10.
-- Stacja nazywa się „EKWIPUNEK”, jej panel „Zbrojownia”, a w Kamiennej Dolnej jest osobna sala „ZBROJOWNIA”: ujednolicić (propozycja: panel „Ekwipunek”).
 - `runRewards.json`: karty +120 XP i +180 XP mogą stanąć obok siebie, jedna jest wtedy zawsze gorsza.
 - Teksty: „spell” i „moc” używane zamiennie; „Testy map”, narzędzia debug w pauzie i „Nieznana scena” tylko po polsku.
 - Do oceny ręczną grą: rozjazd ścieżek (Strzelec), Rezonans na poziomach 20–30, dźwięki.

@@ -2248,7 +2248,7 @@ interface HubScreens {  // wstrzykiwane do HubScene (opcja `screens`)
 }
 // HtmlHubScreens(parent, { panels?: Partial<Record<HubStationId, HubPanelFactory>>, host?: { manager, save, navigate } })
 // montuje panel (src/ui/hub/hubPanel.ts) stacji z rejestru; HubScene opcje: metaStore?, panels?, metaBar?.
-// Stacja `equipment` (Zbrojownia) otwiera panel ekwipunku (createGearPanel). Nowa stacja dodaje
+// Stacja `equipment` otwiera panel „Ekwipunek” (createGearPanel). Nowa stacja dodaje
 // `HubPanelFactory` pod swoim id w DEFAULT_PANELS (src/scenes/hub.ts); bez fabryki widać opis z meta.pl.json.
 // HubLayout.playerSpawnYawDeg?: kierunek patrzenia na starcie (0 = −Z, −90 = +X).
 // Pasek meta: createMetaBar(manager, bus) w src/ui/hub/metaBar.ts. Tablica misji: createMissionsPanel w src/ui/hub/missionsPanel.ts.

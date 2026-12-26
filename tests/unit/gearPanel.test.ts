@@ -52,7 +52,7 @@ function setup(
   return { manager, panel, save, $, all, press, tab, status };
 }
 
-describe('Zbrojownia', () => {
+describe('panel ekwipunku', () => {
   it('pusty schowek mówi, skąd biorą się przedmioty', () => {
     const { $, all } = setup();
     expect($('.gear__blank').textContent).toBe(text.stashEmpty);

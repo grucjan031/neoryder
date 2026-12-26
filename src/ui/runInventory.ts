@@ -77,7 +77,7 @@ export interface InventoryEntry {
   tags?: string[];
   /** Moc: id do ikony i jej poziom. */
   power?: { id: string; level: number };
-  /** Założony przedmiot ze Zbrojowni: dane ikony i poziom. */
+  /** Założony przedmiot z ekwipunku: dane ikony i poziom. */
   gear?: { slot: GearSlot; set: string; rarity: GearRarity };
 }
 
