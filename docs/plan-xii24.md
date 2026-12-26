@@ -100,22 +100,22 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 ## Stan
 
-| Zadanie                 | Stan                                                                                                                                                                 |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower`             |
-| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                             |
-| C wydajność             | zrobione, scalone: średnia klatka z 40 map 5,5 → 3,4 ms, brak kompilacji shaderów w walce, auto-rozdzielczość; tabela w `docs/wydajnosc-profil-2026-12.md`           |
-| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`                    |
-| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                             |
-| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                                    |
-| F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                            |
-| J rozbudowa kryjówki    | zrobione, scalone: Kamienna Dolna, hala z obozem, sztabem, szpitalem, drukarnią i zbrojownią; stan 60–384 osób zależny od postępu; ocena 8,7, do 9 w etapie 4        |
-| G run32                 | zrobione, scalone: fabryka chipów „Krzem” z działającą linią; do puli dopiero w etapie 4                                                                             |
-| I balans                | w toku, gałąź `balans`, worktree `neoryder-run30`                                                                                                                    |
-| H run33                 | zrobione, scalone: Muzeum Dobrej Pamięci; do puli dopiero w etapie 4                                                                                                 |
-| K kryjówka 9/10         | zrobione na gałęzi `kryjowka-9`, czeka na scalenie: cel E, ustępujący przechodnie, zapełnione podłogi, światło, wycinanie wnętrz, kolizje po obrysie, panel Seweryna |
-| L poprawki z uwag       | w toku, gałąź `poprawki-xii25`, worktree `neoryder-run29` (mapy, misje, perki, efekty)                                                                               |
-| etap 4                  | czeka: pula run1–run33, pełne testy z e2e, przegląd całości                                                                                                          |
+| Zadanie                 | Stan                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower`      |
+| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                      |
+| C wydajność             | zrobione, scalone: średnia klatka z 40 map 5,5 → 3,4 ms, brak kompilacji shaderów w walce, auto-rozdzielczość; tabela w `docs/wydajnosc-profil-2026-12.md`    |
+| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`             |
+| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                      |
+| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                             |
+| F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                     |
+| J rozbudowa kryjówki    | zrobione, scalone: Kamienna Dolna, hala z obozem, sztabem, szpitalem, drukarnią i zbrojownią; stan 60–384 osób zależny od postępu; ocena 8,7, do 9 w etapie 4 |
+| G run32                 | zrobione, scalone: fabryka chipów „Krzem” z działającą linią; do puli dopiero w etapie 4                                                                      |
+| I balans                | zrobione, scalone: runy wyraźnie trudniejsze (tabele w `docs/systems/combatBalance.md`); w poprawce bramka F2 dla startowego Rezonansu przeciw opancerzonym   |
+| H run33                 | zrobione, scalone: Muzeum Dobrej Pamięci; do puli dopiero w etapie 4                                                                                          |
+| K kryjówka 9/10         | zrobione, scalone (`20bbcd5d`): cel E, ustępujący przechodnie, zapełnione podłogi, światło, wycinanie wnętrz, kolizje po obrysie, panel Seweryna              |
+| L poprawki z uwag       | w toku, gałąź `poprawki-xii25`, worktree `neoryder-run29` (mapy, misje, perki, efekty)                                                                        |
+| etap 4                  | pula run1–run33 w obu sektorach zrobiona (elita bez run12/13/15/21; bot przeszedł 24 z 27 runów na run31–33); czeka: pełne testy z e2e, przegląd całości      |
 
 ## Uwagi do etapu I i 4
 
