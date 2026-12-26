@@ -27,6 +27,8 @@ import {
   loadMetaManagerStrict,
   saveMetaManager,
 } from '../progression/metaSave';
+import missionStatus from '../data/ui/missionStatus.pl.json';
+import { StartBlockedError } from '../core/startBlocked';
 import { createIndexedDbSaveStore, loadSettings } from '../core/save';
 import type { RunEnded, SaveStore } from '../core/save';
 import { localChallengeDate } from '../core/challengeDate';
@@ -440,7 +442,7 @@ export class RunScene implements Scene {
           this.meta.state.campaign.completed.includes(id),
         )
       )
-        throw new Error('Misja jest zablokowana.');
+        throw new StartBlockedError(missionStatus.missionLocked);
       const loadout = params.get('loadout') ?? 'classic';
       const seed = params.get('seed') ?? String(ctx.rng.getState());
       const arenaId = modeId

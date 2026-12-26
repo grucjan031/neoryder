@@ -195,7 +195,7 @@ it('LevelRuntime nie uruchamia fal obrony strefą; startuje je dopiero próg tra
 
 it('misja wymaga ukończonej M02, a bramy mają kolizję do czasu spotkania i celu', async () => {
   await expect(setup(createMemorySaveStore())).rejects.toThrow(
-    'Misja jest zablokowana.',
+    'Ta misja jest jeszcze zablokowana',
   );
   const { scene, commands, three } = await setup();
   commands.execute('god');

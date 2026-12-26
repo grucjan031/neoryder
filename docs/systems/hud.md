@@ -621,6 +621,12 @@ gradient pod spodem. Pasek przy napisie ładowania sygnalizuje pracę.
 `prefers-reduced-motion` wyłącza animację zmiany i paska; `fx=lite` wyłącza
 obrazy, porady i pasek splashu.
 
+Gdy scena nie wstanie, zamiast niej jest ekran `src/ui/startError.ts` nad płótnem gry: powód
+i dwa wyjścia (kryjówka, menu główne), z fokusem na pierwszym. Powód zrozumiały dla gracza
+(misja zablokowana, brak punktu kontrolnego, „Na czas” przed ukończeniem misji) scena zgłasza
+przez `StartBlockedError` (`src/core/startBlocked.ts`); każdy inny błąd daje ogólną radę, a jego
+treść zostaje w konsoli.
+
 `pickSplash(maxAct = 1, all = getSplashes(), random = Math.random)` wybiera
 jednostajnie losowo spośród wszystkich odblokowanych splashartów (`entry.act <= maxAct`),
 bez powtórzenia ostatnio wybranego obrazu, gdy pula ma co najmniej 2 obrazy
