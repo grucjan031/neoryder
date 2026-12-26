@@ -116,6 +116,7 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | K kryjówka 9/10         | zrobione, scalone (`20bbcd5d`): cel E, ustępujący przechodnie, zapełnione podłogi, światło, wycinanie wnętrz, kolizje po obrysie, panel Seweryna              |
 | L poprawki z uwag       | w toku, gałąź `poprawki-xii25`, worktree `neoryder-run29` (mapy, misje, perki, efekty)                                                                        |
 | etap 4                  | pula run1–run33 w obu sektorach zrobiona (elita bez run12/13/15/21; bot przeszedł 24 z 27 runów na run31–33); czeka: pełne testy z e2e, przegląd całości      |
+| M przegląd całości      | w toku, gałąź `odbior`, worktree `neoryder-run28`: przejście całej gry od menu do bossa, pełne e2e, poprawki                                                  |
 
 ## Uwagi do etapu I i 4
 
