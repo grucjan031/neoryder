@@ -1,0 +1,410 @@
+{
+  "Melee_Idle_Loop": {
+    "durationS": 4.8,
+    "loop": true
+  },
+  "Rifle_Idle_Loop": {
+    "durationS": 4.8,
+    "loop": true
+  },
+  "Pistols_Ready_Loop": {
+    "durationS": 2.6,
+    "loop": true
+  },
+  "Pistols_Aim_Loop": {
+    "durationS": 2.0,
+    "loop": true
+  },
+  "Pistols_Raise": {
+    "durationS": 0.32,
+    "loop": false
+  },
+  "Pistols_Fire": {
+    "durationS": 0.28,
+    "loop": false
+  },
+  "Melee_Ready_Loop": {
+    "durationS": 2.2,
+    "loop": true
+  },
+  "Melee_SlashR": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Melee_SlashL": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Melee_Overhead": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Melee_Rising": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Twin_Cross": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Twin_Open": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Hammer_Idle_Loop": {
+    "durationS": 5.0,
+    "loop": true
+  },
+  "Hammer_Alert": {
+    "durationS": 0.6,
+    "loop": false
+  },
+  "Hammer_Ready_Loop": {
+    "durationS": 2.8,
+    "loop": true
+  },
+  "Hammer_Slam": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Hammer_Sweep": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Shield_Ready_Loop": {
+    "durationS": 2.4,
+    "loop": true
+  },
+  "Shield_Bash": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Shield_Strike": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
+  "Rifle_Ready_Loop": {
+    "durationS": 2.4,
+    "loop": true
+  },
+  "Rifle_Aim_Loop": {
+    "durationS": 2.0,
+    "loop": true
+  },
+  "Rifle_Raise": {
+    "durationS": 0.4,
+    "loop": false
+  },
+  "Rifle_Fire": {
+    "durationS": 0.26,
+    "loop": false
+  },
+  "Rifle_Reload": {
+    "durationS": 1.3,
+    "loop": false
+  },
+  "Stagger_B": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Stagger_F": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Stagger_L": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Stagger_R": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Rifle_Stagger_B": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Rifle_Stagger_F": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Rifle_Stagger_L": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Rifle_Stagger_R": {
+    "durationS": 0.62,
+    "loop": false
+  },
+  "Rifle_Run_Loop": {
+    "durationS": 0.9333,
+    "loop": true
+  },
+  "Rifle_Alert": {
+    "durationS": 0.6,
+    "loop": false
+  },
+  "Rifle_Shaken_Loop": {
+    "durationS": 1.2,
+    "loop": true
+  },
+  "Melee_Alert": {
+    "durationS": 0.6,
+    "loop": false
+  },
+  "Melee_Taunt": {
+    "durationS": 1.2,
+    "loop": false
+  },
+  "Melee_Shaken_Loop": {
+    "durationS": 1.2,
+    "loop": true
+  },
+  "Leap": {
+    "durationS": 1.6,
+    "loop": false,
+    "windup": 0.2812,
+    "impact": 0.625
+  },
+  "Charge_Windup": {
+    "durationS": 0.7,
+    "loop": false
+  },
+  "Charge_Run_Loop": {
+    "durationS": 0.48,
+    "loop": true
+  },
+  "Charge_End": {
+    "durationS": 0.8,
+    "loop": false
+  },
+  "Throw_Crate": {
+    "durationS": 1.9,
+    "loop": false,
+    "windup": 0.5263,
+    "impact": 0.5895
+  },
+  "Pull_Chain": {
+    "durationS": 1.66,
+    "loop": false,
+    "windup": 0.4217,
+    "impact": 0.494
+  },
+  "Fuse": {
+    "durationS": 0.6,
+    "loop": false
+  },
+  "Support_Ready_Loop": {
+    "durationS": 2.8,
+    "loop": true
+  },
+  "Support_Call": {
+    "durationS": 1.8,
+    "loop": false,
+    "windup": 0.5556,
+    "impact": 0.7222
+  },
+  "Support_Channel_Loop": {
+    "durationS": 0.9,
+    "loop": true
+  },
+  "Support_Throw": {
+    "durationS": 2.07,
+    "loop": false,
+    "windup": 0.5556,
+    "impact": 0.7101
+  },
+  "Support_Build_Loop": {
+    "durationS": 2.28,
+    "loop": true
+  },
+  "Launcher_Fire": {
+    "durationS": 0.46,
+    "loop": false
+  },
+  "Launcher_Reload": {
+    "durationS": 2.4,
+    "loop": false
+  },
+  "Rifle_Fan": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.5082,
+    "impact": 0.5902
+  },
+  "Rifle_Laser": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4836,
+    "impact": 0.5574
+  },
+  "Rifle_Cover_Loop": {
+    "durationS": 2.4,
+    "loop": true
+  },
+  "Death_B": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Death_F": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Death_Drop": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Death_L": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Death_R": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Knockdown": {
+    "durationS": 1.1,
+    "loop": false
+  },
+  "Rifle_Knockdown": {
+    "durationS": 1.1,
+    "loop": false
+  },
+  "Rifle_Death_B": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Rifle_Death_F": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Rifle_Death_Drop": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Rifle_Death_L": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Rifle_Death_R": {
+    "durationS": 0.56,
+    "loop": false
+  },
+  "Boss_Ready_Loop": {
+    "durationS": 3.2,
+    "loop": true
+  },
+  "Paragon_Ready_Loop": {
+    "durationS": 3.2,
+    "loop": true
+  },
+  "Paragon_Fan": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.5706,
+    "impact": 0.6
+  },
+  "Paragon_Slam": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Boss_Slam": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Boss_Fan": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.5647,
+    "impact": 0.6
+  },
+  "Boss_Laser": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Boss_Hack": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Boss_Summon": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Boss_Shield": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Cast_Ready_Loop": {
+    "durationS": 2.8,
+    "loop": true
+  },
+  "Cast_Push": {
+    "durationS": 1.5,
+    "loop": false,
+    "windup": 0.6133,
+    "impact": 0.6667
+  },
+  "Cast_Barrier": {
+    "durationS": 0.65,
+    "loop": false
+  },
+  "Cast_Barrier_Loop": {
+    "durationS": 2.4,
+    "loop": true
+  },
+  "Cast_Grab": {
+    "durationS": 1.86,
+    "loop": false,
+    "windup": 0.6022,
+    "impact": 0.6774
+  },
+  "Cast_Summon": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Rifle_Order": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  },
+  "Rifle_Hack": {
+    "durationS": 1.7,
+    "loop": false,
+    "windup": 0.6,
+    "impact": 0.6471
+  }
+}
