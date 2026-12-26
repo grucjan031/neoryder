@@ -68,6 +68,7 @@ import {
 import type { ResidentFace } from './hubResidents';
 import { HubMusician } from './hubMusician';
 import { HubTypist } from './hubTypist';
+import { clusterGeometry, crowdGun } from './hubCrowdBody';
 import { HubRifle, hubRifleMaterials, loadHubRifle } from './hubRifle';
 import type { HubRifleMaterials, HubRifleModel } from './hubRifle';
 
@@ -240,6 +241,10 @@ interface NpcView {
   animDt: number;
   animFrames: number;
   visible: boolean;
+  /** Nowa poza od ostatniego przejścia macierzy sceny. */
+  posed: boolean;
+  /** Macierze całej postaci od nowa, bez względu na widoczność. */
+  refresh: () => void;
   /** Wierzchnia warstwa stroju w odcieniu NPC z poświatą krawędzi w akcencie. */
   material: MeshToonMaterial;
   accent: MeshBasicMaterial;
@@ -252,7 +257,7 @@ interface NpcView {
   tucked?: Object3D[];
   face?: ResidentFace;
   /** Strój z gęstszą siatką z bliska (łaty trzymają się tkaniny). */
-  garments: { mesh: SkinnedMesh; near: BufferGeometry; far: BufferGeometry }[];
+  garments: { mesh: Mesh; near: BufferGeometry; far: BufferGeometry }[];
   detailed?: boolean;
   /** Na dystans: jedna scalona siatka stroju zamiast osobnych części. */
   farBody?: { mesh: SkinnedMesh; parts: Mesh[] };
@@ -264,6 +269,8 @@ interface NpcView {
   /** Wygładzone pochylenie głowy do gracza (rad, dodatnie = w górę). */
   pitch: number;
   skins: SkinnedMesh[];
+  /** Świecące drobiazgi stroju, które z daleka mają mniej niż piksel. */
+  glints: Mesh[];
   marker: Mesh;
   /** Materiały na wyłączność NPC (geometrie i materiały wspólne są w HubNpcs). */
   owned: Material[];
@@ -334,6 +341,7 @@ export class HubNpcs {
   private readonly shared = new Map<string, MeshToonMaterial>();
   private farMaterial?: MeshToonMaterial;
   private readonly rifles = new Map<string, HubRifleModel | null>();
+  private readonly lowRifles = new Map<string, BufferGeometry>();
   private rifleMaterials?: HubRifleMaterials;
   private disposed = false;
   private readonly position = { x: 0, y: 0, z: 0 };
@@ -402,6 +410,8 @@ export class HubNpcs {
         pitch: 0,
         garments: [],
         visible: true,
+        posed: true,
+        refresh: () => root.updateMatrixWorld(true),
         animFrames:
           index % Math.max(1, Math.round(tuning.hub.npcAnimFarFrames)),
         material: this.material(
@@ -411,6 +421,7 @@ export class HubNpcs {
         ),
         accent: this.accentMaterial(def.accent),
         skins: [],
+        glints: [],
         owned: [],
       });
     });
@@ -708,7 +719,24 @@ export class HubNpcs {
           t,
           physique?.arms,
         );
+        const far = this.lowRifle(view.def.rifle!, rifle.geometry);
+        view.root.traverse((node) => {
+          if (node instanceof Mesh && node.geometry === rifle.geometry)
+            view.garments.push({ mesh: node, near: rifle.geometry, far });
+        });
       }
+      view.root.traverse((node) => {
+        if (
+          !(node instanceof Mesh) ||
+          node === view.marker ||
+          !(node.material instanceof MeshBasicMaterial)
+        )
+          return;
+        const geometry = node.geometry as BufferGeometry;
+        if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+        if (geometry.boundingSphere!.radius < t.npcGlintSizeM / 2)
+          view.glints.push(node);
+      });
       const mixer = new AnimationMixer(instance);
       for (const clip of moves) {
         const action = mixer.clipAction(clip);
@@ -724,6 +752,15 @@ export class HubNpcs {
     }
   }
 
+  private lowRifle(name: string, source: BufferGeometry): BufferGeometry {
+    let low = this.lowRifles.get(name);
+    if (!low) {
+      low = clusterGeometry(crowdGun(source, 0), this.tuning.hub.npcRifleCellM);
+      this.lowRifles.set(name, low);
+    }
+    return low;
+  }
+
   /** Jedna siatka na model broni, wspólna dla straży. */
   private async loadRifles(): Promise<void> {
     const names = new Set(this.views.flatMap(({ def }) => def.rifle ?? []));
@@ -736,15 +773,41 @@ export class HubNpcs {
 
   /**
    * Postać poza kadrem nie przelicza macierzy kości, a widoczna robi to raz na klatkę: kolejne
-   * przebiegi obrazu (obrys, poświata) dostają te same kości.
+   * przebiegi obrazu (obrys, poświata) dostają te same kości. Daleka postać, która w tej klatce ani nie
+   * dostała nowej pozy, ani się nie przesunęła, też zostaje bez liczenia.
    */
   private sleepOffscreen(view: NpcView, skeleton: Skeleton): void {
     const { root } = view;
     let moved = true;
-    root.updateMatrixWorld = (force) => {
-      if (view.mixer && !view.visible && !force) return;
+    const { position, quaternion } = root;
+    const place = [NaN, 0, 0, 0, 0];
+    view.refresh = () => {
       moved = true;
-      Object3D.prototype.updateMatrixWorld.call(root, force);
+      Object3D.prototype.updateMatrixWorld.call(root, true);
+    };
+    // Three.js woła dzieci z `force` co klatkę (węzły nad postacią liczą się od nowa), więc o pominięciu
+    // decyduje stan postaci, nie ta flaga.
+    root.updateMatrixWorld = () => {
+      if (view.mixer) {
+        if (!view.visible) return;
+        if (
+          !view.posed &&
+          !view.detailed &&
+          place[0] === position.x &&
+          place[1] === position.y &&
+          place[2] === position.z &&
+          place[3] === quaternion.y &&
+          place[4] === quaternion.w
+        )
+          return;
+      }
+      view.posed = false;
+      place[0] = position.x;
+      place[1] = position.y;
+      place[2] = position.z;
+      place[3] = quaternion.y;
+      place[4] = quaternion.w;
+      view.refresh();
     };
     skeleton.update = () => {
       if (!moved) return;
@@ -1099,14 +1162,22 @@ export class HubNpcs {
 
   /** Pełna twarz i detale stroju tylko z bliska; margines zapobiega migotaniu na granicy. */
   private setDetail(view: NpcView, distance: number): void {
-    if (!view.face) return;
     const t = this.tuning.hub;
+    const [first] = view.glints;
+    if (first) {
+      const shown =
+        distance <= t.npcGlintM + (first.visible ? t.npcDetailMarginM : 0);
+      if (shown !== first.visible)
+        for (const glint of view.glints) glint.visible = shown;
+    }
+    if (!view.face) return;
     const limit = view.detailed
       ? t.npcDetailM + t.npcDetailMarginM
       : t.npcDetailM;
     const detailed = distance <= limit;
     if (detailed === view.detailed) return;
     view.detailed = detailed;
+    view.root.userData.noMirror = !detailed;
     showDetail(view.face, detailed);
     for (const { mesh, near, far } of view.garments)
       mesh.geometry = detailed ? near : far;
@@ -1157,10 +1228,11 @@ export class HubNpcs {
     view.mixer!.update(dt);
     view.animDt = 0;
     view.animFrames = 0;
+    view.posed = true;
     const headYaw =
       state.previousHeadYaw +
       (state.look.headYaw - state.previousHeadYaw) * alpha;
-    view.root.updateMatrixWorld(true);
+    view.refresh();
     if (view.def.asleep && !state.awake) {
       this.nod(view);
       for (const skin of view.skins) skin.skeleton.update();
@@ -1185,7 +1257,7 @@ export class HubNpcs {
     if (view.def.lying) {
       for (const { bone, rest } of view.legs ?? []) bone.quaternion.copy(rest);
       for (const bone of view.tucked ?? []) bone.scale.setScalar(TUCKED_SCALE);
-      view.root.updateMatrixWorld(true);
+      view.refresh();
       facing.set(0, 1, 0).transformDirection(view.root.matrixWorld);
       turnBone(head, facing, (phase < 0.5 ? -1 : 1) * t.npcSleepTurnRad);
       return;
@@ -1270,6 +1342,8 @@ export class HubNpcs {
     this.farMaterial?.dispose();
     for (const model of this.rifles.values()) model?.geometry.dispose();
     this.rifles.clear();
+    for (const geometry of this.lowRifles.values()) geometry.dispose();
+    this.lowRifles.clear();
     if (this.rifleMaterials)
       for (const material of Object.values({ ...this.rifleMaterials }))
         material.dispose();

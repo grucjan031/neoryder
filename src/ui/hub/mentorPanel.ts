@@ -422,7 +422,6 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
       el('p', 'mentor__summary', powerDefinitions.get(tile.id)!.summary ?? ''),
       renderSlots(tile),
     );
-    hero.append(art, info);
     const levels = el('div', 'mentor__levels');
     levels.append(
       ...spellLevels(manager, tile.id).map((card) => renderLevel(tile, card)),
@@ -446,7 +445,10 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
       again.dataset.action = 'retry';
       foot.append(again);
     }
-    detail.replaceChildren(hero, levels, foot);
+    // Kwestia stoi przy obrazku spella, więc poziomy dochodzą do dołu ekranu.
+    info.append(foot);
+    hero.append(art, info);
+    detail.replaceChildren(hero, levels);
   }
 
   function refresh(): void {
@@ -502,7 +504,13 @@ export const createMentorPanel: HubPanelFactory = (ctx) => {
       detail.querySelector<HTMLElement>('[data-key]')?.focus();
       return;
     }
-    const target = tiles[at + step];
+    // Ostatni kafel zajmuje cały wiersz: w dół trafia się na niego z każdej kolumny.
+    const last = tiles.length - 1;
+    const target =
+      tiles[at + step] ??
+      (step === columns && tiles[at]!.offsetTop < tiles[last]!.offsetTop
+        ? tiles[last]
+        : undefined);
     if (!target) return;
     event.preventDefault();
     event.stopPropagation();

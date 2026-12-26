@@ -1,8 +1,8 @@
 import type { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
 
-/** Dźwięki dużej hali: gwar głosów, musztra, maszyna drukarska i kowalstwo przy składzie. */
-export const STATION_SOUNDS = ['murmur', 'drill', 'press', 'hammer'] as const;
+/** Dźwięki dużej hali: gwar głosów, maszyna drukarska i kowalstwo przy składzie. */
+export const STATION_SOUNDS = ['murmur', 'press', 'hammer'] as const;
 export type StationSound = (typeof STATION_SOUNDS)[number];
 export const isStationSound = (kind: string): kind is StationSound =>
   (STATION_SOUNDS as readonly string[]).includes(kind);
@@ -62,33 +62,6 @@ function* murmur(
       at += rng.float(s.pauseMinS, s.pauseMaxS);
     }
   }
-}
-
-/** Szereg uderza stopami równo; pierwszy krok z pary jest mocniejszy. */
-function* drill(
-  data: Float32Array,
-  rate: number,
-  s: Rules,
-  rng: Rng,
-): Generator<void> {
-  const beats = Math.round(data.length / rate / s.drillBeatS / 2) * 2;
-  const beatS = data.length / rate / beats;
-  for (let beat = 0; beat < beats; beat++)
-    for (let man = 0; man < s.drillFeet; man++) {
-      const level = (beat % 2 ? s.drillWeak : 1) * rng.float(s.softest, 1);
-      const hz = s.drillHz * rng.float(1 - s.pitchDrift, 1 + s.pitchDrift);
-      yield* tone(
-        data,
-        rate,
-        beat * beatS + rng.float(0, s.drillSpreadS),
-        s.drillStepS,
-        (age) =>
-          level *
-          Math.exp(-age / s.drillDecayS) *
-          (Math.sin(2 * Math.PI * hz * age) +
-            (rng.next() * 2 - 1) * s.drillScuff),
-      );
-    }
 }
 
 /** Maszyna rotacyjna: dwa stuki na obrót i szelest papieru między nimi. */
@@ -158,7 +131,7 @@ function* hammer(
   }
 }
 
-const RENDER = { murmur, drill, press, hammer };
+const RENDER = { murmur, press, hammer };
 
 /** Pogłos sklepienia: odbicia liczone kołowo, więc ogon ostatniej sylaby słychać na początku pętli. */
 function* vault(data: Float32Array, rate: number, s: Rules): Generator<void> {

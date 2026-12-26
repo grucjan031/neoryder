@@ -16,6 +16,7 @@ from map_kit import (
 from metro_kamienna import stairs
 
 LINING, PAPER, TARP, OLIVE = "mat_mtr_tunnel_lining", "mat_vlt_paper", "mat_cave_tarp", "mat_brk_olive"
+NAVY, OCHRE = "mat_dol_night_paint", "mat_run9_tile_ochre"
 PATCH, PLATE, SAND, BRASS = "mat_kz_patch_plate", "mat_junk_rust_plate", "mat_brk_sand", "mat_vlt_brass"
 
 SPAN, RISE = 13.0, 7.9
@@ -30,7 +31,16 @@ def arch(r, name, z0, z1, a0, a1, out, inn, mat, steps):
 @model(9000, (.3, -.35, 1))
 def dol_vault(r):
     """Sześć metrów sklepienia: pierścienie tubingów, żebro nośne z oprawami, rury i korytka wzdłuż hali."""
-    arch(r, "shell", -3, 3, 0, 180, .3, -.12, LINING, 36)
+    # Pasy przy wezgłowiach zostają betonowe, środek to granatowe „niebo” z bursztynową obwódką.
+    for a0, a1, mat, n in ((0, 38, LINING, 8), (38, 142, NAVY, 22), (142, 180, LINING, 8)):
+        arch(r, "shell", -3, 3, a0, a1, .3, -.12, mat, n)
+    for a in (38, 142):
+        arch(r, "band", -3, 3, a-.55, a+.55, 0, -.09, OCHRE, 1)
+    # Świetlna listwa nad murem prowadzi wzrok od schodów do mapy.
+    for a in (6.5, 173.5):
+        x, y = (SPAN-.3)*cos(radians(a)), (RISE-.3)*sin(radians(a))
+        box(r, "ledge", x, y-.12, 0, .3, .07, 6, METAL)
+        box(r, "neon", x, y-.03, 0, .07, .07, 5.6, VIOLET)
     for i in range(4):
         z = -3+i*1.5
         arch(r, "ring", z+.0, z+.14, 0, 180, .1, .06, CONCRETE, 30)
@@ -62,6 +72,38 @@ def dol_vault(r):
             box(r, "lip", x+d*.3, y+.06, 0, .03, .16, 6, METAL)
         for i, m in enumerate((RUBBER, PLASTIC, RUBBER, HIVIS)):
             rod(r, "cable", (x-.2+i*.13, y+.08, -3), (x-.2+i*.13, y+.08, 3), .05, m, 5)
+
+
+@model(1500, (.3, -.35, 1))
+def dol_bulbs(r):
+    """Sznur dwunastu żarówek pod sklepieniem (jedna na osobę): cztery zwisy między hakami, środek łuku = x 0."""
+    rng = random.Random(12)
+    hooks = [-9.2, -4.7, 0, 4.7, 9.2]
+    at = lambda x: RISE*(1-(x/SPAN)**2)**.5-.3
+    for a, b in zip(hooks, hooks[1:]):
+        ya, yb = at(a), at(b)
+        line = lambda t: (a+(b-a)*t, ya+(yb-ya)*t-1.7*t*(1-t), 0)
+        wire(r, [line(i/8) for i in range(9)], .016, RUBBER, 4)
+        for i in range(3):
+            x, y, _ = line((i+.5)/3+rng.uniform(-.04, .04))
+            drum(r, "cap", x, 0, y-.1, y, .045, DARK, 6)
+            lamp = WHITE if rng.random() < .3 else AMBER
+            drum(r, "bulb", x, 0, y-.2, y-.1, .1, lamp, 8, .055)
+            drum(r, "bulb", x, 0, y-.29, y-.2, .045, lamp, 8, .1)
+    for x in hooks:
+        drum(r, "hook", x, 0, at(x)-.04, at(x)+.2, .03, TRIM, 5)
+
+
+@model(1200, (.5, .4, 1))
+def dol_tent_roll(r):
+    """Zwinięty namiot: rulon płótna w pasach, maszty i worek śledzi. Czeka na lokatorów."""
+    rod(r, "roll", (-1.05, .24, 0), (1.05, .24, 0), .24, OLIVE, 14)
+    rod(r, "core", (-1.09, .24, 0), (1.09, .24, 0), .13, TARP, 10)
+    for x in (-.62, .62):
+        rod(r, "strap", (x-.035, .24, 0), (x+.035, .24, 0), .255, WOOD, 14)
+    for i, z in enumerate((.34, .42, .5)):
+        rod(r, "pole", (-1.15+i*.05, .04, z), (1.2-i*.04, .04, z), .035, WOOD, 6)
+    soft(r, (.75, .15, -.42), (.42, .3, .3), SAND)
 
 
 @model(7000, (.5, .4, -1))
@@ -204,7 +246,7 @@ def dol_ram(r):
             wire(r, [(s*.85+.22*cos(a)*u, 1.45+.22*sin(a)*u, .42+.09*(1-u*u)) for u in (-1, -.5, 0, .5, 1)], .012, TRIM, 5)
 
 
-def tent(r, cloth, seed, lamp):
+def tent(r, cloth, seed, lamp, patch):
     """Namiot dwuspadowy 3,0 x 2,4 x 3,8 m, wejście od +Z z odrzuconą połą."""
     rng = random.Random(seed)
     w, h, d, eave = 1.5, 2.35, 1.9, 1.15
@@ -221,6 +263,29 @@ def tent(r, cloth, seed, lamp):
             row.append((s*(w+.12), .02, z+rng.uniform(-.03, .03)))
             rows.append(row)
         sheet(r, rows, s, cloth)
+    # Szwy, łaty i okienko na połaciach: płótno przeszło niejedną przeprowadzkę.
+    def on(s, t, z, lift=.014):
+        i = (z+d)/(2*d)*n
+        return (s*(w*t+lift*.6), h-(h-eave)*t-.1*sin(pi*t)*(1-.6*abs(cos(pi*(i/n*2))))+lift, z)
+
+    def sewn(name, s, t0, t1, z0, z1, mat, lift):
+        for j in range(3):
+            a, b = t0+(t1-t0)*j/3, t0+(t1-t0)*(j+1)/3
+            q = [on(s, a, z0, lift), on(s, b, z0, lift), on(s, b, z1, lift), on(s, a, z1, lift)]
+            quad(r, q[::-1] if s > 0 else q, mat, .02)
+    for s in SIDES:
+        for z in (-1.16, 0, 1.16):
+            sewn("seam", s, .02, .98, z-.022, z+.022, WOOD, .012)
+        sewn("hem", s, .93, .99, -d+.02, d-.02, WOOD, .014)
+        for t, z, u, v, mat in patch[s > 0]:
+            sewn("patch", s, t, t+u, z, z+v, mat, .02)
+    # Tył: znak Iskry malowany z ręki i sznurowana klapa.
+    bolt = [(.12, 1.72), (-.3, 1.08), (-.04, 1.08), (-.16, .56), (.3, 1.26), (.05, 1.26)]
+    prism(r, "mark", [(-x, y) for x, y in bolt][::-1], "z", -d-.03, -d-.005, "mat_run9_tile_ochre")
+    for i in range(5):
+        y = .25+i*.16
+        for q in SIDES:
+            beam(r, "lace", (.78, y, -d-.02), (1.0, y+q*.05, -d-.02), .02, .02, WOOD)
     # Szczyt tylny i boki wejścia.
     prism(r, "gable", [(-w-.1, 0), (-w, eave), (0, h), (w, eave), (w+.1, 0)], "z", -d-.01, -d+.02, cloth)
     prism(r, "flap", [(-w-.1, 0), (-w, eave), (-.45, h-.62), (-.75, 0)], "z", d-.02, d+.02, cloth)
@@ -279,12 +344,12 @@ def quad(r, pts, mat, th):
 
 @model(4000, (.5, .3, 1))
 def dol_tent_a(r):
-    tent(r, OLIVE, 3, AMBER)
+    tent(r, OLIVE, 3, AMBER, (((.22, -.9, .34, .62, SAND), (.62, .5, .2, .4, FABRIC)), ((.3, .28, .3, .6, FABRIC), (.55, -1.6, .26, .34, SAND))))
 
 
 @model(4000, (.5, .3, 1))
 def dol_tent_b(r):
-    tent(r, TARP, 8, WHITE)
+    tent(r, TARP, 8, WHITE, (((.4, .3, .36, .7, OLIVE), (.12, -1.55, .22, .36, SAND)), ((.18, -.95, .4, .5, OLIVE), (.6, .75, .24, .44, FABRIC))))
 
 
 @model(12000, (.5, .3, 1))

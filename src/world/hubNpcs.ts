@@ -2,6 +2,14 @@ import { z } from 'zod';
 import type { Vec3 } from '../core/math';
 import { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
+import {
+  easeShift,
+  freshPassing,
+  keepOff,
+  mustHalt,
+  passAside,
+} from './hubGiveWay';
+import type { FreeFloor, Passing, Shift } from './hubGiveWay';
 import type { HubNpcDef, NpcRoute, NpcAnimation } from './hubSchema';
 import type { HubFocusBox } from './hubStations';
 
@@ -441,6 +449,11 @@ export class NpcRuntime {
   controlled = false;
   /** Obudzony przez gracza (zlecenie): otwiera oczy, ale zostaje na swoim miejscu. */
   awake = false;
+  /** Pyta scenę o wolną podłogę; bez tego mieszkaniec na trasie staje przed graczem, zamiast go obejść. */
+  freeFloor: FreeFloor<string> | null = null;
+  /** Odsunięcie od trasy przy mijaniu gracza (`position` już je zawiera). */
+  private readonly shift: Shift = { x: 0, z: 0 };
+  private readonly passing: Passing = freshPassing();
   /** Wymuszona poza animacji w czasie sterowania (null = bazowa). */
   pose: NpcAnimation | null = null;
   private readonly idleRng: Rng;
@@ -474,22 +487,26 @@ export class NpcRuntime {
     this.previousBodyYaw = this.look.bodyYaw;
     this.previousHeadYaw = this.look.headYaw;
     const t = this.tuning;
+    if (this.controlled || this.faceBase) this.shift.x = this.shift.z = 0;
     if (this.controlled) {
       this.look.bodyYaw = this.route.yaw;
       this.look.headYaw = 0;
     } else if (this.def.route && this.faceBase) {
       this.returnToStart(dt);
     } else if (this.def.route) {
-      stepNpcRoute(this.route, this.def.route, dt, {
-        player,
-        playerOnLevel,
-        talking,
-        tuning: t,
-        contactRadiusM:
-          playerRadiusM === undefined
-            ? undefined
-            : npcRadius(this.def) + playerRadiusM,
-      });
+      if (this.freeFloor && !talking && dt > 0)
+        this.walkAround(dt, player, playerOnLevel, this.freeFloor);
+      else
+        stepNpcRoute(this.route, this.def.route, dt, {
+          player,
+          playerOnLevel,
+          talking,
+          tuning: t,
+          contactRadiusM:
+            playerRadiusM === undefined
+              ? undefined
+              : npcRadius(this.def) + playerRadiusM,
+        });
       if (!talking) this.lookOnRoute(dt, player, playerOnLevel);
     }
     if (!this.controlled && (!this.def.route || (talking && !this.faceBase))) {
@@ -519,6 +536,112 @@ export class NpcRuntime {
     this.focus.position.x = this.position.x;
     this.focus.position.z = this.position.z;
   }
+  /** Krok po trasie z obejściem gracza: staje tylko wtedy, gdy obok nie ma miejsca. */
+  private walkAround(
+    dt: number,
+    player: Vec3,
+    playerOnLevel: boolean,
+    free: FreeFloor<string>,
+  ): void {
+    const { route, shift, passing, tuning: t } = this;
+    const { position } = route;
+    const { points, speedMS = t.npcWalkSpeedMS } = this.def.route!;
+    const [fromX, fromZ] = [shift.x, shift.z];
+    const beforeM = Math.hypot(position.x - player.x, position.z - player.z);
+    const room = (from: Vec3, x: number, z: number, reach: number): number =>
+      free(this.def.id, from, x, z, reach);
+    position.x -= shift.x;
+    position.z -= shift.z;
+    const next =
+      points[
+        (route.segment + route.direction + points.length) % points.length
+      ]!;
+    const [dx, dz] = [next.x - position.x, next.z - position.z];
+    const straightM = Math.hypot(dx, dz);
+    let halt = false;
+    if (route.pauseLeft > 0) {
+      const gap = Math.hypot(player.x - position.x, player.z - position.z);
+      if (!playerOnLevel || gap > t.crowdClearM + t.crowdReturnM)
+        easeShift(shift, { x: 0, z: 0 }, t.crowdStepMs * dt);
+    } else if (straightM > 1e-6) {
+      const [hx, hz] = [dx / straightM, dz / straightM];
+      let lateral = 0;
+      if (playerOnLevel) {
+        const plan = passAside(
+          position,
+          hx,
+          hz,
+          player,
+          passing,
+          {
+            lookM: t.crowdAsideLookM + speedMS,
+            behindM: t.crowdClearM + 0.2,
+            straightM,
+          },
+          t,
+          room,
+        );
+        lateral = plan.lateral;
+        halt = mustHalt(
+          plan,
+          shift.x * hz - shift.z * hx,
+          (player.x - position.x) * hz - (player.z - position.z) * hx,
+          passing,
+          0,
+          t,
+        );
+      }
+      easeShift(
+        shift,
+        { x: hz * lateral, z: -hx * lateral },
+        t.crowdStepMs * dt,
+      );
+    }
+    const vx = (shift.x - fromX) / dt;
+    const vz = (shift.z - fromZ) / dt;
+    const aside = Math.hypot(vx, vz) > 0.2;
+    const before = { ...route, position: { ...position } };
+    if (halt) route.moving = aside;
+    else {
+      stepNpcRoute(route, this.def.route!, dt, {
+        player,
+        playerOnLevel: false,
+        talking: false,
+        tuning: t,
+      });
+      route.moving ||= aside;
+    }
+    if (aside) {
+      const ahead = halt ? 0 : speedMS / (straightM || 1);
+      const turn = t.npcWalkTurnRadS * 2 * dt;
+      const delta = wrapAngle(
+        Math.atan2(dx * ahead + vx, dz * ahead + vz) - route.yaw,
+      );
+      route.yaw += Math.max(-turn, Math.min(turn, delta));
+    }
+    const ok =
+      !playerOnLevel ||
+      keepOff(
+        position,
+        shift,
+        { x: 0, z: 0 },
+        beforeM,
+        player,
+        t.crowdStepMs * dt,
+        t,
+        (x, z, reach) => room(position, x, z, reach),
+      );
+    if (!ok) {
+      Object.assign(position, before.position);
+      Object.assign(route, before, { position, moving: false });
+      shift.x = fromX;
+      shift.z = fromZ;
+    }
+    passing.stuckS = halt || !ok ? passing.stuckS + dt : 0;
+    position.x += shift.x;
+    position.z += shift.z;
+  }
+
   /** W marszu tułów idzie za trasą; na postoju mieszkaniec zerka na gracza, nie przerywając pracy. */
   private lookOnRoute(dt: number, player: Vec3, playerOnLevel: boolean): void {
     const t = this.tuning;

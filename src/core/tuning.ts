@@ -1905,7 +1905,7 @@ export const tuning = {
       softest: 0.65,
       exhaleGain: 0.22,
     },
-    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, musztra, druk, młotek i pogłos sklepienia. */
+    /** Dźwięki Kamiennej Dolnej (`stationSounds.ts`): głosy, druk, młotek i pogłos sklepienia. */
     ambienceStation: {
       peak: 0.85,
       softest: 0.35,
@@ -1928,14 +1928,6 @@ export const tuning = {
       syllableStep: 0.88,
       pauseMinS: 0.35,
       pauseMaxS: 1.9,
-      drillBeatS: 0.6,
-      drillFeet: 7,
-      drillSpreadS: 0.035,
-      drillStepS: 0.2,
-      drillDecayS: 0.045,
-      drillHz: 82,
-      drillWeak: 0.6,
-      drillScuff: 0.35,
       pressTurnS: 0.48,
       pressLowHz: 150,
       pressHighHz: 410,
@@ -1998,7 +1990,6 @@ export const tuning = {
       keys: { radiusM: 9, gain: 0.3, filterHz: 4200, toneHz: 0 },
       snore: { radiusM: 6, gain: 0.32, filterHz: 420, toneHz: 0 },
       murmur: { radiusM: 26, gain: 0.9, filterHz: 1900, toneHz: 0 },
-      drill: { radiusM: 24, gain: 0.5, filterHz: 1400, toneHz: 0 },
       press: { radiusM: 12, gain: 0.5, filterHz: 2600, toneHz: 0 },
       hammer: { radiusM: 20, gain: 0.28, filterHz: 3600, toneHz: 0 },
     },
@@ -3478,28 +3469,50 @@ export const tuning = {
     guardGreetPauseS: 25,
     /**
      * Tłum Kamiennej Dolnej: z ilu metrów patrzy na gracza, z ilu odpowiada, skręt tułowia (rad), odstępy
-     * idących (m) i połowa szerokości pasa, w którym ustępują; tempo zwrotu (rad/s). Zza drzwi nie wychodzi
-     * graczowi bliżej niż `crowdDoorM`.
+     * idących (m) i połowa szerokości pasa, w którym ustępują sobie; tempo zwrotu (rad/s). Zza drzwi nie
+     * wychodzi graczowi bliżej niż `crowdDoorM`.
      */
     crowdLookM: 3.2,
     crowdTalkM: 2.4,
     crowdTurnMaxRad: 0.9,
-    crowdYieldM: 1.15,
+    crowdYieldM: 1.3,
     crowdGapM: 1.1,
     crowdLaneHalfM: 0.62,
     crowdDoorM: 2.2,
     crowdWalkTurnRadS: 5,
+    /**
+     * Miejsce dla gracza (m): odstęp, który tłum chce trzymać; najmniejszy, przy którym mija bez zatrzymania;
+     * granica zetknięcia; odstęp, na jaki odsuwa się ktoś, do kogo gracz podszedł mimo to; o ile gracz musi odejść dalej, żeby stojący wrócił; najdłuższy krok w tył stojącego
+     * i zejście idącego z trasy; z ilu metrów (plus sekunda marszu) idący zaczyna obchodzić. Tempo kroku (m/s).
+     */
+    crowdClearM: 1.15,
+    crowdNarrowM: 0.85,
+    crowdTouchM: 0.66,
+    crowdKeepM: 0.95,
+    crowdReturnM: 0.45,
+    crowdStepMaxM: 0.8,
+    crowdAsideMaxM: 1.6,
+    crowdAsideLookM: 2.6,
+    crowdStepMs: 1.3,
     /** Rzucane w przejściu słowo tłumu: przerwa (s). Komunikaty z megafonu: przerwa od–do (s). */
     crowdBarkPauseS: 14,
     crowdMegaphoneS: [50, 90],
     /** Obraz tłumu: klatki wypalonych póz na sekundę, przejście między pozami (s), progi szczegółu (m). */
     crowdBakeFps: 15,
+    /** Musztra: chwile ciosów w klipie `jab` (lewa i prawa pięść najdalej z przodu, s) i zasięg odgłosu. */
+    crowdStrikeS: [0.2, 1.117],
+    crowdStrikeHearM: 26,
+    /** Tyle przed końcem postoju (s) ładunek trafia w ręce albo na półkę; reszta to sięganie. */
+    crowdCargoS: { load: 0.7, unload: 2.1 },
     crowdFadeS: 0.25,
     crowdNearM: 8,
     crowdMidM: 24,
+    crowdFarM: 36,
     crowdLodMarginM: 1,
-    /** Oczko siatki, do którego zlepia się postać na dystans (m). */
-    crowdLowCellM: 0.045,
+    /** Oczko siatki, do którego zlepia się postać na dystans i w głębi hali oraz jej rekwizyt (m). */
+    crowdLowCellM: 0.05,
+    crowdFarCellM: 0.09,
+    crowdPropCellM: 0.022,
     /** Ilu mieszkańców rzuci w przejściu słowo o graczu w czasie jednej wizyty. */
     respectGreetsPerVisit: 5,
     /** Co ile sekund kryjówka dopisuje dochód i od ilu minut nieobecności pokazuje raport. */
@@ -3521,6 +3534,11 @@ export const tuning = {
     /** Do tej odległości (m) mieszkaniec ma pełną twarz i detale stroju; margines przeciw migotaniu. */
     npcDetailM: 9,
     npcDetailMarginM: 1,
+    /** Od tylu metrów (+ margines) giną świecące drobiazgi stroju mniejsze niż `npcGlintSizeM`: na ekranie to jeden piksel. */
+    npcGlintM: 22,
+    npcGlintSizeM: 0.16,
+    /** Oczko, do którego zlepia się broń straży z dystansu (m). */
+    npcRifleCellM: 0.022,
     /** Drobne rekwizyty interaktywne (miski, księga, worek) znikają dalej niż tyle metrów od kamery. */
     propCullM: 26,
     /** Podnoszenie wzroku na gracza: limit (rad), szybkość (1/s) i wysokość oczu nad kością głowy (m). */

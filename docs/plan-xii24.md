@@ -100,22 +100,22 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 ## Stan
 
-| Zadanie                 | Stan                                                                                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower`      |
-| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                      |
-| C wydajność             | zrobione, scalone: średnia klatka z 40 map 5,5 → 3,4 ms, brak kompilacji shaderów w walce, auto-rozdzielczość; tabela w `docs/wydajnosc-profil-2026-12.md`    |
-| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`             |
-| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                      |
-| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                             |
-| F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                     |
-| J rozbudowa kryjówki    | zrobione, scalone: Kamienna Dolna, hala z obozem, sztabem, szpitalem, drukarnią i zbrojownią; stan 60–384 osób zależny od postępu; ocena 8,7, do 9 w etapie 4 |
-| G run32                 | zrobione, scalone: fabryka chipów „Krzem” z działającą linią; do puli dopiero w etapie 4                                                                      |
-| I balans                | w toku, gałąź `balans`, worktree `neoryder-run30`                                                                                                             |
-| H run33                 | zrobione, scalone: Muzeum Dobrej Pamięci; do puli dopiero w etapie 4                                                                                          |
-| K kryjówka 9/10         | w toku, gałąź `kryjowka-9`, worktree `neoryder-run28` (podpowiedź E, przechodnie, podłogi, światło, płynność, panel Seweryna)                                 |
-| L poprawki z uwag       | w toku, gałąź `poprawki-xii25`, worktree `neoryder-run29` (mapy, misje, perki, efekty)                                                                        |
-| etap 4                  | czeka: pula run1–run33, pełne testy z e2e, przegląd całości                                                                                                   |
+| Zadanie                 | Stan                                                                                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A spelle                | zrobione, scalone (`a0c72bca`): 17 spelli × 3 poziomy, trzeci slot, cennik, zapis v12, scena `spell-test`; mentor kupuje przez `buyPower`/`upgradePower`             |
+| B wieżyczki i minimapa  | zrobione, scalone (`36b044ec`): podwozia na kołach, spawny poza wzrokiem gracza, minimapa z ustawieniami                                                             |
+| C wydajność             | zrobione, scalone: średnia klatka z 40 map 5,5 → 3,4 ms, brak kompilacji shaderów w walce, auto-rozdzielczość; tabela w `docs/wydajnosc-profil-2026-12.md`           |
+| Obrazki perków i spelli | zrobione: 62 w `public/assets/ui/{perks,powers}/` (25 Codex, 37 ComfyUI); po resecie Codexa można podmienić: `gen.sh`, potem `perkIconsExport.py`                    |
+| D talenty               | zrobione, scalone: 45 perków, ekran z trzema zakładkami, zapis v13, limit poziomu 30, scena `perk-test`; opis: `docs/systems/talents.md`                             |
+| E mentor                | zrobione, scalone (`fe98ecf6`): Seweryn w dawnej czerpni, panel `mentor`, sala prób, progi szacunku do poziomu 30                                                    |
+| F run31                 | zrobione, scalone (`cb948b50`): centrum danych modelu Wieszcz; do puli dopiero w etapie 4                                                                            |
+| J rozbudowa kryjówki    | zrobione, scalone: Kamienna Dolna, hala z obozem, sztabem, szpitalem, drukarnią i zbrojownią; stan 60–384 osób zależny od postępu; ocena 8,7, do 9 w etapie 4        |
+| G run32                 | zrobione, scalone: fabryka chipów „Krzem” z działającą linią; do puli dopiero w etapie 4                                                                             |
+| I balans                | w toku, gałąź `balans`, worktree `neoryder-run30`                                                                                                                    |
+| H run33                 | zrobione, scalone: Muzeum Dobrej Pamięci; do puli dopiero w etapie 4                                                                                                 |
+| K kryjówka 9/10         | zrobione na gałęzi `kryjowka-9`, czeka na scalenie: cel E, ustępujący przechodnie, zapełnione podłogi, światło, wycinanie wnętrz, kolizje po obrysie, panel Seweryna |
+| L poprawki z uwag       | w toku, gałąź `poprawki-xii25`, worktree `neoryder-run29` (mapy, misje, perki, efekty)                                                                               |
+| etap 4                  | czeka: pula run1–run33, pełne testy z e2e, przegląd całości                                                                                                          |
 
 ## Uwagi do etapu I i 4
 
@@ -128,15 +128,11 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 - Perki: liczniki Kataklizmu, Awatara i Arsenału giną po odświeżeniu strony; przy komplecie perków i spelli na ekranie jest gęsto.
 - Obrazki do wymiany w pierwszej kolejności: `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
 - Po użyciu klawisza płótno gry dostaje żółtą obwódkę fokusu (`soundCaptions.css`), sprawdzić w zwykłej grze.
-- Panel Seweryna w 1920×1080: pusty pas nad jego kwestią, 17. spell sam w rzędzie; kwestia Seweryna w trakcie kupowania mogłaby stać wyżej.
-- Kryjówka: sala zaginionych miała na zrzutach 37 FPS w 1920×1080 przy obciążonym komputerze, zmierzyć po scaleniu wydajności.
 - run25 i boss6: dwie powierzchnie w jednej płaszczyźnie migoczą losowo po wczytaniu, rozsunąć w danych map.
 - Misje M01, M07 i M14 nic nie zyskały na optymalizacji (4–5 ms przy ok. 300 wywołaniach), sprawdzić, co obciąża kartę.
 - run31: gołe połacie podłogi w Serwisie i Zasilaniu, dalsze kąty hali i piwnic ciemne.
 - Zrzuty map: po teleportacji światła potrzebują kilku sekund, `mapTour.mjs` uruchamiać z `--wait 5000`, inaczej alejki wychodzą za ciemne.
 - `arenaPerf` puszczać osobno od reszty testów.
-- Kryjówka do 9/10: puste podłogi w szpitalu i na placu (zwłaszcza na poziomie 1), jasna plama na suficie szpitala i zbrojowni, przechodnie wchodzący prosto w kamerę, tłum przejmuje podpowiedź E (pierwszeństwo dla stacji i postaci z imieniem), kropkowany kontur tłumu z bliska, rytm musztry niezgrany z ciosami.
-- Kryjówka, płynność: Kuźnia patrząca na południe 129 → 80 (nowy zapis) i 92 → 71 kl./s (koniec gry); przy obciążonym komputerze sale schodzą do 41–45.
 - run32: goły asfalt na placu przed rampą, ściany w trawialni i linii R bliskie prześwietlenia, powtarzalne moduły ścian, wieżyczka raz utknęła u szczytu zachodnich schodów hali.
 - Dysk C: bywa prawie pełny; buildy i zrzuty robocze zapisywać na D: i usuwać po pomiarze.
 - run33: otwarte podłogi w Życiu codziennym i Ogrodzie, podobne sufity parteru, ciemny koniec magazynu, linki balustrad zlewające się z daleka w czarny pas, powtarzające się plansze.
