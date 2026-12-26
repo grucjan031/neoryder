@@ -23,7 +23,7 @@
   "xpName": "Doświadczenie",
   "xpDescription": "Dolicza się do poziomu postaci.",
   "dataName": "NOX",
-  "dataDescription": "Kryptowaluta do zakupów w warsztacie.",
+  "dataDescription": "Kryptowaluta na zakupy w kryjówce.",
   "amount": "+{n}",
   "choose": "Odbierz kartę {n}",
   "claiming": "Zapisuję wybór…",

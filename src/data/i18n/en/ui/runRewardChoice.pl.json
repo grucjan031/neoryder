@@ -23,7 +23,7 @@
   "xpName": "Experience",
   "xpDescription": "Counts toward your character level.",
   "dataName": "NOX",
-  "dataDescription": "Cryptocurrency for workshop purchases.",
+  "dataDescription": "Cryptocurrency for purchases in the hideout.",
   "amount": "+{n}",
   "choose": "Claim card {n}",
   "claiming": "Saving your choice…",

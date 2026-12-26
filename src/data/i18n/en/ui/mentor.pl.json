@@ -19,7 +19,7 @@
     "title": "Your slots",
     "name": "Slot {n}",
     "empty": "empty",
-    "locked": "The Third Weave perk (Resonance) opens the third slot.",
+    "locked": "The Third Weave perk (Resonant) opens the third slot.",
     "put": "Slot {n}: insert {name}",
     "swap": "Slot {n}: replace {old} with {name}",
     "remove": "Slot {n}: remove {name}",

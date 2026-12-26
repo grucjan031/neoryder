@@ -19,7 +19,7 @@
     "title": "Twoje sloty",
     "name": "Slot {n}",
     "empty": "pusty",
-    "locked": "Trzeci slot otwiera perk „Trzeci splot” (Rezonans).",
+    "locked": "Trzeci slot otwiera perk „Trzeci splot” (Rezonant).",
     "put": "Slot {n}: włóż {name}",
     "swap": "Slot {n}: zamień {old} na {name}",
     "remove": "Slot {n}: wyjmij {name}",

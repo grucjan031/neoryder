@@ -701,7 +701,7 @@ describe('Hud', () => {
       const dialog = query('[role="dialog"]');
       const retry = query<HTMLButtonElement>('.hud__retry');
       expect(dialog.hidden).toBe(false);
-      expect(dialog.getAttribute('aria-label')).toBe('Zginąłeś');
+      expect(dialog.getAttribute('aria-label')).toBe('Nie żyjesz');
       expect(document.activeElement).toBe(retry);
       bus.emit('player_died', { id: 1 });
       window.dispatchEvent(

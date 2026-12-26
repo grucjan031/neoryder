@@ -18,8 +18,8 @@
   "tabletWiped": "Tablet wyczyszczony",
   "back": "Wróć do kryjówki",
   "transmitter": "Nadajnik",
-  "repair": "Przytrzymaj [E] — napraw węzeł",
-  "transmit": "Przytrzymaj [E] — uruchom transmisję",
+  "repair": "Przytrzymaj {power2}: napraw węzeł",
+  "transmit": "Przytrzymaj {power2}: uruchom transmisję",
   "nodes": "Aktywne węzły",
   "transfer": "Przesył · {n}%"
 }

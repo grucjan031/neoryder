@@ -69,7 +69,7 @@ Szron nie chce urządzać polowania na czarownice wśród trzydziestu ludzi na s
 **Szron:** Cztery osoby poza mną i Bajtem miały dziś dostęp do rozkładu na tablicy misji: Mira, doktor Wolan, Nadia i Tomasz. Każdej podałem inne miejsce, gdzie rzekomo wieziemy dziś jednego z uwolnionych z Tarasu bez pełnej eskorty.
 **Bajt:** Sprawdziłem na miejskich kamerach dwa punkty od strony Bulwaru i portu — tam stoję ja. Dwa pozostałe, w Niecce i w Hutach, bierzesz na siebie.
 **Szron:** Nie mówię ci, kto dostał które miejsce. Im mniej domysłów na kanale, tym trudniej cokolwiek przeczytać z głosu.
-**Bajt:** Gdyby w którymś punkcie zjawili się zamiast zwykłego patrolu ludzie od sprzątania z Korony, nie zabijaj dowódcy na popiół. Zgrani mają przy sobie tablety z pełnym rozkazem wymarszu.
+**Bajt:** Gdyby w którymś punkcie zjawili się zamiast zwykłego patrolu ludzie od sprzątania z Korony, zostaw z dowódcy tyle, żeby było co przeszukać. Noszą przy sobie tablety z pełnym rozkazem wymarszu.
 **Szron:** Wyjdź cicho bocznym zejściem, bez żegnania się na peronie. O drugiej wracasz z odpowiedzią.
 
 ### W trakcie misji (radio)
@@ -112,7 +112,7 @@ Szron nie chce urządzać polowania na czarownice wśród trzydziestu ludzi na s
 **Wolan:** Tomasz... przecież ty sam budowałeś tę stację.
 **Tomasz:** Zgadza się. Dwanaście lat temu.
 **Szron:** Dziewięć lat temu poszedłeś do Brandta. W folderze z Odlewni jest każdy raport. Pierwszy zaraz po przepompowni. Ostatni z nocy, kiedy Kurier zatrzymał kontener w Hutach.
-**Tomasz:** Nie zgłosiłem nikogo z tej stacji. Ani jednej osoby z naszej trzydziestki.
+**Tomasz:** Nie zgłosiłem nikogo z tej stacji. Ani jednej osoby z tych peronów.
 **Mira:** Kurier miał zostać jednym z nas dopiero po tej nocy! Kurwa, wysłałeś po niego oddział!
 **Tomasz:** Nie wiedziałem, kim jest. Zobaczyłem obcego na kamerze z portu i przekazałem Brandtowi ślad, jak co kilka miesięcy. Tak brzmiała umowa: ja pilnuję, żeby na dole nie robili bałaganu samotni ludzie bez opieki, a oni nie schodzą nigdy do starych tuneli pod linią powodziową.
 **Szron:** Kupiłeś spokój dla nas cudzymi ludźmi z ulicy. Ludźmi, którzy potem trafiali na stoły pod kampusem.
