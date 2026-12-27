@@ -17,8 +17,10 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
   startuje w pierwszym kroku z `dt > 0`, w którym ostrze nie jest zajęte. Zajęte
   = stan ostrza inny niż `idle` i `throwing` (`bladeBusy` podaje scena; Arena
   i RoomScene używają tego samego `HeldItem`). Zamiana ostrze → broń czeka na `idle`. Inne stany ostrza są zajęte, poza
-  `throwing`: lot ostrza nie blokuje zamiany. Żądanie czeka najwyżej
-  `tuning.hands.swapBufferS` (0,4 s), potem przepada. Hitstop zatrzymuje zegary,
+  `throwing`: lot ostrza nie blokuje zamiany. Żądanie czeka
+  na koniec ruchu ostrza i nie wygasa, bo slot i HUD przełączają się od razu.
+  W tym czasie kliknięcia ataku nie przedłużają serii cięć; klawisz 1 odwołuje
+  żądanie. Hitstop zatrzymuje zegary,
   ale pozwala zapamiętać naciśnięcie R. Kolejne żądania w trwającej zamianie
   nie rozpoczynają nowej zamiany.
 - PPM (`block`) w trakcie zamiany natychmiast przywraca ostrze, anuluje zamianę
@@ -311,7 +313,7 @@ RoomScene korzysta z tego samego gestu mocy, zamiany i kołysania co Arena.
 
 | Parametry `tuning.hands`                             | Znaczenie                                                                 |
 | ---------------------------------------------------- | ------------------------------------------------------------------------- |
-| `swapS`, `swapBufferS`                               | Dotychczasowe zegary symulacji, 0,24 / 0,4 s                              |
+| `swapS`                                              | Zegar symulacji zamiany, 0,24 s                                           |
 | `swapDropM`, `swapAngle`                             | Opad i pochylenie przy zamianie, 0,8 m / −0,8 rad                         |
 | `castS`, `castGlow`                                  | Bazowy czas gestu 0,35 s, przyrost jasności ×3                            |
 | `swayAmount`, `swayMax`, `swayReturn`                | Reakcja na obrót, limit w radianach, sztywność powrotu                    |
