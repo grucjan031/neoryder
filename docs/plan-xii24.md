@@ -126,6 +126,8 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 
 Załatwione w L (26 XII): wypadanie z mapy, dziury w granicach M04/M08/M10/M20, migotanie, run31–33, wejścia wrogów w M04 i M15, stroje w M07, zasłanianie ekranu efektami, liczniki perków, fokus płótna, podział `hub.spec.ts`.
 
+Załatwione 27 XII: z dwóch kart XP w nagrodzie zostaje większa; „Testy map” mają tekst angielski.
+
 Otwarte:
 
 - Migotanie resztkowe: `fus_junction_box` (M17), `gol_alcove` (boss3), panele M03, drobne kreski na kracie w M11.
@@ -133,8 +135,7 @@ Otwarte:
 - `map:qa` ostrzega o pustych połaciach podłogi w run9 i run14 oraz o starszych drobiazgach w run20, run24, run25 i boss6; błędów nie ma.
 - Obrazki z ComfyUI (37) podmienić na wersje Codexa po resecie jego limitu; najpierw `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
 - Oprawa pozostałych misji: najsłabsze M09 (4), M02 i M18 (4,5), potem M07, M13, M16 i M17 (5). W M05 i M08 zostały puste połacie podłogi, dachy M05 są dość ciemne; w M01 `map:qa` zgłasza 2 stare błędy „Schody w drzwiach” (`gates[4]`, `gates[9]`).
-- `runRewards.json`: karty +120 XP i +180 XP mogą stanąć obok siebie, jedna jest wtedy zawsze gorsza.
-- Teksty: „spell” i „moc” używane zamiennie; „Testy map”, narzędzia debug w pauzie i „Nieznana scena” tylko po polsku.
+- Teksty: „spell” (Seweryn, sala prób) i „moc” (HUD, ekwipunek, sterowanie, talenty) nazywają to samo; ok. 30 miejsc, do decyzji użytkownika, które słowo zostaje.
 - Do oceny ręczną grą: rozjazd ścieżek (Strzelec), Rezonans na poziomach 20–30, dźwięki.
 
 Praktyczne:
