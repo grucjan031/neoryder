@@ -647,7 +647,7 @@ Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię T
 
 `node tools/levels/buildM18.mjs` odtwarza poziom, a z `--data` także misję i fale. Trasa zaczyna się na dole schodów technicznych. Biegnie za straganami, przez pierwszy krąg synchronizacji, zalane pasaże i węzeł kablowy. Między obrzeżami, targiem, pasażami i węzłem przejścia mają naprzemienne wejścia po obu stronach osi. Zasłony wpisane w `sightScreenBlocks` ukrywają całkowicie przesłoniętą statykę. Z pomostu widać trzy czerwone obręcze masztu i emiter na wozie. Za placem wschodnia rampa schodzi do windy towarowej, przy której czeka furgonetka Miry.
 
-W zaciemnieniu świeci tylko to, co ma własne zasilanie: lampiony, pojedyncze witryny, agregaty i reflektory Orbis. Latarnie na przewieszkach, okna fasad i ekrany reklam mają `grid: true` i wracają po zerwaniu Chóru. Wzdłuż pomostu, schodów i czół odcinków stoją niewidoczne ściany, więc gracz nie wypada poza trasę.
+W zaciemnieniu świeci tylko to, co ma własne zasilanie: lampiony, pojedyncze witryny, agregaty i reflektory Orbis. Latarnie na przewieszkach, okna fasad i ekrany reklam mają `grid: true` i pozostają ciemne do końca misji; zerwanie Chóru gasi tylko maszt i rdzeń na wozie. Wzdłuż pomostu, schodów i czół odcinków stoją niewidoczne ściany, więc gracz nie wypada poza trasę.
 
 `blackoutAtStart` włącza zaciemnienie już przy wejściu. Światła bateryjne i oznaczenia zejść zachowują zasilanie. Pole `chorusRelay` podaje środek rdzenia i pozycję emitera na maszcie, identyfikatory celu pojmania i celu zniszczenia oraz trzy wzmacniacze. `encounter.chorus` określa okres taktu i długość okna ataku. Na placu `periodSIfBonus` ustala okres po odłączeniu wzmacniaczy. Pusta lista `escort.hideSpots` oznacza trasę do windy bez wnęk.
 
