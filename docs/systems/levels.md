@@ -652,11 +652,15 @@ Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Tr
 
 Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatrzymują przejście do czasu pokonania posiłków. Boczną trasę otwiera krata. Biurko Marty wyzwala rozmowę, a stanowisko Bajta wiąże obronę z pozycją eskorty.
 
+Ściany parteru i pionu to przęsła `D.wall` przed niewidocznymi bryłami: na rampie żaluzje i bramy dostaw, dalej żebrowany beton Orbis, a na piętrze szafy serwerowe, za których oknami świecą reklamy Bulwaru. Podłoga korytarza z bramkami jest jedną płytą, bo laser musi mieścić się w obrysie jednej podłogi, a kanał łączy się z korytarzem siatką przejść. Odkrytą rampę zamyka ukryta ściana z `_envelope.mjs`: zatrzymuje gracza, a pociski przepuszcza. Generator zapisuje sam poziom; z `--data` także misję i fale.
+
 ### Podstacje M17
 
 Flaga staticBatching uruchamia dodatkowe scalanie statyki komórkami oraz jeden przebieg naklejek po inicjalizacji pokoju. M17 ma trzy odnogi od wspólnego szybu. Lampy grid i trzy pasma okien gasną po sygnale blackoutOn. Emisyjne oznaczenia drogi powrotnej i sygnał Masztu są zasilane niezależnie.
 
 Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię Tamy. Szklana bariera tarasu ma niewidzialny kolider. Stan zaciemnienia steruje lampami bez wygładzania, panelami oraz oknami fasad i pierścieni panoramy. Fala przechodzi przez trzy pasma co 0,3 s. Około 10% wcześniej zapalonych okien przechodzi na ciepłe światło akumulatorów. Na Maszcie pozostają trzy czerwone lampy ostrzegawcze o częstotliwości 1 Hz.
+
+Każda odnoga ma własny zestaw przęseł w tablicy `looks` z `tools/levels/buildM17.mjs`: Huty – regały cewek, kombinezony i szyny pod betonem reaktora, Bulwar – żaluzje i rolety pod estakadą, Tama – panele manometrów i kolektory rur. Kolorowy pas na posadzce węzła wskazuje odnogę. W podejściach moduły stoją w niszach za dawnym licem ściany, więc przejście zachowuje 5 m; w halach są bryłami z modelem. Lampy grid pozostają w limicie 50. Panele nowych opraw trafiają na koniec `displayPanels`, bo tłumaczenia wskazują tablice po indeksie. `--data` zapisuje też misję i fale.
 
 ### Targ na Bulwarze w M18
 

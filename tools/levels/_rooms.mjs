@@ -184,5 +184,52 @@ export function roomKit(level, D) {
     light(x, y - 0.55, z, color, power, range, extra);
   };
 
-  return { span, solid, barrier, floor, room, crossWall, gate, ceilingLamp };
+  /** Skrzynia ładunkowa w obrysie osłony (`y` to podłoga): paleta, rama, zamki i etykieta zamiast gładkiej bryły. */
+  const crate = (x, y, z, w, h, d, material, label = 'label_stencil') => {
+    const part = (dx, y0, y1, dz, sx, sz, mat) =>
+      box(x + dx, y + (y0 + y1) / 2, z + dz, sx, y1 - y0, sz, mat);
+    part(0, 0, 0.14, 0, w - 0.02, d - 0.02, 'boardwalk_planks');
+    part(0, 0.14, h - 0.01, 0, w - 0.08, d - 0.08, material);
+    for (const sx of [-1, 1])
+      for (const sz of [-1, 1])
+        part(
+          sx * (w / 2 - 0.05),
+          0.14,
+          h - 0.005,
+          sz * (d / 2 - 0.05),
+          0.1,
+          0.1,
+          'run31_graphite',
+        );
+    for (const [y0, y1] of [
+      [0.16, 0.26],
+      [h - 0.1, h],
+    ])
+      for (const s of [-1, 1]) {
+        part(0, y0, y1, s * (d / 2 - 0.04), w - 0.2, 0.08, 'run31_graphite');
+        part(s * (w / 2 - 0.04), y0, y1, 0, 0.08, d - 0.2, 'run31_graphite');
+      }
+    for (const s of [-1, 1])
+      level.decals.push({
+        texture: label,
+        position: v(x + s * w * 0.12, y + h * 0.55, z + s * (d / 2 - 0.028)),
+        size: { w: 0.56, h: 0.28 },
+        yaw: s > 0 ? 0 : 3.142,
+        surface: 'wall',
+        textureFolder: 'labels',
+        lit: true,
+      });
+  };
+
+  return {
+    span,
+    solid,
+    barrier,
+    floor,
+    room,
+    crossWall,
+    gate,
+    ceilingLamp,
+    crate,
+  };
 }
