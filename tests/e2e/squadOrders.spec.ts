@@ -84,5 +84,6 @@ test('ally-test: celownik wskazuje cel ostrzału, punkt zbiórki i osłonę', as
     .poll(() => query<number>(page, 'allyKills'), { timeout: 3 * SIM_TIMEOUT })
     .toBe(kills + 1);
   expect(await query(page, 'enemies')).toBe(0);
-  expect(await order(page)).toEqual({ order: 'follow' });
+  // Drużyna porzuca martwy cel w następnym kroku symulacji.
+  await expect.poll(() => order(page)).toEqual({ order: 'follow' });
 });
