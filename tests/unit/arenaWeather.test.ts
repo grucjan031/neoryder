@@ -109,6 +109,7 @@ describe('pogoda z danych', () => {
       'dataVault',
       'drizzleWind',
       'fabRain',
+      'foundryRain',
       'goliatLab',
       'helixaClinic',
       'indoorIndustrial',

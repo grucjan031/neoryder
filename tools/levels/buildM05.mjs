@@ -29,6 +29,7 @@ const level = {
   name: 'Huty — dachy i górne estakady',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'foundryRain',
   ambience: [
     { kind: 'wind', position: { x: 20, y: 3, z: -3 }, radiusM: 45 },
     { kind: 'generator', position: { x: 108, y: 2, z: 2 }, radiusM: 25 },
@@ -96,8 +97,28 @@ const bay = (model, extra = {}) => {
     ...rest,
   };
 };
+const SLAB = 'kz_wet_floor';
+/** Dach: betonowy chodnik przy pomoście, dalej pola papy i płyt co osiem metrów. */
+const roofFields = (x, s, outer) =>
+  !outer
+    ? SLAB
+    : (Math.floor(x / 8) + (s > 0 ? 1 : 0)) % 2
+      ? 'roof_tar'
+      : 'overpass_concrete';
+/** Pomost hutniczy: krata z łatami z blach i przęsłami gęstej siatki przy krawędzi. */
+const deckFields = (x, s, outer) => {
+  const i = Math.floor(x / 4) + (s > 0 ? 2 : 0);
+  if (!outer) return i % 7 === 3 ? 'kz_patch_plate' : 'steel_grating';
+  return [
+    'kz_floor_mesh',
+    'steel_grating',
+    'kz_patch_plate',
+    'steel_grating',
+    'kz_floor_mesh',
+  ][i % 5];
+};
 /** Podłoga z pomostem serwisowym w osi trasy (`lane` = jego szerokość): prowadzi wzrok do celu. */
-function floor(from, to, width, material = 'roof_tar', lane = 0, edge = 0) {
+function floor(from, to, width, material = roofFields, lane = 0, edge = 0) {
   const side = (width - lane) / 2 - edge;
   for (let x = from; x < to; x += 4) {
     const length = Math.min(4, to - x);
@@ -106,10 +127,19 @@ function floor(from, to, width, material = 'roof_tar', lane = 0, edge = 0) {
     // Płyta lądowiska jest z jaśniejszego betonu niż papa dachu i nie ma pomostu.
     const pad = width === 32 && x >= 208 && x < 232;
     if (!lane) slab(0, width, material);
-    else if (pad) slab(0, lane + side * 2, 'quay_concrete');
+    else if (pad) slab(0, lane + side * 2, SLAB);
     else {
       slab(0, lane, 'tread_plate');
-      for (const s of [-1, 1]) slab((s * (lane + side)) / 2, side, material);
+      for (const s of [-1, 1])
+        if (typeof material === 'string')
+          slab((s * (lane + side)) / 2, side, material);
+        else
+          for (const outer of [0, 1])
+            slab(
+              s * (lane / 2 + side * (outer ? 0.75 : 0.25)),
+              side / 2,
+              material(x, s, outer),
+            );
     }
     if (edge)
       for (const s of [-1, 1])
@@ -125,6 +155,18 @@ function floor(from, to, width, material = 'roof_tar', lane = 0, edge = 0) {
         : [[from, to]])
         D.line(a + 0.05, (s * lane) / 2, b - 0.05, (s * lane) / 2);
 }
+/** Ciemna szczelina dylatacji między polami posadzki. */
+const joint = (x0, z0, x1, z1) =>
+  decal(
+    'floor_lane_line',
+    (x0 + x1) / 2,
+    (z0 + z1) / 2,
+    Math.hypot(x1 - x0, z1 - z0),
+    0.4,
+    x0 === x1 ? HALF_PI : 0,
+    0.85,
+    { tint: '#1b2030' },
+  );
 /** Pas ostrzegawczy z powtarzanych plansz. */
 function hazard(x0, z0, x1, z1, h = 0.5) {
   const len = Math.hypot(x1 - x0, z1 - z0),
@@ -156,13 +198,18 @@ function parapet(axis, at, from, to) {
 }
 function roof(from, to, width, material, lane = 2.4) {
   floor(from, to, width, material, lane, material ? 0 : width / 8);
+  if (!material)
+    for (let x = from + 8; x < to; x += 8)
+      if (width !== 32 || x < 208 || x > 232)
+        for (const s of [-1, 1])
+          joint(x, (s * lane) / 2 + s * 0.12, x, s * (width / 2 - 0.45));
   // Hale poniżej poziomu gry podkreślają wysokość bez panoramy w osi trasy.
   box((from + to) / 2, -10, 0, to - from, 18, width, 'smog_soot_wall');
   for (const s of [-1, 1]) {
     parapet('x', s * (width / 2 - 0.2), from, to);
     // Światła przeszkodowe dla śmigłowców na narożnikach i co dwanaście metrów.
     for (let x = from + 4; x < to; x += 12) {
-      light(x, 1.7, s * (width / 2 - 1), AMBER, 11, 11);
+      light(x, 1.7, s * (width / 2 - 1), AMBER, 16, 12);
       box(x, 1.14, s * (width / 2 - 0.2), 0.14, 0.48, 0.14, 'metal');
       box(x, 1.5, s * (width / 2 - 0.2), 0.26, 0.24, 0.26, 'neon_amber');
       box(x, 1.65, s * (width / 2 - 0.2), 0.32, 0.06, 0.32, 'metal');
@@ -417,12 +464,32 @@ decal('puddle1', 25.5, 7, 3, 1.8, 0.8, 0.7);
 decal('crack_floor', 16.8, -4, 2.6, 2.6, 0.5, 0.6);
 decal('run32_steps', 9, 1.8, 2.4, 1.2, -HALF_PI, 0.5);
 decal('oil_stain', 24, 3, 2.2, 2.2, 0.2, 0.5);
+// Reflektory dachu przy attykach, wpusty deszczowe i wymalowane strefy obsługi central.
+for (const [x, s] of [
+  [18.4, -1],
+  [32, 1],
+]) {
+  stand('city_street_lamp', x, s * 9, s > 0 ? 0 : Math.PI, { height: 3 });
+  light(x, 3.9, s * 7.4, WHITE, 40, 18);
+}
+D.outline(22, -5, 6.2, 4.2);
+D.outline(30, 5, 6.2, 4.2);
+for (const [x, z] of [
+  [14, 9],
+  [24, -9],
+  [35.6, 6.4],
+])
+  decal('res_drain_stain', x, z, 1.5, 1.5, 0, 0.9);
+decal('floor_arrow', 20, 0, 1.6, 2.2, -HALF_PI, 0.7);
+decal('floor_arrow', 33, 0, 1.6, 2.2, -HALF_PI, 0.7);
+decal('floor_pallet_bay', 16.6, -7.6, 3, 2.4, 0, 0.7);
+decal('tire_marks', 34, 4.2, 5, 2, 0.2, 0.55);
 parapet('z', 39.8, -10, -8);
 parapet('z', 39.8, 8, 10);
 
 // ---------- 2. Estakada załadunkowa (x 40–96, szer. 16): kratownice, rury, gródź i dwa obejścia.
 section('estakada', 'Estakada załadunkowa', 40, 96);
-floor(40, 96, 16, 'steel_grating', 3);
+floor(40, 96, 16, deckFields, 3);
 for (const s of [-1, 1]) {
   box(68, 0.41, s * 7.8, 56, 0.82, 0.14, 'corrugated');
   box(68, 0.86, s * 7.8, 56, 0.08, 0.3, 'crane_paint');
@@ -430,7 +497,7 @@ for (const s of [-1, 1]) {
   for (let x = 42; x < 96; x += 4)
     box(x, 0.42, s * 7.8, 0.12, 0.84, 0.3, 'metal');
   for (const x of [44, 60, 80, 92])
-    box(x, -9, s * 6, 1.2, 18, 1.2, 'overpass_concrete');
+    box(x, -9.05, s * 6, 1.2, 18, 1.2, 'overpass_concrete');
   // Rurociąg technologiczny na własnej estakadzie obok trasy.
   for (const x of [47, 59, 71, 83]) put('power_pipe_rack', x, -4.6, s * 11.6);
 }
@@ -519,6 +586,19 @@ decal('puddle2', 49, 3, 3, 2, 0.9, 0.8);
 decal('tire_marks', 84, -2.4, 5, 2, 0.1, 0.6);
 decal('floor_hazard', 66.8, 0, 4, 1.2, HALF_PI, 0.9);
 decal('floor_arrow', 74.5, 0, 2, 2.4, -HALF_PI, 0.6);
+// Pola odkładcze i kierunek ruchu wózków.
+for (const [x, z] of [
+  [47, -5.6],
+  [52, 5.4],
+  [89, 5.6],
+  [75, -5.4],
+])
+  decal('floor_pallet_bay', x, z, 3.6, 2.8, 0, 0.75);
+for (const x of [44, 56, 82, 90]) decal('run32_lane', x, 0, 4.4, 2.7, 0, 0.75);
+for (const x of [60, 80, 92])
+  for (const s of [-1, 1]) hazard(x - 1.6, s * 6.9, x + 1.6, s * 6.9, 0.4);
+decal('oil_stain', 87, 3.4, 2.6, 2.2, 1.4, 0.55);
+decal('puddle1', 82.5, -5, 3.6, 2.2, 0.5, 0.8);
 // Brama maszynowni: trzy rolety pod wspólnym nadprożem.
 gate('gate-estakada', 96, objective('estakada'), 16, 7, 0, {
   open: 'roll',
@@ -624,7 +704,7 @@ for (const [from, to] of [
   [141, 151],
   [159, 184],
 ]) {
-  floor(from, to, 16, 'steel_grating', 2.6);
+  floor(from, to, 16, deckFields, 2.6);
   for (const s of [-1, 1]) {
     D.line(from + 0.1, s * 7.8, to - 0.1, s * 7.8);
     box((from + to) / 2, -0.5, s * 8.04, to - from, 0.9, 0.06, 'crane_paint');
@@ -741,6 +821,14 @@ decal('oil_stain', 146, 4, 2.2, 2.2, 0.4, 0.55);
 decal('puddle1', 166, 2, 4, 2.4, 0.7, 0.8);
 decal('puddle2', 176, -2.4, 3, 2, 0.2, 0.8);
 decal('oil_stain', 126, 3, 2.4, 2.4, 1.1, 0.55);
+for (const [x, z] of [
+  [143, 5.6],
+  [172, 5.4],
+  [178, 5.4],
+])
+  decal('floor_pallet_bay', x, z, 3.4, 2.8, 0, 0.75);
+for (const x of [126, 145, 163, 175])
+  decal('run32_lane', x, 0, 4.4, 2.4, 0, 0.75);
 // Krata lądowiska: ażurowe skrzydła między słupami, nad nimi tablica.
 gate('gate-suwnice', 184, objective('suwnice'), 16, 7, 0, {
   open: 'sink',
@@ -811,6 +899,39 @@ for (const s of [-1, 1]) {
 }
 // Płyta lądowiska: koło, H i narożniki — ciepła biel i bursztyn, bez zarezerwowanych barw.
 decal('mis_ladowisko', 220, 0, 17.6, 17.6, -HALF_PI, 0.95);
+// Granica płyty, pola podejścia i strefy wokół kominów: duży dach czyta się jak czynne lądowisko.
+for (const x of [208.3, 231.7])
+  for (const s of [-1, 1]) hazard(x, s * 1.6, x, s * 9.6, 0.6);
+for (const [x, z] of [
+  [192, -5],
+  [202, 6],
+  [216, -6],
+  [224, 6],
+])
+  D.outline(x, z, 4.4, 4.4);
+for (const x of [190, 199, 237, 243])
+  decal('run32_lane', x, 0, 4.4, 2.2, 0, 0.75);
+for (const [x, z, yaw] of [
+  [188, -12.6, 0],
+  [198, 13, 0],
+  [250, 11, HALF_PI],
+  [243, -13, 0],
+  [250.8, -12.4, 0],
+])
+  decal('floor_pallet_bay', x, z, 4.2, 3.4, yaw, 0.75);
+for (const [x, z] of [
+  [195, 9.6],
+  [204, -9.6],
+  [211, 8.6],
+  [234, 9.4],
+  [240, -11],
+])
+  decal('res_drain_stain', x, z, 1.7, 1.7, 0, 0.9);
+decal('floor_stop', 206.4, 0, 3, 1, -HALF_PI, 0.9);
+decal('tire_marks', 190, 5, 7, 2.6, 0.5, 0.6);
+decal('tire_marks', 240, 7.4, 7, 2.6, -0.4, 0.6);
+decal('crack_floor', 213, -3.4, 2.8, 2.8, 0.4, 0.6);
+decal('crack_floor', 227.4, 2.4, 2.4, 2.4, 1.9, 0.6);
 // Reflektory płyty i światła krawędziowe w obudowach.
 for (let i = 0; i < 12; i++) {
   const a = ((i + 0.5) / 12) * Math.PI * 2;
@@ -926,6 +1047,12 @@ stand('wh_forklift', 249.6, 12.6, 2.4);
 stand('city_generator', 243, 14.8, Math.PI);
 stand('kz_barrels', 250.8, -13.6);
 stand('run32_drums', 251, 5.6);
+stand('trm_pallet_wrapped_b', 225, -14.8);
+stand('city_generator', 234, -14.7);
+stand('brk_gas_rack', 234.4, 14.9, Math.PI);
+stand('run32_drums', 237.6, 14.6);
+decal('floor_pallet_bay', 236, 12.8, 5, 3, 0, 0.75);
+decal('mis_ladowisko', 250.6, -7, 3, 3, -HALF_PI, 0.8);
 stand('trm_pallet_wrapped', 252.4, -2.2, HALF_PI);
 for (const [x, z] of [
   [186.4, -10],

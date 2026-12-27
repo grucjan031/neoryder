@@ -490,6 +490,9 @@ i rurociąg wzdłuż estakady, wciągarki z kołami linowymi w maszynowni, most 
 i kadzie z żarem nad przepaścią, płyta lądowiska z kołem i H (`mis_ladowisko`)
 oraz szyb windy ewakuacyjnej. Za attyką stoją sąsiednie hale i kominy Hut, poza
 zasięgiem gracza. Grodzie to rolety i kraty z modeli. Bryły rozgrywki się nie zmieniły.
+Posadzkę dzielą `roofFields` (betonowy chodnik przy pomoście, dalej pola papy i płyt co 8 m)
+i `deckFields` (krata z łatami z blach); na nich dylatacje, wpusty, pola odkładcze i kierunek
+ruchu. Profil `foundryRain` rozjaśnia dachy światłem nieba 3,6.
 
 Rozszerzenia formatu: `objectiveAfter` wiąże cel ze spotkaniem (karta po
 `oslona-ladowiska`); warunek blokuje ukończenie również przez debug, ale zachowuje
