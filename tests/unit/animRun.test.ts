@@ -31,6 +31,7 @@ import { tuning } from '../../src/core/tuning';
 import * as save from '../../src/core/save';
 import { enemyDefinitions } from '../../src/enemies/registry';
 import { advanceGait } from '../../src/enemies/enemyAnimation';
+import { hitboxPoint, sampleHitboxPose } from '../../src/enemies/hitboxRig';
 import { createEnemyView, prepareEnemyView } from '../../src/enemies/views';
 import {
   animationTrack,
@@ -642,6 +643,82 @@ it.each(['gunner', 'assaulter'])(
     }
   },
 );
+it.each(['executor', 'colossus', 'tunnelRat', 'securityChief', 'paragon'])(
+  '%s: miednica nie skacze przy oderwaniu i lądowaniu stopy',
+  async (id) => {
+    for (const name of ['run-f', 'run-b', 'run-l', 'walk-diag', 'walk-l']) {
+      const { track, draw, view, pos, bone } = await take(id, name);
+      const scale = bone('hips').getWorldScale(new Vector3()).y;
+      let last: number | undefined;
+      let worst = 0;
+      let at = 0;
+      track.advance(track.length, () => {
+        draw();
+        const y = pos('hips').y / scale;
+        if (
+          track.frame > 30 &&
+          last !== undefined &&
+          Math.abs(y - last) > worst
+        ) {
+          worst = Math.abs(y - last);
+          at = track.frame;
+        }
+        last = y;
+      });
+      view.dispose();
+      expect.soft(worst, `${name}, klatka ${at}`).toBeLessThan(0.065);
+    }
+  },
+);
+
+it.each([
+  'assaulter',
+  'gunner',
+  'executor',
+  'colossus',
+  'tunnelRat',
+  'securityChief',
+  'paragon',
+  'orbisDirector',
+])(
+  '%s: strefy trafień leżą na modelu w staniu, chodzie i biegu',
+  async (id) => {
+    for (const name of ['idle', 'walk-f', 'run-f']) {
+      const { track, draw, view, bone, pos, def } = await take(id, name);
+      const size = bone('hips').getWorldScale(new Vector3()).y;
+      const scale = def.boss?.modelScale ?? def.modelScale ?? 1;
+      const worst = { głowa: 0, klatka: 0, miednica: 0, stopa: 0 };
+      track.advance(track.length, () => {
+        draw();
+        if (track.frame < 40) return;
+        const b = track.enemy.current;
+        const frame = sampleHitboxPose(def, b)!;
+        const check = (zone: keyof typeof worst, i: number, at: Vector3) => {
+          const p = hitboxPoint(frame, i, scale, b.bodyYaw ?? b.yaw, 0);
+          at.sub(view.root.position);
+          worst[zone] = Math.max(
+            worst[zone],
+            Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) / size,
+          );
+        };
+        check(
+          'głowa',
+          0,
+          new Vector3(0, 0.11, 0).applyMatrix4(bone('head').matrixWorld),
+        );
+        check('klatka', 6, pos('spine003'));
+        check('miednica', 12, pos('hips'));
+        check('stopa', 33, pos('footL'));
+      });
+      view.dispose();
+      expect.soft(worst.głowa, name + ' głowa').toBeLessThan(0.16);
+      expect.soft(worst.klatka, name + ' klatka').toBeLessThan(0.08);
+      expect.soft(worst.miednica, name + ' miednica').toBeLessThan(0.02);
+      expect.soft(worst.stopa, name + ' stopa').toBeLessThan(0.03);
+    }
+  },
+);
+
 it('A7 styczne podporu i ciągłość fazy od chodu do biegu', () => {
   const def = enemyDefinitions.get('gunner')!;
   const m = new Motion();

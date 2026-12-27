@@ -12,7 +12,7 @@ import { tuning } from '../../core/tuning';
 import type { Enemy } from '../types';
 import { motionSet, MotionSample, type MotionName } from './motionSet';
 import metadata from '../../data/enemyMotions.json';
-import { rad } from './motion';
+import { bodyScale, rad } from './motion';
 
 export const motionClips = new Map<string, AnimationClip>();
 let pending: Promise<void> | undefined;
@@ -216,7 +216,7 @@ export class MotionPlayer {
     const height = this.hips.getWorldPosition(this.pivot).y - floor;
     model.position.y = Math.min(
       0,
-      tuning.vfx.enemyKnockdown.clipGuardHipM * model.scale.y - height,
+      tuning.vfx.enemyKnockdown.clipGuardHipM * bodyScale(this.hips) - height,
     );
     const elbow = this.elbow;
     if (!elbow) return;

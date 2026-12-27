@@ -1314,6 +1314,8 @@ export const enemySchema = z
             Jog_Fwd_Loop: positive.optional(),
           })
           .optional(),
+        /** Pełne cykle biegu na sekundę; małe postacie drobią. Bez wpisu `directionalGait.runCadenceHz`. */
+        runCadenceHz: positive.optional(),
         /** Ułamek moveSpeed, powyżej którego ruch używa biegu zamiast chodu (domyślnie 0,5). */
         jogFromSpeedFrac: positive.optional(),
         bladeSizeM: size.optional(),

@@ -2859,6 +2859,14 @@ export const tuning = {
       runMinArcM: 0.38,
       runLeanM: 0.014,
       runHeelDeg: 44,
+      /** Przy długim kroku pięta odrywa się przed palcami, zamiast ściągać miednicę w dół. */
+      runHeelOffDeg: 58,
+      /** Część uniesienia kostki oddana obrotem stopy; reszta odrywa palce, żeby podeszwa nie weszła w ziemię. */
+      runHeelOffShare: 0.5,
+      /** Ile brakującego zasięgu przy lądowaniu bierze miednica, a ile późniejszy kontakt stopy. */
+      runLandingPull: 0.35,
+      /** Od tej części przeniesienia nogi miednica opada do lądowania. */
+      runDescentFrom: 0.7,
       runLiftPower: 7,
       runRecovery: 0.37,
       runSideArc: 0.94,

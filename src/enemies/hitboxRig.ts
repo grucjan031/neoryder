@@ -6,6 +6,7 @@ import {
   footPhase,
   footSwing,
   footTravel,
+  runSupport,
   swingHeight,
   type GaitSnapshot,
 } from './enemyAnimation';
@@ -67,8 +68,29 @@ function loadRig(name: string) {
   }
   return rig;
 }
-// Wypiek zawiera położenie bioder. Końce odcinków są celami tej samej
-// kinematyki, co w Leg.plan, bez rozwiązywania kolan po stronie symulacji.
+/** Powiększenie szkieletu zapisane w samym modelu (Egzekutor, Kolos, szef ochrony), o którym
+ * `modelScale` nie wie. Wspólny wypiek `enemy_motions` i kroki są w wymiarach zwykłego manekina. */
+const sizes = new Map<string, number>();
+function rigSize(def: EnemyDefinition) {
+  if (!def.model || !motionSet(def)) return 1;
+  let size = sizes.get(def.model);
+  if (size === undefined) {
+    const pelvis = (name: string) =>
+      loadRig(name)?.clips.Walk_Loop?.frames[0]![13];
+    const own = pelvis(def.model),
+      base = pelvis('enemy_trooper');
+    size = own && base ? own / base : 1;
+    sizes.set(def.model, size);
+  }
+  return size;
+}
+function enlarge(frame: number[], size: number) {
+  if (size !== 1) for (let i = 0; i < 42; i++) frame[i]! *= size;
+  return frame;
+}
+// Klatka wchodzi i wychodzi w wymiarach zwykłego manekina.
+// Miednica idzie tak jak w BodyLayers.apply i niesie tułów z głową. Końce nóg są celami tej
+// samej kinematyki, co w Leg.plan, bez rozwiązywania kolan po stronie symulacji.
 function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
   const t = tuning.enemies.directionalGait;
   if (
@@ -102,7 +124,8 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
           1,
           Math.max(0, (b.speed / def.moveSpeed - threshold) / (1 - threshold)),
         );
-  const scale = def.boss?.modelScale ?? def.modelScale ?? 1;
+  const size = rigSize(def);
+  const scale = (def.boss?.modelScale ?? def.modelScale ?? 1) * size;
   const charge = b.move?.kind === 'charge';
   let stride = stepStride(def, jog, theta, b.speed, charge);
   if (b.move?.kind === 'charge')
@@ -122,7 +145,7 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
       i = Math.floor(u);
     const a = clip.frames[i]![k]!,
       z = clip.frames[i + 1]![k]!;
-    return a + (z - a) * (u - i);
+    return (a + (z - a) * (u - i)) / size;
   };
   const sample = (k: number) => at(walk, k) * (1 - jog) + at(run, k) * jog;
   const wave = 2 * Math.PI * footPhase(cycle, jog, 1);
@@ -132,11 +155,33 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
     Math.max(0, half - t.runLandingM) * support +
     Math.max(0, half - t.runArcM) * Math.max(0, support);
   const frontal = Math.max(0, Math.cos(theta));
-  const runWeight = charge ? 0 : jog;
   const idle =
     rig?.clips[rifleman(def) ? 'Pistol_Idle_Loop' : 'Idle_Loop']?.frames[0];
   const w = charge ? 1 : (b.gaitWeight ?? 1);
   const blend = w * w * (3 - 2 * w);
+  const runWeight = charge ? 0 : jog * blend;
+  const lean =
+    t.runLeanM * frontal +
+    (1 - frontal) * tuning.enemies.gaitMotion.forwardLeanRad * t.runHipsM;
+  const px = sample(12),
+    py = sample(13),
+    pz = sample(14);
+  const hipX = px * c + pz * s,
+    hipZ = pz * c - px * s;
+  const pelvis = [
+    hipX +
+      runWeight *
+        (frontal * (px * c - hipX) - follow * frontal * Math.sin(travel)),
+    charge
+      ? t.chargeHipsM + t.chargeBobM * Math.sin(wave) ** 2
+      : py + runWeight * (t.runHipsM + t.runBobM * Math.sin(wave) ** 4 - py),
+    hipZ +
+      runWeight *
+        (lean -
+          follow * frontal * Math.cos(travel) -
+          frontal * (px * s + hipZ)),
+  ].map((v, k) => frame[12 + k]! + (v - frame[12 + k]!) * blend);
+  const shift = pelvis.map((v, k) => v - frame[12 + k]!);
   let drop = 0;
   for (let i = 30; i <= 36; i += 6) {
     const side = i === 30 ? 1 : -1;
@@ -145,17 +190,11 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
     const along =
       (footTravel(phase, swing, charge, stride / scale, theta) * stride) /
       scale;
-    const x = sample(i),
-      z = sample(i + 2);
-    frame[i] = x * c + z * s - runWeight * follow * frontal * Math.sin(travel);
-    const height = sample(i + 1);
-    frame[i + 1] =
-      height +
-      runWeight * (t.runHipsM + t.runBobM * Math.sin(wave) ** 4 - height);
-    frame[i + 2] =
-      z * c -
-      x * s +
-      runWeight * frontal * (t.runLeanM - follow * Math.cos(travel));
+    const x = sample(i) - px,
+      z = sample(i + 2) - pz;
+    frame[i] = pelvis[0]! + x * c + z * s;
+    frame[i + 1] = pelvis[1]! + sample(i + 1) - py;
+    frame[i + 2] = pelvis[2]! + z * c - x * s;
     frame[i + 3] = side * t.stanceM * c + along * Math.sin(travel);
     frame[i + 4] =
       t.ankleHeightM +
@@ -166,21 +205,42 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
     frame[i + 5] = -side * t.stanceM * s + along * Math.cos(travel);
     if (idle && blend < 1) {
       for (let j = i + 3; j < i + 6; j++)
-        frame[j] = idle[j]! + (frame[j]! - idle[j]!) * blend;
+        frame[j] = idle[j]! / size + (frame[j]! - idle[j]! / size) * blend;
     }
-    const horizontal =
-      (frame[i]! - frame[i + 3]!) ** 2 + (frame[i + 2]! - frame[i + 5]!) ** 2;
-    drop = Math.max(
-      drop,
-      frame[i + 1]! -
-        frame[i + 4]! -
-        Math.sqrt(
-          Math.max(0, (t.legLengthM * t.reachFraction) ** 2 - horizontal),
-        ),
-    );
+    const missing = (x: number, y: number, z: number) =>
+      Math.max(
+        0,
+        frame[i + 1]! -
+          y -
+          Math.sqrt(
+            Math.max(
+              0,
+              (t.legLengthM * t.reachFraction) ** 2 -
+                (frame[i]! - x) ** 2 -
+                (frame[i + 2]! - z) ** 2,
+            ),
+          ),
+      );
+    // Ten sam podział co w Leg.plan: resztę zasięgu oddaje stopa.
+    const need = missing(frame[i + 3]!, frame[i + 4]!, frame[i + 5]!);
+    const { pull, descent, contact } = runSupport(phase, swing);
+    const reach = (contact * stride) / scale;
+    const ahead =
+      descent &&
+      descent *
+        missing(
+          side * t.stanceM * c + reach * Math.sin(travel),
+          t.ankleHeightM,
+          -side * t.stanceM * s + reach * Math.cos(travel),
+        );
+    const own = need + (Math.max(need * pull, ahead) - need) * runWeight;
+    frame[i + 4] = frame[i + 4]! + need - own;
+    drop = Math.max(drop, own);
   }
   frame[31]! -= drop;
   frame[37]! -= drop;
+  shift[1]! -= drop;
+  for (let i = 0; i < 30; i++) frame[i]! += shift[i % 3]!;
 }
 const motion = new MotionSample();
 const buffers = new WeakMap<EnemySnapshot, number[]>();
@@ -190,6 +250,7 @@ export function sampleHitboxPose(
   out?: number[],
 ): number[] | undefined {
   const selected = motion.select(def, state);
+  const size = rigSize(def);
   if (selected) {
     const shared = loadRig('enemy_motions');
     const clip = shared?.clips[selected];
@@ -230,10 +291,11 @@ export function sampleHitboxPose(
       const u = state.stateTimeS / tuning.enemies.enemyMotions.reactionFadeS;
       if (standing)
         for (let k = 0; k < 30; k++)
-          frame[k] = standing[k]! + (frame[k]! - standing[k]!) * u;
+          frame[k] =
+            standing[k]! / size + (frame[k]! - standing[k]! / size) * u;
     }
     if (motion.layered) walkingLegs(def, state, frame);
-    return frame;
+    return enlarge(frame, size);
   }
   const rig = loadRig(
     def.model ?? (rifleman(def) ? 'enemy_gunner' : 'enemy_trooper'),
@@ -266,10 +328,11 @@ export function sampleHitboxPose(
         b = clip.frames[Math.min(Math.ceil(t), clip.frames.length - 1)]!;
       for (let j = 0; j < frame.length; j++)
         frame[j] =
-          frame[j]! + (a[j]! + (b[j]! - a[j]!) * (t % 1)) * weights[index]!;
+          frame[j]! +
+          ((a[j]! + (b[j]! - a[j]!) * (t % 1)) * weights[index]!) / size;
     }
     walkingLegs(def, state, frame);
-    return frame;
+    return enlarge(frame, size);
   }
   const selection = selectEnemyAnimation(def, state);
   const knocked =
@@ -336,7 +399,8 @@ export function deathOrigins(
   const b = actor.enemy.current;
   const last = loadRig('enemy_motions')?.clips[actor.clip]?.frames.at(-1);
   if (!last || !b.death) return;
-  const scale = actor.enemy.definition.modelScale ?? 1;
+  const def = actor.enemy.definition;
+  const scale = (def.boss?.modelScale ?? def.modelScale ?? 1) * rigSize(def);
   const point = (k: number) => {
     const p = hitboxPoint(last, k, scale, b.bodyYaw ?? b.yaw, 0);
     p.x += b.position.x + slide * b.death!.dir.x;

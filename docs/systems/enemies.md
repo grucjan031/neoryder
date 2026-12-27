@@ -1205,7 +1205,7 @@ W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate
 
 ## Poza a trafienie
 
-Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
+Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. U wrogów ze wspólnymi klipami (`enemy_motions`) wychylenia nie dodaje, bo mają je klipy. Tułów i głowę niesie wtedy ta sama miednica co w widoku: obniża się w podporze i wyprzedza stopy w biegu (`walkingLegs`). Egzekutor, Kolos i szef ochrony mają szkielet powiększony w samym modelu (1,2×), o czym `modelScale` nie wie. `rigSize` odczytuje to z wypieku i powiększa wspólne klipy, więc strefa głowy leży na hełmie. Pilnuje tego `animRun.test.ts` („strefy trafień leżą na modelu”). Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
 
 ### Warianty danych (B-Z10)
 

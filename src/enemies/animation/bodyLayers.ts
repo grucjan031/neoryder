@@ -10,7 +10,7 @@ import {
   pitchElbows,
 } from './clips';
 import { angleDelta } from '../locomotion';
-import { Motion, clamp, rad, smooth } from './motion';
+import { Motion, bodyScale, clamp, rad, smooth } from './motion';
 import { Leg } from './leg';
 
 const up = new Vector3(0, 1, 0),
@@ -259,7 +259,7 @@ export class BodyLayers {
       swing,
       b.speed > 0,
       weight,
-      d.modelScale ?? 1,
+      bodyScale(this.hips),
       b.bodyYaw ?? b.yaw,
       b.position.y,
     );
@@ -276,7 +276,7 @@ export class BodyLayers {
     shift?: Vector3,
     step?: CatchStep,
   ) {
-    const { definition: def, current: b } = this.enemy;
+    const { current: b } = this.enemy;
     const t = tuning.enemies.directionalGait;
     const m = this.motion;
     this.save();
@@ -322,9 +322,7 @@ export class BodyLayers {
     pelvis.premultiply(turn);
     position.copy(hips.position).applyQuaternion(parent).applyQuaternion(turn);
     if (run) {
-      const half =
-        (m.stride * t.jogContact) /
-        (2 * (def.boss?.modelScale ?? def.modelScale ?? 1));
+      const half = (m.stride * t.jogContact) / (2 * bodyScale(hips));
       const frontal = Math.max(0, Math.cos(m.direction));
       // Przy długim kroku miednica nadąża za nogą podporową. Przed
       // oderwaniem dodatkowo cofamy ją o nadmiar zasięgu zakrocznego.
@@ -365,18 +363,12 @@ export class BodyLayers {
     if (stepping || displaced) {
       const scale = hips.getWorldScale(lateral).y;
       if (shift) position.addScaledVector(shift, 1 / scale);
+      const size = bodyScale(hips);
       let drop = 0;
       for (const leg of this.legs)
         drop = Math.max(
           drop,
-          leg.plan(
-            m,
-            position,
-            pelvis,
-            def.boss?.modelScale ?? def.modelScale ?? 1,
-            liveStance,
-            scale,
-          ),
+          leg.plan(m, position, pelvis, size, liveStance, scale),
         );
       const stand = 1 - smooth(m.moving ? m.weight : 0);
       if (step && (step.reach > 0 || step.lift > 0) && stand > 0) {

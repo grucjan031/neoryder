@@ -1308,15 +1308,7 @@ it.each(
               error,
               p.distanceTo(
                 new Vector3().copy(
-                  hitboxPoint(
-                    pose,
-                    30 + 3 * k,
-                    1,
-                    b.bodyYaw,
-                    0,
-                    (tuning.enemies.gaitMotion.forwardLeanRad * b.speed) /
-                      d.moveSpeed,
-                  ),
+                  hitboxPoint(pose, 30 + 3 * k, 1, b.bodyYaw, 0),
                 ),
               ),
             );
