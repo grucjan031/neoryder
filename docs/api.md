@@ -984,6 +984,8 @@ power_released: { power: string; user: EntityId }; // F2-09: odnowienie od puszc
 // wrogowie (#08)
 enemy_telegraph: { id: EntityId; kind: string; style?: string; durationS: number; point?: Vec3 }; // style = wariant brzmienia, point = źródło dźwięku
 enemy_footstep: { id: EntityId; point: Vec3 }; // B-Z17: krok ukrytego Cienia co `cloak.stepM` drogi, słyszalny i w napisach
+enemy_alerted: { id: EntityId; point: Vec3 }; // strażnik sam zauważył gracza (przejście unaware/suspicious → alerted); tylko dźwięk i napis
+enemy_shield_hit: { id: EntityId; point: Vec3 | null }; // tarcza Osłaniacza albo bossa przyjęła trafienie; tylko dźwięk
 enemy_stunned: { id: EntityId; durationS: number };
 enemy_healed: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z13: wiązka Sanitariusza, co krok symulacji; amount = faktycznie odnowione HP
 enemy_shielded: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z15: Osłaniacz nałożył tarczę o wytrzymałości amount na wroga id
@@ -3583,3 +3585,19 @@ W `core/metaTypes.ts` pole `MetaState.gear?: GearState` obejmuje też założone
 `MotionSample.swinging` oznacza ostatnią ćwiartkę zamachu lub aktywny wymach broni białej. Widok odczytuje to pole po wyborze klipu. Parametry `enemies.enemyMotions.trail` to czas życia `lifeS`, krycie `opacity` i ułamek długości do początku śladu `innerFrac`. Czasy przejść określają `guardFadeS` i `pistolsFadeS`. Snapshot pozostaje bez zmian.
 
 Pola opcjonalne `EnemySnapshot` opisują wyłącznie animację. `heading?: number` to azymut faktycznego kroku w świecie w radianach (od +Z ku +X), publikowany przez Assaulter, Gunner, Support i Medic. Te same klasy przekazują `targetDistanceM?: number` w metrach do rozpoznanego celu dla gestów kontaktu i rozkazu `rushing`. Assaulter wystawia `finishedMove?: EnemyMoveState['kind']` podczas regeneracji lub ogłuszenia po ruchu specjalnym. Gunner podaje `aimPitch?: number` w radianach od poziomu lufy podczas przerwy oraz `burstAgeS?: number` od początku serii do końca przerwy. Support i Medic podają `supportActionS?: number` od wezwania lub rzutu, na czas skutku i powrotu.
+
+### Nagrania: efekty, pętle i muzyka
+
+Zdarzenie `player_footstep: { id: EntityId; point: Vec3; speed: number }` wysyła kamera gracza (`player/footsteps.ts`), a nie symulacja: krok co `audio.footstep.strideBaseM + strideSpeedS × prędkość`, tylko na ziemi i poza ślizgiem. Nikt poza audio go nie słucha.
+
+`AudioSystem.setFloors(blocks: readonly FloorBlock[] | null)` podaje bloki pokoju (`position`, `size`, `rotation?`, `material?`), z których `audio/surfaces.ts` odczytuje podłoże: `surfaceAt(point): { surface: 'concrete' | 'metal' | 'wood' | 'dirt' | 'water'; level: number }`. Nazwy materiałów na podłoża zamienia `src/data/audio/surfaces.json`. Reguła SFX dostaje warunek `surface`.
+
+`SfxSound` ma dodatkowe pole `scope?: 'hub' | 'mission'`: kiedy wczytać nagrania z góry (inne wczytują się przy pierwszym użyciu, a do tego czasu gra synteza). `AudioSystemOptions.scope?` wybiera zestaw; bez niego wczytują się wszystkie. `AudioSystem.play(name, { point?, level? })` przyjmuje mnożnik głośności.
+
+`src/data/audio/loops.json` (`audio/loops.ts`, `loadLoops`): `ambience` to rodzaj źródła (`AmbienceKind | 'train'`) → `{ file, lengthS, gain }`, `voices` to pętle `blade` (ostrze w ręce gracza) i `drone` (silnik drona). Plik ma na obu końcach margines `audio.loopMarginS`, więc zapętla się między `margin` a `margin + lengthS`. Rodzaj bez wpisu albo bez wczytanego pliku gra syntezą. `LoopLibrary.request(kind): Promise<boolean>` wczytuje plik najwyżej raz, `get(kind)` oddaje bufor. `prepareAmbience()` czeka na pętle użytych rodzajów najwyżej `audio.loopWaitS`; później wczytane nagranie zastępuje syntezę z przenikaniem `audio.loopFadeS`.
+
+`MusicLoop.recordings?: MusicRecording[]` w `music.json` podmienia syntezę pętli na pliki z `public/assets/music/`: `{ file, gain = 1, loopStartS = 0, loopEndS = koniec pliku, loopFadeS = 1, sync? }`. Pierwszy przebieg gra od początku pliku. W `loopEndS` drugi egzemplarz wchodzi od `loopStartS` i przenika się z pierwszym przez `loopFadeS` ze stałą mocą, w czasie `AudioContext`. Kilka nagrań to warianty: pierwszy z seeda, kolejne po kolei. Utwory o tym samym `sync` przechodzą jeden w drugi w tej samej fazie pętli. `MusicSystemOptions.loadTrack?` pobiera plik, `MusicSystem.preload(id)` wczytuje go z wyprzedzeniem, w pamięci zostaje `audio.musicKeep` utworów. `tracks` zostają jako zapas.
+
+Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `club` i `clubCombat`. Pole pokoju `music?: RoomMusic` = `{ calm?, combat?, boss?, stealth?, clearZone?: { minX, maxX, minZ, maxZ, fadeM } }` ma pierwszeństwo przed paletą misji. `RoomScene` wysyła przy starcie `room_music: { music: RoomMusic | null; next: 'combat' | 'boss' }`. `MusicDirector.muffledAt(point)` (0–1) mówi, jak bardzo muzyka jest za ścianą, a `MusicSystem.setMuffled(amount)` ustawia filtr dolnoprzepustowy. `MusicDirectorOptions.onNext?(id)` zapowiada utwór do wczytania: walkę lub bossa podczas spokoju, spokój podczas walki.
+
+`src/data/audio/uiSamples.json`: nazwa dźwięku interfejsu → lista `{ file, gain }`; `UiSounds` losuje kolejno i ma zapas w przepisie.

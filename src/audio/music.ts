@@ -4,6 +4,7 @@ import {
   ALL_MUSIC_LOOPS,
   compileTrack,
   loopSteps,
+  recordingSpan,
   stepSeconds,
 } from './musicSchema';
 import type {
@@ -11,6 +12,7 @@ import type {
   MusicEvent,
   MusicLoop,
   MusicLoopId,
+  MusicRecording,
   MusicState,
   MusicTrack,
   ToneTrack,
@@ -40,6 +42,16 @@ export interface MusicSystemOptions {
   lookaheadS?: number;
   /** Okres tyknięcia harmonogramu (ms). */
   intervalMs?: number;
+  /** Pobiera plik utworu (public/assets/music/); brak = tylko synteza. */
+  loadTrack?: (file: string) => Promise<ArrayBuffer>;
+}
+
+/** Plik utworu z public/assets/music/. */
+export function fetchTrack(file: string): Promise<ArrayBuffer> {
+  return fetch(`/assets/music/${file}`).then((r) => {
+    if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+    return r.arrayBuffer();
+  });
 }
 
 interface ScheduledEvent {
@@ -62,6 +74,17 @@ interface Run {
   step: number;
   /** Czas kontekstu następnego kroku. */
   time: number;
+  /**
+   * Nagranie grane zamiast nut. `step` liczy wtedy przebiegi, `time` to chwila, w której odtwarzanie
+   * dochodzi do `offsetS` w pliku, a `anchor` łączy zegar z pozycją (do przejść w fazie).
+   */
+  recorded: {
+    recording: MusicRecording;
+    buffer: AudioBuffer;
+    offsetS: number;
+    anchor: { time: number; positionS: number };
+  } | null;
+  sources: AudioBufferSourceNode[];
 }
 
 const SILENCE = 0.0001;
@@ -79,9 +102,25 @@ export class MusicSystem {
   private radioActive = false;
   private noise: AudioBuffer | null = null;
   private readonly rng: Rng;
+  /** Osobny generator: wybór nagrania nie zależy od liczby zagranych nut. */
+  private readonly variants: Rng;
   private readonly compiled = new Map<MusicLoopId, CompiledLoop>();
   private run: Run | null = null;
-  private fading: { bus: GainNode; endTime: number }[] = [];
+  private fading: {
+    bus: GainNode;
+    endTime: number;
+    sources: AudioBufferSourceNode[];
+  }[] = [];
+  /** Wczytane pliki utworów, najdawniej używany pierwszy (najwyżej `musicKeep`). */
+  private readonly recordings = new Map<string, AudioBuffer>();
+  private readonly loading = new Set<string>();
+  private readonly failed = new Set<string>();
+  /** Numer nagrania na następne wejście w stan (kolejno po wariantach). */
+  private readonly turn = new Map<MusicLoopId, number>();
+  private filter: BiquadFilterNode | null = null;
+  private muffled = 0;
+  /** Czekanie na plik żądanego utworu: do tej chwili gra to, co grało. */
+  private waiting: { id: MusicLoopId; until: number } | null = null;
   private wanted: MusicState = 'off';
   private timerHandle: unknown = null;
   private disposed = false;
@@ -93,6 +132,7 @@ export class MusicSystem {
     private readonly opts: MusicSystemOptions,
   ) {
     this.rng = new Rng(opts.seed ?? 'music');
+    this.variants = new Rng(`${opts.seed ?? 'music'}:variants`);
     for (const id of ALL_MUSIC_LOOPS) {
       const loop = def.loops[id];
       const total = loopSteps(loop);
@@ -150,12 +190,17 @@ export class MusicSystem {
     const now = ctx.currentTime;
     this.fading = this.fading.filter((f) => {
       if (f.endTime > now) return true;
+      stopSources(f.sources);
       f.bus.disconnect();
       return false;
     });
     const run = this.run;
     if (!run) return;
     const horizon = now + (this.opts.lookaheadS ?? 1.5);
+    if (run.recorded) {
+      this.scheduleRecording(run, run.recorded, horizon);
+      return;
+    }
     const lag = now - run.time;
     if (lag > this.opts.tuning.audio.musicMaxCatchUpS) {
       const skipped = Math.floor(
@@ -169,6 +214,34 @@ export class MusicSystem {
       run.step++;
       run.time += run.compiled.stepS;
     }
+  }
+
+  /** Wczytuje nagranie utworu z wyprzedzeniem (bez skutku, gdy go nie ma w danych). */
+  preload(id: MusicLoopId): void {
+    const next = this.disposed ? null : this.pick(id);
+    if (next && this.ctx) this.request(next.file, this.ctx);
+  }
+
+  /** 0 = czysto, 1 = muzyka zza ściany (filtr dolnoprzepustowy). */
+  setMuffled(amount: number): void {
+    const level = Math.max(0, Math.min(1, amount));
+    if (level === this.muffled || !this.ctx || !this.duck) return;
+    this.muffled = level;
+    const t = this.opts.tuning.audio.musicMuffle;
+    const now = this.ctx.currentTime;
+    if (!this.filter) {
+      this.filter = this.ctx.createBiquadFilter();
+      this.filter.type = 'lowpass';
+      this.filter.frequency.setValueAtTime(t.openHz, now);
+      this.duck.disconnect();
+      this.duck.connect(this.filter);
+      this.filter.connect(this.ctx.destination);
+    }
+    this.filter.frequency.setTargetAtTime(
+      t.openHz * (t.closedHz / t.openHz) ** level,
+      now,
+      t.smoothS,
+    );
   }
 
   setRadioActive(active: boolean): void {
@@ -211,6 +284,9 @@ export class MusicSystem {
       this.timerHandle = null;
     }
     const buses = [this.run?.bus, ...this.fading.map((f) => f.bus)];
+    for (const { sources } of [...(this.run ? [this.run] : []), ...this.fading])
+      stopSources(sources);
+    this.recordings.clear();
     this.run = null;
     this.fading = [];
     for (const bus of buses) {
@@ -226,6 +302,7 @@ export class MusicSystem {
       this.out?.gain.setValueAtTime(0, now);
       this.out?.disconnect();
       this.duck?.disconnect();
+      this.filter?.disconnect();
     } catch {
       // Kontekst mógł zostać już zamknięty.
     }
@@ -256,15 +333,39 @@ export class MusicSystem {
     if (this.wanted === 'off' && !this.run) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.out) return;
-    if (this.run && this.run.id === this.wanted) return;
+    const wanted = this.wanted;
     const now = ctx.currentTime;
-    const fade = this.def.fadeS;
+    if (this.run?.id === wanted && this.run.recorded) {
+      this.waiting = null;
+      return;
+    }
+    const pick = wanted === 'off' ? null : this.pick(wanted);
+    const buffer = pick && this.request(pick.file, ctx);
+    if (this.run?.id === wanted) {
+      this.waiting = null;
+      // Synteza grała tylko do czasu wczytania pliku.
+      if (!buffer) return;
+    } else if (pick && !buffer && this.run && this.loading.has(pick.file)) {
+      if (this.waiting?.id !== wanted)
+        this.waiting = {
+          id: wanted as MusicLoopId,
+          until: now + this.opts.tuning.audio.musicWaitS,
+        };
+      if (now < this.waiting.until) return;
+    }
+    this.waiting = null;
+    const fadeS = this.def.fadeS;
+    const old = this.run?.recorded;
     if (this.run) {
-      const old = this.run.bus;
-      old.gain.cancelScheduledValues(now);
-      old.gain.setValueAtTime(old.gain.value, now);
-      old.gain.linearRampToValueAtTime(0, now + fade);
-      this.fading.push({ bus: old, endTime: now + fade + 0.1 });
+      const { bus } = this.run;
+      bus.gain.cancelScheduledValues(now);
+      bus.gain.setValueAtTime(bus.gain.value, now);
+      bus.gain.linearRampToValueAtTime(0, now + fadeS);
+      this.fading.push({
+        bus,
+        endTime: now + fadeS + 0.1,
+        sources: this.run.sources,
+      });
       this.run = null;
     }
     if (this.wanted === 'off') return;
@@ -272,9 +373,138 @@ export class MusicSystem {
     if (!compiled) return;
     const bus = ctx.createGain();
     bus.gain.setValueAtTime(0, now);
-    bus.gain.linearRampToValueAtTime(1, now + fade);
+    bus.gain.linearRampToValueAtTime(1, now + fadeS);
     bus.connect(this.out);
-    this.run = { id: this.wanted, compiled, bus, step: 0, time: now + 0.05 };
+    this.run = {
+      id: this.wanted,
+      compiled,
+      bus,
+      step: 0,
+      time: now + 0.05,
+      recorded:
+        pick && buffer ? this.enter(pick, buffer, now + 0.05, old) : null,
+      sources: [],
+    };
+    if (this.run.recorded)
+      this.turn.set(this.wanted, (this.turn.get(this.wanted) ?? 0) + 1);
+  }
+
+  /** Nagranie na najbliższe wejście w stan; pliki z błędem są pomijane. */
+  private pick(id: MusicLoopId): MusicRecording | null {
+    const all = this.def.loops[id].recordings ?? [];
+    const usable = all.filter((rec) => !this.failed.has(rec.file));
+    if (!usable.length) return null;
+    let turn = this.turn.get(id);
+    if (turn === undefined) {
+      turn = this.variants.int(0, all.length - 1);
+      this.turn.set(id, turn);
+    }
+    return usable[turn % usable.length]!;
+  }
+
+  /** Miejsce startu: początek pliku albo faza poprzedniego utworu z tej samej grupy `sync`. */
+  private enter(
+    recording: MusicRecording,
+    buffer: AudioBuffer,
+    time: number,
+    old: Run['recorded'] | undefined,
+  ): NonNullable<Run['recorded']> {
+    let offsetS = 0;
+    if (old && recording.sync && old.recording.sync === recording.sync) {
+      const from = recordingSpan(old.recording, old.buffer.duration);
+      const to = recordingSpan(recording, buffer.duration);
+      const at = old.anchor.positionS + time - old.anchor.time - from.startS;
+      const loopS = to.endS - to.startS;
+      const phase = wrap(at, from.endS - from.startS);
+      offsetS = to.startS + wrap(phase, loopS);
+    }
+    return {
+      recording,
+      buffer,
+      offsetS,
+      anchor: { time, positionS: offsetS },
+    };
+  }
+
+  /** Bufor nagrania; gdy go jeszcze nie ma, zaczyna wczytywanie i oddaje null. */
+  private request(file: string, ctx: AudioBackend): AudioBuffer | null {
+    const ready = this.recordings.get(file);
+    if (ready) {
+      this.recordings.delete(file);
+      this.recordings.set(file, ready);
+      return ready;
+    }
+    const { loadTrack } = this.opts;
+    if (
+      !loadTrack ||
+      !ctx.decodeAudioData ||
+      this.loading.has(file) ||
+      this.failed.has(file)
+    )
+      return null;
+    this.loading.add(file);
+    void loadTrack(file)
+      .then((bytes) => ctx.decodeAudioData!(bytes))
+      .then((buffer) => {
+        if (this.disposed) return;
+        this.recordings.set(file, buffer);
+        // Rozkodowany utwór zajmuje dziesiątki MB: zostają tylko ostatnio używane.
+        const keep = Math.max(2, this.opts.tuning.audio.musicKeep);
+        for (const old of [...this.recordings.keys()]) {
+          if (this.recordings.size <= keep) break;
+          this.recordings.delete(old);
+        }
+      })
+      .catch(() => this.failed.add(file))
+      .finally(() => this.loading.delete(file));
+    return null;
+  }
+
+  /**
+   * Kolejne przebiegi nagrania w czasie AudioContext: drugi egzemplarz wchodzi w punkcie pętli
+   * i przenika się z pierwszym ze stałą mocą.
+   */
+  private scheduleRecording(
+    run: Run,
+    rec: NonNullable<Run['recorded']>,
+    horizon: number,
+  ): void {
+    const ctx = this.ctx!;
+    const { recording, buffer } = rec;
+    const span = recordingSpan(recording, buffer.duration);
+    while (run.time < horizon) {
+      const now = ctx.currentTime;
+      const start = run.time;
+      const leaveAt = start + (span.endS - rec.offsetS) - span.leadS;
+      const stopAt = leaveAt + span.fadeS;
+      rec.anchor = { time: start, positionS: rec.offsetS };
+      if (stopAt > now) {
+        const begin = Math.max(start, now);
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        const env = ctx.createGain();
+        if (run.step > 0 && begin === start)
+          fade(env.gain, start, span.fadeS, recording.gain, true);
+        else env.gain.setValueAtTime(recording.gain, begin);
+        if (leaveAt > begin)
+          fade(env.gain, leaveAt, span.fadeS, recording.gain, false);
+        source.connect(env);
+        env.connect(run.bus);
+        source.start(begin, rec.offsetS + begin - start);
+        source.stop(stopAt);
+        run.sources.push(source);
+        source.onended = () => {
+          source.disconnect();
+          env.disconnect();
+          const at = run.sources.indexOf(source);
+          if (at >= 0) run.sources.splice(at, 1);
+        };
+        this.scheduledEvents++;
+      }
+      run.step++;
+      run.time = leaveAt;
+      rec.offsetS = span.startS - span.leadS;
+    }
   }
 
   private scheduleStep(run: Run): void {
@@ -453,5 +683,37 @@ export class MusicSystem {
       source.disconnect();
       for (const node of rest) node.disconnect();
     };
+  }
+}
+
+function stopSources(sources: AudioBufferSourceNode[]): void {
+  for (const source of sources.splice(0))
+    try {
+      source.stop();
+    } catch {
+      // Źródło mogło się już zakończyć.
+    }
+}
+
+function wrap(value: number, length: number): number {
+  return ((value % length) + length) % length;
+}
+
+const FADE_STEPS = 8;
+
+/** Przenikanie o stałej mocy (ćwiartka sinusa) z krótkich odcinków prostych. */
+function fade(
+  param: AudioParam,
+  at: number,
+  durationS: number,
+  gain: number,
+  rising: boolean,
+): void {
+  for (let i = 0; i <= FADE_STEPS; i++) {
+    const angle = ((rising ? i : FADE_STEPS - i) / FADE_STEPS) * (Math.PI / 2);
+    const value = gain * Math.sin(angle);
+    if (i === 0) param.setValueAtTime(value, at);
+    else
+      param.linearRampToValueAtTime(value, at + (durationS * i) / FADE_STEPS);
   }
 }

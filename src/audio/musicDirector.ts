@@ -1,6 +1,12 @@
 import type { EntityId, EventBus } from '../core/events';
+import type { Vec3 } from '../core/math';
 import { JUKEBOX_LOOPS } from './musicSchema';
-import type { MusicState } from './musicSchema';
+import type {
+  MusicLoopId,
+  MusicPalette,
+  MusicState,
+  RoomMusic,
+} from './musicSchema';
 
 export interface MusicDirectorOptions {
   /** Zegar w sekundach (monotoniczny); w testach atrapa. */
@@ -10,6 +16,8 @@ export interface MusicDirectorOptions {
   /** Ile sekund walka trwa po ostatniej aktywności (histereza). */
   combatHoldS?: number;
   onDuck?: (active: boolean) => void;
+  /** Utwór, który pewnie zagra następny (walka po spokoju): można go wczytać z wyprzedzeniem. */
+  onNext?: (id: MusicLoopId) => void;
 }
 
 /**
@@ -29,7 +37,10 @@ export class MusicDirector {
   private silenced = false;
   /** Numer utworu szafy grającej (0 = domyślny calm); kryjówka startuje od 0. */
   private jukebox = 0;
-  private palette?: import('./musicSchema').MusicPalette;
+  private palette?: MusicPalette;
+  private room: RoomMusic | null = null;
+  /** Co wczytać z wyprzedzeniem, gdy trwa spokój; null w kryjówce (tam nie ma walki). */
+  private ahead: 'combat' | 'boss' | null = null;
   private stealth = false;
   /** W zasięgu słychać koncert na żywo: szafa milknie. */
   private live = false;
@@ -67,6 +78,12 @@ export class MusicDirector {
         this.palette = palette;
         this.stealth = stealth;
         this.poll();
+      }),
+      bus.on('room_music', ({ music, next }) => {
+        this.room = music;
+        this.ahead = next;
+        this.poll();
+        this.announce();
       }),
       bus.on('radio_line', ({ phase }) => this.opts.onDuck?.(phase === 'open')),
       bus.on('alarm_raised', () => {
@@ -142,6 +159,29 @@ export class MusicDirector {
     if (next === this.current) return;
     this.current = next;
     this.opts.onState(next);
+    this.announce();
+  }
+
+  /** Zapowiada utwór, który pewnie zagra jako następny: walkę po spokoju, spokój po walce. */
+  private announce(): void {
+    if (!this.ahead || this.override) return;
+    const fighting =
+      this.current === this.loop('combat') ||
+      this.current === this.loop('boss');
+    this.opts.onNext?.(this.loop(fighting ? 'calm' : this.ahead));
+  }
+
+  private loop(kind: keyof MusicPalette): MusicLoopId {
+    return this.room?.[kind] ?? this.palette?.[kind] ?? kind;
+  }
+
+  /** 0 = muzyka w tym miejscu czysta, 1 = całkiem za ścianą (tylko pokoje z `clearZone`). */
+  muffledAt(point: Vec3): number {
+    const zone = this.room?.clearZone;
+    if (!zone) return 0;
+    const dx = Math.max(zone.minX - point.x, 0, point.x - zone.maxX);
+    const dz = Math.max(zone.minZ - point.z, 0, point.z - zone.maxZ);
+    return Math.min(1, Math.hypot(dx, dz) / zone.fadeM);
   }
 
   dispose(): void {
@@ -150,12 +190,12 @@ export class MusicDirector {
 
   private compute(): MusicState {
     if (this.override) return this.override;
-    if (this.silenced) return this.palette?.calm ?? 'calm';
-    if (this.bossId !== null) return this.palette?.boss ?? 'boss';
+    if (this.silenced) return this.loop('calm');
+    if (this.bossId !== null) return this.loop('boss');
     if (this.waveActive || this.opts.now() < this.combatUntil)
-      return this.palette?.combat ?? 'combat';
-    if (this.palette)
-      return this.stealth ? this.palette.stealth : this.palette.calm;
+      return this.loop('combat');
+    if (this.palette) return this.loop(this.stealth ? 'stealth' : 'calm');
+    if (this.room?.calm) return this.room.calm;
     if (this.live) return 'off';
     return JUKEBOX_LOOPS[this.jukebox] ?? 'calm';
   }

@@ -1,3 +1,4 @@
+import { roomMusicSchema } from '../audio/musicSchema';
 import {
   elevatorSchema,
   validateElevators,
@@ -291,6 +292,8 @@ export const roomSchema = z
       })
       .optional(),
     arena: arenaSchema.optional(),
+    /** Własne utwory pokoju i strefa, poza którą słychać je zza ściany; docs/systems/audio.md. */
+    music: roomMusicSchema.optional(),
     blocks: z.array(roomBlockSchema),
     civilians: z
       .array(

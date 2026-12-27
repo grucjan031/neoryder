@@ -1,0 +1,58 @@
+{
+  "toleranceM": 0.35,
+  "rules": [
+    { "surface": "concrete", "match": ["carpet", "rubber"], "level": 0.5 },
+    { "surface": "water", "match": ["water", "puddle", "flood_floor"] },
+    {
+      "surface": "wood",
+      "match": [
+        "wood",
+        "plank",
+        "parquet",
+        "oak",
+        "walnut",
+        "tatami",
+        "sleeper_wood"
+      ]
+    },
+    {
+      "surface": "dirt",
+      "match": [
+        "dirt",
+        "slag",
+        "ballast",
+        "snow",
+        "junk_ground",
+        "run29_ground",
+        "grass",
+        "gravel",
+        "moss",
+        "mud",
+        "soil",
+        "sand",
+        "nat_"
+      ]
+    },
+    {
+      "surface": "metal",
+      "match": [
+        "metal",
+        "steel",
+        "grating",
+        "tread",
+        "mesh",
+        "checker",
+        "corrugated",
+        "container",
+        "crane",
+        "machine",
+        "rust",
+        "hull",
+        "deck",
+        "graphite",
+        "maglev",
+        "turbine"
+      ]
+    }
+  ]
+}

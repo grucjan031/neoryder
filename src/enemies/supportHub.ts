@@ -87,6 +87,10 @@ export class SupportHub {
       return 1;
     const taken = Math.min(entry.hp, info.amount);
     entry.hp -= taken;
+    this.bus.emit('enemy_shield_hit', {
+      id: entry.targetId,
+      point: info.point ? { ...info.point } : null,
+    });
     if (entry.hp <= 1e-9) this.dropEntry(entry, 'broken');
     return 1 - taken / info.amount;
   }

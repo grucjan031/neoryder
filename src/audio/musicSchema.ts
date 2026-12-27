@@ -17,6 +17,9 @@ const SCORE_IDS = [
   'act3Calm',
   'act3Combat',
   'stealth',
+  'menu',
+  'club',
+  'clubCombat',
 ] as const;
 export const ALL_MUSIC_LOOPS = [...SCORE_IDS, 'act1Combat'] as const;
 export type MusicLoopId = (typeof ALL_MUSIC_LOOPS)[number];
@@ -31,6 +34,24 @@ export const musicPaletteSchema = z
   })
   .strict();
 export type MusicPalette = z.infer<typeof musicPaletteSchema>;
+/** Muzyka pokoju (`roomSchema.music`): własne pętle i strefa, w której słychać je wyraźnie. */
+export const roomMusicSchema = musicPaletteSchema
+  .partial()
+  .extend({
+    /** Poza prostokątem (m) muzyka cichnie za ścianami: pełny filtr po `fadeM`. */
+    clearZone: z
+      .object({
+        minX: z.number(),
+        maxX: z.number(),
+        minZ: z.number(),
+        maxZ: z.number(),
+        fadeM: z.number().positive(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+export type RoomMusic = z.infer<typeof roomMusicSchema>;
 export const actPalettesSchema = z
   .object({
     '1': musicPaletteSchema,
@@ -111,6 +132,29 @@ export const musicTrackSchema = z.discriminatedUnion('kind', [
 export type MusicTrack = z.infer<typeof musicTrackSchema>;
 export type ToneTrack = z.infer<typeof toneTrackSchema>;
 
+/**
+ * Nagrany utwór z public/assets/music/ zamiast syntezy (`tracks` zostają jako zapas).
+ * Pierwszy przebieg gra od początku pliku; w chwili `loopEndS` drugi egzemplarz wchodzi od
+ * `loopStartS` i przenika się z wybrzmieniem pierwszego przez `loopFadeS`.
+ */
+export const recordingSchema = z
+  .object({
+    file: z.string().regex(/^[\w-]+\.(mp3|ogg|m4a|wav)$/),
+    /** Wyrównanie głośności utworu. */
+    gain: z.number().finite().positive().max(8).default(1),
+    loopStartS: z.number().finite().nonnegative().default(0),
+    /** Brak = koniec pliku. */
+    loopEndS: z.number().finite().positive().optional(),
+    loopFadeS: z.number().finite().positive().max(8).default(1),
+    /** Utwory o tej samej nazwie grają w jednej fazie: przejście trafia w to samo miejsce taktu. */
+    sync: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine((r) => r.loopEndS === undefined || r.loopEndS > r.loopStartS + 1, {
+    message: 'pętla nagrania musi trwać ponad sekundę',
+  });
+export type MusicRecording = z.infer<typeof recordingSchema>;
+
 export const musicLoopSchema = z
   .object({
     bpm: z.number().finite().min(40).max(220),
@@ -118,6 +162,8 @@ export const musicLoopSchema = z
     stepsPerBeat: z.number().int().min(1).max(8),
     bars: z.number().int().min(8).max(16),
     tracks: z.array(musicTrackSchema).min(1),
+    /** Nagrania tego stanu; przy kilku kolejne wejścia biorą kolejne (pierwsze z seeda). */
+    recordings: z.array(recordingSchema).min(1).optional(),
   })
   .strict();
 export type MusicLoop = z.infer<typeof musicLoopSchema>;
@@ -195,6 +241,9 @@ export const musicSchema = z
         act3Calm: musicLoopSchema,
         act3Combat: musicLoopSchema,
         stealth: musicLoopSchema,
+        menu: musicLoopSchema,
+        club: musicLoopSchema,
+        clubCombat: musicLoopSchema,
       })
       .strict(),
   })
@@ -259,6 +308,33 @@ export function compileTrack(loop: MusicLoop, track: MusicTrack): MusicEvent[] {
 
 export function loopSteps(loop: MusicLoop): number {
   return loop.bars * loop.beatsPerBar * loop.stepsPerBeat;
+}
+
+/** Punkty pętli przycięte do długości pliku i sposób przenikania na styku. */
+export interface RecordingSpan {
+  startS: number;
+  endS: number;
+  fadeS: number;
+  /** Ile przed `endS` wchodzi drugi egzemplarz (0 = dokładnie w `endS`). */
+  leadS: number;
+}
+
+export function recordingSpan(
+  r: MusicRecording,
+  durationS: number,
+): RecordingSpan {
+  const endS = Math.min(r.loopEndS ?? durationS, durationS);
+  const startS = Math.min(r.loopStartS, Math.max(0, endS - 1));
+  const fadeS = Math.min(r.loopFadeS, (endS - startS) / 2);
+  const tailS = durationS - endS;
+  if (tailS >= fadeS) return { startS, endS, fadeS, leadS: 0 };
+  // Za końcem pętli brakuje dźwięku: przenikanie kończy się w `endS`, a drugi egzemplarz
+  // wchodzi o tyle wcześniej w pliku, żeby takty nadal się zgadzały.
+  if (startS >= fadeS) return { startS, endS, fadeS, leadS: fadeS };
+  // Plik bez zapasu z obu stron: tylko tyle przenikania, ile jest materiału.
+  const lead = startS > tailS;
+  const shortS = Math.max(0.01, startS, tailS);
+  return { startS, endS, fadeS: shortS, leadS: lead ? shortS : 0 };
 }
 
 /** Czas jednego kroku (s). */

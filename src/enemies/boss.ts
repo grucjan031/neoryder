@@ -807,14 +807,24 @@ export class Boss implements Enemy {
         this.breakShield();
         return 0;
       }
-      return info.tags.includes('#gun') ? 0 : 1;
+      if (!info.tags.includes('#gun')) return 1;
+      this.shieldHit(info);
+      return 0;
     }
+    this.shieldHit(info);
     if (info.tags.includes(POWER_TAG) || reflected) {
       this.shieldHp = Math.max(0, this.shieldHp - info.amount);
       this.emitShield();
       if (this.shieldHp <= 0) this.breakShield();
     }
     return 0;
+  }
+
+  private shieldHit(info: DamageInfo): void {
+    this.ctx.bus.emit('enemy_shield_hit', {
+      id: this.id,
+      point: info.point ? { ...info.point } : null,
+    });
   }
 
   private breakShield(): void {

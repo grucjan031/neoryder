@@ -151,7 +151,7 @@ describe('audio S7-02 clarity', () => {
       'telegraphHeavy',
       'telegraphAim',
       'pickup',
-      'pickup',
+      'implant',
       'runReward',
     ]);
     expect(def.rules.find((r) => r.event === 'meta_rewards')?.sound).toBe(
