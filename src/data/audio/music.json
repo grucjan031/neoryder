@@ -412,8 +412,8 @@
         {
           "file": "calmRain.mp3",
           "gain": 1.38,
-          "loopStartS": 11.613,
-          "loopEndS": 73.548,
+          "loopStartS": 7.028,
+          "loopEndS": 68.963,
           "loopFadeS": 1.6
         }
       ]
@@ -553,6 +553,15 @@
             "type": "lowpass",
             "freq": 700
           }
+        }
+      ],
+      "recordings": [
+        {
+          "file": "act1Calm.mp3",
+          "gain": 1.11,
+          "loopStartS": 15.0,
+          "loopEndS": 86.996,
+          "loopFadeS": 1.6
         }
       ]
     },
