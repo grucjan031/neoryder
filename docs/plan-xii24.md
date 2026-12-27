@@ -120,6 +120,7 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | O balans po PR 136–139  | w toku, gałąź `balans`, worktree `neoryder-run30`: pomiar po ekwipunku, ostrzach żywiołów i kryciu się strzelców, wyrównanie trudności                                                                                        |
 | N oprawa misji          | zrobione, scalone 27 XII: M01, M04, M05, M06, M08 i M10 (oceny ok. 8–8,3); panel celów nie przelicza stylów co klatkę (3–4 ms mniej w misjach)                                                                                |
 | P oprawa misji, część 2 | w toku, gałąź `misje-oprawa-2`, worktree `neoryder-run29`: M09, M02, M18, potem M07, M13, M16, M17; puste podłogi M05 i M08, schody w drzwiach M01                                                                            |
+| Pełne e2e               | w toku od 27 XII 2:27 na `1036566f` (worktree `neoryder-run28`, gałąź `e2e-koniec`, wyniki `artifacts/robocze/odbior/fala/wynik.txt`); po scaleniu O i P powtórzyć pliki, których dotyczą                                     |
 
 ## Uwagi do etapu I i 4
 
