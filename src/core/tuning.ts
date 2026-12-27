@@ -2784,6 +2784,21 @@ export const tuning = {
         /** Półkrok w tył po strzale z ciężkiej broni. */
         recoilScale: 0.6,
       },
+      /** Zgarbienie po serii: od jakiego obciążenia narasta (względem `enemyFlinchReferenceDamage`), kiedy rusza po ostatnim trafieniu, jak długo trzyma i wraca. */
+      slump: {
+        fromLoad: 1.6,
+        fullLoad: 4,
+        delayS: 0.1,
+        inS: 0.14,
+        holdS: 0.16,
+        outS: 0.55,
+        /** Atak albo celowanie prostuje sylwetkę szybciej, ale bez skoku. */
+        breakS: 0.12,
+        torsoDeg: 17,
+        headDeg: 14,
+        armDeg: 12,
+        dropM: 0.055,
+      },
       reducedFlinch: 0.45,
       torsoLimitDeg: 38,
       headLimitDeg: 38,

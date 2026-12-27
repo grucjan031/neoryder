@@ -163,7 +163,7 @@ export interface CatchStep {
 export class EnemyFlinch {
   private readonly off?: () => void;
   readonly springs: FlinchSprings;
-  private readonly saved = Array.from({ length: 9 }, () => ({
+  private readonly saved = Array.from({ length: 13 }, () => ({
     node: undefined as Object3D | undefined,
     base: new Quaternion(),
   }));
@@ -181,6 +181,11 @@ export class EnemyFlinch {
   private stepScale = 1;
   private bracing = false;
   private lastShot = Infinity;
+  /** Zgarbienie po serii trafień, 0–1. */
+  private slump = 0;
+  private slumpGoal = 0;
+  /** Waga postaci bez wagi stanu: ta zmienia się skokiem. */
+  private slumpScale = 1;
   readonly step: CatchStep = {
     dir: new Vector3(),
     side: 0,
@@ -217,6 +222,7 @@ export class EnemyFlinch {
       }
       if (e.amount <= 0) return;
       this.load += e.amount / tuning.vfx.enemyFlinchReferenceDamage;
+      this.sag();
       const yaw = b?.bodyYaw ?? b?.yaw ?? this.yaw;
       this.setDirection(e.dir, yaw);
       const body = enemy?.definition.body;
@@ -266,18 +272,42 @@ export class EnemyFlinch {
       unhit();
     };
   }
+  private sinceHit = Infinity;
+  private sag() {
+    const s = tuning.enemies.enemyMotions.slump;
+    this.sinceHit = 0;
+    this.slumpGoal = Math.max(
+      this.slumpGoal,
+      clamp(Math.max(0, this.load - s.fromLoad) / (s.fullLoad - s.fromLoad), 1),
+    );
+  }
+  /** Rusza dopiero po ostatnim trafieniu, żeby nie osłabiać odrzutów w serii. */
+  private stepSlump(dt: number) {
+    const s = tuning.enemies.enemyMotions.slump;
+    this.sinceHit += dt;
+    if (this.sinceHit > s.delayS + s.inS + s.holdS) this.slumpGoal = 0;
+    const free = this.free;
+    const goal = free && this.sinceHit > s.delayS ? this.slumpGoal : 0;
+    const rate = dt / (goal > this.slump ? s.inS : free ? s.outS : s.breakS);
+    this.slump += clamp(goal - this.slump, rate);
+  }
+  private get free() {
+    const state = this.enemy?.current.state;
+    return state === 'chase' || state === 'idle' || state === 'reposition';
+  }
   sample(dt: number, yaw: number, reduced = false) {
     this.yaw = yaw;
     const t = tuning.enemies.enemyMotions;
     this.stepRest = Math.max(0, this.stepRest - dt);
     this.brace(reduced);
+    this.stepSlump(Math.max(0, dt));
     if (
       this.springs.age === Infinity &&
       this.snapAge === Infinity &&
       this.stepAge === Infinity
     ) {
       this.load = 0;
-      return 0;
+      if (!this.slump) return 0;
     }
     this.springs.step(dt);
     this.snapAge += Math.max(0, dt);
@@ -298,6 +328,12 @@ export class EnemyFlinch {
     if (this.boss && !this.bossLeg) this.weight *= t.bossFlinch;
     else if (this.boss || def?.id === 'colossus') this.weight *= t.heavyFlinch;
     if (reduced) this.weight *= t.reducedFlinch;
+    this.slumpScale =
+      (this.boss
+        ? t.bossFlinch
+        : def?.id === 'colossus' || def?.id === 'crusher'
+          ? t.heavyFlinch
+          : 1) * (reduced ? t.reducedFlinch : 1);
     // Wygaszamy odrzut przy kontakcie i wracamy do sprężyny w recovery.
     if (def && this.enemy) {
       const time = this.enemy.current.stateTimeS;
@@ -335,12 +371,7 @@ export class EnemyFlinch {
     const t = tuning.enemies.enemyMotions;
     const c = t.catchStep;
     const step = this.step;
-    const state = this.enemy?.current.state;
-    const free =
-      this.bracing ||
-      state === 'chase' ||
-      state === 'idle' ||
-      state === 'reposition';
+    const free = this.bracing || this.free;
     if (this.stepAge === Infinity) {
       if (!free || this.stepRest > 0 || this.load < c.minLoad) return;
       const push = this.push();
@@ -399,16 +430,21 @@ export class EnemyFlinch {
     return (
       (Math.max(0, this.springs.x[Channel.Hip]!) +
         this.bodyFollow * tuning.enemies.enemyMotions.headshot.dipM) *
-      this.weight
+        this.weight +
+      this.sagging * tuning.enemies.enemyMotions.slump.dropM
     );
   }
   get tilt() {
     return this.springs.x[Channel.Leg]! * this.weight;
   }
+  private get sagging() {
+    return smooth(this.slump) * this.slumpScale;
+  }
   get active() {
     return (
-      (this.springs.age !== Infinity || this.snapAge !== Infinity) &&
-      this.weight > 0
+      this.slump > 0 ||
+      ((this.springs.age !== Infinity || this.snapAge !== Infinity) &&
+        this.weight > 0)
     );
   }
   private get bodyFollow() {
@@ -448,6 +484,15 @@ export class EnemyFlinch {
       gain * x[4]!,
       gain * x[5]! + kick * rad * this.snapRoll,
     );
+    const sag = this.sagging * rad;
+    if (sag) {
+      this.lean(torso, sag * t.slump.torsoDeg);
+      this.lean(head, sag * t.slump.headDeg);
+      // Broń bossa zostaje w swoim torze: bark oddaje pochylenie tułowia.
+      const arm = this.boss ? -t.slump.torsoDeg : t.slump.armDeg;
+      this.lean(left, sag * arm);
+      this.lean(right, sag * arm);
+    }
     if (this.boss && !this.bossLeg) {
       this.bossArm(left, x[Channel.Left]!, 1);
       this.bossArm(right, x[Channel.Right]!, -1);
@@ -487,6 +532,11 @@ export class EnemyFlinch {
       this.rotate(elbow, -this.roll * a, 0, this.pitch * a);
       this.rotate(elbow, -x[0]!, -x[1]!, -x[2]!);
     }
+  }
+  private lean(node: Object3D | undefined, angle: number) {
+    if (!node) return;
+    this.worldAxis.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
+    this.apply(node, angle);
   }
   private rotate(node: Object3D | undefined, x: number, y: number, z: number) {
     const n = Math.hypot(x, y, z);

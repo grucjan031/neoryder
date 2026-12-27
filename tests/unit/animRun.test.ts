@@ -213,12 +213,15 @@ it.each(['gunner', 'assaulter'])('A9 %s zachowuje reakcje A8', async (id) => {
     [0, 0, 0],
   ];
   for (const ref of [chest, leg, burst]) {
-    const rows = await reactionRows(
-      id,
-      ref === burst ? 6 : 1,
-      false,
-      0.18,
-      ref === leg ? 'hit-leg-l' : 'idle',
+    // Wzorzec opisuje same sprężyny; zgarbienie po serii ma osobny test niżej.
+    const rows = await withoutSlump(() =>
+      reactionRows(
+        id,
+        ref === burst ? 6 : 1,
+        false,
+        0.18,
+        ref === leg ? 'hit-leg-l' : 'idle',
+      ),
     );
     const error = Math.max(
       ...ref.flatMap((expected, i) => {
@@ -230,6 +233,91 @@ it.each(['gunner', 'assaulter'])('A9 %s zachowuje reakcje A8', async (id) => {
     );
     console.log('A9 diff', id, error);
     expect(error).toBeLessThanOrEqual(1);
+  }
+});
+async function withoutSlump<T>(run: () => Promise<T>) {
+  const { slump } = tuning.enemies.enemyMotions;
+  const saved = { ...slump };
+  Object.assign(slump, { torsoDeg: 0, headDeg: 0, armDeg: 0, dropM: 0 });
+  try {
+    return await run();
+  } finally {
+    Object.assign(slump, saved);
+  }
+}
+it.each([
+  ['assaulter', 1],
+  ['securityChief', tuning.enemies.enemyMotions.bossFlinch],
+] as const)('%s garbi się dopiero po serii trafień', async (id, weight) => {
+  const { slump, flinchSettleS } = tuning.enemies.enemyMotions;
+  const side = id === 'assaulter' ? 0.18 : -0.18;
+  const burst = await reactionRows(id, 6, false, side);
+  const plain = await withoutSlump(() => reactionRows(id, 6, false, side));
+  const single = await reactionRows(id, 1, false, side);
+  const last = 60;
+  // Odrzuty w serii zostają bez zmian.
+  for (let i = 0; i < last + Math.floor(slump.delayS * 120) - 1; i++)
+    expect(burst[i]!.torso).toBeCloseTo(plain[i]!.torso, 5);
+  // Po ustaniu sprężyn sylwetka nadal jest pochylona do przodu, po czym wraca.
+  const settled = last + Math.ceil(flinchSettleS * 120);
+  const after = burst[settled]!;
+  expect(plain[settled]!.torso).toBeLessThan(0.1);
+  expect(after.torso).toBeGreaterThan(slump.torsoDeg * weight * 0.6);
+  expect(after.torso).toBeLessThanOrEqual(slump.torsoDeg * weight + 0.1);
+  expect(after.pitch).toBeLessThan(0);
+  expect(burst.at(-1)!.torso).toBeLessThan(after.torso);
+  // Pojedyncze trafienie nie zgina.
+  expect(single[48]!.torso).toBeLessThan(0.1);
+});
+it('celowanie prostuje zgarbionego płynnie, a obciążenie z serii nie zostaje', async () => {
+  const { slump, flinchSettleS } = tuning.enemies.enemyMotions;
+  const a = await take('gunner', 'idle');
+  const b = await take('gunner', 'idle');
+  const hit = () =>
+    a.bus.emit('damage_dealt', {
+      source: null,
+      target: 1,
+      amount: 25,
+      knockback: 0,
+      killed: false,
+      tags: ['#gun'],
+      point: { x: 0.18, y: a.def.body!.centerY, z: 0 },
+      dir: { x: 0, y: 0, z: -1 },
+      headshot: false,
+    });
+  const lean = () =>
+    a
+      .bone('spine003')
+      .getWorldQuaternion(new Quaternion())
+      .angleTo(b.bone('spine003').getWorldQuaternion(new Quaternion())) / rad;
+  try {
+    const step = () => {
+      for (const v of [a, b]) {
+        v.track.enemy.current.stateTimeS += 1 / 120;
+        v.draw(1 / 120);
+      }
+      return lean();
+    };
+    for (let i = 0; i < 72; i++) {
+      if (i % 12 === 0) hit();
+      step();
+    }
+    let before = 0;
+    for (let i = 0; i < Math.ceil(flinchSettleS * 120); i++) before = step();
+    expect(before).toBeGreaterThan(5);
+    for (const v of [a, b])
+      Object.assign(v.track.enemy.current, { state: 'aim', stateTimeS: 0 });
+    let jump = 0;
+    for (let i = 0; i < Math.ceil(slump.breakS * 120) + 1; i++) {
+      const now = step();
+      jump = Math.max(jump, Math.abs(now - before));
+      before = now;
+    }
+    expect(jump).toBeLessThan((slump.torsoDeg / (slump.breakS * 120)) * 2);
+    expect(before).toBeLessThan(0.1);
+  } finally {
+    a.view.dispose();
+    b.view.dispose();
   }
 });
 function range(value: number, min: number, max: number) {

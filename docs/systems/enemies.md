@@ -1133,7 +1133,8 @@ wrogów od gracza. `knock 90` kieruje odrzut wzdłuż osi +X świata.
 
 Dodatnie, nieśmiertelne obrażenia wyzwalają krótkie wychylenie tułowia lub drona.
 `headshot` dodaje wychylenie głowy. Widok nakłada pozę po animacji i wygasza ją
-po `enemyFlinchDurationS`. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
+po `enemyFlinchDurationS`. Po serii trafień (`enemyMotions.slump`) sylwetka garbi się dopiero po ostatnim
+odrzucie i prostuje się powoli; atak lub celowanie prostuje ją szybciej. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
 działa osobno przez `damage_dealt.knockback`.
 
 W `?scene=ai-test&debug=1` użyj `hit 10` dla flincha, `slam` dla podrzutu
