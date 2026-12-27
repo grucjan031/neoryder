@@ -1,11 +1,13 @@
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { Group } from 'three';
+import type { BufferGeometry } from 'three';
 import type { Vec3 } from '../core/math';
 import {
   CollisionGroup,
   interactionGroups,
   type initPhysics,
 } from '../physics';
+import { batchStaticGeometry } from '../render/staticBatch';
 import type { EnemyDefinition } from './enemySchema';
 import { LaserTurretView } from './machineViews';
 import { enemyDefinitions, mountedDefinition } from './registry';
@@ -15,6 +17,7 @@ import type { EnemySnapshot, EnemyVisual } from './types';
 interface Post {
   view: TurretView | LaserTurretView;
   collider: Collider;
+  loaded: boolean;
 }
 
 /**
@@ -25,6 +28,12 @@ interface Post {
 export class MountPosts {
   readonly root = new Group();
   private readonly posts = new Map<string, Post>();
+  /**
+   * Uśpione wieżyczki się nie ruszają, więc wszystkie razem rysuje po jednej siatce na materiał.
+   * Kopia powstaje po wczytaniu modeli i od nowa po każdej zmianie stanowisk.
+   */
+  private merged?: Group;
+  private readonly geometries = new Set<BufferGeometry>();
 
   constructor(
     private readonly rapier: Awaited<ReturnType<typeof initPhysics>>,
@@ -51,7 +60,12 @@ export class MountPosts {
         .setTranslation(position.x, position.y + centerY, position.z)
         .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
     );
-    this.posts.set(key, { view, collider });
+    const post = { view, collider, loaded: false };
+    void view.loaded.then(() => {
+      post.loaded = true;
+    });
+    this.posts.set(key, post);
+    this.split();
   }
 
   private view(definition: EnemyDefinition, position: Vec3, yaw: number) {
@@ -81,6 +95,28 @@ export class MountPosts {
     post.view.dispose();
     this.world.removeCollider(post.collider, false);
     this.posts.delete(key);
+    this.split();
+  }
+
+  private merge(): void {
+    const merged = new Group();
+    for (const { view } of this.posts.values()) {
+      view.render(1);
+      merged.add(view.root.clone());
+      view.root.visible = false;
+    }
+    batchStaticGeometry(merged, this.geometries);
+    this.merged = merged;
+    this.root.add(merged);
+  }
+
+  /** Wraca do osobnych widoków; najbliższa klatka złoży je ponownie. */
+  private split(): void {
+    this.merged?.removeFromParent();
+    this.merged = undefined;
+    for (const geometry of this.geometries) geometry.dispose();
+    this.geometries.clear();
+    for (const { view } of this.posts.values()) view.render(1);
   }
 
   clear(): void {
@@ -88,6 +124,9 @@ export class MountPosts {
   }
 
   render(): void {
-    for (const { view } of this.posts.values()) view.render(1);
+    if (this.merged || !this.posts.size) return;
+    const posts = [...this.posts.values()];
+    if (posts.every((post) => post.loaded)) this.merge();
+    else for (const { view } of posts) view.render(1);
   }
 }

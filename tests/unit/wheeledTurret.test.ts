@@ -1,3 +1,4 @@
+import { Box3, Mesh } from 'three';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { ColliderDesc } from '@dimforge/rapier3d-compat';
 import { DamageSystem, Health, Hurtboxes } from '../../src/combat/damage';
@@ -216,4 +217,38 @@ it('uśpione stanowisko stoi od wczytania ze zgaszonym okiem i jest przeszkodą 
   posts.remove('a');
   expect(posts.root.children).toHaveLength(0);
   expect(c.world.colliders.len()).toBe(before);
+});
+
+it('uśpione stanowiska rysuje wspólna siatka na materiał, a zajęte znika z niej od razu', async () => {
+  const c = setup();
+  const posts = new MountPosts(rapier, c.world, false);
+  const drawn = () => {
+    const meshes: Mesh[] = [];
+    posts.root.traverseVisible((object) => {
+      if (object instanceof Mesh) meshes.push(object);
+    });
+    return meshes;
+  };
+  const width = () => {
+    const box = new Box3();
+    posts.root.updateMatrixWorld(true);
+    for (const mesh of drawn()) box.expandByObject(mesh, true);
+    return box.max.x - box.min.x;
+  };
+  posts.place('a', 'turret', { x: 3, y: 0, z: 3 }, 1);
+  posts.render();
+  const single = width();
+  const separate = drawn().length;
+  posts.place('b', 'turret', { x: 9, y: 0, z: 3 }, 1);
+  await Promise.resolve();
+  posts.render();
+  expect(drawn().length).toBeLessThan(separate / 3);
+  expect(width()).toBeCloseTo(single + 6, 3);
+  posts.remove('b');
+  expect(width()).toBeCloseTo(single, 3);
+  posts.render();
+  expect(drawn().length).toBeLessThan(separate / 3);
+  expect(width()).toBeCloseTo(single, 3);
+  posts.clear();
+  expect(posts.root.children).toHaveLength(0);
 });

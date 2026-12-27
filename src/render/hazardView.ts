@@ -6,6 +6,8 @@ import {
   Color,
   CylinderGeometry,
   Group,
+  InstancedMesh,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   CircleGeometry,
@@ -67,6 +69,14 @@ interface View {
   field?: ShaderMaterial;
   fluid?: Mesh<PlaneGeometry, ShaderMaterial>;
 }
+
+interface Posts {
+  mesh: InstancedMesh;
+  posts: readonly { id: string; matrix: Matrix4 }[];
+  hidden: Set<string>;
+}
+
+const collapsed = new Matrix4().makeScale(0, 0, 0);
 
 const fieldVertex = /* glsl */ `
   varying vec2 vUv;
@@ -149,6 +159,7 @@ export class HazardView {
   private readonly views = new Map<string, View>();
   private readonly geometries: BufferGeometry[] = [];
   private floodSign?: MeshBasicMaterial;
+  private readonly posts?: Posts;
   private readonly amber = new Color('#ffb84d');
   private readonly beamColor: Color;
   private readonly warmWhite = new Color('#fff1d6');
@@ -172,6 +183,7 @@ export class HazardView {
       this.wrecks.visible = false;
     }
     this.root.add(this.wrecks);
+    const posts: { id: string; matrix: Matrix4 }[] = [];
     for (const hazard of hazards) {
       const root = new Group();
       root.name = `hazard:${hazard.id}`;
@@ -331,23 +343,27 @@ export class HazardView {
         const length = direction.length();
         if (length > 0) direction.divideScalar(length);
         for (const p of [from, to]) {
-          const post = mesh(
-            new BoxGeometry(0.1, Math.max(0, p.y), 0.1),
-            getMaterial('metal'),
-          );
-          post.position.set(p.x, p.y / 2, p.z);
-          const emitter = mesh(
-            new BoxGeometry(0.2, 0.2, 0.2),
-            getMaterial('metal'),
-          );
-          emitter.position.copy(p);
-          emitter.lookAt(p === from ? to : from);
+          const post = new Matrix4()
+            .makeScale(0.1, Math.max(0, p.y), 0.1)
+            .setPosition(p.x, p.y / 2, p.z);
           const face = mesh(new BoxGeometry(0.14, 0.14, 0.012));
-          face.quaternion.copy(emitter.quaternion);
+          face.position.copy(p);
+          face.lookAt(p === from ? to : from);
+          const emitter = new Matrix4().compose(
+            p,
+            face.quaternion,
+            new Vector3(0.2, 0.2, 0.2),
+          );
+          posts.push({ id: hazard.id, matrix: post });
+          posts.push({ id: hazard.id, matrix: emitter });
           face.position
             .copy(p)
             .addScaledVector(direction, p === from ? 0.106 : -0.106);
         }
+        // Świecące czoła stoją w miejscu: jedna siatka, zanim dojdzie skalowana wiązka.
+        const merged = new Set<BufferGeometry>();
+        batchStaticGeometry(root, merged);
+        this.geometries.push(...merged);
         view.surface = mesh(new CylinderGeometry(0.03, 0.03, length, 12));
         view.surface.position.copy(from).add(to).multiplyScalar(0.5);
         if (length > 0)
@@ -392,6 +408,36 @@ export class HazardView {
         root.add(view.halo);
       }
     }
+    if (posts.length) this.posts = this.makePosts(posts);
+  }
+
+  /** Słupki i nadajniki wszystkich wiązek mają wspólny materiał, więc rysuje je jedna siatka instancji. */
+  private makePosts(posts: { id: string; matrix: Matrix4 }[]): Posts {
+    const geometry = new BoxGeometry(1, 1, 1);
+    this.geometries.push(geometry);
+    const mesh = new InstancedMesh(
+      geometry,
+      getMaterial('metal'),
+      posts.length,
+    );
+    mesh.name = 'hazard-posts';
+    posts.forEach(({ matrix }, i) => mesh.setMatrixAt(i, matrix));
+    mesh.computeBoundingSphere();
+    this.root.add(mesh);
+    return { mesh, posts, hidden: new Set() };
+  }
+
+  /** Wyłączona bramka znika razem ze słupkami. */
+  private showPosts(id: string, shown: boolean): void {
+    const all = this.posts;
+    if (!all || all.hidden.has(id) !== shown) return;
+    if (shown) all.hidden.delete(id);
+    else all.hidden.add(id);
+    all.posts.forEach((post, i) => {
+      if (post.id === id)
+        all.mesh.setMatrixAt(i, shown ? post.matrix : collapsed);
+    });
+    all.mesh.instanceMatrix.needsUpdate = true;
   }
 
   private makeWreck(position: { x: number; y: number; z: number }): Wreck {
@@ -515,6 +561,7 @@ export class HazardView {
       const view = this.views.get(state.id);
       if (!view) continue;
       view.root.visible = state.alive;
+      this.showPosts(state.id, state.alive);
       if (state.kind === 'explosive_barrel') {
         if (view.wreck)
           this.updateWreck(view.wreck, state.alive, view.root.position, stepS);
@@ -590,6 +637,7 @@ export class HazardView {
     this.root.clear();
     for (const geometry of this.geometries) geometry.dispose();
     this.geometries.length = 0;
+    this.posts?.mesh.dispose();
     this.puff.dispose();
     this.floodSign?.map?.dispose();
     this.floodSign?.dispose();

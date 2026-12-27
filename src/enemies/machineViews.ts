@@ -2386,6 +2386,8 @@ export class LaserTurretView {
   private readonly stand: Object3D[] = [];
   private chassis: RoverChassis | null = null;
   private disposed = false;
+  /** Model jest już na miejscu albo go nie będzie. */
+  readonly loaded: Promise<void> = Promise.resolve();
 
   constructor(
     private readonly enemy: EnemyVisual,
@@ -2438,7 +2440,7 @@ export class LaserTurretView {
     );
     for (const mesh of [this.core, this.aura, this.line]) mesh.visible = false;
     if (loadModels && def.drive && def.model)
-      void loadEnemyModel(def.model).then((source) => {
+      this.loaded = loadEnemyModel(def.model).then((source) => {
         if (source && !this.disposed) this.useRover(source.clone(true), height);
       });
   }

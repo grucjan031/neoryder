@@ -314,7 +314,9 @@ const route: Record<string, [number, number][]> = {
     [165, -9.2],
     [168, -4],
     [170, 0],
-    [180, 0],
+    // Za przejściem przy północnej ościeżnicy: ściana zasłania od razu przed dronem hali.
+    [176, 2.6],
+    [182, 1.6],
     [189, 0],
     [189, -7.2],
   ],

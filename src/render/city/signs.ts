@@ -32,6 +32,8 @@ import {
   disposeCityGroup,
 } from './resources';
 import { GlowQuads } from './glowQuads';
+import { SignBatch } from './signBatch';
+import type { BatchedSign } from './signBatch';
 import type { TextureLoad } from './resources';
 
 const fragment = /* glsl */ `
@@ -87,8 +89,8 @@ export function signGlowColor(
   return color;
 }
 
-interface SignState {
-  material: ShaderMaterial;
+interface SignState extends BatchedSign {
+  plane: Mesh<PlaneGeometry, ShaderMaterial>;
   def: SignDef;
   glowBase: number;
   flicker: number;
@@ -109,6 +111,9 @@ export class SignRenderer {
   /** Poświaty wszystkich napisów w jednej siatce, w kolejności `signs`. */
   private readonly halos?: GlowQuads;
   private haloScale = 0;
+  private batches: SignBatch[] = [];
+  /** Od ostatniej próby scalenia doszła tekstura. */
+  private batchPending = false;
   private disposed = false;
 
   constructor(
@@ -155,6 +160,7 @@ export class SignRenderer {
         def.texture,
         (texture) => {
           material.uniforms.map!.value = texture;
+          this.batchPending = true;
         },
       );
       const plane = new Mesh(
@@ -168,10 +174,19 @@ export class SignRenderer {
       glowColors.push(
         cityColor(signGlowColor(def, lights, tuning.city.signGlowLightRangeM)),
       );
+      const facing = new Quaternion().setFromEuler(new Euler(0, def.yaw, 0));
       const state: SignState = {
         def,
         glowBase: def.kind === 'holo' ? tuning.city.signGlowHoloFactor : 1,
         material,
+        plane,
+        matrix: new Matrix4().compose(
+          new Vector3(0, 0, tuning.city.surfaceOffsetM)
+            .applyQuaternion(facing)
+            .add(def.position),
+          facing,
+          new Vector3(def.size.w, def.size.h, 1),
+        ),
         flicker: typeof def.flicker === 'number' ? def.flicker : 0,
         pattern: typeof def.flicker === 'object' ? def.flicker : undefined,
         seed: rng.fork(String(i)).getState(),
@@ -183,16 +198,13 @@ export class SignRenderer {
       };
       if (def.kind === 'neon') {
         const f = tuning.city.signFrameM;
-        const rotation = new Quaternion().setFromEuler(
-          new Euler(0, def.yaw, 0),
-        );
-        const offset = new Vector3(0, 0, -f / 2).applyQuaternion(rotation);
+        const offset = new Vector3(0, 0, -f / 2).applyQuaternion(facing);
         frames.push(
           new Matrix4().compose(
             new Vector3(def.position.x, def.position.y, def.position.z).add(
               offset,
             ),
-            rotation,
+            facing,
             new Vector3(def.size.w + f, def.size.h + f, f),
           ),
         );
@@ -330,12 +342,28 @@ export class SignRenderer {
       if (sign.projector)
         sign.projector.material.opacity = t.holoProjectorOpacity * brightness;
     }
+    if (this.batchPending) this.batch();
+    for (const batch of this.batches) batch.sync();
+  }
+
+  /** Po wczytaniu kompletu tekstur napisy przechodzą do wspólnych siatek; własne zostają ukryte jako nośnik stanu. */
+  private batch(): void {
+    this.batchPending = false;
+    if (this.batches.length) return;
+    this.batches = SignBatch.build(this.signs, fragment);
+    for (const batch of this.batches) {
+      this.root.add(batch);
+      for (const sign of this.signs)
+        if (batch.has(sign)) sign.plane.visible = false;
+    }
   }
 
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
     this.textures.dispose();
+    for (const batch of this.batches) batch.releaseTexture();
+    this.batches.length = 0;
     disposeCityGroup(this.root);
     this.signs.length = 0;
   }

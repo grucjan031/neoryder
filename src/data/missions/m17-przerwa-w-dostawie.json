@@ -88,6 +88,7 @@
       "kind": "exit",
       "label": "Zejdź szybem na Kamienną",
       "position": { "x": -7, "y": 0.21, "z": 0 },
+      "yaw": 1.571,
       "holdS": 1,
       "unlockAfter": ["huty", "bulwar", "tama"]
     }
