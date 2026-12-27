@@ -2770,10 +2770,11 @@ export const tuning = {
         /** Świeże obrażenia względem `enemyFlinchReferenceDamage`; drobne trafienie nie ruszy bossa. */
         minLoad: 0.5,
         reachM: 0.27,
-        liftM: 0.075,
-        outS: 0.13,
-        holdS: 0.1,
-        backS: 0.24,
+        liftM: 0.055,
+        /** Stopa ląduje szybko i stoi pod ciężarem; dłuższy lot wyglądał jak zawieszenie. */
+        outS: 0.09,
+        holdS: 0.26,
+        backS: 0.17,
         restS: 0.35,
         /** Część kroku, o którą za stopą idą biodra. */
         hipShare: 0.6,

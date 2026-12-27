@@ -67,6 +67,12 @@
     "windup": 0.4098,
     "impact": 0.5082
   },
+  "Giant_Slam": {
+    "durationS": 1.22,
+    "loop": false,
+    "windup": 0.4098,
+    "impact": 0.5082
+  },
   "Execute_Cleave": {
     "durationS": 1.22,
     "loop": false,
@@ -292,6 +298,10 @@
   "Rifle_Cover_Loop": {
     "durationS": 2.4,
     "loop": true
+  },
+  "Rifle_Cover_Raise": {
+    "durationS": 0.4,
+    "loop": false
   },
   "Death_B": {
     "durationS": 0.56,

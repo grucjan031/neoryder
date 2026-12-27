@@ -92,8 +92,9 @@ const twin = [
   'Melee_Rising',
 ] as const;
 // Kolos i egzekutor biją własnym torem, a nie wspólną czwórką żołnierza.
-const giant = ['Giant_Haymaker', 'Giant_Smash'] as const;
-const executor = ['Execute_Cleave', 'Execute_Reap'] as const;
+// Trzeci cios to ciężkie dobicie, żeby seria miała finał.
+const giant = ['Giant_Haymaker', 'Giant_Smash', 'Giant_Slam'] as const;
+const executor = ['Execute_Cleave', 'Execute_Reap', 'Melee_Overhead'] as const;
 export type Strike = (
   | typeof strikes
   | typeof hammer
@@ -512,7 +513,7 @@ export class MotionSample {
     if (set === 'rifle' && cover) {
       if (cover.phase === 'peekIn' || cover.phase === 'peekOut') {
         const u = cover.phase === 'peekOut' ? cover.phaseT : 1 - cover.phaseT;
-        return this.play('Rifle_Raise', u, true, u);
+        return this.play('Rifle_Cover_Raise', u, true, u);
       }
       if (cover.phase === 'peekHold' && state === 'aim')
         return this.play('Rifle_Aim_Loop', time, true, 1);
@@ -789,6 +790,7 @@ export class MotionSample {
     if (
       'windup' in data ||
       this.clip === 'Rifle_Raise' ||
+      this.clip === 'Rifle_Cover_Raise' ||
       this.clip === 'Pistols_Raise' ||
       this.clip === 'Cast_Barrier' ||
       this.clip === 'Fuse' ||

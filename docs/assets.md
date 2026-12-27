@@ -1051,7 +1051,7 @@ wierzchy kontenerów na platformie oraz punkt odniesienia modułu ściany (wnęt
 
 ## Ruchy wrogów (`enemy_motions.glb`)
 
-93 własne klipy (same obroty kości i ruch bioder, bez siatek) na szkielecie manekina UAL.
+95 własnych klipów (same obroty kości i ruch bioder, bez siatek) na szkielecie manekina UAL.
 Pozy są zapisane w `tools/blender/enemy_motions.py` i `boss_motions.py`, wspólne narzędzia w `anim_kit.py`.
 Budowa: `tools/blender/export_motions.py`, potem `node tools/enemies/compactMotions.mjs` (usuwa zbędne klucze)
 i `node tools/hitboxes/bake.mjs --motions-only` (strefy trafień). Chód, bieg i pozy bazowe z UAL (CC0)

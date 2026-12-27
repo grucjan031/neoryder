@@ -164,7 +164,8 @@ export class MotionPlayer {
     const aligned =
       (this.last === 'Pistols_Raise' && clip === 'Pistols_Aim_Loop') ||
       (this.last === 'Pistols_Ready_Loop' && clip === 'Pistols_Raise') ||
-      (this.last === 'Rifle_Raise' && clip === 'Rifle_Aim_Loop') ||
+      ((this.last === 'Rifle_Raise' || this.last === 'Rifle_Cover_Raise') &&
+        clip === 'Rifle_Aim_Loop') ||
       (this.last === 'Rifle_Ready_Loop' && clip === 'Rifle_Raise') ||
       (this.last === 'Rifle_Aim_Loop' && isRifleShot(clip));
     if (
