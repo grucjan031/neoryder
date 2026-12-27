@@ -867,10 +867,20 @@ it('obraca ramę wyjścia przodem do nadchodzącego gracza', () => {
         ) < 1e-6 && Math.abs(o.rotation.y - exit.yaw!) < 1e-6,
     );
     expect(frame, mission.id).toBeDefined();
-    // Checkpoint przed wyjściem leży po stronie, na którą rama patrzy.
-    const to = levelDefinitions
-      .get(mission.level!)!
-      .checkpoints.at(-1)!.position;
+    // Gracz nadchodzi od poprzedniego celu, a gdy ten leży przy samej ramie albo jest ich kilka, od ostatniego checkpointu.
+    const before = mission.objectives.filter((o) =>
+      exit.unlockAfter?.includes(o.id),
+    );
+    const last =
+      before.length === 1 && 'position' in before[0]!
+        ? before[0].position
+        : undefined;
+    const near =
+      !last ||
+      Math.hypot(last.x - exit.position.x, last.z - exit.position.z) < 2;
+    const to = near
+      ? levelDefinitions.get(mission.level!)!.checkpoints.at(-1)!.position
+      : last;
     const dot =
       (to.x - exit.position.x) * Math.sin(exit.yaw) +
       (to.z - exit.position.z) * Math.cos(exit.yaw);
