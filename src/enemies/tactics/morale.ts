@@ -59,11 +59,17 @@ export class Morale {
     if (!alive(victim) || !this.strength) return;
     const t = this.t.tactics;
     let survivors = 0;
-    for (const e of group) if (e !== victim && alive(e)) survivors++;
+    // Elita chodząca grupami (Strażnicy Helixu) to szeregowi; dowódcą jest dopiero jej ostatni.
+    let leader = !!victim.definition.elite;
+    for (const e of group)
+      if (e !== victim && alive(e)) {
+        survivors++;
+        if (e.definition.id === victim.definition.id) leader = false;
+      }
     const threshold = (survivors + this.count + 1) * t.lossFraction;
     this.deaths[this.count++] = this.now;
     const broken =
-      victim.definition.elite ||
+      leader ||
       victim.definition.kind === 'support' ||
       (this.count >= threshold && this.count - 1 < threshold);
     const at = victim.current.position;
@@ -81,7 +87,7 @@ export class Morale {
           }
           break;
         case 'disciplined':
-          if (!broken) break;
+          if (!broken || o.steadyS > 0) break;
           if (d.kind === 'gunner')
             this.retreat(o, group, t.regroupS * this.strength, false);
           else if (d.kind === 'assaulter')
@@ -94,8 +100,11 @@ export class Morale {
   update(o: Orders, group: readonly Enemy[], dt: number): boolean {
     const e = o.enemy,
       t = this.t.tactics;
+    o.steadyS = Math.max(0, o.steadyS - dt);
+    const shaken = e.current.shaken;
     o.moraleS = Math.max(0, o.moraleS - dt);
     if (o.moraleS <= 1e-6) {
+      if (shaken) o.steadyS = t.steadyS;
       if (o.rushing) e.stats?.removeBySource(this.speed.source);
       o.rushing = false;
       o.retreat = undefined;

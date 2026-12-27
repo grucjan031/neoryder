@@ -2589,6 +2589,8 @@ export const tuning = {
       lossFraction: 0.5,
       regroupS: 2.5,
       hesitateS: 0.8,
+      /** Po odwrocie lub wahaniu wróg tyle sekund nie ulega kolejnej panice oddziału. */
+      steadyS: 12,
       rushS: 4,
       rushSpeed: 1.15,
       fleeHp: 0.3,

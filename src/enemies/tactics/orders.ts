@@ -15,6 +15,8 @@ export class Orders {
   originalGoal?: Vec3;
   originalFinal?: boolean;
   moraleS = 0;
+  /** Po odwrocie wróg przez ten czas nie ulega kolejnej panice. */
+  steadyS = 0;
   fled = false;
   retreat?: Vec3;
   rushing = false;

@@ -1647,6 +1647,11 @@ export class Gunner implements Enemy {
       this.coverPhase !== null ||
       (this.cover?.active ?? false) ||
       this.peekS > epsilon;
+    // Pełna zapowiedź z linią strzału ma skończyć się strzałem, a nie dalszym marszem trasą.
+    const committed =
+      los &&
+      distance <= this.maxRange &&
+      (s.state === 'aim' || s.state === 'burst');
     const march = orders?.moving
       ? this.moveGoal
       : this.indirect || offer
@@ -1658,6 +1663,7 @@ export class Gunner implements Enemy {
               (this.routeToPlayer
                 ? !busy &&
                   !engage &&
+                  !committed &&
                   // Bez linii strzału idzie do gracza także ostatnim prostym odcinkiem, zamiast stać za osłoną.
                   (!los ||
                     this.moveGoalFinal === false ||
