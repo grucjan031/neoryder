@@ -7,6 +7,8 @@ import {
   CylinderGeometry,
   Mesh,
   MeshBasicMaterial,
+  type Object3D,
+  SkinnedMesh,
 } from 'three';
 import {
   MotionSample,
@@ -978,6 +980,75 @@ it.each([
   if (heavy) expect(back).toBeGreaterThan(catchStep.reachM * 0.5);
   else expect(travel[1]).toBeLessThan(0.01);
 });
+// Snajper i Sieciarz celują z policzkiem na kolbie, stąd niższy próg.
+it.each([
+  ['rocketeer', 0.1],
+  ['grenadier', 0.1],
+  ['mortarman', 0.1],
+  ['netter', 0.05],
+  ['sniper', 0.05],
+] as const)(
+  '%s nie wbija broni w twarz przy odrzucie i ładowaniu',
+  async (id, limit) => {
+    const def = { ...enemyDefinitions.get(id)! };
+    await prepareEnemyView(def);
+    const bus = new EventBus();
+    const track = animationTrack(def, 'aim-fire-reload', bus);
+    const view = createEnemyView(track.enemy, true, bus);
+    await Promise.resolve();
+    const head = view.root.getObjectByName('DEF-head')!;
+    const skin = view.root.getObjectByName('armored_body')!;
+    const weapon = view.root.getObjectByName('rifle')!;
+    const points = (root: Object3D) => {
+      const found: { mesh: Mesh; local: Vector3[] }[] = [];
+      root.traverse((node) => {
+        if (!(node instanceof Mesh) || node instanceof SkinnedMesh) return;
+        const position = node.geometry.getAttribute('position');
+        const local = Array.from({ length: position.count }, (_, i) =>
+          new Vector3().fromBufferAttribute(position, i),
+        );
+        found.push({ mesh: node, local });
+      });
+      return found;
+    };
+    const helmet = points(head);
+    const gun = points(weapon);
+    const center = new Vector3();
+    const p = new Vector3();
+    let closest = Infinity;
+    let at = 0;
+    track.advance(track.length, () => {
+      view.render(1, SIM_DT);
+      Reflect.apply(skin.onBeforeRender, skin, []);
+      view.root.updateMatrixWorld(true);
+      const { state } = track.enemy.current;
+      if (track.frame % 3 || (state !== 'burst' && state !== 'cooldown'))
+        return;
+      let count = 0;
+      center.setScalar(0);
+      for (const { mesh, local } of helmet)
+        for (const v of local) {
+          center.add(p.copy(v).applyMatrix4(mesh.matrixWorld));
+          count++;
+        }
+      center.divideScalar(count);
+      for (const { mesh, local } of gun)
+        for (const v of local) {
+          const gap = p
+            .copy(v)
+            .applyMatrix4(mesh.matrixWorld)
+            .distanceTo(center);
+          if (gap < closest) {
+            closest = gap;
+            at = track.frame * SIM_DT;
+          }
+        }
+    });
+    view.dispose();
+    expect(closest, `${id} ${at.toFixed(2)} s`).toBeGreaterThan(limit);
+  },
+);
+
 it('A7 Rakietnik kończy odrzut i przeładowuje w oknie odnowienia', async () => {
   const { track, draw, view, def } = await take('rocketeer', 'aim-fire-reload');
   const sample = new MotionSample(),
