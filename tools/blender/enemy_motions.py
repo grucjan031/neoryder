@@ -1598,13 +1598,18 @@ def _rifle_idle_loop():
     ], loop=True)
 
 
-def _death_with_rifle(build):
-    """Ten sam upadek z bronią: karabin leci razem z klatką i opada lufą w dół, lewa ręka puszcza chwyt."""
+def _death_with_rifle(build, out=None):
+    """Ten sam upadek z bronią: karabin leci razem z klatką i opada lufą w dół, lewa ręka puszcza chwyt.
+
+    out: (chwyt względem barków, kierunek lufy, kierunek łokcia) na końcu upadku, żeby broń padła przed ciałem, a nie
+    pod nie.
+    """
+    stance = {**LOW, "floor": (0.80, 0.09)}
     def motion():
         source = build()
         rest = turn(LOW["chest"]).inverted()
         beats = [(t, {k: v for k, v in beat.items() if k in LOW and k not in ("er", "el")}) for t, beat in source.beats]
-        beats[0] = (0.0, LOW)
+        beats[0] = (0.0, stance)
         steps = round(source.length * 30)
         for i in range(1, steps + 1):
             t = source.length * i / steps
@@ -1612,10 +1617,16 @@ def _death_with_rifle(build):
             loose = min(1.0, i / steps * 1.6)
             grip = chest @ (Vector(LOW["rp"]) + Vector((-0.06, 0.02, 0.05)) * loose)
             muzzle = (chest @ Vector(LOW["rd"])).normalized() + Vector((0, 0, -0.55)) * loose
+            elbow = Vector(LOW["er"])
+            if out:
+                away = min(1.0, i / steps * 1.4) ** 2
+                grip, muzzle = grip.lerp(Vector(out[0]), away), muzzle.normalized().lerp(Vector(out[1]), away)
+                elbow = elbow.lerp(turn(source.pose(t)["chest"]).inverted() @ Vector(out[2]), away)
             hand = chest @ Vector((0.34, -0.26, -0.20 + 0.32 * loose))
-            beats.append((t, {"rp": tuple(grip), "rd": tuple(muzzle), "free": (min(1.0, loose * 1.8),), "lp": tuple(hand)}))
+            beats.append((t, {"rp": tuple(grip), "rd": tuple(muzzle), "free": (min(1.0, loose * 1.8),), "lp": tuple(hand),
+                              "er": tuple(elbow)}))
         beats.sort(key=lambda beat: beat[0])
-        return _rifle(LOW, beats)
+        return _rifle(stance, beats)
     return motion
 
 
@@ -1765,9 +1776,9 @@ MOTIONS = {
     "Knockdown": _knockdown,
     "Rifle_Knockdown": _down_with_rifle(_knockdown),
     "Rifle_Death_B": _death_with_rifle(_death_back),
-    "Rifle_Death_F": _death_with_rifle(_death_front),
-    "Rifle_Death_Drop": _death_with_rifle(_death_drop),
-    "Rifle_Death_L": _death_with_rifle(lambda: _death_spin(1)),
+    "Rifle_Death_F": _death_with_rifle(_death_front, ((-0.300, -0.340, -0.060), (0.08, -0.99, 0.02), (-0.80, 0.20, 0.40))),
+    "Rifle_Death_Drop": _death_with_rifle(_death_drop, ((-0.060, -0.420, -0.200), (-0.35, -0.93, 0.0), (-0.70, 0.20, 0.50))),
+    "Rifle_Death_L": _death_with_rifle(lambda: _death_spin(1), ((-0.040, -0.420, -0.160), (0.45, -0.89, 0.0), (-0.45, 0.20, 0.85))),
     "Rifle_Death_R": _death_with_rifle(lambda: _death_spin(-1)),
 }
 

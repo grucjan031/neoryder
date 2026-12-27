@@ -59,7 +59,7 @@ import {
 import { EnemyFlinch } from './enemyFlinch';
 import { ReloadProp } from './reloadProp';
 import { HealBeamView } from './healBeamView';
-import { deathPose } from './enemyDeath';
+import { deathPose, deathSlide } from './enemyDeath';
 import type { EventBus } from '../core/events';
 import {
   HeldShield,
@@ -987,7 +987,7 @@ export class EnemyView {
     }
     if (death) {
       const progress = b.stateTimeS / death.durationS;
-      const slide = progress * tuning.enemies.deathCollapseSlideM;
+      const slide = deathSlide(progress, tuning.enemies, definition);
       this.root.position.set(
         b.position.x + death.dir.x * slide,
         b.position.y,

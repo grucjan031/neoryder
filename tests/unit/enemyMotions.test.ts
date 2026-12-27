@@ -17,6 +17,7 @@ import { tuning } from '../../src/core/tuning';
 import * as save from '../../src/core/save';
 import { EnemyView, loadEnemyModel } from '../../src/enemies/enemyView';
 import { enemyDefinitions } from '../../src/enemies/registry';
+import { createEnemyView, prepareEnemyView } from '../../src/enemies/views';
 import { deathDuration } from '../../src/enemies/enemyDeath';
 import { EnemyFlinch } from '../../src/enemies/enemyFlinch';
 import {
@@ -1725,7 +1726,14 @@ it('A4 bossowie pobierają granice faz z metadanych i czasu wzorca', () => {
         ).toBe('Cast_Barrier_Loop');
       }
     }
-    expect(motion.select(d, snapshot('dead'))).toBeUndefined();
+    // Lind ma własny finał: zostaje na kolanach.
+    expect(motion.select(d, snapshot('dead'))).toBe(
+      id === 'lind'
+        ? undefined
+        : id.startsWith('orbis')
+          ? 'Rifle_Death_Boss'
+          : 'Death_Boss',
+    );
   }
 });
 it('A8 pełny klip w odnowieniu, krótsze okno i brak czasu na przeładowanie', () => {
@@ -1766,12 +1774,102 @@ it('A8 czas upadku i koniec klipu w podglądzie', () => {
     expect(sample.seconds(metadata[name].durationS)).toBeCloseTo(0.56);
     expect(deathDuration(['#execute'], tuning.enemies, d)).toBe(0);
   }
-  for (const id of ['drone', 'chimera', 'securityChief']) {
+  for (const id of ['drone', 'chimera', 'lind', 'kane']) {
     expect(deathDuration([], tuning.enemies, enemyDefinitions.get(id)!)).toBe(
       0.34,
     );
   }
 });
+it.each(['securityChief', 'paragon', 'orbisDirector', 'orbisStrikeLead'])(
+  '%s: boss klęka, zastyga i pada w miejscu, zanim skończą się efekty śmierci',
+  async (id) => {
+    const d = { ...enemyDefinitions.get(id)! };
+    expect(deathDuration([], tuning.enemies, d)).toBe(1.6);
+    expect(deathDuration([], tuning.enemies, d)).toBeLessThan(
+      tuning.vfx.bossDeathFxS,
+    );
+    await prepareEnemyView(d);
+    const track = animationTrack(d, 'death-b');
+    const view = createEnemyView(track.enemy, true);
+    await Promise.resolve();
+    const at = (name: string) =>
+      view.root.getObjectByName(name)!.getWorldPosition(new Vector3());
+    const size = view.root
+      .getObjectByName('DEF-hips')!
+      .getWorldScale(new Vector3()).y;
+    const head: number[] = [];
+    let moved = 0;
+    track.advance(Math.round(1.55 / dt), () => {
+      view.render(1, dt);
+      const skin = view.root.getObjectByName('armored_body') as SkinnedMesh;
+      Reflect.apply(skin.onBeforeRender, skin, []);
+      view.root.updateMatrixWorld(true);
+      head.push(at('DEF-head').y / size);
+      moved = Math.max(
+        moved,
+        Math.hypot(view.root.position.x, view.root.position.z),
+      );
+    });
+    view.dispose();
+    const height = (s: number) => head[Math.round(s / dt)]!;
+    expect(height(0)).toBeGreaterThan(1.4);
+    for (const s of [0.7, 0.85, 1]) {
+      expect(height(s)).toBeGreaterThan(0.95);
+      expect(height(s)).toBeLessThan(1.25);
+    }
+    expect(height(1.5)).toBeLessThan(0.4);
+    expect(moved).toBe(0);
+  },
+);
+it.each([
+  'gunner',
+  'heavyGunner',
+  'rocketeer',
+  'orbisDirector',
+  'securityChief',
+])(
+  '%s: przy upadku broń zostaje nad posadzką',
+  async (id) => {
+    const d = { ...enemyDefinitions.get(id)! };
+    await prepareEnemyView(d);
+    const point = new Vector3();
+    for (const name of [
+      'death-b',
+      'death-f',
+      'death-l',
+      'death-r',
+      'death-head',
+    ]) {
+      const track = animationTrack(d, name);
+      const view = createEnemyView(track.enemy, true);
+      await Promise.resolve();
+      const size = view.root
+        .getObjectByName('DEF-hips')!
+        .getWorldScale(new Vector3()).y;
+      let lowest = Infinity;
+      track.advance(Math.floor((d.boss ? 1.6 : 0.5) / dt), () => {
+        view.render(1, dt);
+        const skin = view.root.getObjectByName('armored_body') as SkinnedMesh;
+        Reflect.apply(skin.onBeforeRender, skin, []);
+        view.root.updateMatrixWorld(true);
+        view.root.getObjectByName('hand_R')!.traverse((node) => {
+          if (!(node instanceof Mesh) || !node.visible) return;
+          const vertices = node.geometry.getAttribute('position');
+          for (let i = 0; i < vertices.count; i += 3)
+            lowest = Math.min(
+              lowest,
+              point
+                .fromBufferAttribute(vertices, i)
+                .applyMatrix4(node.matrixWorld).y,
+            );
+        });
+      });
+      view.dispose();
+      expect.soft(lowest / size, name).toBeGreaterThan(-0.18);
+    }
+  },
+  30000,
+);
 it('A4 wyrzutnie, pojedynczy odrzut śrutówki, osłona i ściana', () => {
   const motion = new MotionSample();
   for (const id of [

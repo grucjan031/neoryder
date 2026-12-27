@@ -2940,6 +2940,8 @@ export const tuning = {
     corpseS: 0.5,
     deathCollapseS: 0.34,
     deathCollapseClipS: 0.52,
+    /** Boss klęka, zastyga i pada; mieści się w `vfx.bossDeathFxS`. */
+    bossDeathClipS: 1.6,
     deathCollapseTiltDeg: 65,
     deathCollapseSlideM: 0.45,
     deathCollapseDroneDropM: 0.35,
