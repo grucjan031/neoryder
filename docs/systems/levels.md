@@ -17,11 +17,22 @@ i te same ustawienia renderera co M19.
 
 ## M09 — Brat
 
-Generator `node tools/levels/buildM09.mjs` zapisuje poziom i pięć fal M09.
-Trasa 248 m wzdłuż +X: `kladki` (0–48), `kontrola` (48–96), `pokaz`
-(96–140), `pojedynek` (140–192), `rampa` (192–248). Motyw `neonStreet`;
-ciepłe lampy robocze, fioletowe projektory, błękit galerii, zielone wyjście,
-bursztynowy szlaban. Kontenery pozostawiają przejście środkiem i flanki.
+Generator `node tools/levels/buildM09.mjs` zapisuje poziom, a z `--data` także
+pięć fal M09. Trasa 248 m wzdłuż +X, każdy odcinek ma własny wygląd:
+
+- `kladki` (0–48): szklane balustrady, rynna z zielenią i podświetlanymi reklamami,
+  bramownica „Pokaz Akordu — dziś”, pod spodem trasa kolejki ze stojącym składem
+  i kamienice niższego miasta;
+- `kontrola` (48–96): jasny pasaż z witrynami Kurogane i Helixy, posterunek ochrony,
+  dwie budki oświetleniowców za szkłem;
+- `pokaz` (96–140): scena z kamertonem, gabloty implantów, dwa maszty z hologramami;
+- `pojedynek` (140–192): pole prób z pancernymi płytami, tarczą na środku, śladami po
+  poprzednich seriach i galerią nabywców nad południową ścianą;
+- `rampa` (192–248): doki pod wiatą na kratownicach, za kratą furgonetka Miry tyłem
+  do celu wyjścia.
+
+Kontenery pozostawiają przejście środkiem i flanki. Cel `opaska` ma `prop: authored`,
+bo opaskę zakłada się Tymonowi, a nie szafie serwerowej na środku areny.
 Nadia dołącza od startu przez `allies`, bez zmian w systemie drużyny.
 
 Spotkania: `kordon`, `kontrola`, `oslona`, `tymon` (pojedynczy `securityChief`,
@@ -39,11 +50,9 @@ do Tymona na 1,5 s przed upływem 10 s. `query('subdue')` podaje jego pozycję.
 `tp 216 0` rozpoczyna obronę (60 s); `objective done brama` skraca ją w debug,
 `tp 238 0` kończy misję. Test kapsuły pokonuje całą trasę bez teleportacji.
 
-Transport jest statyczną bryłą z istniejących materiałów za ostatnim szlabanem;
-przyjazd sygnalizuje radio i otwarcie bramy. Nie ma animacji jazdy ani niesienia
-Tymona. Projektory i budki techników są dekoracją, bez opcjonalnych premii.
-Ocenę jasności, sylwetki powalenia i tempa starć wykonuje architekt — bez
-oglądania zrzutów w tym zadaniu.
+Furgonetka stoi za ostatnią kratą od początku; przyjazd sygnalizuje radio i otwarcie
+bramy. Nie ma animacji jazdy ani niesienia Tymona. Maszty projekcji i budki techników
+są dekoracją, bez opcjonalnych premii.
 
 ## M10 — Archiwum
 
@@ -586,7 +595,7 @@ Tam, gdzie szeroki odcinek styka się z węższym, czoło szerszego musi mieć �
 
 Scena misji przekazuje do `RoomScene` `staticTriangleBudget = tuning.arena.batchTriangleBudget`: bryły i dekoracje tego samego materiału dzielą się przestrzennie dopiero po przekroczeniu budżetu trójkątów (jak na arenach), a nie w stałej siatce `level.staticCellSizeM`. Kadr startowy M10 spadł z 1929 do 746 wywołań rysowania, M11 z 1592 do ok. 730.
 
-Modele bramy z polem `look` scalają się w `LevelGateView` w jedną siatkę na materiał i skrzydło. Naklejki poziomów M01, M04, M05, M06, M08 i M10 mają `grounded: true`, więc kolejność na liście decyduje, która leży na wierzchu, a nakładające się warstwy też się scalają.
+Modele bramy z polem `look` scalają się w `LevelGateView` w jedną siatkę na materiał i skrzydło. Naklejki poziomów M01, M04, M05, M06, M08, M09 i M10 mają `grounded: true`, więc kolejność na liście decyduje, która leży na wierzchu, a nakładające się warstwy też się scalają.
 
 Szyby jednego modelu łączy `mergeModelPanes`, a wywracalne rekwizyty mają jedną siatkę na materiał (`ScatterRenderer`). W misjach nieświecące dekoracje mają `userData.noMirror`: w rozmytym odbiciu na mokrej posadzce zostają ściany, bramy i neony. O koszcie klatki długiego poziomu decyduje liczba wywołań rysowania, czyli liczba różnych materiałów w dekoracjach, a nie liczba trójkątów. Nowy rekwizyt wybieraj spośród modeli, których materiały poziom już ma.
 

@@ -81,9 +81,7 @@
     "noCollisionLargeProp": 4
   },
   "m08-kwarantanna": {},
-  "m09-brat": {
-    "noCollisionLargeProp": 4
-  },
+  "m09-brat": {},
   "m10-archiwum": {},
   "m11-nadajnik": {
     "unreachable": 25

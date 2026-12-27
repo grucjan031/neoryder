@@ -48,6 +48,7 @@
       "id": "opaska",
       "kind": "interact",
       "label": "Załóż opaskę neutralizującą",
+      "prop": "authored",
       "position": {
         "x": 166,
         "y": 0,
