@@ -762,8 +762,8 @@ for (const [a, b] of [
     panels(D.frame({ face: -3.1, into: -1 }), upper, [['run31_wall_panel', x]]);
   }
 }
-// Szafy serwerowe w dawnym obrysie, frontem do przejścia.
-for (const [i, x] of [96, 104, 108, 112, 116, 120, 130].entries())
+// Szafy serwerowe frontem do przejścia; przy grodziach (106,8 i 119,7) zostaje wolny pas 1,2 m.
+for (const [i, x] of [96, 104, 108.9, 112.3, 116, 122.5, 130].entries())
   for (const z of [-2.3, 2.75]) {
     const rack = ['run31_rack_blade', 'run31_rack_disk', 'run31_rack_net'][
       (i + (z > 0 ? 1 : 0)) % 3

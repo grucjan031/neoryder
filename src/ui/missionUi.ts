@@ -15,12 +15,8 @@ import {
   splitDialogueText,
   type RadioCard,
 } from './missionDialogue';
+import { setText } from './domText';
 import './missionUi.css';
-
-/** Panel odświeża się co klatkę; wpisanie tego samego tekstu przelicza style całej strony (3-4 ms). */
-function setText(node: HTMLElement, content: string): void {
-  if (node.textContent !== content) node.textContent = content;
-}
 
 export class MissionCoreHud {
   readonly root = document.createElement('div');

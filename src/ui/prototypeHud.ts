@@ -1,4 +1,5 @@
 import { setInputHint } from './inputGlyphs';
+import { setText } from './domText';
 import './prototypeHud.css';
 
 export interface PrototypeHudState {
@@ -44,18 +45,21 @@ export class PrototypeHud {
   }
 
   update(state: PrototypeHudState): void {
-    this.title.textContent = state.title;
-    this.detail.textContent = state.detail;
+    setText(this.title, state.title);
+    setText(this.detail, state.detail);
     setInputHint(this.status, state.status);
-    this.hpLabel.firstChild!.textContent = `${state.hp.label}: ${Math.ceil(state.hp.current)}/${state.hp.max}`;
+    setText(
+      this.hpLabel.firstChild!,
+      `${state.hp.label}: ${Math.ceil(state.hp.current)}/${state.hp.max}`,
+    );
     this.hp.value = state.hp.max > 0 ? state.hp.current / state.hp.max : 0;
     this.barLabel.hidden = state.bar === null;
     if (state.bar) {
-      this.barLabel.firstChild!.textContent = state.bar.label;
+      setText(this.barLabel.firstChild!, state.bar.label);
       this.bar.value = state.bar.value;
     }
     this.outcome.hidden = state.outcome === null;
-    this.outcome.textContent = state.outcome ? state.status : '';
+    setText(this.outcome, state.outcome ? state.status : '');
     if (state.outcome) this.root.dataset.outcome = state.outcome;
     else delete this.root.dataset.outcome;
   }
