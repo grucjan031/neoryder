@@ -1,6 +1,6 @@
 # Balans misji — fale i eskorta
 
-Data wygenerowania (UTC): 2026-12-26. Generator: `npm run balance:missions`.
+Data wygenerowania (UTC): 2026-12-27. Generator: `npm run balance:missions`.
 
 ## Założenia
 
@@ -372,7 +372,7 @@ Punkt odniesienia to średnia utrata HP na starcie, uśredniona po trzech ście�
 
 **M20 — szyny, rdzeń i biuro.** W fazie 1 rdzeń osłania tarcza. 4 wieżyczki dają łącznie 12,0 DPS. Jeśli wszystkie przetrwają transfer i utrzymają linię ognia, przez 28 s dołożą do 336,0 HP obrażeń. W fazie 3 Chór milknie, moce wracają, a rdzeń ma 480 HP. Ocalałe wieżyczki gasną kolejno co 0,4 s (ostatnia po 1,6 s). Przy pełnym składzie to jeszcze do 12,0 HP. Faza 4, biuro — bez walki.
 
-Przy bazowych obrażeniach zniszczenie odsłoniętego rdzenia wymaga 19 celnych trafień blasterem po 26 HP lub 8 bezpośrednich trafień Błyskawicą po 60 HP. Czas zależy również od chłodzenia broni i dostępnej energii.
+Przy bazowych obrażeniach zniszczenie odsłoniętego rdzenia wymaga 18 celnych trafień blasterem po 28 HP lub 8 bezpośrednich trafień Błyskawicą po 60 HP. Czas zależy również od chłodzenia broni i dostępnej energii.
 
 ## Propozycje strojenia
 
