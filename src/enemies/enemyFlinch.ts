@@ -6,7 +6,7 @@ import { tuning } from '../core/tuning';
 
 import type { Enemy } from './types';
 import { rad, clamp, smooth } from './animation/motion';
-import { heavyFire } from './animation/motionSet';
+import { heavyFire, motionSet } from './animation/motionSet';
 
 const stepS = 1 / 120;
 const slots = 120;
@@ -171,6 +171,7 @@ export class EnemyFlinch {
 
   private weight = 1;
   private readonly boss: boolean;
+  private readonly gun: boolean;
   private bossLeg = false;
   private snapAge = Infinity;
   private snapPitch = 0;
@@ -206,6 +207,7 @@ export class EnemyFlinch {
     private readonly enemy?: Enemy,
   ) {
     this.boss = !!enemy?.definition.boss;
+    this.gun = !!enemy && motionSet(enemy.definition) === 'rifle';
     this.springs = new FlinchSprings(this.boss);
     if (!bus) return;
     const block = (amount: number) =>
@@ -489,7 +491,11 @@ export class EnemyFlinch {
       this.lean(torso, sag * t.slump.torsoDeg);
       this.lean(head, sag * t.slump.headDeg);
       // Broń bossa zostaje w swoim torze: bark oddaje pochylenie tułowia.
-      const arm = this.boss ? -t.slump.torsoDeg : t.slump.armDeg;
+      const arm = this.boss
+        ? -t.slump.torsoDeg
+        : this.gun
+          ? -t.slump.torsoDeg * t.slump.gunHold
+          : t.slump.armDeg;
       this.lean(left, sag * arm);
       this.lean(right, sag * arm);
     }

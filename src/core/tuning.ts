@@ -2797,6 +2797,8 @@ export const tuning = {
         torsoDeg: 17,
         headDeg: 14,
         armDeg: 12,
+        /** Część pochylenia, którą ręce z karabinem oddają, żeby lufa nie wchodziła w nogi. */
+        gunHold: 0.9,
         dropM: 0.055,
       },
       reducedFlinch: 0.45,
