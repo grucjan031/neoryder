@@ -59,17 +59,11 @@ export class Morale {
     if (!alive(victim) || !this.strength) return;
     const t = this.t.tactics;
     let survivors = 0;
-    // Elita chodząca grupami (Strażnicy Helixu) to szeregowi; dowódcą jest dopiero jej ostatni.
-    let leader = !!victim.definition.elite;
-    for (const e of group)
-      if (e !== victim && alive(e)) {
-        survivors++;
-        if (e.definition.id === victim.definition.id) leader = false;
-      }
+    for (const e of group) if (e !== victim && alive(e)) survivors++;
     const threshold = (survivors + this.count + 1) * t.lossFraction;
     this.deaths[this.count++] = this.now;
     const broken =
-      leader ||
+      victim.definition.elite ||
       victim.definition.kind === 'support' ||
       (this.count >= threshold && this.count - 1 < threshold);
     const at = victim.current.position;

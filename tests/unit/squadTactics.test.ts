@@ -424,19 +424,6 @@ it('jednorazowy odwrót poniżej 30% do żywego Sanitariusza', async () => {
   expect(e.orders!.fled).toBe(true);
 });
 
-it('śmierć jednego z kilku Strażników Helixu nie płoszy oddziału, śmierć ostatniego tak', async () => {
-  const a = await setup(false);
-  const g = a.spawn('gunner');
-  for (const x of [-4, 4, 6, 8]) a.spawn('gunner', x);
-  const guards = [a.spawn('helixGuard', 2), a.spawn('helixGuard', -2)];
-  a.kill(guards[0]!);
-  a.step();
-  expect(g.current.shaken).toBe(false);
-  a.kill(guards[1]!);
-  a.step();
-  expect(g.current.shaken).toBe(true);
-});
-
 it('trasa do gracza nie przerywa zapowiedzi strzelca, który ma linię strzału', async () => {
   const a = await setup();
   const g = a.spawn('gunner', 0, 14.2);

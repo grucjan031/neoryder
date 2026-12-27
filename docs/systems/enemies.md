@@ -722,7 +722,7 @@ Oddział od razu ponawia przydział flanki. Granatnik i Moździerzowiec dzielą 
 Cel z ostatniego pomiaru zostaje zamrożony na początku pełnej zapowiedzi, bez wyprzedzania. Nadal obowiązują tor lotu, rozrzut granatu i znacznik ładunku.
 Przerwanie próby zużywa przydział. Bez obu archetypów nie powstaje żaden ładunek.
 
-**Morale.** Dowódcą jest wsparcie albo elita, która nie ma już w oddziale drugiej takiej samej: Strażnicy Helixu chodzą grupami, więc płoszy dopiero śmierć ostatniego. Śmierć dowódcy lub przekroczenie progu połowy strat w ruchomym oknie 8 s
+**Morale.** Dowódcą jest elita albo wsparcie. Śmierć dowódcy lub przekroczenie progu połowy strat w ruchomym oknie 8 s
 powoduje u zdyscyplinowanych 2,5 s odwrotu do dalszej osłony lub 0,8 s wahania przed kolejnym atakiem wręcz.
 Strzelec, który ma już osłonę, zostaje w niej. Odwrót kończy się po dobiegnięciu, a następny jest możliwy po `regroupRestS` (12 s).
 Za osłoną walczy dalej także wtedy, gdy zna tylko zapamiętaną pozycję gracza.
