@@ -132,7 +132,8 @@ spawny przechodzą wspólną walidację podłóg, przeszkód i osiągalności po
 Test M01 sprawdza ciągły prześwit 3 m wzdłuż trasy po asfalcie przy otwartych
 bramach. Osobno przechodzi tę trasę kapsułą gracza, otwierając bramy i kończąc
 cele przez obecność w strefach. Test przechodzi również obie kładki od rampy
-wejściowej do rampy zejściowej.
+wejściowej do rampy zejściowej. Rampy kładek na zapleczu (pokład x 195–216,8) kończą się
+ponad 1,2 m od bram na x=188 i x=224, więc bieg nie wchodzi w drzwi.
 
 `LevelRuntime` nie importuje renderu ani DOM. Wyzwala spotkanie raz, sprawdza
 zależności i wyznacza otwarte bramy. Host tworzy WaveDirector ze strumieniem
