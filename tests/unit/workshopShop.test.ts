@@ -543,8 +543,8 @@ describe('stan sklepu', () => {
       ),
     ).toMatchObject({ trend: 'better' });
     expect(line('pulseCell', 'damage')).toMatchObject({
-      before: '26',
-      after: '36,4',
+      before: '28',
+      after: '39,2',
       trend: 'better',
     });
     expect(line('pulseCell', 'fireRate')).toMatchObject({ trend: 'worse' });
@@ -599,7 +599,7 @@ describe('stan sklepu', () => {
     const pistol = shopCard(manager, 'weapon:pistol')!;
     expect(pistol.baseline).toBe('Blaster');
     expect(pistol.lines.find((entry) => entry.key === 'damage')).toMatchObject({
-      before: '26',
+      before: '28',
       after: '32',
       trend: 'better',
     });
