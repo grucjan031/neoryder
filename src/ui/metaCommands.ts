@@ -2,6 +2,7 @@ import type { SaveStore } from '../core/save';
 import { registerAllyProgressCommands } from '../allies/sceneProgress';
 import type { MetaManager } from '../progression/meta';
 import { saveMetaManager } from '../progression/metaSave';
+import { powerShop } from '../progression/powerShop';
 import { openKlaser } from './klaser/klaser';
 import rewardChoiceText from '../data/ui/runRewardChoice.pl.json';
 
@@ -121,6 +122,17 @@ export function registerMetaCommands(
       if (!id || !level || rest.length) return null;
       manager.debugSetPowerLevel(id, level);
       return `${id}: poziom ${level}`;
+    },
+  );
+  powerCommand(
+    'all',
+    '[1|2|3] — odblokuj wszystkie spelle na danym poziomie (domyślnie 3)',
+    ([value = '3', ...rest]) => {
+      const level = ([1, 2, 3] as const).find((n) => String(n) === value);
+      if (!level || rest.length) return null;
+      const ids = [...powerShop.keys()];
+      for (const id of ids) manager.debugSetPowerLevel(id, level);
+      return `Spelle: ${ids.length}, poziom ${level}`;
     },
   );
   powerCommand('equip', '<id> [id] [id] — obsadź sloty mocy', (ids) => {

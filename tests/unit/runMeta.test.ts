@@ -23,6 +23,7 @@ import type { RunRoom, RunSavePort } from '../../src/scenes/run';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { createRunSavePort } from '../../src/ui/runSave';
 import { registerMetaCommands } from '../../src/ui/metaCommands';
+import { powerShop } from '../../src/progression/powerShop';
 import type {
   RunScreenActions,
   RunScreens,
@@ -660,6 +661,14 @@ it('komendy meta zmieniają i zapisują stan', async () => {
   await handle.settled();
   saved = (await store.loadMeta())!.meta;
   expect(saved.unlocks).toContain('weapon:rifle');
+  commands.execute('power all 2');
+  expect(manager.powerLevel('timeRewind')).toBe(2);
+  expect(commands.execute('power all')).toContain('poziom 3');
+  await handle.settled();
+  saved = (await store.loadMeta())!.meta;
+  for (const id of powerShop.keys())
+    expect(saved.powerLevels?.[id], id).toBe(3);
+  expect(commands.execute('power all 4')).toContain('Użycie');
   expect(commands.execute('meta xp -3')).toContain('Użycie');
   expect(commands.execute('meta unlock x')).toContain('Użycie');
   commands.execute('meta reset');

@@ -267,7 +267,8 @@ Komenda debug `power <slot 1|2> <id>` wstawia dowolną moc z rejestru do wskazan
 E przełącza manekiny i żywych wrogów, pokonani wracają po `trialRefillS`. Spelle obronne zaczynają od żywych wrogów. Próba niczego nie
 kupuje ani nie zapisuje; menu pauzy prowadzi z powrotem do czerpni.
 
-W całej grze: `power buy|upgrade <id>`, `power level <id> <1–3>`, `power equip <id> [id] [id]`.
+W całej grze: `power buy|upgrade <id>`, `power level <id> <1–3>`, `power equip <id> [id] [id]`,
+`power all [1|2|3]` (wszystkie spelle bez opłaty, domyślnie na poziomie 3). Działają w kryjówce i w runie z `debug=1`.
 
 ## Testy
 
