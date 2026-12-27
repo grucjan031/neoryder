@@ -506,7 +506,7 @@ między teleportacją a czyszczeniem. Testy: `missionChase.test.ts`,
 
 ## M07 — Nocny dyżur
 
-Generator `node tools/levels/buildM07.mjs` zapisuje poziom i siedem fal `m07*`.
+Generator `node tools/levels/buildM07.mjs` zapisuje poziom, a z `--data` także siedem fal `m07*`.
 Trasa biegnie w osi +X (0–332 m), Nadia dołącza na starcie. Sekcje: `bulwar`
 (Bulwar nocą, kuchnia budki z makaronem, krata w zapleczu), `estakada` (pomost za
 przychodnią), `przychodnia` (hala z boksami zabiegowymi i magazyn z chłodziarką),
@@ -514,6 +514,15 @@ przychodnią), `przychodnia` (hala z boksami zabiegowymi i magazyn z chłodziark
 pod estakadą i winda towarowa). Neony w palecie ADR 0006: bursztyn, zieleń,
 fiolet, błękit i ciepła biel; czerwień, cyan i magenta zostają dla wrogów, gracza
 i Rezonansu.
+
+Każdy odcinek ma własny wygląd: ceglany Bulwar z zamkniętymi lokalami, girlandami i windą
+z Niecki za plecami; miętowa kuchnia z kafli rybnych; pomost z panoramą, kremową elewacją
+Helixy i witryną apteki; miętowa hala z boksami za szkłem i łóżkami zabiegowymi; magazyn
+w kości słoniowej z regałami, chłodziarkami i żółtymi liniami alei; grafitowy korytarz szaf
+serwerowych; bruk targu pod estakadą ze straganami i winda towarowa. Ściany mają przęsła
+z modeli cofnięte za dawne lico, a osłony stoją w dawnych obrysach, więc kolizja, trasy
+i pola widzenia strażników się nie zmieniły. Dron hali widzi przez przejście środek
+magazynu: skradając się, trzymaj się północnej ościeżnicy.
 
 Cele: `krata` (`interact`, 1,5 s), `kapsula` (`pickup` po kracie), `serwer`
 (`defend`, 1 s podpięcia i 8 s transferu, fala `m07Serwer` przy 60%), `exit`
@@ -606,6 +615,8 @@ Szyby jednego modelu łączy `mergeModelPanes`, a wywracalne rekwizyty mają jed
 Teksty odświeżane co klatkę (zegary misji) zapisuj tylko po zmianie: ponowny zapis tego samego `textContent` unieważnia style HUD-u i kosztuje ok. 3 ms na klatkę.
 
 Misje ze `staticBatching` mają na końcu dwa dodatkowe kroki. `shareMaterials` łączy jednolite materiały (bez tekstury, własnego shadera i przezroczystości) w jeden: kolor, chropowatość i metaliczność trafiają do wierzchołków (`flatMaterials.ts`). `stackStaticMaterials` składa pozostałe nieświecące materiały w jedną geometrię z grupami. Obraz nadal rysuje grupę na materiał, ale przebieg normalnych i maska poświaty dają grupom ten sam materiał zastępczy, więc rysują całość jednym wywołaniem (`oneMaterial`). Po scaleniu nie wolno szukać statyki po nazwie materiału; podmiany trzeba zrobić przed `batchStatic`. Modele z `grid: true` mają tylko drugi krok, bo ich lampy gasną przez zmianę koloru własnego materiału. Szyby łączą się w komórkach 8 m, a pachołki jednego modelu są instancjami.
+
+Poza statyką wspólne siatki mają też: szyldy o jednym rozmiarze tekstury (`signBatch.ts`, tablica tekstur; do wczytania kompletu każdy szyld rysuje się sam), słupki bramek laserowych (`hazardView.ts`) i uśpione wieżyczki spotkań (`mountPosts.ts`, składane od nowa po każdej zmianie stanowisk).
 
 Najgorszy kadr misji powinien mieścić się w ok. 600 wywołaniach rysowania (jakość wysoka, 1920×1080, bez walki).
 
