@@ -1211,6 +1211,8 @@ W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate
 
 Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. U wrogów ze wspólnymi klipami (`enemy_motions`) wychylenia nie dodaje, bo mają je klipy. Tułów i głowę niesie wtedy ta sama miednica co w widoku: obniża się w podporze i wyprzedza stopy w biegu (`walkingLegs`). Egzekutor, Kolos i szef ochrony mają szkielet powiększony w samym modelu (1,2×), o czym `modelScale` nie wie. `rigSize` odczytuje to z wypieku i powiększa wspólne klipy, więc strefa głowy leży na hełmie. Pilnuje tego `animRun.test.ts` („strefy trafień leżą na modelu”). Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
 
+Kapsuła klatki jest szersza od szyi i zachodzi na głowę, więc strzał w hełm wchodzi najpierw w klatkę. Rozstrzyga to `struckHurtbox`: gdy głowa tego samego wroga leży na linii strzału nie dalej niż promień klatki za punktem wejścia, trafienie liczy się jako głowa. `EnemyBody` wskazuje głowę w `Hurtbox.headHandle` tylko u wrogów ze szkieletem. Tarcza, kończyny i strzał od dołu przez cały tułów działają bez zmian. Pilnuje tego `headshotZone.test.ts`.
+
 ### Warianty danych (B-Z10)
 
 Siedem wrogów to tylko nowy plik JSON i własny model na istniejącym archetypie (`kind`); zachowanie zmieniają liczby, kod archetypów bez zmian. Pule: `src/data/sectors/kurogane.json` i `bulwar.json` (waga 1, odblokowanie od warstwy 2–3); do misji fabularnych nie wchodzą.

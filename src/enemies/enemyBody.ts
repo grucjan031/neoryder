@@ -116,6 +116,8 @@ export class EnemyBody {
         ).zone = zone;
       }
     }
+    const chest = deps.hurtboxes.get(torso.handle);
+    if (chest && this.extra.length) chest.headHandle = head.handle;
     for (const sensor of [this.head, this.torso, ...this.extra])
       this.restRadii.push(sensor.radius());
     this.updatePose({

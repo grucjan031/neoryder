@@ -3319,6 +3319,10 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 `enemy_killed.headshot?: boolean` oznacza zabójcze trafienie w głowę. Licznik runu przyznaje premię właścicielowi zabójstwa z tagiem `#gun`.
 `weapon_spread` przekazuje HUD pola `owner` i `halfAngleDeg`.
 
+### Strefa trafiona promieniem
+
+`struckHurtbox(world, hurtboxes, ray, { collider, timeOfImpact }): Hurtbox | undefined` (`src/combat/damage`) zwraca strefę, którą naprawdę trafił promień. Używaj jej zamiast `hurtboxes.get(collider.handle)` wszędzie, gdzie liczy się głowa. Opcjonalne `Hurtbox.headHandle` to collider głowy, na którą zachodzi klatka.
+
 ### Obrażenia jednostek latających
 
 `EntityRegistry.setKindTags(kind, tags)` rejestruje klasyfikację rodzaju encji na podstawie definicji wroga. `DamageInfo.tagMultipliers` mnoży bazowe obrażenia po zastosowaniu `outgoing`, po jednym razie dla każdego pasującego tagu celu. Dron przeciwnika i haker mają tag `#drone`.

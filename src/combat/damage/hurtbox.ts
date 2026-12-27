@@ -1,5 +1,6 @@
 import type {
   Collider,
+  Ray,
   Rotation,
   Shape,
   Vector,
@@ -14,6 +15,8 @@ export interface Hurtbox {
   multiplier: number;
   headshot?: boolean;
   zone?: 'head' | 'chest' | 'pelvis' | 'armL' | 'armR' | 'legL' | 'legR';
+  /** Klatka wroga ze szkieletem: collider głowy, na którą zachodzi. Czyta go `struckHurtbox`. */
+  headHandle?: number;
 }
 
 /** Indeks hurtboxów po uchwycie collidera Rapier. */
@@ -54,6 +57,24 @@ export class Hurtboxes {
   clear(): void {
     this.byHandle.clear();
   }
+}
+
+/**
+ * Hurtbox trafiony promieniem. Kapsuła klatki jest szersza od szyi i zachodzi na głowę, więc strzał w hełm wchodzi
+ * najpierw w klatkę. Gdy głowa leży na tej samej linii nie dalej niż promień klatki za wejściem, liczy się głowa —
+ * tak samo jak w `queryHurtboxes`, gdzie wygrywa większy mnożnik.
+ */
+export function struckHurtbox(
+  world: World,
+  hurtboxes: Hurtboxes,
+  ray: Ray,
+  hit: { collider: Collider; timeOfImpact: number },
+): Hurtbox | undefined {
+  const box = hurtboxes.get(hit.collider.handle);
+  if (box?.headHandle === undefined) return box;
+  const reach = hit.timeOfImpact + hit.collider.radius();
+  const through = world.getCollider(box.headHandle)?.intersectsRay(ray, reach);
+  return through ? (hurtboxes.get(box.headHandle) ?? box) : box;
 }
 
 /**
