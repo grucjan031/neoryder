@@ -151,7 +151,8 @@ test('warsztat i run: slot 4 w Arsenale, ikona gadżetu z pierścieniem w HUD', 
   await expect(strip).toContainText('4');
   const section = page.locator('[data-section="gadget"]');
   await expect(section).toContainText('Paralizator PZ-10');
-  await section.scrollIntoViewIfNeeded();
+  // Panel przebudowuje się drugi raz po zapisie, więc element bywa podmieniony w trakcie przewijania.
+  if (SHOTS) await section.evaluate((node) => node.scrollIntoView());
   await shot(page, 'arsenal-slot-4');
 
   await expect.poll(() => query(page, 'savePending')).not.toBe(true);
@@ -190,6 +191,11 @@ test('warsztat i run: slot 4 w Arsenale, ikona gadżetu z pierścieniem w HUD', 
     .getByLabel('Scena NEORYDER')
     .click({ position: { x: 640, y: 360 } });
   await page.keyboard.press('Digit4');
+  // Klik przed zmianą broni trafiłby w poprzedni slot, a gadżet zostałby gotowy.
+  await expect(hud).toHaveClass(/hud__gadget--active/, {
+    timeout: SIM_TIMEOUT,
+  });
+  await waitSimSteps(page, 30);
   await page.evaluate(() => {
     const canvas = document.querySelector('canvas')!;
     canvas.dispatchEvent(
