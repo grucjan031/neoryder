@@ -88,6 +88,7 @@ Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych n
 - **Wyprzedzenie strzału** (`lead` w `difficulty.json`, `tactics.leadPoint`): Strzelec i dron celują częściowo tam, gdzie gracz będzie. Pociski są wolne i widoczne, więc zmiana kierunku wystarcza. `leadMaxS` ogranicza przewidywanie. Wrogowie z `aimLockS` strzelają dokładnie w zapowiedziany punkt.
 - **Ataki spoza kadru** (`enemies.rear`): spoza stożka ±55° od kierunku patrzenia atakuje naraz najwyżej jeden wróg. Pozostali podchodzą i czekają, nie blokując kolejki tokenów wrogom przed graczem.
 - **Znaczniki ataków** (`vfx.threatRadiusM` 40, `threatMaxIndicators` 6): każda zapowiedź i każde celowanie spoza ±40° ma znacznik kierunku na HUD, także od snajpera i moździerza z daleka.
+- **Boss w pościgu** omija przeszkody (`bossLookAheadM`), a gdy przez `bossStuckS` nie przesunie się o `bossStuckM`, atakuje z miejsca mimo odległości. Wcześniej boss bez pola `approach` szedł prosto na gracza i Złomiarz potrafił stanąć między skrzyniami na resztę walki.
 - **Śmierć w środku kroku**: wróg zabity przez własny cios (parowanie, odbicie) kończy krok bez ruszania usuniętych brył. Wcześniej boss zabity w ten sposób zawieszał fizykę i cały run.
 
 ## Łowca (`hunter`)
@@ -1101,7 +1102,7 @@ Chimera występuje w puli sektora Kurogane i w czwartej fali areny. W scenie `?s
 
 ## Dr Agata Lind
 
-Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3150 HP.
+Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3400 HP.
 
 | Wzorzec      | Działanie i kontra                                                                                                                                                                                                                                                                                                                                       |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

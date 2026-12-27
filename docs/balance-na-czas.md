@@ -22,14 +22,14 @@ W M16 i M18 odległości pochodzą z grafu ArenaNavigation używanego przez esko
 | m10-archiwum           |        86.8 |     86.6 | 87.1       | 82.6       | 100/130/175 | 100/130/175 | model              | 24.5 / 45.0 / 17.1         |
 | m11-nadajnik           |       237.4 |    237.4 | 271.4      | 235.5      | 265/355/475 | 265/355/475 | model              | 23.4 / 214.0 / 0.0         |
 | m12-sluza              |        44.9 |     45.0 | 90.0       | 66.1       | 50/70/90    | 50/70/100   | model, brąz z bota | 35.0 / 10.0 / 0.0          |
-| m13-kamerton           |       106.0 |    116.3 | 285.1      | 128.8      | 120/160/210 | 130/175/315 | model, brąz z bota | 24.3 / 56.5 / 35.5         |
+| m13-kamerton           |       106.0 |    118.0 | 285.1      | 128.8      | 120/160/210 | 130/180/315 | model, brąz z bota | 24.3 / 56.5 / 37.2         |
 | m14-palacz             |        80.5 |     89.3 | 98.8       | 89.4       | 90/120/160  | 100/135/180 | model              | 26.3 / 34.0 / 28.9         |
 | m15-kamienna           |       210.7 |    209.5 | 287.1      | 281.6      | 235/315/420 | 235/315/415 | model              | 13.3 / 187.0 / 9.3         |
 | m16-sala-monitorow     |        76.4 |     55.6 | 67.1       | 62.3       | 85/115/155  | 65/85/115   | model              | 27.6 / 28.0 / 0.0          |
 | m17-przerwa-w-dostawie |        56.2 |     56.5 | 102.4      | 92.3       | 65/85/115   | 65/85/115   | model              | 41.3 / 8.5 / 6.7           |
 | m18-strojenie          |        43.9 |     54.2 | 65.9       | 49.3       | 50/70/90    | 60/85/110   | model              | 28.2 / 1.0 / 25.0          |
 | m19-pion               |       210.8 |    210.9 | 211.1      | 210.0      | 235/315/420 | 235/315/420 | model              | 198.8 / 7.0 / 5.1          |
-| m20-cisza              |        61.5 |     57.0 | 90.0       | 75.1       | 70/95/125   | 65/85/115   | model              | 11.3 / 29.5 / 16.1         |
+| m20-cisza              |        61.5 |     57.0 | 90.0       | 75.1       | 70/95/125   | 65/85/115   | model              | 11.3 / 29.5 / 16.2         |
 
 ## m01-maszty
 
@@ -137,11 +137,11 @@ Odchylenie 100%. Najdłuższy odcinek prowadzi do `cp-przed-a` i zajmuje 12.8 s,
 
 203.6 m: start → cp-przed-wsch → skrzydlo-wsch → cp-przed-zach → skrzydlo-zach → cp-przed-pln → skrzydlo-pln → cp-przed-hala → lind → cp-po-walce → dokumenty → ewakuacja.
 
-Timery: skrzydlo-wsch 17.5 s, skrzydlo-zach 17.5 s, skrzydlo-pln 17.5 s, dokumenty 3.0 s, ewakuacja 1.0 s. Walka: Magazyn 10.3 s, Lind 25.3 s. Omijalne (0 s): Galeria, Obstawa, Wieze, Wieza-wschodnia. Podczas obrony lub transferu (0 dodatkowych s): Wsch1, Wsch2, Zach1, Zach2, Pln1, Pln2.
+Timery: skrzydlo-wsch 17.5 s, skrzydlo-zach 17.5 s, skrzydlo-pln 17.5 s, dokumenty 3.0 s, ewakuacja 1.0 s. Walka: Magazyn 10.3 s, Lind 26.9 s. Omijalne (0 s): Galeria, Obstawa, Wieze, Wieza-wschodnia. Podczas obrony lub transferu (0 dodatkowych s): Wsch1, Wsch2, Zach1, Zach2, Pln1, Pln2.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-przed-wsch 33.3/31.6/0.0, skrzydlo-wsch 41.4/22.7/15.0, cp-przed-zach 4.6/0.0/0.0, skrzydlo-zach 23.7/9.4/15.0, cp-przed-pln 2.2/0.0/0.0, skrzydlo-pln 119.5/87.5/15.0, cp-przed-hala 4.6/0.0/0.0, lind 47.6/38.5/0.0, cp-po-walce 2.0/0.0/0.0, dokumenty 3.5/0.0/3.0, ewakuacja 2.8/0.0/1.0.
 
-Odchylenie 145%. Najdłuższy odcinek prowadzi do `skrzydlo-pln` i zajmuje 119.5 s, w tym 87.5 s z widocznym wrogiem i 15.0 s rosnącego postępu celu. Model całej misji przewiduje 24.3 s ruchu, 56.5 s timerów i 35.5 s blokujących walk.
+Odchylenie 142%. Najdłuższy odcinek prowadzi do `skrzydlo-pln` i zajmuje 119.5 s, w tym 87.5 s z widocznym wrogiem i 15.0 s rosnącego postępu celu. Model całej misji przewiduje 24.3 s ruchu, 56.5 s timerów i 37.2 s blokujących walk.
 
 ## m14-palacz
 
@@ -185,7 +185,7 @@ Odchylenie 81%. Najdłuższy odcinek prowadzi do `huty` i zajmuje 29.0 s, w tym 
 
 234.6 m: start → cp-przed-targiem → targ → cp-przed-wezlem → wezel → cp-przed-placem → tymon → przekaznik → winda.
 
-Timery: winda 1.0 s. Walka: wezel 22.4 s, tymon 2.0 s, przekaźnik 0.6 s. Omijalne (0 s): krag, pasaz, obstawa. Podczas obrony lub transferu (0 dodatkowych s): —. Dogonienie prowadzącego: 38.1 m przy 8 m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC. Wspólny odcinek eskorty: 38.1 m. Pojmanie przy 10% HP, liniowa część TTK. Obiekt neutralny (przekaźnik): 45 HP / 79.4 DPS blastera na bossach.
+Timery: winda 1.0 s. Walka: wezel 22.4 s, tymon 2.0 s, przekaźnik 0.6 s. Omijalne (0 s): krag, pasaz, obstawa. Podczas obrony lub transferu (0 dodatkowych s): —. Dogonienie prowadzącego: 38.1 m przy 8 m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC. Wspólny odcinek eskorty: 38.1 m. Pojmanie przy 10% HP, liniowa część TTK. Obiekt neutralny (przekaźnik): 45 HP / 79.2 DPS blastera na bossach.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-przed-targiem 4.4/0.0/0.0, targ 0.9/0.0/0.0, cp-przed-wezlem 17.0/9.9/0.0, wezel 23.0/18.9/0.0, podejście-0 0.6/0.0/0.0, podejście-1 0.4/0.0/0.0, podejście-2 0.7/0.0/0.0, cp-przed-placem 3.2/0.0/0.0, tymon 1.2/1.1/0.0, przekaznik 1.3/1.3/0.0, winda 13.2/5.2/1.0.
 
@@ -203,11 +203,11 @@ Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki n
 
 94.8 m: start → cp-hala → obrona → nosnik → transfer → rdzen → transmisja.
 
-Timery: nosnik 1.5 s, transfer 28.0 s. Walka: obstawa 10.1 s, rdzeń 6.0 s. Omijalne (0 s): anteny, bufor, galeria, szyny. Podczas obrony lub transferu (0 dodatkowych s): port, desant. Obiekt neutralny (rdzeń): 480 HP / 79.4 DPS blastera na bossach.
+Timery: nosnik 1.5 s, transfer 28.0 s. Walka: obstawa 10.1 s, rdzeń 6.1 s. Omijalne (0 s): anteny, bufor, galeria, szyny. Podczas obrony lub transferu (0 dodatkowych s): port, desant. Obiekt neutralny (rdzeń): 480 HP / 79.2 DPS blastera na bossach.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-hala 33.2/24.6/0.0, obrona 18.4/15.6/0.0, nosnik 1.7/0.0/1.5, transfer 28.4/28.4/28.0, rdzen 6.4/6.4/0.0, transmisja 1.9/0.0/0.0.
 
-Odchylenie 58%. Najdłuższy odcinek prowadzi do `cp-hala` i zajmuje 33.2 s, w tym 24.6 s z widocznym wrogiem i 0.0 s rosnącego postępu celu. Model całej misji przewiduje 11.3 s ruchu, 29.5 s timerów i 16.1 s blokujących walk.
+Odchylenie 58%. Najdłuższy odcinek prowadzi do `cp-hala` i zajmuje 33.2 s, w tym 24.6 s z widocznym wrogiem i 0.0 s rosnącego postępu celu. Model całej misji przewiduje 11.3 s ruchu, 29.5 s timerów i 16.2 s blokujących walk.
 
 ## Kontrola na żywo
 
