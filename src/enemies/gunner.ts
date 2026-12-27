@@ -1324,6 +1324,8 @@ export class Gunner implements Enemy {
     // Osłona tylko dla Strzelca: Snajper po strzale zostaje na pozycji (F2-13).
     if (
       this.current.role === 'suppress' ||
+      // W obejściu po serii idzie dalej.
+      (this.current.role === 'flank' && (this.orders?.travelS ?? 0) > 0) ||
       this.indirect ||
       this.definition.kind !== 'gunner' ||
       this.definition.stationary ||
@@ -1558,7 +1560,9 @@ export class Gunner implements Enemy {
     s.targetDistanceM = los && !this.indirect && !offer ? distance : undefined;
     const regroup = s.shaken && s.state !== 'aim' && s.state !== 'burst';
     const maneuver = orders?.moving || regroup;
-    if (maneuver || flush || unseen || target?.guessed) {
+    // Za osłoną walczy dalej także z zapamiętaną pozycją gracza.
+    const lost = target?.guessed && !this.cover?.active;
+    if (maneuver || flush || unseen || lost) {
       this.cancelCover();
       this.coverPhase = null;
       this.tacticalGoal = undefined;
@@ -1677,7 +1681,7 @@ export class Gunner implements Enemy {
     }
     if (
       target &&
-      !target.guessed &&
+      !lost &&
       !flush &&
       !unseen &&
       !this.indirect &&
