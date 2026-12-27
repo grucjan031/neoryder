@@ -94,7 +94,11 @@ import type {
   MissionDefinition,
   MissionObjective,
 } from '../world/missionSchema';
-import { batchStaticGeometry } from '../render/staticBatch';
+import {
+  batchStaticGeometry,
+  isPane,
+  stackStaticMaterials,
+} from '../render/staticBatch';
 import { WaterSurface } from '../render/city/waterSurface';
 import { HazardSystem, missionHazards } from '../world/hazards';
 import {
@@ -126,6 +130,9 @@ const ESCORT_LOST = copy.escortLost;
 const setText = (element: HTMLElement, value: string): void => {
   if (element.textContent !== value) element.textContent = value;
 };
+
+/** Szyby scalają się tylko w tak małej komórce (m), żeby nadal sortowały się z hologramami i dymem. */
+const PANE_CELL_M = 8;
 
 class MissionRuntime extends LevelRuntime {
   override openGates(objectives: Readonly<Record<string, string>>) {
@@ -177,10 +184,13 @@ class MissionRoom extends RoomScene {
   async loadGridModels(level: LevelDefinition) {
     await this.blackout?.loadGridModels(level.decor ?? [], this.root);
     const grid = this.root.getObjectByName('grid-models');
-    if (level.chorusRelay && grid)
+    if (level.chorusRelay && grid) {
       batchStaticGeometry(grid, this.merged, {
         cellSize: this.ctx.tuning.level.staticCellSizeM,
       });
+      // Bez wspólnych kolorów: lampy sieci gasną przez zmianę koloru własnego materiału.
+      stackStaticMaterials(grid, this.merged);
+    }
   }
   updateBlackout(active: boolean, dt: number) {
     this.blackout?.update(active, dt, loadSettings().flashes);
@@ -226,7 +236,14 @@ class MissionRoom extends RoomScene {
     batchStaticGeometry(station, this.merged, {
       triangleBudget: ctx.tuning.arena.batchTriangleBudget,
       cellSize: ctx.tuning.level.staticCellSizeM,
+      shareMaterials: true,
     });
+    // Szyby z jednego okna, gabloty czy regału obok siebie: kolejność między nimi nie zmienia obrazu.
+    batchStaticGeometry(station, this.merged, {
+      cellSize: PANE_CELL_M,
+      batchTransparent: isPane,
+    });
+    stackStaticMaterials(station, this.merged);
     // Naklejki są współpłaszczyznowe, również po scaleniu. Rysowanie tyłu osobno nic nie wnosi.
     this.root.traverse((mesh) => {
       if (!(mesh instanceof Mesh)) return;

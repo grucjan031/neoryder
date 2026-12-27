@@ -29,7 +29,10 @@ export function stepStride(
   // Bez podanej prędkości używamy tempa wynikającego z wagi chodu.
   const threshold = Math.min(1, def.animation?.jogFromSpeedFrac ?? 0.5);
   const velocity = speed ?? def.moveSpeed * (threshold + (1 - threshold) * jog);
-  const run = Math.max(walk, velocity / t.runCadenceHz);
+  const run = Math.max(
+    walk,
+    velocity / (def.animation?.runCadenceHz ?? t.runCadenceHz),
+  );
   return walk * lateral + (run - walk * lateral) * jog;
 }
 export function footPhase(phase: number, jog: number, side: number) {
@@ -82,6 +85,34 @@ export function footSwing(phase: number, jog: number, charge = false) {
   return {
     u: Math.max(0, Math.min(1, (phase - contact / 2) / (1 - contact))),
     jog,
+  };
+}
+/** Udział nogi w obniżaniu miednicy podczas biegu, ciągły przez cały cykl.
+ * `pull`: część brakującego zasięgu, resztę oddaje stopa (pięta w górę albo późniejszy kontakt).
+ * `descent`: część obniżenia potrzebnego przy najbliższym lądowaniu, narastająca już w locie.
+ * `contact`: połowa podporu w ułamku cyklu. */
+export function runSupport(phase: number, { u, jog }: Swing) {
+  const t = tuning.enemies.directionalGait;
+  const contact = 0.5 / ((1 - jog) / t.walkContact + jog / t.jogContact);
+  const landing = t.runLandingPull;
+  if (phase < 0.5)
+    return {
+      pull: 1 - smooth(Math.min(1, phase / contact)),
+      descent: 0,
+      contact,
+    };
+  if (u < 1)
+    return {
+      pull: 0,
+      descent:
+        landing *
+        smooth(Math.max(0, (u - t.runDescentFrom) / (1 - t.runDescentFrom))),
+      contact,
+    };
+  return {
+    pull: landing + (1 - landing) * smooth((phase - 1 + contact) / contact),
+    descent: 0,
+    contact,
   };
 }
 // Krzywa Hermite’a od oderwania do środka lotu. Styczna przy

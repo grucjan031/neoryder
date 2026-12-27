@@ -5,8 +5,11 @@ import {
   Object3D,
   Vector3,
   type BufferGeometry,
+  type Material,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { emissionOf } from './bloom';
+import { flatMaterial, ignoresUv, paintFlat } from './flatMaterials';
 
 export interface StaticBatchOptions {
   /** Rozłączne naklejki na wspólnej płaszczyźnie nie wymagają sortowania względem siebie. */
@@ -23,6 +26,11 @@ export interface StaticBatchOptions {
    * środków przekracza `cellSize`. Mało trójkątów = jedno wywołanie rysowania na całą arenę.
    */
   triangleBudget?: number;
+  /**
+   * Łączy też siatki różnych jednolitych materiałów (kolor w wierzchołkach) i pomija `uv`, których
+   * materiał nie czyta. Tylko dla statyki, której materiałów nikt potem nie podmienia po nazwie.
+   */
+  shareMaterials?: boolean;
 }
 
 export interface PartitionItem {
@@ -96,20 +104,24 @@ export function mergeModelPanes(
   decor: Object3D,
   ownedGeometries: Set<BufferGeometry>,
 ): void {
-  const pane = (object: Object3D): boolean =>
-    object instanceof Mesh &&
-    !Array.isArray(object.material) &&
-    object.material.transparent &&
-    !object.material.depthWrite;
   for (const model of [...decor.children]) {
     let panes = 0;
     model.traverse((object) => {
-      if (pane(object)) panes++;
+      if (isPane(object)) panes++;
     });
     if (panes > 1)
-      batchStaticGeometry(model, ownedGeometries, { batchTransparent: pane });
+      batchStaticGeometry(model, ownedGeometries, { batchTransparent: isPane });
   }
 }
+
+const UV_ATTRIBUTE = /^uv\d*$/;
+/** Tyle czyta jednolity materiał; `color` i `surface` dopisuje `paintFlat`. */
+const PAINTED_ATTRIBUTES: ReadonlySet<string> = new Set(['color', 'surface']);
+const FLAT_ATTRIBUTES: ReadonlySet<string> = new Set([
+  'position',
+  'normal',
+  ...PAINTED_ATTRIBUTES,
+]);
 
 const DECAL_TOUCH_EPSILON_M = 0.001;
 
@@ -253,9 +265,17 @@ export function batchStaticGeometry(
       bloom ??= ancestor.userData.bloom;
       if (ancestor === root) break;
     }
-    const attributes = Object.entries(geometry.attributes).sort(([a], [b]) =>
-      a.localeCompare(b),
-    );
+    const flat = options.shareMaterials ? flatMaterial(object.material) : null;
+    const attributes = Object.entries(geometry.attributes)
+      .filter(
+        ([name]) =>
+          !(flat
+            ? !FLAT_ATTRIBUTES.has(name)
+            : options.shareMaterials &&
+              UV_ATTRIBUTE.test(name) &&
+              ignoresUv(object.material)),
+      )
+      .sort(([a], [b]) => a.localeCompare(b));
     if (
       attributes.some(
         ([, attribute]) => 'isInterleavedBufferAttribute' in attribute,
@@ -265,8 +285,11 @@ export function batchStaticGeometry(
     // GLTFLoader kopiuje nazwę węzła do extras; nie jest stanem renderowania.
     const metadata = { ...object.userData };
     delete metadata.name;
+    // Obie flagi są w kluczu już po uwzględnieniu przodków; siatka po scaleniu ma je wpisane jawnie.
+    delete metadata.noOutline;
+    delete metadata.bloom;
     const key = JSON.stringify([
-      object.material.uuid,
+      (flat ?? object.material).uuid,
       object.layers.mask,
       object.renderOrder,
       object.castShadow,
@@ -277,7 +300,10 @@ export function batchStaticGeometry(
       bloom,
       metadata,
       !!geometry.index,
-      attributes.map(([name, attr]) => [
+      (flat
+        ? attributes.filter(([name]) => !PAINTED_ATTRIBUTES.has(name))
+        : attributes
+      ).map(([name, attr]) => [
         name,
         attr.itemSize,
         attr.normalized,
@@ -316,14 +342,29 @@ export function batchStaticGeometry(
         new Matrix4().multiplyMatrices(inverse, mesh.matrixWorld),
       );
       geometry.clearGroups();
+      if (options.shareMaterials) {
+        const source = mesh.material as Material;
+        const flat = flatMaterial(source);
+        for (const name of Object.keys(geometry.attributes))
+          if (
+            flat
+              ? !FLAT_ATTRIBUTES.has(name)
+              : UV_ATTRIBUTE.test(name) && ignoresUv(source)
+          )
+            geometry.deleteAttribute(name);
+        if (flat) paintFlat(geometry, source);
+      }
       return geometry;
     });
     const geometry = mergeGeometries(geometries, false);
     for (const temporary of geometries) temporary.dispose();
     if (!geometry) continue;
     const first = meshes[0]!;
-    const merged = new Mesh(geometry, first.material);
-    merged.name = `static:${Array.isArray(first.material) ? '' : first.material.name}`;
+    // Grupa z jednego materiału też dostaje wspólny: kolejne scalenie połączy ją z resztą.
+    const own = first.material as Material;
+    const material = (options.shareMaterials && flatMaterial(own)) || own;
+    const merged = new Mesh(geometry, material);
+    merged.name = `static:${material.name}`;
     merged.layers.mask = first.layers.mask;
     merged.renderOrder = first.renderOrder;
     merged.castShadow = first.castShadow;
@@ -339,3 +380,134 @@ export function batchStaticGeometry(
     for (const mesh of meshes) mesh.removeFromParent();
   }
 }
+
+/**
+ * Ostatni krok statyki: różne nieświecące materiały w jednej geometrii z grupami. Obraz rysuje grupę na
+ * materiał jak dotąd, ale przebiegi normalnych i poświaty dają wszystkim grupom ten sam materiał zastępczy
+ * (`oneMaterial`), więc rysują całość jednym wywołaniem. Siatki o innej wilgotności zostają osobno: od niej
+ * zależy materiał normalnych. Po tym kroku `batchStaticGeometry` pomija te siatki.
+ */
+export function stackStaticMaterials(
+  root: Object3D,
+  ownedGeometries: Set<BufferGeometry>,
+): void {
+  root.updateWorldMatrix(true, true);
+  const inverse = new Matrix4().copy(root.matrixWorld).invert();
+  const stacks = new Map<string, Mesh<BufferGeometry, Material>[]>();
+  root.traverseVisible((object) => {
+    if (
+      !(object instanceof Mesh) ||
+      object.type !== 'Mesh' ||
+      object.children.length ||
+      Array.isArray(object.material) ||
+      object.onBeforeRender !== Object3D.prototype.onBeforeRender
+    )
+      return;
+    const mesh = object as Mesh<BufferGeometry, Material>;
+    const { geometry, material } = mesh;
+    if (
+      material.transparent ||
+      !material.depthWrite ||
+      emissionOf(material) ||
+      material.userData.normalMaterial ||
+      geometry.drawRange.start !== 0 ||
+      geometry.drawRange.count !== Infinity ||
+      Object.keys(geometry.morphAttributes).length ||
+      new Matrix4().multiplyMatrices(inverse, mesh.matrixWorld).determinant() <=
+        0
+    )
+      return;
+    const metadata = { ...mesh.userData };
+    delete metadata.name;
+    let noOutline = false;
+    for (let node: Object3D | null = mesh; node; node = node.parent) {
+      noOutline ||= node.userData.noOutline === true;
+      if (node === root) break;
+    }
+    delete metadata.noOutline;
+    const key = JSON.stringify([
+      material.userData.wetness ?? 0,
+      material.side,
+      mesh.layers.mask,
+      mesh.renderOrder,
+      mesh.castShadow,
+      mesh.receiveShadow,
+      mesh.frustumCulled,
+      noOutline,
+      metadata,
+      !!geometry.index,
+      Object.entries(geometry.attributes)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, attr]) => [
+          name,
+          attr.itemSize,
+          attr.normalized,
+          attr.array.constructor.name,
+        ]),
+    ]);
+    const stack = stacks.get(key);
+    if (stack) stack.push(mesh);
+    else stacks.set(key, [mesh]);
+  });
+  for (const meshes of stacks.values()) {
+    if (meshes.length < 2) continue;
+    // Jeden materiał = jedna grupa, także gdy budżet trójkątów podzielił go wcześniej na kilka siatek.
+    meshes.sort((a, b) => a.material.id - b.material.id);
+    const geometries = meshes.map((mesh) => {
+      const geometry = mesh.geometry.clone();
+      geometry.applyMatrix4(
+        new Matrix4().multiplyMatrices(inverse, mesh.matrixWorld),
+      );
+      geometry.clearGroups();
+      return geometry;
+    });
+    const geometry = mergeGeometries(geometries, true);
+    for (const temporary of geometries) temporary.dispose();
+    if (!geometry) continue;
+    const materials: Material[] = [];
+    const ranges = geometry.groups.map((group, i) => ({
+      ...group,
+      material: meshes[i]!.material,
+    }));
+    geometry.clearGroups();
+    let start = 0;
+    let count = 0;
+    ranges.forEach((range, i) => {
+      count += range.count;
+      if (ranges[i + 1]?.material === range.material) return;
+      geometry.addGroup(start, count, materials.length);
+      materials.push(range.material);
+      start += count;
+      count = 0;
+    });
+    const first = meshes[0]!;
+    const stacked = new Mesh(
+      geometry,
+      materials.length > 1 ? materials : materials[0]!,
+    );
+    stacked.name = 'static:stack';
+    stacked.layers.mask = first.layers.mask;
+    stacked.renderOrder = first.renderOrder;
+    stacked.castShadow = first.castShadow;
+    stacked.receiveShadow = first.receiveShadow;
+    stacked.frustumCulled = first.frustumCulled;
+    stacked.userData = { ...first.userData };
+    delete stacked.userData.name;
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
+    ownedGeometries.add(geometry);
+    root.add(stacked);
+    for (const mesh of meshes) {
+      mesh.removeFromParent();
+      // Geometria pośrednia należy do scalania; źródła z cache modeli zostają.
+      if (ownedGeometries.delete(mesh.geometry)) mesh.geometry.dispose();
+    }
+  }
+}
+
+/** Szyba: przezroczysta i bez zapisu głębi. */
+export const isPane = (object: Object3D): boolean =>
+  object instanceof Mesh &&
+  !Array.isArray(object.material) &&
+  object.material.transparent &&
+  !object.material.depthWrite;

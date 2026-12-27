@@ -20,7 +20,7 @@ import type {
 import { tuning } from '../core/tuning';
 import { getQuality, getResolutionScale } from './quality';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
-import { drawKind, eachVisible } from './frameScene';
+import { drawKind, eachVisible, oneMaterial } from './frameScene';
 import { renderWithViewmodel, VIEWMODEL_LAYER } from './viewmodelLayer';
 import type { PassLists } from './viewmodelLayer';
 import { frameProfiler } from './frameProfiler';
@@ -484,7 +484,7 @@ export class BloomPass {
             selected.length = material.length;
             for (let i = 0; i < material.length; i++)
               selected[i] = this.selectiveMaterial(material[i]!);
-            replacement = selected;
+            replacement = oneMaterial(selected);
           } else {
             replacement = this.selectiveMaterial(material);
           }
@@ -514,7 +514,9 @@ export class BloomPass {
           this.swappedMeshes.push(object as Mesh);
           this.swappedMaterials.push(material);
           (object as Mesh).material = Array.isArray(material)
-            ? material.map((source) => this.maskMaterial(source, kind))
+            ? oneMaterial(
+                material.map((source) => this.maskMaterial(source, kind)),
+              )
             : this.maskMaterial(material, kind);
         } else if (!isEmissive(material)) {
           this.hidden.push(object);

@@ -211,8 +211,11 @@ export class HeldItem {
           : waiting
             ? without(input, attackOnly)
             : input,
+      // `pressed` pamięta klik, który zaczął się i skończył między krokami symulacji.
       triggerHeld:
-        !swapStep && this.current === 'gun' && input.held.has('attack'),
+        !swapStep &&
+        this.current === 'gun' &&
+        (input.held.has('attack') || input.pressed.has('attack')),
     };
   }
 

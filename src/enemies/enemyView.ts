@@ -2,7 +2,12 @@ import { CoverPose } from './cover/coverPose';
 import { EnemyTrails, markLeftBlade } from './animation/enemyTrails';
 import { BodyLayers } from './animation/bodyLayers';
 import { Motion } from './animation/motion';
-import { motionSets, motionSet, watchMotions } from './animation/motionSet';
+import {
+  isStance,
+  motionSets,
+  motionSet,
+  watchMotions,
+} from './animation/motionSet';
 import {
   loadMotions,
   prepareMotions,
@@ -54,7 +59,7 @@ import {
 import { EnemyFlinch } from './enemyFlinch';
 import { ReloadProp } from './reloadProp';
 import { HealBeamView } from './healBeamView';
-import { deathPose } from './enemyDeath';
+import { deathPose, deathSlide } from './enemyDeath';
 import type { EventBus } from '../core/events';
 import {
   HeldShield,
@@ -982,7 +987,7 @@ export class EnemyView {
     }
     if (death) {
       const progress = b.stateTimeS / death.durationS;
-      const slide = progress * tuning.enemies.deathCollapseSlideM;
+      const slide = deathSlide(progress, tuning.enemies, definition);
       this.root.position.set(
         b.position.x + death.dir.x * slide,
         b.position.y,
@@ -1684,7 +1689,7 @@ export class EnemyView {
               sample.clip.startsWith('Pistols_Fire') ||
               sample.clip === 'Launcher_Fire'
           : undefined,
-        !!sample?.clip?.endsWith('_Idle_Loop'),
+        isStance(sample?.clip),
         this.flinch.displacement,
         this.flinch.step,
       );

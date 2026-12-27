@@ -10,6 +10,7 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
 
 - LPM (`attack`): ostrze — dotychczasowe combo, ciężki atak i dash-cięcie;
   broń — spust trzymany przez cały czas przytrzymania LPM.
+  Klik krótszy niż krok symulacji (`pressed` bez `held`) naciska spust na jeden krok.
 - R (`swap`): zamiana ostrze/broń. Trwa `tuning.hands.swapS` (0,24 s czasu
   gracza). W zamianie oba ataki są zablokowane. Stan `held` zmienia się dopiero
   po zakończeniu; wejście ataku wraca od następnego kroku.

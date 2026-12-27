@@ -126,6 +126,7 @@
     {
       "id": "exit",
       "kind": "exit",
+      "yaw": -1.571,
       "label": "Zjedź z ostatnim kursem windy",
       "position": {
         "x": 244,

@@ -13178,7 +13178,7 @@
     },
     {
       "kind": "neon",
-      "texture": "arrow",
+      "texture": "med_sign_diagnostyka",
       "position": {
         "x": 148,
         "y": 8.6,

@@ -1,5 +1,5 @@
 import { Box3, Euler, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
-import type { Object3D } from 'three';
+import type { BufferGeometry, Object3D } from 'three';
 
 /** Ogranicza wysokość tarczy do dolnej krawędzi hełmu po obliczeniu pozy ręki. */
 export class ShieldHeadClearance {
@@ -45,18 +45,93 @@ export class ShieldHeadClearance {
 
 const bodyPoint = new Vector3();
 const pointSize = new Vector3();
+const cellColumns = 12;
+const cellRows = 6;
+/** Klony modelu mają wspólną geometrię, więc podział tarczy liczy się raz na model. */
+const cellCache = new WeakMap<BufferGeometry, readonly Box3[]>();
+
+/** Przycina wielokąt do półprzestrzeni `sign * p[axis] <= sign * limit`. */
+function clip(
+  polygon: readonly Vector3[],
+  axis: 'x' | 'y',
+  limit: number,
+  sign: 1 | -1,
+): Vector3[] {
+  const out: Vector3[] = [];
+  polygon.forEach((a, i) => {
+    const b = polygon[(i + 1) % polygon.length]!;
+    const da = sign * (limit - a[axis]);
+    const db = sign * (limit - b[axis]);
+    if (da >= 0) out.push(a);
+    if (da * db < 0) out.push(a.clone().lerp(b, da / (da - db)));
+  });
+  return out;
+}
+
+/**
+ * Dzieli tarczę na komórki w płaszczyźnie XY, każdą z własną głębokością. Jedno pudełko
+ * wygiętej tarczy ma tył na końcach skrzydeł, daleko za płytą, którą trzyma dłoń.
+ */
+function shieldCells(shield: Object3D): readonly Box3[] {
+  const triangles: Vector3[][] = [];
+  const whole = new Box3();
+  shield.updateWorldMatrix(true, true);
+  const inverse = shield.matrixWorld.clone().invert();
+  const meshes: Mesh[] = [];
+  shield.traverse((node) => {
+    if (node instanceof Mesh) meshes.push(node);
+  });
+  const key: BufferGeometry | undefined = meshes[0]?.geometry;
+  const cached = key && cellCache.get(key);
+  if (cached) return cached;
+  for (const mesh of meshes) {
+    const matrix = inverse.clone().multiply(mesh.matrixWorld);
+    const position = mesh.geometry.getAttribute('position');
+    const index = mesh.geometry.index;
+    const count = index?.count ?? position.count;
+    for (let i = 0; i + 2 < count; i += 3) {
+      const triangle = [0, 1, 2].map((k) =>
+        new Vector3()
+          .fromBufferAttribute(position, index ? index.getX(i + k) : i + k)
+          .applyMatrix4(matrix),
+      );
+      triangle.forEach((p) => whole.expandByPoint(p));
+      triangles.push(triangle);
+    }
+  }
+  const cells: Box3[] = [];
+  const width = (whole.max.x - whole.min.x) / cellColumns;
+  const height = (whole.max.y - whole.min.y) / cellRows;
+  for (let column = 0; column < cellColumns; column++) {
+    const x = whole.min.x + column * width;
+    const strip = triangles
+      .map((t) => clip(clip(t, 'x', x, -1), 'x', x + width, 1))
+      .filter((t) => t.length > 0);
+    for (let row = 0; row < cellRows; row++) {
+      const y = whole.min.y + row * height;
+      const cell = new Box3();
+      for (const polygon of strip)
+        for (const p of clip(clip(polygon, 'y', y, -1), 'y', y + height, 1))
+          cell.expandByPoint(p);
+      if (!cell.isEmpty()) cells.push(cell);
+    }
+  }
+  if (key) cellCache.set(key, cells);
+  return cells;
+}
 
 /**
  * Wypycha tarczę do przodu (+Z układu wroga), gdy sztywne części ciała (płyty pancerza)
  * albo punkty kości (dłoń) wchodzą w nią od tyłu — np. przy wymachu ręki w biegu.
- * Liczy się tylko to, co leży w obrysie tarczy w płaszczyźnie XY.
+ * Liczą się tylko komórki tarczy, które część ciała przecina w płaszczyźnie XY.
  */
 export class ShieldBodyClearance {
   private readonly inverse = new Matrix4();
   private readonly matrix = new Matrix4();
-  private readonly shieldBox = new Box3();
   private readonly partBox = new Box3();
   private readonly meshBox = new Box3();
+  private readonly source: readonly Box3[];
+  private readonly cells: Box3[];
 
   constructor(
     private readonly shield: Object3D,
@@ -65,7 +140,10 @@ export class ShieldBodyClearance {
     private readonly points: readonly Object3D[],
     private readonly clearanceM: () => number,
     private readonly pointRadiusM: () => number,
-  ) {}
+  ) {
+    this.source = shieldCells(shield);
+    this.cells = this.source.map(() => new Box3());
+  }
 
   private bounds(node: Object3D, box: Box3): void {
     box.makeEmpty();
@@ -79,42 +157,46 @@ export class ShieldBodyClearance {
     });
   }
 
-  private overlapsXY(box: Box3): boolean {
-    const s = this.shieldBox;
-    return (
-      box.max.x > s.min.x &&
-      box.min.x < s.max.x &&
-      box.max.y > s.min.y &&
-      box.min.y < s.max.y
-    );
+  /** O ile tarcza musi się odsunąć, żeby tył zasłanianych komórek minął `box`. */
+  private push(box: Box3): number {
+    let push = 0;
+    for (const cell of this.cells)
+      if (
+        box.max.x > cell.min.x &&
+        box.min.x < cell.max.x &&
+        box.max.y > cell.min.y &&
+        box.min.y < cell.max.y
+      )
+        push = Math.max(push, box.max.z - cell.min.z);
+    return push;
   }
 
   update(): void {
-    if (this.shield.parent !== this.root) return;
+    if (this.shield.parent !== this.root || !this.cells.length) return;
     this.root.updateWorldMatrix(true, true);
     this.inverse.copy(this.root.matrixWorld).invert();
-    this.bounds(this.shield, this.shieldBox);
-    if (this.shieldBox.isEmpty()) return;
+    this.matrix.multiplyMatrices(this.inverse, this.shield.matrixWorld);
+    this.cells.forEach((cell, i) =>
+      cell.copy(this.source[i]!).applyMatrix4(this.matrix),
+    );
     const clearance = this.clearanceM();
-    let frontZ = -Infinity;
+    let pushBy = 0;
+    const consider = () => {
+      this.partBox.max.z += clearance;
+      pushBy = Math.max(pushBy, this.push(this.partBox));
+    };
     for (const part of this.parts) {
       this.bounds(part, this.partBox);
-      if (!this.partBox.isEmpty() && this.overlapsXY(this.partBox))
-        frontZ = Math.max(frontZ, this.partBox.max.z);
+      if (!this.partBox.isEmpty()) consider();
     }
     const r = this.pointRadiusM();
     for (const point of this.points) {
       bodyPoint
         .setFromMatrixPosition(point.matrixWorld)
         .applyMatrix4(this.inverse);
-      this.partBox.setFromCenterAndSize(
-        bodyPoint,
-        pointSize.setScalar(2 * r),
-      );
-      if (this.overlapsXY(this.partBox))
-        frontZ = Math.max(frontZ, this.partBox.max.z);
+      this.partBox.setFromCenterAndSize(bodyPoint, pointSize.setScalar(2 * r));
+      consider();
     }
-    const pushBy = frontZ + clearance - this.shieldBox.min.z;
     if (!(pushBy > 0)) return;
     this.shield.position.z += pushBy;
     this.shield.updateMatrix();

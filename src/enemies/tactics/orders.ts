@@ -8,6 +8,9 @@ export class Orders {
   lastFlank = false;
   side = 0;
   travelS = 0;
+  /** Marsz przed następną serią i pozostały czas postoju na strzał. */
+  marchS = 0;
+  haltS = 0;
   readonly goal: Vec3 = { x: 0, y: 0, z: 0 };
   moving = false;
   local?: LocalRoute;
@@ -15,8 +18,8 @@ export class Orders {
   originalGoal?: Vec3;
   originalFinal?: boolean;
   moraleS = 0;
-  /** Po odwrocie wróg przez ten czas nie ulega kolejnej panice. */
-  steadyS = 0;
+  /** Czas do następnego możliwego odwrotu po stratach. */
+  regroupRestS = 0;
   fled = false;
   retreat?: Vec3;
   rushing = false;

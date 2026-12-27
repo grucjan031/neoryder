@@ -48,14 +48,14 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
     }),
   ).toEqual([
     [1238, 469, 0, 112, 91, 30],
-    [154, 8, 0, 37, 40, 6],
+    [892, 440, 0, 172, 95, 11],
     [310, 117, 0, 35, 35, 8],
     [753, 469, 0, 169, 97, 21],
     [1075, 616, 0, 86, 90, 12],
     [1248, 451, 0, 40, 71, 19],
     [442, 87, 0, 39, 101, 35],
     [892, 579, 0, 174, 82, 21],
-    [147, 74, 0, 26, 42, 29],
+    [813, 519, 0, 132, 155, 30],
     [978, 476, 0, 86, 55, 14],
     [646, 120, 0, 158, 43, 16],
     [936, 250, 0, 128, 42, 13],
@@ -843,4 +843,39 @@ it('paski obrony mają podpisy z fabuły zamiast domyślnego „Transfer”', ()
       'CZYSZCZENIE WSTRZYMANE — wróć do terminalu',
     ],
   });
+});
+it('obraca ramę wyjścia przodem do nadchodzącego gracza', () => {
+  const checked: string[] = [];
+  for (const mission of missionDefinitions.values()) {
+    const exit = mission.objectives.find((o) => o.kind === 'exit');
+    if (exit?.kind !== 'exit' || exit.yaw === undefined) continue;
+    checked.push(mission.id);
+    const model = new MissionObjectives(
+      mission,
+      [exit.id],
+      { objectives: {}, objectiveProgress: {} },
+      {} as never,
+      1,
+      1,
+    );
+    const view = new MissionView(model, 1);
+    const frame = view.root.children.find(
+      (o) =>
+        Math.hypot(
+          o.position.x - exit.position.x,
+          o.position.z - exit.position.z,
+        ) < 1e-6 && Math.abs(o.rotation.y - exit.yaw!) < 1e-6,
+    );
+    expect(frame, mission.id).toBeDefined();
+    // Checkpoint przed wyjściem leży po stronie, na którą rama patrzy.
+    const to = levelDefinitions
+      .get(mission.level!)!
+      .checkpoints.at(-1)!.position;
+    const dot =
+      (to.x - exit.position.x) * Math.sin(exit.yaw) +
+      (to.z - exit.position.z) * Math.cos(exit.yaw);
+    expect(dot, mission.id).toBeGreaterThan(0);
+    view.dispose();
+  }
+  expect(checked).toContain('m02-punkt-kontrolny');
 });

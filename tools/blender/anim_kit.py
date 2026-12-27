@@ -372,9 +372,19 @@ class Poser:
             lift = p["sh"][0 if side == "R" else 1]
             self.deform(f"DEF-shoulder.{side}", chest_turn @ turn((0, -s * lift, -s * p["sh"][2])))
         yoke = (self.matrix("DEF-upper_arm.R").translation + self.matrix("DEF-upper_arm.L").translation) / 2
-        aim = Vector((0, -1, 0)).rotation_difference(Vector(p["rd"]).normalized())
+        hold_at, muzzle = yoke + Vector(p["rp"]), Vector(p["rd"]).normalized()
+        if "floor" in p:
+            # Przy upadku broń opiera się o posadzkę: floor to długość lufy przed chwytem i prześwit pod nią.
+            length, clear = p["floor"]
+            hold_at.z = max(hold_at.z, clear)
+            lowest = max(-1.0, (clear - hold_at.z) / length)
+            if muzzle.z < lowest:
+                flat = Vector((muzzle.x, muzzle.y, 0))
+                flat = flat.normalized() if flat.length > 0.05 else Vector((0, -1, 0))
+                muzzle = flat * math.sqrt(1 - lowest * lowest) + Vector((0, 0, lowest))
+        aim = Vector((0, -1, 0)).rotation_difference(muzzle)
         aim = aim @ Quaternion((0, 1, 0), math.radians(p["ro"][0]))
-        right = Matrix.LocRotScale(yoke + Vector(p["rp"]), aim @ Quaternion(hold["right"]), None)
+        right = Matrix.LocRotScale(hold_at, aim @ Quaternion(hold["right"]), None)
         rest = aim.to_matrix().to_4x4()
         left = Matrix.Translation(right.translation) @ rest @ Matrix([list(x) for x in hold["left"]])
         left.translation += aim @ Vector((0, -p["lf"][0], p["lf"][1]))

@@ -1324,6 +1324,8 @@ export class Gunner implements Enemy {
     // Osłona tylko dla Strzelca: Snajper po strzale zostaje na pozycji (F2-13).
     if (
       this.current.role === 'suppress' ||
+      // W obejściu po serii idzie dalej.
+      (this.current.role === 'flank' && (this.orders?.travelS ?? 0) > 0) ||
       this.indirect ||
       this.definition.kind !== 'gunner' ||
       this.definition.stationary ||
@@ -1558,7 +1560,9 @@ export class Gunner implements Enemy {
     s.targetDistanceM = los && !this.indirect && !offer ? distance : undefined;
     const regroup = s.shaken && s.state !== 'aim' && s.state !== 'burst';
     const maneuver = orders?.moving || regroup;
-    if (maneuver || flush || unseen || target?.guessed) {
+    // Za osłoną walczy dalej także z zapamiętaną pozycją gracza.
+    const lost = target?.guessed && !this.cover?.active;
+    if (maneuver || flush || unseen || lost) {
       this.cancelCover();
       this.coverPhase = null;
       this.tacticalGoal = undefined;
@@ -1683,7 +1687,7 @@ export class Gunner implements Enemy {
     }
     if (
       target &&
-      !target.guessed &&
+      !lost &&
       !flush &&
       !unseen &&
       !this.indirect &&
@@ -1808,6 +1812,13 @@ export class Gunner implements Enemy {
     }
     let vx = 0,
       vz = 0;
+    // Zaporowy podchodzi między seriami na skuteczny dystans i dopiero tam trzyma linię.
+    const advance =
+      s.role === 'suppress' &&
+      los &&
+      !this.indirect &&
+      !offer &&
+      distance > r.preferredRange + r.rangeTolerance;
     // Przy widocznym celu czeka na token tam, gdzie stoi (bez krążenia po slotach wokół gracza).
     const goal =
       this.tacticalGoal ?? (march && s.state === 'reposition' ? march : null);
@@ -1850,16 +1861,16 @@ export class Gunner implements Enemy {
         vz = Math.cos(heading) * speed;
       }
     } else if (
-      s.state === 'reposition' &&
+      (s.state === 'reposition' || (advance && s.state === 'cooldown')) &&
       !this.coverPhase &&
       !this.cover?.active &&
       !regroup &&
-      !(s.role === 'suppress' && los && distance <= this.maxRange) &&
+      !(s.role === 'suppress' && los && !advance) &&
       target &&
       distance > epsilon
     ) {
       const radial =
-        !los || distance > this.maxRange
+        !los || distance > this.maxRange || advance
           ? 1
           : distance < r.preferredRange - r.rangeTolerance
             ? -1

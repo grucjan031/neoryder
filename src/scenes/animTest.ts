@@ -518,7 +518,7 @@ export function animationTrack(
         : p.run
           ? (definition.chimera?.sprintSpeed ?? definition.moveSpeed)
           : definition.moveSpeed *
-            (definition.animation?.jogFromSpeedFrac ?? 0.5));
+            Math.min(1, definition.animation?.jogFromSpeedFrac ?? 0.5));
     const heading = ((p.heading ?? 0) * Math.PI) / 180;
     const stride =
       previous && !(p.move?.phase === 'run' && i === 0) ? speed * SIM_DT : 0;

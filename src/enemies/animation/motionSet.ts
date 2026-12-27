@@ -76,6 +76,9 @@ export function motionSet(d: EnemyDefinition) {
     return;
   return set;
 }
+/** Klip postawy: stopy stoją w rozstawie z klipu, od niego zaczyna się i na nim kończy krok. */
+export const isStance = (clip: MotionName | undefined) =>
+  !!clip && /_(Idle|Ready)_Loop$/.test(clip);
 export const strikes = [
   'Melee_SlashR',
   'Melee_SlashL',
@@ -147,9 +150,11 @@ export function deathClip(
   b: EnemySnapshot,
   headshot = false,
 ): MotionName {
-  const name = headshot
-    ? 'Death_Drop'
-    : deaths[localDirection(b.death?.dir, b.bodyYaw ?? b.yaw)];
+  const name = d.boss
+    ? 'Death_Boss'
+    : headshot
+      ? 'Death_Drop'
+      : deaths[localDirection(b.death?.dir, b.bodyYaw ?? b.yaw)];
   return motionSet(d) === 'rifle' ? `Rifle_${name}` : name;
 }
 
@@ -208,7 +213,7 @@ const actors = new WeakMap<EventBus, Map<number, Context>>();
 export function deathActor(bus: EventBus, id: number) {
   const ctx = actors.get(bus)?.get(id);
   const enemy = ctx?.enemy;
-  if (!enemy || enemy.definition.boss) return;
+  if (!enemy || enemy.definition.boss?.deathStyle) return;
   const clip = deathClip(enemy.definition, enemy.current, ctx?.headshot);
   if (ctx?.available?.has(clip)) return { enemy, clip };
 }
@@ -412,7 +417,7 @@ export class MotionSample {
     const t = tuning.enemies.enemyMotions;
     const state = b.state;
     if (state === 'dead') {
-      if (!d.boss) {
+      if (!d.boss?.deathStyle) {
         const name = deathClip(d, b, ctx?.headshot);
         return this.play(
           name,

@@ -419,7 +419,9 @@ describe('F3-16 Boss', () => {
     ]);
     expect(health.mock.calls.map(([p]) => p.current)).toEqual([585, 270, 0]);
     expect(f.boss.current.state).toBe('dead');
-    f.step(Math.ceil(f.settings.enemies.corpseS / SIM_DT));
+    f.step(Math.ceil(f.settings.enemies.bossDeathClipS / SIM_DT) - 1);
+    expect(f.boss.removed).toBe(false);
+    f.step(2);
     expect(f.boss.removed).toBe(true);
     expect(f.damage.health(f.boss.id)).toBeUndefined();
   });
