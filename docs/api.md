@@ -3321,7 +3321,7 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 
 ### Strefa trafiona promieniem
 
-`struckHurtbox(world, hurtboxes, ray, { collider, timeOfImpact }): Hurtbox | undefined` (`src/combat/damage`) zwraca strefę, którą naprawdę trafił promień. Używaj jej zamiast `hurtboxes.get(collider.handle)` wszędzie, gdzie liczy się głowa. Opcjonalne `Hurtbox.headHandle` to collider głowy, na którą zachodzi klatka.
+`struckHurtbox(world, hurtboxes, ray, { collider, timeOfImpact }): Hurtbox | undefined` (`src/combat/damage`) zwraca strefę, którą naprawdę trafił promień. Używaj jej zamiast `hurtboxes.get(collider.handle)` wszędzie, gdzie liczy się głowa. Opcjonalne `Hurtbox.headHandle` to collider głowy, na którą zachodzi klatka. Kierunek promienia musi być jednostkowy; jak blisko środka głowy ma przejść strzał, ustawia `tuning.damage.headThroughChest`.
 
 ### Obrażenia jednostek latających
 

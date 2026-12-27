@@ -1,4 +1,4 @@
-import { beforeAll, expect, it } from 'vitest';
+import { afterEach, beforeAll, expect, it } from 'vitest';
 import { World } from '@dimforge/rapier3d-compat';
 import {
   DamageSystem,
@@ -17,6 +17,10 @@ import { initPhysics } from '../../src/physics';
 
 beforeAll(async () => {
   await initPhysics();
+});
+const headThroughChest = tuning.damage.headThroughChest;
+afterEach(() => {
+  tuning.damage.headThroughChest = headThroughChest;
 });
 
 const eyeM = 1.65;
@@ -124,6 +128,21 @@ it('strzał od dołu w tors nie staje się trafieniem w głowę, choć linia ogn
     // Pion od pasa w górę przechodzi przez całą klatkę, a dopiero potem przez głowę.
     const hit = shoot({ x: head.x, y: -3, z: head.z }, head)!;
     expect(hit.headshot).toBe(false);
+  } finally {
+    world.free();
+  }
+});
+
+it('muśnięcie szyi przez klatkę zostaje klatką, a granicę ustawia tuning', () => {
+  const { world, zone, shoot } = range('gunner');
+  try {
+    const head = zone('head');
+    const { x, y, z } = head.translation();
+    const neck = { x, y: y - head.radius() * 0.85, z };
+    const front = { ...neck, z: 10 };
+    expect(shoot(front, neck)!.headshot).toBe(false);
+    tuning.damage.headThroughChest = 1;
+    expect(shoot(front, neck)!.headshot).toBe(true);
   } finally {
     world.free();
   }

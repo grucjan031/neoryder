@@ -2151,7 +2151,16 @@ export const tuning = {
     scatterRestitution: 0.2,
     scatterTouchSpeedMult: 0.5,
   },
-  damage: { limbMultiplier: 0.8, playerInvulnMs: 250, respawnS: 1.5 },
+  damage: {
+    limbMultiplier: 0.8,
+    /**
+     * Strzał wchodzący przez klatkę liczy się jako głowa, gdy mija jej środek o najwyżej ten ułamek promienia:
+     * 1 zalicza też muśnięcie szyi, 0 wyłącza trafienia w głowę przez klatkę.
+     */
+    headThroughChest: 0.7,
+    playerInvulnMs: 250,
+    respawnS: 1.5,
+  },
   hazards: {
     flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,
