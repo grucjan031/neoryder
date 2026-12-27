@@ -511,8 +511,11 @@ it('rozmieszcza cywilów pod wiatami, wygasza targ i mieści światła w budżec
     }
   }
   const market = level.sections.find((s) => s.id === 'targ')!;
+  // Modele miejskiej sieci rysują się osobno, bez łączenia statyki, więc ich liczba ma limit.
   expect(
-    level.decor!.filter((d) => insideLevelZone(d.position, market.zone)).length,
+    level.decor!.filter(
+      (d) => d.grid && insideLevelZone(d.position, market.zone),
+    ).length,
   ).toBeLessThanOrEqual(10);
   const mast = level.blocks.filter(
     (b) =>
@@ -528,7 +531,13 @@ it('rozmieszcza cywilów pod wiatami, wygasza targ i mieści światła w budżec
   });
   expect(level.setPieces!.find((s) => s.kind === 'waterSurface')).toBeDefined();
   expect(level.hazards ?? []).toHaveLength(0);
-  expect(level.lights!.length + 1).toBeLessThanOrEqual(50);
+  // Naraz świeci tylko pula najbliższych źródeł; limit pilnuje odcinka, nie całej trasy.
+  for (const section of level.sections)
+    expect(
+      level.lights!.filter((l) => insideLevelZone(l.position, section.zone))
+        .length,
+      section.id,
+    ).toBeLessThanOrEqual(24);
   expect(auditMap(level).filter((f) => f.severity === 'error')).toEqual([]);
   const palette = new Set([
     '#ffae1a',
