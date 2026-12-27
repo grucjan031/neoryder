@@ -2,7 +2,12 @@ import { CoverPose } from './cover/coverPose';
 import { EnemyTrails, markLeftBlade } from './animation/enemyTrails';
 import { BodyLayers } from './animation/bodyLayers';
 import { Motion } from './animation/motion';
-import { motionSets, motionSet, watchMotions } from './animation/motionSet';
+import {
+  isStance,
+  motionSets,
+  motionSet,
+  watchMotions,
+} from './animation/motionSet';
 import {
   loadMotions,
   prepareMotions,
@@ -1684,7 +1689,7 @@ export class EnemyView {
               sample.clip.startsWith('Pistols_Fire') ||
               sample.clip === 'Launcher_Fire'
           : undefined,
-        !!sample?.clip?.endsWith('_Idle_Loop'),
+        isStance(sample?.clip),
         this.flinch.displacement,
         this.flinch.step,
       );

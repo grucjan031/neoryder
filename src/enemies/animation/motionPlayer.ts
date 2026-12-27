@@ -10,7 +10,12 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { tuning } from '../../core/tuning';
 import type { Enemy } from '../types';
-import { motionSet, MotionSample, type MotionName } from './motionSet';
+import {
+  isStance,
+  motionSet,
+  MotionSample,
+  type MotionName,
+} from './motionSet';
 import metadata from '../../data/enemyMotions.json';
 import { bodyScale, rad } from './motion';
 
@@ -92,6 +97,7 @@ function fadeDuration(
   clip: MotionName | undefined,
 ) {
   const t = tuning.enemies.enemyMotions;
+  if (clip === last && isStance(clip)) return t.guardFadeS;
   if (clip?.endsWith('Knockdown')) return tuning.vfx.enemyKnockdown.clipFadeS;
   if (clip?.endsWith('_Alert') && !last?.endsWith('_Idle_Loop'))
     return t.alertReadyFadeS;
@@ -135,6 +141,7 @@ export class MotionPlayer {
   private drawn = false;
   private last?: MotionName;
   private lastShot = Infinity;
+  private lastTime = 0;
   private armSpan = 0;
   private keepStride = false;
   constructor(model: Object3D) {
@@ -166,7 +173,10 @@ export class MotionPlayer {
   before(forceAim: boolean, walking = false) {
     const { clip, time } = this.sample;
     const firing = isRifleShot(clip) || !!clip?.startsWith('Pistols_Fire');
-    const restart = firing && time < this.lastShot;
+    // Zmiana stanu zaczyna tę samą pętlę postawy od początku, w innym miejscu oddechu.
+    const restart =
+      (firing && time < this.lastShot) ||
+      (isStance(clip) && time < this.lastTime);
     const aligned =
       (this.last === 'Pistols_Raise' && clip === 'Pistols_Aim_Loop') ||
       (this.last === 'Pistols_Ready_Loop' && clip === 'Pistols_Raise') ||
@@ -196,6 +206,7 @@ export class MotionPlayer {
     }
     this.last = clip;
     this.lastShot = firing ? time : Infinity;
+    this.lastTime = time;
     if (this.supported && this.elbow) {
       this.elbow.quaternion.copy(this.elbowRest);
       this.supported = false;

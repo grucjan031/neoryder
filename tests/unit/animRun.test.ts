@@ -719,6 +719,33 @@ it.each([
   },
 );
 
+it.each(['paragon', 'securityChief', 'orbisDirector', 'warden', 'lind'])(
+  '%s: ruszanie, zatrzymanie i obrót w miejscu bez przeskoku',
+  async (id) => {
+    for (const name of ['start-stop', 'turn-90']) {
+      const { track, draw, view, pos, bone } = await take(id, name);
+      const size = bone('hips').getWorldScale(new Vector3()).y;
+      const last = new Map<string, Vector3>();
+      const worst: Record<string, number> = { hips: 0, head: 0, foot: 0 };
+      track.advance(track.length, () => {
+        draw();
+        for (const part of ['hips', 'head', 'footL', 'footR']) {
+          const at = pos(part);
+          const before = last.get(part);
+          const key = part.slice(0, 4);
+          if (before && track.frame > 5)
+            worst[key] = Math.max(worst[key]!, at.distanceTo(before) / size);
+          last.set(part, at);
+        }
+      });
+      view.dispose();
+      expect.soft(worst.hips, name + ' biodra').toBeLessThan(0.05);
+      expect.soft(worst.head, name + ' głowa').toBeLessThan(0.05);
+      expect.soft(worst.foot, name + ' stopa').toBeLessThan(0.12);
+    }
+  },
+);
+
 it('A7 styczne podporu i ciągłość fazy od chodu do biegu', () => {
   const def = enemyDefinitions.get('gunner')!;
   const m = new Motion();

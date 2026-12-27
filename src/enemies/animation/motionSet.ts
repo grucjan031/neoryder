@@ -76,6 +76,9 @@ export function motionSet(d: EnemyDefinition) {
     return;
   return set;
 }
+/** Klip postawy: stopy stoją w rozstawie z klipu, od niego zaczyna się i na nim kończy krok. */
+export const isStance = (clip: MotionName | undefined) =>
+  !!clip && /_(Idle|Ready)_Loop$/.test(clip);
 export const strikes = [
   'Melee_SlashR',
   'Melee_SlashL',

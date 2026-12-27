@@ -10,7 +10,12 @@ import {
   swingHeight,
   type GaitSnapshot,
 } from './enemyAnimation';
-import { deathActor, motionSet, MotionSample } from './animation/motionSet';
+import {
+  deathActor,
+  isStance,
+  motionSet,
+  MotionSample,
+} from './animation/motionSet';
 import { z } from 'zod';
 import type { Vec3 } from '../core/math';
 import type { EnemyDefinition } from './enemySchema';
@@ -91,7 +96,13 @@ function enlarge(frame: number[], size: number) {
 // Klatka wchodzi i wychodzi w wymiarach zwykłego manekina.
 // Miednica idzie tak jak w BodyLayers.apply i niesie tułów z głową. Końce nóg są celami tej
 // samej kinematyki, co w Leg.plan, bez rozwiązywania kolan po stronie symulacji.
-function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
+function walkingLegs(
+  def: EnemyDefinition,
+  b: GaitSnapshot,
+  frame: number[],
+  /** Rozstaw stóp daje bieżący klip postawy, a nie spoczynek modelu. */
+  stance = false,
+) {
   const t = tuning.enemies.directionalGait;
   if (
     b.heading === undefined ||
@@ -195,6 +206,9 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
     frame[i] = pelvis[0]! + x * c + z * s;
     frame[i + 1] = pelvis[1]! + sample(i + 1) - py;
     frame[i + 2] = pelvis[2]! + z * c - x * s;
+    const rest = [3, 4, 5].map((k) =>
+      stance || !idle ? frame[i + k]! : idle[i + k]! / size,
+    );
     frame[i + 3] = side * t.stanceM * c + along * Math.sin(travel);
     frame[i + 4] =
       t.ankleHeightM +
@@ -203,10 +217,8 @@ function walkingLegs(def: EnemyDefinition, b: GaitSnapshot, frame: number[]) {
           ? t.chargeLiftM
           : t.walkLiftM + (t.jogLiftM - t.walkLiftM) * jog);
     frame[i + 5] = -side * t.stanceM * s + along * Math.cos(travel);
-    if (idle && blend < 1) {
-      for (let j = i + 3; j < i + 6; j++)
-        frame[j] = idle[j]! / size + (frame[j]! - idle[j]! / size) * blend;
-    }
+    for (const [k, at] of rest.entries())
+      frame[i + 3 + k] = at + (frame[i + 3 + k]! - at) * blend;
     const missing = (x: number, y: number, z: number) =>
       Math.max(
         0,
@@ -294,7 +306,7 @@ export function sampleHitboxPose(
           frame[k] =
             standing[k]! / size + (frame[k]! - standing[k]! / size) * u;
     }
-    if (motion.layered) walkingLegs(def, state, frame);
+    if (motion.layered) walkingLegs(def, state, frame, isStance(selected));
     return enlarge(frame, size);
   }
   const rig = loadRig(
