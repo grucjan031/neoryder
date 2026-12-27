@@ -601,9 +601,13 @@ Scena misji przekazuje do `RoomScene` `staticTriangleBudget = tuning.arena.batch
 
 Modele bramy z polem `look` scalają się w `LevelGateView` w jedną siatkę na materiał i skrzydło. Naklejki poziomów M01, M02, M04, M05, M06, M08, M09, M10 i M18 mają `grounded: true`, więc kolejność na liście decyduje, która leży na wierzchu, a nakładające się warstwy też się scalają.
 
-Szyby jednego modelu łączy `mergeModelPanes`, a wywracalne rekwizyty mają jedną siatkę na materiał (`ScatterRenderer`). W misjach nieświecące dekoracje mają `userData.noMirror`: w rozmytym odbiciu na mokrej posadzce zostają ściany, bramy i neony. O koszcie klatki długiego poziomu decyduje liczba wywołań rysowania, czyli liczba różnych materiałów w dekoracjach, a nie liczba trójkątów. Nowy rekwizyt wybieraj spośród modeli, których materiały poziom już ma.
+Szyby jednego modelu łączy `mergeModelPanes`, a wywracalne rekwizyty mają jedną siatkę na materiał i model (`ScatterRenderer`). W misjach nieświecące dekoracje mają `userData.noMirror`: w rozmytym odbiciu na mokrej posadzce zostają ściany, bramy i neony. O koszcie klatki długiego poziomu decyduje liczba wywołań rysowania, czyli liczba różnych materiałów w dekoracjach, a nie liczba trójkątów. Nowy rekwizyt wybieraj spośród modeli, których materiały poziom już ma.
 
 Teksty odświeżane co klatkę (zegary misji) zapisuj tylko po zmianie: ponowny zapis tego samego `textContent` unieważnia style HUD-u i kosztuje ok. 3 ms na klatkę.
+
+Misje ze `staticBatching` mają na końcu dwa dodatkowe kroki. `shareMaterials` łączy jednolite materiały (bez tekstury, własnego shadera i przezroczystości) w jeden: kolor, chropowatość i metaliczność trafiają do wierzchołków (`flatMaterials.ts`). `stackStaticMaterials` składa pozostałe nieświecące materiały w jedną geometrię z grupami. Obraz nadal rysuje grupę na materiał, ale przebieg normalnych i maska poświaty dają grupom ten sam materiał zastępczy, więc rysują całość jednym wywołaniem (`oneMaterial`). Po scaleniu nie wolno szukać statyki po nazwie materiału; podmiany trzeba zrobić przed `batchStatic`. Modele z `grid: true` mają tylko drugi krok, bo ich lampy gasną przez zmianę koloru własnego materiału. Szyby łączą się w komórkach 8 m, a pachołki jednego modelu są instancjami.
+
+Najgorszy kadr misji powinien mieścić się w ok. 600 wywołaniach rysowania (jakość wysoka, 1920×1080, bez walki).
 
 ## M12 — Śluza
 

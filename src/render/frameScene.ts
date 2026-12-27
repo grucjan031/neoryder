@@ -203,6 +203,14 @@ export class FrameScene {
   }
 }
 
+/** Grupy z tym samym materiałem zastępczym rysuje jedno wywołanie: pojedynczy materiał pomija podział geometrii. */
+export function oneMaterial<T extends Material>(materials: T[]): T | T[] {
+  const first = materials[0];
+  return first && materials.every((material) => material === first)
+    ? first
+    : materials;
+}
+
 /** Jak `scene.traverseVisible`, ale po liście z klatki. */
 export function eachVisible(
   objects: readonly Object3D[],
