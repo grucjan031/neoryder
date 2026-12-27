@@ -916,8 +916,8 @@ it.each(['assaulter', 'gunner', 'crusher'])(
   },
 );
 it.each([
-  ['shielder', 0.28],
-  ['carapace', 0.35],
+  ['shielder', 0.18],
+  ['carapace', 0.18],
 ] as const)(
   '%s trzyma tarczę przy dłoni przez całe combo',
   async (id, limit) => {

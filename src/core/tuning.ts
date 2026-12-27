@@ -2789,7 +2789,7 @@ export const tuning = {
         fromLoad: 1.6,
         fullLoad: 4,
         delayS: 0.1,
-        inS: 0.14,
+        inS: 0.22,
         holdS: 0.16,
         outS: 0.55,
         /** Atak albo celowanie prostuje sylwetkę szybciej, ale bez skoku. */

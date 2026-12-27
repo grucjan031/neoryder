@@ -5,7 +5,7 @@ import {
   AnimationMixer,
   Quaternion,
   Vector3,
-  type Mesh,
+  Mesh,
   Object3D,
   type SkinnedMesh,
 } from 'three';
@@ -1333,6 +1333,37 @@ it.each(
   30000,
 );
 
+/** Wygięta tarcza obejmuje tors skrzydłami, więc przy zetknięciu pudełek liczą się punkty jej ścian. */
+function touchesSurface(shield: Object3D, whole: Box3, part: Box3) {
+  if (!whole.intersectsBox(part)) return false;
+  const steps = 8;
+  const corners = [new Vector3(), new Vector3(), new Vector3()];
+  const point = new Vector3();
+  let hit = false;
+  shield.traverse((node) => {
+    if (hit || !(node instanceof Mesh)) return;
+    const position = node.geometry.getAttribute('position');
+    const index = node.geometry.index;
+    const count = index?.count ?? position.count;
+    for (let i = 0; i + 2 < count && !hit; i += 3) {
+      corners.forEach((c, n) =>
+        c
+          .fromBufferAttribute(position, index ? index.getX(i + n) : i + n)
+          .applyMatrix4(node.matrixWorld),
+      );
+      for (let u = 0; u <= steps; u++)
+        for (let v = 0; u + v <= steps; v++) {
+          point
+            .copy(corners[0]!)
+            .multiplyScalar(1 - (u + v) / steps)
+            .addScaledVector(corners[1]!, u / steps)
+            .addScaledVector(corners[2]!, v / steps);
+          hit ||= part.containsPoint(point);
+        }
+    }
+  });
+  return hit;
+}
 it.each([
   'crusher',
   'pistolero',
@@ -1462,7 +1493,11 @@ it.each([
               const part = find(name);
               if (part)
                 expect(
-                  box.intersectsBox(new Box3().setFromObject(part, true)),
+                  touchesSurface(
+                    find('shield'),
+                    box,
+                    new Box3().setFromObject(part, true),
+                  ),
                   id + ' ' + name + ' ' + track.frame,
                 ).toBe(false);
             }

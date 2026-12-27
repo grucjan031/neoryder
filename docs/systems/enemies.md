@@ -118,6 +118,8 @@ stopy kolejno dochodzą do rozstawu spoczynkowego. Obrót w miejscu powyżej
 
 Po warstwach widok nakłada `CoverPose`, stawy powalenia i reakcję na trafienie,
 przelicza macierze, położenie tarczy i prześwity, po czym odświeża szkielet.
+Prześwit tarczy liczy się w komórkach 12 × 6, więc wygięta tarcza (Pancernik) zostaje przy dłoni,
+a odsuwa ją tylko ten fragment, który część ciała faktycznie zasłania.
 Hitboxy wciąż korzystają z wcześniejszego wypieku i kierunku `bodyYaw`.
 Test `animationLayers.test.ts` mierzy różnicę między środkami kapsuł a pozą widoku.
 

@@ -45,4 +45,34 @@ describe('ShieldBodyClearance', () => {
     clearance.update();
     expect(shield.position.z).toBeCloseTo(z, 6);
   });
+
+  it('wygięta tarcza zostaje przy dłoni, choć skrzydła sięgają dalej w tył', () => {
+    const root = new Group();
+    const shield = new Group();
+    shield.position.set(0, 1, 0.12);
+    const plate = new Mesh(new BoxGeometry(0.6, 1.2, 0.1));
+    const wing = new Mesh(new BoxGeometry(0.3, 1.2, 0.1));
+    wing.position.set(0.45, 0, -0.25);
+    shield.add(plate, wing);
+    root.add(shield);
+    const hand = new Object3D();
+    hand.position.set(0, 1, 0.3);
+    root.add(hand);
+    const clearance = new ShieldBodyClearance(
+      shield,
+      root,
+      [],
+      [hand],
+      () => 0.02,
+      () => 0.07,
+    );
+    clearance.update();
+    expect(new Box3().setFromObject(plate).min.z).toBeCloseTo(0.39, 5);
+    // Dłoń na wysokości skrzydła odsuwa tarczę według skrzydła.
+    hand.position.x = 0.5;
+    shield.position.z = 0.12;
+    shield.updateMatrixWorld(true);
+    clearance.update();
+    expect(new Box3().setFromObject(wing).min.z).toBeCloseTo(0.39, 5);
+  });
 });
