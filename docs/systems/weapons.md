@@ -66,7 +66,7 @@ ani DOM, używa stałego kroku i przekazanego `EventBus` oraz `Rng`.
 W arenie [HeldItem](hands.md) wybiera przedmiot w ręku: LPM — atak/strzał,
 R — zamiana ostrze/broń. 1 dobywa ostrza, 2/3 wybierają slot broni i żądają jej dobycia;
 zmiana między broniami jest natychmiastowa. Ostrze → broń trwa `hands.swapS`,
-czeka na koniec ciosu do `hands.swapBufferS`, a w trakcie zamiany strzał jest
+czeka na koniec ciosu, a w trakcie zamiany strzał jest
 zablokowany. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku
 PPM to celowanie (nie blok); środkowy przycisk (rzut) oraz PPM w trakcie zamiany
 natychmiast przywracają ostrze (szczegóły: [hands.md](hands.md)). Gunner oraz oba buildy strzeleckich

@@ -142,7 +142,7 @@ describe('HeldItem', () => {
   it('buffers a gun request during a blade attack and starts when the blade becomes idle', () => {
     const { hands, t } = setup();
     hands.requestGun();
-    hands.step(t.hands.swapBufferS / 2, input(), busy);
+    hands.step(0.2, input(), busy);
     expect(hands.view().swapping).toBe(false);
     hands.step(SIM_DT, input(), ready);
     expect(hands.view().swapping).toBe(true);
@@ -150,15 +150,40 @@ describe('HeldItem', () => {
     expect(hands.held).toBe('gun');
   });
 
-  it('expires the request after swapBufferS, including fixed-step rounding', () => {
+  it('keeps the request through a long slash and stops clicks from extending the combo', () => {
+    const { hands, t } = setup();
+    const click = input(['attack'], ['attack']);
+    expect(hands.step(SIM_DT, click, busy).bladeInput).toBe(click);
+    hands.requestGun();
+    for (let i = 0; i < 2 / SIM_DT; i++) {
+      const { bladeInput, triggerHeld } = hands.step(SIM_DT, click, busy);
+      expect(bladeInput.pressed.has('attack')).toBe(false);
+      expect(bladeInput.held.has('attack')).toBe(false);
+      expect(triggerHeld).toBe(false);
+    }
+    hands.step(t.hands.swapS, input(), ready);
+    expect(hands.held).toBe('gun');
+  });
+
+  it('requesting the blade cancels a waiting gun request', () => {
     const { hands, t, changed } = setup();
     hands.requestGun();
-    for (let i = 0; i < Math.ceil(t.hands.swapBufferS / SIM_DT); i++)
-      hands.step(SIM_DT, input(), busy);
+    hands.step(SIM_DT, input(), busy);
+    hands.requestBlade();
+    const click = input(['attack'], ['attack']);
+    expect(hands.step(SIM_DT, click, busy).bladeInput).toBe(click);
     hands.step(t.hands.swapS, input(), ready);
     expect(hands.held).toBe('blade');
-    expect(hands.view().swapping).toBe(false);
     expect(changed).not.toHaveBeenCalled();
+  });
+
+  it('keeps blocking while a request waits and swaps after the block', () => {
+    const { hands, t } = setup();
+    const guard = input(['block', 'attack'], ['attack']);
+    hands.requestGun();
+    expect(hands.step(1, guard, busy).bladeInput).toBe(guard);
+    hands.step(t.hands.swapS, input(), ready);
+    expect(hands.held).toBe('gun');
   });
 
   it('captures R during hitstop without advancing swap or buffer timers', () => {

@@ -65,6 +65,14 @@ it.each(['classic', 'gunner'])(
       step('swap');
       finish();
       expect(scene.heldView().held).toBe('blade');
+      // Broń wybrana na początku cięcia: dalsze klikanie nie zabiera jej z ręki.
+      step('attack');
+      step(gunKey);
+      for (let i = 0; i < 1.5 / SIM_DT; i++) step('attack');
+      expect(scene.heldView().held).toBe('gun');
+      step('weapon1');
+      finish();
+      expect(scene.heldView().held).toBe('blade');
       if (loadout === 'gunner') {
         step('weapon3');
         finish();
