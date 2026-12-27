@@ -320,6 +320,33 @@ it('celowanie prostuje zgarbionego płynnie, a obciążenie z serii nie zostaje'
     b.view.dispose();
   }
 });
+it.each(['shielder', 'carapace'])(
+  '%s unosi pałkę nad hełm i uderza obok tarczy',
+  async (id) => {
+    const a = await take(id, 'melee-2');
+    const tip = () => a.find('baton_tip').getWorldPosition(new Vector3());
+    let raised = -Infinity;
+    let covered = 0;
+    try {
+      a.track.advance(a.track.length, () => {
+        a.draw();
+        const { state, stateTimeS } = a.track.enemy.current;
+        if (state === 'telegraph' && stateTimeS > a.def.telegraphS! * 0.6)
+          raised = Math.max(raised, tip().y - a.pos('head').y);
+        // Po trafieniu czubek jest przed tarczą albo z jej boku, a nie za nią.
+        if (state !== 'recovery' || stateTimeS > 0.15) return;
+        const p = a.find('shield').worldToLocal(tip());
+        const { x, y, z } = a.def.animation!.shieldSizeM!;
+        if (Math.abs(p.x) < x / 3 && Math.abs(p.y) < y / 2 && p.z < z / 2)
+          covered++;
+      });
+      expect(raised).toBeGreaterThan(0.6);
+      expect(covered).toBe(0);
+    } finally {
+      a.view.dispose();
+    }
+  },
+);
 function range(value: number, min: number, max: number) {
   expect(value).toBeGreaterThanOrEqual(min);
   expect(value).toBeLessThanOrEqual(max);

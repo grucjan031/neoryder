@@ -44,7 +44,13 @@ export function prepareMotions(
     const { x, y, z, w } = right.quaternion;
     left.quaternion.set(x, -y, -z, w);
   }
-  if (set === 'melee' || set === 'twin' || set === 'hammer' || set === 'boss') {
+  if (
+    set === 'melee' ||
+    set === 'twin' ||
+    set === 'hammer' ||
+    set === 'boss' ||
+    set === 'shield'
+  ) {
     const hand = model.getObjectByName('hand_R');
     if (
       !hand ||
