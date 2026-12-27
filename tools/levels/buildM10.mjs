@@ -548,7 +548,7 @@ for (const x of [116, 132, 148])
     f.mount('run31_ext_flute', x + 1.6, 4, 0);
     f.sign(
       'neon',
-      x === 148 ? 'arrow' : 'med_sign_diagnostyka',
+      x === 148 && f.right > 0 ? 'arrow' : 'med_sign_diagnostyka',
       x,
       8.6,
       2.6,

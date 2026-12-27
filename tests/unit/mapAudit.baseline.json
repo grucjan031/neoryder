@@ -70,9 +70,7 @@
   },
   "hideout": {},
   "m01-maszty": {},
-  "m02-punkt-kontrolny": {
-    "noCollisionLargeProp": 2
-  },
+  "m02-punkt-kontrolny": {},
   "m03-list-przewozowy": {},
   "m04-ladunek-klasy-k": {},
   "m05-adiutant": {},
@@ -81,9 +79,7 @@
     "noCollisionLargeProp": 4
   },
   "m08-kwarantanna": {},
-  "m09-brat": {
-    "noCollisionLargeProp": 4
-  },
+  "m09-brat": {},
   "m10-archiwum": {},
   "m11-nadajnik": {
     "unreachable": 25

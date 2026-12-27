@@ -44,6 +44,9 @@ export const groundDecals = (level) => {
   for (const decal of level.decals) decal.grounded = true;
 };
 
+/** Bok stopy masztu `dol_mast` (m); reflektory nad głową są dużo szersze. */
+export const MAST_BASE = 0.8;
+
 export function dresser(level) {
   const seen = new Map();
   /** Kolejny element listy; każda lista ma własny licznik, więc układ jest powtarzalny. */
@@ -100,12 +103,22 @@ export function dresser(level) {
       sz: w * Math.abs(s) + d * Math.abs(c),
     };
   };
-  /** Model stojący na podłodze razem z bryłą dla ciał w jego obrysie. */
-  const stand = (model, x, z, yaw = 0, { y = 0, scale = 1, height } = {}) => {
+  /**
+   * Model stojący na podłodze razem z bryłą dla ciał w jego obrysie. `base` zwęża bryłę do stopy słupa,
+   * gdy obrys poszerzają elementy nad głową (np. reflektory masztu).
+   */
+  const stand = (
+    model,
+    x,
+    z,
+    yaw = 0,
+    { y = 0, scale = 1, height, base } = {},
+  ) => {
     const def = put(model, x, y, z, yaw, scale);
     const f = footprint(model, x, y, z, yaw, scale);
     const h = height ?? f.sy;
-    hull(f.x, y + h / 2, f.z, f.sx, h, f.sz);
+    if (base) hull(x, y + h / 2, z, base, h, base);
+    else hull(f.x, y + h / 2, f.z, f.sx, h, f.sz);
     return def;
   };
   const light = (x, y, z, color, intensity, range, extra = {}) =>
@@ -381,7 +394,7 @@ export function dresser(level) {
     model,
     at,
     u,
-    { gap = 0.03, scale = 1, turn = 0, y = 0, solid = true } = {},
+    { gap = 0.03, scale = 1, turn = 0, y = 0, solid = true, base } = {},
   ) => {
     const f = frame(at);
     const yaw = f.yaw + turn;
@@ -390,7 +403,7 @@ export function dresser(level) {
     const depth = alongX ? b.sz : b.sx;
     const [px, , pz] = f.at(u, 0, gap + depth / 2);
     return solid
-      ? stand(model, px - b.x, pz - b.z, yaw, { y, scale })
+      ? stand(model, px - b.x, pz - b.z, yaw, { y, scale, base })
       : put(model, px - b.x, y, pz - b.z, yaw, scale);
   };
 
@@ -431,6 +444,68 @@ export function dresser(level) {
     return frame({ axis: 'z', face: x - thickness / 2, into: -1 });
   };
 
+  /**
+   * Grodź między odcinkami różnej szerokości. Kolizja pełna do `height`, widok tylko do `top` lic, więc nad nią widać
+   * miasto. `halves` i `faces`: strona niższego x, potem wyższego; `from` mówi, z której strony nadchodzi gracz.
+   * Zwraca układ lica od strony gracza.
+   */
+  const bulkhead = ({
+    x,
+    halves,
+    gap = 3,
+    clearY = 5,
+    height = 12,
+    faces,
+    from = -1,
+  }) => {
+    const half = Math.max(...halves);
+    for (const s of [-1, 1])
+      hull(x, height / 2, (s * (half + gap)) / 2, 1, height, half - gap);
+    hull(x, (height + clearY) / 2, 0, 1, height - clearY, gap * 2);
+    faces.forEach(({ bays, ...rest }, i) => {
+      for (const s of [-1, 1])
+        wall({
+          axis: 'z',
+          face: x + (i ? 0.5 : -0.5),
+          into: i ? 1 : -1,
+          from: s < 0 ? -halves[i] : gap,
+          to: s < 0 ? -gap : halves[i],
+          depth: 0.3,
+          behind: 0.2,
+          collision: false,
+          pierMin: 0.25,
+          ...rest,
+          bays: s < 0 ? bays : [...bays].reverse(),
+        });
+    });
+    const top = Math.max(...faces.map((f) => f.top));
+    const near = faces[from < 0 ? 0 : 1];
+    box(x, (clearY + top) / 2, 0, 0.98, top - clearY, gap * 2, near.pier);
+    // Ościeża z taśmą i zielona listwa: z daleka widać, którędy dalej.
+    const f = frame({ axis: 'z', face: x + from * 0.5, into: from });
+    for (const s of [-1, 1])
+      f.slab(
+        s * (gap + 0.12) - 0.12,
+        s * (gap + 0.12) + 0.12,
+        0,
+        clearY,
+        0.09,
+        0,
+        'hazard_stripes_worn',
+      );
+    f.slab(-gap - 0.24, gap + 0.24, clearY, clearY + 0.2, 0.1, 0, 'trim');
+    put(
+      'trm_led_bar_green',
+      x + from * 0.74,
+      clearY + 0.12,
+      0,
+      from * HALF_PI,
+      r3(gap * 0.45),
+    );
+    light(x + from * 1.5, clearY - 0.5, 0, '#6dff4a', 24, 12);
+    return f;
+  };
+
   /** Osłona o niezmienionej kolizji: bryła zostaje dla ciał, widok to modele albo stos drobnych brył. */
   const cover = (x, z, sx, sy, sz, build, y = 0) => {
     hull(x, y + sy / 2, z, sx, sy, sz);
@@ -457,6 +532,7 @@ export function dresser(level) {
     wall,
     against,
     partition,
+    bulkhead,
     cover,
     gate,
   };
