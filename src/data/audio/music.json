@@ -75,6 +75,15 @@
             ". . o . . . . . . . o . . . o ."
           ]
         }
+      ],
+      "recordings": [
+        {
+          "file": "calm.mp3",
+          "gain": 0.74,
+          "loopStartS": 35.676,
+          "loopEndS": 87.568,
+          "loopFadeS": 1.6
+        }
       ]
     },
     "combat": {
@@ -172,6 +181,22 @@
             ". . . A3+C4+F4*1 . . A3+C4+F4*1@0.7 . . . . A3+C4+F4*1 . . A3+C4+F4*1@0.6 .",
             ". . . G#3+B3+E4*1 . . G#3+B3+E4*1@0.7 . . . . G#3+B3+E4*1 . . G#3+B3+E4*1@0.6 ."
           ]
+        }
+      ],
+      "recordings": [
+        {
+          "file": "combat.mp3",
+          "gain": 0.65,
+          "loopStartS": 28.125,
+          "loopEndS": 88.125,
+          "loopFadeS": 0.35
+        },
+        {
+          "file": "combatB.mp3",
+          "gain": 0.65,
+          "loopStartS": 12.727,
+          "loopEndS": 85.455,
+          "loopFadeS": 0.35
         }
       ]
     },
@@ -290,6 +315,22 @@
             ". . . A3+Eb4+E4*1 . . A3+Eb4+E4*1@0.7 . . . . . . . Bb3+E4+F4*1 ."
           ]
         }
+      ],
+      "recordings": [
+        {
+          "file": "boss.mp3",
+          "gain": 0.9,
+          "loopStartS": 10.286,
+          "loopEndS": 78.857,
+          "loopFadeS": 0.35
+        },
+        {
+          "file": "bossB.mp3",
+          "gain": 0.74,
+          "loopStartS": 46.345,
+          "loopEndS": 72.83,
+          "loopFadeS": 0.35
+        }
       ]
     },
     "calmRain": {
@@ -365,6 +406,15 @@
             "o o . o o . o o o . o o . o o .",
             "o . o o . o o . o o . o . o o o"
           ]
+        }
+      ],
+      "recordings": [
+        {
+          "file": "calmRain.mp3",
+          "gain": 1.38,
+          "loopStartS": 11.613,
+          "loopEndS": 73.548,
+          "loopFadeS": 1.6
         }
       ]
     },
@@ -444,6 +494,15 @@
           "kind": "hat",
           "gain": 0.05,
           "pattern": [". . o . . . o . . . o . . . o o"]
+        }
+      ],
+      "recordings": [
+        {
+          "file": "calmDawn.mp3",
+          "gain": 0.98,
+          "loopStartS": 23.478,
+          "loopEndS": 75.652,
+          "loopFadeS": 1.6
         }
       ]
     },
@@ -575,6 +634,15 @@
           "attackS": 0.1,
           "releaseS": 0.4
         }
+      ],
+      "recordings": [
+        {
+          "file": "act2Calm.mp3",
+          "gain": 1.26,
+          "loopStartS": 3.529,
+          "loopEndS": 88.235,
+          "loopFadeS": 1.6
+        }
       ]
     },
     "act2Combat": {
@@ -628,6 +696,15 @@
           "releaseS": 0.8,
           "detuneCents": 18
         }
+      ],
+      "recordings": [
+        {
+          "file": "act2Combat.mp3",
+          "gain": 0.56,
+          "loopStartS": 20.339,
+          "loopEndS": 77.286,
+          "loopFadeS": 0.35
+        }
       ]
     },
     "act3Calm": {
@@ -678,6 +755,15 @@
           ],
           "attackS": 0.01,
           "releaseS": 2.4
+        }
+      ],
+      "recordings": [
+        {
+          "file": "act3Calm.mp3",
+          "gain": 2.21,
+          "loopStartS": 24.0,
+          "loopEndS": 88.0,
+          "loopFadeS": 1.6
         }
       ]
     },
@@ -755,6 +841,15 @@
             "freq": 1400
           }
         }
+      ],
+      "recordings": [
+        {
+          "file": "act3Combat.mp3",
+          "gain": 0.73,
+          "loopStartS": 0.0,
+          "loopEndS": 70.588,
+          "loopFadeS": 0.35
+        }
       ]
     },
     "stealth": {
@@ -791,6 +886,15 @@
           ],
           "attackS": 0.6,
           "releaseS": 0.4
+        }
+      ],
+      "recordings": [
+        {
+          "file": "stealth.mp3",
+          "gain": 1.32,
+          "loopStartS": 2.667,
+          "loopEndS": 66.664,
+          "loopFadeS": 0.35
         }
       ]
     },
@@ -1006,6 +1110,15 @@
             "D4@0.8 F#4@0.5 A4@0.6 F#4@0.5 C5@0.8 A4@0.5 F#4@0.6 A4@0.5 D4@0.8 F#4@0.5 A4@0.6 C5@0.5 D5@0.8 C5@0.5 A4@0.6 F#4@0.5"
           ]
         }
+      ],
+      "recordings": [
+        {
+          "file": "menu.mp3",
+          "gain": 1.36,
+          "loopStartS": 20.0,
+          "loopEndS": 88.571,
+          "loopFadeS": 1.6
+        }
       ]
     },
     "club": {
@@ -1065,6 +1178,16 @@
             "F2+C3+A3*16 . . . . . . . . . . . . . . .",
             "G2+D3+B3*16 . . . . . . . . . . . . . . ."
           ]
+        }
+      ],
+      "recordings": [
+        {
+          "file": "club.mp3",
+          "gain": 1.1,
+          "loopStartS": 30.476,
+          "loopEndS": 76.19,
+          "loopFadeS": 0.35,
+          "sync": "klub"
         }
       ]
     },
@@ -1163,6 +1286,16 @@
             ". . . A3+C4+F4*1 . . A3+C4+F4*1@0.7 . . . . A3+C4+F4*1 . . A3+C4+F4*1@0.6 .",
             ". . . G#3+B3+E4*1 . . G#3+B3+E4*1@0.7 . . . . G#3+B3+E4*1 . . G#3+B3+E4*1@0.6 ."
           ]
+        }
+      ],
+      "recordings": [
+        {
+          "file": "clubCombat.mp3",
+          "gain": 1.15,
+          "loopStartS": 7.619,
+          "loopEndS": 83.809,
+          "loopFadeS": 0.35,
+          "sync": "klub"
         }
       ]
     }
