@@ -33,7 +33,8 @@ W arenie wejście rozdziela [HeldItem](hands.md): LPM tnie tylko z ostrzem w rę
 R zamienia ostrze/broń, a środkowy przycisk przy broni przywraca ostrze natychmiast
 i przekazuje rzut w tym samym kroku; PPM z bronią to celowanie (blok tylko z ostrzem). Okno parowania pozostaje
 liczone od kroku rozpoczęcia bloku. Podczas zamiany ostrze nie dostaje akcji
-ataku; żądanie dobycia broni podczas ciosu czeka maksymalnie `hands.swapBufferS`.
+ataku; żądanie dobycia broni podczas ciosu czeka na jego koniec, a kolejne kliknięcia
+nie przedłużają wtedy serii.
 Lot ostrza nie blokuje zamiany i trwa również przy broni w ręku. Sceny testowe
 ostrza zachowują dotychczasowe sterowanie.
 

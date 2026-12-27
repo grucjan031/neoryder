@@ -13,9 +13,14 @@ export interface HeldItemView {
 
 const bladeActions = new Set<Action>(['attack', 'block', 'bladeThrow']);
 
-function withoutBladeActions(input: InputSnapshot): InputSnapshot {
+const attackOnly = new Set<Action>(['attack']);
+
+function without(
+  input: InputSnapshot,
+  removed: ReadonlySet<Action>,
+): InputSnapshot {
   const filter = (actions: ReadonlySet<Action>): ReadonlySet<Action> =>
-    new Set([...actions].filter((action) => !bladeActions.has(action)));
+    new Set([...actions].filter((action) => !removed.has(action)));
   return {
     ...input,
     held: filter(input.held),
@@ -29,8 +34,11 @@ export class HeldItem {
   private target: HeldKind;
   private swapping = false;
   private elapsedS = 0;
+  /**
+   * Żądana zmiana czekająca na koniec ruchu ostrza. Nie wygasa: scena przełącza slot (i HUD) od razu,
+   * więc porzucone żądanie zostawiałoby w ręce ostrze przy wybranej broni.
+   */
   private requested: HeldKind | null = null;
-  private bufferS = 0;
   private weapon: string | null = null;
   private readonly offWeapon: () => void;
   /** Postęp celowania 0–1 (liniowy; `aim` zwraca wygładzony). */
@@ -102,9 +110,8 @@ export class HeldItem {
   }
 
   private request(target: HeldKind): void {
-    if (this.swapping || target === this.current) return;
-    this.requested = target;
-    this.bufferS = this.tuning.hands.swapBufferS;
+    if (this.swapping) return;
+    this.requested = target === this.current ? null : target;
   }
 
   forceBlade(): void {
@@ -123,7 +130,6 @@ export class HeldItem {
     this.swapping = false;
     this.elapsedS = 0;
     this.requested = null;
-    this.bufferS = 0;
     this.aimT = 0;
     this.aimingNow = false;
     this.aimLatch = false;
@@ -175,9 +181,6 @@ export class HeldItem {
         this.requested = null;
         this.swapping = true;
         this.elapsedS = 0;
-      } else {
-        this.bufferS = Math.max(0, this.bufferS - dt);
-        if (this.bufferS <= Number.EPSILON * 16) this.requested = null;
       }
     }
     const swapStep = this.swapping;
@@ -199,9 +202,15 @@ export class HeldItem {
         (ctx.canAim ?? true),
       ctx.aimInScale,
     );
+    // Gracz wybrał już broń: kolejne kliknięcia nie przedłużają serii cięć, na której koniec czeka.
+    const waiting = this.requested !== null && !needsBlade;
     return {
       bladeInput:
-        swapStep || this.current === 'gun' ? withoutBladeActions(input) : input,
+        swapStep || this.current === 'gun'
+          ? without(input, bladeActions)
+          : waiting
+            ? without(input, attackOnly)
+            : input,
       triggerHeld:
         !swapStep && this.current === 'gun' && input.held.has('attack'),
     };

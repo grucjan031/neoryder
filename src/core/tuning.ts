@@ -986,7 +986,6 @@ export const tuning = {
       ],
     } satisfies import('../render/fppInspect').InspectTuning,
     swapS: 0.24,
-    swapBufferS: 0.4,
     /** Render dłoni: metry, radiany i sekundy czasu klatki; bez wpływu na symulację. */
     swapDropM: 0.8,
     swapAngle: -0.8,

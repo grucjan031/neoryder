@@ -1419,7 +1419,7 @@ held_item_changed: { owner: EntityId; held: HeldKind; weapon: string | null };
 // Przy ostrzu weapon = null; przy broni = id wybranego slotu.
 // Nowa akcja Action: swap (KeyR), usuwa shoot. attack (LPM) = atak/spust.
 // Loadout: startHeld opcjonalne w JSON, domyślnie 'blade' po walidacji.
-// tuning.hands: swapS / swapBufferS — czas gracza; parametry renderu opisane w systems/hands.md.
+// tuning.hands: swapS — czas gracza; parametry renderu opisane w systems/hands.md.
 // Arena.heldView(): HeldItemView; query('heldItem') zwraca ten sam stan.
 // Komenda areny: hold blade|gun — natychmiastowy reset samego stanu ręki.
 ```
@@ -1427,8 +1427,8 @@ held_item_changed: { owner: EntityId; held: HeldKind; weapon: string | null };
 Arena rozdziela wejście przed PlasmaBlade.step i Weapon.step. W zamianie blokuje
 atak, blok i rzut ostrzem oraz spust; PPM (w zamianie) i środkowy przycisk przerywają zamianę,
 przywracają ostrze i przekazują wejście w tym samym kroku. `bladeBusy` oznacza stan
-inny niż idle, z wyjątkiem throwing (lot nie blokuje zamiany). Bufor żądania
-ostrze → broń trwa najwyżej swapBufferS. Klawisz 1 żąda ostrza (`HeldItem.requestBlade()`),
+inny niż idle, z wyjątkiem throwing (lot nie blokuje zamiany). Żądanie
+ostrze → broń czeka na koniec ruchu ostrza i nie wygasa; do tego czasu `bladeInput` nie ma ataku. Klawisz 1 żąda ostrza (`HeldItem.requestBlade()`),
 2/3 wybierają broń ze slotu głównego / podręcznego (`weaponKeyTarget` z `weaponSlots.ts`)
 przed żądaniem broni; zmiana broń → broń nie uruchamia zamiany. Nietrzymane bronie
 wyłącznie stygną. HUD słucha held_item_changed i przygasza blok broni przy ostrzu.
