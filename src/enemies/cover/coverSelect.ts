@@ -34,6 +34,10 @@ export class CoverReservations {
     this.held.clear();
   }
 
+  holds(owner: EntityId): boolean {
+    return this.held.has(owner);
+  }
+
   ownerOf(pointId: number): EntityId | undefined {
     return this.owners.get(pointId);
   }
