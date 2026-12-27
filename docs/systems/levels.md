@@ -661,7 +661,7 @@ Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Tr
 
 Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatrzymują przejście do czasu pokonania posiłków. Boczną trasę otwiera krata. Biurko Marty wyzwala rozmowę, a stanowisko Bajta wiąże obronę z pozycją eskorty.
 
-Ściany parteru i pionu to przęsła `D.wall` przed niewidocznymi bryłami: na rampie żaluzje i bramy dostaw, dalej żebrowany beton Orbis, a na piętrze szafy serwerowe, za których oknami świecą reklamy Bulwaru. Podłoga korytarza z bramkami jest jedną płytą, bo laser musi mieścić się w obrysie jednej podłogi, a kanał łączy się z korytarzem siatką przejść. Odkrytą rampę zamyka ukryta ściana z `_envelope.mjs`: zatrzymuje gracza, a pociski przepuszcza. Generator zapisuje sam poziom; z `--data` także misję i fale.
+Ściany parteru i pionu to przęsła `D.wall` przed niewidocznymi bryłami: na rampie żaluzje i bramy dostaw, dalej żebrowany beton Orbis, a na piętrze szafy serwerowe, za których oknami świecą reklamy Bulwaru. Przy grodziach szafy zostawiają wolny pas 1,2 m. Podłoga korytarza z bramkami jest jedną płytą, bo laser musi mieścić się w obrysie jednej podłogi, a kanał łączy się z korytarzem siatką przejść. Odkrytą rampę zamyka ukryta ściana z `_envelope.mjs`: zatrzymuje gracza, a pociski przepuszcza. Generator zapisuje sam poziom; z `--data` także misję i fale.
 
 ### Podstacje M17
 
