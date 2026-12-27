@@ -257,6 +257,20 @@ it('ogień zaporowy utrzymuje linię, skraca przerwę i nie pomija bramki ani za
   );
 });
 
+it('zaporowy podchodzi między seriami na skuteczny dystans i tam trzyma linię', async () => {
+  const a = await setup();
+  const e = a.spawn('gunner', 0, 15);
+  a.spawn('assaulter', -8);
+  a.spawn('assaulter', 8);
+  const { preferredRange, rangeTolerance } = e.definition;
+  const near = preferredRange! + rangeTolerance!;
+  a.step(6 * 60);
+  expect(e.current.role).toBe('suppress');
+  const { x, z } = e.current.position;
+  expect(Math.hypot(x, z)).toBeLessThan(near + 0.1);
+  expect(Math.hypot(x, z)).toBeGreaterThan(near - 1);
+});
+
 it('łatwy rozdziela taktyki i chroni pierwsze dwie fale', async () => {
   const a = await setup(false, true);
   a.spawn('gunner');

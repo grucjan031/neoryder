@@ -703,7 +703,7 @@ Potrzebuje kontaktu wzrokowego i strzelca do prowadzenia ognia. Sama grupa wręc
 Bossowie, kopie, niezaalarmowane straże i wrogowie w marszu do celu misji pozostają poza przydziałem.
 Przydział trwa 6–9 s. Śmierć, ogłuszenie i utrata widoczności przerywają go. Strumień `fork('squad')` jest niezależny od losowania tokenów.
 
-- `suppress` utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
+- `suppress` podchodzi między seriami na skuteczny dystans (`preferredRange + rangeTolerance`) i tam utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
 - `flank` przypada najwyżej jednej osobie, od sześciu walczących dwóm. Poprzedni flankujący pomija kolejne rozdanie.
   Punkt boczny leży w połowie zakresu 60–120° od prowadzącego ogień względem gracza. Strzelec używa preferowanego dystansu,
   szturmowiec promienia obejścia. Trasa idzie po łuku: cel wyprzedza flankującego najwyżej o `flankLeadDeg` (45°) wokół gracza,
