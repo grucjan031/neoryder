@@ -16,14 +16,14 @@ Seed `r24`, trudność `normal`. Czasy symulacji w sekundach. Δ = czas ukończo
 | m10-archiwum           | ukończona · 87.1  | ukończona · 82.6  | 24.5 / 45.0 / 17.1     | 86.6  | 100   | 0.5   | — / —                        |
 | m11-nadajnik           | ukończona · 271.4 | ukończona · 235.5 | 23.4 / 214.0 / 0.0     | 237.4 | 265   | 34.0  | — / —                        |
 | m12-sluza              | ukończona · 90.0  | ukończona · 66.1  | 35.0 / 10.0 / 0.0      | 45.0  | 50    | 45.1  | — / —                        |
-| m13-kamerton           | ukończona · 285.1 | ukończona · 128.8 | 24.3 / 56.5 / 35.5     | 116.3 | 130   | 168.8 | — / —                        |
+| m13-kamerton           | ukończona · 285.1 | ukończona · 128.8 | 24.3 / 56.5 / 37.2     | 118.0 | 130   | 167.1 | — / —                        |
 | m14-palacz             | ukończona · 98.8  | ukończona · 89.4  | 26.3 / 34.0 / 28.9     | 89.3  | 100   | 9.5   | — / —                        |
 | m15-kamienna           | ukończona · 287.1 | ukończona · 281.6 | 13.3 / 187.0 / 9.3     | 209.5 | 235   | 77.6  | — / —                        |
 | m16-sala-monitorow     | ukończona · 67.1  | ukończona · 62.3  | 27.6 / 28.0 / 0.0      | 55.6  | 65    | 11.5  | — / —                        |
 | m17-przerwa-w-dostawie | ukończona · 102.4 | ukończona · 92.3  | 41.3 / 8.5 / 6.7       | 56.5  | 65    | 45.9  | — / —                        |
-| m18-strojenie          | ukończona · 65.9  | ukończona · 49.3  | 28.2 / 1.0 / 25.1      | 54.3  | 60    | 11.6  | — / —                        |
+| m18-strojenie          | ukończona · 65.9  | ukończona · 49.3  | 28.2 / 1.0 / 25.0      | 54.2  | 60    | 11.7  | — / —                        |
 | m19-pion               | ukończona · 211.1 | ukończona · 210.0 | 198.8 / 7.0 / 5.1      | 210.9 | 235   | 0.2   | — / —                        |
-| m20-cisza              | ukończona · 90.0  | ukończona · 75.1  | 11.3 / 29.5 / 16.9     | 57.7  | 65    | 32.3  | — / —                        |
+| m20-cisza              | ukończona · 90.0  | ukończona · 75.1  | 11.3 / 29.5 / 16.2     | 57.0  | 65    | 33.0  | — / —                        |
 
 Ukończenia bez assist: 20/20. Assist: 20/20.
 

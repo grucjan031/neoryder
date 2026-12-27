@@ -1,6 +1,6 @@
 {
   "id": "blaster",
-  "damage": 26,
+  "damage": 28,
   "fireRateHz": 6,
   "heatPerShot": 9,
   "activeCooling": {},

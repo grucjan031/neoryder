@@ -2677,6 +2677,9 @@ export const tuning = {
     bossImpactShake: 0.65,
     bossImpactShakeS: 0.5,
     bossLookAheadM: 3.2,
+    /** Boss zaklinowany w pościgu (nie przesunął się o tyle metrów przez tyle sekund) atakuje z miejsca. */
+    bossStuckM: 1,
+    bossStuckS: 3,
     /** Boss4: ogień na podłodze (limit, uzbrojenie, wysokość skoku nad nim, takt) i wysokość strumienia. */
     bossPoolLimit: 26,
     bossPoolArmS: 0.35,

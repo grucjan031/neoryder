@@ -15,6 +15,8 @@ const { values } = parseArgs({
     sectors: { type: 'string', default: 'kurogane,bulwar' },
     difficulty: { type: 'string', default: 'hard' },
     threat: { type: 'string' },
+    /** Ekwipunek bota: none, typical (typowy dla poziomu), max (komplet V). */
+    gear: { type: 'string', default: 'none' },
     seeds: { type: 'string', default: '4' },
     /** Wymuszone mapy walk i areny bossów; każda to osobna seria runów. */
     rooms: { type: 'string', default: '' },
@@ -27,6 +29,8 @@ const { values } = parseArgs({
   },
 });
 
+if (!['none', 'typical', 'max'].includes(values.gear))
+  throw new Error('--gear: none, typical albo max.');
 if (values.summary) {
   console.log(summarize(await loadResults(values.summary)));
 } else if (values.worker !== undefined) {
@@ -84,6 +88,7 @@ if (values.summary) {
                     sector,
                     difficulty,
                     seed: `walka${seed}`,
+                    ...(values.gear !== 'none' && { gear: values.gear }),
                   });
   const results = [];
   const started = Date.now();

@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-26. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-27. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -577,29 +577,29 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | blinker        |   0.183 |    229.091 |             1.517 |           138.462 |
 | Blaster (blaster)                        | bombDrone      |   0.017 |   1200.000 |             0.683 |           146.341 |
 | Blaster (blaster)                        | bomber         |   0.183 |    218.182 |             1.517 |           131.868 |
-| Blaster (blaster)                        | broodMother    |   0.517 |    154.839 |             5.850 |            68.376 |
+| Blaster (blaster)                        | broodMother    |   0.350 |    228.571 |             3.683 |           108.597 |
 | Blaster (blaster)                        | caller         |   0.183 |    218.182 |             1.517 |           131.868 |
 | Blaster (blaster)                        | carapace       |   0.683 |    175.610 |             6.683 |            89.776 |
 | Blaster (blaster)                        | chainer        |   0.350 |    177.143 |             3.683 |            84.163 |
-| Blaster (blaster)                        | chimera        |   1.350 |    162.963 |            14.017 |            78.478 |
+| Blaster (blaster)                        | chimera        |   1.183 |    185.915 |            11.850 |            92.827 |
 | Blaster (blaster)                        | colossus       |   0.517 |    174.194 |             5.850 |            76.923 |
 | Blaster (blaster)                        | crawler        |   0.017 |   1080.000 |             0.683 |           131.707 |
 | Blaster (blaster)                        | crusher        |   0.517 |    164.516 |             5.850 |            72.650 |
 | Blaster (blaster)                        | drone          |   0.017 |   1080.000 |             0.683 |           131.707 |
-| Blaster (blaster)                        | engineer       |   0.350 |    157.143 |             3.683 |            74.661 |
+| Blaster (blaster)                        | engineer       |   0.183 |    300.000 |             1.517 |           181.319 |
 | Blaster (blaster)                        | engineerTurret |   0.183 |    218.182 |             1.517 |           131.868 |
-| Blaster (blaster)                        | executor       |   1.350 |    162.963 |            14.017 |            78.478 |
+| Blaster (blaster)                        | executor       |   1.183 |    185.915 |            11.850 |            92.827 |
 | Blaster (blaster)                        | flamer         |   0.350 |    171.429 |             3.683 |            81.448 |
-| Blaster (blaster)                        | grenadier      |   0.350 |    157.143 |             3.683 |            74.661 |
+| Blaster (blaster)                        | grenadier      |   0.183 |    300.000 |             1.517 |           181.319 |
 | Blaster (blaster)                        | gunner         |   0.183 |    245.455 |             1.517 |           148.352 |
 | Blaster (blaster)                        | hacker         |   0.017 |   1440.000 |             0.683 |           175.610 |
-| Blaster (blaster)                        | heavyGunner    |   0.517 |    154.839 |             5.850 |            68.376 |
+| Blaster (blaster)                        | heavyGunner    |   0.350 |    228.571 |             3.683 |           108.597 |
 | Blaster (blaster)                        | helixGuard     |   0.350 |    185.714 |             3.683 |            88.235 |
 | Blaster (blaster)                        | helixMedic     |   0.183 |    174.545 |             1.517 |           105.495 |
 | Blaster (blaster)                        | hunter         |   0.183 |    261.818 |             1.517 |           158.242 |
-| Blaster (blaster)                        | illusionist    |   0.350 |    157.143 |             3.683 |            74.661 |
-| Blaster (blaster)                        | jammer         |   0.350 |    157.143 |             3.683 |            74.661 |
-| Blaster (blaster)                        | laserTurret    |   0.517 |    154.839 |             5.850 |            68.376 |
+| Blaster (blaster)                        | illusionist    |   0.183 |    300.000 |             1.517 |           181.319 |
+| Blaster (blaster)                        | jammer         |   0.183 |    300.000 |             1.517 |           181.319 |
+| Blaster (blaster)                        | laserTurret    |   0.350 |    228.571 |             3.683 |           108.597 |
 | Blaster (blaster)                        | leaper         |   0.183 |    240.000 |             1.517 |           145.055 |
 | Blaster (blaster)                        | minelayer      |   0.183 |    229.091 |             1.517 |           138.462 |
 | Blaster (blaster)                        | monk           |   0.183 |    250.909 |             1.517 |           151.648 |
@@ -617,7 +617,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | shotgunner     |   0.183 |    283.636 |             1.517 |           171.429 |
 | Blaster (blaster)                        | signaler       |   0.183 |    218.182 |             1.517 |           131.868 |
 | Blaster (blaster)                        | sniper         |   0.183 |    190.909 |             1.517 |           115.385 |
-| Blaster (blaster)                        | spider         |   0.350 |    157.143 |             3.683 |            74.661 |
+| Blaster (blaster)                        | spider         |   0.183 |    300.000 |             1.517 |           181.319 |
 | Blaster (blaster)                        | spotter        |   0.183 |    207.273 |             1.517 |           125.275 |
 | Blaster (blaster)                        | swarmNest      |   0.183 |    229.091 |             1.517 |           138.462 |
 | Blaster (blaster)                        | tunnelRat      |   0.017 |   1560.000 |             0.683 |           190.244 |
@@ -2034,7 +2034,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | goliat          |         15.750 |      48.433 |           20.017 |      20.017 |            0.787 |         2.420 |              1.000 | NIE          |
 | infernex        |         17.083 |      55.633 |           21.350 |      21.350 |            0.800 |         2.606 |              1.000 | NIE          |
 | kane            |         17.583 |      53.233 |           24.183 |      24.183 |            0.727 |         2.201 |              1.000 | NIE          |
-| lind            |         23.750 |      82.033 |           36.017 |      36.017 |            0.659 |         2.278 |              1.000 | NIE          |
+| lind            |         25.417 |      96.433 |           36.683 |      36.683 |            0.693 |         2.629 |              1.000 | NIE          |
 | orbisDirector   |          6.917 |      14.833 |            8.183 |       8.183 |            0.845 |         1.813 |              1.000 | TAK          |
 | orbisStrikeLead |          5.083 |       9.233 |            5.350 |       5.350 |            0.950 |         1.726 |              1.000 | TAK          |
 | paragon         |         13.583 |      38.833 |           16.517 |      16.517 |            0.822 |         2.351 |              1.000 | NIE          |
@@ -2062,7 +2062,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ACR-X (acrX)                             | goliat          |  15.917 |    119.372 | 1 (0.000) → 2 (3.717) → 3 (9.417)    |
 | ACR-X (acrX)                             | infernex        |  18.867 |    111.307 | 1 (0.000) → 2 (5.067) → 3 (11.967)   |
 | ACR-X (acrX)                             | kane            |  19.067 |    104.895 | 1 (0.000) → 2 (5.667) → 3 (12.367)   |
-| ACR-X (acrX)                             | lind            |  29.317 |    107.447 | 1 (0.000) → 2 (11.367) → 3 (21.617)  |
+| ACR-X (acrX)                             | lind            |  30.967 |    109.795 | 1 (0.000) → 2 (11.867) → 3 (22.617)  |
 | ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
 | ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
 | ACR-X (acrX)                             | paragon         |  14.717 |    108.720 | 1 (0.000) → 2 (3.217) → 3 (9.017)    |
@@ -2073,7 +2073,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AK-94 (ak94)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (4.717) → 3 (11.717)   |
 | AK-94 (ak94)                             | infernex        |  22.717 |     92.443 | 1 (0.000) → 2 (5.117) → 3 (13.917)   |
 | AK-94 (ak94)                             | kane            |  22.717 |     88.041 | 1 (0.000) → 2 (7.517) → 3 (14.717)   |
-| AK-94 (ak94)                             | lind            |  32.317 |     97.473 | 1 (0.000) → 2 (11.617) → 3 (23.517)  |
+| AK-94 (ak94)                             | lind            |  33.017 |    102.978 | 1 (0.000) → 2 (12.017) → 3 (23.917)  |
 | AK-94 (ak94)                             | orbisDirector   |   8.517 |     84.540 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
 | AK-94 (ak94)                             | paragon         |  14.417 |    110.983 | 1 (0.000) → 2 (2.917) → 3 (8.817)    |
@@ -2084,7 +2084,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AR-19 (ar19)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AR-19 (ar19)                             | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | AR-19 (ar19)                             | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
-| AR-19 (ar19)                             | lind            |  31.767 |     99.161 | 1 (0.000) → 2 (11.933) → 3 (23.267)  |
+| AR-19 (ar19)                             | lind            |  35.517 |     95.730 | 1 (0.000) → 2 (12.433) → 3 (25.600)  |
 | AR-19 (ar19)                             | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
 | AR-19 (ar19)                             | paragon         |  15.433 |    103.672 | 1 (0.000) → 2 (3.100) → 3 (9.267)    |
@@ -2095,10 +2095,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Łukomiot (arcCaster)                     | goliat          |  65.517 |     29.000 | 1 (0.000) → 2 (20.017) → 3 (42.767)  |
 | Łukomiot (arcCaster)                     | infernex        |  72.517 |     28.959 | 1 (0.000) → 2 (23.267) → 3 (48.017)  |
 | Łukomiot (arcCaster)                     | kane            |  70.517 |     28.362 | 1 (0.000) → 2 (21.767) → 3 (46.017)  |
-| Łukomiot (arcCaster)                     | lind            |       ∞ |     17.181 | 1 (0.000) → 2 (93.267) → 3 (147.517) |
+| Łukomiot (arcCaster)                     | lind            |       ∞ |     18.118 | 1 (0.000) → 2 (98.767) → 3 (147.767) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
-| Łukomiot (arcCaster)                     | paragon         |  56.767 |     28.186 | 1 (0.000) → 2 (18.017) → 3 (39.017)  |
+| Łukomiot (arcCaster)                     | paragon         |  65.517 |     24.421 | 1 (0.000) → 2 (18.017) → 3 (39.017)  |
 | Łukomiot (arcCaster)                     | scrapMech       |  65.517 |     29.000 | 1 (0.000) → 2 (23.267) → 3 (46.017)  |
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
 | Łukomiot (arcCaster)                     | twin            |  72.517 |     28.959 | 1 (0.000) → 2 (23.267) → 3 (48.017)  |
@@ -2106,7 +2106,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AUG-A9 (augA9)                           | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AUG-A9 (augA9)                           | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | AUG-A9 (augA9)                           | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
-| AUG-A9 (augA9)                           | lind            |  31.767 |     99.161 | 1 (0.000) → 2 (11.933) → 3 (23.267)  |
+| AUG-A9 (augA9)                           | lind            |  35.517 |     95.730 | 1 (0.000) → 2 (12.433) → 3 (25.600)  |
 | AUG-A9 (augA9)                           | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AUG-A9 (augA9)                           | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
 | AUG-A9 (augA9)                           | paragon         |  15.433 |    103.672 | 1 (0.000) → 2 (3.100) → 3 (9.267)    |
@@ -2117,29 +2117,29 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Laser ciągły (beam)                      | goliat          |       ∞ |     13.602 | 1 (0.000) → 2 (45.633) → 3 (92.833)  |
 | Laser ciągły (beam)                      | infernex        |       ∞ |     13.592 | 1 (0.000) → 2 (50.433) → 3 (102.333) |
 | Laser ciągły (beam)                      | kane            |       ∞ |     13.033 | 1 (0.000) → 2 (50.333) → 3 (102.233) |
-| Laser ciągły (beam)                      | lind            |       ∞ |      7.836 | 1 (0.000) → 2 (151.283)              |
+| Laser ciągły (beam)                      | lind            |       ∞ |      7.700 | 1 (0.000) → 2 (158.933)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
-| Laser ciągły (beam)                      | paragon         | 116.633 |     13.718 | 1 (0.000) → 2 (38.783) → 3 (80.983)  |
+| Laser ciągły (beam)                      | paragon         |       ∞ |     11.533 | 1 (0.000) → 2 (38.783) → 3 (80.983)  |
 | Laser ciągły (beam)                      | scrapMech       |       ∞ |     14.992 | 1 (0.000) → 2 (47.783) → 3 (88.433)  |
 | Laser ciągły (beam)                      | securityChief   |  95.183 |      9.455 | 1 (0.000) → 2 (20.283) → 3 (43.683)  |
 | Laser ciągły (beam)                      | twin            |       ∞ |     13.058 | 1 (0.000) → 2 (52.583) → 3 (107.133) |
 | Laser ciągły (beam)                      | twin_echo       |  33.683 |     14.250 | 1 (0.000)                            |
-| Blaster (blaster)                        | goliat          |  26.350 |     72.106 | 1 (0.000) → 2 (6.683) → 3 (16.350)   |
-| Blaster (blaster)                        | infernex        |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
-| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.850) → 3 (19.017)   |
-| Blaster (blaster)                        | lind            |  53.683 |     58.677 | 1 (0.000) → 2 (23.517) → 3 (40.850)  |
-| Blaster (blaster)                        | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.517) → 3 (6.183)    |
-| Blaster (blaster)                        | orbisStrikeLead |   8.350 |     82.036 | 1 (0.000)                            |
-| Blaster (blaster)                        | paragon         |  23.850 |     67.086 | 1 (0.000) → 2 (6.183) → 3 (15.850)   |
-| Blaster (blaster)                        | scrapMech       |  24.183 |     78.567 | 1 (0.000) → 2 (6.683) → 3 (16.183)   |
-| Blaster (blaster)                        | securityChief   |  21.850 |     41.190 | 1 (0.000) → 2 (3.350) → 3 (9.017)    |
-| Blaster (blaster)                        | twin            |  31.850 |     65.934 | 1 (0.000) → 2 (8.850) → 3 (20.850)   |
-| Blaster (blaster)                        | twin_echo       |   4.350 |    110.345 | 1 (0.000)                            |
+| Blaster (blaster)                        | goliat          |  26.017 |     73.030 | 1 (0.000) → 2 (6.517) → 3 (16.017)   |
+| Blaster (blaster)                        | infernex        |  26.350 |     79.696 | 1 (0.000) → 2 (6.850) → 3 (16.350)   |
+| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.517) → 3 (18.683)   |
+| Blaster (blaster)                        | lind            |  53.683 |     63.334 | 1 (0.000) → 2 (23.517) → 3 (40.850)  |
+| Blaster (blaster)                        | orbisDirector   |  10.850 |     66.359 | 1 (0.000) → 2 (1.350) → 3 (6.017)    |
+| Blaster (blaster)                        | orbisStrikeLead |   6.683 |    102.494 | 1 (0.000)                            |
+| Blaster (blaster)                        | paragon         |  21.350 |     74.941 | 1 (0.000) → 2 (5.850) → 3 (14.017)   |
+| Blaster (blaster)                        | scrapMech       |  23.683 |     80.225 | 1 (0.000) → 2 (6.350) → 3 (15.850)   |
+| Blaster (blaster)                        | securityChief   |  11.183 |     80.477 | 1 (0.000) → 2 (1.850) → 3 (6.517)    |
+| Blaster (blaster)                        | twin            |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
+| Blaster (blaster)                        | twin_echo       |   4.183 |    114.741 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | goliat          |  31.750 |     59.843 | 1 (0.000) → 2 (10.017) → 3 (20.500)  |
 | Granatnik kasetowy (clusterLauncher)     | infernex        |  34.100 |     61.584 | 1 (0.000) → 2 (10.617) → 3 (22.517)  |
 | Granatnik kasetowy (clusterLauncher)     | kane            |  34.350 |     58.224 | 1 (0.000) → 2 (11.267) → 3 (22.517)  |
-| Granatnik kasetowy (clusterLauncher)     | lind            |  59.250 |     53.165 | 1 (0.000) → 2 (26.617) → 3 (45.383)  |
+| Granatnik kasetowy (clusterLauncher)     | lind            |  65.017 |     52.294 | 1 (0.000) → 2 (28.000) → 3 (51.267)  |
 | Granatnik kasetowy (clusterLauncher)     | orbisDirector   |  12.933 |     55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Granatnik kasetowy (clusterLauncher)     | orbisStrikeLead |  10.017 |     68.386 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | paragon         |  26.617 |     60.113 | 1 (0.000) → 2 (8.767) → 3 (18.100)   |
@@ -2150,7 +2150,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Kusza magnetyczna (crossbow)             | goliat          |   8.950 |    212.291 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
 | Kusza magnetyczna (crossbow)             | infernex        |   8.950 |    234.637 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
 | Kusza magnetyczna (crossbow)             | kane            |  10.067 |    198.675 | 1 (0.000) → 2 (3.367) → 3 (6.717)    |
-| Kusza magnetyczna (crossbow)             | lind            |  12.300 |    256.098 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
+| Kusza magnetyczna (crossbow)             | lind            |  12.300 |    276.423 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
 | Kusza magnetyczna (crossbow)             | orbisDirector   |   2.250 |    320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133)    |
 | Kusza magnetyczna (crossbow)             | orbisStrikeLead |   2.250 |    304.444 | 1 (0.000)                            |
 | Kusza magnetyczna (crossbow)             | paragon         |   5.600 |    285.714 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
@@ -2161,7 +2161,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | goliat          |       ∞ |      8.383 | 1 (0.000) → 2 (75.767)               |
 | Granat EMP (emp)                         | infernex        |       ∞ |      8.325 | 1 (0.000) → 2 (84.767)               |
 | Granat EMP (emp)                         | kane            |       ∞ |      8.375 | 1 (0.000) → 2 (80.267)               |
-| Granat EMP (emp)                         | lind            |       ∞ |      7.681 | 1 (0.000) → 2 (143.267)              |
+| Granat EMP (emp)                         | lind            |       ∞ |      7.625 | 1 (0.000) → 2 (155.267)              |
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | paragon         |       ∞ |      8.417 | 1 (0.000) → 2 (65.267)               |
@@ -2172,7 +2172,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | FAMAS-F3 (famasF3)                       | goliat          |  13.017 |    145.967 | 1 (0.000) → 2 (2.150) → 3 (7.350)    |
 | FAMAS-F3 (famasF3)                       | infernex        |  13.217 |    158.890 | 1 (0.000) → 2 (2.350) → 3 (7.550)    |
 | FAMAS-F3 (famasF3)                       | kane            |  15.917 |    125.654 | 1 (0.000) → 2 (4.250) → 3 (10.250)   |
-| FAMAS-F3 (famasF3)                       | lind            |  21.983 |    143.290 | 1 (0.000) → 2 (7.950) → 3 (16.050)   |
+| FAMAS-F3 (famasF3)                       | lind            |  24.950 |    136.273 | 1 (0.000) → 2 (9.650) → 3 (18.883)   |
 | FAMAS-F3 (famasF3)                       | orbisDirector   |   7.150 |    100.699 | 1 (0.000) → 2 (0.817) → 3 (4.050)    |
 | FAMAS-F3 (famasF3)                       | orbisStrikeLead |   2.283 |    300.000 | 1 (0.000)                            |
 | FAMAS-F3 (famasF3)                       | paragon         |  12.483 |    128.171 | 1 (0.000) → 2 (1.817) → 3 (7.083)    |
@@ -2183,7 +2183,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M260 (m260)                              | goliat          |  17.850 |    106.443 | 1 (0.000) → 2 (3.850) → 3 (10.850)   |
 | M260 (m260)                              | infernex        |  19.017 |    110.429 | 1 (0.000) → 2 (4.183) → 3 (11.600)   |
 | M260 (m260)                              | kane            |  19.683 |    101.609 | 1 (0.000) → 2 (5.183) → 3 (12.433)   |
-| M260 (m260)                              | lind            |  28.517 |    110.462 | 1 (0.000) → 2 (11.850) → 3 (21.683)  |
+| M260 (m260)                              | lind            |  34.100 |     99.707 | 1 (0.000) → 2 (12.350) → 3 (25.017)  |
 | M260 (m260)                              | orbisDirector   |   6.100 |    118.033 | 1 (0.000) → 2 (1.433) → 3 (3.850)    |
 | M260 (m260)                              | orbisStrikeLead |   4.017 |    170.539 | 1 (0.000)                            |
 | M260 (m260)                              | paragon         |  13.683 |    116.931 | 1 (0.000) → 2 (3.267) → 3 (9.850)    |
@@ -2194,7 +2194,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | goliat          |  26.517 |     71.653 | 1 (0.000) → 2 (7.517) → 3 (17.017)   |
 | Pistolet (pistol)                        | infernex        |  29.267 |     71.754 | 1 (0.000) → 2 (8.017) → 3 (19.267)   |
 | Pistolet (pistol)                        | kane            |  29.767 |     67.189 | 1 (0.000) → 2 (10.267) → 3 (20.017)  |
-| Pistolet (pistol)                        | lind            |  50.517 |     62.356 | 1 (0.000) → 2 (22.517) → 3 (38.267)  |
+| Pistolet (pistol)                        | lind            |  55.267 |     61.520 | 1 (0.000) → 2 (23.267) → 3 (40.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
 | Pistolet (pistol)                        | paragon         |  22.267 |     71.856 | 1 (0.000) → 2 (5.517) → 3 (14.017)   |
@@ -2205,7 +2205,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
 | QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
-| QBZ-195 (qbz195)                         | lind            |  34.350 |     91.703 | 1 (0.000) → 2 (12.283) → 3 (24.217)  |
+| QBZ-195 (qbz195)                         | lind            |  35.417 |     96.000 | 1 (0.000) → 2 (12.683) → 3 (26.183)  |
 | QBZ-195 (qbz195)                         | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.150) → 3 (4.717)    |
 | QBZ-195 (qbz195)                         | orbisStrikeLead |   4.650 |    147.312 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | paragon         |  15.783 |    101.373 | 1 (0.000) → 2 (4.050) → 3 (10.517)   |
@@ -2216,7 +2216,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rewolwer (revolver)                      | goliat          |  13.683 |    138.855 | 1 (0.000) → 2 (3.217) → 3 (8.450)    |
 | Rewolwer (revolver)                      | infernex        |  16.250 |    129.231 | 1 (0.000) → 2 (3.750) → 3 (9.517)    |
 | Rewolwer (revolver)                      | kane            |  14.217 |    140.680 | 1 (0.000) → 2 (3.750) → 3 (8.983)    |
-| Rewolwer (revolver)                      | lind            |  25.650 |    122.807 | 1 (0.000) → 2 (10.050) → 3 (18.917)  |
+| Rewolwer (revolver)                      | lind            |  26.717 |    127.261 | 1 (0.000) → 2 (10.583) → 3 (20.417)  |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | paragon         |  10.050 |    159.204 | 1 (0.000) → 2 (2.683) → 3 (6.417)    |
@@ -2227,7 +2227,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M417N (rifle)                            | goliat          |  21.517 |     88.304 | 1 (0.000) → 2 (5.217) → 3 (14.017)   |
 | M417N (rifle)                            | infernex        |  23.717 |     88.545 | 1 (0.000) → 2 (5.617) → 3 (14.417)   |
 | M417N (rifle)                            | kane            |  26.717 |     74.860 | 1 (0.000) → 2 (8.017) → 3 (17.117)   |
-| M417N (rifle)                            | lind            |  39.217 |     80.323 | 1 (0.000) → 2 (16.917) → 3 (30.017)  |
+| M417N (rifle)                            | lind            |  42.717 |     79.594 | 1 (0.000) → 2 (17.417) → 3 (32.417)  |
 | M417N (rifle)                            | orbisDirector   |   8.717 |     82.600 | 1 (0.000) → 2 (1.417) → 3 (5.217)    |
 | M417N (rifle)                            | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
 | M417N (rifle)                            | paragon         |  17.917 |     89.302 | 1 (0.000) → 2 (4.717) → 3 (11.817)   |
@@ -2238,7 +2238,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SCAR-X (scarX)                           | goliat          |  20.217 |     93.982 | 1 (0.000) → 2 (4.717) → 3 (13.083)   |
 | SCAR-X (scarX)                           | infernex        |  22.117 |     94.951 | 1 (0.000) → 2 (5.117) → 3 (13.350)   |
 | SCAR-X (scarX)                           | kane            |  24.950 |     80.160 | 1 (0.000) → 2 (7.550) → 3 (16.183)   |
-| SCAR-X (scarX)                           | lind            |  34.917 |     90.215 | 1 (0.000) → 2 (12.950) → 3 (25.350)  |
+| SCAR-X (scarX)                           | lind            |  36.817 |     92.349 | 1 (0.000) → 2 (13.350) → 3 (26.150)  |
 | SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
 | SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | paragon         |  16.850 |     94.955 | 1 (0.000) → 2 (4.317) → 3 (11.050)   |
@@ -2249,7 +2249,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rozpraszacz (scatter)                    | goliat          |  20.017 |     94.921 | 1 (0.000) → 2 (5.350) → 3 (12.350)   |
 | Rozpraszacz (scatter)                    | infernex        |  21.350 |     98.361 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | Rozpraszacz (scatter)                    | kane            |  24.183 |     82.702 | 1 (0.000) → 2 (7.517) → 3 (15.850)   |
-| Rozpraszacz (scatter)                    | lind            |  36.017 |     87.460 | 1 (0.000) → 2 (13.017) → 3 (25.517)  |
+| Rozpraszacz (scatter)                    | lind            |  36.683 |     92.685 | 1 (0.000) → 2 (13.683) → 3 (26.183)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
 | Rozpraszacz (scatter)                    | paragon         |  16.517 |     96.872 | 1 (0.000) → 2 (4.017) → 3 (11.017)   |
@@ -2260,7 +2260,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet maszynowy (smg)                 | goliat          |  46.650 |     40.729 | 1 (0.000) → 2 (13.950) → 3 (30.950)  |
 | Pistolet maszynowy (smg)                 | infernex        |  50.983 |     41.190 | 1 (0.000) → 2 (15.983) → 3 (33.650)  |
 | Pistolet maszynowy (smg)                 | kane            |  54.783 |     36.507 | 1 (0.000) → 2 (17.883) → 3 (35.817)  |
-| Pistolet maszynowy (smg)                 | lind            |  87.817 |     35.870 | 1 (0.000) → 2 (37.983) → 3 (68.050)  |
+| Pistolet maszynowy (smg)                 | lind            |  98.383 |     34.559 | 1 (0.000) → 2 (42.317) → 3 (76.583)  |
 | Pistolet maszynowy (smg)                 | orbisDirector   |  18.150 |     39.669 | 1 (0.000) → 2 (4.950) → 3 (11.983)   |
 | Pistolet maszynowy (smg)                 | orbisStrikeLead |  15.717 |     43.584 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | paragon         |  39.817 |     40.184 | 1 (0.000) → 2 (11.783) → 3 (26.750)  |
@@ -2271,7 +2271,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | goliat          |  13.767 |    138.015 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | infernex        |  13.767 |    152.542 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | kane            |  13.767 |    145.278 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
-| Snajperka (sniper)                       | lind            |  22.517 |    139.896 | 1 (0.000) → 2 (8.767) → 3 (16.267)   |
+| Snajperka (sniper)                       | lind            |  25.017 |    135.909 | 1 (0.000) → 2 (10.017) → 3 (18.767)  |
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Snajperka (sniper)                       | paragon         |  12.517 |    127.830 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
@@ -2282,7 +2282,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SVD-30 (svd30)                           | goliat          |  18.933 |    100.352 | 1 (0.000) → 2 (4.633) → 3 (11.600)   |
 | SVD-30 (svd30)                           | infernex        |  21.850 |     96.110 | 1 (0.000) → 2 (5.200) → 3 (13.383)   |
 | SVD-30 (svd30)                           | kane            |  22.133 |     90.361 | 1 (0.000) → 2 (7.267) → 3 (14.517)   |
-| SVD-30 (svd30)                           | lind            |  31.733 |     99.265 | 1 (0.000) → 2 (11.600) → 3 (22.983)  |
+| SVD-30 (svd30)                           | lind            |  36.433 |     93.321 | 1 (0.000) → 2 (13.100) → 3 (25.617)  |
 | SVD-30 (svd30)                           | orbisDirector   |   8.400 |     85.714 | 1 (0.000) → 2 (1.433) → 3 (5.200)    |
 | SVD-30 (svd30)                           | orbisStrikeLead |   4.917 |    139.322 | 1 (0.000)                            |
 | SVD-30 (svd30)                           | paragon         |  16.867 |     94.862 | 1 (0.000) → 2 (4.350) → 3 (11.033)   |
@@ -2293,7 +2293,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Błyskawica (chain)                       | goliat          |  49.533 |     38.358 | 1 (0.000) → 2 (5.617) → 3 (27.933)   |
 | Błyskawica (chain)                       | infernex        |  54.333 |     38.650 | 1 (0.000) → 2 (6.317) → 3 (30.333)   |
 | Błyskawica (chain)                       | kane            |  56.733 |     35.253 | 1 (0.000) → 2 (11.133) → 3 (32.733)  |
-| Błyskawica (chain)                       | lind            |  80.733 |     39.017 | 1 (0.000) → 2 (18.333) → 3 (54.333)  |
+| Błyskawica (chain)                       | lind            |  95.133 |     35.739 | 1 (0.000) → 2 (23.133) → 3 (61.533)  |
 | Błyskawica (chain)                       | orbisDirector   |  13.533 |     53.202 | 1 (0.000) → 2 (2.117) → 3 (5.617)    |
 | Błyskawica (chain)                       | orbisStrikeLead |   8.450 |     81.065 | 1 (0.000)                            |
 | Błyskawica (chain)                       | paragon         |  39.933 |     40.067 | 1 (0.000) → 2 (4.917) → 3 (23.133)   |
@@ -2304,10 +2304,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rezonans (push)                          | goliat          | 113.433 |     16.750 | 1 (0.000) → 2 (27.033) → 3 (70.233)  |
 | Rezonans (push)                          | infernex        |       ∞ |     16.392 | 1 (0.000) → 2 (31.833) → 3 (79.833)  |
 | Rezonans (push)                          | kane            |       ∞ |     15.542 | 1 (0.000) → 2 (34.233) → 3 (82.233)  |
-| Rezonans (push)                          | lind            |       ∞ |     13.417 | 1 (0.000) → 2 (70.233) → 3 (161.433) |
+| Rezonans (push)                          | lind            |       ∞ |     13.417 | 1 (0.000) → 2 (79.833) → 3 (175.833) |
 | Rezonans (push)                          | orbisDirector   |  32.033 |     22.477 | 1 (0.000) → 2 (4.217) → 3 (22.233)   |
 | Rezonans (push)                          | orbisStrikeLead |  30.833 |     22.216 | 1 (0.000)                            |
-| Rezonans (push)                          | paragon         |  89.033 |     17.971 | 1 (0.000) → 2 (19.833) → 3 (55.433)  |
+| Rezonans (push)                          | paragon         |  96.233 |     16.626 | 1 (0.000) → 2 (19.833) → 3 (55.433)  |
 | Rezonans (push)                          | scrapMech       |  99.033 |     19.185 | 1 (0.000) → 2 (24.633) → 3 (63.033)  |
 | Rezonans (push)                          | securityChief   |  60.633 |     14.843 | 1 (0.000) → 2 (4.817) → 3 (27.033)   |
 | Rezonans (push)                          | twin            |       ∞ |     15.808 | 1 (0.000) → 2 (34.233) → 3 (84.633)  |
@@ -2326,7 +2326,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Ostrze: combo lekkie (plasmaBlade:combo) | goliat          |  15.750 |    120.635 | 1 (0.000) → 2 (4.750) → 3 (10.250)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | infernex        |  17.083 |    122.927 | 1 (0.000) → 2 (5.083) → 3 (11.083)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | kane            |  17.583 |    113.744 | 1 (0.000) → 2 (6.083) → 3 (11.750)   |
-| Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  23.750 |    132.632 | 1 (0.000) → 2 (8.083) → 3 (17.083)   |
+| Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  25.417 |    133.770 | 1 (0.000) → 2 (8.750) → 3 (18.417)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisDirector   |   6.917 |    104.096 | 1 (0.000) → 2 (1.750) → 3 (4.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisStrikeLead |   5.083 |    134.754 | 1 (0.000)                            |
 | Ostrze: combo lekkie (plasmaBlade:combo) | paragon         |  13.583 |    117.791 | 1 (0.000) → 2 (4.083) → 3 (9.083)    |
@@ -2337,7 +2337,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | goliat          |  22.250 |     85.393 | 1 (0.000) → 2 (7.083) → 3 (14.667)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | infernex        |  24.000 |     87.500 | 1 (0.000) → 2 (7.667) → 3 (15.833)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | kane            |  25.167 |     79.470 | 1 (0.000) → 2 (8.833) → 3 (17.000)   |
-| Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  34.500 |     91.304 | 1 (0.000) → 2 (12.333) → 3 (25.167)  |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  40.333 |     84.298 | 1 (0.000) → 2 (14.083) → 3 (28.667)  |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisDirector   |  10.000 |     72.000 | 1 (0.000) → 2 (3.000) → 3 (6.500)    |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisStrikeLead |   7.667 |     89.348 | 1 (0.000)                            |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | paragon         |  19.333 |     82.759 | 1 (0.000) → 2 (6.500) → 3 (13.500)   |
@@ -2353,7 +2353,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | goliat          |         15.750 |      53.433 |           20.017 |      20.017 |            0.787 |         2.669 |              1.000 | NIE          |
 | infernex        |         17.083 |      60.650 |           21.350 |      21.350 |            0.800 |         2.841 |              1.000 | NIE          |
 | kane            |         17.583 |      65.433 |           24.183 |      24.183 |            0.727 |         2.706 |              1.000 | NIE          |
-| lind            |         23.750 |      99.050 |           36.017 |      36.017 |            0.659 |         2.750 |              1.000 | NIE          |
+| lind            |         25.417 |     106.250 |           36.683 |      36.683 |            0.693 |         2.896 |              1.000 | NIE          |
 | orbisDirector   |          6.917 |      15.033 |            8.183 |       8.183 |            0.845 |         1.837 |              1.000 | TAK          |
 | orbisStrikeLead |          5.083 |       9.233 |            5.350 |       5.350 |            0.950 |         1.726 |              1.000 | TAK          |
 | paragon         |         13.583 |      42.033 |           16.517 |      16.517 |            0.822 |         2.545 |              1.000 | NIE          |
@@ -2381,7 +2381,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ACR-X (acrX)                             | goliat          |  15.917 |    119.372 | 1 (0.000) → 2 (3.717) → 3 (9.417)    |
 | ACR-X (acrX)                             | infernex        |  18.867 |    111.307 | 1 (0.000) → 2 (5.067) → 3 (11.967)   |
 | ACR-X (acrX)                             | kane            |  19.067 |    104.895 | 1 (0.000) → 2 (5.667) → 3 (12.367)   |
-| ACR-X (acrX)                             | lind            |  29.317 |    107.447 | 1 (0.000) → 2 (11.367) → 3 (21.617)  |
+| ACR-X (acrX)                             | lind            |  30.967 |    109.795 | 1 (0.000) → 2 (11.867) → 3 (22.617)  |
 | ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
 | ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
 | ACR-X (acrX)                             | paragon         |  14.717 |    108.720 | 1 (0.000) → 2 (3.217) → 3 (9.017)    |
@@ -2392,7 +2392,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AK-94 (ak94)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (4.717) → 3 (11.717)   |
 | AK-94 (ak94)                             | infernex        |  22.717 |     92.443 | 1 (0.000) → 2 (5.117) → 3 (13.917)   |
 | AK-94 (ak94)                             | kane            |  22.717 |     88.041 | 1 (0.000) → 2 (7.517) → 3 (14.717)   |
-| AK-94 (ak94)                             | lind            |  32.317 |     97.473 | 1 (0.000) → 2 (11.617) → 3 (23.517)  |
+| AK-94 (ak94)                             | lind            |  33.017 |    102.978 | 1 (0.000) → 2 (12.017) → 3 (23.917)  |
 | AK-94 (ak94)                             | orbisDirector   |   8.517 |     84.540 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
 | AK-94 (ak94)                             | paragon         |  14.417 |    110.983 | 1 (0.000) → 2 (2.917) → 3 (8.817)    |
@@ -2403,7 +2403,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AR-19 (ar19)                             | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AR-19 (ar19)                             | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | AR-19 (ar19)                             | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
-| AR-19 (ar19)                             | lind            |  31.767 |     99.161 | 1 (0.000) → 2 (11.933) → 3 (23.267)  |
+| AR-19 (ar19)                             | lind            |  35.517 |     95.730 | 1 (0.000) → 2 (12.433) → 3 (25.600)  |
 | AR-19 (ar19)                             | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
 | AR-19 (ar19)                             | paragon         |  15.433 |    103.672 | 1 (0.000) → 2 (3.100) → 3 (9.267)    |
@@ -2414,10 +2414,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Łukomiot (arcCaster)                     | goliat          |  65.517 |     29.000 | 1 (0.000) → 2 (20.017) → 3 (42.767)  |
 | Łukomiot (arcCaster)                     | infernex        |  72.517 |     28.959 | 1 (0.000) → 2 (23.267) → 3 (48.017)  |
 | Łukomiot (arcCaster)                     | kane            |  70.517 |     28.362 | 1 (0.000) → 2 (21.767) → 3 (46.017)  |
-| Łukomiot (arcCaster)                     | lind            |       ∞ |     17.181 | 1 (0.000) → 2 (93.267) → 3 (147.517) |
+| Łukomiot (arcCaster)                     | lind            |       ∞ |     18.118 | 1 (0.000) → 2 (98.767) → 3 (147.767) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
-| Łukomiot (arcCaster)                     | paragon         |  56.767 |     28.186 | 1 (0.000) → 2 (18.017) → 3 (39.017)  |
+| Łukomiot (arcCaster)                     | paragon         |  65.517 |     24.421 | 1 (0.000) → 2 (18.017) → 3 (39.017)  |
 | Łukomiot (arcCaster)                     | scrapMech       |  65.517 |     29.000 | 1 (0.000) → 2 (23.267) → 3 (46.017)  |
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
 | Łukomiot (arcCaster)                     | twin            |  72.517 |     28.959 | 1 (0.000) → 2 (23.267) → 3 (48.017)  |
@@ -2425,7 +2425,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | AUG-A9 (augA9)                           | goliat          |  19.517 |     97.353 | 1 (0.000) → 2 (5.017) → 3 (12.267)   |
 | AUG-A9 (augA9)                           | infernex        |  21.433 |     97.978 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | AUG-A9 (augA9)                           | kane            |  19.767 |    101.180 | 1 (0.000) → 2 (6.100) → 3 (13.100)   |
-| AUG-A9 (augA9)                           | lind            |  31.767 |     99.161 | 1 (0.000) → 2 (11.933) → 3 (23.267)  |
+| AUG-A9 (augA9)                           | lind            |  35.517 |     95.730 | 1 (0.000) → 2 (12.433) → 3 (25.600)  |
 | AUG-A9 (augA9)                           | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
 | AUG-A9 (augA9)                           | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
 | AUG-A9 (augA9)                           | paragon         |  15.433 |    103.672 | 1 (0.000) → 2 (3.100) → 3 (9.267)    |
@@ -2436,29 +2436,29 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Laser ciągły (beam)                      | goliat          |       ∞ |     13.602 | 1 (0.000) → 2 (45.633) → 3 (92.833)  |
 | Laser ciągły (beam)                      | infernex        |       ∞ |     13.592 | 1 (0.000) → 2 (50.433) → 3 (102.333) |
 | Laser ciągły (beam)                      | kane            |       ∞ |     13.033 | 1 (0.000) → 2 (50.333) → 3 (102.233) |
-| Laser ciągły (beam)                      | lind            |       ∞ |      7.836 | 1 (0.000) → 2 (151.283)              |
+| Laser ciągły (beam)                      | lind            |       ∞ |      7.700 | 1 (0.000) → 2 (158.933)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
-| Laser ciągły (beam)                      | paragon         | 116.633 |     13.718 | 1 (0.000) → 2 (38.783) → 3 (80.983)  |
+| Laser ciągły (beam)                      | paragon         |       ∞ |     11.533 | 1 (0.000) → 2 (38.783) → 3 (80.983)  |
 | Laser ciągły (beam)                      | scrapMech       |       ∞ |     14.992 | 1 (0.000) → 2 (47.783) → 3 (88.433)  |
 | Laser ciągły (beam)                      | securityChief   |  95.183 |      9.455 | 1 (0.000) → 2 (20.283) → 3 (43.683)  |
 | Laser ciągły (beam)                      | twin            |       ∞ |     13.058 | 1 (0.000) → 2 (52.583) → 3 (107.133) |
 | Laser ciągły (beam)                      | twin_echo       |  33.683 |     14.250 | 1 (0.000)                            |
-| Blaster (blaster)                        | goliat          |  26.350 |     72.106 | 1 (0.000) → 2 (6.683) → 3 (16.350)   |
-| Blaster (blaster)                        | infernex        |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
-| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.850) → 3 (19.017)   |
-| Blaster (blaster)                        | lind            |  53.683 |     58.677 | 1 (0.000) → 2 (23.517) → 3 (40.850)  |
-| Blaster (blaster)                        | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.517) → 3 (6.183)    |
-| Blaster (blaster)                        | orbisStrikeLead |   8.350 |     82.036 | 1 (0.000)                            |
-| Blaster (blaster)                        | paragon         |  23.850 |     67.086 | 1 (0.000) → 2 (6.183) → 3 (15.850)   |
-| Blaster (blaster)                        | scrapMech       |  24.183 |     78.567 | 1 (0.000) → 2 (6.683) → 3 (16.183)   |
-| Blaster (blaster)                        | securityChief   |  21.850 |     41.190 | 1 (0.000) → 2 (3.350) → 3 (9.017)    |
-| Blaster (blaster)                        | twin            |  31.850 |     65.934 | 1 (0.000) → 2 (8.850) → 3 (20.850)   |
-| Blaster (blaster)                        | twin_echo       |   4.350 |    110.345 | 1 (0.000)                            |
+| Blaster (blaster)                        | goliat          |  26.017 |     73.030 | 1 (0.000) → 2 (6.517) → 3 (16.017)   |
+| Blaster (blaster)                        | infernex        |  26.350 |     79.696 | 1 (0.000) → 2 (6.850) → 3 (16.350)   |
+| Blaster (blaster)                        | kane            |  31.017 |     64.481 | 1 (0.000) → 2 (8.517) → 3 (18.683)   |
+| Blaster (blaster)                        | lind            |  53.683 |     63.334 | 1 (0.000) → 2 (23.517) → 3 (40.850)  |
+| Blaster (blaster)                        | orbisDirector   |  10.850 |     66.359 | 1 (0.000) → 2 (1.350) → 3 (6.017)    |
+| Blaster (blaster)                        | orbisStrikeLead |   6.683 |    102.494 | 1 (0.000)                            |
+| Blaster (blaster)                        | paragon         |  21.350 |     74.941 | 1 (0.000) → 2 (5.850) → 3 (14.017)   |
+| Blaster (blaster)                        | scrapMech       |  23.683 |     80.225 | 1 (0.000) → 2 (6.350) → 3 (15.850)   |
+| Blaster (blaster)                        | securityChief   |  11.183 |     80.477 | 1 (0.000) → 2 (1.850) → 3 (6.517)    |
+| Blaster (blaster)                        | twin            |  29.183 |     71.959 | 1 (0.000) → 2 (8.517) → 3 (19.183)   |
+| Blaster (blaster)                        | twin_echo       |   4.183 |    114.741 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | goliat          |  31.750 |     59.843 | 1 (0.000) → 2 (10.017) → 3 (20.500)  |
 | Granatnik kasetowy (clusterLauncher)     | infernex        |  34.100 |     61.584 | 1 (0.000) → 2 (10.617) → 3 (22.517)  |
 | Granatnik kasetowy (clusterLauncher)     | kane            |  34.350 |     58.224 | 1 (0.000) → 2 (11.267) → 3 (22.517)  |
-| Granatnik kasetowy (clusterLauncher)     | lind            |  59.250 |     53.165 | 1 (0.000) → 2 (26.617) → 3 (45.383)  |
+| Granatnik kasetowy (clusterLauncher)     | lind            |  65.017 |     52.294 | 1 (0.000) → 2 (28.000) → 3 (51.267)  |
 | Granatnik kasetowy (clusterLauncher)     | orbisDirector   |  12.933 |     55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Granatnik kasetowy (clusterLauncher)     | orbisStrikeLead |  10.017 |     68.386 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | paragon         |  26.617 |     60.113 | 1 (0.000) → 2 (8.767) → 3 (18.100)   |
@@ -2469,7 +2469,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Kusza magnetyczna (crossbow)             | goliat          |   8.950 |    212.291 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
 | Kusza magnetyczna (crossbow)             | infernex        |   8.950 |    234.637 | 1 (0.000) → 2 (2.250) → 3 (5.600)    |
 | Kusza magnetyczna (crossbow)             | kane            |  10.067 |    198.675 | 1 (0.000) → 2 (3.367) → 3 (6.717)    |
-| Kusza magnetyczna (crossbow)             | lind            |  12.300 |    256.098 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
+| Kusza magnetyczna (crossbow)             | lind            |  12.300 |    276.423 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
 | Kusza magnetyczna (crossbow)             | orbisDirector   |   2.250 |    320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133)    |
 | Kusza magnetyczna (crossbow)             | orbisStrikeLead |   2.250 |    304.444 | 1 (0.000)                            |
 | Kusza magnetyczna (crossbow)             | paragon         |   5.600 |    285.714 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
@@ -2480,7 +2480,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | goliat          |       ∞ |      8.383 | 1 (0.000) → 2 (75.767)               |
 | Granat EMP (emp)                         | infernex        |       ∞ |      8.325 | 1 (0.000) → 2 (84.767)               |
 | Granat EMP (emp)                         | kane            |       ∞ |      8.375 | 1 (0.000) → 2 (80.267)               |
-| Granat EMP (emp)                         | lind            |       ∞ |      7.681 | 1 (0.000) → 2 (143.267)              |
+| Granat EMP (emp)                         | lind            |       ∞ |      7.625 | 1 (0.000) → 2 (155.267)              |
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | paragon         |       ∞ |      8.417 | 1 (0.000) → 2 (65.267)               |
@@ -2491,7 +2491,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | FAMAS-F3 (famasF3)                       | goliat          |  13.017 |    145.967 | 1 (0.000) → 2 (2.150) → 3 (7.350)    |
 | FAMAS-F3 (famasF3)                       | infernex        |  13.217 |    158.890 | 1 (0.000) → 2 (2.350) → 3 (7.550)    |
 | FAMAS-F3 (famasF3)                       | kane            |  15.917 |    125.654 | 1 (0.000) → 2 (4.250) → 3 (10.250)   |
-| FAMAS-F3 (famasF3)                       | lind            |  21.983 |    143.290 | 1 (0.000) → 2 (7.950) → 3 (16.050)   |
+| FAMAS-F3 (famasF3)                       | lind            |  24.950 |    136.273 | 1 (0.000) → 2 (9.650) → 3 (18.883)   |
 | FAMAS-F3 (famasF3)                       | orbisDirector   |   7.150 |    100.699 | 1 (0.000) → 2 (0.817) → 3 (4.050)    |
 | FAMAS-F3 (famasF3)                       | orbisStrikeLead |   2.283 |    300.000 | 1 (0.000)                            |
 | FAMAS-F3 (famasF3)                       | paragon         |  12.483 |    128.171 | 1 (0.000) → 2 (1.817) → 3 (7.083)    |
@@ -2502,7 +2502,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M260 (m260)                              | goliat          |  17.850 |    106.443 | 1 (0.000) → 2 (3.850) → 3 (10.850)   |
 | M260 (m260)                              | infernex        |  19.017 |    110.429 | 1 (0.000) → 2 (4.183) → 3 (11.600)   |
 | M260 (m260)                              | kane            |  19.683 |    101.609 | 1 (0.000) → 2 (5.183) → 3 (12.433)   |
-| M260 (m260)                              | lind            |  28.517 |    110.462 | 1 (0.000) → 2 (11.850) → 3 (21.683)  |
+| M260 (m260)                              | lind            |  34.100 |     99.707 | 1 (0.000) → 2 (12.350) → 3 (25.017)  |
 | M260 (m260)                              | orbisDirector   |   6.100 |    118.033 | 1 (0.000) → 2 (1.433) → 3 (3.850)    |
 | M260 (m260)                              | orbisStrikeLead |   4.017 |    170.539 | 1 (0.000)                            |
 | M260 (m260)                              | paragon         |  13.683 |    116.931 | 1 (0.000) → 2 (3.267) → 3 (9.850)    |
@@ -2513,7 +2513,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | goliat          |  26.517 |     71.653 | 1 (0.000) → 2 (7.517) → 3 (17.017)   |
 | Pistolet (pistol)                        | infernex        |  29.267 |     71.754 | 1 (0.000) → 2 (8.017) → 3 (19.267)   |
 | Pistolet (pistol)                        | kane            |  29.767 |     67.189 | 1 (0.000) → 2 (10.267) → 3 (20.017)  |
-| Pistolet (pistol)                        | lind            |  50.517 |     62.356 | 1 (0.000) → 2 (22.517) → 3 (38.267)  |
+| Pistolet (pistol)                        | lind            |  55.267 |     61.520 | 1 (0.000) → 2 (23.267) → 3 (40.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
 | Pistolet (pistol)                        | paragon         |  22.267 |     71.856 | 1 (0.000) → 2 (5.517) → 3 (14.017)   |
@@ -2524,7 +2524,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
 | QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
-| QBZ-195 (qbz195)                         | lind            |  34.350 |     91.703 | 1 (0.000) → 2 (12.283) → 3 (24.217)  |
+| QBZ-195 (qbz195)                         | lind            |  35.417 |     96.000 | 1 (0.000) → 2 (12.683) → 3 (26.183)  |
 | QBZ-195 (qbz195)                         | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.150) → 3 (4.717)    |
 | QBZ-195 (qbz195)                         | orbisStrikeLead |   4.650 |    147.312 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | paragon         |  15.783 |    101.373 | 1 (0.000) → 2 (4.050) → 3 (10.517)   |
@@ -2535,7 +2535,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rewolwer (revolver)                      | goliat          |  13.683 |    138.855 | 1 (0.000) → 2 (3.217) → 3 (8.450)    |
 | Rewolwer (revolver)                      | infernex        |  16.250 |    129.231 | 1 (0.000) → 2 (3.750) → 3 (9.517)    |
 | Rewolwer (revolver)                      | kane            |  14.217 |    140.680 | 1 (0.000) → 2 (3.750) → 3 (8.983)    |
-| Rewolwer (revolver)                      | lind            |  25.650 |    122.807 | 1 (0.000) → 2 (10.050) → 3 (18.917)  |
+| Rewolwer (revolver)                      | lind            |  26.717 |    127.261 | 1 (0.000) → 2 (10.583) → 3 (20.417)  |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | paragon         |  10.050 |    159.204 | 1 (0.000) → 2 (2.683) → 3 (6.417)    |
@@ -2546,7 +2546,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M417N (rifle)                            | goliat          |  21.517 |     88.304 | 1 (0.000) → 2 (5.217) → 3 (14.017)   |
 | M417N (rifle)                            | infernex        |  23.717 |     88.545 | 1 (0.000) → 2 (5.617) → 3 (14.417)   |
 | M417N (rifle)                            | kane            |  26.717 |     74.860 | 1 (0.000) → 2 (8.017) → 3 (17.117)   |
-| M417N (rifle)                            | lind            |  39.217 |     80.323 | 1 (0.000) → 2 (16.917) → 3 (30.017)  |
+| M417N (rifle)                            | lind            |  42.717 |     79.594 | 1 (0.000) → 2 (17.417) → 3 (32.417)  |
 | M417N (rifle)                            | orbisDirector   |   8.717 |     82.600 | 1 (0.000) → 2 (1.417) → 3 (5.217)    |
 | M417N (rifle)                            | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
 | M417N (rifle)                            | paragon         |  17.917 |     89.302 | 1 (0.000) → 2 (4.717) → 3 (11.817)   |
@@ -2557,7 +2557,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SCAR-X (scarX)                           | goliat          |  20.217 |     93.982 | 1 (0.000) → 2 (4.717) → 3 (13.083)   |
 | SCAR-X (scarX)                           | infernex        |  22.117 |     94.951 | 1 (0.000) → 2 (5.117) → 3 (13.350)   |
 | SCAR-X (scarX)                           | kane            |  24.950 |     80.160 | 1 (0.000) → 2 (7.550) → 3 (16.183)   |
-| SCAR-X (scarX)                           | lind            |  34.917 |     90.215 | 1 (0.000) → 2 (12.950) → 3 (25.350)  |
+| SCAR-X (scarX)                           | lind            |  36.817 |     92.349 | 1 (0.000) → 2 (13.350) → 3 (26.150)  |
 | SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
 | SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | paragon         |  16.850 |     94.955 | 1 (0.000) → 2 (4.317) → 3 (11.050)   |
@@ -2568,7 +2568,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rozpraszacz (scatter)                    | goliat          |  20.017 |     94.921 | 1 (0.000) → 2 (5.350) → 3 (12.350)   |
 | Rozpraszacz (scatter)                    | infernex        |  21.350 |     98.361 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | Rozpraszacz (scatter)                    | kane            |  24.183 |     82.702 | 1 (0.000) → 2 (7.517) → 3 (15.850)   |
-| Rozpraszacz (scatter)                    | lind            |  36.017 |     87.460 | 1 (0.000) → 2 (13.017) → 3 (25.517)  |
+| Rozpraszacz (scatter)                    | lind            |  36.683 |     92.685 | 1 (0.000) → 2 (13.683) → 3 (26.183)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
 | Rozpraszacz (scatter)                    | paragon         |  16.517 |     96.872 | 1 (0.000) → 2 (4.017) → 3 (11.017)   |
@@ -2579,7 +2579,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet maszynowy (smg)                 | goliat          |  46.650 |     40.729 | 1 (0.000) → 2 (13.950) → 3 (30.950)  |
 | Pistolet maszynowy (smg)                 | infernex        |  50.983 |     41.190 | 1 (0.000) → 2 (15.983) → 3 (33.650)  |
 | Pistolet maszynowy (smg)                 | kane            |  54.783 |     36.507 | 1 (0.000) → 2 (17.883) → 3 (35.817)  |
-| Pistolet maszynowy (smg)                 | lind            |  87.817 |     35.870 | 1 (0.000) → 2 (37.983) → 3 (68.050)  |
+| Pistolet maszynowy (smg)                 | lind            |  98.383 |     34.559 | 1 (0.000) → 2 (42.317) → 3 (76.583)  |
 | Pistolet maszynowy (smg)                 | orbisDirector   |  18.150 |     39.669 | 1 (0.000) → 2 (4.950) → 3 (11.983)   |
 | Pistolet maszynowy (smg)                 | orbisStrikeLead |  15.717 |     43.584 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | paragon         |  39.817 |     40.184 | 1 (0.000) → 2 (11.783) → 3 (26.750)  |
@@ -2590,7 +2590,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | goliat          |  13.767 |    138.015 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | infernex        |  13.767 |    152.542 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Snajperka (sniper)                       | kane            |  13.767 |    145.278 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
-| Snajperka (sniper)                       | lind            |  22.517 |    139.896 | 1 (0.000) → 2 (8.767) → 3 (16.267)   |
+| Snajperka (sniper)                       | lind            |  25.017 |    135.909 | 1 (0.000) → 2 (10.017) → 3 (18.767)  |
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Snajperka (sniper)                       | paragon         |  12.517 |    127.830 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
@@ -2601,7 +2601,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | SVD-30 (svd30)                           | goliat          |  18.933 |    100.352 | 1 (0.000) → 2 (4.633) → 3 (11.600)   |
 | SVD-30 (svd30)                           | infernex        |  21.850 |     96.110 | 1 (0.000) → 2 (5.200) → 3 (13.383)   |
 | SVD-30 (svd30)                           | kane            |  22.133 |     90.361 | 1 (0.000) → 2 (7.267) → 3 (14.517)   |
-| SVD-30 (svd30)                           | lind            |  31.733 |     99.265 | 1 (0.000) → 2 (11.600) → 3 (22.983)  |
+| SVD-30 (svd30)                           | lind            |  36.433 |     93.321 | 1 (0.000) → 2 (13.100) → 3 (25.617)  |
 | SVD-30 (svd30)                           | orbisDirector   |   8.400 |     85.714 | 1 (0.000) → 2 (1.433) → 3 (5.200)    |
 | SVD-30 (svd30)                           | orbisStrikeLead |   4.917 |    139.322 | 1 (0.000)                            |
 | SVD-30 (svd30)                           | paragon         |  16.867 |     94.862 | 1 (0.000) → 2 (4.350) → 3 (11.033)   |
@@ -2623,7 +2623,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rezonans (push)                          | goliat          |  53.433 |     35.558 | 1 (0.000) → 2 (5.433) → 3 (29.450)   |
 | Rezonans (push)                          | infernex        |  60.650 |     34.625 | 1 (0.000) → 2 (7.850) → 3 (34.250)   |
 | Rezonans (push)                          | kane            |  65.433 |     30.565 | 1 (0.000) → 2 (12.633) → 3 (39.033)  |
-| Rezonans (push)                          | lind            |  99.050 |     31.802 | 1 (0.000) → 2 (22.233) → 3 (65.450)  |
+| Rezonans (push)                          | lind            | 106.250 |     32.000 | 1 (0.000) → 2 (24.633) → 3 (70.250)  |
 | Rezonans (push)                          | orbisDirector   |  15.033 |     47.894 | 1 (0.000) → 2 (1.833) → 3 (7.000)    |
 | Rezonans (push)                          | orbisStrikeLead |   9.233 |     74.188 | 1 (0.000)                            |
 | Rezonans (push)                          | paragon         |  42.033 |     38.065 | 1 (0.000) → 2 (4.833) → 3 (22.850)   |
@@ -2634,7 +2634,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Fala uderzeniowa (shockwave)             | goliat          |       ∞ |      8.633 | 1 (0.000) → 2 (72.767)               |
 | Fala uderzeniowa (shockwave)             | infernex        |       ∞ |      8.700 | 1 (0.000) → 2 (79.967)               |
 | Fala uderzeniowa (shockwave)             | kane            |       ∞ |      8.417 | 1 (0.000) → 2 (79.967)               |
-| Fala uderzeniowa (shockwave)             | lind            |       ∞ |      8.458 | 1 (0.000) → 2 (126.767)              |
+| Fala uderzeniowa (shockwave)             | lind            |       ∞ |      8.444 | 1 (0.000) → 2 (137.567)              |
 | Fala uderzeniowa (shockwave)             | orbisDirector   |  87.150 |      8.262 | 1 (0.000) → 2 (25.967) → 3 (58.367)  |
 | Fala uderzeniowa (shockwave)             | orbisStrikeLead |  76.367 |      8.970 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | paragon         |       ∞ |      8.667 | 1 (0.000) → 2 (61.967)               |
@@ -2645,7 +2645,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Ostrze: combo lekkie (plasmaBlade:combo) | goliat          |  15.750 |    120.635 | 1 (0.000) → 2 (4.750) → 3 (10.250)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | infernex        |  17.083 |    122.927 | 1 (0.000) → 2 (5.083) → 3 (11.083)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | kane            |  17.583 |    113.744 | 1 (0.000) → 2 (6.083) → 3 (11.750)   |
-| Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  23.750 |    132.632 | 1 (0.000) → 2 (8.083) → 3 (17.083)   |
+| Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  25.417 |    133.770 | 1 (0.000) → 2 (8.750) → 3 (18.417)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisDirector   |   6.917 |    104.096 | 1 (0.000) → 2 (1.750) → 3 (4.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisStrikeLead |   5.083 |    134.754 | 1 (0.000)                            |
 | Ostrze: combo lekkie (plasmaBlade:combo) | paragon         |  13.583 |    117.791 | 1 (0.000) → 2 (4.083) → 3 (9.083)    |
@@ -2656,7 +2656,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | goliat          |  22.250 |     85.393 | 1 (0.000) → 2 (7.083) → 3 (14.667)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | infernex        |  24.000 |     87.500 | 1 (0.000) → 2 (7.667) → 3 (15.833)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | kane            |  25.167 |     79.470 | 1 (0.000) → 2 (8.833) → 3 (17.000)   |
-| Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  34.500 |     91.304 | 1 (0.000) → 2 (12.333) → 3 (25.167)  |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  40.333 |     84.298 | 1 (0.000) → 2 (14.083) → 3 (28.667)  |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisDirector   |  10.000 |     72.000 | 1 (0.000) → 2 (3.000) → 3 (6.500)    |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisStrikeLead |   7.667 |     89.348 | 1 (0.000)                            |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | paragon         |  19.333 |     82.759 | 1 (0.000) → 2 (6.500) → 3 (13.500)   |

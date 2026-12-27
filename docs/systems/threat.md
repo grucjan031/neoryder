@@ -221,14 +221,16 @@ Wartości pochodzą z `src/data/meta/threat.json` (źródło prawdy; strojenie w
 | ------ | -------------------- | -------------- | -------------- | ---------------- | ---------- | ----------------- | ---------------------- | ------- | ----------------- |
 | 0      | Rutyna               | —              | —              | —                | ×1         | —                 | —                      | ×1      | 0                 |
 | 1      | Podwyższona czujność | +7%            | +15%           | +6%              | ×1.2       | +1                | —                      | ×1.15   | 10                |
-| 2      | Alarm                | +14%           | +30%           | +12%             | ×1.38      | +1                | +1 / +0                | ×1.3    | 10                |
-| 3      | Wzmocniony patrol    | +21%           | +45%           | +17%             | ×1.48      | +2                | +1 / +0                | ×1.45   | 10                |
-| 4      | Obława               | +28%           | +60%           | +22%             | ×1.58      | +2                | +1 / +1                | ×1.6    | 20                |
-| 5      | Stan wyjątkowy       | +35%           | +75%           | +27%             | ×1.68      | +2                | +1 / +1                | ×1.75   | 20                |
-| 6      | Blokada dzielnicy    | +42%           | +90%           | +32%             | ×1.76      | +2                | +2 / +1                | ×1.9    | 20                |
-| 7      | Pełna mobilizacja    | +49%           | +105%          | +37%             | ×1.83      | +3                | +2 / +1                | ×2.05   | 30                |
-| 8      | Nocna czystka        | +56%           | +120%          | +42%             | ×1.89      | +3                | +2 / +1                | ×2.2    | 30                |
-| 9      | Zero tolerancji      | +63%           | +135%          | +46%             | ×1.95      | +3                | +2 / +1                | ×2.35   | 30                |
-| 10     | Totalna blokada      | +70%           | +150%          | +50%             | ×2         | +3                | +2 / +1                | ×2.5    | 40                |
+| 2      | Alarm                | +14%           | +35%           | +12%             | ×1.38      | +1                | +1 / +0                | ×1.3    | 10                |
+| 3      | Wzmocniony patrol    | +21%           | +60%           | +17%             | ×1.48      | +2                | +1 / +0                | ×1.45   | 10                |
+| 4      | Obława               | +28%           | +85%           | +22%             | ×1.58      | +2                | +1 / +1                | ×1.6    | 20                |
+| 5      | Stan wyjątkowy       | +35%           | +115%          | +27%             | ×1.68      | +2                | +1 / +1                | ×1.75   | 20                |
+| 6      | Blokada dzielnicy    | +42%           | +150%          | +32%             | ×1.76      | +2                | +2 / +1                | ×1.9    | 20                |
+| 7      | Pełna mobilizacja    | +49%           | +185%          | +37%             | ×1.83      | +3                | +2 / +1                | ×2.05   | 30                |
+| 8      | Nocna czystka        | +56%           | +220%          | +42%             | ×1.89      | +3                | +2 / +1                | ×2.2    | 30                |
+| 9      | Zero tolerancji      | +63%           | +260%          | +46%             | ×1.95      | +3                | +2 / +1                | ×2.35   | 30                |
+| 10     | Totalna blokada      | +70%           | +300%          | +50%             | ×2         | +3                | +2 / +1                | ×2.5    | 40                |
+
+Zdrowie bossów rośnie szybciej niż zdrowie zwykłych wrogów, bo gracz przynosi do bossa pełny build i sprzęt: przy dawnym +150% na poziomie 10 Rezonans kończył walkę w 16–21 s ([combatBalance.md](combatBalance.md)).
 
 Strojenie tabeli to zadanie 11 (symulacja balansu meta). Uwaga: `docs/balance.md` jest generowany przez `npm run balance` i sprawdzany testem, dlatego tabela leży tutaj.

@@ -582,11 +582,18 @@ export class Supporter implements Enemy {
     const start = this.rng.float(0, Math.PI * 2);
     for (let i = 0; i < count; i++) {
       const angle = start + (i * Math.PI * 2) / Math.max(1, count);
-      const unit = this.deps.spawnEnemy!(summon.enemyId, {
+      const y = origin.y + summon.heightM;
+      const side = {
         x: origin.x + Math.sin(angle) * summon.radiusM,
-        y: origin.y + summon.heightM,
+        y,
         z: origin.z + Math.cos(angle) * summon.radiusM,
-      });
+      };
+      const above = { x: origin.x, y, z: origin.z };
+      // Przy ścianie punkt z okręgu wypadałby w murze albo w sąsiednim pokoju.
+      const unit = this.deps.spawnEnemy!(
+        summon.enemyId,
+        clearWorld(this.deps, above, side) ? side : above,
+      );
       this.minions.push(unit);
       this.ctx.bus.emit('enemy_summoned', {
         id: unit.id,

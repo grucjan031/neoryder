@@ -1,4 +1,5 @@
 import type { Vec3 } from '../../core/math';
+import { tuning } from '../../core/tuning';
 import type { RoomScene } from '../../scenes/roomScene';
 
 export interface FoeView {
@@ -35,6 +36,8 @@ export interface ZoneView {
   id: string;
   center: Vec3;
   radiusM: number;
+  /** Mina leży, aż ktoś ją rozbroi albo na nią wejdzie. */
+  mine?: true;
 }
 export interface LiftRide {
   id: string;
@@ -123,12 +126,18 @@ export function readRoom(scene: RoomScene): FighterView {
     // Gniazdo roju nie ma ciała: celem są jego kule.
     if (enemy.removed || s.state === 'dead' || d.kind === 'swarmNest') return;
     const lift = s.airM ?? 0;
-    const chestY = d.body?.centerY ?? 0;
-    const headY = d.body?.headY ?? 0;
+    // Przysiad za osłoną ściska sylwetkę tak samo jak hurtboxy (`CoverUser.squash`).
+    const squash =
+      1 - (s.cover?.crouch ?? 0) * (1 - tuning.enemies.cover.crouchHeight);
+    const chestY = (d.body?.centerY ?? 0) * squash;
+    const headY = (d.body?.headY ?? 0) * squash;
     const chest = {
       ...s.position,
       y: s.position.y + chestY + (d.body ? lift : 0),
     };
+    const head = { ...chest, y: s.position.y + headY + lift };
+    const chestSeen = sight(origin, chest);
+    const headSeen = !chestSeen && headY > 0 && sight(origin, head);
     // Bariera Bastionu: pociski przepuszcza dopiero po zniszczeniu świecącego emitera.
     const barrier = s.zone?.barrier?.active ? s.zone.barrier : null;
     const health = damage.health(enemy.id);
@@ -138,18 +147,13 @@ export function readRoom(scene: RoomScene): FighterView {
       kind: d.kind,
       def: d.id,
       feet: s.position,
-      chest,
-      head: { ...chest, y: s.position.y + headY + lift },
+      // Wychylonemu znad osłony człowiek celuje w to, co wystaje.
+      chest: s.cover && headSeen ? { ...head } : chest,
+      head,
       ...(barrier ? { aimAt: { ...barrier.emitter.at } } : {}),
       radius: d.body?.radius ?? d.drone?.radiusM ?? 0.3,
       distance: Math.hypot(chest.x - origin.x, chest.z - origin.z),
-      visible:
-        sight(origin, chest) ||
-        (headY > 0 &&
-          sight(origin, {
-            ...chest,
-            y: s.position.y + headY + lift,
-          })),
+      visible: chestSeen || headSeen,
       state: s.state,
       stateTimeS: s.stateTimeS,
       reachM: d.attackRange,
@@ -213,6 +217,7 @@ export function readRoom(scene: RoomScene): FighterView {
       id: `ord:${item.id}`,
       center: item.to,
       radiusM: item.blast.radiusM,
+      ...(item.kind === 'mine' && { mine: true as const }),
     });
   }
   const shots: ShotView[] = [];
