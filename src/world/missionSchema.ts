@@ -162,6 +162,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
     ...objectiveBase,
     kind: z.literal('exit'),
     withEscort: z.boolean().optional(),
+    yaw: z.number().finite().optional(),
     position: vec3Schema,
     holdS: positive,
     unlockAfter: z.array(id),

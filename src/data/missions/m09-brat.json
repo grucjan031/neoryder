@@ -86,6 +86,7 @@
     {
       "id": "exit",
       "kind": "exit",
+      "yaw": -1.571,
       "label": "Wsiądź do furgonetki Miry",
       "position": {
         "x": 238,

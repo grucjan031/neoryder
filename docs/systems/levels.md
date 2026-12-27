@@ -433,9 +433,13 @@ kordon pod nasypem (220–170), bocznica z rampą selekcji (170–130), plac dw�
 kontenerów i skaner Helixa (130–80), punkt dowodzenia pod suwnicą z trzecią celą
 (80–30), zachodnia brama i kanał ewakuacyjny (30–0). Szerokości 16–28 m;
 przepusty mają stropy, wagony i kontenery osłaniają boki, środkiem wiedzie trasa.
-Modele pochodzą z istniejących zasobów `city_*` i `port_*`; światła używają palety
-ADR 0006. Rygiel wskazuje jasne światło, dodatkowa przesłona znika po interakcji;
-sam korpus kontenera pozostaje statyczny, bez animacji wychodzących cywilów.
+Oprawa (`_dress.mjs`): arkady ceglanego nasypu z rowerami i przesyłkami zatrzymanych
+kurierów, na wiadukcie stojący wagon; magazyny bocznicy z torami i peronem; hale placu
+ze stanowiskiem Helixa pod wiatą i ceglaną budką wagi; pod suwnicą transporter
+Kurogane i mapa pod murem; na końcu ceglany kanał z łodzią i lampionami Iskry.
+Cele to kontenery z numerem i przesuwanymi stalowymi wrotami; sam korpus pozostaje
+statyczny, bez animacji wychodzących cywilów. Generator bez `--data` zapisuje tylko
+poziom.
 
 Osiem spotkań: `patrol-kordon`, `rampa`, `straz-cel`, pościgi `poscig-1..3`
 po otwarciu odpowiadających im cel, `oslona-suwnicy` i `egzekutor` po trzeciej
@@ -595,7 +599,7 @@ Tam, gdzie szeroki odcinek styka się z węższym, czoło szerszego musi mieć �
 
 Scena misji przekazuje do `RoomScene` `staticTriangleBudget = tuning.arena.batchTriangleBudget`: bryły i dekoracje tego samego materiału dzielą się przestrzennie dopiero po przekroczeniu budżetu trójkątów (jak na arenach), a nie w stałej siatce `level.staticCellSizeM`. Kadr startowy M10 spadł z 1929 do 746 wywołań rysowania, M11 z 1592 do ok. 730.
 
-Modele bramy z polem `look` scalają się w `LevelGateView` w jedną siatkę na materiał i skrzydło. Naklejki poziomów M01, M04, M05, M06, M08, M09 i M10 mają `grounded: true`, więc kolejność na liście decyduje, która leży na wierzchu, a nakładające się warstwy też się scalają.
+Modele bramy z polem `look` scalają się w `LevelGateView` w jedną siatkę na materiał i skrzydło. Naklejki poziomów M01, M02, M04, M05, M06, M08, M09, M10 i M18 mają `grounded: true`, więc kolejność na liście decyduje, która leży na wierzchu, a nakładające się warstwy też się scalają.
 
 Szyby jednego modelu łączy `mergeModelPanes`, a wywracalne rekwizyty mają jedną siatkę na materiał (`ScatterRenderer`). W misjach nieświecące dekoracje mają `userData.noMirror`: w rozmytym odbiciu na mokrej posadzce zostają ściany, bramy i neony. O koszcie klatki długiego poziomu decyduje liczba wywołań rysowania, czyli liczba różnych materiałów w dekoracjach, a nie liczba trójkątów. Nowy rekwizyt wybieraj spośród modeli, których materiały poziom już ma.
 

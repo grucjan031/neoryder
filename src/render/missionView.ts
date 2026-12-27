@@ -491,6 +491,8 @@ export class MissionView {
           ),
         )
       ) {
+        // Rama wyjścia stoi przodem do +Z; `yaw` obraca ją ku nadchodzącemu graczowi.
+        object.rotation.y = objective.yaw ?? 0;
         for (const x of [-1, 1]) {
           cube(x, 1.6, 0, 0.2, 3.2, 0.3);
           cube(x, 1.6, 0.18, 0.06, 3, 0.04, this.amber);

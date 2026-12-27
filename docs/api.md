@@ -3126,7 +3126,7 @@ Opcjonalne `killBoss.timeoutS` kończy aktywny cel także po upływie limitu. Sp
 
 Każda grupa wykrycia uruchamia własne posiłki. Flaga alarmu eskorty wymaga podniesionej grupy i aktywnego spotkania tej grupy. Grodzie otwierają się, gdy zginie ostatni z aktualnych oddziałów.
 
-Opcjonalne `level.escort` podaje `id`, `label`, pozycje stóp `start`, `hideSpots[]`, `station` i zależność `startAfter?`. Scena przekazuje gotowość eskorty do `MissionObjectives.canComplete`. Cele `reach`, `defend` i `exit` mogą wymagać eskorty przez `withEscort`. Cel `reach` bez `timeLimitS` czeka na gracza bez odliczania. Checkpoint misji może przechować stan eskorty.
+Opcjonalne `level.escort` podaje `id`, `label`, pozycje stóp `start`, `hideSpots[]`, `station` i zależność `startAfter?`. Scena przekazuje gotowość eskorty do `MissionObjectives.canComplete`. Cele `reach`, `defend` i `exit` mogą wymagać eskorty przez `withEscort`. Opcjonalne `yaw` celu `exit` (radiany) obraca ramę wyjścia przodem do nadchodzącego gracza; bez niego rama patrzy ku +Z. Cel `reach` bez `timeLimitS` czeka na gracza bez odliczania. Checkpoint misji może przechować stan eskorty.
 
 Zależność od alarmu akceptuje dodatkowe grupy w `anyOf`. Wystarczy wykrycie przez jedną z wymienionych grup. Zależność dotyczy także posiłków uruchamianych progiem obrony. `noAlarm.alarmGroup` przyjmuje identyfikator albo niepustą listę. Wpis radia z `unlessAlarm: true` wymaga pustej historii alarmów. `stealth.visibleCone` oznacza widoczne pole skanu dronów patrolu.
 
