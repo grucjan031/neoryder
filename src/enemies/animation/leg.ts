@@ -6,6 +6,7 @@ import {
   rad,
   footSwing,
   footTravel,
+  runSupport,
   swingHeight,
 } from './motion';
 
@@ -15,7 +16,9 @@ const down = new Vector3(0, -1, 0);
 const axis = new Vector3(),
   pole = new Vector3(),
   joint = new Vector3(),
-  offset = new Vector3();
+  offset = new Vector3(),
+  landing = new Vector3(),
+  lateral = new Vector3();
 const rotation = new Quaternion(),
   bend = new Quaternion(),
   inverse = new Quaternion();
@@ -42,6 +45,9 @@ export class Leg {
   private readonly lower: Quaternion;
   private readonly flat: Quaternion;
   private readonly toeRest: Quaternion;
+  /** Odległość kostki od podstawy palców i jej nachylenie w płaskiej stopie. */
+  private readonly sole: number;
+  private readonly arch: number;
   private readonly hip = new Vector3();
   private readonly target = new Vector3();
   private readonly orientation = new Quaternion();
@@ -57,6 +63,7 @@ export class Leg {
   private push = false;
   private readonly plant = new Vector3();
   private planted = false;
+  private heelOff = 0;
   constructor(
     model: Object3D,
     private readonly side: number,
@@ -70,6 +77,9 @@ export class Leg {
     this.lower = vertical(this.shin, this.foot);
     this.flat = this.foot.getWorldQuaternion(new Quaternion());
     this.toeRest = this.toe.quaternion.clone();
+    axis.copy(this.toe.position).applyQuaternion(this.flat);
+    this.sole = Math.hypot(axis.y, axis.z);
+    this.arch = Math.atan2(-axis.y, axis.z);
   }
   reset() {
     this.wasMoving = this.settling = false;
@@ -224,14 +234,18 @@ export class Leg {
     }
     this.target.applyQuaternion(rotation);
     this.orientation.premultiply(rotation);
-    let airborne = 0;
+    /** Udział biegu; w chodzie miednica idzie za każdą nogą. */
+    let running = 0;
+    let support = { pull: 1, descent: 0, contact: 0 };
+    let trailing = false;
+    this.heelOff = 0;
     if (m.moving) {
       this.settling = false;
       const phase = m.footPhase(this.side);
       const swing = footSwing(phase, m.jog, m.charge);
       // Podczas podparcia pochodna po dystansie wynosi dokładnie -1.
       const run = m.charge ? 0 : m.jog;
-      if (swing.u > 0 && swing.u < 1) airborne = run * smooth(m.weight);
+      running = run * smooth(m.weight);
       const stride =
         m.stride / (run ? scale + (rigScale - scale) * run : scale);
       const along =
@@ -257,8 +271,17 @@ export class Leg {
         .multiply(bend.setFromAxisAngle(right, height * height * heel * rad))
         .multiply(this.flat);
       this.orientation.slerp(rotation, smooth(m.weight));
-      this.last.copy(this.target);
-      this.lastRotation.copy(this.orientation);
+      if (running) {
+        trailing = phase < 0.5;
+        support = runSupport(phase, swing);
+        // Miejsce najbliższego lądowania względem korzenia.
+        const reach = support.contact * stride;
+        landing.set(
+          width * Math.cos(this.yaw) + reach * Math.sin(m.travel),
+          t.ankleHeightM + run * t.runSoleM,
+          -width * Math.sin(this.yaw) + reach * Math.cos(m.travel),
+        );
+      }
     } else {
       if (this.wasMoving) this.settling = true;
       const u = m.turnProgress(this.side);
@@ -276,23 +299,71 @@ export class Leg {
       (m.moving && !m.charge
         ? 1 + m.jog * Math.max(0, rigScale / scale - 1)
         : 1);
-    const horizontal =
-      (this.hip.x - this.target.x) ** 2 + (this.hip.z - this.target.z) ** 2;
-    const drop = Math.max(
+    const missing = this.missing(this.target, length);
+    if (!running) {
+      if (m.moving) this.remember();
+      return missing;
+    }
+    const { pull, descent } = support;
+    const ahead = descent && descent * this.missing(landing, length);
+    const drop =
+      missing + (Math.max(missing * pull, ahead) - missing) * running;
+    this.shorten(m, length, missing - drop, drop, trailing);
+    this.remember();
+    return drop;
+  }
+  private remember() {
+    this.last.copy(this.target);
+    this.lastRotation.copy(this.orientation);
+  }
+
+  /** O ile trzeba obniżyć biodro, żeby noga długości `length` sięgnęła do `foot`. */
+  private missing(foot: Vector3, length: number) {
+    const horizontal = (this.hip.x - foot.x) ** 2 + (this.hip.z - foot.z) ** 2;
+    return Math.max(
       0,
       this.hip.y -
-        this.target.y -
+        foot.y -
         Math.sqrt(Math.max(0, length * length - horizontal)),
     );
-    if (!drop || !airborne) return drop;
-    // Noga zakroczna nie ściąga miednicy przy odbiciu: to stopa odrywa się wcześniej.
-    offset
-      .subVectors(this.target, this.hip)
-      .clampLength(0, length)
-      .add(this.hip);
-    this.target.lerp(offset, airborne);
-    this.last.copy(this.target);
-    return drop * (1 - airborne);
+  }
+
+  /** Miednica nie schodzi za nogą, więc brakujący zasięg oddaje stopa: z tyłu
+   * unosi się pięta nad palcami, z przodu stopa dotyka ziemi chwilę później. */
+  private shorten(
+    m: Motion,
+    length: number,
+    rise: number,
+    drop: number,
+    trailing: boolean,
+  ) {
+    if (rise <= 0) return;
+    const t = tuning.enemies.directionalGait;
+    this.target.y += rise;
+    const facing = Math.cos(m.travel - this.yaw);
+    if (trailing && facing > 0) {
+      // Kostka krąży nad podstawą palców, która zostaje w miejscu.
+      const height =
+        Math.sin(this.arch) + (rise * t.runHeelOffShare) / this.sole;
+      this.heelOff =
+        Math.min(
+          t.runHeelOffDeg * rad,
+          Math.asin(Math.min(1, height)) - this.arch,
+        ) * facing;
+      const slide =
+        this.sole * (Math.cos(this.arch) - Math.cos(this.arch + this.heelOff));
+      this.target.x += slide * Math.sin(this.yaw);
+      this.target.z += slide * Math.cos(this.yaw);
+      this.orientation.premultiply(this.heelTurn(this.heelOff));
+    }
+    // Stopa poza zasięgiem w poziomie: bez tego kolano prostuje się w drugą stronę.
+    axis.copy(this.hip);
+    axis.y -= drop;
+    this.target.sub(axis).clampLength(0, length).add(axis);
+  }
+  private heelTurn(angle: number) {
+    lateral.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
+    return bend.setFromAxisAngle(lateral, angle);
   }
 
   /** Wysunięcie stopy w kierunku `dir` względem biodra, po `plan`. */
@@ -343,5 +414,11 @@ export class Leg {
     this.shin.quaternion.copy(inverse).multiply(bend);
     this.foot.quaternion.copy(bend.invert()).multiply(this.orientation);
     this.toe.quaternion.copy(this.toeRest);
+    if (!this.heelOff) return;
+    // Palce zostają płasko na ziemi pod uniesioną piętą.
+    inverse.copy(this.orientation).invert();
+    this.toe.quaternion.premultiply(this.orientation);
+    this.toe.quaternion.premultiply(this.heelTurn(-this.heelOff));
+    this.toe.quaternion.premultiply(inverse);
   }
 }

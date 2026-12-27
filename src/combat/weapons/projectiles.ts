@@ -19,7 +19,7 @@ import {
   interactionGroups,
   shotObstacles,
 } from '../../physics';
-import { queryHurtboxes } from '../damage/hurtbox';
+import { queryHurtboxes, struckHurtbox } from '../damage/hurtbox';
 import type { Rng } from '../../core/rng';
 import {
   blastDamageTags,
@@ -489,8 +489,9 @@ export class ProjectileSystem {
             : p.team === 'enemy'
               ? CollisionGroup.Player
               : CollisionGroup.Player | CollisionGroup.Enemy);
+        const ray = new Ray(p.pos, p.dir);
         const hit = this.world.castRayAndGetNormal(
-          new Ray(p.pos, p.dir),
+          ray,
           distance,
           true,
           undefined,
@@ -500,7 +501,7 @@ export class ProjectileSystem {
           (collider) => this.canHit(collider, p),
         );
         if (hit) {
-          const box = this.hurtboxes.get(hit.collider.handle);
+          const box = struckHurtbox(this.world, this.hurtboxes, ray, hit);
           const point = {
             x: p.pos.x + p.dir.x * hit.timeOfImpact,
             y: p.pos.y + p.dir.y * hit.timeOfImpact,

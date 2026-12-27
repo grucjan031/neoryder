@@ -92,6 +92,81 @@ it.each(['pistolero', 'gunner'])(
     expect(e.current.position.z).toBeGreaterThan(0);
   },
 );
+const loseLeader = (s: ReturnType<typeof setup>): void => {
+  const leader = s.manager.spawn('warden', { x: -2, y: 0, z: 9 });
+  s.step();
+  s.damage.deal(leader.id, {
+    source: s.target.id,
+    tags: ['#debug'],
+    amount: 1000,
+  });
+  s.step();
+};
+
+it('po stracie dowódcy strzelec za osłoną zostaje w niej i strzela dalej', () => {
+  const s = setup({ director: true, blocks: [floor, crate(), crate(4, 5)] });
+  const e = s.spawn();
+  s.until(() => e.current.cover?.phase === 'hide');
+  const at = { ...e.current.position };
+  loseLeader(s);
+  expect(e.current.shaken).toBeFalsy();
+  expect(e.current.cover).toBeDefined();
+  s.until(() => e.current.cover?.phase === 'peekHold', 6);
+  const { x, z } = e.current.position;
+  expect(Math.hypot(x - at.x, z - at.z)).toBeLessThan(1);
+});
+
+it('wycofujący się strzelec kończy odwrót, gdy dobiegnie do osłony', () => {
+  const s = setup({
+    director: true,
+    coverUse: 0,
+    blocks: [floor, crate(0, 1)],
+  });
+  const e = s.spawn(1.6, 1.5);
+  loseLeader(s);
+  expect(e.current.shaken).toBe(true);
+  s.until(() => !e.current.shaken, tuning.enemies.tactics.regroupS * 0.7);
+});
+
+it('za osłoną walczy dalej, gdy tylko pamięta pozycję gracza', () => {
+  const s = setup();
+  const e = s.spawn();
+  s.until(() => e.current.cover?.phase === 'hide');
+  Object.assign(s.target, { guessed: true });
+  for (let i = 0; i < 30; i++) s.step();
+  expect(e.current.cover).toBeDefined();
+  Object.assign(s.target, { guessed: false });
+  s.until(() => e.current.state === 'aim', 5);
+});
+
+it.each(['a', 'b', 'c'])(
+  'obejście dostaje strzelec bez osłony, a nie ten, który już za nią siedzi (%s)',
+  (seed) => {
+    const s = setup({
+      seed,
+      director: true,
+      blocks: [floor, crate(-6), crate(), crate(6)],
+    });
+    const squad = [-6, 0, 6].map((x) => s.spawn(x));
+    let covered = 0;
+    for (let i = 0; i < 60 * 60; i++) {
+      // Gracz chodzi, więc oddział go nie wypiera.
+      s.moveTarget(Math.sin(i / 90) * 6, -9);
+      const before = squad.map((e) =>
+        e.current.role === 'flank' ? undefined : e.current.cover?.phase,
+      );
+      s.step();
+      expect(s.manager.director!.squad!.camp.leftS).toBe(0);
+      squad.forEach((e, k) => {
+        if (before[k] !== 'hide') return;
+        covered++;
+        expect(e.current.role).not.toBe('flank');
+      });
+    }
+    expect(covered).toBeGreaterThan(300);
+  },
+);
+
 const floor: RoomBlock = {
   position: { x: 0, y: -0.5, z: 0 },
   size: { x: 80, y: 1, z: 80 },

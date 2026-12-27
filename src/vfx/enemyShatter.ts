@@ -116,12 +116,11 @@ export class EnemyShatter {
         Math.max(0, knockback) +
         (drone ? 0 : Math.max(0, amount) * t.debrisPerDamage * t.debrisSize);
       const collapse = kind === 'turret' ? undefined : opts.collapse?.tuning;
-      const duration = collapse
-        ? deathDuration(tags, collapse, motionOwner(bus, id))
-        : 0;
+      const owner = motionOwner(bus, id);
+      const duration = collapse ? deathDuration(tags, collapse, owner) : 0;
       const away = deathDirection(dir);
       const pose =
-        collapse && duration > 0 ? deathPose(1, drone, collapse) : null;
+        collapse && duration > 0 ? deathPose(1, drone, collapse, owner) : null;
       const originAt = (height: number): Vec3 => {
         if (!pose) return { x: pos.x, y: pos.y + height, z: pos.z };
         const distance = pose.slide + height * Math.sin(pose.tilt);

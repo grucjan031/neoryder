@@ -10,6 +10,7 @@ import sniper from '../../src/data/enemies/sniper.json';
 import shielder from '../../src/data/enemies/shielder.json';
 import executor from '../../src/data/enemies/executor.json';
 import chief from '../../src/data/enemies/securityChief.json';
+import rat from '../../src/data/enemies/tunnelRat.json';
 
 /** Droga stopy podporowej względem miednicy na cykl klipu (m modelu), z próbek GLB. */
 async function measuredStride(model: string, clipName: string) {
@@ -51,11 +52,12 @@ describe('długość kroku wrogów na manekinie', () => {
     ['shielder', shielder],
     ['executor', executor],
     ['securityChief', chief],
+    ['tunnelRat', rat],
   ] as const)(
     '%s: clipStrideM odpowiada drodze stóp klipów Walk_Loop i Jog_Fwd_Loop (z uwzględnieniem skali)',
     async (_id, raw) => {
       const definition = enemySchema.parse(raw);
-      const scale = definition.boss?.modelScale ?? 1;
+      const scale = definition.boss?.modelScale ?? definition.modelScale ?? 1;
       const strides = definition.animation!.clipStrideM!;
       for (const clip of ['Walk_Loop', 'Jog_Fwd_Loop'] as const) {
         const measured =

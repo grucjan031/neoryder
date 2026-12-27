@@ -38,7 +38,12 @@ import type { InputSnapshot } from '../core/input';
 import { loadSettings } from '../core/save';
 import { Stats } from '../core/stats';
 import { HeldItem } from '../combat/heldItem';
-import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
+import {
+  DamageSystem,
+  Health,
+  Hurtboxes,
+  struckHurtbox,
+} from '../combat/damage';
 import { Weapon } from '../combat/weapons/weapon';
 import type { WeaponInput } from '../combat/weapons/weapon';
 import {
@@ -220,8 +225,9 @@ export class WeaponsTest implements Scene {
             applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
             recoverAimKick: (deg) => this.player.recoverAimKick(deg),
             castBeam: (origin, dir, rangeM) => {
+              const ray = new Ray(origin, dir);
               const hit = this.world.castRayAndGetNormal(
-                new Ray(origin, dir),
+                ray,
                 rangeM,
                 true,
                 undefined,
@@ -241,13 +247,11 @@ export class WeaponsTest implements Scene {
                 },
               );
               const distance = hit?.timeOfImpact ?? rangeM;
+              const box =
+                hit && struckHurtbox(this.world, this.hurtboxes, ray, hit);
               return {
-                headshot: hit
-                  ? this.hurtboxes.get(hit.collider.handle)?.headshot
-                  : false,
-                target: hit
-                  ? (this.hurtboxes.get(hit.collider.handle)?.entity ?? null)
-                  : null,
+                headshot: box?.headshot ?? false,
+                target: box?.entity ?? null,
                 distance,
                 point: {
                   x: origin.x + dir.x * distance,

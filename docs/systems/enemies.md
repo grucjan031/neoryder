@@ -118,6 +118,8 @@ stopy kolejno dochodzą do rozstawu spoczynkowego. Obrót w miejscu powyżej
 
 Po warstwach widok nakłada `CoverPose`, stawy powalenia i reakcję na trafienie,
 przelicza macierze, położenie tarczy i prześwity, po czym odświeża szkielet.
+Prześwit tarczy liczy się w komórkach 12 × 6, więc wygięta tarcza (Pancernik) zostaje przy dłoni,
+a odsuwa ją tylko ten fragment, który część ciała faktycznie zasłania.
 Hitboxy wciąż korzystają z wcześniejszego wypieku i kierunku `bodyYaw`.
 Test `animationLayers.test.ts` mierzy różnicę między środkami kapsuł a pozą widoku.
 
@@ -703,11 +705,13 @@ Potrzebuje kontaktu wzrokowego i strzelca do prowadzenia ognia. Sama grupa wręc
 Bossowie, kopie, niezaalarmowane straże i wrogowie w marszu do celu misji pozostają poza przydziałem.
 Przydział trwa 6–9 s. Śmierć, ogłuszenie i utrata widoczności przerywają go. Strumień `fork('squad')` jest niezależny od losowania tokenów.
 
-- `suppress` utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
+- `suppress` podchodzi między seriami na skuteczny dystans (`preferredRange + rangeTolerance`) i tam utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
 - `flank` przypada najwyżej jednej osobie, od sześciu walczących dwóm. Poprzedni flankujący pomija kolejne rozdanie.
   Punkt boczny leży w połowie zakresu 60–120° od prowadzącego ogień względem gracza. Strzelec używa preferowanego dystansu,
   szturmowiec promienia obejścia. Trasa idzie po łuku: cel wyprzedza flankującego najwyżej o `flankLeadDeg` (45°) wokół gracza,
-  dzięki czemu nikt nie przechodzi mu przed twarzą. Cel trafia do wspólnego wsadu nawigacji. W scenach bez grafu lokalna trasa sprawdza podłoże i przejazd kapsuły obok mebla.
+  dzięki czemu nikt nie przechodzi mu przed twarzą. Strzelec, który widzi gracza, przystaje w drodze na serię: idzie co najmniej
+  `flankMarchS` (1,6 s, nie krócej niż własna przerwa), a na strzał czeka najwyżej `flankHaltS` (1,2 s).
+  Strzelca siedzącego za osłoną obejście pomija, wyciąga go dopiero wypieranie. Cel trafia do wspólnego wsadu nawigacji. W scenach bez grafu lokalna trasa sprawdza podłoże i przejazd kapsuły obok mebla.
 - `hold` zachowuje normalny rytm ataku. Szturmowcy podczas wypierania dostają rozdzielone dojścia także bez partnera w zapowiedzi.
 
 **Wypieranie.** Pobyt w promieniu 3 m powyżej progu trudności uruchamia `flush` na 6 s, potem co najmniej 10 s przerwy.
@@ -718,6 +722,8 @@ Przerwanie próby zużywa przydział. Bez obu archetypów nie powstaje żaden ł
 
 **Morale.** Dowódcą jest elita albo wsparcie. Śmierć dowódcy lub przekroczenie progu połowy strat w ruchomym oknie 8 s
 powoduje u zdyscyplinowanych 2,5 s odwrotu do dalszej osłony lub 0,8 s wahania przed kolejnym atakiem wręcz.
+Strzelec, który ma już osłonę, zostaje w niej. Odwrót kończy się po dobiegnięciu, a następny jest możliwy po `regroupRestS` (12 s).
+Za osłoną walczy dalej także wtedy, gdy zna tylko zapamiętaną pozycję gracza.
 Bez dalszego punktu strzelec przeczekuje reakcję. Agresywny po śmierci sojusznika w promieniu 10 m przez 4 s porusza się 15% szybciej.
 Efekt odnawia się bez kumulacji. Bojaźliwy poniżej 30% zdrowia raz wycofuje się do żywego Sanitariusza lub za osłonę na maksymalnie 4 s.
 Maszyny nie reagują. Czasy odwrotu i wahania zależą od [trudności](difficulty.md). Po czasie walka wraca nawet bez dojścia.
@@ -1133,7 +1139,8 @@ wrogów od gracza. `knock 90` kieruje odrzut wzdłuż osi +X świata.
 
 Dodatnie, nieśmiertelne obrażenia wyzwalają krótkie wychylenie tułowia lub drona.
 `headshot` dodaje wychylenie głowy. Widok nakłada pozę po animacji i wygasza ją
-po `enemyFlinchDurationS`. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
+po `enemyFlinchDurationS`. Po serii trafień (`enemyMotions.slump`) sylwetka garbi się dopiero po ostatnim
+odrzucie i prostuje się powoli; atak lub celowanie prostuje ją szybciej. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
 działa osobno przez `damage_dealt.knockback`.
 
 W `?scene=ai-test&debug=1` użyj `hit 10` dla flincha, `slam` dla podrzutu
@@ -1202,7 +1209,9 @@ W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate
 
 ## Poza a trafienie
 
-Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
+Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. U wrogów ze wspólnymi klipami (`enemy_motions`) wychylenia nie dodaje, bo mają je klipy. Tułów i głowę niesie wtedy ta sama miednica co w widoku: obniża się w podporze i wyprzedza stopy w biegu (`walkingLegs`). Egzekutor, Kolos i szef ochrony mają szkielet powiększony w samym modelu (1,2×), o czym `modelScale` nie wie. `rigSize` odczytuje to z wypieku i powiększa wspólne klipy, więc strefa głowy leży na hełmie. Pilnuje tego `animRun.test.ts` („strefy trafień leżą na modelu”). Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
+
+Kapsuła klatki jest szersza od szyi i zachodzi na głowę, więc strzał w hełm wchodzi najpierw w klatkę. Rozstrzyga to `struckHurtbox`: gdy głowa tego samego wroga leży na linii strzału nie dalej niż promień klatki za punktem wejścia, a strzał mija jej środek o najwyżej `tuning.damage.headThroughChest` promienia (0,7), trafienie liczy się jako głowa. Muśnięcie szyi zostaje klatką, więc odbity pocisk Zwrotu nadawcy, celujący w tors, nie zamienia się w strzał w głowę. `EnemyBody` wskazuje głowę w `Hurtbox.headHandle` tylko u wrogów ze szkieletem. Tarcza, kończyny i strzał od dołu przez cały tułów działają bez zmian. Pilnuje tego `headshotZone.test.ts`.
 
 ### Warianty danych (B-Z10)
 
