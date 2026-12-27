@@ -2910,12 +2910,21 @@ export class MissionScene implements Scene {
           this.radio?.snapshot().active?.speaker ?? null,
         );
         return;
+      const player = this.room?.playerSnapshot().position ?? npc.spawn;
+      // Grupy z dalszych odcinków stoją za grodziami: bez animacji i rysowania, póki gracz daleko.
+      const far =
+        Math.hypot(player.x - npc.spawn.x, player.z - npc.spawn.z) >
+        this.ctx.tuning.prototypes.escort.drawDistanceM;
       }
       view.update(
         { position: npc.spawn, yaw: (npc.yawDeg * Math.PI) / 180 },
-        evacuated ? 'evacuated' : this.escortRoom ? 'holding' : 'waiting',
+        evacuated || far
+          ? 'evacuated'
+          : this.escortRoom
+            ? 'holding'
+            : 'waiting',
         'idle',
-        frameDt ?? 0,
+        far ? 0 : (frameDt ?? 0),
       );
     });
     this.raceClock?.update(this.snapshot.elapsedS);

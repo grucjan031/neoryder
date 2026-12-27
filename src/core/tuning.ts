@@ -4162,6 +4162,8 @@ export const tuning = {
       colliderRadiusM: 0.4,
       markerHeightM: 8,
       animFadeS: 0.2,
+      /** Cywile celów misji dalej niż tyle metrów nie są rysowani ani animowani. */
+      drawDistanceM: 55,
     },
     payload: {
       maxHealth: 400,

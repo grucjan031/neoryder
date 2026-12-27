@@ -563,13 +563,18 @@ Motyw `neonStreet`. Stara kamienica (cegła, drzwi mieszkań, zamknięta apteka 
 za kratą, galerie z praniem) i to, co dostawiła do niej Helixa: białe moduły śluzy sanitarnej,
 taśma „strefa zamknięta”, kombinezony, nosze i namiot. Pralnia ma ściany pralek, magiel i suszarnie,
 dziedziniec doki, winda żółty portal. Nad każdym przejazdem świeci zielona listwa i tablica celu.
+Każdy odcinek ma pas środkowy i boczny z tabeli `SIDES`: jezdnia i chodnik kordonu, lastryko
+i mozaika pralni, aleja z wydeptanymi trawnikami w studni, jezdnia między rampami dziedzińca.
+Kraty bram składają się z dwóch odwróconych modeli, bo model pokazuje pręty z jednej strony.
+Profil `quarantineRain` daje światło nieba 3,4.
 
 Spotkania: `kordon`, `oslona-a/b/c`, następnie `ewakuacja-1/2` przy 20/60%
 obrony windy. Osłony blokują otwarcie śluz przez `objectiveAfter`.
 Bramy wymagają kolejno patrolu, otwarcia każdej śluzy, przeprowadzenia każdej
 grupy i ukończenia obrony. Pięć checkpointów rozpoczyna kolejne sekcje.
 Szron dołącza przez `allies` od startu. Dziesięciu neutralnych NPC (3+3+4)
-czeka przy śluzach; bez hurtboxów, broni i nowego AI. Po zaliczeniu powiązanego
+czeka przy śluzach; bez hurtboxów, broni i nowego AI. Dalej niż
+`prototypes.escort.drawDistanceM` od gracza nie są rysowani ani animowani. Po zaliczeniu powiązanego
 celu `reach` host przekazuje widokowi stan `evacuated`, ukrywając grupę.
 Pozostali NPC celów (np. M05) zachowują dotychczasowe zachowanie.
 

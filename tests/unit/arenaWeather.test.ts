@@ -125,6 +125,7 @@ describe('pogoda z danych', () => {
       'museumNight',
       'oceanarium',
       'prison',
+      'quarantineRain',
       'rain',
       'riverCasino',
       'sectHideout',
