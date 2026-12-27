@@ -1380,9 +1380,9 @@
     "semantic_hash": ""
   },
   "src/data/ui/meta.pl.json": {
-    "mtime": 1798323932.6777003,
-    "seen": 1798324380.5561833,
-    "ast_hash": "f1a7afe4731d34b18af9a17238d8b391",
+    "mtime": 1798325728.6825862,
+    "seen": 1798325892.4931679,
+    "ast_hash": "7254dd6d227f9973510ce7aa0337a0b9",
     "semantic_hash": ""
   },
   "src/data/ui/missionDialogue.pl.json": {
@@ -4542,9 +4542,9 @@
     "semantic_hash": ""
   },
   "docs/api.md": {
-    "mtime": 1798323932.637697,
-    "seen": 1798324380.9711862,
-    "ast_hash": "c5d89d3cc97b57125eade75a09118c1a",
+    "mtime": 1798325826.5527694,
+    "seen": 1798325892.4970522,
+    "ast_hash": "c3d7443b4ce9f7a873da67b5e06334b5",
     "semantic_hash": ""
   },
   "docs/assets.md": {
@@ -4950,9 +4950,9 @@
     "semantic_hash": ""
   },
   "docs/systems/hub.md": {
-    "mtime": 1798323932.643698,
-    "seen": 1798324380.995269,
-    "ast_hash": "96148ab8323c585ca633edc9eebe9b30",
+    "mtime": 1798325728.684586,
+    "seen": 1798325892.497259,
+    "ast_hash": "dc357a858958d474cabeb3a8b983ae88",
     "semantic_hash": ""
   },
   "docs/systems/hud.md": {
@@ -8190,9 +8190,9 @@
     "semantic_hash": ""
   },
   "src/ui/runInventory.ts": {
-    "mtime": 1798323932.705698,
-    "seen": 1798324380.6765132,
-    "ast_hash": "1c4d64a860d91f7361f52c153313aef5",
+    "mtime": 1798325728.6835847,
+    "seen": 1798325892.4949398,
+    "ast_hash": "30b01281b814d5680cc9f0f8bf7167d7",
     "semantic_hash": ""
   },
   "src/world/difficulty.ts": {
@@ -26748,9 +26748,9 @@
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/meta.pl.json": {
-    "mtime": 1798323932.6616979,
-    "seen": 1798324380.4619825,
-    "ast_hash": "614954d59cc8e8cbc3d06e6edc4033ff",
+    "mtime": 1798325728.6825862,
+    "seen": 1798325892.4924958,
+    "ast_hash": "f71bccebe9c28d8e2a4f201d98255dc7",
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/missionDialogue.pl.json": {
@@ -76993,8 +76993,8 @@
   },
   "src/world/decorShapes.json": {
     "mtime": 1798297311.7862706,
-    "seen": 1798316197.5530121,
-    "ast_hash": "",
+    "seen": 1798324856.6798735,
+    "ast_hash": "95c0831ab277873555027ee2ea56092f",
     "semantic_hash": ""
   },
   "public/assets/ui/hud/icon_nox.svg": {
@@ -77892,9 +77892,9 @@
     "semantic_hash": ""
   },
   "docs/plan-xii24.md": {
-    "mtime": 1798324175.5148275,
-    "seen": 1798324380.990529,
-    "ast_hash": "0b010caf34c4f571a89f476476f7aa74",
+    "mtime": 1798325826.5917685,
+    "seen": 1798325892.4972184,
+    "ast_hash": "438452c596aef196a436061251498602",
     "semantic_hash": ""
   },
   "artifacts/icons/all.json": {
@@ -81265,8 +81265,8 @@
   },
   "src/data/rooms/run32.json": {
     "mtime": 1798297311.7372694,
-    "seen": 1798316197.5506744,
-    "ast_hash": "",
+    "seen": 1798324856.6761808,
+    "ast_hash": "2ee3cb24698d8c8473d87457a062d421",
     "semantic_hash": ""
   },
   "src/data/themes/fabRain.json": {
@@ -83412,9 +83412,9 @@
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/gear.pl.json": {
-    "mtime": 1798323932.6586971,
-    "seen": 1798324380.460601,
-    "ast_hash": "3b416f1e74e92d568d586cbe7dea5461",
+    "mtime": 1798325728.6825862,
+    "seen": 1798325892.4924786,
+    "ast_hash": "a7e9d53b970e523ee439ee3032280c58",
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/gearEffects.pl.json": {
@@ -83436,9 +83436,9 @@
     "semantic_hash": ""
   },
   "src/data/ui/gear.pl.json": {
-    "mtime": 1798323932.674697,
-    "seen": 1798324380.5549812,
-    "ast_hash": "1bdec238ace4b805cc8d01999fc537df",
+    "mtime": 1798325728.681585,
+    "seen": 1798325892.4931514,
+    "ast_hash": "d0812d5b5103c9efa661ffc314cfd8d9",
     "semantic_hash": ""
   },
   "src/data/ui/gearEffects.pl.json": {
@@ -83526,9 +83526,9 @@
     "semantic_hash": ""
   },
   "src/ui/hub/gearPanel.ts": {
-    "mtime": 1798323932.6926978,
-    "seen": 1798324380.670915,
-    "ast_hash": "51ac3703123d587712f44f9e8ce9d081",
+    "mtime": 1798325728.6835847,
+    "seen": 1798325892.4948833,
+    "ast_hash": "17061b227424c500eac5e1ef255bd5ce",
     "semantic_hash": ""
   },
   "src/ui/hub/gearState.ts": {
@@ -83622,9 +83622,9 @@
     "semantic_hash": ""
   },
   "tests/unit/gearPanel.test.ts": {
-    "mtime": 1798323932.7186983,
-    "seen": 1798324380.759378,
-    "ast_hash": "b085d288f6e85563c0a08d7fde7c09f5",
+    "mtime": 1798325728.6835847,
+    "seen": 1798325892.4955027,
+    "ast_hash": "ffc9b201d99e10fdf8a2b0a5598bce8a",
     "semantic_hash": ""
   },
   "tests/unit/gunnerCover.test.ts": {
@@ -88203,6 +88203,30 @@
     "mtime": 1798323932.6476984,
     "seen": 1798324382.5257733,
     "ast_hash": "6aeb152acbf444d513a0a0d6c4b91f4d",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/m_1.txt": {
+    "mtime": 1798324343.45201,
+    "seen": 1798324856.6823485,
+    "ast_hash": "6c1010872cbb390469475bd18ce1e5d1",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/m_2.txt": {
+    "mtime": 1798324473.1462164,
+    "seen": 1798324856.68235,
+    "ast_hash": "d67cb35a6d40e69d8254fca49622dbba",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/m_3.txt": {
+    "mtime": 1798324717.9546018,
+    "seen": 1798324856.682351,
+    "ast_hash": "42a5c7b97e3cf56b64e6b452424572ff",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/m_4.txt": {
+    "mtime": 1798324664.0834672,
+    "seen": 1798324856.682352,
+    "ast_hash": "02805bae3f63ea72b66d049ee60e2880",
     "semantic_hash": ""
   },
   "package-lock.json": {
