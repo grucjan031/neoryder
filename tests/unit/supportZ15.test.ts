@@ -116,6 +116,7 @@ function setup(playerZ = 16) {
     damage.deal(id, { source: player, amount, tags: ['t'] });
   const hp = (id: EntityId) => damage.health(id)!;
   return {
+    world,
     bus,
     entities,
     damage,
@@ -523,6 +524,35 @@ describe('Wzywacz: przyzwanie dronów', () => {
     });
     expect(alive.length).toBeLessThanOrEqual(cfg.maxAlive);
     expect(summoned.length).toBeLessThanOrEqual(cfg.maxAlive + 2);
+  });
+
+  it('w ciasnym kącie drony wychodzą nad Wzywaczem, a nie w murze', () => {
+    const a = setup();
+    // Okrąg wezwania w całości wypada w ścianach szybu.
+    for (const side of [-1, 1])
+      for (const [x, z, hx, hz] of [
+        [side * 1.4, 3, 0.7, 2.1],
+        [0, 3 + side * 1.4, 2.1, 0.7],
+      ] as const)
+        a.world.createCollider(
+          ColliderDesc.cuboid(hx, 1.5, hz)
+            .setTranslation(x, 1.5, z)
+            .setCollisionGroups(
+              interactionGroups(CollisionGroup.World, 0xffff),
+            ),
+        );
+    const c = a.spawn('caller', 0, 3);
+    const at: number[] = [];
+    a.bus.on('enemy_summoned', ({ id }) =>
+      a.manager.forEach((enemy) => {
+        const { x, z } = enemy.current.position;
+        if (enemy.id === id) at.push(Math.hypot(x, z - 3));
+      }),
+    );
+    a.steps(60 * 6);
+    expect(c.removed).toBe(false);
+    expect(at.length).toBeGreaterThan(0);
+    for (const offset of at) expect(offset).toBeLessThan(0.7);
   });
 
   it('po zabiciu drona wezwanie uzupełnia do maxAlive, ale nie ponad', () => {

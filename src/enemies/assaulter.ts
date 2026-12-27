@@ -79,6 +79,7 @@ export class Assaulter implements Enemy {
   moveGoalFinal?: boolean;
   routeToPlayer?: boolean;
   tacticalGoal?: Vec3;
+  orders?: Enemy['orders'];
   private tacticS = 0;
   private flanking = false;
   private tacticRetryS = 0;
@@ -335,7 +336,7 @@ export class Assaulter implements Enemy {
         this.body.disableCollision();
         this.current.death = {
           dir: deathDirection(dir),
-          durationS: deathDuration(tags, ctx.tuning.enemies),
+          durationS: deathDuration(tags, ctx.tuning.enemies, this.definition),
         };
         this.transition('dead');
       }),
@@ -437,6 +438,10 @@ export class Assaulter implements Enemy {
 
   private transition(state: EnemyState): void {
     const interrupted = this.current.move;
+    this.current.finishedMove =
+      state === 'recovery' || state === 'stunned'
+        ? interrupted?.kind
+        : undefined;
     if (interrupted) {
       this.current.move = undefined;
       this.airPosition = null;
@@ -532,6 +537,10 @@ export class Assaulter implements Enemy {
 
   /** Bez dyrektora zawsze true. Z dyrektorem: token prosi wróg w zasięgu krążenia + ciosu. */
   private engage(distance: number, flank: number, ready = false): boolean {
+    if (this.current.shaken || this.orders?.moving) {
+      this.releaseToken();
+      return false;
+    }
     if (
       this.chimera &&
       (this.chimera.friendlyStrike ||
@@ -696,29 +705,34 @@ export class Assaulter implements Enemy {
       : this.chimera
         ? this.chimera.target(this.deps)
         : this.deps.getTarget();
-    const march =
-      !lost &&
-      !this.chimera?.friendlyStrike &&
-      this.moveGoal &&
-      (!target ||
-        (this.routeToPlayer &&
-          (target.guessed ||
-            (this.moveGoalFinal === false && !this.atHand(target.position)))) ||
-        Math.hypot(
-          target.position.x - s.position.x,
-          target.position.z - s.position.z,
-        ) >
-          (this.carry?.defendRangeM ??
-            this.ctx.tuning.modes.conquest.detectRangeM))
+    const march = this.orders?.moving
+      ? this.moveGoal
+      : !lost &&
+          !this.chimera?.friendlyStrike &&
+          this.moveGoal &&
+          (!target ||
+            (this.routeToPlayer &&
+              (target.guessed ||
+                (this.moveGoalFinal === false &&
+                  !this.atHand(target.position)))) ||
+            Math.hypot(
+              target.position.x - s.position.x,
+              target.position.z - s.position.z,
+            ) >
+              (this.carry?.defendRangeM ??
+                this.ctx.tuning.modes.conquest.detectRangeM))
         ? this.moveGoal
         : undefined;
     const dx = target ? target.position.x - s.position.x : 0;
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
+    s.targetDistanceM = target && !target.guessed ? distance : undefined;
     const flank = d.flankDistanceM ?? d.attackRange;
     if (
       !this.chimera &&
       !march &&
+      !s.role &&
+      !s.shaken &&
       target &&
       !this.tacticalGoal &&
       this.tacticRetryS <= epsilon &&
@@ -743,9 +757,10 @@ export class Assaulter implements Enemy {
     } else if (s.state === 'recovery') {
       if (s.stateTimeS + epsilon >= d.recoveryS)
         this.transition(target ? 'chase' : 'idle');
-    } else if (march) {
+    } else if (march || s.shaken) {
       this.releaseToken();
       if (s.state !== 'chase') this.transition('chase');
+      engaged = false;
     } else if (!target) {
       if (!this.chimera || s.state !== 'idle') this.transition('idle');
     } else {
@@ -818,7 +833,14 @@ export class Assaulter implements Enemy {
         gz = march.z - s.position.z;
       const gap = Math.hypot(gx, gz);
       const final = this.moveGoalFinal !== false;
-      if (gap > (final ? this.ctx.tuning.modes.conquest.goalStopM : epsilon)) {
+      if (
+        gap >
+        (final
+          ? this.orders?.moving
+            ? this.ctx.tuning.enemies.tacticArrivalM
+            : this.ctx.tuning.modes.conquest.goalStopM
+          : epsilon)
+      ) {
         heading = Math.atan2(gx, gz);
         s.yaw = turnToward(s.yaw, heading, d.turnRateDegS, dt);
         speed = final ? arrivalSpeed(gap, braking, dt) : Infinity;
@@ -896,7 +918,10 @@ export class Assaulter implements Enemy {
           this.ctx.tuning.enemies.wallProbe / this.stats.get('moveSpeed') +
           this.rng.float(0, d.repathJitter);
       }
-      const yaw = heading + (this.avoid * Math.PI) / 2;
+      const yaw =
+        march && this.orders?.moving && this.moveGoalFinal === false
+          ? heading
+          : heading + (this.avoid * Math.PI) / 2;
       const v = Math.min(this.stats.get('moveSpeed'), speed);
       vx = Math.sin(yaw) * v;
       vz = Math.cos(yaw) * v;
@@ -934,6 +959,11 @@ export class Assaulter implements Enemy {
       };
       this.body.teleport(air);
     } else movement = this.body.move(dt, vx, vz, this.ctx.tuning);
+    if (movement.distance > 0)
+      s.heading = Math.atan2(
+        movement.position.x - s.position.x,
+        movement.position.z - s.position.z,
+      );
     s.position = movement.position;
     s.speed = movement.distance / dt;
     s.distance += movement.distance;

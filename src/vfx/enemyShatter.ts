@@ -1,3 +1,4 @@
+import { deathOrigins } from '../enemies/hitboxRig';
 import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { Tuning } from '../core/tuning';
@@ -6,6 +7,7 @@ import type { Settings } from '../core/save';
 import type { DebrisSystem } from './debris';
 import type { EnemyBody } from './enemyBody';
 
+import { motionOwner } from '../enemies/animation/motionSet';
 import {
   deathDirection,
   deathDuration,
@@ -114,7 +116,9 @@ export class EnemyShatter {
         Math.max(0, knockback) +
         (drone ? 0 : Math.max(0, amount) * t.debrisPerDamage * t.debrisSize);
       const collapse = kind === 'turret' ? undefined : opts.collapse?.tuning;
-      const duration = collapse ? deathDuration(tags, collapse) : 0;
+      const duration = collapse
+        ? deathDuration(tags, collapse, motionOwner(bus, id))
+        : 0;
       const away = deathDirection(dir);
       const pose =
         collapse && duration > 0 ? deathPose(1, drone, collapse) : null;
@@ -158,9 +162,10 @@ export class EnemyShatter {
           });
           return;
         }
+        const origins = pose ? deathOrigins(bus, id, pose.slide) : undefined;
         const headCount = Math.max(1, Math.floor(remaining / 5));
         debris.burst({
-          origin: originAt(1),
+          origin: origins?.body ?? originAt(1),
           dir,
           strength,
           count: remaining - headCount,
@@ -169,7 +174,7 @@ export class EnemyShatter {
           tint,
         });
         debris.burst({
-          origin: originAt(1.65),
+          origin: origins?.head ?? originAt(1.65),
           dir,
           strength,
           count: headCount,

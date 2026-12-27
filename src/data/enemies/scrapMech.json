@@ -1,5 +1,6 @@
 {
   "id": "scrapMech",
+  "temperament": "machine",
   "kind": "boss",
   "model": "enemy_executor",
   "grabbable": false,

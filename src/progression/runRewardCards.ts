@@ -138,7 +138,8 @@ export function modulePool(unlocks: readonly string[]): Map<string, string[]> {
  * Losuje karty wyboru po runie (czysta funkcja: ten sam stan i `rng` dają te same karty).
  * Każde miejsce losuje rodzaj z wag wśród rodzajów, które mają jeszcze kandydata (najwyżej jedna
  * broń na wybór); brakujące miejsca wypełnia zapas z konfiguracji. Wynik jest uporządkowany wg
- * ważności: broń, dodatek, zapas.
+ * ważności: broń, dodatek, zapas. Z dwóch kart zapasu tego samego rodzaju zostaje większa, więc
+ * kart może być mniej niż `cardCount`.
  */
 export function rollRunRewardCards(
   state: RewardRollState,
@@ -200,12 +201,23 @@ export function rollRunRewardCards(
   rollLegendFragmentCard(state, rng, config, cards);
   rollGearCard(state, rng.fork('gear'), config, cards);
   return cards
+    .filter((card) => !outbid(card, cards))
     .map((card, index) => ({ card, index }))
     .sort(
       (a, b) =>
         KIND_RANK[a.card.kind] - KIND_RANK[b.card.kind] || a.index - b.index,
     )
     .map(({ card }) => card);
+}
+
+/** Karta XP albo NOX, obok której leży większa tego samego rodzaju: nikt by jej nie wybrał. */
+function outbid(card: RewardCard, cards: readonly RewardCard[]): boolean {
+  return (
+    (card.kind === 'xp' || card.kind === 'data') &&
+    cards.some(
+      (other) => other.kind === card.kind && other.amount > card.amount,
+    )
+  );
 }
 
 /**

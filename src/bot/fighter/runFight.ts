@@ -24,7 +24,7 @@ import {
 } from '../../world/difficulty';
 import { bulwarSector, kuroganeSector } from '../../world/sectors';
 import { Fighter } from './fighter';
-import { fighterKits, kitMeta } from './kit';
+import { fighterKits, kitMeta, type GearKit } from './kit';
 import {
   fighterSkills,
   fighterStyles,
@@ -41,6 +41,10 @@ export interface FightConfig {
   sector: string;
   difficulty: DifficultyId;
   seed: string;
+  /** Założony ekwipunek; brak pola = bez przedmiotów. */
+  gear?: GearKit;
+  /** Gracz stoi bez ruchu; run kończy się po pierwszym pokoju walki. */
+  idle?: boolean;
   /** Jedyna mapa walk zwykłych i elitarnych (pomiar jednej mapy). */
   room?: string;
   /** Jedyna arena bossa. */
@@ -415,7 +419,9 @@ export async function runFight(
   const store = createMemorySaveStore();
   await saveMetaManager(
     store,
-    new MetaManager(kitMeta(config.path, config.level, config.threat)),
+    new MetaManager(
+      kitMeta(config.path, config.level, config.threat, config.gear),
+    ),
   );
   const bus = new EventBus();
   const screens = new BotScreens();
@@ -571,7 +577,7 @@ export async function runFight(
       let seconds = 0;
       while (seconds < ROOM_LIMIT_S) {
         const view = readRoom(room);
-        input = fighter.next(view, SIM_DT);
+        if (!config.idle) input = fighter.next(view, SIM_DT);
         onStep?.(room, fighter, view, seconds);
         feel.update(SIM_DT);
         loop.advance(SIM_DT * 1000 + 1e-7);
@@ -588,6 +594,10 @@ export async function runFight(
         if (scene.query('screen') !== 'room') break;
       }
       result.timeS += seconds;
+      if (config.idle && meter) {
+        result.outcome = outcome === 'death' ? 'death' : 'timeout';
+        break;
+      }
       if (outcome === 'timeout' && scene.query('screen') === 'room') {
         if (meter) result.rooms.push(meter.finish('timeout'));
         result.error = `Pokój ${room['layout'].id} trwa ponad ${ROOM_LIMIT_S} s.`;

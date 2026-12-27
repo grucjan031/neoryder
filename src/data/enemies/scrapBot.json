@@ -1,5 +1,6 @@
 {
   "id": "scrapBot",
+  "temperament": "machine",
   "threatCost": 1,
   "kind": "drone",
   "grabbable": true,

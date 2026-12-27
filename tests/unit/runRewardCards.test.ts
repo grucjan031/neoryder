@@ -150,18 +150,18 @@ describe('losowanie kart nagrody po runie', () => {
         }
   });
 
-  it('przy pustej puli daje trzy karty zapasu z kwotami z danych i mnożnikiem zagrożenia', () => {
+  it('przy pustej puli daje NOX i większą kartę XP z kwotami z danych i mnożnikiem zagrożenia', () => {
     const cards = rollRunRewardCards(
       state(everything, { rewardMult: 1.3 }),
       new Rng('empty'),
     );
-    expect(cards.map((card) => card.kind)).toEqual(['xp', 'data', 'xp']);
-    expect(new Set(cards.map((card) => card.id)).size).toBe(3);
-    const [xp, data] = cards as [
-      Extract<RewardCard, { kind: 'xp' }>,
+    // Karta +120 XP obok +180 XP nie jest wyborem, więc znika.
+    expect(cards.map((card) => card.kind)).toEqual(['data', 'xp']);
+    const [data, xp] = cards as [
       Extract<RewardCard, { kind: 'data' }>,
+      Extract<RewardCard, { kind: 'xp' }>,
     ];
-    expect(xp.amount).toBe(Math.round(runRewardsConfig.stock[0]!.amount * 1.3));
+    expect(xp.amount).toBe(Math.round(runRewardsConfig.stock[2]!.amount * 1.3));
     expect(data.amount).toBe(
       Math.round(runRewardsConfig.stock[1]!.amount * 1.3),
     );
@@ -172,6 +172,10 @@ describe('losowanie kart nagrody po runie', () => {
     expect(runRewardsConfig.stock[1]).toMatchObject({
       kind: 'data',
       amount: 90,
+    });
+    expect(runRewardsConfig.stock[2]).toMatchObject({
+      kind: 'xp',
+      amount: 180,
     });
   });
 
@@ -384,7 +388,7 @@ it('na najwyższym poziomie wybór nie zawiera bezużytecznych kart doświadczen
     rollRunRewardCards(state(everything, extra), new Rng('max')).map(
       (card) => card.kind,
     );
-  expect(roll({})).toEqual(['xp', 'data', 'xp']);
+  expect(roll({})).toEqual(['data', 'xp']);
   expect(roll({ maxLevel: true })).toEqual(['data']);
   // Przedmiot staje obok NOX, zamiast go wypierać.
   expect(roll({ maxLevel: true, gear: { pity: 99 } }).sort()).toEqual([

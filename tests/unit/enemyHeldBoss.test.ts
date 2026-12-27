@@ -13,7 +13,14 @@ import shielderRaw from '../../src/data/enemies/shielder.json';
 import chiefRaw from '../../src/data/enemies/securityChief.json';
 
 const shielder = enemySchema.parse(shielderRaw);
-const chief = enemySchema.parse(chiefRaw);
+// Zachowujemy test odtwarzania starych segmentów na modelu bez wspólnej biblioteki.
+const chief = enemySchema.parse({
+  ...chiefRaw,
+  boss: {
+    ...chiefRaw.boss,
+    attackAnimations: { slam: { clip: 'Sword_Attack', impact: 0.36, end: 1 } },
+  },
+});
 async function load(name: string) {
   const file = readFileSync(
     join(__dirname, '../../public/assets/models', `${name}.glb`),
@@ -218,14 +225,14 @@ describe('animacja bossa', () => {
     view.render(1);
     expect(reset).toHaveBeenCalledOnce();
     expect(action.getEffectiveTimeScale()).toBeCloseTo(
-      (spec.impact * action.getClip().duration) / attack.telegraphS,
+      (spec.impact! * action.getClip().duration) / attack.telegraphS,
     );
     enemy.current.state = 'swing';
     enemy.current.stateTimeS = 0.02;
     view.render(1);
     expect(reset).toHaveBeenCalledOnce();
     expect(action.getEffectiveTimeScale()).toBeCloseTo(
-      ((spec.end - spec.impact) * action.getClip().duration) /
+      ((spec.end! - spec.impact!) * action.getClip().duration) /
         (chief.swingActiveS + attack.recoveryS),
     );
   });

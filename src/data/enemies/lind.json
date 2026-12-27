@@ -3,7 +3,7 @@
   "kind": "boss",
   "model": "enemy_lind",
   "grabbable": false,
-  "maxHealth": 3150,
+  "maxHealth": 3400,
   "moveSpeed": 4.2,
   "turnRateDegS": 360,
   "attackRange": 12,
@@ -51,6 +51,20 @@
       "y": 1.3,
       "z": 0.3,
       "x": 0.3
+    },
+    "attackAnimations": {
+      "push": {
+        "clip": "Cast_Push"
+      },
+      "barrier": {
+        "clip": "Cast_Barrier"
+      },
+      "summon": {
+        "clip": "Cast_Summon"
+      },
+      "grab": {
+        "clip": "Cast_Grab"
+      }
     },
     "phases": [
       {

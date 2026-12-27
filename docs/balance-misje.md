@@ -1,6 +1,6 @@
 # Balans misji — fale i eskorta
 
-Data wygenerowania (UTC): 2026-12-26. Generator: `npm run balance:missions`.
+Data wygenerowania (UTC): 2026-12-27. Generator: `npm run balance:missions`.
 
 ## Założenia
 
@@ -193,13 +193,13 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | skrzydlo-pln / Wieza-wschodnia | strefa                   | m13Wieze: turret ×1                                             |   70 | 1 / 6 / 10 |  3,0 | 1,9 / 1,5 / 1,5    | 5,7 / 4,5 / 4,5       | — / — / —                      | —                                    |
 | skrzydlo-pln / Pln1            | skrzydlo-pln:0 przy 0%   | m13Pln1: assaulter ×2, gunner ×2                                |  210 | 4 / 6 / 10 | 16,8 | 7,8 / 7,1 / 6,9    | 131,1 / 119,2 / 115,4 | zabójcze / zabójcze / zabójcze | czas skok ×4,4, presja skok ×24,6    |
 | skrzydlo-pln / Pln2            | skrzydlo-pln:1 przy 56%  | m13Pln2: assaulter ×2, drone ×2, gunner ×1                      |  201 | 5 / 6 / 10 | 18,7 | 9,1 / 8,4 / 8,3    | 170,4 / 156,4 / 154,1 | zabójcze / zabójcze / zabójcze | —                                    |
-| hala / Lind                    | strefa po skrzydlo-pln   | m13Lind: lind ×1                                                | 3150 | 1 / 6 / 10 |  1,1 | 25,3 / 83,5 / 37,5 | 28,3 / 93,6 / 42,0    | — / ciężkie / —                | czas skok ×5,7, presja spadek ×0,3   |
+| hala / Lind                    | strefa po skrzydlo-pln   | m13Lind: lind ×1                                                | 3400 | 1 / 6 / 10 |  1,1 | 26,9 / 97,9 / 38,2 | 30,1 / 109,7 / 42,8   | — / zabójcze / —               | czas skok ×6,3, presja spadek ×0,4   |
 
 ### m14-palacz — Palacz
 
 | Sekcja / starcie        | Wyzwalacz              | Fala i skład tur                                                                             |  HP | Żywi       |  DPS | Czas (s)           | Utrata HP (%)         | Flagi ścieżek                  | Zmiana                               |
 | ----------------------- | ---------------------- | -------------------------------------------------------------------------------------------- | --: | ---------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
-| uliczka / uliczka       | strefa                 | m14Uliczka: spider ×1, assaulter ×3 → gunner ×2, drone ×2                                    | 361 | 4 / 5 / 10 | 16,7 | 15,2 / 13,9 / 13,6 | 225,9 / 209,1 / 203,5 | zabójcze / zabójcze / zabójcze | czas spadek ×0,3, presja skok ×3,9   |
+| uliczka / uliczka       | strefa                 | m14Uliczka: spider ×1, assaulter ×3 → gunner ×2, drone ×2                                    | 361 | 4 / 5 / 10 | 16,7 | 15,2 / 13,9 / 13,6 | 225,9 / 209,1 / 203,5 | zabójcze / zabójcze / zabójcze | czas spadek ×0,3, presja skok ×3,5   |
 | przepompownia / przelot | punkt-a:0 przy 30%     | m14Przelot: drone ×1                                                                         |  18 | 1 / 8 / 10 |  3,4 | 1,6 / 1,5 / 1,5    | 5,4 / 5,2 / 5,2       | — / — / —                      | czas spadek ×0,1, presja spadek ×0,0 |
 | nastawnia / obstawa     | strefa                 | m14Nastawnia: bastion ×1, gunner ×2 → shielder ×1, sniper ×1, gunner ×2                      | 375 | 4 / 5 / 10 | 15,2 | 13,0 / 11,6 / 11,8 | 181,7 / 162,5 / 165,3 | zabójcze / zabójcze / zabójcze | czas skok ×7,9, presja skok ×32,4    |
 | wezel / zasadzka        | strefa po przekaznik-b | m14Zasadzka: assaulter ×2, shielder ×1, sniper ×1, drone ×1 → gunner ×3, hacker ×1, drone ×1 | 440 | 5 / 5 / 10 | 18,4 | 18,2 / 16,7 / 16,8 | 307,6 / 284,0 / 284,6 | zabójcze / zabójcze / zabójcze | —                                    |
@@ -314,7 +314,7 @@ Każde starcie i każda ścieżka mają równą wagę w średniej misji.
 | m10-archiwum           |       6 |             7,8 |                 131,3 | czas spadek ×0,9                     |
 | m11-nadajnik           |       9 |             8,0 |                 118,9 | presja spadek ×0,9                   |
 | m12-sluza              |       4 |             8,5 |                 132,7 | —                                    |
-| m13-kamerton           |      12 |            10,3 |                 116,7 | presja spadek ×0,9                   |
+| m13-kamerton           |      12 |            10,8 |                 117,2 | presja spadek ×0,9                   |
 | m14-palacz             |       6 |            11,3 |                 164,0 | —                                    |
 | m15-kamienna           |       4 |            24,6 |                 175,7 | czas skok ×2,2                       |
 | m16-sala-monitorow     |       9 |             5,6 |                  69,7 | czas spadek ×0,2, presja spadek ×0,4 |
@@ -345,7 +345,7 @@ Starcia — przebieg niemalejący: czas nie, presja nie.
 | M10   | 126,0 |  81,9–170,1 |   131,3 | 212,5 · blokada-szybu · Ostrze       | —                                                            | TAK     |
 | M11   | 130,0 |  84,5–175,5 |   118,9 | 262,0 · desant · Ostrze              | —                                                            | TAK     |
 | M12   | 134,0 |  87,1–180,9 |   132,7 | 250,7 · pompy · Ostrze               | —                                                            | TAK     |
-| M13   | 138,0 |  89,7–248,4 |   116,7 | 281,8 · Magazyn · Ostrze             | Finał                                                        | TAK     |
+| M13   | 138,0 |  89,7–248,4 |   117,2 | 281,8 · Magazyn · Ostrze             | Finał                                                        | TAK     |
 | M14   | 142,0 |  92,3–191,7 |   164,0 | 307,6 · zasadzka · Ostrze            | —                                                            | TAK     |
 | M15   | 146,0 |  94,9–197,1 |   175,7 | 373,0 · napor · Ostrze               | —                                                            | TAK     |
 | M16   | 150,0 |  60,0–202,5 |    69,7 | 264,2 · ochrona-sali-2 · Ostrze      | Eskorta Bajta premiuje omijanie alarmów po obronie zastawki. | TAK     |
@@ -358,7 +358,7 @@ Każda misja ma równą wagę. Wymagany mnożnik średniej poprzedniego aktu wyn
 
 - Akt I — 112,1% HP (punkt odniesienia)
 - Akt II — 119,4% HP, minimum 117,7% HP — TAK
-- Akt III — 125,7% HP, minimum 125,3% HP — TAK
+- Akt III — 125,7% HP, minimum 125,4% HP — TAK
 
 ## Akt III (M15–M20)
 
@@ -372,7 +372,7 @@ Punkt odniesienia to średnia utrata HP na starcie, uśredniona po trzech ście�
 
 **M20 — szyny, rdzeń i biuro.** W fazie 1 rdzeń osłania tarcza. 4 wieżyczki dają łącznie 12,0 DPS. Jeśli wszystkie przetrwają transfer i utrzymają linię ognia, przez 28 s dołożą do 336,0 HP obrażeń. W fazie 3 Chór milknie, moce wracają, a rdzeń ma 480 HP. Ocalałe wieżyczki gasną kolejno co 0,4 s (ostatnia po 1,6 s). Przy pełnym składzie to jeszcze do 12,0 HP. Faza 4, biuro — bez walki.
 
-Przy bazowych obrażeniach zniszczenie odsłoniętego rdzenia wymaga 19 celnych trafień blasterem po 26 HP lub 8 bezpośrednich trafień Błyskawicą po 60 HP. Czas zależy również od chłodzenia broni i dostępnej energii.
+Przy bazowych obrażeniach zniszczenie odsłoniętego rdzenia wymaga 18 celnych trafień blasterem po 28 HP lub 8 bezpośrednich trafień Błyskawicą po 60 HP. Czas zależy również od chłodzenia broni i dostępnej energii.
 
 ## Propozycje strojenia
 
@@ -463,7 +463,7 @@ Limit okna: 390 s.
 - m13Wieze · strefa · 3,0 DPS · 5,7 / 4,5 / 4,5% HP
 - m13Pln1 · skrzydlo-pln:0 przy 0% · 16,8 DPS · 131,1 / 119,2 / 115,4% HP
 - m13Pln2 · skrzydlo-pln:1 przy 56% · 18,7 DPS · 170,4 / 156,4 / 154,1% HP
-- m13Lind · strefa po skrzydlo-pln · 1,1 DPS · 28,3 / 93,6 / 42,0% HP
+- m13Lind · strefa po skrzydlo-pln · 1,1 DPS · 30,1 / 109,7 / 42,8% HP
 
 ### m14-palacz — Palacz
 

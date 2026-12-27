@@ -74,6 +74,7 @@ Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych n
 | Truciciel, Sanitariusz i wsparcie cofały się od gracza bliższego niż ich zasięg, nawet gdy stał za ścianą. Trasa ciągnęła je do przodu, cofanie do tyłu, a drżący wróg zatykał przejście całej fali. | Cofanie tylko przed graczem, którego widać (`medic.ts`, `support.ts`).                                                                                                                                                                                                                                                                   |
 | Strzelec na trasie odbijał się krokiem w bok od narożników mebli.                                                                                                                                    | Na węzłach trasy idzie prosto; próba ściany działa tylko poza trasą.                                                                                                                                                                                                                                                                     |
 | W pokojach z niskim stropem (mieszkania run21) wysokość zawisu sięgała ponad sufit. Drony krążyły po dachu, nie dało się ich zabić i fala nie miała końca.                                           | `Drone.findCeiling`: zawis zatrzymuje się pod stropem, także po przestawieniu i na trasie.                                                                                                                                                                                                                                               |
+| Wzywacz przy ścianie przyzywał drony w murze. Mur sięgał stropu, więc dron liczył podłogę od jego wierzchu i zostawał na dachu (run21, run przerwany po 420 s).                                      | `summonNow`: gdy punkt okręgu zasłania mur, dron startuje nad Wzywaczem. `Drone.findCeiling`: bryła wyższa niż pułap lotu to ściana, a nie mebel, więc podłoga się nie zmienia.                                                                                                                                                          |
 | Trasa wchodziła na schody z boku, na próg 0,4 m. Pieszy sobie radził, a wieżyczka na kołach podjeżdżała tam bez końca (run28: 44 s na dolnym pokładzie).                                             | Krawędź siatki z progiem wyższym od koła znika, jeśli istnieje łagodny objazd (`arena.navWheelStepM`, `navSteepDetour`). Gdy próg jest jedyną drogą, podwozie po nieudanym podejściu powoli się na niego wspina (`wheels.climbS`). Zjazd z progu do 0,5 m jest zawsze dozwolony.                                                         |
 | Strzelec na schodach szukał miejsca do wychylenia na wysokości swoich stóp, czyli w powietrzu nad niższymi stopniami. Zbiegał na dół i zaczynał od nowa (run10).                                     | Punkt taktyczny musi mieć podłogę najwyżej 0,5 m niżej (`coverGroundProbeM`).                                                                                                                                                                                                                                                            |
 | Dron jest szerszy niż człowiek i w wąskiej komórce przy regale nie docierał do jej środka, więc nie dostawał następnego węzła.                                                                       | `EnemyBatch`: latający bliżej niż `arena.flierPassM` od środka własnej komórki leci do kolejnej.                                                                                                                                                                                                                                         |
@@ -87,6 +88,7 @@ Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych n
 - **Wyprzedzenie strzału** (`lead` w `difficulty.json`, `tactics.leadPoint`): Strzelec i dron celują częściowo tam, gdzie gracz będzie. Pociski są wolne i widoczne, więc zmiana kierunku wystarcza. `leadMaxS` ogranicza przewidywanie. Wrogowie z `aimLockS` strzelają dokładnie w zapowiedziany punkt.
 - **Ataki spoza kadru** (`enemies.rear`): spoza stożka ±55° od kierunku patrzenia atakuje naraz najwyżej jeden wróg. Pozostali podchodzą i czekają, nie blokując kolejki tokenów wrogom przed graczem.
 - **Znaczniki ataków** (`vfx.threatRadiusM` 40, `threatMaxIndicators` 6): każda zapowiedź i każde celowanie spoza ±40° ma znacznik kierunku na HUD, także od snajpera i moździerza z daleka.
+- **Boss w pościgu** omija przeszkody (`bossLookAheadM`), a gdy przez `bossStuckS` nie przesunie się o `bossStuckM`, atakuje z miejsca mimo odległości. Wcześniej boss bez pola `approach` szedł prosto na gracza i Złomiarz potrafił stanąć między skrzyniami na resztę walki.
 - **Śmierć w środku kroku**: wróg zabity przez własny cios (parowanie, odbicie) kończy krok bez ruszania usuniętych brył. Wcześniej boss zabity w ten sposób zawieszał fizykę i cały run.
 
 ## Łowca (`hunter`)
@@ -94,6 +96,38 @@ Bot walki (`balance:run`, [bot.md](bot.md)) wykazał 937 postojów dłuższych n
 Szybki tropiciel wręcz (dane `src/data/enemies/hunter.json`, archetyp `assaulter`, osobny model `enemy_hunter` w skali `modelScale` 0,92: smukły, bez grzebienia, antenka-tracker, pazury na przedramionach, peleryna): mało zdrowia, krótka zapowiedź ciosu, zawsze próbuje zajść z flanki (`flankChance: 1`) i nie gubi tropu przy polowaniu (`tracker: true`). W pulach Kurogane i Bulwaru od warstwy 2. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, w konsoli `spawn hunter`.
 
 ## Płynny chód modeli
+
+### Dwie warstwy humanoidów UAL
+
+`EnemyView.render(alpha, frameDt, aimPitch?)` przyjmuje opcjonalny kąt w radianach
+(dodatni w górę). Dalej sprawdza opcjonalne `current.aimPitch`, potem `current.aim` względem lufy
+z definicji, a przy braku punktu przyjmuje zero. Azymut wyznacza interpolowany
+`yaw`. Kąt w pionie do ±40° dzielą kręgosłup i ramiona. Głowa ma własną korektę,
+a strzał zachowuje pionowy odrzut klipu.
+
+W pierwszym `onBeforeRender` klatki mikser ustawia pozę bazową. Przy celowaniu
+i strzale Strzelca pracuje maska od `DEF-spine001` w górę. Dolna maska obejmuje
+`DEF-hips` i obie nogi do palców. Każda instancja przechowuje własne interpolatory,
+a ścieżki pozostają wspólne. Chód i bieg dzielą fazę liczoną z drogi. Powyżej
+100° faza odwraca kierunek, powrót następuje poniżej 85°. Przy ruchu w bok
+krok jest krótszy, miednica skręca najwyżej o 65°, a trzy odcinki kręgosłupa
+dzielą korektę obrotu. W podporze cel kostki cofa się względem modelu o przebytą
+drogę. Dwuczłonowa kinematyka kieruje kolano w stronę nóg. Po zatrzymaniu
+stopy kolejno dochodzą do rozstawu spoczynkowego. Obrót w miejscu powyżej
+35° wyzwala dwa kroki. Parametry zawiera `tuning.enemies.directionalGait`.
+
+Po warstwach widok nakłada `CoverPose`, stawy powalenia i reakcję na trafienie,
+przelicza macierze, położenie tarczy i prześwity, po czym odświeża szkielet.
+Hitboxy wciąż korzystają z wcześniejszego wypieku i kierunku `bodyYaw`.
+Test `animationLayers.test.ts` mierzy różnicę między środkami kapsuł a pozą widoku.
+
+`node tools/enemies/extractEnemyAnimations.mjs` odtwarza `enemy_animations.glb`
+z Quaternius UAL (CC0). Wspólny bufor `loadEnemyAnimations()` udostępnia
+`Crouch_Idle_Loop`, `Crouch_Fwd_Loop`, `Pistol_Aim_Up`, `Pistol_Aim_Down`,
+`Pistol_Reload`, `Sprint_Loop` i `Roll`. To biblioteka bez siatek. Przy wypieku
+hitboxów należy ją wykluczyć z listy modeli. Pozy celowania korygują łokcie. Brak pliku lub pozy pozostawia obliczanie kąta na kręgosłupie i barkach.
+
+### Dotychczasowy ruch modeli poza warstwami
 
 Widok modelu GLB (`EnemyView.smoothGait`, `applyGaitMotion`) wygładza obrót korpusu wykładniczo (`yawSmoothS`) zamiast skręcać ze stałą prędkością, wygładza prędkość mieszania klipów chodu i biegu (`speedSmoothS`), pochyla sylwetkę w przód w biegu i przy przyspieszaniu (`forwardLeanRad`, `accelLeanRad`), a w rytmie kroku buja biodrami (`swayRad`, `bobM`). Liczby: `tuning.enemies.gaitMotion`; modele zastępcze bez miksera tego nie używają.
 
@@ -571,9 +605,20 @@ Pokój bez punktów (np. `run19`) działa po staremu.
 - **Przerwania.** Ogłuszenie, chwyt, unik przed doskokiem, marsz trybu, teleport kopii Iluzjonisty, `jammed`,
   brak celu i śmierć zwalniają punkt i token.
 - **Hurtboxy.** W przysiadzie są ściśnięte pionowo od stóp do 0,62 wysokości; kapsuła ruchu zostaje.
-- **Bez mapy osłon:** Bastion, Pająk, Łapacz, Znacznik, kopie, wrogowie stacjonarni, na podwoziu i szersi niż 0,35 m.
-- Strzał na ślepo jest wyłączony: wylot leży 1,27 m przed Strzelcem, więc pocisk startowałby za licem osłony lub w niej,
-  a widok nie ma czytelnej pozy.
+- **Bez mapy osłon:** Bastion, Pająk, Łapacz, Znacznik, kopie, wrogowie stacjonarni, na podwoziu i szersi niż 0,35 m z wyjątkiem Granatnika.
+  Środek punktu leży 0,35 + 0,10 = 0,45 m od ściany. Po odjęciu promienia Granatnika 0,36 m i odstępu kontrolera 0,02 m zostaje 0,07 m.
+  Rapier sprawdza kapsułę z tym odstępem w ukryciu i przy każdym wychyleniu. Sąsiedni mebel może wykluczyć punkt lub stronę.
+
+Dla zestawu `rifle` punkt `muzzle` mierzy się w pierwszej klatce `Rifle_Aim_Loop`,
+z uwzględnieniem skali modelu (`node tools/enemies/measureMuzzles.mjs`, zapis z `--write`).
+Współrzędne zaokrągla się do 0,01 m. Początek strzału jest najwyżej 0,95 m przed
+osią ciała (`+Z`). Przy korzystaniu z mapy osłon wylot jest co najmniej 1,36 m
+nad stopami, przy niskiej osłonie do 1,30 m. `Gunner.hasLos` sprawdza odcinki od
+osi ciała na wysokości wylotu do `muzzle` i dalej do celu. Blokada namierzonego
+strzału może podtrzymać strzał mimo utraty widoczności. Artyleria korzysta
+z osobnych zasad. Moździerzysty zachowuje punkt przy rurze na plecach, ponieważ
+węzeł modelu należy do dalmierza. Minerka zachowuje dane, ponieważ stawia minę
+na podłożu przed stopami według `mines.placeAheadM`.
 
 Kontrola w 30 sekund: `?scene=ai-test&debug=1&seed=gunner`, `kill all`, `spawn gunner 2`; Strzelcy chowają się za
 `cover_low`. Testy: `tests/unit/gunnerCover.test.ts`, `tests/unit/cover*.test.ts`.
@@ -626,7 +671,7 @@ graczem (przybycie liczone względem bieżącego punktu); marsz do celu trybu
 przerywa manewr osłony Strzelca.
 
 **Strzelec.** Prosi o token strzału dopiero, gdy widzi cel w `maxRange` i jest
-do niego obrócony. Bez tokenu czeka tam, gdzie stoi (nie korzysta ze slotów `shot`).
+do niego obrócony. Bez tokenu może przejść na flankę przez slot `shot`.
 Bez widoczności wychyla się albo podchodzi (sekcja Strzelec).
 Token trzymają celowanie i seria. Przejście w `cooldown`, utrata widoczności,
 ogłuszenie albo śmierć go oddaje.
@@ -650,6 +695,40 @@ i śmierci, walidacja danych) i `aiTest.test.ts` (dyrektor z danych sceny).
 **Statusy (F2-02).** `EnemyDependencies.statuses` (z `StatusSystem` sceny):
 status `stunned` przełącza wroga w stan `stunned` na czas trwania statusu
 (emisja `enemy_stunned`, zwolnienie tokenu dyrektora). Szczegóły: `docs/systems/status.md`.
+
+## Taktyka oddziału
+
+Przed nawigacją dyrektor rozdziela role wśród co najmniej trzech aktywnych strzelców i szturmowców.
+Potrzebuje kontaktu wzrokowego i strzelca do prowadzenia ognia. Sama grupa wręcz zachowuje sloty do czasu wypierania.
+Bossowie, kopie, niezaalarmowane straże i wrogowie w marszu do celu misji pozostają poza przydziałem.
+Przydział trwa 6–9 s. Śmierć, ogłuszenie i utrata widoczności przerywają go. Strumień `fork('squad')` jest niezależny od losowania tokenów.
+
+- `suppress` utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
+- `flank` przypada najwyżej jednej osobie, od sześciu walczących dwóm. Poprzedni flankujący pomija kolejne rozdanie.
+  Punkt boczny leży w połowie zakresu 60–120° od prowadzącego ogień względem gracza. Strzelec używa preferowanego dystansu,
+  szturmowiec promienia obejścia. Trasa idzie po łuku: cel wyprzedza flankującego najwyżej o `flankLeadDeg` (45°) wokół gracza,
+  dzięki czemu nikt nie przechodzi mu przed twarzą. Cel trafia do wspólnego wsadu nawigacji. W scenach bez grafu lokalna trasa sprawdza podłoże i przejazd kapsuły obok mebla.
+- `hold` zachowuje normalny rytm ataku. Szturmowcy podczas wypierania dostają rozdzielone dojścia także bez partnera w zapowiedzi.
+
+**Wypieranie.** Pobyt w promieniu 3 m powyżej progu trudności uruchamia `flush` na 6 s, potem co najmniej 10 s przerwy.
+Potrzebny jest choć jeden pomiar wzrokowy podczas postoju. Hałas, przewidywanie trasy i ponowne namierzenie po czasie nie aktualizują tego pomiaru.
+Oddział od razu ponawia przydział flanki. Granatnik i Moździerzowiec dzielą jedną próbę rzutu, rezerwowaną po zgodzie bramki i przyznaniu tokenu.
+Cel z ostatniego pomiaru zostaje zamrożony na początku pełnej zapowiedzi, bez wyprzedzania. Nadal obowiązują tor lotu, rozrzut granatu i znacznik ładunku.
+Przerwanie próby zużywa przydział. Bez obu archetypów nie powstaje żaden ładunek.
+
+**Morale.** Dowódcą jest elita albo wsparcie. Śmierć dowódcy lub przekroczenie progu połowy strat w ruchomym oknie 8 s
+powoduje u zdyscyplinowanych 2,5 s odwrotu do dalszej osłony lub 0,8 s wahania przed kolejnym atakiem wręcz.
+Bez dalszego punktu strzelec przeczekuje reakcję. Agresywny po śmierci sojusznika w promieniu 10 m przez 4 s porusza się 15% szybciej.
+Efekt odnawia się bez kumulacji. Bojaźliwy poniżej 30% zdrowia raz wycofuje się do żywego Sanitariusza lub za osłonę na maksymalnie 4 s.
+Maszyny nie reagują. Czasy odwrotu i wahania zależą od [trudności](difficulty.md). Po czasie walka wraca nawet bez dojścia.
+
+### Próby po 30 sekund
+
+Otwórz `?scene=ai-test&debug=1&difficulty=nightmare&seed=b1`, włącz `god`. Komenda `ai roles` pokazuje czas wypierania, przydział, temperament i `shaken`.
+
+1. Sprawdź `ai roles` w początkowej trójce. Dodaj `spawn gunner 3` i po następnym rozdaniu sprawdź oba boki. `knock` przerywa role.
+2. Po resecie włącz `god`, obróć się poza filar, wpisz `spawn grenadier`, stój 5 s i sprawdź `ai roles`. Obserwuj rozdzielenie szturmowców i krąg granatu. Dla `spawn mortarman` odsuń się na co najmniej 13 m przed postojem.
+3. Na poziomie normalnym po `kill all` wpisz `spawn heavyGunner`, `spawn shotgunner`, `spawn warden`, `hit 46`. Wsparcie ginie, ciężki strzelec reaguje odwrotem, agresywny przyspiesza. Osobno po `kill all` sprawdź `spawn pistolero`, `spawn helixMedic`, `hit 22`. Powtórz bez Sanitariusza.
 
 ## Snajper i Dron — F2-13
 
@@ -937,8 +1016,9 @@ Boss runu na mapie `boss1` („Wnętrze symulacji”). Test: `?scene=room-test&r
 Dane: `src/data/enemies/paragon.json` — 1600 HP, rig Egzekutora w skali 1,5,
 `counterOnReflect` jak u Dyrektora Orbis. Wygląd (`src/render/paragonView.ts`, strojenie
 `render.paragon`): ciemne szkło z czerwoną krawędzią Fresnela, siatką konstrukcyjną i pasem
-skanu, aureola i 14 orbitujących odłamków. Przy zapowiedzi odłamki przyspieszają i zbliżają
-się do ciała. Trafienie wywołuje glitch, czyli wycięte poziome plastry ciała.
+skanu, aureola i 14 orbitujących odłamków. Aureola idzie za głową, a odłamki za biodrami
+(`haloAboveHeadM`, `haloFollowRate`, `shardFollowRate`), także w wyskoku do uderzenia. Przy
+zapowiedzi odłamki przyspieszają i zbliżają się do ciała. Trafienie wywołuje glitch, czyli wycięte poziome plastry ciała.
 
 | Faza | Początkowe HP | Co zapowiada Wzorzec                                          | Odpowiedź gracza                                |
 | ---- | ------------- | ------------------------------------------------------------- | ----------------------------------------------- |
@@ -1100,7 +1180,7 @@ Chimera występuje w puli sektora Kurogane i w czwartej fali areny. W scenie `?s
 
 ## Dr Agata Lind
 
-Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3150 HP.
+Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska aparatury. Komendy `boss phase 1|2|3`, `boss pattern push|barrier|grab|summon` oraz `boss ttk` pozwalają sprawdzić przebieg walki. Fazy zaczynają się na 100%, 65% i 30% z 3400 HP.
 
 | Wzorzec      | Działanie i kontra                                                                                                                                                                                                                                                                                                                                       |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -8,7 +8,7 @@ Raport generuje `npm run balance:economy`. Wszystkie czasy oznaczają godziny ak
 | ----------- | ---------: | ----------: | ----: | -----------------: | ----: | ----: |
 | Strzelec    |       0,13 |        2,40 |  4,82 |               5,20 |  8,50 | 40,15 |
 | Kolekcjoner |       0,13 |        4,12 | 14,18 |              15,58 |  6,66 | 39,09 |
-| Ostrze/Moc  |      25,58 |       28,68 | 33,73 |              34,52 | 12,06 | 38,01 |
+| Ostrze/Moc  |      25,58 |       28,68 | 34,08 |              34,87 | 12,06 | 38,36 |
 
 Katalog obejmuje 124 pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
 
@@ -22,7 +22,7 @@ Dochód brutto na godzinę obejmuje cały horyzont. Wydatki i zapas przy 100% po
 | ----------- | ----: | -----: | ---------: | --------------: | -------: |
 | Strzelec    | 41,63 | 670,59 |      26977 |             102 |      183 |
 | Kolekcjoner | 41,63 | 659,78 |      25867 |              36 |      180 |
-| Ostrze/Moc  | 41,63 | 651,14 |      24897 |              11 |      176 |
+| Ostrze/Moc  | 41,63 | 650,06 |      24897 |             208 |      177 |
 
 Po 100% saldo rośnie bez kolejnych zakupów w tym katalogu. Inne wydatki, np. na sojuszników, są poza modelem.
 
@@ -40,8 +40,8 @@ Komórki podają NOX i liczbę posiadanych pozycji po ostatniej sesji zakończon
 | 15      |  211 (82) |     46 (84) |    60 (66) |
 | 20      |  138 (94) |    263 (96) |   207 (72) |
 | 25      | 157 (104) |    37 (106) |   416 (77) |
-| 30      |  28 (112) |   368 (113) |    73 (99) |
-| Koniec  | 939 (124) |  1599 (124) | 2209 (124) |
+| 30      |  28 (112) |   368 (113) |    28 (99) |
+| Koniec  | 939 (124) |  1599 (124) | 2164 (124) |
 
 ### Udział źródeł dochodu
 
@@ -49,10 +49,10 @@ Każda komórka podaje kwotę i udział w przychodzie NOX. Nagrody za pierwsze p
 
 | Źródło          |       Strzelec |    Kolekcjoner |     Ostrze/Moc |
 | --------------- | -------------: | -------------: | -------------: |
-| Runy            | 14401 (51,59%) | 14401 (52,43%) | 14401 (53,13%) |
-| Misje fabularne |  4005 (14,35%) |  4005 (14,58%) |  4005 (14,78%) |
+| Runy            | 14401 (51,59%) | 14401 (52,43%) | 14401 (53,22%) |
+| Misje fabularne |  4005 (14,35%) |  4005 (14,58%) |  4005 (14,80%) |
 | Misje poboczne  |    215 (0,77%) |    215 (0,78%) |    215 (0,79%) |
-| 1 z 3           |  8640 (30,95%) |  8190 (29,82%) |  7830 (28,89%) |
+| 1 z 3           |  8640 (30,95%) |  8190 (29,82%) |  7785 (28,77%) |
 | Medale          |    140 (0,50%) |    140 (0,51%) |    140 (0,52%) |
 | Osiągnięcia     |    305 (1,09%) |    305 (1,11%) |    305 (1,13%) |
 | Tydzień         |     80 (0,29%) |     80 (0,29%) |     80 (0,30%) |
@@ -62,7 +62,7 @@ Każda komórka podaje kwotę i udział w przychodzie NOX. Nagrody za pierwsze p
 | ------------- | ---: | --: | ----: | --: | -------: |
 | Strzelec      |    4 | 119 |    13 |   0 |        7 |
 | Kolekcjoner   |    4 | 114 |    18 |   0 |        7 |
-| Ostrze/Moc    |    4 | 109 |    24 |   0 |        6 |
+| Ostrze/Moc    |    4 | 108 |    24 |   0 |        7 |
 
 ## Spelle i poziomy, 2026-12-24
 

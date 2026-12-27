@@ -76,6 +76,20 @@ Promienie taktyczne (`src/enemies/tactics.ts`, `clearWorld`) widzą tylko geomet
    Doskok gracza (`dash_used`) w stronę Strzelca lub Snajpera (iloczyn skalarny kierunku doskoku i wektora gracz→wróg ≥ `threatFacingDot`) w zasięgu `dashThreatRangeM` = 10 m, gdy ten jest w `aim`/`reposition`/`cooldown`,
    z szansą `dashDodgeChance` przerywa celowanie i odsuwa go w bok o `moveSpeed × evadeS` (`gunner.ts`, nasłuch `dash_used`; Wieżyczka wyłączona). Kolejność losowań: `chance(dashDodgeChance)`, `chance(0.5)` (strona), potem `chance(0.5)` strafe z wejścia w `reposition`.
 
+## Taktyka oddziału
+
+| Pole              | easy | normal | hard | nightmare |
+| ----------------- | ---- | ------ | ---- | --------- |
+| `campThresholdS`  | 14   | 9      | 7    | 5         |
+| `roleFlankChance` | 0,2  | 0,6    | 0,8  | 1         |
+| `moraleStrength`  | 0,75 | 1      | 0,8  | 0,6       |
+
+Próg wyrażono w sekundach. Szansa dotyczy całego rozdania ról, niezależnie od indywidualnego `flankChance`.
+Wypieranie pomija losowanie szansy. Siła morale mnoży czas wahania i odwrotu, bez wpływu na zapowiedzi.
+Na łatwym oddział wybiera obejście albo ogień zaporowy. Wypieranie obejmuje dojścia z dwóch stron i wspólną próbę rzutu.
+Fale 1 i 2 są chronione przed wypieraniem. Bez zdarzenia rozpoczęcia fali obowiązuje fala 1.
+Szczegóły opisuje [system wrogów](enemies.md#taktyka-oddziału).
+
 ## Symulacja poziomów
 
 `tests/unit/difficultySim.test.ts`, bez renderu, prawdziwy Rapier i `ProjectileSystem`, harness `tests/unit/difficultyHarness.ts`.

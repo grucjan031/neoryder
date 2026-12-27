@@ -337,6 +337,16 @@ describe('dron w niskim pokoju', () => {
       expect(enemy.current.position.y).toBeLessThan(ceiling);
     }
   });
+
+  it('punkt spawnu w ścianie po strop nie wynosi go na dach', () => {
+    const { manager, wall } = arena();
+    const ceiling = 2.9;
+    wall({ x: 0, y: ceiling + 0.15, z: 0 }, { x: 20, y: 0.15, z: 20 });
+    wall({ x: 1.7, y: ceiling / 2, z: 7 }, { x: 0.2, y: ceiling / 2, z: 4 });
+    const { position } = manager.spawn('drone', { x: 1.7, y: 0, z: 7 }).current;
+    expect(position.y).toBeLessThan(ceiling);
+    expect(position.y).toBeGreaterThan(0);
+  });
 });
 
 describe('dobieg', () => {

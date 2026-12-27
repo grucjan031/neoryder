@@ -1,5 +1,7 @@
 import { platformSkinM, supportingPlatform } from '../physics/platformMotion';
 import { steerVelocity } from './locomotion';
+import { motionSet } from './animation/motionSet';
+import { advanceGait, type GaitSnapshot } from './enemyAnimation';
 import {
   Capsule,
   ColliderDesc,
@@ -22,6 +24,8 @@ import {
 import type { EnemySnapshot } from './types';
 import {
   knockdownOffset,
+  knockdownClipFrame,
+  stunDuration,
   type KnockdownPose,
   type KnockdownTuning,
 } from './enemyKnockdown';
@@ -40,6 +44,7 @@ export class EnemyBody {
   private verticalSpeed = 0;
   private stepping = false;
   private knockdownHurtboxes = false;
+  private readonly restRadii: number[] = [];
   /** Collidery już usunięte: wróg zginął, być może w trakcie własnego kroku (parowanie, odbicie). */
   private gone = false;
 
@@ -111,6 +116,8 @@ export class EnemyBody {
         ).zone = zone;
       }
     }
+    for (const sensor of [this.head, this.torso, ...this.extra])
+      this.restRadii.push(sensor.radius());
     this.updatePose({
       position,
       yaw: 0,
@@ -123,16 +130,31 @@ export class EnemyBody {
   }
 
   updatePose(
-    snapshot: EnemySnapshot,
+    snapshot: GaitSnapshot,
     pose: KnockdownPose | null = null,
     restM = 0,
   ): void {
     if (this.gone || !this.definition || !this.extra.length) return;
+    if (motionSet(this.definition))
+      advanceGait(this.definition, snapshot, snapshot);
     const frame = sampleHitboxPose(this.definition, snapshot);
     if (!frame) return;
     const scale =
       this.definition.boss?.modelScale ?? this.definition.modelScale ?? 1;
     let yaw = snapshot.bodyYaw ?? snapshot.yaw;
+    const clipped =
+      snapshot.state === 'stunned' &&
+      snapshot.knockdown &&
+      motionSet(this.definition);
+    if (clipped && snapshot.knockdown) {
+      yaw = knockdownClipFrame(
+        snapshot.yaw,
+        snapshot.knockdown,
+        snapshot.stateTimeS,
+        stunDuration(this.definition, snapshot),
+      ).yaw;
+      pose = null;
+    }
     if (pose && snapshot.knockdown) {
       const delta =
         Math.atan2(-snapshot.knockdown.x, -snapshot.knockdown.z) - yaw;
@@ -143,7 +165,7 @@ export class EnemyBody {
         ? knockdownOffset(pose, this.geometry.centerY, restM)
         : null;
     const pitch =
-      knock || snapshot.attack || snapshot.controlled
+      clipped || knock || snapshot.attack || snapshot.controlled
         ? 0
         : defaults.enemies.gaitMotion.forwardLeanRad *
           Math.min(
@@ -161,8 +183,8 @@ export class EnemyBody {
         index,
         scale,
         yaw,
-        knock || snapshot.controlled ? 0 : (snapshot.lean ?? 0),
-        pitch,
+        clipped || knock || snapshot.controlled ? 0 : (snapshot.lean ?? 0),
+        index >= 30 && snapshot.gaitPhase !== undefined ? 0 : pitch,
       );
       if (knock && pose && snapshot.knockdown) {
         const { x, z, retreatM } = snapshot.knockdown;
@@ -187,7 +209,17 @@ export class EnemyBody {
       const a = point(i * 6),
         b = point(i * 6 + 3);
       let y = (a.y + b.y) / 2;
-      if (knock)
+      if (clipped) {
+        // W leżeniu promień kapsuły nie może wypchnąć jej osi poza kości.
+        const clearance = Math.min(a.y, b.y) + this.geometry.height / 2;
+        collider.setRadius(
+          Math.min(
+            this.restRadii[i]!,
+            Math.max(this.geometry.controllerOffset, clearance),
+          ),
+        );
+      }
+      if (knock || clipped)
         y = Math.max(
           y,
           collider.radius() +
@@ -223,6 +255,13 @@ export class EnemyBody {
     const g = this.geometry;
     const centerY = g.height / 2;
     const dir = snapshot.knockdown;
+    if (dir && this.definition && motionSet(this.definition)) {
+      if (!('startYaw' in dir))
+        Object.assign(dir, { startYaw: snapshot.bodyYaw ?? snapshot.yaw });
+      this.knockdownHurtboxes = true;
+      this.updatePose(snapshot);
+      return;
+    }
     if (!pose || !dir) {
       this.resetHurtboxes();
       this.updatePose(snapshot);
@@ -281,6 +320,9 @@ export class EnemyBody {
 
   resetHurtboxes(): void {
     if (this.gone || !this.knockdownHurtboxes) return;
+    [this.head, this.torso, ...this.extra].forEach((sensor, i) =>
+      sensor.setRadius(this.restRadii[i]!),
+    );
     const g = this.geometry;
     this.torso.setHalfHeight(g.halfHeight);
     this.torso.setRotationWrtParent({ x: 0, y: 0, z: 0, w: 1 });

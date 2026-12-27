@@ -1,4 +1,5 @@
 import { createServer } from 'vite';
+import { format } from 'prettier';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { AnimationMixer, Box3, Vector3, LoopOnce } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -20,6 +21,8 @@ try {
   await mkdir(output, { recursive: true });
   const zones = ['head', 'chest', 'pelvis', 'armL', 'armR', 'legL', 'legR'];
   const excluded = new Set([
+    'enemy_animations.glb',
+    'enemy_motions.glb',
     'enemy_projectile.glb',
     'enemy_drone.glb',
     'enemy_hacker.glb',
@@ -31,13 +34,19 @@ try {
     'enemy_goliat.glb',
   ]);
   // `node tools/hitboxes/bake.mjs 0/4` liczy co czwarty model: cztery procesy naraz skracają wypiek.
-  const [shard, shards] = (process.argv[2] ?? '0/1').split('/').map(Number);
+  const motionsOnly = process.argv[2] === '--motions-only';
+  const [shard, shards] = (motionsOnly ? '0/1' : (process.argv[2] ?? '0/1'))
+    .split('/')
+    .map(Number);
   const round = (v) => Math.round(v * 10000) / 10000;
-  const files = (await readdir(root))
-    .filter(
-      (f) => f.startsWith('enemy_') && f.endsWith('.glb') && !excluded.has(f),
-    )
-    .filter((_, i) => i % shards === shard);
+  const files = motionsOnly
+    ? []
+    : (await readdir(root))
+        .filter(
+          (f) =>
+            f.startsWith('enemy_') && f.endsWith('.glb') && !excluded.has(f),
+        )
+        .filter((_, i) => i % shards === shard);
   const load = async (file) => {
     const b = await readFile(root + '/' + file);
     return new GLTFLoader().parseAsync(
@@ -78,9 +87,15 @@ try {
     const bounds = skinnedTo(scene, bone, new Box3());
     return bone.worldToLocal(bounds.getCenter(new Vector3()));
   })();
+  if (shard === 0) files.push('enemy_motions.glb');
   for (const file of files) {
-    const { scene, animations } = await load(file);
-    const joints = kipJoints(scene);
+    const shared = file === 'enemy_motions.glb';
+    const source = await load(file);
+    const { animations } = source;
+    const scene = shared
+      ? (await load('enemy_trooper.glb')).scene
+      : source.scene;
+    const joints = shared ? [] : kipJoints(scene);
     const mixer = new AnimationMixer(scene);
     const find = (...names) =>
       names.map((name) => scene.getObjectByName(name)).find(Boolean);
@@ -158,9 +173,10 @@ try {
       }
       clips.Knockdown = { duration, frames };
     }
+    const data = JSON.stringify({ zones, hz: 30, clips });
     await writeFile(
       output + '/' + file.replace('.glb', '.json'),
-      JSON.stringify({ zones, hz: 30, clips }) + '\n',
+      shared ? await format(data, { parser: 'json' }) : data + '\n',
     );
     console.log(file, Object.keys(clips).length);
   }
