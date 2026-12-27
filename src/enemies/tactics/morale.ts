@@ -82,9 +82,13 @@ export class Morale {
           break;
         case 'disciplined':
           if (!broken) break;
-          if (d.kind === 'gunner')
+          if (d.kind === 'gunner') {
+            // Kto ma już osłonę, zostaje w niej.
+            if (o.regroupRestS > 0 || this.deps.cover?.reservations.holds(e.id))
+              break;
+            o.regroupRestS = t.regroupRestS;
             this.retreat(o, group, t.regroupS * this.strength, false);
-          else if (d.kind === 'assaulter')
+          } else if (d.kind === 'assaulter')
             o.moraleS = t.hesitateS * this.strength;
           break;
       }
@@ -95,6 +99,7 @@ export class Morale {
     const e = o.enemy,
       t = this.t.tactics;
     o.moraleS = Math.max(0, o.moraleS - dt);
+    o.regroupRestS = Math.max(0, o.regroupRestS - dt);
     if (o.moraleS <= 1e-6) {
       if (o.rushing) e.stats?.removeBySource(this.speed.source);
       o.rushing = false;
