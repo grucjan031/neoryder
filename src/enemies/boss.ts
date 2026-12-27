@@ -325,7 +325,7 @@ export class Boss implements Enemy {
                 ? this.data.echo
                   ? ctx.tuning.enemies.twin.echoVanishS
                   : ctx.tuning.enemies.kane.vanishS
-                : deathDuration(tags, ctx.tuning.enemies),
+                : deathDuration(tags, ctx.tuning.enemies, this.definition),
           };
           if (this.lines) this.say(this.lines.death, true);
           this.transition('dead');

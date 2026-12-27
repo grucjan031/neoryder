@@ -118,6 +118,8 @@ stopy kolejno dochodzą do rozstawu spoczynkowego. Obrót w miejscu powyżej
 
 Po warstwach widok nakłada `CoverPose`, stawy powalenia i reakcję na trafienie,
 przelicza macierze, położenie tarczy i prześwity, po czym odświeża szkielet.
+Prześwit tarczy liczy się w komórkach 12 × 6, więc wygięta tarcza (Pancernik) zostaje przy dłoni,
+a odsuwa ją tylko ten fragment, który część ciała faktycznie zasłania.
 Hitboxy wciąż korzystają z wcześniejszego wypieku i kierunku `bodyYaw`.
 Test `animationLayers.test.ts` mierzy różnicę między środkami kapsuł a pozą widoku.
 
@@ -1137,7 +1139,8 @@ wrogów od gracza. `knock 90` kieruje odrzut wzdłuż osi +X świata.
 
 Dodatnie, nieśmiertelne obrażenia wyzwalają krótkie wychylenie tułowia lub drona.
 `headshot` dodaje wychylenie głowy. Widok nakłada pozę po animacji i wygasza ją
-po `enemyFlinchDurationS`. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
+po `enemyFlinchDurationS`. Po serii trafień (`enemyMotions.slump`) sylwetka garbi się dopiero po ostatnim
+odrzucie i prostuje się powoli; atak lub celowanie prostuje ją szybciej. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
 działa osobno przez `damage_dealt.knockback`.
 
 W `?scene=ai-test&debug=1` użyj `hit 10` dla flincha, `slam` dla podrzutu
@@ -1206,7 +1209,9 @@ W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate
 
 ## Poza a trafienie
 
-Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
+Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. U wrogów ze wspólnymi klipami (`enemy_motions`) wychylenia nie dodaje, bo mają je klipy. Tułów i głowę niesie wtedy ta sama miednica co w widoku: obniża się w podporze i wyprzedza stopy w biegu (`walkingLegs`). Egzekutor, Kolos i szef ochrony mają szkielet powiększony w samym modelu (1,2×), o czym `modelScale` nie wie. `rigSize` odczytuje to z wypieku i powiększa wspólne klipy, więc strefa głowy leży na hełmie. Pilnuje tego `animRun.test.ts` („strefy trafień leżą na modelu”). Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.
+
+Kapsuła klatki jest szersza od szyi i zachodzi na głowę, więc strzał w hełm wchodzi najpierw w klatkę. Rozstrzyga to `struckHurtbox`: gdy głowa tego samego wroga leży na linii strzału nie dalej niż promień klatki za punktem wejścia, a strzał mija jej środek o najwyżej `tuning.damage.headThroughChest` promienia (0,7), trafienie liczy się jako głowa. Muśnięcie szyi zostaje klatką, więc odbity pocisk Zwrotu nadawcy, celujący w tors, nie zamienia się w strzał w głowę. `EnemyBody` wskazuje głowę w `Hurtbox.headHandle` tylko u wrogów ze szkieletem. Tarcza, kończyny i strzał od dołu przez cały tułów działają bez zmian. Pilnuje tego `headshotZone.test.ts`.
 
 ### Warianty danych (B-Z10)
 

@@ -57,7 +57,12 @@ import type {
 } from '../core/endlessSave';
 import type { RunRewards, MetaState } from '../core/metaTypes';
 import { Stats, type StatModifier } from '../core/stats';
-import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
+import {
+  DamageSystem,
+  Health,
+  Hurtboxes,
+  struckHurtbox,
+} from '../combat/damage';
 import { withBladeOverride } from '../combat/melee/bladeSchema';
 import type { HitShape } from '../combat/melee/bladeSchema';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
@@ -1409,8 +1414,9 @@ export class Arena implements Scene {
   }
 
   private castBeam(origin: Vec3, dir: Vec3, rangeM: number) {
+    const ray = new this.rapier.Ray(origin, dir);
     const hit = this.world.castRayAndGetNormal(
-      new this.rapier.Ray(origin, dir),
+      ray,
       rangeM,
       true,
       undefined,
@@ -1429,7 +1435,7 @@ export class Arena implements Scene {
       },
     );
     const distance = hit?.timeOfImpact ?? rangeM;
-    const box = hit ? this.hurtboxes.get(hit.collider.handle) : undefined;
+    const box = hit && struckHurtbox(this.world, this.hurtboxes, ray, hit);
     return {
       target: box?.entity ?? null,
       ...(box?.headshot ? { headshot: true } : {}),

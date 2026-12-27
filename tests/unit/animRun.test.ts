@@ -7,6 +7,8 @@ import {
   CylinderGeometry,
   Mesh,
   MeshBasicMaterial,
+  type Object3D,
+  SkinnedMesh,
 } from 'three';
 import {
   MotionSample,
@@ -29,6 +31,7 @@ import { tuning } from '../../src/core/tuning';
 import * as save from '../../src/core/save';
 import { enemyDefinitions } from '../../src/enemies/registry';
 import { advanceGait } from '../../src/enemies/enemyAnimation';
+import { hitboxPoint, sampleHitboxPose } from '../../src/enemies/hitboxRig';
 import { createEnemyView, prepareEnemyView } from '../../src/enemies/views';
 import {
   animationTrack,
@@ -213,12 +216,15 @@ it.each(['gunner', 'assaulter'])('A9 %s zachowuje reakcje A8', async (id) => {
     [0, 0, 0],
   ];
   for (const ref of [chest, leg, burst]) {
-    const rows = await reactionRows(
-      id,
-      ref === burst ? 6 : 1,
-      false,
-      0.18,
-      ref === leg ? 'hit-leg-l' : 'idle',
+    // Wzorzec opisuje same sprężyny; zgarbienie po serii ma osobny test niżej.
+    const rows = await withoutSlump(() =>
+      reactionRows(
+        id,
+        ref === burst ? 6 : 1,
+        false,
+        0.18,
+        ref === leg ? 'hit-leg-l' : 'idle',
+      ),
     );
     const error = Math.max(
       ...ref.flatMap((expected, i) => {
@@ -232,6 +238,118 @@ it.each(['gunner', 'assaulter'])('A9 %s zachowuje reakcje A8', async (id) => {
     expect(error).toBeLessThanOrEqual(1);
   }
 });
+async function withoutSlump<T>(run: () => Promise<T>) {
+  const { slump } = tuning.enemies.enemyMotions;
+  const saved = { ...slump };
+  Object.assign(slump, { torsoDeg: 0, headDeg: 0, armDeg: 0, dropM: 0 });
+  try {
+    return await run();
+  } finally {
+    Object.assign(slump, saved);
+  }
+}
+it.each([
+  ['assaulter', 1],
+  ['securityChief', tuning.enemies.enemyMotions.bossFlinch],
+] as const)('%s garbi się dopiero po serii trafień', async (id, weight) => {
+  const { slump, flinchSettleS } = tuning.enemies.enemyMotions;
+  const side = id === 'assaulter' ? 0.18 : -0.18;
+  const burst = await reactionRows(id, 6, false, side);
+  const plain = await withoutSlump(() => reactionRows(id, 6, false, side));
+  const single = await reactionRows(id, 1, false, side);
+  const last = 60;
+  // Odrzuty w serii zostają bez zmian.
+  for (let i = 0; i < last + Math.floor(slump.delayS * 120) - 1; i++)
+    expect(burst[i]!.torso).toBeCloseTo(plain[i]!.torso, 5);
+  // Po ustaniu sprężyn sylwetka nadal jest pochylona do przodu, po czym wraca.
+  const settled = last + Math.ceil(flinchSettleS * 120);
+  const after = burst[settled]!;
+  expect(plain[settled]!.torso).toBeLessThan(0.1);
+  expect(after.torso).toBeGreaterThan(slump.torsoDeg * weight * 0.6);
+  expect(after.torso).toBeLessThanOrEqual(slump.torsoDeg * weight + 0.1);
+  expect(after.pitch).toBeLessThan(0);
+  expect(burst.at(-1)!.torso).toBeLessThan(after.torso);
+  // Pojedyncze trafienie nie zgina.
+  expect(single[48]!.torso).toBeLessThan(0.1);
+});
+it('celowanie prostuje zgarbionego płynnie, a obciążenie z serii nie zostaje', async () => {
+  const { slump, flinchSettleS } = tuning.enemies.enemyMotions;
+  const a = await take('gunner', 'idle');
+  const b = await take('gunner', 'idle');
+  const hit = () =>
+    a.bus.emit('damage_dealt', {
+      source: null,
+      target: 1,
+      amount: 25,
+      knockback: 0,
+      killed: false,
+      tags: ['#gun'],
+      point: { x: 0.18, y: a.def.body!.centerY, z: 0 },
+      dir: { x: 0, y: 0, z: -1 },
+      headshot: false,
+    });
+  const lean = () =>
+    a
+      .bone('spine003')
+      .getWorldQuaternion(new Quaternion())
+      .angleTo(b.bone('spine003').getWorldQuaternion(new Quaternion())) / rad;
+  try {
+    const step = () => {
+      for (const v of [a, b]) {
+        v.track.enemy.current.stateTimeS += 1 / 120;
+        v.draw(1 / 120);
+      }
+      return lean();
+    };
+    for (let i = 0; i < 72; i++) {
+      if (i % 12 === 0) hit();
+      step();
+    }
+    let before = 0;
+    for (let i = 0; i < Math.ceil(flinchSettleS * 120); i++) before = step();
+    expect(before).toBeGreaterThan(5);
+    for (const v of [a, b])
+      Object.assign(v.track.enemy.current, { state: 'aim', stateTimeS: 0 });
+    let jump = 0;
+    for (let i = 0; i < Math.ceil(slump.breakS * 120) + 1; i++) {
+      const now = step();
+      jump = Math.max(jump, Math.abs(now - before));
+      before = now;
+    }
+    expect(jump).toBeLessThan((slump.torsoDeg / (slump.breakS * 120)) * 2);
+    expect(before).toBeLessThan(0.1);
+  } finally {
+    a.view.dispose();
+    b.view.dispose();
+  }
+});
+it.each(['shielder', 'carapace'])(
+  '%s unosi pałkę nad hełm i uderza obok tarczy',
+  async (id) => {
+    const a = await take(id, 'melee-2');
+    const tip = () => a.find('baton_tip').getWorldPosition(new Vector3());
+    let raised = -Infinity;
+    let covered = 0;
+    try {
+      a.track.advance(a.track.length, () => {
+        a.draw();
+        const { state, stateTimeS } = a.track.enemy.current;
+        if (state === 'telegraph' && stateTimeS > a.def.telegraphS! * 0.6)
+          raised = Math.max(raised, tip().y - a.pos('head').y);
+        // Po trafieniu czubek jest przed tarczą albo z jej boku, a nie za nią.
+        if (state !== 'recovery' || stateTimeS > 0.15) return;
+        const p = a.find('shield').worldToLocal(tip());
+        const { x, y, z } = a.def.animation!.shieldSizeM!;
+        if (Math.abs(p.x) < x / 3 && Math.abs(p.y) < y / 2 && p.z < z / 2)
+          covered++;
+      });
+      expect(raised).toBeGreaterThan(0.6);
+      expect(covered).toBe(0);
+    } finally {
+      a.view.dispose();
+    }
+  },
+);
 function range(value: number, min: number, max: number) {
   expect(value).toBeGreaterThanOrEqual(min);
   expect(value).toBeLessThanOrEqual(max);
@@ -525,6 +643,109 @@ it.each(['gunner', 'assaulter'])(
     }
   },
 );
+it.each(['executor', 'colossus', 'tunnelRat', 'securityChief', 'paragon'])(
+  '%s: miednica nie skacze przy oderwaniu i lądowaniu stopy',
+  async (id) => {
+    for (const name of ['run-f', 'run-b', 'run-l', 'walk-diag', 'walk-l']) {
+      const { track, draw, view, pos, bone } = await take(id, name);
+      const scale = bone('hips').getWorldScale(new Vector3()).y;
+      let last: number | undefined;
+      let worst = 0;
+      let at = 0;
+      track.advance(track.length, () => {
+        draw();
+        const y = pos('hips').y / scale;
+        if (
+          track.frame > 30 &&
+          last !== undefined &&
+          Math.abs(y - last) > worst
+        ) {
+          worst = Math.abs(y - last);
+          at = track.frame;
+        }
+        last = y;
+      });
+      view.dispose();
+      expect.soft(worst, `${name}, klatka ${at}`).toBeLessThan(0.065);
+    }
+  },
+);
+
+it.each([
+  'assaulter',
+  'gunner',
+  'executor',
+  'colossus',
+  'tunnelRat',
+  'securityChief',
+  'paragon',
+  'orbisDirector',
+])(
+  '%s: strefy trafień leżą na modelu w staniu, chodzie i biegu',
+  async (id) => {
+    for (const name of ['idle', 'walk-f', 'run-f']) {
+      const { track, draw, view, bone, pos, def } = await take(id, name);
+      const size = bone('hips').getWorldScale(new Vector3()).y;
+      const scale = def.boss?.modelScale ?? def.modelScale ?? 1;
+      const worst = { głowa: 0, klatka: 0, miednica: 0, stopa: 0 };
+      track.advance(track.length, () => {
+        draw();
+        if (track.frame < 40) return;
+        const b = track.enemy.current;
+        const frame = sampleHitboxPose(def, b)!;
+        const check = (zone: keyof typeof worst, i: number, at: Vector3) => {
+          const p = hitboxPoint(frame, i, scale, b.bodyYaw ?? b.yaw, 0);
+          at.sub(view.root.position);
+          worst[zone] = Math.max(
+            worst[zone],
+            Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z) / size,
+          );
+        };
+        check(
+          'głowa',
+          0,
+          new Vector3(0, 0.11, 0).applyMatrix4(bone('head').matrixWorld),
+        );
+        check('klatka', 6, pos('spine003'));
+        check('miednica', 12, pos('hips'));
+        check('stopa', 33, pos('footL'));
+      });
+      view.dispose();
+      expect.soft(worst.głowa, name + ' głowa').toBeLessThan(0.16);
+      expect.soft(worst.klatka, name + ' klatka').toBeLessThan(0.08);
+      expect.soft(worst.miednica, name + ' miednica').toBeLessThan(0.02);
+      expect.soft(worst.stopa, name + ' stopa').toBeLessThan(0.03);
+    }
+  },
+);
+
+it.each(['paragon', 'securityChief', 'orbisDirector', 'warden', 'lind'])(
+  '%s: ruszanie, zatrzymanie i obrót w miejscu bez przeskoku',
+  async (id) => {
+    for (const name of ['start-stop', 'turn-90']) {
+      const { track, draw, view, pos, bone } = await take(id, name);
+      const size = bone('hips').getWorldScale(new Vector3()).y;
+      const last = new Map<string, Vector3>();
+      const worst: Record<string, number> = { hips: 0, head: 0, foot: 0 };
+      track.advance(track.length, () => {
+        draw();
+        for (const part of ['hips', 'head', 'footL', 'footR']) {
+          const at = pos(part);
+          const before = last.get(part);
+          const key = part.slice(0, 4);
+          if (before && track.frame > 5)
+            worst[key] = Math.max(worst[key]!, at.distanceTo(before) / size);
+          last.set(part, at);
+        }
+      });
+      view.dispose();
+      expect.soft(worst.hips, name + ' biodra').toBeLessThan(0.05);
+      expect.soft(worst.head, name + ' głowa').toBeLessThan(0.05);
+      expect.soft(worst.foot, name + ' stopa').toBeLessThan(0.12);
+    }
+  },
+);
+
 it('A7 styczne podporu i ciągłość fazy od chodu do biegu', () => {
   const def = enemyDefinitions.get('gunner')!;
   const m = new Motion();
@@ -801,8 +1022,8 @@ it.each(['assaulter', 'gunner', 'crusher'])(
   },
 );
 it.each([
-  ['shielder', 0.28],
-  ['carapace', 0.35],
+  ['shielder', 0.18],
+  ['carapace', 0.18],
 ] as const)(
   '%s trzyma tarczę przy dłoni przez całe combo',
   async (id, limit) => {
@@ -863,6 +1084,75 @@ it.each([
   if (heavy) expect(back).toBeGreaterThan(catchStep.reachM * 0.5);
   else expect(travel[1]).toBeLessThan(0.01);
 });
+// Snajper i Sieciarz celują z policzkiem na kolbie, stąd niższy próg.
+it.each([
+  ['rocketeer', 0.1],
+  ['grenadier', 0.1],
+  ['mortarman', 0.1],
+  ['netter', 0.05],
+  ['sniper', 0.05],
+] as const)(
+  '%s nie wbija broni w twarz przy odrzucie i ładowaniu',
+  async (id, limit) => {
+    const def = { ...enemyDefinitions.get(id)! };
+    await prepareEnemyView(def);
+    const bus = new EventBus();
+    const track = animationTrack(def, 'aim-fire-reload', bus);
+    const view = createEnemyView(track.enemy, true, bus);
+    await Promise.resolve();
+    const head = view.root.getObjectByName('DEF-head')!;
+    const skin = view.root.getObjectByName('armored_body')!;
+    const weapon = view.root.getObjectByName('rifle')!;
+    const points = (root: Object3D) => {
+      const found: { mesh: Mesh; local: Vector3[] }[] = [];
+      root.traverse((node) => {
+        if (!(node instanceof Mesh) || node instanceof SkinnedMesh) return;
+        const position = node.geometry.getAttribute('position');
+        const local = Array.from({ length: position.count }, (_, i) =>
+          new Vector3().fromBufferAttribute(position, i),
+        );
+        found.push({ mesh: node, local });
+      });
+      return found;
+    };
+    const helmet = points(head);
+    const gun = points(weapon);
+    const center = new Vector3();
+    const p = new Vector3();
+    let closest = Infinity;
+    let at = 0;
+    track.advance(track.length, () => {
+      view.render(1, SIM_DT);
+      Reflect.apply(skin.onBeforeRender, skin, []);
+      view.root.updateMatrixWorld(true);
+      const { state } = track.enemy.current;
+      if (track.frame % 3 || (state !== 'burst' && state !== 'cooldown'))
+        return;
+      let count = 0;
+      center.setScalar(0);
+      for (const { mesh, local } of helmet)
+        for (const v of local) {
+          center.add(p.copy(v).applyMatrix4(mesh.matrixWorld));
+          count++;
+        }
+      center.divideScalar(count);
+      for (const { mesh, local } of gun)
+        for (const v of local) {
+          const gap = p
+            .copy(v)
+            .applyMatrix4(mesh.matrixWorld)
+            .distanceTo(center);
+          if (gap < closest) {
+            closest = gap;
+            at = track.frame * SIM_DT;
+          }
+        }
+    });
+    view.dispose();
+    expect(closest, `${id} ${at.toFixed(2)} s`).toBeGreaterThan(limit);
+  },
+);
+
 it('A7 Rakietnik kończy odrzut i przeładowuje w oknie odnowienia', async () => {
   const { track, draw, view, def } = await take('rocketeer', 'aim-fire-reload');
   const sample = new MotionSample(),

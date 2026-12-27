@@ -2151,7 +2151,16 @@ export const tuning = {
     scatterRestitution: 0.2,
     scatterTouchSpeedMult: 0.5,
   },
-  damage: { limbMultiplier: 0.8, playerInvulnMs: 250, respawnS: 1.5 },
+  damage: {
+    limbMultiplier: 0.8,
+    /**
+     * Strzał wchodzący przez klatkę liczy się jako głowa, gdy mija jej środek o najwyżej ten ułamek promienia:
+     * 1 zalicza też muśnięcie szyi, 0 wyłącza trafienia w głowę przez klatkę.
+     */
+    headThroughChest: 0.7,
+    playerInvulnMs: 250,
+    respawnS: 1.5,
+  },
   hazards: {
     flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,
@@ -2789,6 +2798,23 @@ export const tuning = {
         /** Półkrok w tył po strzale z ciężkiej broni. */
         recoilScale: 0.6,
       },
+      /** Zgarbienie po serii: od jakiego obciążenia narasta (względem `enemyFlinchReferenceDamage`), kiedy rusza po ostatnim trafieniu, jak długo trzyma i wraca. */
+      slump: {
+        fromLoad: 1.6,
+        fullLoad: 4,
+        delayS: 0.1,
+        inS: 0.22,
+        holdS: 0.16,
+        outS: 0.55,
+        /** Atak albo celowanie prostuje sylwetkę szybciej, ale bez skoku. */
+        breakS: 0.12,
+        torsoDeg: 17,
+        headDeg: 14,
+        armDeg: 12,
+        /** Część pochylenia, którą ręce z karabinem oddają, żeby lufa nie wchodziła w nogi. */
+        gunHold: 0.9,
+        dropM: 0.055,
+      },
       reducedFlinch: 0.45,
       torsoLimitDeg: 38,
       headLimitDeg: 38,
@@ -2847,6 +2873,14 @@ export const tuning = {
       runMinArcM: 0.38,
       runLeanM: 0.014,
       runHeelDeg: 44,
+      /** Przy długim kroku pięta odrywa się przed palcami, zamiast ściągać miednicę w dół. */
+      runHeelOffDeg: 58,
+      /** Część uniesienia kostki oddana obrotem stopy; reszta odrywa palce, żeby podeszwa nie weszła w ziemię. */
+      runHeelOffShare: 0.5,
+      /** Ile brakującego zasięgu przy lądowaniu bierze miednica, a ile późniejszy kontakt stopy. */
+      runLandingPull: 0.35,
+      /** Od tej części przeniesienia nogi miednica opada do lądowania. */
+      runDescentFrom: 0.7,
       runLiftPower: 7,
       runRecovery: 0.37,
       runSideArc: 0.94,
@@ -2920,6 +2954,8 @@ export const tuning = {
     corpseS: 0.5,
     deathCollapseS: 0.34,
     deathCollapseClipS: 0.52,
+    /** Boss klęka, zastyga i pada; mieści się w `vfx.bossDeathFxS`. */
+    bossDeathClipS: 1.6,
     deathCollapseTiltDeg: 65,
     deathCollapseSlideM: 0.45,
     deathCollapseDroneDropM: 0.35,

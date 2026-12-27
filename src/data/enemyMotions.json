@@ -351,6 +351,14 @@
     "durationS": 0.56,
     "loop": false
   },
+  "Death_Boss": {
+    "durationS": 1.6,
+    "loop": false
+  },
+  "Rifle_Death_Boss": {
+    "durationS": 1.6,
+    "loop": false
+  },
   "Boss_Ready_Loop": {
     "durationS": 3.2,
     "loop": true

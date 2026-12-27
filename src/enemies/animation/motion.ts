@@ -1,4 +1,4 @@
-import { Vector3 } from 'three';
+import { Vector3, type Object3D } from 'three';
 import { tuning } from '../../core/tuning';
 import type { EnemyDefinition } from '../enemySchema';
 import { footPhase, stepStride } from '../enemyAnimation';
@@ -7,6 +7,7 @@ export {
   stepStride,
   footTravel,
   footSwing,
+  runSupport,
   swingHeight,
 } from '../enemyAnimation';
 import { angleDelta } from '../locomotion';
@@ -14,6 +15,11 @@ import type { GaitSnapshot } from '../enemyAnimation';
 import type { BodyLayers } from './bodyLayers';
 
 export const rad = Math.PI / 180;
+const mannequinScale = 1.00641867;
+/** Skala postaci względem manekina naturalnej wielkości. Obejmuje `modelScale` i szkielety
+ * powiększone w samym modelu (Egzekutor, Kolos, szef ochrony), o których dane wroga nie wiedzą. */
+export const bodyScale = (hips: Object3D) =>
+  hips.getWorldScale(error).y / mannequinScale;
 export const clamp = (x: number, limit: number) =>
   Math.max(-limit, Math.min(limit, x));
 export const smooth = (x: number) => x * x * (3 - 2 * x);

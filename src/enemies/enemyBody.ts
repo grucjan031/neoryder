@@ -116,6 +116,8 @@ export class EnemyBody {
         ).zone = zone;
       }
     }
+    const chest = deps.hurtboxes.get(torso.handle);
+    if (chest && this.extra.length) chest.headHandle = head.handle;
     for (const sensor of [this.head, this.torso, ...this.extra])
       this.restRadii.push(sensor.radius());
     this.updatePose({
@@ -164,8 +166,10 @@ export class EnemyBody {
       pose && snapshot.knockdown
         ? knockdownOffset(pose, this.geometry.centerY, restM)
         : null;
+    // Wrogowie z klipami mają pochylenie w samych klipach i w ruchu miednicy.
+    const upright = !!motionSet(this.definition);
     const pitch =
-      clipped || knock || snapshot.attack || snapshot.controlled
+      upright || clipped || knock || snapshot.attack || snapshot.controlled
         ? 0
         : defaults.enemies.gaitMotion.forwardLeanRad *
           Math.min(
@@ -183,8 +187,10 @@ export class EnemyBody {
         index,
         scale,
         yaw,
-        clipped || knock || snapshot.controlled ? 0 : (snapshot.lean ?? 0),
-        index >= 30 && snapshot.gaitPhase !== undefined ? 0 : pitch,
+        upright || clipped || knock || snapshot.controlled
+          ? 0
+          : (snapshot.lean ?? 0),
+        pitch,
       );
       if (knock && pose && snapshot.knockdown) {
         const { x, z, retreatM } = snapshot.knockdown;
