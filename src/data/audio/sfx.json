@@ -2516,18 +2516,7 @@
             "attackS": 0.002
           }
         ]
-      ],
-      "scope": "mission",
-      "samples": [
-        "telegraphGrenade_1.mp3",
-        "telegraphGrenade_2.mp3",
-        "telegraphGrenade_3.mp3"
-      ],
-      "sampleGains": {
-        "telegraphGrenade_1.mp3": 1.053,
-        "telegraphGrenade_2.mp3": 0.983,
-        "telegraphGrenade_3.mp3": 1.116
-      }
+      ]
     },
     "telegraphMortar": {
       "volume": 0.55,
@@ -3134,13 +3123,7 @@
             }
           }
         ]
-      ],
-      "scope": "mission",
-      "samples": ["telegraphPush_1.mp3", "telegraphPush_2.mp3"],
-      "sampleGains": {
-        "telegraphPush_1.mp3": 2.436,
-        "telegraphPush_2.mp3": 2.414
-      }
+      ]
     },
     "telegraphBarrier": {
       "volume": 0.44,
@@ -4465,13 +4448,7 @@
             }
           }
         ]
-      ],
-      "scope": "mission",
-      "samples": ["telegraphNullZone_1.mp3", "telegraphNullZone_2.mp3"],
-      "sampleGains": {
-        "telegraphNullZone_1.mp3": 2.009,
-        "telegraphNullZone_2.mp3": 2.009
-      }
+      ]
     },
     "telegraphHatch": {
       "volume": 0.7,

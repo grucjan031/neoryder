@@ -1819,3 +1819,11 @@ Naklejki `kz_echo_scar`, `kz_chalk_forks`, `kz_chalk_ring` powstają ze skryptu 
 Kronika Kamiennej używa krojów Caveat (The Caveat Project Authors) i Patrick Hand (Patrick Wagesreiter), oba na licencji SIL OFL 1.1
 z repozytorium google/fonts. Teksty licencji leżą obok plików: `Caveat-OFL.txt`, `PatrickHand-OFL.txt`.
 Atlas farby na posadzkę `decals/kz_floor_paint.webp` powstaje w całości ze skryptu `tools/textures/hideoutPaint.py`.
+
+## Dźwięki i muzyka (`public/assets/sfx/`, `public/assets/music/`)
+
+| Zestaw                                   | Źródło                                                                              | Licencja                                               |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 356 nagrań efektów i pętli z 27 XII 2026 | ElevenLabs, model `eleven_text_to_sound_v3`; dziennik `tools/audio/elevenlabs.json` | plan Starter, komercyjna                               |
+| 128 starszych nagrań efektów             | ElevenLabs, model `eleven_text_to_sound_v3`; prompty w `docs/sfx-prompty.md`        | plan darmowy, do wygenerowania ponownie przed premierą |
+| Utwory muzyczne z 27 XII 2026            | ElevenLabs Music, model `eleven_music_v2_5`; prompty w `docs/muzyka-prompty.md`     | plan Starter, komercyjna                               |

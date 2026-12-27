@@ -99,23 +99,39 @@ przechodzą 1:1).
   ACR-X metaliczne dźwięczenie (−30), M260 stłumiony łomot z klekotem (−30), QBZ-195 najkrótszy, suchy stuk (−32),
   SVD-30 ostry trzask z długim echem (−28), Halny ton narastający zamiast opadającego (−29).
   Skrypt wypisuje `sampleGains`. Pochodzą od nagrań ElevenLabs, więc obejmuje je ta sama uwaga o licencji.
-- Próbki wczytują się w tle (`fetch` + `decodeAudioData`) zaraz po utworzeniu kontekstu audio. Dopóki
-  próbka danego dźwięku się nie wczyta, albo gdy jej pobranie się nie uda, gra przepis syntezy z `variants`,
-  który pozostaje obowiązkowy.
-- Źródło: ElevenLabs (model `eleven_text_to_sound_v3`), prompty w `docs/sfx-prompty.md`, nazwy plików
-  `<dźwięk>_<n>.mp3`. Wygenerowane na planie darmowym na czas testów; **przed premierą trzeba wykupić
-  licencję komercyjną i w razie potrzeby wygenerować pliki ponownie** (wyjątek od zasady CC0/własne,
-  decyzja właściciela projektu).
+- Próbki wczytują się w tle (`fetch` + `decodeAudioData`) po utworzeniu kontekstu audio, najwyżej
+  `tuning.audio.sampleParallel` (6) naraz. Pole `scope` (`hub` / `mission`) mówi, gdzie dźwięk jest potrzebny:
+  scena wczytuje z góry wspólne i swoje, a pozostałe dopiero przy pierwszym użyciu. Dopóki próbka się nie
+  wczyta, albo gdy jej pobranie się nie uda, gra przepis syntezy z `variants`, który pozostaje obowiązkowy.
+- Źródło: ElevenLabs (model `eleven_text_to_sound_v3`). Pierwszych 128 plików powstało na planie darmowym na
+  czas testów; **przed premierą trzeba je wygenerować ponownie na planie z licencją komercyjną** (wyjątek od
+  zasady CC0/własne, decyzja właściciela projektu). Nagrania z 27 XII 2026 powstały na planie Starter z licencją
+  komercyjną. Prompt, długość, sesję i koszt każdego z nich zapisuje `tools/audio/elevenlabs.json`, razem
+  z pomiarem gotowego pliku (`measured`).
+- `tools/audio/buildRecordings.py <katalog surowych plików> <poziomy syntezy>` wybiera najlepsze wersje, obcina
+  ciszę, wyrównuje poziom do dawnej syntezy, robi pętle bez szwu i zapisuje `sfx.json`, `loops.json`,
+  `uiSamples.json` i dziennik. Nie nadpisuje plików, których sam nie utworzył.
 - Strzał gracza ma osobny dźwięk dla każdej broni (`when.weapon` = id broni: `shot_pistol`, `shot_revolver`,
   `shot_rifle`, `shot_ar19`, `shot_ak94`, `shot_augA9`, `shot_scarX`, `shot_famasF3`, `shot_acrX`, `shot_m260`, `shot_qbz195`, `shot_svd30`, `shot_halny`, `shot_smg`, `shot_scatter`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
   `shot_grenade` dla `clusterLauncher`, `emp`), a moc — dla każdej mocy (`when.power`: `power_grab`,
   `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`, `spell_<id>` dla nowych spelli). Broń lub moc bez własnej reguły gra
   `blasterShot` / `push`. Egzekucja gra `execute`.
-- Bez próbek (syntezą): `bagHit`, `squadOpen` i wszystkie zapowiedzi wrogów. Nagrania `telegraph_*`,
-  `telegraphAim_1` i `telegraphHeavy_1` są odłączone: były ciche, a najgłośniejsze dopiero pod koniec, więc
-  ostrzegały za późno.
-- Wygenerowane, ale jeszcze niepodpięte (brak zdarzeń lub osobnych systemów): kroki, pętle drona i wieżyczki, buczenie ostrza, ambienty, dźwięki UI,
-  `shield_hit`, `enemy_alert`, `implant` — pliki w `artifacts/sfx_eleven/` (poza repo).
+- Bez próbek (syntezą) zostają: krótkie tony `perkTick`, `telegraphMineBeep`, `squadOpen`; zapowiedzi
+  `telegraphPush`, `telegraphNullZone`, `telegraphGrenade` (nagrania zlewały się ze sobą albo ze zwykłym ciosem);
+  melodie `hub_guitar`, `hub_favor_note`, `hub_favor_done`, `hub_ride_chime`, `mech_jukebox`; automat
+  `hub_arcade_*` (celowo 8-bitowy); `hub_pool_cue` i `hub_pool_cushion` (nagrania wyszły puste) oraz głos
+  teatrzyku `hub_puppet_voice`.
+- Stare nagrania `telegraph_1–3`, `telegraphAim_1` i `telegraphHeavy_1` są odłączone, bo ostrzegały za późno.
+
+### Kroki, ostrze, drony i interfejs
+
+- `PlayerFootsteps` (`src/player/footsteps.ts`) wysyła `player_footstep` co odcinek drogi zależny od prędkości;
+  w powietrzu, ślizgu i zrywie milczy. Podłoże bierze się z materiału bloku pod stopami
+  (`src/audio/surfaces.ts`, `src/data/audio/surfaces.json`: beton, metal, drewno, woda, ziemia).
+- `VoiceLoops` (`src/audio/voiceLoops.ts`) gra buczenie ostrza w ręku, wyższe i głośniejsze przy cięciu
+  (`tuning.audio.bladeHum`), oraz silnik najwyżej trzech najbliższych dronów (`droneHum`). Pętle są w `loops.json`,
+  bez pliku panuje cisza.
+- `uiSounds.ts` bierze nagrania `bookOpen` i `pageFlip` z `uiSamples.json`; krótkie tony interfejsu to synteza.
 
 ## Reguły zdarzenie → dźwięk (stan obecny)
 
@@ -130,7 +146,11 @@ Kolejność w tabeli = kolejność sprawdzania w `sfx.json` dla danego zdarzenia
 | `enemy_telegraph`               | `swing` lub brak dopasowania                      | `telegraph`                                   | Zwykły cios lub nieznany rodzaj                               |
 | `health_changed`                | aktor = gracz, `lowHealthRising`                  | `lowHealth`                                   | Niskie zdrowie (<25%), jednorazowo                            |
 | `currency_changed`              | `positiveDelta`                                   | `pickup`                                      | Przyrost waluty; wydatki i delta 0 są ciche                   |
-| `implant_acquired`              | —                                                 | `pickup`                                      | Zdobycie lub ulepszenie implantu                              |
+| `implant_acquired`              | —                                                 | `implant`                                     | Zdobycie lub ulepszenie implantu                              |
+| `enemy_alerted`                 | —                                                 | `enemyAlert`                                  | Wróg zauważył gracza (przestrzennie, z napisem)               |
+| `enemy_shield_hit`              | —                                                 | `shieldHit`                                   | Trafienie w tarczę wroga lub bossa                            |
+| `player_footstep`               | `surface`                                         | `step_*`                                      | Krok gracza według podłoża                                    |
+| `weapon_switched`               | `switched`                                        | `weaponSwitch`                                | Zmiana broni w ręku                                           |
 | `meta_rewards`                  | —                                                 | `runReward`                                   | Rozliczenie nagrody runu, także po śmierci                    |
 | `explosion`                     | —                                                 | `explosion`                                   | Wybuch (niezależnie od koloru VFX); nieprzestrzenny           |
 | `execute_performed`             | —                                                 | `hitHeavy`                                    | Wykończenie                                                   |
@@ -371,6 +391,12 @@ od zera z buforów):
    Źródła `rain` dostają dodatkowo `ambienceRainScale` (0,3 ≈ −10 dB): jeden suwak ściszający deszcz
    we wszystkich pogodach i w kryjówce.
 
+**Nagrane pętle** (`src/data/audio/loops.json`, `src/audio/loops.ts`): rodzaj → plik, długość i poziom. `prepareAmbience()`
+pobiera tylko rodzaje obecne w scenie i czeka najwyżej `loopWaitS` (1,5 s). Pętla gra między marginesami `loopMarginS`
+(0,1 s), więc dopełnienie MP3 nie robi przerwy. Nagranie wczytane później zastępuje syntezę z przenikaniem
+`loopFadeS` (1,2 s). Bez pliku gra synteza opisana niżej; tylko z niej korzystają `jukebox`, `concert` i `beep`. Wybór źródeł,
+tłumienie, panorama i skala deszczu są wspólne.
+
 **Profile** (`tuning.audio.ambienceProfiles`: zasięg `radiusM`, domyślny `gain`, `filterHz`, `toneHz`) i
 synteza (`ambienceSynth.ts`); każda „warstwa” to: źródło → filtr (Q = `ambienceFilterQ` 0,7, o ile nie
 podano inaczej) → wzmacniacz z wolną modulacją amplitudy → gain/pan źródła:
@@ -466,7 +492,19 @@ pogody. Uwaga: grafy ambientu powstają tylko przez `updateAmbience`, które wo�
 
 ## Muzyka
 
-Syntezowana w locie (Web Audio, bez plików i cudzych próbek), partytury w `src/data/audio/music.json`
+**Nagrania.** Utwory z `public/assets/music/` powstały w ElevenLabs Music (model `eleven_music_v2_5`, plan Starter,
+27 XII 2026). Włącza je pole `recordings` pętli w `music.json`; bez pliku albo przy błędzie gra synteza opisana niżej.
+
+- Pierwszy przebieg gra od początku pliku. W `loopEndS` drugi egzemplarz wchodzi od `loopStartS` i przenika się
+  z pierwszym przez `loopFadeS` ze stałą mocą, planowane w czasie `AudioContext`.
+- Kilka nagrań w `recordings` to warianty: pierwszy wynika z seeda, kolejne wejścia biorą następny.
+- Wspólne `sync` (klub) sprawia, że nowy utwór startuje w tej samej fazie pętli co poprzedni.
+- W pamięci zostają najwyżej `musicKeep` (3) utwory. Walka albo boss wczytuje się podczas spokoju. Czekając na plik,
+  gra poprzedni utwór, najdłużej `musicWaitS` (1,5 s), potem synteza.
+- Menu główne gra `menu` po pierwszym geście (`menuMusic.ts`). Pokój może mieć własne `music` (run15: `club`
+  i `clubCombat`); poza `clearZone` muzykę tłumi filtr dolnoprzepustowy (`musicMuffle`).
+
+**Synteza (zapas)** jest liczona w locie (Web Audio), partytury w `src/data/audio/music.json`
 (walidacja zod: `src/audio/musicSchema.ts`). Trzy „stany” sterowane walką: **calm** (kryjówka, mapa, poza
 walką; 74 BPM, pad + puls basu + delikatne arpeggio, bez perkusji), **combat** (128 BPM, bas ósemkowy,
 kick/snare/hat, stabsy) i **boss** (140 BPM, 16-kowy bas, klastry z półtonami i trytonem, „alarm”) oraz dwa
@@ -555,7 +593,7 @@ deszczowy hat) i **calmDawn** (92 BPM, pad piła, puls trójkąt, arpeggio, cich
 - **Debug.** Komenda `music <id pętli|off|auto>` przyjmuje wszystkie nazwy, także alias `act1Combat`.
   `window.__neoryder.query('music')` pokazuje stan i odtwarzaną pętlę. Renderer offline
   `node tools/audio/renderMusic.mjs <katalog> <id pętli>` mierzy szczyt i RMS mono przy 32 kHz.
-- **Testy:** `tests/unit/music.test.ts` (schemat, dyrektor, harmonogram na atrapie kontekstu, crossfade,
+- **Testy:** `tests/unit/musicRecordings.test.ts` (nagrania, pętla, warianty, pamięć, klub) i `tests/unit/music.test.ts` (schemat, dyrektor, harmonogram na atrapie kontekstu, crossfade,
   `dispose`, głośność, `musicVolume`).
 - **Sprzątanie i zaległości:** zakończone głosy SFX i nuty muzyki odpinają swoje węzły (`disconnect`), `play()` po `dispose()` zwraca `false`, muzyka przy zawieszonym kontekście nie planuje nut, a zaległość harmonogramu większa niż `tuning.audio.musicMaxCatchUpS` jest pomijana zamiast nadrabiana; koniec przejazdu pociągu ucisza dudnienie także bez źródeł ambientu.
 

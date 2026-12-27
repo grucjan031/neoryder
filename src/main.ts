@@ -818,16 +818,21 @@ async function main(): Promise<void> {
                     ? renderInfo?.snapshot
                     : name === 'audioState'
                       ? audio.state
-                      : name === 'lastSound'
-                        ? audio.lastSound
-                        : name === 'music'
-                          ? {
-                              state: director?.state,
-                              playing: music?.playing ?? null,
-                            }
-                          : name === 'recentSounds'
-                            ? [...audio.recentSounds]
-                            : scene.query?.(name),
+                      : name === 'audioLoops'
+                        ? {
+                            ambience: audio.activeAmbience,
+                            voices: audio.activeVoiceLoops,
+                          }
+                        : name === 'lastSound'
+                          ? audio.lastSound
+                          : name === 'music'
+                            ? {
+                                state: director?.state,
+                                playing: music?.playing ?? null,
+                              }
+                            : name === 'recentSounds'
+                              ? [...audio.recentSounds]
+                              : scene.query?.(name),
       command,
     });
   }

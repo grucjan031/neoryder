@@ -1175,8 +1175,7 @@
       "loop": false,
       "node": "7VrcUEUkMG1swZmua9Q2",
       "session": "5jNrwfHhewcbmtlNiXQz",
-      "credits": 2,
-      "files": ["telegraphGrenade_1.mp3"]
+      "credits": 2
     },
     {
       "id": "UnANikFxPpGcsbEOQscL",
@@ -1186,8 +1185,7 @@
       "loop": false,
       "node": "7VrcUEUkMG1swZmua9Q2",
       "session": "W4bfvRK4ObU2I66hIqQO",
-      "credits": 2,
-      "files": ["telegraphGrenade_2.mp3"]
+      "credits": 2
     },
     {
       "id": "yBuLgDVstfZdWu6vNZAN",
@@ -1197,8 +1195,7 @@
       "loop": false,
       "node": "7VrcUEUkMG1swZmua9Q2",
       "session": "YHV1O6inJouZsqtP5Q4n",
-      "credits": 2,
-      "files": ["telegraphGrenade_3.mp3"]
+      "credits": 2
     },
     {
       "id": "6B6SOly30wUqH8pZ0gq6",
@@ -1894,8 +1891,7 @@
       "loop": false,
       "node": "pAdgIkmYNzlmoff1k1Z6",
       "session": "M3HtgisLkCGE4vsbfKCi",
-      "credits": 1,
-      "files": ["telegraphPush_1.mp3"]
+      "credits": 1
     },
     {
       "id": "0Z5g3vIcYrkBP56Vgd4d",
@@ -1905,8 +1901,7 @@
       "loop": false,
       "node": "pAdgIkmYNzlmoff1k1Z6",
       "session": "oW2AAN7pkNHL0QrFT03C",
-      "credits": 1,
-      "files": ["telegraphPush_2.mp3"]
+      "credits": 1
     },
     {
       "id": "ta5dQUcWhvfRjXQB47Ld",
@@ -2291,8 +2286,7 @@
       "loop": false,
       "node": "N6AbjbPY3mzfMFGLAq9o",
       "session": "lZoOb4tDHhkAdrRaRud0",
-      "credits": 2,
-      "files": ["telegraphNullZone_1.mp3"]
+      "credits": 2
     },
     {
       "id": "Dx9KVpnpfCElOe7NCEOL",
@@ -2302,8 +2296,7 @@
       "loop": false,
       "node": "N6AbjbPY3mzfMFGLAq9o",
       "session": "eVJal9saiUUIZYXYWFWw",
-      "credits": 2,
-      "files": ["telegraphNullZone_2.mp3"]
+      "credits": 2
     },
     {
       "id": "gnPxGKR9Ebbw8iVxywsH",
@@ -6511,33 +6504,6 @@
       "cen": 770,
       "clip": 0
     },
-    "telegraphGrenade_1.mp3": {
-      "s": 0.39,
-      "on": 0,
-      "tmax": 5,
-      "first50": 0.0,
-      "dba": -20.4,
-      "cen": 7920,
-      "clip": 0
-    },
-    "telegraphGrenade_2.mp3": {
-      "s": 0.37,
-      "on": 0,
-      "tmax": 0,
-      "first50": 0.0,
-      "dba": -19.8,
-      "cen": 7014,
-      "clip": 0
-    },
-    "telegraphGrenade_3.mp3": {
-      "s": 0.35,
-      "on": 0,
-      "tmax": 0,
-      "first50": 0.0,
-      "dba": -20.9,
-      "cen": 6779,
-      "clip": 0
-    },
     "telegraphMortar_1.mp3": {
       "s": 0.7,
       "on": 0,
@@ -6635,24 +6601,6 @@
       "first50": 0.0,
       "dba": -14.7,
       "cen": 5696,
-      "clip": 0
-    },
-    "telegraphPush_1.mp3": {
-      "s": 0.55,
-      "on": 0,
-      "tmax": 10,
-      "first50": 0.0,
-      "dba": -30.1,
-      "cen": 57,
-      "clip": 0
-    },
-    "telegraphPush_2.mp3": {
-      "s": 0.47,
-      "on": 0,
-      "tmax": 20,
-      "first50": 0.0,
-      "dba": -29.9,
-      "cen": 56,
       "clip": 0
     },
     "telegraphBarrier_1.mp3": {
@@ -7166,24 +7114,6 @@
       "first50": -0.4,
       "dba": -17.9,
       "cen": 3872,
-      "clip": 0
-    },
-    "telegraphNullZone_1.mp3": {
-      "s": 0.82,
-      "on": 0,
-      "tmax": 0,
-      "first50": 0.0,
-      "dba": -26.9,
-      "cen": 65,
-      "clip": 0
-    },
-    "telegraphNullZone_2.mp3": {
-      "s": 0.88,
-      "on": 0,
-      "tmax": 0,
-      "first50": 0.0,
-      "dba": -26.9,
-      "cen": 65,
       "clip": 0
     },
     "telegraphHatch_1.mp3": {

@@ -27,6 +27,8 @@ FIRST = {'telegraph': 4, 'telegraphHeavy': 2, 'telegraphAim': 2}
 
 # dźwięk: (początek promptu, ile wersji, poziom dBA albo None = jak synteza, opcje)
 # opcje: st = stereo, max = najdłużej (s), trim = próg początku względem szczytu (dB)
+# telegraphPush, telegraphNullZone i telegraphGrenade celowo bez nagrań: dwa pierwsze brzmią niemal tak samo
+# (dudnienie ok. 55 Hz), a trzecie jak zwykły cios; synteza odróżnia je lepiej.
 M = {
     'spell_fireball': ('Fireball launch', 3, -23, dict(st=1, max=1.4)),
     'spell_timeRewind': ('Time rewinding', 2, -22, dict(st=1, max=1.4, trim=-24)),
@@ -64,14 +66,12 @@ M = {
     'telegraphAim': ('Targeting laser', 3, None, {}),
     'telegraphFuse': ('Explosive vest', 2, None, {}),
     'telegraphHeavy': ('Heavy unblockable', 3, None, {}),
-    'telegraphGrenade': ('Grenade pin', 3, -27, {}),
     'telegraphMortar': ('Mortar launch', 2, None, {}),
     'telegraphRocket': ('Rocket launcher', 2, None, {}),
     'telegraphShield': ('Energy shield projector', 2, None, {}),
     'telegraphSummon': ('Reinforcement signal', 2, None, {}),
     'telegraphDeploy': ('Turret deploying', 2, -25, dict(max=2.1)),
     'telegraphBlink': ('Enemy about to teleport', 2, None, {}),
-    'telegraphPush': ('Telekinetic push', 2, None, {}),
     'telegraphBarrier': ('Glass-like', 2, -23, {}),
     'telegraphGrab': ('Loud steel cable', 2, -26, {}),
     'telegraphLaser': ('Loud industrial laser', 2, None, {}),
@@ -102,7 +102,6 @@ M = {
     'telegraphRelease': ('Overloaded capacitor', 2, -25, {}),
     'telegraphShockwave': ('Hydraulic hammer', 2, -25, {}),
     'telegraphHop': ('Small robot hopping', 2, -27, {}),
-    'telegraphNullZone': ('Power suppression', 2, -26, {}),
     'telegraphHatch': ('Mechanical nest', 2, -26, {}),
     'blinkArrive': ('Enemy materializing', 2, None, {}),
     'turretRoll': ('Small wheeled combat', 3, -36, dict(max=0.5)),

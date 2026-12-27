@@ -48,14 +48,20 @@ Neon noir title theme 84 BPM, slow cinematic synthwave, lush detuned pads, lonel
 
 ## Jak podpiąć w grze
 
-Na razie muzyka jest syntetyzowana z `music.json`. Pliki z generatora wrzuć do `public/assets/music/<id>.mp3`
-i daj znać. Odtwarzanie nagranych pętli (tak jak próbki SFX) trzeba dopiero dopisać do `MusicSystem`.
+Plik stereo MP3 (ok. 90 s, bez głosu) wrzuć do `public/assets/music/` i dopisz do pętli w `src/data/audio/music.json`:
+
+```json
+"recordings": [{ "file": "act1Calm.mp3", "gain": 1, "loopStartS": 24, "loopEndS": 84, "loopFadeS": 1.6 }]
+```
+
+`loopStartS` i `loopEndS` ustaw na początkach taktów, z zapasem `loopFadeS` po `loopEndS`. Kolejny wpis w tablicy to wariant.
+Bez wpisu lub pliku gra synteza. Szczegóły: `docs/systems/audio.md`.
 
 ## Klub PULS (run15)
 
 Muzyka z nagłośnienia klubu (diegetyczna, gra przed walką) i jej wariant na walkę w tym samym tempie, żeby przejście było płynne. Wersję stłumioną za ścianami (zaplecze, WC) gra sama gra filtrem dolnoprzepustowym, osobny plik nie jest potrzebny.
 
-| Pętla        | BPM | Prompt                                                                                                                                                                                                                                                                                                                  |
-| ------------ | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pętla        | BPM | Prompt                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------ | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `club`       | 126 | Futuristic underground club track 126 BPM, deep tech-house and darkwave fusion, solid four-on-the-floor kick, rolling offbeat sub bass, crisp open hi-hats, hypnotic detuned minor synth riff, glassy plucks, long filtered build-ups without drops, neon-lit nightclub in a rainy cyberpunk megacity at 2 AM, dancefloor groove, cool and seductive, seamless loop, instrumental |
-| `clubCombat` | 126 | Same 126 BPM dark club groove turned into a fight: pounding distorted kick, driving 16th-note acid bassline, sharp clap on 2 and 4, aggressive saw stabs, sirens-like filtered sweeps, tension rising but steady, shootout and plasma-blade fight on a nightclub dancefloor under strobes, high energy without dubstep drops, seamless loop, instrumental |
+| `clubCombat` | 126 | Same 126 BPM dark club groove turned into a fight: pounding distorted kick, driving 16th-note acid bassline, sharp clap on 2 and 4, aggressive saw stabs, sirens-like filtered sweeps, tension rising but steady, shootout and plasma-blade fight on a nightclub dancefloor under strobes, high energy without dubstep drops, seamless loop, instrumental                         |
