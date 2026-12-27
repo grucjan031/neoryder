@@ -6,6 +6,7 @@ import { CollisionGroup, interactionGroups } from '../physics';
 import { Health } from '../combat/damage';
 import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
+import { deathDirection, deathDuration } from './enemyDeath';
 import { turnToward, updateBodyPose } from './locomotion';
 import type { Enemy, EnemySnapshot, EnemyState } from './types';
 import type { EntityId } from '../core/events';
@@ -218,11 +219,15 @@ export class Medic implements Enemy {
     };
     this.previous = { ...this.current };
     this.off = [
-      ctx.bus.on('enemy_killed', ({ id }) => {
+      ctx.bus.on('enemy_killed', ({ id, dir, tags }) => {
         if (id === this.id) {
           this.body.disableCollision();
           this.healTarget = null;
           delete this.current.healBeam;
+          this.current.death = {
+            dir: deathDirection(dir),
+            durationS: deathDuration(tags, ctx.tuning.enemies, this.definition),
+          };
           this.change('dead');
         }
       }),
@@ -429,8 +434,21 @@ export class Medic implements Enemy {
     this.previous = { ...s, position: { ...s.position } };
     if (this.removed || !(dt > 0)) return;
     s.stateTimeS += dt;
+    delete s.targetDistanceM;
+    if (s.supportActionS !== undefined) {
+      s.supportActionS += dt;
+      if (s.supportActionS >= d.swingActiveS + d.recoveryS)
+        delete s.supportActionS;
+    }
     if (s.state === 'dead') {
-      if (s.stateTimeS >= this.ctx.tuning.enemies.corpseS) this.dispose();
+      if (
+        s.stateTimeS >=
+        Math.max(
+          this.ctx.tuning.enemies.corpseS,
+          s.death ? s.death.durationS + dt : 0,
+        )
+      )
+        this.dispose();
       return;
     }
     this.wait = Math.max(0, this.wait - dt);
@@ -454,6 +472,7 @@ export class Medic implements Enemy {
       const origin = { ...s.position, y: s.position.y + d.muzzle!.y };
       const sight =
         !target.guessed && clearWorld(this.deps, origin, target.position);
+      s.targetDistanceM = sight ? range : undefined;
       const heal = d.heal;
       // Gracz tuż obok: Sanitariusz porzuca leczenie i ucieka jak zwykle.
       if (heal && range < m.panicRangeM && this.healTarget !== null)
@@ -545,11 +564,17 @@ export class Medic implements Enemy {
           d,
         );
         this.change(thrown ? 'swing' : 'reposition');
+        if (thrown) s.supportActionS = 0;
         this.wait = thrown ? m.throwCooldownS : d.recoveryS;
         if (thrown) this.seekCover(target.position);
       }
     }
     const move = this.body.move(dt, vx, vz, this.ctx.tuning);
+    if (move.distance > 0)
+      s.heading = Math.atan2(
+        move.position.x - s.position.x,
+        move.position.z - s.position.z,
+      );
     s.position = move.position;
     s.speed = move.distance / dt;
     s.distance += move.distance;

@@ -1,7 +1,162 @@
 import { tuning } from '../core/tuning';
+import { SIM_DT } from '../core/loop';
 import type { EnemyDefinition } from './enemySchema';
 import { canKnockDown, knockdownTiming, stunDuration } from './enemyKnockdown';
 import type { EnemySnapshot } from './types';
+import { angleDelta } from './locomotion';
+
+const smooth = (x: number) => x * x * (3 - 2 * x);
+/** Stan w metrach i radianach świata, niezależny od obrotu korzenia widoku. */
+export function stepStride(
+  def: EnemyDefinition,
+  jog: number,
+  theta: number,
+  speed?: number,
+  charge = false,
+) {
+  const walk =
+    def.animation?.clipStrideM?.Walk_Loop ??
+    def.animation?.strideM ??
+    def.moveSpeed;
+  const t = tuning.enemies.directionalGait;
+  const lateral = 1 - (1 - t.sideStride) * Math.sin(theta) ** 2;
+  if (charge)
+    return (
+      (walk +
+        ((def.animation?.clipStrideM?.Jog_Fwd_Loop ?? walk) - walk) * jog) *
+      lateral
+    );
+  // Bez podanej prędkości używamy tempa wynikającego z wagi chodu.
+  const threshold = Math.min(1, def.animation?.jogFromSpeedFrac ?? 0.5);
+  const velocity = speed ?? def.moveSpeed * (threshold + (1 - threshold) * jog);
+  const run = Math.max(walk, velocity / t.runCadenceHz);
+  return walk * lateral + (run - walk * lateral) * jog;
+}
+export function footPhase(phase: number, jog: number, side: number) {
+  const t = tuning.enemies.directionalGait;
+  const mid = t.walkMidstance + (t.jogMidstance - t.walkMidstance) * jog;
+  return (phase - mid + (side > 0 ? 1 : 1.5)) % 1;
+}
+interface Swing {
+  u: number;
+  jog: number;
+}
+export function swingHeight({ u: swing, jog }: Swing, charge: boolean) {
+  const u = Math.sin(Math.PI * swing);
+  if (!charge) {
+    const t = tuning.enemies.directionalGait;
+    const lift = 1 - (1 - u * u) ** t.runLiftPower;
+    const run = lift * (1 - t.runRecovery * smooth(swing));
+    return u * u + jog * (run - u * u);
+  }
+  // Szybkie odbicie i hamowanie przed lądowaniem, styczne poziome przy ziemi.
+  return 1 - (1 - u * u) ** 4;
+}
+export function footTravel(
+  phase: number,
+  { u: swing, jog }: Swing,
+  charge: boolean,
+  stride?: number,
+  direction = 0,
+) {
+  if (!charge) {
+    const walk = smooth(swing) - phase;
+    if (!jog || swing === 0 || swing === 1) return walk;
+    // Mieszamy przemieszczenie względem podłoża, aby także w przejściu
+    // zachować zerową prędkość światową na obu końcach podporu.
+    const contact = tuning.enemies.directionalGait.jogContact;
+    const runPhase = contact / 2 + swing * (1 - contact);
+    const transfer = runTravel(runPhase, stride, direction) + runPhase;
+    return walk + (transfer - smooth(swing)) * jog;
+  }
+  // Oba składniki przeniesienia mają zerową pochodną na końcach.
+  // Zostaje -phase, czyli dokładnie prędkość podporu.
+  const arc = Math.sin(2 * Math.PI * swing) * Math.sin(Math.PI * swing);
+  return smooth(swing) - phase + tuning.enemies.directionalGait.chargeArc * arc;
+}
+export function footSwing(phase: number, jog: number, charge = false) {
+  const t = tuning.enemies.directionalGait;
+  const contact = charge
+    ? t.chargeContact
+    : 1 / ((1 - jog) / t.walkContact + jog / t.jogContact);
+  return {
+    u: Math.max(0, Math.min(1, (phase - contact / 2) / (1 - contact))),
+    jog,
+  };
+}
+// Krzywa Hermite’a od oderwania do środka lotu. Styczna przy
+// oderwaniu znosi ruch korzenia, a w locie obie stopy mijają się płynnie.
+function runTravel(
+  phase: number,
+  stride: number | undefined,
+  direction: number,
+) {
+  const t = tuning.enemies.directionalGait;
+  const p = Math.min(phase, 1 - phase);
+  const start = t.jogContact / 2;
+  // Bez długości w metrach zostaje tor znormalizowany.
+  const side = (1 - t.runSideArc) * Math.sin(direction) ** 2;
+  const back = (1 - t.runBackArc) * Math.max(0, -Math.cos(direction));
+  const peak =
+    stride === undefined
+      ? t.runArcFraction
+      : Math.max(
+          t.runMinArcM / stride,
+          Math.min(t.runArcM / stride, t.runArcFraction),
+        ) *
+        (1 - side - back);
+  let distance;
+  if (p <= start) distance = p;
+  else if (p < 0.25) {
+    const u = (p - start) / (0.25 - start);
+    distance =
+      start + (peak - start) * smooth(u) + (0.25 - start) * u * (1 - u) ** 3;
+  } else {
+    const u = (p - 0.25) * 4;
+    distance = peak * (1 - u * u * (2 - u));
+  }
+  return phase < 0.5 ? -distance : distance;
+}
+
+export interface GaitSnapshot extends EnemySnapshot {
+  gaitPhase?: number;
+  gaitDistance?: number;
+  gaitStopS?: number;
+  gaitWeight?: number;
+  backwards?: boolean;
+}
+
+/** Faza bez zawijania, żeby interpolacja przechodziła przez granicę cyklu. */
+export function advanceGait(
+  def: EnemyDefinition,
+  previous: GaitSnapshot,
+  next: GaitSnapshot,
+) {
+  const delta = Math.max(0, next.distance - (previous.gaitDistance ?? 0));
+  next.gaitDistance = next.distance;
+  next.gaitPhase = previous.gaitPhase ?? 0;
+  next.backwards = previous.backwards ?? false;
+  const blend = SIM_DT / tuning.enemies.directionalGait.blendS;
+  const weight = previous.gaitWeight ?? (next.speed > 0 ? 1 : 0);
+  next.gaitWeight =
+    next.speed > 0 ? Math.min(1, weight + blend) : Math.max(0, weight - blend);
+  if (next.speed > 0) next.gaitStopS = 0;
+  else if (previous.gaitStopS !== undefined)
+    next.gaitStopS = previous.gaitStopS + SIM_DT;
+  if (!delta || !next.speed || next.move?.kind === 'charge') return;
+  const theta = angleDelta(next.yaw, next.heading ?? next.yaw);
+  const degrees = (Math.abs(theta) * 180) / Math.PI;
+  const t = tuning.enemies.directionalGait;
+  if (degrees > t.reverseDeg) next.backwards = true;
+  else if (degrees < t.reverseDeg - t.hysteresisDeg) next.backwards = false;
+  const jog = gaitWeights(
+    next.speed,
+    def.moveSpeed,
+    def.animation?.jogFromSpeedFrac ?? 0.5,
+  )[2];
+  next.gaitPhase +=
+    (next.backwards ? -delta : delta) / stepStride(def, jog, theta, next.speed);
+}
 
 export type EnemyClip =
   | 'Lost'
@@ -38,13 +193,17 @@ export function gaitWeights(
   speed: number,
   runSpeed: number,
   walkFraction: number,
+  out: [number, number, number] = [0, 0, 0],
 ): [number, number, number] {
   const fraction = Math.max(0, Math.min(1, speed / runSpeed));
-  if (walkFraction >= 1) return [1 - fraction, fraction, 0];
-  const walk = Math.max(0.001, Math.min(0.999, walkFraction));
+  const walk =
+    walkFraction >= 1 ? 1 : Math.max(0.001, Math.min(0.999, walkFraction));
   const idle = Math.max(0, 1 - fraction / walk);
-  const jog = Math.max(0, (fraction - walk) / (1 - walk));
-  return [idle, 1 - idle - jog, jog];
+  const jog = walk === 1 ? 0 : Math.max(0, (fraction - walk) / (1 - walk));
+  out[0] = idle;
+  out[1] = 1 - idle - jog;
+  out[2] = jog;
+  return out;
 }
 
 export function gaitClipTime(
@@ -201,8 +360,9 @@ function bossAttack(
         >
       ]
     : undefined;
-  if (!attack || !spec) return null;
-  const common = { clip: spec.clip, once: true, moving: false };
+  if (!attack || !spec || spec.impact === undefined || spec.end === undefined)
+    return null;
+  const common = { clip: spec.clip as EnemyClip, once: true, moving: false };
   if (snapshot.state === 'telegraph')
     return {
       ...common,

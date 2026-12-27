@@ -1,5 +1,6 @@
 {
   "id": "swarmNest",
+  "temperament": "machine",
   "threatCost": 3,
   "kind": "swarmNest",
   "grabbable": false,

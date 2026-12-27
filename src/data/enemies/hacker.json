@@ -1,5 +1,6 @@
 {
   "id": "hacker",
+  "temperament": "machine",
   "kind": "hacker",
   "tags": ["#drone"],
   "model": "enemy_hacker",

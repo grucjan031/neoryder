@@ -201,9 +201,13 @@ describe('Dyrektor Systemów Orbis Grid', () => {
       .getAll()
       .filter((c) => f.entities.byCollider(c.handle) === f.boss.id);
     expect(colliders.length).toBeGreaterThan(0);
-    // Strefy trafień podążają za pozą modelu, więc leżą w obrysie bossa wokół punktu teleportu.
-    for (const c of colliders)
-      expect(Math.abs(c.translation().z - marker.z)).toBeLessThan(0.5);
+    // Bryła ruchu stoi dokładnie w punkcie teleportu; strefy trafień idą za pozą, a w niej
+    // boss klęka i sięga do podłogi, więc głowa i dłoń wychodzą do 0,8 m przed środek.
+    const spots = colliders.map((c) =>
+      Math.hypot(c.translation().x - marker.x, c.translation().z - marker.z),
+    );
+    expect(Math.min(...spots)).toBeLessThan(0.01);
+    expect(Math.max(...spots)).toBeLessThan(0.8);
     expect(f.boss.forcePattern('laser')).toBe(true);
     f.hit();
     expect(f.boss.phase).toBe(2);
@@ -240,15 +244,16 @@ describe('Orbis Grid: poprawki po przeglądzie', () => {
     const hp = f.damage.health(f.boss.id)!;
     hp.apply({ amount: hp.max * (1 - hpFraction) });
     const before = hp.current;
+    // Jak ostrze gracza: odbicie leci w tors strzelca, nie równolegle do osi lufy.
+    const from = spawn.mock.calls[0]![0].origin;
+    const at = f.boss.current.position;
+    const back = { x: at.x - from.x, y: at.y + 1.2 - from.y, z: at.z - from.z };
+    const length = Math.hypot(back.x, back.y, back.z);
     f.projectiles.reflect(
       spawn.mock.results[0]!.value as number,
       f.player,
       'player',
-      {
-        x: 0,
-        y: 0,
-        z: -1,
-      },
+      { x: back.x / length, y: back.y / length, z: back.z / length },
     );
     for (let i = 0; i < 40 && events.length === 0; i++) {
       f.projectiles.step(SIM_DT);

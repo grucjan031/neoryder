@@ -43,6 +43,15 @@ async function setup(scene: AiTest = new AiTest(false)) {
   return { scene, commands, bus, three };
 }
 
+it('ai roles wypisuje aktywne role, temperament i stan wypierania', async () => {
+  const { scene, commands } = await setup();
+  scene.step(SIM_DT, input);
+  const report = commands.execute('ai roles');
+  expect(report).toContain('flush 0.00 s');
+  expect(report).toContain('gunner suppress disciplined');
+  expect(report).toContain('assaulter');
+});
+
 it('registers ai-test, handles commands/queries and disposes all owned resources', async () => {
   expect((await scenes['ai-test']?.())?.().id).toBe('ai-test');
   const { scene, commands, three } = await setup();
@@ -140,14 +149,19 @@ it('coordinates enemies through the EnemyDirector from scene data (F2-12)', asyn
   const { scene, commands } = await setup();
   commands.execute('god');
   commands.execute('spawn assaulter 4');
-  for (let i = 0; i < 3 / SIM_DT; i++) scene.step(SIM_DT, input);
-  const snapshot = scene.query('director') as {
-    tokens: { melee: number[]; shot: number[] };
-    slots: { melee: (number | null)[] };
-  };
-  expect(snapshot.tokens.melee.length).toBeLessThanOrEqual(2);
-  expect(snapshot.tokens.shot.length).toBeLessThanOrEqual(1);
-  expect(snapshot.slots.melee.some((id) => id !== null)).toBe(true);
+  // Miejsca przy graczu chwilami się opróżniają, więc liczy się cały przebieg, a nie jedna chwila.
+  let slotted = 0;
+  for (let i = 0; i < 3 / SIM_DT; i++) {
+    scene.step(SIM_DT, input);
+    const snapshot = scene.query('director') as {
+      tokens: { melee: number[]; shot: number[] };
+      slots: { melee: (number | null)[] };
+    };
+    expect(snapshot.tokens.melee.length).toBeLessThanOrEqual(2);
+    expect(snapshot.tokens.shot.length).toBeLessThanOrEqual(1);
+    if (snapshot.slots.melee.some((id) => id !== null)) slotted++;
+  }
+  expect(slotted * SIM_DT).toBeGreaterThan(1.5);
   expect(commands.execute('director')).toMatch(/^Tokeny wręcz: /);
   const states = scene.query('enemyStates') as { state: string }[];
   expect(

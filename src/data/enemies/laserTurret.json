@@ -1,5 +1,6 @@
 {
   "id": "laserTurret",
+  "temperament": "machine",
   "threatCost": 3.5,
   "kind": "beamTurret",
   "view": "laserTurret",

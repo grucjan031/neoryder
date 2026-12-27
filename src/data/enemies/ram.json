@@ -1,5 +1,6 @@
 {
   "id": "ram",
+  "temperament": "aggressive",
   "threatCost": 4,
   "kind": "assaulter",
   "model": "enemy_ram",

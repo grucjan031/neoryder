@@ -3,12 +3,14 @@ import {
   Color,
   Group,
   InstancedMesh,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
   Object3D,
   TetrahedronGeometry,
   TorusGeometry,
+  Vector3,
 } from 'three';
 import type { EntityId, EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
@@ -18,6 +20,9 @@ import { gradientMap } from './materials';
 const KEEP = new Set(['visor', 'executor_blade', 'chest_core', 'baton_tip']);
 
 const SHARDS = 14;
+const UP = new Vector3(0, 1, 0);
+const point = new Vector3();
+const axis = new Vector3();
 
 /**
  * Wygląd Wzorca (boss areny „Wnętrze symulacji”): ciało z ciemnego szkła z czerwoną
@@ -39,7 +44,15 @@ export class ParagonView {
   private readonly haloMaterial: MeshBasicMaterial;
   private readonly shards: InstancedMesh;
   private readonly halo: Mesh;
+  /** Środek i oś aureoli; sama aureola kołysze się i obraca wewnątrz. */
+  private readonly crown = new Group();
+  private readonly crownUp = new Vector3(0, 1, 0);
+  private head?: Object3D;
+  private hips?: Object3D;
+  private readonly hipsRest = new Vector3();
+  private settled = false;
   private readonly dummy = new Object3D();
+  private readonly inverse = new Matrix4();
   private timeS = 0;
   private charge = 0;
   private glitch = 0;
@@ -139,7 +152,9 @@ export class ParagonView {
       this.haloMaterial,
     );
     this.halo.userData.noOutline = true;
-    this.root.add(this.halo);
+    this.crown.position.y = height;
+    this.crown.add(this.halo);
+    this.root.add(this.crown);
   }
 
   /** Podmienia materiały ciała modelu na szkło Wzorca (świecące części zostają). */
@@ -151,6 +166,44 @@ export class ParagonView {
         if (KEEP.has(p.name)) keep = true;
       if (!keep) node.material = this.skin;
     });
+    this.head = instance.getObjectByName('DEF-head');
+    this.hips = instance.getObjectByName('DEF-hips');
+    if (this.hips)
+      this.hipsRest.copy(
+        this.root.worldToLocal(this.hips.getWorldPosition(point)),
+      );
+  }
+
+  /**
+   * Aureola trzyma się głowy wzdłuż jej osi, a odłamki krążą wokół bioder, także w wyskoku
+   * i przysiadzie. Wołane po ustawieniu pozy; małe opóźnienie daje wrażenie unoszenia.
+   */
+  follow(frameDt: number): void {
+    const t = tuning.render.paragon;
+    const dt = Math.max(0, Math.min(0.1, frameDt));
+    const share = (rate: number): number =>
+      this.settled ? 1 - Math.exp(-rate * dt) : 1;
+    if (this.head) {
+      this.root.worldToLocal(this.head.getWorldPosition(point));
+      axis
+        .setFromMatrixColumn(this.head.matrixWorld, 1)
+        .transformDirection(this.inverse.copy(this.root.matrixWorld).invert());
+      const k = share(t.haloFollowRate);
+      this.crownUp.lerp(axis, k).normalize();
+      this.crown.position.lerp(
+        point.addScaledVector(axis, t.haloAboveHeadM),
+        k,
+      );
+      this.crown.quaternion.setFromUnitVectors(UP, this.crownUp);
+    }
+    if (this.hips)
+      this.shards.position.lerp(
+        this.root
+          .worldToLocal(this.hips.getWorldPosition(point))
+          .sub(this.hipsRest),
+        share(t.shardFollowRate),
+      );
+    this.settled = true;
   }
 
   update(frameDt: number, state: string): void {
@@ -181,11 +234,7 @@ export class ParagonView {
       this.shards.setMatrixAt(i, this.dummy.matrix);
     }
     this.shards.instanceMatrix.needsUpdate = true;
-    this.halo.position.set(
-      0,
-      this.height * 1.07 + Math.sin(this.timeS * 1.4) * 0.05,
-      0,
-    );
+    this.halo.position.y = Math.sin(this.timeS * 1.4) * 0.05;
     this.halo.rotation.set(
       Math.PI / 2 + Math.sin(this.timeS) * 0.15,
       0,

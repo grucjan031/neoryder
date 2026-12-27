@@ -17,6 +17,8 @@ import { Rng } from '../../src/core/rng';
 import { Stats } from '../../src/core/stats';
 import { tuning } from '../../src/core/tuning';
 import { createEnemy } from '../../src/enemies/registry';
+import { hitboxPoint, sampleHitboxPose } from '../../src/enemies/hitboxRig';
+import { knockdownClipFrame } from '../../src/enemies/enemyKnockdown';
 import { Boss } from '../../src/enemies/boss';
 import { createEnemyView } from '../../src/enemies/views';
 import {
@@ -191,7 +193,9 @@ it('lifts the enemy, moves its head hurtbox into the prone pose and restores it 
     (collider) => f.hurtboxes.get(collider.handle)?.headshot,
   )!;
   f.hit(14, { ...east, y: 0.15 });
-  const proneStep = Math.ceil(f.settings.vfx.enemyKnockdown.fallS / SIM_DT) + 1;
+  // Pozycja leżąca zaczyna się od uderzenia pleców w klipie.
+  const proneStep =
+    Math.ceil(f.settings.vfx.enemyKnockdown.clipImpactS / SIM_DT) + 1;
   const recoveryStep = Math.ceil(f.settings.enemies.knockdownStunS / SIM_DT);
   let peak = 0;
   for (let i = 0; i < proneStep; i++) {
@@ -311,6 +315,54 @@ it.each(['assaulter', 'gunner', 'drone', 'turret', 'securityChief'])(
   },
 );
 
+it.each(['assaulter', 'gunner'])(
+  'A8 %s strefy Rapiera przez całe powalenie',
+  (kind) => {
+    const f = combat(kind);
+    f.world.step();
+    const sensors = f.world.colliders
+      .getAll()
+      .filter((c) => f.hurtboxes.get(c.handle)?.entity === f.enemy.id);
+    const radii = sensors.map((c) => c.radius());
+    f.hit(14);
+    let worst = 0;
+    for (
+      let i = 1;
+      i < Math.round(f.settings.enemies.knockdownStunS / SIM_DT);
+      i++
+    ) {
+      f.step();
+      const b = f.enemy.current;
+      const yaw = knockdownClipFrame(
+        b.yaw,
+        b.knockdown!,
+        b.stateTimeS,
+        f.settings.enemies.knockdownStunS,
+      ).yaw;
+      const frame = sampleHitboxPose(f.enemy.definition, b)!;
+      for (const [j, zone] of ['head', 'chest', 'pelvis'].entries()) {
+        const p = sensors
+          .find((c) => f.hurtboxes.get(c.handle)?.zone === zone)!
+          .translation();
+        const a = hitboxPoint(frame, j * 6, 1, yaw, 0);
+        const z = hitboxPoint(frame, j * 6 + 3, 1, yaw, 0);
+        worst = Math.max(
+          worst,
+          Math.hypot(
+            p.x - b.position.x - (a.x + z.x) / 2,
+            p.y - b.position.y - (a.y + z.y) / 2,
+            p.z - b.position.z - (a.z + z.z) / 2,
+          ),
+        );
+      }
+    }
+    f.step();
+    expect(sensors.map((c) => c.radius())).toEqual(radii);
+    console.log('A8 Rapier', kind, worst);
+    expect(worst).toBeLessThan(0.03);
+  },
+);
+
 it('keeps a directional death pose until the main shatter, with only chips on impact', () => {
   const f = combat();
   const view = createEnemyView(f.enemy, false, f.bus);
@@ -349,7 +401,8 @@ it('keeps a directional death pose until the main shatter, with only chips on im
   expect(view.root.visible).toBe(true);
   expect(view.root.position.x).toBeGreaterThan(0);
   expect(burst).toHaveBeenCalledTimes(1);
-  for (let i = 0; i < 5; i++) frame();
+  const fall = Math.ceil(f.enemy.current.death!.durationS / SIM_DT);
+  for (let i = 4; i < fall; i++) frame();
   expect(view.root.visible).toBe(false);
   expect(burst).toHaveBeenCalledTimes(3);
   expect(burst.mock.calls[1]?.[0].origin.x).toBeGreaterThan(

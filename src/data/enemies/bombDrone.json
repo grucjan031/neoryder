@@ -1,5 +1,6 @@
 {
   "id": "bombDrone",
+  "temperament": "machine",
   "threatCost": 1.2,
   "kind": "drone",
   "grabbable": true,

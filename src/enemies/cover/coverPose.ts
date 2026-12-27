@@ -6,8 +6,11 @@ export interface CoverPoseTuning {
   poseDrop: number;
   poseLeanDeg: number;
   poseArmsDeg: number;
-  /** Rozstaw stóp przód–tył [m]. */
+  /** Wysunięcie przedniej kostki i wysokość tylnego kolana w metrach modelu. */
   poseStanceM: number;
+  poseKneeM: number;
+  poseHeelDeg: number;
+  poseToeM: number;
 }
 
 interface Leg {
@@ -18,6 +21,9 @@ interface Leg {
   stance: number;
   ankle: Vector3;
   footWorld: Quaternion;
+  flat: Quaternion;
+  height: number;
+  pole: Vector3;
 }
 
 const a = new Vector3();
@@ -28,6 +34,8 @@ const lateral = new Vector3();
 const hip = new Vector3();
 const knee = new Vector3();
 const world = new Quaternion();
+const base = new Quaternion();
+const target = new Vector3();
 const parent = new Quaternion();
 const turn = new Quaternion();
 const up = new Vector3(0, 1, 0);
@@ -101,6 +109,12 @@ export class CoverPose {
           stance,
           ankle: new Vector3(),
           footWorld: new Quaternion(),
+          flat: model
+            .getWorldQuaternion(new Quaternion())
+            .invert()
+            .multiply(foot.getWorldQuaternion(new Quaternion())),
+          height: model.worldToLocal(foot.getWorldPosition(new Vector3())).y,
+          pole: new Vector3(),
         });
     }
     return hips?.parent && spine && neck && legs.length === 2
@@ -115,22 +129,22 @@ export class CoverPose {
     this.hips.position.copy(this.hipsPosition);
   }
 
-  apply(amount: number, t: CoverPoseTuning): void {
+  apply(amount: number, t: CoverPoseTuning, deferLegs = false): void {
     if (amount <= 0) return;
     this.applied = true;
     for (const { node, animated } of this.saved) animated.copy(node.quaternion);
     this.hipsPosition.copy(this.hips.position);
     this.model.updateWorldMatrix(true, true);
-    this.model.getWorldQuaternion(world);
-    forward.set(0, 0, 1).applyQuaternion(world);
-    lateral.set(1, 0, 0).applyQuaternion(world);
+    this.model.getWorldQuaternion(base);
+    forward.set(0, 0, 1).applyQuaternion(base);
+    lateral.set(1, 0, 0).applyQuaternion(base);
     for (const leg of this.legs) {
       leg.foot.getWorldPosition(leg.ankle);
-      leg.ankle.addScaledVector(
-        forward,
-        (leg.stance * t.poseStanceM * amount) / 2,
-      );
       leg.foot.getWorldQuaternion(leg.footWorld);
+      leg.thigh.getWorldPosition(hip);
+      const axis = a.subVectors(leg.ankle, hip).normalize();
+      const pole = leg.shin.getWorldPosition(leg.pole).sub(hip);
+      pole.addScaledVector(axis, -pole.dot(axis)).normalize();
     }
     const first = this.legs[0]!;
     const legM =
@@ -149,24 +163,54 @@ export class CoverPose {
     // Barki leżą na osi obrotu, więc chwyt broni oburącz się nie rozjeżdża.
     turn.setFromAxisAngle(lateral, (-t.poseArmsDeg * Math.PI * amount) / 180);
     for (const arm of this.arms) rotateWorld(arm, turn);
-    for (const leg of this.legs) this.bend(leg);
+    if (!deferLegs) this.plant(amount, t);
   }
 
-  private bend({ thigh, shin, foot, ankle, footWorld }: Leg): void {
+  plant(amount: number, t: CoverPoseTuning): void {
+    const floor = this.model.getWorldPosition(a).y;
+    const scale = this.model.getWorldScale(a).y;
+    for (const leg of this.legs) this.bend(leg, amount, t, floor, scale);
+  }
+
+  private bend(
+    { thigh, shin, foot, ankle, footWorld, flat, height, stance, pole }: Leg,
+    amount: number,
+    t: CoverPoseTuning,
+    floor: number,
+    scale: number,
+  ): void {
     thigh.getWorldPosition(hip);
     const upper = hip.distanceTo(shin.getWorldPosition(a));
     const lower = a.distanceTo(foot.getWorldPosition(b));
-    const reach = Math.min(hip.distanceTo(ankle), (upper + lower) * 0.999);
-    const dir = b.copy(ankle).sub(hip).normalize();
+    const rear = stance < 0;
+    const angle = rear ? (t.poseHeelDeg * Math.PI) / 180 : 0;
+    const y =
+      floor + scale * (height * Math.cos(angle) + t.poseToeM * Math.sin(angle));
+    const kneeY = floor + t.poseKneeM * scale;
+    // Rzuty uda i goleni wyznaczają cofnięcie kostki w klęku.
+    const fullHipY = hip.y - (1 - amount) * t.poseDrop * (upper + lower);
+    const offset = rear
+      ? Math.sqrt(Math.max(0, upper ** 2 - (fullHipY - kneeY) ** 2)) -
+        Math.sqrt(Math.max(0, lower ** 2 - (y - kneeY) ** 2))
+      : t.poseStanceM * scale;
+    target.copy(hip).addScaledVector(forward, offset);
+    target.y = y;
+    target.lerp(ankle, 1 - amount * amount * (3 - 2 * amount));
+    const reach = Math.min(hip.distanceTo(target), (upper + lower) * 0.999);
+    const dir = b.copy(target).sub(hip).normalize();
     // Kolano wychyla się w przód, prostopadle do linii biodro–kostka.
-    const pole = c.copy(forward).addScaledVector(dir, -forward.dot(dir));
-    if (pole.lengthSq() < 1e-6) return;
-    pole.normalize();
+    const bend = c.copy(pole).lerp(forward, amount);
+    bend.addScaledVector(dir, -bend.dot(dir)).normalize();
     const along = (upper * upper - lower * lower + reach * reach) / (2 * reach);
     const side = Math.sqrt(Math.max(0, upper * upper - along * along));
-    knee.copy(hip).addScaledVector(dir, along).addScaledVector(pole, side);
+    knee.copy(hip).addScaledVector(dir, along).addScaledVector(bend, side);
     pointAt(thigh, shin, knee);
-    pointAt(shin, foot, ankle);
-    setWorld(foot, footWorld);
+    pointAt(shin, foot, target);
+    turn
+      .setFromAxisAngle(lateral, angle)
+      .multiply(base)
+      .multiply(flat)
+      .slerp(footWorld, 1 - amount);
+    setWorld(foot, turn);
   }
 }
