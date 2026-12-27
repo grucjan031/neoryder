@@ -3,7 +3,7 @@
   "name": "Przerwa w dostawie",
   "type": "combat",
   "theme": "neonStreet",
-  "weather": "drizzleWind",
+  "weather": "substationDrizzle",
   "ambience": [
     {
       "kind": "water",
@@ -5560,8 +5560,8 @@
     {
       "position": { "x": 47, "y": 6.03, "z": -8 },
       "color": "#ffae1a",
-      "intensity": 7,
-      "range": 10,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5569,8 +5569,8 @@
     {
       "position": { "x": 59, "y": 6.03, "z": -8 },
       "color": "#ffae1a",
-      "intensity": 7,
-      "range": 10,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5578,8 +5578,8 @@
     {
       "position": { "x": 44, "y": 3.3, "z": -7.5 },
       "color": "#ffae1a",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5587,8 +5587,8 @@
     {
       "position": { "x": 53, "y": 3.3, "z": 7.5 },
       "color": "#ffae1a",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5596,8 +5596,8 @@
     {
       "position": { "x": 62, "y": 3.3, "z": -7.5 },
       "color": "#ffae1a",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5677,8 +5677,8 @@
     {
       "position": { "x": -8.5, "y": 6.3, "z": -44 },
       "color": "#8a5cff",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5686,8 +5686,8 @@
     {
       "position": { "x": 8.5, "y": 6.3, "z": -49 },
       "color": "#8a5cff",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5695,8 +5695,8 @@
     {
       "position": { "x": -8.5, "y": 6.3, "z": -54 },
       "color": "#8a5cff",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5812,8 +5812,8 @@
     {
       "position": { "x": -9.5, "y": 0.2999999999999998, "z": 44 },
       "color": "#fff1d6",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5821,8 +5821,8 @@
     {
       "position": { "x": 9.5, "y": 0.2999999999999998, "z": 50 },
       "color": "#fff1d6",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false
@@ -5830,8 +5830,8 @@
     {
       "position": { "x": -9.5, "y": 0.2999999999999998, "z": 56 },
       "color": "#fff1d6",
-      "intensity": 20,
-      "range": 11,
+      "intensity": 26,
+      "range": 13,
       "grid": true,
       "band": 0,
       "groundGlow": false

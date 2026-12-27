@@ -132,6 +132,7 @@ describe('pogoda z danych', () => {
       'squat',
       'steamBaths',
       'storm',
+      'substationDrizzle',
       'summitFog',
       'terminal',
       'vektorium',

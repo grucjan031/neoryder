@@ -18,7 +18,7 @@ const level = {
   name: 'Przerwa w dostawie',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'drizzleWind',
+  weather: 'substationDrizzle',
   ambience: [
     { kind: 'water', position: v(0, -2, 61), radiusM: 26 },
     { kind: 'rumble', position: v(-5, -2, 62), radiusM: 20, gain: 0.12 },
@@ -716,7 +716,7 @@ for (const [i, key] of rails.entries()) {
       slab(a, -9.4, 6.51, 0.34, 3.3, 0.35, 'metal');
       model('fus_highbay_light_strip', p(a, -8, 6.1));
       Object.assign(level.decor.at(-1), { grid: true, tint: amber });
-      lamp(p(a, -8, 6.03), amber);
+      lamp(p(a, -8, 6.03), amber, true, 0, 26, 13);
     }
   } else if (i === 1) {
     block(p(end, 0, top + 1.32), size(0.18, width, 0.95), 'glass_clear');
@@ -864,7 +864,7 @@ for (const [i, key] of rails.entries()) {
       );
     if (east && n === 0)
       model('fus_pulse_transformer', p(a, -b, top), 1.1, 0, true);
-    lamp(p(a, b, top + 3.3), color, true, 0, 20, 11);
+    lamp(p(a, b, top + 3.3), color, true, 0, 26, 13);
     const radius = i === 2 ? 3.5 : 2.5,
       arc = key + '-luk-' + n;
     arcs.push(arc);
