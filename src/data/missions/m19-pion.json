@@ -101,6 +101,7 @@
       "kind": "exit",
       "label": "Wejdź do Korony",
       "position": { "x": 103, "y": 130, "z": 0 },
+      "yaw": -1.571,
       "holdS": 0.5,
       "unlockAfter": ["sluza"]
     }

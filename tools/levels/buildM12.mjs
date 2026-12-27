@@ -87,6 +87,7 @@ objectives.push({
   id: 'exit',
   kind: 'exit',
   position: v(240),
+  yaw: 1.571,
   label: 'Wróć kanałem przelewowym',
   holdS: 1,
   unlockAfter: ['zamek'],
