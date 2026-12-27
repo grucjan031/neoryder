@@ -34,6 +34,20 @@ const ready = { bladeBusy: false };
 const busy = { bladeBusy: true };
 
 describe('HeldItem', () => {
+  it('klik krótszy niż krok symulacji naciska spust na jeden krok', () => {
+    const { hands } = setup('gun');
+    const click = input([], ['attack'], ['attack']);
+    expect(hands.step(SIM_DT, click, ready).triggerHeld).toBe(true);
+    expect(hands.step(SIM_DT, input(), ready).triggerHeld).toBe(false);
+  });
+
+  it('krótki klik podczas zmiany broni nie strzela', () => {
+    const { hands } = setup('blade');
+    hands.requestGun();
+    const click = input([], ['attack'], ['attack']);
+    expect(hands.step(SIM_DT, click, ready).triggerHeld).toBe(false);
+  });
+
   it.each(['blade', 'gun'] as const)(
     'swaps from %s for swapS and blocks both attacks until completion',
     (start) => {
