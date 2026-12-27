@@ -178,6 +178,39 @@ it('flankujący z drugiej strony okrąża gracza, zamiast przechodzić mu przed 
   expect(closest).toBeGreaterThan(5);
 }, 30000);
 
+it('strzelec w obejściu przystaje na serię, gdy widzi gracza, i idzie dalej', async () => {
+  const a = await setup();
+  a.spawn('gunner');
+  const others = [a.spawn('gunner', 9, -3), a.spawn('gunner', -9, -3)];
+  const { flankMarchS } = tuning.enemies.tactics;
+  let bursts = 0,
+    moved = 0,
+    routeS = 0;
+  const before = new Map<Enemy, string>();
+  for (let i = 0; i < 20 * 60; i++) {
+    a.step();
+    for (const e of others) {
+      const s = e.current;
+      if (s.role === 'flank' && e.orders!.travelS > 0) {
+        routeS += SIM_DT;
+        if (s.state === 'burst' && before.get(e) !== 'burst') bursts++;
+        if (s.state === 'reposition' && s.speed > 1) moved += SIM_DT;
+      }
+      before.set(e, s.state);
+    }
+  }
+  expect(routeS).toBeGreaterThan(5);
+  expect(bursts).toBeGreaterThanOrEqual(2);
+  expect(moved).toBeGreaterThan(bursts * flankMarchS * 0.8);
+  a.vision.allowed = false;
+  const [e] = others;
+  const from = { ...e!.current.position };
+  a.step(4 * 60);
+  expect(
+    Math.hypot(e!.current.position.x - from.x, e!.current.position.z - from.z),
+  ).toBeGreaterThan(0.5);
+}, 30000);
+
 it('ten sam seed odtwarza przydziały i przebieg manewru', async () => {
   async function trace() {
     const a = await setup();
@@ -222,6 +255,20 @@ it('ogień zaporowy utrzymuje linię, skraca przerwę i nie pomija bramki ani za
   expect(Math.abs((aims[1]! - aims[0]!) * SIM_DT - expected)).toBeLessThan(
     4 * SIM_DT,
   );
+});
+
+it('zaporowy podchodzi między seriami na skuteczny dystans i tam trzyma linię', async () => {
+  const a = await setup();
+  const e = a.spawn('gunner', 0, 15);
+  a.spawn('assaulter', -8);
+  a.spawn('assaulter', 8);
+  const { preferredRange, rangeTolerance } = e.definition;
+  const near = preferredRange! + rangeTolerance!;
+  a.step(6 * 60);
+  expect(e.current.role).toBe('suppress');
+  const { x, z } = e.current.position;
+  expect(Math.hypot(x, z)).toBeLessThan(near + 0.1);
+  expect(Math.hypot(x, z)).toBeGreaterThan(near - 1);
 });
 
 it('łatwy rozdziela taktyki i chroni pierwsze dwie fale', async () => {
@@ -318,6 +365,25 @@ it.each([true, false])(
     expect(g.current.shaken).toBe(recent);
   },
 );
+
+it('strzelec nie cofa się drugi raz, zanim nie minie odpoczynek od odwrotu', async () => {
+  const { regroupS, regroupRestS } = tuning.enemies.tactics;
+  const a = await setup(false);
+  const g = a.spawn('gunner');
+  const leaders = [2, 4, 6].map((x) => a.spawn('warden', x));
+  a.kill(leaders[0]!);
+  a.step();
+  expect(g.current.shaken).toBe(true);
+  a.step(Math.ceil((regroupS + 0.5) * 60));
+  expect(g.current.shaken).toBe(false);
+  a.kill(leaders[1]!);
+  a.step();
+  expect(g.current.shaken).toBe(false);
+  a.step(Math.ceil(regroupRestS * 60));
+  a.kill(leaders[2]!);
+  a.step();
+  expect(g.current.shaken).toBe(true);
+});
 
 it('agresja tylko w promieniu 10 m, na 4 s, bez kumulacji i skrócenia zapowiedzi, maszyna obojętna', async () => {
   const a = await setup(false);

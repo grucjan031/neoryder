@@ -2,7 +2,7 @@ import { Box3, Group, Vector3 } from 'three';
 import type { BufferGeometry, Object3D } from 'three';
 import type { LevelGateLook } from '../world/levelSchema';
 import { cloneCityModel } from './cityModels';
-import { batchStaticGeometry } from './staticBatch';
+import { batchStaticGeometry, stackStaticMaterials } from './staticBatch';
 
 /**
  * Wygląd bramy misji: modele zamiast jednolitej płyty. Sama zapora (kolizja) otwiera się od razu,
@@ -38,8 +38,10 @@ export class LevelGateView {
       object.scale.setScalar(def.scale ?? 1);
       this.leafFor(object).add(object);
     });
-    for (const { holder } of this.leaves.values())
-      batchStaticGeometry(holder, this.geometries);
+    for (const { holder } of this.leaves.values()) {
+      batchStaticGeometry(holder, this.geometries, { shareMaterials: true });
+      stackStaticMaterials(holder, this.geometries);
+    }
     const size = new Box3().setFromObject(this.root).getSize(new Vector3());
     this.travel = this.look.travelM ?? size.y + 0.1;
     this.apply();

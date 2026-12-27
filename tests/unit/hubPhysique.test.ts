@@ -34,6 +34,8 @@ it('sylwetki mieszkańców są ciągłe: naszyty detal nie odrywa się od tkanin
   const step = 0.004;
   for (const npc of npcs) {
     const s = { ...NEUTRAL, ...npc.look?.physique };
+    // Jedno `expect` na osobę: osobne dla każdego punktu trwało 9 s, a pod obciążeniem ponad limit.
+    let worst = { distance: 0, at: '' };
     for (let y = 0.3; y < 1.6; y += 0.02)
       for (let x = -0.7; x <= 0.7; x += 0.02)
         for (const z of [-0.12, 0, 0.12]) {
@@ -44,11 +46,14 @@ it('sylwetki mieszkańców są ciągłe: naszyty detal nie odrywa się od tkanin
             [0, 0, step],
           ] as const) {
             const b = new Vector3(...shapePoint([x + dx, y + dy, z + dz], s));
-            expect(a.distanceTo(b), `${npc.id} ${x} ${y} ${z}`).toBeLessThan(
-              step * 3,
-            );
+            const gap = a.distanceTo(b);
+            const distance = Number.isNaN(gap) ? Infinity : gap;
+            if (distance > worst.distance)
+              worst = { distance, at: `${x} ${y} ${z}` };
           }
         }
+    expect(worst.distance, `${npc.id} ${worst.at}`).toBeGreaterThan(0);
+    expect(worst.distance, `${npc.id} ${worst.at}`).toBeLessThan(step * 3);
   }
 });
 

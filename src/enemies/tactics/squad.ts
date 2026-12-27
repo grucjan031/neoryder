@@ -246,6 +246,8 @@ export class SquadTactics {
         !alive(e) ||
         o.lastFlank ||
         (e === anchor && count > 1) ||
+        // Obchodzi ten, kto stoi na otwartym; zza osłony wyciąga dopiero wypieranie.
+        (!flush && this.deps.cover?.reservations.holds(e.id)) ||
         ((e.definition.grenade || e.definition.mortar) && flush)
       )
         continue;
@@ -270,6 +272,30 @@ export class SquadTactics {
     o.side = side;
     o.travelS =
       o.enemy.definition.kind === 'gunner' ? this.roleS : this.t.flankTimeoutS;
+    this.march(o);
+  }
+
+  private march(o: Orders): void {
+    const t = this.t.tactics;
+    // Marsz przerywa przerwę po serii, więc nie może być od niej krótszy.
+    o.marchS = Math.max(t.flankMarchS, o.enemy.definition.cooldownS);
+    o.haltS = t.flankHaltS;
+  }
+
+  /** Strzelec w obejściu przystaje na serię, gdy widzi gracza. Bez strzału w `flankHaltS` rusza dalej. */
+  private halts(o: Orders, dt: number): boolean {
+    if (o.enemy.definition.kind !== 'gunner' || this.camp.leftS > 0)
+      return false;
+    if (o.enemy.current.state === 'cooldown') this.march(o);
+    if (o.marchS > 0) o.marchS -= dt;
+    else if (o.visible) {
+      if (o.haltS > 0) {
+        o.haltS -= dt;
+        return true;
+      }
+      this.march(o);
+    }
+    return false;
   }
 
   /** Cel końcowy wchodzi do wsadu nawigacji przed zamianą na węzeł pośredni. */
@@ -291,9 +317,19 @@ export class SquadTactics {
       return;
     if (s.shaken) {
       if (!o.retreat) return;
+      // Na miejscu od razu wraca do walki, już zza osłony.
+      if (
+        !o.medic &&
+        !o.fled &&
+        Math.hypot(o.retreat.x - s.position.x, o.retreat.z - s.position.z) <=
+          this.t.tacticArrivalM
+      ) {
+        o.moraleS = 0;
+        return;
+      }
       Object.assign(o.goal, o.retreat);
     } else {
-      if (o.travelS <= 0 || !o.side) return;
+      if (o.travelS <= 0 || !o.side || this.halts(o, dt)) return;
       const d = e.definition;
       const r = d.preferredRange ?? d.flankDistanceM ?? d.attackRange;
       if (d.kind === 'gunner') this.deps.director!.slot(e.id, 'shot', r);

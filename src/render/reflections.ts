@@ -9,7 +9,7 @@ import type {
   WebGLRenderer,
 } from 'three';
 import { BloomPass } from './bloom';
-import { drawKind, eachVisible } from './frameScene';
+import { drawKind, eachVisible, oneMaterial } from './frameScene';
 import { renderWithViewmodel } from './viewmodelLayer';
 import type { PassLists } from './viewmodelLayer';
 import { frameProfiler } from './frameProfiler';
@@ -82,7 +82,7 @@ export class WetNormals {
         swappedMeshes.push(mesh);
         swappedMaterials.push(mesh.material);
         mesh.material = Array.isArray(mesh.material)
-          ? mesh.material.map((m) => this.material(m, kind, wet))
+          ? oneMaterial(mesh.material.map((m) => this.material(m, kind, wet)))
           : this.material(mesh.material, kind, wet);
       });
       renderWithViewmodel(renderer, scene, camera, viewmodelDepth, lists);

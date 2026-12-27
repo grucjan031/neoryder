@@ -2580,6 +2580,9 @@ export const tuning = {
       suppressSpread: 1.4,
       /** Najdalszy punkt trasy flankującego, liczony kątem wokół gracza. */
       flankLeadDeg: 45,
+      /** Strzelec w obejściu idzie co najmniej tyle między seriami i najdłużej tyle stoi, czekając na strzał. */
+      flankMarchS: 1.6,
+      flankHaltS: 1.2,
       campRadiusM: 3,
       flushS: 6,
       flushRestS: 10,
@@ -2588,6 +2591,8 @@ export const tuning = {
       lossWindowS: 8,
       lossFraction: 0.5,
       regroupS: 2.5,
+      /** Ten sam strzelec cofa się po stratach najwyżej raz na tyle sekund. */
+      regroupRestS: 12,
       hesitateS: 0.8,
       rushS: 4,
       rushSpeed: 1.15,

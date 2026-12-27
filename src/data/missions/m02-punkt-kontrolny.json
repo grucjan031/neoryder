@@ -63,6 +63,7 @@
     {
       "id": "exit",
       "kind": "exit",
+      "yaw": 1.571,
       "label": "Wycofaj się przez bramę zachodnią",
       "position": {
         "x": 8,

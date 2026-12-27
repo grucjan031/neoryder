@@ -705,11 +705,13 @@ Potrzebuje kontaktu wzrokowego i strzelca do prowadzenia ognia. Sama grupa wręc
 Bossowie, kopie, niezaalarmowane straże i wrogowie w marszu do celu misji pozostają poza przydziałem.
 Przydział trwa 6–9 s. Śmierć, ogłuszenie i utrata widoczności przerywają go. Strumień `fork('squad')` jest niezależny od losowania tokenów.
 
-- `suppress` utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
+- `suppress` podchodzi między seriami na skuteczny dystans (`preferredRange + rangeTolerance`) i tam utrzymuje linię ognia lub osłonę. Przerwa między seriami wynosi 75%, rozrzut 140%. Budżet tokenów i długość celowania pozostają bez zmian.
 - `flank` przypada najwyżej jednej osobie, od sześciu walczących dwóm. Poprzedni flankujący pomija kolejne rozdanie.
   Punkt boczny leży w połowie zakresu 60–120° od prowadzącego ogień względem gracza. Strzelec używa preferowanego dystansu,
   szturmowiec promienia obejścia. Trasa idzie po łuku: cel wyprzedza flankującego najwyżej o `flankLeadDeg` (45°) wokół gracza,
-  dzięki czemu nikt nie przechodzi mu przed twarzą. Cel trafia do wspólnego wsadu nawigacji. W scenach bez grafu lokalna trasa sprawdza podłoże i przejazd kapsuły obok mebla.
+  dzięki czemu nikt nie przechodzi mu przed twarzą. Strzelec, który widzi gracza, przystaje w drodze na serię: idzie co najmniej
+  `flankMarchS` (1,6 s, nie krócej niż własna przerwa), a na strzał czeka najwyżej `flankHaltS` (1,2 s).
+  Strzelca siedzącego za osłoną obejście pomija, wyciąga go dopiero wypieranie. Cel trafia do wspólnego wsadu nawigacji. W scenach bez grafu lokalna trasa sprawdza podłoże i przejazd kapsuły obok mebla.
 - `hold` zachowuje normalny rytm ataku. Szturmowcy podczas wypierania dostają rozdzielone dojścia także bez partnera w zapowiedzi.
 
 **Wypieranie.** Pobyt w promieniu 3 m powyżej progu trudności uruchamia `flush` na 6 s, potem co najmniej 10 s przerwy.
@@ -720,6 +722,8 @@ Przerwanie próby zużywa przydział. Bez obu archetypów nie powstaje żaden ł
 
 **Morale.** Dowódcą jest elita albo wsparcie. Śmierć dowódcy lub przekroczenie progu połowy strat w ruchomym oknie 8 s
 powoduje u zdyscyplinowanych 2,5 s odwrotu do dalszej osłony lub 0,8 s wahania przed kolejnym atakiem wręcz.
+Strzelec, który ma już osłonę, zostaje w niej. Odwrót kończy się po dobiegnięciu, a następny jest możliwy po `regroupRestS` (12 s).
+Za osłoną walczy dalej także wtedy, gdy zna tylko zapamiętaną pozycję gracza.
 Bez dalszego punktu strzelec przeczekuje reakcję. Agresywny po śmierci sojusznika w promieniu 10 m przez 4 s porusza się 15% szybciej.
 Efekt odnawia się bez kumulacji. Bojaźliwy poniżej 30% zdrowia raz wycofuje się do żywego Sanitariusza lub za osłonę na maksymalnie 4 s.
 Maszyny nie reagują. Czasy odwrotu i wahania zależą od [trudności](difficulty.md). Po czasie walka wraca nawet bez dojścia.
