@@ -132,7 +132,8 @@ spawny przechodzą wspólną walidację podłóg, przeszkód i osiągalności po
 Test M01 sprawdza ciągły prześwit 3 m wzdłuż trasy po asfalcie przy otwartych
 bramach. Osobno przechodzi tę trasę kapsułą gracza, otwierając bramy i kończąc
 cele przez obecność w strefach. Test przechodzi również obie kładki od rampy
-wejściowej do rampy zejściowej.
+wejściowej do rampy zejściowej. Rampy kładek na zapleczu (pokład x 195–216,8) kończą się
+ponad 1,2 m od bram na x=188 i x=224, więc bieg nie wchodzi w drzwi.
 
 `LevelRuntime` nie importuje renderu ani DOM. Wyzwala spotkanie raz, sprawdza
 zależności i wyznacza otwarte bramy. Host tworzy WaveDirector ze strumieniem
@@ -489,6 +490,9 @@ i rurociąg wzdłuż estakady, wciągarki z kołami linowymi w maszynowni, most 
 i kadzie z żarem nad przepaścią, płyta lądowiska z kołem i H (`mis_ladowisko`)
 oraz szyb windy ewakuacyjnej. Za attyką stoją sąsiednie hale i kominy Hut, poza
 zasięgiem gracza. Grodzie to rolety i kraty z modeli. Bryły rozgrywki się nie zmieniły.
+Posadzkę dzielą `roofFields` (betonowy chodnik przy pomoście, dalej pola papy i płyt co 8 m)
+i `deckFields` (krata z łatami z blach); na nich dylatacje, wpusty, pola odkładcze i kierunek
+ruchu. Profil `foundryRain` rozjaśnia dachy światłem nieba 3,6.
 
 Rozszerzenia formatu: `objectiveAfter` wiąże cel ze spotkaniem (karta po
 `oslona-ladowiska`); warunek blokuje ukończenie również przez debug, ale zachowuje
@@ -506,7 +510,7 @@ między teleportacją a czyszczeniem. Testy: `missionChase.test.ts`,
 
 ## M07 — Nocny dyżur
 
-Generator `node tools/levels/buildM07.mjs` zapisuje poziom i siedem fal `m07*`.
+Generator `node tools/levels/buildM07.mjs` zapisuje poziom, a z `--data` także siedem fal `m07*`.
 Trasa biegnie w osi +X (0–332 m), Nadia dołącza na starcie. Sekcje: `bulwar`
 (Bulwar nocą, kuchnia budki z makaronem, krata w zapleczu), `estakada` (pomost za
 przychodnią), `przychodnia` (hala z boksami zabiegowymi i magazyn z chłodziarką),
@@ -514,6 +518,15 @@ przychodnią), `przychodnia` (hala z boksami zabiegowymi i magazyn z chłodziark
 pod estakadą i winda towarowa). Neony w palecie ADR 0006: bursztyn, zieleń,
 fiolet, błękit i ciepła biel; czerwień, cyan i magenta zostają dla wrogów, gracza
 i Rezonansu.
+
+Każdy odcinek ma własny wygląd: ceglany Bulwar z zamkniętymi lokalami, girlandami i windą
+z Niecki za plecami; miętowa kuchnia z kafli rybnych; pomost z panoramą, kremową elewacją
+Helixy i witryną apteki; miętowa hala z boksami za szkłem i łóżkami zabiegowymi; magazyn
+w kości słoniowej z regałami, chłodziarkami i żółtymi liniami alei; grafitowy korytarz szaf
+serwerowych; bruk targu pod estakadą ze straganami i winda towarowa. Ściany mają przęsła
+z modeli cofnięte za dawne lico, a osłony stoją w dawnych obrysach, więc kolizja, trasy
+i pola widzenia strażników się nie zmieniły. Dron hali widzi przez przejście środek
+magazynu: skradając się, trzymaj się północnej ościeżnicy.
 
 Cele: `krata` (`interact`, 1,5 s), `kapsula` (`pickup` po kracie), `serwer`
 (`defend`, 1 s podpięcia i 8 s transferu, fala `m07Serwer` przy 60%), `exit`
@@ -550,13 +563,18 @@ Motyw `neonStreet`. Stara kamienica (cegła, drzwi mieszkań, zamknięta apteka 
 za kratą, galerie z praniem) i to, co dostawiła do niej Helixa: białe moduły śluzy sanitarnej,
 taśma „strefa zamknięta”, kombinezony, nosze i namiot. Pralnia ma ściany pralek, magiel i suszarnie,
 dziedziniec doki, winda żółty portal. Nad każdym przejazdem świeci zielona listwa i tablica celu.
+Każdy odcinek ma pas środkowy i boczny z tabeli `SIDES`: jezdnia i chodnik kordonu, lastryko
+i mozaika pralni, aleja z wydeptanymi trawnikami w studni, jezdnia między rampami dziedzińca.
+Kraty bram składają się z dwóch odwróconych modeli, bo model pokazuje pręty z jednej strony.
+Profil `quarantineRain` daje światło nieba 3,4.
 
 Spotkania: `kordon`, `oslona-a/b/c`, następnie `ewakuacja-1/2` przy 20/60%
 obrony windy. Osłony blokują otwarcie śluz przez `objectiveAfter`.
 Bramy wymagają kolejno patrolu, otwarcia każdej śluzy, przeprowadzenia każdej
 grupy i ukończenia obrony. Pięć checkpointów rozpoczyna kolejne sekcje.
 Szron dołącza przez `allies` od startu. Dziesięciu neutralnych NPC (3+3+4)
-czeka przy śluzach; bez hurtboxów, broni i nowego AI. Po zaliczeniu powiązanego
+czeka przy śluzach; bez hurtboxów, broni i nowego AI. Dalej niż
+`prototypes.escort.drawDistanceM` od gracza nie są rysowani ani animowani. Po zaliczeniu powiązanego
 celu `reach` host przekazuje widokowi stan `evacuated`, ukrywając grupę.
 Pozostali NPC celów (np. M05) zachowują dotychczasowe zachowanie.
 
@@ -607,6 +625,8 @@ Teksty odświeżane co klatkę (zegary misji) zapisuj tylko po zmianie: ponowny 
 
 Misje ze `staticBatching` mają na końcu dwa dodatkowe kroki. `shareMaterials` łączy jednolite materiały (bez tekstury, własnego shadera i przezroczystości) w jeden: kolor, chropowatość i metaliczność trafiają do wierzchołków (`flatMaterials.ts`). `stackStaticMaterials` składa pozostałe nieświecące materiały w jedną geometrię z grupami. Obraz nadal rysuje grupę na materiał, ale przebieg normalnych i maska poświaty dają grupom ten sam materiał zastępczy, więc rysują całość jednym wywołaniem (`oneMaterial`). Po scaleniu nie wolno szukać statyki po nazwie materiału; podmiany trzeba zrobić przed `batchStatic`. Modele z `grid: true` mają tylko drugi krok, bo ich lampy gasną przez zmianę koloru własnego materiału. Szyby łączą się w komórkach 8 m, a pachołki jednego modelu są instancjami.
 
+Poza statyką wspólne siatki mają też: szyldy o jednym rozmiarze tekstury (`signBatch.ts`, tablica tekstur; do wczytania kompletu każdy szyld rysuje się sam), słupki bramek laserowych (`hazardView.ts`) i uśpione wieżyczki spotkań (`mountPosts.ts`, składane od nowa po każdej zmianie stanowisk).
+
 Najgorszy kadr misji powinien mieścić się w ok. 600 wywołaniach rysowania (jakość wysoka, 1920×1080, bez walki).
 
 ## M12 — Śluza
@@ -623,7 +643,7 @@ Sprawdzenie mechanik w scenie `?scene=mission&mission=m12-sluza&debug=1` po odbl
 
 ## Zakład Kalibracji (M13)
 
-Od śluzy przez magazyn i trzy skrzydła prowadzi trasa do hali 36 × 36 m oraz wschodniej windy. Osiem wnętrz korzysta z profilu `indoorIndustrial`. Każde ma cztery podwieszane lampy i dwie przyścienne listwy. Na galerię strzelców nad zachodnim wejściem prowadzi z boku hali piętnaście stopni na wysokość 3,6 m. Sterownia hali ma osobny bieg dziesięciu stopni. Sześć kolumn osłania stanowisko K-112. Przy rozbitych kapsułach i skrzyniach poziom przekazuje sześć punktów `debrisAnchors` do Chwytu Lind. Statyczne postacie przy windzie korzystają z `objectiveNpcs`. Kontrola regeneracji danych: `node tools/levels/buildM13.mjs`.
+Od śluzy przez magazyn i trzy skrzydła prowadzi trasa do hali 36 × 36 m oraz wschodniej windy. Osiem wnętrz korzysta z profilu `kuroganeSecretLab`. Ściany składają się z przęseł (`_dress.mjs` i `_rooms.mjs`): śluza ma stojaki na kombinezony i kolektory, magazyn regały i zawory chłodziwa, Skrzydło Wschodnie błękit, telemetrię i okna obserwacyjne, Zachodnie bursztyn, szynoprzewody i kolumny kablowe, punkt socjalny jasne lastryko z kuchnią, Północne fiolet i sztuczny świetlik, hala błękitne kolumny z pierścieniem słów nad K-112, a winda bursztyn. Zielona listwa i strzałka oznaczają przejście do kolejnej części. Na galerię strzelców nad zachodnim wejściem prowadzi z boku hali piętnaście stopni na wysokość 3,6 m. Sterownia hali ma osobny bieg dziesięciu stopni. Sześć kolumn osłania stanowisko K-112. Przy rozbitych kapsułach i skrzyniach poziom przekazuje sześć punktów `debrisAnchors` do Chwytu Lind. Statyczne postacie przy windzie korzystają z `objectiveNpcs`. `node tools/levels/buildM13.mjs` zapisuje poziom, a z `--data` także misję i fale.
 
 ## Niecka i bocznice Hut (M14)
 
@@ -641,11 +661,15 @@ Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Tr
 
 Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatrzymują przejście do czasu pokonania posiłków. Boczną trasę otwiera krata. Biurko Marty wyzwala rozmowę, a stanowisko Bajta wiąże obronę z pozycją eskorty.
 
+Ściany parteru i pionu to przęsła `D.wall` przed niewidocznymi bryłami: na rampie żaluzje i bramy dostaw, dalej żebrowany beton Orbis, a na piętrze szafy serwerowe, za których oknami świecą reklamy Bulwaru. Przy grodziach szafy zostawiają wolny pas 1,2 m. Podłoga korytarza z bramkami jest jedną płytą, bo laser musi mieścić się w obrysie jednej podłogi, a kanał łączy się z korytarzem siatką przejść. Odkrytą rampę zamyka ukryta ściana z `_envelope.mjs`: zatrzymuje gracza, a pociski przepuszcza. Generator zapisuje sam poziom; z `--data` także misję i fale.
+
 ### Podstacje M17
 
 Flaga staticBatching uruchamia dodatkowe scalanie statyki komórkami oraz jeden przebieg naklejek po inicjalizacji pokoju. M17 ma trzy odnogi od wspólnego szybu. Lampy grid i trzy pasma okien gasną po sygnale blackoutOn. Emisyjne oznaczenia drogi powrotnej i sygnał Masztu są zasilane niezależnie.
 
 Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię Tamy. Szklana bariera tarasu ma niewidzialny kolider. Stan zaciemnienia steruje lampami bez wygładzania, panelami oraz oknami fasad i pierścieni panoramy. Fala przechodzi przez trzy pasma co 0,3 s. Około 10% wcześniej zapalonych okien przechodzi na ciepłe światło akumulatorów. Na Maszcie pozostają trzy czerwone lampy ostrzegawcze o częstotliwości 1 Hz.
+
+Każda odnoga ma własny zestaw przęseł w tablicy `looks` z `tools/levels/buildM17.mjs`: Huty – regały cewek, kombinezony i szyny pod betonem reaktora, Bulwar – żaluzje i rolety pod estakadą, Tama – panele manometrów i kolektory rur. Kolorowy pas na posadzce węzła wskazuje odnogę. W podejściach moduły stoją w niszach za dawnym licem ściany, więc przejście zachowuje 5 m; w halach są bryłami z modelem. Lampy grid pozostają w limicie 50, a półcień hal rozjaśnia profil pogody `substationDrizzle` (mżawka z `drizzleWind` i mocniejsze światło nieba), linia opraw pod pomostem Hut oraz jasny beton i świecące listwy Tamy. Czerwone lampy Masztu mają wpis w `auditIgnore`. Panele nowych opraw trafiają na koniec `displayPanels`, bo tłumaczenia wskazują tablice po indeksie. `--data` zapisuje też misję i fale.
 
 ### Targ na Bulwarze w M18
 

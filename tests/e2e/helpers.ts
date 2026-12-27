@@ -23,6 +23,48 @@ export async function waitSimSteps(page: Page, steps: number): Promise<void> {
 }
 
 /**
+ * Powtarza komendę co `steps` kroków symulacji, aż pole zapytania debug będzie prawdą, i w tej samej
+ * klatce zatrzymuje symulację (`timescale 0`). Odlicza wewnątrz strony, więc opóźnienia zapytań testu
+ * nie zużywają limitów czasu w grze; po sprawdzeniach test wznawia grę komendą `timescale 1`.
+ */
+export async function commandUntilFrozen(
+  page: Page,
+  line: string,
+  steps: number,
+  query: { key: string; field: string },
+): Promise<void> {
+  const reached = await page.evaluate(
+    ({ line, steps, query, timeout }) =>
+      new Promise<boolean>((resolve) => {
+        const deadline = performance.now() + timeout;
+        let next = 0;
+        const frame = () => {
+          const game = window.__neoryder;
+          const state = game?.query(query.key) as
+            Record<string, unknown> | null | undefined;
+          if (game && state?.[query.field] === true) {
+            game.command('timescale 0');
+            resolve(true);
+            return;
+          }
+          if (performance.now() > deadline) {
+            resolve(false);
+            return;
+          }
+          if (game && game.tick() >= next) {
+            game.command(line);
+            next = game.tick() + steps;
+          }
+          requestAnimationFrame(frame);
+        };
+        frame();
+      }),
+    { line, steps, query, timeout: SIM_TIMEOUT },
+  );
+  expect(reached, `${line} → ${query.key}.${query.field}`).toBe(true);
+}
+
+/**
  * Odbiera nagrodę po runie, jeśli nakładka wyboru kart jest widoczna (karta 1 + Enter);
  * bez nakładki nic nie robi. Wołać przed kliknięciem przycisków podsumowania runu.
  */

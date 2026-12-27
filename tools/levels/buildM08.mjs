@@ -36,6 +36,7 @@ const level = {
   name: 'Bulwar — odcięty blok mieszkalny',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'quarantineRain',
   ambience: [
     { kind: 'radio', position: { x: 20, y: 2, z: -3 }, radiusM: 20 },
     { kind: 'beep', position: { x: 70, y: 2, z: 2 }, radiusM: 24 },
@@ -86,6 +87,14 @@ const D = dresser(level);
 const { box, hull, put, light, decal, against } = D;
 
 // ---------- Układ: pięć odcinków o różnej szerokości, podłoga na poziomie gracza.
+// Posadzka: pas środkowy z tabeli niżej, po bokach pas z `SIDES` [materiał, szerokość].
+const SIDES = {
+  kordon: ['kz_platform_paver', 2.4],
+  'skrzydlo-a': ['kz_clinic_floor', 2.6],
+  'skrzydlo-b': ['dol_hall_paver', 3.7],
+  dziedziniec: ['kz_wet_floor', 8.2],
+  winda: ['kz_wet_floor', 3.4],
+};
 const SECTIONS = [
   ['kordon', 'Kordon kwarantanny', 0, 40, 7, false, 'asphalt'],
   [
@@ -128,8 +137,25 @@ const SECTIONS = [
 for (const [id, name, start, end, half, roof, floor] of SECTIONS) {
   const center = (start + end) / 2;
   level.sections.push({ id, name, zone: zone(center, end - start, half * 2) });
-  for (let x = start; x < end; x += 4)
-    box(x + 2, -0.5, 0, 4, 1, half * 2, floor);
+  const [side, wide] = SIDES[id];
+  for (let x = start; x < end; x += 4) {
+    // Podwórze ma aleję przez środek i wydeptane trawniki po bokach.
+    const path = id === 'skrzydlo-b' ? 3.2 : half - wide;
+    box(x + 2, -0.5, 0, 4, 1, path * 2, floor);
+    if (path < half - wide)
+      for (const s of [-1, 1])
+        box(
+          x + 2,
+          -0.5,
+          (s * (path + half - wide)) / 2,
+          4,
+          1,
+          half - wide - path,
+          Math.floor((x - start) / 4) % 5 < 3 ? 'nat_lichen' : 'dol_hall_paver',
+        );
+    for (const s of [-1, 1])
+      box(x + 2, -0.5, s * (half - wide / 2), 4, 1, wide, side);
+  }
   // Kolizja ścian bez zmian: jedna bryła na bok, 12 m wysokości.
   for (const s of [-1, 1])
     hull(center, 6, s * (half + 0.5), end - start, 12, 1);
@@ -551,7 +577,14 @@ const dockFaces = {
     upper: 'overpass_concrete',
   },
 };
-const bars = { models: [['res_holding_cage_bars', 1.5]], open: 'lift' };
+// Krata jest jednostronna: druga, odwrócona, pokazuje pręty także od strony odcinka za bramą.
+const bars = {
+  models: [
+    ['res_holding_cage_bars', 1.5],
+    ['res_holding_cage_bars', 1.5, 0, HALF_PI, 0.15],
+  ],
+  open: 'lift',
+};
 const fenceGate = {
   models: [
     ['run32_gate', 1.36, -1.5],
@@ -579,12 +612,14 @@ function gate(
   });
   D.gate(id, block(x, 2, 0, 0.4, 4, 6, 'metal'), after, {
     ...look,
-    models: look.models.map(([model, scale, z = 0]) => ({
-      model,
-      position: v(x, 0, z),
-      yaw: -HALF_PI,
-      scale,
-    })),
+    models: look.models.map(
+      ([model, scale, z = 0, yaw = -HALF_PI, dx = 0]) => ({
+        model,
+        position: v(x + dx, 0, z),
+        yaw,
+        scale,
+      }),
+    ),
   });
   // Ościeża z taśmą, zielona listwa i tablica: z daleka widać, którędy dalej.
   for (const s of [-1, 1]) {
@@ -723,6 +758,86 @@ for (const [x, half] of [
   against('blk_bags', at, x + 7.4);
   D.frame(at).mount('run32_hamper', x - 0.4 + 9.6, 0, 0.48);
 }
+
+// ---------- Warstwy posadzki: krawężniki, pasy ruchu, dylatacje i wpusty zamiast pustych płyt.
+const paint = (x, z, w, h, yaw, tint, opacity = 0.8) =>
+  decal('floor_lane_line', x, z, w, h, yaw, opacity, tint ? { tint } : {});
+const SEAM = '#1b2030';
+// Kordon: krawężnik, przerywana oś jezdni i pasy przed punktem kontrolnym.
+for (const s of [-1, 1]) {
+  for (let x = 4; x < 40; x += 8) paint(x, s * 4.6, 8, 0.6, 0, '#8d93a6', 0.9);
+  D.line(28, s * 3.6, 38.6, s * 3.6);
+}
+for (const x of [3, 9.5, 19.5, 26, 32]) paint(x, 0, 3, 0.7, 0);
+for (const z of [-3, -1, 1, 3]) paint(39, z, 3, 1.1, 0, null, 0.7);
+// Pralnia: ciąg pieszy wzdłuż osi i wpusty przy pralkach.
+for (const s of [-1, 1])
+  for (const [a, b] of [
+    [40.4, 65],
+    [67, 89],
+    [91, 99.4],
+  ])
+    D.line(a, s * 3.2, b, s * 3.2);
+for (const [x, z] of [
+  [48, -6.6],
+  [56, -6.6],
+  [74, 7],
+  [96, 6.6],
+])
+  decal('res_drain_stain', x, z, 1.6, 1.6, 0, 0.85);
+decal('med_floor_wayline', 53, 0, 9, 1, 0, 0.75);
+decal('med_floor_wayline', 78.6, 0, 9, 1, 0, 0.75);
+// Studnia: rynsztok pod krawędzią galerii, dylatacje i oś ewakuacji.
+for (const s of [-1, 1])
+  for (let x = 104; x < 160; x += 8) paint(x, s * 8.3, 8, 0.8, 0, SEAM, 0.9);
+for (let x = 100; x < 160; x += 20)
+  for (const s of [-1, 1]) {
+    paint(x + 6, s * 3.2, 12, 0.7, 0, '#8d93a6', 0.9);
+    for (const e of [0, 12])
+      paint(x + e, s * 5.75, 5.1, 0.7, HALF_PI, '#8d93a6', 0.9);
+  }
+for (let x = 104; x < 160; x += 8) paint(x, 0, 6.3, 0.45, HALF_PI, SEAM, 0.8);
+for (const x of [106, 116, 148.5])
+  decal('med_floor_wayline', x, 0, 7, 1, 0, 0.75);
+for (const [x, z] of [
+  [109, 6.8],
+  [124, -6.8],
+  [147, 6.8],
+  [156, -6.8],
+])
+  decal('res_drain_stain', x, z, 1.8, 1.8, 0, 0.9);
+// Dziedziniec: jezdnia dla wózków między betonowymi rampami, stanowiska i strefy zakazu.
+for (const s of [-1, 1])
+  for (const [a, b] of [
+    [160.4, 185],
+    [187, 209],
+  ])
+    D.line(a, s * 5.8, b, s * 5.8);
+for (const x of [168, 176, 184, 192, 200, 208])
+  for (const s of [-1, 1]) paint(x, s * 9.9, 7.9, 0.45, HALF_PI, SEAM, 0.85);
+for (const x of [163, 175, 190, 205])
+  decal('run32_lane', x, 0, 5.6, 3.4, 0, 0.75);
+for (const [x, s] of [
+  [180, -1],
+  [201, -1],
+  [181, 1],
+  [203, 1],
+])
+  decal('floor_pallet_bay', x, s * 11, 4.4, 3, 0, 0.8);
+for (const [x, z] of [
+  [170, -8.6],
+  [189, 9],
+  [207, -8.6],
+])
+  decal('res_drain_stain', x, z, 1.8, 1.8, 0, 0.9);
+// Winda: pole obrony i droga do kraty.
+for (const s of [-1, 1]) {
+  D.line(212.4, s * 6.6, 235, s * 6.6);
+  D.line(237, s * 4.2, 251, s * 4.2);
+  decal('floor_pallet_bay', 228.6, s * 8.2, 4, 2.8, 0, 0.8);
+}
+for (const x of [216, 224, 232, 240]) paint(x, 0, 13, 0.45, HALF_PI, SEAM, 0.7);
+decal('floor_pallet_bay', 242, 0, 5, 5, 0, 0.8);
 
 // ---------- Kordon: porzucony wóz, śluza sanitarna, płoty i taśma.
 put('city_wrecked_car', 24, 0, 4);

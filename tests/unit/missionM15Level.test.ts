@@ -51,15 +51,15 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
     [892, 440, 0, 172, 95, 11],
     [310, 117, 0, 35, 35, 8],
     [753, 469, 0, 169, 97, 21],
-    [1075, 616, 0, 86, 90, 12],
+    [1179, 670, 0, 181, 92, 12],
     [1248, 451, 0, 40, 71, 19],
-    [442, 87, 0, 39, 101, 35],
-    [892, 579, 0, 174, 82, 21],
+    [1303, 718, 0, 125, 168, 47],
+    [1048, 663, 0, 275, 82, 21],
     [813, 519, 0, 132, 155, 30],
     [978, 476, 0, 86, 55, 14],
     [646, 120, 0, 158, 43, 16],
     [936, 250, 0, 128, 42, 13],
-    [750, 208, 0, 232, 50, 16],
+    [1854, 533, 0, 100, 166, 14],
     [1183, 258, 0, 239, 50, 14],
   ]);
 });
@@ -867,10 +867,20 @@ it('obraca ramę wyjścia przodem do nadchodzącego gracza', () => {
         ) < 1e-6 && Math.abs(o.rotation.y - exit.yaw!) < 1e-6,
     );
     expect(frame, mission.id).toBeDefined();
-    // Checkpoint przed wyjściem leży po stronie, na którą rama patrzy.
-    const to = levelDefinitions
-      .get(mission.level!)!
-      .checkpoints.at(-1)!.position;
+    // Gracz nadchodzi od poprzedniego celu, a gdy ten leży przy samej ramie albo jest ich kilka, od ostatniego checkpointu.
+    const before = mission.objectives.filter((o) =>
+      exit.unlockAfter?.includes(o.id),
+    );
+    const last =
+      before.length === 1 && 'position' in before[0]!
+        ? before[0].position
+        : undefined;
+    const near =
+      !last ||
+      Math.hypot(last.x - exit.position.x, last.z - exit.position.z) < 2;
+    const to = near
+      ? levelDefinitions.get(mission.level!)!.checkpoints.at(-1)!.position
+      : last;
     const dot =
       (to.x - exit.position.x) * Math.sin(exit.yaw) +
       (to.z - exit.position.z) * Math.cos(exit.yaw);

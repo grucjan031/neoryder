@@ -1,6 +1,12 @@
+// M17 „Przerwa w dostawie”: node tools/levels/buildM17.mjs (z katalogu repo); `--data` zapisuje też misję i fale.
+// Od węzła zbornego trzy odnogi: Huty (bursztyn, beton i szyny), Bulwar (taras pod estakadą, fiolet i błękit),
+// tama w Niecce (jasny beton, woda, ciepła biel).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
 import { envelope, planOf } from './_envelope.mjs';
+import { roomKit } from './_rooms.mjs';
+
 const id = 'm17-przerwa-w-dostawie';
 const v = (x, y, z) => ({ x, y, z });
 const box = (position, size) => ({ kind: 'box', position, size });
@@ -12,7 +18,7 @@ const level = {
   name: 'Przerwa w dostawie',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'drizzleWind',
+  weather: 'substationDrizzle',
   ambience: [
     { kind: 'water', position: v(0, -2, 61), radiusM: 26 },
     { kind: 'rumble', position: v(-5, -2, 62), radiusM: 20, gain: 0.12 },
@@ -95,6 +101,97 @@ function model(id, position, scale = 1, yaw = 0, solid = false) {
     { visible: false },
   );
 }
+const D = dresser(level);
+const { crate } = roomKit(level, D);
+const HALF_PI = Math.PI / 2;
+/** Panele dopisane na końcu listy: tłumaczenia tablic wskazują je po indeksie. */
+const latePanels = [];
+/** Oprawa liniowa z siatki: obudowa, świecąca płyta i światło pod nią. */
+function strip(p, color, intensity, range, along = 'x') {
+  const [w, d] = along === 'x' ? [3.4, 0.5] : [0.5, 3.4];
+  D.box(p.x, p.y + 0.15, p.z, w + 0.2, 0.18, d + 0.2, 'run31_graphite');
+  latePanels.push({
+    position: p,
+    size: v(w, 0.08, d),
+    color,
+    grid: true,
+    band: 0,
+    yaw: 0,
+  });
+  level.lights.push({
+    position: v(p.x, p.y - 0.5, p.z),
+    color,
+    intensity,
+    range,
+    grid: true,
+    band: 0,
+    groundGlow: false,
+  });
+}
+/**
+ * Rząd modułów przed licem ściany z pilastrami między nimi. Moduł dostaje bryłę,
+ * `floorAt(u)` podaje podłogę, gdy ściana biegnie wzdłuż rampy.
+ */
+const RECESS = 0.52;
+/** Moduł ścienny jako bryła z modelem: zatrzymuje ciała i pociski. `out` to odstęp tyłu od lica. */
+function solid(f, name, u, y, out) {
+  const { min, max } = boundsOf(name);
+  const deep = max[2] - min[2];
+  const [x, py, z] = f.at(
+    u + (f.right * (max[0] + min[0])) / 2,
+    y + max[1] / 2,
+    out + deep / 2,
+  );
+  block(v(x, py, z), v(max[0] - min[0], max[1], deep), 'metal', {
+    model: name,
+    instance: true,
+    ...(f.yaw ? { rotation: v(0, f.yaw, 0) } : {}),
+  });
+}
+function row(
+  f,
+  from,
+  to,
+  list,
+  { floorAt = () => 0, pier, top, high = false, recess, fill } = {},
+) {
+  const w = Math.max(
+    ...list
+      .filter(Boolean)
+      .map((name) => boundsOf(name).max[0] - boundsOf(name).min[0]),
+  );
+  const n = Math.max(1, Math.floor((to - from) / (w + 0.24)));
+  const step = (to - from) / n;
+  for (let i = 0; i <= n; i++) {
+    const u = from + i * step;
+    const y = floorAt(u);
+    if (pier)
+      f.slab(
+        Math.max(from, u - 0.12),
+        Math.min(to, u + 0.12),
+        y - 0.4,
+        top ?? y + 4,
+        recess ? 0.03 : 0.24,
+        recess ? -RECESS : 0,
+        pier,
+      );
+    if (i === n) break;
+    const name = list[i % list.length];
+    if (!name) continue;
+    const mid = u + step / 2;
+    const { min, max } = boundsOf(name);
+    const base = floorAt(mid);
+    if (recess) {
+      // Podejścia mają 5 m: lico modułu zostaje w linii dawnej ściany, a moduł stoi w niszy za nią.
+      solid(f, name, mid, base, -0.02 - (max[2] - min[2]));
+      f.slab(u, u + step, base + max[1], recess, -RECESS, 0, fill);
+      f.slab(u, u + step, base - 0.5, base + 0.02, -RECESS, -0.02, pier);
+      continue;
+    }
+    if (high || max[2] - min[2] < 0.2) f.mount(name, mid, base, 0.004 - min[2]);
+    else solid(f, name, mid, base, 0.004);
+  }
+}
 function placard(position, label, color, yaw, w = 3.8, h = 0.66) {
   level.displayPanels.push({
     position,
@@ -121,15 +218,23 @@ function section(key, name, zone, indoor) {
 }
 const hub = box(v(0, 3, 0), v(20, 8, 20));
 section('wezel', 'Węzeł zborny', hub, true);
-block(v(0, -0.3, 0), v(20, 0.6, 20), 'quay_concrete');
+block(v(0, -0.3, 0), v(20, 0.6, 20), 'lab_epoxy_floor');
 block(v(0, 6.1, 0), v(20, 0.2, 20), 'metal');
-block(v(-10, 3, 0), v(0.3, 6, 20), 'concrete');
+block(v(-10, 3, 0), v(0.3, 6, 20), 'run8_concrete');
 for (const sign of [-1, 1]) {
   for (const z of [-10, 10])
-    block(v(sign * 6.25, 3, z), v(7.5, 6, 0.25), 'concrete');
-  block(v(10, 3, sign * 6.25), v(0.25, 6, 7.5), 'concrete');
-  lamp(v(sign * 5, 5.8, 2), white);
-  block(v(sign * 5, 0.65, 5), v(2.6, 1.3, 1.3), 'metal');
+    block(v(sign * 6.25, 3, z), v(7.5, 6, 0.25), 'run8_concrete');
+  block(v(10, 3, sign * 6.25), v(0.25, 6, 7.5), 'run8_concrete');
+  lamp(v(sign * 5, 5.8, 2), white, true, 0, 26, 13);
+  crate(
+    sign * 5,
+    0,
+    5,
+    2.6,
+    1.3,
+    1.3,
+    sign < 0 ? 'container_olive' : 'container_navy',
+  );
 }
 board(v(-3, 3, -9.8), ['HUTY →', 'BULWAR ↑', 'TAMA ↓']);
 placard(v(-9.76, 2, 0), 'WYJŚCIE', green, Math.PI / 2);
@@ -152,7 +257,14 @@ for (const [x, z, yaw] of [
 ]) {
   block(v(x, 5.72, z), v(0.3, 0.62, 0.3), 'metal');
   model('fus_overhead_cable_tray', v(x, 4.85, z), 0.95, yaw);
-  lamp(v(x * 1.36, 4.55, z * 1.36), amber);
+  lamp(
+    v(x * 1.36, 4.55, z * 1.36),
+    x ? amber : z < 0 ? violet : white,
+    true,
+    0,
+    24,
+    10,
+  );
   level.decals.push({
     texture: 'floor_hazard',
     surface: 'floor',
@@ -166,6 +278,59 @@ for (const z of [-4, 4])
   model('fus_junction_box', v(-9.55, 1, z), 0.85, Math.PI / 2);
 block(v(-7, 0.17, 0), v(2.8, 0.08, 2.8), 'steel_grating');
 for (const z of [-1.6, 1.6]) block(v(-7, 0.46, z), v(3.4, 0.92, 0.22), 'metal');
+// Oprawa węzła: rozdzielnie przy ścianach i pas na posadzce w kolorze każdej odnogi.
+{
+  const west = D.frame({ axis: 'z', face: -9.85, into: 1 });
+  row(west, -9.8, -5.2, ['run8_wall_coils'], {
+    pier: 'run31_graphite',
+    top: 6,
+  });
+  row(west, 5.2, 9.8, ['run8_wall_tiles'], { pier: 'run31_graphite', top: 6 });
+  for (const [at, list] of [
+    [{ face: -9.87, into: 1 }, ['run8_wall_tiles', 'run8_wall_console']],
+    [{ face: 9.87, into: -1 }, ['run8_wall_suits', 'run8_wall_coils']],
+    [
+      { axis: 'z', face: 9.87, into: -1 },
+      ['run8_wall_console', 'run8_wall_tiles'],
+    ],
+  ]) {
+    const f = D.frame(at);
+    row(f, -9.7, -2.9, list, { pier: 'run31_graphite', top: 6 });
+    row(f, 2.9, 9.7, [...list].reverse(), { pier: 'run31_graphite', top: 6 });
+    // Ościeża odnogi z taśmą.
+    for (const s of [-1, 1])
+      f.slab(
+        s * 2.62 - 0.1,
+        s * 2.62 + 0.1,
+        0,
+        4.4,
+        0.06,
+        0,
+        'hazard_stripes_worn',
+      );
+  }
+  for (const f of [west, D.frame({ face: -9.87, into: 1 })])
+    f.slab(-9.7, 9.7, 5.2, 5.36, 0.14, 0, 'run31_graphite');
+  for (const [x, z, yaw, tint] of [
+    [5, 0, 0, amber],
+    [0, -5, HALF_PI, violet],
+    [0, 6.4, -HALF_PI, white],
+  ])
+    level.decals.push({
+      texture: 'run31_trasa',
+      surface: 'floor',
+      position: v(x, 0.014, z),
+      size: { w: 5.4, h: 1.01 },
+      yaw: yaw,
+      tint,
+      opacity: 0.85,
+      lit: true,
+    });
+  D.outline(-7, 0, 4.4, 4.2);
+  D.outline(4, -4, 2.6, 2.6);
+  D.decal('oil_stain', 1.4, 2.6, 2.4, 2.4, 0.6, 0.6, { lit: false });
+  for (const x of [-7.6, 7.6]) strip(v(x, 5.7, -5.4), white, 22, 11);
+}
 function encounter(key, zone, points, enemies) {
   const wave = 'm17' + key.replace(/(^|-)(\w)/g, (_, a, b) => b.toUpperCase());
   level.encounters.push({ id: key, zone, wave, spawnPoints: points });
@@ -187,6 +352,61 @@ function encounter(key, zone, points, enemies) {
     ],
   });
 }
+const crates = ['container_ochre', 'container_navy', 'container_olive'];
+const looks = [
+  {
+    wall: 'run8_concrete',
+    pier: 'fus_reactor_concrete',
+    floor: 'pst_floor_slab',
+    baffle: 'run8_wall_coils',
+    ramp: ['run8_wall_coils', 'run8_wall_suits'],
+    sides: [null, null],
+    high: ['run8_wall_coils', 'run8_wall_tiles'],
+    entry: ['run8_wall_console', 'run8_wall_coils'],
+    end: ['run8_wall_coils', 'run8_wall_console', 'run8_wall_tiles'],
+    strips: [
+      [45, 3.6, white, 60],
+      [54, 3.6, white, 60],
+      [62.6, 3.6, amber, 52],
+      [62.6, -3.6, white, 52],
+      [50, -3.6, amber, 60],
+    ],
+  },
+  {
+    wall: 'run31_concrete',
+    pier: 'overpass_concrete',
+    floor: 'highway_asphalt_worn',
+    ramp: ['run31_ext_flute', 'run31_ext_louvre', 'city_shutter'],
+    sides: [
+      ['run31_ext_flute', 'city_shutter', 'run31_ext_louvre'],
+      ['run31_ext_louvre', 'run31_ext_flute', 'city_shutter'],
+    ],
+    entry: ['run31_ext_louvre', 'run31_ext_flute'],
+    strips: [
+      [45, -7.6, blue, 34],
+      [45, 7.6, violet, 34],
+      [53.6, 0, white, 40],
+    ],
+  },
+  {
+    wall: 'run31_concrete',
+    pier: 'lab_bunker_concrete',
+    floor: 'kz_wet_floor',
+    baffle: 'run32_wall_gauge',
+    ramp: ['run32_wall_gauge', 'run32_wall_hatch', 'run32_wall_rinse'],
+    sides: [['fus_wall_pipe_manifold'], null],
+    entry: ['run32_wall_gauge', 'run32_wall_hatch'],
+    // Dalej w prawo stoi brama śluzy.
+    end: ['run32_wall_hatch', 'run32_wall_gauge'],
+    endTo: 3.3,
+    endHigh: ['fus_wall_pipe_manifold'],
+    strips: [
+      [45, -5, white, 70],
+      [55.4, -5, white, 70],
+      [50.5, 2.4, white, 60],
+    ],
+  },
+];
 for (const [i, key] of rails.entries()) {
   const east = i === 0,
     dir = i === 1 ? -1 : 1,
@@ -199,6 +419,7 @@ for (const [i, key] of rails.entries()) {
     east ? v(along, y, across) : v(across, y, dir * along);
   const size = (along, across, h) =>
     east ? v(along, h, across) : v(across, h, along);
+  const look = looks[i];
   const slab = (along, across, y, l, w, h, mat) =>
     block(
       p(along, across, y),
@@ -206,9 +427,136 @@ for (const [i, key] of rails.entries()) {
       mat,
       mat === 'tread_plate' ? { walkable: true } : {},
     );
+  /** Układ lica w poprzek odnogi; `into` +1 patrzy w głąb odnogi. */
+  const cross = (along, into) =>
+    D.frame({
+      axis: east ? 'z' : 'x',
+      face: east ? along : dir * along,
+      into: east ? into : dir * into,
+    });
+  /** Układ lica ściany bocznej po stronie `side`. */
+  const lengthwise = (side, face) =>
+    D.frame({ axis: east ? 'x' : 'z', face: side * face, into: -side });
+  /** Odcinek wzdłuż odnogi jako rosnące współrzędne ściany. */
+  const span = (a, b) => (east || dir > 0 ? [a, b] : [-b, -a]);
   const start = 40,
     end = start + depth,
     center = start + depth / 2;
+  /** Przęsła i strop hali; każda odnoga ma inne moduły i kolor. */
+  function dressHall() {
+    const [a, b] = span(start + 0.3, end - 0.3);
+    const at = () => top;
+    const inner = width / 2 - 0.16;
+    for (const side of [-1, 1]) {
+      const f = lengthwise(side, inner);
+      const wall = look.sides[side < 0 ? 0 : 1];
+      if (wall)
+        row(f, a, b, wall, { floorAt: at, pier: look.pier, top: top + height });
+      if (look.high)
+        row(f, a, b, look.high, { floorAt: () => top + 5.4, high: true });
+      f.slab(a, b, top + 4.9, top + 5.08, 0.16, 0, 'run31_graphite');
+      // Szynoprzewody stoją w linii ściany: gracz nie wchodzi w obudowy.
+      if (i === 0)
+        f.slab(a, b, top, top + 5, 0, 0.53, 'metal', {
+          visible: false,
+          bullets: false,
+        });
+      // Czoło hali po obu stronach wejścia.
+      const g = cross(start + 0.15, 1);
+      const [u0, u1] = side < 0 ? [-inner, -2.6] : [2.6, inner];
+      // Taras nie ma dachu: wierzchy modułów nie mogą być stopniem na mur.
+      if (i === 1)
+        for (const [q, q0, q1] of [
+          [f, a, b],
+          [g, u0, u1],
+        ])
+          q.slab(q0, q1, top + 2.9, 14, 0, 0.45, 'metal', {
+            visible: false,
+            bullets: false,
+          });
+      row(g, u0, u1, look.entry, {
+        floorAt: at,
+        pier: look.pier,
+        top: top + height,
+      });
+      g.slab(
+        side * 2.62 - 0.1,
+        side * 2.62 + 0.1,
+        top,
+        top + 4.4,
+        0.06,
+        0,
+        'hazard_stripes_worn',
+      );
+    }
+    if (look.end) {
+      const f = cross(end - 0.18, -1);
+      const to = look.endTo ?? inner;
+      row(f, -inner, to, look.end, {
+        floorAt: at,
+        pier: look.pier,
+        top: top + height,
+      });
+      if (look.endHigh)
+        row(f, -inner, to, look.endHigh, {
+          floorAt: () => top + 4.4,
+          high: true,
+        });
+    }
+    // Posadzka: kratki kanałów kablowych, plamy i kałuże.
+    for (const s of [-1, 1])
+      if (i === 0)
+        slab(
+          center,
+          s * 4.6,
+          top + 0.004,
+          depth - 8,
+          0.7,
+          0.02,
+          'steel_grating',
+        );
+    for (const [along, across, w] of [
+      [5, -4.4, 2.6],
+      [9, 3.4, 3.2],
+      [14, -3, 2.8],
+      [depth - 3, 4.2, 2.6],
+    ]) {
+      const at = p(start + along, across, top + 0.016);
+      level.decals.push({
+        texture: i === 0 ? 'oil_stain' : 'puddle2',
+        surface: 'floor',
+        position: at,
+        size: { w, h: w * 0.7 },
+        yaw: along * 0.7,
+        opacity: 0.7,
+      });
+    }
+    for (const s of [-1, 1]) {
+      const m = p(start + 1, s * 2.6, top),
+        n = p(end - 5, s * 2.6, top);
+      if (i !== 2) D.line(m.x, m.z, n.x, n.z, top);
+    }
+    if (i !== 1)
+      for (let along = start + 5; along < end; along += 5) {
+        slab(
+          along,
+          0,
+          top + height - 0.45,
+          0.36,
+          width - 0.4,
+          0.6,
+          'run31_graphite',
+        );
+      }
+    for (const [along, across, tint, power] of look.strips)
+      strip(
+        p(along, across, top + (i === 1 ? 5.6 : height - 1.4)),
+        tint,
+        power,
+        15,
+        east ? 'z' : 'x',
+      );
+  }
   const approach = box(p(25, 0, 1), size(30, 5, 14));
   const hall = box(p(center, 0, top + 3), size(depth, width, height + 3));
   section(key + '-podejscie', 'Podejście — ' + key, approach, i !== 1);
@@ -222,17 +570,53 @@ for (const [i, key] of rails.entries()) {
     const y = (top * (n + 1)) / 30;
     slab(10.5 + n, 0, y - 0.25, 1, 5, 0.5, 'tread_plate');
     if (n % 7 === 3) {
-      slab(10.5 + n, n % 2 ? 1.8 : -1.8, y + 0.55, 1.25, 1.15, 1.1, 'metal');
-      lamp(p(10.5 + n, 2.2, y + 2.8), color);
+      {
+        const at = p(10.5 + n, n % 2 ? 1.8 : -1.8, y);
+        const [sx, sz] = east ? [1.25, 1.15] : [1.15, 1.25];
+        crate(at.x, at.y, at.z, sx, 1.1, sz, crates[i], 'label_warning');
+      }
+      lamp(p(10.5 + n, 2.2, y + 2.8), color, true, 0, 20, 10);
     }
   }
   if (i !== 1) {
     // Naprzemienne przegrody osłaniają hale, zachowując przejście o szerokości 2 m.
-    slab(14, 1, top * 0.15 + 2, 0.32, 3, 4, 'metal');
-    slab(18, -1, top * 0.3 + 2, 0.32, 3, 4, 'metal');
+    slab(14, 1, top * 0.15 + 2, 0.32, 3, 4, look.pier);
+    slab(18, -1, top * 0.3 + 2, 0.32, 3, 4, look.pier);
+    for (const [along, across, base] of [
+      [14, 1, top * 0.15],
+      [18, -1, top * 0.3],
+    ])
+      for (const into of [-1, 1]) {
+        const f = cross(along + into * 0.16, into);
+        row(f, across - 1.5, across + 1.5, [look.baffle], {
+          floorAt: () => base,
+        });
+        f.slab(
+          across - 1.5,
+          across + 1.5,
+          base + 3.8,
+          base + 4,
+          0.06,
+          0,
+          'hazard_stripes_worn',
+        );
+      }
   }
   for (const side of [-1, 1]) {
-    slab(25, side * 2.6, 1, 30, 0.22, 12, 'concrete');
+    slab(25, side * (2.6 + RECESS), 1, 30, 0.22, 12, look.wall);
+    // Sięga ponad mur, żeby skrzynia przy końcu rampy nie dawała wejścia na dachy.
+    slab(25, side * 2.6, 4.5, 30, 0.22, 19, 'metal');
+    Object.assign(level.blocks.at(-1), { visible: false, bullets: false });
+    {
+      const [a, b] = span(10.13, 39.83);
+      row(lengthwise(side, 2.49), a, b, look.ramp, {
+        floorAt: (u) => (top * Math.min(Math.abs(u) - 10, 29.6)) / 30,
+        pier: look.pier,
+        recess: 7,
+        top: 7,
+        fill: look.wall,
+      });
+    }
     slab(
       center,
       (side * width) / 2,
@@ -240,7 +624,7 @@ for (const [i, key] of rails.entries()) {
       depth,
       0.32,
       height,
-      'concrete',
+      look.wall,
     );
     slab(
       start,
@@ -249,22 +633,19 @@ for (const [i, key] of rails.entries()) {
       0.3,
       (width - 5) / 2,
       height,
-      'metal',
+      look.wall,
     );
+  }
+  if (i === 1) {
+    // Z nadproży odkrytej rampy nie da się przejść na dach węzła.
+    slab(10.2, 0, 9.7, 0.3, 5.3, 8.6, 'metal');
+    Object.assign(level.blocks.at(-1), { visible: false, bullets: false });
   }
   if (i !== 1) {
     slab(25, 0, 6.9, 30, 5, 0.25, 'metal');
     slab(center, 0, top + height, depth, width, 0.3, 'metal');
   }
-  slab(
-    center,
-    0,
-    top - 0.3,
-    depth,
-    width,
-    0.6,
-    i === 1 ? 'tread_plate' : 'quay_concrete',
-  );
+  slab(center, 0, top - 0.3, depth, width, 0.6, look.floor);
   slab(
     end,
     0,
@@ -272,8 +653,9 @@ for (const [i, key] of rails.entries()) {
     0.35,
     width,
     i === 1 ? 1.1 : height,
-    'concrete',
+    look.wall,
   );
+  dressHall();
   if (i === 2)
     level.setPieces.push({
       kind: 'waterSurface',
@@ -316,13 +698,6 @@ for (const [i, key] of rails.entries()) {
         0.81,
         wallYaw,
       );
-    else
-      model(
-        n === 1 ? 'fus_wall_pipe_manifold' : 'fus_junction_box',
-        p(along, -2.23, (top * (along - 10)) / 30 + 0.6),
-        0.62,
-        wallYaw,
-      );
   }
   if (east) {
     for (const side of [-1, 1])
@@ -341,7 +716,9 @@ for (const [i, key] of rails.entries()) {
       slab(a, -9.4, 6.51, 0.34, 3.3, 0.35, 'metal');
       model('fus_highbay_light_strip', p(a, -8, 6.1));
       Object.assign(level.decor.at(-1), { grid: true, tint: amber });
-      lamp(p(a, -8, 6.03), amber);
+      panel(p(a, -8, 6.03), v(0.85, 0.12, 0.36), amber, true);
+      // Nawa pod pomostem ma własną linię opraw pod kratą.
+      strip(p(a, -8.6, 3.3), white, 30, 12);
     }
   } else if (i === 1) {
     block(p(end, 0, top + 1.32), size(0.18, width, 0.95), 'glass_clear');
@@ -402,7 +779,7 @@ for (const [i, key] of rails.entries()) {
           { rotation: v(angle, 0, 0) },
         );
       }
-      lamp(v(5.3, 1.6, z), amber, true, 0, 27, 15);
+      lamp(v(5.3, 1.6, z), amber, true, 0, 38, 16);
     }
     // Belka suwnicy i dwa tory podsufitowe, ze światłem wzdłuż belki.
     for (const x of [-11, 11]) {
@@ -413,10 +790,24 @@ for (const [i, key] of rails.entries()) {
     model('port_warehouse_roof_truss', v(0, 2.8, 48), 0.74);
     Object.assign(level.decor.at(-1), { grid: true, tint: white });
     panel(v(0, 3.2, 48), v(21.8, 0.1, 0.16), white, true);
-    lamp(v(-4, 2.65, 48), white, true, 0, 36, 16);
-    lamp(v(0, 0.85, 57), white, true, 0, 20, 10);
+    lamp(v(-4, 2.65, 48), white, true, 0, 60, 20);
+    lamp(v(0, 0.85, 57), white, true, 0, 34, 13);
+    // Linie świetlne nad modułami: zarys całej hali widać od progu.
+    for (const [x, z, w, d] of [
+      [-width / 2 + 0.24, center, 0.06, depth - 1.4],
+      [width / 2 - 1.3, center, 0.06, depth - 1.4],
+      [-3.2, end - 0.26, 18.4, 0.06],
+    ])
+      latePanels.push({
+        position: v(x, top + 5, z),
+        size: v(w, 0.14, d),
+        color: white,
+        grid: true,
+        band: 0,
+        yaw: 0,
+      });
     board(
-      v(-3.2, -0.75, 59.72),
+      v(-4.1, -0.75, 59.3),
       ['CIŚNIENIE   6,4 MPa', 'OBROTY   150 obr/min'],
       Math.PI,
     );
@@ -489,7 +880,7 @@ for (const [i, key] of rails.entries()) {
       );
     if (east && n === 0)
       model('fus_pulse_transformer', p(a, -b, top), 1.1, 0, true);
-    lamp(p(a, b, top + 3.3), color);
+    lamp(p(a, b, top + 3.3), color, true, 0, 26, 13);
     const radius = i === 2 ? 3.5 : 2.5,
       arc = key + '-luk-' + n;
     arcs.push(arc);
@@ -628,7 +1019,8 @@ for (let i = -5; i <= 5; i++) {
   if (i % 3 === 0)
     panel(v(x, h - 8, z + 2.04), v(4, 0.42, 0.1), i % 2 ? violet : amber);
   block(v(x, 2, z + 2.05), v(0.12, 4, 0.12), 'metal');
-  lamp(v(x, 4, z + 2.16), blue, true, (i + 5) % 3);
+  // Daleka zabudowa nie potrzebuje prawdziwych świateł: wystarczy świecąca płyta.
+  panel(v(x, 4, z + 2.16), v(0.85, 0.12, 0.36), blue, true, (i + 5) % 3);
 }
 block(v(0, 20, -95), v(2.2, 44, 2), 'metal');
 block(v(0, 45, -95), v(0.36, 6, 0.36), 'metal');
@@ -673,6 +1065,7 @@ objectives.push(
     kind: 'exit',
     label: 'Zejdź szybem na Kamienną',
     position: v(-7, 0.21, 0),
+    yaw: 1.571,
     holdS: 1,
     unlockAfter: rails,
   },
@@ -689,28 +1082,137 @@ for (let n = 0; n <= 3; n++)
     zone: hub,
     ...(n ? { onSignal: 'group:podstacje:' + n } : {}),
   });
-const scenario = readFileSync(
-  'docs/fabula/misje/misja-17-przerwa-w-dostawie.md',
-  'utf8',
+level.displayPanels.push(...latePanels);
+groundDecals(level);
+level.auditIgnore = level.displayPanels.flatMap((p, i) =>
+  p.color === '#ff3024'
+    ? [
+        {
+          rule: 'forbiddenColor',
+          path: `displayPanels[${i}].color`,
+          reason:
+            'Lampy przeszkodowe wrogiego Masztu na horyzoncie. Scenariusz M17 i test misji wymagają trzech czerwonych świateł.',
+        },
+      ]
+    : [],
 );
-function lines(start, end) {
-  return [
-    ...scenario
-      .split(start)[1]
-      .split(end)[0]
-      .matchAll(/^\*\*(Mira|Bajt|Szron|Wolan):\*\* (.+)$/gm),
-  ].map(([, speaker, text]) => ({
-    speaker: speaker.toLowerCase(),
-    text: text.trimEnd(),
-  }));
+if (LEVEL_ONLY) files.clear();
+else missionData();
+function missionData() {
+  const scenario = readFileSync(
+    'docs/fabula/misje/misja-17-przerwa-w-dostawie.md',
+    'utf8',
+  );
+  function lines(start, end) {
+    return [
+      ...scenario
+        .split(start)[1]
+        .split(end)[0]
+        .matchAll(/^\*\*(Mira|Bajt|Szron|Wolan):\*\* (.+)$/gm),
+    ].map(([, speaker, text]) => ({
+      speaker: speaker.toLowerCase(),
+      text: text.trimEnd(),
+    }));
+  }
+  const r = lines('### W trakcie misji', '### Po misji');
+  if (r.length !== 15) throw Error('Zmieniono układ radia M17.');
+  const radio = (trigger, a, b, extra = {}) => ({
+    trigger,
+    lines: r.slice(a, b),
+    ...extra,
+  });
+
+  files.set('missions/' + id, {
+    id,
+    level: id,
+    number: 17,
+    act: 3,
+    sectorId: 'kurogane',
+    title: 'Przerwa w dostawie',
+    summary: 'Odetnij trzy podstacje zasilające osłony Masztu.',
+    requires: ['m16-sala-monitorow'],
+    layers: 4,
+    enemies: [
+      'assaulter',
+      'gunner',
+      'shielder',
+      'sniper',
+      'drone',
+      'hacker',
+      'turret',
+      'executor',
+    ],
+    fixedNodes: [
+      {
+        layer: 4,
+        type: 'combat',
+        roomId: 'combatCorridor',
+        objectives: level.objectiveOrder,
+        final: true,
+      },
+    ],
+    objectives,
+    briefing: lines('### Odprawa', '### W trakcie'),
+    debrief: lines('### Po misji', '## Nagrody'),
+    radio: [
+      radio('enterSection:wezel', 0, 1),
+      radio('firstStation', 1, 2, { whileCountdown: false }),
+      radio('group:podstacje:1', 2, 4),
+      ...rails.map((key, i) =>
+        radio('enterSection:' + key + '-podejscie', 4 + i * 2, 6 + i * 2, {
+          whileCountdown: true,
+          beforeObjective: key,
+        }),
+      ),
+      radio('countdown:siec:120', 10, 11),
+      radio(level.blackoutOn, 11, 15),
+    ],
+    hints: [
+      {
+        id: 'przerzut',
+        trigger: 'enterSection:wezel',
+        text: 'Zegar ruszy po opuszczeniu pierwszej szyny.',
+      },
+      {
+        id: 'luki',
+        trigger: 'group:podstacje:1',
+        text: 'Na czynnych podstacjach iskrzą transformatory. Przechodź między wyładowaniami.',
+      },
+    ],
+    countdown: {
+      id: 'siec',
+      label: 'Przeciążenie',
+      startOn: 'group:podstacje:1',
+      stopOn: level.blackoutOn,
+      limitS: 390,
+      warnAtS: [120, 60, 30, 10],
+      onExpiry: { resetTo: 'start' },
+      retryFromStart:
+        'Sieć przełączyła obciążenie — grodzie transformatorów zamknięte.',
+    },
+    bonuses: [
+      {
+        id: 'kondensatory',
+        kind: 'objectiveDone',
+        objective: 'kondensatory',
+        until: 'kondensatory',
+        addsCountdownS: 20,
+        countdown: 'siec',
+        label: 'Odpięcie kondensatorów',
+        reward: { data: 25 },
+      },
+      {
+        id: 'zapas',
+        kind: 'countdownRemaining',
+        countdown: 'siec',
+        minS: 60,
+        label: 'Minuta zapasu',
+        reward: { data: 30 },
+      },
+    ],
+    rewards: { firstClear: { data: 120 } },
+  });
 }
-const r = lines('### W trakcie misji', '### Po misji');
-if (r.length !== 15) throw Error('Zmieniono układ radia M17.');
-const radio = (trigger, a, b, extra = {}) => ({
-  trigger,
-  lines: r.slice(a, b),
-  ...extra,
-});
 // Ponad murami i dachami nie da się wyskoczyć poza dzielnicę.
 level.blocks.push(
   ...envelope(
@@ -718,99 +1220,9 @@ level.blocks.push(
     { from: 4, to: 14 },
   ),
 );
-files.set('levels/' + id, level);
-files.set('missions/' + id, {
-  id,
-  level: id,
-  number: 17,
-  act: 3,
-  sectorId: 'kurogane',
-  title: 'Przerwa w dostawie',
-  summary: 'Odetnij trzy podstacje zasilające osłony Masztu.',
-  requires: ['m16-sala-monitorow'],
-  layers: 4,
-  enemies: [
-    'assaulter',
-    'gunner',
-    'shielder',
-    'sniper',
-    'drone',
-    'hacker',
-    'turret',
-    'executor',
-  ],
-  fixedNodes: [
-    {
-      layer: 4,
-      type: 'combat',
-      roomId: 'combatCorridor',
-      objectives: level.objectiveOrder,
-      final: true,
-    },
-  ],
-  objectives,
-  briefing: lines('### Odprawa', '### W trakcie'),
-  debrief: lines('### Po misji', '## Nagrody'),
-  radio: [
-    radio('enterSection:wezel', 0, 1),
-    radio('firstStation', 1, 2, { whileCountdown: false }),
-    radio('group:podstacje:1', 2, 4),
-    ...rails.map((key, i) =>
-      radio('enterSection:' + key + '-podejscie', 4 + i * 2, 6 + i * 2, {
-        whileCountdown: true,
-        beforeObjective: key,
-      }),
-    ),
-    radio('countdown:siec:120', 10, 11),
-    radio(level.blackoutOn, 11, 15),
-  ],
-  hints: [
-    {
-      id: 'przerzut',
-      trigger: 'enterSection:wezel',
-      text: 'Zegar ruszy po opuszczeniu pierwszej szyny.',
-    },
-    {
-      id: 'luki',
-      trigger: 'group:podstacje:1',
-      text: 'Na czynnych podstacjach iskrzą transformatory. Przechodź między wyładowaniami.',
-    },
-  ],
-  countdown: {
-    id: 'siec',
-    label: 'Przeciążenie',
-    startOn: 'group:podstacje:1',
-    stopOn: level.blackoutOn,
-    limitS: 390,
-    warnAtS: [120, 60, 30, 10],
-    onExpiry: { resetTo: 'start' },
-    retryFromStart:
-      'Sieć przełączyła obciążenie — grodzie transformatorów zamknięte.',
-  },
-  bonuses: [
-    {
-      id: 'kondensatory',
-      kind: 'objectiveDone',
-      objective: 'kondensatory',
-      until: 'kondensatory',
-      addsCountdownS: 20,
-      countdown: 'siec',
-      label: 'Odpięcie kondensatorów',
-      reward: { data: 25 },
-    },
-    {
-      id: 'zapas',
-      kind: 'countdownRemaining',
-      countdown: 'siec',
-      minS: 60,
-      label: 'Minuta zapasu',
-      reward: { data: 30 },
-    },
-  ],
-  rewards: { firstClear: { data: 120 } },
-});
 for (const s of level.sections)
   if (rails.includes(s.id)) s.radio = 'firstStation';
+files.set('levels/' + id, level);
 for (const [path, data] of files)
   writeFileSync(
     'src/data/' + path + '.json',

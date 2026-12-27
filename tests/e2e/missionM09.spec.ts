@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  commandUntilFrozen,
+  waitSimSteps,
+} from './helpers';
 
 const ID = 'm09-brat';
 const query = (page: Page, key: string) =>
@@ -113,13 +118,15 @@ test('M09: tablica, Nadia, pojmanie żywego Tymona, opaska, obrona i powrót do 
     .toMatchObject({ subdued: false });
   await expect(page.locator('.run-hud__boss')).toContainText('Tymon');
   expect((await mission(page)).openGates).not.toContain('gate-arena');
-  for (let i = 0; i < 3; i++) {
-    await command(page, 'kill all');
-    await waitSimSteps(page, 75);
-  }
-  await expect
-    .poll(() => query(page, 'subdue'), { timeout: SIM_TIMEOUT })
-    .toMatchObject({ subdued: true, captured: false });
+  // Od obezwładnienia biegnie 10 s na opaskę: sprawdzenia robimy przy zatrzymanej symulacji.
+  await commandUntilFrozen(page, 'kill all', 75, {
+    key: 'subdue',
+    field: 'subdued',
+  });
+  expect(await query(page, 'subdue')).toMatchObject({
+    subdued: true,
+    captured: false,
+  });
   // Kolejny cios nie zabija; opaska przy rzeczywistej pozycji bossa.
   const target = (await query(page, 'subdue')) as {
     hp: number;
@@ -129,6 +136,7 @@ test('M09: tablica, Nadia, pojmanie żywego Tymona, opaska, obrona i powrót do 
   expect(target.hp).toBeCloseTo(target.maxHp * 0.15);
   await command(page, 'kill all');
   await command(page, `tp ${target.position.x - 1.5} ${target.position.z} -90`);
+  await command(page, 'timescale 1');
   await expect
     .poll(async () => (await mission(page)).objectives.opaska, {
       timeout: SIM_TIMEOUT,

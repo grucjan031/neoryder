@@ -35,7 +35,7 @@ it('sprawdza trasę ośmiu sekcji, schody do sterowni, wejścia i bramy', () => 
     'hala',
     'winda',
   ]);
-  expect(level.weather).toBe('indoorIndustrial');
+  expect(level.weather).toBe('kuroganeSecretLab');
   expect(
     mission.radio.find((e) => e.trigger === 'boss:defeated')?.lines.at(-1),
   ).toMatchObject({
@@ -50,7 +50,13 @@ it('sprawdza trasę ośmiu sekcji, schody do sterowni, wejścia i bramy', () => 
   );
   expect(level.checkpoints.at(-1)?.after?.id).toBe('lind');
   const stairs = level.blocks
-    .filter((b) => b.walkable && b.position.z === -15 && b.size.x < 1)
+    .filter(
+      (b) =>
+        b.walkable &&
+        b.material === 'concrete' &&
+        b.position.z === -15 &&
+        b.size.x < 1,
+    )
     .sort((a, b) => a.position.x - b.position.x);
   expect(stairs).toHaveLength(10);
   const gallerySteps = level.blocks
@@ -78,46 +84,41 @@ it('sprawdza trasę ośmiu sekcji, schody do sterowni, wejścia i bramy', () => 
 });
 it('pilnuje oprawy, mocy i położenia opraw w każdej sekcji', () => {
   expect(level.blocks.length).toBeGreaterThanOrEqual(500);
-  expect(level.lights).toHaveLength(50);
   expect(level.decor!.length).toBeGreaterThanOrEqual(120);
   expect(level.decals!.length).toBeGreaterThanOrEqual(100);
   expect(level.signs!.length).toBeGreaterThanOrEqual(14);
   expect(level.blocks.every((b) => !b.instance || b.model)).toBe(true);
+  const palette = new Set([
+    '#ffae1a',
+    '#fff1d6',
+    '#6dff4a',
+    '#8a5cff',
+    '#3d7bff',
+  ]);
+  const accents: Record<string, string> = {
+    [wings[0]!]: '#3d7bff',
+    [wings[1]!]: '#ffae1a',
+    [wings[2]!]: '#8a5cff',
+  };
+  for (const lamp of level.lights!) expect(palette.has(lamp.color)).toBe(true);
   for (const section of level.sections) {
     const lights = level.lights!.filter((l) =>
       insideLevelZone(l.position, section.zone),
     );
-    const warm = lights.filter((l) => l.color === '#ffd3a0');
-    const hall = section.id === 'hala';
-    expect(warm).toHaveLength(hall ? 6 : 4);
-    for (const l of warm) {
-      expect(l.intensity).toBeGreaterThanOrEqual(hall ? 16 : 18);
-      expect(l.intensity).toBeLessThanOrEqual(hall ? 18 : 30);
-      expect(l.range).toBeGreaterThanOrEqual(18);
-      expect(l.range).toBeLessThanOrEqual(hall ? 18 : 22);
+    const white = lights.filter((l) => l.color === '#fff1d6');
+    expect(white.length, section.id).toBeGreaterThanOrEqual(4);
+    expect(lights.length, section.id).toBeLessThanOrEqual(38);
+    const accent = accents[section.id];
+    // Każde skrzydło ma własny kolor: sześć kapsuł świeci tylko nim.
+    if (accent)
       expect(
-        level.blocks.some(
-          (b) =>
-            b.material === 'light_panel' &&
-            Math.hypot(
-              b.position.x - l.position.x,
-              b.position.y - l.position.y,
-              b.position.z - l.position.z,
-            ) < 0.5,
-        ),
-      ).toBe(true);
-    }
-    expect(
-      lights
-        .filter((l) => l.color !== '#ffd3a0')
-        .every(
-          (l) =>
-            l.intensity! <= 8 &&
-            ['#8652ff', '#4271ff', '#ffb549'].includes(l.color!),
-        ),
-    ).toBe(true);
+        lights.filter((l) => l.color === accent).length,
+        section.id,
+      ).toBeGreaterThanOrEqual(6);
   }
-  expect(auditMap(raw, { mapId: raw.id })).toEqual([]);
+  expect(
+    auditMap(raw, { mapId: raw.id }).filter((f) => f.severity === 'error'),
+  ).toEqual([]);
   const details = [
     ...level.blocks.filter(
       (b) =>

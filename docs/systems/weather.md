@@ -12,6 +12,9 @@ burzy. Nie ma zdarzeń rozgrywki, sił fizycznych ani wpływu pogody na AI lub o
 | storm               | Ulewa, 85% puli                                           | 7 m/s + porywy    | Mocny połysk, wyładowania co 5–13 s                         |
 | smog                | Bez opadu, miękkie billboardy pyłu                        | 0,65 m/s          | Gęsta mgła do wysokości 9 m                                 |
 | drizzleWind         | Krótkie, cienkie smugi mżawki                             | 10 m/s + porywy   | Umiarkowana mgła i mokrość                                  |
+| substationDrizzle   | Krótkie, cienkie smugi mżawki                             | 10 m/s + porywy   | Lżejsza mgła, światło nieba 3,6 (M17)                       |
+| foundryRain         | Deszcz jak `rain`, gęstość 0,4                            | 3 m/s + porywy    | Cieplejsza, lżejsza mgła, światło nieba 3,6 (M05)           |
+| quarantineRain      | Rzadszy deszcz, gęstość 0,36                              | 1 m/s             | Chłodna, lżejsza mgła, światło nieba 3,4 (M08)              |
 | clearNight          | Bez opadu i pyłu                                          | 0,5 m/s           | Lekka mgiełka i mokre plamy                                 |
 | snow                | Wolne, niebieskawobiałe płatki, gęstość 0,38              | 1,1 m/s + porywy  | Chłodna mgła 24–170 m, matowy śnieg                         |
 | ashfall             | Szare i ciepłoszare płatki, gęstość 0,28                  | 1,6 m/s + porywy  | Ciepła mgła 24–145 m, sucho                                 |
@@ -36,6 +39,9 @@ dla profili bez opadu i dla płatków są wymagane przez schemat, ale nieużywan
 | storm               | rain, 0,85, 27, `#8294b0`, 0,32                  | 0,032 / 0,015          | (0,8; 0,6), 7, 0,55, 6                                       |
 | smog                | none, 0, 18, `#8294b0`, 0,26                     | 0,025 / 0,013          | (1; 0), 0,65, 0,2, 11                                        |
 | drizzleWind         | drizzle, 0,28, 8, `#8294b0`, 0,19                | 0,014 / 0,009          | (−0,6; 0,8), 10, 0,7, 4                                      |
+| substationDrizzle   | drizzle, 0,28, 8, `#8294b0`, 0,19                | 0,014 / 0,009          | (−0,6; 0,8), 10, 0,7, 4                                      |
+| foundryRain         | rain, 0,4, 18, `#8294b0`, 0,26                   | 0,025 / 0,013          | (0,8; 0,6), 3, 0,4, 6                                        |
+| quarantineRain      | rain, 0,36, 15, `#8294b0`, 0,26                  | 0,025 / 0,013          | (1; 0), 1, 0, 8                                              |
 | clearNight          | none, 0, 18, `#8294b0`, 0,26                     | 0,025 / 0,013          | (1; 0), 0,5, 0, 8                                            |
 | snow                | snow, 0,38, 1,2, `#c8d3eb`, 0,55                 | (nieużywane)           | (1; 0,4), 1,1, 0,3, 9                                        |
 | ashfall             | ash, 0,28, 0,55, `#a29e94`, 0,42                 | (nieużywane)           | (1; 0,4), 1,6, 0,3, 9                                        |
@@ -47,6 +53,9 @@ dla profili bez opadu i dla płatków są wymagane przez schemat, ale nieużywan
 | storm               | `#2b1f3d`, 0,035, 5, 0,65, 25, 145                             | 0,9, 1, 1                                                   |
 | smog                | `#2e3040`, 0,035, 9, 0,75, 8, 100                              | 0,1, 0,2, 0,3                                               |
 | drizzleWind         | `#2b1f3d`, 0,035, 3, 0,6, 15, 130                              | 0,5, 0,65, 0,65                                             |
+| substationDrizzle   | `#2b1f3d`, 0,02, 3, 0,35, 25, 130                              | 0,5, 0,65, 0,65                                             |
+| foundryRain         | `#3a2838`, 0,025, 2,0833, 0,5, 22, 135                         | 0, 0,95, 1                                                  |
+| quarantineRain      | `#26303a`, 0,025, 2,0833, 0,5, 22, 135                         | 0, 0,95, 1                                                  |
 | clearNight          | `#2b1f3d`, 0,005, 2, 0,25, 45, 200                             | 0,05, 0,25, 0,25                                            |
 | snow                | `#303d59`, 0,014, 12, 0,65, 24, 170                            | 0, 0, 0; `snowCoverage` 0,6, `snowColor` `#9aa6bf`          |
 | ashfall             | `#504535`, 0,022, 12, 0,65, 24, 145                            | 0, 0, 0 (`snowCoverage` 0)                                  |
@@ -58,6 +67,9 @@ dla profili bez opadu i dla płatków są wymagane przez schemat, ale nieużywan
 | storm               | tak, 5–13, 1,4, 0,28                                      | 0                                | —                  | rain 0,85; wind 0,5      |
 | smog                | nie                                                       | 0,8, 0,23, 8                     | —                  | wind 0,16                |
 | drizzleWind         | nie                                                       | 0                                | —                  | rain 0,2; wind 0,7       |
+| substationDrizzle   | nie                                                       | 0                                | —                  | rain 0,2; wind 0,7       |
+| foundryRain         | tak, 25–55, 1, 0,18                                       | 0                                | —                  | rain 0,35; wind 0,1      |
+| quarantineRain      | nie                                                       | 0                                | —                  | rain 0,35; wind 0,1      |
 | clearNight          | nie                                                       | 0                                | —                  | wind 0,08                |
 | snow                | nie (45–90, 0,15)                                         | 0                                | `#344363`          | wind 0,12                |
 | ashfall             | nie (45–90, 0,15)                                         | 0                                | `#715632`          | wind 0,09; generator 0,3 |

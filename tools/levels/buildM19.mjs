@@ -340,6 +340,7 @@ for (const [i, [x, low, high, speedMS]] of lifts.entries()) {
       holdS: 2,
     });
     objective('wejscie', 'exit', 'Wejdź do Korony', v(103, 130), {
+      yaw: -1.571,
       holdS: 0.5,
     });
   }

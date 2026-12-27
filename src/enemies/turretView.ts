@@ -41,6 +41,8 @@ export class TurretView {
   private readonly laser: AimLaser;
   private chassis: RoverChassis | null = null;
   private disposed = false;
+  /** Model jest już na miejscu albo go nie będzie. */
+  readonly loaded: Promise<void> = Promise.resolve();
 
   constructor(
     private readonly enemy: EnemyVisual,
@@ -208,7 +210,7 @@ export class TurretView {
     this.head.add(this.laser.mesh);
     this.root.add(this.placeholder, this.head);
     if (loadModels && enemy.definition.model)
-      void loadEnemyModel(enemy.definition.model).then((source) => {
+      this.loaded = loadEnemyModel(enemy.definition.model).then((source) => {
         if (!source || this.disposed) return;
         this.useModel(source.clone(true));
       });

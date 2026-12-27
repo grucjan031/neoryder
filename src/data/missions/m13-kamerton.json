@@ -138,6 +138,7 @@
       "id": "ewakuacja",
       "label": "Ewakuuj ocalałych",
       "position": { "x": 201, "y": 0.24, "z": 0 },
+      "yaw": -1.571,
       "holdS": 1,
       "unlockAfter": ["dokumenty"]
     }
