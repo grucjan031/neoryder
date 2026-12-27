@@ -428,7 +428,7 @@ const RANGE = { top: 5, pier: 'run31_graphite', wall: { depth: 0.9 } };
     ],
     RANGE,
   );
-  const south = street(
+  street(
     140,
     192,
     16,
@@ -450,7 +450,7 @@ const RANGE = { top: 5, pier: 'run31_graphite', wall: { depth: 0.9 } };
   billboard(north, 'mtr_ad_kurogane', 166, 8.7, 5);
   north.sign('neon', 'targ_sign_scena', 150, 8.4, 6, 3, WHITE);
   north.sign('neon', 'targ_sign_scena', 182, 8.4, 6, 3, WHITE);
-  south.sign('neon', 'arrow', 187, 3.6, 2.6, 1.05, GREEN);
+  north.sign('neon', 'arrow', 187, 3.6, 2.6, 1.05, GREEN);
 }
 
 // ---------- 5. Rampa: doki przeładunkowe pod wiatą.

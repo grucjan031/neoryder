@@ -860,9 +860,9 @@ for (const [x, half, power] of [
   light(x, 6.9, 0, x % 4 ? WHITE : AMBER, power, half > 8 ? 23 : 18);
 }
 for (const [x, s] of [
-  [176, -1],
+  [186, 1],
   [136, 1],
-  [85, -1],
+  [88, 1],
   [36, 1],
 ])
   D.frame(sideAt(x, s)).sign('neon', 'arrow', x, 5.9, 2.4, 0.95, GREEN, 0.12);
