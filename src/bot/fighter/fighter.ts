@@ -7,6 +7,7 @@ import type { FighterView, FoeView, LiftRide, PowerView } from './view';
 const TAU = Math.PI * 2;
 const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 const flat = (a: Vec3, b: Vec3): number => Math.hypot(a.x - b.x, a.z - b.z);
+const MINE_PATIENCE_S = 6;
 const DIRECTIONS = 16;
 /** Ciosy, które wolno zablokować i sparować. */
 const PARRYABLE = new Set([
@@ -804,6 +805,9 @@ export class Fighter {
     for (const zone of view.zones) {
       const gap = flat(zone.center, p) - zone.radiusM - 0.5;
       if (gap > 0 || Math.abs(zone.center.y - p.y) > 3) continue;
+      // Mina na jedynym przejściu: bot nie umie jej rozbroić, więc po chwili bez wroga po niej przechodzi.
+      if (zone.mine && this.time - this.lastContactS > MINE_PATIENCE_S)
+        continue;
       let known = this.zoneAnswers.get(zone.id);
       if (!known) {
         known = { at: this.time, go: this.rng.chance(this.skill.zoneChance) };

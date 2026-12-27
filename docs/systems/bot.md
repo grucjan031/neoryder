@@ -61,11 +61,15 @@ Bez `--threat` każdy poziom gra na zagrożeniu z `threatByLevel`. Ten sam seed 
 | Strzały w głowę                    | 18%             | 40%             |
 | Reakcja na zapowiedź spoza kadru   | +0,35 s         | +0,12 s         |
 
+`FightConfig.idle` zatrzymuje bota w miejscu do końca pierwszego pokoju; tak mierzy się start nowego gracza, który jeszcze nie rusza.
+
 Błąd celowania ustawiono tak, żeby średni bot trafiał z karabinu ok. jedną trzecią strzałów. Dobry bot wybiera pokoje elitarne dopiero od 10. poziomu.
+
+`--gear typical` zakłada ekwipunek typowy dla poziomu, `--gear max` komplet V zestawu ścieżki (górna granica); bez opcji bot nie nosi przedmiotów. Zestawy leżą w `fighterKits.json` (`gear`, `gearMax`), a ich poziomy wynikają z `npm run balance:gear`: gracz po każdym runie i misji bierze kartę przedmiotu, zakłada najlepszy komplet pod swoją ścieżkę, a resztę od razu łączy.
 
 `--rooms run7` gra wszystkie walki na jednej mapie, a `--bosses boss1,…,boss6` podstawia bossa na końcu runu; obie opcje zmieniają pule tylko w pomiarze.
 
-Bot widzi tylko wrogów z wolną linią wzroku, słyszy zapowiedzi i zna strefy na ziemi, a bez kontaktu idzie za wskazaniem minimapy. Chowa się przy niskim zdrowiu, leczy się spellem, używa perków z zestawu i bierze implanty pasujące do ścieżki.
+Bot widzi tylko wrogów z wolną linią wzroku, słyszy zapowiedzi i zna strefy na ziemi, a bez kontaktu idzie za wskazaniem minimapy. Strzelca w przysiadzie za osłoną nie widzi, a wychylonemu celuje w to, co wystaje. Na minę leżącą na jedynym przejściu wchodzi po 6 s bez wroga, bo nie umie jej rozbroić strzałem. Chowa się przy niskim zdrowiu, leczy się spellem, używa perków z zestawu i bierze implanty pasujące do ścieżki.
 
 ## Ograniczenia bota
 

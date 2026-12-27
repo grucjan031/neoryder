@@ -204,6 +204,8 @@ export class Boss implements Enemy {
   /** Boss5: odskok w bok w pościgu. */
   private evading?: { yaw: number; leftM: number };
   private evadeS = 0;
+  /** Pościg bez postępu: skąd boss nie może ruszyć i od kiedy. */
+  private stuck = { x: 0, z: 0, timeS: 0 };
   private readonly lines?: BossLines;
   private lineGapS = 0;
   private tauntS = 0;
@@ -1317,6 +1319,18 @@ export class Boss implements Enemy {
     for (const offset of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6])
       if (this.clearPath(yaw + offset, look) >= look) return yaw + offset;
     return yaw;
+  }
+
+  /** Boss, który od `bossStuckS` nie ruszył się z miejsca, atakuje mimo odległości. */
+  private stuckInChase(dt: number): boolean {
+    const { x, z } = this.current.position;
+    const { bossStuckS, bossStuckM } = this.ctx.tuning.enemies;
+    if (Math.hypot(x - this.stuck.x, z - this.stuck.z) > bossStuckM)
+      this.stuck = { x, z, timeS: 0 };
+    this.stuck.timeS += dt;
+    if (this.stuck.timeS < bossStuckS) return false;
+    this.stuck.timeS = 0;
+    return true;
   }
 
   private attack(): void {
@@ -2481,7 +2495,8 @@ export class Boss implements Enemy {
           vx = Math.sin(course) * speed;
           vz = Math.cos(course) * speed;
         } else if (s.state === 'idle' || s.state === 'chase') {
-          if (distance <= this.definition.attackRange) this.begin();
+          if (distance <= this.definition.attackRange || this.stuckInChase(dt))
+            this.begin();
           else {
             if (s.state !== 'chase') this.transition('chase');
             const braking =
@@ -2491,8 +2506,9 @@ export class Boss implements Enemy {
               this.stats.get('moveSpeed'),
               arrivalSpeed(distance - this.definition.attackRange, braking, dt),
             );
-            vx = (dx / distance) * speed;
-            vz = (dz / distance) * speed;
+            const course = this.heading(yaw);
+            vx = Math.sin(course) * speed;
+            vz = Math.cos(course) * speed;
           }
         } else if (
           s.state === 'telegraph' &&

@@ -88,7 +88,7 @@ Wariant broni powstaje przez dane zgodne ze schematem.
 | name                | Blaster            | nazwa UI                  |
 | fireMode            | projectile         | tryb strzału              |
 | automatic           | true               | ogień ciągły              |
-| damage              | 26                 | obrażenia                 |
+| damage              | 28                 | obrażenia                 |
 | fireRateHz          | 6                  | strzały/s                 |
 | heatPerShot         | 9                  | ciepło/strzał             |
 | projectileSpeed     | 60                 | m/s                       |
@@ -202,7 +202,7 @@ Wszystkie dane mają tag `#gun`. Wstępny balans względem blastera (F2-18 dopra
 
 | ID / nazwa                     | Tryb / spust      | Obrażenia  | Strzały/s | Ciepło | Prędkość m/s | Życie s | Półkąt ° | Parametry                                                               |
 | ------------------------------ | ----------------- | ---------- | --------- | ------ | ------------ | ------- | -------- | ----------------------------------------------------------------------- |
-| `blaster` / Blaster            | projectile / auto | 20         | 6         | 14     | 60           | 2       | 0,6      | Bez zmiany zachowania F1.                                               |
+| `blaster` / Blaster            | projectile / auto | 28         | 6         | 9      | 60           | 2       | 0,6      | Jedyna broń główna nowego gracza.                                       |
 | `pistol` / Pistolet            | projectile / semi | 32         | 4         | 9      | 70           | 2       | 0,35     | Mocniejszy i oszczędniejszy pojedynczy strzał.                          |
 | `rifle` / Karabin              | projectile / auto | 12         | 10        | 10     | 75           | 2       | 1,1      | Szybka seria, mniejsze obrażenia pocisku.                               |
 | `scatter` / Rozpraszacz        | spread / semi     | 10 na śrut | 1,5       | 28     | 45           | 0,3     | 6        | 8 śrutów, maksymalny zasięg 13,5 m.                                     |
