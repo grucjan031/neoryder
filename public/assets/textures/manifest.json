@@ -9448,5 +9448,115 @@
     "dominantColor": "#ddb579",
     "description": "Obraz: strajk portowy, o który nie wolno pytać",
     "bytes": 104998
+  },
+  {
+    "id": "mis_sign_odlewnia",
+    "category": "signs",
+    "path": "signs/mis_sign_odlewnia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#241903",
+    "description": "Neon: odlewnia",
+    "bytes": 17136
+  },
+  {
+    "id": "mis_sign_piece",
+    "category": "signs",
+    "path": "signs/mis_sign_piece.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#231903",
+    "description": "Neon: piece",
+    "bytes": 15610
+  },
+  {
+    "id": "mis_sign_formiernia",
+    "category": "signs",
+    "path": "signs/mis_sign_formiernia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#241902",
+    "description": "Neon: formiernia",
+    "bytes": 15702
+  },
+  {
+    "id": "mis_sign_sztab",
+    "category": "signs",
+    "path": "signs/mis_sign_sztab.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091327",
+    "description": "Neon: sztab ochrony",
+    "bytes": 15944
+  },
+  {
+    "id": "mis_sign_maszynownia",
+    "category": "signs",
+    "path": "signs/mis_sign_maszynownia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#0d2109",
+    "description": "Neon: maszynownia",
+    "bytes": 17706
+  },
+  {
+    "id": "mis_sign_suwnice",
+    "category": "signs",
+    "path": "signs/mis_sign_suwnice.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#241903",
+    "description": "Neon: suwnice",
+    "bytes": 16858
+  },
+  {
+    "id": "mis_sign_ladowisko",
+    "category": "signs",
+    "path": "signs/mis_sign_ladowisko.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#091326",
+    "description": "Neon: lądowisko",
+    "bytes": 17636
+  },
+  {
+    "id": "mis_sign_maszt",
+    "category": "signs",
+    "path": "signs/mis_sign_maszt.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#fff5e1",
+    "description": "Neon: maszt radiowy",
+    "bytes": 17644
+  },
+  {
+    "id": "mis_sign_rozdzielnia",
+    "category": "signs",
+    "path": "signs/mis_sign_rozdzielnia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#130d24",
+    "description": "Neon: rozdzielnia",
+    "bytes": 12680
+  },
+  {
+    "id": "mis_sign_walcownia",
+    "category": "signs",
+    "path": "signs/mis_sign_walcownia.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#241903",
+    "description": "Neon: walcownia",
+    "bytes": 19322
+  },
+  {
+    "id": "mis_ladowisko",
+    "category": "decals",
+    "path": "decals/mis_ladowisko.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1c1f2a",
+    "description": "Oznaczenie płyty lądowiska M05",
+    "bytes": 128402
   }
 ]

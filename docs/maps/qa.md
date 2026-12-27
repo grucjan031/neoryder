@@ -5,7 +5,7 @@ Obowiązuje dla każdej nowej mapy (run, boss, misja) i każdej większej przebu
 ## A. Kontrola danych (automat)
 
 1. Wygeneruj mapę (`node tools/arenas/run/<id>.mjs` lub odpowiedni generator).
-2. `npm run map:qa -- <id>`: wynik audytu geometrii (`src/world/mapAudit*.ts`) i kontroli bezsensów (`src/world/mapQa.ts`) w jednym raporcie.
+2. `npm run map:qa -- <id>`: wynik audytu geometrii (`src/world/mapAudit*.ts`) i kontroli bezsensów (`src/world/mapQa.ts`) w jednym raporcie. Misje: `npm run map:qa -- m04` (numer albo pełne id poziomu); przebieg `--all` obejmuje tylko mapy runu.
 3. Wymagane zero zgłoszeń `error`. Każde `warning` czytam i albo poprawiam, albo zapisuję w `docs/maps/<id>.md` jako świadomy wyjątek z uzasadnieniem.
 4. Testy: `npx vitest run tests/unit/<id>Navigation.test.ts tests/unit/mapAudit.test.ts tests/unit/mapQa.test.ts`.
 

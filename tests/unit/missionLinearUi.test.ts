@@ -143,3 +143,41 @@ it('znacznik wskazuje aktualny cel i odległość, HUD pokazuje tylko jego post�
     hud.dispose();
   }
 });
+
+it('odświeżenie bez zmiany stanu nie wpisuje tekstu od nowa, bo przelicza style co klatkę', () => {
+  const mission = missionDefinitions.get('m01-maszty')!;
+  const order = mission.objectives.map(({ id }) => id);
+  const model = new MissionObjectives(
+    mission,
+    order,
+    {},
+    { signal() {}, explode() {} },
+    1.6,
+    1,
+    order,
+  );
+  const marker = new MissionDirection();
+  const hud = new MissionHud(model, true);
+  const refresh = (x: number) => {
+    marker.update(model, { position: { x, y: 0, z: 0 }, yaw: 0 });
+    marker.setStatus('playing', null);
+    hud.step();
+  };
+  refresh(-10);
+  const watcher = new MutationObserver(() => {});
+  watcher.observe(document.body, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  });
+  try {
+    refresh(-10);
+    expect(watcher.takeRecords()).toHaveLength(0);
+    refresh(-30);
+    expect(watcher.takeRecords().length).toBeGreaterThan(0);
+  } finally {
+    watcher.disconnect();
+    marker.dispose();
+    hud.dispose();
+  }
+});

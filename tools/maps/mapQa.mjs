@@ -1,5 +1,5 @@
 // QA „bezsensów” na mapach: auditMap + qaMap, pogrupowane per reguła.
-// node tools/maps/mapQa.mjs <roomId...> [--all] [--json [plik.json]] [--rule <id>] [--no-audit]
+// node tools/maps/mapQa.mjs <roomId|mNN...> [--all] [--json [plik.json]] [--rule <id>] [--no-audit]
 import { createServer } from 'vite';
 import { writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
@@ -31,7 +31,7 @@ const server = await createServer({
 });
 try {
   const { qaMap } = await server.ssrLoadModule('/src/world/mapQa.ts');
-  const { qaMaps, invalid } = await server.ssrLoadModule(
+  const { qaMaps, qaLevels, invalid } = await server.ssrLoadModule(
     '/tools/maps/mapQaCatalog.ts',
   );
   const { auditMap } = await server.ssrLoadModule('/src/world/mapAudit.ts');
@@ -42,10 +42,19 @@ try {
   const costs = values['no-audit'] ? {} : catalogCosts();
   const ids = values.all
     ? [...qaMaps.keys()].sort()
-    : [...new Set(positionals)];
+    : [
+        ...new Set(
+          positionals.map(
+            (id) =>
+              [...qaLevels.keys()].find(
+                (level) => /^m\d\d$/.test(id) && level.startsWith(`${id}-`),
+              ) ?? id,
+          ),
+        ),
+      ];
   const results = [];
   for (const mapId of ids) {
-    const map = qaMaps.get(mapId);
+    const map = qaMaps.get(mapId) ?? qaLevels.get(mapId);
     if (!map) {
       const why = invalid.get(mapId);
       console.warn(
