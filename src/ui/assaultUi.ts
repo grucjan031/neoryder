@@ -2,6 +2,7 @@ import { Group } from 'three';
 import { MissionView } from '../render/missionView';
 import type { Assault } from '../world/assault';
 import text from '../data/ui/modes.pl.json';
+import { setText } from './domText';
 import './assaultUi.css';
 
 /** HUD i istniejący widok sabotażu; wymiana pary przy przesunięciu frontu. */
@@ -52,22 +53,29 @@ export class AssaultView {
     }
     this.view.update();
     const snapshot = this.model.snapshot();
-    this.heading.textContent = `${text.assault.sector} ${snapshot.sector}/${snapshot.sectors}`;
-    this.lives.textContent = `${text.assault.lives}: ${snapshot.lives}`;
+    setText(
+      this.heading,
+      `${text.assault.sector} ${snapshot.sector}/${snapshot.sectors}`,
+    );
+    setText(this.lives, `${text.assault.lives}: ${snapshot.lives}`);
     snapshot.stations.forEach((station, index) => {
       const entry = this.entries[index]!;
       entry.node.dataset.state = station.state;
-      entry.state.textContent =
+      setText(
+        entry.state,
         text.assault[station.state] +
-        (station.fuseS === null ? '' : ` ${Math.ceil(station.fuseS)} s`);
+          (station.fuseS === null ? '' : ` ${Math.ceil(station.fuseS)} s`),
+      );
       entry.progress.value = station.progress;
     });
-    this.notice.textContent =
+    setText(
+      this.notice,
       snapshot.respawnRemainingS > 0
         ? `${text.assault.respawn} ${Math.ceil(snapshot.respawnRemainingS)} s`
         : this.model.noticeRemainingS > 0
           ? text.assault.front
-          : '';
+          : '',
+    );
   }
 
   dispose(): void {

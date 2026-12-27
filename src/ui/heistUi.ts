@@ -10,6 +10,7 @@ import {
 import type { Vec3 } from '../core/math';
 import type { Heist } from '../world/heist';
 import text from '../data/ui/modes.pl.json';
+import { setText } from './domText';
 import './heistUi.css';
 
 export class HeistView {
@@ -86,18 +87,23 @@ export class HeistView {
       dz = target.z - player.z;
     const angle = Math.atan2(-dx, -dz) - yaw;
     this.arrow.style.transform = `rotate(${-angle}rad)`;
-    this.target.textContent = `${carrying ? text.heist.extraction : text.heist.core} · ${Math.round(Math.hypot(dx, dz))} m`;
-    this.state.textContent = text.heist[s.state];
-    this.lives.textContent = `${text.heist.lives}: ${s.lives}`;
+    setText(
+      this.target,
+      `${carrying ? text.heist.extraction : text.heist.core} · ${Math.round(Math.hypot(dx, dz))} m`,
+    );
+    setText(this.state, text.heist[s.state]);
+    setText(this.lives, `${text.heist.lives}: ${s.lives}`);
     this.hud.dataset.state = s.state;
     this.progress.value = s.extractProgress;
     this.progress.hidden = !carrying;
-    this.hint.textContent =
+    setText(
+      this.hint,
       s.respawnRemainingS > 0
         ? `${text.heist.respawn} ${Math.ceil(s.respawnRemainingS)} s`
         : carrying
           ? text.heist.carry
-          : '';
+          : '',
+    );
     const pos = carrying ? player : s.position;
     this.core.position.set(
       pos.x,
