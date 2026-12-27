@@ -63,7 +63,7 @@ interface DrawItem {
   z: number;
 }
 
-function emissionOf(source: Material): Material | null {
+export function emissionOf(source: Material): Material | null {
   const emission: unknown = source.userData.bloomMaterial;
   if (emission instanceof Material) return emission;
   return isEmissiveOne(source) ? source : null;

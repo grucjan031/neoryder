@@ -396,6 +396,19 @@ export class MissionView {
         cube(0, 1.25, -0.5, 1.6, 2.5, 0.8, this.serverMetal);
         for (const x of [-0.73, 0.73])
           cube(x, 1.25, -0.065, 0.08, 2.4, 0.08, this.serverMetal);
+        // Tył i boki szafy: gracz podchodzi do niej z każdej strony.
+        cube(0, 1.52, -0.915, 1.36, 1.5, 0.03, this.serverPanels);
+        for (let y = 0.95; y < 2.2; y += 0.19)
+          cube(0, y, -0.94, 1.2, 0.05, 0.04, this.metal);
+        cube(0, 0.42, -0.915, 1.36, 0.42, 0.03, this.metal);
+        cube(0, 0.42, -0.935, 0.34, 0.2, 0.02, this.amber);
+        cube(0.5, 2.62, -0.62, 0.12, 0.24, 0.12, this.metal);
+        for (const side of [-1, 1]) {
+          cube(side * 0.815, 1.5, -0.5, 0.03, 1.4, 0.56, this.serverPanels);
+          for (let y = 1; y < 2.1; y += 0.24)
+            cube(side * 0.835, y, -0.5, 0.03, 0.05, 0.46, this.metal);
+          cube(side * 0.815, 0.4, -0.5, 0.03, 0.12, 0.56, this.amber);
+        }
         const rows = [0.35, 0.7, 1.05, 1.4, 1.75, 2.1];
         const leds = new InstancedMesh(
           this.box,

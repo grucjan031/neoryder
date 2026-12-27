@@ -40,7 +40,11 @@ import { AllyDroneView } from '../render/allyDroneView';
 import { SceneAllyProgress } from '../allies/sceneProgress';
 import type { MetaState } from '../core/metaTypes';
 import type { Ally, AllyNavigation, AllySnapshot } from '../allies/ally';
-import { levelAllySchema, type LevelAlly } from '../world/levelSchema';
+import {
+  levelAllySchema,
+  type LevelAlly,
+  type LevelGateLook,
+} from '../world/levelSchema';
 import {
   buildFloorNavigation,
   SquadPresenter,
@@ -84,6 +88,8 @@ import { Footing } from '../world/footing';
 import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
 import { DoorView } from '../render/doorView';
+import { emissionOf } from '../render/bloom';
+import { LevelGateView } from '../render/levelGateView';
 import { ElevatorView } from '../render/elevatorView';
 import { MechanismView } from '../render/mechanismView';
 import { MechanismSystem } from '../world/mechanisms';
@@ -107,6 +113,7 @@ import {
   batchInstancedTemplate,
   batchStaticGeometry,
   freezeStatic,
+  mergeModelPanes,
   partitionByTriangles,
 } from '../render/staticBatch';
 import { wallTrim } from '../world/wallTrim';
@@ -126,6 +133,7 @@ import {
   Mesh,
   Quaternion,
   Vector3,
+  Material,
 } from 'three';
 import type { BufferGeometry, Object3D, Scene as ThreeScene } from 'three';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
@@ -423,8 +431,9 @@ export class RoomScene implements Scene {
   private readonly loadModels: boolean;
   private readonly levelGates = new Map<
     string,
-    { mesh: Mesh; collider: Collider; size: Vec3 }
+    { mesh: Mesh; collider: Collider; size: Vec3; open: boolean }
   >();
+  private readonly levelGateViews = new Map<string, LevelGateView>();
   private readonly doors = new Map<
     string,
     { role: 'entry' | 'exit'; view: DoorView; collider: Collider }
@@ -690,11 +699,23 @@ export class RoomScene implements Scene {
         triangleBudget: ctx.tuning.arena.batchTriangleBudget,
       });
       freezeStatic(this.staticWorld);
-    } else
+    } else {
+      mergeModelPanes(decor, this.geometries);
       batchStaticGeometry(decor, this.geometries, {
         cellSize: this.options.staticCellSize,
         triangleBudget: this.options.staticTriangleBudget,
       });
+      // Długa ulica: ciemne rekwizyty w rozmytym odbiciu tylko zasłaniałyby neony, a to robią już ściany.
+      if (this.options.linearMission)
+        decor.traverse((object) => {
+          if (
+            object instanceof Mesh &&
+            object.material instanceof Material &&
+            !emissionOf(object.material)
+          )
+            object.userData.noMirror = true;
+        });
+    }
     this.dressing = new CityDressing(
       this.root,
       this.layout,
@@ -2994,6 +3015,7 @@ export class RoomScene implements Scene {
   ): void {
     this.renderAlpha = alpha;
     for (const door of this.doors.values()) door.view.update(frameDt);
+    for (const gate of this.levelGateViews.values()) gate.update(frameDt);
     this.aquariumTimeS += frameDt;
     if (this.broadcastHacked && this.broadcastView && this.layout.broadcast)
       this.broadcastView.show(this.layout.broadcast.hackedTexture);
@@ -3282,8 +3304,7 @@ export class RoomScene implements Scene {
 
   private *closedLevelGates(): Iterable<{ position: Vec3; size: Vec3 }> {
     for (const gate of this.levelGates.values())
-      if (gate.mesh.visible)
-        yield { position: gate.mesh.position, size: gate.size };
+      if (!gate.open) yield { position: gate.mesh.position, size: gate.size };
   }
 
   // ----------------------------------------------------------------- śmierć i reset
@@ -3480,6 +3501,25 @@ export class RoomScene implements Scene {
     return this.mission;
   }
 
+  /** Modele bram przed końcem ekranu ładowania; bez modelu zostaje bryła z `block`. */
+  async loadLevelGates(
+    gates: readonly { id: string; look?: LevelGateLook }[],
+  ): Promise<void> {
+    if (!this.loadModels) return;
+    await Promise.all(
+      gates.map(async ({ id, look }) => {
+        if (!look) return;
+        const view = new LevelGateView(
+          look,
+          this.ctx.tuning.missions.gateOpenS,
+        );
+        if (!(await view.load()) || this.disposed) return;
+        this.levelGateViews.set(id, view);
+        this.root.add(view.root);
+      }),
+    );
+  }
+
   setLevelGate(
     id: string,
     block: RoomDefinition['blocks'][number],
@@ -3499,10 +3539,18 @@ export class RoomScene implements Scene {
           .setTranslation(position.x, position.y, position.z)
           .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
       );
-      gate = { mesh, collider, size };
+      gate = { mesh, collider, size, open };
       this.levelGates.set(id, gate);
     }
-    gate.mesh.visible = !open;
+    gate.open = open;
+    const view = this.levelGateViews.get(id);
+    if (view?.set(open))
+      this.ctx.bus.emit('mechanism_cue', {
+        id,
+        cue: 'move',
+        point: { ...block.position },
+      });
+    gate.mesh.visible = !open && !view;
     gate.collider.setEnabled(!open);
   }
 
@@ -4710,6 +4758,8 @@ export class RoomScene implements Scene {
     this.world?.free();
     for (const door of this.doors.values()) door.view.dispose();
     this.doors.clear();
+    for (const gate of this.levelGateViews.values()) gate.dispose();
+    this.levelGateViews.clear();
     for (const g of this.geometries) g.dispose();
     this.geometries.clear();
   }

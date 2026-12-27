@@ -79,8 +79,15 @@ async function takeGpu() {
     await releaseGpu();
   }
 }
+/** Drugi program może akurat czytać znacznik; Windows zgłasza wtedy EBUSY. */
 async function releaseGpu() {
-  if (values.lock) await rm(values.lock, { force: true });
+  for (let tries = 0; values.lock; tries++)
+    try {
+      return await rm(values.lock, { force: true });
+    } catch (error) {
+      if (tries >= 20) throw error;
+      await sleep(100);
+    }
 }
 for (const signal of ['SIGINT', 'SIGTERM'])
   process.once(signal, () => {

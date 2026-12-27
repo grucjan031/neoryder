@@ -42,7 +42,9 @@ it('oprawa M04 oświetla tor i postoje, używa istniejących zasobów i palety N
     );
   for (const decal of data.decals)
     expect(
-      existsSync(`public/assets/textures/decals/${decal.texture}.webp`),
+      existsSync(
+        `public/assets/textures/${decal.textureFolder ?? 'decals'}/${decal.texture}.webp`,
+      ),
     ).toBe(true);
   const lamps = data.decor.filter((item) => item.model === 'city_street_lamp');
   expect(lamps.length).toBeGreaterThan(0);

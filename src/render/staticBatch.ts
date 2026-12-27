@@ -91,6 +91,26 @@ export function batchInstancedTemplate(
   batchStaticGeometry(root, ownedGeometries);
 }
 
+/** Szyby jednego modelu w jedną siatkę: przezroczyste nie wchodzą do wspólnej partii, więc sortują się modelami. */
+export function mergeModelPanes(
+  decor: Object3D,
+  ownedGeometries: Set<BufferGeometry>,
+): void {
+  const pane = (object: Object3D): boolean =>
+    object instanceof Mesh &&
+    !Array.isArray(object.material) &&
+    object.material.transparent &&
+    !object.material.depthWrite;
+  for (const model of [...decor.children]) {
+    let panes = 0;
+    model.traverse((object) => {
+      if (pane(object)) panes++;
+    });
+    if (panes > 1)
+      batchStaticGeometry(model, ownedGeometries, { batchTransparent: pane });
+  }
+}
+
 const DECAL_TOUCH_EPSILON_M = 0.001;
 
 /** Krok `renderOrder` między warstwami naklejek; tysiąc warstw mieści się przed następnym porządkiem. */
