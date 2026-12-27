@@ -17,6 +17,11 @@ import {
 } from './missionDialogue';
 import './missionUi.css';
 
+/** Panel odświeża się co klatkę; wpisanie tego samego tekstu przelicza style całej strony (3-4 ms). */
+function setText(node: HTMLElement, content: string): void {
+  if (node.textContent !== content) node.textContent = content;
+}
+
 export class MissionCoreHud {
   readonly root = document.createElement('div');
   private readonly label = document.createElement('span');
@@ -122,9 +127,9 @@ export class MissionHud {
         !(objective.parallel && this.model.unlocked(objective));
       const done = this.model.objectives[objective.id] === 'done';
       const fuse = this.model.fuses[objective.id];
-      row.label.textContent = `${objective.label}${fuse === undefined ? (this.model.unlocked(objective) ? '' : ` · ${text.locked}`) : ` · ${text.fuse}: ${fuse.toFixed(1)} s`}`;
+      let label = `${objective.label}${fuse === undefined ? (this.model.unlocked(objective) ? '' : ` · ${text.locked}`) : ` · ${text.fuse}: ${fuse.toFixed(1)} s`}`;
       if (!done && this.model.blockedByEncounter(objective))
-        row.label.textContent += ' · ' + text.defeatGuard;
+        label += ' · ' + text.defeatGuard;
       if (objective.kind === 'defend') {
         const connected =
           (this.model.progress[`${objective.id}:connection`] ?? 0) >= 1 ||
@@ -132,12 +137,13 @@ export class MissionHud {
         const percent = Math.floor(
           (this.model.progress[objective.id] ?? 0) * 100,
         );
-        row.label.textContent =
+        label =
           connected || done
             ? `${objective.progressLabel ?? text.transfer}: ${percent}%${!done && this.model.paused[objective.id] ? `\n${objective.pausedLabel ?? text.transferPaused}` : ''}`
             : `${text.connecting}: ${Math.floor((this.model.progress[`${objective.id}:connection`] ?? 0) * 100)}%`;
         row.label.style.whiteSpace = 'normal';
       }
+      setText(row.label, label);
       row.label.style.textDecoration = done ? 'line-through' : 'none';
       row.label.parentElement!.dataset.current = String(
         objective.id === current,
@@ -404,16 +410,22 @@ export class MissionDirection {
     const dz = target.z - player.position.z;
     const angle = Math.atan2(-dx, -dz) - player.yaw;
     this.arrow.style.transform = `rotate(${-angle}rad)`;
-    this.label.textContent = text.direction
-      .replace('{label}', objective.label)
-      .replace('{distance}', String(Math.round(Math.hypot(dx, dz))));
+    setText(
+      this.label,
+      text.direction
+        .replace('{label}', objective.label)
+        .replace('{distance}', String(Math.round(Math.hypot(dx, dz)))),
+    );
   }
   setStatus(state: string, error: string | null, message?: string): void {
-    this.status.textContent = error
-      ? text.saveError
-      : state === 'respawning'
-        ? (message ?? text.respawning)
-        : '';
+    setText(
+      this.status,
+      error
+        ? text.saveError
+        : state === 'respawning'
+          ? (message ?? text.respawning)
+          : '',
+    );
     this.retry.hidden = !error;
   }
   dispose(): void {

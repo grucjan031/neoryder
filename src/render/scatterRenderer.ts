@@ -1,12 +1,14 @@
 import { Group, Quaternion } from 'three';
-import type { Object3D } from 'three';
+import type { BufferGeometry, Object3D } from 'three';
 import type { ScatterProps } from '../world/scatterProps';
+import { batchInstancedTemplate } from './staticBatch';
 
-/** Rysuje wywracalne dekoracje: osobne modele (jak w statycznej dekoracji), poza scalonym batchem. */
+/** Rysuje wywracalne dekoracje poza scaloną statyką: każda jest osobna, z jedną siatką na materiał. */
 export class ScatterRenderer {
   readonly root = new Group();
   private readonly from = new Quaternion();
   private readonly to = new Quaternion();
+  private readonly geometries = new Set<BufferGeometry>();
 
   /** `objects[i]` odpowiada dekoracji o indeksie `i` w `ScatterProps` (model z początkiem w środku podstawy). */
   constructor(
@@ -14,7 +16,10 @@ export class ScatterRenderer {
     private readonly objects: readonly Object3D[],
   ) {
     this.root.name = 'scatter-props';
-    for (const object of objects) this.root.add(object);
+    for (const object of objects) {
+      batchInstancedTemplate(object, this.geometries);
+      this.root.add(object);
+    }
   }
 
   render(alpha: number): void {
@@ -43,5 +48,7 @@ export class ScatterRenderer {
   dispose(): void {
     this.root.removeFromParent();
     this.root.clear();
+    for (const geometry of this.geometries) geometry.dispose();
+    this.geometries.clear();
   }
 }

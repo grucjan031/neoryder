@@ -122,6 +122,11 @@ import type { CameraPose, Scene } from './index';
 const TERMINAL_LOST = copy.terminalLost;
 const ESCORT_LOST = copy.escortLost;
 
+/** Zegary odświeżają się co klatkę, a ponowny zapis tego samego tekstu unieważnia style całego HUD-u. */
+const setText = (element: HTMLElement, value: string): void => {
+  if (element.textContent !== value) element.textContent = value;
+};
+
 class MissionRuntime extends LevelRuntime {
   override openGates(objectives: Readonly<Record<string, string>>) {
     const open = super.openGates(objectives);
@@ -1282,6 +1287,8 @@ export class MissionScene implements Scene {
       this.room.dispose();
       return;
     }
+    await this.room.loadLevelGates(this.level.gates);
+    if (this.disposed) return;
     this.syncMissionAudio();
     if (this.level.ambience) ctx.audio?.setAmbience(this.level.ambience);
     if (this.level.staticBatching && this.room instanceof MissionRoom)
@@ -2907,20 +2914,25 @@ export class MissionScene implements Scene {
       const pickup = this.definition.objectives.find((o) => o.id === wipe?.id);
       this.clockPanel.hidden = !wipe || this.state !== 'playing';
       if (wipe && pickup?.kind === 'pickup' && pickup.wipeS)
-        this.clockPanel.textContent = format(copy.wiping, {
-          seconds: Math.max(0, Math.ceil(pickup.wipeS - wipe.elapsedS)),
-        });
+        setText(
+          this.clockPanel,
+          format(copy.wiping, {
+            seconds: Math.max(0, Math.ceil(pickup.wipeS - wipe.elapsedS)),
+          }),
+        );
     }
     if (this.clockPanel && this.countdown) {
       const seconds = Math.ceil(this.countdown.remainingS);
       this.clockPanel.hidden =
         !this.countdown.running || this.state !== 'playing';
-      this.clockPanel.textContent =
+      setText(
+        this.clockPanel,
         this.countdown.config.label +
-        ' · ' +
-        String(Math.floor(seconds / 60)).padStart(2, '0') +
-        ':' +
-        String(seconds % 60).padStart(2, '0');
+          ' · ' +
+          String(Math.floor(seconds / 60)).padStart(2, '0') +
+          ':' +
+          String(seconds % 60).padStart(2, '0'),
+      );
       this.clockPanel.style.opacity =
         seconds <= this.ctx.tuning.missions.countdown.blinkS &&
         this.countdown.remainingS % 1 < 0.5
@@ -2934,9 +2946,12 @@ export class MissionScene implements Scene {
           ? this.level.chorusRelay.objective
           : current?.[0];
       this.chaseClock.hidden = !current;
-      this.chaseClock.textContent = current
-        ? `${model.mission.objectives.find((o) => o.id === goalId)!.label} · ${Math.ceil(current[1])} s`
-        : '';
+      setText(
+        this.chaseClock,
+        current
+          ? `${model.mission.objectives.find((o) => o.id === goalId)!.label} · ${Math.ceil(current[1])} s`
+          : '',
+      );
     }
     if (model)
       this.direction?.update(

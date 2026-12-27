@@ -118,7 +118,9 @@ Polecenie właściciela: „rozbuduj jeszcze bardziej kryjówkę, ma robić wra�
 | etap 4                  | pula run1–run33 w obu sektorach zrobiona (elita bez run12/13/15/21; bot przeszedł 24 z 27 runów na run31–33); czeka: pełne testy z e2e, przegląd całości                                                                      |
 | M przegląd całości      | zrobione, scalone 26 XII: przejście gry od menu do bossów (PL i EN, 720p i 1080p), poprawki ekranów, HUD, tekstów i Zbrojowni; fabuła spójna. Pełne e2e do puszczenia na końcowej wersji po N i O                             |
 | O balans po PR 136–139  | w toku, gałąź `balans`, worktree `neoryder-run30`: pomiar po ekwipunku, ostrzach żywiołów i kryciu się strzelców, wyrównanie trudności                                                                                        |
-| N oprawa misji          | w toku, gałąź `misje-oprawa`, worktree `neoryder-run29`: najuboższe misje (na pewno M04, M08, M10) do poziomu map runu, bez zmian rozgrywki                                                                                   |
+| N oprawa misji          | zrobione, scalone 27 XII: M01, M04, M05, M06, M08 i M10 (oceny ok. 8–8,3); panel celów nie przelicza stylów co klatkę (3–4 ms mniej w misjach)                                                                                |
+| P oprawa misji, część 2 | w toku, gałąź `misje-oprawa-2`, worktree `neoryder-run29`: M09, M02, M18, potem M07, M13, M16, M17; puste podłogi M05 i M08, schody w drzwiach M01                                                                            |
+| Pełne e2e               | w toku od 27 XII 2:27 na `1036566f` (worktree `neoryder-run28`, gałąź `e2e-koniec`, wyniki `artifacts/robocze/odbior/fala/wynik.txt`); po scaleniu O i P powtórzyć pliki, których dotyczą                                     |
 
 ## Uwagi do etapu I i 4
 
@@ -130,7 +132,7 @@ Otwarte:
 - Generatory M03, M10 i M20 nie odtwarzają dokładnie swoich plików poziomów (rozjazd sprzed zlecenia).
 - `map:qa` ostrzega o pustych połaciach podłogi w run9 i run14 oraz o starszych drobiazgach w run20, run24, run25 i boss6; błędów nie ma.
 - Obrazki z ComfyUI (37) podmienić na wersje Codexa po resecie jego limitu; najpierw `melBloodPulse`, `melRhythm`, `gunSparkArsenal`, `melHardGuard`, `melQuake`, `melPerfectParry`, `gunChainReaction`, `gunArcRelay`.
-- Misje wyglądają ubożej od map runu (gładkie ściany, mało detalu), najwyraźniej M04, M08 i M10.
+- Oprawa pozostałych misji: najsłabsze M09 (4), M02 i M18 (4,5), potem M07, M13, M16 i M17 (5). W M05 i M08 zostały puste połacie podłogi, dachy M05 są dość ciemne; w M01 `map:qa` zgłasza 2 stare błędy „Schody w drzwiach” (`gates[4]`, `gates[9]`).
 - `runRewards.json`: karty +120 XP i +180 XP mogą stanąć obok siebie, jedna jest wtedy zawsze gorsza.
 - Teksty: „spell” i „moc” używane zamiennie; „Testy map”, narzędzia debug w pauzie i „Nieznana scena” tylko po polsku.
 - Do oceny ręczną grą: rozjazd ścieżek (Strzelec), Rezonans na poziomach 20–30, dźwięki.
