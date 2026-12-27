@@ -1,6 +1,12 @@
 // M02 „Punkt kontrolny”: node tools/levels/buildM02.mjs (z katalogu repo); `--data` zapisuje też fale.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
+import {
+  boundsOf,
+  dresser,
+  MAST_BASE,
+  groundDecals,
+  LEVEL_ONLY,
+} from './_dress.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const zone = (x, length, width = 28) => ({
@@ -762,9 +768,9 @@ container(120, 10, 'graphite');
   against('kz_scooter_stand', north, 98.6);
   against('run33_crate_a', north, 126.4);
   against('run33_crate_a', north, 124.6, { turn: 0.2 });
-  against('dol_mast', north, 90.4, { gap: 0.5 });
+  against('dol_mast', north, 90.4, { gap: 0.5, base: MAST_BASE });
   against('run31_fuel', north, 86);
-  against('dol_mast', south, 114.4, { gap: 0.5 });
+  against('dol_mast', south, 114.4, { gap: 0.5, base: MAST_BASE });
   against('kz_barrels', south, 125.4);
 }
 light(90.4, 4.6, -11.2, WHITE, 60, 20);
@@ -805,10 +811,10 @@ level.blocks.push(
   against('wh_weapon_case_stack', south, 33.8);
   against('brk_war_table', north, 41.6, { gap: 0.1 });
   against('kz_radio_rack', north, 47);
-  against('dol_mast', north, 68.4, { gap: 0.4 });
+  against('dol_mast', north, 68.4, { gap: 0.4, base: MAST_BASE });
   against('trm_parcel_shelf', north, 73.4);
   against('run32_drums', south, 65.2);
-  against('dol_mast', south, 38.2, { gap: 0.4 });
+  against('dol_mast', south, 38.2, { gap: 0.4, base: MAST_BASE });
   against('kz_barrels', south, 77.4);
 }
 light(68.4, 4.6, -11.4, WHITE, 60, 20);

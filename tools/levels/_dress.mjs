@@ -44,6 +44,9 @@ export const groundDecals = (level) => {
   for (const decal of level.decals) decal.grounded = true;
 };
 
+/** Bok stopy masztu `dol_mast` (m); reflektory nad głową są dużo szersze. */
+export const MAST_BASE = 0.8;
+
 export function dresser(level) {
   const seen = new Map();
   /** Kolejny element listy; każda lista ma własny licznik, więc układ jest powtarzalny. */
@@ -100,12 +103,22 @@ export function dresser(level) {
       sz: w * Math.abs(s) + d * Math.abs(c),
     };
   };
-  /** Model stojący na podłodze razem z bryłą dla ciał w jego obrysie. */
-  const stand = (model, x, z, yaw = 0, { y = 0, scale = 1, height } = {}) => {
+  /**
+   * Model stojący na podłodze razem z bryłą dla ciał w jego obrysie. `base` zwęża bryłę do stopy słupa,
+   * gdy obrys poszerzają elementy nad głową (np. reflektory masztu).
+   */
+  const stand = (
+    model,
+    x,
+    z,
+    yaw = 0,
+    { y = 0, scale = 1, height, base } = {},
+  ) => {
     const def = put(model, x, y, z, yaw, scale);
     const f = footprint(model, x, y, z, yaw, scale);
     const h = height ?? f.sy;
-    hull(f.x, y + h / 2, f.z, f.sx, h, f.sz);
+    if (base) hull(x, y + h / 2, z, base, h, base);
+    else hull(f.x, y + h / 2, f.z, f.sx, h, f.sz);
     return def;
   };
   const light = (x, y, z, color, intensity, range, extra = {}) =>
@@ -381,7 +394,7 @@ export function dresser(level) {
     model,
     at,
     u,
-    { gap = 0.03, scale = 1, turn = 0, y = 0, solid = true } = {},
+    { gap = 0.03, scale = 1, turn = 0, y = 0, solid = true, base } = {},
   ) => {
     const f = frame(at);
     const yaw = f.yaw + turn;
@@ -390,7 +403,7 @@ export function dresser(level) {
     const depth = alongX ? b.sz : b.sx;
     const [px, , pz] = f.at(u, 0, gap + depth / 2);
     return solid
-      ? stand(model, px - b.x, pz - b.z, yaw, { y, scale })
+      ? stand(model, px - b.x, pz - b.z, yaw, { y, scale, base })
       : put(model, px - b.x, y, pz - b.z, yaw, scale);
   };
 

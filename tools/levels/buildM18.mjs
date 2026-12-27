@@ -2,7 +2,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { envelope, planOf } from './_envelope.mjs';
-import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
+import {
+  boundsOf,
+  dresser,
+  MAST_BASE,
+  groundDecals,
+  LEVEL_ONLY,
+} from './_dress.mjs';
 
 const id = 'm18-strojenie';
 const v = (x, y, z) => ({ x, y, z });
@@ -912,7 +918,10 @@ for (const [x, s] of [
   [104.6, -1],
   [112.6, 1],
 ]) {
-  D.against('dol_mast', { face: s * 10, into: -s }, x, { gap: 0.4 });
+  D.against('dol_mast', { face: s * 10, into: -s }, x, {
+    gap: 0.4,
+    base: MAST_BASE,
+  });
   light(x, 4.6, s * 7.6, white, 46, 17);
 }
 D.against('city_generator', { face: -10, into: 1 }, 107, { gap: 0.2 });
@@ -1037,7 +1046,10 @@ for (const [x, s] of [
   [157.4, 1],
   [170, 1],
 ]) {
-  D.against('dol_mast', { face: s * 11, into: -s }, x, { gap: 0.4 });
+  D.against('dol_mast', { face: s * 11, into: -s }, x, {
+    gap: 0.4,
+    base: MAST_BASE,
+  });
   light(x, 4.7, s * 8.2, white, 52, 19);
 }
 D.against('run32_reels', { face: 11, into: -1 }, 154);
