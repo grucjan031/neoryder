@@ -851,6 +851,7 @@ export class HubScene implements Scene {
     this.startAtStation();
     this.previous = this.player.getState();
     this.fpsCamera = new FpsCamera(ctx.tuning, this.playerId, ctx.bus);
+    ctx.audio?.setFloors(this.layout.blocks);
     if (ctx.camera && this.loadModels) {
       this.legs = new FppLegs(three, ctx.tuning);
       this.body = new ThirdPersonBody(three, ctx.tuning.hub);

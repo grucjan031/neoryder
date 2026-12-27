@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { MECHANISM_CUES } from '../world/mechanismSchema';
+import { SURFACES } from './surfaces';
 
 /** Zdarzenia, które moduł audio umie obsłużyć (podzbiór GameEvents). */
 export const SFX_EVENTS = [
@@ -44,6 +45,29 @@ export const SFX_EVENTS = [
   'enemy_drive',
   'wave_started',
   'wave_cleared',
+  'player_footstep',
+  'player_jumped',
+  'player_died',
+  'slide_started',
+  'blade_thrown',
+  'blade_returned',
+  'held_item_changed',
+  'weapon_switched',
+  'enemy_alerted',
+  'enemy_shield_hit',
+  'enemy_shield_down',
+  'alarm_raised',
+  'prop_destroyed',
+  'world_hit',
+  'level_up',
+  'boss_spawned',
+  'boss_phase',
+  'boss_blink',
+  'boss_split',
+  'boss_merge',
+  'boss_deflect',
+  'boss_landed',
+  'boss_wall_impact',
 ] as const;
 export type SfxEvent = (typeof SFX_EVENTS)[number];
 
@@ -92,6 +116,8 @@ export const soundSchema = z.object({
     .optional(),
   /** Wyrównanie głośności nagrań: plik z `samples` → mnożnik (brak = 1). */
   sampleGains: z.record(z.string(), z.number().positive()).optional(),
+  /** Gdzie nagrania wczytują się z góry; w innych scenach dopiero przy pierwszym użyciu. */
+  scope: z.enum(['hub', 'mission']).optional(),
 });
 export type SfxSound = z.infer<typeof soundSchema>;
 
@@ -142,7 +168,13 @@ const whenSchema = z
       ])
       .optional(),
     channel: z.enum(['radio', 'squad', 'local']).optional(),
-    phase: z.enum(['open', 'close', 'start', 'step', 'done', 'end']).optional(),
+    phase: z
+      .enum(['open', 'close', 'start', 'step', 'done', 'end', 'in', 'out'])
+      .optional(),
+    /** player_footstep: podłoże z bloków pokoju. */
+    surface: z.enum(SURFACES).optional(),
+    /** held_item_changed, weapon_switched: przedmiot w ręku naprawdę się zmienił. */
+    switched: z.boolean().optional(),
     faunaKind: z.enum(['meow', 'rat']).optional(),
     cue: z.enum(MECHANISM_CUES).optional(),
     tagsAny: z.array(z.string()).optional(),

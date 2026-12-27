@@ -177,6 +177,8 @@ export interface GameEvents {
   // F1 — ruch (#02, #04)
   player_jumped: { id: EntityId; double: boolean };
   player_landed: { id: EntityId; speed: number };
+  /** Krok gracza z kamery (`player/footsteps.ts`): kosmetyka, symulacja go nie widzi. */
+  player_footstep: { id: EntityId; point: Vec3; speed: number };
   /** Cios przewraca gracza: odrzut w `dir` z prędkością `speed`, wybicie `lift` (m/s), leżenie `downS`. */
   player_knocked: {
     id: EntityId;
@@ -268,6 +270,10 @@ export interface GameEvents {
   boss_wall_impact: { id: EntityId; point: Vec3 };
   /** Boss3: lądowanie po skoku. */
   boss_landed: { id: EntityId; point: Vec3; radiusM: number };
+  /** Strażnik sam zauważył gracza (dźwięk i napis); alarm całej grupy to `alarm_raised`. */
+  enemy_alerted: { id: EntityId; point: Vec3 };
+  /** Tarcza Osłaniacza albo bossa przyjęła trafienie (tylko dźwięk). */
+  enemy_shield_hit: { id: EntityId; point: Vec3 | null };
   enemy_stunned: { id: EntityId; durationS: number };
   /** Sanitariusz (`sourceId`) odnowił `amount` HP wrogowi `id` (co krok symulacji wiązki). */
   enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
@@ -281,6 +287,11 @@ export interface GameEvents {
   };
   /** Wzywacz (`sourceId`) przyzwał wroga `id` danych `enemyId`. */
   enemy_summoned: { id: EntityId; sourceId: EntityId; enemyId: string };
+  /** Pokój podał swoją muzykę (null = zwykła) i co po spokoju zagra najpewniej: walka czy boss. */
+  room_music: {
+    music: import('../audio/musicSchema').RoomMusic | null;
+    next: 'combat' | 'boss';
+  };
   // F1 — arena (#16)
   wave_started: { wave: number; count: number };
   wave_cleared: { wave: number };

@@ -89,6 +89,12 @@
     "durationMs": 2200,
     "direction": true
   },
+  "enemyAlert": {
+    "text": "Wróg cię zauważył",
+    "priority": 4,
+    "durationMs": 2200,
+    "direction": true
+  },
   "alarm": {
     "text": "Alarm! Wykryto intruza",
     "priority": 6,

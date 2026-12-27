@@ -1885,6 +1885,36 @@ export const tuning = {
     maxVoices: 24,
     /** Mnożnik głośności nagranych próbek względem `volume` z sfx.json (synteza ma 1). */
     sampleGain: 0.6,
+    /** Ile plików efektów pobiera się naraz (reszta czeka, żeby nie blokować wczytywania mapy). */
+    sampleParallel: 6,
+    /** Nagrane pętle: margines pliku z obu stron, najdłuższe czekanie przy wczytywaniu, przejście z syntezy (s). */
+    loopMarginS: 0.1,
+    loopWaitS: 1.5,
+    loopFadeS: 1.2,
+    /** Nagrana muzyka: ile najdłużej gra poprzedni utwór, czekając na plik (potem synteza), i ile zdekodowanych utworów trzymać (90 s ≈ 33 MB). */
+    musicWaitS: 1.5,
+    musicKeep: 3,
+    /** Muzyka zza ściany: filtr dolnoprzepustowy od openHz do closedHz. */
+    musicMuffle: { openHz: 18000, closedHz: 260, smoothS: 0.25 },
+    /** Kroki gracza: odstęp (m) = strideBaseM + strideSpeedS × prędkość; głośność = prędkość / refSpeed, od minLevel do maxLevel. */
+    footstep: {
+      minSpeed: 1.2,
+      strideBaseM: 1.05,
+      strideSpeedS: 0.18,
+      refSpeed: 7,
+      minLevel: 0.35,
+      maxLevel: 1.2,
+    },
+    /** Buczenie ostrza w ręku: głośność, przejścia (s) i zryw przy cięciu. */
+    bladeHum: {
+      gain: 1,
+      fadeS: 0.12,
+      swingGain: 2,
+      swingRate: 1.35,
+      swingS: 0.28,
+    },
+    /** Silniki najbliższych dronów: zasięg, głośność, ile naraz. */
+    droneHum: { gain: 1, radiusM: 26, max: 3 },
     /** Zaległość harmonogramu muzyki (s) powyżej której kroki są pomijane zamiast nadrabiane (np. po powrocie z ukrytej karty). */
     musicMaxCatchUpS: 0.5,
     masterGain: 0.7,

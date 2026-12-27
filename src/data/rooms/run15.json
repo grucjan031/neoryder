@@ -9140,6 +9140,17 @@
     }
   ],
   "minSpawnDistance": 10,
+  "music": {
+    "calm": "club",
+    "clearZone": {
+      "fadeM": 5,
+      "maxX": 20,
+      "maxZ": 17,
+      "minX": -20,
+      "minZ": -16
+    },
+    "combat": "clubCombat"
+  },
   "name": "Klub PULS — nocna dyskoteka",
   "playerSpawn": {
     "x": 0,
