@@ -1079,6 +1079,11 @@ export class MetaManager {
     records[id] = Math.max(records[id] ?? 0, score);
   }
 
+  /** Podmienia kolejkę ostatnio granych map runów. */
+  setRecentRooms(rooms: readonly string[]): void {
+    this.current.recentRooms = [...rooms];
+  }
+
   /** Kupuje następny stopień placówki kryjówki. */
   buyHideoutUpgrade(id: string): void {
     const facility = hideoutUpgrades.facilities.find((f) => f.id === id);

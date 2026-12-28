@@ -1566,6 +1566,7 @@ export interface RunDamageStats {
 
 export interface RunState {
   seed: string;
+  recentRooms?: string[];          // kolejka map z poprzednich runów, kopia z MetaState.recentRooms na start
   sectorId: string;
   loadoutId: string;
   startedAtMs: number;

@@ -26,13 +26,14 @@ import {
   loadMetaManager,
   loadMetaManagerStrict,
   saveMetaManager,
+  updateMetaManager,
 } from '../progression/metaSave';
 import missionStatus from '../data/ui/missionStatus.pl.json';
 import { StartBlockedError } from '../core/startBlocked';
 import { createIndexedDbSaveStore, loadSettings } from '../core/save';
 import type { RunEnded, SaveStore } from '../core/save';
 import { localChallengeDate } from '../core/challengeDate';
-import { pathToNode, pickRoomChain } from '../world/roomChain';
+import { pathToNode, pickRoomChain, rememberRoom } from '../world/roomChain';
 import { loadoutDefinitions } from '../progression/loadout';
 import { createRunSavePort } from '../ui/runSave';
 import { HtmlRunScreens } from '../ui/runScreens';
@@ -448,6 +449,11 @@ export class RunScene implements Scene {
         throw new StartBlockedError(missionStatus.missionLocked);
       const loadout = params.get('loadout') ?? 'classic';
       const seed = params.get('seed') ?? String(ctx.rng.getState());
+      // Seed wpisany ręcznie ma dać każdemu te same mapy, więc pomija kolejkę ostatnio granych.
+      const recentRooms =
+        !mission && !modeId && (!params.has('seed') || params.has('randomSeed'))
+          ? this.meta.state.recentRooms
+          : undefined;
       const arenaId = modeId
         ? selectArena(
             modeSources[modeId],
@@ -469,6 +475,7 @@ export class RunScene implements Scene {
           mission,
           modeId,
           arenaId,
+          recentRooms,
           loadout: this.meta.loadout(),
           talents: meta.talents,
           gear: this.meta.runGear(),
@@ -486,6 +493,7 @@ export class RunScene implements Scene {
           mission,
           modeId,
           arenaId,
+          recentRooms,
           allyProgress: this.meta.state.allies,
           squad,
         });
@@ -879,6 +887,7 @@ export class RunScene implements Scene {
               const params = new URLSearchParams({
                 scene: 'run',
                 seed,
+                randomSeed: '1',
                 loadout:
                   this.manager.state.loadoutId === CUSTOM_LOADOUT_ID
                     ? 'meta'
@@ -965,6 +974,7 @@ export class RunScene implements Scene {
       if (params.get('scene') !== 'run') return;
       params.set('continue', '1');
       params.delete('seed');
+      params.delete('randomSeed');
       params.delete('loadout');
       history.replaceState(
         null,
@@ -1041,13 +1051,47 @@ export class RunScene implements Scene {
     const nodes = new Map(
       this.manager.state.map.layers.flat().map((entry) => [entry.id, entry]),
     );
-    const ids = pickRoomChain(seed, path, (id) =>
-      this.roomCandidates(nodes.get(id) ?? node).map((room) => room.id),
+    const ids = pickRoomChain(
+      seed,
+      path,
+      (id) => this.roomCandidates(nodes.get(id) ?? node).map((room) => room.id),
+      {
+        rooms: this.manager.state.recentRooms ?? [],
+        window: this.manager.state.recentRooms
+          ? this.ctx.tuning.run.mapRepeatWindow
+          : 0,
+      },
     );
     const id = ids[ids.length - 1]!;
     const room = this.rooms.get(id);
     if (!room) throw new Error(`Nieznany pokój: ${id}`);
     return room;
+  }
+
+  /** Dopisuje wylosowaną mapę walki do kolejki gracza; sklepy, misje, tryby i wyzwanie dnia pomija. */
+  private noteRoom(node: MapNode, roomId: string): void {
+    const { missionId, modeId } = this.manager.state;
+    if (this.challengeDay || missionId || modeId || node.fixed) return;
+    if (!['combat', 'elite', 'boss'].includes(node.type)) return;
+    if (this.meta.state.recentRooms?.at(-1) === roomId) return;
+    this.meta.setRecentRooms(
+      rememberRoom(this.meta.state.recentRooms ?? [], roomId),
+    );
+    const store = this.getMetaStore();
+    this.persist(async () => {
+      try {
+        // Gracz bez zapisu meta nie dostaje go przez samo wejście na mapę.
+        if (!(await store.loadMeta())) return;
+        await updateMetaManager(store, (meta) => {
+          meta.setRecentRooms(
+            rememberRoom(meta.state.recentRooms ?? [], roomId),
+          );
+          return true;
+        });
+      } catch (error) {
+        console.warn('Nie można zapisać kolejki map.', error);
+      }
+    });
   }
 
   private roomCandidates(node: MapNode): RoomDefinition[] {
@@ -1114,6 +1158,7 @@ export class RunScene implements Scene {
     const state = this.manager.serialize();
     const rng = new Rng(state.seed);
     const layout = this.chooseRoom(node, state.seed);
+    this.noteRoom(node, layout.id);
     const combat =
       node.type === 'combat' || node.type === 'elite' || node.type === 'boss';
     const puzzle = node.type === 'puzzle';

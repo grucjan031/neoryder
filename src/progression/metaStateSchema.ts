@@ -139,6 +139,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     // Uszkodzone sprawy kryjówki nie unieważniają reszty zapisu meta.
     hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
     hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
+    recentRooms: ids.optional().catch(undefined),
     hideout: hideoutStateSchema.optional().catch(undefined),
     campaign: z.object({
       completed: ids,

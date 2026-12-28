@@ -61,6 +61,8 @@ export interface RunState {
   powerLevels?: PowerLevels;
   /** Poziom zagrożenia zamrożony na start runu (0 = F3). */
   threatLevel: number;
+  /** Kolejka map z poprzednich runów zamrożona na start (losowanie ma dać to samo po wczytaniu); brak = bez kolejki. */
+  recentRooms?: string[];
   startedAtMs: number;
   /** Czas symulacji w sekundach (nie zegar ściany). */
   elapsedS: number;

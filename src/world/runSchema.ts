@@ -64,6 +64,7 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
       .record(z.string(), z.number().finite().min(0).max(1))
       .optional(),
     seed: z.string(),
+    recentRooms: z.array(z.string().min(1)).optional().catch(undefined),
     sectorId: z.string().min(1).default('kurogane'),
     loadoutId: z.string().min(1),
     loadout: savedLoadoutSchema,

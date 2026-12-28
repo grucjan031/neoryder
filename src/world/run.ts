@@ -81,6 +81,8 @@ export interface NewRunOptions {
   gear?: RunState['gear'];
   /** Poziomy spelli z kryjówki; domyślnie wszystkie 1. */
   powerLevels?: PowerLevels;
+  /** Kolejka map z poprzednich runów; domyślnie losowanie zależy tylko od seeda. */
+  recentRooms?: readonly string[];
   /** Poziom zagrożenia; domyślnie 0. */
   threatLevel?: number;
   /** Id członków drużyny gracza (już sprawdzone przez wołającego); domyślnie brak. */
@@ -344,6 +346,9 @@ export class RunManager {
           }
         : {}),
       seed,
+      ...(options.recentRooms?.length
+        ? { recentRooms: [...options.recentRooms] }
+        : {}),
       sectorId: this.sectorIdOverride ?? map.sectorId,
       loadoutId,
       loadout: structuredClone(loadout),

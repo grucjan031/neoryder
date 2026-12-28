@@ -26,6 +26,7 @@ Host składa `RunManager`, pokoje i ekrany; logika stanu pozostaje w
   Odrzucane są pokoje z `arena.exclusive` oraz (poza misją) o id kończącym się na `Mission`;
   jeśli nic nie zostanie, zapasem są pokoje `combat` po tych samych filtrach. Kandydaci są
   sortowani rosnąco po id, wybór to `new Rng(seed).fork('room-layout:<nodeId>').pick(...)`.
+  Mapy z kolejki ostatnio granych wypadają z puli (`rooms.md`, punkt 6 losowania).
 - **Fale:** `planWaves(layout, sektor, węzeł, new Rng(seed), threatLevel)` (osobny `Rng(seed)`, planner sam robi swój fork pokoju; patrz `threat.md`). Boss bez `bossEnemy` jest planowany jak `combat`. W misji z polem `enemies` host klonuje sektor, zeruje `threat.unlockLayer` i zawęża pule wrogów `combat`/`elite` do `mission.enemies`.
 - `combat` i `elite`: `room_cleared` → odliczanie `tuning.run.rewardDelayS` → eksport HP/energii
   → zniszczenie pokoju → nagroda → Dalej → mapa. Brak pasywnego leczenia. Na ekranie nagrody „Dalej"

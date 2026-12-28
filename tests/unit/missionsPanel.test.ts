@@ -204,12 +204,14 @@ it('Rozpocznij run nawiguje na run z ekwipunkiem meta i seedem z pola lub losowy
   expect(first.get('scene')).toBe('run');
   expect(first.get('loadout')).toBe('meta');
   expect(first.get('seed')).toBe('mój seed');
+  expect(first.has('randomSeed')).toBe(false);
   input.value = '';
   start.click();
   const second = new URLSearchParams(
     (navigate.mock.calls[1]![0] as string).slice(1),
   );
   expect(second.get('seed')).toMatch(/^[0-9a-f]+(-[0-9a-f]+){3}$/);
+  expect(second.get('randomSeed')).toBe('1');
 });
 
 it.each(['conquest', 'assault', 'heist'])(

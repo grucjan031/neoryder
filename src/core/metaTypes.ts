@@ -128,6 +128,8 @@ export interface MetaState {
   hubFavors?: Record<string, number>;
   /** Rekordy zabawek kryjówki, np. `knives`; brak pola = nic nie zagrane. */
   hubRecords?: Record<string, number>;
+  /** Kolejka ostatnio granych map runów, najnowsza na końcu (`src/world/roomChain.ts`); brak = pusta. */
+  recentRooms?: string[];
   /** Rozbudowa kryjówki (`src/progression/hideout.ts`); brak pola = nic nie kupiono. */
   hideout?: import('../progression/hideout').HideoutState;
   campaign: {

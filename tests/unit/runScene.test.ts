@@ -5,7 +5,7 @@ import {
   createIndexedDbSaveStore,
   createMemorySaveStore,
 } from '../../src/core/save';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../../src/core/context';
 import { EventBus } from '../../src/core/events';
@@ -30,6 +30,9 @@ import type {
   RunScreenView,
 } from '../../src/ui/runScreens';
 import { kuroganeSector } from '../../src/world/sectors';
+import { MetaManager } from '../../src/progression/meta';
+import { saveMetaManager } from '../../src/progression/metaSave';
+import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { configureFx } from '../../src/render/fxMode';
 import { setRenderWarmUp } from '../../src/render/renderWarmUp';
 import type { DamageSystem } from '../../src/combat/damage';
@@ -1051,4 +1054,58 @@ it('splashart ekranu ładowania nie zmienia przebiegu runu (pełne fx vs lite)',
   } finally {
     configureFx(new URLSearchParams());
   }
+});
+
+describe('kolejka ostatnio granych map', () => {
+  const pool = kuroganeSector.roomPools!.combat!;
+  const kept = 'run7';
+  /** Kolejka blokuje 15 map; pula zawężona do nich i jednej wolnej daje pewny wynik. */
+  const blocked = pool.filter((id) => id !== kept).slice(0, 15);
+  const sector = {
+    ...kuroganeSector,
+    roomPools: {
+      ...kuroganeSector.roomPools,
+      combat: [...blocked, kept, 'run33'],
+    },
+  };
+
+  async function storeWithQueue(recentRooms: string[]) {
+    const store = createMemorySaveStore();
+    const meta = new MetaManager(createStarterMetaState());
+    meta.setRecentRooms(recentRooms);
+    await saveMetaManager(store, meta);
+    return store;
+  }
+
+  it('losowy run omija mapy z kolejki, dopisuje nową do zapisu i pamięta kolejkę po wczytaniu', async () => {
+    const metaStore = await storeWithQueue(blocked);
+    const { scene, screens, save } = await setup({
+      sector,
+      metaStore,
+      params: new URLSearchParams('seed=q&randomSeed=1&loadout=classic'),
+    });
+    screens.actions.selectNode('L1N1');
+    await scene.whenReady();
+    const room = scene.query('room') as string;
+    expect([kept, 'run33']).toContain(room);
+    const queue = [...blocked, room];
+    expect((await metaStore.loadMeta())!.meta.recentRooms).toEqual(queue);
+    expect((await save.loadRun())!.recentRooms).toEqual(blocked);
+  });
+
+  it('wpisany seed pomija kolejkę: mapa jak przy pustym zapisie', async () => {
+    const rooms: unknown[] = [];
+    for (const queue of [[], blocked]) {
+      const { scene, screens } = await setup({
+        sector,
+        metaStore: await storeWithQueue(queue),
+        params: new URLSearchParams('seed=q&loadout=classic'),
+      });
+      screens.actions.selectNode('L1N1');
+      await scene.whenReady();
+      rooms.push(scene.query('room'));
+      expect(scene.query('runState')).not.toHaveProperty('recentRooms');
+    }
+    expect(rooms[0]).toBe(rooms[1]);
+  });
 });

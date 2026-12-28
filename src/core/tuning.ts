@@ -3551,6 +3551,8 @@ export const tuning = {
     transitionS: 0.6,
     fadeS: 0.35,
     rewardDelayS: 1,
+    /** Mapa z runu nie wraca przez tyle kolejnych losowań (kolejka w zapisie gracza). */
+    mapRepeatWindow: 15,
     /** Po tylu sekundach wiszące rozliczenie nagrody pokazuje błąd i pozwala ponowić (kolejka zapisów). */
     rewardSaveTimeoutS: 10,
   },

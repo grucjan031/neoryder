@@ -217,8 +217,16 @@ toLayer` (pierwszy pasujący wpis), inaczej `roomPools[typ]` sektora, inaczej
    i wtedy nic nie zostaje — losowana jest cała pula (pula jednoelementowa działa
    jak dotąd). Pokoje wcześniejszych węzłów liczą się tą samą regułą
    od początku ścieżki (`pickRoomChain` w `src/world/roomChain.ts`, czysta funkcja:
-   seed + lista węzłów + kandydaci węzła), więc nie ma nowego pola w zapisie, a po
+   seed + lista węzłów + kandydaci węzła + kolejka z punktu 6), więc po
    wczytaniu wynik jest identyczny. Sklep lub odpoczynek między walkami przerywa ciąg.
+6. Bez powtórek między runami: mapa walki, elity lub bossa po wejściu trafia na koniec
+   kolejki `MetaState.recentRooms` (do 64 id, bez duplikatów) i nie wraca przez
+   `tuning.run.mapRepeatWindow` (15) kolejnych losowań. W małej puli odpada tylu ostatnich,
+   żeby zostały co najmniej dwie mapy: przy 6 bossach blokowane są 4. Porzucony run też się liczy.
+   Run dostaje kopię kolejki na starcie (`RunState.recentRooms`), dlatego wczytanie i powtórka dają
+   te same mapy. Kolejki nie używają: misje, tryby areny, wyzwanie dnia i seed wpisany ręcznie
+   (ma dać każdemu te same mapy). Kryjówka i „Nowy run” oznaczają seed z losu parametrem
+   `randomSeed=1`. Mapa zagrana z wpisanego seeda też trafia do kolejki.
 
 ## Mapy Neon Noir
 

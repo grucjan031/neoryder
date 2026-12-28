@@ -611,6 +611,9 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       params.set('seed', seed || defaultRunSeed());
       if (selectedMission) params.set('mission', selectedMission.id);
       if (selectedMode) params.set('mode', selectedMode);
+      // Seed z losu: run może pominąć ostatnio grane mapy.
+      if (!seed && !selectedMission && !selectedMode)
+        params.set('randomSeed', '1');
       if (!selectedMission && !selectedMode && selectedDistrict === 'bulwar')
         params.set('district', 'bulwar');
       const squad = squadPicker.selected();
