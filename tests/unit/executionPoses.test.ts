@@ -122,15 +122,6 @@ for (const style of Object.keys(executionPoses) as ExecutionStyle[])
           }
         }
       }
-    console.log(style, {
-      distance,
-      travel,
-      position,
-      angle,
-      clips,
-      reach,
-      sleeve,
-    });
     expect(distance).toBeLessThanOrEqual(0.12);
     expect(travel).toBeLessThanOrEqual(0.07);
     // Dłoń zostaje przy ciele, a koniec rękawa poza kadrem przez całe trafienie.
