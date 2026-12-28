@@ -318,6 +318,8 @@ const fragmentShader = /* glsl */ `
   uniform float puddleRippleHighlight;
   uniform float puddleRippleScale;
   uniform float puddleRippleSpeed;
+  uniform vec3 skySheenColor;
+  uniform float skySheenDry;
   uniform float rainRippleAmount;
   uniform float inkEdgeSoftness;
   uniform float inkDilationSoftPx;
@@ -638,6 +640,9 @@ const fragmentShader = /* glsl */ `
         float fresnel = 0.22 + 0.78 * pow(1.0 - abs(normalize(eyePosition - worldPoint).y), 2.8);
         vec3 reflected = texture2D(reflectionMap, reflectionUv).rgb;
         rgb += reflected * reflectionStrength * wet * floorMask * puddle * fresnel * inside;
+        // Mokra ziemia odbija niebo: duże place bez lamp mają kształt zamiast czarnej plamy.
+        rgb += skySheenColor * rainRippleAmount * wet * floorMask * fresnel
+          * mix(skySheenDry * (0.55 + 0.9 * puddleRaw), 1.0, puddleShape);
         if (ripple.z > 0.0) {
           // Kręgi od kropel deszczu łapią poświatę nieba i odbitych neonów.
           vec3 ringTint = mix(vec3(0.22, 0.32, 0.52), reflected * 1.65 + vec3(0.18, 0.26, 0.42), inside);
@@ -1112,6 +1117,8 @@ export class StylePipeline {
     puddleRippleHighlight: { value: 0.16 },
     puddleRippleScale: { value: 1.45 },
     puddleRippleSpeed: { value: 1.35 },
+    skySheenColor: { value: new Color() },
+    skySheenDry: { value: 0 },
     rainRippleAmount: { value: 0 },
     inkEdgeSoftness: { value: 0 },
     inkDilationSoftPx: { value: 0 },
@@ -1460,6 +1467,10 @@ export class StylePipeline {
     uniforms.puddleRippleHighlight.value = pd.rippleHighlight;
     uniforms.puddleRippleScale.value = Math.max(pd.rippleScale, 0.1);
     uniforms.puddleRippleSpeed.value = Math.max(pd.rippleSpeed, 0);
+    uniforms.skySheenColor.value
+      .set(pd.skySheenColor)
+      .multiplyScalar(Math.max(pd.skySheen, 0));
+    uniforms.skySheenDry.value = Math.min(Math.max(pd.skySheenDry, 0), 1);
     uniforms.rainRippleAmount.value =
       neon && typeof scene.userData.rainRippleAmount === 'number'
         ? Math.min(Math.max(scene.userData.rainRippleAmount, 0), 1)

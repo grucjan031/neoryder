@@ -634,6 +634,10 @@ export const tuning = {
     rippleHighlight: 0.1,
     rippleScale: 1.45,
     rippleSpeed: 1.35,
+    /** Odbicie nocnego nieba w mokrej ziemi podczas deszczu: siła w kałuży, udział poza nią i kolor. */
+    skySheen: 0.5,
+    skySheenDry: 0.4,
+    skySheenColor: '#5a74ad',
     /** Kontrast szorstkości: matowy wilgotny asfalt wokół (0,78) vs gładka tafla kałuży (0,14). */
     roughnessContrast: 0.85,
   },
