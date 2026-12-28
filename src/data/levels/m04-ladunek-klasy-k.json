@@ -3,6 +3,7 @@
   "name": "Huty — bocznice klasy K",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "foundryRain",
   "ambience": [
     {
       "kind": "screens",

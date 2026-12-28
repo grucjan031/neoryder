@@ -3,6 +3,7 @@
   "name": "Bulwar — pokaz Akordu",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "bulwarNightMarket",
   "ambience": [
     {
       "kind": "wind",

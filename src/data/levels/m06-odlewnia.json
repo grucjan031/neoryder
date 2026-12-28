@@ -3,6 +3,7 @@
   "name": "Huty — Odlewnia",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "foundryRain",
   "ambience": [
     {
       "kind": "fire",

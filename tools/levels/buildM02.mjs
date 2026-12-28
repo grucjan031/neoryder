@@ -32,6 +32,7 @@ const level = {
   name: 'Niecka — Punkt kontrolny',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'nieckaRain',
   ambience: [
     { kind: 'radio', position: { x: 195, y: 2, z: -3 }, radiusM: 20 },
     { kind: 'rumble', position: { x: 150, y: 1, z: 4 }, radiusM: 25 },

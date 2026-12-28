@@ -35,6 +35,7 @@ const level = {
   name: 'Niecka — Maszty',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'nieckaRain',
   ambience: [
     { kind: 'crowd', position: { x: 68, y: 2, z: 3 }, radiusM: 28 },
     { kind: 'water', position: { x: 114, y: 0, z: -2 }, radiusM: 23 },

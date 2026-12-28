@@ -21,6 +21,7 @@ const level = {
   name: 'Bulwar — pokaz Akordu',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'bulwarNightMarket',
   ambience: [
     { kind: 'wind', position: { x: 24, y: 2, z: 2 }, radiusM: 25 },
     { kind: 'radio', position: { x: 72, y: 2, z: -3 }, radiusM: 20 },

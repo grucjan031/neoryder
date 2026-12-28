@@ -26,6 +26,7 @@ const level = {
   name: 'Huty — bocznice klasy K',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'foundryRain',
   ambience: [
     { kind: 'screens', position: { x: 28, y: 2, z: 2 }, radiusM: 21 },
     { kind: 'generator', position: { x: 134, y: 1, z: -3 }, radiusM: 22 },

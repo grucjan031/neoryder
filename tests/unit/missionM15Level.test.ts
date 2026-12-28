@@ -58,9 +58,9 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
     [813, 519, 0, 132, 155, 30],
     [978, 476, 0, 86, 55, 14],
     [671, 120, 0, 158, 43, 16],
-    [936, 250, 0, 128, 42, 13],
+    [1034, 449, 0, 128, 58, 13],
     [1854, 533, 0, 100, 166, 14],
-    [1183, 258, 0, 239, 50, 14],
+    [1320, 318, 0, 239, 50, 14],
   ]);
 });
 it('oddala ładunek od wszystkich punktów spawnu i stanowisk', () => {

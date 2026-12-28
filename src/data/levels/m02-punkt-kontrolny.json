@@ -3,6 +3,7 @@
   "name": "Niecka — Punkt kontrolny",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "nieckaRain",
   "ambience": [
     {
       "kind": "radio",

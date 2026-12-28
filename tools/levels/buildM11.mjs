@@ -25,7 +25,8 @@ const level = {
   id,
   name: 'Bulwar — dach nadajnika',
   theme: 'neonStreet',
-  weather: 'rain',
+  weather: 'roofRain',
+  staticBatching: true,
   type: 'combat',
   ambience: [
     { kind: 'radio', position: { x: 43, y: 2, z: 3 }, radiusM: 22 },

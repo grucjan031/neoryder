@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { LEVEL_ONLY } from './_dress.mjs';
 import { envelope, planOf } from './_envelope.mjs';
+import { finisher } from './_finish.mjs';
 
 const id = 'm14-palacz';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -24,7 +25,8 @@ const level = {
   name: 'Niecka i bocznice Hut',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'drizzleWind',
+  weather: 'culvertDrizzle',
+  staticBatching: true,
   ambience: [
     { kind: 'drip', position: { x: 8, y: 2, z: -1 }, radiusM: 18 },
     { kind: 'water', position: { x: 56, y: 1, z: 3 }, radiusM: 22 },
@@ -197,12 +199,15 @@ for (const [i, [key, name, a, b, width, n]] of rooms.entries()) {
     for (let x = a + 1.5; x < b; x += 3.2) {
       block(x, 3, side * (r - 0.06), 0.17, 6, 0.12, 'trim');
       block(x, 2.3, side * (r - 0.22), 0.28, 0.38, 0.32, 'metal');
-      level.decor.push({
-        model: 'city_pipe_run',
-        position: v(x, 0, side * (r - 0.3)),
-        scale: 0.48,
-        yaw: side < 0 ? 0 : Math.PI,
-      });
+      // Co druga rura: między nimi mieszczą się rekwizyty odcinka.
+      const shutter = side < 0 && Math.abs(x - 28) < 2;
+      if (!shutter && Math.round((x - a - 1.5) / 3.2) % 3 === 0)
+        level.decor.push({
+          model: 'city_pipe_run',
+          position: v(x, 0, side * (r - 0.3)),
+          scale: 0.48,
+          yaw: side < 0 ? 0 : Math.PI,
+        });
       level.decor.push({
         model: 'city_vent_grate',
         position: v(x + 0.45, 0, side * (r - 1)),
@@ -322,15 +327,15 @@ for (const [i, [key, name, a, b, width, n]] of rooms.entries()) {
       color: colors[color],
       intensity:
         key === 'kanal'
-          ? 3
+          ? 9
           : craneLamp
-            ? 17
+            ? 40
             : bridgeLamp
               ? 3
               : color === 'white'
-                ? 15
-                : 7,
-      range: key === 'kanal' ? 6 : craneLamp ? 19 : color === 'white' ? 12 : 8,
+                ? 34
+                : 18,
+      range: key === 'kanal' ? 9 : craneLamp ? 22 : color === 'white' ? 16 : 12,
       groundGlow: false,
     });
   }
@@ -945,6 +950,104 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 165 } },
 });
+{
+  const F = finisher(level);
+  const repaint = (x0, x1, map) => {
+    for (const b of level.blocks)
+      if (b.position.x >= x0 && b.position.x <= x1 && map[b.material])
+        b.material = map[b.material];
+  };
+  repaint(0, 16, { canal_stone_wall: 'run31_concrete' });
+  repaint(72.1, 95.9, { concrete_raw_cast: 'run31_concrete' });
+  const at = (side, r) => ({ axis: 'x', face: side * (r - 0.33), into: -side });
+  const STREET = [
+    'city_dumpster',
+    'city_vending',
+    'city_crates',
+    'met_kiosk_shutter',
+    'city_trash_bags',
+    'city_generator',
+  ];
+  const PUMP = [
+    'fus_wall_pipe_manifold',
+    'met_switchgear',
+    'met_power_turbine',
+    'run8_wall_coolant',
+    'met_switchgear_open',
+    'fus_capacitor_bank',
+  ];
+  const TUNNEL = [
+    'met_bench_station',
+    'brk_lockers',
+    'met_crate_seat',
+    'met_vent_unit',
+    'met_field_cot',
+  ];
+  const YARD = [
+    'met_radio_rack',
+    'trm_parcel_shelf',
+    'trm_pallet_wrapped',
+    'met_switchgear',
+    'trm_crate_long',
+    'wh_weapon_case_stack',
+    'trm_tool_cart',
+  ];
+  const JUNCTION = [
+    'trm_pallet_wrapped',
+    'city_generator',
+    'trm_crate_secure',
+    'met_rubble_pile',
+    'met_switchgear',
+    'trm_pallet_wrapped_b',
+    'city_dumpster',
+  ];
+  const EXIT = [
+    'met_sandbag_wall',
+    'met_field_cot',
+    'met_shrine_candles',
+    'met_market_crates',
+  ];
+  for (const [from, to, r, items] of [
+    [17, 39, 8, STREET],
+    [41, 71, 14, PUMP],
+    [73, 95, 5, TUNNEL],
+    [97, 127, 11, YARD],
+    [129, 167, 16, JUNCTION],
+    [169, 191, 7, EXIT],
+  ])
+    for (const side of [-1, 1])
+      F.row(at(side, r), from, to, side < 0 ? items : [...items].reverse(), {
+        space: 0.8,
+      });
+  // Lica w poprzek trasy, gdzie odcinek się rozszerza, były gładkie na całej wysokości.
+  for (const [x, into, z0, z1, items] of [
+    [16.2, 1, 5.3, 7.6, STREET],
+    [40.2, 1, 8.3, 13.4, PUMP],
+    [71.8, -1, 5.4, 13.4, PUMP],
+    [96.2, 1, 5.4, 10.4, YARD],
+    [128.2, 1, 11.3, 15.4, JUNCTION],
+    [167.8, -1, 7.4, 15.4, JUNCTION],
+  ])
+    for (const side of [-1, 1])
+      F.row(
+        { axis: 'z', face: x, into },
+        side < 0 ? -z1 : z0,
+        side < 0 ? -z0 : z1,
+        items,
+      );
+  for (const [model, x, z, yaw] of [
+    ['met_rubble_pile', 48, 9, 0.4],
+    ['met_power_turbine', 62, 8.5, 0],
+    ['fus_cryopump_unit', 66, -9, 0],
+    ['met_market_crates', 104, 7.5, 0.3],
+    ['trm_agv_loaded', 121, 7.2, 0],
+    ['hw_fire_barrel', 134, 11.5, 0],
+    ['met_crate_seat', 135.2, 12.4, 0.8],
+    ['trm_crate_bio', 163, 10.5, 0.2],
+  ])
+    F.drop(model, x, z, { yaw });
+  console.log(F.count, F.skipped.join('; '));
+}
 // Ponad murami i dachami nie da się wyskoczyć poza dzielnicę.
 level.blocks.push(
   ...envelope(

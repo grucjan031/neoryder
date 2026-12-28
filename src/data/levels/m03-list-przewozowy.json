@@ -3,6 +3,8 @@
   "name": "Huty — Magazyn 9",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "foundryRain",
+  "staticBatching": true,
   "ambience": [
     {
       "kind": "water",

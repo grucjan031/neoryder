@@ -29,6 +29,7 @@ const level = {
   name: 'Huty — Odlewnia',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'foundryRain',
   ambience: [
     { kind: 'fire', position: { x: 60, y: 2, z: -3 }, radiusM: 35 },
     { kind: 'steam', position: { x: 110, y: 2, z: 2 }, radiusM: 28 },

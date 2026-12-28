@@ -3,6 +3,7 @@
   "name": "Pion",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "pionGale",
   "staticBatching": true,
   "ambience": [
     {

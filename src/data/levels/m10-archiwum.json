@@ -3,6 +3,7 @@
   "name": "Taras — stare archiwum Helixy",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "terraceRain",
   "ambience": [
     {
       "kind": "rumble",

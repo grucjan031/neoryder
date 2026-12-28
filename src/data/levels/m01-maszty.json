@@ -3,6 +3,7 @@
   "name": "Niecka — Maszty",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "nieckaRain",
   "ambience": [
     {
       "kind": "crowd",

@@ -10,6 +10,7 @@ const level = {
   name: 'Pion',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'pionGale',
   staticBatching: true,
   ambience: [
     { kind: 'generator', position: { x: -8, y: 1, z: 0 }, radiusM: 23 },

@@ -3,6 +3,7 @@
   "name": "Bulwar — przychodnia Helixy",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "bulwarNightMarket",
   "ambience": [
     {
       "kind": "crowd",

@@ -15,6 +15,7 @@ const level = {
   name: 'Cisza',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'orbitSilence',
   staticBatching: true,
   playerSpawn: v(-77, 0),
   spawnPoints: [v(-73, 0)],

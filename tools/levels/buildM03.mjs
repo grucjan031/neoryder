@@ -18,6 +18,8 @@ const level = {
   name: 'Huty — Magazyn 9',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'foundryRain',
+  staticBatching: true,
   ambience: [
     { kind: 'water', position: { x: 42, y: 0, z: -4 }, radiusM: 36 },
     { kind: 'wind', position: { x: 108, y: 2, z: 3 }, radiusM: 34 },

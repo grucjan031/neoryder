@@ -3,7 +3,8 @@
   "name": "Śluza",
   "type": "combat",
   "theme": "neonStreet",
-  "weather": "indoorIndustrial",
+  "weather": "sluiceHall",
+  "staticBatching": true,
   "ambience": [
     {
       "kind": "water",
@@ -33,12 +34,12 @@
     {
       "position": { "x": 12, "y": 4.15, "z": 0 },
       "size": { "x": 24, "y": 0.3, "z": 4 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 12, "y": 2, "z": -2.15 },
       "size": { "x": 24, "y": 4, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 2, "y": 2, "z": -1.88 },
@@ -103,7 +104,7 @@
     {
       "position": { "x": 12, "y": 2, "z": 2.15 },
       "size": { "x": 24, "y": 4, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 2, "y": 2, "z": 1.88 },
@@ -183,22 +184,22 @@
     {
       "position": { "x": 46, "y": -0.5, "z": 0 },
       "size": { "x": 44, "y": 1, "z": 18 },
-      "material": "concrete"
+      "material": "run31_floor"
     },
     {
       "position": { "x": 46, "y": 8.15, "z": 0 },
       "size": { "x": 44, "y": 0.3, "z": 18 },
-      "material": "lab_bunker_concrete"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 46, "y": 1.5, "z": -9.15 },
       "size": { "x": 44, "y": 3, "z": 0.3 },
-      "material": "tiles_wall"
+      "material": "fus_control_tile"
     },
     {
       "position": { "x": 46, "y": 5.5, "z": -9.15 },
       "size": { "x": 44, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 46, "y": 4.4, "z": -8.78 },
@@ -313,12 +314,12 @@
     {
       "position": { "x": 46, "y": 1.5, "z": 9.15 },
       "size": { "x": 44, "y": 3, "z": 0.3 },
-      "material": "tiles_wall"
+      "material": "fus_control_tile"
     },
     {
       "position": { "x": 46, "y": 5.5, "z": 9.15 },
       "size": { "x": 44, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 46, "y": 4.4, "z": 8.78 },
@@ -493,22 +494,22 @@
     {
       "position": { "x": 71.5, "y": -0.5, "z": 0 },
       "size": { "x": 7, "y": 1, "z": 16 },
-      "material": "concrete"
+      "material": "med_resin_floor"
     },
     {
       "position": { "x": 108.5, "y": -0.5, "z": 0 },
       "size": { "x": 15, "y": 1, "z": 16 },
-      "material": "concrete"
+      "material": "med_resin_floor"
     },
     {
       "position": { "x": 88, "y": -0.5, "z": -4.12 },
       "size": { "x": 26, "y": 1, "z": 7.76 },
-      "material": "concrete"
+      "material": "med_resin_floor"
     },
     {
       "position": { "x": 88, "y": -0.5, "z": 4.12 },
       "size": { "x": 26, "y": 1, "z": 7.76 },
-      "material": "concrete"
+      "material": "med_resin_floor"
     },
     {
       "position": { "x": 88, "y": -0.515, "z": 0 },
@@ -524,17 +525,17 @@
     {
       "position": { "x": 92, "y": 8.15, "z": 0 },
       "size": { "x": 48, "y": 0.3, "z": 16 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_ivory"
     },
     {
       "position": { "x": 92, "y": 1.5, "z": -8.15 },
       "size": { "x": 48, "y": 3, "z": 0.3 },
-      "material": "tiles_wall"
+      "material": "run32_panel"
     },
     {
       "position": { "x": 92, "y": 5.5, "z": -8.15 },
       "size": { "x": 48, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_ivory"
     },
     {
       "position": { "x": 92, "y": 4.4, "z": -7.78 },
@@ -744,12 +745,12 @@
     {
       "position": { "x": 92, "y": 1.5, "z": 8.15 },
       "size": { "x": 48, "y": 3, "z": 0.3 },
-      "material": "tiles_wall"
+      "material": "run32_panel"
     },
     {
       "position": { "x": 92, "y": 5.5, "z": 8.15 },
       "size": { "x": 48, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_ivory"
     },
     {
       "position": { "x": 92, "y": 4.4, "z": 7.78 },
@@ -1019,22 +1020,22 @@
     {
       "position": { "x": 119.5, "y": -0.5, "z": 0 },
       "size": { "x": 7, "y": 1, "z": 16 },
-      "material": "concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 172.5, "y": -0.5, "z": 0 },
       "size": { "x": 7, "y": 1, "z": 16 },
-      "material": "concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 146, "y": -0.5, "z": -4.12 },
       "size": { "x": 46, "y": 1, "z": 7.76 },
-      "material": "concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 146, "y": -0.5, "z": 4.12 },
       "size": { "x": 46, "y": 1, "z": 7.76 },
-      "material": "concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 146, "y": -0.515, "z": 0 },
@@ -1050,7 +1051,7 @@
     {
       "position": { "x": 146, "y": 8.15, "z": 0 },
       "size": { "x": 60, "y": 0.3, "z": 16 },
-      "material": "lab_bunker_concrete"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 146, "y": 1.5, "z": -8.15 },
@@ -1060,7 +1061,7 @@
     {
       "position": { "x": 146, "y": 5.5, "z": -8.15 },
       "size": { "x": 60, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 146, "y": 4.4, "z": -7.78 },
@@ -1280,22 +1281,22 @@
     {
       "position": { "x": 181, "y": -0.5, "z": 0 },
       "size": { "x": 10, "y": 1, "z": 24 },
-      "material": "concrete"
+      "material": "run31_floor"
     },
     {
       "position": { "x": 226, "y": -0.5, "z": 0 },
       "size": { "x": 20, "y": 1, "z": 24 },
-      "material": "concrete"
+      "material": "run31_floor"
     },
     {
       "position": { "x": 201, "y": -0.5, "z": -6.12 },
       "size": { "x": 30, "y": 1, "z": 11.76 },
-      "material": "concrete"
+      "material": "run31_floor"
     },
     {
       "position": { "x": 201, "y": -0.5, "z": 6.12 },
       "size": { "x": 30, "y": 1, "z": 11.76 },
-      "material": "concrete"
+      "material": "run31_floor"
     },
     {
       "position": { "x": 201, "y": -0.515, "z": 0 },
@@ -1311,17 +1312,17 @@
     {
       "position": { "x": 206, "y": 10.15, "z": 0 },
       "size": { "x": 60, "y": 0.3, "z": 24 },
-      "material": "lab_bunker_concrete"
+      "material": "fus_reactor_concrete"
     },
     {
       "position": { "x": 206, "y": 1.5, "z": -12.15 },
       "size": { "x": 60, "y": 3, "z": 0.3 },
-      "material": "tiles_wall"
+      "material": "fus_control_tile"
     },
     {
       "position": { "x": 206, "y": 6.5, "z": -12.15 },
       "size": { "x": 60, "y": 7, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "fus_reactor_concrete"
     },
     {
       "position": { "x": 206, "y": 4.4, "z": -11.78 },
@@ -1581,12 +1582,12 @@
     {
       "position": { "x": 206, "y": 1.5, "z": 12.15 },
       "size": { "x": 60, "y": 3, "z": 0.3 },
-      "material": "tiles_wall"
+      "material": "fus_control_tile"
     },
     {
       "position": { "x": 206, "y": 6.5, "z": 12.15 },
       "size": { "x": 60, "y": 7, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "fus_reactor_concrete"
     },
     {
       "position": { "x": 206, "y": 4.4, "z": 11.78 },
@@ -1911,12 +1912,12 @@
     {
       "position": { "x": 248, "y": 5.15, "z": 0 },
       "size": { "x": 24, "y": 0.3, "z": 8 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_ivory"
     },
     {
       "position": { "x": 248, "y": 2.5, "z": -4.15 },
       "size": { "x": 24, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_ivory"
     },
     {
       "position": { "x": 237.5, "y": 3.3, "z": -3.68 },
@@ -2021,7 +2022,7 @@
     {
       "position": { "x": 248, "y": 2.5, "z": 4.15 },
       "size": { "x": 24, "y": 5, "z": 0.3 },
-      "material": "lab_bunker_concrete"
+      "material": "run31_ivory"
     },
     {
       "position": { "x": 237.5, "y": 3.3, "z": 3.68 },
@@ -3269,27 +3270,27 @@
     {
       "position": { "x": 146, "y": -0.5, "z": 48 },
       "size": { "x": 60, "y": 1, "z": 80 },
-      "material": "concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 146, "y": 8.15, "z": 48 },
       "size": { "x": 60, "y": 0.3, "z": 80 },
-      "material": "concrete"
+      "material": "run31_concrete"
     },
     {
       "position": { "x": 116, "y": 4, "z": 48 },
       "size": { "x": 0.4, "y": 8, "z": 80 },
-      "material": "metal"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 176, "y": 4, "z": 48 },
       "size": { "x": 0.4, "y": 8, "z": 80 },
-      "material": "metal"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 146, "y": 4, "z": 88 },
       "size": { "x": 60, "y": 8, "z": 0.4 },
-      "material": "metal"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 146, "y": 1.5, "z": 8 },
@@ -3299,7 +3300,7 @@
     {
       "position": { "x": 146, "y": 5.5, "z": 8 },
       "size": { "x": 47, "y": 5, "z": 0.4 },
-      "material": "lab_bunker_concrete"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 119.35, "y": 4.7, "z": 8 },
@@ -3314,17 +3315,17 @@
     {
       "position": { "x": 131, "y": 4, "z": 45 },
       "size": { "x": 0.4, "y": 8, "z": 74 },
-      "material": "metal"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 146, "y": 4, "z": 51 },
       "size": { "x": 0.4, "y": 8, "z": 74 },
-      "material": "metal"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 161, "y": 4, "z": 45 },
       "size": { "x": 0.4, "y": 8, "z": 74 },
-      "material": "metal"
+      "material": "concrete_raw_cast"
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 12 },
@@ -3339,12 +3340,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 12 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 12 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 19 },
@@ -3359,12 +3357,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 19 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 19 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 26 },
@@ -3379,12 +3374,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 26 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 26 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 33 },
@@ -3399,12 +3391,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 33 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 33 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 40 },
@@ -3419,12 +3408,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 40 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 40 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 47 },
@@ -3439,12 +3425,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 47 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 47 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 54 },
@@ -3459,12 +3442,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 54 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 54 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 61 },
@@ -3479,12 +3459,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 61 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 61 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 68 },
@@ -3499,12 +3476,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 68 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 68 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 75 },
@@ -3519,12 +3493,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 75 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 75 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 123.5, "y": 7.8, "z": 82 },
@@ -3539,12 +3510,9 @@
     {
       "position": { "x": 126.5, "y": 1, "z": 82 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 126.5, "y": 2.1, "z": 82 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 12 },
@@ -3559,12 +3527,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 12 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 12 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 19 },
@@ -3579,12 +3544,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 19 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 19 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 26 },
@@ -3599,12 +3561,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 26 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 26 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 33 },
@@ -3619,12 +3578,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 33 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 33 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 40 },
@@ -3639,12 +3595,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 40 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 40 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 47 },
@@ -3659,12 +3612,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 47 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 47 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 54 },
@@ -3679,12 +3629,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 54 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 54 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 61 },
@@ -3699,12 +3646,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 61 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 61 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 68 },
@@ -3719,12 +3663,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 68 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 68 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 75 },
@@ -3739,12 +3680,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 75 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 75 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 138.5, "y": 7.8, "z": 82 },
@@ -3759,12 +3697,9 @@
     {
       "position": { "x": 141.5, "y": 1, "z": 82 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 141.5, "y": 2.1, "z": 82 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 12 },
@@ -3779,12 +3714,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 12 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 12 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 19 },
@@ -3799,12 +3731,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 19 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 19 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 26 },
@@ -3819,12 +3748,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 26 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 26 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 33 },
@@ -3839,12 +3765,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 33 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 33 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 40 },
@@ -3859,12 +3782,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 40 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 40 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 47 },
@@ -3879,12 +3799,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 47 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 47 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 54 },
@@ -3899,12 +3816,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 54 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 54 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 61 },
@@ -3919,12 +3833,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 61 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 61 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 68 },
@@ -3939,12 +3850,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 68 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 68 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 75 },
@@ -3959,12 +3867,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 75 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 75 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 153.5, "y": 7.8, "z": 82 },
@@ -3979,12 +3884,9 @@
     {
       "position": { "x": 156.5, "y": 1, "z": 82 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 156.5, "y": 2.1, "z": 82 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 12 },
@@ -3999,12 +3901,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 12 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 12 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 19 },
@@ -4019,12 +3918,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 19 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 19 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 26 },
@@ -4039,12 +3935,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 26 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 26 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 33 },
@@ -4059,12 +3952,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 33 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 33 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 40 },
@@ -4079,12 +3969,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 40 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 40 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 47 },
@@ -4099,12 +3986,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 47 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 47 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 54 },
@@ -4119,12 +4003,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 54 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 54 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 61 },
@@ -4139,12 +4020,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 61 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 61 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 68 },
@@ -4159,12 +4037,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 68 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 68 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 75 },
@@ -4179,12 +4054,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 75 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 75 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 168.5, "y": 7.8, "z": 82 },
@@ -4199,12 +4071,9 @@
     {
       "position": { "x": 171.5, "y": 1, "z": 82 },
       "size": { "x": 2.5, "y": 2, "z": 1.4 },
-      "material": "machine"
-    },
-    {
-      "position": { "x": 171.5, "y": 2.1, "z": 82 },
-      "size": { "x": 2.7, "y": 0.2, "z": 1.6 },
-      "material": "roof_hvac_metal"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 180.25, "y": 1.31, "z": -7.1080000000000005 },
@@ -4640,37 +4509,51 @@
     {
       "position": { "x": 181, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 189, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 198, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 207, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 215, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 224, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 231, "y": 0.64, "z": 3.3 },
       "size": { "x": 2, "y": 1.28, "z": 0.9 },
-      "material": "machine"
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     },
     {
       "position": { "x": 32, "y": 0.6, "z": -7.45 },
@@ -4821,6 +4704,1000 @@
       "position": { "x": 215.5, "y": 7.225, "z": 8.568 },
       "size": { "x": 0.12, "y": 5.55, "z": 0.12 },
       "material": "metal"
+    },
+    {
+      "position": { "x": 29.69, "y": 1.6, "z": -8.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 41.93, "y": 1.15, "z": -8.28 },
+      "size": { "x": 3.2, "y": 2.3, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 59.76, "y": 1.6, "z": -8.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 73.2, "y": 1.05, "z": -7.355 },
+      "size": { "x": 2.4, "y": 2.1, "z": 0.65 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 75.85, "y": 1.05, "z": -7.305 },
+      "size": { "x": 2.2, "y": 2.1, "z": 0.75 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 78.8, "y": 1.2, "z": -7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 80.65, "y": 1.1, "z": -7.255 },
+      "size": { "x": 1.6, "y": 2.2, "z": 0.85 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 82.5, "y": 1.2, "z": -7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 84.75, "y": 1.1, "z": -7.255 },
+      "size": { "x": 1.6, "y": 2.2, "z": 0.85 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 87.1, "y": 1.2, "z": -7.13 },
+      "size": { "x": 2.4, "y": 2.4, "z": 1.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 91.45, "y": 1.05, "z": -7.355 },
+      "size": { "x": 2.4, "y": 2.1, "z": 0.65 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 94.1, "y": 1.05, "z": -7.305 },
+      "size": { "x": 2.2, "y": 2.1, "z": 0.75 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 96.65, "y": 1.2, "z": -7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 98.5, "y": 1.1, "z": -7.255 },
+      "size": { "x": 1.6, "y": 2.2, "z": 0.85 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 100.35, "y": 1.2, "z": -7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 103, "y": 1.1, "z": -7.255 },
+      "size": { "x": 1.6, "y": 2.2, "z": 0.85 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 105.35, "y": 1.2, "z": -7.13 },
+      "size": { "x": 2.4, "y": 2.4, "z": 1.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 109.3, "y": 1.05, "z": -7.355 },
+      "size": { "x": 2.4, "y": 2.1, "z": 0.65 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 111.55, "y": 1.2, "z": -7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 181.49, "y": 1.6, "z": -11.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 187.61, "y": 1.6, "z": -11.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 194.79, "y": 1.15, "z": -11.23 },
+      "size": { "x": 5.1, "y": 2.3, "z": 0.9 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 205.89, "y": 1.4, "z": -10.88 },
+      "size": { "x": 3.6, "y": 2.8, "z": 1.6 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 217.53, "y": 1.6, "z": -11.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 223.77, "y": 1.15, "z": -11.28 },
+      "size": { "x": 3.2, "y": 2.3, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 229.6, "y": 1.6, "z": -11.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 241.1, "y": 0.25, "z": -3.28 },
+      "size": { "x": 2.2, "y": 0.5, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 243.35, "y": 0.5, "z": -3.505 },
+      "size": { "x": 1.6, "y": 1, "z": 0.35 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 247.2, "y": 0.25, "z": -3.28 },
+      "size": { "x": 2.2, "y": 0.5, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 249.45, "y": 0.5, "z": -3.505 },
+      "size": { "x": 1.6, "y": 1, "z": 0.35 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 253.3, "y": 0.25, "z": -3.28 },
+      "size": { "x": 2.2, "y": 0.5, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 30.2, "y": 2.1, "z": 8.455 },
+      "size": { "x": 4, "y": 4.2, "z": 0.45 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 41.63, "y": 1.6, "z": 8.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 47.46, "y": 1.15, "z": 8.28 },
+      "size": { "x": 3.2, "y": 2.3, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 59.7, "y": 1.6, "z": 8.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 73.2, "y": 1.2, "z": 7.13 },
+      "size": { "x": 2.4, "y": 2.4, "z": 1.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 75.55, "y": 1.1, "z": 7.255 },
+      "size": { "x": 1.6, "y": 2.2, "z": 0.85 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 78.6, "y": 1.2, "z": 7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 80.75, "y": 1.05, "z": 7.305 },
+      "size": { "x": 2.2, "y": 2.1, "z": 0.75 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 85.8, "y": 0.725, "z": 7.13 },
+      "size": { "x": 3.2, "y": 1.45, "z": 1.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 88.45, "y": 1.2, "z": 7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 91, "y": 1.05, "z": 7.305 },
+      "size": { "x": 2.2, "y": 2.1, "z": 0.75 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 93.65, "y": 1.05, "z": 7.355 },
+      "size": { "x": 2.4, "y": 2.1, "z": 0.65 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 97.2, "y": 1.2, "z": 7.13 },
+      "size": { "x": 2.4, "y": 2.4, "z": 1.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 99.55, "y": 1.1, "z": 7.255 },
+      "size": { "x": 1.6, "y": 2.2, "z": 0.85 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 102.6, "y": 1.2, "z": 7.18 },
+      "size": { "x": 1.4, "y": 2.4, "z": 1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 104.75, "y": 1.05, "z": 7.305 },
+      "size": { "x": 2.2, "y": 2.1, "z": 0.75 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 109.8, "y": 0.725, "z": 7.13 },
+      "size": { "x": 3.2, "y": 1.45, "z": 1.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 181.48, "y": 1.6, "z": 11.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 187.6, "y": 1.6, "z": 11.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 193.64, "y": 1.4, "z": 10.88 },
+      "size": { "x": 3.6, "y": 2.8, "z": 1.6 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 199.67, "y": 1.6, "z": 11.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 205.5, "y": 1.15, "z": 11.28 },
+      "size": { "x": 3.2, "y": 2.3, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 217.34, "y": 1.6, "z": 11.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 229.78, "y": 1.4, "z": 10.88 },
+      "size": { "x": 3.6, "y": 2.8, "z": 1.6 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 241.1, "y": 0.25, "z": 3.28 },
+      "size": { "x": 2.2, "y": 0.5, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 243.35, "y": 0.5, "z": 3.505 },
+      "size": { "x": 1.6, "y": 1, "z": 0.35 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 247.2, "y": 0.25, "z": 3.28 },
+      "size": { "x": 2.2, "y": 0.5, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 249.45, "y": 0.5, "z": 3.505 },
+      "size": { "x": 1.6, "y": 1, "z": 0.35 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 253.3, "y": 0.25, "z": 3.28 },
+      "size": { "x": 2.2, "y": 0.5, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 122, "y": 1.8, "z": -7.405 },
+      "size": { "x": 4, "y": 3.6, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 127.75, "y": 1.4, "z": -6.88 },
+      "size": { "x": 3.6, "y": 2.8, "z": 1.6 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 133.79, "y": 1.6, "z": -7.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 139.63, "y": 1.15, "z": -7.28 },
+      "size": { "x": 3.2, "y": 2.3, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.46, "y": 1.6, "z": -7.405 },
+      "size": { "x": 2.96, "y": 3.2, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 148.29, "y": 1.1, "z": -7.23 },
+      "size": { "x": 2, "y": 2.2, "z": 0.9 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 152.04, "y": 1.8, "z": -7.405 },
+      "size": { "x": 4, "y": 3.6, "z": 0.55 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 157.79, "y": 1.4, "z": -6.88 },
+      "size": { "x": 3.6, "y": 2.8, "z": 1.6 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 163.83, "y": 1.6, "z": -7.312 },
+      "size": { "x": 2.98, "y": 3.2, "z": 0.736 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 169.67, "y": 1.15, "z": -7.28 },
+      "size": { "x": 3.2, "y": 2.3, "z": 0.8 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.45, "y": 1.05, "z": 14.2 },
+      "size": { "x": 0.58, "y": 2.1, "z": 2.4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.29, "y": 0.5, "z": 18.3 },
+      "size": { "x": 0.9, "y": 1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.461, "y": 1, "z": 21.95 },
+      "size": { "x": 0.558, "y": 2, "z": 1.5 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.49, "y": 1.05, "z": 25.6 },
+      "size": { "x": 0.5, "y": 2.1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.45, "y": 1.05, "z": 29.7 },
+      "size": { "x": 0.58, "y": 2.1, "z": 2.4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.29, "y": 0.5, "z": 33.8 },
+      "size": { "x": 0.9, "y": 1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.461, "y": 1, "z": 37.45 },
+      "size": { "x": 0.558, "y": 2, "z": 1.5 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.49, "y": 1.05, "z": 41.1 },
+      "size": { "x": 0.5, "y": 2.1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.45, "y": 1.05, "z": 45.2 },
+      "size": { "x": 0.58, "y": 2.1, "z": 2.4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.29, "y": 0.5, "z": 49.3 },
+      "size": { "x": 0.9, "y": 1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.461, "y": 1, "z": 52.95 },
+      "size": { "x": 0.558, "y": 2, "z": 1.5 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.49, "y": 1.05, "z": 56.6 },
+      "size": { "x": 0.5, "y": 2.1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.45, "y": 1.05, "z": 60.7 },
+      "size": { "x": 0.58, "y": 2.1, "z": 2.4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.29, "y": 0.5, "z": 64.8 },
+      "size": { "x": 0.9, "y": 1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.461, "y": 1, "z": 68.45 },
+      "size": { "x": 0.558, "y": 2, "z": 1.5 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.49, "y": 1.05, "z": 72.1 },
+      "size": { "x": 0.5, "y": 2.1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.45, "y": 1.05, "z": 76.2 },
+      "size": { "x": 0.58, "y": 2.1, "z": 2.4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.29, "y": 0.5, "z": 80.3 },
+      "size": { "x": 0.9, "y": 1, "z": 3 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 130.461, "y": 1, "z": 83.95 },
+      "size": { "x": 0.558, "y": 2, "z": 1.5 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.24, "y": 1.2, "z": 13.6 },
+      "size": { "x": 1, "y": 2.4, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.29, "y": 1.15, "z": 18.15 },
+      "size": { "x": 0.9, "y": 2.3, "z": 5.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.23, "y": 1.728, "z": 23.37 },
+      "size": { "x": 1.021, "y": 3.456, "z": 2.54 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.24, "y": 1.2, "z": 26.64 },
+      "size": { "x": 1, "y": 2.4, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.29, "y": 1.15, "z": 31.19 },
+      "size": { "x": 0.9, "y": 2.3, "z": 5.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.23, "y": 1.728, "z": 36.41 },
+      "size": { "x": 1.021, "y": 3.456, "z": 2.54 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.24, "y": 1.2, "z": 39.68 },
+      "size": { "x": 1, "y": 2.4, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.29, "y": 1.15, "z": 44.23 },
+      "size": { "x": 0.9, "y": 2.3, "z": 5.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.23, "y": 1.728, "z": 49.45 },
+      "size": { "x": 1.021, "y": 3.456, "z": 2.54 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.24, "y": 1.2, "z": 52.72 },
+      "size": { "x": 1, "y": 2.4, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.29, "y": 1.15, "z": 57.27 },
+      "size": { "x": 0.9, "y": 2.3, "z": 5.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.23, "y": 1.728, "z": 62.49 },
+      "size": { "x": 1.021, "y": 3.456, "z": 2.54 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.24, "y": 1.2, "z": 65.76 },
+      "size": { "x": 1, "y": 2.4, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.29, "y": 1.15, "z": 70.31 },
+      "size": { "x": 0.9, "y": 2.3, "z": 5.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.23, "y": 1.728, "z": 75.53 },
+      "size": { "x": 1.021, "y": 3.456, "z": 2.54 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.24, "y": 1.2, "z": 78.8 },
+      "size": { "x": 1, "y": 2.4, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 145.29, "y": 1.15, "z": 83.35 },
+      "size": { "x": 0.9, "y": 2.3, "z": 5.1 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 14.21 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.24, "y": 0.697, "z": 17.42 },
+      "size": { "x": 1, "y": 1.394, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 20.63 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.22, "y": 0.515, "z": 24.095 },
+      "size": { "x": 1.04, "y": 1.03, "z": 1.71 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 27.56 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.24, "y": 0.697, "z": 30.77 },
+      "size": { "x": 1, "y": 1.394, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 33.98 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.22, "y": 0.515, "z": 37.445 },
+      "size": { "x": 1.04, "y": 1.03, "z": 1.71 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 40.91 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.24, "y": 0.697, "z": 44.12 },
+      "size": { "x": 1, "y": 1.394, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 47.33 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.22, "y": 0.515, "z": 50.795 },
+      "size": { "x": 1.04, "y": 1.03, "z": 1.71 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 54.26 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.24, "y": 0.697, "z": 57.47 },
+      "size": { "x": 1, "y": 1.394, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 60.68 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.22, "y": 0.515, "z": 64.145 },
+      "size": { "x": 1.04, "y": 1.03, "z": 1.71 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 67.61 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.24, "y": 0.697, "z": 70.82 },
+      "size": { "x": 1, "y": 1.394, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 74.03 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.22, "y": 0.515, "z": 77.495 },
+      "size": { "x": 1.04, "y": 1.03, "z": 1.71 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.44, "y": 1.1, "z": 80.96 },
+      "size": { "x": 0.6, "y": 2.2, "z": 2.42 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 160.24, "y": 0.697, "z": 84.17 },
+      "size": { "x": 1, "y": 1.394, "z": 1.2 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.465, "y": 1.8, "z": 15 },
+      "size": { "x": 0.55, "y": 3.6, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.515, "y": 2.1, "z": 20.4 },
+      "size": { "x": 0.45, "y": 4.2, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.54, "y": 1.6, "z": 25.29 },
+      "size": { "x": 0.4, "y": 3.2, "z": 2.98 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.465, "y": 1.8, "z": 30.18 },
+      "size": { "x": 0.55, "y": 3.6, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.515, "y": 2.1, "z": 35.58 },
+      "size": { "x": 0.45, "y": 4.2, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.54, "y": 1.6, "z": 40.47 },
+      "size": { "x": 0.4, "y": 3.2, "z": 2.98 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.465, "y": 1.8, "z": 45.36 },
+      "size": { "x": 0.55, "y": 3.6, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.515, "y": 2.1, "z": 50.76 },
+      "size": { "x": 0.45, "y": 4.2, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.54, "y": 1.6, "z": 55.65 },
+      "size": { "x": 0.4, "y": 3.2, "z": 2.98 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.465, "y": 1.8, "z": 60.54 },
+      "size": { "x": 0.55, "y": 3.6, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.515, "y": 2.1, "z": 65.94 },
+      "size": { "x": 0.45, "y": 4.2, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.54, "y": 1.6, "z": 70.83 },
+      "size": { "x": 0.4, "y": 3.2, "z": 2.98 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.465, "y": 1.8, "z": 75.72 },
+      "size": { "x": 0.55, "y": 3.6, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
+    },
+    {
+      "position": { "x": 175.515, "y": 2.1, "z": 81.12 },
+      "size": { "x": 0.45, "y": 4.2, "z": 4 },
+      "material": "metal",
+      "visible": false,
+      "bullets": false
     }
   ],
   "decor": [
@@ -5767,6 +6644,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 126.5, "y": 0, "z": 12 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 122, "y": 0, "z": 12 },
       "yaw": 0,
@@ -5777,6 +6660,12 @@
       "position": { "x": 118.2, "y": 0, "z": 21.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 126.5, "y": 0, "z": 19 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5791,6 +6680,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 126.5, "y": 0, "z": 26 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 122, "y": 0, "z": 26 },
       "yaw": 0,
@@ -5801,6 +6696,12 @@
       "position": { "x": 118.2, "y": 0, "z": 35.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 126.5, "y": 0, "z": 33 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5815,6 +6716,12 @@
       "scale": 0.9
     },
     {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 126.5, "y": 0, "z": 40 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 122, "y": 0, "z": 40 },
       "yaw": 0,
@@ -5825,6 +6732,12 @@
       "position": { "x": 118.2, "y": 0, "z": 49.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 126.5, "y": 0, "z": 47 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5839,6 +6752,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 126.5, "y": 0, "z": 54 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 122, "y": 0, "z": 54 },
       "yaw": 0,
@@ -5849,6 +6768,12 @@
       "position": { "x": 118.2, "y": 0, "z": 63.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 126.5, "y": 0, "z": 61 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5863,6 +6788,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 126.5, "y": 0, "z": 68 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 122, "y": 0, "z": 68 },
       "yaw": 0,
@@ -5873,6 +6804,12 @@
       "position": { "x": 118.2, "y": 0, "z": 77.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 126.5, "y": 0, "z": 75 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5887,6 +6824,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 126.5, "y": 0, "z": 82 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 122, "y": 0, "z": 82 },
       "yaw": 0,
@@ -5897,6 +6840,12 @@
       "position": { "x": 133.2, "y": 0, "z": 14.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 141.5, "y": 0, "z": 12 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5911,6 +6860,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 141.5, "y": 0, "z": 19 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 137, "y": 0, "z": 19 },
       "yaw": 0,
@@ -5921,6 +6876,12 @@
       "position": { "x": 133.2, "y": 0, "z": 28.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 141.5, "y": 0, "z": 26 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5935,6 +6896,12 @@
       "scale": 0.9
     },
     {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 141.5, "y": 0, "z": 33 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 137, "y": 0, "z": 33 },
       "yaw": 0,
@@ -5945,6 +6912,12 @@
       "position": { "x": 133.2, "y": 0, "z": 42.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 141.5, "y": 0, "z": 40 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5959,6 +6932,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 141.5, "y": 0, "z": 47 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 137, "y": 0, "z": 47 },
       "yaw": 0,
@@ -5969,6 +6948,12 @@
       "position": { "x": 133.2, "y": 0, "z": 56.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 141.5, "y": 0, "z": 54 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -5983,6 +6968,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 141.5, "y": 0, "z": 61 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 137, "y": 0, "z": 61 },
       "yaw": 0,
@@ -5993,6 +6984,12 @@
       "position": { "x": 133.2, "y": 0, "z": 70.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 141.5, "y": 0, "z": 68 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6007,6 +7004,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 141.5, "y": 0, "z": 75 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 137, "y": 0, "z": 75 },
       "yaw": 0,
@@ -6017,6 +7020,12 @@
       "position": { "x": 133.2, "y": 0, "z": 84.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 141.5, "y": 0, "z": 82 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6031,6 +7040,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 156.5, "y": 0, "z": 12 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 152, "y": 0, "z": 12 },
       "yaw": 0,
@@ -6041,6 +7056,12 @@
       "position": { "x": 148.2, "y": 0, "z": 21.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 156.5, "y": 0, "z": 19 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6055,6 +7076,12 @@
       "scale": 0.9
     },
     {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 156.5, "y": 0, "z": 26 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 152, "y": 0, "z": 26 },
       "yaw": 0,
@@ -6065,6 +7092,12 @@
       "position": { "x": 148.2, "y": 0, "z": 35.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 156.5, "y": 0, "z": 33 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6079,6 +7112,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 156.5, "y": 0, "z": 40 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 152, "y": 0, "z": 40 },
       "yaw": 0,
@@ -6089,6 +7128,12 @@
       "position": { "x": 148.2, "y": 0, "z": 49.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 156.5, "y": 0, "z": 47 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6103,6 +7148,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 156.5, "y": 0, "z": 54 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 152, "y": 0, "z": 54 },
       "yaw": 0,
@@ -6113,6 +7164,12 @@
       "position": { "x": 148.2, "y": 0, "z": 63.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 156.5, "y": 0, "z": 61 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6127,6 +7184,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 156.5, "y": 0, "z": 68 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 152, "y": 0, "z": 68 },
       "yaw": 0,
@@ -6137,6 +7200,12 @@
       "position": { "x": 148.2, "y": 0, "z": 77.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 156.5, "y": 0, "z": 75 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6151,6 +7220,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 156.5, "y": 0, "z": 82 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 152, "y": 0, "z": 82 },
       "yaw": 0,
@@ -6161,6 +7236,12 @@
       "position": { "x": 163.2, "y": 0, "z": 14.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 171.5, "y": 0, "z": 12 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6175,6 +7256,12 @@
       "scale": 0.9
     },
     {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 171.5, "y": 0, "z": 19 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 167, "y": 0, "z": 19 },
       "yaw": 0,
@@ -6185,6 +7272,12 @@
       "position": { "x": 163.2, "y": 0, "z": 28.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 171.5, "y": 0, "z": 26 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6199,6 +7292,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 171.5, "y": 0, "z": 33 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 167, "y": 0, "z": 33 },
       "yaw": 0,
@@ -6209,6 +7308,12 @@
       "position": { "x": 163.2, "y": 0, "z": 42.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 171.5, "y": 0, "z": 40 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6223,6 +7328,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 171.5, "y": 0, "z": 47 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 167, "y": 0, "z": 47 },
       "yaw": 0,
@@ -6233,6 +7344,12 @@
       "position": { "x": 163.2, "y": 0, "z": 56.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 171.5, "y": 0, "z": 54 },
+      "yaw": 3.141592653589793,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6247,6 +7364,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_plasma_test_chamber",
+      "position": { "x": 171.5, "y": 0, "z": 61 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 167, "y": 0, "z": 61 },
       "yaw": 0,
@@ -6257,6 +7380,12 @@
       "position": { "x": 163.2, "y": 0, "z": 70.5 },
       "yaw": 0,
       "scale": 0.9
+    },
+    {
+      "model": "fus_pulse_transformer",
+      "position": { "x": 171.5, "y": 0, "z": 68 },
+      "yaw": 0,
+      "scale": 1
     },
     {
       "model": "res_floor_drain_grate",
@@ -6271,6 +7400,12 @@
       "scale": 0.9
     },
     {
+      "model": "fus_diagnostic_console",
+      "position": { "x": 171.5, "y": 0, "z": 75 },
+      "yaw": 0,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 167, "y": 0, "z": 75 },
       "yaw": 0,
@@ -6283,10 +7418,58 @@
       "scale": 0.9
     },
     {
+      "model": "fus_cryopump_unit",
+      "position": { "x": 171.5, "y": 0, "z": 82 },
+      "yaw": 3.141592653589793,
+      "scale": 1
+    },
+    {
       "model": "res_floor_drain_grate",
       "position": { "x": 167, "y": 0, "z": 82 },
       "yaw": 0,
       "scale": 1
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 181, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 189, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 198, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 207, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 215, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 224, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "model": "fus_junction_box",
+      "position": { "x": 231, "y": 0, "z": 3.3 },
+      "yaw": 0,
+      "scale": 1.2
     },
     {
       "model": "res_floor_drain_grate",
@@ -6323,6 +7506,702 @@
       "position": { "x": 216.5, "y": 0.012, "z": 0 },
       "yaw": 0,
       "scale": 1
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 29.69, "y": 0, "z": -8.68 }
+    },
+    {
+      "model": "fus_suit_locker_bank",
+      "position": { "x": 41.93, "y": 0, "z": -8.28 }
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 59.76, "y": 0, "z": -8.68 }
+    },
+    {
+      "model": "lab_locker_bank",
+      "position": { "x": 73.2, "y": 0, "z": -7.355 }
+    },
+    {
+      "model": "lab_hazmat_suit_rack",
+      "position": { "x": 75.85, "y": 0, "z": -7.305 }
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 78.8, "y": 0, "z": -7.18 }
+    },
+    {
+      "model": "lab_classified_cabinet",
+      "position": { "x": 80.65, "y": 0, "z": -7.255 }
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 82.5, "y": 0, "z": -7.18 }
+    },
+    {
+      "model": "lab_classified_cabinet",
+      "position": { "x": 84.75, "y": 0, "z": -7.255 }
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 87.1, "y": 0, "z": -7.13 }
+    },
+    {
+      "model": "lab_locker_bank",
+      "position": { "x": 91.45, "y": 0, "z": -7.355 }
+    },
+    {
+      "model": "lab_hazmat_suit_rack",
+      "position": { "x": 94.1, "y": 0, "z": -7.305 }
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 96.65, "y": 0, "z": -7.18 }
+    },
+    {
+      "model": "lab_classified_cabinet",
+      "position": { "x": 98.5, "y": 0, "z": -7.255 }
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 100.35, "y": 0, "z": -7.18 }
+    },
+    {
+      "model": "lab_classified_cabinet",
+      "position": { "x": 103, "y": 0, "z": -7.255 }
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 105.35, "y": 0, "z": -7.13 }
+    },
+    {
+      "model": "lab_locker_bank",
+      "position": { "x": 109.3, "y": 0, "z": -7.355 }
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 111.55, "y": 0, "z": -7.18 }
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 181.49, "y": 0, "z": -11.68 }
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 187.61, "y": 0, "z": -11.68 }
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 194.79, "y": 0, "z": -11.23 }
+    },
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 205.89, "y": 0, "z": -10.88 }
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 217.53, "y": 0, "z": -11.68 }
+    },
+    {
+      "model": "fus_suit_locker_bank",
+      "position": { "x": 223.77, "y": 0, "z": -11.28 }
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 229.6, "y": 0, "z": -11.68 }
+    },
+    {
+      "model": "lab_locker_bench",
+      "position": { "x": 241.1, "y": 0, "z": -3.28 }
+    },
+    {
+      "model": "met_vent_unit",
+      "position": { "x": 243.35, "y": 0, "z": -3.505 }
+    },
+    {
+      "model": "lab_locker_bench",
+      "position": { "x": 247.2, "y": 0, "z": -3.28 }
+    },
+    {
+      "model": "met_vent_unit",
+      "position": { "x": 249.45, "y": 0, "z": -3.505 }
+    },
+    {
+      "model": "lab_locker_bench",
+      "position": { "x": 253.3, "y": 0, "z": -3.28 }
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": { "x": 26.6, "y": 1.5, "z": -8.7 }
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": { "x": 46.7, "y": 1.5, "z": -8.7 }
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": { "x": 64.7, "y": 1.5, "z": -8.7 }
+    },
+    {
+      "model": "fus_wall_power_busbar",
+      "position": { "x": 30.2, "y": 0, "z": 8.455 },
+      "yaw": 3.142
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 41.63, "y": 0, "z": 8.68 },
+      "yaw": 3.142
+    },
+    {
+      "model": "fus_suit_locker_bank",
+      "position": { "x": 47.46, "y": 0, "z": 8.28 },
+      "yaw": 3.142
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 59.7, "y": 0, "z": 8.68 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 73.2, "y": 0, "z": 7.13 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_classified_cabinet",
+      "position": { "x": 75.55, "y": 0, "z": 7.255 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 78.6, "y": 0, "z": 7.18 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_hazmat_suit_rack",
+      "position": { "x": 80.75, "y": 0, "z": 7.305 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_centrifuge_bench",
+      "position": { "x": 85.8, "y": 0, "z": 7.13 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 88.45, "y": 0, "z": 7.18 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_hazmat_suit_rack",
+      "position": { "x": 91, "y": 0, "z": 7.305 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_locker_bank",
+      "position": { "x": 93.65, "y": 0, "z": 7.355 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_chem_fume_hood",
+      "position": { "x": 97.2, "y": 0, "z": 7.13 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_classified_cabinet",
+      "position": { "x": 99.55, "y": 0, "z": 7.255 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_cryo_server_rack",
+      "position": { "x": 102.6, "y": 0, "z": 7.18 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_hazmat_suit_rack",
+      "position": { "x": 104.75, "y": 0, "z": 7.305 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_centrifuge_bench",
+      "position": { "x": 109.8, "y": 0, "z": 7.13 },
+      "yaw": 3.142
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 181.48, "y": 0, "z": 11.68 },
+      "yaw": 3.142
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 187.6, "y": 0, "z": 11.68 },
+      "yaw": 3.142
+    },
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 193.64, "y": 0, "z": 10.88 },
+      "yaw": 3.142
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 199.67, "y": 0, "z": 11.68 },
+      "yaw": 3.142
+    },
+    {
+      "model": "fus_suit_locker_bank",
+      "position": { "x": 205.5, "y": 0, "z": 11.28 },
+      "yaw": 3.142
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 217.34, "y": 0, "z": 11.68 },
+      "yaw": 3.142
+    },
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 229.78, "y": 0, "z": 10.88 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_locker_bench",
+      "position": { "x": 241.1, "y": 0, "z": 3.28 },
+      "yaw": 3.142
+    },
+    {
+      "model": "met_vent_unit",
+      "position": { "x": 243.35, "y": 0, "z": 3.505 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_locker_bench",
+      "position": { "x": 247.2, "y": 0, "z": 3.28 },
+      "yaw": 3.142
+    },
+    {
+      "model": "met_vent_unit",
+      "position": { "x": 249.45, "y": 0, "z": 3.505 },
+      "yaw": 3.142
+    },
+    {
+      "model": "lab_locker_bench",
+      "position": { "x": 253.3, "y": 0, "z": 3.28 },
+      "yaw": 3.142
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": { "x": 26.6, "y": 1.5, "z": 8.7 },
+      "yaw": 3.142
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": { "x": 44.6, "y": 1.5, "z": 8.7 },
+      "yaw": 3.142
+    },
+    {
+      "model": "wh_wall_terminal",
+      "position": { "x": 64.7, "y": 1.5, "z": 8.7 },
+      "yaw": 3.142
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 122, "y": 0, "z": -7.405 }
+    },
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 127.75, "y": 0, "z": -6.88 }
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 133.79, "y": 0, "z": -7.68 }
+    },
+    {
+      "model": "fus_suit_locker_bank",
+      "position": { "x": 139.63, "y": 0, "z": -7.28 }
+    },
+    {
+      "model": "run8_wall_console",
+      "position": { "x": 145.46, "y": 0, "z": -7.68 }
+    },
+    {
+      "model": "met_radio_rack",
+      "position": { "x": 148.29, "y": 0, "z": -7.23 }
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 152.04, "y": 0, "z": -7.405 }
+    },
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 157.79, "y": 0, "z": -6.88 }
+    },
+    {
+      "model": "run8_wall_coolant",
+      "position": { "x": 163.83, "y": 0, "z": -7.68 }
+    },
+    {
+      "model": "fus_suit_locker_bank",
+      "position": { "x": 169.67, "y": 0, "z": -7.28 }
+    },
+    {
+      "model": "brk_uniform_shelf",
+      "position": { "x": 130.45, "y": 0, "z": 14.2 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_canteen_table",
+      "position": { "x": 130.29, "y": 0, "z": 18.3 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_lockers",
+      "position": { "x": 130.465, "y": 0, "z": 21.95 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_sinks",
+      "position": { "x": 130.74, "y": 0, "z": 25.6 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_uniform_shelf",
+      "position": { "x": 130.45, "y": 0, "z": 29.7 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_canteen_table",
+      "position": { "x": 130.29, "y": 0, "z": 33.8 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_lockers",
+      "position": { "x": 130.465, "y": 0, "z": 37.45 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_sinks",
+      "position": { "x": 130.74, "y": 0, "z": 41.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_uniform_shelf",
+      "position": { "x": 130.45, "y": 0, "z": 45.2 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_canteen_table",
+      "position": { "x": 130.29, "y": 0, "z": 49.3 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_lockers",
+      "position": { "x": 130.465, "y": 0, "z": 52.95 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_sinks",
+      "position": { "x": 130.74, "y": 0, "z": 56.6 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_uniform_shelf",
+      "position": { "x": 130.45, "y": 0, "z": 60.7 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_canteen_table",
+      "position": { "x": 130.29, "y": 0, "z": 64.8 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_lockers",
+      "position": { "x": 130.465, "y": 0, "z": 68.45 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_sinks",
+      "position": { "x": 130.74, "y": 0, "z": 72.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_uniform_shelf",
+      "position": { "x": 130.45, "y": 0, "z": 76.2 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_canteen_table",
+      "position": { "x": 130.29, "y": 0, "z": 80.3 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_lockers",
+      "position": { "x": 130.465, "y": 0, "z": 83.95 },
+      "yaw": -1.571
+    },
+    {
+      "model": "wh_server_rack",
+      "position": { "x": 145.24, "y": 0, "z": 13.6 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 145.29, "y": 0, "z": 18.15 },
+      "yaw": -1.571
+    },
+    {
+      "model": "dol_transmitter",
+      "position": { "x": 145.29, "y": 0, "z": 23.37 },
+      "yaw": -1.571
+    },
+    {
+      "model": "wh_server_rack",
+      "position": { "x": 145.24, "y": 0, "z": 26.64 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 145.29, "y": 0, "z": 31.19 },
+      "yaw": -1.571
+    },
+    {
+      "model": "dol_transmitter",
+      "position": { "x": 145.29, "y": 0, "z": 36.41 },
+      "yaw": -1.571
+    },
+    {
+      "model": "wh_server_rack",
+      "position": { "x": 145.24, "y": 0, "z": 39.68 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 145.29, "y": 0, "z": 44.23 },
+      "yaw": -1.571
+    },
+    {
+      "model": "dol_transmitter",
+      "position": { "x": 145.29, "y": 0, "z": 49.45 },
+      "yaw": -1.571
+    },
+    {
+      "model": "wh_server_rack",
+      "position": { "x": 145.24, "y": 0, "z": 52.72 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 145.29, "y": 0, "z": 57.27 },
+      "yaw": -1.571
+    },
+    {
+      "model": "dol_transmitter",
+      "position": { "x": 145.29, "y": 0, "z": 62.49 },
+      "yaw": -1.571
+    },
+    {
+      "model": "wh_server_rack",
+      "position": { "x": 145.24, "y": 0, "z": 65.76 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 145.29, "y": 0, "z": 70.31 },
+      "yaw": -1.571
+    },
+    {
+      "model": "dol_transmitter",
+      "position": { "x": 145.29, "y": 0, "z": 75.53 },
+      "yaw": -1.571
+    },
+    {
+      "model": "wh_server_rack",
+      "position": { "x": 145.24, "y": 0, "z": 78.8 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_server_rack_row",
+      "position": { "x": 145.29, "y": 0, "z": 83.35 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": { "x": 160.44, "y": 0, "z": 14.21 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": { "x": 160.24, "y": 0, "z": 17.42 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf_b",
+      "position": { "x": 160.44, "y": 0, "z": 20.63 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_crate_secure",
+      "position": { "x": 160.22, "y": 0, "z": 24.095 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": { "x": 160.44, "y": 0, "z": 27.56 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": { "x": 160.24, "y": 0, "z": 30.77 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf_b",
+      "position": { "x": 160.44, "y": 0, "z": 33.98 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_crate_secure",
+      "position": { "x": 160.22, "y": 0, "z": 37.445 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": { "x": 160.44, "y": 0, "z": 40.91 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": { "x": 160.24, "y": 0, "z": 44.12 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf_b",
+      "position": { "x": 160.44, "y": 0, "z": 47.33 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_crate_secure",
+      "position": { "x": 160.22, "y": 0, "z": 50.795 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": { "x": 160.44, "y": 0, "z": 54.26 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": { "x": 160.24, "y": 0, "z": 57.47 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf_b",
+      "position": { "x": 160.44, "y": 0, "z": 60.68 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_crate_secure",
+      "position": { "x": 160.22, "y": 0, "z": 64.145 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": { "x": 160.44, "y": 0, "z": 67.61 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": { "x": 160.24, "y": 0, "z": 70.82 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf_b",
+      "position": { "x": 160.44, "y": 0, "z": 74.03 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_crate_secure",
+      "position": { "x": 160.22, "y": 0, "z": 77.495 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_parcel_shelf",
+      "position": { "x": 160.44, "y": 0, "z": 80.96 },
+      "yaw": -1.571
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": { "x": 160.24, "y": 0, "z": 84.17 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 175.465, "y": 0, "z": 15 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_power_busbar",
+      "position": { "x": 175.515, "y": 0, "z": 20.4 },
+      "yaw": -1.571
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": { "x": 175.74, "y": 0, "z": 25.29 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 175.465, "y": 0, "z": 30.18 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_power_busbar",
+      "position": { "x": 175.515, "y": 0, "z": 35.58 },
+      "yaw": -1.571
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": { "x": 175.74, "y": 0, "z": 40.47 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 175.465, "y": 0, "z": 45.36 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_power_busbar",
+      "position": { "x": 175.515, "y": 0, "z": 50.76 },
+      "yaw": -1.571
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": { "x": 175.74, "y": 0, "z": 55.65 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 175.465, "y": 0, "z": 60.54 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_power_busbar",
+      "position": { "x": 175.515, "y": 0, "z": 65.94 },
+      "yaw": -1.571
+    },
+    {
+      "model": "run8_wall_coils",
+      "position": { "x": 175.74, "y": 0, "z": 70.83 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_pipe_manifold",
+      "position": { "x": 175.465, "y": 0, "z": 75.72 },
+      "yaw": -1.571
+    },
+    {
+      "model": "fus_wall_power_busbar",
+      "position": { "x": 175.515, "y": 0, "z": 81.12 },
+      "yaw": -1.571
     }
   ],
   "lights": [
@@ -6565,59 +8444,171 @@
       "groundGlow": false
     },
     {
-      "position": { "x": 122, "y": 5.8, "z": 33 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "position": { "x": 122, "y": 5.8, "z": 12 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 122, "y": 5.8, "z": 26 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 122, "y": 5.8, "z": 40 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 122, "y": 5.8, "z": 54 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
       "position": { "x": 122, "y": 5.8, "z": 68 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
-      "position": { "x": 137, "y": 5.8, "z": 33 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "position": { "x": 122, "y": 5.8, "z": 82 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 137, "y": 5.8, "z": 12 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 137, "y": 5.8, "z": 26 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 137, "y": 5.8, "z": 40 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 137, "y": 5.8, "z": 54 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
       "position": { "x": 137, "y": 5.8, "z": 68 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
-      "position": { "x": 152, "y": 5.8, "z": 33 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "position": { "x": 137, "y": 5.8, "z": 82 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 152, "y": 5.8, "z": 12 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 152, "y": 5.8, "z": 26 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 152, "y": 5.8, "z": 40 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 152, "y": 5.8, "z": 54 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
       "position": { "x": 152, "y": 5.8, "z": 68 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
-      "position": { "x": 167, "y": 5.8, "z": 33 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "position": { "x": 152, "y": 5.8, "z": 82 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 167, "y": 5.8, "z": 12 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 167, "y": 5.8, "z": 26 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 167, "y": 5.8, "z": 40 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 167, "y": 5.8, "z": 54 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     },
     {
       "position": { "x": 167, "y": 5.8, "z": 68 },
-      "color": "#ffd3a0",
-      "intensity": 6,
-      "range": 13,
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
+      "groundGlow": false
+    },
+    {
+      "position": { "x": 167, "y": 5.8, "z": 82 },
+      "color": "#ffe6c4",
+      "intensity": 40,
+      "range": 17,
       "groundGlow": false
     }
   ],

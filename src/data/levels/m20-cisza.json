@@ -3,6 +3,7 @@
   "name": "Cisza",
   "type": "combat",
   "theme": "neonStreet",
+  "weather": "orbitSilence",
   "staticBatching": true,
   "playerSpawn": { "x": -77, "y": 0, "z": 0 },
   "spawnPoints": [{ "x": -73, "y": 0, "z": 0 }],

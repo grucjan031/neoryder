@@ -135,7 +135,7 @@ it.each([false, true])(
   120000,
 );
 it('łączy sześć sekcji i trzy osiągalne na siatce węzły', () => {
-  expect(level.weather).toBe('rain');
+  expect(level.weather).toBe('roofRain');
   for (const sign of level.signs ?? []) {
     expect(
       existsSync(
