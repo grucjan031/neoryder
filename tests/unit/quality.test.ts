@@ -190,7 +190,8 @@ it.each([
       expect(f.renderer.render).toHaveBeenCalledTimes(passes);
       if (profile !== 'low') {
         expect(f.widths).toContain(maskWidth);
-        const composition = f.renderer.render.mock.calls.at(-1)![0];
+        // Ostatni przebieg to wygładzanie krawędzi, kompozycja jest przed nim.
+        const composition = f.renderer.render.mock.calls.at(-2)![0];
         const quad = composition.children[0] as Mesh;
         const uniforms = (quad.material as ShaderMaterial).uniforms;
         expect(uniforms.heightFogDensity!.value).toBe(
