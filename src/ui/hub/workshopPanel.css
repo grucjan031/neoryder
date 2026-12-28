@@ -774,3 +774,10 @@
     width: 100%;
   }
 }
+
+.workshop__legend-description {
+  margin: var(--sp-1) 0 var(--sp-3);
+  font: 400 var(--fs-14)/1.45 var(--font-body);
+  color: var(--c-text-muted);
+  max-width: 65ch;
+}

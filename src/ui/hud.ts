@@ -300,6 +300,14 @@ export class Hud {
   private readonly crosshairTicks = element('div', 'hud__crosshair-ticks');
   private crosshair: HTMLElement | null = null;
   private aim = 0;
+  private readonly concealment = element(
+    'div',
+    'hud__concealed',
+    text.concealed,
+  );
+  setConcealed(active: boolean): void {
+    if (this.concealment.hidden === active) this.concealment.hidden = !active;
+  }
   private readonly executeHint = element(
     'div',
     'hud__execute-hint',
@@ -428,6 +436,7 @@ export class Hud {
 
     const crosshair = element('div', 'hud__crosshair');
     this.crosshair = crosshair;
+    this.concealment.hidden = true;
     this.executeHint.hidden = true;
     setInputHint(this.executeHint, text.execute);
     crosshair.setAttribute('aria-hidden', 'true');
@@ -498,6 +507,7 @@ export class Hud {
       vitals,
       arsenal,
       crosshair,
+      this.concealment,
       this.executeHint,
       this.hitMarker.node,
       this.denial.node,
@@ -1206,6 +1216,7 @@ export class Hud {
   }
 
   dispose(): void {
+    this.concealment.remove();
     this.executeHint.remove();
     if (this.disposed) return;
     this.disposed = true;

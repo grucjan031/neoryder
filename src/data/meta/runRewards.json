@@ -16,6 +16,7 @@
   "eliteStageBonus": 0.15,
   "hardRun": { "minMult": 1.75, "count": 2 },
   "deathStockMult": 0.5,
+  "legendExchangeCost": 100,
   "legendChance": 0.04,
   "legendPityRuns": 20,
   "gearChance": 0.65,

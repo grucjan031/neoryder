@@ -30,19 +30,19 @@ const fragmentCards = (cards: ReturnType<typeof rollRunRewardCards>) =>
   cards.filter((card) => card.kind === 'legendFragment');
 
 describe('legendy: dane', () => {
-  it('są trzy legendy, Cisza niedostępna, reszta z istniejącą bronią', () => {
+  it('są trzy legendy, każda z istniejącą bronią', () => {
     expect([...legendaryDefinitions.keys()].sort()).toEqual([
       'cisza',
       'grawiton',
       'halny',
     ]);
-    expect(legendaryDefinitions.get('cisza')?.available).toBe(false);
+    expect(legendaryDefinitions.get('cisza')?.available).toBe(true);
     expect(
       availableLegends()
         .map((legend) => legend.id)
         .sort(),
-    ).toEqual(['grawiton', 'halny']);
-    for (const legend of availableLegends())
+    ).toEqual(['cisza', 'grawiton', 'halny']);
+    for (const legend of availableLegends().filter((l) => l.kind !== 'blade'))
       expect(
         weaponDefinitions.get(legend.unlock.slice('weapon:'.length))?.source,
       ).toBe('legendary');
@@ -115,7 +115,7 @@ describe('losowanie karty fragmentu', () => {
     expect(chance).toBeLessThan(40);
   });
 
-  it('wybiera tylko brakujące fragmenty legend dostępnych, nigdy Ciszy', () => {
+  it('wybiera tylko brakujące fragmenty legend dostępnych, w tym Ciszy', () => {
     const owned = Array.from({ length: 16 }, (_, i) => i).filter(
       (i) => i !== 5,
     );
@@ -131,14 +131,14 @@ describe('losowanie karty fragmentu', () => {
         if (card.kind === 'legendFragment')
           seen.add(`${card.legendId}:${card.index}`);
     expect(seen.has('halny:5')).toBe(true);
-    expect([...seen].some((id) => id.startsWith('cisza'))).toBe(false);
+    expect([...seen].some((id) => id.startsWith('cisza'))).toBe(true);
     for (const id of seen)
       if (id.startsWith('halny')) expect(id).toBe('halny:5');
   });
 
   it('komplet wszystkich dostępnych legend: karta nie wypada nawet z litością', () => {
     const all = Array.from({ length: 16 }, (_, i) => i);
-    const fragments = { halny: all, grawiton: all };
+    const fragments = { halny: all, grawiton: all, cisza: all };
     expect(missingLegendFragments(fragments)).toEqual([]);
     for (let i = 0; i < 100; i += 1)
       expect(
@@ -263,10 +263,49 @@ describe('Klaser w MetaManager', () => {
     expect(meta.state.loadout.skins.halny).toBeUndefined();
   });
 
-  it('komplet fragmentów Ciszy (niedostępnej) nie odblokowuje nieistniejącego ostrza', () => {
+  it('komplet fragmentów Ciszy odblokowuje ostrze', () => {
     const meta = manager();
     meta.debugGiveLegendFragments('cisza', 16);
-    expect(meta.state.unlocks).not.toContain('blade:cisza');
+    expect(meta.state.unlocks).toContain('blade:cisza');
+    meta.setLoadout({ ...meta.state.loadout, blade: 'cisza' });
+    meta.debugResetLegends();
+    expect(meta.state.loadout.blade).not.toBe('cisza');
+  });
+
+  it('wymiana kosztuje 100 NOX, kończy Ciszę i przywraca oddany fragment do puli', () => {
+    const m = manager();
+    m.debugAddData(100);
+    m.debugGiveLegendFragments('halny', 2);
+    m.debugGiveLegendFragments('cisza', 15);
+    const before = m.state.data;
+    expect(m.exchangeLegendFragment('halny', 'cisza')).toBe(15);
+    const saved = MetaManager.restore(m.serialize());
+    expect(saved.state.data).toBe(before - 100);
+    expect(saved.isUnlocked('blade:cisza')).toBe(true);
+    expect(saved.legendFragmentsOf('halny')).toEqual([0]);
+    const pool = missingLegendFragments(saved.state.legendFragments!);
+    expect(pool).toContainEqual({ legendId: 'halny', index: 1 });
+    expect(pool.some((p) => p.legendId === 'cisza')).toBe(false);
+  });
+
+  it('chroni ukończone legendy i odrzuca błędne wymiany bez zmian w zapisie', () => {
+    const m = manager();
+    m.debugGiveLegendFragments('halny', 16);
+    m.debugGiveLegendFragments('cisza', 1);
+    m.debugAddData(200);
+    const before = m.serialize();
+    for (const [a, b] of [
+      ['halny', 'cisza'],
+      ['cisza', 'halny'],
+      ['cisza', 'cisza'],
+      ['grawiton', 'cisza'],
+      ['cisza', 'x'],
+    ] as const)
+      expect(m.exchangeLegendFragment(a, b)).toBeNull();
+    expect(m.serialize()).toEqual(before);
+    const poor = MetaManager.restore({ ...before, data: 99 });
+    expect(poor.exchangeLegendFragment('cisza', 'grawiton')).toBeNull();
+    expect(poor.state.data).toBe(99);
   });
 
   it('stan z fragmentami przechodzi schemat zapisu, a uszkodzone pole nie psuje reszty', () => {
@@ -284,4 +323,27 @@ describe('Klaser w MetaManager', () => {
     expect(broken.legendPity).toBe(0);
     expect(broken.xp).toBe(state.xp);
   });
+});
+
+it('nie traci fragmentu ani NOX po błędzie zapisu wymiany', async () => {
+  const m = new MetaManager(createStarterMetaState());
+  m.debugAddData(100);
+  m.debugGiveLegendFragments('grawiton', 1);
+  const before = m.serialize();
+  await expect(
+    m.saveLegendExchange('grawiton', 'cisza', async () => {
+      throw new Error('offline');
+    }),
+  ).rejects.toThrow('offline');
+  expect(m.serialize()).toEqual(before);
+  const index = await m.saveLegendExchange(
+    'grawiton',
+    'cisza',
+    async (draft) => {
+      expect(draft.legendFragmentsOf('cisza')).toEqual([0]);
+      expect(m.serialize()).toEqual(before);
+    },
+  );
+  expect(index).toBe(0);
+  expect(m.legendFragmentsOf('grawiton')).toEqual([]);
 });

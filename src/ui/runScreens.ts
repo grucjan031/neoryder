@@ -186,6 +186,7 @@ export interface RunScreenActions {
   newRun?(): void;
   history?(): void;
   /** Odbiór karty nagrody po runie; odrzucenie (np. błąd zapisu) pozwala wybrać ponownie. */
+  exchange?: import('./runRewardChoice').RewardChoiceOptions['exchange'];
   claimRewardCard?(runId: string, cardId: string): Promise<void>;
   /** Powrót do kryjówki (`?scene=hub`); przycisk pokazywany tylko, gdy akcja jest podana. */
   hub?(): void;
@@ -283,6 +284,7 @@ export class HtmlRunScreens implements RunScreens {
     if (!choice || !key || this.rewardChoice) return;
     const claim = actions.claimRewardCard!;
     const handle = showRunRewardChoice({
+      exchange: actions.exchange,
       ...choice,
       claim: async (card: RewardCard) => {
         await claim(choice.runId, card.id);

@@ -112,6 +112,7 @@
     "slotLimitHint": "Limit: {n} attachments per weapon. Remove one to use this socket."
   },
   "bladeNames": {
+    "cisza": "Silence",
     "voltBlade": "Electric blade",
     "infernoBlade": "Inferno blade",
     "plasmaBlade": "Plasma blade",

@@ -7,11 +7,17 @@ Arsenał warsztatu pokazuje dostępne legendy od początku. Kłódka na kafelku 
 ## Dane i meta (zapis v10)
 
 - `src/data/legendaries/<id>.json` (schemat `src/progression/legendarySchema.ts`): `id`, `name`, `kind` (`rifle`/`blade`/`gadget`), `unlock` (`weapon:<id>` / `blade:<id>`), `fragments: 16`, `grid: [4, 4]`, `splash` (`assets/legendary/<id>.webp`), `pieceSeed` (kształt wypustek), `blurb` (PL; EN w `src/data/i18n/en/legendaries/`), `extraUnlocks` (np. `skin:legenda-halny`), `available` (domyślnie true).
-- Legendy: **Halny** (karabin), **Grawiton** (gadżet), **Cisza** (ostrze) — `available: false`, bo miecze Gracjana nie są w repo: nie wypada z kart, w Klaserze ma stronę „Wkrótce”.
+- Dostępne legendy to **Halny** (karabin), **Grawiton** (gadżet) i **Cisza** (ostrze). Każda ma 16 fragmentów. Warsztat pokazuje efekty legend na kartach Arsenału i w zakładce Klaser.
 - `MetaState.legendFragments: Record<legendId, number[]>` (indeksy 0–15) i `legendPity`. Migracja meta v9→v10 dopisuje `{}` i `0`; uszkodzone pola schemat zamienia na domyślne bez utraty reszty meta.
 - Karta `{ kind: 'legendFragment', legendId, index }`. `rollRunRewardCards` (stan `legend: { fragments, pity, force? }`): szansa `legendChance` 0,04 na wybór zamienia jedną z trzech kart w fragment losowej brakującej pozycji legend dostępnych; litość — przy `pity ≥ legendPityRuns` (20) fragment jest pewny. Liczby w `src/data/meta/runRewards.json`. Osobny `Rng` (`fork('legendFragment')`) nie zmienia pozostałych kart. Komplet wszystkich dostępnych legend = karta nie wypada.
 - `claimRunRewardCard`: fragment zeruje `legendPity`, każda inna karta zwiększa. Komplet legendy dodaje `unlock` i `extraUnlocks`, ustawia skin legendy i emituje `legend_completed { legendId, unlock }`.
 - Debug: `reward legendary`, `legend give <id> <n>`, `legend reset`, `klaser [id]`.
+
+## Wymiana fragmentów
+
+Otwórz stronę legendy, którą chcesz uzupełnić. Wybierz inną nieukończoną legendę z co najmniej jednym fragmentem i potwierdź wymianę za 100 NOX (pole `legendExchangeCost` w danych nagród). Anulowanie i nieudany zapis nie kosztują nic. Pełne zestawy są chronione.
+
+Klaser oddaje ostatnio dodany fragment źródłowy i wypełnia pierwsze wolne miejsce w celu, pomijając indeks czekający na karcie nagrody. Wymiana zachowuje sumę fragmentów i licznik litości. Kolejne losowanie buduje pulę z aktualnego zapisu, więc oddany indeks może ponownie wypaść. Zapełnienie ostatniego miejsca odblokowuje broń tak jak karta.
 
 ## Ekran (`src/ui/klaser/`)
 

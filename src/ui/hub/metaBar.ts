@@ -29,6 +29,7 @@ let currencyHintShownInSession = false;
 /** Zdarzenia meta, po których pasek się odświeża. */
 export const META_BAR_EVENTS = [
   'meta_rewards',
+  'legend_exchanged',
   'level_up',
   'talents_changed',
   'unlock_purchased',

@@ -3603,3 +3603,10 @@ Zdarzenie `player_footstep: { id: EntityId; point: Vec3; speed: number }` wysył
 Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `club` i `clubCombat`. Pole pokoju `music?: RoomMusic` = `{ calm?, combat?, boss?, stealth?, clearZone?: { minX, maxX, minZ, maxZ, fadeM } }` ma pierwszeństwo przed paletą misji. `RoomScene` wysyła przy starcie `room_music: { music: RoomMusic | null; next: 'combat' | 'boss' }`. `MusicDirector.muffledAt(point)` (0–1) mówi, jak bardzo muzyka jest za ścianą, a `MusicSystem.setMuffled(amount)` ustawia filtr dolnoprzepustowy. `MusicDirectorOptions.onNext?(id)` zapowiada utwór do wczytania: walkę lub bossa podczas spokoju, spokój podczas walki.
 
 `src/data/audio/uiSamples.json`: nazwa dźwięku interfejsu → lista `{ file, gain }`; `UiSounds` losuje kolejno i ma zapas w przepisie.
+
+### Klaser i Cisza
+
+- `MetaManager.exchangeLegendFragment(from, to)` przenosi jeden fragment między legendami, pobiera koszt z konfiguracji nagród i zwraca indeks nowego fragmentu lub null. Klaser zapisuje meta po wymianie.
+- `PlasmaBlade.stepConcealment(dt, held, seen)` aktualizuje ukrycie w kroku symulacji. `seen(rangeM, halfAngleDeg)` sprawdza widoczność w scenie. Oba dostawcy celów AI pomijają gracza przy `blade.concealed`. `BladeDeps.ambushRng` to osobny strumień losowania ciosu z ukrycia. `Hud.setConcealed(active)` sygnalizuje ukrycie.
+
+- `MetaManager.saveLegendExchange(from, to, save)` przygotowuje kopię meta i po udanym zapisie przenosi zmianę na aktywny stan. `HubPanelContext.save(draft?)` przyjmuje opcjonalny stan do zapisu. Zdarzenie `legend_exchanged { from, to, cost }` odświeża saldo. `RewardChoiceOptions.exchange?` zwraca dostęp do aktualnego menedżera po odebraniu karty, również w podsumowaniu runu.

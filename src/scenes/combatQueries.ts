@@ -1,3 +1,5 @@
+import { observerPose } from '../enemies/perception';
+import type { EnemyManager } from '../enemies/manager';
 import type { World } from '@dimforge/rapier3d-compat';
 import { Euler, Quaternion } from 'three';
 import { struckHurtbox, type Hurtboxes } from '../combat/damage';
@@ -24,6 +26,48 @@ export class CombatQueries {
     private readonly player: PlayerController,
     private readonly tuning: Tuning,
   ) {}
+
+  seenBy(
+    enemies: EnemyManager,
+    rangeM: number,
+    halfAngleDeg: number,
+    hidden: boolean,
+  ): boolean {
+    const { origin } = this.aim();
+    const cos = Math.cos((halfAngleDeg * Math.PI) / 180);
+    let seen = false;
+    enemies.forEach((enemy) => {
+      const { current, definition, perception } = enemy;
+      if (seen || enemy.removed || current.state === 'dead') return;
+      if (!hidden && perception) {
+        seen = perception.sees(
+          observerPose(enemy),
+          this.player.getState().position,
+        );
+        return;
+      }
+      const { position, yaw } = current;
+      const dx = origin.x - position.x,
+        dz = origin.z - position.z;
+      const flat = Math.hypot(dx, dz);
+      if (flat > rangeM || Math.sin(yaw) * dx + Math.cos(yaw) * dz < flat * cos)
+        return;
+      const body = definition.body;
+      const eyeY =
+        position.y + (body ? body.centerY + body.height / 2 - body.radius : 0);
+      const dy = origin.y - eyeY;
+      const d = Math.hypot(flat, dy);
+      if (d > rangeM) return;
+      seen =
+        d === 0 ||
+        this.castWall(
+          { x: position.x, y: eyeY, z: position.z },
+          { x: dx / d, y: dy / d, z: dz / d },
+          d,
+        ) === null;
+    });
+    return seen;
+  }
 
   castBeam(origin: Vec3, dir: Vec3, rangeM: number) {
     const ray = new this.rapier.Ray(origin, dir);

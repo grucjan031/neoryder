@@ -16,7 +16,7 @@ export interface HubPanelContext {
   weeklyBest?(key: `weekly:${string}`): Promise<EndlessScore | null>;
   freeplayBest?(): Promise<EndlessScore | null>;
   /** Zapisuje meta (`saveMetaManager`); rozwiązuje się po zapisie. */
-  save(): Promise<void>;
+  save(draft?: MetaManager): Promise<void>;
   /** Przejście przez URL (zachowuje `debug=1` po stronie hosta). */
   navigate(url: string): void;
   /** Zamyka nakładkę stacji. */

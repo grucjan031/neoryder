@@ -946,16 +946,17 @@ export class RoomScene implements Scene {
         getTarget: () =>
           this.passiveEncounter
             ? null
-            : this.health.dead
+            : this.health.dead || this.blade?.concealed
               ? null
               : { id: playerId, ...this.player.getState() },
         ...this.options.chorus,
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
           if (this.passiveEncounter) return null;
-          const player = this.health.dead
-            ? null
-            : { id: playerId, ...this.player.getState() };
+          const player =
+            this.health.dead || this.blade?.concealed
+              ? null
+              : { id: playerId, ...this.player.getState() };
           return this.enemyTarget(enemy, player);
         },
       },
@@ -1248,6 +1249,7 @@ export class RoomScene implements Scene {
         targets: () => this.enemyIds(),
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
+        ambushRng: ctx.rng.fork('cisza'),
         tryExecute: () => this.execute.tryExecute(),
         perks: this.perks.blade,
         energy: this.energy.pool,
@@ -2599,6 +2601,15 @@ export class RoomScene implements Scene {
     this.metro?.step(dt);
     this.player.step(pdt, input, wind);
     this.recoverFall(pdt);
+    if (this.blade.definition.concealment)
+      this.blade.stepConcealment(
+        dt,
+        !this.health.dead &&
+          this.heldItem.held === 'blade' &&
+          !this.heldItem.view().swapping,
+        (range, angle) =>
+          this.queries.seenBy(this.manager, range, angle, this.blade.concealed),
+      );
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));
@@ -2968,6 +2979,7 @@ export class RoomScene implements Scene {
         ? this.weapon.coolingPhase
         : undefined,
     );
+    this.hud?.setConcealed(this.blade.concealed);
     this.hud?.setExecuteHint(
       this.state === 'playing' &&
         this.heldItem.held === 'blade' &&
@@ -4507,6 +4519,8 @@ export class RoomScene implements Scene {
         return this.loadout.id;
       case 'resolvedLoadout':
         return structuredClone(this.resolved);
+      case 'concealed':
+        return this.blade.concealed;
       case 'blade':
         return this.blade.definition.id;
       case 'heldItem':

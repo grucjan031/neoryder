@@ -684,7 +684,9 @@ describe('panel sklepu', () => {
       expect(q('.workshop__card-state').textContent).toBe(message);
       expect(q('[data-card] [data-action="card"]')).toBeNull();
       expect(shopCard(manager, 'weapon:' + id)?.blocked).toBe('legend');
-      expect(q('[data-unlock="blade:cisza"]')).toBeNull();
+      expect(q('[data-unlock="blade:cisza"]').dataset.status).toBe('legend');
+      q('[data-unlock="blade:cisza"]').click();
+      expect(q('[data-card]').textContent).toContain('Po 5 s');
     },
   );
 

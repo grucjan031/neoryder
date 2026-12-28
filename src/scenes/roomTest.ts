@@ -10,6 +10,7 @@ import { vec3Schema } from '../world/roomSchema';
 import type { RoomDefinition } from '../world/roomSchema';
 import { roomDefinitions } from '../world/rooms';
 import { threatLevelDef } from '../world/threat';
+import { isAvailableBlade } from '../combat/melee/bladeSchema';
 import { loadoutDefinitions } from '../progression/loadout';
 import playerData from '../data/scenes/roomPlayer.json';
 import wavesData from '../data/waves/roomTest.json';
@@ -76,6 +77,9 @@ export function createRoomTest(
     ? { ...baseRoom, playerSpawn: wall.playerSpawn }
     : baseRoom;
   const run = roomTestRun(room, params);
+  const blade = params.get('blade');
+  if (blade && isAvailableBlade(blade))
+    run.loadout = { ...run.loadout, blade, startHeld: 'blade' };
   const waves = loadWaves({
     ...wavesData,
     spawnPoints: room.spawnPoints,

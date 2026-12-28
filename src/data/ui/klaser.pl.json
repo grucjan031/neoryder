@@ -1,5 +1,16 @@
 {
   "title": "Klaser",
+  "exchange": {
+    "title": "Wymień na fragment legendy {name} · Masz {balance} NOX",
+    "give": "Oddaj 1 fragment · {name} ({n})",
+    "confirm": "Potwierdź · −{cost} NOX",
+    "cancel": "Anuluj",
+    "need": "Potrzebujesz {cost} NOX",
+    "failed": "Wymiana niedostępna. Sprawdź czekające nagrody.",
+    "error": "Nie udało się zapisać wymiany.",
+    "success": "{from} −1 · {to} +1 · −{cost} NOX",
+    "none": "Możesz oddać tylko fragment innej nieukończonej legendy."
+  },
   "series": "SERIA 01",
   "kinds": {
     "rifle": "Legendarny karabin",

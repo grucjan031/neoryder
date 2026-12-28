@@ -677,3 +677,26 @@
     animation-duration: 0.2s;
   }
 }
+
+.klaser__left {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.klaser__trade {
+  display: grid;
+  gap: 0.4em;
+  border-top: 1px solid #f3e6cf44;
+  padding-top: 0.6em;
+}
+.klaser__offer {
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #bca47d;
+  background: #2c2823;
+  padding: 0.38em 0.6em;
+}
+.klaser__offer:is(:focus-visible, :hover) {
+  background: #f3e6cf;
+  color: #14171d;
+}

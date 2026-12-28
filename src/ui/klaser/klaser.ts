@@ -1,3 +1,5 @@
+import type { MetaManager } from '../../progression/meta';
+import { runRewardsConfig } from '../../progression/runRewardCards';
 import { z } from 'zod';
 import textData from '../../data/ui/klaser.pl.json';
 import { format } from '../../core/i18n';
@@ -17,6 +19,17 @@ import './klaser.css';
 
 const text = z
   .object({
+    exchange: z.object({
+      title: z.string(),
+      give: z.string(),
+      confirm: z.string(),
+      cancel: z.string(),
+      need: z.string(),
+      failed: z.string(),
+      error: z.string(),
+      success: z.string(),
+      none: z.string(),
+    }),
     title: z.string(),
     series: z.string(),
     kinds: z.object({
@@ -56,6 +69,10 @@ export interface KlaserState {
 }
 
 export interface KlaserOptions {
+  exchange?: {
+    manager: MetaManager;
+    save: (draft: MetaManager) => Promise<void>;
+  };
   /** Stan Klasera albo funkcja go dostarczająca (np. odczyt zapisu po odebraniu karty). */
   state: KlaserState | (() => KlaserState | Promise<KlaserState>);
   /** Legenda do pokazania; z `newIndex` wlatuje i wpasowuje się nowy fragment. */
@@ -288,6 +305,104 @@ export function openKlaser(options: KlaserOptions): KlaserHandle {
   const ownedOf = (legend: LegendaryDefinition): Set<number> =>
     new Set(state.fragments[legend.id] ?? []);
 
+  let exchangeNotice = '';
+  function tradePanel(
+    target: LegendaryDefinition,
+    trade: NonNullable<KlaserOptions['exchange']>,
+  ): HTMLElement {
+    const box = el('div', 'klaser__trade');
+    const t = text.exchange;
+    const cost = runRewardsConfig.legendExchangeCost;
+    const balance = trade.manager.state.data;
+    const sources = legends.filter(
+      (l) =>
+        l.available &&
+        l.id !== target.id &&
+        ownedOf(l).size > 0 &&
+        ownedOf(l).size < l.fragments,
+    );
+    const label = el(
+      'p',
+      'klaser__note',
+      format(t.title, { name: target.name, balance }),
+    );
+    box.append(label);
+    if (!sources.length || balance < cost) {
+      box.append(
+        el(
+          'p',
+          'klaser__note',
+          sources.length ? format(t.need, { cost }) : t.none,
+        ),
+      );
+      return box;
+    }
+    for (const source of sources) {
+      const offer = format(t.give, {
+        name: source.name,
+        n: ownedOf(source).size,
+      });
+      const button = el(
+        'button',
+        'klaser__offer',
+        offer + ' · ' + cost + ' NOX',
+      );
+      button.dataset.from = source.id;
+      button.onclick = () => {
+        if (busy) return;
+        const confirm = el(
+          'button',
+          'klaser__offer',
+          format(t.confirm, { cost }),
+        );
+        confirm.dataset.testid = 'klaser-confirm';
+        const cancel = el('button', 'klaser__offer', t.cancel);
+        cancel.onclick = () => {
+          box.replaceWith(tradePanel(target, trade));
+          leftContent.querySelector('button')?.focus();
+        };
+        box.replaceChildren(
+          label,
+          el('p', 'klaser__note', offer),
+          confirm,
+          cancel,
+        );
+        cancel.focus();
+        confirm.onclick = async () => {
+          if (busy || closed) return;
+          busy = true;
+          confirm.disabled = cancel.disabled = true;
+          exchangeNotice = t.failed;
+          try {
+            const index = await trade.manager.saveLegendExchange(
+              source.id,
+              target.id,
+              trade.save,
+            );
+            if (index !== null) {
+              exchangeNotice = format(t.success, {
+                from: source.name,
+                to: target.name,
+                cost,
+              });
+              playUiSound('confirm');
+            }
+          } catch {
+            exchangeNotice = t.error;
+          }
+          state = { fragments: trade.manager.state.legendFragments ?? {} };
+          busy = false;
+          if (!closed) {
+            renderPage();
+            leftContent.querySelector('button')?.focus();
+          }
+        };
+      };
+      box.append(button);
+    }
+    return box;
+  }
+
   function renderLeft(legend: LegendaryDefinition, have: number): void {
     const done = legend.available && have >= legend.fragments;
     const name = el('h2', 'klaser__name', legend.name);
@@ -332,6 +447,13 @@ export function openKlaser(options: KlaserOptions): KlaserHandle {
         ),
       );
     }
+    if (exchangeNotice) {
+      const message = el('p', 'klaser__note', exchangeNotice);
+      message.setAttribute('role', 'status');
+      nodes.push(message);
+    }
+    if (options.exchange && legend.available && !done)
+      nodes.push(tradePanel(legend, options.exchange));
     leftContent.replaceChildren(...nodes);
   }
 
@@ -395,6 +517,7 @@ export function openKlaser(options: KlaserOptions): KlaserHandle {
     const target = page + delta;
     if (target < 0 || target >= legends.length) return;
     page = target;
+    exchangeNotice = '';
     playUiSound('tab');
     boardHost.classList.remove('klaser__board--swap');
     void boardHost.offsetWidth;

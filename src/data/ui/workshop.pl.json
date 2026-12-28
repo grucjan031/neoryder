@@ -112,6 +112,7 @@
     "slotLimitHint": "Limit {n} dodatków na broń. Zdejmij inny, żeby zająć to gniazdo."
   },
   "bladeNames": {
+    "cisza": "Cisza",
     "voltBlade": "Ostrze elektryczne",
     "infernoBlade": "Ostrze inferno",
     "plasmaBlade": "Ostrze plazmowe",

@@ -893,7 +893,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     node.append(head);
     const rifle = row.kind === 'weapon' ? rifleRatings(row.key) : undefined;
     if (rifle) {
-      if (rifle.definition.role)
+      if (rifle.definition.role && rifle.definition.source !== 'legendary')
         node.append(el('p', 'workshop__card-text', rifle.definition.role));
       const peers = shopRows(ctx.manager, 'weapon')
         .map((entry) => rifleRatings(entry.key))
@@ -1700,13 +1700,18 @@ export const createWorkshopPanel: HubPanelFactory = (
               n: have,
               total: legend.fragments,
             });
-      list.append(el('li', undefined, line));
+      const item = el('li', undefined, line);
+      if (legend.available)
+        item.append(el('p', 'workshop__legend-description', legend.blurb));
+      list.append(item);
     }
     const open = uiButton({
       label: hub.open,
       onClick: () =>
         openKlaser({
           state: () => ({ fragments: ctx.manager.state.legendFragments ?? {} }),
+          exchange: { manager: ctx.manager, save: (draft) => ctx.save(draft) },
+          onClose: () => refresh(),
         }),
     });
     open.dataset.testid = 'open-klaser';

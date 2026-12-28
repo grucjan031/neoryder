@@ -619,12 +619,15 @@ export class Arena implements Scene {
         hurtboxes: this.hurtboxes,
         statuses: this.statuses,
         getTarget: () =>
-          this.health.dead ? null : { id: playerId, ...this.player.getState() },
+          this.health.dead || this.blade?.concealed
+            ? null
+            : { id: playerId, ...this.player.getState() },
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
-          const player = this.health.dead
-            ? null
-            : { id: playerId, ...this.player.getState() };
+          const player =
+            this.health.dead || this.blade?.concealed
+              ? null
+              : { id: playerId, ...this.player.getState() };
           const drone = this.drone?.active;
           return this.squad.size > 0 || drone
             ? this.squad.targetFor(
@@ -779,6 +782,7 @@ export class Arena implements Scene {
         targets: () => this.enemyIds(),
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
+        ambushRng: ctx.rng.fork('cisza'),
         tryExecute: () => this.execute.tryExecute(),
         perks: this.perks.blade,
         energy: this.energy.pool,
@@ -1465,6 +1469,15 @@ export class Arena implements Scene {
       ),
     );
     this.player.step(pdt, input);
+    if (this.blade.definition.concealment)
+      this.blade.stepConcealment(
+        dt,
+        !this.health.dead &&
+          this.heldItem.held === 'blade' &&
+          !this.heldItem.view().swapping,
+        (range, angle) =>
+          this.queries.seenBy(this.manager, range, angle, this.blade.concealed),
+      );
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     const reviving = this.squad.reviveCandidate() !== null;
@@ -1529,6 +1542,7 @@ export class Arena implements Scene {
         ? this.weapon.coolingPhase
         : undefined,
     );
+    this.hud?.setConcealed(this.blade.concealed);
     this.hud?.setExecuteHint(
       this.state === 'playing' &&
         this.heldItem.held === 'blade' &&
@@ -2530,6 +2544,8 @@ export class Arena implements Scene {
         return this.weapon.heat.current;
       case 'loadout':
         return this.loadout.id;
+      case 'concealed':
+        return this.blade.concealed;
       case 'blade':
         return this.blade.definition.id;
       case 'heldItem':

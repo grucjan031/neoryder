@@ -718,3 +718,33 @@ it('zwykła fala rusza w pierwszym kroku spawnu z punktem w kadrze i zachowuje t
   untilFighting(scene);
   expect(scene.query('spawnLog')).toMatchObject([inView, inView]);
 });
+
+it('Cisza ukrywa gracza za plecami wroga, z przodu zdradza go tylko z bliska', async () => {
+  const run = runState();
+  run.loadout = { ...run.loadout, blade: 'cisza', startHeld: 'blade' };
+  const { scene } = await setup(run, new EventBus(), 'combatYard', {
+    manualEncounter: true,
+  });
+  scene.prepareEncounter({ invulnerable: true, passive: false, held: 'blade' });
+  scene['manager'].frozen = true;
+  const { x, z } = scene.playerSnapshot().position;
+  const id = scene.spawnEncounterEnemy(
+    'assaulter',
+    { x, y: 0, z: z - 2 },
+    [],
+    1,
+    undefined,
+    { yaw: Math.PI },
+  );
+  expect(id).not.toBeNull();
+  const enemy = scene['enemy'](id!)!;
+  for (let i = 0; i < 299; i++) scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(false);
+  scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(true);
+  enemy.current.yaw = 0;
+  scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(false);
+  for (let i = 0; i < 305; i++) scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(false);
+});
