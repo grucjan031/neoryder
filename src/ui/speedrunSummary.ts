@@ -59,7 +59,7 @@ export function showRaceSummary(
   dialog.dataset.speedrunSummary = '';
   const { frame, body } = createRunPanel();
   const head = el('div', 'run-screen__head');
-  const title = el('h2', 'ui-kicker', `${text.title} // ${mission.title}`);
+  const title = el('h2', 'ui-kicker', `${text.title}: ${mission.title}`);
   title.id = uniqueId('race-summary');
   dialog.setAttribute('aria-labelledby', title.id);
   head.append(title);

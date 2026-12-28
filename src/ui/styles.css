@@ -1,4 +1,5 @@
 @import './theme/tokens.css';
+@import './theme/icons.css';
 @import './theme/components.css';
 @import './hud.css';
 @import './modeHud.css';
@@ -133,47 +134,40 @@ body:has(.scene-menu) {
 .hud__death {
   position: absolute;
   inset: 0;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  background: radial-gradient(ellipse at center, #0a0d14d9 0%, #0a0d14f2 100%);
+  gap: 1.2rem;
+  background:
+    linear-gradient(transparent 28%, rgb(224 38 43 / 16%) 50%, transparent 72%),
+    rgb(5 7 11 / 90%);
   text-shadow: none;
 }
 .hud__death-title {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin: 0;
-  color: var(--c-warm);
-  font-size: 44px;
-  letter-spacing: 0.36em;
-  text-indent: 0.36em;
-  text-transform: uppercase;
-}
-.hud__death-title::before,
-.hud__death-title::after {
-  content: '';
-  width: min(18vw, 160px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--c-accent));
-}
-.hud__death-title::after {
-  transform: scaleX(-1);
+  margin: 0 0 0.6rem;
+  padding: 0.3rem 2.2rem 0.4rem;
+  color: #fff;
+  background: var(--c-enemy);
+  outline: 0.3rem solid #04060a;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.05;
+  transform: skewX(-10deg);
 }
 .hud__retry {
   position: relative;
   pointer-events: auto;
   border: 0;
-  padding: 12px 28px;
+  min-width: 13rem;
+  min-height: 3.2rem;
+  margin-top: 0.8rem;
+  padding: 0.7rem 1.8rem;
   background: #0a0d14;
-  box-shadow: inset 0 0 0 1px var(--c-accent);
+  box-shadow: inset 0 0 0 2px var(--c-accent);
   color: var(--c-accent);
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font: 700 1.1rem/1.2 var(--font-display);
   cursor: pointer;
   clip-path: polygon(
     0 0,

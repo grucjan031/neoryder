@@ -52,17 +52,8 @@
   "implants": "Implants",
   "bossHealth": "Boss health",
   "bossPhase": "Phase",
-  "bossShift": "Phase shield // invulnerable",
-  "bossDown": "Signal lost",
-  "microBossDown": "THREAT // NEUTRALIZED",
-  "microHealth": "VIT // SYNC 100%",
-  "microCritical": "VIT // CRITICAL",
-  "microEnergy": "RESONANCE // ENERGY",
-  "microStamina": "MOB // STAMINA",
-  "microWeapon": "ARM // WEAPONS",
-  "microPowers": "RESONANCE // POWERS",
-  "microWave": "SECTOR {sector} // WAVE",
-  "microBoss": "THREAT // SIGNAL",
-  "microImplants": "IMPLANTS // ACTIVE",
-  "microOperator": "ISKRA // OPERATOR"
+  "bossShift": "Phase shield: untouchable",
+  "bossDown": "Threat neutralized",
+  "healthCritical": "Critical health",
+  "microOperator": "Operator"
 }

@@ -2,6 +2,7 @@ import { POWER_ACTIONS } from '../combat/powers/slots';
 import type { PowerLevels } from '../combat/powers/powerSchema';
 import { powerAtLevel } from '../progression/patches';
 import { setText } from './domText';
+import { itemImage } from './itemImage';
 import { createPowerIcon } from './powerIcon';
 import type { EntityId, EventBus } from '../core/events';
 import { loadSettings } from '../core/save';
@@ -109,12 +110,37 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** Liczba „bieżące / maks.”: bieżąca duża, maksimum drobne; węzły powstają raz. */
+function createValue() {
+  const node = element('span', 'hud__value');
+  const now = element('b', 'hud__value-now', text.empty);
+  const max = element('span', 'hud__value-max');
+  node.append(now, max);
+  return {
+    node,
+    set(current: number, limit: number): string {
+      const rest = ` / ${Math.round(limit)}`;
+      const shown = String(Math.round(current));
+      setText(now, shown);
+      setText(max, rest);
+      return shown + rest;
+    },
+  };
+}
+
 const ratioOf = (current: number, max: number): number =>
   max > 0 ? Math.min(1, Math.max(0, current / max)) : 0;
 
+/** Piktogram paska (kształt i kolor w CSS); nazwę podaje `aria-label` paska. */
+const icon = (): HTMLElement => {
+  const node = element('span', 'hud__meter-icon');
+  node.setAttribute('aria-hidden', 'true');
+  return node;
+};
+
 function createBar(kind: 'energy' | 'stamina' | 'heat') {
   const node = element('div', `hud__meter hud__meter--${kind}`);
-  const value = element('span', 'hud__value', text.empty);
+  const value = createValue();
   const track = element('div', 'hud__track');
   const fill = element('div', 'hud__fill');
   fill.style.setProperty('--p', '0');
@@ -122,14 +148,12 @@ function createBar(kind: 'energy' | 'stamina' | 'heat') {
   track.setAttribute('aria-label', text[kind]);
   track.setAttribute('aria-valuetext', text.empty);
   track.append(fill);
-  node.append(element('span', 'hud__meter-label', text[kind]), track, value);
+  node.append(icon(), track, value.node);
   let lastCurrent: number | undefined;
   let lastMax: number | undefined;
   let lastP = '0';
   return {
     node,
-    value,
-    fill,
     pulse(): void {
       node.dataset.change = node.dataset.change === 'a' ? 'b' : 'a';
     },
@@ -150,8 +174,7 @@ function createBar(kind: 'energy' | 'stamina' | 'heat') {
         fill.style.setProperty('--p', p);
         lastP = p;
       }
-      const content = `${Math.round(current)} / ${Math.round(max)}`;
-      setText(value, content);
+      const content = value.set(current, max);
       if (track.getAttribute('aria-valuetext') !== content)
         track.setAttribute('aria-valuetext', content);
       return ratio;
@@ -179,13 +202,12 @@ function createHealth() {
     ghosts.push(ghost);
     shown.push('0');
   }
-  const value = element('span', 'hud__value', text.empty);
-  node.append(element('span', 'hud__meter-label', text.health), track, value);
+  const value = createValue();
+  node.append(icon(), track, value.node);
   let lastCurrent: number | undefined;
   let lastMax: number | undefined;
   return {
     node,
-    value,
     update(current: number, max: number): number | undefined {
       if (current === lastCurrent && max === lastMax) return undefined;
       if (lastCurrent !== undefined && current < lastCurrent)
@@ -204,8 +226,7 @@ function createHealth() {
         fill.style.setProperty('--f', f);
         ghost.style.setProperty('--f', f);
       }
-      const content = `${Math.round(current)} / ${Math.round(max)}`;
-      setText(value, content);
+      const content = value.set(current, max);
       track.setAttribute('aria-valuetext', content);
       return ratio;
     },
@@ -316,6 +337,7 @@ export class Hud {
   private overheated = false;
   private readonly overheat = element('div', 'hud__overheat', text.overheated);
   private readonly weaponName = element('span', 'hud__weapon-name');
+  private readonly weaponArt = element('span', 'hud__weapon-art');
   private readonly weapon = element('div', 'hud__weapon');
   private readonly slots = element('div', 'hud__slots');
   /** Gadżet (slot 4): ikona z pierścieniem odnowienia, klawisz i pozostały czas. */
@@ -329,7 +351,9 @@ export class Hud {
   private simulatedCharge?: number | null;
   private readonly waveLabel = element('span', 'hud__wave-label');
   private readonly waveLeft = element('span', 'hud__wave-left');
+  private readonly waveFill = element('i', 'hud__wave-fill');
   private readonly wave = element('div', 'hud__wave');
+  private waveCount = 0;
   private readonly heat = createBar('heat');
   private powerSlots: {
     id: string;
@@ -345,6 +369,7 @@ export class Hud {
     value: HTMLElement;
     denial: ReturnType<typeof createFlash>;
   }[] = [];
+  private energyMeter: HTMLElement = this.root;
   private fireAlternate = false;
   private energy = 0;
   private jammed = false;
@@ -369,29 +394,20 @@ export class Hud {
     const energy = createBar('energy');
     const stamina = createBar('stamina');
     const vitals = element('div', 'hud__vitals');
-    const vitalMicro = element(
-      'span',
-      'hud__micro hud__vital-micro',
-      text.microHealth,
-    );
-    vitals.append(
-      vitalMicro,
-      health.node,
-      element('span', 'hud__micro', text.microEnergy),
-      energy.node,
-      element('span', 'hud__micro', text.microStamina),
-      stamina.node,
-    );
+    const critical = element('span', 'hud__critical', text.healthCritical);
+    critical.hidden = true;
+    this.energyMeter = energy.node;
+    vitals.append(critical, health.node, energy.node, stamina.node);
 
     const weapon = this.weapon;
     this.arenaMutator.hidden = true;
     const weaponHead = element('div', 'hud__weapon-head');
-    weaponHead.append(this.weaponName, this.slots);
+    this.weaponArt.setAttribute('aria-hidden', 'true');
+    weaponHead.append(this.weaponArt, this.weaponName, this.slots);
     this.heat.node.dataset.level = 'cool';
     this.overheat.hidden = true;
     this.overheat.dataset.text = text.overheated;
     weapon.append(
-      element('span', 'hud__micro', text.microWeapon),
       this.overheat,
       weaponHead,
       this.heat.node,
@@ -401,15 +417,12 @@ export class Hud {
     this.gadget.hidden = true;
     const arsenal = element('div', 'hud__arsenal');
     this.powers.setAttribute('aria-label', text.powers);
-    this.powers.dataset.micro = text.microPowers;
     arsenal.append(weapon, this.powers);
 
     const crosshair = element('div', 'hud__crosshair');
     this.crosshair = crosshair;
     this.executeHint.hidden = true;
     setInputHint(this.executeHint, text.execute);
-    this.executeHint.style.cssText =
-      'position:absolute;top:calc(50% + 32px);left:50%;transform:translateX(-50%);color:var(--hud-health);font-size:14px;font-weight:600;letter-spacing:0.08em;text-shadow:0 1px 3px #000;white-space:nowrap';
     crosshair.setAttribute('aria-hidden', 'true');
     for (const side of ['up', 'right', 'down', 'left'])
       this.crosshairTicks.append(
@@ -444,16 +457,13 @@ export class Hud {
     this.toast.node.setAttribute('role', 'status');
     this.wave.setAttribute('role', 'status');
     this.wave.hidden = true;
+    this.waveFill.style.setProperty('--p', '1');
+    const waveBar = element('span', 'hud__wave-bar');
+    waveBar.append(this.waveFill);
     this.wave.append(
-      element(
-        'span',
-        'hud__micro',
-        text.microWave.replace(
-          '{sector}',
-          districtName(opts.sectorId).toUpperCase(),
-        ),
-      ),
+      element('span', 'hud__wave-place', districtName(opts.sectorId)),
       this.waveLabel,
+      waveBar,
       this.waveLeft,
     );
     this.death.hidden = true;
@@ -510,8 +520,10 @@ export class Hud {
         const ratio = health.update(current, max);
         if (ratio === undefined) return;
         const low = current > 0 && ratio <= LOW_HEALTH;
-        setText(vitalMicro, low ? text.microCritical : text.microHealth);
-        if (this.lowHealth.hidden === low) this.lowHealth.hidden = !low;
+        if (this.lowHealth.hidden !== low) return;
+        this.lowHealth.hidden = !low;
+        critical.hidden = !low;
+        health.node.toggleAttribute('data-low', low);
       }),
       bus.on('energy_changed', ({ id, current, max }) => {
         if (id !== opts.playerId) return;
@@ -550,7 +562,7 @@ export class Hud {
       }),
       bus.on('weapon_switched', ({ owner, weapon, slot }) => {
         if (owner !== opts.playerId) return;
-        this.setWeaponName(weaponDefinitions.get(weapon)?.name ?? text.empty);
+        this.showWeapon(weapon);
         this.heat.node.hidden = !heatBarVisible(weaponCategoryOf(weapon));
         this.setActiveSlot(slot);
         this.gadget.classList.toggle(
@@ -701,6 +713,7 @@ export class Hud {
           this.waveLabel,
           `${wave}${total ? ` / ${total}` : ''}${caption ? ` · ${caption}` : ''}`,
         );
+        this.waveCount = count;
         this.setRemaining(count);
         this.showBanner(caption ? `${wave} · ${caption}` : wave, false);
       }),
@@ -779,9 +792,7 @@ export class Hud {
         : this.simulatedCharge,
       echo.casts,
     );
-    this.setWeaponName(
-      weaponDefinitions.get(loadout.weapons[0] ?? '')?.name ?? text.empty,
-    );
+    this.showWeapon(loadout.weapons[0] ?? '');
     this.heat.node.hidden = !heatBarVisible(
       weaponCategoryOf(loadout.weapons[0] ?? ''),
     );
@@ -817,6 +828,7 @@ export class Hud {
       node.append(
         element('span', 'hud__power-face'),
         ...(def ? [createPowerIcon(def.id, 'hud__power-icon')] : []),
+        element('span', 'hud__power-shade'),
         setInputGlyph(element('kbd', 'hud__power-key'), key),
         element('span', 'hud__power-name', def?.name ?? text.empty),
         element('span', 'hud__power-jammed', text.jammed),
@@ -976,9 +988,14 @@ export class Hud {
     this.damageDir.node.style.setProperty('--angle', `${angle}deg`);
   }
 
-  /** Długie jedno słowo (np. „Rozpraszacz”) dostaje mniejszy krój zamiast łamania w środku słowa. */
-  private setWeaponName(name: string): void {
+  private showWeapon(id: string): void {
+    const def = weaponDefinitions.get(id);
+    const name = def?.name ?? text.empty;
     setText(this.weaponName, name);
+    this.weaponArt.style.backgroundImage = def
+      ? itemImage('weapon', id)
+      : 'none';
+    // Długie jedno słowo (np. „Rozpraszacz”) dostaje mniejszy krój zamiast łamania w środku słowa.
     const longest = Math.max(
       0,
       ...name.split(/\s+/).map((word) => word.length),
@@ -1035,6 +1052,10 @@ export class Hud {
   private setRemaining(count: number): void {
     this.remaining = count;
     setText(this.waveLeft, `${text.enemiesLeft} ${count}`);
+    this.waveFill.style.setProperty(
+      '--p',
+      ratioOf(count, this.waveCount).toFixed(3),
+    );
   }
 
   private showBanner(content: string, clear: boolean): void {
@@ -1053,6 +1074,8 @@ export class Hud {
   }
 
   private refreshDim(): void {
+    let any = false;
+    let affordable = false;
     for (const slot of this.powerSlots) {
       const dim = slot.id !== '' && (this.jammed || !this.affords(slot.cost));
       slot.node.classList.toggle(
@@ -1061,7 +1084,14 @@ export class Hud {
       );
       if (slot.node.classList.contains('hud__power--dim') !== dim)
         slot.node.classList.toggle('hud__power--dim', dim);
+      if (slot.id === '' || this.jammed) continue;
+      // Pasek energii gaśnie dopiero, gdy nie starcza na żaden spell.
+      if (!dim) affordable = true;
+      any = true;
     }
+    const empty = any && !affordable;
+    if (this.energyMeter.hasAttribute('data-empty') !== empty)
+      this.energyMeter.toggleAttribute('data-empty', empty);
   }
 
   private setCooldownFill(

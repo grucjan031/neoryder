@@ -4,13 +4,10 @@
   top: max(24px, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
-  width: min(620px, calc(100vw - 40px));
+  width: min(38.75rem, calc(100vw - 40px));
   text-align: center;
   color: var(--hud-text, #edf7ff);
-  font:
-    600 clamp(17px, 1.6vw, 22px)/1.4 Rajdhani,
-    'Segoe UI',
-    sans-serif;
+  font: 600 clamp(17px, 1.6vw, 22px)/1.4 var(--font-hud);
   text-shadow:
     0 2px 3px #000,
     0 0 8px #000;
@@ -24,18 +21,15 @@
 }
 .tutorial-panel__number {
   color: #9ac1d1;
-  font:
-    600 12px/1.4 Rajdhani,
-    'Segoe UI',
-    sans-serif;
-  letter-spacing: 0.22em;
+  font: 600 12px/1.4 var(--font-hud);
+  letter-spacing: 0.01em;
 }
 .tutorial-panel p {
-  margin: 8px 0 12px;
+  margin: 0.5rem 0 0.75rem;
 }
 .tutorial-panel kbd {
   display: inline-block;
-  padding: 1px 6px;
+  padding: 1px 0.375rem;
   border: 1px solid #00e5ff90;
   border-radius: 4px;
   color: var(--hud-health, #00e5ff);
@@ -62,20 +56,17 @@
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(560px, calc(100vw - 48px));
+  width: min(35rem, calc(100vw - 48px));
   height: fit-content;
   max-height: calc(100dvh - 48px);
   overflow: auto;
   box-sizing: border-box;
-  padding: 32px;
+  padding: 2rem;
   border: 1px solid #00e5ff60;
   background: #0b1421;
   color: #edf7ff;
   text-align: center;
-  font:
-    500 20px/1.5 Rajdhani,
-    'Segoe UI',
-    sans-serif;
+  font: 500 20px/1.5 var(--font-hud);
 }
 .tutorial-completion::backdrop {
   background: #030712cc;
@@ -83,12 +74,12 @@
 .tutorial-completion h1 {
   font-size: clamp(24px, 3.2vw, 32px);
   line-height: 1.2;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
 }
 .tutorial-completion button {
   min-height: 48px;
-  margin: 8px;
-  padding: 8px 20px;
+  margin: 0.5rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid #00e5ff90;
   background: #132a38;
   color: #edf7ff;

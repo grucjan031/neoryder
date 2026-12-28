@@ -1,5 +1,5 @@
 {
-  "readout": " // READOUT",
+  "readout": ": readout",
   "title": "Firing range",
   "description": "Practice with dummies, a DPS meter and enemies on demand.",
   "window": "DPS",

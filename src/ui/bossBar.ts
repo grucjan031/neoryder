@@ -34,7 +34,6 @@ export class BossBar {
   readonly node = element('div', 'run-hud__boss');
   /** Stempel po śmierci bossa (osobny węzeł: pasek znika od razu, stempel gaśnie animacją). */
   readonly verdict = element('div', 'run-hud__boss-verdict');
-  private readonly micro = element('span', 'hud__micro', text.microBoss);
   private readonly phase = element('span', 'run-hud__boss-phase');
   private readonly name = element('span', 'run-hud__boss-name');
   private readonly track = element('div', 'run-hud__boss-track');
@@ -68,7 +67,6 @@ export class BossBar {
     this.verdict.hidden = true;
     this.verdict.setAttribute('role', 'status');
     this.verdict.append(
-      element('span', 'hud__micro', text.microBossDown),
       element('span', 'run-hud__boss-verdict-title', text.bossDown),
       this.verdictName,
     );
@@ -83,8 +81,8 @@ export class BossBar {
     this.shield.append(this.shieldFill);
     this.status.setAttribute('aria-hidden', 'true');
     const head = element('div', 'run-hud__boss-head');
-    head.append(this.micro, this.phase);
-    this.node.append(head, this.name, this.shield, this.track, this.status);
+    head.append(this.name, this.phase);
+    this.node.append(head, this.shield, this.track, this.status);
     this.node.style.setProperty(
       '--shift-s',
       `${this.tuning.enemies.phaseShiftS}s`,

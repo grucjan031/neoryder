@@ -32,14 +32,9 @@ odmowa schowka).
 
 `src/ui/hud.ts` tworzy warstwę HTML nad canvasem, bez Three.js i bez odczytu
 modułów symulacji. Style są w `src/ui/hud.css`, importowanym przez `src/ui/styles.css`.
-Korzeń `.hud` jest `position: fixed; inset: 0; z-index: 100`, bez zdarzeń wskaźnika
-(poza przyciskami ekranu śmierci i podpowiedziami implantów), z `perspective: 1100px`,
-czcionką Rajdhani 500 14 px, `tabular-nums`, rozstrzeleniem 0,06 em i cieniem
-`0 1px 3px #000, 0 0 9px #00e5ff45`. Zmienne korzenia: `--hud-health #00e5ff`,
-`--hud-energy #ff2bd6`, `--hud-stamina #c8ff5a`, `--hud-heat #ff2bd6`,
-`--hud-warm #ffae1a`, `--hud-danger #e0262b`, `--hud-text #edf7ff`,
-`--hud-inset clamp(26px, 3vw, 58px)`, `--hud-denial-duration 0.6s`,
-`--hud-damage-duration 0.35s`, `--hud-ticks` (maska kresek: czarny 2 px, przezroczysty 2 px).
+Korzeń `.hud` jest `position: fixed; inset: 0`, bez zdarzeń wskaźnika (poza przyciskami ekranu śmierci i podpowiedziami implantów).
+Krój: Chakra Petch (`--font-display`), jak na szyldach i w menu; dłuższe teksty trybów i radia: Rajdhani (`--font-hud`). Rozmiary są w `rem`,
+więc rosną z wysokością okna i ustawieniem skali interfejsu; minimapa rośnie powyżej 1080 px (`tuning.ui.minimap.baseWindowPx`).
 
 Opcje `Hud` (`HudOptions`): `playerId` (wymagane), `loadout` (`weapons`, `powers`),
 `totalWaves`, `root`, `onRetry`, `onChangeBuild`, `run` (stan do odtworzenia Kredytów
@@ -49,7 +44,7 @@ i implantów), `threats` + `threatOrigin` (wskaźniki zagrożeń), `deathScreen:
 metody: `setViewYaw(rad)`, `setAim(0–1)`, `setExecuteHint(bool)`, `step(dt)`,
 `setLoadout`, `dispose`.
 
-## Styl — wizjer hełmu
+## Styl — komiksowe płytki
 
 ### S10-01: zapowiedzi ataków
 
@@ -92,97 +87,44 @@ Po zamknięciu konsoli wróg podejdzie od tyłu i rozpocznie `heavy`.
 `spawn gunner 1` pozwala sprawdzić celowanie. `ai-test` ma `spawn`, ale nie ten HUD;
 `melee-test` służy do manekinów, więc pełny test sygnałów wykonuj na arenie.
 
-HUD to unoszące się holograficzne grupy bez paneli, pełnych teł i ramek.
-`frame_*.webp` nie są używane w HUD walki, meta ani podpowiedzi interakcji.
-Lokalny Rajdhani (OFL w `public/assets/fonts/Rajdhani-OFL.txt`; pliki
-`Rajdhani-Medium.ttf` 500 i `Rajdhani-SemiBold.ttf` 600–800) daje duże,
-wąskie liczby z `tabular-nums`; mikroteksty mają 9 px, wielkie litery,
-odstęp 0,18 em i kolor `#8faebc`. Teksty techniczne są w `src/data/ui/hud.pl.json`.
-Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.webp`,
-`icon_blade.webp`, `icon_power.webp`, `icon_credits.webp`, `icon_data.webp`,
-`icon_cores.webp`). Duże liczby zdrowia i Kredytów mają delikatną maskę skanowania
-(`repeating-linear-gradient(0deg, #000 0 3px, #000c 3px 4px)`).
+Każdy wskaźnik to ścięta belka albo płytka w czarnym konturze (`--hud-ink`, `skewX(--hud-slant)`), wypełniona dwoma tonami jak cieniowanie gry.
+Pasek ma jeden piktogram (`src/ui/theme/icons.css`) i liczbę, bez podpisu; nazwę podaje `aria-label` paska. Bez wersalików z rozstrzeleniem, bez
+napisów w stylu `X // Y`. Grubość i rozmiar mówią o ważności: zdrowie, energia, spelle, broń i ciepło, fala lub cel.
 
-- **Lewy dół:** grupa (`.hud__vitals`, szerokość 340 px, 290 px poniżej 1000 px)
-  zakotwiczona `--hud-inset` od lewej i dołu, ma `rotateY(10deg)` względem lewej
-  krawędzi. Każdy miernik to siatka: etykieta/pasek po lewej, liczba po prawej
-  (kolumna 110 px, odstęp 15 px). Mikrotekst nad zdrowiem „VIT // SYNC 100%”.
-  Cyanowe HP: liczba 32 px „aktualne / maks”, pasek 7 px z 10 segmentów i pionowych
-  kresek (maska `--hud-ticks`), tło segmentu `#00e5ff20`. Energia: magenta,
-  mikrotekst „REZONANS // ENERGIA”, pasek 4 px (tło `#ffffff16`) i liczba 18 px.
-  Pod energią wytrzymałość: limonkowy `#c8ff5a`
-  kreskowy pasek 4 px, liczba 18 px i mikrotekst „MOB // WYTRZYMAŁOŚĆ”. Wzrost
-  energii daje biały błysk paska 0,24 s (krycie 0,7→0); spadek wytrzymałości do 0
-  lub `stamina_denied` daje błysk limonkowy w czasie `--hud-denial-duration`, a
-  `stamina_denied` pokazuje też napis „Brak wytrzymałości” pod celownikiem.
-  Podkreślenie (gradient `#00e5ff90`→`#00e5ff20`, 1 px) kończy się cyanowym rombem 5 px. Biały ślad
-  obrażeń zostaje na 0,4 s, a potem kurczy się przez 0,4 s. Przy HP ≤ 30%
-  (i powyżej zera) pulsuje cały miernik zdrowia (animacja 1,2 s, alternate, do
-  krycia 0,55), a mikrotekst zmienia się na
-  bursztynowe (`--hud-warm`) „VIT // KRYTYCZNE”.
-- **Prawy dół:** broń jest nad mocami w kolumnie (odstęp 28 px, 20 px poniżej 1000 px)
-  wyrównanej do prawej krawędzi;
-  arsenał zachowuje `rotateY(-10deg)` względem prawej krawędzi. Szerokość broni to
-  `min(285px, 18vw − inset)` (245 px poniżej 1000 px).
-  W 1280×720 i 1920×1080 pozostawia to dolny pas 45–80% szerokości wolny
-  od grupy broni, poza blaskiem ostrza viewmodelu. Duża nazwa broni (28 px, wielkie litery, pochylona
-  `skewX(-8deg)`; słowo dłuższe niż 8 znaków zmniejsza krój do 21 px) stoi obok maskowanej ikony
-  broni 34×28 px (cyan). Sloty 1/2/3 są rombami 8 px (ramka `#00e5ff85`), aktywny jest pełny cyan; widoczne tylko
-  przy ≥ 2 broniach (maks. 3). Nagłówek broni przygasa na 0,86 jasności raz na
-  8,6 s (klatki 94–96% cyklu). Mikrotekst nad bronią: „ARM // UZBROJENIE”. Gdy w ręku jest
-  ostrze (`held_item_changed.held === 'blade'`), cały blok broni ma krycie 0,6.
-  Ciepło ma cienkie kreski (pasek 4 px): gradient `--hud-warm` `#ffae1a` (do 30%) → `#e0262b`, liczba 15 px
-  (przy poziomie `hot` kolor `#ff6266`); w stanie przegrzania pasek jest cały `#e0262b`.
-  „PRZEGRZANIE” (17 px, `#ff6266`, nad paskiem) ma jednorazowy
-  glitch: cyan i magenta kopie tekstu przesunięte o 1–2 px, trwający 0,18 s (3 kroki).
-  Dla dobytego blastera napis pokazuje fazę aktywnego chłodzenia. W idealnym oknie
-  zmienia się w cyanowy komunikat „[G] Chłodź teraz” z aktualnie przypisanym klawiszem.
-  Wynik próby pokazuje „Blokada skrócona” albo „Blokada wydłużona”.
+Zasady kosztu: zmiany w walce to tylko `transform`, `opacity` i zmienne CSS; teksty przez `setText`; bez `backdrop-filter`, `:has()` na stanach
+walki, masek skanowania i filtrów na elementach zmienianych co klatkę.
+
+- **Lewy dół** (`.hud__vitals`, 23 rem): zdrowie 1,35 rem w 10 segmentach z białym śladem straty, energia 0,95 rem, wytrzymałość 0,5 rem. Liczba
+  bieżąca duża, maksimum drobne. Zmiana daje biały błysk 0,24 s, `stamina_denied` dłuższy. HP ≤ 30%: `data-low` na pasku (czerwone wypełnienie,
+  kreskowane tło), tabliczka „Zdrowie krytyczne” (`.hud__critical`) i czerwona ramka z winietą na brzegach ekranu (`.hud__lowhp`).
+  Energii nie starcza na żaden spell: `data-empty` (pasek bez koloru, kreskowane tło).
+- **Prawy dół** (`.hud__arsenal`): miniatura broni z `public/assets/ui/items/` (`itemImage`, generator `tools/ui/weaponThumbs.mjs`), nazwa, sloty
+  z klawiszami (od 2 broni) i pasek ciepła z płomieniem; od poziomu `hot` czerwony. Gdy w ręku jest ostrze, blok ma krycie 0,68. „Przegrzanie”
+  i faza chłodzenia stoją na tabliczce nad bronią (okno „[G] Chłodź teraz” w kolorze gracza). Gadżet: pierścień odnowienia, klawisz, nazwa, czas.
 - **Znaczniki perków** (`src/ui/perkHud.ts`): po lewej nad paskami gracza małe kółko z obrazkiem perka, który właśnie
   zadziałał. Przy efekcie czasowym pierścień ubywa razem z nim, przy ładunku czekającym na użycie świeci stale, przy
   jednorazowym odpaleniu znacznik z nazwą znika po chwili. Kolor pierścienia to kolor zakładki.
-- **Moce:** dwa sloty (klawisze „F” i „E”), a z perkiem `thirdPower` trzeci („C”) w rzędzie z odstępem 16 px (10 px
-  poniżej 1000 px) pod mikrotekstem „REZONANS // MOCE”. Slot 68 px: sześciokąt 56×58 px
-  (wierzchołki 25%/75% góra i dół, tło `#ff2bd61c`, wewnętrzna płytka `#07152280`),
-  ikona Rezonansu 30 px magenta (krycie `1 − 0,8 × --cd`), okrągły znacznik klawisza 19 px
-  (ramka `#ff2bd6a0`, tło `#08131b`, tekst `#ffb6f3`, 13 px) w prawym górnym rogu,
-  radialne zaciemnienie (`conic-gradient`, `#020914db`), sekundy odnowienia 18 px na środku
-  oraz nazwa mocy 10 px pod spodem. Slot bez mocy ma krycie 0,4 i nazwę „—”. Brak energii
-  lub zagłuszenie (`status_applied` `jammed` na graczu) przygasza slot (krycie 0,4);
-  zagłuszenie dodatkowo pokazuje „ZAGŁUSZONE” pod nazwą. Kropki pod ikoną to poziom spella.
-  Aktywna moc (`power_active`) pokazuje pozostały czas działania, a wstrzymane odnowienie
-  Leczenia (`power_cooldown_paused`) znak pauzy.
-- **Fale i komunikaty:** `.hud__wave` (góra, środek, `top: 25px`, min. 220 px):
-  nad tekstem mikrotekst „SEKTOR KUROGANE // FALA”, tekst „FALA n / N” 25 px, otoczony
-  poziomymi liniami 65 px z gradientem cyan, pod nim „Wrogowie k” 10 px (`#b2c7d2`).
-  Krótkotrwały baner fali (`top: 180px`, 28 px, 1,9 s: wejście z −8 px, pełne krycie
-  w 14–70%, zanik) pojawia się pod bossem; „FALA CZYSTA” jest cyan. Toast synergii
-  (`top: 240px`, 16 px, magenta, 1,8 s) niżej. Środek walki jest wolny. Baner i toast mają
-  maks. szerokość `min(520px, 65vw)`.
-- **Prawa góra:** Kredyty (`top`/`right` = `--hud-inset`, `rotateY(-10deg)`, min. 145 px):
-  mikrotekst „Kredyty”, ikona 25 px (`--hud-warm`), duża liczba 32 px `#ffe2a9` i podkreślenie
-  (gradient `#ffae1a10`→`#ffae1aaa`); delta ma osobny wiersz pod spodem (15 px, 1,2 s).
-  Implanty (`top: inset + 112px`, szer. maks. 220 px, odstęp 13 px, wyrównane do prawej)
-  są rombami 20×20 px z inicjałami (maks. 2 litery; inicjały słów nazwy, dla jednego
-  słowa — dwie pierwsze litery) i kolorem rzadkości (patrz „HUD runu”); mają
-  podpowiedź z nazwą i opisem, nowy implant błyska poświatą 0,5 s. Mikrotekst „IMPLANTY // AKTYWNE”
-  stoi 17 px nad rzędem.
-- **Boss:** patrz „HUD runu”: nazwa wielkimi literami 18 px, czerwony kreskowy pasek
-  10 px ze ściętymi narożnikami, przerwy w miejscu progów faz oraz biała tarcza 3 px
-  nad paskiem.
+- **Spelle:** dwa sloty („F”, „E”), z perkiem `thirdPower` trzeci („C”): sześciokąt 5,4 rem z obrazkiem na całą płytkę, klawisz, kreski poziomu
+  i nazwa. Odnowienie: zegarowe zaciemnienie, duża liczba sekund, przygaszona krawędź; koniec odnowienia błyska krawędzią. Brak energii: obrazek
+  szary i znak energii w środku. Zagłuszenie: tabliczka „ZAGŁUSZONE”. Działający efekt (`power_active`): krawędź ubywa razem z czasem.
+  Wstrzymane odnowienie Leczenia: kreskowane zaciemnienie. Pusty slot to sam obrys.
+- **Fala** (`.hud__wave`, góra, środek): dzielnica, „Fala n / N”, czerwony pasek pozostałych wrogów (`--p` = zostało / cała fala) i licznik
+  z piktogramem. Baner fali: ciepła biel na ściętej płytce, „Fala czysta” cyan, 1,9 s. Toast synergii niżej, 1,8 s.
+- **Prawa góra:** ikona i liczba Kredytów, zmiana obok liczby; pod nimi implanty: płytki 2,1 rem z inicjałami i ramką rzadkości
+  (`--c-rarity-*`), z podpowiedzią.
+- **Boss:** patrz „HUD runu”.
 - **Celownik:** cyanowa kropka 2 px i cztery kreski 1×5 px (przesunięcie 7 px od środka
   w dół/w prawo i 12 px w górę/w lewo) z przerwą, cień czarny. Strzał rozszerza kreski
   (skala 1,6 → 1) w 0,16 s. Celowanie (`setAim`, 0–1) zbliża kreski: skala `1 − 0,45 × aim`;
   przy `aim ≥ 0,5` krycie kresek 0,85.
   Trafienie (`damage_dealt` gracza w cel) daje cztery ukośne białe kreski 2×7 px (0,22 s);
   zabójstwo — czerwone (`#e0262b`, poświata) o skali 1,6 przez 0,45 s.
-  Pod środkiem, 32 px niżej, podpowiedź „[LPM] Wykończ” (14 px, `--hud-health`),
+  Pod środkiem podpowiedź „[LPM] Wykończ”,
   widoczna, gdy gracz trzyma ostrze (nie w locie) i ma wykonalny cel wykończenia
-  (`setExecuteHint`). Napisy odmowy mocy i wytrzymałości (`.hud__denial`, `top: 50% + 40px`,
-  `#ff6266`, wielkie litery, 0,6 s) pojawiają się pod celownikiem.
+  (`setExecuteHint`). Napisy odmowy mocy i wytrzymałości (`.hud__denial`, 0,6 s) pojawiają się pod nią.
   Kierunek obrażeń i winiety zachowują dotychczasową funkcję (łuk: okrąg 250 px, wycinek 60°
   od środka, ramka 3 px `#e0262b`, 1,1 s; winieta obrażeń: `inset box-shadow 14vmin 3vmin`
-  `#e0262b`, 0,35 s; winieta niskiego HP: `inset 8vmin #e0262b28`, pulsuje 1,4 s do 0,55).
+  `#e0262b`, 0,35 s; winieta niskiego HP pulsuje 1,1 s, bez błysków stoi z kryciem 0,55).
 - **Meta kryjówki** (`src/ui/hub/metaBar.ts`, `.meta-bar`, `position: fixed`,
   `top: 26px; left: 32px`, `z-index: 90`, wiersz z zawijaniem, odstępy 22/32 px, maks. szerokość
   `100vw − 100px`, `rotateY(10deg)` grup): oddzielne grupy w lewej górze, bez pełnej belki.
@@ -197,23 +139,16 @@ Ikony to maski kolorowane `background-color` (`public/assets/ui/hud/icon_gun.web
   W debug (`import.meta.env.DEV` lub `?debug=1`) lewy margines 108 px
   pozostawia wolne 80×48 px panelu FPS. Selektory i pełne teksty walut
   pozostają dostępne również po rozdzieleniu etykiet i liczb.
-- **Podpowiedź kryjówki:** `.hub-prompt` (`fixed`, środek, `bottom: 22%`, `z-index: 90`, wejście 0,18 s
-  z przesunięciem 8 px) ma okrągły znaczek `kbd` 28 px z „E” (ramka `#00e5ff90`, tekst cyan),
-  mikrotekst (9 px, `#8faebc`) z podpisem (domyślnie „INTERAKCJA”, dla NPC imię)
-  i nazwę stacji 18 px wielkimi literami; pod całością linia gradient cyan→przezroczysty.
-  Ukryta, gdy nie ma celu lub otwarta jest nakładka.
+- **Podpowiedź kryjówki:** `.hub-prompt` (środek, `bottom: 22%`): płytka z bursztynowym klawiszem, podpis (domyślnie „Interakcja”, dla NPC imię)
+  i nazwa stacji. Ukryta, gdy nie ma celu lub otwarta jest nakładka.
+- **Tryby, cele misji, radio, drużyna:** wspólna powierzchnia i kontur z `modeHud.css` (`--hud-surface`, `--hud-shadow`), paski postępu jak pasek
+  zdrowia, warstwa `--z-hud-panel` (nad przyciemnieniem rogów `.hud`).
 
-Poświata jest lokalna. Skanowanie jest delikatną maską dużych liczb, a nie
-nakładką na ekran. Jedna grupa (nagłówek broni) ma krótkie, subtelne osłabienie
-jasności co 8,6 s; nie używa losowości ani czasu symulacji. `prefers-reduced-motion`
-wyłącza glitch, pulsowanie, migotanie, skanowanie, poświatę i przesuwanie komunikatów.
-Skończone animacje zachowują `animationend`, by usuwać komunikaty po ich czasie.
-Czasy efektów są w CSS; nie zmieniają liczb rozgrywki w `tuning.ts`.
+`prefers-reduced-motion` i przełącznik „Ogranicz ruch” wyłączają pulsowanie i przesunięcia; skończone animacje zachowują `animationend`, by usuwać
+komunikaty po ich czasie. Czasy efektów są w CSS; nie zmieniają liczb rozgrywki w `tuning.ts`.
 
-Układ jest ograniczony szerokościami grup i przeznaczony dla 1280×720 oraz
-1920×1080. Poniżej 1000 px grupy się zwężają, poniżej 760 px zmienia się kolejność
-w kolumnie arsenału i znika pochylenie. Kontrola ręczna: `?scene=room-test&room=combatYard&loadout=classic&debug=1`,
-`?scene=boss-test&debug=1`, `?scene=hub&debug=1`; zrzuty ocenia manager.
+Sprawdzone okna: 1280×720, 1920×1080, 2560×1440, 2560×1080, skala interfejsu 140%. Poniżej 760 px szerokości arsenał stoi nad paskami.
+Kontrola ręczna: `?scene=room-test&room=run28&debug=1`, `?scene=room-test&room=boss1&debug=1`, `?scene=arena&loadout=classic&squad=nadia,szron&debug=1`.
 
 ## Wspólny język interfejsu
 
@@ -497,31 +432,26 @@ Arena wygląda jak dotąd. Teksty: `src/data/ui/hud.pl.json`
 (`credits`, `implants`, `bossHealth`).
 
 - **Kredyty** (prawy górny róg): panel pojawia się po pierwszym
-  `currency_changed`; pokazuje `amount`, a `delta` wyświetla się krótko pod
-  licznikiem (`+N` cyan, `−N` magenta).
-- **Implanty** (pod Kredytami): kafelek (romb 20 px) z inicjałami nazwy i ramką w kolorze
-  rzadkości (common szary `#9aa0a6`, rare cyan `#00e5ff`, epic magenta `#ff2bd6`,
-  legendary złoty `#ffc400`; tło 12% koloru). Powtórne `implant_acquired` tego samego id jest ignorowane. Podpowiedź (`title`) zawiera nazwę i opis z definicji.
+  `currency_changed`; pokazuje `amount`, a `delta` wyświetla się krótko obok
+  licznika (`+N` bursztyn, `−N` szary).
+- **Implanty** (pod Kredytami): płytka 2,1 rem z inicjałami nazwy i ramką w kolorze
+  rzadkości (tokeny `--c-rarity-*`). Powtórne `implant_acquired` tego samego id jest ignorowane. Podpowiedź (`title`) zawiera nazwę i opis z definicji.
   `implant_acquired` ze `source: 'upgrade'` zastępuje w rzędzie implant, którego
   `upgradesTo` wskazuje nowe id (zamiast dodawać drugi kafelek).
-- **Pasek HP bossa** (`BossBar`, `src/ui/bossBar.ts`; góra, środek, `top: clamp(18px, 3.2vh, 30px)`,
-  szerokość `min(580px, 46vw)`): `boss_spawned` pokazuje nagłówek („ZAGROŻENIE // SYGNAŁ” po lewej,
-  licznik faz „Faza I / III” cyframi rzymskimi po prawej), nazwę wielkimi literami
-  (18 px, rozstrzelenie 0,2 em, po bokach linie czerwone), pasek i resetuje stan. Pasek: 10 px,
-  ścięte narożniki 6 px, kreskowe tło, wypełnienie czerwone (`#ff5a52` górne 45%, reszta `#e0262b`,
-  poświata `#ff4a1c`), z opóźnionym „duchem” `#ffd2c4` (krycie 0,75, zejście 0,55 s po 0,28 s).
+- **Pasek HP bossa** (`BossBar`, `src/ui/bossBar.ts`; góra, środek, szerokość `min(44rem, 48vw)`): `boss_spawned` pokazuje nazwę po
+  lewej i „Faza I / III” po prawej, pod nimi ściętą belkę 1,25 rem w czarnym konturze z opóźnionym „duchem” (zejście 0,55 s po 0,28 s).
   `health_changed` dla id bossa ustawia wypełnienie (stosunek 0–1).
   Progi faz: `boss_spawned.phaseThresholds` (ułamki zdrowia do stracenia) rysują od razu
-  `phases − 1` przerw 3 px w pasku (pozycja `(1 − próg)` od lewej; pasek ubywa od prawej);
+  `phases − 1` przerw w pasku (pozycja `(1 − próg)` od lewej; pasek ubywa od prawej);
   `phases = phaseThresholds.length + 1`. `boss_phase` ustawia licznik faz, błysk paska
-  (0,7 s; jasność 3,2) i powiększenie licznika, a na czas `tuning.enemies.phaseShiftS`
-  (1 s) pokazuje komunikat „Osłona fazowa // nietykalny” (mruga, przy ograniczonym
-  ruchu świeci stale). W fazie 3 wypełnienie pulsuje jasnością (0,9 s). `boss_shield`
-  pokazuje nad paskiem cienki biały pasek wytrzymałości tarczy (3 px, kreskowy) tylko gdy
+  (0,7 s) i powiększenie licznika, a na czas `tuning.enemies.phaseShiftS`
+  (1 s) pokazuje komunikat „Osłona fazowa: nietykalny” (mruga, przy ograniczonym
+  ruchu świeci stale). W fazie 3 pasek pulsuje (0,9 s). `boss_shield`
+  pokazuje nad paskiem cienki biały pasek wytrzymałości tarczy tylko gdy
   `current > 0`. Zapowiedź wejścia (pomijana w `fx=lite`): przez `tuning.vfx.bossIntroS` (1,7 s)
   pasek jest powiększony 1,55× w górnej tercji (21vh), „ładuje się” i wraca na miejsce.
-  `enemy_killed` z id bossa chowa pasek i pokazuje stempel „ZAGROŻENIE // ZNEUTRALIZOWANE” /
-  „Sygnał utracony” + przekreślona nazwa przez `tuning.vfx.bossDeathFxS + 0,6` s (1,7 + 0,6 s);
+  `enemy_killed` z id bossa chowa pasek i pokazuje stempel „Zagrożenie zneutralizowane”
+  i przekreśloną nazwę przez `tuning.vfx.bossDeathFxS + 0,6` s (1,7 + 0,6 s);
   `entity_despawned` chowa pasek bez stempla. Przy wyłączonych błyskach znikają rozjaśnienia paska.
   Poniżej 760 px pasek ma `top: 120px`, szerokość `100vw − 32px`. Scena `boss-test` używa
   samego paska (`mountBossBar`, korzeń `.hud.hud--boss-only`).
