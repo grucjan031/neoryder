@@ -1207,6 +1207,18 @@ export const tuning = {
     rollLerpRate: 14,
   },
   render: {
+    /** Skóra Chimery: okaz w kokonie (`skin`) i uwolniony wróg (`feral`). */
+    chimera: {
+      plainColor: '#c3bdb6',
+      roughness: 0.55,
+      /** Siła mapy normalnych: żebra, ścięgna, żyły. */
+      relief: 1.15,
+      /** Stałe doświetlenie mapą koloru (0..1). */
+      skinFloor: 0.34,
+      feralFloor: 0.2,
+      /** Mnożnik czerwonej krawędzi wroga (z daleka przechodzi w czerwoną sylwetkę). */
+      rim: 0.5,
+    },
     /** Czas rozsuwania drzwi wyjścia po oczyszczeniu pokoju (s). */
     doorSlideS: 0.7,
     stealthCone: {
@@ -3101,6 +3113,8 @@ export const tuning = {
     corpseS: 0.5,
     deathCollapseS: 0.34,
     deathCollapseClipS: 0.52,
+    /** Chimera łamie się, pada na kolana i zwija w kłębek. */
+    chimeraDeathClipS: 0.95,
     /** Boss klęka, zastyga i pada; mieści się w `vfx.bossDeathFxS`. */
     bossDeathClipS: 1.6,
     deathCollapseTiltDeg: 65,

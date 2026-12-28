@@ -232,20 +232,18 @@ function emission(rimScale: string): string {
 /**
  * Wpina poświatę w materiał toon wroga. `rimScale` — stały mnożnik krawędzi materiału
  * (kombinezon słabszy od płyt); jest częścią klucza programu, więc programów jest tyle,
- * ile różnych mnożników (dziś dwa). `suit` (kombinezon) zostaje w `userData.rimSuit`, a `boost`
- * podmienia siłę poświaty tego jednego materiału (elity z cechami).
+ * ile różnych mnożników (dziś dwa).
  */
 export function addEnemyRim(
   material: Material,
   rimScale: number,
   suit = false,
-  boost?: { value: number },
+  /** Sama krawędź i daleka sylwetka, bez malowania pancerza (skóra Chimery). */
+  rimOnly = false,
 ): void {
   const scale = rimScale.toFixed(2);
-  material.userData.rimSuit = suit;
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
-    if (boost) shader.uniforms.enemyRimStrength = boost;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
@@ -259,8 +257,9 @@ export function addEnemyRim(
       .replace('#include <common>', `#include <common>${declarations}`)
       .replace(
         '#include <emissivemap_fragment>',
-        `#include <emissivemap_fragment>${surface(suit)}${emission(scale)}`,
+        `#include <emissivemap_fragment>${rimOnly ? '' : surface(suit)}${emission(scale)}`,
       );
   };
-  material.customProgramCacheKey = () => `enemyRim${scale}`;
+  material.customProgramCacheKey = () =>
+    `enemyRim${scale}${rimOnly ? 'edge' : ''}`;
 }

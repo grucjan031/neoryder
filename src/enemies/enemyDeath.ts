@@ -25,6 +25,7 @@ export function deathDuration(
     const timing = defaults.melee.executeStyles.pierce;
     return timing.contactS + timing.holdS;
   }
+  if (definition?.chimera) return tuning.chimeraDeathClipS;
   if (!definition || !hasDeathClip(definition)) return tuning.deathCollapseS;
   return definition.boss ? tuning.bossDeathClipS : tuning.deathCollapseClipS;
 }

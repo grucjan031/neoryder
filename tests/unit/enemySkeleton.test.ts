@@ -14,7 +14,11 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EnemyView } from '../../src/enemies/enemyView';
 import { enemySchema } from '../../src/enemies/enemySchema';
-import { selectEnemyAnimation } from '../../src/enemies/enemyAnimation';
+import {
+  gaitClipTime,
+  selectEnemyAnimation,
+} from '../../src/enemies/enemyAnimation';
+import { enemyDefinitions } from '../../src/enemies/registry';
 import type { Enemy, EnemySnapshot, EnemyState } from '../../src/enemies/types';
 import { getMaterial } from '../../src/render/materials';
 import { tuning } from '../../src/core/tuning';
@@ -48,7 +52,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it('chimera zachowuje materiały kriokokonu i ma osobne zamachy obu łap', async () => {
+it('chimera ma skórę wspólną z kokonem, czerwone oczy i osobne zamachy obu łap', async () => {
   const gltf = await load('enemy_chimera');
   const materials = new Set<string>();
   gltf.scene.traverse((node) => {
@@ -60,13 +64,7 @@ it('chimera zachowuje materiały kriokokonu i ma osobne zamachy obu łap', async
     }
   });
   expect(materials).toEqual(
-    new Set([
-      'mat_snow',
-      'mat_trim',
-      'mat_metal',
-      'mat_neon_blue',
-      'mat_rubber',
-    ]),
+    new Set(['mat_chimera_feral', 'mat_enemy_glow', 'mat_metal', 'mat_rubber']),
   );
   const mixer = new AnimationMixer(gltf.scene);
   const hand = gltf.scene.getObjectByName('handL')!;
@@ -91,11 +89,63 @@ it('chimera zachowuje materiały kriokokonu i ma osobne zamachy obu łap', async
       'Lost',
       'Hit_Head',
       'Hit_Chest',
+      'Death',
     ]),
   );
   expect(
     positions.get('ReadyL')!.distanceTo(positions.get('ReadyR')!),
   ).toBeGreaterThan(0.15);
+  // Koniec zamachu to początek ciosu, a po ciosie łapa wraca do postawy.
+  const pose = (name: string, at: number) => {
+    mixer.stopAllAction();
+    const clip = gltf.animations.find((c) => c.name === name)!;
+    mixer.clipAction(clip).play();
+    mixer.setTime(clip.duration * at);
+    return hand.getWorldPosition(new Vector3());
+  };
+  for (const paw of ['L', 'R', 'B']) {
+    expect(
+      pose(`Ready${paw}`, 0.9999).distanceTo(pose(`Claw${paw}`, 0)),
+    ).toBeLessThan(0.03);
+    expect(
+      pose(`Claw${paw}`, 0.9999).distanceTo(pose('Idle_Loop', 0)),
+    ).toBeLessThan(0.03);
+  }
+});
+
+it('chimera w podporze stoi na podłodze i nie ślizga się w chodzie ani w biegu', async () => {
+  const gltf = await load('enemy_chimera');
+  const chimera = enemyDefinitions.get('chimera')!;
+  const mixer = new AnimationMixer(gltf.scene);
+  const ball = gltf.scene.getObjectByName('toesL')!;
+  for (const [name, contact] of [
+    ['Walk_Loop', 0.55],
+    ['Jog_Fwd_Loop', 0.2],
+  ] as const) {
+    const clip = gltf.animations.find((c) => c.name === name)!;
+    mixer.stopAllAction();
+    mixer.clipAction(clip).play();
+    const stride = chimera.animation!.clipStrideM![name]!;
+    const at = (t: number) => {
+      mixer.setTime(clip.duration * t);
+      return ball.getWorldPosition(new Vector3());
+    };
+    const start = at(0.04);
+    for (let t = 0.04; t < contact; t += 0.02) {
+      const p = at(t);
+      expect(Math.abs(p.y - start.y)).toBeLessThan(0.015);
+      expect(Math.abs(p.z - start.z + stride * (t - 0.04))).toBeLessThan(0.04);
+    }
+  }
+});
+
+it('chimera cofa się bez wyjścia poza klip', () => {
+  const chimera = enemyDefinitions.get('chimera')!;
+  for (const phase of [-0.25, -3.6, 0, 7.4]) {
+    const t = gaitClipTime(chimera, 'Walk_Loop', 1, 0, 0, phase);
+    expect(t).toBeGreaterThanOrEqual(0);
+    expect(t).toBeLessThan(1);
+  }
 });
 
 it.each([

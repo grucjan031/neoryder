@@ -14,6 +14,7 @@ import {
   type MotionPlayer,
 } from './animation/motionPlayer';
 import { gaitClipTime, usesGait } from './enemyAnimation';
+import type { GaitSnapshot } from './enemyAnimation';
 import {
   AdditiveBlending,
   AnimationMixer,
@@ -410,7 +411,7 @@ export class EnemyView {
     bus?: EventBus,
   ) {
     this.flinch = new EnemyFlinch(enemy.id, bus, enemy);
-    if (loadModels && motionSet(enemy.definition))
+    if (loadModels && (motionSet(enemy.definition) || enemy.definition.chimera))
       this.events = watchMotions(enemy, bus);
     if (enemy.definition.id === 'lind' && enemy instanceof Boss) {
       this.lind = new LindView(enemy);
@@ -1008,7 +1009,7 @@ export class EnemyView {
         b.position.y,
         b.position.z + death.dir.z * slide,
       );
-      if (!motion) {
+      if (!motion && !definition.chimera) {
         const pose = deathPose(progress, false, tuning.enemies);
         this.flinch.setDirection(death.dir, this.root.rotation.y);
         knockAxis.set(this.flinch.pitch, 0, this.flinch.roll);
@@ -1538,6 +1539,12 @@ export class EnemyView {
         1,
         this.gaitFade + dt / Math.max(1e-6, tuning.enemies.animationFadeS),
       );
+      const from = (a as GaitSnapshot).gaitPhase,
+        to = (b as GaitSnapshot).gaitPhase;
+      const phase =
+        from === undefined || to === undefined
+          ? to
+          : from + (to - from) * alpha;
       for (let i = 0; i < this.gait.length; i++) {
         const action = this.gait[i]!;
         const clip = action.getClip();
@@ -1550,6 +1557,7 @@ export class EnemyView {
           clip.duration,
           a.distance + (b.distance - a.distance) * alpha,
           time,
+          phase,
         );
         action.setEffectiveTimeScale(0);
       }

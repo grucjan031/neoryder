@@ -1089,7 +1089,7 @@ describe('tajne laboratorium Kurogane Arms', () => {
   const required: Partial<Record<keyof typeof specs, string[]>> = {
     lab_cocoon_tall: [
       'glass_clear',
-      'snow',
+      'chimera_skin',
       'cable',
       'screen_status',
       'light_panel',
@@ -1097,7 +1097,7 @@ describe('tajne laboratorium Kurogane Arms', () => {
     ],
     lab_cocoon_tall_cryo: [
       'glass_clear',
-      'snow',
+      'chimera_skin',
       'cable',
       'light_panel',
       'neon_blue',
@@ -1157,7 +1157,7 @@ describe('tajne laboratorium Kurogane Arms', () => {
             mat.name,
           )
         )
-          expect(urbanKinds).toContain(mat.name.slice(4));
+          expect([...urbanKinds, 'chimera_skin']).toContain(mat.name.slice(4));
       }
     });
     for (const kind of required[id] ?? [])
