@@ -347,7 +347,6 @@ export function assetTexture(
         if (id !== 'asphalt_puddles') texture.colorSpace = SRGBColorSpace;
         // ImageBitmap i tak nie jest odwracany przez WebGL; UV glTF zakładają brak odwrócenia.
         texture.flipY = false;
-        texture.anisotropy = 4;
         texture.needsUpdate = true;
         target.map.value = texture;
         target.ready.value = 1;

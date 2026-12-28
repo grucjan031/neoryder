@@ -141,8 +141,8 @@ export function inkAt(depth: number, ink: InkParameters) {
 }
 
 /** Bok kafla mapy tuszu i jego zakładka (px): najdalsza próbka tuszu musi mieścić się w zakładce. */
-export const INK_TILE_PX = 8;
-export const INK_TILE_MARGIN_PX = 4;
+export const INK_TILE_PX = 4;
+export const INK_TILE_MARGIN_PX = 3;
 
 /** Najdalszy piksel (Czebyszew), który kompozycja czyta przy szukaniu i pogrubianiu tuszu. */
 export function inkReachPx(ink: {
@@ -842,46 +842,89 @@ const edgeFragmentShader = /* glsl */ `
   varying vec2 vUv;
   vec3 normalAt(vec2 uv) { return textureLod(normalMap, uv, 0.0).xyz * 2.0 - 1.0; }
   ${planeShader}
+
+  // Kolejność próbek: pierwsza czwórka to boki (L, P, G, D), druga to rogi (LD, PD, LG, PG).
+  const vec4 SIDE_X = vec4(-1.0, 1.0, 0.0, 0.0);
+  const vec4 SIDE_Y = vec4(0.0, 0.0, 1.0, -1.0);
+  const vec4 CORNER_X = vec4(-1.0, 1.0, -1.0, 1.0);
+  const vec4 CORNER_Y = vec4(-1.0, -1.0, 1.0, 1.0);
+  #define EDGE_SIDES(map) vec4( \\
+    textureLodOffset(map, vUv, 0.0, ivec2(-1, 0)).x, textureLodOffset(map, vUv, 0.0, ivec2(1, 0)).x, \\
+    textureLodOffset(map, vUv, 0.0, ivec2(0, 1)).x, textureLodOffset(map, vUv, 0.0, ivec2(0, -1)).x)
+  #define EDGE_CORNERS(map) vec4( \\
+    textureLodOffset(map, vUv, 0.0, ivec2(-1, -1)).x, textureLodOffset(map, vUv, 0.0, ivec2(1, -1)).x, \\
+    textureLodOffset(map, vUv, 0.0, ivec2(-1, 1)).x, textureLodOffset(map, vUv, 0.0, ivec2(1, 1)).x)
+  #define EDGE_NORMAL(x, y) (textureLodOffset(normalMap, vUv, 0.0, ivec2(x, y)).xyz * 2.0 - 1.0)
+
+  /** metricDepth dla czterech próbek naraz. */
+  vec4 metricDepth4(vec4 depth) {
+    vec4 hand = vec4(lessThan(depth, vec4(0.0)));
+    vec4 near = mix(vec4(cameraNear), vec4(viewmodelNear), hand);
+    vec4 raw = depth + hand;
+    return perspective
+      ? near * cameraFar / (cameraFar - (cameraFar - near) * raw)
+      : near + raw * (cameraFar - near);
+  }
+
+  /** planeDepthDelta czterech próbek; tylko dla próbek świata (reszta 0). */
+  vec4 planeDelta4(float center, vec4 sampleCos, vec4 raw) {
+    vec4 valid = vec4(greaterThan(center * sampleCos, vec4(1e-8))) *
+      vec4(greaterThanEqual(raw, vec4(0.0))) * vec4(lessThan(raw, vec4(1.0)));
+    vec4 delta = center / mix(vec4(1.0), sampleCos, valid) - 1.0;
+    return clamp(delta, -planeDeltaLimit, planeDeltaLimit) * valid;
+  }
+
   void main() {
     float rawDepth = layerDepth(vUv);
     float centerDepth = max(metricDepth(rawDepth), 1e-4);
-    float dx = 0.0; float dy = 0.0;
-    vec3 nx = vec3(0.0); vec3 ny = vec3(0.0);
-    vec3 nL = vec3(0.0); vec3 nR = vec3(0.0);
-    vec3 nT = vec3(0.0); vec3 nB = vec3(0.0);
-    float nearest = centerDepth;
-    float closest = 0.0;
+    vec4 sides = EDGE_SIDES(depthMap);
+    vec4 corners = EDGE_CORNERS(depthMap);
+    if (viewmodelActive) {
+      vec4 hand = EDGE_SIDES(viewmodelNormalDepthMap);
+      sides = mix(sides, hand - 1.0, vec4(lessThan(hand, vec4(1.0))));
+      hand = EDGE_CORNERS(viewmodelNormalDepthMap);
+      corners = mix(corners, hand - 1.0, vec4(lessThan(hand, vec4(1.0))));
+    }
+    vec4 sideDepth = metricDepth4(sides);
+    vec4 cornerDepth = metricDepth4(corners);
+    vec4 near4 = min(sideDepth, cornerDepth);
+    float nearest = min(centerDepth, min(min(near4.x, near4.y), min(near4.z, near4.w)));
+    vec4 sideRel = (sideDepth - centerDepth) / centerDepth;
+    vec4 cornerRel = (cornerDepth - centerDepth) / centerDepth;
     bool planar = perspective && rawDepth >= 0.0 && rawDepth < 1.0;
     vec3 centerNormal = planar ? normalAt(vUv) : vec3(0.0);
-    vec3 centerRay = viewRayAt(vUv);
-    bool layerEdge = false;
-    bool suppressed = inkSuppressedAt(vUv) || foliageCovers(vUv, rawDepth);
-    for (int y = -1; y <= 1; y++) {
-      for (int x = -1; x <= 1; x++) {
-        // Środek ma wagę zero i zerową różnicę względem siebie.
-        if (x == 0 && y == 0) continue;
-        vec2 uv = vUv + vec2(float(x), float(y)) * texelSize;
-        float wx = float(x) * (y == 0 ? 2.0 : 1.0);
-        float wy = float(y) * (x == 0 ? 2.0 : 1.0);
-        float sampleRawDepth = layerDepth(uv);
-        layerEdge = layerEdge || ((rawDepth < 0.0) != (sampleRawDepth < 0.0));
-        float sampleDepth = metricDepth(sampleRawDepth);
-        nearest = min(nearest, sampleDepth);
-        float depth = (sampleDepth - centerDepth) / centerDepth;
-        if (planar && sampleRawDepth >= 0.0 && sampleRawDepth < 1.0)
-          depth -= planeDepthDelta(centerNormal, centerRay, uv);
-        closest = min(closest, depth);
-        dx += depth * wx; dy += depth * wy;
-        vec3 sampleNormal = normalAt(uv);
-        if (y == 0 && x == -1) nL = sampleNormal;
-        if (y == 0 && x == 1) nR = sampleNormal;
-        if (x == 0 && y == 1) nT = sampleNormal;
-        if (x == 0 && y == -1) nB = sampleNormal;
-        nx += sampleNormal * wx; ny += sampleNormal * wy;
-      }
+    if (planar) {
+      // Cosinus wzdłuż płaszczyzny zmienia się liniowo z pikselem, więc wystarcza jeden iloczyn.
+      float centerCos = dot(centerNormal, viewRayAt(vUv));
+      vec2 stepCos = centerNormal.xy * 2.0 * texelSize *
+        vec2(inverseProjection[0][0], inverseProjection[1][1]);
+      sideRel -= planeDelta4(centerCos, centerCos + SIDE_X * stepCos.x + SIDE_Y * stepCos.y, sides);
+      cornerRel -= planeDelta4(centerCos, centerCos + CORNER_X * stepCos.x + CORNER_Y * stepCos.y, corners);
     }
-    float depthEdge = length(vec2(dx, dy)) / 8.0;
+    vec4 rel4 = min(sideRel, cornerRel);
+    float closest = min(0.0, min(min(rel4.x, rel4.y), min(rel4.z, rel4.w)));
+    vec2 slope = vec2(
+      2.0 * dot(sideRel, SIDE_X) + dot(cornerRel, CORNER_X),
+      2.0 * dot(sideRel, SIDE_Y) + dot(cornerRel, CORNER_Y));
+    float depthEdge = length(slope) / 8.0;
+    vec3 nL = EDGE_NORMAL(-1, 0); vec3 nR = EDGE_NORMAL(1, 0);
+    vec3 nT = EDGE_NORMAL(0, 1); vec3 nB = EDGE_NORMAL(0, -1);
+    vec3 nLB = EDGE_NORMAL(-1, -1); vec3 nRB = EDGE_NORMAL(1, -1);
+    vec3 nLT = EDGE_NORMAL(-1, 1); vec3 nRT = EDGE_NORMAL(1, 1);
+    vec3 nx = 2.0 * (nR - nL) + (nRB - nLB) + (nRT - nLT);
+    vec3 ny = 2.0 * (nT - nB) + (nLT - nLB) + (nRT - nRB);
     float normalEdge = sqrt(dot(nx, nx) + dot(ny, ny)) / 8.0;
+    bool handCenter = rawDepth < 0.0;
+    bool layerEdge = viewmodelActive && (handCenter
+      ? any(greaterThanEqual(sides, vec4(0.0))) || any(greaterThanEqual(corners, vec4(0.0)))
+      : any(lessThan(sides, vec4(0.0))) || any(lessThan(corners, vec4(0.0))));
+    // Większość ekranu to gładkie płaszczyzny: poniżej obu progów linia ma dokładnie zero.
+    float soft = 1.0 - inkEdgeSoftness;
+    if (!layerEdge && depthEdge < depthThreshold * soft && normalEdge < normalThreshold * soft) {
+      gl_FragColor = vec4(0.0, 0.0, 0.0, handCenter ? -nearest : nearest);
+      return;
+    }
+    bool suppressed = inkSuppressedAt(vUv) || foliageCovers(vUv, rawDepth);
     float ribKeep = 1.0;
     if (normalRibSuppress > 0.0 && rawDepth >= 0.0 && normalEdge > normalThreshold * 0.5) {
       vec3 nC = planar ? centerNormal : normalAt(vUv);
@@ -1200,6 +1243,7 @@ export class StylePipeline {
     type: HalfFloatType,
     minFilter: NearestFilter,
     magFilter: NearestFilter,
+    depthBuffer: false,
   });
   private readonly edgePass = new FullscreenPass(
     new ShaderMaterial({
@@ -1730,7 +1774,7 @@ export class StylePipeline {
           tiles!.render(renderer, this.inkTiles, 'composite');
         }
       }
-      const fxaaOn = loadSettings().fxaa === true || g.fxaa > 0;
+      const fxaaOn = loadSettings().smoothEdges !== false || g.fxaa > 0;
       if (fxaaOn && !this.fxaa) {
         this.fxaa = new FxaaPass();
         this.fxaa.setSize(this.colorTarget.width, this.colorTarget.height);

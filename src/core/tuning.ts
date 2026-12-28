@@ -481,6 +481,8 @@ export const tuning = {
       shadows: 0,
       /** Bok mapy cieni światła kluczowego w tekselach (0 = bez cieni). */
       keyShadowSize: 0,
+      /** Filtrowanie tekstur pod kątem (posadzki, długie ściany); czytane raz, przed wczytaniem tekstur. */
+      textureAnisotropy: 2,
     },
     medium: {
       pixelRatio: 1,
@@ -495,6 +497,7 @@ export const tuning = {
       heightFog: 1,
       shadows: 0,
       keyShadowSize: 1024,
+      textureAnisotropy: 4,
     },
     high: {
       pixelRatio: 0,
@@ -509,6 +512,7 @@ export const tuning = {
       heightFog: 1,
       shadows: 0,
       keyShadowSize: 2048,
+      textureAnisotropy: 8,
     },
   },
   /**
@@ -997,7 +1001,7 @@ export const tuning = {
     holoGlitchS: 0.16,
     holoGlitchUv: 0.035,
     holoOpacity: 0.72,
-    holoProjectorOpacity: 0.06,
+    holoProjectorOpacity: 0.3,
     rainMax: 4000,
     rainWidthM: 28,
     rainHeightM: 14,

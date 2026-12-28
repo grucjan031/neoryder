@@ -1,8 +1,6 @@
 import {
   AdditiveBlending,
   BoxGeometry,
-  ConeGeometry,
-  DoubleSide,
   Euler,
   Group,
   InstancedMesh,
@@ -32,6 +30,7 @@ import {
   disposeCityGroup,
 } from './resources';
 import { GlowQuads } from './glowQuads';
+import { HoloBeam } from './holoBeam';
 import { SignBatch } from './signBatch';
 import type { BatchedSign } from './signBatch';
 import type { TextureLoad } from './resources';
@@ -101,7 +100,7 @@ interface SignState extends BatchedSign {
   outage: number;
   partial: number;
   nextEvent: number;
-  projector?: Mesh<ConeGeometry, MeshBasicMaterial>;
+  projector?: HoloBeam;
 }
 
 export class SignRenderer {
@@ -209,26 +208,8 @@ export class SignRenderer {
           ),
         );
       } else {
-        const beam = new Mesh(
-          new ConeGeometry(def.size.w / 2, def.size.h, 24, 1, true),
-          new MeshBasicMaterial({
-            color: def.tint ?? '#8a5cff',
-            transparent: true,
-            opacity: tuning.city.holoProjectorOpacity,
-            blending: AdditiveBlending,
-            depthTest: true,
-            depthWrite: false,
-            // Otwarty stożek projektora jest widoczny również od środka.
-            side: DoubleSide,
-            toneMapped: false,
-          }),
-        );
-        beam.rotation.z = Math.PI;
-        beam.position.y = -def.size.h / 2;
-        beam.material.userData.bloom = true;
+        const beam = new HoloBeam(def.tint, def.size.w, def.size.h);
         group.add(beam);
-        beam.userData.noOutline = true;
-        beam.renderOrder = tuning.city.glowRenderOrder;
         state.projector = beam;
       }
       this.signs.push(state);
@@ -340,7 +321,7 @@ export class SignRenderer {
         t.signGlowOpacity * sign.glowBase * Math.min(1.25, brightness),
       );
       if (sign.projector)
-        sign.projector.material.opacity = t.holoProjectorOpacity * brightness;
+        sign.projector.opacity = t.holoProjectorOpacity * brightness;
     }
     if (this.batchPending) this.batch();
     for (const batch of this.batches) batch.sync();

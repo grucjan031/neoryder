@@ -175,8 +175,8 @@ function fixture() {
 it.each([
   ['low', 0.75, 1, 0],
   // W tym 3 przebiegi cienia otoczenia (1/2 rozdzielczości).
-  ['medium', 1, 12, 80],
-  ['high', 2, 15, 320],
+  ['medium', 1, 13, 80],
+  ['high', 2, 16, 320],
 ] as const)(
   'applyQuality %s zmienia prawdziwy pipeline bez WebGL',
   (profile, ratio, passes, maskWidth) => {
@@ -226,6 +226,7 @@ it('high zachowuje zapisane wartości sprzed Z9, motyw i pełne DPR', () => {
     heightFog: 1,
     shadows: 0,
     keyShadowSize: 2048,
+    textureAnisotropy: 8,
   });
   const f = fixture();
   const before = { ...tuning.render };
@@ -247,10 +248,10 @@ it('przełącza low/medium/high na tej samej instancji, także przy stałym DPR'
   const scene = new Scene();
   const camera = new PerspectiveCamera();
   for (const [profile, widths] of [
-    ['high', [320, 320, 160, 80, 80, 80, 80, 0]],
-    ['medium', [320, 320, 80, 40, 40, 40, 40, 0]],
+    ['high', [320, 320, 160, 80, 80, 80, 80, 320, 0]],
+    ['medium', [320, 320, 80, 40, 40, 40, 40, 320, 0]],
     ['low', [0]],
-    ['high', [320, 320, 160, 80, 80, 80, 80, 0]],
+    ['high', [320, 320, 160, 80, 80, 80, 80, 320, 0]],
   ] as const) {
     applyQuality(profile, { ...f.targets, devicePixelRatio: 1 });
     f.widths.length = 0;

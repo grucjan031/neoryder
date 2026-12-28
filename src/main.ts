@@ -235,7 +235,7 @@ async function main(): Promise<void> {
   // Tu tylko pobranie; scena powstaje niżej, po rendererze, jakości i kamerze (kolejność sprzed podziału paczki).
   const [
     createScene,
-    { PerspectiveCamera, Scene: ThreeScene, WebGLRenderer },
+    { PerspectiveCamera, Scene: ThreeScene, Texture, WebGLRenderer },
     { createRenderPipeline },
     probeModule,
   ] = await Promise.all([
@@ -255,6 +255,8 @@ async function main(): Promise<void> {
           : Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
               value.toString(16),
             ).join('-'))));
+  Texture.DEFAULT_ANISOTROPY =
+    tuning.quality[loadSettings().quality].textureAnisotropy;
   const renderer = new WebGLRenderer({ antialias: !getLiteFx() });
   let bugShot: BugShotHooks | undefined;
   renderer.setPixelRatio(

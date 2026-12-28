@@ -115,3 +115,14 @@ describe('wpięcie w Three.js', () => {
     );
   });
 });
+
+it('lampa poza zasięgiem lub zgaszona nie liczy połysku, a wszystkie pętle świateł są osłonięte', () => {
+  const loop = ShaderChunk.lights_fragment_begin;
+  const calls = loop.match(/RE_Direct\( directLight/g) ?? [];
+  const guarded =
+    loop.match(/if \( directLight\.visible \) \{ RE_Direct\( directLight/g) ??
+    [];
+  expect(calls.length).toBeGreaterThan(0);
+  expect(guarded).toHaveLength(calls.length);
+  expect(ShaderChunk.lights_pars_begin).toContain('light.visible = false;');
+});

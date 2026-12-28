@@ -235,9 +235,9 @@ Hologram (`opacity` `holoOpacity` 0,72) dodatkowo ma linie skanowania
 `holoGlitchIntervalS` (3,7 s) przez `holoGlitchS` (0,16 s) przesunięcia poziome pasów
 (16 pasów w pionie, przesunięcie UV `(hasz − 0,5) * holoGlitchUv`, czyli ±0,0175,
 zmienne 20 razy na sekundę) i rozdzielenie kanałów R/B o `holoGlitchUv` 0,035 w UV, zanik przy dolnej krawędzi
-(`smoothstep(0; 0,45; v)`) oraz słaby stożek projektora (otwarty `ConeGeometry`
-o promieniu podstawy w/2 i wysokości h, 24 segmenty, dwustronny, addytywny, kolor `tint` albo
-`#8a5cff`, krycie `holoProjectorOpacity` 0,06 * jasność, bloom włączony) z
+(`smoothstep(0; 0,45; v)`) oraz miękki stożek projektora (`HoloBeam`: otwarty `ConeGeometry`
+o promieniu podstawy w/2 i wysokości h, 40 segmentów, dwustronny, addytywny, kolor `tint`, przy białym `tint`
+chłodny błękit, bez niego `#8a5cff`; krycie `holoProjectorOpacity` 0,3 * jasność gaśnie ku górze i ku brzegom) z
 wierzchołkiem na dole, pod napisem (środek stożka w y = −h/2). Animacja napisów i płynność świateł używają `dtRealS`.
 
 Do czasu załadowania obrazu widoczny jest canvas 512 × 256 z identyfikatorem `texture`

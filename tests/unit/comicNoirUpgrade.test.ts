@@ -267,18 +267,13 @@ describe('barwiony ciemnogranatowy tusz per motyw i pipeline kompozycji', () => 
     pipeline.dispose();
   });
 
-  it('opcjonalne FXAA jest wyłączone domyślnie i dokłada dokładnie jeden przebieg po włączeniu', () => {
+  it('FXAA jest domyślnie włączone i dokłada dokładnie jeden przebieg po trzech stałych; wybór gracza się zapisuje', () => {
     const { renderer, pipeline } = mockPipeline();
     tuning.render.bloom = 0;
     tuning.render.postFx = 0;
     const scene = new Scene();
     const camera = new PerspectiveCamera();
 
-    pipeline.render(scene, camera, 0.016);
-    expect(renderer.render).toHaveBeenCalledTimes(3);
-
-    renderer.render.mockClear();
-    tuning.grading.fxaa = 1;
     pipeline.render(scene, camera, 0.016);
     expect(renderer.render).toHaveBeenCalledTimes(4);
 
@@ -290,9 +285,9 @@ describe('barwiony ciemnogranatowy tusz per motyw i pipeline kompozycji', () => 
       },
     } as unknown as Storage;
     const saved = loadSettings(storage);
-    expect(saved.fxaa).toBe(false);
-    saveSettings({ ...saved, fxaa: true }, storage);
-    expect(loadSettings(storage).fxaa).toBe(true);
+    expect(saved.smoothEdges).toBe(true);
+    saveSettings({ ...saved, smoothEdges: false }, storage);
+    expect(loadSettings(storage).smoothEdges).toBe(false);
     pipeline.dispose();
   });
 });

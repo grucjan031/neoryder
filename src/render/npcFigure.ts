@@ -117,6 +117,8 @@ export class NpcFigure {
     for (const node of [face.lids, face.mouth, face.lip])
       if (node) this.loose.push(node);
     this.show(false);
+    // Twarz z bliska ma własny shader; bez próbki w rozgrzewce kompilował się dopiero przy podejściu.
+    for (const node of this.loose) node.userData.warmUpOnly = true;
   }
 
   /** `instance`: sklonowany model cywila tylko z noszonymi częściami. `null`: części nie da się złączyć. */
@@ -189,7 +191,12 @@ export class NpcFigure {
     const { npcDetailM, npcDetailMarginM } = tuning.hub;
     const limit = npcDetailM + (this.detailed ? 1 : -1) * npcDetailMarginM;
     const detailed = this.sleep.distance < limit;
-    if (detailed !== this.detailed) this.show(detailed);
+    // Rozgrzewka chowa swoje próbki, więc liczy się też ich stan, nie tylko ostatnia decyzja.
+    if (
+      detailed !== this.detailed ||
+      this.loose.some((node) => node.visible !== detailed)
+    )
+      this.show(detailed);
     if (!detailed) return;
     this.face.asleep = asleep;
     animateFace(this.face, timeS, speaking, tuning.hub);
