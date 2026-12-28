@@ -20,7 +20,6 @@
 }
 .hub-chatter__name {
   font: 600 var(--fs-16) / 1.5 var(--font-display);
-  letter-spacing: 0.06em;
 }
 .hub-chatter[data-accent='amber'] .hub-chatter__name {
   color: var(--c-accent);

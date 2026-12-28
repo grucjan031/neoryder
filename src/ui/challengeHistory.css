@@ -45,7 +45,7 @@
   gap: var(--sp-4);
   min-height: calc(var(--hit) * 1.1);
   padding: var(--sp-2) var(--sp-4);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   background: var(--c-panel-raise);
   color: var(--c-text);
   font-variant-numeric: tabular-nums;
@@ -53,7 +53,6 @@
 .challenge-screen__date {
   color: var(--c-text);
   font: 600 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: 0.06em;
 }
 .challenge-screen__stats {
   color: var(--c-text-muted);

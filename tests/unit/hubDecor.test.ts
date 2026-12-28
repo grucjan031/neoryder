@@ -1,5 +1,12 @@
-import { AdditiveBlending, FrontSide, Mesh, MeshBasicMaterial } from 'three';
-import type { PlaneGeometry } from 'three';
+import {
+  AdditiveBlending,
+  Box3,
+  FrontSide,
+  Mesh,
+  MeshBasicMaterial,
+  Vector3,
+} from 'three';
+import type { BufferGeometry, PlaneGeometry } from 'three';
 import { afterEach, expect, it, vi } from 'vitest';
 import hideoutData from '../../src/data/hub/hideout.json';
 import { tuning } from '../../src/core/tuning';
@@ -11,54 +18,43 @@ import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
 
 afterEach(() => vi.unstubAllGlobals());
 
-it('napisy układu i stacji rysują tekst na płótnie i zwalniają zasoby', () => {
-  const context = {
-    clearRect: vi.fn(),
-    strokeRect: vi.fn(),
-    measureText: () => ({ width: 200 }),
-    fillText: vi.fn(),
-    fillStyle: '',
-  };
-  vi.stubGlobal('document', {
-    createElement: () => ({ getContext: () => context }),
-  });
+it('szyldy stacji i napisy układu stoją w miejscu z danych, mają grubość i zwalniają zasoby', () => {
   const layout = loadHubLayout(hideoutData);
   const station = layout.stations.find(({ sign }) => sign)!;
   const text = layout.neonTexts![0]!;
-  const decor = new HubDecor([], [station], [], tuning.hub, [text]);
-  expect(context.fillText.mock.calls.map(([value]) => value)).toEqual([
-    station.label,
-    text.text,
-  ]);
-  expect(context.fillStyle).toBe(text.color);
-  const mesh = decor.root.getObjectByName(`neonText:${text.text}`) as Mesh<
-    PlaneGeometry,
-    MeshBasicMaterial
-  >;
-  expect(mesh).toBeInstanceOf(Mesh);
-  expect(mesh.position.toArray()).toEqual([
-    text.position.x,
-    text.position.y,
-    text.position.z,
-  ]);
-  expect(mesh.rotation.y).toBe(text.yaw);
-  expect(mesh.geometry.parameters).toMatchObject({
-    width: text.size.w,
-    height: text.size.h,
-  });
-  expect(mesh.material.blending).toBe(AdditiveBlending);
-  expect(mesh.material.userData.bloom).toBe(true);
-  expect(mesh.material.depthTest).toBe(true);
-  expect(mesh.material.depthWrite).toBe(false);
-  expect(mesh.material.map).not.toBeNull();
-  const disposeGeometry = vi.spyOn(mesh.geometry, 'dispose');
-  const disposeMaterial = vi.spyOn(mesh.material, 'dispose');
-  const disposeTexture = vi.spyOn(mesh.material.map!, 'dispose');
-  decor.dispose();
-  expect(disposeGeometry).toHaveBeenCalledOnce();
-  expect(disposeMaterial).toHaveBeenCalledOnce();
-  expect(disposeTexture).toHaveBeenCalledOnce();
-  expect(decor.root.children).toHaveLength(0);
+  for (const [stations, texts, at] of [
+    [[station], [], station.sign!],
+    [[], [text], text],
+  ] as const) {
+    const decor = new HubDecor([], stations, [], tuning.hub, texts);
+    const meshes = decor.root.children as Mesh<
+      BufferGeometry,
+      MeshBasicMaterial
+    >[];
+    const solid = meshes.find(({ name }) => name.endsWith(':solid'))!;
+    const box = new Box3().setFromObject(solid);
+    const center = box.getCenter(new Vector3());
+    const size = box.getSize(new Vector3());
+    expect(Math.abs(center.x - at.position.x)).toBeLessThan(0.15);
+    expect(Math.abs(center.y - at.position.y)).toBeLessThan(0.3);
+    expect(Math.abs(center.z - at.position.z)).toBeLessThan(0.15);
+    expect(size.x).toBeGreaterThan(at.size.w * 0.95);
+    // Prawdziwa bryła, nie naklejka na ścianie.
+    expect(size.z).toBeGreaterThan(0.04);
+    const glow = meshes.find(({ name }) => name.endsWith(':glow'))!;
+    expect(glow.material.userData.bloom).toBe(true);
+    expect(glow.material.depthWrite).toBe(true);
+    const halo = meshes.find(({ name }) => name.endsWith(':halo'))!;
+    expect(halo.material.blending).toBe(AdditiveBlending);
+    expect(halo.material.depthWrite).toBe(false);
+    const spies = meshes.flatMap((mesh) => [
+      vi.spyOn(mesh.geometry, 'dispose'),
+      vi.spyOn(mesh.material, 'dispose'),
+    ]);
+    decor.dispose();
+    for (const spy of spies) expect(spy).toHaveBeenCalledOnce();
+    expect(decor.root.children).toHaveLength(0);
+  }
 });
 
 it('okładziny kryjówki są jednostronne i zwrócone od ściany do wnętrza', () => {
@@ -109,10 +105,9 @@ it('neonTexts walidują flicker i HubDecor zmienia jasność napisu jak dla stac
     }),
   ).toThrow();
   const decor = new HubDecor([], [], [], tuning.hub, [neon]);
-  const mesh = decor.root.getObjectByName(`neonText:${neon.text}`) as Mesh<
-    PlaneGeometry,
-    MeshBasicMaterial
-  >;
+  const mesh = decor.root.getObjectByName(
+    `neonText:${neon.text}#0:halo`,
+  ) as Mesh<PlaneGeometry, MeshBasicMaterial>;
   decor.update(0);
   const initial = mesh.material.color.r;
   const values: number[] = [];

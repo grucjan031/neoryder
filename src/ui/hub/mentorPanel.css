@@ -3,6 +3,9 @@
   overflow: hidden;
 }
 .mentor {
+  /* Gęsty układ na jeden ekran: mniejszy krój drobnych podpisów niż w reszcie okienek. */
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
   display: grid;
   grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
   gap: var(--sp-5);
@@ -45,10 +48,10 @@
   padding: var(--sp-2);
   overflow: hidden;
   color: var(--c-text);
-  font: 600 var(--fs-12) / 1.15 var(--font-display);
+  font: 600 0.75rem / 1.15 var(--font-display);
   text-align: left;
   background: var(--c-panel-solid);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   cursor: pointer;
   transition:
     border-color var(--t-fast) var(--ease),
@@ -202,7 +205,7 @@
   font: 500 var(--fs-14) / 1.2 var(--font-display);
   text-align: left;
   background: var(--c-panel-raise);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   cursor: pointer;
 }
 .mentor__slot:hover:not([aria-disabled='true']) {
@@ -254,7 +257,7 @@
   min-width: 0;
   padding: var(--sp-3) var(--sp-4) var(--sp-3);
   background: var(--c-panel);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   border-top: 3px solid var(--c-line-strong);
 }
 .mentor__level[data-step='owned'],
@@ -304,7 +307,7 @@
   gap: 0.15rem;
   padding-top: var(--sp-2);
   font-size: var(--fs-14);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .mentor__fact {
   display: flex;

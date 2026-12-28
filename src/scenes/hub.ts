@@ -2977,6 +2977,7 @@ export class HubScene implements Scene {
     this.markers?.update(
       frameDt ?? 1 / 60,
       this.ctx.camera?.position ?? this.player.getState().position,
+      this.guideTarget ?? null,
     );
     const camera = this.ctx.camera;
     this.ambience?.render(alpha);

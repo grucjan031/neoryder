@@ -14803,7 +14803,9 @@
       "position": { "x": -8.2, "y": 3.62, "z": -10.45 },
       "size": { "w": 3.6, "h": 0.6 },
       "yaw": 0,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "tube",
+      "icon": "glass"
     },
     {
       "text": "KAMIENNA",
@@ -14811,14 +14813,18 @@
       "size": { "w": 7, "h": 1.4 },
       "yaw": -1.5708,
       "color": "#ffae1a",
-      "flicker": { "pattern": "fail", "strength": 0.6, "periodS": 23 }
+      "flicker": { "pattern": "fail", "strength": 0.6, "periodS": 23 },
+      "style": "letters",
+      "icon": "tram"
     },
     {
       "text": "OSTATNI KURS",
       "position": { "x": 3.82, "y": 2.62, "z": -18.9 },
       "size": { "w": 3, "h": 0.45 },
       "yaw": -1.5708,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "tube",
+      "icon": "glass"
     },
     {
       "text": "NA ANTENIE",
@@ -14826,126 +14832,154 @@
       "size": { "w": 1.9, "h": 0.35 },
       "yaw": 0,
       "color": "#ffae1a",
-      "flicker": { "pattern": "pulse", "strength": 0.2, "periodS": 4 }
+      "flicker": { "pattern": "pulse", "strength": 0.2, "periodS": 4 },
+      "style": "lightbox",
+      "icon": "mic"
     },
     {
       "text": "NIT W RURZE",
       "position": { "x": -1.125, "y": 1.8, "z": 15.2 },
       "size": { "w": 0.62, "h": 0.13 },
       "yaw": 1.5708,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "enamel"
     },
     {
       "text": "WRÓĆCIE DO NAS",
       "position": { "x": -21, "y": 3.05, "z": 18.96 },
       "size": { "w": 2.4, "h": 0.36 },
       "yaw": 3.1416,
-      "color": "#fff1d6"
+      "color": "#fff1d6",
+      "style": "paint"
     },
     {
       "text": "LECZNICA",
       "position": { "x": -5.5, "y": 3.08, "z": 12.96 },
       "size": { "w": 1.9, "h": 0.34 },
       "yaw": 3.1416,
-      "color": "#6dff4a"
+      "color": "#6dff4a",
+      "style": "lightbox",
+      "icon": "cross"
     },
     {
       "text": "MAGAZYN",
       "position": { "x": -26.55, "y": 2.4, "z": -12.94 },
       "size": { "w": 1.7, "h": 0.31 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "stencil",
+      "icon": "crate"
     },
     {
       "text": "ŻYWNOŚĆ",
       "position": { "x": -18.7, "y": 3.36, "z": -14.06 },
       "size": { "w": 1.6, "h": 0.3 },
       "yaw": 3.1416,
-      "color": "#6dff4a"
+      "color": "#6dff4a",
+      "style": "enamel",
+      "icon": "can"
     },
     {
       "text": "CZĘŚCI",
       "position": { "x": -20, "y": 2.72, "z": -18.27 },
       "size": { "w": 1.4, "h": 0.3 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel",
+      "icon": "nut"
     },
     {
       "text": "WODA",
       "position": { "x": -15.05, "y": 2.35, "z": -17.6 },
       "size": { "w": 1.1, "h": 0.32 },
       "yaw": -1.5708,
-      "color": "#3d7bff"
+      "color": "#3d7bff",
+      "style": "enamel",
+      "icon": "drop"
     },
     {
       "text": "1",
       "position": { "x": -22.6, "y": 2.75, "z": -23.54 },
       "size": { "w": 0.3, "h": 0.36 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel"
     },
     {
       "text": "2",
       "position": { "x": -21.15, "y": 2.75, "z": -23.54 },
       "size": { "w": 0.3, "h": 0.36 },
       "yaw": 0,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "enamel"
     },
     {
       "text": "3",
       "position": { "x": -19.7, "y": 2.75, "z": -23.54 },
       "size": { "w": 0.3, "h": 0.36 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel"
     },
     {
       "text": "4",
       "position": { "x": -18.25, "y": 2.75, "z": -23.54 },
       "size": { "w": 0.3, "h": 0.36 },
       "yaw": 0,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "enamel"
     },
     {
       "text": "5",
       "position": { "x": -16.8, "y": 2.75, "z": -23.54 },
       "size": { "w": 0.3, "h": 0.36 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel"
     },
     {
       "text": "SYPIALNIA",
       "position": { "x": 18.2, "y": 2.95, "z": -12.95 },
       "size": { "w": 2.1, "h": 0.38 },
       "yaw": 0,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "tube",
+      "icon": "bed"
     },
     {
       "text": "STROICIEL",
       "position": { "x": -23.97, "y": 2.86, "z": 15.6 },
       "size": { "w": 1.5, "h": 0.3 },
       "yaw": 1.5708,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "tube",
+      "icon": "fork"
     },
     {
       "text": "← STROICIEL",
       "position": { "x": -23.72, "y": 2.12, "z": 12.97 },
       "size": { "w": 1.15, "h": 0.22 },
       "yaw": 3.1416,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "enamel"
     },
     {
       "text": "POCZTA",
       "position": { "x": -27.98, "y": 2.75, "z": 7.3 },
       "size": { "w": 1.5, "h": 0.42 },
       "yaw": 1.5708,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel",
+      "icon": "letter"
     },
     {
       "text": "KRONIKA",
       "position": { "x": 7.65, "y": 7.8, "z": -2.65 },
       "size": { "w": 1.3, "h": 0.34 },
       "yaw": -1.5708,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel",
+      "icon": "book"
     },
     {
       "text": "HUTY PRZEKREŚLONE",
@@ -14954,7 +14988,8 @@
       "yaw": 0,
       "color": "#fff1d6",
       "after": "m06-odlewnia",
-      "cross": true
+      "cross": true,
+      "style": "paint"
     },
     {
       "text": "OBŁAWY · MAGAZYN 9",
@@ -14963,7 +14998,8 @@
       "yaw": 0,
       "color": "#ffae1a",
       "after": "m02-punkt-kontrolny",
-      "until": "m06-odlewnia"
+      "until": "m06-odlewnia",
+      "style": "led"
     },
     {
       "text": "ŚLUZA → TRZY SKRZYDŁA",
@@ -14972,7 +15008,8 @@
       "yaw": 0,
       "color": "#6dff4a",
       "after": "m12-sluza",
-      "until": "m13-kamerton"
+      "until": "m13-kamerton",
+      "style": "led"
     },
     {
       "text": "ANTRESOLA · CISZEJ",
@@ -14981,7 +15018,8 @@
       "yaw": 0,
       "color": "#fff1d6",
       "after": "m13-kamerton",
-      "until": "m15-kamienna"
+      "until": "m15-kamienna",
+      "style": "led"
     },
     {
       "text": "TABLICA PUSTA",
@@ -14989,7 +15027,8 @@
       "size": { "w": 2.2, "h": 0.32 },
       "yaw": 0,
       "color": "#fff1d6",
-      "after": "m20-cisza"
+      "after": "m20-cisza",
+      "style": "led"
     },
     {
       "text": "Kampania ukończona — tryb wolny wkrótce",
@@ -14997,7 +15036,8 @@
       "size": { "w": 2.4, "h": 0.32 },
       "yaw": 0,
       "color": "#fff1d6",
-      "after": "m20-cisza"
+      "after": "m20-cisza",
+      "style": "led"
     },
     {
       "text": "KARTA WIRSKIEJ · DOSTĘP",
@@ -15006,7 +15046,8 @@
       "yaw": 3.141592653589793,
       "color": "#6dff4a",
       "after": "m05-adiutant",
-      "until": "m06-odlewnia"
+      "until": "m06-odlewnia",
+      "style": "led"
     },
     {
       "text": "K-0 · KOPIA LOKALNA",
@@ -15015,7 +15056,8 @@
       "yaw": 3.141592653589793,
       "color": "#fff1d6",
       "after": "m10-archiwum",
-      "until": "m11-nadajnik"
+      "until": "m11-nadajnik",
+      "style": "led"
     },
     {
       "text": "ORBIS · STOPKLATKA",
@@ -15024,7 +15066,8 @@
       "yaw": 3.141592653589793,
       "color": "#ffae1a",
       "after": "m11-nadajnik",
-      "until": "m16-sala-monitorow"
+      "until": "m16-sala-monitorow",
+      "style": "led"
     },
     {
       "text": "CHÓR: 3 DNI",
@@ -15033,7 +15076,8 @@
       "yaw": 3.141592653589793,
       "color": "#ffae1a",
       "after": "m16-sala-monitorow",
-      "until": "m17-przerwa-w-dostawie"
+      "until": "m17-przerwa-w-dostawie",
+      "style": "led"
     },
     {
       "text": "BULWAR — ZACIEMNIENIE",
@@ -15041,7 +15085,8 @@
       "size": { "w": 2.5, "h": 0.32 },
       "yaw": 3.141592653589793,
       "color": "#6dff4a",
-      "after": "m17-przerwa-w-dostawie"
+      "after": "m17-przerwa-w-dostawie",
+      "style": "led"
     },
     {
       "text": "K-112",
@@ -15050,7 +15095,8 @@
       "yaw": 3.141592653589793,
       "color": "#8a5cff",
       "after": "m04-ladunek-klasy-k",
-      "until": "m08-kwarantanna"
+      "until": "m08-kwarantanna",
+      "style": "enamel"
     },
     {
       "text": "UMOWA TYMONA",
@@ -15059,7 +15105,8 @@
       "yaw": 0,
       "color": "#fff1d6",
       "after": "m07-nocny-dyzur",
-      "until": "m09-brat"
+      "until": "m09-brat",
+      "style": "enamel"
     },
     {
       "text": "MAGAZYN · KLUCZ U SZRONA",
@@ -15068,7 +15115,8 @@
       "yaw": 0,
       "color": "#ffae1a",
       "after": "m09-brat",
-      "until": "m15-kamienna"
+      "until": "m15-kamienna",
+      "style": "enamel"
     },
     {
       "text": "DYŻURKA · DO ŚWITU",
@@ -15077,112 +15125,146 @@
       "yaw": 3.141592653589793,
       "color": "#ffae1a",
       "after": "m14-palacz",
-      "until": "m15-kamienna"
+      "until": "m15-kamienna",
+      "style": "enamel"
     },
     {
       "text": "ŚLUZA I PERONY ↑",
       "position": { "x": -34.32, "y": -1.74, "z": 14.5 },
       "size": { "w": 2.6, "h": 0.46 },
       "yaw": -1.5708,
-      "color": "#6dff4a"
+      "color": "#6dff4a",
+      "style": "lightbox",
+      "icon": "exit"
     },
     {
       "text": "SZPITAL",
       "position": { "x": -34.32, "y": -1.54, "z": 34.4 },
       "size": { "w": 2.4, "h": 0.46 },
       "yaw": -1.5708,
-      "color": "#fff1d6"
+      "color": "#fff1d6",
+      "style": "lightbox",
+      "icon": "cross"
     },
     {
       "text": "DRUKARNIA",
       "position": { "x": -34.32, "y": -1.54, "z": 44.1 },
       "size": { "w": 2.8, "h": 0.46 },
       "yaw": -1.5708,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "lightbox",
+      "icon": "book"
     },
     {
       "text": "ZBROJOWNIA",
       "position": { "x": -34.32, "y": -1.54, "z": 56.5 },
       "size": { "w": 2.9, "h": 0.46 },
       "yaw": -1.5708,
-      "color": "#3d7bff"
+      "color": "#3d7bff",
+      "style": "stencil",
+      "icon": "shield"
     },
     {
       "text": "KAMIENNA DOLNA",
       "position": { "x": -47.2, "y": 5.35, "z": 9.86 },
       "size": { "w": 5.4, "h": 0.72 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "letters",
+      "icon": "tram"
     },
     {
       "text": "KAMIENNA DOLNA",
       "position": { "x": -47.2, "y": 3.75, "z": 6.96 },
-      "size": { "w": 3.2, "h": 0.42 },
+      "size": { "w": 3.6, "h": 0.6 },
       "yaw": 3.1416,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "lightbox",
+      "icon": "tram",
+      "hangM": 0.16
     },
     {
       "text": "KUŹNIA ↑",
       "position": { "x": -47.2, "y": -0.16, "z": 13.86 },
       "size": { "w": 1.9, "h": 0.34 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel",
+      "icon": "gear"
     },
     {
       "text": "KUCHNIA",
       "position": { "x": -55, "y": -0.95, "z": 13.56 },
       "size": { "w": 2.2, "h": 0.46 },
       "yaw": 0,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "lightbox",
+      "icon": "pot",
+      "hangM": 0.12
     },
     {
       "text": "PRALNIA",
       "position": { "x": -39.2, "y": -0.95, "z": 13.56 },
       "size": { "w": 2, "h": 0.42 },
       "yaw": 0,
-      "color": "#8a5cff"
+      "color": "#8a5cff",
+      "style": "lightbox",
+      "icon": "shirt",
+      "hangM": 0.14
     },
     {
       "text": "SZTAB",
       "position": { "x": -53.2, "y": -1.75, "z": 52.9 },
       "size": { "w": 1.8, "h": 0.5 },
       "yaw": 3.1416,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "channel",
+      "icon": "star"
     },
     {
       "text": "NA ANTENIE",
       "position": { "x": -27.4, "y": -1.65, "z": 48.94 },
       "size": { "w": 2.2, "h": 0.4 },
       "yaw": 3.1416,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "lightbox",
+      "icon": "mic"
     },
     {
       "text": "KAMIENNA DOLNA",
       "position": { "x": -30.1, "y": 2.98, "z": 4.96 },
       "size": { "w": 2.3, "h": 0.34 },
       "yaw": 3.1416,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel",
+      "icon": "tram"
     },
     {
       "text": "ODDAJ CZYSTĄ",
       "position": { "x": -30, "y": -2.05, "z": 51.06 },
       "size": { "w": 2.6, "h": 0.4 },
       "yaw": 0,
-      "color": "#3d7bff"
+      "color": "#3d7bff",
+      "style": "paint",
+      "icon": "shirt"
     },
     {
       "text": "WYJŚCIE NA AKCJE",
       "position": { "x": -36.475, "y": -1.08, "z": 63.7 },
       "size": { "w": 3.4, "h": 0.36 },
       "yaw": 3.1416,
-      "color": "#6dff4a"
+      "color": "#6dff4a",
+      "style": "lightbox",
+      "icon": "exit"
     },
     {
       "text": "SALA OPERACYJNA",
       "position": { "x": -21.1, "y": -2, "z": 34.5 },
       "size": { "w": 2.5, "h": 0.28 },
       "yaw": -1.5708,
-      "color": "#ffae1a"
+      "color": "#ffae1a",
+      "style": "enamel",
+      "icon": "cross"
     }
   ],
   "ambientFx": [
@@ -17818,10 +17900,13 @@
       "radius": 1.1,
       "label": "WARSZTAT",
       "sign": {
-        "position": { "x": -43.2, "y": 3.75, "z": -6.96 },
-        "size": { "w": 2.2, "h": 0.42 },
+        "position": { "x": -43.2, "y": 3.74, "z": -6.96 },
+        "size": { "w": 3, "h": 0.66 },
         "yaw": 0,
-        "color": "#ffae1a"
+        "color": "#ffae1a",
+        "style": "channel",
+        "icon": "gear",
+        "hangM": 0.14
       }
     },
     {
@@ -17834,10 +17919,13 @@
       "radius": 1.1,
       "label": "EKWIPUNEK",
       "sign": {
-        "position": { "x": -37.4, "y": 3.75, "z": -6.96 },
-        "size": { "w": 2.4, "h": 0.42 },
+        "position": { "x": -37.4, "y": 3.7, "z": -6.96 },
+        "size": { "w": 2.9, "h": 0.62 },
         "yaw": 0,
-        "color": "#fff1d6"
+        "color": "#fff1d6",
+        "style": "stencil",
+        "icon": "pack",
+        "hangM": 0.2
       }
     },
     {
@@ -17850,10 +17938,13 @@
       "radius": 1.1,
       "label": "ROZBUDOWA",
       "sign": {
-        "position": { "x": -43.2, "y": 3.75, "z": 6.96 },
-        "size": { "w": 2.4, "h": 0.42 },
+        "position": { "x": -43.2, "y": 3.74, "z": 6.96 },
+        "size": { "w": 3, "h": 0.66 },
         "yaw": 3.141592653589793,
-        "color": "#3d7bff"
+        "color": "#3d7bff",
+        "style": "blueprint",
+        "icon": "crane",
+        "hangM": 0.14
       }
     },
     {
@@ -17866,10 +17957,12 @@
       "radius": 1.1,
       "label": "TALENTY",
       "sign": {
-        "position": { "x": -37.2, "y": 3.75, "z": 6.96 },
-        "size": { "w": 2.2, "h": 0.42 },
+        "position": { "x": -40.5, "y": 5, "z": 6.96 },
+        "size": { "w": 2.8, "h": 0.7 },
         "yaw": 3.141592653589793,
-        "color": "#8a5cff"
+        "color": "#8a5cff",
+        "style": "tube",
+        "icon": "tree"
       }
     },
     {
@@ -17883,9 +17976,11 @@
       "label": "TROFEA",
       "sign": {
         "position": { "x": -31, "y": 3, "z": -4.97 },
-        "size": { "w": 2, "h": 0.38 },
+        "size": { "w": 2.5, "h": 0.64 },
         "yaw": 0,
-        "color": "#fff1d6"
+        "color": "#fff1d6",
+        "style": "marquee",
+        "icon": "cup"
       }
     },
     {
@@ -17898,10 +17993,12 @@
       "radius": 1.3,
       "label": "MISJE",
       "sign": {
-        "position": { "x": -23.8, "y": 4.65, "z": -12.95 },
-        "size": { "w": 2.4, "h": 0.5 },
+        "position": { "x": -23.8, "y": 4.8, "z": -12.95 },
+        "size": { "w": 2.5, "h": 0.7 },
         "yaw": 0,
-        "color": "#ffae1a"
+        "color": "#ffae1a",
+        "style": "lightbox",
+        "icon": "pin"
       }
     },
     {
@@ -17915,9 +18012,11 @@
       "label": "POLIGON",
       "sign": {
         "position": { "x": 27.98, "y": 3, "z": -9.6 },
-        "size": { "w": 2.6, "h": 0.6 },
+        "size": { "w": 3, "h": 0.7 },
         "yaw": -1.5707963267948966,
-        "color": "#3d7bff"
+        "color": "#3d7bff",
+        "style": "letters",
+        "icon": "target"
       }
     },
     {
@@ -17930,10 +18029,12 @@
       "radius": 1.1,
       "label": "REZONANS",
       "sign": {
-        "position": { "x": -28.4, "y": 2.62, "z": 20.77 },
-        "size": { "w": 1.9, "h": 0.36 },
+        "position": { "x": -28.4, "y": 2.66, "z": 20.77 },
+        "size": { "w": 2.4, "h": 0.52 },
         "yaw": 3.1416,
-        "color": "#8a5cff"
+        "color": "#8a5cff",
+        "style": "tube",
+        "icon": "fork"
       }
     }
   ],

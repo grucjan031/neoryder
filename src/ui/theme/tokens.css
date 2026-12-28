@@ -19,13 +19,26 @@
   font-size: calc(clamp(13px, 1.48vh, 24px) * var(--ui-scale));
 
   /* Kolory: powierzchnie */
-  --c-bg: #05070b;
-  --c-panel: rgb(11 15 22 / 88%);
-  --c-panel-solid: #0b0f16;
-  --c-panel-raise: rgb(24 31 43 / 92%);
-  --c-panel-hover: rgb(36 44 58 / 94%);
-  --c-line: rgb(150 164 186 / 24%);
-  --c-line-strong: rgb(170 184 206 / 46%);
+  --c-bg: #070a14;
+  --c-panel: rgb(16 22 38 / 95%);
+  --c-panel-solid: #101626;
+  --c-panel-raise: #1b2438;
+  --c-panel-hover: #2a3550;
+  --c-line: rgb(160 176 210 / 20%);
+  --c-line-strong: rgb(176 190 220 / 42%);
+
+  /* Kreska tuszu i cieniowanie dwoma tonami: wspólne z HUD i szyldami */
+  --ink: #04060a;
+  --outline: 0.14rem solid var(--ink);
+  --tone: linear-gradient(118deg, rgb(255 255 255 / 5%) 0 42%, transparent 42%);
+  --tone-button: linear-gradient(rgb(255 255 255 / 9%) 0 22%, transparent 22%);
+  --tone-primary: linear-gradient(
+    rgb(255 255 255 / 38%) 0 20%,
+    transparent 20%
+  );
+  --dots: radial-gradient(rgb(150 170 225 / 8%) 24%, transparent 26%) 0 0 /
+    0.55rem 0.55rem;
+  --slant: -10deg;
   --c-scrim: rgb(3 5 9 / 74%);
 
   /* Kolory: tekst (kontrast ≥ 4.5:1 na --c-panel-solid) */
@@ -63,15 +76,15 @@
   /* Typografia */
   --font-display: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
   --font-body: Inter, 'Segoe UI', system-ui, sans-serif;
-  --fs-12: 0.75rem;
-  --fs-14: 0.875rem;
+  --fs-12: 0.8125rem;
+  --fs-14: 0.9375rem;
   --fs-16: 1rem;
   --fs-20: 1.25rem;
   --fs-26: 1.625rem;
   --fs-34: 2.125rem;
   --fs-48: 3rem;
   --fs-64: 4rem;
-  --track-display: 0.14em;
+  --track-display: 0;
 
   /* Odstępy */
   --sp-1: 0.25rem;
@@ -82,7 +95,7 @@
   --sp-6: 2rem;
   --sp-7: 3rem;
   --sp-8: 4rem;
-  --cut: 0.5rem;
+  --cut: 0.7rem;
   --hit: 2.75rem;
 
   /* Ruch */

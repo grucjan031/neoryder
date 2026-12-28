@@ -48,12 +48,12 @@ it('pokazuje bieżący rozkaz i kontekst klawisza w osobnych liniach HUD-u druż
     const current = document.querySelector('.squad-hud__order-current');
     const hint = document.querySelector('.squad-hud__order-hint');
     const key = hint?.querySelector('kbd');
-    expect(current?.textContent).toBe('Drużyna // skupiony ogień');
+    expect(current?.textContent).toBe('Drużyna: skupiony ogień');
     expect(hint?.textContent).toBe('T Skup ogień');
     expect(key?.textContent).toBe('T');
 
     hud.update([ally], 'move', 'follow', null);
-    expect(current?.textContent).toBe('Drużyna // na pozycję');
+    expect(current?.textContent).toBe('Drużyna: na pozycję');
     expect(hint?.textContent).toBe('T Za mną');
     expect(hint?.querySelector('kbd')).toBe(key);
   } finally {
@@ -236,8 +236,10 @@ describe('Hud', () => {
     const meter = query('.hud__meter--stamina');
     const value = query('.hud__meter--stamina .hud__value');
     const energy = query('.hud__meter--energy');
-    expect(energy.nextElementSibling?.textContent).toBe('MOB // WYTRZYMAŁOŚĆ');
-    expect(energy.nextElementSibling?.nextElementSibling).toBe(meter);
+    expect(energy.nextElementSibling).toBe(meter);
+    expect(
+      meter.querySelector('[role=progressbar]')?.getAttribute('aria-label'),
+    ).toBe('Wytrzymałość');
     bus.emit('stamina_changed', { id: 2, current: 40, max: 100 });
     expect(value.textContent).toBe('—');
     bus.emit('stamina_changed', { id: 1, current: 100, max: 100 });
@@ -291,25 +293,31 @@ describe('Hud', () => {
     ).toBe('0.00');
   });
 
-  it('stan krytyczny obejmuje 30% HP, zmienia mikrotekst i znika po leczeniu lub śmierci', () => {
+  it('stan krytyczny obejmuje 30% HP, pokazuje tabliczkę i znika po leczeniu lub śmierci', () => {
     const low = query('.hud__lowhp');
-    const micro = query('.hud__vital-micro');
+    const sign = query('.hud__critical');
+    const meter = query('.hud__meter--health');
     expect(low.hidden).toBe(true);
-    expect(micro.textContent).toBe('VIT // SYNC 100%');
+    expect(sign.hidden).toBe(true);
+    expect(meter.hasAttribute('data-low')).toBe(false);
     bus.emit('health_changed', { id: 1, current: 31, max: 100 });
     expect(low.hidden).toBe(true);
     bus.emit('health_changed', { id: 1, current: 30, max: 100 });
     expect(low.hidden).toBe(false);
-    expect(micro.textContent).toBe('VIT // KRYTYCZNE');
+    expect(sign.hidden).toBe(false);
+    expect(sign.textContent).toBe('Zdrowie krytyczne');
+    expect(meter.hasAttribute('data-low')).toBe(true);
     bus.emit('health_changed', { id: 1, current: 29, max: 100 });
     expect(low.hidden).toBe(false);
     bus.emit('health_changed', { id: 1, current: 60, max: 100 });
     expect(low.hidden).toBe(true);
-    expect(micro.textContent).toBe('VIT // SYNC 100%');
+    expect(sign.hidden).toBe(true);
+    expect(meter.hasAttribute('data-low')).toBe(false);
     bus.emit('health_changed', { id: 1, current: 10, max: 100 });
     bus.emit('health_changed', { id: 1, current: 0, max: 100 });
     expect(low.hidden).toBe(true);
-    expect(micro.textContent).toBe('VIT // SYNC 100%');
+    expect(sign.hidden).toBe(true);
+    expect(meter.hasAttribute('data-low')).toBe(false);
   });
 
   it('ignoruje wszystkie zdarzenia dotyczące innej encji', () => {
