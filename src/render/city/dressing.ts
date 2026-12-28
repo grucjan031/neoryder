@@ -1,4 +1,3 @@
-import { Vector3 } from 'three';
 import type { Camera, Object3D } from 'three';
 import { tuning } from '../../core/tuning';
 import { getQuality } from '../quality';
@@ -18,6 +17,8 @@ import type { Theme } from '../themeSchema';
 import { DecalRenderer } from './decals';
 import lantern from '../../data/render/lanternString.json';
 import {
+  AtmosphericCones,
+  buildAtmosphericConeDefs,
   LampCones,
   lampFixtures,
   lanternFixtures,
@@ -113,6 +114,7 @@ export class CityDressing {
   private readonly signs?: SignRenderer;
   private readonly lights?: CityLights;
   private readonly lamps: LampCones[] = [];
+  private readonly atmoCones?: AtmosphericCones;
   private readonly lanterns?: LampCones;
   private readonly decals?: DecalRenderer;
   private readonly ambient?: AmbientFx;
@@ -201,10 +203,12 @@ export class CityDressing {
       roots.push(this.signs.root);
     }
     const fixtures = lampFixtures(layout.decor);
+    const lampDefs = lampLightDefs(fixtures);
+    const reactorDefs = this.reactors.flatMap((reactor) => reactor.lightDefs);
     const lightDefs = [
       ...(layout.lights ?? []),
-      ...lampLightDefs(fixtures),
-      ...this.reactors.flatMap((reactor) => reactor.lightDefs),
+      ...lampDefs,
+      ...reactorDefs,
     ];
     const floors = lightSpotFloors(lightDefs, floorY, layout.blocks);
     if (lightDefs.length) {
@@ -212,19 +216,18 @@ export class CityDressing {
       roots.push(this.lights.root);
     }
     if (fixtures.length) this.lamps.push(new LampCones(fixtures));
-    const cones = new Map<string, typeof fixtures>();
-    lightDefs.forEach((light, index) => {
-      if (!light.cone || floors[index]! >= light.position.y) return;
-      const group = cones.get(light.color) ?? [];
-      group.push({
-        head: new Vector3().copy(light.position),
-        baseY: floors[index]!,
-      });
-      cones.set(light.color, group);
-    });
-    for (const [color, group] of cones)
-      this.lamps.push(new LampCones(group, color));
     for (const lamps of this.lamps) roots.push(lamps.root);
+    const coneDefs = buildAtmosphericConeDefs(
+      lightDefs,
+      floors,
+      layout.signs,
+      floorY,
+      lampDefs.length + reactorDefs.length,
+    );
+    if (coneDefs.length) {
+      this.atmoCones = new AtmosphericCones(coneDefs, `${seed}:cones`);
+      roots.push(this.atmoCones.root);
+    }
     const pendants = lanternFixtures(layout.decor);
     if (pendants.length) {
       this.lanterns = new LampCones(
@@ -289,12 +292,19 @@ export class CityDressing {
       const snowColor = urbanUniforms.snowColor.value.clone();
       this.baseSkyHorizon = r.skyHorizon;
       const flashColor = tuning.weather.skyFlashColor;
+      const rootScene = this.rootScene();
+      const previousRipples = rootScene?.userData.rainRippleAmount;
       this.restoreWeather = () => {
         Object.assign(tuning.render, previous);
         urbanUniforms.weatherGloss.value = gloss;
         urbanUniforms.snowCoverage.value = snowCoverage;
         urbanUniforms.snowColor.value.copy(snowColor);
         tuning.weather.skyFlashColor = flashColor;
+        if (rootScene) {
+          if (previousRipples === undefined)
+            delete rootScene.userData.rainRippleAmount;
+          else rootScene.userData.rainRippleAmount = previousRipples;
+        }
         this.audio?.setAmbience(null);
       };
     }
@@ -334,10 +344,22 @@ export class CityDressing {
     urbanUniforms.snowCoverage.value = profile.surface.snowCoverage;
     urbanUniforms.snowColor.value.set(profile.surface.snowColor);
     tuning.weather.skyFlashColor = profile.lightning.color;
+    const rootScene = this.rootScene();
+    if (rootScene) {
+      const p = profile.precipitation;
+      rootScene.userData.rainRippleAmount =
+        p.kind === 'rain' || p.kind === 'drizzle' ? p.density : 0;
+    }
     this.audio?.setAmbience(
       profile.ambience.map((a) => ({ ...a, position: { x: 0, y: 0, z: 0 } })),
     );
     return true;
+  }
+
+  private rootScene(): Object3D | null {
+    let node: Object3D | null = this.parent;
+    while (node?.parent) node = node.parent;
+    return node;
   }
 
   get active(): boolean {
@@ -345,6 +367,7 @@ export class CityDressing {
       this.signs ||
       this.lights ||
       this.lamps.length ||
+      this.atmoCones ||
       this.lanterns ||
       this.decals ||
       this.ambient ||
@@ -407,6 +430,7 @@ export class CityDressing {
     this.signs?.update(dt, frameDt, camera);
     this.lights?.update(dt, frameDt, camera);
     for (const lamps of this.lamps) lamps.update(dt, frameDt, camera);
+    this.atmoCones?.update(dt, frameDt, camera);
     this.lanterns?.update(dt, frameDt, camera);
     this.decals?.update(dt, frameDt, camera);
     this.ambient?.update(dt, frameDt, camera);
@@ -442,6 +466,7 @@ export class CityDressing {
     this.signs?.dispose();
     this.lights?.dispose();
     for (const lamps of this.lamps) lamps.dispose();
+    this.atmoCones?.dispose();
     this.lanterns?.dispose();
     this.decals?.dispose();
     this.ambient?.dispose();

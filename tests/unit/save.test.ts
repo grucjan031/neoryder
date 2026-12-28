@@ -742,6 +742,7 @@ describe('settings', () => {
       },
       autoReplay: true,
       autoResolution: true,
+      fxaa: false,
       mouseSensitivity: 1,
       fov: 90,
       masterVolume: 1,

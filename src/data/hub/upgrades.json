@@ -20,13 +20,13 @@
         },
         {
           "level": 2,
-          "cost": 280,
-          "income": 3
+          "cost": 180,
+          "income": 4
         },
         {
           "level": 6,
-          "cost": 720,
-          "income": 4
+          "cost": 420,
+          "income": 6
         }
       ]
     },
@@ -41,13 +41,13 @@
         },
         {
           "level": 3,
-          "cost": 240,
-          "income": 3
+          "cost": 160,
+          "income": 4
         },
         {
           "level": 7,
-          "cost": 640,
-          "income": 4
+          "cost": 380,
+          "income": 6
         }
       ]
     },
@@ -57,18 +57,18 @@
       "tiers": [
         {
           "level": 2,
-          "cost": 140,
-          "income": 2
-        },
-        {
-          "level": 4,
-          "cost": 400,
+          "cost": 120,
           "income": 3
         },
         {
+          "level": 4,
+          "cost": 260,
+          "income": 5
+        },
+        {
           "level": 8,
-          "cost": 880,
-          "income": 4
+          "cost": 520,
+          "income": 7
         }
       ]
     },
@@ -78,18 +78,18 @@
       "tiers": [
         {
           "level": 3,
-          "cost": 220,
-          "income": 3
+          "cost": 160,
+          "income": 4
         },
         {
           "level": 5,
-          "cost": 480,
-          "income": 3
+          "cost": 300,
+          "income": 5
         },
         {
           "level": 8,
-          "cost": 920,
-          "income": 4
+          "cost": 560,
+          "income": 7
         }
       ]
     },
@@ -99,18 +99,18 @@
       "tiers": [
         {
           "level": 4,
-          "cost": 280,
-          "income": 3
+          "cost": 200,
+          "income": 4
         },
         {
           "level": 6,
-          "cost": 560,
-          "income": 3
+          "cost": 360,
+          "income": 6
         },
         {
           "level": 9,
-          "cost": 1080,
-          "income": 5
+          "cost": 640,
+          "income": 8
         }
       ]
     },
@@ -120,18 +120,18 @@
       "tiers": [
         {
           "level": 5,
-          "cost": 360,
-          "income": 3
+          "cost": 240,
+          "income": 5
         },
         {
           "level": 7,
-          "cost": 680,
-          "income": 4
+          "cost": 420,
+          "income": 6
         },
         {
           "level": 9,
-          "cost": 1200,
-          "income": 5
+          "cost": 720,
+          "income": 9
         }
       ]
     }

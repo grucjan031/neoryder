@@ -32,7 +32,10 @@ import {
   aoStrength,
 } from './ambientOcclusion';
 import { BloomPass } from './bloom';
+import { getBladeGlowState } from './bladeGlowState';
+import { colorGradingGlsl } from './colorGrading';
 import { FrameScene } from './frameScene';
+import { FxaaPass } from './fxaa';
 import { getQuality, getResolutionScale } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
 import { surfaceTexture, texturesSettled } from './surfaceTextures';
@@ -279,6 +282,9 @@ const fragmentShader = /* glsl */ `
   uniform float fogStrength;
   uniform float skyFlash;
   uniform vec3 skyFlashColor;
+  uniform float skyFlashFogScale;
+  uniform float skyFlashFogNearM;
+  uniform float skyFlashFogFarM;
   uniform float fogNear;
   uniform float fogFar;
   uniform vec3 fogColor;
@@ -295,6 +301,27 @@ const fragmentShader = /* glsl */ `
   uniform float floorTolerance;
   uniform sampler2D puddleMap;
   uniform float puddleReady;
+  uniform float puddleEdgeLow;
+  uniform float puddleEdgeHigh;
+  uniform float puddleDryReflect;
+  uniform float puddleReflectBoost;
+  uniform float puddleDarken;
+  uniform float puddleRippleDistortion;
+  uniform float puddleRippleHighlight;
+  uniform float puddleRippleScale;
+  uniform float puddleRippleSpeed;
+  uniform float rainRippleAmount;
+  uniform float inkEdgeSoftness;
+  uniform float inkDilationSoftPx;
+  uniform float normalRibSuppress;
+  uniform float normalRibThreshold;
+  uniform vec3 enemyInkColor;
+  uniform vec3 enemyInkDarkBgColor;
+  uniform float enemyInkStrength;
+  uniform vec3 bladeLightPos;
+  uniform vec3 bladeLightColor;
+  uniform float bladeLightStrength;
+  uniform float bladeLightRange;
   uniform float renderTime;
   uniform float aspect;
   uniform float vignetteStrength;
@@ -315,6 +342,7 @@ const fragmentShader = /* glsl */ `
   uniform float paintStrength;
   varying vec2 vUv;
   ${aoCompositeShader}
+  ${colorGradingGlsl}
 
   vec3 normalAt(vec2 uv) {
     return textureLod(normalMap, uv, 0.0).xyz * 2.0 - 1.0;
@@ -325,6 +353,12 @@ const fragmentShader = /* glsl */ `
   vec2 inkSample(vec2 uv, float distancePx) {
     vec4 sampleEdge = textureLod(edgeMap, uv, 0.0);
     vec2 radius = inkRadiusAt(abs(sampleEdge.a)) * vec2(1.0, inkNormalScale);
+    if (inkDilationSoftPx > 0.0) {
+      float s = inkDilationSoftPx;
+      vec2 enabled = smoothstep(vec2(inkDilationMinPx - s * 0.5), vec2(inkDilationMinPx + s * 0.5), radius);
+      vec2 reach = smoothstep(vec2(distancePx - s), vec2(distancePx + s), radius + 1e-3);
+      return sampleEdge.rg * enabled * reach;
+    }
     return sampleEdge.rg * step(vec2(inkDilationMinPx), radius) * step(vec2(distancePx), radius + 1e-3);
   }
 
@@ -378,6 +412,40 @@ const fragmentShader = /* glsl */ `
     p *= 17.0;
     return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
   }
+  vec2 hash22(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+  }
+  /** Dwie obrócone warstwy kręgów od kropel deszczu w kałuży: xy = odkształcenie UV, z = błysk grzbietu. */
+  vec3 rainRipplesLayer(vec2 p, float t) {
+    vec2 cell = floor(p);
+    vec2 local = fract(p) - 0.5;
+    vec2 h = hash22(cell);
+    float age = fract(t + h.x);
+    vec2 center = (h - 0.5) * 0.54;
+    vec2 delta = local - center;
+    float dist = length(delta);
+    float radius = age * 0.44;
+    float d = dist - radius;
+    float env = exp(-d * d * 210.0) * (1.0 - age) * smoothstep(0.0, 0.07, age);
+    vec2 dir = dist > 1e-4 ? delta / dist : vec2(0.0);
+    float wave = sin(d * 46.0) * env;
+    float crest = max(0.0, cos(d * 46.0)) * env;
+    return vec3(dir * wave, crest);
+  }
+  vec3 rainRipples(vec2 xz, float t) {
+    vec2 p1 = xz * puddleRippleScale;
+    vec2 p2 = mat2(0.8, -0.6, 0.6, 0.8) * (xz * puddleRippleScale * 1.57 + vec2(3.7, 1.9));
+    return rainRipplesLayer(p1, t) * 0.65 + rainRipplesLayer(p2, t * 1.19 + 0.37) * 0.55;
+  }
+  /** Wykrywa zarezerwowaną czerwień wrogów (ADR 0006); odrzuca bursztyn i ciepłe powierzchnie (g >> b). */
+  float enemyRedMask(vec3 c) {
+    float hiGB = max(c.g, c.b);
+    float redness = 1.0 - hiGB / max(c.r, 1e-4);
+    float notAmber = smoothstep(0.18, 0.55, c.b / max(c.g, 1e-4));
+    return smoothstep(0.03, 0.1, c.r) * smoothstep(0.86, 0.94, redness) * notAmber;
+  }
   float valueNoise(vec3 p) {
     vec3 i = floor(p);
     vec3 f = fract(p);
@@ -407,6 +475,10 @@ const fragmentShader = /* glsl */ `
       float dy = 0.0;
       vec3 nx = vec3(0.0);
       vec3 ny = vec3(0.0);
+      vec3 nL = vec3(0.0);
+      vec3 nR = vec3(0.0);
+      vec3 nT = vec3(0.0);
+      vec3 nB = vec3(0.0);
       float nearest = centerDepth;
       // Najbliższa próbka po odjęciu płaszczyzny środka (względem środka, <= 0).
       float closest = 0.0;
@@ -434,6 +506,10 @@ const fragmentShader = /* glsl */ `
           dx += depth * wx;
           dy += depth * wy;
           vec3 sampleNormal = normalAt(uv);
+          if (y == 0 && x == -1) nL = sampleNormal;
+          if (y == 0 && x == 1) nR = sampleNormal;
+          if (x == 0 && y == 1) nT = sampleNormal;
+          if (x == 0 && y == -1) nB = sampleNormal;
           nx += sampleNormal * wx;
           ny += sampleNormal * wy;
           if (inkWidth > 0.0) {
@@ -451,12 +527,35 @@ const fragmentShader = /* glsl */ `
       }
       float depthEdge = length(vec2(dx, dy)) / 8.0;
       float normalEdge = sqrt(dot(nx, nx) + dot(ny, ny)) / 8.0;
+      float ribKeep = 1.0;
+      if (normalRibSuppress > 0.0 && rawDepth >= 0.0 && normalEdge > normalThreshold * 0.5) {
+        vec3 nC = planar ? centerNormal : normalAt(vUv);
+        vec3 nL2 = normalAt(vUv + vec2(-2.0, 0.0) * offset);
+        vec3 nR2 = normalAt(vUv + vec2(2.0, 0.0) * offset);
+        vec3 nT2 = normalAt(vUv + vec2(0.0, 2.0) * offset);
+        vec3 nB2 = normalAt(vUv + vec2(0.0, -2.0) * offset);
+        float dL1 = length(nC - nL); float dR1 = length(nC - nR);
+        float dL2 = length(nL - nL2); float dR2 = length(nR - nR2);
+        float ribX = max(min(dL1, dR1), max(min(dL1, dR2), min(dR1, dL2)));
+        float dT1 = length(nC - nT); float dB1 = length(nC - nB);
+        float dT2 = length(nT - nT2); float dB2 = length(nB - nB2);
+        float ribY = max(min(dT1, dB1), max(min(dT1, dB2), min(dB1, dT2)));
+        ribKeep = 1.0 - normalRibSuppress * smoothstep(normalRibThreshold, normalRibThreshold + 0.45, max(ribX, ribY));
+      }
       // Z odległością linie wewnątrz bryły (normalne) gasną, a obrys sylwetki (głębia) przechodzi
       // na stronę tła: cienkie kończyny dalekich wrogów zostają w swoim kolorze zamiast w kolorze linii.
       float far = smoothstep(outlineFadeNear, max(outlineFadeFar, outlineFadeNear + 1e-3), centerDepth);
-      float behind = step(depthThreshold, -closest);
-      float depthLine = layerEdge ? 1.0 : step(depthThreshold, depthEdge) * mix(1.0, behind, far * outlineFarOuter);
-      float normalLine = step(normalThreshold, normalEdge) * (1.0 - far * (1.0 - outlineFarNormal));
+      float behind = inkEdgeSoftness > 0.0
+        ? smoothstep(depthThreshold * (1.0 - inkEdgeSoftness), depthThreshold * (1.0 + inkEdgeSoftness), -closest)
+        : step(depthThreshold, -closest);
+      float depthMask = inkEdgeSoftness > 0.0
+        ? smoothstep(depthThreshold * (1.0 - inkEdgeSoftness), depthThreshold * (1.0 + inkEdgeSoftness), depthEdge)
+        : step(depthThreshold, depthEdge);
+      float normalMask = inkEdgeSoftness > 0.0
+        ? smoothstep(normalThreshold * (1.0 - inkEdgeSoftness), normalThreshold * (1.0 + inkEdgeSoftness), normalEdge)
+        : step(normalThreshold, normalEdge);
+      float depthLine = layerEdge ? 1.0 : depthMask * mix(1.0, behind, far * outlineFarOuter);
+      float normalLine = normalMask * (1.0 - far * (1.0 - outlineFarNormal)) * ribKeep;
       edge = max(depthLine, normalLine);
       if (thickness <= 0.0) edge = 0.0;
       if (inkWidth > 0.0 && thickness > 0.0) {
@@ -501,19 +600,40 @@ const fragmentShader = /* glsl */ `
       worldPoint = (cameraWorld * vec4(viewPoint.xyz / viewPoint.w,1.0)).xyz;
     }
     if (reflectionStrength > 0.0 && worldSurface) {
-      float wet = texture2D(normalMap,vUv).a;
+      float wet = texture2D(normalMap, vUv).a;
       vec3 worldNormal = cameraRotation * normalAt(vUv);
-      float floorMask = step(0.9,worldNormal.y) * (1.0-smoothstep(floorTolerance*0.5,floorTolerance,abs(worldPoint.y-floorY)));
-      vec4 projected = reflectionProjection * vec4(worldPoint,1.0);
-      vec2 reflectionUv = (projected.w > 1e-4 ? projected.xy/projected.w : vec2(-1.0))*0.5+0.5;
-      vec2 wave = vec2(sin(worldPoint.z*19.0+renderTime*2.3),sin(worldPoint.x*23.0-renderTime*1.7));
-      reflectionUv += wave * reflectionDistortion * 0.35;
-      float inside = step(0.0,reflectionUv.x)*step(reflectionUv.x,1.0)*step(0.0,reflectionUv.y)*step(reflectionUv.y,1.0)*step(0.0,projected.w);
-      float puddle = smoothstep(-0.5,0.6,sin(worldPoint.x*1.8+sin(worldPoint.z*0.9))*cos(worldPoint.z*1.1));
-      if (puddleReady > 0.5) puddle = texture2D(puddleMap,worldPoint.xz*0.25).r;
-      puddle = mix(1.0,0.18+0.82*puddle,reflectionPuddles);
-      float fresnel = 0.25+0.75*pow(1.0-abs(normalize(eyePosition-worldPoint).y),3.0);
-      rgb += texture2D(reflectionMap,reflectionUv).rgb * reflectionStrength * wet * floorMask * puddle * fresnel * inside;
+      float floorMask = step(0.9, worldNormal.y) * (1.0 - smoothstep(floorTolerance * 0.5, floorTolerance, abs(worldPoint.y - floorY)));
+      if (wet * floorMask > 0.001) {
+        vec4 projected = reflectionProjection * vec4(worldPoint, 1.0);
+        vec2 reflectionUv = (projected.w > 1e-4 ? projected.xy / projected.w : vec2(-1.0)) * 0.5 + 0.5;
+        float puddleRaw = smoothstep(-0.5, 0.6, sin(worldPoint.x * 1.8 + sin(worldPoint.z * 0.9)) * cos(worldPoint.z * 1.1));
+        if (puddleReady > 0.5) {
+          float pMain = texture2D(puddleMap, worldPoint.xz * 0.14).r;
+          float pBreak = texture2D(puddleMap, worldPoint.xz * 0.31 + vec2(0.37, 0.61)).r;
+          puddleRaw = clamp(pMain * 0.78 + pBreak * 0.32 - 0.06, 0.0, 1.0);
+        }
+        float puddleShape = smoothstep(puddleEdgeLow, max(puddleEdgeHigh, puddleEdgeLow + 1e-3), puddleRaw);
+        float puddleArea = puddleShape * wet * floorMask * reflectionPuddles;
+        // Ciemniejsza mokra tafla kałuży odcina się wyraźnie od wilgotnego asfaltu wokół.
+        rgb *= mix(1.0, 1.0 - puddleDarken, puddleArea);
+        vec2 wave = vec2(sin(worldPoint.z * 19.0 + renderTime * 2.3), sin(worldPoint.x * 23.0 - renderTime * 1.7));
+        reflectionUv += wave * reflectionDistortion * mix(0.35, 0.14, puddleShape);
+        vec3 ripple = vec3(0.0);
+        if (rainRippleAmount > 0.001 && puddleShape > 0.05) {
+          ripple = rainRipples(worldPoint.xz, renderTime * puddleRippleSpeed);
+          reflectionUv += ripple.xy * puddleRippleDistortion * puddleShape * rainRippleAmount;
+        }
+        float inside = step(0.0, reflectionUv.x) * step(reflectionUv.x, 1.0) * step(0.0, reflectionUv.y) * step(reflectionUv.y, 1.0) * step(0.0, projected.w);
+        float puddle = mix(1.0, mix(puddleDryReflect, puddleReflectBoost, puddleShape), reflectionPuddles);
+        float fresnel = 0.22 + 0.78 * pow(1.0 - abs(normalize(eyePosition - worldPoint).y), 2.8);
+        vec3 reflected = texture2D(reflectionMap, reflectionUv).rgb;
+        rgb += reflected * reflectionStrength * wet * floorMask * puddle * fresnel * inside;
+        if (ripple.z > 0.0) {
+          // Kręgi od kropel deszczu łapią poświatę nieba i odbitych neonów.
+          vec3 ringTint = mix(vec3(0.22, 0.32, 0.52), reflected * 1.65 + vec3(0.18, 0.26, 0.42), inside);
+          rgb += ringTint * ripple.z * puddleRippleHighlight * rainRippleAmount * puddleArea * (0.35 + 0.65 * fresnel);
+        }
+      }
     }
     if ((celStrength > 0.0 || hatchStrength > 0.0 || paintStrength > 0.0) &&
         worldSurface) {
@@ -556,6 +676,20 @@ const fragmentShader = /* glsl */ `
     }
     // Cień otoczenia po pasmach (gradient zostaje gładki), a przed mgłą, tuszem i bloomem.
     if (aoAmount > 0.0 && aoSurface) rgb = applyAo(rgb, color.rgb, centerDepth);
+    // Delikatna cyjanowa poświata ostrza plazmowego na pobliskich ścianach i posadzce (bez dodatkowego PointLight).
+    if (bladeLightStrength > 0.0 && worldSurface) {
+      vec3 toBlade = bladeLightPos - worldPoint;
+      float bDist = length(toBlade);
+      if (bDist < bladeLightRange) {
+        vec3 bDir = toBlade / max(bDist, 1e-4);
+        vec3 bNorm = normalize(cameraRotation * normalAt(vUv));
+        float bNdl = max(dot(bNorm, bDir), 0.0);
+        float bFall = 1.0 - bDist / bladeLightRange;
+        float bAtten = (bFall * bFall) / (1.0 + bDist * bDist * 0.45);
+        vec3 bSurf = max(color.rgb, vec3(0.07));
+        rgb += bladeLightColor * bSurf * (bNdl * 0.82 + 0.18) * bAtten * bladeLightStrength;
+      }
+    }
     // Brak geometrii w buforze głębi koloru = niebo. Gradient nieba jest już w buforze koloru
     // (tło rysowane w przebiegu koloru przed obiektami przezroczystymi, skyBackgroundFragment),
     // więc hologramy, deszcz i viewmodel na niebie mają poprawne krycie; tu tylko błysk burzy
@@ -576,10 +710,29 @@ const fragmentShader = /* glsl */ `
         float heightFog = 1.0-exp(-heightFogDensity*length(worldPoint-eyePosition)*integratedDensity);
         fog = 1.0-(1.0-fog)*(1.0-heightFog);
       }
-      vec3 flashedFog = fogColor + skyFlashColor * skyFlash;
+      float farFlash = smoothstep(skyFlashFogNearM, max(skyFlashFogFarM, skyFlashFogNearM + 1.0), centerDepth);
+      vec3 flashedFog = fogColor + skyFlashColor * (skyFlash * skyFlashFogScale * farFlash);
       rgb = mix(rgb, flashedFog, fog);
       // Zewnętrzny obrys rąk leży na tle, ale należy do viewmodelu: nie blednie we mgle tła.
       if (!viewmodelInk) line = mix(line, flashedFog, fog);
+    }
+    if (enemyInkStrength > 0.0 && edge > 0.01 && !viewmodelInk) {
+      // Karmazynowy tusz sylwetek wrogów: na ciemnym tle mocniejszy, żeby sylwetka nie znikała.
+      vec2 stepE = texelSize * 2.0;
+      vec3 cL = textureLod(colorMap, vUv + vec2(-stepE.x, 0.0), 0.0).rgb;
+      vec3 cR = textureLod(colorMap, vUv + vec2(stepE.x, 0.0), 0.0).rgb;
+      vec3 cT = textureLod(colorMap, vUv + vec2(0.0, stepE.y), 0.0).rgb;
+      vec3 cB = textureLod(colorMap, vUv + vec2(0.0, -stepE.y), 0.0).rgb;
+      float eHit = max(enemyRedMask(color.rgb), max(max(enemyRedMask(cL), enemyRedMask(cR)), max(enemyRedMask(cT), enemyRedMask(cB))));
+      if (eHit > 0.01) {
+        float bgLuma = min(
+          min(dot(cL, vec3(0.299, 0.587, 0.114)), dot(cR, vec3(0.299, 0.587, 0.114))),
+          min(dot(cT, vec3(0.299, 0.587, 0.114)), dot(cB, vec3(0.299, 0.587, 0.114)))
+        );
+        float darkBg = 1.0 - smoothstep(0.025, 0.2, bgLuma);
+        vec3 crimson = mix(enemyInkColor, enemyInkDarkBgColor, darkBg);
+        line = mix(line, crimson, eHit * enemyInkStrength);
+      }
     }
     if (inkWidth > 0.0) {
       // Świecące (neony, ostrze, efekty) zostają czyste: tusz ich nie zalewa. Tylko jasne
@@ -601,6 +754,7 @@ const fragmentShader = /* glsl */ `
       float radius = length(c) / length(vec2(aspect, 1.0)) * 2.0;
       rgb *= 1.0 - vignetteStrength * smoothstep(vignetteRadius, vignetteRadius + max(vignetteSoftness, 1e-3), radius);
     }
+    rgb = nrColorGrade(rgb);
     gl_FragColor = vec4(rgb, color.a);
     #include <colorspace_fragment>
   }
@@ -642,7 +796,7 @@ const inkTileShader = (vertical: boolean): string => /* glsl */ `
   }
 `;
 
-/** Ostra maska krawędzi (1 px) dla tuszu komiksowego; pogrubiana w kompozycji. */
+/** Maska krawędzi (1 px) dla tuszu komiksowego; wygładzona przez smoothstep i pogrubiana w kompozycji. */
 const edgeFragmentShader = /* glsl */ `
   #include <packing>
   ${inkShader}
@@ -655,6 +809,9 @@ const edgeFragmentShader = /* glsl */ `
   uniform float outlineFadeFar;
   uniform float outlineFarNormal;
   uniform float outlineFarOuter;
+  uniform float inkEdgeSoftness;
+  uniform float normalRibSuppress;
+  uniform float normalRibThreshold;
   varying vec2 vUv;
   vec3 normalAt(vec2 uv) { return textureLod(normalMap, uv, 0.0).xyz * 2.0 - 1.0; }
   ${planeShader}
@@ -663,6 +820,8 @@ const edgeFragmentShader = /* glsl */ `
     float centerDepth = max(metricDepth(rawDepth), 1e-4);
     float dx = 0.0; float dy = 0.0;
     vec3 nx = vec3(0.0); vec3 ny = vec3(0.0);
+    vec3 nL = vec3(0.0); vec3 nR = vec3(0.0);
+    vec3 nT = vec3(0.0); vec3 nB = vec3(0.0);
     float nearest = centerDepth;
     float closest = 0.0;
     bool planar = perspective && rawDepth >= 0.0 && rawDepth < 1.0;
@@ -687,15 +846,42 @@ const edgeFragmentShader = /* glsl */ `
         closest = min(closest, depth);
         dx += depth * wx; dy += depth * wy;
         vec3 sampleNormal = normalAt(uv);
+        if (y == 0 && x == -1) nL = sampleNormal;
+        if (y == 0 && x == 1) nR = sampleNormal;
+        if (x == 0 && y == 1) nT = sampleNormal;
+        if (x == 0 && y == -1) nB = sampleNormal;
         nx += sampleNormal * wx; ny += sampleNormal * wy;
       }
     }
     float depthEdge = length(vec2(dx, dy)) / 8.0;
     float normalEdge = sqrt(dot(nx, nx) + dot(ny, ny)) / 8.0;
+    float ribKeep = 1.0;
+    if (normalRibSuppress > 0.0 && rawDepth >= 0.0 && normalEdge > normalThreshold * 0.5) {
+      vec3 nC = planar ? centerNormal : normalAt(vUv);
+      vec3 nL2 = normalAt(vUv + vec2(-2.0, 0.0) * texelSize);
+      vec3 nR2 = normalAt(vUv + vec2(2.0, 0.0) * texelSize);
+      vec3 nT2 = normalAt(vUv + vec2(0.0, 2.0) * texelSize);
+      vec3 nB2 = normalAt(vUv + vec2(0.0, -2.0) * texelSize);
+      float dL1 = length(nC - nL); float dR1 = length(nC - nR);
+      float dL2 = length(nL - nL2); float dR2 = length(nR - nR2);
+      float ribX = max(min(dL1, dR1), max(min(dL1, dR2), min(dR1, dL2)));
+      float dT1 = length(nC - nT); float dB1 = length(nC - nB);
+      float dT2 = length(nT - nT2); float dB2 = length(nB - nB2);
+      float ribY = max(min(dT1, dB1), max(min(dT1, dB2), min(dB1, dT2)));
+      ribKeep = 1.0 - normalRibSuppress * smoothstep(normalRibThreshold, normalRibThreshold + 0.45, max(ribX, ribY));
+    }
     float far = smoothstep(outlineFadeNear, max(outlineFadeFar, outlineFadeNear + 1e-3), centerDepth);
-    float behind = step(depthThreshold, -closest);
-    float depthLine = layerEdge ? 1.0 : step(depthThreshold, depthEdge) * mix(1.0, behind, far * outlineFarOuter);
-    float normalLine = step(normalThreshold, normalEdge) * (1.0 - far * (1.0 - outlineFarNormal));
+    float behind = inkEdgeSoftness > 0.0
+      ? smoothstep(depthThreshold * (1.0 - inkEdgeSoftness), depthThreshold * (1.0 + inkEdgeSoftness), -closest)
+      : step(depthThreshold, -closest);
+    float depthMask = inkEdgeSoftness > 0.0
+      ? smoothstep(depthThreshold * (1.0 - inkEdgeSoftness), depthThreshold * (1.0 + inkEdgeSoftness), depthEdge)
+      : step(depthThreshold, depthEdge);
+    float normalMask = inkEdgeSoftness > 0.0
+      ? smoothstep(normalThreshold * (1.0 - inkEdgeSoftness), normalThreshold * (1.0 + inkEdgeSoftness), normalEdge)
+      : step(normalThreshold, normalEdge);
+    float depthLine = layerEdge ? 1.0 : depthMask * mix(1.0, behind, far * outlineFarOuter);
+    float normalLine = normalMask * (1.0 - far * (1.0 - outlineFarNormal)) * ribKeep;
     // R/G: sylwetka i detal osobno; B: dawny tusz FPP; A: metryczna głębia źródła.
     // Obrys na tle dziedziczy odległość najbliższej bryły zamiast odległości tła.
     // B (tusz viewmodelu) zawiera tylko linie po stronie viewmodelu: dalekie krawędzie tła
@@ -725,7 +911,7 @@ const inkCleanShader = /* glsl */ `
       for (int i = 0; i < 9; i++) {
         if (i == 4) continue;
         vec2 side = texelFetch(source, clamp(at + ivec2(i % 3, i / 3) - 1, ivec2(0), last), 0).rg;
-        near += step(1e-3, max(side.r, side.g));
+        near += step(0.06, max(side.r, side.g));
       }
       // Grupka do 4 px z pustym pierścieniem wokół to też kropka: tak wygląda próg cieńszy od piksela.
       float around = 0.0;
@@ -734,7 +920,7 @@ const inkCleanShader = /* glsl */ `
           int k = i % 8 - 4;
           ivec2 ring = i < 8 ? ivec2(k, -4) : i < 16 ? ivec2(4, k) : i < 24 ? ivec2(-k, 4) : ivec2(-4, -k);
           vec2 side = texelFetch(source, clamp(at + ring, ivec2(0), last), 0).rg;
-          around = step(1e-3, max(side.r, side.g));
+          around = step(0.06, max(side.r, side.g));
         }
       if (near < 2.0 || around == 0.0) ink.rg = vec2(0.0);
     }
@@ -876,6 +1062,9 @@ export class StylePipeline {
     fogStrength: { value: 0 },
     skyFlash: { value: 0 },
     skyFlashColor: { value: new Color() },
+    skyFlashFogScale: { value: 1 },
+    skyFlashFogNearM: { value: 0 },
+    skyFlashFogFarM: { value: 1 },
     fogNear: { value: 0 },
     fogFar: { value: 1 },
     fogColor: { value: new Color() },
@@ -892,6 +1081,36 @@ export class StylePipeline {
     floorTolerance: { value: 0.08 },
     puddleMap: { value: null as Texture | null },
     puddleReady: { value: 0 },
+    puddleEdgeLow: { value: 0.36 },
+    puddleEdgeHigh: { value: 0.58 },
+    puddleDryReflect: { value: 0.06 },
+    puddleReflectBoost: { value: 1.48 },
+    puddleDarken: { value: 0 },
+    puddleRippleDistortion: { value: 0.011 },
+    puddleRippleHighlight: { value: 0.16 },
+    puddleRippleScale: { value: 1.45 },
+    puddleRippleSpeed: { value: 1.35 },
+    rainRippleAmount: { value: 0 },
+    inkEdgeSoftness: { value: 0 },
+    inkDilationSoftPx: { value: 0 },
+    normalRibSuppress: { value: 0 },
+    normalRibThreshold: { value: 0.35 },
+    enemyInkColor: { value: new Color('#7a0c1c') },
+    enemyInkDarkBgColor: { value: new Color('#c8162c') },
+    enemyInkStrength: { value: 0 },
+    bladeLightPos: { value: new Vector3() },
+    bladeLightColor: { value: new Color('#00e5ff') },
+    bladeLightStrength: { value: 0 },
+    bladeLightRange: { value: 3.4 },
+    tonemapMode: { value: 0 },
+    tonemapStrength: { value: 0 },
+    tonemapExposure: { value: 1 },
+    gradingSaturation: { value: 1 },
+    splitShadowColor: { value: new Color('#1b3159') },
+    splitShadowStrength: { value: 0 },
+    splitHighlightColor: { value: new Color('#ffe4bc') },
+    splitHighlightStrength: { value: 0 },
+    splitBalance: { value: 0.24 },
     renderTime: { value: 0 },
     aspect: { value: 1 },
     vignetteStrength: { value: 0 },
@@ -1014,6 +1233,7 @@ export class StylePipeline {
   private reflections: ReflectionPass | undefined;
   private wetNormals: WetNormals | undefined;
   private postFx: PostFxPass | undefined;
+  private fxaa: FxaaPass | undefined;
   private debugCopy: FullscreenPass | undefined;
   private readonly postFxState = new PostFxState();
   private lastRenderMs = 0;
@@ -1074,6 +1294,7 @@ export class StylePipeline {
     this.ao?.setSize(w, h);
     this.reflections?.setSize(w, h);
     this.postFx?.setSize(w, h);
+    this.fxaa?.setSize(w, h);
   }
 
   /**
@@ -1175,10 +1396,81 @@ export class StylePipeline {
         ? 1
         : t.fogStrength;
     uniforms.skyFlash.value = loadSettings().flashes ? t.skyFlash : 0;
-    // Stary błysk zachowuje dokładne składowe liniowe, profile wybierają ciepłą biel.
-    if (tuning.weather.skyFlashColor === '#9eadef')
-      uniforms.skyFlashColor.value.setRGB(0.62, 0.68, 0.95);
-    else uniforms.skyFlashColor.value.set(tuning.weather.skyFlashColor);
+    const neon = t.citySurfaceDetail > 0;
+    const g = tuning.grading;
+    const pd = tuning.puddles;
+    // W motywach Neon Noir błysk burzy jest chłodny i nie zalewa bliskiej mgły szarością.
+    if (neon) {
+      uniforms.skyFlashColor.value.set(g.skyFlashColor);
+      uniforms.skyFlashFogScale.value = Math.max(g.skyFlashFogScale, 0);
+      uniforms.skyFlashFogNearM.value = Math.max(g.skyFlashFogNearM, 0);
+      uniforms.skyFlashFogFarM.value = Math.max(
+        g.skyFlashFogFarM,
+        g.skyFlashFogNearM + 1,
+      );
+    } else {
+      if (tuning.weather.skyFlashColor === '#9eadef')
+        uniforms.skyFlashColor.value.setRGB(0.62, 0.68, 0.95);
+      else uniforms.skyFlashColor.value.set(tuning.weather.skyFlashColor);
+      uniforms.skyFlashFogScale.value = 1;
+      uniforms.skyFlashFogNearM.value = 0;
+      uniforms.skyFlashFogFarM.value = 0.001;
+    }
+    uniforms.puddleEdgeLow.value = pd.edgeLow;
+    uniforms.puddleEdgeHigh.value = pd.edgeHigh;
+    uniforms.puddleDryReflect.value = pd.dryReflect;
+    uniforms.puddleReflectBoost.value = pd.reflectBoost;
+    uniforms.puddleDarken.value = neon ? Math.min(Math.max(pd.darken, 0), 0.7) : 0;
+    uniforms.puddleRippleDistortion.value = pd.rippleDistortion;
+    uniforms.puddleRippleHighlight.value = pd.rippleHighlight;
+    uniforms.puddleRippleScale.value = Math.max(pd.rippleScale, 0.1);
+    uniforms.puddleRippleSpeed.value = Math.max(pd.rippleSpeed, 0);
+    uniforms.rainRippleAmount.value =
+      neon && typeof scene.userData.rainRippleAmount === 'number'
+        ? Math.min(Math.max(scene.userData.rainRippleAmount, 0), 1)
+        : 0;
+    uniforms.inkEdgeSoftness.value = neon
+      ? Math.min(Math.max(g.inkEdgeSoftness, 0), 0.9)
+      : 0;
+    uniforms.inkDilationSoftPx.value = neon
+      ? Math.max(g.inkDilationSoftPx, 0) * getResolutionScale()
+      : 0;
+    uniforms.normalRibSuppress.value = neon
+      ? Math.min(Math.max(g.normalRibSuppress, 0), 1)
+      : 0;
+    uniforms.normalRibThreshold.value = Math.max(g.normalRibThreshold, 0.05);
+    uniforms.enemyInkColor.value.set(g.enemyInkColor);
+    uniforms.enemyInkDarkBgColor.value.set(g.enemyInkDarkBgColor);
+    uniforms.enemyInkStrength.value = neon
+      ? Math.min(Math.max(g.enemyInkStrength, 0), 1)
+      : 0;
+    const bladeGlow = getBladeGlowState();
+    uniforms.bladeLightPos.value.copy(bladeGlow.worldPosition);
+    uniforms.bladeLightColor.value.copy(bladeGlow.color);
+    uniforms.bladeLightStrength.value =
+      neon && bladeGlow.active
+        ? Math.max(tuning.vfx.bladeWallGlowStrength, 0) *
+          bladeGlow.intensityScale
+        : 0;
+    uniforms.bladeLightRange.value = Math.max(
+      tuning.vfx.bladeWallGlowRangeM,
+      0.1,
+    );
+    uniforms.tonemapMode.value = neon ? g.tonemapMode : 0;
+    uniforms.tonemapStrength.value = neon
+      ? Math.min(Math.max(g.tonemapStrength, 0), 1)
+      : 0;
+    uniforms.tonemapExposure.value = Math.max(g.tonemapExposure, 0.05);
+    uniforms.gradingSaturation.value = Math.max(g.saturation, 0);
+    uniforms.splitShadowColor.value.set(g.splitShadowColor);
+    uniforms.splitShadowStrength.value = neon
+      ? Math.min(Math.max(g.splitShadowStrength, 0), 1)
+      : 0;
+    uniforms.splitHighlightColor.value.set(g.splitHighlightColor);
+    uniforms.splitHighlightStrength.value = neon
+      ? Math.min(Math.max(g.splitHighlightStrength, 0), 1)
+      : 0;
+    uniforms.splitBalance.value = g.splitBalance;
     uniforms.fogNear.value = horizon?.fogNear ?? t.fogNear;
     uniforms.fogFar.value = Math.max(
       horizon?.fogFar ?? t.fogFar,
@@ -1360,16 +1652,25 @@ export class StylePipeline {
           tiles!.render(renderer, this.inkTiles, 'composite');
         }
       }
+      const fxaaOn = loadSettings().fxaa === true || g.fxaa > 0;
+      if (fxaaOn && !this.fxaa) {
+        this.fxaa = new FxaaPass();
+        this.fxaa.setSize(this.colorTarget.width, this.colorTarget.height);
+      }
+      const finalTarget = fxaaOn ? this.fxaa!.input : target;
       if (impulse) {
         if (!this.postFx) {
           this.postFx = new PostFxPass(this.postFxState);
           this.postFx.setSize(this.colorTarget.width, this.colorTarget.height);
         }
         this.composite.render(renderer, this.postFx.input, 'composite');
-        this.postFx.render(renderer, target);
+        this.postFx.render(renderer, finalTarget);
       }
       if (!impulse || this.warming) {
-        this.composite.render(renderer, target, 'composite');
+        this.composite.render(renderer, finalTarget, 'composite');
+      }
+      if (fxaaOn) {
+        this.fxaa!.render(renderer, target);
       }
     } finally {
       (restoreHidden as (() => void) | null)?.();
@@ -1480,6 +1781,7 @@ export class StylePipeline {
     this.inkTileRows.dispose();
     this.inkTiles.dispose();
     this.postFx?.dispose();
+    this.fxaa?.dispose();
     this.bloom?.dispose();
     this.ao?.dispose();
     this.reflections?.dispose();

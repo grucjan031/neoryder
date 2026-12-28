@@ -20,6 +20,7 @@ export const FRAME_STAGES = [
   'bloomBlurY2',
   'composite',
   'postFx',
+  'fxaa',
 ] as const;
 export type FrameStage = (typeof FRAME_STAGES)[number];
 const WINDOW = 120;

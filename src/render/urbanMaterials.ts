@@ -872,7 +872,18 @@ export const urbanUniforms = {
   windowSize: { value: new Vector4(1.2, 1.6, 1.6, 2.2) },
   /** Udział oświetlonych okien, emisja oświetlonych, emisja ciemnych, siła w bloomie. */
   windowParams: { value: new Vector4(0.4, 0.5, 0.02, 0.35) },
+  /** Kałuże na asfalcie: (edgeLow, edgeHigh, darken, roughnessContrast). */
+  puddleParams: { value: new Vector4(0.36, 0.58, 0.28, 0.65) },
 };
+
+const puddleKinds = new Set<UrbanKind>([
+  'asphalt',
+  'highway_asphalt_worn',
+  'overpass_street',
+  'blm_floor_wet',
+  'kz_wet_floor',
+  'targ_wet_pavers',
+]);
 
 /** Atlasy okien (4x4 komórki po 256 px); do czasu załadowania okna są wyłączone. */
 export interface FacadeGrid {
@@ -934,6 +945,7 @@ export function worldPositionShader(
     uniform vec2 windowPitch;
     uniform vec4 windowSize;
     uniform vec4 windowParams;
+    uniform vec4 puddleParams;
     uniform vec3 facadeBands; uniform vec2 facadeDepth;
     uniform sampler2D windowLitMap; uniform float windowLitReady;
     uniform sampler2D windowDarkMap; uniform float windowDarkReady;
@@ -1076,18 +1088,25 @@ export function createUrbanMaterial(
       );
     const surface = surfaceTexture(config.texture);
     const grime = surfaceTexture('grime');
+    const hasPuddles = puddleKinds.has(kind);
+    const puddles = hasPuddles ? surfaceTexture('asphalt_puddles') : null;
     Object.assign(shader.uniforms, {
       surfaceMap: surface.map,
       surfaceReady: surface.ready,
       grimeMap: grime.map,
       grimeReady: grime.ready,
+      ...(puddles && {
+        puddleSurfaceMap: puddles.map,
+        puddleSurfaceReady: puddles.ready,
+      }),
     });
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
       uniform sampler2D surfaceMap; uniform float surfaceReady;
-      uniform sampler2D grimeMap; uniform float grimeReady;`,
+      uniform sampler2D grimeMap; uniform float grimeReady;
+      ${hasPuddles ? 'uniform sampler2D puddleSurfaceMap; uniform float puddleSurfaceReady;' : ''}`,
       )
       .replace(
         '#include <color_fragment>',
@@ -1099,6 +1118,7 @@ export function createUrbanMaterial(
           citySnow *= smoothstep(snowMaskRange.x, snowMaskRange.y, min(snowPatch, wear));
         }
         float cityHeight = 0.0;
+        float cityPuddle = 0.0;
         if (cityDetail > 0.0) {
           vec3 nCross = cross(dFdx(vCityWorld), dFdy(vCityWorld));
           vec3 nFacing = dot(nCross, nCross) > 1e-24 ? normalize(nCross) : vec3(0.0, 1.0, 0.0);
@@ -1119,6 +1139,16 @@ export function createUrbanMaterial(
             albedo
               ? `diffuseColor.rgb = mix(diffuseColor.rgb, tex * vec3(${glsl(wash.r * albedo)}, ${glsl(wash.g * albedo)}, ${glsl(wash.b * albedo)}), surfaceReady) * (0.85+dirt*0.15);`
               : 'diffuseColor.rgb *= mix(vec3(0.82+grain*0.18),vec3(0.5)+tex*0.9,surfaceReady)*(0.85+dirt*0.15);'
+          }
+          ${
+            hasPuddles
+              ? `if (nFacing.y > 0.85 && puddleSurfaceReady > 0.5) {
+            float pA = texture2D(puddleSurfaceMap, vCityWorld.xz * 0.14).r;
+            float pB = texture2D(puddleSurfaceMap, vCityWorld.xz * 0.31 + vec2(0.37, 0.61)).r;
+            float pRaw = clamp(pA * 0.78 + pB * 0.32 - 0.06, 0.0, 1.0);
+            cityPuddle = smoothstep(puddleParams.x, max(puddleParams.y, puddleParams.x + 1e-3), pRaw) * (1.0 - citySnow);
+          }`
+              : ''
           }
           ${
             kind === 'hazard'
@@ -1144,6 +1174,7 @@ export function createUrbanMaterial(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
         roughnessFactor = clamp(roughnessFactor * mix(1.0, 0.8 + cityHeight * 0.5, cityDetail * surfaceReady) * (1.0 - weatherGloss), 0.04, 1.0);
+        ${hasPuddles ? 'roughnessFactor = mix(roughnessFactor, mix(max(roughnessFactor, 0.78), 0.14, cityPuddle), puddleParams.w * cityDetail);' : ''}
         roughnessFactor = mix(roughnessFactor, 1.0, citySnow);`,
       )
       .replace(
@@ -1155,7 +1186,7 @@ export function createUrbanMaterial(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
         if (cityBump > 0.0 && cityDetail > 0.0 && surfaceReady > 0.5) {
-          float cityBumpFade = 1.0 - smoothstep(1.0, 4.0, length(fwidth(vCityWorld)) * ${texelsPerPixel});
+          float cityBumpFade = (1.0 - smoothstep(1.0, 4.0, length(fwidth(vCityWorld)) * ${texelsPerPixel})) * (1.0 - cityPuddle * 0.85);
           vec2 cityDh = vec2(dFdx(cityHeight), dFdy(cityHeight)) * cityBump * ${glsl(config.bump)} * cityBumpFade;
           normal = cityPerturbNormal(-vViewPosition, normal, cityDh, faceDirection);
         }`,
@@ -1229,5 +1260,12 @@ export function syncUrbanMaterials(): void {
     c.windowLitEmission,
     c.windowDarkEmission,
     c.windowBloom,
+  );
+  const p = tuning.puddles;
+  urbanUniforms.puddleParams.value.set(
+    p.edgeLow,
+    p.edgeHigh,
+    p.darken,
+    p.roughnessContrast,
   );
 }

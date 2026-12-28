@@ -69,6 +69,7 @@ import type { ThreatLevel } from './threatSchema';
 import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
 import {
   claimRewardCard,
+  isEarlyDeathRun,
   rollRunRewardCards,
   runRewardsConfig,
 } from './runRewardCards';
@@ -319,18 +320,27 @@ export class MetaManager {
   }
 
   recordSpeedrun(id: string, s: number, date: string) {
+    if (!Number.isFinite(s) || s < 0)
+      throw new Error('Czas próby musi być skończoną liczbą ≥ 0.');
+    if (!speedrun.missions[id]) throw new Error(`Nieznana misja Na czas: ${id}`);
+    const order = ['bronze', 'silver', 'gold'] as const;
     const medal = medalAt(id, s);
     const previous = this.current.speedrun[id];
+    const previousRank = previous?.medal ? order.indexOf(previous.medal) : -1;
+    const nextRank = medal ? order.indexOf(medal) : -1;
     const entry = { s, date };
     const history = [...(previous?.history ?? []), entry]
       .sort((a, b) => a.s - b.s)
       .slice(0, 5);
     const bestS = history[0]!.s;
     this.current.speedrun[id] = { bestS, medal: medalAt(id, bestS), history };
-    const reward =
-      medal && (!previous || s < previous.bestS) && previous?.medal !== medal
-        ? speedrun.rewards[medal]
-        : null;
+    // Wypłaca sumę wszystkich nowo zdobytych progów (bezpośrednie złoto nie traci nagród brązu i srebra).
+    let rewardData = 0;
+    if (nextRank > previousRank) {
+      for (let r = previousRank + 1; r <= nextRank; r += 1)
+        rewardData += speedrun.rewards[order[r]!].data;
+    }
+    const reward = rewardData > 0 ? { data: rewardData } : null;
     if (reward) {
       this.current.data += reward.data;
       if (medal === 'gold')
@@ -688,6 +698,8 @@ export class MetaManager {
     if (card.kind === 'module') this.removeUnlockedModulesFromOffers();
     for (let level = levelBefore + 1; level <= this.level; level += 1)
       this.events?.emit('level_up', { level });
+    if (this.level >= ACHIEVEMENT_RULES.characterLevel)
+      this.grantFlag(ACHIEVEMENT_IDS.level);
     this.events?.emit('reward_card_claimed', { runId, card });
     return structuredClone(card);
   }
@@ -858,6 +870,23 @@ export class MetaManager {
       (linearMission && (!victory || !summary.missionCompleted))
         ? { xp: 0, data: 0 }
         : computeRunRewards(summary, entry, this.rules.progression.rewards);
+    // Odpadnięcie przed wyczyszczeniem 1. pokoju w zwykłym runie: tylko drobne NOX, bez kart dropu.
+    if (
+      !summary.missionId &&
+      isEarlyDeathRun(
+        { outcome: summary.outcome, roomsCleared: summary.roomsCleared },
+        runRewardsConfig,
+      )
+    ) {
+      const base =
+        summary.kills > 0
+          ? runRewardsConfig.scaling.earlyDeathData
+          : runRewardsConfig.scaling.earlyDeathZeroKillData;
+      rewards.data = Math.max(
+        rewards.data,
+        Math.round(base * entry.rewardMult),
+      );
+    }
     if (victory && summary.missionCompleted && summary.missionId) {
       if (!mission) throw new Error(`Nieznana misja: ${summary.missionId}`);
       const completed =
@@ -934,6 +963,8 @@ export class MetaManager {
           unlocks: s.unlocks,
           outcome: summary.outcome,
           rewardMult: entry.rewardMult,
+          roomsCleared: summary.roomsCleared,
+          elitesCleared: summary.elitesCleared,
           maxLevel: this.xpProgress.xpForNext === null,
           gear: { pity: s.gear?.pity ?? 0 },
           legend: {
@@ -1077,6 +1108,7 @@ export class MetaManager {
       tier: tier + 1,
       level: hideoutLevel(hideout),
     });
+    this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
   }
 
   /** Wypłaca dochód kryjówki za podany czas; `null`, gdy nic nie zarabia. */

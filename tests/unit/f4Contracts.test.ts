@@ -166,9 +166,9 @@ describe('dane meta F4 przechodzą schematy', () => {
       'weapon:crossbow': 220,
       'weapon:arcCaster': 315,
       'weapon:clusterLauncher': 315,
-      'module:splitter': 390,
-      'module:overloadCapacitor': 390,
-      'module:stickyCharge': 390,
+      'module:splitter': 240,
+      'module:overloadCapacitor': 240,
+      'module:stickyCharge': 240,
       'blade:staffBlade': 350,
       'skin:biala-ceramika': 200,
     };

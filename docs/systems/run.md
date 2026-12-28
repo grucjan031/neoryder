@@ -101,8 +101,8 @@ być już posiadany. `rest_used.implant` wskazuje zastępowany implant (`null` p
 leczeniu). Ulepszenie emituje `implant_acquired` z `source: 'upgrade'`. Nie ma leczenia
 pasywnego; zwiększenie maksimum przez implant zachowuje regułę dodania różnicy HP.
 
-RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 3, Bulwar 4)
-oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30).
+RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 4, Bulwar 4; liczą się zabójstwa gracza, sojuszników drużyny i drona sojuszniczego)
+oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30). `RunEconomy.maxHealth()` uwzględnia talenty, sprzęt EQ2 i implanty (spójnie z `RunManager.newRun`).
 Pusta pula implantów daje `puzzleCredits` = 60. Wszystkie wartości są w sekcji `economy`
 sektora. Tymczasowe ekrany pokazują rzeczywiste oferty i ceny, obsługują
 mysz, 1/2/3, Enter oraz Tab dla dalszych opcji. Docelowy styl pozostaje dla F3-14.

@@ -8,6 +8,7 @@ import type { EntityId, EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
 import { readCosmeticSelection } from '../progression/cosmeticSave';
+import { clearBladeGlowState } from './bladeGlowState';
 import { FppBlade } from './fppBlade';
 import { FppBlaster } from './fppBlaster';
 import type { FppBlasterOptions } from './fppBlaster';
@@ -146,6 +147,7 @@ export class FppViewModel {
         frameDt,
         visible && shown === 'blade',
       );
+    else clearBladeGlowState();
     this.blade.root.visible &&= visible && shown === 'blade';
     this.blaster.root.visible = visible && shown === 'gun';
     this.blaster.place(handMatrix, frameDt, aim);
@@ -181,6 +183,7 @@ export class FppViewModel {
 
   dispose(): void {
     this.disposed = true;
+    clearBladeGlowState();
     this.offChoice();
     this.offFired();
     this.offSwing();
