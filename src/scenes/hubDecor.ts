@@ -21,6 +21,8 @@ import { sourceFlicker } from '../render/city/flicker';
 import type { FlickerDef } from '../world/dressingSchema';
 import type { Tuning } from '../core/tuning';
 import { printMaterial } from '../render/propPrints';
+import { HubSigns } from '../render/signs/hubSigns';
+import type { PlacedHubSign } from '../render/signs/hubSigns';
 import { batchStaticGeometry } from '../render/staticBatch';
 import { assetTexture } from '../render/surfaceTextures';
 import type {
@@ -32,9 +34,8 @@ import type {
 import type { HUB_GLOW_SHAPES } from '../world/hubSchema';
 
 const DEFAULT_TILE_TINT = '#8e9ab0';
-const DEFAULT_LABEL_COLOR = '#ffae1a';
-/** Rozmiar tekstury napisu w px na metr szerokości. */
-const LABEL_PX_PER_M = 256;
+const DEFAULT_SIGN_COLOR = '#ffae1a';
+const DEFAULT_SIGN_STYLE = 'enamel';
 const FLAME_COLOR = '#ffae1a';
 const DEFAULT_GLOW_TINT = '#fff1d6';
 /** Rozdzielczość gradientu poświaty (px); gładki gradient nie potrzebuje więcej. */
@@ -64,8 +65,8 @@ export const LONG_ROOM_BATCH = { cellSize: 8, triangleBudget: 8000 };
 
 /**
  * Kosmetyczna oprawa kryjówki spoza `dressingSchema`: okładziny ścian, ekrany
- * (nadruki `mat_screen_*`), plakaty/banery/murale (`posters/`), neonowe napisy stacji i płomienie beczek. Bez colliderów; `dispose` zwalnia
- * geometrie, materiały i tekstury napisów (współdzielone tekstury zasobów zostają w cache).
+ * (nadruki `mat_screen_*`), plakaty/banery/murale (`posters/`), szyldy stacji i pomieszczeń (`HubSigns`) i płomienie beczek. Bez colliderów; `dispose` zwalnia
+ * geometrie, materiały i tekstury szyldów (współdzielone tekstury zasobów zostają w cache).
  */
 export class HubDecor {
   readonly root = new Group();
@@ -75,11 +76,12 @@ export class HubDecor {
   private readonly materials: (MeshStandardMaterial | MeshBasicMaterial)[] = [];
   private readonly textures: Texture[] = [];
   private readonly flames: { mesh: Mesh; phase: number }[] = [];
-  private readonly labels: {
-    material: MeshBasicMaterial;
-    flicker: FlickerDef;
-    seed: number;
-  }[] = [];
+  private readonly signs: HubSigns;
+  /** Migotanie szyldów z własnym wzorem, po nazwie. */
+  private readonly flickers = new Map<
+    string,
+    { flicker: FlickerDef; seed: number }
+  >();
   private readonly rng: Rng;
   private flameTexture: CanvasTexture | null = null;
   private readonly glowTextures = new Map<HubGlowShape, CanvasTexture>();
@@ -116,32 +118,49 @@ export class HubDecor {
     });
     this.geometries.push(...merged);
     if (statics.children.length) this.root.add(...statics.children);
-    for (const station of stations)
-      if (station.sign)
-        this.root.add(
-          this.label(station.label, station.sign, `label:${station.id}`),
-        );
-    for (const neonText of neonTexts)
-      this.root.add(
-        this.label(
-          neonText.text,
-          neonText,
-          `neonText:${neonText.text}`,
-          neonText.cross,
-        ),
-      );
+    const place = (
+      text: string,
+      def: NonNullable<HubStationDef['sign']> & { cross?: boolean | undefined },
+      name: string,
+    ): PlacedHubSign => {
+      if (def.flicker)
+        this.flickers.set(name, {
+          flicker: def.flicker,
+          seed: this.rng.fork(name.replace(/^label:/, '')).getState(),
+        });
+      return {
+        ...def,
+        name,
+        text,
+        color: def.color ?? DEFAULT_SIGN_COLOR,
+        style: def.style ?? DEFAULT_SIGN_STYLE,
+      };
+    };
+    this.signs = new HubSigns([
+      ...stations.flatMap((station) =>
+        station.sign
+          ? [place(station.label, station.sign, `label:${station.id}`)]
+          : [],
+      ),
+      // Ten sam napis bywa w kilku miejscach, a migotanie idzie po nazwie: miejsce rozróżnia numer.
+      ...neonTexts.map((neon, i) =>
+        place(neon.text, neon, `neonText:${neon.text}#${i}`),
+      ),
+    ]);
+    // Siatki prosto pod korzeniem: `HubRoomView.trackLoose` chowa je razem z pomieszczeniem.
+    this.root.add(...this.signs.root.children);
     fires.forEach((fire, index) => this.fire(fire, index));
   }
 
-  /** Migotanie płomieni i neonowych napisów, czas kosmetyczny renderu. */
+  /** Migotanie płomieni i szyldów, czas kosmetyczny renderu. */
   update(dt: number): void {
     this.timeS += Math.max(0, dt);
     const flashes = loadSettings().flashes;
     const power = getPowerLevel();
-    for (const label of this.labels)
-      label.material.color.setScalar(
-        power * sourceFlicker(label.flicker, this.timeS, label.seed, flashes),
-      );
+    this.signs.update(power, (name) => {
+      const own = this.flickers.get(name)!;
+      return sourceFlicker(own.flicker, this.timeS, own.seed, flashes);
+    });
     const t = this.hubTuning;
     for (const flame of this.flames) {
       const phase = this.timeS * t.fireFlickerHz + flame.phase;
@@ -490,113 +509,12 @@ export class HubDecor {
     return texture;
   }
 
-  /** Wspólne rysowanie neonowych etykiet stacji i napisów układu. */
-  private label(
-    text: string,
-    sign: NonNullable<HubStationDef['sign']>,
-    name: string,
-    cross = false,
-  ): Mesh {
-    const { geometry, place } = this.plane({
-      position: sign.position,
-      size: sign.size,
-      yaw: sign.yaw,
-    });
-    const material = new MeshBasicMaterial({
-      color: 0xffffff,
-      blending: AdditiveBlending,
-      transparent: true,
-      depthWrite: false,
-      toneMapped: false,
-    });
-    material.userData.bloom = true;
-    if (sign.flicker)
-      this.labels.push({
-        material,
-        flicker: sign.flicker,
-        seed: this.rng.fork(name.replace(/^label:/, '')).getState(),
-      });
-    this.materials.push(material);
-    if (typeof document !== 'undefined') {
-      const texture = this.labelTexture(
-        text,
-        sign.size,
-        sign.color ?? DEFAULT_LABEL_COLOR,
-        cross,
-      );
-      if (texture) {
-        material.map = texture;
-        this.textures.push(texture);
-      }
-    }
-    const mesh = new Mesh(geometry, material);
-    mesh.userData.noOutline = true;
-    mesh.name = name;
-    place(mesh);
-    return mesh;
-  }
-
-  private labelTexture(
-    text: string,
-    size: { w: number; h: number },
-    color: string,
-    cross = false,
-  ): CanvasTexture | null {
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(size.w * LABEL_PX_PER_M);
-    canvas.height = Math.round(size.h * LABEL_PX_PER_M);
-    const context = canvas.getContext('2d');
-    if (!context) return null;
-    const { width, height } = canvas;
-    context.clearRect(0, 0, width, height);
-    context.strokeStyle = color;
-    if (cross) {
-      context.lineWidth = height * 0.07;
-      context.lineCap = 'round';
-      context.shadowColor = color;
-      context.shadowBlur = height * 0.1;
-      const pad = context.lineWidth;
-      context.beginPath();
-      context.moveTo(pad, pad);
-      context.lineTo(width - pad, height - pad);
-      context.moveTo(width - pad, pad);
-      context.lineTo(pad, height - pad);
-      context.stroke();
-      const crossTexture = new CanvasTexture(canvas);
-      crossTexture.colorSpace = SRGBColorSpace;
-      return crossTexture;
-    }
-    context.lineWidth = Math.max(3, height * 0.06);
-    context.strokeRect(
-      context.lineWidth,
-      context.lineWidth,
-      width - context.lineWidth * 2,
-      height - context.lineWidth * 2,
-    );
-    let fontPx = height * 0.56;
-    context.font = `bold ${fontPx}px monospace`;
-    const measured = context.measureText(text).width;
-    const maxWidth = width * 0.86;
-    if (measured > maxWidth) {
-      fontPx *= maxWidth / measured;
-      context.font = `bold ${fontPx}px monospace`;
-    }
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.shadowColor = color;
-    context.shadowBlur = height * 0.12;
-    context.fillStyle = color;
-    context.fillText(text, width / 2, height / 2 + fontPx * 0.04);
-    const texture = new CanvasTexture(canvas);
-    texture.colorSpace = SRGBColorSpace;
-    return texture;
-  }
-
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
     this.root.removeFromParent();
     this.root.clear();
+    this.signs.dispose();
     for (const geometry of this.geometries) geometry.dispose();
     for (const material of this.materials) material.dispose();
     for (const texture of this.textures) texture.dispose();

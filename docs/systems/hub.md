@@ -123,7 +123,7 @@ styl: `docs/adr/0006-neon-noir.md`.
   - `blocks[].interactive: true` — jasny obiekt interaktywny (materiał `interactive`, #d9dde3);
   - `stations: { id, position {x,z}, radius, focus {position {x,y,z}, size {x,y,z}}, label, sign? }[]` — `id` z `HUB_STATION_IDS`, środek strefy na podłodze;
     `focus` określa środek i dodatnie wymiary bryły obiektu (dla poligonu: wejścia tunelu);
-    `sign` (pozycja, rozmiar `{w,h}`, `yaw`, `color?` hex — domyślnie `#ffae1a`, `flicker?`) to neonowy napis z tekstu `label` (płótno, mieszanie addytywne);
+    `sign` (pozycja, rozmiar `{w,h}`, `yaw`, `color?` hex — domyślnie `#ffae1a`, `flicker?`, `style?`, `icon?`, `hangM?`) to szyld z tekstu `label` (sekcja „Szyldy”);
   - `neonTexts?: { text, position {x,y,z}, size {w,h}, yaw, color, flicker? }[]` — niezależne napisy oprawy,
     rysowane tak samo jak `sign` stacji; `color` to wyłącznie `#ffae1a`, `#6dff4a`, `#8a5cff`,
     `#3d7bff` lub `#fff1d6`. Oznaczenia: NA ANTENIE, JADŁODAJNIA, KWATERY, RADIO ISKRA i TARG;
@@ -169,10 +169,7 @@ materiale w komórkach 20 m (`HUB_BATCH_CELL_M`). Napisy i płomienie mają osob
   (z tyłu niewidoczna — np. poświata okien składu nie świeci do wnętrza wagonu). `radial` — plama (kinkiet, halo lampy), `up` / `down` —
   łuna wachlarzem od dolnej / górnej krawędzi (lampa galerii, świetlówka), `soft` — miękki prostokąt (okno). Poświaty o tym samym kształcie,
   barwie i jasności dzielą materiał i scalają się w komórkach `HUB_BATCH_CELL_M` (`batchTransparent`).
-- Napisy (`sign` stacji i `neonTexts`): płótno 256 px na metr szerokości; kolor z `color` (domyślnie `#ffae1a`); ramka
-  (`max(3 px, 6% wysokości)`) i tekst w `bold monospace` o wysokości 56% płótna (zmniejszany tak, by tekst zajmował najwyżej 86% szerokości),
-  wyśrodkowany, poświata `shadowBlur` = 12% wysokości; materiał `MeshBasic` z mieszaniem addytywnym, bloom. Jasność = globalny poziom
-  zasilania × migotanie (`sourceFlicker`).
+- Napisy (`sign` stacji i `neonTexts`): szyldy z geometrii, sekcja „Szyldy” niżej.
 - Ogień (`fires[]`): tekstura 64 × 96 px — trzy języki płomienia na całą wysokość (gradient od podstawy `#fff1d6` → `#ffae1a` → przezroczysty
   czubek, warstwy dodawane) i gorący rdzeń u podstawy; `firePlanes` = 3 płaszczyzny obrócone co π/3, rozmiar `size` (domyślnie
   `fireDefaultSizeM` 0,6; w kryjówce 1,05 przy ognisku na P1 i 0,75 w barze) × `fireHeightRatio` 1,45 w pionie, skala
@@ -202,7 +199,7 @@ wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps
   gracza w kierunku kamery (yaw + pitch; kierunek `(−sin yaw·cos pitch, sin pitch, −cos yaw·cos pitch)`) z AABB `focus` stacji, NPC lub rekwizytu, powiększonym z każdej strony o `tuning.hub.focusPaddingM` (0,2 m). Odległość od oka
   do trafienia musi być ≤ `tuning.hub.interactRangeM` (3,5 m). Wygrywa najbliższe trafienie,
   także z bliska i przy spojrzeniu w dół. Wysokość oka uwzględnia przysiad;
-  `radius` nie ogranicza interakcji (służy walidacji rozłączności stref i średnicy pierścienia znacznika);
+  `radius` nie ogranicza interakcji (służy walidacji rozłączności stref i średnicy plamy światła);
 - przy celu NPC lub Węgielku `HubScene` sprawdza promień Rapierem do trafienia w AABB. Bryła otoczenia
   przed celem ukrywa podpowiedź i blokuje E. Plakat Iskry w hali wisi powyżej schodów na antresolę,
   a ekran na zachodniej ścianie jest odsunięty od drzwi;
@@ -228,24 +225,38 @@ wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps
 Stacje (`HUB_STATION_IDS`; wartości z `hideout.json`). `upgrades` otwiera panel ROZBUDOWA
 (ulepszanie kryjówki), `equipment` panel „Ekwipunek” (`gearPanel.ts`, `docs/systems/gear.md`). Kontrakt w `docs/api.md`.
 
-| id          | label     | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary  | napis `sign`                   |
-| ----------- | --------- | ------------------------------ | ---------------------------------- | ------------------------------ |
-| `workshop`  | WARSZTAT  | −43,2; −4; r 1,1               | −43,2; 1,1; −6 → 3,6 × 2,2 × 1,8   | −43,2; 3,75; −6,96; `#ffae1a`  |
-| `equipment` | EKWIPUNEK | −37,4; −4,6; r 1,1             | −37,4; 1,1; −7,2 → 2,8 × 2,6 × 1,6 | −37,4; 3,75; −6,96; `#fff1d6`  |
-| `upgrades`  | ROZBUDOWA | −43,2; 3,6; r 1,1              | −43,2; 1,1; 5,6 → 3 × 1,8 × 1,8    | −43,2; 3,75; 6,96; `#3d7bff`   |
-| `talents`   | TALENTY   | −37,4; 1,8; r 1,1              | −37,4; 1,1; 5 → 3,4 × 3 × 3        | −37,2; 3,75; 6,96; `#8a5cff`   |
-| `trophies`  | TROFEA    | −31; −3; r 1,1                 | −31; 1,1; −4,5 → 4,6 × 2,2 × 0,95  | −31; 3; −4,97; `#fff1d6`       |
-| `missions`  | MISJE     | −23,8; −9; r 1,3               | −23,8; 1; −10,9 → 2,6 × 2 × 1,6    | −23,8; 4,65; −12,95; `#ffae1a` |
-| `arena`     | POLIGON   | 25,7; −9,6; r 1,1              | 27,6; 0,8; −9,6 → 0,9 × 1,6 × 1,8  | 27,98; 3; −9,6; `#3d7bff`      |
+| id          | label     | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary  | napis `sign`                  |
+| ----------- | --------- | ------------------------------ | ---------------------------------- | ----------------------------- |
+| `workshop`  | WARSZTAT  | −43,2; −4; r 1,1               | −43,2; 1,1; −6 → 3,6 × 2,2 × 1,8   | −43,2; 3,74; −6,96; `#ffae1a` |
+| `equipment` | EKWIPUNEK | −37,4; −4,6; r 1,1             | −37,4; 1,1; −7,2 → 2,8 × 2,6 × 1,6 | −37,4; 3,7; −6,96; `#fff1d6`  |
+| `upgrades`  | ROZBUDOWA | −43,2; 3,6; r 1,1              | −43,2; 1,1; 5,6 → 3 × 1,8 × 1,8    | −43,2; 3,74; 6,96; `#3d7bff`  |
+| `talents`   | TALENTY   | −37,4; 1,8; r 1,1              | −37,4; 1,1; 5 → 3,4 × 3 × 3        | −40,5; 5; 6,96; `#8a5cff`     |
+| `trophies`  | TROFEA    | −31; −3; r 1,1                 | −31; 1,1; −4,5 → 4,6 × 2,2 × 0,95  | −31; 3; −4,97; `#fff1d6`      |
+| `missions`  | MISJE     | −23,8; −9; r 1,3               | −23,8; 1; −10,9 → 2,6 × 2 × 1,6    | −23,8; 4,8; −12,95; `#ffae1a` |
+| `arena`     | POLIGON   | 25,7; −9,6; r 1,1              | 27,6; 0,8; −9,6 → 0,9 × 1,6 × 1,8  | 27,98; 3; −9,6; `#3d7bff`     |
 
-Z bliska napis i słup znacznika znikają całkiem (widać szyld stacji), zostaje przygaszony pierścień strefy. Z daleka napis znika też wtedy,
-gdy szyld widać z przodu (`signHiddenFactor`), żeby nazwa stacji nie dublowała się w kadrze.
-Nad każdą stacją wisi znacznik `HubStationMarkers` (`src/render/hubStationMarkers.ts`): pływający napis `label` (sprite 4,6 m szerokości,
-płótno 512 × 176 px, `700 92px Rajdhani`, poświata i strzałka w dół, rysowany bez testu głębi, `renderOrder` 30), wąski świecący słup od
-podłogi (walec r 0,035 m, krycie 0,32, addytywnie) i pierścień strefy na podłodze (szerokość 0,09 m przy promieniu strefy, krycie 0,55, pulsuje
-`0,8 + 0,2·sin(2,4·t)`). Wysokość napisu: `max(3,3 m, góra focusu + 1,5 m)`, kołysze się o ±0,09 m (`sin(1,6·t)`). Kolor: `sign.color`, a bez niego
-workshop `#00e5ff`, missions `#ffae1a`, talents `#8a5cff`, arena `#3d7bff`. Krycie rośnie z odległością od strefy: 0,3 przy stacji
-(odległość od krawędzi strefy ≤ 2,5 m), gładko do 1,0 po dalszych 6 m.
+### Szyldy
+
+`HubSigns` (`src/render/signs/`) buduje wszystkie napisy kryjówki (`stations[].sign`, `neonTexts`, napisy skrzydła) z geometrii, bez płócien i tekstur
+liter. Napis stacji pokazuje wyłącznie jej szyld.
+
+- **Rodzaj** (`style`, `src/world/hubSignSchema.ts`): `channel` blacha z wypukłymi świecącymi literami i pasem ostrzegawczym (Warsztat, Sztab),
+  `stencil` blacha malowana szablonem, z lampą na wysięgniku (Ekwipunek, Magazyn), `blueprint` skrzynka z rysunkiem technicznym (Rozbudowa),
+  `lightbox` skrzynka świetlna metra z pasem linii i przystankami (Misje, Kamienna Dolna, wejścia), `tube` litery z rurki neonowej na przydymionej
+  płycie, z szynami, elektrodami i kablem (Talenty, Rezonans, bar), `marquee` tablica z żarówkami (Trofea), `enamel` emaliowana tabliczka z lamówką
+  (domyślny), `letters` same litery na szynach (Poligon, Kamienna), `paint` farba na ścianie, `led` tablica diodowa (bieżące komunikaty).
+- **Piktogram** (`icon`): 29 znaków z kresek w `signGlyphs.ts`; ten sam znak ma znacznik z daleka.
+- **Zawieszenie**: `hangM` to długość prętów pod galerią; bez niego szyld przylega do ściany (`position` leży 3 cm przed nią).
+- **Litery**: kontury kroju gry (Chakra Petch 700, polskie znaki i strzałki) w `src/data/hub/signFont.json`, generowane przez
+  `python tools/signs/font.py`. Rurki neonowe mają własne łamane; napis z brakującym znakiem rysuje się jako `enamel`.
+- **Wygląd w danych**: tabela `tools/hub/kamienna/_signs.mjs` (napis → rodzaj, piktogram, rozmiar). Nowy napis bez wpisu przerywa generator.
+- **Koszt**: szyldy w komórce 9 × 9 m scalają się w najwyżej trzy siatki (`solid` z atrybutem samoświecenia `lit`, `glow` z bloomem, `halo` addytywne);
+  szyld z `flicker` ma własne. Siatki leżą prosto pod korzeniem `HubDecor`, więc chowa je `HubRoomView`. Jasność = zasilanie × `sourceFlicker`.
+
+**Prowadzenie do stacji** (`HubStationMarkers`): miękka plama światła na podłodze strefy (jedna siatka instancji dla wszystkich stacji; barwa szyldu
+z domieszką ciepłej bieli) i okrągły piktogram, który pojawia się od ok. 7 m za strefą i tylko wtedy, gdy szyldu nie widać z przodu
+(`signHiddenFactor`). Rośnie z odległością od 0,5 do 1,15 m, zasłaniają go ściany, a niewidoczny nie jest rysowany. Stacja wskazana przez przewodnik
+ma mocniejszą, wolno pulsującą plamę.
 
 ### Rozbudowa i skrzydło zachodnie
 
