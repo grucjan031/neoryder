@@ -7,6 +7,14 @@
     { "kind": "data", "amount": 90 },
     { "kind": "xp", "amount": 180 }
   ],
+  "stages": [
+    { "minScore": 0, "stockMult": 1, "itemBias": 0, "minGearRarity": 1 },
+    { "minScore": 0.6, "stockMult": 1, "itemBias": 1, "minGearRarity": 1 },
+    { "minScore": 1.4, "stockMult": 1.2, "itemBias": 3, "minGearRarity": 2 },
+    { "minScore": 2.1, "stockMult": 1.4, "itemBias": 6, "minGearRarity": 2 }
+  ],
+  "eliteStageBonus": 0.15,
+  "hardRun": { "minMult": 1.75, "count": 2 },
   "deathStockMult": 0.5,
   "legendChance": 0.04,
   "legendPityRuns": 20,

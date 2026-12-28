@@ -16,7 +16,6 @@ import type { GamepadSettings } from './input/gamepad';
 import { loadoutDefinitions } from '../progression/loadout';
 import { runAchievementProgressSchema } from '../progression/achievementsSchema';
 import { metaStateSchema } from '../progression/metaStateSchema';
-import { moduleLootSchema } from '../progression/moduleSchema';
 import { seedAchievementsFromMeta } from '../progression/achievements';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { runStateSchema } from '../world/runSchema';
@@ -50,7 +49,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 15;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -197,7 +196,6 @@ const runEndedSchema: z.ZodType<RunEnded> = z.object({
     threatLevel: count,
     layerReached: count,
     implants: z.array(z.string()),
-    foundModules: moduleLootSchema.optional(),
     damage: z.object({
       melee: z.number().finite(),
       power: z.number().finite(),
@@ -332,7 +330,27 @@ const metaMigrations: readonly Migration[] = [
   },
   (data) => ({ ...data, meta: dropTalents(data.meta) }),
   identity, // 13→14: brak gear oznacza pusty ekwipunek.
+  (data) => ({ ...data, meta: grantExtractions(data.meta) }),
 ];
+
+/** 14→15: wydobycie modułu w warsztacie znika. Każda czekająca oferta daje od razu pierwszy brakujący moduł. */
+const grantExtractions = (value: unknown): unknown => {
+  const state = recordSchema.safeParse(value);
+  if (!state.success) return value;
+  const { pendingExtractions, ...meta } = state.data;
+  const unlocks = z.array(z.string()).catch([]).parse(meta.unlocks);
+  const offers = z
+    .array(z.object({ moduleIds: z.array(z.string()) }))
+    .catch([])
+    .parse(pendingExtractions);
+  for (const { moduleIds } of offers) {
+    const id = moduleIds
+      .map((module) => `module:${module}`)
+      .find((unlock) => !unlocks.includes(unlock));
+    if (id) unlocks.push(id);
+  }
+  return { ...meta, unlocks };
+};
 
 /** 12→13: nowe talenty w trzech zakładkach. Stare id znikają, a punkty wynikają z poziomu, więc wracają do puli. */
 const dropTalents = (value: unknown): unknown => {
@@ -376,6 +394,7 @@ const runMigrations: readonly Migration[] = [
   identity,
   (data) => ({ ...data, run: dropTalents(data.run) }),
   identity, // 13→14: brak gear oznacza pusty ekwipunek.
+  identity, // 14→15: moduły znalezione w runie znikają (schemat je pomija).
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -388,6 +407,7 @@ missionMigrations[10] = identity;
 missionMigrations[11] = identity;
 missionMigrations[12] = (data) => ({ ...data, talents: [] });
 missionMigrations[13] = identity;
+missionMigrations[14] = identity;
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);

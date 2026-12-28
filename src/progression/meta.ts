@@ -21,7 +21,6 @@ import {
 import { isAllyUnlocked } from '../allies/roster';
 import type { EventBus } from '../core/events';
 import { Rng } from '../core/rng';
-import { tuning } from '../core/tuning';
 import { missionCatalog } from '../world/missionCatalog';
 import {
   MAX_APPLIED_RUN_IDS,
@@ -70,7 +69,7 @@ import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
 import {
   claimRewardCard,
   isEarlyDeathRun,
-  rollRunRewardCards,
+  rollRunRewardChoice,
   runRewardsConfig,
 } from './runRewardCards';
 import {
@@ -533,22 +532,6 @@ export class MetaManager {
     return this.current.unlocks.includes(id);
   }
 
-  extractModule(runId: string, moduleId: string): void {
-    const offer = this.current.pendingExtractions.find(
-      (entry) => entry.runId === runId,
-    );
-    if (
-      !offer?.moduleIds.includes(moduleId) ||
-      this.isUnlocked(`module:${moduleId}`)
-    )
-      throw new Error(copy.unavailableModule);
-    this.current.pendingExtractions = this.current.pendingExtractions.filter(
-      (entry) => entry !== offer,
-    );
-    this.current.unlocks.push(`module:${moduleId}`);
-    this.removeUnlockedModulesFromOffers();
-  }
-
   private gearState(): GearState {
     return this.current.gear ?? { items: [], equipped: {}, nextId: 1, pity: 0 };
   }
@@ -695,8 +678,12 @@ export class MetaManager {
       this.addLegendFragment(grant.fragment.legendId, grant.fragment.index);
     this.current.xp += grant.xp ?? 0;
     this.current.data += grant.data ?? 0;
-    this.current.pendingRewardChoice = null;
-    if (card.kind === 'module') this.removeUnlockedModulesFromOffers();
+    const { next = [], ...rest } = pending;
+    const [cards, ...later] = next;
+    // Trudny run: po pierwszej karcie czeka drugi wybór z innymi kartami.
+    this.current.pendingRewardChoice = cards
+      ? { ...rest, cards, round: (pending.round ?? 1) + 1, next: later }
+      : null;
     for (let level = levelBefore + 1; level <= this.level; level += 1)
       this.events?.emit('level_up', { level });
     if (this.level >= ACHIEVEMENT_RULES.characterLevel)
@@ -777,7 +764,7 @@ export class MetaManager {
     const s = this.current;
     const runId = `debug-reward:${s.stats.runs}:${this.debugRewardRolls}`;
     const level = this.rules.threat[s.threat.selected];
-    const cards = rollRunRewardCards(
+    const choice = rollRunRewardChoice(
       {
         unlocks: s.unlocks,
         outcome: 'victory',
@@ -793,19 +780,8 @@ export class MetaManager {
       new Rng(runId),
       runRewardsConfig,
     );
-    s.pendingRewardChoice = { runId, cards };
+    s.pendingRewardChoice = { runId, ...choice! };
     return this.pendingRewardChoice!;
-  }
-
-  private removeUnlockedModulesFromOffers(): void {
-    this.current.pendingExtractions = this.current.pendingExtractions.filter(
-      (offer) => {
-        offer.moduleIds = offer.moduleIds.filter(
-          (id) => !this.isUnlocked(`module:${id}`),
-        );
-        return offer.moduleIds.length > 0;
-      },
-    );
   }
 
   loadout(): Loadout {
@@ -927,16 +903,6 @@ export class MetaManager {
       rewards,
     };
     s.lastRuns = [record, ...s.lastRuns].slice(0, MAX_LAST_RUNS);
-    const found = [...new Set(summary.foundModules)].filter(
-      (id) => moduleDefinitions.has(id) && !this.isUnlocked(`module:${id}`),
-    );
-    const moduleIds = victory
-      ? found
-      : new Rng(summary.seed)
-          .fork('extraction')
-          .shuffle(found)
-          .slice(0, Math.max(0, tuning.run.deathModulePoolSize));
-    if (moduleIds.length) s.pendingExtractions.push({ runId, moduleIds });
     this.applyAllyOutcome(summary.allies ?? [], summary.outcome, runId);
     let threatUnlocked = false;
     if (
@@ -966,7 +932,7 @@ export class MetaManager {
       record.achievements = achievements.map((unlock) => unlock.id);
     // Misje fabularne nie dają wyboru; nieodebrany wybór z poprzedniego runu czeka pierwszy.
     if (!summary.missionId && !s.pendingRewardChoice) {
-      const cards = rollRunRewardCards(
+      const choice = rollRunRewardChoice(
         {
           unlocks: s.unlocks,
           outcome: summary.outcome,
@@ -983,7 +949,7 @@ export class MetaManager {
         new Rng(summary.seed).fork(`rewardCards:${runId}`),
         runRewardsConfig,
       );
-      if (cards.length > 0) s.pendingRewardChoice = { runId, cards };
+      if (choice) s.pendingRewardChoice = { runId, ...choice };
     }
     const levelAfter = this.level;
     this.events?.emit('meta_rewards', {
@@ -1285,7 +1251,6 @@ export class MetaManager {
     if (this.current.data < data) throw new Error(copy.data);
     this.current.data -= data;
     this.current.unlocks.push(id);
-    if (id.startsWith('module:')) this.removeUnlockedModulesFromOffers();
     if (id === 'drone:base') {
       this.current.drone = { core: droneBase.defaultCore };
       const starter = `droneModule:${droneBase.defaultCore}`;
@@ -1558,7 +1523,6 @@ export class MetaManager {
     ];
     for (const id of unpriced)
       if (!this.isUnlocked(id)) this.current.unlocks.push(id);
-    this.removeUnlockedModulesFromOffers();
   }
 
   debugReset(): void {

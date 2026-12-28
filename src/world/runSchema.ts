@@ -1,7 +1,6 @@
 import { runGearSchema } from '../progression/gearSchema';
 import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
-import { moduleLootSchema } from '../progression/moduleSchema';
 import { echoChargeSchema } from '../progression/coreDefinitions';
 import { perkCountersSchema } from '../progression/perks/counters';
 import { difficultyIdSchema, type DifficultyId } from './difficulty';
@@ -87,7 +86,6 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
     echoCharge: echoChargeSchema,
     perkCounters: perkCountersSchema.optional(),
     credits: z.number().finite().nonnegative(),
-    foundModules: moduleLootSchema.optional(),
     roomCredits: z
       .record(z.string(), z.number().int().nonnegative())
       .optional(),

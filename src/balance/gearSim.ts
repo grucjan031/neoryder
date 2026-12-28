@@ -117,6 +117,7 @@ export function simulateGear(
       choice.cards.find((c) => c.kind === 'gear') ??
       choice.cards[0]!;
     meta.claimRunRewardCard(choice.runId, card.id);
+    claim(); // Trudny run daje dwa wybory.
     const equip = () =>
       bestGear(path, meta.gearItems()).forEach((i) => meta.equipGear(i.uid));
     equip();

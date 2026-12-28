@@ -61,14 +61,7 @@ import type {
 } from './workshopState';
 
 type Category =
-  | ShopTab
-  | 'equipment'
-  | 'unlocks'
-  | 'extraction'
-  | 'builds'
-  | 'squad'
-  | 'drone'
-  | 'klaser';
+  ShopTab | 'equipment' | 'unlocks' | 'builds' | 'squad' | 'drone' | 'klaser';
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createPowerIcon } from '../powerIcon';
@@ -157,7 +150,6 @@ export const createWorkshopPanel: HubPanelFactory = (
   let buildSlot = 1;
   let disposed = false;
   let busy = false;
-  let extractionNeedsSave = false;
   let wantedPreview: string | undefined;
   let shownPreview = '';
   let fitting: { weapon: string; skin: string | null } | undefined;
@@ -165,9 +157,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     fitting?.weapon === weapon
       ? (fitting.skin ?? undefined)
       : ctx.manager.state.loadout.skins[weapon];
-  let tab: Category = ctx.manager.state.pendingExtractions.length
-    ? 'extraction'
-    : 'weapon';
+  let tab: Category = 'weapon';
   /** Wybrany przedmiot każdej zakładki (id odblokowania); brak = pozycja domyślna. */
   const selected: Partial<Record<ShopTab, string>> = {};
 
@@ -215,8 +205,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     try {
       change();
       await ctx.save();
-      status = okMessage ?? (extractionNeedsSave ? text.extraction.saved : '');
-      extractionNeedsSave = false;
+      status = okMessage ?? '';
       ok = true;
     } catch (error) {
       status = message(error);
@@ -284,44 +273,6 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const setChoice = (choice: LoadoutChoice): Promise<boolean> =>
     run(() => ctx.manager.setLoadout(choice));
-
-  const renderExtractions = (): HTMLElement => {
-    const offers = ctx.manager.state.pendingExtractions;
-    const section = el('section', 'workshop__section');
-    section.dataset.section = 'extraction';
-    section.append(el('h2', 'ui-heading', text.extraction.title));
-    for (const { runId, moduleIds } of offers) {
-      const seed = runId.slice(0, runId.lastIndexOf(':'));
-      section.append(
-        el('p', 'workshop__note', fill(text.extraction.choose, { seed })),
-      );
-      const list = el('div', 'workshop__stack');
-      for (const id of moduleIds) {
-        const button = uiButton({
-          label: fill(text.extraction.claim, { name: itemName('module', id) }),
-          variant: 'primary',
-          onClick: () =>
-            void run(() => {
-              ctx.manager.extractModule(runId, id);
-              extractionNeedsSave = true;
-            }),
-        });
-        button.disabled = busy;
-        button.dataset.key = `extract:${runId}:${id}`;
-        list.append(button);
-      }
-      section.append(list);
-    }
-    if (extractionNeedsSave && !busy) {
-      section.append(
-        uiButton({
-          label: text.extraction.retry,
-          onClick: () => void run(() => {}),
-        }),
-      );
-    }
-    return section;
-  };
 
   /** Stan zasobów: NOX i poziom (odczyt przy zakupach). */
   const renderStats = (): HTMLElement => {
@@ -1836,7 +1787,6 @@ export const createWorkshopPanel: HubPanelFactory = (
   }
 
   const tabDefs: { id: Category; label: string }[] = [
-    { id: 'extraction', label: text.shop.tabs.extraction },
     { id: 'weapon', label: text.shop.tabs.weapon },
     { id: 'module', label: text.shop.tabs.module },
     { id: 'equipment', label: text.shop.tabs.equipment },
@@ -1870,18 +1820,11 @@ export const createWorkshopPanel: HubPanelFactory = (
   const side = el('aside', 'workshop__side ui-scroll');
   root.append(nav, main, side);
 
-  const extractionPending = (): boolean =>
-    ctx.manager.state.pendingExtractions.length > 0 || extractionNeedsSave;
-
   function refresh(): void {
     if (disposed) return;
     const focusKey = (document.activeElement as HTMLElement | null)?.dataset
       ?.key;
     const hadFocus = root.contains(document.activeElement);
-    const pending = extractionPending();
-    const extractionTab = tabs.buttons.get('extraction');
-    if (extractionTab) extractionTab.hidden = !pending;
-    if (!pending && tab === 'extraction') tab = 'weapon';
     for (const [id, button] of tabs.buttons) {
       button.setAttribute('aria-selected', String(id === tab));
       button.tabIndex = id === tab ? 0 : -1;
@@ -1913,14 +1856,6 @@ export const createWorkshopPanel: HubPanelFactory = (
       renderEquipment(),
       renderUnlocks(),
     ];
-    if (pending) {
-      const extraction = renderExtractions();
-      extraction.classList.add('workshop__pane', 'ui-scroll');
-      extraction.hidden = tab !== 'extraction';
-      extraction.setAttribute('role', 'tabpanel');
-      extraction.id = 'workshop-pane-extraction';
-      panes.unshift(extraction);
-    }
     main.replaceChildren(...panes);
     root.dataset.tab = tab;
     side.hidden = tab === 'squad' || tab === 'drone' || tab === 'klaser';

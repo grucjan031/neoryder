@@ -1,5 +1,10 @@
 import { gearDefinitions, rollGear } from './gear';
-import type { GearRoll, GearRarity } from '../core/metaTypes';
+import { unlockDefinitions } from './unlocksSchema';
+import type {
+  GearRoll,
+  GearRarity,
+  PendingRewardChoice,
+} from '../core/metaTypes';
 import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { RewardCard, RewardCardKind } from '../core/metaTypes';
@@ -25,6 +30,34 @@ export const runRewardsConfigSchema = z
     stock: z
       .array(z.object({ kind: z.enum(['xp', 'data']), amount }).strict())
       .min(1),
+    /**
+     * Stopnie jakości kart (rosnąco po `minScore`): wynik = etap runu (0–1) × (1 + premia zagrożenia)
+     * + elity × `eliteStageBonus`. `stockMult` podnosi XP i NOX, `itemBias` ciągnie losowanie ku droższym
+     * dodatkom, `minGearRarity` odcina słabszy sprzęt.
+     */
+    stages: z
+      .array(
+        z
+          .object({
+            minScore: weight,
+            stockMult: weight,
+            itemBias: weight,
+            minGearRarity: z.number().int().min(1).max(4),
+          })
+          .strict(),
+      )
+      .length(4)
+      .refine(
+        (list) =>
+          list[0]!.minScore === 0 &&
+          list.every((s, i) => i === 0 || s.minScore > list[i - 1]!.minScore),
+        'Progi stopni muszą zaczynać się od 0 i rosnąć.',
+      ),
+    eliteStageBonus: weight,
+    /** Trudny run: zwycięstwo od tego `rewardMult` daje `count` wyborów z rzędu. */
+    hardRun: z
+      .object({ minMult: weight, count: z.number().int().min(1).max(4) })
+      .strict(),
     /** Mnożnik kwot zapasu po śmierci. */
     deathStockMult: z.number().finite().min(0).max(1),
     /** Część zwykłej nagrody (XP i NOX) za powtórkę ukończonej misji fabularnej. */
@@ -91,6 +124,8 @@ export interface RewardRollState {
   elitesCleared?: number;
   /** Najwyższy poziom postaci: karty doświadczenia nic by nie dały, więc nie wchodzą do wyboru. */
   maxLevel?: boolean;
+  /** Karty pokazane już w poprzednim wyborze tego runu (`weapon:<id>`, `module:<id>`). */
+  shown?: readonly string[];
   /**
    * Stan Klasera: zebrane fragmenty i licznik litości. Brak pola = bez fragmentów w losowaniu.
    * `force` (debug) wymusza kartę fragmentu.
@@ -123,6 +158,69 @@ function runDepthProgress(
   if (state.outcome === 'victory' || state.roomsCleared === undefined) return 1;
   const span = Math.max(config.scaling.deathDepthRooms - 1, 1);
   return Math.min(1, Math.max(0, (state.roomsCleared - 1) / span));
+}
+
+/** Stopień jakości kart 1–4 dla wyniku runu. */
+export function rewardStage(
+  state: RewardRollState,
+  config: RunRewardsConfig = runRewardsConfig,
+): number {
+  const score =
+    runDepthProgress(state, config) * state.rewardMult +
+    Math.max(0, state.elitesCleared ?? 0) * config.eliteStageBonus;
+  return Math.max(1, config.stages.filter((s) => score >= s.minScore).length);
+}
+
+/** Cały wybór po runie: stopień, karty i (po trudnym runie) kolejne zestawy z innymi kartami. */
+export function rollRunRewardChoice(
+  state: RewardRollState,
+  rng: Rng,
+  config: RunRewardsConfig = runRewardsConfig,
+): Omit<PendingRewardChoice, 'runId'> | null {
+  const first = rollRunRewardCards(state, rng, config);
+  if (first.length === 0) return null;
+  const stage = rewardStage(state, config);
+  const hard =
+    state.outcome === 'victory' && state.rewardMult >= config.hardRun.minMult;
+  const sets = [first];
+  for (let round = 2; hard && round <= config.hardRun.count; round += 1) {
+    const seen = sets.flat();
+    const cards = rollRunRewardCards(
+      {
+        ...state,
+        shown: seen.map((card) => card.id),
+        // Fragment legendy najwyżej raz na run, a litość sprzętu liczy się od nowa.
+        ...(seen.some((card) => card.kind === 'legendFragment')
+          ? { legend: undefined }
+          : {}),
+        ...(state.gear ? { gear: { pity: 0 } } : {}),
+      },
+      rng.fork(`round:${round}`),
+      config,
+    );
+    // Własne id: spóźnione kliknięcie z poprzedniego wyboru nie odbierze karty z następnego.
+    if (cards.length > 0)
+      sets.push(cards.map((card) => ({ ...card, id: `${card.id}#${round}` })));
+  }
+  const [cards, ...next] = sets;
+  return {
+    cards: cards!,
+    stage,
+    ...(next.length > 0 ? { round: 1, rounds: sets.length, next } : {}),
+  };
+}
+
+/** Losuje indeks dodatku: im wyższy stopień, tym częściej wypada droższy. */
+function pickModule(ids: readonly string[], bias: number, rng: Rng): number {
+  if (bias <= 0) return rng.int(0, ids.length - 1);
+  const costs = ids.map(
+    (id) => unlockDefinitions.get(`module:${id}`)?.cost.data ?? 0,
+  );
+  const max = Math.max(...costs, 1);
+  const weights = costs.map((cost) => ((cost || max) / max) ** bias);
+  let roll = rng.next() * weights.reduce((a, b) => a + b, 0);
+  const index = weights.findIndex((w) => (roll -= w) < 0);
+  return index < 0 ? ids.length - 1 : index;
 }
 
 /** Brakujące fragmenty legend dostępnych w losowaniu (posortowane po id legendy i indeksie). */
@@ -205,9 +303,14 @@ export function rollRunRewardCards(
     state.outcome === 'victory' ||
     state.roomsCleared === undefined ||
     state.roomsCleared >= s.weaponMinRooms;
-  const weapons = allowWeapons ? dropWeaponPool(state.unlocks) : [];
+  const quality = config.stages[rewardStage(state, config) - 1]!;
+  const fresh = (kind: string) => (id: string) =>
+    !state.shown?.includes(`${kind}:${id}`);
+  const weapons = (allowWeapons ? dropWeaponPool(state.unlocks) : []).filter(
+    fresh('weapon'),
+  );
   const modules = modulePool(state.unlocks);
-  const moduleIds = [...modules.keys()];
+  const moduleIds = [...modules.keys()].filter(fresh('module'));
   const cards: RewardCard[] = [];
   let weaponTaken = false;
   while (cards.length < config.cardCount) {
@@ -232,7 +335,10 @@ export function rollRunRewardCards(
       weaponTaken = true;
       cards.push({ id: `weapon:${weaponId!}`, kind, weaponId: weaponId! });
     } else {
-      const [moduleId] = moduleIds.splice(rng.int(0, moduleIds.length - 1), 1);
+      const [moduleId] = moduleIds.splice(
+        pickModule(moduleIds, quality.itemBias, rng),
+        1,
+      );
       cards.push({
         id: `module:${moduleId!}`,
         kind,
@@ -250,7 +356,7 @@ export function rollRunRewardCards(
         ? 1
         : s.deathMinStockMult +
           (s.deathMaxStockMult - s.deathMinStockMult) * depth01;
-  const mult = baseStockMult + elites * s.eliteStockBonus;
+  const mult = (baseStockMult + elites * s.eliteStockBonus) * quality.stockMult;
   const stock = state.maxLevel
     ? config.stock.filter((entry) => entry.kind !== 'xp')
     : config.stock;
@@ -418,9 +524,12 @@ function rollGearCard(
     config.gearWeights.filter((t) => effectiveMult >= t.minMult).at(-1) ??
     config.gearWeights[0]!;
   const rawWeights = tier[state.outcome];
-  const weights = shallowDeath
+  const { minGearRarity } = config.stages[rewardStage(state, config) - 1]!;
+  const allowed = shallowDeath
     ? rawWeights.slice(0, s.shallowDeathMaxGearRarity)
     : rawWeights;
+  const strong = allowed.map((w, i) => (i + 1 < minGearRarity ? 0 : w));
+  const weights = strong.some(Boolean) ? strong : allowed;
   let roll = rng.next() * weights.reduce((a, b) => a + b, 0);
   const index = weights.findIndex((w) => (roll -= w) < 0);
   const rarity = (index < 0 ? weights.length : index + 1) as GearRarity;

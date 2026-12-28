@@ -111,7 +111,6 @@ export function createStarterMetaState(
     data: starter.data,
     talents: [...starter.talents],
     unlocks: [...starter.unlocks],
-    pendingExtractions: [],
     pendingRewardChoice: null,
     legendFragments: {},
     legendPity: 0,

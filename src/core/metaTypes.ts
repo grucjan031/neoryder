@@ -100,6 +100,13 @@ export type RewardCardKind = RewardCard['kind'];
 export interface PendingRewardChoice {
   runId: string;
   cards: RewardCard[];
+  /** Stopień jakości kart 1–4: rośnie z etapem runu, zagrożeniem i elitami. */
+  stage?: number;
+  /** Który to wybór z ilu (trudny run daje dwa); brak = jedyny. */
+  round?: number;
+  rounds?: number;
+  /** Karty kolejnych wyborów tego runu. */
+  next?: RewardCard[][];
 }
 
 export interface MetaState {
@@ -139,7 +146,6 @@ export interface MetaState {
   unlocks: string[];
   /** Poziomy spelli; brak wpisu posiadanej mocy = poziom 1. */
   powerLevels?: PowerLevels;
-  pendingExtractions: { runId: string; moduleIds: string[] }[];
   /** Nagroda po runie (wybór 1 z 3 kart) czekająca na odebranie; brak pola = nic nie czeka. */
   pendingRewardChoice?: PendingRewardChoice | null;
   /** Klaser legend: indeksy (0–15) zebranych fragmentów każdej legendy; brak pola = nic nie zebrano. */

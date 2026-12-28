@@ -18,7 +18,6 @@ import {
   MODULE_SLOTS,
   moduleDefinitions,
   moduleFitsWeapon,
-  moduleLootSchema,
   moduleSchema,
 } from '../../src/progression/moduleSchema';
 import { moddedWeapon } from '../../src/progression/moddedWeapon';
@@ -399,29 +398,6 @@ describe('zakupy w warsztacie', () => {
       'pulseCell',
       'laser',
     ]);
-  });
-
-  it('wydobycie modułu z runu działa także dla nowych dodatków', () => {
-    expect(moduleLootSchema.safeParse(['holo', 'laser']).success).toBe(true);
-    expect(moduleLootSchema.safeParse(['holo', 'holo']).success).toBe(false);
-    const manager = new MetaManager({
-      ...createStarterMetaState(),
-      pendingExtractions: [{ runId: 'seed:1', moduleIds: ['holo', 'pierce'] }],
-    });
-    manager.extractModule('seed:1', 'holo');
-    expect(manager.isUnlocked('module:holo')).toBe(true);
-    expect(manager.isUnlocked('module:pierce')).toBe(false);
-    expect(manager.state.pendingExtractions).toEqual([]);
-    expect(manager.state.data).toBe(0);
-    // Kupiony dodatek znika z oczekujących ofert wydobycia.
-    const buyer = new MetaManager({
-      ...createStarterMetaState(),
-      pendingExtractions: [{ runId: 'seed:2', moduleIds: ['foregrip'] }],
-    });
-    buyer.debugAddData(500);
-    buyer.debugAddXp(1_000_000);
-    buyer.buyUnlock('module:foregrip');
-    expect(buyer.state.pendingExtractions).toEqual([]);
   });
 });
 

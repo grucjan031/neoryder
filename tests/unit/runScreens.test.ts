@@ -122,37 +122,6 @@ it('renders real rewards and keyboard selection forwards their ids', () => {
   expect(chooseReward).toHaveBeenCalledExactlyOnceWith('two');
 });
 
-it('przekazuje wybrany moduł za elitę razem z wybranym implantem', () => {
-  const screens = new HtmlRunScreens();
-  active.add(screens);
-  const chooseReward = vi.fn();
-  screens.show(
-    {
-      ...view,
-      screen: 'reward',
-      offers: [{ id: 'implant', label: 'Implant' }],
-      moduleOffers: ['pierce', 'incendiary'],
-    },
-    { selectNode() {}, next() {}, menu() {}, chooseReward },
-  );
-  // Moduł za elitę wybiera się własną listą (ui-select), nie natywnym select.
-  const trigger = document.querySelector<HTMLButtonElement>(
-    '.run-screen .ui-select__trigger',
-  )!;
-  expect(trigger.dataset.value).toBe('pierce');
-  trigger.click();
-  document
-    .querySelector<HTMLElement>('.ui-select__option[data-value="incendiary"]')!
-    .click();
-  expect(trigger.dataset.value).toBe('incendiary');
-  // Pole leży pod kartami: pierwszy przycisk ekranu to oferta, a Enter na liście jej nie wybiera.
-  expect(document.querySelector('.run-screen button')?.textContent).toContain(
-    'Implant',
-  );
-  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit1' }));
-  expect(chooseReward).toHaveBeenCalledExactlyOnceWith('implant', 'incendiary');
-});
-
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 /** Potwierdza okno zakupu (modal `uiConfirm`). */
 const confirmModal = async (): Promise<void> => {

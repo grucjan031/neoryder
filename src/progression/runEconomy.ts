@@ -1,7 +1,6 @@
 import type { EventBus } from '../core/events';
 import { Rng } from '../core/rng';
 import { Stats } from '../core/stats';
-import { tuning } from '../core/tuning';
 import playerData from '../data/scenes/roomPlayer.json';
 import type { RunManager } from '../world/run';
 import type { SectorDefinition } from '../world/sectorSchema';
@@ -13,7 +12,6 @@ import {
 import { resolveGear } from './gear';
 import { resolveTalents } from './talents';
 import { offerReward } from './rewards';
-import { moduleDefinitions } from './moduleSchema';
 import { stockShop, type ShopItem } from './shop';
 import { upgradeOptions } from './rest';
 
@@ -31,7 +29,6 @@ export class RunEconomy {
       string,
       ImplantDefinition
     > = implantDefinitions,
-    private readonly isModuleUnlocked: (id: string) => boolean = () => false,
   ) {}
 
   /** Bazowe statystyki runu z talentami i sprzętem EQ2 (spójnie z `RunManager.newRun`). */
@@ -125,30 +122,13 @@ export class RunEconomy {
       this.run.active && this.definitions.has(id) && this.acquire(id, 'reward')
     );
   }
-  offerModules(): string[] {
-    if (this.run.screen !== 'reward' || this.run.currentNode?.type !== 'elite')
-      return [];
-    const state = this.run.state;
-    const pool = [...moduleDefinitions.keys()]
-      .sort()
-      .filter(
-        (id) => !state.foundModules?.includes(id) && !this.isModuleUnlocked(id),
-      );
-    return new Rng(state.seed)
-      .fork(`module:${state.currentNodeId}`)
-      .shuffle(pool)
-      .slice(0, Math.max(0, tuning.run.eliteModuleOfferSize));
-  }
-  chooseReward(id?: string, moduleId?: string): boolean {
+  chooseReward(id?: string): boolean {
     if (this.run.screen !== 'reward') return false;
-    if (moduleId !== undefined && !this.offerModules().includes(moduleId))
-      return false;
     const options = this.offerReward();
     if (!options.length)
       this.run.addCredits(this.sector.economy?.puzzleCredits ?? 0);
     else if (!id || !options.includes(id) || !this.acquire(id, 'reward'))
       return false;
-    if (moduleId !== undefined) this.run.addFoundModule(moduleId);
     return this.run.completeReward();
   }
   buy(id: string): boolean {

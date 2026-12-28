@@ -56,13 +56,6 @@
       "mistrzowski": "Mistrzowski"
     }
   },
-  "extraction": {
-    "title": "Wydobycie modułu",
-    "choose": "Wybierz jeden moduł z runu {seed}.",
-    "claim": "Wydobądź {name}",
-    "saved": "Moduł odblokowany. Możesz go zamontować w ekwipunku.",
-    "retry": "Ponów zapis wydobycia"
-  },
   "unlocks": {
     "title": "Pozostałe odblokowania",
     "owned": "Posiadane",
@@ -139,8 +132,7 @@
       "weapon": "Arsenał",
       "module": "Dodatki",
       "equipment": "Wyposażenie",
-      "unlocks": "Odblokowania",
-      "extraction": "Wydobycie"
+      "unlocks": "Odblokowania"
     },
     "pickHint": "Wybierz pozycję z listy.",
     "priceFree": "bez opłaty",

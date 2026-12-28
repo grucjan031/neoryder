@@ -1,7 +1,6 @@
 import { progression } from '../progression/progressionSchema';
 import copy from '../data/ui/gameplay.pl.json';
 import { implantDefinitions } from '../progression/implants';
-import { moduleDefinitions } from '../progression/moduleSchema';
 import type { ApplyRunResult } from '../progression/meta';
 import type { MapNode, Rarity, RunState, RunSummary } from '../core/runTypes';
 import type { RunScreen } from '../world/run';
@@ -13,7 +12,6 @@ import './runScreens.css';
 import { MapScreen } from './mapScreen';
 import { createRunPanel } from './runPanel';
 import { createActionBar } from './components/actionBar';
-import { createSelect } from './components/controls';
 import { bindUiFeedback } from './components/feedback';
 import { uiConfirm } from './components/modal';
 import { playUiSound } from '../audio/uiSounds';
@@ -28,7 +26,7 @@ import { defeatMessage } from './runHud';
 import { challengeText } from './challengeText';
 import { showRunRewardChoice } from './runRewardChoice';
 import type { RewardChoiceHandle } from './runRewardChoice';
-import type { RewardCard } from '../core/metaTypes';
+import type { PendingRewardChoice, RewardCard } from '../core/metaTypes';
 
 const text = z
   .object({
@@ -64,8 +62,6 @@ const text = z
       cancel: z.string(),
     }),
     noRewards: z.string(),
-    eliteModule: z.string(),
-    extractionAvailable: z.string(),
     placeholder: z.string(),
     next: z.string(),
     menu: z.string(),
@@ -154,10 +150,8 @@ export interface RunScreenView {
   rewardError?: 'save' | 'apply' | null;
   /** Rozliczenie nagrody trwa (nagrody pokazujemy dopiero po potwierdzonym zapisie). */
   rewardPending?: boolean;
-  moduleOffers?: readonly string[];
   /** Czekający wybór nagrody po runie (podsumowanie pokazuje nakładkę z kartami). */
-  rewardChoice?: { runId: string; cards: readonly RewardCard[] };
-  extractionAvailable?: boolean;
+  rewardChoice?: PendingRewardChoice;
   /** Nagroda była już zapisana wcześniej, a jej kwot nie da się odtworzyć. */
   rewardAlreadySaved?: boolean;
   /** Wyjście z podsumowania czeka na zapis: przyciski nawigacji wyłączone. */
@@ -185,7 +179,7 @@ export interface RunScreenView {
 export interface RunScreenActions {
   selectNode(id: string): void;
   next(): void;
-  chooseReward?(id?: string, moduleId?: string): void;
+  chooseReward?(id?: string): void;
   buy?(id: string): void;
   rest?(choice: 'heal' | 'upgrade', id?: string): void;
   menu(): void;
@@ -218,7 +212,7 @@ export class HtmlRunScreens implements RunScreens {
   private splashFile: string | null = null;
   private tipKey: string | null = null;
   private tip: ReturnType<typeof createLoadingTip> | undefined;
-  private rewardChoice: { runId: string; handle: RewardChoiceHandle } | null =
+  private rewardChoice: { key: string; handle: RewardChoiceHandle } | null =
     null;
   private readonly map: MapScreen;
   private readonly onKey = (event: KeyboardEvent): void => {
@@ -281,20 +275,22 @@ export class HtmlRunScreens implements RunScreens {
       view.screen === 'summary' && actions.claimRewardCard
         ? view.rewardChoice
         : undefined;
-    if (this.rewardChoice && this.rewardChoice.runId !== choice?.runId) {
+    const key = choice && `${choice.runId}#${choice.round ?? 1}`;
+    if (this.rewardChoice && this.rewardChoice.key !== key) {
       this.rewardChoice.handle.dispose();
       this.rewardChoice = null;
     }
-    if (!choice || this.rewardChoice) return;
+    if (!choice || !key || this.rewardChoice) return;
     const claim = actions.claimRewardCard!;
     const handle = showRunRewardChoice({
-      cards: choice.cards,
+      ...choice,
       claim: async (card: RewardCard) => {
         await claim(choice.runId, card.id);
-        this.rewardChoice = null;
+        // Odświeżenie w trakcie zapisu mogło już pokazać drugi wybór tego runu.
+        if (this.rewardChoice?.key === key) this.rewardChoice = null;
       },
     });
-    this.rewardChoice = { runId: choice.runId, handle };
+    this.rewardChoice = { key, handle };
   }
 
   show(view: RunScreenView, actions: RunScreenActions): void {
@@ -416,7 +412,6 @@ export class HtmlRunScreens implements RunScreens {
       }
       this.host = side;
       if (view.meta) this.metaRewards(view.meta, summary?.threatLevel ?? 0);
-      if (view.extractionAvailable) this.line(text.extractionAvailable);
       if (view.rewardError) {
         const box = this.group('run-screen__reward-error');
         box.setAttribute('role', 'alert');
@@ -489,32 +484,8 @@ export class HtmlRunScreens implements RunScreens {
         leaving.setAttribute('role', 'status');
       }
     } else if (view.screen === 'reward') {
-      let selection: { readonly value: string } | undefined;
-      let moduleField: HTMLElement | undefined;
-      if (view.moduleOffers?.length) {
-        const field = el('div', 'run-screen__field');
-        const label = el('span', undefined, text.eliteModule);
-        label.id = 'run-elite-module-label';
-        const picker = createSelect<string>({
-          label: text.eliteModule,
-          labelledBy: label.id,
-          value: view.moduleOffers[0]!,
-          options: view.moduleOffers.map((id) => ({
-            value: id,
-            label: moduleDefinitions.get(id)!.name,
-            description: moduleDefinitions.get(id)!.description,
-          })),
-          onChange: () => undefined,
-        });
-        picker.trigger.dataset.testid = 'elite-module';
-        field.append(label, picker.root);
-        // Pole pod kartami: pierwszy przycisk ekranu zostaje pierwszą ofertą (klawisze 1/2/3).
-        moduleField = field;
-        selection = picker;
-      }
       const choose = (id?: string) => {
-        if (selection) actions.chooseReward?.(id, selection.value);
-        else if (id !== undefined) actions.chooseReward?.(id);
+        if (id !== undefined) actions.chooseReward?.(id);
         else actions.chooseReward?.();
       };
       const cards = this.group('run-screen__offers');
@@ -530,7 +501,6 @@ export class HtmlRunScreens implements RunScreens {
           ),
         );
       }
-      if (moduleField) this.panel.append(moduleField);
       if (view.offers?.length) this.barHint();
     } else if (view.screen === 'shop') {
       const cards = this.group('run-screen__offers');

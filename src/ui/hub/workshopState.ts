@@ -112,13 +112,6 @@ export const workshopText = z
         mistrzowski: z.string(),
       }),
     }),
-    extraction: z.object({
-      title: z.string(),
-      choose: z.string(),
-      claim: z.string(),
-      saved: z.string(),
-      retry: z.string(),
-    }),
     unlocks: z.object({
       title: z.string(),
       owned: z.string(),
@@ -184,7 +177,6 @@ export const workshopText = z
         module: z.string(),
         equipment: z.string(),
         unlocks: z.string(),
-        extraction: z.string(),
       }),
       listLabel: z.object({ weapon: z.string(), module: z.string() }),
       equip: z.string(),

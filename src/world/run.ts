@@ -1,7 +1,6 @@
 import { dailyChallenge } from './dailyChallenge';
 import { resolveGear } from '../progression/gear';
 import type { PowerLevels } from '../combat/powers/powerSchema';
-import { moduleDefinitions } from '../progression/moduleSchema';
 import { allyDefinitions } from '../allies/allySchema';
 import { allyStats } from '../allies/progression';
 import type { MetaState } from '../core/metaTypes';
@@ -702,15 +701,6 @@ export class RunManager {
     return true;
   }
 
-  addFoundModule(id: string): boolean {
-    if (!this.currentState || !this.active || !moduleDefinitions.has(id))
-      return false;
-    const found = (this.currentState.foundModules ??= []);
-    if (found.includes(id)) return false;
-    found.push(id);
-    return true;
-  }
-
   /** Zastępuje posiadany implant jego ulepszeniem (`upgradesTo`), pilnując unikalności. */
   upgradeImplant(fromId: string, toId: string): boolean {
     if (!this.isRunActive() || !this.currentState || !toId) return false;
@@ -788,9 +778,6 @@ export class RunManager {
       threatLevel: this.currentState.threatLevel,
       layerReached: this.computeLayerReached(),
       implants: [...this.currentState.implants],
-      ...(this.currentState.foundModules && {
-        foundModules: [...this.currentState.foundModules],
-      }),
       damage: { ...this.currentState.stats.damage },
     };
 

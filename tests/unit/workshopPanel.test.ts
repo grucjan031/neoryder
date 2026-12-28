@@ -114,40 +114,6 @@ const confirmModal = async (): Promise<void> => {
   await flush();
 };
 
-it('wydobywa jeden moduł, pozwala ponowić zapis i od razu udostępnia montaż', async () => {
-  const manager = new MetaManager({
-    ...createStarterMetaState(),
-    pendingExtractions: [
-      { runId: 'elite:1', moduleIds: ['pierce', 'ricochet'] },
-    ],
-  });
-  const save = vi
-    .fn(async () => {})
-    .mockRejectedValueOnce(new Error('Błąd dysku'));
-  const panel = createWorkshopPanel({
-    manager,
-    save,
-    close: vi.fn(),
-    navigate: vi.fn(),
-  });
-  panels.push(panel);
-  const button = panel.root.querySelector<HTMLButtonElement>(
-    '[data-key="extract:elite:1:pierce"]',
-  )!;
-  button.click();
-  await flush();
-  expect(status(panel.root)).toContain('Błąd dysku');
-  panel.root
-    .querySelector<HTMLButtonElement>('[data-section="extraction"] button')!
-    .click();
-  await flush();
-  expect(save).toHaveBeenCalledTimes(2);
-  expect(panel.root.querySelector('[data-section="extraction"]')).toBeNull();
-  expect(manager.isUnlocked('module:ricochet')).toBe(false);
-  pickModule(panel.root, 'blaster', 0, 'pierce');
-  await flush();
-  expect(manager.loadout().modules?.blaster).toEqual(['pierce']);
-});
 const row = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`[data-unlock="${id}"]`)!;
 const choice = (root: HTMLElement, part: string, item: string) =>
@@ -642,8 +608,7 @@ describe('warsztat: nawigacja klawiaturą i padem, porównanie statystyk', () =>
     const { panel } = setup((m) => m.debugAddData(100));
     const list = panel.root.querySelector('[role="tablist"]')!;
     expect(list.getAttribute('aria-orientation')).toBe('vertical');
-    // Zakładka Wydobycie jest ukryta, gdy nie ma ofert.
-    expect(tab(panel.root, 'extraction').hidden).toBe(true);
+    expect(tab(panel.root, 'extraction')).toBeNull();
     expect(selectedTab(panel.root)).toBe('weapon');
     tab(panel.root, 'weapon').dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),

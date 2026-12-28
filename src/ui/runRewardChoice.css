@@ -26,6 +26,27 @@
   margin: var(--sp-2) 0;
   font-size: var(--fs-26);
 }
+/* Stopień jakości łupu: kreski przy nadtytule. */
+.reward-choice__pips {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: var(--sp-2);
+  vertical-align: middle;
+}
+.reward-choice__pips i {
+  width: 14px;
+  height: 5px;
+  background: var(--c-line-strong);
+  transform: skewX(-20deg);
+}
+.reward-choice__pips .reward-choice__pip--on {
+  background: var(--c-accent-strong);
+}
+.reward-choice__round {
+  margin: 0 0 var(--sp-2);
+  color: var(--c-accent-strong);
+  font-weight: 600;
+}
 .reward-choice__hint {
   margin: 0;
   color: var(--c-text-muted);

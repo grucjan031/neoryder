@@ -77,7 +77,6 @@ export interface RunState {
   credits: number;
   /** Id posiadanych implantów, bez duplikatów. */
   implants: string[];
-  foundModules?: string[];
   stats: {
     kills: number;
     headshotKills?: number;
@@ -113,7 +112,6 @@ export interface RunSummary {
   threatLevel: number;
   layerReached: number;
   implants: string[];
-  foundModules?: string[];
   damage: RunDamageStats;
   /** Dane osiągnięć zebrane w runie; brak pola = nic nie naliczamy (stare zapisy). */
   achievements?: RunAchievementProgress;

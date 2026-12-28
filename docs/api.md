@@ -329,23 +329,6 @@ HUD reaguje na `status_applied`/`status_expired` gracza.
 Sklep warsztatu: `moddedWeapon(weaponId, moduleIds)` (`src/progression/moddedWeapon.ts`) zwraca definicję
 broni po łatkach modułów (podgląd statystyk, odrzut FPP); `MODULE_SLOTS` ma też slot `grip`.
 
-### Łup z elity i wydobycie (zapis v7)
-
-`RunEconomy.offerModules()` zwraca id dodatkowych modułów na ekranie nagrody
-po elicie. `chooseReward(implantId?, moduleId?)` waliduje wybór z obu ofert
-i kończy nagrodę jednym przejściem na mapę. `RunState.foundModules` i
-`RunSummary.foundModules` zawierają wyłącznie id zdobyte w tym runie.
-Brak pola oznacza pusty łup. `RunManager.addFoundModule(id)` dodaje znany
-moduł raz do aktywnego runu.
-
-`MetaManager.applyRun(summary, runId)` zapisuje w `MetaState.pendingExtractions`
-ofertę `{ runId, moduleIds }` razem z pozostałymi nagrodami. Zwycięstwo
-udostępnia wszystkie znalezione i jeszcze zablokowane moduły. Po śmierci
-rozmiar puli ogranicza `tuning.run.deathModulePoolSize`. W warsztacie
-`MetaManager.extractModule(runId, moduleId)` zużywa ofertę danego runu
-i dodaje trwałe odblokowanie `module:<id>`. Hub zapisuje obie zmiany
-w jednej migawce meta. Wznowienie rozliczenia używa istniejącej oferty.
-
 Rozszerzenie S4c-A: `MODULE_SLOTS = ['muzzle', 'cell', 'optic']`, typ `ModuleSlot`.
 Moduł wymaga `slot` i `visual: { shape, color }` (kształt zgodny ze slotem).
 `modulePatches` sortuje moduły według `MODULE_SLOTS`. Limit wynosi 3, po jednym
@@ -399,7 +382,8 @@ Kod: `src/progression/runRewardCards.ts`, dane `src/data/meta/runRewards.json` (
 
 - `RewardCard` (`src/core/metaTypes.ts`) to unia po `kind`: `weapon { weaponId }`, `module { moduleId, fits }`, `xp { amount }`, `data { amount }`; każda ma unikalne `id` w wyborze. Nowy rodzaj (np. `legendFragment`) = nowy wariant + schemat w `rewardCardSchema` + gałąź w `rollRunRewardCards`, `claimRewardCard` i `rewardCardView` (kompilator pilnuje kompletności).
 - `rollRunRewardCards(state: { unlocks, outcome, rewardMult }, rng, config): RewardCard[]` — czysta, deterministyczna.
-- `MetaState.pendingRewardChoice?: { runId, cards } | null` (zapis v9). `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
+- `rewardStage(state, config): 1–4` i `rollRunRewardChoice(state, rng, config): { cards, stage, round?, rounds?, next? } | null` — cały wybór ze stopniem jakości; trudne zwycięstwo ma w `next` drugi zestaw (id kart z dopiskiem `#2`).
+- `MetaState.pendingRewardChoice?: { runId, cards, stage?, round?, rounds?, next? } | null` (zapis v9, stopnie i drugi wybór od v15). `claimRunRewardCard` po pierwszej karcie przesuwa kolejny zestaw z `next` do `cards`. `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
 - `MetaManager.claimRunRewardCard(runId, cardId): RewardCard | null` (idempotentne: brak wyboru tego runu = `null`), `debugRollRewardChoice()`.
 - Zdarzenie `reward_card_claimed { runId, card }`. Komendy debug: `reward roll`, `reward claim <n>`, `reward legendary`, `legend give|reset`, `klaser`. Zdarzenia Klasera: `legend_completed { legendId, unlock }`, `head_beam { owner, from, to[] }`, `singularity_opened/closed` (zob. `docs/systems/klaser.md`).
 - Bronie `source: "drop"` odrzuca `buyUnlock` („Ta broń wypada tylko z nagrody po runie.”).

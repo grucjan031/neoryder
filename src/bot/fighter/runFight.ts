@@ -524,7 +524,6 @@ export async function runFight(
       if (screen === 'reward') {
         screens.actions.chooseReward!(
           pickImplant(config.path, screens.view.offers ?? []),
-          screens.view.moduleOffers?.[0],
         );
         if (scene.query('screen') === 'reward') screens.actions.next();
         continue;

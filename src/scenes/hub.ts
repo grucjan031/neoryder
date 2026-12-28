@@ -1227,14 +1227,15 @@ export class HubScene implements Scene {
     )
       return false;
     this.rewardChoice = showRunRewardChoice({
-      cards: pending.cards,
+      ...pending,
       claim: async (card) => {
         this.meta.claimRunRewardCard(pending.runId, card.id);
         await saveMetaManager(this.metaStore!, this.meta);
         this.metaBar?.refresh();
         this.screens.refresh?.();
         this.rewardChoice = null;
-        after?.();
+        // Trudny run: od razu drugi wybór, dopiero potem reszta wejścia do kryjówki.
+        if (!this.openRewardChoice(after)) after?.();
       },
     });
     return true;

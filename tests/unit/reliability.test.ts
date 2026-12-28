@@ -61,7 +61,7 @@ function fixtures(version: number) {
     delete historicalMeta.legendPity;
   }
   if (version < 9) delete historicalMeta.pendingRewardChoice;
-  if (version < 7) delete historicalMeta.pendingExtractions;
+  if (version >= 7 && version < 15) historicalMeta.pendingExtractions = [];
   if (version < 5) delete historicalMeta.achievements;
   if (version < 4) delete historicalMeta.campaign;
   const historicalRun: Record<string, unknown> = { ...state };
@@ -106,7 +106,6 @@ describe('Niezawodność zapisu', () => {
         createdAt: 100,
         updatedAt: 200,
         meta: {
-          pendingExtractions: [],
           pendingRewardChoice: null,
           legendFragments: {},
           legendPity: 0,
@@ -126,7 +125,7 @@ describe('Niezawodność zapisu', () => {
     },
   );
 
-  it('migracja meta v7 -> v10 dopisuje pendingRewardChoice: null i zachowuje wydobycie modułów', async () => {
+  it('migracja meta v7 -> v10 dopisuje pendingRewardChoice: null i daje moduł z czekającego wydobycia', async () => {
     const db = await database();
     const meta: Record<string, unknown> = {
       ...createStarterMetaState(),
@@ -141,9 +140,8 @@ describe('Niezawodność zapisu', () => {
     expect(loaded?.meta.legendFragments).toEqual({});
     expect(loaded?.meta.legendPity).toBe(0);
     expect(loaded?.meta.xp).toBe(321);
-    expect(loaded?.meta.pendingExtractions).toEqual([
-      { runId: 'a:1', moduleIds: ['holo'] },
-    ]);
+    expect(loaded?.meta.unlocks).toContain('module:holo');
+    expect(loaded?.meta).not.toHaveProperty('pendingExtractions');
     db.close();
   });
 

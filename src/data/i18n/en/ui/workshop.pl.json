@@ -56,13 +56,6 @@
       "mistrzowski": "Masterwork"
     }
   },
-  "extraction": {
-    "title": "Module extraction",
-    "choose": "Choose one module from run {seed}.",
-    "claim": "Extract {name}",
-    "saved": "Module unlocked. Install it in your loadout.",
-    "retry": "Retry extraction save"
-  },
   "unlocks": {
     "title": "Other unlocks",
     "owned": "Owned",
@@ -139,8 +132,7 @@
       "weapon": "Arsenal",
       "module": "Attachments",
       "equipment": "Equipment",
-      "unlocks": "Unlocks",
-      "extraction": "Extraction"
+      "unlocks": "Unlocks"
     },
     "pickHint": "Select an item from the list.",
     "priceFree": "free",
