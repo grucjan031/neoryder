@@ -19,7 +19,6 @@ import type { PowerDefinition } from '../../src/combat/powers/registry';
 import { SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
 import { generateBalance, renderReport } from '../../src/balance/report';
-import { bulwarSector, kuroganeSector } from '../../src/world/sectors';
 import { enemySchema } from '../../src/enemies/enemySchema';
 import { synergyDefinitions } from '../../src/progression/synergies';
 
@@ -481,18 +480,7 @@ describe('symulator TTK', () => {
       /Data wygenerowania \(UTC\): (\d{4}-\d{2}-\d{2})/,
     )?.[1];
     expect(date).toBeDefined();
-    // Tabela R5d w zapisanym raporcie używa fal sprzed Z2 dla seedów r5d-0…99.
-    const sectors = [kuroganeSector, bulwarSector];
-    const configs = sectors.map((sector) => sector.eliteTraits);
-    let markdown: string;
-    try {
-      for (const sector of sectors) delete sector.eliteTraits;
-      markdown = renderReport(generateBalance(), date!);
-    } finally {
-      sectors.forEach((sector, i) => {
-        sector.eliteTraits = configs[i];
-      });
-    }
+    const markdown = renderReport(generateBalance(), date!);
     expect(await format(markdown, { parser: 'markdown' })).toBe(checkedIn);
   });
 
