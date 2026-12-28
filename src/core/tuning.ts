@@ -2735,7 +2735,15 @@ export const tuning = {
      * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
      * Tkwiący w bryle przez `buriedS` wchodzi od nowa zawsze.
      */
-    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2, buriedS: 1.5 },
+    /** `fallenM`: tyle pod najniższą bryłą pokoju wróg uchodzi za wypadniętego z mapy. */
+    stranded: {
+      checkS: 0.5,
+      afterS: 9,
+      radiusM: 0.8,
+      climbM: 2,
+      buriedS: 1.5,
+      fallenM: 5,
+    },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,

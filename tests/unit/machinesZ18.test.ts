@@ -366,6 +366,36 @@ describe('pająk (#43)', () => {
     }
   });
 
+  it('ląduje na faktycznym podłożu, także wyższym niż miejsce startu', () => {
+    const c = setup({ playerZ: 30 });
+    // Posadzka podniesiona o 0,5 m wszędzie poza miejscem startu.
+    for (const [x, z] of [
+      [0, 12],
+      [0, -12],
+      [12, 0],
+      [-12, 0],
+    ] as const)
+      c.deps.world.createCollider(
+        ColliderDesc.cuboid(x ? 9.5 : 30, 0.25, z ? 9.5 : 30)
+          .setTranslation(x, 0.25, z)
+          .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
+      );
+    c.deps.world.step();
+    for (let seed = 0; seed < 12; seed++) {
+      const choice = pickHopPoint(
+        c.deps,
+        new Rng(`rampa${seed}`),
+        enemySchema.parse(spider).hop!,
+        { x: 0, y: 0, z: 0 },
+        { x: 0, y: 0.9, z: 14 },
+        30,
+        0.78,
+      );
+      expect(choice!.point.y).toBeGreaterThanOrEqual(0.5);
+      expect(choice!.point.y).toBeLessThan(0.6);
+    }
+  });
+
   it('skacze łukiem co kilka sekund: przysiad, lot do wybranego punktu, bezbronność po lądowaniu', () => {
     const c = setup({ playerZ: 12 });
     const enemy = c.spawn('spider');

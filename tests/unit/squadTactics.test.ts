@@ -423,3 +423,25 @@ it('jednorazowy odwrót poniżej 30% do żywego Sanitariusza', async () => {
   expect(e.current.shaken).toBe(false);
   expect(e.orders!.fled).toBe(true);
 });
+
+it('trasa do gracza nie przerywa zapowiedzi strzelca, który ma linię strzału', async () => {
+  const a = await setup();
+  const g = a.spawn('gunner', 0, 14.2);
+  // Gracz bliżej niż ulubiony dystans: strzelec celuje dopiero po chwili, a trasa ma jeszcze węzeł.
+  let aims = 0,
+    broken = 0;
+  let before = g.current.state;
+  for (let i = 0; i < 900; i++) {
+    g.routeToPlayer = true;
+    g.moveGoal = { x: 6, y: 0, z: 18 };
+    g.moveGoalFinal = false;
+    a.position.x = g.current.position.x;
+    a.position.z = g.current.position.z + 4;
+    a.step();
+    if (g.current.state === 'aim' && before !== 'aim') aims++;
+    if (before === 'aim' && g.current.state === 'reposition') broken++;
+    before = g.current.state;
+  }
+  expect(aims).toBeGreaterThan(0);
+  expect(broken).toBe(0);
+});
