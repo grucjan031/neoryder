@@ -179,10 +179,14 @@
   gap: 0.25rem;
   min-width: 0;
   padding: 3rem var(--sp-3) var(--sp-3);
+  /* Kreska ilustracji nie może przebijać spod tekstu, ile by miał linii. */
+  background: linear-gradient(transparent, rgb(7 10 20 / 78%) 3rem);
 }
 .mission-card__title {
   color: #fff;
   font: 700 var(--fs-20) / 1.15 var(--font-display);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--ink);
 }
 .mission-card__state {
   display: flex;
@@ -240,8 +244,10 @@
 .mission-card[aria-disabled='true'] > .mission-card__art {
   filter: grayscale(0.85) brightness(0.8);
 }
-.mission-card[aria-disabled='true']
-  :is(.mission-card__title, .mission-card__reward) {
+.mission-card[aria-disabled='true'] .mission-card__title {
+  color: var(--c-text);
+}
+.mission-card[aria-disabled='true'] .mission-card__reward {
   color: var(--c-text-muted);
 }
 .mission-card[aria-disabled='true'] .mission-card__icon {
