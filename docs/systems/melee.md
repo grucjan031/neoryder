@@ -51,12 +51,12 @@ ostrza zachowują dotychczasowe sterowanie.
 - **Lekki cios startuje od razu** po wciśnięciu (zero opóźnienia). `holdS` liczy się od wciśnięcia LPM. Gdy `holdS ≥ heavyHoldS` i stan to `idle` albo lekki cios **nie** w fazie `active` (czyli `windup` lub `recovery`), cios jest przerywany i następuje przejście w `charging` (bufor ataku zerowany). W fazie `active` przejście czeka na jej koniec. Z `heavy` i `charging` nie da się wejść w blok.
 - **Puszczenie LPM w `charging`:** `holdS ≥ heavyChargeS` → ciężki cios (`melee_swing` z `stage: 'heavy'`, etap 0), inaczej anulowanie do `idle`. Puszczenie poza `charging` tylko kasuje `holding`.
 - **Combo:** następny cios można zacząć w fazie `recovery` poprzedniego (o ile `stage < combo.length`) albo do `comboWindowS` po jego końcu (licznik `sinceSwingS` od `endSwing`); później (lub po ostatnim etapie, lub po ciężkim) combo wraca do etapu 1. W `idle` po `comboWindowS` etap resetuje się do 0. Etapy, obrażenia, odrzut, zasięg i szerokość łuku są w danych (`combo[]` 1–5 etapów, `heavy`).
-- **Bufor ataku** `attackBufferMs` (120 ms, maleje w czasie symulacji, nie w hitstopie): kliknięcie wykona się, gdy stan to `idle` albo `recovery` lekkiego ciosu. Kliknięcie w `windup`/`active`, po którym cios nie zdąży się skończyć w 120 ms, przepada. Niezerowy bufor ataku wyłącza też blok.
+- **Bufor ataku** `attackBufferMs` (120 ms, maleje w czasie symulacji, nie w hitstopie): kliknięcie wykona się, gdy stan to `idle` albo `recovery` lekkiego ciosu. Kliknięcie w `windup`/`active` lekkiego ciosu (poza ostatnim w combo) czeka do końca cięcia i nie przepada. Niezerowy bufor ataku wyłącza blok, ale świeże wciśnięcie PPM kasuje bufor: wygrywa ostatnia decyzja.
 - **Trafienia:** faza `active` zaczyna sprawdzać trafienia od kroku **po** przejściu z `windup`. W każdym kroku fazy aktywnej scena pyta o hurtboxy (`queryArc(reach, width, shape)`): `arc` = prostopadłościan o środku `oczy + patrzenie × reach/2`, połowy wymiarów `width/2` × **0,6** (stała `ARC_HALF_HEIGHT_M` w `bladeQueries.ts`, nie w tuningu) × `reach/2`, obrócony kwaternionem patrzenia (pitch+yaw); `spin` = kula o promieniu `reach` wokół oczu. Filtr: grupa Gracz → Wróg; jeden hurtbox na encję (o największym mnożniku). `Hitbox` (czas życia = długość fazy `active`) gwarantuje jedno trafienie na cel na cios; mnożnik hurtboxa (głowa ×1,5) mnoży obrażenia ze strike. Punkt trafienia łuku = `oczy + patrzenie × reach × 0,6`, kierunek = patrzenie; dla `spin` punkt = pozycja hurtboxa, kierunek = poziomo od gracza do celu (odrzut na zewnątrz).
 - **Hitstop** raz na cios, w kroku pierwszego trafienia: `tuning.time.hitstopLightMs` (40 ms) dla lekkiego, `hitstopHeavyMs` (80 ms) dla ciężkiego albo gdy w **tym samym kroku** padł cel (zabójstwo w późniejszym kroku nie podbija już hitstopu zwykłego cięcia). Wstrząs kamery wynika z `damage_dealt` (FpsCamera).
 - **Ciężki cios** dostaje tag `#heavy` (`PIERCE_BLOCK_TAG`) — przebija blok celu.
 - **Czasy faz:** `bazowy czas z tuning.melee × timeScale ostrza / attackSpeed`, gdzie `attackSpeed` (z `BladeDeps.attackSpeed()`, domyślnie 1) jest ograniczony do `[attackSpeedMin, attackSpeedMax]` i próbkowany na początku każdej fazy.
-- **Przerwanie przez blok:** PPM w `idle` albo w `windup`/`recovery` lekkiego ciosu (przy `guardBrokenS ≤ 0` i pustym buforze ataku) kończy cios i wchodzi w blok; w fazie `active` blok nie wchodzi.
+- **Przerwanie przez blok:** PPM w `idle` albo w `windup`/`recovery` lekkiego ciosu (przy `guardBrokenS ≤ 0` i pustym buforze ataku) kończy cios i wchodzi w blok; w fazie `active` blok nie wchodzi. Świeże PPM przerywa też ładowanie ciężkiego ciosu, a trzymane PPM jego odnowienie od części `heavyBlockCancel` (0,4).
 
 ## Wykończenia (Z3)
 
@@ -160,7 +160,7 @@ Testy obejmują `execute.test.ts`, `bladeSpecialScenes.test.ts`,
 
 Rzut i dash-cięcie: `dashCutGraceS 0.1`, `dashCutHeightM 1.2`, `throwSpinRadS 28`, `throwLengthM 1.1`, `throwThicknessM 0.04` (trzy ostatnie tylko render).
 
-Parowanie: `parryWindowMs 150`, `parryArcDeg 160`, `parryHitstopMs 60`, `parryShake 0.3`, `parryShakeS 0.2`, `meleeParryWindowMs 200`, `meleeParryStunS 0.9`, `meleeParryKnockback 4`, `meleeParrySparkM 0.8`, `meleeParrySparkOffsetYM -0.35`, `parrySpeedMult 1.8`, `parryDamageMult 2`. Wykończenia: patrz wyżej.
+Parowanie: `parryWindowMs 150`, `parryArcDeg 160`, `parryHitstopMs 60`, `parryShake 0.3`, `parryShakeS 0.2`, `meleeParryWindowMs 200`, `meleeParryStunS 0.9`, `meleeParryKnockback 4`, `meleeParrySparkM 0.8`, `meleeParrySparkOffsetYM -0.35`, `parrySpeedMult 1.8`, `parryDamageMult 2`. Idealne parowanie, seria, klepanie gardy i kontra: rozdział „Idealne parowanie i kontra”. Wykończenia: patrz wyżej.
 
 ## Scena `melee-test`
 
@@ -253,6 +253,14 @@ oraz tolerancję późnego kliknięcia.
 - **Efekt:** `ProjectileSystem.reflect` — pocisk zmienia właściciela i drużynę na gracza, leci w strzelca (`positionOf`, w razie braku — z powrotem po torze), szybciej ×`parrySpeedMult` (1,8) i mocniej ×`parryDamageMult` (2). Cel odbicia to pozycja strzelca + 1,2 m w górę. Emisja `parry_success { defender, projectile, attacker }` (energia +`powers.parryEnergy` = 10 przez `PlayerEnergy`), hitstop `parryHitstopMs` (60 ms), wstrząs `parryShake` (0,3) przez `parryShakeS` (0,2 s), bez kierunku.
 - Scena `?scene=parry-test`: wariant piaskownicy, w którym środkowy manekin co 1,6 s strzela wolnym pociskiem (9 m/s, 12 obrażeń) w gracza. Ćwiczenie: wciśnij PPM w ostatniej chwili.
 - Testy: `tests/unit/parry.test.ts` (prawdziwy Rapier: odbicie w oknie trafia strzelca ×2, blok poza oknem −70% bez odbicia, brak bloku = obrażenia, pocisk z tyłu nieparowany), `tests/e2e/parryTest.spec.ts`.
+
+## Idealne parowanie i kontra
+
+- **Idealne parowanie:** blok wciśnięty najwyżej `perfectParryMs` (75 ms) przed trafieniem. Pocisk wraca ×`perfectParryDamageMult` (1,5) mocniej, sparowany wróg jest ogłuszony ×`perfectParryStunMult` (1,4) dłużej, czas zwalnia do `perfectParrySlowmoScale` na `perfectParrySlowmoS`, iskier jest dwa razy więcej. Zdarzenia `parry_success` i `melee_parried` mają wtedy `perfect: true`.
+- **Seria:** po udanym parowaniu garda odbija jeszcze przez `parryChainMs` (140 ms), a każde kolejne odbicie odnawia ten czas. Jedna reakcja wystarcza na serię z karabinu.
+- **Klepanie gardy:** blok podniesiony do `parrySpamS` (0,35 s) po krótkim bloku, który nic nie zatrzymał, ma okno ×`parrySpamWindowScale` (0,5) i nie może być idealny.
+- **Kontra:** po sparowaniu ciosu wręcz przez `riposteWindowS` (0,9 s) ostrze tętni jaśniej, a pierwszy lekki cios to pchnięcie: ×`riposteDamageMult` (1,6) obrażeń, zasięg +`riposteReachM` (0,5 m), tag `#heavy` (przebija blok). Potem combo idzie dalej od drugiego ciosu.
+- **Widok:** `BladeView.parry` (`ageS`, `index`, `perfect`), `guardHitAgeS`, `riposte`, `riposteReadyS`.
 
 ## Parowanie ciosów wręcz
 

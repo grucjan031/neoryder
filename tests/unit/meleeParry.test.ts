@@ -71,6 +71,7 @@ function setup(enemyZ = -2, knowsPosition = true) {
     stepFor,
     health,
     blade,
+    bus,
     parried: () => parried,
     successes,
     points,
@@ -157,7 +158,7 @@ describe('parowanie ciosów wręcz', () => {
 
   it('parowanie wręcz liczy się jako parry_success (bez pocisku), iskra przed graczem', () => {
     const t = setup();
-    t.stepFor(0.05, ['block']);
+    t.stepFor(0.12, ['block']);
     t.hit(['#melee']);
     expect(t.successes).toEqual([
       { defender: t.player, projectile: null, attacker: t.enemy },
@@ -186,6 +187,39 @@ describe('parowanie ciosów wręcz', () => {
     expect(t.energy.current).toBe(full);
     t.hit(['#melee']);
     expect(t.energy.current).toBeLessThan(full);
+  });
+
+  it('idealne parowanie: znacznik w zdarzeniach i krótkie zwolnienie czasu', () => {
+    const t = setup();
+    const slow: number[] = [];
+    t.bus.on('slowmo', (e) => slow.push(e.durationS));
+    t.stepFor(0.05, ['block']);
+    t.hit(['#melee']);
+    expect(t.successes[0]).toMatchObject({ perfect: true });
+    expect(slow).toEqual([tuning.melee.perfectParrySlowmoS]);
+    expect(t.blade.view().parry).toMatchObject({ index: 1, perfect: true });
+  });
+
+  it('po parowaniu garda odbija jeszcze chwilę, potem zostaje zwykły blok', () => {
+    const t = setup();
+    t.stepFor(0.18, ['block']);
+    expect(t.hit(['#melee'])).toBe(0);
+    t.stepFor(0.1, ['block']);
+    expect(t.hit(['#melee'])).toBe(0);
+    t.stepFor(tuning.melee.parryChainMs / 1000 + 0.05, ['block']);
+    expect(t.hit(['#melee'])).toBeGreaterThan(0);
+    expect(t.parried()).toBe(2);
+  });
+
+  it('klepanie gardy zwęża okno, a przerwa je przywraca', () => {
+    const t = setup();
+    t.stepFor(0.05, ['block']);
+    t.stepFor(0.05, []);
+    t.stepFor(0.15, ['block']);
+    expect(t.hit(['#melee'])).toBeGreaterThan(0);
+    t.stepFor(tuning.melee.parrySpamS + 0.1, []);
+    t.stepFor(0.15, ['block']);
+    expect(t.hit(['#melee'])).toBe(0);
   });
 
   it('bez parowania nie ma parry_success', () => {

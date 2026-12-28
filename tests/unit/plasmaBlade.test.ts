@@ -8,6 +8,7 @@ import { ResourcePool } from '../../src/core/resource';
 import { Stats } from '../../src/core/stats';
 import { tuning } from '../../src/core/tuning';
 import { DamageSystem, Health } from '../../src/combat/damage';
+import { PIERCE_BLOCK_TAG } from '../../src/combat/damage/types';
 import type { Hurtbox } from '../../src/combat/damage';
 import { PlasmaBlade } from '../../src/combat/melee/plasmaBlade';
 import {
@@ -359,5 +360,78 @@ describe('blok', () => {
     c.step(input(['block']));
     c.step(input(['block']), 6);
     expect(c.blade.view().blockAgeS).toBeCloseTo(6 * SIM_DT);
+  });
+});
+
+describe('kontra i wyjścia do gardy', () => {
+  /** Blok, sparowany cios wroga i puszczenie gardy. */
+  function parried() {
+    const c = setup();
+    const at = { x: 0, y: 0, z: -2 };
+    const deps = (c.blade as unknown as { deps: { positionOf?: unknown } })
+      .deps;
+    deps.positionOf = () => at;
+    c.step(input(['block'], ['block']), 8);
+    c.damage.deal(c.player, { amount: 20, source: c.enemy, tags: ['#melee'] });
+    c.step();
+    return c;
+  }
+  const click = input(['attack'], ['attack']);
+
+  it('pierwszy cios po sparowaniu jest mocniejszy i przebija blok, następny już zwykły', () => {
+    const c = parried();
+    expect(c.playerHealth.current).toBe(100);
+    expect(c.blade.view().riposteReadyS).toBeGreaterThan(0);
+    c.step(click);
+    expect(c.blade.view().riposte).toBe(true);
+    c.step(input(), 14);
+    const base = plasmaBladeDefinition.combo[0]!.damage;
+    expect(c.dealt()).toEqual([base * c.t.melee.riposteDamageMult]);
+    expect(
+      (
+        c.log.find((e) => e.type === 'damage_dealt')!
+          .payload as GameEvents['damage_dealt']
+      ).tags,
+    ).toContain(PIERCE_BLOCK_TAG);
+    c.step(click);
+    expect(c.blade.view()).toMatchObject({ stage: 2 });
+    expect(c.blade.view().riposte).toBeUndefined();
+  });
+
+  it('szansa na kontrę mija', () => {
+    const c = parried();
+    c.step(input(), c.steps(c.t.melee.riposteWindowS));
+    c.step(click);
+    expect(c.blade.view().riposte).toBeUndefined();
+  });
+
+  it('klik na początku cięcia nie przepada', () => {
+    const c = setup();
+    c.step(click);
+    c.step(input(), 1);
+    c.step(click);
+    c.step(input(), 14);
+    expect(
+      c.log
+        .filter((e) => e.type === 'melee_swing')
+        .map((e) => (e.payload as GameEvents['melee_swing']).stage),
+    ).toEqual([1, 2]);
+  });
+
+  it('garda przerywa ładowanie i końcówkę ciężkiego ciosu, ale nie samo cięcie', () => {
+    const c = setup();
+    c.step(click);
+    c.step(input(['attack']), c.steps(0.4));
+    expect(c.blade.view().state).toBe('charging');
+    c.step(input(['attack', 'block'], ['block']));
+    expect(c.blade.view().state).toBe('blocking');
+    c.step(input(), 30);
+    c.step(click);
+    c.step(input(['attack']), c.steps(c.t.melee.heavyChargeS));
+    c.step(input([], [], ['attack']));
+    c.step(input(['block'], ['block']), 5);
+    expect(c.blade.view().state).toBe('heavy');
+    c.step(input(['block']), c.steps(c.t.melee.heavyRecoveryS * 0.8));
+    expect(c.blade.view().state).toBe('blocking');
   });
 });

@@ -537,9 +537,13 @@ describe('F3-16 Boss', () => {
     }
     expect(parried).toHaveBeenCalledOnce();
     expect(reflected).toHaveBeenCalledOnce();
+    const perfect = parried.mock.calls[0]![0].perfect === true;
     expect(f.damage.health(f.player)?.current).toBe(1000);
     expect(f.damage.health(f.boss.id)?.current).toBe(
-      900 - fan.damage * f.settings.melee.parryDamageMult,
+      900 -
+        fan.damage *
+          f.settings.melee.parryDamageMult *
+          (perfect ? f.settings.melee.perfectParryDamageMult : 1),
     );
   });
 

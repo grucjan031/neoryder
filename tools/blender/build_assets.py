@@ -2223,6 +2223,12 @@ def _fpp_forearm_gear(rig, basis, side):
 
 
 def build_player_arm(side: str):
+    """Gotowa ręka gracza: szkielet z `hand_base`, siatka i mapy z `player_arm.py`."""
+    import player_arm
+    return player_arm.assemble(side)
+
+
+def hand_base(side: str):
     """Taktyczna rękawica na anatomicznej dłoni: ciągła skinowana siatka + sztywne części na kościach.
 
     Construction coordinates are glTF metres. Bone Y follows each finger; bone X

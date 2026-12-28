@@ -1117,6 +1117,32 @@ export const tuning = {
         { t: 1, pos: [0, 0, 0], rot: [0, 0, 0] },
       ],
     } satisfies import('../render/fppInspect').InspectTuning,
+    /** Ramię w kadrze (tylko render): bark i kierunek łokcia prawej ręki w układzie kamery, granica zgięcia nadgarstka. */
+    arm: {
+      shoulder: [0.24, -0.34, 0.12] as [number, number, number],
+      elbowPole: [0.75, -1, 0.15] as [number, number, number],
+      forearmM: 0.27,
+      upperarmM: 0.3,
+      wristMaxRad: 1.1,
+    },
+    /** Ruch ostrza na ekranie (tylko render): przejścia między pozami, rozpęd, odrzuty po parowaniu i na gardzie. */
+    swing: {
+      windupBlendS: 0.06,
+      activeBlendS: 0.04,
+      guardBlendS: 0.075,
+      idleBlendS: 0.16,
+      followT: 0.32,
+      followThroughFrac: 0.18,
+      chargeShakeM: 0.0022,
+      chargeShakeRadS: 62,
+      throwS: 0.28,
+      parryKickS: 0.3,
+      parryKickM: 0.075,
+      parryKickRad: 0.5,
+      guardKickS: 0.22,
+      guardKickM: 0.06,
+      guardKickRad: 0.16,
+    },
     swapS: 0.24,
     /** Render dłoni: metry, radiany i sekundy czasu klatki; bez wpływu na symulację. */
     swapDropM: 0.8,
@@ -1810,6 +1836,23 @@ export const tuning = {
     /** Iskra parowania wręcz: odległość od oczu w stronę atakującego i przesunięcie w pionie względem oczu [m] (ujemne = niżej). */
     meleeParrySparkM: 0.8,
     meleeParrySparkOffsetYM: -0.35,
+    /** Idealne parowanie: blok wciśnięty najwyżej tyle ms przed trafieniem; mocniejsze ogłuszenie, odbicie i zwolnienie czasu. */
+    perfectParryMs: 75,
+    perfectParryStunMult: 1.4,
+    perfectParryDamageMult: 1.5,
+    perfectParrySlowmoScale: 0.35,
+    perfectParrySlowmoS: 0.14,
+    /** Po udanym parowaniu garda odbija jeszcze przez tyle ms, więc jedna reakcja wystarcza na serię. */
+    parryChainMs: 140,
+    /** Klepanie gardy: blok podniesiony tyle s po krótkim, pustym bloku ma węższe okno. */
+    parrySpamS: 0.35,
+    parrySpamWindowScale: 0.5,
+    /** Kontra: pierwszy lekki cios w tym czasie po sparowaniu ciosu wręcz; mocniejszy, dłuższy i przebija blok. */
+    riposteWindowS: 0.9,
+    riposteDamageMult: 1.6,
+    riposteReachM: 0.5,
+    /** Od tej części odnowienia ciężkiego ciosu można już podnieść gardę (0–1). */
+    heavyBlockCancel: 0.4,
     parrySpeedMult: 1.8,
     parryDamageMult: 2,
     /** Samonaprowadzany odbity pocisk celuje w tors: ułamek wysokości stopy–środek ciała dodany nad środek. */
