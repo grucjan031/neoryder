@@ -8668,7 +8668,478 @@
       "model": "blk_cable_tray",
       "position": { "x": 2.275, "y": 1.113, "z": 33.28 },
       "yaw": -1.571
-    }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -10.335, "y": 1.113, "z": -8.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -10.19, "y": 1, "z": -3.95 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": -10.374, "y": 1, "z": 0.31 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -10.16, "y": 1, "z": 5.92 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -9.81, "y": 1, "z": 1.65 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -8.1, "y": 1.113, "z": -10.41 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -3.95, "y": 1, "z": -10.165 },
+      "yaw": 3.142
+    },
+    { "model": "brk_pipe_wall", "position": { "x": -8, "y": 1, "z": 10.235 } },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 10.235, "y": 1, "z": -8 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 5.4, "y": 1.113, "z": -10.41 },
+      "yaw": 3.142
+    },
+    { "model": "brk_pipe_wall", "position": { "x": 5.5, "y": 1, "z": 10.235 } },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 10.235, "y": 1, "z": 5.5 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 39.565, "y": 1.113, "z": -9.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 39.71, "y": 1, "z": -4.95 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 39.565, "y": 1.113, "z": 5.4 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 39.81, "y": 1, "z": 9.55 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 66.185, "y": 1, "z": -9 },
+      "yaw": 1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": 66.3, "y": 1, "z": -3.39 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 66.315, "y": 1, "z": 0.87 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 66.36, "y": 1.113, "z": 5.02 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 66.215, "y": 1, "z": 9.17 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -8.1, "y": 1.113, "z": -75.305 },
+      "yaw": 3.142
+    },
+    { "model": "brk_pipe_wall", "position": { "x": -8, "y": 1, "z": -73.91 } },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 7.9, "y": 1.113, "z": -75.305 },
+      "yaw": 3.142
+    },
+    { "model": "brk_pipe_wall", "position": { "x": 8, "y": 1, "z": -73.91 } },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -13.345, "y": 1.113, "z": 41.9 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -13.2, "y": 1, "z": 46.05 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": -13.384, "y": 1, "z": 50.31 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -13.17, "y": 1, "z": 55.92 },
+      "yaw": -1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": -12.715, "y": 1, "z": 42.51 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -12.8, "y": 1, "z": 46.77 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -12.655, "y": 1.113, "z": 52.42 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -11.1, "y": 1.113, "z": 39.665 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -6.95, "y": 1, "z": 39.71 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -4.05, "y": 1, "z": 39.81 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -11.85, "y": 1, "z": 40.19 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -8.45, "y": 1, "z": 40.29 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": -5.05, "y": 1, "z": 40.19 }
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 13.17, "y": 1, "z": 42 },
+      "yaw": 1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": 13.385, "y": 1, "z": 47.61 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 13.3, "y": 1, "z": 51.87 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 13.345, "y": 1.113, "z": 56.02 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 5.4, "y": 1.113, "z": 39.565 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 9.55, "y": 1, "z": 39.71 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 3.65, "y": 1, "z": 40.19 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 7.05, "y": 1, "z": 40.29 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 10.45, "y": 1, "z": 40.19 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 12.21, "y": 1, "z": 42.15 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 12.21, "y": 1, "z": 45.05 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 12.21, "y": 1, "z": 47.95 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 12.21, "y": 1, "z": 51.35 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 12.21, "y": 1, "z": 54.25 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 12.21, "y": 1, "z": 57.15 },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 13.2, "y": 1, "z": 44.65 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 13.2, "y": 1, "z": 47.55 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 13.3, "y": 1, "z": 50.45 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 13.2, "y": 1, "z": 53.35 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 13.2, "y": 1, "z": 58.75 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -37.785, "y": 1.113, "z": -92.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -32.39, "y": 1, "z": -92 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -35.6, "y": 1.113, "z": -94.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -35.5, "y": 1, "z": -89.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -30.785, "y": 1.113, "z": -87.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -25.39, "y": 1, "z": -87 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -28.6, "y": 1.113, "z": -89.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -28.5, "y": 1, "z": -84.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -23.785, "y": 1.113, "z": -82.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -18.39, "y": 1, "z": -82 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -21.6, "y": 1.113, "z": -84.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -21.5, "y": 1, "z": -79.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -16.785, "y": 1.113, "z": -92.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -11.39, "y": 1, "z": -92 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -14.6, "y": 1.113, "z": -94.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -14.5, "y": 1, "z": -89.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -9.785, "y": 1.113, "z": -87.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -4.39, "y": 1, "z": -87 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -7.6, "y": 1.113, "z": -89.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -7.5, "y": 1, "z": -84.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -2.785, "y": 1.113, "z": -82.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 2.61, "y": 1, "z": -82 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": -0.6, "y": 1.113, "z": -84.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": -0.5, "y": 1, "z": -79.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 4.215, "y": 1.113, "z": -87.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 9.61, "y": 1, "z": -87 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 6.4, "y": 1.113, "z": -89.285 },
+      "yaw": 3.142
+    },
+    { "model": "brk_pipe_wall", "position": { "x": 6.5, "y": 1, "z": -84.88 } },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 11.215, "y": 1.113, "z": -92.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 16.61, "y": 1, "z": -92 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 13.4, "y": 1.113, "z": -94.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 13.5, "y": 1, "z": -89.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 18.215, "y": 1.113, "z": -82.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 23.61, "y": 1, "z": -82 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 20.4, "y": 1.113, "z": -84.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 20.5, "y": 1, "z": -79.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 25.215, "y": 1.113, "z": -87.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 30.61, "y": 1, "z": -87 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 27.4, "y": 1.113, "z": -89.285 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 27.5, "y": 1, "z": -84.88 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 32.215, "y": 1.113, "z": -92.1 },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 37.61, "y": 1, "z": -92 },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 34.4, "y": 1.113, "z": -94.285 },
+      "yaw": 3.142
+    },
+    { "model": "brk_pipe_wall", "position": { "x": 34.5, "y": 1, "z": -89.88 } }
   ],
   "signs": [
     {
@@ -9189,6 +9660,536 @@
       "yaw": 11.899999999999999,
       "opacity": 0.7,
       "grounded": true
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": -10.17, "y": 2.1, "z": 0 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": -6.25, "y": 2.1, "z": -10.145 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": -6.25, "y": 2.1, "z": 10.145 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": 10.145, "y": 2.1, "z": -6.25 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": 6.25, "y": 2.1, "z": -10.145 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": 6.25, "y": 2.1, "z": 10.145 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": 10.145, "y": 2.1, "z": 6.25 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": 39.83, "y": 2.1, "z": -6.75 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": 39.83, "y": 2.1, "z": 6.75 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": 66.195, "y": 2.1, "z": 0 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": -8, "y": 2.1, "z": -75.04 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": -8, "y": 2.1, "z": -74 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": 8, "y": 2.1, "z": -75.04 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": 8, "y": 2.1, "z": -74 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": -13.18, "y": 2.1, "z": 50 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": -7.75, "y": 2.1, "z": 39.83 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": -7.75, "y": 2.1, "z": 40.17 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": 13.18, "y": 2.1, "z": 50 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": 7.75, "y": 2.1, "z": 39.83 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": 7.75, "y": 2.1, "z": 40.17 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": -37.52, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": -32.48, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": -35, "y": 2.1, "z": -94.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": -30.52, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": -25.48, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": -28, "y": 2.1, "z": -89.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": -23.52, "y": 2.1, "z": -82 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": -18.48, "y": 2.1, "z": -82 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": -21, "y": 2.1, "z": -84.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": -16.52, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": -11.48, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": -14, "y": 2.1, "z": -94.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": -9.52, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": -4.48, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": -7, "y": 2.1, "z": -89.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": -2.52, "y": 2.1, "z": -82 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": 2.52, "y": 2.1, "z": -82 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": 0, "y": 2.1, "z": -84.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": 4.48, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": 9.52, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": 7, "y": 2.1, "z": -89.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": 11.48, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": 16.52, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": 14, "y": 2.1, "z": -94.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": 18.48, "y": 2.1, "z": -82 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": 23.52, "y": 2.1, "z": -82 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": 21, "y": 2.1, "z": -84.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": { "x": 25.48, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": { "x": 30.52, "y": 2.1, "z": -87 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": { "x": 28, "y": 2.1, "z": -89.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": { "x": 32.48, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": { "x": 37.52, "y": 2.1, "z": -92 },
+      "size": { "w": 1.6, "h": 2.4 },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": { "x": 35, "y": 2.1, "z": -94.02 },
+      "size": { "w": 4.8, "h": 2.4 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
     },
     {
       "texture": "mtr_ad_puls",

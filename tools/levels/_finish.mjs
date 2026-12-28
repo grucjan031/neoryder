@@ -846,6 +846,60 @@ export function finisher(level) {
 
   /** Miejsce bez rekwizytów: tam sonda znalazła ciasną szczelinę. */
   const avoid = (x, z, r = 1.6, y = 0) => keep.push(around({ x, y, z }, r));
+  /**
+   * Duże gładkie bryły bez modelu (przegrody w poprzek trasy, przyczółki): plakat na środku i drobiazgi obok,
+   * po obu stronach. `hug` ich nie widzi, bo szuka ścian wzdłuż jednego pasa.
+   */
+  const faces = (x0, x1, items, art, { min = 4, space = 1.6 } = {}) => {
+    let n = 0;
+    for (const b of [...level.blocks]) {
+      const { position: p, size: q } = b;
+      if (b.model || b.visible === false || b.ceiling || b.walkable) continue;
+      if (Object.values(b.rotation ?? {}).some(Boolean)) continue;
+      if (
+        p.x < x0 ||
+        p.x > x1 ||
+        q.y < 2.6 ||
+        /neon|light|glass/.test(b.material ?? '')
+      )
+        continue;
+      const y = Math.max(0, p.y - q.y / 2) > 0.3 ? p.y - q.y / 2 : 0;
+      for (const [axis, u, w] of [
+        ['z', 'z', 'x'],
+        ['x', 'x', 'z'],
+      ]) {
+        if (q[u] < min || q[u] > 24) continue;
+        for (const side of [-1, 1]) {
+          const at = { axis, face: p[w] + (side * q[w]) / 2, into: side };
+          const f = D.frame(at);
+          const h = Math.min(2.4, q.y - 1.4);
+          const [x, py, z] = f.at(p[u], y + 0.9 + h / 2, 0.08);
+          const thin = 0.04,
+            wide = h * 0.55;
+          const spot =
+            axis === 'z'
+              ? aabb(x, py, z, thin, h, wide * 2)
+              : aabb(x, py, z, wide * 2, h, thin);
+          if (h > 1.2 && free(spot, { margin: 0, reserve: false })) {
+            f.poster(art[n % art.length], p[u], y + 0.9 + h / 2, h, 0.02);
+            add(spot);
+            n++;
+          }
+          hug(p[u] - q[u] / 2, p[u] + q[u] / 2, items, {
+            axis,
+            y,
+            mid: at.face + side * 1.2,
+            sides: [-side],
+            lane: 1,
+            reach: 1.4,
+            hang: 1,
+            space,
+          });
+        }
+      }
+    }
+    return n;
+  };
   /** Trasa gracza: wzdłuż łamanej zostaje 3,5 m wolnej drogi. */
   const route = (points, y = 0) => {
     for (let i = 1; i < points.length; i++) {
@@ -860,6 +914,7 @@ export function finisher(level) {
     ...D,
     beStrict,
     route,
+    faces,
     heal,
     avoid,
     hug,

@@ -665,6 +665,8 @@ files.set('missions/' + id, {
         },
       );
   }
+  // Szczytowy blok był gołą kostką.
+  F.faces(90, 110, [], ['mtr_ad_helixa', 'mtr_ad_nereida', 'mtr_ad_puls']);
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

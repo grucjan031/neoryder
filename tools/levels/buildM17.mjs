@@ -1316,6 +1316,25 @@ for (const s of level.sections)
     ],
     { axis: 'z', hang: 1, lane: 1.2, reach: 24, space: 4 },
   );
+  // Przegrody i przyczółki w poprzek trasy były gołymi płytami.
+  F.faces(
+    -36,
+    66,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    [
+      'mtr_ad_helixa',
+      'blm_iskra_lives',
+      'mtr_ad_puls',
+      'mtr_ad_ramen',
+      'blm_no_gods',
+      'mtr_ad_nereida',
+    ],
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

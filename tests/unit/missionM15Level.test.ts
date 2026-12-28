@@ -49,7 +49,7 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
   ).toEqual([
     [1366, 598, 0, 112, 91, 30],
     [1008, 580, 0, 182, 95, 11],
-    [513, 366, 0, 45, 47, 8],
+    [513, 429, 0, 71, 47, 8],
     [854, 570, 0, 169, 97, 21],
     [1270, 761, 0, 181, 92, 12],
     [1378, 608, 0, 46, 73, 19],
@@ -60,7 +60,7 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
     [756, 238, 0, 164, 58, 16],
     [1034, 449, 0, 128, 58, 13],
     [1920, 599, 0, 100, 166, 14],
-    [1320, 358, 0, 239, 50, 14],
+    [1320, 546, 0, 274, 50, 14],
   ]);
 });
 it('oddala ładunek od wszystkich punktów spawnu i stanowisk', () => {

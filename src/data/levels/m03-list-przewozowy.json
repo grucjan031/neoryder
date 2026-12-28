@@ -11208,6 +11208,566 @@
         "z": 9.876
       },
       "yaw": 3.142
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 26.715,
+        "y": 1.113,
+        "z": 7.9
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 26.96,
+        "y": 1,
+        "z": 12.05
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 29.11,
+        "y": 1,
+        "z": 6
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 29.225,
+        "y": 1,
+        "z": 11.61
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 26.815,
+        "y": 1.113,
+        "z": -12.4
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 26.86,
+        "y": 1,
+        "z": -8.25
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 29.11,
+        "y": 1,
+        "z": -11.8
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 29.225,
+        "y": 1,
+        "z": -6.19
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 26.715,
+        "y": 6.113,
+        "z": -2.1
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 26.96,
+        "y": 6,
+        "z": 2.05
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 29.11,
+        "y": 6,
+        "z": -2
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 29.04,
+        "y": 6,
+        "z": 2.25
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 28.715,
+        "y": 1.113,
+        "z": 16.4
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 41.04,
+        "y": 1,
+        "z": 17.15
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 29.65,
+        "y": 1,
+        "z": 13.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 32.55,
+        "y": 1,
+        "z": 13.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 35.45,
+        "y": 1,
+        "z": 13.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 38.35,
+        "y": 1,
+        "z": 13.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 31,
+        "y": 1,
+        "z": 20.01
+      }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 36.61,
+        "y": 1,
+        "z": 20.225
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 83.46,
+        "y": 1,
+        "z": -13.15
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 83.46,
+        "y": 1,
+        "z": -6.75
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 84.54,
+        "y": 1,
+        "z": -11.15
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 84.54,
+        "y": 1,
+        "z": -6.75
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 83.46,
+        "y": 1,
+        "z": 4.65
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 83.46,
+        "y": 1,
+        "z": 11.05
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 84.54,
+        "y": 1,
+        "z": 4.65
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 84.54,
+        "y": 1,
+        "z": 11.05
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 129.034,
+        "y": 1.113,
+        "z": -14.725
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 127.784,
+        "y": 1,
+        "z": -11.86
+      }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 84.315,
+        "y": 1.113,
+        "z": 15.9
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 110.04,
+        "y": 1,
+        "z": 15.15
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 131.46,
+        "y": 1,
+        "z": -7.55
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 132.61,
+        "y": 1,
+        "z": -12.7
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 132.54,
+        "y": 1,
+        "z": -7.45
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 131.46,
+        "y": 1,
+        "z": 4.65
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 131.46,
+        "y": 1,
+        "z": 7.55
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 132.54,
+        "y": 1,
+        "z": 4.65
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 132.54,
+        "y": 1,
+        "z": 7.55
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 132.785,
+        "y": 1.113,
+        "z": 12.2
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 132.215,
+        "y": 1.113,
+        "z": 17.4
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 150.04,
+        "y": 1,
+        "z": 18.15
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 136.15,
+        "y": 1,
+        "z": 14.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 139.05,
+        "y": 1,
+        "z": 14.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 141.95,
+        "y": 1,
+        "z": 14.86
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 145.35,
+        "y": 1,
+        "z": 14.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 148.25,
+        "y": 1,
+        "z": 14.96
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 134.5,
+        "y": 1,
+        "z": 21.01
+      }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 140.11,
+        "y": 1,
+        "z": 21.225
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 144.37,
+        "y": 1,
+        "z": 21.04
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 147.27,
+        "y": 1,
+        "z": 21.04
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 175.26,
+        "y": 5.5,
+        "z": -2.35
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 175.26,
+        "y": 5.5,
+        "z": 2.05
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 177.11,
+        "y": 5.5,
+        "z": -1
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 224.715,
+        "y": 5.613,
+        "z": -1.1
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 226.81,
+        "y": 5.5,
+        "z": -1
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": {
+        "x": 205.815,
+        "y": 3.613,
+        "z": -58.1
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 205.86,
+        "y": 3.5,
+        "z": -53.95
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 205.96,
+        "y": 3.5,
+        "z": -51.05
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 239.96,
+        "y": 3.5,
+        "z": -61.35
+      },
+      "yaw": -1.571
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 268.04,
+        "y": 3.5,
+        "z": -61.35
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 300.01,
+        "y": 3.5,
+        "z": -58
+      },
+      "yaw": 1.571
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 300.225,
+        "y": 3.5,
+        "z": -52.39
+      },
+      "yaw": 1.571
     }
   ],
   "decals": [
@@ -11700,6 +12260,448 @@
       },
       "yaw": 0,
       "surface": "floor"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": {
+        "x": 26.98,
+        "y": 2.1,
+        "z": 9.1
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": {
+        "x": 29.02,
+        "y": 2.1,
+        "z": 9.1
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": {
+        "x": 26.98,
+        "y": 2.1,
+        "z": -9.15
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": {
+        "x": 29.02,
+        "y": 2.1,
+        "z": -9.15
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": {
+        "x": 26.98,
+        "y": 7.1,
+        "z": 0
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": {
+        "x": 29.02,
+        "y": 7.1,
+        "z": 0
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": {
+        "x": 28.98,
+        "y": 2.1,
+        "z": 17
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": {
+        "x": 35,
+        "y": 2.1,
+        "z": 20.02
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": {
+        "x": 83.48,
+        "y": 2.1,
+        "z": -9.15
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": {
+        "x": 84.52,
+        "y": 2.1,
+        "z": -9.15
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": {
+        "x": 83.48,
+        "y": 2.1,
+        "z": 9
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": {
+        "x": 84.52,
+        "y": 2.1,
+        "z": 9
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": {
+        "x": 129.317,
+        "y": 2.1,
+        "z": -14.46
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": {
+        "x": 129.317,
+        "y": 2.1,
+        "z": -11.98
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": {
+        "x": 131.48,
+        "y": 2.1,
+        "z": -9.6
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": {
+        "x": 132.52,
+        "y": 2.1,
+        "z": -9.6
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": {
+        "x": 131.48,
+        "y": 2.1,
+        "z": 9.6
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": {
+        "x": 132.52,
+        "y": 2.1,
+        "z": 9.6
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": {
+        "x": 132.48,
+        "y": 2.1,
+        "z": 18
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": {
+        "x": 141.25,
+        "y": 2.1,
+        "z": 14.98
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "position": {
+        "x": 141.25,
+        "y": 2.1,
+        "z": 21.02
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "position": {
+        "x": 177.02,
+        "y": 6.6,
+        "z": 0
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_no_gods",
+      "position": {
+        "x": 224.98,
+        "y": 6.6,
+        "z": 0
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "position": {
+        "x": 226.72,
+        "y": 6.6,
+        "z": 0
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "position": {
+        "x": 205.98,
+        "y": 4.6,
+        "z": -54
+      },
+      "size": {
+        "w": 1.6,
+        "h": 2.4
+      },
+      "yaw": -1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
+    },
+    {
+      "texture": "blm_iskra_lives",
+      "position": {
+        "x": 300.02,
+        "y": 4.6,
+        "z": -54
+      },
+      "size": {
+        "w": 4.8,
+        "h": 2.4
+      },
+      "yaw": 1.571,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true,
+      "textureFolder": "posters"
     },
     {
       "texture": "mtr_ad_puls",
