@@ -119,24 +119,23 @@ import {
 import { poolStaticMeshes } from '../render/staticPool';
 import { wallTrim } from '../world/wallTrim';
 import { FppViewModel } from '../render/fppViewModel';
-import {
-  queryBladeArc,
-  queryBladeSegment,
-  queryBladeSpin,
-} from '../combat/melee/bladeQueries';
+import { queryBladeSegment } from '../combat/melee/bladeQueries';
 import { FlyingBlade } from '../render/flyingBlade';
 import {
   BoxGeometry,
-  Euler,
   Group,
   InstancedMesh,
   Matrix4,
   Mesh,
-  Quaternion,
   Vector3,
   Material,
 } from 'three';
-import type { BufferGeometry, Object3D, Scene as ThreeScene } from 'three';
+import type {
+  BufferGeometry,
+  Euler,
+  Object3D,
+  Scene as ThreeScene,
+} from 'three';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
@@ -148,13 +147,8 @@ import type { InputSnapshot } from '../core/input';
 import type { Vec3 } from '../core/math';
 import { loadSettings } from '../core/save';
 import { Stats, type StatModifier } from '../core/stats';
-import {
-  DamageSystem,
-  Health,
-  Hurtboxes,
-  struckHurtbox,
-} from '../combat/damage';
-import type { HitShape } from '../combat/melee/bladeSchema';
+import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
+import { CombatQueries } from './combatQueries';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
@@ -202,12 +196,7 @@ import {
   enemyRegistry,
 } from '../enemies/registry';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
-import {
-  CollisionGroup,
-  initPhysics,
-  interactionGroups,
-  shotObstacles,
-} from '../physics';
+import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
 import {
   FpsCamera,
   adsFovScale,
@@ -423,8 +412,7 @@ export class RoomScene implements Scene {
   private simulationBossHp = NaN;
   private readonly geometries = new Set<BufferGeometry>();
   private readonly off: (() => void)[] = [];
-  private readonly tmpEuler = new Euler(0, 0, 0, 'YXZ');
-  private readonly tmpQuat = new Quaternion();
+  private queries!: CombatQueries;
   private state: 'playing' | 'dead' = 'playing';
   private elapsedS = 0;
   private cleared = false;
@@ -823,6 +811,13 @@ export class RoomScene implements Scene {
       loadSettings(),
       playerDefaults,
       this.platformFloors,
+    );
+    this.queries = new CombatQueries(
+      this.rapier,
+      this.world,
+      this.hurtboxes,
+      this.player,
+      ctx.tuning,
     );
     this.footing = new Footing(this.layout, ctx.tuning);
     ctx.audio?.setFloors(this.layout.blocks);
@@ -1256,7 +1251,8 @@ export class RoomScene implements Scene {
         tryExecute: () => this.execute.tryExecute(),
         perks: this.perks.blade,
         energy: this.energy.pool,
-        queryArc: (reach, width, shape) => this.queryArc(reach, width, shape),
+        queryArc: (reach, width, shape) =>
+          this.queries.queryArc(reach, width, shape),
         querySegment: (from, to, radius, dash, dir) =>
           queryBladeSegment(
             this.world,
@@ -1293,7 +1289,7 @@ export class RoomScene implements Scene {
     this.createEquipment();
     this.debris = new DebrisSystem({
       maxDebris: ctx.tuning.vfx.maxDebris,
-      walls: (pos, dir, dist) => this.castDebrisWall(pos, dir, dist),
+      walls: (pos, dir, dist) => this.queries.castDebrisWall(pos, dir, dist),
       tuning: ctx.tuning.vfx,
     });
     this.debrisView = new DebrisRenderer(this.debris);
@@ -2400,7 +2396,8 @@ export class RoomScene implements Scene {
         ownerPosition: () => this.player.getState().position,
         applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
         recoverAimKick: (deg) => this.player.recoverAimKick(deg),
-        castBeam: (origin, dir, rangeM) => this.castBeam(origin, dir, rangeM),
+        castBeam: (origin, dir, rangeM) =>
+          this.queries.castBeam(origin, dir, rangeM),
         gadget: {
           statuses: this.statuses,
           kindOf: (id) => this.entities.kind(id),
@@ -2490,103 +2487,8 @@ export class RoomScene implements Scene {
     });
   }
 
-  private castBeam(origin: Vec3, dir: Vec3, rangeM: number) {
-    const ray = new this.rapier.Ray(origin, dir);
-    const hit = this.world.castRayAndGetNormal(
-      ray,
-      rangeM,
-      true,
-      undefined,
-      interactionGroups(
-        CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | shotObstacles,
-      ),
-      undefined,
-      undefined,
-      (collider) => {
-        const box = this.hurtboxes.get(collider.handle);
-        return box
-          ? box.entity !== this.player.id
-          : !collider.isSensor() &&
-              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
-      },
-    );
-    const distance = hit?.timeOfImpact ?? rangeM;
-    const box = hit && struckHurtbox(this.world, this.hurtboxes, ray, hit);
-    return {
-      target: box?.entity ?? null,
-      ...(box?.headshot ? { headshot: true } : {}),
-      distance,
-      point: {
-        x: origin.x + dir.x * distance,
-        y: origin.y + dir.y * distance,
-        z: origin.z + dir.z * distance,
-      },
-    };
-  }
-
-  private aim(): { origin: Vec3; dir: Vec3 } {
-    const s = this.player.getState();
-    const t = this.ctx.tuning.player;
-    const cosP = Math.cos(s.pitch);
-    return {
-      origin: {
-        x: s.position.x,
-        y: s.position.y + s.height / 2 - (t.capsuleHeight - t.eyeHeight),
-        z: s.position.z,
-      },
-      dir: {
-        x: -Math.sin(s.yaw) * cosP,
-        y: Math.sin(s.pitch),
-        z: -Math.cos(s.yaw) * cosP,
-      },
-    };
-  }
-
-  private queryArc(reach: number, width: number, shape: HitShape = 'arc') {
-    const { origin, dir } = this.aim();
-    if (shape === 'spin')
-      return queryBladeSpin(this.world, this.hurtboxes, origin, reach);
-    const s = this.player.getState();
-    this.tmpEuler.set(s.pitch, s.yaw, 0, 'YXZ');
-    this.tmpQuat.setFromEuler(this.tmpEuler);
-    return queryBladeArc(
-      this.world,
-      this.hurtboxes,
-      {
-        x: origin.x + dir.x * reach * 0.5,
-        y: origin.y + dir.y * reach * 0.5,
-        z: origin.z + dir.z * reach * 0.5,
-      },
-      {
-        x: this.tmpQuat.x,
-        y: this.tmpQuat.y,
-        z: this.tmpQuat.z,
-        w: this.tmpQuat.w,
-      },
-      reach,
-      width,
-    );
-  }
-
-  private castDebrisWall(
-    origin: Vec3,
-    dir: Vec3,
-    max: number,
-  ): { distance: number; normal: Vec3 } | null {
-    const hit = this.world.castRayAndGetNormal(
-      new this.rapier.Ray(origin, dir),
-      max,
-      false,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-    );
-    return hit
-      ? {
-          distance: hit.timeOfImpact,
-          normal: { x: hit.normal.x, y: hit.normal.y, z: hit.normal.z },
-        }
-      : null;
+  private aim() {
+    return this.queries.aim();
   }
 
   private castWall(
@@ -2594,20 +2496,8 @@ export class RoomScene implements Scene {
     dir: Vec3,
     max: number,
     ignoreCollider?: number,
-  ): number | null {
-    const hit = this.world.castRay(
-      new this.rapier.Ray(origin, dir),
-      max,
-      true,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-      undefined,
-      undefined,
-      ignoreCollider === undefined
-        ? undefined
-        : (collider) => collider.handle !== ignoreCollider,
-    );
-    return hit ? hit.timeOfImpact : null;
+  ) {
+    return this.queries.castWall(origin, dir, max, ignoreCollider);
   }
 
   // ----------------------------------------------------------------- pętla
