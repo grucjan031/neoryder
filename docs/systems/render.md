@@ -335,6 +335,7 @@ oddzielnie, nie zmieniając wartości `tuning.render`.
 | `pixelRatio`      | 0,75             | 1      | 0 = DPR urządzenia | Koszt pikseli rośnie kwadratowo; high zachowuje wcześniejsze pełne DPR, bez nowego limitu 2                                                                               |
 | `outline`         | 0                | 1      | 1                  | Kolor + normalne/głębia + kompozycja: 3 przebiegi; low korzysta ze zwykłego renderu                                                                                       |
 | `aoSamples`       | 0                | 8      | 16                 | Cień otoczenia: próbki na piksel bufora 1/2; 0 pomija trzy przebiegi (low omija też cały pipeline)                                                                        |
+| `keyShadowSize`   | 0                | 1024   | 2048               | Bok mapy cieni światła kluczowego; 0 pomija przebieg                                                                                                                      |
 | `bloom`           | 0                | 1      | 1                  | Maska sceny i 4 rozmycia; low pomija wszystkie                                                                                                                            |
 | `bloomResolution` | 0,5 (nieaktywny) | 0,5    | 1                  | Mnożnik rozdzielczości: medium maska 1/4 bufora, rozmycia 1/8; high jak wcześniej 1/2 i 1/4                                                                               |
 | `reflections`     | 0                | 0      | 1                  | Odbita scena emisyjna + 2 rozmycia w 1/2; medium usuwa 3 przebiegi                                                                                                        |
@@ -496,6 +497,7 @@ liczbę wrogów, wynik `god`, błędy strony i ostatnie średnie profilera.
 | `color`                                                                 | `outline.ts`: kolor świata i viewmodelu; w low zwykły render                                           |
 | `normals`                                                               | `outline.ts`: normalne/głębia (również wariant mokrych materiałów) i viewmodel                         |
 | `ao`                                                                    | `ambientOcclusion.ts`: okluzja i dwa rozmycia w 1/2 rozdzielczości                                     |
+| `shadow`                                                                | `keyShadows.ts`: mapa głębi od strony światła kluczowego                                               |
 | `reflections`                                                           | `reflections.ts`: przygotowanie odbitej kamery, maska emisji i rozmycia                                |
 | `reflectionMask`, `reflectionBlurX`, `reflectionBlurY`                  | `bloom.ts` / `fullscreen.ts`: maska odbicia i dwa rozmycia                                             |
 | `bloom`                                                                 | `bloom.ts`: cały bloom selektywny                                                                      |
@@ -868,6 +870,28 @@ Koszt etapu `ao` na RTX 3060 Laptop, 1920×1080, mediana trzech pomiarów (karta
 zadaniami): high 0,82 ms w `run23` i 0,73 ms w `run26` (najwyżej 0,98 ms), medium 0,72 i 0,40 ms.
 Dochodzą 3 wywołania rysowania. Różnica w etapach `color` i `composite` ginie w szumie (do ok. 4 ms),
 więc koszt samego kształtowania światła nie jest zmierzony.
+
+### Cienie światła kluczowego (`src/render/keyShadows.ts`)
+
+Postacie, meble i ściany rzucają miękki, chłodny cień na podłogę i na siebie. Jeden przebieg na
+klatkę (etap `shadow`) rysuje samą głębię od strony światła kluczowego (`KEY_LIGHT_DIRECTION`, ten sam
+kierunek co `StyleLights.key`) do mapy `quality.keyShadowSize` (0 / 1024 / 2048). Kwadrat o boku
+2 × `halfSizeM` leży przed graczem i przesuwa się o całe teksele, więc brzegi nie migoczą. Kompozycja
+próbkuje mapę z położenia piksela w świecie: żaden materiał sceny nie zna cieni i nic się nie
+kompiluje od nowa.
+
+- **Sufity:** nic powyżej oka + `aboveEyeM` nie rzuca cienia, inaczej całe wnętrze byłoby w cieniu.
+  Poziom nie reaguje na skok; po zmianie piętra (`stepM`) dochodzi płynnie.
+- **Kto rzuca:** nieprzezroczyste siatki. Wypadają poświaty, listowie, obiekty z `noOutline` oraz
+  `userData.noShadow` (lustra i woda, które w `onBeforeRender` robią zdjęcie sceny). Postać poza kadrem
+  gracza nie rzuca cienia, bo rysowanie budzi jej animację.
+- **Kto przyjmuje:** powierzchnie zwrócone do światła, z normalną. Emisja, środki jasnych plam lamp,
+  ręce, broń i niebo zostają bez cienia.
+- **Kiedy działa** (`keyShadowStrength()`): `keyShadow.enabled`, kamera perspektywiczna, jakość medium
+  lub high i motyw z `citySurfaceDetail > 0`. Motyw `white` bez zmian.
+
+Parametry: `tuning.keyShadow`. Koszt na RTX 4070, 1920×1080, high: karta 0,52 ms (kryjówka),
+0,22 ms (`run1`), 0,35 ms (`run29`); procesor 0,4–0,6 ms.
 
 ### Światło na powierzchniach (`src/render/lightShaping.ts`)
 

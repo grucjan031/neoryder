@@ -120,6 +120,7 @@ export class Mirror {
         );
     };
     const mesh = new Mesh(mirrorGeometry(def), this.material);
+    mesh.userData.noShadow = true;
     mesh.onBeforeRender = (renderer, scene, camera, _geometry, material) => {
       if (
         material !== this.material ||

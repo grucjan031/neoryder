@@ -456,6 +456,8 @@ export const tuning = {
       particleDensity: 0.25,
       heightFog: 0,
       shadows: 0,
+      /** Bok mapy cieni światła kluczowego w tekselach (0 = bez cieni). */
+      keyShadowSize: 0,
     },
     medium: {
       pixelRatio: 1,
@@ -469,6 +471,7 @@ export const tuning = {
       particleDensity: 0.5,
       heightFog: 1,
       shadows: 0,
+      keyShadowSize: 1024,
     },
     high: {
       pixelRatio: 0,
@@ -482,6 +485,7 @@ export const tuning = {
       particleDensity: 1,
       heightFog: 1,
       shadows: 0,
+      keyShadowSize: 2048,
     },
   },
   /**
@@ -533,6 +537,27 @@ export const tuning = {
     emissiveEnd: 0.97,
     /** Udział cienia na czerwieni wrogów (0..1). */
     enemyShare: 0.4,
+  },
+  /**
+   * Cienie rzucane od światła kluczowego (render/keyShadows.ts): postacie, meble i ściany w zasięgu mapy
+   * wokół gracza. Poza `render`, jak `ao`; działa przy `citySurfaceDetail` > 0 i `quality.keyShadowSize` > 0.
+   */
+  keyShadow: {
+    enabled: 1,
+    strength: 1,
+    /** Barwa pełnego cienia (mnożnik koloru): chłodny granat zamiast czerni. */
+    color: '#7880a8',
+    /** Pół boku mapy i jej przesunięcie przed gracza (m). */
+    halfSizeM: 24,
+    aheadM: 15,
+    /** Nic powyżej oka + tyle metrów nie rzuca cienia (sufity); zmiana wysokości oka, która to przesuwa. */
+    aboveEyeM: 1.3,
+    stepM: 1.5,
+    followPerS: 3,
+    /** Promień rozmycia brzegu (teksele) i zapasy przeciw samozacienianiu. */
+    softnessTexels: 1.6,
+    normalBiasM: 0.05,
+    depthBias: 0.0004,
   },
   /** Światło na powierzchniach (render/lightShaping.ts); w motywie `white` bez wpływu. */
   surfaceLight: {

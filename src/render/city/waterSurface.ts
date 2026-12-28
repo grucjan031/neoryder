@@ -169,6 +169,7 @@ export class WaterSurface {
         : new PlaneGeometry(def.size.x, def.size.z);
     const mesh = new Mesh(shape.rotateX(-Math.PI / 2), this.material);
     // Raz, w przebiegu koloru, zapamiętaj rzeczywiste sklepienie i światła nad wodą.
+    mesh.userData.noShadow = true;
     mesh.onBeforeRender = (renderer, scene, camera, _geometry, material) => {
       if (
         material !== this.material ||

@@ -175,8 +175,8 @@ function fixture() {
 it.each([
   ['low', 0.75, 1, 0],
   // W tym 3 przebiegi cienia otoczenia (1/2 rozdzielczości).
-  ['medium', 1, 11, 80],
-  ['high', 2, 14, 320],
+  ['medium', 1, 12, 80],
+  ['high', 2, 15, 320],
 ] as const)(
   'applyQuality %s zmienia prawdziwy pipeline bez WebGL',
   (profile, ratio, passes, maskWidth) => {
@@ -225,6 +225,7 @@ it('high zachowuje zapisane wartości sprzed Z9, motyw i pełne DPR', () => {
     particleDensity: 1,
     heightFog: 1,
     shadows: 0,
+    keyShadowSize: 2048,
   });
   const f = fixture();
   const before = { ...tuning.render };
