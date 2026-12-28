@@ -238,6 +238,8 @@ export function addEnemyRim(
   material: Material,
   rimScale: number,
   suit = false,
+  /** Sama krawędź i daleka sylwetka, bez malowania pancerza (skóra Chimery). */
+  rimOnly = false,
 ): void {
   const scale = rimScale.toFixed(2);
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
@@ -255,8 +257,9 @@ export function addEnemyRim(
       .replace('#include <common>', `#include <common>${declarations}`)
       .replace(
         '#include <emissivemap_fragment>',
-        `#include <emissivemap_fragment>${surface(suit)}${emission(scale)}`,
+        `#include <emissivemap_fragment>${rimOnly ? '' : surface(suit)}${emission(scale)}`,
       );
   };
-  material.customProgramCacheKey = () => `enemyRim${scale}`;
+  material.customProgramCacheKey = () =>
+    `enemyRim${scale}${rimOnly ? 'edge' : ''}`;
 }

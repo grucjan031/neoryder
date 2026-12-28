@@ -137,7 +137,7 @@ export class EnemyBody {
     restM = 0,
   ): void {
     if (this.gone || !this.definition || !this.extra.length) return;
-    if (motionSet(this.definition))
+    if (motionSet(this.definition) || this.definition.chimera)
       advanceGait(this.definition, snapshot, snapshot);
     const frame = sampleHitboxPose(this.definition, snapshot);
     if (!frame) return;
