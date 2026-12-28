@@ -77,8 +77,7 @@ export class FppOffhand {
       this.elapsed = Math.min(this.elapsed, durationS * g.outAt);
     const t = this.elapsed / durationS;
     const active = t < 1;
-    this.root.visible =
-      this.enabled && ((shown === 'gun' && support !== null) || active);
+    this.root.visible = this.enabled && (support !== null || active);
     // Szybkie wejście ręki i łagodniejszy powrót; zerowa prędkość na szczycie.
     const raise = g.windEnd * RAISE;
     const amount = !active
@@ -93,15 +92,20 @@ export class FppOffhand {
       Math.max(0, (t - g.windEnd) / (g.outAt - g.windEnd)),
     );
     const k = 1 - (1 - throwing) ** 3;
-    const basePose = shown === 'gun' ? supportPose : 'relaxed';
+    const basePose =
+      shown === 'gun' ? supportPose : support ? 'gripBlade' : 'relaxed';
     if (t < g.windEnd) this.rig.setPose(basePose, g.wind.pose, amount);
     else if (t < g.holdUntil) this.rig.setPose(g.wind.pose, g.out.pose, k);
     else this.rig.setPose(basePose, g.out.pose, amount);
     this.rig.straighten();
-    if (shown === 'gun' && support) {
+    if (support) {
       this.base
         .copy(support)
-        .multiply(this.rig.socketMatrix('socket_support').invert());
+        .multiply(
+          this.rig
+            .socketMatrix(shown === 'blade' ? 'socket_blade' : 'socket_support')
+            .invert(),
+        );
     } else {
       this.quaternion.setFromEuler(REST.rot);
       this.base

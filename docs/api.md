@@ -1893,11 +1893,13 @@ z walidowanych danych), `socketMatrix(name): Matrix4` względem root oraz `dispo
 Z macierzą kamery (w układzie rodzica dłoni) wywołuje `reach(camera)`: dłoń zostaje na miejscu,
 a przedramię i kość `upperarm` układają się do barku poza kadrem. `straighten()` cofa to zgięcie.
 Modele i ich geometrie należą do cache; rig zwalnia tylko własne materiały i bryłę zastępczą.
-`FppBlade` zawiera rig prawej dłoni i rig lewego ostrza bliźniaczego;
+`FppBlade` zawiera rig prawej dłoni i rig lewego ostrza bliźniaczego.
+Po `place` metoda `supportMatrix(): Matrix4 | null` zwraca macierz świata dla
+`socket_blade` lewej dłoni (tylko pojedyncze ostrze w ręku, ważna do kolejnej klatki).
 `FppBlaster` zawiera prawą dłoń i udostępnia `supportMatrix(): Matrix4 | null`
 w przestrzeni świata dla lewej dłoni (null przy braku węzła support).
 `FppOffhand(bus, owner, tuning)` obsługuje lewą dłoń wolną/podpierającą,
-`place(cameraMatrix, frameDt, shown, twin, supportMatrix)` odczytuje wyłącznie
+`place(cameraMatrix, frameDt, shown, twin, supportMatrix, supportPose?)` odczytuje wyłącznie
 stan renderu i zdarzenie `power_used` właściciela. Bliźniacze blokują gest mocy.
 `FppMotion.place(cameraMatrix, frameDt, horizontalSpeed, heldView?)` zwraca
 macierz kamery z opadem zamiany i kołysaniem; nie zmienia kamery ani symulacji.

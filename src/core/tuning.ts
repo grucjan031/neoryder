@@ -1128,6 +1128,7 @@ export const tuning = {
       forearmM: 0.27,
       upperarmM: 0.3,
       wristMaxRad: 1.1,
+      gripWristMaxRad: 0.68,
     },
     /** Ruch ostrza na ekranie (tylko render): przejścia między pozami, rozpęd, odrzuty po parowaniu i na gardzie. */
     swing: {
@@ -2382,6 +2383,13 @@ export const tuning = {
     clusterDelayMinS: 0.3,
     clusterDelayMaxS: 0.6,
     maxProjectiles: 256,
+    /** Odrzut modelu FPP po strzale: cofnięcie, podrzut i tłumiony powrót. */
+    viewRecoil: {
+      backM: 0.06,
+      pitchRad: 0.12,
+      damping: 14,
+      frequencyRadS: 18,
+    },
     /** Błysk wylotu w widoku FPP (render, czas rzeczywisty): czas trwania w s i promień w m. */
     muzzleFlashS: 0.06,
     muzzleFlashSize: 0.14,

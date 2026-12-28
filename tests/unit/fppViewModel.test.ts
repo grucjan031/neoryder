@@ -51,7 +51,7 @@ describe('FppViewModel', () => {
       const [blade, gun, offhand] = view.root.children;
       expect(blade?.visible).toBe(shown === 'blade');
       expect(gun?.visible).toBe(shown === 'gun');
-      expect(offhand?.visible).toBe(false);
+      expect(offhand?.visible).toBe(shown === 'blade');
     },
   );
 
@@ -80,7 +80,7 @@ describe('FppViewModel', () => {
       held: 'blade',
       horizontalSpeed: 0,
     });
-    expect(view.root.children[2]?.visible).toBe(false);
+    expect(view.root.children[2]?.visible).toBe(true);
     bus.emit('power_used', { user: 1, power: 'push' });
     view.place(new Matrix4(), 0, {
       blade: idle,
@@ -130,7 +130,13 @@ describe('FppViewModel', () => {
       blade.root.visible &&= shown === 'blade';
       gun.root.visible = shown === 'gun';
       gun.place(handMatrix, 1 / 60);
-      offhand.place(handMatrix, 1 / 60, shown, false, gun.supportMatrix());
+      offhand.place(
+        handMatrix,
+        1 / 60,
+        shown,
+        false,
+        shown === 'blade' ? blade.supportMatrix() : gun.supportMatrix(),
+      );
       view.place(camera, 1 / 60, {
         blade: idle,
         held: hands,

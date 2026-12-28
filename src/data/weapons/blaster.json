@@ -17,13 +17,14 @@
   "previewPitch": 0.16,
   "ironSight": { "rear": [0, 0.091, 0.039], "front": [0, 0.091, -0.157] },
   "grip": {
-    "offset": [0.0013, -0.014, 0.002],
+    "offset": [0.002, -0.006, -0.005],
     "pose": "gripGun",
     "firePose": "gripGunFire",
     "support": {
-      "offset": [-0.03, 0.085, 0],
-      "rotation": [0.9, 0.2, -1.1],
+      "offset": [-0.0198, 0.0577, -0.045],
+      "rotation": [-0.864, -0.079, -1.661],
       "pose": "supportPistol"
-    }
+    },
+    "rotation": [0, -0.63, 0]
   }
 }

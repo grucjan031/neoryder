@@ -55,9 +55,6 @@ const TWO_HAND_SUPPORT_YAW = -1.4;
 const TWO_HAND_SUPPORT_FORWARD = -0.08;
 const TWO_HAND_SUPPORT_PITCH = 0.8;
 const TWO_HAND_SUPPORT_Z = -0.15;
-const RECOIL_BACK = 0.06;
-const RECOIL_PITCH = 0.12;
-const RECOIL_RECOVER = 14;
 const FALLBACK_MODEL = 'blaster';
 const CAMERA_FORWARD = new Vector3(0, 0, -1);
 
@@ -233,7 +230,7 @@ export class FppBlaster {
   private detachModules: (() => void) | undefined;
   private heat = 0;
   private overheated = false;
-  private recoil = 0;
+  private shotAgeS = Infinity;
   /** Mnożnik odrzutu bieżącej broni z jej modułów (`recoilScale` definicji). */
   private recoilScale = 1;
   private flashLeft = 0;
@@ -266,13 +263,14 @@ export class FppBlaster {
       }),
       bus.on('weapon_fired', ({ owner: who }) => {
         if (who !== owner) return;
-        this.recoil = 1;
+        this.shotAgeS = 0;
         this.flashLeft = this.tuning.weapons.muzzleFlashS;
         this.applyFlashSetting();
       }),
       bus.on('weapon_switched', ({ owner: who, weapon }) => {
         if (who !== owner) return;
         this.weaponId = weapon;
+        this.shotAgeS = Infinity;
         this.sightReady = false;
         this.recoilScale = recoilScaleOf(weapon, this.modulesOf(weapon));
         this.wanted = this.modelOf(weapon) ?? FALLBACK_MODEL;
@@ -474,7 +472,7 @@ export class FppBlaster {
     this.refreshSkin();
     const dt = Math.max(0, Math.min(frameDt, 0.1));
     this.time += dt;
-    this.recoil *= Math.exp(-RECOIL_RECOVER * dt);
+    this.shotAgeS += dt;
     const pulse = this.overheated ? 0.5 + 0.5 * Math.sin(this.time * 18) : 0;
     const heat = Math.min(1, this.heat);
     if (this.overheated)
@@ -498,19 +496,24 @@ export class FppBlaster {
     const { m, q, e, v, s } = this.tmp;
     const pose = this.twoHanded ? TWO_HAND_POSE : POSE;
     const k = Math.min(1, Math.max(0, aim));
+    const kick = this.tuning.weapons.viewRecoil;
+    const age = this.shotAgeS;
+    const phase = Number.isFinite(age) ? age * kick.frequencyRadS : 0;
     const recoil =
-      this.recoil *
+      (Number.isFinite(age) ? Math.exp(-kick.damping * age) : 0) *
       this.recoilScale *
       (1 + (this.tuning.player.aim.recoil - 1) * k);
     q.setFromEuler(pose.rot).slerp(this.sight.rotation, k);
     if (recoil > 0) {
       e.setFromQuaternion(q, 'YXZ');
-      e.x += recoil * RECOIL_PITCH * (1 - k);
+      // Lufa podnosi się chwilę po cofnięciu, po czym lekko opada poniżej pozycji wyjściowej.
+      e.x +=
+        recoil * kick.pitchRad * (Math.cos(phase) + Math.sin(phase)) * (1 - k);
       q.setFromEuler(e);
     }
     this.eyePosition(v).applyQuaternion(this.sight.rotation).negate();
     v.lerpVectors(pose.pos, v, k);
-    v.z += recoil * RECOIL_BACK;
+    v.z += recoil * kick.backM * Math.cos(phase);
     m.compose(v, q, s);
     this.root.matrix.multiplyMatrices(cameraMatrix, m);
     this.root.matrixWorldNeedsUpdate = true;

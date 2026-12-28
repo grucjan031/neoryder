@@ -18,6 +18,7 @@ import type { BladeView } from '../combat/melee/plasmaBlade';
 import { tuning } from '../core/tuning';
 import { clearBladeGlowState, setBladeGlowState } from './bladeGlowState';
 import { applyStyle, getMaterial } from './materials';
+import { bladeGrip } from './handPoses';
 import { HandRig } from './handRig';
 import {
   BROKEN_POSE,
@@ -28,6 +29,11 @@ import {
   SPIN_POSE,
   SWINGS,
   THROW_POSE,
+  TWO_HAND_IDLE,
+  TWO_HAND_SWINGS,
+  TWO_HAND_BLOCK,
+  TWO_HAND_DASH,
+  TWO_HAND_BROKEN,
   followThrough,
   mirrorPose,
   mirrorSwing,
@@ -292,32 +298,47 @@ export class FppBlade {
     return model;
   }
 
+  private readonly support = new Matrix4();
+  private readonly lowerGrip = new Matrix4()
+    .makeRotationZ(bladeGrip.supportRollRad)
+    .setPosition(0, 0, bladeGrip.supportOffsetM);
+
+  private get twoHanded(): boolean {
+    return !this.def.offhand && !this.def.doubleEnded;
+  }
+
+  supportMatrix(): Matrix4 | null {
+    return this.twoHanded && this.hands.main.visible ? this.support : null;
+  }
+
   private poseFor(view: BladeView, hand: Hand): BladePose {
     const main = hand === 'main';
-    const idle = main ? POSE_IDLE : OFF_IDLE;
+    const idle = !main ? OFF_IDLE : this.twoHanded ? TWO_HAND_IDLE : POSE_IDLE;
     const t = tuning.hands.swing;
     if (view.flight !== null) {
       // Dłoń idzie za rzuconym ostrzem i wraca otwarta, gotowa je złapać.
       const reach = Math.max(0, 1 - view.flight.ageS / t.throwS);
       return main ? mixPose(idle, THROW_POSE, easeInOut(reach)) : idle;
     }
+    const swings = this.twoHanded ? TWO_HAND_SWINGS : SWINGS;
     const adapt = (p: BladePose): BladePose => (main ? p : mirrorPose(p));
     if (view.state === 'idle' && view.execution)
       return main
-        ? this.swingPose(view.execution, idle, SWINGS.execution!)
+        ? this.swingPose(view.execution, idle, swings.execution!)
         : idle;
     const spin = this.def.heavyShape === 'spin';
     if (view.state === 'blocking') {
-      const block = adapt(POSE_BLOCK);
+      const block = this.twoHanded ? TWO_HAND_BLOCK : adapt(POSE_BLOCK);
       if (main) return block;
       return {
         pos: block.pos.clone().setY(block.pos.y - OFF_BLOCK_DROP_M),
         rot: block.rot,
       };
     }
+    if (view.state === 'dashCut' && this.twoHanded) return TWO_HAND_DASH;
     if (view.state === 'dashCut')
       return main || this.def.offhand ? adapt(DASH_POSE) : idle;
-    const heavy = main ? SWINGS.heavy! : mirrorSwing(SWINGS.heavy!);
+    const heavy = main ? swings.heavy! : mirrorSwing(swings.heavy!);
     if (view.state === 'charging') {
       const pose = mixPose(
         idle,
@@ -332,7 +353,9 @@ export class FppBlade {
       return pose;
     }
     if (view.state === 'heavy') {
-      if (!spin) return this.swingPose(view, idle, heavy);
+      // Puszczenie naładowanego ataku nie powtarza zamachu od spoczynku.
+      if (view.phase === 'windup') return spin ? adapt(SPIN_POSE) : heavy.start;
+      if (!spin) return this.swingPose(view, idle, heavy, true);
       const held = adapt(SPIN_POSE);
       return this.swingPose(view, idle, {
         start: held,
@@ -347,7 +370,7 @@ export class FppBlade {
         if (step && step.hand !== hand) return idle;
         key = step?.swing ?? '1';
       } else if (!main) return idle;
-      const cut = SWINGS[view.riposte ? 'riposte' : key] ?? SWINGS[1]!;
+      const cut = swings[view.riposte ? 'riposte' : key] ?? swings[1]!;
       // Lewe ostrze w bliźniaczych tnie lustrzanie do prawego.
       return this.swingPose(view, idle, main ? cut : mirrorSwing(cut));
     }
@@ -355,7 +378,7 @@ export class FppBlade {
     if (broken > 0)
       return mixPose(
         idle,
-        adapt(BROKEN_POSE),
+        this.twoHanded ? TWO_HAND_BROKEN : adapt(BROKEN_POSE),
         easeInOut(Math.min(1, broken * 2)),
       );
     return idle;
@@ -365,10 +388,15 @@ export class FppBlade {
     view: Pick<BladeView, 'phase' | 'phaseT'>,
     idle: BladePose,
     cut: Swing,
+    charged = false,
   ): BladePose {
     if (view.phase === 'windup')
       return mixPose(idle, cut.start, easeOut(view.phaseT));
-    if (view.phase === 'active') return swingAt(cut, easeOut(view.phaseT));
+    if (view.phase === 'active') {
+      // Ciężkie cięcie rozpędza się od zatrzymania, lekkie wchodzi z prędkością zamachu.
+      const u = view.phaseT;
+      return swingAt(cut, charged ? easeInOut(u) : u + u * u * (1 - u));
+    }
     // Najpierw rozpęd za cięciem, potem powrót do postawy.
     const { followT, followThroughFrac } = tuning.hands.swing;
     const past = followThrough(cut, followThroughFrac);
@@ -388,8 +416,8 @@ export class FppBlade {
     const key = [
       view.state,
       view.stage,
-      view.phase,
-      view.execution?.phase,
+      // Fazy jednego cięcia mają wspólne krańcowe pozy. Ponowny blend zatrzymywał ruch.
+      !!view.execution,
       view.flight !== null,
     ].join();
     if (track.shown && key !== track.key) {
@@ -523,6 +551,9 @@ export class FppBlade {
       }
       hand.matrix.multiplyMatrices(cameraMatrix, m);
       hand.matrixWorldNeedsUpdate = true;
+      if (name === 'main' && this.twoHanded && hand.visible) {
+        this.support.multiplyMatrices(hand.matrix, this.lowerGrip);
+      }
       const item = this.fxItems[name === 'main' ? 0 : 1]!;
       item.model = hand.children[0] ?? null;
       item.visible = hand.visible && this.root.visible;
