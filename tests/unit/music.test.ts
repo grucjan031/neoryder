@@ -5,15 +5,8 @@ import { tuning } from '../../src/core/tuning';
 import { MusicSystem } from '../../src/audio/music';
 import type { MusicTimer } from '../../src/audio/music';
 import { MusicDirector } from '../../src/audio/musicDirector';
-import {
-  ALL_MUSIC_LOOPS,
-  CALM_VARIANTS,
-  MUSIC_LOOPS,
-  compileTrack,
-  loadMusic,
-  noteToMidi,
-} from '../../src/audio/musicSchema';
-import type { MusicState } from '../../src/audio/musicSchema';
+import { ALL_MUSIC_LOOPS, loadMusic } from '../../src/audio/musicSchema';
+import type { MusicLoopId, MusicState } from '../../src/audio/musicSchema';
 import type { AudioBackend } from '../../src/audio/synth';
 import acts from '../../src/data/audio/acts.json';
 import { actPalettesSchema } from '../../src/audio/musicSchema';
@@ -42,8 +35,9 @@ it('paleta misji, skradanie, alarm i powrót do szafy', () => {
   director.dispose();
 });
 
-it('kwestia ścisza osobną szynę muzyki i przywraca ją po zamknięciu', () => {
-  const { music, fake } = setupMusic();
+it('kwestia ścisza osobną szynę muzyki i przywraca ją po zamknięciu', async () => {
+  const { music, fake, load } = setupMusic();
+  await load('calm');
   music.setState('calm');
   music.setRadioActive(true);
   expect(fake.log.gains[1]!.ramps.at(-1)).toEqual({ v: 0.55, t: 0.25 });
@@ -56,88 +50,38 @@ it('kwestia ścisza osobną szynę muzyki i przywraca ją po zamknięciu', () =>
 const clone = (): typeof musicData => structuredClone(musicData);
 
 describe('schemat muzyki', () => {
-  it('przyjmuje dane gry i trzyma tempa oraz długości z kontraktu', () => {
-    const def = loadMusic(musicData);
-    const range = { calm: [70, 80], combat: [120, 130], boss: [135, 145] };
-    for (const id of MUSIC_LOOPS) {
-      const loop = def.loops[id];
-      expect(loop.bpm).toBeGreaterThanOrEqual(range[id][0] as number);
-      expect(loop.bpm).toBeLessThanOrEqual(range[id][1] as number);
-      expect(loop.bars).toBeGreaterThanOrEqual(8);
-      expect(loop.bars).toBeLessThanOrEqual(16);
-      for (const track of loop.tracks)
-        expect(compileTrack(loop, track).length).toBeGreaterThan(0);
-    }
-  });
-
-  it('warianty spokoju szafy mają inne tempo niż calm i poprawne wzorce', () => {
-    const def = loadMusic(musicData);
-    expect(ALL_MUSIC_LOOPS).toHaveLength(Object.keys(def.loops).length);
-    const bpms = new Set<number>([def.loops.calm.bpm]);
-    for (const id of CALM_VARIANTS) {
-      const loop = def.loops[id];
-      bpms.add(loop.bpm);
-      for (const track of loop.tracks)
-        expect(compileTrack(loop, track).length).toBeGreaterThan(0);
-    }
-    expect(bpms.size).toBe(1 + CALM_VARIANTS.length);
-  });
-
-  it('sonary mają dokładnie 1320 Hz i grają naprzemiennie co dwa takty', () => {
-    const loop = loadMusic(musicData).loops.act2Calm;
-    const sonars = loop.tracks.filter((t) => t.id.startsWith('sonar'));
-    expect(
-      sonars.flatMap((track) =>
-        compileTrack(loop, track).map((e) => [e.step, e.freqs[0]]),
-      ),
-    ).toEqual([
-      [0, 1320],
-      [64, 1320],
-      [32, 1320],
-      [96, 1320],
-    ]);
-  });
-
-  it('parsuje nazwy nut', () => {
-    expect(noteToMidi('A4')).toBe(69);
-    expect(noteToMidi('C#3')).toBe(49);
-    expect(noteToMidi('Bb1')).toBe(34);
-    expect(Number.isNaN(noteToMidi('H2'))).toBe(true);
+  it('każdy stan ma nagrania, a wszystkie poza klubem przynajmniej dwa warianty lub własną płytę', () => {
+    const { loops } = loadMusic(musicData);
+    expect(ALL_MUSIC_LOOPS).toHaveLength(Object.keys(loops).length);
+    const single = ALL_MUSIC_LOOPS.filter(
+      (id) => loops[id].recordings.length === 1,
+    );
+    expect(single).toEqual(['calmWaltz', 'club', 'clubCombat']);
+    const files = Object.values(musicData.loops).flatMap((l) =>
+      l.recordings.map((r) => r.file),
+    );
+    expect(new Set(files).size).toBe(files.length);
   });
 
   it('odrzuca błędne dane', () => {
     const bad: ((d: ReturnType<typeof clone>) => void)[] = [
       (d) => {
-        d.loops.calm.tracks[0]!.pattern[0] = 'A1 A1';
+        d.loops.calm.recordings = [];
       },
       (d) => {
-        d.loops.combat.tracks[0]!.pattern.push(
-          'x . . . x . . . x . . . x . . .',
-        );
-        d.loops.combat.tracks[0]!.pattern.push(
-          'x . . . x . . . x . . . x . . .',
-        );
-        d.loops.combat.tracks[0]!.pattern.push(
-          'x . . . x . . . x . . . x . . .',
-        );
+        d.loops.calm.recordings[0]!.file = '../calm.mp3';
       },
       (d) => {
-        d.loops.boss.tracks[3]!.pattern[0] = Array(16).fill('H9').join(' ');
+        d.loops.boss.recordings[0]!.gain = 0;
       },
       (d) => {
-        d.loops.boss.tracks[0]!.pattern[0] = Array(16).fill('z').join(' ');
-      },
-      (d) => {
-        d.loops.calm.bpm = 5;
-      },
-      (d) => {
-        d.loops.calm.bars = 40;
-      },
-      (d) => {
-        d.loops.calm.tracks[1]!.id = d.loops.calm.tracks[0]!.id;
+        d.loops.boss.recordings[0]!.loopEndS = 1;
       },
       (d) => {
         delete (d.loops as Partial<typeof d.loops>).boss;
+      },
+      (d) => {
+        (d.loops.calm as Record<string, unknown>).tracks = [];
       },
       (d) => {
         (d as Record<string, unknown>).nieznane = 1;
@@ -305,10 +249,10 @@ describe('MusicDirector', () => {
   });
 });
 
-/** Atrapa Web Audio z zapisem planowania nut i rampy głośności. */
+/** Atrapa Web Audio z zapisem planowania nagrań i rampy głośności. */
 function fakeContext() {
   const log = {
-    oscStarts: [] as number[],
+    starts: [] as number[],
     gains: [] as ReturnType<typeof param>[],
     disconnected: 0,
     destinationConnections: 0,
@@ -345,7 +289,7 @@ function fakeContext() {
   const source = () => ({
     ...node(),
     start: (t: number) => {
-      log.oscStarts.push(t);
+      log.starts.push(t);
     },
     stop: () => undefined,
   });
@@ -382,6 +326,7 @@ function fakeContext() {
       return { getChannelData: () => data };
     },
     createStereoPanner: () => ({ ...node(), pan: param(0) }),
+    decodeAudioData: async () => ({ duration: 90 }),
     resume: async () => undefined,
   };
   return { ctx: ctx as unknown as AudioBackend & { currentTime: number }, log };
@@ -419,34 +364,40 @@ function setupMusic(master = 1, musicVolume = 1) {
     onTick: () => {
       ticks++;
     },
+    loadTrack: async () => new ArrayBuffer(1),
   });
-  return { music, fake, t, ticks: () => ticks };
+  const load = async (...ids: MusicLoopId[]) => {
+    music.setState(ids[0]!);
+    for (const id of ids) music.preload(id);
+    await new Promise((r) => setTimeout(r, 0));
+  };
+  return { music, fake, t, load, ticks: () => ticks };
 }
 
 describe('MusicSystem', () => {
   it('bez stanu nic nie planuje i nie tworzy kontekstu', () => {
     const { music, fake } = setupMusic();
     music.update();
-    expect(fake.log.oscStarts).toHaveLength(0);
+    expect(fake.log.starts).toHaveLength(0);
     expect(music.playing).toBeNull();
   });
 
-  it('planuje nuty z wyprzedzeniem i nie dubluje ich przy kolejnych tyknięciach', () => {
-    const { music, fake } = setupMusic();
+  it('planuje przebiegi z wyprzedzeniem i nie dubluje ich przy kolejnych tyknięciach', async () => {
+    const { music, fake, load } = setupMusic();
+    await load('calm');
     music.setState('calm');
     music.update();
-    const first = fake.log.oscStarts.length;
-    expect(first).toBeGreaterThan(0);
-    // Planowanie sięga najwyżej lookahead (1,5 s) + krok w przód.
-    expect(Math.max(...fake.log.oscStarts)).toBeLessThanOrEqual(1.5 + 0.1);
-    music.update();
-    expect(fake.log.oscStarts).toHaveLength(first);
+    expect(fake.log.starts).toEqual([0.05]);
     fake.ctx.currentTime = 1;
     music.update();
-    expect(fake.log.oscStarts.length).toBeGreaterThan(first);
-    for (let i = 1; i < fake.log.oscStarts.length; i++)
-      expect(fake.log.oscStarts[i]!).toBeGreaterThanOrEqual(0);
-    expect(Math.max(...fake.log.oscStarts)).toBeLessThanOrEqual(2.6);
+    expect(fake.log.starts).toHaveLength(1);
+    while (fake.log.starts.length < 2 && fake.ctx.currentTime < 100) {
+      fake.ctx.currentTime += 0.25;
+      music.update();
+    }
+    const ahead = fake.log.starts[1]! - fake.ctx.currentTime;
+    expect(ahead).toBeGreaterThan(1);
+    expect(ahead).toBeLessThanOrEqual(1.5);
   });
 
   it('tyknięcie harmonogramu woła onTick', () => {
@@ -457,8 +408,9 @@ describe('MusicSystem', () => {
     music.dispose();
   });
 
-  it('crossfade: stara szyna cichnie, nowa narasta, potem stara jest odpinana', () => {
-    const { music, fake } = setupMusic();
+  it('crossfade: stara szyna cichnie, nowa narasta, potem stara jest odpinana', async () => {
+    const { music, fake, load } = setupMusic();
+    await load('calm', 'combat');
     music.setState('calm');
     music.update();
     const oldBus = fake.log.gains[2]!; // wyjście, ducking, szyna calm
@@ -468,7 +420,7 @@ describe('MusicSystem', () => {
     expect(music.playing).toBe('combat');
     expect(oldBus.ramps.at(-1)?.v).toBe(0);
     expect(oldBus.ramps.at(-1)!.t).toBeCloseTo(11.8);
-    const newBus = fake.log.gains.at(-1)!;
+    const newBus = fake.log.gains[4]!; // [3] = obwiednia pierwszego przebiegu
     expect(newBus).not.toBe(oldBus);
     expect(newBus.ramps.at(-1)).toEqual({ v: 1, t: 11.8 });
     const before = fake.log.disconnected;
@@ -477,16 +429,18 @@ describe('MusicSystem', () => {
     expect(fake.log.disconnected).toBeGreaterThan(before);
   });
 
-  it('off wycisza i zatrzymuje planowanie', () => {
-    const { music, fake } = setupMusic();
+  it('off wycisza i zatrzymuje planowanie', async () => {
+    const { music, fake, load } = setupMusic();
+    await load('boss');
     music.setState('boss');
     music.update();
+    expect(music.playing).toBe('boss');
     music.setState('off');
     expect(music.playing).toBeNull();
-    const n = fake.log.oscStarts.length;
+    const n = fake.log.starts.length;
     fake.ctx.currentTime = 5;
     music.update();
-    expect(fake.log.oscStarts).toHaveLength(n);
+    expect(fake.log.starts).toHaveLength(n);
   });
 
   it('głośność = masterGain × master × music × musicGain', () => {
@@ -498,19 +452,20 @@ describe('MusicSystem', () => {
     expect(fake.log.gains[0]!.value).toBeCloseTo(expected, 6);
   });
 
-  it('dispose czyści zegar, odpina wyjście i nic już nie planuje', () => {
-    const { music, fake, t } = setupMusic();
+  it('dispose czyści zegar, odpina wyjście i nic już nie planuje', async () => {
+    const { music, fake, t, load } = setupMusic();
+    await load('combat', 'boss');
     music.setState('combat');
     music.update();
     expect(t.active()).toBe(1);
     music.dispose();
     expect(t.active()).toBe(0);
     expect(fake.log.gains[0]!.value).toBe(0);
-    const n = fake.log.oscStarts.length;
+    const n = fake.log.starts.length;
     fake.ctx.currentTime = 20;
     music.update();
     music.setState('boss');
-    expect(fake.log.oscStarts).toHaveLength(n);
+    expect(fake.log.starts).toHaveLength(n);
   });
 
   it('działa bez Web Audio (getContext zwraca null)', () => {

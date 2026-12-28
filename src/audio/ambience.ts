@@ -56,7 +56,6 @@ export const POWERED_AMBIENCE = new Set([
   'hum',
   'beep',
   'screens',
-  'jukebox',
   'radio',
 ]);
 
@@ -111,19 +110,18 @@ export class Ambience {
       clearTimeout(timer);
     }
     for (const source of this.sources)
-      if (!loops?.get(source.kind))
-        await this.synth.prepare(source.kind, source.track);
+      if (!loops?.get(source.kind)) await this.synth.prepare(source.kind);
   }
 
   private start(
     kind: AmbienceSource['kind'] | 'train',
     hub?: Tuning['hub'],
-    track = 0,
+    atS = 0,
   ): Playing {
     void this.loops?.request(kind);
-    const recording = this.loops?.create(kind, this.bus, this.rng);
+    const recording = this.loops?.create(kind, this.bus, this.rng, atS);
     return {
-      graph: recording ?? this.synth.create(kind, this.bus, hub, track),
+      graph: recording ?? this.synth.create(kind, this.bus, hub),
       recorded: !!recording,
       since: -Infinity,
     };
@@ -135,10 +133,11 @@ export class Ambience {
     kind: AmbienceSource['kind'] | 'train',
     gain: number,
     pan: number,
+    atS = 0,
   ): void {
     const now = this.ctx.currentTime;
     if (!playing.recorded && this.loops?.get(kind)) {
-      const recording = this.loops.create(kind, this.bus, this.rng);
+      const recording = this.loops.create(kind, this.bus, this.rng, atS);
       if (recording) {
         playing.old = playing.graph;
         playing.graph = recording;
@@ -199,7 +198,7 @@ export class Ambience {
       const source = this.sources[index]!;
       let playing = this.graphs.get(index);
       if (!playing) {
-        playing = this.start(source.kind, undefined, source.track ?? 0);
+        playing = this.start(source.kind, undefined, source.atS);
         this.graphs.set(index, playing);
       }
       const gain =
@@ -217,6 +216,7 @@ export class Ambience {
         gain,
         spatialize(source.position, listener, this.t.refDistance, this.t.maxPan)
           .pan,
+        source.atS,
       );
       this.active.push({ kind: source.kind, gain });
     }

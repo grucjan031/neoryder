@@ -75,6 +75,7 @@ function fakeContext(state = 'running') {
       return { getChannelData: () => data };
     },
     resume: async () => undefined,
+    decodeAudioData: async () => ({ duration: 90 }),
     close: async () => undefined,
   };
   return {
@@ -154,54 +155,49 @@ describe('MusicSystem', () => {
   function manualTimer(): MusicTimer {
     return { set: () => 1, clear: () => undefined };
   }
-  function setupMusic(fake = fakeContext()) {
+  async function setupMusic(state: 'calm' | 'combat', fake = fakeContext()) {
     const music = new MusicSystem(loadMusic(musicData), {
       getContext: () => fake.ctx,
       tuning,
       masterVolume: () => 1,
       musicVolume: () => 1,
       timer: manualTimer(),
+      loadTrack: async () => new ArrayBuffer(1),
     });
+    music.preload(state);
+    music.setState(state);
+    await new Promise((r) => setTimeout(r, 0));
+    music.update();
     return { music, fake };
   }
 
-  it('po skoku czasu pomija zaległe kroki zamiast je nadrabiać', () => {
-    const { music, fake } = setupMusic();
-    music.setState('calm');
+  it('po skoku czasu pomija zaległe przebiegi zamiast je nadrabiać', async () => {
+    const { music, fake } = await setupMusic('calm');
+    expect(fake.starts()).toBe(1);
+    fake.ctx.currentTime = 100_000;
     music.update();
-    const afterFirst = fake.starts();
-    fake.ctx.currentTime = 600;
-    music.update();
-    const burst = fake.starts() - afterFirst;
-    // Zwykłe okno planowania (1,5 s) to kilkadziesiąt źródeł; nadrabianie 10 minut to tysiące.
-    expect(burst).toBeLessThan(afterFirst * 3);
+    // Bieżący przebieg i najwyżej jeden następny, a nie tysiąc zaległych.
+    expect(fake.starts()).toBeLessThanOrEqual(4);
   });
 
-  it('nie planuje nut przy zawieszonym kontekście', () => {
-    const { music, fake } = setupMusic(fakeContext('suspended'));
-    music.setState('calm');
-    music.update();
+  it('nie planuje nagrań przy zawieszonym kontekście', async () => {
+    const { fake } = await setupMusic('calm', fakeContext('suspended'));
     expect(fake.starts()).toBe(0);
   });
 
-  it('dispose odpina szyny pętli', () => {
-    const { music, fake } = setupMusic();
-    music.setState('calm');
-    music.update();
+  it('dispose odpina szyny pętli', async () => {
+    const { music, fake } = await setupMusic('calm');
     music.dispose();
-    // [0] = wyjście, [1] = szyna calm
+    expect(
+      fake.nodes.filter((n) => n.connected && !fake.sources.includes(n)).length,
+    ).toBeLessThanOrEqual(1);
     expect(fake.nodes[0]!.connected).toBe(false);
-    expect(fake.nodes[1]!.connected).toBe(false);
   });
 
-  it('zakończona nuta odpina swoje węzły', () => {
-    const { music, fake } = setupMusic();
-    music.setState('combat');
-    music.update();
+  it('zakończony przebieg odpina swoje węzły', async () => {
+    const { fake } = await setupMusic('combat');
     const before = fake.nodes.filter((n) => n.connected).length;
     for (const s of fake.sources) s.onended?.();
-    expect(fake.nodes.filter((n) => n.connected).length).toBeLessThan(
-      before / 2,
-    );
+    expect(fake.nodes.filter((n) => n.connected).length).toBe(before - 2);
   });
 });
