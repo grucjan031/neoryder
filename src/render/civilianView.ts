@@ -21,7 +21,7 @@ import type { Motion } from '../civilians/rigPose';
 import type { RagdollPose } from '../civilians/ragdoll';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
-import { mergeBody, NpcSleep } from './npcBody';
+import { NpcFigure, loadFaces } from './npcFigure';
 
 /** Kości dziedziczą ruch segmentów względem pozy z chwili trafienia. */
 export class CivilianView {
@@ -30,8 +30,7 @@ export class CivilianView {
   private readonly actions = new Map<string, AnimationAction>();
   private readonly materials: Material[] = [];
   private skins: SkinnedMesh[] = [];
-  private merged?: SkinnedMesh;
-  private sleep?: NpcSleep;
+  private figure?: NpcFigure;
   private readonly fallback: Mesh;
   private mixer?: AnimationMixer;
   private bindings?: ({ bone: Object3D; initial: Quaternion } | undefined)[];
@@ -62,12 +61,13 @@ export class CivilianView {
   }
 
   async load(): Promise<void> {
-    const [template, clips] = await Promise.all([
+    const outfit = this.def.clothingVariants[this.variant]!;
+    const [template, clips, faces] = await Promise.all([
       loadBody(this.def.model),
       loadClips(),
+      outfit.face ? loadFaces() : null,
     ]);
     if (this.disposed || !template) return;
-    const outfit = this.def.clothingVariants[this.variant]!;
     const instance = clone(template);
     const unused: Object3D[] = [];
     const colors: Record<string, string> = {
@@ -103,11 +103,10 @@ export class CivilianView {
       }
     });
     for (const node of unused) node.removeFromParent();
-    const merged = mergeBody(instance);
-    if (merged) {
-      this.merged = merged;
-      this.skins = [merged];
-      this.sleep = new NpcSleep(instance, merged);
+    const figure = NpcFigure.build(instance, faces, outfit.face);
+    if (figure) {
+      this.figure = figure;
+      this.skins = figure.skins;
     }
     this.fallback.visible = false;
     this.frozen = undefined;
@@ -168,8 +167,13 @@ export class CivilianView {
     this.swayS += civilian.lastDt;
     this.body.rotation.z = Math.sin(this.swayS * 1.9) * sway;
     this.body.rotation.x = Math.sin(this.swayS * 1.3 + 1) * sway * 0.6;
-    if (doll) this.sleep?.wake();
-    else if (this.sleep?.awake() === false) return;
+    this.figure?.animate(
+      this.swayS,
+      b.state === 'idle' && this.def.idleClip === 'Idle_Talking_Loop',
+      b.state === 'asleep' || b.state === 'dead',
+    );
+    if (doll) this.figure?.sleep.wake();
+    else if (this.figure?.sleep.awake() === false) return;
     if (!doll) {
       this.animate(civilian.motion, (fraction - 1) * civilian.lastDt);
     } else {
@@ -201,7 +205,7 @@ export class CivilianView {
       if (doll.frozen) this.frozen = doll;
     }
     // Ragdoll może odjechać od korzenia dalej, niż sięga stała kula postaci.
-    if (this.merged) this.merged.frustumCulled = !doll;
+    this.figure?.setCulled(!doll);
   }
 
   dispose(): void {
@@ -211,7 +215,7 @@ export class CivilianView {
     for (const skeleton of new Set(this.skins.map((skin) => skin.skeleton)))
       skeleton.dispose();
     for (const material of this.materials) material.dispose();
-    this.merged?.geometry.dispose();
+    this.figure?.dispose();
     this.fallback.geometry.dispose();
     this.root.removeFromParent();
     this.root.clear();

@@ -22,11 +22,16 @@ import type {
 import type { Tuning } from '../core/tuning';
 import { gradientMap } from '../render/materials';
 import { loadBody } from '../render/npcAssets';
+import { KEEP_HUE_GLSL } from '../render/npcLight';
+
+export { KEEP_HUE_GLSL } from '../render/npcLight';
 
 /** Głowy, fryzury i rekwizyty mieszkańców Kamiennej (`tools/blender/residents.py`). */
 export const RESIDENTS_PATH = '/assets/models/npc_residents.glb';
 /** Ludzie z Kamiennej Dolnej: dwunastu z imieniem i sylwetki tłumu (`residents.py --cast dolna`). */
 export const DOLNA_PATH = '/assets/models/npc_dolna.glb';
+/** Nadia i Szron oraz głowy ludzi z map (`residents.py --cast mapy`). */
+export const MAPS_PATH = '/assets/models/npc_mapy.glb';
 
 /** Mieszkańcy z własną głową; misje z innymi postaciami nie pobierają biblioteki. */
 export const RESIDENT_IDS: ReadonlySet<string> = new Set(
@@ -60,15 +65,6 @@ export const WEAR_PART = 'chest';
 export const GARB_PART = 'garb';
 const WEAR_BONE = 'DEF-spine003';
 const HEAD_BONE = 'DEF-head';
-
-/** Jaka część barwy światła zostaje na twarzy; reszta to sama jasność, żeby skóra nie robiła się zielona. */
-const LIGHT_TINT = 0.45;
-
-/** Wyrównanie barwy: postać przejmuje jasność światła, a w `LIGHT_TINT` także jego kolor. */
-export const KEEP_HUE_GLSL = `const vec3 npcLuma = vec3(0.2126, 0.7152, 0.0722);
-      float npcLight = dot(outgoingLight, npcLuma) / max(dot(diffuseColor.rgb, npcLuma), 0.004);
-      npcLight = npcLight / (1.0 + 0.32 * npcLight);
-      outgoingLight = mix(diffuseColor.rgb * npcLight, outgoingLight, ${LIGHT_TINT.toFixed(2)});`;
 
 /** Neony kryjówki są mocno nasycone: twarz przejmuje ich jasność, ale zachowuje własny kolor. */
 export function keepHue(material: MeshToonMaterial): void {

@@ -16,7 +16,8 @@
       },
       "coatColor": "#101114",
       "pantsColor": "#1b2038",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m09"
     },
     {
       "parts": ["civ_skin", "civ_pants", "civ_boots", "top_jacket"],
@@ -26,7 +27,8 @@
       },
       "coatColor": "#1c2340",
       "pantsColor": "#101216",
-      "accent": "#fff1d6"
+      "accent": "#fff1d6",
+      "face": "m01"
     },
     {
       "parts": ["civ_skin", "civ_pants", "civ_boots", "top_shirt", "over_vest"],
@@ -36,7 +38,8 @@
       },
       "coatColor": "#2a2d33",
       "pantsColor": "#14161c",
-      "accent": "#8a5cff"
+      "accent": "#8a5cff",
+      "face": "m12"
     },
     {
       "parts": ["civ_skin", "civ_pants", "civ_boots", "top_coat"],
@@ -46,7 +49,8 @@
       },
       "coatColor": "#2e3320",
       "pantsColor": "#1a1d26",
-      "accent": "#3d7bff"
+      "accent": "#3d7bff",
+      "face": "m13"
     }
   ],
   "maxHealth": 40,

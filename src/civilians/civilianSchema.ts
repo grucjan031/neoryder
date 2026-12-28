@@ -12,6 +12,11 @@ export const civilianSchema = z.object({
         coatColor: color,
         pantsColor: color,
         materialColors: z.record(z.string().min(1), color).optional(),
+        /** Głowa z `npc_mapy.glb`; zastępuje głowę manekina i części `tv_face`, `tv_crop`, `tv_bun`. */
+        face: z
+          .string()
+          .regex(/^m\d\d$/)
+          .optional(),
         accent: z.enum(['#ffae1a', '#6dff4a', '#8a5cff', '#3d7bff', '#fff1d6']),
       }),
     )

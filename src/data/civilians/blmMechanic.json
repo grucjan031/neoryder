@@ -24,7 +24,8 @@
       },
       "coatColor": "#5c4a28",
       "pantsColor": "#2f3540",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m03"
     },
     {
       "parts": [
@@ -47,7 +48,8 @@
       },
       "coatColor": "#40382e",
       "pantsColor": "#25221e",
-      "accent": "#3d7bff"
+      "accent": "#3d7bff",
+      "face": "m10"
     }
   ],
   "maxHealth": 40,

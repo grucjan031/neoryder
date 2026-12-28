@@ -11,8 +11,10 @@ import {
   Sphere,
   Vector3,
 } from 'three';
-import type { Object3D, Skeleton } from 'three';
+import type { Camera, Object3D, Skeleton } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { tuning } from '../core/tuning';
+import { KEEP_HUE_GLSL } from './npcLight';
 import { gradientMap } from './materials';
 
 /** Kula wokół postaci (m): mieści uniesione ręce, siad, leżenie i pełzanie. Ragdoll wychodzi poza nią. */
@@ -27,17 +29,28 @@ let rendered = false;
  */
 export class NpcSleep {
   private idle = 0;
+  private readonly eye = new Vector3();
+  /** Odległość od kamery gracza (m) w ostatniej narysowanej klatce. */
+  distance = Infinity;
 
   /** `figure` to rodzic kości i złączonej siatki. */
   constructor(
     private readonly figure: Object3D,
     private readonly body: SkinnedMesh,
+    ...variants: SkinnedMesh[]
   ) {
-    body.onBeforeRender = () => {
+    const draw = (_r?: unknown, _s?: unknown, camera?: Camera): void => {
       rendered = true;
       this.idle = 0;
+      if (camera && 'isPerspectiveCamera' in camera)
+        this.distance = this.eye
+          .setFromMatrixPosition(camera.matrixWorld)
+          .distanceTo(figure.getWorldPosition(this.origin));
     };
+    for (const mesh of [body, ...variants]) mesh.onBeforeRender = draw;
   }
+
+  private readonly origin = new Vector3();
 
   /** Raz na klatkę, po ustawieniu położenia postaci. `false`: pomiń animację. */
   awake(): boolean {
@@ -58,6 +71,41 @@ export class NpcSleep {
   }
 }
 
+/**
+ * Oświetlenie jak u mieszkańców kryjówki: postać przejmuje jasność lamp, ale zachowuje kolor skóry
+ * i ubrania, nie ginie w zupełnej czerni i ma delikatny, chłodny brzeg sylwetki.
+ */
+function npcLightShader(fragment: string): string {
+  const { npcLightFloor, npcEdge } = tuning.hub;
+  return fragment.replace(
+    '#include <opaque_fragment>',
+    `outgoingLight -= totalEmissiveRadiance;
+      ${KEEP_HUE_GLSL}
+      outgoingLight = max(outgoingLight, diffuseColor.rgb * ${npcLightFloor.toFixed(3)});
+      float npcRim = pow(max(0.0, 1.0 - abs(dot(normal, normalize(vViewPosition)))), 3.0);
+      outgoingLight += (diffuseColor.rgb * 0.5 + vec3(0.10, 0.13, 0.20)) * npcRim * ${npcEdge.toFixed(3)};
+      outgoingLight += totalEmissiveRadiance;
+      #include <opaque_fragment>`,
+  );
+}
+
+let paint: MeshToonMaterial | undefined;
+/** Ruchome części twarzy i detale malowane kolorem wierzchołków, w tym samym świetle co ciało. */
+export function npcPaint(): MeshToonMaterial {
+  if (paint) return paint;
+  paint = new MeshToonMaterial({
+    name: 'npc_paint',
+    gradientMap,
+    side: DoubleSide,
+    vertexColors: true,
+  });
+  paint.onBeforeCompile = (shader) => {
+    shader.fragmentShader = npcLightShader(shader.fragmentShader);
+  };
+  paint.customProgramCacheKey = () => 'npc-paint';
+  return paint;
+}
+
 /** Kolor i świecenie części siedzą w wierzchołkach, więc wszystkie postacie mają jeden materiał. */
 let shared: MeshToonMaterial | undefined;
 function bodyMaterial(): MeshToonMaterial {
@@ -73,9 +121,11 @@ function bodyMaterial(): MeshToonMaterial {
       '#include <begin_vertex>',
       '#include <begin_vertex>\n vGlow = glow;',
     )}`;
-    shader.fragmentShader = `varying vec3 vGlow;\n${shader.fragmentShader.replace(
-      'vec3 totalEmissiveRadiance = emissive;',
-      'vec3 totalEmissiveRadiance = vGlow;',
+    shader.fragmentShader = `varying vec3 vGlow;\n${npcLightShader(
+      shader.fragmentShader.replace(
+        'vec3 totalEmissiveRadiance = emissive;',
+        'vec3 totalEmissiveRadiance = vGlow;',
+      ),
     )}`;
   };
   shared.customProgramCacheKey = () => 'npc-body';
@@ -90,7 +140,6 @@ const plain = (material: unknown): material is MeshToonMaterial =>
   !material.alphaMap &&
   !material.normalMap &&
   !material.transparent &&
-  !material.vertexColors &&
   material.gradientMap === gradientMap;
 
 const sameSkin = (a: Skeleton, b: Skeleton): boolean =>
@@ -107,9 +156,30 @@ const sameSkin = (a: Skeleton, b: Skeleton): boolean =>
  * złączyć bez zmiany obrazu; model zostaje wtedy nietknięty. Geometria i szkielet należą do wołającego.
  */
 export function mergeBody(root: Object3D): SkinnedMesh | null {
+  return mergeBodies(root)?.near ?? null;
+}
+
+/** Części, które należą tylko do wersji z bliska albo z daleka, oraz te, które zostają osobno. */
+export interface BodyVariants {
+  near: readonly Object3D[];
+  far: Object3D;
+  loose: readonly Object3D[];
+}
+
+/** Jak `mergeBody`, ale z drugą siatką na dystans (na tym samym szkielecie), gdy są `variants`. */
+export function mergeBodies(
+  root: Object3D,
+  variants?: BodyVariants,
+): { near: SkinnedMesh; far?: SkinnedMesh } | null {
   root.updateMatrixWorld(true);
+  const inside = (node: Object3D, roots: readonly Object3D[]): boolean => {
+    for (let at: Object3D | null = node; at && at !== root; at = at.parent)
+      if (roots.includes(at)) return true;
+    return false;
+  };
   const skins: SkinnedMesh[] = [];
   const rigid: { mesh: Mesh; bone: number; matrix: Matrix4 }[] = [];
+  const only = new Map<Mesh, 'near' | 'far'>();
   root.traverse((node) => {
     if (node instanceof SkinnedMesh) skins.push(node);
   });
@@ -130,6 +200,7 @@ export function mergeBody(root: Object3D): SkinnedMesh | null {
   root.traverse((node) => {
     if (!(node instanceof Mesh) || node instanceof SkinnedMesh) return;
     if (!plain(node.material) || node.children.length || !node.visible) return;
+    if (variants && inside(node, variants.loose)) return;
     const matrix = new Matrix4();
     let parent: Object3D | null = node;
     for (; parent && !(parent instanceof Bone); parent = parent.parent) {
@@ -145,29 +216,42 @@ export function mergeBody(root: Object3D): SkinnedMesh | null {
         .invert(),
     );
     rigid.push({ mesh: node, bone, matrix });
+    if (variants && inside(node, [variants.far])) only.set(node, 'far');
+    else if (variants && inside(node, variants.near)) only.set(node, 'near');
   });
 
-  const sources = [
-    ...parts.map((mesh) => partGeometry(mesh)),
-    ...rigid.map(({ mesh, bone, matrix }) => partGeometry(mesh, bone, matrix)),
-  ];
-  const geometry = mergeGeometries(sources, false);
-  for (const source of sources) source.dispose();
-  if (!geometry) return null;
-  const body = new SkinnedMesh(geometry, bodyMaterial());
-  body.name = [
-    'npc-body',
-    ...[...parts, ...rigid.map((part) => part.mesh)].map((part) => part.name),
-  ].join(' ');
-  body.boundingSphere = BODY_SPHERE.clone();
-  root.add(body);
-  body.updateMatrixWorld(true);
-  body.bind(skeleton, bindMatrix);
+  const compose = (range: 'near' | 'far'): SkinnedMesh | null => {
+    const worn = rigid.filter(
+      ({ mesh }) => (only.get(mesh) ?? range) === range,
+    );
+    const sources = [
+      ...parts.map((mesh) => partGeometry(mesh)),
+      ...worn.map(({ mesh, bone, matrix }) => partGeometry(mesh, bone, matrix)),
+    ];
+    const geometry = mergeGeometries(sources, false);
+    for (const source of sources) source.dispose();
+    if (!geometry) return null;
+    const body = new SkinnedMesh(geometry, bodyMaterial());
+    body.name = [
+      'npc-body',
+      ...[...parts, ...worn.map((part) => part.mesh)].map((part) => part.name),
+    ].join(' ');
+    body.boundingSphere = BODY_SPHERE.clone();
+    return body;
+  };
+  const near = compose('near');
+  const far = variants ? compose('far') : undefined;
+  if (!near || far === null) return null;
+  for (const body of far ? [near, far] : [near]) {
+    root.add(body);
+    body.updateMatrixWorld(true);
+    body.bind(skeleton, bindMatrix);
+  }
   for (const mesh of [...parts, ...rigid.map((part) => part.mesh)])
     mesh.removeFromParent();
   for (const skin of parts)
     if (skin.skeleton !== skeleton) skin.skeleton.dispose();
-  return body;
+  return { near, ...(far && { far }) };
 }
 
 function partGeometry(
@@ -207,12 +291,19 @@ function partGeometry(
   const glow = new Color(material.emissive).multiplyScalar(
     material.emissiveIntensity,
   );
-  const fill = (color: Color): BufferAttribute => {
+  const fill = (color: Color, paints = false): BufferAttribute => {
     const out = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) color.toArray(out, i * 3);
+    const painted =
+      paints && material.vertexColors && source.getAttribute('color');
+    for (let i = 0; i < count; i++) {
+      color.toArray(out, i * 3);
+      if (painted)
+        for (let k = 0; k < 3; k++)
+          out[i * 3 + k]! *= painted.getComponent(i, k);
+    }
     return new BufferAttribute(out, 3);
   };
-  geometry.setAttribute('color', fill(material.color));
+  geometry.setAttribute('color', fill(material.color, true));
   geometry.setAttribute('glow', fill(glow));
   geometry.setIndex(
     source.index

@@ -22,13 +22,24 @@
   "followDistanceM": 3.2,
   "engageRangeM": 26,
   "reviveS": 2,
-  "unlock": { "mission": "m02-punkt-kontrolny" },
+  "unlock": {
+    "mission": "m02-punkt-kontrolny"
+  },
   "look": {
     "torso": "jacket",
     "parts": ["prop_satchel"],
-    "outerColor": "#eee7d9",
-    "pantsColor": "#3a3f47",
-    "accentColor": "#ffae1a"
+    "outerColor": "#6f6a5c",
+    "pantsColor": "#2c3038",
+    "accentColor": "#ffae1a",
+    "physique": {
+      "shoulders": 0.94,
+      "arms": 0.84,
+      "chest": 0.95,
+      "waist": 0.88,
+      "hips": 1.02,
+      "legs": 0.93,
+      "bust": 0.012
+    }
   },
   "abilities": [
     {

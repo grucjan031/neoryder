@@ -2,7 +2,7 @@
 Układ lokalny kości: +Y w górę, +Z w przód (jak glTF). Węzły: `<id>__head`, `__lids`, `__mouth`, `__lip`,
 `__chest`, `__garb` (duże elementy stroju, widoczne z daleka), `__hand_r`, `__hand_l`. Nazwa materiału niesie kolor (`c_rrggbb`, `skin_rrggbb`) albo rolę (`mat_npc_accent`,
 `mat_npc_outer`).
-blender -b --factory-startup --python-exit-code 1 -P tools/blender/residents.py -- [--cast dolna] [--only mira,hela] [--sheet plik.png]
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/residents.py -- [--cast dolna|mapy] [--only mira,hela] [--sheet plik.png]
 """
 import random
 import sys
@@ -879,6 +879,9 @@ def outfits():
         for k, v in _looks.items():
             OUTFIT[k] = (v["look"]["torso"], 0)
             COLORS[k] = (v["look"]["colors"]["outer"][1:], v["look"]["colors"]["shirt"][1:])
+        for k, (torso, outer, shirt) in globals().get("EXTRA", {}).items():
+            OUTFIT[k] = (torso, 0)
+            COLORS[k] = (outer, shirt)
     OUTFIT.update(mira=("vest", 0), wolan=("coat", 1), szron=("jacket", 2), bajt=("vest", 3), tomasz=("vest", 4), ida=("coat", 3), tymon=("jacket", 4), ocalala=("vest", 9))
 
 
@@ -1111,7 +1114,8 @@ def main():
             v[:] = [(x, y+UP, z) for x, y, z in v]
         if d in WEAR:
             dress = Dress(*OUTFIT.get(d, ("none", 0)))
-            dress.tailor()
+            if not d.startswith("s_"):
+                dress.tailor()
             WEAR[d](dress)
             if d in GARB:
                 dress.node = "garb"

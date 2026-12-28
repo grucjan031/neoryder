@@ -23,7 +23,8 @@
       },
       "coatColor": "#d08a1c",
       "pantsColor": "#2f3540",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m13"
     },
     {
       "parts": [
@@ -47,7 +48,8 @@
       },
       "coatColor": "#c9b21e",
       "pantsColor": "#25292f",
-      "accent": "#6dff4a"
+      "accent": "#6dff4a",
+      "face": "m12"
     },
     {
       "parts": [
@@ -71,7 +73,8 @@
       },
       "coatColor": "#d08a1c",
       "pantsColor": "#3a3f49",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m01"
     },
     {
       "parts": [
@@ -95,7 +98,8 @@
       },
       "coatColor": "#46505e",
       "pantsColor": "#2b2f36",
-      "accent": "#fff1d6"
+      "accent": "#fff1d6",
+      "face": "m07"
     },
     {
       "parts": [
@@ -120,7 +124,8 @@
       },
       "coatColor": "#c9b21e",
       "pantsColor": "#33373f",
-      "accent": "#3d7bff"
+      "accent": "#3d7bff",
+      "face": "m08"
     },
     {
       "parts": [
@@ -144,7 +149,8 @@
       },
       "coatColor": "#55606a",
       "pantsColor": "#2a2e2a",
-      "accent": "#6dff4a"
+      "accent": "#6dff4a",
+      "face": "m05"
     }
   ],
   "model": "/assets/models/npc_tv_crew.glb",

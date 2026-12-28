@@ -23,7 +23,8 @@
       },
       "coatColor": "#1b1e25",
       "pantsColor": "#16181d",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m13"
     },
     {
       "parts": [
@@ -47,7 +48,8 @@
       },
       "coatColor": "#23272f",
       "pantsColor": "#15171c",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m12"
     },
     {
       "parts": [
@@ -71,7 +73,8 @@
       },
       "coatColor": "#2a2d34",
       "pantsColor": "#18191e",
-      "accent": "#3d7bff"
+      "accent": "#3d7bff",
+      "face": "m05"
     }
   ],
   "model": "/assets/models/npc_tv_crew.glb",
