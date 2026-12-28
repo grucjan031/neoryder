@@ -620,6 +620,37 @@ level.blocks.push(
     const a = (i + 0.5) * (Math.PI / 4);
     F.light(Math.cos(a) * 11.2, 4.4, Math.sin(a) * 11.2, '#fff1d6', 40, 14);
   }
+  // Ściana rotundy była ciemną, gołą płytą: jaśniejsze panele na przemian i tablice na obu poziomach.
+  let seg = 0;
+  level.decals ??= [];
+  for (const b of [...level.blocks]) {
+    const r = Math.hypot(b.position.x, b.position.z);
+    if (b.size.y !== 10 || b.size.z !== 0.4 || Math.abs(r - 15) > 0.2) continue;
+    b.material = seg % 3 === 1 ? 'run31_ivory' : 'run32_panel';
+    const ux = -b.position.x / r,
+      uz = -b.position.z / r;
+    if (seg % 3 === 1)
+      for (const [y, texture] of [
+        [2.2, 'mtr_ad_helixa'],
+        [7.2, 'mtr_ad_nereida'],
+      ])
+        level.decals.push({
+          texture,
+          textureFolder: 'posters',
+          position: {
+            x: Math.round((b.position.x + ux * 0.23) * 1e3) / 1e3,
+            y,
+            z: Math.round((b.position.z + uz * 0.23) * 1e3) / 1e3,
+          },
+          size: { w: 1.2, h: 1.8 },
+          yaw: Math.round(Math.atan2(ux, uz) * 1e3) / 1e3,
+          surface: 'wall',
+          opacity: 1,
+          lit: true,
+        });
+    seg++;
+  }
+  F.gain(-81, 22, 1.4);
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

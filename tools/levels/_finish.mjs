@@ -856,6 +856,14 @@ export function finisher(level) {
       const { position: p, size: q } = b;
       if (b.model || b.visible === false || b.ceiling || b.walkable) continue;
       if (Object.values(b.rotation ?? {}).some(Boolean)) continue;
+      // Bryły tła poza strefami gry zostają gołe: nikt tam nie podejdzie.
+      const inside = level.sections.some(
+        ({ zone }) =>
+          zone.kind !== 'box' ||
+          (Math.abs(p.x - zone.position.x) <= zone.size.x / 2 + 1 &&
+            Math.abs(p.z - zone.position.z) <= zone.size.z / 2 + 1),
+      );
+      if (!inside) continue;
       if (
         p.x < x0 ||
         p.x > x1 ||
@@ -900,6 +908,14 @@ export function finisher(level) {
     }
     return n;
   };
+  /** Mocniejsze lampy na odcinku; znaczniki i ekrany (słabe światła) zostają bez zmian. */
+  const gain = (x0, x1, k, reachK = 1.15) => {
+    for (const l of level.lights)
+      if (l.position.x >= x0 && l.position.x <= x1 && l.intensity >= 6) {
+        l.intensity = Math.round(l.intensity * k);
+        l.range = Math.round(l.range * reachK);
+      }
+  };
   /** Trasa gracza: wzdłuż łamanej zostaje 3,5 m wolnej drogi. */
   const route = (points, y = 0) => {
     for (let i = 1; i < points.length; i++) {
@@ -915,6 +931,7 @@ export function finisher(level) {
     beStrict,
     route,
     faces,
+    gain,
     heal,
     avoid,
     hug,

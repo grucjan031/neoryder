@@ -851,6 +851,65 @@ for (const [key, x, p] of [
     ],
     { hang: 1, lane: 1.2, reach: 24, space: 4 },
   );
+  F.faces(
+    20,
+    204,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_helixa', 'mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_nereida'],
+  );
+  // Dach nadajnika był pustym placem.
+  F.scatter(
+    97,
+    143,
+    -23,
+    23,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0],
+        ['city_crates', 1.8, 0.4, 0.3],
+      ],
+      [
+        ['city_ac_unit', 0, 0],
+        ['met_vent_unit', 1.7, 0],
+      ],
+      [
+        ['trm_crate_secure', 0, 0],
+        ['trm_tool_cart', 1.6, 0.6, 0.5],
+      ],
+      [['city_generator', 0, 0]],
+      [['met_rubble_pile', 0, 0]],
+    ],
+    { step: 9, lane: 1.8 },
+  );
+  F.scatter(
+    177,
+    202,
+    -12,
+    12,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0],
+        ['city_crates', 1.8, 0.4, 0.3],
+      ],
+      [
+        ['city_ac_unit', 0, 0],
+        ['met_vent_unit', 1.7, 0],
+      ],
+      [
+        ['trm_crate_secure', 0, 0],
+        ['trm_tool_cart', 1.6, 0.6, 0.5],
+      ],
+      [['city_generator', 0, 0]],
+      [['met_rubble_pile', 0, 0]],
+    ],
+    { step: 9, lane: 1.8 },
+  );
+  F.gain(0, 204, 1.4);
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

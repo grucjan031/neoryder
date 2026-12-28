@@ -591,6 +591,15 @@ files.set('missions/' + id, {
     { quay_concrete: 'fus_reactor_concrete' },
     (b) => b.size.y > 9,
   );
+  // Szczytowy blok, ekrany i słupy szybów stoją tuż przy trasie; granatowa blacha była tam gładką plamą.
+  F.repaint(100, 113, { quay_concrete: 'run32_panel' }, (b) => b.size.y === 8);
+  F.repaint(5, 110, { fus_shield_panel: 'run32_panel' });
+  F.repaint(
+    -7,
+    90,
+    { metal: 'run31_ivory' },
+    (b) => b.size.y > 30 && b.size.x < 1,
+  );
   const DECKS = [
     [
       0,
@@ -667,6 +676,35 @@ files.set('missions/' + id, {
   }
   // Szczytowy blok był gołą kostką.
   F.faces(90, 110, [], ['mtr_ad_helixa', 'mtr_ad_nereida', 'mtr_ad_puls']);
+  for (const [y, x0, x1, z] of [
+    [40, 6, 29, 3],
+    [80, 41, 74, 3],
+    [130, 86, 108, 6.5],
+  ])
+    F.scatter(
+      x0,
+      x1,
+      -z,
+      z,
+      [
+        [
+          ['trm_pallet_wrapped', 0, 0],
+          ['city_crates', 1.8, 0.4, 0.3],
+        ],
+        [
+          ['city_ac_unit', 0, 0],
+          ['met_vent_unit', 1.7, 0],
+        ],
+        [
+          ['trm_crate_secure', 0, 0],
+          ['trm_tool_cart', 1.6, 0.6, 0.5],
+        ],
+        [['city_generator', 0, 0]],
+        [['met_rubble_pile', 0, 0]],
+      ],
+      { y, step: y > 100 ? 6 : 5.5, margin: 0.3, lane: 1.6 },
+    );
+  F.gain(-30, 110, 1.5);
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

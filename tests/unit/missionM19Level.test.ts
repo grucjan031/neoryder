@@ -143,6 +143,7 @@ it('waliduje trasę od fundamentu do śluzy, nagrody, kolory i budżet źródeł
         'run31_concrete',
         'run31_ivory',
         'run31_floor',
+        'run32_panel',
         'concrete_raw_cast',
         'fus_reactor_concrete',
         'fus_control_tile',

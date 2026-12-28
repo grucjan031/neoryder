@@ -327,7 +327,7 @@ for (const s of [-1, 1])
     furnishing('bw_med_cart', x + 2, 0, s * 4);
     // Beczki z odczynnikami w dawnym obrysie: dwie na palecie ociekowej.
     const dx = x + 1;
-    solid(dx - 0.36, dx + 0.36, 0, 1.28, s * 5.5 - 0.36, s * 5.5 + 0.36);
+    solid(dx - 0.36, dx + 0.36, 0, 1.28, s * 5.15 - 0.36, s * 5.15 + 0.36);
     for (const angle of [0, Math.PI / 3, (2 * Math.PI) / 3])
       for (const [y, h, w, d, material] of [
         [0.65, 1.22, 0.68, 0.47, 'container_navy'],
@@ -335,8 +335,8 @@ for (const s of [-1, 1])
         [0.65, 0.16, 0.7, 0.49, 'neon_amber'],
         [1.06, 0.07, 0.72, 0.5, 'trim'],
       ])
-        box(dx, y, s * 5.5, w, h, d, material, { rotation: v(0, angle, 0) });
-    box(dx, 1.28, s * 5.5, 0.18, 0.06, 0.18, 'metal');
+        box(dx, y, s * 5.15, w, h, d, material, { rotation: v(0, angle, 0) });
+    box(dx, 1.28, s * 5.15, 0.18, 0.06, 0.18, 'metal');
     decal('floor_pallet_bay', x, s * 7, 3.6, 2.2, 0, 0.85);
     decal('oil_stain', dx + 0.6, s * 5, 1.4, 1.4, x, 0.6);
   }

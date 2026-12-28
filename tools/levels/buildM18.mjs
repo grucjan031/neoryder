@@ -1429,6 +1429,32 @@ files.set('missions/' + id, {
     ],
     { hang: 1, lane: 1.2, reach: 24, space: 4 },
   );
+  F.faces(
+    20,
+    172,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_helixa', 'mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_nereida'],
+  );
+  // Pomost był ciemny i goły.
+  for (const [x, s] of [
+    [126, 1],
+    [131, -1],
+    [137, 1],
+    [142, -1],
+  ])
+    F.post(x, s * 2.55, {
+      y: 3,
+      yaw: s > 0 ? 0 : Math.PI,
+      margin: 0.02,
+      intensity: 40,
+      range: 14,
+    });
+  F.gain(0, 190, 1.35);
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

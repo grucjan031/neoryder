@@ -1222,6 +1222,19 @@ groundDecals(level);
   ])
     F.scatter(a, b, -13, 13, TOPS, { step: 9, lane: 2.4, margin: 1.7 });
   F.brighten(3, 252, [-9, 9], { step: 14, near: 9 });
+  // Ściany nadbudówek i pustki między lampami na dachach.
+  F.faces(
+    3,
+    252,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_helixa', 'mtr_ad_nereida'],
+  );
+  F.gain(-3, 256, 1.35);
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

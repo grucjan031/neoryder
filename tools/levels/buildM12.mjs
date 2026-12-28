@@ -901,6 +901,17 @@ files.set('missions/' + id, {
       aisle: 1.3,
       space: 1.4,
     });
+  F.faces(
+    24,
+    260,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_helixa', 'mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_nereida'],
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

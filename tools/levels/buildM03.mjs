@@ -942,6 +942,30 @@ level.blocks.push(
       'mtr_ad_nereida',
     ],
   );
+  // Nabrzeże, plac celny i przedpole: ładunki między trasami zamiast pustego betonu.
+  const CARGO = [
+    [
+      ['trm_pallet_wrapped', 0, 0],
+      ['city_crates', 1.8, 0.4, 0.3],
+    ],
+    [
+      ['trm_crate_secure', 0, 0],
+      ['trm_tool_cart', 1.6, 0.6, 0.5],
+    ],
+    [['city_generator', 0, 0]],
+    [
+      ['trm_pallet_wrapped_b', 0, 0],
+      ['trm_parcel_shelf', 0, 1.8],
+    ],
+  ];
+  for (const [a, b] of [
+    [30, 82],
+    [86, 130],
+    [134, 174],
+    [228, 260],
+  ])
+    F.scatter(a, b, -16, 16, CARGO, { step: 9, lane: 2.2, margin: 1.7 });
+  F.gain(0, 284, 1.35);
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

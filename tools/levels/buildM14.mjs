@@ -959,6 +959,13 @@ files.set('missions/' + id, {
   };
   repaint(0, 16, { canal_stone_wall: 'run31_concrete' });
   repaint(72.1, 95.9, { concrete_raw_cast: 'run31_concrete' });
+  // Odwrót: ciemna nawierzchnia i mury gasiły wszystkie lampy.
+  repaint(168, 193, {
+    concrete: 'run31_concrete',
+    concrete_raw_cast: 'run31_concrete',
+    asphalt: 'run31_floor',
+    wet_asphalt: 'run31_floor',
+  });
   const at = (side, r) => ({ axis: 'x', face: side * (r - 0.33), into: -side });
   const STREET = [
     'city_dumpster',
@@ -1078,6 +1085,54 @@ files.set('missions/' + id, {
       'mtr_ad_nereida',
     ],
   );
+  F.avoid(162, -9.5, 1.2);
+  F.scatter(
+    41,
+    71,
+    -13,
+    13,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0],
+        ['city_crates', 1.8, 0.4, 0.3],
+      ],
+      [
+        ['city_ac_unit', 0, 0],
+        ['met_vent_unit', 1.7, 0],
+      ],
+      [
+        ['trm_crate_secure', 0, 0],
+        ['trm_tool_cart', 1.6, 0.6, 0.5],
+      ],
+      [['city_generator', 0, 0]],
+      [['met_rubble_pile', 0, 0]],
+    ],
+    { step: 9, lane: 1.8 },
+  );
+  F.scatter(
+    129,
+    167,
+    -15,
+    15,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0],
+        ['city_crates', 1.8, 0.4, 0.3],
+      ],
+      [
+        ['city_ac_unit', 0, 0],
+        ['met_vent_unit', 1.7, 0],
+      ],
+      [
+        ['trm_crate_secure', 0, 0],
+        ['trm_tool_cart', 1.6, 0.6, 0.5],
+      ],
+      [['city_generator', 0, 0]],
+      [['met_rubble_pile', 0, 0]],
+    ],
+    { step: 9, lane: 1.8 },
+  );
+  F.gain(0, 192, 1.7);
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

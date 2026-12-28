@@ -923,86 +923,86 @@
       "instance": true
     },
     {
-      "position": { "x": 22, "y": 0.64, "z": -5.5 },
+      "position": { "x": 22, "y": 0.64, "z": -5.15 },
       "size": { "x": 0.72, "y": 1.28, "z": 0.72 },
       "material": "metal",
       "visible": false,
       "bullets": false
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": -5.5 },
+      "position": { "x": 22, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.24, "z": -5.5 },
+      "position": { "x": 22, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": -5.5 },
+      "position": { "x": 22, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.06, "z": -5.5 },
+      "position": { "x": 22, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": -5.5 },
+      "position": { "x": 22, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.24, "z": -5.5 },
+      "position": { "x": 22, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": -5.5 },
+      "position": { "x": 22, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.06, "z": -5.5 },
+      "position": { "x": 22, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": -5.5 },
+      "position": { "x": 22, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.24, "z": -5.5 },
+      "position": { "x": 22, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": -5.5 },
+      "position": { "x": 22, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.06, "z": -5.5 },
+      "position": { "x": 22, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.28, "z": -5.5 },
+      "position": { "x": 22, "y": 1.28, "z": -5.15 },
       "size": { "x": 0.18, "y": 0.06, "z": 0.18 },
       "material": "metal"
     },
@@ -1021,86 +1021,86 @@
       "instance": true
     },
     {
-      "position": { "x": 30, "y": 0.64, "z": -5.5 },
+      "position": { "x": 30, "y": 0.64, "z": -5.15 },
       "size": { "x": 0.72, "y": 1.28, "z": 0.72 },
       "material": "metal",
       "visible": false,
       "bullets": false
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": -5.5 },
+      "position": { "x": 30, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.24, "z": -5.5 },
+      "position": { "x": 30, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": -5.5 },
+      "position": { "x": 30, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.06, "z": -5.5 },
+      "position": { "x": 30, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": -5.5 },
+      "position": { "x": 30, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.24, "z": -5.5 },
+      "position": { "x": 30, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": -5.5 },
+      "position": { "x": 30, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.06, "z": -5.5 },
+      "position": { "x": 30, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": -5.5 },
+      "position": { "x": 30, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.24, "z": -5.5 },
+      "position": { "x": 30, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": -5.5 },
+      "position": { "x": 30, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.06, "z": -5.5 },
+      "position": { "x": 30, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.28, "z": -5.5 },
+      "position": { "x": 30, "y": 1.28, "z": -5.15 },
       "size": { "x": 0.18, "y": 0.06, "z": 0.18 },
       "material": "metal"
     },
@@ -1119,86 +1119,86 @@
       "instance": true
     },
     {
-      "position": { "x": 38, "y": 0.64, "z": -5.5 },
+      "position": { "x": 38, "y": 0.64, "z": -5.15 },
       "size": { "x": 0.72, "y": 1.28, "z": 0.72 },
       "material": "metal",
       "visible": false,
       "bullets": false
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": -5.5 },
+      "position": { "x": 38, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.24, "z": -5.5 },
+      "position": { "x": 38, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": -5.5 },
+      "position": { "x": 38, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.06, "z": -5.5 },
+      "position": { "x": 38, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": -5.5 },
+      "position": { "x": 38, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.24, "z": -5.5 },
+      "position": { "x": 38, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": -5.5 },
+      "position": { "x": 38, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.06, "z": -5.5 },
+      "position": { "x": 38, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": -5.5 },
+      "position": { "x": 38, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.24, "z": -5.5 },
+      "position": { "x": 38, "y": 0.24, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": -5.5 },
+      "position": { "x": 38, "y": 0.65, "z": -5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.06, "z": -5.5 },
+      "position": { "x": 38, "y": 1.06, "z": -5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.28, "z": -5.5 },
+      "position": { "x": 38, "y": 1.28, "z": -5.15 },
       "size": { "x": 0.18, "y": 0.06, "z": 0.18 },
       "material": "metal"
     },
@@ -1217,86 +1217,86 @@
       "instance": true
     },
     {
-      "position": { "x": 22, "y": 0.64, "z": 5.5 },
+      "position": { "x": 22, "y": 0.64, "z": 5.15 },
       "size": { "x": 0.72, "y": 1.28, "z": 0.72 },
       "material": "metal",
       "visible": false,
       "bullets": false
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": 5.5 },
+      "position": { "x": 22, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.24, "z": 5.5 },
+      "position": { "x": 22, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": 5.5 },
+      "position": { "x": 22, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.06, "z": 5.5 },
+      "position": { "x": 22, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": 5.5 },
+      "position": { "x": 22, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.24, "z": 5.5 },
+      "position": { "x": 22, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": 5.5 },
+      "position": { "x": 22, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.06, "z": 5.5 },
+      "position": { "x": 22, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": 5.5 },
+      "position": { "x": 22, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.24, "z": 5.5 },
+      "position": { "x": 22, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 0.65, "z": 5.5 },
+      "position": { "x": 22, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.06, "z": 5.5 },
+      "position": { "x": 22, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 22, "y": 1.28, "z": 5.5 },
+      "position": { "x": 22, "y": 1.28, "z": 5.15 },
       "size": { "x": 0.18, "y": 0.06, "z": 0.18 },
       "material": "metal"
     },
@@ -1315,86 +1315,86 @@
       "instance": true
     },
     {
-      "position": { "x": 30, "y": 0.64, "z": 5.5 },
+      "position": { "x": 30, "y": 0.64, "z": 5.15 },
       "size": { "x": 0.72, "y": 1.28, "z": 0.72 },
       "material": "metal",
       "visible": false,
       "bullets": false
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": 5.5 },
+      "position": { "x": 30, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.24, "z": 5.5 },
+      "position": { "x": 30, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": 5.5 },
+      "position": { "x": 30, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.06, "z": 5.5 },
+      "position": { "x": 30, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": 5.5 },
+      "position": { "x": 30, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.24, "z": 5.5 },
+      "position": { "x": 30, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": 5.5 },
+      "position": { "x": 30, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.06, "z": 5.5 },
+      "position": { "x": 30, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": 5.5 },
+      "position": { "x": 30, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.24, "z": 5.5 },
+      "position": { "x": 30, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 0.65, "z": 5.5 },
+      "position": { "x": 30, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.06, "z": 5.5 },
+      "position": { "x": 30, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 30, "y": 1.28, "z": 5.5 },
+      "position": { "x": 30, "y": 1.28, "z": 5.15 },
       "size": { "x": 0.18, "y": 0.06, "z": 0.18 },
       "material": "metal"
     },
@@ -1413,86 +1413,86 @@
       "instance": true
     },
     {
-      "position": { "x": 38, "y": 0.64, "z": 5.5 },
+      "position": { "x": 38, "y": 0.64, "z": 5.15 },
       "size": { "x": 0.72, "y": 1.28, "z": 0.72 },
       "material": "metal",
       "visible": false,
       "bullets": false
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": 5.5 },
+      "position": { "x": 38, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.24, "z": 5.5 },
+      "position": { "x": 38, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": 5.5 },
+      "position": { "x": 38, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.06, "z": 5.5 },
+      "position": { "x": 38, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 0, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": 5.5 },
+      "position": { "x": 38, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.24, "z": 5.5 },
+      "position": { "x": 38, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": 5.5 },
+      "position": { "x": 38, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.06, "z": 5.5 },
+      "position": { "x": 38, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 1.0471975511965976, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": 5.5 },
+      "position": { "x": 38, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.68, "y": 1.22, "z": 0.47 },
       "material": "container_navy",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.24, "z": 5.5 },
+      "position": { "x": 38, "y": 0.24, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 0.65, "z": 5.5 },
+      "position": { "x": 38, "y": 0.65, "z": 5.15 },
       "size": { "x": 0.7, "y": 0.16, "z": 0.49 },
       "material": "neon_amber",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.06, "z": 5.5 },
+      "position": { "x": 38, "y": 1.06, "z": 5.15 },
       "size": { "x": 0.72, "y": 0.07, "z": 0.5 },
       "material": "trim",
       "rotation": { "x": 0, "y": 2.0943951023931953, "z": 0 }
     },
     {
-      "position": { "x": 38, "y": 1.28, "z": 5.5 },
+      "position": { "x": 38, "y": 1.28, "z": 5.15 },
       "size": { "x": 0.18, "y": 0.06, "z": 0.18 },
       "material": "metal"
     },
