@@ -1354,6 +1354,39 @@ level.checkpoints.push({
 groundDecals(level);
 {
   const F = finisher(level);
+  // Ta sama trasa, którą sprawdza test przejścia misji.
+  F.route([
+    [5, 0],
+    [31, 0.75],
+    [40, -1],
+    [48, -1],
+    [48.2, 1.6],
+    [65.3, 1.6],
+    [65.3, -0.8],
+    [73.5, -0.8],
+    [73.5, 2],
+    [80.5, 2],
+    [80.5, 0],
+    [86.5, -0.8],
+    [95.5, -0.8],
+    [95.5, 2],
+    [107.5, 2],
+    [107.5, -2],
+    [119.5, -2],
+    [119.5, 2.5],
+    [128.5, 2.5],
+    [128.5, -0.5],
+    [140, -1],
+    [151, -1],
+    [151, 0.4],
+    [176, 0.4],
+    [192, 0],
+    [214, 0],
+    [223, -5.5],
+    [224, -7.05],
+    [216, -5.5],
+    [216, -11.5],
+  ]);
   F.repaint(-1, 213, { concrete: 'concrete_raw_cast' }, (b) => b.size.y > 1.5);
   const COLD = [
     'run8_wall_coolant',
@@ -1426,7 +1459,7 @@ groundDecals(level);
     { step: 8, lane: 1.8 },
   );
   F.brighten(37, 135, [-8, 8], { step: 12, color: '#ffd3a0' });
-  F.brighten(137, 211, [-5, 5], { step: 12, color: '#ffe6c4' });
+  F.brighten(137, 211, [-5, 5], { step: 12, color: '#fff1d6' });
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

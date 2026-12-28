@@ -804,9 +804,20 @@ export function finisher(level) {
 
   /** Miejsce bez rekwizytów: tam sonda znalazła ciasną szczelinę. */
   const avoid = (x, z, r = 1.6, y = 0) => keep.push(around({ x, y, z }, r));
+  /** Trasa gracza: wzdłuż łamanej zostaje 3,5 m wolnej drogi. */
+  const route = (points, y = 0) => {
+    for (let i = 1; i < points.length; i++) {
+      const [ax, az] = points[i - 1],
+        [bx, bz] = points[i];
+      const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 0.5));
+      for (let k = 0; k <= n; k++)
+        avoid(ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n, 1.75, y);
+    }
+  };
   return {
     ...D,
     beStrict,
+    route,
     heal,
     avoid,
     hug,
