@@ -84,7 +84,6 @@
   --fs-34: 2.125rem;
   --fs-48: 3rem;
   --fs-64: 4rem;
-  --track-display: 0;
 
   /* Odstępy */
   --sp-1: 0.25rem;
@@ -93,8 +92,6 @@
   --sp-4: 1rem;
   --sp-5: 1.5rem;
   --sp-6: 2rem;
-  --sp-7: 3rem;
-  --sp-8: 4rem;
   --cut: 0.7rem;
   --hit: 2.75rem;
 
@@ -109,7 +106,6 @@
   --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 55%);
 
   /* Skala z-index (jedyna): warstwy świata, HUD, ekranów, powiadomień i narzędzi */
-  --z-content: 1;
   --z-hud-aux: 12;
   --z-panel: 90;
   --z-meta-bar: 92;

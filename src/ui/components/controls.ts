@@ -11,7 +11,7 @@ export function uiRow(options: {
   /** Id tytułu, do którego odwołuje się `aria-labelledby` kontrolki. */
   titleId?: string;
 }): HTMLElement {
-  const row = el('div', 'ui-list-item ui-list-item--no-icon ui-interactive');
+  const row = el('div', 'ui-list-item ui-interactive');
   const text = el('div');
   const title = el('span', 'ui-list-item__title', options.title);
   if (options.titleId) title.id = options.titleId;
