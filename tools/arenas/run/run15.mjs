@@ -143,7 +143,15 @@ export default function generate() {
       position: { x: 12.2, y: 0, z: -23.15 },
     },
   );
-  k.arena.roomMeta({ mechanisms: mechanisms() });
+  k.arena.roomMeta({
+    // Sala to strefa czystego dźwięku; w foyer i na zapleczu gra filtr zza ściany.
+    music: {
+      calm: 'club',
+      combat: 'clubCombat',
+      clearZone: { minX: -20, maxX: 20, minZ: -16, maxZ: 17, fadeM: 5 },
+    },
+    mechanisms: mechanisms(),
+  });
   snapToWalls(k);
   k.finish({
     zones: [

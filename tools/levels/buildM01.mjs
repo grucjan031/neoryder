@@ -366,16 +366,19 @@ for (const [index, def] of definitions.entries()) {
   if (index === 4)
     for (const side of [-1, 1]) {
       const z = side * 5.5;
-      box(center, 4, z, 24, 0.5, 2.5, 'steel_grating', { walkable: true });
+      // Pochylnie kończą się ponad metr od bram w x = 188 i 224, żeby nie zastawiały przejść.
+      const [west, east] = [195, 216.8];
+      const [mid, span] = [(west + east) / 2, east - west];
+      box(mid, 4, z, span, 0.5, 2.5, 'steel_grating', { walkable: true });
       level.blocks.push(
-        ramp(189, 194, 0, 4.25, z),
-        ramp(218, 223.4, 4.25, 0, z),
+        ramp(west - 5, west, 0, 4.25, z),
+        ramp(east, east + 5.4, 4.25, 0, z),
       );
       for (const d of [-1.2, 1.2]) {
-        box(center, 4.68, z + d, 24, 0.86, 0.06, 'corrugated');
-        box(center, 5.11, z + d, 24, 0.08, 0.12, 'crane_paint');
-        box(center, 4, z + d * 1.06, 24, 0.34, 0.05, 'hazard_stripes_worn');
-        for (let x = 194.2; x < 218.2; x += 3.9)
+        box(mid, 4.68, z + d, span, 0.86, 0.06, 'corrugated');
+        box(mid, 5.11, z + d, span, 0.08, 0.12, 'crane_paint');
+        box(mid, 4, z + d * 1.06, span, 0.34, 0.05, 'hazard_stripes_worn');
+        for (let x = west + 0.2; x < east; x += 3.55)
           box(x, 4.68, z + d, 0.1, 0.88, 0.13, 'metal');
       }
       for (const x of [center - 8, center, center + 8]) {

@@ -125,7 +125,13 @@ export class StealthEncounter {
       }
       const p = enemy.perception!;
       const fighting = p.state === 'alerted';
+      const calm = p.state === 'unaware' || p.state === 'suspicious';
       p.step(dt, observer(enemy), player);
+      if (calm && p.state === 'alerted')
+        this.ctx.bus.emit('enemy_alerted', {
+          id: enemy.id,
+          point: { ...enemy.current.position },
+        });
       if (fighting && p.state === 'searching')
         this.deps.director?.releaseToken(enemy.id);
       enemy.moveGoal = p.movement(dt, enemy.current.position);

@@ -10,7 +10,6 @@ export const ambienceKindSchema = z.enum([
   'screens',
   'crowd',
   'radio',
-  'jukebox',
   'cooking',
   'purr',
   'water',
@@ -38,7 +37,8 @@ export const ambienceSourceSchema = z
       .strict(),
     radiusM: z.number().finite().positive(),
     gain: z.number().finite().nonnegative().optional(),
-    track: z.number().int().min(0).max(2).optional(),
+    /** Miejsce w nagraniu granym raz (s): źródło usłyszane w połowie utworu nie zaczyna go od nowa. */
+    atS: z.number().finite().nonnegative().optional(),
   })
   .strict();
 export type AmbienceSource = z.infer<typeof ambienceSourceSchema>;

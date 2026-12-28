@@ -1,0 +1,26 @@
+{
+  "bookOpen": [
+    {
+      "file": "ui_bookOpen_1.mp3",
+      "gain": 0.214
+    },
+    {
+      "file": "ui_bookOpen_2.mp3",
+      "gain": 0.254
+    }
+  ],
+  "pageFlip": [
+    {
+      "file": "ui_pageFlip_1.mp3",
+      "gain": 0.305
+    },
+    {
+      "file": "ui_pageFlip_2.mp3",
+      "gain": 0.562
+    },
+    {
+      "file": "ui_pageFlip_3.mp3",
+      "gain": 0.562
+    }
+  ]
+}

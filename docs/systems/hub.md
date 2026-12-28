@@ -1234,10 +1234,10 @@ Każda pora ma jedno wydarzenie: wieczór koncert, noc drezynę, świt łódź. 
 piosenkę, gdy minie przerwa i gracz jest bliżej niż `concertHeardM` od sceny; potem robi przerwę `concertGapS`. Początek i koniec dostają
 komentarze `concertStart` i `concertEnd`, koniec także oklaski. Szafa grająca milknie, dopóki gracz słyszy koncert.
 
-Piosenka to dane `src/data/audio/concert.json` (tempo, trzy chwyty, takty, nucona melodia w ósemkach). Dźwięk liczy
-`src/audio/concertSong.ts`: struny metodą Karplusa-Stronga, nucenie i stopa, jako źródło przestrzenne `concert`. Liczby brzmienia są
-w `tuning.audio.concert`. Ręce prowadzi `HubMusician` (`src/scenes/hubMusician.ts`): dwuczłonowe IK po mikserze, prawa dłoń bije w rytm,
-lewa zmienia chwyt co takt; przy nuceniu ruszają się usta. Ustawienie gitary: `tuning.hub.concertGuitar`. Komenda `hub concert`.
+Piosenka to nagranie `loop_concert.mp3` (ElevenLabs Music) grane jako źródło przestrzenne `concert` raz od początku; kto wejdzie w połowie,
+słyszy ją od właściwego miejsca. `src/data/audio/concert.json` podaje tempo, chwilę pierwszego uderzenia i czas trwania dla sceny i rąk.
+Ręce prowadzi `HubMusician` (`src/scenes/hubMusician.ts`): dwuczłonowe IK po mikserze, prawa dłoń bije w rytm, lewa zmienia chwyt co takt.
+Ustawienie gitary: `tuning.hub.concertGuitar`. Komenda `hub concert`.
 
 ## Drobne sprawy
 

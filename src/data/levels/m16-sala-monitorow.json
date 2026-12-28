@@ -3863,14 +3863,14 @@
       "rotation": { "x": 0, "y": 3.1416, "z": 0 }
     },
     {
-      "position": { "x": 108, "y": 11.309, "z": -2.29 },
+      "position": { "x": 108.9, "y": 11.309, "z": -2.29 },
       "size": { "x": 1.244, "y": 2.458, "z": 1.152 },
       "material": "metal",
       "model": "run31_rack_net",
       "instance": true
     },
     {
-      "position": { "x": 108, "y": 11.309, "z": 2.78 },
+      "position": { "x": 108.9, "y": 11.309, "z": 2.78 },
       "size": { "x": 1.244, "y": 2.458, "z": 1.072 },
       "material": "metal",
       "model": "run31_rack_blade",
@@ -3878,14 +3878,14 @@
       "rotation": { "x": 0, "y": 3.1416, "z": 0 }
     },
     {
-      "position": { "x": 112, "y": 11.309, "z": -2.33 },
+      "position": { "x": 112.3, "y": 11.309, "z": -2.33 },
       "size": { "x": 1.244, "y": 2.458, "z": 1.072 },
       "material": "metal",
       "model": "run31_rack_blade",
       "instance": true
     },
     {
-      "position": { "x": 112, "y": 11.23, "z": 2.763 },
+      "position": { "x": 112.3, "y": 11.23, "z": 2.763 },
       "size": { "x": 1.244, "y": 2.3, "z": 1.106 },
       "material": "metal",
       "model": "run31_rack_disk",
@@ -3908,14 +3908,14 @@
       "rotation": { "x": 0, "y": 3.1416, "z": 0 }
     },
     {
-      "position": { "x": 120, "y": 11.309, "z": -2.29 },
+      "position": { "x": 122.5, "y": 11.309, "z": -2.29 },
       "size": { "x": 1.244, "y": 2.458, "z": 1.152 },
       "material": "metal",
       "model": "run31_rack_net",
       "instance": true
     },
     {
-      "position": { "x": 120, "y": 11.309, "z": 2.78 },
+      "position": { "x": 122.5, "y": 11.309, "z": 2.78 },
       "size": { "x": 1.244, "y": 2.458, "z": 1.072 },
       "material": "metal",
       "model": "run31_rack_blade",

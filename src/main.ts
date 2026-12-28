@@ -29,7 +29,8 @@ import { speedrun } from './world/speedrun';
 import { runIdleClock } from './ui/idleClockHost';
 import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
-import { MusicSystem } from './audio/music';
+import { MusicSystem, fetchTrack } from './audio/music';
+import { startMenuMusic } from './audio/menuMusic';
 import { MusicDirector } from './audio/musicDirector';
 import { ALL_MUSIC_LOOPS, loadMusic } from './audio/musicSchema';
 import type { MusicState } from './audio/musicSchema';
@@ -175,10 +176,15 @@ async function main(): Promise<void> {
       await screen.ready;
       bootSplash.dismiss();
     } else {
+      const music =
+        getLiteFx() || navigator.webdriver ? undefined : startMenuMusic();
       const menu = params.has('daily')
         ? new ChallengeHistoryScreen(app, params)
         : new MainMenu({ root: app, params, debug });
-      const dispose = (): void => menu.dispose();
+      const dispose = (): void => {
+        menu.dispose();
+        music?.();
+      };
       window.addEventListener('pagehide', dispose, { once: true });
       import.meta.hot?.dispose(dispose);
       await menu.ready;
@@ -361,6 +367,10 @@ async function main(): Promise<void> {
         profiler?.begin('sceneRender');
         try {
           scene.render(alpha, frameDt);
+          audio.updateVoices(
+            loop.paused ||
+              (scene.id === 'mission' && scene.query?.('screen') !== 'playing'),
+          );
         } finally {
           profiler?.end();
         }
@@ -397,6 +407,7 @@ async function main(): Promise<void> {
     masterVolume: () => settings.masterVolume,
     sfxVolume: () => settings.sfxVolume,
     deferAmbienceUntilPrepared: scene.id === 'mission' || scene.id === 'hub',
+    scope: scene.id === 'hub' ? 'hub' : 'mission',
     onCue: (sound, point, actor) => soundCaptions.show(sound, point, actor),
     locate: (id) => threatPosition(bus, id),
     listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
@@ -430,7 +441,12 @@ async function main(): Promise<void> {
         tuning,
         masterVolume: () => settings.masterVolume,
         musicVolume: () => settings.musicVolume,
-        onTick: () => director?.poll(),
+        seed: `${seed}:music`,
+        onTick: () => {
+          director?.poll();
+          music?.setMuffled(director?.muffledAt(camera.position) ?? 0);
+        },
+        loadTrack: fetchTrack,
       })
     : undefined;
   if (music)
@@ -438,6 +454,7 @@ async function main(): Promise<void> {
       now: musicClock,
       onState: (state) => music.setState(state),
       onDuck: (active) => music.setRadioActive(active),
+      onNext: (id) => music.preload(id),
     });
   const ctx: GameContext = {
     // Wywoływane w geście użytkownika (np. „Jeszcze raz”): zdejmuje pauzę i przechwytuje mysz.
@@ -801,16 +818,21 @@ async function main(): Promise<void> {
                     ? renderInfo?.snapshot
                     : name === 'audioState'
                       ? audio.state
-                      : name === 'lastSound'
-                        ? audio.lastSound
-                        : name === 'music'
-                          ? {
-                              state: director?.state,
-                              playing: music?.playing ?? null,
-                            }
-                          : name === 'recentSounds'
-                            ? [...audio.recentSounds]
-                            : scene.query?.(name),
+                      : name === 'audioLoops'
+                        ? {
+                            ambience: audio.activeAmbience,
+                            voices: audio.activeVoiceLoops,
+                          }
+                        : name === 'lastSound'
+                          ? audio.lastSound
+                          : name === 'music'
+                            ? {
+                                state: director?.state,
+                                playing: music?.playing ?? null,
+                              }
+                            : name === 'recentSounds'
+                              ? [...audio.recentSounds]
+                              : scene.query?.(name),
       command,
     });
   }
