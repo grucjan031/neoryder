@@ -54,6 +54,8 @@ export class MapScreen {
           : undefined;
     if (!button) return;
     event.preventDefault();
+    // Wybór węzła od razu otwiera następny ekran; ten sam klawisz nie może wybrać tam opcji.
+    event.stopImmediatePropagation();
     button.click();
   };
 

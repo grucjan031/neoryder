@@ -234,7 +234,6 @@ export class HtmlRunScreens implements RunScreens {
   private readonly onKey = (event: KeyboardEvent): void => {
     if (
       this.root.hidden ||
-      event.defaultPrevented ||
       this.root.dataset.screen === 'map' ||
       event.repeat ||
       event.ctrlKey ||

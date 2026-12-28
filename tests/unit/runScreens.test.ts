@@ -5,6 +5,7 @@ import { HtmlRunScreens } from '../../src/ui/runScreens';
 import { runEvents } from '../../src/world/runEventSchema';
 import { navigationCandidates } from '../../src/ui/padNavigation';
 import { ReplayChoices } from '../../src/core/replayChoices';
+import { Input } from '../../src/core/input';
 import type { RunScreenView } from '../../src/ui/runScreens';
 
 const active = new Set<HtmlRunScreens>();
@@ -106,6 +107,58 @@ it('zdarzenie blokuje płatne opcje dla myszy, klawiatury i pada, a po wyborze p
   );
   key('Enter');
   expect(next).toHaveBeenCalledOnce();
+});
+
+it('cyfra przypisana też do broni wybiera nagrodę i opcję zdarzenia', () => {
+  const input = new Input(document.createElement('canvas'));
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const press = () => {
+    const event = new KeyboardEvent('keydown', {
+      code: 'Digit1',
+      cancelable: true,
+    });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+  };
+  try {
+    const chooseReward = vi.fn();
+    const chooseEvent = vi.fn();
+    const base = { selectNode() {}, next() {}, menu() {} };
+    screens.show(
+      {
+        ...view,
+        screen: 'reward',
+        offers: [{ id: 'capacitor', label: 'A', description: 'B' }],
+      },
+      { ...base, chooseReward },
+    );
+    press();
+    expect(chooseReward).toHaveBeenCalledOnce();
+    const definition = runEvents.find((e) => e.id === 'evidenceRoom')!;
+    const state = { ...view.state, visited: ['L1N1'], currentNodeId: 'L1N1' };
+    screens.show(view, {
+      ...base,
+      selectNode: () =>
+        screens.show(
+          {
+            ...view,
+            state,
+            screen: 'event',
+            event: { definition, maxHp: 100 },
+          },
+          { ...base, chooseEvent },
+        ),
+    });
+    // To samo wciśnięcie otwiera zdarzenie, ale nie wybiera w nim opcji.
+    press();
+    expect(document.querySelector('.run-event')).not.toBeNull();
+    expect(chooseEvent).not.toHaveBeenCalled();
+    press();
+    expect(chooseEvent.mock.calls).toEqual([[definition.choices[0]!.id]]);
+  } finally {
+    input.dispose();
+  }
 });
 
 it('obsługuje mysz, 1/2/3 i Enter, także dla czwartego węzła', () => {

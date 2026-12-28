@@ -4,6 +4,7 @@ import {
   SIM_TIMEOUT,
   waitSimSteps,
   claimRunReward,
+  passRunEvent,
 } from './helpers';
 
 test('run: kontynuacja po zapisie odtwarza stan mapy', async ({ page }) => {
@@ -135,9 +136,14 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
       .toBe(false);
     await expect
       .poll(() => query('screen'), { timeout: LOAD_TIMEOUT })
-      .toMatch(/^(room|shop|rest)$/);
+      .toMatch(/^(room|shop|rest|event)$/);
     if (/^boss\d+$/.test(String(await query('room')))) break;
-    if ((await query('screen')) === 'room') {
+    const screen = await query('screen');
+    if (screen === 'event') {
+      await passRunEvent(page);
+      continue;
+    }
+    if (screen === 'room') {
       await command('run clear');
       await expect
         .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
