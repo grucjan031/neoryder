@@ -1,8 +1,6 @@
 import type { EventBus } from '../core/events';
 import { Rng } from '../core/rng';
 import { applyBoons } from '../world/runEventSchema';
-import { resolveGear } from './gear';
-import { resolveTalents } from './talents';
 import { Stats } from '../core/stats';
 import { tuning } from '../core/tuning';
 import playerData from '../data/scenes/roomPlayer.json';
@@ -13,6 +11,8 @@ import {
   implantDefinitions,
   type ImplantDefinition,
 } from './implants';
+import { resolveGear } from './gear';
+import { resolveTalents } from './talents';
 import { offerReward } from './rewards';
 import { moduleDefinitions } from './moduleSchema';
 import { stockShop, type ShopItem } from './shop';
@@ -69,9 +69,8 @@ export class RunEconomy {
     const max = this.maxHealth();
     const share =
       screen === 'shop' ? economy.shopHealFraction : economy.restHealFraction;
-    return Math.ceil(
-      Math.max(0, Math.min(max * share, max - this.run.state.hp)),
-    );
+    const raw = Math.max(0, Math.min(max * share, max - this.run.state.hp));
+    return raw <= 1e-6 ? 0 : Math.ceil(raw - 1e-9);
   }
   offerReward(): readonly string[] {
     if (this.run.screen !== 'reward') return [];

@@ -194,7 +194,10 @@ export function settleHideout(
 ): HideoutPayout {
   const rate = hideoutIncome(state, rules);
   const playMs = Math.max(0, time.playMs);
-  const awayMs = Math.max(0, time.awayMs);
+  const awayMs = Math.min(
+    Math.max(0, time.awayMs),
+    rules.income.awayCapH * MS_PER_H,
+  );
   const awayExact = (rate.away * awayMs) / MS_PER_H;
   const exact = state.carry + awayExact + (rate.play * playMs) / MS_PER_H;
   // Tolerancja domyka sumy typu 0,1 + 0,9, które w liczbach binarnych dają 0,999…

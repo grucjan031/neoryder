@@ -249,7 +249,7 @@
     }
   },
   "economy": {
-    "creditsPerThreat": 3,
+    "creditsPerThreat": 4,
     "eliteBonusCredits": 30,
     "shopPrices": {
       "common": 40,

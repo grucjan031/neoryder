@@ -19,6 +19,7 @@ export class SceneAtmosphere {
   private readonly restore: () => void;
   private readonly background;
   private readonly previousFloor: unknown;
+  private readonly previousRipples: unknown;
   private readonly previousClip: { near: number; far: number } | undefined;
   private ground?: Mesh<PlaneGeometry, MeshBasicMaterial | ShaderMaterial>;
   private waterPlane?: Mesh<PlaneGeometry, MeshBasicMaterial>;
@@ -41,9 +42,13 @@ export class SceneAtmosphere {
     this.theme = resolveTheme(themeId);
     this.background = scene.background;
     this.previousFloor = scene.userData.reflectionFloorY;
+    this.previousRipples = scene.userData.rainRippleAmount;
     this.restore = applyTheme(this.theme);
     scene.background = new Color(tuning.render.world);
     scene.userData.reflectionFloorY = floorY;
+    scene.userData.rainRippleAmount = this.theme.rain.enabled
+      ? this.theme.rain.density
+      : 0;
     if (!deferSync) this.sync(0);
   }
   horizon() {
@@ -218,6 +223,9 @@ export class SceneAtmosphere {
     if (this.previousFloor === undefined)
       delete this.scene.userData.reflectionFloorY;
     else this.scene.userData.reflectionFloorY = this.previousFloor;
+    if (this.previousRipples === undefined)
+      delete this.scene.userData.rainRippleAmount;
+    else this.scene.userData.rainRippleAmount = this.previousRipples;
     this.restore();
   }
 }

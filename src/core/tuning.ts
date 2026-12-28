@@ -544,6 +544,71 @@ export const tuning = {
     /** Granica połysku lampy w posadzce i ścianie. */
     specularLimit: 0.25,
   },
+  /**
+   * Kompozycja komiksowego Neon Noir (`render/outline.ts`, `render/colorGrading.ts`, `render/fxaa.ts`).
+   * Poza `render`, bo ten blok nadpisują motywy; tonemapping, split-toning, karmazynowy tusz i chłodny
+   * błysk mgły działają tylko w motywach z `citySurfaceDetail > 0` (`white` zostaje bez zmian).
+   */
+  grading: {
+    /** 0 = wyłączony, 1 = AgX (Filament Rec.2020), 2 = ACES Filmic. */
+    tonemapMode: 1,
+    /** Siła przejścia od liniowego do filmowego tonemappingu (0..1). */
+    tonemapStrength: 0.9,
+    /** Ekspozycja przed tonemappingiem (utrzymuje jasność nocnych ulic po krzywej AgX). */
+    tonemapExposure: 1.24,
+    /** Nasycenie po tonemappingu (AgX miękczy światła, lekkie podbicie zachowuje komiksowy kontrast). */
+    saturation: 1.1,
+    /** Udział dawnej barwy w jasnych, nasyconych pikselach: AgX zamienia czerwień wroga w łosoś, a neony w beż. */
+    saturatedKeep: 0.8,
+    /** Subtelny split-toning: chłodne granatowe cienie, ciepłe światła (ADR 0006). */
+    splitShadowColor: '#1b3159',
+    splitShadowStrength: 0.14,
+    splitHighlightColor: '#ffe4bc',
+    splitHighlightStrength: 0.08,
+    splitBalance: 0.24,
+    /** Wygładzenie progów krawędzi tuszu (`smoothstep` zamiast `step`, 0 = dawny ostry krok). */
+    inkEdgeSoftness: 0.25,
+    /** Miękkość brzegu dylatacji tuszu (px). */
+    inkDilationSoftPx: 0.45,
+    /** Osłabienie `normalEdge` na gęstych żebrowaniach (rolety, kraty, schody), bez ruszania sylwetek. */
+    normalRibSuppress: 0.75,
+    normalRibThreshold: 0.35,
+    /** Opcjonalny przebieg FXAA (0 = według ustawień gracza, 1 = wymuszone w debug/lil-gui). */
+    fxaa: 0,
+    fxaaContrastThreshold: 0.04,
+    fxaaRelativeThreshold: 0.125,
+    fxaaSubpixelQuality: 0.75,
+    /** Chłodny błysk burzy i jego ograniczony udział w dalekiej mgle (bliska mgła nie szarzeje). */
+    skyFlashColor: '#7ca8ff',
+    skyFlashFogScale: 0.3,
+    skyFlashFogNearM: 24,
+    skyFlashFogFarM: 90,
+    /** Karmazynowy tusz sylwetek wrogów na ciemnych tłach (wykrywany z zarezerwowanej czerwieni wroga). */
+    enemyInkColor: '#5c0714',
+    enemyInkDarkBgColor: '#a81024',
+    enemyInkStrength: 0.9,
+  },
+  /**
+   * Kontrast kałuż na mokrym asfalcie i proceduralne kręgi od deszczu (`render/outline.ts`,
+   * `render/urbanMaterials.ts`). Działa tylko w motywach z powierzchniami miasta.
+   */
+  puddles: {
+    /** Progi `smoothstep` wyostrzające brzegi kałuż z `asphalt_puddles`. */
+    edgeLow: 0.32,
+    edgeHigh: 0.62,
+    /** Udział odbicia poza kałużą (wilgotny asfalt) i wzmocnienie odbicia neonów w kałuży. */
+    dryReflect: 0.08,
+    reflectBoost: 1.95,
+    /** Subtelne przyciemnienie mokrej nawierzchni wewnątrz kałuży (bez efektu czarnych plam). */
+    darken: 0.12,
+    /** Zniekształcenie odbicia i subtelny błysk kręgów od kropel deszczu w kałużach. */
+    rippleDistortion: 0.011,
+    rippleHighlight: 0.1,
+    rippleScale: 1.45,
+    rippleSpeed: 1.35,
+    /** Kontrast szorstkości: matowy wilgotny asfalt wokół (0,78) vs gładka tafla kałuży (0,14). */
+    roughnessContrast: 0.85,
+  },
   /** Oprawa miasta: wyłącznie render, metry i sekundy. Limity pul ustalane przy tworzeniu. */
   weather: {
     flakeNearM: 1.5,
@@ -819,9 +884,19 @@ export const tuning = {
     lampConeOpacity: 0.2,
     lampConePower: 1.6,
     lampConeEdgePower: 1.4,
+    lampConeNearFadeM: 1.8,
     lampLightIntensity: 4,
     lampLightRange: 7,
     lampColor: '#fff1d6',
+    /** Tanie addytywne stożki mgiełki pod wiszącymi lampami pokoju i neonami (jedna siatka InstancedMesh). */
+    autoLightConeMinHeightM: 2.3,
+    autoLightConeMinIntensity: 6,
+    autoLightConeOpacity: 0.036,
+    autoLightConeMaxLengthM: 6.5,
+    signConeOpacity: 0.05,
+    signConeMinHeightM: 1.7,
+    signConeMaxLengthM: 4.5,
+    signConeForwardTilt: 0.22,
     /** Okna fasad (atlasy windows_lit/dark): udział oświetlonych, rozstaw (m), zakres wymiarów okna (m), emisja oświetlonych i ciemnych, siła w bloomie. */
     windowLitFraction: 0.4,
     windowPitchXM: 2.4,
@@ -2985,9 +3060,9 @@ export const tuning = {
     enemyDarkShade: 0.3,
     enemyRimNearM: 4,
     enemyRimFarM: 20,
-    enemyRimFarGain: 2.5,
-    enemyRimFarPower: 1.3,
-    enemyRimFarFill: 0.2,
+    enemyRimFarGain: 2.8,
+    enemyRimFarPower: 1.2,
+    enemyRimFarFill: 0.22,
     enemyRimFogCompensation: 1,
     /**
      * Powierzchnia wrogów (render/enemyRim.ts), 0..1: przyciemnienie ścian odwróconych od nieba,
@@ -3043,6 +3118,11 @@ export const tuning = {
     bladeBandSpeed: 1.4,
     bladeBandSpeedCalm: 0.15,
     bladeBandSlashBoost: 2.5,
+    /** Delikatna cyjanowa poświata ostrza plazmowego na dłoni/rękojeści i pobliskich ścianach (bez PointLight). */
+    bladeHandGlowStrength: 0.42,
+    bladeHandGlowRim: 0.55,
+    bladeWallGlowStrength: 0.38,
+    bladeWallGlowRangeM: 3.4,
     /**
      * Błyskawica (render): szerokość wstęgi rdzenia i poświaty (m), krycie poświaty, kolor rdzenia,
      * ułamek życia łuku na uderzenie, migotanie (Hz, głębokość 0..1), odnogi (szansa na wierzchołek,

@@ -39,6 +39,8 @@
   "qualityHint": "Quality changes take effect immediately.",
   "autoResolution": "Automatic resolution",
   "autoResolutionHint": "Lowers the picture resolution when the frame rate drops. Text and interface stay sharp.",
+  "fxaa": "Anti-aliasing (FXAA)",
+  "fxaaHint": "Smooths jagged diagonal lines and ink outlines at a small GPU cost.",
   "masterVolume": "Master volume",
   "sfxVolume": "Sound effects",
   "musicVolume": "Music",

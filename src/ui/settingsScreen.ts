@@ -271,6 +271,7 @@ export class SettingsScreen {
       case 'graphics':
         settings.quality = base.quality;
         settings.autoResolution = base.autoResolution;
+        settings.fxaa = base.fxaa;
         applyQuality(settings.quality);
         break;
       case 'audio':
@@ -385,6 +386,9 @@ export class SettingsScreen {
           s.autoResolution = value;
         },
       );
+      this.toggleRow(text.fxaa, text.fxaaHint, s.fxaa === true, (value) => {
+        s.fxaa = value;
+      });
     } else if (tab === 'audio') {
       this.sliderRow(
         'masterVolume',
