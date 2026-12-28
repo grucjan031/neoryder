@@ -205,11 +205,7 @@ export class CityDressing {
     const fixtures = lampFixtures(layout.decor);
     const lampDefs = lampLightDefs(fixtures);
     const reactorDefs = this.reactors.flatMap((reactor) => reactor.lightDefs);
-    const lightDefs = [
-      ...(layout.lights ?? []),
-      ...lampDefs,
-      ...reactorDefs,
-    ];
+    const lightDefs = [...(layout.lights ?? []), ...lampDefs, ...reactorDefs];
     const floors = lightSpotFloors(lightDefs, floorY, layout.blocks);
     if (lightDefs.length) {
       this.lights = new CityLights(lightDefs, floors, `${seed}:lights`);

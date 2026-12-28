@@ -46,7 +46,13 @@ describe('audyt ekonomii — poprawki błędów', () => {
       },
     ]);
     const sparkGear: GearItem[] = [
-      { uid: 'g1', defId: 'spark_weave', rarity: 5, affixes: [], locked: false },
+      {
+        uid: 'g1',
+        defId: 'spark_weave',
+        rarity: 5,
+        affixes: [],
+        locked: false,
+      },
       { uid: 'g2', defId: 'spark_core', rarity: 5, affixes: [], locked: false },
     ];
     // spark_weave V (+7% HP) + 2 części zestawu spark (+4% HP) => 100 * 1.11 = 111 HP
@@ -260,7 +266,8 @@ describe('audyt ekonomii — spójność liczb po korekcie', () => {
   });
 
   it('osiągnięcie odbicie-mistrza (150 parowań) płaci więcej niż zwierciadlo (25 parowań)', () => {
-    const hard = achievementDefinitions.get('odbicie-mistrza')!.reward.data ?? 0;
+    const hard =
+      achievementDefinitions.get('odbicie-mistrza')!.reward.data ?? 0;
     const easy = achievementDefinitions.get('zwierciadlo')!.reward.data ?? 0;
     expect(hard).toBeGreaterThan(easy);
   });

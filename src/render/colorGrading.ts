@@ -152,13 +152,26 @@ export function acesToneMap(
     Math.max(0, g) * scale,
     Math.max(0, b) * scale,
   ]);
-  const fitted: Vec3Tuple = [
-    rrtOdtFit(c[0]),
-    rrtOdtFit(c[1]),
-    rrtOdtFit(c[2]),
-  ];
+  const fitted: Vec3Tuple = [rrtOdtFit(c[0]), rrtOdtFit(c[1]), rrtOdtFit(c[2])];
   const out = mulMat3(ACES_OUT, fitted);
   return [clamp(out[0], 0, 1), clamp(out[1], 0, 1), clamp(out[2], 0, 1)];
+}
+
+/** Siła tonemappingu dla piksela: jasne, nasycone kolory (wrogowie, gracz, neony) w większości go omijają. */
+export function toneMapAmount(
+  r: number,
+  g: number,
+  b: number,
+  strength: number,
+  saturatedKeep: number,
+): number {
+  const hi = Math.max(r, g, b);
+  const lo = Math.max(Math.min(r, g, b), 0);
+  const sat = hi > 1e-4 ? (hi - lo) / hi : 0;
+  return (
+    strength *
+    (1 - saturatedKeep * smoothstep(0.55, 0.9, sat) * smoothstep(0.05, 0.3, hi))
+  );
 }
 
 /** Subtelny split-toning Neon Noir: chłodne cienie, ciepłe światła, z ochroną czystych kolorów walki. */
@@ -176,12 +189,7 @@ export function applySplitTone(
   const bal = clamp(p.balance, 0.05, 0.85);
   const sw = (1 - smoothstep(0, bal, luma)) * p.shadowStrength * keep;
   const hw = smoothstep(bal, 1, luma) * p.highlightStrength * keep;
-  const sMax = Math.max(
-    p.shadowTint[0],
-    p.shadowTint[1],
-    p.shadowTint[2],
-    0.1,
-  );
+  const sMax = Math.max(p.shadowTint[0], p.shadowTint[1], p.shadowTint[2], 0.1);
   const hMax = Math.max(
     p.highlightTint[0],
     p.highlightTint[1],
@@ -192,8 +200,7 @@ export function applySplitTone(
   for (let i = 0; i < 3; i++) {
     const sNorm = 1 + (p.shadowTint[i]! / sMax - 1) * 0.75;
     const hNorm = 1 + (p.highlightTint[i]! / hMax - 1) * 0.85;
-    const shaded =
-      col[i]! * sNorm + p.shadowTint[i]! * (0.04 * luma + 0.003);
+    const shaded = col[i]! * sNorm + p.shadowTint[i]! * (0.04 * luma + 0.003);
     col[i] = col[i]! + (shaded - col[i]!) * sw;
     col[i] = col[i]! + (col[i]! * hNorm - col[i]!) * hw;
     col[i] = Math.max(0, col[i]!);
@@ -257,9 +264,7 @@ export function enemyRedMask(r: number, g: number, b: number): number {
   const hiGB = Math.max(g, b);
   const redness = 1 - hiGB / Math.max(r, 1e-4);
   const notAmber = smoothstep(0.18, 0.55, b / Math.max(g, 1e-4));
-  return (
-    smoothstep(0.03, 0.1, r) * smoothstep(0.86, 0.94, redness) * notAmber
-  );
+  return smoothstep(0.03, 0.1, r) * smoothstep(0.86, 0.94, redness) * notAmber;
 }
 
 /** Wspólny GLSL dla filmowego tonemappingu AgX/ACES i split-toningu w `outline.ts`. */
@@ -268,6 +273,7 @@ export const colorGradingGlsl = /* glsl */ `
   uniform float tonemapStrength;
   uniform float tonemapExposure;
   uniform float gradingSaturation;
+  uniform float saturatedKeep;
   uniform vec3 splitShadowColor;
   uniform float splitShadowStrength;
   uniform vec3 splitHighlightColor;
@@ -335,7 +341,11 @@ export const colorGradingGlsl = /* glsl */ `
       vec3 mapped = tonemapMode < 1.5
         ? nrAgxToneMap(rgb, tonemapExposure)
         : nrAcesToneMap(rgb, tonemapExposure);
-      rgb = mix(rgb, mapped, tonemapStrength);
+      float toneHi = max(rgb.r, max(rgb.g, rgb.b));
+      float toneLo = max(min(rgb.r, min(rgb.g, rgb.b)), 0.0);
+      float toneSat = toneHi > 1e-4 ? (toneHi - toneLo) / toneHi : 0.0;
+      float kept = saturatedKeep * smoothstep(0.55, 0.9, toneSat) * smoothstep(0.05, 0.3, toneHi);
+      rgb = mix(rgb, mapped, tonemapStrength * (1.0 - kept));
       if (abs(gradingSaturation - 1.0) > 1e-4) {
         float l = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
         rgb = max(mix(vec3(l), rgb, gradingSaturation), vec3(0.0));

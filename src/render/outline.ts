@@ -1107,6 +1107,7 @@ export class StylePipeline {
     tonemapStrength: { value: 0 },
     tonemapExposure: { value: 1 },
     gradingSaturation: { value: 1 },
+    saturatedKeep: { value: 0 },
     splitShadowColor: { value: new Color('#1b3159') },
     splitShadowStrength: { value: 0 },
     splitHighlightColor: { value: new Color('#ffe4bc') },
@@ -1423,7 +1424,9 @@ export class StylePipeline {
     uniforms.puddleEdgeHigh.value = pd.edgeHigh;
     uniforms.puddleDryReflect.value = pd.dryReflect;
     uniforms.puddleReflectBoost.value = pd.reflectBoost;
-    uniforms.puddleDarken.value = neon ? Math.min(Math.max(pd.darken, 0), 0.7) : 0;
+    uniforms.puddleDarken.value = neon
+      ? Math.min(Math.max(pd.darken, 0), 0.7)
+      : 0;
     uniforms.puddleRippleDistortion.value = pd.rippleDistortion;
     uniforms.puddleRippleHighlight.value = pd.rippleHighlight;
     uniforms.puddleRippleScale.value = Math.max(pd.rippleScale, 0.1);
@@ -1465,6 +1468,7 @@ export class StylePipeline {
       : 0;
     uniforms.tonemapExposure.value = Math.max(g.tonemapExposure, 0.05);
     uniforms.gradingSaturation.value = Math.max(g.saturation, 0);
+    uniforms.saturatedKeep.value = Math.min(Math.max(g.saturatedKeep, 0), 1);
     uniforms.splitShadowColor.value.set(g.splitShadowColor);
     uniforms.splitShadowStrength.value = neon
       ? Math.min(Math.max(g.splitShadowStrength, 0), 1)

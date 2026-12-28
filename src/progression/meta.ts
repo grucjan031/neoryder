@@ -322,7 +322,8 @@ export class MetaManager {
   recordSpeedrun(id: string, s: number, date: string) {
     if (!Number.isFinite(s) || s < 0)
       throw new Error('Czas próby musi być skończoną liczbą ≥ 0.');
-    if (!speedrun.missions[id]) throw new Error(`Nieznana misja Na czas: ${id}`);
+    if (!speedrun.missions[id])
+      throw new Error(`Nieznana misja Na czas: ${id}`);
     const order = ['bronze', 'silver', 'gold'] as const;
     const medal = medalAt(id, s);
     const previous = this.current.speedrun[id];

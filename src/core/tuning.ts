@@ -558,6 +558,8 @@ export const tuning = {
     tonemapExposure: 1.24,
     /** Nasycenie po tonemappingu (AgX miękczy światła, lekkie podbicie zachowuje komiksowy kontrast). */
     saturation: 1.1,
+    /** Udział dawnej barwy w jasnych, nasyconych pikselach: AgX zamienia czerwień wroga w łosoś, a neony w beż. */
+    saturatedKeep: 0.8,
     /** Subtelny split-toning: chłodne granatowe cienie, ciepłe światła (ADR 0006). */
     splitShadowColor: '#1b3159',
     splitShadowStrength: 0.14,

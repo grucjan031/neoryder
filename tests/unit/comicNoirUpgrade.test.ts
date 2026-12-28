@@ -19,6 +19,7 @@ import { loadSettings, saveSettings } from '../../src/core/save';
 import {
   acesToneMap,
   agxToneMap,
+  toneMapAmount,
   applySplitTone,
   enemyRedMask,
   normalRibKeep,
@@ -101,6 +102,23 @@ describe('filmowy tonemapping (AgX/ACES) i split-toning', () => {
       // Szarość pozostaje neutralna.
       expect(mid[0]).toBeCloseTo(mid[1], 2);
       expect(mid[1]).toBeCloseTo(mid[2], 2);
+    }
+  });
+
+  it('tonemapping omija czerwień wrogów, barwy gracza i neony, a działa na szarościach i cieniach', () => {
+    const { tonemapStrength, saturatedKeep, tonemapExposure } = tuning.grading;
+    const amount = (r: number, g: number, b: number) =>
+      toneMapAmount(r, g, b, tonemapStrength, saturatedKeep);
+    expect(amount(0.4, 0.4, 0.4)).toBeCloseTo(tonemapStrength);
+    expect(amount(0.02, 0.001, 0.001)).toBeCloseTo(tonemapStrength);
+    for (const hex of ['#ff2a2a', '#00e5ff', '#ff2bd6', '#ffae1a']) {
+      const { r, g, b } = new Color(hex);
+      const a = amount(r, g, b);
+      expect(a).toBeLessThan(tonemapStrength * 0.3);
+      const mapped = agxToneMap(r, g, b, tonemapExposure);
+      const out = [r, g, b].map((v, i) => v + (mapped[i]! - v) * a);
+      const saturation = 1 - Math.min(...out) / Math.max(...out);
+      expect(saturation).toBeGreaterThan(0.75);
     }
   });
 
