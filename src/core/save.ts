@@ -855,6 +855,8 @@ export interface Settings {
   quality: 'low' | 'medium' | 'high';
   /** Mniej pikseli obrazu 3D, gdy gra nie trzyma 60 kl./s; interfejs zostaje w pełnej rozdzielczości. */
   autoResolution?: boolean;
+  /** Opcjonalne wygładzanie krawędzi FXAA na końcu kompozycji. */
+  fxaa?: boolean;
   bindings: import('./input').BindingOverrides;
   gamepad: GamepadSettings;
 }
@@ -927,6 +929,7 @@ export const settingsSchema = z.object({
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
   autoResolution: z.boolean().catch(true),
+  fxaa: z.boolean().catch(false),
   gamepad: gamepadSettingsSchema,
   bindings: z
     .record(z.string(), z.unknown())
@@ -962,6 +965,7 @@ export const defaultSettings = (): Settings => ({
   seenMissionHints: {},
   quality: 'medium',
   autoResolution: true,
+  fxaa: false,
   bindings: {},
   gamepad: defaultGamepadSettings(),
 });

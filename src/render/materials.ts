@@ -23,6 +23,7 @@ import type { UrbanKind } from './urbanMaterials';
 import { printMaterial, syncPrintPower } from './propPrints';
 import { getPowerLevel } from './powerLevel';
 import { addEnemyRim, syncEnemyRim } from './enemyRim';
+import { syncFppBladeGlow } from './fppMaterials';
 
 export type MaterialKind =
   | 'world'
@@ -225,6 +226,7 @@ export function getMaterial(kind: StyleKind): StyleMaterial {
 export function syncMaterials(): void {
   syncUrbanMaterials();
   syncEnemyRim();
+  syncFppBladeGlow();
   gridUniforms.gridSize.value = Math.max(tuning.render.gridSize, 0.01);
   gridUniforms.gridContrast.value = tuning.render.gridContrast;
   gridUniforms.gridLineWidth.value = Math.max(

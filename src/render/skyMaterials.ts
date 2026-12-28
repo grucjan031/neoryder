@@ -145,14 +145,16 @@ const buildingCommon = /* glsl */ `
   varying vec3 vSize;
   varying vec4 vParams;
   varying vec4 vParams2;
-  const vec2 pitch = vec2(2.6, 3.4);
+  const vec2 basePitch = vec2(2.6, 3.4);
   float windowMask;
   float windowLit;
   vec3 windowTint;
   float accentMask;
   vec3 accentTint;
+  float floorPitchY;
   void computeWindows() {
     windowMask = 0.0; windowLit = 0.0; accentMask = 0.0;
+    floorPitchY = basePitch.y;
     windowTint = paletteColor(vParams.z);
     accentTint = paletteColor(max(vParams2.x, 0.0));
     bool side = abs(vNormalL.x) > 0.5;
@@ -163,6 +165,20 @@ const buildingCommon = /* glsl */ `
     float topY = vLocal.y + vSize.y * 0.5; // wysokość od podstawy bryły
     float fromTop = vSize.y - topY;
     if (vParams.y > 0.5 || roof) return;  // maszt, dach
+    float seed = vParams.x * 97.0;
+    // 4 archetypy elewacji na budynek (deterministycznie z ziarna):
+    // 0 = zróżnicowana siatka biurowa, 1 = ciągłe pasma okien z pilastrami,
+    // 2 = pionowe żebra kurtynowe (wysokie szczeliny), 3 = asymetryczne moduły (szerokie + wąskie).
+    float archRoll = hash12(vec2(seed, 4.13));
+    int arch = archRoll < 0.30 ? 0 : (archRoll < 0.58 ? 1 : (archRoll < 0.80 ? 2 : 3));
+    vec2 bPitch = vec2(
+      mix(2.2, 3.3, hash12(vec2(seed, 1.7))),
+      mix(3.0, 4.0, hash12(vec2(seed, 2.9)))
+    );
+    if (arch == 1) bPitch = vec2(mix(2.6, 3.6, hash12(vec2(seed, 5.1))), mix(3.2, 3.9, hash12(vec2(seed, 6.3))));
+    if (arch == 2) bPitch = vec2(mix(1.75, 2.35, hash12(vec2(seed, 7.3))), mix(3.4, 4.4, hash12(vec2(seed, 8.7))));
+    if (arch == 3) bPitch = vec2(mix(2.9, 3.8, hash12(vec2(seed, 9.1))), mix(3.1, 3.8, hash12(vec2(seed, 10.3))));
+    floorPitchY = bPitch.y;
     // Neonowy wieniec pod dachem i krawędzie narożników (tylko wybrane wieże).
     if (vParams2.x >= 0.0) {
       float band = step(1.2, fromTop) * step(fromTop, 1.9);
@@ -170,24 +186,80 @@ const buildingCommon = /* glsl */ `
       accentMask = max(band, edge * 0.7);
     }
     // Siatka okien w metrach od środka ściany; parzyste rozmieszczenie kolumn.
-    vec2 coord = vec2(u / pitch.x + 0.5, v / pitch.y);
+    vec2 coord = vec2(u / bPitch.x + 0.5, v / bPitch.y);
     vec2 cell = floor(coord);
     vec2 f = fract(coord);
-    float cols = floor((halfW * 2.0 - 1.6) / pitch.x);
+    float marginW = arch == 1 ? 1.1 : 1.6;
+    float cols = floor((halfW * 2.0 - marginW) / bPitch.x);
     float inside = step(abs(cell.x) - 0.5, cols * 0.5 - 0.5) * step(1.0, cell.y) * step(2.6, fromTop);
+
+    // Piętra techniczne (ciemne pasy wentylacji co 9–14 pięter) rozbijają monotonię wieżowca.
+    float mechPeriod = 9.0 + floor(hash12(vec2(seed, 14.2)) * 6.0);
+    float mechOffset = floor(hash12(vec2(seed, 15.8)) * mechPeriod);
+    float isMechFloor = step(mechPeriod - 0.5, mod(cell.y + mechOffset, mechPeriod)) * step(18.0, vSize.y);
+    // Podwójnej wysokości świetliste sky-lobby w połowie wysokich wież.
+    float lobbyFloor = floor(vSize.y / bPitch.y * mix(0.42, 0.58, hash12(vec2(seed, 18.4))));
+    float isLobby = step(abs(cell.y - lobbyFloor), 0.5) * step(34.0, vSize.y) * (1.0 - isMechFloor);
+
+    // Kształt okna w zależności od archetypu elewacji.
+    vec2 lo = vec2(0.24, 0.24);
+    vec2 hi = vec2(0.76, 0.76);
+    float pierCut = 1.0;
+    if (arch == 0) {
+      float wHalf = mix(0.18, 0.32, hash12(vec2(seed, 21.1)));
+      float hBot = mix(0.22, 0.32, hash12(vec2(seed, 22.7)));
+      float hTop = mix(0.68, 0.80, hash12(vec2(seed, 23.3)));
+      lo = vec2(0.5 - wHalf, hBot);
+      hi = vec2(0.5 + wHalf, hTop);
+    } else if (arch == 1) {
+      // Ciągły horyzontalny pas okien przerwany co kilka modułów betonowym pilastrem.
+      lo = vec2(0.04, 0.30);
+      hi = vec2(0.96, 0.74);
+      float pierStep = 3.0 + floor(hash12(vec2(seed, 25.4)) * 3.0);
+      if (mod(abs(cell.x), pierStep) < 0.5) {
+        lo.x = 0.24;
+        hi.x = 0.76;
+      }
+    } else if (arch == 2) {
+      // Pionowe smukłe szczeliny kurtynowe sięgające prawie stropu.
+      lo = vec2(0.30, 0.12);
+      hi = vec2(0.70, 0.88);
+    } else {
+      // Asymetryczne moduły: naprzemiennie szerokie panoramy i wąskie okna + uskoki co piętro.
+      float pair = mod(cell.x + floor(cell.y * 0.5), 3.0);
+      if (pair < 0.5) {
+        lo = vec2(0.10, 0.24);
+        hi = vec2(0.90, 0.74);
+      } else if (pair < 1.5) {
+        lo = vec2(0.28, 0.22);
+        hi = vec2(0.72, 0.78);
+      } else {
+        lo = vec2(0.18, 0.34);
+        hi = vec2(0.82, 0.70);
+      }
+    }
+    if (isLobby > 0.5) {
+      lo = vec2(0.08, 0.14);
+      hi = vec2(0.92, 0.86);
+    }
+    if (isMechFloor > 0.5) {
+      // Wąskie żaluzje techniczne z pojedynczym punktem serwisowym.
+      lo = vec2(0.15, 0.42);
+      hi = vec2(0.85, 0.56);
+    }
+
     vec2 fw = fwidth(coord);
-    vec2 lo = vec2(0.3, 0.3), hi = vec2(0.7, 0.72);
     vec2 aa = max(fw, vec2(1e-4));
     vec2 box = smoothstep(lo - aa, lo + aa, f) * (1.0 - smoothstep(hi - aa, hi + aa, f));
-    float sharp = box.x * box.y;
+    float sharp = box.x * box.y * pierCut;
     float area = (hi.x - lo.x) * (hi.y - lo.y);
     // Daleko komórka mieści się w pikselu: średnie pokrycie zamiast migotania.
     float far = smoothstep(0.35, 0.9, max(fw.x, fw.y));
     windowMask = mix(sharp, area, far) * inside;
-    // Rytm: całe piętra zgaszone, oświetlone ciągi 2–5 okien, nie pojedyncze piksele.
-    float seed = vParams.x * 97.0;
+
+    // Rytm: całe piętra zgaszone, oświetlone ciągi 2–6 okien (apartamenty / biura).
     float row = hash12(vec2(seed, cell.y));
-    float runLen = 2.0 + floor(hash12(vec2(cell.y, seed + 3.1)) * 4.0);
+    float runLen = 2.0 + floor(hash12(vec2(cell.y, seed + 3.1)) * (arch == 1 ? 5.0 : 4.0));
     float run = floor((cell.x + 40.0) / runLen);
     float runHash = hash12(vec2(run + seed, cell.y * 1.7 + 11.0));
     float rowOn = step(0.18, row);
@@ -206,8 +278,24 @@ const buildingCommon = /* glsl */ `
         baseLit = rowOn * mix(prevOn, nextOn, blend);
       }
     }
+    if (isLobby > 0.5) baseLit = max(baseLit, 0.85);
+    if (isMechFloor > 0.5) {
+      // Na piętrze technicznym świecą tylko nieliczne lampki serwisowe.
+      baseLit = step(0.88, hash12(cell + seed * 1.3)) * 0.45;
+    }
     windowLit = baseLit;
-    // Pojedyncze okna w innym odcieniu (bursztyn / błękit) ożywiają ciepłą biel.
+
+    // Różnorodność barw całych stref/pięter (wyłącznie paleta otoczenia ADR 0006, bez czerwieni/cyanu/magenty).
+    float suiteTint = hash12(vec2(run + seed * 0.7, cell.y * 2.3 + 5.0));
+    if (suiteTint > 0.86) {
+      windowTint = paletteColor(suiteTint > 0.96 ? 4.0 : (suiteTint > 0.91 ? 3.0 : 2.0));
+    } else if (suiteTint < 0.14) {
+      windowTint = paletteColor(0.0);
+    }
+    if (isLobby > 0.5 && vParams2.x >= 0.0) {
+      windowTint = mix(windowTint, accentTint, 0.55);
+    }
+    if (isMechFloor > 0.5) windowTint = paletteColor(0.0);
     float odd = hash12(cell + seed);
     if (odd > 0.93) windowTint = paletteColor(odd > 0.975 ? 2.0 : 0.0);
     float grid = vParams2.z < 1.0 ? windowGrid.x : (vParams2.z < 2.0 ? windowGrid.y : windowGrid.z);
@@ -216,7 +304,11 @@ const buildingCommon = /* glsl */ `
       windowLit *= mix(grid, 1.0, battery);
       windowTint = mix(windowTint, vec3(1.0, 0.78, 0.48), battery * (1.0 - grid));
     }
-    windowTint *= 0.4 + 0.6 * hash12(cell * 1.3 + seed);
+    // Wewnętrzny gradient oświetlenia pokoju (jaśniejszy sufit z oprawą, cieplejszy/ciemniejszy parapet) + żaluzje.
+    float winRelY = clamp((f.y - lo.y) / max(hi.y - lo.y, 1e-3), 0.0, 1.0);
+    float blind = mix(1.0, 0.55 + 0.45 * step(hash12(cell * 3.1 + seed) * 0.65, winRelY), 1.0 - far);
+    float interiorGrad = mix(1.0, mix(0.68, 1.18, winRelY) * blind, 1.0 - far);
+    windowTint *= (0.42 + 0.58 * hash12(cell * 1.3 + seed)) * interiorGrad;
   }
 `;
 
@@ -242,8 +334,8 @@ const buildingFragment = /* glsl */ `
     vec3 col = wall * tone * face;
     // Łuna miasta od dołu: ciepłe podświetlenie dolnych pięter.
     col += uplight * 0.06 * exp(-max(v, 0.0) / 22.0) * tone;
-    // Delikatne pasy stropów (poziomy rytm także przy zgaszonych oknach).
-    col *= 1.0 - 0.18 * step(0.92, fract(v / pitch.y)) * step(0.5, 1.0 - abs(n.y));
+    // Delikatne pasy stropów (poziomy rytm zgodny z wysokością pięter budynku).
+    col *= 1.0 - 0.18 * step(0.92, fract(v / floorPitchY)) * step(0.5, 1.0 - abs(n.y));
     col = mix(col, vec3(0.006, 0.008, 0.014), windowMask * (1.0 - windowLit));
     float haze = 0.0;
     if (elevated > 0.5) {

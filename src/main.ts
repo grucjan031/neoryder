@@ -120,6 +120,7 @@ async function main(): Promise<void> {
   if (loadSettings().difficulty === undefined && !navigator.webdriver)
     saveSettings({ ...loadSettings(), difficulty: 'hard' });
   applyLookPreset(location.search);
+  if (params.get('fxaa') === '1') tuning.grading.fxaa = 1;
   configureFx(params);
   applyUiSettings(loadSettings());
   uiSounds();

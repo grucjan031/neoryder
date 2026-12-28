@@ -8,8 +8,11 @@ import {
   MeshToonMaterial,
   RGBAFormat,
   SpriteMaterial,
+  Vector3,
 } from 'three';
 import type { Material, Object3D, Texture } from 'three';
+import { tuning } from '../core/tuning';
+import { getBladeGlowState } from './bladeGlowState';
 import { gradientMap } from './materials';
 import { palette } from './palette';
 
@@ -52,15 +55,44 @@ const SURFACES: Record<
 
 const cache = new Map<FppSurface, MeshToonMaterial>();
 
-/** Rim: jasna krawędź zależna od kąta patrzenia, płaskie ściany dają fasetowy połysk. */
+/** Wspólne uniformy delikatnej poświaty ostrza plazmowego na dłoniach i rękojeści. */
+const bladeGlowUniforms = {
+  fppBladeGlowColor: { value: new Color(palette.cyan) },
+  fppBladeGlowStrength: { value: 0 },
+  fppBladeGlowRim: { value: 0.55 },
+  fppBladeGlowPos: { value: new Vector3(0.22, -0.1, -0.5) },
+};
+
+/** Przepisuje stan ostrza do uniformów materiałów dłoni i rękojeści (co klatkę w `syncMaterials`). */
+export function syncFppBladeGlow(): void {
+  const glow = getBladeGlowState();
+  bladeGlowUniforms.fppBladeGlowColor.value.copy(glow.color);
+  bladeGlowUniforms.fppBladeGlowPos.value.copy(glow.viewPosition);
+  bladeGlowUniforms.fppBladeGlowRim.value = Math.max(
+    tuning.vfx.bladeHandGlowRim,
+    0,
+  );
+  bladeGlowUniforms.fppBladeGlowStrength.value = glow.active
+    ? Math.max(tuning.vfx.bladeHandGlowStrength, 0) * glow.intensityScale
+    : 0;
+}
+
+/** Rim: jasna krawędź zależna od kąta patrzenia, płaskie ściany dają fasetowy połysk i poświatę ostrza. */
 function addRim(material: MeshToonMaterial, rim: Color, strength: number) {
   material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, bladeGlowUniforms);
     shader.uniforms.fppRimColor = { value: rim };
     shader.uniforms.fppRimStrength = { value: strength };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nuniform vec3 fppRimColor; uniform float fppRimStrength;',
+        `#include <common>
+uniform vec3 fppRimColor;
+uniform float fppRimStrength;
+uniform vec3 fppBladeGlowColor;
+uniform float fppBladeGlowStrength;
+uniform float fppBladeGlowRim;
+uniform vec3 fppBladeGlowPos;`,
       )
       .replace(
         '#include <opaque_fragment>',
@@ -72,6 +104,15 @@ function addRim(material: MeshToonMaterial, rim: Color, strength: number) {
           outgoingLight *= 1.8 / (1.0 + fppX);
           float fppFacing = abs(dot(normal, normalize(vViewPosition)));
           outgoingLight += fppRimColor * fppRimStrength * pow(1.0 - fppFacing, 4.0);
+          if (fppBladeGlowStrength > 0.0) {
+            vec3 toBlade = fppBladeGlowPos + vViewPosition;
+            float bDist = length(toBlade);
+            vec3 bDir = toBlade / max(bDist, 1e-4);
+            float bWrap = clamp(dot(normal, bDir) * 0.65 + 0.35, 0.0, 1.0);
+            float bAtten = 1.0 / (1.0 + bDist * bDist * 7.5);
+            float bEdge = pow(1.0 - fppFacing, 2.4) * fppBladeGlowRim;
+            outgoingLight += fppBladeGlowColor * fppBladeGlowStrength * bAtten * (bWrap * 0.72 + bEdge);
+          }
         }
         #include <opaque_fragment>`,
       );
