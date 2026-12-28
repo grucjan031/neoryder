@@ -251,6 +251,13 @@ export interface GameEvents {
       | 'no_space';
   };
   // F1 — wrogowie (#08)
+  enemy_trait: {
+    id: EntityId;
+    trait: string;
+    phase: 'spawned' | 'telegraph' | 'triggered' | 'broken';
+  };
+  trait_message: { text: string };
+  trait_reinforcement: { id: EntityId };
   enemy_telegraph: {
     id: EntityId;
     kind: string;

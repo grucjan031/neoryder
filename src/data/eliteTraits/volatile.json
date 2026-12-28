@@ -1,0 +1,17 @@
+{
+  "id": "volatile",
+  "name": "Niestabilny",
+  "description": "Po śmierci wybucha po 0,9 s. Odejdź na 3,2 m.",
+  "glyph": "✹",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.15,
+  "healthMult": 1,
+  "effect": {
+    "kind": "volatile",
+    "delayS": 0.9,
+    "radiusM": 3.2,
+    "playerDamage": 24,
+    "enemyDamage": 40
+  }
+}

@@ -148,6 +148,7 @@ it('jednostki: rodzaj znaku, interpolacja, bez ukrytych i powalonych', () => {
         [
           enemy({}),
           enemy({ elite: true }),
+          { ...enemy({}), traits: ['beacon'] },
           enemy({ boss: {} }),
           enemy({}, { cloak: { hidden: true } }),
         ].forEach((e) => cb(e as never)),
@@ -162,6 +163,7 @@ it('jednostki: rodzaj znaku, interpolacja, bez ukrytych i powalonych', () => {
   );
   expect(found).toEqual([
     ['enemy', 1],
+    ['elite', 1],
     ['elite', 1],
     ['boss', 1],
     ['ally', 5],

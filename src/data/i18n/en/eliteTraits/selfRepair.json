@@ -1,0 +1,4 @@
+{
+  "name": "Self-repair",
+  "description": "After 3 s without hits, restores 3% health per second up to 70%."
+}

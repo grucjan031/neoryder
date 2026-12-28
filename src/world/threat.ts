@@ -1,3 +1,6 @@
+import { planTraits } from '../enemies/traits/plan';
+import { trait } from '../enemies/traits/traitSchema';
+export { planTraits };
 import type { RoomPlanner } from '../core/runTypes';
 import type { StatModifier } from '../core/stats';
 import { threatLevels } from '../progression/threatSchema';
@@ -64,6 +67,7 @@ export const planWaves: RoomPlanner['planWaves'] = (
   node,
   rng,
   threatLevel = 0,
+  forcedTrait,
 ) => {
   if (node.type !== 'combat' && node.type !== 'elite')
     throw new Error('Budżet zagrożenia obsługuje tylko combat i elite.');
@@ -103,9 +107,25 @@ export const planWaves: RoomPlanner['planWaves'] = (
     sizes[wave] = sizes[wave]! + 1;
   };
   const guaranteedEnemy = sector.eliteGuarantee ?? 'executor';
-  const guaranteedCost =
-    type === 'elite' ? enemyThreatCost(guaranteedEnemy) : 0;
-  if (type === 'elite') add(count - 1, guaranteedEnemy);
+  let special = planTraits(sector, node, rng, threatLevel, forcedTrait);
+  const slot =
+    special && special.wave >= 0
+      ? Math.min(count - 1, special.wave)
+      : count - 1;
+  const cost = special
+    ? special.traits.reduce(
+        (sum, id) => sum * trait(id).costMult,
+        enemyThreatCost(special.enemy),
+      )
+    : 0;
+  if (type === 'combat' && (slot === 0 || cost >= budget)) special = null;
+  const guaranteedCost = special
+    ? cost
+    : type === 'elite'
+      ? enemyThreatCost(guaranteedEnemy)
+      : 0;
+  if (special) add(slot, special.enemy);
+  else if (type === 'elite') add(count - 1, guaranteedEnemy);
   let remaining = Math.max(0, budget - guaranteedCost);
   const distributable = remaining;
   const eligible = Object.entries(pool)
@@ -160,11 +180,19 @@ export const planWaves: RoomPlanner['planWaves'] = (
     );
   const pacing = threat.pacing[type] ?? threatPacingSchema.parse({});
   const waves: WavesDefinition['waves'] = groups
-    .filter((group) => group.size > 0)
-    .map((group) => ({
-      spawnIntervalS: pacing.spawnIntervalS,
-      groups: [...group].map(([enemy, count]) => ({ enemy, count })),
-    }));
+    .map((group, i) => {
+      const entries: WavesDefinition['waves'][number]['groups'] = [];
+      for (const [enemy, n] of group) {
+        let count = n;
+        if (i === slot && special?.enemy === enemy) {
+          entries.push({ enemy, count: 1, traits: special.traits });
+          count--;
+        }
+        if (count) entries.push({ enemy, count });
+      }
+      return { spawnIntervalS: pacing.spawnIntervalS, groups: entries };
+    })
+    .filter((w) => w.groups.length);
   if (waves.length === 0)
     throw new Error('Budżet nie pozwala utworzyć żadnej fali.');
   return wavesSchema.parse({

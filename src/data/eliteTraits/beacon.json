@@ -1,0 +1,17 @@
+{
+  "id": "beacon",
+  "name": "Sygnał alarmowy",
+  "description": "Przy połowie zdrowia wzywa dwóch szturmowców. Ogłusz go w ciągu 1,2 s.",
+  "glyph": "⚑",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.45,
+  "healthMult": 1,
+  "effect": {
+    "kind": "beacon",
+    "threshold": 0.5,
+    "delayS": 1.2,
+    "count": 2,
+    "enemy": "assaulter"
+  }
+}

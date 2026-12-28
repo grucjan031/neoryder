@@ -158,6 +158,7 @@ import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
 import type { HeldItemView } from '../combat/heldItem';
+import { traits } from '../enemies/traits/traitSchema';
 import { PlayerEnergy } from '../combat/powers/energy';
 import { PowerSlots } from '../combat/powers/slots';
 import { Weapon } from '../combat/weapons/weapon';
@@ -227,6 +228,7 @@ import { SimulationVoid } from '../render/simulationVoid';
 import { RiserField } from '../world/risers';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
+import { TraitView } from '../enemies/traits/traitView';
 import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { SUMMON_KINDS } from '../combat/powers/registry';
@@ -404,6 +406,8 @@ export class RoomScene implements Scene {
   private lightningView!: LightningRenderer;
   private spellFx!: SpellFx;
   private powerWorld!: PowerWorld;
+  private waitingForBlast = false;
+  private traitView?: TraitView;
   private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats(playerDefaults);
@@ -968,6 +972,9 @@ export class RoomScene implements Scene {
           : {}),
         run: this.run,
         hunt: true,
+        drainEnergy: (n) =>
+          this.energy.set(Math.max(0, this.energy.current - n)),
+        reinforce: (enemy, point) => this.spawnEnemy(enemy, point),
         spawnPoints: this.layout.spawnPoints.map((p) => ({
           x: p.x,
           y: p.y ?? 0,
@@ -1398,7 +1405,8 @@ export class RoomScene implements Scene {
     this.director = new WaveDirector(
       this.waves,
       {
-        spawn: (enemy, position) => this.spawnEnemy(enemy, position),
+        spawn: (enemy, position, traits) =>
+          this.spawnEnemy(enemy, position, undefined, { traits }),
         playerPosition: () => this.player.getState().position,
         selectSpawn: this.selectWavePoint,
       },
@@ -1412,10 +1420,16 @@ export class RoomScene implements Scene {
         ),
       );
     this.off.push(
+      ctx.bus.on('trait_reinforcement', ({ id }) =>
+        this.director.trackReinforcement(id),
+      ),
       ctx.bus.on('wave_cleared', ({ wave }) => {
         // Po fali wracają sojusznicy, którzy nie doczekali podniesienia.
         this.squad.restore();
-        if (wave === this.director.totalWaves) this.completeRoom();
+        if (wave === this.director.totalWaves) {
+          this.waitingForBlast = this.manager.traits.hasBlast();
+          if (!this.waitingForBlast) this.completeRoom();
+        }
       }),
       ctx.bus.on('player_died', ({ id }) => {
         if (id === playerId) this.onPlayerDied();
@@ -2898,6 +2912,10 @@ export class RoomScene implements Scene {
         ? this.navigation
         : undefined,
     );
+    if (this.waitingForBlast && !this.manager.traits.hasBlast()) {
+      this.waitingForBlast = false;
+      this.completeRoom();
+    }
     if (this.civilians) {
       const state = this.player.getState();
       this.civilians.step(
@@ -3132,6 +3150,11 @@ export class RoomScene implements Scene {
       this.root.add(this.ordnanceView.root);
     }
     this.ordnanceView.render(alpha);
+    if (!this.traitView && this.manager.traits.active.length) {
+      this.traitView = new TraitView();
+      this.root.add(this.traitView.root);
+    }
+    this.traitView?.render(this.manager.traits, this.views);
     for (const [id, view] of this.views)
       if (!ids.has(id)) {
         view.dispose();
@@ -4255,10 +4278,19 @@ export class RoomScene implements Scene {
     );
     register(
       'spawn',
-      `spawn <id> [n] — ${availableEnemyIds().join(', ')}`,
+      `spawn <id> [n] [--trait id,id] — ${availableEnemyIds().join(', ')}`,
       (args) => {
         const kind = args[0] ?? '';
-        const n = args[1] === undefined ? 1 : Number(args[1]);
+        const flag = args.indexOf('--trait');
+        const ids = flag < 0 ? undefined : (args[flag + 1] ?? '').split(',');
+        if (
+          ids &&
+          (ids.length > 2 ||
+            new Set(ids).size !== ids.length ||
+            ids.some((id) => !traits.has(id)))
+        )
+          return [...traits.keys()].join(', ');
+        const n = flag === 1 || args[1] === undefined ? 1 : Number(args[1]);
         if (
           !enemyRegistry.has(kind) ||
           !Number.isSafeInteger(n) ||
@@ -4270,11 +4302,16 @@ export class RoomScene implements Scene {
         let made = 0;
         for (let i = 0; i < n; i++) {
           const offset = (i - (n - 1) / 2) * 1.5;
-          const id = this.spawnEnemy(kind, {
-            x: position.x - Math.sin(yaw) * 8 + Math.cos(yaw) * offset,
-            y: 0,
-            z: position.z - Math.cos(yaw) * 8 - Math.sin(yaw) * offset,
-          });
+          const id = this.spawnEnemy(
+            kind,
+            {
+              x: position.x - Math.sin(yaw) * 8 + Math.cos(yaw) * offset,
+              y: 0,
+              z: position.z - Math.cos(yaw) * 8 - Math.sin(yaw) * offset,
+            },
+            undefined,
+            { traits: ids },
+          );
           if (id !== null) made++;
         }
         return `Utworzono: ${made}`;
@@ -4421,6 +4458,7 @@ export class RoomScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'traits') return this.manager.traits.query();
     if (name === 'spread') return this.weapon.halfAngleDeg;
     if (name === 'replayChecksum') {
       let count = 0,
@@ -4734,6 +4772,7 @@ export class RoomScene implements Scene {
     this.statusView?.dispose();
     this.hitSparks?.dispose();
     this.hitSparksView?.dispose();
+    this.traitView?.dispose();
     this.ordnanceView?.dispose();
     for (const view of this.views.values()) view.dispose();
     this.views.clear();

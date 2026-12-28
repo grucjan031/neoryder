@@ -1,0 +1,16 @@
+{
+  "id": "warded",
+  "name": "Osłona fazowa",
+  "description": "Rozbij osłonę, aby ogłuszyć wroga. Wraca po 8 s bez trafień.",
+  "glyph": "⬡",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.35,
+  "healthMult": 1,
+  "effect": {
+    "kind": "warded",
+    "delayS": 8,
+    "fraction": 0.35,
+    "stunS": 0.8
+  }
+}

@@ -14,6 +14,7 @@ export interface ShieldEntry {
   targetId: EntityId;
   hp: number;
   maxHp: number;
+  onHit?: () => void;
   off: () => void;
 }
 
@@ -58,13 +59,19 @@ export class SupportHub {
    * Nakłada tarczę o wytrzymałości `hp`. Pochłania obrażenia zadane przez drużynę gracza
    * (wprost, bez mnożników celu); zwraca false, gdy cel ma już tarczę albo źródło już jedną trzyma.
    */
-  grantShield(sourceId: EntityId, targetId: EntityId, hp: number): boolean {
+  grantShield(
+    sourceId: EntityId,
+    targetId: EntityId,
+    hp: number,
+    onHit?: () => void,
+  ): boolean {
     if (this.shields.has(targetId) || this.bySource.has(sourceId)) return false;
     const entry: ShieldEntry = {
       sourceId,
       targetId,
       hp,
       maxHp: hp,
+      ...(onHit ? { onHit } : {}),
       off: () => {},
     };
     entry.off = this.damage.addGuard(targetId, (info) =>
@@ -74,6 +81,19 @@ export class SupportHub {
     this.bySource.set(sourceId, targetId);
     this.bus.emit('enemy_shielded', { id: targetId, sourceId, amount: hp });
     return true;
+  }
+
+  refillShield(sourceId: EntityId): void {
+    const target = this.bySource.get(sourceId);
+    if (target === undefined) return;
+    const shield = this.shields.get(target);
+    if (!shield) return;
+    shield.hp = shield.maxHp;
+    this.bus.emit('enemy_shielded', {
+      id: target,
+      sourceId,
+      amount: shield.hp,
+    });
   }
 
   private absorb(entry: ShieldEntry, info: DamageInfo): number {
@@ -87,6 +107,7 @@ export class SupportHub {
       return 1;
     const taken = Math.min(entry.hp, info.amount);
     entry.hp -= taken;
+    entry.onHit?.();
     if (entry.hp <= 1e-9) this.dropEntry(entry, 'broken');
     return 1 - taken / info.amount;
   }

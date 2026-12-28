@@ -126,5 +126,6 @@ export interface RoomPlanner {
     rng: Rng,
     /** F4-05: Poziom zagrożenia z RunState (mnożnik budżetu); domyślnie 0 = F3. */
     threatLevel?: number,
+    forcedTrait?: string,
   ): WavesDefinition;
 }

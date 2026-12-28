@@ -205,10 +205,15 @@ function emission(rimScale: string): string {
  * (kombinezon słabszy od płyt); jest częścią klucza programu, więc programów jest tyle,
  * ile różnych mnożników (dziś dwa).
  */
-export function addEnemyRim(material: Material, rimScale: number): void {
+export function addEnemyRim(
+  material: Material,
+  rimScale: number,
+  boost?: { value: number },
+): void {
   const scale = rimScale.toFixed(2);
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
+    if (boost) shader.uniforms.enemyRimStrength = boost;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
