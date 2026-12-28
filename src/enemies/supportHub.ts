@@ -165,11 +165,6 @@ export class SupportHub {
     return feet;
   }
 
-  /** Czy wróg `id` jest teraz wzmocniony aurą źródła `sourceId`. */
-  isBuffed(sourceId: EntityId, id: EntityId): boolean {
-    return this.auras.get(sourceId)?.buffed.has(id) ?? false;
-  }
-
   dropAura(sourceId: EntityId): void {
     const entry = this.auras.get(sourceId);
     if (!entry) return;

@@ -1199,7 +1199,6 @@
 /* Pasek bossa (BossBar): nazwa i faza nad grubym paskiem; czerwień = zagrożenie (ADR 0006). */
 .run-hud__boss {
   --boss-hot: #ffd2c4;
-  --boss-glow: #ff4a1c;
   position: absolute;
   top: clamp(0.9rem, 2.2vh, 1.8rem);
   left: 50%;

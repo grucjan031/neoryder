@@ -315,7 +315,7 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   /** Wiersz listy odblokowań z własnym przyciskiem zakupu (moce, ostrza, sloty). */
   const renderRow = (row: UnlockRow, ownedLabel: string): HTMLLIElement => {
-    const item = el('li', 'workshop__row ui-list-item ui-list-item--no-icon');
+    const item = el('li', 'workshop__row ui-list-item');
     item.dataset.unlock = row.id;
     item.dataset.status = row.status;
     item.append(renderRowMain(row));
@@ -1105,10 +1105,7 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   /** Przycisk przełączny (wybrane ostrze, broń, moc) w stylu wiersza listy. */
   const toggleButton = (name: string, order?: number | null): HTMLElement => {
-    const button = el(
-      'button',
-      'workshop__choice ui-list-item ui-list-item--no-icon ui-interactive',
-    );
+    const button = el('button', 'workshop__choice ui-list-item ui-interactive');
     button.type = 'button';
     button.append(el('span', 'ui-list-item__title', name));
     if (order !== null && order !== undefined)

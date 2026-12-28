@@ -37,7 +37,7 @@ nie rysuje własnych.
 
 ## Komponenty (`src/ui/theme/components.css` + `src/ui/components/*.ts`)
 
-`uiButton` (primary/secondary/ghost/quiet/destructive bez czerwieni), `createTabs` (strzałki, Home/End, `cycle` dla LB/RB i Q/E), `uiRow` (wiersz listy), `createSlider` (natywny range), `createToggle` (`role=switch`), `createSelect` (własna lista, `inert` na resztę okna), `createStepper` (◀ wartość ▶, `data-pad-adjust`), `uiBadge`, `createProgress`, `attachTooltip`, `uiConfirm` (modal: `aria-modal`, pułapka fokusu `trapFocus`), `createScreen` (nagłówek: ścieżka + tytuł, treść, pasek akcji), `createActionBar`. Klasy: `ui-panel` (ścięty róg, obwódka 1px), `ui-scroll` (własny pasek przewijania; przewijają się tylko listy), `ui-interactive` (hover = fokus: bursztynowa obwódka, jaśniejsze tło, pasek 3px; `:active` skala 0.98).
+`uiButton` (primary/secondary/ghost/quiet/destructive bez czerwieni), `createTabs` (strzałki, Home/End, `cycle` dla LB/RB i Q/E), `uiRow` (wiersz listy), `createSlider` (natywny range), `createToggle` (`role=switch`), `createSelect` (własna lista, `inert` na resztę okna), `createStepper` (◀ wartość ▶, `data-pad-adjust`), `uiBadge`, `createProgress`, `uiConfirm` (modal: `aria-modal`, pułapka fokusu `trapFocus`), `createScreen` (nagłówek: ścieżka + tytuł, treść, pasek akcji), `createActionBar`. Klasy: `ui-panel` (ścięty róg, obwódka 1px), `ui-scroll` (własny pasek przewijania; przewijają się tylko listy), `ui-interactive` (hover = fokus: bursztynowa obwódka, jaśniejsze tło, pasek 3px; `:active` skala 0.98).
 
 Kontrolki dla pada: PadNavigation wysyła strzałki lewo/prawo na elementy z `data-pad-adjust`; LB/RB (przyciski 4/5) i Y (3) obsługuje ekran przez `PAD_MENU_INPUT`.
 

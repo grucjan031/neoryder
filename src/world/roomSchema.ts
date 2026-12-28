@@ -128,7 +128,6 @@ export const assaultLayoutSchema = z.object({
     .min(3)
     .max(4),
 });
-export type AssaultLayout = z.infer<typeof assaultLayoutSchema>;
 
 /** Układ Kradzieży rdzenia na dużej arenie: baza, ewakuacja i start gracza. */
 export const heistLayoutSchema = z.object({
@@ -137,7 +136,6 @@ export const heistLayoutSchema = z.object({
   extraction: vec3Schema,
   spawnPoints: z.array(vec3Schema).min(1),
 });
-export type HeistLayout = z.infer<typeof heistLayoutSchema>;
 
 export const arenaSchema = z.object({
   exclusive: z.boolean().optional(),
@@ -846,4 +844,3 @@ export function validateLayout(
 export function loadRoom(data: unknown): RoomDefinition {
   return roomSchema.parse(data);
 }
-export const loadRoomDefinition = loadRoom;

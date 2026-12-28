@@ -22,13 +22,9 @@ import type { PropKind } from '../world/propPhysics';
 import { PropRenderer, propTemplatesFromModel } from '../render/propRenderer';
 import { placeBlockModel } from './roomScene';
 import { FppViewModel } from '../render/fppViewModel';
-import {
-  queryBladeArc,
-  queryBladeSegment,
-  queryBladeSpin,
-} from '../combat/melee/bladeQueries';
+import { queryBladeSegment } from '../combat/melee/bladeQueries';
 import { FlyingBlade } from '../render/flyingBlade';
-import { BoxGeometry, Euler, Group, Mesh, Quaternion } from 'three';
+import { BoxGeometry, Group, Mesh } from 'three';
 import type { BufferGeometry, Scene as ThreeScene } from 'three';
 import type { World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
@@ -57,14 +53,9 @@ import type {
 } from '../core/endlessSave';
 import type { RunRewards, MetaState } from '../core/metaTypes';
 import { Stats, type StatModifier } from '../core/stats';
-import {
-  DamageSystem,
-  Health,
-  Hurtboxes,
-  struckHurtbox,
-} from '../combat/damage';
+import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { withBladeOverride } from '../combat/melee/bladeSchema';
-import type { HitShape } from '../combat/melee/bladeSchema';
+import { CombatQueries } from './combatQueries';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
@@ -104,12 +95,7 @@ import {
   enemyRegistry,
 } from '../enemies/registry';
 import type { Enemy } from '../enemies/types';
-import {
-  CollisionGroup,
-  initPhysics,
-  interactionGroups,
-  shotObstacles,
-} from '../physics';
+import { initPhysics } from '../physics';
 import {
   FpsCamera,
   adsFovScale,
@@ -343,8 +329,7 @@ export class Arena implements Scene {
   private dressing?: CityDressing;
   private readonly geometries = new Set<BufferGeometry>();
   private readonly off: (() => void)[] = [];
-  private readonly tmpEuler = new Euler(0, 0, 0, 'YXZ');
-  private readonly tmpQuat = new Quaternion();
+  private queries!: CombatQueries;
   private state: ArenaState = 'playing';
   private deadS = 0;
   private god = false;
@@ -545,6 +530,13 @@ export class Arena implements Scene {
       loadSettings(),
       { ...staminaStatsSchema.parse(layout), damage: 1, attackSpeed: 1 },
     );
+    this.queries = new CombatQueries(
+      this.rapier,
+      this.world,
+      this.hurtboxes,
+      this.player,
+      ctx.tuning,
+    );
     this.registerPlayer();
     this.props?.activate();
     if ((this.props?.bodyCount ?? 0) > 0)
@@ -658,7 +650,7 @@ export class Arena implements Scene {
       progress: (id) => this.allyProgress.get(id),
       statuses: this.statuses,
       energy: () => this.energy,
-      aim: () => this.aim(),
+      aim: () => this.queries.aim(),
       navigation: () => this.allyNavigation(),
       leader: () => {
         const state = this.player.getState();
@@ -774,7 +766,7 @@ export class Arena implements Scene {
       weapon: () => this.weapons?.[this.weaponSlot],
       held: () => this.heldItem?.held ?? this.loadout.startHeld ?? 'blade',
       aim: () => this.heldItem?.aim ?? 0,
-      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      castWall: (origin, dir, max) => this.queries.castWall(origin, dir, max),
     });
     this.createExecute();
     this.blade = new PlasmaBlade(
@@ -790,7 +782,8 @@ export class Arena implements Scene {
         tryExecute: () => this.execute.tryExecute(),
         perks: this.perks.blade,
         energy: this.energy.pool,
-        queryArc: (reach, width, shape) => this.queryArc(reach, width, shape),
+        queryArc: (reach, width, shape) =>
+          this.queries.queryArc(reach, width, shape),
         querySegment: (from, to, radius, dash, dir) =>
           queryBladeSegment(
             this.world,
@@ -805,9 +798,9 @@ export class Arena implements Scene {
         hurtboxPosition: (box) =>
           this.world.getCollider(box.colliderHandle)?.translation() ?? null,
         castWall: (origin, dir, max, ignore) =>
-          this.castWall(origin, dir, max, ignore),
+          this.queries.castWall(origin, dir, max, ignore),
         dashActive: () => this.player.getState().dashS > 0,
-        aim: () => this.aim(),
+        aim: () => this.queries.aim(),
         projectiles: this.projectiles,
         positionOf: (id) => this.enemy(id)?.current.position ?? null,
       },
@@ -827,7 +820,7 @@ export class Arena implements Scene {
     this.createEquipment();
     this.debris = new DebrisSystem({
       maxDebris: ctx.tuning.vfx.maxDebris,
-      walls: (pos, dir, dist) => this.castDebrisWall(pos, dir, dist),
+      walls: (pos, dir, dist) => this.queries.castDebrisWall(pos, dir, dist),
       tuning: ctx.tuning.vfx,
     });
     this.debrisView = new DebrisRenderer(this.debris);
@@ -955,14 +948,15 @@ export class Arena implements Scene {
             minM,
             outOfView(
               {
-                ...this.aim(),
+                ...this.queries.aim(),
                 yaw: player.yaw,
                 pitch: player.pitch,
                 fovDeg: camera?.fov ?? ctx.tuning.camera.fov,
                 aspect: camera?.aspect ?? 1,
               },
               ctx.tuning.arena.waveSpawnSightHeightM,
-              (origin, dir, length) => this.castWall(origin, dir, length),
+              (origin, dir, length) =>
+                this.queries.castWall(origin, dir, length),
             ),
             rng,
           );
@@ -1247,9 +1241,9 @@ export class Arena implements Scene {
         this.manager.forEach(collectEnemy);
         return enemies;
       },
-      aim: () => this.aim(),
+      aim: () => this.queries.aim(),
       perk: () => this.perks?.blade.execution() ?? null,
-      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      castWall: (origin, dir, max) => this.queries.castWall(origin, dir, max),
       addEnergy: (amount) => this.energy.add(amount),
       heal: (amount) => {
         this.health.heal(amount);
@@ -1321,7 +1315,7 @@ export class Arena implements Scene {
       statuses: this.statuses,
       energy: this.energy,
       projectiles: this.projectiles,
-      aim: () => this.aim(),
+      aim: () => this.queries.aim(),
       targets: () => {
         const list: { id: EntityId; position: Vec3; physical: true }[] = [];
         this.manager.forEach((e) => {
@@ -1338,7 +1332,7 @@ export class Arena implements Scene {
         });
         return list;
       },
-      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      castWall: (origin, dir, max) => this.queries.castWall(origin, dir, max),
       world: this.powerWorld,
       kindOf: (id) => this.entities.kind(id),
       friends: () => this.squad?.standing() ?? [],
@@ -1367,7 +1361,7 @@ export class Arena implements Scene {
             applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
             recoverAimKick: (deg) => this.player.recoverAimKick(deg),
             castBeam: (origin, dir, rangeM) =>
-              this.castBeam(origin, dir, rangeM),
+              this.queries.castBeam(origin, dir, rangeM),
             gadget: {
               statuses: this.statuses,
               kindOf: (id) => this.entities.kind(id),
@@ -1414,126 +1408,6 @@ export class Arena implements Scene {
       max: this.weapon.heat.max,
       overheated: this.weapon.overheated,
     });
-  }
-
-  private castBeam(origin: Vec3, dir: Vec3, rangeM: number) {
-    const ray = new this.rapier.Ray(origin, dir);
-    const hit = this.world.castRayAndGetNormal(
-      ray,
-      rangeM,
-      true,
-      undefined,
-      interactionGroups(
-        CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | shotObstacles,
-      ),
-      undefined,
-      undefined,
-      (collider) => {
-        const box = this.hurtboxes.get(collider.handle);
-        return box
-          ? box.entity !== this.player.id
-          : !collider.isSensor() &&
-              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
-      },
-    );
-    const distance = hit?.timeOfImpact ?? rangeM;
-    const box = hit && struckHurtbox(this.world, this.hurtboxes, ray, hit);
-    return {
-      target: box?.entity ?? null,
-      ...(box?.headshot ? { headshot: true } : {}),
-      distance,
-      point: {
-        x: origin.x + dir.x * distance,
-        y: origin.y + dir.y * distance,
-        z: origin.z + dir.z * distance,
-      },
-    };
-  }
-
-  private aim(): { origin: Vec3; dir: Vec3 } {
-    const s = this.player.getState();
-    const t = this.ctx.tuning.player;
-    const cosP = Math.cos(s.pitch);
-    return {
-      origin: {
-        x: s.position.x,
-        y: s.position.y + s.height / 2 - (t.capsuleHeight - t.eyeHeight),
-        z: s.position.z,
-      },
-      dir: {
-        x: -Math.sin(s.yaw) * cosP,
-        y: Math.sin(s.pitch),
-        z: -Math.cos(s.yaw) * cosP,
-      },
-    };
-  }
-
-  private queryArc(reach: number, width: number, shape: HitShape = 'arc') {
-    const { origin, dir } = this.aim();
-    if (shape === 'spin')
-      return queryBladeSpin(this.world, this.hurtboxes, origin, reach);
-    const s = this.player.getState();
-    this.tmpEuler.set(s.pitch, s.yaw, 0, 'YXZ');
-    this.tmpQuat.setFromEuler(this.tmpEuler);
-    return queryBladeArc(
-      this.world,
-      this.hurtboxes,
-      {
-        x: origin.x + dir.x * reach * 0.5,
-        y: origin.y + dir.y * reach * 0.5,
-        z: origin.z + dir.z * reach * 0.5,
-      },
-      {
-        x: this.tmpQuat.x,
-        y: this.tmpQuat.y,
-        z: this.tmpQuat.z,
-        w: this.tmpQuat.w,
-      },
-      reach,
-      width,
-    );
-  }
-
-  private castDebrisWall(
-    origin: Vec3,
-    dir: Vec3,
-    max: number,
-  ): { distance: number; normal: Vec3 } | null {
-    const hit = this.world.castRayAndGetNormal(
-      new this.rapier.Ray(origin, dir),
-      max,
-      false,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-    );
-    return hit
-      ? {
-          distance: hit.timeOfImpact,
-          normal: { x: hit.normal.x, y: hit.normal.y, z: hit.normal.z },
-        }
-      : null;
-  }
-
-  private castWall(
-    origin: Vec3,
-    dir: Vec3,
-    max: number,
-    ignoreCollider?: number,
-  ): number | null {
-    const hit = this.world.castRay(
-      new this.rapier.Ray(origin, dir),
-      max,
-      true,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-      undefined,
-      undefined,
-      ignoreCollider === undefined
-        ? undefined
-        : (collider) => collider.handle !== ignoreCollider,
-    );
-    return hit ? hit.timeOfImpact : null;
   }
 
   // ----------------------------------------------------------------- pętla
@@ -1600,7 +1474,10 @@ export class Arena implements Scene {
       dt,
     );
     if (this.squad.size > 0)
-      this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
+      this.squad.aimCommand(
+        this.queries.aim(),
+        input.pressed.has('squadCommand'),
+      );
     if (!(dt > 0)) {
       this.manager.step(dt);
       return;
@@ -1616,7 +1493,7 @@ export class Arena implements Scene {
     for (const weapon of this.weapons) {
       if (weapon === this.weapon && this.heldItem.held === 'gun')
         weapon.step(pdt, {
-          ...this.aim(),
+          ...this.queries.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
           ...this.player.weaponMovement,
           coolingPressed:

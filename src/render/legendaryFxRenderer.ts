@@ -98,14 +98,6 @@ export class LegendaryFxRenderer {
     );
   }
 
-  get activeBeams(): number {
-    return this.beams.filter((beam) => beam.core.visible).length;
-  }
-
-  get activeHoles(): number {
-    return this.holes.length;
-  }
-
   /** Wiązki powstają przy pierwszym użyciu, żeby scena bez Halnego nie płaciła za siatki. */
   private createBeam(): Beam {
     const cfg = tuning.legendary.headBeam;

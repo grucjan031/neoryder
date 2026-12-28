@@ -141,15 +141,3 @@ export function pieceCell(
 ): { col: number; row: number } {
   return { col: index % cols, row: Math.floor(index / cols) };
 }
-
-/** Środek komórki fragmentu na planszy. */
-export function pieceCenter(
-  geometry: PuzzleGeometry,
-  index: number,
-): { x: number; y: number } {
-  const { col, row } = pieceCell(index, geometry.cols);
-  return {
-    x: ((col + 0.5) * geometry.width) / geometry.cols,
-    y: ((row + 0.5) * geometry.height) / geometry.rows,
-  };
-}

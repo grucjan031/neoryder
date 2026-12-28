@@ -136,15 +136,6 @@
   padding: 0;
   list-style: none;
 }
-.workshop__note {
-  margin: 0 0 var(--sp-3);
-  color: var(--c-text-muted);
-}
-.workshop__stack {
-  display: grid;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-4);
-}
 
 /* Wiersze listy */
 .workshop__row {

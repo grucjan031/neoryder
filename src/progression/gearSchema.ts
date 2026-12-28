@@ -72,7 +72,6 @@ export const gearDefinitionSchema = z
       !!d.trigger === !!d.triggerFromRarity &&
       !!d.trigger === !!d.triggerV,
   );
-export type GearDefinition = z.infer<typeof gearDefinitionSchema>;
 const files = import.meta.glob('../data/gear/*.json', {
   eager: true,
   import: 'default',

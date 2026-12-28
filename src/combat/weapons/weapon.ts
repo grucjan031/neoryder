@@ -618,13 +618,6 @@ export class Weapon {
     this.publishCharge(true);
   }
 
-  /** Przywraca ładunek osobliwości (wejście na nową mapę bez przebudowy ekwipunku). */
-  restoreCharge(): void {
-    this.chargeSpent = false;
-    this.cooldownS = 0;
-    this.publishCharge(true);
-  }
-
   /** Czy ładunek osobliwości jest wykorzystany na tej mapie (dla testów i HUD). */
   get chargeIsSpent(): boolean {
     return this.chargeSpent;

@@ -113,9 +113,6 @@
   color: var(--c-warm);
   font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
-.ui-text-muted {
-  color: var(--c-text-muted);
-}
 .ui-num {
   font-variant-numeric: tabular-nums;
 }
@@ -137,7 +134,7 @@
 }
 
 /* Ścięte rogi obcinają obwódkę, więc skos dorysowuje tło w kolorze `--edge`. */
-:is(.ui-interactive, .ui-button, .ui-card) {
+:is(.ui-interactive, .ui-button) {
   --edge: var(--ink);
   --corners:
     linear-gradient(
@@ -261,12 +258,6 @@
   align-items: stretch;
   gap: var(--sp-1);
 }
-.ui-tabs__hint {
-  display: flex;
-  align-items: center;
-  padding: 0 var(--sp-2);
-  color: var(--c-text-faint);
-}
 .ui-tabs__list {
   display: flex;
   flex-wrap: wrap;
@@ -317,12 +308,9 @@
   padding: 0;
   list-style: none;
 }
-.ui-list__group {
-  margin: var(--sp-4) 0 var(--sp-1);
-}
 .ui-list-item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--sp-4);
   min-height: calc(var(--hit) * 1.15);
@@ -331,16 +319,6 @@
   background: var(--c-panel-raise);
   color: var(--c-text);
   font: 400 var(--fs-14) / 1.4 var(--font-body);
-}
-.ui-list-item--no-icon {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-.ui-list-item__icon {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--c-accent);
 }
 .ui-list-item__title {
   display: block;
@@ -357,16 +335,6 @@
   color: var(--c-accent-strong);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-}
-
-.ui-card {
-  position: relative;
-  box-sizing: border-box;
-  padding: var(--sp-4);
-  border: var(--outline);
-  background: var(--corners), var(--tone), var(--c-panel-raise);
-  clip-path: var(--cut-shape);
-  color: var(--c-text);
 }
 
 /* Suwak (natywny range, żeby klawiatura i pad działały bez dodatkowego kodu) */
@@ -620,24 +588,6 @@
   opacity: 0.6;
 }
 
-/* Podpowiedź / panel szczegółów */
-.ui-tooltip {
-  position: fixed;
-  z-index: var(--z-menu-layer);
-  box-sizing: border-box;
-  max-width: 22rem;
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line-strong);
-  background: var(--c-panel-solid);
-  color: var(--c-text);
-  font: 400 var(--fs-14) / 1.4 var(--font-body);
-  box-shadow: var(--shadow);
-  pointer-events: none;
-}
-.ui-tooltip[hidden] {
-  display: none;
-}
-
 /* Okno potwierdzenia */
 .ui-modal {
   box-sizing: border-box;
@@ -764,14 +714,8 @@ button.ui-actionbar__item:is(:hover, :focus-visible) {
   margin-left: auto;
 }
 
-/* Warstwa (podmenu, panel nad ekranem), zarządzana przez menedżer warstw */
-.ui-layer {
-  z-index: var(--z-menu-layer);
-}
-
 @media (forced-colors: active) {
   .ui-button,
-  .ui-card,
   .ui-panel,
   .ui-panel::before {
     clip-path: none;

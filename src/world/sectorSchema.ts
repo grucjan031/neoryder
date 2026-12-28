@@ -150,4 +150,3 @@ export type SectorDefinition = z.infer<typeof sectorSchema>;
 export function loadSector(data: unknown): SectorDefinition {
   return sectorSchema.parse(data);
 }
-export const loadSectorDefinition = loadSector;

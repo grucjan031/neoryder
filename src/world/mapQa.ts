@@ -151,7 +151,6 @@ export const modelFacingSchema = z
     ),
   })
   .strict();
-export type ModelFacing = z.infer<typeof modelFacingSchema>;
 const facing = modelFacingSchema.parse(facingJson);
 const regex = (list: readonly string[]) =>
   list.length ? new RegExp(list.join('|')) : /(?!)/;

@@ -4,7 +4,6 @@
 :root {
   --font-hud: Rajdhani, 'Segoe UI', system-ui, sans-serif;
   --hud-surface: rgb(8 12 20 / 88%);
-  --hud-border: var(--outline);
   /* Komiksowy kontur: czarna obwódka i cienka jasna krawędź, jak na paskach i szyldach. */
   --hud-shadow: 0 0 0 0.16rem var(--ink), 0 0 0 0.22rem rgb(255 255 255 / 12%);
   --hud-top: 90px;
