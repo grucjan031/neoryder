@@ -240,7 +240,6 @@ a nie liczbą wywołań.
 
 - **Neony w puli:** 334 zamiast 365 wywołań na run2, ale inna poświata.
 - **Próg liczby wierzchołków w puli:** oszczędza pamięć kryjówki, ale oddaje większość zysku (1101 → 1389 wywołań w kadrze startowym).
-- **Plakaty kryjówki** (`hubDecor.ts`, plik zmieniany równolegle w innym zadaniu): wciąż dekodowane na wątku gry, 10–33 ms na plakat, ten sam plik
-  4–5 razy. Wystarczy `bitmapTexture` i jedna prośba na plik.
+- **Plakaty kryjówki** (`hubDecor.ts`): zrobione po scaleniu z interfejsem. Dekodują się poza wątkiem gry, a każdy plik wczytuje się raz (50 wczytań zamiast 110); obraz bez zmian.
 - **Mapowanie obiektów w Rapierze** po każdym kroku: ok. 0,3 ms na klatkę, ale wymaga ingerencji w bibliotekę.
 - **Tryb pomiarowy bez limitu klatek na zintegrowanej karcie** potrafi stanąć na 1–2,5 s w obu wersjach; z synchronizacją tego nie ma.

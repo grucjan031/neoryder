@@ -10,12 +10,12 @@ import {
   MeshStandardMaterial,
   PlaneGeometry,
   SRGBColorSpace,
-  TextureLoader,
 } from 'three';
 import type { BufferGeometry, Texture } from 'three';
 import { tuning } from '../core/tuning';
 import { Rng } from '../core/rng';
 import { loadSettings } from '../core/save';
+import { bitmapTexture } from '../render/bitmapTexture';
 import { getPowerLevel } from '../render/powerLevel';
 import { sourceFlicker } from '../render/city/flicker';
 import type { FlickerDef } from '../world/dressingSchema';
@@ -24,7 +24,7 @@ import { printMaterial } from '../render/propPrints';
 import { HubSigns } from '../render/signs/hubSigns';
 import type { PlacedHubSign } from '../render/signs/hubSigns';
 import { batchStaticGeometry } from '../render/staticBatch';
-import { assetTexture } from '../render/surfaceTextures';
+import { assetTexture, trackTexture } from '../render/surfaceTextures';
 import type {
   HubFireDef,
   HubNeonTextDef,
@@ -50,6 +50,23 @@ const availablePosters = new Set(
   ),
 );
 const posterTextures = new Map<string, Texture>();
+/** Pliki w drodze: ten sam plakat wisi w kilku miejscach, a wczytuje się raz. */
+const posterLoads = new Map<string, Promise<Texture>>();
+
+function loadPoster(path: string): Promise<Texture> {
+  const pending = posterLoads.get(path);
+  if (pending) return pending;
+  const loading = bitmapTexture(path)
+    .then((texture) => {
+      texture.colorSpace = SRGBColorSpace;
+      texture.anisotropy = 4;
+      posterTextures.set(path, texture);
+      return texture;
+    })
+    .finally(() => posterLoads.delete(path));
+  posterLoads.set(path, loading);
+  return loading;
+}
 
 /**
  * Komórka scalania statycznej geometrii kryjówki (m). Scalanie w jedną siatkę na
@@ -298,15 +315,16 @@ export class HubDecor {
         material.map = cached;
         if (glow > 0) material.emissiveMap = cached;
       } else if (availablePosters.has(path)) {
-        new TextureLoader().load(path, (texture) => {
-          texture.colorSpace = SRGBColorSpace;
-          texture.anisotropy = 4;
-          posterTextures.set(path, texture);
-          if (this.disposed) return;
-          material.map = texture;
-          if (glow > 0) material.emissiveMap = texture;
-          material.needsUpdate = true;
-        });
+        trackTexture(
+          loadPoster(path)
+            .then((texture) => {
+              if (this.disposed) return;
+              material.map = texture;
+              if (glow > 0) material.emissiveMap = texture;
+              material.needsUpdate = true;
+            })
+            .catch(() => console.warn(`Nie wczytano plakatu ${path}.`)),
+        );
       } else {
         console.warn(`Brak tekstury ${path}; użyto wzoru zastępczego.`);
         material.color.set('#3a4458');
