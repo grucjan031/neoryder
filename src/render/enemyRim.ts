@@ -192,11 +192,13 @@ function emission(rimScale: string): string {
     float rimFarT = smoothstep(enemyRimNear, enemyRimFar, rimDepth);
     float rimFacing = max(0.0, 1.0 - abs(dot(normal, normalize(vViewPosition))));
     float rimEdge = pow(rimFacing, max(mix(enemyRimPower, enemyRimFarPower, rimFarT), 1e-4)) * ${rimScale};
+    // Ostra karmazynowa krawędź na skraju sylwetki (wzmacnia czytelność na ciemnym tle, 0 przy enemyRimStrength = 0).
+    float rimCrisp = pow(rimFacing, 4.5) * 0.45 * ${rimScale};
     float rimFog = 1.0 - (1.0 - smoothstep(enemyRimFogNear, enemyRimFogFar, rimDepth) * enemyRimFogStrength)
       * exp(-enemyRimHeightFog * rimDepth);
     float rimKeep = max(1.0 - rimFog * enemyRimFogCompensation, ${MIN_FOG_KEEP.toFixed(2)});
     totalEmissiveRadiance += enemyRimColor * enemyRimStrength
-      * (mix(1.0, enemyRimFarGain, rimFarT) * rimEdge + enemyRimFarFill * rimFarT) / rimKeep;
+      * (mix(1.0, enemyRimFarGain, rimFarT) * rimEdge + rimCrisp + enemyRimFarFill * rimFarT) / rimKeep;
   }`;
 }
 

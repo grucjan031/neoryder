@@ -10,6 +10,8 @@ import {
   implantDefinitions,
   type ImplantDefinition,
 } from './implants';
+import { resolveGear } from './gear';
+import { resolveTalents } from './talents';
 import { offerReward } from './rewards';
 import { moduleDefinitions } from './moduleSchema';
 import { stockShop, type ShopItem } from './shop';
@@ -32,9 +34,20 @@ export class RunEconomy {
     private readonly isModuleUnlocked: (id: string) => boolean = () => false,
   ) {}
 
+  /** Bazowe statystyki runu z talentami i sprzętem EQ2 (spójnie z `RunManager.newRun`). */
+  private baseStats(): Stats {
+    const stats = new Stats({ maxHealth: playerData.maxHealth });
+    const { talents, gear } = this.run.state;
+    for (const modifier of [
+      ...resolveTalents(talents).modifiers,
+      ...resolveGear(gear ?? []).modifiers,
+    ])
+      stats.add(modifier);
+    return stats;
+  }
   private implants(): ImplantSystem {
     const run = this.run;
-    const stats = new Stats({ maxHealth: playerData.maxHealth });
+    const stats = this.baseStats();
     const system = new ImplantSystem({
       stats,
       definitions: this.definitions,
@@ -49,7 +62,7 @@ export class RunEconomy {
     return system;
   }
   maxHealth(): number {
-    const stats = new Stats({ maxHealth: playerData.maxHealth });
+    const stats = this.baseStats();
     const implants = new ImplantSystem({
       stats,
       definitions: this.definitions,
@@ -65,9 +78,8 @@ export class RunEconomy {
     const max = this.maxHealth();
     const share =
       screen === 'shop' ? economy.shopHealFraction : economy.restHealFraction;
-    return Math.ceil(
-      Math.max(0, Math.min(max * share, max - this.run.state.hp)),
-    );
+    const raw = Math.max(0, Math.min(max * share, max - this.run.state.hp));
+    return raw <= 1e-6 ? 0 : Math.ceil(raw - 1e-9);
   }
   offerReward(): readonly string[] {
     if (this.run.screen !== 'reward') return [];

@@ -36,7 +36,7 @@ export function advanceIdleClock(
     ? { ...state, playMs: state.playMs + gap, at: now }
     : {
         ...state,
-        awayMs: state.awayMs + Math.min(gap, rules.awayCapMs),
+        awayMs: Math.min(rules.awayCapMs, state.awayMs + gap),
         at: now,
       };
 }

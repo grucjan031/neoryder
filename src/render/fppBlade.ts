@@ -1,6 +1,7 @@
 import {
   Box3,
   BoxGeometry,
+  Color,
   Euler,
   Group,
   Matrix4,
@@ -15,6 +16,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
 import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import type { BladeView } from '../combat/melee/plasmaBlade';
+import { tuning } from '../core/tuning';
+import { clearBladeGlowState, setBladeGlowState } from './bladeGlowState';
 import { applyStyle, getMaterial } from './materials';
 import { HandRig } from './handRig';
 import { bladeGrip } from './handPoses';
@@ -163,9 +166,13 @@ export class FppBlade {
   private readonly tmp = {
     m: new Matrix4(),
     spin: new Matrix4(),
+    camInv: new Matrix4(),
     q: new Quaternion(),
     e: new Euler(0, 0, 0, 'YXZ'),
     v: new Vector3(),
+    glowWorld: new Vector3(),
+    glowView: new Vector3(),
+    glowColor: new Color(),
     s: new Vector3(1, 1, 1),
     mirror: new Vector3(-1, 1, 1),
     up: new Vector3(0, 1, 0),
@@ -459,17 +466,47 @@ export class FppBlade {
       item.slashing = this.slashing(view, name);
     }
     this.root.matrixWorldNeedsUpdate = true;
-    if (!fxActive) this.fx.hide();
-    else
+    if (!fxActive) {
+      this.fx.hide();
+      clearBladeGlowState();
+    } else {
       this.fx.update(
         cameraMatrix,
         Math.max(0, Math.min(fxDt, 0.1)),
         this.fxItems,
       );
+      this.updateGlowState(cameraMatrix, view);
+    }
+  }
+
+  private updateGlowState(cameraMatrix: Matrix4, view: BladeView): void {
+    if (view.flight !== null || !this.hands.main.visible) {
+      clearBladeGlowState();
+      return;
+    }
+    const t = this.tmp;
+    // Punkt świecenia ok. 38 cm wzdłuż klingi od rękojeści: miękko obejmuje dłoń i pobliskie ściany.
+    t.glowWorld
+      .set(0, 0, -0.38 * this.def.lengthScale)
+      .applyMatrix4(this.hands.main.matrix);
+    t.camInv.copy(cameraMatrix).invert();
+    t.glowView.copy(t.glowWorld).applyMatrix4(t.camInv);
+    const skin = bladeSkins.get(this.skinId ?? '');
+    t.glowColor.set(
+      skin?.glow ?? this.def.element?.glow ?? tuning.render.player,
+    );
+    const boost =
+      view.state === 'heavy' || view.state === 'light' || view.execution
+        ? 1.25
+        : view.state === 'charging' || view.state === 'blocking'
+          ? 1.15
+          : 1;
+    setBladeGlowState(t.glowWorld, t.glowView, t.glowColor, boost);
   }
 
   dispose(): void {
     this.generation++;
+    clearBladeGlowState();
     this.mainHand.dispose();
     this.offHand.dispose();
     for (const material of Object.values(this.finish ?? {})) material.dispose();

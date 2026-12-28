@@ -2700,7 +2700,7 @@ Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to
 
 | Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
 | ------------------------ | ----------------: | -----: | -------------------: |
-| Kurogane Arms            |              1275 |  99.42 |                    3 |
+| Kurogane Arms            |              1275 |  99.42 |                    4 |
 | Bulwar · Helixa Dynamics |              1275 |  90.99 |                    4 |
 
 Wzrost presji na Bulwarze wynosi -8.5%.
