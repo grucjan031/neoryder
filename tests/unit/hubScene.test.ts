@@ -168,7 +168,7 @@ it('rekwizyt za wysoką ścianą nie reaguje na E, a przez przejście w ścianie
     expect.objectContaining({ id: 'radio', cooldownLeft: 0 }),
   );
 
-  commands.execute('hub tp 9.9 16.4');
+  commands.execute('hub tp 9.45 16.6');
   commands.execute('hub look radio');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toMatchObject({
@@ -284,7 +284,7 @@ it('debug pozwala powtórzyć ujęcie ramenu natychmiast po powrocie', async () 
 
 it('radio wymusza audycję i drugie E przerywa ją również przed końcem cooldownu', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp 9.9 16.4');
+  commands.execute('hub tp 9.45 16.6');
   commands.execute('hub look radio');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubChatter')).toMatchObject({

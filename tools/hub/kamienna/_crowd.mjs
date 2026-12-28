@@ -69,7 +69,7 @@ const ring = (s, x, z, r, list, o = {}) =>
 /** Ławka przy stole: miejsca wzdłuż X, twarzą do blatu. */
 const bench = (x, z, side, seats) =>
   seats.forEach(([dx, s, clip]) =>
-    one(s, clip, x + dx, z + side * 0.78, side > 0 ? 180 : 0, {
+    one(s, clip, x + dx, z + side * 0.84, side > 0 ? 180 : 0, {
       prop: clip === 'eat' ? 'bowl' : undefined,
     }),
   );
@@ -156,7 +156,7 @@ function memorial() {
   zone('fallen', () => {
     one(1, 'atEase', -36.9, 21.6, 90);
     one(2, 'idle', -37.5, 22.7, 82, { pool: 'medic' });
-    one(4, 'crouch', -36.3, 22.4, 95);
+    one(4, 'crouch', -36.75, 22.3, 95);
   });
 }
 
@@ -172,7 +172,7 @@ function loading() {
     one(2, 'work', -55.75, 35.2, -90, { pool: 'work' });
     one(3, 'talk', -55.6, 45.6, -70, { pool: 'work' });
     one(3, 'atEase', -55.7, 46.9, -120, { pool: 'armed' });
-    one(4, 'kneel', -55.7, 50.4, -90, { pool: 'work' });
+    one(4, 'kneel', -55.3, 50.4, -90, { pool: 'work' });
   });
   // Odprawa oddziału na środku hali, przed wyjściem na akcję.
   zone('briefing', () => {

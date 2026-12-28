@@ -137,7 +137,7 @@
   dominant-baseline: central;
   fill: #050a14;
 }
-/* Wolna prawa dolna ćwiartka planu; rozmiary liczone od szerokości planu. */
+/* `left` i `top` liczy `freeCorner`: wolny róg planu; rozmiary liczone od szerokości planu. */
 .hub-map__favors {
   position: absolute;
   left: 46%;

@@ -128,3 +128,23 @@ it('pending i isPending listują NPC z niewykorzystaną reakcją', () => {
   expect(arrival.isPending('kid')).toBe(false);
   expect(arrival.state.pending).toEqual([]);
 });
+
+it('wita ktoś z piętra gracza, nawet gdy bliżej jest ktoś za stropem', () => {
+  const [kid, friend] = lifeLayout().npcs!;
+  const texts = lifeTexts().npcs;
+  texts[0]!.reactions = { firstVisit: ['Z dołu'] };
+  texts[1]!.reactions = { firstVisit: ['Obok'] };
+  const greet = (floorM?: number) =>
+    new HubArrival(
+      { kind: 'firstVisit', key: 'first-visit' },
+      texts,
+      [
+        { ...kid!, position: { x: 1, y: -4.8, z: 0 } },
+        { ...friend!, position: { x: 9, y: 0, z: 0 } },
+      ],
+      { x: 0, y: 0, z: 0 },
+      floorM,
+    ).greet()!.id;
+  expect(greet()).toBe('kid');
+  expect(greet(2.6)).toBe('friend');
+});

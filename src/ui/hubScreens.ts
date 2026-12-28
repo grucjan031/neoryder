@@ -158,7 +158,7 @@ export class HtmlHubScreens implements HubScreens {
     (
       first ??
       navigationCandidates(this.root).find((node) => node.tabIndex >= 0)
-    )?.focus();
+    )?.focus({ preventScroll: true });
   }
 
   /** Odświeża panel stacji ze stanu meta (np. po zdarzeniu meta). */

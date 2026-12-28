@@ -38,6 +38,8 @@ export interface HubRifleModel {
   geometry: BufferGeometry;
   /** Punkt podparcia lewą dłonią (układ broni: lufa −Z, chwyt w zerze). */
   support: Vector3;
+  /** Odległość wylotu lufy od chwytu (m). */
+  reach: number;
 }
 
 /** Scalona siatka broni z kolorami części; `null`, gdy modelu nie ma. */
@@ -69,7 +71,9 @@ export async function loadHubRifle(
   if (!geometry) return null;
   const support = new Vector3(0, 0.012, -0.2);
   scene.getObjectByName('support')?.getWorldPosition(support);
-  return { geometry, support };
+  const muzzle = scene.getObjectByName('muzzle');
+  const reach = muzzle ? -muzzle.getWorldPosition(new Vector3()).z : 0;
+  return { geometry, support, reach };
 }
 
 export interface HubRifleMaterials {
@@ -316,6 +320,11 @@ export class HubRifle {
       .add(this.chest.getWorldPosition(tmp));
   }
 
+  private get talkPose() {
+    const { talk, talkLong, longReachM } = this.t.rifleCarry;
+    return this.model.reach > longReachM ? talkLong : talk;
+  }
+
   private placeGun(): void {
     const { t, root, low, march } = this;
     this.chest.getWorldQuaternion(body).multiply(this.rest);
@@ -324,7 +333,7 @@ export class HubRifle {
       out
         .fromArray(t.rifleCarry.post[key])
         .lerp(tmp.fromArray(t.rifleCarry.march[key]), march)
-        .lerp(tmp.fromArray(t.rifleCarry.talk[key]), low);
+        .lerp(tmp.fromArray(this.talkPose[key]), low);
     mix('grip', offset);
     this.onBody(offset, place);
     mix('aim', aim).normalize().applyQuaternion(body);

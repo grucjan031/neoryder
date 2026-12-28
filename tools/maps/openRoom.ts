@@ -8,7 +8,7 @@ import { roomTestRun } from '../../src/scenes/roomTest';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { roomDefinitions } from '../../src/world/rooms';
 import type { RoomDefinition } from '../../src/world/roomSchema';
-import { hubRoom } from './hubRoom';
+import { EXPANDED_HUB, expandedHubLayout, hubRoom } from './hubRoom';
 import { missionRoom } from './missionRoom';
 import waves from '../../src/data/waves/roomTest.json';
 
@@ -16,7 +16,12 @@ import waves from '../../src/data/waves/roomTest.json';
 export async function openRoom(id: string) {
   const mission = missionRoom(id);
   const room = structuredClone(
-    mission?.room ?? (id === 'hideout' ? hubRoom() : roomDefinitions.get(id)!),
+    mission?.room ??
+      (id === 'hideout'
+        ? hubRoom()
+        : id === EXPANDED_HUB
+          ? hubRoom(expandedHubLayout())
+          : roomDefinitions.get(id)!),
   ) as RoomDefinition;
   delete room.bossEnemy;
   const params = new URLSearchParams({ seed: 'probe' });

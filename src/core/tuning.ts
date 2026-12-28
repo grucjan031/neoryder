@@ -4085,6 +4085,9 @@ export const tuning = {
       post: { grip: [-0.1, 1.17, 0.25], aim: [0.76, -0.46, 0.44] },
       march: { grip: [-0.12, 1.16, 0.25], aim: [0.82, -0.26, 0.42] },
       talk: { grip: [-0.12, 1.12, 0.24], aim: [0.58, -0.76, 0.32] },
+      /** Rozmowa z karabinem o lufie dłuższej niż `longReachM` od chwytu: skosem przed sobą, nie w nogę. */
+      talkLong: { grip: [-0.12, 1.14, 0.27], aim: [0.72, -0.4, 0.5] },
+      longReachM: 0.65,
     },
     rifleCant: 0.25,
     rifleFadeRate: 4,
@@ -4188,6 +4191,8 @@ export const tuning = {
     chatterRadiusM: 5,
     /** Rozmowa rusza dopiero, gdy żadna para uczestników nie stoi dalej od siebie (m). */
     chatterSpreadM: 9,
+    /** Rozmowy słychać tylko na swoim piętrze: największa różnica wysokości (m). */
+    chatterFloorM: 2.6,
     chatterLineBaseS: 1.8,
     chatterLineCharS: 0.045,
     chatterGapS: 0.45,

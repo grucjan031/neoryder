@@ -139,7 +139,7 @@ export class HubChatter {
     return entry.positions.every((a, i) =>
       entry.positions
         .slice(i + 1)
-        .every((b) => Math.hypot(a.x - b.x, a.z - b.z) <= limit),
+        .every((b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) <= limit),
     );
   }
 
@@ -149,13 +149,21 @@ export class HubChatter {
     return npcs !== undefined && npcs.length > 1 && npcs.includes(npcId);
   }
 
+  /** Odległość w poziomie; rozmowa z innego piętra jest nieskończenie daleko (strop tłumi głosy). */
   private distance(entry: Conversation, player: Vec3): number {
     let x = 0,
+      y = 0,
       z = 0;
     for (const position of entry.positions) {
       x += position.x;
+      y += position.y;
       z += position.z;
     }
+    if (
+      Math.abs(player.y - y / entry.positions.length) >
+      this.tuning.chatterFloorM
+    )
+      return Infinity;
     return Math.hypot(
       player.x - x / entry.positions.length,
       player.z - z / entry.positions.length,

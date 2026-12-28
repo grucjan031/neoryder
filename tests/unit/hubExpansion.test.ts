@@ -33,6 +33,27 @@ describe('skrzydło zachodnie', () => {
     expect(layout.flyers).toBeUndefined();
   });
 
+  test('brama przenosi się na koniec skrzydła razem z rekwizytami i sprawami', () => {
+    const after = applyHubExpansion(base, state(1));
+    const { shift } = hubExpansion.open;
+    const focus = (l: typeof base, id: string) =>
+      l.props?.find((p) => p.id === id)?.focus.position ??
+      l.favors?.spots.find((s) => s.id === id)?.focus.position ??
+      l.favors?.traces.find((t) => t.favor === id)?.position;
+    expect(Object.keys(shift)).toContain('look_gate');
+    for (const [id, by] of Object.entries(shift)) {
+      const from = focus(base, id)!;
+      const to = focus(after, id)!;
+      expect(to.x, id).toBeCloseTo(from.x + by.x);
+      expect(to.z, id).toBeCloseTo(from.z + by.z);
+    }
+    // Reszta zostaje na miejscu.
+    const rest = (l: typeof base) =>
+      l.props?.filter(({ id }) => !(id in shift));
+    expect(rest(after)).toEqual(rest(base));
+    expect(applyHubExpansion(base, undefined).props).toEqual(base.props);
+  });
+
   test('każdy stopień dodaje widoczne rzeczy, a hakerzy siedzą i piszą', () => {
     const layouts = [1, 2, 3].map((n) => applyHubExpansion(base, state(n)));
     const decor = [base, ...layouts].map((l) => l.decor?.length ?? 0);

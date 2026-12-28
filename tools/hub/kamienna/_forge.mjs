@@ -180,7 +180,8 @@ function clutter(L) {
   }
   for (const z of [-3, 0, 3])
     for (const x of [-46.5, -42.5, -38.5])
-      decor(L, 'kz_cable_tray', x, 6.6, z, 0);
+      // Środek zostaje pusty: korytko przecinało napisy na zachodniej ścianie.
+      if (z) decor(L, 'kz_cable_tray', x, 6.6, z, 0);
   for (const [x, z] of [
     [-47, -4],
     [-39, 0],
@@ -206,7 +207,7 @@ function clutter(L) {
   furn(L, 'kz_medic_desk', -49.58, 0, 6.9, Q);
   // Fotel Wolan, co noc o kawałek bliżej warsztatu.
   furn(L, 'kz_armchair', -48.5, 0, 4.9, Q, { h: 0.445 });
-  furn(L, 'kz_cot', -39.9, 0, 8.5, 0, { solid: false });
+  furn(L, 'kz_cot', -39.9, 0, 8.5, 0, { h: 0.5 });
   galleries(L);
   // Miejsce Kuriera: pierwsza rzecz po prawej, kiedy się wraca. Dary na półce dokłada `_campaign.mjs`.
   decor(L, 'kz_kurier_nook', NOOK.x, 0, NOOK.z, Q);

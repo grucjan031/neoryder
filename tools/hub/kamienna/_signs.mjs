@@ -92,7 +92,7 @@ const TEXTS = {
   KUCHNIA: { style: 'lightbox', icon: 'pot' },
   PRALNIA: { style: 'lightbox', icon: 'shirt' },
   SZTAB: { style: 'channel', icon: 'star' },
-  'ODDAJ CZYSTĄ': { style: 'paint', icon: 'shirt' },
+  'ODDAJ CZYSTĄ': { style: 'paint', icon: 'shield' },
   'WYJŚCIE NA AKCJE': { style: 'lightbox', icon: 'exit' },
   'SALA OPERACYJNA': { style: 'enamel', icon: 'cross' },
   // Skrzydło zachodnie i napisy, które rosną z ruchem (`expansion.json`).

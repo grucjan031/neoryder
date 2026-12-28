@@ -68,7 +68,7 @@ function walls(L) {
     [-20.6, 5.3, 1],
   ])
     decor(L, 'kz_duct', x, y, s * 13, s < 0 ? 0 : PI);
-  decor(L, 'kz_wall_fan', -14.3, 2.6, 13, PI);
+  decor(L, 'kz_wall_fan', -14.3, 3.1, 13, PI);
   decor(L, 'kz_wall_fan', 25.8, 7, -13, 0);
   decor(L, 'kz_breaker', -2.7, 0.6, -13, 0);
   decor(L, 'kz_hose_reel', -5.2, 0.45, -13, 0);
@@ -155,10 +155,10 @@ function homes(L) {
   light(L, 6.3, 7.5, -10.6, C.amber, 9, 7, { floorY: Y.gallery });
   // Magazyn pod końcem antresoli.
   furn(L, 'kz_ammo_bench', 20.55, 0, -12.6, 0);
-  decor(L, 'kz_range_scores', 20.55, 1.5, -12.99, 0);
+  decor(L, 'kz_range_scores', 21.35, 1.5, -12.97, 0);
   // Mata do sparingu, siłownia ze złomu i szyna z celami pod antresolą.
   decor(L, 'kz_range_mat', 24.6, 0.004, -10.05, 0);
-  furn(L, 'kz_range_weights', 20.2, 0, -10.25, 0, { h: 1, inset: 0.05 });
+  furn(L, 'kz_range_weights', 20.2, 0, -10.25, 0, { h: 0.6, inset: 0.1 });
   decor(L, 'kz_range_rail', 20.8, 2.08, -9.2, 0, { scale: 1.2 });
   // Ciepły stół z amunicją wśród błękitu poligonu.
   hangLamp(L, 20.6, 2.5, -12, 'amber', 5, 0.6);
@@ -265,16 +265,16 @@ function camp(L) {
   // Pralnia Bogny: bębny pod schodami, kosze, sznur.
   for (const wx of [1.3, 2.05]) furn(L, 'kz_washer', wx, 0, -12.55, 0);
   furn(L, 'kz_washbasins', -0.4, 0, -12.65, 0);
-  decor(L, 'kz_basket', 0.75, 0, -11.55, 0.3);
+  furn(L, 'kz_basket', 0.75, 0, -11.55, 0, { inset: 0.05 });
   // Kącik do mycia ma światło nad lustrem, bez osobnej lampy z puli.
   decor(L, 'kz_tube_white', -0.4, 1.98, -12.72, 0, { scale: 0.8 });
   glow(L, 'down', -0.4, 1.15, -12.97, 2.8, 2.1, 0, C.white, 0.5);
   // Drzwi mieszkań na parterze i to, co ludzie trzymają przed domem.
   for (const dx of [7.5, 14.75]) decor(L, 'kz_home_door', dx, 0, -10.44, 0);
   decor(L, 'kz_boots', 8.75, 0, -10.15, 0.1);
-  decor(L, 'kz_plant', 6.35, 0, -9.75, 0);
+  furn(L, 'kz_plant', 9.5, 0, -10.2, 0, { inset: 0.12 });
   furn(L, 'kz_bench', 13.3, 0, -10.05, 0, { h: 0.45, scale: 0.95 });
-  decor(L, 'kz_bike', 5.05, 0, -9.85, 0);
+  furn(L, 'kz_bike', 4.92, 0, -10.18, 0, { inset: 0.14 });
   // Tablica rozkładu pilnuje wejścia: szafki kurierów i plan sektora.
   furn(L, 'kz_case_board', -27.8, 1, -10.4, Q, {
     solid: false,
@@ -562,8 +562,8 @@ function murals(L) {
   paint('met_mural_market', 0.2, 7.4, 5.6, 2.8, -1, 'amber');
   paint('met_mural_exodus', 16, 6.7, 5.6, 2.8, 1, 'violet');
   for (const [id, x, y, w, h, s] of [
-    ['met_iskra_metro_jest_nasze', -19.6, 3.4, 1.5, 1.5, -1],
-    ['poster_iskra_recruit', -14.1, 2.1, 1.1, 1.1, 1],
+    ['met_iskra_metro_jest_nasze', -18.7, 3.4, 1.5, 1.5, -1],
+    ['poster_iskra_recruit', -12.9, 2.1, 1.1, 1.1, 1],
     ['met_route_m1', -25.6, 3.2, 3, 1.5, 1],
     ['met_iskra_stencil_map', 5.9, 1.65, 1.3, 1.3, 1],
   ])

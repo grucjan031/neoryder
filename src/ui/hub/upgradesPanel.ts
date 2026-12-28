@@ -265,7 +265,7 @@ export const createUpgradesPanel: HubPanelFactory = (ctx) => {
       (button?.getAttribute('aria-disabled') === 'true'
         ? button.closest<HTMLElement>('article')
         : button
-      )?.focus();
+      )?.focus({ preventScroll: true });
     }
     flash = undefined;
     flashLevel = false;

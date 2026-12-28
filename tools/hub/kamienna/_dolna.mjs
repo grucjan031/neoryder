@@ -6,6 +6,7 @@ import {
   Q,
   R,
   box,
+  cord,
   ceiling,
   collider,
   decal,
@@ -15,6 +16,7 @@ import {
   fx,
   glow,
   hangLamp,
+  hangLantern,
   light,
   neonText,
   panel,
@@ -373,7 +375,7 @@ function terrace(L) {
   railBars(L, 'x', STAIRS.x1, x1, 0, TERRACE_Z - 0.1);
   decor(L, 'dol_gate', AXIS, 0, z0, 0);
   // Odsunięte skrzydła zajmują pas przy ścianie na zachód od bramy.
-  collider(L, AXIS - 5.9, AXIS - 2.45, 0, 4, z0 + 0.6, z0 + 1.15);
+  collider(L, AXIS - 5.05, AXIS - 2.45, 0, 4, z0 + 0.6, z0 + 1.2);
   for (const x of DOLNA_WINDOWS.x) {
     decor(L, 'dol_window', x, DOLNA_WINDOWS.y0, z0 - 0.4, 0);
     // Szyby nie przepuszczają ani ludzi, ani kul.
@@ -414,16 +416,33 @@ function stairs(L) {
     'metal',
     { visible: false },
   );
-  // Pod biegiem jest skład; niski koniec zamyka blacha.
-  for (const x of [x0 + 0.03, x1 - 0.03])
+  // Pod biegiem jest skład; niski koniec zamyka blacha, cofnięta za policzki schodów.
+  for (const [x, inner] of [
+    [x0 + 0.09, x0 + 0.13],
+    [x1 - 0.09, x1 - 0.13],
+  ]) {
+    // Skośny pas pod policzkiem domyka trójkąty między stopniami blachy a biegiem.
+    const y = (z) => ((z1 - z) / (z1 - z0)) * -FLOOR + FLOOR - 0.55;
+    const [za, zb] = [z0 + 3.1, z1 - 0.5];
+    slopeBox(
+      L,
+      inner - 0.02,
+      inner + 0.02,
+      za,
+      y(za),
+      zb,
+      y(zb),
+      0.95,
+      'kz_patch_plate',
+    );
     for (let i = 0; i < 4; i++) {
       const a = z0 + 3.8 + i * 1.15;
       const h = ((z1 - a) / (z1 - z0)) * -FLOOR - 0.45;
       if (h > 0.25)
         box(
           L,
-          x - 0.03,
-          x + 0.03,
+          x - 0.02,
+          x + 0.02,
           FLOOR,
           FLOOR + h,
           a,
@@ -431,6 +450,7 @@ function stairs(L) {
           'kz_patch_plate',
         );
     }
+  }
   box(
     L,
     x0 + 0.06,
@@ -690,7 +710,7 @@ function mapWall(L) {
   const y = -3.4;
   const z = DOL.z1;
   decor(L, 'dol_mapwall', AXIS, y, z, PI);
-  collider(L, AXIS - 9.2, AXIS + 9.2, FLOOR, 5.4, z - 0.6, z);
+  collider(L, AXIS - 9.2, AXIS + 9.2, y, 5.4, z - 0.45, z);
   const [w, h] = [15.9, 6.95];
   const cy = y + 1.2 + 3.5;
   const face = z - 0.43;
@@ -766,11 +786,34 @@ export function dolnaSigns(L) {
     PI,
     C.amber,
   );
+  // Stelaż szyldu: dwa słupki od podestu i poprzeczka.
+  for (const s of [-1, 1])
+    box(
+      L,
+      DAIS.x0 + 1.6 + s * 0.98 - 0.04,
+      DAIS.x0 + 1.6 + s * 0.98 + 0.04,
+      FLOOR + DAIS.h,
+      FLOOR + 3.42,
+      DAIS.z0 + 0.12,
+      DAIS.z0 + 0.2,
+      'metal',
+    );
+  box(
+    L,
+    DAIS.x0 + 0.58,
+    DAIS.x0 + 2.62,
+    FLOOR + 3.34,
+    FLOOR + 3.42,
+    DAIS.z0 + 0.12,
+    DAIS.z0 + 0.2,
+    'metal',
+  );
   neonText(
     L,
     'NA ANTENIE',
-    -27.4,
-    FLOOR + 3.15,
+    // Na wolnej ścianie: budka obok ma własny szyld „NA ŻYWO”.
+    -31.4,
+    FLOOR + 2.7,
     PRESS.z1 - 0.06,
     2.2,
     0.4,
@@ -866,8 +909,8 @@ function laundry(L) {
   furn(L, 'brk_uniform_shelf', -39, 0, 10.2, 0);
   furn(L, 'brk_uniform_shelf', -36.4, 0, 10.2, 0);
   furn(L, 'brk_laundry_cart', -39.8, 0, 12.2, 0.0);
-  decor(L, 'kz_clothes_line', -36.6, 1.1, 12.6, 0);
-  decor(L, 'kz_clothes_line', -41.6, 1.2, 12.9, 0);
+  furn(L, 'kz_clothes_line', -36.6, 0, 12.6, 0, { inset: 0.05 });
+  furn(L, 'kz_clothes_line', -41.8, 0, 12.95, 0, { inset: 0.05 });
   hangLamp(L, -40, 2.9, 11.8, 'violet', 4.2, 1.4);
   fx(L, 'steam', -42.1, 1.8, 10.8, 0.6);
   for (const x of [-46.2, -48.4]) furn(L, 'brk_ammo_3', x, 0, 10.4, 0);
@@ -887,13 +930,14 @@ function fallen(L) {
 
 function tent(L, model, x, y, z, yaw) {
   decor(L, model, x, y, z, yaw);
-  collider(L, x - 1.9, x + 1.9, y, y + 2.2, z - 1.55, z + 1.55);
+  const [hx, hz] = Math.abs(Math.sin(yaw)) > 0.7 ? [1.55, 1.9] : [1.9, 1.55];
+  collider(L, x - hx, x + hx, y, y + 2.2, z - hz, z + hz);
 }
 
 function camp(L) {
   // Dwa rzędy namiotów, wejściami do siebie; między nimi pralka sznurów i dzieci.
   for (const [x, z, yaw, model] of [
-    [-36.7, 27, -Q, 'dol_tent_a'],
+    [-37.05, 27, -Q, 'dol_tent_a'],
     [-42.6, 27, Q, 'dol_tent_b'],
   ])
     tent(L, model, x, 0, z, yaw);
@@ -907,8 +951,11 @@ function camp(L) {
     furn(L, 'kz_crate_seat', x, 0, z, 0, { h: 0.48 });
   for (const z of [38.4, 40.6]) furn(L, 'kz_bunk', -34.8, 0, z, -Q);
   decor(L, 'kz_rug', -39.7, 0.005, 28.9, Q, { scale: 0.62 });
-  decor(L, 'kz_garland', -39.7, 2.9, 24.8, 0, { scale: 0.9 });
-  decor(L, 'kz_clothes_line', -39.6, 1.2, 32.9, 0);
+  decor(L, 'kz_garland', -39.7, 2.5, 24.8, 0, { scale: 0.9 });
+  // Dwie tyczki trzymają końce girlandy.
+  for (const x of [-42.84, -36.56])
+    box(L, x - 0.035, x + 0.035, 0, 3.95, 24.765, 24.835, 'metal');
+  furn(L, 'kz_clothes_line', -42.3, 0, 33.3, 0, { inset: 0.05 });
   furn(L, 'kz_toy_chest', -44.2, 0, 34.9, 0);
   mast(L, -44.7, 39.6);
 }
@@ -925,9 +972,10 @@ function loading(L) {
     furn(L, model, x, 0, z, yaw);
   mast(L, -52.2, 24.4);
   furn(L, 'trm_agv_lift', -53.4, 0, 39.2, Q);
-  decor(L, 'kz_departure_board', -53.2, 2.7, 28.8, Q, { scale: 0.62 });
-  for (const z of [26.7, 30.9])
-    box(L, -53.24, -53.16, 0, 2.75, z - 0.04, z + 0.04, 'metal');
+  // Słupki stoją za skrzyniami, od strony toru.
+  decor(L, 'kz_departure_board', -54.28, 2.7, 28.8, Q, { scale: 0.62 });
+  for (const z of [26.8, 30.8])
+    box(L, -54.36, -54.28, 0, 2.75, z - 0.04, z + 0.04, 'metal');
   panel(L, 'poster', 'dol_routes', -52.9, 1.75, 34.9, 1.9, 1.42, Q, {
     glow: 0.4,
   });
@@ -969,12 +1017,12 @@ function headquarters(L) {
   box(L, d.x1, d.x1 + 0.02, d.h - 0.06, d.h, d.z0, d.z1 - 0.7, 'neon_amber');
   const y = d.h;
   const put = (model, x, z, yaw, opts) => furn(L, model, x, y, z, yaw, opts);
-  put('dol_relief', AXIS, 57.2, PI);
-  put('met_dispatch_desk', -53.6, 58.4, Q, { scale: 0.86 });
+  put('dol_relief', AXIS, 57.2, PI, { fit: true });
+  put('met_dispatch_desk', -53.6, 58.4, Q, { scale: 0.86, fit: true });
   put('kz_radio_rack', -40.2, 61.2, -Q + Q, {});
   put('kz_radio_rack', -42.4, 61.6, PI);
-  put('cave_desk_rig', -41, 55, -Q);
-  put('cave_desk_rig', -41, 57.9, -Q);
+  put('cave_desk_rig', -41, 55, -Q, { fit: true });
+  put('cave_desk_rig', -41, 57.9, -Q, { fit: true });
   put('kz_case_board', -51.4, 61.6, PI);
   panel(L, 'poster', 'dol_ops', -44.6, y + 1.9, 53.5, 2.7, 1.8, 0, {
     glow: 0.4,
@@ -1040,14 +1088,14 @@ function hospital(L) {
 
 function press(L) {
   const r = PRESS;
-  furn(L, 'dol_press', -27.6, 0, 42, 0);
+  furn(L, 'dol_press', -27.6, 0, 42, 0, { fit: true });
   furn(L, 'dol_transmitter', -23.6, 0, 47.9, PI, { h: 2.1, scale: 0.98 });
-  furn(L, 'met_radio_booth', -27.4, 0, 47.5, PI);
+  furn(L, 'met_radio_booth', -27.4, 0, 47.5, PI, { fit: true });
   furn(L, 'brk_prep_table', -31.9, 0, 40, 0);
   furn(L, 'trm_parcel_shelf', -29.6, 0, r.z0 + 0.35, 0);
-  furn(L, 'trm_pallet_wrapped_b', -23.5, 0, 40.2, 0);
+  furn(L, 'trm_pallet_wrapped_b', -23.02, 0, 39.52, 0);
   furn(L, 'trm_pallet_wrapped_b', -23.5, 0, 41.8, Q);
-  decor(L, 'kz_garland', -29.4, 2.3, 45.4, 0, { scale: 0.7 });
+  decor(L, 'kz_garland', -29.4, 2.58, 45.4, 0, { scale: 0.7 });
   // Świeże ulotki schną na sznurach w poprzek sali.
   for (const z of [44.4]) {
     box(L, r.x0 + 2.6, r.x1, 2.62, 2.64, z - 0.01, z + 0.01, 'rubber');
@@ -1090,10 +1138,13 @@ function armory(L) {
     furn(L, 'brk_rifle_rack', x, 0, r.z0 + 0.32, 0);
   furn(L, 'kz_weapon_rack', -25.6, 0, r.z0 + 0.48, 0);
   furn(L, 'brk_kit_wall', -30.6, 0, r.z1 - 0.24, PI);
-  furn(L, 'kz_forge_bench', -26, 0, r.z1 - 0.9, PI, { scale: 0.86 });
+  furn(L, 'kz_forge_bench', -26, 0, r.z1 - 0.9, PI, {
+    scale: 0.86,
+    fit: true,
+  });
   furn(L, 'brk_ammo_3', -23.1, 0, 53.4, -Q);
   furn(L, 'brk_ammo_2', -23.1, 0, 54.9, -Q);
-  furn(L, 'pr_drone', -28.2, 0.92, 56.4, 0.5, { solid: false });
+  furn(L, 'pr_drone', -28.2, 1.2, 56.4, 0.5, { solid: false });
   furn(L, 'kz_drafting_table', -23.6, 0, 57.6, -Q);
   box(L, -29.6, -26.8, 0.8, 0.92, 55.7, 57.1, 'metal');
   for (const x of [-29.4, -27])
@@ -1120,7 +1171,7 @@ function armory(L) {
   for (const z of [55.2, 57.6])
     box(L, -30.35, -26.05, 0, 0.012, z - 0.03, z + 0.03, 'hivis');
   hangLamp(L, -28.2, 2.6, 56.4, 'white', 3.7, 1.8);
-  hangLamp(L, -30, 2.7, 52.4, 'blue', 3.7, 2.4);
+  hangLamp(L, -30, 2.7, 53.6, 'blue', 3.7, 2.4);
   glow(L, 'soft', -29, 1.8, r.z0 + 0.05, 9, 3, 0, C.blue, 0.3);
 }
 
@@ -1192,7 +1243,7 @@ function shaftLife(L) {
     [9.9, -1],
     [11.4, -2.5],
   ])
-    panel(L, 'poster', 'dol_leaflet', x0 + 0.02, y + 0.35, z, 0.54, 0.72, Q, {
+    panel(L, 'poster', 'dol_leaflet', x0 + 0.02, y + 0.85, z, 0.54, 0.72, Q, {
       glow: 0.22,
     });
   panel(L, 'poster', 'dol_routes', x0 + 0.02, 1.55, 6.05, 0.92, 0.69, Q, {
@@ -1330,15 +1381,15 @@ export const DOLNA_STAGES = {
     );
     box(L, AXIS - 2.8, AXIS + 2.8, 4.94, 6.26, z - 0.05, z + 0.05, 'rubber');
     for (const x of [AXIS - 2.3, AXIS + 2.3])
-      box(L, x - 0.03, x + 0.03, 6.26, 7.6, z - 0.03, z + 0.03, 'metal');
+      box(L, x - 0.03, x + 0.03, 6.26, vaultAt(x), z - 0.03, z + 0.03, 'metal');
   },
   100: (L) => {
     bulbs(L, 5, 8);
-    tent(L, 'dol_tent_b', -36.7, FLOOR, 31, -Q);
+    tent(L, 'dol_tent_b', -37.05, FLOOR, 31, -Q);
     tent(L, 'dol_tent_a', -42.6, FLOOR, 31, Q);
     hungDrone(L, AXIS - 4.2, 3.1, 22, 0.5);
     hungDrone(L, AXIS + 4.4, 2.7, 34, -0.7);
-    furn(L, 'brk_ammo_3', -34.8, FLOOR, 43.2 - 1.3, -Q);
+    furn(L, 'brk_ammo_3', -34.75, FLOOR, 42.25, -Q);
     furn(L, 'trm_crate_secure', -59.2, FLOOR, 21, 0);
   },
   160: (L) => {
@@ -1346,8 +1397,12 @@ export const DOLNA_STAGES = {
     messTable(L, -57.6, FLOOR, 16.4);
     messTable(L, -57.6, FLOOR, 18.9);
     clinicBed(L, -28.8, FLOOR);
-    for (const [i, z] of [28.6, 40.6].entries())
-      decor(L, 'kz_garland', AXIS, 2.6 - i * 0.2, z, 0, { scale: 1.15 });
+    for (const [i, z] of [28.6, 40.6].entries()) {
+      const y = 2.6 - i * 0.2;
+      decor(L, 'kz_garland', AXIS, y, z, 0, { scale: 1.15 });
+      for (const s of [-1, 1])
+        cord(L, AXIS + s * 3.96, y + 1.78, z, vaultAt(AXIS + s * 3.96));
+    }
     trophy(L, 26.8);
     trophy(L, 38.8);
   },
@@ -1380,8 +1435,8 @@ export const DOLNA_STAGES = {
       L,
       'KAMIENNA STOI',
       AXIS,
-      6.0,
-      DOL.z1 - 0.7,
+      6.45,
+      DOL.z1 - 0.1,
       6.2,
       1.25,
       PI,
@@ -1389,7 +1444,7 @@ export const DOLNA_STAGES = {
     );
     for (const z of [24.6, 36.6, 48.6])
       for (const s of [-1, 1])
-        decor(L, 'kz_lantern_amber', AXIS + s * 5.6, 4.4, z);
+        hangLantern(L, 'amber', AXIS + s * 5.6, 4.4, z, vaultAt(AXIS + 5.6));
     trophy(L, 50.8);
     hungDrone(L, AXIS, 4.2, 52.4, 0.2);
   },
@@ -1449,6 +1504,9 @@ function bulbs(L, from, to) {
     );
   }
 }
+/** Wysokość sklepienia nad punktem `x`. */
+const vaultAt = (x) =>
+  VAULT_Y + VAULT.rise * Math.sqrt(1 - ((x - AXIS) / VAULT.span) ** 2);
 /** Zestrzelony dron Kurogane na łańcuchach, z bursztynową zawieszką magazyniera. */
 function hungDrone(L, x, y, z, yaw) {
   decor(L, 'pr_drone', x, y, z, yaw, { scale: 1.3 });
@@ -1460,7 +1518,7 @@ function hungDrone(L, x, y, z, yaw) {
       x + k * c - 0.015,
       x + k * c + 0.015,
       y + 0.3,
-      7.4,
+      vaultAt(x + k * c),
       z - k * s - 0.015,
       z - k * s + 0.015,
       'metal',

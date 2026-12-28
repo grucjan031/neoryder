@@ -11,6 +11,7 @@ import {
   furn,
   glow,
   hangLamp,
+  hangLantern,
   light,
   neonText,
   panel,
@@ -103,9 +104,9 @@ function counter(L) {
   poster('trm_manifest', -23.5, 2.05, r.z1 - 0.02, 0.8, 1.1, PI);
   poster('wh_poster_hands', -22.3, 2.05, r.z1 - 0.02, 0.76, 1.14, PI);
   poster('wh_poster_days', r.x0 + 0.02, 1.75, -19.7, 0.76, 1.14, Q);
-  poster('trm_iskra_label', -21.2, 2.5, -19.63, 1.5, 1, PI);
+  poster('trm_iskra_label', -20.75, 2.1, r.z1 - 0.02, 1.2, 0.8, PI);
   furn(L, 'kz_tool_cart', r.x0 + 0.42, 0, -15.3, Q);
-  furn(L, 'kz_ladder', r.x0 + 0.42, 0, -17.1, Q, { solid: false });
+  furn(L, 'kz_ladder', r.x0 + 0.42, 0, -17.25, Q);
   decor(L, 'kz_breaker', r.x0 + 0.01, 0.6, -18.4, Q, { scale: 0.75 });
   hangLamp(L, -25.6, 2.8, -16.6, 'white', H, 1.4);
   light(L, -25.4, 2.7, -16.6, C.white, 14, 8, { cone: true, priority: 3 });
@@ -163,7 +164,7 @@ function bays(L) {
     scale: 0.92,
   });
   furn(L, 'trm_pallet_wrapped_b', BAYS[2].x, 0, BAYS[2].z, 0);
-  decal(L, 'graffiti_iskra', -16.4, 3.02, r.z0 + 0.014, 1.05, 1.15, 0, 'wall');
+  decal(L, 'graffiti_iskra', -20.4, 3.02, r.z0 + 0.014, 1.05, 1.15, 0, 'wall');
   hangLamp(L, -20.6, 2.85, -21.3, 'blue', H, 1.4);
   light(L, -20.2, 2.6, -21.1, C.blue, 11, 8);
 }
@@ -206,17 +207,18 @@ export const STORE_STAGES = {
       [-19.4, 'green'],
       [-16.8, 'violet'],
     ])
-      decor(L, `kz_lantern_${tone}`, x, 2.95, -15.6);
+      hangLantern(L, tone, x, 2.55, -15.6, H);
   },
   10: (L) => {
     neonText(
       L,
       'NICZEGO NAM NIE ZABRAKNIE',
       r.x0 + 0.05,
-      3.25,
-      -16.7,
-      3.6,
-      0.34,
+      // Na wolnym kawałku ściany między drabiną a wejściem.
+      2.65,
+      -15.45,
+      2.5,
+      0.3,
       Q,
       C.green,
     );

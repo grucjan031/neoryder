@@ -140,7 +140,8 @@ każda z własnym strojem, odcieniem i fazą ruchu. Generator przerywa pracę, g
 albo dwie te same sylwetki są bliżej niż 3 m. Szczegóły: `docs/systems/hub.md` („Ruch i tłum”).
 
 **Mebel z wnęką** dostaje kilka pudełek po obrysie zamiast jednego (`_footprint.mjs`, wołane przez `furn`), więc przy narożniku stołu
-albo prasy nie ma niewidzialnej ściany. Sklepienie, schody, namioty, prasa i makieta mają dokładną siatkę dla pocisków
+albo prasy nie ma niewidzialnej ściany. `furn(..., { fit: true })` liczy obrys osobno pod siedziskiem, pod blatem i na wysokości głowy,
+także przy dowolnym kącie: do kabiny, foteli i stanowisk z nadstawką. Meble po misjach stoją w `campaignFurniture` i mają kolizję. Sklepienie, schody, namioty, prasa i makieta mają dokładną siatkę dla pocisków
 (`hubPrecise` w `bakeDecorShapes.mjs`): w `collisionAudit` strzałów zatrzymanych w powietrzu jest 1225 zamiast 9154, a najdalszy
 staje 0,5 m od powierzchni zamiast 1,4 m.
 

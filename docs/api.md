@@ -2219,6 +2219,9 @@ i kwestie `levelLines: { npc; level; lines }[]`: każdemu mieszkańcowi wpis z n
 - `HubNpcDef.rifle?: HubRifleId` (`HUB_RIFLES` w `hubSchema.ts`): karabin w dłoniach; wyklucza `seat`, `lying`, `bedRest` i `typing`.
   Element rozbudowy może podmienić broń polem `gear: Record<npcId, HubRifleId>` (tylko temu, kto już ma karabin).
 - `HubRifle` (`src/scenes/hubRifle.ts`) to nakładka renderu na animację NPC: bez wpływu na symulację i kolizje.
+- `open.shift: Record<id, Vec3>` w `expansion.json`: o ile po pierwszym zakupie przesuwa się rekwizyt (`props`), miejsce sprawy
+  (`favors.spots`) albo ślad (`favors.traces`, klucz = id sprawy), gdy brama odjeżdża na koniec skrzydła. Nieznane id przerywa ładowanie.
+- `new HubArrival(context, texts, npcs, spawn, floorM = Infinity)`: wita najbliższy z piętra gracza (`floorM` = `chatterFloorM`).
 - `hubStock(level): { water; food; ammo; parts; days }` (0–1 i liczba dni) zasila ekran `mode: 'stock'` w `HubExpansionView`.
 - `expansionNpcIds: ReadonlySet<string>`: mieszkańcy, którzy istnieją tylko po rozbudowie (ich wpisy w `events.pl.json` są poprawne bez nich w układzie).
 - Zdarzenia komentowane `HUB_EVENT_KINDS` mają też `built` (nowa sala) i `guard` (strażnik mijany pierwszy raz).

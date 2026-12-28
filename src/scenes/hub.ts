@@ -202,7 +202,7 @@ import {
   hideoutUpgrades,
 } from '../progression/hideout';
 import hideoutText from '../data/ui/hideout.pl.json';
-import type { HideoutPayout } from '../progression/hideout';
+import type { HideoutPayout, HideoutState } from '../progression/hideout';
 import {
   applyExpansionTexts,
   applyHubExpansion,
@@ -328,6 +328,8 @@ export class HubScene implements Scene {
   private layout: ExpandedHubLayout;
   /** Żywe ekrany i drony, osobno dla każdego pomieszczenia. */
   private screenViews: { room: string | null; view: HubExpansionView }[] = [];
+  /** Stan sal z `?upgrades=` (debug): ekrany liczą dochód z tego, co widać, a nie z zapisu. */
+  private previewHideout: HideoutState | undefined;
   /** Rozliczenie z wejścia do kryjówki, pokazywane po odprawach. */
   private arrivalPayout: HideoutPayout | null = null;
   private hideoutNotice: { dispose(): void } | null = null;
@@ -993,8 +995,14 @@ export class HubScene implements Scene {
       this.fppView.root,
       this.lights,
     ]);
-    // Statyczne siatki mają własne pudełka, a zwierzęta chodzą między salami.
-    const skip = new Set(['static-world', 'hub-fauna', 'hub-train-dust']);
+    // Statyczne siatki mają własne pudełka, zwierzęta chodzą między salami, a ekrany i drony sal
+    // chowa `screenViews` według pokoju: dron jeszcze bez modelu i pozycji trafiał do hali i znikał na stałe.
+    const skip = new Set([
+      'static-world',
+      'hub-fauna',
+      'hub-train-dust',
+      'hub-expansion',
+    ]);
     const movers = [
       this.root.getObjectByName('hub-boats'),
       this.ferryView?.root,
@@ -1148,6 +1156,7 @@ export class HubScene implements Scene {
         carry: 0,
         earned: this.meta.state.hideout?.earned ?? 0,
       };
+      this.previewHideout = state;
     }
     this.level = hideoutLevel(state);
     const strength = this.ctx.commands ? this.params.get('strength') : null;
@@ -1200,7 +1209,7 @@ export class HubScene implements Scene {
         flyers,
         this.ctx.tuning.hub,
         () => {
-          const { hideout } = this.meta.state;
+          const hideout = this.previewHideout ?? this.meta.state.hideout;
           return {
             earned: hideout?.earned ?? 0,
             perHour: hideoutIncome(hideout).play,
@@ -2409,6 +2418,7 @@ export class HubScene implements Scene {
           this.npcTexts.npcs,
           this.layout.npcs ?? [],
           this.layout.playerSpawn,
+          this.ctx.tuning.hub.chatterFloorM,
         )
       : null;
     this.arrivalElapsedS = 0;

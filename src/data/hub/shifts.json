@@ -200,7 +200,7 @@
           "asleep": true
         },
         "zofia": {
-          "position": { "x": 22.5, "z": -9.6 },
+          "position": { "x": 22.5, "z": -8.9 },
           "rotationDeg": 180,
           "animation": "Interact"
         },

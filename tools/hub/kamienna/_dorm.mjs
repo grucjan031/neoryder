@@ -9,6 +9,7 @@ import {
   fx,
   glow,
   hangLamp,
+  hangLantern,
   light,
   neonText,
   panel,
@@ -132,7 +133,7 @@ function table(L) {
 function aisle(L) {
   const mid = (DORM_Z.n + DORM_Z.s) / 2;
   decor(L, 'kz_rug', 10.4, 0.006, mid, 0, { scale: 0.75 });
-  decor(L, 'kz_garland', 10.4, 1.95, mid, 0, { scale: 0.85 });
+  decor(L, 'kz_garland', 10.4, 2.32, mid, 0, { scale: 0.62 });
   light(L, 11.4, 2.35, mid, C.amber, 8, 7);
   decor(L, 'kz_bunk_wall', r.x0 + 0.01, 0, mid, Q);
   glow(L, 'radial', r.x0 + 0.03, 1.7, mid, 4.6, 4, Q, C.violet, 0.36);
@@ -145,15 +146,16 @@ function aisle(L) {
 /** Domowe drobiazgi, które przybywają z poziomem kryjówki. */
 export const DORM_STAGES = {
   4: (L) => {
-    decor(L, 'kz_plant', 21.7, 0, -20.05, 0.4);
-    decor(L, 'kz_plant', 16.35, 0, r.z1 - 0.42, 2);
+    furn(L, 'kz_plant', 21.7, 0, -20.05, 0, { inset: 0.12 });
+    furn(L, 'kz_plant', 16.35, 0, r.z1 - 0.42, PI, { inset: 0.12 });
   },
   7: (L) => {
-    decor(L, 'kz_garland', 18.2, 1.95, -18.6, 0, { scale: 0.85 });
-    decor(L, 'blk_toys', 16.9, 0.012, -20.55, 0.3);
+    decor(L, 'kz_garland', 18.2, 2.32, -18.6, 0, { scale: 0.62 });
+    decor(L, 'blk_toys', 17.6, 0.012, -19.1, 0.3);
   },
   9: (L) => {
+    // Obok girlandy, nad przejściem między pryczami.
     for (const x of DORM_BUNKS.slice(0, 3))
-      decor(L, 'kz_lantern_violet', x + 0.98, 2.55, -18.3);
+      hangLantern(L, 'violet', x + 0.98, 2.2, -19.55, H);
   },
 };

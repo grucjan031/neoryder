@@ -395,7 +395,7 @@
       "tint": "#c9d2b6",
       "x": -54.65,
       "y": -4.8,
-      "z": 16.82,
+      "z": 16.76,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -407,7 +407,7 @@
       "tint": "#e6d2d8",
       "x": -53.75,
       "y": -4.8,
-      "z": 16.82,
+      "z": 16.76,
       "yaw": 0,
       "clip": "sitTalk",
       "group": "mess",
@@ -420,7 +420,7 @@
       "tint": "#a9a9b4",
       "x": -52.8,
       "y": -4.8,
-      "z": 16.82,
+      "z": 16.76,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -432,7 +432,7 @@
       "tint": "#d8c8b0",
       "x": -54.5,
       "y": -4.8,
-      "z": 18.38,
+      "z": 18.44,
       "yaw": 180,
       "clip": "sitTalk",
       "group": "mess",
@@ -445,7 +445,7 @@
       "tint": "#b9c6d6",
       "x": -53.5,
       "y": -4.8,
-      "z": 18.38,
+      "z": 18.44,
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
@@ -457,7 +457,7 @@
       "tint": "#c9d2b6",
       "x": -52.7,
       "y": -4.8,
-      "z": 18.38,
+      "z": 18.44,
       "yaw": 180,
       "clip": "sit",
       "group": "mess",
@@ -470,7 +470,7 @@
       "tint": "#e6d2d8",
       "x": -54.6,
       "y": -4.8,
-      "z": 19.32,
+      "z": 19.26,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -483,7 +483,7 @@
       "tint": "#a9a9b4",
       "x": -52.9,
       "y": -4.8,
-      "z": 19.32,
+      "z": 19.26,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -496,7 +496,7 @@
       "tint": "#d9b993",
       "x": -54,
       "y": -4.8,
-      "z": 20.88,
+      "z": 20.94,
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
@@ -508,7 +508,7 @@
       "tint": "#9fb3a8",
       "x": -52.95,
       "y": -4.8,
-      "z": 20.88,
+      "z": 20.94,
       "yaw": 180,
       "clip": "sitTalk",
       "group": "mess",
@@ -520,7 +520,7 @@
       "tint": "#ffffff",
       "x": -54.8,
       "y": -4.8,
-      "z": 20.88,
+      "z": 20.94,
       "yaw": 180,
       "clip": "sit",
       "group": "mess",
@@ -533,7 +533,7 @@
       "tint": "#d8c8b0",
       "x": -58.5,
       "y": -4.8,
-      "z": 17.18,
+      "z": 17.24,
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
@@ -545,7 +545,7 @@
       "tint": "#b9c6d6",
       "x": -57.5,
       "y": -4.8,
-      "z": 17.18,
+      "z": 17.24,
       "yaw": 180,
       "clip": "sitTalk",
       "group": "mess",
@@ -558,7 +558,7 @@
       "tint": "#c9d2b6",
       "x": -56.6,
       "y": -4.8,
-      "z": 17.18,
+      "z": 17.24,
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
@@ -571,7 +571,7 @@
       "tint": "#9fb3a8",
       "x": -58,
       "y": -4.8,
-      "z": 15.62,
+      "z": 15.56,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -583,7 +583,7 @@
       "tint": "#ffffff",
       "x": -56.9,
       "y": -4.8,
-      "z": 15.62,
+      "z": 15.56,
       "yaw": 0,
       "clip": "sit",
       "group": "mess",
@@ -596,7 +596,7 @@
       "tint": "#d9b993",
       "x": -58.4,
       "y": -4.8,
-      "z": 18.12,
+      "z": 18.06,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -609,7 +609,7 @@
       "tint": "#b9c6d6",
       "x": -57.3,
       "y": -4.8,
-      "z": 18.12,
+      "z": 18.06,
       "yaw": 0,
       "clip": "eat",
       "group": "mess",
@@ -621,7 +621,7 @@
       "tint": "#ffffff",
       "x": -57.8,
       "y": -4.8,
-      "z": 19.68,
+      "z": 19.74,
       "yaw": 180,
       "clip": "sitTalk",
       "group": "mess",
@@ -634,7 +634,7 @@
       "tint": "#d8c8b0",
       "x": -56.75,
       "y": -4.8,
-      "z": 19.68,
+      "z": 19.74,
       "yaw": 180,
       "clip": "eat",
       "group": "mess",
@@ -814,9 +814,9 @@
       "cast": "tlum05",
       "scale": 0.99,
       "tint": "#d9b993",
-      "x": -36.3,
+      "x": -36.75,
       "y": -4.8,
-      "z": 22.4,
+      "z": 22.3,
       "yaw": 95,
       "clip": "crouch",
       "group": "fallen",
@@ -922,7 +922,7 @@
       "cast": "tlum11",
       "scale": 1.02,
       "tint": "#a9a9b4",
-      "x": -55.7,
+      "x": -55.3,
       "y": -4.8,
       "z": 50.4,
       "yaw": -90,
@@ -2324,7 +2324,7 @@
       "from": 0
     },
     {
-      "cast": "tlum05",
+      "cast": "tlum06",
       "scale": 1.03,
       "tint": "#c9d2b6",
       "x": -42.108,
@@ -2360,9 +2360,9 @@
       "from": 159
     },
     {
-      "cast": "tlum06",
+      "cast": "tlum01",
       "scale": 1.04,
-      "tint": "#d9b993",
+      "tint": "#d8c8b0",
       "x": -35.929,
       "y": -4.8,
       "z": 16.562,
@@ -2512,7 +2512,7 @@
           "at": 0.24,
           "clip": "bear",
           "team": [
-            { "cast": "tlum05", "scale": 1, "tint": "#c9d2b6", "dz": 1.12 },
+            { "cast": "tlum05", "scale": 1, "tint": "#ffffff", "dz": 1.12 },
             { "cast": "tlum08", "scale": 1.04, "tint": "#e6d2d8", "dz": -1.12 },
             {
               "cast": "tlum03",
@@ -2622,7 +2622,7 @@
           "clip": "jog",
           "team": [
             {
-              "cast": "tlum01",
+              "cast": "tlum07",
               "prop": "satchel",
               "scale": 1.03,
               "tint": "#e6d2d8"
@@ -2638,7 +2638,7 @@
               "cast": "tlum05",
               "prop": "satchel",
               "scale": 0.96,
-              "tint": "#ffffff"
+              "tint": "#a9a9b4"
             }
           ]
         },
@@ -2752,7 +2752,7 @@
               "cast": "tlum05",
               "prop": "rifle",
               "scale": 1.02,
-              "tint": "#b9c6d6"
+              "tint": "#9fb3a8"
             }
           ]
         }
@@ -2799,7 +2799,7 @@
               "cast": "tlum07",
               "prop": "crate",
               "scale": 0.95,
-              "tint": "#a9a9b4"
+              "tint": "#ffffff"
             }
           ]
         },
@@ -2835,10 +2835,10 @@
           "clip": "carry",
           "team": [
             {
-              "cast": "tlum07",
+              "cast": "tlum12",
               "prop": "sack",
               "scale": 0.96,
-              "tint": "#c9d2b6"
+              "tint": "#ffffff"
             }
           ]
         },
@@ -2898,7 +2898,7 @@
           "from": 0,
           "at": 0.02,
           "clip": "walk",
-          "team": [{ "cast": "tlum12", "scale": 0.97, "tint": "#c9d2b6" }]
+          "team": [{ "cast": "tlum13", "scale": 0.97, "tint": "#c9d2b6" }]
         },
         {
           "from": 165,
@@ -2917,13 +2917,13 @@
           "from": 0,
           "at": 0.36,
           "clip": "walk",
-          "team": [{ "cast": "tlum01", "scale": 1.05, "tint": "#c9d2b6" }]
+          "team": [{ "cast": "tlum10", "scale": 1.05, "tint": "#a9a9b4" }]
         },
         {
           "from": 104,
           "at": 0.5,
           "clip": "walk",
-          "team": [{ "cast": "tlum12", "scale": 0.98, "tint": "#d8c8b0" }]
+          "team": [{ "cast": "tlum04", "scale": 0.98, "tint": "#e6d2d8" }]
         },
         {
           "from": 237,
@@ -2934,7 +2934,7 @@
               "cast": "tlum13",
               "prop": "satchel",
               "scale": 1.02,
-              "tint": "#9fb3a8"
+              "tint": "#b9c6d6"
             }
           ]
         },
@@ -2959,7 +2959,7 @@
               "cast": "tlum13",
               "prop": "satchel",
               "scale": 1.03,
-              "tint": "#a9a9b4"
+              "tint": "#ffffff"
             }
           ]
         }
@@ -2992,7 +2992,7 @@
           "clip": "march",
           "team": [
             {
-              "cast": "tlum06",
+              "cast": "tlum01",
               "prop": "rifle",
               "scale": 0.96,
               "tint": "#d8c8b0"

@@ -2239,8 +2239,8 @@
       "visible": false
     },
     {
-      "size": { "x": 3.45, "y": 4, "z": 0.55 },
-      "position": { "x": -51.375, "y": 2, "z": 10.675 },
+      "size": { "x": 2.6, "y": 4, "z": 0.6 },
+      "position": { "x": -50.95, "y": 2, "z": 10.7 },
       "material": "metal",
       "visible": false
     },
@@ -2292,33 +2292,45 @@
       "visible": false
     },
     {
-      "size": { "x": 0.06, "y": 2.179, "z": 1.15 },
-      "position": { "x": -49.87, "y": -3.711, "z": 18.175 },
+      "size": { "x": 0.04, "y": 0.95, "z": 5.528 },
+      "position": { "x": -49.77, "y": -3.693, "z": 19.3 },
+      "rotation": { "x": 0.519, "y": 0, "z": 0 },
       "material": "kz_patch_plate"
     },
     {
-      "size": { "x": 0.06, "y": 1.521, "z": 1.15 },
-      "position": { "x": -49.87, "y": -4.039, "z": 19.325 },
+      "size": { "x": 0.04, "y": 2.179, "z": 1.15 },
+      "position": { "x": -49.81, "y": -3.711, "z": 18.175 },
       "material": "kz_patch_plate"
     },
     {
-      "size": { "x": 0.06, "y": 0.864, "z": 1.15 },
-      "position": { "x": -49.87, "y": -4.368, "z": 20.475 },
+      "size": { "x": 0.04, "y": 1.521, "z": 1.15 },
+      "position": { "x": -49.81, "y": -4.039, "z": 19.325 },
       "material": "kz_patch_plate"
     },
     {
-      "size": { "x": 0.06, "y": 2.179, "z": 1.15 },
-      "position": { "x": -44.53, "y": -3.711, "z": 18.175 },
+      "size": { "x": 0.04, "y": 0.864, "z": 1.15 },
+      "position": { "x": -49.81, "y": -4.368, "z": 20.475 },
       "material": "kz_patch_plate"
     },
     {
-      "size": { "x": 0.06, "y": 1.521, "z": 1.15 },
-      "position": { "x": -44.53, "y": -4.039, "z": 19.325 },
+      "size": { "x": 0.04, "y": 0.95, "z": 5.528 },
+      "position": { "x": -44.63, "y": -3.693, "z": 19.3 },
+      "rotation": { "x": 0.519, "y": 0, "z": 0 },
       "material": "kz_patch_plate"
     },
     {
-      "size": { "x": 0.06, "y": 0.864, "z": 1.15 },
-      "position": { "x": -44.53, "y": -4.368, "z": 20.475 },
+      "size": { "x": 0.04, "y": 2.179, "z": 1.15 },
+      "position": { "x": -44.59, "y": -3.711, "z": 18.175 },
+      "material": "kz_patch_plate"
+    },
+    {
+      "size": { "x": 0.04, "y": 1.521, "z": 1.15 },
+      "position": { "x": -44.59, "y": -4.039, "z": 19.325 },
+      "material": "kz_patch_plate"
+    },
+    {
+      "size": { "x": 0.04, "y": 0.864, "z": 1.15 },
+      "position": { "x": -44.59, "y": -4.368, "z": 20.475 },
       "material": "kz_patch_plate"
     },
     {
@@ -2821,6 +2833,12 @@
       "visible": false
     },
     {
+      "size": { "x": 2.04, "y": 0.5, "z": 0.844 },
+      "position": { "x": -39.9, "y": 0.25, "z": 8.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
       "size": { "x": 0.66, "y": 0.46, "z": 2.1 },
       "position": { "x": -49.67, "y": 0.23, "z": -3.78 },
       "material": "metal",
@@ -2950,8 +2968,8 @@
       "visible": false
     },
     {
-      "size": { "x": 2.196, "y": 1, "z": 1.378 },
-      "position": { "x": 20.2, "y": 0.5, "z": -10.251 },
+      "size": { "x": 2.096, "y": 0.6, "z": 1.277 },
+      "position": { "x": 20.2, "y": 0.3, "z": -10.251 },
       "material": "metal",
       "visible": false
     },
@@ -3216,8 +3234,26 @@
       "visible": false
     },
     {
+      "size": { "x": 0.747, "y": 0.665, "z": 0.514 },
+      "position": { "x": 0.75, "y": 0.332, "z": -11.527 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.52, "y": 1.101, "z": 0.454 },
+      "position": { "x": 9.532, "y": 0.55, "z": -10.234 },
+      "material": "metal",
+      "visible": false
+    },
+    {
       "size": { "x": 2.09, "y": 0.45, "z": 0.615 },
       "position": { "x": 13.3, "y": 0.225, "z": -10.034 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.467, "y": 1.056, "z": 0.337 },
+      "position": { "x": 4.941, "y": 0.528, "z": -10.18 },
       "material": "metal",
       "visible": false
     },
@@ -3560,8 +3596,20 @@
       "visible": false
     },
     {
-      "size": { "x": 1, "y": 2.05, "z": 4 },
-      "position": { "x": -12.5, "y": 1.375, "z": -18.4 },
+      "size": { "x": 0.38, "y": 2.05, "z": 4 },
+      "position": { "x": -12.81, "y": 1.375, "z": -18.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.7, "y": 0.75, "z": 0.8 },
+      "position": { "x": -12.1, "y": 0.725, "z": -19.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1, "y": 0.75, "z": 1.3 },
+      "position": { "x": -11.55, "y": 0.725, "z": -18.75 },
       "material": "metal",
       "visible": false
     },
@@ -3649,32 +3697,22 @@
     },
     {
       "size": { "x": 0.02, "y": 0.338, "z": 0.02 },
-      "position": { "x": 0.869, "y": 2.831, "z": -17 },
+      "position": { "x": 0.869, "y": 2.831, "z": -16.7 },
       "material": "rubber"
     },
     {
       "size": { "x": 0.02, "y": 0.338, "z": 0.02 },
-      "position": { "x": 1.331, "y": 2.831, "z": -17 },
+      "position": { "x": 1.331, "y": 2.831, "z": -16.7 },
       "material": "rubber"
     },
     {
       "size": { "x": 0.02, "y": 0.338, "z": 0.02 },
-      "position": { "x": 0.869, "y": 2.831, "z": -19 },
+      "position": { "x": 0.869, "y": 2.831, "z": -21.4 },
       "material": "rubber"
     },
     {
       "size": { "x": 0.02, "y": 0.338, "z": 0.02 },
-      "position": { "x": 1.331, "y": 2.831, "z": -19 },
-      "material": "rubber"
-    },
-    {
-      "size": { "x": 0.02, "y": 0.338, "z": 0.02 },
-      "position": { "x": 0.869, "y": 2.831, "z": -21 },
-      "material": "rubber"
-    },
-    {
-      "size": { "x": 0.02, "y": 0.338, "z": 0.02 },
-      "position": { "x": 1.331, "y": 2.831, "z": -21 },
+      "position": { "x": 1.331, "y": 2.831, "z": -21.4 },
       "material": "rubber"
     },
     {
@@ -3741,20 +3779,74 @@
       "visible": false
     },
     {
-      "size": { "x": 0.3, "y": 3.06, "z": 1.6 },
-      "position": { "x": 1.85, "y": 1.53, "z": 18.8 },
+      "size": { "x": 0.4, "y": 0.55, "z": 1.8 },
+      "position": { "x": 1.9, "y": 0.275, "z": 18.8 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1.8, "y": 3.06, "z": 2.6 },
-      "position": { "x": 2.9, "y": 1.53, "z": 18.8 },
+      "size": { "x": 1.6, "y": 0.55, "z": 2.6 },
+      "position": { "x": 2.9, "y": 0.275, "z": 18.8 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 0.5, "y": 3.06, "z": 2 },
-      "position": { "x": 4.05, "y": 1.53, "z": 18.8 },
+      "size": { "x": 0.2, "y": 0.55, "z": 2.2 },
+      "position": { "x": 3.8, "y": 0.275, "z": 18.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 0.55, "z": 1.8 },
+      "position": { "x": 4.1, "y": 0.275, "z": 18.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 0.55, "z": 1.6 },
+      "position": { "x": 2.2, "y": 0.825, "z": 18.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.2, "y": 0.55, "z": 0.7 },
+      "position": { "x": 3, "y": 0.825, "z": 18.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.2, "y": 0.55, "z": 0.9 },
+      "position": { "x": 3, "y": 0.825, "z": 19.65 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 0.55, "z": 1.8 },
+      "position": { "x": 3.8, "y": 0.825, "z": 18.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 1.5, "z": 1.5 },
+      "position": { "x": 2.2, "y": 1.85, "z": 18.75 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.2, "y": 1.5, "z": 0.6 },
+      "position": { "x": 3, "y": 1.85, "z": 18.1 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.2, "y": 1.5, "z": 0.9 },
+      "position": { "x": 3, "y": 1.85, "z": 19.65 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.5, "y": 1.5, "z": 1.6 },
+      "position": { "x": 3.85, "y": 1.85, "z": 18.9 },
       "material": "metal",
       "visible": false
     },
@@ -3783,8 +3875,38 @@
       "visible": false
     },
     {
-      "size": { "x": 2.36, "y": 1.885, "z": 1.002 },
-      "position": { "x": 7.2, "y": 0.942, "z": 21.469 },
+      "size": { "x": 0.6, "y": 0.55, "z": 0.9 },
+      "position": { "x": 6.3, "y": 0.275, "z": 21.45 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.55, "z": 0.2 },
+      "position": { "x": 6.7, "y": 0.275, "z": 21.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.1, "y": 0.55, "z": 0.7 },
+      "position": { "x": 7.35, "y": 0.275, "z": 21.55 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.5, "y": 0.55, "z": 0.8 },
+      "position": { "x": 8.15, "y": 0.275, "z": 21.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.4, "y": 0.55, "z": 1.1 },
+      "position": { "x": 7.2, "y": 0.825, "z": 21.45 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.1, "y": 0.785, "z": 0.7 },
+      "position": { "x": 7.15, "y": 1.492, "z": 21.65 },
       "material": "metal",
       "visible": false
     },
@@ -3837,14 +3959,74 @@
       "visible": false
     },
     {
-      "size": { "x": 2.609, "y": 0.06, "z": 3.4 },
-      "position": { "x": 10.646, "y": 0.03, "z": 15.85 },
+      "size": { "x": 1.4, "y": 0.55, "z": 0.3 },
+      "position": { "x": 10.05, "y": 0.275, "z": 14.3 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 0.8, "y": 2.48, "z": 3.3 },
-      "position": { "x": 11.6, "y": 1.36, "z": 15.85 },
+      "size": { "x": 0.5, "y": 0.55, "z": 0.3 },
+      "position": { "x": 10.5, "y": 0.275, "z": 14.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.4, "y": 0.55, "z": 0.7 },
+      "position": { "x": 10.05, "y": 0.275, "z": 17.2 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.2, "y": 0.55, "z": 3.4 },
+      "position": { "x": 11.35, "y": 0.275, "z": 15.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.9, "y": 0.55, "z": 0.2 },
+      "position": { "x": 9.8, "y": 0.825, "z": 14.25 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.9, "y": 0.55, "z": 0.1 },
+      "position": { "x": 9.8, "y": 0.825, "z": 14.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.9, "y": 0.55, "z": 0.3 },
+      "position": { "x": 9.8, "y": 0.825, "z": 17.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.7, "y": 0.55, "z": 3.4 },
+      "position": { "x": 11.1, "y": 0.825, "z": 15.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 1.5, "z": 0.3 },
+      "position": { "x": 9.65, "y": 1.85, "z": 14.3 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 1.5, "z": 0.3 },
+      "position": { "x": 9.65, "y": 1.85, "z": 17.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.5, "y": 1.5, "z": 3.2 },
+      "position": { "x": 10.7, "y": 1.85, "z": 15.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.5, "y": 1.5, "z": 3.4 },
+      "position": { "x": 11.7, "y": 1.85, "z": 15.85 },
       "material": "metal",
       "visible": false
     },
@@ -4109,6 +4291,12 @@
     {
       "size": { "x": 0.556, "y": 0.978, "z": 0.875 },
       "position": { "x": -27.562, "y": 0.489, "z": -15.348 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.904, "y": 3.2, "z": 0.765 },
+      "position": { "x": -27.578, "y": 1.6, "z": -17.25 },
       "material": "metal",
       "visible": false
     },
@@ -4920,8 +5108,62 @@
       "visible": false
     },
     {
-      "size": { "x": 2, "y": 0.45, "z": 0.839 },
-      "position": { "x": -5.8, "y": -0.125, "z": 5.181 },
+      "size": { "x": 2.2, "y": 0.548, "z": 0.2 },
+      "position": { "x": -5.8, "y": -0.076, "z": 4.78 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2, "y": 0.548, "z": 0.2 },
+      "position": { "x": -5.8, "y": -0.076, "z": 4.98 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.2, "y": 0.548, "z": 0.6 },
+      "position": { "x": -5.8, "y": -0.076, "z": 5.38 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.2, "y": 0.54, "z": 0.2 },
+      "position": { "x": -5.8, "y": 0.47, "z": 4.78 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 0.54, "z": 0.4 },
+      "position": { "x": -5.6, "y": 0.47, "z": 5.08 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.54, "z": 0.2 },
+      "position": { "x": -6.8, "y": 0.47, "z": 5.58 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2, "y": 0.54, "z": 0.4 },
+      "position": { "x": -5.7, "y": 0.47, "z": 5.48 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.2, "y": 1, "z": 0.2 },
+      "position": { "x": -5.8, "y": 1.25, "z": 4.78 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2, "y": 1, "z": 0.2 },
+      "position": { "x": -5.8, "y": 1.25, "z": 4.98 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.2, "y": 1, "z": 0.6 },
+      "position": { "x": -5.8, "y": 1.25, "z": 5.38 },
       "material": "metal",
       "visible": false
     },
@@ -5073,8 +5315,8 @@
       "material": "rubber"
     },
     {
-      "size": { "x": 18.4, "y": 10.2, "z": 0.6 },
-      "position": { "x": -47.2, "y": 0.3, "z": 63.5 },
+      "size": { "x": 18.4, "y": 8.8, "z": 0.45 },
+      "position": { "x": -47.2, "y": 1, "z": 63.575 },
       "material": "metal",
       "visible": false
     },
@@ -5195,6 +5437,18 @@
       "visible": false
     },
     {
+      "size": { "x": 2.018, "y": 1.675, "z": 0.596 },
+      "position": { "x": -36.611, "y": -3.962, "z": 12.6 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.018, "y": 1.675, "z": 0.596 },
+      "position": { "x": -41.811, "y": -3.962, "z": 12.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
       "size": { "x": 0.02, "y": 0.298, "z": 0.02 },
       "position": { "x": -40.452, "y": -0.749, "z": 11.8 },
       "material": "rubber"
@@ -5245,13 +5499,13 @@
       "visible": false
     },
     {
-      "size": { "x": 3.8, "y": 2.2, "z": 3.1 },
-      "position": { "x": -36.7, "y": -3.7, "z": 27 },
+      "size": { "x": 3.1, "y": 2.2, "z": 3.8 },
+      "position": { "x": -37.05, "y": -3.7, "z": 27 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 3.8, "y": 2.2, "z": 3.1 },
+      "size": { "x": 3.1, "y": 2.2, "z": 3.8 },
       "position": { "x": -42.6, "y": -3.7, "z": 27 },
       "material": "metal",
       "visible": false
@@ -5290,6 +5544,22 @@
     {
       "size": { "x": 0.915, "y": 1.94, "z": 2.08 },
       "position": { "x": -34.803, "y": -3.83, "z": 40.6 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.07, "y": 3.95, "z": 0.07 },
+      "position": { "x": -42.84, "y": -2.825, "z": 24.8 },
+      "material": "metal"
+    },
+    {
+      "size": { "x": 0.07, "y": 3.95, "z": 0.07 },
+      "position": { "x": -36.56, "y": -2.825, "z": 24.8 },
+      "material": "metal"
+    },
+    {
+      "size": { "x": 2.018, "y": 1.675, "z": 0.596 },
+      "position": { "x": -42.311, "y": -3.962, "z": 33.3 },
       "material": "metal",
       "visible": false
     },
@@ -5361,12 +5631,12 @@
     },
     {
       "size": { "x": 0.08, "y": 2.75, "z": 0.08 },
-      "position": { "x": -53.2, "y": -3.425, "z": 26.7 },
+      "position": { "x": -54.32, "y": -3.425, "z": 26.8 },
       "material": "metal"
     },
     {
       "size": { "x": 0.08, "y": 2.75, "z": 0.08 },
-      "position": { "x": -53.2, "y": -3.425, "z": 30.9 },
+      "position": { "x": -54.32, "y": -3.425, "z": 30.8 },
       "material": "metal"
     },
     {
@@ -5461,20 +5731,110 @@
       "material": "neon_amber"
     },
     {
-      "size": { "x": 5.4, "y": 2.159, "z": 0.2 },
-      "position": { "x": -47.2, "y": -3.321, "z": 58.9 },
+      "size": { "x": 0.2, "y": 0.541, "z": 0.2 },
+      "position": { "x": -49.4, "y": -4.13, "z": 55.8 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 5.2, "y": 2.159, "z": 3.4 },
-      "position": { "x": -47.2, "y": -3.321, "z": 57.1 },
+      "size": { "x": 0.2, "y": 0.541, "z": 2.8 },
+      "position": { "x": -49.4, "y": -4.13, "z": 57.3 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1.032, "y": 2.494, "z": 6.536 },
-      "position": { "x": -53.6, "y": -3.153, "z": 58.4 },
+      "size": { "x": 0.2, "y": 0.541, "z": 3 },
+      "position": { "x": -47.2, "y": -4.13, "z": 57.2 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.541, "z": 3 },
+      "position": { "x": -45, "y": -4.13, "z": 57.2 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 5.2, "y": 0.55, "z": 3.6 },
+      "position": { "x": -47.2, "y": -3.575, "z": 57.2 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.4, "y": 1.059, "z": 0.5 },
+      "position": { "x": -48.4, "y": -2.771, "z": 56.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.3, "y": 1.059, "z": 1.3 },
+      "position": { "x": -46.55, "y": -2.771, "z": 56.65 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 1.059, "z": 1.1 },
+      "position": { "x": -45.25, "y": -2.771, "z": 56.75 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 5.4, "y": 1.059, "z": 1.7 },
+      "position": { "x": -47.2, "y": -2.771, "z": 58.15 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.55, "z": 6.6 },
+      "position": { "x": -54.05, "y": -4.125, "z": 58.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.7, "y": 0.55, "z": 0.3 },
+      "position": { "x": -53.55, "y": -4.125, "z": 55.35 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.55, "z": 0.4 },
+      "position": { "x": -53.2, "y": -4.125, "z": 55.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.8, "y": 0.55, "z": 5.7 },
+      "position": { "x": -53.5, "y": -4.125, "z": 58.75 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.2, "y": 0.55, "z": 6.6 },
+      "position": { "x": -53.6, "y": -3.575, "z": 58.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 1.394, "z": 6.6 },
+      "position": { "x": -53.9, "y": -2.603, "z": 58.4 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.1, "y": 1.394, "z": 0.3 },
+      "position": { "x": -53.45, "y": -2.603, "z": 56.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 1.394, "z": 0.5 },
+      "position": { "x": -53.4, "y": -2.603, "z": 58.45 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 1.394, "z": 0.6 },
+      "position": { "x": -53.45, "y": -2.603, "z": 61.1 },
       "material": "metal",
       "visible": false
     },
@@ -5491,26 +5851,98 @@
       "visible": false
     },
     {
-      "size": { "x": 0.5, "y": 1.59, "z": 1.3 },
-      "position": { "x": -40.25, "y": -3.605, "z": 55.05 },
+      "size": { "x": 0.8, "y": 0.546, "z": 0.1 },
+      "position": { "x": -41, "y": -4.127, "z": 53.95 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1, "y": 1.59, "z": 2.4 },
-      "position": { "x": -41, "y": -3.605, "z": 55 },
+      "size": { "x": 0.1, "y": 0.546, "z": 0.1 },
+      "position": { "x": -41.35, "y": -4.127, "z": 56.05 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 0.5, "y": 1.59, "z": 1.3 },
-      "position": { "x": -40.25, "y": -3.605, "z": 57.95 },
+      "size": { "x": 0.6, "y": 0.546, "z": 0.6 },
+      "position": { "x": -40.9, "y": -4.127, "z": 55.8 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 1, "y": 1.59, "z": 2.4 },
-      "position": { "x": -41, "y": -3.605, "z": 57.9 },
+      "size": { "x": 0.4, "y": 0.546, "z": 1.3 },
+      "position": { "x": -40.4, "y": -4.127, "z": 55.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1, "y": 0.537, "z": 2.4 },
+      "position": { "x": -41, "y": -3.582, "z": 55 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.49, "z": 0.9 },
+      "position": { "x": -40.95, "y": -3.055, "z": 54.25 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.49, "z": 0.7 },
+      "position": { "x": -40.95, "y": -3.055, "z": 55.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.49, "z": 1.5 },
+      "position": { "x": -40.7, "y": -3.055, "z": 55.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.8, "y": 0.546, "z": 0.1 },
+      "position": { "x": -41, "y": -4.127, "z": 56.85 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.1, "y": 0.546, "z": 0.1 },
+      "position": { "x": -41.35, "y": -4.127, "z": 58.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 0.546, "z": 0.6 },
+      "position": { "x": -40.9, "y": -4.127, "z": 58.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 0.546, "z": 1.3 },
+      "position": { "x": -40.4, "y": -4.127, "z": 57.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1, "y": 0.537, "z": 2.4 },
+      "position": { "x": -41, "y": -3.582, "z": 57.9 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.49, "z": 0.9 },
+      "position": { "x": -40.95, "y": -3.055, "z": 57.15 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.49, "z": 0.7 },
+      "position": { "x": -40.95, "y": -3.055, "z": 58.75 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.49, "z": 1.5 },
+      "position": { "x": -40.7, "y": -3.055, "z": 57.95 },
       "material": "metal",
       "visible": false
     },
@@ -5692,20 +6124,74 @@
       "material": "rubber"
     },
     {
-      "size": { "x": 2, "y": 2.1, "z": 1.9 },
-      "position": { "x": -29.3, "y": -3.75, "z": 41.95 },
+      "size": { "x": 3.5, "y": 0.55, "z": 0.4 },
+      "position": { "x": -28.15, "y": -4.525, "z": 41.2 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 2, "y": 2.1, "z": 1.9 },
-      "position": { "x": -27.3, "y": -3.75, "z": 42.05 },
+      "size": { "x": 1.3, "y": 0.55, "z": 1.2 },
+      "position": { "x": -29.65, "y": -4.525, "z": 42 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 0.9, "y": 2.1, "z": 1.5 },
-      "position": { "x": -25.85, "y": -3.75, "z": 41.95 },
+      "size": { "x": 3.5, "y": 0.55, "z": 0.2 },
+      "position": { "x": -28.15, "y": -4.525, "z": 42.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.9, "y": 0.55, "z": 1.5 },
+      "position": { "x": -25.85, "y": -4.525, "z": 41.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.5, "y": 0.55, "z": 1.2 },
+      "position": { "x": -30.05, "y": -3.975, "z": 42 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.3, "y": 0.55, "z": 1.8 },
+      "position": { "x": -29.15, "y": -3.975, "z": 41.9 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.1, "y": 0.55, "z": 1.9 },
+      "position": { "x": -27.45, "y": -3.975, "z": 41.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.6, "y": 0.55, "z": 1.5 },
+      "position": { "x": -25.9, "y": -3.975, "z": 41.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 1, "z": 1.2 },
+      "position": { "x": -29.7, "y": -3.2, "z": 42 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.1, "y": 1, "z": 1.9 },
+      "position": { "x": -28.95, "y": -3.2, "z": 41.95 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.4, "y": 1, "z": 1.9 },
+      "position": { "x": -27.7, "y": -3.2, "z": 42.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.5, "y": 1, "z": 1.6 },
+      "position": { "x": -26.25, "y": -3.2, "z": 42 },
       "material": "metal",
       "visible": false
     },
@@ -5716,8 +6202,74 @@
       "visible": false
     },
     {
-      "size": { "x": 3.4, "y": 2.6, "z": 2.6 },
-      "position": { "x": -27.4, "y": -3.5, "z": 47.5 },
+      "size": { "x": 0.8, "y": 0.55, "z": 2.6 },
+      "position": { "x": -28.7, "y": -4.525, "z": 47.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 0.55, "z": 0.7 },
+      "position": { "x": -26.3, "y": -4.525, "z": 47.75 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.3, "y": 0.55, "z": 0.7 },
+      "position": { "x": -27.15, "y": -4.525, "z": 48.45 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.55, "z": 2.6 },
+      "position": { "x": -25.85, "y": -4.525, "z": 47.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.55, "z": 2.6 },
+      "position": { "x": -28.95, "y": -3.975, "z": 47.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.8, "y": 0.55, "z": 1.4 },
+      "position": { "x": -27.4, "y": -3.975, "z": 47.7 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.8, "y": 0.55, "z": 0.3 },
+      "position": { "x": -27.4, "y": -3.975, "z": 48.65 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.55, "z": 2.6 },
+      "position": { "x": -25.85, "y": -3.975, "z": 47.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.8, "y": 1.5, "z": 2.6 },
+      "position": { "x": -28.7, "y": -2.95, "z": 47.5 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 1.3, "y": 1.5, "z": 0.3 },
+      "position": { "x": -26.65, "y": -2.95, "z": 47.45 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2.3, "y": 1.5, "z": 0.9 },
+      "position": { "x": -27.15, "y": -2.95, "z": 48.35 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 1.5, "z": 2.6 },
+      "position": { "x": -25.85, "y": -2.95, "z": 47.5 },
       "material": "metal",
       "visible": false
     },
@@ -5735,7 +6287,7 @@
     },
     {
       "size": { "x": 1.2, "y": 1.099, "z": 1 },
-      "position": { "x": -23.5, "y": -4.25, "z": 40.2 },
+      "position": { "x": -23.02, "y": -4.25, "z": 39.52 },
       "material": "metal",
       "visible": false
     },
@@ -5805,14 +6357,74 @@
       "visible": false
     },
     {
-      "size": { "x": 0.4, "y": 2.236, "z": 0.7 },
-      "position": { "x": -24.3, "y": -3.682, "z": 60.85 },
+      "size": { "x": 1.4, "y": 0.55, "z": 1.4 },
+      "position": { "x": -27.1, "y": -4.525, "z": 61.1 },
       "material": "metal",
       "visible": false
     },
     {
-      "size": { "x": 3.4, "y": 2.236, "z": 1.4 },
-      "position": { "x": -26.2, "y": -3.682, "z": 61.1 },
+      "size": { "x": 1.4, "y": 0.55, "z": 0.8 },
+      "position": { "x": -25.5, "y": -4.525, "z": 60.9 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.7, "y": 0.55, "z": 0.8 },
+      "position": { "x": -24.45, "y": -4.525, "z": 60.8 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 0.55, "z": 0.3 },
+      "position": { "x": -24.75, "y": -4.525, "z": 61.65 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.55, "z": 1.4 },
+      "position": { "x": -27.8, "y": -3.975, "z": 61.1 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.55, "z": 1.4 },
+      "position": { "x": -27.6, "y": -3.975, "z": 61.1 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.2, "y": 0.55, "z": 1.4 },
+      "position": { "x": -27.4, "y": -3.975, "z": 61.1 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 3.2, "y": 0.55, "z": 1.4 },
+      "position": { "x": -25.7, "y": -3.975, "z": 61.1 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.7, "y": 1.136, "z": 0.5 },
+      "position": { "x": -27.35, "y": -3.132, "z": 61.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 2, "y": 1.136, "z": 0.5 },
+      "position": { "x": -26, "y": -3.132, "z": 61.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.4, "y": 1.136, "z": 0.7 },
+      "position": { "x": -24.8, "y": -3.132, "z": 61.05 },
+      "material": "metal",
+      "visible": false
+    },
+    {
+      "size": { "x": 0.3, "y": 1.136, "z": 0.4 },
+      "position": { "x": -24.45, "y": -3.132, "z": 60.8 },
       "material": "metal",
       "visible": false
     },
@@ -6041,6 +6653,21 @@
       "position": { "x": -41, "y": 0.439, "z": 10.4 },
       "material": "metal",
       "visible": false
+    },
+    {
+      "size": { "x": 0.08, "y": 3.02, "z": 0.08 },
+      "position": { "x": -54.18, "y": -2.89, "z": 52.96 },
+      "material": "metal"
+    },
+    {
+      "size": { "x": 0.08, "y": 3.02, "z": 0.08 },
+      "position": { "x": -52.22, "y": -2.89, "z": 52.96 },
+      "material": "metal"
+    },
+    {
+      "size": { "x": 2.04, "y": 0.08, "z": 0.08 },
+      "position": { "x": -53.2, "y": -1.42, "z": 52.96 },
+      "material": "metal"
     }
   ],
   "decor": [
@@ -7094,9 +7721,6 @@
     { "model": "kz_cable_tray", "position": { "x": -46.5, "y": 6.6, "z": -3 } },
     { "model": "kz_cable_tray", "position": { "x": -42.5, "y": 6.6, "z": -3 } },
     { "model": "kz_cable_tray", "position": { "x": -38.5, "y": 6.6, "z": -3 } },
-    { "model": "kz_cable_tray", "position": { "x": -46.5, "y": 6.6, "z": 0 } },
-    { "model": "kz_cable_tray", "position": { "x": -42.5, "y": 6.6, "z": 0 } },
-    { "model": "kz_cable_tray", "position": { "x": -38.5, "y": 6.6, "z": 0 } },
     { "model": "kz_cable_tray", "position": { "x": -46.5, "y": 6.6, "z": 3 } },
     { "model": "kz_cable_tray", "position": { "x": -42.5, "y": 6.6, "z": 3 } },
     { "model": "kz_cable_tray", "position": { "x": -38.5, "y": 6.6, "z": 3 } },
@@ -7253,7 +7877,7 @@
     },
     {
       "model": "kz_wall_fan",
-      "position": { "x": -14.3, "y": 2.6, "z": 13 },
+      "position": { "x": -14.3, "y": 3.1, "z": 13 },
       "yaw": 3.1416
     },
     { "model": "kz_wall_fan", "position": { "x": 25.8, "y": 7, "z": -13 } },
@@ -7321,7 +7945,7 @@
     },
     {
       "model": "kz_range_scores",
-      "position": { "x": 20.55, "y": 1.5, "z": -12.99 }
+      "position": { "x": 21.35, "y": 1.5, "z": -12.97 }
     },
     {
       "model": "kz_range_mat",
@@ -7501,11 +8125,7 @@
       "model": "kz_washbasins",
       "position": { "x": -0.4, "y": 0, "z": -12.65 }
     },
-    {
-      "model": "kz_basket",
-      "position": { "x": 0.75, "y": 0, "z": -11.55 },
-      "yaw": 0.3
-    },
+    { "model": "kz_basket", "position": { "x": 0.75, "y": 0, "z": -11.55 } },
     {
       "model": "kz_tube_white",
       "position": { "x": -0.4, "y": 1.98, "z": -12.72 },
@@ -7521,13 +8141,13 @@
       "position": { "x": 8.75, "y": 0, "z": -10.15 },
       "yaw": 0.1
     },
-    { "model": "kz_plant", "position": { "x": 6.35, "y": 0, "z": -9.75 } },
+    { "model": "kz_plant", "position": { "x": 9.5, "y": 0, "z": -10.2 } },
     {
       "model": "kz_bench",
       "position": { "x": 13.3, "y": 0, "z": -10.05 },
       "scale": 0.95
     },
-    { "model": "kz_bike", "position": { "x": 5.05, "y": 0, "z": -9.85 } },
+    { "model": "kz_bike", "position": { "x": 4.92, "y": 0, "z": -10.18 } },
     {
       "model": "kz_case_board",
       "position": { "x": -27.8, "y": 1, "z": -10.4 },
@@ -7968,17 +8588,12 @@
     },
     {
       "model": "kz_tube_amber",
-      "position": { "x": 1.1, "y": 2.15, "z": -17 },
+      "position": { "x": 1.1, "y": 2.15, "z": -16.7 },
       "scale": 0.55
     },
     {
       "model": "kz_tube_amber",
-      "position": { "x": 1.1, "y": 2.15, "z": -19 },
-      "scale": 0.55
-    },
-    {
-      "model": "kz_tube_amber",
-      "position": { "x": 1.1, "y": 2.15, "z": -21 },
+      "position": { "x": 1.1, "y": 2.15, "z": -21.4 },
       "scale": 0.55
     },
     {
@@ -8460,7 +9075,7 @@
     },
     {
       "model": "kz_ladder",
-      "position": { "x": -27.58, "y": 0, "z": -17.1 },
+      "position": { "x": -27.58, "y": 0, "z": -17.25 },
       "yaw": 1.5708
     },
     {
@@ -8752,8 +9367,8 @@
     },
     {
       "model": "kz_garland",
-      "position": { "x": 10.4, "y": 1.95, "z": -18.3 },
-      "scale": 0.85
+      "position": { "x": 10.4, "y": 2.32, "z": -18.3 },
+      "scale": 0.62
     },
     {
       "model": "kz_bunk_wall",
@@ -9142,11 +9757,11 @@
     },
     {
       "model": "kz_clothes_line",
-      "position": { "x": -36.6, "y": -3.7, "z": 12.6 }
+      "position": { "x": -36.6, "y": -4.8, "z": 12.6 }
     },
     {
       "model": "kz_clothes_line",
-      "position": { "x": -41.6, "y": -3.6, "z": 12.9 }
+      "position": { "x": -41.8, "y": -4.8, "z": 12.95 }
     },
     {
       "model": "kz_tube_violet",
@@ -9175,7 +9790,7 @@
     },
     {
       "model": "dol_tent_a",
-      "position": { "x": -36.7, "y": -4.8, "z": 27 },
+      "position": { "x": -37.05, "y": -4.8, "z": 27 },
       "yaw": -1.5708
     },
     {
@@ -9218,12 +9833,12 @@
     },
     {
       "model": "kz_garland",
-      "position": { "x": -39.7, "y": -1.9, "z": 24.8 },
+      "position": { "x": -39.7, "y": -2.3, "z": 24.8 },
       "scale": 0.9
     },
     {
       "model": "kz_clothes_line",
-      "position": { "x": -39.6, "y": -3.6, "z": 32.9 }
+      "position": { "x": -42.3, "y": -4.8, "z": 33.3 }
     },
     {
       "model": "kz_toy_chest",
@@ -9270,7 +9885,7 @@
     },
     {
       "model": "kz_departure_board",
-      "position": { "x": -53.2, "y": -2.1, "z": 28.8 },
+      "position": { "x": -54.28, "y": -2.1, "z": 28.8 },
       "yaw": 1.5708,
       "scale": 0.62
     },
@@ -9497,7 +10112,7 @@
     },
     {
       "model": "trm_pallet_wrapped_b",
-      "position": { "x": -23.5, "y": -4.8, "z": 40.2 }
+      "position": { "x": -23.02, "y": -4.8, "z": 39.52 }
     },
     {
       "model": "trm_pallet_wrapped_b",
@@ -9506,7 +10121,7 @@
     },
     {
       "model": "kz_garland",
-      "position": { "x": -29.4, "y": -2.5, "z": 45.4 },
+      "position": { "x": -29.4, "y": -2.22, "z": 45.4 },
       "scale": 0.7
     },
     {
@@ -9559,7 +10174,7 @@
     },
     {
       "model": "pr_drone",
-      "position": { "x": -28.2, "y": -3.88, "z": 56.4 },
+      "position": { "x": -28.2, "y": -3.6, "z": 56.4 },
       "yaw": 0.5
     },
     {
@@ -9595,7 +10210,7 @@
     },
     {
       "model": "kz_tube_blue",
-      "position": { "x": -30, "y": -2.1, "z": 52.4 },
+      "position": { "x": -30, "y": -2.1, "z": 53.6 },
       "scale": 1.15
     },
     {
@@ -9816,33 +10431,10 @@
       "after": "m20-cisza"
     },
     {
-      "model": "kz_loot_crates",
-      "position": { "x": -19.4, "y": 0, "z": -12.4 },
-      "yaw": 0.3,
-      "after": "m03-list-przewozowy"
-    },
-    {
-      "model": "kz_holo_table",
-      "position": { "x": 5, "y": 0, "z": 21.3 },
-      "yaw": 3.141592653589793,
-      "after": "m16-sala-monitorow"
-    },
-    {
-      "model": "kz_capacitor_bank",
-      "position": { "x": 5.4, "y": 0, "z": 20.4 },
-      "after": "m17-przerwa-w-dostawie"
-    },
-    {
       "model": "kz_lamplighter_lamp",
-      "position": { "x": 4.7, "y": 0, "z": 21.4 },
+      "position": { "x": 4.7, "y": 1.05, "z": 21.4 },
       "after": "m17-przerwa-w-dostawie",
       "until": "m20-cisza"
-    },
-    {
-      "model": "kz_mira_table",
-      "position": { "x": -48.1, "y": 0, "z": -4.8 },
-      "yaw": 1.5707963267948966,
-      "after": "m18-strojenie"
     },
     {
       "model": "kz_capacitor_cell",
@@ -10949,7 +11541,7 @@
     {
       "kind": "poster",
       "texture": "met_iskra_metro_jest_nasze",
-      "position": { "x": -19.6, "y": 3.4, "z": -12.965 },
+      "position": { "x": -18.7, "y": 3.4, "z": -12.965 },
       "size": { "w": 1.5, "h": 1.5 },
       "yaw": 0,
       "glow": 0.16
@@ -10957,7 +11549,7 @@
     {
       "kind": "poster",
       "texture": "poster_iskra_recruit",
-      "position": { "x": -14.1, "y": 2.1, "z": 12.965 },
+      "position": { "x": -12.9, "y": 2.1, "z": 12.965 },
       "size": { "w": 1.1, "h": 1.1 },
       "yaw": 3.1416,
       "glow": 0.16
@@ -11292,8 +11884,8 @@
     {
       "kind": "poster",
       "texture": "trm_iskra_label",
-      "position": { "x": -21.2, "y": 2.5, "z": -19.63 },
-      "size": { "w": 1.5, "h": 1 },
+      "position": { "x": -20.75, "y": 2.1, "z": -14.02 },
+      "size": { "w": 1.2, "h": 0.8 },
       "yaw": 3.1416
     },
     {
@@ -12610,7 +13202,7 @@
     {
       "kind": "poster",
       "texture": "dol_leaflet",
-      "position": { "x": -30.98, "y": 0.85, "z": 8.4 },
+      "position": { "x": -30.98, "y": 1.35, "z": 8.4 },
       "size": { "w": 0.54, "h": 0.72 },
       "yaw": 1.5708,
       "glow": 0.22
@@ -12618,7 +13210,7 @@
     {
       "kind": "poster",
       "texture": "dol_leaflet",
-      "position": { "x": -30.98, "y": -0.65, "z": 9.9 },
+      "position": { "x": -30.98, "y": -0.15, "z": 9.9 },
       "size": { "w": 0.54, "h": 0.72 },
       "yaw": 1.5708,
       "glow": 0.22
@@ -12626,7 +13218,7 @@
     {
       "kind": "poster",
       "texture": "dol_leaflet",
-      "position": { "x": -30.98, "y": -2.15, "z": 11.4 },
+      "position": { "x": -30.98, "y": -1.65, "z": 11.4 },
       "size": { "w": 0.54, "h": 0.72 },
       "yaw": 1.5708,
       "glow": 0.22
@@ -12712,7 +13304,7 @@
     },
     {
       "texture": "graffiti_iskra",
-      "position": { "x": -16.4, "y": 3.02, "z": -23.586 },
+      "position": { "x": -20.4, "y": 3.02, "z": -23.586 },
       "size": { "w": 1.05, "h": 1.15 },
       "yaw": 0,
       "surface": "wall"
@@ -14983,8 +15575,8 @@
     },
     {
       "text": "HUTY PRZEKREŚLONE",
-      "position": { "x": -23.8, "y": 3.39, "z": -12.68 },
-      "size": { "w": 4.7, "h": 0.32 },
+      "position": { "x": -23.8, "y": 3.22, "z": -12.58 },
+      "size": { "w": 3.6, "h": 0.32 },
       "yaw": 0,
       "color": "#fff1d6",
       "after": "m06-odlewnia",
@@ -15223,7 +15815,7 @@
     },
     {
       "text": "NA ANTENIE",
-      "position": { "x": -27.4, "y": -1.65, "z": 48.94 },
+      "position": { "x": -31.4, "y": -2.1, "z": 48.94 },
       "size": { "w": 2.2, "h": 0.4 },
       "yaw": 3.1416,
       "color": "#ffae1a",
@@ -15246,7 +15838,7 @@
       "yaw": 0,
       "color": "#3d7bff",
       "style": "paint",
-      "icon": "shirt"
+      "icon": "shield"
     },
     {
       "text": "WYJŚCIE NA AKCJE",
@@ -15551,7 +16143,7 @@
         {
           "after": "m06-odlewnia",
           "position": { "x": -21.4, "z": -11.6 },
-          "rotationDeg": 240
+          "rotationDeg": 20
         }
       ]
     },
@@ -17106,7 +17698,7 @@
       "kind": "radio",
       "label": "Włącz / wyłącz audycję",
       "focus": {
-        "position": { "x": 10.4, "y": 1, "z": 15.85 },
+        "position": { "x": 10.1, "y": 1, "z": 16.5 },
         "size": { "x": 0.6, "y": 0.45, "z": 0.85 }
       }
     },
@@ -18698,17 +19290,87 @@
       "material": "metal",
       "after": "m13-kamerton",
       "until": "m15-kamienna"
+    },
+    {
+      "size": { "x": 0.916, "y": 0.968, "z": 0.92 },
+      "position": { "x": -19.4, "y": 0.484, "z": -12.4 },
+      "model": "kz_loot_crates",
+      "material": "metal",
+      "after": "m03-list-przewozowy"
+    },
+    {
+      "size": { "x": 1.4, "y": 1.05, "z": 0.913 },
+      "position": { "x": 5, "y": 0.525, "z": 21.3 },
+      "model": "kz_holo_table",
+      "material": "metal",
+      "yaw": 3.1416,
+      "after": "m16-sala-monitorow"
+    },
+    {
+      "size": { "x": 1.308, "y": 1.009, "z": 0.599 },
+      "position": { "x": 5.4, "y": 0.504, "z": 20.4 },
+      "model": "kz_capacitor_bank",
+      "material": "metal",
+      "after": "m17-przerwa-w-dostawie"
+    },
+    {
+      "size": { "x": 1, "y": 0.963, "z": 1 },
+      "position": { "x": -48.1, "y": 0.481, "z": -4.8 },
+      "model": "kz_mira_table",
+      "material": "metal",
+      "yaw": 1.5708,
+      "after": "m18-strojenie"
     }
   ],
   "auditIgnore": [
     {
       "rule": "overlap",
-      "path": "decor[609]",
+      "path": "decor[605]",
       "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[609]",
+      "path": "decor[605]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[681]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[681]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[682]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[682]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[683]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[683]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[684]",
+      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[684]",
       "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
     },
     {
@@ -18753,43 +19415,43 @@
     },
     {
       "rule": "overlap",
-      "path": "decor[689]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[828]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[689]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[828]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "overlap",
-      "path": "decor[690]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[829]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[690]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[829]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "overlap",
-      "path": "decor[691]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[830]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[691]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[830]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "overlap",
-      "path": "decor[692]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[831]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[692]",
-      "reason": "Wnętrze wagonu Tea: model wagonu jest pusty w środku, a meble stoją w nim."
+      "path": "decor[831]",
+      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
     },
     {
       "rule": "overlap",
@@ -18823,97 +19485,57 @@
     },
     {
       "rule": "overlap",
-      "path": "decor[835]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[835]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "overlap",
-      "path": "decor[836]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[836]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "overlap",
-      "path": "decor[837]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[837]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "overlap",
-      "path": "decor[838]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[838]",
-      "reason": "Pamiątka z misji ma swoje miejsce na półkach kącika Kuriera (`kz_kurier_nook`)."
-    },
-    {
-      "rule": "overlap",
-      "path": "decor[853]",
+      "path": "decor[849]",
       "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[853]",
+      "path": "decor[849]",
       "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
       "rule": "overlap",
-      "path": "decor[854]",
+      "path": "decor[850]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[850]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[851]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[851]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "overlap",
+      "path": "decor[852]",
+      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
+    },
+    {
+      "rule": "modelInModel",
+      "path": "decor[852]",
       "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
     },
     {
       "rule": "modelInModel",
       "path": "decor[854]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
-    },
-    {
-      "rule": "overlap",
-      "path": "decor[855]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[855]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
-    },
-    {
-      "rule": "overlap",
-      "path": "decor[856]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[856]",
-      "reason": "Szyby i wnętrze wielkiej latarni to osobne części jednego przedmiotu, dokładane po misjach."
-    },
-    {
-      "rule": "modelInModel",
-      "path": "decor[858]",
       "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
     },
     {
       "rule": "modelInModel",
-      "path": "decor[859]",
+      "path": "decor[855]",
       "reason": "Łańcuch latarni jest zapięty na wiązce kabli pod sklepieniem."
     },
     {
       "rule": "outOfBounds",
-      "path": "decor[857]",
+      "path": "decor[853]",
       "reason": "Cała latarnia wisi na łańcuchu nad lustrem wody (po M20)."
     },
     {
@@ -18928,7 +19550,7 @@
     },
     {
       "rule": "modelInModel",
-      "path": "decor[327]",
+      "path": "decor[324]",
       "reason": "Plandeka jest rozpięta nad koksownikiem, ogień stoi pod nią."
     },
     {
@@ -18988,7 +19610,7 @@
     },
     {
       "rule": "stairsNoLanding",
-      "path": "blocks[405]",
+      "path": "blocks[407]",
       "reason": "Zejście do kanału kończy się pod lustrem wody; wyjście sprawdza test `hubScene`."
     },
     {

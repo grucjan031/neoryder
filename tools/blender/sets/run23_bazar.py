@@ -81,7 +81,7 @@ def run23_wall_jars(r):
                 continue
             h, q = rng.uniform(.26, .46), rng.uniform(.075, .1)
             glow = (None, GREEN, None, AMBER, None, VIOLET, None)[rng.randrange(7)]
-            form(r, "sloj", x, .17, [(y, q, q, 0), (y+h*.75, q, q, 0), (y+h*.86, q*.7, q*.7, 0), (y+h*.9, q*.7, q*.7, 0)], glow or (GLASS, CREAM, OLIVE, GOLD)[i % 4], 8)
+            form(r, "sloj", x, .17, [(y, q, q, 0), (y+h*.75, q, q, 0), (y+h*.86, q*.7, q*.7, 0), (y+h*.9, q*.7, q*.7, 0)], glow or (SAND, CREAM, OLIVE, GOLD)[i % 4], 8)
             drum(r, "korek", x, .17, y+h*.9, y+h, q*.75, WALNUT, 8)
 
 

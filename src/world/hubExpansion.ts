@@ -109,6 +109,11 @@ const expansionSchema = z
         remove: z
           .object({ blocks: z.array(vec3Schema), decor: z.array(vec3Schema) })
           .strict(),
+        /**
+         * Co odjeżdża razem z bramą na koniec skrzydła: id rekwizytu, punktu sprawy (`favors.spots`)
+         * albo sprawy ze śladem (`favors.traces`) → przesunięcie.
+         */
+        shift: z.record(z.string().min(1), vec3Schema),
         playerSpawn: vec3Schema,
         playerSpawnYawDeg: finite,
       })
@@ -203,6 +208,58 @@ function without<
   );
 }
 
+type Shift = z.infer<typeof expansionSchema>['open']['shift'];
+
+/** Rekwizyty i miejsca spraw przy dawnej bramie, przeniesione do nowej. */
+function moved(base: HubLayout, shift: Shift): Partial<HubLayout> {
+  const used = new Set<string>();
+  const by = <T extends { x: number; y: number; z: number }>(
+    id: string,
+    p: T,
+  ): T => {
+    const d = shift[id];
+    if (!d) return p;
+    used.add(id);
+    return { ...p, x: p.x + d.x, y: p.y + d.y, z: p.z + d.z };
+  };
+  const props = base.props?.map((prop) =>
+    shift[prop.id]
+      ? {
+          ...prop,
+          focus: {
+            ...prop.focus,
+            position: by(prop.id, prop.focus.position),
+          },
+        }
+      : prop,
+  );
+  const favors = base.favors && {
+    spots: base.favors.spots.map((spot) => ({
+      ...spot,
+      focus: { ...spot.focus, position: by(spot.id, spot.focus.position) },
+      ...(spot.item && {
+        item: { ...spot.item, position: by(spot.id, spot.item.position) },
+      }),
+    })),
+    traces: base.favors.traces.map((trace) => ({
+      ...trace,
+      position: by(trace.favor, trace.position),
+      ...(trace.focus && {
+        focus: {
+          ...trace.focus,
+          position: by(trace.favor, trace.focus.position),
+        },
+      }),
+    })),
+  };
+  for (const id of Object.keys(shift))
+    if (!used.has(id))
+      throw new Error(
+        `Rozbudowa kryjówki: brak rekwizytu ${id}. Uruchom tools/hub/kamienna/build.mjs.`,
+      );
+  return { ...(props && { props }), ...(favors && { favors }) };
+}
+
 /** Dokłada do układu bazowego sale kupione w stacji ROZBUDOWA. Wywoływać przed `applyHubCampaign`. */
 export function applyHubExpansion(
   base: HubLayout,
@@ -233,7 +290,8 @@ export function applyHubExpansion(
   };
   const result: ExpandedHubLayout = { ...base };
   if (bought > 0) {
-    const { remove, playerSpawn, playerSpawnYawDeg } = hubExpansion.open;
+    const { remove, shift, playerSpawn, playerSpawnYawDeg } = hubExpansion.open;
+    Object.assign(result, moved(base, shift));
     result.playerSpawn = playerSpawn;
     result.playerSpawnYawDeg = playerSpawnYawDeg;
     result.blocks = without(base.blocks, remove.blocks, 'bloku');
