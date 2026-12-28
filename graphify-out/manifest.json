@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1798440573.3166416,
-    "seen": 1798440793.6625607,
-    "ast_hash": "54fedb788c111daf2e976e2d23d12e04",
+    "mtime": 1798456343.61209,
+    "seen": 1798456577.8292253,
+    "ast_hash": "3f35ef42907beded828b838887bd1bb1",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -2010,9 +2010,9 @@
     "semantic_hash": ""
   },
   "src/render/frameProfiler.ts": {
-    "mtime": 1798440573.3681724,
-    "seen": 1798440793.8520842,
-    "ast_hash": "e1e7ad9ea6ce94086f8a1171f71aa244",
+    "mtime": 1798455766.5190465,
+    "seen": 1798456577.8317544,
+    "ast_hash": "0e8269892f9e07650d5b754f9a99bed5",
     "semantic_hash": ""
   },
   "src/render/fullscreen.ts": {
@@ -2082,9 +2082,9 @@
     "semantic_hash": ""
   },
   "src/render/outline.ts": {
-    "mtime": 1798440573.3701725,
-    "seen": 1798440793.8571265,
-    "ast_hash": "d02fbdf35535a4252302c5fa4ce21019",
+    "mtime": 1798456343.6110888,
+    "seen": 1798456577.8318036,
+    "ast_hash": "8ed31980a54bd9228085c279d7a48375",
     "semantic_hash": ""
   },
   "src/render/palette.ts": {
@@ -4020,9 +4020,9 @@
     "semantic_hash": ""
   },
   "tests/unit/quality.test.ts": {
-    "mtime": 1798315297.9164805,
-    "seen": 1798315702.4826581,
-    "ast_hash": "ee7d9500933e2e0f02fa5ed706d476d0",
+    "mtime": 1798456520.508235,
+    "seen": 1798456577.8328433,
+    "ast_hash": "b67e37d8c031c352f4310e0e64b033e0",
     "semantic_hash": ""
   },
   "tests/unit/qualityUi.test.ts": {
@@ -5016,9 +5016,9 @@
     "semantic_hash": ""
   },
   "docs/systems/render.md": {
-    "mtime": 1798440573.3126442,
-    "seen": 1798440794.1135945,
-    "ast_hash": "065c7c47a09f299b473d3a0ce072aa7e",
+    "mtime": 1798456394.7247126,
+    "seen": 1798456577.8343136,
+    "ast_hash": "f3c27394711bf4b54134c5b79c8d379f",
     "semantic_hash": ""
   },
   "docs/systems/roomScene.md": {
@@ -16482,9 +16482,9 @@
     "semantic_hash": ""
   },
   "src/render/city/waterSurface.ts": {
-    "mtime": 1798080833.2629802,
-    "seen": 1798082050.3989956,
-    "ast_hash": "7b8d7b8a3f0dff3142d50cf616cf0e57",
+    "mtime": 1798456016.593461,
+    "seen": 1798456577.8317206,
+    "ast_hash": "ac42de967fa6ea0ab8aa711e6cc145dc",
     "semantic_hash": ""
   },
   "src/render/lindView.ts": {
@@ -40692,9 +40692,9 @@
     "semantic_hash": ""
   },
   "src/render/city/mirror.ts": {
-    "mtime": 1798080833.2619803,
-    "seen": 1798082050.398254,
-    "ast_hash": "b18973f10d7b8493f2e8e49663fd32b8",
+    "mtime": 1798456016.593461,
+    "seen": 1798456577.8317065,
+    "ast_hash": "632e5d08a59544e0a1996194a727a944",
     "semantic_hash": ""
   },
   "src/render/city/spinner.ts": {
@@ -57413,148 +57413,340 @@
     "ast_hash": "30cb15791128d0b6801ea4c9fcbc2ebf",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/fp.ts": {
-    "mtime": 1798443386.1490011,
-    "seen": 1798445523.7144723,
-    "ast_hash": "d4ce5a0eb2fd5f9d747f97936c7b692a",
+  "artifacts/grafika/cost.mjs": {
+    "mtime": 1798456286.5980518,
+    "seen": 1798456577.8287132,
+    "ast_hash": "9d6d49a9e3e0aeef9729078df845a72c",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/hub.mjs": {
-    "mtime": 1798442188.7011797,
-    "seen": 1798445523.7144742,
-    "ast_hash": "bb584b25e51302d08ebabba2109b7d29",
+  "artifacts/grafika/p2.py": {
+    "mtime": 1798456016.5394614,
+    "seen": 1798456577.828716,
+    "ast_hash": "a2720ce20f994f857b7b1d884ff831d3",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/old.json": {
-    "mtime": 1798442188.6481788,
-    "seen": 1798445523.714475,
-    "ast_hash": "9a3b15d0ce855fad1b0c75ccaf77cd49",
+  "artifacts/grafika/p3.py": {
+    "mtime": 1798456343.5290885,
+    "seen": 1798456577.8287177,
+    "ast_hash": "c4fca90c22cea451bb17a886116d222b",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch.py": {
-    "mtime": 1798443312.5287766,
-    "seen": 1798445523.7144763,
-    "ast_hash": "459c6a7ae63dda360f2e0be053a795c5",
+  "artifacts/grafika/patch1.py": {
+    "mtime": 1798455766.4890473,
+    "seen": 1798456577.8287194,
+    "ast_hash": "63e17e521a86c68db998a2998be08748",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch2.py": {
-    "mtime": 1798443368.9152098,
-    "seen": 1798445523.7144773,
-    "ast_hash": "4d772cd83f4612ebf78b898e83b12dda",
+  "artifacts/grafika/places.json": {
+    "mtime": 1798455804.514588,
+    "seen": 1798456577.828721,
+    "ast_hash": "f1ad6518c7c0e2354df2d1b8382b9623",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch3.py": {
-    "mtime": 1798443375.5797606,
-    "seen": 1798445523.7144787,
-    "ast_hash": "1eb3fea82ac60c3c5c64dbae643a7a44",
+  "artifacts/grafika/sheet.py": {
+    "mtime": 1798455633.7635407,
+    "seen": 1798456577.8287225,
+    "ast_hash": "fe7f9008c3a78fcbc1de45ad1e05147a",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch4.py": {
-    "mtime": 1798443424.7186153,
-    "seen": 1798445523.7144804,
-    "ast_hash": "0c106bb2048b44307169797e968ba4cd",
+  "artifacts/grafika/shot.mjs": {
+    "mtime": 1798456054.525161,
+    "seen": 1798456577.8287237,
+    "ast_hash": "cc993e9800d424458ab32081a3cadf30",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch5.py": {
-    "mtime": 1798443451.4936676,
-    "seen": 1798445523.7144816,
-    "ast_hash": "ae2130779ba9ce23f3a1657137664051",
+  "src/render/keyShadows.ts": {
+    "mtime": 1798456447.7262971,
+    "seen": 1798456577.8317773,
+    "ast_hash": "14037d62cc4a643df5557655595c691e",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch6.py": {
-    "mtime": 1798443478.2503014,
-    "seen": 1798445523.7144828,
-    "ast_hash": "29e9368dc54b3395fe72ca0a74371de6",
+  "tests/unit/keyShadows.test.ts": {
+    "mtime": 1798456392.9542415,
+    "seen": 1798456577.8326886,
+    "ast_hash": "e28c3ac3250df4b88d981e458b961c26",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/patch7.py": {
-    "mtime": 1798444049.5604942,
-    "seen": 1798445523.7144837,
-    "ast_hash": "6542f058c7a9f80e0ae895d75f7984e1",
+  "artifacts/grafika/ark0.png": {
+    "mtime": 1798455634.187579,
+    "seen": 1798456577.8346133,
+    "ast_hash": "05b3ef5b68f777bb09b8a484913eea80",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/rep.mjs": {
-    "mtime": 1798442283.7236223,
-    "seen": 1798445523.7144847,
-    "ast_hash": "762ff8578abc86db7426d33f12d9c10f",
+  "artifacts/grafika/ark1.png": {
+    "mtime": 1798455634.5305996,
+    "seen": 1798456577.8346143,
+    "ast_hash": "871fccc4569c1f0d6f9e09e6d7a5a749",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/rep.ts": {
-    "mtime": 1798442283.708623,
-    "seen": 1798445523.7144856,
-    "ast_hash": "b5df4db31ea31272208f38dc07cb5191",
+  "artifacts/grafika/ark2.png": {
+    "mtime": 1798455634.7756004,
+    "seen": 1798456577.8346155,
+    "ast_hash": "425c37409d817cc01883a245bed0a905",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/seeds.mjs": {
-    "mtime": 1798442264.4911509,
-    "seen": 1798445523.714487,
-    "ast_hash": "9148123c9aafb0b0286cfc4e73be4b66",
+  "artifacts/grafika/dbg/run16.png": {
+    "mtime": 1798456000.5595572,
+    "seen": 1798456577.8346164,
+    "ast_hash": "451af85cfc6f30fc21cfefa2866d8da5",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/sim.ts": {
-    "mtime": 1798442293.7956884,
-    "seen": 1798445523.7144878,
-    "ast_hash": "02f610eb40e728db9dfeb596fead8b78",
+  "artifacts/grafika/przed/alleyMarket.png": {
+    "mtime": 1798455572.2276886,
+    "seen": 1798456577.8346174,
+    "ast_hash": "986c9aa85ccdd4f0d4381c2496f29d07",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/src.mjs": {
-    "mtime": 1798442217.3554983,
-    "seen": 1798445523.714489,
-    "ast_hash": "fa47998f2822b047408df7418d2b443b",
+  "artifacts/grafika/przed/arenaContainerPort.png": {
+    "mtime": 1798455609.3931513,
+    "seen": 1798456577.8346186,
+    "ast_hash": "979f1b84c582da4385d78fbcbdeee83a",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/src.ts": {
-    "mtime": 1798443386.176004,
-    "seen": 1798445523.7144902,
-    "ast_hash": "7fe33ed4e76dca8c290f2267a5616116",
+  "artifacts/grafika/przed/boss5.png": {
+    "mtime": 1798455613.8574772,
+    "seen": 1798456577.8346198,
+    "ast_hash": "731a05b10f32753fe2c41805471c1440",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/var.mjs": {
-    "mtime": 1798442293.8146894,
-    "seen": 1798445523.714491,
-    "ast_hash": "ef837ab48af2bf7d301cb9484bb6c6d5",
+  "artifacts/grafika/przed/enemies.png": {
+    "mtime": 1798455625.4220645,
+    "seen": 1798456577.8346205,
+    "ast_hash": "d7baeaf415757dcd5be9b47b157ce7a3",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/doc.md": {
-    "mtime": 1798442257.538205,
-    "seen": 1798445523.719317,
-    "ast_hash": "6dea7c4a0f319407d995e9a6d6f7192d",
+  "artifacts/grafika/przed/hub.png": {
+    "mtime": 1798455614.9189038,
+    "seen": 1798456577.8346212,
+    "ast_hash": "aabe55ec624ea935e50b0a7b9c28a669",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/e2e.txt": {
-    "mtime": 1798445180.6990256,
-    "seen": 1798445523.719318,
-    "ast_hash": "fc7c49e67ae69e0b07379c05597a3a18",
+  "artifacts/grafika/przed/mission.png": {
+    "mtime": 1798455626.1889334,
+    "seen": 1798456577.8346221,
+    "ast_hash": "e184c5c55702a3de0951f15cac01dec6",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/e2e2.txt": {
-    "mtime": 1798445426.642632,
-    "seen": 1798445523.7193189,
-    "ast_hash": "749086034f79375dd8403663624ba9ec",
+  "artifacts/grafika/przed/run1.png": {
+    "mtime": 1798455572.925881,
+    "seen": 1798456577.8346229,
+    "ast_hash": "c940f090509f84c2c447fce7c9c49947",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/t.txt": {
-    "mtime": 1798443404.6281774,
-    "seen": 1798445523.7193198,
-    "ast_hash": "c919940239c4ae6ec444840dc2ea4416",
+  "artifacts/grafika/przed/run16.png": {
+    "mtime": 1798455590.8687682,
+    "seen": 1798456577.8346238,
+    "ast_hash": "9453494e270bcdfefddc15dc7844b4a6",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/tsc.txt": {
-    "mtime": 1798443517.432825,
-    "seen": 1798445523.7193205,
-    "ast_hash": "087ee4a9981cb2c23986e55850749201",
+  "artifacts/grafika/przed/run22.png": {
+    "mtime": 1798455594.4329245,
+    "seen": 1798456577.834625,
+    "ast_hash": "782e0af6671c0ed286c41beb508743f7",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/v1.txt": {
-    "mtime": 1798444029.7075386,
-    "seen": 1798445523.7193213,
-    "ast_hash": "d78b6777fdda4fb71daa4af30bf75789",
+  "artifacts/grafika/przed/run29.png": {
+    "mtime": 1798455594.422923,
+    "seen": 1798456577.8346257,
+    "ast_hash": "39ce81873d5da86fcbc618aec50966b7",
     "semantic_hash": ""
   },
-  "artifacts/robocze_eko/v2.txt": {
-    "mtime": 1798443848.2826498,
-    "seen": 1798445523.7193222,
-    "ast_hash": "8d1c8af5409e35731dfea824a3e91a9f",
+  "artifacts/grafika/przed/run7.png": {
+    "mtime": 1798455573.3517585,
+    "seen": 1798456577.8346267,
+    "ast_hash": "423c380687ef743a88f5d9f2734c8ffd",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/alleyMarket.png": {
+    "mtime": 1798455834.6812441,
+    "seen": 1798456577.834628,
+    "ast_hash": "9b191f9ad7099a8566e84ccde24b23b4",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/arenaContainerPort.png": {
+    "mtime": 1798455873.4389925,
+    "seen": 1798456577.8346288,
+    "ast_hash": "861be7802c81e5e569a9e23a081f7842",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/boss5.png": {
+    "mtime": 1798455878.0863824,
+    "seen": 1798456577.8346293,
+    "ast_hash": "26c182872919a885783005307ebadd56",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/enemies.png": {
+    "mtime": 1798455889.6671715,
+    "seen": 1798456577.8346305,
+    "ast_hash": "d263501ebdba9c8984a4491c1f9fce83",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/hub.png": {
+    "mtime": 1798455879.140825,
+    "seen": 1798456577.8346312,
+    "ast_hash": "5df68b70825514c6a94ff9381f289f08",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/mission.png": {
+    "mtime": 1798455890.513243,
+    "seen": 1798456577.8346317,
+    "ast_hash": "528251fa28fe93cf599878d5983aea72",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/run1.png": {
+    "mtime": 1798455836.2208617,
+    "seen": 1798456577.8346324,
+    "ast_hash": "2e69729453255e681914bdd8795fb9d9",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/run16.png": {
+    "mtime": 1798455854.2849617,
+    "seen": 1798456577.834633,
+    "ast_hash": "d733dd4a9ef4eb5543db5a19e4aa6d1f",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/run22.png": {
+    "mtime": 1798455858.0241268,
+    "seen": 1798456577.8346345,
+    "ast_hash": "9a6fb63ad597a5dc12f13a8e0fcc4d28",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/run29.png": {
+    "mtime": 1798455858.0251267,
+    "seen": 1798456577.8346357,
+    "ast_hash": "efb72f62c720f0c241a3e4e35e39a0c0",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1/run7.png": {
+    "mtime": 1798455836.8864384,
+    "seen": 1798456577.8346364,
+    "ast_hash": "64c1d25db6f46db2fe7e2c7c12806fff",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1_0.png": {
+    "mtime": 1798455892.2604642,
+    "seen": 1798456577.8346374,
+    "ast_hash": "e64661ac1ea3b3c03c74c15e092aa856",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1_1.png": {
+    "mtime": 1798455892.575472,
+    "seen": 1798456577.8346384,
+    "ast_hash": "5c0a90bcf2857d0584ab3dc3fbbbec85",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v1_2.png": {
+    "mtime": 1798455892.8225772,
+    "seen": 1798456577.834639,
+    "ast_hash": "c582275319ff94d957a53ceeca95424a",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/alleyMarket.png": {
+    "mtime": 1798456078.512978,
+    "seen": 1798456577.8346398,
+    "ast_hash": "5cd6c35f6208d4341180470ec2d61b59",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/arenaContainerPort.png": {
+    "mtime": 1798456116.1107626,
+    "seen": 1798456577.8346407,
+    "ast_hash": "d7bf6b6443d881b0bbe56d4c115add66",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/boss5.png": {
+    "mtime": 1798456120.2243154,
+    "seen": 1798456577.8346415,
+    "ast_hash": "15fd5b8ee3f102ee8c14fa9d97c340a3",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/enemies.png": {
+    "mtime": 1798456131.7543314,
+    "seen": 1798456577.8346422,
+    "ast_hash": "cd81f362bfddb107a4933cd029c3daf9",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/hub.png": {
+    "mtime": 1798456122.5739,
+    "seen": 1798456577.834643,
+    "ast_hash": "07c071816ca571d65d1f8213be2e6f55",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/mission.png": {
+    "mtime": 1798456133.004523,
+    "seen": 1798456577.8346436,
+    "ast_hash": "53d17dfa2696bbea2ec250bf179ea4e7",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/run1.png": {
+    "mtime": 1798456079.9822135,
+    "seen": 1798456577.8346446,
+    "ast_hash": "c99ea2c90a47139c2947ca9103c86df6",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/run16.png": {
+    "mtime": 1798456097.3959374,
+    "seen": 1798456577.8346455,
+    "ast_hash": "205c91b8a5bc288408de65e271b78bca",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/run22.png": {
+    "mtime": 1798456101.0728877,
+    "seen": 1798456577.8346465,
+    "ast_hash": "8100c84289910a118ed4cd4243990b91",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/run29.png": {
+    "mtime": 1798456101.0738869,
+    "seen": 1798456577.8346472,
+    "ast_hash": "91052d74b85cf9ab653a189add0bc3d0",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2/run7.png": {
+    "mtime": 1798456079.1963568,
+    "seen": 1798456577.8346484,
+    "ast_hash": "b25856b111f14c0e85744f99abef56de",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2_0.png": {
+    "mtime": 1798456134.7253854,
+    "seen": 1798456577.834649,
+    "ast_hash": "d9908594f08d3303e93bea6d44fbe148",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2_1.png": {
+    "mtime": 1798456135.0394046,
+    "seen": 1798456577.8346496,
+    "ast_hash": "c789b5403a01450026a6a03552b0ff8d",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v2_2.png": {
+    "mtime": 1798456135.298403,
+    "seen": 1798456577.8346505,
+    "ast_hash": "d2b8f661002716da3e51c9df8c86128c",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v3/arenaContainerPort.png": {
+    "mtime": 1798456510.108147,
+    "seen": 1798456577.8346515,
+    "ast_hash": "6141196cfc436c089f56589ee2501950",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v3/run16.png": {
+    "mtime": 1798456509.5076945,
+    "seen": 1798456577.8346522,
+    "ast_hash": "1c1ef7bd816e516d39f4ab3584cae73a",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v3/run29.png": {
+    "mtime": 1798456510.110149,
+    "seen": 1798456577.8346527,
+    "ast_hash": "cf5e9c02e25be34cf5d681026fbbd26e",
+    "semantic_hash": ""
+  },
+  "artifacts/grafika/v3_0.png": {
+    "mtime": 1798456514.7909374,
+    "seen": 1798456577.8346536,
+    "ast_hash": "4f1ff2e9d2a12068410d1ad5374c413a",
     "semantic_hash": ""
   },
   "package-lock.json": {
