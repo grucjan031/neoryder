@@ -235,6 +235,6 @@ Zdrowie bossów rośnie szybciej niż zdrowie zwykłych wrogów, bo gracz przyno
 
 Strojenie tabeli to zadanie 11 (symulacja balansu meta). Uwaga: `docs/balance.md` jest generowany przez `npm run balance` i sprawdzany testem, dlatego tabela leży tutaj.
 
-## Z2 — rezerwacja cech
+## Rezerwacja cech elit
 
 `planTraits` używa osobnego `fork('traits:<nodeId>')` i nie pobiera liczb ze strumienia pokoju. W sektorze z `eliteTraits` rezerwacja zastępuje zwykły koszt gwarancji albo wybiera czempiona. Przed rozdziałem budżetu odejmujemy `threatCost × iloczyn costMult`. Rezerwacja wlicza się do limitu fali i limitu rodzaju. Osobna grupa z `traits` zachowuje jedną sztukę także po skalowaniu trudności i drużyny. Pula bazowa nadal zużywa swój strumień w dotychczasowej kolejności. Misja usuwa konfigurację z kopii sektora. Szczegóły w [opisie cech](eliteTraits.md).

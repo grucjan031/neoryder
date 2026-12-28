@@ -67,7 +67,7 @@ const run: RunSave = {
   run: createSampleRunState('test-seed'),
 };
 let databaseId = 0;
-it('Z2: zapis v14 bez cech zachowuje stan i odtwarza historię komunikatów', async () => {
+it('zapis v14 bez cech zachowuje stan i odtwarza historię komunikatów', async () => {
   const store = createMemorySaveStore();
   const legacy = structuredClone(run);
   const node = legacy.run.map.layers.flat().find((n) => n.type === 'elite')!;

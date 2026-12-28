@@ -230,14 +230,11 @@ it('reset kasuje także wybuch po śmierci', () => {
   expect(manager.traits.query()).toEqual([]);
   expect(damage.health(player)?.current).toBe(100);
 });
-it('koszt kroku przy 24 wrogach', () => {
+it('dowódca chroni wszystkich pozostałych przy 24 wrogach', () => {
   const { manager, all, step } = setup('commander', 'selfRepair');
   while (all.length < 24)
     all.push(manager.spawn('assaulter', { x: all.length % 8, y: 0, z: 1 }));
   for (let i = 0; i < 1000; i++) step(1 / 60);
-  const start = performance.now();
-  for (let i = 0; i < 10000; i++) step(1 / 60);
-  console.log('µs/krok', (performance.now() - start) / 10);
   expect(manager.traits.active[0]!.links).toHaveLength(23);
 });
 

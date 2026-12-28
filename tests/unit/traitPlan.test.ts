@@ -18,13 +18,10 @@ for (const sector of [bulwarSector, kuroganeSector])
       () => {
         const counts: Record<string, number> = {};
         let champions = 0,
-          before = 0,
-          after = 0,
-          ordinary = 0,
-          n = 0;
+          withTraits = 0,
+          withoutTraits = 0;
         const config = sector.threat!;
         const baseline = { ...sector, eliteTraits: undefined };
-        let initial = 0;
         for (let layer = 1; layer <= sector.layers; layer++)
           for (let level = 0; level <= 10; level++) {
             const node = {
@@ -44,12 +41,11 @@ for (const sector of [bulwarSector, kuroganeSector])
               for (const wave of planWaves(room, baseline, node, rng, level)
                 .waves)
                 for (const group of wave.groups)
-                  initial += group.count * enemyThreatCost(group.enemy);
+                  withoutTraits += group.count * enemyThreatCost(group.enemy);
               const decision = planTraits(sector, node, seed, level);
               if (!seed)
                 expect(plan).toEqual(planWaves(room, sector, node, rng, level));
               let cost = 0,
-                regular = 0,
                 found = 0;
               for (const [i, w] of plan.waves.entries())
                 for (const g of w.groups) {
@@ -88,17 +84,14 @@ for (const sector of [bulwarSector, kuroganeSector])
                       counts[id] = (counts[id] ?? 0) + 1;
                       price *= trait(id).costMult;
                     }
-                  } else regular += price;
+                  }
                   cost += price;
                 }
               if (found !== Number(!!decision) || cost > budget + 1e-8)
                 throw Error(
                   JSON.stringify({ seed, layer, level, cost, budget, found }),
                 );
-              before += budget;
-              after += cost;
-              ordinary += regular;
-              n++;
+              withTraits += cost;
             }
           }
         if (type === 'combat')
@@ -107,19 +100,8 @@ for (const sector of [bulwarSector, kuroganeSector])
             1,
           );
         for (const id of traits.keys()) expect(counts[id]).toBeGreaterThan(0);
-        console.log(
-          JSON.stringify({
-            sector: sector.id,
-            type,
-            n,
-            champions,
-            counts,
-            initial: initial / n,
-            before: before / n,
-            after: after / n,
-            ordinary: ordinary / n,
-          }),
-        );
+        // Cechy są płacone z budżetu pokoju, więc nie zmieniają łącznego zagrożenia.
+        expect(Math.abs(withTraits / withoutTraits - 1)).toBeLessThan(0.005);
       },
       180000,
     );

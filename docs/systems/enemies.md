@@ -1435,6 +1435,6 @@ Pozostałe nowe wzorce (stan `swing`, snapshot `duel`):
   Wspólne z Kane'em: `combo` (4 cięcia), `dash`, `blink`, `deflect`, `evade`, `lines`,
   `deathStyle: 'vanish'` (połowa rozpada się w `twin.echoVanishS`).
 
-## Z2 — cechy widoczne nad głową
+## Cechy elit nad głową
 
 `EnemyManager.traits` przechowuje stan [cech elit](eliteTraits.md), także odliczanie po śmierci. Krok korzysta z czasu symulacji. `despawnAll` usuwa efekty i ochronę Dowódcy. Osłona fazowa używa `SupportHub` z właścicielem jako celem, a jej pęknięcie nakłada status stunned. Przetaktowanie korzysta z moveSpeed i attackSpeed. Dowódca nakłada damageTaken na sojuszników. Pasek rysuje podwójny romb i jeden wiersz znaków z nazwami, minimapa stosuje symbol elity. Obrys i grubość linii reguluje `tuning.enemies.traits`.
