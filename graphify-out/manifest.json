@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "src/core/metaTypes.ts": {
-    "mtime": 1798464289.6301436,
-    "seen": 1798464907.8971236,
-    "ast_hash": "a66650b2134429fc4de0c7387eee20cc",
+    "mtime": 1798493596.248423,
+    "seen": 1798493783.6488016,
+    "ast_hash": "e25488097f683f60669b1d011cbc669c",
     "semantic_hash": ""
   },
   "src/core/resource.ts": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "src/core/runTypes.ts": {
-    "mtime": 1798464289.511616,
-    "seen": 1798464907.8971334,
-    "ast_hash": "e67ef6ef0dc089c446979111b25c5fd2",
+    "mtime": 1798493596.2494233,
+    "seen": 1798493783.6488085,
+    "ast_hash": "1020ce468d392bf4cc90b0c2a0177b7a",
     "semantic_hash": ""
   },
   "src/core/save.ts": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1798485626.5548298,
-    "seen": 1798485691.5975902,
-    "ast_hash": "e99655f7b1ad69e138980d4192a02787",
+    "mtime": 1798493596.2514236,
+    "seen": 1798493783.6488137,
+    "ast_hash": "5c8f36121972b6baa5da90c624efae81",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "src/progression/meta.ts": {
-    "mtime": 1798464345.219288,
-    "seen": 1798464907.8993416,
-    "ast_hash": "cc09c1be5b53ebd84edba05d90c19439",
+    "mtime": 1798493596.2494233,
+    "seen": 1798493783.6507833,
+    "ast_hash": "562ac6c373a1413f61ed93bc7f119acc",
     "semantic_hash": ""
   },
   "src/progression/metaSave.ts": {
@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "src/progression/metaStateSchema.ts": {
-    "mtime": 1798464289.6301436,
-    "seen": 1798464907.8993444,
-    "ast_hash": "18ec960d15d78f55a073545ecc53afb9",
+    "mtime": 1798493596.248423,
+    "seen": 1798493783.6507862,
+    "ast_hash": "aae452290f690daa7e8fada1a91ffbd4",
     "semantic_hash": ""
   },
   "src/progression/moduleSchema.ts": {
@@ -2352,9 +2352,9 @@
     "semantic_hash": ""
   },
   "src/scenes/run.ts": {
-    "mtime": 1798464345.2212882,
-    "seen": 1798464907.9005544,
-    "ast_hash": "227961fc4f878fa92174a56fcf7698f4",
+    "mtime": 1798493671.3374236,
+    "seen": 1798493783.6514854,
+    "ast_hash": "0011e07a7eceafd99bea4f48f10dff60",
     "semantic_hash": ""
   },
   "src/scenes/sandbox.ts": {
@@ -2514,9 +2514,9 @@
     "semantic_hash": ""
   },
   "src/ui/hub/missionsPanel.ts": {
-    "mtime": 1798443375.6267602,
-    "seen": 1798445523.7172475,
-    "ast_hash": "6b73630a71496293442bd5cd9c905198",
+    "mtime": 1798493596.253425,
+    "seen": 1798493783.651569,
+    "ast_hash": "09d969197b943d0aee0811e202534389",
     "semantic_hash": ""
   },
   "src/ui/hub/talentState.ts": {
@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "src/world/run.ts": {
-    "mtime": 1798464289.5106192,
-    "seen": 1798464907.9008512,
-    "ast_hash": "0e3e08733bd302a7ff4d05030a826e64",
+    "mtime": 1798493596.2504225,
+    "seen": 1798493783.651781,
+    "ast_hash": "b8b5bff6f0819691486b56dc97288751",
     "semantic_hash": ""
   },
   "src/world/sectorMap.ts": {
@@ -3930,9 +3930,9 @@
     "semantic_hash": ""
   },
   "tests/unit/missionsPanel.test.ts": {
-    "mtime": 1798443375.6347597,
-    "seen": 1798445523.7180247,
-    "ast_hash": "d5514d1eca054263be4fd9de29969b9d",
+    "mtime": 1798493662.5037858,
+    "seen": 1798493783.6523786,
+    "ast_hash": "c3ed4ea0f2ed7eb8d6898edb752c3e02",
     "semantic_hash": ""
   },
   "tests/unit/modules.test.ts": {
@@ -4170,9 +4170,9 @@
     "semantic_hash": ""
   },
   "tests/unit/runScene.test.ts": {
-    "mtime": 1798280719.3947158,
-    "seen": 1798281164.5509136,
-    "ast_hash": "5de53313c89dd6d9be8ab57c474ae751",
+    "mtime": 1798493671.464205,
+    "seen": 1798493783.6526291,
+    "ast_hash": "45cb5c59b118c04c95a317b11958b437",
     "semantic_hash": ""
   },
   "tests/unit/runScreens.test.ts": {
@@ -4542,9 +4542,9 @@
     "semantic_hash": ""
   },
   "docs/api.md": {
-    "mtime": 1798485626.5518286,
-    "seen": 1798485691.6061707,
-    "ast_hash": "4a92c698cb1dd35a6f6f6db7ffe52f8d",
+    "mtime": 1798493662.5077841,
+    "seen": 1798493783.6542273,
+    "ast_hash": "bed89c17aca5033ebd622c1e9d22271f",
     "semantic_hash": ""
   },
   "docs/assets.md": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "docs/systems/rooms.md": {
-    "mtime": 1798303268.3133645,
-    "seen": 1798303737.5770822,
-    "ast_hash": "11778957aeb6a3641676ea3ae476531b",
+    "mtime": 1798493662.5057836,
+    "seen": 1798493783.6544628,
+    "ast_hash": "5c1d3ccc18b89991234dd165b2325155",
     "semantic_hash": ""
   },
   "docs/systems/run.md": {
@@ -5040,9 +5040,9 @@
     "semantic_hash": ""
   },
   "docs/systems/runScene.md": {
-    "mtime": 1795365707.1878502,
-    "seen": 1795990375.4704547,
-    "ast_hash": "c9566fb512b694ce819d7866af58637f",
+    "mtime": 1798493662.5067852,
+    "seen": 1798493783.6544645,
+    "ast_hash": "cd19cbf5fdce8f8a3d595b4b1873bbbd",
     "semantic_hash": ""
   },
   "docs/systems/sectorMap.md": {
@@ -9180,9 +9180,9 @@
     "semantic_hash": ""
   },
   "src/world/runSchema.ts": {
-    "mtime": 1798464289.5106192,
-    "seen": 1798464907.900852,
-    "ast_hash": "266514003eaf79fd161d51a258fe47f6",
+    "mtime": 1798493596.2504225,
+    "seen": 1798493783.6517818,
+    "ast_hash": "241e7322e4aed5366246c8c28de857b0",
     "semantic_hash": ""
   },
   "src/world/scatterProps.ts": {
@@ -12108,15 +12108,15 @@
     "semantic_hash": ""
   },
   "src/world/roomChain.ts": {
-    "mtime": 1796561798.7944596,
-    "seen": 1796562451.6037908,
-    "ast_hash": "6babf4bf5d047e61a8171951ad39fef5",
+    "mtime": 1798493596.247427,
+    "seen": 1798493783.6517782,
+    "ast_hash": "14bb210ad3c37cddb760c0d0013b545d",
     "semantic_hash": ""
   },
   "tests/unit/roomChain.test.ts": {
-    "mtime": 1796561798.8179803,
-    "seen": 1796562451.6042905,
-    "ast_hash": "7865fb82676f5ef08d061980140437ca",
+    "mtime": 1798493671.3707616,
+    "seen": 1798493783.6524603,
+    "ast_hash": "093a9b042b96cc047988d792432d420a",
     "semantic_hash": ""
   },
   "artifacts/models/mall/mall_bench.png": {
