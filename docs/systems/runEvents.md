@@ -18,4 +18,4 @@ Ilustracje leżą w `public/assets/ui/events/<id>.webp` (4:5, 880×1100, styl ko
 
 ## Przepływ i próba w 30 sekund
 
-Na mapie otwórz `?scene=run&debug=1&seed=z1&event=bountyScreen` i naciśnij 1. Przed decyzją odświeżenie przywraca mapę i ten sam wybór. Wybierz „Pomachaj do kamery”. Po rozstrzygnięciu od razu zapisuje się pełny stan zwykłego runu. Odświeżenie na wyniku wraca na mapę z premią i zaliczonym węzłem. „Dalej” prowadzi na tę samą mapę. Sprawdź plakietki także w menu ulepszeń. Węzeł nie powiększa licznika wyczyszczonych pokoi.
+Na mapie otwórz `?scene=run&debug=1&seed=z1&event=bountyScreen` i naciśnij 1. Przed decyzją odświeżenie przywraca mapę i ten sam wybór. Wybierz „Pomachaj do kamery”. Po rozstrzygnięciu od razu zapisuje się pełny stan zwykłego runu. Odświeżenie na wyniku wraca na mapę z premią i zaliczonym węzłem. „Dalej” prowadzi na tę samą mapę. Sprawdź plakietki także w menu ulepszeń. Rozstrzygnięte zdarzenie liczy się w podsumowaniu jak sklep i odpoczynek, więc trasa ze zdarzeniem daje tyle samo doświadczenia i NOX za przystanki.

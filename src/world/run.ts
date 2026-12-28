@@ -611,8 +611,11 @@ export class RunManager {
     const ids = (this.currentState.events ??= []);
     if (!ids.includes(event.id)) ids.push(event.id);
     this.beforeRoom = null;
+    const { id: nodeId, layer } = this.currentNode!;
+    this.clearedNodes.add(nodeId);
+    this.maxLayerReached = Math.max(this.maxLayerReached, layer);
     this.bus.emit('run_event', {
-      nodeId: this.currentNode!.id,
+      nodeId,
       eventId: event.id,
       choiceId,
     });
@@ -856,8 +859,7 @@ export class RunManager {
     )
       throw new Error('Cele finału misji nie są ukończone.');
     if (outcome === 'victory' && this.currentState.currentNodeId !== null) {
-      if (this.currentNode?.type !== 'event')
-        this.clearedNodes.add(this.currentState.currentNodeId);
+      this.clearedNodes.add(this.currentState.currentNodeId);
       const node = this.nodeIndex.get(this.currentState.currentNodeId);
       if (node)
         this.maxLayerReached = Math.max(this.maxLayerReached, node.layer);
@@ -949,9 +951,7 @@ export class RunManager {
     this.currentScreen = 'map';
     this.lastSummary = null;
     this.clearedNodes.clear();
-    for (const visitedId of parsed.visited)
-      if (this.nodeIndex.get(visitedId)?.type !== 'event')
-        this.clearedNodes.add(visitedId);
+    for (const visitedId of parsed.visited) this.clearedNodes.add(visitedId);
     this.maxLayerReached = 0;
     this.maxLayerReached = this.computeLayerReached();
     this.playerId = null;

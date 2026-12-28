@@ -168,7 +168,10 @@ it('rozlicza zdarzenie raz, a mnożniki tylko w najbliższej walce', () => {
     nodeId: '0',
   });
   const saved = run.checkpoint();
-  expect(run.finish('victory').roomsCleared).toBe(0);
+  expect(run.finish('death')).toMatchObject({
+    roomsCleared: 1,
+    layerReached: 1,
+  });
   run.restore({
     ...saved,
     events: ['bountyScreen', 'gone'],
@@ -195,7 +198,7 @@ it('rozlicza zdarzenie raz, a mnożniki tylko w najbliższej walce', () => {
   expect(run.creditKill(1)).toBe(base);
   run.completeRoom();
   expect(run.rarityUp).toBe(false);
-  expect(run.finish('victory').roomsCleared).toBe(3);
+  expect(run.finish('victory').roomsCleared).toBe(4);
   run.dispose();
 });
 
