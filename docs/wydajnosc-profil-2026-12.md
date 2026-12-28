@@ -165,3 +165,82 @@ kolejność kopii materiałów w masce odbić (run5) i test głębi plam lamp (r
 - **Pomijanie maski odbić bez mokrej podłogi:** wilgotną podłogę mają prawie wszystkie mapy.
 - **Scalanie postaci kryjówki:** mają już własne scalanie i rzadszą animację w oddali.
 - **Pomijanie macierzy ukrytych gałęzi w całej scenie:** ok. 0,5 ms zysku przy ryzyku nieruchomych obiektów.
+
+## Druga runda: rdzenie, karta i wczytywanie (28 XII 2026)
+
+Pytanie: czy przebudowa renderowania albo użycie większej liczby rdzeni i karty da więcej klatek. Baza to commit `7a2f3b63`, stan po to
+gałąź `wydajnosc-2`. Sprzęt i narzędzie jak wyżej (Ryzen 7 7700, 16 wątków, RTX 4070).
+
+### Co ogranicza grę dziś
+
+- **Wątek gry** jest zajęty prawie w 100%, z czego 70–80% to wydawanie poleceń rysowania. Symulacja (Rapier i AI) to 0,5–1,2 ms
+  na krok, ok. 10% klatki.
+- **Proces karty** w przeglądarce zużywa na drugim rdzeniu 6–7 ms na klatkę, a sama karta ok. 5 ms. Te trzy etapy już pracują
+  równolegle i są wyrównane, więc skrócenie jednego daje mało. Wywołanie rysowania obciąża dwa pierwsze (ok. 7 µs na każdym).
+- **Zintegrowany Radeon:** 60–100 ms na klatkę w jakości wysokiej, wyłącznie piksele. Procesor nie ma tu znaczenia.
+
+### Przed i po
+
+Trzy przebiegi na zmianę, 1920 × 1080, jakość wysoka, bez synchronizacji z monitorem. Średnie, w nawiasie rozrzut. Równolegle
+pracowały testy innego zadania, więc run2 i run5 mają większy rozrzut.
+
+| Mapa     | Wczytanie, s                  | Śr. klatka, ms                | Wywołania | Walka śr., ms                       | Walka p99, ms                       | Walka max, ms             | Kompilacje w walce |
+| -------- | ----------------------------- | ----------------------------- | --------- | ----------------------------------- | ----------------------------------- | ------------------------- | ------------------ |
+| run2     | 5,7 (4,9–7,1) → 4,1 (3,2–4,7) | 7,5 (7,0–8,3) → 6,3 (5,6–7,0) | 539 → 365 | 13,4 (12,8–14,0) → 10,8 (9,8–11,6)  | 26,6 (24,1–28,4) → 23,3 (18,4–27,1) | 32 (29–34) → 27 (21–31)   | 0 → 0              |
+| run5     | 4,3 (4,0–4,8) → 3,3 (3,1–3,5) | 6,0 (5,8–6,4) → 5,7 (5,3–5,9) | 499 → 382 | 11,6 (10,1–12,8) → 10,6 (10,2–10,8) | 21,5 (18,1–24,5) → 21,4 (21,1–22,0) | 119 (24–300) → 25 (25–26) | 6 → 0              |
+| run11    | 5,0 (4,7–5,6) → 2,8 (2,5–3,2) | 4,9 (4,1–6,3) → 3,8 (2,6–4,4) | 478 → 403 | 9,5 (7,5–11,7) → 7,9 (6,2–8,7)      | 19,3 (16,9–23,9) → 15,9 (12,0–18,4) | 27 (22–33) → 27 (23–32)   | 6 → 0              |
+| run30    | 4,6 (4,3–5,1) → 3,3 (3,1–3,8) | 4,4 (4,3–4,5) → 3,7 (3,7–3,8) | 627 → 510 | 8,9 (8,7–9,1) → 8,2 (8,0–8,4)       | 16,4 (16,1–16,6) → 15,7 (15,2–16,6) | 19 (19–19) → 20 (20–21)   | 0 → 0              |
+| M07      | 3,9 (3,9–4,0) → 3,0 (2,8–3,2) | 3,9 (3,8–3,9) → 3,6 (3,5–3,6) | 384 → 335 | —                                   | —                                   | —                         | —                  |
+| boss5    | 2,9 (2,8–3,2) → 2,3 (2,2–2,5) | 2,2 (2,2–2,3) → 1,9 (1,9–2,0) | 146 → 146 | 3,0 (2,9–3,0) → 2,7 (2,7–2,8)       | 8,1 (7,1–9,4) → 6,9 (6,6–7,5)       | 20 (13–34) → 12 (12–12)   | 4 → 0              |
+| kryjówka | 7,5 (6,3–8,3) → 6,4 (5,6–7,3) | 7,7 (7,2–8,7) → 7,4 (6,4–8,1) | 695 → 500 | —                                   | —                                   | —                         | —                  |
+
+Zakresy się nie nakładają dla: wczytywania (22–44% krócej, poza kryjówką), klatki na run2, run30, M07 i boss5 oraz walki na run2, run30
+i boss5. Klatka na run5, run11 i w kryjówce mieści się w rozrzucie. Kompilacje w walce zniknęły we wszystkich przebiegach.
+
+Procesor spowolniony 4×, run2: kadry 20,5 → 17,2 ms, walka p50 52 → 44 ms, start 15,8 → 10,5 s. Baza ma tu jeden przebieg, bo w drugim strona
+padła (`Target crashed`). To samo zdarzyło się raz nowej wersji na zintegrowanym Radeonie i nie powtórzyło się w ośmiu kolejnych
+uruchomieniach; przyczyny nie ustalono. Tempo na Radeonie jest bez zmian (run2, z synchronizacją: 52–73 klatki w 5 s w obu wersjach).
+
+### Co dało zysk
+
+| Zmiana                                                                | Pomiar                                                                        |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Dekodowanie naklejek w wątku przeglądarki (`bitmapTexture`)           | wysyłanie tekstur przy wczytywaniu run11 1283 → 140 ms, kryjówki 772 → 548 ms |
+| Wspólne bufory statyki i `multiDraw` (`staticPool`, `DrawRuns`)       | run2 539 → 365 wywołań; bez neonów w puli byłoby 334                          |
+| Puste pule poza listami, próbka smugi broni w rozgrzewce              | run5, run11 i boss5: kompilacje w walce 4–6 → 0                               |
+| Nawigacja sojuszników z indeksem bloków, budowana przy wczytywaniu    | 73 pokoje razem 36,2 → 1,7 s; w M07 znika zacięcie 131–158 ms na początku gry |
+| Gwar kryjówki liczony obrotem zamiast sinusa                          | 572–640 → 116–131 ms                                                          |
+| Sprawdzanie danych trybów aren tylko w testach i trybie deweloperskim | część krótszego startu, osobno nie mierzona w A/B                             |
+
+Koszt wspólnych buforów to pamięć karty: run2 16 → 21 MB, run30 39 → 48 MB, kryjówka po obejściu wszystkich pomieszczeń 167 → 202 MB.
+Idą na kartę podczas wczytywania, więc zacięcia przy przechodzeniu między pomieszczeniami są takie same (trzy przebiegi na zmianę).
+
+### Zgodność obrazu
+
+Te same kadry co w pierwszej rundzie, baza kontra stan końcowy. Baza porównana ze sobą daje 0 różnych pikseli. Najgorszy kadr, piksele
+różne o więcej niż 2/255: run2 0,004%, boss3 i run28 0,002%, run30 0,0003%, run33 0,0004%, run24 0,0002%, run5, M04 i kryjówka 0,0001%, run11, run17, M01, M07, M14, boss1, boss5 i boss6 poniżej 0,0001%. To pojedyncze piksele krawędzi: wypieczone wierzchołki zaokrąglają się w ostatnim bicie.
+Pierwsza wersja puli osłabiała poświatę diod w run17 (0,7% pikseli, do 15/255), dlatego neony zostały poza pulą.
+
+### Rdzenie procesora i duże przebudowy
+
+| Pomysł                                        | Co wyszło                                                                                                                                                                                         | Decyzja                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Dekodowanie obrazów poza wątkiem gry          | zmierzone wyżej                                                                                                                                                                                   | wdrożone                       |
+| Symulacja w osobnym wątku                     | na wątku gry zwalnia najwyżej 0,5–1,2 ms z 6–13 ms; kosztuje klatkę opóźnienia sterowania i kopiowanie stanu, bo widoki czytają obiekty symulacji wprost. `bench:ai`: 60 wrogów to 3,6 ms na krok | nie teraz                      |
+| Rendering w osobnym wątku (`OffscreenCanvas`) | rysowanie to większość klatki i zostałoby jednym wątkiem; zysk nie większy niż przy przeniesieniu symulacji, a HUD i sceny korzystają z DOM                                                       | nie                            |
+| Wątki w Rapierze                              | fizyka to ok. 0,5 ms na krok; wymagają `SharedArrayBuffer`, czyli nagłówków COOP/COEP na serwerze, i własnej kompilacji, a kolejność obliczeń zagraża powtórkom                                   | nie                            |
+| WebGPU                                        | prototyp na geometrii run2 (541 siatek, 4 przebiegi), procesor na klatkę: WebGL 1,5–1,7 ms, WebGPU 2,2–2,4 ms, WebGPU z `RenderBundle` 1,5–1,6 ms                                                 | nie; brak zysku                |
+| Tekstury KTX2                                 | nie zmierzone; mniej pamięci karty, ale stratna kompresja zmienia obraz                                                                                                                           | nie bez zgody na zmianę obrazu |
+
+Przepisanie na WebGPU objęłoby 41 miejsc z `onBeforeCompile` w 29 plikach i 61 materiałów `ShaderMaterial` w 31 plikach. Prototyp miał zwykłe
+materiały, bez tuszu i pogody. Warto wrócić do tematu, gdy scena będzie ograniczona liczbą postaci (kości i odrzucanie liczone na karcie),
+a nie liczbą wywołań.
+
+### Odrzucone i pozostawione
+
+- **Neony w puli:** 334 zamiast 365 wywołań na run2, ale inna poświata.
+- **Próg liczby wierzchołków w puli:** oszczędza pamięć kryjówki, ale oddaje większość zysku (1101 → 1389 wywołań w kadrze startowym).
+- **Plakaty kryjówki** (`hubDecor.ts`, plik zmieniany równolegle w innym zadaniu): wciąż dekodowane na wątku gry, 10–33 ms na plakat, ten sam plik
+  4–5 razy. Wystarczy `bitmapTexture` i jedna prośba na plik.
+- **Mapowanie obiektów w Rapierze** po każdym kroku: ok. 0,3 ms na klatkę, ale wymaga ingerencji w bibliotekę.
+- **Tryb pomiarowy bez limitu klatek na zintegrowanej karcie** potrafi stanąć na 1–2,5 s w obu wersjach; z synchronizacją tego nie ma.

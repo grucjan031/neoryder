@@ -659,7 +659,26 @@ obiektów: `color` (wszystko widoczne), `view` (w kadrze), `mirror` (świat bez 
   sortuje więc numer źródła (`BloomPass.sourceOrder`), a macierz model-widok plam `GlowQuads` liczy
   procesor (`prepareView`), bo mnożenie na karcie zaokrągla głębię inaczej i plama na podłodze miga pasami,
 - materiał addytywny, dwustronny i bez zapisu głębi rysuje się jednym przejściem (`forceSinglePass`),
-- `freezeStatic` w `RoomScene` wyłącza liczenie macierzy scalonej statyki.
+- `freezeStatic` w `RoomScene` wyłącza liczenie macierzy scalonej statyki,
+- pusta pula (instancje z `count = 0`, `drawRange.count = 0`) nie trafia na listy klatki.
+
+### Wspólne bufory statyki i łączenie wywołań (28 XII 2026)
+
+Każde wywołanie rysowania kosztuje ok. 7 µs na wątku gry i drugie tyle w procesie karty, a po scaleniu zostają siatki, których
+nie wolno skleić: szyby sortowane według głębi i części odrzucane osobno. Działają na nich dwa kroki:
+
+- `poolStaticMeshes(roots, owned)` (`src/render/staticPool.ts`), na końcu ładowania pokoju, misji i kryjówki: siatki zostają
+  osobnymi obiektami z własną kulą, widocznością i kolejnością, ale czytają wspólne wierzchołki i indeksy w układzie świata.
+- `DrawRuns` (`src/render/drawRuns.ts`), podpięte przez `StylePipeline`: po posortowaniu listy przebiegu sąsiedzi z jednej
+  puli, z tym samym materiałem i warstwą, idą jednym `multiDrawElementsWEBGL`. Kolejność trójkątów się nie zmienia.
+
+Zasady dla autorów widoków:
+
+- siatka z puli nie może się już ruszać ani zmieniać geometrii; ruchome rzeczy trzymaj poza korzeniami statyki,
+- liczbę trójkątów czytaj z `geometry.drawRange`, nie z `geometry.index.count` (bufor jest wspólny),
+- poza pulą zostają: instancje, skóra, siatki z własnym `onBeforeRender`, odbite lustrzanie i neony. Neon leży często tuż przy
+  obudowie, a maska poświaty porównuje głębię co do ostatnich bitów; po wypieczeniu poświata szafy w run17 słabła,
+- bez rozszerzenia `WEBGL_multi_draw` wszystko rysuje się osobno, z tym samym obrazem.
 
 Mniej wywołań: `mergeBody` (`npcBody.ts`) składa cywila lub więźnia w jedną siatkę z jednym szkieletem (kolor
 i świecenie w wierzchołkach), `NpcSleep` usypia kości postaci poza kadrem, a `GlowQuads` (`city/glowQuads.ts`) rysuje
@@ -1122,6 +1141,13 @@ ciężkie kroki areny w `init()`), `tests/unit/runScene.test.ts` (wywołanie po 
   sceną zostałyby w odbiciach na cały pokój. Dlatego nowy efekt zgłasza się przez `warmUpOnly`, nie przez `visible = true`.
 - **Tekstury:** przed fazą 2 rozgrzewka czeka na zamówione tekstury (`texturesSettled`). Nowy sposób pobierania
   tekstur dolicza się przez `trackTexture`.
+- **Dekodowanie poza wątkiem gry:** `bitmapTexture(url)` (`src/render/bitmapTexture.ts`) pobiera obraz i dekoduje go
+  w wątku przeglądarki (`createImageBitmap`), a gdy to się nie uda, używa `TextureLoader`. Obraz jest identyczny, wysłanie
+  na kartę trwa 2–8 ms zamiast 21–43 ms. Naklejki i transmisje miasta idą przez `loadBitmap` (`city/resources.ts`), który
+  łączy równoległe prośby o ten sam plik. Szyldy zostają przy `loadImage`, bo `SignBatch` rysuje je na płótnie.
+- **Nawigacja sojuszników:** `RoomScene` buduje ją podczas ładowania, jeśli są sojusznicy, drużyna albo dron. Wcześniej robiła to
+  pierwsza klatka gry (M07: 131–158 ms).
+- **Smuga broni** wrogów ma próbkę w `enemyWarmUp` (`weaponTrailSample`).
 - **Bez rysowania w trakcie:** korzeń pokoju jest ukryty do końca `init()`, a `main.ts` nie rysuje, dopóki trwa
   rozgrzewka (`renderWarmingUp`). Pętla runu działa także za ekranem ładowania i wysyłała na kartę niescalone części modeli.
 - **Po pokoju:** `RoomScene.dispose` woła `releaseTextureMemory`. Obrazy zostają w pamięci, więc następny pokój wysyła
