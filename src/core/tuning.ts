@@ -1885,8 +1885,38 @@ export const tuning = {
     maxVoices: 24,
     /** Mnożnik głośności nagranych próbek względem `volume` z sfx.json (synteza ma 1). */
     sampleGain: 0.6,
-    /** Zaległość harmonogramu muzyki (s) powyżej której kroki są pomijane zamiast nadrabiane (np. po powrocie z ukrytej karty). */
-    musicMaxCatchUpS: 0.5,
+    /** Ile plików efektów pobiera się naraz (reszta czeka, żeby nie blokować wczytywania mapy). */
+    sampleParallel: 6,
+    /** Nagrane pętle: margines pliku z obu stron, najdłuższe czekanie przy wczytywaniu, przejście z syntezy (s). */
+    loopMarginS: 0.1,
+    loopWaitS: 1.5,
+    loopFadeS: 1.2,
+    /** Ile zdekodowanych utworów muzyki trzymać w pamięci (90 s ≈ 33 MB). */
+    musicKeep: 3,
+    /** Po tylu sekundach w jednym stanie wchodzi następny wariant utworu, przenikając się tak długo (s). */
+    musicRotateS: 170,
+    musicRotateFadeS: 5,
+    /** Muzyka zza ściany: filtr dolnoprzepustowy od openHz do closedHz. */
+    musicMuffle: { openHz: 18000, closedHz: 260, smoothS: 0.25 },
+    /** Kroki gracza: odstęp (m) = strideBaseM + strideSpeedS × prędkość; głośność = prędkość / refSpeed, od minLevel do maxLevel. */
+    footstep: {
+      minSpeed: 1.2,
+      strideBaseM: 1.05,
+      strideSpeedS: 0.18,
+      refSpeed: 7,
+      minLevel: 0.35,
+      maxLevel: 1.2,
+    },
+    /** Buczenie ostrza w ręku: głośność, przejścia (s) i zryw przy cięciu. */
+    bladeHum: {
+      gain: 1,
+      fadeS: 0.12,
+      swingGain: 2,
+      swingRate: 1.35,
+      swingS: 0.28,
+    },
+    /** Silniki najbliższych dronów: zasięg, głośność, ile naraz. */
+    droneHum: { gain: 1, radiusM: 26, max: 3 },
     masterGain: 0.7,
     refDistance: 4,
     maxPan: 0.8,
@@ -1920,34 +1950,6 @@ export const tuning = {
     ambienceRadioToneRate: 1.3,
     ambienceRadioToneS: 0.16,
     ambienceRadioToneGain: 0.18,
-    ambienceJukeboxBpm: 90,
-    ambienceJukeboxPhrases: {
-      rain: {
-        bpm: 76,
-        roots: [0, -4, -7, -2],
-        chordSemitones: [12, 15, 19, 26],
-      },
-      dawn: {
-        bpm: 104,
-        roots: [-2, -7, 0, -5],
-        chordSemitones: [12, 17, 19, 22],
-      },
-      /** Czwarta przegródka szafy: walc odblokowany sprawą `walc`. */
-      waltz: {
-        bpm: 126,
-        beatsPerBar: 3,
-        roots: [5, 5, -2, -2, 0, 0, 5, 0],
-        chordSemitones: [12, 15, 19],
-      },
-    },
-    ambienceJukeboxBars: 8,
-    ambienceJukeboxBeatsPerBar: 4,
-    ambienceJukeboxRootHz: 55,
-    ambienceJukeboxPadGain: 0.12,
-    ambienceJukeboxBassGain: 0.5,
-    ambienceJukeboxBassDecay: 5,
-    ambienceJukeboxRoots: [0, 0, -5, -5, -2, -2, -7, -7],
-    ambienceJukeboxChordSemitones: [12, 15, 19, 22],
     ambiencePurrPulseHz: 25,
     ambiencePurrDepth: 0.85,
     /** Stukot klawiatur: serie uderzeń, przerwy (s), barwa klawisza i spacji. */
@@ -2056,7 +2058,6 @@ export const tuning = {
       screens: { radiusM: 7, gain: 0.1, filterHz: 550, toneHz: 110 },
       crowd: { radiusM: 24, gain: 0.7, filterHz: 550, toneHz: 0 },
       radio: { radiusM: 8, gain: 0.3, filterHz: 1100, toneHz: 0 },
-      jukebox: { radiusM: 13, gain: 0.32, filterHz: 1700, toneHz: 0 },
       cooking: { radiusM: 9, gain: 0.25, filterHz: 2400, toneHz: 0 },
       water: { radiusM: 14, gain: 0.3, filterHz: 700, toneHz: 0 },
       rumble: { radiusM: 22, gain: 0.5, filterHz: 140, toneHz: 36 },
@@ -2071,22 +2072,6 @@ export const tuning = {
     portalTrainGain: 0.9,
     /** Czas przejazdu, gdy zdarzenie nie podaje długości (s). */
     portalTrainDefaultS: 7,
-    /** Koncert na żywo: struny (Karplus-Strong), nucenie i stopa; czasy w s. */
-    concert: {
-      pluckBrightness: 0.5,
-      pluckS: 2.4,
-      pluckDecayS: 2.6,
-      pluckFadeS: 0.08,
-      pluckGain: 0.5,
-      humGain: 0.075,
-      humVibrato: 0.006,
-      humVibratoHz: 5.2,
-      humAttackS: 0.07,
-      humReleaseS: 0.12,
-      stompGain: 0.3,
-      stompHz: 68,
-      stompS: 0.16,
-    },
     ambienceCrowdBands: {
       lowHz: 350,
       midHz: 850,
@@ -2705,7 +2690,15 @@ export const tuning = {
      * oddalił się o `radiusM` i jest poza wzrokiem gracza, wchodzi od nowa z ukrytego punktu spawnu.
      * Tkwiący w bryle przez `buriedS` wchodzi od nowa zawsze.
      */
-    stranded: { checkS: 0.5, afterS: 9, radiusM: 0.8, climbM: 2, buriedS: 1.5 },
+    /** `fallenM`: tyle pod najniższą bryłą pokoju wróg uchodzi za wypadniętego z mapy. */
+    stranded: {
+      checkS: 0.5,
+      afterS: 9,
+      radiusM: 0.8,
+      climbM: 2,
+      buriedS: 1.5,
+      fallenM: 5,
+    },
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,
@@ -4162,6 +4155,8 @@ export const tuning = {
       colliderRadiusM: 0.4,
       markerHeightM: 8,
       animFadeS: 0.2,
+      /** Cywile celów misji dalej niż tyle metrów nie są rysowani ani animowani. */
+      drawDistanceM: 55,
     },
     payload: {
       maxHealth: 400,

@@ -10,6 +10,7 @@ import {
 import type { EventBus } from '../core/events';
 import type { Conquest, PointOwner } from '../world/conquest';
 import text from '../data/ui/modes.pl.json';
+import { setText } from './domText';
 import './conquestUi.css';
 
 const colors: Record<PointOwner, string> = {
@@ -108,7 +109,7 @@ export class ConquestView {
       node.dataset.owner = point.owner;
       node.dataset.contested = String(point.contested);
       node.style.setProperty('--point-color', color);
-      state.textContent = point.contested ? text.contested : text[point.owner];
+      setText(state, point.contested ? text.contested : text[point.owner]);
       node.setAttribute(
         'aria-label',
         `${point.id}: ${state.textContent}, ${Math.round(Math.abs(point.progress) * 100)}%`,
@@ -119,7 +120,7 @@ export class ConquestView {
       label.material.color.set(point.contested ? '#fff1d6' : color);
       ring.scale.setScalar(point.contested ? 1.05 : 1);
     }
-    this.tickets.textContent = String(Math.ceil(this.model.tickets));
+    setText(this.tickets, String(Math.ceil(this.model.tickets)));
     this.bar.value = this.model.tickets;
   }
   dispose(): void {

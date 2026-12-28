@@ -1,0 +1,122 @@
+{
+  "ambience": {
+    "rain": {
+      "file": "loop_rain.mp3",
+      "lengthS": 29.6,
+      "gain": 1.824
+    },
+    "wind": {
+      "file": "loop_wind.mp3",
+      "lengthS": 29.6,
+      "gain": 0.366
+    },
+    "fire": {
+      "file": "loop_fire.mp3",
+      "lengthS": 19.6,
+      "gain": 0.315
+    },
+    "generator": {
+      "file": "loop_generator.mp3",
+      "lengthS": 14.6,
+      "gain": 0.505
+    },
+    "drip": {
+      "file": "loop_drip.mp3",
+      "lengthS": 19.6,
+      "gain": 0.83
+    },
+    "steam": {
+      "file": "loop_steam.mp3",
+      "lengthS": 14.6,
+      "gain": 2.631
+    },
+    "screens": {
+      "file": "loop_screens.mp3",
+      "lengthS": 19.6,
+      "gain": 1.265
+    },
+    "crowd": {
+      "file": "loop_crowd.mp3",
+      "lengthS": 29.6,
+      "gain": 1.122
+    },
+    "radio": {
+      "file": "loop_radio.mp3",
+      "lengthS": 19.6,
+      "gain": 0.188
+    },
+    "cooking": {
+      "file": "loop_cooking.mp3",
+      "lengthS": 19.6,
+      "gain": 5.662
+    },
+    "purr": {
+      "file": "loop_purr.mp3",
+      "lengthS": 11.6,
+      "gain": 0.641
+    },
+    "water": {
+      "file": "loop_water.mp3",
+      "lengthS": 19.6,
+      "gain": 0.721
+    },
+    "rumble": {
+      "file": "loop_rumble.mp3",
+      "lengthS": 19.6,
+      "gain": 0.148
+    },
+    "hum": {
+      "file": "loop_hum.mp3",
+      "lengthS": 11.6,
+      "gain": 1.476
+    },
+    "resonance": {
+      "file": "loop_resonance.mp3",
+      "lengthS": 19.6,
+      "gain": 0.677
+    },
+    "keys": {
+      "file": "loop_keys.mp3",
+      "lengthS": 14.6,
+      "gain": 0.534
+    },
+    "snore": {
+      "file": "loop_snore.mp3",
+      "lengthS": 14.6,
+      "gain": 0.115
+    },
+    "press": {
+      "file": "loop_press.mp3",
+      "lengthS": 15.6,
+      "gain": 0.281
+    },
+    "hammer": {
+      "file": "loop_hammer.mp3",
+      "lengthS": 15.6,
+      "gain": 1.083
+    },
+    "train": {
+      "file": "loop_train.mp3",
+      "lengthS": 9.6,
+      "gain": 0.062
+    },
+    "concert": {
+      "file": "loop_concert.mp3",
+      "lengthS": 41.5,
+      "gain": 1.144,
+      "once": true
+    }
+  },
+  "voices": {
+    "blade": {
+      "file": "loop_blade.mp3",
+      "lengthS": 7.6,
+      "gain": 0.134
+    },
+    "drone": {
+      "file": "loop_drone.mp3",
+      "lengthS": 7.6,
+      "gain": 0.174
+    }
+  }
+}

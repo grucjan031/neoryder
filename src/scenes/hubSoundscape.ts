@@ -110,19 +110,19 @@ export class HubSoundscape {
     };
   }
 
-  setJukeboxTrack(track: number): void {
-    for (const source of this.sources)
-      if (source.kind === 'jukebox') source.track = track;
-    this.ctx.audio?.setAmbience([...this.sources, ...this.extraSources]);
-  }
-
-  /** Głośność koncertu na scenie baru; piosenka rusza od początku, gdy poziom przestaje być zerem. */
-  setConcert(level: number): void {
+  /** Koncert na scenie baru: wiek piosenki (s) albo `null`, gdy nikt nie gra. */
+  setConcert(songS: number | null): void {
     const index = this.sources.findIndex((x) => x.kind === 'concert');
     const source = this.sources[index];
     if (!source) return;
-    source.gain = level * this.ctx.tuning.audio.ambienceProfiles.concert.gain;
-    this.ctx.audio?.updateAmbienceSource(index, source.position, source.gain);
+    source.gain =
+      songS === null ? 0 : this.ctx.tuning.audio.ambienceProfiles.concert.gain;
+    this.ctx.audio?.updateAmbienceSource(
+      index,
+      source.position,
+      source.gain,
+      songS ?? 0,
+    );
   }
 
   /**

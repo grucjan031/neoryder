@@ -66,6 +66,7 @@ import {
   withoutHead,
 } from './hubResidents';
 import type { ResidentFace } from './hubResidents';
+import type { ConcertSong } from '../audio/concertSong';
 import { HubMusician } from './hubMusician';
 import { HubTypist } from './hubTypist';
 import { clusterGeometry, crowdGun } from './hubCrowdBody';
@@ -1035,14 +1036,14 @@ export class HubNpcs {
   }
 
   /** Daje mieszkańcowi gitarę; `null`, gdy go nie ma albo nie ma modelu. */
-  async giveGuitar(id: string, beatS: number): Promise<HubMusician | null> {
+  async giveGuitar(id: string, song: ConcertSong): Promise<HubMusician | null> {
     const view = this.views.find(({ def }) => def.id === id);
     const guitar = view?.mixer && (await cloneCityModel('kz_acoustic'));
     if (!view || !guitar) return null;
     const musician = HubMusician.attach(
       view.root,
       guitar,
-      beatS,
+      song,
       this.tuning.hub,
     );
     if (musician) view.musician = musician;
@@ -1151,12 +1152,7 @@ export class HubNpcs {
       this.pose(view);
       if (view.face && state.awake) view.face.asleep = false;
       if (view.face && view.detailed)
-        animateFace(
-          view.face,
-          this.time,
-          speaker === view.def.id || view.musician?.singing === true,
-          t,
-        );
+        animateFace(view.face, this.time, speaker === view.def.id, t);
     }
   }
 

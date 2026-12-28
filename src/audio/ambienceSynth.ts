@@ -1,4 +1,3 @@
-import { concertSong, renderSong, songDurationS } from './concertSong';
 import { isStationSound, renderStationSound } from './stationSounds';
 import { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
@@ -26,7 +25,6 @@ export class AmbienceSynth {
     kind: AmbienceKind | 'train',
     out: AudioNode,
     hub?: Tuning['hub'],
-    track = 0,
   ): AmbienceGraph {
     const { ctx, t } = this;
     const nodes: AudioNode[] = [];
@@ -50,7 +48,7 @@ export class AmbienceSynth {
         source = ctx.createBufferSource();
         source.buffer =
           wave === 'buffer' && kind !== 'train'
-            ? this.buffer(kind, track)
+            ? this.buffer(kind)
             : this.noise;
         source.loop = true;
       } else {
@@ -178,12 +176,13 @@ export class AmbienceSynth {
         case 'drip':
         case 'keys':
         case 'snore':
-        case 'concert':
-        case 'jukebox':
         case 'murmur':
         case 'press':
         case 'hammer':
           layer('buffer', 0, 'lowpass', p.filterHz);
+          break;
+        case 'concert':
+          // Muzyka gra tylko z nagrania; bez pliku jest cisza.
           break;
       }
     }
@@ -200,36 +199,25 @@ export class AmbienceSynth {
     };
   }
 
-  private buffer(kind: AmbienceKind, track: number): AudioBuffer {
-    const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
-    const cached = this.buffers.get(key);
+  private buffer(kind: AmbienceKind): AudioBuffer {
+    const cached = this.buffers.get(kind);
     if (cached) return cached;
-    const synthesis = this.synthesize(kind, track);
+    const synthesis = this.synthesize(kind);
     let result = synthesis.next();
     while (!result.done) result = synthesis.next();
-    this.buffers.set(key, result.value);
+    this.buffers.set(kind, result.value);
     return result.value;
   }
 
-  async prepare(kind: AmbienceKind, track = 0): Promise<void> {
+  async prepare(kind: AmbienceKind): Promise<void> {
     if (
-      ![
-        'fire',
-        'drip',
-        'radio',
-        'beep',
-        'jukebox',
-        'concert',
-        'keys',
-        'snore',
-      ].includes(kind) &&
+      !['fire', 'drip', 'radio', 'beep', 'keys', 'snore'].includes(kind) &&
       !isStationSound(kind)
     )
       return;
-    const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
-    if (this.buffers.has(key)) return;
+    if (this.buffers.has(kind)) return;
     let deadline = performance.now() + 6;
-    const synthesis = this.synthesize(kind, track);
+    const synthesis = this.synthesize(kind);
     let result = synthesis.next();
     while (!result.done) {
       if (performance.now() >= deadline) {
@@ -238,41 +226,17 @@ export class AmbienceSynth {
       }
       result = synthesis.next();
     }
-    this.buffers.set(key, result.value);
+    this.buffers.set(kind, result.value);
   }
 
-  private *synthesize(
-    kind: AmbienceKind,
-    track: number,
-  ): Generator<void, AudioBuffer> {
+  private *synthesize(kind: AmbienceKind): Generator<void, AudioBuffer> {
     const { t, ctx } = this;
     const rng = this.rng.fork(kind);
-    const phrase =
-      track === 1
-        ? t.ambienceJukeboxPhrases.rain
-        : track === 2
-          ? t.ambienceJukeboxPhrases.dawn
-          : track === 3
-            ? t.ambienceJukeboxPhrases.waltz
-            : null;
-    const beatS = 60 / (phrase?.bpm ?? t.ambienceJukeboxBpm);
-    const barS =
-      beatS *
-      (track === 3
-        ? t.ambienceJukeboxPhrases.waltz.beatsPerBar
-        : t.ambienceJukeboxBeatsPerBar);
-    const duration =
-      kind === 'jukebox'
-        ? barS * t.ambienceJukeboxBars
-        : kind === 'concert'
-          ? songDurationS(concertSong)
-          : t.ambienceLoopS;
+    const duration = t.ambienceLoopS;
     const length = Math.max(1, Math.ceil(duration * ctx.sampleRate));
     const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
     const data = buffer.getChannelData(0);
-    if (kind === 'concert') {
-      yield* renderSong(concertSong, data, ctx.sampleRate, t.concert, rng);
-    } else if (isStationSound(kind)) {
+    if (isStationSound(kind)) {
       yield* renderStationSound(
         kind,
         data,
@@ -351,30 +315,6 @@ export class AmbienceSynth {
           s.gapS +
           s.exhaleS +
           (rng.next() < s.holdChance ? s.holdS : s.restS);
-      }
-    } else if (kind === 'jukebox') {
-      // Oryginalna fraza bez melodii: osiem taktów basu i minorowych padów.
-      const roots = phrase?.roots ?? t.ambienceJukeboxRoots;
-      for (let i = 0; i < length; i++) {
-        if (i % 2048 === 0) yield;
-        const time = i / ctx.sampleRate;
-        const root =
-          t.ambienceJukeboxRootHz *
-          2 ** (roots[Math.floor(time / barS) % roots.length]! / 12);
-        const beat = (time % beatS) / beatS;
-        const padEnv = Math.sin((Math.PI * (time % barS)) / barS) ** 2;
-        let pad = 0;
-        for (const semitone of phrase?.chordSemitones ??
-          t.ambienceJukeboxChordSemitones)
-          pad += Math.sin(
-            2 * Math.PI * root * 2 ** (semitone / 12) * (time % barS),
-          );
-        data[i] =
-          t.ambienceJukeboxBassGain *
-            Math.sin(2 * Math.PI * root * (time % beatS)) *
-            Math.sin(Math.PI * beat) *
-            Math.exp(-t.ambienceJukeboxBassDecay * beat) +
-          t.ambienceJukeboxPadGain * pad * padEnv;
       }
     } else {
       for (let i = 0; i < length; i++) {

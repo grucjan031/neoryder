@@ -533,6 +533,7 @@ export class Arena implements Scene {
       'arena',
       ctx.audio,
     );
+    ctx.audio?.setFloors(layout.blocks);
 
     const playerId = this.entities.create('player', 'player');
     this.player = new PlayerController(
@@ -821,6 +822,7 @@ export class Arena implements Scene {
       ctx.tuning,
       this.loadout.startHeld,
     );
+    ctx.audio?.setBladeHeld(this.loadout.startHeld === 'blade');
     this.createEquipment();
     this.debris = new DebrisSystem({
       maxDebris: ctx.tuning.vfx.maxDebris,

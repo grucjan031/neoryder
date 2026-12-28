@@ -1,7 +1,8 @@
 import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
+import samples from '../data/audio/uiSamples.json';
 
-/** Dźwięki interfejsu: krótkie, proceduralne (WebAudio), bez plików. */
+/** Dźwięki interfejsu: krótkie, proceduralne (WebAudio); szelest kartek i okładki z nagrań. */
 export type UiSoundName =
   | 'hover'
   | 'confirm'
@@ -109,6 +110,8 @@ export interface UiAudioContext {
   readonly destination: AudioNode;
   createGain(): GainNode;
   createOscillator(): OscillatorNode;
+  createBufferSource?(): AudioBufferSourceNode;
+  decodeAudioData?(data: ArrayBuffer): Promise<AudioBuffer>;
   resume(): Promise<void>;
   close?(): Promise<void>;
 }
@@ -117,12 +120,23 @@ export interface UiSoundsOptions {
   createContext?: () => UiAudioContext | null;
   /** Mnożnik głośności 0..1 (domyślnie ustawienia: główna × dźwięki interfejsu). */
   volume?: () => number;
+  /** Pobiera nagranie (domyślnie z /assets/sfx/); null = tylko synteza. */
+  loadSample?: ((file: string) => Promise<ArrayBuffer>) | null;
 }
+
+interface UiSample {
+  file: string;
+  gain: number;
+}
+const recorded: Partial<Record<UiSoundName, readonly UiSample[]>> = samples;
 
 export class UiSounds {
   private ctx: UiAudioContext | null = null;
   private readonly last = new Map<UiSoundName, number>();
   private unlockCleanup: (() => void) | null = null;
+  private readonly buffers = new Map<string, AudioBuffer>();
+  private samplesFor: UiAudioContext | null = null;
+  private turn = 0;
 
   constructor(private readonly options: UiSoundsOptions = {}) {}
 
@@ -175,6 +189,8 @@ export class UiSounds {
     const previous = this.last.get(name);
     if (previous !== undefined && now - previous < MIN_REPEAT_S[name]) return;
     this.last.set(name, now);
+    this.loadSamples(ctx);
+    if (this.playSample(ctx, name, volume)) return;
     for (const note of recipes[name]) {
       const start = now + (note.delayS ?? 0);
       const end = start + note.durationS;
@@ -193,6 +209,48 @@ export class UiSounds {
       osc.start(start);
       osc.stop(end + 0.02);
     }
+  }
+
+  /** Wczytuje nagrania po pierwszym dźwięku interfejsu, czyli zanim gracz otworzy dziennik. */
+  private loadSamples(ctx: UiAudioContext): void {
+    if (this.samplesFor === ctx || !ctx.decodeAudioData) return;
+    this.samplesFor = ctx;
+    const load =
+      this.options.loadSample === undefined
+        ? (file: string) =>
+            fetch(`/assets/sfx/${file}`).then((r) => {
+              if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+              return r.arrayBuffer();
+            })
+        : this.options.loadSample;
+    if (!load) return;
+    for (const { file } of Object.values(recorded).flat())
+      void load(file)
+        .then((bytes) => ctx.decodeAudioData!(bytes))
+        .then((buffer) => this.buffers.set(file, buffer))
+        .catch(() => undefined);
+  }
+
+  private playSample(
+    ctx: UiAudioContext,
+    name: UiSoundName,
+    volume: number,
+  ): boolean {
+    const ready = recorded[name]?.filter((s) => this.buffers.has(s.file));
+    if (!ready?.length || !ctx.createBufferSource) return false;
+    const sample = ready[this.turn++ % ready.length]!;
+    const source = ctx.createBufferSource();
+    source.buffer = this.buffers.get(sample.file)!;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(sample.gain * volume, ctx.currentTime);
+    source.connect(gain);
+    gain.connect(ctx.destination);
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+    };
+    source.start(ctx.currentTime);
+    return true;
   }
 
   dispose(): void {
