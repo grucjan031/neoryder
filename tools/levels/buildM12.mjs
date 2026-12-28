@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
 const id = 'm12-sluza';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const box = (x, length, width, z = 0) => ({
@@ -660,7 +661,7 @@ encounter(
   [['gunner', 2]],
   [
     [82, -3],
-    [98, -3],
+    [94, -3],
   ],
   2.4,
 );
@@ -689,6 +690,10 @@ encounter(
   ],
   5,
 );
+Object.assign(level.encounters.at(-1), {
+  deployment: { turret: [v(211, 5, 9), v(225, 5, 9), v(225, 5, 10.9)] },
+  mounted: ['turret'],
+});
 const source = readFileSync('docs/fabula/misje/misja-12-sluza.md', 'utf8')
   .split('## Dialogi')[1]
   .split('## Nagrody')[0];
@@ -789,6 +794,7 @@ files.set('missions/' + id, {
 });
 files.set('levels/' + id, level);
 for (const [path, data] of files) {
+  if (LEVEL_ONLY && !path.startsWith('levels/')) continue;
   const file = 'src/data/' + path + '.json';
   const json = await format(JSON.stringify(data), { parser: 'json' });
   if (

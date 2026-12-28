@@ -125,15 +125,32 @@ const dolnaPlates = [
     material: 'kz_patch_plate',
   },
 ];
+/** Posłanie i pacynki na antresoli zasłaniały kratę szybu, którym wychodzi się z węzła. */
+const atShaft = ({ model, visible, position: p }) =>
+  ([
+    'kz_bunk',
+    'kz_bunk_curtain',
+    'kz_puppets',
+    'kz_vent_window_violet',
+  ].includes(model) ||
+    visible === false) &&
+  p.x > 19.5 &&
+  p.x < 22.5 &&
+  p.y > 5 &&
+  p.y < 7.5 &&
+  p.z > -13 &&
+  p.z < -11;
 const hubDecor = outside(hub.decor).flatMap((piece) =>
   piece.model === 'kz_home_wagon'
     ? [{ ...piece, model: 'kz_wagon' }]
-    : inCell(piece) || (atHome(piece) && piece.position.y > -0.5)
+    : atShaft(piece) ||
+        inCell(piece) ||
+        (atHome(piece) && piece.position.y > -0.5)
       ? []
       : [piece],
 );
 const blocks = [
-  ...outside(hub.blocks).filter((b) => !inHome(b)),
+  ...outside(hub.blocks).filter((b) => !inHome(b) && !atShaft(b)),
   homeShell,
 ].map(({ yaw, ...block }) => ({
   ...without(block, ['shape', 'interactive', 'walkable']),

@@ -2620,6 +2620,16 @@
   "encounters": [
     {
       "id": "anteny",
+      "zone": {
+        "kind": "box",
+        "position": { "x": -58.5, "y": 5, "z": 0 },
+        "size": { "x": 21, "y": 14, "z": 12 }
+      },
+      "wave": "m20Anteny",
+      "spawnPoints": [
+        { "x": -60, "y": 0, "z": -3 },
+        { "x": -51, "y": 0, "z": -4 }
+      ],
       "deployment": {
         "turret": [
           { "x": -60, "y": 0, "z": -3 },
@@ -2631,17 +2641,7 @@
           { "x": -66, "y": 0, "z": 1 }
         ]
       },
-      "mounted": ["turret", "laserTurret"],
-      "zone": {
-        "kind": "box",
-        "position": { "x": -58.5, "y": 5, "z": 0 },
-        "size": { "x": 21, "y": 14, "z": 12 }
-      },
-      "wave": "m20Anteny",
-      "spawnPoints": [
-        { "x": -60, "y": 0, "z": -3 },
-        { "x": -51, "y": 0, "z": -4 }
-      ]
+      "mounted": ["turret", "laserTurret"]
     },
     {
       "id": "bufor",
@@ -2670,7 +2670,6 @@
     },
     {
       "id": "szyny",
-      "mounted": ["turret"],
       "zone": {
         "kind": "box",
         "position": { "x": 0, "y": 5, "z": 0 },
@@ -2691,6 +2690,7 @@
           { "x": 9, "y": 0, "z": -8 }
         ]
       },
+      "mounted": ["turret"],
       "untilObjective": "transfer"
     },
     {

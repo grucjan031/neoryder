@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
 import { envelope, planOf } from './_envelope.mjs';
 
 const id = 'm20-cisza',
@@ -379,10 +380,19 @@ function encounter(key, section, units, points, extra = {}) {
     ...extra,
   });
 }
-encounter('anteny', 'pierscien', { turret: 2, drone: 2 }, [
-  v(-60, 0, -3),
-  v(-51, 0, -4),
-]);
+encounter(
+  'anteny',
+  'pierscien',
+  { turret: 2, drone: 2 },
+  [v(-60, 0, -3), v(-51, 0, -4)],
+  {
+    deployment: {
+      turret: [v(-60, 0, -3), v(-51, 0, -4), v(-57, 0, -2.5)],
+      laserTurret: [v(-52.5, 0, -1.5), v(-66, 0, 1)],
+    },
+    mounted: ['turret', 'laserTurret'],
+  },
+);
 encounter(
   'bufor',
   'bufor',
@@ -396,6 +406,7 @@ encounter('galeria', 'korytarz', { sniper: 1 }, [v(-21, 3, 2.8)], {
 const rails = [v(-9, 0, 8), v(9, 0, 8), v(-9, 0, -8), v(9, 0, -8)];
 encounter('szyny', 'wezel', { turret: 4 }, rails, {
   deployment: { turret: rails },
+  mounted: ['turret'],
   untilObjective: 'transfer',
 });
 encounter(
@@ -533,11 +544,13 @@ level.blocks.push(
   ),
 );
 files.set('levels/' + id, level);
-for (const [file, data] of files)
+for (const [file, data] of files) {
+  if (LEVEL_ONLY && !file.startsWith('levels/')) continue;
   writeFileSync(
     'src/data/' + file + '.json',
     await format(JSON.stringify(data), { parser: 'json' }),
   );
+}
 console.log(
   id,
   level.sections.length,

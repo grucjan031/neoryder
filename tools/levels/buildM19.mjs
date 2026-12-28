@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
 const id = 'm19-pion';
 const v = (x, y, z = 0) => ({ x, y, z });
 const box = (position, size) => ({ kind: 'box', position, size });
@@ -568,11 +569,13 @@ files.set('missions/' + id, {
   rewards: { firstClear: { data: 150 } },
 });
 files.set('levels/' + id, level);
-for (const [file, data] of files)
+for (const [file, data] of files) {
+  if (LEVEL_ONLY && !file.startsWith('levels/')) continue;
   writeFileSync(
     'src/data/' + file + '.json',
     await format(JSON.stringify(data), { parser: 'json' }),
   );
+}
 console.log(
   id,
   level.sections.length,

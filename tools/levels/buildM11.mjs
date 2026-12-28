@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
 const id = 'm11-nadajnik';
 const bounds = JSON.parse(
   readFileSync('src/data/render/mapModelBounds.json', 'utf8'),
@@ -356,6 +357,22 @@ for (const [x, z] of [
     block(x, 3.1, z - 1.6, 6.4, 1.2, 0.3);
   }
 }
+// Powrót z półki pod gzymsami: dwa biegi pod mur, ze szczytu schodzi się na dach.
+for (const [x0, dir] of [
+  [103, -1],
+  [137, 1],
+])
+  for (let i = 0; i < 12; i++)
+    block(
+      x0 + dir * (i + 0.5) * 0.45,
+      0.12 * (i + 1),
+      26.2,
+      0.45,
+      0.24 * (i + 1),
+      1.6,
+      'steel_grating',
+      { walkable: true },
+    );
 for (let i = 0; i < 8; i++)
   block(151 + i, 0.12 * (i + 1), 0, 1, 0.24 * (i + 1), 8, 'steel_grating', {
     walkable: true,
@@ -364,6 +381,8 @@ for (let i = 0; i < 8; i++)
   block(159 + i, 0.12 * (8 - i), 0, 1, 0.24 * (8 - i), 8, 'steel_grating', {
     walkable: true,
   });
+// Kieszeń między pawilonami za słupem billboardu nie ma wyjścia.
+block(183, 1.8, 12.95, 1.6, 3.6, 1);
 block(189, 7.3, 12.25, 15.3, 6.3, 0.32);
 for (const x of [183, 195]) block(x, 2.2, 12.25, 0.3, 4.4, 0.3);
 sign('holo', 'holo_helixa', 189, 7.3, 12.06, 15, 6, blue);
@@ -837,6 +856,7 @@ write('src/data/missions/' + id + '.json', {
   rewards: { firstClear: { data: 105 } },
 });
 for (const [path, data] of output) {
+  if (LEVEL_ONLY && !path.includes('/levels/')) continue;
   const json = await format(JSON.stringify(data), { parser: 'json' });
   if (
     !existsSync(path) ||

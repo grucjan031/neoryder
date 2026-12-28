@@ -7936,14 +7936,6 @@
     },
     {
       "id": "wiezyczki",
-      "deployment": {
-        "turret": [
-          { "x": 211, "y": 5, "z": 9 },
-          { "x": 225, "y": 5, "z": 9 },
-          { "x": 225, "y": 5, "z": 10.9 }
-        ]
-      },
-      "mounted": ["turret"],
       "wave": "m12Wieze",
       "zone": {
         "kind": "box",
@@ -7954,7 +7946,15 @@
         { "x": 211, "y": 5, "z": 9 },
         { "x": 225, "y": 5, "z": 9 }
       ],
-      "spawnHeightM": 5
+      "spawnHeightM": 5,
+      "deployment": {
+        "turret": [
+          { "x": 211, "y": 5, "z": 9 },
+          { "x": 225, "y": 5, "z": 9 },
+          { "x": 225, "y": 5, "z": 10.9 }
+        ]
+      },
+      "mounted": ["turret"]
     }
   ],
   "checkpoints": [

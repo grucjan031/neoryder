@@ -1,6 +1,7 @@
 // Generator poziomu M03 „List przewozowy”. Uruchom z katalogu repo:
 //   node <ten plik>
 import { writeFileSync, readFileSync } from 'node:fs';
+import { LEVEL_ONLY } from './_dress.mjs';
 import { envelope } from './_envelope.mjs';
 
 const r = (n) => Math.round(n * 1000) / 1000;
@@ -635,10 +636,10 @@ level.encounters.push(
     zone: zone(40, 16),
     wave: 'm03Quay',
     spawnPoints: points([
-      [62, -8],
+      [58, -4],
       [63, 3],
-      [74, 10],
-      [77, -9],
+      [61, 6],
+      [65, 0],
     ]),
   },
   {
@@ -670,7 +671,7 @@ level.encounters.push(
   {
     id: 'pierwsza-zmiana',
     zone: { kind: 'sphere', position: v(TX, 1), radiusM: 9 },
-    wave: 'm03Quay',
+    wave: 'missionPatrol',
     spawnPoints: points([
       [TX - 6, -9.6],
       [TX, -10],
@@ -835,6 +836,7 @@ for (const [id, groups] of Object.entries({
       },
     ],
   });
+  if (LEVEL_ONLY) continue;
   writeFileSync(
     `src/data/waves/${id}.json`,
     JSON.stringify(wave, null, 2) + '\n',

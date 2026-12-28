@@ -2325,20 +2325,8 @@
       "visible": false
     },
     {
-      "size": { "x": 0.915, "y": 1.94, "z": 2.08 },
-      "position": { "x": 20.897, "y": 6.47, "z": -11.86 },
-      "material": "metal",
-      "visible": false
-    },
-    {
       "size": { "x": 0.17, "y": 2.088, "z": 2.152 },
       "position": { "x": 18.05, "y": 6.544, "z": -11.86 },
-      "material": "metal",
-      "visible": false
-    },
-    {
-      "size": { "x": 0.17, "y": 2.088, "z": 2.152 },
-      "position": { "x": 19.95, "y": 6.544, "z": -11.86 },
       "material": "metal",
       "visible": false
     },
@@ -2351,12 +2339,6 @@
     {
       "size": { "x": 0.9, "y": 0.805, "z": 0.605 },
       "position": { "x": 23.5, "y": 5.903, "z": -12.593 },
-      "material": "metal",
-      "visible": false
-    },
-    {
-      "size": { "x": 1.61, "y": 1.7, "z": 0.445 },
-      "position": { "x": 22.195, "y": 6.35, "z": -12.727 },
       "material": "metal",
       "visible": false
     },
@@ -6066,18 +6048,8 @@
       "yaw": -1.5708
     },
     {
-      "model": "kz_bunk",
-      "position": { "x": 20.9, "y": 5.5, "z": -11.86 },
-      "yaw": -1.5708
-    },
-    {
       "model": "kz_bunk_curtain",
       "position": { "x": 18.05, "y": 5.5, "z": -11.86 }
-    },
-    {
-      "model": "kz_bunk_curtain",
-      "position": { "x": 19.95, "y": 5.5, "z": -11.86 },
-      "yaw": 3.1416
     },
     {
       "model": "kz_kitchenette",
@@ -6095,10 +6067,6 @@
     {
       "model": "kz_bunk_wall",
       "position": { "x": 17.88, "y": 5.5, "z": -12.97 }
-    },
-    {
-      "model": "kz_puppets",
-      "position": { "x": 22.19, "y": 5.5, "z": -12.95 }
     },
     { "model": "kz_kites", "position": { "x": 19.6, "y": 7.6, "z": -9.7 } },
     {
@@ -6323,10 +6291,6 @@
     { "model": "kz_skylight", "position": { "x": -20, "y": 14.35, "z": -2 } },
     { "model": "kz_skylight", "position": { "x": -8, "y": 14.35, "z": -2 } },
     { "model": "kz_skylight", "position": { "x": 18.3, "y": 14.35, "z": -2 } },
-    {
-      "model": "kz_vent_window_violet",
-      "position": { "x": 21, "y": 7.45, "z": -12.98 }
-    },
     {
       "model": "kz_vent_window_blue",
       "position": { "x": 9.8, "y": 6.25, "z": 12.98 },

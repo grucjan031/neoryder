@@ -57,7 +57,7 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
     [1048, 663, 0, 275, 82, 21],
     [813, 519, 0, 132, 155, 30],
     [978, 476, 0, 86, 55, 14],
-    [646, 120, 0, 158, 43, 16],
+    [671, 120, 0, 158, 43, 16],
     [936, 250, 0, 128, 42, 13],
     [1854, 533, 0, 100, 166, 14],
     [1183, 258, 0, 239, 50, 14],
@@ -135,7 +135,22 @@ const inDolna = ({
     p.z > cell.rect.z0 - 0.4 &&
     p.z < cell.rect.z1 + 0.5
   );
-const shared = before.blocks.filter((b) => !inHome(b) && !inDolna(b));
+/** Bryły posłania i pacynek, które zasłaniały kratę szybu na antresoli. */
+const atShaft = (b: (typeof before.blocks)[number]) =>
+  b.visible === false &&
+  b.position.x > 19.5 &&
+  b.position.x < 22.5 &&
+  b.position.y > 5 &&
+  b.position.y < 7.5 &&
+  b.position.z > -13 &&
+  b.position.z < -11;
+const shared = before.blocks.filter(
+  (b) => !inHome(b) && !inDolna(b) && !atShaft(b),
+);
+it('zostawia wolne dojście do kraty szybu', () => {
+  expect(before.blocks.some(atShaft)).toBe(true);
+  expect(level.blocks.filter(atShaft)).toEqual([]);
+});
 /** Za kryjówką idą: bryła wagonu, płyta czerpni i siedem płyt Kamiennej Dolnej. */
 const PLATES = 7;
 const covers = level.blocks.slice(shared.length + 2 + PLATES);

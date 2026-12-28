@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
 import { envelope, planOf } from './_envelope.mjs';
 
 const id = 'm14-palacz';
@@ -953,6 +954,7 @@ level.blocks.push(
 );
 files.set('levels/' + id, level);
 for (const [file, data] of files) {
+  if (LEVEL_ONLY && !file.startsWith('levels/')) continue;
   const path = 'src/data/' + file + '.json';
   const json = await format(JSON.stringify(data), { parser: 'json' });
   if (
