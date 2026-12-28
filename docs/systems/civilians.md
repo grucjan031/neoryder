@@ -21,8 +21,9 @@ Pozostałe liczby są w `tuning.civilians`, dostępne w lil-gui.
 sylwetkę, doszywa mankiety, szwy, kieszenie i pas w odcieniach koloru wierzchu (nie pod kamizelką ani fartuchem)
 i łączy postać w dwie siatki na jednym szkielecie: bliską i uproszczoną daleką (próg `tuning.hub.npcDetailM`).
 Z bliska postać mruga i porusza ustami w rozmowie; śpiący i martwi mają zamknięte oczy. Więźniowie z run14
-używają tych samych głów (numer celi wybiera twarz). Jasność w mroku i chłodny brzeg sylwetki:
-`tuning.hub.npcLightFloor`, `npcEdge`.
+używają tych samych głów (numer celi wybiera twarz). Światło jest wspólne z kryjówką (`src/render/npcLight.ts`):
+`tuning.hub.npcLightFloor` doświetla w mroku, `npcLightTint` ogranicza kolor lamp na skórze i ubraniu,
+`npcEdge` to chłodny brzeg sylwetki (tylko mapy).
 
 Pokój przyjmuje opcjonalne `civilians: [{ id, position, yaw? }]` i `hideSpots`.
 Pozycja oznacza stopy, yaw jest w radianach, przód modelu to +Z. Powtórzenie

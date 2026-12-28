@@ -76,12 +76,11 @@ export class NpcSleep {
  * i ubrania, nie ginie w zupełnej czerni i ma delikatny, chłodny brzeg sylwetki.
  */
 function npcLightShader(fragment: string): string {
-  const { npcLightFloor, npcEdge } = tuning.hub;
+  const { npcEdge } = tuning.hub;
   return fragment.replace(
     '#include <opaque_fragment>',
     `outgoingLight -= totalEmissiveRadiance;
       ${KEEP_HUE_GLSL}
-      outgoingLight = max(outgoingLight, diffuseColor.rgb * ${npcLightFloor.toFixed(3)});
       float npcRim = pow(max(0.0, 1.0 - abs(dot(normal, normalize(vViewPosition)))), 3.0);
       outgoingLight += (diffuseColor.rgb * 0.5 + vec3(0.10, 0.13, 0.20)) * npcRim * ${npcEdge.toFixed(3)};
       outgoingLight += totalEmissiveRadiance;

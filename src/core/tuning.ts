@@ -4080,8 +4080,10 @@ export const tuning = {
     /** Do tej odległości (m) mieszkaniec ma pełną twarz i detale stroju; margines przeciw migotaniu. */
     npcDetailM: 9,
     npcDetailMarginM: 1,
-    /** Ludzie na mapach i drużyna: najciemniejsza część koloru w mroku i siła chłodnego brzegu sylwetki. */
-    npcLightFloor: 0.16,
+    /** Postacie neutralne: ile koloru lamp przejmują (0..1) i stałe doświetlenie w mroku. */
+    npcLightTint: 0.28,
+    npcLightFloor: 0.22,
+    /** Ludzie na mapach: siła chłodnego brzegu sylwetki. */
     npcEdge: 0.5,
     /** Od tylu metrów (+ margines) giną świecące drobiazgi stroju mniejsze niż `npcGlintSizeM`: na ekranie to jeden piksel. */
     npcGlintM: 22,
