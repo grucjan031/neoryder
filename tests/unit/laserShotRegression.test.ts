@@ -112,7 +112,11 @@ it.each([120, 480])(
       expect(projectiles.activeCount).toBe(1);
       projectiles.step(SIM_DT);
       expect(shooter.hp.current).toBeCloseTo(
-        100 - sniper.projectileDamage * tuning.melee.parryDamageMult,
+        // Blok wciśnięty tuż przed trafieniem to parowanie idealne.
+        100 -
+          sniper.projectileDamage *
+            tuning.melee.parryDamageMult *
+            tuning.melee.perfectParryDamageMult,
       );
       expect(projectiles.activeCount).toBe(0);
       // Cienka ściana także leży pomiędzy początkiem a końcem kroku.

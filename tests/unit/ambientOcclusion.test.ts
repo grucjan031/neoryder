@@ -57,7 +57,10 @@ function fixture() {
   const pipeline = createRenderPipeline(renderer as unknown as WebGLRenderer);
   const aoPasses = () =>
     passes.filter((p) => p.material && 'aoScales' in p.material.uniforms);
-  return { pipeline, passes, aoPasses };
+  // Po złożeniu obrazu może iść jeszcze wygładzanie krawędzi.
+  const composite = () =>
+    passes.filter((pass) => pass.material?.uniforms.aoAmount).at(-1)!;
+  return { pipeline, passes, aoPasses, composite };
 }
 
 describe('warunki cienia otoczenia', () => {
@@ -118,7 +121,7 @@ describe('przebiegi cienia', () => {
     const f = fixture();
     f.pipeline.render(new Scene(), new PerspectiveCamera(), 0);
     expect(f.aoPasses().map((p) => p.width)).toEqual([160, 160, 160]);
-    const composite = f.passes.at(-1)!.material!;
+    const composite = f.composite().material!;
     expect(composite.uniforms.aoAmount!.value).toBe(tuning.ao.strength);
     expect(composite.uniforms.aoEnemy!.value).toBe(tuning.ao.enemyShare);
     expect(f.aoPasses()[0]!.material!.uniforms.aoSamples!.value).toBe(
@@ -139,7 +142,7 @@ describe('przebiegi cienia', () => {
     applyTheme(resolveTheme('neonStreet', ''));
     f.pipeline.render(new Scene(), new OrthographicCamera(), 0);
     expect(f.aoPasses()).toHaveLength(0);
-    expect(f.passes.at(-1)!.material!.uniforms.aoAmount!.value).toBe(0);
+    expect(f.composite().material!.uniforms.aoAmount!.value).toBe(0);
     f.pipeline.dispose();
   });
 
@@ -147,7 +150,7 @@ describe('przebiegi cienia', () => {
     applyTheme(resolveTheme('neonStreet', ''));
     const f = fixture();
     f.pipeline.render(new Scene(), new PerspectiveCamera(), 0);
-    const shader = f.passes.at(-1)!.material!.fragmentShader;
+    const shader = f.composite().material!.fragmentShader;
     const main = shader.slice(shader.indexOf('void main()'));
     const order = [
       'celStrength * plain',

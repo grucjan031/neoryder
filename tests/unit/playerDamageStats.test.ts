@@ -125,7 +125,10 @@ describe('attackSpeed', () => {
       blade.step(SIM_DT, input(['block']));
       blade.step(tuning.melee.parryWindowMs / 1000 - 0.001, input(['block']));
       expect(blade.interceptProjectile(hit)).toBe(true);
-      blade.step(0.002, input(['block']));
+      // Udane parowanie przedłuża okno, dlatego koniec okna sprawdza nowy blok.
+      blade.reset();
+      blade.step(SIM_DT, input(['block']));
+      blade.step(tuning.melee.parryWindowMs / 1000 + 0.001, input(['block']));
       expect(blade.interceptProjectile(hit)).toBe(false);
       blade.reset();
       blade.step(SIM_DT, input(['attack'], ['attack']));

@@ -85,7 +85,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   for (const theme of themeDefinitions.values())
     expect(themeSchema.safeParse(theme).success).toBe(true);
   const white = themeDefinitions.get('white')!;
-  // Pola niezależne od motywu: reaktor, stożki kamer M16, oprawa areny symulacji i bossów.
+  // Pola niezależne od motywu: reaktor, stożki kamer M16, oprawa areny symulacji, bossów i Chimery.
   const {
     fusionReactor,
     stealthCone,
@@ -96,6 +96,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     infernex,
     kane,
     twin,
+    chimera,
     doorSlideS,
     ...themeDefaults
   } = defaults;
@@ -109,6 +110,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   expect(tuning.render.infernex).toBe(infernex);
   expect(tuning.render.kane).toBe(kane);
   expect(tuning.render.twin).toBe(twin);
+  expect(tuning.render.chimera).toBe(chimera);
   expect(tuning.render.doorSlideS).toBe(doorSlideS);
   expect(() => loadThemeDefinitions([white, white])).toThrow('Powtórzony');
   expect(
@@ -307,17 +309,18 @@ it('neon dodaje tylko trzy passy odbić i trzy cienia otoczenia w 1/2, a white n
   const camera = new PerspectiveCamera();
   camera.position.y = 2;
   pipeline.render(scene, camera, 0.016);
-  expect(sizes).toHaveLength(8);
+  expect(sizes).toHaveLength(9);
   sizes.length = 0;
   const restore = applyTheme(themeDefinitions.get('neonStreet')!);
   pipeline.render(scene, camera, 0.016);
-  expect(sizes).toHaveLength(14);
+  // + mapa cieni światła kluczowego (2048) i wygładzanie krawędzi
+  expect(sizes).toHaveLength(16);
   expect(sizes.filter((s) => s === '160x90')).toHaveLength(7);
   expect(renderer.clippingPlanes).toEqual([]);
   expect(scene.overrideMaterial).toBeNull();
   restore();
   sizes.length = 0;
   pipeline.render(scene, camera, 0.016);
-  expect(sizes).toHaveLength(8);
+  expect(sizes).toHaveLength(9);
   pipeline.dispose();
 });

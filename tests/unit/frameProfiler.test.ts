@@ -326,8 +326,8 @@ it('integracja: każdy przebieg high, low i impuls są mierzone bez zmiany liczb
   pipeline.render(scene, camera, 0.016);
   profiler.end();
   profiler.endFrame(scene, 0.016);
-  expect(drawing.render).toHaveBeenCalledTimes(12);
-  expect(profiler.averages.counters.calls).toBe(12);
+  expect(drawing.render).toHaveBeenCalledTimes(13);
+  expect(profiler.averages.counters.calls).toBe(13);
   for (const stage of [
     'color',
     'normals',
@@ -341,11 +341,12 @@ it('integracja: każdy przebieg high, low i impuls są mierzone bez zmiany liczb
     'bloomBlurY2',
     'composite',
     'postFx',
+    'fxaa',
   ] as const) {
     expect(begin).toHaveBeenCalledWith(stage);
     expect(profiler.averages.stages[stage].cpuMs).toBe(1);
   }
-  expect(profiler.averages.stages.pipeline.cpuMs).toBe(12);
+  expect(profiler.averages.stages.pipeline.cpuMs).toBe(13);
   expect(profiler.averages.stages.reflections.cpuMs).toBe(3);
   expect(profiler.averages.stages.bloom.cpuMs).toBe(5);
   applyQuality('low');
@@ -358,7 +359,7 @@ it('integracja: każdy przebieg high, low i impuls są mierzone bez zmiany liczb
     'pipeline',
     'color',
   ]);
-  expect(drawing.render).toHaveBeenCalledTimes(13);
+  expect(drawing.render).toHaveBeenCalledTimes(14);
   pipeline.dispose();
   profiler.dispose();
 });
