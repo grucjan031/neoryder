@@ -62,11 +62,6 @@
       "gain": 0.25
     },
     {
-      "kind": "jukebox",
-      "position": { "x": -12.4, "y": 1.2, "z": -15.2 },
-      "radiusM": 13
-    },
-    {
       "kind": "crowd",
       "position": { "x": -5, "y": 1.4, "z": -18.5 },
       "radiusM": 12,

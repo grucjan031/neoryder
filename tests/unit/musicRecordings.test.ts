@@ -79,13 +79,12 @@ function setup(
     resume: async () => {},
   };
   const raw = structuredClone(musicData) as {
-    loops: Record<string, { recordings?: object[] }>;
+    loops: Record<string, { recordings: object[] }>;
   };
-  for (const loop of Object.values(raw.loops)) delete loop.recordings;
-  for (const [id, recordings] of Object.entries(tracks))
-    raw.loops[id]!.recordings = recordings;
+  for (const [id, loop] of Object.entries(raw.loops))
+    loop.recordings = tracks[id as MusicLoopId] ?? [{ file: `brak-${id}.mp3` }];
   const loadTrack = vi.fn(async (file: string) => {
-    if (file === opts.fail) throw new Error('404');
+    if (file === opts.fail || file.startsWith('brak-')) throw new Error('404');
     return new TextEncoder().encode(file).buffer as ArrayBuffer;
   });
   const music = new MusicSystem(loadMusic(raw), {
@@ -106,7 +105,7 @@ function setup(
     starts,
     loadTrack,
     run,
-    notes: () => oscillators,
+    synthNotes: () => oscillators,
   };
 }
 
@@ -120,24 +119,22 @@ const track = (file: string, extra = {}) => ({
 
 it('pliki utworów z music.json istnieją', () => {
   for (const loop of Object.values(loadMusic(musicData).loops))
-    for (const { file } of loop.recordings ?? [])
+    for (const { file } of loop.recordings)
       expect(existsSync(`public/assets/music/${file}`), file).toBe(true);
 });
 
 describe('nagrane utwory', () => {
-  it('do wczytania gra synteza, potem nagranie od początku pliku', async () => {
+  it('do wczytania jest cisza, potem nagranie od początku pliku', async () => {
     const t = setup({ calm: [track('calm.mp3')] });
     t.music.setState('calm');
     t.music.update();
-    expect(t.notes()).toBeGreaterThan(0);
     expect(t.starts).toEqual([]);
+    expect(t.music.playing).toBeNull();
     await flush();
-    t.music.update();
+    t.run(10);
     expect(t.starts).toHaveLength(1);
     expect(t.starts[0]).toMatchObject({ file: 'calm.mp3', offset: 0 });
-    const notes = t.notes();
-    t.run(10);
-    expect(t.notes()).toBe(notes);
+    expect(t.synthNotes()).toBe(0);
     expect(t.loadTrack).toHaveBeenCalledOnce();
   });
 
@@ -164,25 +161,66 @@ describe('nagrane utwory', () => {
     expect(bare).toMatchObject({ startS: 0, endS: 90, leadS: 0 });
   });
 
-  it('brak pliku zostawia syntezę i nie pobiera go w kółko', async () => {
+  it('brak pliku to cisza bez syntezy, a plik nie jest pobierany w kółko', async () => {
     const t = setup({ calm: [track('calm.mp3')] }, { fail: 'calm.mp3' });
     t.music.setState('calm');
     await flush();
     t.run(20);
     expect(t.starts).toEqual([]);
-    expect(t.notes()).toBeGreaterThan(20);
+    expect(t.synthNotes()).toBe(0);
     expect(t.loadTrack).toHaveBeenCalledOnce();
   });
 
-  it('czekając na plik walki, gra poprzedni utwór; po musicWaitS wchodzi synteza', () => {
-    const t = setup({ combat: [track('combat.mp3')] });
-    t.loadTrack.mockReturnValue(new Promise(() => {}));
+  it('wariant z błędem jest pomijany, gra drugi', async () => {
+    const t = setup(
+      { calm: [track('a.mp3'), track('b.mp3')] },
+      { fail: 'a.mp3' },
+    );
     t.music.setState('calm');
-    t.music.update();
+    for (let i = 0; i < 3; i++) {
+      await flush();
+      t.run(t.ctx.currentTime + 1);
+    }
+    expect(t.starts.map((s) => s.file)).toEqual(['b.mp3']);
+  });
+
+  it('czekając na plik walki, gra poprzedni utwór, a potem w niego przechodzi', async () => {
+    const t = setup({
+      calm: [track('calm.mp3')],
+      combat: [track('combat.mp3')],
+    });
+    t.music.setState('calm');
+    await flush();
+    t.run(5);
     t.music.setState('combat');
+    t.run(20);
     expect(t.music.playing).toBe('calm');
-    t.run(tuning.audio.musicWaitS + 0.5);
+    await flush();
+    t.music.update();
     expect(t.music.playing).toBe('combat');
+    expect(t.starts.map((s) => s.file)).toEqual(['calm.mp3', 'combat.mp3']);
+  });
+
+  it('po musicRotateS w jednym stanie wchodzi następny wariant; jedyny utwór gra dalej', async () => {
+    const wait = tuning.audio.musicRotateS;
+    const t = setup({ calm: [track('a.mp3'), track('b.mp3')] }, { seed: '1' });
+    t.music.setState('calm');
+    await flush();
+    t.run(wait - 5);
+    expect(new Set(t.starts.map((s) => s.file)).size).toBe(1);
+    t.run(wait + 1);
+    await flush();
+    t.run(wait + 5);
+    const files = [...new Set(t.starts.map((s) => s.file))];
+    expect(files.sort()).toEqual(['a.mp3', 'b.mp3']);
+    expect(t.music.playing).toBe('calm');
+
+    const single = setup({ calm: [track('a.mp3')] });
+    single.music.setState('calm');
+    await flush();
+    single.run(wait * 2);
+    const { starts } = single;
+    expect(starts.slice(1).every((s) => s.offset === 4)).toBe(true);
   });
 
   it('utwór wczytany z góry wchodzi od razu', async () => {
@@ -197,15 +235,25 @@ describe('nagrane utwory', () => {
 
   it('warianty zmieniają się przy kolejnych wejściach, pierwszy zależy od seeda', async () => {
     const order = async (seed: string) => {
-      const t = setup({ combat: [track('a.mp3'), track('b.mp3')] }, { seed });
+      const t = setup(
+        {
+          calm: [track('calm.mp3')],
+          combat: [track('a.mp3'), track('b.mp3')],
+        },
+        { seed },
+      );
       for (let i = 0; i < 3; i++) {
         t.music.setState('calm');
+        await flush();
         t.run(t.ctx.currentTime + 3);
         t.music.setState('combat');
         await flush();
         t.run(t.ctx.currentTime + 3);
       }
-      return t.starts.map((s) => s.file[0]).join('');
+      return t.starts
+        .filter((s) => s.file !== 'calm.mp3')
+        .map((s) => s.file[0])
+        .join('');
     };
     const orders = await Promise.all(['1', '2', '3', '4', '5'].map(order));
     expect(new Set(orders)).toEqual(new Set(['aba', 'bab']));

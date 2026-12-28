@@ -1,11 +1,7 @@
 import { expect, it } from 'vitest';
-import {
-  concertSong,
-  isHumming,
-  renderSong,
-  songDurationS,
-  songEvents,
-} from '../../src/audio/concertSong';
+import { concertSong } from '../../src/audio/concertSong';
+import { LoopLibrary, loadLoops } from '../../src/audio/loops';
+import type { AudioBackend } from '../../src/audio/synth';
 import { EventBus } from '../../src/core/events';
 import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
@@ -49,30 +45,35 @@ it('wyjście z baru oddaje głos szafie, powrót ją ucisza; koniec z daleka nie
   expect(phases).toEqual(['start', 'near', 'far', 'near', 'far', 'end']);
 });
 
-it('piosenka mieści się w czasie, a dźwięk jest powtarzalny i bez przesteru', () => {
-  const { plucks, hums } = songEvents(concertSong);
-  const duration = songDurationS(concertSong);
-  expect(plucks.length).toBeGreaterThan(100);
-  for (const { atS } of [...plucks, ...hums])
-    expect(atS).toBeLessThan(duration);
-  expect(isHumming(hums, hums[0]!.atS + 0.01)).toBe(true);
-  expect(isHumming(hums, 0)).toBe(false);
-  const rate = 8000;
-  const render = () => {
-    const data = new Float32Array(Math.ceil(duration * rate));
-    const parts = renderSong(
-      concertSong,
-      data,
-      rate,
-      tuning.audio.concert,
-      new Rng('song'),
-    );
-    while (!parts.next().done);
-    return data;
+it('koncert to nagranie grane raz od miejsca, w którym jest piosenka', async () => {
+  const param = () => ({ value: 0, setValueAtTime: () => {} });
+  const node = () => ({ connect: () => {}, disconnect: () => {} });
+  const starts: number[] = [];
+  const source = {
+    ...node(),
+    loop: true,
+    start: (_at: number, offset: number) => starts.push(offset),
+    stop: () => {},
   };
-  const a = render();
-  expect(render()).toEqual(a);
-  const peak = a.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-  expect(peak).toBeGreaterThan(0.2);
-  expect(peak).toBeLessThan(1.6);
+  const ctx = {
+    currentTime: 0,
+    createGain: () => ({ ...node(), gain: param() }),
+    createStereoPanner: () => ({ ...node(), pan: param() }),
+    createBufferSource: () => source,
+    decodeAudioData: async () => ({}),
+  } as unknown as AudioBackend;
+  const loops = loadLoops();
+  expect(loops.ambience.concert!.lengthS).toBe(concertSong.durationS);
+  const library = new LoopLibrary(
+    ctx,
+    loops,
+    tuning.audio,
+    async () => new ArrayBuffer(1),
+  );
+  const out = ctx.createGain();
+  expect(library.create('concert', out, new Rng('k'), 12)).toBeNull();
+  await library.request('concert');
+  library.create('concert', out, new Rng('k'), 12);
+  expect(source.loop).toBe(false);
+  expect(starts).toEqual([12]);
 });
