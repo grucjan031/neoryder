@@ -6,7 +6,7 @@ import { CollisionGroup, interactionGroups } from '../physics';
 import { Health } from '../combat/damage';
 import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
-import { deathDirection, deathDuration } from './enemyDeath';
+import { deathDirection, deathDuration, heldDeath } from './enemyDeath';
 import { turnToward, updateBodyPose } from './locomotion';
 import type { Enemy, EnemySnapshot, EnemyState } from './types';
 import type { EntityId } from '../core/events';
@@ -227,6 +227,7 @@ export class Medic implements Enemy {
           this.current.death = {
             dir: deathDirection(dir),
             durationS: deathDuration(tags, ctx.tuning.enemies, this.definition),
+            ...heldDeath(ctx.bus, this.id),
           };
           this.change('dead');
         }

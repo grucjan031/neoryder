@@ -1,3 +1,4 @@
+import { plasmaBladeDefinition } from '../../src/combat/melee/bladeSchema';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { DamageSystem, Health, Hurtboxes } from '../../src/combat/damage';
 import {
@@ -316,4 +317,56 @@ describe('obrona wrogów i znacznik', () => {
       }
     },
   );
+});
+
+it('style zmieniają obraz bez opóźnienia zabójstwa, nagród i ochrony', () => {
+  const f = setup(),
+    styles: string[] = [];
+  f.bus.on('execute_performed', (e) => styles.push(e.style!));
+  const system = new ExecuteSystem({
+    ...f,
+    tuning: f.t,
+    blade: () => plasmaBladeDefinition,
+    enemies: () => f.enemies,
+    aim: () => ({ origin: { x: 0, y: 1, z: 0 }, dir: { x: 0, y: 0, z: -1 } }),
+  });
+  for (let i = 0; i < 3; i++) {
+    const enemy = f.spawn();
+    expect(system.tryExecute()).toBe(true);
+    expect(enemy.health.dead).toBe(true);
+    expect(f.addEnergy).toHaveBeenNthCalledWith(i + 1, 20);
+    expect(f.heal).toHaveBeenNthCalledWith(i + 1, 3);
+    system.advancePresentation(0);
+    system.step(0.399);
+    expect(system.invulnerable()).toBe(true);
+    system.step(0.002);
+    expect(system.invulnerable()).toBe(false);
+  }
+  expect(styles).toEqual(['pierce', 'cleave', 'pierce']);
+  system.dispose();
+});
+
+it('kontakt i rozpad w czasie gracza, hitstop nie przesuwa dźwięku', () => {
+  const f = setup(),
+    play = vi.fn();
+  const system = new ExecuteSystem({
+    ...f,
+    play,
+    tuning: f.t,
+    blade: () => plasmaBladeDefinition,
+    enemies: () => f.enemies,
+    aim: () => ({ origin: { x: 0, y: 1, z: 0 }, dir: { x: 0, y: 0, z: -1 } }),
+  });
+  f.spawn();
+  expect(system.tryExecute()).toBe(true);
+  system.advancePresentation(0);
+  system.advancePresentation(0.069);
+  expect(play).not.toHaveBeenCalled();
+  system.advancePresentation(0.002);
+  expect(play.mock.calls[0]?.[0]).toBe('hitLight');
+  system.advancePresentation(0.138);
+  expect(play).toHaveBeenCalledTimes(1);
+  system.advancePresentation(0.002);
+  expect(play.mock.calls[1]?.[0]).toBe('kill');
+  system.dispose();
 });

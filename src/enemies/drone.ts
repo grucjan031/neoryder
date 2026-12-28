@@ -1,4 +1,4 @@
-import { deathDirection, deathDuration } from './enemyDeath';
+import { deathDirection, deathDuration, heldDeath } from './enemyDeath';
 import { arrivalSpeed, steerVelocity, updateBodyPose } from './locomotion';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import {
@@ -196,6 +196,7 @@ export class Drone implements Enemy {
         this.current.death = {
           dir: deathDirection(dir),
           durationS: deathDuration(tags, ctx.tuning.enemies),
+          ...heldDeath(ctx.bus, this.id),
         };
         this.transition('dead');
       }),

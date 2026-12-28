@@ -1,3 +1,15 @@
+import { executionCamera } from '../render/fppBlade';
+import {
+  executionCue,
+  presentations,
+  type ExecutionStyle,
+} from '../combat/melee/executionStyle';
+import { SIM_DT } from '../core/loop';
+import { DebrisSystem } from '../vfx/debris';
+import { DebrisRenderer } from '../vfx/debrisRenderer';
+import { EnemyShatter } from '../vfx/enemyShatter';
+import { enemyDefinitions } from '../enemies/registry';
+import { defaultModel } from '../enemies/enemyView';
 import { FppViewModel } from '../render/fppViewModel';
 import {
   queryBladeArc,
@@ -141,6 +153,13 @@ export class MeleeTest implements Scene {
   private playerSpawn!: Vec3;
   private fpsCamera!: FpsCamera;
   protected blade!: PlasmaBlade;
+  private preview?: ExecutionStyle;
+  private manual = false;
+  private repeatS = 0;
+  private targetId?: string;
+  private debris?: DebrisSystem;
+  private debrisView?: DebrisRenderer;
+  private shatter?: EnemyShatter;
   private execute: ExecuteSystem | null = null;
   private executeTarget: EntityId | null = null;
   private readonly flyingBlade = new FlyingBlade();
@@ -178,6 +197,17 @@ export class MeleeTest implements Scene {
 
   async init(ctx: GameContext, three: ThreeScene): Promise<void> {
     this.ctx = ctx;
+    if (
+      ctx.debug &&
+      this.id === 'melee-test' &&
+      typeof location !== 'undefined'
+    ) {
+      const params = new URLSearchParams(location.search),
+        style = params.get('execute');
+      if (style && Object.hasOwn(ctx.tuning.melee.executeStyles, style))
+        this.preview = style as ExecutionStyle;
+      this.targetId = params.get('target') ?? undefined;
+    }
     this.three = three;
     this.explosionView = new ExplosionRenderer(ctx.bus);
     this.root.add(this.explosionView.root);
@@ -345,6 +375,19 @@ export class MeleeTest implements Scene {
     this.root.add(this.fppView.root, this.arcDebug, this.lightningView.root);
     this.world.step();
     this.registerCommands();
+    if (this.execute) {
+      this.debris = new DebrisSystem({
+        maxDebris: ctx.tuning.vfx.maxDebris,
+        tuning: ctx.tuning.vfx,
+        seed: 3,
+      });
+      this.debrisView = new DebrisRenderer(this.debris);
+      this.root.add(this.debrisView.root);
+      this.shatter = new EnemyShatter(ctx.bus, this.debris, {
+        tuning: ctx.tuning,
+        positionOf: (id) => this.dummies.find((d) => d.id === id)?.pos ?? null,
+      });
+    }
     this.off.push(
       // Odrzut manekinów: impuls z damage_dealt.knockback (masa 1) w kierunku ciosu.
       ctx.bus.on('damage_dealt', ({ target, dir, knockback }) => {
@@ -360,7 +403,9 @@ export class MeleeTest implements Scene {
       ctx.bus.on('enemy_killed', ({ id }) => {
         const dummy = this.dummies.find((d) => d.id === id);
         if (dummy) {
-          dummy.model.visible = false;
+          dummy.model.visible = !!executionCue(ctx.bus, id);
+          dummy.vel = { x: 0, y: 0, z: 0 };
+          for (const collider of dummy.colliders) collider.setEnabled(false);
           dummy.respawnS = ctx.tuning.damage.respawnS;
         }
       }),
@@ -394,6 +439,9 @@ export class MeleeTest implements Scene {
     this.execute?.dispose();
     this.executeTarget = null;
     this.execute = new ExecuteSystem({
+      blade: () => this.blade.definition,
+      reduceMotion: () => loadSettings().reduceMotion,
+      play: (name, point) => this.ctx.audio?.play(name, { point }),
       bus: this.ctx.bus,
       damage: this.damage,
       tuning: this.ctx.tuning,
@@ -413,16 +461,27 @@ export class MeleeTest implements Scene {
       typeof location === 'undefined'
         ? null
         : new URLSearchParams(location.search).get('blade');
-    return resolveBlade(DEFAULT_BLADE_ID, requested);
+    return resolveBlade(
+      DEFAULT_BLADE_ID,
+      requested ??
+        (this.preview === 'scissors'
+          ? 'twinBlades'
+          : this.preview === 'whirl'
+            ? 'staffBlade'
+            : null),
+    );
   }
 
   private async loadAssets(): Promise<void> {
     if (!this.loadModels) return;
     try {
+      const def = enemyDefinitions.get(this.targetId ?? '');
+      const model = def?.model ?? defaultModel(def?.kind ?? 'trooper');
       const trooper = await new GLTFLoader().loadAsync(
-        '/assets/models/enemy_trooper.glb',
+        '/assets/models/' + model + '.glb',
       );
       applyStyle(trooper.scene);
+      trooper.scene.scale.setScalar(def?.modelScale ?? 1);
       this.dummyTemplate = trooper.scene;
     } catch {
       // Bryły zastępcze zostają — scena jest grywalna bez modeli.
@@ -628,8 +687,31 @@ export class MeleeTest implements Scene {
       this.off.push(
         commands.register(
           'execute',
-          'execute prepare — osłabia manekiny · execute ready — wypisuje gotowe ID',
+          'execute prepare | ready | style <styl> | replay | step <n>',
           ([action, extra]) => {
+            if (
+              action === 'style' &&
+              extra &&
+              Object.hasOwn(this.ctx.tuning.melee.executeStyles, extra)
+            ) {
+              this.preview = extra as ExecutionStyle;
+              this.manual = false;
+              this.replayExecution();
+              return extra;
+            }
+            if (action === 'replay') {
+              this.replayExecution();
+              return this.preview ?? 'pierce';
+            }
+            if (action === 'step') {
+              const count = Number(extra ?? 1);
+              if (!Number.isSafeInteger(count) || count < 0)
+                return 'Użycie: execute step <n>';
+              if (!this.preview || this.repeatS === 0) this.replayExecution();
+              this.manual = true;
+              for (let i = 0; i < count; i++) this.stepPreview(SIM_DT);
+              return JSON.stringify(this.blade.view().execution);
+            }
             if (!extra && action === 'ready')
               return JSON.stringify(this.execute?.readyIds() ?? []);
             if (extra || action !== 'prepare')
@@ -697,8 +779,11 @@ export class MeleeTest implements Scene {
 
   reset(): void {
     for (const d of this.dummies) {
+      this.shatter?.respawn(d.id, d.kind);
       d.health.reset();
+      d.model.rotation.x = 0;
       d.model.visible = true;
+      for (const c of d.colliders) c.setEnabled(true);
       d.respawnS = null;
       this.moveDummy(d, { ...d.spawnPosition });
       d.vel = { x: 0, y: 0, z: 0 };
@@ -715,12 +800,99 @@ export class MeleeTest implements Scene {
     this.lightningView.render(null);
   }
 
+  private replayExecution() {
+    const d = this.dummies[0];
+    if (!d || !this.execute) return;
+    const style = (this.preview ??= 'pierce');
+    const next = bladeDefinitions.get(
+      style === 'scissors'
+        ? 'twinBlades'
+        : style === 'whirl'
+          ? 'staffBlade'
+          : DEFAULT_BLADE_ID,
+    );
+    if (next && next !== this.blade.definition) {
+      this.blade.setDefinition(next);
+      void this.fppView.setBladeDefinition(next);
+    }
+    this.blade.reset();
+    this.debris?.clear();
+    for (const other of this.dummies)
+      if (other !== d) other.model.visible = false;
+    const { origin, dir } = this.aim();
+    this.moveDummy(d, {
+      x: origin.x + dir.x * 2,
+      y: 0,
+      z: origin.z + dir.z * 2,
+    });
+    d.model.visible = true;
+    d.model.rotation.x = 0;
+    d.health.reset();
+    const timing = this.ctx.tuning.melee.executeStyles[style],
+      scale = this.blade.definition.timeScale;
+    presentations(this.ctx.bus).set(d.id, {
+      style,
+      point: d.position,
+      dir,
+      timeS: 0,
+      contactS: timing.contactS * scale,
+      endS: (timing.contactS + timing.holdS) * scale,
+      color: this.blade.definition.element?.glow,
+    });
+    this.shatter?.respawn(
+      d.id,
+      enemyDefinitions.get(this.targetId ?? '')?.kind ?? 'dummy',
+    );
+    this.damage.deal(d.id, {
+      source: this.player.id,
+      amount: d.health.max * 10,
+      tags: ['#melee', '#execute'],
+      point: d.position,
+      dir,
+    });
+    this.blade.showExecution(style);
+    this.updateShatter(0);
+    this.repeatS = this.ctx.tuning.melee.executeReplayS;
+  }
+  private stepPreview(dt: number) {
+    this.execute?.advancePresentation(dt);
+    this.blade.step(dt, {
+      held: new Set(),
+      pressed: new Set(),
+      released: new Set(),
+      lookDelta: { x: 0, y: 0 },
+    });
+    this.updateShatter(dt);
+  }
+  private updateShatter(dt: number) {
+    this.debris?.step(dt);
+    this.shatter?.step(dt);
+    for (const d of this.dummies)
+      if (d.respawnS !== null) {
+        const cue = executionCue(this.ctx.bus, d.id);
+        d.model.visible = !!cue;
+        if (cue)
+          d.model.rotation.x =
+            cue.style === 'plunge' ? -1.4 : (-0.14 * cue.timeS) / cue.endS;
+        else d.model.rotation.x = 0;
+      }
+  }
   step(dt: number, input: InputSnapshot): void {
+    if (this.preview) {
+      if (!this.manual && dt > 0) {
+        this.repeatS -= dt;
+        if (this.repeatS <= 1e-9) this.replayExecution();
+        else this.stepPreview(dt);
+      }
+      return;
+    }
     this.previous = this.player.getState();
     const pdt = this.ctx.feel?.playerDt(dt) ?? dt;
     this.player.step(pdt, input);
     if (input.pressed.has('inspect')) this.fppView.inspect();
+    this.execute?.advancePresentation(pdt);
     this.blade.step(pdt, input);
+    this.updateShatter(dt);
     this.stepPowers(pdt, input);
     if (dt <= 0) return;
     this.projectileView.capturePrevious();
@@ -734,8 +906,10 @@ export class MeleeTest implements Scene {
       if (d.respawnS === null) continue;
       d.respawnS -= dt;
       if (d.respawnS <= 0) {
+        this.shatter?.respawn(d.id, d.kind);
         d.health.reset();
         d.model.visible = true;
+        for (const c of d.colliders) c.setEnabled(true);
         d.respawnS = null;
         this.moveDummy(d, { ...d.spawnPosition });
         d.vel = { x: 0, y: 0, z: 0 };
@@ -751,6 +925,7 @@ export class MeleeTest implements Scene {
   render(alpha: number, frameDt = 1 / 60): void {
     const camera = this.ctx.camera;
     const view = this.blade.view();
+    this.debrisView?.render(alpha, camera?.position);
     this.projectileView.render(alpha);
     if (this.label) {
       const hp = this.dummies
@@ -776,6 +951,9 @@ export class MeleeTest implements Scene {
     );
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
     camera.rotation.set(pose.pitch, pose.yaw, pose.roll, 'YXZ');
+    const execution = this.blade.view().execution;
+    if (execution?.style && !loadSettings().reduceMotion)
+      executionCamera(camera, execution, this.ctx.tuning.melee);
     if (Math.abs(camera.fov - pose.fov) > 1e-3) {
       camera.fov = pose.fov;
       camera.updateProjectionMatrix();
@@ -790,6 +968,7 @@ export class MeleeTest implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'execution') return this.blade.view().execution;
     if (name === 'dummyHp') return this.dummies.map((d) => d.health.current);
     if (name === 'bladeState') return this.blade.view().state;
     if (name === 'bladeId') return this.blade.definition.id;
@@ -806,6 +985,8 @@ export class MeleeTest implements Scene {
     if (this.disposed) return;
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
+    this.shatter?.dispose();
+    this.debrisView?.dispose();
     this.blade?.dispose();
     this.fppView?.dispose();
     this.flyingBlade?.dispose();

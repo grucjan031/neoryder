@@ -1,3 +1,9 @@
+import { tuning as defaults } from '../core/tuning';
+import {
+  executionCue,
+  type ExecutionCue,
+} from '../combat/melee/executionStyle';
+import type { EventBus } from '../core/events';
 import { normalize } from '../core/math';
 import type { Vec3 } from '../core/math';
 import type { Tuning } from '../core/tuning';
@@ -14,7 +20,11 @@ export function deathDuration(
   tuning: Tuning['enemies'],
   definition?: EnemyDefinition,
 ): number {
-  if (tags.includes('#execute')) return 0;
+  if (tags.includes('#execute')) {
+    if (definition?.id === 'colossus') return 0;
+    const timing = defaults.melee.executeStyles.pierce;
+    return timing.contactS + timing.holdS;
+  }
   if (!definition || !hasDeathClip(definition)) return tuning.deathCollapseS;
   return definition.boss ? tuning.bossDeathClipS : tuning.deathCollapseClipS;
 }
@@ -44,4 +54,16 @@ export function deathPose(
     slide: deathSlide(progress, tuning, definition),
     drop: drone ? progress * progress * tuning.deathCollapseDroneDropM : 0,
   };
+}
+
+export function heldDeath(bus: EventBus, id: number) {
+  const execution = executionCue(bus, id);
+  return execution && !execution.immediate
+    ? { execution, durationS: execution.endS }
+    : undefined;
+}
+export function heldCue(death?: {
+  durationS: number;
+}): ExecutionCue | undefined {
+  return (death as { execution?: ExecutionCue } | undefined)?.execution;
 }

@@ -1,3 +1,9 @@
+import {
+  pickExecution,
+  presentations,
+  type ExecutionStyle,
+} from './executionStyle';
+import type { BladeDefinition } from './bladeSchema';
 import { z } from 'zod';
 import type { EntityId, EventBus } from '../../core/events';
 import type { Vec3 } from '../../core/math';
@@ -16,6 +22,10 @@ const executeRewards = z
 export interface ExecuteEnemy {
   id: EntityId;
   kind: string;
+  archetype?: string;
+  yaw?: number;
+  down?: boolean;
+  modelScale?: number;
   position: Vec3;
 }
 
@@ -25,6 +35,9 @@ export interface ExecuteDeps {
   tuning: Tuning;
   owner: EntityId;
   statuses: StatusQuery;
+  blade?(): BladeDefinition;
+  play?(sound: string, point: Vec3): void;
+  reduceMotion?(): boolean;
   enemies(): readonly ExecuteEnemy[];
   aim(): { origin: Vec3; dir: Vec3 };
   addEnergy(amount: number): void;
@@ -40,6 +53,29 @@ export class ExecuteSystem {
   private readonly readyView: EntityId[] = [];
   private invulnS = 0;
   private disposed = false;
+  private previous?: ExecutionStyle;
+
+  advancePresentation(dt: number) {
+    if (!(dt > 0)) return;
+    const active = presentations(this.deps.bus);
+    for (const [id, c] of active) {
+      const before = c.timeS;
+      c.timeS += dt;
+      if (before < c.contactS && c.timeS >= c.contactS)
+        this.deps.play?.(
+          c.style === 'pierce' || c.style === 'behead'
+            ? 'hitLight'
+            : c.style === 'rip'
+              ? 'hitGun'
+              : 'hitHeavy',
+          c.point,
+        );
+      if (c.timeS >= c.endS) {
+        this.deps.play?.('kill', c.point);
+        active.delete(id);
+      }
+    }
+  }
 
   constructor(private readonly deps: ExecuteDeps) {}
 
@@ -87,6 +123,43 @@ export class ExecuteSystem {
     // Ochrona obejmuje również synchroniczne skutki zabójstwa (np. eksplozję synergii).
     const previousInvuln = this.invulnS;
     this.invulnS = Math.max(m.executeInvulnS, this.deps.perk?.()?.invulnS ?? 0);
+    const blade = this.deps.blade?.();
+    const angleDeg =
+      target.yaw === undefined
+        ? 0
+        : (Math.acos(
+            Math.min(
+              1,
+              Math.max(
+                -1,
+                (-dx * Math.sin(target.yaw) - dz * Math.cos(target.yaw)) /
+                  (Math.hypot(dx, dz) || 1),
+              ),
+            ),
+          ) *
+            180) /
+          Math.PI;
+    const style = pickExecution({
+      ...target,
+      angleDeg,
+      offhand: blade?.offhand,
+      doubleEnded: blade?.doubleEnded,
+      previous: this.previous,
+    });
+    const timing = m.executeStyles[style],
+      scale = blade?.timeScale ?? 1;
+    const active = presentations(bus);
+    if (blade)
+      active.set(target.id, {
+        style,
+        point,
+        dir: { ...this.deps.aim().dir },
+        timeS: 0,
+        contactS: timing.contactS * scale,
+        endS: (timing.contactS + timing.holdS) * scale,
+        color: blade.element?.glow,
+        immediate: target.archetype === 'colossus',
+      });
     damage.deal(target.id, {
       // Zapas na redukcje celu (damageTaken < 1) i mnożnik gracza < 1; Health obcina do pozostałego zdrowia.
       amount: health.max * 10,
@@ -97,15 +170,18 @@ export class ExecuteSystem {
       knockback: m.executeKnockback,
     });
     if (!health.dead) {
+      active.delete(target.id);
       this.invulnS = previousInvuln;
       return false;
     }
+    if (style === 'pierce' || style === 'cleave') this.previous = style;
     this.setReady(target.id, false);
     this.deps.addEnergy(executeRewards.energy);
     this.deps.heal(executeRewards.heal);
     bus.emit('execute_performed', {
       attacker: owner,
       target: target.id,
+      ...(blade ? { style } : {}),
       point,
     });
     bus.emit('hitstop', { ms: m.executeHitstopMs });
@@ -113,17 +189,19 @@ export class ExecuteSystem {
       timeScale: m.executeSlowmoScale,
       durationS: m.executeSlowmoS,
     });
-    bus.emit('camera_shake', {
-      intensity: m.executeShake,
-      durationS: m.executeSlowmoS,
-      dir,
-    });
+    if (!this.deps.reduceMotion?.())
+      bus.emit('camera_shake', {
+        intensity: m.executeShake,
+        durationS: m.executeSlowmoS,
+        dir,
+      });
     return true;
   }
 
   dispose(): void {
     for (const id of this.ready) this.setReady(id, false);
     this.invulnS = 0;
+    presentations(this.deps.bus).clear();
     this.disposed = true;
   }
 

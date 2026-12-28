@@ -22,7 +22,7 @@ import {
   pickDodgeDir,
   pickHatch,
 } from './reachMoves';
-import { deathDirection, deathDuration } from './enemyDeath';
+import { deathDirection, deathDuration, heldDeath } from './enemyDeath';
 import { AbsorbTank } from './absorb';
 import { detonateBlast } from './explosion';
 import { inNullZone } from './nullZone';
@@ -337,6 +337,7 @@ export class Assaulter implements Enemy {
         this.current.death = {
           dir: deathDirection(dir),
           durationS: deathDuration(tags, ctx.tuning.enemies, this.definition),
+          ...heldDeath(ctx.bus, this.id),
         };
         this.transition('dead');
       }),

@@ -2438,10 +2438,10 @@ Szczegóły: `docs/systems/hazards.md`.
 ## Z3: wykończenia ostrzem
 
 - `enemy_executable: { id: EntityId; ready: boolean }` — wyłącznie zmiana gotowości.
-- `execute_performed: { attacker: EntityId; target: EntityId; point: Vec3 }` — udane wykończenie; dla synergii zdarzenie bez celu.
+- `execute_performed: { attacker: EntityId; target: EntityId; point: Vec3; style?: ExecutionStyle }` — udane wykończenie; dla synergii zdarzenie bez celu.
 - `DamageSystem.isInvulnerable(id): boolean` — odczyt okna po trafieniu i callbacku nietykalności, bez zmiany stanu.
 - `BladeDeps.tryExecute?: () => boolean` — przed startem lekkiego combo; true konsumuje atak i resetuje combo. Rzut, ciężki i dash-cięcie nie wołają haka.
-- `BladeView.execution?: { phase: 'active' | 'recovery'; phaseT: number } | null` — postęp osobnego cięcia FPP (0–1), liczony w czasie gracza z `tuning.melee.executeActiveS` i `executeRecoveryS`, skalowany przez `BladeDefinition.timeScale`. Viewmodel odczytuje go przy `state === 'idle'`.
+- `BladeView.execution` zawiera `style, timeS, durationS, contactS, endS, blendS, phase, phaseT` lub null. Starsze wywołania bez stylu zachowują parę phase i phaseT. Zegar korzysta z czasu gracza i `BladeDefinition.timeScale`.
 - `ExecuteSystem` (`combat/melee/execute.ts`): konstruktor przyjmuje bus, damage, tuning, owner, statuses (`StatusQuery`), `enemies()` (id, kind, position), `aim()` (origin, dir), `addEnergy`, `heal`; opcjonalny `castWall` odrzuca zasłonięte cele.
 - `src/data/melee/executeRewards.json`: `energy` i `heal` to skończone, nieujemne liczby walidowane przy ładowaniu. System przekazuje je do `addEnergy` i `heal` po potwierdzonej śmierci celu.
 - `step(dt)`, `tryExecute(): boolean`, `readyIds(): readonly EntityId[]`, `targetId(): EntityId | null` (odczyt celu dla HUD), `invulnerable(): boolean` (odczyt dla rejestracji gracza), `dispose()`.
@@ -3626,3 +3626,7 @@ RunEconomy obsługuje źródło implantu `event`. RoomScene nakłada źródła `
 `planTraits(sector, node, seed, threatLevel)` zwraca przydział jednostki i identyfikatory cech lub null. `waves[].groups[].traits?: string[]` wymaga jednej sztuki. Trzeci argument `WaveDirectorDeps.spawn` przenosi listę do `SpawnOptions.traits`. `EnemyManager.traits` obsługuje stan i zapytania. Zdarzenie `enemy_trait { id, trait, phase }` ma fazy spawned, telegraph, triggered i broken. Zapowiedzi emitują również enemy_telegraph. Pokój udostępnia limit żywych i pobór energii, run rozlicza premię przez addCredits.
 
 `RoomPlanner.planWaves` przyjmuje na końcu opcjonalne `forcedTrait` dla debugowania elit. `EnemyManagerOptions.drainEnergy` obsługuje Pijawkę, a `reinforce` zwraca id lub null po sprawdzeniu limitów. `trait_reinforcement { id }` dołącza posiłki do fali przez `WaveDirector.trackReinforcement` i wyłącza ich kredyty. `trait_message { text }` trafia do kolejki komunikatów HUD. `SupportHub.grantShield` przyjmuje opcjonalny callback trafienia, `refillShield(sourceId)` uzupełnia istniejącą osłonę. `query('traits')` zwraca wpisy dla par wróg–cecha z odliczaniem, stanem aktywacji, HP osłony i listą chronionych.
+
+## Egzekucje
+
+`pickExecution(context)` wybiera pierce, cleave, plunge, behead, scissors, whirl albo rip. ExecuteSystem rejestruje przed deal zegar prezentacji dla pary bus i cel. Odczytują go śmierć i EnemyShatter, a scena przesuwa go przez advancePresentation(pdt) przed krokiem ostrza. BladeView.execution udostępnia style, timeS i durationS w czasie gracza oraz phase i phaseT dla smugi. Przerwanie widoku nie anuluje rozpadu.

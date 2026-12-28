@@ -98,7 +98,12 @@ export interface GameEvents {
   /** Wieczorny koncert: początek, wyjście z zasięgu i powrót, koniec. */
   hub_concert: { phase: 'start' | 'near' | 'far' | 'end'; point: Vec3 };
   enemy_executable: { id: EntityId; ready: boolean };
-  execute_performed: { attacker: EntityId; target: EntityId; point: Vec3 };
+  execute_performed: {
+    attacker: EntityId;
+    target: EntityId;
+    point: Vec3;
+    style?: import('../combat/melee/executionStyle').ExecutionStyle;
+  };
   alarm_raised: { groupId: string };
   // F0
   run_started: { seed: string };

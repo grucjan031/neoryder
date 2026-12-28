@@ -1750,6 +1750,21 @@ export const tuning = {
   },
   /** Ostrze plazmowe (#07). Fazy ciosu w s; obrażenia i zasięg w src/data/blades/plasmaBlade.json. */
   melee: {
+    executeStyles: {
+      pierce: { contactS: 0.07, holdS: 0.14, durationS: 0.46 },
+      cleave: { contactS: 0.06, holdS: 0.05, durationS: 0.36 },
+      behead: { contactS: 0.07, holdS: 0.05, durationS: 0.38 },
+      plunge: { contactS: 0.11, holdS: 0.16, durationS: 0.54 },
+      rip: { contactS: 0.07, holdS: 0.06, durationS: 0.38 },
+      scissors: { contactS: 0.08, holdS: 0.1, durationS: 0.42 },
+      whirl: { contactS: 0.08, holdS: 0.18, durationS: 0.52 },
+    },
+    executeBlendS: 0.06,
+    executePushM: 0.1,
+    executePitchDeg: 2.5,
+    executeRollDeg: 1.7,
+    executeTurnDeg: 25,
+    executeReplayS: 1.6,
     executeHpFrac: 0.25,
     executeHpFracElite: 0.15,
     executeRangeM: 2.8,
@@ -3306,6 +3321,10 @@ export const tuning = {
     hitFlashStarSizeM: 0.55,
     /** Gwiazda trafienia bliżej kamery niż tyle metrów nie jest rysowana (zasłaniałaby ekran). */
     hitFlashCameraMinM: 1,
+    executeSplitMin: 2.2,
+    executeSplitMax: 3.4,
+    executeForward: 0.85,
+    executeTraceS: 0.12,
     killFlashS: 0.34,
     killFlashCoreM: 0.55,
     killFlashRingM: 1.7,

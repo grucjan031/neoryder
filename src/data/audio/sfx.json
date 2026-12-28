@@ -11869,7 +11869,8 @@
     {
       "event": "damage_dealt",
       "when": {
-        "killed": true
+        "killed": true,
+        "tagsNone": ["#execute"]
       },
       "sound": "kill"
     },
@@ -11890,7 +11891,8 @@
     {
       "event": "damage_dealt",
       "when": {
-        "tagsAny": ["#melee", "#power"]
+        "tagsAny": ["#melee", "#power"],
+        "tagsNone": ["#execute"]
       },
       "sound": "hitLight"
     },
