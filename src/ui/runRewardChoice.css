@@ -9,9 +9,7 @@
   padding: var(--sp-4);
   box-sizing: border-box;
   overflow: auto;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgb(255 181 71 / 10%), transparent 60%),
-    rgb(5 7 11 / 92%);
+  background: var(--screen-bg);
   color: var(--c-text);
   font: 400 var(--fs-14) / 1.5 var(--font-body);
   color-scheme: dark;
@@ -25,7 +23,7 @@
   box-sizing: border-box;
 }
 .reward-choice__title {
-  margin: 0;
+  margin: var(--sp-2) 0;
   font-size: var(--fs-26);
 }
 .reward-choice__hint {
@@ -62,9 +60,12 @@
   min-height: 19rem;
   padding: var(--sp-4);
   box-sizing: border-box;
-  border: 1px solid var(--card-line);
-  border-top: 3px solid var(--card-accent);
-  background: var(--c-panel-raise);
+  border: var(--outline);
+  background:
+    linear-gradient(var(--card-accent), var(--card-accent)) top / 100% 0.4rem
+      no-repeat,
+    var(--tone),
+    var(--c-panel-raise);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -108,10 +109,9 @@
 .reward-card:hover:not(:disabled),
 .reward-card:focus-visible {
   outline: none;
-  background: var(--c-panel-hover);
+  background-color: var(--c-panel-hover);
   border-color: var(--card-accent);
   transform: translateY(-0.2rem);
-  box-shadow: 0 0 1.5rem -0.4rem var(--card-accent);
 }
 .reward-card:disabled {
   cursor: progress;
@@ -119,18 +119,22 @@
 }
 .reward-card__key {
   position: absolute;
-  top: var(--sp-2);
-  left: var(--sp-3);
-  color: var(--c-text-faint);
-  font-size: var(--fs-12);
-  letter-spacing: 0.08em;
+  top: 0.75rem;
+  left: var(--sp-2);
+  z-index: 1;
+  padding: 0.1em 0.5em;
+  background: var(--c-warm);
+  outline: 0.14rem solid var(--ink);
+  color: var(--ink);
+  font: 700 var(--fs-14) / 1.3 var(--font-display);
+  transform: skewX(var(--slant));
 }
 .reward-card__art {
   display: grid;
   place-items: center;
   height: 8.5rem;
-  background: rgb(5 7 11 / 55%);
-  border: 1px solid var(--c-line);
+  background: var(--dots), #0d1424;
+  border: var(--outline);
   overflow: hidden;
 }
 .reward-card__canvas {
@@ -146,7 +150,6 @@
 .reward-card__glyph {
   color: var(--card-accent);
   font: 700 var(--fs-34) / 1 var(--font-display, var(--font-body));
-  letter-spacing: 0.06em;
 }
 .reward-card__body {
   display: flex;
@@ -155,22 +158,20 @@
 }
 .reward-card__rarity {
   color: var(--card-accent);
-  font-size: var(--fs-12);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--fs-14);
+  font-weight: 600;
 }
 .reward-card__name {
   color: var(--c-warm);
-  font-size: var(--fs-20);
-  font-weight: 700;
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
 .reward-card__desc {
   color: var(--c-text-muted);
 }
 .reward-card__detail {
   margin-top: auto;
-  color: var(--c-text-faint);
-  font-size: var(--fs-12);
+  color: var(--c-text-muted);
+  font-size: var(--fs-14);
 }
 
 /* Odsłonięcie: karty wchodzą jedna po drugiej, całość ≤ 0,8 s (0,35 s + 2 × 0,15 s). */

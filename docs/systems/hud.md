@@ -125,15 +125,8 @@ walki, masek skanowania i filtrów na elementach zmienianych co klatkę.
   Kierunek obrażeń i winiety zachowują dotychczasową funkcję (łuk: okrąg 250 px, wycinek 60°
   od środka, ramka 3 px `#e0262b`, 1,1 s; winieta obrażeń: `inset box-shadow 14vmin 3vmin`
   `#e0262b`, 0,35 s; winieta niskiego HP pulsuje 1,1 s, bez błysków stoi z kryciem 0,55).
-- **Meta kryjówki** (`src/ui/hub/metaBar.ts`, `.meta-bar`, `position: fixed`,
-  `top: 26px; left: 32px`, `z-index: 90`, wiersz z zawijaniem, odstępy 22/32 px, maks. szerokość
-  `100vw − 100px`, `rotateY(10deg)` grup): oddzielne grupy w lewej górze, bez pełnej belki.
-  Tożsamość (210 px, 170 px poniżej 900 px): „ISKRA // OPERATOR” 9 px, „POZIOM n” 32 px cyan, kreskowy
-  pasek XP 4 px (cyan na `#00e5ff20`) i tekst „x / y XP” (11 px, `#a0b8c6`; na
-  maks. poziomie „MAX”). Obok NOX (ikona bursztyn `#ffae1a`, wartość 28 px `#ffe1a3`,
-  podkreślenie bursztyn) z
-  etykietą 9 px „NOX:”. Wolne punkty: „Punkty talentów: n” (12 px; `#92a8b8`, a
-  przy n > 0 kolor `#ffcf77` i pulsowanie do krycia 0,55 w 1,6 s, romb pełny).
+- **Meta kryjówki** (`src/ui/hub/metaBar.ts`, `.meta-bar`): pasek na całą szerokość u góry. Po lewej tabliczka „Poziom n”, skośny pasek
+  doświadczenia i „x / y XP” (na maks. poziomie „MAX”), po prawej NOX i wolne punkty talentów (bursztynowe, gdy są).
   Pasek odświeża się po zdarzeniach `meta_rewards`, `level_up`, `talents_changed`,
   `unlock_purchased`, `loadout_changed`, `threat_selected`.
   W debug (`import.meta.env.DEV` lub `?debug=1`) lewy margines 108 px
@@ -152,24 +145,7 @@ Kontrola ręczna: `?scene=room-test&room=run28&debug=1`, `?scene=room-test&room=
 
 ## Wspólny język interfejsu
 
-Tokeny w `src/ui/styles.css` (`:root`, prefiks `--ui-`): font Rajdhani dla
-wszystkich ekranów, cyan tylko dla elementów gracza i fokusu, magenta dla
-Rezonansu, czerwień dla zagrożenia; informacje (Kredyty, podpowiedzi) bursztyn,
-leczenie zieleń, hybrydy i synergie fiolet. Panele (menu, pauza, ustawienia,
-ekrany runu, stacje kryjówki) mają tę samą ramkę z narożnikami (`--ui-frame`),
-małą etykietę nad tytułem (np. `ISKRA // WSTRZYMANO`) i wielkie litery w
-nagłówkach. Mikroanimacje wejścia trwają 160–240 ms i są wyłączane przez
-`prefers-reduced-motion`.
-
-Wartości tokenów: `--ui-cyan #00e5ff`, `--ui-magenta #ff2bd6`, `--ui-danger #e0262b`
-(tekst `--ui-danger-text #ff6b6f`), `--ui-amber #ffae1a`, `--ui-violet #8a5cff`
-(tekst `#ad92ff`), `--ui-blue #3d7bff` (tekst `#7aa4ff`), `--ui-green #6dff4a`,
-`--ui-warm #fff1d6`, `--ui-text #edf7ff`, `--ui-muted #a9bccb`, `--ui-faint #7d93a3`,
-`--ui-bg #040810`, `--ui-panel rgba(6,12,24,.92)`, `--ui-panel-solid #070d1a`,
-`--ui-raise rgba(12,22,38,.9)`, `--ui-line rgba(0,229,255,.22)`,
-`--ui-line-strong rgba(0,229,255,.6)`, `--ui-focus` (ramka 1 px `--ui-bg` + 3 px cyan),
-`--ui-in 200ms cubic-bezier(.2,.8,.2,1)`; `--ui-frame` rysuje cyanowe narożniki
-(ramiona 14 px, linia 1 px), `--ui-scan` to poziome linie `rgba(0,229,255,.025)` co 3 px.
+Tokeny, komponenty i zasady okienek: `docs/systems/ui.md`, „Język wizualny okienek”.
 Podpowiedź utraty pointer locka: środek ekranu, szer. `min(420px, 100vw − 32px)`, tło
 `#0b1220`, tekst `#fff1d6` 20 px, ramka 1 px `#ffae1a`, po najechaniu tło `#302719`.
 

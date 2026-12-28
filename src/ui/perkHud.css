@@ -32,7 +32,7 @@
   background: center / 118% no-repeat #05070c;
   box-shadow:
     0 0 0 0.14rem color-mix(in srgb, var(--tree) 45%, #0a0f18),
-    0 0 0 0.28rem #04060a;
+    0 0 0 0.28rem var(--ink);
 }
 /* Pierścień ubywa razem z czasem efektu. */
 .perk-hud__chip--lasting .perk-hud__icon::after {

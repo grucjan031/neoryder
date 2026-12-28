@@ -10,7 +10,6 @@
   pointer-events: none;
   color: var(--c-warm);
   font: 600 0.95rem/1.25 var(--font-hud);
-  letter-spacing: 0.01em;
   text-shadow: 0 1px 3px #000;
 }
 .squad-hud [hidden] {
@@ -28,7 +27,6 @@
 }
 .squad-hud__order-current {
   color: var(--c-accent);
-  letter-spacing: 0.01em;
 }
 .squad-hud__order-hint {
   display: flex;
@@ -82,7 +80,6 @@
   color: var(--c-text-muted);
   font-size: 0.95rem;
   font-weight: 500;
-  text-transform: none;
   white-space: nowrap;
 }
 .squad-hud__hp {
@@ -90,7 +87,7 @@
   height: 0.5rem;
   margin-top: 0.3rem;
   overflow: hidden;
-  outline: 0.13rem solid #04060a;
+  outline: 0.13rem solid var(--ink);
   background: rgb(255 241 214 / 16%);
   transform: skewX(-16deg);
 }
@@ -134,7 +131,6 @@
   border-left: 0.28rem solid var(--c-warm);
   color: var(--c-warm);
   font-weight: 500;
-  letter-spacing: 0.01em;
 }
 .squad-hud__revive {
   position: fixed;

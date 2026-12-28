@@ -72,6 +72,8 @@ type Category =
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createPowerIcon } from '../powerIcon';
+import { itemImage } from '../itemImage';
+import type { ItemImageKind } from '../itemImage';
 import { createLockIcon } from '../achievementIcons';
 import {
   PREVIEW_HEIGHT,
@@ -349,6 +351,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     const reason = row.status === 'owned' ? null : purchaseLabel(row);
     if (reason !== null) {
       const state = el('span', 'workshop__state is-blocked', reason);
+      if (row.status === 'level') state.classList.add('ui-lock');
       if (row.status === 'achievement') {
         state.classList.add('is-locked');
         state.dataset.lock = row.requires?.id ?? '';
@@ -396,11 +399,19 @@ export const createWorkshopPanel: HubPanelFactory = (
     else refresh();
   };
 
-  /** Wiersz sklepu: cały wiersz wybiera przedmiot do karty i podglądu. */
+  /** Miniatura przedmiotu (`weapon:blaster`) z modeli gry. */
+  const thumb = (id: string): HTMLElement => {
+    const { kind, key } = splitId(id);
+    const image = el('span', 'workshop__thumb');
+    image.style.backgroundImage = itemImage(kind as ItemImageKind, key);
+    return image;
+  };
+
+  /** Karta sklepu: cała karta wybiera przedmiot do karty i podglądu. */
   const renderShopRow = (row: ShopRow, current: boolean): HTMLLIElement => {
     const item = el(
       'li',
-      'workshop__row workshop__item ui-list-item ui-list-item--no-icon ui-interactive',
+      'workshop__row workshop__item workshop__tile ui-interactive',
     );
     item.dataset.unlock = row.id;
     item.dataset.status = row.status;
@@ -408,7 +419,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     item.dataset.key = `row:${row.id}`;
     item.tabIndex = 0;
     if (current) item.setAttribute('aria-current', 'true');
-    item.append(renderRowMain(row));
+    item.append(thumb(row.id), renderRowMain(row));
     const side = el('div', 'workshop__row-side');
     if (row.status === 'owned')
       side.append(
@@ -462,7 +473,7 @@ export const createWorkshopPanel: HubPanelFactory = (
               text.equipment.moduleSlots[row.slot],
             ),
           );
-        list = el('ul', 'workshop__list ui-list');
+        list = el('ul', 'workshop__list workshop__list--tiles ui-list');
         pane.append(list);
       }
       list.append(renderShopRow(row, kind === tab && row.id === current));
@@ -486,6 +497,7 @@ export const createWorkshopPanel: HubPanelFactory = (
         el('span', 'workshop__strip-label', slot.label),
         el('span', 'workshop__strip-name', slot.name ?? text.arsenal.emptySlot),
       );
+      if (slot.itemId) tile.append(thumb(slot.itemId));
       if (slot.category)
         tile.append(el('span', 'workshop__strip-category', slot.category));
       tile.setAttribute(
@@ -565,7 +577,7 @@ export const createWorkshopPanel: HubPanelFactory = (
             label.dataset.category = row.category;
             block.append(label);
           }
-          list = el('ul', 'workshop__list ui-list');
+          list = el('ul', 'workshop__list workshop__list--tiles ui-list');
           if (row.category) list.dataset.category = row.category;
           block.append(list);
         }
@@ -1249,6 +1261,8 @@ export const createWorkshopPanel: HubPanelFactory = (
     for (const blade of equipment.blades) {
       const item = el('li', 'workshop__row workshop__row--choice');
       const button = toggleButton(blade.name);
+      button.classList.add('workshop__choice--thumb');
+      button.prepend(thumb(`blade:${blade.key}`));
       button.dataset.action = 'blade';
       button.dataset.item = blade.key;
       button.dataset.key = `blade:${blade.key}`;

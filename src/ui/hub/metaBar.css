@@ -15,8 +15,8 @@
   height: var(--meta-bar-h, 3.25rem);
   box-sizing: border-box;
   padding: 0 var(--sp-6);
-  border-bottom: 1px solid var(--c-line);
-  background: linear-gradient(180deg, rgb(5 7 11 / 88%), rgb(5 7 11 / 60%));
+  border-bottom: var(--outline);
+  background: rgb(7 10 20 / 92%);
   color: var(--c-text);
   font: 500 var(--fs-14) / 1.2 var(--font-body);
   font-variant-numeric: tabular-nums;
@@ -32,16 +32,17 @@
   min-width: 0;
 }
 .meta-bar__operator {
+  display: none;
   color: var(--c-text-faint);
   font: 500 var(--fs-12) / 1 var(--font-display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 .meta-bar__level {
-  color: var(--c-text);
+  padding: 0.2em 0.6em;
+  background: var(--c-warm);
+  outline: 0.14rem solid var(--ink);
+  color: var(--ink);
   font: 700 var(--fs-20) / 1 var(--font-display);
-  letter-spacing: var(--track-display);
-  text-transform: uppercase;
+  transform: skewX(var(--slant));
 }
 .meta-bar__xp {
   display: flex;
@@ -50,19 +51,25 @@
 }
 .meta-bar__xp-track {
   display: block;
-  width: 9rem;
-  height: 0.3rem;
-  background: var(--c-accent-dim);
+  width: 13rem;
+  height: 0.9rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--outline);
+  background: #2b3448;
+  transform: skewX(-16deg);
 }
 .meta-bar__xp-fill {
   display: block;
   height: 100%;
-  background: var(--c-accent);
+  background: linear-gradient(
+    var(--c-accent-strong) 0 40%,
+    var(--c-accent) 40%
+  );
 }
 .meta-bar__xp-text {
   color: var(--c-text-muted);
-  font-size: var(--fs-12);
-  letter-spacing: 0.08em;
+  font-size: var(--fs-14);
 }
 /* Prawa strona: NOX i punkty (pierwszy element po tożsamości dostaje margines auto). */
 .meta-bar__help {
@@ -122,9 +129,7 @@
 }
 .meta-bar__stat-label {
   color: var(--c-text-muted);
-  font: 500 var(--fs-12) / 1 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 var(--fs-16) / 1 var(--font-display);
 }
 .meta-bar__stat-value {
   color: var(--c-accent-strong);
@@ -135,7 +140,7 @@
   align-items: center;
   gap: var(--sp-2);
   color: var(--c-text-faint);
-  font: 500 var(--fs-14) / 1 var(--font-body);
+  font: 600 var(--fs-16) / 1 var(--font-display);
 }
 .meta-bar__free::before {
   content: '';
@@ -156,8 +161,5 @@
   }
   .meta-bar__xp-track {
     width: 5rem;
-  }
-  .meta-bar__operator {
-    display: none;
   }
 }

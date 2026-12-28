@@ -21,7 +21,9 @@
 }
 .workshop__skin {
   --rarity: var(--c-text-muted);
-  border: 1px solid var(--rarity);
+  border: var(--outline);
+  border-top: 0.25rem solid var(--rarity);
+  background: var(--c-panel-raise);
   padding: var(--sp-2);
   display: flex;
   flex-direction: column;
@@ -48,7 +50,8 @@
 }
 .workshop__swatch::before {
   content: '';
-  height: 1rem;
+  height: 1.6rem;
+  border: var(--outline);
   background: linear-gradient(
     115deg,
     var(--armor, #272e3a) 55%,
@@ -80,7 +83,7 @@
 }
 .workshop__nav-stats {
   padding-top: var(--sp-3);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .workshop__stats-box {
   display: grid;
@@ -95,8 +98,6 @@
 .workshop__stat-label {
   color: var(--c-text-muted);
   font: 500 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .workshop__stat strong {
   color: var(--c-accent-strong);
@@ -162,21 +163,69 @@
   gap: var(--sp-3);
 }
 .workshop__item[aria-current='true'] {
-  border-color: var(--c-accent-line);
-  background: var(--c-accent-dim);
+  --edge: var(--c-accent);
+  border-color: var(--edge);
+  background-color: var(--c-panel-hover);
 }
-.workshop__item[aria-current='true']::before {
-  opacity: 1;
-  transform: none;
+/* Karta towaru: miniatura, nazwa, warunek i cena w jednym miejscu. */
+.workshop__list--tiles {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--sp-3);
+}
+.workshop__tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 5.6rem 1fr auto;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-3) var(--sp-3);
+  overflow: hidden;
+  border: var(--outline);
+  background: var(--corners), var(--tone), var(--c-panel-raise);
+  clip-path: var(--cut-shape);
+  color: var(--c-text);
+}
+.workshop__thumb {
+  display: block;
+  background: center / contain no-repeat;
+}
+.workshop__tile > .workshop__thumb {
+  margin: 0 calc(-1 * var(--sp-3)) var(--sp-1);
+  background-color: #0d1424;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+  background-size: 82% 82%;
+}
+.workshop__tile .ui-list-item__title {
+  font: 700 var(--fs-16) / 1.2 var(--font-display);
+}
+.workshop__tile .workshop__row-main {
+  align-content: start;
+  justify-items: start;
+}
+.workshop__tile .workshop__row-side {
+  min-height: 1.7rem;
+}
+/* Niedostępne jeszcze przedmioty: sylwetka zamiast pełnego koloru. */
+.workshop__tile:is([data-status='level'], [data-status='achievement'])
+  > .workshop__thumb {
+  filter: grayscale(1) brightness(0.45);
+}
+.workshop__tile[data-equipped='true'] > .workshop__thumb {
+  background-color: #2b2a22;
 }
 .workshop__cost {
   color: var(--c-accent-strong);
-  font-weight: 600;
+  font: 700 var(--fs-16) / 1.2 var(--font-display);
   white-space: nowrap;
 }
 .workshop__state {
   color: var(--c-text-muted);
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
 }
 .workshop__state.is-locked {
   display: inline-flex;
@@ -194,17 +243,19 @@
 }
 .workshop__choice {
   width: 100%;
-  border: 1px solid transparent;
+  border: var(--outline);
   text-align: left;
   cursor: pointer;
 }
 .workshop__choice[aria-pressed='true'] {
-  border-color: var(--c-accent-line);
-  background: var(--c-accent-dim);
+  border-color: var(--c-accent);
+  background: var(--c-panel-hover);
 }
-.workshop__choice[aria-pressed='true']::before {
-  opacity: 1;
-  transform: none;
+.workshop__choice--thumb {
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+}
+.workshop__choice--thumb > .workshop__thumb {
+  height: 2.6rem;
 }
 .workshop__order {
   white-space: nowrap;
@@ -251,7 +302,7 @@
   top: 0;
   z-index: 2;
   padding-bottom: var(--sp-2);
-  background: var(--c-panel-solid);
+  background: #0e1427;
 }
 .workshop__preview-switch {
   display: flex;
@@ -260,12 +311,10 @@
 }
 .workshop__chip {
   padding: var(--sp-1) var(--sp-3);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   background: transparent;
   color: var(--c-text-muted);
   font: 600 var(--fs-12) / 1.4 var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 .workshop__chip[aria-pressed='true'] {
   border-color: var(--c-accent-line);
@@ -275,8 +324,8 @@
 .workshop__preview {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid var(--c-line);
-  background: radial-gradient(ellipse at 50% 60%, #1a2433, #0b0f16 80%);
+  border: var(--outline);
+  background: var(--tone), var(--dots), linear-gradient(#232f4d, #121a2e);
 }
 .workshop__preview[hidden] {
   display: none;
@@ -284,7 +333,7 @@
 .workshop__preview-canvas {
   display: block;
   width: 100%;
-  max-height: 12rem;
+  max-height: 10.5rem;
   aspect-ratio: 560 / 250;
   object-fit: contain;
   cursor: grab;
@@ -312,23 +361,20 @@
   gap: 0.1rem;
   min-width: 0;
   padding: var(--sp-1) var(--sp-2);
-  border: 1px solid var(--c-line);
-  border-top: 3px solid var(--c-line-strong);
-  background: rgb(255 255 255 / 3%);
+  border: var(--outline);
+  background: var(--c-panel-raise);
   color: var(--c-text);
   text-align: left;
   font: inherit;
 }
 .workshop__slot[aria-pressed='true'] {
-  border-top-color: var(--c-accent);
-  background: var(--c-accent-dim);
+  border-color: var(--c-accent);
+  background: var(--c-panel-hover);
 }
 .workshop__slot-label {
   color: var(--c-text-faint);
   font: 500 var(--fs-12) / 1.2 var(--font-display);
   /* Najdłuższa nazwa („Podwieszenie”) musi się zmieścić w ćwiartce kolumny. */
-  letter-spacing: 0;
-  text-transform: uppercase;
 }
 .workshop__slot-name {
   overflow: hidden;
@@ -345,9 +391,8 @@
   display: grid;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  border: 1px solid var(--c-line);
-  border-top: 3px solid var(--c-accent);
-  background: var(--c-panel-raise);
+  border: var(--outline);
+  background: var(--tone), var(--c-panel-raise);
 }
 .workshop__card-head {
   display: flex;
@@ -359,15 +404,11 @@
 .workshop__card-name {
   margin: 0;
   color: var(--c-text);
-  font: 700 var(--fs-20) / 1.1 var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 700 var(--fs-26) / 1.1 var(--font-display);
 }
 .workshop__card-kind {
   color: var(--c-text-faint);
   font: 500 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .workshop__card-text,
 .workshop__card-note {
@@ -389,16 +430,14 @@
 }
 .workshop__stats th,
 .workshop__stats td {
-  padding: 0.15rem var(--sp-2) 0.15rem 0;
-  border-bottom: 1px solid var(--c-line);
+  padding: 0.1rem var(--sp-2) 0.1rem 0;
+  border-bottom: var(--outline);
   text-align: left;
   font-weight: 400;
 }
 .workshop__stats thead th {
   color: var(--c-text-faint);
   font: 600 var(--fs-12) / 1.3 var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 .workshop__stats tbody th {
   color: var(--c-text-muted);
@@ -428,7 +467,7 @@
 .workshop__card-foot {
   /* Akcja zawsze widoczna: przy niskim oknie przewija się opis i tabela, a nie przycisk. */
   position: sticky;
-  bottom: calc(var(--sp-4) * -1);
+  bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -436,7 +475,7 @@
   gap: var(--sp-3);
   margin: 0 calc(var(--sp-4) * -1) calc(var(--sp-4) * -1);
   padding: var(--sp-3) var(--sp-4);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
   background: var(--c-panel-raise);
 }
 .workshop__card-state {
@@ -469,7 +508,7 @@
 .workshop__modules {
   margin: var(--sp-3) 0;
   padding: var(--sp-2) var(--sp-3) var(--sp-3);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   background: rgb(255 255 255 / 3%);
 }
 .workshop__module-slot {
@@ -575,7 +614,7 @@
   justify-content: space-between;
   gap: var(--sp-2);
   padding-top: var(--sp-2);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .workshop__gear > div {
   flex: 1 1 9rem;
@@ -600,44 +639,42 @@
   }
 }
 
-/* Sloty ekwipunku 1/2/3 (klawisze): pasek nad arsenałem i ekwipunkiem. */
+/* Sloty ekwipunku 1–4 (klawisze): pasek nad arsenałem i ekwipunkiem. */
 .workshop__strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--sp-2);
-  margin-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
 }
 .workshop__strip-slot {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 3.4rem auto auto;
   grid-template-areas:
     'key label'
-    'key name'
-    'key category';
-  column-gap: var(--sp-3);
+    'art art'
+    'name name'
+    'category category';
+  gap: 0.15rem var(--sp-2);
   align-items: center;
   padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line);
-  background: transparent;
+  border: var(--outline);
+  background: var(--corners), var(--tone), var(--c-panel-raise);
+  clip-path: var(--cut-shape);
   color: var(--c-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.workshop__strip-slot:hover,
-.workshop__strip-slot:focus-visible {
-  border-color: var(--c-accent-strong);
-}
-.workshop__strip-slot:focus-visible {
-  outline: 2px solid var(--c-accent-strong);
-  outline-offset: 1px;
+.workshop__strip-slot > .workshop__thumb {
+  grid-area: art;
+  align-self: stretch;
 }
 .workshop__strip-slot[data-empty='true'] {
-  border-style: dashed;
+  background: rgb(4 6 10 / 45%);
 }
 .workshop__strip-slot[data-empty='true'] .workshop__strip-name {
   color: var(--c-text-muted);
-  font-style: italic;
 }
 .workshop__strip-slot > .workshop__strip-key {
   grid-area: key;
@@ -645,23 +682,23 @@
 .workshop__strip-key {
   display: inline-grid;
   place-items: center;
-  min-width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--c-accent-strong);
-  color: var(--c-accent-strong);
+  min-width: 1.6rem;
+  height: 1.5rem;
+  background: var(--c-warm);
+  outline: 0.14rem solid var(--ink);
+  color: var(--ink);
   font: 700 var(--fs-14) / 1 var(--font-display);
+  transform: skewX(var(--slant));
 }
 .workshop__strip-label {
   grid-area: label;
   color: var(--c-text-muted);
-  font: 500 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 var(--fs-14) / 1.2 var(--font-display);
 }
 .workshop__strip-name {
   grid-area: name;
   overflow: hidden;
-  font: 600 var(--fs-14) / 1.3 var(--font-display);
+  font: 700 var(--fs-16) / 1.3 var(--font-display);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -675,7 +712,7 @@
 .workshop__arsenal-section + .workshop__arsenal-section {
   margin-top: var(--sp-5);
   padding-top: var(--sp-4);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .workshop__arsenal-head {
   margin-bottom: var(--sp-2);
@@ -692,14 +729,12 @@
 .workshop__arsenal-hint {
   margin: var(--sp-1) 0 0;
   color: var(--c-text-muted);
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
 }
 .workshop__category-title {
   margin: var(--sp-3) 0 var(--sp-1);
   color: var(--c-text-muted);
-  font: 500 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 700 var(--fs-16) / 1.2 var(--font-display);
 }
 .workshop__gun-slot + .workshop__gun-slot {
   margin-top: var(--sp-2);

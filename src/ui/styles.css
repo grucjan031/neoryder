@@ -150,7 +150,7 @@ body:has(.scene-menu) {
   padding: 0.3rem 2.2rem 0.4rem;
   color: #fff;
   background: var(--c-enemy);
-  outline: 0.3rem solid #04060a;
+  outline: 0.3rem solid var(--ink);
   font-size: 4rem;
   font-weight: 700;
   line-height: 1.05;

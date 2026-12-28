@@ -31,13 +31,11 @@
   border: 1px solid currentColor;
   color: var(--mission-speaker);
   font: 700 var(--fs-16) / 1 var(--font-display);
-  letter-spacing: 0.01em;
 }
 .mission-dialogue strong {
   grid-column: 2;
   color: var(--mission-speaker);
   font: 700 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: var(--track-display);
 }
 .mission-dialogue__text {
   grid-column: 2;
@@ -60,7 +58,6 @@
   margin: 0 0 var(--sp-3);
   color: var(--c-accent);
   font: 600 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: 0.01em;
 }
 .mission-dialogue-player[data-mission-interlude] h3 {
   color: #c0a4ff;
@@ -68,10 +65,9 @@
 /* Ramka rozmowy: panel z paskiem w kolorze mówiącego */
 .mission-dialogue-player .mission-dialogue {
   padding: var(--sp-4) var(--sp-5);
-  border: 1px solid var(--c-line-strong);
-  border-left: 3px solid var(--mission-speaker);
-  background: var(--c-panel);
-  clip-path: var(--cut-shape);
+  border: var(--outline);
+  border-left: 0.28rem solid var(--mission-speaker);
+  background: var(--tone), var(--c-panel-raise);
 }
 .mission-dialogue-player .mission-dialogue__text {
   min-height: 4.5em;
@@ -106,7 +102,6 @@
   pointer-events: none;
   color: var(--c-warm);
   font: 600 1rem/1.4 var(--font-hud);
-  letter-spacing: 0.01em;
   text-shadow: 0 1px 3px #000;
 }
 .mission-goals {
@@ -159,7 +154,6 @@
 .mission-race__label {
   color: var(--c-accent);
   font: 700 var(--fs-12) / 1.3 var(--font-display);
-  letter-spacing: 0.01em;
 }
 .mission-race__time {
   color: var(--c-warm);
@@ -231,7 +225,6 @@
   border-right: 0.28rem solid var(--c-accent);
   pointer-events: none;
   font: 600 1rem/1.5 var(--font-hud);
-  letter-spacing: 0.01em;
   text-shadow: 0 1px 3px #000;
 }
 /* Kwestie fabularne są spokojniejsze od ostrzeżeń: ciepła biel zamiast bursztynu. */
@@ -267,7 +260,6 @@
   background: var(--c-panel-raise);
   color: var(--c-text);
   font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.01em;
   cursor: pointer;
 }
 .mission-debrief button:is(:hover, :focus-visible),
@@ -329,7 +321,6 @@
   padding: 0.5rem 1rem;
   text-align: center;
   font: 600 1rem/1.4 var(--font-hud);
-  letter-spacing: 0.01em;
   text-shadow: 0 1px 3px #000;
   pointer-events: none;
 }

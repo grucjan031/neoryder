@@ -148,7 +148,8 @@ export class HubDecor {
       ),
     ]);
     // Siatki prosto pod korzeniem: `HubRoomView.trackLoose` chowa je razem z pomieszczeniem.
-    this.root.add(...this.signs.root.children);
+    if (this.signs.root.children.length)
+      this.root.add(...this.signs.root.children);
     fires.forEach((fire, index) => this.fire(fire, index));
   }
 

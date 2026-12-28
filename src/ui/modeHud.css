@@ -4,9 +4,9 @@
 :root {
   --font-hud: Rajdhani, 'Segoe UI', system-ui, sans-serif;
   --hud-surface: rgb(8 12 20 / 88%);
-  --hud-border: 1px solid var(--c-line);
+  --hud-border: var(--outline);
   /* Komiksowy kontur: czarna obwódka i cienka jasna krawędź, jak na paskach i szyldach. */
-  --hud-shadow: 0 0 0 0.16rem #04060a, 0 0 0 0.22rem rgb(255 255 255 / 12%);
+  --hud-shadow: 0 0 0 0.16rem var(--ink), 0 0 0 0.22rem rgb(255 255 255 / 12%);
   --hud-top: 90px;
   --hud-left: 28px;
 }
@@ -26,7 +26,7 @@
   box-sizing: border-box;
   height: 0.6rem;
   margin-top: 0.3rem;
-  border: 0.13rem solid #04060a;
+  border: 0.13rem solid var(--ink);
   background: rgb(255 255 255 / 14%);
   transform: skewX(-16deg);
 }

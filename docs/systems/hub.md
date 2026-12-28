@@ -208,10 +208,7 @@ wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps
   `HubScene` nasłuchuje tego zdarzenia i pokazuje nakładkę przez `HubScreens.show`;
 - `HubPrompt` (`src/ui/hubPrompt.ts`) pokazuje klawisz E w ramce i `label` stacji lub rekwizytu na środku dolnej części ekranu
   (dla NPC: „Porozmawiaj” z imieniem NPC jako małym podpisem nad etykietą, trzeci argument `update`; podczas siedzenia: „Wstań”).
-  Wygląd: nakładka `fixed`, środek poziomo, `bottom: 22%`, siatka 30 px (okrągły znacznik klawisza 28 px z obwódką `#00e5ff90`, litera E
-  `600 18px Rajdhani` w kolorze `#00e5ff`) + etykieta (`600 18px Rajdhani`, wielkie litery, odstęp liter 0,12 em, kolor `#edf7ff`);
-  nad etykietą mały podpis 9 px (`#8faebc`, wielkie litery, odstęp 0,18 em) — domyślnie „Interakcja”, dla NPC imię; pod spodem cienka linia
-  gradientowa `#00e5ffb0` → przezroczysta; wejście 0,18 s (przesunięcie o 8 px w górę, zanik), wyłączone przy `prefers-reduced-motion`.
+  Wygląd: płytka HUD z bursztynowym klawiszem (`hubScreens.css`), podpis domyślnie „Interakcja”, dla NPC imię.
   Podpowiedź znika przy braku celu w celowniku lub otwartej nakładce/planie; podczas dymka NPC jest ukryta. Teksty: sekcja `hub` w
   `src/data/ui/meta.pl.json`; aktualizacja DOM podpowiedzi odbywa się podczas renderowania;
 - przy otwartej stacji gracz stoi w miejscu (scena nie krokuje kontrolera ani fizyki), a kursor jest zwolniony
@@ -428,10 +425,7 @@ kampanii (`after`) dochodzą po misjach.
 - **Kolizja:** statyczny NPC ma nieruchomy collider walca (promień 0,4 m; 1,8 m wysokości, siedzący 1,35 m), grupa świata.
   `focus` NPC wylicza `npcFocusBox` z tego kolidera.
 - **Rozmowa:** spojrzenie na NPC w zasięgu pokazuje „[E] Porozmawiaj” z imieniem; E pokazuje u dołu ekranu dymek
-  (`HubDialog`, `src/ui/hubDialog.ts`, styl „wizjer”): imię, rola i jedna kwestia. Wygląd: `fixed`, środek poziomo, `bottom: 9%`, szerokość
-  `min(640 px, 100vw − 32 px)`, tło poziomy gradient `transparent → #070b16c8 (14%) → #070b16c8 (86%) → transparent`, cienka górna linia
-  `#ffae1a90` i dolna `#00e5ffb0` (8% marginesu z każdej strony); imię `700 22px Rajdhani`, wielkie litery, odstęp 0,14 em, kolor `#ffae1a`;
-  rola 10 px, `#8faebc`, odstęp 0,2 em; kwestia `500 19px Rajdhani`; wejście 0,2 s (8 px w górę + zanik, wyłączone przy `prefers-reduced-motion`),
+  (`HubDialog`, `src/ui/hubDialog.ts`): imię, rola i jedna kwestia na płytce HUD (`hubScreens.css`); wejście wyłączone przy `prefers-reduced-motion`,
   `role="status"`, `aria-live="polite"`, nie przechwytuje myszy; każda nowa kwestia restartuje animację. Kolejne E (na tego samego NPC)
   daje następną kwestię w pętli (`NpcDialogue`, osobny licznik na NPC), dymek znika po `tuning.hub.npcLineS` (5 s) albo
   po odejściu gracza dalej niż zasięg interakcji + 1 m (w płaszczyźnie XZ od pozycji NPC; `hub talk` tego nie sprawdza); rozmowa zatrzymuje
@@ -625,10 +619,7 @@ by otworzyć ją ponownie.”; fokus trafia na pierwszy przycisk panelu (poligon
 opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na perki Rezonanta, Strzelca i Walki wręcz.”, warsztat — „Za NOX kupisz
 trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie.”, misje — „Tu wybierzesz sektor i Poziom zagrożenia,
 a stąd wyruszysz na run.”, poligon — „Tunel prowadzi na poligon treningowy: fale wrogów bez stawki.”).
-Wygląd: pełnoekranowa warstwa (`z-index 100`, rozmycie tła 4 px, ciemny radialny gradient `rgba(4,8,16,.72)` → `rgba(2,4,9,.94)`), panel
-wyśrodkowany o szerokości `min(620px, 100%)` (z panelem stacji `min(1040px, 100%)`), maks. wysokość 90% okna, tytuł wielkimi literami
-`600 28px` w cyanie `#00e5ff` z nadtytułem „KRYJÓWKA ISKRY // STACJA” (10 px, `#7d93a3`), przyciski pełnej szerokości; wejście 160/200 ms,
-wyłączone przy `prefers-reduced-motion`. `HubScreens` ma opcjonalne `refresh()`: scena woła je po zdarzeniach meta, a nakładka przekazuje je
+Wygląd: `ui-screen` pod paskiem meta, zasady w [ui.md](ui.md) („Język wizualny okienek”). `HubScreens` ma opcjonalne `refresh()`: scena woła je po zdarzeniach meta, a nakładka przekazuje je
 do otwartego panelu.
 
 ## Plan stacji
@@ -882,7 +873,7 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
 
 `src/ui/hub/metaBar.ts` (+ `metaBar.css`), `createMetaBar(manager, bus)`: stała belka w lewym górnym rogu ekranu kryjówki (`.meta-bar`,
 `position: fixed; top: 26px; left: 32px` — `108px` przy `data-debug="true"`, żeby ominąć panel debug; `pointer-events: none`, `z-index 101`, nad nakładką stacji):
-blok tożsamości (nadpis „ISKRA // OPERATOR”, „Poziom L” `600 32px` w cyanie `#00e5ff`, pasek doświadczenia 4 px z podpisem „xp / następny XP” albo „MAX”
+blok tożsamości („Poziom L” `600 32px` w cyanie `#00e5ff`, pasek doświadczenia 4 px z podpisem „xp / następny XP” albo „MAX”
 i pełnym paskiem na limicie poziomu), „NOX” (ikona monety `icon_nox.svg`) i
 „Punkty talentów: N” (szare, wyróżnione bursztynem `#ffcf77` z pulsowaniem krycia, gdy `> 0`; pulsowanie wyłączone przy `prefers-reduced-motion`).
 Bloki są lekko obrócone w perspektywie (`rotateY(10deg)`). Odświeża się po zdarzeniach `meta_rewards`, `level_up`, `talents_changed`,

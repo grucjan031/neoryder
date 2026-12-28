@@ -27,7 +27,7 @@
   grid-template-columns: 1fr auto;
   gap: var(--sp-2);
   padding-block: var(--sp-3);
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: var(--outline);
 }
 .hideout-report__row p {
   grid-column: 1 / -1;
