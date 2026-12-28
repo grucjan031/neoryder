@@ -1,3 +1,4 @@
+import { finishRun } from './_finishRuns.mjs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { COLOR, R, createRunRoom, vec } from './_runKit.mjs';
@@ -1037,8 +1038,8 @@ function trailerBay(k) {
     [x0, x0 + 0.12],
     [x1 - 0.12, x1],
   ])
-    k.solid(R(a, b, z0, z1), 1.2, 3.5, 'container_graphite');
-  k.solid(R(x0, x1, z0, z0 + 0.15), 1.2, 3.5, 'container_graphite');
+    k.solid(R(a, b, z0, z1), 1.2, 3.5, 'run1_wall_sheet');
+  k.solid(R(x0, x1, z0, z0 + 0.15), 1.2, 3.5, 'run1_wall_sheet');
   k.solid(R(x0, x1, z0, z1), 3.5, 3.62, 'machine');
   k.solid(R(x0 + 0.12, x1 - 0.12, z1 - 0.12, z1), 3.38, 3.5, 'hazard');
   // The door canopy covers the upper part of the ramp, where a jump could reach the roof.
@@ -1050,7 +1051,11 @@ function trailerBay(k) {
   box(k, 27.15, 1.45, -35.1, 0.5, 0.5, 0.5, 'container_ochre');
   // Szczelina między przenośnikiem a ścianą: gracz by wszedł, wróg nie.
   box(k, 27.99, 1.74, -32.4, 0.78, 3.48, 10.3, 'container_graphite');
-  box(k, 26.4, 3.43, -31.5, 1.1, 0.08, 0.16, 'light_panel');
+  // Wnętrze naczepy świeci samo: jest za wąskie na lampę w przepisowej odległości od ścian.
+  for (const z of [-35.5, -31.5, -28.5])
+    box(k, 26.4, 3.43, z, 1.1, 0.08, 0.16, 'light_panel');
+  for (const x of [x0 + 0.15, x1 - 0.15])
+    box(k, x, 3.3, -32.3, 0.05, 0.06, 9.8, 'light_panel');
   for (const z of [-36.5, -32, -28.5])
     box(k, 25.14, 3.0, z, 0.08, 0.14, 0.3, 'neon_amber');
   mark(k, 'floor_stop', 23.7, -24, 1.8, 0.7, 0, COLOR.amber);
@@ -1606,6 +1611,7 @@ export default function generate() {
     spawnRing: { minM: 10, maxM: 22 },
   });
   k.arena.arenaMeta({ navigationCellM: 0.5 });
+  finishRun(k.arena, 'run1');
   return k.arena;
 }
 

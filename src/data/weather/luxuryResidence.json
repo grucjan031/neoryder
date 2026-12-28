@@ -33,8 +33,8 @@
     "puddles": 0.15
   },
   "lighting": {
-    "hemiIntensity": 2.6,
-    "keyIntensity": 0.9,
+    "hemiIntensity": 3.5,
+    "keyIntensity": 1.2,
     "panoramaEnabled": true
   },
   "sky": {

@@ -1,3 +1,4 @@
+import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { shell, furnish, dress, FLOOR, HALL_H } from './_run15Club.mjs';
@@ -176,6 +177,7 @@ export default function generate() {
   });
   bodyBlocks(k.arena);
   fitBodies(k.arena);
+  finishRun(k.arena, 'run15');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

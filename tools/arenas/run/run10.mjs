@@ -1,3 +1,4 @@
+import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { fitBodies } from './_fitBodies.mjs';
@@ -224,6 +225,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   k.stats = stats;
+  finishRun(k.arena, 'run10');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

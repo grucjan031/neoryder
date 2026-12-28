@@ -1,3 +1,4 @@
+import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, ROOMS } from './_run25Lab.mjs';
@@ -70,6 +71,7 @@ export default function generate() {
     run25_heart: [[-2.8, -2.2, 0, 0.6, -0.6, 0.8], [2.2, 2.7, 0, 0.6, -0.6, 0.6], [-2.1, 2.1, 0, 0.9, -1.6, 1.5]],
   });
   fitBodies(k.arena);
+  finishRun(k.arena, 'run25');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

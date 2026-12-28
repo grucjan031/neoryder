@@ -1031,6 +1031,18 @@ for (const [id, x, y, after] of [
 
 {
   const F = finisher(level);
+  // Sala archiwum: jasne ściany i strop, żeby półki odcinały się od tła.
+  F.repaint(
+    157,
+    203,
+    { metal: 'concrete_raw_cast', run31_graphite: 'run31_concrete' },
+    (b) => b.size.y > 2.5 || Math.min(b.size.x, b.size.z) > 6,
+  );
+  for (const l of level.lights)
+    if (l.position.x > 157 && l.position.x < 203) {
+      l.intensity = Math.round(l.intensity * 2.6);
+      l.range = Math.round(l.range * 1.2);
+    }
   F.repaint(
     150,
     253,
@@ -1064,10 +1076,12 @@ for (const [id, x, y, after] of [
     'met_vent_unit',
     'trm_tool_cart',
   ];
+  for (const z of [-13, 13]) F.avoid(156.3, z, 2.4, 4);
   F.hug(3, 27, LOBBY, { lane: 2.4 });
   F.hug(29, 95, LOBBY, { space: 2.4 });
-  F.hug(97, 155, LAB);
-  F.hug(157, 203, ARCHIVE);
+  // Wieża i archiwum mają podłogę na 4 m; pod nią jest zamknięta pustka.
+  F.hug(97, 155, LAB, { y: 4 });
+  F.hug(157, 203, ARCHIVE, { y: 4 });
   F.hug(205, 251, SHAFT);
   const ROOMS = [
     [
@@ -1096,22 +1110,39 @@ for (const [id, x, y, after] of [
     ],
     { step: 9, lane: 2 },
   );
-  F.scatter(98, 154, -11, 11, ROOMS, { step: 8, lane: 1.8 });
-  F.scatter(158, 202, -13, 13, ROOMS, { step: 7.5, lane: 1.8 });
+  F.scatter(98, 154, -11, 11, ROOMS, { y: 4, step: 8, lane: 1.8 });
+  F.scatter(158, 202, -13, 13, ROOMS, { y: 4, step: 7.5, lane: 1.8 });
   F.scatter(206, 250, -7, 7, ROOMS, { step: 8, lane: 1.8 });
-  F.brighten(29, 251, [-7, 7], {
-    step: 12,
-    near: 8,
-    color: '#ffe6c4',
-    indoor: '#ffebce',
-  });
+  for (const [x0, x1, y] of [
+    [29, 95, 0],
+    [97, 203, 4],
+    [205, 251, 0],
+  ])
+    F.brighten(x0, x1, [-7, 7], {
+      y,
+      step: 12,
+      near: 8,
+      color: '#ffe6c4',
+      indoor: '#ffebce',
+    });
   F.brighten(157, 203, [-9, 0, 9], {
+    y: 4,
     step: 9,
     near: 5.5,
     indoor: '#ffebce',
     intensity: 42,
     range: 16,
   });
+  // Pod podniesioną posadzką da się wejść z obu ramp: to dolny magazyn, a nie pusta ciemność.
+  for (const x of [118, 132, 146, 162, 176, 190])
+    for (const z of [-6, 6])
+      F.lamp('fus_highbay_light_strip', x, 3.49, z, '#ffebce', 30, 13, {
+        scale: 0.6,
+        drop: 0.35,
+      });
+  F.hug(114, 155, ARCHIVE);
+  F.hug(157, 203, ARCHIVE);
+  F.scatter(114, 202, -11, 11, ROOMS, { step: 8, lane: 1.8 });
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

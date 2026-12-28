@@ -1,3 +1,4 @@
+import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, Y } from './_run20Squat.mjs';
@@ -71,6 +72,7 @@ export default function generate() {
   });
   bodyBlocks(k.arena);
   fitBodies(k.arena);
+  finishRun(k.arena, 'run20');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

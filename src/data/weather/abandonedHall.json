@@ -18,7 +18,7 @@
   },
   "fog": {
     "color": "#26304c",
-    "density": 0.045,
+    "density": 0.026,
     "heightM": 3.6,
     "strength": 0.6,
     "nearM": 8,

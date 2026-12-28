@@ -270,7 +270,12 @@ const level = {
   spawnPoints: east,
   blocks: [...blocks, cellPlate, ...dolnaPlates, ...covers],
   lights: [
-    ...outside(hub.lights).filter((light) => !inCell(light)),
+    ...outside(hub.lights)
+      .filter((light) => !inCell(light))
+      .map((light) => ({
+        ...light,
+        intensity: Math.round(light.intensity * 160) / 100,
+      })),
     ...[-22, -11, 0, 11, 22].map((x) => ({
       position: v(x, 3, 7.6),
       color: '#ffae1a',
