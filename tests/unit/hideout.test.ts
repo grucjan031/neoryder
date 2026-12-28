@@ -58,7 +58,7 @@ describe('ekonomia kryjówki', () => {
     expect(state.earned).toBe(payout.total);
   });
 
-  it('rozlicza najwyżej 24 h jednej nieobecności po ograniczeniu przez zegar', () => {
+  it('rozlicza najwyżej 8 h jednej nieobecności po ograniczeniu przez zegar', () => {
     const state = empty();
     state.tiers.hackers = 1;
     const time = advanceIdleClock(startIdleClock(0), 72 * hour, {
@@ -66,8 +66,8 @@ describe('ekonomia kryjówki', () => {
       awayCapMs: hideoutUpgrades.income.awayCapH * hour,
     });
     const payout = settleHideout(state, time);
-    expect(payout.awayMs).toBe(24 * hour);
-    expect(payout.total).toBe(Math.floor(hideoutIncome(state).away * 24));
+    expect(payout.awayMs).toBe(8 * hour);
+    expect(payout.total).toBe(Math.floor(hideoutIncome(state).away * 8));
   });
 
   it('przenosi ułamkową resztę pomiędzy rozliczeniami bez utraty NOX', () => {

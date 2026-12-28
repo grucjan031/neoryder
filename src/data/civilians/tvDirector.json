@@ -24,7 +24,8 @@
       },
       "coatColor": "#436587",
       "pantsColor": "#263244",
-      "accent": "#3d7bff"
+      "accent": "#3d7bff",
+      "face": "m13"
     }
   ],
   "maxHealth": 40,

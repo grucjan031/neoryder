@@ -3,6 +3,7 @@
 @import './theme/components.css';
 @import './hud.css';
 @import './modeHud.css';
+@import './mobile.css';
 
 :root {
   font-family: var(--font-body);

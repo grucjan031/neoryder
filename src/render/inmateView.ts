@@ -19,12 +19,14 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { InmateDefinition } from '../world/inmateSchema';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
-import { mergeBody, NpcSleep } from './npcBody';
+import { NpcFigure, loadFaces } from './npcFigure';
 import type { Vec3 } from '../core/math';
 import { inmatePose, inmateReaction } from './inmateMotion';
 
 const REACTION_FADE_S = 0.35;
 const REACTION_SPREAD_S = 0.7;
+/** Głowy z `npc_mapy.glb` po numerze celi. */
+const INMATE_FACES = ['m13', 'm10', 'm05', 'm14', 'm12', 'm11', 'm03', 'm09'];
 
 const outfits = {
   slate: ['#a3afbf', '#8190a3', '#f1e2bd'],
@@ -125,7 +127,7 @@ interface View {
   pausedS: number;
   skins: readonly SkinnedMesh[];
   adjustedBones: { bone: Object3D; sampled: Quaternion }[];
-  sleep?: NpcSleep;
+  figure?: NpcFigure;
 }
 
 /** Wspólne modele kryjówki, osobne szkielety, wyłącznie zegar renderowania. */
@@ -134,6 +136,7 @@ export class InmateView {
   private readonly views: View[] = [];
   private readonly materials = new Set<Material>();
   private readonly details = new Set<BufferGeometry>();
+  private readonly figures = new Set<NpcFigure>();
   private disposed = false;
   private lastS = 0;
 
@@ -147,7 +150,11 @@ export class InmateView {
   }
 
   async load(): Promise<void> {
-    const [template, clips] = await Promise.all([loadBody(), loadClips()]);
+    const [template, clips, library] = await Promise.all([
+      loadBody(),
+      loadClips(),
+      loadFaces(),
+    ]);
     if (this.disposed || !template) return;
     const faces = [faceDetails(false), faceDetails(true)];
     faces.forEach((g) => this.details.add(g));
@@ -216,7 +223,8 @@ export class InmateView {
       body.updateMatrixWorld(true);
       const head = body.getObjectByName('DEF-head');
       const chest = body.getObjectByName('DEF-spine003');
-      if (head) {
+      const face = INMATE_FACES[def.cell % INMATE_FACES.length]!;
+      if (head && !library?.getObjectByName(`${face}__head`)) {
         const closedEyes = def.pose === 'rest' || def.pose === 'dead';
         head.attach(
           new Mesh(faces[closedEyes ? 1 : 0], hair[def.cell % hair.length]),
@@ -231,8 +239,8 @@ export class InmateView {
         number.updateMatrixWorld();
         chest.attach(number);
       }
-      const merged = mergeBody(body);
-      if (merged) this.details.add(merged.geometry);
+      const figure = NpcFigure.build(body, library, face);
+      if (figure) this.figures.add(figure);
       const mixer = new AnimationMixer(body);
       const clip = clips.find(
         (clip) => clip.name === inmatePose(def, 0, this.seed).clip,
@@ -261,8 +269,8 @@ export class InmateView {
         alarmUntil: 0,
         weight: 0,
         pausedS: 0,
-        skins: merged ? [merged] : skins,
-        ...(merged ? { sleep: new NpcSleep(body, merged) } : {}),
+        skins: figure?.skins ?? skins,
+        ...(figure && { figure }),
         adjustedBones,
       });
     }
@@ -302,7 +310,12 @@ export class InmateView {
       const pose = inmatePose(def, timeS - view.pausedS, this.seed);
       root.position.copy(pose.position);
       root.rotation.set(0, pose.yaw, 0);
-      if (view.sleep?.awake() === false) continue;
+      view.figure?.animate(
+        timeS,
+        false,
+        def.pose === 'rest' || def.pose === 'dead',
+      );
+      if (view.figure?.sleep.awake() === false) continue;
       body.rotation.set(0, 0, 0);
       for (const { bone, sampled } of view.adjustedBones)
         bone.quaternion.copy(sampled);
@@ -342,6 +355,8 @@ export class InmateView {
     }
     for (const material of this.materials) material.dispose();
     this.materials.clear();
+    for (const figure of this.figures) figure.dispose();
+    this.figures.clear();
     for (const geometry of this.details) geometry.dispose();
     this.details.clear();
     this.views.length = 0;

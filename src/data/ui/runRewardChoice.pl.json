@@ -12,7 +12,7 @@
   },
   "kicker": "Nagroda po runie",
   "title": "Wybierz jedną kartę",
-  "hint": "Nagroda czeka, aż ją odbierzesz. Wybierz kartę myszą albo klawiszami 1, 2, 3 i Enter.",
+  "hint": "Nagroda czeka, aż ją odbierzesz. Wskaż kartę albo użyj klawiszy 1, 2, 3 i Enter.",
   "rarity": {
     "weapon": "Broń z dropu",
     "module": "Dodatek",

@@ -193,6 +193,29 @@ export const tuning = {
       explosionRangeM: 16,
     },
   },
+  /** Telefon i tablet: gałka i kamera pod kciukami, rozmiar bufora obrazu. */
+  touch: {
+    /** Promień pełnego wychylenia gałki (px CSS), martwa strefa i dalsze wychylenie = sprint. */
+    stickRadiusPx: 52,
+    stickDeadzone: 0.14,
+    sprintAt: 1.3,
+    /** Powyżej tego wychylenia środek gałki idzie za kciukiem. */
+    stickFollowAt: 1.7,
+    /** Obrót kamery: radiany na piksel przesunięcia palca. */
+    lookRadPerPx: 0.0065,
+    /** Krótsze dotknięcie „celuj” z bronią palną zatrzaskuje celowanie (s). */
+    aimTapS: 0.22,
+    /** Mysz udawana przez przeglądarkę po dotknięciu jest pomijana przez tyle ms. */
+    emulatedMouseMs: 1000,
+    /** Co ile sekund sprawdzać, które przyciski mają teraz sens. */
+    contextS: 0.15,
+    /** Minimapa względem rozmiaru na monitorze. */
+    minimapScale: 0.52,
+    /** Powyżej tej wysokości okna (tablet) minimapa rośnie razem z ekranem. */
+    phoneHeightPx: 520,
+    /** Największy bufor obrazu (piksele) dla jakości: ekran telefonu ma ich 3–4 mln. */
+    maxPixels: { low: 800_000, medium: 1_200_000, high: 2_000_000 },
+  },
   horizon: {
     legacyNearM: 0.1,
     legacyFarM: 220,
@@ -456,6 +479,8 @@ export const tuning = {
       particleDensity: 0.25,
       heightFog: 0,
       shadows: 0,
+      /** Bok mapy cieni światła kluczowego w tekselach (0 = bez cieni). */
+      keyShadowSize: 0,
     },
     medium: {
       pixelRatio: 1,
@@ -469,6 +494,7 @@ export const tuning = {
       particleDensity: 0.5,
       heightFog: 1,
       shadows: 0,
+      keyShadowSize: 1024,
     },
     high: {
       pixelRatio: 0,
@@ -482,6 +508,7 @@ export const tuning = {
       particleDensity: 1,
       heightFog: 1,
       shadows: 0,
+      keyShadowSize: 2048,
     },
   },
   /**
@@ -533,6 +560,27 @@ export const tuning = {
     emissiveEnd: 0.97,
     /** Udział cienia na czerwieni wrogów (0..1). */
     enemyShare: 0.4,
+  },
+  /**
+   * Cienie rzucane od światła kluczowego (render/keyShadows.ts): postacie, meble i ściany w zasięgu mapy
+   * wokół gracza. Poza `render`, jak `ao`; działa przy `citySurfaceDetail` > 0 i `quality.keyShadowSize` > 0.
+   */
+  keyShadow: {
+    enabled: 1,
+    strength: 1,
+    /** Barwa pełnego cienia (mnożnik koloru): chłodny granat zamiast czerni. */
+    color: '#7880a8',
+    /** Pół boku mapy i jej przesunięcie przed gracza (m). */
+    halfSizeM: 24,
+    aheadM: 15,
+    /** Nic powyżej oka + tyle metrów nie rzuca cienia (sufity); zmiana wysokości oka, która to przesuwa. */
+    aboveEyeM: 1.3,
+    stepM: 1.5,
+    followPerS: 3,
+    /** Promień rozmycia brzegu (teksele) i zapasy przeciw samozacienianiu. */
+    softnessTexels: 1.6,
+    normalBiasM: 0.05,
+    depthBias: 0.0004,
   },
   /** Światło na powierzchniach (render/lightShaping.ts); w motywie `white` bez wpływu. */
   surfaceLight: {
@@ -587,6 +635,9 @@ export const tuning = {
     enemyInkColor: '#5c0714',
     enemyInkDarkBgColor: '#a81024',
     enemyInkStrength: 0.9,
+    /** Od tej do tej odległości (m) tusz wroga przechodzi z ciemnego w karmazyn czytelny na tle. */
+    enemyInkNearM: 5,
+    enemyInkFarM: 16,
   },
   /**
    * Kontrast kałuż na mokrym asfalcie i proceduralne kręgi od deszczu (`render/outline.ts`,
@@ -606,6 +657,10 @@ export const tuning = {
     rippleHighlight: 0.1,
     rippleScale: 1.45,
     rippleSpeed: 1.35,
+    /** Odbicie nocnego nieba w mokrej ziemi podczas deszczu: siła w kałuży, udział poza nią i kolor. */
+    skySheen: 0.5,
+    skySheenDry: 0.4,
+    skySheenColor: '#5a74ad',
     /** Kontrast szorstkości: matowy wilgotny asfalt wokół (0,78) vs gładka tafla kałuży (0,14). */
     roughnessContrast: 0.85,
   },
@@ -3060,6 +3115,8 @@ export const tuning = {
     enemyDarkShade: 0.3,
     enemyRimNearM: 4,
     enemyRimFarM: 20,
+    /** Część poświaty motywu z bliska (0..1): przed graczem widać pancerz, a nie czerwony neon. */
+    enemyRimNearGain: 0.3,
     enemyRimFarGain: 2.8,
     enemyRimFarPower: 1.2,
     enemyRimFarFill: 0.22,
@@ -3068,10 +3125,15 @@ export const tuning = {
      * Powierzchnia wrogów (render/enemyRim.ts), 0..1: przyciemnienie ścian odwróconych od nieba,
      * cień szczelin, przetarte krawędzie i różnice odcienia części (trzy ostatnie z atrybutu `_SURF`).
      */
-    enemyFormShade: 0.45,
+    enemyFormShade: 0.62,
     enemySurfShade: 0.7,
     enemySurfEdge: 0.6,
     enemySurfTint: 0.16,
+    /** Kombinezon z bliska: ile grafitu zamiast czerwieni (0..1) i jego kolor; z daleka wraca czerwień. */
+    enemySuitInk: 0.85,
+    enemySuitColor: '#34313d',
+    /** Nasycenie i głębia czerwieni płyt z bliska: 0 = jasna czerwień motywu, 1 = ciemny lakier. */
+    enemyPlateDepth: 0.65,
     heavyTelegraphColor: '#ffd27a',
     heavyTelegraphEndColor: '#fff4dc',
     heavyTelegraphEndFraction: 0.3,
@@ -4041,6 +4103,11 @@ export const tuning = {
     /** Do tej odległości (m) mieszkaniec ma pełną twarz i detale stroju; margines przeciw migotaniu. */
     npcDetailM: 9,
     npcDetailMarginM: 1,
+    /** Postacie neutralne: ile koloru lamp przejmują (0..1) i stałe doświetlenie w mroku. */
+    npcLightTint: 0.28,
+    npcLightFloor: 0.22,
+    /** Ludzie na mapach: siła chłodnego brzegu sylwetki. */
+    npcEdge: 0.5,
     /** Od tylu metrów (+ margines) giną świecące drobiazgi stroju mniejsze niż `npcGlintSizeM`: na ekranie to jeden piksel. */
     npcGlintM: 22,
     npcGlintSizeM: 0.16,

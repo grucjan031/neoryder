@@ -312,7 +312,7 @@ it('ukończenie po checkpoincie zachowuje cel po śmierci i po ponownym wczytani
   expect((await store.loadMission!())?.kills).toBe(0);
 });
 
-it('cały zestaw celów ma oryginalne czasy i pozycje z poziomu, firstClear rozlicza się tylko raz, a powtórka daje zwykłe nagrody runu', async () => {
+it('cały zestaw celów ma oryginalne czasy i pozycje z poziomu, firstClear rozlicza się tylko raz, a powtórka daje 25% zwykłych nagród runu', async () => {
   const store = createMemorySaveStore();
   const meta = await loadMetaManagerStrict(store);
   const before = meta.state.data;
@@ -342,7 +342,7 @@ it('cały zestaw celów ma oryginalne czasy i pozycje z poziomu, firstClear rozl
     expect(saved?.meta.campaign.completed).toEqual(['m01-maszty']);
     expect(saved?.meta.stats.kills).toBe((attempt + 1) * 2);
     // firstClear (60) tylko raz; naszywki Iskry mogą dodać własną nagrodę przy pierwszym ukończeniu.
-    // Kolejne ukończenie daje zwykłe nagrody runu (bez firstClear).
+    // Kolejne ukończenie daje 25% zwykłych nagród runu (bez firstClear).
     if (afterFirst === undefined) {
       expect(saved!.meta.data - before).toBeGreaterThanOrEqual(
         ordinary.data + 60,
@@ -355,10 +355,13 @@ it('cały zestaw celów ma oryginalne czasy i pozycje z poziomu, firstClear rozl
       afterFirst = saved!.meta.data;
     } else {
       const repeat = saved!.meta.lastRuns[0]!.rewards;
-      expect(repeat).toEqual(ordinary);
+      expect(repeat).toEqual({
+        xp: Math.round(ordinary.xp * 0.25),
+        data: Math.round(ordinary.data * 0.25),
+      });
       expect(repeat.data).toBeGreaterThan(0);
       expect(saved!.meta.data - afterFirst).toBe(repeat.data);
-      expect(saved!.meta.xp - meta.state.xp).toBe(2 * ordinary.xp);
+      expect(saved!.meta.xp - meta.state.xp).toBe(ordinary.xp + repeat.xp);
     }
     expect(saved?.meta.threat.max).toBe(meta.state.threat.max);
     scene.dispose();

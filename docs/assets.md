@@ -774,6 +774,12 @@ klipy i materiały, a stan AI mapuje na klipy `AnimationMixer` z przenikaniem.
 
 ## Kryjówka — cywil NPC i kot
 
+### `npc_mapy.glb` (drużyna i ludzie na mapach)
+
+Własny model z `tools/blender/residents.py -- --cast mapy` (obsada: `residents_mapy.py`). Zawiera głowy, detale
+i elementy sylwetki Nadii i Szrona, 14 głów przechodniów `m01`–`m14` oraz krawiectwo `s_jacket`, `s_coat`,
+`s_hoodie`, `s_shirt`. Neutralna szarość `#a5a5a5` w krawiectwie jest w grze zamieniana na kolor stroju postaci.
+
 ### `npc_civilian.glb` (mieszkańcy kryjówki)
 
 `build_npc_civilian()` importuje ten sam manekin UAL co wrogowie i robi tę samą decymację, więc skala

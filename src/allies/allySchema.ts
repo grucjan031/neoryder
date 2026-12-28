@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { physiqueSchema } from '../world/physiqueSchema';
 
 const id = z.string().min(1);
 const positive = z.number().finite().positive();
@@ -105,6 +106,8 @@ export const allySchema = z
         outerColor: color,
         pantsColor: color,
         accentColor: color,
+        /** Sylwetka względem manekina, jak u mieszkańców kryjówki. */
+        physique: physiqueSchema.optional(),
       })
       .strict(),
     abilities: z.tuple([abilitySchema, abilitySchema]),

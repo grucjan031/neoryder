@@ -25,6 +25,7 @@ import {
 } from '../combat/weapons/weaponSchema';
 import { gadgetOf, gunSlotsOf } from '../combat/weapons/weaponSlots';
 import type { CoolingPhase } from '../combat/weapons/weapon';
+import type { Action } from '../core/input';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { PerkHud } from './perkHud';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
@@ -56,6 +57,12 @@ interface HudOptions {
   waveCaption?(wave: number): string;
   /** Stan runu do odtworzenia Kredytów i implantów w nowym pokoju. */
   run?: RunHudSeed;
+}
+
+/** Na telefonie element HUD-u jest zarazem przyciskiem akcji (`TouchControls`). */
+function touchSlot<T extends HTMLElement>(node: T, action: Action): T {
+  node.dataset.touchAction = action;
+  return node;
 }
 
 /** Liczba segmentów paska zdrowia. */
@@ -804,8 +811,11 @@ export class Hud {
     const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
     for (let i = 0; i < this.slotCount; i++)
       this.slots.append(
-        setInputGlyph(
-          element('kbd', 'hud__slot'),
+        touchSlot(
+          setInputGlyph(
+            element('kbd', 'hud__slot'),
+            gunIds[i] === guns.primary ? 'weapon2' : 'weapon3',
+          ),
           gunIds[i] === guns.primary ? 'weapon2' : 'weapon3',
         ),
       );
@@ -821,7 +831,7 @@ export class Hud {
       const def = powerDefinitions.has(id)
         ? powerAtLevel(id, level)
         : undefined;
-      const node = element('div', 'hud__power');
+      const node = touchSlot(element('div', 'hud__power'), key);
       if (!def) node.classList.add('hud__power--empty');
       const value = element('span', 'hud__power-cooldown', '');
       const denial = createFlash('hud__power-denial');

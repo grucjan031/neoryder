@@ -33,6 +33,9 @@
 .hub-map[hidden] {
   display: none;
 }
+.hub-map__close {
+  display: none;
+}
 .hub-map__kicker {
   margin: 0;
   color: var(--c-text-faint);

@@ -201,9 +201,12 @@ export class Minimap {
     const height = window.innerHeight;
     this.sizePx = Math.round(
       sizePx[size] *
-        (height < lowWindowPx
-          ? lowWindowScale
-          : Math.max(1, height / baseWindowPx)),
+        (document.documentElement.dataset.touch !== undefined
+          ? tuning.touch.minimapScale *
+            Math.max(1, height / tuning.touch.phoneHeightPx)
+          : height < lowWindowPx
+            ? lowWindowScale
+            : Math.max(1, height / baseWindowPx)),
     );
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.root.dataset.size = size;

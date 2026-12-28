@@ -5,7 +5,13 @@ import type { EventBus, InputDevice } from '../events';
 import { SIM_DT } from '../loop';
 import { tuning } from '../tuning';
 import { GamepadInput } from './gamepad';
-import type { GamepadBinding, GamepadMotion, GamepadSettings } from './gamepad';
+import type {
+  GamepadBinding,
+  GamepadMotion,
+  GamepadSettings,
+  Stick,
+} from './gamepad';
+import type { TouchMode } from './touchDevice';
 
 export const actionSchema = z.enum([
   'moveForward',
@@ -194,6 +200,10 @@ interface PadOptions {
   settings: () => GamepadSettings;
   keyboardActions?: boolean;
   accessibility?: () => { toggleSprint: boolean; toggleBlock: boolean };
+  touch?: {
+    mode: TouchMode;
+    settings: () => { sensitivity: number; invertY: boolean };
+  };
 }
 
 export class Input {
@@ -211,6 +221,9 @@ export class Input {
   private readonly gamepad: GamepadInput;
   private device: InputDevice = { device: 'keyboardMouse', layout: 'generic' };
   private windowFocused = true;
+  private touchMove: Stick = { x: 0, y: 0 };
+  private touchLook: Stick = { x: 0, y: 0 };
+  private lastTouchMs = -Infinity;
   private padOverrides?: GamepadBindingOverrides;
   private padBindings: Record<number, GamepadBinding> = {};
 
@@ -224,6 +237,19 @@ export class Input {
     if (!win) throw new Error('Brak okna dla wejścia.');
     this.gamepad = new GamepadInput(win.navigator);
     const options = { signal: this.listeners.signal };
+    if (this.touchMode !== 'off') {
+      this.setDevice('touch');
+      for (const type of ['pointerdown', 'pointerup', 'pointercancel'] as const)
+        win.addEventListener(
+          type,
+          (event) => {
+            if (event.pointerType === 'mouse') return;
+            this.lastTouchMs = event.timeStamp;
+            this.setDevice('touch');
+          },
+          { ...options, capture: true },
+        );
+    }
     win.addEventListener(
       'gamepadconnected',
       () => this.gamepad.wake(),
@@ -242,6 +268,8 @@ export class Input {
     win.addEventListener(
       'keydown',
       (event) => {
+        // Klawiatura ekranowa telefonu wysyła zdarzenia bez kodu klawisza.
+        if (this.device.device === 'touch' && !event.code) return;
         if (!event.repeat && (event.isTrusted || event.code !== 'Escape'))
           this.setDevice('keyboardMouse');
       },
@@ -265,6 +293,7 @@ export class Input {
     target.addEventListener(
       'mousedown',
       (event) => {
+        if (this.emulatedMouse(event)) return;
         this.setDevice('keyboardMouse');
         if (this.padOptions?.keyboardActions === false) return;
         if (event.button === 1) event.preventDefault();
@@ -296,6 +325,7 @@ export class Input {
     win.addEventListener(
       'mousemove',
       (event) => {
+        if (this.emulatedMouse(event)) return;
         // Chromium (zwłaszcza Linux) po przechwyceniu kursora przenosi go na środek i wysyła
         // zdarzenie z ogromnym przesunięciem — kamera „skakałaby” przy każdym wejściu w grę.
         if (this.skipNextMove) {
@@ -312,7 +342,8 @@ export class Input {
           tuning.gamepad.mouseActivityPx
         )
           this.setDevice('keyboardMouse');
-        if (!this.pointerLocked || this.device.device === 'gamepad') return;
+        if (!this.pointerLocked || this.device.device !== 'keyboardMouse')
+          return;
         this.lookDelta.x += event.movementX;
         this.lookDelta.y += event.movementY;
       },
@@ -370,7 +401,7 @@ export class Input {
     if (
       this.listeners.signal.aborted ||
       this.pointerLocked ||
-      this.device.device === 'gamepad'
+      this.device.device !== 'keyboardMouse'
     )
       return;
     if (!this.lockHint) {
@@ -387,6 +418,56 @@ export class Input {
     this.lockHint.hidden = false;
   }
 
+  private get touchMode(): TouchMode {
+    return this.padOptions?.touch?.mode ?? 'off';
+  }
+
+  /** Przeglądarka po dotknięciu dosyła zdarzenia myszy; nie są ruchem ani kliknięciem gracza. */
+  private emulatedMouse(event: MouseEvent): boolean {
+    return (
+      this.touchMode === 'forced' ||
+      event.timeStamp - this.lastTouchMs < tuning.touch.emulatedMouseMs
+    );
+  }
+
+  /** Przycisk ekranowy; `source` rozróżnia palce trzymające tę samą akcję. */
+  touchPress(action: Action, source: string = action): void {
+    if (this.device.device === 'touch') this.press(`touch:${source}`, action);
+  }
+
+  touchRelease(source: string): void {
+    this.release(`touch:${source}`);
+  }
+
+  /** Wychylenie gałki ekranowej: x w prawo, y w dół ekranu (do tyłu), długość do 1. */
+  setTouchMove(x: number, y: number): void {
+    this.touchMove = { x, y };
+  }
+
+  /** Przesunięcie palca po ekranie w pikselach CSS. */
+  addTouchLook(dx: number, dy: number): void {
+    this.touchLook.x += dx;
+    this.touchLook.y += dy;
+  }
+
+  /** Dotyk idzie ścieżką pada, bo ma tę samą potrzebę: ruch analogowy i pomoc w celowaniu. */
+  private touchMotion(): GamepadMotion | undefined {
+    if (this.device.device !== 'touch') return undefined;
+    const settings = this.padOptions?.touch?.settings();
+    const scale =
+      (tuning.touch.lookRadPerPx * (settings?.sensitivity ?? 1)) / SIM_DT;
+    const look = {
+      x: this.touchLook.x * scale,
+      y: this.touchLook.y * scale * (settings?.invertY ? -1 : 1),
+    };
+    this.touchLook = { x: 0, y: 0 };
+    return {
+      move: { ...this.touchMove },
+      look,
+      aimAssist: this.padOptions?.settings().aimAssist ?? true,
+    };
+  }
+
   private press(code: string, action: Action): void {
     if (this.down.has(code)) return;
     const alreadyDown = [...this.down.values()].includes(action);
@@ -401,7 +482,7 @@ export class Input {
   }
   private toggleEnabled(code: string, action: Action): boolean {
     // L3 ma własny przełącznik sprintu w GamepadInput.
-    if (code === 'pad:sprint') return false;
+    if (code === 'pad:sprint' || code === 'touch:sprint') return false;
     const options = this.padOptions?.accessibility?.();
     return !!(action === 'sprint'
       ? options?.toggleSprint
@@ -430,6 +511,8 @@ export class Input {
     this.pressed.clear();
     this.down.clear();
     this.lookDelta = { x: 0, y: 0 };
+    this.touchMove = { x: 0, y: 0 };
+    this.touchLook = { x: 0, y: 0 };
     this.gamepad.clear();
   }
 
@@ -467,7 +550,7 @@ export class Input {
       if (changedPad && this.device.device === 'gamepad') this.clear();
       this.setDevice('gamepad', frame.layout);
     } else if (this.device.device === 'gamepad' && changedPad) {
-      this.setDevice('keyboardMouse');
+      this.setDevice(this.touchMode === 'off' ? 'keyboardMouse' : 'touch');
     }
     if (
       this.device.device === 'gamepad' &&
@@ -504,6 +587,7 @@ export class Input {
   }
 
   snapshot(): InputSnapshot {
+    const motion = this.gamepad.motion ?? this.touchMotion();
     const result: InputSnapshot = {
       held: new Set(this.held),
       pressed: new Set(this.pressed),
@@ -522,7 +606,7 @@ export class Input {
             tuning.camera.keyboardLookPxPerSecond *
             SIM_DT,
       },
-      ...(this.gamepad.motion ? { gamepad: this.gamepad.motion } : {}),
+      ...(motion ? { gamepad: motion } : {}),
     };
     this.pressed.clear();
     this.released.clear();
@@ -530,7 +614,7 @@ export class Input {
     return result;
   }
   requestPointerLock(): void {
-    if (this.device.device === 'gamepad') return;
+    if (this.device.device !== 'keyboardMouse') return;
     try {
       const pending = this.target.requestPointerLock();
       if (pending) void pending.catch(() => this.showLockHint());

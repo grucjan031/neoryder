@@ -31,7 +31,26 @@ import { loadEnemyModel } from '../enemies/enemyView';
 import { inOutfit, loadBody, loadClips } from '../scenes/hubNpcs';
 import { allyOutfits } from '../progression/cosmetics';
 import { readCosmeticSelection } from '../progression/cosmeticSave';
+import {
+  GARB_PART,
+  WEAR_PART,
+  animateFace,
+  attachResident,
+  attachWear,
+  keepHue,
+  showDetail,
+  subdivided,
+  withoutHead,
+} from '../scenes/hubResidents';
+import type { ResidentFace } from '../scenes/hubResidents';
+import {
+  shapeGeometry,
+  shapeSkeleton,
+  withoutStaticPositions,
+} from '../scenes/hubPhysique';
 import { getMaterial, gradientMap } from './materials';
+import { npcPaint } from './npcBody';
+import { loadFaces } from './npcFigure';
 import { softenLight } from './softenLight';
 import { loadWeaponScene } from './weaponModelLoader';
 
@@ -77,6 +96,7 @@ export class AllyView {
   private readonly scratch = new Vector3();
   private mixer?: AnimationMixer;
   private weapon?: Object3D;
+  private face?: ResidentFace;
   private current: string | null = null;
   private timeS = 0;
   private disposed = false;
@@ -154,24 +174,34 @@ export class AllyView {
 
   /** Podmienia kapsułę na postać z bronią; przy błędzie wczytania zostaje kapsuła. */
   async load(): Promise<void> {
-    const [selection, template, clips, combat, weapon] = await Promise.all([
-      readCosmeticSelection(),
-      loadBody(),
-      loadClips(),
-      loadEnemyModel(COMBAT_MODEL),
-      loadWeaponScene(this.definition.weapon.model).catch(() => null),
-    ]);
+    const [selection, template, clips, combat, weapon, faces] =
+      await Promise.all([
+        readCosmeticSelection(),
+        loadBody(),
+        loadClips(),
+        loadEnemyModel(COMBAT_MODEL),
+        loadWeaponScene(this.definition.weapon.model).catch(() => null),
+        loadFaces(),
+      ]);
     if (this.disposed || !template) return;
     const outfit = allyOutfits.get(
       selection?.allies[this.definition.id]?.outfit ?? '',
     );
     if (outfit?.ally === this.definition.id) this.look = outfit;
-    const look = this.look;
-    const parts = [...BASE_PARTS, ...TORSO_PARTS[look.torso], ...look.parts];
+    const { look, definition } = this;
     const instance = clone(template);
+    const face = faces && this.putFace(faces, instance);
+    // Kaptur manekina nie pasuje do własnej fryzury.
+    const parts = [
+      ...BASE_PARTS,
+      ...TORSO_PARTS[look.torso],
+      ...look.parts,
+    ].filter((part) => !face || part !== 'head_hood');
+    const { physique } = this.definition.look;
     const unused: Object3D[] = [];
+    const skins: SkinnedMesh[] = [];
     instance.traverse((node) => {
-      if (!(node instanceof Mesh)) return;
+      if (!(node instanceof Mesh) || node.userData.resident === true) return;
       if (!inOutfit(node.name, parts)) {
         unused.push(node);
         return;
@@ -184,14 +214,46 @@ export class AllyView {
       node.material = Array.isArray(node.material)
         ? node.material.map(dress)
         : dress(node.material);
-      if (node instanceof SkinnedMesh) node.frustumCulled = false;
+      if (!(node instanceof SkinnedMesh)) return;
+      node.frustumCulled = false;
+      skins.push(node);
+      if (!face) return;
+      if (node.name.startsWith('civ_skin')) {
+        node.geometry = withoutHead(node);
+        node.material = this.skinTone(face.skin);
+      } else if (node.name.startsWith('top_') && node.name !== 'top_shirt')
+        // Gęstsza tkanina ugina się razem z naszytymi kieszeniami.
+        node.geometry = subdivided(subdivided(node.geometry));
+      node.geometry = shapeGeometry(node.geometry, physique);
     });
     for (const node of unused) node.removeFromParent();
+    if (face && faces && skins[0] && look.torso === definition.look.torso) {
+      const wear = (part: typeof WEAR_PART | typeof GARB_PART): Mesh[] =>
+        attachWear(
+          faces,
+          skins[0]!,
+          definition.id,
+          part,
+          this.cloth('mat_npc_accent', true),
+          physique,
+        );
+      // Elementy sylwetki są malowane pod podstawowy strój; kosmetyczny ma własny krój i kolory.
+      const worn = [
+        ...wear(WEAR_PART),
+        ...(look === definition.look ? wear(GARB_PART) : []),
+      ];
+      for (const mesh of worn) {
+        mesh.frustumCulled = false;
+        if ((mesh.material as Material).name === 'npc_paint')
+          mesh.material = npcPaint();
+      }
+    }
+    if (face) shapeSkeleton(instance, physique);
     this.body.clear();
     this.body.add(instance);
     const mixer = new AnimationMixer(instance);
     const library: AnimationClip[] = [
-      ...clips,
+      ...(face ? withoutStaticPositions(clips) : clips),
       ...(combat?.animations ?? []).filter(
         (clip) => clip.name === CLIP.aim || clip.name === CLIP.ready,
       ),
@@ -258,6 +320,18 @@ export class AllyView {
                   : CLIP.idle,
     );
     this.mixer?.update(frameDt);
+    if (this.face) {
+      const near =
+        !camera ||
+        Math.hypot(
+          camera.x - pose.position.x,
+          camera.y - pose.position.y,
+          camera.z - pose.position.z,
+        ) < this.tuning.hub.npcDetailM;
+      showDetail(this.face, near);
+      this.face.asleep = lying;
+      if (near) animateFace(this.face, this.timeS, false, this.tuning.hub);
+    }
     if (this.weapon) this.weapon.visible = !down;
 
     const pulse =
@@ -293,6 +367,49 @@ export class AllyView {
     this.root.removeFromParent();
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials.values()) m.dispose();
+  }
+
+  /** Własna głowa sojusznika z `npc_mapy.glb`; `null`, gdy biblioteka jej nie ma. */
+  private putFace(library: Object3D, body: Object3D): ResidentFace | null {
+    const face = attachResident(
+      library,
+      body,
+      this.definition.id,
+      this.cloth('mat_npc_accent', true),
+      {
+        girth: 1,
+        headScale: 1,
+        phase: this.definition.id.length / 10,
+        asleep: false,
+      },
+    );
+    if (!face) return null;
+    for (const root of [...face.near, ...(face.far ? [face.far] : [])])
+      root.traverse((node) => {
+        if (!(node instanceof Mesh)) return;
+        node.userData.resident = true;
+        if ((node.material as Material).name === 'npc_paint')
+          node.material = npcPaint();
+      });
+    this.face = face;
+    return face;
+  }
+
+  /** Dłonie i szyja w kolorze skóry głowy. */
+  private skinTone(color: string): Material {
+    const key = `skin:${color}`;
+    let material = this.materials.get(key);
+    if (!material) {
+      const tone = new MeshToonMaterial({
+        color: new Color(color),
+        gradientMap,
+        side: DoubleSide,
+      });
+      keepHue(tone);
+      material = tone;
+      this.materials.set(key, tone);
+    }
+    return material;
   }
 
   private own<T extends BufferGeometry>(geometry: T): T {

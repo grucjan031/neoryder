@@ -2,5 +2,39 @@
   "pointerLockRetry": "Click the game to capture the mouse",
   "leftStick": "Left stick",
   "rightStick": "Right stick",
-  "hold": "hold"
+  "hold": "hold",
+  "touch": {
+    "rotate": "Turn your phone sideways",
+    "move": "Left stick",
+    "look": "with your thumb on the right side of the screen",
+    "tap": "Tap",
+    "back": "Back",
+    "buttons": {
+      "attack": "Attack",
+      "fire": "Fire",
+      "block": "Block",
+      "aim": "Aim",
+      "jump": "Jump",
+      "dash": "Dash",
+      "crouch": "Crouch",
+      "swap": "Weapon",
+      "bladeThrow": "Throw",
+      "use": "Use",
+      "coolWeapon": "Cool",
+      "pause": "Pause",
+      "map": "Map",
+      "inventory": "Upgrades",
+      "squadCommand": "Order"
+    },
+    "actions": {
+      "sprint": "push the stick all the way",
+      "power": "Power 1",
+      "power2": "Use",
+      "power3": "Power 3",
+      "weapon1": "1",
+      "weapon2": "2",
+      "weapon3": "3",
+      "weapon4": "4"
+    }
+  }
 }

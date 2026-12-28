@@ -48,11 +48,12 @@ describe('poświata krawędzi wrogów', () => {
     expect(nearEdge).toBeLessThan(1.15 * p.strength * Math.pow(0.8, p.power));
   });
 
-  it('na każdym dystansie co najmniej dawna poświata motywu (także przy złym strojeniu)', () => {
+  it('od 10 m co najmniej dawna poświata motywu (także przy złym strojeniu), z bliska ściszona', () => {
     const p = neonStreet();
     const old = (facing: number): number =>
       p.strength * Math.pow(facing, p.power);
-    for (const depth of [1, 3, 5, 8, 12, 20, 25, 40])
+    expect(enemyRimAt(3, 0.8, p)).toBeLessThan(old(0.8) * 0.5);
+    for (const depth of [10, 12, 20, 25, 40])
       for (const facing of [0, 0.3, 0.6, 0.8, 1])
         expect(enemyRimAt(depth, facing, p)).toBeGreaterThanOrEqual(
           old(facing) - 1e-9,
@@ -64,7 +65,7 @@ describe('poświata krawędzi wrogów', () => {
       enemyRimFogCompensation: -1,
     });
     const bad = enemyRimParams();
-    for (const depth of [5, 25])
+    for (const depth of [20, 25])
       expect(enemyRimAt(depth, 0.8, bad)).toBeGreaterThanOrEqual(
         old(0.8) - 1e-9,
       );

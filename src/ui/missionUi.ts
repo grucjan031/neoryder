@@ -453,11 +453,14 @@ export function showLinearSummary(
   dialog.append(heading, title);
   for (const b of bonuses) {
     const row = document.createElement('p');
-    row.textContent = format(copy.bonusData, {
-      mark: b.done ? '✓' : '✗',
-      label: b.label,
-      data: b.data,
-    });
+    row.textContent = format(
+      b.done && !b.data ? copy.bonusPaid : copy.bonusData,
+      {
+        mark: b.done ? '✓' : '✗',
+        label: b.label,
+        data: b.data,
+      },
+    );
     dialog.append(row);
   }
   dialog.append(button);

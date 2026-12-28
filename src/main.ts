@@ -67,6 +67,9 @@ import type { BootSplash } from './ui/bootSplash';
 import { showStartError } from './ui/startError';
 import { bindInputGlyphs, setInputHint } from './ui/inputGlyphs';
 import { applyUiSettings } from './ui/theme/applySettings';
+import { getTouchMode } from './core/input/touchDevice';
+import { prepareMobileScreen } from './core/input/mobileScreen';
+import { TouchControls } from './ui/touchControls';
 import { uiSounds } from './audio/uiSounds';
 import {
   isNavigationButton,
@@ -100,11 +103,21 @@ function pollPadFrames(update: (dt: number) => void): () => void {
   return () => cancelAnimationFrame(request);
 }
 
+const touchSettings = (): { sensitivity: number; invertY: boolean } => {
+  const { mouseSensitivity, invertY } = loadSettings();
+  return { sensitivity: mouseSensitivity, invertY };
+};
+
 async function main(): Promise<void> {
   const app = document.querySelector<HTMLDivElement>('#app');
   if (!app) throw new Error('Brak elementu aplikacji.');
   const bus = new EventBus();
   const glyphsOff = bindInputGlyphs(bus);
+  const touchMode = getTouchMode();
+  // Przed sceną: HUD i minimapa dobierają rozmiar już przy tworzeniu.
+  let onPortrait = (): void => undefined;
+  const screenOff =
+    touchMode === 'off' ? undefined : prepareMobileScreen(() => onPortrait());
   const unbindKeyboard = bindKeyboardNavigation(document);
   const navigation = new PadNavigation();
   const archiveStore = createIndexedDbSaveStore();
@@ -118,7 +131,11 @@ async function main(): Promise<void> {
   // Decyzja właściciela 18.11: nowy gracz startuje na Trudnym (Normalny ≈ dawna gra).
   // Automaty (webdriver) zostają na Normalnym — testy e2e pilnują jego liczb.
   if (loadSettings().difficulty === undefined && !navigator.webdriver)
-    saveSettings({ ...loadSettings(), difficulty: 'hard' });
+    saveSettings({
+      ...loadSettings(),
+      difficulty: 'hard',
+      ...(touchMode === 'off' ? {} : { quality: 'low' as const }),
+    });
   applyLookPreset(location.search);
   if (params.get('fxaa') === '1') tuning.grading.fxaa = 1;
   configureFx(params);
@@ -147,6 +164,7 @@ async function main(): Promise<void> {
       bus,
       settings: () => loadSettings().gamepad,
       keyboardActions: false,
+      touch: { mode: touchMode, settings: touchSettings },
     });
     const stopPolling = pollPadFrames((dt) => {
       input.update(dt, false);
@@ -265,6 +283,7 @@ async function main(): Promise<void> {
       width: window.innerWidth,
       height: window.innerHeight,
       devicePixelRatio: window.devicePixelRatio,
+      touch: touchMode !== 'off',
     });
   };
   updateQuality();
@@ -301,6 +320,7 @@ async function main(): Promise<void> {
     settings: () => settings.gamepad,
     accessibility: () => settings.accessibility,
     keyboardActions: !playback,
+    touch: { mode: touchMode, settings: touchSettings },
   });
   const rumble = new Rumble(
     bus,
@@ -313,6 +333,7 @@ async function main(): Promise<void> {
   pipeline.bindEvents(bus);
   const stats =
     debug && params.get('stats') !== '0' ? new StatsPanel() : undefined;
+  let touchControls: TouchControls | undefined;
   const loop = new GameLoop(
     {
       beforeFrame: (frameDt) => {
@@ -339,6 +360,13 @@ async function main(): Promise<void> {
           return;
         }
         navigation.update(frame, frameDt, scope ?? null);
+        if (touchControls) {
+          const touching = input.activeDevice.device === 'touch';
+          touchControls.update(
+            touching && !loop.paused && !padScope() && !ownsInterface(),
+            frameDt,
+          );
+        }
       },
       step: (dt) => {
         profiler?.begin('step');
@@ -430,7 +458,7 @@ async function main(): Promise<void> {
         ?.resume()
         .catch(() => undefined);
   };
-  const unlockEvents = ['pointerdown', 'keydown', 'touchstart'] as const;
+  const unlockEvents = ['pointerdown', 'keydown', 'touchend'] as const;
   for (const event of unlockEvents) window.addEventListener(event, unlockAudio);
   // Muzyka (S7-02): ten sam AudioContext; wyłączona w fx=lite i pod automatem (webdriver).
   const musicEnabled = !getLiteFx() && !navigator.webdriver;
@@ -587,7 +615,7 @@ async function main(): Promise<void> {
     },
     () => pauseMenu.show(canReturnToHub()),
   );
-  const pauseMenu = new PauseMenu({
+  const pauseMenu: PauseMenu = new PauseMenu({
     replay: debug ? (args) => replay.command(args) : undefined,
     infoProvider: () => ({
       seed: (scene.query?.('runState') as RunState | undefined)?.seed ?? seed,
@@ -617,6 +645,21 @@ async function main(): Promise<void> {
     if (input.pointerLocked) document.exitPointerLock();
   };
   const focusOff = input.onFocusLost(pause);
+  onPortrait = () => {
+    if (!loop.paused && !ownsInterface()) pause();
+  };
+  if (touchMode !== 'off' && !playback)
+    // Esc zamiast wprost pause(): ta sama droga pomija przerywnik i kończy rozmowę.
+    touchControls = new TouchControls(input, () =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'Escape',
+          code: 'Escape',
+          bubbles: true,
+          cancelable: true,
+        }),
+      ),
+    );
   const pauseKey = (event: KeyboardEvent): void => {
     if (
       event.code !== 'Escape' ||
@@ -861,6 +904,8 @@ async function main(): Promise<void> {
     audio.dispose();
     for (const event of unlockEvents)
       window.removeEventListener(event, unlockAudio);
+    touchControls?.dispose();
+    screenOff?.();
     input.dispose();
     rumble.dispose();
     hintOff();

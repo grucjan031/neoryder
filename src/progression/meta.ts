@@ -888,6 +888,13 @@ export class MetaManager {
         Math.round(base * entry.rewardMult),
       );
     }
+    if (linearMission && s.campaign.completed.includes(mission.id)) {
+      rewards.xp = Math.round(rewards.xp * runRewardsConfig.missionRepeatMult);
+      rewards.data = Math.round(
+        rewards.data * runRewardsConfig.missionRepeatMult,
+      );
+    }
+    rewards.data += summary.bonusData ?? 0;
     if (victory && summary.missionCompleted && summary.missionId) {
       if (!mission) throw new Error(`Nieznana misja: ${summary.missionId}`);
       const completed =
@@ -997,6 +1004,28 @@ export class MetaManager {
       threatUnlocked,
       achievements,
     };
+  }
+
+  /**
+   * Wypłaca premie za cele dodatkowe misji, każdą raz na zapis gry. Zwraca kwoty wypłacone teraz.
+   * Wołać po udanym `applyRun`: kwota trafia też do ostatniego wpisu historii.
+   */
+  claimMissionBonuses(
+    missionId: string,
+    bonuses: readonly { id: string; data: number }[],
+  ): ReadonlyMap<string, number> {
+    const paid = (this.current.campaign.paidBonuses ??= []);
+    const claimed = new Map<string, number>();
+    for (const { id, data } of bonuses) {
+      const key = `${missionId}:${id}`;
+      if (paid.includes(key)) continue;
+      paid.push(key);
+      claimed.set(id, data);
+      this.current.data += data;
+      const last = this.current.lastRuns[0];
+      if (last) last.rewards.data += data;
+    }
+    return claimed;
   }
 
   hasAchievement(id: string): boolean {

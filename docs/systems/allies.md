@@ -50,6 +50,10 @@ Schemat `src/allies/allySchema.ts` (`allySchema`, ścisły). Nowy sojusznik = no
 | `look`                            | strój z części `npc_civilian.glb` i kolory (bez czerwieni, cyanu, magenty)                                                                                                           |
 | `barks`                           | kwestie po polsku: `contact`, `reload`, `downed`, `revived`, `objective` oraz po dwa warianty `orderFocus`, `orderMove`, `orderFollow`, `orderCover`                                 |
 
+Sojusznik, którego `id` ma głowę w `npc_mapy.glb` (`nadia`, `szron`), nosi ją zamiast głowy manekina i mruga
+z bliska. Detale kurtki zakłada przy podstawowym kroju, a elementy sylwetki (chusta, naramiennik, płaszcz) tylko
+w domyślnym stroju, bo stroje kosmetyczne mają własny krój. `look.physique` zmienia proporcje ciała.
+
 Na start: `nadia` (zwiadowczyni, karabin, szybka, celna) i `szron` (ciężki, rozpraszacz, wolniejszy,
 więcej zdrowia). Wspólne liczby zachowania (smycz, osłony, czasy, ustępowanie) są w
 `tuning.allies` i widać je w panelu lil-gui.

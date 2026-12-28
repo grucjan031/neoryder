@@ -17,6 +17,7 @@ export class HubPrompt {
   ) {
     this.root.className = 'hub-prompt';
     this.root.hidden = true;
+    this.root.dataset.touchAction = 'power2';
     this.root.setAttribute('role', 'status');
     this.root.setAttribute('aria-label', text.interact);
     const key = setInputGlyph(document.createElement('kbd'), 'power2');

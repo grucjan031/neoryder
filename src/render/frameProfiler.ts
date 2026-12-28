@@ -8,6 +8,7 @@ export const FRAME_STAGES = [
   'color',
   'normals',
   'ao',
+  'shadow',
   'reflections',
   'reflectionMask',
   'reflectionBlurX',

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { MetaState } from '../../src/core/metaTypes';
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
+import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 import mission from '../../src/data/missions/m01-maszty.json' with { type: 'json' };
 import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
@@ -167,16 +168,17 @@ test('M01: debug start, checkpoint, śmierć, wznowienie i jednokrotny bonus', a
   await page
     .getByRole('button', { name: 'Wróć do kryjówki', exact: true })
     .click();
+  const repeat = {
+    xp: Math.round(ordinary.xp * runRewards.missionRepeatMult),
+    data: Math.round(ordinary.data * runRewards.missionRepeatMult),
+  };
   await expect
     .poll(() => query(page, 'meta'), { timeout: LOAD_TIMEOUT })
-    .toMatchObject({ data: afterFirst + ordinary.data });
+    .toMatchObject({ data: afterFirst + repeat.data });
   const secondMeta = (await query(page, 'meta')) as MetaState;
   expect(secondMeta.data).toBeGreaterThan(afterFirst);
   expect(secondMeta.stats.kills - firstMeta.stats.kills).toBe(1);
-  expect(secondMeta.lastRuns[0]?.rewards).toEqual(ordinary);
-  expect(
-    firstMeta.lastRuns[0]!.rewards.data - secondMeta.lastRuns[0]!.rewards.data,
-  ).toBe(mission.rewards.firstClear.data);
+  expect(secondMeta.lastRuns[0]?.rewards).toEqual(repeat);
   expect(errors).toEqual([]);
 });
 

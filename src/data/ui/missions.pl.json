@@ -10,7 +10,7 @@
     },
     "firstClear": {
       "reward": "Nagroda za pierwsze ukończenie: +{data} NOX",
-      "claimed": "Nagroda za pierwsze ukończenie odebrana"
+      "claimed": "Nagroda za pierwsze ukończenie odebrana. Powtórka daje {percent}% zwykłej nagrody."
     },
     "groups": {
       "side": "ZLECENIA",

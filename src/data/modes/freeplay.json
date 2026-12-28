@@ -38,6 +38,7 @@
   "damageGrowth": 0.03,
   "wavesPerRewardRoom": 5,
   "maxRewardRooms": 6,
+  "waveData": { "afterWave": 5, "divisor": 3 },
   "events": [
     {
       "kind": "swarm",

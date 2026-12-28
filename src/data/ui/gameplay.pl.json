@@ -19,6 +19,7 @@
   "mouse": "mysz",
   "expedition": "Wyprawa",
   "bonusData": "{mark} {label} · +{data} NOX",
+  "bonusPaid": "{mark} {label} · premia już odebrana",
   "sceneLabel": "Scena NEORYDER",
   "weekly": "Wyzwanie tygodnia",
   "weeklyIntro": "Wyzwanie tygodnia · Przetrwaj {n} fal · {mutators}",

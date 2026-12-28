@@ -340,7 +340,7 @@ export class AudioSystem {
         ?.resume()
         .catch(() => undefined);
     };
-    const events = ['pointerdown', 'keydown', 'touchstart'] as const;
+    const events = ['pointerdown', 'keydown', 'touchend'] as const;
     for (const e of events) target.addEventListener(e, unlock);
     this.unlockCleanup = () => {
       for (const e of events) target.removeEventListener(e, unlock);

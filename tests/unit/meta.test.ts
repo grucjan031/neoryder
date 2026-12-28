@@ -13,6 +13,7 @@ import {
 import { talentIndex } from '../../src/progression/talentSchema';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { loadoutSchema } from '../../src/progression/loadout';
+import { runRewardsConfig } from '../../src/progression/runRewardCards';
 import { MAX_APPLIED_RUN_IDS, MAX_LAST_RUNS } from '../../src/core/metaTypes';
 
 const { xpToNext } = defaultMetaRules.progression.levels;
@@ -589,22 +590,53 @@ describe('applyRun: misja liniowa (D6)', () => {
     expect(meta.state.campaign.completed).toEqual(['m01-maszty']);
   });
 
-  it('kolejne ukończenie daje zwykłe nagrody runu bez firstClear', () => {
+  it('kolejne ukończenie daje 25% zwykłych nagród runu bez firstClear', () => {
     const meta = make();
     const first = meta.applyRun(linear, 'first');
     const before = meta.state;
     const second = meta.applyRun(linear, 'second');
     const ordinary = computeRunRewards(linear, threat[0]!, rules);
-    expect(second.rewards).toEqual(ordinary);
-    expect(first.rewards.data - second.rewards.data).toBe(60);
-    expect(ordinary.xp).toBeGreaterThan(0);
-    expect(ordinary.data).toBeGreaterThan(0);
-    expect(meta.state.xp - before.xp).toBe(ordinary.xp);
-    expect(meta.state.data - before.data).toBeGreaterThanOrEqual(ordinary.data);
-    expect(meta.state.lastRuns[0]?.rewards).toEqual(ordinary);
+    const repeat = {
+      xp: Math.round(ordinary.xp * runRewardsConfig.missionRepeatMult),
+      data: Math.round(ordinary.data * runRewardsConfig.missionRepeatMult),
+    };
+    expect(runRewardsConfig.missionRepeatMult).toBe(0.25);
+    expect(second.rewards).toEqual(repeat);
+    expect(first.rewards.data).toBe(ordinary.data + 60);
+    expect(repeat.xp).toBeGreaterThan(0);
+    expect(repeat.data).toBeGreaterThan(0);
+    expect(meta.state.xp - before.xp).toBe(repeat.xp);
+    expect(meta.state.data - before.data).toBeGreaterThanOrEqual(repeat.data);
+    expect(meta.state.lastRuns[0]?.rewards).toEqual(repeat);
     expect(meta.state.campaign.completed).toEqual(['m01-maszty']);
     expect(second.threatUnlocked).toBe(false);
     expect(meta.state.threat.max).toBe(before.threat.max);
+  });
+
+  it('premia za cel dodatkowy płaci raz, także po wczytaniu zapisu', () => {
+    const meta = make();
+    meta.applyRun(linear, 'first');
+    const before = meta.state;
+    const bonuses = [
+      { id: 'cicho', data: 20 },
+      { id: 'szybko', data: 10 },
+    ];
+    const first = meta.claimMissionBonuses('m01-maszty', [bonuses[0]!]);
+    expect([...first]).toEqual([['cicho', 20]]);
+    expect(meta.state.data - before.data).toBe(20);
+    expect(meta.state.lastRuns[0]!.rewards.data).toBe(
+      before.lastRuns[0]!.rewards.data + 20,
+    );
+    const loaded = MetaManager.restore(meta.serialize());
+    loaded.applyRun(linear, 'second');
+    expect([...loaded.claimMissionBonuses('m01-maszty', bonuses)]).toEqual([
+      ['szybko', 10],
+    ]);
+    expect(loaded.claimMissionBonuses('m01-maszty', bonuses).size).toBe(0);
+    // Ten sam identyfikator premii w innej misji jest osobną premią.
+    expect(
+      loaded.claimMissionBonuses('m02-punkt-kontrolny', bonuses).size,
+    ).toBe(2);
   });
 
   it.each([false, true])(

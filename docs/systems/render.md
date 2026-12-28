@@ -335,6 +335,7 @@ oddzielnie, nie zmieniając wartości `tuning.render`.
 | `pixelRatio`      | 0,75             | 1      | 0 = DPR urządzenia | Koszt pikseli rośnie kwadratowo; high zachowuje wcześniejsze pełne DPR, bez nowego limitu 2                                                                               |
 | `outline`         | 0                | 1      | 1                  | Kolor + normalne/głębia + kompozycja: 3 przebiegi; low korzysta ze zwykłego renderu                                                                                       |
 | `aoSamples`       | 0                | 8      | 16                 | Cień otoczenia: próbki na piksel bufora 1/2; 0 pomija trzy przebiegi (low omija też cały pipeline)                                                                        |
+| `keyShadowSize`   | 0                | 1024   | 2048               | Bok mapy cieni światła kluczowego; 0 pomija przebieg                                                                                                                      |
 | `bloom`           | 0                | 1      | 1                  | Maska sceny i 4 rozmycia; low pomija wszystkie                                                                                                                            |
 | `bloomResolution` | 0,5 (nieaktywny) | 0,5    | 1                  | Mnożnik rozdzielczości: medium maska 1/4 bufora, rozmycia 1/8; high jak wcześniej 1/2 i 1/4                                                                               |
 | `reflections`     | 0                | 0      | 1                  | Odbita scena emisyjna + 2 rozmycia w 1/2; medium usuwa 3 przebiegi                                                                                                        |
@@ -496,6 +497,7 @@ liczbę wrogów, wynik `god`, błędy strony i ostatnie średnie profilera.
 | `color`                                                                 | `outline.ts`: kolor świata i viewmodelu; w low zwykły render                                           |
 | `normals`                                                               | `outline.ts`: normalne/głębia (również wariant mokrych materiałów) i viewmodel                         |
 | `ao`                                                                    | `ambientOcclusion.ts`: okluzja i dwa rozmycia w 1/2 rozdzielczości                                     |
+| `shadow`                                                                | `keyShadows.ts`: mapa głębi od strony światła kluczowego                                               |
 | `reflections`                                                           | `reflections.ts`: przygotowanie odbitej kamery, maska emisji i rozmycia                                |
 | `reflectionMask`, `reflectionBlurX`, `reflectionBlurY`                  | `bloom.ts` / `fullscreen.ts`: maska odbicia i dwa rozmycia                                             |
 | `bloom`                                                                 | `bloom.ts`: cały bloom selektywny                                                                      |
@@ -868,6 +870,28 @@ Koszt etapu `ao` na RTX 3060 Laptop, 1920×1080, mediana trzech pomiarów (karta
 zadaniami): high 0,82 ms w `run23` i 0,73 ms w `run26` (najwyżej 0,98 ms), medium 0,72 i 0,40 ms.
 Dochodzą 3 wywołania rysowania. Różnica w etapach `color` i `composite` ginie w szumie (do ok. 4 ms),
 więc koszt samego kształtowania światła nie jest zmierzony.
+
+### Cienie światła kluczowego (`src/render/keyShadows.ts`)
+
+Postacie, meble i ściany rzucają miękki, chłodny cień na podłogę i na siebie. Jeden przebieg na
+klatkę (etap `shadow`) rysuje samą głębię od strony światła kluczowego (`KEY_LIGHT_DIRECTION`, ten sam
+kierunek co `StyleLights.key`) do mapy `quality.keyShadowSize` (0 / 1024 / 2048). Kwadrat o boku
+2 × `halfSizeM` leży przed graczem i przesuwa się o całe teksele, więc brzegi nie migoczą. Kompozycja
+próbkuje mapę z położenia piksela w świecie: żaden materiał sceny nie zna cieni i nic się nie
+kompiluje od nowa.
+
+- **Sufity:** nic powyżej oka + `aboveEyeM` nie rzuca cienia, inaczej całe wnętrze byłoby w cieniu.
+  Poziom nie reaguje na skok; po zmianie piętra (`stepM`) dochodzi płynnie.
+- **Kto rzuca:** nieprzezroczyste siatki. Wypadają poświaty, listowie, obiekty z `noOutline` oraz
+  `userData.noShadow` (lustra i woda, które w `onBeforeRender` robią zdjęcie sceny). Postać poza kadrem
+  gracza nie rzuca cienia, bo rysowanie budzi jej animację.
+- **Kto przyjmuje:** powierzchnie zwrócone do światła, z normalną. Emisja, środki jasnych plam lamp,
+  ręce, broń i niebo zostają bez cienia.
+- **Kiedy działa** (`keyShadowStrength()`): `keyShadow.enabled`, kamera perspektywiczna, jakość medium
+  lub high i motyw z `citySurfaceDetail > 0`. Motyw `white` bez zmian.
+
+Parametry: `tuning.keyShadow`. Koszt na RTX 4070, 1920×1080, high: karta 0,52 ms (kryjówka),
+0,22 ms (`run1`), 0,35 ms (`run29`); procesor 0,4–0,6 ms.
 
 ### Światło na powierzchniach (`src/render/lightShaping.ts`)
 
@@ -1559,11 +1583,19 @@ Ciemne kombinezony wrogów na ciemnych, zamglonych arenach zlewały się z tłem
 tylko świecące akcenty). `mat_enemy` i `mat_enemy_dark` mają w `onBeforeCompile` poświatę
 krawędzi (fresnel) w czerwieni wroga, rosnącą z odległością od kamery:
 
-- z bliska siła i wykładnik z motywu (`tuning.render.enemyRimStrength`/`enemyRimPower`,
+- z bliska (do `enemyRimNearM`) poświata ma tylko `enemyRimNearGain` (0,3) siły motywu: widać pancerz,
+  nie czerwony neon; od ok. 10 m dawna siła motywu jest dolną granicą;
+- z bliska kombinezon `mat_enemy_dark` jest grafitowy (`enemySuitColor`, udział `enemySuitInk` 0,85), a płyty
+  mają głębszy lakier (`enemyPlateDepth` 0,65); obie rzeczy zanikają do `enemyRimFarM`, więc daleki wróg jest
+  dalej jednolicie czerwoną sylwetką; w motywie bez poświaty (`white`) są wyłączone;
+- tusz konturu wroga jest z bliska prawie czarny, a między `render.enemyInkNearM` (5) i `enemyInkFarM` (16)
+  przechodzi w karmazyn;
+- cieniowanie formy bierze pod uwagę światło kluczowe, nie tylko kierunek nieba;
+- dalej siła i wykładnik z motywu (`tuning.render.enemyRimStrength`/`enemyRimPower`,
   motyw biały = 0, więc bez poświaty); na kombinezonie mnożnik 0,6 (płyty odcinają się od niego);
 - od `tuning.vfx.enemyRimNearM` do `enemyRimFarM` siła rośnie do `× enemyRimFarGain`, wykładnik
   spada do `enemyRimFarPower` (szersza krawędź), a bryłę wypełnia płaska czerwień
-  `enemyRimFarFill` — z 20–30 m wróg jest czerwoną sylwetką z tuszem, z 5 m wygląda jak dotąd;
+  `enemyRimFarFill` — z 20–30 m wróg jest czerwoną sylwetką z tuszem, z 5 m widać osobno płyty, kombinezon i kontur;
 - mgła jest w kompozycji (`outline.ts`, po materiale), więc emisja jest z góry dzielona przez
   `1 − mgła` (ta sama krzywa `fogNear/fogFar/fogStrength` + przybliżona mgła wysokościowa na
   wysokości oka 1,6 m), z dolną granicą 0,25; `enemyRimFogCompensation` (0..1) to wyłącza;
@@ -1861,7 +1893,7 @@ Rozwinięcie kompozycji, atmosfery ulic/panoramy oraz czytelności walki przy za
 
 ### 2. Atmosfera ulic, tuneli i panoramy (`src/render/outline.ts`, `src/render/urbanMaterials.ts`, `src/render/city/lamps.ts`, `src/render/skyMaterials.ts`)
 
-- **Kałuże na asfalcie i kręgi deszczu** (`tuning.puddles`): podwójne próbkowanie `asphalt_puddles` z ostrymi progami `smoothstep` (`edgeLow`/`edgeHigh`), przyciemnienie mokrej tafli (`darken`), mocniejsze odbicia neonów w kałużach (`reflectBoost`) przy wygaszeniu suchego asfaltu (`dryReflect`) oraz dwie warstwy proceduralnych kręgów od kropel deszczu (`rainRipples`, zniekształcające odbicia i łapiące subtelny błysk na grzbietach fal — aktywne wyłącznie przy opadzie deszczu/mżawki przez `scene.userData.rainRippleAmount`). Kontrast chropowatości kałuż działa też bezpośrednio w `urbanMaterials.ts` na asfaltach i mokrych nawierzchniach, więc widać go także w jakości `medium`.
+- **Kałuże na asfalcie i kręgi deszczu** (`tuning.puddles`): podwójne próbkowanie `asphalt_puddles` z ostrymi progami `smoothstep` (`edgeLow`/`edgeHigh`), przyciemnienie mokrej tafli (`darken`), mocniejsze odbicia neonów w kałużach (`reflectBoost`) przy wygaszeniu suchego asfaltu (`dryReflect`) oraz dwie warstwy proceduralnych kręgów od kropel deszczu (`rainRipples`, zniekształcające odbicia i łapiące subtelny błysk na grzbietach fal — aktywne wyłącznie przy opadzie deszczu/mżawki przez `scene.userData.rainRippleAmount`). W deszczu mokra ziemia odbija też nocne niebo (`skySheen`, `skySheenDry`, `skySheenColor`), żeby duże place bez lamp nie były czarną plamą; siła rośnie z kątem patrzenia. Kontrast chropowatości kałuż działa też bezpośrednio w `urbanMaterials.ts` na asfaltach i mokrych nawierzchniach, więc widać go także w jakości `medium`.
 - **Tanie addytywne stożki światła pod lampami i neonami** (`AtmosphericCones` w `lamps.ts`, `CityDressing`): wszystkie jawne stożki (`cone: true`), automatyczne mgiełki pod wiszącymi lampami powyżej `autoLightConeMinHeightM` oraz pochyłe stożki pod szyldami `neon` trafiają do **jednego** `InstancedMesh` (1 wywołanie rysowania dla wszystkich kolorów, z atrybutem instancji `coneGlow`, migotaniem, zanikiem blisko kamery `lampConeNearFadeM` i wyłączaniem automatycznych stożków w jakości `low`).
 - **Urozmaicona siatka okien wieżowców** (`skyMaterials.ts`): shader panoramy przypisuje każdemu budynkowi (deterministycznie z `vParams.x`) jeden z 4 archetypów elewacji (zróżnicowana siatka biurowa, poziome pasma okien z pilastrami, pionowe szczeliny kurtynowe, asymetryczne moduły), cykliczne ciemne piętra techniczne, świetliste sky-lobby, pionowy gradient oświetlenia wnętrza i wielobarwne strefy zgodne z paletą otoczenia ADR 0006.
 

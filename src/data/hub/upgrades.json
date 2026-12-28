@@ -1,7 +1,7 @@
 {
   "income": {
     "awayRate": 0.5,
-    "awayCapH": 24,
+    "awayCapH": 8,
     "levelBonus": 0.02
   },
   "clock": {

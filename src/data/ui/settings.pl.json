@@ -119,6 +119,7 @@
     "graphics": "Grafika",
     "audio": "Dźwięk",
     "keyboard": "Sterowanie: klawiatura",
+    "touch": "Sterowanie: dotyk",
     "pad": "Sterowanie: pad",
     "access": "Dostępność"
   },
@@ -152,6 +153,8 @@
   "cameraTiltHint": "Wyłącz, jeśli przechyły i zoom kamery przy ruchu i walce powodują dyskomfort.",
   "screenShakeHint": "Siła wstrząsów kamery przy trafieniach i wybuchach.",
   "fovHint": "Szersze pole widzenia pokazuje więcej, ale oddala cele.",
+  "touchSensitivity": "Czułość dotyku",
+  "touchSensitivityHint": "Jak szybko kamera obraca się za palcem.",
   "mouseSensitivityHint": "Mnożnik czułości obrotu kamery myszą.",
   "invertYHint": "Odwraca pionową oś rozglądania.",
   "qualityLabelHint": "Zmiany jakości są stosowane na bieżąco.",

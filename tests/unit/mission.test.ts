@@ -142,7 +142,10 @@ describe('Run i kampania', () => {
       ...ordinary,
       data: ordinary.data + mission.rewards.firstClear.data,
     });
-    expect(second.rewards).toEqual(ordinary);
+    expect(second.rewards).toEqual({
+      xp: Math.round(ordinary.xp * 0.25),
+      data: Math.round(ordinary.data * 0.25),
+    });
     expect(meta.state.campaign).toEqual({
       completed: [mission.id],
       pendingDebrief: mission.id,

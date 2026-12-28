@@ -23,7 +23,8 @@
       },
       "coatColor": "#3b3a2e",
       "pantsColor": "#2c2a24",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m09"
     },
     {
       "parts": [
@@ -44,7 +45,8 @@
       },
       "coatColor": "#4a3c2c",
       "pantsColor": "#2f3328",
-      "accent": "#6dff4a"
+      "accent": "#6dff4a",
+      "face": "m12"
     },
     {
       "parts": [
@@ -67,7 +69,8 @@
       },
       "coatColor": "#2f3536",
       "pantsColor": "#3a3226",
-      "accent": "#fff1d6"
+      "accent": "#fff1d6",
+      "face": "m14"
     },
     {
       "parts": [
@@ -88,7 +91,8 @@
       },
       "coatColor": "#55482f",
       "pantsColor": "#26292b",
-      "accent": "#8a5cff"
+      "accent": "#8a5cff",
+      "face": "m13"
     },
     {
       "parts": [
@@ -111,7 +115,8 @@
       },
       "coatColor": "#3a2f2a",
       "pantsColor": "#1f2226",
-      "accent": "#3d7bff"
+      "accent": "#3d7bff",
+      "face": "m06"
     },
     {
       "parts": [
@@ -132,7 +137,8 @@
       },
       "coatColor": "#4b4b3f",
       "pantsColor": "#33302a",
-      "accent": "#ffae1a"
+      "accent": "#ffae1a",
+      "face": "m05"
     }
   ],
   "maxHealth": 40,

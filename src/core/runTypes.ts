@@ -113,6 +113,8 @@ export interface RunSummary {
   roomsCleared: number;
   /** Ukończone pokoje typu elite. */
   elitesCleared: number;
+  /** NOX doliczane do nagrody bez mnożnika zagrożenia (fale trybu swobodnego). */
+  bonusData?: number;
   threatLevel: number;
   layerReached: number;
   implants: string[];

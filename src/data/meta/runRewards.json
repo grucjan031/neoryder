@@ -1,5 +1,6 @@
 {
   "cardCount": 3,
+  "missionRepeatMult": 0.25,
   "weights": { "weapon": 1, "module": 2 },
   "stock": [
     { "kind": "xp", "amount": 120 },
@@ -19,8 +20,8 @@
   ],
   "scaling": {
     "earlyDeathMaxRooms": 0,
-    "earlyDeathData": 12,
-    "earlyDeathZeroKillData": 5,
+    "earlyDeathData": 3,
+    "earlyDeathZeroKillData": 0,
     "weaponMinRooms": 3,
     "legendMinRooms": 3,
     "shallowDeathMaxRooms": 2,

@@ -25,7 +25,7 @@ export function startMenuMusic(): () => void {
     if (document.hidden) void ctx.suspend().catch(() => undefined);
     else unlock();
   };
-  const events = ['pointerdown', 'keydown', 'touchstart'] as const;
+  const events = ['pointerdown', 'keydown', 'touchend'] as const;
   for (const name of events) window.addEventListener(name, unlock);
   document.addEventListener('visibilitychange', visibility);
   return () => {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { physiqueSchema } from './physiqueSchema';
 import { tuning } from '../core/tuning';
 import { FaunaGround } from './hubFaunaGround';
 import { npcHeight, npcRadius } from './hubNpcs';
@@ -417,19 +418,7 @@ export const hubNpcSchema = z
         /** Szerokość sylwetki (1 = manekin); głowa zachowuje proporcje. */
         girth: finite.min(0.85).max(1.25).optional(),
         /** Proporcje ciała względem manekina; `belly` i `bust` to wypukłość w metrach. */
-        physique: z
-          .object({
-            shoulders: finite.min(0.75).max(1.15).optional(),
-            arms: finite.min(0.65).max(1.2).optional(),
-            chest: finite.min(0.8).max(1.2).optional(),
-            waist: finite.min(0.75).max(1.35).optional(),
-            hips: finite.min(0.85).max(1.3).optional(),
-            legs: finite.min(0.75).max(1.2).optional(),
-            belly: finite.min(0).max(0.1).optional(),
-            bust: finite.min(0).max(0.05).optional(),
-          })
-          .strict()
-          .optional(),
+        physique: physiqueSchema.optional(),
         /** Własne kolory stroju; brak bierze odcień `shade` i paletę z tuning.ts. */
         colors: z
           .object({

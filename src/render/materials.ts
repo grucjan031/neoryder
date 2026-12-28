@@ -215,7 +215,11 @@ export function getMaterial(kind: StyleKind): StyleMaterial {
     addEnemyRim(material, HELIX_SHELL_RIM);
   if (kind === 'enemy' || kind === 'enemyDark')
     // Poświata krawędzi zawsze w czerwieni wroga; na kombinezonie słabsza, żeby płyty odcinały się od niego.
-    addEnemyRim(material, kind === 'enemyDark' ? ENEMY_DARK_RIM : 1);
+    addEnemyRim(
+      material,
+      kind === 'enemyDark' ? ENEMY_DARK_RIM : 1,
+      kind === 'enemyDark',
+    );
   if (kind === 'world') addFloorGrid(material as MeshToonMaterial);
   material.name = [...names].find(([, value]) => value === kind)![0];
   cache.set(kind, material);

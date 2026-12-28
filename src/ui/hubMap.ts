@@ -5,6 +5,7 @@ import textData from '../data/ui/meta.pl.json';
 import { hubMapFrame, hubMapModel, hubMapPlayer } from '../world/hubMap';
 import type { HubMapFrame, HubMapPlayer } from '../world/hubMap';
 import type { HubLayout } from '../world/hubSchema';
+import inputText from '../data/ui/input.pl.json';
 import { setInputHint } from './inputGlyphs';
 import './hubMap.css';
 
@@ -428,6 +429,12 @@ export class HubMap implements HubMapView {
         button.addEventListener('click', () => this.openStation?.(station.id));
         stations.append(button);
       }
-    this.root.append(kicker, title, frame, legend, stations, hint);
+    // Widoczny tylko przy dotyku, gdzie nie ma klawisza zamykającego plan.
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'hub-map__close';
+    close.textContent = inputText.touch.back;
+    close.addEventListener('click', () => this.close());
+    this.root.append(kicker, title, frame, legend, stations, hint, close);
   }
 }

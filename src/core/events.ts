@@ -16,7 +16,7 @@ export type EntityId = number;
 export type Team = 'player' | 'enemy' | 'neutral';
 
 export interface InputDevice {
-  device: 'keyboardMouse' | 'gamepad';
+  device: 'keyboardMouse' | 'gamepad' | 'touch';
   layout: 'xbox' | 'playstation' | 'generic';
 }
 

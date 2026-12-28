@@ -12,6 +12,8 @@ interface QualityTargets {
   width: number;
   height: number;
   devicePixelRatio: number;
+  /** Telefon: budżet pikseli zamiast mnożnika jakości liczonego dla monitora. */
+  touch?: boolean;
 }
 
 // Bez uruchomienia aplikacji zachowujemy dotychczasowe ustawienia scen debug.
@@ -41,14 +43,28 @@ export function setResolutionScale(scale: number): void {
   resolutionScale = scale;
 }
 
+/** Mały ekran o dużej gęstości: tyle pikseli, ile mieści budżet, nie więcej niż ma ekran. */
+export function touchPixelRatio(
+  profile: Quality,
+  screen: Pick<QualityTargets, 'width' | 'height' | 'devicePixelRatio'>,
+): number {
+  const area = Math.max(1, screen.width * screen.height);
+  return Math.min(
+    screen.devicePixelRatio,
+    Math.sqrt(tuning.touch.maxPixels[profile] / area),
+  );
+}
+
 /** Motywy zachowują własne wartości; render odczytuje ograniczenia osobno. */
 export function applyQuality(profile: Quality, targets?: QualityTargets): void {
   active = profile;
   if (!targets) return;
   const quality = getQuality();
-  targets.renderer.setPixelRatio(
-    (quality.pixelRatio || targets.devicePixelRatio) * resolutionScale,
-  );
+  const ratio =
+    targets.touch && !getLiteFx()
+      ? touchPixelRatio(profile, targets)
+      : quality.pixelRatio || targets.devicePixelRatio;
+  targets.renderer.setPixelRatio(ratio * resolutionScale);
   targets.renderer.shadowMap.enabled = quality.shadows > 0;
   targets.pipeline.setSize(targets.width, targets.height);
 }

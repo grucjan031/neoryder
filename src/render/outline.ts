@@ -13,6 +13,7 @@ import {
   UnsignedIntType,
   Vector2,
   Vector3,
+  Vector4,
   WebGLRenderTarget,
 } from 'three';
 import type {
@@ -41,6 +42,12 @@ import { ReflectionPass, WetNormals } from './reflections';
 import { DrawRuns } from './drawRuns';
 import { surfaceTexture, texturesSettled } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
+import {
+  KEY_LIGHT_DIRECTION,
+  KeyShadowPass,
+  keyShadowShader,
+  keyShadowStrength,
+} from './keyShadows';
 import { syncLightShaping } from './lightShaping';
 import { syncMaterials } from './materials';
 import { hasFoliage, hideNoOutline } from './noOutline';
@@ -311,6 +318,8 @@ const fragmentShader = /* glsl */ `
   uniform float puddleRippleHighlight;
   uniform float puddleRippleScale;
   uniform float puddleRippleSpeed;
+  uniform vec3 skySheenColor;
+  uniform float skySheenDry;
   uniform float rainRippleAmount;
   uniform float inkEdgeSoftness;
   uniform float inkDilationSoftPx;
@@ -319,6 +328,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 enemyInkColor;
   uniform vec3 enemyInkDarkBgColor;
   uniform float enemyInkStrength;
+  uniform vec2 enemyInkRange;
   uniform vec3 bladeLightPos;
   uniform vec3 bladeLightColor;
   uniform float bladeLightStrength;
@@ -343,6 +353,7 @@ const fragmentShader = /* glsl */ `
   uniform float paintStrength;
   varying vec2 vUv;
   ${aoCompositeShader}
+  ${keyShadowShader}
   ${colorGradingGlsl}
 
   vec3 normalAt(vec2 uv) {
@@ -629,6 +640,9 @@ const fragmentShader = /* glsl */ `
         float fresnel = 0.22 + 0.78 * pow(1.0 - abs(normalize(eyePosition - worldPoint).y), 2.8);
         vec3 reflected = texture2D(reflectionMap, reflectionUv).rgb;
         rgb += reflected * reflectionStrength * wet * floorMask * puddle * fresnel * inside;
+        // Mokra ziemia odbija niebo: duże place bez lamp mają kształt zamiast czarnej plamy.
+        rgb += skySheenColor * rainRippleAmount * wet * floorMask * fresnel
+          * mix(skySheenDry * (0.55 + 0.9 * puddleRaw), 1.0, puddleShape);
         if (ripple.z > 0.0) {
           // Kręgi od kropel deszczu łapią poświatę nieba i odbitych neonów.
           vec3 ringTint = mix(vec3(0.22, 0.32, 0.52), reflected * 1.65 + vec3(0.18, 0.26, 0.42), inside);
@@ -677,6 +691,16 @@ const fragmentShader = /* glsl */ `
     }
     // Cień otoczenia po pasmach (gradient zostaje gładki), a przed mgłą, tuszem i bloomem.
     if (aoAmount > 0.0 && aoSurface) rgb = applyAo(rgb, color.rgb, centerDepth);
+    if (keyShadowAmount > 0.0 && aoSurface) {
+      float shade = keyShade(worldPoint, normalize(cameraRotation * normalAt(vUv))) * keyShadowAmount;
+      if (shade > 0.0) {
+        // Świecące powierzchnie i środki jasnych plam lamp nie zależą od światła kluczowego.
+        float hot = max(color.r, max(color.g, color.b));
+        shade *= 1.0 - smoothstep(aoEmissiveRange.x * 0.7, aoEmissiveRange.y, hot) * (1.0 - enemyRedMask(color.rgb));
+        if (emissionMaskActive) shade *= 1.0 - clamp(texture2D(emissionMask, vUv).a, 0.0, 1.0);
+        rgb *= mix(vec3(1.0), keyShadowColor, shade);
+      }
+    }
     // Delikatna cyjanowa poświata ostrza plazmowego na pobliskich ścianach i posadzce (bez dodatkowego PointLight).
     if (bladeLightStrength > 0.0 && worldSurface) {
       vec3 toBlade = bladeLightPos - worldPoint;
@@ -732,6 +756,8 @@ const fragmentShader = /* glsl */ `
         );
         float darkBg = 1.0 - smoothstep(0.025, 0.2, bgLuma);
         vec3 crimson = mix(enemyInkColor, enemyInkDarkBgColor, darkBg);
+        // Z bliska prawie czarny: rysuje pancerz zamiast otaczać go czerwoną kreską.
+        crimson = mix(enemyInkColor * 0.25, crimson, smoothstep(enemyInkRange.x, enemyInkRange.y, centerDepth));
         line = mix(line, crimson, eHit * enemyInkStrength);
       }
     }
@@ -1091,6 +1117,8 @@ export class StylePipeline {
     puddleRippleHighlight: { value: 0.16 },
     puddleRippleScale: { value: 1.45 },
     puddleRippleSpeed: { value: 1.35 },
+    skySheenColor: { value: new Color() },
+    skySheenDry: { value: 0 },
     rainRippleAmount: { value: 0 },
     inkEdgeSoftness: { value: 0 },
     inkDilationSoftPx: { value: 0 },
@@ -1099,6 +1127,7 @@ export class StylePipeline {
     enemyInkColor: { value: new Color('#7a0c1c') },
     enemyInkDarkBgColor: { value: new Color('#c8162c') },
     enemyInkStrength: { value: 0 },
+    enemyInkRange: { value: new Vector2(5, 16) },
     bladeLightPos: { value: new Vector3() },
     bladeLightColor: { value: new Color('#00e5ff') },
     bladeLightStrength: { value: 0 },
@@ -1150,6 +1179,12 @@ export class StylePipeline {
     aoEnemy: { value: 1 },
     emissionMask: { value: null as Texture | null },
     emissionMaskActive: { value: false },
+    keyShadowMap: { value: null as Texture | null },
+    keyShadowMatrix: { value: new Matrix4() },
+    keyShadowAmount: { value: 0 },
+    keyShadowColor: { value: new Color() },
+    keyLightDir: { value: KEY_LIGHT_DIRECTION },
+    keyShadowBias: { value: new Vector4() },
   };
   private readonly composite = new FullscreenPass(
     new ShaderMaterial({
@@ -1232,6 +1267,7 @@ export class StylePipeline {
   /** Tworzone przy pierwszym użyciu: wyłączone przełączniki nie kosztują pamięci. */
   private bloom: BloomPass | undefined;
   private ao: AmbientOcclusionPass | undefined;
+  private shadows: KeyShadowPass | undefined;
   private reflections: ReflectionPass | undefined;
   private wetNormals: WetNormals | undefined;
   private postFx: PostFxPass | undefined;
@@ -1431,6 +1467,10 @@ export class StylePipeline {
     uniforms.puddleRippleHighlight.value = pd.rippleHighlight;
     uniforms.puddleRippleScale.value = Math.max(pd.rippleScale, 0.1);
     uniforms.puddleRippleSpeed.value = Math.max(pd.rippleSpeed, 0);
+    uniforms.skySheenColor.value
+      .set(pd.skySheenColor)
+      .multiplyScalar(Math.max(pd.skySheen, 0));
+    uniforms.skySheenDry.value = Math.min(Math.max(pd.skySheenDry, 0), 1);
     uniforms.rainRippleAmount.value =
       neon && typeof scene.userData.rainRippleAmount === 'number'
         ? Math.min(Math.max(scene.userData.rainRippleAmount, 0), 1)
@@ -1447,6 +1487,10 @@ export class StylePipeline {
     uniforms.normalRibThreshold.value = Math.max(g.normalRibThreshold, 0.05);
     uniforms.enemyInkColor.value.set(g.enemyInkColor);
     uniforms.enemyInkDarkBgColor.value.set(g.enemyInkDarkBgColor);
+    uniforms.enemyInkRange.value.set(
+      g.enemyInkNearM,
+      Math.max(g.enemyInkFarM, g.enemyInkNearM + 0.01),
+    );
     uniforms.enemyInkStrength.value = neon
       ? Math.min(Math.max(g.enemyInkStrength, 0), 1)
       : 0;
@@ -1585,6 +1629,33 @@ export class StylePipeline {
         }
         this.ao.render(renderer);
         uniforms.aoMap.value = this.ao.texture;
+      }
+      const shadowAmount = keyShadowStrength(uniforms.perspective.value);
+      uniforms.keyShadowAmount.value = shadowAmount;
+      if (shadowAmount > 0) {
+        const k = tuning.keyShadow;
+        this.shadows ??= new KeyShadowPass();
+        frameProfiler?.begin('shadow');
+        try {
+          this.shadows.render(
+            renderer,
+            scene,
+            camera as PerspectiveCamera,
+            color.world,
+            Math.min(frameDt, 0.25),
+          );
+        } finally {
+          frameProfiler?.end();
+        }
+        uniforms.keyShadowMap.value = this.shadows.texture;
+        uniforms.keyShadowMatrix.value.copy(this.shadows.matrix);
+        uniforms.keyShadowColor.value.set(k.color);
+        uniforms.keyShadowBias.value.set(
+          k.normalBiasM,
+          k.depthBias,
+          k.softnessTexels,
+          this.shadows.texel,
+        );
       }
       // Pod płaszczyzną odbić (dolna hala, kanał) posadzki od góry nie widać, więc nie ma czego odbijać.
       if (uniforms.eyePosition.value.y < uniforms.floorY.value)
@@ -1792,6 +1863,7 @@ export class StylePipeline {
     this.fxaa?.dispose();
     this.bloom?.dispose();
     this.ao?.dispose();
+    this.shadows?.dispose();
     this.reflections?.dispose();
     this.wetNormals?.dispose();
   }

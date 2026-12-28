@@ -9,10 +9,21 @@ liczeniu zabójstw wrogów ani warunku ukończenia pokoju. Brak nagród i kar.
 W run12 identyfikator definicji w spawnie określa zawód i strój. Prezenter ma marynarkę i krawat, operator bluzę i ładownice, realizator zestaw słuchawkowy z mikrofonem, technik kamizelkę i pas narzędziowy, a asystentka fartuch roboczy na koszuli i identyfikator produkcji. Każdy ma osobny plik `src/data/civilians/tv*.json` z częściami garderoby i paletą. Pole `materialColors` wariantu pozwala nadać tkaninom, włosom i skórze osobne odcienie. Dodatki ekipy powstają na szkielecie cywila w `tools/arenas/run/_run12Crew.mjs`. Wszystkie pięć ról korzysta z parametrów percepcji, ruchu i zdrowia naukowca, tej samej maszyny stanów i tej samej fizyki trafień.
 
 `src/data/civilians/scientist.json`, walidacja zod w `civilianSchema.ts`:
-`id`, `model`, `clothingVariants` (`parts`, `coatColor`, `pantsColor`, `accent`),
+`id`, `model`, `clothingVariants` (`parts`, `coatColor`, `pantsColor`, `accent`, `face`),
 `maxHealth`, `fleeSpeedMps`, `visionRangeM`, `visionAngleDeg` (pełny kąt),
 `reactionS`. Początkowo 40 HP, bieg 5 m/s, wzrok 18 m / 160°, reakcja 0,3 s.
 Pozostałe liczby są w `tuning.civilians`, dostępne w lil-gui.
+
+### Wygląd
+
+`face` (`m01`–`m14`) to głowa z `npc_mapy.glb`: zastępuje głowę manekina oraz części `tv_face`, `tv_crop`,
+`tv_bun` i `head_hood`, a dłonie przejmują kolor jej skóry. `NpcFigure` (`src/render/npcFigure.ts`) dopasowuje
+sylwetkę, doszywa mankiety, szwy, kieszenie i pas w odcieniach koloru wierzchu (nie pod kamizelką ani fartuchem)
+i łączy postać w dwie siatki na jednym szkielecie: bliską i uproszczoną daleką (próg `tuning.hub.npcDetailM`).
+Z bliska postać mruga i porusza ustami w rozmowie; śpiący i martwi mają zamknięte oczy. Więźniowie z run14
+używają tych samych głów (numer celi wybiera twarz). Światło jest wspólne z kryjówką (`src/render/npcLight.ts`):
+`tuning.hub.npcLightFloor` doświetla w mroku, `npcLightTint` ogranicza kolor lamp na skórze i ubraniu,
+`npcEdge` to chłodny brzeg sylwetki (tylko mapy).
 
 Pokój przyjmuje opcjonalne `civilians: [{ id, position, yaw? }]` i `hideSpots`.
 Pozycja oznacza stopy, yaw jest w radianach, przód modelu to +Z. Powtórzenie
