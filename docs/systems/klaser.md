@@ -2,6 +2,8 @@
 
 Rzadka karta „Fragment legendy” w wyborze nagrody po runie otwiera Klaser: księgę, w której legendarna broń to splash art pocięty na 16 fragmentów (puzzle 4×4). Komplet 16/16 odblokowuje broń.
 
+Arsenał warsztatu pokazuje dostępne legendy od początku. Kłódka na kafelku oznacza blokadę. Kafelek i karta podają liczbę brakujących fragmentów. Legend nie można kupić za dane. Po zebraniu kompletu można je wyposażyć. Legendy oznaczone „Wkrótce” pozostają tylko w Klaserze.
+
 ## Dane i meta (zapis v10)
 
 - `src/data/legendaries/<id>.json` (schemat `src/progression/legendarySchema.ts`): `id`, `name`, `kind` (`rifle`/`blade`/`gadget`), `unlock` (`weapon:<id>` / `blade:<id>`), `fragments: 16`, `grid: [4, 4]`, `splash` (`assets/legendary/<id>.webp`), `pieceSeed` (kształt wypustek), `blurb` (PL; EN w `src/data/i18n/en/legendaries/`), `extraUnlocks` (np. `skin:legenda-halny`), `available` (domyślnie true).

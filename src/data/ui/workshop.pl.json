@@ -244,6 +244,11 @@
     "empPistol": "Impuls EMP w stożku: zestrzeliwuje drony, zagłusza wieżyczki, piechocie nie szkodzi."
   },
   "arsenal": {
+    "fragments": {
+      "one": "Zbierz jeszcze {n} fragment do Klasera",
+      "few": "Zbierz jeszcze {n} fragmenty do Klasera",
+      "many": "Zbierz jeszcze {n} fragmentów do Klasera"
+    },
     "drop": "Tylko z nagrody po runie",
     "ratings": {
       "damage": "Obrażenia",

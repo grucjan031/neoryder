@@ -1,4 +1,4 @@
-import { format } from '../../core/i18n';
+import { format, plural } from '../../core/i18n';
 import workshopCopy from '../../data/ui/workshop.pl.json';
 import { droneModules, droneBase } from '../../allies/drone/droneSchema';
 import { dronePreview } from '../../render/allyDroneView';
@@ -220,6 +220,10 @@ export const createWorkshopPanel: HubPanelFactory = (
   /** Powód, dla którego przedmiotu nie da się kupić; `null` dla posiadanych i dostępnych. */
   const purchaseLabel = (row: UnlockRow): string | null => {
     switch (row.status) {
+      case 'legend': {
+        const n = row.fragmentsLeft!;
+        return format(plural(n, text.arsenal.fragments), { n });
+      }
       case 'drop':
         return text.arsenal.drop;
       case 'achievement':
@@ -303,9 +307,9 @@ export const createWorkshopPanel: HubPanelFactory = (
     if (reason !== null) {
       const state = el('span', 'workshop__state is-blocked', reason);
       if (row.status === 'level') state.classList.add('ui-lock');
-      if (row.status === 'achievement') {
+      if (row.status === 'achievement' || row.status === 'legend') {
         state.classList.add('is-locked');
-        state.dataset.lock = row.requires?.id ?? '';
+        state.dataset.lock = row.requires?.id ?? row.id;
         state.prepend(createLockIcon());
       }
       main.append(state);
@@ -798,8 +802,8 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const blockedLabel = (card: ShopCard, block: ShopBlock): string => {
     switch (block) {
+      case 'legend':
       case 'drop':
-        return text.arsenal.drop;
       case 'achievement':
       case 'level':
       case 'data':
@@ -888,8 +892,6 @@ export const createWorkshopPanel: HubPanelFactory = (
     );
     node.append(head);
     const rifle = row.kind === 'weapon' ? rifleRatings(row.key) : undefined;
-    const dropOnly =
-      rifle?.definition.source === 'drop' && row.status !== 'owned';
     if (rifle) {
       if (rifle.definition.role)
         node.append(el('p', 'workshop__card-text', rifle.definition.role));
@@ -982,8 +984,8 @@ export const createWorkshopPanel: HubPanelFactory = (
           : row.equipped
             ? text.shop.state.equipped
             : text.shop.state.owned;
-    if (dropOnly) {
-      state.textContent = text.arsenal.drop;
+    if (row.status === 'legend' || row.status === 'drop') {
+      state.textContent = purchaseLabel(row);
       foot.append(state);
       node.append(foot);
       return node;

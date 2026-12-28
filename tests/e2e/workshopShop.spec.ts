@@ -110,3 +110,33 @@ test('warsztat: kup broń i holo, załóż, podgląd i broń z modułem w runie'
   expect(modules.loadout.modules['rifle']).toContain('holo');
   expect(errors).toEqual([]);
 });
+
+test('arsenał pokazuje postęp Klasera zamiast ceny legendy', async ({
+  page,
+}) => {
+  await page.goto('/?scene=hub&debug=1&fx=lite');
+  await expect
+    .poll(() => page.evaluate(() => window.__neoryder?.sceneId()), {
+      timeout: LOAD_TIMEOUT,
+    })
+    .toBe('hub');
+  await waitSimSteps(page, 5);
+  await page.addStyleTag({ content: '.lil-gui { display: none !important; }' });
+  await command(page, 'legend give halny 13');
+  await command(page, 'hub open workshop');
+  await page.locator('[data-action="tab"][data-tab="weapon"]').click();
+  for (const [id, left] of [
+    ['halny', '3 fragmenty'],
+    ['grawiton', '16 fragmentów'],
+  ]) {
+    const row = page.locator('[data-key="row:weapon:' + id + '"]');
+    const message = 'Zbierz jeszcze ' + left + ' do Klasera';
+    await expect(row).toContainText(message);
+    await row.click();
+    const card = page.locator('[data-card="weapon:' + id + '"]');
+    await expect(card.locator('.workshop__card-state')).toHaveText(message);
+    await expect(card.locator('[data-action="card"]')).toHaveCount(0);
+    if (SHOTS)
+      await page.screenshot({ path: SHOTS + '/klaser-' + id + '.png' });
+  }
+});
