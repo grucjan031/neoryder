@@ -100,6 +100,7 @@ import {
   isPane,
   stackStaticMaterials,
 } from '../render/staticBatch';
+import { poolStaticMeshes } from '../render/staticPool';
 import { WaterSurface } from '../render/city/waterSurface';
 import { HazardSystem, missionHazards } from '../world/hazards';
 import {
@@ -240,6 +241,7 @@ class MissionRoom extends RoomScene {
       batchTransparent: isPane,
     });
     stackStaticMaterials(station, this.merged);
+    poolStaticMeshes([station], this.merged);
     // Naklejki są współpłaszczyznowe, również po scaleniu. Rysowanie tyłu osobno nic nie wnosi.
     this.root.traverse((mesh) => {
       if (!(mesh instanceof Mesh)) return;

@@ -1,3 +1,4 @@
+import { missionArtImage } from './missionArt';
 import type { HubPanelContext } from './hub/hubPanel';
 import { z } from 'zod';
 import { HUB_STATION_IDS } from '../core/metaTypes';
@@ -212,6 +213,8 @@ export class HtmlHubScreens implements HubScreens {
         onClick: action,
       });
       button.dataset.action = id;
+      button.classList.add('hub-mode');
+      button.prepend(missionArtImage(id, 'hub-mode__art'));
       list.append(button);
     };
     if (station === 'arena') {

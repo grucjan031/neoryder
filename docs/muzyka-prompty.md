@@ -1,6 +1,6 @@
 # Prompty muzyki NEORYDER (do zewnętrznego generatora AI)
 
-Każdy prompt odpowiada jednej pętli z `src/data/audio/music.json` (synteza w grze zostaje jako zapas).
+Każdy prompt odpowiada jednej pętli z `src/data/audio/music.json` (muzyka gra tylko z nagrań).
 Prompty są po angielsku, bo tak najlepiej rozumieją je generatory (Suno, Udio, Stable Audio, ElevenLabs Music itp.).
 
 ## Zasady wspólne (dopisz do każdego promptu, jeśli generator ma pole „style”)
@@ -55,7 +55,7 @@ Plik stereo MP3 (ok. 90 s, bez głosu) wrzuć do `public/assets/music/` i dopisz
 ```
 
 `loopStartS` i `loopEndS` ustaw na początkach taktów, z zapasem `loopFadeS` po `loopEndS`. Kolejny wpis w tablicy to wariant.
-Bez wpisu lub pliku gra synteza. Szczegóły: `docs/systems/audio.md`.
+Bez pliku jest cisza. Szczegóły: `docs/systems/audio.md`.
 
 ## Klub PULS (run15)
 

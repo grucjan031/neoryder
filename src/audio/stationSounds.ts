@@ -43,18 +43,34 @@ function* murmur(
         const hz = pitch * rng.float(1 - s.pitchDrift, 1 + s.pitchDrift);
         const first = rng.float(s.formant1MinHz, s.formant1MaxHz);
         const second = rng.float(s.formant2MinHz, s.formant2MaxHz);
-        const partials: [number, number][] = [];
+        const sum = new Float64Array(s.partials * 4);
         for (let k = 1; k <= s.partials; k++) {
           const near = (f: number) =>
             Math.exp(-(((k * hz - f) / s.formantWidthHz) ** 2));
-          partials.push([
-            2 * Math.PI * k * hz,
-            (near(first) + near(second) * s.formant2Gain + s.partialFloor) / k,
-          ]);
+          const turn = (2 * Math.PI * k * hz) / rate;
+          sum.set(
+            [
+              0,
+              (near(first) + near(second) * s.formant2Gain + s.partialFloor) /
+                k,
+              Math.cos(turn),
+              Math.sin(turn),
+            ],
+            (k - 1) * 4,
+          );
         }
         yield* tone(data, rate, at, span, (age) => {
+          // Składowe obracają się o stały kąt na próbkę; `Math.sin` dla każdej trwał 1 s przy wejściu.
           let v = 0;
-          for (const [w, g] of partials) v += Math.sin(w * age) * g;
+          for (let i = 0; i < sum.length; i += 4) {
+            const y = sum[i]!,
+              x = sum[i + 1]!,
+              c = sum[i + 2]!,
+              d = sum[i + 3]!;
+            v += y;
+            sum[i] = y * c + x * d;
+            sum[i + 1] = x * c - y * d;
+          }
           return v * level * Math.sin((Math.PI * age) / span) ** 2;
         });
         at += span * s.syllableStep;

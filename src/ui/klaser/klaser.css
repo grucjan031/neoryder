@@ -147,7 +147,6 @@
   justify-items: center;
 }
 .klaser__series {
-  letter-spacing: 0.35em;
   font-size: 0.9em;
   color: rgb(243 230 207 / 70%);
 }
@@ -217,8 +216,6 @@
   padding-left: 0.4em;
   font-size: calc(var(--page-h) * 0.03);
   font-weight: 600;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
   color: var(--ink);
   text-shadow: 0 0 10px rgb(243 230 207 / 35%);
 }
@@ -265,15 +262,12 @@
   margin: 0;
   color: var(--amber);
   font-size: 0.82em;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 .klaser__name {
   margin: 0;
   color: var(--ink);
   font: 700 calc(var(--page-h) * 0.075) / 1.05
     var(--font-display, var(--font-body, sans-serif));
-  letter-spacing: 0.02em;
 }
 .klaser__blurb {
   margin: 0;
@@ -310,8 +304,6 @@
   color: var(--amber);
   font: 700 calc(var(--page-h) * 0.06) / 1
     var(--font-display, var(--font-body, sans-serif));
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 /* Plansza puzzli. */
@@ -379,8 +371,6 @@
   color: var(--amber);
   font: 700 calc(var(--page-h) * 0.05) / 1
     var(--font-display, var(--font-body, sans-serif));
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 .klaser__sweep {
   position: absolute;
@@ -419,7 +409,6 @@
   background: rgb(13 15 19 / 55%);
   font: 800 calc(var(--page-h) * 0.05) / 1
     var(--font-display, var(--font-body, sans-serif));
-  letter-spacing: 0.22em;
   text-shadow: 0 0 12px rgb(255 181 71 / 45%);
   box-shadow: 0 0 22px rgb(255 181 71 / 25%);
   transform: rotate(-8deg);
@@ -433,8 +422,6 @@
   background: rgb(255 181 71 / 14%);
   color: var(--ink);
   font: 600 1em / 1 var(--font-body, sans-serif);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .klaser__arsenal:hover,

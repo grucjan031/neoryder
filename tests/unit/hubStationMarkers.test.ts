@@ -5,6 +5,7 @@ import {
   HubStationMarkers,
   STATION_MARKER_COLORS,
 } from '../../src/render/hubStationMarkers';
+import { GlowQuads } from '../../src/render/city/glowQuads';
 import { loadHubLayout } from '../../src/world/hubSchema';
 
 describe('znaczniki stacji kryjówki', () => {
@@ -38,10 +39,8 @@ describe('znaczniki stacji kryjówki', () => {
 
   it('tworzy znacznik dla każdej stacji, także warsztatu', () => {
     const markers = new HubStationMarkers(layout.stations, floorY);
-    const sprites = markers.root.children.flatMap((group) =>
-      group.children.filter(
-        (child): child is Sprite => child instanceof Sprite,
-      ),
+    const sprites = markers.root.children.filter(
+      (child): child is Sprite => child instanceof Sprite,
     );
     expect(sprites.map((sprite) => sprite.name).sort()).toEqual(
       layout.stations.map(({ id }) => `hub-station-marker:${id}`).sort(),
@@ -71,6 +70,7 @@ describe('znaczniki stacji kryjówki', () => {
     expect(far).toBeCloseTo(1, 5);
     // Przy stacji napis znika: z bliska widać jej szyld, a dwa napisy nachodziły na siebie.
     expect(near).toBe(0);
+    expect(far).toBe(1);
     // Z daleka, ale na wprost szyldu: wystarcza szyld.
     markers.update(1 / 60, {
       x: workshop.position.x,
@@ -78,7 +78,26 @@ describe('znaczniki stacji kryjówki', () => {
       z: workshop.position.z + 40,
     });
     expect(sprite().material.opacity).toBe(0);
+    // Niewidoczny piktogram nie kosztuje wywołania rysowania.
+    expect(sprite().visible).toBe(false);
     markers.dispose();
     expect(markers.root.parent).toBeNull();
+  });
+
+  it('plamy światła to jedna siatka, a cel przewodnika świeci mocniej', () => {
+    const markers = new HubStationMarkers(layout.stations, floorY);
+    const pools = markers.root.children.filter(
+      (child): child is GlowQuads => child instanceof GlowQuads,
+    );
+    expect(pools).toHaveLength(1);
+    expect(pools[0]!.count).toBe(layout.stations.length);
+    const at = layout.stations.findIndex(({ id }) => id === 'missions');
+    const viewer = { x: 0, y: 1.6, z: 0 };
+    markers.update(0, viewer);
+    const idle = pools[0]!.opacityAt(at);
+    markers.update(0, viewer, 'missions');
+    expect(pools[0]!.opacityAt(at)).toBeGreaterThan(idle);
+    expect(pools[0]!.opacityAt(at === 0 ? 1 : 0)).toBe(idle);
+    markers.dispose();
   });
 });

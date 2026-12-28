@@ -233,11 +233,17 @@ export class AudioSystem {
       positions?.map((position) => ({ ...position })) ?? [];
   }
 
-  updateAmbienceSource(index: number, position: Vec3, gain: number): void {
+  updateAmbienceSource(
+    index: number,
+    position: Vec3,
+    gain: number,
+    atS?: number,
+  ): void {
     const source = this.ambienceSources?.[index];
     if (!source) return;
     Object.assign(source.position, position);
     source.gain = Math.max(0, gain);
+    if (atS !== undefined) source.atS = atS;
   }
 
   /** Poziom zasilania (0-1): mnoży głośność źródeł zasilanych z sieci. */

@@ -3,6 +3,7 @@ import {
   Bone,
   BoxGeometry,
   Group,
+  InstancedMesh,
   Mesh,
   PerspectiveCamera,
   PointLight,
@@ -66,6 +67,31 @@ describe('FrameScene', () => {
     expect(frame.mirror.world).toEqual([wall]);
     frame.end();
     expect(frame.mirror.world).toEqual([]);
+  });
+
+  it('pomija puste pule, a pokazuje je od pierwszej instancji', () => {
+    const { scene, camera, frame } = fixture();
+    const pool = new InstancedMesh(new BoxGeometry(), undefined, 4);
+    pool.frustumCulled = false;
+    pool.count = 0;
+    const ribbon = new Mesh(new BoxGeometry());
+    ribbon.position.z = -5;
+    ribbon.geometry.setDrawRange(0, 0);
+    scene.add(pool, ribbon);
+    frame.begin(scene, camera);
+    expect(frame.color.world).toEqual([]);
+    expect(frame.view.objects).toEqual([]);
+    frame.end();
+    pool.count = 1;
+    ribbon.geometry.setDrawRange(0, 6);
+    frame.begin(scene, camera);
+    expect(frame.color.world).toEqual([pool, ribbon]);
+    frame.end();
+    // Rozgrzewka kompiluje także puste pule.
+    pool.count = 0;
+    frame.begin(scene, camera, false);
+    expect(frame.color.world).toContain(pool);
+    frame.end();
   });
 
   it('rozdziela ręce od świata, a światła daje obu przebiegom', () => {

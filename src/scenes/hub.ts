@@ -55,12 +55,7 @@ import { HubToys, isHubToy } from './hubToys';
 import type { HubToyAim } from './hubToys';
 import type { HubMusician } from './hubMusician';
 import { HubConcert } from '../world/hubConcert';
-import {
-  concertSong,
-  isHumming,
-  songDurationS,
-  songEvents,
-} from '../audio/concertSong';
+import { concertSong } from '../audio/concertSong';
 import { HubPropView } from './hubPropView';
 import { HubWarmth } from '../ui/hubWarmth';
 import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
@@ -90,6 +85,7 @@ import { getMaterial } from '../render/materials';
 import { worldEnvelope } from '../render/horizon';
 import { SceneAtmosphere } from '../render/sceneAtmosphere';
 import { batchStaticGeometry, freezeStatic } from '../render/staticBatch';
+import { poolStaticMeshes } from '../render/staticPool';
 import { createMetaBar } from '../ui/hub/metaBar';
 import { HubGuide } from '../ui/hubGuide';
 import { hubGuideTarget, type HubGuideTarget } from '../world/hubGuide';
@@ -416,7 +412,6 @@ export class HubScene implements Scene {
   private ferryStack: Collider | null = null;
   private concert: HubConcert | null = null;
   private musician: HubMusician | null = null;
-  private readonly hums = songEvents(concertSong).hums;
   private hubEvents!: HubEvents;
   private dipRng!: Rng;
   private greetings!: HubGreetings;
@@ -724,6 +719,14 @@ export class HubScene implements Scene {
     ]);
     freezeStatic(staticWorld);
     if (this.roomView) freezeStatic(this.roomView.root);
+    poolStaticMeshes(
+      [
+        staticWorld,
+        ...(this.roomView?.groups ?? []),
+        ...(this.roomView?.borders ?? []),
+      ],
+      this.geometries,
+    );
     if (this.layout.id === hideoutAmbience.layoutId)
       this.ambience = new HideoutAmbience(this.root, ctx);
     const dressed = this.root.children.length;
@@ -2313,8 +2316,6 @@ export class HubScene implements Scene {
     // First-use arrival must not replace a prop's explicit message.
     this.arrivalPending = false;
     if (kind === 'jukebox') {
-      const track = this.props.track(id);
-      this.soundscape?.setJukeboxTrack(track);
       this.chatter.say({
         conversation: id,
         npc: this.props.texts.jukebox.speaker,
@@ -2492,15 +2493,14 @@ export class HubScene implements Scene {
     const { x, y, z } = player.position;
     this.concert = new HubConcert(
       { x, y: y + 1, z },
-      songDurationS(concertSong),
+      concertSong.durationS,
       ctx.tuning.hub,
       ctx.rng.fork('hub-concert'),
       ctx.bus,
     );
     if (this.loadModels)
       this.musician =
-        (await this.npcs?.giveGuitar(CONCERT_NPC, 60 / concertSong.bpm)) ??
-        null;
+        (await this.npcs?.giveGuitar(CONCERT_NPC, concertSong)) ?? null;
   }
 
   private commentEvent(
@@ -2933,11 +2933,8 @@ export class HubScene implements Scene {
       this.napS === null ? 0 : this.napS / this.ctx.tuning.hub.napFadeS,
     );
     const songS = this.concert?.ageS ?? null;
-    this.soundscape?.setConcert(songS === null ? 0 : 1);
-    if (this.musician) {
-      this.musician.songS = songS;
-      this.musician.singing = songS !== null && isHumming(this.hums, songS);
-    }
+    this.soundscape?.setConcert(songS);
+    if (this.musician) this.musician.songS = songS;
     this.crowd?.render(alpha, frameDt);
     this.npcs?.render(
       alpha,
@@ -2989,6 +2986,7 @@ export class HubScene implements Scene {
     this.markers?.update(
       frameDt ?? 1 / 60,
       this.ctx.camera?.position ?? this.player.getState().position,
+      this.guideTarget ?? null,
     );
     const camera = this.ctx.camera;
     this.ambience?.render(alpha);

@@ -116,6 +116,7 @@ import {
   mergeModelPanes,
   partitionByTriangles,
 } from '../render/staticBatch';
+import { poolStaticMeshes } from '../render/staticPool';
 import { wallTrim } from '../world/wallTrim';
 import { FppViewModel } from '../render/fppViewModel';
 import {
@@ -704,6 +705,7 @@ export class RoomScene implements Scene {
         triangleBudget: ctx.tuning.arena.batchTriangleBudget,
       });
       freezeStatic(this.staticWorld);
+      poolStaticMeshes([this.staticWorld], this.geometries);
     } else {
       mergeModelPanes(decor, this.geometries);
       batchStaticGeometry(decor, this.geometries, {
@@ -1591,6 +1593,9 @@ export class RoomScene implements Scene {
         this.addAlly(ally.id, ally.spawn);
       else this.pendingAllies.push(ally);
     }
+    // Siatka chodzenia sojuszników powstaje za ekranem ładowania, nie przy ich pierwszym kroku.
+    if (allies.length || squadOf(this.run).length || this.drone.active)
+      this.allyNavigation();
     this.emitHealth();
     this.perks.restoreCounters(this.run.perkCounters);
     this.heldItem.reset(this.loadout.startHeld);
@@ -2193,6 +2198,11 @@ export class RoomScene implements Scene {
       {
         hidden: (point) => this.spawnHidden()(point),
         buried: (enemy) => buriedInWorld(this.world, enemy),
+        bottomY:
+          this.layout.blocks.reduce(
+            (low, b) => Math.min(low, b.position.y - b.size.y / 2),
+            0,
+          ) - this.ctx.tuning.enemies.stranded.fallenM,
         place: () =>
           this.selectWavePoint(
             this.waves.spawnPoints,

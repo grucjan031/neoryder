@@ -1,23 +1,12 @@
 import { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
-import {
-  ALL_MUSIC_LOOPS,
-  compileTrack,
-  loopSteps,
-  recordingSpan,
-  stepSeconds,
-} from './musicSchema';
+import { recordingSpan } from './musicSchema';
 import type {
   MusicDefinition,
-  MusicEvent,
-  MusicLoop,
   MusicLoopId,
   MusicRecording,
   MusicState,
-  MusicTrack,
-  ToneTrack,
 } from './musicSchema';
-import { createNoiseBuffer } from './synth';
 import type { AudioBackend } from './synth';
 
 /** Wstrzykiwany zegar harmonogramu (testy; domyślnie setInterval). */
@@ -38,11 +27,11 @@ export interface MusicSystemOptions {
   timer?: MusicTimer;
   /** Wołane na każdym tyknięciu harmonogramu (dyrektor liczy histerezę). */
   onTick?: () => void;
-  /** Jak daleko w przód planujemy nuty (s). */
+  /** Jak daleko w przód planujemy przebiegi nagrania (s). */
   lookaheadS?: number;
   /** Okres tyknięcia harmonogramu (ms). */
   intervalMs?: number;
-  /** Pobiera plik utworu (public/assets/music/); brak = tylko synteza. */
+  /** Pobiera plik utworu (public/assets/music/); brak = cisza. */
   loadTrack?: (file: string) => Promise<ArrayBuffer>;
 }
 
@@ -54,57 +43,34 @@ export function fetchTrack(file: string): Promise<ArrayBuffer> {
   });
 }
 
-interface ScheduledEvent {
-  track: MusicTrack;
-  event: MusicEvent;
-}
-
-interface CompiledLoop {
-  loop: MusicLoop;
-  stepS: number;
-  total: number;
-  byStep: ScheduledEvent[][];
-}
-
 interface Run {
   id: MusicLoopId;
-  compiled: CompiledLoop;
   bus: GainNode;
-  /** Licznik kroków od startu (modulo długość pętli przy odczycie). */
-  step: number;
-  /** Czas kontekstu następnego kroku. */
+  recording: MusicRecording;
+  buffer: AudioBuffer;
+  /** Numer następnego przebiegu pliku. */
+  pass: number;
+  /** Czas kontekstu, w którym odtwarzanie dochodzi do `offsetS` w pliku. */
   time: number;
-  /**
-   * Nagranie grane zamiast nut. `step` liczy wtedy przebiegi, `time` to chwila, w której odtwarzanie
-   * dochodzi do `offsetS` w pliku, a `anchor` łączy zegar z pozycją (do przejść w fazie).
-   */
-  recorded: {
-    recording: MusicRecording;
-    buffer: AudioBuffer;
-    offsetS: number;
-    anchor: { time: number; positionS: number };
-  } | null;
+  offsetS: number;
+  /** Łączy zegar z pozycją w pliku (do przejść w fazie). */
+  anchor: { time: number; positionS: number };
+  startedAt: number;
   sources: AudioBufferSourceNode[];
 }
 
-const SILENCE = 0.0001;
-
 /**
- * Muzyka syntezowana w locie (S7-02): trzy pętle (calm / combat / boss) opisane danymi
- * (src/data/audio/music.json), harmonogram z wyprzedzeniem na AudioContext.currentTime
- * i crossfade między pętlami. Używa kontekstu AudioSystem; własna szyna idzie wprost do
- * destination (głośność: masterGain × masterVolume × musicVolume × musicGain, bez sfxVolume).
+ * Muzyka z nagrań (src/data/audio/music.json): pętle z przenikaniem planowane z wyprzedzeniem na
+ * AudioContext.currentTime i crossfade między stanami. Dopóki pliku nie ma, gra poprzedni utwór albo
+ * cisza. Używa kontekstu AudioSystem; własna szyna idzie wprost do destination (głośność:
+ * masterGain × masterVolume × musicVolume × musicGain, bez sfxVolume).
  */
 export class MusicSystem {
   private ctx: AudioBackend | null = null;
   private out: GainNode | null = null;
   private duck: GainNode | null = null;
   private radioActive = false;
-  private noise: AudioBuffer | null = null;
-  private readonly rng: Rng;
-  /** Osobny generator: wybór nagrania nie zależy od liczby zagranych nut. */
   private readonly variants: Rng;
-  private readonly compiled = new Map<MusicLoopId, CompiledLoop>();
   private run: Run | null = null;
   private fading: {
     bus: GainNode;
@@ -119,32 +85,17 @@ export class MusicSystem {
   private readonly turn = new Map<MusicLoopId, number>();
   private filter: BiquadFilterNode | null = null;
   private muffled = 0;
-  /** Czekanie na plik żądanego utworu: do tej chwili gra to, co grało. */
-  private waiting: { id: MusicLoopId; until: number } | null = null;
   private wanted: MusicState = 'off';
   private timerHandle: unknown = null;
   private disposed = false;
-  /** Liczba zaplanowanych zdarzeń (debug, testy). */
+  /** Liczba zaplanowanych przebiegów nagrań (debug, testy). */
   scheduledEvents = 0;
 
   constructor(
     private readonly def: MusicDefinition,
     private readonly opts: MusicSystemOptions,
   ) {
-    this.rng = new Rng(opts.seed ?? 'music');
     this.variants = new Rng(`${opts.seed ?? 'music'}:variants`);
-    for (const id of ALL_MUSIC_LOOPS) {
-      const loop = def.loops[id];
-      const total = loopSteps(loop);
-      const byStep: ScheduledEvent[][] = Array.from(
-        { length: total },
-        () => [],
-      );
-      for (const track of loop.tracks)
-        for (const event of compileTrack(loop, track))
-          byStep[event.step]?.push({ track, event });
-      this.compiled.set(id, { loop, stepS: stepSeconds(loop), total, byStep });
-    }
     this.timerHandle = this.timer.set(
       () => this.update(),
       opts.intervalMs ?? 250,
@@ -165,7 +116,7 @@ export class MusicSystem {
     return this.wanted;
   }
 
-  /** Aktualnie grana pętla (null przy ciszy). */
+  /** Aktualnie grany utwór (null przy ciszy); do wczytania pliku bywa inny niż `state`. */
   get playing(): MusicLoopId | null {
     return this.run?.id ?? null;
   }
@@ -177,7 +128,7 @@ export class MusicSystem {
     this.syncRun();
   }
 
-  /** Tyknięcie harmonogramu: głośność, start/stop pętli, planowanie nut, sprzątanie. */
+  /** Tyknięcie harmonogramu: głośność, start/stop pętli, planowanie nagrań, sprzątanie. */
   update(): void {
     if (this.disposed) return;
     this.opts.onTick?.();
@@ -185,7 +136,7 @@ export class MusicSystem {
     const ctx = this.ctx;
     if (!ctx) return;
     this.updateVolume();
-    // Zawieszony kontekst ma zamrożony czas; nuty zaplanowane teraz zagrałyby się naraz po wznowieniu.
+    // Zawieszony kontekst ma zamrożony czas; przebiegi zaplanowane teraz zagrałyby się naraz po wznowieniu.
     if (ctx.state === 'suspended') return;
     const now = ctx.currentTime;
     this.fading = this.fading.filter((f) => {
@@ -196,24 +147,7 @@ export class MusicSystem {
     });
     const run = this.run;
     if (!run) return;
-    const horizon = now + (this.opts.lookaheadS ?? 1.5);
-    if (run.recorded) {
-      this.scheduleRecording(run, run.recorded, horizon);
-      return;
-    }
-    const lag = now - run.time;
-    if (lag > this.opts.tuning.audio.musicMaxCatchUpS) {
-      const skipped = Math.floor(
-        (lag - this.opts.tuning.audio.musicMaxCatchUpS) / run.compiled.stepS,
-      );
-      run.step += skipped;
-      run.time += skipped * run.compiled.stepS;
-    }
-    while (run.time < horizon) {
-      this.scheduleStep(run);
-      run.step++;
-      run.time += run.compiled.stepS;
-    }
+    this.schedule(run, now + (this.opts.lookaheadS ?? 1.5));
   }
 
   /** Wczytuje nagranie utworu z wyprzedzeniem (bez skutku, gdy go nie ma w danych). */
@@ -323,75 +257,66 @@ export class MusicSystem {
       : 1;
     this.out.connect(this.duck);
     this.duck.connect(ctx.destination);
-    this.noise = createNoiseBuffer(ctx, () => this.rng.next());
     this.updateVolume();
     return ctx;
   }
 
-  /** Doprowadza uruchomioną pętlę do stanu `wanted` (crossfade). */
+  /** Doprowadza grający utwór do stanu `wanted` (crossfade). Bez pliku zostaje to, co gra. */
   private syncRun(): void {
     if (this.wanted === 'off' && !this.run) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.out) return;
-    const wanted = this.wanted;
+    const { wanted, run: old } = this;
     const now = ctx.currentTime;
-    if (this.run?.id === wanted && this.run.recorded) {
-      this.waiting = null;
+    if (wanted === 'off') {
+      this.fadeOut(now, this.def.fadeS);
       return;
     }
-    const pick = wanted === 'off' ? null : this.pick(wanted);
-    const buffer = pick && this.request(pick.file, ctx);
-    if (this.run?.id === wanted) {
-      this.waiting = null;
-      // Synteza grała tylko do czasu wczytania pliku.
-      if (!buffer) return;
-    } else if (pick && !buffer && this.run && this.loading.has(pick.file)) {
-      if (this.waiting?.id !== wanted)
-        this.waiting = {
-          id: wanted as MusicLoopId,
-          until: now + this.opts.tuning.audio.musicWaitS,
-        };
-      if (now < this.waiting.until) return;
-    }
-    this.waiting = null;
-    const fadeS = this.def.fadeS;
-    const old = this.run?.recorded;
-    if (this.run) {
-      const { bus } = this.run;
-      bus.gain.cancelScheduledValues(now);
-      bus.gain.setValueAtTime(bus.gain.value, now);
-      bus.gain.linearRampToValueAtTime(0, now + fadeS);
-      this.fading.push({
-        bus,
-        endTime: now + fadeS + 0.1,
-        sources: this.run.sources,
-      });
-      this.run = null;
-    }
-    if (this.wanted === 'off') return;
-    const compiled = this.compiled.get(this.wanted);
-    if (!compiled) return;
+    const again = old?.id === wanted;
+    if (again && now - old.startedAt < this.opts.tuning.audio.musicRotateS)
+      return;
+    const pick = this.pick(wanted);
+    if (!pick || (again && pick === old.recording)) return;
+    const buffer = this.request(pick.file, ctx);
+    if (!buffer) return;
+    const fadeS = again
+      ? this.opts.tuning.audio.musicRotateFadeS
+      : this.def.fadeS;
+    this.fadeOut(now, fadeS);
     const bus = ctx.createGain();
     bus.gain.setValueAtTime(0, now);
     bus.gain.linearRampToValueAtTime(1, now + fadeS);
     bus.connect(this.out);
+    const time = now + 0.05;
+    const offsetS = old ? syncedOffset(pick, buffer, time, old) : 0;
     this.run = {
-      id: this.wanted,
-      compiled,
+      id: wanted,
       bus,
-      step: 0,
-      time: now + 0.05,
-      recorded:
-        pick && buffer ? this.enter(pick, buffer, now + 0.05, old) : null,
+      recording: pick,
+      buffer,
+      pass: 0,
+      time,
+      offsetS,
+      anchor: { time, positionS: offsetS },
+      startedAt: now,
       sources: [],
     };
-    if (this.run.recorded)
-      this.turn.set(this.wanted, (this.turn.get(this.wanted) ?? 0) + 1);
+    this.turn.set(wanted, (this.turn.get(wanted) ?? 0) + 1);
+  }
+
+  private fadeOut(now: number, fadeS: number): void {
+    if (!this.run) return;
+    const { bus, sources } = this.run;
+    bus.gain.cancelScheduledValues(now);
+    bus.gain.setValueAtTime(bus.gain.value, now);
+    bus.gain.linearRampToValueAtTime(0, now + fadeS);
+    this.fading.push({ bus, endTime: now + fadeS + 0.1, sources });
+    this.run = null;
   }
 
   /** Nagranie na najbliższe wejście w stan; pliki z błędem są pomijane. */
   private pick(id: MusicLoopId): MusicRecording | null {
-    const all = this.def.loops[id].recordings ?? [];
+    const all = this.def.loops[id].recordings;
     const usable = all.filter((rec) => !this.failed.has(rec.file));
     if (!usable.length) return null;
     let turn = this.turn.get(id);
@@ -400,30 +325,6 @@ export class MusicSystem {
       this.turn.set(id, turn);
     }
     return usable[turn % usable.length]!;
-  }
-
-  /** Miejsce startu: początek pliku albo faza poprzedniego utworu z tej samej grupy `sync`. */
-  private enter(
-    recording: MusicRecording,
-    buffer: AudioBuffer,
-    time: number,
-    old: Run['recorded'] | undefined,
-  ): NonNullable<Run['recorded']> {
-    let offsetS = 0;
-    if (old && recording.sync && old.recording.sync === recording.sync) {
-      const from = recordingSpan(old.recording, old.buffer.duration);
-      const to = recordingSpan(recording, buffer.duration);
-      const at = old.anchor.positionS + time - old.anchor.time - from.startS;
-      const loopS = to.endS - to.startS;
-      const phase = wrap(at, from.endS - from.startS);
-      offsetS = to.startS + wrap(phase, loopS);
-    }
-    return {
-      recording,
-      buffer,
-      offsetS,
-      anchor: { time, positionS: offsetS },
-    };
   }
 
   /** Bufor nagrania; gdy go jeszcze nie ma, zaczyna wczytywanie i oddaje null. */
@@ -464,33 +365,29 @@ export class MusicSystem {
    * Kolejne przebiegi nagrania w czasie AudioContext: drugi egzemplarz wchodzi w punkcie pętli
    * i przenika się z pierwszym ze stałą mocą.
    */
-  private scheduleRecording(
-    run: Run,
-    rec: NonNullable<Run['recorded']>,
-    horizon: number,
-  ): void {
+  private schedule(run: Run, horizon: number): void {
     const ctx = this.ctx!;
-    const { recording, buffer } = rec;
+    const { recording, buffer } = run;
     const span = recordingSpan(recording, buffer.duration);
     while (run.time < horizon) {
       const now = ctx.currentTime;
       const start = run.time;
-      const leaveAt = start + (span.endS - rec.offsetS) - span.leadS;
+      const leaveAt = start + (span.endS - run.offsetS) - span.leadS;
       const stopAt = leaveAt + span.fadeS;
-      rec.anchor = { time: start, positionS: rec.offsetS };
+      run.anchor = { time: start, positionS: run.offsetS };
       if (stopAt > now) {
         const begin = Math.max(start, now);
         const source = ctx.createBufferSource();
         source.buffer = buffer;
         const env = ctx.createGain();
-        if (run.step > 0 && begin === start)
+        if (run.pass > 0 && begin === start)
           fade(env.gain, start, span.fadeS, recording.gain, true);
         else env.gain.setValueAtTime(recording.gain, begin);
         if (leaveAt > begin)
           fade(env.gain, leaveAt, span.fadeS, recording.gain, false);
         source.connect(env);
         env.connect(run.bus);
-        source.start(begin, rec.offsetS + begin - start);
+        source.start(begin, run.offsetS + begin - start);
         source.stop(stopAt);
         run.sources.push(source);
         source.onended = () => {
@@ -501,189 +398,26 @@ export class MusicSystem {
         };
         this.scheduledEvents++;
       }
-      run.step++;
+      run.pass++;
       run.time = leaveAt;
-      rec.offsetS = span.startS - span.leadS;
+      run.offsetS = span.startS - span.leadS;
     }
   }
+}
 
-  private scheduleStep(run: Run): void {
-    const hits = run.compiled.byStep[run.step % run.compiled.total];
-    if (!hits) return;
-    for (const { track, event } of hits) {
-      this.playEvent(run, track, event, run.time);
-      this.scheduledEvents++;
-    }
-  }
-
-  private playEvent(
-    run: Run,
-    track: MusicTrack,
-    event: MusicEvent,
-    t: number,
-  ): void {
-    const ctx = this.ctx;
-    if (!ctx) return;
-    const g = track.gain * event.vel;
-    switch (track.kind) {
-      case 'tone':
-        this.tone(ctx, run.bus, track, event, t, g, run.compiled.stepS);
-        return;
-      case 'kick':
-        this.kick(ctx, run.bus, t, g);
-        return;
-      case 'snare':
-        this.snare(ctx, run.bus, t, g);
-        return;
-      case 'hat':
-        this.hat(ctx, run.bus, t, g);
-        return;
-    }
-  }
-
-  private tone(
-    ctx: AudioBackend,
-    bus: AudioNode,
-    track: ToneTrack,
-    event: MusicEvent,
-    t: number,
-    g: number,
-    stepS: number,
-  ): void {
-    const attack = track.attackS;
-    const end = t + Math.max(event.lenSteps * stepS, attack);
-    const stop = end + track.releaseS + 0.05;
-    const peak = Math.max(
-      SILENCE,
-      g / Math.sqrt(event.freqs.length * (track.detuneCents ? 2 : 1)),
-    );
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(SILENCE, t);
-    env.gain.linearRampToValueAtTime(peak, t + attack);
-    env.gain.setValueAtTime(peak, end);
-    env.gain.exponentialRampToValueAtTime(SILENCE, end + track.releaseS);
-    let head: AudioNode = env;
-    if (track.pan !== undefined) {
-      const panner = ctx.createStereoPanner();
-      panner.pan.setValueAtTime(track.pan, t);
-      env.connect(panner);
-      head = panner;
-    }
-    head.connect(bus);
-    let input: AudioNode = env;
-    if (track.filter) {
-      const filter = ctx.createBiquadFilter();
-      filter.type = track.filter.type;
-      filter.frequency.setValueAtTime(track.filter.freq, t);
-      if (track.filter.freqEnd !== undefined)
-        filter.frequency.exponentialRampToValueAtTime(
-          track.filter.freqEnd,
-          end,
-        );
-      if (track.filter.q !== undefined)
-        filter.Q.setValueAtTime(track.filter.q, t);
-      filter.connect(env);
-      input = filter;
-    }
-    let lastOsc: OscillatorNode | undefined;
-    const cents = track.detuneCents ? [0, track.detuneCents] : [0];
-    for (const freq of event.freqs) {
-      for (const c of cents) {
-        const osc = ctx.createOscillator();
-        osc.type = track.wave;
-        osc.frequency.setValueAtTime(freq, t);
-        if (c) osc.detune.setValueAtTime(c, t);
-        osc.connect(input);
-        osc.start(t);
-        osc.stop(stop);
-        lastOsc = osc;
-      }
-    }
-    if (lastOsc) {
-      const chain = [lastOsc, env, head, input];
-      lastOsc.onended = () => {
-        for (const node of new Set(chain)) node.disconnect();
-      };
-    }
-  }
-
-  private kick(ctx: AudioBackend, bus: AudioNode, t: number, g: number): void {
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(155, t);
-    osc.frequency.exponentialRampToValueAtTime(42, t + 0.13);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(SILENCE, t);
-    env.gain.linearRampToValueAtTime(Math.max(SILENCE, g), t + 0.004);
-    env.gain.exponentialRampToValueAtTime(SILENCE, t + 0.32);
-    osc.connect(env);
-    env.connect(bus);
-    osc.start(t);
-    osc.stop(t + 0.35);
-    this.disconnectOnEnd(osc, env);
-  }
-
-  private snare(ctx: AudioBackend, bus: AudioNode, t: number, g: number): void {
-    this.noiseHit(ctx, bus, t, g, 0.17, 'bandpass', 1900, 0.8);
-    const osc = ctx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(190, t);
-    osc.frequency.exponentialRampToValueAtTime(120, t + 0.1);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(SILENCE, t);
-    env.gain.linearRampToValueAtTime(Math.max(SILENCE, g * 0.5), t + 0.003);
-    env.gain.exponentialRampToValueAtTime(SILENCE, t + 0.12);
-    osc.connect(env);
-    env.connect(bus);
-    osc.start(t);
-    osc.stop(t + 0.14);
-    this.disconnectOnEnd(osc, env);
-  }
-
-  private hat(ctx: AudioBackend, bus: AudioNode, t: number, g: number): void {
-    this.noiseHit(ctx, bus, t, g, 0.05, 'highpass', 7500, 0.7);
-  }
-
-  private noiseHit(
-    ctx: AudioBackend,
-    bus: AudioNode,
-    t: number,
-    g: number,
-    decay: number,
-    type: BiquadFilterType,
-    freq: number,
-    q: number,
-  ): void {
-    if (!this.noise) return;
-    const src = ctx.createBufferSource();
-    src.buffer = this.noise;
-    src.loop = true;
-    const filter = ctx.createBiquadFilter();
-    filter.type = type;
-    filter.frequency.setValueAtTime(freq, t);
-    filter.Q.setValueAtTime(q, t);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(SILENCE, t);
-    env.gain.linearRampToValueAtTime(Math.max(SILENCE, g), t + 0.002);
-    env.gain.exponentialRampToValueAtTime(SILENCE, t + decay);
-    src.connect(filter);
-    filter.connect(env);
-    env.connect(bus);
-    src.start(t, this.rng.float(0, 0.8));
-    src.stop(t + decay + 0.02);
-    this.disconnectOnEnd(src, filter, env);
-  }
-
-  /** Po zakończeniu źródła odpina jego węzły od szyny (nuty nie zostają w grafie). */
-  private disconnectOnEnd(
-    source: AudioScheduledSourceNode,
-    ...rest: AudioNode[]
-  ): void {
-    source.onended = () => {
-      source.disconnect();
-      for (const node of rest) node.disconnect();
-    };
-  }
+/** Miejsce startu: początek pliku albo faza poprzedniego utworu z tej samej grupy `sync`. */
+function syncedOffset(
+  recording: MusicRecording,
+  buffer: AudioBuffer,
+  time: number,
+  old: Run,
+): number {
+  if (!recording.sync || old.recording.sync !== recording.sync) return 0;
+  const from = recordingSpan(old.recording, old.buffer.duration);
+  const to = recordingSpan(recording, buffer.duration);
+  const at = old.anchor.positionS + time - old.anchor.time - from.startS;
+  const phase = wrap(at, from.endS - from.startS);
+  return to.startS + wrap(phase, to.endS - to.startS);
 }
 
 function stopSources(sources: AudioBufferSourceNode[]): void {

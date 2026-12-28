@@ -10,7 +10,7 @@
   gap: var(--sp-6);
 }
 .upgrades__level {
-  font: 700 var(--fs-64) var(--font-display);
+  font: 700 var(--fs-64) / 1 var(--font-display);
   color: var(--c-accent);
 }
 .upgrades__segments,
@@ -22,8 +22,10 @@
 .upgrades__segments span,
 .upgrades__tiers span {
   flex: 1;
-  height: 0.5rem;
-  border: 1px solid var(--c-line-strong);
+  height: 0.8rem;
+  border: var(--outline);
+  background: #2b3448;
+  transform: skewX(-16deg);
 }
 .upgrades__segments .is-filled {
   background: var(--c-accent);
@@ -38,8 +40,8 @@
   display: grid;
   gap: var(--sp-2);
   padding: var(--sp-4);
-  background: var(--c-panel-raise);
-  border: 1px solid var(--c-line);
+  background: var(--tone), var(--c-panel-raise);
+  border: var(--outline);
 }
 .upgrades__income strong {
   font-size: var(--fs-26);
@@ -64,9 +66,12 @@
   min-width: 0;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  background: var(--c-panel);
-  border: 1px solid var(--c-line);
-  border-top: 3px solid var(--facility-accent);
+  background:
+    linear-gradient(var(--facility-accent), var(--facility-accent)) top / 100%
+      0.35rem no-repeat,
+    var(--tone),
+    var(--c-panel-raise);
+  border: var(--outline);
 }
 .upgrades__card:focus-visible {
   outline: 2px solid var(--c-accent-strong);
@@ -79,12 +84,16 @@
   margin: 0;
 }
 .upgrades__card svg {
-  width: 2rem;
-  height: 2rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  box-sizing: border-box;
   flex-shrink: 0;
+  padding: 0.35rem;
+  background: var(--facility-accent);
+  outline: 0.14rem solid var(--ink);
   fill: none;
-  stroke: var(--facility-accent);
-  stroke-width: 1.5;
+  stroke: var(--ink);
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -104,7 +113,7 @@
   gap: var(--sp-3);
   margin-top: auto;
   padding-top: var(--sp-4);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .upgrades__offer h4 {
   margin: 0;

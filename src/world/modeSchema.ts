@@ -190,7 +190,7 @@ export function modeForArena(
 }
 
 export function freeModePosition(
-  room: RoomDefinition,
+  room: Pick<RoomDefinition, 'blocks'>,
   point: Vec3,
   radius = 0,
 ): boolean {

@@ -197,9 +197,13 @@ export class Minimap {
 
   private resize(size: keyof Tuning['ui']['minimap']['sizePx']): void {
     this.stale = false;
-    const { sizePx, lowWindowPx, lowWindowScale } = this.config;
+    const { sizePx, lowWindowPx, lowWindowScale, baseWindowPx } = this.config;
+    const height = window.innerHeight;
     this.sizePx = Math.round(
-      sizePx[size] * (window.innerHeight < lowWindowPx ? lowWindowScale : 1),
+      sizePx[size] *
+        (height < lowWindowPx
+          ? lowWindowScale
+          : Math.max(1, height / baseWindowPx)),
     );
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.root.dataset.size = size;

@@ -26,9 +26,11 @@
         {
           "text": "KAMIENNA · POZIOM {level}",
           "position": { "x": -49.96, "y": 6.9, "z": 0 },
-          "size": { "w": 5, "h": 0.56 },
+          "size": { "w": 3.1, "h": 0.5 },
           "yaw": 1.5708,
-          "color": "#ffae1a"
+          "color": "#ffae1a",
+          "style": "letters",
+          "icon": "bolt"
         }
       ],
       "screens": [
@@ -402,7 +404,9 @@
           "position": { "x": -50.52, "y": 5.35, "z": 0 },
           "size": { "w": 4.4, "h": 0.5 },
           "yaw": -1.5708,
-          "color": "#ffae1a"
+          "color": "#ffae1a",
+          "style": "enamel",
+          "icon": "exit"
         }
       ],
       "zones": [
@@ -525,7 +529,8 @@
           "size": { "w": 3.4, "h": 0.34 },
           "yaw": 0,
           "color": "#fff1d6",
-          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 },
+          "style": "led"
         }
       ]
     },
@@ -623,7 +628,9 @@
           "position": { "x": -53.6, "y": 4.62, "z": -2.73 },
           "size": { "w": 3.4, "h": 0.46 },
           "yaw": 0,
-          "color": "#3d7bff"
+          "color": "#3d7bff",
+          "style": "lightbox",
+          "icon": "chip"
         }
       ],
       "npcs": [
@@ -1103,7 +1110,8 @@
           "size": { "w": 3.4, "h": 0.34 },
           "yaw": 3.1416,
           "color": "#fff1d6",
-          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 },
+          "style": "led"
         }
       ]
     },
@@ -1185,14 +1193,18 @@
           "size": { "w": 2.4, "h": 0.42 },
           "yaw": 3.1416,
           "color": "#ffae1a",
-          "flicker": { "pattern": "pulse", "strength": 0.2, "periodS": 4 }
+          "flicker": { "pattern": "pulse", "strength": 0.2, "periodS": 4 },
+          "style": "lightbox",
+          "icon": "mic"
         },
         {
           "text": "PIRACKIE RADIO",
           "position": { "x": -53.6, "y": 4.62, "z": 2.73 },
           "size": { "w": 3.4, "h": 0.46 },
           "yaw": 3.1416,
-          "color": "#ffae1a"
+          "color": "#ffae1a",
+          "style": "tube",
+          "icon": "mic"
         }
       ],
       "npcs": [
@@ -1369,7 +1381,9 @@
           "position": { "x": -53.6, "y": 3.85, "z": 8.94 },
           "size": { "w": 4.2, "h": 0.6 },
           "yaw": 3.1416,
-          "color": "#8a5cff"
+          "color": "#8a5cff",
+          "style": "tube",
+          "icon": "mic"
         }
       ],
       "npcs": [
@@ -1495,7 +1509,8 @@
           "size": { "w": 3.4, "h": 0.34 },
           "yaw": 0,
           "color": "#fff1d6",
-          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 },
+          "style": "led"
         }
       ]
     },
@@ -1573,7 +1588,9 @@
           "position": { "x": -60.2, "y": 4.62, "z": -2.73 },
           "size": { "w": 3, "h": 0.46 },
           "yaw": 0,
-          "color": "#6dff4a"
+          "color": "#6dff4a",
+          "style": "channel",
+          "icon": "pick"
         }
       ],
       "screens": [
@@ -1859,7 +1876,8 @@
           "size": { "w": 3.4, "h": 0.34 },
           "yaw": 3.1416,
           "color": "#fff1d6",
-          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 },
+          "style": "led"
         }
       ]
     },
@@ -1939,7 +1957,9 @@
           "position": { "x": -60.2, "y": 4.62, "z": 2.73 },
           "size": { "w": 3.4, "h": 0.46 },
           "yaw": 3.1416,
-          "color": "#fff1d6"
+          "color": "#fff1d6",
+          "style": "stencil",
+          "icon": "drone"
         }
       ],
       "npcs": [
@@ -2232,7 +2252,8 @@
           "size": { "w": 3.4, "h": 0.34 },
           "yaw": 0,
           "color": "#fff1d6",
-          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 },
+          "style": "led"
         }
       ]
     },
@@ -2316,7 +2337,9 @@
           "position": { "x": -66.8, "y": 4.62, "z": -2.73 },
           "size": { "w": 3.6, "h": 0.46 },
           "yaw": 0,
-          "color": "#8a5cff"
+          "color": "#8a5cff",
+          "style": "tube",
+          "icon": "eye"
         }
       ],
       "npcs": [
@@ -2663,7 +2686,8 @@
           "size": { "w": 3.4, "h": 0.34 },
           "yaw": 3.1416,
           "color": "#fff1d6",
-          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 }
+          "flicker": { "pattern": "pulse", "strength": 0.5, "periodS": 3 },
+          "style": "led"
         }
       ]
     },
@@ -2760,7 +2784,9 @@
           "position": { "x": -66.8, "y": 4.62, "z": 2.73 },
           "size": { "w": 3, "h": 0.46 },
           "yaw": 3.1416,
-          "color": "#ffae1a"
+          "color": "#ffae1a",
+          "style": "stencil",
+          "icon": "crate"
         }
       ],
       "npcs": [
@@ -3209,7 +3235,9 @@
           "position": { "x": -49.96, "y": 7.55, "z": 0 },
           "size": { "w": 5.6, "h": 0.6 },
           "yaw": 1.5708,
-          "color": "#8a5cff"
+          "color": "#8a5cff",
+          "style": "letters",
+          "icon": "shield"
         }
       ]
     },
@@ -3370,7 +3398,8 @@
           "position": { "x": -27.95, "y": 3.25, "z": -16.7 },
           "size": { "w": 3.6, "h": 0.34 },
           "yaw": 1.5708,
-          "color": "#6dff4a"
+          "color": "#6dff4a",
+          "style": "paint"
         }
       ]
     },
@@ -3605,7 +3634,8 @@
           "position": { "x": -47.2, "y": 5.6, "z": 29.92 },
           "size": { "w": 5.4, "h": 1.15 },
           "yaw": 3.1416,
-          "color": "#ffae1a"
+          "color": "#ffae1a",
+          "style": "led"
         }
       ]
     },
@@ -4048,7 +4078,9 @@
           "position": { "x": -47.2, "y": 6, "z": 63.1 },
           "size": { "w": 6.2, "h": 1.25 },
           "yaw": 3.1416,
-          "color": "#ffae1a"
+          "color": "#ffae1a",
+          "style": "letters",
+          "icon": "bolt"
         }
       ]
     },
