@@ -171,6 +171,7 @@ export class RunScene implements Scene {
   private roomReady = false;
   private roomCommands: CommandRegistry | null = null;
   private playerId: EntityId | null = null;
+  private readonly friendlyIds = new Set<EntityId>();
   private readonly enemyKinds = new Map<EntityId, string>();
   private loading: Promise<void> | null = null;
   private saving: Promise<void> = Promise.resolve();
@@ -266,15 +267,21 @@ export class RunScene implements Scene {
     this.off.push(
       ctx.bus.on('entity_spawned', ({ id, kind }) => {
         if (kind === 'player') this.playerId = id;
+        else if (kind === 'allyDrone' || kind.startsWith('ally:'))
+          this.friendlyIds.add(id);
         else if (enemyDefinitions.has(kind)) this.enemyKinds.set(id, kind);
       }),
       ctx.bus.on('entity_despawned', ({ id }) => {
         if (id === this.playerId) this.playerId = null;
+        this.friendlyIds.delete(id);
         this.enemyKinds.delete(id);
       }),
       ctx.bus.on('enemy_killed', ({ id, killer }) => {
         const kind = this.enemyKinds.get(id);
-        if (killer === this.playerId && kind)
+        const byTeam =
+          killer === this.playerId ||
+          (killer !== null && this.friendlyIds.has(killer));
+        if (byTeam && kind)
           this.manager.creditKill(enemyDefinitions.get(kind)?.threatCost ?? 0);
       }),
       ctx.bus.on('node_selected', (payload) =>
@@ -1276,6 +1283,7 @@ export class RunScene implements Scene {
     this.roomReady = false;
     this.roomCommands = null;
     this.playerId = null;
+    this.friendlyIds.clear();
     this.enemyKinds.clear();
   }
 

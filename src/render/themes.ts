@@ -42,9 +42,14 @@ export function applyTheme(theme: Theme): () => void {
   const previous = { ...tuning.render };
   tuning.render.panoramaKind = 'city';
   Object.assign(tuning.render, theme.render);
-  // Próbka stylu (?look=) ma pierwszeństwo przed konturem motywu.
+  // Próbka stylu (?look=) ma pierwszeństwo przed grubością konturu, ale motywy Neon Noir
+  // zachowują swój barwiony ciemnogranatowy tusz zamiast czystej czerni.
   reapplyLook();
-  if (activeLook()) Object.assign(tuning.render, theme.look);
+  if (activeLook()) {
+    if (theme.render.citySurfaceDetail > 0)
+      tuning.render.outlineColor = theme.render.outlineColor;
+    Object.assign(tuning.render, theme.look);
+  }
   let restored = false;
   return () => {
     if (restored) return;

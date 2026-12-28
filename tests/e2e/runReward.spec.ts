@@ -66,14 +66,31 @@ test('po runie wybierasz 1 z 3 kart, a odblokowanie trafia do zapisu', async ({
   expect(errors).toEqual([]);
 });
 
-test('nieodebrany wybór czeka w kryjówce, a komenda reward roll go odnawia', async ({
+test('wczesna porażka daje drobne NOX bez kart, a nieodebrany wybór czeka w kryjówce', async ({
   page,
 }) => {
   await page.goto('/?scene=run&loadout=meta&seed=reward-e2e-2&debug=1&fx=lite');
   await expect
     .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
     .toBe('map');
+  // Porażka bez ukończenia 1. pokoju: tylko drobne NOX, brak kart dropu.
   await command(page, 'run end lose');
+  await expect.poll(() => query(page, 'screen')).toBe('summary');
+  await expect.poll(() => query(page, 'savePending')).toBe(false);
+  await expect(page.getByTestId('reward-card')).toHaveCount(0);
+  const afterEarly = (await query(page, 'meta')) as {
+    data: number;
+    pendingRewardChoice: unknown;
+  };
+  expect(afterEarly.data).toBeGreaterThan(0);
+  expect(afterEarly.pendingRewardChoice).toBeNull();
+
+  // Wygrany run tworzy 3 karty nagrody, które czekają w kryjówce do odebrania.
+  await page.goto('/?scene=run&loadout=meta&seed=reward-e2e-3&debug=1&fx=lite');
+  await expect
+    .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
+    .toBe('map');
+  await command(page, 'run end win');
   await expect.poll(() => query(page, 'screen')).toBe('summary');
   await expect(page.getByTestId('reward-card')).toHaveCount(3);
   await expect.poll(() => query(page, 'savePending')).toBe(false);

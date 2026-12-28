@@ -14,6 +14,26 @@
   "gearWeights": [
     { "minMult": 1, "victory": [55, 33, 11, 1], "death": [85, 14, 1] },
     { "minMult": 1.45, "victory": [42, 36, 19, 3], "death": [74, 22, 4] },
-    { "minMult": 2.05, "victory": [30, 40, 24, 6], "death": [63, 29, 8] }
-  ]
+    { "minMult": 2.05, "victory": [30, 40, 24, 6], "death": [63, 29, 8] },
+    { "minMult": 2.55, "victory": [18, 36, 34, 12], "death": [50, 36, 14] }
+  ],
+  "scaling": {
+    "earlyDeathMaxRooms": 0,
+    "earlyDeathData": 12,
+    "earlyDeathZeroKillData": 5,
+    "weaponMinRooms": 3,
+    "legendMinRooms": 3,
+    "shallowDeathMaxRooms": 2,
+    "shallowDeathMaxGearRarity": 2,
+    "deathDepthRooms": 7,
+    "deathMinStockMult": 0.3,
+    "deathMaxStockMult": 0.85,
+    "eliteStockBonus": 0.15,
+    "eliteQualityBonus": 0.25,
+    "legendEliteBonus": 0.025,
+    "legendMaxChance": 0.25,
+    "shallowGearChanceScale": 0.65,
+    "deepGearChanceBonus": 0.1,
+    "eliteGearChanceBonus": 0.1
+  }
 }

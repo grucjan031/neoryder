@@ -34,7 +34,7 @@
     "counter": "parry_success",
     "target": 150,
     "reward": {
-      "data": 10
+      "data": 40
     },
     "icon": "mirror"
   },
@@ -239,7 +239,7 @@
     "category": "misje",
     "kind": "flag",
     "reward": {
-      "data": 10
+      "data": 20
     },
     "icon": "triad"
   },
@@ -275,7 +275,7 @@
     "category": "progres",
     "kind": "flag",
     "reward": {
-      "data": 10,
+      "data": 30,
       "unlocks": ["skin:kurtyna-brandta"]
     },
     "icon": "target"
@@ -302,7 +302,7 @@
     "counter": "victories",
     "target": 5,
     "reward": {
-      "data": 10,
+      "data": 25,
       "unlocks": ["skin:zar-hut"]
     },
     "icon": "chevrons"

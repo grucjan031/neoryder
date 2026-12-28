@@ -48,6 +48,28 @@ export const runRewardsConfigSchema = z
         }),
       )
       .min(1),
+    /** Skalowanie jakości dropów wg głębokości runu, pokonanych elit i poziomu zagrożenia. */
+    scaling: z
+      .object({
+        earlyDeathMaxRooms: amount,
+        earlyDeathData: amount,
+        earlyDeathZeroKillData: amount,
+        weaponMinRooms: amount,
+        legendMinRooms: amount,
+        shallowDeathMaxRooms: amount,
+        shallowDeathMaxGearRarity: z.number().int().min(1).max(3),
+        deathDepthRooms: z.number().int().min(1),
+        deathMinStockMult: z.number().finite().min(0).max(1),
+        deathMaxStockMult: z.number().finite().min(0).max(1.5),
+        eliteStockBonus: weight,
+        eliteQualityBonus: weight,
+        legendEliteBonus: z.number().finite().min(0).max(1),
+        legendMaxChance: z.number().finite().min(0).max(1),
+        shallowGearChanceScale: z.number().finite().min(0).max(1),
+        deepGearChanceBonus: z.number().finite().min(0).max(1),
+        eliteGearChanceBonus: z.number().finite().min(0).max(1),
+      })
+      .strict(),
   })
   .strict();
 export type RunRewardsConfig = z.infer<typeof runRewardsConfigSchema>;
@@ -55,12 +77,16 @@ export type RunRewardsConfig = z.infer<typeof runRewardsConfigSchema>;
 export const runRewardsConfig: RunRewardsConfig =
   runRewardsConfigSchema.parse(runRewardsData);
 
-/** Stan potrzebny do losowania: posiadane odblokowania i wynik runu. */
+/** Stan potrzebny do losowania: posiadane odblokowania, wynik, głębokość runu i pokonane elity. */
 export interface RewardRollState {
   unlocks: readonly string[];
   outcome: 'victory' | 'death';
   /** `rewardMult` poziomu zagrożenia runu (jak w `computeRunRewards`). */
   rewardMult: number;
+  /** Ukończone pokoje w runie (0 przy porażce = zgon na 1. warstwie, bez kart dropu). */
+  roomsCleared?: number;
+  /** Pokonane pokoje elitarne w runie (podbijają rzadkość sprzętu, zapas i szansę na fragment legendy). */
+  elitesCleared?: number;
   /** Najwyższy poziom postaci: karty doświadczenia nic by nie dały, więc nie wchodzą do wyboru. */
   maxLevel?: boolean;
   /**
@@ -73,6 +99,28 @@ export interface RewardRollState {
     pity: number;
     force?: boolean;
   };
+}
+
+/** Czy próba skończyła się porażką przed wyczyszczeniem choć jednego pokoju (1. warstwa). */
+export function isEarlyDeathRun(
+  state: Pick<RewardRollState, 'outcome' | 'roomsCleared'>,
+  config: RunRewardsConfig = runRewardsConfig,
+): boolean {
+  return (
+    state.outcome === 'death' &&
+    state.roomsCleared !== undefined &&
+    state.roomsCleared <= config.scaling.earlyDeathMaxRooms
+  );
+}
+
+/** Postęp głębokości runu w [0, 1] (0 = 1 wyczyszczony pokój, 1 = boss / zwycięstwo). */
+function runDepthProgress(
+  state: Pick<RewardRollState, 'outcome' | 'roomsCleared'>,
+  config: RunRewardsConfig,
+): number {
+  if (state.outcome === 'victory' || state.roomsCleared === undefined) return 1;
+  const span = Math.max(config.scaling.deathDepthRooms - 1, 1);
+  return Math.min(1, Math.max(0, (state.roomsCleared - 1) / span));
 }
 
 /** Brakujące fragmenty legend dostępnych w losowaniu (posortowane po id legendy i indeksie). */
@@ -146,7 +194,16 @@ export function rollRunRewardCards(
   rng: Rng,
   config: RunRewardsConfig = runRewardsConfig,
 ): RewardCard[] {
-  const weapons = dropWeaponPool(state.unlocks);
+  // Porażka przed wyczyszczeniem choć jednego pokoju nie daje kart dropu (zostają tylko drobne NOX).
+  if (isEarlyDeathRun(state, config)) return [];
+  const s = config.scaling;
+  const depth01 = runDepthProgress(state, config);
+  const elites = Math.max(0, state.elitesCleared ?? 0);
+  const allowWeapons =
+    state.outcome === 'victory' ||
+    state.roomsCleared === undefined ||
+    state.roomsCleared >= s.weaponMinRooms;
+  const weapons = allowWeapons ? dropWeaponPool(state.unlocks) : [];
   const modules = modulePool(state.unlocks);
   const moduleIds = [...modules.keys()];
   const cards: RewardCard[] = [];
@@ -182,7 +239,16 @@ export function rollRunRewardCards(
       });
     }
   }
-  const mult = state.outcome === 'death' ? config.deathStockMult : 1;
+  const baseStockMult =
+    state.roomsCleared === undefined
+      ? state.outcome === 'death'
+        ? config.deathStockMult
+        : 1
+      : state.outcome === 'victory'
+        ? 1
+        : s.deathMinStockMult +
+          (s.deathMaxStockMult - s.deathMinStockMult) * depth01;
+  const mult = baseStockMult + elites * s.eliteStockBonus;
   const stock = state.maxLevel
     ? config.stock.filter((entry) => entry.kind !== 'xp')
     : config.stock;
@@ -198,8 +264,8 @@ export function rollRunRewardCards(
       amount: Math.round(entry.amount * state.rewardMult * mult),
     });
   }
-  rollLegendFragmentCard(state, rng, config, cards);
-  rollGearCard(state, rng.fork('gear'), config, cards);
+  rollLegendFragmentCard(state, rng, config, cards, depth01, elites);
+  rollGearCard(state, rng.fork('gear'), config, cards, depth01, elites);
   return cards
     .filter((card) => !outbid(card, cards))
     .map((card, index) => ({ card, index }))
@@ -229,14 +295,32 @@ function rollLegendFragmentCard(
   rng: Rng,
   config: RunRewardsConfig,
   cards: RewardCard[],
+  depth01: number,
+  elites: number,
 ): void {
   const legend = state.legend;
   if (!legend || cards.length === 0) return;
+  const s = config.scaling;
+  const shallowBlock =
+    state.outcome === 'death' &&
+    state.roomsCleared !== undefined &&
+    state.roomsCleared < s.legendMinRooms;
+  if (shallowBlock && legend.force !== true) return;
   const missing = missingLegendFragments(legend.fragments);
   if (missing.length === 0) return;
   const legendRng = rng.fork('legendFragment');
   const forced = legend.force === true || legend.pity >= config.legendPityRuns;
-  const lucky = legendRng.chance(config.legendChance);
+  const baseChance =
+    state.roomsCleared === undefined && elites === 0
+      ? config.legendChance
+      : Math.min(
+          s.legendMaxChance,
+          config.legendChance *
+            (state.outcome === 'victory' ? 1 : 0.4 + 0.6 * depth01) *
+            state.rewardMult +
+            elites * s.legendEliteBonus,
+        );
+  const lucky = legendRng.chance(baseChance);
   if (!forced && !lucky) return;
   const pick = legendRng.pick(missing);
   const slot = legendRng.int(0, cards.length - 1);
@@ -286,12 +370,33 @@ function rollGearCard(
   rng: Rng,
   config: RunRewardsConfig,
   cards: RewardCard[],
+  depth01: number,
+  elites: number,
 ) {
-  if (
-    !state.gear ||
-    (state.gear.pity < config.gearPityRuns && !rng.chance(config.gearChance))
-  )
-    return;
+  if (!state.gear) return;
+  const s = config.scaling;
+  const shallowDeath =
+    state.outcome === 'death' &&
+    state.roomsCleared !== undefined &&
+    state.roomsCleared <= s.shallowDeathMaxRooms;
+  const chance =
+    config.gearChance <= 0
+      ? 0
+      : state.roomsCleared === undefined && elites === 0
+        ? config.gearChance
+        : shallowDeath
+          ? Math.min(
+              1,
+              config.gearChance * s.shallowGearChanceScale +
+                elites * s.eliteGearChanceBonus,
+            )
+          : Math.min(
+              1,
+              config.gearChance +
+                depth01 * s.deepGearChanceBonus +
+                elites * s.eliteGearChanceBonus,
+            );
+  if (state.gear.pity < config.gearPityRuns && !rng.chance(chance)) return;
   const slotsOf = (fits: (kind: RewardCardKind) => boolean) =>
     cards.flatMap((card, i) => (fits(card.kind) ? [i] : []));
   // Najpierw zapas XP: karta NOX zostaje w wyborze, więc ekwipunek nie spowalnia warsztatu.
@@ -302,10 +407,18 @@ function rollGearCard(
     ? stock
     : slotsOf((kind) => kind !== 'legendFragment');
   if (!free && !slots.length) return;
+  const rawQuality = state.rewardMult + elites * s.eliteQualityBonus;
+  const effectiveMult =
+    state.outcome === 'death' && state.roomsCleared !== undefined
+      ? Math.max(1, 1 + (rawQuality - 1) * (0.4 + 0.6 * depth01))
+      : rawQuality;
   const tier =
-    config.gearWeights.filter((t) => state.rewardMult >= t.minMult).at(-1) ??
+    config.gearWeights.filter((t) => effectiveMult >= t.minMult).at(-1) ??
     config.gearWeights[0]!;
-  const weights = tier[state.outcome];
+  const rawWeights = tier[state.outcome];
+  const weights = shallowDeath
+    ? rawWeights.slice(0, s.shallowDeathMaxGearRarity)
+    : rawWeights;
   let roll = rng.next() * weights.reduce((a, b) => a + b, 0);
   const index = weights.findIndex((w) => (roll -= w) < 0);
   const rarity = (index < 0 ? weights.length : index + 1) as GearRarity;

@@ -362,7 +362,7 @@ ataków innych wrogów.
 
 ### Freeplay po kampanii
 
-Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
+Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
 
 # Tryby R19
 
@@ -372,7 +372,7 @@ Tryb jest dostępny dla misji z progami medali w `src/data/modes/speedrun.json`.
 
 Na tablicy ukończona misja dostaje drugi przycisk w swoim kafelku. Przycisk pokazuje najlepszy czas i odznakę medalu. Próba startuje od zera, pomija odprawę, podpowiedzi misji i oczekiwanie na radio przy wyjściu. Licznik sumuje kroki symulacji po zastosowaniu skali czasu. Pauza zatrzymuje zegar. Znaczniki trasy nadal obsługują skrypty poziomu. Śmierć lub niepowodzenie celu kończy próbę. Zapis kampanii pozostaje dostępny po powrocie.
 
-Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy daje nagrodę za medal tej próby (brąz 10 NOX, srebro 20, złoto 50). Bezpośrednie złoto daje 50 NOX. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
+Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy wypłaca od razu wszystkie nowo zdobyte progi (brąz 10 NOX, srebro +20, złoto +50), więc bezpośrednie złoto daje pełne 80 NOX bez kary za pominięcie niższych medali. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
 
 ### Progi w sekundach
 

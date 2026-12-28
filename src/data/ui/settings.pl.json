@@ -39,6 +39,8 @@
   "qualityHint": "Zmiany jakości są stosowane na bieżąco.",
   "autoResolution": "Automatyczna rozdzielczość",
   "autoResolutionHint": "Gdy brakuje klatek, gra zmniejsza rozdzielczość obrazu. Napisy i interfejs pozostają ostre.",
+  "fxaa": "Wygładzanie krawędzi (FXAA)",
+  "fxaaHint": "Wygładza ukośne linie i kontury tuszu kosztem lekkiego narzutu karty graficznej.",
   "masterVolume": "Głośność główna",
   "sfxVolume": "Efekty dźwiękowe",
   "musicVolume": "Muzyka",

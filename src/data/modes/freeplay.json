@@ -37,7 +37,7 @@
   "healthGrowth": 0.045,
   "damageGrowth": 0.03,
   "wavesPerRewardRoom": 5,
-  "maxRewardRooms": 2,
+  "maxRewardRooms": 6,
   "events": [
     {
       "kind": "swarm",
