@@ -8,6 +8,7 @@ import {
   Vector3,
 } from 'three';
 import type { Material } from 'three';
+import { isEmissive } from './bloom';
 
 /** Wspólne bufory, z których rysuje siatka; `DrawRuns` łączy sąsiadów z tej samej puli. */
 const pools = new WeakMap<BufferGeometry, object>();
@@ -82,6 +83,9 @@ export function poolStaticMeshes(
         object.onAfterRender !== Object3D.prototype.onAfterRender ||
         object.customDepthMaterial ||
         object.customDistanceMaterial ||
+        // Neon leży często tuż przy obudowie; maska poświaty porównuje głębię co do ostatnich bitów,
+        // więc zostaje przy własnej macierzy.
+        isEmissive(object.material) ||
         // Odbite siatki mają odwrócone strony trójkątów.
         object.matrixWorld.determinant() <= 0
       )
