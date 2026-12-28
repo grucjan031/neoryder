@@ -9,7 +9,7 @@ import {
 import type { Camera } from 'three';
 import { tuning } from '../../core/tuning';
 import type { DecalDef } from '../../world/dressingSchema';
-import { CityTextures, disposeCityGroup } from './resources';
+import { CityTextures, disposeCityGroup, loadBitmap } from './resources';
 import { batchStaticDecals } from '../staticBatch';
 import type { TextureLoad } from './resources';
 
@@ -21,7 +21,7 @@ export class DecalRenderer {
   private readonly textures: CityTextures;
   private disposed = false;
 
-  constructor(defs: readonly DecalDef[], load?: TextureLoad) {
+  constructor(defs: readonly DecalDef[], load: TextureLoad = loadBitmap) {
     this.textures = new CityTextures(load);
     const materials = new Map<
       string,
