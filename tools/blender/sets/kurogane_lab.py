@@ -7,6 +7,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+import bmesh
+from mathutils import Matrix
 from mall_atrium import (
     REPO,
     ba,
@@ -129,172 +132,137 @@ def organic_path(r, name, points, radii, mat, sides=8, steps=3):
     return obj
 
 
-def specimen(r, cryo=False, scale=1, offset=(0, 0, 0)):
-    """Continuous remeshed anatomy; three deterministic poses, no box-shaped flesh."""
-    before = set(r.children)
-    skin, glow = "mat_snow", BLUE if cryo else GREEN
-    curled = scale < 1
-    shader = ba.material(skin).node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Roughness"].default_value = .48
-    shader.inputs["Subsurface Weight"].default_value = .08
-    shader.inputs["Alpha"].default_value = .97
-    ba.material(skin).surface_render_method = "BLENDED"
+PALMS = {}
 
-    def oval(name, center, radii, mat=skin):
-        return organic_oval(r, name, center, radii, mat)
 
-    def path(name, points, radii, mat=skin, sides=8, steps=3):
-        return organic_path(r, name, points, radii, mat, sides, steps)
+def specimen(r, pose, glow, scale=1.0, offset=(0, 0, 0), budget=None):
+    """Okaz Chimery: to samo ciało co u wroga (`chimera_body.blend`), upozowane w płynie.
 
-    oval("thorax", (0,2.54,0), (.239,.279,.148))
-    oval("abdomen", (0,2.30,-.015), (.129,.235,.104))
-    oval("pelvis", (0,2.12,-.035), (.175,.145,.126))
-    path("neck", [(0,2.70,.01),(0,2.83,.055),(0,2.96,.12)], [.093,.061,.078])
-    limbs = []
-    for side in (-1,1):
-        shoulder = (side*.237,2.66,.015)
-        elbow = (side*.355,2.34,.13)
-        wrist = (side*.32,2.04,.24)
-        knee = (side*.17,1.64,.11)
-        ankle = (side*.15,1.13,.04)
-        if not cryo and not curled and side == 1:
-            elbow, wrist = (.49,2.46,.43), (.34,2.91,.76)
-        if curled:
-            knee, ankle = (side*.22,2.43,.40), (side*.23,1.88,.40)
-            elbow, wrist = (side*.35,2.43,.25), (side*.18,2.53,.49)
-        hip = (side*.115,2.13,-.025)
-        for name, start, end, radius, tip in (
-            ("deltoid_biceps",shoulder,elbow,.085,.049),
-            ("ulna_radius",elbow,wrist,.055,.029),
-            ("quadriceps",hip,knee,.115,.065),
-            ("calf_tendon",knee,ankle,.066,.032)):
-            mid = tuple(Vector(start).lerp(Vector(end),.40))
-            path(name,[start,mid,end],[radius*.85,radius,tip],sides=12)
-        oval("patella",knee,(.067,.075,.058))
-        oval("elbow",elbow,(.052,.058,.051))
-        oval("deltoid",shoulder,(.089,.096,.081))
-        limbs.append((side,shoulder,elbow,wrist,hip,knee,ankle))
-    # Voxel union removes intersecting primitive seams; relax and decimate the continuous skin.
-    body = list(set(r.children)-before)
-    bpy.ops.object.select_all(action="DESELECT")
-    for obj in body:
-        obj.select_set(True)
-    bpy.context.view_layer.objects.active = body[0]
-    bpy.ops.object.join()
-    body = bpy.context.object
-    body.name = "continuous_anatomy"
-    remesh = body.modifiers.new("organic_union", "REMESH")
-    remesh.mode, remesh.voxel_size = "VOXEL", .012
-    bpy.ops.object.modifier_apply(modifier=remesh.name)
-    relax = body.modifiers.new("relax_skin", "SMOOTH")
-    relax.factor, relax.iterations = 1.0, 4
-    bpy.ops.object.modifier_apply(modifier=relax.name)
-    dec = body.modifiers.new("anatomy_budget", "DECIMATE")
-    dec.ratio = min(1, (1800 if curled else 3000)/sum(len(p.vertices)-2 for p in body.data.polygons))
-    bpy.ops.object.modifier_apply(modifier=dec.name)
-    for polygon in body.data.polygons:
-        polygon.use_smooth = True
+    Zamknięte powieki, maska oddechowa, porty kręgosłupa i przewód pokarmowy do pokrywy zbiornika.
+    """
+    import chimera
+    values = chimera.vector(pose)
+    local, world, place = chimera.solve(values)
 
-    head_start = set(r.children)
-    organic_oval(r,"elongated_cranium", (0,3.14,.10), (.163,.255,.153),skin,24,16)
-    oval("jaw", (0,2.985,.18), (.105,.111,.10))
-    oval("nasal_bridge", (0,3.075,.252), (.030,.078,.043))
-    for side in (-1,1):
-        oval("orbital_recess", (side*.078,3.105,.237), (.063,.044,.025), RUBBER)
-        oval("closed_eye_membrane", (side*.078,3.102,.255), (.046,.023,.013))
-        path("closed_eyelid",[(side*.034,3.101,.262),(side*.078,3.095,.269),(side*.122,3.109,.253)], [.003,.005,.002], DARK,6,2)
-        path("orbital_rim",[(side*.025,3.132,.248),(side*.074,3.155,.245),(side*.137,3.129,.215)], [.013,.024,.014])
-        path("zygomatic_arch",[(side*.142,3.082,.205),(side*.116,3.052,.257),(side*.064,3.008,.263)], [.011,.016,.007])
-        oval("vestigial_ear", (side*.159,3.075,.065), (.024,.061,.028))
-        oval("ear_fold", (side*.178,3.075,.076), (.008,.034,.016), DARK)
-        path("temple_capillary",[(side*.075,3.31,.185),(side*.134,3.23,.201),(side*.14,3.16,.207)], [.003,.005,.003],glow,5)
-    oval("respirator", (0,2.978,.276), (.085,.046,.033),DARK)
-    path("mask_strap",[(-.15,3.02,.08),(-.13,2.98,.22),(0,2.97,.28),(.13,2.98,.22),(.15,3.02,.08)], [.012]*5,STEEL,6)
-    for side in (-1,1):
-        oval("filter",(side*.075,2.979,.294),(.028,.029,.027),STEEL)
-    # Bow the entire head, including eyelids, mask and ears, around the neck pivot.
-    from mathutils import Matrix
+    def at(bone, p):
+        q = place[bone] + world[bone] @ (Vector(p) - Vector(chimera.REST[bone]))
+        return tuple(q[i] * scale + offset[i] for i in range(3))
+
+    rig = chimera.skeleton()
+    body = chimera.load_body("mat_chimera_skin")
+    chimera.bind(body, rig)
+    body.modifiers[0].use_deform_preserve_volume = True
+    for bone, rotation in local.items():
+        joint = rig.pose.bones[bone]
+        joint.rotation_mode = "QUATERNION"
+        joint.rotation_quaternion = Matrix((chimera.SWAP @ rotation @ chimera.SWAP.T).tolist()).to_quaternion()
+    rig.pose.bones["pelvis"].location = chimera.SWAP @ chimera.unpack(values)["pelvis"]
     bpy.context.view_layer.update()
-    angle = .48 if cryo else (.85 if curled else .10)
-    pivot = ba._city_point((0,2.85,.06))
-    transform = Matrix.Translation(pivot) @ Matrix.Rotation(angle,4,"X") @ Matrix.Translation(-pivot)
-    for obj in set(r.children)-head_start:
-        obj.matrix_world = transform @ obj.matrix_world
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = body
+    body.select_set(True)
+    bpy.ops.object.modifier_apply(modifier=body.modifiers[0].name)
+    if budget:
+        dec = body.modifiers.new("small_figure", "DECIMATE")
+        dec.ratio = budget / len(body.data.polygons)
+        bpy.ops.object.modifier_apply(modifier=dec.name)
+    body.vertex_groups.clear()
+    body.parent = r
+    for vertex in body.data.vertices:
+        vertex.co = vertex.co * scale + ba._city_point(offset)
+    armature = rig.data
+    bpy.data.objects.remove(rig)
+    bpy.data.armatures.remove(armature)
+    # Mapy skóry dokłada gra, w GLB zostają samo UV i nazwa materiału.
+    nodes = body.data.materials[0].node_tree.nodes
+    for node in list(nodes):
+        if node.type in ("TEX_IMAGE", "NORMAL_MAP"):
+            nodes.remove(node)
 
-    for side, shoulder, elbow, wrist, hip, knee, ankle in limbs:
-        raised = not cryo and not curled and side == 1
-        palm = Vector(wrist)+Vector((0,.062 if raised else -.060,.018))
-        oval("palm",palm,(.061,.085,.025))
-        for finger in range(5):
-            thumb = finger == 4
-            x = palm.x+((finger-1.5)*.030 if not thumb else -side*.062)
-            sign = 1 if raised else -1
-            start = (x,palm.y+sign*(.052 if not thumb else .005),palm.z)
-            length = (.16-abs(finger-1.5)*.023) if not thumb else .095
-            endx = x+(finger-1.5)*.012 if not thumb else x-side*.045
-            points = [start,(x,palm.y+sign*length*.65,palm.z+.012),
-                      (endx,palm.y+sign*length,palm.z+.027),(endx,palm.y+sign*(length+.025),palm.z+.012)]
-            path("articulated_digit",points,[.014,.013,.010,.004],sides=7,steps=2)
-            organic_oval(r,"knuckle",points[1],(.014,.017,.015),skin,8,6)
-            path("hand_tendon",[(wrist[0],wrist[1],wrist[2]+.022),start,points[1]],[.004,.004,.002],sides=5,steps=2)
-        foot = (ankle[0],ankle[1]-.045,ankle[2]+.07)
-        oval("foot",foot,(.065,.049,.117))
-        for toe in range(5):
-            x = foot[0]+(toe-2)*.024
-            path("toe",[(x,foot[1],foot[2]+.07),(x,foot[1]-.008,foot[2]+.135-abs(toe-1)*.008)], [.018,.006],sides=7,steps=2)
-        path("clavicle",[(side*.015,2.72,.116),(side*.11,2.724,.139),(side*.221,2.69,.087)], [.013,.019,.012])
-        for rib in range(6):
-            y = 2.36+rib*.052
-            width = .15+rib*.012
-            path("subcutaneous_rib",[(side*.018,y,.114),(side*.10,y+.015,.143),(side*width,y+.047,.076)], [.008,.011,.006],sides=6,steps=3)
-        for name, pts in (("arm",[shoulder,elbow,wrist]),("leg",[hip,knee,ankle])):
-            pts = [(x,y,z+.065) for x,y,z in pts]
-            path(name+"_vessel",pts,[.004,.006,.003],glow,5)
-            mid = pts[1]
-            path(name+"_capillary",[mid,(mid[0]+side*.03,mid[1]+.06,mid[2]-.012),(mid[0]+side*.045,mid[1]+.10,mid[2]-.025)],[.004,.003,.001],glow,5,2)
-    path("sternum",[(0,2.71,.137),(0,2.56,.151),(0,2.38,.116)],[.015,.012,.007])
-    for i in range(9):
-        y = 2.18+i*.071
-        organic_oval(r,"vertebral_process",(0,y,-.127),(.031,.025,.036),skin,8,6)
-    for y in (2.32,2.55,2.77):
-        oval("spinal_connector",(0,y,-.163),(.027,.030,.023),STEEL)
-        path("floating_spinal_lead",[(0,y,-.18),(-.24,y-.15,-.28),(-.52,y+.15,-.35),(-.59,3.5,-.30),(-.39,3.75,-.30)],[.016]*5,INK,6)
-    path("umbilical",[(0,2.26,.095),(.17,2.19,.27),(.40,1.90,.29),(.39,1.42,.10),(.18,1.19,-.18),(0,1.32,-.24),(0,1.34 if curled else .76,-.30)],[.038,.038,.034,.032,.032,.030,.030],INK,8,4)
-    oval("abdominal_socket",(0,2.26,.105),(.055,.049,.030),STEEL)
-    port = transform @ ba._city_point((.085,2.978,.30))
-    if curled:
-        bend = max(0,port.z-2.25)
-        port.y -= bend*.22
-        port.z -= bend*bend*.20
-    path("respiratory_hose",[(port.x,port.z,-port.y),(.25,2.86,.38),(.44,3.0,.20),(.48,3.4,-.12),(.40,3.75,-.24)],[.022]*5,INK,7)
-    if curled:
-        # Curl the upper back over the raised knees; service tails retain their anchors.
-        for obj in set(r.children)-before:
-            if obj.name.startswith(("floating_spinal", "umbilical", "respiratory")):
-                continue
-            bpy.context.view_layer.update()
-            for vertex in obj.data.vertices:
-                point = obj.matrix_world @ vertex.co
-                y = point.z
-                bend = max(0, y-2.25)
-                point.y -= bend*.22
-                point.z -= bend*bend*.20
-                vertex.co = obj.matrix_world.inverted() @ point
-    # Cap the complete figure, including anatomy details and its medical tubing.
-    objects = list(set(r.children)-before)
-    total = sum(len(p.vertices)-2 for obj in objects for p in obj.data.polygons)
-    limit = 5150 if curled else 8900
-    if total > limit:
-        for obj in objects:
-            bpy.context.view_layer.objects.active = obj
-            dec = obj.modifiers.new("detail_budget", "DECIMATE")
-            dec.ratio = (limit-150)/total
-            bpy.ops.object.modifier_apply(modifier=dec.name)
-    total = sum(len(p.vertices)-2 for obj in objects for p in obj.data.polygons)
-    print(f"[specimen] {r.name}: {total} tri",flush=True)
-    for obj in objects:
-        obj.location = obj.location*scale + ba._city_point(offset)
-        obj.scale *= scale
+    def fixture(name, mat, bone, shape):
+        part = chimera.Part(name, ba.material(mat))
+        shape(part)
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata([ba._city_point(at(bone, v)) for v in part.verts], [], part.faces)
+        mesh.materials.append(part.mat)
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(obj)
+        obj.parent = r
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(mesh)
+        bm.free()
+        for polygon in mesh.polygons:
+            polygon.use_smooth = True
+
+    PALMS[r.name] = at("handL", (.645, 1.036, .012))
+    one = {}
+    fine = scale > .8
+
+    def cup(part):
+        part.ball((0, 1.892, .088), (.046, .034, .034), one, 0, 12 if fine else 8, 6 if fine else 4)
+        part.tube([(0, 1.884, .108), (0, 1.878, .134)], [.017, .014], one, 8, 1)
+
+    def straps(part):
+        for y in (1.905, 1.880):
+            part.tube([(-.076, y + .030, -.020), (-.066, y + .012, .040), (-.040, y, .090)], [.0045] * 3, one, 4, 2)
+            part.tube([(.076, y + .030, -.020), (.066, y + .012, .040), (.040, y, .090)], [.0045] * 3, one, 4, 2)
+
+    fixture("respirator", DARK, "head", cup)
+    fixture("mask_strap", RUBBER, "head", straps)
+    fixture("filter", STEEL, "head", lambda p: [p.ball((k * .043, 1.884, .098), (.016, .018, .018), one, 0, 8, 4) for k in (-1, 1)])
+    fixture("collar", STEEL, "neck", lambda p: p.ring((0, 1.772, -.022), (0, 1, .10), .066, (.0065, .013), one, 18 if fine else 10, 4))
+    fixture("status", glow, "neck", lambda p: p.ball((0, 1.772, .046), (.010, .006, .004), one, 0, 6, 3))
+    ports = [("torso", 1.655, -.140), ("torso", 1.505, -.152), ("belly", 1.300, -.118)]
+    for bone, y, z in ports:
+        fixture("spinal_port", STEEL, bone, lambda p: p.ring((0, y, z), (0, .05, -1), .0185, (.0070, .012), one, 12 if fine else 8, 4))
+        fixture("port_light", glow, bone, lambda p: p.ball((0, y, z - .004), (.011, .011, .005), one, 0, 6, 3))
+    fixture("abdominal_socket", STEEL, "belly", lambda p: p.ring((0, 1.215, .052), (0, 0, 1), .020, (.007, .010), one, 12 if fine else 8, 4))
+
+    # Przewody łączą okaz z pokrywą i osadnikiem; kotwice zbiornika zostają w skali zbiornika.
+    top, floor, wall = (3.75, .77, .60) if fine else (1.85, .86, .30)
+    thick = 1.0 if fine else .62
+    sides = 7 if fine else 5
+    for i, (bone, y, z) in enumerate(ports):
+        k = (-1, 1, -1)[i]
+        a, b = at(bone, (0, y, z)), at(bone, (0, y + .01, z - .10))
+        path = [a, b, (k * wall * (.45 + .25 * i), b[1] + (top - b[1]) * .35, -wall * .72), (k * wall * (.35 + .2 * i), top, -wall * .50)]
+        organic_path(r, "spinal_lead", path, [.013 * thick] * 4, INK, sides, 4 if fine else 3)
+    mouth, ahead = at("head", (0, 1.879, .130)), at("head", (.012, 1.862, .190))
+    hose = -1 if pose["armL"][0] > 80 else 1
+    rise = [(hose * wall * .72, ahead[1] + .10, wall * .30), (hose * wall * .95, ahead[1] + (top - ahead[1]) * .55, -.12)]
+    if not fine:  # nad kolanami, przed czołem
+        rise = [(.08, ahead[1] + .10, ahead[2] + .02), (.17, ahead[1] + .28, .22)]
+    organic_path(r, "respiratory_hose", [mouth, ahead, *rise, (hose * wall * .62, top, -wall * .40)], [.018 * thick] * (len(rise) + 3), INK, sides, 4 if fine else 3)
+    navel, front = at("belly", (0, 1.215, .060)), at("belly", (.02, 1.200, .135))
+    low = navel[1] - floor
+    organic_path(r, "umbilical", [navel, front, (wall * .62, floor + low * .62, wall * .40), (wall * .60, floor + low * .25, -.05), (.06, floor + .02, -wall * .45)], [.024 * thick, .024 * thick, .022 * thick, .022 * thick, .024 * thick], INK, sides + 1, 4 if fine else 3)
+    total = sum(len(p.vertices) - 2 for obj in r.children for p in obj.data.polygons)
+    print(f"[specimen] {r.name}: figura {len(body.data.polygons)}, razem {total} tri", flush=True)
+
+
+# Dłoń na szkle, druga ręka unosi się bezwładnie, stopy obciągnięte.
+POSE_GLASS = {
+    "pelvis": (0, .02, 0), "hips": (-4, 4, 3), "spine": (10, 9, -5), "neck": (15, 6, 0), "head": (19, 13, -7), "jaw": (-3,),
+    "clavL": (14, 14), "clavR": (4, 4), "armL": (92, 16, 4), "elbowL": (30,), "wristL": (-58,), "curlL": (-6, 6),
+    "armR": (13, 30, 18), "elbowR": (34,), "wristR": (14,), "curlR": (16, 24),
+    "footL": (.105, .02, .03, 56, 8), "footR": (-.125, -.13, .10, 66, -10),
+}
+# Krio: ręce skrzyżowane na piersi, broda na mostku, nogi razem.
+POSE_CRYO = {
+    "pelvis": (0, .03, 0), "hips": (2, 0, 0), "spine": (17, 0, 0), "neck": (34, 0, 0), "head": (47, 0, 5), "jaw": (-3,),
+    "clavL": (6, 22), "clavR": (6, 22), "armL": (34, 6, 62), "elbowL": (112,), "wristL": (10,), "curlL": (10, 14),
+    "armR": (42, 6, 62), "elbowR": (106,), "wristR": (10,), "curlR": (10, 14),
+    "footL": (.075, -.04, .03, 60, 5), "footR": (-.075, -.07, .06, 64, -5),
+}
+# Młody okaz zwinięty w kłębek.
+POSE_FETAL = {
+    "pelvis": (0, 0, 0), "hips": (-34, 0, 0), "spine": (44, 4, 3), "neck": (74, 4, 0), "head": (82, 8, 5), "jaw": (-3,),
+    "clavL": (4, 26), "clavR": (4, 26), "armL": (44, 10, 40), "elbowL": (104,), "wristL": (18,), "curlL": (30, 40),
+    "armR": (52, 8, 44), "elbowR": (112,), "wristR": (18,), "curlR": (34, 44),
+    "footL": (.085, .16, .62, 52, 6), "footR": (-.085, .13, .59, 56, -6),
+}
 
 
 def culture_fluid(r, bottom, top, radius):
@@ -448,7 +416,7 @@ def cocoon(r, cryo=False, breached=False):
                 ],
                 VIOLET if cryo else glow,
             )
-        specimen(r, cryo)
+        specimen(r, POSE_CRYO if cryo else POSE_GLASS, glow, 1.04, (0, .93, .04), 7600)
         culture_fluid(r, .77, 3.53, .86)
         for s in (-1, 1):
             y = 1.50 + s * 0.28
@@ -489,7 +457,7 @@ def cocoon_incubator(r):
     for i in range(5):
         face(r, "keys", (i - 2) * 0.068, 0.332, 0.546, 0.049, 0.025, GOLD)
     drum(r, "culture_glass", 0, 0, 0.85, 1.85, 0.445, GLASS, 20)
-    specimen(r, scale=.43, offset=(0, .30, 0))
+    specimen(r, POSE_FETAL, GREEN, .60, (0, .66, .02), 3400)
     culture_fluid(r, .86, 1.81, .42)
     drum(r, "cap", 0, 0, 1.85, 1.99, 0.48, STEEL, 12, 0.43)
     drum(r, "flange", 0, 0, 1.99, 2.026, 0.34, WHITE)
@@ -1429,6 +1397,20 @@ def mainframe_console(r):
 
 
 def studio(root, output):
+    skin = bpy.data.materials.get("mat_chimera_skin")
+    if skin:
+        tree = skin.node_tree
+        shader = tree.nodes["Principled BSDF"]
+        for name, slot in (("skin", "Base Color"), ("skin_normal", "Normal")):
+            node = tree.nodes.new("ShaderNodeTexImage")
+            node.image = bpy.data.images.load(str(REPO / "public/assets/textures/chimera" / (name + ".webp")))
+            output_socket = node.outputs["Color"]
+            if slot == "Normal":
+                node.image.colorspace_settings.name = "Non-Color"
+                bump = tree.nodes.new("ShaderNodeNormalMap")
+                tree.links.new(output_socket, bump.inputs["Color"])
+                output_socket = bump.outputs[0]
+            tree.links.new(output_socket, shader.inputs[slot])
     for mat in bpy.data.materials:
         if not mat.name.startswith(("mat_screen_", "mat_label_")):
             continue
@@ -1549,13 +1531,8 @@ def export(builder, preview):
                 scene.render.resolution_x, scene.render.resolution_y = 512, 1280
             scene.render.filepath = str(REPO / "artifacts/models/lab" / (name + "_closeup.png"))
             bpy.ops.render.render(write_still=True)
-            hands = {
-                "lab_cocoon_tall": ((.34,3.03,.80),.44),
-                "lab_cocoon_tall_cryo": ((-.32,1.91,.28),.44),
-                "lab_cocoon_incubator": ((.077,1.33,.23),.22),
-            }
-            if name in hands:
-                target, span = hands[name]
+            if name in PALMS:
+                target, span = PALMS[name], .30 if name == "lab_cocoon_incubator" else .50
                 camera.location = ba._city_point(target) + direction*12
                 camera.data.ortho_scale = span
                 scene.render.filepath = str(REPO / "artifacts/models/lab" / (name + "_hands.png"))

@@ -1185,7 +1185,13 @@ Do zrzutów włącz `god`. Komenda `helix freeze` zatrzymuje lub wznawia AI. Na 
 
 Okaz z kriokokonu run3 ma bazowo 220 HP. Kroczy z prędkością 1,55 m/s, po 1,5–4,3 s rusza sprintem do 6,9 m/s. Przed ciosem sygnalizuje zamach lewą, prawą lub obiema łapami. Po wymachu ma 38% szans na dezorientację. Po regeneracji przez 1,85 s rozgląda się i nie podejmuje pościgu. Początek sprintu daje 7% szans na wybór pobliskiej jednostki Kurogane. Własny gatunek jest wykluczony. Walka i animacje korzystają z tego samego wariantu zamachu.
 
-Chimera występuje w puli sektora Kurogane i w czwartej fali areny. W scenie `?scene=chimera-test` dwie chimery zaczynają obok szturmowca.
+**Wygląd.** Wróg i okazy w kokonach mają jedno ciało: `tools/blender/chimera_body.py` rzeźbi je polem odległości (mięśnie, żebra, kręgi, dłonie ze szponami), wypala mapy `public/assets/textures/chimera/{skin,skin_normal}.webp` i zapisuje `chimera_body.blend` z UV i wagami. `tools/blender/chimera.py` dodaje wrogowi czerwone szparki oczu, zęby, obrożę z urwanym przewodem maski, porty kręgosłupa i zwisający przewód. Skóra to `mat_chimera_feral` (`src/render/chimeraSkin.ts`): z daleka przechodzi w czerwoną sylwetkę jak każdy wróg. Siła reliefu, doświetlenie i krawędź: `tuning.render.chimera`. Palce mają `noOutline`, bo tusz grubszy od palca robił z dłoni czarną plamę.
+
+**Animacje.** Pozy liczy `chimera.py`: nogi z odwrotnej kinematyki, ramiona i głowa względem podłoża. Klipy: `Idle_Loop` (4 s, ciężki oddech, tiki głowy i palców), `Walk_Loop` (skradanie, krok 1,35 m), `Jog_Fwd_Loop` (zryw z tułowiem prawie poziomo, krok 3,7 m), `Lost` (chwyt za skroń i zataczanie), `Ready*`/`Claw*` (lewa, prawa, oburącz z odchyleniem i rykiem), `Hit_Head`, `Hit_Chest` i `Death` (`enemies.chimeraDeathClipS`, 0,95 s: cios łamie postawę, kolana puszczają, ciało zwija się w kłębek i dopiero wtedy się rozpada). Chód i bieg mają wspólną fazę (`gaitPhase`), więc w przejściu do sprintu nogi się nie mijają. Długości kroku są w `clipStrideM` i muszą zgadzać się z `WALK_STRIDE` i `RUN_STRIDE`, a chwila ciosu w klipie z `swingActiveS / (swingActiveS + recoveryS)` (`IMPACT`).
+
+Budowa po zmianie ciała: `chimera_body.py` → `chimera.py` → `sets/kurogane_lab.py -- --only lab_cocoon_tall lab_cocoon_tall_cryo lab_cocoon_incubator` → `node tools/hitboxes/bake.mjs enemy_chimera`. Podgląd póz bez eksportu: `chimera.py -- --preview KATALOG`.
+
+Chimera występuje w puli sektora Kurogane i w czwartej fali areny. W scenie `?scene=chimera-test` dwie chimery zaczynają obok szturmowca. Pojedyncze klipy: `?scene=anim-test&enemy=chimera&light=noir&auto=1&case=run-f` (także `walk-f`, `stun`, `death-f`).
 
 ## Dr Agata Lind
 

@@ -11,7 +11,6 @@ import {
 } from 'three';
 import { tuning } from '../../core/tuning';
 import { loadSettings } from '../../core/save';
-import { addEnemyRim } from '../../render/enemyRim';
 import { groundRingGeometry } from '../zoneView';
 import { fresnelMaterial } from '../supportView';
 import type { TraitSystem } from './traitSystem';
@@ -47,18 +46,21 @@ export class TraitView {
     this.root.add(this.lines);
   }
   private variant = (m: Material) => {
-    const key = m.customProgramCacheKey();
-    if (!key.startsWith('enemyRim') || m.userData.traitRim) return m;
+    if (
+      !m.customProgramCacheKey().startsWith('enemyRim') ||
+      m.userData.traitRim
+    )
+      return m;
     let copy = this.variants.get(m);
     if (!copy) {
+      // Ten sam program co oryginał (pancerz, kombinezon, skóra Chimery), własna tylko siła poświaty.
       copy = m.clone();
       copy.userData.traitRim = true;
-      addEnemyRim(
-        copy,
-        Number(key.slice('enemyRim'.length)),
-        m.userData.rimSuit === true,
-        this.glow,
-      );
+      copy.customProgramCacheKey = m.customProgramCacheKey;
+      copy.onBeforeCompile = (shader, renderer) => {
+        m.onBeforeCompile(shader, renderer);
+        shader.uniforms.enemyRimStrength = this.glow;
+      };
       this.variants.set(m, copy);
     }
     return copy;

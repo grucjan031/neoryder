@@ -15,6 +15,7 @@ export function deathDuration(
   definition?: EnemyDefinition,
 ): number {
   if (tags.includes('#execute')) return 0;
+  if (definition?.chimera) return tuning.chimeraDeathClipS;
   if (!definition || !hasDeathClip(definition)) return tuning.deathCollapseS;
   return definition.boss ? tuning.bossDeathClipS : tuning.deathCollapseClipS;
 }

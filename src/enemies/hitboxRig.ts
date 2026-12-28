@@ -335,6 +335,7 @@ export function sampleHitboxPose(
           clip.duration,
           state.distance,
           state.stateTimeS,
+          (state as GaitSnapshot).gaitPhase,
         ) * rig.hz;
       const a = clip.frames[Math.floor(t)]!,
         b = clip.frames[Math.min(Math.ceil(t), clip.frames.length - 1)]!;
@@ -409,7 +410,10 @@ export function deathOrigins(
   const actor = deathActor(bus, id);
   if (!actor) return;
   const b = actor.enemy.current;
-  const last = loadRig('enemy_motions')?.clips[actor.clip]?.frames.at(-1);
+  const chimera = actor.enemy.definition.chimera;
+  const last = loadRig(
+    chimera ? actor.enemy.definition.model! : 'enemy_motions',
+  )?.clips[actor.clip]?.frames.at(-1);
   if (!last || !b.death) return;
   const def = actor.enemy.definition;
   const scale = (def.boss?.modelScale ?? def.modelScale ?? 1) * rigSize(def);

@@ -34,8 +34,12 @@ try {
     'enemy_goliat.glb',
   ]);
   // `node tools/hitboxes/bake.mjs 0/4` liczy co czwarty model: cztery procesy naraz skracają wypiek.
+  // `node tools/hitboxes/bake.mjs enemy_chimera` wypieka jeden model.
+  const only = process.argv[2]?.startsWith('enemy_') ? process.argv[2] : null;
   const motionsOnly = process.argv[2] === '--motions-only';
-  const [shard, shards] = (motionsOnly ? '0/1' : (process.argv[2] ?? '0/1'))
+  const [shard, shards] = (
+    motionsOnly || only ? '0/1' : (process.argv[2] ?? '0/1')
+  )
     .split('/')
     .map(Number);
   const round = (v) => Math.round(v * 10000) / 10000;
@@ -46,7 +50,8 @@ try {
           (f) =>
             f.startsWith('enemy_') && f.endsWith('.glb') && !excluded.has(f),
         )
-        .filter((_, i) => i % shards === shard);
+        .filter((_, i) => i % shards === shard)
+        .filter((f) => !only || f === only + '.glb');
   const load = async (file) => {
     const b = await readFile(root + '/' + file);
     return new GLTFLoader().parseAsync(
@@ -87,7 +92,7 @@ try {
     const bounds = skinnedTo(scene, bone, new Box3());
     return bone.worldToLocal(bounds.getCenter(new Vector3()));
   })();
-  if (shard === 0) files.push('enemy_motions.glb');
+  if (shard === 0 && !only) files.push('enemy_motions.glb');
   for (const file of files) {
     const shared = file === 'enemy_motions.glb';
     const source = await load(file);

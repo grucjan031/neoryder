@@ -7,6 +7,8 @@ import {
   MeshBasicMaterial,
   PerspectiveCamera,
   Vector3,
+  InstancedMesh,
+  Object3D,
 } from 'three';
 import type { BufferGeometry, WebGLRenderer } from 'three';
 import { DrawRuns } from '../../src/render/drawRuns';
@@ -71,6 +73,18 @@ describe('wspólne bufory statyki', () => {
     expect(a.geometry.boundingSphere!.center.x).toBeCloseTo(2);
     expect(old).toHaveBeenCalled();
     expect([...owned]).toEqual([a.geometry, b.geometry]);
+  });
+
+  it('nie bierze instancji: ich zakres trafiłby do następnej siatki', () => {
+    const { root, mesh } = hall();
+    mesh(glass, 0);
+    mesh(glass, 1);
+    const crowd = new InstancedMesh(new BoxGeometry(), glass, 3);
+    root.add(crowd);
+    const { geometry } = crowd;
+    poolStaticMeshes([root], new Set());
+    expect(crowd.geometry).toBe(geometry);
+    expect(crowd.onBeforeRender).toBe(Object3D.prototype.onBeforeRender);
   });
 
   it('omija to, co ma własne rysowanie, odbicie albo przesunięty korzeń', () => {
