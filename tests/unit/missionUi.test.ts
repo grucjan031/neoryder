@@ -232,7 +232,7 @@ it('wybór misji pokazuje odprawę, powrót przywraca listę, start przekazuje i
       .click();
     expect(
       panel.root.querySelector('.missions-panel__sector-text')!.textContent,
-    ).toContain('aż do szefa');
+    ).toContain('Na końcu czeka boss');
     expect(
       panel.root.querySelector<HTMLElement>('.missions-panel__levels')!.hidden,
     ).toBe(false);

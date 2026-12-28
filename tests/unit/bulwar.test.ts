@@ -3,8 +3,8 @@ import { expect, it } from 'vitest';
 import { generateSectorMap } from '../../src/world/sectorMap';
 import {
   bulwarSector,
-  bulwarUnlocked,
   kuroganeSector,
+  pickEnemySector,
 } from '../../src/world/sectors';
 import { roomDefinitions } from '../../src/world/rooms';
 import { planWaves } from '../../src/world/threat';
@@ -26,9 +26,12 @@ it('zachowuje mapę Kurogane sprzed R5d i pełny wynik meta z cenami w NOX', () 
   );
 });
 
-it('otwiera Bulwar po ukończeniu M07', () => {
-  expect(bulwarUnlocked(['m06-odlewnia'])).toBe(false);
-  expect(bulwarUnlocked(['m07-nocny-dyzur'])).toBe(true);
+it('każda mapa runu losuje z seeda jeden z dwóch zestawów wrogów', () => {
+  const nodes = Array.from({ length: 40 }, (_, i) => `L${i}N1`);
+  const ids = nodes.map((node) => pickEnemySector('zestawy', node).id);
+  expect(ids).toEqual(nodes.map((node) => pickEnemySector('zestawy', node).id));
+  for (const id of ['kurogane', 'bulwar'])
+    expect(ids.filter((entry) => entry === id).length).toBeGreaterThan(8);
 });
 
 it('generuje powtarzalną mapę Bulwaru ze sklepem i elitami', () => {

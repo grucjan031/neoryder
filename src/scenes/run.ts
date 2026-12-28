@@ -30,7 +30,7 @@ import {
 } from '../progression/metaSave';
 import missionStatus from '../data/ui/missionStatus.pl.json';
 import { StartBlockedError } from '../core/startBlocked';
-import { createIndexedDbSaveStore, loadSettings } from '../core/save';
+import { createIndexedDbSaveStore } from '../core/save';
 import type { RunEnded, SaveStore } from '../core/save';
 import { localChallengeDate } from '../core/challengeDate';
 import { pathToNode, pickRoomChain, rememberRoom } from '../world/roomChain';
@@ -53,7 +53,11 @@ import { achievementDefinitions } from '../progression/achievementsSchema';
 import { AchievementToast } from '../ui/achievementToast';
 import { AchievementTracker } from '../progression/achievementTracker';
 import type { SectorDefinition } from '../world/sectorSchema';
-import { bulwarSector, bulwarUnlocked, kuroganeSector } from '../world/sectors';
+import {
+  bulwarSector,
+  kuroganeSector,
+  pickEnemySector,
+} from '../world/sectors';
 import { roomPlanner } from '../world/threat';
 import type { WavesDefinition } from '../world/waves';
 import type { Scene } from './index';
@@ -221,13 +225,8 @@ export class RunScene implements Scene {
         !params.has('mode') &&
         params.get('scene') === 'run'
       ) {
-        const override = ctx.debug ? params.get('sector') : null;
-        const district =
-          override ?? params.get('district') ?? loadSettings().lastDistrict;
-        if (
-          district === 'bulwar' &&
-          (override || bulwarUnlocked(this.meta.state.campaign.completed))
-        )
+        // Podgląd jednego zestawu wrogów na wszystkich mapach runu.
+        if (ctx.debug && params.get('sector') === 'bulwar')
           this.sector = bulwarSector;
       }
     }
@@ -430,11 +429,14 @@ export class RunScene implements Scene {
         throw new StartBlockedError(missionStatus.missionLocked);
       const loadout = params.get('loadout') ?? 'classic';
       const seed = params.get('seed') ?? String(ctx.rng.getState());
-      // Seed wpisany ręcznie ma dać każdemu te same mapy, więc pomija kolejkę ostatnio granych.
-      const recentRooms =
+      // Seed wpisany ręcznie ma dać każdemu te same mapy, więc pomija kolejkę ostatnio granych
+      // i listę pokonanych bossów.
+      const history =
         !mission && !modeId && (!params.has('seed') || params.has('randomSeed'))
-          ? this.meta.state.recentRooms
+          ? this.meta.state
           : undefined;
+      const recentRooms = history?.recentRooms;
+      const defeatedBosses = history?.defeatedBosses;
       const arenaId = modeId
         ? selectArena(
             modeSources[modeId],
@@ -457,6 +459,7 @@ export class RunScene implements Scene {
           modeId,
           arenaId,
           recentRooms,
+          defeatedBosses,
           loadout: this.meta.loadout(),
           talents: meta.talents,
           gear: this.meta.runGear(),
@@ -475,6 +478,7 @@ export class RunScene implements Scene {
           modeId,
           arenaId,
           recentRooms,
+          defeatedBosses,
           allyProgress: this.meta.state.allies,
           squad,
         });
@@ -613,6 +617,8 @@ export class RunScene implements Scene {
       return;
     }
     if (result.applied) {
+      const boss = this.defeatedBossRoom(ended.summary);
+      if (boss) meta.addDefeatedBoss(boss);
       try {
         await saveMetaManager(store, meta);
       } catch (error) {
@@ -1049,6 +1055,27 @@ export class RunScene implements Scene {
     return room;
   }
 
+  /** Zwykły run losuje zestaw wrogów dla każdej mapy; misje, tryby i wyzwanie dnia mają stały. */
+  private mixesEnemies(): boolean {
+    const { missionId, modeId } = this.manager.state;
+    return (
+      !this.options.sector &&
+      !this.challengeDay &&
+      !missionId &&
+      !modeId &&
+      this.sector === kuroganeSector
+    );
+  }
+
+  /** Mapa bossa pokonanego w zwykłym runie; misje i tryby mają własne finały. */
+  private defeatedBossRoom(summary: RunSummary): string | null {
+    const { missionId, modeId, seed } = this.manager.state;
+    const node = this.manager.currentNode;
+    if (summary.outcome !== 'victory' || missionId || modeId) return null;
+    if (node?.type !== 'boss' || node.fixed) return null;
+    return this.chooseRoom(node, seed).id;
+  }
+
   /** Dopisuje wylosowaną mapę walki do kolejki gracza; sklepy, misje, tryby i wyzwanie dnia pomija. */
   private noteRoom(node: MapNode, roomId: string): void {
     const { missionId, modeId } = this.manager.state;
@@ -1097,7 +1124,12 @@ export class RunScene implements Scene {
         })
       : [...this.rooms.values()].filter((room) => room.type === node.type);
     // Zapas dla sektorów bez puli danego typu: układ zwykłej walki.
-    const eligible = candidates.filter((room) => !room.arena?.exclusive);
+    const open = candidates.filter((room) => !room.arena?.exclusive);
+    // Finał runu: najpierw bossowie, których gracz jeszcze nie pokonał; potem wszyscy.
+    const beaten =
+      node.type === 'boss' ? (this.manager.state.defeatedBosses ?? []) : [];
+    const unbeaten = open.filter((room) => !beaten.includes(room.id));
+    const eligible = unbeaten.length ? unbeaten : open;
     const available = eligible.length
       ? eligible
       : [...this.rooms.values()].filter(
@@ -1143,7 +1175,9 @@ export class RunScene implements Scene {
     // Pokój bossa (layout.bossEnemy) nie ma fal: walkę prowadzi boss, nie WaveDirector.
     const bossRoom = node.type === 'boss' && layout.bossEnemy !== undefined;
     const mission = missionDefinitions.get(state.missionId ?? '');
-    const missionSector = structuredClone(this.sector);
+    const missionSector = structuredClone(
+      this.mixesEnemies() ? pickEnemySector(state.seed, node.id) : this.sector,
+    );
     if (mission?.enemies && missionSector.threat) {
       missionSector.threat.unlockLayer = {};
       for (const type of ['combat', 'elite'] as const) {

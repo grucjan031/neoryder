@@ -226,7 +226,6 @@ async function setup(
 
 it.each([
   ['sector=bulwar', false, 'kurogane'],
-  ['district=bulwar', false, 'kurogane'],
   ['sector=bulwar', true, 'bulwar'],
   ['sector=bulwar&mode=conquest', true, 'kurogane'],
 ] as const)(
@@ -1047,5 +1046,68 @@ describe('kolejka ostatnio granych map', () => {
       expect(scene.query('runState')).not.toHaveProperty('recentRooms');
     }
     expect(rooms[0]).toBe(rooms[1]);
+  });
+});
+
+describe('boss runu spośród niepokonanych', () => {
+  const bosses = kuroganeSector.roomPools!.boss!;
+
+  /** Run stojący przed węzłem bossa, wczytany z zapisu; wygrywa i rozlicza nagrody. */
+  async function winBoss(seed: string, defeatedBosses: string[]) {
+    const save = new MemorySave();
+    const metaStore = createMemorySaveStore();
+    const meta = new MetaManager(createStarterMetaState());
+    for (const id of defeatedBosses) meta.addDefeatedBoss(id);
+    await saveMetaManager(metaStore, meta);
+    const state = bossRunState();
+    delete state.map.layers[0]![0]!.fixed;
+    await save.saveRun({ ...state, seed, defeatedBosses });
+    const { scene, screens, rooms } = await setup({
+      save,
+      metaStore,
+      params: new URLSearchParams('scene=run&continue=1'),
+    });
+    screens.actions.selectNode('B');
+    await scene.whenReady();
+    const room = scene.query('room') as string;
+    rooms[0]!.clear();
+    advanceRewardDelay(scene);
+    advanceVictoryHold(scene);
+    await scene.whenReady();
+    await vi.waitFor(async () => expect(await save.loadRun()).toBeNull());
+    return { room, saved: (await metaStore.loadMeta())!.meta.defeatedBosses };
+  }
+
+  it('bierze jedynego niepokonanego i dopisuje go po wygranej', async () => {
+    const left = 'boss4';
+    const beaten = bosses.filter((id) => id !== left);
+    for (const seed of ['a', 'b', 'c']) {
+      const { room, saved } = await winBoss(seed, beaten);
+      expect(room).toBe(left);
+      expect(saved).toEqual([...beaten, left]);
+    }
+  });
+
+  it('po pokonaniu wszystkich losuje z całej puli', async () => {
+    const { room, saved } = await winBoss('d', [...bosses]);
+    expect(bosses).toContain(room);
+    expect(saved).toEqual(bosses);
+  });
+
+  it('nowy run zamraża listę pokonanych, a wpisany seed ją pomija', async () => {
+    const metaStore = createMemorySaveStore();
+    const meta = new MetaManager(createStarterMetaState());
+    meta.addDefeatedBoss('boss1');
+    await saveMetaManager(metaStore, meta);
+    const start = async (query: string) =>
+      (
+        await setup({ metaStore, params: new URLSearchParams(query) })
+      ).scene.query('runState');
+    expect(await start('seed=q&randomSeed=1&loadout=classic')).toMatchObject({
+      defeatedBosses: ['boss1'],
+    });
+    expect(await start('seed=q&loadout=classic')).not.toHaveProperty(
+      'defeatedBosses',
+    );
   });
 });

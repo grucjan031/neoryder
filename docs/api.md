@@ -1567,6 +1567,7 @@ export interface RunDamageStats {
 export interface RunState {
   seed: string;
   recentRooms?: string[];          // kolejka map z poprzednich runów, kopia z MetaState.recentRooms na start
+  defeatedBosses?: string[];       // mapy pokonanych bossów, kopia z MetaState.defeatedBosses na start
   sectorId: string;
   loadoutId: string;
   startedAtMs: number;
@@ -1764,6 +1765,9 @@ się jako `combat` (`mapNodeSchema`). `PlayerController.enableDynamicPush(massKg
 popychania skrzyń; limit masy to `tuning.player.pushMassKg`.
 
 Sklep i odpoczynek to same ekrany: `RunScene` nie wczytuje dla nich mapy.
+
+Zestaw wrogów mapy runu: `pickEnemySector(seed, nodeId): SectorDefinition` (`src/world/sectors.ts`).
+`MetaManager.addDefeatedBoss(roomId)` zapisuje bossa pokonanego w runie.
 
 Zablokowane tryby (`src/world/lockedModes.ts`, dane `src/data/modes/locked.json`):
 `isModeLocked(mode)` dla menu i `isLockedModeRequest(params)` dla adresu strony.

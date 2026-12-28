@@ -2,11 +2,11 @@
 
 Moduł `src/world/run.ts` odpowiada za czystą logikę stanu pętli runu (ADR 0005 pkt 4, 7, 9, 10) bez zależności od Three.js ani DOM.
 
-Na tablicy misji w kryjówce zwykły run ma wybór dzielnicy. Domyślnie gracz wyrusza do Kurogane. Ukończenie `m07-nocny-dyzur` w kampanii odblokowuje Bulwar Helixy Dynamics. Obie trasy mają osiem warstw. Ustawienie `lastDistrict` zapamiętuje wybór, a przy kontynuacji źródłem dzielnicy jest `sectorId` checkpointu. Starszy zapis bez identyfikatora wskazuje Kurogane. Misje, areny i wyzwanie dnia zachowują własne reguły startu.
+Run nie ma wyboru dzielnicy (usunięty 28.12.2026). Mapa sektora i ekonomia pochodzą z `kurogane.json`, a każda mapa walki i elity losuje jeden z dwóch zestawów wrogów: Kurogane albo Bulwar (`pickEnemySector(seed, nodeId)` w `src/world/sectors.ts`: pule, budżet fal, gwarancja elity). Zestaw zależy tylko od seeda i węzła, więc wczytanie runu daje tych samych wrogów. Misje, tryby i wyzwanie dnia mają stały zestaw. Stary zapis z `sectorId: bulwar` gra do końca z samym zestawem Bulwaru. Zapis bez identyfikatora wskazuje Kurogane.
 
-Na Bulwarze ochroniarze i sanitariusze Helixy wchodzą do fal przez jawne pule sektora. Wspólny planer dodaje do ostatniej fali każdej elity jednego Egzekutora. Boss `securityChief` i jego przywołania pochodzą z pokoju i faz bossa.
+W zestawie Bulwaru ochroniarze i sanitariusze Helixy wchodzą do fal przez jawne pule sektora. Wspólny planer dodaje do ostatniej fali każdej elity jednego Egzekutora. Boss `securityChief` i jego przywołania pochodzą z pokoju i faz bossa.
 
-Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=room-test&debug=1&room=` z identyfikatorem `combatClinic`, `combatMarketDeck` lub `eliteTerrace`. Podgląd tablicy: `?scene=hub&debug=1` i komenda `hub open missions`.
+Podgląd samego zestawu Bulwaru na wszystkich mapach runu: `?scene=run&sector=bulwar&debug=1`. Podgląd tablicy: `?scene=hub&debug=1` i komenda `hub open missions`.
 
 ## Odpowiedzialności
 

@@ -32,7 +32,6 @@ const changeSchema = z.object({
 export const replaySettingsSchema = settingsSchema.pick({
   mouseSensitivity: true,
   invertY: true,
-  lastDistrict: true,
   difficulty: true,
   quality: true,
 });

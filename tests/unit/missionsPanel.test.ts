@@ -133,9 +133,10 @@ it('ukończona misja pokazuje odebraną nagrodę', () => {
   );
 });
 
-it('pokazuje kartę sektora Kurogane Arms i poziomy 0..ostatni z nazwami', () => {
+it('pokazuje kartę runu bez wyboru dzielnicy i poziomy 0..ostatni z nazwami', () => {
   const { panel, level } = setup();
-  expect(panel.root.textContent).toContain('Kurogane Arms');
+  expect(panel.root.textContent).toContain(text.missions.sector.name);
+  expect(panel.root.textContent).not.toContain('Dzielnica');
   expect(panel.root.querySelectorAll('[data-level]')).toHaveLength(
     threatLevels.length,
   );

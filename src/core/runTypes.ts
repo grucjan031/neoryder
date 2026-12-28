@@ -56,6 +56,8 @@ export interface RunState {
   threatLevel: number;
   /** Kolejka map z poprzednich runów zamrożona na start (losowanie ma dać to samo po wczytaniu); brak = bez kolejki. */
   recentRooms?: string[];
+  /** Mapy bossów pokonanych przed tym runem, zamrożone na start; finał losuje spoza nich. */
+  defeatedBosses?: string[];
   startedAtMs: number;
   /** Czas symulacji w sekundach (nie zegar ściany). */
   elapsedS: number;

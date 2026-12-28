@@ -140,6 +140,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
     hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
     recentRooms: ids.optional().catch(undefined),
+    defeatedBosses: ids.optional().catch(undefined),
     hideout: hideoutStateSchema.optional().catch(undefined),
     campaign: z.object({
       completed: ids,

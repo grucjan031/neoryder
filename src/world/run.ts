@@ -82,6 +82,8 @@ export interface NewRunOptions {
   powerLevels?: PowerLevels;
   /** Kolejka map z poprzednich runów; domyślnie losowanie zależy tylko od seeda. */
   recentRooms?: readonly string[];
+  /** Mapy pokonanych bossów; domyślnie boss losuje się z całej puli. */
+  defeatedBosses?: readonly string[];
   /** Poziom zagrożenia; domyślnie 0. */
   threatLevel?: number;
   /** Id członków drużyny gracza (już sprawdzone przez wołającego); domyślnie brak. */
@@ -347,6 +349,9 @@ export class RunManager {
       seed,
       ...(options.recentRooms?.length
         ? { recentRooms: [...options.recentRooms] }
+        : {}),
+      ...(options.defeatedBosses?.length
+        ? { defeatedBosses: [...options.defeatedBosses] }
         : {}),
       sectorId: this.sectorIdOverride ?? map.sectorId,
       loadoutId,

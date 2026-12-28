@@ -185,6 +185,11 @@ toLayer` (pierwszy pasujący wpis), inaczej `roomPools[typ]` sektora, inaczej
    te same mapy. Kolejki nie używają: misje, tryby areny, wyzwanie dnia i seed wpisany ręcznie
    (ma dać każdemu te same mapy). Kryjówka i „Nowy run” oznaczają seed z losu parametrem
    `randomSeed=1`. Mapa zagrana z wpisanego seeda też trafia do kolejki.
+7. Finał runu: dopóki gracz nie pokonał wszystkich bossów, węzeł `boss` losuje tylko spośród
+   niepokonanych. Po wygranym runie mapa bossa trafia do `MetaState.defeatedBosses` (razem z nagrodami).
+   Run dostaje kopię listy na starcie (`RunState.defeatedBosses`). Po pokonaniu wszystkich losowanie
+   wraca do całej puli z kolejką z punktu 6. Wyjątki jak w punkcie 6: seed wpisany ręcznie, misje,
+   tryby i wyzwanie dnia. Nowa mapa bossa dodana do puli sama staje się niepokonana.
 
 ## Dane i sprawdzenie
 
@@ -256,7 +261,7 @@ Gdy bryły z różnych materiałów mają nakładające się lica w jednej płas
 
 ## Bulwar
 
-Walki i elity w obu sektorach (Kurogane i Bulwar) losują z jednej puli `run1`–`run19`: magazyn, galeria, laboratorium, biurowiec, przychodnia (`run5`), nocny targ (`run6`), rezydencja pułkownika (`run7`), elektrownia fuzyjna (`run8`, z neutralnymi naukowcami — `docs/systems/civilians.md`), stacja maglevu (`run9`), opuszczona hala (`run10`), akademia (`run11`), stacja Wektorium (`run12`), oceanarium (`run13`), blok penitencjarny (`run14`), klub PULS (`run15`), stacja metra (`run16`, ruch pociągów — `docs/systems/metro.md`), krypta danych (`run17`), koszary (`run18`) i biosfera (`run19`). Kolejne sąsiadujące walki z tej puli zmieniają mapę. Targ ma 18 miejsc posiłków, w tym dwa na wysokości 4,2 m. Do sprawdzenia trzech zejść i przejść między poziomami służy `?scene=map-walk&map=run6&debug=1`.
+Walki losują z jednej puli `run1`–`run33`: magazyn, galeria, laboratorium, biurowiec, przychodnia (`run5`), nocny targ (`run6`), rezydencja pułkownika (`run7`), elektrownia fuzyjna (`run8`, z neutralnymi naukowcami — `docs/systems/civilians.md`), stacja maglevu (`run9`), opuszczona hala (`run10`), akademia (`run11`), stacja Wektorium (`run12`), oceanarium (`run13`), blok penitencjarny (`run14`), klub PULS (`run15`), stacja metra (`run16`, ruch pociągów — `docs/systems/metro.md`), krypta danych (`run17`), koszary (`run18`) i biosfera (`run19`). Kolejne sąsiadujące walki z tej puli zmieniają mapę. Targ ma 18 miejsc posiłków, w tym dwa na wysokości 4,2 m. Do sprawdzenia trzech zejść i przejść między poziomami służy `?scene=map-walk&map=run6&debug=1`.
 
 Stacja maglevu „Bulwar Północny” (`run9`, poza pulami do odbioru) ma osiem stref i 18 spawnów. W `?scene=room-test&room=run9&debug=1` można przejść między peronami przez środkowy wagon, wschodni wagon lub kładkę na wysokości 4,8 m. Z hali na galerię prowadzą rampa i winda.
 

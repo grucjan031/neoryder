@@ -1,13 +1,5 @@
 {
   "missions": {
-    "district": {
-      "label": "District",
-      "kurogane": "Kurogane",
-      "bulwar": "Bulwar",
-      "locked": "Complete Night Shift",
-      "title": "Bulwar · Helixa Dynamics",
-      "description": "Above Niecka, masked security patrols the night markets and Helixa’s free clinics. Fights are tougher here and victories earn more Credits."
-    },
     "firstClear": {
       "reward": "First clear: +{data} NOX",
       "claimed": "First-clear reward claimed. Replays pay {percent}% of the usual reward."
@@ -30,8 +22,8 @@
     "detailsLabel": "Selection details",
     "levelCaption": "Selected level: {level} · {name}",
     "sector": {
-      "name": "Kurogane Arms",
-      "description": "Fight through the streets, arms factories and guarded warehouses of Kurogane’s industrial district to reach the sector boss."
+      "name": "City Run",
+      "description": "Maps and enemies are drawn from all over the city. At the end waits a boss you have not beaten yet, or any of them once you have beaten them all."
     },
     "threat": {
       "heading": "Threat level",

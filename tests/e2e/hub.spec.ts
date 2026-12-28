@@ -202,7 +202,7 @@ test('hub: tablica misji → wybór Poziomu zagrożenia → Rozpocznij run start
   await openHub(page);
   await command(page, 'meta threat 2');
   await command(page, 'hub open missions');
-  await expect(page.getByText('Kurogane Arms')).toBeVisible();
+  await expect(page.getByText('Run po mieście')).toBeVisible();
   await expect(page.locator('[data-level="3"]')).toHaveAttribute(
     'aria-disabled',
     'true',
