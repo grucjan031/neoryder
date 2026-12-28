@@ -142,7 +142,6 @@ export const allySchema = z
         });
   });
 export type AllyDefinition = z.infer<typeof allySchema>;
-export type AllyWeapon = AllyDefinition['weapon'];
 
 export function loadAlly(data: unknown): AllyDefinition {
   const result = allySchema.safeParse(data);

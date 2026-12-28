@@ -5,7 +5,7 @@ import type { PowerLevels } from '../combat/powers/powerSchema';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import type { GameContext } from '../core/context';
 import type { InputSnapshot } from '../core/input';
-import type { Rarity, RunState } from '../core/runTypes';
+import type { Rarity } from '../core/runTypes';
 import type { Loadout } from '../progression/loadout';
 import { moduleDefinitions } from '../progression/moduleSchema';
 import { implantDefinitions } from '../progression/implants';
@@ -200,11 +200,6 @@ export function buildRunInventoryView(
     gear: gearEntries(source.gear ?? []),
   };
 }
-
-export type RunInventoryState = Pick<
-  RunState,
-  'loadout' | 'implants' | 'credits' | 'powerLevels' | 'gear'
->;
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,

@@ -321,7 +321,6 @@ export type RainPattern = Extract<BossPattern, { kind: 'rain' }>;
 export type SpinPattern = Extract<BossPattern, { kind: 'spin' }>;
 export type ThrowPattern = Extract<BossPattern, { kind: 'throw' }>;
 export type SplitPattern = Extract<BossPattern, { kind: 'split' }>;
-export type SwapPattern = Extract<BossPattern, { kind: 'swap' }>;
 export type ShieldPattern = Extract<BossPattern, { kind: 'shield' }>;
 const clipNames = [
   'Idle_Loop',
@@ -362,7 +361,6 @@ export const bossAttackAnimationSchema = z
       (a.end !== undefined && a.impact !== undefined && a.end >= a.impact),
     'Niepoprawne granice starego klipu.',
   );
-export type BossAttackAnimation = z.infer<typeof bossAttackAnimationSchema>;
 export const bossSchema = z
   .object({
     name: z

@@ -23,7 +23,6 @@ import type { HubRifleModel } from './hubRifle';
 
 /** Kości dopisane za szkieletem: przedmiot trzymany w rękach, broń i podłoże pod postacią. */
 export const CROWD_BONES = ['load', 'gun', 'ground'] as const;
-export type CrowdBone = (typeof CROWD_BONES)[number];
 
 /** Układ postaci: stopy w zerze, przód +Z, lewa ręka +X (metry). */
 interface Rig {

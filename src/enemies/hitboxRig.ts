@@ -37,7 +37,6 @@ export const hitZones = [
   'legL',
   'legR',
 ] as const;
-export type HitZone = (typeof hitZones)[number];
 const schema = z.object({
   hz: z.literal(30),
   zones: z.tuple([

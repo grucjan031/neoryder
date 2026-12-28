@@ -542,7 +542,6 @@ export const hubFaunaSchema = z
       .optional(),
   })
   .strict();
-export type HubFaunaDef = z.infer<typeof hubFaunaSchema>;
 
 /** Kolory stref planu stacji: wyłącznie paleta neonów (bez zarezerwowanych cyan, czerwieni i magenty). */
 export const HUB_ZONE_COLORS = [
@@ -566,11 +565,9 @@ export const hubZoneSchema = z.object({
     ),
   color: z.enum(HUB_ZONE_COLORS).optional(),
 });
-export type HubZoneDef = z.infer<typeof hubZoneSchema>;
 
 /** Dekoracja kryjówki z opcjonalnym warunkiem kampanii. */
 export const hubDecorSchema = decorSchema.extend(campaignGateFields);
-export type HubDecorDef = z.infer<typeof hubDecorSchema>;
 
 /** Układ kryjówki: format pokoju (bez drzwi, spawnów wrogów i walki) plus stacje. */
 export const hubLayoutSchema = z

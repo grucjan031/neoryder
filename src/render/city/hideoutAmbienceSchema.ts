@@ -50,5 +50,3 @@ export const hideoutAmbienceSchema = z.strictObject({
     .min(2)
     .max(3),
 });
-
-export type HideoutAmbienceDef = z.infer<typeof hideoutAmbienceSchema>;

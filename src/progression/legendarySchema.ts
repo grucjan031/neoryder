@@ -6,7 +6,6 @@ import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 export const LEGEND_FRAGMENTS = 16;
 
 export const legendKinds = ['rifle', 'blade', 'gadget'] as const;
-export type LegendKind = (typeof legendKinds)[number];
 
 /**
  * Legendarna broń zdobywana z fragmentów w Klaserze (`src/data/legendaries/*.json`).
