@@ -9,6 +9,7 @@ import {
   TextureLoader,
 } from 'three';
 import type { BufferGeometry, Material, Texture } from 'three';
+import { bitmapTexture } from '../bitmapTexture';
 import { trackTexture } from '../surfaceTextures';
 
 export type TextureLoad = (
@@ -18,35 +19,33 @@ export type TextureLoad = (
 ) => void;
 const warned = new Set<string>();
 
+/** Pobranie doliczane do rozgrzewki. */
+const tracked =
+  (open: (url: string) => Promise<Texture>): TextureLoad =>
+  (url, ok, fail) => {
+    if (typeof document === 'undefined') {
+      fail();
+      return;
+    }
+    trackTexture(open(url).then(ok).catch(fail));
+  };
+
+/** Dekodowanie poza wątkiem gry: naklejki i plakaty. */
+export const loadBitmap = tracked(bitmapTexture);
+/** Element `<img>`: napisy odczytuje z niego płótno (`SignBatch`). */
+const loadImage = tracked((url) => new TextureLoader().loadAsync(url));
+
 /** Własność tekstur obejmuje również odpowiedzi przychodzące po dispose(). */
 export class CityTextures {
   private readonly textures = new Set<Texture>();
   private readonly loaded = new Map<string, Texture>();
   private disposed = false;
-  constructor(
-    private readonly load: TextureLoad = (url, ok, fail) => {
-      if (typeof document === 'undefined') {
-        fail();
-        return;
-      }
-      trackTexture(
-        new Promise((resolve) => {
-          new TextureLoader().load(
-            url,
-            (texture) => {
-              ok(texture);
-              resolve();
-            },
-            undefined,
-            () => {
-              fail();
-              resolve();
-            },
-          );
-        }),
-      );
-    },
-  ) {}
+  /** Pliki w drodze: kolejne prośby czekają na tę samą teksturę zamiast wczytywać ją od nowa. */
+  private readonly waiting = new Map<
+    string,
+    { fallback: Texture; accept: ((texture: Texture) => void)[] }
+  >();
+  constructor(private readonly load: TextureLoad = loadImage) {}
 
   request(
     folder: string,
@@ -59,7 +58,15 @@ export class CityTextures {
       accept(cached);
       return;
     }
+    const pending = this.waiting.get(key);
+    if (pending) {
+      accept(pending.fallback);
+      pending.accept.push(accept);
+      return;
+    }
     const fallback = this.own(this.fallback(id));
+    const accepts = [accept];
+    this.waiting.set(key, { fallback, accept: accepts });
     accept(fallback);
     this.load(
       `/assets/textures/${folder}/${id}.webp`,
@@ -70,8 +77,9 @@ export class CityTextures {
         }
         this.own(texture);
         this.loaded.set(key, texture);
+        this.waiting.delete(key);
         this.release(fallback);
-        accept(texture);
+        for (const ready of accepts) ready(texture);
       },
       () => {
         if (this.disposed || warned.has(id)) return;

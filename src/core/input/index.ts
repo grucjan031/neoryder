@@ -224,6 +224,11 @@ export class Input {
     if (!win) throw new Error('Brak okna dla wejścia.');
     this.gamepad = new GamepadInput(win.navigator);
     const options = { signal: this.listeners.signal };
+    win.addEventListener(
+      'gamepadconnected',
+      () => this.gamepad.wake(),
+      options,
+    );
     const isEditing = (element: EventTarget | null): boolean =>
       this.document.querySelector('dialog:modal') !== null ||
       [element, this.document.activeElement].some(
