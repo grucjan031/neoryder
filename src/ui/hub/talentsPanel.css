@@ -44,8 +44,6 @@
 .talents-tab__points {
   color: color-mix(in srgb, var(--tree) 60%, var(--c-text));
   font: 600 var(--fs-12) / 1 var(--font-body);
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .talents-panel__stage {
@@ -97,7 +95,6 @@
 .talents-path__name {
   margin: 0;
   font: 700 var(--fs-20) / 1.1 var(--font-display);
-  letter-spacing: 0.04em;
 }
 .talents-path__progress {
   color: color-mix(in srgb, var(--tree) 60%, var(--c-text));

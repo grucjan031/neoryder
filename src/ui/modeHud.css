@@ -3,9 +3,70 @@
    kolory wyłącznie z tokenów --c-*: akcent bursztyn, czerwień tylko wrogowie, cyan tylko gracz. */
 :root {
   --font-hud: Rajdhani, 'Segoe UI', system-ui, sans-serif;
-  --hud-surface: rgb(11 15 22 / 86%);
-  --hud-border: 1px solid var(--c-line);
-  --hud-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 40%);
+  --hud-surface: rgb(8 12 20 / 88%);
+  --hud-border: var(--outline);
+  /* Komiksowy kontur: czarna obwódka i cienka jasna krawędź, jak na paskach i szyldach. */
+  --hud-shadow: 0 0 0 0.16rem var(--ink), 0 0 0 0.22rem rgb(255 255 255 / 12%);
   --hud-top: 90px;
   --hud-left: 28px;
+}
+
+/* Paski postępu wszystkich trybów: ta sama ścięta belka co zdrowie i ciepło. */
+:is(
+    .assault-hud,
+    .heist-hud,
+    .conquest-hud,
+    .proto-hud,
+    .puzzle-hud,
+    .mission-goals
+  )
+  progress {
+  --bar: var(--c-accent);
+  appearance: none;
+  box-sizing: border-box;
+  height: 0.6rem;
+  margin-top: 0.3rem;
+  border: 0.13rem solid var(--ink);
+  background: rgb(255 255 255 / 14%);
+  transform: skewX(-16deg);
+}
+:is(
+    .assault-hud,
+    .heist-hud,
+    .conquest-hud,
+    .proto-hud,
+    .puzzle-hud,
+    .mission-goals
+  )
+  progress::-webkit-progress-bar {
+  background: transparent;
+}
+:is(
+    .assault-hud,
+    .heist-hud,
+    .conquest-hud,
+    .proto-hud,
+    .puzzle-hud,
+    .mission-goals
+  )
+  progress::-webkit-progress-value {
+  background: linear-gradient(
+    color-mix(in srgb, var(--bar) 55%, #fff) 0 34%,
+    var(--bar) 34%
+  );
+}
+:is(
+    .assault-hud,
+    .heist-hud,
+    .conquest-hud,
+    .proto-hud,
+    .puzzle-hud,
+    .mission-goals
+  )
+  progress::-moz-progress-bar {
+  background: var(--bar);
+}
+.mission-goals .mission-core progress,
+.conquest-hud .conquest-hud__reserve progress {
+  --bar: var(--c-enemy);
 }

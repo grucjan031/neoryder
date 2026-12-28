@@ -75,7 +75,7 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   await command(page, 'speedrun finish');
   const summary = page.locator('[data-speedrun-summary]');
   await expect(
-    summary.getByRole('heading', { name: 'Na czas // Maszty' }),
+    summary.getByRole('heading', { name: 'Na czas: Maszty' }),
   ).toBeVisible();
   await expect(summary.locator('.race-summary__time')).toHaveText(
     /^\d+:\d\d\.\d$/,

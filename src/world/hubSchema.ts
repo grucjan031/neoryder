@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { tuning } from '../core/tuning';
 import { FaunaGround } from './hubFaunaGround';
 import { npcHeight, npcRadius } from './hubNpcs';
+import { hubSignLookFields } from './hubSignSchema';
 import { HUB_STATION_IDS } from '../core/metaTypes';
 import {
   BLOCK_MATERIALS,
@@ -61,13 +62,14 @@ export const hubBlockSchema = roomBlockSchema.extend({
   shape: z.literal('barrel').optional(),
 });
 
-/** Neonowy napis stacji (tekst z `label`), rysowany jako płaszczyzna `yaw` patrząca w +Z przy yaw = 0. */
+/** Szyld stacji (tekst z `label`): obrys `size` wokół `position`, przód patrzy w +Z przy yaw = 0. */
 export const hubStationSignSchema = z.object({
   position: vec3Schema,
   size: size2,
   yaw: finite,
   color: hexColor.optional(),
   flicker: flickerSchema.optional(),
+  ...hubSignLookFields,
 });
 
 /** Kosmetyczny napis układu, niezależny od stacji; wyłącznie paleta Neon Noir. */

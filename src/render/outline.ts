@@ -35,6 +35,7 @@ import { BloomPass } from './bloom';
 import { FrameScene } from './frameScene';
 import { getQuality, getResolutionScale } from './quality';
 import { ReflectionPass, WetNormals } from './reflections';
+import { DrawRuns } from './drawRuns';
 import { surfaceTexture, texturesSettled } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
 import { syncLightShaping } from './lightShaping';
@@ -1020,8 +1021,10 @@ export class StylePipeline {
   private aquariumScan: { scene: Scene; calls: number; found: boolean } | null =
     null;
   private offEvents: (() => void) | undefined;
+  private readonly detachRuns: () => void;
 
   constructor(private readonly renderer: WebGLRenderer) {
+    this.detachRuns = new DrawRuns().attach(renderer);
     const size = renderer.getSize(new Vector2());
     this.setSize(size.x, size.y);
     this.skyBackground.name = 'sky-background';
@@ -1462,6 +1465,7 @@ export class StylePipeline {
   dispose(): void {
     this.offEvents?.();
     this.offEvents = undefined;
+    this.detachRuns();
     this.colorTarget.depthTexture?.dispose();
     this.colorTarget.dispose();
     this.normalTarget.depthTexture?.dispose();

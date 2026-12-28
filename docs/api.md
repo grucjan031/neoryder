@@ -302,9 +302,10 @@ i zeruje do 1 w `dispose`.
 
 ## Napisy oprawy kryjówki
 
-`HubLayout.neonTexts?` zawiera `{ text, position, size, yaw, color }[]` (kolory hex z palety Neon Noir).
+`HubLayout.neonTexts?` zawiera `{ text, position, size, yaw, color }[]` (kolory hex z palety Neon Noir)
+oraz pola szyldu `style?`, `icon?`, `hangM?` (`src/world/hubSignSchema.ts`, opis w `docs/systems/hub.md`, sekcja „Szyldy”).
 `HubDecor` przyjmuje tę tablicę jako piąty argument, po `hubTuning`; napisy są kosmetyczne,
-bez colliderów i korzystają z tego samego rysowania co etykiety stacji.
+bez colliderów i korzystają z tych samych szyldów (`HubSigns`) co stacje.
 
 ## Z16 — Wieżyczka, Dron-haker i zagłuszenie
 

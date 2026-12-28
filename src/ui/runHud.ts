@@ -66,11 +66,6 @@ function restartAnimation(node: HTMLElement, className: string): void {
 export class RunHud {
   readonly node = element('div', 'run-hud');
   private readonly credits = element('div', 'run-hud__credits');
-  private readonly creditsLabel = element(
-    'span',
-    'run-hud__credits-label',
-    text.credits,
-  );
   private readonly creditsValue = element('span', 'run-hud__credits-value');
   private readonly creditsDelta = element('span', 'run-hud__credits-delta');
   private readonly implants = element('ul', 'run-hud__implants');
@@ -81,17 +76,12 @@ export class RunHud {
   constructor(bus: EventBus, seed?: RunHudSeed) {
     this.credits.hidden = true;
     this.credits.setAttribute('role', 'status');
+    this.credits.setAttribute('aria-label', text.credits);
     const creditsIcon = element('span', 'run-hud__credits-icon');
     creditsIcon.setAttribute('aria-hidden', 'true');
-    this.credits.append(
-      this.creditsLabel,
-      creditsIcon,
-      this.creditsValue,
-      this.creditsDelta,
-    );
+    this.credits.append(creditsIcon, this.creditsValue, this.creditsDelta);
     this.implants.hidden = true;
     this.implants.setAttribute('aria-label', text.implants);
-    this.implants.dataset.micro = text.microImplants;
     this.boss = new BossBar(bus);
     if (!seed?.hideCredits) this.node.append(this.credits);
     this.node.append(

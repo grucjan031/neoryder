@@ -36,14 +36,14 @@ test('ally-test: celownik wskazuje cel ostrzału, punkt zbiórki i osłonę', as
     await command(page, line);
   const current = page.locator('.squad-hud__order-current');
   const hint = page.locator('.squad-hud__order-hint');
-  await expect(current).toHaveText('Drużyna // za mną');
+  await expect(current).toHaveText('Drużyna: za mną');
   await expect(hint.locator('kbd')).toHaveText('T');
   await expect(hint).toHaveText('T Idź tutaj');
   await page.keyboard.press('KeyT');
   await expect.poll(async () => (await order(page)).order).toBe('move');
   const move = await order(page);
   if (move.order !== 'move') throw new Error('Brak punktu zbiórki');
-  await expect(current).toHaveText('Drużyna // na pozycję');
+  await expect(current).toHaveText('Drużyna: na pozycję');
   await expect
     .poll(
       async () =>
@@ -78,7 +78,7 @@ test('ally-test: celownik wskazuje cel ostrzału, punkt zbiórki i osłonę', as
   await expect(hint).toHaveText('T Skup ogień');
   await page.keyboard.press('KeyT');
   await expect.poll(async () => (await order(page)).order).toBe('focus');
-  await expect(current).toHaveText('Drużyna // skupiony ogień');
+  await expect(current).toHaveText('Drużyna: skupiony ogień');
   await command(page, 'timescale 1');
   await expect
     .poll(() => query<number>(page, 'allyKills'), { timeout: 3 * SIM_TIMEOUT })

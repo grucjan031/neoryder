@@ -32,8 +32,6 @@
   margin: 0 0 var(--sp-3);
   color: var(--c-text);
   font: 700 var(--fs-20) / 1.2 var(--font-display);
-  letter-spacing: var(--track-display);
-  text-transform: uppercase;
 }
 .about-demo h2 {
   margin-top: var(--sp-4);

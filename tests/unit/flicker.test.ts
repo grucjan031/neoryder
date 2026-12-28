@@ -315,11 +315,17 @@ describe('integracja renderu', () => {
       radius: 1,
       focus: { position: light.position, size: { x: 1, y: 1, z: 1 } },
       label: 'POLIGON',
-      sign: { position: light.position, size: sign.size, yaw: 0, flicker },
+      sign: {
+        position: light.position,
+        size: sign.size,
+        yaw: 0,
+        style: 'channel',
+        flicker,
+      },
     });
     const decor = own(new HubDecor([], [station]));
     const material = (
-      decor.root.getObjectByName('label:arena') as Mesh<
+      decor.root.getObjectByName('label:arena:halo') as Mesh<
         BufferGeometry,
         MeshBasicMaterial
       >

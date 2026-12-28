@@ -52,17 +52,8 @@
   "implants": "Implanty",
   "bossHealth": "Zdrowie bossa",
   "bossPhase": "Faza",
-  "bossShift": "Osłona fazowa // nietykalny",
-  "bossDown": "Sygnał utracony",
-  "microBossDown": "ZAGROŻENIE // ZNEUTRALIZOWANE",
-  "microHealth": "VIT // SYNC 100%",
-  "microCritical": "VIT // KRYTYCZNE",
-  "microEnergy": "REZONANS // ENERGIA",
-  "microStamina": "MOB // WYTRZYMAŁOŚĆ",
-  "microWeapon": "ARM // UZBROJENIE",
-  "microPowers": "REZONANS // MOCE",
-  "microWave": "SEKTOR {sector} // FALA",
-  "microBoss": "ZAGROŻENIE // SYGNAŁ",
-  "microImplants": "IMPLANTY // AKTYWNE",
-  "microOperator": "ISKRA // OPERATOR"
+  "bossShift": "Osłona fazowa: nietykalny",
+  "bossDown": "Zagrożenie zneutralizowane",
+  "healthCritical": "Zdrowie krytyczne",
+  "microOperator": "Operator"
 }

@@ -11,7 +11,7 @@
   max-width: min(24rem, calc(100vw - 2rem));
   padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-2);
   border: 1px solid var(--c-accent-line);
-  border-left: 3px solid var(--c-accent);
+  border-left: 0.28rem solid var(--c-accent);
   background: var(--c-panel-solid);
   clip-path: var(--cut-shape);
   color: var(--c-text);
@@ -44,13 +44,10 @@
 .achv-toast__kicker {
   color: var(--c-accent);
   font: 600 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .achv-toast__title {
   color: var(--c-text);
   font: 600 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: 0.04em;
 }
 @media (max-width: 760px) {
   /* Telefon: pod etykietą fali i licznikiem wrogów, nad banerami środka ekranu. */

@@ -406,6 +406,8 @@ export const tuning = {
       sizePx: { small: 160, medium: 200, large: 250 },
       lowWindowPx: 860,
       lowWindowScale: 0.88,
+      /** Powyżej tej wysokości okna tarcza rośnie razem z resztą HUD (rem). */
+      baseWindowPx: 1080,
       /** Promień widoku (m): zwykły pokój i duża arena (dłuższy bok rzutu od `largeM`). */
       radiusM: 20,
       largeRadiusM: 38,

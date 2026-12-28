@@ -85,6 +85,7 @@ import { getMaterial } from '../render/materials';
 import { worldEnvelope } from '../render/horizon';
 import { SceneAtmosphere } from '../render/sceneAtmosphere';
 import { batchStaticGeometry, freezeStatic } from '../render/staticBatch';
+import { poolStaticMeshes } from '../render/staticPool';
 import { createMetaBar } from '../ui/hub/metaBar';
 import { HubGuide } from '../ui/hubGuide';
 import { hubGuideTarget, type HubGuideTarget } from '../world/hubGuide';
@@ -718,6 +719,14 @@ export class HubScene implements Scene {
     ]);
     freezeStatic(staticWorld);
     if (this.roomView) freezeStatic(this.roomView.root);
+    poolStaticMeshes(
+      [
+        staticWorld,
+        ...(this.roomView?.groups ?? []),
+        ...(this.roomView?.borders ?? []),
+      ],
+      this.geometries,
+    );
     if (this.layout.id === hideoutAmbience.layoutId)
       this.ambience = new HideoutAmbience(this.root, ctx);
     const dressed = this.root.children.length;
@@ -2977,6 +2986,7 @@ export class HubScene implements Scene {
     this.markers?.update(
       frameDt ?? 1 / 60,
       this.ctx.camera?.position ?? this.player.getState().position,
+      this.guideTarget ?? null,
     );
     const camera = this.ctx.camera;
     this.ambience?.render(alpha);
