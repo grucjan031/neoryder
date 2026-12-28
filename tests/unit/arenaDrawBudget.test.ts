@@ -57,7 +57,10 @@ function collect(root: Object3D): Totals {
     const geometry = object.geometry;
     if (!geometry.boundingBox) geometry.computeBoundingBox();
     const triangles =
-      (geometry.index?.count ?? geometry.getAttribute('position').count) / 3;
+      Math.min(
+        geometry.drawRange.count,
+        geometry.index?.count ?? geometry.getAttribute('position').count,
+      ) / 3;
     const count = object instanceof InstancedMesh ? object.count : 1;
     if (object instanceof InstancedMesh) totals.instanced.add(object.name);
     if (object.name.startsWith('instances:'))

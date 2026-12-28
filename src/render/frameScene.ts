@@ -5,7 +5,14 @@ import {
   Matrix4,
   Skeleton,
 } from 'three';
-import type { Camera, Material, Object3D, Scene, SkinnedMesh } from 'three';
+import type {
+  BufferGeometry,
+  Camera,
+  Material,
+  Object3D,
+  Scene,
+  SkinnedMesh,
+} from 'three';
 import { GlowQuads } from './city/glowQuads';
 import { VIEWMODEL_LAYER, enableViewmodelLights } from './viewmodelLayer';
 import type { PassLists } from './viewmodelLayer';
@@ -23,6 +30,8 @@ type Kind = Object3D & {
   isInstancedMesh?: boolean;
   instanceColor?: unknown;
   morphTargetInfluences?: unknown[];
+  count?: number;
+  geometry?: BufferGeometry;
 };
 
 /**
@@ -81,6 +90,14 @@ export function drawKind(object: Object3D): number {
     (node.isSprite ? 64 : 0)
   );
 }
+
+/**
+ * Pusta pula efektów: nic nie narysuje, a w każdym przebiegu kosztuje ustawienie programu i ponowne
+ * wysłanie całych buforów. Bufory zmienione w tym czasie wyślą się, gdy pula znów coś pokaże.
+ */
+const nothingToDraw = (node: Kind): boolean =>
+  (node.isInstancedMesh === true && node.count === 0) ||
+  node.geometry?.drawRange?.count === 0;
 
 /**
  * Płaskie listy obiektów jednej klatki. Potok stylu rysuje scenę kilka razy, a `renderer.render`
@@ -152,6 +169,7 @@ export class FrameScene {
     const { children } = node;
     dry ||= node.userData.noMirror === true;
     if (node.isMesh || node.isSprite || node.isPoints || node.isLine) {
+      if (!children.length && nothingToDraw(node)) return;
       drawBothSidesAtOnce(node);
       if (node.isSkinnedMesh) {
         const { skeleton } = object as SkinnedMesh;

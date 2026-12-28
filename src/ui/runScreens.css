@@ -1,4 +1,4 @@
-﻿/* Ekrany runu (nagroda, sklep, odpoczynek, podsumowanie, ładowanie) i menu ulepszeń (Tab).
+/* Ekrany runu (nagroda, sklep, odpoczynek, podsumowanie, ładowanie) i menu ulepszeń (Tab).
    System U1/U2: tokeny --c-*, panel `ui-panel` ze ściętym rogiem, wymiary w rem, przewija się
    tylko treść panelu. Bursztyn = akcent UI; zieleń = zysk; czerwieni tu nie ma (porażka =
    ciepła biel + bursztyn). */
@@ -15,16 +15,11 @@
   padding: var(--sp-4);
   box-sizing: border-box;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 20% 0%, rgb(255 181 71 / 7%), transparent 55%),
-    rgb(5 7 11 / 90%);
+  background: var(--screen-bg);
   color: var(--c-text);
   font: 400 var(--fs-14) / 1.5 var(--font-body);
   font-variant-numeric: tabular-nums;
   color-scheme: dark;
-}
-:root:not([data-fx='lite']) .run-screen {
-  backdrop-filter: blur(0.35rem) saturate(0.8);
 }
 .run-screen--enter {
   animation: ui-enter var(--t-base) var(--ease);
@@ -47,7 +42,18 @@
 .run-screen[data-screen='reward'] .run-screen__panel,
 .run-screen[data-screen='shop'] .run-screen__panel,
 .run-screen[data-screen='rest'] .run-screen__panel {
-  width: min(72rem, 100%);
+  width: min(90rem, 100%);
+}
+/* Trzy karty na wybór: duże, czytelne z daleka. */
+:is(
+    .run-screen[data-screen='reward'],
+    .run-screen[data-screen='shop'],
+    .run-screen[data-screen='rest']
+  )
+  .run-screen__panel {
+  --fs-12: 0.9375rem;
+  --fs-14: 1.0625rem;
+  --card-min-h: 19rem;
 }
 .run-screen[data-screen='summary'] .run-screen__panel {
   width: min(62rem, 100%);
@@ -74,7 +80,7 @@
   gap: var(--sp-3) var(--sp-5);
   margin: 0 0 var(--sp-4);
   padding-bottom: var(--sp-3);
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: var(--outline);
 }
 .run-screen__head .ui-title {
   font-size: var(--fs-26);
@@ -86,10 +92,8 @@
   display: flex;
   gap: var(--sp-5);
   margin: 0;
-  color: var(--c-text-faint);
-  font: 500 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--c-text-muted);
+  font: 600 var(--fs-14) / 1.2 var(--font-display);
 }
 .run-screen__vital {
   display: flex;
@@ -102,7 +106,6 @@
 }
 .run-screen__vital b {
   font: 700 var(--fs-26) / 1 var(--font-display);
-  letter-spacing: 0.04em;
   color: var(--c-player);
 }
 .run-screen__vital[data-kind='credits'] b {
@@ -137,13 +140,12 @@
   min-width: 1.5rem;
   height: 1.5rem;
   transform: translateY(-50%);
-  border: 1px solid var(--c-line-strong);
+  border: var(--outline);
   border-bottom-width: 2px;
   border-radius: 0.2em;
   background: var(--c-panel-raise);
   color: var(--c-text-muted);
   font: 600 var(--fs-12) / 1 var(--font-display);
-  letter-spacing: 0;
 }
 .run-screen button[data-key]:not(:disabled):is(:hover, :focus-visible)::after {
   background: var(--c-accent);
@@ -169,12 +171,14 @@
   flex-direction: column;
   align-items: stretch;
   gap: var(--sp-2);
-  min-height: 12rem;
+  min-height: var(--card-min-h, 12rem);
   margin: 0;
   padding: var(--sp-4);
-  border: 1px solid var(--c-line);
+  border: var(--outline);
   background:
-    linear-gradient(var(--rarity), var(--rarity)) top / 100% 3px no-repeat,
+    linear-gradient(var(--rarity), var(--rarity)) top / 100% 0.4rem no-repeat,
+    var(--corners, none),
+    var(--tone),
     var(--c-panel-raise);
   clip-path: var(--cut-shape);
   color: var(--c-text);
@@ -183,7 +187,9 @@
 }
 .run-screen .run-screen__card:is(:hover, :focus-visible):not(:disabled) {
   background:
-    linear-gradient(var(--rarity), var(--rarity)) top / 100% 3px no-repeat,
+    linear-gradient(var(--rarity), var(--rarity)) top / 100% 0.4rem no-repeat,
+    var(--corners, none),
+    var(--tone),
     var(--c-panel-hover);
 }
 .run-screen--enter .run-screen__card {
@@ -210,8 +216,6 @@
   align-self: flex-start;
   color: var(--rarity, var(--c-rarity-common));
   font: 600 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 /* Kształt znacznika rzadkości: informacja nie tylko kolorem. */
 .run-screen__rarity::before,
@@ -253,16 +257,13 @@
   display: block;
   padding-right: var(--sp-6);
   color: var(--c-text);
-  font: 700 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 700 var(--fs-20) / 1.15 var(--font-display);
 }
 .run-screen__upgrade {
   display: block;
   margin-bottom: 0.15rem;
   color: var(--c-success);
   font: 600 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.18em;
 }
 .run-screen__detail {
   display: block;
@@ -284,15 +285,13 @@
   align-items: baseline;
   gap: var(--sp-1);
   padding: 0.05rem var(--sp-2);
-  border: 1px solid var(--c-line-strong);
+  border: var(--outline);
   color: var(--c-text-faint);
   font: 500 var(--fs-12) / 1.5 var(--font-body);
 }
 .run-screen__tag b {
   color: var(--c-text);
   font: 600 var(--fs-12) / 1.5 var(--font-display);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 .run-screen__tag[data-path='melee'] {
   border-color: var(--path-melee);
@@ -315,7 +314,6 @@
 .run-screen__detail--synergy {
   padding: var(--sp-1) var(--sp-2);
   color: var(--c-text);
-  border-left: 2px solid var(--c-violet);
   background: rgb(173 146 255 / 10%);
 }
 .run-screen__detail--next {
@@ -345,7 +343,6 @@
     var(--c-accent-dim);
   color: var(--c-accent-strong);
   font: 700 var(--fs-16) / 1.4 var(--font-display);
-  letter-spacing: 0.08em;
 }
 .run-screen button.run-screen__card:disabled {
   filter: saturate(0.6);
@@ -355,7 +352,6 @@
   content: attr(data-disabled-hint) / '';
   color: var(--c-text-muted);
   font-weight: 500;
-  letter-spacing: 0.04em;
 }
 
 /* Wiersz akcji pod kartami. */
@@ -387,7 +383,7 @@
 /* Podpowiedź klawiszy pod kartami (pasek akcji, tylko do odczytu). */
 .run-screen__bar-hint {
   margin-top: var(--sp-4);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .run-screen__bar-hint .ui-actionbar {
   width: 100%;
@@ -427,7 +423,6 @@
   color: var(--c-accent);
   border: 1px solid var(--c-accent-line);
   font: 700 var(--fs-12) / 1 var(--font-display);
-  letter-spacing: 0.1em;
 }
 .endless-board-scroll {
   min-height: 0;
@@ -448,7 +443,7 @@
 }
 .endless-board :is(th, td) {
   padding: var(--sp-2) var(--sp-3);
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: var(--outline);
 }
 .endless-board th {
   position: sticky;
@@ -503,8 +498,6 @@
   margin: 0;
   color: var(--c-success);
   font: 700 var(--fs-48) / 1 var(--font-display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 .run-screen p.run-screen__outcome::before {
   content: '◆';
@@ -542,15 +535,12 @@
   flex-direction: column;
   gap: var(--sp-1);
   padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line);
-  border-top: 2px solid var(--c-accent-line);
-  background: var(--c-panel-raise);
+  border: var(--outline);
+  background: var(--tone), var(--c-panel-raise);
 }
 .run-screen__stat small {
   color: var(--c-text-faint);
   font: 500 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .run-screen__stat b {
   color: var(--c-text);
@@ -563,10 +553,8 @@
 }
 .run-screen p.run-screen__section {
   margin: var(--sp-2) 0 0;
-  color: var(--c-accent);
-  font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  color: var(--c-warm);
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
 .run-screen__damage-grid {
   display: grid;
@@ -589,8 +577,11 @@
   --path: var(--path-gun);
 }
 .run-screen__track {
-  height: 0.375rem;
-  background: var(--c-line);
+  height: 0.8rem;
+  overflow: hidden;
+  border: var(--outline);
+  background: #2b3448;
+  transform: skewX(-16deg);
 }
 .run-screen__bar {
   height: 100%;
@@ -603,16 +594,13 @@
 .run-screen__rewards,
 .run-screen__reward-error {
   padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--c-accent-line);
-  border-left: 3px solid var(--c-accent);
-  background: var(--c-accent-dim);
+  border: var(--outline);
+  background: var(--tone), #38301f;
 }
 .run-screen__rewards h2 {
   margin: 0 0 var(--sp-2);
-  color: var(--c-accent);
-  font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  color: var(--c-warm);
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
 .run-screen__rewards p {
   margin: var(--sp-1) 0;
@@ -630,8 +618,6 @@
 .run-screen p.run-screen__reward-pending {
   margin: 0;
   color: var(--c-accent);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 .run-screen__levelup {
   color: var(--c-accent-strong);
@@ -639,8 +625,6 @@
 }
 .run-screen p.run-screen__loading {
   color: var(--c-accent);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   animation: run-blink 1s steps(2, start) infinite;
 }
 .run-screen .run-screen__patch {
@@ -757,8 +741,6 @@
   background: rgb(2 4 9 / 72%);
   color: var(--c-text);
   font: 500 var(--fs-14) / 1.3 var(--font-display);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 .run-screen--splash .run-screen__panel {
   width: min(32.5rem, 100%);
@@ -808,10 +790,8 @@
   align-items: baseline;
   gap: var(--sp-3);
   margin: 0 0 var(--sp-2);
-  color: var(--c-text-faint);
-  font: 500 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--c-text-muted);
+  font: 600 var(--fs-14) / 1.2 var(--font-display);
 }
 .run-inventory__credits b {
   color: var(--c-accent);
@@ -842,10 +822,8 @@
 }
 .run-inventory__section h2 {
   margin: 0 0 var(--sp-2);
-  color: var(--c-accent);
-  font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  color: var(--c-warm);
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
 .run-inventory__list {
   display: grid;
@@ -857,9 +835,10 @@
 .run-inventory__item {
   --rarity: var(--c-line-strong);
   padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line);
-  border-left: 3px solid var(--rarity);
-  background: var(--c-panel-raise);
+  border: var(--outline);
+  background:
+    linear-gradient(var(--rarity), var(--rarity)) top / 100% 0.3rem no-repeat,
+    var(--c-panel-raise);
   overflow-wrap: anywhere;
 }
 .run-inventory__item[data-rarity='common'] {
@@ -882,8 +861,6 @@
   gap: var(--sp-1) var(--sp-3);
   color: var(--c-text);
   font: 700 var(--fs-14) / 1.3 var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .run-inventory__rarity {
   display: inline-flex;
@@ -891,7 +868,6 @@
   gap: var(--sp-2);
   color: var(--rarity);
   font: 600 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
 }
 .run-inventory__item[data-gear-rarity='1'] {
   --rarity: var(--c-rarity-common);
@@ -947,7 +923,7 @@
   justify-content: space-between;
   gap: var(--sp-2) var(--sp-4);
   padding: var(--sp-2) var(--sp-6);
-  border-top: 1px solid var(--c-line);
+  border-top: var(--outline);
 }
 .run-inventory__hint {
   margin: 0;

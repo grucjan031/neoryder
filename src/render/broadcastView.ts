@@ -6,12 +6,12 @@ import {
   type Texture,
 } from 'three';
 import type { RoomDefinition } from '../world/roomSchema';
-import { CityTextures, disposeCityGroup } from './city/resources';
+import { CityTextures, disposeCityGroup, loadBitmap } from './city/resources';
 
 /** Jedna szyna wideo zasila wszystkie ściany LED w studio. */
 export class BroadcastView {
   readonly root = new Group();
-  private readonly textures = new CityTextures();
+  private readonly textures = new CityTextures(loadBitmap);
   private readonly material = new MeshBasicMaterial({ toneMapped: false });
   private readonly feeds = new Map<string, Texture>();
   private active: string;

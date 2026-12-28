@@ -10,7 +10,6 @@
   margin: 0;
   color: var(--c-success);
   font: 700 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: 0.06em;
 }
 .trophy-panel__intro {
   margin: 0;
@@ -18,12 +17,8 @@
 }
 .trophy-group__title {
   margin: var(--sp-2) 0;
-  padding-bottom: var(--sp-1);
-  border-bottom: 1px solid var(--c-line);
-  color: var(--c-text-faint);
-  font: 600 var(--fs-12) / 1.2 var(--font-display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  color: var(--c-warm);
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
 .trophy-grid {
   display: grid;
@@ -36,12 +31,11 @@
 .trophy-card {
   --trophy-color: #ffae1a;
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-columns: 3.4rem minmax(0, 1fr);
   gap: var(--sp-3);
   padding: var(--sp-3);
-  border: 1px solid var(--c-line);
-  border-left: 3px solid var(--trophy-color);
-  background: var(--c-panel-raise);
+  border: var(--outline);
+  background: var(--tone), var(--c-panel-raise);
 }
 .trophy-card[data-category='side'] {
   --trophy-color: #fff1d6;
@@ -57,7 +51,7 @@
 }
 .trophy-card[data-state='locked'] {
   --trophy-color: #4a5160;
-  opacity: 0.75;
+  background: rgb(4 6 10 / 45%);
 }
 .trophy-card:focus-visible {
   outline: 2px solid var(--c-accent);
@@ -66,35 +60,32 @@
 .trophy-card__icon {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--trophy-color);
-  color: var(--trophy-color);
+  width: 3.4rem;
+  height: 3.4rem;
+  background: var(--trophy-color);
+  outline: 0.14rem solid var(--ink);
+  color: var(--ink);
 }
 .trophy-icon {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 2.1rem;
+  height: 2.1rem;
 }
 .trophy-card__title {
   margin: 0;
   color: var(--c-text);
-  font: 600 var(--fs-14) / 1.3 var(--font-display);
-  letter-spacing: 0.05em;
+  font: 700 var(--fs-16) / 1.25 var(--font-display);
 }
 .trophy-card[data-state='locked'] .trophy-card__title {
   color: var(--c-text-faint);
-  letter-spacing: 0.3em;
 }
 .trophy-card__medal,
 .trophy-card__text {
   margin: 0.2rem 0 0;
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
   line-height: 1.4;
 }
 .trophy-card__medal {
   color: var(--trophy-color);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 .trophy-card__text {
   color: var(--c-text-muted);

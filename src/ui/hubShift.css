@@ -19,7 +19,6 @@
   display: block;
   font-size: 46px;
   font-weight: 700;
-  letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -27,7 +26,6 @@
   display: block;
   margin-top: 4px;
   font-size: 17px;
-  letter-spacing: 0.04em;
   opacity: 0.86;
 }
 
@@ -41,7 +39,6 @@
   background: #05070d;
   color: #fff1d6;
   font-size: 20px;
-  letter-spacing: 0.04em;
   opacity: 0;
 }
 

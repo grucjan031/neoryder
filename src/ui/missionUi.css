@@ -31,14 +31,11 @@
   border: 1px solid currentColor;
   color: var(--mission-speaker);
   font: 700 var(--fs-16) / 1 var(--font-display);
-  letter-spacing: 0.04em;
 }
 .mission-dialogue strong {
   grid-column: 2;
   color: var(--mission-speaker);
   font: 700 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: var(--track-display);
-  text-transform: uppercase;
 }
 .mission-dialogue__text {
   grid-column: 2;
@@ -61,8 +58,6 @@
   margin: 0 0 var(--sp-3);
   color: var(--c-accent);
   font: 600 var(--fs-16) / 1.2 var(--font-display);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 .mission-dialogue-player[data-mission-interlude] h3 {
   color: #c0a4ff;
@@ -70,10 +65,9 @@
 /* Ramka rozmowy: panel z paskiem w kolorze mówiącego */
 .mission-dialogue-player .mission-dialogue {
   padding: var(--sp-4) var(--sp-5);
-  border: 1px solid var(--c-line-strong);
-  border-left: 3px solid var(--mission-speaker);
-  background: var(--c-panel);
-  clip-path: var(--cut-shape);
+  border: var(--outline);
+  border-left: 0.28rem solid var(--mission-speaker);
+  background: var(--tone), var(--c-panel-raise);
 }
 .mission-dialogue-player .mission-dialogue__text {
   min-height: 4.5em;
@@ -107,8 +101,7 @@
   z-index: var(--z-hud-panel);
   pointer-events: none;
   color: var(--c-warm);
-  font: 600 16px/1.4 var(--font-hud);
-  letter-spacing: 0.06em;
+  font: 600 1rem/1.4 var(--font-hud);
   text-shadow: 0 1px 3px #000;
 }
 .mission-goals {
@@ -116,23 +109,22 @@
   top: var(--hud-top);
   left: var(--hud-left);
   box-sizing: border-box;
-  width: min(300px, 70vw);
+  width: min(18.75rem, 70vw);
   background: var(--hud-surface);
   box-shadow: var(--hud-shadow);
-  padding: 12px 16px;
-  border-left: 2px solid var(--c-accent);
+  padding: 0.75rem 1rem;
+  border-left: 0.28rem solid var(--c-accent);
 }
 .mission-goals > strong {
   color: var(--c-accent);
-  text-transform: uppercase;
 }
 .mission-goals > div {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 .mission-core {
   display: grid;
-  gap: 5px;
-  padding: 6px 0 2px;
+  gap: 0.312rem;
+  padding: 0.375rem 0 2px;
   border-top: 1px solid var(--c-enemy);
   color: var(--c-warm);
   font: 600 var(--fs-14) / 1.35 var(--font-hud);
@@ -146,7 +138,7 @@
 }
 .mission-goals [data-chase-clock] {
   display: block;
-  margin-top: 10px;
+  margin-top: 0.625rem;
   color: var(--c-accent);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -162,8 +154,6 @@
 .mission-race__label {
   color: var(--c-accent);
   font: 700 var(--fs-12) / 1.3 var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 .mission-race__time {
   color: var(--c-warm);
@@ -184,15 +174,15 @@
 .mission-goals progress {
   display: block;
   width: 100%;
-  height: 5px;
+  height: 0.312rem;
   accent-color: var(--c-accent);
 }
 .mission-hud:has(> .proto-hud) {
   inset: 90px auto auto 28px;
-  width: min(334px, calc(100vw - 56px));
+  width: min(20.875rem, calc(100vw - 56px));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
   color: var(--c-warm);
   font-family: var(--font-hud);
 }
@@ -201,9 +191,9 @@
   position: static;
   box-sizing: border-box;
   width: 100%;
-  padding: 12px 16px;
+  padding: 0.75rem 1rem;
   border: 0;
-  border-left: 2px solid var(--c-accent);
+  border-left: 0.28rem solid var(--c-accent);
   background: var(--hud-surface);
   color: inherit;
   font: inherit;
@@ -215,11 +205,11 @@
   .mission-hud:has(> .proto-hud) {
     inset: 88px auto auto 16px;
     width: calc(100vw - 32px);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .mission-hud > .proto-hud,
   .mission-hud:has(> .proto-hud) > .mission-goals {
-    padding: 4px 8px;
+    padding: 0.25rem 0.5rem;
   }
 }
 .mission-radio--run {
@@ -228,14 +218,13 @@
   right: 28px;
   z-index: var(--z-hud-top);
   box-sizing: border-box;
-  width: min(360px, 45vw);
+  width: min(22.5rem, 45vw);
   background: var(--hud-surface);
   box-shadow: var(--hud-shadow);
-  padding: 8px 12px;
-  border-right: 2px solid var(--c-accent);
+  padding: 0.5rem 0.75rem;
+  border-right: 0.28rem solid var(--c-accent);
   pointer-events: none;
-  font: 600 16px/1.5 var(--font-hud);
-  letter-spacing: 0.04em;
+  font: 600 1rem/1.5 var(--font-hud);
   text-shadow: 0 1px 3px #000;
 }
 /* Kwestie fabularne są spokojniejsze od ostrzeżeń: ciepła biel zamiast bursztynu. */
@@ -271,8 +260,6 @@
   background: var(--c-panel-raise);
   color: var(--c-text);
   font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .mission-debrief button:is(:hover, :focus-visible),
@@ -290,8 +277,8 @@
     top: 88px;
     left: 16px;
     width: calc(100vw - 32px);
-    padding: 1px 8px;
-    font-size: 14px;
+    padding: 1px 0.5rem;
+    font-size: 0.875rem;
   }
   .mission-goals > strong,
   .mission-goals > div:not([data-current='true']) {
@@ -308,13 +295,13 @@
     white-space: nowrap;
   }
   .mission-goals progress {
-    height: 3px;
+    height: 0.188rem;
   }
   .mission-radio--run {
     top: clamp(144px, 24vh, 192px);
     right: 16px;
-    width: min(296px, calc(100vw - 32px));
-    font-size: 14px;
+    width: min(18.5rem, calc(100vw - 32px));
+    font-size: 0.875rem;
   }
 }
 
@@ -330,19 +317,18 @@
   color: var(--c-warm);
   background: var(--hud-surface);
   box-shadow: var(--hud-shadow);
-  border-top: 2px solid var(--c-accent);
-  padding: 8px 16px;
+  border-top: 0.28rem solid var(--c-accent);
+  padding: 0.5rem 1rem;
   text-align: center;
-  font: 600 16px/1.4 var(--font-hud);
-  letter-spacing: 0.06em;
+  font: 600 1rem/1.4 var(--font-hud);
   text-shadow: 0 1px 3px #000;
   pointer-events: none;
 }
 .mission-direction > span:first-child {
   display: inline-block;
   color: var(--c-accent);
-  margin-right: 12px;
-  font-size: 24px;
+  margin-right: 0.75rem;
+  font-size: 1.5rem;
 }
 .mission-direction p:empty,
 .mission-direction > [hidden] {
@@ -361,10 +347,10 @@
 @media (max-width: 600px) {
   .mission-direction {
     top: 24px;
-    font-size: 14px;
-    padding: 4px 8px;
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
   }
   .mission-direction > span:first-child {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 }

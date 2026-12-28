@@ -67,7 +67,12 @@ export function radialStick(
   return { x: (x / length) * strength, y: (y / length) * strength };
 }
 
+/** Co tyle odczytów szukamy pada, gdy żadnego nie ma: `getGamepads()` potrafi zająć 2–3 ms klatki. */
+const ABSENT_POLL_INTERVAL = 15;
+
 export class GamepadInput {
+  /** Tyle odczytów pominąć: ostatni nie znalazł żadnego urządzenia. */
+  private skip = 0;
   frame: PadFrame | null = null;
   private readonly previous = new Map<number, PadFrame>();
   private readonly pending = new Map<
@@ -79,7 +84,16 @@ export class GamepadInput {
 
   constructor(private readonly navigator: Pick<Navigator, 'getGamepads'>) {}
 
+  /** Przeglądarka zgłosiła pad: następny odczyt już go sprawdzi. */
+  wake(): void {
+    this.skip = 0;
+  }
+
   poll(t: GamepadTuning, settings: GamepadSettings): PadFrame | null {
+    if (this.skip > 0) {
+      this.skip--;
+      return this.frame;
+    }
     let first: PadFrame | null = null;
     let current: PadFrame | null = null;
     let used: PadFrame | null = null;
@@ -90,7 +104,9 @@ export class GamepadInput {
     } catch {
       pads = [];
     }
+    let present = false;
     for (const pad of pads) {
+      present ||= pad !== null;
       if (!pad?.connected || pad.mapping !== 'standard') continue;
       const prior = this.previous.get(pad.index);
       const old = prior?.pad.id === pad.id ? prior : undefined;
@@ -140,6 +156,7 @@ export class GamepadInput {
     for (const index of this.previous.keys())
       if (!seen.has(index)) this.previous.delete(index);
     this.frame = used ?? current ?? first;
+    if (!present) this.skip = ABSENT_POLL_INTERVAL - 1;
     return this.frame;
   }
 

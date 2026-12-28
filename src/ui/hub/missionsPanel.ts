@@ -30,6 +30,7 @@ import { bindUiFeedback } from '../components/feedback';
 import type { HubPanel, HubPanelFactory } from './hubPanel';
 import { createSquadPicker } from '../squadPicker';
 import { squadParam } from '../../allies/roster';
+import { missionArt, missionArtImage } from '../missionArt';
 import { missionIcon } from './missionIcons';
 import type { MissionIconKind } from './missionIcons';
 import './missionsPanel.css';
@@ -141,7 +142,13 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     'missions-panel__sector-text',
     text.sector.description,
   );
-  sector.append(sectorName, sectorDescription, firstClear);
+  const sectorArt = missionArtImage('regular', 'missions-panel__art');
+  sectorArt.loading = 'eager';
+  const showArt = (id: string): void => {
+    const url = missionArt(id);
+    if (url && sectorArt.getAttribute('src') !== url) sectorArt.src = url;
+  };
+  sector.append(sectorArt, sectorName, sectorDescription, firstClear);
   const districtText = textData.missions.district;
   const districtLabel = el('section', 'missions-panel__seed');
   const districtGrid = el('div', 'missions-panel__districts');
@@ -174,6 +181,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     squadPicker.root.hidden = !!mission?.level;
     districtLabel.hidden = !!mission;
     const onBulwar = selectedDistrict === 'bulwar';
+    showArt(mission?.id ?? (onBulwar ? 'bulwar' : 'regular'));
     sectorName.textContent =
       mission?.title ?? (onBulwar ? districtText.title : text.sector.name);
     sectorDescription.textContent =
@@ -230,6 +238,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     type: string,
     onClick: () => void,
     reward?: string,
+    art = key,
   ): CardParts => {
     const button = el('button', 'mission-card ui-interactive');
     button.type = 'button';
@@ -243,7 +252,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     meta.append(uiBadge(type, 'neutral'), threat);
     if (reward) meta.append(el('span', 'mission-card__reward', reward));
     body.append(el('span', 'mission-card__title', title), state, meta);
-    button.append(iconBox, body);
+    button.append(missionArtImage(art, 'mission-card__art'), iconBox, body);
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-disabled') === 'true') {
         playUiSound('error');
@@ -318,7 +327,12 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           ]);
           const briefingHeading = el('h3', 'ui-heading', title);
           briefingHeading.hidden = !dialogue.root.hidden;
-          briefing.replaceChildren(briefingHeading, dialogue.root, back);
+          briefing.replaceChildren(
+            missionArtImage(mission.id, 'missions-panel__briefing-art'),
+            briefingHeading,
+            dialogue.root,
+            back,
+          );
           briefing.hidden = false;
           choices.hidden = true;
           heading.hidden = true;
@@ -458,6 +472,8 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ctx.navigate(
           `?scene=mission&mission=${encodeURIComponent(saved.missionId)}&continue=1`,
         ),
+      undefined,
+      saved.missionId,
     );
     resume.button.dataset.action = 'continue-mission';
     resume.state.textContent = missionText.available;
@@ -499,6 +515,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       disposeDialogue();
       briefing.hidden = true;
       selectedMode = mode.id;
+      showArt(mode.id);
       districtLabel.hidden = true;
       selectedMission = undefined;
       sectorName.textContent = mode.title;
@@ -518,6 +535,8 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       'assault',
       text.types.mode,
       () => {},
+      undefined,
+      'soon',
     );
     parts.button.setAttribute('aria-disabled', 'true');
     parts.state.textContent = missionText.soon;

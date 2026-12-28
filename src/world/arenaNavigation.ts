@@ -9,6 +9,43 @@ import { EnemyBatch, type MovingAgent } from './enemyBatch';
 /** Liczba buforowanych pól celu; cel ruchomy (gracz, lider) nie rozdyma pamięci. */
 const FIELD_LIMIT = 32;
 
+type Block = RoomDefinition['blocks'][number];
+
+/** Kubełki indeksu bloków (m); siatka nie zależy od tej wartości. */
+const INDEX_CELL_M = 2;
+
+/**
+ * Bloki, które mogą rozstrzygnąć `freeModePosition` na wysokości `y`, wg miejsca. Pełna lista dla
+ * każdej komórki kosztowała 0,1 s na misji i kilka sekund na arenie; wynik jest ten sam.
+ */
+function blocksNear(
+  blocks: readonly Block[],
+  y: number,
+  margin: number,
+): (x: number, z: number) => Block[] {
+  const index = new Map<string, Block[]>();
+  const at = (value: number) => Math.floor(value / INDEX_CELL_M);
+  for (const block of blocks) {
+    const { position, size } = block;
+    // Zapas większy niż tolerancja wysokości podłogi w `freeModePosition`.
+    if (
+      position.y + size.y / 2 < y - FLOOR_EPSILON_M * 2 ||
+      position.y - size.y / 2 > y + FLOOR_EPSILON_M * 2
+    )
+      continue;
+    const reachX = size.x / 2 + margin + FLOOR_EPSILON_M;
+    const reachZ = size.z / 2 + margin + FLOOR_EPSILON_M;
+    for (let x = at(position.x - reachX); x <= at(position.x + reachX); x++)
+      for (let z = at(position.z - reachZ); z <= at(position.z + reachZ); z++) {
+        const key = `${x},${z}`;
+        const bucket = index.get(key);
+        if (bucket) bucket.push(block);
+        else index.set(key, [block]);
+      }
+  }
+  return (x, z) => index.get(`${at(x)},${at(z)}`) ?? [];
+}
+
 /** Pola odległości po gruncie; bez fizyki, renderu i losowości. */
 export class ArenaNavigation {
   private readonly cells = new Map<string, Vec3>();
@@ -39,6 +76,11 @@ export class ArenaNavigation {
           FLOOR_EPSILON_M,
     );
     const rotated = room.blocks.filter((b) => b.rotation);
+    const near = blocksNear(
+      room.blocks,
+      room.playerSpawn.y,
+      config.navigationClearanceM,
+    );
     for (const floor of floors) {
       for (
         let x = Math.floor((floor.position.x - floor.size.x / 2) / this.cell);
@@ -55,7 +97,14 @@ export class ArenaNavigation {
             y: room.playerSpawn.y,
             z: (z + 0.5) * this.cell,
           };
-          if (!freeModePosition(room, p, config.navigationClearanceM)) continue;
+          if (
+            !freeModePosition(
+              { blocks: near(p.x, p.z) },
+              p,
+              config.navigationClearanceM,
+            )
+          )
+            continue;
           // Rampy są trasami gracza; naziemne AI omija ich konserwatywną obwiednię.
           if (
             rotated.some(

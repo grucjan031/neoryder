@@ -22,7 +22,6 @@ import {
   ShaderMaterial,
   SphereGeometry,
   SRGBColorSpace,
-  TextureLoader,
   TorusGeometry,
   Vector3,
 } from 'three';
@@ -32,6 +31,7 @@ import type { EntityId, EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import { EnemyFlinch } from '../enemies/enemyFlinch';
 import type { Enemy, EnemySnapshot } from '../enemies/types';
+import { bitmapTexture } from './bitmapTexture';
 import { BossMarks, BossParticles, fxMesh, MARK_Y } from './bossMarks';
 import { fireGlsl } from './fireGlsl';
 import { infernexPose, type InfernexPose } from './infernexPose';
@@ -192,7 +192,7 @@ export class InfernexView {
       new MeshBasicMaterial({ color: t.veinColor, toneMapped: false }),
     );
     if (typeof window !== 'undefined')
-      new TextureLoader().load('/assets/textures/sim/inf_shell.webp', (map) => {
+      void bitmapTexture('/assets/textures/sim/inf_shell.webp').then((map) => {
         map.colorSpace = SRGBColorSpace;
         map.wrapS = map.wrapT = RepeatWrapping;
         this.textures.push(map);

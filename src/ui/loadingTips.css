@@ -7,8 +7,8 @@
   box-sizing: border-box;
   width: min(35rem, calc(100% - 2rem));
   padding: var(--sp-4) var(--sp-5);
-  border: 1px solid var(--c-line);
-  border-left: 3px solid var(--c-accent);
+  border: var(--outline);
+  border-left: 0.28rem solid var(--c-accent);
   background: rgb(5 7 11 / 86%);
   color: var(--c-text);
   font-family: var(--font-body);
@@ -22,19 +22,14 @@
   background: none;
   color: var(--c-text-muted);
   font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
 }
 .loading-tip {
   margin-top: var(--sp-3);
   font: 400 var(--fs-16) / 1.5 var(--font-body);
-  letter-spacing: 0;
-  text-transform: none;
 }
 .loading-tip strong {
   color: var(--c-accent);
   font: 600 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .loading-tip p {
   margin: var(--sp-1) 0 0;

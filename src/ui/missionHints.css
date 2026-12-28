@@ -5,7 +5,7 @@
   width: max-content;
   max-width: min(520px, calc(100vw - 32px));
   box-sizing: border-box;
-  padding: 6px 12px;
+  padding: 0.375rem 0.75rem;
   background: var(--hud-surface);
   visibility: hidden;
   opacity: 0;
