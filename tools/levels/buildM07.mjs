@@ -3,6 +3,7 @@
 // hala i magazyn przychodni → serwerownia → nocny targ i winda towarowa.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 import { bare, flush, module, roomKit } from './_rooms.mjs';
 
 const r = (n) => Math.round(n * 1000) / 1000;
@@ -1675,6 +1676,73 @@ for (const [id, x, after, width = 28] of [
   });
 
 groundDecals(level);
+{
+  const F = finisher(level);
+  F.avoid(189.77, 9.63);
+  const STREET = [
+    'city_vending',
+    'city_dumpster',
+    'city_crates',
+    'city_trash_bags',
+    'met_bench_station',
+    'city_generator',
+  ];
+  const CLINIC = [
+    'lab_cryo_server_rack',
+    'met_bench_station',
+    'run8_wall_console',
+  ];
+  const SERVER = [
+    'lab_cryo_server_rack',
+    'trm_control_cabinet',
+    'met_switchgear',
+    'lab_cryo_server_rack',
+    'met_vent_unit',
+  ];
+  F.hug(3, 65, STREET);
+  F.hug(
+    67,
+    117,
+    ['met_switchgear', 'city_dumpster', 'city_ac_unit', 'city_trash_bags'],
+    { lane: 2.8, space: 2.4 },
+  );
+  F.hug(119, 205, CLINIC, { space: 2.2 });
+  F.hug(207, 247, SERVER);
+  F.hug(249, 331, STREET);
+  const MARKET = [
+    [
+      ['met_booth_table', 0, 0, 0.2],
+      ['met_crate_seat', 1.6, 0.5, 0.7],
+    ],
+    [
+      ['met_market_crates', 0, 0, 0.3],
+      ['city_crates', 1.9, 0.2, -0.2],
+    ],
+    [['city_kiosk', 0, 0, 0.4]],
+    [
+      ['city_generator', 0, 0, 0],
+      ['trm_pallet_wrapped', 2.2, 0.4, 0.2],
+    ],
+  ];
+  F.scatter(250, 330, -15, 15, MARKET, { step: 9, lane: 2.2 });
+  F.scatter(
+    208,
+    246,
+    -9,
+    9,
+    [
+      [
+        ['lab_cryo_server_rack', 0, 0, 0],
+        ['lab_cryo_server_rack', 1.3, 0, 0],
+      ],
+      [['trm_tool_cart', 0, 0, 0.6]],
+    ],
+    { step: 7, lane: 1.8 },
+  );
+  F.brighten(3, 331, [-7, 7], { step: 14, near: 9 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   `src/data/levels/${ID}.json`,
   JSON.stringify(level, null, 2) + '\n',

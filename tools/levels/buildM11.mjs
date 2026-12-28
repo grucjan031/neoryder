@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 const id = 'm11-nadajnik';
 const bounds = JSON.parse(
   readFileSync('src/data/render/mapModelBounds.json', 'utf8'),
@@ -733,6 +734,100 @@ for (const [key, x, p] of [
       : {}),
     ...(x === 174 ? { after: { kind: 'objective', id: 'transmisja' } } : {}),
   });
+}
+{
+  const F = finisher(level);
+  // Attyki z gładkiej blachy ciągnęły się po 50 m; tynk i płyty dzielą je na dzielnice dachu.
+  F.repaint(0, 60, { metal: 'run1_wall_sheet' }, (b) => b.size.y === 2.8);
+  F.repaint(60, 146, { metal: 'concrete_raw_cast' }, (b) => b.size.y === 2.8);
+  F.repaint(146, 205, { metal: 'run31_concrete' }, (b) => b.size.y === 2.8);
+  const side = (s, face) => ({ axis: 'x', face: s * face, into: -s });
+  const ROOF = [
+    'city_roof_hvac_unit',
+    'met_switchgear',
+    'city_generator',
+    'roof_chimney_stack',
+    'city_crates',
+    'trm_control_cabinet',
+  ];
+  const LINK = [
+    'city_vending',
+    'met_bench_station',
+    'city_dumpster',
+    'met_switchgear',
+    'city_trash_bags',
+  ];
+  const SHOP = [
+    'city_vending',
+    'met_kiosk_shutter',
+    'met_booth_table',
+    'city_stall',
+    'city_trash_bags',
+    'met_stall_parts',
+  ];
+  for (const [x, z] of [
+    [27, -4.6],
+    [39, 4.6],
+    [52, -4.6],
+    [66, 8.5],
+    [80, -8.8],
+    [90, 8.5],
+    [99, -9],
+    [107, 20],
+    [115, -13],
+    [128, -19],
+    [131, 11],
+    [141, 13],
+    [141, -9],
+    [180, 8],
+    [184, -10],
+    [196, 9],
+  ])
+    F.post(x, z, {
+      yaw: z < 0 ? 0 : Math.PI,
+      color: x > 170 ? '#ffd3a0' : '#ffe6c4',
+    });
+  for (const s of [-1, 1]) {
+    const flip = (l) => (s < 0 ? l : [...l].reverse());
+    F.row(side(s, 5.7), 21, 59, flip(LINK), { aisle: 2.2, space: 2.4 });
+    F.row(side(s, 10.7), 61, 94, flip(ROOF), { aisle: 2.2, space: 2 });
+    F.row(side(s, 24.7), 97, 143, flip(ROOF), { aisle: 2.4, space: 3 });
+    F.row(side(s, 13.7), 176, 203, flip(SHOP), { aisle: 2.2, space: 1.6 });
+    F.row(
+      { axis: 'z', face: 95.4, into: 1 },
+      s < 0 ? -20 : 12,
+      s < 0 ? -12 : 20,
+      ROOF,
+      { aisle: 2.2, space: 2 },
+    );
+    F.row(
+      { axis: 'z', face: 144.6, into: -1 },
+      s < 0 ? -20 : 8,
+      s < 0 ? -8 : 20,
+      ROOF,
+      { aisle: 2.2, space: 2 },
+    );
+  }
+  for (const [m, x, z, yaw, scale] of [
+    ['roof_skylight', 104, -15, 0],
+    ['roof_skylight', 134, -14, 0],
+    ['roof_skylight', 108, 14, 0],
+    ['city_satellite_cluster', 111, -18.5, 0.6],
+    ['city_satellite_cluster', 135, 17, -0.8],
+    ['city_roof_water_tank', 101, 18.5, 0],
+    ['city_smog_scrubber', 138, -20, 0],
+    ['met_crate_seat', 126, 14.5, 0.4],
+    ['met_fire_barrel', 127.4, 15.3, 0],
+    ['met_field_cot', 125.5, 17, 0.2],
+    ['roof_skylight', 78, -5, 0],
+    ['city_satellite_cluster', 88, -6, 0.3],
+    ['met_booth_table', 186, -6, 0.2],
+    ['met_booth_table', 193, 6, -0.3],
+    ['city_kiosk', 197, -4, 1.2],
+  ])
+    F.drop(m, x, z, { yaw, scale });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '));
 }
 write('src/data/levels/' + id + '.json', level);
 const source = readFileSync('docs/fabula/misje/misja-11-nadajnik.md', 'utf8')

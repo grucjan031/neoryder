@@ -7,6 +7,7 @@ import {
   pile,
   groundDecals,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const ID = 'm08-kwarantanna';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -1202,6 +1203,111 @@ for (const [id, x, after] of [
     ...(after ? { after } : {}),
   });
 groundDecals(level);
+{
+  const F = finisher(level);
+  F.repaint(-1, 253, { concrete: 'concrete_raw_cast' }, (b) => b.size.y > 1.5);
+  const CORDON = [
+    'city_dumpster',
+    'met_switchgear',
+    'city_vending',
+    'city_trash_bags',
+    'met_field_cot',
+  ];
+  const WARD = [
+    'met_field_cot',
+    'brk_lockers',
+    'trm_parcel_shelf',
+    'met_vent_unit',
+    'met_bench_station',
+  ];
+  const DOCK = [
+    'trm_pallet_wrapped',
+    'wh_pallet_rack',
+    'met_switchgear',
+    'trm_crate_bio',
+    'trm_tool_cart',
+    'city_generator',
+  ];
+  F.hug(3, 39, CORDON, { lane: 2.8, space: 2 });
+  F.hug(41, 99, WARD, { space: 1.8 });
+  F.hug(101, 159, WARD, { space: 1.8 });
+  F.hug(161, 211, DOCK, { space: 1.6 });
+  F.hug(213, 250, DOCK, { space: 1.6 });
+  F.scatter(
+    162,
+    210,
+    -13,
+    13,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 8.5, lane: 2.2 },
+  );
+  F.scatter(
+    214,
+    248,
+    -9,
+    9,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 8.5, lane: 2.2 },
+  );
+  F.scatter(
+    102,
+    158,
+    -11,
+    11,
+    [
+      [
+        ['met_booth_table', 0, 0, 0.2],
+        ['met_crate_seat', 1.6, 0.6, 0.9],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [
+        ['met_market_crates', 0, 0, 0.3],
+        ['city_crates', 1.9, 0.2, -0.2],
+      ],
+      [
+        ['trm_crate_long', 0, 0, 0.1],
+        ['city_generator', 0.4, 2, 0],
+      ],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.brighten(41, 250, [-7, 7], { step: 13, near: 9 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 write(`src/data/levels/${ID}.json`, level);
 
 if (!LEVEL_ONLY) {

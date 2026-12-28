@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 import { bare, flush, module, roomKit } from './_rooms.mjs';
 
 const id = 'm13-kamerton';
@@ -1361,6 +1362,34 @@ function missionData() {
 }
 if (LEVEL_ONLY) files.clear();
 else missionData();
+{
+  const F = finisher(level);
+  F.avoid(21.4, -6.2, 2);
+  const LAB = [
+    'lab_cryo_server_rack',
+    'run8_wall_console',
+    'trm_control_cabinet',
+    'fus_capacitor_bank',
+    'run25_wall_lab',
+    'trm_crate_bio',
+  ];
+  const STORE = [
+    'wh_pallet_rack',
+    'trm_parcel_shelf',
+    'trm_crate_bio',
+    'trm_pallet_wrapped',
+  ];
+  F.hug(17, 43, STORE, { space: 1.6 });
+  F.hug(45, 107, LAB, { space: 2.2 });
+  F.hug(109, 123, ['city_vending', 'met_bench_station', 'brk_lockers'], {
+    lane: 2.6,
+    space: 1.4,
+  });
+  F.hug(125, 155, LAB, { space: 2.2 });
+  F.hug(157, 191, LAB, { space: 2.2 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 files.set('levels/' + id, level);
 for (const [path, data] of files)
   writeFileSync(

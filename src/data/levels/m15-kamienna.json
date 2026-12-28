@@ -4,6 +4,7 @@
   "name": "Węzeł Kamienna",
   "theme": "hideout",
   "type": "combat",
+  "weather": "stationSiege",
   "ambience": [
     {
       "kind": "rumble",

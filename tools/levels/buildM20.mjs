@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 import { envelope, planOf } from './_envelope.mjs';
 
 const id = 'm20-cisza',
@@ -544,6 +545,84 @@ level.blocks.push(
     { from: 4, to: 14, material: 'metal' },
   ),
 );
+{
+  const F = finisher(level);
+  F.repaint(-81, -69.1, { metal: 'run31_ivory' }, (b) => b.size.y === 4.6);
+  F.repaint(-69, -34, { metal: 'run32_panel' }, (b) => b.size.y === 4.6);
+  F.repaint(-34, -14, { metal: 'run31_ivory' }, (b) => b.size.y === 4.6);
+  F.repaint(-16, 16, { metal: 'concrete_raw_cast' }, (b) => b.size.y === 10);
+  // Posadzka z ciemnej blachy pochłaniała całe światło węzła.
+  F.repaint(
+    -81,
+    -14,
+    { metal: 'run31_floor' },
+    (b) => b.walkable && b.size.y === 0.4,
+  );
+  F.repaint(
+    -16,
+    22,
+    { metal: 'fus_control_tile' },
+    (b) => b.walkable && b.size.y === 0.4,
+  );
+  const side = (s, face) => ({ axis: 'x', face: s * face, into: -s });
+  const ORBIS = [
+    'lab_x51_tech_wall',
+    'run8_wall_console',
+    'lab_cryo_server_rack',
+    'run8_wall_suits',
+    'fus_telemetry_screen_wall',
+    'trm_control_cabinet',
+    'run25_wall_lab',
+  ];
+  for (const s of [-1, 1]) {
+    const flip = (l) => (s < 0 ? l : [...l].reverse());
+    F.row(side(s, 4.36), -79, -70, flip(ORBIS), { aisle: 1.8, space: 0.7 });
+    F.row(side(s, 5.86), -68, -49, flip(ORBIS), { aisle: 1.8, space: 0.7 });
+    F.row(side(s, 6.36), -47, -35, flip(ORBIS), { aisle: 1.8, space: 0.7 });
+    F.row(side(s, 3.86), -33, -16, flip(ORBIS), { aisle: 1.8, space: 0.7 });
+  }
+  for (const [x, z, y] of [
+    [-76, 0, 4.4],
+    [-66, 0, 4.4],
+    [-60, 0, 4.4],
+    [-54, 0, 4.4],
+    [-45, 0, 4.4],
+    [-38, 0, 4.4],
+    [-31, 0, 4.4],
+    [-25, 0, 4.4],
+    [-19, 0, 4.4],
+  ])
+    F.lamp('fus_highbay_light_strip', x, y, z, '#fff1d6', 34, 13, {
+      scale: 0.6,
+      drop: 0.35,
+    });
+  // Szafy pod galerią, przodem do rdzenia; omijają schody, śluzę i biuro.
+  [25, 42, 58, 122, 145, 158].forEach((deg, i) => {
+    for (const s of [-1, 1]) {
+      const a = (s * deg * Math.PI) / 180;
+      const model = [
+        'lab_cryo_server_rack',
+        'run8_wall_console',
+        'trm_control_cabinet',
+      ][i % 3];
+      const x = Math.cos(a) * 14.1,
+        z = Math.sin(a) * 14.1;
+      // Punkty pojawiania się wrogów zostają wolne z przejściem dookoła.
+      const near = (b) =>
+        Math.hypot((b.x0 + b.x1) / 2 - x, (b.z0 + b.z1) / 2 - z) < 2.1;
+      if (F.keep.some((b) => b.y0 < 2 && near(b))) continue;
+      // Ukośne ściany pierścienia mają za duży obrys dla `drop`; miejsca sprawdza sonda.
+      F.stand(model, Math.cos(a) * 14.1, Math.sin(a) * 14.1, -Math.PI / 2 - a);
+    }
+  });
+  // Pierścień lamp nad posadzką węzła: czerwony rdzeń zostaje najmocniejszym kolorem, ale widać podłogę.
+  for (let i = 0; i < 8; i++) {
+    const a = (i + 0.5) * (Math.PI / 4);
+    F.light(Math.cos(a) * 11.2, 4.4, Math.sin(a) * 11.2, '#fff1d6', 40, 14);
+  }
+  F.heal();
+  console.log(F.count, F.skipped.join('; '));
+}
 files.set('levels/' + id, level);
 for (const [file, data] of files) {
   if (LEVEL_ONLY && !file.startsWith('levels/')) continue;

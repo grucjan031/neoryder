@@ -49,8 +49,8 @@
     { "kind": "fire", "gain": 0.15, "radiusM": 40 }
   ],
   "lighting": {
-    "hemiIntensity": 2.6,
-    "keyIntensity": 0.6,
+    "hemiIntensity": 2.65,
+    "keyIntensity": 0.65,
     "panoramaEnabled": false
   }
 }

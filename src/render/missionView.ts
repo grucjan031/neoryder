@@ -493,13 +493,40 @@ export class MissionView {
       ) {
         // Rama wyjścia stoi przodem do +Z; `yaw` obraca ją ku nadchodzącemu graczowi.
         object.rotation.y = objective.yaw ?? 0;
+        // Obie strony są takie same: z wielu misji gracz widzi najpierw tył bramki.
         for (const x of [-1, 1]) {
           cube(x, 1.6, 0, 0.2, 3.2, 0.3);
-          cube(x, 1.6, 0.18, 0.06, 3, 0.04, this.amber);
+          cube(x * 1.22, 0.55, 0, 0.26, 1.1, 0.7);
+          cube(x * 1.22, 1.16, 0, 0.3, 0.12, 0.78);
+          for (const z of [-1, 1]) {
+            cube(x, 1.6, z * 0.18, 0.06, 3, 0.04, this.amber);
+            cube(x * 1.22, 0.7, z * 0.37, 0.14, 0.4, 0.03, this.amber);
+          }
         }
         cube(0, 3.2, 0, 2.2, 0.3, 0.4);
-        cube(0, 3.2, 0.22, 1.6, 0.1, 0.05, this.white);
+        cube(0, 3.44, 0, 1.5, 0.18, 0.6);
+        for (const z of [-1, 1])
+          cube(0, 3.2, z * 0.22, 1.6, 0.1, 0.05, this.white);
         gate = cube(0, 1.5, 0, 1.8, 3, 0.16, this.metal, true);
+        // Skrzydło blokady: płyciny, listwy i bursztynowy pas zamiast gładkiej płyty.
+        const leaf = (
+          x: number,
+          y: number,
+          w: number,
+          h: number,
+          d: number,
+          material: Material,
+        ) => {
+          const part = new Mesh(this.box, material);
+          part.position.set(x, y, 0);
+          part.scale.set(w, h, d);
+          gate!.add(part);
+        };
+        for (const x of [-0.24, 0.24])
+          for (const y of [-0.32, 0.02, 0.34])
+            leaf(x, y, 0.4, 0.27, 1.35, this.serverMetal);
+        leaf(0, 0, 0.025, 1, 1.6, this.serverMetal);
+        leaf(0, -0.15, 0.98, 0.022, 1.7, this.amber);
         if (
           objective.unlockAfter.some((id) =>
             model.mission.objectives.some(

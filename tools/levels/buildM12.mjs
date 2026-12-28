@@ -901,6 +901,7 @@ files.set('missions/' + id, {
       aisle: 1.3,
       space: 1.4,
     });
+  F.heal();
   console.log(F.count, F.skipped.join('; '));
 }
 files.set('levels/' + id, level);

@@ -7,6 +7,7 @@ import {
   groundDecals,
   LEVEL_ONLY,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const zone = (x, length, width = 28) => ({
@@ -1071,6 +1072,101 @@ for (const [id, x, after] of [
   });
 
 groundDecals(level);
+{
+  const F = finisher(level);
+  F.avoid(54.2, 13.2, 5);
+  const YARD = [
+    'trm_pallet_wrapped',
+    'met_switchgear',
+    'city_generator',
+    'trm_crate_long',
+    'wh_pallet_rack',
+    'trm_tool_cart',
+  ];
+  const GATE = [
+    'brk_lockers',
+    'city_vending',
+    'met_bench_station',
+    'met_switchgear',
+    'city_trash_bags',
+  ];
+  F.hug(3, 29, GATE, { space: 1.8 });
+  F.hug(31, 129, YARD, { space: 2 });
+  F.hug(131, 169, YARD, { space: 2 });
+  F.hug(171, 218, GATE, { space: 2 });
+  F.scatter(
+    32,
+    78,
+    -13,
+    13,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.scatter(
+    82,
+    128,
+    -13,
+    13,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.scatter(
+    132,
+    168,
+    -11,
+    11,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.brighten(31, 169, [-9, 9], { step: 14, near: 9 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   'src/data/levels/m02-punkt-kontrolny.json',
   JSON.stringify(level, null, 2) + '\n',

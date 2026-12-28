@@ -49,6 +49,8 @@ it('waliduje układ, barwy architektury, łuki, nagrody i kolejność faz', () =
   ]);
   expect(auditMap(level).filter((f) => f.severity === 'error')).toEqual([]);
   expect([...new Set(level.blocks.map((b) => b.material))].sort()).toEqual([
+    'concrete_raw_cast',
+    'fus_control_tile',
     'glass_clear',
     'mall_acoustic_ceiling',
     'med_wall_panel',
@@ -57,6 +59,9 @@ it('waliduje układ, barwy architektury, łuki, nagrody i kolejność faz', () =
     'off_wood_slat_wall',
     'quay_concrete',
     'rubber',
+    'run31_floor',
+    'run31_ivory',
+    'run32_panel',
     'steel_grating',
   ]);
   const view = new ChorusCoreView(new Group(), level.chorusCore!.position);

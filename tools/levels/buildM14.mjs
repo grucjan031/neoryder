@@ -1046,6 +1046,7 @@ files.set('missions/' + id, {
     ['trm_crate_bio', 163, 10.5, 0.2],
   ])
     F.drop(model, x, z, { yaw });
+  F.heal();
   console.log(F.count, F.skipped.join('; '));
 }
 // Ponad murami i dachami nie da się wyskoczyć poza dzielnicę.

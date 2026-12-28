@@ -268,6 +268,11 @@ export function createArena({
       }
       return canonical(out);
     },
+    /** Dostęp do surowego układu dla narzędzi wykończenia (`tools/levels/_finish.mjs`). */
+    edit(change) {
+      change(room);
+      return builder;
+    },
     write(path) {
       writeJson(path, builder.toRoom(true));
     },

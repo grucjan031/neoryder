@@ -1,0 +1,62 @@
+{
+  "id": "stationSiege",
+  "title": "Oblężona stacja",
+  "precipitation": {
+    "kind": "none",
+    "density": 0,
+    "speed": 18,
+    "color": "#8294b0",
+    "opacity": 0.26,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0
+    },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 8
+  },
+  "fog": {
+    "color": "#2a3566",
+    "density": 0.008,
+    "heightM": 3,
+    "strength": 0.55,
+    "nearM": 14,
+    "farM": 95
+  },
+  "surface": {
+    "gloss": 0.5,
+    "reflections": 0.7,
+    "puddles": 0.35
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 1,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.35,
+    "sizeM": 0.08,
+    "opacity": 0.08,
+    "color": "#9aa8c0",
+    "lifeS": 10
+  },
+  "ambience": [
+    {
+      "kind": "generator",
+      "gain": 0.14,
+      "radiusM": 80
+    }
+  ],
+  "lighting": {
+    "hemiIntensity": 4.6,
+    "keyIntensity": 0.8,
+    "panoramaEnabled": false
+  }
+}

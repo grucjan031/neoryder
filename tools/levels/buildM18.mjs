@@ -9,6 +9,7 @@ import {
   groundDecals,
   LEVEL_ONLY,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const id = 'm18-strojenie';
 const v = (x, y, z) => ({ x, y, z });
@@ -1381,6 +1382,44 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 130 } },
 });
+{
+  const F = finisher(level);
+  const STALLS = [
+    'city_vending',
+    'city_crates',
+    'met_market_crates',
+    'met_bench_station',
+    'city_trash_bags',
+    'city_dumpster',
+  ];
+  const RELAY = [
+    'met_switchgear',
+    'city_generator',
+    'trm_control_cabinet',
+    'trm_pallet_wrapped',
+  ];
+  F.hug(21, 43, STALLS, { lane: 2.6, space: 1.8 });
+  F.hug(45, 73, STALLS, { space: 1.8 });
+  F.hug(95, 121, RELAY, { space: 1.8 });
+  F.hug(147, 171, RELAY, { space: 1.8 });
+  const MARKET = [
+    [
+      ['met_booth_table', 0, 0, 0.2],
+      ['met_crate_seat', 1.6, 0.6, 0.9],
+    ],
+    [
+      ['met_market_crates', 0, 0, 0.3],
+      ['city_crates', 1.9, 0.2, -0.2],
+    ],
+    [['city_barrier', 0, 0, 0.1]],
+  ];
+  F.scatter(45, 73, -9, 9, MARKET, { step: 8, lane: 1.8 });
+  F.scatter(95, 121, -9, 9, MARKET, { step: 8, lane: 1.8 });
+  F.scatter(147, 171, -10, 10, MARKET, { step: 8, lane: 1.8 });
+  F.brighten(21, 171, [-6, 6], { step: 12, near: 8 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 files.set('levels/' + id, level);
 groundDecals(level);
 for (const [file, data] of files) {

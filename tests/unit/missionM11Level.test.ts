@@ -177,9 +177,16 @@ it('łączy sześć sekcji i trzy osiągalne na siatce węzły', () => {
     ...level.lights!.filter((l) => l.position.x >= 20).map((l) => l.color),
     ...level.signs!.map((s) => s.tint),
   ]) {
-    expect(['#4271ff', '#8652ff', '#ffb549', '#6dff4a', '#ffebce']).toContain(
-      color,
-    );
+    expect([
+      '#4271ff',
+      '#8652ff',
+      '#ffb549',
+      '#6dff4a',
+      '#ffebce',
+      // Latarnie dachu i Pasażu.
+      '#ffe6c4',
+      '#ffd3a0',
+    ]).toContain(color);
   }
 });
 it('odblokowanie, premie i opcjonalny bufor', () => {

@@ -8,6 +8,7 @@ import {
   pile,
   groundDecals,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const ID = 'm10-archiwum';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -1028,6 +1029,92 @@ for (const [id, x, y, after] of [
     ...(after ? { after } : {}),
   });
 
+{
+  const F = finisher(level);
+  F.repaint(
+    150,
+    253,
+    { metal: 'run31_graphite' },
+    (b) => b.size.y > 2.5 && Math.max(b.size.x, b.size.z) > 2,
+  );
+  F.repaint(95, 253, { concrete: 'concrete_raw_cast' });
+  const LOBBY = [
+    'city_vending',
+    'met_bench_station',
+    'trm_control_cabinet',
+    'trm_parcel_shelf',
+  ];
+  const LAB = [
+    'lab_cryo_server_rack',
+    'run8_wall_console',
+    'trm_control_cabinet',
+    'fus_capacitor_bank',
+    'run25_wall_lab',
+  ];
+  const ARCHIVE = [
+    'lab_cryo_server_rack',
+    'trm_parcel_shelf',
+    'lab_cryo_server_rack',
+    'brk_lockers',
+    'trm_control_cabinet',
+  ];
+  const SHAFT = [
+    'met_switchgear',
+    'fus_wall_pipe_manifold',
+    'met_vent_unit',
+    'trm_tool_cart',
+  ];
+  F.hug(3, 27, LOBBY, { lane: 2.4 });
+  F.hug(29, 95, LOBBY, { space: 2.4 });
+  F.hug(97, 155, LAB);
+  F.hug(157, 203, ARCHIVE);
+  F.hug(205, 251, SHAFT);
+  const ROOMS = [
+    [
+      ['lab_cryo_server_rack', 0, 0, 0],
+      ['lab_cryo_server_rack', 1.3, 0, 0],
+      ['lab_cryo_server_rack', 2.6, 0, 0],
+    ],
+    [
+      ['trm_crate_secure', 0, 0, 0.2],
+      ['trm_tool_cart', 1.8, 0.4, 1],
+    ],
+    [
+      ['trm_control_cabinet', 0, 0, 0],
+      ['trm_control_cabinet', 1.3, 0, 0],
+    ],
+  ];
+  F.scatter(
+    30,
+    94,
+    -11,
+    11,
+    [
+      [['met_booth_table', 0, 0, 0.2]],
+      [['city_barrier', 0, 0, 0.1]],
+      [['met_market_crates', 0, 0, 0.3]],
+    ],
+    { step: 9, lane: 2 },
+  );
+  F.scatter(98, 154, -11, 11, ROOMS, { step: 8, lane: 1.8 });
+  F.scatter(158, 202, -13, 13, ROOMS, { step: 7.5, lane: 1.8 });
+  F.scatter(206, 250, -7, 7, ROOMS, { step: 8, lane: 1.8 });
+  F.brighten(29, 251, [-7, 7], {
+    step: 12,
+    near: 8,
+    color: '#ffe6c4',
+    indoor: '#ffebce',
+  });
+  F.brighten(157, 203, [-9, 0, 9], {
+    step: 9,
+    near: 5.5,
+    indoor: '#ffebce',
+    intensity: 42,
+    range: 16,
+  });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 const write = (path, data) =>
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 groundDecals(level);

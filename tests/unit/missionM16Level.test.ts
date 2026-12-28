@@ -195,7 +195,8 @@ it('zamyka półkole sufitem i rozmieszcza pulpity, Martę i stanowisko na łuka
     (b) => b.ceiling && b.position.y >= 17 && b.visible !== false,
   );
   const roomLights = level.lights!.filter((l) => l.position.x >= 153);
-  expect(roomLights).toHaveLength(3);
+  // Światło Marty, dwa kinkiety i dwie oprawy nad salą, bez których podłoga była czarna.
+  expect(roomLights).toHaveLength(5);
   expect(
     roomLights.filter((l) => l.range === 6 && l.intensity <= 1.5),
   ).toHaveLength(2);

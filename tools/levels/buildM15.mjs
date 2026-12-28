@@ -259,6 +259,8 @@ const level = {
   name: 'Węzeł Kamienna',
   theme: hub.theme,
   type: 'combat',
+  // Kryjówka jest przytulnie ciemna; w walce trzeba widzieć wroga i krawędzie peronów.
+  weather: 'stationSiege',
   ambience: [
     { kind: 'rumble', position: { x: -20, y: 1, z: -8 }, radiusM: 19 },
     { kind: 'water', position: { x: 30, y: -1, z: 0 }, radiusM: 22 },

@@ -117,17 +117,18 @@ it('waliduje trasę od fundamentu do śluzy, nagrody, kolory i budżet źródeł
   );
   const colors = new Set(level.displayPanels!.map((p) => p.color));
   expect([...colors].sort()).toEqual(
-    ['#ffae1a', '#6dff4a', '#3d70fa', '#fff1d6', '#ec312a', '#242832'].sort(),
+    ['#ffae1a', '#6dff4a', '#3d70fa', '#fff1d6', '#242832'].sort(),
   );
+  // Lampy przeszkodowe są bursztynowe: czerwień należy do wrogów.
   expect(
-    level
-      .displayPanels!.filter((p) => p.color === '#ec312a')
-      .every((p) => p.position.z < -12 && p.beaconHz),
-  ).toBe(true);
+    level.displayPanels!.filter(
+      (p) => p.color === '#ffae1a' && p.position.z < -12 && p.beaconHz,
+    ).length,
+  ).toBeGreaterThanOrEqual(3);
   expect(
     level.lights!.every(
       (l) =>
-        ['#6dff4a', '#ffae1a'].includes(l.color) ||
+        ['#6dff4a', '#ffae1a', '#ffd3a0', '#e4ecff'].includes(l.color) ||
         (l.position.y > 130 && l.color === '#fff1d6'),
     ),
   ).toBe(true);
@@ -139,6 +140,12 @@ it('waliduje trasę od fundamentu do śluzy, nagrody, kolory i budżet źródeł
         'steel_grating',
         'fus_shield_panel',
         'rubber_fender',
+        'run31_concrete',
+        'run31_ivory',
+        'run31_floor',
+        'concrete_raw_cast',
+        'fus_reactor_concrete',
+        'fus_control_tile',
       ].includes(b.material!),
     ),
   ).toBe(true);

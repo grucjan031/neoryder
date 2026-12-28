@@ -53,6 +53,7 @@ export interface ArenaBuilder {
   ): ArenaBuilder;
   warn(code: string, message: string): void;
   toRoom(): RoomDefinition;
+  edit(change: (room: Record<string, unknown>) => void): unknown;
   write(path: string): void;
 }
 export function vec(x: number, y?: number, z?: number): Vec3;

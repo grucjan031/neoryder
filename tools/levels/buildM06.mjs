@@ -2,6 +2,7 @@
 // Domyślnie zapisuje sam poziom; `--data` dopisuje fale i misję.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { boundsOf, dresser, LEVEL_ONLY, groundDecals } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'concrete', model) => ({
@@ -1351,6 +1352,84 @@ level.checkpoints.push({
   after: objective('brandt'),
 });
 groundDecals(level);
+{
+  const F = finisher(level);
+  F.repaint(-1, 213, { concrete: 'concrete_raw_cast' }, (b) => b.size.y > 1.5);
+  const COLD = [
+    'run8_wall_coolant',
+    'met_switchgear',
+    'fus_cryopump_unit',
+    'trm_tool_cart',
+  ];
+  const FORGE = [
+    'fus_wall_pipe_manifold',
+    'met_power_turbine',
+    'trm_pallet_wrapped',
+    'met_switchgear',
+    'fus_capacitor_bank',
+    'trm_tool_cart',
+    'wh_pallet_rack',
+  ];
+  const STAFF = [
+    'brk_lockers',
+    'met_switchgear',
+    'trm_parcel_shelf',
+    'met_vent_unit',
+    'met_bench_station',
+  ];
+  const COMMAND = [
+    'lab_cryo_server_rack',
+    'trm_control_cabinet',
+    'run8_wall_console',
+    'fus_telemetry_screen_wall',
+    'met_switchgear',
+  ];
+  F.hug(2, 35, COLD, { lane: 2.4 });
+  F.hug(37, 83, FORGE);
+  F.hug(85, 135, FORGE);
+  F.hug(137, 171, STAFF, { lane: 2.8 });
+  F.hug(173, 211, COMMAND);
+  const CASTING = [
+    [
+      ['trm_pallet_wrapped', 0, 0, 0.1],
+      ['trm_tool_cart', 1.9, 0.6, 1.2],
+    ],
+    [['fus_cryopump_unit', 0, 0, 0]],
+    [
+      ['trm_crate_long', 0, 0, 0.2],
+      ['trm_crate_secure', 0.3, 1.5, -0.1],
+    ],
+    [['wh_forklift', 0, 0, 0.6]],
+    [['met_power_turbine', 0, 0, 0]],
+  ];
+  F.scatter(38, 82, -11, 11, CASTING, { step: 8, lane: 1.6 });
+  F.scatter(86, 134, -13, 13, CASTING, { step: 8, lane: 1.6 });
+  F.scatter(
+    174,
+    210,
+    -15,
+    15,
+    [
+      [
+        ['trm_control_cabinet', 0, 0, 0],
+        ['trm_control_cabinet', 1.2, 0, 0],
+      ],
+      [
+        ['wh_weapon_case_stack', 0, 0, 0.3],
+        ['trm_crate_secure', 1.8, 0.4, -0.2],
+      ],
+      [
+        ['lab_cryo_server_rack', 0, 0, 0],
+        ['lab_cryo_server_rack', 1.3, 0, 0],
+      ],
+    ],
+    { step: 8, lane: 1.8 },
+  );
+  F.brighten(37, 135, [-8, 8], { step: 12, color: '#ffd3a0' });
+  F.brighten(137, 211, [-5, 5], { step: 12, color: '#ffe6c4' });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   'src/data/levels/m06-odlewnia.json',
   JSON.stringify(level, null, 2) + '\n',
