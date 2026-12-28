@@ -14,6 +14,8 @@ const loopSchema = z
     lengthS: z.number().finite().positive(),
     /** Wyrównanie do poziomu syntezy tego samego rodzaju. */
     gain: z.number().finite().positive(),
+    /** Utwór grany raz od wskazanego miejsca, a nie pętla. */
+    once: z.literal(true).optional(),
   })
   .strict();
 export type RecordedLoop = z.infer<typeof loopSchema>;
@@ -77,7 +79,7 @@ export class LoopLibrary {
   }
 
   /** Graf pętli w tym samym kształcie co synteza; null, gdy pliku jeszcze nie ma. */
-  create(id: LoopId, out: AudioNode, rng: Rng): RecordedGraph | null {
+  create(id: LoopId, out: AudioNode, rng: Rng, atS = 0): RecordedGraph | null {
     const loop = this.recording(id);
     const buffer = this.buffers.get(id);
     if (!loop || !buffer) return null;
@@ -85,7 +87,7 @@ export class LoopLibrary {
     const now = ctx.currentTime;
     const source = ctx.createBufferSource();
     source.buffer = buffer;
-    source.loop = true;
+    source.loop = !loop.once;
     source.loopStart = this.t.loopMarginS;
     source.loopEnd = this.t.loopMarginS + loop.lengthS;
     const trim = ctx.createGain();
@@ -98,7 +100,10 @@ export class LoopLibrary {
     gain.connect(pan);
     pan.connect(out);
     // Losowe miejsce startu: dwa źródła tego samego rodzaju nie grają w jednej fazie.
-    source.start(now, this.t.loopMarginS + rng.float(0, loop.lengthS));
+    source.start(
+      now,
+      loop.once ? atS : this.t.loopMarginS + rng.float(0, loop.lengthS),
+    );
     return {
       gain,
       pan,

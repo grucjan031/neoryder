@@ -99,6 +99,12 @@
       "file": "loop_train.mp3",
       "lengthS": 9.6,
       "gain": 0.062
+    },
+    "concert": {
+      "file": "loop_concert.mp3",
+      "lengthS": 41.5,
+      "gain": 1.144,
+      "once": true
     }
   },
   "voices": {

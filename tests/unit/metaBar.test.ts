@@ -107,7 +107,7 @@ it('dispose usuwa timer objaśnienia', () => {
 
 it('pokazuje poziom, doświadczenie, NOX i wolne punkty ze stanu meta', () => {
   const { manager, bar, text } = setup();
-  expect(text('.meta-bar__operator')).toBe('ISKRA // OPERATOR');
+  expect(text('.meta-bar__operator')).toBe('Operator');
   expect(bar.root.dataset.debug).toBe('true');
   expect(text('.meta-bar__level')).toBe('Poziom 1');
   expect(text('.meta-bar__xp-text')).toBe(

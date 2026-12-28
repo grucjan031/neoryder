@@ -248,7 +248,6 @@
 
 [data-hand='wiesia'] > .chronicle__body .chronicle__text {
   font-size: calc(var(--page-h) * 0.0435);
-  letter-spacing: 0.01em;
 }
 
 [data-hand='bajt'] > .chronicle__body .chronicle__text {
@@ -267,13 +266,10 @@
 
 [data-hand='ida'] > .chronicle__body .chronicle__text {
   font-weight: 400;
-  letter-spacing: 0.035em;
 }
 
 .chronicle__note[data-hand='szron'] {
   font-size: calc(var(--page-h) * 0.03);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   transform: none;
 }
 

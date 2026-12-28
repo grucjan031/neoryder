@@ -384,6 +384,7 @@ describe('siatka bezpieczeństwa zaklinowanych', () => {
     const stranded = new StrandedWatch(t, {
       hidden: () => hidden,
       place: () => ({ x: 9, y: 0, z: 9 }),
+      bottomY: -10,
     });
     return {
       enemy,
@@ -404,6 +405,17 @@ describe('siatka bezpieczeństwa zaklinowanych', () => {
     expect(w.moves).toHaveLength(0);
     w.seconds(3);
     expect(w.moves).toEqual([{ x: 9, y: 0, z: 9 }]);
+  });
+
+  it('wróg, który wypadł pod mapę, wraca od razu, także bez trasy do gracza', () => {
+    const w = watch(false);
+    w.enemy.routeToPlayer = false;
+    w.enemy.current.position.y = -4;
+    w.seconds(2);
+    expect(w.moves).toHaveLength(0);
+    w.enemy.current.position.y = -40;
+    w.seconds(t.checkS + 0.1);
+    expect(w.moves[0]).toEqual({ x: 9, y: 0, z: 9 });
   });
 
   it('nie rusza wroga na oczach gracza', () => {

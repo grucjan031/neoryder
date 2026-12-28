@@ -9,8 +9,6 @@
   background: color-mix(in srgb, var(--medal-color) 10%, transparent);
   color: var(--medal-color);
   font: 700 var(--fs-12) / 1.15 var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .race-medal::before {
   width: 0.45em;

@@ -1362,7 +1362,7 @@ przy pierścieniu tokamaka (p036, p058) i „gołe szare prostopadłościany” 
 
 ## Splasharty ekranów ładowania
 
-`public/assets/splash/*.webp` to zoptymalizowane kopie ilustracji Gracjana z `docs/fabula/splash` (oryginały zostają nietknięte; max 1600 px szerokości, WebP jakość ~78, budżet ≤ 180 KB na plik). Wygeneruj je ponownie: `python tools/splash/optimize.py` (wymaga Pillow). Lista tytułów i przypisań do motywów/pokoi: `src/data/ui/splash.json`.
+`public/assets/splash/*.webp` to zoptymalizowane kopie ilustracji z `docs/fabula/splash` (oryginały zostają nietknięte; max 1600 px szerokości, WebP jakość do 78, budżet ≤ 300 KB na plik). Wygeneruj je ponownie: `python tools/splash/optimize.py` (wymaga Pillow). Lista tytułów i przypisań do motywów/pokoi: `src/data/ui/splash.json`.
 
 ## Rezydencja Kurogane Arms (run7, etap B)
 

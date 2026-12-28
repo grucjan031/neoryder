@@ -25,13 +25,12 @@ export class HubMusician {
   private readonly right: Arm;
   /** Wiek piosenki (s); `null` = trzyma gitarę i nie gra. */
   songS: number | null = null;
-  singing = false;
   private level = 0;
 
   private constructor(
     private readonly root: Object3D,
     readonly guitar: Object3D,
-    private readonly beatS: number,
+    private readonly song: { bpm: number; firstBeatS: number },
     private readonly t: Tuning['hub'],
     arms: [Arm, Arm],
   ) {
@@ -50,12 +49,12 @@ export class HubMusician {
   static attach(
     root: Object3D,
     guitar: Object3D,
-    beatS: number,
+    song: { bpm: number; firstBeatS: number },
     t: Tuning['hub'],
   ): HubMusician | null {
     const arms = findArms(root);
     if (!arms) return null;
-    return new HubMusician(root, guitar, beatS, t, arms);
+    return new HubMusician(root, guitar, song, t, arms);
   }
 
   /** Po aktualizacji miksera, przed `skeleton.update()`. */
@@ -66,7 +65,8 @@ export class HubMusician {
       -dt / t.concertPoseFadeS,
       Math.min(dt / t.concertPoseFadeS, goal - this.level),
     );
-    const beats = (songS ?? 0) / this.beatS;
+    const { bpm, firstBeatS } = this.song;
+    const beats = Math.max(0, (songS ?? 0) - firstBeatS) * (bpm / 60);
     this.guitar.updateMatrixWorld(true);
     // Lewa ręka zmienia chwyt co takt, prawa bije w ósemkach.
     const grip =

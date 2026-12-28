@@ -209,8 +209,8 @@ describe('dane meta F4 przechodzą schematy', () => {
     });
     expect(threatLevels[1]).toMatchObject({
       enemyHealth: 0.07,
-      enemyDamage: 0.06,
-      budgetMult: 1.2,
+      enemyDamage: 0.1,
+      budgetMult: 1.25,
       rewardMult: 1.15,
       victoryData: 10,
     });
