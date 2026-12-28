@@ -1,4 +1,3 @@
-import type { Vec3 } from '../core/math';
 import type { EnemyDefinition } from './enemySchema';
 import type { CloakSnapshot, EnemyState } from './types';
 
@@ -92,9 +91,4 @@ export function footsteps(
   const count = Math.floor(state.stepDistanceM / stepM);
   state.stepDistanceM -= count * stepM;
   return count;
-}
-
-/** Pozycja w świecie, w której słychać krok (stopy). */
-export function stepPoint(position: Vec3): Vec3 {
-  return { x: position.x, y: position.y, z: position.z };
 }

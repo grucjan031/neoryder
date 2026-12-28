@@ -845,7 +845,6 @@ export function nextModuleLoadout(
 // ------------------------------------------------------------------ sklep
 
 export type ShopTab = 'weapon' | 'module';
-export const SHOP_TABS: readonly ShopTab[] = ['weapon', 'module'];
 
 export const STAT_KEYS = [
   'damage',

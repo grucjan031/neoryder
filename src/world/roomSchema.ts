@@ -846,4 +846,3 @@ export function validateLayout(
 export function loadRoom(data: unknown): RoomDefinition {
   return roomSchema.parse(data);
 }
-export const loadRoomDefinition = loadRoom;
