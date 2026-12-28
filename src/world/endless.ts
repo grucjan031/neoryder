@@ -43,6 +43,8 @@ const endlessSchema = z
     damageGrowth: z.number().positive(),
     wavesPerRewardRoom: count,
     maxRewardRooms: count,
+    /** Każda ukończona fala powyżej `afterWave` płaci swój numer podzielony przez `divisor` (NOX). */
+    waveData: z.object({ afterWave: count, divisor: count }).optional(),
   })
   .refine(
     ({ baseCount, maxCount, roster, eliteEnemy }) =>
@@ -216,6 +218,14 @@ export function endlessImplantOffers(
     .fork(`endless:implants:${wave}`)
     .shuffle(available)
     .slice(0, profile.implantChoices);
+}
+
+/** Dodatkowe NOX za długą próbę; profil bez `waveData` nic nie dolicza. */
+export function endlessWaveData(wave: number, profile = endless): number {
+  const rule = profile.waveData;
+  if (!rule || wave <= rule.afterWave) return 0;
+  const sumTo = (n: number) => (n * (n + 1)) / 2;
+  return Math.floor((sumTo(wave) - sumTo(rule.afterWave)) / rule.divisor);
 }
 
 export function endlessRewardRooms(wave: number, profile = endless): number {

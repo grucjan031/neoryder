@@ -138,6 +138,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),
+      paidBonuses: ids.optional().catch(undefined),
     }),
     xp: count,
     data: count,

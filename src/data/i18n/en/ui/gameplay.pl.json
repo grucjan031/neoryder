@@ -19,6 +19,7 @@
   "mouse": "mouse",
   "expedition": "Run",
   "bonusData": "{mark} {label} · +{data} NOX",
+  "bonusPaid": "{mark} {label} · bonus already claimed",
   "sceneLabel": "NEORYDER scene",
   "weekly": "Weekly Challenge",
   "weeklyIntro": "Weekly Challenge · Survive {n} waves · {mutators}",

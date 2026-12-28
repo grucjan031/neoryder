@@ -14,7 +14,11 @@ import {
   isWorkshopOffer,
   type UnlockDefinition,
 } from '../progression/unlocksSchema';
-import { endlessProfiles, endlessRewardRooms } from '../world/endless';
+import {
+  endlessProfiles,
+  endlessRewardRooms,
+  endlessWaveData,
+} from '../world/endless';
 import { missionCatalog } from '../world/missionCatalog';
 import { speedrun } from '../world/speedrun';
 import { weeklyChallenge, weeklyRules } from '../world/weekly';
@@ -346,6 +350,7 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
           wave,
           endlessProfiles.get('freeplay')!,
         ),
+        bonusData: endlessWaveData(wave, endlessProfiles.get('freeplay')!),
         elitesCleared: 0,
         layerReached: wave,
         elapsedS: wave * settings.waveS,

@@ -199,7 +199,7 @@ Migracja 5→6 zachowuje meta i aktywny run bez zmian; rekord misji jest począt
 nieobecny. Zapis ukończenia poprzedza `applyRun`, zapis meta i usunięcie rekordu.
 Nieudane rozliczenie pozostawia ukończoną próbę do ponowienia. `appliedRunIds`
 chroni tę samą próbę, `campaign.completed` chroni firstClear między próbami.
-Pierwsze ukończenie misji liniowej daje zwykłe nagrody runu z `computeRunRewards` oraz jednorazowy bonus `firstClear`, każde kolejne ukończenie daje same zwykłe nagrody runu, a próba nieukończona daje 0 nagród.
+Pierwsze ukończenie misji liniowej daje zwykłe nagrody runu z `computeRunRewards` oraz jednorazowy bonus `firstClear`, każde kolejne ukończenie daje 25% zwykłych nagród runu, a próba nieukończona daje 0 nagród. Premie za cele dodatkowe płacą raz na zapis gry; w podsumowaniu powtórki widać „premia już odebrana”.
 Wzór używa reguł `progression.rewards` i mnożnika Poziomu zagrożenia.
 Scena przekazuje `roomsCleared` = 0 i `elitesCleared` = 0, więc zwykła nagroda
 obejmuje premię za zwycięstwo i Dane za zabójstwa gracza. Misja zwiększa licznik
@@ -272,7 +272,7 @@ przez scenę `mission`. Zwykły run nadal wyklucza pokoje z sufiksem `Mission`.
 
 `MissionObjectives` jest czystą symulacją. Obecność w strefie zwiększa postęp, wyjście go zatrzymuje. Sabotaż uruchamia lont, następnie obrażenia dla wszystkich ze źródłem `null` i falę wskazaną w danych. Moduł czeka na zniszczenie masztu; właz na spełnienie zależności. Host pokoju kończy węzeł z celami dopiero po ich wykonaniu, niezależnie od żywej osłony. Finał uruchamia zwycięstwo. Nowy run resetuje cele.
 
-Metazapis v4 dodaje kampanię; migracja v3 zachowuje dotychczasowy postęp i dopisuje pustą listę ukończeń oraz pusty debrief. Rozliczenie stosuje `appliedRunIds` i `campaign.completed`: bonus firstClear tylko raz; kolejne ukończenia dają zwykłe nagrody runu (misja liniowa: tylko je, patrz wyżej). Debrief znika po zakończeniu rozmowy i zapisie meta. Splash korzysta z kampanii; przy pustej kampanii zachowano wcześniejszy próg zwycięstw.
+Metazapis v4 dodaje kampanię; migracja v3 zachowuje dotychczasowy postęp i dopisuje pustą listę ukończeń oraz pusty debrief. Rozliczenie stosuje `appliedRunIds` i `campaign.completed`: bonus firstClear tylko raz; kolejne ukończenia misji liniowej dają 25% zwykłych nagród runu (patrz wyżej). Debrief znika po zakończeniu rozmowy i zapisie meta. Splash korzysta z kampanii; przy pustej kampanii zachowano wcześniejszy próg zwycięstw.
 
 Nową misję dodaje się jako JSON: unikalne id, sektor, warstwy, pokoje stałe i dokładnie jeden finał, cele z zależnościami, pule oraz dialogi i nagrody. Fale posiłków są plikami `src/data/waves`, wskazywanymi przez `reinforcements`. Liczby interakcji są w danych misji, wspólne promienie stref i tempo napisów w `tuning.mission` (panel debug).
 
@@ -362,7 +362,7 @@ odprawy i radia padają na wyzwalaczach poziomu (`checkpoint:`, `enterSection:`,
 `objective:`, `encounter:`), dosłownie ze scenariusza (`missionBriefing.test.ts`).
 Patrole hali i magazynu meldują wykrycie grupie `przychodnia`. Przy 60% transferu serwer wymusza alarm tej samej grupy. Meldunek odblokowuje pościg i wieżyczkę. Ucieczka po serwerze nie ma limitu czasu.
 
-Cel dodatkowy „Ciche przejście do magazynu” rozstrzyga się przy pierwszym alarmie albo podniesieniu kapsuły. Zdobyty bonus jest bezpieczny podczas transferu. Każda zwycięska próba z zaliczonym bonusem daje 20 NOX. To premia za wykonanie opcjonalnego zadania w danej próbie. Pierwsze zwycięstwo daje dodatkowo zwykłe 100 NOX. Identyfikator próby chroni oba składniki przed podwójną wypłatą.
+Cel dodatkowy „Ciche przejście do magazynu” rozstrzyga się przy pierwszym alarmie albo podniesieniu kapsuły. Zdobyty bonus jest bezpieczny podczas transferu. Pierwsza zwycięska próba z zaliczonym bonusem daje 20 NOX; kolejne próby nie płacą go ponownie. Pierwsze zwycięstwo daje dodatkowo zwykłe 100 NOX. Identyfikator próby chroni oba składniki przed podwójną wypłatą.
 
 W M07 checkpoint obejmuje jednocześnie cele, ukończone starcia, `raisedAlarms` i `bonusStates`. Śmierć odtwarza ten zestaw i pozycje początkowe patroli. Brak nowych pól w starym zapisie oznacza pustą listę zgłoszeń i brak przyznanej premii.
 Sprawdzenie: po `campaign complete` M01–M04 i M06 otwórz

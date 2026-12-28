@@ -3142,20 +3142,20 @@ export class MissionScene implements Scene {
         damage: { melee: 0, power: 0, gun: 0, other: 0 },
       };
       const result = meta.applyRun(summary, this.snapshot.attemptId);
+      const claimed = result.applied
+        ? meta.claimMissionBonuses(
+            this.definition.id,
+            (this.definition.bonuses ?? [])
+              .filter((b) => this.runtime.bonusStates[b.id] === 'done')
+              .map((b) => ({ id: b.id, data: b.reward.data })),
+          )
+        : new Map<string, number>();
       const bonuses = (this.definition.bonuses ?? []).map((b) => ({
         label: b.label,
         done: this.runtime.bonusStates[b.id] === 'done',
-        data: this.runtime.bonusStates[b.id] === 'done' ? b.reward.data : 0,
+        data: claimed.get(b.id) ?? 0,
       }));
-      const extra = bonuses.reduce((sum, b) => sum + b.data, 0);
-      let settled = meta;
-      if (result.applied && extra > 0) {
-        const state = meta.serialize();
-        state.data += extra;
-        state.lastRuns[0]!.rewards.data += extra;
-        settled = MetaManager.restore(state);
-      }
-      await saveMetaManager(this.store, settled);
+      await saveMetaManager(this.store, meta);
       await this.store.clearMission!();
       if (this.disposed) return;
       this.state = 'summary';

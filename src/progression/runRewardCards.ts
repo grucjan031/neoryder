@@ -27,6 +27,8 @@ export const runRewardsConfigSchema = z
       .min(1),
     /** Mnożnik kwot zapasu po śmierci. */
     deathStockMult: z.number().finite().min(0).max(1),
+    /** Część zwykłej nagrody (XP i NOX) za powtórkę ukończonej misji fabularnej. */
+    missionRepeatMult: z.number().finite().min(0).max(1),
     /** Szansa, że jedna z kart wyboru zamieni się w fragment legendy (Klaser). */
     legendChance: z.number().finite().min(0).max(1),
     /** Litość: po tylu odebranych wyborach bez fragmentu następny go zawiera na pewno. */

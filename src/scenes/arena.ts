@@ -198,6 +198,7 @@ import {
   endlessEvent,
   threatTier,
   endlessRewardRooms,
+  endlessWaveData,
   endlessSpawnModifiers,
   planEndlessWave,
 } from '../world/endless';
@@ -1960,6 +1961,7 @@ export class Arena implements Scene {
                     elapsedS: score.elapsedS,
                     kills: 0,
                     roomsCleared,
+                    bonusData: endlessWaveData(score.wave, this.profile),
                     elitesCleared: 0,
                     threatLevel: 0,
                     layerReached: score.wave,

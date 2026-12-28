@@ -32,6 +32,7 @@ import { createSquadPicker } from '../squadPicker';
 import { squadParam } from '../../allies/roster';
 import { missionArt, missionArtImage } from '../missionArt';
 import { missionIcon } from './missionIcons';
+import { runRewardsConfig } from '../../progression/runRewardCards';
 import type { MissionIconKind } from './missionIcons';
 import './missionsPanel.css';
 
@@ -191,7 +192,9 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     firstClear.textContent = !mission?.level
       ? ''
       : completedFor(mission).includes(mission.id)
-        ? text.firstClear.claimed
+        ? fill(text.firstClear.claimed, {
+            percent: Math.round(runRewardsConfig.missionRepeatMult * 100),
+          })
         : fill(text.firstClear.reward, {
             data: mission.rewards.firstClear.data,
           });

@@ -279,7 +279,7 @@ it('przywraca alarm i premię z checkpointu; późny alarm nie odbiera zdobytej 
   });
 });
 
-it('wypłaca premię w tej samej transakcji co wynik, także przy powtórce', async () => {
+it('wypłaca premię w tej samej transakcji co wynik, tylko raz mimo powtórki', async () => {
   const finish = async (store: SaveStore, silent: boolean) => {
     const { commands, scene } = await setup(store);
     commands.execute('objective done krata');
@@ -294,8 +294,10 @@ it('wypłaca premię w tej samej transakcji co wynik, także przy powtórce', as
   for (let attempt = 1; attempt <= 2; attempt++) {
     const a = await finish(quiet, true),
       b = await finish(loud, false);
-    expect(a.data - b.data).toBe(attempt * 20);
-    expect(a.lastRuns[0]!.rewards.data - b.lastRuns[0]!.rewards.data).toBe(20);
+    expect(a.data - b.data).toBe(20);
+    expect(a.lastRuns[0]!.rewards.data - b.lastRuns[0]!.rewards.data).toBe(
+      attempt === 1 ? 20 : 0,
+    );
   }
 });
 

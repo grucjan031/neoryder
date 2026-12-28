@@ -14,7 +14,13 @@ import {
   settleHideout,
 } from '../../src/progression/hideout';
 import { loadImplantDefinitions } from '../../src/progression/implants';
-import { defaultMetaRules, MetaManager } from '../../src/progression/meta';
+import missionTimes from '../../docs/bot-misje.json';
+import { typicalSummary } from '../../src/balance/metaSim';
+import {
+  computeRunRewards,
+  defaultMetaRules,
+  MetaManager,
+} from '../../src/progression/meta';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import {
   isEarlyDeathRun,
@@ -26,7 +32,11 @@ import { weaponDefinitions } from '../../src/combat/weapons/weaponSchema';
 import { moduleDefinitions } from '../../src/progression/moduleSchema';
 import { RunScene } from '../../src/scenes/run';
 import { CommandRegistry } from '../../src/ui/debugCommands';
-import { endlessProfiles, endlessRewardRooms } from '../../src/world/endless';
+import {
+  endlessProfiles,
+  endlessRewardRooms,
+  endlessWaveData,
+} from '../../src/world/endless';
 import { RunManager } from '../../src/world/run';
 import { kuroganeSector } from '../../src/world/sectors';
 import { speedrun } from '../../src/world/speedrun';
@@ -157,21 +167,21 @@ describe('audyt ekonomii — poprawki błędów', () => {
     }
   });
 
-  it('idleClock i settleHideout egzekwują łączny limit 24 h nieobecności nawet po wielu przerwach', () => {
+  it('idleClock i settleHideout egzekwują łączny limit 8 h nieobecności nawet po wielu przerwach', () => {
     const rules = {
       playGapMs: hideoutUpgrades.clock.playGapS * 1000,
       awayCapMs: hideoutUpgrades.income.awayCapH * HOUR_MS,
     };
     let clock = startIdleClock(0);
-    // Pięć 30-godzinnych przerw bez wejścia do kryjówki nie może dać więcej niż 24 h.
+    // Pięć 30-godzinnych przerw bez wejścia do kryjówki nie może dać więcej niż 8 h.
     for (let day = 1; day <= 5; day += 1)
       clock = advanceIdleClock(clock, day * 30 * HOUR_MS, rules);
-    expect(clock.awayMs).toBe(24 * HOUR_MS);
+    expect(clock.awayMs).toBe(8 * HOUR_MS);
 
     const state = { tiers: { hackers: 1 }, carry: 0, earned: 0 };
     const capped = settleHideout(state, { playMs: 0, awayMs: 100 * HOUR_MS });
-    expect(capped.awayMs).toBe(24 * HOUR_MS);
-    expect(capped.total).toBe(Math.floor(hideoutIncome(state).away * 24));
+    expect(capped.awayMs).toBe(8 * HOUR_MS);
+    expect(capped.total).toBe(Math.floor(hideoutIncome(state).away * 8));
   });
 
   it('claimRunRewardCard przyznaje naszywkę poziom-10 przy awansie kartą XP', () => {
@@ -278,6 +288,81 @@ describe('audyt ekonomii — spójność liczb po korekcie', () => {
     expect(endlessRewardRooms(15, profile)).toBe(3);
     expect(endlessRewardRooms(30, profile)).toBe(6);
     expect(endlessRewardRooms(60, profile)).toBe(6);
+  });
+
+  it('freeplay płaci za każdą falę powyżej piątej, a Nieskończona strefa nie', () => {
+    const profile = endlessProfiles.get('freeplay')!;
+    expect(endlessWaveData(5, profile)).toBe(0);
+    expect(endlessWaveData(6, profile)).toBe(2);
+    expect(endlessWaveData(10, profile)).toBe(13);
+    expect(endlessWaveData(30, profile)).toBe(150);
+    expect(endlessWaveData(30, endlessProfiles.get('endless')!)).toBe(0);
+    const pay = (bonusData?: number) => {
+      const meta = new MetaManager(createStarterMetaState());
+      return meta.applyRun(
+        {
+          outcome: 'death',
+          seed: 'fala-30',
+          loadoutId: 'custom',
+          elapsedS: 1700,
+          kills: 0,
+          roomsCleared: 6,
+          elitesCleared: 0,
+          threatLevel: 0,
+          layerReached: 30,
+          implants: [],
+          damage: { melee: 0, power: 0, gun: 0, other: 0 },
+          ...(bonusData === undefined ? {} : { bonusData }),
+        },
+        'fala-30',
+      ).rewards.data;
+    };
+    expect(pay(150) - pay()).toBe(150);
+  });
+
+  it('szybka śmierć w pierwszym pokoju nie płaci lepiej niż wygrany run', () => {
+    const { earlyDeathData, earlyDeathZeroKillData } = runRewardsConfig.scaling;
+    // Najkrótsza realna próba z jednym zabójstwem: ok. 30 s z wczytaniem.
+    expect(earlyDeathData * 120).toBeLessThan(700);
+    expect(earlyDeathZeroKillData).toBe(0);
+  });
+
+  it('powtarzanie żadnej misji nie zarabia szybciej niż wygrany run', () => {
+    const { rewards } = defaultMetaRules.progression;
+    // Najskromniejsza karta NOX za wygraną, bez premii za elity i bez rozbiórki sprzętu.
+    const noxCard = runRewardsConfig.stock.find(
+      (s) => s.kind === 'data',
+    )!.amount;
+    for (const entry of defaultMetaRules.threat) {
+      const win = typicalSummary(
+        { name: 'Zwycięstwo', outcome: 'victory', layer: 8 },
+        entry.level,
+      );
+      const winRate =
+        (computeRunRewards(win, entry, rewards).data +
+          noxCard * entry.rewardMult) /
+        win.elapsedS;
+      for (const run of missionTimes.normal) {
+        if (!run.success) continue;
+        // Czas bota ×1,5 plus 30 s wczytania i odprawy; 6 zabójstw na minutę.
+        const seconds = run.time * 1.5 + 30;
+        const repeat =
+          computeRunRewards(
+            {
+              outcome: 'victory',
+              roomsCleared: 0,
+              elitesCleared: 0,
+              kills: Math.round(run.time / 10),
+            },
+            entry,
+            rewards,
+          ).data * runRewardsConfig.missionRepeatMult;
+        expect(
+          repeat / seconds,
+          `${run.id} na Z${entry.level}`,
+        ).toBeLessThanOrEqual(winRate);
+      }
+    }
   });
 
   it('Kurogane daje wystarczająco kredytów na zakup Rare w sklepie na Warstwie 3', () => {

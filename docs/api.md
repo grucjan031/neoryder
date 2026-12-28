@@ -2111,6 +2111,7 @@ interface RunState {
 interface RunSummary {
   // ...pola F3...
   elitesCleared: number; // ukończone węzły typu elite
+  bonusData?: number;    // NOX bez mnożnika zagrożenia (fale trybu swobodnego, endlessWaveData)
   threatLevel: number;
 }
 ```
@@ -2780,7 +2781,7 @@ spotkania zakończone przed checkpointem, czas, zamrożony ekwipunek i flagę uk
 Zapisy są szeregowane. Cel done jest zapisywany od razu; śmierć zachowuje cele done,
 zeruje częściowe interakcje i spotkania po checkpoincie. Ukończony rekord pozostaje
 do udanego rozliczenia meta, potem jest usuwany. Pierwsze ukończenie misji liniowej daje zwykłe nagrody runu z `computeRunRewards` oraz jednorazowy bonus `firstClear`, każde kolejne ukończenie daje same zwykłe nagrody runu, a próba nieukończona daje 0 nagród.
-`MetaManager.applyRun` chroni tę samą próbę przez `appliedRunIds`, a bonus `firstClear` przez `campaign.completed`.
+`MetaManager.applyRun` chroni tę samą próbę przez `appliedRunIds`, a bonus `firstClear` przez `campaign.completed`. Powtórka misji liniowej płaci `missionRepeatMult` zwykłej nagrody. `claimMissionBonuses(missionId, bonuses: { id, data }[]): ReadonlyMap<id, NOX>` wypłaca premie za cele dodatkowe raz na zapis (`campaign.paidBonuses?: string[]`) i zwraca tylko kwoty wypłacone teraz.
 
 Scena: `?scene=mission&mission=m01-maszty[&continue=1]`. Debug: `mission start <id>`,
 `checkpoint <id>`, `objective done <id>`, `encounter clear`; `query('mission')`

@@ -123,7 +123,12 @@ export interface MetaState {
   hubRecords?: Record<string, number>;
   /** Rozbudowa kryjówki (`src/progression/hideout.ts`); brak pola = nic nie kupiono. */
   hideout?: import('../progression/hideout').HideoutState;
-  campaign: { completed: string[]; pendingDebrief: string | null };
+  campaign: {
+    completed: string[];
+    pendingDebrief: string | null;
+    /** Wypłacone premie za cele dodatkowe (`<misja>:<premia>`); brak pola = żadna. */
+    paidBonuses?: string[];
+  };
   /** Łączne doświadczenie; poziom wynika z krzywej w danych. */
   xp: number;
   /** NOX — jedyna trwała waluta (id `data` ze starszych wersji). */

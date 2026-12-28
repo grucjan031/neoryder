@@ -362,7 +362,7 @@ ataków innych wrogów.
 
 ### Freeplay po kampanii
 
-Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
+Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Dodatkowo każda ukończona fala powyżej piątej płaci NOX równe jednej trzeciej swojego numeru (`waveData`), np. 13 NOX do fali 10 i 150 do fali 30. W modelu daje to ok. 700–870 NOX/h przy każdej długości próby, czyli tyle co wygrany run bez zagrożenia (ok. 770). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
 
 # Tryby R19
 

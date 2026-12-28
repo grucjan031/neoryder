@@ -61,7 +61,7 @@ describe('panel rozbudowy', () => {
     ).toHaveLength(10);
     expect(panel.root.textContent).toContain(text.levels[0]);
     expect(panel.root.textContent).toContain('Do poziomu 2: 1 zakup');
-    expect(panel.root.textContent).toContain('24 h');
+    expect(panel.root.textContent).toContain('8 h');
   });
   it('kupuje, zapisuje i zachowuje fokus na tej samej karcie po odświeżeniu', async () => {
     const { panel, manager, save, button } = setup();

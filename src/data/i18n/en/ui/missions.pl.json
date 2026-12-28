@@ -10,7 +10,7 @@
     },
     "firstClear": {
       "reward": "First clear: +{data} NOX",
-      "claimed": "First-clear reward claimed"
+      "claimed": "First-clear reward claimed. Replays pay {percent}% of the usual reward."
     },
     "groups": {
       "side": "CONTRACTS",

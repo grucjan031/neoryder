@@ -129,7 +129,7 @@ it('ukończona misja pokazuje odebraną nagrodę', () => {
     .querySelector<HTMLButtonElement>('[data-mission="m01-maszty"]')!
     .click();
   expect(panel.root.querySelector('[data-first-clear]')!.textContent).toBe(
-    text.missions.firstClear.claimed,
+    text.missions.firstClear.claimed.replace('{percent}', '25'),
   );
 });
 
