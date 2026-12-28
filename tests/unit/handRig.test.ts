@@ -160,7 +160,7 @@ describe('hand data and joints', () => {
 
 describe('FPP items and offhand', () => {
   it.each([plasmaBladeDefinition, staffBladeDefinition, twinBladesDefinition])(
-    'keeps $id below the centre with its tip inclined inward and forward',
+    'keeps $id forward with its idle grip below the centre',
     async (definition) => {
       const blade = keep(new FppBlade(definition));
       await blade.load(false);
@@ -172,6 +172,9 @@ describe('FPP items and offhand', () => {
         ? [blade.mainHand, blade.offHand]
         : [blade.mainHand]
       ).entries()) {
+        expect(blade.supportMatrix() !== null).toBe(
+          definition === plasmaBladeDefinition,
+        );
         const item = items[index]!;
         const direction = new Vector3(0, 0, -1).transformDirection(item.matrix);
         // Pochylenie liczone na ekranie (rzut perspektywiczny z kamery w 0, patrzącej w -Z),
@@ -181,11 +184,23 @@ describe('FPP items and offhand', () => {
         const dx = tip.x / -tip.z - hilt.x / -hilt.z;
         const dy = tip.y / -tip.z - hilt.y / -hilt.z;
         const inward = (Math.atan2(Math.abs(dx), dy) * 180) / Math.PI;
-        expect(inward).toBeGreaterThanOrEqual(2);
-        expect(inward).toBeLessThanOrEqual(12);
-        expect(dx * hilt.x).toBeLessThan(0);
+        if (definition === plasmaBladeDefinition) {
+          // Pozycja przy prawym boku: cała klinga po prawej od celownika.
+          expect(hilt.x).toBeGreaterThan(0);
+          expect(dx).toBeGreaterThan(0);
+          expect(inward).toBeGreaterThan(20);
+          expect(inward).toBeLessThan(45);
+        } else {
+          expect(inward).toBeGreaterThanOrEqual(2);
+          expect(inward).toBeLessThanOrEqual(12);
+          expect(dx * hilt.x).toBeLessThan(0);
+        }
         expect(direction.z).toBeLessThan(0);
-        expect(item.matrix.elements[13]).toBeLessThanOrEqual(-0.3);
+        expect(item.matrix.elements[13]).toBeLessThanOrEqual(
+          definition === plasmaBladeDefinition
+            ? bladeGrip.twoHandPosition[1]
+            : bladeGrip.idlePosition[1],
+        );
         const socket = rig.root.matrix
           .clone()
           .multiply(rig.socketMatrix('socket_blade'));
@@ -264,6 +279,7 @@ describe('FPP items and offhand', () => {
     });
     expect(worldVisible(blade.mainHand.root)).toBe(true);
     expect(blade.root.children[0]!.visible).toBe(false);
+    expect(blade.supportMatrix()).toBeNull();
     closeMatrix(blade.mainHand.root.matrix, rest);
     const expected = keep(new HandRig('R'));
     expected.setPose('open', 'open', 0);
@@ -286,6 +302,67 @@ describe('FPP items and offhand', () => {
     }
     staff.place(identity, idle);
     expect(staff.mainHand.root.visible).toBe(true);
+  });
+
+  it('po geście wraca do dolnego chwytu także na poruszającym się ostrzu', () => {
+    const bus = new EventBus();
+    const blade = keep(new FppBlade());
+    const left = keep(new FppOffhand(bus, 1));
+    const camera = new Matrix4().makeRotationY(1).setPosition(3, 2, 1);
+    const place = (dt: number) =>
+      left.place(camera, dt, 'blade', false, blade.supportMatrix());
+    blade.place(camera, idle);
+    place(0);
+    expect(left.root.visible).toBe(true);
+    const rest = left.root.matrix.clone();
+    bus.emit('power_used', { user: 1, power: 'push' });
+    place(tuning.hands.castS / 2);
+    expect(left.root.matrix.equals(rest)).toBe(false);
+    blade.place(camera, { ...idle, state: 'blocking' });
+    blade.place(camera, { ...idle, state: 'blocking' }, 1);
+    place(tuning.hands.castS);
+    closeMatrix(
+      left.root.matrix.clone().multiply(left.rig.socketMatrix('socket_blade')),
+      blade.supportMatrix()!,
+    );
+  });
+
+  it('utrzymuje zamach po puszczeniu naładowanego ataku i od razu prowadzi cięcie', () => {
+    const blade = keep(new FppBlade());
+    settle(blade, { ...idle, state: 'charging', charge: 1 });
+    const item = blade.root.children[0]!;
+    const charged = item.matrix.clone();
+    const heavy = { ...idle, state: 'heavy', phase: 'windup' } as const;
+    blade.place(identity, heavy);
+    blade.place(
+      identity,
+      { ...heavy, phaseT: 0.5 },
+      tuning.melee.heavyWindupS / 2,
+    );
+    closeMatrix(item.matrix, charged);
+    blade.place(identity, { ...heavy, phase: 'active', phaseT: 0.5 });
+    expect(item.matrix.elements[14]).toBeLessThan(charged.elements[14]);
+  });
+
+  it('cofa broń, przekracza punkt spoczynku i wygasza odrzut niezależnie od FPS', () => {
+    const bus = new EventBus();
+    const gun = keep(new FppBlaster(bus, 1));
+    const z = () => gun.root.matrix.elements[14];
+    gun.place(identity, 0);
+    const rest = z();
+    const fire = () =>
+      bus.emit('weapon_fired', { owner: 1, weapon: 'blaster' });
+    fire();
+    gun.place(identity, 0);
+    expect(z()).toBeGreaterThan(rest);
+    gun.place(identity, 0.1);
+    expect(z()).toBeLessThan(rest);
+    const after = gun.root.matrix.clone();
+    fire();
+    for (let i = 0; i < 6; i++) gun.place(identity, 1 / 60);
+    closeMatrix(gun.root.matrix, after);
+    for (let i = 0; i < 60; i++) gun.place(identity, 1 / 60);
+    expect(z()).toBeCloseTo(rest, 5);
   });
 
   it('attaches the gun to the right hand and squeezes its finger only for the owner shot', async () => {
@@ -570,6 +647,8 @@ describe('ręka jako część ciała', () => {
   const views: [string, BladeView][] = [
     ['spoczynek', idle],
     ['garda', { ...idle, state: 'blocking' }],
+    ['dash', { ...idle, state: 'dashCut' }],
+    ['rozbita garda', { ...idle, guardBrokenS: tuning.melee.guardBreakLockS }],
     ['ładowanie', { ...idle, state: 'charging', charge: 1 }],
     ...([1, 2, 3] as const).flatMap((stage) =>
       [0, 0.3, 0.6, 1].map((phaseT): [string, BladeView] => [
@@ -607,14 +686,50 @@ describe('ręka jako część ciała', () => {
       await blade.load();
       settle(blade, view);
       blade.root.updateMatrixWorld(true);
-      const upper = blade.mainHand.root.getObjectByName('upperarm')!;
-      // Koniec rękawa: 0,33 m za łokciem wzdłuż kości.
-      const end = upper.localToWorld(new Vector3(0, 0.33, 0));
-      expect(end.z).toBeGreaterThan(-0.03);
-      const wrist = blade.mainHand.root.getObjectByName('wrist')!;
+      const left = keep(new FppOffhand(new EventBus(), 1));
+      await left.load();
+      left.place(identity, 0, 'blade', false, blade.supportMatrix());
+      const relative = blade.root.children[0]!.matrix.clone()
+        .invert()
+        .multiply(left.root.matrix)
+        .multiply(left.rig.socketMatrix('socket_blade'));
       expect(
-        2 * Math.acos(Math.min(1, Math.abs(wrist.quaternion.w))),
-      ).toBeLessThan(tuning.hands.arm.wristMaxRad + 0.01);
+        new Vector3()
+          .setFromMatrixPosition(relative)
+          .distanceTo(new Vector3(0, 0, bladeGrip.supportOffsetM)),
+      ).toBeLessThan(1e-5);
+      // Dłonie nie powinny przekręcać się względem siebie podczas zamachu.
+      closeMatrix(
+        relative,
+        new Matrix4()
+          .makeRotationZ(bladeGrip.supportRollRad)
+          .setPosition(0, 0, bladeGrip.supportOffsetM),
+      );
+      if (view === idle) {
+        const wrist = (rig: HandRig) =>
+          rig.root.getObjectByName('wrist')!.getWorldPosition(new Vector3());
+        const rightWrist = wrist(blade.mainHand);
+        const leftWrist = wrist(left.rig);
+        expect(leftWrist.x).toBeLessThan(rightWrist.x);
+        expect(leftWrist.y).toBeLessThan(rightWrist.y);
+        for (const rig of [left.rig, blade.mainHand]) {
+          const joint = rig.root
+            .getObjectByName('upperarm')!
+            .getWorldPosition(new Vector3());
+          expect(joint.y).toBeLessThan(wrist(rig).y);
+          expect(joint.z).toBeGreaterThan(wrist(rig).z);
+        }
+      }
+      for (const rig of [blade.mainHand, left.rig]) {
+        const upper = rig.root.getObjectByName('upperarm')!;
+        // Koniec rękawa: 0,33 m za łokciem wzdłuż kości.
+        const end = upper.localToWorld(new Vector3(0, 0.33, 0));
+        expect(end.z).toBeGreaterThan(-0.03);
+        const wrist = rig.root.getObjectByName('wrist')!;
+        expect(
+          2 * Math.acos(Math.min(1, Math.abs(wrist.quaternion.w))),
+        ).toBeLessThan(tuning.hands.arm.gripWristMaxRad + 0.01);
+      }
     },
   );
 

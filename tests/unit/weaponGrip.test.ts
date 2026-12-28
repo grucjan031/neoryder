@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Euler, Matrix4 } from 'three';
+import { FppOffhand } from '../../src/render/fppOffhand';
+import { tuning } from '../../src/core/tuning';
+import { Euler, Matrix4, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {
   loadWeapon,
@@ -68,6 +70,78 @@ describe('chwyt broni (pole grip)', () => {
     }
     expect(weaponGripOfModel('brak_modelu')).toBeUndefined();
   });
+
+  it.each([
+    'pistol',
+    'blaster',
+    'revolver',
+    'stunner',
+    'empPistol',
+    'grawiton',
+  ])(
+    '%s: dłoń podpierająca obejmuje palce prawej od przodu, kciuki są nad małymi palcami',
+    async (weapon) => {
+      vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(
+        async (url) => {
+          const bytes = readFileSync(`public${url}`);
+          return new GLTFLoader().parseAsync(new Uint8Array(bytes).buffer, '');
+        },
+      );
+      const bus = new EventBus();
+      const gun = new FppBlaster(bus, 1, {
+        modelOf: (id) => weaponDefinitions.get(id)?.model,
+      });
+      const left = new FppOffhand(bus, 1);
+      const camera = new Matrix4().makeRotationY(0.5).setPosition(3, 2, 1);
+      try {
+        bus.emit('weapon_switched', { owner: 1, weapon, slot: 0 });
+        await Promise.all([gun.load(), left.load()]);
+        for (const aim of [0, 1]) {
+          for (const firing of [false, true]) {
+            if (firing) bus.emit('weapon_fired', { owner: 1, weapon });
+            gun.place(camera, firing ? 0 : 0.1, aim);
+            left.place(
+              camera,
+              0,
+              'gun',
+              false,
+              gun.supportMatrix(),
+              gun.supportPose,
+            );
+            const inverse = gun.root.matrix.clone().invert();
+            const point = (rig: typeof gun.hand, name: string) =>
+              rig.root
+                .getObjectByName(name)!
+                .getWorldPosition(new Vector3())
+                .applyMatrix4(inverse);
+            for (const rig of [gun.hand, left.rig]) {
+              expect(point(rig, 'index_1').y).toBeGreaterThan(
+                point(rig, 'pinky_1').y,
+              );
+              expect(point(rig, 'thumb_3').y).toBeGreaterThan(
+                point(rig, 'middle_1').y,
+              );
+              const joint = rig.root.getObjectByName('wrist')!;
+              expect(2 * Math.acos(Math.abs(joint.quaternion.w))).toBeLessThan(
+                tuning.hands.arm.gripWristMaxRad + 0.001,
+              );
+            }
+            expect(point(left.rig, 'wrist').x).toBeLessThan(
+              point(gun.hand, 'wrist').x,
+            );
+            expect(point(left.rig, 'index_2').z).toBeLessThan(
+              point(gun.hand, 'middle_2').z,
+            );
+            expect(point(left.rig, 'index_1').x).toBeLessThan(0);
+            expect(point(left.rig, 'index_3').x).toBeGreaterThan(0);
+          }
+        }
+      } finally {
+        gun.dispose();
+        left.dispose();
+      }
+    },
+  );
 
   it('FppBlaster stawia dłoń i pozę według chwytu bieżącego modelu', async () => {
     vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(

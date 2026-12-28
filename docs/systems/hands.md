@@ -120,12 +120,21 @@ spoczynku, gardy, ładowania, wszystkich cięć i kontry.
 - `socketPosition`: `[0, 0.039, -0.08544]` m względem roota dłoni — rękojeść
   jest o 3,2 mm bliżej wnętrza dłoni, między kciukiem a zgiętymi palcami.
   Blender zapisuje gniazdo w obu GLB; po zmianie tej wartości przebuduj modele.
-- `idlePosition`: `[0.24, -0.30, -0.40]` m w układzie kamery — o 4 cm niżej.
+- Dla kija i bliźniaczych ostrzy `idlePosition`: `[0.24, -0.30, -0.40]` m w układzie kamery — o 4 cm niżej.
 - `idleRotation`: `[0.923, -0.477, 1.09]` rad Euler **YXZ** — dawna poza
   `[0.9, -0.7, 0.8]` obrócona w układzie kamery o 0,16 rad wokół osi widzenia
   (czubek ku środkowi) i o 0,08 rad do przodu. Na ekranie ostrze pochyla się
   o kilka stopni ku środkowi kadru zamiast na zewnątrz; ręka nadal wchodzi z prawego
   dolnego rogu. Test `handRig.test.ts` mierzy to pochylenie w rzucie perspektywicznym.
+- `twoHandPosition` i `twoHandRotation` określają spoczynek pojedynczego ostrza,
+  a `twoHandBlockPosition` i `twoHandBlockRotation` gardę (metry, radiany YXZ).
+  Ostrze w spoczynku idzie ukośnie w górę po prawej stronie celownika.
+  Prawa dłoń leży przy emiterze, lewa 8,8 cm niżej (`supportOffsetM`).
+  Rozstaw i kąt (`supportRollRad`) pozostają stałe. Oba łokcie schodzą poniżej
+  nadgarstków. Kciuki zamykają chwyt z przeciwnych stron.
+- `twoHandSwings` zawiera początek, środek i koniec każdego cięcia jako pary
+  pozycji i obrotu YXZ. Obie dłonie poruszają się razem z rękojeścią.
+  Osobne pozy mają dash-cięcie i rozbicie gardy (`twoHandDash`, `twoHandBroken`).
 - `offhandDropM`: `0.02` m — lewy chwyt bliźniaczych jest lustrzany i niższy.
 
 Dane waliduje zod w `src/render/handPoses.ts`; `FppBlade` używa ich dla
@@ -180,7 +189,14 @@ lewa dłoń (`supportPistol`, palce zawinięte) obejmuje rękojeść z przodu i 
 na prawej dłoni, a przedramię schodzi skosem w lewy dół kadru (`grip.support` w
 `pistol.json` / `blaster.json`; blaster ma węzeł `support` 2 cm niżej, stąd wyższe `offset.y`).
 
-Wynik pomiaru (mm; ujemne = przenikanie; luz liczony na paliczkach środkowego,
+Limit zgięcia nadgarstków w tych chwytach i przy ostrzu wynosi 0,68 rad
+(`tuning.hands.arm.gripWristMaxRad`). Przy geście mocy przejście do ogólnego
+limitu przebiega wraz ze zmianą pozy. W chwycie pistoletowym palce lewej ręki
+otaczają prawą od przodu, wskazujący leży ponad małym palcem. Prawy kciuk
+obejmuje tył chwytu. Przy strzale zgina się tylko prawy palec wskazujący.
+Test `weaponGrip.test.ts` sprawdza położenia kości w układzie broni z biodra i przy celowaniu.
+
+Wynik pomiaru dla wcześniejszej kalibracji (mm; ujemne = przenikanie; luz liczony na paliczkach środkowego,
 serdecznego, małego i dystalnym wskazującego oraz `thumb_2/3`):
 
 | Broń           | prawa: min / maks. luz | wskazujący do spustu  | lewa: min / maks. luz |
@@ -277,7 +293,9 @@ Bronie dwuręczne (węzeł `support` przed chwytem: rifle, scatter, sniper_rifle
 
 ### Gest mocy i wolna lewa dłoń
 
-`FppOffhand` przy pojedynczym ostrzu trzyma lewą dłoń schowaną poniżej dolnej krawędzi kadru (niewidoczną); wjeżdża tylko na czas gestu mocy.
+Przy pojedynczym ostrzu (także żywiołowym) `FppOffhand` utrzymuje chwyt oburącz
+podczas cięć, gardy i inspekcji. Do gestu puszcza rękojeść i wraca do jej bieżącej pozycji.
+W locie ostrza i przy kiju lewa ręka jest widoczna tylko podczas gestu.
 `power_used` właściciela wyzwala gest `open`: szybkie wysunięcie dłoni,
 następnie wolniejszy powrót w czasie `castS` czasu klatki. Przy broni lewa
 dłoń płynnie opuszcza `support` i wraca do jego aktualnej transformacji.
@@ -291,10 +309,18 @@ spoczynkowa i kolor cyan. Nasłuch zdarzenia jest odpinany w `dispose()`.
 
 Pozy i łuki są w `src/render/bladePoses.ts`: poza to położenie rękojeści i kierunek klingi, a skręt dłoni
 wynika z położenia łokcia. Cięcie ma zamach, środek i koniec (łuk po krzywej), potem krótki rozpęd
-w tę samą stronę i powrót do postawy. Osobne ruchy mają: kontra (pchnięcie), dash-cięcie, rozbita
+w tę samą stronę i powrót do postawy. Fazy jednego cięcia przechodzą bez dodatkowego
+wygładzania. Ciężki atak po puszczeniu LPM utrzymuje zamach i rusza z zatrzymania. Osobne ruchy mają: kontra (pchnięcie), dash-cięcie, rozbita
 garda i rzut. Przy zmianie ruchu różnica między pozą z ekranu a nową wygasa w 0,04–0,16 s, więc nic
 nie przeskakuje. Po parowaniu klinga odskakuje na przemian w lewo i w prawo (mocniej po idealnym),
 cios na gardę cofa ją ku graczowi, a gotowa kontra rozjaśnia ostrze. Liczby: `tuning.hands.swing`.
+
+### Odrzut broni palnej
+
+Po strzale broń najpierw cofa się, lufa podnosi się z lekkim opóźnieniem,
+a powrót przechodzi nieznacznie przez punkt spoczynku. Tłumienie i amplitudy
+ustawia `tuning.weapons.viewRecoil`. W pełnym ADS znika podrzut kątowy.
+Ruch jest kosmetyczny i nie zmienia toru pocisku.
 
 ### Zamiana i kołysanie
 
@@ -348,4 +374,4 @@ i kołysanie bez utrudniania celowania. Szybkie sceny kontrolne:
 
 ## Gadżety (slot 4)
 
-Gadżety (`stunner`, `empPistol`) trzymane są jak pistolet (chwyt jednoręczny), kalibracja z `tools/blender/weapons_v2_calibration.json`. Klawisz 4 wyciąga gadżet jak broń palną (`weapon_switched` ze `slot` = indeks gadżetu w `loadout.weapons`); HUD oznacza go klasą `hud__gadget--active`.
+Gadżety (`stunner`, `empPistol`) trzymane są jak pistolet (chwyt oburącz), kalibracja z `tools/blender/weapons_v2_calibration.json`. Klawisz 4 wyciąga gadżet jak broń palną (`weapon_switched` ze `slot` = indeks gadżetu w `loadout.weapons`); HUD oznacza go klasą `hud__gadget--active`.

@@ -180,6 +180,14 @@ function fallbackHand(side: 'R' | 'L'): Group {
 /** Oś przedramienia w układzie dłoni (jak w generatorze: łokieć w +Z). */
 const FOREARM = new Vector3(0, 0, 1);
 const IDENTITY = new Quaternion();
+const CLOSE_GRIPS = new Set<HandPose>([
+  'gripBlade',
+  'gripGun',
+  'gripGunFire',
+  'gripPistol',
+  'gripPistolFire',
+  'supportPistol',
+]);
 
 /** Sztywne przeguby; orientacje póz zawsze względem zapamiętanego spoczynku. */
 export class HandRig {
@@ -289,11 +297,17 @@ export class HandRig {
     this.from = from;
     this.to = to;
     this.mix = Math.max(0, Math.min(1, t));
+    // Kciuk zamyka się po przeciwnej stronie chwytu. Odbicie pozy wokół X
+    // zmienia znaki obrotu Y i Z, bez odbijania geometrii dłoni.
+    const fromSign = this.side === 'L' && from === 'gripBlade' ? -1 : 1;
+    const toSign = this.side === 'L' && to === 'gripBlade' ? -1 : 1;
     for (const [name, { node, rest }] of this.joints) {
       const anglesA = handPoses[from][name];
       const anglesB = handPoses[to][name];
-      this.a.copy(rest).multiply(newRotation(anglesA, this.e, this.b));
-      newRotation(anglesB, this.e, this.b).premultiply(rest);
+      this.a
+        .copy(rest)
+        .multiply(newRotation(anglesA, this.e, this.b, fromSign));
+      newRotation(anglesB, this.e, this.b, toSign).premultiply(rest);
       node.quaternion.copy(this.a).slerp(this.b, this.mix);
     }
   }
@@ -373,7 +387,11 @@ export class HandRig {
     axis.applyQuaternion(q.copy(hand).invert());
     bend.setFromUnitVectors(FOREARM, axis);
     const angle = 2 * Math.acos(Math.min(1, Math.abs(bend.w)));
-    if (angle > t.wristMaxRad) bend.slerp(IDENTITY, 1 - t.wristMaxRad / angle);
+    // Podczas gestu ograniczenie zmienia się razem z pozą palców.
+    const from = CLOSE_GRIPS.has(this.from) ? t.gripWristMaxRad : t.wristMaxRad;
+    const to = CLOSE_GRIPS.has(this.to) ? t.gripWristMaxRad : t.wristMaxRad;
+    const limit = Math.min(t.wristMaxRad, from + (to - from) * this.mix);
+    if (angle > limit) bend.slerp(IDENTITY, 1 - limit / angle);
     const joint = this.joints.get('wrist')!;
     // Korzeń obraca się z przedramieniem, a nadgarstek odkręca dłoń na miejsce.
     this.root.matrix.multiply(m.makeRotationFromQuaternion(bend));
@@ -414,7 +432,13 @@ function newRotation(
   angles: readonly [number, number, number] | undefined,
   e: Euler,
   q: Quaternion,
+  sign: number,
 ): Quaternion {
-  e.set(angles?.[0] ?? 0, angles?.[1] ?? 0, angles?.[2] ?? 0, 'XYZ');
+  e.set(
+    angles?.[0] ?? 0,
+    sign * (angles?.[1] ?? 0),
+    sign * (angles?.[2] ?? 0),
+    'XYZ',
+  );
   return q.setFromEuler(e);
 }

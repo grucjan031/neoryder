@@ -157,7 +157,9 @@ export class FppViewModel {
       frameDt,
       shown,
       this.definition.offhand,
-      this.blaster.supportMatrix(),
+      shown === 'blade'
+        ? this.blade.supportMatrix()
+        : this.blaster.supportMatrix(),
       this.blaster.supportPose,
     );
     this.offhand.root.visible &&= visible;

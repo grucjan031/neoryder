@@ -110,8 +110,18 @@ export const POSE_IDLE = eulerPose(
   bladeGrip.idlePosition,
   bladeGrip.idleRotation,
 );
+export const TWO_HAND_IDLE = eulerPose(
+  bladeGrip.twoHandPosition,
+  bladeGrip.twoHandRotation,
+);
 /** Garda: ostrze ukośnie przez kadr (rękojeść z prawego dołu, czubek w lewym górnym), środek wolny. */
 export const POSE_BLOCK = eulerPose([0.17, -0.22, -0.4], [0.5, 0.89, 1.0]);
+export const TWO_HAND_DASH = eulerPose(...bladeGrip.twoHandDash);
+export const TWO_HAND_BROKEN = eulerPose(...bladeGrip.twoHandBroken);
+export const TWO_HAND_BLOCK = eulerPose(
+  bladeGrip.twoHandBlockPosition,
+  bladeGrip.twoHandBlockRotation,
+);
 /** Lewa dłoń bliźniaczych ostrzy: niżej, między bronią palną a środkiem ekranu. */
 export const OFF_IDLE = mirrorPose(POSE_IDLE);
 OFF_IDLE.pos.y -= bladeGrip.offhandDropM;
@@ -127,6 +137,19 @@ export const BROKEN_POSE = aimPose([0.34, -0.3, -0.42], [0.66, 0.3, -0.69]);
 /** Dłoń zaraz po rzucie, wyciągnięta za ostrzem. */
 export const THROW_POSE = aimPose([0.12, -0.17, -0.66], [-0.1, 0.55, -0.82]);
 
+// Przy oburęcznym prowadzeniu klingi skręt całego chwytu wynika z obu ramion.
+export const TWO_HAND_SWINGS: Record<string, Swing> = Object.fromEntries(
+  Object.entries(bladeGrip.twoHandSwings).map(
+    ([name, [start, middle, end]]) => [
+      name,
+      {
+        start: eulerPose(...start),
+        middle: eulerPose(...middle),
+        end: eulerPose(...end),
+      },
+    ],
+  ),
+);
 export const SWINGS: Record<string, Swing> = {
   1: swing(
     [
