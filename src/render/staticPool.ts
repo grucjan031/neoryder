@@ -76,6 +76,9 @@ export function poolStaticMeshes(
       if (
         !(object instanceof Mesh) ||
         object.type !== 'Mesh' ||
+        // Instancje też mają typ `Mesh`, ale rysują się innym wywołaniem: zakres `DrawRuns` zostałby
+        // dla następnej siatki, a dołączone instancje by zniknęły.
+        'isInstancedMesh' in object ||
         object === root ||
         object.children.length ||
         object.morphTargetInfluences ||

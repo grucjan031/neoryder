@@ -20,7 +20,7 @@ export function stepStride(
     def.moveSpeed;
   const t = tuning.enemies.directionalGait;
   const lateral = 1 - (1 - t.sideStride) * Math.sin(theta) ** 2;
-  if (charge)
+  if (charge || def.chimera)
     return (
       (walk +
         ((def.animation?.clipStrideM?.Jog_Fwd_Loop ?? walk) - walk) * jog) *
@@ -182,7 +182,7 @@ export function advanceGait(
   else if (degrees < t.reverseDeg - t.hysteresisDeg) next.backwards = false;
   const jog = gaitWeights(
     next.speed,
-    def.moveSpeed,
+    def.chimera?.sprintSpeed ?? def.moveSpeed,
     def.animation?.jogFromSpeedFrac ?? 0.5,
   )[2];
   next.gaitPhase +=
@@ -191,6 +191,7 @@ export function advanceGait(
 
 export type EnemyClip =
   | 'Lost'
+  | 'Death'
   | `Ready${'L' | 'R' | 'B'}`
   | `Claw${'L' | 'R' | 'B'}`
   | 'Idle_Loop'
@@ -243,9 +244,14 @@ export function gaitClipTime(
   duration: number,
   distance: number,
   elapsed: number,
+  phase?: number,
 ): number {
   if (clip !== 'Walk_Loop' && clip !== 'Jog_Fwd_Loop')
     return elapsed % duration;
+  // Chód i bieg Chimery idą jedną fazą, więc w przejściu nogi się nie mijają.
+  // Cofanie zmniejsza fazę, także poniżej zera.
+  if (def.chimera && phase !== undefined)
+    return duration * (((phase % 1) + 1) % 1);
   const stride =
     def.animation?.clipStrideM?.[clip] ??
     def.animation?.strideM ??
@@ -310,6 +316,8 @@ export function selectEnemyAnimation(
   }
   if (snapshot.controlled) return result('Hit_Head', true);
   if (definition.chimera) {
+    if (snapshot.state === 'dead')
+      return result('Death', true, tuning.enemies.chimeraDeathClipS);
     const claw = snapshot.claw ?? 'R';
     if (snapshot.state === 'telegraph')
       return result(`Ready${claw}`, true, definition.telegraphS);
@@ -329,8 +337,7 @@ export function selectEnemyAnimation(
         },
       };
     }
-    if (snapshot.chimeraMode === 'lost' && snapshot.state !== 'dead')
-      return result('Lost');
+    if (snapshot.chimeraMode === 'lost') return result('Lost');
   }
   const attack = bossAttack(definition, snapshot);
   if (attack) return attack;

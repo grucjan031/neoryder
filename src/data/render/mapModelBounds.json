@@ -4668,6 +4668,7 @@
     "max": [0.55, 2.1, 0.55],
     "materials": [
       "mat_cable",
+      "mat_chimera_skin",
       "mat_glass_clear",
       "mat_hivis",
       "mat_light_panel",
@@ -4676,7 +4677,6 @@
       "mat_neon_green",
       "mat_rubber",
       "mat_screen_status",
-      "mat_snow",
       "mat_trim"
     ]
   },
@@ -4685,6 +4685,7 @@
     "max": [1.1, 4.4, 1.1],
     "materials": [
       "mat_cable",
+      "mat_chimera_skin",
       "mat_glass_clear",
       "mat_hazard",
       "mat_hivis",
@@ -4694,7 +4695,6 @@
       "mat_neon_green",
       "mat_rubber",
       "mat_screen_status",
-      "mat_snow",
       "mat_trim"
     ]
   },
@@ -4703,6 +4703,7 @@
     "max": [1.1, 4.4, 1.1],
     "materials": [
       "mat_cable",
+      "mat_chimera_skin",
       "mat_glass_clear",
       "mat_hazard",
       "mat_hivis",
@@ -4713,7 +4714,6 @@
       "mat_neon_violet",
       "mat_rubber",
       "mat_screen_status",
-      "mat_snow",
       "mat_trim"
     ]
   },

@@ -214,6 +214,7 @@ export function deathActor(bus: EventBus, id: number) {
   const ctx = actors.get(bus)?.get(id);
   const enemy = ctx?.enemy;
   if (!enemy || enemy.definition.boss?.deathStyle) return;
+  if (enemy.definition.chimera) return { enemy, clip: 'Death' };
   const clip = deathClip(enemy.definition, enemy.current, ctx?.headshot);
   if (ctx?.available?.has(clip)) return { enemy, clip };
 }

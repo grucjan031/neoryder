@@ -1774,7 +1774,11 @@ it('A8 czas upadku i koniec klipu w podglądzie', () => {
     expect(sample.seconds(metadata[name].durationS)).toBeCloseTo(0.56);
     expect(deathDuration(['#execute'], tuning.enemies, d)).toBe(0);
   }
-  for (const id of ['drone', 'chimera', 'lind', 'kane']) {
+  // Chimera nie ma wspólnego zestawu ruchów, ale pada własnym klipem.
+  expect(
+    deathDuration([], tuning.enemies, enemyDefinitions.get('chimera')!),
+  ).toBe(tuning.enemies.chimeraDeathClipS);
+  for (const id of ['drone', 'lind', 'kane']) {
     expect(deathDuration([], tuning.enemies, enemyDefinitions.get(id)!)).toBe(
       0.34,
     );

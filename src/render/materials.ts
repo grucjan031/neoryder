@@ -13,6 +13,12 @@ import type {
   Object3D,
   WebGLProgramParametersWithUniforms,
 } from 'three';
+import {
+  chimeraKinds,
+  createChimeraMaterial,
+  syncChimeraSkin,
+} from './chimeraSkin';
+import type { ChimeraKind } from './chimeraSkin';
 import { tuning } from '../core/tuning';
 import {
   createUrbanMaterial,
@@ -54,11 +60,14 @@ const clinicSurfaces = {
   },
 } as const;
 type ClinicKind = keyof typeof clinicSurfaces;
-type StyleKind = MaterialKind | 'enemyDark' | 'helixShell' | ClinicKind;
+type StyleKind =
+  MaterialKind | 'enemyDark' | 'helixShell' | ClinicKind | ChimeraKind;
 function isClinicKind(kind: StyleKind): kind is ClinicKind {
   return Object.hasOwn(clinicSurfaces, kind);
 }
-type PaletteKind = Exclude<StyleKind, UrbanKind | ClinicKind>;
+type PaletteKind = Exclude<StyleKind, UrbanKind | ClinicKind | ChimeraKind>;
+const isChimeraKind = (kind: StyleKind): kind is ChimeraKind =>
+  chimeraKinds.includes(kind as ChimeraKind);
 
 function isUrbanKind(kind: StyleKind): kind is UrbanKind {
   return urbanKinds.includes(kind as UrbanKind);
@@ -82,6 +91,7 @@ const names = new Map<string, StyleKind>([
 for (const kind of Object.keys(clinicSurfaces) as ClinicKind[])
   names.set(`mat_${kind}`, kind);
 for (const kind of [
+  ...chimeraKinds,
   ...urbanKinds,
   'neon_amber',
   'neon_green',
@@ -200,15 +210,17 @@ export function getMaterial(kind: StyleKind): StyleMaterial {
   if (existing) return existing;
   const material = isClinicKind(kind)
     ? new MeshStandardMaterial(clinicSurfaces[kind])
-    : isUrbanKind(kind)
-      ? createUrbanMaterial(kind)
-      : kind === 'world' ||
-          kind === 'enemy' ||
-          kind === 'enemyDark' ||
-          kind === 'helixShell' ||
-          kind === 'interactive'
-        ? new MeshToonMaterial({ color: colorFor(kind), gradientMap })
-        : new MeshBasicMaterial({ color: colorFor(kind), toneMapped: false });
+    : isChimeraKind(kind)
+      ? createChimeraMaterial(kind)
+      : isUrbanKind(kind)
+        ? createUrbanMaterial(kind)
+        : kind === 'world' ||
+            kind === 'enemy' ||
+            kind === 'enemyDark' ||
+            kind === 'helixShell' ||
+            kind === 'interactive'
+          ? new MeshToonMaterial({ color: colorFor(kind), gradientMap })
+          : new MeshBasicMaterial({ color: colorFor(kind), toneMapped: false });
   if (emissiveKinds.has(kind)) material.userData.bloom = true;
   if (kind === 'helixShell')
     // Płyty Helixy: jasna sterylna biel, ale krawędź wciąż w czerwieni wroga.
@@ -230,6 +242,7 @@ export function getMaterial(kind: StyleKind): StyleMaterial {
 export function syncMaterials(): void {
   syncUrbanMaterials();
   syncEnemyRim();
+  syncChimeraSkin();
   syncFppBladeGlow();
   gridUniforms.gridSize.value = Math.max(tuning.render.gridSize, 0.01);
   gridUniforms.gridContrast.value = tuning.render.gridContrast;
@@ -238,7 +251,7 @@ export function syncMaterials(): void {
     0.01,
   );
   for (const [kind, material] of cache) {
-    if (!isUrbanKind(kind) && !isClinicKind(kind))
+    if (!isUrbanKind(kind) && !isClinicKind(kind) && !isChimeraKind(kind))
       colorFor(kind, material.color);
   }
   syncPrintPower(getPowerLevel());

@@ -34,8 +34,8 @@
     "strideM": 1.8,
     "jogFromSpeedFrac": 0.225,
     "clipStrideM": {
-      "Walk_Loop": 1.41,
-      "Jog_Fwd_Loop": 4.61
+      "Walk_Loop": 1.35,
+      "Jog_Fwd_Loop": 3.7
     },
     "walkAngle": 0.5,
     "telegraphAngle": -2.4,
