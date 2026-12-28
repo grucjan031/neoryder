@@ -1046,6 +1046,19 @@ files.set('missions/' + id, {
     ['trm_crate_bio', 163, 10.5, 0.2],
   ])
     F.drop(model, x, z, { yaw });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    190,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

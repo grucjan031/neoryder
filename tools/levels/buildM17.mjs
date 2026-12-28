@@ -1293,6 +1293,29 @@ for (const s of level.sections)
     near: 7,
     indoor: '#ffe6c4',
   });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    4,
+    64,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.hug(
+    -9,
+    64,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { axis: 'z', hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

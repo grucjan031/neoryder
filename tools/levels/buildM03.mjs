@@ -910,6 +910,19 @@ level.blocks.push(
     ['wh_forklift', 249, 6, -0.6],
   ])
     F.drop(m, x, z, { yaw });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    280,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

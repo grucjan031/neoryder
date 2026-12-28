@@ -18114,6 +18114,32 @@
       "walkable": false
     },
     {
+      "material": "container_graphite",
+      "position": {
+        "x": 4.8,
+        "y": 0.7,
+        "z": -29
+      },
+      "size": {
+        "x": 0.68,
+        "y": 1.4,
+        "z": 0.86
+      }
+    },
+    {
+      "material": "hivis",
+      "position": {
+        "x": 4.8,
+        "y": 1.41,
+        "z": -29
+      },
+      "size": {
+        "x": 0.7,
+        "y": 0.04,
+        "z": 0.12
+      }
+    },
+    {
       "bullets": false,
       "material": "metal",
       "position": {

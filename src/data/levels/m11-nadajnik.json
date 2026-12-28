@@ -5593,6 +5593,152 @@
       "model": "city_kiosk",
       "position": { "x": 197, "y": 0, "z": -4 },
       "yaw": 1.2
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 10.15, "y": 1, "z": -4.96 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 22.95, "y": 1, "z": -5.96 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 28.25, "y": 1, "z": -5.96 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 41.05, "y": 1, "z": -5.96 }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": 49.21, "y": 1, "z": -5.875 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 58.37, "y": 1, "z": -5.96 }
+    },
+    { "model": "mtr_citylight", "position": { "x": 65.2, "y": 1, "z": -6.83 } },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 74.03, "y": 1, "z": -9.62 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 82.83, "y": 1, "z": -10.96 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 90.63, "y": 1, "z": -10.96 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 3.65, "y": 1, "z": 4.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 14.95, "y": 1, "z": 4.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 23.25, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 31.05, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 37.85, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 45.65, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 50.95, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 58.25, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 76.05, "y": 1, "z": 7.534 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 84.85, "y": 1, "z": 10.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 148.15, "y": 1, "z": -5.96 }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": { "x": 154.81, "y": 1, "z": -5.875 }
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 164.22, "y": 1.113, "z": -5.815 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 170.77, "y": 1, "z": -5.96 }
+    },
+    {
+      "model": "mtr_citylight",
+      "position": { "x": 176.6, "y": 1, "z": -11.98 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 191.43, "y": 1, "z": -12.12 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 148.15, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": { "x": 154.8, "y": 1, "z": 5.99 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_cable_tray",
+      "position": { "x": 164.2, "y": 1.113, "z": 5.815 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 173.75, "y": 1, "z": 5.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "mtr_citylight",
+      "position": { "x": 184.58, "y": 1, "z": 11.98 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 190.91, "y": 1, "z": 13.96 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 201.21, "y": 1, "z": 13.96 },
+      "yaw": 3.142
     }
   ],
   "decals": [
@@ -6852,6 +6998,66 @@
       "position": { "x": 199, "y": 0.014, "z": 0 },
       "size": { "w": 1.8, "h": 1.8 },
       "yaw": 0
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "textureFolder": "posters",
+      "position": { "x": 65.2, "y": 2.26, "z": -6.705 },
+      "size": { "w": 1.12, "h": 1.68 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "textureFolder": "posters",
+      "position": { "x": 65.2, "y": 2.26, "z": -6.955 },
+      "size": { "w": 1.12, "h": 1.68 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "textureFolder": "posters",
+      "position": { "x": 176.6, "y": 2.26, "z": -11.855 },
+      "size": { "w": 1.12, "h": 1.68 },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "textureFolder": "posters",
+      "position": { "x": 176.6, "y": 2.26, "z": -12.105 },
+      "size": { "w": 1.12, "h": 1.68 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "textureFolder": "posters",
+      "position": { "x": 184.58, "y": 2.26, "z": 11.855 },
+      "size": { "w": 1.12, "h": 1.68 },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "textureFolder": "posters",
+      "position": { "x": 184.58, "y": 2.26, "z": 12.105 },
+      "size": { "w": 1.12, "h": 1.68 },
+      "yaw": 6.284,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
     }
   ],
   "ambientFx": [

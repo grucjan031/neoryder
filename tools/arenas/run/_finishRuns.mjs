@@ -147,16 +147,21 @@ const LOOKS = {
   },
   run9(F) {
     // Pomarańczowa ściana galerii.
-    F.hug(-13, 21, ['mtr_board_low', 'off_whiteboard_wall', 'mtr_board_low'], {
-      axis: 'z',
-      mid: -8.4,
-      sides: [-1],
-      y: 4.8,
-      hang: 1,
-      lane: 0.4,
-      reach: 3,
-      space: 1.4,
-    });
+    F.hug(
+      -13,
+      21,
+      ['off_whiteboard_wall', 'off_whiteboard_wall', 'off_whiteboard_wall'],
+      {
+        axis: 'z',
+        mid: -8.4,
+        sides: [-1],
+        y: 4.8,
+        hang: 1,
+        lane: 0.4,
+        reach: 3,
+        space: 1.4,
+      },
+    );
     F.avoid(0, 34.5, 3.2);
     for (const y of [0, 4.8])
       strips(F, {
@@ -165,7 +170,7 @@ const LOOKS = {
         midsX: [-22, -5, 5, 22],
         midsZ: [-30, -18, -5, 5, 16, 25],
         y,
-        items: ['mtr_board_low', 'off_whiteboard_wall'],
+        items: ['off_whiteboard_wall', 'off_whiteboard_wall'],
         hang: 1,
         lane: 0.8,
         reach: 10,
@@ -337,7 +342,7 @@ const LOOKS = {
     // Wolny widok od wejścia na bramki.
     for (const z of [6, 10, 14, 18, 22]) F.avoid(0, z, 2.6);
     // Tył kiosku był czarną płytą, a hale puste.
-    F.hug(-13.5, -2, ['mtr_citylight', 'mtr_board_low'], {
+    F.hug(-13.5, -2, ['mtr_citylight', 'off_whiteboard_wall'], {
       mid: -25,
       sides: [-1],
       hang: 0.9,
@@ -385,7 +390,11 @@ const LOOKS = {
       });
       strips(F, {
         ...all,
-        items: ['mtr_board_low', 'off_whiteboard_wall', 'mtr_board_low'],
+        items: [
+          'off_whiteboard_wall',
+          'off_whiteboard_wall',
+          'off_whiteboard_wall',
+        ],
         hang: 1.1,
         lane: 1,
         reach: 12,

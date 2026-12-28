@@ -1611,6 +1611,9 @@ export default function generate() {
     spawnRing: { minM: 10, maxM: 22 },
   });
   k.arena.arenaMeta({ navigationCellM: 0.5 });
+  // Kieszeń za stołem i kratą: gracz wskakiwał i nie mógł wyjść, teraz stoi tam skrzynia.
+  box(k, 4.8, 0.7, -29.0, 0.68, 1.4, 0.86, 'container_graphite');
+  box(k, 4.8, 1.41, -29.0, 0.7, 0.04, 0.12, 'hivis');
   finishRun(k.arena, 'run1');
   return k.arena;
 }

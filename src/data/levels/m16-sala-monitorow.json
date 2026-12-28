@@ -4,7 +4,7 @@
   "name": "Sala Monitorów Orbis",
   "type": "combat",
   "theme": "neonStreet",
-  "weather": "bulwarNightMarket",
+  "weather": "bulwarBackstreets",
   "ambience": [
     { "kind": "hum", "position": { "x": 43, "y": 2, "z": 1 }, "radiusM": 20 },
     {
@@ -10600,6 +10600,46 @@
       "model": "fus_highbay_light_strip",
       "position": { "x": 156.5, "y": 16.75, "z": 7 },
       "scale": 0.6
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 8.65, "y": 1, "z": -6.86 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 26.45, "y": 1, "z": -8.97 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 61.25, "y": 1, "z": -10.99 }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 63.65, "y": 1, "z": 7.595 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 71.45, "y": 1, "z": 10.99 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 134.65, "y": 11.08, "z": -4.305 }
+    },
+    {
+      "model": "off_whiteboard_wall",
+      "position": { "x": 150, "y": 11.08, "z": -7.685 }
+    },
+    {
+      "model": "off_whiteboard_wall",
+      "position": { "x": 137.7, "y": 11.08, "z": 7.685 },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": { "x": 149.55, "y": 11.08, "z": 4.922 },
+      "yaw": 3.142
     }
   ],
   "decals": [

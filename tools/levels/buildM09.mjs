@@ -22,7 +22,7 @@ const level = {
   name: 'Bulwar — pokaz Akordu',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'bulwarNightMarket',
+  weather: 'bulwarBackstreets',
   ambience: [
     { kind: 'wind', position: { x: 24, y: 2, z: 2 }, radiusM: 25 },
     { kind: 'radio', position: { x: 72, y: 2, z: -3 }, radiusM: 20 },
@@ -1144,6 +1144,18 @@ groundDecals(level);
     { step: 8.5, lane: 2 },
   );
   F.brighten(97, 247, [-9, 9], { step: 13, near: 9 });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    30,
+    246,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

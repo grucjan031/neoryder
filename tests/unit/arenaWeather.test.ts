@@ -99,6 +99,7 @@ describe('pogoda z danych', () => {
       'biosphere',
       'blackmarket',
       'block',
+      'bulwarBackstreets',
       'bulwarNightMarket',
       'bulwarStationNight',
       'caveDamp',

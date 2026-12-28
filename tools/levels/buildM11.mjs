@@ -826,6 +826,31 @@ for (const [key, x, p] of [
     ['city_kiosk', 197, -4, 1.2],
   ])
     F.drop(m, x, z, { yaw, scale });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    94,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.hug(
+    146,
+    203,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '));
 }

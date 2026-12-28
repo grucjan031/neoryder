@@ -1460,6 +1460,19 @@ groundDecals(level);
   );
   F.brighten(37, 135, [-8, 8], { step: 12, color: '#ffd3a0' });
   F.brighten(137, 211, [-5, 5], { step: 12, color: '#fff1d6' });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    30,
+    226,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

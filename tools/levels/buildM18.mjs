@@ -28,7 +28,7 @@ const level = {
   name: 'Strojenie',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'bulwarNightMarket',
+  weather: 'bulwarBackstreets',
   weatherFloorY: -6,
   staticBatching: true,
   sightScreenBlocks: [],
@@ -1417,6 +1417,18 @@ files.set('missions/' + id, {
   F.scatter(95, 121, -9, 9, MARKET, { step: 8, lane: 1.8 });
   F.scatter(147, 171, -10, 10, MARKET, { step: 8, lane: 1.8 });
   F.brighten(21, 171, [-6, 6], { step: 12, near: 8 });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    188,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

@@ -51,7 +51,7 @@ it('ładuje liniową trasę po M15 i łączy cele z siedmioma sekcjami', () => {
   });
   expect(level).toMatchObject({
     theme: 'neonStreet',
-    weather: 'bulwarNightMarket',
+    weather: 'bulwarBackstreets',
   });
   expect(level.sections.map((s) => s.id)).toEqual([
     'rampa',

@@ -3,7 +3,7 @@
   "name": "Bulwar — przychodnia Helixy",
   "type": "combat",
   "theme": "neonStreet",
-  "weather": "bulwarNightMarket",
+  "weather": "bulwarBackstreets",
   "ambience": [
     {
       "kind": "crowd",
@@ -31679,6 +31679,40 @@
       "opacity": 0.9,
       "lit": true,
       "grounded": true
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "textureFolder": "posters",
+      "position": {
+        "x": 26.2,
+        "y": 1.26,
+        "z": 8.215
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "textureFolder": "posters",
+      "position": {
+        "x": 26.2,
+        "y": 1.26,
+        "z": 8.465
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 6.284,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
     }
   ],
   "ambientFx": [

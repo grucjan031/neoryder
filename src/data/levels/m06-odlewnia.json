@@ -24782,6 +24782,220 @@
         "z": 5
       },
       "scale": 0.6
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 32.15,
+        "y": 1,
+        "z": -4.1
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 65.45,
+        "y": 1,
+        "z": -6.06
+      }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 87.11,
+        "y": 1,
+        "z": -6.875
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 94.27,
+        "y": 1,
+        "z": -8.36
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 116.57,
+        "y": 1,
+        "z": -12.236
+      }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 129.23,
+        "y": 1,
+        "z": -8.526
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 176.39,
+        "y": 1,
+        "z": -9
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 185.19,
+        "y": 1,
+        "z": -9
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 209.49,
+        "y": 1,
+        "z": -15.11
+      }
+    },
+    {
+      "model": "met_cable_bundle_wall",
+      "position": {
+        "x": 216.15,
+        "y": 1,
+        "z": -7.875
+      }
+    },
+    {
+      "model": "mtr_citylight",
+      "position": {
+        "x": 222.84,
+        "y": 1,
+        "z": -7.83
+      }
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 30.65,
+        "y": 1,
+        "z": 4.174
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 42.45,
+        "y": 1,
+        "z": 6.11
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "mtr_citylight",
+      "position": {
+        "x": 49.78,
+        "y": 1,
+        "z": 6.23
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 55.11,
+        "y": 1,
+        "z": 5.71
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 87.91,
+        "y": 1,
+        "z": 7.56
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 115.71,
+        "y": 1,
+        "z": 11.479
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "mtr_citylight",
+      "position": {
+        "x": 125.04,
+        "y": 1,
+        "z": 8.48
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 148.37,
+        "y": 1,
+        "z": 3.61
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 166.17,
+        "y": 1,
+        "z": 6.11
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 177.97,
+        "y": 1,
+        "z": 4.46
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 188.27,
+        "y": 1,
+        "z": 4.46
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 194.07,
+        "y": 1,
+        "z": 2.46
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": 202.37,
+        "y": 1,
+        "z": 4.46
+      },
+      "yaw": 3.142
+    },
+    {
+      "model": "brk_pipe_wall",
+      "position": {
+        "x": 214.52,
+        "y": 1,
+        "z": 7.99
+      },
+      "yaw": 3.142
     }
   ],
   "decals": [
@@ -25466,6 +25680,108 @@
       "lit": true,
       "textureFolder": "posters",
       "grounded": true
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "textureFolder": "posters",
+      "position": {
+        "x": 222.84,
+        "y": 2.26,
+        "z": -7.705
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 0,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "textureFolder": "posters",
+      "position": {
+        "x": 222.84,
+        "y": 2.26,
+        "z": -7.955
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_nereida",
+      "textureFolder": "posters",
+      "position": {
+        "x": 49.78,
+        "y": 2.26,
+        "z": 6.105
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_ramen",
+      "textureFolder": "posters",
+      "position": {
+        "x": 49.78,
+        "y": 2.26,
+        "z": 6.355
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 6.284,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_puls",
+      "textureFolder": "posters",
+      "position": {
+        "x": 125.04,
+        "y": 2.26,
+        "z": 8.355
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 3.142,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
+    },
+    {
+      "texture": "mtr_ad_helixa",
+      "textureFolder": "posters",
+      "position": {
+        "x": 125.04,
+        "y": 2.26,
+        "z": 8.605
+      },
+      "size": {
+        "w": 1.12,
+        "h": 1.68
+      },
+      "yaw": 6.284,
+      "surface": "wall",
+      "opacity": 1,
+      "lit": true
     }
   ],
   "ambientFx": [

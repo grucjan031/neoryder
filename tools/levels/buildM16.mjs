@@ -19,7 +19,7 @@ const level = {
   name: 'Sala Monitorów Orbis',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'bulwarNightMarket',
+  weather: 'bulwarBackstreets',
   ambience: [
     { kind: 'hum', position: { x: 43, y: 2, z: 1 }, radiusM: 20 },
     { kind: 'generator', position: { x: 103, y: 11, z: -2 }, radiusM: 18 },
@@ -1742,7 +1742,35 @@ groundDecals(level);
     (b) => b.size.y > 2.5,
   );
   F.brighten(3, 82, [-6, 6], { step: 12, near: 8 });
-  F.brighten(134, 167, [-7, 7], { y: 10.08, step: 9, near: 7, indoor: '#ffe6c4' });
+  F.brighten(134, 167, [-7, 7], {
+    y: 10.08,
+    step: 9,
+    near: 7,
+    indoor: '#ffe6c4',
+  });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    82,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.hug(
+    134,
+    165,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { y: 10.08, hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

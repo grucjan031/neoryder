@@ -20,7 +20,7 @@ const level = {
   name: 'Bulwar — przychodnia Helixy',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'bulwarNightMarket',
+  weather: 'bulwarBackstreets',
   ambience: [
     { kind: 'crowd', position: { x: 33, y: 2, z: 3 }, radiusM: 32 },
     { kind: 'beep', position: { x: 162, y: 2, z: -4 }, radiusM: 26 },

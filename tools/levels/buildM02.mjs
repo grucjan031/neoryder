@@ -1164,6 +1164,19 @@ groundDecals(level);
     { step: 9, lane: 2.2 },
   );
   F.brighten(31, 169, [-9, 9], { step: 14, near: 9 });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    30,
+    225,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
   F.heal();
   console.log(F.count, F.skipped.join('; '), level.lights.length);
 }

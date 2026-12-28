@@ -165,7 +165,49 @@ export function finisher(level) {
   const cellOf = (p) => Math.floor(p.x) + ',' + Math.floor(p.z);
   const before = reach();
   const watched = points.filter((p) => before.has(cellOf(p)));
+  /** Podświetlana gablota ma pustą, białą szybę: wklej reklamę tam, gdzie nikt jej nie dał. */
+  const ADS = [
+    'mtr_ad_puls',
+    'mtr_ad_helixa',
+    'mtr_ad_nereida',
+    'mtr_ad_ramen',
+  ];
+  const fillLightboxes = () => {
+    let i = 0;
+    for (const d of level.decor) {
+      if (d.model !== 'mtr_citylight') continue;
+      const { x, y, z } = d.position,
+        k = d.scale ?? 1,
+        yaw = d.yaw ?? 0;
+      const taken = level.decals.some(
+        (q) =>
+          q.surface === 'wall' &&
+          Math.hypot(q.position.x - x, q.position.z - z) < 0.4 &&
+          Math.abs(q.position.y - y - 1.26 * k) < 0.6,
+      );
+      if (taken) continue;
+      for (const side of [0, Math.PI]) {
+        const face = yaw + side,
+          out = 0.125 * k;
+        level.decals.push({
+          texture: ADS[i++ % ADS.length],
+          textureFolder: 'posters',
+          position: {
+            x: Math.round((x + Math.sin(face) * out) * 1e3) / 1e3,
+            y: Math.round((y + 1.26 * k) * 1e3) / 1e3,
+            z: Math.round((z + Math.cos(face) * out) * 1e3) / 1e3,
+          },
+          size: { w: 1.12 * k, h: 1.68 * k },
+          yaw: Math.round(face * 1e3) / 1e3,
+          surface: 'wall',
+          opacity: 1,
+          lit: true,
+        });
+      }
+    }
+  };
   const heal = () => {
+    fillLightboxes();
     let removed = 0;
     for (; placed.length; removed++) {
       const now = reach();
