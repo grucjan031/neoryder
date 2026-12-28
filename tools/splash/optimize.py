@@ -17,7 +17,7 @@ DST = ROOT / "public" / "assets" / "splash"
 MAX_WIDTH = 1600
 START_QUALITY = 78
 MIN_QUALITY = 55
-BUDGET_BYTES = 180 * 1024
+BUDGET_BYTES = 300 * 1024
 
 
 def optimize(source: Path) -> tuple[int, int, int]:

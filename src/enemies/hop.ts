@@ -1,5 +1,7 @@
+import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
+import { CollisionGroup, interactionGroups } from '../physics';
 import type { EnemyDefinition } from './enemySchema';
 import { clearWorld } from './tactics';
 import type { EnemyDependencies } from './types';
@@ -17,6 +19,24 @@ const SAMPLES = 16;
 const RINGS = [1, 0.6, 0.25] as const;
 /** Najbliżej celu, gdzie Pająk ląduje: nie wskakuje graczowi na głowę. */
 const MIN_FROM_TARGET_M = 2.5;
+/** Największa różnica wysokości podłoża między startem a lądowaniem i luz nad nim. */
+const MAX_STEP_M = 0.8;
+const LIFT_M = 0.05;
+
+/** Wysokość podłoża w kolumnie punktu albo null: brak podłogi w zasięgu skoku lub początek w bryle. */
+function groundAt(deps: EnemyDependencies, eye: Vec3, feetY: number) {
+  const length = eye.y - feetY + MAX_STEP_M;
+  const hit = deps.world.castRay(
+    new Ray(eye, { x: 0, y: -1, z: 0 }),
+    length,
+    true,
+    QueryFilterFlags.EXCLUDE_SENSORS,
+    interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+  );
+  if (!hit || hit.timeOfImpact <= 0) return null;
+  const y = eye.y - hit.timeOfImpact;
+  return y - feetY > MAX_STEP_M ? null : y;
+}
 
 /**
  * Punkt lądowania skoku Pająka (B-Z18): 4–10 m od startu, na podłożu, z wolnym łukiem lotu i dalej
@@ -50,12 +70,12 @@ export function pickHopPoint(
       if (reach < MIN_FROM_TARGET_M || reach > maxRangeM) continue;
       const eye = { ...goal, y: goal.y + eyeM };
       // Łuk lotu: odcinek start–cel na wysokości środka łuku i pionowy odcinek lądowania.
-      if (
-        !clearWorld(deps, launch, { ...eye, y: eye.y + cfg.apexM * 0.5 }) ||
-        // Podłoże pod punktem lądowania w zasięgu skoku.
-        clearWorld(deps, eye, { ...goal, y: goal.y - 0.8 })
-      )
+      if (!clearWorld(deps, launch, { ...eye, y: eye.y + cfg.apexM * 0.5 }))
         continue;
+      // Ląduje na faktycznym podłożu: na rampie wysokość startu leży pod posadzką i wróg wypadał z mapy.
+      const ground = groundAt(deps, eye, from.y);
+      if (ground === null) continue;
+      goal.y = ground + LIFT_M;
       (clearWorld(deps, eye, target) ? open : covered).push(goal);
     }
   }

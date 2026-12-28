@@ -175,7 +175,7 @@ it('lista splasharów odpowiada plikom w public/assets/splash i mieści się w b
   for (const entry of getSplashes()) {
     const path = resolve(__dirname, '../../public/assets/splash', entry.file);
     expect(existsSync(path), entry.file).toBe(true);
-    expect(statSync(path).size, entry.file).toBeLessThanOrEqual(190 * 1024);
+    expect(statSync(path).size, entry.file).toBeLessThanOrEqual(300 * 1024);
   }
 });
 

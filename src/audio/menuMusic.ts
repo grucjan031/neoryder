@@ -14,6 +14,8 @@ export function startMenuMusic(): () => void {
     masterVolume: () => loadSettings().masterVolume,
     musicVolume: () => loadSettings().musicVolume,
     loadTrack: fetchTrack,
+    // Kosmetyka: przy każdym wejściu do menu może zagrać inny wariant.
+    seed: `menu:${Date.now()}`,
   });
   music.setState('menu');
   const unlock = (): void => {

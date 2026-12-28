@@ -5341,6 +5341,8 @@
       "volume": 0.5,
       "pitch": [1, 1],
       "spatial": true,
+      "samples": ["hub_guitar_1.mp3", "hub_guitar_2.mp3"],
+      "sampleGains": { "hub_guitar_1.mp3": 0.972, "hub_guitar_2.mp3": 0.818 },
       "variants": [
         [
           {

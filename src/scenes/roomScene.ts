@@ -2193,6 +2193,11 @@ export class RoomScene implements Scene {
       {
         hidden: (point) => this.spawnHidden()(point),
         buried: (enemy) => buriedInWorld(this.world, enemy),
+        bottomY:
+          this.layout.blocks.reduce(
+            (low, b) => Math.min(low, b.position.y - b.size.y / 2),
+            0,
+          ) - this.ctx.tuning.enemies.stranded.fallenM,
         place: () =>
           this.selectWavePoint(
             this.waves.spawnPoints,

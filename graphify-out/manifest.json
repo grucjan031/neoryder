@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1798409694.0904055,
-    "seen": 1798410099.277209,
-    "ast_hash": "013fe7435f64e892bdeffae0d9f99fef",
+    "mtime": 1798419301.6737854,
+    "seen": 1798419719.1101875,
+    "ast_hash": "090ce73fb423f55df011a944b295c1b3",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -822,9 +822,9 @@
     "semantic_hash": ""
   },
   "src/data/meta/threat.json": {
-    "mtime": 1798335355.331392,
-    "seen": 1798335682.3253582,
-    "ast_hash": "ec1282966fda25d2b90228feef3a33a6",
+    "mtime": 1798419301.6747868,
+    "seen": 1798419719.2389805,
+    "ast_hash": "aff57bd66819b481faa27f5e73bd841f",
     "semantic_hash": ""
   },
   "src/data/meta/unlocks.json": {
@@ -1644,9 +1644,9 @@
     "semantic_hash": ""
   },
   "src/enemies/gunner.ts": {
-    "mtime": 1798401154.7061183,
-    "seen": 1798401723.473507,
-    "ast_hash": "772288f1f8f2d564abcea5fce7d59068",
+    "mtime": 1798419301.6757865,
+    "seen": 1798419719.3331437,
+    "ast_hash": "26c5c1894f771e8446c351acfd6e4345",
     "semantic_hash": ""
   },
   "src/enemies/hacker.ts": {
@@ -2340,9 +2340,9 @@
     "semantic_hash": ""
   },
   "src/scenes/roomScene.ts": {
-    "mtime": 1798409694.1014066,
-    "seen": 1798410099.5270865,
-    "ast_hash": "ee44f29ba166cb58407198d33c82cd17",
+    "mtime": 1798419301.6777859,
+    "seen": 1798419719.3826778,
+    "ast_hash": "057c3254136dd25fb219aec4a1fcb769",
     "semantic_hash": ""
   },
   "src/scenes/roomTest.ts": {
@@ -2574,9 +2574,9 @@
     "semantic_hash": ""
   },
   "src/ui/metaCommands.ts": {
-    "mtime": 1798315297.9004793,
-    "seen": 1798315702.3858154,
-    "ast_hash": "410429ffc9c93417ec3b73b4d628dc79",
+    "mtime": 1798411147.1948092,
+    "seen": 1798411268.230832,
+    "ast_hash": "5947ff0c8114e94e4488ffc33261ace4",
     "semantic_hash": ""
   },
   "src/ui/missionUi.ts": {
@@ -3510,9 +3510,9 @@
     "semantic_hash": ""
   },
   "tests/unit/f4Contracts.test.ts": {
-    "mtime": 1798315297.9144807,
-    "seen": 1798315702.4465036,
-    "ast_hash": "db86f8ed77f6088c322f239cf5f1e4a2",
+    "mtime": 1798419301.6787846,
+    "seen": 1798419719.4582477,
+    "ast_hash": "b5c50324def115dc98e07fc589ed289e",
     "semantic_hash": ""
   },
   "tests/unit/feel.test.ts": {
@@ -4164,9 +4164,9 @@
     "semantic_hash": ""
   },
   "tests/unit/runMeta.test.ts": {
-    "mtime": 1798143280.511064,
-    "seen": 1798143416.7260807,
-    "ast_hash": "37fbdb8007cfabd69dca38d017c2f2a8",
+    "mtime": 1798411152.926592,
+    "seen": 1798411268.2318838,
+    "ast_hash": "13d28e119aa2deb98e1536d08085353d",
     "semantic_hash": ""
   },
   "tests/unit/runScene.test.ts": {
@@ -4932,9 +4932,9 @@
     "semantic_hash": ""
   },
   "docs/systems/enemies.md": {
-    "mtime": 1798401154.682602,
-    "seen": 1798401723.824934,
-    "ast_hash": "af0c543bf596edfa7648caf65df19529",
+    "mtime": 1798419301.671785,
+    "seen": 1798419719.6901865,
+    "ast_hash": "e3ce4d9f5a0991b5b41f56bfa56632b6",
     "semantic_hash": ""
   },
   "docs/systems/hands.md": {
@@ -5010,9 +5010,9 @@
     "semantic_hash": ""
   },
   "docs/systems/powers.md": {
-    "mtime": 1798297311.531271,
-    "seen": 1798299144.3687804,
-    "ast_hash": "2d4622b65031e475730dfd65a516b946",
+    "mtime": 1798411147.1958094,
+    "seen": 1798411268.2334392,
+    "ast_hash": "cb0772b2f2fde0c0bf764eafa0047e57",
     "semantic_hash": ""
   },
   "docs/systems/render.md": {
@@ -5070,9 +5070,9 @@
     "semantic_hash": ""
   },
   "docs/systems/threat.md": {
-    "mtime": 1798335355.3223917,
-    "seen": 1798335683.2954803,
-    "ast_hash": "6af5d5bfae1fd52541db7696bbad8abd",
+    "mtime": 1798419301.6727846,
+    "seen": 1798419719.6950436,
+    "ast_hash": "e3b8b789307c972aecbdc368ef9b97fe",
     "semantic_hash": ""
   },
   "docs/systems/tutorial.md": {
@@ -21816,9 +21816,9 @@
     "semantic_hash": ""
   },
   "docs/balance-na-czas.md": {
-    "mtime": 1798335355.3173919,
-    "seen": 1798335683.2703617,
-    "ast_hash": "815a330b6a1db9073e45cfa7114425b0",
+    "mtime": 1798419301.6707852,
+    "seen": 1798419719.6691742,
+    "ast_hash": "f4a4ae099a1dd66eb28de8edd872e9e9",
     "semantic_hash": ""
   },
   "docs/bot-misje.md": {
@@ -26784,9 +26784,9 @@
     "semantic_hash": ""
   },
   "src/enemies/hop.ts": {
-    "mtime": 1796857070.3963072,
-    "seen": 1796857203.6055975,
-    "ast_hash": "9ad798df3a552554a9c72229aae9f6d9",
+    "mtime": 1798419301.6757865,
+    "seen": 1798419719.333693,
+    "ast_hash": "b7c44d5514be5e54650cb4b887fbddeb",
     "semantic_hash": ""
   },
   "src/enemies/machineMoves.ts": {
@@ -27180,9 +27180,9 @@
     "semantic_hash": ""
   },
   "tests/unit/machinesZ18.test.ts": {
-    "mtime": 1798140217.9520497,
-    "seen": 1798140642.1579974,
-    "ast_hash": "ac93ca3c7ec0b15be38b3530ea4973a3",
+    "mtime": 1798419301.6797848,
+    "seen": 1798419719.479608,
+    "ast_hash": "a57ebea7a5d4001432ffffa4622313eb",
     "semantic_hash": ""
   },
   "tests/unit/medicHeal.test.ts": {
@@ -40543,7 +40543,7 @@
   },
   "src/world/decorShapes.json": {
     "mtime": 1798297311.7862706,
-    "seen": 1798347451.458703,
+    "seen": 1798410592.855526,
     "ast_hash": "",
     "semantic_hash": ""
   },
@@ -41442,9 +41442,9 @@
     "semantic_hash": ""
   },
   "docs/plan-xii24.md": {
-    "mtime": 1798408688.5572906,
-    "seen": 1798410099.786414,
-    "ast_hash": "2ae29aee11b8a746a5ee47e656fe4f54",
+    "mtime": 1798411205.336906,
+    "seen": 1798411268.2333837,
+    "ast_hash": "cc9191412360efb2f4272d02d313cd31",
     "semantic_hash": ""
   },
   "artifacts/icons/all.json": {
@@ -44815,7 +44815,7 @@
   },
   "src/data/rooms/run32.json": {
     "mtime": 1798297311.7372694,
-    "seen": 1798347451.455769,
+    "seen": 1798410592.8529065,
     "ast_hash": "",
     "semantic_hash": ""
   },
@@ -45888,9 +45888,9 @@
     "semantic_hash": ""
   },
   "src/enemies/stranded.ts": {
-    "mtime": 1798303268.3193645,
-    "seen": 1798303737.0986714,
-    "ast_hash": "081b1918005a15da3ec5395d1e7d46b5",
+    "mtime": 1798419301.676785,
+    "seen": 1798419719.3372567,
+    "ast_hash": "9565b43681215369ee36673d29062b0a",
     "semantic_hash": ""
   },
   "tests/unit/enemyArrival.test.ts": {
@@ -45900,9 +45900,9 @@
     "semantic_hash": ""
   },
   "tests/unit/enemyPressure.test.ts": {
-    "mtime": 1798335355.335392,
-    "seen": 1798335682.9388921,
-    "ast_hash": "f0f81c4785534ccee9f44abeba541648",
+    "mtime": 1798419301.6787846,
+    "seen": 1798419719.455763,
+    "ast_hash": "b19932320d882457f03ed232ddb80b9f",
     "semantic_hash": ""
   },
   "tests/unit/fighterBot.test.ts": {
@@ -45936,9 +45936,9 @@
     "semantic_hash": ""
   },
   "docs/systems/combatBalance.md": {
-    "mtime": 1798335355.3203928,
-    "seen": 1798335683.290276,
-    "ast_hash": "3754558039616298af3596a1520fc05d",
+    "mtime": 1798419301.6707852,
+    "seen": 1798419719.6896982,
+    "ast_hash": "1aa6e56984ad36b176a66106cc1d17e1",
     "semantic_hash": ""
   },
   "artifacts/bot/nowe.txt": {
@@ -52098,9 +52098,9 @@
     "semantic_hash": ""
   },
   "tests/unit/squadTactics.test.ts": {
-    "mtime": 1798401154.7201192,
-    "seen": 1798401723.6586702,
-    "ast_hash": "2c5d0ba38772408f1bb2c8631ba8afaf",
+    "mtime": 1798419301.6807847,
+    "seen": 1798419719.51894,
+    "ast_hash": "533f7da1fc8cbd308bfc33841d3f2403",
     "semantic_hash": ""
   },
   "tests/unit/weaponTrail.test.ts": {
@@ -52206,8 +52206,8 @@
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_motions.json": {
-    "mtime": 1798341925.1000443,
-    "seen": 1798347451.4541855,
+    "mtime": 1798401154.6981204,
+    "seen": 1798410592.8511083,
     "ast_hash": "",
     "semantic_hash": ""
   },
@@ -52458,27 +52458,27 @@
     "semantic_hash": ""
   },
   "artifacts/icons/s_1.txt": {
-    "mtime": 1798409945.0803773,
-    "seen": 1798410099.761249,
-    "ast_hash": "3af85ee37b3352cae5ac8a813c5dc418",
+    "mtime": 1798419617.6096973,
+    "seen": 1798419719.6558077,
+    "ast_hash": "249929fe5f4f45c2a574bf35440c21ab",
     "semantic_hash": ""
   },
   "artifacts/icons/s_2.txt": {
-    "mtime": 1798409795.740569,
-    "seen": 1798410099.7612512,
+    "mtime": 1798419619.017919,
+    "seen": 1798419719.6558108,
     "ast_hash": "5d38a643aaa87107ed2cf516d4418e38",
     "semantic_hash": ""
   },
   "artifacts/icons/s_3.txt": {
-    "mtime": 1798410079.5655515,
-    "seen": 1798410099.761254,
-    "ast_hash": "9b25e51881c9413809538c4699292a1d",
+    "mtime": 1798419567.646834,
+    "seen": 1798419719.655815,
+    "ast_hash": "dc55685894313c8388bcdb2e995b5080",
     "semantic_hash": ""
   },
   "artifacts/icons/s_4.txt": {
-    "mtime": 1798408524.2103136,
-    "seen": 1798410099.7612565,
-    "ast_hash": "dd0439f163ad391885a730c27badf4ea",
+    "mtime": 1798419680.5023942,
+    "seen": 1798419719.6558182,
+    "ast_hash": "f2386c2ca6e22f3d0a6dd4728f48f156",
     "semantic_hash": ""
   },
   "artifacts/icons/barrier.png": {
@@ -53454,9 +53454,9 @@
     "semantic_hash": ""
   },
   "artifacts/icons/muzyka/analiza.py": {
-    "mtime": 1798408407.5734234,
-    "seen": 1798410099.236341,
-    "ast_hash": "34150495d30313f06a79e1f38f839c3a",
+    "mtime": 1798419354.4091115,
+    "seen": 1798419719.0646882,
+    "ast_hash": "64b40239cc38a14c0932cc386467c0cb",
     "semantic_hash": ""
   },
   "artifacts/icons/muzyka/dekoduj.mjs": {
@@ -53466,9 +53466,9 @@
     "semantic_hash": ""
   },
   "artifacts/icons/muzyka/petle.py": {
-    "mtime": 1798409120.7995994,
-    "seen": 1798410099.2363453,
-    "ast_hash": "898ba76ad270dfac7ce097b4c7b2b8e6",
+    "mtime": 1798419354.4101117,
+    "seen": 1798419719.0649512,
+    "ast_hash": "e4d315e821da465fbcd0b17fc485f032",
     "semantic_hash": ""
   },
   "artifacts/icons/muzyka/pobierz.py": {
@@ -53712,21 +53712,21 @@
     "semantic_hash": ""
   },
   "artifacts/icons/s_5.txt": {
-    "mtime": 1798408571.0733635,
-    "seen": 1798410099.7612593,
-    "ast_hash": "1b80140833f6008109d39ea1c9e64ad2",
+    "mtime": 1798410467.1022995,
+    "seen": 1798410592.8590944,
+    "ast_hash": "ffab417a4beedf233736ecf368efddb3",
     "semantic_hash": ""
   },
   "artifacts/icons/s_6.txt": {
-    "mtime": 1798408506.4343143,
-    "seen": 1798410099.7612607,
-    "ast_hash": "27fffe7d7a9858916596b91a2ccfdbef",
+    "mtime": 1798410416.202944,
+    "seen": 1798410592.859097,
+    "ast_hash": "5f03e82c12a649aa34cfade831687322",
     "semantic_hash": ""
   },
   "artifacts/icons/s_perf.txt": {
-    "mtime": 1798408612.9508622,
-    "seen": 1798410099.7612636,
-    "ast_hash": "eccdc5851f7a5bc7f4497f6e2d7ec4dc",
+    "mtime": 1798410503.3641083,
+    "seen": 1798410592.8590991,
+    "ast_hash": "c3ee6b98f943cbdaecf2e33f6636a5f0",
     "semantic_hash": ""
   },
   "artifacts/icons/ark1.jpg": {
@@ -56235,6 +56235,132 @@
     "mtime": 1798409694.0834038,
     "seen": 1798410100.4253085,
     "ast_hash": "9098187dfb2e0ffe3c892fe6f800dd1f",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/gen3.py": {
+    "mtime": 1798411132.5904408,
+    "seen": 1798411268.2262285,
+    "ast_hash": "c94e23db3d0a4e299f507062c45444bf",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/partia3a.txt": {
+    "mtime": 1798411147.0654747,
+    "seen": 1798411268.233054,
+    "ast_hash": "77c225145380ddc9c9612ebb2e7b7df2",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/partia3b.txt": {
+    "mtime": 1798411147.070474,
+    "seen": 1798411268.2330558,
+    "ast_hash": "4b0e3e39b334460ff3b7cd38c76e4ef3",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/dev20.mjs": {
+    "mtime": 1798411273.8929944,
+    "seen": 1798419719.0643156,
+    "ast_hash": "cbc418046ea257a8556cb172940ef9c4",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/partia3c.txt": {
+    "mtime": 1798411212.5823362,
+    "seen": 1798419719.6481247,
+    "ast_hash": "7289f7eb5822a71193426a28553e8d93",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/partia3d.txt": {
+    "mtime": 1798411212.5873356,
+    "seen": 1798419719.6481278,
+    "ast_hash": "4238530fc75326520df195cd1d3161f8",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/act1CalmB.mp3": {
+    "mtime": 1798411289.105579,
+    "seen": 1798419720.3671124,
+    "ast_hash": "8b0658609738548b77e3ffffaa704e89",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/act2CalmB.mp3": {
+    "mtime": 1798411290.1405764,
+    "seen": 1798419720.3672376,
+    "ast_hash": "6fe941538d5acd71d5b5e9b886d24beb",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/act2CombatB.mp3": {
+    "mtime": 1798411294.4876604,
+    "seen": 1798419720.367381,
+    "ast_hash": "78c88ecb8f1bdf513a700cb346fc12af",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/act3CalmB.mp3": {
+    "mtime": 1798411291.0425775,
+    "seen": 1798419720.3675678,
+    "ast_hash": "cfa894662f06918cf2b4c7940dac1433",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/bossC.mp3": {
+    "mtime": 1798411296.5611746,
+    "seen": 1798419720.3679602,
+    "ast_hash": "fa4f72d8ffa614deb57c22c6282f3cd0",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/bossD.mp3": {
+    "mtime": 1798411297.4201732,
+    "seen": 1798419720.3679638,
+    "ast_hash": "de9839ef257ce01f73e9563b4bbf6a05",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/calmB.mp3": {
+    "mtime": 1798411287.2975347,
+    "seen": 1798419720.3680885,
+    "ast_hash": "f24de5f97fde5e9b44ae9e8aee8bec31",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/calmDawnB.mp3": {
+    "mtime": 1798411298.2451754,
+    "seen": 1798419720.368217,
+    "ast_hash": "2a10b9588f59ecad31c17beda9a70cbb",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/calmRainB.mp3": {
+    "mtime": 1798411287.8517876,
+    "seen": 1798419720.3683412,
+    "ast_hash": "fb23f7a3a1c7ed0ba5579965f0c6fed7",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/calmWaltz.mp3": {
+    "mtime": 1798411288.3817842,
+    "seen": 1798419720.3683445,
+    "ast_hash": "e286c9ec1c3c0b27ed92644fd852249f",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/combatC.mp3": {
+    "mtime": 1798411293.641962,
+    "seen": 1798419720.3691022,
+    "ast_hash": "56e261424cae0e716733026abf1b7624",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/concert.mp3": {
+    "mtime": 1798411299.3486907,
+    "seen": 1798419720.3691058,
+    "ast_hash": "1303478275e3ff8bb73378c1fe13bd2a",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/menuB.mp3": {
+    "mtime": 1798411295.6646612,
+    "seen": 1798419720.369299,
+    "ast_hash": "4290b50af7244eaab4c69e3cceb7a253",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/stealthB.mp3": {
+    "mtime": 1798411291.903918,
+    "seen": 1798419720.369457,
+    "ast_hash": "9f8ed8078b49b0be79ea187c26784bb9",
+    "semantic_hash": ""
+  },
+  "artifacts/icons/muzyka/stealthC.mp3": {
+    "mtime": 1798411292.7288065,
+    "seen": 1798419720.369459,
+    "ast_hash": "938cbbd88ac93dab5c7844e3fa32d18d",
     "semantic_hash": ""
   },
   "package-lock.json": {

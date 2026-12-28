@@ -46,6 +46,8 @@ export interface StrandedDeps {
   place(): Vec3 | null;
   /** Czy wróg tkwi w bryle (`buriedInWorld`). */
   buried?(enemy: Enemy): boolean;
+  /** Poniżej tej wysokości nie ma już mapy: wróg wypadł z pokoju. */
+  bottomY?: number;
 }
 
 /**
@@ -86,7 +88,12 @@ export class StrandedWatch {
       )
         return;
       alive.add(enemy.id);
-      if (this.rescueBuried(enemy, elapsed) || !enemy.routeToPlayer) return;
+      if (
+        this.rescueFallen(enemy) ||
+        this.rescueBuried(enemy, elapsed) ||
+        !enemy.routeToPlayer
+      )
+        return;
       const mark = this.marks.get(enemy.id);
       if (
         !mark ||
@@ -112,6 +119,20 @@ export class StrandedWatch {
       if (!alive.has(id)) this.marks.delete(id);
     for (const id of this.buriedS.keys())
       if (!alive.has(id)) this.buriedS.delete(id);
+  }
+
+  /** Wróg pod mapą spada bez końca i nie da się go zabić, więc fala nigdy się nie kończy. */
+  private rescueFallen(enemy: Enemy): boolean {
+    const { bottomY } = this.deps;
+    if (bottomY === undefined || enemy.current.position.y >= bottomY)
+      return false;
+    const to = this.deps.place();
+    if (!to) return false;
+    enemy.moveTo!(to);
+    this.marks.delete(enemy.id);
+    this.buriedS.delete(enemy.id);
+    this.moved++;
+    return true;
   }
 
   private rescueBuried(enemy: Enemy, elapsedS: number): boolean {

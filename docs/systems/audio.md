@@ -6,7 +6,7 @@ dane: `src/data/audio/sfx.json`, `src/data/audio/music.json`, `src/data/hub/ambi
 `tuning.audio` (`src/core/tuning.ts`), scena: `?scene=sfx-test`.
 
 Efekty (SFX) grają nagrane próbki z `public/assets/sfx/` (sekcja „Nagrane próbki” niżej); do ich wczytania
-i jako zapas gra synteza. Ambient i muzyka są syntezowane w locie, bez plików audio. Dokument opisuje zachowanie
+i jako zapas gra synteza. Ambient gra nagrane pętle z syntezą w zapasie. Muzyka gra wyłącznie z nagrań. Dokument opisuje zachowanie
 na tyle dokładnie, by odtworzyć je w innym silniku (przepisy, reguły i wartości są w plikach danych, które
 przechodzą 1:1).
 
@@ -118,7 +118,7 @@ przechodzą 1:1).
   `blasterShot` / `push`. Egzekucja gra `execute`.
 - Bez próbek (syntezą) zostają: krótkie tony `perkTick`, `telegraphMineBeep`, `squadOpen`; zapowiedzi
   `telegraphPush`, `telegraphNullZone`, `telegraphGrenade` (nagrania zlewały się ze sobą albo ze zwykłym ciosem);
-  melodie `hub_guitar`, `hub_favor_note`, `hub_favor_done`, `hub_ride_chime`, `mech_jukebox`; automat
+  melodie `hub_favor_note`, `hub_favor_done`, `hub_ride_chime`, `mech_jukebox`; automat
   `hub_arcade_*` (celowo 8-bitowy); `hub_pool_cue` i `hub_pool_cushion` (nagrania wyszły puste) oraz głos
   teatrzyku `hub_puppet_voice`.
 - Stare nagrania `telegraph_1–3`, `telegraphAim_1` i `telegraphHeavy_1` są odłączone, bo ostrzegały za późno.
@@ -368,12 +368,12 @@ W trakcie wczytywania `prepareAmbience()` zakłada wspólny kontekst i przygotow
 `AudioSystem.setAmbience(sources | null)` podmienia listę źródeł (kopiuje je) i niszczy dotychczasowy
 `Ambience`; grafy powstają dopiero w `AudioSystem.updateAmbience(paused)`, wołanym co klatkę przez scenę
 (w kryjówce i w misjach liniowych). `setPowerLevel(0–1)` mnoży głośność źródeł zasilanych z sieci
-(`generator`, `screens`, `jukebox`, `radio`). `updateAmbienceSource(index, position, gain)` przesuwa/
+(`generator`, `screens`, `radio`). `updateAmbienceSource(index, position, gain, atS?)` przesuwa/
 zmienia źródło bez restartu grafów (gain przycinany do >= 0).
 
 **Źródło** (`ambienceSchema.ts`, `strict`): `kind` (`rain|wind|fire|generator|drip|steam|screens|crowd|radio|
-jukebox|cooking|purr|water|rumble|keys|snore`), `position {x,y,z}` (skończone), `radiusM` (> 0), opcjonalnie `gain` (>= 0, nadpisuje
-domyślny z profilu), opcjonalnie `track` (0–2, tylko `jukebox`: numer utworu).
+concert|cooking|purr|water|rumble|keys|snore`), `position {x,y,z}` (skończone), `radiusM` (> 0), opcjonalnie `gain` (>= 0, nadpisuje
+domyślny z profilu), opcjonalnie `atS` (miejsce w nagraniu granym raz, s).
 
 **Wybór i poziom** (`ambience.ts`), co klatkę, tylko gdy kontekst ma stan `running`, scena nie jest zapauzowana
 i znany jest słuchacz (w przeciwnym razie wszystkie grafy są zatrzymywane i odłączane, powrót odtwarza je
@@ -394,7 +394,7 @@ od zera z buforów):
 **Nagrane pętle** (`src/data/audio/loops.json`, `src/audio/loops.ts`): rodzaj → plik, długość i poziom. `prepareAmbience()`
 pobiera tylko rodzaje obecne w scenie i czeka najwyżej `loopWaitS` (1,5 s). Pętla gra między marginesami `loopMarginS`
 (0,1 s), więc dopełnienie MP3 nie robi przerwy. Nagranie wczytane później zastępuje syntezę z przenikaniem
-`loopFadeS` (1,2 s). Bez pliku gra synteza opisana niżej; tylko z niej korzystają `jukebox`, `concert` i `beep`. Wybór źródeł,
+`loopFadeS` (1,2 s). Bez pliku gra synteza opisana niżej; tylko z niej korzysta `beep`. Wpis z `once: true` (`concert`) gra raz, od miejsca `atS` źródła, i nie ma syntezy: bez pliku jest cisza. Wybór źródeł,
 tłumienie, panorama i skala deszczu są wspólne.
 
 **Profile** (`tuning.audio.ambienceProfiles`: zasięg `radiusM`, domyślny `gain`, `filterHz`, `toneHz`) i
@@ -417,7 +417,6 @@ podano inaczej) → wzmacniacz z wolną modulacją amplitudy → gain/pan źród
 | `screens`   |      7 |  0,1 | kwadrat 110 Hz, lowpass 550 Hz                                     |
 | `crowd`     |     24 |  0,7 | trzy pasma szumu bandpass 350/850/1700 Hz, Q 2, poziom 0,45 każde  |
 | `radio`     |      8 |  0,3 | bufor szumu i przerywanych tonów, bandpass 1100 Hz                 |
-| `jukebox`   |     13 | 0,32 | bufor frazy (zob. niżej), lowpass 1700 Hz                          |
 | `cooking`   |      9 | 0,25 | szum, highpass 2400 Hz (skwierczenie)                              |
 
 Modulacja amplitudy (każda warstwa ma własny LFO sinus): zwykłe rodzaje — częstotliwość
@@ -437,18 +436,8 @@ rodzaj): długość pętli `ambienceLoopS` (12 s). Podłoga szumu `ambienceNoise
   odstępy wykładnicze (proces Poissona) o intensywności `ambienceFireCrackleRate` (9/s).
 - `radio`: ton sinus `ambienceRadioToneHz` (720 Hz), gain `ambienceRadioToneGain` (0,18), `span`
   `ambienceRadioToneS` (0,16 s), Poisson o intensywności `ambienceRadioToneRate` (1,3/s).
-- Po złożeniu (nie dotyczy `jukebox`) początek i koniec bufora są wygaszane liniowo przez 18 ms
+- Po złożeniu początek i koniec bufora są wygaszane liniowo przez 18 ms
   (`ambienceFireCrackleS`, wspólne dla wszystkich tych rodzajów) — gładka spoina pętli.
-- `jukebox`: oryginalna fraza bez melodii, `ambienceJukeboxBars` (8) taktów po `ambienceJukeboxBeatsPerBar`
-  (4) uderzeń. W każdym takcie ton podstawowy = `ambienceJukeboxRootHz` (55 Hz) × `2^(półtony/12)`, gdzie półton
-  to kolejny element listy `roots` (cyklicznie po taktach). Bas: sinus tonu podstawowego, faza liczona od
-  początku uderzenia, obwiednia `sin(π·b) × exp(−ambienceJukeboxBassDecay · b)` (b = pozycja w uderzeniu 0–1,
-  decay 5), gain `ambienceJukeboxBassGain` (0,5). Pad: suma sinusów `ton × 2^(półton akordu/12)` (faza
-  liczona od początku taktu), obwiednia `sin²(π · pozycja w takcie)`, gain `ambienceJukeboxPadGain` (0,12).
-  Utwory (`track`): 0 — 90 BPM (`ambienceJukeboxBpm`), `roots` = `ambienceJukeboxRoots`
-  [0,0,−5,−5,−2,−2,−7,−7], akord = `ambienceJukeboxChordSemitones` [12,15,19,22]; 1 (`rain`) — 76 BPM,
-  `roots` [0,−4,−7,−2], akord [12,15,19,26]; 2 (`dawn`) — 104 BPM, `roots` [−2,−7,0,−5], akord
-  [12,17,19,22]. Bufor każdego utworu jest osobny (klucz rodzaj+track).
 
 **Pociąg** (kryjówka): osobny graf `train` na tej samej szynie ambience (nie przechodzi selekcji źródeł):
 szum lowpass `hub.trainFilterHz` (130 Hz) + sinus `hub.trainLowHz` (38 Hz) przez ten sam filtr o poziomie
@@ -465,13 +454,12 @@ na każdy wpis `fires`; `generator` na każdy blok o modelu `city_generator`; `d
 nieprzypisany ekran plus ekrany w promieniu `ambienceScreenClusterM` (4 m) od niego (bez łańcuchowania),
 pozycja = średnia pozycji członków. Do tego dochodzą źródła z `src/data/hub/ambience.json` (walidowane
 zod, `strict`; nieznane pola to błąd): gwar `crowd` w hali (zasięg 24) oraz w dwóch lokalnych punktach
-(zasięg 14/gain 0,8 i zasięg 12/gain 0,7), `jukebox` przy barze (13), dwa `radio` (8 i 9) i `cooking` (9).
+(zasięg 14/gain 0,8 i zasięg 12/gain 0,7), dwa `radio` (8 i 9) i `cooking` (9).
 Na końcu `HubSoundscape` dopina źródła ruchome (`hubFauna`, mruczenie kota).
 
 `query('hubAmbience')` pokazuje aktywne `{ kind, gain }` (gain przed mnożnikami szyn: po tłumieniu i
-zasilaniu); komenda `hub train` wymusza przejazd pociągu. `HubSoundscape` ustawia też numer utworu
-szafy grającej (`setJukeboxTrack` — przepisuje `track` wszystkich źródeł `jukebox` i podmienia listę
-źródeł, co restartuje grafy ambientu).
+zasilaniu); komenda `hub train` wymusza przejazd pociągu. Szafę grającą gra
+`MusicDirector` (utwory spokoju), nie źródło ambientu.
 
 Fauna kryjówki: rodzaj `purr` jest ruchomym źródłem dodanym na końcu listy; gain > 0 (domyślny z profilu)
 tylko gdy kot odpoczywa, w przeciwnym razie 0 (wtedy wypada z selekcji). Zdarzenie
@@ -493,84 +481,27 @@ pogody. Uwaga: grafy ambientu powstają tylko przez `updateAmbience`, które wo�
 ## Muzyka
 
 **Nagrania.** Utwory z `public/assets/music/` powstały w ElevenLabs Music (model `eleven_music_v2_5`, plan Starter,
-27 XII 2026). Włącza je pole `recordings` pętli w `music.json`; bez pliku albo przy błędzie gra synteza opisana niżej.
+27 XII 2026). Każdy stan ma w `music.json` listę `recordings` (co najmniej jedno nagranie). Muzyki z syntezatora nie ma:
+dopóki plik się nie wczyta, gra poprzedni utwór, a gdy nic nie grało, jest cisza. Plik z błędem jest pomijany.
 
 - Pierwszy przebieg gra od początku pliku. W `loopEndS` drugi egzemplarz wchodzi od `loopStartS` i przenika się
   z pierwszym przez `loopFadeS` ze stałą mocą, planowane w czasie `AudioContext`.
-- Kilka nagrań w `recordings` to warianty: pierwszy wynika z seeda, kolejne wejścia biorą następny.
+- Kilka nagrań w `recordings` to warianty: pierwszy wynika z seeda, kolejne wejścia biorą następny. Gdy jeden stan trwa dłużej niż
+  `musicRotateS` (170 s), wchodzi następny wariant z przenikaniem `musicRotateFadeS` (5 s). Menu losuje wariant przy starcie.
+- Głośność nagrań (`gain`) wyrównuje średni poziom dBA stanu: spokój ok. −22 do −25, walka −23, boss −20,5, menu −19,5.
 - Wspólne `sync` (klub) sprawia, że nowy utwór startuje w tej samej fazie pętli co poprzedni.
-- W pamięci zostają najwyżej `musicKeep` (3) utwory. Walka albo boss wczytuje się podczas spokoju. Czekając na plik,
-  gra poprzedni utwór, najdłużej `musicWaitS` (1,5 s), potem synteza.
+- W pamięci zostają najwyżej `musicKeep` (3) utwory. Walka albo boss wczytuje się podczas spokoju.
 - Menu główne gra `menu` po pierwszym geście (`menuMusic.ts`). Pokój może mieć własne `music` (run15: `club`
   i `clubCombat`); poza `clearZone` muzykę tłumi filtr dolnoprzepustowy (`musicMuffle`).
 
-**Synteza (zapas)** jest liczona w locie (Web Audio), partytury w `src/data/audio/music.json`
-(walidacja zod: `src/audio/musicSchema.ts`). Trzy „stany” sterowane walką: **calm** (kryjówka, mapa, poza
-walką; 74 BPM, pad + puls basu + delikatne arpeggio, bez perkusji), **combat** (128 BPM, bas ósemkowy,
-kick/snare/hat, stabsy) i **boss** (140 BPM, 16-kowy bas, klastry z półtonami i trytonem, „alarm”) oraz dwa
-warianty spokoju wybierane szafą grającą w kryjówce: **calmRain** (62 BPM, pad trójkąt, bas sinus, „dzwonek”,
-deszczowy hat) i **calmDawn** (92 BPM, pad piła, puls trójkąt, arpeggio, cicha stopa i hat). Pętle bazowe mają 16 taktów po 4 uderzenia, 4 kroki na uderzenie.
+**Stany:** `calm`, `calmRain`, `calmDawn`, `calmWaltz` (kryjówka i płyty szafy grającej), `act1Calm`–`act3Calm`, `stealth`,
+`combat` (także pod nazwą `act1Combat`), `act2Combat`, `act3Combat`, `boss`, `menu`, `club`, `clubCombat`.
+Globalny czas przejścia między stanami to `fadeS` (1,8 s).
 
-- **Dane.** Pętla = `bpm` (40–220), `beatsPerBar` (1–8), `stepsPerBeat` (1–8),
-  `bars` (8–16) i `tracks`; globalnie `fadeS` (0,2–6, obecnie 1,8 s). Ścieżka `tone` ma `wave`, `detuneCents`
-  (0–100, opcjonalnie: drugi oscylator rozstrojony o tyle centów), `attackS`, `releaseS`, `filter`
-  (typ, `freq`, opcjonalnie `freqEnd`/`q`) i `pan` (−1..1); ścieżki `kick`/`snare`/`hat` to perkusja. Każda
-  ścieżka ma `id` (unikalne w pętli), `gain` (0–2) i `pattern`: tablica napisów, po jednym na takt, używana
-  cyklicznie (jej długość musi dzielić `bars`); każdy takt ma dokładnie `beatsPerBar × stepsPerBeat` tokenów
-  rozdzielonych spacją. Token tonowy: `.` pauza, częstotliwość (np. `1320Hz`) lub nuta `A1` (`C#3`, `Bb2`), akord `A3+C4+E4`, długość w
-  krokach `*4` (domyślnie 1), głośność `@0.6` (0–1, domyślnie 1), np. `A3+C4*16@0.8`; perkusja: `.`, `x`
-  (pełna siła 1), `o` (cicha 0,5). Nuta nie może wychodzić poza 4 takty od startu.
-  Częstotliwość = `440 × 2^((MIDI − 69)/12)`, MIDI = `(oktawa+1)×12 + półton + (#:+1, b:−1)`.
-- **Ścieżki (wartości z `music.json`)**; wzorce (`pattern`) przenosi się razem z plikiem danych:
-
-| Pętla      | Ścieżka  | Rodzaj/fala |   gain | detune | attack | release | filtr                      | pan   |
-| ---------- | -------- | ----------- | -----: | -----: | -----: | ------: | -------------------------- | ----- |
-| `calm`     | pad      | piła        |   0,34 |      9 |    1,6 |     2,2 | lowpass 650→1100 Hz, Q 0,7 | —     |
-|            | puls     | sinus       |   0,55 |      — |   0,02 |     0,5 | lowpass 160 Hz             | —     |
-|            | arpeggio | trójkąt     |   0,22 |      — |   0,01 |     0,9 | lowpass 2400 Hz, Q 0,8     | 0,3   |
-|            | szum     | hat         |   0,05 |      — |      — |       — | —                          | —     |
-| `combat`   | kick     | kick        |  0,468 |      — |      — |       — | —                          | —     |
-|            | snare    | snare       |   0,26 |      — |      — |       — | —                          | —     |
-|            | hat      | hat         | 0,1144 |      — |      — |       — | —                          | —     |
-|            | bas      | piła        |   0,26 |      — |  0,005 |    0,12 | lowpass 520→240 Hz, Q 2    | —     |
-|            | pad      | piła        |  0,104 |     12 |    0,6 |     1,2 | lowpass 800 Hz, Q 0,8      | —     |
-|            | stab     | kwadrat     | 0,0884 |      — |  0,004 |    0,15 | lowpass 2600→500 Hz, Q 1,5 | −0,25 |
-| `boss`     | kick     | kick        |      1 |      — |      — |       — | —                          | —     |
-|            | snare    | snare       |    0,6 |      — |      — |       — | —                          | —     |
-|            | hat      | hat         |   0,24 |      — |      — |       — | —                          | —     |
-|            | bas      | piła        |    0,5 |      6 |  0,004 |     0,1 | lowpass 420→180 Hz, Q 3    | —     |
-|            | klaster  | piła        |    0,2 |     18 |    0,5 |     1,4 | lowpass 900→1600 Hz, Q 1,2 | —     |
-|            | alarm    | kwadrat     |   0,09 |      — |   0,01 |    0,25 | bandpass 1500 Hz, Q 1,2    | 0,2   |
-|            | stab     | kwadrat     |   0,17 |      — |  0,003 |    0,12 | lowpass 3000→400 Hz, Q 2   | −0,25 |
-| `calmRain` | pad      | trójkąt     |   0,42 |      6 |    2,2 |     2,6 | lowpass 520→900 Hz, Q 0,6  | —     |
-|            | bas      | sinus       |    0,5 |      — |   0,03 |     0,8 | lowpass 140 Hz             | —     |
-|            | dzwonek  | sinus       |    0,2 |      — |  0,005 |     1,6 | lowpass 3200 Hz, Q 0,5     | −0,3  |
-|            | deszcz   | hat         |   0,03 |      — |      — |       — | —                          | —     |
-| `calmDawn` | pad      | piła        |   0,26 |     12 |    0,8 |     1,8 | lowpass 900→1800 Hz, Q 0,7 | —     |
-|            | puls     | trójkąt     |   0,55 |      — |   0,01 |     0,3 | lowpass 220 Hz             | —     |
-|            | arpeggio | trójkąt     |   0,24 |      — |   0,01 |     0,6 | lowpass 3000 Hz, Q 0,8     | 0,25  |
-|            | stopa    | kick        |   0,35 |      — |      — |       — | —                          | —     |
-|            | szum     | hat         |   0,05 |      — |      — |       — | —                          | —     |
-
-- **Synteza nuty tonowej** (`music.ts`, `tone`): głośność zdarzenia `g = gain ścieżki × @głośność`; szczyt
-  obwiedni = `g / sqrt(liczba nut akordu × (detune ? 2 : 1))` (min 0,0001). Koniec nuty = start +
-  `max(długość_w_krokach × czas_kroku, attackS)`; obwiednia: od 0,0001 liniowo do szczytu przez `attackS`,
-  trzymanie do końca nuty, wykładniczy zanik do 0,0001 przez `releaseS`; oscylatory zatrzymane 50 ms po
-  zaniku. Każda nuta akordu = oscylator `wave` (+ drugi o `detuneCents` centów, jeśli podano), wszystkie
-  przez wspólny filtr (z przemiataniem `freq→freqEnd` do końca nuty) → obwiednia → opcjonalny panner →
-  szyna pętli. Czas kroku = `60 / bpm / stepsPerBeat`.
-- **Perkusja** (kolejne wartości stałe w kodzie, `music.ts`): `kick` — sinus 155→42 Hz (wykładniczo, 0,13 s),
-  atak 4 ms, zanik do 0,0001 w 0,32 s, gain = `g`. `snare` — szum bandpass 1900 Hz (Q 0,8), atak 2 ms,
-  zanik 0,17 s + trójkąt 190→120 Hz (0,1 s), atak 3 ms, zanik 0,12 s, gain 0,5·`g`. `hat` — szum highpass
-  7500 Hz (Q 0,7), atak 2 ms, zanik 0,05 s. Szum perkusji: ten sam bufor szumu, start z losowego offsetu
-  [0; 0,8) s z `Rng` muzyki. Zdarzenie perkusyjne ma `g = gain ścieżki × (1 lub 0,5)`.
-- **`MusicSystem`** (`music.ts`): `setState(MusicLoopId | 'off')`, `update()`,
-  `dispose()`. Harmonogram z wyprzedzeniem (1,5 s) na `AudioContext.currentTime`: tyknięcie co 250 ms
-  (`setInterval`) planuje kroki aż do horyzontu, więc opóźnienie timera i zawieszony kontekst (przed pierwszym
-  gestem lub w pauzie) nie rozjeżdżają rytmu ani nie kumulują nut. Zmiana stanu to crossfade
-  `fadeS` (1,8 s): stara szyna schodzi liniowo do 0 (i jest odłączana ~0,1 s po końcu), nowa rośnie liniowo
-  od 0 do 1, nowa pętla startuje od taktu 1, 50 ms po chwili zmiany. Powtórzenie tego samego stanu nic nie
-  zmienia; `off` tylko wycisza starą pętlę. Każdy tick woła też `onTick` (dyrektor liczy histerezę).
+- **`MusicSystem`** (`music.ts`): `setState(MusicLoopId | 'off')`, `preload(id)`, `update()`,
+  `dispose()`. Tyknięcie co 250 ms (`setInterval`) planuje przebiegi nagrania z wyprzedzeniem 1,5 s w czasie
+  `AudioContext`, więc opóźnienie timera nie psuje spoiny pętli. Zmiana stanu to przenikanie `fadeS`; stara szyna
+  jest odłączana ~0,1 s po końcu. `off` tylko wycisza. Każde tyknięcie woła też `onTick` (dyrektor liczy histerezę).
 - **Kontekst i głośność.** Ten sam `AudioContext` co SFX (`AudioSystem.getContext()`). Własna szyna idzie wprost
   do `destination`: `max(0, masterGain × masterVolume × musicVolume × musicGain)`, `tuning.audio.musicGain` =
   0,35; **bez** `sfxVolume` i bez szyny `master`. Wartość jest czytana na każdym tyknięciu.
@@ -588,22 +519,19 @@ deszczowy hat) i **calmDawn** (92 BPM, pad piła, puls trójkąt, arpeggio, cich
   - `hub_prop_used` z `kind: jukebox` → utwór szafy z pola `track` (walc, indeks 3, dopiero po sprawie „Czwarta przegródka”) i natychmiastowe przeliczenie.
   - Stan początkowy to `calm`. Misja liniowa wysyła paletę i fazę skradania przez `mission_audio`.
 - **Podpięcie** w `main.ts` (obok `AudioSystem`). Muzyka (system i dyrektor) jest wyłączona przy `?fx=lite` i
-  pod automatem (`navigator.webdriver`: Playwright), więc e2e nie płacą za syntezę. Dyrektor zgłasza `calm`
+  pod automatem (`navigator.webdriver`: Playwright), więc e2e nie pobierają utworów. Dyrektor zgłasza `calm`
   już przy utworzeniu, więc `MusicSystem` tworzy kontekst audio przy starcie (zawieszony do gestu).
 - **Debug.** Komenda `music <id pętli|off|auto>` przyjmuje wszystkie nazwy, także alias `act1Combat`.
-  `window.__neoryder.query('music')` pokazuje stan i odtwarzaną pętlę. Renderer offline
-  `node tools/audio/renderMusic.mjs <katalog> <id pętli>` mierzy szczyt i RMS mono przy 32 kHz.
-- **Testy:** `tests/unit/musicRecordings.test.ts` (nagrania, pętla, warianty, pamięć, klub) i `tests/unit/music.test.ts` (schemat, dyrektor, harmonogram na atrapie kontekstu, crossfade,
+  `window.__neoryder.query('music')` pokazuje stan i odtwarzaną pętlę.
+- **Testy:** `tests/unit/musicRecordings.test.ts` (nagrania, pętla, warianty, pamięć, klub) i `tests/unit/music.test.ts` (schemat, dyrektor, planowanie na atrapie kontekstu, crossfade,
   `dispose`, głośność, `musicVolume`).
-- **Sprzątanie i zaległości:** zakończone głosy SFX i nuty muzyki odpinają swoje węzły (`disconnect`), `play()` po `dispose()` zwraca `false`, muzyka przy zawieszonym kontekście nie planuje nut, a zaległość harmonogramu większa niż `tuning.audio.musicMaxCatchUpS` jest pomijana zamiast nadrabiana; koniec przejazdu pociągu ucisza dudnienie także bez źródeł ambientu.
+- **Sprzątanie i zaległości:** zakończone głosy SFX i przebiegi nagrań odpinają swoje węzły (`disconnect`), `play()` po `dispose()` zwraca `false`, muzyka przy zawieszonym kontekście niczego nie planuje, a po długiej przerwie zaległe przebiegi są pomijane; koniec przejazdu pociągu ucisza dudnienie także bez źródeł ambientu.
 
 ## Audio misji kampanii (R21)
 
 Palety z `src/data/audio/acts.json` określają spokój, walkę, bossa i skradanie. Opcjonalne
-`music` misji nadpisuje wskazane głosy palety. Akt I korzysta z basu piłowego w d-moll
-i wspólnej partytury `combat` pod nazwą `act1Combat` (128 BPM, obniżone gainy dla zapasu).
-W akcie II grają dzwonki e-moll z sonarem 1320 Hz po obu stronach panoramy i perkusja half-time.
-Akt III ma dron C z frygijskim chórem i szybkie kwadratowe arpeggio. Finał dziedziczy paletę
+`music` misji nadpisuje wskazane głosy palety. Akt I bierze walkę ze wspólnych
+nagrań `combat` pod nazwą `act1Combat`, akty II i III mają własne nagrania spokoju i walki. Finał dziedziczy paletę
 aktu III, a dotychczasowe wyciszenie w biurze pozostaje częścią scenariusza.
 
 Scena wysyła paletę po inicjalizacji pokoju. Skradanie trwa, gdy pozostaje nierozstrzygnięty

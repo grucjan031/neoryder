@@ -185,7 +185,7 @@ Odchylenie 81%. Najdłuższy odcinek prowadzi do `huty` i zajmuje 29.0 s, w tym 
 
 234.6 m: start → cp-przed-targiem → targ → cp-przed-wezlem → wezel → cp-przed-placem → tymon → przekaznik → winda.
 
-Timery: winda 1.0 s. Walka: wezel 22.4 s, tymon 2.0 s, przekaźnik 0.6 s. Omijalne (0 s): krag, pasaz, obstawa. Podczas obrony lub transferu (0 dodatkowych s): —. Dogonienie prowadzącego: 38.1 m przy 8 m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC. Wspólny odcinek eskorty: 38.1 m. Pojmanie przy 10% HP, liniowa część TTK. Obiekt neutralny (przekaźnik): 45 HP / 79.2 DPS blastera na bossach.
+Timery: winda 1.0 s. Walka: wezel 22.4 s, tymon 2.0 s, przekaźnik 0.6 s. Omijalne (0 s): krag, pasaz, obstawa. Podczas obrony lub transferu (0 dodatkowych s): —. Dogonienie prowadzącego: 39.1 m przy 8 m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC. Wspólny odcinek eskorty: 39.1 m. Pojmanie przy 10% HP, liniowa część TTK. Obiekt neutralny (przekaźnik): 45 HP / 79.2 DPS blastera na bossach.
 
 Odcinki normalne (czas / widoczny przeciwnik / postęp celu, sekundy; liczniki nakładają się): cp-przed-targiem 4.4/0.0/0.0, targ 0.9/0.0/0.0, cp-przed-wezlem 17.0/9.9/0.0, wezel 23.0/18.9/0.0, podejście-0 0.6/0.0/0.0, podejście-1 0.4/0.0/0.0, podejście-2 0.7/0.0/0.0, cp-przed-placem 3.2/0.0/0.0, tymon 1.2/1.1/0.0, przekaznik 1.3/1.3/0.0, winda 13.2/5.2/1.0.
 
