@@ -1,6 +1,7 @@
 import { Color } from 'three';
 import type { Material, WebGLProgramParametersWithUniforms } from 'three';
 import { tuning } from '../core/tuning';
+import { KEY_LIGHT_DIRECTION } from './keyShadows';
 
 /**
  * Poświata krawędzi wrogów (rim/fresnel w czerwieni wroga) na `mat_enemy` i `mat_enemy_dark`.
@@ -19,6 +20,8 @@ export interface EnemyRimParams {
   /** Odległość [m], od której poświata rośnie, i ta, przy której osiąga wartości dalekie. */
   nearM: number;
   farM: number;
+  /** Mnożnik siły z bliska (0..1). */
+  nearGain: number;
   /** Mnożnik siły, wykładnik i płaskie wypełnienie bryły na dystansie `farM`. */
   farGain: number;
   farPower: number;
@@ -43,6 +46,7 @@ const uniforms = {
   enemyRimColor: { value: new Color() },
   enemyRimNear: { value: 6 },
   enemyRimFar: { value: 24 },
+  enemyRimNearGain: { value: 1 },
   enemyRimFarGain: { value: 1 },
   enemyRimFarPower: { value: 2.5 },
   enemyRimFarFill: { value: 0 },
@@ -55,6 +59,10 @@ const uniforms = {
   enemySurfShade: { value: 0 },
   enemySurfEdge: { value: 0 },
   enemySurfTint: { value: 0 },
+  enemySuitInk: { value: 0 },
+  enemySuitColor: { value: new Color() },
+  enemyPlateDepth: { value: 0 },
+  enemyKeyLight: { value: KEY_LIGHT_DIRECTION },
 };
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
@@ -83,7 +91,7 @@ export function enemyRimAt(
   const rim =
     Math.pow(Math.max(0, Math.min(facing, 1)), Math.max(power, 1e-4)) *
     rimScale;
-  const strength = p.strength * (1 + (p.farGain - 1) * far);
+  const strength = p.strength * (p.nearGain + (p.farGain - p.nearGain) * far);
   const fill = p.strength * p.farFill * far;
   const fog =
     1 -
@@ -96,8 +104,8 @@ export function enemyRimAt(
 }
 
 /**
- * Bieżące parametry z `tuning` (motyw + `tuning.vfx.enemyRim*`). Dawna poświata motywu jest
- * dolną granicą na każdym dystansie: mnożnik ≥ 1, wykładnik daleki ≤ bliskiego (pow z
+ * Bieżące parametry z `tuning` (motyw + `tuning.vfx.enemyRim*`). Z bliska poświata jest ściszona
+ * (`enemyRimNearGain`), a od ok. 10 m dawna poświata motywu jest dolną granicą: mnożnik daleki ≥ 1, wykładnik daleki ≤ bliskiego (pow z
  * krawędzi ≤ 1 rośnie), wypełnienie ≥ 0, kompensacja mgły w 0..1 (tylko wzmacnia).
  */
 export function enemyRimParams(): EnemyRimParams {
@@ -108,6 +116,7 @@ export function enemyRimParams(): EnemyRimParams {
     power: r.enemyRimPower,
     nearM: v.enemyRimNearM,
     farM: v.enemyRimFarM,
+    nearGain: clamp01(v.enemyRimNearGain),
     farGain: Math.max(v.enemyRimFarGain, 1),
     farPower: Math.min(v.enemyRimFarPower, r.enemyRimPower),
     farFill: Math.max(v.enemyRimFarFill, 0),
@@ -128,6 +137,7 @@ export function syncEnemyRim(): void {
   uniforms.enemyRimColor.value.set(tuning.render.enemy);
   uniforms.enemyRimNear.value = p.nearM;
   uniforms.enemyRimFar.value = Math.max(p.farM, p.nearM + 1e-3);
+  uniforms.enemyRimNearGain.value = p.nearGain;
   uniforms.enemyRimFarGain.value = p.farGain;
   uniforms.enemyRimFarPower.value = p.farPower;
   uniforms.enemyRimFarFill.value = p.farFill;
@@ -141,6 +151,11 @@ export function syncEnemyRim(): void {
   uniforms.enemySurfShade.value = clamp01(v.enemySurfShade);
   uniforms.enemySurfEdge.value = clamp01(v.enemySurfEdge);
   uniforms.enemySurfTint.value = clamp01(v.enemySurfTint);
+  // Motyw bez poświaty (biały) zostaje przy czystej czerwieni.
+  const noir = p.strength > 0 ? 1 : 0;
+  uniforms.enemySuitInk.value = noir * clamp01(v.enemySuitInk);
+  uniforms.enemySuitColor.value.set(v.enemySuitColor);
+  uniforms.enemyPlateDepth.value = noir * clamp01(v.enemyPlateDepth);
 }
 
 const clamp01 = (x: number): number => Math.min(Math.max(x, 0), 1);
@@ -151,6 +166,7 @@ uniform float enemyRimPower;
 uniform vec3 enemyRimColor;
 uniform float enemyRimNear;
 uniform float enemyRimFar;
+uniform float enemyRimNearGain;
 uniform float enemyRimFarGain;
 uniform float enemyRimFarPower;
 uniform float enemyRimFarFill;
@@ -163,6 +179,10 @@ uniform float enemyFormShade;
 uniform float enemySurfShade;
 uniform float enemySurfEdge;
 uniform float enemySurfTint;
+uniform float enemySuitInk;
+uniform vec3 enemySuitColor;
+uniform float enemyPlateDepth;
+uniform vec3 enemyKeyLight;
 varying vec3 vEnemySurf;`;
 
 /**
@@ -171,11 +191,18 @@ varying vec3 vEnemySurf;`;
  * z WebGL stałe zero, czyli brak zmian. Cieniowanie formy (światło z góry w trzech stopniach)
  * działa na wszystkich wrogach; z odległością słabnie, żeby sylwetka zostawała czerwona.
  */
-const surface = /* glsl */ `
+const surface = (suit: boolean): string => /* glsl */ `
   {
-    float surfNear = 1.0 - 0.6 * smoothstep(enemyRimNear, enemyRimFar, vViewPosition.z);
+    float surfFar = smoothstep(enemyRimNear, enemyRimFar, vViewPosition.z);
+    float surfNear = 1.0 - 0.6 * surfFar;
+    ${
+      suit
+        ? 'diffuseColor.rgb = mix(diffuseColor.rgb, enemySuitColor, enemySuitInk * (1.0 - surfFar));'
+        : 'diffuseColor.rgb *= mix(vec3(1.0), vec3(0.62, 0.42, 0.5), enemyPlateDepth * (1.0 - surfFar));'
+    }
     vec3 surfNormal = inverseTransformDirection(normal, viewMatrix);
-    float surfTop = surfNormal.y * 0.5 + 0.5;
+    // Strona odwrócona od światła kluczowego schodzi w cień razem ze spodem brył.
+    float surfTop = mix(surfNormal.y, dot(surfNormal, enemyKeyLight), 0.6) * 0.5 + 0.5;
     float surfBand = 0.5 * smoothstep(0.30, 0.36, surfTop) + 0.5 * smoothstep(0.60, 0.66, surfTop);
     diffuseColor.rgb *= 1.0 - enemyFormShade * surfNear * (1.0 - surfBand);
     float surfHas = step(1e-4, vEnemySurf.z);
@@ -198,7 +225,7 @@ function emission(rimScale: string): string {
       * exp(-enemyRimHeightFog * rimDepth);
     float rimKeep = max(1.0 - rimFog * enemyRimFogCompensation, ${MIN_FOG_KEEP.toFixed(2)});
     totalEmissiveRadiance += enemyRimColor * enemyRimStrength
-      * (mix(1.0, enemyRimFarGain, rimFarT) * rimEdge + rimCrisp + enemyRimFarFill * rimFarT) / rimKeep;
+      * (mix(enemyRimNearGain, enemyRimFarGain, rimFarT) * (rimEdge + rimCrisp) + enemyRimFarFill * rimFarT) / rimKeep;
   }`;
 }
 
@@ -207,7 +234,11 @@ function emission(rimScale: string): string {
  * (kombinezon słabszy od płyt); jest częścią klucza programu, więc programów jest tyle,
  * ile różnych mnożników (dziś dwa).
  */
-export function addEnemyRim(material: Material, rimScale: number): void {
+export function addEnemyRim(
+  material: Material,
+  rimScale: number,
+  suit = false,
+): void {
   const scale = rimScale.toFixed(2);
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
@@ -224,7 +255,7 @@ export function addEnemyRim(material: Material, rimScale: number): void {
       .replace('#include <common>', `#include <common>${declarations}`)
       .replace(
         '#include <emissivemap_fragment>',
-        `#include <emissivemap_fragment>${surface}${emission(scale)}`,
+        `#include <emissivemap_fragment>${surface(suit)}${emission(scale)}`,
       );
   };
   material.customProgramCacheKey = () => `enemyRim${scale}`;

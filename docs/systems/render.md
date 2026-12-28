@@ -1583,11 +1583,19 @@ Ciemne kombinezony wrogów na ciemnych, zamglonych arenach zlewały się z tłem
 tylko świecące akcenty). `mat_enemy` i `mat_enemy_dark` mają w `onBeforeCompile` poświatę
 krawędzi (fresnel) w czerwieni wroga, rosnącą z odległością od kamery:
 
-- z bliska siła i wykładnik z motywu (`tuning.render.enemyRimStrength`/`enemyRimPower`,
+- z bliska (do `enemyRimNearM`) poświata ma tylko `enemyRimNearGain` (0,3) siły motywu: widać pancerz,
+  nie czerwony neon; od ok. 10 m dawna siła motywu jest dolną granicą;
+- z bliska kombinezon `mat_enemy_dark` jest grafitowy (`enemySuitColor`, udział `enemySuitInk` 0,85), a płyty
+  mają głębszy lakier (`enemyPlateDepth` 0,65); obie rzeczy zanikają do `enemyRimFarM`, więc daleki wróg jest
+  dalej jednolicie czerwoną sylwetką; w motywie bez poświaty (`white`) są wyłączone;
+- tusz konturu wroga jest z bliska prawie czarny, a między `render.enemyInkNearM` (5) i `enemyInkFarM` (16)
+  przechodzi w karmazyn;
+- cieniowanie formy bierze pod uwagę światło kluczowe, nie tylko kierunek nieba;
+- dalej siła i wykładnik z motywu (`tuning.render.enemyRimStrength`/`enemyRimPower`,
   motyw biały = 0, więc bez poświaty); na kombinezonie mnożnik 0,6 (płyty odcinają się od niego);
 - od `tuning.vfx.enemyRimNearM` do `enemyRimFarM` siła rośnie do `× enemyRimFarGain`, wykładnik
   spada do `enemyRimFarPower` (szersza krawędź), a bryłę wypełnia płaska czerwień
-  `enemyRimFarFill` — z 20–30 m wróg jest czerwoną sylwetką z tuszem, z 5 m wygląda jak dotąd;
+  `enemyRimFarFill` — z 20–30 m wróg jest czerwoną sylwetką z tuszem, z 5 m widać osobno płyty, kombinezon i kontur;
 - mgła jest w kompozycji (`outline.ts`, po materiale), więc emisja jest z góry dzielona przez
   `1 − mgła` (ta sama krzywa `fogNear/fogFar/fogStrength` + przybliżona mgła wysokościowa na
   wysokości oka 1,6 m), z dolną granicą 0,25; `enemyRimFogCompensation` (0..1) to wyłącza;

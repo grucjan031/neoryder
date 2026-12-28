@@ -326,6 +326,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 enemyInkColor;
   uniform vec3 enemyInkDarkBgColor;
   uniform float enemyInkStrength;
+  uniform vec2 enemyInkRange;
   uniform vec3 bladeLightPos;
   uniform vec3 bladeLightColor;
   uniform float bladeLightStrength;
@@ -750,6 +751,8 @@ const fragmentShader = /* glsl */ `
         );
         float darkBg = 1.0 - smoothstep(0.025, 0.2, bgLuma);
         vec3 crimson = mix(enemyInkColor, enemyInkDarkBgColor, darkBg);
+        // Z bliska prawie czarny: rysuje pancerz zamiast otaczać go czerwoną kreską.
+        crimson = mix(enemyInkColor * 0.25, crimson, smoothstep(enemyInkRange.x, enemyInkRange.y, centerDepth));
         line = mix(line, crimson, eHit * enemyInkStrength);
       }
     }
@@ -1117,6 +1120,7 @@ export class StylePipeline {
     enemyInkColor: { value: new Color('#7a0c1c') },
     enemyInkDarkBgColor: { value: new Color('#c8162c') },
     enemyInkStrength: { value: 0 },
+    enemyInkRange: { value: new Vector2(5, 16) },
     bladeLightPos: { value: new Vector3() },
     bladeLightColor: { value: new Color('#00e5ff') },
     bladeLightStrength: { value: 0 },
@@ -1472,6 +1476,10 @@ export class StylePipeline {
     uniforms.normalRibThreshold.value = Math.max(g.normalRibThreshold, 0.05);
     uniforms.enemyInkColor.value.set(g.enemyInkColor);
     uniforms.enemyInkDarkBgColor.value.set(g.enemyInkDarkBgColor);
+    uniforms.enemyInkRange.value.set(
+      g.enemyInkNearM,
+      Math.max(g.enemyInkFarM, g.enemyInkNearM + 0.01),
+    );
     uniforms.enemyInkStrength.value = neon
       ? Math.min(Math.max(g.enemyInkStrength, 0), 1)
       : 0;

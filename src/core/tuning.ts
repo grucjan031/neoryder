@@ -612,6 +612,9 @@ export const tuning = {
     enemyInkColor: '#5c0714',
     enemyInkDarkBgColor: '#a81024',
     enemyInkStrength: 0.9,
+    /** Od tej do tej odległości (m) tusz wroga przechodzi z ciemnego w karmazyn czytelny na tle. */
+    enemyInkNearM: 5,
+    enemyInkFarM: 16,
   },
   /**
    * Kontrast kałuż na mokrym asfalcie i proceduralne kręgi od deszczu (`render/outline.ts`,
@@ -3085,6 +3088,8 @@ export const tuning = {
     enemyDarkShade: 0.3,
     enemyRimNearM: 4,
     enemyRimFarM: 20,
+    /** Część poświaty motywu z bliska (0..1): przed graczem widać pancerz, a nie czerwony neon. */
+    enemyRimNearGain: 0.3,
     enemyRimFarGain: 2.8,
     enemyRimFarPower: 1.2,
     enemyRimFarFill: 0.22,
@@ -3093,10 +3098,15 @@ export const tuning = {
      * Powierzchnia wrogów (render/enemyRim.ts), 0..1: przyciemnienie ścian odwróconych od nieba,
      * cień szczelin, przetarte krawędzie i różnice odcienia części (trzy ostatnie z atrybutu `_SURF`).
      */
-    enemyFormShade: 0.45,
+    enemyFormShade: 0.62,
     enemySurfShade: 0.7,
     enemySurfEdge: 0.6,
     enemySurfTint: 0.16,
+    /** Kombinezon z bliska: ile grafitu zamiast czerwieni (0..1) i jego kolor; z daleka wraca czerwień. */
+    enemySuitInk: 0.85,
+    enemySuitColor: '#34313d',
+    /** Nasycenie i głębia czerwieni płyt z bliska: 0 = jasna czerwień motywu, 1 = ciemny lakier. */
+    enemyPlateDepth: 0.65,
     heavyTelegraphColor: '#ffd27a',
     heavyTelegraphEndColor: '#fff4dc',
     heavyTelegraphEndFraction: 0.3,
