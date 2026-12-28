@@ -1,4 +1,4 @@
-import { deathDirection, deathDuration } from './enemyDeath';
+import { deathDirection, deathDuration, heldDeath } from './enemyDeath';
 import { Capsule, QueryFilterFlags } from '@dimforge/rapier3d-compat';
 import { CollisionGroup, interactionGroups } from '../physics';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
@@ -428,6 +428,7 @@ export class Gunner implements Enemy {
         durationS: this.isDecoy
           ? this.ctx.tuning.enemies.concealment.decoyDissolveS
           : deathDuration(tags, this.ctx.tuning.enemies, this.definition),
+        ...heldDeath(this.ctx.bus, this.id),
       };
     this.transition('dead');
   }

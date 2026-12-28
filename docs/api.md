@@ -2426,10 +2426,10 @@ Szczegóły: `docs/systems/hazards.md`.
 ## Z3: wykończenia ostrzem
 
 - `enemy_executable: { id: EntityId; ready: boolean }` — wyłącznie zmiana gotowości.
-- `execute_performed: { attacker: EntityId; target: EntityId; point: Vec3 }` — udane wykończenie; dla synergii zdarzenie bez celu.
+- `execute_performed: { attacker: EntityId; target: EntityId; point: Vec3; style?: ExecutionStyle }` — udane wykończenie; dla synergii zdarzenie bez celu.
 - `DamageSystem.isInvulnerable(id): boolean` — odczyt okna po trafieniu i callbacku nietykalności, bez zmiany stanu.
 - `BladeDeps.tryExecute?: () => boolean` — przed startem lekkiego combo; true konsumuje atak i resetuje combo. Rzut, ciężki i dash-cięcie nie wołają haka.
-- `BladeView.execution?: { phase: 'active' | 'recovery'; phaseT: number } | null` — postęp osobnego cięcia FPP (0–1), liczony w czasie gracza z `tuning.melee.executeActiveS` i `executeRecoveryS`, skalowany przez `BladeDefinition.timeScale`. Viewmodel odczytuje go przy `state === 'idle'`.
+- `BladeView.execution` zawiera `style, timeS, durationS, contactS, endS, blendS, phase, phaseT` lub null. Starsze wywołania bez stylu zachowują parę phase i phaseT. Zegar korzysta z czasu gracza i `BladeDefinition.timeScale`.
 - `ExecuteSystem` (`combat/melee/execute.ts`): konstruktor przyjmuje bus, damage, tuning, owner, statuses (`StatusQuery`), `enemies()` (id, kind, position), `aim()` (origin, dir), `addEnergy`, `heal`; opcjonalny `castWall` odrzuca zasłonięte cele.
 - `src/data/melee/executeRewards.json`: `energy` i `heal` to skończone, nieujemne liczby walidowane przy ładowaniu. System przekazuje je do `addEnergy` i `heal` po potwierdzonej śmierci celu.
 - `step(dt)`, `tryExecute(): boolean`, `readyIds(): readonly EntityId[]`, `targetId(): EntityId | null` (odczyt celu dla HUD), `invulnerable(): boolean` (odczyt dla rejestracji gracza), `dispose()`.
@@ -3583,3 +3583,7 @@ W `core/metaTypes.ts` pole `MetaState.gear?: GearState` obejmuje też założone
 `MotionSample.swinging` oznacza ostatnią ćwiartkę zamachu lub aktywny wymach broni białej. Widok odczytuje to pole po wyborze klipu. Parametry `enemies.enemyMotions.trail` to czas życia `lifeS`, krycie `opacity` i ułamek długości do początku śladu `innerFrac`. Czasy przejść określają `guardFadeS` i `pistolsFadeS`. Snapshot pozostaje bez zmian.
 
 Pola opcjonalne `EnemySnapshot` opisują wyłącznie animację. `heading?: number` to azymut faktycznego kroku w świecie w radianach (od +Z ku +X), publikowany przez Assaulter, Gunner, Support i Medic. Te same klasy przekazują `targetDistanceM?: number` w metrach do rozpoznanego celu dla gestów kontaktu i rozkazu `rushing`. Assaulter wystawia `finishedMove?: EnemyMoveState['kind']` podczas regeneracji lub ogłuszenia po ruchu specjalnym. Gunner podaje `aimPitch?: number` w radianach od poziomu lufy podczas przerwy oraz `burstAgeS?: number` od początku serii do końca przerwy. Support i Medic podają `supportActionS?: number` od wezwania lub rzutu, na czas skutku i powrotu.
+
+## Z3 — prezentacja egzekucji
+
+`pickExecution(context)` wybiera pierce, cleave, plunge, behead, scissors, whirl albo rip. ExecuteSystem rejestruje przed deal zegar prezentacji dla pary bus i cel. Odczytują go śmierć i EnemyShatter, a scena przesuwa go przez advancePresentation(pdt) przed krokiem ostrza. BladeView.execution udostępnia style, timeS i durationS w czasie gracza oraz phase i phaseT dla smugi. Przerwanie widoku nie anuluje rozpadu.

@@ -1772,7 +1772,7 @@ it('A8 czas upadku i koniec klipu w podglądzie', () => {
     const sample = new MotionSample();
     const name = sample.select(d, b, 0.52)!;
     expect(sample.seconds(metadata[name].durationS)).toBeCloseTo(0.56);
-    expect(deathDuration(['#execute'], tuning.enemies, d)).toBe(0);
+    expect(deathDuration(['#execute'], tuning.enemies, d)).toBeCloseTo(0.21);
   }
   for (const id of ['drone', 'chimera', 'lind', 'kane']) {
     expect(deathDuration([], tuning.enemies, enemyDefinitions.get(id)!)).toBe(

@@ -82,11 +82,9 @@ ochrona gracza wraca do poprzedniej wartości, wykończenie się nie liczy
 (zwraca `false`) i uruchamia się zwykły lekki cios. Udane wykończenie nie
 emituje `melee_swing`, nie otwiera hitboxa, nie zaczyna combo (`stage = 0`,
 `sinceSwingS = ∞`) i kasuje przytrzymanie LPM (nie przejdzie w ładowanie);
-`view().execution` opisuje ukośne cięcie prawą ręką i powrót do pozycji
-spoczynkowej. Viewmodel FPP steruje istniejącym modelem ostrza i dłoni oraz
-smugą w fazie aktywnej. Fazy `executeActiveS` i `executeRecoveryS` są skalowane
-przez `timeScale` wariantu, biegną w czasie gracza i zatrzymują się w hitstopie.
-Kolejne akcje mogą przerwać widok wykończenia.
+Widok zaczyna się w chwili zabójstwa. Zwykłe ostrze przeplata `pierce` i `cleave`. Cele od 1,3 skali korzystają tylko z tej pary. Drony, hakerzy i wieżyczki dostają `rip`, leżący i klęczący `plunge`, atak od tyłu (ponad 110°) i skradanie `behead`. Bliźniacze ostrza wykonują `scissors`, a kij `whirl`. Kij trafia przodem przy kontakcie i tyłem na końcu przytrzymania.
+
+`tuning.melee.executeStyles` określa kontakt, przytrzymanie i czas całkowity w sekundach. Czas gracza uwzględnia mnożnik wariantu i zatrzymuje się w hitstopie. Dane w `src/render/executionPoses.ts` są w układzie kamery YXZ. Pole `t` oznacza ułamek czasu całkowitego. Druga i trzecia klatka wyznaczają kontakt i koniec przytrzymania. Zmiany czasów w panelu przesuwają te punkty również w trakcie sesji. Przerwanie akcji przenika do nowej pozy przez 60 ms. Zegar ciała i odłamków pozostaje niezależny od przerwania.
 Tarcza Tarczownika i parowanie Egzekutora przepuszczają `#execute`;
 zwykły lekki cios nadal jest blokowany. Po śmierci celu system przyznaje 20
 energii Rezonansu i 3 zdrowia z zachowaniem limitów zasobów. Zod waliduje obie
@@ -96,8 +94,7 @@ Ochrona gracza trwa 0,4 s czasu świata i obejmuje synchroniczne skutki
 zabójstwa. Callback rejestracji gracza łączy ją z nietykalnością dashu.
 
 Feedback: hitstop 110 ms, slowmo 0,35 przez 0,3 s, camera shake 0,6 przez
-`executeSlowmoS` (0,3 s; osobnego czasu wstrząsu nie ma) z kierunkiem do celu. `execute_performed` gra istniejący `hitHeavy`, a standardowe
-zabójstwo dodaje dźwięk rozbicia. Czerwony obrys nad głową pulsuje do
+`executeSlowmoS` (0,3 s; osobnego czasu wstrząsu nie ma) z kierunkiem do celu. Zdarzenie uruchamia próbkę `execute`. Kontakt gra `hitLight`, `hitGun` lub `hitHeavy` zależnie od stylu, a koniec przytrzymania gra `kill`. Kamera przy pchnięciu przesuwa się o 10 cm, przy uderzeniu z góry pochyla się o 2,5°, przy cięciach przechyla się o 1,7°. Ograniczony ruch wyłącza te impulsy i wstrząs egzekucji. Czerwony obrys nad głową pulsuje do
 ciepłej bieli z częstotliwością 3 Hz; nie zmienia materiału całego wroga.
 HUD pokazuje `[LPM] Wykończ` pod celownikiem tylko z ostrzem w ręku,
 z dostępnym celem w zasięgu/stożku, poza lotem ostrza.
@@ -117,7 +114,7 @@ Zdarzenia:
 
 - `enemy_executable { id, ready }` tylko przy zmianie stanu (także wyjście
   ze zbioru po śmierci/usunięciu lub przy dispose).
-- `execute_performed { attacker, target, point }` po udanym wykończeniu;
+- `execute_performed { attacker, target, point, style? }` po udanym wykończeniu;
   dla synergii zdarzenie bez celu, analogicznie do `parry_success`.
 - `hitstop`, `slowmo`, `camera_shake` przez istniejący EventBus.
 
@@ -127,6 +124,8 @@ Parametry feel w grupie `tuning.melee` są widoczne w lil-gui.
 `executeRecoveryS 0.16`, `executeHitstopMs 110`, `executeSlowmoScale 0.35`,
 `executeSlowmoS 0.3`, `executeShake 0.6`, `executeInvulnS 0.4`,
 `executeMarkerPulseHz 3`.
+
+Podgląd `?scene=melee-test&debug=1&execute=whirl&target=gunner` powtarza ruch co 1,6 s na modelu manekina. `execute style scissors` zmienia styl i włącza pętlę. `execute step 0` zatrzymuje czas, `execute replay` ustawia początek, a `execute step 5` przesuwa o pięć kroków po 1/60 s. `query('execution')` zwraca stan wykończenia lub null. Dłoń zostaje najwyżej 0,7 m przed kamerą, więc klinga nie dosięga celu w metrach. Test sprawdza, czy podczas trafienia przecina punkt celu na ekranie (przy dobijaniu leżącego niższy) i czy koniec rękawa jest poza kadrem 16:9 i 21:9. Przecięcia płaszczyzny bliskiej liczymy tylko wewnątrz kadru.
 
 W `?scene=melee-test&debug=1` otwórz konsolę klawiszem tyldy i wpisz
 `execute prepare`. Komenda osłabia żywe manekiny do progu wykończenia.

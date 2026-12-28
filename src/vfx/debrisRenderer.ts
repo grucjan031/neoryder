@@ -21,6 +21,7 @@ import {
   Sprite,
   SpriteMaterial,
   TetrahedronGeometry,
+  Vector3,
 } from 'three';
 import type { Camera } from 'three';
 import type { Vec3 } from '../core/math';
@@ -139,6 +140,8 @@ interface FlashView {
   star: Sprite;
 }
 
+const vertical = new Vector3(0, 1, 0),
+  traceAxis = new Vector3();
 export class DebrisRenderer {
   readonly root: InstancedMesh;
   private readonly geometry = new TetrahedronGeometry(1, 0);
@@ -457,6 +460,17 @@ export class DebrisRenderer {
       fade *
       (flash.muted ? 0.35 : 1);
 
+    view.rim.quaternion.identity();
+    if (flash.trace) {
+      const { axis, color } = flash.trace;
+      view.rim.quaternion.setFromUnitVectors(
+        vertical,
+        traceAxis.set(axis.x, axis.y, axis.z),
+      );
+      (rimMaterial.uniforms.uColor!.value as Color).set(color);
+      view.core.visible = view.ring.visible = view.star.visible = false;
+      return;
+    }
     if (flash.kind === 'hit') {
       view.core.visible = view.ring.visible = false;
       const point = flash.point;

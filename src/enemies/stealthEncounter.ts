@@ -1,3 +1,4 @@
+import { pickExecution, presentations } from '../combat/melee/executionStyle';
 import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
@@ -61,6 +62,22 @@ export class StealthEncounter {
         )
           return;
         const point = hit.point ?? observer(enemy).position;
+        const style = pickExecution({
+          kind: enemy.definition.kind,
+          archetype: enemy.definition.id,
+          modelScale: enemy.definition.modelScale,
+          stealth: true,
+        });
+        const t = ctx.tuning.melee.executeStyles[style];
+        presentations(ctx.bus).set(enemy.id, {
+          style,
+          timeS: 0,
+          immediate: enemy.definition.id === 'colossus',
+          contactS: t.contactS,
+          endS: t.contactS + t.holdS,
+          point,
+          dir: hit.dir ?? { x: 0, y: 0, z: -1 },
+        });
         if (!hit.killed)
           deps.damage.deal(enemy.id, {
             source: player.id,
@@ -68,9 +85,12 @@ export class StealthEncounter {
             tags: ['#melee', '#execute'],
             point,
           });
-        if (deps.damage.health(enemy.id)?.dead)
+        if (!deps.damage.health(enemy.id)?.dead)
+          presentations(ctx.bus).delete(enemy.id);
+        else
           ctx.bus.emit('execute_performed', {
             attacker: player.id,
+            style,
             target: enemy.id,
             point,
           });

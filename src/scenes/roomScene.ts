@@ -1,3 +1,4 @@
+import { executionCamera } from '../render/fppBlade';
 import { GearSystem } from '../progression/gear';
 import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
@@ -2117,6 +2118,10 @@ export class RoomScene implements Scene {
       });
       entry.id = enemy.id;
       entry.kind = enemy.definition.kind;
+      entry.archetype = enemy.definition.id;
+      entry.modelScale = enemy.definition.modelScale;
+      entry.down = !!(enemy.current.knockdown || enemy.current.support?.deploy);
+      entry.yaw = enemy.current.bodyYaw ?? enemy.current.yaw;
       const position = enemy.current.position;
       entry.position.x = position.x;
       entry.position.y = position.y + (enemy.definition.body?.centerY ?? 0);
@@ -2124,6 +2129,9 @@ export class RoomScene implements Scene {
       enemies.push(entry);
     };
     this.execute = new ExecuteSystem({
+      blade: () => this.blade.definition,
+      reduceMotion: () => loadSettings().reduceMotion,
+      play: (name, point) => this.ctx.audio?.play(name, { point }),
       bus: this.ctx.bus,
       damage: this.damage,
       tuning: this.ctx.tuning,
@@ -2693,6 +2701,14 @@ export class RoomScene implements Scene {
     this.metro?.step(dt);
     this.player.step(pdt, input, wind);
     this.recoverFall(pdt);
+    this.execute.advancePresentation(pdt);
+    if (
+      this.heldItem.held !== 'blade' ||
+      triggerHeld ||
+      input.pressed.has('swap') ||
+      (this.blade.executing && this.heldItem.view().swapping)
+    )
+      this.blade.interruptExecution();
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));
@@ -3222,6 +3238,9 @@ export class RoomScene implements Scene {
       this.barrierView.render(barrier, pose);
     else this.barrierView.root.visible = false;
     camera.rotation.set(pose.pitch, pose.yaw, pose.roll, 'YXZ');
+    const execution = this.blade.executing ? this.blade.view().execution : null;
+    if (execution?.style && !loadSettings().reduceMotion)
+      executionCamera(camera, execution, this.ctx.tuning.melee);
     if (cameraOverride) {
       camera.position.copy(cameraOverride.position);
       camera.rotation.copy(cameraOverride.rotation);
