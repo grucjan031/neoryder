@@ -7,11 +7,13 @@ import {
   MeshBasicMaterial,
   MeshToonMaterial,
   RGBAFormat,
+  SRGBColorSpace,
   SpriteMaterial,
   Vector3,
 } from 'three';
 import type { Material, Object3D, Texture } from 'three';
 import { tuning } from '../core/tuning';
+import { bitmapTexture } from './bitmapTexture';
 import { getBladeGlowState } from './bladeGlowState';
 import { gradientMap } from './materials';
 import { palette } from './palette';
@@ -48,8 +50,8 @@ const SURFACES: Record<
   glove: {
     color: '#3a404b',
     emissive: '#090c12',
-    rim: '#8aa3c8',
-    rimStrength: 0.25,
+    rim: '#9db6da',
+    rimStrength: 0.32,
   },
 };
 
@@ -111,7 +113,9 @@ uniform vec3 fppBladeGlowPos;`,
             float bWrap = clamp(dot(normal, bDir) * 0.65 + 0.35, 0.0, 1.0);
             float bAtten = 1.0 / (1.0 + bDist * bDist * 7.5);
             float bEdge = pow(1.0 - fppFacing, 2.4) * fppBladeGlowRim;
-            outgoingLight += fppBladeGlowColor * fppBladeGlowStrength * bAtten * (bWrap * 0.72 + bEdge);
+            // Poświata barwi materiał, zamiast go zalewać: jasny metal łapie jej więcej niż tkanina.
+            vec3 bTint = mix(vec3(0.16), diffuseColor.rgb * 2.2, 0.75);
+            outgoingLight += fppBladeGlowColor * fppBladeGlowStrength * bAtten * (bWrap * bTint + bEdge * 0.8);
           }
         }
         #include <opaque_fragment>`,
@@ -133,7 +137,43 @@ export function fppMaterial(surface: FppSurface): MeshToonMaterial {
   material.userData.bloom = false;
   addRim(material, new Color(spec.rim), spec.rimStrength);
   cache.set(surface, material);
+  if (surface === 'glove' && typeof window !== 'undefined')
+    void loadArmMaps().then((maps) => {
+      if (!maps) return;
+      [material.map, material.normalMap] = maps;
+      material.color.set('#ffffff');
+      material.emissive.set('#ffffff');
+      material.emissiveMap = maps[0];
+      material.emissiveIntensity = ARM_FLOOR;
+      material.needsUpdate = true;
+    });
   return material;
+}
+
+/** Doświetlenie ramienia z jego własnej mapy: w ciemnym kącie zostaje rysunek, nie czarna plama. */
+const ARM_FLOOR = 0.16;
+
+/** Mapy z `tools/blender/player_arm.py`; bez nich ramię zostaje w jednolitym kolorze rękawicy. */
+async function loadArmMaps(): Promise<[Texture, Texture] | null> {
+  try {
+    const [color, normal] = await Promise.all(
+      ['arm', 'arm_normal'].map(async (name) => {
+        const texture = await bitmapTexture(
+          `/assets/textures/arm/${name}.webp`,
+        );
+        // Atlas leży według UV z glTF (oś V w dół), a bitmapa jest już odwrócona.
+        texture.repeat.y = -1;
+        texture.offset.y = 1;
+        texture.anisotropy = 8;
+        return texture;
+      }),
+    );
+    color!.colorSpace = SRGBColorSpace;
+    return [color!, normal!];
+  } catch {
+    console.warn('Brak tekstur ramienia; zostaje sam kolor.');
+    return null;
+  }
 }
 
 /** Nazwa węzła z GLB -> powierzchnia; reszta `mat_interactive` dostaje pancerz. */

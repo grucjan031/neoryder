@@ -322,7 +322,10 @@ for (const [id, status, duration] of [
         'player',
         expect.anything(),
         expect.objectContaining({
-          damageMult: tuning.melee.parryDamageMult * 2,
+          damageMult:
+            tuning.melee.parryDamageMult *
+            tuning.melee.perfectParryDamageMult *
+            2,
         }),
       );
       const g = setup(id);
