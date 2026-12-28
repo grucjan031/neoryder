@@ -6,7 +6,7 @@
     "support": "Support"
   },
   "selected": "In squad",
-  "available": "Click to recruit",
+  "available": "Select to recruit",
   "locked": "Locked — complete mission: {mission}",
   "summary": "Selected: {count} of {max}",
   "none": "No squad"

@@ -9,6 +9,7 @@ import {
 } from '../core/input';
 import type { Action } from '../core/input';
 import type { InputDevice } from '../core/events';
+import { getTouchMode } from '../core/input/touchDevice';
 import type { PadFrame } from '../core/input/gamepad';
 import {
   defaultSettings,
@@ -85,7 +86,13 @@ export class SettingsScreen {
   private readonly tabs = createTabs({
     prefix: 'settings',
     label: text.tabsLabel,
-    tabs: tabIds.map((id) => ({ id, label: text.tabs[id] })),
+    tabs: tabIds.map((id) => ({
+      id,
+      label:
+        id === 'keyboard' && getTouchMode() !== 'off'
+          ? text.tabs.touch
+          : text.tabs[id],
+    })),
     onSelect: (id) => this.renderTab(id as TabId),
   });
   private capture: Action | null = null;
@@ -419,10 +426,11 @@ export class SettingsScreen {
         true,
       );
     } else if (tab === 'keyboard') {
+      const touch = getInputDevice().device === 'touch';
       this.sliderRow(
         'mouseSensitivity',
-        text.mouseSensitivity,
-        text.mouseSensitivityHint,
+        touch ? text.touchSensitivity : text.mouseSensitivity,
+        touch ? text.touchSensitivityHint : text.mouseSensitivityHint,
         SETTINGS_RANGES.mouseSensitivity.min,
         SETTINGS_RANGES.mouseSensitivity.max,
         0.1,
@@ -430,10 +438,21 @@ export class SettingsScreen {
       this.toggleRow(text.invertY, text.invertYHint, s.invertY, (value) => {
         s.invertY = value;
       });
-      this.note(text.bindingHint);
-      this.bindingRows(
-        actionSchema.options.filter((action) => action !== 'pause'),
-      );
+      if (touch)
+        this.toggleRow(
+          text.padAimAssist,
+          undefined,
+          s.gamepad.aimAssist,
+          (value) => {
+            s.gamepad.aimAssist = value;
+          },
+        );
+      else {
+        this.note(text.bindingHint);
+        this.bindingRows(
+          actionSchema.options.filter((action) => action !== 'pause'),
+        );
+      }
     } else if (tab === 'pad') {
       const pad = s.gamepad;
       const sensitivity = SETTINGS_RANGES.padSensitivity;

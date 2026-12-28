@@ -119,6 +119,7 @@
     "graphics": "Graphics",
     "audio": "Audio",
     "keyboard": "Keyboard controls",
+    "touch": "Controls: touch",
     "pad": "Gamepad controls",
     "access": "Accessibility"
   },
@@ -152,6 +153,8 @@
   "cameraTiltHint": "Disable if camera tilt or zoom causes discomfort during movement or combat.",
   "screenShakeHint": "Adjust camera shake from hits and explosions.",
   "fovHint": "A wider field of view shows more of the scene and makes targets appear smaller.",
+  "touchSensitivity": "Touch sensitivity",
+  "touchSensitivityHint": "How fast the camera turns with your finger.",
   "mouseSensitivityHint": "Adjust how fast the camera turns with the mouse.",
   "invertYHint": "Reverse vertical look direction.",
   "qualityLabelHint": "Quality changes take effect immediately.",

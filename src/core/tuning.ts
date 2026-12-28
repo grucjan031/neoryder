@@ -193,6 +193,29 @@ export const tuning = {
       explosionRangeM: 16,
     },
   },
+  /** Telefon i tablet: gałka i kamera pod kciukami, rozmiar bufora obrazu. */
+  touch: {
+    /** Promień pełnego wychylenia gałki (px CSS), martwa strefa i dalsze wychylenie = sprint. */
+    stickRadiusPx: 52,
+    stickDeadzone: 0.14,
+    sprintAt: 1.3,
+    /** Powyżej tego wychylenia środek gałki idzie za kciukiem. */
+    stickFollowAt: 1.7,
+    /** Obrót kamery: radiany na piksel przesunięcia palca. */
+    lookRadPerPx: 0.0065,
+    /** Krótsze dotknięcie „celuj” z bronią palną zatrzaskuje celowanie (s). */
+    aimTapS: 0.22,
+    /** Mysz udawana przez przeglądarkę po dotknięciu jest pomijana przez tyle ms. */
+    emulatedMouseMs: 1000,
+    /** Co ile sekund sprawdzać, które przyciski mają teraz sens. */
+    contextS: 0.15,
+    /** Minimapa względem rozmiaru na monitorze. */
+    minimapScale: 0.52,
+    /** Powyżej tej wysokości okna (tablet) minimapa rośnie razem z ekranem. */
+    phoneHeightPx: 520,
+    /** Największy bufor obrazu (piksele) dla jakości: ekran telefonu ma ich 3–4 mln. */
+    maxPixels: { low: 800_000, medium: 1_200_000, high: 2_000_000 },
+  },
   horizon: {
     legacyNearM: 0.1,
     legacyFarM: 220,

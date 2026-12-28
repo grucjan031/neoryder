@@ -76,7 +76,7 @@ export class Rumble {
         if (players.has(id)) play(t.death);
       }),
       bus.on('input:deviceChanged', ({ device }) => {
-        if (device === 'keyboardMouse') this.stop();
+        if (device !== 'gamepad') this.stop();
       }),
     ];
   }

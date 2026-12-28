@@ -2215,8 +2215,8 @@ export class HubScene implements Scene {
       dt,
       this.atArcade && !mapOpen
         ? {
-            up: input.pressed.has('moveForward') || flick > 0,
-            down: input.pressed.has('moveBack') || flick < 0,
+            up: input.pressed.has('moveForward') || flick < 0,
+            down: input.pressed.has('moveBack') || flick > 0,
             start: input.pressed.has('jump'),
           }
         : null,

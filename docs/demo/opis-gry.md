@@ -13,6 +13,6 @@
 
 ## Wymagania
 
-- **Przeglądarka internetowa** na komputer stacjonarny lub laptop z włączoną obsługą **WebGL2** (zalecane: Google Chrome lub Microsoft Edge).
-- **Mysz i klawiatura** — gra korzysta z przechwycenia kursora (pointer lock); w wersji demonstracyjnej nie jest wspierana obsługa kontrolerów (gamepadów) ani ekranów dotykowych.
+- **Przeglądarka internetowa** na komputerze, laptopie, telefonie lub tablecie z włączoną obsługą **WebGL2** (zalecane: Google Chrome lub Microsoft Edge).
+- **Mysz i klawiatura** — gra korzysta z przechwycenia kursora (pointer lock); działa też pad, a na telefonie i tablecie gra sama włącza sterowanie dotykowe (wersja wstępna, najlepiej w Chrome na Androidzie, ekran poziomo).
 - **Dźwięk i pamięć lokalna przeglądarki** — odtwarzanie audio wymaga pierwszego kliknięcia w oknie gry, a zapisywanie postępów i ustawień wymaga włączonej obsługi danych witryny (IndexedDB i `localStorage`).

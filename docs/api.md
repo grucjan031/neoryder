@@ -731,11 +731,20 @@ Mapowanie klawiszy w danych (domyślnie WASD, Space, Shift, Q = dash, Ctrl = cro
 
 ### Pad i urządzenie aktywne
 
-- `input:deviceChanged` ma payload `{ device: 'keyboardMouse' | 'gamepad', layout: 'xbox' | 'playstation' | 'generic' }`. `Input.activeDevice` zwraca ten sam stan synchronicznie. `generic` korzysta z glifów Xbox.
+- `input:deviceChanged` ma payload `{ device: 'keyboardMouse' | 'gamepad' | 'touch', layout: 'xbox' | 'playstation' | 'generic' }`. `Input.activeDevice` zwraca ten sam stan synchronicznie. `generic` korzysta z glifów Xbox.
 - `GameLoop` wywołuje opcjonalny callback `beforeFrame(frameDt)` przed krokami, również na pauzie. `Input.update(frameDt, gameplayEnabled)` odczytuje standardowy pad raz na klatkę i udostępnia `Input.padFrame` nawigacji menu. Drugi argument może być predykatem sprawdzanym po wykryciu pada. `InputSnapshot.gamepad?` niesie ruch od −1 do 1 i prędkość obrotu w radianach na sekundę. Krawędzie akcji pada są konsumowane w `snapshot()` razem z wejściem klawiatury.
 - `Input.padPauseButton` zwraca indeks przypisanego przycisku pauzy, jeśli został wciśnięty w bieżącej klatce. Aplikacja obsługuje go również na pauzie. `GamepadBindingOverrides` mapuje akcję na indeks standardowego przycisku albo `null` dla jawnego braku przypisania. `resolveGamepadBindings` zwraca akcje krótkie i długie dla poszczególnych przycisków. `Settings.gamepad` przechowuje nadpisania i parametry gracza.
 - Sceny mogą wstrzyknąć `PlayerController.setAimTargets(() => readonly Vec3[])`. Zwracają punkty celowania żywych wrogów przez istniejące zapytania sceny do `EnemyManager.forEach`. Kontroler sprawdza linię widzenia w świecie Rapiera i stosuje pomoc tylko do migawki pada.
 - `PadNavigation.update(frame, dt)` obsługuje fizyczne przyciski nawigacji niezależnie od przypisań w grze. `inputGlyphLabel` i `setInputHint` używają aktualnego urządzenia i ustawień do wyświetlania skrótów. `GameContext.input?` udostępnia migawkę diagnostyczną scenie `pad-test`.
+
+### Dotyk (telefon i tablet)
+
+- `getTouchMode()` (`touchDevice.ts`) zwraca `'off' | 'auto' | 'forced'`. `auto`: głównym wskaźnikiem jest palec (`pointer: coarse` i `maxTouchPoints > 0`). `?touch=1` wymusza dotyk na komputerze, `?touch=0` go wyłącza; wybór trwa do zamknięcia karty.
+- `Input` z opcją `touch: { mode, settings }` startuje jako urządzenie `touch`, nie prosi o pointer lock i pomija zdarzenia myszy dosyłane po dotknięciu. Prawdziwa mysz, klawiatura lub pad przełączają urządzenie; dotknięcie ekranu wraca do `touch`.
+- `Input.touchPress(action, source?)`, `touchRelease(source)`, `setTouchMove(x, y)` i `addTouchLook(dx, dy)` przyjmują stan z nakładki `TouchControls`. Ruch i obrót trafiają do `InputSnapshot.gamepad` w jednostkach pada, więc sceny nie rozróżniają dotyku i pada, a pomoc w celowaniu działa bez zmian.
+- `prepareMobileScreen(onPortrait)` (`mobileScreen.ts`) ustawia `data-touch` na `<html>`, wyłącza powiększanie, a po pierwszym dotknięciu włącza pełny ekran i blokadę poziomą, jeśli przeglądarka je ma.
+- Element HUD-u z `data-touch-action="<akcja>"` jest na telefonie przyciskiem tej akcji.
+- `applyQuality` z `touch: true` liczy rozdzielczość z budżetu `tuning.touch.maxPixels`.
 
 ## Kontekst gry i sceny — `src/core/context.ts`, `src/scenes/`
 

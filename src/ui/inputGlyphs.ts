@@ -126,6 +126,18 @@ export function inputGlyphLabel(
     if (wanted === 'aim') return inputGlyphLabel('block', device, settings);
     return movement.includes(wanted) ? inputText.leftStick : text.padUnbound;
   }
+  if (device.device === 'touch') {
+    const { touch } = inputText;
+    if (name === 'move' || name === 'look' || name === 'back')
+      return touch[name];
+    if (Object.hasOwn(touch.actions, name))
+      return touch.actions[name as keyof typeof touch.actions];
+    if (Object.hasOwn(touch.buttons, name))
+      return touch.buttons[name as keyof typeof touch.buttons];
+    if (action.success)
+      return movement.includes(action.data) ? touch.move : text.unbound;
+    return Object.hasOwn(fixedKeys, name) ? touch.tap : undefined;
+  }
   if (name === 'pause') return fixedKeys.back;
   if (name === 'look') return fixedKeys.mouse;
   if (name === 'move')
@@ -151,6 +163,23 @@ export function inputGlyphLabel(
   return text.unbound;
 }
 
+/** Podpowiedzi samej nawigacji klawiszami; przy dotyku nie mówią nic (`mobile.css` je chowa). */
+const menuKeys = new Set([
+  'navigate',
+  'confirm',
+  'tabs',
+  'tab',
+  'back',
+  'choice1',
+  'choice2',
+  'choice3',
+]);
+
+function menuOnly(template: string): boolean {
+  const names = [...template.matchAll(/\{(\w+)\}/g)].map((match) => match[1]!);
+  return names.length > 0 && names.every((name) => menuKeys.has(name));
+}
+
 interface Hint {
   keyboard: string;
   pad: string;
@@ -160,14 +189,17 @@ interface Hint {
 const hints = new WeakMap<HTMLElement, Hint>();
 
 function renderHint(node: HTMLElement, hint: Hint): void {
-  const pad = activeDevice.device === 'gamepad';
+  // Wersje dla pada nie mówią o myszy ani klawiszach, więc służą też przy dotyku.
+  const pad = activeDevice.device !== 'keyboardMouse';
   const doc = node.ownerDocument;
   if (hint.asGlyph) {
     node.textContent = inputGlyphLabel(hint.keyboard) ?? '';
     node.classList.toggle('input-glyph', pad);
+    node.dataset.inputAction = hint.keyboard;
     return;
   }
   const template = pad ? hint.pad : hint.keyboard;
+  node.toggleAttribute('data-menu-keys', menuOnly(template));
   const parts = template
     .split(/(\{\w+\})/g)
     .filter(Boolean)
@@ -177,6 +209,7 @@ function renderHint(node: HTMLElement, hint: Hint): void {
       if (!label) return doc.createTextNode(part);
       const glyph = doc.createElement('kbd');
       if (pad) glyph.className = 'input-glyph';
+      glyph.dataset.inputAction = name;
       glyph.textContent = label;
       return glyph;
     });

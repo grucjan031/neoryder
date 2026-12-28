@@ -73,7 +73,7 @@ przechodzą 1:1).
   przez `master` (więc podlega `sfxVolume`); muzyka ma własną szynę (zob. „Muzyka”).
 - **Kontekst audio i odblokowanie:** kontekst (`AudioContext`) tworzy `main.ts` leniwie (przy pierwszym
   użyciu przez SFX/muzykę/ambient); brak Web Audio → system działa „na sucho” (nic nie gra, `play`
-  zwraca `false`). Odblokowanie: `main.ts` podpina na `window` `pointerdown`/`keydown`/`touchstart` i
+  zwraca `false`). Odblokowanie: `main.ts` podpina na `window` `pointerdown`/`keydown`/`touchend` i
   przy każdym woła `resume()` kontekstu (pomija, gdy gra jest zapauzowana); `resume()` gry też
   wymusza odblokowanie. **Pauza gry zawiesza (`suspend`) cały kontekst** (SFX, ambient i muzykę) i
   wznawia go po wznowieniu — sprawdzane co klatkę. Metoda `AudioSystem.attachUnlock(window)` istnieje

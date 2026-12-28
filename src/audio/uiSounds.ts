@@ -168,7 +168,7 @@ export class UiSounds {
         ?.resume()
         .catch(() => undefined);
     };
-    const events = ['pointerdown', 'keydown', 'touchstart'] as const;
+    const events = ['pointerdown', 'keydown', 'touchend'] as const;
     for (const name of events) target.addEventListener(name, unlock);
     this.unlockCleanup = () => {
       for (const name of events) target.removeEventListener(name, unlock);

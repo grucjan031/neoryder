@@ -1,0 +1,277 @@
+/* Układ telefonu i tabletu (`data-touch` ustawia src/core/input/mobileScreen.ts).
+   Kciuki zajmują dolne rogi: życie idzie do góry, moce nad przycisk ataku, broń na dół środka. */
+:root[data-touch] {
+  --s: clamp(46px, 13.5vh, 74px);
+  /* Paski życia z odstępem: od tej linii zaczyna się minimapa i cele. */
+  --vitals-h: calc(10px + 5.6rem);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  font-size: calc(clamp(11px, 1vh + 7.6px, 24px) * var(--ui-scale));
+}
+:root[data-touch] body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-touch] canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (orientation: portrait) {
+  :root[data-touch] body::after {
+    content: attr(data-rotate);
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: grid;
+    place-content: center;
+    padding: 24px;
+    background: #05070b;
+    color: #fff1d6;
+    font: 600 24px/1.3 var(--font-display);
+    text-align: center;
+  }
+}
+
+/* Dotyk wskazuje wprost, więc skróty klawiszy w menu znikają; przyciski paska zostają. */
+:root[data-touch][data-input-device='touch'] {
+  [data-menu-keys],
+  .ui-actionbar__item:not(button),
+  .ui-actionbar__keys {
+    display: none;
+  }
+  button.ui-actionbar__item {
+    min-height: 40px;
+    padding-inline: 16px;
+  }
+}
+/* W czasie gry pasek kryjówki ustępuje przyciskom w prawym górnym rogu. */
+:root[data-touch-controls] .meta-bar {
+  border: 0;
+  padding: 0 calc(var(--safe-right) + 116px) 0 calc(var(--safe-left) + 14px);
+  background: linear-gradient(rgb(7 10 20 / 80%), transparent);
+  gap: 14px;
+}
+:root[data-touch-controls] .meta-bar :is(.meta-bar__help, .meta-bar__help *) {
+  pointer-events: none;
+}
+:root[data-touch-controls]
+  .meta-bar
+  :is(.meta-bar__tooltip, .meta-bar__currency-hint) {
+  visibility: hidden;
+}
+
+/* Slot HUD-u jest przyciskiem tylko wtedy, gdy sterowanie ekranowe działa. */
+:root[data-touch-controls] [data-touch-action] {
+  pointer-events: auto;
+  touch-action: none;
+}
+:root[data-touch][data-input-device='touch'] .hint,
+:root[data-touch] .lil-gui {
+  display: none;
+}
+
+:root[data-touch][data-input-device='touch'] {
+  .hud {
+    --hud-inset: 10px;
+    background: linear-gradient(rgb(4 8 16 / 52%), transparent 22%);
+  }
+  .hud__vitals {
+    left: calc(var(--safe-left) + 12px);
+    top: calc(var(--safe-top) + 10px);
+    bottom: auto;
+    width: 15rem;
+    gap: 0.3rem;
+  }
+  .hud__arsenal {
+    right: auto;
+    left: calc(50vw - 8.5rem);
+    bottom: calc(var(--safe-bottom) + 8px);
+    gap: 0;
+  }
+  .hud__weapon-art {
+    display: none;
+  }
+  .hud__weapon {
+    width: 11rem;
+  }
+  .hud__weapon-name {
+    font-size: 1.05rem;
+  }
+  .hud__slot {
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    height: 34px;
+    font-size: 1.05rem;
+  }
+  .hud__power-list {
+    position: fixed;
+    right: calc(var(--safe-right) + 10px);
+    bottom: calc(var(--safe-bottom) + var(--s) * 2.95);
+    flex-direction: row-reverse;
+    gap: 6px;
+  }
+  .hud__power--empty {
+    display: none;
+  }
+  .hud__power {
+    width: calc(var(--s) * 1.2);
+    grid-template-rows: calc(var(--s) * 1.08) auto;
+  }
+  .hud__power-face,
+  .hud__power-icon.power-icon,
+  .hud__power-shade,
+  .hud__power-denial {
+    width: calc(var(--s) * 1.2);
+    height: calc(var(--s) * 1.08);
+  }
+  .hud__power-name {
+    max-width: calc(var(--s) * 1.25);
+    font-size: 10px;
+  }
+  .hud__power-key,
+  .hud__gadget-key {
+    display: none;
+  }
+}
+
+/* Minimapa pod paskami życia, cele misji obok niej, drużyna pod celami. */
+:root[data-touch][data-input-device='touch'] {
+  --hud-top: calc(var(--safe-top) + var(--vitals-h));
+  --hud-left: calc(var(--safe-left) + 14px);
+  .minimap {
+    top: calc(var(--safe-top) + var(--vitals-h));
+    left: calc(var(--safe-left) + 12px);
+  }
+  .squad-hud {
+    left: calc(var(--safe-left) + 14px);
+    top: calc(
+      var(--safe-top) + var(--vitals-h) + var(--minimap-size, 0px) + 8px
+    );
+    bottom: auto;
+    width: 11rem;
+    font-size: 0.85rem;
+  }
+  .squad-hud__order-hint {
+    display: none;
+  }
+}
+:root[data-touch][data-input-device='touch'][data-minimap='on'] {
+  --hud-left: calc(var(--safe-left) + 24px + var(--minimap-size));
+}
+
+/* Plan kryjówki na niskim ekranie: rysunek po lewej, stacje i „Wróć” po prawej. */
+:root[data-touch][data-input-device='touch'] .hub-map:not([hidden]) {
+  top: 50%;
+  grid-template-columns: auto minmax(11rem, 17rem);
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 6px 16px;
+  max-width: 98vw;
+  max-height: calc(100dvh - 12px);
+  padding: 12px 16px;
+  pointer-events: auto;
+  .hub-map__frame {
+    grid-area: 1 / 1 / 6 / 2;
+    width: min(64vw, calc((100dvh - 40px) * var(--map-aspect, 1.5)));
+  }
+  .hub-map__close {
+    display: block;
+    grid-column: 2;
+    min-height: 40px;
+    width: 100%;
+    border: 0;
+    background: var(--c-accent);
+    color: var(--c-accent-ink);
+    font: 700 1.1rem var(--font-display);
+  }
+  .hub-map__stations {
+    grid-column: 2;
+    align-content: start;
+    overflow-y: auto;
+  }
+}
+
+/* Pauza w dwóch kolumnach: na 390 px wysokości mieści się bez przewijania. */
+:root[data-touch] .pause-menu {
+  width: min(40rem, calc(100vw - 2rem));
+  overflow-y: auto;
+  .pause-menu__inner {
+    padding: 14px 18px 10px;
+    gap: 8px;
+  }
+  .pause-menu__list {
+    grid-template-columns: 1fr 1fr;
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* Prawa góra: przyciski, pod nimi radio (niżej są moce); kredyty obok pasków życia. */
+:root[data-touch][data-input-device='touch'] {
+  .run-hud__credits {
+    top: calc(var(--safe-top) + 12px);
+    left: calc(var(--safe-left) + 16.5rem);
+    right: auto;
+  }
+  .run-hud__credits-value {
+    font-size: 1.3rem;
+  }
+  .run-hud__credits-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .run-hud__credits-delta {
+    right: auto;
+    left: calc(100% + 0.5rem);
+  }
+  .run-hud__implants {
+    top: calc(var(--safe-top) + 56px);
+    right: calc(var(--safe-right) + 12px);
+  }
+  .mission-radio--run {
+    top: calc(var(--safe-top) + 56px);
+    right: calc(var(--safe-right) + 12px);
+    width: min(19rem, 34vw);
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .mission-direction {
+    top: calc(var(--safe-top) + 10px);
+    padding: 0.3rem 0.8rem;
+  }
+  .workshop__nav {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* Menu ulepszeń: trzy kolumny przewijane razem zamiast ściskania sekcji do wysokości ekranu. */
+:root[data-touch] .run-inventory__body {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  overflow-y: auto;
+}
+
+:root[data-touch][data-input-device='touch'] {
+  .tutorial-panel.mission-hint {
+    bottom: calc(var(--safe-bottom) + var(--s) * 2.75);
+  }
+  .hub-prompt {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .hub-prompt kbd {
+    width: auto;
+    padding: 0 0.5rem;
+  }
+  .hub-shift {
+    top: 30%;
+  }
+}

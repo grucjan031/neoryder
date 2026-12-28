@@ -295,6 +295,8 @@ export class RunInventoryMenu {
     // Panel trafia do dokumentu tylko na czas otwarcia: ukryty `.run-screen` w DOM mylił
     // selektory ekranów runu (testy e2e trybów) i logikę „czy jakiś ekran jest otwarty”.
     window.addEventListener('keydown', this.onKey, true);
+    // Przycisk ulepszeń na telefonie pojawia się tylko w scenach, które mają to menu.
+    document.documentElement.dataset.runInventory = '';
   }
 
   get visible(): boolean {
@@ -466,6 +468,7 @@ export class RunInventoryMenu {
   dispose(): void {
     window.removeEventListener('keydown', this.onKey, true);
     if (this.visible) this.ctx.loop.paused = false;
+    delete document.documentElement.dataset.runInventory;
     this.root.remove();
   }
 }

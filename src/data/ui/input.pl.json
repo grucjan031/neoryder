@@ -2,5 +2,39 @@
   "pointerLockRetry": "Kliknij w grę, aby przechwycić mysz",
   "leftStick": "Lewa gałka",
   "rightStick": "Prawa gałka",
-  "hold": "przytrzymaj"
+  "hold": "przytrzymaj",
+  "touch": {
+    "rotate": "Obróć telefon poziomo",
+    "move": "Lewa gałka",
+    "look": "kciukiem po prawej stronie ekranu",
+    "tap": "Dotknij",
+    "back": "Wróć",
+    "buttons": {
+      "attack": "Atak",
+      "fire": "Strzał",
+      "block": "Blok",
+      "aim": "Celuj",
+      "jump": "Skok",
+      "dash": "Doskok",
+      "crouch": "Kucnij",
+      "swap": "Broń",
+      "bladeThrow": "Rzut",
+      "use": "Użyj",
+      "coolWeapon": "Chłodź",
+      "pause": "Pauza",
+      "map": "Mapa",
+      "inventory": "Ulepszenia",
+      "squadCommand": "Rozkaz"
+    },
+    "actions": {
+      "sprint": "gałka do oporu",
+      "power": "Moc 1",
+      "power2": "Użyj",
+      "power3": "Moc 3",
+      "weapon1": "1",
+      "weapon2": "2",
+      "weapon3": "3",
+      "weapon4": "4"
+    }
+  }
 }

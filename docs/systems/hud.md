@@ -1,5 +1,27 @@
 # HUD — F1 #15, F2-15, nowy HUD
 
+## Telefon i tablet
+
+Wykrycie dotyku (`docs/api.md`, sekcja „Dotyk”) ustawia `data-touch` na `<html>`.
+Układ jest w `mobile.css`, sterowanie w `touchControls.ts` i `touchControls.css`.
+
+- Lewa część ekranu (42%): gałka pojawia się pod kciukiem; przeciągnięcie dalej do
+  przodu to sprint. Reszta ekranu obraca kamerę, także palcem trzymającym atak.
+- Prawy dół: atak, blok, skok, doskok, kucnięcie, zmiana broni, rzut ostrzem. Z bronią
+  palną atak i blok zmieniają się w strzał i celowanie; krótkie dotknięcie „Celuj”
+  zatrzaskuje celowanie, dłuższe działa do puszczenia.
+- Moce nad atakiem i sloty broni to te same elementy HUD-u co na komputerze
+  (`data-touch-action`), z odnowieniem widocznym pod palcem.
+- „Użyj” i „Chłodź” pokazują się tylko wtedy, gdy widać podpowiedź tej akcji
+  (`kbd[data-input-action]`). Mapa, ulepszenia i rozkaz drużyny – gdy scena je ma.
+- Paski życia są u góry po lewej, pod nimi minimapa i drużyna. Marginesy uwzględniają
+  wycięcie ekranu (`env(safe-area-inset-*)`).
+- W menu znikają podpowiedzi klawiszy. W pionie widać prośbę o obrócenie, a gra
+  się pauzuje. Pierwsze uruchomienie na telefonie ma jakość „niska”.
+
+Kontrola: `?scene=arena&touch=1` na komputerze albo telefon. Liczby: `tuning.touch`.
+Testy: `touchInput.test.ts`, `mobile.spec.ts`. Prawdziwego telefonu jeszcze nie sprawdzono.
+
 ## Kryjówka: przewodnik i objaśnienia — S10-01
 
 Osobny `.hub-guide` (`data-hub-guide`, `data-target`) pokazuje bursztynową
