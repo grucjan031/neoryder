@@ -4,6 +4,8 @@ Do generatora efektów (np. ElevenLabs Sound Effects). Prompty po angielsku. Naz
 
 Ustawienia: WAV/OGG 44,1 kHz, mono (ambient stereo), bez ciszy na początku, bez muzyki i głosów. Z każdego promptu 3 warianty: `nazwa_1`, `nazwa_2`, `nazwa_3`.
 
+Prompty nagrań z 27 XII 2026 (spelle, perki, bossowie, zapowiedzi, kroki, mechanizmy, metro, kryjówka, pętle otoczenia) są w dzienniku `tools/audio/elevenlabs.json`: prompt, długość, wpływ promptu, sesja, koszt i pliki. Tabele niżej opisują pierwszą partię.
+
 ## 1. Rdzeń walki
 
 | Plik | Długość | Prompt |

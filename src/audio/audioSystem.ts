@@ -9,6 +9,10 @@ import type { AudioBackend } from './synth';
 import { Ambience } from './ambience';
 import type { AmbienceSource } from './ambienceSchema';
 import { FusionReactorHum } from './fusionReactorHum';
+import { LoopLibrary, loadLoops } from './loops';
+import { surfaceAt } from './surfaces';
+import type { FloorBlock, Surface } from './surfaces';
+import { VoiceLoops } from './voiceLoops';
 
 export interface Listener {
   position: Vec3;
@@ -31,6 +35,8 @@ export interface AudioSystemOptions {
   seed?: string;
   /** Pobiera plik próbki (domyślnie fetch z /assets/sfx/); null = bez próbek. */
   loadSample?: ((file: string) => Promise<ArrayBuffer>) | null;
+  /** Które nagrania wczytać z góry (SfxSound.scope); bez niego wszystkie. */
+  scope?: 'hub' | 'mission';
 }
 
 const SAMPLE_DIR = '/assets/sfx/';
@@ -63,7 +69,12 @@ interface EventFacts {
   phase?:
     | GameEvents['radio_line']['phase']
     | GameEvents['hub_favor']['phase']
-    | GameEvents['hub_concert']['phase'];
+    | GameEvents['hub_concert']['phase']
+    | GameEvents['boss_blink']['phase'];
+  surface?: Surface;
+  switched?: boolean;
+  /** Mnożnik głośności (krok zależny od prędkości i podłoża). */
+  level?: number;
   faunaKind?: 'meow' | 'rat';
   cue?: GameEvents['mechanism_cue']['cue'];
   tags?: readonly string[];
@@ -114,6 +125,13 @@ export class AudioSystem {
   private awaitingAmbience: boolean;
   /** Zdekodowane próbki wg nazwy pliku. */
   private readonly samples = new Map<string, AudioBuffer>();
+  private readonly requested = new Set<string>();
+  private readonly queue: string[] = [];
+  private loading = 0;
+  private loops: LoopLibrary | null = null;
+  private readonly voiceLoops: VoiceLoops;
+  private floors: readonly FloorBlock[] | null = null;
+  private inHand: string | null = null;
   /** Ostatnio odtworzony dźwięk (debug, testy). */
   lastSound: string | null = null;
   /** Ostatnie odtworzone dźwięki, najnowszy na końcu (debug, testy). */
@@ -126,11 +144,13 @@ export class AudioSystem {
   ) {
     this.awaitingAmbience = !!opts.deferAmbienceUntilPrepared;
     this.rng = new Rng(opts.seed ?? 'audio');
+    this.voiceLoops = new VoiceLoops(bus, opts);
     this.off.push(
       bus.on('entity_spawned', ({ id, kind }) => {
         if (kind === 'player') {
           this.resetAlerts();
           this.playerId = id;
+          this.inHand = null;
         }
       }),
       bus.on('entity_despawned', ({ id }) => {
@@ -191,6 +211,21 @@ export class AudioSystem {
     this.trainProgress = null;
   }
 
+  /** Bloki pokoju, z których odczytuje się podłoże pod krokami gracza. */
+  setFloors(blocks: readonly FloorBlock[] | null): void {
+    this.floors = blocks;
+  }
+
+  /** Stan początkowy ręki; potem pilnują go zdarzenia. */
+  setBladeHeld(held: boolean): void {
+    this.voiceLoops.setBlade(held);
+  }
+
+  /** Grające pętle ostrza i dronów (debug, testy). */
+  get activeVoiceLoops(): string[] {
+    return this.voiceLoops.active;
+  }
+
   setFusionReactors(positions: readonly Vec3[] | null): void {
     for (const hum of this.reactorHums) hum.dispose();
     this.reactorHums.length = 0;
@@ -198,11 +233,17 @@ export class AudioSystem {
       positions?.map((position) => ({ ...position })) ?? [];
   }
 
-  updateAmbienceSource(index: number, position: Vec3, gain: number): void {
+  updateAmbienceSource(
+    index: number,
+    position: Vec3,
+    gain: number,
+    atS?: number,
+  ): void {
     const source = this.ambienceSources?.[index];
     if (!source) return;
     Object.assign(source.position, position);
     source.gain = Math.max(0, gain);
+    if (atS !== undefined) source.atS = atS;
   }
 
   /** Poziom zasilania (0-1): mnoży głośność źródeł zasilanych z sieci. */
@@ -235,20 +276,34 @@ export class AudioSystem {
         this.noise,
         this.opts.tuning.audio,
         `${this.opts.seed ?? 'audio'}:ambience`,
+        this.loops ?? undefined,
       );
       this.ambience.setSources(this.ambienceSources);
     }
     return this.ambience;
   }
 
+  /** Co klatkę: buczenie ostrza i silniki dronów (działa też w scenach bez tła). */
+  updateVoices(paused = false): void {
+    if (this.disposed || !this.voiceLoops.wanted) return;
+    // Bez kontekstu nie ma czego odtwarzać; tworzy go pierwszy dźwięk albo wczytywanie sceny.
+    const { ctx, master, loops } = this;
+    if (ctx && master && loops)
+      this.voiceLoops.update(
+        ctx,
+        master,
+        loops,
+        paused || ctx.state !== 'running',
+      );
+  }
+
   updateAmbience(paused = false): void {
+    if (this.disposed || this.awaitingAmbience) return;
     if (
-      this.disposed ||
-      this.awaitingAmbience ||
-      (!this.ambienceSources &&
-        this.trainProgress === null &&
-        !this.ambience &&
-        !this.reactorPositions.length)
+      !this.ambienceSources &&
+      this.trainProgress === null &&
+      !this.ambience &&
+      !this.reactorPositions.length
     )
       return;
     const ctx = this.ensureContext();
@@ -306,7 +361,10 @@ export class AudioSystem {
     );
   }
 
-  play(name: string, opts: { point?: Vec3 | null } = {}): boolean {
+  play(
+    name: string,
+    opts: { point?: Vec3 | null; level?: number } = {},
+  ): boolean {
     const sound = this.def.sounds[name];
     if (this.disposed) return false;
     const ctx = this.ensureContext();
@@ -327,7 +385,7 @@ export class AudioSystem {
       this.steal();
 
     const voiceGain = ctx.createGain();
-    let level = sound.volume;
+    let level = sound.volume * (opts.level ?? 1);
     let out: AudioNode = voiceGain;
     let panner: StereoPannerNode | undefined;
     const listener = this.opts.listener?.() ?? null;
@@ -348,6 +406,7 @@ export class AudioSystem {
     const [low, high] = sound.pitch;
     const pitch = high > low ? this.rng.float(low, high) : low;
     const loaded = sound.samples?.filter((f) => this.samples.has(f));
+    if (!loaded?.length) for (const f of sound.samples ?? []) this.request(f);
     let played;
     if (loaded?.length) {
       const file = this.rng.pick(loaded);
@@ -377,6 +436,7 @@ export class AudioSystem {
     this.disposed = true;
     this.setFusionReactors(null);
     this.setAmbience(null);
+    this.voiceLoops.dispose();
     for (const off of this.off.splice(0)) off();
     this.unlockCleanup?.();
     this.unlockCleanup = null;
@@ -401,7 +461,10 @@ export class AudioSystem {
       if (rule.when && !this.matches(rule.when, facts)) continue;
       const point = 'point' in payload ? payload.point : facts.point;
       this.opts.onCue?.(rule.sound, point, facts.actor);
-      this.play(rule.sound, { point: facts.point ?? null });
+      this.play(rule.sound, {
+        point: facts.point ?? null,
+        ...(facts.level !== undefined ? { level: facts.level } : {}),
+      });
       return;
     }
   }
@@ -417,6 +480,57 @@ export class AudioSystem {
           ...(point ? { point } : {}),
         };
       }
+      case 'player_footstep': {
+        const e = p as GameEvents['player_footstep'];
+        const t = this.opts.tuning.audio.footstep;
+        const floor = surfaceAt(this.floors ?? [], e.point);
+        return {
+          actor: e.id,
+          surface: floor.surface,
+          level:
+            floor.level *
+            Math.min(t.maxLevel, Math.max(t.minLevel, e.speed / t.refSpeed)),
+        };
+      }
+      case 'player_jumped':
+      case 'player_died':
+        return { actor: (p as GameEvents['player_died']).id };
+      case 'slide_started':
+        return { actor: (p as GameEvents['slide_started']).user };
+      case 'blade_thrown':
+      case 'blade_returned':
+        return { actor: (p as GameEvents['blade_thrown']).owner };
+      case 'held_item_changed':
+      case 'weapon_switched': {
+        const e = p as GameEvents['held_item_changed'];
+        if (e.owner !== this.playerId) return {};
+        // Pierwsze zdarzenie po wejściu na scenę tylko opisuje stan początkowy.
+        const item = e.held === 'blade' ? 'blade' : (e.weapon ?? '');
+        const switched = this.inHand !== null && this.inHand !== item;
+        this.inHand = item;
+        return { actor: e.owner, switched };
+      }
+      case 'enemy_alerted':
+      case 'boss_split':
+      case 'boss_merge':
+      case 'enemy_shield_down':
+      case 'boss_spawned':
+      case 'boss_phase': {
+        const e = p as { id: EntityId; point?: Vec3 };
+        return {
+          actor: e.id,
+          point: e.point ?? this.opts.locate?.(e.id) ?? null,
+        };
+      }
+      case 'boss_blink':
+        return p as GameEvents['boss_blink'];
+      case 'enemy_shield_hit':
+      case 'boss_deflect':
+      case 'boss_landed':
+      case 'boss_wall_impact':
+      case 'prop_destroyed':
+      case 'world_hit':
+        return { point: (p as { point: Vec3 | null }).point };
       case 'enemy_footstep': {
         const e = p as GameEvents['enemy_footstep'];
         return { actor: e.id, point: e.point };
@@ -562,6 +676,9 @@ export class AudioSystem {
     if (when.effect !== undefined && f.effect !== when.effect) return false;
     if (when.channel !== undefined && f.channel !== when.channel) return false;
     if (when.phase !== undefined && f.phase !== when.phase) return false;
+    if (when.surface !== undefined && f.surface !== when.surface) return false;
+    if (when.switched !== undefined && (f.switched ?? false) !== when.switched)
+      return false;
     if (when.kind !== undefined && f.kind !== when.kind) return false;
     if (when.cue !== undefined && f.cue !== when.cue) return false;
     if (when.faunaKind !== undefined && when.faunaKind !== f.faunaKind)
@@ -608,30 +725,62 @@ export class AudioSystem {
     this.master = ctx.createGain();
     this.master.connect(ctx.destination);
     this.noise = createNoiseBuffer(ctx, () => this.rng.next());
-    this.loadSamples(ctx);
+    this.loops = new LoopLibrary(
+      ctx,
+      loadLoops(),
+      this.opts.tuning.audio,
+      this.loader,
+    );
+    this.loadSamples();
     return ctx;
   }
 
-  /** Wczytuje próbki w tle; do czasu wczytania dźwięk gra syntezą. */
-  private loadSamples(ctx: AudioBackend): void {
-    const load =
-      this.opts.loadSample === undefined
-        ? typeof fetch === 'undefined'
-          ? null
-          : fetchSample
-        : this.opts.loadSample;
-    if (!load || !ctx.decodeAudioData) return;
-    const files = new Set(
-      Object.values(this.def.sounds).flatMap((s) => s.samples ?? []),
-    );
-    for (const file of files)
-      void load(file)
+  private get loader(): ((file: string) => Promise<ArrayBuffer>) | null {
+    if (this.opts.loadSample !== undefined) return this.opts.loadSample;
+    return typeof fetch === 'undefined' ? null : fetchSample;
+  }
+
+  /**
+   * Wczytuje próbki w tle; do czasu wczytania dźwięk gra syntezą. Najpierw dźwięki wspólne,
+   * potem zestaw tej sceny; reszta dopiero przy pierwszym użyciu.
+   */
+  private loadSamples(): void {
+    const { scope } = this.opts;
+    const sounds = Object.values(this.def.sounds);
+    for (const s of sounds) if (!s.scope) s.samples?.forEach(this.request);
+    for (const s of sounds)
+      if (s.scope && (!scope || s.scope === scope))
+        s.samples?.forEach(this.request);
+  }
+
+  private readonly request = (file: string): void => {
+    if (this.requested.has(file)) return;
+    this.requested.add(file);
+    this.queue.push(file);
+    this.pump();
+  };
+
+  private pump(): void {
+    const { ctx, loader } = this;
+    if (!ctx?.decodeAudioData || !loader) return;
+    while (
+      this.queue.length &&
+      this.loading < this.opts.tuning.audio.sampleParallel
+    ) {
+      const file = this.queue.shift()!;
+      this.loading++;
+      void loader(file)
         .then((data) => ctx.decodeAudioData!(data))
         .then((buffer) => {
           if (!this.disposed && this.ctx === ctx)
             this.samples.set(file, buffer);
         })
-        .catch(() => undefined);
+        .catch(() => undefined)
+        .finally(() => {
+          this.loading--;
+          this.pump();
+        });
+    }
   }
 
   private prune(): void {

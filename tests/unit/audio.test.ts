@@ -132,7 +132,7 @@ it.each(['telegraph', 'telegraphHeavy', 'telegraphAim'])(
   '%s ostrzega od razu i słychać go z daleka',
   (name) => {
     const sound = def.sounds[name]!;
-    expect(sound.samples).toBeUndefined();
+    // Zapas do wczytania nagrań; początek samych nagrań pilnuje recordedAudio.test.ts.
     const first = sound.variants[0]![0]!;
     expect(first.delayS ?? 0).toBe(0);
     expect(first.attackS ?? 0).toBeLessThanOrEqual(0.02);

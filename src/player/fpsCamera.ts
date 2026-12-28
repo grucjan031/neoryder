@@ -1,6 +1,7 @@
 import type { EntityId, EventBus } from '../core/events';
 import type { Tuning } from '../core/tuning';
 import type { PlayerState } from './playerController';
+import { PlayerFootsteps } from './footsteps';
 import { loadSettings } from '../core/save';
 import { SIM_DT } from '../core/loop';
 
@@ -104,6 +105,7 @@ export class FpsCamera {
   /** Waga przewrócenia 0–1: kamera przy ziemi, przechylona na bok. */
   private knocked = 0;
   private readonly off: (() => void)[] = [];
+  private readonly footsteps: PlayerFootsteps | null;
 
   constructor(
     private readonly tuning: Tuning,
@@ -119,6 +121,7 @@ export class FpsCamera {
   ) {
     this.fov = tuning.camera.fov;
     this.eye = tuning.player.eyeHeight;
+    this.footsteps = bus ? new PlayerFootsteps(tuning, playerId, bus) : null;
     if (!bus) return;
     this.off.push(
       bus.on('camera_shake', ({ intensity, durationS }) =>
@@ -203,6 +206,7 @@ export class FpsCamera {
       (down - this.knocked) *
       (1 - Math.exp(-(down ? c.knockedFallRate : c.knockedRiseRate) * dt));
 
+    this.footsteps?.update(dt, cur);
     // Kołysanie: faza z przebytej drogi, waga płynnie wygasa po zatrzymaniu.
     const speed = Math.hypot(cur.velocity.x, cur.velocity.z);
     const bobbing =

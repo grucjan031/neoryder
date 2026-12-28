@@ -827,6 +827,11 @@ export class RoomScene implements Scene {
       this.platformFloors,
     );
     this.footing = new Footing(this.layout, ctx.tuning);
+    ctx.audio?.setFloors(this.layout.blocks);
+    ctx.bus.emit('room_music', {
+      music: this.layout.music ?? null,
+      next: this.layout.type === 'boss' ? 'boss' : 'combat',
+    });
     this.applyImplants();
     this.gearSystem = new GearSystem({
       stats: [this.playerStats, this.player.stats],
@@ -1289,6 +1294,7 @@ export class RoomScene implements Scene {
       ctx.tuning,
       this.loadout.startHeld,
     );
+    ctx.audio?.setBladeHeld(this.loadout.startHeld === 'blade');
     this.createEquipment();
     this.debris = new DebrisSystem({
       maxDebris: ctx.tuning.vfx.maxDebris,
@@ -2201,6 +2207,11 @@ export class RoomScene implements Scene {
       {
         hidden: (point) => this.spawnHidden()(point),
         buried: (enemy) => buriedInWorld(this.world, enemy),
+        bottomY:
+          this.layout.blocks.reduce(
+            (low, b) => Math.min(low, b.position.y - b.size.y / 2),
+            0,
+          ) - this.ctx.tuning.enemies.stranded.fallenM,
         place: () =>
           this.selectWavePoint(
             this.waves.spawnPoints,

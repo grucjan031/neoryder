@@ -357,7 +357,7 @@ const looks = [
   {
     wall: 'run8_concrete',
     pier: 'fus_reactor_concrete',
-    floor: 'lab_epoxy_floor',
+    floor: 'pst_floor_slab',
     baffle: 'run8_wall_coils',
     ramp: ['run8_wall_coils', 'run8_wall_suits'],
     sides: [null, null],
@@ -365,11 +365,11 @@ const looks = [
     entry: ['run8_wall_console', 'run8_wall_coils'],
     end: ['run8_wall_coils', 'run8_wall_console', 'run8_wall_tiles'],
     strips: [
-      [45, 3.6, white, 46],
-      [54, 3.6, white, 46],
-      [62.6, 3.6, amber, 40],
-      [62.6, -3.6, white, 40],
-      [50, -3.6, amber, 46],
+      [45, 3.6, white, 60],
+      [54, 3.6, white, 60],
+      [62.6, 3.6, amber, 52],
+      [62.6, -3.6, white, 52],
+      [50, -3.6, amber, 60],
     ],
   },
   {
@@ -389,9 +389,9 @@ const looks = [
     ],
   },
   {
-    wall: 'concrete_raw_cast',
+    wall: 'run31_concrete',
     pier: 'lab_bunker_concrete',
-    floor: 'quay_concrete',
+    floor: 'kz_wet_floor',
     baffle: 'run32_wall_gauge',
     ramp: ['run32_wall_gauge', 'run32_wall_hatch', 'run32_wall_rinse'],
     sides: [['fus_wall_pipe_manifold'], null],
@@ -401,9 +401,9 @@ const looks = [
     endTo: 3.3,
     endHigh: ['fus_wall_pipe_manifold'],
     strips: [
-      [45, -5, white, 40],
-      [55.4, -5, white, 40],
-      [50.5, 2.4, white, 36],
+      [45, -5, white, 70],
+      [55.4, -5, white, 70],
+      [50.5, 2.4, white, 60],
     ],
   },
 ];
@@ -716,7 +716,9 @@ for (const [i, key] of rails.entries()) {
       slab(a, -9.4, 6.51, 0.34, 3.3, 0.35, 'metal');
       model('fus_highbay_light_strip', p(a, -8, 6.1));
       Object.assign(level.decor.at(-1), { grid: true, tint: amber });
-      lamp(p(a, -8, 6.03), amber, true, 0, 26, 13);
+      panel(p(a, -8, 6.03), v(0.85, 0.12, 0.36), amber, true);
+      // Nawa pod pomostem ma własną linię opraw pod kratą.
+      strip(p(a, -8.6, 3.3), white, 30, 12);
     }
   } else if (i === 1) {
     block(p(end, 0, top + 1.32), size(0.18, width, 0.95), 'glass_clear');
@@ -777,7 +779,7 @@ for (const [i, key] of rails.entries()) {
           { rotation: v(angle, 0, 0) },
         );
       }
-      lamp(v(5.3, 1.6, z), amber, true, 0, 27, 15);
+      lamp(v(5.3, 1.6, z), amber, true, 0, 38, 16);
     }
     // Belka suwnicy i dwa tory podsufitowe, ze światłem wzdłuż belki.
     for (const x of [-11, 11]) {
@@ -788,8 +790,22 @@ for (const [i, key] of rails.entries()) {
     model('port_warehouse_roof_truss', v(0, 2.8, 48), 0.74);
     Object.assign(level.decor.at(-1), { grid: true, tint: white });
     panel(v(0, 3.2, 48), v(21.8, 0.1, 0.16), white, true);
-    lamp(v(-4, 2.65, 48), white, true, 0, 36, 16);
-    lamp(v(0, 0.85, 57), white, true, 0, 20, 10);
+    lamp(v(-4, 2.65, 48), white, true, 0, 60, 20);
+    lamp(v(0, 0.85, 57), white, true, 0, 34, 13);
+    // Linie świetlne nad modułami: zarys całej hali widać od progu.
+    for (const [x, z, w, d] of [
+      [-width / 2 + 0.24, center, 0.06, depth - 1.4],
+      [width / 2 - 1.3, center, 0.06, depth - 1.4],
+      [-3.2, end - 0.26, 18.4, 0.06],
+    ])
+      latePanels.push({
+        position: v(x, top + 5, z),
+        size: v(w, 0.14, d),
+        color: white,
+        grid: true,
+        band: 0,
+        yaw: 0,
+      });
     board(
       v(-4.1, -0.75, 59.3),
       ['CIŚNIENIE   6,4 MPa', 'OBROTY   150 obr/min'],
@@ -1068,6 +1084,18 @@ for (let n = 0; n <= 3; n++)
   });
 level.displayPanels.push(...latePanels);
 groundDecals(level);
+level.auditIgnore = level.displayPanels.flatMap((p, i) =>
+  p.color === '#ff3024'
+    ? [
+        {
+          rule: 'forbiddenColor',
+          path: `displayPanels[${i}].color`,
+          reason:
+            'Lampy przeszkodowe wrogiego Masztu na horyzoncie. Scenariusz M17 i test misji wymagają trzech czerwonych świateł.',
+        },
+      ]
+    : [],
+);
 if (LEVEL_ONLY) files.clear();
 else missionData();
 function missionData() {

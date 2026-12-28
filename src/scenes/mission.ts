@@ -59,6 +59,7 @@ import {
 } from '../render/missionView';
 import type { LevelDependency } from '../world/levelSchema';
 import type { EscortSnapshot } from '../world/escortNpc';
+import { setText } from '../ui/domText';
 import { PrototypeHud } from '../ui/prototypeHud';
 import prototypeText from '../data/ui/prototypes.pl.json';
 import type { GameContext } from '../core/context';
@@ -125,11 +126,6 @@ import type { CameraPose, Scene } from './index';
 
 const TERMINAL_LOST = copy.terminalLost;
 const ESCORT_LOST = copy.escortLost;
-
-/** Zegary odświeżają się co klatkę, a ponowny zapis tego samego tekstu unieważnia style całego HUD-u. */
-const setText = (element: HTMLElement, value: string): void => {
-  if (element.textContent !== value) element.textContent = value;
-};
 
 /** Szyby scalają się tylko w tak małej komórce (m), żeby nadal sortowały się z hologramami i dymem. */
 const PANE_CELL_M = 8;
@@ -572,8 +568,7 @@ class PionRoom extends MissionRoom {
             : format(copy.drive, {
                 n: Math.round((lift.hp / t.consoleHp) * 100),
               });
-        if (this.status.label.textContent !== label)
-          this.status.label.textContent = label;
+        setText(this.status.label, label);
         this.status.hp.value = lift.hp;
       }
     }
@@ -850,18 +845,22 @@ class FloodMissionRoom extends MissionRoom {
       );
       this.terminalPanel.hidden = goal?.kind !== 'defend';
       if (goal?.kind === 'defend')
-        this.terminalPanel.textContent =
-          goal.id === this.terminalObjective
-            ? format(copy.integrity, {
-                label: goal.label,
-                n: Math.ceil(
-                  (100 * this.terminalHealth!.current) /
-                    this.terminalHealth!.max,
-                ),
-              })
-            : goal.label;
-      if (this.terminalHealth?.dead)
-        this.terminalPanel.textContent = TERMINAL_LOST;
+        setText(
+          this.terminalPanel,
+          this.terminalHealth?.dead
+            ? TERMINAL_LOST
+            : goal.id === this.terminalObjective
+              ? format(copy.integrity, {
+                  label: goal.label,
+                  n: Math.ceil(
+                    (100 * this.terminalHealth!.current) /
+                      this.terminalHealth!.max,
+                  ),
+                })
+              : goal.label,
+        );
+      else if (this.terminalHealth?.dead)
+        setText(this.terminalPanel, TERMINAL_LOST);
     }
     if (this.water && this.elapsed > 0) {
       this.water.root.visible = true;
@@ -2911,11 +2910,20 @@ export class MissionScene implements Scene {
         );
         return;
       }
+      const player = this.room?.playerSnapshot().position ?? npc.spawn;
+      // Grupy z dalszych odcinków stoją za grodziami: bez animacji i rysowania, póki gracz daleko.
+      const far =
+        Math.hypot(player.x - npc.spawn.x, player.z - npc.spawn.z) >
+        this.ctx.tuning.prototypes.escort.drawDistanceM;
       view.update(
         { position: npc.spawn, yaw: (npc.yawDeg * Math.PI) / 180 },
-        evacuated ? 'evacuated' : this.escortRoom ? 'holding' : 'waiting',
+        evacuated || far
+          ? 'evacuated'
+          : this.escortRoom
+            ? 'holding'
+            : 'waiting',
         'idle',
-        frameDt ?? 0,
+        far ? 0 : (frameDt ?? 0),
       );
     });
     this.raceClock?.update(this.snapshot.elapsedS);
@@ -4167,13 +4175,12 @@ class EscortMissionRoom extends MissionRoom {
       if (this.escortPanel && this.rescuedCaptive)
         this.escortPanel.hidden = s.state === 'waiting';
       if (this.escortLabel && this.escortBar) {
-        this.escortLabel.textContent =
+        setText(
+          this.escortLabel,
           s.state === 'dead'
             ? ESCORT_LOST
-            : this.escort.definition.label +
-              ': ' +
-              Math.ceil((100 * s.hp) / s.maxHp) +
-              '%';
+            : `${this.escort.definition.label}: ${Math.ceil((100 * s.hp) / s.maxHp)}%`,
+        );
         this.escortBar.value = s.hp;
       }
       this.cones?.beginFrame();
@@ -5234,10 +5241,13 @@ class ShutdownMissionRoom extends MissionRoom {
       bar.hidden = active?.id !== id;
       if (active?.id === id) {
         row.dataset.shutdown = '';
-        label.textContent = format(copy.stabilizing, {
-          label: active.label,
-          percent: Math.floor(100 * bar.value),
-        });
+        setText(
+          label,
+          format(copy.stabilizing, {
+            label: active.label,
+            percent: Math.floor(100 * bar.value),
+          }),
+        );
       } else delete row.dataset.shutdown;
     }
   }

@@ -1,6 +1,7 @@
 import { POWER_ACTIONS } from '../combat/powers/slots';
 import type { PowerLevels } from '../combat/powers/powerSchema';
 import { powerAtLevel } from '../progression/patches';
+import { setText } from './domText';
 import { createPowerIcon } from './powerIcon';
 import type { EntityId, EventBus } from '../core/events';
 import { loadSettings } from '../core/save';
@@ -106,10 +107,6 @@ function element<K extends keyof HTMLElementTagNameMap>(
   node.className = className;
   if (content !== undefined) node.textContent = content;
   return node;
-}
-
-function setText(node: HTMLElement, content: string): void {
-  if (node.textContent !== content) node.textContent = content;
 }
 
 const ratioOf = (current: number, max: number): number =>

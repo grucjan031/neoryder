@@ -87,9 +87,7 @@
   "m14-palacz": {},
   "m15-kamienna": {},
   "m16-sala-monitorow": {},
-  "m17-przerwa-w-dostawie": {
-    "forbiddenColor": 3
-  },
+  "m17-przerwa-w-dostawie": {},
   "m18-strojenie": {},
   "m19-pion": {
     "forbiddenColor": 3,
