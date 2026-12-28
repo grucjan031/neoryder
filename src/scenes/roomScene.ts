@@ -1591,6 +1591,9 @@ export class RoomScene implements Scene {
         this.addAlly(ally.id, ally.spawn);
       else this.pendingAllies.push(ally);
     }
+    // Siatka chodzenia sojuszników powstaje za ekranem ładowania, nie przy ich pierwszym kroku.
+    if (allies.length || squadOf(this.run).length || this.drone.active)
+      this.allyNavigation();
     this.emitHealth();
     this.perks.restoreCounters(this.run.perkCounters);
     this.heldItem.reset(this.loadout.startHeld);
