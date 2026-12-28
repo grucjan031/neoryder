@@ -295,6 +295,7 @@ export class Hud {
   private readonly damageDir = createFlash('hud__dmgdir');
   private readonly hitMarker = createFlash('hud__hitmarker');
   private readonly banner = createFlash('hud__banner');
+  private readonly traitMessages: string[] = [];
   private readonly toast = createFlash('hud__toast');
   private readonly blade = element('div', 'hud__blade', text.bladeInFlight);
   private readonly crosshairTicks = element('div', 'hud__crosshair-ticks');
@@ -732,6 +733,7 @@ export class Hud {
       bus.on('perk_triggered', () => this.refreshDim()),
       bus.on('synergy_triggered', ({ synergy, user }) => {
         if (user !== opts.playerId) return;
+        this.toast.node.style.color = '';
         setText(
           this.toast.node,
           synergyDefinitions.find((def) => def.id === synergy)?.name ?? synergy,
@@ -739,10 +741,15 @@ export class Hud {
         this.toast.show();
       }),
       bus.on('metroEjected', () => {
+        this.toast.node.style.color = '';
         setText(this.toast.node, text.metroEjected);
         this.toast.show();
       }),
+      bus.on('trait_message', ({ text }) => {
+        this.traitMessages.push(text);
+      }),
       bus.on('mechanism_message', (event) => {
+        this.toast.node.style.color = '';
         setText(
           this.toast.node,
           mechanismText.messages[
@@ -913,6 +920,11 @@ export class Hud {
     if (this.disposed) return;
     this.refreshFlashes();
     if (!(dt > 0)) return;
+    if (this.traitMessages.length && this.toast.node.hidden) {
+      this.toast.node.style.color = '#fff1e4';
+      setText(this.toast.node, this.traitMessages.shift()!);
+      this.toast.show();
+    }
     this.perkHud.step(dt);
     for (const slot of this.powerSlots) {
       if (slot.active > 0) {

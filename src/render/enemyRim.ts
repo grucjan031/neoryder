@@ -232,16 +232,20 @@ function emission(rimScale: string): string {
 /**
  * Wpina poświatę w materiał toon wroga. `rimScale` — stały mnożnik krawędzi materiału
  * (kombinezon słabszy od płyt); jest częścią klucza programu, więc programów jest tyle,
- * ile różnych mnożników (dziś dwa).
+ * ile różnych mnożników (dziś dwa). `suit` (kombinezon) zostaje w `userData.rimSuit`, a `boost`
+ * podmienia siłę poświaty tego jednego materiału (elity z cechami).
  */
 export function addEnemyRim(
   material: Material,
   rimScale: number,
   suit = false,
+  boost?: { value: number },
 ): void {
   const scale = rimScale.toFixed(2);
+  material.userData.rimSuit = suit;
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms);
+    if (boost) shader.uniforms.enemyRimStrength = boost;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',

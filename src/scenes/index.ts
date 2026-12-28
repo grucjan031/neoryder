@@ -101,6 +101,8 @@ export const scenes: Record<string, SceneLoader> = {
   'grab-test': () => import('./grabTest').then((m) => () => new m.GrabTest()),
   'elevator-test': () =>
     import('./elevatorTest').then((m) => () => new m.ElevatorTest()),
+  'trait-test': () =>
+    import('./traitTest').then((m) => () => new m.TraitTest()),
   'room-test': () => import('./roomTest').then((m) => () => m.createRoomTest()),
   'stealth-test': () =>
     import('./stealthTest').then((m) => () => new m.StealthTest()),

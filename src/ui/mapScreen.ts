@@ -1,3 +1,4 @@
+import { traitPreview } from './traitPreview';
 import { setInputHint } from './inputGlyphs';
 import { z } from 'zod';
 import { NODE_TYPES } from '../core/runTypes';
@@ -169,6 +170,18 @@ export class MapScreen {
       symbol.textContent = text.map.symbols[node.type];
       const label = document.createElement('small');
       label.textContent = `${index >= 0 ? `${index + 1}. ` : ''}${text.types[node.type]}`;
+      const preview = traitPreview(state, node);
+      if (preview.length) {
+        const detail = preview
+          .map((t) => t.name + ' — ' + t.description)
+          .join(' · ');
+        button.title += ' · ' + detail;
+        button.setAttribute(
+          'aria-label',
+          button.getAttribute('aria-label') + ' · ' + detail,
+        );
+        label.append(' ' + preview.map((t) => t.glyph).join(''));
+      }
       button.append(symbol, label);
       button.addEventListener('click', () => {
         if (!button.disabled) onSelect(node.id);

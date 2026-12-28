@@ -2460,6 +2460,13 @@ export const tuning = {
     },
   },
   enemies: {
+    traits: {
+      pulseHz: 0.6,
+      riseS: 0.5,
+      lineWidthM: 0.025,
+      rimBoost: 0.7,
+      pulseAmount: 0.3,
+    },
     /**
      * Podwozia wieżyczek jezdnych (src/enemies/wheelDrive.ts); prędkości, dystanse i progi terenu są w danych
      * wroga (`drive`). `reverseM`/`reverseRad` kiedy cofa zamiast zawracać, `pivotRad` od tej odchyłki skręca
@@ -3479,6 +3486,7 @@ export const tuning = {
   },
   /** Pętla runu (F3): czasy przejść między ekranami i pokojami (s). */
   run: {
+    traitCredits: 12,
     eliteModuleOfferSize: 3,
     deathModulePoolSize: 1,
     transitionS: 0.6,

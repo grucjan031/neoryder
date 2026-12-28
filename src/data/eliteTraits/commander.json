@@ -1,0 +1,15 @@
+{
+  "id": "commander",
+  "name": "Dowódca",
+  "description": "Sojusznicy w promieniu 9 m otrzymują o 25% mniej obrażeń.",
+  "glyph": "★",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.4,
+  "healthMult": 1,
+  "effect": {
+    "kind": "commander",
+    "radiusM": 9,
+    "mult": 0.75
+  }
+}

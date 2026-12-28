@@ -97,7 +97,9 @@ export function scaleWavesForSquad(
       ...wave,
       groups: wave.groups.map((group) => ({
         ...group,
-        count: Math.max(group.count, Math.round(group.count * scale)),
+        count: group.traits
+          ? 1
+          : Math.max(group.count, Math.round(group.count * scale)),
       })),
     })),
   };

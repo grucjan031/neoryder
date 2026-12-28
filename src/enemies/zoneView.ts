@@ -88,6 +88,9 @@ function crateGrip(clip: AnimationClip, root: Object3D, hand: Object3D) {
 }
 
 const RED = 0xff3028;
+export function groundRingGeometry() {
+  return new RingGeometry(0.93, 1, 56);
+}
 /** Bariera Orbis: biel i zieleń (akcent frakcji), bez cyanu. */
 const SHIELD = 0x8dffb4;
 const lift = 0.05;
@@ -239,7 +242,7 @@ export class ZoneView {
     );
     panelGeometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
     panelGeometry.setIndex(indices);
-    const ring = new RingGeometry(0.93, 1, 56);
+    const ring = groundRingGeometry();
     const fill = new CircleGeometry(1, 40);
     const dome = new SphereGeometry(
       1,

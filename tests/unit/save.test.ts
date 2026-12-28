@@ -17,6 +17,8 @@ import type { MetaSave, RunSave, SaveStore } from '../../src/core/save';
 import { RunManager } from '../../src/world/run';
 import { generateSectorMap } from '../../src/world/sectorMap';
 import { bulwarSector, kuroganeSector } from '../../src/world/sectors';
+import { watchTraits } from '../../src/enemies/traits/runTraits';
+import { planTraits } from '../../src/enemies/traits/plan';
 
 function createSampleRunState(seed = 'test-seed'): RunState {
   const bus = new EventBus();
@@ -65,6 +67,37 @@ const run: RunSave = {
   run: createSampleRunState('test-seed'),
 };
 let databaseId = 0;
+it('zapis v14 bez cech zachowuje stan i odtwarza historię komunikatów', async () => {
+  const store = createMemorySaveStore();
+  const legacy = structuredClone(run);
+  const node = legacy.run.map.layers.flat().find((n) => n.type === 'elite')!;
+  legacy.run.visited.push(node.id);
+  legacy.run.currentNodeId = node.id;
+  expect(legacy.saveVersion).toBe(14);
+  await store.saveRun(legacy);
+  const loaded = await store.loadRun();
+  expect(loaded).toEqual(legacy);
+  const state = loaded!.run;
+  const bus = new EventBus();
+  const messages = vi.fn();
+  bus.on('trait_message', messages);
+  const tracker = watchTraits(bus, 12, vi.fn(), () => ({
+    state,
+    sector: kuroganeSector,
+  }));
+  bus.emit('run_started', { seed: state.seed });
+  const trait = planTraits(kuroganeSector, node, state.seed, state.threatLevel)!
+    .traits[0]!;
+  bus.emit('enemy_trait', { id: 1, trait, phase: 'spawned' });
+  expect(messages).not.toHaveBeenCalled();
+  bus.emit('enemy_trait', {
+    id: 2,
+    trait: trait === 'volatile' ? 'leech' : 'volatile',
+    phase: 'spawned',
+  });
+  expect(messages).toHaveBeenCalledTimes(1);
+  tracker.dispose();
+});
 const databaseName = () => `neoryder-test-${++databaseId}`;
 
 it('IndexedDB odtwarza sektor Bulwar i domyślny sektor starego zapisu', async () => {

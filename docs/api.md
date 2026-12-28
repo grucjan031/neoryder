@@ -3620,3 +3620,9 @@ Węzeł `event` kieruje z mapy na ekran `event`. Host przekazuje do RunScreens
 `run_event { nodeId, eventId, choiceId }`, host zapisuje pełny stan, a `next()` wraca na mapę.
 RunState zachowuje opcjonalne `events`, `boons` i `nextFight` (budgetMult, creditsMult, rarityUp).
 RunEconomy obsługuje źródło implantu `event`. RoomScene nakłada źródła `boon:<id>`.
+
+## Cechy elit
+
+`planTraits(sector, node, seed, threatLevel)` zwraca przydział jednostki i identyfikatory cech lub null. `waves[].groups[].traits?: string[]` wymaga jednej sztuki. Trzeci argument `WaveDirectorDeps.spawn` przenosi listę do `SpawnOptions.traits`. `EnemyManager.traits` obsługuje stan i zapytania. Zdarzenie `enemy_trait { id, trait, phase }` ma fazy spawned, telegraph, triggered i broken. Zapowiedzi emitują również enemy_telegraph. Pokój udostępnia limit żywych i pobór energii, run rozlicza premię przez addCredits.
+
+`RoomPlanner.planWaves` przyjmuje na końcu opcjonalne `forcedTrait` dla debugowania elit. `EnemyManagerOptions.drainEnergy` obsługuje Pijawkę, a `reinforce` zwraca id lub null po sprawdzeniu limitów. `trait_reinforcement { id }` dołącza posiłki do fali przez `WaveDirector.trackReinforcement` i wyłącza ich kredyty. `trait_message { text }` trafia do kolejki komunikatów HUD. `SupportHub.grantShield` przyjmuje opcjonalny callback trafienia, `refillShield(sourceId)` uzupełnia istniejącą osłonę. `query('traits')` zwraca wpisy dla par wróg–cecha z odliczaniem, stanem aktywacji, HP osłony i listą chronionych.

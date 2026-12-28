@@ -8,6 +8,7 @@ const enemies = Object.values(
     import: 'default',
   }),
 ).map((raw) => enemySchema.parse(raw));
+export const enemyKinds = new Map(enemies.map((e) => [e.id, e.kind]));
 const costs = new Map(enemies.map((enemy) => [enemy.id, enemy.threatCost]));
 const lonely = new Set(
   enemies.filter((enemy) => enemy.requiresCompany).map((enemy) => enemy.id),
@@ -134,6 +135,19 @@ export const sectorSchema = z.object({
   guarantees: z.array(sectorGuaranteeSchema),
   limits: sectorLimitsSchema,
   expectedDurationS: z.record(nodeTypeSchema, positive),
+  eliteTraits: z
+    .object({
+      elite: z.object({
+        count: z.literal(1),
+        secondFromLayer: z.number().int().positive(),
+        secondFromThreat: z.number().int().nonnegative(),
+      }),
+      champion: z.object({
+        fromLayer: z.number().int().positive(),
+        chance: z.number().min(0).max(1),
+      }),
+    })
+    .optional(),
   eliteGuarantee: z
     .string()
     .refine((id) => costs.get(id) !== undefined, {

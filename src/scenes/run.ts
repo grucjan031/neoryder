@@ -48,6 +48,7 @@ import type { MetaCommandsHandle } from '../ui/metaCommands';
 import { roomDefinitions } from '../world/rooms';
 import type { RoomDefinition } from '../world/roomSchema';
 import { RunManager } from '../world/run';
+import { watchTraits } from '../enemies/traits/runTraits';
 import { generateSectorMap, generateMissionMap } from '../world/sectorMap';
 import { missionDefinitions } from '../world/missions';
 import { MissionRadio } from '../ui/missionUi';
@@ -174,6 +175,7 @@ export class RunScene implements Scene {
   private godRun = false;
   private roomReady = false;
   private roomCommands: CommandRegistry | null = null;
+  private forcedTrait?: string;
   private playerId: EntityId | null = null;
   private readonly friendlyIds = new Set<EntityId>();
   private readonly enemyKinds = new Map<EntityId, string>();
@@ -212,6 +214,8 @@ export class RunScene implements Scene {
       new URLSearchParams(
         typeof location === 'undefined' ? '' : location.search,
       );
+    if (ctx.debug && params.get('debug') === '1' && params.has('trait'))
+      this.forcedTrait = params.get('trait')!;
     this.meta = await loadMetaManager(this.getMetaStore(), ctx.bus);
     const continuing =
       !this.options.dailyChallenge && params.get('continue') === '1';
@@ -276,7 +280,18 @@ export class RunScene implements Scene {
       this.options.implantDefinitions ?? implantDefinitions,
       (id) => this.meta.isUnlocked(`module:${id}`),
     );
+    const traits = watchTraits(
+      ctx.bus,
+      ctx.tuning.run.traitCredits,
+      (n) => this.manager.addCredits(n),
+      () => ({
+        state: this.manager.state,
+        sector: this.sector,
+        forced: this.forcedTrait,
+      }),
+    );
     this.off.push(
+      traits.dispose,
       ctx.bus.on('entity_spawned', ({ id, kind }) => {
         if (kind === 'player') this.playerId = id;
         else if (kind === 'allyDrone' || kind.startsWith('ally:'))
@@ -293,7 +308,7 @@ export class RunScene implements Scene {
         const byTeam =
           killer === this.playerId ||
           (killer !== null && this.friendlyIds.has(killer));
-        if (byTeam && kind)
+        if (byTeam && kind && traits.credit(id))
           this.manager.creditKill(enemyDefinitions.get(kind)?.threatCost ?? 0);
       }),
       ctx.bus.on('node_selected', (payload) =>
@@ -1172,6 +1187,7 @@ export class RunScene implements Scene {
     const bossRoom = node.type === 'boss' && layout.bossEnemy !== undefined;
     const mission = missionDefinitions.get(state.missionId ?? '');
     const missionSector = structuredClone(this.sector);
+    if (state.missionId || state.modeId) delete missionSector.eliteTraits;
     if (mission?.enemies && missionSector.threat) {
       missionSector.threat.unlockLayer = {};
       for (const type of ['combat', 'elite'] as const) {
@@ -1214,6 +1230,7 @@ export class RunScene implements Scene {
               : { ...node, type: 'combat' },
             rng,
             state.threatLevel,
+            this.forcedTrait,
           );
     // Drużyna gracza: więcej wrogów w falach (tryby bez fal dostają mocniejszych wrogów w pokoju).
     const waves = scaleWavesForSquad(

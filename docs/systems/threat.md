@@ -234,3 +234,7 @@ Wartości pochodzą z `src/data/meta/threat.json` (źródło prawdy; strojenie w
 Zdrowie bossów rośnie szybciej niż zdrowie zwykłych wrogów, bo gracz przynosi do bossa pełny build i sprzęt: przy dawnym +150% na poziomie 10 Rezonans kończył walkę w 16–21 s ([combatBalance.md](combatBalance.md)).
 
 Strojenie tabeli to zadanie 11 (symulacja balansu meta). Uwaga: `docs/balance.md` jest generowany przez `npm run balance` i sprawdzany testem, dlatego tabela leży tutaj.
+
+## Rezerwacja cech elit
+
+`planTraits` używa osobnego `fork('traits:<nodeId>')` i nie pobiera liczb ze strumienia pokoju. W sektorze z `eliteTraits` rezerwacja zastępuje zwykły koszt gwarancji albo wybiera czempiona. Przed rozdziałem budżetu odejmujemy `threatCost × iloczyn costMult`. Rezerwacja wlicza się do limitu fali i limitu rodzaju. Osobna grupa z `traits` zachowuje jedną sztukę także po skalowaniu trudności i drużyny. Pula bazowa nadal zużywa swój strumień w dotychczasowej kolejności. Misja usuwa konfigurację z kopii sektora. Szczegóły w [opisie cech](eliteTraits.md).

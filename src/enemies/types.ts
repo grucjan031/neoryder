@@ -255,6 +255,7 @@ export interface EnemyCarry {
   defendRangeM: number;
 }
 export interface Enemy {
+  traits?: readonly string[];
   orders?: import('./tactics/orders').Orders;
   readonly stats?: Stats;
   perception?: import('./perception').Perception;

@@ -1,0 +1,15 @@
+{
+  "id": "leech",
+  "name": "Pijawka",
+  "description": "Trafieniem zabiera 14 energii i odzyskuje 6% zdrowia. Blokuj ciosy.",
+  "glyph": "▼",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.2,
+  "healthMult": 1,
+  "effect": {
+    "kind": "leech",
+    "energy": 14,
+    "fraction": 0.06
+  }
+}

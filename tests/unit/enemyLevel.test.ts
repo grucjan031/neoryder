@@ -30,3 +30,11 @@ describe('enemyLevel', () => {
     expect(total(5, 'damage')).toBeGreaterThan(total(1, 'damage'));
   });
 });
+
+import { traitLabel } from '../../src/enemies/overheadBar';
+it('pasek pokazuje dwie cechy w jednym wierszu', () => {
+  expect(traitLabel()).toBe('');
+  expect(traitLabel(['warded', 'beacon'])).toBe(
+    '⬡ OSŁONA FAZOWA  ·  ⚑ SYGNAŁ ALARMOWY',
+  );
+});
