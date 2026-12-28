@@ -7,6 +7,7 @@ import speedrunText from '../../data/ui/speedrun.pl.json';
 import { medalBadge } from '../speedrunSummary';
 import { loadoutDefinitions } from '../../progression/loadout';
 import { freeplayUnlocked } from '../../core/endlessSave';
+import { isModeLocked } from '../../world/lockedModes';
 import { freeplayText, endlessRecordLabel } from '../endlessScreens';
 import endlessText from '../../data/ui/endless.pl.json';
 import { loadSettings, saveSettings } from '../../core/save';
@@ -270,6 +271,13 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     return parts;
   };
 
+  /** Zablokowany tryb: kafelek zostaje, ale nie da się go wybrać. */
+  const lockMode = ({ button, state }: CardParts): void => {
+    button.setAttribute('aria-disabled', 'true');
+    button.dataset.state = 'locked';
+    state.textContent = modeText.locked;
+  };
+
   const group = (title: string): HTMLElement => {
     const section = el('section', 'missions-panel__group');
     section.append(el('h3', 'missions-panel__group-title ui-heading', title));
@@ -529,6 +537,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     });
     parts.button.dataset.mode = mode.id;
     parts.state.textContent = missionText.available;
+    if (isModeLocked(mode.id)) lockMode(parts);
     modeGrid.append(parts.button);
   }
   for (const title of modeText.soon) {
@@ -681,6 +690,8 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     freeplay.button.setAttribute('aria-disabled', String(!available));
     freeplay.button.dataset.state = available ? 'available' : 'locked';
     freeplay.state.textContent = available ? record : freeplayText.locked;
+    if (isModeLocked('weekly')) lockMode(weekly);
+    if (isModeLocked('freeplay')) lockMode(freeplay);
     const { max, selected } = manager.state.threat;
     const threatName = threatLevels[selected];
     const badge = fill(text.threatBadge, { level: selected });

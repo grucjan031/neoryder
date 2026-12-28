@@ -32,7 +32,6 @@
   {
     "file": "splash-06-odlewnia.webp",
     "title": "Odlewnia",
-    "rooms": ["eliteFoundry"],
     "act": 1
   },
   {
@@ -44,7 +43,6 @@
     "file": "splash-08-bulwar.webp",
     "title": "Bulwar",
     "themes": ["neonStreet"],
-    "rooms": ["alleyMarket"],
     "act": 2
   },
   {
@@ -137,7 +135,6 @@
     "scenes": ["hub"],
     "title": "Budka z makaronem",
     "themes": ["neonStreet"],
-    "rooms": ["noodleShop"],
     "act": 1
   },
   {
@@ -192,7 +189,6 @@
   {
     "file": "splash-34-zalany-tunel.webp",
     "title": "Zalany tunel",
-    "rooms": ["combatFloodedTunnel"],
     "act": 1
   },
   {
@@ -249,7 +245,6 @@
   {
     "file": "splash-44-podstacja.webp",
     "title": "Podstacja",
-    "rooms": ["combatSubstation"],
     "act": 3
   },
   {

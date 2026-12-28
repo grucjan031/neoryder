@@ -1,5 +1,4 @@
 import type { Vec3 } from '../core/math';
-import grab from '../data/powers/grab.json';
 import assault from '../data/modes/assault.json';
 import heistMode from '../data/modes/heist.json';
 import { tuning } from '../core/tuning';
@@ -68,7 +67,6 @@ export interface LayoutData {
     };
   };
   interactions?: readonly { position: Vec3 }[];
-  puzzle?: { object: { position: Vec3 }; position?: Vec3 };
   auditIgnore?: readonly { rule: string; path: string; reason: string }[];
   displayPanels?: readonly {
     position: Vec3;
@@ -722,22 +720,6 @@ export function inspectLayout(
       `interactions[${i}]`,
       inRange(s.position, tuning.mission.zoneRadiusM),
     );
-  if (map.puzzle?.position) target(map.puzzle.position, 'puzzle.position');
-  if (map.puzzle) {
-    const p = map.puzzle.object.position;
-    let accessible = false;
-    for (const n of nearbyCells(p, grab.rangeM)) {
-      const eye = { ...n, y: n.y + t.eye };
-      if (
-        distance(eye, p) <= grab.rangeM &&
-        !blocks.some((b) => rayHit(eye, p, b.box))
-      ) {
-        accessible = true;
-        break;
-      }
-    }
-    target(p, 'puzzle.object.position', accessible);
-  }
   const playerRoute = [
     start,
     ...targets.flatMap(({ p }) => nav.path(start, p)),

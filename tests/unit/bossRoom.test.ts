@@ -9,10 +9,13 @@ import type { InputSnapshot } from '../../src/core/input';
 import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
 import { enemyDefinitions } from '../../src/enemies/registry';
-import { roomDefinitions } from '../../src/world/rooms';
+import bossRoomData from './fixtures/bossRoom.json';
 import { loadRoom } from '../../src/world/roomSchema';
 import type { WavesDefinition } from '../../src/world/waves';
 import { CommandRegistry } from '../../src/ui/debugCommands';
+
+// Dawny pokój bossa jako stały, mały układ: walka z Dyrektorem Ochrony bez mechanizmów boss1–6.
+const bossRoom = loadRoom(bossRoomData);
 
 const idle: InputSnapshot = {
   held: new Set(),
@@ -56,12 +59,9 @@ function runState(): RunState {
 }
 
 async function setup(bus = new EventBus()) {
-  const scene = new RoomScene(
-    roomDefinitions.get('bossRoom')!,
-    runState(),
-    noWaves,
-    { loadModels: false },
-  );
+  const scene = new RoomScene(bossRoom, runState(), noWaves, {
+    loadModels: false,
+  });
   const commands = new CommandRegistry();
   await scene.init(
     {
@@ -88,7 +88,7 @@ afterEach(() => {
 });
 
 it('pokój bossa przechodzi walidację: typ boss, tylko drzwi entry, boss z danych wskazuje archetyp boss', () => {
-  const room = roomDefinitions.get('bossRoom')!;
+  const room = bossRoom;
   expect(room.type).toBe('boss');
   expect(room.doors.map((door) => door.role)).toEqual(['entry']);
   expect(room.bossEnemy).toBe('securityChief');

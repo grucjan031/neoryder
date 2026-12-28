@@ -1,5 +1,8 @@
 # Odłamki wrogów — F1 #12
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Wybuch ognia (Z21)
 
 `ExplosionRenderer(bus, options?)` (`src/render/explosionRenderer.ts`, zdarzenie

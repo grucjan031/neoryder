@@ -1,5 +1,8 @@
 # Oprawa miasta — Neon Noir
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Tło leśne rezydencji (run7, etap A)
 
 `lighting.panoramaKind: "forest"` w profilu pogody wybiera `ForestPanorama`.
@@ -125,17 +128,17 @@ Wszystkie pola są czysto kosmetyczne (brak colliderów, brak wpływu na symulac
 i walidację osiągalności). Kolory to `#rrggbb`, id tekstur to `[a-z0-9_]+`
 (nazwa pliku `.webp` bez rozszerzenia).
 
-| Pole układu     | Struktura                                                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `signs[]`       | `kind` (`neon` / `holo`), `texture`, `position`, `size {w, h}` (m), `yaw` (rad; płaszczyzna patrzy w +Z przy 0), opcjonalnie `tint`, `flicker` (liczba 0..1 albo obiekt wzoru) |
-| `lights[]`      | `position`, `color`, `intensity` > 0, `range` > 0, opcjonalnie `groundGlow` (false = bez plamy), `flicker` (obiekt), `floorY` (podłoga plamy)                                  |
+| Pole układu     | Struktura                                                                                                                                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `signs[]`       | `kind` (`neon` / `holo`), `texture`, `position`, `size {w, h}` (m), `yaw` (rad; płaszczyzna patrzy w +Z przy 0), opcjonalnie `tint`, `flicker` (liczba 0..1 albo obiekt wzoru)                                                    |
+| `lights[]`      | `position`, `color`, `intensity` > 0, `range` > 0, opcjonalnie `groundGlow` (false = bez plamy), `flicker` (obiekt), `floorY` (podłoga plamy)                                                                                     |
 | `decals[]`      | `texture`, `position`, `size {w, h}`, `yaw`, `surface` (`wall` / `floor`), opcjonalnie `opacity` 0..1, `tint`, `lit` (true = materiał oświetlany: reaguje na światła punktowe, hemisferę i mgłę; brak = nieoświetlony, jak dotąd) |
-| `ambientFx[]`   | `kind` (`steam` / `sparks` / `drip` / `fire` / `smoke`), `position`, opcjonalnie `rate` ≥ 0 (emisje na sekundę, dla iskier serię liczy się jako jedną emisję), opcjonalnie `scale` > 0 dla ognia i dymu |
-| `rainShelters`  | lista AABB `{ position (środek), size (pełne wymiary XYZ) }`                                                                                                                   |
-| `decor[]`       | `model` (plik `/assets/models/city/<model>.glb`), `position`, opcjonalnie `yaw`, `scale`; bez kolizji                                                                          |
-| `weather`       | id profilu pogody ([weather.md](weather.md))                                                                                                                                   |
-| `weatherFloorY` | najniższa podłoga opadu i efektów otoczenia (brak = `playerSpawn.y`)                                                                                                           |
-| `theme`         | id motywu (`white` domyślnie, `neonStreet`, `hideout`)                                                                                                                         |
+| `ambientFx[]`   | `kind` (`steam` / `sparks` / `drip` / `fire` / `smoke`), `position`, opcjonalnie `rate` ≥ 0 (emisje na sekundę, dla iskier serię liczy się jako jedną emisję), opcjonalnie `scale` > 0 dla ognia i dymu                           |
+| `rainShelters`  | lista AABB `{ position (środek), size (pełne wymiary XYZ) }`                                                                                                                                                                      |
+| `decor[]`       | `model` (plik `/assets/models/city/<model>.glb`), `position`, opcjonalnie `yaw`, `scale`; bez kolizji                                                                                                                             |
+| `weather`       | id profilu pogody ([weather.md](weather.md))                                                                                                                                                                                      |
+| `weatherFloorY` | najniższa podłoga opadu i efektów otoczenia (brak = `playerSpawn.y`)                                                                                                                                                              |
+| `theme`         | id motywu (`white` domyślnie, `neonStreet`, `hideout`)                                                                                                                                                                            |
 
 Plamy świateł: pozycja Y plamy to `def.floorY` albo `floorY` sceny; dla światła
 położonego poniżej podłogi startu i bez własnego `floorY` plama leży na
@@ -764,13 +767,31 @@ Przykładowe fragmenty danych pokoju:
 {
   "weather": "indoorIndustrial",
   "blocks": [
-    {"position":{"x":0,"y":5.2,"z":0},"size":{"x":20,"y":0.4,"z":20},"material":"metal","ceiling":true}
+    {
+      "position": { "x": 0, "y": 5.2, "z": 0 },
+      "size": { "x": 20, "y": 0.4, "z": 20 },
+      "material": "metal",
+      "ceiling": true
+    }
   ],
   "lights": [
-    {"position":{"x":-7,"y":4.9,"z":-5},"color":"#ffcf91","intensity":20,"range":10,"cone":true}
+    {
+      "position": { "x": -7, "y": 4.9, "z": -5 },
+      "color": "#ffcf91",
+      "intensity": 20,
+      "range": 10,
+      "cone": true
+    }
   ],
   "decals": [
-    {"texture":"floor_sector_k09","position":{"x":0,"y":0,"z":-3},"size":{"w":3,"h":1},"surface":"floor","yaw":0,"tint":"#ffdbab"}
+    {
+      "texture": "floor_sector_k09",
+      "position": { "x": 0, "y": 0, "z": -3 },
+      "size": { "w": 3, "h": 1 },
+      "surface": "floor",
+      "yaw": 0,
+      "tint": "#ffdbab"
+    }
   ]
 }
 ```

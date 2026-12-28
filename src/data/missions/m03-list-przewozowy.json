@@ -21,7 +21,7 @@
     {
       "layer": 3,
       "type": "combat",
-      "roomId": "combatLaserYard",
+      "roomId": "combatYard",
       "objectives": [],
       "guards": [
         {
@@ -49,7 +49,7 @@
     {
       "layer": 6,
       "type": "combat",
-      "roomId": "combatWarehouse",
+      "roomId": "combatYard",
       "objectives": [],
       "guards": [
         {
@@ -89,7 +89,7 @@
     {
       "layer": 7,
       "type": "combat",
-      "roomId": "combatWarehouse",
+      "roomId": "combatYard",
       "objectives": ["terminal", "exit"],
       "final": true
     }

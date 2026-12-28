@@ -819,7 +819,7 @@ function buildCases(roomIds, conquestArenas) {
       }),
     ],
     boss: [
-      roomCase('boss', 'bossRoom', 'bossRoom', {
+      roomCase('boss', 'boss1', 'boss1', {
         ready: 'boss',
       }),
     ],

@@ -21,9 +21,6 @@ const ROOM_GROUPS: [string, string][] = [
   ['combat', 'Pokoje: walka'],
   ['elite', 'Pokoje: elita'],
   ['boss', 'Pokoje: boss'],
-  ['puzzle', 'Pokoje: zagadki'],
-  ['rest', 'Pokoje: odpoczynek'],
-  ['shop', 'Pokoje: sklep'],
 ];
 
 export async function loadMapCatalog(): Promise<MapCatalogGroup[]> {

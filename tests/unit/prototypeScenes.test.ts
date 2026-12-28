@@ -8,7 +8,7 @@ import { CommandRegistry } from '../../src/ui/debugCommands';
 import { EscortTest } from '../../src/scenes/escortTest';
 import { PayloadTest } from '../../src/scenes/payloadTest';
 import { scenes } from '../../src/scenes';
-import { roomDefinitions } from '../../src/world/rooms';
+import { testRoomById } from '../../src/scenes/roomTest';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { escortTest, payloadTest } from '../../src/world/prototypes';
 import type { InputSnapshot } from '../../src/core/input';
@@ -58,9 +58,9 @@ async function setup<T extends AnyScene>(
 }
 
 const escortScene = () =>
-  new EscortTest(roomDefinitions.get(escortTest.roomId)!, escortTest, false);
+  new EscortTest(testRoomById(escortTest.roomId)!, escortTest, false);
 const payloadScene = () =>
-  new PayloadTest(roomDefinitions.get(payloadTest.roomId)!, payloadTest, false);
+  new PayloadTest(testRoomById(payloadTest.roomId)!, payloadTest, false);
 
 function enemyShot(
   scene: AnyScene,

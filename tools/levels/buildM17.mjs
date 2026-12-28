@@ -1147,7 +1147,7 @@ function missionData() {
       {
         layer: 4,
         type: 'combat',
-        roomId: 'combatCorridor',
+        roomId: 'combatYard',
         objectives: level.objectiveOrder,
         final: true,
       },

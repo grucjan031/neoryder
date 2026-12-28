@@ -1,5 +1,8 @@
 # Zagrożenia w pokojach (Z2)
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 Kod: `src/world/hazards.ts`, `src/render/hazardView.ts`. Kontrakt: `docs/api.md`.
 Włączanie, wyłączanie i detonowanie zagrożeń przełącznikiem: [mechanisms.md](mechanisms.md).
 Zagrożenia wspierają pozycjonowanie w walce: pole jako cel Pchnięcia wroga,
@@ -50,9 +53,6 @@ Laser mierzy odległość 3D od odcinka do pionowej osi kapsuły. Trafia, gdy
 odległość jest mniejsza od `laserRadiusM + radius` (równość nie trafia).
 Okno `laserInvulnS` jest osobne dla każdej encji i każdej bramki (wpisy znikają, gdy encji nie ma
 już wśród celów). Obrażenia `laserDamage`, bez odrzutu i statusu. Tagi: `#hazard`, `#laser`; `source: null`.
-W pokoju `puzzleLaser` callback `laserBlocked(id)` przełącza wskazaną bramkę
-w fazę `off` dla obrażeń i renderu, gdy osłona przecina wiązkę. Po zaliczeniu
-celu przekaźnik utrzymuje stan `off` do wyjścia z pokoju.
 
 Wszystkie obrażenia przechodzą przez `DamageSystem`: obowiązują modyfikatory,
 blok i nietykalność celu. Statusy przekazuje zdarzenie `damage_dealt`.
@@ -145,12 +145,12 @@ Wszystkie cztery pokoje mają motyw `neonStreet`, wejście od południa, wyjści
 na północ i trafiają do jawnych pul `roomPools` sektora Kurogane. Podane wymiary
 obejmują podłogę wraz ze ścianami obwodowymi grubości 1 m.
 
-| id                    | Typ i podłoga     | Zagrożenia                                                                                         | Wybór taktyczny                                                                                                                                  |
-| --------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `combatSubstation`    | combat, 80 × 88 m | 4 pola łuków (6 × 3 i 5 × 3 m) między transformatorami, `onS: 2–2.5`, `offS: 3.5–4`, różne offsety; 3 beczki | środkowa bryła rozdziela przejścia; wybierz cykl po lewej lub prawej albo suche obejście 2 m przy ścianie; beczki zatrzymują grupę od północy    |
-| `combatLaserYard`     | combat, 24 × 28 m | 3 lasery na wysokości 0,7 m, długości 21,6 m; cykle on/off/offset: 1,5/2,5/0 s, 2/3/1 s, 1/2/0,5 s | cztery strefy rozdzielone bramkami; czekaj za niską osłoną na przerwę albo przeskocz laser                                                       |
+| id                    | Typ i podłoga     | Zagrożenia                                                                                                      | Wybór taktyczny                                                                                                                                  |
+| --------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `combatSubstation`    | combat, 80 × 88 m | 4 pola łuków (6 × 3 i 5 × 3 m) między transformatorami, `onS: 2–2.5`, `offS: 3.5–4`, różne offsety; 3 beczki    | środkowa bryła rozdziela przejścia; wybierz cykl po lewej lub prawej albo suche obejście 2 m przy ścianie; beczki zatrzymują grupę od północy    |
+| `combatLaserYard`     | combat, 24 × 28 m | 3 lasery na wysokości 0,7 m, długości 21,6 m; cykle on/off/offset: 1,5/2,5/0 s, 2/3/1 s, 1/2/0,5 s              | cztery strefy rozdzielone bramkami; czekaj za niską osłoną na przerwę albo przeskocz laser                                                       |
 | `eliteChemPlant`      | elite, 80 × 110 m | 6 beczek w dwóch trójkach; 4 toksyczne kałuże (pola cykliczne 4–5 × 3 m) i pole 2 × 6 m przy zachodniej ścianie | detonuj wybraną grupę z dystansu albo zepchnij wroga Pchnięciem w stałe pole; wewnątrz grup beczki dzieli 2–2,24 m, poniżej `barrelRadiusM: 4.5` |
-| `combatFloodedTunnel` | combat, 12 × 32 m | centralne pole-kałuża 6 × 20 m, `onS: 2`, `offS: 5`                                                | szybka szeroka trasa przez wyłączoną kałużę albo dwa stale suche obejścia po 2 m; pod dachem tunelu spawny pozostają na suchych końcach          |
+| `combatFloodedTunnel` | combat, 12 × 32 m | centralne pole-kałuża 6 × 20 m, `onS: 2`, `offS: 5`                                                             | szybka szeroka trasa przez wyłączoną kałużę albo dwa stale suche obejścia po 2 m; pod dachem tunelu spawny pozostają na suchych końcach          |
 
 Wysokość wszystkich pól: 1,4 m, środek y = 0,7 m. Spawny gracza i wrogów
 przechodzą `validateLayout`, w tym margines 1 m od pola i lasera oraz

@@ -423,7 +423,6 @@ describe('tokeny i HUD trybów (kontrola źródeł)', () => {
     'heistUi',
     'conquestUi',
     'prototypeHud',
-    'puzzleHud',
     'squadHud',
     'missionUi',
   ])('%s: bez monospace i bez drobnego tekstu, kolory z tokenów', (name) => {

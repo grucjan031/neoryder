@@ -1,5 +1,7 @@
 # ADR 0011: Duże, zróżnicowane areny
 
+> **28.12.2026:** mapy z tego ADR usunięto z gry, a tryby zablokowano do czasu nowych map ([modes.md](../systems/modes.md)).
+
 Status: przyjęty (2026-11-18, właściciel + manager)
 Zastępuje skalę opisaną w `docs/systems/arenas.md` (areny ~100×100 m).
 

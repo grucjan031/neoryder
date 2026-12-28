@@ -1,7 +1,7 @@
 import type { Euler, Vector3, Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
 import type { InputSnapshot } from '../core/input';
-import { roomDefinitions } from '../world/rooms';
+import { testRoomById } from './roomTest';
 import type { RoomDefinition } from '../world/roomSchema';
 import { EscortNpc } from '../world/escortNpc';
 import { escortTest } from '../world/prototypes';
@@ -22,7 +22,7 @@ import type { ViewPose } from './prototypeViews';
 
 export function createEscortTest(loadModels = true): EscortTest {
   const roomId = protoParams().get('room') ?? escortTest.roomId;
-  const room = roomDefinitions.get(roomId);
+  const room = testRoomById(roomId);
   if (!room) throw new Error(`Nieznany pokój: ${roomId}`);
   return new EscortTest(room, escortTest, loadModels);
 }

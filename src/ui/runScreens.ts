@@ -43,7 +43,6 @@ const text = z
       elite: z.string(),
       shop: z.string(),
       rest: z.string(),
-      puzzle: z.string(),
       boss: z.string(),
     }),
     kickers: z.object({

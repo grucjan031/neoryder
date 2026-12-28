@@ -746,7 +746,7 @@ files.set('missions/' + id, {
     {
       layer: 6,
       type: 'combat',
-      roomId: 'combatCorridor',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },

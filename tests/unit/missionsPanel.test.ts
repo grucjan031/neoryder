@@ -214,27 +214,28 @@ it('Rozpocznij run nawiguje na run z ekwipunkiem meta i seedem z pola lub losowy
   expect(second.get('randomSeed')).toBe('1');
 });
 
-it.each(['conquest', 'assault', 'heist'])(
-  'tryb %s przekazuje seed losowy lub wpisany',
+it.each(['freeplay', 'weekly', 'conquest', 'assault', 'heist'])(
+  'tryb %s jest zablokowany z napisem „Dostępne wkrótce”',
   (mode) => {
     const { panel, navigate } = setup();
-    panel.root.querySelector<HTMLButtonElement>(`[data-mode=${mode}]`)!.click();
-    const start = panel.root.querySelector<HTMLButtonElement>(
-      '[data-action=start-run]',
+    const tile = panel.root.querySelector<HTMLButtonElement>(
+      `[data-mode=${mode}]`,
     )!;
-    start.click();
-    const first = new URLSearchParams(
-      (navigate.mock.calls[0]![0] as string).slice(1),
+    expect(tile.getAttribute('aria-disabled')).toBe('true');
+    expect(tile.querySelector('.mission-card__state')!.textContent).toBe(
+      'Dostępne wkrótce',
     );
-    expect(first.get('mode')).toBe(mode);
-    expect(first.get('seed')).toMatch(/^[0-9a-f]+(-[0-9a-f]+){3}$/);
-    panel.root.querySelector<HTMLInputElement>('input')!.value = 'port-review';
-    start.click();
-    expect(
-      new URLSearchParams((navigate.mock.calls[1]![0] as string).slice(1)).get(
-        'seed',
-      ),
-    ).toBe('port-review');
+    tile.click();
+    expect(navigate).not.toHaveBeenCalled();
+    panel.refresh();
+    expect(tile.querySelector('.mission-card__state')!.textContent).toBe(
+      'Dostępne wkrótce',
+    );
+    // Kliknięcie zablokowanego kafelka nie zmienia wyboru: startuje zwykły run.
+    panel.root
+      .querySelector<HTMLButtonElement>('[data-action=start-run]')!
+      .click();
+    expect(navigate.mock.calls[0]![0]).not.toContain('mode=');
   },
 );
 

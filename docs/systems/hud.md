@@ -481,7 +481,7 @@ Kontynuacja przechodzi do `?scene=run&continue=1`.
 warstwa 1 na dole, boss u góry, połączenia SVG za przyciskami. Węzły wyglądają
 jak stacje na planie metra: typ rozpoznajesz po kształcie znacznika i kolorze
 (walka — koło, elita — czerwony romb, sklep — bursztynowy kwadrat, odpoczynek —
-zielone koło z plusem, zagadka — fioletowe koło przerywane, boss — czerwony
+zielone koło z plusem, boss — czerwony
 sześciokąt) oraz po podpisie, a legenda używa tych samych znaczników. Bieżący
 węzeł ma wypełniony cyanowy znacznik, dostępne pulsują cyanowym pierścieniem
 z płynącą przerywaną krawędzią, droga z bieżącej pozycji do bossa jest

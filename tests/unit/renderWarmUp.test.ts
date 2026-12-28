@@ -34,7 +34,7 @@ import {
 } from '../../src/render/surfaceTextures';
 import * as staticBatch from '../../src/render/staticBatch';
 import { RoomScene } from '../../src/scenes/roomScene';
-import { roomDefinitions } from '../../src/world/rooms';
+import { largeArena } from './largeArenaFixture';
 import { RunManager } from '../../src/world/run';
 import { loadWaves } from '../../src/world/waves';
 import wavesData from '../../src/data/waves/roomTest.json';
@@ -204,13 +204,13 @@ it('warmUpRender jest pusty bez renderera i woła zarejestrowaną rozgrzewkę', 
 });
 
 it('ciężkie kroki areny (scalanie statyki, nawigacja) kończą się w init(), przed pierwszym render i step', async () => {
-  const room = roomDefinitions.get('arenaRooftops')!;
+  const room = largeArena();
   const bus = new EventBus();
   const commands = new CommandRegistry();
   const run = new RunManager(bus, {
     generateMap: () => ({ sectorId: 'unused', layers: [] }),
   });
-  run.newRun('warm', 'classic', { modeId: 'conquest', arenaId: room.id });
+  run.newRun('warm', 'classic', { modeId: 'conquest' });
   run.selectNode('conquest');
   const scene = new RoomScene(
     room,

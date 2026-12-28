@@ -126,7 +126,7 @@ export class RunEconomy {
     if (this.run.screen !== 'reward') return false;
     const options = this.offerReward();
     if (!options.length)
-      this.run.addCredits(this.sector.economy?.puzzleCredits ?? 0);
+      this.run.addCredits(this.sector.economy?.emptyRewardCredits ?? 0);
     else if (!id || !options.includes(id) || !this.acquire(id, 'reward'))
       return false;
     return this.run.completeReward();

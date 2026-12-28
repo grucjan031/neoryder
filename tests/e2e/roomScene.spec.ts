@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
-for (const room of ['combatYard', 'combatPillars'])
+for (const room of ['combatYard', 'mechanismYard'])
   test(`room-test: ${room}, start pierwszej fali i run clear`, async ({
     page,
   }) => {

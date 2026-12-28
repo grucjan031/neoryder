@@ -55,7 +55,6 @@ interface HazardOptions {
   playerId: EntityId;
   hazards: readonly Hazard[];
   tuning: Tuning['hazards'];
-  laserBlocked?(id: string): boolean;
   /** Pole lub laser wyłączony przez mechanizm pokoju. */
   disabled?(id: string): boolean;
   targets(): readonly HazardTarget[];
@@ -193,11 +192,6 @@ export class HazardSystem {
         !this.hooks?.countdownRunning?.())
     ) {
       state.alive = false;
-      state.phase = 'off';
-      state.phaseT = 0;
-      return state;
-    }
-    if (d.kind === 'laser_gate' && this.options.laserBlocked?.(d.id)) {
       state.phase = 'off';
       state.phaseT = 0;
       return state;

@@ -19,7 +19,7 @@ const { values, positionals } = parseArgs({
     extra: { type: 'string', default: '' },
   },
 });
-const room = positionals[0] ?? 'arenaContainerPort';
+const room = positionals[0] ?? 'run6';
 const def = JSON.parse(
   await readFile(join(ROOT, `src/data/rooms/${room}.json`), 'utf8'),
 );

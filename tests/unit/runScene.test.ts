@@ -23,6 +23,7 @@ import type {
   RunSceneOptions,
 } from '../../src/scenes/run';
 import { RoomScene } from '../../src/scenes/roomScene';
+import { combatRing } from './fixtures/modeRooms';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import type {
   RunScreenActions,
@@ -49,6 +50,7 @@ const active = new Set<RunScene>();
 it('arena otwiera jeden pokój bez wywołania resume podczas init', async () => {
   const { scene, rooms, resume, screens } = await setup({
     params: new URLSearchParams('mode=conquest&loadout=classic&seed=arena'),
+    rooms: new Map([[combatRing.id, combatRing]]),
   });
   expect(resume).not.toHaveBeenCalled();
   expect(scene.query('screen')).toBe('room');
@@ -236,69 +238,6 @@ it.each([
       debug,
     );
     expect(scene.query('runState')).toMatchObject({ sectorId });
-  },
-);
-
-it.each(['solved', 'skipped'] as const)(
-  'węzeł zagadki pozostaje aktywny do decyzji gracza (%s)',
-  async (outcome) => {
-    const { scene, screens, rooms, bus, save } = await setup({
-      sector: {
-        ...kuroganeSector,
-        nodesPerLayer: { min: 1, max: 1 },
-        typeWeights: [{ fromLayer: 2, toLayer: 6, weights: { puzzle: 1 } }],
-        guarantees: [],
-      },
-      implantDefinitions,
-    });
-    screens.actions.selectNode('L1N1');
-    await scene.whenReady();
-    rooms[0]!.clear();
-    advanceRewardDelay(scene);
-    await scene.whenReady();
-    screens.actions.chooseReward!(screens.view.offers![0]!.id);
-    await scene.whenReady();
-
-    screens.actions.selectNode('L2N1');
-    await scene.whenReady();
-    expect(scene.query('screen')).toBe('room');
-    expect(scene.query('room')).toMatch(/^puzzle(Plate|Laser)$/);
-    expect(screens.hidden).toBe(true);
-    const room = rooms[1]!;
-    room.hp = 71;
-    room.energy = 38;
-    const priorImplants = [...room.run.implants];
-    if (outcome === 'skipped') {
-      bus.emit('puzzle_skipped', { nodeId: 'L1N1' });
-      await scene.whenReady();
-      expect(scene.query('screen')).toBe('room');
-      bus.emit('puzzle_skipped', { nodeId: 'L2N1' });
-    } else {
-      room.clear();
-    }
-    await scene.whenReady();
-    expect(room.disposed).toBe(false);
-    expect(scene.query('screen')).toBe('room');
-    for (let i = 0; i < Math.ceil(tuning.puzzle.resultHoldS / SIM_DT) + 1; i++)
-      scene.step(SIM_DT, idle);
-    await scene.whenReady();
-    expect(room.disposed).toBe(true);
-    if (outcome === 'solved') {
-      expect(scene.query('screen')).toBe('reward');
-      const reward = screens.view.offers![0]!.id;
-      screens.actions.chooseReward!(reward);
-      priorImplants.push(reward);
-      await scene.whenReady();
-    }
-    expect(scene.query('screen')).toBe('map');
-    expect(screens.view.nodes.map((node) => node.id)).toEqual(['L3N1']);
-    expect(save.state).toMatchObject({
-      currentNodeId: 'L2N1',
-      hp: 71,
-      energy: 38,
-      credits: 0,
-      implants: priorImplants,
-    });
   },
 );
 
@@ -525,7 +464,7 @@ it('trzy prawdziwe pokoje nie zostawiają subskrypcji, zwalniają światy i nali
   expect(commands.execute('hurt 1')).toContain('Nieznana komenda');
 });
 
-it('sklep i odpoczynek otwierają się automatycznie, boss z falami kończy run zwycięstwem', async () => {
+it('sklep i odpoczynek otwierają się bez wczytywania mapy, boss z falami kończy run zwycięstwem', async () => {
   const { scene, screens, save, commands } = await setup();
   const state = scene.query('runState') as RunState;
   const path = new Set<string>();
@@ -539,7 +478,8 @@ it('sklep i odpoczynek otwierają się automatycznie, boss z falami kończy run 
     if (node.type === 'shop' || node.type === 'rest') {
       expect(scene.query('screen')).toBe(node.type);
       expect(screens.hidden).toBe(false);
-      expect(scene.query('room')).not.toBeNull();
+      expect(scene.query('room')).toBeNull();
+      expect(scene.query('playerHp') ?? null).toBeNull();
       screens.actions.next();
     } else {
       commands.execute('run clear');

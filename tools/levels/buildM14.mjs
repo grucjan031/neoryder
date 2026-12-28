@@ -892,7 +892,7 @@ files.set('missions/' + id, {
     {
       layer: 7,
       type: 'combat',
-      roomId: 'combatCorridor',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },

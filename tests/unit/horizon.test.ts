@@ -10,6 +10,7 @@ import { resolveTheme } from '../../src/render/themes';
 import { weatherDefinitions } from '../../src/render/weatherSchema';
 import hideout from '../../src/data/hub/hideout.json';
 import data from '../../src/data/scenes/horizonTest.json';
+import { combatRing } from './fixtures/modeRooms';
 
 const room = loadRoom(data);
 const profile = weatherDefinitions.get('clearNight')!;
@@ -49,7 +50,7 @@ it('mniejsza kryjówka mieści się w zwykłym zasięgu, z mgłą przed płaszcz
 });
 
 it('zachowuje parametry małego pokoju', () => {
-  for (const layout of [roomDefinitions.get('combatRing')!]) {
+  for (const layout of [combatRing]) {
     const fog = { nearM: 18, farM: 135 };
     const horizon = horizonParameters(
       worldEnvelope(layout.blocks, layout.playerSpawn),
@@ -129,13 +130,9 @@ it('trzyma budynki poza obwiednią i przywraca projekcję po wyjściu', () => {
 
 it('wylicza parametry dla scen referencyjnych', () => {
   const layouts = [
-    ...[
-      'combatRing',
-      'arenaContainerPort',
-      'arenaOverpass',
-      'arenaRooftops',
-      'arenaConstructionSite',
-    ].map((id) => roomDefinitions.get(id)!),
+    ...['combatYard', 'run5', 'run6', 'run30'].map((id) =>
+      roomDefinitions.get(id)!,
+    ),
     levelDefinitions.get('m01-maszty')!,
     hideout,
     room,

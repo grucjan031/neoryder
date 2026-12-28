@@ -2,72 +2,11 @@
   "$aliases": {
     "meshWithoutCollision": "noCollisionLargeProp"
   },
-  "alleyBackstreet": {
-    "noCollisionLargeProp": 3
-  },
-  "alleyCrossing": {},
-  "alleyMarket": {},
-  "alleyUnderpass": {
-    "overlap": 1
-  },
-  "alleyUnderpassMission": {},
   "arena": {},
-  "arenaConstructionSite": {
-    "noCollisionLargeProp": 1,
-    "unreachable": 1
-  },
-  "arenaContainerPort": {
-    "noCollisionLargeProp": 39,
-    "unreachable": 1
-  },
-  "arenaFloodedDocks": {
-    "noCollisionLargeProp": 4,
-    "unreachable": 1
-  },
-  "arenaOverpass": {
-    "noCollisionLargeProp": 6,
-    "unreachable": 1
-  },
-  "arenaPowerPlant": {
-    "noCollisionLargeProp": 16,
-    "unreachable": 1
-  },
-  "arenaRailYard": {
-    "noCollisionLargeProp": 14,
-    "unreachable": 1
-  },
-  "arenaRooftops": {
-    "noCollisionLargeProp": 9
-  },
   "boss1": {},
   "boss3": {},
   "boss2": {},
-  "bossRoom": {},
-  "combatCorridor": {
-    "noCollisionLargeProp": 15
-  },
-  "combatFloodedTunnel": {
-    "noCollisionLargeProp": 12
-  },
-  "combatLaserYard": {
-    "noCollisionLargeProp": 4
-  },
-  "combatPillars": {},
-  "combatPlatforms": {
-    "noCollisionLargeProp": 13
-  },
-  "combatRing": {},
-  "combatSubstation": {
-    "noCollisionLargeProp": 3
-  },
-  "combatWarehouse": {},
   "combatYard": {},
-  "eliteChemPlant": {},
-  "eliteCourtyard": {},
-  "eliteFoundry": {},
-  "eliteHall": {
-    "noCollisionLargeProp": 7
-  },
   "hideout": {},
   "m01-maszty": {},
   "m02-punkt-kontrolny": {},
@@ -93,14 +32,6 @@
     "unreachable": 25
   },
   "m20-cisza": {},
-  "noodleShop": {},
-  "plazaHolo": {},
-  "puzzleLaser": {},
-  "puzzlePlate": {},
-  "restRoom": {},
-  "rooftopRest": {
-    "noCollisionLargeProp": 2
-  },
   "run1": {},
   "run10": {},
   "run11": {},
@@ -133,7 +64,6 @@
   "run7": {},
   "run8": {},
   "run9": {},
-  "shopRoom": {},
   "boss4": {},
   "boss5": {},
   "boss6": {},

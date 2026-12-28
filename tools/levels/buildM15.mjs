@@ -434,7 +434,7 @@ const mission = {
     {
       layer: 4,
       type: 'combat',
-      roomId: 'combatCorridor',
+      roomId: 'combatYard',
       objectives: Object.keys(positions),
       final: true,
     },

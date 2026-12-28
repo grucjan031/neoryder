@@ -1,5 +1,11 @@
 # Tryby areny
 
+> **Stan od 28.12.2026:** Freeplay, Wyzwanie tygodnia, Przejęcie, Kradzież rdzenia i Szturm są zablokowane
+> w menu z napisem „Dostępne wkrótce”. Lista jest w `src/data/modes/locked.json`. Mapy Przejęcia, Kradzieży
+> i Szturmu (`arena*`, `combatRing`, `combatCorridor`) zostały usunięte, a reguły trybów zostają w kodzie.
+> Żeby tryb wrócił: dodaj mapę do `src/data/rooms/`, wpisz ją w `arenas` trybu i usuń tryb z listy blokad.
+> Freeplay i Wyzwanie tygodnia korzystają z areny treningowej, więc z `debug=1` nadal się uruchamiają.
+
 Przejęcie (S2b-01) uruchamia się z tablicy misji, sekcja „Tryby areny”, albo
 `?scene=run&mode=conquest&loadout=classic&debug=1`. Szturm jest drugim aktywnym
 trybem; Kradzież rdzenia jest dostępna z tablicy oraz przez URL. Tryb wyklucza parametr misji

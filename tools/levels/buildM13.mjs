@@ -1313,7 +1313,7 @@ function missionData() {
       {
         layer: 8,
         type: 'combat',
-        roomId: 'combatCorridor',
+        roomId: 'combatYard',
         objectives: level.objectiveOrder,
         final: true,
       },

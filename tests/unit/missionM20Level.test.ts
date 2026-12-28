@@ -10,7 +10,6 @@ import { createPower } from '../../src/combat/powers/registry';
 import { GrabPhysics } from '../../src/physics/grabPhysics';
 import { queryHurtboxes } from '../../src/combat/damage/hurtbox';
 import { PowerSlots } from '../../src/combat/powers/slots';
-import { roomDefinitions } from '../../src/world/rooms';
 import { HazardSystem, missionHazards } from '../../src/world/hazards';
 import { HazardView } from '../../src/render/hazardView';
 import { palette } from '../../src/render/palette';
@@ -678,11 +677,10 @@ type CoreState = {
   hackers: number[];
   beat: boolean;
 };
-it('sprawdza dawne fazy i pigment pól runu i M17 oraz obrót wszystkich sześciu łuków w symulacji', async () => {
+it('sprawdza dawne fazy i pigment pól M17 oraz obrót wszystkich sześciu łuków w symulacji', async () => {
   const { scene, room } = await play();
   try {
     const old = [
-      ...roomDefinitions.get('combatSubstation')!.hazards!,
       ...levelDefinitions.get('m17-przerwa-w-dostawie')!.hazards!,
     ].filter((h) => h.kind === 'electric_field');
     const fields = [
@@ -705,10 +703,6 @@ it('sprawdza dawne fazy i pigment pól runu i M17 oraz obrót wszystkich sześci
     try {
       // Próbki dawnych pól co 0,5 s. Kropka = wyłączone, w = ostrzeżenie, + = aktywne.
       const legacy: Record<string, string> = {
-        'substation-west': '......w+++++',
-        'substation-east': 'w+++++......',
-        'substation-south-west': '....w++++...',
-        'substation-south-east': '++++.......w',
         'huty-luk-0': '....w++....w',
         'huty-luk-1': '..w++....w++',
         'huty-luk-2': 'w++....w++..',

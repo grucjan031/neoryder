@@ -4,6 +4,7 @@
   "description": "Capture A, B and C. Hold at least two points to drain Coalition reinforcements. You have one life.",
   "start": "Start Control",
   "soon": [],
+  "locked": "Coming soon",
   "heist": {
     "title": "Core Heist",
     "description": "Steal the core and hold extraction for 3 s. Carrying the core limits speed to 75% and disables sprint and dash. You have three lives. Recover the core if dropped.",

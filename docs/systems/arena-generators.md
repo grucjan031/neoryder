@@ -1,5 +1,8 @@
 # Generatory aren — ADR 0011 / D5
 
+> **Stan od 28.12.2026:** generatory dawnych pokoi i dużych aren trybów usunięto razem z mapami.
+> Opisy partii A–C i aren `arena*` niżej są historią; biblioteka `lib/` i kity `_runKit*` działają dalej.
+
 `tools/arenas/` to narzędzie autorów map: czysty Node ESM, bez nowych zależności.
 Nie jest częścią pętli gry. Generator eksportuje `default function generate()`,
 która zwraca budowniczego. Zapisany JSON wykorzystuje istniejący `roomSchema`.
@@ -222,16 +225,16 @@ Projekt i motywy 17 pokoi: `briefs/areny.md` (partie A, B, C).
 `run/`) zastępuje progi dużych aren (240–450 m, 40 000 m², ≥16 spawnów). Profil dużych
 aren jest bez zmian. Progi (`RUN_PROFILE` w `lib/check.mjs`):
 
-| Reguła | combat | elite |
-| --- | --- | --- |
-| najdłuższa oś obwiedni (`dimensions`) | 70–100 m | 90–130 m |
-| powierzchnia chodzenia (`walkable-area`) | ≥ 3 500 m² | ≥ 6 000 m² |
-| strefy (`zones`) | 3–5 | 3–5 |
-| poziomy (`height-levels`) | ≥ 2 | ≥ 3 |
-| każdy poziom powyżej/poniżej startu ma rampę (`level-ramps`) | tak | tak |
-| spawny (`spawn-count`) | ≥ 10 | ≥ 14 |
-| udział jednego modelu (`prop-share`) | ≤ 20% | ≤ 20% |
-| linia start → wyjście (`straight-route`) | zablokowana ≥ 8 m i przecina ≥ 2 strefy | jw. |
+| Reguła                                                       | combat                                  | elite      |
+| ------------------------------------------------------------ | --------------------------------------- | ---------- |
+| najdłuższa oś obwiedni (`dimensions`)                        | 70–100 m                                | 90–130 m   |
+| powierzchnia chodzenia (`walkable-area`)                     | ≥ 3 500 m²                              | ≥ 6 000 m² |
+| strefy (`zones`)                                             | 3–5                                     | 3–5        |
+| poziomy (`height-levels`)                                    | ≥ 2                                     | ≥ 3        |
+| każdy poziom powyżej/poniżej startu ma rampę (`level-ramps`) | tak                                     | tak        |
+| spawny (`spawn-count`)                                       | ≥ 10                                    | ≥ 14       |
+| udział jednego modelu (`prop-share`)                         | ≤ 20%                                   | ≤ 20%      |
+| linia start → wyjście (`straight-route`)                     | zablokowana ≥ 8 m i przecina ≥ 2 strefy | jw.        |
 
 Sprawdzane nadal: wolnostojące słupy (`unsupported-pillars`), granice spawnów i stref.
 Pominięte względem dużych aren: kwadratowy obrys, punkty A–E, rodzaje stref.
@@ -261,13 +264,13 @@ Metryki raportu mają dodatkowo `routeBlockedM` i `routeZones`.
 
 ### Katalog
 
-| Plik | Rola |
-| --- | --- |
-| `run/_runKit.mjs` | wspólny zestaw: `createRunRoom` (arena + drzwi + dyrektor), `mass` (elewacja), `deck` (dach/antresola z podłogą), `ramp`, `prop` (model z kolizją i rezerwacją rzutu), `face/faceNeon` (dodatki na elewacji), `lamp`, `perimeter` (mury z otworami na drzwi), `finish` (strefy, punkty, oprawa) |
-| `run/<id>.mjs` | generator pokoju; eksportuje też `shots` (widoki kontrolne) |
-| `run/_shots.mjs` | zrzuty z gry: `node tools/arenas/run/_shots.mjs <katalog> <id>...` przy `npx vite --port 5192 --strictPort` |
-| `run/_wallKit.mjs` | `dressWall`: dekoracje i neony co kilka metrów wzdłuż ściany (zestawy `KITS`, `maxY` dla niskich budynków); gęsta oprawa ścian |
-| `tests/unit/arenaRun.test.ts` | testy profilu i aren partii A i B (alleyBackstreet, alleyCrossing, alleyMarket, alleyUnderpass, combatCorridor, combatFloodedTunnel, combatLaserYard, combatPillars, combatPlatforms) |
+| Plik                          | Rola                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run/_runKit.mjs`             | wspólny zestaw: `createRunRoom` (arena + drzwi + dyrektor), `mass` (elewacja), `deck` (dach/antresola z podłogą), `ramp`, `prop` (model z kolizją i rezerwacją rzutu), `face/faceNeon` (dodatki na elewacji), `lamp`, `perimeter` (mury z otworami na drzwi), `finish` (strefy, punkty, oprawa) |
+| `run/<id>.mjs`                | generator pokoju; eksportuje też `shots` (widoki kontrolne)                                                                                                                                                                                                                                     |
+| `run/_shots.mjs`              | zrzuty z gry: `node tools/arenas/run/_shots.mjs <katalog> <id>...` przy `npx vite --port 5192 --strictPort`                                                                                                                                                                                     |
+| `run/_wallKit.mjs`            | `dressWall`: dekoracje i neony co kilka metrów wzdłuż ściany (zestawy `KITS`, `maxY` dla niskich budynków); gęsta oprawa ścian                                                                                                                                                                  |
+| `tests/unit/arenaRun.test.ts` | testy profilu i aren partii A i B (alleyBackstreet, alleyCrossing, alleyMarket, alleyUnderpass, combatCorridor, combatFloodedTunnel, combatLaserYard, combatPillars, combatPlatforms)                                                                                                           |
 
 Budowa: `node tools/arenas/build.mjs <id>` (generator z `run/` ma pierwszeństwo przed
 głównym katalogiem) albo `node tools/arenas/build.mjs --run` dla wszystkich z `run/`.

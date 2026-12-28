@@ -12,7 +12,6 @@
     "elite": "Elite",
     "shop": "Shop",
     "rest": "Rest",
-    "puzzle": "Puzzle",
     "boss": "Boss"
   },
   "kickers": {
@@ -66,7 +65,6 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
-      "puzzle": "?",
       "boss": "⬟"
     }
   },

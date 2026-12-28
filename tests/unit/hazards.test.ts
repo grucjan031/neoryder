@@ -9,7 +9,7 @@ import { HazardSystem } from '../../src/world/hazards';
 import type { HazardTarget } from '../../src/world/hazards';
 import { hazardSchema, roomSchema } from '../../src/world/roomSchema';
 import type { Hazard } from '../../src/world/roomSchema';
-import warehouse from '../../src/data/rooms/combatWarehouse.json';
+import yard from '../../src/data/rooms/combatYard.json';
 
 let rapier: Awaited<ReturnType<typeof initPhysics>>;
 beforeAll(async () => {
@@ -111,7 +111,7 @@ describe('walidacja zagrożeń', () => {
   it('odrzuca duplikaty id i zagrożenia poza podłogą', () => {
     expect(() =>
       roomSchema.parse({
-        ...warehouse,
+        ...yard,
         hazards: [barrel('a'), barrel('a', 1)],
       }),
     ).toThrow('Powtórzone id zagrożenia');
@@ -120,12 +120,12 @@ describe('walidacja zagrożeń', () => {
       { ...field, position: { x: 100, y: 1, z: 0 } },
       { ...laser, to: { x: 100, y: 1, z: 0 } },
     ])
-      expect(() =>
-        roomSchema.parse({ ...warehouse, hazards: [hazard] }),
-      ).toThrow('poza granicami');
+      expect(() => roomSchema.parse({ ...yard, hazards: [hazard] })).toThrow(
+        'poza granicami',
+      );
   });
   it('chroni spawn gracza i wrogów wraz z marginesem 1 m', () => {
-    for (const p of [warehouse.playerSpawn, warehouse.spawnPoints[0]!]) {
+    for (const p of [yard.playerSpawn, yard.spawnPoints[0]!]) {
       for (const hazard of [
         { ...field, position: { x: p.x + 1.9, y: 1, z: p.z } },
         {
@@ -134,11 +134,11 @@ describe('walidacja zagrożeń', () => {
           to: { x: p.x + 1, y: 1, z: p.z },
         },
       ])
-        expect(() =>
-          roomSchema.parse({ ...warehouse, hazards: [hazard] }),
-        ).toThrow('Punkt spawnu');
+        expect(() => roomSchema.parse({ ...yard, hazards: [hazard] })).toThrow(
+          'Punkt spawnu',
+        );
     }
-    expect(roomSchema.safeParse(warehouse).success).toBe(true);
+    expect(roomSchema.safeParse(yard).success).toBe(true);
   });
 });
 

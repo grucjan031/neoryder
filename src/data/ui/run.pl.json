@@ -12,7 +12,6 @@
     "elite": "Elita",
     "shop": "Sklep",
     "rest": "Odpoczynek",
-    "puzzle": "Zagadka",
     "boss": "Boss"
   },
   "kickers": {
@@ -66,7 +65,6 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
-      "puzzle": "?",
       "boss": "⬟"
     }
   },

@@ -8,14 +8,7 @@ import type { RoomDefinition } from '../world/roomSchema';
 import type { SectorDefinition } from '../world/sectorSchema';
 import type { WavesDefinition } from '../world/waves';
 
-export const NODE_TYPES = [
-  'combat',
-  'elite',
-  'shop',
-  'rest',
-  'puzzle',
-  'boss',
-] as const;
+export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'boss'] as const;
 export type NodeType = (typeof NODE_TYPES)[number];
 
 export interface MapNode {

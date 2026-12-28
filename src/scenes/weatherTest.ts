@@ -2,33 +2,32 @@ import type { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
 import type { InputSnapshot } from '../core/input';
 import { weatherDefinitions } from '../render/weatherSchema';
-import { RunScene } from './run';
+import { roomDefinitions } from '../world/rooms';
+import { createRoomTest } from './roomTest';
 import type { Scene } from './index';
 
-/** Pełna arena z kolizjami; wybór pogody dostępny także bez otwierania konsoli. */
+/** Duża mapa runu (run6) z kolizjami; wybór pogody dostępny także bez otwierania konsoli. */
 export class WeatherTest implements Scene {
   readonly id = 'weatherTest';
-  private readonly run = new RunScene({
-    params: new URLSearchParams({ scene: 'weatherTest', mode: 'conquest' }),
-  });
+  private readonly room = createRoomTest(true, roomDefinitions.get('run6'));
   private controls?: HTMLDivElement;
   async init(ctx: GameContext, three: ThreeScene): Promise<void> {
-    await this.run.init(ctx, three);
+    await this.room.init(ctx, three);
     ctx.commands?.execute('god');
     this.controls = mountWeatherControls(ctx);
   }
   step(dt: number, input: InputSnapshot): void {
-    this.run.step(dt, input);
+    this.room.step(dt, input);
   }
   render(alpha: number, frameDt = 0): void {
-    this.run.render(alpha, frameDt);
+    this.room.render(alpha, frameDt);
   }
   query(name: string): unknown {
-    return this.run.query(name);
+    return this.room.query(name);
   }
   dispose(): void {
     this.controls?.remove();
-    this.run.dispose();
+    this.room.dispose();
   }
 }
 

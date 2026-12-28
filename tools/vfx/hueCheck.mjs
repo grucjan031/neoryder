@@ -32,7 +32,7 @@ const url = new URL(values.url);
 if (!['http:', 'https:'].includes(url.protocol))
   throw new Error('--url musi być adresem HTTP(S) działającego serwera.');
 url.searchParams.set('scene', 'room-test');
-url.searchParams.set('room', 'bossRoom');
+url.searchParams.set('room', 'boss1');
 url.searchParams.set('debug', '1');
 url.searchParams.set('seed', values.seed);
 url.searchParams.set('loadout', 'classic');

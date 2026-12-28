@@ -1668,6 +1668,8 @@ export const tuning = {
   },
   /** Kontroler FPP (#02). Prędkości m/s, przyspieszenia m/s², czasy ms. */
   player: {
+    /** Najcięższy przedmiot (kg), który gracz przesuwa, wchodząc w niego. */
+    pushMassKg: 75,
     staminaRegenDelayS: 0.8,
     sprintStaminaPerS: 20,
     dashStaminaCost: 30,
@@ -2353,13 +2355,6 @@ export const tuning = {
     laserDamage: 25,
     laserInvulnS: 0.6,
     laserRadiusM: 0.15,
-  },
-  puzzle: {
-    confirmS: 0.2,
-    resultHoldS: 1.2,
-    plateClearanceM: 0.14,
-    pushMassKg: 75,
-    objectDamping: 3,
   },
   weapons: {
     hitKnockbackPerDamage: 0.08,

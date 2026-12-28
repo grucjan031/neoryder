@@ -201,7 +201,7 @@ wracają ewakuowani. Skład z ekranu buildu albo `?squad=`.
 | `enemyCountPerAlly`  | 0,25      | +25% liczby wrogów w każdej grupie fal na sojusznika (run, arena, tryb nieskończony)      |
 | `enemyHealthPerAlly` | 0,15      | +15% zdrowia wrogów na sojusznika w trybach bez fal (Przejęcie, Szturm, Kradzież rdzenia) |
 
-Pokoje bossa i zagadki są bez zmian.
+Pokoje bossa są bez zmian.
 
 Zapytania areny: `allies`, `allyKills`, `squadOrder`, `squadPicks`.
 

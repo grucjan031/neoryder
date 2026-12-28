@@ -37,7 +37,6 @@ import { resolveTalents } from '../progression/talents';
 import type { Loadout } from '../progression/loadout';
 import type { PerkCounters } from '../progression/perks';
 import type { SectorDefinition } from './sectorSchema';
-import type { PuzzleOutcome } from './grabPuzzle';
 
 export const RUN_SCREENS = [
   'map',
@@ -442,14 +441,10 @@ export class RunManager {
    * - `combat` / `elite` → `reward` (dla elity nalicza też bonus Kredytów, jeśli skonfigurowano),
    * - `shop` → `shop`,
    * - `rest` → `rest`,
-   * - `puzzle` → `reward` po rozwiązaniu lub `map` po pominięciu,
    * - `boss` → `summary` (`finish('victory')`).
    * Opcjonalny `roomState` zapisuje zdrowie i energię na wyjściu z pokoju (bez leczenia pasywnego).
    */
-  completeRoom(
-    roomState?: RoomExportState,
-    puzzleOutcome: PuzzleOutcome = 'solved',
-  ): boolean {
+  completeRoom(roomState?: RoomExportState): boolean {
     if (
       !this.currentState ||
       this.currentScreen !== 'room' ||
@@ -458,15 +453,7 @@ export class RunManager {
       return false;
 
     const node = this.nodeIndex.get(this.currentState.currentNodeId);
-    if (
-      !node ||
-      (puzzleOutcome === 'skipped' &&
-        (node.type !== 'puzzle' ||
-          this.currentState.modeId ||
-          node.fixed?.final ||
-          node.fixed?.objectives.length))
-    )
-      return false;
+    if (!node) return false;
     if (
       this.currentState.missionId &&
       node.fixed?.objectives.some(
@@ -493,7 +480,7 @@ export class RunManager {
         hp: Math.max(0, member.hp),
       }));
 
-    if (puzzleOutcome !== 'skipped') this.clearedNodes.add(node.id);
+    this.clearedNodes.add(node.id);
     this.maxLayerReached = Math.max(this.maxLayerReached, node.layer);
 
     if (this.currentState.modeId) {
@@ -517,9 +504,6 @@ export class RunManager {
         break;
       case 'rest':
         this.currentScreen = 'rest';
-        break;
-      case 'puzzle':
-        this.currentScreen = puzzleOutcome === 'skipped' ? 'map' : 'reward';
         break;
       case 'boss':
         if (this.currentState.missionId) this.currentScreen = 'reward';

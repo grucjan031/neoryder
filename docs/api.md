@@ -1536,7 +1536,7 @@ czasu dla blastera, liczone z bieżącym strojeniem.
 ### Wspólne typy runu — `src/core/runTypes.ts`
 
 ```ts
-export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'puzzle', 'boss'] as const;
+export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'boss'] as const;
 export type NodeType = (typeof NODE_TYPES)[number];
 
 export interface MapNode {
@@ -1617,7 +1617,6 @@ Scena `map-test` udostępnia tekst mapy przez komendę `map` i graf przez `query
 | `node_selected`    | `{ nodeId: string; type: NodeType }`                                      | `RunManager`    |
 | `room_entered`     | `{ nodeId: string; roomId: string; type: NodeType; layer: number }`       | `RoomScene`     |
 | `room_cleared`     | `{ nodeId: string; type: NodeType; timeS: number }`                       | `RoomScene`     |
-| `puzzle_skipped`   | `{ nodeId: string }`                                                     | `RoomScene`     |
 | `reward_offered`   | `{ nodeId: string; options: readonly string[] }`                          | rewards         |
 | `implant_acquired` | `{ id: string; rarity: Rarity; source: 'reward' \| 'shop' \| 'upgrade' }` | `ImplantSystem` |
 | `currency_changed` | `{ currency: 'credits'; amount: number; delta: number }`                  | `RunManager`    |
@@ -1638,7 +1637,6 @@ Scena `map-test` udostępnia tekst mapy przez komendę `map` i graf przez `query
 node_selected: { nodeId: string; type: NodeType };
 room_entered: { nodeId: string; roomId: string; type: NodeType; layer: number };
 room_cleared: { nodeId: string; type: NodeType; timeS: number };
-puzzle_skipped: { nodeId: string };
 reward_offered: { nodeId: string; options: readonly string[] };
 implant_acquired: { id: string; rarity: Rarity; source: 'reward' | 'shop' | 'upgrade' };
 currency_changed: { currency: 'credits'; amount: number; delta: number };
@@ -1699,7 +1697,7 @@ export type RoomDefinition = z.infer<typeof roomSchema>;
 export function loadRoom(data: unknown): RoomDefinition;
 // Pola: id, name, type (NodeType), playerSpawn, blocks (jak arena.json), spawnPoints ({ x, y?, z }[]; `y` = wysokość stóp na wyższej kondygnacji, patrz niżej),
 // doors ({ id, role: 'entry' | 'exit', position, size }[]), director?, maxAlive?, minSpawnDistance?,
-// threatMultiplier?, bossEnemy? (F3-17, tylko type 'boss'), props? ({ kind, position }[]), puzzle? (GrabPuzzleDefinition).
+// threatMultiplier?, bossEnemy? (F3-17, tylko type 'boss'), props? ({ kind, position }[]).
 // Wymaga drzwi 'entry'; pokoje o type !== 'boss' wymagają też drzwi 'exit'.
 
 // src/progression/implantSchema.ts
@@ -1761,31 +1759,14 @@ Pokój nie rejestruje komend `run`; scena `room-test` rejestruje własne `run cl
 `room_cleared` po ostatniej fali, najwyżej raz, z czasem symulacji pokoju.
 Kontekst pokoju dostarcza host (`rng.fork('room:<nodeId>')`, wspólny EventBus).
 
-F3-19: definicja `GrabPuzzleDefinition` z `src/world/roomSchema.ts` jest wymagana
-dla `type: 'puzzle'` i zawiera `object: { position, size, massKg }` (pozycja środka).
-Cel `kind: 'plate'` ma `position` na podłodze i `radiusM`. Cel `kind: 'laser'`
-wskazuje hazard `laser_gate` przez `laserId`. Laser musi mieć dwa różne końce.
-Oba warianty mogą określić `workArea: { kind: 'box', position, size }` (środek
-i pełne wymiary). Strefa obejmuje środek obiektu na starcie oraz środek skrzyni
-na płycie lub fragment odcinka lasera. Jeśli środek swobodnego obiektu opuści
-strefę przed zaliczeniem, obiekt wraca na wolne pole startowe. Osłona, która
-przecina wiązkę, nadal blokuje ją na całej jej długości. Podczas Chwytu powrót czeka
-na puszczenie ładunku. Zajęte pole startowe opóźnia powrót.
-`GrabPuzzle` w `src/world/grabPuzzle.ts` rejestruje obiekt w `GrabPhysics`,
-w `step(dt)` po kroku Rapiera sprawdza cel i udostępnia migawkę przez `view()`.
-`HazardSystem` przyjmuje opcjonalny callback `laserBlocked(id): boolean`,
-wspólny dla obrażeń i migawki renderu. `PlayerController.enableDynamicPush(massKg)`
-włącza impulsy Rapiera podczas chodzenia. Strojenie jest w `tuning.puzzle`.
+Zagadki (typ węzła `puzzle`) usunięto 28.12.2026. Stary zapis runu z takim węzłem wczytuje
+się jako `combat` (`mapNodeSchema`). `PlayerController.enableDynamicPush(massKg)` zostaje dla
+popychania skrzyń; limit masy to `tuning.player.pushMassKg`.
 
-Pokój zagadki działa bez fal. Rozwiązanie emituje `room_cleared`. Akcja
-`map` (domyślnie M) kończy pokój przez `puzzle_skipped`, a host zachowuje
-zdrowie i energię gracza. `query('puzzle')` i komenda `puzzle status` zwracają
-stan obiektu i celu. Scena `puzzle-test` domyślnie wyposaża gracza w Chwyt,
-obsługuje „Jeszcze raz” po śmierci oraz komendę `reset` (`RoomScene.reset()`,
-które przez `prepareEncounter` przywraca zagadkę). Pominięcie jest wyłączone
-w węźle z celami misji, w finale misji i w trybach (`modeId`);
-`RunManager.completeRoom(_, 'skipped')` zwraca tam `false`. Pominięty węzeł
-nie trafia do `roomsCleared`. Teksty HUD są walidowane zodem (`src/ui/puzzleText.ts`).
+Sklep i odpoczynek to same ekrany: `RunScene` nie wczytuje dla nich mapy.
+
+Zablokowane tryby (`src/world/lockedModes.ts`, dane `src/data/modes/locked.json`):
+`isModeLocked(mode)` dla menu i `isLockedModeRequest(params)` dla adresu strony.
 
 ### Zarządca stanu runu (F3-05) — `src/world/run.ts`
 
@@ -1823,7 +1804,6 @@ export class RunManager {
   selectNode(id: string): boolean;
   completeRoom(
     roomState?: { hp?: number; energy?: number },
-    puzzleOutcome?: 'solved' | 'skipped',
   ): boolean;
   returnToMap(): boolean;
   completeReward(): boolean;

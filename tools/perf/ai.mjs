@@ -36,7 +36,7 @@ try {
       'data/waves/roomTest.json',
     ].map(load),
   );
-  const room = roomDefinitions.get('arenaPowerPlant');
+  const room = roomDefinitions.get('run6');
   const idle = {
     held: new Set(),
     pressed: new Set(),
@@ -72,7 +72,8 @@ try {
       );
       if (scene.navigation.nextBatch) {
         const { initEnemySim } = await load('world/enemyBatch.ts');
-        if (!(await initEnemySim())) throw new Error('Benchmark wymaga działającego WASM');
+        if (!(await initEnemySim()))
+          throw new Error('Benchmark wymaga działającego WASM');
       }
       commands.execute('god');
       let n = 0;

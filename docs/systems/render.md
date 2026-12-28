@@ -1,5 +1,8 @@
 # Render — styl F1 #05
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Reaktor fuzyjny — kosmetyczny tokamak
 
 Opcjonalne `room.setPieces` obsługuje `fusionReactor` z pozycją podstawy,

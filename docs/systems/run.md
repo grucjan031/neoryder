@@ -16,12 +16,11 @@ Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=roo
 - **Maszyna ekranów (`RunScreen`):** `map | room | reward | shop | rest | summary`:
   - `restore(state)` waliduje stan, ustawia ekran `map`, uznaje wszystkie `visited` za wyczyszczone i emituje `run_started`. `restoreEnded(state, summary)` odtwarza zakończony run od razu na `summary`, bez ponownego `run_ended`.
   - `selectNode(id)` (tylko ekran `map`) dopuszcza węzeł warstwy 1 (gdy `currentNodeId === null`) albo węzeł z `next` bieżącego; w trybie (`modeId`) dopuszczony jest wyłącznie bieżący, jedyny węzeł (można go wybrać ponownie). Zapamiętuje migawkę stanu sprzed wejścia, zeruje licznik zarobku pokoju, dopisuje węzeł do `visited`, przechodzi do `room`, cele misji tego węzła zmieniają `pending` → `active`, emituje `node_selected { nodeId, type }`.
-  - `completeRoom(roomState?, puzzleOutcome?)` (tylko ekran `room`) zwraca `false`, gdy w misji któryś cel węzła nie jest `done`. Zapisuje opcjonalne `{ hp, energy }` z `RoomScene.exportState()` (obcięte do >= 0), zalicza przejście przez węzeł (pominięta zagadka nie liczy się do `roomsCleared`; pominięcie jest odrzucane w węźle z celami misji, w finale i w trybach) i wybiera ekran według poniższych reguł.
+  - `completeRoom(roomState?)` (tylko ekran `room`) zwraca `false`, gdy w misji któryś cel węzła nie jest `done`. Zapisuje opcjonalne `{ hp, energy }` z `RoomScene.exportState()` (obcięte do >= 0), zalicza przejście przez węzeł i wybiera ekran według poniższych reguł.
     - tryb (`modeId`) → `finish('victory')`;
     - misja i węzeł `fixed.final` → `finish('victory')`;
     - `combat` i `elite` przechodzą do `reward`. Elita przyznaje także `eliteBonusCredits`.
     - `shop` przechodzi do `shop`, a `rest` do `rest`.
-    - `puzzle` przechodzi do `reward` po rozwiązaniu i do `map` po pominięciu. Nagroda zagadki korzysta z `rewardWeights.puzzle` i ogólnych reguł wyboru implantu.
     - `boss` przechodzi do `reward` w misji bez finału. Poza misją wywołuje `finish('victory')`.
   - `returnToMap()` (aliasy `completeReward()`, `leaveShop()`, `leaveRest()` sprawdzają właściwy ekran) zamyka `reward | shop | rest` i wraca na `map`.
   - `updateObjectives(objectives, progress)` kopiuje stan celów z pokoju do `RunState` (tylko w misji i aktywnym runie).
@@ -81,7 +80,7 @@ i wagę > 0 w `rewardWeights[typ węzła]`, losowana jest rzadkość (`rng.next(
 odejmowanie kolejnych wag w tej kolejności), następnie `rng.pick` z implantów tej
 rzadkości (w kolejności id), a wylosowany wypada z puli. Gdy żadna rzadkość nie jest
 dostępna, losowanie się kończy (mniej niż trzy oferty). Całkowicie pusta oferta daje
-Kredyty w wysokości `economy.puzzleCredits` zamiast implantu. Strumień:
+Kredyty w wysokości `economy.emptyRewardCredits` zamiast implantu. Strumień:
 `new Rng(seed).fork('reward:<nodeId>')`. Oferta jest losowana raz na węzeł i
 pamiętana w pamięci (po wczytaniu zapisu losowana ponownie z tym samym strumieniem, ale
 już względem aktualnie posiadanych implantów). Zdarzenie `reward_offered` jest emitowane
@@ -103,7 +102,7 @@ pasywnego; zwiększenie maksimum przez implant zachowuje regułę dodania różn
 
 RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 4, Bulwar 4; liczą się zabójstwa gracza, sojuszników drużyny i drona sojuszniczego)
 oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30). `RunEconomy.maxHealth()` uwzględnia talenty, sprzęt EQ2 i implanty (spójnie z `RunManager.newRun`).
-Pusta pula implantów daje `puzzleCredits` = 60. Wszystkie wartości są w sekcji `economy`
+Pusta pula implantów daje `emptyRewardCredits` = 60. Wszystkie wartości są w sekcji `economy`
 sektora. Tymczasowe ekrany pokazują rzeczywiste oferty i ceny, obsługują
 mysz, 1/2/3, Enter oraz Tab dla dalszych opcji. Docelowy styl pozostaje dla F3-14.
 

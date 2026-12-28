@@ -68,7 +68,6 @@ import {
   squadOf,
 } from '../allies/roster';
 import type { SquadMemberState } from '../allies/roster';
-import { puzzleText } from '../ui/puzzleText';
 import { RunInventoryMenu, buildRunInventoryView } from '../ui/runInventory';
 
 const CUSTOM_LOADOUT_ID = 'custom';
@@ -127,7 +126,6 @@ export interface RunSceneOptions {
 export type RunLogEntry =
   | { event: 'node_selected'; nodeId: string; type: MapNode['type'] }
   | { event: 'room_cleared'; nodeId: string }
-  | { event: 'puzzle_skipped'; nodeId: string }
   | { event: 'reward_offered'; nodeId: string; options: readonly string[] }
   | { event: 'implant_acquired'; id: string }
   | { event: 'run_ended'; outcome: 'victory' | 'death' };
@@ -179,9 +177,8 @@ export class RunScene implements Scene {
   private pendingSaves = 0;
   private rewardSaveTimer: ReturnType<typeof setTimeout> | null = null;
   private immediateRewardSave = false;
-  private pending: 'clear' | 'skipPuzzle' | 'end' | null = null;
+  private pending: 'clear' | 'end' | null = null;
   private rewardDelayRemainingS: number | null = null;
-  private delayedTransition: 'clear' | 'skipPuzzle' = 'clear';
   /** Cisza po zwycięstwie: pokój bossa zostaje na ekranie, zanim pojawi się podsumowanie. */
   private victoryHoldRemainingS: number | null = null;
   private disposed = false;
@@ -296,25 +293,9 @@ export class RunScene implements Scene {
         if (this.rewardDelayRemainingS !== null || this.pending) return;
         this.log.push({ event: 'room_cleared', nodeId });
         const type = this.manager.currentNode?.type;
-        this.delayedTransition = 'clear';
         if (type === 'combat' || type === 'elite')
           this.rewardDelayRemainingS = this.ctx.tuning.run.rewardDelayS;
-        else if (type === 'puzzle')
-          this.rewardDelayRemainingS = this.ctx.tuning.puzzle.resultHoldS;
         else this.schedule('clear');
-      }),
-      ctx.bus.on('puzzle_skipped', ({ nodeId }) => {
-        if (
-          nodeId !== this.manager.state.currentNodeId ||
-          this.manager.currentNode?.type !== 'puzzle' ||
-          this.manager.screen !== 'room' ||
-          this.pending ||
-          this.rewardDelayRemainingS !== null
-        )
-          return;
-        this.log.push({ event: 'puzzle_skipped', nodeId });
-        this.delayedTransition = 'skipPuzzle';
-        this.rewardDelayRemainingS = this.ctx.tuning.puzzle.resultHoldS;
       }),
       ctx.bus.on('reward_offered', ({ nodeId, options }) =>
         this.log.push({
@@ -848,7 +829,7 @@ export class RunScene implements Scene {
         })(),
         healPrice: this.sector.economy?.shopHealPrice,
         healAmount: this.economy.healAmount(),
-        fallbackCredits: this.sector.economy?.puzzleCredits,
+        fallbackCredits: this.sector.economy?.emptyRewardCredits,
       },
       {
         selectNode: replayChoice(this.ctx.replayChoices, 'selectNode', (id) => {
@@ -1116,17 +1097,11 @@ export class RunScene implements Scene {
         })
       : [...this.rooms.values()].filter((room) => room.type === node.type);
     // Zapas dla sektorów bez puli danego typu: układ zwykłej walki.
-    const eligible = candidates.filter(
-      (room) =>
-        !room.arena?.exclusive && (mission || !room.id.endsWith('Mission')),
-    );
+    const eligible = candidates.filter((room) => !room.arena?.exclusive);
     const available = eligible.length
       ? eligible
       : [...this.rooms.values()].filter(
-          (room) =>
-            room.type === 'combat' &&
-            !room.arena?.exclusive &&
-            !room.id.endsWith('Mission'),
+          (room) => room.type === 'combat' && !room.arena?.exclusive,
         );
     return available.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
@@ -1155,17 +1130,17 @@ export class RunScene implements Scene {
 
   private async openRoom(): Promise<void> {
     const node = this.manager.currentNode!;
+    // Sklep i odpoczynek to same ekrany: żadna mapa się nie wczytuje.
+    if (node.type === 'shop' || node.type === 'rest') {
+      this.manager.completeRoom();
+      this.show();
+      return;
+    }
     const state = this.manager.serialize();
     const rng = new Rng(state.seed);
     const layout = this.chooseRoom(node, state.seed);
     this.noteRoom(node, layout.id);
-    const combat =
-      node.type === 'combat' || node.type === 'elite' || node.type === 'boss';
-    const puzzle = node.type === 'puzzle';
-    if (puzzle && !layout.puzzle)
-      throw new Error(`Brak układu zagadki dla węzła ${node.id}.`);
-    // Sklep, odpoczynek i zagadka nie mają fal.
-    // pokój bossa (layout.bossEnemy) też nie: walkę prowadzi boss, nie WaveDirector.
+    // Pokój bossa (layout.bossEnemy) nie ma fal: walkę prowadzi boss, nie WaveDirector.
     const bossRoom = node.type === 'boss' && layout.bossEnemy !== undefined;
     const mission = missionDefinitions.get(state.missionId ?? '');
     const missionSector = structuredClone(this.sector);
@@ -1182,11 +1157,7 @@ export class RunScene implements Scene {
       }
     }
     const plannedWaves: WavesDefinition =
-      state.modeId ||
-      node.type === 'shop' ||
-      node.type === 'rest' ||
-      bossRoom ||
-      puzzle
+      state.modeId || bossRoom
         ? {
             id: `room:${node.id}`,
             firstBreakS: 0,
@@ -1268,11 +1239,7 @@ export class RunScene implements Scene {
       this.schedule('end');
       return;
     }
-    if (combat || puzzle) this.screens.hide();
-    else {
-      room.clear();
-      this.flushTransitions();
-    }
+    this.screens.hide();
   }
 
   private schedule(transition: NonNullable<RunScene['pending']>): void {
@@ -1292,18 +1259,8 @@ export class RunScene implements Scene {
       return;
     }
     this.syncMission();
-    if (
-      !this.room ||
-      !this.manager.completeRoom(
-        this.room.exportState(),
-        transition === 'skipPuzzle' ? 'skipped' : 'solved',
-      )
-    )
+    if (!this.room || !this.manager.completeRoom(this.room.exportState()))
       return;
-    if (this.manager.screen === 'shop' || this.manager.screen === 'rest') {
-      this.show();
-      return;
-    }
     if (this.victoryHoldRemainingS !== null) return;
     this.disposeRoom();
     if (this.manager.screen === 'reward') {
@@ -1365,7 +1322,7 @@ export class RunScene implements Scene {
       this.rewardDelayRemainingS = Math.max(0, this.rewardDelayRemainingS - dt);
       if (this.rewardDelayRemainingS === 0) {
         this.rewardDelayRemainingS = null;
-        this.schedule(this.delayedTransition);
+        this.schedule('clear');
       }
     }
     if (
@@ -1560,13 +1517,6 @@ export class RunScene implements Scene {
       this.room!.clear();
       return 'Pokój wyczyszczony.';
     });
-    register('puzzle status', puzzleText.debugStatus, () =>
-      this.roomReady &&
-      this.manager.screen === 'room' &&
-      this.manager.currentNode?.type === 'puzzle'
-        ? this.roomCommands!.execute('puzzle status')
-        : puzzleText.debugUnavailable,
-    );
     register('run state', 'run state — stan runu', () =>
       JSON.stringify(this.manager.serialize()),
     );

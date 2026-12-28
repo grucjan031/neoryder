@@ -102,7 +102,7 @@ describe('run economy', () => {
     const { run, economy } = setup('combat', new Map());
     expect(economy.offerReward()).toEqual([]);
     expect(economy.chooseReward()).toBe(true);
-    expect(run.state.credits).toBe(kuroganeSector.economy!.puzzleCredits);
+    expect(run.state.credits).toBe(kuroganeSector.economy!.emptyRewardCredits);
     expect(economy.chooseReward()).toBe(false);
   });
   it('shop prices, purchases, stock, healing cap and event are enforced', () => {
@@ -169,21 +169,6 @@ describe('run economy', () => {
     expect(elite.run.creditKill(3)).toBe(
       3 * kuroganeSector.economy!.creditsPerThreat,
     );
-  });
-
-  it('oferuje implant za zagadkę, a przy pustej puli przyznaje kredyty', () => {
-    const { run, economy } = setup('puzzle');
-    const [implant] = economy.offerReward();
-    expect(implant).toBeDefined();
-    expect(economy.chooseReward(implant)).toBe(true);
-    expect(run.state.implants).toEqual([implant]);
-    expect(run.state.credits).toBe(0);
-
-    const empty = setup('puzzle', new Map());
-    expect(empty.economy.offerReward()).toEqual([]);
-    expect(empty.economy.chooseReward()).toBe(true);
-    expect(empty.economy.chooseReward()).toBe(false);
-    expect(empty.run.state.credits).toBe(kuroganeSector.economy!.puzzleCredits);
   });
 });
 

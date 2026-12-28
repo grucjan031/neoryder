@@ -12,7 +12,7 @@
     {
       "layer": 7,
       "type": "combat",
-      "roomId": "combatWarehouse",
+      "roomId": "combatYard",
       "objectives": [
         "barricade",
         "laser",

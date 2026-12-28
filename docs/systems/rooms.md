@@ -87,7 +87,7 @@ osiągalności, spawnu ani przebiegu fal. Scena kontroli: `?scene=neon-test`.
 
 Pola układu `playerSpawn`, `blocks`, `director` odpowiadają arenie. Pokój
 dodaje `id`, `name`, `type`, `spawnPoints`, `doors` oraz opcjonalne `maxAlive`,
-`minSpawnDistance`, `threatMultiplier`, `props`, `puzzle` oraz `bossEnemy` (tylko
+`minSpawnDistance`, `threatMultiplier`, `props` oraz `bossEnemy` (tylko
 typ boss: id wroga-bossa, włącza tryb bossa w `RoomScene`). Zdrowie dostarcza
 stan runu. Dla combat/elite wymagane są co najmniej cztery punkty spawnu.
 Każdy pokój ma dokładnie jedne drzwi entry i exit; boss ma tylko entry.
@@ -107,46 +107,6 @@ zagrożenia (rogi pola, końce lasera, ±0,4 m dla beczki) muszą leżeć na pod
 Punkty gracza i spawnów nie mogą leżeć w polu elektrycznym ani w odległości
 ≤ 1 m od odcinka lasera (dla pola: połowa rozmiaru + 1 m); beczek to nie dotyczy.
 Zachowanie zagrożeń: [hazards.md](hazards.md).
-
-## Zagadka z Chwytem (F3-19)
-
-Każdy pokój typu `puzzle` definiuje jeden ruchomy obiekt z pozycją środka,
-rozmiarem i masą. `puzzlePlate` zalicza ustawienie skrzyni przy podłodze
-w obrębie pierścienia płyty. `puzzleLaser` zalicza przecięcie odcinka
-wiązki przez collider osłony. Id bramki wskazuje hazard w tym samym pokoju.
-Obiekt jest celem Chwytu. Można go również popchnąć kapsułą gracza podczas
-chodzenia, także bez mocy w ekwipunku. Oba cele trzeba utrzymać przez
-`tuning.puzzle.confirmS`. Tolerancja wysokości płyty (`plateClearanceM`),
-masa pchania (`pushMassKg`) i tłumienie obiektu (`objectDamping`) są w lil-gui
-w sekcji `puzzle` i działają na żywo (odczyt co krok symulacji). Czas pokazania
-wyniku w runie to `resultHoldS`. Kolory obiektu i płyty pochodzą z materiałów
-motywu (`neon_amber` / `neon_green`), bez czerwieni. Walidacja danych odrzuca
-obiekt nachodzący na blok układu lub zbyt blisko punktu startu.
-
-W śluzie wagowej Kurogane jasna skrzynia stoi na polu podajnika. Strzałki
-prowadzą pod bramownicę i dalej do północnych drzwi. Pasy boczne i narożniki
-wyznaczają tor o szerokości 4,4 m i długości 9,2 m. Opcjonalne `puzzle.workArea`
-sprawdza położenie środka ładunku. Kiedy swobodna skrzynia opuści tor, trafi
-na dach lub wypadnie pod posadzkę, wraca na pole podajnika. Podczas przenoszenia
-gracz zachowuje Chwyt. Powrót czeka na puszczenie skrzyni i zwolnienie pola.
-Kolejna próba zachowuje stan gracza i zamknięcie bramy.
-
-W kanale kalibracji Kurogane dwie szyny prowadzą osłonę do poprzecznego pasa
-między głowicami lasera. Przewód od zachodniego filara dochodzi do rygla śluzy.
-Przejście w przerwie cyklu ani przeskoczenie promienia nie otwiera drzwi.
-Osłona działa na całym odcinku wiązki. Poza nim swobodna osłona wraca
-z bocznego stanowiska lub znad okapu według tych samych zasad `workArea`
-co skrzynia w śluzie wagowej.
-
-Sprawdzenie w 30 sekund:
-
-1. Otwórz `?scene=puzzle-test&debug=1`. Przytrzymaj F na skrzyni, patrz lekko
-   w dół i dojdź tak, by skrzynia przez chwilę pozostała nad pierścieniem.
-2. Otwórz `?scene=puzzle-test&room=puzzleLaser&loadout=classic&debug=1`.
-   Podejdź do osłony od strony wejścia i popchnij ją w poprzek wiązki.
-   Sprawdź, czy obiekt reaguje płynnie, a laser gaśnie w chwili przecięcia.
-3. W świeżym pokoju naciśnij M (akcja `map`), by pominąć zagadkę.
-   Komenda `puzzle status` pokazuje pozycję obiektu, aktywację celu i wynik.
 
 Schemat `arena` (opcjonalny): `points` 3–5 punktów z kolejnymi
 id od `A`, `radiusM > 0`; `batchCellM`, `navigationCellM`, `navigationClearanceM`
@@ -184,18 +144,16 @@ Pule `roomPools` w `src/data/sectors/kurogane.json`:
 | Typ    | Pokoje                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | combat | `run1` (magazyn), `run2` (galeria Atrium Nova), `run3` (laboratorium), `run4` (biurowiec), `run5` (przychodnia), `run6` (nocny targ), `run7` (leśna rezydencja pułkownika Kurogane), `run8` (elektrownia fuzyjna Helios-IV z neutralnymi naukowcami), `run9` (stacja maglevu), `run10` (hala „Skład 7”), `run11` (Akademia Kurogane), `run12` (stacja Wektorium z ekipą TV), `run13` (oceanarium Nereida), `run14` (blok penitencjarny Panoptykon), `run15` (klub PULS), `run16` (stacja metra Rondo Zenit), `run17` (krypta danych Kurogane Arms), `run18` (koszary Kurogane Arms), `run19` (biosfera Eden-7). Losowanie wyklucza powtórki w runie. |
-| elite  | `run1`–`run19` (węzeł elitarny losuje mocniejsze fale na tych samych mapach)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| shop   | `noodleShop`, `shopRoom` (bez spawnów, bez fal)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| rest   | `restRoom`, `rooftopRest` (bez spawnów, bez fal)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| puzzle | `puzzlePlate`, `puzzleLaser` (bez spawnów i fal)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| boss   | `bossRoom` (tylko drzwi entry, 6 spawnów, `bossEnemy: securityChief`, bez fal — F3-17)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| elite  | mapy zwykłej walki bez `run12`, `run13`, `run15` i `run21`; elita nie ma własnych map, losuje mocniejsze fale na tych samych                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| boss   | `boss1`–`boss6` (tylko drzwi entry, `bossEnemy`, bez fal)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
-Dawne pokoje walki (`combat*`, `alley*`, `elite*`, `plazaHolo`) są tymczasowo poza pulami;
-wrócą po przebudowie według wzorca `run1` ([../maps/run1.md](../maps/run1.md)). Pokoje `combatSubstation`,
-`combatLaserYard`, `combatFloodedTunnel` i `eliteChemPlant` mają `hazards`
-([hazards.md](hazards.md)). `alleyUnderpassMission` (combat, 8 spawnów,
-`electric_field`) nie jest w żadnej puli sektora: id kończące się na `Mission`
-wchodzi do losowania tylko w misji (jej `roomPools`) albo jako pokój stały.
+Sklep (`shop`) i odpoczynek (`rest`) nie mają map: to same ekrany, `RunScene` niczego dla nich nie wczytuje.
+
+28.12.2026 usunięto wszystkie dawne pokoje runu (`alley*`, `combat*`, `elite*`, `plazaHolo`, `bossRoom`),
+pokoje sklepu i odpoczynku, pokoje zagadek oraz mapy trybów (`arena*`, `combatRing`, `combatCorridor`).
+Poza `run1`–`run33` i `boss1`–`boss6` zostają tylko dwa poligony: `combatYard` (domyślny pokój `room-test`,
+sojusznicy, drony) i `mechanismYard` (mechanizmy). `combatYard` wpisują też stare `fixedNodes.roomId`
+w danych misji: schemat ich wymaga, ale misje grają się na własnych poziomach (`level`).
 
 ### Losowanie pokoju dla węzła (`RunScene.chooseRoom`)
 
@@ -205,9 +163,9 @@ Kolejność reguł (determinizm: wynik zależy tylko od seeda runu i id węzła)
 2. Pula: `roomPools` misji z `type` zgodnym z węzłem i `fromLayer ≤ warstwa ≤
 toLayer` (pierwszy pasujący wpis), inaczej `roomPools[typ]` sektora, inaczej
    wszystkie pokoje tego typu z `roomDefinitions`. Id spoza `roomDefinitions` w puli to błąd.
-3. Filtr: odpada `arena.exclusive` oraz (poza misją) id kończące się na `Mission`.
+3. Filtr: odpada `arena.exclusive`.
    Jeśli nic nie zostaje, kandydaci to wszystkie pokoje `combat` po tym samym
-   filtrze. Węzeł `puzzle` wymaga układu z definicją zagadki.
+   filtrze.
 4. Kandydaci sortowani po `id` (`localeCompare`), potem
    `new Rng(seed runu).fork('room-layout:<nodeId>').pick(kandydaci)` — jedno
    losowanie z osobnego strumienia, więc nie przesuwa innych strumieni.
@@ -228,31 +186,11 @@ toLayer` (pierwszy pasujący wpis), inaczej `roomPools[typ]` sektora, inaczej
    (ma dać każdemu te same mapy). Kryjówka i „Nowy run” oznaczają seed z losu parametrem
    `randomSeed=1`. Mapa zagrana z wpisanego seeda też trafia do kolejki.
 
-## Mapy Neon Noir
-
-Pokoje w motywie `neonStreet` (uliczki miasta nocą) dopisane do pul sektora Kurogane Arms.
-Podłoga to bloki z górą na y = 0, budynki to wysokie bloki `facade` za krawędzią podłogi,
-oprawa (napisy, hologramy, światła, naklejki, efekty, dekoracje) w polach z `dressingSchema.ts`.
-
-| id               | Typ   | Wymiary (użyteczne) | Idea                                                                                                                                                       |
-| ---------------- | ----- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `alleyUnderpass` | elite | 68 × 120 m          | zalana stacja metra: plac z wieżą zegarową, perony i tory w wodzie (−1,4 m), wagon, kładka, hala północna z antresolą (4,5 m); kałuże pod napięciem; rain  |
-| `eliteChemPlant` | elite | 80 × 110 m          | zakład chemiczny: zbiorniki, estakady rurociągów, kładki serwisowe (3,6 i 7,2 m), toksyczne kałuże i beczki (hazardy); landmark: płuczka smogu 24 m; smog  |
-| `eliteCourtyard` | elite | 84 × 104 m          | dziedziniec korporacji: kolumnada, holograficzna fontanna, ogrody z żywopłotów, tarasy biurowe (3,6 i 7,2 m); landmark: wieża z ekranem 40 m; clearNight   |
-| `eliteFoundry`   | elite | 90 × 100 m          | odlewnia: piece z żarem, hałda żużla, kominy, kładki (4,2 i 8,4 m), bramki laserowe i beczki; landmark: kadź z ciepłą poświatą; ashfall                    |
-| `eliteHall`      | elite | 84 × 112 m          | hala dworca zimą: hala kas pod dźwigarami, antresola (4,8 m), perony i tory w rowach (−1,2 m) z wagonami maglev; landmark: wieża zegarowa; snow            |
-| `plazaHolo`      | elite | 84 × 100 m          | plac reklam: projektory holo, trybuny amfiteatru (2,4 i 4,8 m) z rampami, pawilony, ściana ekranów; landmark: ściana ekranów 24 m; clearNight              |
-| `noodleShop`     | shop  | 10 × 14 m           | spokojna uliczka z budką `city_stall` (terminal sklepu), ciepłe światła i lampiony, napisy ramen/noodles/bar_mleczny, hologram makaronu; bez spawnów i fal |
-| `rooftopRest`    | rest  | 14 × 14 m           | dach z murkami 0,8 m i szklanymi osłonami, antena, generator, widok na panoramę miasta i hologramy na sąsiednich budynkach; bez spawnów i fal              |
-
-Scena kontroli: `?scene=room-test&room=<id>` (pokoje shop/rest nie mają spawnów, więc
-`room-test` wymaga do nich tymczasowej kopii z jednym spawnem).
-
 ## Dane i sprawdzenie
 
-`combatYard` i `combatPillars` (pierwsze pokoje F3; `combatYard` jest dziś areną runu, a testy loadera używają jego dawnej wersji z `tests/unit/fixtures/legacyYard.json`) miały podłogi 24 × 24 m, pięć punktów spawnu,
+Testy loadera używają małego układu `tests/unit/fixtures/legacyYard.json` (dawny `combatYard`): podłoga 24 × 24 m, pięć punktów spawnu,
 wejście od południa i wyjście na północ. Dziedziniec ma asymetryczne osłony
-i dwa filary, hala cztery filary i osłony przy bocznych trasach.
+i dwa filary.
 Liczby limitów i odległości spawnu oraz geometria są w JSON.
 
 `tests/unit/rooms.test.ts` sprawdza dane, glob, granice, kolizje, cienkie ściany,

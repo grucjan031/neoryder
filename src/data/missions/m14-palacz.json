@@ -23,7 +23,7 @@
     {
       "layer": 7,
       "type": "combat",
-      "roomId": "combatCorridor",
+      "roomId": "combatYard",
       "objectives": [
         "przekaznik-a",
         "czujnik",
