@@ -54,6 +54,10 @@ function closeMatrix(actual: Matrix4, expected: Matrix4): void {
     expect(Math.abs(value - expected.elements[i]!)).toBeLessThan(1e-5),
   );
 }
+/** Przejścia między pozami wygasają w ułamku sekundy: tyle klatek, by poza się ustała. */
+function settle(blade: FppBlade, view: BladeView): void {
+  for (let i = 0; i < 30; i++) blade.place(identity, view);
+}
 function worldVisible(node: Object3D): boolean {
   for (let current: Object3D | null = node; current; current = current.parent)
     if (!current.visible) return false;
@@ -236,7 +240,7 @@ describe('FPP items and offhand', () => {
     expect(blade.mainHand.root.matrix.equals(light)).toBe(false);
     expect(blade.mainHand.root.matrix.equals(rightIdle)).toBe(false);
     closeMatrix(blade.offHand.root.matrix, leftIdle);
-    blade.place(identity, {
+    settle(blade, {
       ...idle,
       execution: { phase: 'recovery', phaseT: 1 },
     });
@@ -247,7 +251,7 @@ describe('FPP items and offhand', () => {
     const blade = keep(new FppBlade());
     blade.place(identity, idle);
     const rest = blade.mainHand.root.matrix.clone();
-    blade.place(identity, {
+    settle(blade, {
       ...idle,
       state: 'throwing',
       flight: {
@@ -506,6 +510,7 @@ it('keeps the primitive hierarchy when a model file cannot load', async () => {
 
 describe('player_arm GLB contract', () => {
   const bones = [
+    'upperarm',
     'forearm',
     'wrist',
     'palm',
@@ -520,7 +525,7 @@ describe('player_arm GLB contract', () => {
   };
 
   it.each(['R', 'L'] as const)(
-    '%s: 18 bones, sockets, one skinned glove, budget and FPP material names',
+    '%s: 19 bones, sockets, one skinned glove, budget and FPP material names',
     async (side) => {
       const bytes = readFileSync(`public/assets/models/player_arm_${side}.glb`);
       const { scene } = await new GLTFLoader().parseAsync(
@@ -559,4 +564,69 @@ describe('player_arm GLB contract', () => {
       expect(triangles).toBeLessThanOrEqual(12000);
     },
   );
+});
+
+describe('ręka jako część ciała', () => {
+  const views: [string, BladeView][] = [
+    ['spoczynek', idle],
+    ['garda', { ...idle, state: 'blocking' }],
+    ['ładowanie', { ...idle, state: 'charging', charge: 1 }],
+    ...([1, 2, 3] as const).flatMap((stage) =>
+      [0, 0.3, 0.6, 1].map((phaseT): [string, BladeView] => [
+        `cięcie ${stage}, ${phaseT}`,
+        { ...idle, state: 'light', stage, phase: 'active', phaseT },
+      ]),
+    ),
+    ...[0, 0.5, 1].map((phaseT): [string, BladeView] => [
+      `ciężki, ${phaseT}`,
+      { ...idle, state: 'heavy', phase: 'active', phaseT },
+    ]),
+    [
+      'kontra',
+      {
+        ...idle,
+        state: 'light',
+        stage: 1,
+        phase: 'active',
+        phaseT: 1,
+        riposte: true,
+      },
+    ],
+  ];
+
+  it.each(views)(
+    '%s: rękaw kończy się za kamerą, a nadgarstek nie jest złamany',
+    async (_, view) => {
+      vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(
+        async (url) => {
+          const bytes = readFileSync(`public${url}`);
+          return new GLTFLoader().parseAsync(new Uint8Array(bytes).buffer, '');
+        },
+      );
+      const blade = keep(new FppBlade());
+      await blade.load();
+      settle(blade, view);
+      blade.root.updateMatrixWorld(true);
+      const upper = blade.mainHand.root.getObjectByName('upperarm')!;
+      // Koniec rękawa: 0,33 m za łokciem wzdłuż kości.
+      const end = upper.localToWorld(new Vector3(0, 0.33, 0));
+      expect(end.z).toBeGreaterThan(-0.03);
+      const wrist = blade.mainHand.root.getObjectByName('wrist')!;
+      expect(
+        2 * Math.acos(Math.min(1, Math.abs(wrist.quaternion.w))),
+      ).toBeLessThan(tuning.hands.arm.wristMaxRad + 0.01);
+    },
+  );
+
+  it('zmiana ruchu nie przeskakuje: pierwsza klatka zostaje blisko poprzedniej', () => {
+    const blade = keep(new FppBlade());
+    settle(blade, idle);
+    const at = () =>
+      new Vector3().setFromMatrixPosition(blade.root.children[0]!.matrix);
+    const before = at();
+    blade.place(identity, { ...idle, state: 'blocking' });
+    expect(at().distanceTo(before)).toBeLessThan(0.02);
+    settle(blade, { ...idle, state: 'blocking' });
+    expect(at().distanceTo(before)).toBeGreaterThan(0.08);
+  });
 });

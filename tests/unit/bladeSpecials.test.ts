@@ -433,7 +433,9 @@ describe('rdzenie ostrza', () => {
       expect(dir.x).toBeCloseTo(available ? 1 / Math.sqrt(10) : 0);
       expect(dir.z).toBeCloseTo(available ? -3 / Math.sqrt(10) : -1);
       expect(opts?.damageMult).toBe(
-        c.t.melee.parryDamageMult * (available ? 2 : 1),
+        c.t.melee.parryDamageMult *
+          c.t.melee.perfectParryDamageMult *
+          (available ? 2 : 1),
       );
     },
   );

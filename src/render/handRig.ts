@@ -6,6 +6,7 @@ import {
   Mesh,
   Quaternion,
   SphereGeometry,
+  Vector3,
 } from 'three';
 import type { Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -14,6 +15,7 @@ import { applyStyle, getMaterial } from './materials';
 import { fppMaterial, surfaceFor } from './fppMaterials';
 import { bladeGrip, handNodes, handPoses } from './handPoses';
 import type { HandPose, HandSocket } from './handPoses';
+import { tuning } from '../core/tuning';
 
 // Przybliżona geometria zastępcza; przeguby i gniazda w tych samych miejscach co w GLB (metry,
 // układ roota dłoni; build_player_arm w tools/blender/build_assets.py).
@@ -175,6 +177,10 @@ function fallbackHand(side: 'R' | 'L'): Group {
   return root;
 }
 
+/** Oś przedramienia w układzie dłoni (jak w generatorze: łokieć w +Z). */
+const FOREARM = new Vector3(0, 0, 1);
+const IDENTITY = new Quaternion();
+
 /** Sztywne przeguby; orientacje póz zawsze względem zapamiętanego spoczynku. */
 export class HandRig {
   readonly root = new Group();
@@ -195,6 +201,26 @@ export class HandRig {
   private readonly a = new Quaternion();
   private readonly b = new Quaternion();
   private readonly e = new Euler(0, 0, 0, 'XYZ');
+  /** Obrót przedramienia w spoczynku względem korzenia dłoni i kość ramienia (tylko model GLB). */
+  private readonly forearmRest = new Quaternion();
+  private upper: {
+    node: Object3D;
+    rest: Quaternion;
+    parent: Quaternion;
+  } | null = null;
+  private readonly ik = {
+    camera: new Matrix4(),
+    hand: new Quaternion(),
+    bend: new Quaternion(),
+    wrist: new Vector3(),
+    shoulder: new Vector3(),
+    elbow: new Vector3(),
+    axis: new Vector3(),
+    pole: new Vector3(),
+    scale: new Vector3(),
+    q: new Quaternion(),
+    m: new Matrix4(),
+  };
 
   constructor(readonly side: 'R' | 'L') {
     this.root.name = `hand_${side}`;
@@ -243,6 +269,15 @@ export class HandRig {
       const node = model.getObjectByName(name)!;
       this.joints.set(name, { node, rest: node.quaternion.clone() });
     }
+    this.rotationIn(model.getObjectByName('forearm')!, this.forearmRest);
+    const upper = model.getObjectByName('upperarm');
+    this.upper = upper
+      ? {
+          node: upper,
+          rest: upper.quaternion.clone(),
+          parent: this.rotationIn(upper.parent!, new Quaternion()),
+        }
+      : null;
     model.getObjectByName('resonance_core')!.traverse((node) => {
       if (node instanceof Mesh) node.material = this.glowMaterial;
     });
@@ -281,11 +316,82 @@ export class HandRig {
     return matrix;
   }
 
-  placeAt(itemMatrix: Matrix4, socket: HandSocket): void {
+  /** Obrót węzła względem korzenia dłoni (w pozie, w której jest teraz). */
+  private rotationIn(node: Object3D, target: Quaternion): Quaternion {
+    target.identity();
+    for (
+      let current: Object3D | null = node;
+      current && current !== this.root;
+      current = current.parent
+    )
+      target.premultiply(current.quaternion);
+    return target;
+  }
+
+  /** `camera` włącza zgięcie nadgarstka i łokcia: przedramię schodzi do barku, nie wisi w kadrze. */
+  placeAt(itemMatrix: Matrix4, socket: HandSocket, camera?: Matrix4): void {
+    this.straighten();
     this.root.matrix
       .copy(itemMatrix)
       .multiply(this.socketMatrix(socket).invert());
+    if (camera) this.reach(camera);
     this.root.matrixWorldNeedsUpdate = true;
+  }
+
+  /** Cofa zgięcie z poprzedniej klatki: nadgarstek wraca do kąta z pozy. */
+  straighten(): void {
+    this.setPose(this.from, this.to, this.mix);
+    if (this.upper) this.upper.node.quaternion.copy(this.upper.rest);
+  }
+
+  /**
+   * Dłoń zostaje tam, gdzie stoi, a przedramię i ramię układają się do barku poza kadrem.
+   * Wołać po ustawieniu `root.matrix` z wyprostowanym nadgarstkiem (`straighten`).
+   */
+  reach(camera: Matrix4): void {
+    if (!this.upper) return;
+    const t = tuning.hands.arm;
+    const { hand, bend, wrist, shoulder, elbow, axis, pole, scale, q, m } =
+      this.ik;
+    const sign = this.side === 'R' ? 1 : -1;
+    m.copy(this.ik.camera.copy(camera).invert()).multiply(this.root.matrix);
+    m.decompose(wrist, hand, scale);
+    shoulder.set(t.shoulder[0] * sign, t.shoulder[1], t.shoulder[2]);
+    // Dwie kości: łokieć na łuku między nadgarstkiem a barkiem, odchylony w dół i na zewnątrz.
+    axis.copy(shoulder).sub(wrist);
+    const distance = Math.max(axis.length(), 1e-4);
+    axis.divideScalar(distance);
+    const reach = Math.min(distance, t.forearmM + t.upperarmM - 1e-3);
+    const along =
+      (t.forearmM ** 2 - t.upperarmM ** 2 + reach ** 2) / (2 * reach);
+    const out = Math.sqrt(Math.max(0, t.forearmM ** 2 - along ** 2));
+    pole.set(t.elbowPole[0] * sign, t.elbowPole[1], t.elbowPole[2]);
+    pole.addScaledVector(axis, -pole.dot(axis)).normalize();
+    elbow.copy(wrist).addScaledVector(axis, along).addScaledVector(pole, out);
+    // Kierunek przedramienia w układzie dłoni; nadgarstek ma granicę zgięcia.
+    axis.copy(elbow).sub(wrist).normalize();
+    axis.applyQuaternion(q.copy(hand).invert());
+    bend.setFromUnitVectors(FOREARM, axis);
+    const angle = 2 * Math.acos(Math.min(1, Math.abs(bend.w)));
+    if (angle > t.wristMaxRad) bend.slerp(IDENTITY, 1 - t.wristMaxRad / angle);
+    const joint = this.joints.get('wrist')!;
+    // Korzeń obraca się z przedramieniem, a nadgarstek odkręca dłoń na miejsce.
+    this.root.matrix.multiply(m.makeRotationFromQuaternion(bend));
+    q.copy(this.forearmRest).invert().multiply(bend.invert());
+    joint.node.quaternion.premultiply(q.multiply(this.forearmRest));
+    bend.invert();
+    axis.copy(FOREARM).applyQuaternion(bend).applyQuaternion(hand);
+    elbow.copy(wrist).addScaledVector(axis, t.forearmM);
+    axis.copy(shoulder).sub(elbow);
+    // Przy wyciągniętej ręce rękaw sięga dalej, żeby jego koniec został za kamerą.
+    this.upper.node.scale.y = Math.max(1, axis.length() / t.upperarmM);
+    axis.normalize();
+    axis.applyQuaternion(q.copy(hand).multiply(bend).invert());
+    bend.setFromUnitVectors(FOREARM, axis);
+    q.copy(this.upper.parent).invert().multiply(bend);
+    this.upper.node.quaternion
+      .copy(this.upper.rest)
+      .premultiply(q.multiply(this.upper.parent));
   }
 
   setGlow(amount: number, gain = 1): void {

@@ -97,6 +97,7 @@ export class FppOffhand {
     if (t < g.windEnd) this.rig.setPose(basePose, g.wind.pose, amount);
     else if (t < g.holdUntil) this.rig.setPose(g.wind.pose, g.out.pose, k);
     else this.rig.setPose(basePose, g.out.pose, amount);
+    this.rig.straighten();
     if (shown === 'gun' && support) {
       this.base
         .copy(support)
@@ -122,6 +123,7 @@ export class FppOffhand {
     this.position.lerp(this.castPosition, amount);
     this.quaternion.slerp(this.castQuaternion, amount);
     this.root.matrix.compose(this.position, this.quaternion, this.scale);
+    this.rig.reach(camera);
     this.root.matrixWorldNeedsUpdate = true;
     // Rdzeń w dłoni rozpala się przy wyrzucie, w zamachu tylko tli.
     this.rig.setGlow(amount * (0.35 + 0.65 * k), h.castGlow);

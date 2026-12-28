@@ -41,13 +41,13 @@ export class HitSparks {
       else if (event.target === opts.playerId && event.source !== opts.playerId)
         this.burstAtPlayer(event.point, event.dir);
     });
-    this.offParry = bus.on('melee_parried', ({ defender, point }) => {
+    this.offParry = bus.on('melee_parried', ({ defender, point, perfect }) => {
       if (defender === opts.playerId)
         this.burst(
           point,
           null,
           HIT_SPARK_CYAN,
-          opts.tuning.vfx.parrySparkCount,
+          opts.tuning.vfx.parrySparkCount * (perfect ? 2 : 1),
         );
     });
     this.offWall = bus.on('enemy_wall_slam', ({ point, normal }) =>

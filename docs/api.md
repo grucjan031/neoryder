@@ -532,7 +532,7 @@ export interface GameEvents {
   entity_despawned: { id: EntityId };
   damage_dealt: { source: EntityId | null; target: EntityId; amount: number; tags: readonly string[] };   // F1: rozszerzone o point/dir/killed — patrz „Kontrakty F1”
   enemy_killed: { id: EntityId; killer: EntityId | null; tags: readonly string[]; dir?: Vec3 }; // kierunek ciosu kończącego dla upadku
-  parry_success: { defender: EntityId; projectile: EntityId | null; attacker: EntityId | null }; // defender = kto parował (odbiorcy filtrują po nim); projectile: null = sparowany cios wręcz
+  parry_success: { defender: EntityId; projectile: EntityId | null; attacker: EntityId | null; perfect?: boolean }; // perfect = blok wciśnięty tuż przed trafieniem; defender = kto parował (odbiorcy filtrują po nim); projectile: null = sparowany cios wręcz
   power_used: { power: string; user: EntityId };
   hitstop: { ms: number };
 }
@@ -979,7 +979,7 @@ enemy_wall_slam: { id: EntityId; point: Vec3; normal: Vec3; speed: number }; // 
 // wręcz (#07)
 melee_swing: { attacker: EntityId; stage: 1 | 2 | 3 | 4 | 'heavy' };  // F2-11: etap 4 = bliźniacze ostrza
 melee_blocked: { defender: EntityId; attacker: EntityId | null; amount: number };
-melee_parried: { defender: EntityId; attacker: EntityId; point: Vec3 }; // sparowany cios wręcz: obrażenia 0, atakujący ogłuszony (meleeParryStunS), point = iskra; zawsze razem z parry_success { projectile: null }
+melee_parried: { defender: EntityId; attacker: EntityId; point: Vec3; perfect?: boolean }; // sparowany cios wręcz: obrażenia 0, atakujący ogłuszony (meleeParryStunS), point = iskra; zawsze razem z parry_success { projectile: null }
 
 // moce (#11)
 resonance_push: { origin: Vec3; forward: Vec3; range: number; cosHalf: number; knockback: number; lift: number }; // udane użycie Pchnięcia; odbiorcy sprawdzają środki rekwizytów tym samym testem stożka
@@ -1905,7 +1905,9 @@ Migracja 1→2 jest neutralna dla `MetaSave`, natomiast szkielet `RunSave` v1 (b
 `HandRig(side: 'R' | 'L')` (`src/render/handRig.ts`) udostępnia `root: Group`,
 `load(loadModels?: boolean): Promise<void>`, `setPose(from, to, t)` (nazwy póz
 z walidowanych danych), `socketMatrix(name): Matrix4` względem root oraz `dispose()`.
-`placeAt(itemMatrix, socket)` ustawia root jako itemMatrix × inverse(socketMatrix).
+`placeAt(itemMatrix, socket, camera?)` ustawia root jako itemMatrix × inverse(socketMatrix).
+Z macierzą kamery (w układzie rodzica dłoni) wywołuje `reach(camera)`: dłoń zostaje na miejscu,
+a przedramię i kość `upperarm` układają się do barku poza kadrem. `straighten()` cofa to zgięcie.
 Modele i ich geometrie należą do cache; rig zwalnia tylko własne materiały i bryłę zastępczą.
 `FppBlade` zawiera rig prawej dłoni i rig lewego ostrza bliźniaczego;
 `FppBlaster` zawiera prawą dłoń i udostępnia `supportMatrix(): Matrix4 | null`

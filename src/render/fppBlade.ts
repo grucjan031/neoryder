@@ -2,7 +2,6 @@ import {
   Box3,
   BoxGeometry,
   Color,
-  Euler,
   Group,
   Matrix4,
   Mesh,
@@ -20,78 +19,52 @@ import { tuning } from '../core/tuning';
 import { clearBladeGlowState, setBladeGlowState } from './bladeGlowState';
 import { applyStyle, getMaterial } from './materials';
 import { HandRig } from './handRig';
-import { bladeGrip } from './handPoses';
+import {
+  BROKEN_POSE,
+  DASH_POSE,
+  OFF_IDLE,
+  POSE_BLOCK,
+  POSE_IDLE,
+  SPIN_POSE,
+  SWINGS,
+  THROW_POSE,
+  followThrough,
+  mirrorPose,
+  mirrorSwing,
+  mixPose,
+  swingAt,
+} from './bladePoses';
+import type { BladePose, Swing } from './bladePoses';
 import { FppBladeFx } from './fppBladeFx';
 import type { BladeFxItem } from './fppBladeFx';
 import { bladeSkins } from '../progression/cosmetics';
 import { applyFppSurfaces } from './fppMaterials';
 
-/** Poza ostrza w układzie kamery (pozycja, kąty Euler 'YXZ' w radianach). */
-interface BladePose {
-  pos: [number, number, number];
-  rot: [number, number, number];
-}
-
 type Hand = 'main' | 'off';
 
-const POSE_IDLE: BladePose = {
-  pos: bladeGrip.idlePosition,
-  rot: bladeGrip.idleRotation,
-};
-/** Garda: ostrze ukośnie przez kadr (rękojeść z prawego dołu, czubek w lewym górnym), środek wolny. */
-const POSE_BLOCK: BladePose = {
-  pos: [0.17, -0.22, -0.4],
-  rot: [0.5, 0.89, 1.0],
-};
-/** Lewa dłoń bliźniaczych ostrzy: niżej, między bronią palną a środkiem ekranu. */
-const OFF_IDLE: BladePose = {
-  pos: [
-    -POSE_IDLE.pos[0],
-    POSE_IDLE.pos[1] - bladeGrip.offhandDropM,
-    POSE_IDLE.pos[2],
-  ],
-  rot: [POSE_IDLE.rot[0], -POSE_IDLE.rot[1], -POSE_IDLE.rot[2]],
-};
+/** Ostatnia poza na ekranie i wygasająca różnica po zmianie ruchu. */
+interface Track {
+  key: string;
+  shown: BladePose | null;
+  offset: BladePose;
+  ageS: number;
+  blendS: number;
+}
+const newTrack = (): Track => ({
+  key: '',
+  shown: null,
+  offset: { pos: new Vector3(), rot: new Quaternion() },
+  ageS: Infinity,
+  blendS: 0,
+});
+
 const OFF_BLOCK_DROP_M = 0.08;
 /**
  * Ostrze dwustronne trzymane w środku: model wysuwany do przodu tylko na obrót, gdy dłoń jest
  * ukryta (w spoczynku i ładowaniu dłoń zostaje blisko, by koniec rękawa nie wchodził w kadr).
  */
 const DOUBLE_ENDED_FORWARD_M = -0.2;
-/**
- * Poza obrotu 360°; sam obrót to kąt wokół pionowej osi kamery. Przechył w prawo:
- * przedramię wchodzi z prawej krawędzi, nie przecina środka ekranu.
- */
-const SPIN_POSE: BladePose = {
-  pos: [0.3, -0.24, -0.48],
-  rot: [0.05, 0, 1.2],
-};
 const FULL_TURN = Math.PI * 2;
-
-/** Początek i koniec zamachu dla etapów combo i ciężkiego ciosu. */
-const SWINGS: Record<string, [BladePose, BladePose]> = {
-  1: [
-    { pos: [0.45, -0.1, -0.5], rot: [0.5, 0.9, -1.2] },
-    { pos: [-0.35, -0.3, -0.55], rot: [0.5, -0.9, -1.4] },
-  ],
-  2: [
-    { pos: [-0.4, -0.1, -0.5], rot: [0.5, -0.9, 1.2] },
-    { pos: [0.4, -0.3, -0.55], rot: [0.5, 0.9, 1.4] },
-  ],
-  3: [
-    { pos: [0.15, 0.15, -0.45], rot: [1.9, 0.1, -0.1] },
-    { pos: [0.05, -0.45, -0.6], rot: [-0.4, 0, -0.1] },
-  ],
-  heavy: [
-    { pos: [0.35, 0.2, -0.35], rot: [2.2, 0.3, -0.4] },
-    { pos: [0, -0.5, -0.65], rot: [-0.6, 0, 0] },
-  ],
-};
-const HEAVY_SWING = SWINGS.heavy as [BladePose, BladePose];
-const EXECUTION_SWING: [BladePose, BladePose] = [
-  { pos: [0.48, 0.08, -0.42], rot: [1.25, 0.65, -0.9] },
-  { pos: [-0.28, -0.38, -0.7], rot: [-0.5, -0.55, -0.75] },
-];
 
 /** Bliźniacze: etapy combo prowadzą naprzemiennie prawym i lewym ostrzem. */
 const TWIN_STAGES: Record<number, { hand: Hand; swing: string }> = {
@@ -101,21 +74,7 @@ const TWIN_STAGES: Record<number, { hand: Hand; swing: string }> = {
   4: { hand: 'off', swing: '3' },
 };
 
-function lerpPose(a: BladePose, b: BladePose, t: number): BladePose {
-  const l = (x: number, y: number) => x + (y - x) * t;
-  return {
-    pos: [l(a.pos[0], b.pos[0]), l(a.pos[1], b.pos[1]), l(a.pos[2], b.pos[2])],
-    rot: [l(a.rot[0], b.rot[0]), l(a.rot[1], b.rot[1]), l(a.rot[2], b.rot[2])],
-  };
-}
-
-function mirrorPose(p: BladePose): BladePose {
-  return {
-    pos: [-p.pos[0], p.pos[1], p.pos[2]],
-    rot: [p.rot[0], -p.rot[1], -p.rot[2]],
-  };
-}
-
+const FORWARD = new Vector3(0, 0, 1);
 const easeOut = (t: number) => 1 - (1 - t) * (1 - t);
 const easeInOut = (t: number) => t * t * (3 - 2 * t);
 
@@ -167,8 +126,7 @@ export class FppBlade {
     m: new Matrix4(),
     spin: new Matrix4(),
     camInv: new Matrix4(),
-    q: new Quaternion(),
-    e: new Euler(0, 0, 0, 'YXZ'),
+    turn: new Quaternion(),
     v: new Vector3(),
     glowWorld: new Vector3(),
     glowView: new Vector3(),
@@ -179,6 +137,10 @@ export class FppBlade {
     box: new Box3(),
   };
 
+  private readonly tracks: Record<Hand, Track> = {
+    main: newTrack(),
+    off: newTrack(),
+  };
   private skinId?: string;
   private readonly elementalGlow = new MeshBasicMaterial({ toneMapped: false });
   private finish?: {
@@ -333,27 +295,51 @@ export class FppBlade {
   private poseFor(view: BladeView, hand: Hand): BladePose {
     const main = hand === 'main';
     const idle = main ? POSE_IDLE : OFF_IDLE;
-    if (view.state === 'idle' && view.execution) {
-      const [start, end] = EXECUTION_SWING;
-      return main ? this.swingPose(view.execution, idle, start, end) : idle;
+    const t = tuning.hands.swing;
+    if (view.flight !== null) {
+      // Dłoń idzie za rzuconym ostrzem i wraca otwarta, gotowa je złapać.
+      const reach = Math.max(0, 1 - view.flight.ageS / t.throwS);
+      return main ? mixPose(idle, THROW_POSE, easeInOut(reach)) : idle;
     }
     const adapt = (p: BladePose): BladePose => (main ? p : mirrorPose(p));
+    if (view.state === 'idle' && view.execution)
+      return main
+        ? this.swingPose(view.execution, idle, SWINGS.execution!)
+        : idle;
     const spin = this.def.heavyShape === 'spin';
-    const heavyStart = spin ? SPIN_POSE : HEAVY_SWING[0];
-    const heavyEnd = spin ? SPIN_POSE : HEAVY_SWING[1];
     if (view.state === 'blocking') {
       const block = adapt(POSE_BLOCK);
-      return main
-        ? block
-        : {
-            pos: [block.pos[0], block.pos[1] - OFF_BLOCK_DROP_M, block.pos[2]],
-            rot: block.rot,
-          };
+      if (main) return block;
+      return {
+        pos: block.pos.clone().setY(block.pos.y - OFF_BLOCK_DROP_M),
+        rot: block.rot,
+      };
     }
-    if (view.state === 'charging')
-      return lerpPose(idle, adapt(heavyStart), easeOut(view.charge));
-    if (view.state === 'heavy')
-      return this.swingPose(view, idle, adapt(heavyStart), adapt(heavyEnd));
+    if (view.state === 'dashCut')
+      return main || this.def.offhand ? adapt(DASH_POSE) : idle;
+    const heavy = main ? SWINGS.heavy! : mirrorSwing(SWINGS.heavy!);
+    if (view.state === 'charging') {
+      const pose = mixPose(
+        idle,
+        spin ? adapt(SPIN_POSE) : heavy.start,
+        easeOut(view.charge),
+      );
+      // Pełne naładowanie: napięte ręce lekko drżą.
+      if (view.charge >= 1)
+        pose.pos.y +=
+          Math.sin((view.animationTimeS ?? 0) * t.chargeShakeRadS) *
+          t.chargeShakeM;
+      return pose;
+    }
+    if (view.state === 'heavy') {
+      if (!spin) return this.swingPose(view, idle, heavy);
+      const held = adapt(SPIN_POSE);
+      return this.swingPose(view, idle, {
+        start: held,
+        middle: held,
+        end: held,
+      });
+    }
     if (view.state === 'light') {
       let key = String(view.stage);
       if (this.def.offhand) {
@@ -361,24 +347,110 @@ export class FppBlade {
         if (step && step.hand !== hand) return idle;
         key = step?.swing ?? '1';
       } else if (!main) return idle;
-      const [start, end] = (SWINGS[key] ?? SWINGS[1]) as [BladePose, BladePose];
+      const cut = SWINGS[view.riposte ? 'riposte' : key] ?? SWINGS[1]!;
       // Lewe ostrze w bliźniaczych tnie lustrzanie do prawego.
-      return this.swingPose(view, idle, adapt(start), adapt(end));
+      return this.swingPose(view, idle, main ? cut : mirrorSwing(cut));
     }
+    const broken = view.guardBrokenS / tuning.melee.guardBreakLockS;
+    if (broken > 0)
+      return mixPose(
+        idle,
+        adapt(BROKEN_POSE),
+        easeInOut(Math.min(1, broken * 2)),
+      );
     return idle;
   }
 
   private swingPose(
     view: Pick<BladeView, 'phase' | 'phaseT'>,
     idle: BladePose,
-    start: BladePose,
-    end: BladePose,
+    cut: Swing,
   ): BladePose {
     if (view.phase === 'windup')
-      return lerpPose(idle, start, easeOut(view.phaseT));
-    if (view.phase === 'active')
-      return lerpPose(start, end, easeOut(view.phaseT));
-    return lerpPose(end, idle, view.phaseT * view.phaseT);
+      return mixPose(idle, cut.start, easeOut(view.phaseT));
+    if (view.phase === 'active') return swingAt(cut, easeOut(view.phaseT));
+    // Najpierw rozpęd za cięciem, potem powrót do postawy.
+    const { followT, followThroughFrac } = tuning.hands.swing;
+    const past = followThrough(cut, followThroughFrac);
+    const t = view.phaseT;
+    if (t < followT) return mixPose(cut.end, past, easeOut(t / followT));
+    return mixPose(past, idle, easeInOut((t - followT) / (1 - followT)));
+  }
+
+  /**
+   * Zmiana ruchu bez przeskoku: różnica między pozą z ekranu a nową wygasa w ułamku sekundy.
+   * Potem odrzut klingi po parowaniu i po ciosie przyjętym na gardę.
+   */
+  private settle(view: BladeView, hand: Hand, dt: number): BladePose {
+    const target = this.poseFor(view, hand);
+    const track = this.tracks[hand];
+    const t = tuning.hands.swing;
+    const key = [
+      view.state,
+      view.stage,
+      view.phase,
+      view.execution?.phase,
+      view.flight !== null,
+    ].join();
+    if (track.shown && key !== track.key) {
+      track.offset.pos.copy(track.shown.pos).sub(target.pos);
+      track.offset.rot.copy(target.rot).invert().premultiply(track.shown.rot);
+      track.ageS = 0;
+      track.blendS =
+        view.phase === 'windup'
+          ? t.windupBlendS
+          : view.phase === 'active'
+            ? t.activeBlendS
+            : view.state === 'blocking'
+              ? t.guardBlendS
+              : t.idleBlendS;
+    } else track.ageS += dt;
+    track.key = key;
+    const left = Math.max(0, 1 - track.ageS / Math.max(track.blendS, 1e-3));
+    const pose = {
+      pos: target.pos.clone(),
+      rot: target.rot.clone(),
+    };
+    if (left > 0) {
+      const k = left * left * (3 - 2 * left);
+      pose.pos.addScaledVector(track.offset.pos, k);
+      pose.rot.premultiply(this.tmp.turn.identity().slerp(track.offset.rot, k));
+    }
+    track.shown ??= { pos: new Vector3(), rot: new Quaternion() };
+    track.shown.pos.copy(pose.pos);
+    track.shown.rot.copy(pose.rot);
+    if (view.state === 'blocking' || view.state === 'idle')
+      this.recoil(view, pose, hand === 'main' ? 1 : -1);
+    return pose;
+  }
+
+  private recoil(view: BladeView, pose: BladePose, side: number): void {
+    const t = tuning.hands.swing;
+    const kick = (ageS: number | undefined, durationS: number) => {
+      if (ageS === undefined || ageS >= durationS) return 0;
+      const u = ageS / durationS;
+      return (1 - u) ** 3 * Math.min(1, u * 12 + 0.35);
+    };
+    const parry = kick(view.parry?.ageS, t.parryKickS);
+    if (parry > 0) {
+      // Kolejne parowania odbijają na przemian w lewo i w prawo.
+      const way = (view.parry!.index % 2 ? 1 : -1) * side;
+      const power = parry * (view.parry!.perfect ? 1.35 : 1);
+      pose.pos.x += way * t.parryKickM * power;
+      pose.pos.y += t.parryKickM * 0.7 * power;
+      pose.pos.z -= t.parryKickM * power;
+      pose.rot.premultiply(
+        this.tmp.turn.setFromAxisAngle(FORWARD, -way * t.parryKickRad * power),
+      );
+    }
+    const guard = kick(view.guardHitAgeS, t.guardKickS);
+    if (guard > 0) {
+      pose.pos.z += t.guardKickM * guard;
+      pose.pos.y -= t.guardKickM * 0.5 * guard;
+      pose.rot.premultiply(
+        this.tmp.turn.setFromAxisAngle(FORWARD, side * t.guardKickRad * guard),
+      );
+    }
   }
 
   /** Wysunięcie kija do przodu, płynnie wraz z ładowaniem i powrotem po obrocie. */
@@ -430,20 +502,11 @@ export class FppBlade {
         view.flight === null && (name === 'main' || this.def.offhand);
       const rig = name === 'main' ? this.mainHand : this.offHand;
       rig.root.visible = !spinning && (name === 'main' || this.def.offhand);
-      const pose =
-        view.flight !== null
-          ? name === 'main'
-            ? POSE_IDLE
-            : OFF_IDLE
-          : this.poseFor(view, name);
-      const { m, spin, q, e, v, s, mirror, up } = this.tmp;
-      e.set(pose.rot[0], pose.rot[1], pose.rot[2], 'YXZ');
-      q.setFromEuler(e);
-      v.set(
-        pose.pos[0],
-        pose.pos[1],
-        pose.pos[2] + this.doubleEndedForward(view),
-      );
+      const pose = this.settle(view, name, fxDt);
+      const { m, spin, v, s, mirror, up } = this.tmp;
+      const q = pose.rot;
+      v.copy(pose.pos);
+      v.z += this.doubleEndedForward(view);
       // Dłoń L ma własną geometrię i gniazdo; lustro dotyczy wyłącznie ostrza.
       m.compose(v, q, s).premultiply(cameraMatrix);
       rig.setPose(
@@ -451,7 +514,7 @@ export class FppBlade {
         view.flight !== null ? 'open' : 'gripBlade',
         0,
       );
-      rig.placeAt(m, 'socket_blade');
+      rig.placeAt(m, 'socket_blade', cameraMatrix);
       m.compose(v, q, name === 'off' ? mirror : s);
       if (turn !== 0) {
         // Obrót 360° wokół pionowej osi kamery: ostrze zatacza koło dookoła gracza.
@@ -498,9 +561,12 @@ export class FppBlade {
     const boost =
       view.state === 'heavy' || view.state === 'light' || view.execution
         ? 1.25
-        : view.state === 'charging' || view.state === 'blocking'
-          ? 1.15
-          : 1;
+        : view.riposteReadyS
+          ? // Gotowa kontra: klinga tętni jaśniej.
+            1.45 + 0.25 * Math.sin((view.animationTimeS ?? 0) * 24)
+          : view.state === 'charging' || view.state === 'blocking'
+            ? 1.15
+            : 1;
     setBladeGlowState(t.glowWorld, t.glowView, t.glowColor, boost);
   }
 
