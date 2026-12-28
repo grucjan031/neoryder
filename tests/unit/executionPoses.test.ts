@@ -6,11 +6,12 @@ import { Euler, Vector3, Line3, Quaternion } from 'three';
 import { tuning } from '../../src/core/tuning';
 import { bladeDefinitions } from '../../src/combat/melee/bladeSchema';
 import {
-  sampleExecution,
+  executionPose,
   executionPoses,
+  sampleExecution,
   POSE_IDLE,
   OFF_IDLE,
-  type BladePose,
+  type ExecutionPose,
 } from '../../src/render/executionPoses';
 import type { ExecutionStyle } from '../../src/combat/melee/executionStyle';
 /** Koniec rękawa w układzie klingi (player_arm_*.glb: przedramię 30 cm + dłoń). */
@@ -46,7 +47,7 @@ for (const style of Object.keys(executionPoses) as ExecutionStyle[])
       for (const off of def.offhand && style === 'scissors'
         ? [false, true]
         : [false]) {
-        const pose: BladePose = structuredClone(POSE_IDLE),
+        const pose: ExecutionPose = structuredClone(POSE_IDLE),
           idle = off ? OFF_IDLE : POSE_IDLE;
         const get = (s: number) =>
           sampleExecution(pose, style, s, contactS, endS, durationS, off);
@@ -140,12 +141,11 @@ function atContact(style: ExecutionStyle) {
     contactS,
     endS: contactS + holdS,
     durationS,
-    blendS: tuning.melee.executeBlendS,
     phase: 'active' as const,
     phaseT: contactS / (contactS + holdS),
   };
 }
-it('przerwanie blokiem zachowuje macierz w pierwszej klatce i kończy się po 60 ms', () => {
+it('przerwanie blokiem zachowuje macierz w pierwszej klatce i kończy się po czasie wejścia w gardę', () => {
   const fpp = new FppBlade(),
     camera = new Matrix4();
   const view: BladeView = {
@@ -164,15 +164,21 @@ it('przerwanie blokiem zachowuje macierz w pierwszej klatce i kończy się po 60
     fpp.place(camera, block, 0);
     const goal = matrix().clone();
     fpp.place(camera, { ...view, execution: atContact('cleave') }, 0);
+    fpp.place(camera, { ...view, execution: atContact('cleave') }, 1);
     const before = matrix().clone();
     expect(goal.equals(before)).toBe(false);
-    fpp.place(camera, block, 0.03);
-    expect(matrix().equals(before)).toBe(true);
-    fpp.place(camera, block, 0.03);
-    expect(matrix().equals(before)).toBe(false);
-    expect(matrix().equals(goal)).toBe(false);
-    fpp.place(camera, block, 0);
-    expect(matrix().equals(goal)).toBe(true);
+    const half = tuning.hands.swing.guardBlendS / 2;
+    const off = (m: Matrix4) =>
+      Math.max(
+        ...matrix().elements.map((x, i) => Math.abs(x - m.elements[i]!)),
+      );
+    fpp.place(camera, block, half);
+    expect(off(before)).toBeLessThan(1e-9);
+    fpp.place(camera, block, half);
+    expect(off(before)).toBeGreaterThan(0.01);
+    expect(off(goal)).toBeGreaterThan(0.01);
+    fpp.place(camera, block, half);
+    expect(off(goal)).toBeLessThan(1e-9);
   } finally {
     fpp.dispose();
   }
@@ -200,5 +206,56 @@ it('impulsy są ograniczone także po podniesieniu wartości w panelu', () => {
     expect((camera.rotation.z * 180) / Math.PI).toBeCloseTo(
       style === 'plunge' || style === 'pierce' ? 0 : 2,
     );
+  }
+});
+it('wejście w wykończenie wygładza się przed kontaktem, a kontakt trafia bez opóźnienia', () => {
+  const fpp = new FppBlade(),
+    camera = new Matrix4();
+  const idle: BladeView = {
+    state: 'idle',
+    stage: 0,
+    phase: null,
+    phaseT: 0,
+    charge: 0,
+    blockAgeS: 0,
+    guardBrokenS: 0,
+    flight: null,
+  };
+  const position = () =>
+    new Vector3().setFromMatrixPosition(fpp.root.children[0]!.matrix);
+  const at = (style: ExecutionStyle, timeS: number): BladeView => {
+    const e = atContact(style);
+    return {
+      ...idle,
+      execution: {
+        ...e,
+        timeS,
+        phase: timeS < e.endS ? 'active' : 'recovery',
+      },
+    };
+  };
+  try {
+    for (const style of Object.keys(executionPoses) as ExecutionStyle[]) {
+      const { contactS, endS, durationS } = atContact(style);
+      fpp.place(camera, idle, 1);
+      fpp.place(camera, idle, 1);
+      const rest = position();
+      fpp.place(camera, at(style, 0), 0);
+      expect(position().distanceTo(rest)).toBeLessThan(1e-9);
+      for (const timeS of [contactS, endS]) {
+        fpp.place(camera, at(style, timeS), timeS);
+        const { pos } = executionPose(style, timeS, contactS, endS, durationS);
+        expect(position().distanceTo(pos), `${style} ${timeS}`).toBeLessThan(
+          1e-9,
+        );
+      }
+      // Drugie takie samo wykończenie od razu po pierwszym: bez przeskoku.
+      const before = position();
+      fpp.place(camera, at(style, 0), 0);
+      expect(position().distanceTo(before)).toBeLessThan(1e-9);
+      fpp.place(camera, at(style, durationS), durationS);
+    }
+  } finally {
+    fpp.dispose();
   }
 });

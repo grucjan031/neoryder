@@ -112,7 +112,6 @@ export interface BladeView {
     durationS?: number;
     contactS?: number;
     endS?: number;
-    blendS?: number;
     phase: 'active' | 'recovery';
     phaseT: number;
   } | null;
@@ -135,6 +134,14 @@ export interface BladeView {
   blockAgeS: number;
   /** Blokada bloku po rozbiciu gardy (s). */
   guardBrokenS: number;
+  /** Ostatnie parowanie: wiek, numer (strona odbicia) i czy było idealne. */
+  parry?: { ageS: number; index: number; perfect: boolean };
+  /** Wiek ostatniego ciosu przyjętego na gardę (s). */
+  guardHitAgeS?: number;
+  /** Trwający lekki cios jest kontrą. */
+  riposte?: boolean;
+  /** Ile jeszcze można oddać kontrę (s). */
+  riposteReadyS?: number;
 }
 
 /**
@@ -199,6 +206,16 @@ export class PlasmaBlade {
   private holdS = 0;
   private blockAgeS = 0;
   private guardBrokenS = 0;
+  private parry: { ageS: number; index: number; perfect: boolean } | null =
+    null;
+  private parryChainS = 0;
+  private guardHitAgeS = Number.POSITIVE_INFINITY;
+  /** Od końca krótkiego bloku bez parowania; steruje karą za klepanie gardy. */
+  private sinceEmptyBlockS = Number.POSITIVE_INFINITY;
+  private blockParried = false;
+  private spamScale = 1;
+  private riposteS = 0;
+  private riposte = false;
   private hitbox: Hitbox | null = null;
   private hitstopSent = false;
   private element?: BladeElement;
@@ -272,7 +289,6 @@ export class PlasmaBlade {
       contactS,
       endS,
       durationS,
-      blendS: this.tuning.melee.executeBlendS,
       phase: active ? ('active' as const) : ('recovery' as const),
       phaseT: active ? timeS / endS : (timeS - endS) / (durationS - endS),
     };
@@ -327,6 +343,12 @@ export class PlasmaBlade {
           : 0,
       blockAgeS: this.state === 'blocking' ? this.blockAgeS : 0,
       guardBrokenS: this.guardBrokenS,
+      ...(this.parry ? { parry: { ...this.parry } } : {}),
+      ...(Number.isFinite(this.guardHitAgeS)
+        ? { guardHitAgeS: this.guardHitAgeS }
+        : {}),
+      ...(this.riposte ? { riposte: true } : {}),
+      ...(this.riposteS > 0 ? { riposteReadyS: this.riposteS } : {}),
     };
   }
 
@@ -340,7 +362,7 @@ export class PlasmaBlade {
     const projectiles = this.deps.projectiles;
     if (!projectiles || hit.target !== this.deps.owner) return false;
     if (this.state !== 'blocking' || hit.team === this.deps.team) return false;
-    if (this.blockAgeS * 1000 > m.parryWindowMs * this.parryScale) return false;
+    if (!this.parryOpen(m.parryWindowMs)) return false;
     const { origin, dir } = this.deps.aim();
     // Pocisk musi nadlatywać z przodu: kąt między -kierunkiem lotu a patrzeniem ≤ parryArcDeg/2.
     const facing = -(hit.dir.x * dir.x + hit.dir.y * dir.y + hit.dir.z * dir.z);
@@ -362,6 +384,7 @@ export class PlasmaBlade {
             homingMirror.coneDegrees,
           )
         : null;
+    const perfect = this.perfect;
     projectiles.reflect(
       hit.projectile,
       this.deps.owner,
@@ -369,7 +392,10 @@ export class PlasmaBlade {
       target ? normalizeVec(sub(target, hit.point), back) : back,
       {
         speedMult: m.parrySpeedMult,
-        damageMult: m.parryDamageMult * (target ? homingMirror.damageScale : 1),
+        damageMult:
+          m.parryDamageMult *
+          (perfect ? m.perfectParryDamageMult : 1) *
+          (target ? homingMirror.damageScale : 1),
         ...(target ? { explosionDamageMult: homingMirror.damageScale } : {}),
       },
     );
@@ -377,13 +403,9 @@ export class PlasmaBlade {
       defender: this.deps.owner,
       projectile: hit.projectile,
       attacker: hit.owner,
+      ...(perfect ? { perfect } : {}),
     });
-    this.bus.emit('hitstop', { ms: m.parryHitstopMs });
-    this.bus.emit('camera_shake', {
-      intensity: m.parryShake,
-      durationS: m.parryShakeS,
-      dir: null,
-    });
+    this.parried(perfect);
     return true;
   };
 
@@ -397,7 +419,7 @@ export class PlasmaBlade {
     if (
       !info.tags.includes('#melee') ||
       info.tags.includes(PIERCE_BLOCK_TAG) ||
-      this.blockAgeS * 1000 > m.meleeParryWindowMs * this.parryScale
+      !this.parryOpen(m.meleeParryWindowMs)
     )
       return 1;
     // Bez znanej pozycji atakującego nie da się sprawdzić łuku — brak parowania.
@@ -420,6 +442,7 @@ export class PlasmaBlade {
     const toX = len > 1e-6 ? dx / len : flat > 1e-6 ? dir.x / flat : 0;
     const toZ = len > 1e-6 ? dz / len : flat > 1e-6 ? dir.z / flat : 0;
     const reach = Math.min(len > 1e-6 ? len : Infinity, m.meleeParrySparkM);
+    const perfect = this.perfect;
     this.bus.emit('melee_parried', {
       defender: this.deps.owner,
       attacker: info.source,
@@ -428,21 +451,52 @@ export class PlasmaBlade {
         y: origin.y + m.meleeParrySparkOffsetYM,
         z: origin.z + toZ * reach,
       },
+      ...(perfect ? { perfect } : {}),
     });
     // Parowanie wręcz liczy się jak każde parowanie (implanty, synergie, naszywki, energia).
     this.bus.emit('parry_success', {
       defender: this.deps.owner,
       projectile: null,
       attacker: info.source,
+      ...(perfect ? { perfect } : {}),
     });
+    this.riposteS = m.riposteWindowS;
+    this.parried(perfect);
+    return 0;
+  };
+
+  /** Czy garda jeszcze odbija: świeży blok albo seria po poprzednim parowaniu. */
+  private parryOpen(windowMs: number): boolean {
+    return (
+      this.parryChainS > 0 ||
+      this.blockAgeS * 1000 <= windowMs * this.parryScale * this.spamScale
+    );
+  }
+
+  private get perfect(): boolean {
+    return (
+      this.spamScale === 1 &&
+      this.blockAgeS * 1000 <= this.tuning.melee.perfectParryMs
+    );
+  }
+
+  private parried(perfect: boolean): void {
+    const m = this.tuning.melee;
+    this.parry = { ageS: 0, index: (this.parry?.index ?? 0) + 1, perfect };
+    this.parryChainS = m.parryChainMs / 1000;
+    this.blockParried = true;
     this.bus.emit('hitstop', { ms: m.parryHitstopMs });
     this.bus.emit('camera_shake', {
       intensity: m.parryShake,
       durationS: m.parryShakeS,
       dir: null,
     });
-    return 0;
-  };
+    if (perfect)
+      this.bus.emit('slowmo', {
+        timeScale: m.perfectParrySlowmoScale,
+        durationS: m.perfectParrySlowmoS,
+      });
+  }
 
   private get parryScale(): number {
     return this.deps.perks?.parryWindow ?? 1;
@@ -474,6 +528,11 @@ export class PlasmaBlade {
     if (dt > 0) {
       this.updateDash(dt);
       this.guardBrokenS = Math.max(0, this.guardBrokenS - dt);
+      this.parryChainS = Math.max(0, this.parryChainS - dt);
+      this.riposteS = Math.max(0, this.riposteS - dt);
+      this.guardHitAgeS += dt;
+      this.sinceEmptyBlockS += dt;
+      if (this.parry) this.parry.ageS += dt;
     }
     if (this.flight) {
       if (dt > 0) this.stepFlight(dt);
@@ -499,6 +558,8 @@ export class PlasmaBlade {
       }
       return;
     }
+    // Ostatnia decyzja wygrywa: garda kasuje cios zapamiętany w buforze.
+    if (input.pressed.has('block')) this.attackBufferS = 0;
     if (input.pressed.has('attack')) {
       this.attackBufferS = m.attackBufferMs / 1000;
       this.holding = true;
@@ -512,7 +573,13 @@ export class PlasmaBlade {
     const dashReady = dashReadyAtStepStart || this.canDashCut();
 
     if (this.holding) this.holdS += dt;
-    this.attackBufferS = Math.max(0, this.attackBufferS - dt);
+    // Klik w trakcie cięcia czeka na jego koniec, więc szybkie serie nie gubią ciosów.
+    if (
+      this.state !== 'light' ||
+      this.phase === 'recovery' ||
+      this.stage >= this.def.combo.length
+    )
+      this.attackBufferS = Math.max(0, this.attackBufferS - dt);
     this.throwBufferS = Math.max(0, this.throwBufferS - dt);
     this.sinceSwingS += dt;
 
@@ -547,8 +614,13 @@ export class PlasmaBlade {
       wantsBlock &&
       this.attackBufferS <= 0 &&
       (this.state === 'idle' ||
-        (this.state === 'light' && this.phase !== 'active'))
+        (this.state === 'light' && this.phase !== 'active') ||
+        (this.state === 'charging' && input.pressed.has('block')) ||
+        (this.state === 'heavy' &&
+          this.phase === 'recovery' &&
+          this.phaseS >= this.phaseDuration() * m.heavyBlockCancel))
     ) {
+      this.holding = false;
       this.enterBlock();
       return;
     }
@@ -647,6 +719,13 @@ export class PlasmaBlade {
     this.holdS = 0;
     this.blockAgeS = 0;
     this.guardBrokenS = 0;
+    this.parry = null;
+    this.parryChainS = 0;
+    this.guardHitAgeS = Number.POSITIVE_INFINITY;
+    this.sinceEmptyBlockS = Number.POSITIVE_INFINITY;
+    this.spamScale = 1;
+    this.riposteS = 0;
+    this.riposte = false;
     this.hitbox = null;
     this.hitstopSent = false;
   }
@@ -850,6 +929,9 @@ export class PlasmaBlade {
       this.sinceSwingS <= this.tuning.melee.comboWindowS;
     this.stage =
       withinCombo && this.stage < this.def.combo.length ? this.stage + 1 : 1;
+    this.riposte = this.riposteS > 0;
+    this.riposteS = 0;
+    if (this.riposte) this.stage = 1;
     this.state = 'light';
     this.beginPhase('windup');
     this.bus.emit('melee_swing', {
@@ -907,9 +989,11 @@ export class PlasmaBlade {
       this.hitbox = new Hitbox({
         owner: this.deps.owner,
         team: this.deps.team,
-        damage: strike.damage,
+        damage:
+          strike.damage *
+          (this.riposte ? this.tuning.melee.riposteDamageMult : 1),
         tags:
-          this.state === 'heavy'
+          this.state === 'heavy' || this.riposte
             ? [...this.def.tags, '#bladeCut', PIERCE_BLOCK_TAG]
             : [...this.def.tags, '#bladeCut'],
         lifetimeS: this.phaseDuration(),
@@ -1004,6 +1088,7 @@ export class PlasmaBlade {
     if (this.state === 'heavy') this.stage = 0;
     this.state = 'idle';
     this.phase = null;
+    this.riposte = false;
     this.hitbox = null;
   }
 
@@ -1011,17 +1096,19 @@ export class PlasmaBlade {
     const hitbox = this.hitbox;
     if (!hitbox) return;
     const strike = this.strike();
+    const reach =
+      strike.reach + (this.riposte ? this.tuning.melee.riposteReachM : 0);
     const { origin, dir } = this.deps.aim();
     const point = {
-      x: origin.x + dir.x * strike.reach * 0.6,
-      y: origin.y + dir.y * strike.reach * 0.6,
-      z: origin.z + dir.z * strike.reach * 0.6,
+      x: origin.x + dir.x * reach * 0.6,
+      y: origin.y + dir.y * reach * 0.6,
+      z: origin.z + dir.z * reach * 0.6,
     };
     let dealtAny = false;
     let killed = false;
     const spin = this.state === 'heavy' && this.def.heavyShape === 'spin';
     for (const box of this.deps.queryArc(
-      strike.reach,
+      reach,
       strike.width,
       spin ? 'spin' : 'arc',
     )) {
@@ -1052,7 +1139,7 @@ export class PlasmaBlade {
     if (dealtAny && !this.hitstopSent) {
       this.hitstopSent = true;
       const t = this.tuning.time;
-      const heavy = this.state === 'heavy' || killed;
+      const heavy = this.state === 'heavy' || this.riposte || killed;
       this.bus.emit('hitstop', {
         ms: heavy ? t.hitstopHeavyMs : t.hitstopLightMs,
       });
@@ -1100,6 +1187,10 @@ export class PlasmaBlade {
     this.endSwing();
     this.state = 'blocking';
     this.blockAgeS = 0;
+    this.blockParried = false;
+    const m = this.tuning.melee;
+    this.spamScale =
+      this.sinceEmptyBlockS < m.parrySpamS ? m.parrySpamWindowScale : 1;
     this.deps.stats.removeBySource(BLOCK_SOURCE);
     this.deps.stats.add({
       stat: 'damageTaken',
@@ -1112,6 +1203,8 @@ export class PlasmaBlade {
   private exitBlock(): void {
     this.deps.stats.removeBySource(BLOCK_SOURCE);
     if (this.state === 'blocking') {
+      if (!this.blockParried && this.blockAgeS < this.tuning.melee.parrySpamS)
+        this.sinceEmptyBlockS = 0;
       this.state = 'idle';
       this.blockAgeS = 0;
     }
@@ -1122,6 +1215,8 @@ export class PlasmaBlade {
     // Blok nie działał (ciężki cios, status, zagrożenie) — bez kosztu energii i bez melee_blocked.
     const blocked = event.blocked ?? 0;
     if (blocked <= 0) return;
+    this.guardHitAgeS = 0;
+    this.blockParried = true;
     const original = event.amount + blocked;
     const cost =
       (this.def.blockEnergyPerHit + original * this.def.blockEnergyPerDamage) *

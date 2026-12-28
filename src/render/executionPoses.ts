@@ -1,17 +1,20 @@
 import { tuning } from '../core/tuning';
 import type { ExecutionStyle } from '../combat/melee/executionStyle';
+import { eulerPose } from './bladePoses';
+import type { BladePose } from './bladePoses';
 import { bladeGrip } from './handPoses';
 export const plungeGripOffsetM = 0.13;
-export interface BladePose {
+/** Klatka wykończenia: kąty Euler 'YXZ', bo obrót kija liczy pełne koło, a nie najkrótszą drogę. */
+export interface ExecutionPose {
   pos: [number, number, number];
   rot: [number, number, number];
 }
 
-export const POSE_IDLE: BladePose = {
+export const POSE_IDLE: ExecutionPose = {
   pos: bladeGrip.idlePosition,
   rot: bladeGrip.idleRotation,
 };
-export const OFF_IDLE: BladePose = {
+export const OFF_IDLE: ExecutionPose = {
   pos: [
     -POSE_IDLE.pos[0],
     POSE_IDLE.pos[1] - bladeGrip.offhandDropM,
@@ -22,8 +25,8 @@ export const OFF_IDLE: BladePose = {
 
 export interface ExecutionFrame {
   t: number;
-  pose: BladePose;
-  off?: BladePose;
+  pose: ExecutionPose;
+  off?: ExecutionPose;
   ease: 'smooth' | 'out' | 'linear';
 }
 type Point = [number, number, number];
@@ -32,7 +35,7 @@ type Point = [number, number, number];
  * więc `roll` dobieramy tak, żeby koniec rękawa wychodził poza kadr, zwykle dołem.
  * Klinga nie musi sięgać celu w metrach: w widoku z oczu ma go przecinać na ekranie.
  */
-function toward(hand: Point, at: Point, roll: number): BladePose {
+function toward(hand: Point, at: Point, roll: number): ExecutionPose {
   const x = at[0] - hand[0],
     y = at[1] - hand[1],
     z = at[2] - hand[2];
@@ -41,17 +44,17 @@ function toward(hand: Point, at: Point, roll: number): BladePose {
     rot: [Math.asin(y / Math.hypot(x, y, z)), Math.atan2(-x, -z), roll],
   };
 }
-const mirror = ({ pos, rot }: BladePose): BladePose => ({
+const mirror = ({ pos, rot }: ExecutionPose): ExecutionPose => ({
   pos: [-pos[0], pos[1], pos[2]],
   rot: [rot[0], -rot[1], -rot[2]],
 });
 function frames(
   style: ExecutionStyle,
-  start: BladePose,
-  hit: BladePose,
-  last: BladePose,
-  exit: BladePose,
-  off?: BladePose[],
+  start: ExecutionPose,
+  hit: ExecutionPose,
+  last: ExecutionPose,
+  exit: ExecutionPose,
+  off?: ExecutionPose[],
 ): ExecutionFrame[] {
   const timing = tuning.melee.executeStyles[style];
   const hitT = timing.contactS / timing.durationS;
@@ -123,7 +126,7 @@ export const executionPoses: Record<ExecutionStyle, ExecutionFrame[]> = {
 };
 // Węzły kontaktu i puszczenia są przeliczane po zmianie czasów w panelu.
 export function sampleExecution(
-  out: BladePose,
+  out: ExecutionPose,
   style: ExecutionStyle,
   time: number,
   contactS: number,
@@ -165,4 +168,18 @@ export function sampleExecution(
         k;
   }
   return out;
+}
+
+/** Poza wykończenia w układzie wspólnym z resztą ruchów ostrza. */
+export function executionPose(
+  style: ExecutionStyle,
+  time: number,
+  contactS: number,
+  endS: number,
+  durationS: number,
+  off = false,
+): BladePose {
+  const pose: ExecutionPose = { pos: [0, 0, 0], rot: [0, 0, 0] };
+  sampleExecution(pose, style, time, contactS, endS, durationS, off);
+  return eulerPose(pose.pos, pose.rot);
 }

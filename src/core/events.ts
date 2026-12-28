@@ -143,6 +143,8 @@ export interface GameEvents {
     defender: EntityId;
     projectile: EntityId | null;
     attacker: EntityId | null;
+    /** Idealne: blok wciśnięty tuż przed trafieniem (`melee.perfectParryMs`). */
+    perfect?: boolean;
   };
   power_used: { power: string; user: EntityId };
   power_echo_charge: { user: EntityId; charge: number | null; total: number };
@@ -237,7 +239,12 @@ export interface GameEvents {
   // F1 — wręcz (#07)
   melee_swing: { attacker: EntityId; stage: 1 | 2 | 3 | 4 | 'heavy' };
   /** Sparowany cios wręcz (blok w oknie `meleeParryWindowMs`): obrażenia zanegowane, atakujący ogłuszony. */
-  melee_parried: { defender: EntityId; attacker: EntityId; point: Vec3 };
+  melee_parried: {
+    defender: EntityId;
+    attacker: EntityId;
+    point: Vec3;
+    perfect?: boolean;
+  };
   melee_blocked: {
     defender: EntityId;
     attacker: EntityId | null;

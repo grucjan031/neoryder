@@ -86,42 +86,34 @@ natychmiast i kasuje bufor/zamianę.
 
 ## Render przegubowych dłoni
 
-### Model rąk — taktyczna rękawica (szlif 2026-11-18)
+### Model rąk — ramię kuriera (od nowa 2026-12-28)
 
-Generator `build_player_arm` w `tools/blender/build_assets.py` zachowuje ciągłą
-skinowaną siatkę `tactical_glove`, 18 kości (te same nazwy i osie) i wszystkie
-nazwy węzłów oraz gniazd; lustro L jest wypiekane w wierzchołkach. Test
-`player_arm GLB contract` w `tests/unit/handRig.test.ts` sprawdza w obu GLB kości,
-gniazda, jedyną skinowaną siatkę, budżet trójkątów i nazwy części pod materiały FPP.
+Model buduje `tools/blender/player_arm.py` (woła go też `build_player_arm` w `build_assets.py`):
 
-- **Anatomia:** dłoń ok. 19 cm od nadgarstka do czubka środkowego. Palce mają różne
-  długości (środkowy najdłuższy, serdeczny i wskazujący krótsze, mały wyraźnie
-  krótszy), paliczki w proporcji ok. 1 : 0,65 : 0,5, spłaszczony przekrój (szerszy
-  niż głębszy), wyraźne kłykcie, bruzdy zgięć od strony dłoni, poduszki paliczków
-  i opuszki. Kciuk wyrasta nisko i z boku z mocnego kłębu (thenar), z osią
-  zgięcia skręconą ku palcom (opozycja). Kłąb małego palca, wklęsłe wnętrze dłoni
-  i poduszki pod kłykciami są częścią powierzchni. Przekroje rękawicy i
-  nadgarstka są niemal walcowe — bez przewężenia w nadgarstku.
-- **Rękawica** (sztywne części na kościach): `plate_knuckle_*` — gięte, fazowane
-  płytki na paliczkach bliższych (staw międzypaliczkowy wolny); `plate_tip_index`,
-  `plate_tip_thumb` — wzmocnione czubki; `plate_hand` — trapezowa płyta grzbietu
-  pod `resonance_core`, wąski segment przy nadgarstku i poduszka na kłębie małego
-  palca; cyan: `dorsal_trace` (linia wzdłuż płyty) i `wrist_light` (lamówka
-  mankietu). `resonance_core` (magenta) i `resonance_mount` są w tym samym miejscu
-  co wcześniej.
-- **Przedramię** (kość `forearm`): `plate_bracer` to rękaw kurtki (owalny,
-  zwężający się przekrój, kołnierz mankietu z grubością brzegu, kilka miękkich,
-  ukośnych fałd), niski karwasz na grzbiecie rękawa i mankiet rękawicy;
-  `trim_bracer` — panel karwasza, śruby i klamra paska; `grip_strap` — paski
-  karwasza i mankietu; `bracer_light` — linia światła na panelu. Części o tej samej
-  kości i materiale są scalone, żeby nie przekroczyć budżetu liczby siatek sceny
-  (`roomStaticBatch.test.ts`, cztery dłonie w `FppViewModel`).
-- **Cieniowanie:** sztywne części mają gładkie łuki i ostre krawędzie powyżej 40°
-  (kontur toon bez prążków fasetek). Materiały nadaje gra po nazwie węzła:
-  `plate_*` pancerz, `trim_*` stal, `grip_*` guma, `tactical_glove` rękawica.
-- **Budżet:** 11 898 trójkątów na rękę (wcześniej 10 440; budżet 6–12 tys.):
-  rękawica 7 312, `plate_bracer` 1 790, reszta to płytki, paski i akcenty;
-  16 siatek na rękę (wcześniej 12); GLB 342 kB (wcześniej 306 kB).
+1. bryła z pola odległości 1 mm: dłoń z dotychczasowej rękawicy (`hand_base`), na niej płytki
+   palców i grzbietu, harmonijka nadgarstka, karwasz z płytami i śrubami, fałdy rękawa, łokieć;
+2. siatka gry `tactical_glove` (ok. 10 tys. trójkątów) z jednym atlasem;
+3. mapa normalnych wypieczona z bryły, kolor liczony na teksel z tej samej listy części
+   (`PANELS`), razem z cieniem zagłębień: `public/assets/textures/arm/{arm,arm_normal}.webp`.
+
+`blender -b --python tools/blender/player_arm.py` robi całość (ok. 1,5 min);
+`-- --assemble` składa same GLB, `-- --preview KATALOG` robi podglądy. Po zmianie
+`socketPosition` w `bladeGrip.json` wystarczy `--assemble`.
+
+- **Kontrakt GLB** (`player_arm GLB contract` w `tests/unit/handRig.test.ts`): 19 kości (dawne 18
+  i `upperarm` od łokcia), jedyna skinowana siatka `tactical_glove`, dawne nazwy gniazd,
+  6–12 tys. trójkątów. Świecące części (`wrist_light`, `bracer_light`, `dorsal_trace` cyan,
+  `resonance_core` magenta) są osobne, reszta detalu siedzi w siatce i teksturze.
+- **Materiał** (`fppMaterials.ts`, powierzchnia `glove`): mapy wchodzą po wczytaniu, bez nich zostaje
+  jednolity kolor. Poświata ostrza barwi teksturę, zamiast ją zalewać turkusem.
+
+### Ręka jako część ciała
+
+`HandRig.reach(camera)` (dla ostrza i broni przez trzeci argument `placeAt`) zostawia dłoń dokładnie
+na przedmiocie, a przedramię i ramię układa do barku poza kadrem. Bark, kierunek łokcia, długości
+i granica zgięcia nadgarstka są w `tuning.hands.arm`. Rękaw zawsze kończy się za kamerą, więc
+w żadnej pozie nie widać uciętego kawałka ręki. Test „ręka jako część ciała” sprawdza to dla
+spoczynku, gardy, ładowania, wszystkich cięć i kontry.
 
 `src/data/hands/bladeGrip.json` zawiera liczby wspólne dla gry i podglądów:
 
@@ -294,6 +286,15 @@ ostrzach wolna dłoń i gest są wyłączone. `resonance_core` i dodatkowy blask
 na `palm_center` wzmacniają magentę; materiał jest własny dla instancji,
 więc gest nie zmienia materiałów innych obiektów. Po zakończeniu wraca jasność
 spoczynkowa i kolor cyan. Nasłuch zdarzenia jest odpinany w `dispose()`.
+
+### Animacje ostrza
+
+Pozy i łuki są w `src/render/bladePoses.ts`: poza to położenie rękojeści i kierunek klingi, a skręt dłoni
+wynika z położenia łokcia. Cięcie ma zamach, środek i koniec (łuk po krzywej), potem krótki rozpęd
+w tę samą stronę i powrót do postawy. Osobne ruchy mają: kontra (pchnięcie), dash-cięcie, rozbita
+garda i rzut. Przy zmianie ruchu różnica między pozą z ekranu a nową wygasa w 0,04–0,16 s, więc nic
+nie przeskakuje. Po parowaniu klinga odskakuje na przemian w lewo i w prawo (mocniej po idealnym),
+cios na gardę cofa ją ku graczowi, a gotowa kontra rozjaśnia ostrze. Liczby: `tuning.hands.swing`.
 
 ### Zamiana i kołysanie
 

@@ -298,7 +298,7 @@ export class Assaulter implements Enemy {
           ctx.bus.emit('enemy_stunned', { id: this.id, durationS: this.stunS });
         }
       }),
-      ctx.bus.on('melee_parried', ({ defender, attacker }) => {
+      ctx.bus.on('melee_parried', ({ defender, attacker, perfect }) => {
         if (
           attacker !== this.id ||
           this.current.state === 'dead' ||
@@ -318,7 +318,9 @@ export class Assaulter implements Enemy {
             ctx.tuning.enemies,
             { source: defender, tags: [] },
           );
-        this.stunS = ctx.tuning.melee.meleeParryStunS;
+        this.stunS =
+          ctx.tuning.melee.meleeParryStunS *
+          (perfect ? ctx.tuning.melee.perfectParryStunMult : 1);
         this.transition('stunned');
         ctx.bus.emit('enemy_stunned', { id: this.id, durationS: this.stunS });
       }),

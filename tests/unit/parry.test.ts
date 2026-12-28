@@ -158,7 +158,7 @@ describe('parowanie pocisków (#10)', () => {
   it('blok wciśnięty w oknie odbija pocisk w strzelca: parry_success, hitstop, obrażenia ×2', () => {
     const c = setup();
     c.fire();
-    c.run(c.flightS - 0.08); // 80 ms przed trafieniem…
+    c.run(c.flightS - 0.12); // 120 ms przed trafieniem…
     c.run(0.2, ['block']); // …gracz wciska blok (okno 150 ms)
     c.run(2, ['block']);
     const types = c.log.map((e) => e.type);

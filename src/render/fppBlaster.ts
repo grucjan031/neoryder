@@ -515,7 +515,8 @@ export class FppBlaster {
     this.root.matrix.multiplyMatrices(cameraMatrix, m);
     this.root.matrixWorldNeedsUpdate = true;
     this.hand.setPose(this.grip.pose, this.grip.firePose, recoil);
-    this.hand.placeAt(this.grip.hand, 'socket_gun');
+    // Dłoń jest dzieckiem broni, więc kamera wchodzi tu w układzie broni.
+    this.hand.placeAt(this.grip.hand, 'socket_gun', m.invert());
 
     const flash = this.current ? this.flashes.get(this.current) : undefined;
     if (flash) {
