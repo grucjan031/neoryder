@@ -1,0 +1,63 @@
+{
+  "id": "evidenceRoom",
+  "title": "Magazyn dowodów",
+  "text": "Tylne drzwi posterunku podparto gaśnicą, bo ktoś wyszedł na papierosa. W środku regały po sufit, a na każdym pudełku numer sprawy.",
+  "choices": [
+    {
+      "id": "quick",
+      "label": "Weź pudełko z brzegu",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Dziesięć sekund i już cię nie ma. Nikt nie zauważy braku przed poniedziałkiem.",
+          "effects": [
+            {
+              "kind": "implant",
+              "rarity": "common"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thorough",
+      "label": "Przeszukaj cały regał",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Znajdujesz to, czego szukasz, i czujkę ruchu, której nie szukasz.",
+          "effects": [
+            {
+              "kind": "implant",
+              "rarity": "rare"
+            },
+            {
+              "kind": "credits",
+              "amount": 25
+            },
+            {
+              "kind": "nextFight",
+              "budgetMult": 1.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erase",
+      "label": "Skasuj listę poszukiwanych",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Terminal nie ma nawet hasła. Przez najbliższą godzinę patrole będą szukać kogoś innego.",
+          "effects": [
+            {
+              "kind": "nextFight",
+              "budgetMult": 0.8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

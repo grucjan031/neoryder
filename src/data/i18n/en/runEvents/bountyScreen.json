@@ -1,0 +1,33 @@
+{
+  "title": "Your Face in Lights",
+  "text": "The Orbis billboard over the intersection cuts away from an ad. For a second there’s an outline of you, grainy but good enough. A number flashes beneath it and starts to climb.",
+  "choices": [
+    {
+      "id": "raise",
+      "label": "Wave at the camera",
+      "outcomes": [
+        {
+          "text": "Everyone at the crossing watches the bounty double. They’ll all be coming for you now, and they’ll bring the good gear."
+        }
+      ]
+    },
+    {
+      "id": "jam",
+      "label": "Buy a jammer from the kid on the bike",
+      "outcomes": [
+        {
+          "text": "The screen dissolves into static. Then it’s back to soup commercials."
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Melt into the crowd",
+      "outcomes": [
+        {
+          "text": "Hood up. Head down. Steady pace. The numbers keep climbing without you."
+        }
+      ]
+    }
+  ]
+}

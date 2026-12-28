@@ -2,6 +2,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import { HtmlRunScreens } from '../../src/ui/runScreens';
+import { runEvents } from '../../src/world/runEventSchema';
+import { navigationCandidates } from '../../src/ui/padNavigation';
 import { ReplayChoices } from '../../src/core/replayChoices';
 import type { RunScreenView } from '../../src/ui/runScreens';
 
@@ -43,6 +45,67 @@ afterEach(() => {
   for (const screens of active) screens.dispose();
   active.clear();
   document.body.replaceChildren();
+});
+
+it('zdarzenie blokuje płatne opcje dla myszy, klawiatury i pada, a po wyborze pokazuje wynik', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const definition = runEvents.find((e) => e.id === 'alleyTable')!;
+  const event = { definition, maxHp: 100 };
+  const chooseEvent = vi.fn();
+  const next = vi.fn();
+  const actions = { chooseEvent, next, selectNode() {}, menu() {} };
+  const state = { ...view.state, visited: ['L1N1'], currentNodeId: 'L1N1' };
+  const show = () =>
+    screens.show({ ...view, state, screen: 'event', event }, actions);
+  screens.show(view, { ...actions, selectNode: show });
+  const key = (code: string) =>
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code, cancelable: true }),
+    );
+  key('Digit1');
+  const panel = document.querySelector<HTMLElement>('.run-event')!;
+  const blocked = panel.querySelector<HTMLButtonElement>(
+    '[data-choice="small"]',
+  )!;
+  expect(blocked.getAttribute('aria-disabled')).toBe('true');
+  expect(blocked.textContent).toContain('Potrzeba 40 kredytów');
+  expect(
+    [...blocked.querySelectorAll('strong')].map((n) => n.textContent),
+  ).toEqual(['50%', '50%']);
+  expect(blocked.textContent).toContain('−40 kredytów');
+  expect(blocked.textContent).toContain('+55 kredytów');
+  expect(navigationCandidates(panel)).toEqual([
+    panel.querySelector('[data-choice="leave"]'),
+  ]);
+  blocked.click();
+  key('Digit1');
+  key('Digit2');
+  expect(chooseEvent).not.toHaveBeenCalled();
+  key('Digit3');
+  key('Enter');
+  expect(chooseEvent.mock.calls).toEqual([['leave'], ['leave']]);
+  screens.show(
+    {
+      ...view,
+      state,
+      screen: 'event',
+      event: {
+        ...event,
+        result: {
+          text: 'Wynik',
+          effects: [{ kind: 'health', fraction: 0.4, amountApplied: 7 }],
+        },
+      },
+    },
+    actions,
+  );
+  expect(document.querySelector('[data-choice]')).toBeNull();
+  expect(document.querySelector('.run-event__result')?.textContent).toContain(
+    '+7 zdrowia',
+  );
+  key('Enter');
+  expect(next).toHaveBeenCalledOnce();
 });
 
 it('obsługuje mysz, 1/2/3 i Enter, także dla czwartego węzła', () => {

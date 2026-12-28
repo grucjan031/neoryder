@@ -2,7 +2,10 @@ import type { EventBus } from '../core/events';
 import type { Rarity } from '../core/runTypes';
 import text from '../data/ui/hud.pl.json';
 import defeatText from '../data/ui/defeat.pl.json';
-import { implantDefinitions } from '../progression/implants';
+import {
+  implantDefinitions,
+  type ImplantAcquireSource,
+} from '../progression/implants';
 import { BossBar } from './bossBar';
 
 /** Nieznane i stare zdarzenia nie ujawniają graczowi technicznych identyfikatorów. */
@@ -135,7 +138,7 @@ export class RunHud {
   private addImplant(
     id: string,
     rarity: Rarity,
-    source: 'reward' | 'shop' | 'upgrade',
+    source: ImplantAcquireSource,
   ): void {
     const previous =
       source === 'upgrade'

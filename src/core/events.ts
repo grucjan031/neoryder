@@ -356,6 +356,7 @@ export interface GameEvents {
   };
   // F3 — pętla runu (#01)
   node_selected: { nodeId: string; type: NodeType };
+  run_event: { nodeId: string; eventId: string; choiceId: string };
   room_entered: {
     nodeId: string;
     roomId: string;
@@ -368,7 +369,7 @@ export interface GameEvents {
   implant_acquired: {
     id: string;
     rarity: Rarity;
-    source: 'reward' | 'shop' | 'upgrade';
+    source: 'reward' | 'shop' | 'upgrade' | 'event';
   };
   currency_changed: { currency: 'credits'; amount: number; delta: number };
   shop_purchase: { item: string; kind: 'implant' | 'heal'; price: number };

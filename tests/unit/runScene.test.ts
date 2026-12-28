@@ -491,6 +491,11 @@ it('trzy prawdziwe pokoje nie zostawiają subskrypcji, zwalniają światy i nali
   const initialHandlers = handlerCount(bus);
   const { scene, screens, commands } = await setup(
     {
+      sector: {
+        ...kuroganeSector,
+        typeWeights: [{ fromLayer: 2, toLayer: 6, weights: { combat: 1 } }],
+        guarantees: [],
+      },
       createRoom: (layout, run, waves) =>
         new RoomScene(layout, run, waves, { loadModels: false }),
     },

@@ -56,7 +56,10 @@ function connectLayers(
 }
 
 function respectsLimits(map: SectorMap, def: SectorDefinition): boolean {
-  const eliteCounts = new Map<string, number>();
+  const pathLimits = [
+    ['elite', def.limits.maxElitesPerPath, new Map<string, number>()],
+    ['event', def.limits.maxEventsPerPath, new Map<string, number>()],
+  ] as const;
   for (const layer of map.layers) {
     for (const type of NODE_TYPES) {
       const max = def.limits.maxPerLayer[type];
@@ -66,12 +69,13 @@ function respectsLimits(map: SectorMap, def: SectorDefinition): boolean {
       )
         return false;
     }
-    for (const node of layer) {
-      const count =
-        (eliteCounts.get(node.id) ?? 0) + Number(node.type === 'elite');
-      if (count > def.limits.maxElitesPerPath) return false;
-      for (const id of node.next)
-        eliteCounts.set(id, Math.max(eliteCounts.get(id) ?? 0, count));
+    for (const [type, max, counts] of pathLimits) {
+      for (const node of layer) {
+        const count = (counts.get(node.id) ?? 0) + Number(node.type === type);
+        if (count > max) return false;
+        for (const id of node.next)
+          counts.set(id, Math.max(counts.get(id) ?? 0, count));
+      }
     }
   }
   return true;
@@ -205,7 +209,7 @@ export function generateMissionMap(
       let type: NodeType = fixed?.type ?? 'combat';
       if (!fixed) {
         const choices = NODE_TYPES.filter(
-          (type) => (weights[0]!.weights[type] ?? 0) > 0,
+          (type) => type !== 'event' && (weights[0]!.weights[type] ?? 0) > 0,
         );
         const total = choices.reduce(
           (sum, type) => sum + weights[0]!.weights[type]!,

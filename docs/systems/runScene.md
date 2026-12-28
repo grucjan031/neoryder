@@ -16,7 +16,8 @@ Host składa `RunManager`, pokoje i ekrany; logika stanu pozostaje w
 
 - Start generuje mapę sektora Kurogane Arms (dla `mission` `generateMissionMap`, dla trybu mapę jednowęzłową). `run_started` emituje wyłącznie
   `RunManager`; `main.ts` pomija własną emisję dla sceny `run`.
-- Wybór dostępnego węzła (mysz, 1/2/3, Enter; Tab pozwala wybrać czwarty)
+- [Zdarzenie](runEvents.md) otwiera ekran tekstowy bez pokoju i splasha. Po wyborze host od razu kolejkuje pełny zapis jak na mapie i pokazuje wynik. Wyjątkiem jest wyzwanie z własnymi zasadami zapisu. Następna walka lub elita korzysta z kopii sektora przygotowanej przez `eventSector`.
+- Wybór pozostałych typów dostępnego węzła (mysz, 1/2/3, Enter; Tab pozwala wybrać czwarty)
   tworzy nowy `RoomScene` i świat Rapier. Host przekazuje kopię `RunState`,
   ten sam EventBus i `new Rng(seed).fork('room:<nodeId>')` (to jest `ctx.rng` pokoju:
   z niego pokój losuje m.in. spawny trybów i typ wroga).
@@ -101,6 +102,7 @@ co klatkę i przed `completeRoom`; `MissionRadio` dostaje sygnał `runStart` tyl
 
 ## Debug i test ręczny
 
+- W debug `?scene=run&debug=1&event=streetSurgeon` wymusza zdarzenie w pierwszym węźle. Komenda `event <id>` otwiera je na mapie zamiast pierwszego dostępnego węzła poza bossem. `query('event')` zwraca id, dostępność opcji i wynik lub null poza ekranem.
 - `run node <id>` wybiera wyłącznie dostępny węzeł, bez teleportacji po mapie.
 - `run clear` czyści gotowy pokój (nie usuwa żywego bossa misji z celem `killBoss`); `run state` zwraca JSON stanu.
 - `run end win|lose` (zwycięstwo w misji poza finałem rzuca błąd), `hurt <n>` (poza pokojem odejmuje od `hp` runu i przy 0 kończy run), `credits <n>`, `god` (poza pokojem przełącza nieśmiertelność na każdy kolejny pokój) działają w scenie run.

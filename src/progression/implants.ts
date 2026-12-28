@@ -411,6 +411,14 @@ export class ImplantSystem {
     }
   }
 
+  /** Zmiany statystyk spoza implantów podlegają tej samej korekcie HP. */
+  adjustForModifiers(apply: () => void): void {
+    const prevMax = this.readMaxHealth();
+    const prevCurrent = this.health?.current ?? 0;
+    apply();
+    this.adjustHealthForMaxChange(prevMax, prevCurrent);
+  }
+
   private readMaxHealth(): number {
     for (const stats of this.statsList) {
       const value = stats.get('maxHealth');

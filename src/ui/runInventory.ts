@@ -1,4 +1,5 @@
 import { setInputHint } from './inputGlyphs';
+import { appendRunEffects } from './runEventScreen';
 import { z } from 'zod';
 import { powerDefinitions } from '../combat/powers/registry';
 import type { PowerLevels } from '../combat/powers/powerSchema';
@@ -81,7 +82,8 @@ export interface InventoryEntry {
   gear?: { slot: GearSlot; set: string; rarity: GearRarity };
 }
 
-export interface RunInventoryView {
+type RunEffects = Pick<RunState, 'boons' | 'nextFight'>;
+export interface RunInventoryView extends RunEffects {
   /** Brak (undefined) = bez wiersza Kredytów (np. arena). */
   credits?: number;
   implants: InventoryEntry[];
@@ -134,7 +136,7 @@ function gearEntries(items: readonly GearItem[]): InventoryEntry[] {
 
 /** Widok ekwipunku z danych runu lub areny; czysta funkcja, bez DOM. */
 export function buildRunInventoryView(
-  source: {
+  source: RunEffects & {
     loadout: Loadout;
     implants?: readonly string[];
     credits?: number;
@@ -163,6 +165,8 @@ export function buildRunInventoryView(
   );
   return {
     credits: source.credits,
+    boons: source.boons,
+    nextFight: source.nextFight,
     implants,
     synergies: synergyDefinitions
       .filter((def) => tagsActive(tags, def))
@@ -203,7 +207,13 @@ export function buildRunInventoryView(
 
 export type RunInventoryState = Pick<
   RunState,
-  'loadout' | 'implants' | 'credits' | 'powerLevels' | 'gear'
+  | 'loadout'
+  | 'implants'
+  | 'credits'
+  | 'powerLevels'
+  | 'gear'
+  | 'boons'
+  | 'nextFight'
 >;
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -450,6 +460,7 @@ export class RunInventoryMenu {
         element('b', undefined, String(view.credits)),
       );
     const left = column(text.columns.implants);
+    appendRunEffects(left, view);
     left.append(implants);
     const middle = column(text.columns.build);
     middle.append(synergies, powers);

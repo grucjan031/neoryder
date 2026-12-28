@@ -74,6 +74,7 @@ export const sectorGuaranteeSchema = z
 export const sectorLimitsSchema = z.object({
   maxPerLayer: z.partialRecord(nodeTypeSchema, positiveInt),
   maxElitesPerPath: positiveInt,
+  maxEventsPerPath: positiveInt,
 });
 
 export const threatPacingSchema = z.object({

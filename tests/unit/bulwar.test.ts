@@ -18,7 +18,12 @@ import { simulateTypicalRuns, TYPICAL_PATH } from '../../src/balance/metaSim';
 it('zachowuje mapę Kurogane sprzed R5d i pełny wynik meta z cenami w NOX', () => {
   const hash = (value: unknown) =>
     createHash('sha256').update(JSON.stringify(value)).digest('hex');
-  expect(hash(generateSectorMap(kuroganeSector, 'r5d'))).toBe(
+  const legacySector = structuredClone(kuroganeSector);
+  for (const entry of legacySector.typeWeights) delete entry.weights.event;
+  legacySector.guarantees = legacySector.guarantees.filter(
+    (rule) => rule.type !== 'event',
+  );
+  expect(hash(generateSectorMap(legacySector, 'r5d'))).toBe(
     '661f8a15e63cdbc863ca3933218894167dd06b4d8b872f8d22d2f28719eab5d0',
   );
   expect(hash(simulateTypicalRuns())).toBe(

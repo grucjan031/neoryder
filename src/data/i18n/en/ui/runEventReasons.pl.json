@@ -1,0 +1,15 @@
+{
+  "credits": {
+    "one": "Requires {n} credit",
+    "other": "Requires {n} credits"
+  },
+  "implants": {
+    "one": "Requires {n}{tag} implant",
+    "other": "Requires {n}{tag} implants"
+  },
+  "upgradable": "Requires an implant you can upgrade",
+  "health": "Requires more than {n}% health",
+  "melee": "Blade",
+  "gun": "Gunner",
+  "power": "Power"
+}

@@ -35,6 +35,9 @@ import { localChallengeDate } from '../core/challengeDate';
 import { pathToNode, pickRoomChain } from '../world/roomChain';
 import { loadoutDefinitions } from '../progression/loadout';
 import { createRunSavePort } from '../ui/runSave';
+import { choiceStatus } from '../progression/runEvents';
+import { runEvents } from '../world/runEventSchema';
+import { eventSector } from '../world/eventSector';
 import { HtmlRunScreens } from '../ui/runScreens';
 import { pickSplash, unlockedSplashAct } from '../ui/splash';
 import type { RunScreens } from '../ui/runScreens';
@@ -139,6 +142,7 @@ export class RunScene implements Scene {
   private manager!: RunManager;
   private economy!: RunEconomy;
   private screens!: RunScreens;
+  private debugEvent?: string;
   private meta!: MetaManager;
   private metaCommands: MetaCommandsHandle | null = null;
   private tracker: AchievementTracker | null = null;
@@ -232,6 +236,13 @@ export class RunScene implements Scene {
           this.sector = bulwarSector;
       }
     }
+    if (
+      ctx.debug &&
+      !params.has('mission') &&
+      !params.has('mode') &&
+      !this.options.dailyChallenge
+    )
+      this.debugEvent = runEvents.find((e) => e.id === params.get('event'))?.id;
     this.screens = this.options.screens ?? new HtmlRunScreens();
     if (typeof document !== 'undefined' && !ctx.replayChoices?.playback)
       this.inventory = new RunInventoryMenu(ctx, () =>
@@ -248,9 +259,10 @@ export class RunScene implements Scene {
         const id = params.get('mission');
         const mission = id ? missionDefinitions.get(id) : undefined;
         if (id && !mission) throw new Error(`Nieznana misja: ${id}`);
-        return mission
-          ? generateMissionMap(mission, this.sector, seed)
-          : generateSectorMap(this.sector, seed);
+        if (mission) return generateMissionMap(mission, this.sector, seed);
+        const map = generateSectorMap(this.sector, seed);
+        if (this.debugEvent) map.layers[0]![0]!.type = 'event';
+        return map;
       },
       sector: this.sector,
       initialHp: playerData.maxHealth,
@@ -756,6 +768,13 @@ export class RunScene implements Scene {
     this.screens.show(
       {
         screen: this.manager.screen,
+        event: this.manager.event
+          ? {
+              definition: this.manager.event,
+              maxHp: this.economy.maxHealth(),
+              result: this.manager.eventResult,
+            }
+          : undefined,
         state: this.manager.serialize(),
         nodes: structuredClone(this.manager.availableNodes()),
         summary: this.manager.summary,
@@ -839,6 +858,13 @@ export class RunScene implements Scene {
         selectNode: replayChoice(this.ctx.replayChoices, 'selectNode', (id) => {
           this.selectNode(id);
         }),
+        chooseEvent: replayChoice(
+          this.ctx.replayChoices,
+          'chooseEvent',
+          (id) => {
+            if (this.manager.resolveEvent(id, this.economy)) this.saveAndShow();
+          },
+        ),
         chooseReward: replayChoice(
           this.ctx.replayChoices,
           'chooseReward',
@@ -950,6 +976,10 @@ export class RunScene implements Scene {
   }
 
   private showMap(): void {
+    this.saveAndShow();
+  }
+
+  private saveAndShow(): void {
     this.cancelRewardSave();
     if (this.challengeDay) {
       this.show();
@@ -1020,9 +1050,19 @@ export class RunScene implements Scene {
   }
 
   private selectNode(id: string, resume = true): boolean {
-    if (this.disposed || this.loading || !this.manager.selectNode(id))
+    if (this.disposed || this.loading) return false;
+    const forced =
+      this.debugEvent &&
+      this.manager.state.map.layers[0]?.[0]?.id === id &&
+      this.manager.state.map.layers[0][0].type === 'event';
+    if (
+      !(forced
+        ? this.manager.forceEvent(id, this.debugEvent!)
+        : this.manager.selectNode(id))
+    )
       return false;
     this.show();
+    if (this.manager.screen === 'event') return true;
     if (resume) this.ctx.resume?.();
     this.loading = this.openRoom()
       .catch((error: unknown) => {
@@ -1040,8 +1080,10 @@ export class RunScene implements Scene {
     const nodes = new Map(
       this.manager.state.map.layers.flat().map((entry) => [entry.id, entry]),
     );
-    const ids = pickRoomChain(seed, path, (id) =>
-      this.roomCandidates(nodes.get(id) ?? node).map((room) => room.id),
+    const ids = pickRoomChain(
+      seed,
+      path.filter((id) => nodes.get(id)?.type !== 'event'),
+      (id) => this.roomCandidates(nodes.get(id) ?? node).map((room) => room.id),
     );
     const id = ids[ids.length - 1]!;
     const room = this.rooms.get(id);
@@ -1159,7 +1201,7 @@ export class RunScene implements Scene {
           }
         : (this.options.planner ?? roomPlanner).planWaves(
             layout,
-            missionSector,
+            eventSector(missionSector, node, state, layout),
             node.type === 'combat' || node.type === 'elite'
               ? node
               : { ...node, type: 'combat' },
@@ -1368,6 +1410,24 @@ export class RunScene implements Scene {
         ]),
       );
     switch (name) {
+      case 'event': {
+        const event = this.manager.event;
+        if (!event) return null;
+        const max = this.economy.maxHealth();
+        return structuredClone({
+          id: event.id,
+          choices: event.choices.map((c) => ({
+            id: c.id,
+            ...choiceStatus(
+              c,
+              this.manager.state,
+              max,
+              this.economy.definitions,
+            ),
+          })),
+          result: this.manager.eventResult ?? null,
+        });
+      }
       case 'mission':
         return this.manager.state.missionId
           ? {
@@ -1441,6 +1501,19 @@ export class RunScene implements Scene {
       );
       this.off.push(() => this.metaCommands?.dispose());
     }
+    if (this.ctx.debug)
+      register('event', 'event <id> — otwórz zdarzenie na mapie', (args) => {
+        const node = this.manager.availableNodes()[0];
+        if (
+          !node ||
+          node.type === 'boss' ||
+          args.length !== 1 ||
+          !this.manager.forceEvent(node.id, args[0]!)
+        )
+          return 'Zdarzenie niedostępne.';
+        this.show();
+        return this.manager.event!.title;
+      });
     register('run node', 'run node <id> — wybierz dostępny węzeł', (args) =>
       args.length === 1 && this.selectNode(args[0]!)
         ? 'Wczytywanie pokoju.'

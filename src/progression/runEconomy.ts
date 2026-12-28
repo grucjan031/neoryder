@@ -1,5 +1,8 @@
 import type { EventBus } from '../core/events';
 import { Rng } from '../core/rng';
+import { applyBoons } from '../world/runEventSchema';
+import { resolveGear } from './gear';
+import { resolveTalents } from './talents';
 import { Stats } from '../core/stats';
 import { tuning } from '../core/tuning';
 import playerData from '../data/scenes/roomPlayer.json';
@@ -24,17 +27,24 @@ export class RunEconomy {
   constructor(
     private readonly run: RunManager,
     private readonly bus: EventBus,
-    private readonly sector: SectorDefinition,
-    private readonly definitions: ReadonlyMap<
+    readonly sector: SectorDefinition,
+    readonly definitions: ReadonlyMap<
       string,
       ImplantDefinition
     > = implantDefinitions,
     private readonly isModuleUnlocked: (id: string) => boolean = () => false,
   ) {}
 
-  private implants(): ImplantSystem {
-    const run = this.run;
+  private build() {
     const stats = new Stats({ maxHealth: playerData.maxHealth });
+    const { talents, gear, boons, implants } = this.run.state;
+    for (const modifier of [
+      ...resolveTalents(talents).modifiers,
+      ...resolveGear(gear ?? []).modifiers,
+    ])
+      stats.add(modifier);
+    applyBoons(stats, boons);
+    const run = this.run;
     const system = new ImplantSystem({
       stats,
       definitions: this.definitions,
@@ -45,17 +55,11 @@ export class RunEconomy {
         set: (hp) => run.setHp(hp),
       },
     });
-    system.set(run.state.implants, { adjustHealth: false });
-    return system;
+    system.set(implants, { adjustHealth: false });
+    return { system, stats };
   }
   maxHealth(): number {
-    const stats = new Stats({ maxHealth: playerData.maxHealth });
-    const implants = new ImplantSystem({
-      stats,
-      definitions: this.definitions,
-    });
-    implants.set(this.run.state.implants, { adjustHealth: false });
-    return stats.get('maxHealth');
+    return this.build().stats.get('maxHealth');
   }
   /** Ile zdrowia faktycznie przybędzie po leczeniu w sklepie albo na odpoczynku. */
   healAmount(): number | undefined {
@@ -80,6 +84,7 @@ export class RunEconomy {
         this.sector,
         this.definitions,
         this.bus,
+        this.run.rarityUp,
       );
     }
     return [...this.rewards];
@@ -97,10 +102,30 @@ export class RunEconomy {
     }
     return this.stock.map((item) => ({ ...item }));
   }
-  private acquire(id: string, source: 'reward' | 'shop'): boolean {
-    const implants = this.implants();
-    if (!implants.add(id, source)) return false;
-    this.run.addImplant(id);
+  addBoon(id: string): boolean {
+    const { stats, system } = this.build();
+    if (!this.run.addBoon(id)) return false;
+    system.adjustForModifiers(() => applyBoons(stats, this.run.state.boons));
+    return true;
+  }
+  loseImplant(id: string): boolean {
+    return this.build().system.remove(id) && this.run.removeImplant(id);
+  }
+  upgrade(id: string, source: 'upgrade' | 'event'): boolean {
+    if (!this.upgradeOptions().includes(id)) return false;
+    return this.acquire(this.definitions.get(id)!.upgradesTo!, source, id);
+  }
+  acquire(
+    id: string,
+    source: 'reward' | 'shop' | 'event' | 'upgrade',
+    from?: string,
+  ): boolean {
+    const { system } = this.build();
+    if (from) {
+      if (!system.upgrade(from) || !this.run.upgradeImplant(from, id))
+        return false;
+    } else if (!system.add(id, source) || !this.run.addImplant(id))
+      return false;
     this.bus.emit('implant_acquired', {
       id,
       rarity: this.definitions.get(id)!.rarity,
@@ -174,18 +199,7 @@ export class RunEconomy {
         this.maxHealth() * this.sector.economy.restHealFraction,
         this.maxHealth(),
       );
-    else {
-      if (!id || !this.upgradeOptions().includes(id)) return false;
-      const implants = this.implants();
-      if (!implants.upgrade(id)) return false;
-      const target = this.definitions.get(id)!.upgradesTo!;
-      this.run.upgradeImplant(id, target);
-      this.bus.emit('implant_acquired', {
-        id: target,
-        rarity: this.definitions.get(target)!.rarity,
-        source: 'upgrade',
-      });
-    }
+    else if (!id || !this.upgrade(id, 'upgrade')) return false;
     this.bus.emit('rest_used', {
       choice,
       implant: choice === 'upgrade' ? id! : null,

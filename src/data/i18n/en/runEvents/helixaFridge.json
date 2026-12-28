@@ -1,0 +1,36 @@
+{
+  "title": "Helixa on Ice",
+  "text": "A Helixa van sits with its cold compartment wide open. The driver’s asleep in the cab. Inside, neat rows of ampoules. Codes where the names should be.",
+  "choices": [
+    {
+      "id": "inject",
+      "label": "Try one on yourself",
+      "outcomes": [
+        {
+          "text": "Your heart picks up speed and stays there. The street feels shorter. Each blow lands a little sharper."
+        },
+        {
+          "text": "Warmth spreads from the nape of your neck. Your wounds seal up before you can count to ten."
+        }
+      ]
+    },
+    {
+      "id": "sell",
+      "label": "Take a crate to sell",
+      "outcomes": [
+        {
+          "text": "The fence doesn’t ask where it came from. Nobody in this business does."
+        }
+      ]
+    },
+    {
+      "id": "destroy",
+      "label": "Switch off the cooling",
+      "outcomes": [
+        {
+          "text": "In an hour it’ll be coloured water. The next squad goes out without a boost."
+        }
+      ]
+    }
+  ]
+}

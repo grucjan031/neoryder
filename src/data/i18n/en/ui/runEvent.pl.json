@@ -1,0 +1,11 @@
+{
+  "credits": "credits",
+  "health": "health",
+  "implant": "{rarity} implant",
+  "lose": "lose an implant",
+  "upgrade": "upgrade an implant",
+  "fight": "Next fight",
+  "enemies": "enemies",
+  "reward": "rarer implants",
+  "none": "No change"
+}

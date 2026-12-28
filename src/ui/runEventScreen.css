@@ -1,0 +1,113 @@
+.run-screen[data-screen='event'] .run-screen__panel {
+  width: min(84rem, 100%);
+}
+.run-event {
+  display: grid;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.run-event__art {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: min(100%, 14rem);
+  aspect-ratio: 4/5;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 2rem,
+      var(--c-line) 2rem calc(2rem + 1px)
+    ),
+    var(--c-bg);
+  color: var(--c-neutral-info);
+  border: 1px solid var(--c-line);
+  font: 700 8rem/1 var(--font-display);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.run-event__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+@media (min-width: 900px) {
+  .run-event {
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+  .run-event__art {
+    width: min(100%, 66dvh);
+  }
+}
+.run-event__content {
+  min-width: 0;
+}
+.run-event__story {
+  margin: 0 0 var(--sp-4);
+  max-width: 62ch;
+  font-size: max(16px, var(--fs-16));
+  line-height: 1.5;
+}
+.run-screen .run-screen__panel .run-event button.ui-button {
+  min-height: 44px;
+  margin: var(--sp-2) 0 0;
+  padding-right: 3.75rem;
+}
+.run-event button.run-event__option {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-1);
+  font-size: var(--fs-16);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.run-event button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-accent);
+}
+.run-event__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+  font: 500 max(12px, var(--fs-14))/1.4 var(--font-body);
+  letter-spacing: normal;
+}
+.run-event__row strong {
+  min-width: 3.2em;
+}
+.run-event__badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  padding: 0.1em 0.45em;
+  background: var(--c-panel-solid);
+  border: 1px solid var(--c-line);
+  color: var(--c-text);
+}
+.run-event__badge[data-tone='gain'] {
+  color: var(--c-success);
+}
+.run-event__badge[data-tone='cost'] {
+  color: var(--c-accent-strong);
+}
+.run-event button:disabled {
+  opacity: 1;
+  color: var(--c-text-muted);
+  background: var(--c-panel-solid);
+}
+.run-event button:disabled .run-event__badge {
+  color: var(--c-text-faint);
+}
+.run-event__reason {
+  font: 500 var(--fs-16)/1.3 var(--font-body);
+  letter-spacing: normal;
+}
+.run-event__active,
+.run-event__result {
+  margin-bottom: var(--sp-3);
+}
+.run-event__description {
+  flex-basis: 100%;
+  margin-bottom: var(--sp-2);
+}

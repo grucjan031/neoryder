@@ -147,6 +147,7 @@ import type { InputSnapshot } from '../core/input';
 import type { Vec3 } from '../core/math';
 import { loadSettings } from '../core/save';
 import { Stats, type StatModifier } from '../core/stats';
+import { applyBoons } from '../world/runEventSchema';
 import {
   DamageSystem,
   Health,
@@ -288,6 +289,7 @@ export type RoomCombatState = Pick<
   | 'threatLevel'
   | 'credits'
   | 'implants'
+  | 'boons'
   | 'modeId'
   | 'missionId'
   | 'objectives'
@@ -2039,6 +2041,8 @@ export class RoomScene implements Scene {
       },
     );
     this.implantSystem.set(this.initialImplantIds, { adjustHealth: false });
+    for (const stats of [this.playerStats, this.player.stats])
+      applyBoons(stats, this.run.boons);
   }
 
   /** Talenty (ADR 0007 pkt 4): modyfikatory na obu instancjach `Stats` i tagi w synergiach; resztę liczy `perks`. */

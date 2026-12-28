@@ -32,6 +32,7 @@ const baseSector = {
   limits: {
     maxPerLayer: { elite: 1, puzzle: 1 },
     maxElitesPerPath: 3,
+    maxEventsPerPath: 2,
   },
   expectedDurationS: {
     combat: 150,
@@ -39,6 +40,7 @@ const baseSector = {
     shop: 60,
     rest: 45,
     puzzle: 90,
+    event: 40,
     boss: 300,
   },
 };

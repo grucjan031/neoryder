@@ -1,0 +1,64 @@
+{
+  "id": "streetSurgeon",
+  "title": "Gabinet bez szyldu",
+  "text": "Lampa operacyjna wisi na łańcuchu od roweru, ale narzędzia są czyste. Chirurg ogląda twoje porty i cmoka. „Połowę z tego wkładał rzeźnik. Zszyję cię od ręki. Reszta ma swoją cenę”.",
+  "choices": [
+    {
+      "id": "trade",
+      "label": "Oddaj implant za lepszy",
+      "requires": {
+        "implants": 2
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Budzisz się po dwudziestu minutach. W misce leży stary implant, a nowy już się kalibruje.",
+          "effects": [
+            {
+              "kind": "loseImplant"
+            },
+            {
+              "kind": "implant",
+              "rarity": "epic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "label": "Zgódź się na zabieg próbny",
+      "requires": {
+        "healthAbove": 0.4
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Blizna będzie ciągnąć przy każdym oddechu. Za to dłoń nie drży już wcale.",
+          "effects": [
+            {
+              "kind": "boon",
+              "id": "scarTissue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patch",
+      "label": "Poproś tylko o zszycie ran",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Szybko, równo i bez pytań.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": 0.15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

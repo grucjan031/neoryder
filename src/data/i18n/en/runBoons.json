@@ -1,0 +1,28 @@
+{
+  "boons": [
+    {
+      "id": "streetFavor",
+      "name": "Friends on the Street"
+    },
+    {
+      "id": "scarTissue",
+      "name": "Scar Tissue"
+    },
+    {
+      "id": "echoTouch",
+      "name": "An Echo in Your Hands"
+    },
+    {
+      "id": "adrenaline",
+      "name": "Unmarked Ampoule"
+    },
+    {
+      "id": "tunedServos",
+      "name": "Rooftop Lesson"
+    },
+    {
+      "id": "badName",
+      "name": "A Bad Name"
+    }
+  ]
+}

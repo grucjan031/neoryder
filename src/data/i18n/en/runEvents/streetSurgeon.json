@@ -1,0 +1,33 @@
+{
+  "title": "No Sign on the Door",
+  "text": "The operating lamp hangs from a bicycle chain, but the tools are clean. The surgeon inspects your ports and clicks his tongue. “A butcher put half this stuff in. Stitches are on the house. The rest has a price.”",
+  "choices": [
+    {
+      "id": "trade",
+      "label": "Trade an implant for a better one",
+      "outcomes": [
+        {
+          "text": "You come round twenty minutes later. The old implant’s in a dish. The new one’s already calibrating."
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "label": "Volunteer for an experimental procedure",
+      "outcomes": [
+        {
+          "text": "You’ll feel the scar pull with every breath. But your hand is steady as stone."
+        }
+      ]
+    },
+    {
+      "id": "patch",
+      "label": "Just ask for stitches",
+      "outcomes": [
+        {
+          "text": "Quick, neat, no questions asked."
+        }
+      ]
+    }
+  ]
+}

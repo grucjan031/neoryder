@@ -1,0 +1,39 @@
+{
+  "title": "Spare Parts",
+  "text": "A machine hums in a doorway. It gave up selling drinks years ago. Behind the scratched glass, someone’s lined up implants in little plastic bags. Prices in felt tip.",
+  "choices": [
+    {
+      "id": "pay",
+      "label": "Drop in some coins",
+      "outcomes": [
+        {
+          "text": "The coil turns and lets go of a bag. It works."
+        },
+        {
+          "text": "The coil sticks, then springs loose. A bag drops from the top shelf."
+        }
+      ]
+    },
+    {
+      "id": "kick",
+      "label": "Kick the side panel",
+      "outcomes": [
+        {
+          "text": "The coin box snaps open."
+        },
+        {
+          "text": "The casing’s live. The owner had people like you in mind."
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Keep walking",
+      "outcomes": [
+        {
+          "text": "A block away, you can still hear it humming."
+        }
+      ]
+    }
+  ]
+}

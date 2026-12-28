@@ -1,0 +1,15 @@
+{
+  "credits": {
+    "one": "Potrzeba {n} kredytu",
+    "other": "Potrzeba {n} kredytów"
+  },
+  "implants": {
+    "one": "Potrzeba {n} implantu{tag}",
+    "other": "Potrzeba {n} implantów{tag}"
+  },
+  "upgradable": "Potrzeba implantu do ulepszenia",
+  "health": "Potrzeba ponad {n}% zdrowia",
+  "melee": "Ostrza",
+  "gun": "Strzelca",
+  "power": "Mocy"
+}

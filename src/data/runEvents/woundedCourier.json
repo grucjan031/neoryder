@@ -1,0 +1,73 @@
+{
+  "id": "woundedCourier",
+  "title": "Ranny kurier",
+  "text": "Pod schodami siedzi dziewczyna z naszywką Iskry i dłonią przyciśniętą do boku. Obok leży zaplombowana paczka. Z góry ulicy słychać już buty patrolu.",
+  "choices": [
+    {
+      "id": "help",
+      "label": "Opatrz ją własną apteczką",
+      "requires": {
+        "healthAbove": 0.3
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Wstaje o własnych siłach. „Powiem swoim, kto mnie poskładał”. Od tej chwili ludzie z klatek podają wodę i bandaże.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": -0.15
+            },
+            {
+              "kind": "boon",
+              "id": "streetFavor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "label": "Weź paczkę i odciągnij patrol",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Paczka jest cięższa, niż wygląda. Patrol rusza za tobą, a dziewczyna znika w piwnicy.",
+          "effects": [
+            {
+              "kind": "implant",
+              "rarity": "rare"
+            },
+            {
+              "kind": "nextFight",
+              "budgetMult": 1.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "label": "Opłać dyskretny transport",
+      "requires": {
+        "credits": 40,
+        "upgradable": true
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Karetka bez oznaczeń zabiera ją w dwie minuty. Mechanik za kierownicą odwdzięcza się po swojemu.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -40
+            },
+            {
+              "kind": "upgradeImplant"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

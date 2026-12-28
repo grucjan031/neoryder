@@ -113,7 +113,7 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/?scene=run&seed=test1&loadout=classic&debug=1&fx=lite');
+  await page.goto('/?scene=run&seed=bot-1&loadout=classic&debug=1&fx=lite');
   const query = (name: string) =>
     page.evaluate((key) => window.__neoryder?.query(key), name);
   const command = (text: string) =>

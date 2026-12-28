@@ -1,3 +1,11 @@
+import type { RunEconomy } from '../progression/runEconomy';
+import {
+  choiceStatus,
+  pickEvent,
+  resolveChoice,
+  type EventResult,
+} from '../progression/runEvents';
+import { runEvents, type RunEvent } from './runEventSchema';
 import { dailyChallenge } from './dailyChallenge';
 import { resolveGear } from '../progression/gear';
 import type { PowerLevels } from '../combat/powers/powerSchema';
@@ -43,6 +51,7 @@ import type { PuzzleOutcome } from './grabPuzzle';
 export const RUN_SCREENS = [
   'map',
   'room',
+  'event',
   'reward',
   'shop',
   'rest',
@@ -130,6 +139,22 @@ export class RunManager {
     null;
   private roomCredits: Record<string, number> = {};
   private roomEarned = 0;
+  private encounter?: RunEvent;
+  private outcome?: EventResult;
+  get event() {
+    return this.currentScreen === 'event' ? this.encounter : undefined;
+  }
+  get eventResult() {
+    return this.outcome;
+  }
+  get rarityUp() {
+    return (
+      this.currentScreen === 'reward' &&
+      !!this.beforeRoom?.nextFight?.rarityUp &&
+      (this.currentNode?.type === 'combat' ||
+        this.currentNode?.type === 'elite')
+    );
+  }
   private beforeRoom: RunState | null = null;
   private currentScreen: RunScreen = 'map';
   private lastSummary: RunSummary | null = null;
@@ -408,7 +433,7 @@ export class RunManager {
 
   /**
    * Wybiera węzeł mapy (na starcie tylko z warstwy 1, dalej tylko z `next` bieżącego węzła).
-   * Przechodzi z `map` do `room` i emituje `node_selected`. Zwraca false przy niedozwolonym ruchu.
+   * Przechodzi z `map` do `room` albo `event` i emituje `node_selected`. Zwraca false przy niedozwolonym ruchu.
    */
   selectNode(id: string): boolean {
     if (!this.currentState || this.currentScreen !== 'map') return false;
@@ -422,7 +447,12 @@ export class RunManager {
     if (!this.currentState.visited.includes(node.id))
       this.currentState.visited.push(node.id);
     this.maxLayerReached = Math.max(this.maxLayerReached, node.layer);
-    this.currentScreen = 'room';
+    this.currentScreen = node.type === 'event' ? 'event' : 'room';
+    this.outcome = undefined;
+    this.encounter =
+      node.type === 'event'
+        ? pickEvent(this.state, this.state.sectorId)
+        : undefined;
 
     for (const id of node.fixed?.objectives ?? []) {
       if (this.currentState.objectives?.[id] === 'pending')
@@ -489,6 +519,8 @@ export class RunManager {
         hp: Math.max(0, member.hp),
       }));
 
+    if (node.type === 'combat' || node.type === 'elite')
+      delete this.currentState.nextFight;
     if (puzzleOutcome !== 'skipped') this.clearedNodes.add(node.id);
     this.maxLayerReached = Math.max(this.maxLayerReached, node.layer);
 
@@ -534,10 +566,76 @@ export class RunManager {
       !this.currentState ||
       (this.currentScreen !== 'reward' &&
         this.currentScreen !== 'shop' &&
-        this.currentScreen !== 'rest')
+        this.currentScreen !== 'rest' &&
+        !(this.currentScreen === 'event' && this.outcome))
     )
       return false;
     this.currentScreen = 'map';
+    return true;
+  }
+
+  forceEvent(nodeId: string, eventId: string): boolean {
+    const node = this.nodeIndex.get(nodeId);
+    const definition = runEvents.find((e) => e.id === eventId);
+    if (
+      !node ||
+      !definition ||
+      this.state.missionId ||
+      this.state.modeId ||
+      !this.canSelectNode(nodeId)
+    )
+      return false;
+    node.type = 'event';
+    if (!this.selectNode(nodeId)) return false;
+    this.encounter = definition;
+    return true;
+  }
+
+  resolveEvent(choiceId: string, economy: RunEconomy): EventResult | undefined {
+    const event = this.event;
+    const choice = event?.choices.find((c) => c.id === choiceId);
+    if (
+      !event ||
+      !choice ||
+      this.outcome ||
+      !this.currentState ||
+      !choiceStatus(
+        choice,
+        this.state,
+        economy.maxHealth(),
+        economy.definitions,
+      ).available
+    )
+      return;
+    this.outcome = resolveChoice(choice, this, economy);
+    const ids = (this.currentState.events ??= []);
+    if (!ids.includes(event.id)) ids.push(event.id);
+    this.beforeRoom = null;
+    this.bus.emit('run_event', {
+      nodeId: this.currentNode!.id,
+      eventId: event.id,
+      choiceId,
+    });
+    return this.outcome;
+  }
+
+  setNextFight(value: NonNullable<RunState['nextFight']>) {
+    if (this.currentState) this.currentState.nextFight = { ...value };
+  }
+
+  addBoon(id: string): boolean {
+    if (!this.currentState) return false;
+    const ids = (this.currentState.boons ??= []);
+    if (ids.includes(id)) return false;
+    ids.push(id);
+    return true;
+  }
+
+  removeImplant(id: string): boolean {
+    if (!this.currentState) return false;
+    const index = this.currentState.implants.indexOf(id);
+    if (index < 0) return false;
+    this.currentState.implants.splice(index, 1);
     return true;
   }
 
@@ -579,7 +677,12 @@ export class RunManager {
       !(threatCost > 0)
     )
       return 0;
-    const gained = Math.round(threatCost * this.creditsPerThreat);
+    const type = this.currentNode?.type;
+    const mult =
+      this.screen === 'room' && (type === 'combat' || type === 'elite')
+        ? (this.state.nextFight?.creditsMult ?? 1)
+        : 1;
+    const gained = Math.round(threatCost * this.creditsPerThreat * mult);
     if (gained <= 0) return 0;
     const before = this.state.credits;
     this.addCredits(gained);
@@ -753,7 +856,8 @@ export class RunManager {
     )
       throw new Error('Cele finału misji nie są ukończone.');
     if (outcome === 'victory' && this.currentState.currentNodeId !== null) {
-      this.clearedNodes.add(this.currentState.currentNodeId);
+      if (this.currentNode?.type !== 'event')
+        this.clearedNodes.add(this.currentState.currentNodeId);
       const node = this.nodeIndex.get(this.currentState.currentNodeId);
       if (node)
         this.maxLayerReached = Math.max(this.maxLayerReached, node.layer);
@@ -845,7 +949,9 @@ export class RunManager {
     this.currentScreen = 'map';
     this.lastSummary = null;
     this.clearedNodes.clear();
-    for (const visitedId of parsed.visited) this.clearedNodes.add(visitedId);
+    for (const visitedId of parsed.visited)
+      if (this.nodeIndex.get(visitedId)?.type !== 'event')
+        this.clearedNodes.add(visitedId);
     this.maxLayerReached = 0;
     this.maxLayerReached = this.computeLayerReached();
     this.playerId = null;

@@ -62,10 +62,14 @@ describe('pokoje F3: format, loader i układ', () => {
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f'])
       for (const layer of generateSectorMap(kuroganeSector, seed).layers)
         for (const node of layer) used.add(node.type);
-    for (const type of used)
+    expect(used.has('event')).toBe(true);
+    expect(pools.event).toBeUndefined();
+    for (const type of used) {
+      if (type === 'event') continue;
       expect(pools[type as keyof typeof pools]?.length, type).toBeGreaterThan(
         0,
       );
+    }
     expect(used.has('boss')).toBe(true);
     for (const id of pools.boss ?? [])
       expect(roomDefinitions.get(id)!.doors.map((door) => door.role)).toEqual([

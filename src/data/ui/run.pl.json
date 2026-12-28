@@ -1,6 +1,7 @@
 {
   "titles": {
     "map": "Mapa sektora",
+    "event": "Zdarzenie",
     "room": "Pokój",
     "reward": "Nagroda",
     "shop": "Sklep",
@@ -13,10 +14,12 @@
     "shop": "Sklep",
     "rest": "Odpoczynek",
     "puzzle": "Zagadka",
+    "event": "Zdarzenie",
     "boss": "Boss"
   },
   "kickers": {
     "map": "Sektor {sector} · mapa",
+    "event": "Zdarzenie · warstwa {n}",
     "room": "Sektor {sector} · węzeł",
     "reward": "System · modyfikacja",
     "shop": "Czarny rynek · kontrakt",
@@ -69,6 +72,7 @@
       "shop": "¤",
       "rest": "+",
       "puzzle": "?",
+      "event": "!",
       "boss": "⬟"
     }
   },

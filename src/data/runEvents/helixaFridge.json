@@ -1,0 +1,69 @@
+{
+  "id": "helixaFridge",
+  "title": "Lodówka Helixy",
+  "text": "Furgonetka Helixy stoi z otwartą chłodnią, a kierowca śpi w szoferce. W środku równe rzędy ampułek. Etykiety mają kody zamiast nazw.",
+  "choices": [
+    {
+      "id": "inject",
+      "label": "Sprawdź jedną na sobie",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Serce przyspiesza i nie zwalnia. Ulica wydaje się krótsza, a każde uderzenie wyraźniejsze.",
+          "effects": [
+            {
+              "kind": "boon",
+              "id": "adrenaline"
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "text": "Ciepło rozchodzi się od karku. Rany zasklepiają się, zanim zdążysz policzyć do dziesięciu.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sell",
+      "label": "Zabierz skrzynkę na handel",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Paser nie pyta o pochodzenie. Nikt w tej branży nie pyta.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "destroy",
+      "label": "Wyłącz chłodzenie",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Za godzinę to będzie woda z barwnikiem. Najbliższy oddział wyjdzie w teren bez wspomagania.",
+          "effects": [
+            {
+              "kind": "nextFight",
+              "budgetMult": 0.85
+            },
+            {
+              "kind": "credits",
+              "amount": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

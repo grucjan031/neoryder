@@ -1,6 +1,7 @@
 {
   "titles": {
     "map": "Sector map",
+    "event": "Event",
     "room": "Room",
     "reward": "Reward",
     "shop": "Shop",
@@ -13,10 +14,12 @@
     "shop": "Shop",
     "rest": "Rest",
     "puzzle": "Puzzle",
+    "event": "Event",
     "boss": "Boss"
   },
   "kickers": {
     "map": "Sector {sector} · map",
+    "event": "Event · layer {n}",
     "room": "Sector {sector} · node",
     "reward": "System · modification",
     "shop": "Black market · contract",
@@ -69,6 +72,7 @@
       "shop": "¤",
       "rest": "+",
       "puzzle": "?",
+      "event": "!",
       "boss": "⬟"
     }
   },

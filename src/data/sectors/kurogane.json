@@ -23,7 +23,8 @@
         "elite": 3,
         "shop": 1,
         "rest": 0,
-        "puzzle": 0.08
+        "puzzle": 0.08,
+        "event": 1.5
       }
     }
   ],
@@ -39,14 +40,22 @@
       "min": 2,
       "fromLayer": 3,
       "toLayer": 6
+    },
+    {
+      "type": "event",
+      "min": 2,
+      "fromLayer": 3,
+      "toLayer": 6
     }
   ],
   "limits": {
     "maxPerLayer": {
       "elite": 1,
-      "puzzle": 1
+      "puzzle": 1,
+      "event": 1
     },
-    "maxElitesPerPath": 2
+    "maxElitesPerPath": 2,
+    "maxEventsPerPath": 1
   },
   "expectedDurationS": {
     "combat": 150,
@@ -54,6 +63,7 @@
     "shop": 60,
     "rest": 45,
     "puzzle": 90,
+    "event": 40,
     "boss": 300
   },
   "threat": {

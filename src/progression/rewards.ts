@@ -47,6 +47,7 @@ export function offerReward(
   sector: SectorDefinition,
   definitions = implantDefinitions,
   bus?: EventBus,
+  rarityUp = false,
 ): string[] {
   const options = drawImplants(
     state.implants,
@@ -55,6 +56,25 @@ export function offerReward(
     sector,
     definitions,
   );
+  if (rarityUp) {
+    const roll = rng.fork(`rarity:${state.currentNodeId}`);
+    // Najpierw zwalniamy miejsca na wyższych poziomach, bez duplikatów ofert.
+    const rank = (id: string) => RARITIES.indexOf(definitions.get(id)!.rarity);
+    for (const i of options
+      .map((_, i) => i)
+      .sort((a, b) => rank(options[b]!) - rank(options[a]!))) {
+      const next = RARITIES[rank(options[i]!) + 1];
+      const pool = [...definitions.keys()]
+        .filter(
+          (id) =>
+            definitions.get(id)!.rarity === next &&
+            !state.implants.includes(id) &&
+            !options.includes(id),
+        )
+        .sort();
+      if (pool.length) options[i] = roll.pick(pool);
+    }
+  }
   bus?.emit('reward_offered', {
     nodeId: state.currentNodeId!,
     options: [...options],

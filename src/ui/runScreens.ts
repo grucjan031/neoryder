@@ -11,6 +11,11 @@ import { districtName } from './districtName';
 import metaTextData from '../data/ui/meta.pl.json';
 import './runScreens.css';
 import { MapScreen } from './mapScreen';
+import {
+  appendRunEffects,
+  renderRunEvent,
+  type RunEventView,
+} from './runEventScreen';
 import { createRunPanel } from './runPanel';
 import { createActionBar } from './components/actionBar';
 import { createSelect } from './components/controls';
@@ -33,6 +38,7 @@ import type { RewardCard } from '../core/metaTypes';
 const text = z
   .object({
     titles: z.object({
+      event: z.string(),
       map: z.string(),
       room: z.string(),
       reward: z.string(),
@@ -41,6 +47,7 @@ const text = z
       summary: z.string(),
     }),
     types: z.object({
+      event: z.string(),
       combat: z.string(),
       elite: z.string(),
       shop: z.string(),
@@ -49,6 +56,7 @@ const text = z
       boss: z.string(),
     }),
     kickers: z.object({
+      event: z.string(),
       map: z.string(),
       room: z.string(),
       reward: z.string(),
@@ -141,6 +149,7 @@ export type RunMetaView = Pick<
 };
 
 export interface RunScreenView {
+  event?: RunEventView;
   screen: RunScreen;
   state: RunState;
   nodes: readonly MapNode[];
@@ -183,6 +192,7 @@ export interface RunScreenView {
 }
 
 export interface RunScreenActions {
+  chooseEvent?(choiceId: string): void;
   selectNode(id: string): void;
   next(): void;
   chooseReward?(id?: string, moduleId?: string): void;
@@ -224,6 +234,7 @@ export class HtmlRunScreens implements RunScreens {
   private readonly onKey = (event: KeyboardEvent): void => {
     if (
       this.root.hidden ||
+      event.defaultPrevented ||
       this.root.dataset.screen === 'map' ||
       event.repeat ||
       event.ctrlKey ||
@@ -319,17 +330,23 @@ export class HtmlRunScreens implements RunScreens {
     const head = el('div', 'run-screen__head');
     const titles = el('div');
     const heading = el('h1', 'ui-title');
+    const title = view.event?.definition.title ?? text.titles[view.screen];
     heading.textContent = view.dailyChallenge
-      ? `${challengeText.title} · ${text.titles[view.screen]}`
-      : text.titles[view.screen];
+      ? `${challengeText.title} · ${title}`
+      : title;
     titles.append(
       el(
         'p',
         'ui-kicker',
-        text.kickers[view.screen].replace(
-          '{sector}',
-          districtName(view.state.sectorId),
-        ),
+        fill(text.kickers[view.screen], {
+          sector: districtName(view.state.sectorId),
+          n: view.event
+            ? (view.state.map.layers
+                .flat()
+                .find((node) => node.id === view.state.currentNodeId)?.layer ??
+              view.state.visited.length)
+            : '',
+        }),
       ),
       heading,
     );
@@ -348,8 +365,21 @@ export class HtmlRunScreens implements RunScreens {
         );
       this.line(text.loading).classList.add('run-screen__loading');
     } else if (view.screen === 'map') {
+      appendRunEffects(this.panel, view.state);
       this.panel.append(this.map.root);
       this.map.show(view.state, actions.selectNode);
+    } else if (view.screen === 'event' && view.event) {
+      renderRunEvent(
+        this.panel,
+        head,
+        view.event,
+        view.state,
+        this.button.bind(this),
+        actions,
+      );
+      this.buttons
+        .find((button) => !button.disabled)
+        ?.focus({ preventScroll: true });
     } else if (view.screen === 'summary') {
       const summary = view.summary;
       const layout = this.group('run-summary');

@@ -14,6 +14,7 @@ export const NODE_TYPES = [
   'shop',
   'rest',
   'puzzle',
+  'event',
   'boss',
 ] as const;
 export type NodeType = (typeof NODE_TYPES)[number];
@@ -45,6 +46,10 @@ export interface RunDamageStats {
 }
 
 export interface RunState {
+  /** Rozstrzygnięte zdarzenia i aktywne skutki, bez powtórzeń. */
+  events?: string[];
+  boons?: string[];
+  nextFight?: { budgetMult: number; creditsMult: number; rarityUp: boolean };
   modeId?: ModeId;
   missionId?: string;
   objectives?: Record<string, 'pending' | 'active' | 'done'>;

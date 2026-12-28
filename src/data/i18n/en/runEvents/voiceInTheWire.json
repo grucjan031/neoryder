@@ -1,0 +1,33 @@
+{
+  "title": "A Voice in the Wire",
+  "text": "A bundle of wires spills from a junction box, humming softly. The tune shifts as you reach out. The old folks tell stories of people who hear the city. Usually over a bottle. Usually laughing.",
+  "choices": [
+    {
+      "id": "listen",
+      "label": "Touch the wires and listen",
+      "outcomes": [
+        {
+          "text": "The world goes dark for a heartbeat. When it comes back, something inside you is still humming."
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "label": "Hum the tune back",
+      "outcomes": [
+        {
+          "text": "The wires fall silent and braid themselves into a perfect weave in your palm. Someone at the other end has been waiting for this."
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "label": "Cut out the copper and sell it",
+      "outcomes": [
+        {
+          "text": "The humming cuts off mid-bar. Copper’s copper."
+        }
+      ]
+    }
+  ]
+}

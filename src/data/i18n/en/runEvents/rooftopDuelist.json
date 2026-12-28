@@ -1,0 +1,36 @@
+{
+  "title": "A Lesson on the Roof",
+  "text": "Someone’s practising cuts in the rain, eyes shut, blade dark. They stop before you can take a step. “One exchange. First touch wins.”",
+  "choices": [
+    {
+      "id": "master",
+      "label": "Show them what you can do",
+      "outcomes": [
+        {
+          "text": "Three clashes, then silence. The stranger shows you one last turn of the wrist and walks away."
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "label": "Accept the challenge",
+      "outcomes": [
+        {
+          "text": "Your blade stops a hair’s breadth from their hood. Your prize is a lesson."
+        },
+        {
+          "text": "You never see it coming. “Too slow.” There’s no malice in it."
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Bow and take the stairs",
+      "outcomes": [
+        {
+          "text": "Behind you, just the rain again and the whistle of a blade."
+        }
+      ]
+    }
+  ]
+}

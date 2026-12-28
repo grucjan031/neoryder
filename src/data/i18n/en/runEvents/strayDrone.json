@@ -1,0 +1,36 @@
+{
+  "title": "Stray Drone",
+  "text": "A patrol drone circles a streetlamp, reporting all clear every few seconds. Nobody answers. Its service hatch is ajar.",
+  "choices": [
+    {
+      "id": "salvage",
+      "label": "Strip it for parts",
+      "outcomes": [
+        {
+          "text": "Camera, gyro, two motors. There’s a market for everything."
+        }
+      ]
+    },
+    {
+      "id": "reprogram",
+      "label": "Keep it reporting",
+      "outcomes": [
+        {
+          "text": "The drone flies off to tell the patrols your street is empty. On the way it pops a cash drawer open, too."
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "label": "Pull the core while it’s live",
+      "outcomes": [
+        {
+          "text": "The core slides right out. A perfect fit for your port."
+        },
+        {
+          "text": "The battery bursts with a bang. All you’ve got to show for it is a pair of smoking gloves."
+        }
+      ]
+    }
+  ]
+}

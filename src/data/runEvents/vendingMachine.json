@@ -1,0 +1,81 @@
+{
+  "id": "vendingMachine",
+  "title": "Automat z części",
+  "text": "W bramie buczy automat, który dawno przestał sprzedawać napoje. Za porysowaną szybą ktoś poukładał implanty w foliowych woreczkach. Cena dopisana markerem.",
+  "choices": [
+    {
+      "id": "pay",
+      "label": "Wrzuć monety",
+      "requires": {
+        "credits": 30
+      },
+      "outcomes": [
+        {
+          "weight": 7,
+          "text": "Sprężyna obraca się i oddaje jeden woreczek. Działa.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -30
+            },
+            {
+              "kind": "implant",
+              "rarity": "common"
+            }
+          ]
+        },
+        {
+          "weight": 3,
+          "text": "Sprężyna zacina się, a potem puszcza. Wypada woreczek z górnej półki.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -30
+            },
+            {
+              "kind": "implant",
+              "rarity": "rare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kick",
+      "label": "Kopnij w bok obudowy",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Kasetka na monety otwiera się z trzaskiem.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 45
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "text": "Obudowa jest pod napięciem. Właściciel przewidział takich klientów.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": -0.12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Idź dalej",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Automat buczy za plecami jeszcze przez całą przecznicę.",
+          "effects": []
+        }
+      ]
+    }
+  ]
+}

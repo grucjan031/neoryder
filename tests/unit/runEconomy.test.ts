@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { EventBus } from '../../src/core/events';
 import { Rng } from '../../src/core/rng';
-import { RARITIES, type NodeType } from '../../src/core/runTypes';
+import {
+  RARITIES,
+  type NodeType,
+  type RunState,
+} from '../../src/core/runTypes';
 import { loadImplantDefinitions } from '../../src/progression/implants';
 import { offerReward } from '../../src/progression/rewards';
 import { RunEconomy } from '../../src/progression/runEconomy';
@@ -21,7 +25,11 @@ const definitions = loadImplantDefinitions(
     })),
   ),
 );
-function setup(type: NodeType = 'combat', defs = definitions) {
+function setup(
+  type: NodeType = 'combat',
+  defs = definitions,
+  gear: RunState['gear'] = undefined,
+) {
   const bus = new EventBus();
   const run = new RunManager(bus, {
     sector: kuroganeSector,
@@ -33,7 +41,7 @@ function setup(type: NodeType = 'combat', defs = definitions) {
       ],
     }),
   });
-  run.newRun('economy');
+  run.newRun('economy', 'classic', { gear });
   run.selectNode('node');
   run.completeRoom({ hp: 37 });
   const economy = new RunEconomy(run, bus, kuroganeSector, defs);
@@ -253,4 +261,18 @@ it('rest excludes upgrade targets already owned', () => {
   run.setHp(99);
   expect(economy.rest('heal')).toBe(true);
   expect(run.state.hp).toBe(100);
+});
+it('odpoczynek i sklep liczą maksimum razem z ekwipunkiem i nie odbierają zdrowia', () => {
+  for (const type of ['rest', 'shop'] as const) {
+    const { run, economy } = setup(type, definitions, [
+      { uid: 'g1', defId: 'fang_weave', rarity: 5, affixes: [], locked: false },
+    ]);
+    expect(economy.maxHealth()).toBeCloseTo(107, 5);
+    run.setHp(105);
+    run.addCredits(1000);
+    expect(type === 'rest' ? economy.rest('heal') : economy.buy('heal')).toBe(
+      true,
+    );
+    expect(run.state.hp).toBeCloseTo(107, 5);
+  }
 });
