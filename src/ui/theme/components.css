@@ -620,24 +620,6 @@
   opacity: 0.6;
 }
 
-/* Podpowiedź / panel szczegółów */
-.ui-tooltip {
-  position: fixed;
-  z-index: var(--z-menu-layer);
-  box-sizing: border-box;
-  max-width: 22rem;
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line-strong);
-  background: var(--c-panel-solid);
-  color: var(--c-text);
-  font: 400 var(--fs-14) / 1.4 var(--font-body);
-  box-shadow: var(--shadow);
-  pointer-events: none;
-}
-.ui-tooltip[hidden] {
-  display: none;
-}
-
 /* Okno potwierdzenia */
 .ui-modal {
   box-sizing: border-box;

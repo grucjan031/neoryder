@@ -181,11 +181,6 @@ export class ScrapMechView {
     });
   }
 
-  /** Iskry żyją w przestrzeni świata: dołącz je do sceny obok `root`. */
-  get sparkPoints(): Object3D {
-    return this.sparks;
-  }
-
   private box(
     parent: Object3D,
     part: Part,

@@ -20,11 +20,6 @@ export class AbsorbTank {
     return Math.min(1, this.charge / this.p.chargeCap);
   }
 
-  /** Czas od ostatniego pochłonięcia (do testów i widoku). */
-  get idleSeconds(): number {
-    return this.idleS;
-  }
-
   /** Zbiornik chce oddać ładunek (pełny albo `idleReleaseS` bez trafień). */
   get due(): boolean {
     return this.releaseRequested;
