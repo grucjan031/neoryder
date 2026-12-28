@@ -37,6 +37,7 @@ import { applyCampaign } from './_campaign.mjs';
 import { buildDolnaShell, dolnaSigns, furnishDolna } from './_dolna.mjs';
 import { buildCrowd } from './_crowd.mjs';
 import { buildWing, wingEnglish } from './_wing.mjs';
+import { dressSigns } from './_signs.mjs';
 import { buildHideoutAmbience, buildSoundscape } from './_ambience.mjs';
 
 const L = createLayout();
@@ -110,8 +111,9 @@ async function save(name, data) {
     }),
   );
 }
-await save('hideout', layout);
 const expansion = buildWing(layout);
+dressSigns(layout, expansion.pieces);
+await save('hideout', layout);
 await save('expansion', expansion);
 await save('../i18n/en/hub/expansion', wingEnglish(expansion));
 await save('hideoutAmbience', buildHideoutAmbience(layout));

@@ -76,7 +76,7 @@ test('tablica blokuje Bulwar do M07, a wznowienie zachowuje dzielnicę i jej fal
     .poll(() => query('room'), { timeout: LOAD_TIMEOUT })
     .toEqual(expect.any(String));
   expect(bulwarSector.roomPools.combat).toContain(await query('room'));
-  await expect(page.getByText('SEKTOR BULWAR // FALA')).toBeVisible({
+  await expect(page.locator('.hud__wave-place')).toHaveText('Bulwar', {
     timeout: LOAD_TIMEOUT,
   });
   await expect

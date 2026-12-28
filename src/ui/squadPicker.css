@@ -10,16 +10,14 @@
 }
 .squad-picker__title {
   margin: var(--sp-1) 0 0;
-  color: var(--c-text-muted);
-  font: 700 var(--fs-14) / 1.2 var(--font-display);
-  letter-spacing: var(--track-display);
-  text-transform: uppercase;
+  color: var(--c-warm);
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
 }
 .squad-picker__hint,
 .squad-picker__summary {
   margin: 0;
   color: var(--c-text-muted);
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
 }
 .squad-picker__grid {
   display: grid;
@@ -32,22 +30,20 @@
   gap: var(--sp-3);
   align-items: center;
   padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--c-line);
-  border-left: 3px solid var(--c-line-strong);
+  border: var(--outline);
   background: var(--c-panel-raise);
   color: var(--c-text);
   font: inherit;
   text-align: left;
 }
 .squad-picker__card[data-state='selected'] {
-  border-color: var(--c-accent-line);
-  border-left-color: var(--c-accent);
-  background: var(--c-accent-dim);
+  border-color: var(--c-accent);
+  background: var(--c-panel-hover);
 }
 .squad-picker__card[data-state='locked'] {
   color: var(--c-text-faint);
-  background: var(--c-panel-solid);
-  opacity: 0.7;
+  background: rgb(4 6 10 / 45%);
+  opacity: 1;
 }
 .squad-picker__portrait {
   display: grid;
@@ -55,7 +51,7 @@
   width: 2.75rem;
   height: 2.75rem;
   box-sizing: border-box;
-  border: 1px solid var(--c-line-strong);
+  border: var(--outline);
   background: var(--c-panel-solid);
   color: var(--c-accent);
   font: 700 var(--fs-20) / 1 var(--font-display);
@@ -71,8 +67,12 @@
 .squad-picker__role,
 .squad-picker__status {
   color: var(--c-text-faint);
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
 }
 .squad-picker__card[data-state='selected'] .squad-picker__status {
   color: var(--c-accent);
+}
+
+.squad-picker__card.ui-interactive[data-state='locked'] {
+  opacity: 1;
 }

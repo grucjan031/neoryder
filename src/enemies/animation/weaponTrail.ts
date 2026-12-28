@@ -43,6 +43,20 @@ const material = new MeshBasicMaterial({
 });
 material.userData.bloom = true;
 
+/** Próbka do rozgrzewki: bez niej programy smugi kompiluje dopiero pierwszy cios wroga (50 ms i więcej). */
+export function weaponTrailSample(): Mesh {
+  const geometry = new BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new BufferAttribute(new Float32Array(9), 3),
+  );
+  geometry.setAttribute('color', new BufferAttribute(new Float32Array(12), 4));
+  const mesh = new Mesh(geometry, material);
+  mesh.name = 'weapon_trail_sample';
+  mesh.userData.noOutline = true;
+  return mesh;
+}
+
 let sharedIndex: BufferAttribute | undefined;
 function rowsIndex(): BufferAttribute {
   if (!sharedIndex) {

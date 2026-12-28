@@ -2,6 +2,7 @@ import { AdditiveBlending, Group, Mesh, MeshBasicMaterial } from 'three';
 import type { Material, Object3D } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { tuning } from '../core/tuning';
+import { weaponTrailSample } from './animation/weaponTrail';
 import { enemyDefinitions } from './registry';
 import { landingSparks, loadEnemyModel } from './enemyView';
 import { executeMarker } from './views';
@@ -34,7 +35,7 @@ export async function enemyWarmUp(kinds: Iterable<string>): Promise<Group> {
   group.name = 'enemy-warm-up';
   group.visible = false;
   group.userData.warmUpOnly = true;
-  group.add(landingSparks(1), executeMarker());
+  group.add(landingSparks(1), executeMarker(), weaponTrailSample());
   await Promise.all(
     [...names].map(async (name) => {
       const model = await loadEnemyModel(name);

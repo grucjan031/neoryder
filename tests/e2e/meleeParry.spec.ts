@@ -30,8 +30,13 @@ test('parowanie wręcz: blok tuż przed ciosem Szturmowca paruje bez błędów',
     null,
     { timeout: LOAD_TIMEOUT },
   );
-  await command('kill all');
-  await expect.poll(() => query('enemies')).toBe(0);
+  // Fala dosyła wrogów co chwilę: kolejny mógł wejść między komendą a odczytem.
+  await expect
+    .poll(async () => {
+      await command('kill all');
+      return query('enemies');
+    })
+    .toBe(0);
   expect(await command('spawn assaulter 1')).toBe('Utworzono: 1');
   await page.mouse.click(640, 360);
 

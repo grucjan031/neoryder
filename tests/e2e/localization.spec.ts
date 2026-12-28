@@ -84,7 +84,7 @@ test('angielski interfejs od menu przez odprawę do pauzy w misji', async ({
     page.getByRole('button', { name: 'Resume', exact: true }),
   ).toBeVisible();
   await englishScreen(page, 'pause');
-  await expect(page.locator('.pause-menu')).toContainText('ISKRA // PAUSED');
+  await expect(page.locator('.pause-menu')).toContainText('Game paused');
   await page.getByRole('button', { name: 'Resume', exact: true }).click();
   for (const id of ['mast-1', 'mast-2', 'helix', 'mast-3', 'exit'])
     await command(page, 'objective done ' + id);

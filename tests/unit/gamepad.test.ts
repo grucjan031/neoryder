@@ -143,6 +143,19 @@ describe('Gamepad API', () => {
     input.dispose();
   });
 
+  it('bez pada pyta przeglądarkę rzadko, a podłączony pad działa od razu', () => {
+    const { input, pads, pad, button, getGamepads } = setup();
+    pads[0] = null;
+    for (let i = 0; i < 30; i++) input.update(0, true);
+    expect(getGamepads).toHaveBeenCalledTimes(2);
+    pads[0] = pad;
+    button(0, true);
+    window.dispatchEvent(new Event('gamepadconnected'));
+    input.update(0, true);
+    expect(input.snapshot().pressed.has('jump')).toBe(true);
+    input.dispose();
+  });
+
   it('dostarcza przycisk pauzy w menu i nie żąda blokady kursora dla pada', () => {
     const { input, button, target, settings } = setup();
     const requestPointerLock = vi.fn();

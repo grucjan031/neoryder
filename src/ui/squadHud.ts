@@ -58,7 +58,7 @@ export class SquadHud {
     order.className = 'squad-hud__order';
     const current = document.createElement('p');
     current.className = 'squad-hud__order-current';
-    current.append(`${text.title} // `, this.orderName);
+    current.append(`${text.title}: `, this.orderName);
     const hint = document.createElement('p');
     hint.className = 'squad-hud__order-hint';
     const key = document.createElement('kbd');
