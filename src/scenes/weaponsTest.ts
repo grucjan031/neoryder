@@ -472,6 +472,8 @@ export class WeaponsTest implements Scene {
       this.syncWeaponView();
     };
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      audio: ctx.audio,
+      equipPreview: ctx.debug,
       bladeDefinition: this.blade.definition,
       modelOf: weaponModelOf,
       skinOf: (id) => this.skins.get(id),

@@ -21,7 +21,8 @@ import { loadSettings } from '../core/save';
 import type { Settings } from '../core/save';
 import { getMaterial } from './materials';
 import { palette } from './palette';
-import { bindCycle } from './fppCycle';
+import { bindCycle, mountBolt } from './fppCycle';
+import type { FppEquip } from './fppEquip';
 import { FppBow } from './fppBow';
 import { HandRig } from './handRig';
 import { isHandPose } from './handPoses';
@@ -137,7 +138,7 @@ export interface FppBlasterOptions {
   modelOf?: (weaponId: string) => string | undefined;
   skinOf?: (weaponId: string) => string | undefined;
   modulesOf?: (weaponId: string) => readonly string[];
-  tuning?: Pick<Tuning, 'weapons' | 'player'>;
+  tuning?: Pick<Tuning, 'weapons' | 'player'> & Partial<Pick<Tuning, 'hands'>>;
   /** Ustawienia dostępności (domyślnie zapisane ustawienia gracza). */
   settings?: Pick<Settings, 'flashes'>;
 }
@@ -210,10 +211,14 @@ export class FppBlaster {
   private readonly ironGeometry = new Map<Object3D, Group>();
   private readonly models = new Map<string, Promise<Object3D | null>>();
   private readonly flashes = new Map<Object3D, Object3D>();
-  private readonly tuning: Pick<Tuning, 'weapons' | 'player'>;
+  private readonly tuning: NonNullable<FppBlasterOptions['tuning']>;
   private readonly settings: Pick<Settings, 'flashes'> | undefined;
   private readonly modelOf: (weaponId: string) => string | undefined;
   private loadModels = false;
+  private presented = false;
+  private deferModel = false;
+  private pending?: { model: Object3D; name: string };
+  private waiting = false;
   private current: Object3D | null = null;
   private sight = modelIronSight(FALLBACK_MODEL);
   private sightKey?: string;
@@ -291,6 +296,10 @@ export class FppBlaster {
         this.echo = false;
         this.draw = 0;
         this.perfect = false;
+        this.deferModel =
+          this.presented && !!this.current && this.weaponId !== weapon;
+        this.pending = undefined;
+        this.waiting = this.loadModels && this.weaponId !== weapon;
         this.weaponId = weapon;
         this.shotAgeS = Infinity;
         this.sightReady = false;
@@ -299,6 +308,26 @@ export class FppBlaster {
         void this.show(this.wanted);
       }),
     );
+  }
+
+  get selected() {
+    return this.weaponId;
+  }
+  get drawing() {
+    return this.draw > 0;
+  }
+  get loading() {
+    return this.waiting;
+  }
+
+  /** Model i kalibracja obu chwytów zmieniają się razem, poniżej kadru. */
+  present(visible: boolean, holstering: boolean): void {
+    this.presented = visible;
+    if (visible && holstering) return;
+    this.deferModel = false;
+    if (!this.pending) return;
+    this.setCurrent(this.pending.model, this.pending.name);
+    this.pending = undefined;
   }
 
   private flash(echo: boolean): void {
@@ -323,9 +352,11 @@ export class FppBlaster {
       model = await this.fetchModel(FALLBACK_MODEL);
       shown = FALLBACK_MODEL;
     }
-    if (this.disposed || name !== this.wanted || !model) return;
-    this.setCurrent(model, shown);
-    this.grip = this.gripOf(shown);
+    if (this.disposed || name !== this.wanted) return;
+    this.waiting = false;
+    if (!model) return;
+    if (this.deferModel) this.pending = { model, name: shown };
+    else this.setCurrent(model, shown);
   }
 
   private gripOf(name: string): ResolvedGrip {
@@ -346,10 +377,12 @@ export class FppBlaster {
     this.bow?.reset();
     this.animateCycle?.(Infinity, 0, false);
     this.current = model;
+    this.grip = this.gripOf(name);
     this.animateCycle = bindCycle(
       model,
       this.tuning.weapons.cycleMotion,
       this.tuning.weapons.wireView,
+      this.tuning.hands?.equip,
     );
     this.bow = model.getObjectByName('nock')
       ? new FppBow(model, this.tuning.weapons.bowMotion)
@@ -381,7 +414,7 @@ export class FppBlaster {
     ]);
     this.sightReady = !this.bow;
     if (iron && !this.sight.optic) model.add(iron);
-    this.flashLeft = 0;
+    if (!Number.isFinite(this.shotAgeS)) this.flashLeft = 0;
   }
 
   setNeon(id?: string): void {
@@ -415,6 +448,12 @@ export class FppBlaster {
   private async loadModel(name: string): Promise<Object3D | null> {
     try {
       const scene = await loadWeaponScene(name);
+      mountBolt(
+        scene.getObjectByName(name) ?? scene,
+        name,
+        this.ironBox,
+        this.heatMaterial,
+      );
       const sight = ironSightOfModel(name);
       if (sight) {
         const geometry = createIronSightGeometry(
@@ -511,8 +550,13 @@ export class FppBlaster {
    * frameDt: czas rzeczywisty klatki (odrzut i puls działają też w hitstopie); `aim` 0–1
    * przesuwa broń do pozycji przy oku i zmniejsza odrzut (`tuning.player.aim.recoil`).
    */
-  place(cameraMatrix: Matrix4, frameDt: number, aim = 0): void {
-    this.refreshSkin();
+  place(
+    cameraMatrix: Matrix4,
+    frameDt: number,
+    aim = 0,
+    equip?: FppEquip,
+  ): void {
+    if (!this.deferModel) this.refreshSkin();
     const dt = Math.max(0, Math.min(frameDt, 0.1));
     this.time += dt;
     this.shotAgeS += dt;
@@ -543,7 +587,8 @@ export class FppBlaster {
     const age = this.shotAgeS;
     const motion = this.tuning.weapons.cycleMotion;
     const pump =
-      (this.animateCycle?.(age, this.cycle, this.echo) ?? 0) * (1 - k);
+      (this.animateCycle?.(age, this.cycle, this.echo, equip?.stroke) ?? 0) *
+      (1 - k);
     const phase = Number.isFinite(age) ? age * kick.frequencyRadS : 0;
     const recoil =
       (Number.isFinite(age) ? Math.exp(-kick.damping * age) : 0) *
@@ -573,6 +618,7 @@ export class FppBlaster {
       q,
       this.grip.hand,
       this.heatMaterial.color,
+      equip,
     );
     m.compose(v, q, s);
     this.root.matrix.multiplyMatrices(cameraMatrix, m);

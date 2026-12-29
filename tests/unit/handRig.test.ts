@@ -23,6 +23,7 @@ import {
 import { FppBlade } from '../../src/render/fppBlade';
 import { FppBlaster } from '../../src/render/fppBlaster';
 import { FppOffhand } from '../../src/render/fppOffhand';
+import { FppEquip } from '../../src/render/fppEquip';
 import { FppMotion, shownHeld } from '../../src/render/fppMotion';
 import { getMaterial } from '../../src/render/materials';
 import { surfaceFor } from '../../src/render/fppMaterials';
@@ -479,14 +480,37 @@ describe('frame-only hand motion', () => {
       swapping: true,
       swapT: 0,
     } as const;
-    closeMatrix(motion.place(identity, 0, 0, view), identity);
-    const middle = motion
-      .place(identity, 0, 0, { ...view, swapT: 0.5 })
-      .clone();
+    const equip = new FppEquip(tuning.hands);
+    const at = (swapT: number) => {
+      const held = { ...view, swapT };
+      equip.update(
+        0,
+        shownHeld(held),
+        held,
+        'rifle',
+        plasmaBladeDefinition,
+        false,
+        false,
+      );
+      return motion.place(identity, 0, 0, equip);
+    };
+    closeMatrix(at(0), identity);
+    const middle = at(0.5).clone();
     expect(middle.elements[13]).toBeCloseTo(-tuning.hands.swapDropM);
     for (const swapT of [0.5 - 1e-8, 0.5 + 1e-8])
-      closeMatrix(motion.place(identity, 0, 0, { ...view, swapT }), middle);
-    closeMatrix(motion.place(identity, 0, 0, { ...view, swapT: 1 }), identity);
+      closeMatrix(at(swapT), middle);
+    at(1);
+    for (let i = 0; i < 20; i++)
+      equip.update(
+        1 / 60,
+        'gun',
+        undefined,
+        'rifle',
+        plasmaBladeDefinition,
+        false,
+        false,
+      );
+    closeMatrix(motion.place(identity, 0, 0, equip), identity);
     expect(shownHeld({ ...view, swapT: 0.49 })).toBe('blade');
     expect(shownHeld({ ...view, swapT: 0.5 })).toBe('gun');
   });

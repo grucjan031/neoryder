@@ -41,6 +41,7 @@ import {
   swingAt,
 } from './bladePoses';
 import type { BladePose, Swing } from './bladePoses';
+import { bindIgnition, type FppEquip } from './fppEquip';
 import { FppBladeFx } from './fppBladeFx';
 import type { BladeFxItem } from './fppBladeFx';
 import { bladeSkins } from '../progression/cosmetics';
@@ -120,6 +121,7 @@ export class FppBlade {
     main: new Group(),
     off: new Group(),
   };
+  private readonly ignition = new Map<Hand, ReturnType<typeof bindIgnition>>();
   private readonly fx = new FppBladeFx();
   private readonly fxItems: BladeFxItem[] = [
     { key: 'main', model: null, visible: false, slashing: false },
@@ -235,6 +237,11 @@ export class FppBlade {
     this.hands.main.add(this.build(scene, fallback));
     if (def.offhand) this.hands.off.add(this.build(scene, fallback));
     this.hands.off.visible = def.offhand;
+    this.ignition.clear();
+    for (const key of ['main', 'off'] as const) {
+      const model = this.hands[key].children[0];
+      if (model) this.ignition.set(key, bindIgnition(model));
+    }
   }
 
   /** Zwalnia tylko geometrię brył zastępczych (modele z cache są współdzielone). */
@@ -258,7 +265,8 @@ export class FppBlade {
           this.finish?.glow ??
             (def.element ? this.elementalGlow : getMaterial('player')),
         );
-        blade.position.z = z;
+        blade.geometry.translate(0, 0, z);
+        blade.name = z < 0 ? 'blade' : 'blade_back';
         return blade;
       };
       group.add(bar(-0.55 * length));
@@ -510,6 +518,7 @@ export class FppBlade {
     view: BladeView,
     frameDt = 1 / 60,
     fxActive = true,
+    equip?: FppEquip,
   ): void {
     const fxDt =
       view.animationTimeS === undefined
@@ -537,11 +546,10 @@ export class FppBlade {
       v.z += this.doubleEndedForward(view);
       // Dłoń L ma własną geometrię i gniazdo; lustro dotyczy wyłącznie ostrza.
       m.compose(v, q, s).premultiply(cameraMatrix);
-      rig.setPose(
-        view.flight !== null ? 'open' : 'gripBlade',
-        view.flight !== null ? 'open' : 'gripBlade',
-        0,
-      );
+      const length = name === 'main' ? equip?.length : equip?.secondLength;
+      this.ignition.get(name)?.(length ?? 1);
+      if (view.flight !== null) rig.setPose('open', 'open', 0);
+      else rig.setPose('gripBlade', 'looseBlade', equip?.open ?? 0);
       rig.placeAt(m, 'socket_blade', cameraMatrix);
       m.compose(v, q, name === 'off' ? mirror : s);
       if (turn !== 0) {
@@ -560,7 +568,7 @@ export class FppBlade {
       item.slashing = this.slashing(view, name);
     }
     this.root.matrixWorldNeedsUpdate = true;
-    if (!fxActive) {
+    if (!fxActive || equip?.length === 0) {
       this.fx.hide();
       clearBladeGlowState();
     } else {
@@ -569,11 +577,15 @@ export class FppBlade {
         Math.max(0, Math.min(fxDt, 0.1)),
         this.fxItems,
       );
-      this.updateGlowState(cameraMatrix, view);
+      this.updateGlowState(cameraMatrix, view, equip?.length ?? 1);
     }
   }
 
-  private updateGlowState(cameraMatrix: Matrix4, view: BladeView): void {
+  private updateGlowState(
+    cameraMatrix: Matrix4,
+    view: BladeView,
+    length: number,
+  ): void {
     if (view.flight !== null || !this.hands.main.visible) {
       clearBladeGlowState();
       return;
@@ -581,7 +593,7 @@ export class FppBlade {
     const t = this.tmp;
     // Punkt świecenia ok. 38 cm wzdłuż klingi od rękojeści: miękko obejmuje dłoń i pobliskie ściany.
     t.glowWorld
-      .set(0, 0, -0.38 * this.def.lengthScale)
+      .set(0, 0, -0.38 * this.def.lengthScale * length)
       .applyMatrix4(this.hands.main.matrix);
     t.camInv.copy(cameraMatrix).invert();
     t.glowView.copy(t.glowWorld).applyMatrix4(t.camInv);

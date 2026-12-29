@@ -12,6 +12,9 @@ import {
   ReplayChoices,
   type ReplayChoice,
 } from '../../src/core/replayChoices';
+import { HeldItem } from '../../src/combat/heldItem';
+import { EventBus } from '../../src/core/events';
+import { tuning } from '../../src/core/tuning';
 import { SIM_DT } from '../../src/core/loop';
 import type { InputSnapshot } from '../../src/core/input';
 const header: ReplayHeader = {
@@ -29,6 +32,41 @@ const header: ReplayHeader = {
   mission: null,
   run: null,
 };
+it('odtwarza przerwanie dobycia i atak w tym samym kroku po hitstopie', () => {
+  const recorder = new ReplayRecorder(header);
+  const actions = ['swap', null, 'attack', 'swap', 'attack'] as const;
+  const frames = actions.map((action): InputSnapshot => ({
+    held: new Set(),
+    pressed: new Set(action ? [action] : []),
+    released: new Set(),
+    lookDelta: { x: 0, y: 0 },
+  }));
+  function stepper() {
+    const hands = new HeldItem(new EventBus(), 1, tuning, 'blade');
+    return (input: InputSnapshot, dt: number) => {
+      const result = hands.step(dt, input, { bladeBusy: false });
+      return {
+        ...hands.view(),
+        shot: result.triggerHeld,
+        slash: result.bladeInput.pressed.has('attack'),
+      };
+    };
+  }
+  const record = stepper();
+  const states = frames.map((frame, i) => {
+    const dt = i === 1 ? 0 : SIM_DT;
+    recorder.capture(i + 1, frame, dt);
+    return record(frame, dt);
+  });
+  expect(states[2]).toMatchObject({ held: 'gun', shot: true, slash: false });
+  expect(states[4]).toMatchObject({ held: 'blade', shot: false, slash: true });
+  const player = new ReplayPlayer(
+    replaySchema.parse(JSON.parse(JSON.stringify(recorder.file))),
+  );
+  const replay = stepper();
+  for (const state of states)
+    expect(replay(player.next()!, player.playerDt)).toEqual(state);
+});
 it('odtwarza zbiory, zmianę i odłączenie pada, ruch myszy, hitstop i kroki bez zmian', () => {
   const recorder = new ReplayRecorder(header);
   const frames: InputSnapshot[] = Array.from({ length: 3600 }, (_, i) => ({

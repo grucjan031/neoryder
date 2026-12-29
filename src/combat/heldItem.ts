@@ -174,6 +174,8 @@ export class HeldItem {
       this.stepAim(dt, false);
       return { bladeInput: input, triggerHeld: false };
     }
+    // Tylko nowy klik w już trwającej zamianie. Nie przenosimy serii trzymanej na starej broni.
+    const interrupt = dt > 0 && this.swapping && input.pressed.has('attack');
     if (input.pressed.has('swap')) this.requestToggle();
     if (dt > 0 && this.requested !== null) {
       if (this.current === 'gun' || (!ctx.bladeBusy && !needsBlade)) {
@@ -183,10 +185,13 @@ export class HeldItem {
         this.elapsedS = 0;
       }
     }
-    const swapStep = this.swapping;
+    const swapStep = this.swapping && !interrupt;
     if (dt > 0 && this.swapping) {
       this.elapsedS += dt;
-      if (this.elapsedS + Number.EPSILON * 16 >= this.tuning.hands.swapS) {
+      if (
+        interrupt ||
+        this.elapsedS + Number.EPSILON * 16 >= this.tuning.hands.swapS
+      ) {
         this.current = this.target;
         this.swapping = false;
         this.emit();

@@ -867,6 +867,7 @@ export class Arena implements Scene {
     this.root.add(this.hitSparksView.root);
 
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      audio: ctx.audio,
       bladeDefinition: this.blade.definition,
       modelOf: weaponModelOf,
       tuning: ctx.tuning,

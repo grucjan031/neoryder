@@ -96,8 +96,8 @@ ani DOM, używa stałego kroku i przekazanego `EventBus` oraz `Rng`.
 W arenie [HeldItem](hands.md) wybiera przedmiot w ręku: LPM — atak/strzał,
 R — zamiana ostrze/broń. 1 dobywa ostrza, 2/3 wybierają slot broni i żądają jej dobycia;
 zmiana między broniami jest natychmiastowa. Ostrze → broń trwa `hands.swapS`,
-czeka na koniec ciosu, a w trakcie zamiany strzał jest
-zablokowany. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku
+czeka na koniec ciosu i pozwala zakończyć trwającą zmianę nowym kliknięciem
+LPM. Spust trafia wtedy do broni w tym samym kroku. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku
 PPM to celowanie (nie blok); środkowy przycisk (rzut) oraz PPM w trakcie zamiany
 natychmiast przywracają ostrze (szczegóły: [hands.md](hands.md)). Gunner oraz oba buildy strzeleckich
 hybryd zaczynają z bronią (`startHeld`). Przy `startHeld: "gun"` opcjonalne
@@ -494,6 +494,14 @@ wybuchy od kolizji i czasu, promień, deduplikacja, właściciel, statusy i rend
 `weaponsTest.test.ts` (nowe bronie, HUD, zasięg lasera i rzeczywista ściana Rapier).
 
 ## Modele broni i błysk wylotu
+
+Podczas [dobycia](hands.md#zamiana-i-kołysanie) karabiny i cięższe kategorie
+dłużej wyhamowują. W modelach ze scalonym korpusem `mountBolt` dodaje
+prowadnicę z ruchomym zamkiem na lewej ściance. Modele z własnymi ruchomymi
+częściami wykorzystują je bezpośrednio. W Pędniku podpora dłoni przesuwa się
+razem z pompą, w Paralaksie rozchodzą się osłony, a w Krośnie cofają się oba
+czółenka. Łuk rozkłada ramiona i lekko napina cięciwę z prawą dłonią na zaczepie.
+Próbny naciąg nie zmienia `Weapon.drawProgress` ani okna idealnego strzału.
 
 Opcjonalne pole `model` w danych broni (`weaponSchema.ts`) wskazuje plik
 `public/assets/models/<model>.glb` (blaster, pistol, rifle, scatter, sniper_rifle, beam,

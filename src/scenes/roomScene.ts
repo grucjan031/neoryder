@@ -1338,6 +1338,7 @@ export class RoomScene implements Scene {
     this.root.add(this.hitSparksView.root);
 
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      audio: ctx.audio,
       skinOf: (id) => this.run.loadout.skins?.[id],
       modulesOf: (id) => this.run.loadout.modules?.[id] ?? [],
       bladeDefinition: this.blade.definition,

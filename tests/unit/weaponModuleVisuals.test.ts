@@ -445,7 +445,12 @@ describe('widoczność bryły modułu z biodra', () => {
       const camera = new PerspectiveCamera(tuning.camera.fov, 16 / 9, 0.01, 10);
       camera.fov = viewmodelFov(camera);
       camera.updateProjectionMatrix();
-      view.place(camera.matrixWorld, 0, { held: 'gun', horizontalSpeed: 0 });
+      // Granice w spoczynku, po zakończeniu pierwszego dobycia.
+      for (let i = 0; i <= Math.ceil(tuning.hands.equip.introS * 10); i++)
+        view.place(camera.matrixWorld, 0.1, {
+          held: 'gun',
+          horizontalSpeed: 0,
+        });
       view.root.updateMatrixWorld(true);
       const module = moduleDefinitions.get(id)!;
       const visual = view.root.getObjectByName(

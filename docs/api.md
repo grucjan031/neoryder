@@ -1424,8 +1424,10 @@ held_item_changed: { owner: EntityId; held: HeldKind; weapon: string | null };
 // Komenda areny: hold blade|gun — natychmiastowy reset samego stanu ręki.
 ```
 
-Arena rozdziela wejście przed PlasmaBlade.step i Weapon.step. W zamianie blokuje
-atak, blok i rzut ostrzem oraz spust; PPM (w zamianie) i środkowy przycisk przerywają zamianę,
+Arena rozdziela wejście przed PlasmaBlade.step i Weapon.step. Nowe naciśnięcie
+ataku podczas już trwającej zamiany (dt > 0) kończy ją i trafia w tym samym
+kroku do przedmiotu docelowego. Trzymanie spustu i klik w kroku rozpoczęcia
+nie skracają zamiany. PPM (w zamianie) i środkowy przycisk przerywają zamianę,
 przywracają ostrze i przekazują wejście w tym samym kroku. `bladeBusy` oznacza stan
 inny niż idle, z wyjątkiem throwing (lot nie blokuje zamiany). Żądanie
 ostrze → broń czeka na koniec ruchu ostrza i nie wygasa; do tego czasu `bladeInput` nie ma ataku. Klawisz 1 żąda ostrza (`HeldItem.requestBlade()`),
@@ -1904,12 +1906,20 @@ Po `place` metoda `supportMatrix(): Matrix4 | null` zwraca macierz świata dla
 `socket_blade` lewej dłoni (tylko pojedyncze ostrze w ręku, ważna do kolejnej klatki).
 `FppBlaster` zawiera prawą dłoń i udostępnia `supportMatrix(): Matrix4 | null`
 w przestrzeni świata dla lewej dłoni (null przy braku węzła support).
+`FppBlaster.present(visible, holstering)` wyznacza moment podmiany modelu
+i chwytów. Ostatni opcjonalny argument `place` w `FppBlade` i `FppBlaster`
+przyjmuje bieżący stan `FppEquip`.
 `FppOffhand(bus, owner, tuning)` obsługuje lewą dłoń wolną/podpierającą,
-`place(cameraMatrix, frameDt, shown, twin, supportMatrix, supportPose?)` odczytuje wyłącznie
+`place(cameraMatrix, frameDt, shown, twin, supportMatrix, supportPose?, gripOpen?)` odczytuje wyłącznie
 stan renderu i zdarzenie `power_used` właściciela. Bliźniacze blokują gest mocy.
-`FppMotion.place(cameraMatrix, frameDt, horizontalSpeed, heldView?)` zwraca
-macierz kamery z opadem zamiany i kołysaniem; nie zmienia kamery ani symulacji.
-Sceny wywołują go raz na render, przekazując tę samą macierz przedmiotom i dłoniom.
+`FppMotion.place(cameraMatrix, frameDt, horizontalSpeed, equip?, sightAim?)` zwraca
+macierz kamery z ruchem dobycia i kołysaniem. `FppViewModel` krokowany raz na render
+przekazuje tę samą macierz przedmiotom i dłoniom. `FppEquip` odczytuje stan zamiany,
+nie zapisuje nic do symulacji ani replay. Opcjonalne `FppViewModelOptions.audio`
+przyjmuje `Pick<AudioSystem, 'play'>` z kontekstu sceny do udźwiękowienia zapłonu
+i pierwszego dobycia. Zmiany broni nadal korzystają z reguł zdarzeń audio.
+Sceny testowe z debugiem przekazują `equipPreview: true`, aby odczytać z URL
+`equipT` (0–1) i zatrzymać dobycie w wybranej klatce.
 
 ### Host runu (F3-07)
 

@@ -1,5 +1,6 @@
 import { Euler, Matrix4, Vector3 } from 'three';
 import type { Color, Object3D, Quaternion } from 'three';
+import type { FppEquip } from './fppEquip';
 import type { Tuning } from '../core/tuning';
 
 const smooth = (x: number) => {
@@ -77,10 +78,11 @@ export class FppBow {
     q: Quaternion,
     grip: Matrix4,
     glow: Color,
+    equip?: FppEquip,
   ): void {
     const m = this.motion;
     this.tension += (draw - this.tension) * (1 - Math.exp(-dt * m.follow));
-    const hold = this.tension;
+    const hold = this.tension + (equip?.bowPull ?? 0);
     const returnPhase = age / m.returnS;
     const followThrough =
       this.released * (1 - smooth((returnPhase - 0.23) / 0.77));
@@ -110,8 +112,9 @@ export class FppBow {
 
     const anchor = this.nock.position.copy(this.rest);
     anchor.z += cord * m.pullM;
-    this.upper(cord * m.flexRad, anchor);
-    this.lower(cord * m.flexRad, anchor);
+    const angle = cord * m.flexRad - (equip?.fold ?? 0);
+    this.upper(angle, anchor);
+    this.lower(angle, anchor);
     this.impulse.position.copy(anchor);
     this.impulse.visible = age > m.returnS * 0.75;
     this.impulse.scale.z = (anchor.z + 0.054) / (this.rest.z + 0.054);

@@ -66,6 +66,7 @@ export class FppOffhand {
     twin: boolean,
     support: Matrix4 | null = null,
     supportPose: HandPose = 'support',
+    gripOpen = 0,
   ): void {
     this.enabled = shown !== 'blade' || !twin;
     if (!this.enabled) this.elapsed = Infinity;
@@ -94,7 +95,9 @@ export class FppOffhand {
     const k = 1 - (1 - throwing) ** 3;
     const basePose =
       shown === 'gun' ? supportPose : support ? 'gripBlade' : 'relaxed';
-    if (t < g.windEnd) this.rig.setPose(basePose, g.wind.pose, amount);
+    if (!active && basePose === 'gripBlade' && gripOpen > 0)
+      this.rig.setPose(basePose, 'looseBlade', gripOpen);
+    else if (t < g.windEnd) this.rig.setPose(basePose, g.wind.pose, amount);
     else if (t < g.holdUntil) this.rig.setPose(g.wind.pose, g.out.pose, k);
     else this.rig.setPose(basePose, g.out.pose, amount);
     this.rig.straighten();

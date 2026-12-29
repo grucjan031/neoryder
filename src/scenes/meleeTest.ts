@@ -337,6 +337,8 @@ export class MeleeTest implements Scene {
     sceneCores(ctx).bind(this.blade, this.slots);
     this.arcDebug.visible = false;
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      audio: ctx.audio,
+      equipPreview: ctx.debug,
       bladeDefinition: this.initialBlade(),
       tuning: ctx.tuning,
     });

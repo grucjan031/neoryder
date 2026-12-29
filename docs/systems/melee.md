@@ -32,9 +32,9 @@ Właściciel: Walka wręcz. Kod: `src/combat/melee/` (`plasmaBlade.ts`, `bladeSc
 W arenie wejście rozdziela [HeldItem](hands.md): LPM tnie tylko z ostrzem w ręku,
 R zamienia ostrze/broń, a środkowy przycisk przy broni przywraca ostrze natychmiast
 i przekazuje rzut w tym samym kroku; PPM z bronią to celowanie (blok tylko z ostrzem). Okno parowania pozostaje
-liczone od kroku rozpoczęcia bloku. Podczas zamiany ostrze nie dostaje akcji
-ataku; żądanie dobycia broni podczas ciosu czeka na jego koniec, a kolejne kliknięcia
-nie przedłużają wtedy serii.
+liczone od kroku rozpoczęcia bloku. Nowy klik LPM podczas trwającego dobycia
+ostrza kończy zamianę i od razu zaczyna atak. Żądanie wyjęcia broni podczas
+ciosu czeka na jego koniec, a kolejne kliknięcia nie przedłużają wtedy serii.
 Lot ostrza nie blokuje zamiany i trwa również przy broni w ręku. Sceny testowe
 ostrza zachowują dotychczasowe sterowanie.
 
@@ -272,6 +272,12 @@ oraz tolerancję późnego kliknięcia.
 - Sprawdzenie w 30 s: `?scene=room-test&loadout=blade&debug=1`, w konsoli `god`, `kill all`, `spawn assaulter 1`; wciśnij PPM tuż przed ciosem. Zapytanie `meleeParries` w `roomScene` liczy sparowane ciosy gracza.
 
 ## Warianty ostrzy (F2-11)
+
+Przy [dobyciu](hands.md#zamiana-i-kołysanie) palce domykają się na rękojeści.
+Klinga wysuwa się od emitera wraz z końcówką i efektami. Inferno rozpala się
+stopniowo, Volt w dwóch impulsach, profil mgły łagodnie rozwija się do samego
+końca. Przy bliźniaczych druga klinga zapala się chwilę później, a oba końce
+kija jednocześnie. Chowanie wygasza klingę przed rozluźnieniem chwytu.
 
 Jedna klasa `PlasmaBlade`, różnice w danych `src/data/blades/<id>.json` (zod, `bladeDefinitions`) i w kształcie trafienia ciężkiego ataku (`heavyShape`: `arc` | `spin`). W arenie ekran buildu i parametr `?blade=<id>` mogą nadpisać wariant na cały run, jeśli dane ostrza pozwalają pokazać je graczowi. Pole `hidden` domyślnie jest `false`. Bliźniacze i dwustronne mają `hidden: true`. Wyposażenie lub zestaw z ukrytym ostrzem po odczycie wskazuje ostrze plazmowe. Do testów w scenie `melee-test` nadal służy komenda `blade <id>`, która przez `PlasmaBlade.setDefinition` zmienia wariant i resetuje stan ostrza.
 
