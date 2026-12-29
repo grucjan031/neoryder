@@ -627,6 +627,17 @@ export function garden(k, p) {
   };
   pine(4.6, Y_L0, -1.4, 0.6, 0.8);
   pine(14, Y_L1, -35.4, 2.4, 0.9);
+  // Patio za północnym przeszkleniem. Niskie sosny między podporami zostawiają widok na las.
+  for (const side of [-1, 1]) {
+    for (const [x, z, yaw, scale] of [
+      [7, -26.6, 0.4, 0.85],
+      [16, -22.4, 2.2, 0.7],
+      [25, -25.6, 1.5, 0.8],
+    ])
+      k.deco('run7_pine', side * x, 0, z, side * yaw, scale);
+    for (const x of [4, 12, 20])
+      k.deco('res_winter_garden_planter', side * x, 0, -22.6, 0);
+  }
   // Ogród na dachu piwnicy widać z holu, klatek i galerii.
   for (const [x, z, yaw, s] of [
     [-13.5, 20.5, 0.4, 1.25],

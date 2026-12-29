@@ -312,6 +312,10 @@ Gdy bryły z różnych materiałów mają nakładające się lica w jednej płas
 
 ## Audyt danych i oględziny
 
+W rezydencji (`run7`), metrze (`run16`), laboratorium (`run25`) i centrum dowodzenia (`run26`) wyposażenie rozmieszczają generatory pomieszczeń. Dodatkowe rozmieszczanie mebli pasami przez całą mapę (`finishRun`) kolidowało z bramkami, krawędzią peronu, kabinami i ekranami. W metrze trzeba zostawić wolną drogę od każdych drzwi do punktu powrotu pasażera na obu peronach.
+
+Po zmianach w układzie mebli uruchom generator danej mapy, np. `node tools/arenas/run/run16.mjs`, oraz `npm test -- tests/unit/mapCritical.test.ts`. Test sprawdza też narożnik serwerowni (`run12`), rampy w biosferze (`run19`) i przejście na nabrzeżu (`run28`). Pułapki sprawdza `node tools/maps/playerProbe.mjs run12 run28`. Punkty z raportu można obejrzeć w `?scene=map-walk&map=run16&debug=1` poleceniem `tp -2.2 7.6 -51 -16 -5`.
+
 `node tools/levels/mapAudit.mjs` podaje liczbę znalezisk dla każdej mapy. Po podaniu id wypisuje ścieżki JSON i współrzędne. Opcja `--json` zwraca pełne wyniki, a `--report` odświeża tabele i listy w raporcie. Test jednostkowy sprawdza osobny limit błędów dla każdej mapy w `tests/unit/mapAudit.baseline.json`. Po usunięciu błędów należy obniżyć odpowiedni limit.
 
 `node tools/screens/mapAudit.mjs bossRoom --tag before` uruchamia serwer i zapisuje dziesięć ujęć PNG. Użycie `--tag after` zapisuje drugą serię w sąsiednim katalogu. Scena audytu korzysta z renderu gry, zatrzymanej symulacji i osobnego zapisu w pamięci. Metodę pomiaru modeli, progi i ręcznie sprawdzone przykłady opisuje [raport audytu](../audits/mapAudit-report.md).

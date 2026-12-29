@@ -80,71 +80,6 @@ const LOOKS = {
         posts: false,
       });
   },
-  run7(F) {
-    F.avoid(14, -18, 2.6, 4.8);
-    F.avoid(16, -14, 2.6);
-    F.avoid(0, 31.4, 2.8, -4.8);
-    F.avoid(-12.9, -17.6, 2);
-    for (const y of [0, 4.8, -4.8])
-      strips(F, {
-        x: [-26, 26],
-        z: [-42, 32],
-        midsX: [-18, -6, 6, 18],
-        midsZ: [-37, -28, -16, -4, 10, 22],
-        y,
-        items: [
-          'res_wall_art_triptych',
-          { model: 'res_wall_art_triptych', scale: 0.7 },
-        ],
-        hang: 1.3,
-        lane: 0.8,
-        reach: 9,
-        space: 9,
-      });
-    F.avoid(13, 1.5, 2);
-    for (const y of [0, 4.8, -4.8]) {
-      const all = {
-        x: [-26, 26],
-        z: [-42, 32],
-        midsX: [-18, -6, 6, 18],
-        midsZ: [-34, -22, -10, 4, 18, 27],
-        y,
-      };
-      strips(F, {
-        ...all,
-        items: [
-          'run7_wall_scroll',
-          'res_armor_display_stand',
-          'run7_wall_armor',
-          'res_bonsai_pedestal',
-          'run7_wall_shoji',
-          'res_foyer_console',
-          'run7_wall_trophies',
-          'res_ficus_planter',
-        ],
-        lane: 1.8,
-        reach: 9,
-        space: 4,
-        aisle: 2,
-      });
-      F.scatter(
-        -24,
-        24,
-        -40,
-        30,
-        [
-          [['res_bonsai_pedestal', 0, 0, 0]],
-          [
-            ['res_coffee_table_marble', 0, 0, 0],
-            ['res_lounge_armchair', 0, 1.7, Math.PI],
-          ],
-          [['res_blade_display_pedestal', 0, 0, 0]],
-          [['res_abstract_sculpture', 0, 0, 0.4]],
-        ],
-        { y, step: 12, margin: 2.2 },
-      );
-    }
-  },
   run9(F) {
     // Pomarańczowa ściana galerii.
     F.hug(
@@ -338,86 +273,6 @@ const LOOKS = {
       range: 10,
     });
   },
-  run16(F) {
-    // Wolny widok od wejścia na bramki.
-    for (const z of [6, 10, 14, 18, 22]) F.avoid(0, z, 2.6);
-    // Tył kiosku był czarną płytą, a hale puste.
-    F.hug(-13.5, -2, ['mtr_citylight', 'off_whiteboard_wall'], {
-      mid: -25,
-      sides: [-1],
-      hang: 0.9,
-      lane: 0.4,
-      reach: 4,
-      space: 0.8,
-    });
-    for (const y of [0, -5])
-      F.scatter(
-        -13,
-        13,
-        -25,
-        26,
-        [
-          [['mtr_bench', 0, 0, 0]],
-          [['mtr_bin', 0, 0, 0]],
-          [['bw_planter_bio', 0, 0, 0]],
-          [['mtr_help_point', 0, 0, 0]],
-        ],
-        { y, step: 5.5, margin: 1.6 },
-      );
-    for (const y of [0, -5]) {
-      const all = {
-        x: [-32, 32],
-        z: [-28, 28],
-        midsX: [-22, -8, 0, 8, 22],
-        midsZ: [-21, -8, 0, 8, 20],
-        y,
-      };
-      strips(F, {
-        ...all,
-        items: [
-          'mtr_citylight',
-          'mtr_ticket_machine',
-          'mtr_bench',
-          'bw_stn_vending',
-          'mtr_help_point',
-          'bw_stn_locker_wall',
-          'mtr_bin',
-        ],
-        lane: 1.8,
-        reach: 12,
-        space: 3,
-        aisle: 1.8,
-      });
-      strips(F, {
-        ...all,
-        items: [
-          'off_whiteboard_wall',
-          'off_whiteboard_wall',
-          'off_whiteboard_wall',
-        ],
-        hang: 1.1,
-        lane: 1,
-        reach: 12,
-        space: 3,
-      });
-      F.scatter(
-        -14,
-        14,
-        -26,
-        27,
-        [
-          [
-            ['mtr_bench', 0, 0, 0],
-            ['mtr_bench', 0, 0.9, Math.PI],
-          ],
-          [['bw_stn_info_totem', 0, 0, 0]],
-          [['bw_stn_suitcase_pile', 0, 0, 0.4]],
-          [['bw_planter_bio', 0, 0, 0]],
-        ],
-        { y, step: 9, margin: 2 },
-      );
-    }
-  },
   run17(F) {
     F.avoid(-19.6, -23.4, 1.8);
     F.avoid(10.5, 2.2, 2.8, -6);
@@ -554,89 +409,6 @@ const LOOKS = {
       posts: false,
     });
   },
-  run25(F) {
-    // Beżowe bloki powtarzały się w każdej sali: strefy dostają własne okładziny.
-    const all = {
-      x: [-30, 30],
-      z: [-24, 24],
-      midsX: [-22, -10, 0, 10, 22],
-      midsZ: [-17, -8, 0, 8, 17],
-    };
-    strips(F, {
-      ...all,
-      items: [
-        'run25_wall_lab',
-        'run25_wall_specimen',
-        'lab_chem_fume_hood',
-        'run25_wall_pipes',
-        'bw_sample_fridge',
-        'lab_centrifuge_bench',
-        'run25_wall_broken',
-      ],
-      lane: 1.8,
-      reach: 10,
-      space: 2.5,
-      aisle: 1.8,
-    });
-  },
-  run26(F) {
-    for (const y of [0, -4.8]) {
-      const all = {
-        x: [-30, 30],
-        z: [-26, 26],
-        midsX: [-22, -10, 0, 10, 22],
-        midsZ: [-18, -8, 0, 8, 18],
-        y,
-      };
-      const west = [
-        'lab_classified_cabinet',
-        'off_filing_cabinet',
-        'lab_corkboard_evidence',
-        'lab_briefing_holotable',
-        'off_server_rack',
-      ];
-      const east = [
-        'brk_rifle_rack',
-        'lab_prototype_weapon_rack',
-        'brk_lockers',
-        'met_radio_rack',
-      ];
-      strips(F, {
-        ...all,
-        x: [-30, 0],
-        midsX: [-22, -10],
-        items: west.filter(
-          (m) => m !== 'lab_corkboard_evidence' && m !== 'off_server_rack',
-        ),
-        lane: 1.8,
-        reach: 9,
-        space: 3,
-        aisle: 1.8,
-      });
-      strips(F, {
-        ...all,
-        x: [0, 30],
-        midsX: [10, 22],
-        items: east,
-        lane: 1.8,
-        reach: 9,
-        space: 3,
-        aisle: 1.8,
-      });
-      strips(F, {
-        ...all,
-        items: [
-          'lab_corkboard_evidence',
-          'fus_whiteboard_equations',
-          'off_whiteboard_wall',
-        ],
-        hang: 1,
-        lane: 1,
-        reach: 9,
-        space: 3.5,
-      });
-    }
-  },
 };
 
 export function finishRun(arena, id) {
@@ -676,7 +448,7 @@ export function finishRun(arena, id) {
         ].includes(key)
       )
         walk(value);
-    if (['run1', 'run7'].includes(id))
+    if (id === 'run1')
       for (const l of room.lights)
         F.avoid(l.position.x, l.position.z, 1.4, l.position.y - 3);
     F.beStrict();

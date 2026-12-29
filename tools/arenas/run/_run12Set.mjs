@@ -382,7 +382,7 @@ export function technical(k) {
   // Koryta kabli nad szeregami szaf i skrzynki zasilania przy matrycy.
   for (const x of [9.6, 16.9])
     deco(k, 'fus_overhead_cable_tray', x, 2.95, -13.35, Q);
-  for (const x of [9.6, 16.4]) prop(k, 'fus_junction_box', x, -18.45);
+  for (const x of [9.6, 17]) prop(k, 'fus_junction_box', x, -18.45);
   k.light(13, 1.4, -17.2, COLOR.green, 16, 6);
   // Panele techniczne zamiast tynku i zielone listwy statusu między szafami.
   for (const [x, z, w, d] of [

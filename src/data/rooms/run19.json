@@ -4714,9 +4714,9 @@
       "bullets": false,
       "material": "metal",
       "position": {
-        "x": 21.881538967776184,
+        "x": 14.529610817685533,
         "y": 1,
-        "z": 8.840715604615523
+        "z": 18.59705378511864
       },
       "rotation": {
         "x": 0,
@@ -8594,9 +8594,9 @@
     {
       "model": "bio_pod",
       "position": {
-        "x": 21.881538967776184,
+        "x": 14.529610817685533,
         "y": 0,
-        "z": 8.840715604615523
+        "z": 18.59705378511864
       },
       "yaw": 0
     },
@@ -9931,16 +9931,6 @@
     {
       "model": "bio_fern",
       "position": {
-        "x": 12.82,
-        "y": 0,
-        "z": 19.04
-      },
-      "scale": 0.96,
-      "yaw": 4.33
-    },
-    {
-      "model": "bio_bush",
-      "position": {
         "x": -26.72,
         "y": 0,
         "z": -12.12
@@ -9949,7 +9939,7 @@
       "yaw": 4.86
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": -24.97,
         "y": 0,
@@ -9959,7 +9949,7 @@
       "yaw": 1.87
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 16.95,
         "y": 0,
@@ -9969,7 +9959,7 @@
       "yaw": 2.83
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 19.05,
         "y": 0,
@@ -9979,7 +9969,7 @@
       "yaw": 4.7
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": 5.29,
         "y": 0,
@@ -9989,7 +9979,7 @@
       "yaw": 0.08
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 8.37,
         "y": 0,
@@ -9999,7 +9989,7 @@
       "yaw": 1.47
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 20.82,
         "y": 0,
@@ -10009,7 +9999,7 @@
       "yaw": 0.46
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": -4.12,
         "y": 0,
@@ -10019,7 +10009,7 @@
       "yaw": 5.75
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 18.02,
         "y": 0,
@@ -10029,7 +10019,7 @@
       "yaw": 1.17
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": -20.01,
         "y": 0,
@@ -10039,7 +10029,7 @@
       "yaw": 2.4
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": 12.64,
         "y": 0,
@@ -10049,7 +10039,7 @@
       "yaw": 2.43
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 13.33,
         "y": 0,
@@ -10059,7 +10049,7 @@
       "yaw": 1.16
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 13.44,
         "y": 0,
@@ -10069,7 +10059,7 @@
       "yaw": 5.23
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": 18.2,
         "y": 0,
@@ -10079,7 +10069,7 @@
       "yaw": 5.9
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": -3.52,
         "y": 0,
@@ -10089,7 +10079,7 @@
       "yaw": 4.93
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 9.53,
         "y": 0,
@@ -10099,7 +10089,7 @@
       "yaw": 4.86
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": -30.72,
         "y": 0,
@@ -10109,7 +10099,7 @@
       "yaw": 3.81
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 26.71,
         "y": 0,
@@ -10119,7 +10109,7 @@
       "yaw": 1.29
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 12.54,
         "y": 0,
@@ -10129,7 +10119,7 @@
       "yaw": 2.41
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": 7.58,
         "y": 0,
@@ -10139,7 +10129,7 @@
       "yaw": 2.1
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": -25.37,
         "y": 0,
@@ -10149,7 +10139,7 @@
       "yaw": 4.28
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 4.84,
         "y": 0,
@@ -10159,7 +10149,7 @@
       "yaw": 4.68
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": 16.34,
         "y": 0,
@@ -10169,7 +10159,7 @@
       "yaw": 1.9
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 27.55,
         "y": 0,
@@ -10179,7 +10169,7 @@
       "yaw": 6.09
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": 3.69,
         "y": 0,
@@ -10189,7 +10179,7 @@
       "yaw": 2.55
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": -22.15,
         "y": 0,
@@ -10199,7 +10189,7 @@
       "yaw": 4.73
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 23.12,
         "y": 0,
@@ -10209,7 +10199,7 @@
       "yaw": 4.03
     },
     {
-      "model": "bio_bush",
+      "model": "bio_fern",
       "position": {
         "x": -5.02,
         "y": 0,
@@ -10219,7 +10209,7 @@
       "yaw": 4.91
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_bush",
       "position": {
         "x": -10.67,
         "y": 0,
@@ -10229,7 +10219,7 @@
       "yaw": 4.01
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush_blue",
       "position": {
         "x": 24.29,
         "y": 0,
@@ -10239,17 +10229,7 @@
       "yaw": 3.56
     },
     {
-      "model": "bio_bush",
-      "position": {
-        "x": 13.88,
-        "y": 0,
-        "z": 18.46
-      },
-      "scale": 1.11,
-      "yaw": 1.77
-    },
-    {
-      "model": "bio_bush_blue",
+      "model": "bio_fern",
       "position": {
         "x": 23.06,
         "y": 0,
@@ -10259,7 +10239,7 @@
       "yaw": 4.31
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush",
       "position": {
         "x": -8.16,
         "y": 0,
@@ -10269,7 +10249,7 @@
       "yaw": 0.58
     },
     {
-      "model": "bio_bush",
+      "model": "bio_bush_blue",
       "position": {
         "x": -5.6,
         "y": 0,
@@ -10279,7 +10259,7 @@
       "yaw": 6.12
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_fern",
       "position": {
         "x": 27.49,
         "y": 0,
@@ -10289,7 +10269,7 @@
       "yaw": 0.94
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush",
       "position": {
         "x": 13.64,
         "y": 0,
@@ -10299,7 +10279,7 @@
       "yaw": 1.31
     },
     {
-      "model": "bio_bush",
+      "model": "bio_bush_blue",
       "position": {
         "x": 19.13,
         "y": 0,
@@ -10309,7 +10289,7 @@
       "yaw": 0.86
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_fern",
       "position": {
         "x": -3.58,
         "y": 0,
@@ -10319,7 +10299,7 @@
       "yaw": 5.42
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush",
       "position": {
         "x": 6.11,
         "y": 0,
@@ -10329,7 +10309,7 @@
       "yaw": 4.24
     },
     {
-      "model": "bio_bush",
+      "model": "bio_bush_blue",
       "position": {
         "x": 7.91,
         "y": 0,
@@ -10339,7 +10319,7 @@
       "yaw": 4.06
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_fern",
       "position": {
         "x": -6.34,
         "y": 0,
@@ -10349,7 +10329,7 @@
       "yaw": 2.18
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush",
       "position": {
         "x": -2.71,
         "y": 0,
@@ -10359,7 +10339,7 @@
       "yaw": 3.96
     },
     {
-      "model": "bio_bush",
+      "model": "bio_bush_blue",
       "position": {
         "x": 10.78,
         "y": 0,
@@ -10369,7 +10349,7 @@
       "yaw": 4.77
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_fern",
       "position": {
         "x": 23.29,
         "y": 0,
@@ -10379,7 +10359,7 @@
       "yaw": 1.24
     },
     {
-      "model": "bio_fern",
+      "model": "bio_bush",
       "position": {
         "x": -24.77,
         "y": 0,
@@ -10389,7 +10369,7 @@
       "yaw": 1.23
     },
     {
-      "model": "bio_bush",
+      "model": "bio_bush_blue",
       "position": {
         "x": -18.67,
         "y": 0,
@@ -10399,7 +10379,7 @@
       "yaw": 0.33
     },
     {
-      "model": "bio_bush_blue",
+      "model": "bio_fern",
       "position": {
         "x": 30.82,
         "y": 0,
@@ -10431,6 +10411,16 @@
     {
       "model": "bio_mushrooms",
       "position": {
+        "x": 12.66,
+        "y": 0,
+        "z": 19.06
+      },
+      "scale": 1.03,
+      "yaw": 0.82
+    },
+    {
+      "model": "bio_flowers_violet",
+      "position": {
         "x": 2.41,
         "y": 0,
         "z": 30.72
@@ -10439,7 +10429,7 @@
       "yaw": 6.25
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 10.38,
         "y": 0,
@@ -10449,7 +10439,7 @@
       "yaw": 5.57
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -8.98,
         "y": 0,
@@ -10459,7 +10449,7 @@
       "yaw": 2.26
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 10.98,
         "y": 0,
@@ -10469,7 +10459,7 @@
       "yaw": 4.42
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 9.11,
         "y": 0,
@@ -10479,7 +10469,7 @@
       "yaw": 5.61
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -18.36,
         "y": 0,
@@ -10489,7 +10479,7 @@
       "yaw": 5.79
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -27.61,
         "y": 0,
@@ -10499,7 +10489,7 @@
       "yaw": 3.4
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 4.43,
         "y": 0,
@@ -10509,7 +10499,7 @@
       "yaw": 1.34
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 21.94,
         "y": 0,
@@ -10519,7 +10509,7 @@
       "yaw": 1.04
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 8.21,
         "y": 0,
@@ -10529,7 +10519,7 @@
       "yaw": 3.66
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -28.44,
         "y": 0,
@@ -10539,7 +10529,7 @@
       "yaw": 5.74
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 4.44,
         "y": 0,
@@ -10549,7 +10539,7 @@
       "yaw": 1.76
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 29.4,
         "y": 0,
@@ -10559,7 +10549,7 @@
       "yaw": 4.01
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 8.3,
         "y": 0,
@@ -10569,7 +10559,7 @@
       "yaw": 2.28
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -7.32,
         "y": 0,
@@ -10579,7 +10569,7 @@
       "yaw": 3.91
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -29.75,
         "y": 0,
@@ -10589,7 +10579,7 @@
       "yaw": 1.56
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -3.9,
         "y": 0,
@@ -10599,7 +10589,7 @@
       "yaw": 1.58
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 4.72,
         "y": 0,
@@ -10609,7 +10599,7 @@
       "yaw": 3.56
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 5.44,
         "y": 0,
@@ -10619,7 +10609,7 @@
       "yaw": 1.21
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -5.66,
         "y": 0,
@@ -10629,7 +10619,7 @@
       "yaw": 1.08
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -16.34,
         "y": 0,
@@ -10639,7 +10629,7 @@
       "yaw": 0.25
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -4.08,
         "y": 0,
@@ -10649,7 +10639,7 @@
       "yaw": 5.75
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 8.11,
         "y": 0,
@@ -10659,7 +10649,7 @@
       "yaw": 4.22
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 15.75,
         "y": 0,
@@ -10669,7 +10659,7 @@
       "yaw": 2.93
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 24.42,
         "y": 0,
@@ -10679,7 +10669,7 @@
       "yaw": 4.19
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 24.73,
         "y": 0,
@@ -10689,7 +10679,7 @@
       "yaw": 1.72
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -12.56,
         "y": 0,
@@ -10699,7 +10689,7 @@
       "yaw": 4.92
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -29.93,
         "y": 0,
@@ -10709,7 +10699,7 @@
       "yaw": 5.18
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -3.44,
         "y": 0,
@@ -10719,7 +10709,7 @@
       "yaw": 1.14
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 13.19,
         "y": 0,
@@ -10729,7 +10719,7 @@
       "yaw": 4.83
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -2.89,
         "y": 0,
@@ -10739,7 +10729,7 @@
       "yaw": 2.45
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 28.1,
         "y": 0,
@@ -10749,7 +10739,7 @@
       "yaw": 3.55
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 12.58,
         "y": 0,
@@ -10759,7 +10749,7 @@
       "yaw": 0.34
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -16.19,
         "y": 0,
@@ -10769,7 +10759,7 @@
       "yaw": 4.5
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -4.73,
         "y": 0,
@@ -10779,7 +10769,7 @@
       "yaw": 1.17
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -2.48,
         "y": 0,
@@ -10789,7 +10779,7 @@
       "yaw": 3.51
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 23.49,
         "y": 0,
@@ -10799,7 +10789,7 @@
       "yaw": 2.24
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -12.35,
         "y": 0,
@@ -10809,7 +10799,7 @@
       "yaw": 4.91
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -11.95,
         "y": 0,
@@ -10819,7 +10809,7 @@
       "yaw": 1.84
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 16.38,
         "y": 0,
@@ -10829,7 +10819,7 @@
       "yaw": 1.1
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -9.51,
         "y": 0,
@@ -10839,7 +10829,7 @@
       "yaw": 2.74
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 6.14,
         "y": 0,
@@ -10849,7 +10839,7 @@
       "yaw": 5.02
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -8.09,
         "y": 0,
@@ -10859,7 +10849,7 @@
       "yaw": 1.3
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 18.52,
         "y": 0,
@@ -10869,7 +10859,7 @@
       "yaw": 5.79
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -23.11,
         "y": 0,
@@ -10879,7 +10869,7 @@
       "yaw": 2.06
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 22.63,
         "y": 0,
@@ -10889,7 +10879,7 @@
       "yaw": 6.04
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -8.93,
         "y": 0,
@@ -10899,7 +10889,7 @@
       "yaw": 3.29
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -21.75,
         "y": 0,
@@ -10909,7 +10899,7 @@
       "yaw": 1.7
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 13.84,
         "y": 0,
@@ -10919,7 +10909,7 @@
       "yaw": 3.19
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -3.38,
         "y": 0,
@@ -10929,7 +10919,7 @@
       "yaw": 4.13
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 9.55,
         "y": 0,
@@ -10939,7 +10929,7 @@
       "yaw": 2.54
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": -28.01,
         "y": 0,
@@ -10949,7 +10939,7 @@
       "yaw": 5.8
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": -23.18,
         "y": 0,
@@ -10959,7 +10949,7 @@
       "yaw": 2.88
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": -7.84,
         "y": 0,
@@ -10969,7 +10959,7 @@
       "yaw": 4.28
     },
     {
-      "model": "bio_mushrooms",
+      "model": "bio_flowers_violet",
       "position": {
         "x": 7.84,
         "y": 0,
@@ -10979,7 +10969,7 @@
       "yaw": 5.26
     },
     {
-      "model": "bio_flowers_violet",
+      "model": "bio_flowers_gold",
       "position": {
         "x": 22.92,
         "y": 0,
@@ -10989,7 +10979,7 @@
       "yaw": 5.12
     },
     {
-      "model": "bio_flowers_gold",
+      "model": "bio_mushrooms",
       "position": {
         "x": 19.48,
         "y": 0,
@@ -10997,16 +10987,6 @@
       },
       "scale": 0.91,
       "yaw": 2.56
-    },
-    {
-      "model": "bio_mushrooms",
-      "position": {
-        "x": -12.61,
-        "y": 0,
-        "z": 5
-      },
-      "scale": 1.08,
-      "yaw": 2.29
     },
     {
       "model": "bio_fern_lime",
@@ -11291,6 +11271,16 @@
     {
       "model": "bio_fern_lime",
       "position": {
+        "x": -12.85,
+        "y": 0,
+        "z": 4.67
+      },
+      "scale": 0.7,
+      "yaw": 4.61
+    },
+    {
+      "model": "bio_fern",
+      "position": {
         "x": 22.24,
         "y": 0,
         "z": 4.18
@@ -11299,7 +11289,7 @@
       "yaw": 2.32
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": 12,
         "y": 0,
@@ -11309,7 +11299,7 @@
       "yaw": 1.23
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 13,
         "y": 0,
@@ -11319,7 +11309,7 @@
       "yaw": 6.12
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": -23.81,
         "y": 0,
@@ -11329,7 +11319,7 @@
       "yaw": 1.57
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 18.04,
         "y": 0,
@@ -11339,7 +11329,7 @@
       "yaw": 5.66
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": -23.11,
         "y": 0,
@@ -11349,7 +11339,7 @@
       "yaw": 5.53
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 29.22,
         "y": 0,
@@ -11359,7 +11349,7 @@
       "yaw": 0.87
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": 14.3,
         "y": 0,
@@ -11369,7 +11359,7 @@
       "yaw": 3.13
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": -2.67,
         "y": 0,
@@ -11379,7 +11369,7 @@
       "yaw": 2.65
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": 19.27,
         "y": 0,
@@ -11389,7 +11379,7 @@
       "yaw": 4.57
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 3.1,
         "y": 0,
@@ -11399,7 +11389,7 @@
       "yaw": 1.05
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": 28.76,
         "y": 0,
@@ -11409,7 +11399,7 @@
       "yaw": 5.64
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 19.56,
         "y": 0,
@@ -11419,7 +11409,7 @@
       "yaw": 0.64
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": 20.49,
         "y": 0,
@@ -11429,7 +11419,7 @@
       "yaw": 4.75
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 21.54,
         "y": 0,
@@ -11439,7 +11429,7 @@
       "yaw": 2.23
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": -31.04,
         "y": 0,
@@ -11449,7 +11439,7 @@
       "yaw": 5.14
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": 22.11,
         "y": 0,
@@ -11459,7 +11449,7 @@
       "yaw": 1.12
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": -3.3,
         "y": 0,
@@ -11469,7 +11459,7 @@
       "yaw": 5.2
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": -4.19,
         "y": 0,
@@ -11479,7 +11469,7 @@
       "yaw": 4.87
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": 5.29,
         "y": 0,
@@ -11489,7 +11479,7 @@
       "yaw": 5.24
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": -20.71,
         "y": 0,
@@ -11499,7 +11489,7 @@
       "yaw": 3.91
     },
     {
-      "model": "bio_fern",
+      "model": "bio_fern_lime",
       "position": {
         "x": -14.07,
         "y": 0,
@@ -11509,7 +11499,7 @@
       "yaw": 1.99
     },
     {
-      "model": "bio_fern_lime",
+      "model": "bio_fern",
       "position": {
         "x": -15,
         "y": 0,
@@ -11517,6 +11507,16 @@
       },
       "scale": 0.77,
       "yaw": 2.08
+    },
+    {
+      "model": "bio_fern_lime",
+      "position": {
+        "x": 21.45,
+        "y": 0,
+        "z": 8.39
+      },
+      "scale": 0.73,
+      "yaw": 6.18
     },
     {
       "model": "bio_fern",
@@ -12087,26 +12087,6 @@
       },
       "scale": 0.63,
       "yaw": 5.22
-    },
-    {
-      "model": "bio_fern_lime",
-      "position": {
-        "x": -23.06,
-        "y": 0,
-        "z": -3
-      },
-      "scale": 0.72,
-      "yaw": 0.58
-    },
-    {
-      "model": "bio_fern",
-      "position": {
-        "x": -19.08,
-        "y": 0,
-        "z": 10.79
-      },
-      "scale": 0.7,
-      "yaw": 6.2
     },
     {
       "model": "bio_bush",

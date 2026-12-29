@@ -3,7 +3,6 @@
 // z Wielkim Dwukondygnacyjnym Salonem (H = 9.6 m), działającą windą piwniczną `elevators[0]`,
 // 4 dwubiegowymi klatkami schodowymi, Tablicą Śledczą „Iskra”, Salą Tortur i panoramą nocnego lasu.
 // Projekt: docs/maps/run7.md. Generator jest w pełni deterministyczny.
-import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { fitBodies } from './_fitBodies.mjs';
@@ -579,7 +578,6 @@ export default function generate() {
     navigationMaxRiseM: 0.55,
     navigationHeadroomM: 2.2,
   });
-  finishRun(k.arena, 'run7');
   return k.arena;
 }
 

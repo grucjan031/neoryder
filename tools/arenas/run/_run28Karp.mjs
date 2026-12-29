@@ -772,8 +772,8 @@ function quay(k, m) {
   m.put('city_vending', -6.4, 20.4, PI);
   m.put('city_dumpster', 10.4, 20.2, PI);
   k.deco('city_trash_bags', 12, 0, 20.2, 0.4);
-  m.put('port_container_20_ochre', -22.6, 18.6, Q);
-  m.put('trm_pallet_wrapped', -19.6, 19.9, 0.2);
+  m.put('port_container_20_ochre', -22.75, 19.55, 0);
+  m.put('trm_pallet_wrapped', -18.7, 19.9, 0.2);
   m.put('trm_pallet_wrapped', -18.4, 16.4, 1.2);
   m.put('trm_crate_long', 7.4, 17, 0.4);
   m.put('kz_barrels', -8.4, 16.6, 0.5);

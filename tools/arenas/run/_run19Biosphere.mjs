@@ -273,14 +273,18 @@ function furniture(k) {
     });
   }
   for (const [deg, r] of [
-    [68, 23.6],
+    [38, 23.6],
     [-52, 23.6],
     [119, 23.6],
     [-128, 23.6],
     [172, 23.4],
     [-172, 23.4],
-  ])
-    put('bio_pod', ...polar(deg, r), 0, 1.3, [1.3, 2, 1.3]);
+  ]) {
+    const [x, z] = polar(deg, r);
+    if (skyGap(x, z) <= 1.5)
+      throw new Error(`Kapsuła przy ${deg}° wchodzi na kładkę lub rampę.`);
+    put('bio_pod', x, z, 0, 1.3, [1.3, 2, 1.3]);
+  }
   // Szafki techniczne z mechanizmami (_run19Life.mjs).
   for (const { x, z, yaw } of PUMPS)
     put('bio_pump', x, z, yaw, 1.5, [1.5, 1.56, 0.5]);
