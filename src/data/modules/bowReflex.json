@@ -1,0 +1,25 @@
+{
+  "id": "bowReflex",
+  "name": "Serwa refleksowe",
+  "description": "Czas naciągu krótszy o 20% kosztem 10% obrażeń bezpośrednich.",
+  "gen": 2,
+  "slot": "grip",
+  "visual": {
+    "shape": "angled",
+    "color": "amber"
+  },
+  "weaponIds": ["pulseBow"],
+  "tags": ["#bowReflex"],
+  "patches": [
+    {
+      "op": "mul",
+      "path": "draw.durationS",
+      "value": 0.8
+    },
+    {
+      "op": "mul",
+      "path": "damage",
+      "value": 0.9
+    }
+  ]
+}

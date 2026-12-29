@@ -79,6 +79,10 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
     'arc_caster',
     'cluster_launcher',
     'mag_crossbow',
+    'pulse_bow',
+    'kinetic_scatter',
+    'loom',
+    'parallax',
   ];
   const blades = ['plasma_blade', 'blade_twin', 'blade_staff'];
 
@@ -107,16 +111,23 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
   it.each(guns)(
     '%s: mieści się w budżecie broni z docs/assets.md',
     async (model) => {
-      // Szlif FPP (runda 2): szczegóły z oczu gracza, ale broń nadal ≤ 1000 trójkątów.
       const count = triangles(await load(model));
       if (rifles.includes(model)) {
         expect(count).toBeGreaterThanOrEqual(6000);
         expect(count).toBeLessThanOrEqual(14000);
-      } else if (sidearms.includes(model)) {
+      } else if (
+        sidearms.includes(model) ||
+        model === 'kinetic_scatter' ||
+        model === 'loom' ||
+        model === 'parallax'
+      ) {
         expect(count).toBeGreaterThanOrEqual(3000);
         expect(count).toBeLessThanOrEqual(7000);
-      } else {
+      } else if (model === 'sniper_rifle') {
         expect(count).toBeLessThanOrEqual(GUN_BUDGET);
+      } else {
+        expect(count).toBeGreaterThanOrEqual(3000);
+        expect(count).toBeLessThanOrEqual(4500);
       }
     },
   );

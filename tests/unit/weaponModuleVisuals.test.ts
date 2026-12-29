@@ -762,6 +762,12 @@ describe('widok przez optykę w ADS', () => {
       const camera = new Matrix4().makeRotationY(0.3).setPosition(3, 2, 1);
       view.place(camera, 1 / 60, { held: 'gun', horizontalSpeed: 4, aim: 1 });
       const visual = view.root.getObjectByName(`module_${shape}`)!;
+      const def = weaponDefinitions.get(weapon);
+      if (def?.fireMode === 'lob' && def.draw) {
+        expect(visual).toBeUndefined();
+        expect(view.adsEye()).toBeUndefined();
+        return;
+      }
       const target = visual.getObjectByName('module_ads_sight')!;
       const rear = visual.getObjectByName('module_ads_rear')!;
       const inCamera = target
@@ -803,6 +809,30 @@ describe('widok przez optykę w ADS', () => {
       );
       ray.layers.enableAll();
       expect(ray.intersectObjects(opaque, false)).toHaveLength(0);
+      if (shape !== 'scope') {
+        const markMesh = mark as Mesh;
+        markMesh.geometry.computeBoundingBox();
+        const footprint = markMesh.geometry
+          .boundingBox!.clone()
+          .applyMatrix4(camera.clone().invert().multiply(markMesh.matrixWorld))
+          .getSize(new Vector3());
+        expect(footprint.x).toBeCloseTo(footprint.y, 5);
+        // Cały znak mieści się w oknie, również przy dolnej krawędzi emitera holo.
+        for (const [x, y] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ] as const) {
+          const sample = inCamera
+            .clone()
+            .add(
+              new Vector3(x * footprint.x * 0.52, y * footprint.y * 0.52, 0),
+            );
+          ray.ray.direction.copy(sample).normalize().transformDirection(camera);
+          expect(ray.intersectObjects(opaque, false)).toHaveLength(0);
+        }
+      }
       if (shape === 'scope') {
         expect(ray.intersectObjects(all, false)).toHaveLength(0);
         const reticle = visual.getObjectByName('optic_reticle')!;
@@ -835,72 +865,72 @@ describe('widok przez optykę w ADS', () => {
 });
 
 describe('przyrządy mechaniczne w ADS', () => {
-  it.each([...weaponDefinitions.values()])(
-    '$id',
-    async ({ id, model, ironSight }) => {
-      expect(ironSight).toBeDefined();
-      const loader = mockModelFiles();
-      const blade = vi
-        .spyOn(FppBlade.prototype, 'load')
-        .mockResolvedValue(undefined);
-      const bus = new EventBus();
-      const view = new FppViewModel(bus, 1, { modelOf: () => model });
-      try {
-        bus.emit('weapon_switched', { owner: 1, weapon: id, slot: 0 });
-        await view.load();
-        view.place(new Matrix4(), 1 / 60, {
-          held: 'gun',
-          horizontalSpeed: 4,
-          aim: 0.5,
-        });
-        const camera = new PerspectiveCamera(tuning.camera.fov, 16 / 9);
-        camera.position.set(2, 3, 4);
-        camera.rotation.set(0.17, 0.27, 0.1, 'YXZ');
-        camera.updateMatrixWorld();
-        view.place(camera.matrixWorld, 1 / 60, {
-          held: 'gun',
-          horizontalSpeed: 4,
-          aim: 1,
-        });
-        for (const point of [ironSight!.rear, ironSight!.front]) {
-          const target = view.root
-            .getObjectByName(model!)!
-            .localToWorld(new Vector3(...point));
-          expect(camera.worldToLocal(target.clone()).z).toBeLessThan(0);
-          const projected = target.project(camera);
-          expect(projected.x).toBeCloseTo(0, 5);
-          expect(projected.y).toBeCloseTo(0, 5);
-        }
-        const eye = view.adsEye()!;
-        const relief =
-          ironSight!.eyeReliefM ?? tuning.player.aim.ironEyeReliefM;
-        expect(
-          new Vector3(...eye).distanceTo(new Vector3(...ironSight!.rear)),
-        ).toBeCloseTo(relief, 6);
-        const ray = new Raycaster(
-          camera.position,
-          camera.getWorldDirection(new Vector3()),
-        );
-        ray.layers.enableAll();
-        expect(
-          ray
-            .intersectObjects(visibleAdsMeshes(view.root), false)
-            .map(({ object }) => object.name),
-        ).toEqual([]);
-        expect(view.setAdsEye([eye[0] + 0.01, eye[1], eye[2]])).toBe(true);
-        expect(view.adsEye()?.[0]).toBeCloseTo(eye[0] + 0.01, 6);
-        expect(view.setAdsEye(null)).toBe(true);
-        expect(view.adsEye()).toEqual(eye);
-        expectAxialRecoil(view, bus, id, camera.matrixWorld, () =>
-          view.root
-            .getObjectByName(model!)!
-            .localToWorld(new Vector3(...ironSight!.front)),
-        );
-      } finally {
-        view.dispose();
-        blade.mockRestore();
-        loader.mockRestore();
+  it.each(
+    [...weaponDefinitions.values()].filter(
+      (def) => !(def.fireMode === 'lob' && def.draw),
+    ),
+  )('$id', async ({ id, model, ironSight }) => {
+    expect(ironSight).toBeDefined();
+    const loader = mockModelFiles();
+    const blade = vi
+      .spyOn(FppBlade.prototype, 'load')
+      .mockResolvedValue(undefined);
+    const bus = new EventBus();
+    const view = new FppViewModel(bus, 1, { modelOf: () => model });
+    try {
+      bus.emit('weapon_switched', { owner: 1, weapon: id, slot: 0 });
+      await view.load();
+      view.place(new Matrix4(), 1 / 60, {
+        held: 'gun',
+        horizontalSpeed: 4,
+        aim: 0.5,
+      });
+      const camera = new PerspectiveCamera(tuning.camera.fov, 16 / 9);
+      camera.position.set(2, 3, 4);
+      camera.rotation.set(0.17, 0.27, 0.1, 'YXZ');
+      camera.updateMatrixWorld();
+      view.place(camera.matrixWorld, 1 / 60, {
+        held: 'gun',
+        horizontalSpeed: 4,
+        aim: 1,
+      });
+      for (const point of [ironSight!.rear, ironSight!.front]) {
+        const target = view.root
+          .getObjectByName(model!)!
+          .localToWorld(new Vector3(...point));
+        expect(camera.worldToLocal(target.clone()).z).toBeLessThan(0);
+        const projected = target.project(camera);
+        expect(projected.x).toBeCloseTo(0, 5);
+        expect(projected.y).toBeCloseTo(0, 5);
       }
-    },
-  );
+      const eye = view.adsEye()!;
+      const relief = ironSight!.eyeReliefM ?? tuning.player.aim.ironEyeReliefM;
+      expect(
+        new Vector3(...eye).distanceTo(new Vector3(...ironSight!.rear)),
+      ).toBeCloseTo(relief, 6);
+      const ray = new Raycaster(
+        camera.position,
+        camera.getWorldDirection(new Vector3()),
+      );
+      ray.layers.enableAll();
+      expect(
+        ray
+          .intersectObjects(visibleAdsMeshes(view.root), false)
+          .map(({ object }) => object.name),
+      ).toEqual([]);
+      expect(view.setAdsEye([eye[0] + 0.01, eye[1], eye[2]])).toBe(true);
+      expect(view.adsEye()?.[0]).toBeCloseTo(eye[0] + 0.01, 6);
+      expect(view.setAdsEye(null)).toBe(true);
+      expect(view.adsEye()).toEqual(eye);
+      expectAxialRecoil(view, bus, id, camera.matrixWorld, () =>
+        view.root
+          .getObjectByName(model!)!
+          .localToWorld(new Vector3(...ironSight!.front)),
+      );
+    } finally {
+      view.dispose();
+      blade.mockRestore();
+      loader.mockRestore();
+    }
+  });
 });

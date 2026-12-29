@@ -30,6 +30,7 @@ export const ACHIEVEMENT_COUNTERS = [
   'kills_arcCaster',
   'kills_clusterLauncher',
   'kills_crossbow',
+  'kills_pulseBow',
   'ally_abilities',
   'ally_kills',
   'runs_ended',

@@ -1,3 +1,4 @@
+import { MODULE_SLOTS } from '../../progression/moduleSchema';
 import { format } from '../../core/i18n';
 import workshopCopy from '../../data/ui/workshop.pl.json';
 import { droneModules, droneBase } from '../../allies/drone/droneSchema';
@@ -1340,7 +1341,8 @@ export const createWorkshopPanel: HubPanelFactory = (
             : weapon.weaponName,
         ),
       );
-      weapon.slots.forEach((slot, index) => {
+      weapon.slots.forEach((slot) => {
+        const index = MODULE_SLOTS.indexOf(slot.slot);
         const label = el('div', 'workshop__module-slot');
         const slotTitle = el(
           'span',

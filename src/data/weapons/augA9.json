@@ -18,7 +18,7 @@
     "horizontalDeg": 0.15,
     "horizontalBias": 0,
     "firstShotScale": 1.1,
-    "recoverDegPerS": 15,
+    "recoverDegPerS": 14,
     "adsScale": 0.55
   },
   "spreadBloom": {
@@ -33,9 +33,9 @@
     "minScale": 0.72
   },
   "headshotMultiplier": 1.8,
-  "moveSpreadScale": 1.5,
+  "moveSpreadScale": 1.65,
   "aimInScale": 1.05,
-  "recoilScale": 1,
+  "recoilScale": 0.57,
   "tags": ["#gun", "#laser"],
   "model": "rifle_auga9",
   "previewPitch": 0.24,

@@ -1495,6 +1495,7 @@ export class Arena implements Scene {
         weapon.step(pdt, {
           ...this.queries.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          cancelDraw: this.health.dead || this.heldItem.view().swapping,
           ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&

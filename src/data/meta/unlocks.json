@@ -274,6 +274,62 @@
     "minLevel": 5
   },
   {
+    "id": "weapon:kineticScatter",
+    "cost": {
+      "data": 245
+    },
+    "minLevel": 4
+  },
+  {
+    "id": "weapon:loom",
+    "cost": {
+      "data": 330
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "weapon:parallax",
+    "cost": {
+      "data": 295
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "weapon:pulseBow",
+    "cost": {
+      "data": 360
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:bowReflex",
+    "cost": {
+      "data": 165
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:bowAnchor",
+    "cost": {
+      "data": 190
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:bowNova",
+    "cost": {
+      "data": 205
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:bowIon",
+    "cost": {
+      "data": 225
+    },
+    "minLevel": 5
+  },
+  {
     "id": "weapon:clusterLauncher",
     "cost": {
       "data": 315

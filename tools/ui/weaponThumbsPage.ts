@@ -84,7 +84,14 @@ async function moduleOnly(id: string): Promise<Object3D | null> {
       node.traverse((child) => keep.add(child));
   });
   model.traverse((node) => {
-    if (node instanceof Mesh && !keep.has(node)) node.layers.disableAll();
+    if (
+      node instanceof Mesh &&
+      (!keep.has(node) ||
+        (node.name === 'module_mount' && module.slot === 'optic'))
+    ) {
+      node.layers.disableAll();
+      keep.delete(node);
+    }
   });
   model.userData.keep = keep;
   return keep.size > 0 ? model : null;
@@ -146,6 +153,12 @@ async function render(kind: string, id: string): Promise<string | null> {
   const radius = box.getSize(new Vector3()).length() / 2 || 0.1;
   // Lufa w lewo i lekko w górę: wszystkie pozycje na liście patrzą w tę samą stronę.
   pivot.rotation.set(kind === 'blade' ? 0 : 0.16, Math.PI / 2 + 0.3, 0, 'XYZ');
+  if (kind === 'module' && moduleDefinitions.get(id)?.slot === 'optic') {
+    const scope = moduleDefinitions.get(id)?.visual.shape === 'scope';
+    pivot.rotation.set(0.13, scope ? 1.15 : 0.43, 0, 'XYZ');
+  }
+  if (kind === 'weapon' && model.getObjectByName('nock'))
+    pivot.rotateOnWorldAxis(new Vector3(0, 0, 1), -1.16);
   if (kind === 'blade') pivot.rotation.y = Math.PI / 2;
   camera.position.set(0, 0, radius / Math.tan((8 * Math.PI) / 180));
   camera.lookAt(0, 0, 0);

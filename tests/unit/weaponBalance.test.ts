@@ -15,6 +15,14 @@ it('rozróżnia strefy po obu stronach punktu celowania', () => {
   expect(zone(0.24, 0.34, false)).toBe('miss');
 });
 
+it('uwzględnia trafienia echa niezależnie od naciśnięć spustu', () => {
+  const g = guns.find((gun) => gun.id === 'parallax')!;
+  const withEcho = measure(g, 4);
+  const single = measure({ ...g, echo: undefined }, 4);
+  expect(withEcho.cells[0]!.ttk).toBeLessThan(single.cells[0]!.ttk);
+  expect(withEcho.cells[0]!.hit).toBeLessThanOrEqual(1);
+});
+
 it('R28-B na dziesięciu karabinach z danych gry', () => {
   const rows = guns
     .filter((g) => rifleIds.includes(g.id))

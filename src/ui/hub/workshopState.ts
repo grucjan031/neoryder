@@ -270,6 +270,9 @@ export const workshopText = z
       rangeM: z.string(),
       chainCount: z.string(),
       chainFalloff: z.string(),
+      drawS: z.string(),
+      perfectS: z.string(),
+      perfectBonus: z.string(),
       explosionDamage: z.string(),
       radiusM: z.string(),
       clusterCount: z.string(),
@@ -755,7 +758,7 @@ export function equipmentState(view: MetaView): EquipmentState {
       return {
         weaponId,
         weaponName: itemName('weapon', weaponId),
-        slots: MODULE_SLOTS.map((slot) => ({
+        slots: moduleSlotsFor(weaponId).map((slot) => ({
           slot,
           selected: selectedOf(slot),
           blocked: !selectedOf(slot) && used >= view.moduleSlotsPerWeapon,
@@ -771,6 +774,17 @@ export function equipmentState(view: MetaView): EquipmentState {
       };
     }),
   };
+}
+
+function moduleSlotsFor(weaponId: string): readonly ModuleSlot[] {
+  const def = weaponDefinitions.get(weaponId);
+  if (def?.fireMode !== 'lob' || !def.draw) return MODULE_SLOTS;
+  const compatible = [...moduleDefinitions.values()].filter((module) =>
+    moduleFitsWeapon(module, weaponId),
+  );
+  return MODULE_SLOTS.filter((slot) =>
+    compatible.some((module) => module.slot === slot),
+  );
 }
 
 export interface PreviewTarget {
@@ -853,6 +867,9 @@ export const STAT_KEYS = [
   'rangeM',
   'chainCount',
   'chainFalloff',
+  'drawS',
+  'perfectS',
+  'perfectBonus',
   'explosionDamage',
   'radiusM',
   'clusterCount',
@@ -891,6 +908,9 @@ const STAT_RULES: Record<
   rangeM: { better: 'higher', core: true, unit: 'm' },
   chainCount: { better: 'higher', core: true, unit: 'none' },
   chainFalloff: { better: 'lower', core: true, unit: 'pct' },
+  drawS: { better: 'lower', core: true, unit: 's' },
+  perfectS: { better: 'higher', core: true, unit: 's' },
+  perfectBonus: { better: 'higher', core: true, unit: 'pct' },
   explosionDamage: { better: 'higher', core: true, unit: 'none' },
   radiusM: { better: 'higher', core: true, unit: 'm' },
   clusterCount: { better: 'higher', core: true, unit: 'none' },
@@ -970,13 +990,16 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     pulseRadiusM: emp ? round(emp.radiusM) : null,
     coneDeg: emp ? round(emp.coneDeg) : null,
     jamS: emp ? round(emp.jam.durationS) : null,
+    drawS: lob?.draw ? round(lob.draw.durationS) : null,
+    perfectS: lob?.draw?.windowS ?? null,
+    perfectBonus: lob?.draw ? round((lob.draw.perfectScale - 1) * 100) : null,
     explosionDamage: lob?.explosionDamage ?? null,
     radiusM: lob?.radiusM ?? null,
     clusterCount: lob?.cluster?.count ?? null,
     clusterDamage: lob?.cluster?.damage ?? null,
     aimIn: round(aim.inS * (def.aimInScale ?? 1)),
     zoom: round(adsMagnification(def, tuning.camera.fov)),
-    heatCapacity: round(capacity),
+    heatCapacity: lob?.draw ? null : round(capacity),
   };
   if (def.fireMode === 'stun' || def.fireMode === 'emp')
     return {
@@ -1014,8 +1037,15 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
       pierce: null,
       ricochets: null,
     };
+  const rate = lob?.draw
+    ? 1 / (1 / def.fireRateHz + lob.draw.durationS)
+    : def.fireRateHz;
+  const cold = !!lob?.draw;
   const perShot =
     def.damage * (def.fireMode === 'spread' ? def.pellets : 1) +
+    (def.fireMode === 'projectile' && def.echo
+      ? def.damage * def.echo.damageScale
+      : 0) +
     (def.fireMode === 'lob'
       ? def.explosionDamage +
         (def.cluster ? def.cluster.count * def.cluster.damage : 0)
@@ -1023,8 +1053,8 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
   return {
     ...shared,
     damage: round(def.fireMode === 'lob' ? def.damage : perShot),
-    fireRate: round(def.fireRateHz),
-    dps: Math.round(perShot * def.fireRateHz),
+    fireRate: round(rate),
+    dps: Math.round(perShot * rate),
     hipSpread:
       def.fireMode === 'arc'
         ? null
@@ -1034,9 +1064,9 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
         ? null
         : round(def.spreadDeg * aim.spread * (def.aimSpreadScale ?? 1)),
     recoil: round((def.recoilScale ?? 1) * 100),
-    heatPerShot: round(def.heatPerShot),
+    heatPerShot: cold ? null : round(def.heatPerShot),
     heatPerS: null,
-    shots: Math.ceil(capacity / def.heatPerShot - 1e-9),
+    shots: cold ? null : Math.ceil(capacity / def.heatPerShot - 1e-9),
     projectileSpeed: def.fireMode === 'arc' ? null : round(def.projectileSpeed),
     pierce: def.fireMode === 'arc' ? null : def.pierceCount,
     ricochets: def.fireMode === 'arc' ? null : (def.ricochets ?? 0),
@@ -1575,7 +1605,7 @@ export function shopPreview(
     tryOn: tryOn ? module.id : null,
     highlight: module && fits ? module.slot : null,
     slots: view.state.loadout.weapons.includes(base.weaponId)
-      ? MODULE_SLOTS.map((slot) => {
+      ? moduleSlotsFor(base.weaponId).map((slot) => {
           const moduleId =
             installed.find((id) => moduleDefinitions.get(id)?.slot === slot) ??
             null;

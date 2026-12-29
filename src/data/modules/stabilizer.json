@@ -26,5 +26,5 @@
       "value": 0.95
     }
   ],
-  "weaponCategories": ["rifle", "smg", "shotgun", "sniper"]
+  "weaponCategories": ["rifle", "smg", "shotgun", "sniper", "launcher"]
 }

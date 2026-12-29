@@ -1,0 +1,37 @@
+{
+  "id": "kineticScatter",
+  "name": "Pędnik",
+  "category": "shotgun",
+  "fireMode": "spread",
+  "automatic": false,
+  "damage": 11,
+  "fireRateHz": 1.4,
+  "heatPerShot": 26,
+  "projectileSpeed": 60,
+  "projectileLifetimeS": 0.34,
+  "spreadDeg": 6,
+  "recoilScale": 1.35,
+  "tags": ["#gun"],
+  "model": "kinetic_scatter",
+  "ironSight": {
+    "rear": [0, 0.111, 0.03],
+    "front": [0, 0.111, -0.32]
+  },
+  "grip": {
+    "offset": [-0.016, -0.006, 0.043],
+    "rotation": [0, -0.32, 0],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.078, 0.0024, 0.019],
+      "pose": "supportRifle"
+    }
+  },
+  "pellets": 6,
+  "momentum": {
+    "distanceM": 5,
+    "maxSpeed": 30,
+    "damageScale": 2.2,
+    "spreadScale": 0.45
+  }
+}

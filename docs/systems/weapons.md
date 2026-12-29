@@ -13,7 +13,7 @@ zajęty), **2 — broń główna**, **3 — broń podręczna**. Każda broń ma 
 | `smg` — Pistolety maszynowe  | główna    | `smg`                    |
 | `shotgun` — Strzelby         | główna    | `scatter`                |
 | `sniper` — Snajperki i kusze | główna    | `sniper`, `crossbow`     |
-| `energy` — Broń energetyczna | główna    | `beam`, `arcCaster`      |
+| `energy` — Broń energetyczna | główna    | `beam`, `arcCaster`, `pulseBow` |
 | `launcher` — Granatniki      | główna    | `emp`, `clusterLauncher` |
 | `pistol` — Pistolety         | podręczna | `blaster`, `pistol`      |
 | `revolver` — Rewolwery       | podręczna | `revolver`               |
@@ -36,6 +36,36 @@ aktywnej broni jej nie chowa (chowa ją klawisz 1 albo R). Gotowe zestawy
 (zapis runu sprzed slotów) jest przycinany do broni głównej i podręcznej.
 Sprawdzenie w 30 s: `?scene=arena&debug=1&loadout=gunner` (2 — Karabin,
 3 — Rozpraszacz, 1 — ostrze) oraz kryjówka → Warsztat → Arsenał.
+
+## Łuk impulsowy
+
+`pulseBow` to główna broń energetyczna za 360 NOX od poziomu 5. Przytrzymanie LPM napina cięciwę.
+Po 0,7 s na 0,22 s pojawia się biały sygnał i słychać ton gotowości. Puszczenie LPM w tym
+oknie daje +20% obrażeń. Dłuższe trzymanie zachowuje pełny strzał bez premii. PPM przybliża
+obraz 1,3×. Nie ma krzyża HUD, przyrządów mechanicznych, optyki ani przegrzania.
+Zmiana przedmiotu i śmierć przerywają naciąg. Po strzale potrzeba 0,4 s do kolejnego naciągu.
+
+| Napięcie | Trafienie i wybuch | Promień | Prędkość |
+| --- | --- | --- | --- |
+| Dolna granica | 10,8 + 7,2 | 1,04 m | 47,25 m/s |
+| 50% | 23,1 + 15,4 | 1,82 m | 76,125 m/s |
+| Pełne | 60 + 40 | 2,6 m | 105 m/s |
+| Idealne | 72 + 48 | 2,6 m | 105 m/s |
+
+Obrażenia rosną z kwadratem postępu. Promień i prędkość rosną liniowo. Ściany zatrzymują falę.
+Pocisk korzysta z `lob.draw`, `#gun`, `#wybuch` oraz `#pulse`. Rozwój wspierają szybkość ataku,
+modyfikatory eksplozji oraz [dwa gniazda do wyboru stylu](weaponModules.md#łuk-impulsowy).
+Warsztat podaje 91 obrażeń/s dla pełnych trafień w korpus przy cyklu 1,1 s. Wypuszczanie na
+początku okna daje około 109 obrażeń/s. Kusza przebija linię celów bez oczekiwania na pierwszy
+strzał, a granatnik kasetowy obejmuje większy obszar. W [raporcie](../balance.md) bot
+wypuszcza impuls po osiągnięciu pełnego naciągu.
+
+### Próba w grze
+
+Otwórz `?scene=weapons-test&debug=1` i wpisz `weapon pulseBow` w konsoli. Porównaj krótki
+klik, zwolnienie przy białym sygnale i długie przytrzymanie. Sprawdź ruch lewej ręki na
+majdanie, prawą dłoń wracającą na cięciwę i drgania po strzale. Wpisz `mod bowNova` i
+`mod bowReflex`, aby trafić dwa manekiny. `mod none` przywraca wersję bazową.
 
 ## Arsenał drugiej generacji
 
@@ -546,6 +576,32 @@ Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG br
 
 Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` cofa nieskompensowany pion.
 
+### Różnice w prowadzeniu karabinów
+
+Tempo i obrażenia pozostały bez zmian. W stałym kroku 60 Hz automaty o podobnym
+tempie mogą mieć jednakowy odstęp między strzałami. AR-19 i AUG-A9 mają po pięć
+kroków między strzałami, a M417N, AK-94 i ACR-X po sześć. Różnicę czuć także
+przy wejściu w celowanie, w ruchu i po puszczeniu spustu.
+
+| Model | Ruch modelu FPP | Rozrzut w marszu × | Powrót po serii (°/s) | Rola w grze |
+| --- | ---: | ---: | ---: | --- |
+| M417N | 1 | 1,6 | 14 | Punkt odniesienia |
+| AR-19 | 0,72 | 1,12 | 21 | Szybka zmiana celu w ruchu |
+| AUG-A9 | 0,57 | 1,65 | 14 | Spokojny obraz podczas serii |
+| AK-94 | 1,34 | 1,95 | 11 | Wyraźne podbicie w prawo |
+| ACR-X | 0,94 | 1,55 | 18 | Krótka przerwa na ostygnięcie |
+| QBZ-195 | 0,88 | 1,3 | 17 | Szybka seria w ruchu |
+| FAMAS-F3 | 0,82 | 1,5 | 19 | Seria trzech strzałów |
+| M260 | 1,12 | 2,25 | 8 | Długi ogień po zatrzymaniu |
+| SCAR-X | 1,56 | 2 | 9 | Mocniejsze pojedyncze trafienia |
+| SVD-30 | 1,8 | 2,2 | 9 | Półautomat do celowania przez optykę |
+
+`recoilScale` steruje cofnięciem modelu. Ruch kamery i powrót po zwolnieniu
+spustu wynikają z `recoil`. Wpływ `moveSpreadScale` zanika w pełnym ADS.
+Halny zachowuje właściwości legendarne. Na `?scene=weapons-test&debug=1`
+porównaj `weapon ar19` i `weapon m260` podczas ruchu, dla każdego załóż
+`ads optic collimator`. Zwolnij PPM po zmianie wyposażenia i wyceluj ponownie.
+
 ## Slot 4 — gadżet (B-Z4)
 
 Klawisz 4 (akcja `weapon4`, `Digit4`; bez mapowania na padzie) wybiera **gadżet**: broń kategorii `gadget` (klasa slotu `gadget` w `weaponSlots.ts`). Gadżet jest zawsze ostatni w `loadout.weapons`, nie wystarcza jako jedyna broń (min. jedna palna) i może być tylko jeden (`twoGadgets`). Nowa gra: slot 4 pusty. Starsze zapisy bez gadżetu działają bez zmian; `repairWeaponLoadout` ustawia gadżet na końcu, usuwa nadmiarowe i gadżet bez broni palnej, więc `SAVE_VERSION` nie rośnie.
@@ -564,3 +620,29 @@ Reakcje wrogów: `stunned` respektują wszyscy (strzelec, dron, medyk, boss); `j
 ## Legendarne bronie (Klaser)
 
 `source: "legendary"` — broń poza sklepem i dropem, zdobywana kompletem 16 fragmentów w Klaserze. Nowe pola: `noOverheat`, `piercesBlockers`, `headKillBeam` (pociski) i `singularity` (`lob`, Grawiton). Szczegóły: `docs/systems/klaser.md`.
+
+## Pędnik i Paralaksa
+
+### Pędnik (`kineticScatter`, poziom 4, 245 NOX)
+
+Każdy metr ruchu w poziomie napełnia jeden z pięciu pasków na tylnej płycie. Ładunek zostaje po zatrzymaniu. Przy pełnej energii obrażenia sześciu impulsów rosną z 66 do 145,2, a półkąt rozrzutu maleje z 6° do 2,7°. Zmiana jest liniowa. Salwa generuje 26 ciepła. Przy 1,4 salwy/s do pełnego ładowania między strzałami potrzeba średnio 7 m/s. Warto przeplatać uniki z krótkim celowaniem. Dławik dalej zwęża wiązkę. Raport `balance.md` mierzy strzelanie z miejsca.
+
+Samo skakanie i skoki współrzędnych ponad próg `momentum.maxSpeed` nie dodają energii. Dopiero udany strzał zużywa ładunek. Model cofa łoże wraz z lewą dłonią i wraca do pozycji wyjściowej. W pełnym przybliżeniu ręka dalej pracuje, a linia celowania pozostaje pozioma.
+
+### Paralaksa (`parallax`, poziom 5, 295 NOX)
+
+Pierwszy impuls zadaje 32 obrażenia. Po 63% odstępu między strzałami (bazowo około 0,38 s) drugi leci z aktualnego położenia w punkt wyznaczony przy naciśnięciu spustu. Zadaje 51,2 obrażeń. Liczy się miejsce w świecie, więc ruchomy przeciwnik może zejść z toru, a przeszkoda zatrzyma echo. Przeciw grupie można po strzale zejść w bok i ustawić drugiego wroga na drodze do zaznaczonego miejsca. W warsztacie obrażenia obejmują parę impulsów.
+
+Jedna para kosztuje 19 ciepła i jedno użycie amunicji. Echo dziedziczy mnożnik obrażeń, bez ponownego pobrania premii talentów ani drugiego wybuchu z perku. Obrót dysku i rozsunięcie pierścieni sygnalizują odstęp do echa. Zmiana broni, śmierć lub reset kasują oczekujące echo oraz energię Pędnika.
+
+### Kontrola w grze
+
+W `?scene=weapons-test&debug=1` użyj `weapon kineticScatter`. Przebiegnij pięć metrów, wyceluj i strzel. Sprawdź paski, skupienie salwy i powrót dłoni. Następnie wpisz `weapon parallax` i tuż po strzale w manekina wykonaj krok w bok. Sprawdź dwa trafienia, jeden koszt ciepła i przerwanie echa po zmianie broni. Warianty z optyką można sprawdzić przez `ads optic collimator` lub `ads optic holo`.
+
+### Krosno (`loom`, poziom 5, 330 NOX)
+
+Pierwsza igła zostawia świecący zaczep w miejscu uderzenia. Druga spina go z następnym punktem. Trafienie wroga także stawia zaczep, który pozostaje w miejscu po odejściu celu. Przy przeszkodzie lub odstępie poza zakresem 1,25–14 m nowy punkt staje się początkiem kolejnej pary. Każda igła kosztuje 17 ciepła i zadaje 28 obrażeń bezpośrednio. Wkład igieł w obrażenia pułapki uwzględnia modyfikatory obu strzałów. Jedna igła daje najwyżej jeden zaczep, także przy przebiciu i rykoszecie.
+
+Nić zadaje po 91 obrażeń każdemu przecinającemu ją wrogowi, raz na cel. Sojusznicy i gracz przechodzą bez obrażeń. Pułapka działa 9 s także po schowaniu broni. Czwarta aktywna nić zastępuje najstarszą. Niepołączony zaczep wygasa po 9 s. Warsztat i raport stacjonarny pokazują obrażenia bezpośrednie, bo skuteczność pułapki zależy od trasy przeciwników.
+
+W `?scene=weapons-test&debug=1` wpisz `weapon loom`. Strzel w podłogę, zrób kilka kroków w bok i ponów strzał. Zwróć uwagę na naprzemienną pracę bębnów, zmianę lampki i sygnał połączenia. Wybierz inny slot i sprawdź, czy nić nadal działa.

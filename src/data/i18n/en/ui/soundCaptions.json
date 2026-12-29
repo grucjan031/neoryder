@@ -1,4 +1,7 @@
 {
+  "bow_ready": {
+    "text": "Bow fully drawn"
+  },
   "chorusWarning": {
     "text": "Choir charging pulse"
   },

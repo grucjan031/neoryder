@@ -19,6 +19,7 @@ import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { ProjectileSystem } from '../combat/weapons/projectiles';
 import { tuning } from '../core/tuning';
+import { TripwireView } from './tripwireView';
 import { getMaterial } from './materials';
 
 /** Kula ognia: rdzeń, płomień i ogon z malejących kłębów. */
@@ -38,6 +39,7 @@ export class ProjectileRenderer {
   private enemyGeometry: BufferGeometry = this.geometry.clone();
   private readonly boltGeometry = boltGeometry();
   private disposed = false;
+  private wires?: TripwireView;
   private readonly player: InstancedMesh;
   private readonly enemy: InstancedMesh;
   private readonly fireGeometry = new IcosahedronGeometry(0.1, 2);
@@ -182,6 +184,15 @@ export class ProjectileRenderer {
   }
 
   render(alpha: number): void {
+    const wires = this.system.tripwires;
+    if (wires.length && !this.wires) {
+      this.wires = new TripwireView();
+      this.root.add(this.wires.root);
+    }
+    if (this.wires) {
+      this.wires.root.visible = wires.length > 0;
+      if (wires.length) this.wires.render(wires);
+    }
     this.player.count = 0;
     this.enemy.count = 0;
     this.fireCore.count = this.flame.count = 0;
@@ -262,6 +273,7 @@ export class ProjectileRenderer {
   dispose(): void {
     this.disposed = true;
     this.root.removeFromParent();
+    this.wires?.dispose();
     this.player.dispose();
     this.enemy.dispose();
     for (const mesh of [

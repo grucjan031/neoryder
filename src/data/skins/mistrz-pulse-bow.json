@@ -1,0 +1,19 @@
+{
+  "id": "mistrz-pulse-bow",
+  "achievement": "mistrz-pulse-bow",
+  "name": "Zaćmienie",
+  "description": "Jasna ceramika i złote inkrustacje na grafitowym szkielecie.",
+  "rarity": "mistrzowski",
+  "weapons": ["pulseBow"],
+  "colors": {
+    "armor": "#333646",
+    "trim": "#e7e3d2",
+    "grip": "#171b28",
+    "accent": "#ffcb78"
+  },
+  "pattern": "hex",
+  "patternColor": "#725e46",
+  "patternScale": 3.1,
+  "metalness": 0.56,
+  "roughness": 0.31
+}

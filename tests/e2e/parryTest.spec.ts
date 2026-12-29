@@ -15,11 +15,12 @@ test('parry-test: wieżyczka strzela wolnymi pociskami, trafienie rani gracza', 
       timeout: LOAD_TIMEOUT,
     })
     .toBe('parry-test');
-  await expect
-    .poll(() => page.evaluate(() => window.__neoryder?.query('projectiles')), {
-      timeout: SIM_TIMEOUT,
-    })
-    .toBeGreaterThan(0);
+  // Sprawdzaj każdą klatkę. Rosnący odstęp expect.poll może omijać cały lot pocisku.
+  await page.waitForFunction(
+    () => Number(window.__neoryder?.query('projectiles')) > 0,
+    null,
+    { polling: 'raf', timeout: SIM_TIMEOUT },
+  );
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('playerHp')), {
       timeout: SIM_TIMEOUT,

@@ -21,6 +21,8 @@ import { loadSettings } from '../core/save';
 import type { Settings } from '../core/save';
 import { getMaterial } from './materials';
 import { palette } from './palette';
+import { bindCycle } from './fppCycle';
+import { FppBow } from './fppBow';
 import { HandRig } from './handRig';
 import { isHandPose } from './handPoses';
 import type { HandPose } from './handPoses';
@@ -230,6 +232,12 @@ export class FppBlaster {
   private detachModules: (() => void) | undefined;
   private heat = 0;
   private overheated = false;
+  private bow?: FppBow;
+  private animateCycle?: ReturnType<typeof bindCycle>;
+  private cycle = 0;
+  private echo = false;
+  private draw = 0;
+  private perfect = false;
   private shotAgeS = Infinity;
   /** Mnożnik odrzutu bieżącej broni z jej modułów (`recoilScale` definicji). */
   private recoilScale = 1;
@@ -261,14 +269,28 @@ export class FppBlaster {
         this.heat = max > 0 ? current / max : 0;
         this.overheated = overheated;
       }),
+      bus.on('weapon_draw', ({ owner: who, weapon, progress, perfect }) => {
+        if (who !== owner || weapon !== this.weaponId) return;
+        this.draw = progress;
+        this.perfect = perfect;
+      }),
+      bus.on('weapon_cycle', ({ owner: who, weapon, progress }) => {
+        if (who === owner && weapon === this.weaponId) this.cycle = progress;
+      }),
+      bus.on('weapon_echo', ({ owner: who, weapon }) => {
+        if (who === owner && weapon === this.weaponId) this.flash(true);
+      }),
       bus.on('weapon_fired', ({ owner: who }) => {
         if (who !== owner) return;
-        this.shotAgeS = 0;
-        this.flashLeft = this.tuning.weapons.muzzleFlashS;
-        this.applyFlashSetting();
+        this.bow?.release();
+        this.flash(false);
       }),
       bus.on('weapon_switched', ({ owner: who, weapon }) => {
         if (who !== owner) return;
+        this.cycle = 0;
+        this.echo = false;
+        this.draw = 0;
+        this.perfect = false;
         this.weaponId = weapon;
         this.shotAgeS = Infinity;
         this.sightReady = false;
@@ -277,6 +299,13 @@ export class FppBlaster {
         void this.show(this.wanted);
       }),
     );
+  }
+
+  private flash(echo: boolean): void {
+    this.echo = echo;
+    this.shotAgeS = 0;
+    this.flashLeft = this.tuning.weapons.muzzleFlashS;
+    this.applyFlashSetting();
   }
 
   async load(loadModels = true): Promise<void> {
@@ -314,7 +343,17 @@ export class FppBlaster {
     this.detachModules?.();
     if (this.current) this.root.remove(this.current);
     this.root.remove(this.fallback);
+    this.bow?.reset();
+    this.animateCycle?.(Infinity, 0, false);
     this.current = model;
+    this.animateCycle = bindCycle(
+      model,
+      this.tuning.weapons.cycleMotion,
+      this.tuning.weapons.wireView,
+    );
+    this.bow = model.getObjectByName('nock')
+      ? new FppBow(model, this.tuning.weapons.bowMotion)
+      : undefined;
     const iron = this.ironGeometry.get(model);
     iron?.removeFromParent();
     this.detachModules =
@@ -340,7 +379,7 @@ export class FppBlaster {
       this.weaponId,
       target?.parent?.userData.moduleId,
     ]);
-    this.sightReady = true;
+    this.sightReady = !this.bow;
     if (iron && !this.sight.optic) model.add(iron);
     this.flashLeft = 0;
   }
@@ -395,7 +434,11 @@ export class FppBlaster {
       scene.traverse((node: Object3D) => {
         if (node.name === 'muzzle') muzzle = node;
         if (
-          (node.name === 'heat_vents' || node.name === 'heat_cell') &&
+          (node.name === 'heat_vents' ||
+            node.name === 'heat_cell' ||
+            node.name === 'impulse' ||
+            node.name.startsWith('string_') ||
+            node.name.startsWith('vents_')) &&
           node instanceof Mesh
         ) {
           node.userData.skinExcluded = true;
@@ -498,14 +541,19 @@ export class FppBlaster {
     const k = Math.min(1, Math.max(0, aim));
     const kick = this.tuning.weapons.viewRecoil;
     const age = this.shotAgeS;
+    const motion = this.tuning.weapons.cycleMotion;
+    const pump =
+      (this.animateCycle?.(age, this.cycle, this.echo) ?? 0) * (1 - k);
     const phase = Number.isFinite(age) ? age * kick.frequencyRadS : 0;
     const recoil =
       (Number.isFinite(age) ? Math.exp(-kick.damping * age) : 0) *
       this.recoilScale *
+      (this.echo ? motion.echoKick : 1) *
       (1 + (this.tuning.player.aim.recoil - 1) * k);
     q.setFromEuler(pose.rot).slerp(this.sight.rotation, k);
-    if (recoil > 0) {
+    if (pump > 0 || recoil > 0) {
       e.setFromQuaternion(q, 'YXZ');
+      e.z -= pump * motion.rollRad;
       // Lufa podnosi się chwilę po cofnięciu, po czym lekko opada poniżej pozycji wyjściowej.
       e.x +=
         recoil * kick.pitchRad * (Math.cos(phase) + Math.sin(phase)) * (1 - k);
@@ -513,13 +561,33 @@ export class FppBlaster {
     }
     this.eyePosition(v).applyQuaternion(this.sight.rotation).negate();
     v.lerpVectors(pose.pos, v, k);
+    v.y -= pump * motion.dipM;
     v.z += recoil * kick.backM * Math.cos(phase);
+    this.bow?.place(
+      dt,
+      age,
+      k,
+      this.draw,
+      this.perfect,
+      v,
+      q,
+      this.grip.hand,
+      this.heatMaterial.color,
+    );
     m.compose(v, q, s);
     this.root.matrix.multiplyMatrices(cameraMatrix, m);
     this.root.matrixWorldNeedsUpdate = true;
-    this.hand.setPose(this.grip.pose, this.grip.firePose, recoil);
+    this.hand.setPose(
+      this.grip.pose,
+      this.grip.firePose,
+      this.bow?.open ?? recoil,
+    );
     // Dłoń jest dzieckiem broni, więc kamera wchodzi tu w układzie broni.
-    this.hand.placeAt(this.grip.hand, 'socket_gun', m.invert());
+    this.hand.placeAt(
+      this.bow?.hand ?? this.grip.hand,
+      'socket_gun',
+      m.invert(),
+    );
 
     const flash = this.current ? this.flashes.get(this.current) : undefined;
     if (flash) {

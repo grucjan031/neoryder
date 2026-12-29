@@ -6,7 +6,7 @@ Kod: `src/progression/achievementsSchema.ts` (schemat, dane), `achievements.ts` 
 
 ## Dane
 
-`src/data/meta/achievements.json` (36 pozycje), walidacja zod przy ładowaniu (obiekt ścisły; id unikalne, format kebab-case):
+`src/data/meta/achievements.json` (46 pozycji), walidacja zod przy ładowaniu (obiekt ścisły; id unikalne, format kebab-case):
 
 ```ts
 { id, title, description, hint,
@@ -32,7 +32,9 @@ Liczniki (`counter`) to zamknięty zbiór `ACHIEVEMENT_COUNTERS`: `parry_success
 | Upadek Brandta | Kurtyna Brandta |
 | Weteran hut    | Żar hut         |
 
-Dziesięć naszywek mistrzowskich ma kategorię „Walka”. Każda wymaga 150 zabójstw jedną bronią i daje 10 NOX oraz jej własny skin „Wzorzec”. Liczniki `kills_blaster`, `kills_pistol`, `kills_rifle`, `kills_scatter`, `kills_sniper`, `kills_beam`, `kills_emp`, `kills_revolver` („Sześć komór”), `kills_smg` („Ulewa ołowiu”) i `kills_crossbow` („Cewka i bełt”) korzystają z broni gracza w chwili trafienia oznaczonego `#gun`. Zmiana broni między tym trafieniem a śmiercią celu zachowuje przypisanie.
+Naszywki mistrzowskie mają kategorię „Walka”. Każda wymaga 150 zabójstw jedną bronią i daje 10 NOX oraz jej własny skin. Liczniki `kills_blaster`, `kills_pistol`, `kills_rifle`, `kills_scatter`, `kills_sniper`, `kills_beam`, `kills_emp`, `kills_revolver` („Sześć komór”), `kills_smg` („Ulewa ołowiu”) i `kills_crossbow` („Cewka i bełt”) korzystają z broni gracza w chwili trafienia oznaczonego `#gun`. Zmiana broni między tym trafieniem a śmiercią celu zachowuje przypisanie.
+
+Naszywka „Biały błysk” (`kills_pulseBow`) odblokowuje wykończenie „Zaćmienie”. Liczą się trafienia bezpośrednie oraz eliminacje falą impulsu, także po zmianie broni.
 
 ### Pozostałe naszywki i ich nagrody walutowe
 

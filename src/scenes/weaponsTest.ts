@@ -56,6 +56,7 @@ import { moddedWeapon } from '../progression/moddedWeapon';
 import {
   moduleDefinitions,
   moduleFitsWeapon,
+  sanitizeModules,
 } from '../progression/moduleSchema';
 import { initPhysics, CollisionGroup, interactionGroups } from '../physics';
 import { skinDefinitions, skinFitsWeapon } from '../progression/skinSchema';
@@ -135,7 +136,6 @@ export class WeaponsTest implements Scene {
   private readonly optics = new Map<string, string>();
   /** Dodatki spoza optyki zakładane komendą `mod` (slot → id). */
   private readonly mods = new Map<string, Map<string, string>>();
-  private aimDefinition?: ReturnType<typeof moddedWeapon>;
   private aimGuide?: HTMLDivElement;
   private adsGui?: GUI;
   private playerId!: EntityId;
@@ -458,17 +458,24 @@ export class WeaponsTest implements Scene {
       this.hurtboxes.add(id, head, ctx.tuning.weapons.headshotMultiplier, true);
       this.dummies.push({ id, health, model, collider, head });
     }
+    const modulesOf = (id: string) => {
+      const optic = this.optics.get(id);
+      const ids = [
+        ...(optic ? [optic] : []),
+        ...(this.mods.get(id)?.values() ?? []),
+      ];
+      return sanitizeModules([id], { [id]: ids })[id] ?? [];
+    };
+    const refreshModules = (id: string) => {
+      install(moddedWeapon(id, modulesOf(id))!);
+      this.shownWeapon = '';
+      this.syncWeaponView();
+    };
     this.fppView = new FppViewModel(ctx.bus, playerId, {
       bladeDefinition: this.blade.definition,
       modelOf: weaponModelOf,
       skinOf: (id) => this.skins.get(id),
-      modulesOf: (id) => {
-        const optic = this.optics.get(id);
-        return [
-          ...(optic ? [optic] : []),
-          ...(this.mods.get(id)?.values() ?? []),
-        ];
-      },
+      modulesOf,
       tuning: ctx.tuning,
     });
     void this.fppView.load(typeof document !== 'undefined');
@@ -587,9 +594,7 @@ export class WeaponsTest implements Scene {
           else
             return `Dostępne: ${['none', ...available.map((m) => m.id)].join(', ')}`;
           this.mods.set(weaponId, installed);
-          install(moddedWeapon(weaponId, [...installed.values()])!);
-          this.shownWeapon = '';
-          this.syncWeaponView();
+          refreshModules(weaponId);
           return `Dodatki: ${[...installed.values()].join(', ') || 'brak'}`;
         },
       );
@@ -607,8 +612,7 @@ export class WeaponsTest implements Scene {
             this.optics.set(weaponId, id);
           else
             return `Dostępne: ${['none', ...available.map((module) => module.id)].join(', ')}`;
-          this.shownWeapon = '';
-          this.syncWeaponView();
+          refreshModules(weaponId);
           return `Optyka: ${id}`;
         },
       );
@@ -734,7 +738,7 @@ export class WeaponsTest implements Scene {
     const state = this.blade.view().state;
     const { bladeInput, triggerHeld } = this.aimPreview.step(dt, input, {
       bladeBusy: state !== 'idle' && state !== 'throwing',
-      aimInScale: this.aimDefinition?.aimInScale,
+      aimInScale: this.weapon.definition.aimInScale,
     });
     this.blade.step(dt, bladeInput);
     this.powers.step(dt, input);
@@ -747,7 +751,9 @@ export class WeaponsTest implements Scene {
       weapon.step(dt, {
         aim: this.aimPreview.aim,
         ...aim,
-        triggerHeld: weapon === this.weapon && triggerHeld,
+        triggerHeld,
+        cancelDraw:
+          this.aimPreview.view().swapping || this.aimPreview.held !== 'gun',
         ...this.player.weaponMovement,
         coolingPressed:
           weapon === this.weapon && input.pressed.has('coolWeapon'),
@@ -763,7 +769,6 @@ export class WeaponsTest implements Scene {
     if (id === this.shownWeapon) return;
     this.shownWeapon = id;
     const optic = this.optics.get(id);
-    this.aimDefinition = moddedWeapon(id, optic ? [optic] : []);
     if (this.adsGui) {
       const gui = this.adsGui;
       for (const controller of [...gui.controllers]) controller.destroy();
@@ -829,7 +834,7 @@ export class WeaponsTest implements Scene {
         fov,
         fov *
           adsFovScale(
-            this.aimDefinition ?? {},
+            this.weapon.definition,
             fov,
             this.ctx.tuning.player.aim.fovScale,
           ),
@@ -870,13 +875,18 @@ export class WeaponsTest implements Scene {
       camera?.position,
     );
 
+    const def = this.weapon.definition;
+    const drawing = def.fireMode === 'lob' && def.draw;
+    const fraction = drawing
+      ? this.weapon.drawProgress
+      : this.weapon.heat.fraction;
     if (this.bar) {
-      this.bar.style.width = `${this.weapon.heat.fraction * 100}%`;
-      this.bar.style.background = `#${new Color(this.ctx.tuning.render.player).lerp(new Color(this.ctx.tuning.render.enemy), this.weapon.heat.fraction).getHexString()}`;
+      this.bar.style.width = `${fraction * 100}%`;
+      this.bar.style.background = `#${new Color(this.ctx.tuning.render.player).lerp(new Color(drawing ? 0xffffff : this.ctx.tuning.render.enemy), fraction).getHexString()}`;
     }
     const label = this.hud?.firstElementChild;
     if (label)
-      label.textContent = `${this.slot + 1}: ${this.weapon.definition.name} | Ciepło: ${Math.round(this.weapon.heat.current)} / ${this.weapon.heat.max}${this.weapon.overheated ? ' — PRZEGRZANIE' : ''} | HP: ${this.dummies.map((d) => d.health.current).join(' / ')} | ${this.dummies
+      label.textContent = `${this.slot + 1}: ${this.weapon.definition.name} | ${drawing ? `Naciąg: ${Math.round(fraction * 100)}%` : `Ciepło: ${Math.round(this.weapon.heat.current)} / ${this.weapon.heat.max}`} ${this.weapon.overheated ? ' — PRZEGRZANIE' : ''} | HP: ${this.dummies.map((d) => d.health.current).join(' / ')} | ${this.dummies
         .map((d) =>
           this.statuses
             .list(d.id)
@@ -903,12 +913,15 @@ export class WeaponsTest implements Scene {
         stun: this.stunRenderer.visible,
         emp: this.empRenderer.visible,
       };
+    if (name === 'draw') return this.weapon.drawProgress;
     if (name === 'heat') return this.weapon.heat.current;
     if (name === 'overheated') return this.weapon.overheated;
     if (name === 'weaponHeat')
       return Object.fromEntries(
         [...this.weapons].map(([id, weapon]) => [id, weapon.heat.current]),
       );
+    if (name === 'tripwires')
+      return this.projectiles.tripwires.filter((w) => w.to).length;
     if (name === 'activeProjectiles') return this.projectiles.activeCount;
     if (name === 'dummyHp')
       return this.dummies.map((dummy) => dummy.health.current);

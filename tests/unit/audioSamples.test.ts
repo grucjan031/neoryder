@@ -159,6 +159,20 @@ describe('nagrane próbki dźwięków', () => {
     expect(audio.loadedSamples).toBe(0);
   });
 
+  it('łuk sygnalizuje pełny naciąg i zwolnienie różnymi dźwiękami', () => {
+    const { bus, audio } = setup();
+    const play = vi.spyOn(audio, 'play').mockReturnValue(true);
+    const shot = { weapon: 'pulseBow', owner: 1 };
+    for (const progress of [0.5, 1, 0])
+      bus.emit('weapon_draw', { ...shot, progress, perfect: progress === 1 });
+    bus.emit('weapon_fired', shot);
+    expect(play.mock.calls.map(([id]) => id)).toEqual([
+      'bow_ready',
+      'shot_pulseBow',
+    ]);
+    audio.dispose();
+  });
+
   it('strzał i moc gracza wybierają dźwięk po id broni i mocy', () => {
     const { bus, audio } = setup();
     const play = vi.spyOn(audio, 'play').mockReturnValue(true);

@@ -299,8 +299,12 @@ export class HandRig {
     this.mix = Math.max(0, Math.min(1, t));
     // Kciuk zamyka się po przeciwnej stronie chwytu. Odbicie pozy wokół X
     // zmienia znaki obrotu Y i Z, bez odbijania geometrii dłoni.
-    const fromSign = this.side === 'L' && from === 'gripBlade' ? -1 : 1;
-    const toSign = this.side === 'L' && to === 'gripBlade' ? -1 : 1;
+    const fromSign =
+      this.side === 'L' && (from === 'gripBlade' || from === 'bowHandle')
+        ? -1
+        : 1;
+    const toSign =
+      this.side === 'L' && (to === 'gripBlade' || to === 'bowHandle') ? -1 : 1;
     for (const [name, { node, rest }] of this.joints) {
       const anglesA = handPoses[from][name];
       const anglesB = handPoses[to][name];

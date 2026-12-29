@@ -150,6 +150,8 @@ async function openWeaponsTest(page: Page): Promise<void> {
   await page
     .getByLabel('Scena NEORYDER')
     .click({ position: { x: 640, y: 360 } });
+  // Klik aktywacji musi zostać obsłużony przed wybraniem broni z jednym ładunkiem.
+  await waitSimSteps(page, 8);
 }
 
 async function pressFire(page: Page): Promise<void> {

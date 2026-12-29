@@ -37,6 +37,10 @@ describe('moduły broni', () => {
   it('ładuje katalog modułów, waliduje prefiks odblokowań, operacje i brak target', () => {
     expect([...moduleDefinitions.keys()].sort()).toEqual(
       [
+        'bowReflex',
+        'bowAnchor',
+        'bowIon',
+        'bowNova',
         'collimator',
         'compensator',
         'extendedCell',

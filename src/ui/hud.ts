@@ -300,6 +300,14 @@ export class Hud {
   private readonly crosshairTicks = element('div', 'hud__crosshair-ticks');
   private crosshair: HTMLElement | null = null;
   private aim = 0;
+  private bow = false;
+  private holdingBlade = false;
+
+  private updateCrosshair(): void {
+    if (this.crosshair)
+      this.crosshair.hidden =
+        this.aim >= 0.5 || (this.bow && !this.holdingBlade);
+  }
   private readonly executeHint = element(
     'div',
     'hud__execute-hint',
@@ -565,12 +573,16 @@ export class Hud {
       }),
       bus.on('held_item_changed', ({ owner, held }) => {
         if (owner !== opts.playerId) return;
-        this.weapon.classList.toggle('hud__weapon--inactive', held === 'blade');
+        this.holdingBlade = held === 'blade';
+        this.updateCrosshair();
+        this.weapon.classList.toggle(
+          'hud__weapon--inactive',
+          this.holdingBlade,
+        );
       }),
       bus.on('weapon_switched', ({ owner, weapon, slot }) => {
         if (owner !== opts.playerId) return;
         this.showWeapon(weapon);
-        this.heat.node.hidden = !heatBarVisible(weaponCategoryOf(weapon));
         this.setActiveSlot(slot);
         this.gadget.classList.toggle(
           'hud__gadget--active',
@@ -800,9 +812,6 @@ export class Hud {
       echo.casts,
     );
     this.showWeapon(loadout.weapons[0] ?? '');
-    this.heat.node.hidden = !heatBarVisible(
-      weaponCategoryOf(loadout.weapons[0] ?? ''),
-    );
     const gadgetId = gadgetOf(loadout.weapons, weaponCategoryOf);
     const gunIds = loadout.weapons.filter((id) => id !== gadgetId);
     this.slotCount = Math.min(gunIds.length, MAX_WEAPON_SLOTS);
@@ -896,7 +905,7 @@ export class Hud {
     if (k === this.aim) return;
     this.aim = k;
     this.crosshair.style.setProperty('--aim', String(k));
-    this.crosshair.hidden = k >= 0.5;
+    this.updateCrosshair();
   }
 
   setViewYaw(yaw: number): void {
@@ -1000,6 +1009,9 @@ export class Hud {
 
   private showWeapon(id: string): void {
     const def = weaponDefinitions.get(id);
+    this.bow = def?.fireMode === 'lob' && !!def.draw;
+    this.updateCrosshair();
+    this.heat.node.hidden = this.bow || !heatBarVisible(weaponCategoryOf(id));
     const name = def?.name ?? text.empty;
     setText(this.weaponName, name);
     this.weaponArt.style.backgroundImage = def

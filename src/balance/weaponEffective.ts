@@ -75,9 +75,12 @@ function fire(
     time: number,
     shots: number,
     locks: number,
+    damageScale: number,
   ) => boolean,
   limit = model.maxSeconds,
 ) {
+  let pulses = 0,
+    damageScale = 1;
   let pitch = 0,
     yaw = 0,
     locks = 0,
@@ -90,7 +93,9 @@ function fire(
     stats,
     {
       projectiles: {
-        spawn: ({ dir }) => {
+        spawn: ({ dir, damage }) => {
+          pulses++;
+          damageScale = damage / g.damage;
           x = dir.x / -dir.z;
           y = dir.y / -dir.z;
           return 1;
@@ -118,12 +123,13 @@ function fire(
     input.dir.x = Math.sin(yaw * rad) * Math.cos(pitch * rad);
     input.dir.y = Math.sin(pitch * rad);
     input.dir.z = -Math.cos(yaw * rad) * Math.cos(pitch * rad);
-    const before = weapon.shots;
+    const before = pulses;
+    const locked = weapon.overheated;
     recovery = 0;
     weapon.step(SIM_DT, input);
-    if (weapon.shots !== before) {
-      if (weapon.overheated) locks++;
-      if (shot(x, y, tick * SIM_DT, weapon.shots, locks)) return locks;
+    if (pulses !== before) {
+      if (weapon.overheated && !locked) locks++;
+      if (shot(x, y, tick * SIM_DT, pulses, locks, damageScale)) return locks;
     } else if (pitch || yaw) {
       // Weapon zgłasza powrót tylko po puszczeniu. Gracz prowadzi też automat
       // między strzałami w tym samym tempie, bez podwójnego naliczania.
@@ -174,14 +180,15 @@ export function measure(
         aim,
         model.seed + ':' + i,
         compensation,
-        (x, y, time, shots, locks) => {
+        (x, y, time, shots, locks, damageScale) => {
           for (const { s, targets } of group) {
             const hit = zone(x * s.d, y * s.d, s.head);
             if (hit === 'miss') continue;
             for (const t of targets) {
               if (t.kills === model.pack) continue;
               t.hits++;
-              t.left -= t.loss * (hit === 'head' ? multiplier : 1);
+              t.left -=
+                t.loss * damageScale * (hit === 'head' ? multiplier : 1);
               if (t.left > 0) continue;
               t.left = t.hp;
               if (++t.kills === model.pack) {

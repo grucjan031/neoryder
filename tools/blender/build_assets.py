@@ -34,6 +34,8 @@ import summit_nature
 import turret_rover
 import twin
 import weapons_v2
+import special_weapons
+from weapon_details import DETAILS
 
 HAND_POSES = os.path.join(ROOT, "src", "data", "hands", "handPoses.json")
 with open(os.path.join(ROOT, "src", "data", "hands", "bladeGrip.json"), encoding="utf-8") as source:
@@ -1289,6 +1291,14 @@ def _taper_x(bm, y0, y1, scale):
 
 
 def weapon_root(name, frame, vents, cell, muzzle_pos, extra=(), trim=None, grip=None):
+    if name in DETAILS:
+        shell = weapons_v2.Shell(sys.modules[__name__])
+        DETAILS[name](shell)
+        frame = bm_merge(frame, *shell.parts["frame"])
+        trim = bm_merge(trim, *shell.parts["trim"])
+        grip = bm_merge(grip, *shell.parts["grip"])
+        if vents is not None:
+            vents = bm_merge(vents, *shell.parts["vents"])
     root = empty(name, size=0.1)
     mesh_object("frame", frame, "mat_interactive", parent=root)
     if trim is not None:
@@ -1310,6 +1320,9 @@ def weapon_root(name, frame, vents, cell, muzzle_pos, extra=(), trim=None, grip=
         "revolver": (0, -0.032, -0.100), "smg": (0, 0.18, 0.012),
         "arc_caster": (0, .18, .012), "cluster_launcher": (0, .20, .012),
         "mag_crossbow": (0, 0.24, 0.012),
+        "loom": (0, .22, .012),
+        "kinetic_scatter": (0, .22, .012), "parallax": (0, -.020, -.105),
+        "pulse_bow": (0, 0, -.010),
         **weapons_v2.SUPPORT,
     }
     empty("support", parent=root, location=support_positions[name], size=0.025)
@@ -1531,6 +1544,72 @@ def build_cluster_launcher():
     _ceramic(root,caps)
     PALETTE["mat_cassette_amber"] = ((.85,.37,.036,1),None)
     mesh_object("cassette_bands",bm_merge(*stripes),"mat_cassette_amber",parent=root)
+    return root
+
+
+def build_pulse_bow():
+    """Łuk impulsowy. Osie ramion i końce przewodów są gniazdami animacji FPP."""
+    api = sys.modules[__name__]
+    s = weapons_v2.Shell(api)
+    s.panel("grip", -18, 19, -82, 43, 14, 3, corner=9)
+    for h in range(-72, 32, 13):
+        s.panel("grip", -19, 20, h, h + 8, 15, 1)
+    # Otwarty kanał impulsu po prawej stronie majdanu.
+    s.panel("frame", -17, 26, 22, 118, 7, 2, x=-17, corner=7)
+    s.panel("trim", -19, -13, 30, 95, 4, 1, x=-17)
+    s.panel("vents", -20, -18, 42, 84, 2, .4, x=-17)
+    s.panel("frame", -24, 31, 24, 41, 20, 2)
+    s.panel("frame", -24, 31, 91, 112, 22, 2)
+    s.panel("frame", -32, 38, -123, -75, 22, 3, corner=10)
+    s.panel("cell", -22, 25, -108, -89, 22.4, 1)
+    for sign, start in ((1, 103), (-1, -115)):
+        def profile(group, points, width, x=0, b=1.5):
+            s.profile(group, [(y, start + sign * z) for y, z in points], width, b, x)
+        profile("frame", [(-22,-7),(25,-7),(46,31),(42,71),(15,111),
+                          (-12,101),(16,55),(15,34)], 18)
+        profile("frame", [(-23,-6),(-6,4),(-25,38),(-8,88),(-15,97),(-40,42)], 12)
+        for side in (-1, 1):
+            profile("trim", [(4,1),(22,1),(40,32),(36,66),(18,87),(26,45)], 2, 18*side, .7)
+            profile("vents", [(-18,1),(-13,5),(-29,39),(-20,67),(-34,40)], 1, 12*side, .4)
+        s.wire("vents", [(0,-24,start),(0,-42,start+sign*40),(0,-20,start+sign*88)], 2.2, 6)
+        for i in range(3):
+            s.panel("vents", -29-i*3, -23-i*3, start+sign*(10+i*6)-1,
+                    start+sign*(10+i*6)+1, 7, .4)
+    merge = lambda k: bm_merge(*s.parts[k])
+    root = weapon_root("pulse_bow", merge("frame"), merge("vents"), merge("cell"),
+                       (0, .085, .065), trim=merge("trim"), grip=merge("grip"))
+    luminous = "mat_player_cyan"
+    armor = "mat_interactive"
+    # Obracane ramiona z dwiema sprężynami, mimośrodem i niezależnym przewodem.
+    for sign, key, pivot in ((1, "top", 196), (-1, "bottom", -208)):
+        joint = empty("limb_" + key, root, (0, .003, pivot*.001), .01)
+        arm = weapons_v2.Shell(api)
+        def limb(group, pts, w, x=0):
+            arm.profile(group, [(y, pivot+sign*z) for y,z in pts], w, 1, x)
+        for side in (-1,1):
+            limb("frame", [(-18,-12),(15,-9),(6,58),(-47,151),(-118,208),
+                           (-133,197),(-65,137),(-17,50)], 5, side*10)
+            limb("trim", [(0,13),(8,5),(-1,53),(-54,145),(-91,174),
+                          (-60,138),(-10,49)], 1.5, side*15)
+            arm.wire("vents", [(side*16,y,pivot+sign*z) for y,z in
+                     [(-11,10),(-13,48),(-62,138),(-111,182)]], 1.6, 6)
+        for y,h,r in [(3,0,20),(-112,210,29)]:
+            center = pivot + sign*h
+            for group, radius, width, x in [("grip",r,17,0),("trim",r*.76,18,0),
+                                             ("frame",r*.59,19,0),("vents",r*.33,20,0)]:
+                arm.wire(group, [(-width,y,center),(width,y,center)], radius, 12)
+        for k, parts in arm.parts.items():
+            if parts:
+                mesh_object(k+"_"+key, bm_merge(*parts), luminous if k=="vents" else armor, joint)
+        tip = (0, -.140, (pivot+sign*210)*.001)
+        empty("tip_"+key, joint, tip, .006)
+        string = weapons_v2.Shell(api)
+        string.wire("vents", [(0,0,0),(0,0,tip[2]*1000-65)], 1.35, 6)
+        mesh_object("string_"+key, string.parts["vents"][0], luminous, root, (0,-.140,.065))
+    mesh_object("nock", lathe([(-.018,.006),(-.012,.011),(.009,.011),(.022,.005)], 12),
+                armor, root, (0,-.140,.065))
+    mesh_object("impulse", lathe([(0,.003),(.145,.003),(.155,.008),(.168,.008),(.194,.0005)], 8),
+                luminous, root, (0,-.140,.065))
     return root
 
 
@@ -5770,6 +5849,10 @@ def main() -> None:
         "arc_caster": build_arc_caster,
         "cluster_launcher": build_cluster_launcher,
         "mag_crossbow": build_mag_crossbow,
+        "loom": lambda: special_weapons.loom(sys.modules[__name__]),
+        "kinetic_scatter": lambda: special_weapons.kinetic_scatter(sys.modules[__name__]),
+        "parallax": lambda: special_weapons.parallax(sys.modules[__name__]),
+        "pulse_bow": build_pulse_bow,
         "blade_twin": build_blade_twin,
         "blade_staff": build_blade_staff,
         "player_arm_R": lambda: build_player_arm("R"),

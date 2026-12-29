@@ -56,6 +56,9 @@ export function fireProjectile(
     projectiles.spawn({
       ...aim,
       weaponId: definition.id,
+      ...(definition.fireMode === 'projectile' && definition.tripwire
+        ? { tripwire: definition.tripwire }
+        : {}),
       dir: spreadDirection(aim.dir, halfAngleDeg, rng),
       ...(definition.fireMode !== 'lob'
         ? { damageFalloff: definition.damageFalloff, headshotMultiplier }
@@ -75,8 +78,12 @@ export function fireProjectile(
       ...(definition.fireMode === 'lob'
         ? {
             gravity: definition.gravity,
+            ...(definition.draw
+              ? { visualScale: definition.draw.visualScale }
+              : {}),
             sticky: definition.sticky,
             explode: {
+              ...(definition.draw ? { wallsShield: true } : {}),
               cluster: definition.cluster,
               radiusM: definition.radiusM,
               damage:

@@ -455,6 +455,12 @@ export class AudioSystem {
   }
 
   private onEvent(event: SfxEvent, payload: GameEvents[SfxEvent]): void {
+    // Naciąg emituje perfect=true tylko na wejściu w okno premii.
+    if (
+      event === 'weapon_draw' &&
+      !(payload as GameEvents['weapon_draw']).perfect
+    )
+      return;
     const facts = this.facts(event, payload);
     for (const rule of this.def.rules) {
       if (rule.event !== event) continue;
@@ -597,6 +603,9 @@ export class AudioSystem {
       }
       case 'melee_swing':
         return { actor: (p as GameEvents['melee_swing']).attacker };
+      case 'weapon_link':
+      case 'weapon_echo':
+      case 'weapon_draw':
       case 'weapon_fired': {
         const e = p as GameEvents['weapon_fired'];
         return { actor: e.owner, weapon: e.weapon };

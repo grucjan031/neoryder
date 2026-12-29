@@ -550,3 +550,15 @@ do drużyny. Pozostali mówią lokalnie. Baza ma klik i szum przy otwarciu, opad
 przy zamknięciu. Drużyna ma dwuton przy otwarciu. Kanał lokalny jest cichy.
 Karta wyświetla całą stronę naraz. Każda widoczna kwestia ścisza muzykę do mnożnika 0,55
 w 0,25 s. Po zdjęciu karty mnożnik wraca do 1 w 0,6 s.
+
+## Łuk impulsowy
+
+Zdarzenie `weapon_draw` przy wejściu w okno premii uruchamia krótki sygnał `bow_ready` z podpisem. Zwolnienie cięciwy korzysta z `weapon_fired` i syntezowanego `shot_pulseBow`. Przerwanie naciągu nie odtwarza strzału.
+
+### Pędnik i Paralaksa
+
+`shot_kineticScatter` łączy niski impuls z dwoma kliknięciami cofającego się i wracającego łoża. `shot_parallax` sygnalizuje rozpoczęcie cyklu. Tylko faktyczna emisja drugiego pocisku wywołuje `weapon_echo` i `parallax_echo`, dzięki czemu zmiana broni przerywa sekwencję. Dźwięki powstają w syntezatorze gry.
+
+### Krosno
+
+Każda igła uruchamia `shot_loom`. Narastający sygnał `loom_link` odtwarza się przy `weapon_link` tylko po udanym spięciu dwóch punktów.

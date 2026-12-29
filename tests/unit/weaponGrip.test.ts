@@ -58,8 +58,134 @@ describe('chwyt broni (pole grip)', () => {
     expect(loadWeapon({ ...pistol, grip }).grip).toEqual(grip);
   });
 
+  it.each(['kineticScatter', 'parallax', 'loom'])(
+    '%s synchronizuje mechanizm z cyklem strzału',
+    async (weapon) => {
+      vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(
+        async (url) =>
+          new GLTFLoader().parseAsync(
+            new Uint8Array(readFileSync('public' + url)).buffer,
+            '',
+          ),
+      );
+      const bus = new EventBus();
+      const gun = new FppBlaster(bus, 1, {
+        modelOf: (id) => weaponDefinitions.get(id)?.model,
+      });
+      const shot = { owner: 1, weapon };
+      const part = (name: string) => gun.root.getObjectByName(name)!;
+      const frame = () => gun.place(new Matrix4(), 0.1);
+      try {
+        bus.emit('weapon_switched', { ...shot, slot: 0 });
+        await gun.load();
+        frame();
+        const start = part('support').position.z;
+        if (weapon === 'loom') {
+          expect(part('ready_l').visible).toBe(true);
+          bus.emit('weapon_fired', shot);
+          frame();
+          expect(part('shuttle_l').rotation.z).toBeGreaterThan(0);
+          expect(part('shuttle_r').rotation.z).toBeCloseTo(0);
+        }
+        bus.emit('weapon_cycle', { ...shot, progress: 1 });
+        frame();
+        if (weapon === 'kineticScatter') {
+          expect(part('gauge_4').visible).toBe(true);
+          bus.emit('weapon_cycle', { ...shot, progress: 0 });
+          bus.emit('weapon_fired', shot);
+          frame();
+          frame();
+          expect(part('gauge_0').visible).toBe(false);
+          expect(part('carriage').position.z).toBeGreaterThan(0.04);
+          expect(part('support').position.z - start).toBeCloseTo(
+            part('carriage').position.z,
+            6,
+          );
+        } else if (weapon === 'loom') {
+          expect(part('ready_r').visible).toBe(true);
+          expect(part('ready_l').visible).toBe(false);
+          bus.emit('weapon_fired', shot);
+          frame();
+          expect(part('shuttle_r').rotation.z).toBeLessThan(0);
+          expect(part('shuttle_l').rotation.z).toBe(0);
+        } else {
+          bus.emit('weapon_cycle', { ...shot, progress: 0.5 });
+          frame();
+          expect(part('phase_wheel').rotation.z).toBeCloseTo(Math.PI / 2);
+          expect(part('gate_left').position.z).toBeGreaterThan(0);
+          expect(part('gate_right').position.z).toBeCloseTo(
+            -part('gate_left').position.z,
+          );
+          bus.emit('weapon_cycle', { ...shot, progress: 0 });
+          bus.emit('weapon_echo', shot);
+        }
+        for (let i = 0; i < 6; i++) frame();
+        expect(part('support').position.z).toBeCloseTo(start, 6);
+        if (weapon === 'parallax') expect(part('gate_left').position.z).toBe(0);
+      } finally {
+        gun.dispose();
+      }
+    },
+  );
+
+  it('łuk nie ma przyrządów, cięciwa podąża za ramionami i wraca do pozycji początkowej', async () => {
+    const loader = vi
+      .spyOn(GLTFLoader.prototype, 'loadAsync')
+      .mockImplementation(async (url) =>
+        new GLTFLoader().parseAsync(
+          new Uint8Array(readFileSync('public' + url)).buffer,
+          '',
+        ),
+      );
+    const bus = new EventBus();
+    const gun = new FppBlaster(bus, 1, {
+      modelOf: (id) => weaponDefinitions.get(id)?.model,
+    });
+    const shot = { owner: 1, weapon: 'pulseBow' };
+    try {
+      bus.emit('weapon_switched', { ...shot, slot: 0 });
+      await gun.load();
+      const camera = new Matrix4();
+      gun.place(camera, 0.1);
+      expect(gun.adsEye()).toBeUndefined();
+      expect(weaponDefinitions.get('pulseBow')!.ironSight).toBeUndefined();
+      const nock = gun.root.getObjectByName('nock')!;
+      const start = nock.position.clone();
+      const sides = ['top', 'bottom'].map((key) => {
+        const cord = gun.root.getObjectByName('string_' + key)!;
+        const tip = gun.root.getObjectByName('tip_' + key)!;
+        const end = cord.worldToLocal(tip.getWorldPosition(new Vector3()));
+        return { cord, tip, end };
+      });
+      const verify = () => {
+        for (const { cord, tip, end } of sides) {
+          expect(cord.position.distanceTo(nock.position)).toBeLessThan(1e-5);
+          expect(
+            cord
+              .localToWorld(end.clone())
+              .distanceTo(tip.getWorldPosition(new Vector3())),
+          ).toBeLessThan(1e-5);
+        }
+      };
+      bus.emit('weapon_draw', { ...shot, progress: 1, perfect: true });
+      gun.place(camera, 0.1, 1);
+      expect(nock.position.z - start.z).toBeGreaterThan(0.2);
+      verify();
+      bus.emit('weapon_draw', { ...shot, progress: 0, perfect: false });
+      bus.emit('weapon_fired', shot);
+      for (let i = 0; i < 30; i++) {
+        gun.place(camera, 1 / 60);
+        verify();
+      }
+      expect(nock.position.distanceTo(start)).toBeLessThan(1e-5);
+    } finally {
+      gun.dispose();
+      loader.mockRestore();
+    }
+  });
+
   it('każda broń ma chwyt z istniejącymi pozami dłoni', () => {
-    expect(weaponDefinitions.size).toBe(25);
+    expect(weaponDefinitions.size).toBe(29);
     for (const definition of weaponDefinitions.values()) {
       const g = definition.grip;
       expect(g, definition.id).toBeDefined();
@@ -75,6 +201,7 @@ describe('chwyt broni (pole grip)', () => {
     'pistol',
     'blaster',
     'revolver',
+    'parallax',
     'stunner',
     'empPistol',
     'grawiton',

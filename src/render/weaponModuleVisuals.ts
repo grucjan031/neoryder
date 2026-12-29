@@ -1,6 +1,12 @@
 import {
   Box3,
   BoxGeometry,
+  CircleGeometry,
+  DoubleSide,
+  ExtrudeGeometry,
+  RingGeometry,
+  Shape,
+  ShapeGeometry,
   BufferAttribute,
   CylinderGeometry,
   Group,
@@ -173,7 +179,13 @@ export function createModuleVisual({
     return mesh;
   };
   const ring = (radius: number, y: number, z: number, bright = false) =>
-    add(new TorusGeometry(radius, 0.065, 4, 12), 0, y, z, bright);
+    add(
+      new TorusGeometry(radius, 0.065, sight ? 5 : 4, sight ? 32 : 12),
+      0,
+      y,
+      z,
+      bright,
+    );
   /** Walec pionowy (oś Y): trzon chwytu i jego opaski. */
   const post = (
     top: number,
@@ -245,27 +257,6 @@ export function createModuleVisual({
       for (let i = 0; i < 8; i++)
         box(0.67, 0.46, 0.055, 0, 0.06, -0.44 + i * 0.125, i === 7);
       break;
-    case 'prism': {
-      box(0.86, 0.12, 1, 0, 0.06).name = 'module_foot';
-      box(0.8, 0.08, 0.91, 0, 0.14).name = 'scope_mount';
-      for (const side of [-1, 1]) {
-        const cheek = box(0.09, 0.57, 0.91, side * 0.355, 0.38);
-        cheek.rotation.z = side * 0.22;
-      }
-      box(0.66, 0.085, 0.91, 0, 0.66);
-      const pane = add(new BoxGeometry(0.62, 0.52, 0.024), 0, 0.38, 0.3);
-      pane.rotation.x = -Math.PI / 8;
-      const glass = accent.clone();
-      glass.transparent = true;
-      glass.opacity = 0.18;
-      glass.depthWrite = false;
-      pane.material = glass;
-      pane.name = 'optic_glass';
-      const dot = add(new SphereGeometry(0.028, 10, 8), ...sight!.target, true);
-      accent.emissiveIntensity = layout.optic.reticleIntensity;
-      dot.name = 'optic_reticle';
-      break;
-    }
     case 'angled':
       box(0.8, 0.16, 1.5, 0, -0.08).name = 'module_foot';
       box(0.58, 1.55, 0.48, 0, -0.83).rotation.x = Math.PI / 6;
@@ -332,39 +323,142 @@ export function createModuleVisual({
       }
       break;
     case 'reddot':
-      box(0.9, 0.12, 0.65, 0, 0.06).name = 'module_foot';
-      for (const x of [-0.37, 0.37]) box(0.12, 0.7, 0.16, x, 0.45);
-      box(0.86, 0.12, 0.16, 0, 0.8);
-      {
-        const glass = armor.clone();
-        glass.color.set('#91b5ac');
-        glass.transparent = true;
-        glass.opacity = 0.18;
-        glass.depthWrite = false;
-        glass.metalness = 0;
-        glass.roughness = 0.08;
-        const pane = add(new BoxGeometry(0.62, 0.58, 0.025), 0, 0.45, 0);
-        pane.material = glass;
-        pane.name = 'optic_glass';
+    case 'holo':
+    case 'prism': {
+      const holo = shape === 'holo';
+      const prism = shape === 'prism';
+      const [cx, cy, cz] = sight!.target;
+      const depth = prism ? 0.88 : holo ? 0.34 : 0.13;
+      const z = prism ? 0 : holo ? -0.22 : -0.04;
+      const halfHeight = prism ? 0.272 : holo ? 0.33 : 0.29;
+      // Jeden profil wyznacza wycięcie w oprawie i szybę. Zachowuje oś znaku
+      // także po dopasowaniu rozmiaru do szyny konkretnego modelu.
+      const contour = (rim: number) => {
+        const w = 0.39 + rim;
+        const h = halfHeight + rim;
+        const path = new Shape();
+        if (prism) {
+          path.absellipse(0, 0, w, h, 0, Math.PI * 2, false, 0);
+        } else {
+          path.moveTo(-w + 0.06, -h);
+          path.lineTo(w - 0.06, -h);
+          path.lineTo(w, -h + 0.06);
+          if (holo) {
+            path.lineTo(w, h - 0.105);
+            path.lineTo(w - 0.115, h);
+            path.lineTo(-w + 0.115, h);
+            path.lineTo(-w, h - 0.105);
+          } else {
+            path.lineTo(w, h - 0.17);
+            path.bezierCurveTo(w, h + 0.07, -w, h + 0.07, -w, h - 0.17);
+          }
+          path.lineTo(-w, -h + 0.06);
+          path.closePath();
+        }
+        return path;
+      };
+      const hood = contour(holo ? 0.068 : 0.054);
+      hood.holes.push(contour(0));
+      const shell = new ExtrudeGeometry(hood, {
+        depth,
+        bevelThickness: 0.012,
+        bevelSize: 0.009,
+        bevelSegments: 1,
+      });
+      add(shell, 0, cy, z - depth / 2);
+      const steel = armor.clone();
+      steel.color.set('#78869a');
+      steel.roughness = 0.32;
+      const shoe = box(0.82, 0.09, prism ? 1 : holo ? 1.08 : 0.66, 0, 0.045);
+      shoe.name = 'module_foot';
+      if (!holo) shoe.material = steel;
+      const rise = cy - halfHeight;
+      box(0.64, rise - 0.048, 0.57, 0, (rise + 0.078) / 2);
+      if (prism) {
+        const mount = box(0.55, 0.065, 0.82, 0, 0.126);
+        mount.name = 'scope_mount';
+        for (const dz of [-0.36, 0.31, 0.385]) {
+          ring(0.445, cy, dz).scale.set(1, 0.74, 0.47);
+        }
       }
-      {
-        const dot = add(new SphereGeometry(0.045, 8, 6), ...sight!.target);
-        const sign = accent.clone();
-        sign.emissiveIntensity = layout.optic.reticleIntensity;
-        dot.material = sign;
-        dot.name = 'optic_reticle';
+      for (const side of [-1, 1]) {
+        const rib = box(
+          0.082,
+          rise + 0.051,
+          prism ? 0.72 : 0.28,
+          side * 0.368,
+          rise * 0.5 + 0.068,
+          z,
+        );
+        rib.rotation.z = -side * 0.36;
+        if (holo) rib.material = steel;
+        const pin = add(
+          new CylinderGeometry(0.046, 0.046, 0.047, 8),
+          side * 0.36,
+          rise + 0.008,
+          z + (prism ? 0.36 : 0.14),
+        );
+        pin.rotation.x = Math.PI / 2;
+        if (holo) pin.material = steel;
+      }
+      if (holo) {
+        box(0.62, 0.108, 0.4, 0, 0.15, 0.31);
+        for (const x of [-0.14, 0.14])
+          box(0.145, 0.035, 0.022, x, 0.152, 0.514).material = steel;
+      }
+      const pane = add(new ShapeGeometry(contour(0.005)), 0, cy, cz - 0.022);
+      const glass = armor.clone();
+      glass.color.set(prism ? '#6877ad' : '#669fa4');
+      glass.transparent = true;
+      glass.opacity = holo ? 0.22 : 0.18;
+      glass.depthWrite = false;
+      glass.metalness = 0;
+      glass.roughness = 0.1;
+      glass.side = DoubleSide;
+      pane.material = glass;
+      pane.name = 'optic_glass';
+      accent.emissiveIntensity = layout.optic.reticleIntensity;
+      const dot = add(
+        new CircleGeometry(prism ? 0.022 : holo ? 0.034 : 0.042, 24),
+        cx,
+        cy,
+        cz,
+        true,
+      );
+      dot.name = holo ? 'holo_reticle' : 'optic_reticle';
+      if (holo) {
+        // Cztery łuki z przerwami na osiach, bez zasłaniania celu poprzeczką.
+        for (let i = 0; i < 4; i++) {
+          const arc = add(
+            new RingGeometry(
+              0.137,
+              0.172,
+              12,
+              1,
+              (i * Math.PI) / 2 + 0.18,
+              Math.PI / 2 - 0.36,
+            ),
+            cx,
+            cy,
+            cz,
+            true,
+          );
+          arc.name = 'holo_reticle';
+        }
       }
       break;
+    }
     case 'scope':
       {
         const body = add(
-          new CylinderGeometry(0.43, 0.43, 2, 16, 1, true),
+          new CylinderGeometry(0.43, 0.43, 2, 32, 1, true),
           0,
           0.7,
           0,
         );
         body.rotation.x = Math.PI / 2;
         body.name = 'scope_tube';
+        armor.side = DoubleSide;
         // Obiektyw: stożek rozszerzony proporcjonalnie do powiększenia, z jasną obrączką.
         const flare = scopeFlare(magnification ?? DEFAULT_SCOPE_ZOOM);
         add(
@@ -375,7 +469,16 @@ export function createModuleVisual({
         ).rotation.x = Math.PI / 2;
         ring(0.43 * flare, 0.7, -1.03, true);
       }
-      post(0.17, 0.19, 0.18, 1.18);
+      post(0.145, 0.19, 0.13, 1.16);
+      post(0.16, 0.16, 0.043, 1.24);
+      for (const x of [-0.46, 0.46]) {
+        add(
+          new CylinderGeometry(0.108, 0.108, 0.135, 16),
+          x,
+          0.7,
+          -0.05,
+        ).rotation.z = Math.PI / 2;
+      }
       for (const z of [-0.8, -0.7, 0.7, 0.8]) ring(0.44, 0.7, z);
       for (const z of [-0.55, 0.55]) {
         box(0.65, 0.3, 0.18, 0, 0.15, z).name = 'module_foot';
@@ -406,48 +509,6 @@ export function createModuleVisual({
         ...sight!.target,
         true,
       ).name = 'optic_reticle';
-      break;
-    case 'holo':
-      // Zamknięta obudowa z okapem: emiter z tyłu, szyba ze znakiem celowniczym z przodu.
-      box(0.84, 0.14, 1, 0, 0.07).name = 'module_foot';
-      box(0.72, 0.3, 0.36, 0, 0.29, 0.32);
-      box(0.34, 0.05, 0.2, 0, 0.46, 0.32, true);
-      for (const x of [-0.38, 0.38]) box(0.08, 0.76, 0.18, x, 0.52, -0.24);
-      box(0.84, 0.08, 0.24, 0, 0.94, -0.24);
-      {
-        const glass = armor.clone();
-        glass.color.set(ACCENTS[color]);
-        glass.transparent = true;
-        glass.opacity = 0.22;
-        glass.depthWrite = false;
-        glass.metalness = 0;
-        glass.roughness = 0.08;
-        const pane = add(new BoxGeometry(0.68, 0.7, 0.025), 0, 0.53, -0.24);
-        pane.material = glass;
-        pane.name = 'optic_glass';
-        // Znak: okrąg z kropką i czterema kreskami, jaśniejszy od akcentu obudowy.
-        const sign = accent.clone();
-        sign.emissiveIntensity = layout.optic.reticleIntensity;
-        const [cx, cy, cz] = sight!.target;
-        const mark = (geometry: BufferGeometry, x: number, y: number) => {
-          const mesh = add(geometry, cx + x, cy + y, cz);
-          mesh.material = sign;
-          mesh.name = 'holo_reticle';
-        };
-        mark(new TorusGeometry(0.17, 0.018, 4, 20), 0, 0);
-        mark(new SphereGeometry(0.035, 8, 6), 0, 0);
-        for (const [x, y] of [
-          [0, 0.24],
-          [0, -0.24],
-          [0.24, 0],
-          [-0.24, 0],
-        ] as const)
-          mark(
-            new BoxGeometry(x === 0 ? 0.025 : 0.1, x === 0 ? 0.1 : 0.025, 0.01),
-            x,
-            y,
-          );
-      }
       break;
     case 'laser':
       // Moduł pod lufą: obejma, korpus i jasna soczewka; wiązkę dodaje `attachModuleVisuals`.
@@ -912,6 +973,7 @@ export function attachModuleVisuals(
     return node && gunRoot.worldToLocal(node.getWorldPosition(new Vector3()));
   };
   /** Gniazda z GLB (weapons_v2): optyka na szynie, dodatki pod łożem. Brak = heurystyka. */
+  const bow = gunRoot.getObjectByName('nock') !== undefined;
   const opticSocket = socketAt('socket_optic');
   const underSocket = socketAt('socket_under');
   const added: Object3D[] = [];
@@ -923,6 +985,7 @@ export function attachModuleVisuals(
     if (
       !module ||
       slots.has(module.slot) ||
+      (bow && (module.slot === 'optic' || module.slot === 'muzzle')) ||
       (module.slot === 'muzzle' && !muzzle) ||
       (module.slot === 'cell' && (!cellBox || cellBox.isEmpty()))
     )
@@ -1061,7 +1124,9 @@ export function attachModuleVisuals(
         child.position.copy(muzzle.worldToLocal(tip));
       }
     } else if (module.slot === 'cell' && cellBox) {
-      const diameter = size.y * layout.cell.diameter;
+      const diameter = bow
+        ? layout.bow.cellDiameterM
+        : size.y * layout.cell.diameter;
       const cellLength =
         length *
         (shape === 'extended'
@@ -1105,8 +1170,9 @@ export function attachModuleVisuals(
       gunRoot.add(visual);
     } else if (module.slot === 'grip') {
       const profile = layout.grip[shape === 'laser' ? shape : 'foregrip'];
-      const depth = size.z * profile.length;
-      fit(size.x * profile.width, size.y * profile.height, depth);
+      const depth = bow ? layout.bow.gripDepthM : size.z * profile.length;
+      if (bow) fit(layout.bow.gripWidthM, layout.bow.gripHeightM, depth);
+      else fit(size.x * profile.width, size.y * profile.height, depth);
       const support = gunRoot.getObjectByName('support');
       const supportZ =
         support &&
@@ -1172,12 +1238,14 @@ export function attachModuleVisuals(
             profile.length *
             (1 + layout.optic.lengthPerOctave * Math.log2(magnification / 4)),
         );
-      } else
-        fit(
-          size.x * profile.width,
-          size.y * profile.height * (shape === 'prism' ? 0.75 : 1),
-          size.z * profile.length,
+      } else {
+        // Szerokie bębny i wąskie zamki nie mogą rozciągać znaku.
+        const unit = Math.min(
+          0.078,
+          Math.max(0.052, size.y * profile.height, size.x * profile.width),
         );
+        fit(unit * raw.x, unit * raw.y, size.z * profile.length);
+      }
       if (
         !verticalSeat(
           visual,
@@ -1193,7 +1261,7 @@ export function attachModuleVisuals(
                 (layout.optic.scopeReticleRadius +
                   layout.optic.scopeReticleStroke) *
                 visual.scale.y
-            : 0,
+            : (shape === 'holo' ? 0.155 : 0.12) * visual.scale.y,
         )
       )
         continue;

@@ -833,6 +833,35 @@ def sidearm(s, k):
         s.profile(
             "grip", [(67, 10), (83, 11), (103, -26), (101, -33), (86, -30)], 11, 2
         )
+    # Tył widoczny nad dłonią pozostaje rozpoznawalny również bez skórki.
+    if k == "revolver":
+        for side in (-1, 1):
+            s.panel("frame", 38, nose - 6, 62, 74, 2, 0.8, side * w)
+            for i in range(3):
+                y = 55 + i * 18
+                s.panel("trim", y, y + 10, 64, 72, 1, 0.5, side * (w + 2))
+        s.panel("frame", -38, -30, 30, 58, 10, 1.5)
+        s.spin("vents", [(-40, 4), (-37, 4)], 47, n=12)
+    elif k == "pistol":
+        s.panel("trim", -53, -46, 37, 67, 14, 1.5, corner=5)
+        s.panel("frame", -55, -52, 42, 62, 10, 0.7)
+        s.panel("vents", -56, -54, 52, 55, 6, 0.5)
+        for side in (-1, 1):
+            s.panel("trim", 40, nose - 3, 62, 70, 1.5, 0.7, side * w)
+    elif k == "blaster":
+        s.spin("frame", [(-62, 11), (-58, 17), (-47, 17)], 51)
+        s.spin("trim", [(-64, 10), (-62, 12), (-60, 12)], 51)
+        s.spin("vents", [(-65, 6), (-63, 6)], 51)
+        for side in (-1, 1):
+            for y in (51, 70, 89):
+                s.profile("trim", [(y, 36), (y + 6, 36), (y + 16, 67), (y + 10, 67)], 2, 0.65, side * w)
+    else:
+        for side in (-1, 1):
+            s.panel("frame", -58, -45, 33, 72, 7, 1.5, side * 13)
+            for i in range(3 if k == "stunner" else 2):
+                z = 42 + 9 * i
+                s.panel("vents", -59, -57, z, z + 4, 4, 0.5, side * 13)
+            s.panel("trim", 11, nose - 10, 37, 43, 2, 0.7, side * w)
     bottom = -127 if k == "blaster" else -103
     s.panel("grip", -47, -16, bottom, -92, 18, 2)
     s.panel("cell", -42, -19, bottom - 1, bottom + 3, 18.3, 0.8)

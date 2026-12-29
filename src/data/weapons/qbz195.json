@@ -18,7 +18,7 @@
     "horizontalDeg": 0.4,
     "horizontalBias": -0.2,
     "firstShotScale": 1.2,
-    "recoverDegPerS": 14,
+    "recoverDegPerS": 17,
     "adsScale": 0.65
   },
   "spreadBloom": {
@@ -33,9 +33,9 @@
     "minScale": 0.6
   },
   "headshotMultiplier": 2,
-  "moveSpreadScale": 1.5,
+  "moveSpreadScale": 1.3,
   "aimInScale": 0.95,
-  "recoilScale": 1,
+  "recoilScale": 0.88,
   "tags": ["#gun", "#laser"],
   "model": "rifle_qbz195",
   "previewPitch": 0.24,

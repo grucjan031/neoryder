@@ -1,6 +1,7 @@
 import { LOAD_TIMEOUT } from './helpers';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 
 const shots = process.env.REWARD_SHOTS;
 
@@ -66,14 +67,14 @@ test('po runie wybierasz 1 z 3 kart, a odblokowanie trafia do zapisu', async ({
   expect(errors).toEqual([]);
 });
 
-test('wczesna porażka daje drobne NOX bez kart, a nieodebrany wybór czeka w kryjówce', async ({
+test('porażka bez eliminacji w pierwszym pokoju nie daje NOX ani kart, a nieodebrany wybór czeka w kryjówce', async ({
   page,
 }) => {
   await page.goto('/?scene=run&loadout=meta&seed=reward-e2e-2&debug=1&fx=lite');
   await expect
     .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
     .toBe('map');
-  // Porażka bez ukończenia 1. pokoju: tylko drobne NOX, brak kart dropu.
+  const initial = (await query(page, 'meta')) as { data: number };
   await command(page, 'run end lose');
   await expect.poll(() => query(page, 'screen')).toBe('summary');
   await expect.poll(() => query(page, 'savePending')).toBe(false);
@@ -82,7 +83,9 @@ test('wczesna porażka daje drobne NOX bez kart, a nieodebrany wybór czeka w kr
     data: number;
     pendingRewardChoice: unknown;
   };
-  expect(afterEarly.data).toBeGreaterThan(0);
+  expect(afterEarly.data - initial.data).toBe(
+    runRewards.scaling.earlyDeathZeroKillData,
+  );
   expect(afterEarly.pendingRewardChoice).toBeNull();
 
   // Wygrany run tworzy 3 karty nagrody, które czekają w kryjówce do odebrania.

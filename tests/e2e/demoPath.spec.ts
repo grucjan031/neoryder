@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import type { MetaState } from '../../src/core/metaTypes';
 import m01Level from '../../src/data/levels/m01-maszty.json' with { type: 'json' };
 import achievements from '../../src/data/meta/achievements.json' with { type: 'json' };
+import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
 import m01 from '../../src/data/missions/m01-maszty.json' with { type: 'json' };
 import m02 from '../../src/data/missions/m02-punkt-kontrolny.json' with { type: 'json' };
@@ -487,7 +488,7 @@ async function settleAndReload(
 
 /**
  * Reguła z docs/systems/missions.md: pierwsze ukończenie = zwykłe nagrody runu
- * + firstClear, powtórka = same zwykłe nagrody. Naszywki rozliczane są osobno.
+ * + firstClear, powtórka = część zwykłej nagrody. Naszywki rozliczane są osobno.
  */
 function expectRewards(
   before: MetaState,
@@ -497,11 +498,11 @@ function expectRewards(
 ) {
   const rules = progression.rewards;
   const run = after.lastRuns[0]!.rewards;
+  const multiplier = firstClear === null ? runRewards.missionRepeatMult : 1;
+  const ordinaryData = Math.round(rules.dataVictory + kills * rules.dataPerKill);
   expect(run).toEqual({
-    xp: rules.xpVictory,
-    data:
-      Math.round(rules.dataVictory + kills * rules.dataPerKill) +
-      (firstClear?.data ?? 0),
+    xp: Math.round(rules.xpVictory * multiplier),
+    data: Math.round(ordinaryData * multiplier) + (firstClear?.data ?? 0),
   });
   const badges = achievements.filter(
     (badge) =>

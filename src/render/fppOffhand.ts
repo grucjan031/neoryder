@@ -103,7 +103,13 @@ export class FppOffhand {
         .copy(support)
         .multiply(
           this.rig
-            .socketMatrix(shown === 'blade' ? 'socket_blade' : 'socket_support')
+            .socketMatrix(
+              shown === 'blade'
+                ? 'socket_blade'
+                : supportPose === 'bowHandle'
+                  ? 'socket_gun'
+                  : 'socket_support',
+            )
             .invert(),
         );
     } else {

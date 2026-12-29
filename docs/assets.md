@@ -24,7 +24,7 @@ Wynik: `public/assets/models/<nazwa>.glb` oraz podglądy `tools/blender/previews
 | Ręce gracza (FPP)    | początek = nadgarstek, palce w spoczynku w **-Z**, wnętrze dłoni w **+Y**, przedramię w **+Z**                                                  |
 | Strona prawa postaci | **-X** (postać patrzy w +Z)                                                                                                                     |
 | Cieniowanie          | płaskie (flat), low-poly, bez tekstur                                                                                                           |
-| Budżet               | humanoid ≤ 13 800 trójkątów (ciało ≈ 4000), maszyna wroga ≤ 5000, rekwizyt ≤ 500, broń ≤ 1000 (szlif komiksowy 18.11: 488–940), ręka FPP ≤ 3000 |
+| Budżet               | humanoid ≤ 13 800 trójkątów (ciało ≈ 4000), maszyna wroga ≤ 5000, rekwizyt ≤ 500, broń FPP wg tabeli modeli poniżej, ręka FPP ≤ 3000 |
 
 ### Materiały (rozpoznawane po nazwie — shader stylu może je podmienić)
 
@@ -1114,12 +1114,31 @@ są bez zmian, obrys `frame` zmienił się o najwyżej 10 mm. Kontrola przenikan
 | `emp_launcher.glb` | gruba tuba, bęben ze świecącym pierścieniem komór i krzyżem X, żebrowana szyna             | `frame`, `trim`, `grip`, `heat_vents` (pierścienie), `heat_cell`, `muzzle`                                              | 936      |
 | `revolver.glb`     | Sześciokątna lufa, bęben z sześcioma gniazdami i pierścieniem, kurek i szczelina na żebrze | `frame`, `trim`, `grip`, `heat_vents`, `heat_cell`, `muzzle`, `support`                                                 | 712      |
 | `smg.glb`          | Druciana kolba, osłona lufy z oknami, magazynek z okienkiem i przedni chwyt                | jak `revolver`                                                                                                          | 548      |
+| `loom.glb` | Krosno, dwa obracające się bębny i wskaźnik kolejnej igły | `shuttle_l/r`, `ready_l/r` | 6044 |
+| `kinetic_scatter.glb` | Pędnik, podwójny zasobnik i ruchome łoże | `carriage`, `gauge_0`…`gauge_4`, `support` | 5816 |
+| `parallax.glb` | Paralaksa, ceramiczna osłona, obrotowy wskaźnik i dwie grupy pierścieni | `phase_wheel`, `gate_left`, `gate_right` | 4044 |
+| `pulse_bow.glb` | Łuk impulsowy z osobnymi ramionami, cięciwą i uchwytem impulsu | `limb_top/bottom`, `tip_top/bottom`, `string_top/bottom`, `nock`, `impulse` | 3448 |
 | `mag_crossbow.glb` | Bełt na podwójnej szynie, ramiona z cewkami i kolba szkieletowa                            | jak `revolver`                                                                                                          | 620      |
 | `blade_twin.glb`   | krótsza rękojeść, osłona-rogi wygięte ku klindze, cyjanowa listwa, kolec                   | jak `plasma_blade`: `hilt`, `grip`, `trim`, `emitter_ring`, `blade`, `blade_core`, `blade_tip`                          | 756      |
 | `blade_staff.glb`  | długa rękojeść (0,8 m), dwie szczeliny mocy przy chwycie, widełki emiterów                 | `hilt`, `grip`, `trim`; przód `blade`, `blade_core`, `blade_tip`; tył `blade_back`, `blade_back_core`, `blade_back_tip` | 980      |
 
-Budżet broni i rękojeści po szlifie: ≤ 3000 trójkątów (test `tests/unit/weaponModels.test.ts`);
-bronie palne mają 684–940 (budżet z tabeli wyżej: ≤ 1000, osobny test), rękojeści 756–980.
+Tabela powyżej dokumentuje pierwotny szlif komiksowy. Aktualne budżety FPP
+sprawdza `tests/unit/weaponModels.test.ts`.
+
+| Rodzina | Trójkąty na model |
+| --- | ---: |
+| Karabiny z `weapons_v2.py` | 6000–14 000 |
+| Pędnik, Paralaksa i Krosno z `special_weapons.py` | 3000–7000 |
+| Broń krótka z `weapons_v2.py` | 3000–7000 |
+| SMG, rozpraszacz, laser, EMP, łukomiot, granatnik kasetowy i kusza | 3000–4500 |
+| `sniper_rifle` | do 1000 |
+
+Profile siedmiu modeli w `tools/blender/weapon_details.py` korzystają z tej samej
+klasy `Shell` co karabiny. Generator scala detale z siatkami materiałów przed
+eksportem. Mocowania na tych modelach nadal wynikają z powierzchni GLB.
+Po eksporcie odśwież miniatury poleceniem `node tools/ui/weaponThumbs.mjs`
+z identyfikatorami zmienionych broni. Dla optyki podgląd pokazuje sam celownik
+od strony oka, bez przejściówek zależnych od konkretnego modelu.
 
 Pivoty `blade` i `blade_back` leżą u emiterów, długość ostrza 1 m przy skali 1 (skaluj po Z).
 

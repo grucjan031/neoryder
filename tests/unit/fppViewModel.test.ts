@@ -166,7 +166,8 @@ describe('FppViewModel', () => {
     await view.load(false);
     const parent = new Group();
     parent.add(view.root);
-    expect(unsubscribes).toHaveLength(7);
+    expect(bus.on).toHaveBeenCalledWith('weapon_draw', expect.any(Function));
+    expect(unsubscribes).toHaveLength(10);
     view.dispose();
     expect(unsubscribes.every((off) => off.mock.calls.length === 1)).toBe(true);
     expect(parent.children).toHaveLength(0);

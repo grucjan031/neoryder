@@ -1,0 +1,39 @@
+{
+  "id": "loom",
+  "name": "Krosno",
+  "category": "launcher",
+  "fireMode": "projectile",
+  "automatic": false,
+  "damage": 28,
+  "fireRateHz": 2.8,
+  "heatPerShot": 17,
+  "projectileSpeed": 90,
+  "projectileLifetimeS": 0.6,
+  "spreadDeg": 0.15,
+  "recoilScale": 0.69,
+  "tags": ["#gun"],
+  "model": "loom",
+  "ironSight": {
+    "rear": [0, 0.112, 0.03],
+    "front": [0, 0.112, -0.292],
+    "eyeReliefM": 0.32
+  },
+  "grip": {
+    "offset": [-0.016, -0.006, 0.043],
+    "rotation": [0, -0.32, 0],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.078, 0.0024, 0.019],
+      "pose": "supportRifle"
+    }
+  },
+  "tripwire": {
+    "durationS": 9,
+    "minSpanM": 1.25,
+    "maxSpanM": 14,
+    "damageScale": 3.25,
+    "radiusM": 0.11,
+    "offsetM": 0.18
+  }
+}

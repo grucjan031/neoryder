@@ -1,0 +1,30 @@
+{
+  "id": "bowNova",
+  "name": "Fala wtórna",
+  "description": "Promień wybuchu +35%, obrażenia wybuchu +25%, trafienie bezpośrednie −25%.",
+  "gen": 2,
+  "slot": "cell",
+  "visual": {
+    "shape": "pulse",
+    "color": "green"
+  },
+  "weaponIds": ["pulseBow"],
+  "tags": ["#bowNova"],
+  "patches": [
+    {
+      "op": "mul",
+      "path": "radiusM",
+      "value": 1.35
+    },
+    {
+      "op": "mul",
+      "path": "explosionDamage",
+      "value": 1.25
+    },
+    {
+      "op": "mul",
+      "path": "damage",
+      "value": 0.75
+    }
+  ]
+}

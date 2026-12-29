@@ -2384,6 +2384,37 @@ export const tuning = {
     clusterDelayMaxS: 0.6,
     maxProjectiles: 256,
     /** Odrzut modelu FPP po strzale: cofnięcie, podrzut i tłumiony powrót. */
+    maxTripwires: 3,
+    wireView: {
+      radiusM: 0.012,
+      anchorM: 0.09,
+      rippleS: 0.28,
+      fadeS: 0.55,
+      shuttleM: 0.033,
+      shuttleS: 0.24,
+      spindleRad: 1.05,
+    },
+    cycleMotion: {
+      pumpDelayS: 0.065,
+      pumpBackS: 0.14,
+      pumpReturnS: 0.19,
+      strokeM: 0.05,
+      dipM: 0.019,
+      rollRad: 0.125,
+      gateStrokeM: 0.023,
+      gateOpenM: 0.008,
+      echoReturnS: 0.16,
+      echoKick: 0.64,
+    },
+    bowMotion: {
+      pullM: 0.235,
+      flexRad: 0.34,
+      returnS: 0.37,
+      snapS: 0.054,
+      oscillationRadS: 91,
+      damping: 23,
+      follow: 32,
+    },
     viewRecoil: {
       backM: 0.06,
       pitchRad: 0.12,
@@ -2456,6 +2487,12 @@ export const tuning = {
     },
   },
   weaponModuleVisuals: {
+    bow: {
+      cellDiameterM: 0.038,
+      gripWidthM: 0.026,
+      gripHeightM: 0.043,
+      gripDepthM: 0.022,
+    },
     mount: {
       seatDepthM: 0.001,
       padWidth: 0.7,

@@ -222,6 +222,12 @@
     "hint": "Land the killing hit with the Cluster Launcher."
   },
   {
+    "id": "mistrz-pulse-bow",
+    "title": "White Flash",
+    "description": "Defeat 150 enemies with the Pulse Bow.",
+    "hint": "Release on the white flash. Blast kills count toward mastery too."
+  },
+  {
     "id": "mistrz-crossbow",
     "title": "Coil and Bolt",
     "description": "Defeat 150 enemies with the Magnetic Crossbow.",

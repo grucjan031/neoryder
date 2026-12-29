@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-27. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-29. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -835,6 +835,112 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | FAMAS-F3 (famasF3)                       | tunnelRat      |   0.083 |    312.000 |             0.617 |           210.811 |
 | FAMAS-F3 (famasF3)                       | turret         |   0.217 |    323.077 |             1.283 |           272.727 |
 | FAMAS-F3 (famasF3)                       | warden         |   0.150 |    300.000 |             0.950 |           236.842 |
+| Pędnik (kineticScatter)                  | absorber       |   0.017 |   3840.000 |             2.883 |           110.983 |
+| Pędnik (kineticScatter)                  | assaulter      |   0.017 |   3600.000 |             2.883 |           104.046 |
+| Pędnik (kineticScatter)                  | bastion        |   0.733 |     95.455 |             6.467 |            54.124 |
+| Pędnik (kineticScatter)                  | bladeDancer    |   0.017 |   2520.000 |             2.883 |            72.832 |
+| Pędnik (kineticScatter)                  | blinker        |   0.017 |   2520.000 |             2.883 |            72.832 |
+| Pędnik (kineticScatter)                  | bombDrone      |   0.017 |   1200.000 |             2.883 |            34.682 |
+| Pędnik (kineticScatter)                  | bomber         |   0.017 |   2400.000 |             2.883 |            69.364 |
+| Pędnik (kineticScatter)                  | broodMother    |   0.733 |    109.091 |             6.467 |            61.856 |
+| Pędnik (kineticScatter)                  | caller         |   0.017 |   2400.000 |             2.883 |            69.364 |
+| Pędnik (kineticScatter)                  | carapace       |   0.733 |    163.636 |             6.467 |            92.784 |
+| Pędnik (kineticScatter)                  | chainer        |   0.017 |   3720.000 |             2.883 |           107.514 |
+| Pędnik (kineticScatter)                  | chimera        |   2.167 |    101.538 |            14.417 |            76.301 |
+| Pędnik (kineticScatter)                  | colossus       |   0.733 |    122.727 |             6.467 |            69.588 |
+| Pędnik (kineticScatter)                  | crawler        |   0.017 |   1080.000 |             2.883 |            31.214 |
+| Pędnik (kineticScatter)                  | crusher        |   0.733 |    115.909 |             6.467 |            65.722 |
+| Pędnik (kineticScatter)                  | drone          |   0.017 |   1080.000 |             2.883 |            31.214 |
+| Pędnik (kineticScatter)                  | engineer       |   0.017 |   3300.000 |             2.883 |            95.376 |
+| Pędnik (kineticScatter)                  | engineerTurret |   0.017 |   2400.000 |             2.883 |            69.364 |
+| Pędnik (kineticScatter)                  | executor       |   2.167 |    101.538 |            14.417 |            76.301 |
+| Pędnik (kineticScatter)                  | flamer         |   0.017 |   3600.000 |             2.883 |           104.046 |
+| Pędnik (kineticScatter)                  | grenadier      |   0.017 |   3300.000 |             2.883 |            95.376 |
+| Pędnik (kineticScatter)                  | gunner         |   0.017 |   2700.000 |             2.883 |            78.035 |
+| Pędnik (kineticScatter)                  | hacker         |   0.017 |   1440.000 |             2.883 |            41.618 |
+| Pędnik (kineticScatter)                  | heavyGunner    |   0.733 |    109.091 |             6.467 |            61.856 |
+| Pędnik (kineticScatter)                  | helixGuard     |   0.017 |   3900.000 |             2.883 |           112.717 |
+| Pędnik (kineticScatter)                  | helixMedic     |   0.017 |   1920.000 |             2.883 |            55.491 |
+| Pędnik (kineticScatter)                  | hunter         |   0.017 |   2880.000 |             2.883 |            83.237 |
+| Pędnik (kineticScatter)                  | illusionist    |   0.017 |   3300.000 |             2.883 |            95.376 |
+| Pędnik (kineticScatter)                  | jammer         |   0.017 |   3300.000 |             2.883 |            95.376 |
+| Pędnik (kineticScatter)                  | laserTurret    |   0.733 |    109.091 |             6.467 |            61.856 |
+| Pędnik (kineticScatter)                  | leaper         |   0.017 |   2640.000 |             2.883 |            76.301 |
+| Pędnik (kineticScatter)                  | minelayer      |   0.017 |   2520.000 |             2.883 |            72.832 |
+| Pędnik (kineticScatter)                  | monk           |   0.017 |   2760.000 |             2.883 |            79.769 |
+| Pędnik (kineticScatter)                  | mortarman      |   0.017 |   3000.000 |             2.883 |            86.705 |
+| Pędnik (kineticScatter)                  | netter         |   0.017 |   2880.000 |             2.883 |            83.237 |
+| Pędnik (kineticScatter)                  | pistolero      |   0.017 |   1800.000 |             2.883 |            52.023 |
+| Pędnik (kineticScatter)                  | poisoner       |   0.017 |   1920.000 |             2.883 |            55.491 |
+| Pędnik (kineticScatter)                  | ram            |   0.733 |    136.364 |             6.467 |            77.320 |
+| Pędnik (kineticScatter)                  | rocketeer      |   0.733 |     95.455 |             6.467 |            54.124 |
+| Pędnik (kineticScatter)                  | rozstrojony    |   0.017 |   2700.000 |             2.883 |            78.035 |
+| Pędnik (kineticScatter)                  | sentinelMech   |   2.167 |    103.846 |            14.417 |            78.035 |
+| Pędnik (kineticScatter)                  | shade          |   0.017 |   3000.000 |             2.883 |            86.705 |
+| Pędnik (kineticScatter)                  | shieldDrone    |   0.017 |   1800.000 |             2.883 |            52.023 |
+| Pędnik (kineticScatter)                  | shielder       |   0.733 |    122.727 |             6.467 |            69.588 |
+| Pędnik (kineticScatter)                  | shotgunner     |   0.017 |   3120.000 |             2.883 |            90.173 |
+| Pędnik (kineticScatter)                  | signaler       |   0.017 |   2400.000 |             2.883 |            69.364 |
+| Pędnik (kineticScatter)                  | sniper         |   0.017 |   2100.000 |             2.883 |            60.694 |
+| Pędnik (kineticScatter)                  | spider         |   0.017 |   3300.000 |             2.883 |            95.376 |
+| Pędnik (kineticScatter)                  | spotter        |   0.017 |   2280.000 |             2.883 |            65.896 |
+| Pędnik (kineticScatter)                  | swarmNest      |   0.017 |   2520.000 |             2.883 |            72.832 |
+| Pędnik (kineticScatter)                  | tunnelRat      |   0.017 |   1560.000 |             2.883 |            45.087 |
+| Pędnik (kineticScatter)                  | turret         |   0.733 |     95.455 |             6.467 |            54.124 |
+| Pędnik (kineticScatter)                  | warden         |   0.017 |   2700.000 |             2.883 |            78.035 |
+| Krosno (loom)                            | absorber       |   0.750 |     85.333 |             7.417 |            43.146 |
+| Krosno (loom)                            | assaulter      |   0.750 |     80.000 |             7.417 |            40.449 |
+| Krosno (loom)                            | bastion        |   0.750 |     93.333 |             7.417 |            47.191 |
+| Krosno (loom)                            | bladeDancer    |   0.383 |    109.565 |             4.450 |            47.191 |
+| Krosno (loom)                            | blinker        |   0.383 |    109.565 |             4.450 |            47.191 |
+| Krosno (loom)                            | bombDrone      |   0.017 |   1200.000 |             1.483 |            67.416 |
+| Krosno (loom)                            | bomber         |   0.383 |    104.348 |             4.450 |            44.944 |
+| Krosno (loom)                            | broodMother    |   0.750 |    106.667 |             7.417 |            53.933 |
+| Krosno (loom)                            | caller         |   0.383 |    104.348 |             4.450 |            44.944 |
+| Krosno (loom)                            | carapace       |   1.483 |     80.899 |            13.350 |            44.944 |
+| Krosno (loom)                            | chainer        |   0.750 |     82.667 |             7.417 |            41.798 |
+| Krosno (loom)                            | chimera        |   2.583 |     85.161 |            22.250 |            49.438 |
+| Krosno (loom)                            | colossus       |   1.117 |     80.597 |            10.383 |            43.339 |
+| Krosno (loom)                            | crawler        |   0.017 |   1080.000 |             1.483 |            60.674 |
+| Krosno (loom)                            | crusher        |   1.117 |     76.119 |            10.383 |            40.931 |
+| Krosno (loom)                            | drone          |   0.017 |   1080.000 |             1.483 |            60.674 |
+| Krosno (loom)                            | engineer       |   0.383 |    143.478 |             4.450 |            61.798 |
+| Krosno (loom)                            | engineerTurret |   0.383 |    104.348 |             4.450 |            44.944 |
+| Krosno (loom)                            | executor       |   2.583 |     85.161 |            22.250 |            49.438 |
+| Krosno (loom)                            | flamer         |   0.750 |     80.000 |             7.417 |            40.449 |
+| Krosno (loom)                            | grenadier      |   0.383 |    143.478 |             4.450 |            61.798 |
+| Krosno (loom)                            | gunner         |   0.383 |    117.391 |             4.450 |            50.562 |
+| Krosno (loom)                            | hacker         |   0.017 |   1440.000 |             1.483 |            80.899 |
+| Krosno (loom)                            | heavyGunner    |   0.750 |    106.667 |             7.417 |            53.933 |
+| Krosno (loom)                            | helixGuard     |   0.750 |     86.667 |             7.417 |            43.820 |
+| Krosno (loom)                            | helixMedic     |   0.383 |     83.478 |             4.450 |            35.955 |
+| Krosno (loom)                            | hunter         |   0.383 |    125.217 |             4.450 |            53.933 |
+| Krosno (loom)                            | illusionist    |   0.383 |    143.478 |             4.450 |            61.798 |
+| Krosno (loom)                            | jammer         |   0.383 |    143.478 |             4.450 |            61.798 |
+| Krosno (loom)                            | laserTurret    |   0.750 |    106.667 |             7.417 |            53.933 |
+| Krosno (loom)                            | leaper         |   0.383 |    114.783 |             4.450 |            49.438 |
+| Krosno (loom)                            | minelayer      |   0.383 |    109.565 |             4.450 |            47.191 |
+| Krosno (loom)                            | monk           |   0.383 |    120.000 |             4.450 |            51.685 |
+| Krosno (loom)                            | mortarman      |   0.383 |    130.435 |             4.450 |            56.180 |
+| Krosno (loom)                            | netter         |   0.383 |    125.217 |             4.450 |            53.933 |
+| Krosno (loom)                            | pistolero      |   0.383 |     78.261 |             4.450 |            33.708 |
+| Krosno (loom)                            | poisoner       |   0.383 |     83.478 |             4.450 |            35.955 |
+| Krosno (loom)                            | ram            |   1.117 |     89.552 |            10.383 |            48.154 |
+| Krosno (loom)                            | rocketeer      |   0.750 |     93.333 |             7.417 |            47.191 |
+| Krosno (loom)                            | rozstrojony    |   0.383 |    117.391 |             4.450 |            50.562 |
+| Krosno (loom)                            | sentinelMech   |   2.950 |     76.271 |            25.217 |            44.613 |
+| Krosno (loom)                            | shade          |   0.383 |    130.435 |             4.450 |            56.180 |
+| Krosno (loom)                            | shieldDrone    |   0.383 |     78.261 |             4.450 |            33.708 |
+| Krosno (loom)                            | shielder       |   1.117 |     80.597 |            10.383 |            43.339 |
+| Krosno (loom)                            | shotgunner     |   0.383 |    135.652 |             4.450 |            58.427 |
+| Krosno (loom)                            | signaler       |   0.383 |    104.348 |             4.450 |            44.944 |
+| Krosno (loom)                            | sniper         |   0.383 |     91.304 |             4.450 |            39.326 |
+| Krosno (loom)                            | spider         |   0.383 |    143.478 |             4.450 |            61.798 |
+| Krosno (loom)                            | spotter        |   0.383 |     99.130 |             4.450 |            42.697 |
+| Krosno (loom)                            | swarmNest      |   0.383 |    109.565 |             4.450 |            47.191 |
+| Krosno (loom)                            | tunnelRat      |   0.017 |   1560.000 |             1.483 |            87.640 |
+| Krosno (loom)                            | turret         |   0.750 |     93.333 |             7.417 |            47.191 |
+| Krosno (loom)                            | warden         |   0.383 |    117.391 |             4.450 |            50.562 |
 | M260 (m260)                              | absorber       |   0.350 |    182.857 |             2.017 |           158.678 |
 | M260 (m260)                              | assaulter      |   0.350 |    171.429 |             2.017 |           148.760 |
 | M260 (m260)                              | bastion        |   0.350 |    200.000 |             2.017 |           173.554 |
@@ -888,6 +994,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M260 (m260)                              | tunnelRat      |   0.100 |    260.000 |             0.767 |           169.565 |
 | M260 (m260)                              | turret         |   0.350 |    200.000 |             2.017 |           173.554 |
 | M260 (m260)                              | warden         |   0.267 |    168.750 |             1.600 |           140.625 |
+| Paralaksa (parallax)                     | absorber       |   0.400 |    160.000 |             2.867 |           111.628 |
+| Paralaksa (parallax)                     | assaulter      |   0.400 |    150.000 |             2.867 |           104.651 |
+| Paralaksa (parallax)                     | bastion        |   0.400 |    175.000 |             2.867 |           122.093 |
+| Paralaksa (parallax)                     | bladeDancer    |   0.400 |    105.000 |             2.867 |            73.256 |
+| Paralaksa (parallax)                     | blinker        |   0.400 |    105.000 |             2.867 |            73.256 |
+| Paralaksa (parallax)                     | bombDrone      |   0.017 |   1200.000 |             1.250 |            80.000 |
+| Paralaksa (parallax)                     | bomber         |   0.400 |    100.000 |             2.867 |            69.767 |
+| Paralaksa (parallax)                     | broodMother    |   0.400 |    200.000 |             2.867 |           139.535 |
+| Paralaksa (parallax)                     | caller         |   0.400 |    100.000 |             2.867 |            69.767 |
+| Paralaksa (parallax)                     | carapace       |   1.017 |    118.033 |             5.950 |           100.840 |
+| Paralaksa (parallax)                     | chainer        |   0.400 |    155.000 |             2.867 |           108.140 |
+| Paralaksa (parallax)                     | chimera        |   1.633 |    134.694 |             9.033 |           121.771 |
+| Paralaksa (parallax)                     | colossus       |   0.633 |    142.105 |             4.333 |           103.846 |
+| Paralaksa (parallax)                     | crawler        |   0.017 |   1080.000 |             1.250 |            72.000 |
+| Paralaksa (parallax)                     | crusher        |   0.633 |    134.211 |             4.333 |            98.077 |
+| Paralaksa (parallax)                     | drone          |   0.017 |   1080.000 |             1.250 |            72.000 |
+| Paralaksa (parallax)                     | engineer       |   0.400 |    137.500 |             2.867 |            95.930 |
+| Paralaksa (parallax)                     | engineerTurret |   0.400 |    100.000 |             2.867 |            69.767 |
+| Paralaksa (parallax)                     | executor       |   1.633 |    134.694 |             9.033 |           121.771 |
+| Paralaksa (parallax)                     | flamer         |   0.400 |    150.000 |             2.867 |           104.651 |
+| Paralaksa (parallax)                     | grenadier      |   0.400 |    137.500 |             2.867 |            95.930 |
+| Paralaksa (parallax)                     | gunner         |   0.400 |    112.500 |             2.867 |            78.488 |
+| Paralaksa (parallax)                     | hacker         |   0.017 |   1440.000 |             1.250 |            96.000 |
+| Paralaksa (parallax)                     | heavyGunner    |   0.400 |    200.000 |             2.867 |           139.535 |
+| Paralaksa (parallax)                     | helixGuard     |   0.400 |    162.500 |             2.867 |           113.372 |
+| Paralaksa (parallax)                     | helixMedic     |   0.017 |   1920.000 |             1.250 |           128.000 |
+| Paralaksa (parallax)                     | hunter         |   0.400 |    120.000 |             2.867 |            83.721 |
+| Paralaksa (parallax)                     | illusionist    |   0.400 |    137.500 |             2.867 |            95.930 |
+| Paralaksa (parallax)                     | jammer         |   0.400 |    137.500 |             2.867 |            95.930 |
+| Paralaksa (parallax)                     | laserTurret    |   0.400 |    200.000 |             2.867 |           139.535 |
+| Paralaksa (parallax)                     | leaper         |   0.400 |    110.000 |             2.867 |            76.744 |
+| Paralaksa (parallax)                     | minelayer      |   0.400 |    105.000 |             2.867 |            73.256 |
+| Paralaksa (parallax)                     | monk           |   0.400 |    115.000 |             2.867 |            80.233 |
+| Paralaksa (parallax)                     | mortarman      |   0.400 |    125.000 |             2.867 |            87.209 |
+| Paralaksa (parallax)                     | netter         |   0.400 |    120.000 |             2.867 |            83.721 |
+| Paralaksa (parallax)                     | pistolero      |   0.017 |   1800.000 |             1.250 |           120.000 |
+| Paralaksa (parallax)                     | poisoner       |   0.017 |   1920.000 |             1.250 |           128.000 |
+| Paralaksa (parallax)                     | ram            |   0.633 |    157.895 |             4.333 |           115.385 |
+| Paralaksa (parallax)                     | rocketeer      |   0.400 |    175.000 |             2.867 |           122.093 |
+| Paralaksa (parallax)                     | rozstrojony    |   0.400 |    112.500 |             2.867 |            78.488 |
+| Paralaksa (parallax)                     | sentinelMech   |   1.633 |    137.755 |             9.033 |           124.539 |
+| Paralaksa (parallax)                     | shade          |   0.400 |    125.000 |             2.867 |            87.209 |
+| Paralaksa (parallax)                     | shieldDrone    |   0.017 |   1800.000 |             1.250 |           120.000 |
+| Paralaksa (parallax)                     | shielder       |   0.633 |    142.105 |             4.333 |           103.846 |
+| Paralaksa (parallax)                     | shotgunner     |   0.400 |    130.000 |             2.867 |            90.698 |
+| Paralaksa (parallax)                     | signaler       |   0.400 |    100.000 |             2.867 |            69.767 |
+| Paralaksa (parallax)                     | sniper         |   0.400 |     87.500 |             2.867 |            61.047 |
+| Paralaksa (parallax)                     | spider         |   0.400 |    137.500 |             2.867 |            95.930 |
+| Paralaksa (parallax)                     | spotter        |   0.400 |     95.000 |             2.867 |            66.279 |
+| Paralaksa (parallax)                     | swarmNest      |   0.400 |    105.000 |             2.867 |            73.256 |
+| Paralaksa (parallax)                     | tunnelRat      |   0.017 |   1560.000 |             1.250 |           104.000 |
+| Paralaksa (parallax)                     | turret         |   0.400 |    175.000 |             2.867 |           122.093 |
+| Paralaksa (parallax)                     | warden         |   0.400 |    112.500 |             2.867 |            78.488 |
 | Pistolet (pistol)                        | absorber       |   0.267 |    240.000 |             2.267 |           141.176 |
 | Pistolet (pistol)                        | assaulter      |   0.267 |    225.000 |             2.267 |           132.353 |
 | Pistolet (pistol)                        | bastion        |   0.517 |    135.484 |             4.767 |            73.427 |
@@ -941,6 +1100,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | tunnelRat      |   0.017 |   1560.000 |             1.017 |           127.869 |
 | Pistolet (pistol)                        | turret         |   0.517 |    135.484 |             4.767 |            73.427 |
 | Pistolet (pistol)                        | warden         |   0.267 |    168.750 |             2.267 |            99.265 |
+| Łuk impulsowy (pulseBow)                 | absorber       |   0.717 |     89.302 |             5.117 |            62.541 |
+| Łuk impulsowy (pulseBow)                 | assaulter      |   0.717 |     83.721 |             5.117 |            58.632 |
+| Łuk impulsowy (pulseBow)                 | bastion        |   0.717 |     97.674 |             5.117 |            68.404 |
+| Łuk impulsowy (pulseBow)                 | bladeDancer    |   0.717 |     58.605 |             5.117 |            41.042 |
+| Łuk impulsowy (pulseBow)                 | blinker        |   0.717 |     58.605 |             5.117 |            41.042 |
+| Łuk impulsowy (pulseBow)                 | bombDrone      |   0.717 |     27.907 |             5.117 |            19.544 |
+| Łuk impulsowy (pulseBow)                 | bomber         |   0.717 |     55.814 |             5.117 |            39.088 |
+| Łuk impulsowy (pulseBow)                 | broodMother    |   0.717 |    111.628 |             5.117 |            78.176 |
+| Łuk impulsowy (pulseBow)                 | caller         |   0.717 |     55.814 |             5.117 |            39.088 |
+| Łuk impulsowy (pulseBow)                 | carapace       |   0.717 |    167.442 |             5.117 |           117.264 |
+| Łuk impulsowy (pulseBow)                 | chainer        |   0.717 |     86.512 |             5.117 |            60.586 |
+| Łuk impulsowy (pulseBow)                 | chimera        |   1.817 |    121.101 |            10.617 |           103.611 |
+| Łuk impulsowy (pulseBow)                 | colossus       |   0.717 |    125.581 |             5.117 |            87.948 |
+| Łuk impulsowy (pulseBow)                 | crawler        |   0.717 |     25.116 |             5.117 |            17.590 |
+| Łuk impulsowy (pulseBow)                 | crusher        |   0.717 |    118.605 |             5.117 |            83.062 |
+| Łuk impulsowy (pulseBow)                 | drone          |   0.717 |     25.116 |             5.117 |            17.590 |
+| Łuk impulsowy (pulseBow)                 | engineer       |   0.717 |     76.744 |             5.117 |            53.746 |
+| Łuk impulsowy (pulseBow)                 | engineerTurret |   0.717 |     55.814 |             5.117 |            39.088 |
+| Łuk impulsowy (pulseBow)                 | executor       |   1.817 |    121.101 |            10.617 |           103.611 |
+| Łuk impulsowy (pulseBow)                 | flamer         |   0.717 |     83.721 |             5.117 |            58.632 |
+| Łuk impulsowy (pulseBow)                 | grenadier      |   0.717 |     76.744 |             5.117 |            53.746 |
+| Łuk impulsowy (pulseBow)                 | gunner         |   0.717 |     62.791 |             5.117 |            43.974 |
+| Łuk impulsowy (pulseBow)                 | hacker         |   0.717 |     33.488 |             5.117 |            23.453 |
+| Łuk impulsowy (pulseBow)                 | heavyGunner    |   0.717 |    111.628 |             5.117 |            78.176 |
+| Łuk impulsowy (pulseBow)                 | helixGuard     |   0.717 |     90.698 |             5.117 |            63.518 |
+| Łuk impulsowy (pulseBow)                 | helixMedic     |   0.717 |     44.651 |             5.117 |            31.270 |
+| Łuk impulsowy (pulseBow)                 | hunter         |   0.717 |     66.977 |             5.117 |            46.906 |
+| Łuk impulsowy (pulseBow)                 | illusionist    |   0.717 |     76.744 |             5.117 |            53.746 |
+| Łuk impulsowy (pulseBow)                 | jammer         |   0.717 |     76.744 |             5.117 |            53.746 |
+| Łuk impulsowy (pulseBow)                 | laserTurret    |   0.717 |    111.628 |             5.117 |            78.176 |
+| Łuk impulsowy (pulseBow)                 | leaper         |   0.717 |     61.395 |             5.117 |            42.997 |
+| Łuk impulsowy (pulseBow)                 | minelayer      |   0.717 |     58.605 |             5.117 |            41.042 |
+| Łuk impulsowy (pulseBow)                 | monk           |   0.717 |     64.186 |             5.117 |            44.951 |
+| Łuk impulsowy (pulseBow)                 | mortarman      |   0.717 |     69.767 |             5.117 |            48.860 |
+| Łuk impulsowy (pulseBow)                 | netter         |   0.717 |     66.977 |             5.117 |            46.906 |
+| Łuk impulsowy (pulseBow)                 | pistolero      |   0.717 |     41.860 |             5.117 |            29.316 |
+| Łuk impulsowy (pulseBow)                 | poisoner       |   0.717 |     44.651 |             5.117 |            31.270 |
+| Łuk impulsowy (pulseBow)                 | ram            |   0.717 |    139.535 |             5.117 |            97.720 |
+| Łuk impulsowy (pulseBow)                 | rocketeer      |   0.717 |     97.674 |             5.117 |            68.404 |
+| Łuk impulsowy (pulseBow)                 | rozstrojony    |   0.717 |     62.791 |             5.117 |            43.974 |
+| Łuk impulsowy (pulseBow)                 | sentinelMech   |   1.817 |    123.853 |            10.617 |           105.965 |
+| Łuk impulsowy (pulseBow)                 | shade          |   0.717 |     69.767 |             5.117 |            48.860 |
+| Łuk impulsowy (pulseBow)                 | shieldDrone    |   0.717 |     41.860 |             5.117 |            29.316 |
+| Łuk impulsowy (pulseBow)                 | shielder       |   0.717 |    125.581 |             5.117 |            87.948 |
+| Łuk impulsowy (pulseBow)                 | shotgunner     |   0.717 |     72.558 |             5.117 |            50.814 |
+| Łuk impulsowy (pulseBow)                 | signaler       |   0.717 |     55.814 |             5.117 |            39.088 |
+| Łuk impulsowy (pulseBow)                 | sniper         |   0.717 |     48.837 |             5.117 |            34.202 |
+| Łuk impulsowy (pulseBow)                 | spider         |   0.717 |     76.744 |             5.117 |            53.746 |
+| Łuk impulsowy (pulseBow)                 | spotter        |   0.717 |     53.023 |             5.117 |            37.134 |
+| Łuk impulsowy (pulseBow)                 | swarmNest      |   0.717 |     58.605 |             5.117 |            41.042 |
+| Łuk impulsowy (pulseBow)                 | tunnelRat      |   0.717 |     36.279 |             5.117 |            25.407 |
+| Łuk impulsowy (pulseBow)                 | turret         |   0.717 |     97.674 |             5.117 |            68.404 |
+| Łuk impulsowy (pulseBow)                 | warden         |   0.717 |     62.791 |             5.117 |            43.974 |
 | QBZ-195 (qbz195)                         | absorber       |   0.283 |    225.882 |             1.617 |           197.938 |
 | QBZ-195 (qbz195)                         | assaulter      |   0.283 |    211.765 |             1.617 |           185.567 |
 | QBZ-195 (qbz195)                         | bastion        |   0.283 |    247.059 |             1.617 |           216.495 |
@@ -2180,6 +2392,28 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | FAMAS-F3 (famasF3)                       | securityChief   |   7.550 |    119.205 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
 | FAMAS-F3 (famasF3)                       | twin            |  13.483 |    155.748 | 1 (0.000) → 2 (2.350) → 3 (7.550)    |
 | FAMAS-F3 (famasF3)                       | twin_echo       |   1.550 |    309.677 | 1 (0.000)                            |
+| Pędnik (kineticScatter)                  | goliat          |  23.800 |     79.832 | 1 (0.000) → 2 (6.467) → 3 (15.133)   |
+| Pędnik (kineticScatter)                  | infernex        |  26.733 |     78.554 | 1 (0.000) → 2 (7.183) → 3 (16.567)   |
+| Pędnik (kineticScatter)                  | kane            |  26.017 |     76.874 | 1 (0.000) → 2 (8.617) → 3 (17.283)   |
+| Pędnik (kineticScatter)                  | lind            |  51.367 |     66.191 | 1 (0.000) → 2 (22.367) → 3 (39.050)  |
+| Pędnik (kineticScatter)                  | orbisDirector   |   9.333 |     77.143 | 1 (0.000) → 2 (2.167) → 3 (5.750)    |
+| Pędnik (kineticScatter)                  | orbisStrikeLead |   7.183 |     95.360 | 1 (0.000)                            |
+| Pędnik (kineticScatter)                  | paragon         |  20.933 |     76.433 | 1 (0.000) → 2 (5.750) → 3 (13.700)   |
+| Pędnik (kineticScatter)                  | scrapMech       |  22.367 |     84.948 | 1 (0.000) → 2 (6.467) → 3 (15.133)   |
+| Pędnik (kineticScatter)                  | securityChief   |  20.217 |     44.518 | 1 (0.000) → 2 (2.883) → 3 (7.183)    |
+| Pędnik (kineticScatter)                  | twin            |  28.167 |     74.556 | 1 (0.000) → 2 (7.900) → 3 (18.783)   |
+| Pędnik (kineticScatter)                  | twin_echo       |   5.033 |     95.364 | 1 (0.000)                            |
+| Krosno (loom)                            | goliat          |  40.783 |     46.588 | 1 (0.000) → 2 (11.850) → 3 (25.950)  |
+| Krosno (loom)                            | infernex        |  44.483 |     47.209 | 1 (0.000) → 2 (13.717) → 3 (29.283)  |
+| Krosno (loom)                            | kane            |  44.117 |     45.334 | 1 (0.000) → 2 (14.083) → 3 (29.283)  |
+| Krosno (loom)                            | lind            |  81.583 |     41.675 | 1 (0.000) → 2 (32.617) → 3 (61.550)  |
+| Krosno (loom)                            | orbisDirector   |  14.083 |     51.124 | 1 (0.000) → 2 (2.950) → 3 (8.517)    |
+| Krosno (loom)                            | orbisStrikeLead |  13.350 |     51.311 | 1 (0.000)                            |
+| Krosno (loom)                            | paragon         |  34.850 |     45.911 | 1 (0.000) → 2 (10.383) → 3 (22.983)  |
+| Krosno (loom)                            | scrapMech       |  35.583 |     53.396 | 1 (0.000) → 2 (11.850) → 3 (23.717)  |
+| Krosno (loom)                            | securityChief   |  20.383 |     44.154 | 1 (0.000) → 2 (5.183) → 3 (13.717)   |
+| Krosno (loom)                            | twin            |  47.450 |     44.257 | 1 (0.000) → 2 (14.083) → 3 (31.150)  |
+| Krosno (loom)                            | twin_echo       |   8.517 |     56.360 | 1 (0.000)                            |
 | M260 (m260)                              | goliat          |  17.850 |    106.443 | 1 (0.000) → 2 (3.850) → 3 (10.850)   |
 | M260 (m260)                              | infernex        |  19.017 |    110.429 | 1 (0.000) → 2 (4.183) → 3 (11.600)   |
 | M260 (m260)                              | kane            |  19.683 |    101.609 | 1 (0.000) → 2 (5.183) → 3 (12.433)   |
@@ -2191,6 +2425,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M260 (m260)                              | securityChief   |   9.600 |     93.750 | 1 (0.000) → 2 (1.850) → 3 (4.683)    |
 | M260 (m260)                              | twin            |  19.767 |    106.239 | 1 (0.000) → 2 (4.600) → 3 (12.350)   |
 | M260 (m260)                              | twin_echo       |   2.850 |    168.421 | 1 (0.000)                            |
+| Paralaksa (parallax)                     | goliat          |  15.817 |    120.126 | 1 (0.000) → 2 (4.717) → 3 (10.267)   |
+| Paralaksa (parallax)                     | infernex        |  17.667 |    118.868 | 1 (0.000) → 2 (5.333) → 3 (11.500)   |
+| Paralaksa (parallax)                     | kane            |  17.283 |    115.718 | 1 (0.000) → 2 (5.950) → 3 (11.733)   |
+| Paralaksa (parallax)                     | lind            |  29.900 |    113.712 | 1 (0.000) → 2 (11.733) → 3 (22.267)  |
+| Paralaksa (parallax)                     | orbisDirector   |   7.183 |    100.232 | 1 (0.000) → 2 (1.867) → 3 (4.717)    |
+| Paralaksa (parallax)                     | orbisStrikeLead |   4.950 |    138.384 | 1 (0.000)                            |
+| Paralaksa (parallax)                     | paragon         |  13.583 |    117.791 | 1 (0.000) → 2 (4.100) → 3 (9.267)    |
+| Paralaksa (parallax)                     | scrapMech       |  14.817 |    128.234 | 1 (0.000) → 2 (4.100) → 3 (9.650)    |
+| Paralaksa (parallax)                     | securityChief   |   8.417 |    106.931 | 1 (0.000) → 2 (2.250) → 3 (5.567)    |
+| Paralaksa (parallax)                     | twin            |  18.517 |    113.411 | 1 (0.000) → 2 (5.950) → 3 (12.350)   |
+| Paralaksa (parallax)                     | twin_echo       |   3.483 |    137.799 | 1 (0.000)                            |
 | Pistolet (pistol)                        | goliat          |  26.517 |     71.653 | 1 (0.000) → 2 (7.517) → 3 (17.017)   |
 | Pistolet (pistol)                        | infernex        |  29.267 |     71.754 | 1 (0.000) → 2 (8.017) → 3 (19.267)   |
 | Pistolet (pistol)                        | kane            |  29.767 |     67.189 | 1 (0.000) → 2 (10.267) → 3 (20.017)  |
@@ -2202,6 +2447,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  29.767 |     70.549 | 1 (0.000) → 2 (8.017) → 3 (19.767)   |
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
+| Łuk impulsowy (pulseBow)                 | goliat          |  19.417 |     97.854 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
+| Łuk impulsowy (pulseBow)                 | infernex        |  19.417 |    108.155 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
+| Łuk impulsowy (pulseBow)                 | kane            |  20.517 |     97.482 | 1 (0.000) → 2 (7.317) → 3 (13.917)   |
+| Łuk impulsowy (pulseBow)                 | lind            |  31.517 |    107.879 | 1 (0.000) → 2 (12.817) → 3 (23.817)  |
+| Łuk impulsowy (pulseBow)                 | orbisDirector   |   8.417 |     85.545 | 1 (0.000) → 2 (2.917) → 3 (6.217)    |
+| Łuk impulsowy (pulseBow)                 | orbisStrikeLead |   6.217 |    110.188 | 1 (0.000)                            |
+| Łuk impulsowy (pulseBow)                 | paragon         |  15.017 |    106.548 | 1 (0.000) → 2 (5.117) → 3 (10.617)   |
+| Łuk impulsowy (pulseBow)                 | scrapMech       |  17.217 |    110.358 | 1 (0.000) → 2 (5.117) → 3 (11.717)   |
+| Łuk impulsowy (pulseBow)                 | securityChief   |   9.517 |     94.571 | 1 (0.000) → 2 (2.917) → 3 (6.217)    |
+| Łuk impulsowy (pulseBow)                 | twin            |  20.517 |    102.356 | 1 (0.000) → 2 (6.217) → 3 (13.917)   |
+| Łuk impulsowy (pulseBow)                 | twin_echo       |   4.017 |    119.502 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
 | QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
@@ -2499,6 +2755,28 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | FAMAS-F3 (famasF3)                       | securityChief   |   7.550 |    119.205 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
 | FAMAS-F3 (famasF3)                       | twin            |  13.483 |    155.748 | 1 (0.000) → 2 (2.350) → 3 (7.550)    |
 | FAMAS-F3 (famasF3)                       | twin_echo       |   1.550 |    309.677 | 1 (0.000)                            |
+| Pędnik (kineticScatter)                  | goliat          |  23.800 |     79.832 | 1 (0.000) → 2 (6.467) → 3 (15.133)   |
+| Pędnik (kineticScatter)                  | infernex        |  26.733 |     78.554 | 1 (0.000) → 2 (7.183) → 3 (16.567)   |
+| Pędnik (kineticScatter)                  | kane            |  26.017 |     76.874 | 1 (0.000) → 2 (8.617) → 3 (17.283)   |
+| Pędnik (kineticScatter)                  | lind            |  51.367 |     66.191 | 1 (0.000) → 2 (22.367) → 3 (39.050)  |
+| Pędnik (kineticScatter)                  | orbisDirector   |   9.333 |     77.143 | 1 (0.000) → 2 (2.167) → 3 (5.750)    |
+| Pędnik (kineticScatter)                  | orbisStrikeLead |   7.183 |     95.360 | 1 (0.000)                            |
+| Pędnik (kineticScatter)                  | paragon         |  20.933 |     76.433 | 1 (0.000) → 2 (5.750) → 3 (13.700)   |
+| Pędnik (kineticScatter)                  | scrapMech       |  22.367 |     84.948 | 1 (0.000) → 2 (6.467) → 3 (15.133)   |
+| Pędnik (kineticScatter)                  | securityChief   |  20.217 |     44.518 | 1 (0.000) → 2 (2.883) → 3 (7.183)    |
+| Pędnik (kineticScatter)                  | twin            |  28.167 |     74.556 | 1 (0.000) → 2 (7.900) → 3 (18.783)   |
+| Pędnik (kineticScatter)                  | twin_echo       |   5.033 |     95.364 | 1 (0.000)                            |
+| Krosno (loom)                            | goliat          |  40.783 |     46.588 | 1 (0.000) → 2 (11.850) → 3 (25.950)  |
+| Krosno (loom)                            | infernex        |  44.483 |     47.209 | 1 (0.000) → 2 (13.717) → 3 (29.283)  |
+| Krosno (loom)                            | kane            |  44.117 |     45.334 | 1 (0.000) → 2 (14.083) → 3 (29.283)  |
+| Krosno (loom)                            | lind            |  81.583 |     41.675 | 1 (0.000) → 2 (32.617) → 3 (61.550)  |
+| Krosno (loom)                            | orbisDirector   |  14.083 |     51.124 | 1 (0.000) → 2 (2.950) → 3 (8.517)    |
+| Krosno (loom)                            | orbisStrikeLead |  13.350 |     51.311 | 1 (0.000)                            |
+| Krosno (loom)                            | paragon         |  34.850 |     45.911 | 1 (0.000) → 2 (10.383) → 3 (22.983)  |
+| Krosno (loom)                            | scrapMech       |  35.583 |     53.396 | 1 (0.000) → 2 (11.850) → 3 (23.717)  |
+| Krosno (loom)                            | securityChief   |  20.383 |     44.154 | 1 (0.000) → 2 (5.183) → 3 (13.717)   |
+| Krosno (loom)                            | twin            |  47.450 |     44.257 | 1 (0.000) → 2 (14.083) → 3 (31.150)  |
+| Krosno (loom)                            | twin_echo       |   8.517 |     56.360 | 1 (0.000)                            |
 | M260 (m260)                              | goliat          |  17.850 |    106.443 | 1 (0.000) → 2 (3.850) → 3 (10.850)   |
 | M260 (m260)                              | infernex        |  19.017 |    110.429 | 1 (0.000) → 2 (4.183) → 3 (11.600)   |
 | M260 (m260)                              | kane            |  19.683 |    101.609 | 1 (0.000) → 2 (5.183) → 3 (12.433)   |
@@ -2510,6 +2788,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | M260 (m260)                              | securityChief   |   9.600 |     93.750 | 1 (0.000) → 2 (1.850) → 3 (4.683)    |
 | M260 (m260)                              | twin            |  19.767 |    106.239 | 1 (0.000) → 2 (4.600) → 3 (12.350)   |
 | M260 (m260)                              | twin_echo       |   2.850 |    168.421 | 1 (0.000)                            |
+| Paralaksa (parallax)                     | goliat          |  15.817 |    120.126 | 1 (0.000) → 2 (4.717) → 3 (10.267)   |
+| Paralaksa (parallax)                     | infernex        |  17.667 |    118.868 | 1 (0.000) → 2 (5.333) → 3 (11.500)   |
+| Paralaksa (parallax)                     | kane            |  17.283 |    115.718 | 1 (0.000) → 2 (5.950) → 3 (11.733)   |
+| Paralaksa (parallax)                     | lind            |  29.900 |    113.712 | 1 (0.000) → 2 (11.733) → 3 (22.267)  |
+| Paralaksa (parallax)                     | orbisDirector   |   7.183 |    100.232 | 1 (0.000) → 2 (1.867) → 3 (4.717)    |
+| Paralaksa (parallax)                     | orbisStrikeLead |   4.950 |    138.384 | 1 (0.000)                            |
+| Paralaksa (parallax)                     | paragon         |  13.583 |    117.791 | 1 (0.000) → 2 (4.100) → 3 (9.267)    |
+| Paralaksa (parallax)                     | scrapMech       |  14.817 |    128.234 | 1 (0.000) → 2 (4.100) → 3 (9.650)    |
+| Paralaksa (parallax)                     | securityChief   |   8.417 |    106.931 | 1 (0.000) → 2 (2.250) → 3 (5.567)    |
+| Paralaksa (parallax)                     | twin            |  18.517 |    113.411 | 1 (0.000) → 2 (5.950) → 3 (12.350)   |
+| Paralaksa (parallax)                     | twin_echo       |   3.483 |    137.799 | 1 (0.000)                            |
 | Pistolet (pistol)                        | goliat          |  26.517 |     71.653 | 1 (0.000) → 2 (7.517) → 3 (17.017)   |
 | Pistolet (pistol)                        | infernex        |  29.267 |     71.754 | 1 (0.000) → 2 (8.017) → 3 (19.267)   |
 | Pistolet (pistol)                        | kane            |  29.767 |     67.189 | 1 (0.000) → 2 (10.267) → 3 (20.017)  |
@@ -2521,6 +2810,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  29.767 |     70.549 | 1 (0.000) → 2 (8.017) → 3 (19.767)   |
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
+| Łuk impulsowy (pulseBow)                 | goliat          |  19.417 |     97.854 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
+| Łuk impulsowy (pulseBow)                 | infernex        |  19.417 |    108.155 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
+| Łuk impulsowy (pulseBow)                 | kane            |  20.517 |     97.482 | 1 (0.000) → 2 (7.317) → 3 (13.917)   |
+| Łuk impulsowy (pulseBow)                 | lind            |  31.517 |    107.879 | 1 (0.000) → 2 (12.817) → 3 (23.817)  |
+| Łuk impulsowy (pulseBow)                 | orbisDirector   |   8.417 |     85.545 | 1 (0.000) → 2 (2.917) → 3 (6.217)    |
+| Łuk impulsowy (pulseBow)                 | orbisStrikeLead |   6.217 |    110.188 | 1 (0.000)                            |
+| Łuk impulsowy (pulseBow)                 | paragon         |  15.017 |    106.548 | 1 (0.000) → 2 (5.117) → 3 (10.617)   |
+| Łuk impulsowy (pulseBow)                 | scrapMech       |  17.217 |    110.358 | 1 (0.000) → 2 (5.117) → 3 (11.717)   |
+| Łuk impulsowy (pulseBow)                 | securityChief   |   9.517 |     94.571 | 1 (0.000) → 2 (2.917) → 3 (6.217)    |
+| Łuk impulsowy (pulseBow)                 | twin            |  20.517 |    102.356 | 1 (0.000) → 2 (6.217) → 3 (13.917)   |
+| Łuk impulsowy (pulseBow)                 | twin_echo       |   4.017 |    119.502 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
 | QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |

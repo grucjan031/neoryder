@@ -2758,6 +2758,7 @@ export class RoomScene implements Scene {
         weapon.step(pdt, {
           ...this.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          cancelDraw: this.health.dead || this.heldItem.view().swapping,
           ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&

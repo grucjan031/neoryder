@@ -1,4 +1,10 @@
 {
+  "bow_ready": {
+    "text": "Łuk w pełni napięty",
+    "priority": 2,
+    "durationMs": 600,
+    "direction": false
+  },
   "chorusWarning": {
     "text": "Chór szykuje impuls",
     "priority": 5,

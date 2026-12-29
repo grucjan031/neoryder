@@ -50,6 +50,26 @@ it.each([0, 1])(
     expect(pitch()).toBeCloseTo(10.3 * 0.55 * (aim ? 0.6 : 1));
   },
 );
+it('AR-19 zachowuje mobilność, AUG-A9 ma mniejszy ruch modelu, SCAR-X i M260 wymagają stabilizacji', () => {
+  const walk = (id: string) => {
+    const { gun } = setup(id);
+    gun.step(dt, {
+      triggerHeld: false,
+      moving: true,
+      origin: { x: 0, y: 0, z: 0 },
+      dir: { x: 0, y: 0, z: -1 },
+    });
+    return gun.halfAngleDeg;
+  };
+  expect(walk('ar19')).toBeLessThan(walk('augA9'));
+  expect(walk('augA9')).toBeLessThan(walk('scarX'));
+  expect(walk('scarX')).toBeLessThan(walk('m260'));
+  const recoil = (id: string) => weaponDefinitions.get(id)!.recoilScale!;
+  expect(recoil('augA9')).toBeLessThan(recoil('ar19'));
+  expect(recoil('ar19')).toBeLessThan(recoil('rifle'));
+  expect(recoil('rifle')).toBeLessThan(recoil('scarX'));
+});
+
 it('FAMAS kończy serię po puszczeniu spustu i przerywa przy przegrzaniu', () => {
   const { gun, step } = setup('famasF3');
   step(true);

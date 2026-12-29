@@ -952,6 +952,11 @@ camera_shake: { intensity: number; durationS: number; dir: Vec3 | null };  // in
 slowmo: { timeScale: number; durationS: number };
 
 // bronie i pociski (#06)
+// Naciąg 0–1, perfect podczas okna premii. Zero po puszczeniu lub przerwaniu.
+weapon_link: { owner: EntityId; weapon: string }; // drugi zaczep zamknął pułapkę
+weapon_cycle: { weapon: string; owner: EntityId; progress: number }; // 0..1, energia ruchu lub pozostała część zwłoki echa
+weapon_echo: { weapon: string; owner: EntityId }; // wtórny impuls, tylko FPP i dźwięk
+weapon_draw: { weapon: string; owner: EntityId; progress: number; perfect: boolean };
 weapon_fired: { weapon: string; owner: EntityId };
 heat_changed: { id: EntityId; current: number; max: number; overheated: boolean };
 projectile_spawned: { id: EntityId; owner: EntityId; team: Team };
@@ -3603,3 +3608,20 @@ Zdarzenie `player_footstep: { id: EntityId; point: Vec3; speed: number }` wysył
 Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `club` i `clubCombat`. Pole pokoju `music?: RoomMusic` = `{ calm?, combat?, boss?, stealth?, clearZone?: { minX, maxX, minZ, maxZ, fadeM } }` ma pierwszeństwo przed paletą misji. `RoomScene` wysyła przy starcie `room_music: { music: RoomMusic | null; next: 'combat' | 'boss' }`. `MusicDirector.muffledAt(point)` (0–1) mówi, jak bardzo muzyka jest za ścianą, a `MusicSystem.setMuffled(amount)` ustawia filtr dolnoprzepustowy. `MusicDirectorOptions.onNext?(id)` zapowiada utwór do wczytania: walkę lub bossa podczas spokoju, spokój podczas walki.
 
 `src/data/audio/uiSamples.json`: nazwa dźwięku interfejsu → lista `{ file, gain }`; `UiSounds` losuje kolejno i ma zapas w przepisie.
+
+### Łuk impulsowy
+
+Dla definicji lob z polem `draw` wejście `WeaponInput.triggerHeld` napina cięciwę.
+Zwolnienie wyzwala impuls. `cancelDraw` przerywa naciąg bez strzału przy zmianie
+przedmiotu lub śmierci, podobnie jak `cool` i `reset`. `Weapon.drawProgress` zwraca
+ułamek napięcia do symulacji balansu. Widok FPP korzysta z `weapon_draw` i
+`weapon_fired`. Węzły GLB `limb_top`, `limb_bottom`, `string_top`, `string_bottom`
+i `nock` obsługują ruch ramion i chwyt cięciwy. HUD ukrywa celownik i ciepło.
+
+### Pędnik i Paralaksa
+
+Wariant `spread` z opcją `momentum` gromadzi energię za poziomy dystans pomiędzy próbkami `WeaponInput.origin`. Wariant `projectile` z opcją `echo` używa `WeaponDeps.castBeam` do zapisania punktu w świecie. Po części odstępu między strzałami nadaje drugi pocisk z aktualnego `origin` w stronę tego punktu. Tylko pierwszy impuls emituje `weapon_fired`, pobiera amunicję, ciepło i progi perków. Drugi emituje `weapon_echo`. FPP odczytuje `weapon_cycle` dla właściciela i bieżącej broni. Schowanie broni i reset kasują energię oraz oczekujący impuls.
+
+### Krosno
+
+`ProjectileSpec.tripwire` opisuje zaczep stawiany przy pierwszym trafieniu. `ProjectileSystem.tripwires` przechowuje aktywne odcinki i pojedyncze zaczepy dla renderera. `pendingPin(owner)` zwraca oczekiwanie na drugi zaczep. `Weapon` przekazuje ten stan przez `weapon_cycle`, a przy połączeniu `ProjectileSystem` emituje `weapon_link` do audio. Scena `weapons-test` udostępnia liczbę gotowych pułapek w `query('tripwires')`. Rozstawione odcinki pozostają aktywne po zmianie broni, `dispose()` systemu pocisków czyści wszystkie pułapki.

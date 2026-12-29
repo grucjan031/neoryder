@@ -75,6 +75,8 @@ export const handPosesSchema = z.strictObject({
     gripPistol: poseSchema,
     gripPistolFire: poseSchema,
     supportPistol: poseSchema,
+    bowDraw: poseSchema,
+    bowHandle: poseSchema,
     gripRifle: poseSchema,
     gripRifleFire: poseSchema,
     gripScatter: poseSchema,

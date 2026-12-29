@@ -150,6 +150,8 @@ export function moduleFitsWeapon(
   const weapon = weaponDefinitions.get(weaponId);
   return (
     weapon !== undefined &&
+    (!(weapon.fireMode === 'lob' && weapon.draw) ||
+      module.weaponIds?.includes(weaponId) === true) &&
     // Legendarny gadżet (Grawiton) nie przyjmuje dodatków ogólnych, tylko wskazane przez `weaponIds`.
     (weapon.source !== 'legendary' ||
       weapon.category !== 'gadget' ||

@@ -154,6 +154,18 @@ describe('Hud', () => {
     vi.restoreAllMocks();
   });
 
+  it('łuk nie ma celownika ani ciepła, po zmianie broni wraca zwykły HUD', () => {
+    bus.emit('weapon_switched', { owner: 1, weapon: 'pulseBow', slot: 0 });
+    for (const aim of [0, 1, 0]) {
+      hud.setAim(aim);
+      expect(query('.hud__crosshair').hidden).toBe(true);
+      expect(query('.hud__meter--heat').hidden).toBe(true);
+    }
+    bus.emit('weapon_switched', { owner: 1, weapon: 'rifle', slot: 0 });
+    expect(query('.hud__crosshair').hidden).toBe(false);
+    expect(query('.hud__meter--heat').hidden).toBe(false);
+  });
+
   it('ukrywa celownik podczas ADS i przywraca go po opuszczeniu broni', () => {
     const crosshair = query('.hud__crosshair');
     hud.setAim(1);

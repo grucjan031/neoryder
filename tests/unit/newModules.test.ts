@@ -66,6 +66,7 @@ describe('nowe moduły warsztatu', () => {
         expect(moduleFitsWeapon(mod, weapon.id), weapon.id).toBe(
           (kinds as readonly string[]).includes(weapon.fireMode) &&
             !(id === 'stabilizer' && pistols.includes(weapon.category)) &&
+            !(weapon.fireMode === 'lob' && weapon.draw) &&
             // Legendarny gadżet (Grawiton) nie przyjmuje dodatków ogólnych.
             !(weapon.source === 'legendary' && weapon.category === 'gadget'),
         );

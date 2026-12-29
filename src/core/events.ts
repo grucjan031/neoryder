@@ -201,6 +201,15 @@ export interface GameEvents {
   slowmo: { timeScale: number; durationS: number };
   // F1 — bronie i pociski (#06)
   weapon_spread: { owner: EntityId; halfAngleDeg: number };
+  weapon_link: { owner: EntityId; weapon: string };
+  weapon_cycle: { weapon: string; owner: EntityId; progress: number };
+  weapon_echo: { weapon: string; owner: EntityId };
+  weapon_draw: {
+    weapon: string;
+    owner: EntityId;
+    progress: number;
+    perfect: boolean;
+  };
   weapon_fired: { weapon: string; owner: EntityId };
   heat_changed: {
     id: EntityId;
