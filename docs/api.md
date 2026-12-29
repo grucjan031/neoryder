@@ -3610,3 +3610,7 @@ Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `clu
 - `PlasmaBlade.stepConcealment(dt, held, seen)` aktualizuje ukrycie w kroku symulacji. `seen(rangeM, halfAngleDeg)` sprawdza widoczność w scenie. Oba dostawcy celów AI pomijają gracza przy `blade.concealed`. `BladeDeps.ambushRng` to osobny strumień losowania ciosu z ukrycia. `Hud.setConcealed(active)` sygnalizuje ukrycie.
 
 - `MetaManager.saveLegendExchange(from, to, save)` przygotowuje kopię meta i po udanym zapisie przenosi zmianę na aktywny stan. `HubPanelContext.save(draft?)` przyjmuje opcjonalny stan do zapisu. Zdarzenie `legend_exchanged { from, to, cost }` odświeża saldo. `RewardChoiceOptions.exchange?` zwraca dostęp do aktualnego menedżera po odebraniu karty, również w podsumowaniu runu.
+
+### Ukrycie w widoku FPP
+
+Opcjonalne `BladeView.concealed` informuje o aktywnym ukryciu. `FppViewModel` korzysta z `concealment.opacity` definicji ostrza wyłącznie w przebiegu koloru rąk i trzymanej broni.

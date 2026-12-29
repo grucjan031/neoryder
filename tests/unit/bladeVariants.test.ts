@@ -479,10 +479,12 @@ it('Cisza wymaga pięciu sekund, przerywa ukrycie wprost przed wrogiem i po scho
   expect(blade.concealed).toBe(false);
   step(1);
   expect(blade.concealed).toBe(true);
+  expect(blade.view().concealed).toBe(true);
   blade.stepConcealment(SIM_DT, true, (r, a) => r === 2.5 && a === 22);
   expect(blade.concealed).toBe(false);
   step(5);
   blade.stepConcealment(0, false, () => false);
+  expect(blade.view().concealed).toBe(false);
   expect(blade.concealed).toBe(false);
 });
 it('Cisza wzmacnia tylko jedno trafienie pierwszego zamachu', () => {

@@ -6,7 +6,6 @@ import {
   Shape,
   ExtrudeGeometry,
   CylinderGeometry,
-  BoxGeometry,
 } from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -42,7 +41,7 @@ function add(parent, m, g) {
   parts.get(key).geometries.push(g.index ? g.toNonIndexed() : g);
 }
 // Przekrój płazu w płaszczyźnie długości i szerokości klingi, w milimetrach.
-function plate(m, points, thickness, x = 0, parent = blade) {
+function plate(m, points, thickness) {
   const shape = new Shape();
   for (const [i, [z, y]] of points.entries())
     shape[i ? 'lineTo' : 'moveTo'](z, y);
@@ -54,10 +53,10 @@ function plate(m, points, thickness, x = 0, parent = blade) {
     bevelThickness: 0.6,
   });
   geo
-    .translate(0, 0, x - thickness / 2)
+    .translate(0, 0, -thickness / 2)
     .rotateY(Math.PI / 2)
     .scale(0.001, 0.001, 0.001);
-  add(parent, m, geo);
+  add(blade, m, geo);
 }
 plate(
   dark,
@@ -192,69 +191,6 @@ for (const s of [-1, 1]) {
   ring(s * 102, 23, 9, neon);
   ring(s * 119, 26, 22, dark);
   ring(s * 133, 24, 7, bright);
-}
-plate(
-  dark,
-  [
-    [85, -22],
-    [135, -102],
-    [159, -102],
-    [137, -18],
-    [163, 75],
-    [136, 75],
-    [88, 24],
-  ],
-  46,
-  0,
-  root,
-);
-plate(
-  steel,
-  [
-    [119, -67],
-    [138, -95],
-    [153, -95],
-    [129, -15],
-    [153, 71],
-    [139, 71],
-    [111, 12],
-  ],
-  48,
-  0,
-  root,
-);
-plate(
-  neon,
-  [
-    [124, -46],
-    [137, -70],
-    [119, -4],
-    [137, 59],
-    [125, 48],
-    [109, -4],
-  ],
-  50,
-  0,
-  root,
-);
-for (const s of [-1, 1]) {
-  const pin = (x, r, m) =>
-    add(
-      root,
-      m,
-      new CylinderGeometry(r, r, 3, 8)
-        .rotateZ(Math.PI / 2)
-        .translate(x * s, 0, -118)
-        .scale(0.001, 0.001, 0.001),
-    );
-  pin(26, 18, dark);
-  pin(28, 12, neon);
-  pin(30, 8, steel);
-  add(
-    root,
-    gold,
-    new BoxGeometry(0.003, 0.007, 0.026).translate(s * 0.024, 0, 0.117),
-  );
 }
 for (const { parent, m, geometries } of parts.values()) {
   const mesh = new Mesh(mergeGeometries(geometries), m);

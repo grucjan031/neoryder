@@ -89,6 +89,7 @@ export interface BladeDeps {
 
 /** Stan do animacji ostrza (render) i do testów. */
 export interface BladeView {
+  concealed?: boolean;
   element?: BladeDefinition['element'];
   elementArc?: BladeElement['arc'];
   ignition?: Vec3;
@@ -283,6 +284,7 @@ export class PlasmaBlade {
     const recoveryS = Math.max(0, executeRecoveryS) * this.def.timeScale;
     return {
       animationTimeS: this.animationTimeS,
+      concealed: this.concealed,
       ...(this.element?.ignition ? { ignition: this.element.ignition } : {}),
       ...(this.element?.arc ? { elementArc: this.element.arc } : {}),
       ...(this.def.element ? { element: this.def.element } : {}),

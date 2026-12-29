@@ -1411,6 +1411,7 @@ export class StylePipeline {
           camera,
           undefined,
           this.frame.color,
+          true,
         );
       } finally {
         scene.matrixWorldAutoUpdate = matrixAuto;
@@ -1639,6 +1640,7 @@ export class StylePipeline {
           camera,
           this.viewmodelColorDepth,
           color,
+          true,
         );
       } finally {
         if (sky) color.world.pop();

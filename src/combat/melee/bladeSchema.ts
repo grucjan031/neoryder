@@ -57,6 +57,7 @@ export const bladeSchema = z.object({
   concealment: z
     .object({
       delayS: positive,
+      opacity: positive.max(1),
       sightM: positive,
       halfAngleDeg: positive.max(180),
       revealM: positive,

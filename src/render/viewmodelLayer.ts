@@ -1,4 +1,13 @@
-import { MathUtils, Matrix4 } from 'three';
+import {
+  MathUtils,
+  Matrix4,
+  Mesh,
+  NormalBlending,
+  CustomBlending,
+  ConstantAlphaFactor,
+  OneMinusConstantAlphaFactor,
+  type Material,
+} from 'three';
 import type {
   Camera,
   DepthTexture,
@@ -22,11 +31,37 @@ export interface PassLists {
   readonly hands: Object3D[];
 }
 
-const roots = new Set<Object3D>();
+const roots = new Map<Object3D, () => number>();
+
+// Materiały są współdzielone ze światem. Zmieniamy mieszanie tylko na czas rysowania rąk.
+type BlendState = Pick<Material, 'blendSrc' | 'blendDst' | 'blendAlpha'>;
+function fadeHands(
+  root: Object3D,
+  alpha: number,
+  restore: Map<Material, BlendState>,
+) {
+  const fade = (m: Material) => {
+    if (m.transparent || m.blending !== NormalBlending) return;
+    const { blendSrc, blendDst, blendAlpha } = m;
+    restore.set(m, { blendSrc, blendDst, blendAlpha });
+    m.blending = CustomBlending;
+    m.blendSrc = ConstantAlphaFactor;
+    m.blendDst = OneMinusConstantAlphaFactor;
+    m.blendAlpha = alpha;
+  };
+  root.traverseVisible((node) => {
+    if (!(node instanceof Mesh)) return;
+    if (Array.isArray(node.material)) node.material.forEach(fade);
+    else fade(node.material);
+  });
+}
 
 /** Rejestruje korzeń viewmodelu: dopóki jakiś istnieje, pipeline robi dodatkowy przebieg. */
-export function registerViewmodel(root: Object3D): () => void {
-  roots.add(root);
+export function registerViewmodel(
+  root: Object3D,
+  opacity = () => 1,
+): () => void {
+  roots.set(root, opacity);
   return () => {
     roots.delete(root);
   };
@@ -128,6 +163,7 @@ export function renderWithViewmodel(
   camera: PerspectiveCamera | OrthographicCamera,
   viewmodelDepth?: DepthTexture,
   lists?: PassLists,
+  colorPass = false,
 ): void {
   const children = scene.children;
   if (!hasViewmodel()) {
@@ -139,6 +175,7 @@ export function renderWithViewmodel(
     }
     return;
   }
+  let restore: Map<Material, BlendState> | undefined;
   const mask = camera.layers.mask;
   const autoClear = renderer.autoClear;
   const background = scene.background;
@@ -180,8 +217,23 @@ export function renderWithViewmodel(
       renderer.setRenderTarget(target);
     }
     renderer.clearDepth();
+    if (colorPass) {
+      for (const [root, opacity] of roots) {
+        const alpha = opacity();
+        if (alpha >= 1) continue;
+        let parent = root.parent;
+        while (parent && parent !== scene) parent = parent.parent;
+        if (parent === scene)
+          fadeHands(root, alpha, (restore ??= new Map()));
+      }
+    }
     renderer.render(scene, camera);
   } finally {
+    if (restore)
+      for (const [material, state] of restore) {
+        material.blending = NormalBlending;
+        Object.assign(material, state);
+      }
     scene.children = children;
     camera.near = near;
     if ('isPerspectiveCamera' in camera) camera.fov = fov;

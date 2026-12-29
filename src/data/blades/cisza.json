@@ -48,6 +48,7 @@
   ],
   "concealment": {
     "delayS": 5,
+    "opacity": 0.75,
     "sightM": 24,
     "halfAngleDeg": 55,
     "revealM": 2.5,

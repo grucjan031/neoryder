@@ -50,6 +50,7 @@ export class FppViewModel {
   private readonly motion: FppMotion;
   private readonly inspector: FppInspect;
   private readonly inspectMatrix = new Matrix4();
+  private opacity = 1;
   private shown: HeldKind = 'blade';
   private readonly offFired: () => void;
   private readonly offSwing: () => void;
@@ -91,7 +92,7 @@ export class FppViewModel {
     });
     this.offhand = new FppOffhand(bus, owner, t);
     this.root.add(this.blade.root, this.blaster.root, this.offhand.root);
-    this.unregister = registerViewmodel(this.root);
+    this.unregister = registerViewmodel(this.root, () => this.opacity);
   }
 
   async load(loadModels = true): Promise<void> {
@@ -129,6 +130,10 @@ export class FppViewModel {
       typeof frame.held === 'string' ? frame.held : shownHeld(frame.held);
     const aim = shown === 'gun' ? (frame.aim ?? 0) : 0;
     this.shown = shown;
+    this.opacity =
+      shown === 'blade' && frame.blade?.concealed
+        ? (this.definition.concealment?.opacity ?? 1)
+        : 1;
     const handMatrix = this.motion.place(
       cameraMatrix,
       frameDt,
