@@ -69,37 +69,39 @@ it('nie zapisuje próbek smugi za kamerą', () => {
   fx.dispose();
 });
 
-it('Inferno ma płomienie tylko na własnej klindze, po zmianie broni wraca zwykły rdzeń', () => {
-  const fx = new FppBladeFx();
-  const camera = new Matrix4();
-  const model = bladeModel();
-  model.getObjectByName('blade')!.userData.flameEdge = true;
-  const item: BladeFxItem = {
-    key: 'main',
-    model,
-    visible: true,
-    slashing: false,
-  };
-  const names = () =>
-    visibleMeshes(fx).map((m) =>
-      m.material instanceof MeshBasicMaterial ? m.material.name : '',
-    );
-  fx.setColors(
-    undefined,
-    undefined,
-    bladeDefinitions.get('infernoBlade')!.element,
-  );
-  fx.update(camera, 1 / 60, [item]);
-  expect(names()).toContain('fpp_flame_edge');
-  expect(names()).not.toContain('fpp_plasma_blade_halo');
-  item.model = bladeModel();
-  fx.setColors();
-  fx.update(camera, 1 / 60, [item]);
-  expect(names()).not.toContain('fpp_flame_edge');
-  expect(names()).toContain('fpp_plasma_blade');
-  expect(names()).toContain('fpp_plasma_blade_halo');
-  fx.dispose();
-});
+it.each([
+  ['infernoBlade', 'flameEdge', 'fpp_flame_edge'],
+  ['voltBlade', 'arcEdge', 'fpp_arc_edge'],
+])(
+  '%s ma własny efekt, po zmianie broni wraca zwykły rdzeń',
+  (id, flag, effect) => {
+    const fx = new FppBladeFx();
+    const camera = new Matrix4();
+    const model = bladeModel();
+    model.getObjectByName('blade')!.userData[flag] = true;
+    const item: BladeFxItem = {
+      key: 'main',
+      model,
+      visible: true,
+      slashing: false,
+    };
+    const names = () =>
+      visibleMeshes(fx).map((m) =>
+        m.material instanceof MeshBasicMaterial ? m.material.name : '',
+      );
+    fx.setColors(undefined, undefined, bladeDefinitions.get(id)!.element);
+    fx.update(camera, 1 / 60, [item]);
+    expect(names()).toContain(effect);
+    expect(names()).not.toContain('fpp_plasma_blade_halo');
+    item.model = bladeModel();
+    fx.setColors();
+    fx.update(camera, 1 / 60, [item]);
+    expect(names()).not.toContain(effect);
+    expect(names()).toContain('fpp_plasma_blade');
+    expect(names()).toContain('fpp_plasma_blade_halo');
+    fx.dispose();
+  },
+);
 
 it.each([true, false])(
   'mgła Ciszy gęstnieje w ukryciu i respektuje redukcję ruchu (%s)',

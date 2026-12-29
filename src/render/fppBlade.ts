@@ -156,9 +156,7 @@ export class FppBlade {
   private updateColors(): void {
     const { element, mist } = this.def;
     const skin = bladeSkins.get(this.skinId ?? '');
-    const glow =
-      mist?.glow ??
-      (element?.kind === 'fire' ? element.glow : (skin?.glow ?? element?.glow));
+    const glow = mist?.glow ?? element?.glow ?? skin?.glow;
     this.fx.setColors(glow, skin?.core, element, mist);
     const color = glow ?? tuning.render.player;
     this.elementalGlow.color.set(color);

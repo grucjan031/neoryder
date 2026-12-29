@@ -110,7 +110,7 @@ async function blade(id: string): Promise<Object3D | null> {
   root.traverse((node) => {
     node.visible = true;
     if (node.name !== 'blade' && node.name !== 'blade_back') return;
-    if (def.mist || node.userData.flameEdge) return;
+    if (def.mist || node.userData.flameEdge || node.userData.arcEdge) return;
     node.scale.z *= def.doubleEnded ? 0.4 : def.offhand ? 0.7 : 0.5;
     node.scale.x *= def.doubleEnded ? 3.2 : 1.7;
     node.scale.y *= def.doubleEnded ? 3.2 : 1.7;

@@ -223,7 +223,49 @@ const mistFragment = /* glsl */ `
   diffuseColor *= vec4(fogTint, density * mistDensity);
 `;
 
-function edgeMaterial(uniforms: BladeUniforms, kind: 'flame' | 'mist') {
+// Łuki mają wspólne końce przy elektrodach. Załamania są liniowe pomiędzy próbkami.
+const arcHead = /* glsl */ `
+float arcNoise(float p, float t) {
+  vec2 ends = floor(p) + vec2(0.0,1.0);
+  vec2 v = sin(ends * 139.7 + t) * 0.62 + sin(ends * 71.2 - 2.0 * t) * 0.38;
+  return mix(v.x,v.y,fract(p));
+}
+float bolt(float d, float width) {
+  float aa = max(fwidth(d),0.002);
+  return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+`;
+const arcFragment = /* glsl */ `
+  float y = vBladeUv.y;
+  float x = 2.0 * vBladeUv.x - 1.0;
+  float phase = bladePhase * 6.2831853;
+  float t = clamp((y-0.085)/0.82,0.0,1.0);
+  float mask = smoothstep(0.08,0.14,y)*(1.0-smoothstep(0.85,0.94,y));
+  float spark = 0.5 + 0.5 * sin(21.0*t - phase);
+  float wave = arcNoise(t*26.0,phase) + 0.37 * arcNoise(t*73.0,-phase);
+  float d = x - 0.17 * wave;
+  float core = bolt(d,0.019 + spark * 0.015);
+  float aura = exp(-abs(d)*8.0) + 0.49 * exp(-abs(x)*3.2);
+  for(int i=0;i<2;i++){
+    float s = i==0 ? -1.0 : 1.0;
+    float lift = abs(sin(12.56637*t));
+    float path = 0.29 + lift * (0.32 + 0.22 * arcNoise(36.0*t,phase+s) + 0.1 * arcNoise(84.0*t,-phase));
+    float delta = x - s*path;
+    float strength = 0.30 + 0.67 * (0.5 + 0.5*sin(25.0*t + s*2.7-phase));
+    core += strength * bolt(delta,0.017);
+    aura += strength * 0.74 * exp(-abs(delta)*24.0);
+    float fork = delta - s*lift*0.19*arcNoise(47.0*t,phase);
+    core += bolt(fork,0.009)*lift*strength*0.55;
+  }
+  diffuseColor *= vec4(bladeCoreColor*core + bladeOuterColor*aura,mask * (1.0-smoothstep(0.82,1.0,abs(x))));
+`;
+
+const edgeShaders = {
+  flame: { head: '', fragment: flameFragment },
+  mist: { head: mistHead, fragment: mistFragment },
+  arc: { head: arcHead, fragment: arcFragment },
+};
+function edgeMaterial(uniforms: BladeUniforms, kind: keyof typeof edgeShaders) {
   const material = new MeshBasicMaterial({
     transparent: true,
     depthWrite: false,
@@ -232,6 +274,7 @@ function edgeMaterial(uniforms: BladeUniforms, kind: 'flame' | 'mist') {
     toneMapped: false,
   });
   material.name = 'fpp_' + kind + '_edge';
+  if (kind === 'arc') material.userData.bloom = true;
   material.customProgramCacheKey = () => material.name;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -239,14 +282,8 @@ function edgeMaterial(uniforms: BladeUniforms, kind: 'flame' | 'mist') {
       .replace('#include <common>', bladeVertexHead)
       .replace('#include <uv_vertex>', '#include <uv_vertex>\nvBladeUv = uv;');
     shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        bladeFragmentHead + (kind === 'mist' ? mistHead : ''),
-      )
-      .replace(
-        '#include <map_fragment>',
-        kind === 'mist' ? mistFragment : flameFragment,
-      );
+      .replace('#include <common>', bladeFragmentHead + edgeShaders[kind].head)
+      .replace('#include <map_fragment>', edgeShaders[kind].fragment);
   };
   return material;
 }
@@ -328,8 +365,9 @@ export class FppBladeFx {
     this.bladeUniforms,
     false,
   );
-  private flame?: MeshBasicMaterial;
-  private mist?: MeshBasicMaterial;
+  private readonly edges: Partial<
+    Record<keyof typeof edgeShaders, MeshBasicMaterial>
+  > = {};
   private hasMist = false;
   private readonly flareMaterial = fppGlowMaterial(
     '#7ff4ff',
@@ -579,17 +617,17 @@ export class FppBladeFx {
     if (this.hasMist && moving)
       this.bladeUniforms.mistTime.value += dt * this.tuning.vfx.bladeBandSpeed;
     // Bez błysków: szerokość stała (bez migotania), pasma tylko powoli dryfują.
-    const staticFire = this.element?.kind === 'fire' && !particles;
+    const staticEdge = !!this.element && !moving;
     const pulse =
-      flashes && !staticFire && !this.hasMist
+      flashes && !staticEdge && !this.hasMist
         ? 1 +
           GLOW_PULSE *
             (Math.sin(this.time * 37) * 0.6 +
               Math.sin(this.time * 91 + 1.3) * 0.4)
         : 1;
     this.updateBlade(
-      staticFire ? 0 : dt,
-      flashes && !staticFire,
+      staticEdge ? 0 : dt,
+      flashes && !staticEdge,
       items.some((item) => item.visible && item.slashing),
     );
     for (const item of items) {
@@ -626,25 +664,31 @@ export class FppBladeFx {
         if (t.side.lengthSq() < 1e-8) t.side.set(1, 0, 0);
         t.side.normalize();
         t.normal.crossVectors(t.side, t.axis);
-        const fire = edge.base.userData.flameEdge === true;
-        const mist = this.hasMist;
-        if (mist)
-          this.bladeUniforms.mistDensity.value = item.concealed ? 0.95 : 0.62;
-        const width =
-          GLOW_WIDTH_M *
-          (mist ? (item.concealed ? 3.6 : 2.9) : (fire ? 2 : 1) * pulse);
+        const kind = this.hasMist
+          ? 'mist'
+          : edge.base.userData.arcEdge
+            ? 'arc'
+            : edge.base.userData.flameEdge
+              ? 'flame'
+              : null;
         const quad = this.quad(this.glows, glow++, false);
-        quad.material = mist
-          ? (this.mist ??= edgeMaterial(this.bladeUniforms, 'mist'))
-          : fire
-            ? (this.flame ??= edgeMaterial(this.bladeUniforms, 'flame'))
-            : this.glowMaterial;
-        quad.children[0]!.visible = !fire && !mist;
+        let width = GLOW_WIDTH_M * pulse;
+        if (kind) {
+          quad.material = this.edges[kind] ??= edgeMaterial(
+            this.bladeUniforms,
+            kind,
+          );
+          if (kind === 'mist') {
+            this.bladeUniforms.mistDensity.value = item.concealed ? 0.95 : 0.62;
+            width = GLOW_WIDTH_M * (item.concealed ? 3.6 : 2.9);
+          } else width = kind === 'arc' ? GLOW_WIDTH_M * 1.9 : width * 2;
+        } else quad.material = this.glowMaterial;
+        quad.children[0]!.visible = !kind;
         t.m.makeBasis(
           t.sx.copy(t.side).multiplyScalar(width),
           t.ax
             .copy(t.axis)
-            .multiplyScalar(fire || mist ? length : length + width * 0.5),
+            .multiplyScalar(kind ? length : length + width * 0.5),
           t.normal,
         );
         t.m.setPosition(t.mid);
@@ -664,7 +708,8 @@ export class FppBladeFx {
         );
         t.m.setPosition(t.a);
         f.matrix.multiplyMatrices(t.inv, t.m);
-        if (particles && e === 0) this.updateSparks(t.a, t.b, t.inv);
+        if (particles && kind !== 'arc' && e === 0)
+          this.updateSparks(t.a, t.b, t.inv);
         if (item.slashing && e === 0) {
           const base = t.base.copy(t.a).lerp(t.b, TRAIL_INNER);
           base.applyMatrix4(t.camInv);
@@ -750,8 +795,7 @@ export class FppBladeFx {
     this.quadGeometry.dispose();
     this.glowMaterial.dispose();
     this.haloMaterial.dispose();
-    this.flame?.dispose();
-    this.mist?.dispose();
+    for (const material of Object.values(this.edges)) material.dispose();
     this.flareMaterial.dispose();
     this.coreMaterial.dispose();
     this.trailMaterial.dispose();

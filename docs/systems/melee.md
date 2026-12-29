@@ -329,6 +329,8 @@ barwę żywiołu. Ograniczony ruch i tryb lite wyłączają cząsteczki przy kli
 
 ### Sprawdzenie w 30 s
 
+Volt ma dwie asymetryczne elektrody z trzema parami miedzianych styków. Między nimi biegnie biały rdzeń, a po obu stronach rozgałęziają się niebieskofioletowe wyładowania. Redukcja ruchu i tryb `fx=lite` zatrzymują ich animację. Podgląd w `?scene=arena&loadout=classic&blade=voltBlade&debug=1`. Zasoby odtwarzają `node tools/volt.mjs` i `node tools/ui/weaponThumbs.mjs voltBlade`.
+
 Inferno ma własną klingę z sześcioma płytami, miedzianymi wstawkami i pęknięciami na rozżarzonej krawędzi. Płomienie przesuwają się ku czubkowi i przyspieszają w trakcie cięcia. Redukcja ruchu i tryb `fx=lite` zatrzymują płomienie i wyłączają iskry. Model i miniaturę generują `node tools/inferno.mjs` i `node tools/ui/weaponThumbs.mjs infernoBlade`.
 
 Otwórz `?scene=melee-test&blade=infernoBlade&debug=1`. Traf manekina,
@@ -349,7 +351,7 @@ o 100 000 HP. Jeden cel mieści się w ±12% ostrza plazmowego, grupa w +35%.
 
 ## Akcenty rąk
 
-Podświetlenie obu rąk gracza odpowiada wyposażonemu ostrzu także przy wyjętej broni palnej. Cisza używa lawendy, Inferno pomarańczu, a pozostałe ostrza koloru skórki, żywiołu lub domyślnego cyjanu. Rdzeń dłoni podczas rzucania mocy przyjmuje kolor Rezonansu.
+Podświetlenie obu rąk gracza odpowiada wyposażonemu ostrzu także przy wyjętej broni palnej. Cisza używa lawendy, Inferno pomarańczu, Volt niebieskiego fioletu, a pozostałe ostrza koloru skórki lub domyślnego cyjanu. Rdzeń dłoni podczas rzucania mocy przyjmuje kolor Rezonansu.
 
 ## Cisza
 

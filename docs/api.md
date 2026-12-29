@@ -3626,3 +3626,7 @@ Opcjonalne `BladeDefinition.mist` definiuje kolory `glow` i `core` dla klingi, p
 ### Akcenty rąk FPP
 
 `HandRig.setAccent(color)` ustawia lokalny kolor świateł dłoni i karwasza. `FppBlade` przekazuje kolor wyposażonego ostrza także dodatkowym dłoniom przekazanym przez `FppViewModel`. Aktywny Rezonans tymczasowo zmienia kolor rdzenia dłoni.
+
+### Ostrza Volta i Kręgu Echa
+
+Model `volt.glb` używa gniazd `blade` i `blade_tip`. Flaga `extras.arcEdge` na `blade` włącza łuki między elektrodami. `attachEchoBlade` zakłada klingę Kręgu Echa na lokalnej osi +Y od 0 do 1. Widoki Kane’a i Twin odpowiadają za jej skalę, światło, smugi i zwalnianie zasobów.
