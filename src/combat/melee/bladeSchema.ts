@@ -54,6 +54,7 @@ const elementSchema = z
 
 export const bladeSchema = z.object({
   element: elementSchema.optional(),
+  mist: z.object({ glow: tint, core: tint }).optional(),
   concealment: z
     .object({
       delayS: positive,

@@ -67,7 +67,6 @@ export class FppViewModel {
     owner: EntityId,
     options: FppViewModelOptions = {},
   ) {
-    this.blade = new FppBlade(options.bladeDefinition);
     this.definition = options.bladeDefinition ?? plasmaBladeDefinition;
     const t = options.tuning ?? tuning;
     this.blaster = new FppBlaster(bus, owner, {
@@ -76,6 +75,11 @@ export class FppViewModel {
       modulesOf: options.modulesOf,
       tuning: t,
     });
+    this.offhand = new FppOffhand(bus, owner, t);
+    this.blade = new FppBlade(this.definition, [
+      this.blaster.hand,
+      this.offhand.rig,
+    ]);
     this.offChoice = bus.on('loadout_changed', ({ loadout }) => {
       this.choiceVersion++;
       this.blaster.setNeon(loadout.weaponNeon);
@@ -90,7 +94,6 @@ export class FppViewModel {
     this.offSwing = bus.on('melee_swing', ({ attacker }) => {
       if (attacker === owner) this.inspector.cancel();
     });
-    this.offhand = new FppOffhand(bus, owner, t);
     this.root.add(this.blade.root, this.blaster.root, this.offhand.root);
     this.unregister = registerViewmodel(this.root, () => this.opacity);
   }

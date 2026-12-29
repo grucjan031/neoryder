@@ -1,5 +1,12 @@
 import { writeFile } from 'node:fs/promises';
-import { Group, Mesh, Shape, ExtrudeGeometry, CylinderGeometry } from 'three';
+import {
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+  Shape,
+  ExtrudeGeometry,
+  CylinderGeometry,
+} from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -74,4 +81,15 @@ export function bladeModel(name, length) {
     );
   }
   return { blade, plate, ring, save };
+}
+
+export function alloy(color, emissive = 0) {
+  const material = new MeshStandardMaterial({
+    color,
+    emissive,
+    roughness: 0.46,
+    metalness: 0.24,
+  });
+  material.name = 'mat_weapon_ceramic';
+  return material;
 }

@@ -1,7 +1,6 @@
 import {
   Box3,
   BoxGeometry,
-  Color,
   Group,
   Matrix4,
   Mesh,
@@ -17,7 +16,7 @@ import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import type { BladeView } from '../combat/melee/plasmaBlade';
 import { tuning } from '../core/tuning';
 import { clearBladeGlowState, setBladeGlowState } from './bladeGlowState';
-import { applyStyle, getMaterial } from './materials';
+import { applyStyle } from './materials';
 import { bladeGrip } from './handPoses';
 import { HandRig } from './handRig';
 import {
@@ -136,7 +135,6 @@ export class FppBlade {
     v: new Vector3(),
     glowWorld: new Vector3(),
     glowView: new Vector3(),
-    glowColor: new Color(),
     s: new Vector3(1, 1, 1),
     mirror: new Vector3(-1, 1, 1),
     up: new Vector3(0, 1, 0),
@@ -155,13 +153,27 @@ export class FppBlade {
     glow: MeshBasicMaterial;
   };
 
+  private updateColors(): void {
+    const { element, mist } = this.def;
+    const skin = bladeSkins.get(this.skinId ?? '');
+    const glow =
+      mist?.glow ??
+      (element?.kind === 'fire' ? element.glow : (skin?.glow ?? element?.glow));
+    this.fx.setColors(glow, skin?.core, element, mist);
+    const color = glow ?? tuning.render.player;
+    this.elementalGlow.color.set(color);
+    this.mainHand.setAccent(color);
+    this.offHand.setAccent(color);
+    for (const hand of this.extraHands) hand.setAccent(color);
+  }
+
   setFinish(skinId?: string): boolean {
     if ((skinId || undefined) === this.skinId) return false;
     this.skinId = skinId || undefined;
     for (const material of Object.values(this.finish ?? {})) material.dispose();
     this.finish = undefined;
     const skin = bladeSkins.get(skinId ?? '');
-    this.fx.setColors(skin?.glow, skin?.core, this.def.element);
+    this.updateColors();
     if (skin) {
       const surface = (color: string) =>
         new MeshStandardMaterial({
@@ -179,7 +191,10 @@ export class FppBlade {
     return true;
   }
 
-  constructor(def: BladeDefinition = plasmaBladeDefinition) {
+  constructor(
+    def: BladeDefinition = plasmaBladeDefinition,
+    private readonly extraHands: readonly HandRig[] = [],
+  ) {
     this.def = def;
     this.root.matrixAutoUpdate = false;
     for (const hand of [this.hands.main, this.hands.off]) {
@@ -224,8 +239,7 @@ export class FppBlade {
     fallback: boolean,
   ): void {
     this.def = def;
-    const skin = bladeSkins.get(this.skinId ?? '');
-    this.fx.setColors(skin?.glow, skin?.core, def.element);
+    this.updateColors();
     for (const hand of Object.values(this.hands)) {
       for (const child of hand.children.slice()) {
         this.disposeBuilt(child);
@@ -248,15 +262,13 @@ export class FppBlade {
   private build(scene: Object3D | null, fallback: boolean): Object3D {
     const def = this.def;
     const length = def.lengthScale;
-    if (def.element) this.elementalGlow.color.set(def.element.glow);
     if (!scene) {
       const group = new Group();
       group.userData.fallbackShape = true;
       const bar = (z: number) => {
         const blade = new Mesh(
           new BoxGeometry(0.03, 0.03, 1.1 * length),
-          this.finish?.glow ??
-            (def.element ? this.elementalGlow : getMaterial('player')),
+          this.elementalGlow,
         );
         blade.position.z = z;
         return blade;
@@ -558,6 +570,7 @@ export class FppBlade {
       item.model = hand.children[0] ?? null;
       item.visible = hand.visible && this.root.visible;
       item.slashing = this.slashing(view, name);
+      item.concealed = view.concealed;
     }
     this.root.matrixWorldNeedsUpdate = true;
     if (!fxActive) {
@@ -585,10 +598,6 @@ export class FppBlade {
       .applyMatrix4(this.hands.main.matrix);
     t.camInv.copy(cameraMatrix).invert();
     t.glowView.copy(t.glowWorld).applyMatrix4(t.camInv);
-    const skin = bladeSkins.get(this.skinId ?? '');
-    t.glowColor.set(
-      skin?.glow ?? this.def.element?.glow ?? tuning.render.player,
-    );
     const boost =
       view.state === 'heavy' || view.state === 'light' || view.execution
         ? 1.25
@@ -598,7 +607,7 @@ export class FppBlade {
           : view.state === 'charging' || view.state === 'blocking'
             ? 1.15
             : 1;
-    setBladeGlowState(t.glowWorld, t.glowView, t.glowColor, boost);
+    setBladeGlowState(t.glowWorld, t.glowView, this.elementalGlow.color, boost);
   }
 
   dispose(): void {

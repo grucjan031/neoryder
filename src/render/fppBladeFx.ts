@@ -69,6 +69,8 @@ export function bladeEdges(model: Object3D): BladeEdge[] {
 
 /** Uniformy klingi wspólne dla wszystkich quadów (i wariantu maski bloomu). */
 interface BladeUniforms {
+  mistTime: { value: number };
+  mistDensity: { value: number };
   bladePhase: { value: number };
   bladeCore: { value: number };
   bladeInner: { value: number };
@@ -163,8 +165,65 @@ function plasmaBladeMaterial(
   return material;
 }
 
-/** Języki ognia na obu bokach klingi. Całkowite częstotliwości zamykają cykl fazy bez skoku. */
-function flameMaterial(uniforms: BladeUniforms) {
+const flameFragment = /* glsl */ `
+  float along = vBladeUv.y;
+  float side = vBladeUv.x - 0.5;
+  float phase = bladePhase * 6.2831853;
+  float taper = smoothstep(0.0, 0.10, along) * (1.0 - smoothstep(0.75, 1.0, along));
+  float r = abs(side) * 2.0;
+  // W miarę oddalania od krawędzi strugi zawijają się w stronę szpica.
+  float lane = along - r * 0.235 + sign(side) * 0.067;
+  float drift = sin(27.0 * lane - phase + 3.0 * r);
+  float flow = 55.0 * lane - phase + drift * 1.6 + 0.8 * sin(38.0 * along + side * 11.0 - phase);
+  float curl = 0.5 + 0.5 * sin(flow + 0.45 * sin(11.0 * r - phase));
+  float fine = sin(157.0 * lane - phase * 3.0 + drift);
+  float reach = 0.30 + 0.13 * sin(23.0 * along - phase + side * 4.0);
+  float rim = (0.39 + curl * curl * reach + fine * 0.055) * taper;
+  float heat = 1.0 - smoothstep(rim - 0.11, rim + 0.02, r);
+  float inner = 1.0 - smoothstep(0.33 * taper, 0.54 * taper + 0.001, r);
+  float filament = smoothstep(0.63, 1.0, fine) * heat * curl;
+  vec3 fire = mix(bladeOuterColor * vec3(1.0,0.52,0.17), bladeCoreColor, inner * 0.15 + filament * 0.60);
+  diffuseColor *= vec4(fire, heat * taper * (0.62 + 0.28 * inner));
+`;
+
+const mistHead = /* glsl */ `
+uniform float mistTime;
+uniform float mistDensity;
+float mistHash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(0.1031,0.1030,0.0973));
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float mistNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f*f*(3.0-2.0*f);
+  return mix(mix(mistHash(i),mistHash(i+vec2(1,0)),f.x),
+             mix(mistHash(i+vec2(0,1)),mistHash(i+vec2(1,1)),f.x), f.y);
+}
+`;
+
+// Dwa pasma szumu odkształcają się wzajemnie, tworząc jasne wiry na brzegu mgły.
+const mistFragment = /* glsl */ `
+  float side = vBladeUv.x * 2.0 - 1.0;
+  float along = vBladeUv.y;
+  float t = mistTime;
+  vec2 p = vec2(side * 1.75, along * 5.2 - t);
+  vec2 warp = vec2(mistNoise(p + vec2(0.0, t * 0.45)), mistNoise(p + vec2(5.2, 1.3)));
+  p += (warp - 0.5) * 1.65;
+  float body = mistNoise(p + vec2(t * 0.25, 0.0));
+  float detail = mistNoise(p * 2.6 - t * 0.35);
+  float veil = body * 0.67 + detail * 0.33;
+  float thread = sin(veil * 23.0 + warp.x * 5.0 + along * 9.0 - t);
+  float wisp = 1.0 - smoothstep(0.0, 0.095, abs(veil - 0.51));
+  float edge = smoothstep(0.0, 0.12, along) * (1.0 - smoothstep(0.78,1.0,along));
+  float falloff = 1.0 - smoothstep(0.18, 0.86 + 0.13 * warp.x, abs(side));
+  float density = (0.065 + veil * veil * 0.78 + 0.34 * wisp + 0.21 * smoothstep(0.45, 1.0, thread)) * edge * falloff;
+  vec3 fogTint = mix(bladeOuterColor,bladeCoreColor,0.06 + 0.47 * wisp);
+  diffuseColor *= vec4(fogTint, density * mistDensity);
+`;
+
+function edgeMaterial(uniforms: BladeUniforms, kind: 'flame' | 'mist') {
   const material = new MeshBasicMaterial({
     transparent: true,
     depthWrite: false,
@@ -172,36 +231,21 @@ function flameMaterial(uniforms: BladeUniforms) {
     fog: false,
     toneMapped: false,
   });
-  material.name = 'fpp_flame_edge';
+  material.name = 'fpp_' + kind + '_edge';
+  material.customProgramCacheKey = () => material.name;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', bladeVertexHead)
       .replace('#include <uv_vertex>', '#include <uv_vertex>\nvBladeUv = uv;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', bladeFragmentHead)
+      .replace(
+        '#include <common>',
+        bladeFragmentHead + (kind === 'mist' ? mistHead : ''),
+      )
       .replace(
         '#include <map_fragment>',
-        /* glsl */ `
-        float along = vBladeUv.y;
-        float side = vBladeUv.x - 0.5;
-        float phase = bladePhase * 6.2831853;
-        float taper = smoothstep(0.0, 0.10, along) * (1.0 - smoothstep(0.75, 1.0, along));
-        float r = abs(side) * 2.0;
-        // W miarę oddalania od krawędzi strugi zawijają się w stronę szpica.
-        float lane = along - r * 0.235 + sign(side) * 0.067;
-        float drift = sin(27.0 * lane - phase + 3.0 * r);
-        float flow = 60.0 * lane - phase + drift * 1.6;
-        float curl = 0.5 + 0.5 * sin(flow + 0.45 * sin(11.0 * r - phase));
-        float fine = sin(157.0 * lane - phase * 3.0 + drift);
-        float reach = 0.30 + 0.13 * sin(23.0 * along - phase + side * 4.0);
-        float rim = (0.425 + curl * curl * reach + fine * 0.055) * taper;
-        float heat = 1.0 - smoothstep(rim - 0.11, rim + 0.02, r);
-        float inner = 1.0 - smoothstep(0.33 * taper, 0.54 * taper + 0.001, r);
-        float filament = smoothstep(0.63, 1.0, fine) * heat * curl;
-        vec3 fire = mix(bladeOuterColor * vec3(1.0,0.52,0.17), bladeCoreColor, inner * 0.35 + filament * 0.55);
-        diffuseColor *= vec4(fire, heat * taper * (0.62 + 0.28 * inner));
-      `,
+        kind === 'mist' ? mistFragment : flameFragment,
       );
   };
   return material;
@@ -215,7 +259,8 @@ function showQuad(mesh: Mesh, visible: boolean): void {
 
 export interface FppBladeFxOptions {
   /** Ustawienia gracza (testy); domyślnie loadSettings() co klatkę. */
-  settings?: Pick<Settings, 'flashes'>;
+  settings?: Pick<Settings, 'flashes'> &
+    Partial<Pick<Settings, 'reduceMotion'>>;
   tuning?: Pick<Tuning, 'vfx'>;
 }
 
@@ -251,6 +296,7 @@ export interface BladeFxItem {
   visible: boolean;
   /** Aktywna faza cięcia: dopisuje próbki smugi. */
   slashing: boolean;
+  concealed?: boolean;
 }
 
 /**
@@ -262,6 +308,8 @@ export class FppBladeFx {
   private readonly trailRoot = new Group();
   private readonly quadGeometry = new PlaneGeometry(1, 1);
   private readonly bladeUniforms: BladeUniforms = {
+    mistTime: { value: 0 },
+    mistDensity: { value: 0 },
     bladePhase: { value: 0 },
     bladeCore: { value: 0.07 },
     bladeInner: { value: 0.3 },
@@ -281,6 +329,8 @@ export class FppBladeFx {
     false,
   );
   private flame?: MeshBasicMaterial;
+  private mist?: MeshBasicMaterial;
+  private hasMist = false;
   private readonly flareMaterial = fppGlowMaterial(
     '#7ff4ff',
     0.9,
@@ -302,7 +352,7 @@ export class FppBladeFx {
   private readonly flares: Mesh[] = [];
   private readonly trails = new Map<'main' | 'off', Trail>();
   private time = 0;
-  private readonly settings: Pick<Settings, 'flashes'> | undefined;
+  private readonly settings: FppBladeFxOptions['settings'];
   private readonly tuning: Pick<Tuning, 'vfx'>;
   private readonly tmp = {
     a: new Vector3(),
@@ -389,11 +439,17 @@ export class FppBladeFx {
     glow?: string,
     core?: string,
     element?: BladeDefinition['element'],
+    mist?: BladeDefinition['mist'],
   ): void {
     this.element = element;
-    glow ??= element?.glow;
-    core ??= element?.core;
-    if (element) {
+    this.hasMist = !!mist;
+    glow = mist?.glow ?? glow ?? element?.glow;
+    core = mist?.core ?? core ?? element?.core;
+    if (mist) {
+      this.trailBase.set(mist.glow);
+      this.trailTip.set(mist.core);
+      this.bladeUniforms.bladeBandTint.value.set(mist.core);
+    } else if (element) {
       this.trailBase.set(element.glow);
       this.trailTip.set(element.core);
       this.sparks.material.color.set(element.glow);
@@ -518,14 +574,14 @@ export class FppBladeFx {
     const settings = this.settings ?? loadSettings();
     const flashes = settings.flashes;
     this.sparks.visible = false;
-    const particles =
-      this.element &&
-      !getLiteFx() &&
-      !('reduceMotion' in settings && settings.reduceMotion);
+    const moving = !getLiteFx() && !settings.reduceMotion;
+    const particles = this.element && moving;
+    if (this.hasMist && moving)
+      this.bladeUniforms.mistTime.value += dt * this.tuning.vfx.bladeBandSpeed;
     // Bez błysków: szerokość stała (bez migotania), pasma tylko powoli dryfują.
     const staticFire = this.element?.kind === 'fire' && !particles;
     const pulse =
-      flashes && !staticFire
+      flashes && !staticFire && !this.hasMist
         ? 1 +
           GLOW_PULSE *
             (Math.sin(this.time * 37) * 0.6 +
@@ -571,17 +627,24 @@ export class FppBladeFx {
         t.side.normalize();
         t.normal.crossVectors(t.side, t.axis);
         const fire = edge.base.userData.flameEdge === true;
-        const width = GLOW_WIDTH_M * (fire ? 2 : 1) * pulse;
+        const mist = this.hasMist;
+        if (mist)
+          this.bladeUniforms.mistDensity.value = item.concealed ? 0.95 : 0.62;
+        const width =
+          GLOW_WIDTH_M *
+          (mist ? (item.concealed ? 3.6 : 2.9) : (fire ? 2 : 1) * pulse);
         const quad = this.quad(this.glows, glow++, false);
-        quad.material = fire
-          ? (this.flame ??= flameMaterial(this.bladeUniforms))
-          : this.glowMaterial;
-        quad.children[0]!.visible = !fire;
+        quad.material = mist
+          ? (this.mist ??= edgeMaterial(this.bladeUniforms, 'mist'))
+          : fire
+            ? (this.flame ??= edgeMaterial(this.bladeUniforms, 'flame'))
+            : this.glowMaterial;
+        quad.children[0]!.visible = !fire && !mist;
         t.m.makeBasis(
           t.sx.copy(t.side).multiplyScalar(width),
           t.ax
             .copy(t.axis)
-            .multiplyScalar(fire ? length : length + width * 0.5),
+            .multiplyScalar(fire || mist ? length : length + width * 0.5),
           t.normal,
         );
         t.m.setPosition(t.mid);
@@ -688,6 +751,7 @@ export class FppBladeFx {
     this.glowMaterial.dispose();
     this.haloMaterial.dispose();
     this.flame?.dispose();
+    this.mist?.dispose();
     this.flareMaterial.dispose();
     this.coreMaterial.dispose();
     this.trailMaterial.dispose();

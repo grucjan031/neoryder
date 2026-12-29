@@ -3618,3 +3618,11 @@ Opcjonalne `BladeView.concealed` informuje o aktywnym ukryciu. `FppViewModel` ko
 ### Klinga Inferno
 
 Model `inferno.glb` zachowuje gniazda `blade` i `blade_tip`. Flaga glTF `extras.flameEdge` na `blade` wybiera płomienie wokół fizycznej klingi zamiast standardowego rdzenia plazmowego. Bez flagi pozostaje dotychczasowy efekt.
+
+### Mgła wokół klingi
+
+Opcjonalne `BladeDefinition.mist` definiuje kolory `glow` i `core` dla klingi, poświaty oraz smugi. `BladeFxItem.concealed` zwiększa gęstość dymu tylko w ukryciu. Efekt nie zmienia widoczności dla AI.
+
+### Akcenty rąk FPP
+
+`HandRig.setAccent(color)` ustawia lokalny kolor świateł dłoni i karwasza. `FppBlade` przekazuje kolor wyposażonego ostrza także dodatkowym dłoniom przekazanym przez `FppViewModel`. Aktywny Rezonans tymczasowo zmienia kolor rdzenia dłoni.

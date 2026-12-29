@@ -1,22 +1,11 @@
-import { MeshStandardMaterial } from 'three';
-import { bladeModel } from './bladeModel.mjs';
+import { bladeModel, alloy } from './bladeModel.mjs';
 
 const { blade, plate, ring, save } = bladeModel('inferno', 1);
 blade.userData.flameEdge = true;
-function alloy(color, emissive = 0) {
-  const material = new MeshStandardMaterial({
-    color,
-    emissive,
-    roughness: 0.46,
-    metalness: 0.24,
-  });
-  material.name = 'mat_weapon_ceramic';
-  return material;
-}
 const basalt = alloy(0x211c23);
-const iron = alloy(0x60545a);
+const iron = alloy(0x4c3633);
 const copper = alloy(0xf2994d, 0x552002);
-const lava = alloy(0xff6804, 0xff4502);
+const lava = alloy(0xff6804, 0xff3901);
 const hot = alloy(0xffefa4, 0xffbc47);
 
 // Ścięty grzbiet i odsłonięty żar pod pancerzem.
@@ -82,6 +71,45 @@ plate(
   ],
   22,
 );
+// Pęknięcia w nagrzanej krawędzi i klin przy szpicu.
+plate(
+  hot,
+  [
+    [732, -45],
+    [879, -13],
+    [975, 20],
+    [863, -12],
+  ],
+  16,
+);
+for (const [a, w] of [
+  [121, 32],
+  [245, 49],
+  [432, 24],
+  [534, 54],
+  [673, 36],
+]) {
+  plate(
+    basalt,
+    [
+      [a, -26],
+      [a + w, -43],
+      [a + 18, -30],
+      [a + 32, -26],
+    ],
+    20,
+  );
+  plate(
+    hot,
+    [
+      [a + w, -43],
+      [a + w + 40, -48],
+      [a + w + 9, -42],
+      [a + 16, -32],
+    ],
+    17,
+  );
+}
 // Rzędy płyt odsłaniają rozżarzone szczeliny pod kątem.
 for (let i = 0; i < 6; i++) {
   const a = 75 + i * 119;
@@ -94,6 +122,26 @@ for (let i = 0; i < 6; i++) {
       [a + 41, 48],
     ],
     24,
+  );
+  plate(
+    copper,
+    [
+      [a + 28, 16],
+      [a + 50, 11],
+      [a + 72, 18],
+      [a + 49, 22],
+    ],
+    26,
+  );
+  plate(
+    basalt,
+    [
+      [a + 42, 16],
+      [a + 50, 14],
+      [a + 58, 17],
+      [a + 49, 19],
+    ],
+    28,
   );
   plate(
     iron,
@@ -189,6 +237,8 @@ for (const side of [-1, 1]) {
   ring(side * 118, 26, 6, lava);
   ring(side * 128, 30, 13, copper);
 }
+ring(-104, 26, 3, copper);
+ring(-111, 26, 2, hot);
 ring(-136, 32, 5, basalt);
 ring(-140, 29, 4, hot);
 await save();

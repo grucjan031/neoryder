@@ -46,6 +46,7 @@
   "tags": [
     "#melee"
   ],
+  "mist": { "glow": "#bb86ff", "core": "#f6eaff" },
   "concealment": {
     "delayS": 5,
     "opacity": 0.35,

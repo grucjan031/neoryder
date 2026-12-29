@@ -200,6 +200,7 @@ export class HandRig {
     (typeof handNodes)[number],
     { node: Object3D; rest: Quaternion }
   >();
+  private readonly accent = getMaterial('player').clone();
   private readonly glowMaterial = getMaterial('power').clone();
   private readonly glowGeometry = new SphereGeometry(GLOW_RADIUS_M, 8, 6);
   private readonly glow = new Mesh(this.glowGeometry, this.glowMaterial);
@@ -269,9 +270,13 @@ export class HandRig {
     this.fallback = fallback;
     this.joints.clear();
     this.root.add(model);
+    const player = getMaterial('player');
     model.traverse((node) => {
       // Granice skinu liczone z pozy spoczynkowej; po zgięciu palców bywają zbyt małe.
-      if (node instanceof Mesh) node.frustumCulled = false;
+      if (node instanceof Mesh) {
+        node.frustumCulled = false;
+        if (node.material === player) node.material = this.accent;
+      }
     });
     for (const name of handNodes) {
       const node = model.getObjectByName(name)!;
@@ -412,9 +417,14 @@ export class HandRig {
       .premultiply(q.multiply(this.upper.parent));
   }
 
+  setAccent(color: string): void {
+    this.accent.color.set(color);
+    if (!this.glow.visible) this.setGlow(0);
+  }
+
   setGlow(amount: number, gain = 1): void {
     this.glowMaterial.color
-      .copy(getMaterial(amount > 0 ? 'power' : 'player').color)
+      .copy(amount > 0 ? getMaterial('power').color : this.accent.color)
       .multiplyScalar(1 + amount * gain);
     this.glow.visible = amount > 0;
   }
@@ -423,6 +433,7 @@ export class HandRig {
     this.disposed = true;
     this.releaseModel();
     this.glowGeometry.dispose();
+    this.accent.dispose();
     this.glowMaterial.dispose();
     this.root.removeFromParent();
   }
