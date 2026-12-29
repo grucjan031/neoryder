@@ -104,7 +104,18 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   clearPosters(k);
-  bodyBlocks(k.arena, {});
+  bodyBlocks(k.arena, {
+    run32_wall_dirty_shelf: true,
+    run32_wall_dirty_hoses: true,
+    run32_wall_dirty_fusebox: true,
+    run32_wall_ducts: true,
+    run32_wall_cabinet: true,
+    run32_wall_rinse: true,
+    run32_wall_glove: true,
+    run32_wall_pass: true,
+    run32_ext_louvre: true,
+    run32_ext_pipes: true,
+  });
   fitBodies(k.arena);
   return k.arena;
 }

@@ -300,7 +300,7 @@ function shell(k, m) {
     [-5.2, 5.2, 4.5, 7.5],
   ]) {
     k.solid(R(x0, x1, z0, z1), UP - 0.38, UP, CARPET, { walkable: true });
-    m.ceiling([x0, x1, z0, z1], 3.58, TIN);
+    m.ceiling([x0, x1, z0, z1], 3.59, TIN);
   }
   m.ceiling([-8, 8, -8.5, 7.5], 7.6, TIN);
   // Stropy pełnej grubości nad pokładem głównym i dach nadbudówki.
@@ -361,7 +361,7 @@ function shell(k, m) {
     const bays = Math.round(w / 1.33);
     for (let i = 1; i < bays; i++)
       g(o.c - w / 2 + (w * i) / bays, (lo + hi) / 2, 0.07, hi - lo, 0.14, GOLD);
-    g(o.c, lo + (hi - lo) * 0.72, w - 0.04, 0.05, 0.12, GOLD);
+    g(o.c, lo + (hi - lo) * 0.72, w - 0.08, 0.05, 0.12, GOLD);
   }
   // Elewacja nadbudówki: kremowe moduły z oknami na obu pokładach.
   const main = ['run28_ext_arch', 'run28_ext_port'],
@@ -559,10 +559,16 @@ function outside(k, m) {
       m.edge('z', x + s * 1.22, z - w / 2, z + w / 2, 1.04, SKY, 0.2);
     }
   }
-  m.edge('x', 15, -26, -1.25, 0, SKY);
-  m.edge('x', 15, 1.25, 12.75, 0, SKY);
-  m.edge('x', 15, 15.25, 26, 0, SKY);
-  for (const s of [-1, 1]) m.edge('z', s * 26, 15, 21, 0, SKY);
+  for (const [axis, at, a, b] of [
+    ['x', 15, -26, -1.25],
+    ['x', 15, 1.25, 12.75],
+    ['x', 15, 15.25, 26],
+    ['z', -26, 15, 21],
+    ['z', 26, 15, 21],
+  ]) {
+    m.rail('run28_rail', axis, at, a, b, 0, { collide: false });
+    m.edge(axis, at, a, b, 0, SKY);
+  }
   m.edge('x', 21.15, -26, 26, 9.4, SKY);
   m.edge('x', -21.15, 5, 19, 4.1, SKY);
   quay(k, m);
@@ -682,7 +688,10 @@ function outside(k, m) {
   ])
     deckLamp(k, x, z);
   m.put('run28_capstan', 29.6, -0.5, 0.4);
-  m.put('run28_derrick', 23.4, -5.2, 0);
+  // Pod bomem można przejść. Przy ziemi stoją tylko stopa z wyciągarką i maszt.
+  k.deco('run28_derrick', 23.4, 0, -5.2, 0);
+  box(k, 23.47, 0.51, -5.2, 1.14, 1.02, 0.96, 'metal', hidden);
+  box(k, 23.4, 5.4, -5.2, 0.48, 8.8, 0.48, 'metal', hidden);
   m.put('trm_crate_long', 24.6, 6.4, 0.3);
   m.put('city_crates', 22.2, 7.6, 0);
   m.put('kz_barrels', 26.4, -7.4, 0.8);
@@ -728,6 +737,7 @@ function deckLamp(k, x, z, power = 14) {
 
 function quay(k, m) {
   // Ściana magazynów za nabrzeżem z wejściem z zaułka.
+  k.solid(R(-36, 36, 21, 25), -3, 0, 'canal_stone_wall', still);
   const heights = [
     [-36, -20, 13],
     [-20, START_X - 1.3, 9.5],
@@ -764,22 +774,22 @@ function quay(k, m) {
     [21, 5],
   ])
     k.deco('city_ac_unit', x, y, 20.98, PI);
-  for (const x of [-10.6, 1.4, 13]) k.deco('city_pipe_run', x, 0, 20.98, PI);
+  for (const x of [-11.15, 1.4, 13]) k.deco('city_pipe_run', x, 0, 20.98, PI);
   m.print('run28_show', -10, 1.8, 20.96, 1.05, 1.4, PI);
   m.print('run28_show', -8.8, 1.75, 20.96, 1.05, 1.4, PI);
   k.decal('kurogane_poster', 9.4, 1.8, 20.96, 1.1, 1.5, PI, 'wall', 0.95);
-  m.put('mtr_kiosk_food', 19, 19.2, PI);
+  m.put('mtr_kiosk_food', 19, 19.55, PI);
+  m.print('run28_show', 21.03, 1.55, 19.55, 1.28, 1.7, Q);
   m.put('city_vending', -6.4, 20.4, PI);
   m.put('city_dumpster', 10.4, 20.2, PI);
-  k.deco('city_trash_bags', 12, 0, 20.2, 0.4);
+  m.put('city_trash_bags', 12, 20.2, 0.4);
   m.put('port_container_20_ochre', -22.75, 19.55, 0);
   m.put('trm_pallet_wrapped', -18.7, 19.9, 0.2);
   m.put('trm_pallet_wrapped', -18.4, 16.4, 1.2);
   m.put('trm_crate_long', 7.4, 17, 0.4);
   m.put('kz_barrels', -8.4, 16.6, 0.5);
   m.put('trm_crate_secure', 23.6, 16.4, 0.1);
-  for (const x of [-22, -9.6, 6, 20])
-    k.deco('port_bollard_rope', x, 0, 15.7, PI);
+  for (const x of [-22, -9.6, 6, 20]) k.deco('port_bollard', x, 0, 15.7, PI);
   // Stojaki z afiszem i regulaminem przy trapie.
   for (const [x, texture] of [
     [-2.9, 'run28_show'],
@@ -804,6 +814,7 @@ function quay(k, m) {
     [16.6, COLOR.amber],
   ]) {
     k.deco('city_street_lamp', x, 0, 20.2, PI);
+    box(k, x, 2, 20.62, 0.2, 4, 0.2, 'metal', hidden);
     k.light(x, 4.1, 19.4, c, 26, 14, { floorY: 0, visibleFrom: OUT.south });
   }
   k.deco('city_lantern_string', 0, 4.4, 16.7, 0);
@@ -968,11 +979,8 @@ function hall(k, m) {
     [2.1, 5.2],
   ])
     box(k, WHEEL.x, 0.53, WHEEL.z, w, 1.06, d, 'metal', hidden);
-  for (const [w, d] of [
-    [2.2, 1],
-    [1, 2.2],
-  ])
-    box(k, WHEEL.x, 1.2, WHEEL.z, w, 0.8, d, 'metal', hidden);
+  // Nad misą jest piasta wirnika (promień ok. 0,28 m), a nad nią wolne miejsce.
+  box(k, WHEEL.x, 1.53, WHEEL.z, 0.56, 1.1, 0.56, 'metal', hidden);
   k.deco('run28_chandelier', WHEEL.x, 4.6, WHEEL.z, 0);
   k.light(WHEEL.x, 4.3, WHEEL.z, WARM, 34, 12, { floorY: 0, priority: 9 });
   // Bieg na galerię wzdłuż zachodniej krawędzi.
@@ -1450,9 +1458,7 @@ function lower(k, m) {
   at('bw_targ_crate_stack', 3, 6.6, 0);
   at('run28_chip_tower', -1.2, -4.6, 0.5);
   at('kz_barrels', -5, 6.8, 0.3);
-  k.deco('dc_giant_ball', -3.4, LOW + 1.3, -6.6, 0.4);
-  box(k, -3.4, LOW + 1.3, -6.6, 2.1, 1.5, 2.1, 'metal', hidden);
-  box(k, -3.4, LOW + 0.3, -6.6, 1.5, 0.6, 1.5, 'metal', hidden);
+  at('run28_crate', -3.4, -6.9, 0.2);
   tube(k, m, 'low', -1, -3.6, 3.18, COLOR.warm, 10, 8);
   tube(k, m, 'low', -1, 4.2, 3.18, COLOR.warm, 9, 8);
   m.against('hold', 'n', 1.9, 'res_wine_barrel_rack', { gap: 0.03 });

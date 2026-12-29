@@ -95,7 +95,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena, { mall_shutter_grille: false });
-  fitBodies(k.arena);
+  fitBodies(k.arena, undefined, (model) => model === 'off_office_chair');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

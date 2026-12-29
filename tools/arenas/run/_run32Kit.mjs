@@ -342,6 +342,19 @@ export function solidParts(k, model, x, y, z, yaw, parts, scale) {
     });
   }
 }
+/** Lej stoi na czterech nogach. Pod wylotem zostaje rynna zasypowa. */
+export function hopper(k, x, z, yaw) {
+  const parts = [
+    [-0.8, 0.8, 1.55, 2.36, -0.8, 0.8],
+    [-0.55, 0.55, 1.1, 1.55, -0.55, 0.55],
+    [-0.34, 0.34, 0.62, 1.1, -0.34, 0.34],
+    [-0.2, 0.2, 0.28, 0.64, 0.1, 0.95],
+  ];
+  for (const a of [-0.7, 0.7])
+    for (const b of [-0.7, 0.7])
+      parts.push([a - 0.09, a + 0.09, 0, 1.55, b - 0.09, b + 0.09]);
+  solidParts(k, 'run32_hopper', x, 0, z, yaw, parts);
+}
 /** Bryła o ośmiokątnym rzucie (dwa skrzyżowane prostopadłościany na oś). */
 export function octagon(k, x, z, r, y0, y1) {
   for (let i = 0; i < 4; i++)
@@ -608,7 +621,22 @@ const CALM = [
   [/^run32_wall_/, 'run32_wall_plain'],
   [/^run32_mess_/, 'run32_mess_cork'],
 ];
-/** Moduł ściany, którego wystające części przebijałyby plakat albo ekran, ustępuje spokojnemu. */
+/** Za biegiem schodów zostaje sama ściana konstrukcyjna. */
+function behindStairs(d, steps) {
+  if (!d.model.startsWith('run32_wall_')) return false;
+  const { x, y, z } = d.position;
+  const { max } = BOUNDS[d.model];
+  const acrossX = Math.abs(Math.cos(d.yaw ?? 0)) > 0.5;
+  return steps.some(
+    ({ position: p, size: s }) =>
+      p.y > y &&
+      p.y < y + max[1] &&
+      Math.abs(x - p.x) < s.x / 2 + (acrossX ? max[0] : max[2]) &&
+      Math.abs(z - p.z) < s.z / 2 + (acrossX ? max[2] : max[0]),
+  );
+}
+
+/** Pod plakatami, ekranami i oprawami wentylatorów potrzeba płaskiego panelu. */
 export function clearPosters(k) {
   const flat = [
     ...k.decals.filter((d) => d.surface === 'wall').map((d) => [d, d.size.w]),
@@ -617,6 +645,20 @@ export function clearPosters(k) {
       .map((d) => [d, d.size.x ?? d.size.w]),
   ];
   k.arena.mapGeometry((blocks, decor) => {
+    const steps = blocks.filter(
+      (b) =>
+        b.walkable &&
+        Math.min(b.size.x, b.size.z) < 0.4 &&
+        Math.max(b.size.x, b.size.z) > 1.5,
+    );
+    for (const fan of decor.filter((d) => d.model === 'run32_fanframe')) {
+      const { min, max } = BOUNDS[fan.model];
+      const position = {
+        ...fan.position,
+        y: fan.position.y + (min[1] + max[1]) / 2,
+      };
+      flat.push([{ ...fan, position }, max[0] - min[0]]);
+    }
     for (const d of decor) {
       const calm = CALM.find(([name]) => name.test(d.model))?.[1];
       if (!calm) continue;
@@ -639,6 +681,6 @@ export function clearPosters(k) {
           d.model = calm;
       }
     }
-    return { blocks, decor };
+    return { blocks, decor: decor.filter((d) => !behindStairs(d, steps)) };
   });
 }

@@ -86,7 +86,6 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena, {
-    port_bollard_rope: [[-0.31, 0.31, 0, 0.6, -0.31, 0.31]],
     port_bollard: true,
     mall_shutter_grille: false,
     mall_storefront: true,

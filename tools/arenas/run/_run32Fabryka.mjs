@@ -34,6 +34,7 @@ import {
   conveyor,
   feeder,
   glaze,
+  hopper,
   lane,
   lamp,
   lit,
@@ -195,7 +196,8 @@ function shell(k, m) {
   });
   m.clad('canteen', mess);
   m.clad('laundry', [mess[0], lockers, hoses]);
-  m.clad('liner', [ducts, pass, screen]);
+  // Płaski moduł zostawia miejsce na przejście za piecem linii R.
+  m.clad('liner', ['run32_wall_plain', pass, screen]);
   m.clad('fans', [fusebox, vent, boards]);
   m.clad('drain', [pipes, boards, shelf, hoses], { salt: 1 });
   m.clad('vac', [fusebox, pipes, vent, boards], { salt: 1 });
@@ -351,8 +353,8 @@ function crystal(k, m) {
     k.fx('steam', x + 0.4, 2.5, 23.2, 0.35);
     lit(k, 'crystal', x, 1.5, 21.4, COLOR.amber, 16, 6.5, { priority: 2 + i });
   }
-  m.put('run32_hopper', -28.2, 17, Q);
-  m.put('run32_hopper', -28.2, 19.4, Q);
+  hopper(k, -28.2, 17, Q);
+  hopper(k, -28.2, 19.4, Q);
   solidParts(k, 'run32_rejects', -14.2, 0, 17.4, 0.3, [
     [-0.62, 0.62, 0, 1, -0.5, 0.5],
   ]);
@@ -411,7 +413,7 @@ function saw(k, m) {
   m.against('saw', 's', 11, 'run32_gascab');
   m.against('saw', 'n', 13, 'run32_reels');
   m.sign('saw', 'n', 5.2, 3.2, 'run32_sign_2', 1.5, 0.56, '#ffffff', 0.05);
-  m.art('saw', 'e', 17.9, 2, 'run32_dust', 1.05, 1.4);
+  m.art('saw', 'e', 21.95, 2, 'run32_dust', 1.05, 1.4);
   lamp(k, 'saw', 7.4, 20.9, 0, WARM, 26, 9);
   lamp(k, 'saw', 12.4, 20.6, Q, COOL, 24, 9);
   lamp(k, 'saw', 10, 16, 0, WARM, 20, 8);
@@ -422,24 +424,27 @@ function saw(k, m) {
 
 function wet(k, m) {
   for (const [i, z] of [21.3, 18.7].entries()) {
-    solidParts(k, 'run32_wetbench', 21.6, 0, z, i ? PI : 0, [
+    solidParts(k, 'run32_wetbench', 21.8, 0, z, i ? PI : 0, [
       [-2.6, 2.6, 0, 1.02, -0.62, 0.62],
-      [-2.78, -2.66, 1, 2.96, -0.66, 0.66],
-      [2.66, 2.78, 1, 2.96, -0.66, 0.66],
+      ...[-2.72, 2.72].flatMap((x) => [
+        [x - 0.05, x + 0.05, 0, 2.9, -0.67, -0.57],
+        [x - 0.05, x + 0.05, 0, 2.9, 0.57, 0.67],
+        [x - 0.05, x + 0.05, 2.83, 2.93, -0.65, 0.65],
+      ]),
     ]);
     k.setPieces.push({
       kind: 'shuttle',
       model: 'run32_dipper',
-      position: vec(19.5, 2.96, z),
-      to: vec(23.7, 2.96, z),
+      position: vec(19.7, 2.96, z),
+      to: vec(23.9, 2.96, z),
       periodS: 19 + i * 4,
       stops: 4,
       holdShare: 0.45,
       phase: i * 0.4,
       drive: 'pojemniki',
     });
-    k.fx('steam', 20.6, 1, z, 0.6);
-    k.fx('steam', 22.8, 1, z, 0.5);
+    k.fx('steam', 20.8, 1, z, 0.6);
+    k.fx('steam', 23, 1, z, 0.5);
   }
   k.deco('run32_drums', 28.6, 0, 20.6, 0.2);
   body(k, 27.95, 29.3, 0, 1.1, 19.9, 21.3);
@@ -929,7 +934,7 @@ function mount(k, m) {
   }
   m.against('mount', 'n', -11.6, 'run32_gascab');
   m.against('mount', 'n', 6.2, 'run32_lockers');
-  m.sign('mount', 'e', -12.4, 3.2, 'run32_sign_8', 1.5, 0.56, '#ffffff', 0.05);
+  m.sign('mount', 'e', -10.2, 3.2, 'run32_sign_8', 1.5, 0.56, '#ffffff', 0.05);
   m.sign('mountTop', 'n', -3, 1.6, 'run32_sign_7', 4, 1.5, '#ffffff', 0.04);
   m.art('mount', 'n', -5, 2.1, 'run32_robot', 1.35, 1.8);
   m.art('mount', 'w', -12.3, 2.2, 'run32_dust', 0.9, 1.2);
@@ -950,8 +955,8 @@ function pack(k, m) {
     up = 15.5,
     down = 21.06,
     turn = 26.51;
-  k.solid(R(8.1, 8.9, z - 0.75, z + 0.75), 0.2, 1.7, COAL, still);
-  k.solid(R(8.1, 8.9, z - 0.82, z + 0.82), 1.7, 1.86, HONEY, still);
+  k.solid(R(8.38, 8.9, z - 0.75, z + 0.75), 0.2, 1.7, COAL, still);
+  k.solid(R(8.38, 8.9, z - 0.82, z + 0.82), 1.7, 1.86, HONEY, still);
   k.deco('run32_packer', 10.34, 0, z, 0);
   body(k, 8.84, 11.7, 0, 3.2, z - 1.32, z + 1.32);
   belt(k, 'run32_belt_low', 'x', z, 10.72, 14.72, 0, 0.67, 0.6);
@@ -970,16 +975,20 @@ function pack(k, m) {
   body(k, up + 0.8, down - 0.8, 2.76, 3.1, z - 0.66, z + 0.66);
   for (const x of [up, down]) {
     k.deco('run32_cratelift', x, 0, z, Q);
-    for (const s of [-1, 1])
-      body(
-        k,
-        x - 0.84,
-        x + 0.84,
-        0,
-        5.2,
-        z + s * 0.78 - 0.06,
-        z + s * 0.78 + 0.06,
-      );
+    for (const dx of [-0.78, 0.78]) {
+      for (const dz of [-0.78, 0.78])
+        body(
+          k,
+          x + dx - 0.05,
+          x + dx + 0.05,
+          0,
+          4.7,
+          z + dz - 0.05,
+          z + dz + 0.05,
+        );
+      body(k, x + dx - 0.04, x + dx + 0.04, 0.6, 4.7, z - 0.06, z + 0.06);
+    }
+    body(k, x - 0.83, x + 0.83, 4.6, 4.7, z - 0.83, z + 0.83);
     body(k, x - 0.78, x + 0.78, 0, 0.6, z - 0.72, z + 0.72);
   }
   const route = [
