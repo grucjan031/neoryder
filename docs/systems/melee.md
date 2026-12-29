@@ -329,6 +329,8 @@ barwę żywiołu. Ograniczony ruch i tryb lite wyłączają cząsteczki przy kli
 
 ### Sprawdzenie w 30 s
 
+Inferno ma własną klingę z sześcioma płytami i rozżarzonymi szczelinami. Płomienie przesuwają się ku czubkowi i przyspieszają w trakcie cięcia. Redukcja ruchu i tryb `fx=lite` zatrzymują płomienie i wyłączają iskry. Model i miniaturę generują `node tools/inferno.mjs` i `node tools/ui/weaponThumbs.mjs infernoBlade`.
+
 Otwórz `?scene=melee-test&blade=infernoBlade&debug=1`. Traf manekina,
 przytrzymaj LPM i puść po naładowaniu. Sprawdź jeden wybuch, zanik ognia
 na celu i stan sąsiednich manekinów. Wpisz `blade voltBlade` i kliknij

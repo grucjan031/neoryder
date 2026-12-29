@@ -1,6 +1,6 @@
 {
   "id": "infernoBlade",
-  "model": "plasma_blade",
+  "model": "inferno",
   "combo": [
     {
       "damage": 25,

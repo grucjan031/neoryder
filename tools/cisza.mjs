@@ -1,32 +1,6 @@
-import { writeFile } from 'node:fs/promises';
-import {
-  Group,
-  Mesh,
-  MeshStandardMaterial,
-  Shape,
-  ExtrudeGeometry,
-  CylinderGeometry,
-} from 'three';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-
-// Eksporter Three używa FileReader także przy zapisie binarnym w Node.
-globalThis.FileReader = class {
-  async readAsArrayBuffer(blob) {
-    this.result = await blob.arrayBuffer();
-    this.onloadend();
-  }
-};
-const root = new Group();
-root.name = 'cisza';
-const blade = new Group();
-blade.name = 'blade';
-blade.position.z = -0.135;
-root.add(blade);
-const tip = new Group();
-tip.name = 'blade_tip';
-tip.position.z = -1.05;
-blade.add(tip);
+import { MeshStandardMaterial } from 'three';
+import { bladeModel } from './bladeModel.mjs';
+const { plate, ring, save } = bladeModel('cisza', 1.05);
 const mat = (name, color) =>
   Object.assign(new MeshStandardMaterial({ color }), { name });
 const steel = mat('mat_weapon_ceramic', 0x465269);
@@ -34,30 +8,6 @@ const dark = mat('mat_weapon_ceramic', 0x121623);
 const bright = mat('mat_weapon_ceramic', 0xb7cbe1);
 const neon = mat('mat_player_cyan', 0x36eeff);
 const gold = mat('mat_cassette_amber', 0xffb54a);
-const parts = new Map();
-function add(parent, m, g) {
-  const key = parent.name + m.uuid;
-  if (!parts.has(key)) parts.set(key, { parent, m, geometries: [] });
-  parts.get(key).geometries.push(g.index ? g.toNonIndexed() : g);
-}
-// Przekrój płazu w płaszczyźnie długości i szerokości klingi, w milimetrach.
-function plate(m, points, thickness) {
-  const shape = new Shape();
-  for (const [i, [z, y]] of points.entries())
-    shape[i ? 'lineTo' : 'moveTo'](z, y);
-  shape.closePath();
-  const geo = new ExtrudeGeometry(shape, {
-    depth: thickness,
-    bevelSegments: 1,
-    bevelSize: 0.6,
-    bevelThickness: 0.6,
-  });
-  geo
-    .translate(0, 0, -thickness / 2)
-    .rotateY(Math.PI / 2)
-    .scale(0.001, 0.001, 0.001);
-  add(blade, m, geo);
-}
 plate(
   dark,
   [
@@ -175,16 +125,6 @@ for (let i = 0; i < 10; i++) {
     21,
   );
 }
-function ring(z, r, len, m) {
-  add(
-    root,
-    m,
-    new CylinderGeometry(r, r, len, 12)
-      .rotateX(Math.PI / 2)
-      .translate(0, 0, z)
-      .scale(0.001, 0.001, 0.001),
-  );
-}
 ring(0, 19, 252, dark);
 for (let i = -4; i <= 4; i++) ring(i * 19, 21, 15, steel);
 for (const s of [-1, 1]) {
@@ -192,19 +132,4 @@ for (const s of [-1, 1]) {
   ring(s * 119, 26, 22, dark);
   ring(s * 133, 24, 7, bright);
 }
-for (const { parent, m, geometries } of parts.values()) {
-  const mesh = new Mesh(mergeGeometries(geometries), m);
-  mesh.name =
-    parent === blade
-      ? 'edge_' + parent.children.length
-      : 'hilt_' + parent.children.length;
-  parent.add(mesh);
-}
-const data = await new GLTFExporter().parseAsync(root, {
-  binary: true,
-  trs: true,
-});
-await writeFile(
-  new URL('../public/assets/models/cisza.glb', import.meta.url),
-  new Uint8Array(data),
-);
+await save();

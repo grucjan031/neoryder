@@ -3614,3 +3614,7 @@ Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `clu
 ### Ukrycie w widoku FPP
 
 Opcjonalne `BladeView.concealed` informuje o aktywnym ukryciu. `FppViewModel` korzysta z `concealment.opacity` definicji ostrza wyłącznie w przebiegu koloru rąk i trzymanej broni.
+
+### Klinga Inferno
+
+Model `inferno.glb` zachowuje gniazda `blade` i `blade_tip`. Flaga glTF `extras.flameEdge` na `blade` wybiera płomienie wokół fizycznej klingi zamiast standardowego rdzenia plazmowego. Bez flagi pozostaje dotychczasowy efekt.

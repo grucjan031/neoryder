@@ -163,6 +163,50 @@ function plasmaBladeMaterial(
   return material;
 }
 
+/** Języki ognia na obu bokach klingi. Całkowite częstotliwości zamykają cykl fazy bez skoku. */
+function flameMaterial(uniforms: BladeUniforms) {
+  const material = new MeshBasicMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    fog: false,
+    toneMapped: false,
+  });
+  material.name = 'fpp_flame_edge';
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', bladeVertexHead)
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvBladeUv = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', bladeFragmentHead)
+      .replace(
+        '#include <map_fragment>',
+        /* glsl */ `
+        float along = vBladeUv.y;
+        float side = vBladeUv.x - 0.5;
+        float phase = bladePhase * 6.2831853;
+        float taper = smoothstep(0.0, 0.10, along) * (1.0 - smoothstep(0.75, 1.0, along));
+        float r = abs(side) * 2.0;
+        // W miarę oddalania od krawędzi strugi zawijają się w stronę szpica.
+        float lane = along - r * 0.235 + sign(side) * 0.067;
+        float drift = sin(27.0 * lane - phase + 3.0 * r);
+        float flow = 60.0 * lane - phase + drift * 1.6;
+        float curl = 0.5 + 0.5 * sin(flow + 0.45 * sin(11.0 * r - phase));
+        float fine = sin(157.0 * lane - phase * 3.0 + drift);
+        float reach = 0.30 + 0.13 * sin(23.0 * along - phase + side * 4.0);
+        float rim = (0.425 + curl * curl * reach + fine * 0.055) * taper;
+        float heat = 1.0 - smoothstep(rim - 0.11, rim + 0.02, r);
+        float inner = 1.0 - smoothstep(0.33 * taper, 0.54 * taper + 0.001, r);
+        float filament = smoothstep(0.63, 1.0, fine) * heat * curl;
+        vec3 fire = mix(bladeOuterColor * vec3(1.0,0.52,0.17), bladeCoreColor, inner * 0.35 + filament * 0.55);
+        diffuseColor *= vec4(fire, heat * taper * (0.62 + 0.28 * inner));
+      `,
+      );
+  };
+  return material;
+}
+
 /** Quad klingi razem z dzieckiem-otoczką (widoczność obu flag, także dla testów i zrzutów). */
 function showQuad(mesh: Mesh, visible: boolean): void {
   mesh.visible = visible;
@@ -236,6 +280,7 @@ export class FppBladeFx {
     this.bladeUniforms,
     false,
   );
+  private flame?: MeshBasicMaterial;
   private readonly flareMaterial = fppGlowMaterial(
     '#7ff4ff',
     0.9,
@@ -478,15 +523,17 @@ export class FppBladeFx {
       !getLiteFx() &&
       !('reduceMotion' in settings && settings.reduceMotion);
     // Bez błysków: szerokość stała (bez migotania), pasma tylko powoli dryfują.
-    const pulse = flashes
-      ? 1 +
-        GLOW_PULSE *
-          (Math.sin(this.time * 37) * 0.6 +
-            Math.sin(this.time * 91 + 1.3) * 0.4)
-      : 1;
+    const staticFire = this.element?.kind === 'fire' && !particles;
+    const pulse =
+      flashes && !staticFire
+        ? 1 +
+          GLOW_PULSE *
+            (Math.sin(this.time * 37) * 0.6 +
+              Math.sin(this.time * 91 + 1.3) * 0.4)
+        : 1;
     this.updateBlade(
-      dt,
-      flashes,
+      staticFire ? 0 : dt,
+      flashes && !staticFire,
       items.some((item) => item.visible && item.slashing),
     );
     for (const item of items) {
@@ -523,11 +570,18 @@ export class FppBladeFx {
         if (t.side.lengthSq() < 1e-8) t.side.set(1, 0, 0);
         t.side.normalize();
         t.normal.crossVectors(t.side, t.axis);
-        const width = GLOW_WIDTH_M * pulse;
+        const fire = edge.base.userData.flameEdge === true;
+        const width = GLOW_WIDTH_M * (fire ? 2 : 1) * pulse;
         const quad = this.quad(this.glows, glow++, false);
+        quad.material = fire
+          ? (this.flame ??= flameMaterial(this.bladeUniforms))
+          : this.glowMaterial;
+        quad.children[0]!.visible = !fire;
         t.m.makeBasis(
           t.sx.copy(t.side).multiplyScalar(width),
-          t.ax.copy(t.axis).multiplyScalar(length + width * 0.5),
+          t.ax
+            .copy(t.axis)
+            .multiplyScalar(fire ? length : length + width * 0.5),
           t.normal,
         );
         t.m.setPosition(t.mid);
@@ -633,6 +687,7 @@ export class FppBladeFx {
     this.quadGeometry.dispose();
     this.glowMaterial.dispose();
     this.haloMaterial.dispose();
+    this.flame?.dispose();
     this.flareMaterial.dispose();
     this.coreMaterial.dispose();
     this.trailMaterial.dispose();
