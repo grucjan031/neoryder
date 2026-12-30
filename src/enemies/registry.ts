@@ -33,7 +33,10 @@ function definitionFor(
   id: string,
   deps: EnemyDependencies,
 ): EnemyDefinition | undefined {
-  const base = mountedDefinition(enemyDefinitions.get(id), deps.mounted);
+  const base = mountedDefinition(
+    deps.definitions?.get(id) ?? enemyDefinitions.get(id),
+    deps.mounted,
+  );
   const profile = deps.difficulty;
   if (!base || !profile) return base;
   const definition = structuredClone(base);

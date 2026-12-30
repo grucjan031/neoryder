@@ -3637,6 +3637,15 @@ repairMetaState(raw: unknown): MetaState | null; // src/progression/metaRepair.t
 
 Zdarzenie `enemy_ordnance { id, owner }`: ładunek (granat, rakieta, mina) należy do wroga `owner`. `combat/damage/damageLog`: `new DamageLog(bus, { playerId, yaw, health, locate? })`, `step(dt)`, `reset()`, `dispose()`; `buildDeathReport(log, cause?)`, `latestDeathReport(cause?)`. `locate(id)` podaje pozycję wroga: z niej liczy się kierunek ataku, który sam go nie ma (lasery, fale, ciosy bossów).
 
+## Rewanże
+
+- `rematchBoss(base: EnemyDefinition, tier: RematchTier): EnemyDefinition` (`src/world/rematch.ts`): klon z łatkami stopnia, walidowany `enemySchema`.
+- `RoomSceneOptions.enemyDefinitions?` i `EnemyDependencies.definitions?: ReadonlyMap<string, EnemyDefinition>`: nadpisane definicje wrogów dla jednej sceny.
+- `RoomScene.maxHealth: number`.
+- `MetaState.rematch?: Record<'1'|'2'|'3', { bestS: number | null; bosses: number }>`.
+- `MetaManager.recordRematch(tier, s, bosses)` zwraca `{ s, bosses, completed, previousS, bestS, reward }`.
+- Scena `rematch`: `?scene=rematch&tier=1|2|3`, w debug także `&from=boss4` (trening bez zapisu) i `&loadout=`. `query('rematch')`, komenda debug `rematch pick`.
+
 ## Duch „Na czas”
 
 `SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.

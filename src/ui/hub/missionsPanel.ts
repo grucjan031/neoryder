@@ -3,6 +3,14 @@ import { format } from '../../core/i18n';
 import { z } from 'zod';
 import { weeklyChallenge, currentWeek, weeklyRules } from '../../world/weekly';
 import { raceTime } from '../../world/speedrun';
+import rematchText from '../../data/ui/rematch.pl.json';
+import {
+  highestRematchTier,
+  rematchRules,
+  rematchUnlocked,
+  REMATCH_TIERS,
+  type RematchTier,
+} from '../../world/rematch';
 import speedrunText from '../../data/ui/speedrun.pl.json';
 import { medalBadge } from '../speedrunSummary';
 import { loadoutDefinitions } from '../../progression/loadout';
@@ -228,9 +236,12 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   briefing.hidden = true;
 
   const cards = new Map<string, CardParts>();
+  let rematchPicked = false;
+  let rematchTier: RematchTier = '1';
   const markSelected = (key: string): void => {
     for (const [id, parts] of cards)
       parts.button.setAttribute('aria-pressed', String(id === key));
+    showRematch(key === 'rematch');
   };
 
   /** Karta: ikona typu, tytuł, stan, plakietki (typ, zagrożenie) i nagroda. */
@@ -441,6 +452,26 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         if (!disposed) refresh();
       },
     );
+  const rematch = card(
+    'rematch',
+    rematchText.title,
+    'assault',
+    text.types.mode,
+    () => {
+      disposeDialogue();
+      briefing.hidden = true;
+      selectedMission = undefined;
+      selectedMode = undefined;
+      rematchTier = String(
+        highestRematchTier(manager.state.rematch),
+      ) as RematchTier;
+      refresh();
+      start.focus();
+    },
+  );
+  rematch.button.dataset.mode = 'rematch';
+  rematch.threat.hidden = true;
+  modeGrid.append(rematch.button);
   const runGrid = group(text.groups.run);
   const selectDefault = (): void => {
     disposeDialogue();
@@ -592,6 +623,105 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     return { level, button, note };
   });
 
+  const rematchSection = el('section', 'missions-panel__rematch');
+  const rematchList = el('div', 'missions-panel__levels');
+  rematchList.setAttribute('role', 'group');
+  rematchList.setAttribute('aria-label', rematchText.tierHeading);
+  const rematchCaption = el('p', 'missions-panel__caption');
+  const rematchDetails = el('ul', 'missions-panel__details');
+  rematchDetails.setAttribute('aria-live', 'polite');
+  rematchSection.append(
+    el('h3', 'missions-panel__heading ui-heading', rematchText.tierHeading),
+    rematchList,
+    rematchCaption,
+    rematchDetails,
+  );
+  rematchSection.hidden = true;
+  const rematchTiers = REMATCH_TIERS.map((id) => {
+    const button = el('button', 'missions-panel__level ui-interactive');
+    button.type = 'button';
+    button.dataset.tier = id;
+    button.append(
+      el('strong', 'ui-num', id),
+      el('span', 'ui-sr', fill(rematchText.tier, { n: id })),
+    );
+    button.addEventListener('click', () => {
+      if (Number(id) > highestRematchTier(manager.state.rematch)) {
+        playUiSound('error');
+        return;
+      }
+      rematchTier = id;
+      refresh();
+    });
+    bindUiFeedback(button, false);
+    rematchList.append(button);
+    return { id, button };
+  });
+  function showRematch(on: boolean): void {
+    if (on === rematchPicked) return;
+    rematchPicked = on;
+    rematchSection.hidden = !on;
+    for (const node of [heading, list, caption, details, squadPicker.root])
+      node.hidden = on;
+    if (!on) {
+      setStartLabel(text.start);
+      squadPicker.refresh();
+    }
+  }
+
+  /** Kafelek i opis rewanży: blokada, wybrany stopień, rekord i nagroda. */
+  function refreshRematch(): void {
+    const state = manager.state;
+    const unlocked = rematchUnlocked(state.achievements.unlocked);
+    const highest = highestRematchTier(state.rematch);
+    const record = state.rematch?.[rematchTier];
+    const time =
+      record?.bestS === undefined || record.bestS === null
+        ? rematchText.noTime
+        : `${rematchText.bestTime} ${raceTime(record.bestS)}`;
+    rematch.button.setAttribute('aria-disabled', String(!unlocked));
+    rematch.button.dataset.state = unlocked ? 'available' : 'locked';
+    rematch.state.textContent = unlocked
+      ? `${fill(rematchText.tier, { n: rematchTier })} · ${time}`
+      : rematchText.locked;
+    for (const { id, button } of rematchTiers) {
+      const locked = Number(id) > highest;
+      button.setAttribute('aria-disabled', String(locked));
+      button.setAttribute('aria-pressed', String(id === rematchTier));
+      button.dataset.state = locked
+        ? 'locked'
+        : id === rematchTier
+          ? 'selected'
+          : 'available';
+      button.title = locked
+        ? fill(rematchText.tierLocked, { n: Number(id) - 1 })
+        : fill(rematchText.tier, { n: id });
+    }
+    if (!rematchPicked) return;
+    districtLabel.hidden = true;
+    squadPicker.root.hidden = true;
+    firstClear.hidden = true;
+    showArt('rematch');
+    sectorName.textContent = rematchText.title;
+    sectorDescription.textContent = rematchText.description;
+    setStartLabel(rematchText.start);
+    rematchCaption.textContent = rematchText.tiers[rematchTier];
+    rematchDetails.replaceChildren(
+      ...[
+        time,
+        ...(record?.bosses
+          ? [fill(rematchText.bestBosses, { n: record.bosses })]
+          : []),
+        record?.bestS !== undefined && record.bestS !== null
+          ? rematchText.rewardClaimed
+          : fill(rematchText.reward, {
+              n: rematchRules.tiers[rematchTier].reward,
+            }),
+        ...(highest < 3 ? [fill(rematchText.tierLocked, { n: highest })] : []),
+      ].map((line) => el('li', undefined, line)),
+    );
+  }
+
   const seedLabel = el('label', 'missions-panel__seed', text.seed.label);
   const seedInput = el('input', 'missions-panel__seed-input');
   seedInput.type = 'text';
@@ -603,6 +733,15 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     label: text.start,
     variant: 'primary',
     onClick: () => {
+      if (rematchPicked) {
+        const params = new URLSearchParams({
+          scene: 'rematch',
+          tier: rematchTier,
+        });
+        if (seedInput.value.trim()) params.set('seed', seedInput.value.trim());
+        ctx.navigate(`?${params}`);
+        return;
+      }
       const params = new URLSearchParams({
         scene: selectedMission?.level ? 'mission' : 'run',
         loadout: 'meta',
@@ -636,6 +775,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     list,
     caption,
     details,
+    rematchSection,
     squadPicker.root,
     status,
     seedLabel,
@@ -771,6 +911,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         el('li', undefined, line),
       ),
     );
+    refreshRematch();
   }
 
   refresh();

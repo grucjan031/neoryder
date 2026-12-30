@@ -27,6 +27,7 @@ import { SettingsScreen } from './ui/settingsScreen';
 import type { RunState } from './core/runTypes';
 import { missionCatalog } from './world/missionCatalog';
 import { speedrun } from './world/speedrun';
+import rematchData from './data/modes/rematch.json';
 import { runIdleClock } from './ui/idleClockHost';
 import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
@@ -216,6 +217,14 @@ async function main(): Promise<void> {
   if ((requested === 'freeplay' || requested === 'weekly') && !debug) {
     const saved = await createIndexedDbSaveStore().loadMeta();
     if (!freeplayUnlocked(saved?.meta.campaign.completed ?? [])) {
+      params.set('scene', 'hub');
+      location.replace(`?${params}`);
+      return;
+    }
+  }
+  if (requested === 'rematch' && !debug) {
+    const saved = await createIndexedDbSaveStore().loadMeta();
+    if (!saved?.meta.achievements.unlocked.includes(rematchData.unlock)) {
       params.set('scene', 'hub');
       location.replace(`?${params}`);
       return;
@@ -579,7 +588,7 @@ async function main(): Promise<void> {
   if (!playback) app.append(hint);
   const ownsInterface = (): boolean =>
     document.querySelector(
-      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open], [data-hideout-report][open], dialog.klaser[open], dialog.chronicle[open]',
+      '.run-screen:not([hidden]):not([data-loading]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-rematch-summary][open], [data-mission-debrief][open], [data-hideout-report][open], dialog.klaser[open], dialog.chronicle[open]',
     ) !== null;
   /** Próba spella ze sklepu Seweryna: wraca się pod jego warsztat. */
   const spellTrial = scene.id === 'spell-test' && params.get('trial') === '1';
@@ -590,6 +599,7 @@ async function main(): Promise<void> {
     scene.id === 'endless' ||
     scene.id === 'freeplay' ||
     scene.id === 'weekly' ||
+    scene.id === 'rematch' ||
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');

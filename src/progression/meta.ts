@@ -37,6 +37,11 @@ import {
 } from '../core/metaTypes';
 import type { RunAchievementProgress, RunSummary } from '../core/runTypes';
 import { medalAt, speedrun } from '../world/speedrun';
+import {
+  emptyRematchRecords,
+  rematchRules,
+  type RematchTier,
+} from '../world/rematch';
 import { validWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
 import {
   ACHIEVEMENT_IDS,
@@ -362,6 +367,23 @@ export class MetaManager {
       reward,
       rank: rank || null,
     };
+  }
+
+  /** Wynik próby rewanży: czas liczy się tylko po sześciu bossach, nagroda tylko za pierwsze ukończenie. */
+  recordRematch(tier: RematchTier, s: number, bosses: number) {
+    if (!Number.isFinite(s) || s < 0 || !Number.isInteger(bosses) || bosses < 0)
+      throw new Error('Niepoprawny wynik próby.');
+    const records = this.current.rematch ?? emptyRematchRecords();
+    const record = records[tier];
+    const previousS = record.bestS;
+    const completed = bosses === rematchRules.bosses.length;
+    record.bosses = Math.max(record.bosses, Math.min(bosses, 6));
+    const reward =
+      completed && previousS === null ? rematchRules.tiers[tier].reward : 0;
+    if (completed) record.bestS = Math.min(previousS ?? s, s);
+    this.current.rematch = records;
+    this.current.data += reward;
+    return { s, bosses, completed, previousS, bestS: record.bestS, reward };
   }
 
   claimWeekly(week: string, wave: number) {

@@ -94,6 +94,14 @@ export const pendingRewardChoiceSchema = z
     'Powtórzone karty nagrody.',
   );
 
+/** Braki uzupełniają się osobno, żeby jeden zły licznik nie kasował rekordów i nie oddawał nagród drugi raz. */
+const rematchRecord = z
+  .object({
+    bestS: z.number().nonnegative().nullable().default(null),
+    bosses: z.int().min(0).max(6).default(0),
+  })
+  .default({ bestS: null, bosses: 0 });
+
 /** Strukturalna walidacja stanu meta do zapisu; zawartość (id odblokowań) sprawdza MetaManager i dane. */
 export const metaStateSchema: z.ZodType<MetaState> = z
   .object({
@@ -111,6 +119,9 @@ export const metaStateSchema: z.ZodType<MetaState> = z
         }),
       )
       .default({}),
+    rematch: z
+      .object({ '1': rematchRecord, '2': rematchRecord, '3': rematchRecord })
+      .optional(),
     weekly: z
       .object({
         lastClaimedWeek: z

@@ -29,6 +29,7 @@ export const scenes: Record<string, SceneLoader> = {
   'fire-test': () => import('./fireTest').then((m) => () => new m.FireTest()),
   'scientist-test': () =>
     import('./scientistTest').then((m) => () => m.createScientistTest()),
+  rematch: () => import('./rematch').then((m) => () => new m.RematchScene()),
   'ragdoll-test': () =>
     import('./ragdollTest').then((m) => () => new m.RagdollTest()),
   'map-audit': () =>

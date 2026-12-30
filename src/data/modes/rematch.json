@@ -1,0 +1,139 @@
+{
+  "unlock": "pierwsze-zwyciestwo",
+  "threatLevel": 3,
+  "healMissing": 0.35,
+  "implantChoices": 3,
+  "introS": 3,
+  "tiers": {
+    "1": {
+      "twist": false,
+      "earlyFinisher": false,
+      "healthMult": 1,
+      "cooldownMult": 1,
+      "reward": 60
+    },
+    "2": {
+      "twist": true,
+      "earlyFinisher": false,
+      "healthMult": 1.1,
+      "cooldownMult": 1,
+      "reward": 120
+    },
+    "3": {
+      "twist": true,
+      "earlyFinisher": true,
+      "healthMult": 1.2,
+      "cooldownMult": 0.85,
+      "reward": 200
+    }
+  },
+  "bosses": [
+    {
+      "enemy": "scrapMech",
+      "room": "boss2",
+      "twist": [
+        {
+          "op": "add",
+          "from": 2,
+          "to": [1],
+          "match": { "kind": "swarm" },
+          "times": 2
+        },
+        { "op": "add", "from": 2, "to": [2], "match": { "kind": "swarm" } },
+        { "op": "add", "from": 3, "to": [3], "match": { "kind": "swarm" } }
+      ],
+      "finisher": { "kind": "fan", "projectileCount": 4 }
+    },
+    {
+      "enemy": "paragon",
+      "room": "boss1",
+      "twist": [
+        {
+          "op": "add",
+          "from": 2,
+          "to": [1, 3],
+          "match": { "kind": "laser" },
+          "times": 2
+        },
+        {
+          "op": "add",
+          "from": 1,
+          "to": [2],
+          "match": { "kind": "laser" },
+          "times": 2
+        }
+      ],
+      "finisher": { "kind": "shield" }
+    },
+    {
+      "enemy": "goliat",
+      "room": "boss3",
+      "twist": [
+        { "op": "add", "from": 1, "to": [1], "match": { "kind": "charge" } },
+        { "op": "add", "from": 2, "to": [1], "match": { "kind": "leap" } },
+        {
+          "op": "add",
+          "from": 2,
+          "to": [2],
+          "match": { "kind": "charge" },
+          "times": 2
+        },
+        {
+          "op": "add",
+          "from": 3,
+          "to": [3],
+          "match": { "kind": "charge" },
+          "times": 2
+        },
+        {
+          "op": "set",
+          "match": { "kind": "charge" },
+          "values": { "minRangeM": 4 }
+        }
+      ],
+      "finisher": { "kind": "summon", "enemyId": "flamer" }
+    },
+    {
+      "enemy": "infernex",
+      "room": "boss4",
+      "twist": [
+        { "op": "add", "from": 2, "to": [1], "match": { "kind": "leap" } },
+        {
+          "op": "set",
+          "match": { "kind": "charge" },
+          "values": { "pool": { "radiusM": 1.8, "durationS": 11, "damage": 4 } }
+        },
+        {
+          "op": "set",
+          "match": { "kind": "leap" },
+          "values": { "pool": { "radiusM": 4.2, "durationS": 13, "damage": 4 } }
+        }
+      ],
+      "finisher": { "kind": "sweep", "arcDeg": 230 }
+    },
+    {
+      "enemy": "kane",
+      "room": "boss5",
+      "twist": [
+        { "op": "deflect", "chance": [0.9, 0.93, 0.96], "frontDeg": 200 },
+        { "op": "add", "from": 2, "to": [2], "match": { "kind": "blink" } },
+        { "op": "add", "from": 3, "to": [3], "match": { "kind": "blink" } }
+      ],
+      "finisher": { "kind": "rain" }
+    },
+    {
+      "enemy": "twin",
+      "room": "boss6",
+      "twist": [
+        { "op": "add", "from": 2, "to": [1], "match": { "kind": "split" } },
+        { "op": "add", "from": 2, "to": [1], "match": { "kind": "swap" } },
+        {
+          "op": "set",
+          "match": { "kind": "split" },
+          "values": { "echoS": 30, "mergeHeal": 0.6 }
+        }
+      ],
+      "finisher": { "kind": "dash", "count": 4 }
+    }
+  ]
+}

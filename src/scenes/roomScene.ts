@@ -306,6 +306,8 @@ export type RoomCombatState = Pick<
 export interface RoomSceneOptions {
   allyProgress?: MetaState['allies'];
   savedAllies?: readonly SquadMemberState[];
+  /** Definicje wrogów zastępujące dane z plików (rewanże). */
+  enemyDefinitions?: EnemyDependencies['definitions'];
   /** Host Chóru tworzy nieruchomy tłum z układu i steruje atakami zsynchronizowanych jednostek. */
   chorus?: Pick<EnemyDependencies, 'attackGate' | 'onAttackStart'>;
   node?: MapNode;
@@ -975,6 +977,7 @@ export class RoomScene implements Scene {
               ? null
               : { id: playerId, ...this.player.getState() },
         ...this.options.chorus,
+        definitions: this.options.enemyDefinitions,
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
           if (this.passiveEncounter) return null;
@@ -3823,6 +3826,11 @@ export class RoomScene implements Scene {
   /** Stan gracza bez kopii, tylko do odczytu w obrębie kroku lub klatki. */
   get playerView(): Readonly<PlayerState> {
     return this.player.view;
+  }
+
+  /** Pełne zdrowie z ekwipunkiem, talentami i implantami (leczenie między walkami u hosta). */
+  get maxHealth(): number {
+    return this.health.max;
   }
 
   playerSnapshot(): PlayerState {

@@ -112,6 +112,8 @@ export interface MetaState {
       history: { s: number; date: string }[];
     }
   >;
+  /** Rekordy rewanży na stopień; brak pola = tryb nierozegrany. */
+  rematch?: Record<'1' | '2' | '3', { bestS: number | null; bosses: number }>;
   weekly: { lastClaimedWeek: string | null };
   allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */

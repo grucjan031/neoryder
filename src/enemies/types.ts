@@ -301,6 +301,8 @@ export interface AllyView {
   stats?: Stats;
 }
 export interface EnemyDependencies {
+  /** Definicje zastępujące dane z plików (rewanże: boss z łatkami stopnia). */
+  definitions?: ReadonlyMap<string, import('./enemySchema').EnemyDefinition>;
   /** Żywi wrogowie wraz ze zdrowiem (wszyscy, także leczący). */
   allies?(): readonly AllyView[];
   attackGate?(id: EntityId, leadS: number): boolean;

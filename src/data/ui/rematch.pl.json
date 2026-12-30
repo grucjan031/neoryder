@@ -1,0 +1,61 @@
+{
+  "title": "Rewanże",
+  "description": "Sześć walk z bossami pod rząd, z licznikiem czasu. Między walkami odzyskujesz część zdrowia i wybierasz implant. Śmierć kończy próbę.",
+  "locked": "Najpierw ukończ run (naszywka „Pierwsze zwycięstwo”)",
+  "tierHeading": "Stopień",
+  "tier": "Stopień {n}",
+  "tierLocked": "Ukończ stopień {n}, żeby odblokować",
+  "tiers": {
+    "1": "Bossowie jak w runie na zagrożeniu 3.",
+    "2": "Każdy boss walczy inaczej niż w runie: ma nazwany zwrot.",
+    "3": "Zwrot, krótsze przerwy między atakami i finałowy atak już w przedostatniej fazie."
+  },
+  "bestTime": "Najlepszy czas",
+  "noTime": "Brak ukończonej próby",
+  "bestBosses": "Najdalej: {n}/6",
+  "reward": "Nagroda za pierwsze ukończenie: {n} NOX",
+  "rewardClaimed": "Nagroda odebrana",
+  "start": "Rozpocznij rewanże",
+  "counter": "Rewanż {n}/6",
+  "loading": "Wczytywanie areny",
+  "summaryWin": "Wszyscy bossowie pokonani",
+  "summaryDeath": "Próba przerwana",
+  "defeated": "Pokonani bossowie: {n}/6",
+  "firstRecord": "Pierwszy rekord",
+  "newRecord": "Nowy rekord · poprzedni {time}",
+  "record": "Rekord · {time}",
+  "gained": "Nagroda: +{n} NOX",
+  "practice": "Próba treningowa: wynik i nagroda nie są zapisywane.",
+  "saving": "Zapisywanie wyniku…",
+  "saveError": "Nie udało się zapisać wyniku.",
+  "saveRetry": "Ponów zapis",
+  "loadError": "Nie udało się wczytać walki.",
+  "retry": "Jeszcze raz",
+  "back": "Wróć",
+  "twists": {
+    "scrapMech": {
+      "name": "Otwarty hangar",
+      "description": "Rój dronów od pierwszej chwili: najpierw strąć to, co leci, potem bij mecha."
+    },
+    "paragon": {
+      "name": "Dwie wysokości",
+      "description": "Lasery na dwóch wysokościach w każdej fazie: niski przeskocz, pod wysokim się schyl."
+    },
+    "goliat": {
+      "name": "Taran",
+      "description": "Szarżuje raz za razem: ustaw się przed ścianą i zejdź z drogi w ostatniej chwili."
+    },
+    "infernex": {
+      "name": "Spalona ziemia",
+      "description": "Ogień po szarżach i skokach nie gaśnie szybko: pilnuj, gdzie zostaje czysta podłoga."
+    },
+    "kane": {
+      "name": "Żelazna garda",
+      "description": "Odbija niemal każdy strzał z przodu: paruj, obchodź go z boku i bij po jego serii."
+    },
+    "twin": {
+      "name": "Nierozłączni",
+      "description": "Rozszczepia się od początku: zniszcz połowę, zanim wróci i go uleczy."
+    }
+  }
+}

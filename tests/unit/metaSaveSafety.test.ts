@@ -327,6 +327,20 @@ describe('uszkodzone pole nie zeruje profilu', () => {
         () => {},
       ],
       [
+        'jeden stopień rewanży',
+        (m) =>
+          (m.rematch = {
+            '1': { bestS: 300, bosses: 6 },
+            '2': { bestS: 400, bosses: 7 },
+          } as never),
+        (g) =>
+          (g.rematch = {
+            '1': { bestS: 300, bosses: 6 },
+            '2': { bestS: 400, bosses: 0 },
+            '3': { bestS: null, bosses: 0 },
+          }),
+      ],
+      [
         'jeden licznik bestiariusza',
         (m) => (m.bestiary = { gunner: 4, hunter: null } as never),
         (g) => (g.bestiary = { gunner: 4 }),
