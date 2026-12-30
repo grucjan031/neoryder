@@ -8,6 +8,7 @@ import {
   pile,
   groundDecals,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const ID = 'm10-archiwum';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
@@ -23,6 +24,7 @@ const level = {
   name: 'Taras — stare archiwum Helixy',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'terraceRain',
   ambience: [
     { kind: 'rumble', position: { x: 14, y: 2, z: 1 }, radiusM: 22 },
     { kind: 'hum', position: { x: 126, y: 5, z: -2 }, radiusM: 25 },
@@ -1027,6 +1029,123 @@ for (const [id, x, y, after] of [
     ...(after ? { after } : {}),
   });
 
+{
+  const F = finisher(level);
+  // Sala archiwum: jasne ściany i strop, żeby półki odcinały się od tła.
+  F.repaint(
+    157,
+    203,
+    { metal: 'concrete_raw_cast', run31_graphite: 'run31_concrete' },
+    (b) => b.size.y > 2.5 || Math.min(b.size.x, b.size.z) > 6,
+  );
+  for (const l of level.lights)
+    if (l.position.x > 157 && l.position.x < 203) {
+      l.intensity = Math.round(l.intensity * 2.6);
+      l.range = Math.round(l.range * 1.2);
+    }
+  F.repaint(
+    150,
+    253,
+    { metal: 'run31_graphite' },
+    (b) => b.size.y > 2.5 && Math.max(b.size.x, b.size.z) > 2,
+  );
+  F.repaint(95, 253, { concrete: 'concrete_raw_cast' });
+  const LOBBY = [
+    'city_vending',
+    'met_bench_station',
+    'trm_control_cabinet',
+    'trm_parcel_shelf',
+  ];
+  const LAB = [
+    'lab_cryo_server_rack',
+    'run8_wall_console',
+    'trm_control_cabinet',
+    'fus_capacitor_bank',
+    'run25_wall_lab',
+  ];
+  const ARCHIVE = [
+    'lab_cryo_server_rack',
+    'trm_parcel_shelf',
+    'lab_cryo_server_rack',
+    'brk_lockers',
+    'trm_control_cabinet',
+  ];
+  const SHAFT = [
+    'met_switchgear',
+    'fus_wall_pipe_manifold',
+    'met_vent_unit',
+    'trm_tool_cart',
+  ];
+  for (const z of [-13, 13]) F.avoid(156.3, z, 2.4, 4);
+  F.hug(3, 27, LOBBY, { lane: 2.4 });
+  F.hug(29, 95, LOBBY, { space: 2.4 });
+  // Wieża i archiwum mają podłogę na 4 m; pod nią jest zamknięta pustka.
+  F.hug(97, 155, LAB, { y: 4 });
+  F.hug(157, 203, ARCHIVE, { y: 4 });
+  F.hug(205, 251, SHAFT);
+  const ROOMS = [
+    [
+      ['lab_cryo_server_rack', 0, 0, 0],
+      ['lab_cryo_server_rack', 1.3, 0, 0],
+      ['lab_cryo_server_rack', 2.6, 0, 0],
+    ],
+    [
+      ['trm_crate_secure', 0, 0, 0.2],
+      ['trm_tool_cart', 1.8, 0.4, 1],
+    ],
+    [
+      ['trm_control_cabinet', 0, 0, 0],
+      ['trm_control_cabinet', 1.3, 0, 0],
+    ],
+  ];
+  F.scatter(
+    30,
+    94,
+    -11,
+    11,
+    [
+      [['met_booth_table', 0, 0, 0.2]],
+      [['city_barrier', 0, 0, 0.1]],
+      [['met_market_crates', 0, 0, 0.3]],
+    ],
+    { step: 9, lane: 2 },
+  );
+  F.scatter(98, 154, -11, 11, ROOMS, { y: 4, step: 8, lane: 1.8 });
+  F.scatter(158, 202, -13, 13, ROOMS, { y: 4, step: 7.5, lane: 1.8 });
+  F.scatter(206, 250, -7, 7, ROOMS, { step: 8, lane: 1.8 });
+  for (const [x0, x1, y] of [
+    [29, 95, 0],
+    [97, 203, 4],
+    [205, 251, 0],
+  ])
+    F.brighten(x0, x1, [-7, 7], {
+      y,
+      step: 12,
+      near: 8,
+      color: '#ffe6c4',
+      indoor: '#ffebce',
+    });
+  F.brighten(157, 203, [-9, 0, 9], {
+    y: 4,
+    step: 9,
+    near: 5.5,
+    indoor: '#ffebce',
+    intensity: 42,
+    range: 16,
+  });
+  // Pod podniesioną posadzką da się wejść z obu ramp: to dolny magazyn, a nie pusta ciemność.
+  for (const x of [118, 132, 146, 162, 176, 190])
+    for (const z of [-6, 6])
+      F.lamp('fus_highbay_light_strip', x, 3.49, z, '#ffebce', 30, 13, {
+        scale: 0.6,
+        drop: 0.35,
+      });
+  F.hug(114, 155, ARCHIVE);
+  F.hug(157, 203, ARCHIVE);
+  F.scatter(114, 202, -11, 11, ROOMS, { step: 8, lane: 1.8 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 const write = (path, data) =>
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 groundDecals(level);
@@ -1131,7 +1250,7 @@ if (!LEVEL_ONLY) {
       {
         layer: 7,
         type: 'combat',
-        roomId: 'combatSubstation',
+        roomId: 'combatYard',
         objectives: level.objectiveOrder,
         final: true,
       },

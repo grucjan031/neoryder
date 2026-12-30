@@ -1,10 +1,11 @@
 {
   "id": "sparkCoil",
   "name": "Iskrownik",
-  "description": "Łukomiot i Błyskawica wykonują 1 dodatkowy przeskok.",
+  "description": "Łukomiot i Błyskawica rażą jeden dodatkowy cel.",
   "rarity": "rare",
-  "tags": ["#elektrycznosc"],
+  "tags": ["#power", "#gun"],
   "modifiers": [],
+  "upgradesTo": "firingLine",
   "triggers": [
     {
       "when": {
@@ -19,6 +20,5 @@
         }
       ]
     }
-  ],
-  "upgradesTo": "sparkCoilPlus"
+  ]
 }

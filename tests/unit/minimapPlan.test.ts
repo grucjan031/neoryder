@@ -98,7 +98,6 @@ describe('rzut pokoju na minimapę', () => {
     'run31',
     'run32',
     'run33',
-    'arenaRailYard',
     'boss1',
   ])(
     '%s: gracz startuje na podłodze rzutu, a rzut powstaje poniżej 60 ms',

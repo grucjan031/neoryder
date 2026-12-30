@@ -22,7 +22,7 @@
     "horizontalDeg": 0.2,
     "horizontalBias": 0.05,
     "firstShotScale": 1,
-    "recoverDegPerS": 16,
+    "recoverDegPerS": 19,
     "adsScale": 0.6
   },
   "spreadBloom": {
@@ -39,7 +39,7 @@
   "headshotMultiplier": 2.5,
   "moveSpreadScale": 1.5,
   "aimInScale": 0.95,
-  "recoilScale": 1,
+  "recoilScale": 0.82,
   "tags": ["#gun", "#laser"],
   "model": "rifle_famasf3",
   "previewPitch": 0.24,

@@ -104,6 +104,12 @@ function put(k, model, x, y, z, yaw = 0) {
   const w = max[0] - min[0], h = max[1] - min[1], d = max[2] - min[2];
   const odd = Math.abs(Math.sin(yaw)) > 0.5;
   k.deco(model, x, y, z, yaw);
+  if (model === 'bw_stn_seat_row') {
+    // Rzędy są zwrócone ku scenie (−Z).
+    box(k, x, 0.26, z, 1.94, 0.52, 0.48, 'metal', { ...hidden, bullets: false });
+    box(k, x, 0.85, z + 0.21, 1.94, 0.66, 0.14, 'metal', { ...hidden, bullets: false });
+    return;
+  }
   box(k, x + cx * Math.cos(yaw) + cz * Math.sin(yaw), y + (min[1] + max[1]) / 2,
     z - cx * Math.sin(yaw) + cz * Math.cos(yaw), odd ? d : w, h, odd ? w : d, 'metal', hidden);
 }
@@ -168,7 +174,7 @@ function boardedWindow(k, room, side, along, { y = 1.05, w = 1.5, h = 1.4, glow 
   // Wnęka okna: ciemna rama i chłodna szyba tuż przed licem.
   const [px, pz] = at(0.03);
   const pane = axis === 'x' ? [w, h, 0.02] : [0.02, h, w];
-  box(k, px, y + h / 2, pz, ...pane, 'neon_blue', still);
+  box(k, px, y + h / 2, pz, ...pane, 'pst_plaster_blue', still);
   const [fx, fz] = at(0.05);
   for (const [dy, hh] of [[-0.05, 0.1], [h + 0.05, 0.1]])
     box(k, fx, y + dy, fz, ...(axis === 'x' ? [w + 0.3, hh, 0.06] : [0.06, hh, w + 0.3]), 'wood', still);
@@ -290,16 +296,20 @@ function gate(k) {
   // Skrzynki pocztowe (sejf depozytowy jako rząd skrytek) i stos nieodebranych listów do Kane'a.
   against(k, room, 'w', 12.4, 'vlt_deposit');
   k.deco('blk_papers', -5.1, 0, 14.6, 0.4);
-  for (let i = 0; i < 6; i++) box(k, -5.25 + (i % 2) * 0.05, 0.03 + i * 0.045, 14.0 + (i % 3) * 0.04, 0.34, 0.04, 0.24, 'light_white', { walkable: false });
+  for (let i = 0; i < 6; i++) box(k, -5.25 + (i % 2) * 0.05, 0.02 + i * 0.04, 14.0 + (i % 3) * 0.04, 0.34, 0.04, 0.24, 'vlt_paper', { walkable: false });
   floorDecal(k, 'off_scattered_contracts', -4.2, 13.5, 1.4, 1.0, 0.3, 0.9);
   decal(k, 'ech_kane_note', -5.29, 1.35, 13.0, 0.7, 0.35, Q, 'wall', 1, true);
   // Zawalona klatka schodowa na górę, zabita deskami.
-  put(k, 'pst_rubble_heap', 4.2, 0, 12.2, 0.4);
+  k.deco('pst_rubble_heap', 4.64, 0, 11.38, 0, 0.64);
+  // Z obrzeża sterty na środek można wejść także w pościgu.
+  const rubble = { visible: false, walkable: true, bullets: false };
+  box(k, 4.64, 0.1, 11.38, 1.6, 0.2, 1.44, 'metal', rubble);
+  box(k, 4.61, 0.3, 11.34, 1.22, 0.2, 0.76, 'metal', rubble);
   against(k, room, 'e', 18.2, 'pst_cabinet');
   put(k, 'blk_stroller', -3.2, 0, 11.0, 0.5);
   put(k, 'blk_bicycle', -3.6, 0, 19.6, 0.05);
   put(k, 'city_trash_bags', 2.4, 0, 19.2, 0.2);
-  put(k, 'city_trash_bags', -5.3, 0, 19.3, 1.4);
+
   debris(k, 1.8, 11.2, 0.2);
   k.arena.qaIgnore('modelInPassage', 'pst_debris_pile', { x: 1.8, z: 11.2 }, 'Przejście bramy do foyer jest zabite deskami (atrapa, kind sealed); gruz przed nim to dekoracja ruiny, nie zastawia drogi.');
   put(k, 'ab_crate_broken', 3.2, 0, 16.6, 0.5);
@@ -334,7 +344,7 @@ function gate(k) {
   put(k, 'ab_shopping_cart', -1.6, 0, 12.6, 2.3);
   k.deco('ab_ceiling_lamp_broken', 0, H - 0.4, 17.2, 0.3);
   bulb(k, -2.4, 13.6, WARM, 2.6, 7, H, { pattern: 'fail', strength: 0.4 });
-  k.neon('open', 5.83, 2.5, 18.8, 1.2, 0.6, -Q, COLOR.amber, { pattern: 'fail', strength: 0.6 });
+
 }
 
 function corridor(k, room, x0, x1) {
@@ -350,8 +360,6 @@ function corridor(k, room, x0, x1) {
   put(k, 'pst_table_flipped', band(0.55), 0, 8.2, west ? -Q : Q);
   against(k, room, inner, 19.2, west ? 'blk_wall_shelf' : 'blk_noticeboard', { collide: false, y: 1.3 });
   wallDecal(k, room, outer, 11.6, 1.6, west ? 'pst_graffiti_b' : 'pst_graffiti_a', 2.0, 1.0);
-  // Rytm zabitych okien na ścianie zewnętrznej (szpary z zimnym światłem).
-  for (const z of [1.6, 9.0, 18.6]) boardedWindow(k, room, outer, z, { y: 1.4, w: 1.1, h: 1.0, glow: z === 9.0 });
   // Rytm gratów przy ścianie wewnętrznej: skrzynie, kable, świeczki (wolny pas 1 m przy zewnętrznej).
   // Skrzynia za strefą drzwi do sanktuarium (wolna szerokość przejścia).
   put(k, 'trm_crate_bio', band(0.62), 0, 1.75, Q);
@@ -386,7 +394,7 @@ function corridor(k, room, x0, x1) {
 function foyer(k) {
   const room = 'foyer';
   // Dawne foyer teatru zamienione na „recepcję” sekty: wieszak z szatami, księga gości, kasa biletowa.
-  put(k, 'met_ticket_booth', 3.7, 0, 7.4, -Q);
+  k.deco('met_ticket_booth', 3.7, 0, 7.4, -Q);
   wallDecal(k, room, 'e', 3.2, 2.9, 'ech_recruit', 0.9, 1.2, { lit: true });
   put(k, 'dc_coat_rack', -4.6, 0, 8.9, PI);
   put(k, 'dc_velvet_rope', -2.65, 0, 1.6, 0);
@@ -408,7 +416,7 @@ function foyer(k) {
   pendant(k, 2.6, 5.2, CANDLE, 8, 9);
   light(k, 0, 3.0, 0.6, VIOLET, 5, 7);
   for (const z of [4.9, 6.6]) wallDecal(k, room, 'w', z === 4.9 ? 8.9 : 0.9, 2.1, 'run27_tapestry_echo', 1.1, 1.96, { lit: true });
-  k.neon('karaoke', -5.79, 2.75, 7.2, 1.8, 0.9, Q, COLOR.violet, { pattern: 'fail', strength: 0.5 });
+
 }
 
 /* ───────────── sanktuarium ───────────── */
@@ -427,20 +435,22 @@ function sanctuary(k) {
   }
   // Portal sceny: pilastry, nadproże ze złotą listwą, kotary.
   for (const s of [-1, 1]) {
-    box(k, s * 7.6, STAGE.top + 2.9, STAGE.z1 - 0.25, 0.7, 5.8, 0.5, 'facade', still);
+    box(k, s * 7.6, STAGE.top + 2.9, STAGE.z1 - 0.25, 0.7, 5.8, 0.5, 'res_dark_walnut', still);
     box(k, s * 7.6, STAGE.top + 2.9, STAGE.z1 + 0.02, 0.08, 5.8, 0.04, 'trim', still);
     for (let i = 0; i < 4; i++) box(k, s * (6.95 - i * 0.28), STAGE.top + 2.6, STAGE.z1 - 0.5 - (i % 2) * 0.12, 0.3, 5.2, 0.12 + (i % 2) * 0.05, 'fabric', still);
   }
-  box(k, 0, STAGE.top + 5.6, STAGE.z1 - 0.25, 15.9, 1.0, 0.5, 'facade', still);
+  box(k, 0, STAGE.top + 5.6, STAGE.z1 - 0.25, 15.9, 1.0, 0.5, 'res_dark_walnut', still);
   box(k, 0, STAGE.top + 5.08, STAGE.z1 + 0.02, 15.9, 0.08, 0.04, 'trim', still);
   for (let i = 0; i < 13; i++) box(k, -6.0 + i, STAGE.top + 4.75, STAGE.z1 - 0.55, 0.92, 0.6, 0.1, 'fabric', still);
   // Tył sceny: wielki manifest, sztandary, mównica Starszego, kandelabry.
-  wallDecal(k, room, 'n', 0, 4.45, 'ech_manifesto', 2.85, 3.8, { lit: false, opacity: 0.95 });
+  wallDecal(k, room, 'n', -3.4, 4.15, 'ech_manifesto', 2.55, 3.4, { lit: false, opacity: 0.95 });
   against(k, room, 'n', 0, 'pst_throne', { y: STAGE.top });
   light(k, 0, STAGE.top + 2.3, -19.3, CANDLE, 3, 5, { floorY: STAGE.top });
-  for (const s of [-1, 1]) {
+  for (const s of [0, 1]) {
     box(k, s * 3.4, STAGE.top + 2.7, -19.8, 1.4, 4.6, 0.06, 'fabric', still);
     wallDecal(k, room, 'n', s * 3.4, STAGE.top + 3.1, 'ech_sigil', 1.2, 1.2, { back: 0.24 });
+  }
+  for (const s of [-1, 1]) {
     box(k, s * 5.6, STAGE.top + 0.02, -18.4, 0.6, 0.04, 0.6, 'wood', { walkable: true });
     candles(k, s * 5.6, -18.4, 0, { y: STAGE.top + 0.04, power: 3.2, range: 7 });
   }
@@ -478,8 +488,8 @@ function sanctuary(k) {
   for (const s of [-1, 1]) {
     for (const z of [-11, -5.5]) {
       const x = s * (9.35 - 0.55);
-      box(k, x, 4.0, z, 1.1, 0.2, 3.2, 'facade', still);
-      box(k, s * (9.35 - 1.08), 4.5, z, 0.06, 0.8, 3.2, 'facade', still);
+      box(k, x, 4.0, z, 1.1, 0.2, 3.2, 'res_dark_walnut', still);
+      box(k, s * (9.35 - 1.08), 4.5, z, 0.06, 0.8, 3.2, 'res_dark_walnut', still);
       box(k, s * (9.35 - 1.12), 4.5, z, 0.02, 0.06, 3.2, 'trim', still);
       box(k, s * (9.35 - 1.12), 4.86, z, 0.02, 0.06, 3.2, 'trim', still);
       box(k, s * (9.35 - 0.1), 5.4, z, 0.06, 2.6, 3.0, 'fabric', still);
@@ -516,9 +526,9 @@ function planning(k) {
     put(k, 'res_dining_chair', x, 0, -17.1, 0);
     put(k, 'res_dining_chair', x, 0, -14.1, PI);
   }
-  k.deco('blk_papers', -15.4, 1.06, -15.7, 0.3);
-  k.deco('blk_pizza', -13.4, 0.82, -15.4, 0.2);
-  k.deco('blk_pizza', -13.4, 0.95, -15.4, 0.5);
+  floorDecal(k, 'off_scattered_contracts', -15.9, -16.3, 0.72, 0.44, 0.1, 1, 0.814);
+  k.deco('blk_pizza', -12.65, 0.81, -15.05, 0.2);
+  k.deco('blk_pizza', -12.65, 0.94, -15.05, 0.5);
   k.deco('blk_mug', -16.2, 0.815, -15.2, 0);
   k.deco('blk_mug', -14.0, 0.815, -16.0, 1.2);
   k.deco('blk_table_lamp', -17.0, 0.815, -15.9, 0);
@@ -557,7 +567,7 @@ function surveillance(k) {
   k.deco('blk_headset', -12.9, 1.2, -5.0, 0.4);
   k.deco('blk_mug', -13.1, 1.2, -5.5, 0);
   put(k, 'brk_chair', -14.0, 0, -4.6, Q);
-  put(k, 'city_antenna', -11.0, 0, -8.6, 0.6);
+  put(k, 'pst_crt', -11.0, 0, -8.6, -Q);
   k.deco('blk_cables', -15.6, 0, -6.0, 0.2);
   k.deco('blk_cables', -12.4, 0, -1.4, 1.4);
   k.deco('blk_cables', -17.8, 0, -1.4, 0.3);
@@ -582,7 +592,7 @@ function kitchen(k) {
   wallDecal(k, room, 'n', -16.8, 1.4, 'ech_rota', 0.5, 0.67, { back: 0.77, lit: true });
   wallDecal(k, room, 'n', -11.25, 1.6, 'ech_rota', 0.9, 1.2, { lit: true });
   // Wieża brudnych talerzy i garnków przy zlewie.
-  for (let i = 0; i < 9; i++) box(k, -12.7 + (i % 2) * 0.02, 1.215 + i * 0.03, 0.55, 0.32, 0.025, 0.32, 'light_white', { walkable: false });
+  for (let i = 0; i < 9; i++) box(k, -12.7 + (i % 2) * 0.02, 0.938 + i * 0.025, 0.55, 0.32, 0.025, 0.32, 'blk_white', { walkable: false });
   k.deco('blk_pot', -13.5, 0.93, 0.52, 0.2);
   k.deco('blk_pot', -18.2, 0.93, 0.5, 0.2);
   k.deco('blk_pot', -18.9, 0.93, 0.52, 1.1);
@@ -596,7 +606,7 @@ function kitchen(k) {
   // Stos pudełek po pizzy pod ścianą i worki śmieci.
   for (let i = 0; i < 7; i++) k.deco('blk_pizza', -19.45, i * 0.129, 8.7 + (i % 2) * 0.03, i * 0.2);
   for (let i = 0; i < 4; i++) k.deco('blk_pizza', -18.9, i * 0.129, 9.35, i * 0.4);
-  put(k, 'city_trash_bags', -11.25, 0, 1.0, 0.6);
+
   put(k, 'blk_wastebasket', -11.0, 0, 2.4, 0);
   against(k, room, 'w', 3.4, 'blk_wall_shelf', { collide: false, y: 1.5 });
   against(k, room, 'w', 5.8, 'blk_wall_clock', { collide: false, y: 2.2 });
@@ -611,13 +621,13 @@ function kitchen(k) {
 function hiddenRoom(k) {
   const room = 'hidden';
   // Ukryta komora: ołtarzyk fanów Kane'a, skarbiec sekty (12 kredytów i pizza), zapasowy „Kamień”.
-  // Pusty tron „zarezerwowany dla Kane'a” z karteczką nad nim; świece i zdjęcia fanów.
+  // Pusty tron „zarezerwowany dla Kane'a” z karteczką nad nim; świece i znaki Kręgu.
   against(k, room, 'w', 15.0, 'pst_throne');
   wallDecal(k, room, 'w', 15.0, 2.45, 'ech_kane_note', 1.2, 0.6, { lit: true });
   light(k, -19.0, 2.0, 15.0, CANDLE, 4, 6.5, { priority: 1.5, flicker: { pattern: 'fire', strength: 0.4 } });
   put(k, 'ab_candle_shrine', -19.4, 0, 12.6, Q);
   put(k, 'ab_candle_shrine', -19.4, 0, 17.4, Q);
-  for (const [z, y] of [[13.2, 1.7], [16.8, 1.7], [12.4, 2.3], [17.6, 2.3]]) against(k, room, 'w', z, 'blk_frame', { collide: false, y });
+  for (const z of [12.6, 17.4]) wallDecal(k, room, 'w', z, 2.15, 'ech_sigil', 0.86, 0.86);
   light(k, -19.0, 1.2, 12.6, CANDLE, 2, 4, { flicker: { pattern: 'fire', strength: 0.4 } });
   light(k, -19.0, 1.2, 17.4, CANDLE, 2, 4, { flicker: { pattern: 'fire', strength: 0.4 } });
   candles(k, -17.6, 13.4, Q, { lamp: false });
@@ -667,8 +677,7 @@ function archive(k) {
   against(k, room, 'e', -17.6, 'vlt_card_catalog');
   put(k, 'vlt_reading_desk', 17.4, 0, -12.6, 0);
   put(k, 'vlt_chair', 17.4, 0, -11.5, PI);
-  k.deco('blk_papers', 17.2, 1.28, -12.7, 0.2);
-  k.deco('blk_table_lamp', 18.4, 0.815, -12.8, 0);
+
   light(k, 18.4, 1.9, -12.8, CANDLE, 3, 5.5);
   for (const [x, z] of [[10.5, -18.6], [10.5, -14.4], [19.3, -14.6]]) put(k, 'lux_boxes', x, 0, z, Q);
   wallDecal(k, room, 's', 18.2, 1.9, 'ech_manifesto', 0.9, 1.2, { lit: true });
@@ -742,8 +751,12 @@ function dorm(k) {
   against(k, room, 's', 18.0, 'blk_wall_shelf', { collide: false, y: 1.5 });
   for (const x of [11.0, 13.2]) k.deco('blk_bags', x, 0, 7.2, 0.4);
   // Sznur na pranie z szatami i ręcznikami, prywatne drobiazgi, świeczki na skrzyniach.
-  box(k, 16.0, 2.32, 5.0, 0.015, 0.015, 9.6, 'metal', still);
-  for (const [z, w, h] of [[0.9, 0.5, 0.7], [1.6, 0.4, 0.5], [2.4, 0.55, 0.8], [6.3, 0.6, 0.9], [7.1, 0.35, 0.45], [8.6, 0.5, 0.65]]) box(k, 16.0, 2.32 - h / 2, z, 0.02, h, w, 'fabric', still);
+  box(k, 16.0, 2.32, 5.0, 0.045, 0.045, 9.7, 'wood', still);
+  for (const [z, w, h] of [[0.9, 0.5, 0.7], [1.6, 0.4, 0.5], [2.4, 0.55, 0.8], [6.3, 0.6, 0.9], [7.1, 0.35, 0.45], [8.6, 0.5, 0.65]]) {
+    box(k, 16, 2.32 - h / 2, z, 0.04, h, w, 'fabric', still);
+    for (const edge of [-1, 1])
+      box(k, 16, 2.32, z + edge * w * 0.36, 0.07, 0.13, 0.04, 'wood', still);
+  }
   for (const z of [1.95, 4.8, 6.95]) {
     box(k, 17.35, 0.55, z, 0.06, 0.1, 0.06, 'light_white', still);
     box(k, 17.35, 0.62, z, 0.025, 0.04, 0.025, 'neon_amber', still);
@@ -754,7 +767,7 @@ function dorm(k) {
   k.deco('blk_headset', 18.9, 0.17, 4.7, 2.0);
   k.deco('blk_cans', 12.3, 0, 7.5, 0.3);
   put(k, 'blk_basket', 16.4, 0, 9.4, 0.2);
-  for (const z of [1.6, 7.2]) against(k, room, 'e', z, 'blk_frame', { collide: false, y: 1.15 });
+  wallDecal(k, room, 'e', 7.2, 1.9, 'ech_recruit', 0.9, 1.2);
 }
 
 function store(k) {
@@ -975,7 +988,7 @@ function sanctuaryArchitecture(k) {
   const pil = (x, z, alongX, s) => {
     const [w, d] = alongX ? [0.5, 0.24] : [0.24, 0.5];
     const [ox, oz] = alongX ? [0, s * (LINE + 0.12)] : [s * (LINE + 0.12), 0];
-    box(k, x + ox, (HS - 0.2) / 2, z + oz, w, HS - 0.2, d, 'facade', still);
+    box(k, x + ox, (HS - 0.2) / 2, z + oz, w, HS - 0.2, d, 'res_dark_walnut', still);
     box(k, x + ox, HS - 0.45, z + oz, alongX ? 0.72 : 0.36, 0.22, alongX ? 0.36 : 0.72, 'trim', still);
     box(k, x + ox, 0.15, z + oz, alongX ? 0.64 : 0.32, 0.3, alongX ? 0.32 : 0.64, 'trim', still);
   };

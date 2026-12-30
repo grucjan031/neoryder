@@ -64,19 +64,22 @@ export function lobby(k) {
   k.deco('tv_screen_tower', tower.x, 0, tower.z);
   hull(k, tower.x, 0, tower.z, 3.4, 0.38, 3.4);
   hull(k, tower.x, 0.38, tower.z, 2.5, 4.4, 2.5);
-  ['live', 'programme_quiz', 'live', 'programme_weather'].forEach((id, side) =>
+  ['live', 'programme_quiz', 'live', 'programme_weather'].forEach((id, side) => {
+    const yaw = side * Q;
+    box(k, tower.x + Math.sin(yaw) * 1.1, 2.21, tower.z + Math.cos(yaw) * 1.1,
+      1.88, 1.04, 0.1, 'machine', { rotation: vec(0, yaw, 0), walkable: false });
     k.decal(
       'tv_' + id,
-      tower.x + Math.sin(side * Q) * 1.1,
+      tower.x + Math.sin(side * Q) * 1.16,
       2.21,
-      tower.z + Math.cos(side * Q) * 1.1,
+      tower.z + Math.cos(side * Q) * 1.16,
       1.78,
       0.95,
       side * Q,
       'wall',
       1,
-    ),
-  );
+    );
+  });
   // Poczekalnia gości na dywanie i bar przy magazynie.
   deck(
     k,
@@ -148,7 +151,7 @@ function camera(k, x, z, yaw) {
     s = Math.sin(yaw);
   const p = (u, y, v) => [x + c * u + s * v, y, z - s * u + c * v];
   const part = (u, y, v, w, h, d, m) =>
-    box(k, ...p(u, y, v), w, h, d, m, { rotation: vec(0, yaw, 0) });
+    box(k, ...p(u, y, v), w, h, d, m, { rotation: vec(0, yaw, 0), walkable: false });
   for (const a of [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3]) {
     const u = 0.56 * Math.cos(a),
       v = 0.56 * Math.sin(a);
@@ -243,8 +246,12 @@ function bleachers(k) {
     );
     // Środkowy stopień bez siedzisk: przejście ≥ 1 m między rzędami.
     if (i === 0 || i === 2)
-      for (const x of [-6.7, -3.3])
-        prop(k, 'tv_seat_row', x, a + (i ? 0.66 : 0.35), y, 2);
+      for (const x of [-6.7, -3.3]) {
+        const z = a + (i ? 0.66 : 0.35);
+        k.deco('tv_seat_row', x, y, z, Math.PI);
+        hull(k, x, y, z, 3.28, 0.63, 0.58, { bullets: false });
+        hull(k, x, y + 0.63, z + 0.21, 3.12, 0.48, 0.22, { bullets: false });
+      }
     // Schodkowa obudowa boków.
     for (const x of [x0 - 0.06, x1 + 0.06])
       box(
@@ -316,8 +323,6 @@ export function studio(k) {
   // Krąg planu, łukowy stół i pierścień lamp w osi środkowego ekranu.
   k.deco('tv_stage_disc', -3, 0, -13.6);
   k.deco('tv_anchor_desk', -3, 0.03, -14.2, Math.PI);
-  hull(k, -3, 0, -13.85, 3.4, 1.06, 1);
-  for (const side of [-1, 1]) hull(k, -3 + side * 2.05, 0, -14.6, 1, 1.06, 1.3);
   k.deco('tv_halo', -3, 4.55, -13.2);
   for (const dx of [-2.26, 2.26])
     for (const dz of [-2.26, 2.26])
@@ -342,7 +347,6 @@ export function studio(k) {
     [-17.74, -15.2, 1],
     [-17.74, -0.6, 1],
     [7.74, -15.6, -1],
-    [-9.7, 3.72, 2],
   ]);
   camera(k, -9.6, -4.45, -0.48);
   camera(k, 0.65, -6.7, 0.36);
@@ -368,7 +372,7 @@ export function studio(k) {
     [-6.85, 0.2],
     [0.85, -0.2],
   ])
-    prop(k, 'dc_speaker', x, -18, 0, 0, { rotation: vec(0, yaw, 0) });
+    prop(k, 'dc_speaker', x, -18, 0, 0, { rotation: vec(0, yaw, 0), walkable: false });
   for (const x of [-4.6, -1.4]) prop(k, 'off_office_chair', x, -15.9);
   return screens;
 }
@@ -382,7 +386,7 @@ export function technical(k) {
   // Koryta kabli nad szeregami szaf i skrzynki zasilania przy matrycy.
   for (const x of [9.6, 16.9])
     deco(k, 'fus_overhead_cable_tray', x, 2.95, -13.35, Q);
-  for (const x of [9.6, 16.4]) prop(k, 'fus_junction_box', x, -18.45);
+  for (const x of [9.6, 17]) prop(k, 'fus_junction_box', x, -18.45);
   k.light(13, 1.4, -17.2, COLOR.green, 16, 6);
   // Panele techniczne zamiast tynku i zielone listwy statusu między szafami.
   for (const [x, z, w, d] of [
@@ -404,20 +408,20 @@ export function technical(k) {
   k.decal('tv_patch', 13, 1.86, -18.6, 1.65, 0.83, 0, 'wall', 1);
   plaque(k, 'server', 13, 2.97, -18.84, 4.2, 1.05);
   // Reżyserka widzi plan przez długi pas szkła. Konsola ma suwaki i podgląd audio.
-  for (const z of [-2.9, -0.37]) prop(k, 'res_recording_console', 9.4, z, 0, 1);
+  for (const z of [-2.9, -0.37]) prop(k, 'res_recording_console', 8.86, z, 0, 1);
   prop(k, 'off_office_chair', 10.35, -0.6, 0, -1);
   prop(k, 'res_security_console', 16.9, -2.1, 0, -1);
   plaque(k, 'control', 13.05, 2.5, -6.66, 4, 1);
   // Rząd wydawcy pod tylną ścianą i wygłuszenie, które oddziela salę od korytarza.
-  prop(k, 'off_executive_desk', 12.1, 2.85, 0, 0);
+  prop(k, 'mtr_control_desk', 12.1, 2.85, 0, 2);
   prop(k, 'off_office_chair', 12.1, 1.75, 0, 0);
   for (const x of [9.4, 12.1])
     deco(k, 'off_acoustic_wall_panel', x, 0.75, 3.92, Math.PI);
   deco(k, 'off_acoustic_wall_panel', 9.6, 0.75, -6.92);
   // Podgląd programu nad konsolami i pasy wygłuszenia przy wejściu wydawcy.
   deco(k, 'res_cctv_monitor_wall', 17.83, 1.25, 1.88, -Q, 0.75);
-  deco(k, 'off_acoustic_wall_panel', 16.25, 0.75, -6.78);
-  deco(k, 'res_cctv_monitor_wall', 17.83, 0.35, -5.55, -Q, 0.7);
+  deco(k, 'off_acoustic_wall_panel', 16.25, 0.75, -6.92);
+  deco(k, 'res_cctv_monitor_wall', 17.83, 1.25, -5.55, -Q, 0.7);
   prop(k, 'res_cctv_monitor_wall', 17.83, -2.1, 1.43, -1);
   // Stosy waliz transportowych, otwarte regały i stanowisko wydania.
   for (const [x, z, q] of [
@@ -434,7 +438,7 @@ export function technical(k) {
   prop(k, 'mall_clothes_rack_amber', 8.58, 17.0, 0, 1);
   prop(k, 'lab_locker_bank', 17.64, 8.1, 0, -1);
   prop(k, 'bw_stn_luggage_cart', 14, 15.6, 0, 0.5);
-  prop(k, 'off_executive_desk', 11.3, 5.4);
+  prop(k, 'blk_desk', 11.3, 4.85);
   // Plakaty nad stanowiskiem wydania oraz kuframi ekipy.
   show(k, 'quiz', 10.35, 2.42, 4.4, 0, 1.8);
   show(k, 'morning', 12.2, 2.42, 4.4, 0, 1.8);
@@ -445,12 +449,15 @@ export function technical(k) {
   prop(k, 'trm_parcel_shelf_b', 12.9, 12.5, 0, 2);
   prop(k, 'trm_parcel_shelf', 17.66, 10.75, 0, -1);
   prop(k, 'tv_monitor_cart', 8.8, 11.2, 0, 1);
-  prop(k, 'tv_spotlight', 9.25, 5.75);
+  prop(k, 'tv_spotlight', 9.05, 6.35);
   prop(k, 'dc_flight_case', 16.9, 16.75, 0, 1);
   deco(k, 'lux_paint_cans', 11.1, 0, 12.9, 0.3);
   deco(k, 'trm_floor_frame', 14, 0.004, 15.6);
   deco(k, 'trm_floor_frame', 14.6, 0.004, 8.4);
-  prop(k, 'lux_scaffold', 14.6, 8.4);
+  k.deco('lux_scaffold', 14.6, 0, 8.4);
+  for (const x of [13.61, 15.59])
+    hull(k, x, 0, 8.4, 0.08, 2.22, 0.86, { bullets: false });
+  hull(k, 14.6, 1.12, 8.4, 2, 0.12, 0.86, { bullets: false });
   for (const [x, z, w, d] of [
     [17.965, 11.6, 0.07, 14.7],
     [8.235, 5.6, 0.07, 2.7],

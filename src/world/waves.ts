@@ -23,6 +23,7 @@ export const wavesSchema = z.object({
   firstBreakS: z.number().finite().nonnegative(),
   /** Przerwa między falami (s). */
   breakS: z.number().finite().nonnegative(),
+  emptyBreakCapS: z.number().finite().nonnegative().optional(),
   /**
    * Zazębianie fal: gdy cała fala weszła i zostało z niej najwyżej tylu żywych, po `breakS` wchodzi
    * następna. 0 = kolejna fala dopiero po śmierci ostatniego wroga.
@@ -313,6 +314,8 @@ export class WaveDirector {
           this.phase === 'fighting' && this.def.overlapAlive
             ? this.timerS
             : this.def.breakS;
+        if (this.def.emptyBreakCapS !== undefined)
+          this.timerS = Math.min(this.timerS, this.def.emptyBreakCapS);
         this.phase = 'break';
       }
     }

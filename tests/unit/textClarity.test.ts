@@ -19,6 +19,7 @@ import runText from '../../src/data/ui/run.pl.json';
 import meta from '../../src/data/ui/meta.pl.json';
 import workshop from '../../src/data/ui/workshop.pl.json';
 import descriptionText from '../../src/data/ui/descriptions.pl.json';
+import brittle from '../../src/data/statuses/brittle.json';
 import overload from '../../src/data/statuses/overload.json';
 import { Scene as ThreeScene } from 'three';
 import { RunScene } from '../../src/scenes/run';
@@ -91,9 +92,15 @@ it('śmierć od Egzekutora przechodzi przez RunScene do prawdziwego ekranu podsu
     await scene.whenReady();
     const executor = entities.create('executor', 'enemy');
     damage.deal(player, { source: executor, amount: 10, tags: ['#melee'] });
-    scene.step(SIM_DT, {
+    scene.step(tuning.run.deathLockS, {
       held: new Set(),
       pressed: new Set(),
+      released: new Set(),
+      lookDelta: { x: 0, y: 0 },
+    });
+    scene.step(SIM_DT, {
+      held: new Set(),
+      pressed: new Set(['power2']),
       released: new Set(),
       lookDelta: { x: 0, y: 0 },
     });
@@ -226,6 +233,8 @@ describe('czytelność opisów danych', () => {
     ({ file, entry }) => {
       const data = descriptionSchema.parse(entry);
       const allowed = numericValues(data);
+      if (data.id === 'fracture')
+        allowed.push(brittle.damageTakenPerStack * 100);
       if (data.id === 'overloadCell')
         allowed.push(overload.maxStacks, overload.damageTakenPerStack * 100);
       // Próg przetrwania jest stały: zostaje 1 punkt zdrowia.

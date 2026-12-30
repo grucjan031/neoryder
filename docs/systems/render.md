@@ -1,5 +1,8 @@
 # Render — styl F1 #05
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Reaktor fuzyjny — kosmetyczny tokamak
 
 Opcjonalne `room.setPieces` obsługuje `fusionReactor` z pozycją podstawy,
@@ -153,8 +156,7 @@ Scalone geometrie mają większe AABB, więc culling jest mniej dokładny; kopie
 wierzchołków zużywają dodatkową pamięć względem współdzielonych szablonów.
 Scalanie po materiale daje w tych pokojach mniej partii niż instancje według
 każdej odrębnej geometrii GLB. Istniejące instancje panoramy i VFX pozostają.
-Kontrola integratora: `?scene=room-test&room=alleyMarket` oraz dwa pozostałe
-pokoje, jakość high; sprawdzić kontury, UV nadruków, okna, odbicia i zasłanianie
+W `?scene=room-test&room=run6` na jakości high sprawdź kontury, UV nadruków, okna, odbicia i zasłanianie
 neonów po obu stronach ścian. W Z19 nie uruchamiano przeglądarki, buildu ani
 profilera; identyczność obrazu i zysk GPU wymagają tej kontroli.
 
@@ -330,20 +332,21 @@ Ekran ustawień wybiera profil również bez aktywnego renderera (menu główne)
 Motyw i jego przywracanie nie nadpisują jakości: pipeline odczytuje ograniczenia
 oddzielnie, nie zmieniając wartości `tuning.render`.
 
-| Klucz `quality`   | low              | medium | high               | Koszt / decyzja                                                                                                                                                           |
-| ----------------- | ---------------- | ------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pixelRatio`      | 0,75             | 1      | 0 = DPR urządzenia | Koszt pikseli rośnie kwadratowo; high zachowuje wcześniejsze pełne DPR, bez nowego limitu 2                                                                               |
-| `outline`         | 0                | 1      | 1                  | Kolor + normalne/głębia + kompozycja: 3 przebiegi; low korzysta ze zwykłego renderu                                                                                       |
-| `aoSamples`       | 0                | 8      | 16                 | Cień otoczenia: próbki na piksel bufora 1/2; 0 pomija trzy przebiegi (low omija też cały pipeline)                                                                        |
-| `keyShadowSize`   | 0                | 1024   | 2048               | Bok mapy cieni światła kluczowego; 0 pomija przebieg                                                                                                                      |
-| `bloom`           | 0                | 1      | 1                  | Maska sceny i 4 rozmycia; low pomija wszystkie                                                                                                                            |
-| `bloomResolution` | 0,5 (nieaktywny) | 0,5    | 1                  | Mnożnik rozdzielczości: medium maska 1/4 bufora, rozmycia 1/8; high jak wcześniej 1/2 i 1/4                                                                               |
-| `reflections`     | 0                | 0      | 1                  | Odbita scena emisyjna + 2 rozmycia w 1/2; medium usuwa 3 przebiegi                                                                                                        |
-| `maxLights`       | 2                | 4      | 8                  | Limit dodatkowy dla `city.maxLights`; nieaktywne światła są niewidoczne, a nie tylko wyzerowane (mniej świateł w shaderach Standard)                                      |
-| `rainDensity`     | 0,25             | 0,5    | 1                  | Mnożnik gęstości motywu w `CityDressing.render`; mniej smug i rozbryzgów, pula deszczu nadal ma do 4000 miejsc                                                            |
-| `particleDensity` | 0,25             | 0,5    | 1                  | Rysowany ułamek aktywnych cząsteczek `CityParticleBatch`: para, iskry, kapanie i rozbryzgi; mniejszy overdraw i mniej aktualizacji macierzy, pule CPU pozostają bez zmian |
-| `heightFog`       | 0                | 1      | 1                  | Mnożnik gęstości mgły wysokościowej; obliczenia wykładnicze w kompozycji, bez dodatkowego przebiegu                                                                       |
-| `shadows`         | 0                | 0      | 0                  | Dynamiczne cienie były i pozostają wyłączone                                                                                                                              |
+| Klucz `quality`     | low              | medium | high               | Koszt / decyzja                                                                                                                                                           |
+| ------------------- | ---------------- | ------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pixelRatio`        | 0,75             | 1      | 0 = DPR urządzenia | Koszt pikseli rośnie kwadratowo; high zachowuje wcześniejsze pełne DPR, bez nowego limitu 2                                                                               |
+| `outline`           | 0                | 1      | 1                  | Kolor + normalne/głębia + kompozycja: 3 przebiegi; low korzysta ze zwykłego renderu                                                                                       |
+| `aoSamples`         | 0                | 8      | 16                 | Cień otoczenia: próbki na piksel bufora 1/2; 0 pomija trzy przebiegi (low omija też cały pipeline)                                                                        |
+| `keyShadowSize`     | 0                | 1024   | 2048               | Bok mapy cieni światła kluczowego; 0 pomija przebieg                                                                                                                      |
+| `textureAnisotropy` | 2                | 4      | 8                  | Ostrość tekstur pod kątem, także modeli GLB; czytana raz przy starcie gry, więc zmiana jakości w menu działa na nią po odświeżeniu                                        |
+| `bloom`             | 0                | 1      | 1                  | Maska sceny i 4 rozmycia; low pomija wszystkie                                                                                                                            |
+| `bloomResolution`   | 0,5 (nieaktywny) | 0,5    | 1                  | Mnożnik rozdzielczości: medium maska 1/4 bufora, rozmycia 1/8; high jak wcześniej 1/2 i 1/4                                                                               |
+| `reflections`       | 0                | 0      | 1                  | Odbita scena emisyjna + 2 rozmycia w 1/2; medium usuwa 3 przebiegi                                                                                                        |
+| `maxLights`         | 2                | 4      | 8                  | Limit dodatkowy dla `city.maxLights`; nieaktywne światła są niewidoczne, a nie tylko wyzerowane (mniej świateł w shaderach Standard)                                      |
+| `rainDensity`       | 0,25             | 0,5    | 1                  | Mnożnik gęstości motywu w `CityDressing.render`; mniej smug i rozbryzgów, pula deszczu nadal ma do 4000 miejsc                                                            |
+| `particleDensity`   | 0,25             | 0,5    | 1                  | Rysowany ułamek aktywnych cząsteczek `CityParticleBatch`: para, iskry, kapanie i rozbryzgi; mniejszy overdraw i mniej aktualizacji macierzy, pule CPU pozostają bez zmian |
+| `heightFog`         | 0                | 1      | 1                  | Mnożnik gęstości mgły wysokościowej; obliczenia wykładnicze w kompozycji, bez dodatkowego przebiegu                                                                       |
+| `shadows`           | 0                | 0      | 0                  | Dynamiczne cienie były i pozostają wyłączone                                                                                                                              |
 
 W `low` wyłączenie `outline` zgodnie z dotychczasową semantyką omija cały
 pipeline stylu, także gradient nieba, mgłę odległości, winietę i impulsy postFx.
@@ -474,7 +477,7 @@ Pomiar architekta na działającym serwerze (osobny skrypt Node + Playwright,
 bez uruchamiania testów ani budowania aplikacji):
 
 ```powershell
-node tools/perf/profile.mjs --url http://127.0.0.1:5173 --scene room-test --room alleyMarket --quality medium --seconds 10
+node tools/perf/profile.mjs --url http://127.0.0.1:5173 --scene room-test --room run6 --quality medium --seconds 10
 ```
 
 Wszystkie argumenty są opcjonalne; powyżej pokazano domyślne wartości.
@@ -700,10 +703,10 @@ Oko pod posadzką z odbiciami nie rysuje ich wcale (`frameScene.ts`).
 ### Mapa kafli tuszu
 
 Kompozycja czytała ok. 100 próbek na każdy piksel, także na gładkiej ścianie. Teraz po masce krawędzi idą dwa małe
-przebiegi redukcji (kafel 8 px z zakładką 4 px): R = w zasięgu jest linia sylwetki, G = linia detalu, B = ręce.
+przebiegi redukcji (kafel 4 px z zakładką 3 px): R = w zasięgu jest linia sylwetki, G = linia detalu, B = ręce.
 Ujemna głębia w kanale A maski krawędzi oznacza piksel rąk. Kompozycja szuka i pogrubia tusz tylko tam, gdzie kafel
 coś zawiera; pominięte próbki dałyby zero, więc obraz jest ten sam. Gdy promień tuszu nie mieści się w zakładce
-(`inkReachPx` > 4), kafle są wyłączone (`inkTilesActive`).
+(`inkReachPx` > 3), kafle są wyłączone (`inkTilesActive`).
 
 Biały świat się nie rozmywa: bloom nie jest progiem jasności, lecz maską emisyjną
 nakładaną metodą "over" (`kolor * (1 - pokrycie) + halo`), co daje widoczne halo także na bieli.
@@ -749,7 +752,7 @@ Testy atrap: `bloomDepth.test.ts`, `renderPostFx.test.ts`; regresje dotychczasow
 masek i jakości: `cityGlowOcclusion.test.ts`, `renderFixes.test.ts`, `quality.test.ts`.
 Nie zastępują kompilacji shaderów ani porównania obrazu na GPU.
 
-Do porównania przez architekta w `room-test` / `alleyMarket` (high i medium):
+Do porównania przez architekta w `room-test` / `run6` (high i medium):
 
 - neony za ścianą i przy jej krawędzi, cienkie przewody oraz ukośne powierzchnie:
   rozdzielczość próbkowania głębi jest teraz większa od rozdzielczości maski;
@@ -1573,7 +1576,7 @@ Sprawdzenie w 30 s (domyślny b):
 1. `?scene=hub&debug=1`: podejdź do NPC, po czym odejdź około 10–15 m. Z bliska kreska
    ma być delikatnie cieńsza; z daleka twarz, ręce i nogi mają zachować kolor oraz kształt.
    Patrz także na dłonie i broń FPP: kontur powinien wyglądać jak przed zmianą.
-2. `?scene=conquest&arena=arenaRooftops&debug=1`: porównaj bliskich i dalekich wrogów,
+2. `?scene=room-test&room=combatYard&debug=1`: porównaj bliskich i dalekich wrogów,
    szczególnie cienkie kończyny na tle nieba; odległe detale nie powinny tworzyć czarnych plam.
    Dla kontroli dawnego renderu dopisz `&look=off`.
 
@@ -1649,10 +1652,10 @@ jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
 | `hub`        | kryjówka `?scene=hub` w miejscu startu                                                                                                                                                                                                          |
 | `combat`     | `room-test`, pokój `combatYard`, 6 wrogów (`spawn`) plus fale                                                                                                                                                                                   |
 | `heaviest`   | przegląd pokoi z `src/data/rooms` (`room-test`, 1 s rozgrzewki + 2 s), wybór pokoju o największej sumie kosztów etapów (GPU, a bez zapytań CPU), potem pełny pomiar; ranking w `surveyRanking` (tylko 1. przebieg, 2. używa tego samego pokoju) |
-| `boss`       | `bossRoom`, czeka na pojawienie się bossa                                                                                                                                                                                                       |
+| `boss`       | `boss1`, czeka na pojawienie się bossa                                                                                                                                                                                                          |
 | `shatter`    | `combatYard`, 20 wrogów i `kill all` po 2 s pomiaru; osobne statystyki `afterKill`                                                                                                                                                              |
 | `transition` | kryjówka → `mission start m01-maszty` (przeładowanie strony): czas do pierwszej klatki i do stanu `playing` zegarem ściennym, najdłuższe klatki podczas wczytywania, statystyki 5 s po starcie                                                  |
-| `arenas`     | 7 aren Przejęcia (`?scene=conquest&arena=`), Szturm, Kradzież rdzenia i poziom misji M01                                                                                                                                                        |
+| `arenas`     | Poziom misji M01 i odblokowane tryby areny. Lista blokad pochodzi z `modes/locked.json`                                                                                                                                                        |
 
 `npm run perf:missions` buduje grę i uruchamia `missions,memory --md`. Opcja `--md` dodaje
 `perf-report/missions-<konfiguracja>-<data>.md` z wartościami kolejnych przebiegów oddzielonymi ukośnikiem.
@@ -1677,8 +1680,7 @@ jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
   wywołuje GC i zapisuje stertę JS, geometrie
   i tekstury kryjówki. Różnica cykli 1→4 opisuje zmianę pamięci po kolejnych startach kryjówki.
 
-Pokoje bez punktów spawnu (`noodleShop`, `restRoom`, `rooftopRest`, `shopRoom`) nie wczytują się w
-`room-test` (walidacja fal), więc przegląd je pomija (`skippedRooms` w JSON). Pomiary z 20 XI
+Przegląd pomija układy bez punktów spawnu (`skippedRooms` w JSON). Pomiary z 20 XI
 powstały przed dodaniem tego pominięcia i zawierają 4 wpisy `survey` z błędem wczytania.
 
 ### Metryki
@@ -1886,7 +1888,7 @@ Rozwinięcie kompozycji, atmosfery ulic/panoramy oraz czytelności walki przy za
 ### 1. Kompozycja (`src/render/outline.ts`, `src/render/colorGrading.ts`, `src/render/fxaa.ts`)
 
 - **Filmowy tonemapping i split-toning** (`tuning.grading`): po bloomie i winiecie działa krzywa **AgX** (Filament Rec.2020, `tonemapMode = 1`, domyślna) lub **ACES Filmic** (`tonemapMode = 2`) z płynną siłą `tonemapStrength`, ekspozycją `tonemapExposure` i nasyceniem `saturation`. Jasne, nasycone kolory (czerwień wrogów, cyjan, magenta, neony) omijają krzywę w części `saturatedKeep`, bo AgX odbarwia je do pasteli. Po niej nakładany jest subtelny split-toning (chłodny granat w cieniach `splitShadowColor` i ciepły krem w światłach `splitHighlightColor`) z ochroną mocno nasyconych kolorów walki (czerwień wroga, cyjan gracza, magenta Rezonansu).
-- **Wygładzony tusz i opcjonalne FXAA**: progi wykrywania krawędzi głębi i normalnych oraz dylatacji używają `smoothstep` (`inkEdgeSoftness`, `inkDilationSoftPx`) zamiast binarnego `step`. Opcjonalny końcowy przebieg **FXAA 3.11** (`FxaaPass`, profilowany jako etap `fxaa`) można włączyć w ustawieniach Grafiki (`settings.fxaa`), przez `?fxaa=1` albo `tuning.grading.fxaa = 1`; gdy jest wyłączony, nie alokuje celów ani nie dokłada przebiegu.
+- **Wygładzony tusz i opcjonalne FXAA**: progi wykrywania krawędzi głębi i normalnych oraz dylatacji używają `smoothstep` (`inkEdgeSoftness`, `inkDilationSoftPx`) zamiast binarnego `step`. Końcowy przebieg **FXAA 3.11** (`FxaaPass`, etap `fxaa`) jest domyślnie włączony (`settings.smoothEdges`, wyłącznik w ustawieniach Grafiki); wygładza schodki na konturach i neonach, napisy zostają ostre. Wyłączony nie alokuje celów ani nie dokłada przebiegu. Dawne pole `fxaa` z zapisów jest pomijane.
 - **Barwiony ciemnogranatowy tusz per motyw**: `applyTheme` przy aktywnym wariancie komiksowym (`?look=a|b|c`) zachowuje kolor tuszu motywu `theme.render.outlineColor` zamiast nadpisywać go niemal czystą czernią `#050507`. Poszczególne biomy Neon Noir mają dopasowane odcienie głębokiego granatu/indygo (`#0c162b`, `#121029`, `#0a1826`, `#0e1526`, `#0b1220`, `#0b1428`).
 - **Osłabienie `normalEdge` na gęstych żebrowaniach**: `edgeFragmentShader` (lustro TS: `normalRibKeep` w `colorGrading.ts`) wykrywa naprzemienne skoki normalnych co 1–2 px (rolety, kraty, żaluzje) i wygasza na nich `normalLine` (`normalRibSuppress`, `normalRibThreshold`), nie dotykając czystych narożników ani obrysu sylwetek (`depthLine`).
 - **Chłodny `skyFlash` bez szarzenia bliskiej mgły**: błysk burzy w motywach Neon Noir ma chłodny odcień (`tuning.grading.skyFlashColor`) i trafia do mgły dopiero w dali (`skyFlashFogNearM`–`skyFlashFogFarM` ze skalą `skyFlashFogScale`), dzięki czemu bliska mgła uliczna nie zalewa się szarością.
@@ -1904,4 +1906,4 @@ Rozwinięcie kompozycji, atmosfery ulic/panoramy oraz czytelności walki przy za
 
 **Koszt** (1080p, jakość wysoka, przed → po): RTX 4070 bez różnicy (run29 4,9 → 4,8 ms, kryjówka 10,1 → 10,0 ms); zintegrowany Radeon ok. +10–12% (run29 92 → 102 ms, `alleyMarket` 45 → 50 ms), rozłożone na wszystkie efekty, bez jednego winnego.
 
-Sprawdzenie w 30 s: `?scene=neon-test&debug=1`, `?scene=room-test&room=alleyMarket&debug=1` (oraz `?fxaa=1`), `?scene=horizonTest&profile=kuroganeOfficeTower&debug=1`. Testy jednostkowe: `tests/unit/comicNoirUpgrade.test.ts`.
+Sprawdzenie w 30 s: `?scene=neon-test&debug=1`, `?scene=room-test&room=run6&debug=1` (oraz `&fxaa=1`), `?scene=horizonTest&profile=kuroganeOfficeTower&debug=1`. Testy jednostkowe: `tests/unit/comicNoirUpgrade.test.ts`.

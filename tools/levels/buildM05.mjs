@@ -3,6 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { envelope } from './_envelope.mjs';
 import { boundsOf, dresser, LEVEL_ONLY, groundDecals } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'metal', extra = {}) => ({
@@ -1172,6 +1173,71 @@ level.blocks.push(
   ),
 );
 groundDecals(level);
+{
+  const F = finisher(level);
+  // Dolna trasa powrotna biegnie wzdłuż z = -7.
+  for (let x = 238; x <= 250; x += 2) F.avoid(x, -7, 1.2);
+  const ROOF = [
+    'city_roof_hvac_unit',
+    'met_switchgear',
+    'city_generator',
+    'trm_control_cabinet',
+    'trm_pallet_wrapped',
+    'roof_chimney_stack',
+  ];
+  F.hug(3, 39, ROOF, { space: 2 });
+  F.hug(42, 95, ROOF, { space: 2 });
+  F.hug(
+    98,
+    119,
+    [
+      'met_switchgear',
+      'met_power_turbine',
+      'trm_tool_cart',
+      'fus_wall_pipe_manifold',
+    ],
+    { space: 1.6 },
+  );
+  F.hug(122, 183, ROOF, { space: 2 });
+  F.hug(186, 252, ROOF, { space: 2 });
+  const TOPS = [
+    [['roof_skylight', 0, 0, 0]],
+    [
+      ['city_ac_unit', 0, 0, 0],
+      ['city_ac_unit', 1.3, 0, 0],
+      ['trm_tool_cart', 0.4, 1.6, 0.5],
+    ],
+    [['city_satellite_cluster', 0, 0, 0.4]],
+    [
+      ['trm_pallet_wrapped', 0, 0, 0.1],
+      ['trm_crate_secure', 1.8, 0.3, -0.2],
+    ],
+    [['roof_chimney_stack', 0, 0, 0]],
+  ];
+  for (const [a, b] of [
+    [3, 39],
+    [42, 94],
+    [122, 182],
+    [186, 252],
+  ])
+    F.scatter(a, b, -13, 13, TOPS, { step: 9, lane: 2.4, margin: 1.7 });
+  F.brighten(3, 252, [-9, 9], { step: 14, near: 9 });
+  // Ściany nadbudówek i pustki między lampami na dachach.
+  F.faces(
+    3,
+    252,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_helixa', 'mtr_ad_nereida'],
+  );
+  F.gain(-3, 256, 1.35);
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   'src/data/levels/m05-adiutant.json',
   JSON.stringify(level, null, 2) + '\n',

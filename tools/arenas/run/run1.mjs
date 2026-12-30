@@ -1,3 +1,5 @@
+import { fitBodies } from './_fitBodies.mjs';
+import { finishRun } from './_finishRuns.mjs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { COLOR, R, createRunRoom, vec } from './_runKit.mjs';
@@ -252,7 +254,7 @@ function rail(k, axis, at, a, b, y, endY = y) {
           height,
           depth,
           mat,
-          slope ? { rotation: vec(0, 0, slope) } : {},
+          { walkable: false, ...(slope ? { rotation: vec(0, 0, slope) } : {}) },
         )
       : box(
           k,
@@ -263,7 +265,7 @@ function rail(k, axis, at, a, b, y, endY = y) {
           height,
           span,
           mat,
-          slope ? { rotation: vec(-slope, 0, 0) } : {},
+          { walkable: false, ...(slope ? { rotation: vec(-slope, 0, 0) } : {}) },
         );
   const length = Math.hypot(b - a, rise);
   const mid = (y + endY) / 2;
@@ -569,7 +571,7 @@ function hallGalleries(k) {
   deck(R(24, 28.39, -13, 10));
   deck(R(8, 28.39, 10, 14));
   for (const x of [-6, 26]) {
-    k.ramp(vec(x, 0, -22), vec(x, 3.6, -13), 3.5, 'tread_plate');
+    closedRamp(k, vec(x, 0, -22), vec(x, 3.6, -13), 3.5, 'tread_plate');
     rail(k, 'z', x + (x < 0 ? 1.71 : -1.71), -22, -13, 0, 3.6);
   }
   rail(k, 'z', 27.71, -22, -13, 0, 3.6);
@@ -869,7 +871,7 @@ function postLamp(k, x, z, y, color, intensity, range) {
 function foremanBooth(k) {
   const top = 3.6;
   k.ground(R(-8, -3, -38, -33), top, 'steel_grating', { thickness: 0.3 });
-  k.ramp(vec(-6.2, 0, -24.5), vec(-6.2, top, -33), 3.5, 'tread_plate');
+  closedRamp(k, vec(-6.2, 0, -24.5), vec(-6.2, top, -33), 3.5, 'tread_plate');
   rail(k, 'z', -4.49, -33, -24.5, top, 0);
   rail(k, 'z', -3.05, -38, -33, top);
   rail(k, 'x', -33.05, -4.45, -3.05, top);
@@ -911,7 +913,7 @@ function foremanBooth(k) {
   prop(k, 'off_office_chair', -6.3, -36.35, top, 2);
   prop(k, 'kz_snacks', -4.95, -35.05, top, 3);
   poster(k, 'robot', -7.98, top + 1.5, -35.2, quarter, 1.2);
-  lamp(k, -6.33, 6.6, -36.375, COLOR.warm, 52, 8, top);
+  lamp(k, -6.33, 6.6, -36.375, COLOR.warm, 17, 8, top);
   lamp(k, -5.5, 3.3, -36.05, COLOR.amber, 8, 5);
   mark(k, 'floor_hazard', -6.2, -23.8, 3.4, 0.7, 0);
   mark(k, 'floor_lane_line', -6.2, -26.8, 4.5, 0.4, quarter, COLOR.amber);
@@ -932,7 +934,7 @@ function sortingLine(k) {
   box(k, 6.5, 0.45, -34.4, 0.1, 0.9, 0.98, 'hazard');
   prop(k, 'wh_weapon_case_stack', 7.15, -27.35);
   prop(k, 'wh_weapon_case_stack', 7.35, -34.4);
-  postLamp(k, -1.9, -30.6, 3.3, COLOR.warm, 14, 7);
+  postLamp(k, -1.0, -30.6, 3.3, COLOR.warm, 14, 7);
   postLamp(k, 5.3, -29.4, 3.3, COLOR.amber, 12, 7);
   prop(k, 'city_barrier', 8.3, -31, 0, 0);
   prop(k, 'city_barrier', 11.7, -31, 0, 0);
@@ -1037,8 +1039,8 @@ function trailerBay(k) {
     [x0, x0 + 0.12],
     [x1 - 0.12, x1],
   ])
-    k.solid(R(a, b, z0, z1), 1.2, 3.5, 'container_graphite');
-  k.solid(R(x0, x1, z0, z0 + 0.15), 1.2, 3.5, 'container_graphite');
+    k.solid(R(a, b, z0, z1), 1.2, 3.5, 'run1_wall_sheet');
+  k.solid(R(x0, x1, z0, z0 + 0.15), 1.2, 3.5, 'run1_wall_sheet');
   k.solid(R(x0, x1, z0, z1), 3.5, 3.62, 'machine');
   k.solid(R(x0 + 0.12, x1 - 0.12, z1 - 0.12, z1), 3.38, 3.5, 'hazard');
   // The door canopy covers the upper part of the ramp, where a jump could reach the roof.
@@ -1050,7 +1052,16 @@ function trailerBay(k) {
   box(k, 27.15, 1.45, -35.1, 0.5, 0.5, 0.5, 'container_ochre');
   // Szczelina między przenośnikiem a ścianą: gracz by wszedł, wróg nie.
   box(k, 27.99, 1.74, -32.4, 0.78, 3.48, 10.3, 'container_graphite');
-  box(k, 26.4, 3.43, -31.5, 1.1, 0.08, 0.16, 'light_panel');
+  box(k, 26.4, 3.45, -25.2, 1.1, 0.1, 0.16, 'light_panel', { walkable: false });
+  k.light(26.4, 3.12, -25.2, COLOR.amber, 12, 7, {
+    floorY: 1.2 * (25.2 - 23.6) / (-z1 - 23.6),
+    groundGlow: false,
+  });
+  // Wnętrze naczepy świeci samo: jest za wąskie na lampę w przepisowej odległości od ścian.
+  for (const z of [-35.5, -31.5, -28.5])
+    box(k, 26.4, 3.43, z, 1.1, 0.08, 0.16, 'light_panel');
+  for (const x of [x0 + 0.15, x1 - 0.15])
+    box(k, x, 3.3, -32.3, 0.05, 0.06, 9.8, 'light_panel');
   for (const z of [-36.5, -32, -28.5])
     box(k, 25.14, 3.0, z, 0.08, 0.14, 0.3, 'neon_amber');
   mark(k, 'floor_stop', 23.7, -24, 1.8, 0.7, 0, COLOR.amber);
@@ -1183,7 +1194,7 @@ function fittings(k) {
   for (const z of [-30, -21.6, -13.2]) run(-8, 6.7, z, 1);
   wallRun(k, 18, 3.6, 13.75, 2);
   box(k, 0.4, 2.3, -37.8, 5.4, 4.6, 0.4, 'metal', { visible: false });
-  poster(k, 'hands', 24.6, 5.3, 13.73, Math.PI, 1.8);
+  poster(k, 'hands', 23.3, 5.3, 13.73, Math.PI, 1.8);
   k.deco('wh_carousel', 16.3, 0, -37.08);
   box(k, 16.3, 3.8, -37.2, 3.3, 7.6, 1.6, 'metal', {
     visible: false,
@@ -1191,7 +1202,7 @@ function fittings(k) {
   });
   // Koniec wschodniej galerii: podręczny magazyn i hydrant.
   prop(k, 'kz_parts_shelf', 26.7, 13.42, 3.6, 2);
-  k.deco('kz_hose_reel', 28, 4.7, 12.8, -quarter);
+  k.deco('kz_hose_reel', 28, 4.7, 11.8, -quarter);
   // Ściana warsztatu nad antresolą.
   k.deco('wh_wall_run', -16, 3.35, -8, 0, 0.72);
   poster(k, 'helmet', -12.1, 4.6, -7.98, 0);
@@ -1213,7 +1224,7 @@ function fittings(k) {
   }
   // Żebra blachy pocięłyby plakat, dlatego wisi na płycie.
   for (const [id, z] of [
-    ['helmet', -14.6],
+    ['helmet', -11.9],
     ['hands', 6.1],
   ]) {
     box(k, 27.96, 1.9, z, 0.3, 1.75, 1.25, 'machine', { walkable: false });
@@ -1238,7 +1249,7 @@ function fittings(k) {
   ])
     box(k, x, h / 2, z, w, h, d, 'metal', { visible: false, walkable: false });
   poster(k, 'robot', 12.6, 5.3, 13.73, Math.PI, 1.8);
-  poster(k, 'helmet', 13.0, 2.2, -37.98, 0);
+  poster(k, 'helmet', 12.78, 2.2, -37.98, 0, 1.18);
 }
 
 /** Świetliki: chłodna poświata nocy tnie bursztyn lamp wysokiego składowania. */
@@ -1555,7 +1566,7 @@ export default function generate() {
   });
   k.civilians.push({
     id: 'terminalWorker',
-    position: vec(-14.4, 0, 10.25),
+    position: vec(-14.4, 0, 10.9),
     yaw: -1.57,
   });
   k.civilians.push({
@@ -1570,7 +1581,7 @@ export default function generate() {
   });
   k.civilians.push({
     id: 'terminalWorker',
-    position: vec(27.25, 0, 6.2),
+    position: vec(24.8, 0, 4),
     yaw: -1.57,
   });
   k.civilians.push({
@@ -1606,6 +1617,11 @@ export default function generate() {
     spawnRing: { minM: 10, maxM: 22 },
   });
   k.arena.arenaMeta({ navigationCellM: 0.5 });
+  // Kieszeń za stołem i kratą: gracz wskakiwał i nie mógł wyjść, teraz stoi tam skrzynia.
+  box(k, 4.8, 0.7, -29.0, 0.68, 1.4, 0.86, 'container_graphite');
+  box(k, 4.8, 1.41, -29.0, 0.7, 0.04, 0.12, 'hivis');
+  finishRun(k.arena, 'run1');
+  fitBodies(k, { only: ['wh_pallet_rack', 'power_transformer', 'kz_hacker_desk', 'wh_workbench_weapons'] });
   return k.arena;
 }
 

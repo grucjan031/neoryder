@@ -1,6 +1,6 @@
 {
   "id": "escortTest",
-  "roomId": "arenaContainerPort",
+  "roomId": "prototypeYard",
   "prisoner": { "x": -140, "y": 0, "z": 40 },
   "evacuation": { "x": -62, "y": 0, "z": -8 },
   "pursuitWave": "pursuit",

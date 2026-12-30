@@ -174,6 +174,7 @@ export class EnemyFlinch {
   private readonly gun: boolean;
   private bossLeg = false;
   private snapAge = Infinity;
+  private snapStrength = 0;
   private snapPitch = 0;
   private snapRoll = 0;
   private stepAge = Infinity;
@@ -253,6 +254,10 @@ export class EnemyFlinch {
         this.snapAge === Infinity
       ) {
         this.snapAge = 0;
+        this.snapStrength = Math.max(
+          tuning.enemies.enemyMotions.flinchFloor,
+          Math.min(1, e.amount / tuning.vfx.enemyFlinchReferenceDamage),
+        );
         this.snapPitch = this.pitch;
         this.snapRoll = this.roll;
         return;
@@ -453,7 +458,7 @@ export class EnemyFlinch {
     const t = tuning.enemies.enemyMotions.headshot;
     const u = (this.snapAge - t.bodyDelayS) / t.bodyPeakS;
     return u > 0 && u < 5
-      ? Math.sin((Math.PI * (u < 1 ? u : (5 - u) / 4)) / 2)
+      ? this.snapStrength * Math.sin((Math.PI * (u < 1 ? u : (5 - u) / 4)) / 2)
       : 0;
   }
   applyRig(
@@ -482,9 +487,9 @@ export class EnemyFlinch {
     const gain = this.boss && !this.bossLeg ? t.bossHeadMult : 1;
     this.rotate(
       head,
-      gain * x[3]! + kick * rad * this.snapPitch,
+      gain * x[3]! + kick * rad * this.snapPitch * this.snapStrength,
       gain * x[4]!,
-      gain * x[5]! + kick * rad * this.snapRoll,
+      gain * x[5]! + kick * rad * this.snapRoll * this.snapStrength,
     );
     const sag = this.sagging * rad;
     if (sag) {

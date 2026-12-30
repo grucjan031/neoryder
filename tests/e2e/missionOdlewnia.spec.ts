@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  openMissionBriefing,
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+} from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
 test.beforeEach(async ({ page }) => {
@@ -86,7 +91,7 @@ test('Odlewnia: tablica po M05, starcia, arena Brandta, serwer, winda, debrief i
   await page.goto('/?scene=hub&debug=1&fx=lite');
   await openMissions(page);
   await expect(foundry).toBeEnabled();
-  await foundry.click();
+  await openMissionBriefing(page, foundry);
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Odprawa · Odlewnia',
   );

@@ -121,6 +121,27 @@ it('Z18: haker od fali 5 i wieżyczka od 6, najwyżej po dwie sztuki', () => {
 });
 
 describe('WaveDirector', () => {
+  it('ogranicza tylko pustą przerwę i nie wydłuża już rozpoczętego odliczania', () => {
+    for (const elapsed of [0, 1.5]) {
+      const c = setup({
+        ...small,
+        maxAlive: 3,
+        overlapAlive: 2,
+        emptyBreakCapS: 1,
+      });
+      c.director.start();
+      c.run(2.2);
+      c.kill(c.spawned[0]!.id);
+      c.run(elapsed);
+      expect(c.director.wave).toBe(1);
+      for (const s of c.spawned.slice(1)) c.kill(s.id);
+      c.run(Math.min(1, small.breakS - elapsed) - SIM_DT);
+      expect(c.director.wave).toBe(1);
+      c.run(2 * SIM_DT);
+      expect(c.director.wave).toBe(2);
+    }
+  });
+
   it('przerwa przed pierwszą falą, potem wave_started i spawn co interwał z limitem maxAlive', () => {
     const c = setup();
     c.director.start();

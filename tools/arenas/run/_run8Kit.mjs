@@ -228,8 +228,13 @@ export function cofferedCeilingSlab(
     const d = rect.maxZ - rect.minZ;
     const stepX = w >= 36 ? 12 : 8;
     const stepZ = d >= 36 ? 12 : 8;
-    for (let x = rect.minX + 4.5; x <= rect.maxX - 4.5; x += stepX) {
-      for (let z = rect.minZ + 4.5; z <= rect.maxZ - 4.5; z += stepZ) {
+    const margin = (span, step) => (span - Math.floor((span - 6) / step) * step) / 2;
+    for (let x = rect.minX + margin(w, stepX); x <= rect.maxX - 3; x += stepX) {
+      for (let z = rect.minZ + margin(d, stepZ); z <= rect.maxZ - 3; z += stepZ) {
+        // W narożnikach hali wiszą podłużne oprawy.
+        if (rect === ROOMS.R2 && Math.abs(x) > 15 && Math.abs(z) > 15) continue;
+        // W osi wejścia R1 pod stropem wiszą linki szyldu.
+        if (rect === ROOMS.R1 && x === 0 && z > 30) continue;
         deco(k, 'fus_ceiling_coffer_bay', x, yBottom - 0.36 - 0.65, z, 0);
         const beamCount = Math.max(
           1,

@@ -35,7 +35,7 @@ const places = [...talentIndex.values()];
 const nodes = places.map(({ node }) => node);
 
 describe('dane zakładek talentów', () => {
-  it('ma trzy zakładki po trzy ścieżki po pięć perków, w kolejności z kontraktu', () => {
+  it('ma trzy zakładki ze ścieżkami walki i Laboratorium, w kolejności z kontraktu', () => {
     expect([...talentTrees.keys()]).toEqual(['resonance', 'gunner', 'blade']);
     expect([...TREE_IDS]).toEqual(['resonance', 'gunner', 'blade']);
     expect([...talentTrees.values()].map(({ name }) => name)).toEqual([
@@ -43,12 +43,13 @@ describe('dane zakładek talentów', () => {
       'Strzelec',
       'Walka wręcz',
     ]);
-    for (const { paths } of talentTrees.values()) {
-      expect(paths).toHaveLength(3);
-      for (const { perks } of paths) expect(perks).toHaveLength(5);
+    for (const { paths, tree } of talentTrees.values()) {
+      expect(paths).toHaveLength(tree === 'gunner' ? 4 : 3);
+      for (const { perks, id } of paths)
+        expect(perks).toHaveLength(id === 'implantLab' ? 2 : 5);
     }
     expect(nodes.map(({ id }) => id)).toEqual(Object.keys(PERK_PARAMS));
-    expect(talentIndex.size).toBe(45);
+    expect(talentIndex.size).toBe(47);
   });
 
   it('opis perka to jedno zdanie z liczbami z danych, bez nazw chronionych', () => {
@@ -70,7 +71,7 @@ describe('dane zakładek talentów', () => {
   it('pierwszy perk każdej ścieżki daje tag buildu dla synergii', () => {
     for (const { node, tree, index } of places)
       expect(node.effects.tags ?? [], node.id).toEqual(
-        index === 0 ? [`#build_${tree.tree}`] : [],
+        index === 0 && node.id !== 'spareDie' ? [`#build_${tree.tree}`] : [],
       );
   });
 
@@ -267,7 +268,7 @@ describe('talenty w pokoju', () => {
     }
     expect(commands.execute('talent nope')).toContain('Podaj znany');
     commands.execute('talent all');
-    expect(scene.query('talents')).toHaveLength(45);
+    expect(scene.query('talents')).toHaveLength(47);
     expect(energy()).toBe(140);
     scene.step(SIM_DT, idle);
     commands.execute('talent reset');

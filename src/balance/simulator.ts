@@ -634,10 +634,20 @@ export function simulate(
       if (weapon) {
         // Zwolnienie spustu po strzale, ponawianie wciśnięć do końca cooldownu.
         const before = weapon.shots;
-        weapon.step(SIM_DT, { ...aim(), triggerHeld: !semiRelease });
-        if (!weapon.definition.automatic) {
+        const draws =
+          weapon.definition.fireMode === 'lob' && weapon.definition.draw;
+        weapon.step(SIM_DT, {
+          ...aim(),
+          triggerHeld: draws ? weapon.drawProgress < 1 : !semiRelease,
+        });
+        if (!draws && !weapon.definition.automatic) {
           if (semiRelease) semiRelease = false;
-          else if (weapon.shots > before) semiRelease = true;
+          else if (
+            weapon.shots > before ||
+            (weapon.definition.fireMode === 'projectile' &&
+              weapon.definition.echo)
+          )
+            semiRelease = true;
           else {
             // cool(0) zwalnia wejście, nie przesuwa czasu ani ciepła.
             weapon.cool(0);

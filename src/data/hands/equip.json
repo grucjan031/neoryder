@@ -1,0 +1,54 @@
+{
+  "weight": {
+    "pistol": 0.06,
+    "gadget": 0,
+    "revolver": 0.38,
+    "smg": 0.25,
+    "rifle": 0.53,
+    "energy": 0.59,
+    "shotgun": 0.76,
+    "sniper": 0.94,
+    "launcher": 1
+  },
+  "blade": {
+    "plasma": { "weight": 0.35, "end": 0.79 },
+    "fire": { "weight": 0.61, "end": 0.87 },
+    "electric": { "weight": 0.18, "end": 0.73 },
+    "mist": { "weight": 0.31, "end": 0.97 },
+    "twin": { "weight": 0.24, "end": 0.75 },
+    "staff": { "weight": 0.68, "end": 0.84 }
+  },
+  "electric": { "firstLength": 0.42, "firstEnd": 0.22, "secondStart": 0.38 },
+  "bolt": {
+    "railM": [0.009, 0.014, 0.056],
+    "slideM": [0.013, 0.012, 0.019],
+    "offsetM": -0.01,
+    "stripeScale": [0.06, 0.64, 0.24],
+    "stripeX": -0.51
+  },
+  "boltMountMm": {
+    "rifle_acrx": [-29, 60, -37],
+    "rifle_ak94": [-24, 44, -37],
+    "rifle_ar19": [-22, 44, -37],
+    "arc_caster": [-39, 68, -37],
+    "rifle_auga9": [-32, 60, -55],
+    "beam": [-55, 58, -40],
+    "blaster": [-23, 62, -40],
+    "cluster_launcher": [-66, 60, -37],
+    "mag_crossbow": [-31, 44, -40],
+    "emp_launcher": [-82, 60, -37],
+    "emp_pistol": [-23, 62, -37],
+    "rifle_famasf3": [-30, 46, -37],
+    "rifle": [-25, 44, -37],
+    "rifle_m260": [-34, 44, -37],
+    "pistol": [-20, 54, -37],
+    "rifle_qbz195": [-29, 46, -37],
+    "revolver": [-26, 68, -67],
+    "rifle_scarx": [-31, 60, -37],
+    "scatter": [-52, 60, -37],
+    "smg": [-26, 50, -37],
+    "sniper_rifle": [-20, 68, -37],
+    "stunner": [-23, 62, -37],
+    "rifle_svd30": [-20, 78, -37]
+  }
+}

@@ -3,10 +3,14 @@ import { missionCatalog } from '../world/missionCatalog';
 import { tuning } from '../core/tuning';
 import splashData from '../data/ui/splash.json';
 
-/** Splasharty Gracjana (`docs/fabula/splash`) w wersji zoptymalizowanej: `public/assets/splash/`. */
+const percent = z.number().min(0).max(100);
+
+/** Splasharty z `docs/fabula/splash` w wersji zoptymalizowanej w `public/assets/splash/`. */
 const splashSchema = z.object({
   file: z.string().regex(/^[a-z0-9-]+\.webp$/),
   title: z.string().min(1),
+  /** Wyrównanie przy object-fit: cover, w procentach od lewej i od góry. */
+  position: z.tuple([percent, percent]).optional(),
   /** Motywy pokoi (`src/data/themes`), do których obraz oczywiście pasuje. */
   themes: z.array(z.string()).optional(),
   /** Id pokoi (`src/data/rooms`), do których obraz oczywiście pasuje. */
@@ -16,6 +20,7 @@ const splashSchema = z.object({
   act: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
 });
 export type SplashEntry = z.infer<typeof splashSchema>;
+export type SplashArt = Pick<SplashEntry, 'file' | 'title' | 'position'>;
 export type SplashAct = SplashEntry['act'];
 
 /**
@@ -99,4 +104,8 @@ export function pickSplash(
 
 export function splashUrl(entry: Pick<SplashEntry, 'file'>): string {
   return `/assets/splash/${entry.file}`;
+}
+
+export function splashPosition({ position = [50, 50] }: SplashArt): string {
+  return `${position[0]}% ${position[1]}%`;
 }

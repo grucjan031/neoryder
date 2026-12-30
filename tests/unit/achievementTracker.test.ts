@@ -119,6 +119,16 @@ describe('AchievementTracker', () => {
     expect(tracker.tracked.flags).toEqual(['pierwsza-krew']);
   });
 
+  it('wybuch impulsu zalicza mistrzostwo łuku po zmianie broni', () => {
+    const t = setup({
+      base: { unlocked: [], counters: { kills_pulseBow: 149 } },
+    });
+    t.bus.emit('weapon_switched', { owner: PLAYER, weapon: 'rifle', slot: 0 });
+    t.hit(10, ['#gun', '#wybuch', '#explosion'], PLAYER, 'pulseBow');
+    t.kill(10);
+    expect(t.earned).toContain('mistrz-pulse-bow');
+  });
+
   it('przypisuje opóźniony wybuch do granatnika również po zmianie broni', () => {
     const { tracker, bus, hit, kill } = setup();
     bus.emit('weapon_switched', { owner: PLAYER, weapon: 'rifle', slot: 0 });

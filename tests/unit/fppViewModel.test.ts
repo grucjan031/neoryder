@@ -3,7 +3,12 @@ import { Group, Matrix4, Vector3 } from 'three';
 import { EventBus } from '../../src/core/events';
 import type { HeldItemView } from '../../src/combat/heldItem';
 import type { BladeView } from '../../src/combat/melee/plasmaBlade';
-import { twinBladesDefinition } from '../../src/combat/melee/bladeSchema';
+import { FppEquip } from '../../src/render/fppEquip';
+import { tuning } from '../../src/core/tuning';
+import {
+  plasmaBladeDefinition,
+  twinBladesDefinition,
+} from '../../src/combat/melee/bladeSchema';
 import { FppViewModel } from '../../src/render/fppViewModel';
 import { FppBlade } from '../../src/render/fppBlade';
 import { FppBlaster } from '../../src/render/fppBlaster';
@@ -51,7 +56,7 @@ describe('FppViewModel', () => {
       const [blade, gun, offhand] = view.root.children;
       expect(blade?.visible).toBe(shown === 'blade');
       expect(gun?.visible).toBe(shown === 'gun');
-      expect(offhand?.visible).toBe(false);
+      expect(offhand?.visible).toBe(shown === 'blade');
     },
   );
 
@@ -80,7 +85,7 @@ describe('FppViewModel', () => {
       held: 'blade',
       horizontalSpeed: 0,
     });
-    expect(view.root.children[2]?.visible).toBe(false);
+    expect(view.root.children[2]?.visible).toBe(true);
     bus.emit('power_used', { user: 1, power: 'push' });
     view.place(new Matrix4(), 0, {
       blade: idle,
@@ -110,6 +115,7 @@ describe('FppViewModel', () => {
     const gun = keep(new FppBlaster(bus, 1));
     const offhand = keep(new FppOffhand(bus, 1));
     const motion = new FppMotion();
+    const equip = new FppEquip(tuning.hands);
     await Promise.all([
       view.load(false),
       blade.load(false),
@@ -124,13 +130,36 @@ describe('FppViewModel', () => {
         swapping: true,
         swapT,
       };
-      const handMatrix = motion.place(camera, 1 / 60, 4, hands);
-      blade.place(handMatrix, idle);
       const shown = shownHeld(hands);
+      equip.update(
+        1 / 60,
+        shown,
+        hands,
+        undefined,
+        plasmaBladeDefinition,
+        false,
+        false,
+      );
+      const handMatrix = motion.place(camera, 1 / 60, 4, equip);
+      blade.place(
+        handMatrix,
+        idle,
+        1 / 60,
+        shown === 'blade',
+        shown === 'blade' ? equip : undefined,
+      );
       blade.root.visible &&= shown === 'blade';
       gun.root.visible = shown === 'gun';
-      gun.place(handMatrix, 1 / 60);
-      offhand.place(handMatrix, 1 / 60, shown, false, gun.supportMatrix());
+      gun.place(handMatrix, 1 / 60, 0, shown === 'gun' ? equip : undefined);
+      offhand.place(
+        handMatrix,
+        1 / 60,
+        shown,
+        false,
+        shown === 'blade' ? blade.supportMatrix() : gun.supportMatrix(),
+        gun.supportPose,
+        equip.open,
+      );
       view.place(camera, 1 / 60, {
         blade: idle,
         held: hands,
@@ -160,7 +189,8 @@ describe('FppViewModel', () => {
     await view.load(false);
     const parent = new Group();
     parent.add(view.root);
-    expect(unsubscribes).toHaveLength(7);
+    expect(bus.on).toHaveBeenCalledWith('weapon_draw', expect.any(Function));
+    expect(unsubscribes).toHaveLength(10);
     view.dispose();
     expect(unsubscribes.every((off) => off.mock.calls.length === 1)).toBe(true);
     expect(parent.children).toHaveLength(0);

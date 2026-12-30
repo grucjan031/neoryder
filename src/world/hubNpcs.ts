@@ -12,6 +12,7 @@ import {
 import type { FreeFloor, Passing, Shift } from './hubGiveWay';
 import type { HubNpcDef, NpcRoute, NpcAnimation } from './hubSchema';
 import type { HubFocusBox } from './hubStations';
+import type { NpcActivity } from './hubNpcActivities';
 
 const missionIdSchema = z.string().regex(/^[a-z0-9_-]+$/);
 
@@ -159,9 +160,10 @@ export function npcRootPosition(
   if (!isSeated(npc) || !npc.seat) return out;
   const { heightM, offset } = npc.seat;
   const scale = npc.scale ?? 1;
-  out.x += (Math.cos(yaw) * offset.x + Math.sin(yaw) * offset.z) * scale;
+  const width = scale * (npc.look?.girth ?? 1);
+  out.x += (Math.cos(yaw) * offset.x + Math.sin(yaw) * offset.z) * width;
   out.y += heightM + offset.y * scale;
-  out.z += (-Math.sin(yaw) * offset.x + Math.cos(yaw) * offset.z) * scale;
+  out.z += (-Math.sin(yaw) * offset.x + Math.cos(yaw) * offset.z) * width;
   return out;
 }
 
@@ -439,6 +441,12 @@ export class NpcRuntime {
   look: NpcLookState;
   previousBodyYaw: number;
   previousHeadYaw = 0;
+  previousTravelM = 0;
+  travelM = 0;
+  previousNod = 0;
+  nod = 0;
+  private nodLeftS = 0;
+  private greeted = false;
   readonly baseYaw: number;
   /** Bieżąca wstawka animacji (null = bazowa) i czas do jej końca lub do następnej. */
   idleClip: NpcAnimation | null = null;
@@ -461,6 +469,7 @@ export class NpcRuntime {
     readonly def: HubNpcDef,
     private readonly tuning: Tuning['hub'],
     rng: Rng = new Rng(def.id),
+    readonly activity?: NpcActivity,
   ) {
     this.idleRng = rng;
     this.idleLeftS = this.idleRng.float(0, this.tuning.npcIdleVarietyS[1] ?? 0);
@@ -482,7 +491,7 @@ export class NpcRuntime {
     playerOnLevel = true,
   ): void {
     if (this.def.bedRest || this.def.lying || this.def.asleep) return;
-    this.stepIdleVariety(dt, talking || speaking);
+    if (!this.activity) this.stepIdleVariety(dt, talking || speaking);
     Object.assign(this.previousPosition, this.position);
     this.previousBodyYaw = this.look.bodyYaw;
     this.previousHeadYaw = this.look.headYaw;
@@ -517,24 +526,69 @@ export class NpcRuntime {
         lookAt ?? player,
         dt,
         {
-          rangeM: this.faceBase
-            ? -1
-            : lookAt || (this.def.route && talking)
-              ? Infinity
-              : t.npcTurnRangeM,
+          rangeM:
+            this.faceBase || (!playerOnLevel && !lookAt && !talking)
+              ? -1
+              : lookAt || (this.def.route && talking)
+                ? Infinity
+                : t.npcTurnRangeM,
           turnSpeedRadS: t.npcTurnSpeedRadS,
           headMaxRad: t.npcHeadMaxRad,
-          bodyMaxRad: this.def.route
-            ? Math.PI
-            : isSeated(this.def)
-              ? t.npcSeatedBodyMaxRad
-              : t.npcStandBodyMaxRad,
+          bodyMaxRad: Math.min(
+            this.activity?.maxTurnRad ?? Math.PI,
+            this.def.route
+              ? Math.PI
+              : isSeated(this.def)
+                ? t.npcSeatedBodyMaxRad
+                : t.npcStandBodyMaxRad,
+          ),
         },
       );
       if (this.def.route) this.route.yaw = this.look.bodyYaw;
     }
     this.focus.position.x = this.position.x;
     this.focus.position.z = this.position.z;
+    this.previousTravelM = this.travelM;
+    if (this.def.route)
+      this.travelM += Math.hypot(
+        this.position.x - this.previousPosition.x,
+        this.position.z - this.previousPosition.z,
+      );
+    this.greet(dt, player, playerOnLevel, !!lookAt || speaking || talking);
+  }
+
+  /** Jedno skinienie po złapaniu kontaktu wzrokowego. Powrót dopiero spoza zasięgu spojrzenia. */
+  private greet(
+    dt: number,
+    player: Vec3,
+    onLevel: boolean,
+    busy: boolean,
+  ): void {
+    const t = this.tuning;
+    const dx = player.x - this.position.x,
+      dz = player.z - this.position.z;
+    const d2 = dx * dx + dz * dz;
+    this.previousNod = this.nod;
+    if (!onLevel || d2 > t.npcTurnRangeM ** 2) this.greeted = false;
+    else if (
+      !this.greeted &&
+      !busy &&
+      !this.controlled &&
+      !this.faceBase &&
+      !this.route.moving &&
+      d2 < t.npcNodRangeM ** 2 &&
+      Math.abs(
+        wrapAngle(Math.atan2(dx, dz) - this.look.bodyYaw - this.look.headYaw),
+      ) < t.npcNodConeRad
+    ) {
+      this.greeted = true;
+      this.nodLeftS = t.npcNodDurationS;
+    }
+    this.nodLeftS = Math.max(0, this.nodLeftS - dt);
+    this.nod =
+      this.nodLeftS > 0
+        ? Math.sin((Math.PI * this.nodLeftS) / t.npcNodDurationS) ** 2
+        : 0;
   }
   /** Krok po trasie z obejściem gracza: staje tylko wtedy, gdy obok nie ma miejsca. */
   private walkAround(

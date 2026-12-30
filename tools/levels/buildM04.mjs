@@ -8,6 +8,7 @@ import {
   slabStack,
   groundDecals,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'metal') => ({
   position: v(x, y, z),
@@ -26,6 +27,7 @@ const level = {
   name: 'Huty — bocznice klasy K',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'foundryRain',
   ambience: [
     { kind: 'screens', position: { x: 28, y: 2, z: 2 }, radiusM: 21 },
     { kind: 'generator', position: { x: 134, y: 1, z: -3 }, radiusM: 22 },
@@ -864,6 +866,76 @@ for (const [id, x, distance, after] of [
     ...(after ? { after: objective(after) } : {}),
   });
 groundDecals(level);
+{
+  const F = finisher(level);
+  F.repaint(55, 221, { lab_bunker_concrete: 'concrete_raw_cast' });
+  const RAIL = [
+    'trm_pallet_wrapped',
+    'met_switchgear',
+    'trm_tool_cart',
+    'city_generator',
+    'trm_crate_long',
+    'met_bench_station',
+  ];
+  F.hug(3, 55, RAIL, { lane: 4, clear: 5, space: 2 });
+  F.hug(57, 163, RAIL, { lane: 5, clear: 5, space: 2 });
+  F.hug(165, 219, RAIL, { lane: 5, clear: 5, space: 2 });
+  F.hug(
+    221,
+    258,
+    ['met_switchgear', 'fus_wall_pipe_manifold', 'met_vent_unit'],
+    { lane: 4, clear: 5, space: 2.4 },
+  );
+  F.scatter(
+    106,
+    162,
+    -13,
+    13,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 9, lane: 5.5 },
+  );
+  F.scatter(
+    166,
+    218,
+    -13,
+    13,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 9, lane: 5.5 },
+  );
+  F.brighten(57, 219, [-9, 9], { step: 14, near: 9 });
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   `src/data/levels/${ID}.json`,
   JSON.stringify(level, null, 2) + '\n',

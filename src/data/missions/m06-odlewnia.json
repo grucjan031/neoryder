@@ -13,7 +13,7 @@
     {
       "layer": 7,
       "type": "boss",
-      "roomId": "bossRoom",
+      "roomId": "boss1",
       "objectives": ["brandt", "server", "exit"],
       "final": true
     }

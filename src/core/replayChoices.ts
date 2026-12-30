@@ -5,6 +5,7 @@ export const choiceSchemas = {
   selectNode: z.tuple([id]),
   chooseEvent: z.tuple([id]),
   buy: z.tuple([id]),
+  reroll: z.tuple([id]),
   next: z.tuple([]),
   chooseReward: z.tuple([optionalId, optionalId]),
   rest: z.tuple([z.enum(['heal', 'upgrade']), optionalId]),

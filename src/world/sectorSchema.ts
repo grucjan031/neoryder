@@ -115,7 +115,8 @@ export const sectorEconomySchema = z.object({
   shopPrices: z.record(raritySchema, z.number().int().nonnegative()),
   shopHealPrice: z.number().int().nonnegative(),
   shopHealFraction: positive.max(1),
-  puzzleCredits: z.number().int().nonnegative(),
+  /** Kredyty zamiast implantu, gdy pula ofert jest pusta. */
+  emptyRewardCredits: z.number().int().nonnegative(),
   restHealFraction: positive.max(1),
 });
 
@@ -165,4 +166,3 @@ export type SectorDefinition = z.infer<typeof sectorSchema>;
 export function loadSector(data: unknown): SectorDefinition {
   return sectorSchema.parse(data);
 }
-export const loadSectorDefinition = loadSector;

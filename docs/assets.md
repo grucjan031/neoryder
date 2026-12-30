@@ -24,7 +24,7 @@ Wynik: `public/assets/models/<nazwa>.glb` oraz podglądy `tools/blender/previews
 | Ręce gracza (FPP)    | początek = nadgarstek, palce w spoczynku w **-Z**, wnętrze dłoni w **+Y**, przedramię w **+Z**                                                  |
 | Strona prawa postaci | **-X** (postać patrzy w +Z)                                                                                                                     |
 | Cieniowanie          | płaskie (flat), low-poly, bez tekstur                                                                                                           |
-| Budżet               | humanoid ≤ 13 800 trójkątów (ciało ≈ 4000), maszyna wroga ≤ 5000, rekwizyt ≤ 500, broń ≤ 1000 (szlif komiksowy 18.11: 488–940), ręka FPP ≤ 3000 |
+| Budżet               | humanoid ≤ 13 800 trójkątów (ciało ≈ 4000), maszyna wroga ≤ 5000, rekwizyt ≤ 500, broń FPP wg tabeli modeli poniżej, ręka FPP ≤ 3000 |
 
 ### Materiały (rozpoznawane po nazwie — shader stylu może je podmienić)
 
@@ -1114,12 +1114,31 @@ są bez zmian, obrys `frame` zmienił się o najwyżej 10 mm. Kontrola przenikan
 | `emp_launcher.glb` | gruba tuba, bęben ze świecącym pierścieniem komór i krzyżem X, żebrowana szyna             | `frame`, `trim`, `grip`, `heat_vents` (pierścienie), `heat_cell`, `muzzle`                                              | 936      |
 | `revolver.glb`     | Sześciokątna lufa, bęben z sześcioma gniazdami i pierścieniem, kurek i szczelina na żebrze | `frame`, `trim`, `grip`, `heat_vents`, `heat_cell`, `muzzle`, `support`                                                 | 712      |
 | `smg.glb`          | Druciana kolba, osłona lufy z oknami, magazynek z okienkiem i przedni chwyt                | jak `revolver`                                                                                                          | 548      |
+| `loom.glb` | Krosno, dwa obracające się bębny i wskaźnik kolejnej igły | `shuttle_l/r`, `ready_l/r` | 6044 |
+| `kinetic_scatter.glb` | Pędnik, podwójny zasobnik i ruchome łoże | `carriage`, `gauge_0`…`gauge_4`, `support` | 5816 |
+| `parallax.glb` | Paralaksa, ceramiczna osłona, obrotowy wskaźnik i dwie grupy pierścieni | `phase_wheel`, `gate_left`, `gate_right` | 4044 |
+| `pulse_bow.glb` | Łuk impulsowy z osobnymi ramionami, cięciwą i uchwytem impulsu | `limb_top/bottom`, `tip_top/bottom`, `string_top/bottom`, `nock`, `impulse` | 3448 |
 | `mag_crossbow.glb` | Bełt na podwójnej szynie, ramiona z cewkami i kolba szkieletowa                            | jak `revolver`                                                                                                          | 620      |
 | `blade_twin.glb`   | krótsza rękojeść, osłona-rogi wygięte ku klindze, cyjanowa listwa, kolec                   | jak `plasma_blade`: `hilt`, `grip`, `trim`, `emitter_ring`, `blade`, `blade_core`, `blade_tip`                          | 756      |
 | `blade_staff.glb`  | długa rękojeść (0,8 m), dwie szczeliny mocy przy chwycie, widełki emiterów                 | `hilt`, `grip`, `trim`; przód `blade`, `blade_core`, `blade_tip`; tył `blade_back`, `blade_back_core`, `blade_back_tip` | 980      |
 
-Budżet broni i rękojeści po szlifie: ≤ 3000 trójkątów (test `tests/unit/weaponModels.test.ts`);
-bronie palne mają 684–940 (budżet z tabeli wyżej: ≤ 1000, osobny test), rękojeści 756–980.
+Tabela powyżej dokumentuje pierwotny szlif komiksowy. Aktualne budżety FPP
+sprawdza `tests/unit/weaponModels.test.ts`.
+
+| Rodzina | Trójkąty na model |
+| --- | ---: |
+| Karabiny z `weapons_v2.py` | 6000–14 000 |
+| Pędnik, Paralaksa i Krosno z `special_weapons.py` | 3000–7000 |
+| Broń krótka z `weapons_v2.py` | 3000–7000 |
+| SMG, rozpraszacz, laser, EMP, łukomiot, granatnik kasetowy i kusza | 3000–4500 |
+| `sniper_rifle` | do 1000 |
+
+Profile siedmiu modeli w `tools/blender/weapon_details.py` korzystają z tej samej
+klasy `Shell` co karabiny. Generator scala detale z siatkami materiałów przed
+eksportem. Mocowania na tych modelach nadal wynikają z powierzchni GLB.
+Po eksporcie odśwież miniatury poleceniem `node tools/ui/weaponThumbs.mjs`
+z identyfikatorami zmienionych broni. Dla optyki podgląd pokazuje sam celownik
+od strony oka, bez przejściówek zależnych od konkretnego modelu.
 
 Pivoty `blade` i `blade_back` leżą u emiterów, długość ostrza 1 m przy skali 1 (skaluj po Z).
 
@@ -1368,7 +1387,79 @@ przy pierścieniu tokamaka (p036, p058) i „gołe szare prostopadłościany” 
 
 ## Splasharty ekranów ładowania
 
-`public/assets/splash/*.webp` to zoptymalizowane kopie ilustracji z `docs/fabula/splash` (oryginały zostają nietknięte; max 1600 px szerokości, WebP jakość do 78, budżet ≤ 300 KB na plik). Wygeneruj je ponownie: `python tools/splash/optimize.py` (wymaga Pillow). Lista tytułów i przypisań do motywów/pokoi: `src/data/ui/splash.json`.
+Katalog [splash.json](../src/data/ui/splash.json) łączy tytuły, akty i kadry z plikami w
+[`public/assets/splash/`](../public/assets/splash/). Źródła WebP 1920 × 1080 są w
+[`docs/fabula/splash/`](fabula/splash/). Kopie do gry mają 1600 × 900, jakość do 78
+i limit 300 KiB na plik. Do ponownego eksportu służy `python tools/splash/optimize.py`
+(wymaga Pillow). Po eksporcie porównaj również wagę każdej kopii z poprzednią wersją.
+
+W przeglądzie B6 zachowano 21 ilustracji Gracjana i wymieniono 36. Nowe kadry powstały
+w narzędziu imagegen na podstawie dotychczasowych ilustracji gry. Wspólny motyw to mocny
+tusz, chłodne cienie i lokalne światło lamp. Tytuły i porady nakłada interfejs.
+Zestaw w grze zmniejszył się z 14 309 574 do 10 550 770 B. Każdy wymieniony plik
+jest mniejszy od poprzednika, również w katalogu źródłowym.
+
+Werdykty dotyczą poprzednich wersji. Linki prowadzą do aktualnych ilustracji.
+
+| Plansza | Werdykt | Uzasadnienie i obecny kadr |
+|---|---|---|
+| [01. Neo-Ryd](../public/assets/splash/splash-01-neo-ryd.webp) | Zachowano | Sylweta motocykla prowadzi wzrok wzdłuż mokrej drogi do masztu. Panorama ma wyraźne plany. |
+| [02. Niecka](../public/assets/splash/splash-02-niecka.webp) | Zachowano | Skrót biegnącej postaci i odbicia na wodzie dobrze oddają prędkość. |
+| [03. Kamienna](../public/assets/splash/splash-03-kamienna.webp) | Wymieniono | Uśmiech i duże dłonie Tomasza nadawały scenie bajkowy ton. Teraz ogień wydobywa zmęczenie na jego twarzy. |
+| [04. Rampa](../public/assets/splash/splash-04-rampa.webp) | Zachowano | Czytelna poza pod uniesioną platformą. Magenta wyznacza zasięg Rezonansu. |
+| [05. Maszty](../public/assets/splash/splash-05-maszty.webp) | Zachowano | Niska perspektywa i czerwone wiązki sprawiają, że urządzenie dominuje nad patrolem. |
+| [06. Odlewnia](../public/assets/splash/splash-06-odlewnia.webp) | Wymieniono | Gładki pancerz Brandta przypominał zabawkę. Wytarte płyty odbijają teraz żar kadzi. |
+| [07. Ładunek](../public/assets/splash/splash-07-ladunek.webp) | Wymieniono | Uproszczone twarze osłabiały moment odkrycia. Spojrzenie Idy widać przez oszronione szkło kapsuły. |
+| [08. Bulwar](../public/assets/splash/splash-08-bulwar.webp) | Zachowano | Światła targu i gęsty tłum oddają skalę dzielnicy. Szyldy posługują się piktogramami. |
+| [09. Kwarantanna](../public/assets/splash/splash-09-kwarantanna.webp) | Wymieniono | Jaskrawa chmura i twarze w oknie przypominały kreskówkę. Strażnik z butlami zasłania wyjście spod folii. |
+| [10. Zakład Kalibracji](../public/assets/splash/splash-10-zaklad-kalibracji.webp) | Zachowano | Rytm kapsuł zbiega się na czerwonym rdzeniu. Samotna sylwetka określa skalę hali. |
+| [11. Nadajnik](../public/assets/splash/splash-11-nadajnik.webp) | Wymieniono | Dłoń Bajta zlewała się z osłoną sprzętu. Jego spojrzenie kieruje teraz uwagę na nadlatujące drony. |
+| [12. Sala Monitorów](../public/assets/splash/splash-12-sala-monitorow.webp) | Zachowano | Chłód monitorów kontrastuje ze światłem lampki. Powtarzalność ekranów służy scenie nadzoru. |
+| [13. Zaciemnienie](../public/assets/splash/splash-13-zaciemnienie.webp) | Wymieniono | Stopa ginęła w płaskim rozbryzgu. Teraz stojąca postać i ostrze odbijają się w wodzie. |
+| [14. Chór](../public/assets/splash/splash-14-chor.webp) | Wymieniono | Powtarzające się sylwetki żołnierzy i uproszczone twarze rozpraszały uwagę. Tłum widziany od tyłu patrzy na maszt. |
+| [15. Pion](../public/assets/splash/splash-15-pion.webp) | Wymieniono | Uproszczone dłonie i twarz przy aparaturze odciągały wzrok od zagrożenia. Bohaterowie obserwują drony z platformy. |
+| [16. Szczyt Masztu](../public/assets/splash/splash-16-szczyt-masztu.webp) | Wymieniono | Bieg w skrócie zacierał układ nóg. Nieruchoma sylwetka na pomoście podkreśla skalę czerwonego oka. |
+| [17. Kryjówka](../public/assets/splash/splash-17-epilog.webp) | Wymieniono | Grupowy portret miał zbyt pogodne, schematyczne twarze. Światło ognia i iskra skupiają uwagę na Idzie. |
+| [18. Neoryder](../public/assets/splash/splash-18-neoryder.webp) | Zachowano | Pochylenie motocykla, układ rąk i struga wody tworzą jeden czytelny łuk. |
+| [19. Winda towarowa](../public/assets/splash/splash-19-winda-towarowa.webp) | Wymieniono | Stopa przy rowerze wychodziła za krawędź podestu. Szerszy plan pokazuje ludzi na tle szybu. |
+| [20. Przepompownia](../public/assets/splash/splash-20-przepompownia.webp) | Wymieniono | Palce zlewały się z czapką. Teraz czapka leży obok zniczy, a światło pada na profil Szrona. |
+| [21. Port w Hutach](../public/assets/splash/splash-21-port-hut.webp) | Wymieniono | Kanciaste postacie wyglądały jak figurki. Nowy widok zza ramienia strażnika prowadzi do bramki skanera. |
+| [22. Ogrody Tarasu](../public/assets/splash/splash-22-ogrody-tarasu.webp) | Wymieniono | Splątane nogi sanitariuszy przy noszach psuły perspektywę. Kadr wzdłuż noszy zamyka maska strażnika. |
+| [23. Lądowiska Korony](../public/assets/splash/splash-23-ladowiska-korony.webp) | Wymieniono | Powielone nogi straży zlewały się z płytą. Na pierwszym planie zostały hełmy, a podwozie maszyny jest odsłonięte. |
+| [24. Bloki Bulwaru](../public/assets/splash/splash-24-bloki-bulwaru.webp) | Wymieniono | Scenki na balkonach były zbyt sielankowe. Małe sylwetki w oknach pokazują głębokość zabudowy. |
+| [25. Budka z makaronem](../public/assets/splash/splash-25-budka-z-makaronem.webp) | Wymieniono | Dłonie i naczynia przy ladzie nakładały się na siebie. Zostały parująca miska, hełm i kucharz w tle. |
+| [26. Warsztat Miry](../public/assets/splash/splash-26-warsztat-miry.webp) | Wymieniono | Palce przy rękojeści i dziecięce rysy Miry psuły zbliżenie. Ostrze spoczywa w imadle, światło odbija się w goglach. |
+| [27. Kącik Bajta](../public/assets/splash/splash-27-kacik-bajta.webp) | Wymieniono | Uproszczona twarz i klawiatura pod dłońmi wyglądały płasko. Profil Bajta oświetlają monitory z przebiegami sygnałów. |
+| [28. Poligon](../public/assets/splash/splash-28-poligon.webp) | Zachowano | Linia ostrza, rozłupany manekin i odłamki jednoznacznie pokazują kierunek cięcia. |
+| [29. Patrol dronów](../public/assets/splash/splash-29-patrol-dronow.webp) | Wymieniono | Bohaterowie mieli niemal identyczne profile, a wirniki były niespójne. Jeden czterowirnikowiec przeczesuje dach reflektorem. |
+| [30. Ściana tarcz](../public/assets/splash/splash-30-sciana-tarcz.webp) | Wymieniono | Szereg powielonych butów i karabinów wyglądał sztucznie. Zbliżenie na trzy hełmy i stykające się tarcze oddaje nacisk formacji. |
+| [31. Pojedynek](../public/assets/splash/splash-31-pojedynek.webp) | Zachowano | Punkt zetknięcia ostrzy i dwa odrębne kontury dobrze prowadzą wzrok. |
+| [32. Rezonans](../public/assets/splash/splash-32-rezonans.webp) | Zachowano | Kierunek uderzenia i odrzuceni przeciwnicy są czytelni również w małej skali. |
+| [33. Fabryka Akordu](../public/assets/splash/splash-33-fabryka-akordu.webp) | Zachowano | Perspektywa taśmy i chwytak nad detalem przekonująco pokazują produkcję. |
+| [34. Zalany tunel](../public/assets/splash/splash-34-zalany-tunel.webp) | Wymieniono | Chwyt latarni i rysy ewakuowanych były umowne. Kadr zza ramion dorosłego z dzieckiem pokazuje głębokość zalanego przejścia. |
+| [35. Gabinet w Koronie](../public/assets/splash/splash-35-gabinet-w-koronie.webp) | Zachowano | Postać przy szybie i odległa zabudowa tworzą czytelną różnicę skali. |
+| [36. Złomowisko](../public/assets/splash/splash-36-zlomowisko.webp) | Wymieniono | Maszyna wyglądała zabawkowo, a nogi robotników ginęły w złomie. Ciężar podkreślają siłowniki i lemiesz. |
+| [37. Ściana zaginionych](../public/assets/splash/splash-37-sciana-zaginionych.webp) | Wymieniono | Pseudozapisy na kartkach i dłonie przy zdjęciach odwracały uwagę. Zostały portret, świeca i papierowy żuraw. |
+| [38. Skok po dachach](../public/assets/splash/splash-38-skok-po-dachach.webp) | Wymieniono | Rozczapierzone rękawice i skrót stóp wyglądały nienaturalnie. Z boku widać fazę lotu i odległość między dachami. |
+| [39. Pralnia](../public/assets/splash/splash-39-pralnia.webp) | Wymieniono | Pancerz w bębnie nadawał scenie komiczny ton. Za szybą pralni widać sam mundur i samotną osobę na ławce. |
+| [40. Nielegalna klinika](../public/assets/splash/splash-40-nielegalna-klinika.webp) | Zachowano | Światło lampy precyzyjnie wyodrębnia zabieg, narzędzie i rękawice. |
+| [41. Kolejka do przychodni](../public/assets/splash/splash-41-kolejka-do-przychodni.webp) | Wymieniono | Otwarta dłoń na pierwszym planie miała nieczytelny układ palców. W centrum pozostały twarz i implant. |
+| [42. Dzieci w zaułku](../public/assets/splash/splash-42-dzieci-w-zaulku.webp) | Wymieniono | Przerysowane proporcje dzieci zmieniały nastrój ulicy. Dwie postacie stoją przy bramce, piłka leży w kałuży. |
+| [43. Tama](../public/assets/splash/splash-43-tama.webp) | Zachowano | Bryła zapory, piana i ciemne łodzie dają wyraźne poczucie skali. |
+| [44. Podstacja](../public/assets/splash/splash-44-podstacja.webp) | Wymieniono | Szczypce zlewały się z przewodem i palcami. Mira obserwuje patrol zza konstrukcji podstacji. |
+| [45. Dworzec](../public/assets/splash/splash-45-dworzec.webp) | Wymieniono | Skrzypaczka na walizce i śpiące dzieci tworzyły bajkową scenę. O dawnym występie przypomina futerał na ławce. |
+| [46. Akordowiec](../public/assets/splash/splash-46-akordowiec.webp) | Wymieniono | Gładkie segmenty zbroi przypominały figurkę. Zbliżenie na uszkodzony hełm zachowuje wizjer i unoszące się odłamki. |
+| [47. Rozstrojony](../public/assets/splash/splash-47-rozstrojony.webp) | Zachowano | Nienaturalny przechył ciała wynika z uszkodzenia pancerza. Sylweta pozostaje czytelna na tle korytarza. |
+| [48. Pokój przesłuchań](../public/assets/splash/splash-48-pokoj-przesluchan.webp) | Wymieniono | Kreskówkowa mina, pięści i imitacja pisma psuły napięcie. Teraz uwagę skupia spojrzenie spod lampy. |
+| [49. Magazyn chłodniczy](../public/assets/splash/splash-49-magazyn-chlodniczy.webp) | Zachowano | Wyraźny kontur rękawicy na oszronionej szybie i twarz za szkłem tworzą dwa osobne plany. |
+| [50. Radio Iskry](../public/assets/splash/splash-50-radio-iskry.webp) | Wymieniono | Palce na mapie i przy radiu wyglądały sztucznie. Zbliżenie łączy profil Bajta, słuchawki i wskaźnik odbiornika. |
+| [51. Pionowy cmentarz](../public/assets/splash/splash-51-pionowy-cmentarz.webp) | Zachowano | Pion nisz i światło pojedynczej świecy podkreślają samotność postaci. |
+| [52. Burza nad Masztem](../public/assets/splash/splash-52-burza-nad-masztem.webp) | Zachowano | Błyskawica wiąże maszt z łodzią. Odbicia nie zaburzają linii brzegu. |
+| [53. Snajper](../public/assets/splash/splash-53-snajper.webp) | Wymieniono | Broń i przedramię zlewały się z gzymsem. W nowym skrócie widać oko, mocowanie lunety i odbicie pasażu. |
+| [54. Kolej nadziemna](../public/assets/splash/splash-54-kolej-nadziemna.webp) | Zachowano | Bieg, bryła wagonu i zbliżający się wiadukt dobrze pokazują zagrożenie. |
+| [55. Rezonantka](../public/assets/splash/splash-55-rezonantka.webp) | Wymieniono | Dziecięce rysy i uproszczone dłonie osłabiały scenę. Profil Rezonantki i zawieszona kropla mieszczą się razem w pionie. |
+| [56. Bar Hutników](../public/assets/splash/splash-56-bar-hutnikow.webp) | Wymieniono | Splecione ręce i komiczne miny dominowały nad wnętrzem. Przyłbica i kubek herbaty przy oknie pokazują chwilę po zmianie. |
+| [57. Przed świtem](../public/assets/splash/splash-57-przed-switem.webp) | Zachowano | Światło świtu, sylweta na murku i odległe wieże domykają serię spokojnym kadrem. |
 
 ## Rezydencja Kurogane Arms (run7, etap B)
 

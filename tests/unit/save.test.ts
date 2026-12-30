@@ -576,6 +576,7 @@ describe('zapis v3: meta-progres F4', () => {
     };
     await rawSave(missionName, 'mission', {
       ...mission,
+      implants: ['overclockPlus'],
       saveVersion: 12,
       talents: OLD_TALENTS,
     });
@@ -775,7 +776,7 @@ describe('settings', () => {
       },
       autoReplay: true,
       autoResolution: true,
-      fxaa: false,
+      smoothEdges: true,
       mouseSensitivity: 1,
       fov: 90,
       masterVolume: 1,
@@ -832,5 +833,76 @@ describe('settings', () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     saveSettings(loadSettings());
     expect(warning).toHaveBeenCalled();
+  });
+});
+
+it('migruje implanty z v15 bez utraty kart przy kolizji rang', async () => {
+  const name = databaseName();
+  const state = createSampleRunState();
+  delete state.implantDice;
+  await rawSave(name, 'run', {
+    ...run,
+    saveVersion: 15,
+    run: {
+      ...state,
+      implants: [
+        'overclock',
+        'overclockPlus',
+        'servoTendonsApex',
+        'cryoVentsRare',
+        'stormSynapseEpic',
+      ],
+    },
+  });
+  const loaded = await createIndexedDbSaveStore(name).loadRun();
+  expect(loaded?.saveVersion).toBe(SAVE_VERSION);
+  expect(loaded?.run).toMatchObject({
+    ...state,
+    implants: expect.any(Array),
+    implantDice: 2,
+  });
+  expect(new Set(loaded?.run.implants).size).toBe(5);
+  expect(loaded?.run.implants).toEqual(
+    expect.arrayContaining([
+      'overclock',
+      'servoTendons',
+      'cryoVents',
+      'stormSynapse',
+    ]),
+  );
+});
+
+it('zachowuje nierozliczony wynik i identyczną listę implantów po migracji', async () => {
+  const name = databaseName();
+  const state = createSampleRunState();
+  delete state.implantDice;
+  state.implants = ['mirrorCoilPlus', 'mirrorCoil', 'servoTendonsEpic'];
+  const summary = {
+    outcome: 'victory',
+    seed: state.seed,
+    loadoutId: state.loadoutId,
+    elapsedS: state.elapsedS,
+    kills: state.stats.kills,
+    damage: state.stats.damage,
+    roomsCleared: 7,
+    elitesCleared: 2,
+    threatLevel: 1,
+    layerReached: 7,
+    implants: state.implants,
+  };
+  await rawSave(name, 'run', {
+    ...run,
+    saveVersion: 15,
+    run: state,
+    ended: { runId: 'legacy', summary },
+  });
+  const loaded = await createIndexedDbSaveStore(name).loadRun();
+  expect(loaded?.run.implants).toHaveLength(3);
+  expect(loaded?.run.implants).toEqual(
+    expect.arrayContaining(['mirrorCoil', 'servoTendons']),
+  );
+  expect(loaded?.ended).toMatchObject({
+    runId: 'legacy',
+    summary: { ...summary, implants: loaded?.run.implants },
   });
 });

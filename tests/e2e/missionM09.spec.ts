@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+  openMissionBriefing,
   LOAD_TIMEOUT,
   SIM_TIMEOUT,
   commandUntilFrozen,
@@ -78,7 +79,7 @@ test('M09: tablica, Nadia, pojmanie żywego Tymona, opaska, obrona i powrót do 
   await page.goto('/?scene=hub&debug=1&fx=lite');
   await openBoard(page);
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Odprawa · Brat',
   );

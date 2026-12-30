@@ -1,6 +1,6 @@
 // Dane ożywienia i dźwięku tła. Pozycje świateł, ognisk i przecieków muszą się zgadzać z układem,
 // dlatego oba pliki powstają razem z `hideout.json`.
-import { BAR, FORGE, PUMPS, SERVER, STORE } from './_shell.mjs';
+import { FORGE, PUMPS, SERVER, STORE } from './_shell.mjs';
 import { DORM_BUNKS, DORM_STOVE, DORM_Z } from './_dorm.mjs';
 import { TEA, WELL } from './_mentor.mjs';
 import { ARMORY, AXIS, DOL, FLOOR, HOSPITAL, PRESS } from './_dolna.mjs';
@@ -79,7 +79,6 @@ export function buildSoundscape() {
       at('generator', FORGE.x0 + 4, 5, 0, 13, 0.1),
       at('crowd', FIRE.x, 1.4, FIRE.z, 14, 0.5),
       at('crowd', -8, 1.4, 10, 13, 0.25),
-      at('jukebox', BAR.x0 + 0.6, 1.2, -15.2, 13),
       at('crowd', -5, 1.4, -18.5, 12, 0.75),
       at('cooking', STOVE_STEAM[1].x, 1.1, STOVE_STEAM[1].z, 9),
       // Sterylizator na palniku: ten sam bulgot co w kuchni, tylko cichszy.

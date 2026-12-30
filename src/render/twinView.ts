@@ -3,7 +3,6 @@ import {
   AnimationMixer,
   BufferAttribute,
   BufferGeometry,
-  CylinderGeometry,
   DoubleSide,
   Group,
   LoopOnce,
@@ -21,6 +20,7 @@ import type { AnimationAction, Object3D } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { EventBus } from '../core/events';
 import { reserveSteadyLights, SteadyLight } from './steadyLights';
+import { attachEchoBlade } from './echoBlade';
 import { tuning } from '../core/tuning';
 import type { BossPattern } from '../enemies/enemySchema';
 import { loadEnemyModel } from '../enemies/enemyView';
@@ -95,46 +95,7 @@ class BladeRig {
 
   constructor(own: <T extends { dispose(): void }>(x: T) => T, name: string) {
     const k = tuning.render.twin;
-    const core = new Mesh(
-      own(
-        new CylinderGeometry(k.bladeRadiusM, k.bladeRadiusM, 1, 8).translate(
-          0,
-          0.5,
-          0,
-        ),
-      ),
-      own(
-        new MeshBasicMaterial({ color: k.bladeCoreColor, toneMapped: false }),
-      ),
-    );
-    const glow = new Mesh(
-      own(
-        new CylinderGeometry(
-          k.bladeGlowRadiusM,
-          k.bladeGlowRadiusM * 0.85,
-          1.04,
-          10,
-        ).translate(0, 0.5, 0),
-      ),
-      own(glowSurface(k.bladeColor, 0.75)),
-    );
-    const haze = new Mesh(
-      own(
-        new CylinderGeometry(
-          k.bladeGlowRadiusM * 2.4,
-          k.bladeGlowRadiusM * 1.6,
-          1.1,
-          10,
-        ).translate(0, 0.5, 0),
-      ),
-      own(glowSurface(k.bladeColor, 0.18)),
-    );
-    for (const mesh of [core, glow, haze]) {
-      mesh.userData.noOutline = true;
-      mesh.frustumCulled = false;
-      mesh.name = name;
-      this.blade.add(mesh);
-    }
+    attachEchoBlade(this.blade, name, k, own);
     this.light = new SteadyLight(k.bladeColor, k.bladeLightRangeM);
     this.blade.visible = false;
 

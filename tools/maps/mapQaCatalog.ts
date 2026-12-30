@@ -1,6 +1,7 @@
 import { loadRoom } from '../../src/world/roomSchema';
 import hideout from '../../src/data/hub/hideout.json';
 import type { QaMapData } from '../../src/world/mapQa';
+import { EXPANDED_HUB, expandedHubLayout } from './hubRoom';
 
 const files = import.meta.glob<unknown>('../../src/data/rooms/*.json', {
   eager: true,
@@ -30,12 +31,16 @@ for (const [path, data] of Object.entries(files).sort(([a], [b]) =>
 }
 // Kryjówka ma własny schemat (hubSchema), ale te same bloki, modele i dekoracje.
 // Obrót modelu bloku nazywa się tu `yaw`, a w pokojach `modelYaw`.
-qaMaps.set('hideout', {
-  ...hideout,
-  blocks: hideout.blocks.map((block) =>
-    'yaw' in block ? { ...block, modelYaw: block.yaw } : block,
-  ),
-} as unknown as QaMapData);
+const hubQa = (layout: { blocks: readonly object[] }): QaMapData =>
+  ({
+    ...layout,
+    blocks: layout.blocks.map((block) =>
+      'yaw' in block ? { ...block, modelYaw: block.yaw } : block,
+    ),
+  }) as unknown as QaMapData;
+qaMaps.set('hideout', hubQa(hideout));
+// Wszystkie sale, pełny stan osobowy i ukończona kampania.
+qaMaps.set(EXPANDED_HUB, hubQa(expandedHubLayout()));
 /** Poziomy misji: sprawdzane na żądanie po id (`m04-…` albo skrót `m04`), poza `--all`. */
 export const qaLevels = new Map<string, QaMapData>();
 for (const [path, data] of Object.entries(

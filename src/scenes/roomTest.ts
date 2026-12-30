@@ -3,6 +3,7 @@ import type { GameContext } from '../core/context';
 import type { RunState } from '../core/runTypes';
 import { z } from 'zod';
 import indoorTest from '../data/scenes/indoorTest.json';
+import prototypeYard from '../data/scenes/prototypeYard.json';
 import { loadRoom } from '../world/roomSchema';
 import { loadWaves } from '../world/waves';
 import type { WavesDefinition } from '../world/waves';
@@ -10,6 +11,7 @@ import { vec3Schema } from '../world/roomSchema';
 import type { RoomDefinition } from '../world/roomSchema';
 import { roomDefinitions } from '../world/rooms';
 import { threatLevelDef } from '../world/threat';
+import { isAvailableBlade } from '../combat/melee/bladeSchema';
 import { loadoutDefinitions } from '../progression/loadout';
 import playerData from '../data/scenes/roomPlayer.json';
 import wavesData from '../data/waves/roomTest.json';
@@ -58,7 +60,9 @@ export function roomTestRun(
 }
 
 export function testRoomById(id: string): RoomDefinition | undefined {
-  return id === indoorTest.id ? loadRoom(indoorTest) : roomDefinitions.get(id);
+  if (id === indoorTest.id) return loadRoom(indoorTest);
+  if (id === prototypeYard.id) return loadRoom(prototypeYard);
+  return roomDefinitions.get(id);
 }
 
 export function createRoomTest(
@@ -76,6 +80,9 @@ export function createRoomTest(
     ? { ...baseRoom, playerSpawn: wall.playerSpawn }
     : baseRoom;
   const run = roomTestRun(room, params);
+  const blade = params.get('blade');
+  if (blade && isAvailableBlade(blade))
+    run.loadout = { ...run.loadout, blade, startHeld: 'blade' };
   const waves = loadWaves({
     ...wavesData,
     spawnPoints: room.spawnPoints,
@@ -133,26 +140,4 @@ class RoomTest extends RoomScene {
     this.offWall?.();
     super.dispose();
   }
-}
-
-export function createPuzzleTest(): RoomScene {
-  const params = new URLSearchParams(
-    typeof location === 'undefined' ? '' : location.search,
-  );
-  const roomId = params.get('room') ?? 'puzzlePlate';
-  const room = roomDefinitions.get(roomId);
-  if (!room?.puzzle) throw new Error(`Nieznana zagadka: ${roomId}`);
-  const run = roomTestRun(room, params);
-  if (!params.has('loadout'))
-    run.loadout = { ...run.loadout, powers: ['grab'] };
-  return new PuzzleTest(
-    room,
-    run,
-    { ...wavesData, spawnPoints: [], waves: [] },
-    { retry: true },
-  );
-}
-
-class PuzzleTest extends RoomScene {
-  override readonly id = 'puzzle-test';
 }

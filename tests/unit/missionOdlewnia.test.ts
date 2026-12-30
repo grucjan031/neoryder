@@ -9,6 +9,8 @@ import { CommandRegistry } from '../../src/ui/debugCommands';
 import { missionDefinitions } from '../../src/world/missions';
 import { MissionObjectives } from '../../src/world/missionObjectives';
 import { loadMission, missionSchema } from '../../src/world/missionSchema';
+import bossRoomData from './fixtures/bossRoom.json';
+import { loadRoom } from '../../src/world/roomSchema';
 import { roomDefinitions } from '../../src/world/rooms';
 import { RunManager } from '../../src/world/run';
 import data from '../../src/data/missions/m06-odlewnia.json';
@@ -33,7 +35,7 @@ it('M06: kontrakt danych misji liniowej — poziom, wymagania, nagrody i bez pó
     {
       layer: 7,
       type: 'boss',
-      roomId: 'bossRoom',
+      roomId: 'boss1',
       objectives: ids,
       final: true,
     },
@@ -119,7 +121,7 @@ it.each([true, false])(
               next: [],
               ...(isMission
                 ? {
-                    fixed: { roomId: 'bossRoom', objectives: ids, final: true },
+                    fixed: { roomId: 'boss1', objectives: ids, final: true },
                   }
                 : {}),
             },
@@ -131,7 +133,7 @@ it.each([true, false])(
     run.selectNode('boss');
     const signal = vi.fn();
     const scene = new RoomScene(
-      roomDefinitions.get('bossRoom')!,
+      loadRoom(bossRoomData),
       run.state,
       {
         id: 'boss',

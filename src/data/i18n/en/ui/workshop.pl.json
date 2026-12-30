@@ -56,13 +56,6 @@
       "mistrzowski": "Masterwork"
     }
   },
-  "extraction": {
-    "title": "Module extraction",
-    "choose": "Choose one module from run {seed}.",
-    "claim": "Extract {name}",
-    "saved": "Module unlocked. Install it in your loadout.",
-    "retry": "Retry extraction save"
-  },
   "unlocks": {
     "title": "Other unlocks",
     "owned": "Owned",
@@ -119,6 +112,7 @@
     "slotLimitHint": "Limit: {n} attachments per weapon. Remove one to use this socket."
   },
   "bladeNames": {
+    "cisza": "Silence",
     "voltBlade": "Electric blade",
     "infernoBlade": "Inferno blade",
     "plasmaBlade": "Plasma blade",
@@ -139,8 +133,7 @@
       "weapon": "Arsenal",
       "module": "Attachments",
       "equipment": "Equipment",
-      "unlocks": "Unlocks",
-      "extraction": "Extraction"
+      "unlocks": "Unlocks"
     },
     "pickHint": "Select an item from the list.",
     "priceFree": "free",
@@ -204,6 +197,9 @@
     "rangeM": "Range",
     "chainCount": "Chain jumps",
     "chainFalloff": "Damage loss per jump",
+    "drawS": "Draw time",
+    "perfectS": "Perfect release window",
+    "perfectBonus": "Perfect release bonus",
     "explosionDamage": "Blast damage",
     "radiusM": "Blast radius",
     "clusterCount": "Submunitions",
@@ -247,6 +243,10 @@
     "r90": "One huge shot for emergencies. Weak at range.",
     "arcCaster": "Arcs to nearby enemies in sight.",
     "clusterLauncher": "Each canister scatters four explosive charges on impact.",
+    "kineticScatter": "Move 5 m to fill all five cells. Firing spends your charge for up to 120% extra damage and 55% tighter spread.",
+    "loom": "Hit two points 1.25–14 m apart. Each wire lasts 9 s and deals 91 damage once per enemy. Set up to three wires and switch weapons.",
+    "parallax": "Dash after firing. A stronger echo fires from your new position at the original aim point. Switching weapons cancels it.",
+    "pulseBow": "Hold LMB and release to launch an explosive pulse. Release on the white flash for bonus damage. No sights or heat.",
     "crossbow": "Bolts pierce up to four targets and briefly stun them.",
     "emp": "Lobbed grenades deal area damage and overload electronics.",
     "sniper": "One powerful shot punches through multiple targets.",
@@ -255,6 +255,11 @@
     "empPistol": "EMP pulse in a cone: shoots down drones, jams turrets, harmless to infantry."
   },
   "arsenal": {
+    "fragments": {
+      "one": "Collect {n} more fragment for the Binder",
+      "few": "Collect {n} more fragments for the Binder",
+      "many": "Collect {n} more fragments for the Binder"
+    },
     "drop": "Run reward only",
     "ratings": {
       "damage": "Damage",

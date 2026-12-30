@@ -104,6 +104,8 @@ interface EventFacts {
 export class AudioSystem {
   private ctx: AudioBackend | null = null;
   private master: GainNode | null = null;
+  private deathFilter?: BiquadFilterNode;
+  private muffled = false;
   private noise: AudioBuffer | null = null;
   private readonly rng: Rng;
   private readonly voices: Voice[] = [];
@@ -347,7 +349,30 @@ export class AudioSystem {
     };
   }
 
-  /** Odtwarza dźwięk po nazwie; point = źródło w świecie (panorama, odległość). */
+  /** Filtr na wspólnej szynie obejmuje także efekty uruchomione przed śmiercią. */
+  setMuffled(active: boolean): void {
+    this.muffled = active;
+    const { ctx, master } = this;
+    if (!ctx || !master || !!this.deathFilter === active) return;
+    master.disconnect();
+    if (active) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(ctx.sampleRate / 2, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(
+        this.opts.tuning.audio.deathCutoffHz,
+        ctx.currentTime + this.opts.tuning.audio.deathFilterS,
+      );
+      master.connect(filter);
+      filter.connect(ctx.destination);
+      this.deathFilter = filter;
+    } else {
+      this.deathFilter?.disconnect();
+      this.deathFilter = undefined;
+      master.connect(ctx.destination);
+    }
+  }
+
   updateVolume(): void {
     if (!this.master || !this.ctx) return;
     this.master.gain.setValueAtTime(
@@ -455,6 +480,12 @@ export class AudioSystem {
   }
 
   private onEvent(event: SfxEvent, payload: GameEvents[SfxEvent]): void {
+    // Naciąg emituje perfect=true tylko na wejściu w okno premii.
+    if (
+      event === 'weapon_draw' &&
+      !(payload as GameEvents['weapon_draw']).perfect
+    )
+      return;
     const facts = this.facts(event, payload);
     for (const rule of this.def.rules) {
       if (rule.event !== event) continue;
@@ -597,6 +628,9 @@ export class AudioSystem {
       }
       case 'melee_swing':
         return { actor: (p as GameEvents['melee_swing']).attacker };
+      case 'weapon_link':
+      case 'weapon_echo':
+      case 'weapon_draw':
       case 'weapon_fired': {
         const e = p as GameEvents['weapon_fired'];
         return { actor: e.owner, weapon: e.weapon };
@@ -724,6 +758,7 @@ export class AudioSystem {
     this.ctx = ctx;
     this.master = ctx.createGain();
     this.master.connect(ctx.destination);
+    if (this.muffled) this.setMuffled(true);
     this.noise = createNoiseBuffer(ctx, () => this.rng.next());
     this.loops = new LoopLibrary(
       ctx,

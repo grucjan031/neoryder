@@ -30,7 +30,25 @@ import { spreadDirection } from './fireModes/spread';
 import type { WeaponDefinition } from './weaponSchema';
 import { blasterDefinition } from './weaponSchema';
 
+type TripwireConfig = NonNullable<
+  Extract<WeaponDefinition, { fireMode: 'projectile' }>['tripwire']
+>;
+
+export interface Tripwire {
+  from: Vec3;
+  to?: Vec3;
+  owner: EntityId;
+  weapon: string;
+  damage: number;
+  tags: readonly string[];
+  config: TripwireConfig;
+  remainingS: number;
+  flashS: number;
+  hit: Set<EntityId>;
+}
+
 export interface ProjectileSpec {
+  tripwire?: TripwireConfig;
   damageFalloff?: Extract<
     WeaponDefinition,
     { fireMode: 'projectile' }
@@ -89,6 +107,7 @@ export interface ProjectileHit {
 export type ProjectileInterceptor = (hit: ProjectileHit) => boolean;
 
 interface Projectile {
+  tripwire?: TripwireConfig;
   distanceM: number;
   damageFalloff?: Extract<
     WeaponDefinition,
@@ -138,6 +157,95 @@ export class ProjectileSystem {
   private readonly pool: Projectile[];
   private readonly interceptors: ProjectileInterceptor[] = [];
   private sequence = 0;
+  private readonly wires: Tripwire[] = [];
+
+  get tripwires(): readonly Readonly<Tripwire>[] {
+    return this.wires;
+  }
+
+  pendingPin(owner: EntityId): boolean {
+    return this.wires.some((w) => w.owner === owner && !w.to);
+  }
+
+  private plant(p: Projectile, point: Vec3, normal: Vec3): void {
+    const config = p.tripwire;
+    // Przebicie i rykoszet nie tworzą kolejnych zaczepów tej samej igły.
+    p.tripwire = undefined;
+    if (!config || !p.weaponId || p.team !== 'player') return;
+    const pin = add(point, scale(normal, config.offsetM));
+    const i = this.wires.findIndex((w) => w.owner === p.owner && !w.to);
+    const first = i < 0 ? undefined : this.wires.splice(i, 1)[0];
+    const span = first ? distance(first.from, pin) : 0;
+    const connects =
+      first &&
+      span >= config.minSpanM &&
+      span <= config.maxSpanM &&
+      !this.wallBetween(first.from, pin);
+    if (connects) {
+      const oldest = this.wires.findIndex((w) => w.to);
+      if (this.wires.length >= this.tuning.weapons.maxTripwires && oldest >= 0)
+        this.wires.splice(oldest, 1);
+    }
+    this.wires.push({
+      owner: p.owner,
+      weapon: p.weaponId,
+      config,
+      tags: p.tags,
+      from: connects ? first.from : pin,
+      to: connects ? pin : undefined,
+      damage: connects
+        ? ((first.damage + p.damage) * config.damageScale) / 2
+        : p.damage,
+      remainingS: config.durationS,
+      flashS: 0,
+      hit: new Set(),
+    });
+    if (connects)
+      this.bus.emit('weapon_link', { owner: p.owner, weapon: p.weaponId });
+  }
+
+  private stepWires(dt: number): void {
+    for (let i = this.wires.length - 1; i >= 0; i--) {
+      const wire = this.wires[i]!;
+      wire.remainingS -= dt;
+      wire.flashS = Math.max(0, wire.flashS - dt);
+      const { from, to, owner, config } = wire;
+      if (wire.remainingS <= 0 || (to && this.wallBetween(from, to))) {
+        this.wires.splice(i, 1);
+        continue;
+      }
+      if (!to) continue;
+      const dir = normalize(sub(to, from));
+      const diameter = 2 * config.radiusM;
+      const { hits } = this.sweepRibbon(
+        from,
+        dir,
+        distance(from, to),
+        diameter,
+        diameter,
+      );
+      for (const { entity, colliderHandle } of hits) {
+        if (
+          wire.hit.has(entity) ||
+          !this.damage.canDamage(owner, entity) ||
+          this.damage.health(entity)?.dead
+        )
+          continue;
+        const collider = this.world.getCollider(colliderHandle);
+        if (!collider) continue;
+        wire.hit.add(entity);
+        wire.flashS = this.tuning.weapons.wireView.rippleS;
+        this.damage.deal(entity, {
+          source: owner,
+          weaponId: wire.weapon,
+          amount: wire.damage,
+          tags: wire.tags,
+          point: { ...collider.translation() },
+          dir,
+        });
+      }
+    }
+  }
 
   constructor(
     private readonly world: World,
@@ -222,6 +330,7 @@ export class ProjectileSystem {
       id,
       powerId: spec.powerId,
       weaponId: spec.weaponId,
+      tripwire: spec.tripwire,
       owner: spec.owner,
       team: spec.team,
       firearmKnockback: spec.team === 'player' && spec.tags.includes('#gun'),
@@ -449,6 +558,7 @@ export class ProjectileSystem {
   step(dt: number): void {
     if (!(dt > 0)) return;
     const endOrder = this.sequence;
+    if (this.wires.length) this.stepWires(dt);
     for (const p of this.pool) {
       if (p.id === null || p.order >= endOrder) continue;
       if (p.attachment) {
@@ -572,6 +682,7 @@ export class ProjectileSystem {
               owner: p.owner,
               tags: p.tags,
             });
+          if (p.tripwire) this.plant(p, point, hit.normal);
           if (!box && p.ricochetsRemaining > 0) {
             const normal = hit.normal;
             const dot =
@@ -841,6 +952,7 @@ export class ProjectileSystem {
   }
 
   dispose(): void {
+    this.wires.length = 0;
     for (const p of this.pool) this.release(p);
   }
 

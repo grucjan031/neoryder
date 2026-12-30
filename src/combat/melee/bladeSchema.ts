@@ -54,6 +54,20 @@ const elementSchema = z
 
 export const bladeSchema = z.object({
   element: elementSchema.optional(),
+  mist: z.object({ glow: tint, core: tint }).optional(),
+  concealment: z
+    .object({
+      delayS: positive,
+      opacity: positive.max(1),
+      sightM: positive,
+      halfAngleDeg: positive.max(180),
+      revealM: positive,
+      revealHalfAngleDeg: positive.max(180),
+      minMultiplier: positive,
+      maxMultiplier: positive,
+    })
+    .refine((c) => c.minMultiplier <= c.maxMultiplier)
+    .optional(),
   id: z.string().min(1),
   hidden: z.boolean().default(false),
   upgradeable: z.boolean().default(true),

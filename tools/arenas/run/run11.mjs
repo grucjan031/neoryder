@@ -49,7 +49,7 @@ function mechanisms() {
         {
           kind: 'switch',
           look: 'button',
-          position: vec(3.7, 1.35, -22.4),
+          position: vec(3.7, 1.35, -21.04),
           yaw: -Math.PI / 2,
         },
       ],
@@ -163,14 +163,14 @@ export default function generate() {
     {
       id: 'calibration-booth-arc',
       kind: 'electric_field',
-      position: { x: 6.7, y: 1, z: 4.7 },
+      position: { x: 7.35, y: 1, z: 4.7 },
       size: { x: 2.2, y: 2, z: 2.2 },
       cycle: { onS: 2.6, offS: 2.6 },
     },
     {
       id: 'surveillance-console-arc',
       kind: 'electric_field',
-      position: { x: 2.4, y: 1, z: -37.25 },
+      position: { x: 5.4, y: 1, z: -38.35 },
       size: { x: 2.2, y: 2, z: 2.2 },
       cycle: { onS: 2.4, offS: 2.8 },
     },
@@ -190,7 +190,7 @@ export default function generate() {
   k.civilians.push({ id: 'cmdClerk', position: vec(-11.3, 0, 31.2), yaw: 0 });
   k.civilians.push({ id: 'cmdOfficer', position: vec(11.3, 0, 31.2), yaw: 0 });
   snapToWalls(k);
-  fitBodies(k);
+  fitBodies(k, { include: ['off_office_chair', 'res_security_console'] });
   k.finish({
     zones: [
       ['Aula', hall, 'open'],

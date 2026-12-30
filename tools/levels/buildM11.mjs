@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 const id = 'm11-nadajnik';
 const bounds = JSON.parse(
   readFileSync('src/data/render/mapModelBounds.json', 'utf8'),
@@ -24,7 +26,8 @@ const level = {
   id,
   name: 'Bulwar — dach nadajnika',
   theme: 'neonStreet',
-  weather: 'rain',
+  weather: 'roofRain',
+  staticBatching: true,
   type: 'combat',
   ambience: [
     { kind: 'radio', position: { x: 43, y: 2, z: 3 }, radiusM: 22 },
@@ -356,6 +359,22 @@ for (const [x, z] of [
     block(x, 3.1, z - 1.6, 6.4, 1.2, 0.3);
   }
 }
+// Powrót z półki pod gzymsami: dwa biegi pod mur, ze szczytu schodzi się na dach.
+for (const [x0, dir] of [
+  [103, -1],
+  [137, 1],
+])
+  for (let i = 0; i < 12; i++)
+    block(
+      x0 + dir * (i + 0.5) * 0.45,
+      0.12 * (i + 1),
+      26.2,
+      0.45,
+      0.24 * (i + 1),
+      1.6,
+      'steel_grating',
+      { walkable: true },
+    );
 for (let i = 0; i < 8; i++)
   block(151 + i, 0.12 * (i + 1), 0, 1, 0.24 * (i + 1), 8, 'steel_grating', {
     walkable: true,
@@ -364,6 +383,8 @@ for (let i = 0; i < 8; i++)
   block(159 + i, 0.12 * (8 - i), 0, 1, 0.24 * (8 - i), 8, 'steel_grating', {
     walkable: true,
   });
+// Kieszeń między pawilonami za słupem billboardu nie ma wyjścia.
+block(183, 1.8, 12.95, 1.6, 3.6, 1);
 block(189, 7.3, 12.25, 15.3, 6.3, 0.32);
 for (const x of [183, 195]) block(x, 2.2, 12.25, 0.3, 4.4, 0.3);
 sign('holo', 'holo_helixa', 189, 7.3, 12.06, 15, 6, blue);
@@ -714,6 +735,184 @@ for (const [key, x, p] of [
     ...(x === 174 ? { after: { kind: 'objective', id: 'transmisja' } } : {}),
   });
 }
+{
+  const F = finisher(level);
+  // Attyki z gładkiej blachy ciągnęły się po 50 m; tynk i płyty dzielą je na dzielnice dachu.
+  F.repaint(0, 60, { metal: 'run1_wall_sheet' }, (b) => b.size.y === 2.8);
+  F.repaint(60, 146, { metal: 'concrete_raw_cast' }, (b) => b.size.y === 2.8);
+  F.repaint(146, 205, { metal: 'run31_concrete' }, (b) => b.size.y === 2.8);
+  const side = (s, face) => ({ axis: 'x', face: s * face, into: -s });
+  const ROOF = [
+    'city_roof_hvac_unit',
+    'met_switchgear',
+    'city_generator',
+    'roof_chimney_stack',
+    'city_crates',
+    'trm_control_cabinet',
+  ];
+  const LINK = [
+    'city_vending',
+    'met_bench_station',
+    'city_dumpster',
+    'met_switchgear',
+    'city_trash_bags',
+  ];
+  const SHOP = [
+    'city_vending',
+    'met_kiosk_shutter',
+    'met_booth_table',
+    'city_stall',
+    'city_trash_bags',
+    'met_stall_parts',
+  ];
+  for (const [x, z] of [
+    [27, -4.6],
+    [39, 4.6],
+    [52, -4.6],
+    [66, 8.5],
+    [80, -8.8],
+    [90, 8.5],
+    [99, -9],
+    [107, 20],
+    [115, -13],
+    [128, -19],
+    [131, 11],
+    [141, 13],
+    [141, -9],
+    [180, 8],
+    [184, -10],
+    [196, 9],
+  ])
+    F.post(x, z, {
+      yaw: z < 0 ? 0 : Math.PI,
+      color: x > 170 ? '#ffd3a0' : '#ffe6c4',
+    });
+  for (const s of [-1, 1]) {
+    const flip = (l) => (s < 0 ? l : [...l].reverse());
+    F.row(side(s, 5.7), 21, 59, flip(LINK), { aisle: 2.2, space: 2.4 });
+    F.row(side(s, 10.7), 61, 94, flip(ROOF), { aisle: 2.2, space: 2 });
+    F.row(side(s, 24.7), 97, 143, flip(ROOF), { aisle: 2.4, space: 3 });
+    F.row(side(s, 13.7), 176, 203, flip(SHOP), { aisle: 2.2, space: 1.6 });
+    F.row(
+      { axis: 'z', face: 95.4, into: 1 },
+      s < 0 ? -20 : 12,
+      s < 0 ? -12 : 20,
+      ROOF,
+      { aisle: 2.2, space: 2 },
+    );
+    F.row(
+      { axis: 'z', face: 144.6, into: -1 },
+      s < 0 ? -20 : 8,
+      s < 0 ? -8 : 20,
+      ROOF,
+      { aisle: 2.2, space: 2 },
+    );
+  }
+  for (const [m, x, z, yaw, scale] of [
+    ['roof_skylight', 104, -15, 0],
+    ['roof_skylight', 134, -14, 0],
+    ['roof_skylight', 108, 14, 0],
+    ['city_satellite_cluster', 111, -18.5, 0.6],
+    ['city_satellite_cluster', 135, 17, -0.8],
+    ['city_roof_water_tank', 101, 18.5, 0],
+    ['city_smog_scrubber', 138, -20, 0],
+    ['met_crate_seat', 126, 14.5, 0.4],
+    ['met_fire_barrel', 127.4, 15.3, 0],
+    ['met_field_cot', 125.5, 17, 0.2],
+    ['roof_skylight', 78, -5, 0],
+    ['city_satellite_cluster', 88, -6, 0.3],
+    ['met_booth_table', 186, -6, 0.2],
+    ['met_booth_table', 193, 6, -0.3],
+    ['city_kiosk', 197, -4, 1.2],
+  ])
+    F.drop(m, x, z, { yaw, scale });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    94,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.hug(
+    146,
+    203,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.faces(
+    20,
+    204,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_helixa', 'mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_nereida'],
+  );
+  // Dach nadajnika był pustym placem.
+  F.scatter(
+    97,
+    143,
+    -23,
+    23,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0],
+        ['city_crates', 1.8, 0.4, 0.3],
+      ],
+      [
+        ['city_ac_unit', 0, 0],
+        ['met_vent_unit', 1.7, 0],
+      ],
+      [
+        ['trm_crate_secure', 0, 0],
+        ['trm_tool_cart', 1.6, 0.6, 0.5],
+      ],
+      [['city_generator', 0, 0]],
+      [['met_rubble_pile', 0, 0]],
+    ],
+    { step: 9, lane: 1.8 },
+  );
+  F.scatter(
+    177,
+    202,
+    -12,
+    12,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0],
+        ['city_crates', 1.8, 0.4, 0.3],
+      ],
+      [
+        ['city_ac_unit', 0, 0],
+        ['met_vent_unit', 1.7, 0],
+      ],
+      [
+        ['trm_crate_secure', 0, 0],
+        ['trm_tool_cart', 1.6, 0.6, 0.5],
+      ],
+      [['city_generator', 0, 0]],
+      [['met_rubble_pile', 0, 0]],
+    ],
+    { step: 9, lane: 1.8 },
+  );
+  F.gain(0, 204, 1.4);
+  F.heal();
+  console.log(F.count, F.skipped.join('; '));
+}
 write('src/data/levels/' + id + '.json', level);
 const source = readFileSync('docs/fabula/misje/misja-11-nadajnik.md', 'utf8')
   .split('## Dialogi')[1]
@@ -751,7 +950,7 @@ write('src/data/missions/' + id + '.json', {
     {
       layer: 7,
       type: 'combat',
-      roomId: 'combatSubstation',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },
@@ -837,6 +1036,7 @@ write('src/data/missions/' + id + '.json', {
   rewards: { firstClear: { data: 105 } },
 });
 for (const [path, data] of output) {
+  if (LEVEL_ONLY && !path.includes('/levels/')) continue;
   const json = await format(JSON.stringify(data), { parser: 'json' });
   if (
     !existsSync(path) ||

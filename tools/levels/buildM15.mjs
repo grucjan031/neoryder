@@ -125,15 +125,32 @@ const dolnaPlates = [
     material: 'kz_patch_plate',
   },
 ];
+/** Posłanie i pacynki na antresoli zasłaniały kratę szybu, którym wychodzi się z węzła. */
+const atShaft = ({ model, visible, position: p }) =>
+  ([
+    'kz_bunk',
+    'kz_bunk_curtain',
+    'kz_puppets',
+    'kz_vent_window_violet',
+  ].includes(model) ||
+    visible === false) &&
+  p.x > 19.5 &&
+  p.x < 22.5 &&
+  p.y > 5 &&
+  p.y < 7.5 &&
+  p.z > -13 &&
+  p.z < -11;
 const hubDecor = outside(hub.decor).flatMap((piece) =>
   piece.model === 'kz_home_wagon'
     ? [{ ...piece, model: 'kz_wagon' }]
-    : inCell(piece) || (atHome(piece) && piece.position.y > -0.5)
+    : atShaft(piece) ||
+        inCell(piece) ||
+        (atHome(piece) && piece.position.y > -0.5)
       ? []
       : [piece],
 );
 const blocks = [
-  ...outside(hub.blocks).filter((b) => !inHome(b)),
+  ...outside(hub.blocks).filter((b) => !inHome(b) && !atShaft(b)),
   homeShell,
 ].map(({ yaw, ...block }) => ({
   ...without(block, ['shape', 'interactive', 'walkable']),
@@ -242,6 +259,8 @@ const level = {
   name: 'Węzeł Kamienna',
   theme: hub.theme,
   type: 'combat',
+  // Kryjówka jest przytulnie ciemna; w walce trzeba widzieć wroga i krawędzie peronów.
+  weather: 'stationSiege',
   ambience: [
     { kind: 'rumble', position: { x: -20, y: 1, z: -8 }, radiusM: 19 },
     { kind: 'water', position: { x: 30, y: -1, z: 0 }, radiusM: 22 },
@@ -251,7 +270,12 @@ const level = {
   spawnPoints: east,
   blocks: [...blocks, cellPlate, ...dolnaPlates, ...covers],
   lights: [
-    ...outside(hub.lights).filter((light) => !inCell(light)),
+    ...outside(hub.lights)
+      .filter((light) => !inCell(light))
+      .map((light) => ({
+        ...light,
+        intensity: Math.round(light.intensity * 160) / 100,
+      })),
     ...[-22, -11, 0, 11, 22].map((x) => ({
       position: v(x, 3, 7.6),
       color: '#ffae1a',
@@ -410,7 +434,7 @@ const mission = {
     {
       layer: 4,
       type: 'combat',
-      roomId: 'combatCorridor',
+      roomId: 'combatYard',
       objectives: Object.keys(positions),
       final: true,
     },

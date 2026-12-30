@@ -23,9 +23,8 @@
   "hint": "{tab} lub {back}: wróć do gry",
   "padHint": "{back}: wróć do gry",
   "rarities": {
-    "common": "Pospolity",
-    "rare": "Rzadki",
-    "epic": "Epicki",
-    "legendary": "Legendarny"
+    "common": "Impuls",
+    "rare": "Splot",
+    "epic": "Osobliwość"
   }
 }

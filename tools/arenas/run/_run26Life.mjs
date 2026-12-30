@@ -11,14 +11,14 @@ const STYLE = {
   entry: ['mall_slat', 3.0, 'amber', 'w', 'nsw'],
   security: ['cmd_wall_navy', 2.9, 'blue', 'we'],
   briefing: ['cmd_wall_navy', 2.9, 'violet', 'ns'],
-  monitoring: ['vlt_emerald', 2.9, 'green', 'ns'],
+  monitoring: ['cmd_wall_navy', 2.9, 'green', 'ns'],
   planning: ['mall_slat', 2.9, 'amber', 'ns'],
   commander: ['mall_slat', 3.4, 'amber', 'ns', 'nse'],
   operators: ['cmd_wall_navy', 2.9, 'blue', 'ns'],
   guard: ['run7_bunker', 2.8, 'amber', 'we'],
   citymon: ['cmd_wall_navy', 3.0, 'violet', 'we'],
   servers: ['vlt_dark', 3.0, 'violet', 'we'],
-  comms: ['vlt_emerald', 3.0, 'green', 'we'],
+  comms: ['cmd_wall_navy', 3.0, 'green', 'we'],
   archive: ['mall_slat', 3.0, 'amber', 'we'],
 };
 
@@ -33,7 +33,7 @@ function lining(
   const roof = y === 0 ? 4 : -0.6;
   const line = {
     n: ['x', z0, 1, z0 === -22],
-    s: ['x', z1, -1, z1 === 22],
+    s: ['x', z1, -1, z1 === (y < 0 ? 4 : 22)],
     w: ['z', x0, 1, x0 === -30],
     e: ['z', x1, -1, x1 === 30],
   };
@@ -95,8 +95,6 @@ function lining(
 /** Środki dużych sal: wyspa wyposażenia zgodna z funkcją zamiast pustej posadzki. Wokół zostaje co najmniej 1,2 m. */
 function islands(k, put, YB) {
   for (const [model, x, y, z, yaw = 0] of [
-    // Hol: recepcja, przed nią bramki kontroli.
-    ['off_reception_desk', 0, 0, 16.4, 0],
     // Monitoring i planowanie: stanowiska oraz makieta miasta.
     ['lab_security_desk', -15.2, 0, 2.6, Q],
     ['brk_war_table', -25.4, 0, -12, 0],

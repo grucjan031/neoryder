@@ -201,3 +201,7 @@ budżet dodatkowych obrażeń (w tym statusów) i leczenia, dodatnie odnowienia.
 Saper wymaga tagów Ostrza i Strzelca. Zabójstwo z tagiem `#explosion` zwiększa szybkość ataku z ostrzem w ręce o 30% na 3 s. Tancerz kaset wymaga tagu Ostrza i zwiększa obrażenia ciosu wręcz o 15%, jeśli cel jest już spowolniony.
 
 `npx vitest run tests/unit/synergies.test.ts` — walidacja definicji, `requires`, warunki, efekty, brak pętli, odnowienie, trzy hybrydy z GDD. W grze: `?scene=arena&debug=1`, wybierz hybrydę, `__neoryder.query('synergies')` pokazuje aktywne synergie, a zdarzenie `synergy_triggered` — odpalenia; test integracji: `arenaBuild.test.ts`.
+
+## Sekwencje implantów
+
+`when.armedBy` wymaga wcześniejszego doskoku, użycia mocy albo zabójstwa (opcjonalny filtr `tagsAny` dla zabójstwa). Kolejne przygotowanie zastępuje poprzednie. `windowS` odmierza symulacja, bez limitu do końca pokoju, jeśli pominięte. Udane wykonanie zużywa ładunek. Reset i zdjęcie implantu kasują stan. HUD pokazuje nazwę karty zamiast technicznego identyfikatora wyzwalacza.

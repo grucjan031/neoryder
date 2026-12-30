@@ -1,0 +1,25 @@
+{
+  "id": "bowAnchor",
+  "name": "Kotwica fazowa",
+  "description": "Idealny strzał zadaje 1,35× obrażeń. Okno premii skrócone do 0,13 s.",
+  "gen": 2,
+  "slot": "grip",
+  "visual": {
+    "shape": "foregrip",
+    "color": "white"
+  },
+  "weaponIds": ["pulseBow"],
+  "tags": ["#bowAnchor"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "draw.perfectScale",
+      "value": 1.35
+    },
+    {
+      "op": "set",
+      "path": "draw.windowS",
+      "value": 0.13
+    }
+  ]
+}

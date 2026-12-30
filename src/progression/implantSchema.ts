@@ -5,7 +5,7 @@ import { effectSchema, whenSchema } from './synergies';
 
 const positive = z.number().finite().positive();
 
-/** Zwraca kolejną rzadkość w łańcuchu ulepszeń (null dla legendary). */
+/** Zwraca kolejną rzadkość w łańcuchu ulepszeń (null dla epic). */
 export function nextRarity(rarity: Rarity): Rarity | null {
   const index = RARITIES.indexOf(rarity);
   return index >= 0 && index + 1 < RARITIES.length

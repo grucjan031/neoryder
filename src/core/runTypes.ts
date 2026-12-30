@@ -13,7 +13,6 @@ export const NODE_TYPES = [
   'elite',
   'shop',
   'rest',
-  'puzzle',
   'event',
   'boss',
 ] as const;
@@ -33,7 +32,7 @@ export interface SectorMap {
   layers: MapNode[][];
 }
 
-export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
+export const RARITIES = ['common', 'rare', 'epic'] as const;
 export type Rarity = (typeof RARITIES)[number];
 
 export type RunOutcome = 'victory' | 'death';
@@ -66,6 +65,10 @@ export interface RunState {
   powerLevels?: PowerLevels;
   /** Poziom zagrożenia zamrożony na start runu (0 = F3). */
   threatLevel: number;
+  /** Kolejka map z poprzednich runów zamrożona na start (losowanie ma dać to samo po wczytaniu); brak = bez kolejki. */
+  recentRooms?: string[];
+  /** Mapy bossów pokonanych przed tym runem, zamrożone na start; finał losuje spoza nich. */
+  defeatedBosses?: string[];
   startedAtMs: number;
   /** Czas symulacji w sekundach (nie zegar ściany). */
   elapsedS: number;
@@ -82,7 +85,8 @@ export interface RunState {
   credits: number;
   /** Id posiadanych implantów, bez duplikatów. */
   implants: string[];
-  foundModules?: string[];
+  implantDice?: number;
+  implantOffer?: { nodeId: string; options: string[]; seen: string[] };
   stats: {
     kills: number;
     headshotKills?: number;
@@ -120,7 +124,6 @@ export interface RunSummary {
   threatLevel: number;
   layerReached: number;
   implants: string[];
-  foundModules?: string[];
   damage: RunDamageStats;
   /** Dane osiągnięć zebrane w runie; brak pola = nic nie naliczamy (stare zapisy). */
   achievements?: RunAchievementProgress;

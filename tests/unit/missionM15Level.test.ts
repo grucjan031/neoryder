@@ -47,20 +47,20 @@ it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji'
       );
     }),
   ).toEqual([
-    [1238, 469, 0, 112, 91, 30],
-    [892, 440, 0, 172, 95, 11],
-    [310, 117, 0, 35, 35, 8],
-    [753, 469, 0, 169, 97, 21],
-    [1179, 670, 0, 181, 92, 12],
-    [1248, 451, 0, 40, 71, 19],
-    [1303, 718, 0, 125, 168, 47],
-    [1048, 663, 0, 275, 82, 21],
-    [813, 519, 0, 132, 155, 30],
-    [978, 476, 0, 86, 55, 14],
-    [646, 120, 0, 158, 43, 16],
-    [936, 250, 0, 128, 42, 13],
-    [1854, 533, 0, 100, 166, 14],
-    [1183, 258, 0, 239, 50, 14],
+    [1366, 598, 0, 112, 91, 30],
+    [1008, 580, 0, 182, 95, 11],
+    [538, 447, 0, 69, 47, 8],
+    [854, 570, 0, 169, 97, 21],
+    [1270, 768, 0, 188, 92, 12],
+    [1378, 608, 0, 46, 73, 19],
+    [1442, 857, 0, 127, 168, 47],
+    [1205, 827, 0, 277, 82, 21],
+    [967, 695, 0, 142, 155, 30],
+    [1257, 774, 0, 86, 74, 14],
+    [795, 347, 0, 191, 58, 16],
+    [1034, 496, 0, 146, 58, 13],
+    [1920, 599, 0, 100, 166, 14],
+    [1337, 563, 0, 274, 50, 14],
   ]);
 });
 it('oddala ładunek od wszystkich punktów spawnu i stanowisk', () => {
@@ -135,7 +135,22 @@ const inDolna = ({
     p.z > cell.rect.z0 - 0.4 &&
     p.z < cell.rect.z1 + 0.5
   );
-const shared = before.blocks.filter((b) => !inHome(b) && !inDolna(b));
+/** Bryły posłania i pacynek, które zasłaniały kratę szybu na antresoli. */
+const atShaft = (b: (typeof before.blocks)[number]) =>
+  b.visible === false &&
+  b.position.x > 19.5 &&
+  b.position.x < 22.5 &&
+  b.position.y > 5 &&
+  b.position.y < 7.5 &&
+  b.position.z > -13 &&
+  b.position.z < -11;
+const shared = before.blocks.filter(
+  (b) => !inHome(b) && !inDolna(b) && !atShaft(b),
+);
+it('zostawia wolne dojście do kraty szybu', () => {
+  expect(before.blocks.some(atShaft)).toBe(true);
+  expect(level.blocks.filter(atShaft)).toEqual([]);
+});
 /** Za kryjówką idą: bryła wagonu, płyta czerpni i siedem płyt Kamiennej Dolnej. */
 const PLATES = 7;
 const covers = level.blocks.slice(shared.length + 2 + PLATES);

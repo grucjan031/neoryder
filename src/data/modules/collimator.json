@@ -16,12 +16,12 @@
   "weaponKinds": ["projectile", "spread", "lob", "beam"],
   "patches": [
     {
-      "op": "set",
+      "op": "mul",
       "path": "aimInScale",
       "value": 0.6
     },
     {
-      "op": "set",
+      "op": "mul",
       "path": "aimSpreadScale",
       "value": 0.6
     }

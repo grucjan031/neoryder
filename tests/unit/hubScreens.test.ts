@@ -56,7 +56,11 @@ it('arena ma Przejdź na poligon, stacje bez panelu tylko Zamknij', () => {
   const screens = create();
   const openArena = vi.fn();
   screens.show('arena', { close: vi.fn(), openArena });
-  expect(labels()).toEqual(['Przejdź na poligon', 'Zamknij']);
+  expect(labels()).toEqual([
+    'Przejdź na poligon',
+    'Freeplay: Strefa bez końca',
+    'Zamknij',
+  ]);
   document.querySelector<HTMLButtonElement>('[data-action=arena]')!.click();
   expect(openArena).toHaveBeenCalledOnce();
   screens.show('talents', { close: vi.fn(), openArena });
@@ -137,7 +141,11 @@ it('stacja bez fabryki w rejestrze zostaje zaślepką', () => {
   const { screens, panels } = createHosted();
   screens.show('arena', { close: vi.fn(), openArena: vi.fn() });
   expect(panels).toHaveLength(0);
-  expect(labels()).toEqual(['Przejdź na poligon', 'Zamknij']);
+  expect(labels()).toEqual([
+    'Przejdź na poligon',
+    'Freeplay: Strefa bez końca',
+    'Zamknij',
+  ]);
   expect(
     document
       .querySelector('.hub-screen')!

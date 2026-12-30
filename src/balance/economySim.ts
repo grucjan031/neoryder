@@ -270,17 +270,20 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     settle(source, summary.elapsedS, () => {
       const result = meta.applyRun({ ...summary, seed: seed + id }, id);
       add(income[source], result.rewards);
-      const choice = meta.pendingRewardChoice;
-      if (!choice || f4) return;
-      const card =
-        choice.cards.find((c) => c.kind === 'weapon') ??
-        choice.cards.find((c) => c.kind === 'data') ??
-        choice.cards.find((c) => c.kind === 'module') ??
-        choice.cards[0]!;
-      if (!meta.claimRunRewardCard(choice.runId, card.id))
-        throw new Error('Nieodebrana karta');
-      cards.push(card.kind);
-      if (card.kind === 'data') income.card.data += card.amount;
+      if (f4) return;
+      for (;;) {
+        const choice = meta.pendingRewardChoice;
+        if (!choice) return;
+        const card =
+          choice.cards.find((c) => c.kind === 'weapon') ??
+          choice.cards.find((c) => c.kind === 'data') ??
+          choice.cards.find((c) => c.kind === 'module') ??
+          choice.cards[0]!;
+        if (!meta.claimRunRewardCard(choice.runId, card.id))
+          throw new Error('Nieodebrana karta');
+        cards.push(card.kind);
+        if (card.kind === 'data') income.card.data += card.amount;
+      }
     });
   }
   const deaths = TYPICAL_RUNS.filter((r) => r.outcome === 'death');

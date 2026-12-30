@@ -47,6 +47,11 @@ export class ElevatorView {
     metalness: 0.45,
     roughness: 0.4,
   });
+  private readonly rib = new MeshStandardMaterial({
+    color: 0xa9adb8,
+    metalness: 0.3,
+    roughness: 0.5,
+  });
   private readonly amber = new MeshBasicMaterial({ color: 0xffb548 });
   private readonly lit = new MeshBasicMaterial({ color: 0xfff1d1 });
   private readonly dim = new MeshBasicMaterial({ color: 0x57514a });
@@ -79,8 +84,10 @@ export class ElevatorView {
         mesh.position.copy(part.position);
         mesh.scale.copy(part.size);
         group.add(mesh);
-        if (isDoor) this.leaves.push({ part, mesh, sign });
-        else if (part.cabin) this.carShell.push(mesh);
+        if (isDoor) {
+          this.leaves.push({ part, mesh, sign });
+          if (!this.kit) this.dressLeaf(mesh, part.side);
+        } else if (part.cabin) this.carShell.push(mesh);
       }
     }
     const { width, depth } = cabin.def;
@@ -189,6 +196,27 @@ export class ElevatorView {
     }
     this.render(1);
   }
+  /** Wielkie skrzydła windy towarowej: płyciny, listwy i bursztynowy pas; współrzędne w ułamkach skrzydła. */
+  private dressLeaf(leaf: Mesh, side: CabinPart['side']): void {
+    const alongX = side === 'n' || side === 's';
+    const add = (
+      material: MeshStandardMaterial | MeshBasicMaterial,
+      u: number,
+      y: number,
+      w: number,
+      h: number,
+      out: number,
+    ) => {
+      const mesh = new Mesh(this.box, material);
+      mesh.position.set(alongX ? u : 0, y, alongX ? 0 : u);
+      mesh.scale.set(alongX ? w : out, h, alongX ? out : w);
+      leaf.add(mesh);
+    };
+    for (const u of [-0.33, 0, 0.33])
+      for (const y of [-0.28, 0.24]) add(this.rib, u, y, 0.29, 0.38, 1.3);
+    for (const y of [-0.485, -0.02, 0.475]) add(this.frame, 0, y, 1, 0.03, 1.7);
+    add(this.amber, 0, -0.055, 0.96, 0.012, 1.8);
+  }
   render(alpha: number, focus?: ElevatorButton): void {
     const c = this.cabin,
       s = c.state;
@@ -238,6 +266,7 @@ export class ElevatorView {
       this.frame,
       this.glass,
       this.door,
+      this.rib,
       this.amber,
       this.lit,
       this.dim,

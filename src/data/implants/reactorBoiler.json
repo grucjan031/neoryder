@@ -1,10 +1,11 @@
 {
   "id": "reactorBoiler",
   "name": "Kocioł reaktora",
-  "description": "Przegrzanie daje +25% obrażeń ostrza i mocy na 3 s.",
+  "description": "Po przegrzaniu przez 3 s ostrze i moce zadają o 25% więcej obrażeń.",
   "rarity": "rare",
-  "tags": ["#przegrzanie"],
+  "tags": ["#gun", "#melee", "#power"],
   "modifiers": [],
+  "upgradesTo": "crossfire",
   "triggers": [
     {
       "when": {
@@ -21,6 +22,5 @@
         }
       ]
     }
-  ],
-  "upgradesTo": "reactorBoilerPlus"
+  ]
 }

@@ -20,9 +20,9 @@ describe('Dane misji', () => {
     expect(
       mission.fixedNodes.map((n) => [n.layer, n.roomId, n.final ?? false]),
     ).toEqual([
-      [3, 'combatLaserYard', false],
-      [6, 'combatWarehouse', false],
-      [7, 'combatWarehouse', true],
+      [3, 'combatYard', false],
+      [6, 'combatYard', false],
+      [7, 'combatYard', true],
     ]);
     expect(
       mission.fixedNodes[0]!.guards?.map((g) => [g.enemy, g.count]),
@@ -136,13 +136,11 @@ describe('Dane misji', () => {
       dialogueLineSchema.safeParse({ ...line, shortText: '' }).success,
     ).toBe(false);
   });
-  it('wczytuje M01 z poprawnymi pokojami i osłoną', () => {
+  it('wczytuje M01 z osłoną masztów', () => {
     const mission = missionDefinitions.get('m01-maszty')!;
     expect(
       mission.fixedNodes.map((node) => node.guards?.[0]?.count ?? 0),
     ).toEqual([0, 1, 1, 2]);
-    expect(roomDefinitions.get('alleyUnderpass')?.type).toBe('elite');
-    expect(roomDefinitions.get('alleyUnderpassMission')?.type).toBe('combat');
   });
   it('odrzuca nieznany pokój', () => {
     const mission = structuredClone(data);
@@ -166,7 +164,7 @@ describe('Dane misji', () => {
   });
   it('odrzuca pokój o niezgodnym typie', () => {
     const mission = structuredClone(data);
-    mission.fixedNodes[0]!.roomId = 'alleyUnderpass';
+    mission.fixedNodes[0]!.roomId = 'boss1';
     expect(() => loadMission(mission, roomDefinitions)).toThrow('pokój');
   });
 });

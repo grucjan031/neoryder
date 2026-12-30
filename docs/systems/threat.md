@@ -198,6 +198,12 @@ Poziom trudności zamraża się przy `start()` (parametr `difficulty` albo `comb
 
 ### Zazębianie fal i liczność
 
+W pokojach walki i elitarnych runu `planWaves` przekazuje do dyrektora
+`tuning.run.emptyBreakCapS`. Po zabiciu ostatniego wroga przy pustej kolejce
+pozostała przerwa wynosi najwyżej 1,5 s czasu symulacji. Krótsze odliczanie
+zostaje zachowane. Początek pokoju, obecność niedobitków, koniec ostatniej
+fali oraz osobne definicje misji i areny zachowują swoje czasy.
+
 - `overlapAlive` (dane fal i `pacing` sektora, domyślnie 0): gdy cała fala weszła i zostało z niej najwyżej tylu żywych, rusza przerwa `breakS`, a po niej następna fala. Niedobitki dołączają do niej: `wave_started.count` je dolicza, `wave_cleared` leci bez `wave_last_kill` i bez spowolnienia. Ostatnia fala nadal czeka na śmierć wszystkich. To usuwa polowanie na ostatniego wroga między falami.
 - `scaledCounts(groups, difficulty)`: przy mnożniku liczby > 1 ułamek przechodzi na następną grupę fali. Zaokrąglanie każdej grupy osobno gubiło go w falach z pojedynczych wrogów, czyli w większości planów runu. Jednostki z `maxPerWave` zostają bez zmian. Przy mnożniku ≤ 1 obowiązuje stare `max(1, round(count × mnożnik))`.
 - `scaledMaxAlive` skaluje limit żywych w `WaveDirector` i w `RoomScene.spawnEnemy`. Wcześniej pokój trzymał limit bez mnożnika i na wyższych trudnościach kolejka stała.

@@ -1,10 +1,11 @@
 {
   "id": "resonanceLoop",
   "name": "Pętla Rezonansu",
-  "description": "Użycie mocy przywraca 4 zdrowia i zwiększa obrażenia o 12% na 3 s, co 4 s.",
+  "description": "Użycie mocy leczy 4 PZ i wzmacnia obrażenia o 12% na 3 s.",
   "rarity": "rare",
   "tags": ["#power"],
   "modifiers": [],
+  "upgradesTo": "nightfall",
   "triggers": [
     {
       "when": {
@@ -25,6 +26,5 @@
       ],
       "cooldownS": 4
     }
-  ],
-  "upgradesTo": "resonanceLoopPlus"
+  ]
 }

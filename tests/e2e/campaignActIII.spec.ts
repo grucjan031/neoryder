@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import m16 from '../../src/data/levels/m16-sala-monitorow.json' with { type: 'json' };
 import m18 from '../../src/data/levels/m18-strojenie.json' with { type: 'json' };
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 const ids = [
   'm15-kamienna',
@@ -154,7 +154,7 @@ test('Akt III na jednym zapisie od Kamiennej do epilogu', async ({ page }) => {
         await barrel(page, false);
       }
       await board(page, index);
-      await page.locator(`[data-mission="${id}"]`).click();
+      await openMissionBriefing(page, page.locator(`[data-mission="${id}"]`));
       await expect(page.locator('[data-mission-briefing]')).toBeVisible();
       const seed = `akt3-${id}`;
       await page.locator('.missions-panel__seed input').fill(seed);

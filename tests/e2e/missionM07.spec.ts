@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  openMissionBriefing,
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+} from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
 test.beforeEach(async ({ page }) => {
@@ -85,7 +90,7 @@ test('Nocny dyżur: tablica po M06, cicha trasa, alarm, kapsuła, serwer, uciecz
   await page.goto('/?scene=hub&debug=1&fx=lite');
   await openMissions(page);
   await expect(night).toBeEnabled();
-  await night.click();
+  await openMissionBriefing(page, night);
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Nocny dyżur',
   );

@@ -18,7 +18,7 @@
     "horizontalDeg": 0.22,
     "horizontalBias": -0.1,
     "firstShotScale": 1.2,
-    "recoverDegPerS": 16,
+    "recoverDegPerS": 21,
     "adsScale": 0.6
   },
   "spreadBloom": {
@@ -33,9 +33,9 @@
     "minScale": 0.65
   },
   "headshotMultiplier": 1.9,
-  "moveSpreadScale": 1.4,
+  "moveSpreadScale": 1.12,
   "aimInScale": 0.8,
-  "recoilScale": 1,
+  "recoilScale": 0.72,
   "tags": ["#gun", "#laser"],
   "model": "rifle_ar19",
   "previewPitch": 0.24,

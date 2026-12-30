@@ -1,0 +1,67 @@
+{
+  "id": "nieckaRain",
+  "title": "Deszcz nad Niecką",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0.4,
+    "speed": 18,
+    "color": "#8294b0",
+    "opacity": 0.26,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 0.8,
+      "z": 0.6
+    },
+    "strength": 3,
+    "gustStrength": 0.4,
+    "gustPeriodS": 6
+  },
+  "fog": {
+    "color": "#262138",
+    "density": 0.02,
+    "heightM": 2.0833333333333335,
+    "strength": 0.42,
+    "nearM": 22,
+    "farM": 135
+  },
+  "surface": {
+    "gloss": 0,
+    "reflections": 0.95,
+    "puddles": 1
+  },
+  "lightning": {
+    "enabled": true,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 1,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0,
+    "sizeM": 0.12,
+    "opacity": 0.12,
+    "color": "#8991a0",
+    "lifeS": 8
+  },
+  "ambience": [
+    {
+      "kind": "rain",
+      "gain": 0.35,
+      "radiusM": 100
+    },
+    {
+      "kind": "wind",
+      "gain": 0.1,
+      "radiusM": 100
+    }
+  ],
+  "lighting": {
+    "hemiIntensity": 4.2,
+    "keyIntensity": 1.4,
+    "panoramaEnabled": true
+  }
+}

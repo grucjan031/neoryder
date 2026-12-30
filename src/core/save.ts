@@ -17,7 +17,6 @@ import { loadoutDefinitions } from '../progression/loadout';
 import { runAchievementProgressSchema } from '../progression/achievementsSchema';
 import { repairMetaState } from '../progression/metaRepair';
 import { metaStateSchema } from '../progression/metaStateSchema';
-import { moduleLootSchema } from '../progression/moduleSchema';
 import { seedAchievementsFromMeta } from '../progression/achievements';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { runStateSchema } from '../world/runSchema';
@@ -58,7 +57,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 16;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -214,7 +213,6 @@ const runEndedSchema: z.ZodType<RunEnded> = z.object({
     threatLevel: count,
     layerReached: count,
     implants: z.array(z.string()),
-    foundModules: moduleLootSchema.optional(),
     damage: z.object({
       melee: z.number().finite(),
       power: z.number().finite(),
@@ -349,7 +347,28 @@ const metaMigrations: readonly Migration[] = [
   },
   (data) => ({ ...data, meta: dropTalents(data.meta) }),
   identity, // 13→14: brak gear oznacza pusty ekwipunek.
+  (data) => ({ ...data, meta: grantExtractions(data.meta) }),
+  identity, // 15→16: implanty runu i punktu kontrolnego misji.
 ];
+
+/** 14→15: wydobycie modułu w warsztacie znika. Każda czekająca oferta daje od razu pierwszy brakujący moduł. */
+const grantExtractions = (value: unknown): unknown => {
+  const state = recordSchema.safeParse(value);
+  if (!state.success) return value;
+  const { pendingExtractions, ...meta } = state.data;
+  const unlocks = z.array(z.string()).catch([]).parse(meta.unlocks);
+  const offers = z
+    .array(z.object({ moduleIds: z.array(z.string()) }))
+    .catch([])
+    .parse(pendingExtractions);
+  for (const { moduleIds } of offers) {
+    const id = moduleIds
+      .map((module) => `module:${module}`)
+      .find((unlock) => !unlocks.includes(unlock));
+    if (id) unlocks.push(id);
+  }
+  return { ...meta, unlocks };
+};
 
 /** 12→13: nowe talenty w trzech zakładkach. Stare id znikają, a punkty wynikają z poziomu, więc wracają do puli. */
 const dropTalents = (value: unknown): unknown => {
@@ -393,6 +412,29 @@ const runMigrations: readonly Migration[] = [
   identity,
   (data) => ({ ...data, run: dropTalents(data.run) }),
   identity, // 13→14: brak gear oznacza pusty ekwipunek.
+  identity, // 14→15: moduły znalezione w runie znikają (schemat je pomija).
+  (data) => {
+    if (data.run === null) return data;
+    const run = recordSchema.parse(data.run);
+    const migrated = {
+      ...data,
+      run: {
+        ...run,
+        implants: migrateImplants(run.implants),
+        implantDice: tuning.run.implantDice,
+      },
+    };
+    if (!data.ended) return migrated;
+    const ended = recordSchema.parse(data.ended);
+    const summary = recordSchema.parse(ended.summary);
+    return {
+      ...migrated,
+      ended: {
+        ...ended,
+        summary: { ...summary, implants: migrateImplants(summary.implants) },
+      },
+    };
+  },
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -405,6 +447,61 @@ missionMigrations[10] = identity;
 missionMigrations[11] = identity;
 missionMigrations[12] = (data) => ({ ...data, talents: [] });
 missionMigrations[13] = identity;
+missionMigrations[14] = identity;
+missionMigrations[15] = (data) => ({
+  ...data,
+  implants: migrateImplants(data.implants),
+});
+
+/** Przy zbiegu dawnych rang zachowaj bazę i przydziel inną kartę za każdą kolejną rangę. */
+function migrateImplants(value: unknown): string[] {
+  const ids = z.array(z.string()).parse(value);
+  if (new Set(ids).size !== ids.length) return ids;
+  const pool = [
+    'servoTendons',
+    'subdermalWeave',
+    'cortexCapacitor',
+    'cryoVents',
+    'corePrimer',
+    'stormSynapse',
+    'mirrorCoil',
+    'recoilCapacitor',
+    'helixDetonator',
+    'squadLink',
+    'emberEdge',
+    'nanoBloodstream',
+    'overclock',
+    'orbisArmor',
+    'reactorBoiler',
+    'choirMetronome',
+    'resonanceLoop',
+    'sparkCoil',
+    'phaseShell',
+    'fracture',
+    'parrySpark',
+    'reactiveArmor',
+    'thermalFuse',
+    'glassCore',
+    'overdriveHeart',
+    'nightfall',
+    'crossfire',
+    'bladeStorm',
+    'aftershock',
+    'firingLine',
+  ];
+  const owned = new Set(ids);
+  return ids
+    .map((id) => {
+      const base = id.replace(/(Rare|Epic|Plus|Apex)$/, '');
+      if (id === base || !pool.includes(base)) return id;
+      const next = !owned.has(base)
+        ? base
+        : pool.find((card) => !owned.has(card));
+      if (next) owned.add(next);
+      return next;
+    })
+    .filter((id): id is string => !!id);
+}
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);
@@ -945,7 +1042,6 @@ export const defaultMinimap = (): MinimapSettings => ({
 
 export interface Settings {
   accessibility: z.infer<typeof accessibilitySchema>;
-  lastDistrict?: 'kurogane' | 'bulwar';
   /** Brak w starym zapisie = normal. */
   difficulty?: DifficultyId;
   mouseSensitivity: number;
@@ -973,8 +1069,11 @@ export interface Settings {
   quality: 'low' | 'medium' | 'high';
   /** Mniej pikseli obrazu 3D, gdy gra nie trzyma 60 kl./s; interfejs zostaje w pełnej rozdzielczości. */
   autoResolution?: boolean;
-  /** Opcjonalne wygładzanie krawędzi FXAA na końcu kompozycji. */
-  fxaa?: boolean;
+  /**
+   * Wygładzanie krawędzi FXAA na końcu kompozycji, domyślnie włączone. Nazwa inna niż w dawnych zapisach
+   * (`fxaa`), bo tam zapisana wartość `false` była tylko starym ustawieniem domyślnym.
+   */
+  smoothEdges?: boolean;
   bindings: import('./input').BindingOverrides;
   gamepad: GamepadSettings;
 }
@@ -1026,7 +1125,6 @@ const gamepadSettingsSchema = z
 export const settingsSchema = z.object({
   accessibility: accessibilitySchema.catch(defaultAccessibility),
   autoReplay: z.boolean().catch(true),
-  lastDistrict: z.enum(['kurogane', 'bulwar']).optional().catch(undefined),
   difficulty: difficultyIdSchema.optional().catch(undefined),
   mouseSensitivity: clampedSetting(SETTINGS_RANGES.mouseSensitivity, 1),
   fov: clampedSetting(SETTINGS_RANGES.fov, 90),
@@ -1048,7 +1146,7 @@ export const settingsSchema = z.object({
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
   autoResolution: z.boolean().catch(true),
-  fxaa: z.boolean().catch(false),
+  smoothEdges: z.boolean().catch(true),
   gamepad: gamepadSettingsSchema,
   bindings: z
     .record(z.string(), z.unknown())
@@ -1085,7 +1183,7 @@ export const defaultSettings = (): Settings => ({
   seenMissionHints: {},
   quality: 'medium',
   autoResolution: true,
-  fxaa: false,
+  smoothEdges: true,
   bindings: {},
   gamepad: defaultGamepadSettings(),
 });

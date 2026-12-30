@@ -1,3 +1,4 @@
+import { implantDefinitions } from '../../src/progression/implants';
 import { describe, expect, it, vi } from 'vitest';
 import { DamageSystem, Health } from '../../src/combat/damage';
 import { EntityRegistry } from '../../src/core/entities';
@@ -10,7 +11,6 @@ import resonancePistoleroRaw from '../../src/data/synergies/resonancePistolero.j
 import stormGunnerRaw from '../../src/data/synergies/stormGunner.json';
 import stormBringer from '../../src/data/synergies/stormBringer.json';
 import orbisArmor from '../../src/data/implants/orbisArmor.json';
-import orbisArmorPlus from '../../src/data/implants/orbisArmorPlus.json';
 import { loadImplant } from '../../src/progression/implantSchema';
 import { ImplantSystem } from '../../src/progression/implants';
 import {
@@ -283,49 +283,43 @@ function setup(
 
 const parry = { defender: 1, projectile: 1, attacker: null } as const;
 
-it.each([false, true])(
-  'Iskrownik modyfikuje wyłącznie statystyki przeskoków (Plus %s)',
-  (plus) => {
-    const stats = new Stats({ extraJumps: 2, damage: 1 });
-    const implants = new ImplantSystem(stats);
-    implants.add(plus ? 'sparkCoilPlus' : 'sparkCoil');
-    const chain = ImplantSystem.chainStats(stats)!;
-    expect(chain.get('extraJumps')).toBe(1);
-    expect(chain.get('damage')).toBeCloseTo(plus ? 1.15 : 1);
-    expect(stats.get('extraJumps')).toBe(2);
-    implants.clear();
-    expect(chain.get('extraJumps')).toBe(0);
-    expect(chain.get('damage')).toBe(1);
-  },
-);
+it('Iskrownik modyfikuje wyłącznie statystyki przeskoków', () => {
+  const stats = new Stats({ extraJumps: 2, damage: 1 });
+  const implants = new ImplantSystem(stats);
+  implants.add('sparkCoil');
+  const chain = ImplantSystem.chainStats(stats)!;
+  expect(chain.get('extraJumps')).toBe(1);
+  expect(chain.get('damage')).toBeCloseTo(1);
+  expect(stats.get('extraJumps')).toBe(2);
+  implants.clear();
+  expect(chain.get('extraJumps')).toBe(0);
+  expect(chain.get('damage')).toBe(1);
+});
 
-it.each([false, true])(
-  'Detonator spowalnia wyłącznie cele wybuchu gracza (Plus %s)',
-  (plus) => {
-    const { bus, system, ctx, user, target, edge, applyStatus } = setupArea([
-      { kind: 'add_energy', amount: 1 },
-    ]);
-    const implants = new ImplantSystem(ctx.stats);
-    implants.add(plus ? 'helixDetonatorPlus' : 'helixDetonator');
-    system.setImplantTriggers(implants.triggers());
-    const blast = {
-      point: { x: 10, y: 0, z: 0 },
-      radiusM: 5,
-      tags: ['#explosion'],
-    };
-    bus.emit('explosion', { ...blast, owner: target });
-    expect(applyStatus).not.toHaveBeenCalled();
-    bus.emit('explosion', { ...blast, owner: user, tags: ['#synergy'] });
-    expect(applyStatus).not.toHaveBeenCalled();
-    bus.emit('explosion', { ...blast, owner: user });
-    for (const id of [target, edge])
-      expect(applyStatus).toHaveBeenCalledWith(id, {
-        id: 'slowed',
-        durationS: plus ? 3 : 2,
-      });
-    expect(applyStatus).toHaveBeenCalledTimes(2);
-  },
-);
+it('Detonator spowalnia wyłącznie cele wybuchu gracza', () => {
+  const { bus, system, ctx, user, target, edge, applyStatus } = setupArea([
+    { kind: 'add_energy', amount: 1 },
+  ]);
+  const implants = new ImplantSystem(ctx.stats);
+  implants.add('helixDetonator');
+  system.setImplantTriggers(implants.triggers());
+  const blast = {
+    point: { x: 10, y: 0, z: 0 },
+    radiusM: 5,
+    tags: ['#explosion'],
+  };
+  bus.emit('explosion', { ...blast, owner: target });
+  expect(applyStatus).not.toHaveBeenCalled();
+  bus.emit('explosion', { ...blast, owner: user, tags: ['#synergy'] });
+  expect(applyStatus).not.toHaveBeenCalled();
+  bus.emit('explosion', { ...blast, owner: user });
+  for (const id of [target, edge])
+    expect(applyStatus).toHaveBeenCalledWith(id, {
+      id: 'slowed',
+      durationS: 2,
+    });
+  expect(applyStatus).toHaveBeenCalledTimes(2);
+});
 
 it('Saper zlicza zabójstwo gracza i przyspiesza tylko ostrze przez 3 s', () => {
   const { bus, player, system, stats } = setup(
@@ -349,60 +343,53 @@ it('Saper zlicza zabójstwo gracza i przyspiesza tylko ostrze przez 3 s', () => 
   expect(stats.get('attackSpeed')).toBe(1);
 });
 
-it.each([false, true])(
-  'Metronom i Kocioł działają na właściwy cios (Plus %s)',
-  (plus) => {
-    const { damage, spawn, player, system, stats, bus, coolWeapon } = setup([]);
-    const target = spawn(0);
-    const implants = new ImplantSystem(stats);
-    const equip = (id: string) => {
-      implants.set([id + (plus ? 'Plus' : '')]);
-      system.setImplantTriggers(implants.triggers());
-    };
-    const hit = (tag: string) =>
-      damage.deal(target, { source: player, amount: 10, tags: [tag] });
-    equip('choirMetronome');
-    hit('#gun');
-    system.step(3.1);
-    for (let i = 1; i < (plus ? 3 : 4); i++) expect(hit('#gun')).toBe(10);
-    expect(hit('#gun')).toBe(15);
-    equip('reactorBoiler');
-    bus.emit('heat_changed', {
-      id: player,
-      overheated: true,
-      current: 80,
-      max: 80,
-    });
-    expect(hit('#gun')).toBe(10);
-    expect(hit('#melee')).toBe(12.5);
-    expect(hit('#power')).toBe(12.5);
-    if (plus) expect(coolWeapon).toHaveBeenCalledExactlyOnceWith(24);
-    else expect(coolWeapon).not.toHaveBeenCalled();
-    system.step(plus ? 4 : 3);
-    expect(hit('#power')).toBe(10);
-  },
-);
-
-it.each([false, true])(
-  'Łącze modyfikuje statystyki sojusznika i rozlicza zabójstwo (Plus %s)',
-  (plus) => {
-    const { damage, spawn, player, system, stats, bus, addEnergy } = setup([]);
-    const ally = spawn(0);
-    const allyStats = damage.stats(ally)!;
-    allyStats.setBase('damage', 20);
-    bus.emit('ally_spawned', { id: ally, ally: 'medic' });
-    const implants = new ImplantSystem(stats);
-    implants.add(plus ? 'squadLinkPlus' : 'squadLink');
+it('Metronom i Kocioł działają na właściwy cios', () => {
+  const { damage, spawn, player, system, stats, bus, coolWeapon } = setup([]);
+  const target = spawn(0);
+  const implants = new ImplantSystem(stats);
+  const equip = (id: string) => {
+    implants.set([id]);
     system.setImplantTriggers(implants.triggers());
-    expect(allyStats.get('damage')).toBeCloseTo(plus ? 25 : 23);
-    bus.emit('enemy_killed', { id: spawn(1), killer: player, tags: [] });
-    expect(addEnergy).not.toHaveBeenCalled();
-    bus.emit('enemy_killed', { id: spawn(1), killer: ally, tags: [] });
-    expect(addEnergy).toHaveBeenCalledExactlyOnceWith(plus ? 6 : 4);
-    system.setImplantTriggers([]);
-    expect(allyStats.get('damage')).toBe(20);
-  },
-);
+  };
+  const hit = (tag: string) =>
+    damage.deal(target, { source: player, amount: 10, tags: [tag] });
+  equip('choirMetronome');
+  hit('#gun');
+  system.step(3.1);
+  for (let i = 1; i < 4; i++) expect(hit('#gun')).toBe(10);
+  expect(hit('#gun')).toBe(15);
+  equip('reactorBoiler');
+  bus.emit('heat_changed', {
+    id: player,
+    overheated: true,
+    current: 80,
+    max: 80,
+  });
+  expect(hit('#gun')).toBe(10);
+  expect(hit('#melee')).toBe(12.5);
+  expect(hit('#power')).toBe(12.5);
+  expect(coolWeapon).not.toHaveBeenCalled();
+  system.step(3);
+  expect(hit('#power')).toBe(10);
+});
+
+it('Łącze modyfikuje statystyki sojusznika i rozlicza zabójstwo', () => {
+  const { damage, spawn, player, system, stats, bus, addEnergy } = setup([]);
+  const ally = spawn(0);
+  const allyStats = damage.stats(ally)!;
+  allyStats.setBase('damage', 20);
+  bus.emit('ally_spawned', { id: ally, ally: 'medic' });
+  const implants = new ImplantSystem(stats);
+  implants.add('squadLink');
+  system.setImplantTriggers(implants.triggers());
+  expect(allyStats.get('damage')).toBeCloseTo(23);
+  bus.emit('enemy_killed', { id: spawn(1), killer: player, tags: [] });
+  expect(addEnergy).not.toHaveBeenCalled();
+  bus.emit('enemy_killed', { id: spawn(1), killer: ally, tags: [] });
+  expect(addEnergy).toHaveBeenCalledExactlyOnceWith(4);
+  system.setImplantTriggers([]);
+  expect(allyStats.get('damage')).toBe(20);
+});
 
 it('Tancerz wzmacnia wyłącznie cios ostrza w spowolniony cel', () => {
   const { damage, spawn, player, statusSet } = setup(
@@ -493,10 +480,7 @@ it('Burzownik wymaga obu ścieżek i trafienia elektrycznego, a przeskok odnawia
   expect(triggered).toHaveLength(2);
 });
 
-it.each([
-  [orbisArmor, 6],
-  [orbisArmorPlus, 4],
-] as const)(
+it.each([[orbisArmor, 6]] as const)(
   'Pancerz Orbis chroni po pierwszym ciosie i respektuje odnowienie %s',
   (raw, cooldown) => {
     const { damage, player, spawn, stats, system } = setup([]);
@@ -1135,5 +1119,237 @@ describe('F3 tag counts and implant triggers', () => {
     system.step(5);
     hit(['#melee']);
     expect(addEnergy).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('Implanty runu — efekty kart', () => {
+  function equip(id: string) {
+    const applyStatus = vi.fn(() => true);
+    const heal = vi.fn();
+    const origin = { x: 0, y: 0, z: 0 };
+    const h = setup([], [], { applyStatus, heal, userPosition: () => origin });
+    const { player: user, bus, damage, spawn, system, stats } = h;
+    stats.setBase('maxHealth', 100);
+    stats.setBase('damageTaken', 1);
+    const implants = new ImplantSystem(stats);
+    implants.add(id);
+    system.setImplantTriggers(implants.triggers());
+    const target = spawn(0),
+      second = spawn(2);
+    const hit = (tag: string) =>
+      damage.deal(target, { source: user, amount: 10, tags: [tag] });
+    const kill = (tag: string) =>
+      bus.emit('enemy_killed', { killer: user, id: target, tags: [tag] });
+    const dash = () => bus.emit('dash_used', { user, dir: origin });
+    const power = () => bus.emit('power_used', { user, power: 'push' });
+    const execute = () =>
+      bus.emit('execute_performed', { attacker: user, target, point: origin });
+    const heat = () =>
+      bus.emit('heat_changed', {
+        id: user,
+        current: 100,
+        max: 100,
+        overheated: true,
+      });
+    const hurt = () =>
+      bus.emit('damage_dealt', {
+        source: target,
+        target: user,
+        amount: 1,
+        tags: ['#gun'],
+        killed: false,
+        point: null,
+        dir: null,
+        knockback: 0,
+      });
+    return {
+      ...h,
+      applyStatus,
+      heal,
+      target,
+      second,
+      hit,
+      kill,
+      dash,
+      power,
+      execute,
+      heat,
+      hurt,
+    };
+  }
+  type Fixture = ReturnType<typeof equip>;
+  const effects: Record<string, (h: Fixture) => void> = {
+    servoTendons: (h) => {
+      h.dash();
+      h.hit('#gun');
+      expect(h.applyStatus).not.toHaveBeenCalled();
+      h.hit('#melee');
+      h.system.step(2);
+      h.hit('#melee');
+      expect(h.applyStatus).toHaveBeenCalledExactlyOnceWith(
+        h.target,
+        expect.objectContaining({ id: 'stunned' }),
+      );
+    },
+    subdermalWeave: (h) => {
+      h.execute();
+      expect(h.stats.get('maxHealth')).toBe(120);
+      expect(h.heal).toHaveBeenCalledWith(8);
+    },
+    cortexCapacitor: (h) => {
+      h.kill('#power');
+      expect(h.addEnergy).toHaveBeenCalledWith(10);
+    },
+    cryoVents: (h) => {
+      h.heat();
+      status(h, 'slowed');
+    },
+    corePrimer: (h) => {
+      h.dash();
+      h.hit('#gun');
+      status(h, 'burning');
+    },
+    stormSynapse: (h) => {
+      h.power();
+      h.system.step(5);
+      h.dash();
+      expect(h.dealt).toHaveLength(0);
+      h.power();
+      h.dash();
+      blast(h, 18);
+    },
+    mirrorCoil: (h) => {
+      h.bus.emit('projectile_reflected', { id: 3, newOwner: h.player });
+      expect(h.coolWeapon).toHaveBeenCalledWith(12);
+      expect(h.addEnergy).toHaveBeenCalledWith(5);
+    },
+    recoilCapacitor: (h) => {
+      h.dash();
+      blast(h, 6);
+    },
+    helixDetonator: (h) => {
+      h.bus.emit('explosion', {
+        owner: h.player,
+        point: { x: 0, y: 0, z: 0 },
+        radiusM: 3,
+        tags: [],
+      });
+      status(h, 'slowed');
+    },
+    squadLink: (h) => {
+      h.bus.emit('ally_spawned', { id: h.second, ally: 'medic' });
+      h.bus.emit('enemy_killed', { killer: h.second, id: h.target, tags: [] });
+      expect(h.addEnergy).toHaveBeenCalledWith(4);
+    },
+    emberEdge: (h) => {
+      h.hit('#melee');
+      status(h, 'burning');
+    },
+    nanoBloodstream: (h) => {
+      h.kill('#melee');
+      expect(h.heal).toHaveBeenCalledWith(6);
+    },
+    overclock: (h) => {
+      h.bus.emit('parry_success', { ...parry, defender: h.player });
+      expect(h.stats.get('dashCooldown')).toBe(0.5);
+      expect(h.addEnergy).toHaveBeenCalledWith(8);
+    },
+    orbisArmor: (h) => {
+      h.hurt();
+      expect(h.stats.get('damageTaken')).toBeCloseTo(0.7);
+      h.system.step(1.5);
+      expect(h.stats.get('damageTaken')).toBe(1);
+    },
+    reactorBoiler: (h) => {
+      h.heat();
+      expect(h.hit('#melee')).toBe(12.5);
+    },
+    choirMetronome: (h) => {
+      for (let i = 0; i < 3; i++) expect(h.hit('#gun')).toBe(10);
+      expect(h.hit('#gun')).toBe(15);
+    },
+    resonanceLoop: (h) => {
+      h.power();
+      expect(h.heal).toHaveBeenCalledWith(4);
+    },
+    sparkCoil: (h) => {
+      expect(ImplantSystem.chainStats(h.stats)?.get('extraJumps')).toBe(1);
+    },
+    phaseShell: (h) => {
+      h.power();
+      status(h, 'stunned');
+    },
+    fracture: (h) => {
+      h.hit('#gun');
+      status(h, 'brittle');
+    },
+    parrySpark: (h) => {
+      h.bus.emit('parry_success', { ...parry, defender: h.player });
+      status(h, 'overload');
+    },
+    reactiveArmor: (h) => {
+      h.hurt();
+      blast(h, 18);
+    },
+    thermalFuse: (h) => {
+      h.kill('#gun');
+      blast(h, 16);
+      status(h, 'burning');
+    },
+    glassCore: (h) => {
+      expect(h.stats.get('maxHealth')).toBe(80);
+      h.hit('#gun');
+      blast(h, 7);
+    },
+    overdriveHeart: (h) => {
+      h.execute();
+      expect(h.coolWeapon).toHaveBeenCalledWith('full');
+      expect(h.addEnergy).toHaveBeenCalledWith(30);
+    },
+    nightfall: (h) => {
+      h.kill('#power');
+      status(h, 'stunned');
+    },
+    crossfire: (h) => {
+      h.power();
+      h.hit('#gun');
+      blast(h, 24);
+    },
+    bladeStorm: (h) => {
+      h.hit('#melee');
+      blast(h, 5);
+    },
+    aftershock: (h) => {
+      h.hit('#power');
+      blast(h, 20);
+    },
+    firingLine: (h) => {
+      h.kill('#gun');
+      h.hit('#gun');
+      expect(h.applyStatus).not.toHaveBeenCalled();
+      h.kill('#melee');
+      h.hit('#gun');
+      status(h, 'stunned');
+    },
+  };
+  function status(h: Fixture, id: string) {
+    expect(h.applyStatus).toHaveBeenCalledWith(
+      h.target,
+      expect.objectContaining({ id }),
+    );
+  }
+  function blast(h: Fixture, amount: number) {
+    expect(h.dealt).toContainEqual(
+      expect.objectContaining({
+        target: h.second,
+        amount,
+        tags: expect.arrayContaining(['#synergy']),
+      }),
+    );
+  }
+  it.each([...implantDefinitions.keys()])('%s ma działający efekt', (id) => {
+    const h = equip(id);
+    effects[id]!(h);
+    h.system.dispose();
   });
 });

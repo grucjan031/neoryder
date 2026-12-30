@@ -8,6 +8,7 @@ import {
   pile,
   groundDecals,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const block = (x, y, z, sx, sy, sz, material = 'concrete', model) => ({
@@ -35,6 +36,7 @@ const level = {
   name: 'Niecka — Maszty',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'nieckaRain',
   ambience: [
     { kind: 'crowd', position: { x: 68, y: 2, z: 3 }, radiusM: 28 },
     { kind: 'water', position: { x: 114, y: 0, z: -2 }, radiusM: 23 },
@@ -1152,6 +1154,149 @@ for (const [id, x, after] of [
     ...(after ? { after } : {}),
   });
 groundDecals(level);
+{
+  const F = finisher(level);
+  // Ta sama trasa, którą sprawdza test przejścia misji.
+  F.route([
+    [5, 0],
+    [54, 0],
+    [54, 3],
+    [61, 3],
+    [66, -3],
+    [78, -3],
+    [82, 0],
+    [148, 0],
+    [148, 3],
+    [155, 3],
+    [160, -3],
+    [169, -3],
+    [174, 0],
+    [175.5, 0],
+    [201, 0],
+    [201, 2.65],
+    [211, 2.65],
+    [217, 0],
+    [237, 0],
+    [237, 3],
+    [245, 3],
+    [250, -3],
+    [265, -3],
+    [270, 0],
+    [306, 0],
+    [306, 3.5],
+    [316, 3.5],
+    [316, 0],
+  ]);
+  const STREET = [
+    'city_vending',
+    'city_dumpster',
+    'city_crates',
+    'city_trash_bags',
+    'met_bench_station',
+    'city_generator',
+  ];
+  const YARD = [
+    'met_switchgear',
+    'trm_pallet_wrapped',
+    'city_generator',
+    'trm_crate_long',
+    'trm_tool_cart',
+  ];
+  F.hug(3, 43, STREET, { lane: 2.6, space: 2.2 });
+  F.hug(46, 91, STREET, { space: 2 });
+  F.hug(93, 135, STREET, { lane: 2.4, space: 2.4 });
+  F.hug(137, 183, YARD, { space: 2 });
+  F.hug(185, 227, YARD, { lane: 2.8, space: 2.2 });
+  F.hug(229, 279, STREET, { space: 2 });
+  F.scatter(
+    48,
+    90,
+    -10,
+    10,
+    [
+      [
+        ['met_booth_table', 0, 0, 0.2],
+        ['met_crate_seat', 1.6, 0.6, 0.9],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [
+        ['met_market_crates', 0, 0, 0.3],
+        ['city_crates', 1.9, 0.2, -0.2],
+      ],
+      [
+        ['trm_crate_long', 0, 0, 0.1],
+        ['city_generator', 0.4, 2, 0],
+      ],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.scatter(
+    138,
+    182,
+    -12,
+    12,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.scatter(
+    230,
+    278,
+    -13,
+    13,
+    [
+      [
+        ['met_booth_table', 0, 0, 0.2],
+        ['met_crate_seat', 1.6, 0.6, 0.9],
+      ],
+      [
+        ['city_barrier', 0, 0, 0.1],
+        ['city_barrier', 0.3, 1.5, 0],
+      ],
+      [
+        ['met_market_crates', 0, 0, 0.3],
+        ['city_crates', 1.9, 0.2, -0.2],
+      ],
+      [
+        ['trm_crate_long', 0, 0, 0.1],
+        ['city_generator', 0.4, 2, 0],
+      ],
+    ],
+    { step: 9, lane: 2.2 },
+  );
+  F.brighten(46, 279, [-8, 8], { step: 14, near: 9 });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    30,
+    315,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   'src/data/levels/m01-maszty.json',
   JSON.stringify(level, null, 2) + '\n',

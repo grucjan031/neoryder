@@ -54,11 +54,13 @@ Stan startowy (`createStarterMetaState`, dane `progression.json.starter`): 0 XP,
 
 `loadout()` zwraca pełny `Loadout` (`id: 'custom'`, `name: 'Własny'`, `startHeld: 'blade'`, `tags: []`) z głęboką kopią modułów. Brak `modules` w starych zapisach meta v3 uzupełnia się przez `{}` bez migracji. Moduły zostają zamrożone na start runu wraz z ekwipunkiem. Dane, ceny, UI i wykonanie łatek opisuje `docs/systems/weaponModules.md`.
 
-## Wydobycie modułów (zapis v7)
-
-`MetaState.pendingExtractions: { runId, moduleIds }[]` (migracja meta v6→v7 dopisuje `[]`). `applyRun` zapisuje ofertę z `RunSummary.foundModules` (znane, jeszcze nieodblokowane, bez duplikatów): po zwycięstwie wszystkie, po śmierci losowo (`Rng` z seeda runu) najwyżej `tuning.run.deathModulePoolSize`. `extractModule(runId, moduleId)` zużywa ofertę runu i dodaje odblokowanie `module:<id>`; moduł montuje się w warsztacie jak każdy odblokowany. Łup powstaje jako dodatkowa opcja na ekranie nagrody po elicie (`tuning.run.eliteModuleOfferSize`). Kontrakt: `docs/api.md`.
-
 ## Nagroda po runie (zapis v9)
+
+Karty są jedyną nagrodą przedmiotową po runie. Wydobycie modułu w warsztacie i dodatkowy moduł za elitę usunięto (zapis v15); migracja oddaje pierwszy brakujący moduł z każdej czekającej oferty.
+
+**Stopnie kart** (`stages` w `runRewards.json`, `rewardStage`): wynik = etap runu (0–1, zwycięstwo 1) × `rewardMult` + pokonane elity × `eliteStageBonus` (0,15). Progi 0 / 0,6 / 1,4 / 2,1 dają stopnie „Zwykły / Dobry / Świetny / Najlepszy łup”. Wyższy stopień losuje droższe dodatki (`itemBias`), podnosi XP i NOX (`stockMult` do ×1,4) i od trzeciego odcina pospolity sprzęt (`minGearRarity`). Nagłówek wyboru pokazuje nazwę stopnia i kreski.
+
+**Trudny run** (`hardRun`): zwycięstwo od `rewardMult` 1,75 (Poziom zagrożenia 5) daje dwa wybory z rzędu, drugi z innymi kartami. Zestaw drugi czeka w `pendingRewardChoice.next` i przetrwa wyjście z gry; fragment legendy może wypaść najwyżej raz.
 
 Po każdym rozliczonym runie (zwycięstwo i porażka z co najmniej 1 ukończonym pokojem; nie misje fabularne i poligon) `applyRun` losuje 3 karty i zapisuje je w `MetaState.pendingRewardChoice { runId, cards }`. Porażka przed ukończeniem choćby 1. pokoju (1. warstwa) nie daje kart dropu ani nie nabija liczników litości — wypłaca jedynie drobne NOX pocieszenia (`earlyDeathData` 3 przy ≥1 zabójstwie, `earlyDeathZeroKillData` 0 bez zabójstw, × `rewardMult`), żeby szybkie umieranie nie zarabiało lepiej niż wygrany run. Dane: `src/data/meta/runRewards.json` (`cardCount` 3, `weights` broń 1 / dodatek 2, `stock` — zapas XP 120, NOX 90, XP 180, sekcja `scaling`). Jakość dropów rośnie wraz z głębokością runu, Poziomem zagrożenia (`rewardMult`) oraz liczbą pokonanych pokoi elitarnych:
 

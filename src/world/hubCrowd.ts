@@ -97,7 +97,6 @@ const figureSchema = z
     far: z.boolean().optional(),
   })
   .strict();
-export type CrowdFigureDef = z.infer<typeof figureSchema>;
 
 const laneSchema = z
   .object({

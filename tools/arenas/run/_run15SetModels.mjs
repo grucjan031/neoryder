@@ -251,6 +251,7 @@ const BOTTLES = [
 ];
 function bottle(k, i, x, y, z, s = 1) {
   const { p, c } = BOTTLES[i % BOTTLES.length];
+  const labelRadius = (Math.max(p[1][0], p[2][0]) * 1.15 + 0.002) * s;
   // Szkło w połowie butelek świeci, reszta jest matowa: półka nie wygląda jak rząd kredek.
   const id = c[Math.floor(i / BOTTLES.length) % 2];
   lathe(
@@ -266,8 +267,8 @@ function bottle(k, i, x, y, z, s = 1) {
     k,
     i % 3 ? WHITE : TRIM,
     [
-      [p[1][0] * s * 1.18, 0.06 * s],
-      [p[1][0] * s * 1.18, 0.11 * s],
+      [labelRadius, 0.06 * s],
+      [labelRadius, 0.11 * s],
     ],
     x,
     y,

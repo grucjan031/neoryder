@@ -18,7 +18,7 @@
     "horizontalDeg": 0.45,
     "horizontalBias": 0.25,
     "firstShotScale": 1.5,
-    "recoverDegPerS": 12,
+    "recoverDegPerS": 11,
     "adsScale": 0.65
   },
   "spreadBloom": {
@@ -33,10 +33,10 @@
     "minScale": 0.75
   },
   "headshotMultiplier": 1.8,
-  "moveSpreadScale": 1.8,
+  "moveSpreadScale": 1.95,
   "coolingScale": 0.9,
   "aimInScale": 1.1,
-  "recoilScale": 1,
+  "recoilScale": 1.34,
   "tags": ["#gun", "#laser"],
   "model": "rifle_ak94",
   "previewPitch": 0.24,

@@ -35,7 +35,7 @@
   "headshotMultiplier": 2.4,
   "moveSpreadScale": 2.2,
   "aimInScale": 1.25,
-  "recoilScale": 1,
+  "recoilScale": 1.8,
   "tags": ["#gun", "#laser"],
   "model": "rifle_svd30",
   "previewPitch": 0.24,

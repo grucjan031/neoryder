@@ -19,7 +19,7 @@ import {
 import { loadImplantDefinitions } from '../../src/progression/implants';
 
 const defs = loadImplantDefinitions(
-  ['common', 'rare', 'legendary'].map((rarity, i) => ({
+  (['common', 'rare', 'epic'] as const).map((rarity, i) => ({
     id: rarity,
     name: rarity,
     rarity,
@@ -115,7 +115,7 @@ describe('zdarzenia na trasie', () => {
     run.setHp(31);
     run.addCredits(1);
     run.addImplant('common');
-    run.addImplant('legendary');
+    run.addImplant('epic');
     for (const req of requirements)
       expect(check(req)).toEqual({ available: true });
   });
@@ -143,6 +143,7 @@ describe('zdarzenia na trasie', () => {
   });
   it('przechodzi w dół rzadkości i wypłaca kredyty po wyczerpaniu', () => {
     const { bus, run, apply } = setup();
+    run.addImplant('epic');
     const acquired = vi.fn();
     bus.on('implant_acquired', acquired);
     const implant = { kind: 'implant', rarity: 'epic' } as const;
@@ -157,18 +158,18 @@ describe('zdarzenia na trasie', () => {
     });
     expect(apply(implant)[0]?.implantId).toBe('common');
     expect(apply(implant)).toEqual([
-      { kind: 'credits', amount: kuroganeSector.economy!.puzzleCredits },
+      { kind: 'credits', amount: kuroganeSector.economy!.emptyRewardCredits },
     ]);
-    expect(run.state.credits).toBe(kuroganeSector.economy!.puzzleCredits);
+    expect(run.state.credits).toBe(kuroganeSector.economy!.emptyRewardCredits);
   });
-  it('ulepsza implant i chroni legendarny do ostatniej utraty', () => {
+  it('ulepsza implant i chroni epicki do ostatniej utraty', () => {
     const { run, apply } = setup();
-    run.addImplant('legendary');
+    run.addImplant('epic');
     run.addImplant('common');
     expect(apply({ kind: 'upgradeImplant' })[0]?.implantId).toBe('rare');
-    expect(run.state.implants).toEqual(['legendary', 'rare']);
+    expect(run.state.implants).toEqual(['epic', 'rare']);
     expect(apply({ kind: 'loseImplant' })[0]?.implantId).toBe('rare');
-    expect(apply({ kind: 'loseImplant' })[0]?.implantId).toBe('legendary');
+    expect(apply({ kind: 'loseImplant' })[0]?.implantId).toBe('epic');
     expect(run.state.implants).toEqual([]);
   });
   it('składa skutki walki i dodaje kredyty', () => {

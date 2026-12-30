@@ -188,6 +188,20 @@ function put(k, model, x, y, z, yaw = 0) {
     d = max[2] - min[2];
   const odd = Math.abs(Math.sin(yaw)) > 0.5;
   k.deco(model, x, y, z, yaw);
+  if (model === 'off_office_chair') {
+    // Oparcie leży po stronie lokalnego −Z, za siedziskiem.
+    const chair = (offset, elevation, width, height, depth) =>
+      box(k, x - Math.sin(yaw) * offset, y + elevation, z - Math.cos(yaw) * offset,
+        width, height, depth, 'metal', { ...hidden, rotation: vec(0, yaw, 0), bullets: false });
+    chair(0, 0.26, 0.56, 0.52, 0.56);
+    chair(0.28, 0.78, 0.56, 0.54, 0.13);
+    return;
+  }
+  if (model === 'res_ficus_planter') {
+    box(k, x, y + 0.27, z, 0.72, 0.54, 0.73, 'metal', { ...hidden, bullets: false });
+    box(k, x, y + 1.02, z, 0.24, 0.96, 0.24, 'metal', { ...hidden, bullets: false });
+    return;
+  }
   box(
     k,
     x + cx * Math.cos(yaw) + cz * Math.sin(yaw),
@@ -200,11 +214,11 @@ function put(k, model, x, y, z, yaw = 0) {
     hidden,
   );
 }
-const onBound = (side, [x0, x1, z0, z1]) =>
-  ({ n: z0 === -22, s: z1 === 22, w: x0 === -30, e: x1 === 30 })[side];
+const onBound = (side, { r: [x0, x1, z0, z1], y }) =>
+  ({ n: z0 === -22, s: z1 === (y < 0 ? 4 : 22), w: x0 === -30, e: x1 === 30 })[side];
 function spot(room, side, along, back) {
   const [x0, x1, z0, z1] = ROOMS[room].r;
-  const o = (onBound(side, ROOMS[room].r) ? 0 : 0.15) + back;
+  const o = (onBound(side, ROOMS[room]) ? 0 : 0.15) + back;
   return {
     n: [along, z0 + o, 0],
     s: [along, z1 - o, PI],
@@ -382,7 +396,7 @@ function shell(k) {
 /* ───────────── hol, kontrola, galeria ───────────── */
 
 function entry(k) {
-  put(k, 'off_reception_desk', -7.9, 0, 19.2, Q);
+  put(k, 'off_reception_desk', 0, 0, 16.4, 0);
   put(k, 'mall_kurogane_display', 9.2, 0, 19.2, -Q);
   put(k, 'res_ficus_planter', -3.8, 0, 21.0, 0);
   put(k, 'res_ficus_planter', 3.8, 0, 21.0, 0);
@@ -393,7 +407,7 @@ function entry(k) {
   wallDecal(k, 'entry', 'n', -3.4, 1.9, 'brk_emblem', 1.4, 1.4);
   for (const x of [-4.5, 4.5]) strip(k, x, 17, H, 0, 'z', WHITE, 6, 10);
   light(k, -7.6, 1.8, 19.2, AMBER, 3, 5, 0);
-  npc(k, 'cmdClerk', -9.2, 0, 19.2, Q);
+  npc(k, 'cmdClerk', 0, 0, 15, 0);
   npc(k, 'terminalGuard', 3.4, 0, 14.2, 0);
 }
 
@@ -592,8 +606,10 @@ function briefing(k) {
 
 function monitoring(k) {
   const room = 'monitoring';
-  for (const z of [-3.85, 0.1, 4.05, 8.0])
-    against(k, room, 'w', z, 'res_cctv_monitor_wall', { collide: false });
+  for (const [z, feed] of [[-3.85, 'cmd_city_map'], [0.1, 'lux_monitoring'], [4.05, 'cmd_ops_graphs'], [8, 'cmd_facilities']]) {
+    box(k, -29.93, 1.34, z, 0.12, 2.12, 3.74, 'vlt_dark', still);
+    decal(k, feed, -29.855, 1.34, z, 3.6, 2.02, Q);
+  }
   for (const z of [-2.5, 1.8, 6.1]) {
     put(k, 'res_security_console', -26.5, 0, z, Q);
     put(k, 'res_security_console', -20.8, 0, z, Q);
@@ -601,7 +617,7 @@ function monitoring(k) {
   for (const z of [-2.5, 6.1]) npc(k, 'cmdOperator', -24.5, 0, z, -Q);
   put(k, 'off_office_chair', -24.5, 0, 1.8, -Q);
   wallDecal(k, room, 'e', 6.4, 1.7, 'cmd_wanted_hero', 1.2, 1.6);
-  wallDecal(k, room, 'n', -26, 3.2, 'screen_res_radar', 1.3, 1.3);
+  wallDecal(k, room, 'n', -26, 3.05, 'screen_status', 1, 1);
   wallDecal(k, room, 's', -16, 2.0, 'lux_monitoring', 2.0, 1.13);
   light(k, -28.4, 1.6, 2, BLUE, 4, 8, 0);
   light(k, -22, 1.8, 2, BLUE, 3, 7, 0, { pattern: 'buzz', strength: 0.2 });
@@ -622,8 +638,8 @@ function planning(k) {
   put(k, 'off_conference_table', -13.8, 0, -17.35, Q);
   for (const z of [-19.35, -17.35, -15.35])
     put(k, 'off_office_chair', -12.0, 0, z, -Q);
-  against(k, room, 's', -26, 'off_whiteboard_wall', { collide: false });
-  against(k, room, 's', -14, 'off_whiteboard_wall', { collide: false });
+  against(k, room, 's', -26, 'off_whiteboard_wall', { collide: false, y: 1 });
+  against(k, room, 's', -14, 'off_whiteboard_wall', { collide: false, y: 1 });
   put(k, 'blm_plan_table', -26.6, 0, -19.2, 0.0);
   wallDecal(k, room, 'w', -14, 2.1, 'cmd_iskra_board', 6, 3);
   wallDecal(k, room, 'w', -8.8, 2.2, 'screen_map', 1.6, 1.6);
@@ -677,9 +693,11 @@ function operators(k) {
     { x: 27.4, z: -1.8 },
     'Krzesło stoi przodem do własnego stanowiska off_desk_pod (27,4; −3,2); konsola przy ścianie wschodniej obok nie jest jego biurkiem.',
   );
-  against(k, room, 'e', 2.4, 'off_coffee_machine');
+  against(k, room, 'e', 3.8, 'off_coffee_machine');
   against(k, room, 'n', 14, 'off_filing_cabinet');
-  against(k, room, 's', 14, 'off_filing_cabinet', {});
+  for (const x of [14, 16.2, 23.8])
+    against(k, room, 's', x, 'off_filing_cabinet');
+  against(k, room, 's', 22, 'off_office_printer');
   wallDecal(k, room, 'e', 6.4, 2.4, 'cmd_ops_graphs', 3.6, 2.03);
   wallDecal(k, room, 'w', 6, 2.0, 'screen_news', 2.4, 1.2);
   wallDecal(k, room, 'e', -3.4, 2.4, 'screen_comms', 2.4, 1.2);
@@ -736,6 +754,8 @@ function citymon(k) {
   const room = 'citymon';
   for (const x of [-26, -20, -14])
     against(k, room, 'n', x, 'res_cctv_monitor_wall', { collide: false });
+  for (const [x, feed] of [[-26, 'cmd_facilities'], [-20, 'cmd_city_map'], [-14, 'cmd_ops_graphs']])
+    decal(k, feed, x, YB + 1.2, -21.71, 3.8, 2.19, 0);
   for (const x of [-26, -20, -14])
     put(k, 'res_security_console', x, YB, -18.4, 0);
   put(k, 'lab_briefing_holotable', -20, YB, -11.4, 0);
@@ -771,7 +791,8 @@ function servers(k) {
   }
   for (const x of [-26, -20, -14])
     put(k, 'trm_control_cabinet', x, YB, -2.6, Q);
-  decal(k, 'cmd_they_know', -22, YB + 0.55, 3.838, 1.2, 0.6, PI);
+  against(k, room, 'n', -13.8, 'off_office_server_rack');
+  wallDecal(k, room, 's', -22, YB + 0.55, 'cmd_they_know', 1.2, 0.6);
   wallDecal(k, room, 'w', -3, YB + 2.2, 'screen_fus_grid', 1.6, 1.6);
   for (const x of [-26, -20, -14])
     strip(
@@ -825,12 +846,13 @@ function archive(k) {
     put(k, 'trm_parcel_shelf', 17.2, YB, z, Q);
     put(k, 'trm_parcel_shelf', 22.4, YB, z, -Q);
   }
+  against(k, room, 's', 20, 'vlt_card_catalog');
   against(k, room, 'e', -4, 'lab_classified_cabinet');
   against(k, room, 'e', 0, 'off_filing_cabinet');
   against(k, room, 'e', 2.8, 'lab_classified_cabinet');
   put(k, 'blm_plan_table', 26.4, YB, -2.6, Q);
   put(k, 'off_office_chair', 25.0, YB, -2.6, Q);
-  decal(k, 'cmd_iskra_message', 26.3, YB + 0.8, -2.2, 0.4, 0.4, 0.6, 'floor');
+  decal(k, 'cmd_iskra_message', 26.18, YB + 0.813, -1.95, 0.4, 0.4, 0.2, 'floor');
   wallDecal(k, room, 'e', -5.4, YB + 2.2, 'cmd_broken_chains', 1.2, 1.6);
   wallDecal(k, room, 'n', 25, YB + 1.8, 'trm_top_secret', 1.6, 0.8);
   light(k, 24.4, YB + 1.4, -2.6, AMBER, 2.5, 5, YB, {
@@ -859,19 +881,15 @@ function dress(k) {
   // Sala odpraw.
   put(k, 'res_ficus_planter', -28.8, 0, 20.6, 0);
   put(k, 'res_ficus_planter', -11.2, 0, 11.2, 0);
-  against(k, 'briefing', 'n', -27, 'off_whiteboard_wall', { collide: false });
-  against(k, 'briefing', 'n', -14.6, 'off_whiteboard_wall', { collide: false });
+  against(k, 'briefing', 'n', -27, 'off_whiteboard_wall', { collide: false, y: 1 });
+  against(k, 'briefing', 'n', -14.6, 'off_whiteboard_wall', { collide: false, y: 1 });
   against(k, 'briefing', 'e', 20.4, 'off_coffee_machine');
   k.holo('oc_telemetry', -26.2, 2.1, 15.6, 2.4, 1.2, Q, COLOR.blue);
   for (const x of [-26, -20, -14]) strip(k, x, 12.2, H, 0, 'z', WHITE, 5, 9);
   for (const x of [-26, -20, -14]) strip(k, x, 19.8, H, 0, 'z', WHITE, 5, 9);
   // Monitoring.
-  against(k, 'monitoring', 'n', -27, 'res_cctv_monitor_wall', {
-    collide: false,
-  });
-  against(k, 'monitoring', 'n', -14, 'res_cctv_monitor_wall', {
-    collide: false,
-  });
+  wallDecal(k, 'monitoring', 'n', -27, 1.45, 'screen_comms', 3.6, 1.8);
+  wallDecal(k, 'monitoring', 'n', -14, 1.45, 'cmd_map_list', 3.6, 1.8);
   against(k, 'monitoring', 's', -27.4, 'off_office_server_rack');
   against(k, 'monitoring', 's', -26, 'off_office_server_rack');
   against(k, 'monitoring', 's', -17.6, 'blm_crt_stack'); // obok kanapy, nie w niej
@@ -886,8 +904,9 @@ function dress(k) {
   put(k, 'off_lounge_sofa', -15.4, 0, -6.95, PI);
   put(k, 'res_coffee_table_marble', -15.4, 0, -9.2, 0);
   put(k, 'off_office_planter', -28.4, 0, -7.2, 0);
-  against(k, 'planning', 'n', -27, 'lab_corkboard_evidence', {
+  against(k, 'planning', 'n', -23.6, 'lab_corkboard_evidence', {
     collide: false,
+    y: 1,
   });
   for (const [x, z] of [
     [-26, -18],
@@ -950,7 +969,7 @@ function dress2(k) {
   wallDecal(k, 'entry', 's', -6.4, 2.4, 'trm_kurogane_stencil', 3.6, 1.8);
   wallDecal(k, 'entry', 's', 6.4, 2.4, 'brk_emblem', 1.8, 1.8);
   wallDecal(k, 'entry', 'w', 17.6, 1.9, 'trm_kurogane_stencil', 2.0, 1.0);
-  wallLed(k, 0, 0.1, 21.98, 'x', 6, 'neon_amber');
+  for (const x of [-2.6, 2.6]) wallLed(k, x, 0.1, 21.98, 'x', 2, 'neon_amber');
   light(k, -6.4, 2.4, 20.4, AMBER, 3, 6, 0);
   light(k, 6.4, 2.4, 20.4, BLUE, 3, 6, 0);
   // Odprawy: ekrany nad ścianą ekranową na krótszej ścianie, niebieska listwa.
@@ -970,7 +989,6 @@ function dress2(k) {
   against(k, 'briefing', 'e', 18.2, 'mall_trash_bin');
   put(k, 'off_office_chair', -13.6, 0, 19.4, 2.2);
   put(k, 'res_side_table', -27.8, 0, 21.2, 0);
-  k.deco('blk_papers', -27.8, 0.57, 21.2, 0.3);
   // Monitoring: pełna ściana CCTV, zielona listwa i światło.
   wallLed(k, -29.95, 2.55, 2, 'z', 15.7, 'neon_green');
   wallLed(k, -29.95, 0.08, 2, 'z', 15.7, 'neon_green');
@@ -986,26 +1004,21 @@ function dress2(k) {
   wallLed(k, -29.95, 0.5, -14, 'z', 6.2, 'neon_amber');
   light(k, -27.8, 2.2, -14, '#ffbf5a', 5, 9, 0);
   light(k, -27.8, 3.2, -17, '#ffbf5a', 3, 6, 0);
-  against(k, 'planning', 'n', -15, 'off_filing_cabinet');
+  for (const x of [-17.2, -15])
+    against(k, 'planning', 'n', x, 'off_filing_cabinet');
   against(k, 'planning', 'n', -12, 'res_ficus_planter');
   against(k, 'planning', 'e', -21, 'mall_trash_bin');
   against(k, 'planning', 'w', -20, 'off_coffee_machine');
-  k.deco('blk_papers', -13.8, 1.06, -17.6, 0.3);
-  k.deco('blk_mug', -14.2, 0.82, -16.2, 0);
-  k.deco('blk_mug', -13.3, 0.82, -18.8, 1);
-  // Biuro: ciepła biel i złoto, lampa biurkowa, dokument na ścianie za biurkiem.
+  // Biuro: ciepła biel i złoto, lampa na stoliku i dokument za biurkiem.
   decal(k, 'cmd_broken_chains', 29.985, 1.9, 18.6, 1.2, 1.6, -Q);
   wallLed(k, 29.95, 2.85, 18.6, 'z', 1.4, 'neon_amber');
   light(k, 29.2, 2.7, 18.6, GOLD, 4, 4.5, 0);
   wallLed(k, 29.95, 3.75, 16, 'z', 8.6, 'neon_amber');
-  k.deco('res_table_lamp', 25.1, 1.03, 14.9, 0);
-  light(k, 25.1, 1.9, 14.9, GOLD, 3, 4.5, 0);
   put(k, 'res_ficus_planter', 27.8, 0, 21.0, 0);
   against(k, 'commander', 'n', 29, 'off_filing_cabinet');
   put(k, 'res_side_table', 12.4, 0, 19.8, 0);
-  k.deco('res_table_lamp', 12.4, 0.57, 19.8, 0);
-  k.deco('blk_papers', 25.2, 1.16, 16.8, 0.4);
-  k.deco('blk_mug', 24.8, 1.16, 17.2, 0);
+  k.deco('res_table_lamp', 12.4, 0.55, 19.8, 0);
+  light(k, 12.4, 1.2, 19.8, GOLD, 3, 4.5, 0);
   // Operatorzy: niebieski ekran-ściana z zieloną poświatą.
   decal(k, 'cmd_city_map', 29.985, 2.4, 1.4, 3.2, 1.8, -Q);
   wallLed(k, 29.95, 3.75, 2, 'z', 15.6, 'neon_blue');
@@ -1013,7 +1026,6 @@ function dress2(k) {
   light(k, 28.4, 2.0, 6.4, '#6dff4a', 3, 7, 0);
   light(k, 28.4, 2.0, -3.4, RB, 4, 8, 0);
   against(k, 'operators', 'w', -3.6, 'mall_trash_bin'); // obok donicy w narożniku (x 11,5)
-  against(k, 'operators', 'w', 8.2, 'off_office_printer');
   // Zbrojownia: rząd szaf z bursztynową listwą.
   wallLed(k, 20, 2.65, -21.97, 'x', 15.6, 'neon_amber');
   light(k, 20, 2.1, -20.8, AMBER, 5, 9, 0);

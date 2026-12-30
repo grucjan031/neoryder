@@ -133,7 +133,7 @@ const NIGHT = {
     teo: sit(HOME.x - 4.9, HOME.z, 270, { y: HOME.y, asleep: true }),
     feliks: sit(-16.6, 11.4, 180, { asleep: true }),
     // Nocą rzuca do tarczy: ręka musi pamiętać.
-    zofia: stand(22.5, -9.6, 180, 'Interact'),
+    zofia: stand(22.5, -8.9, 180, 'Interact'),
     // Sypialnia: Zmora wstaje na wartę za Flarę, reszta śpi. Rygiel liczy skrzynie w zatokach.
     zmora: {
       ...stand(

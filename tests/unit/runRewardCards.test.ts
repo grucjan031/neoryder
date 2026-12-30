@@ -17,11 +17,14 @@ import {
   claimRewardCard,
   dropWeaponPool,
   modulePool,
+  rewardStage,
   rollRunRewardCards,
+  rollRunRewardChoice,
   runRewardsConfig,
   runRewardsConfigSchema,
   type RewardRollState,
 } from '../../src/progression/runRewardCards';
+import { unlockDefinitions } from '../../src/progression/unlocksSchema';
 
 const DROPS = ['acrX', 'm260', 'qbz195', 'svd30'];
 
@@ -378,8 +381,8 @@ describe('karta ekwipunku', () => {
 });
 
 describe('wersja zapisu', () => {
-  it('SAVE_VERSION to 14 (v14 ekwipunek, v13 nowe talenty, v12 poziomy spelli, migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts, v10 -> v11 w save.test.ts)', () => {
-    expect(SAVE_VERSION).toBe(14);
+  it('SAVE_VERSION to 16 (v16 implanty, v14 ekwipunek, v13 nowe talenty, v12 poziomy spelli, migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts, v10 -> v11 w save.test.ts)', () => {
+    expect(SAVE_VERSION).toBe(16);
   });
 });
 
@@ -395,4 +398,107 @@ it('na najwyższym poziomie wybór nie zawiera bezużytecznych kart doświadczen
     'data',
     'gear',
   ]);
+});
+
+describe('stopnie kart i trudny run', () => {
+  const seeds = Array.from({ length: 300 }, (_, i) => `s${i}`);
+
+  it('stopień rośnie z etapem, zagrożeniem i elitami', () => {
+    const death = (roomsCleared: number, rewardMult = 1) =>
+      rewardStage(state([], { outcome: 'death', roomsCleared, rewardMult }));
+    expect(death(1)).toBe(1);
+    expect(death(6)).toBe(2);
+    expect(rewardStage(state([]))).toBe(2);
+    expect(rewardStage(state([], { rewardMult: 1.45 }))).toBe(3);
+    expect(rewardStage(state([], { elitesCleared: 3 }))).toBe(3);
+    expect(rewardStage(state([], { rewardMult: 2.2 }))).toBe(4);
+    // Szybka śmierć na wysokim zagrożeniu dalej daje słaby łup.
+    expect(death(1, 2.5)).toBe(1);
+  });
+
+  it('wyższy stopień: droższe dodatki, więcej zapasu, bez pospolitego sprzętu', () => {
+    // Pełny arsenał bez dodatków: do wyboru są wszystkie dodatki, tanie i drogie.
+    const armed = everything.filter((id) => !id.startsWith('module:'));
+    const roll = (rewardMult: number) =>
+      seeds.flatMap((seed) =>
+        rollRunRewardCards(
+          state(armed, { rewardMult, gear: { pity: 9 } }),
+          new Rng(seed),
+        ),
+      );
+    const cost = (cards: RewardCard[]) => {
+      const list = cards.flatMap((card) =>
+        card.kind === 'module'
+          ? [unlockDefinitions.get(`module:${card.moduleId}`)?.cost.data ?? 0]
+          : [],
+      );
+      return list.reduce((a, b) => a + b, 0) / list.length;
+    };
+    const easy = roll(1);
+    const hard = roll(2.35);
+    expect(cost(hard)).toBeGreaterThan(cost(easy) * 1.07);
+    const common = (cards: RewardCard[]) =>
+      cards.some((card) => card.kind === 'gear' && card.item.rarity === 1);
+    expect(common(easy)).toBe(true);
+    expect(common(hard)).toBe(false);
+  });
+
+  it('trudne zwycięstwo daje dwa różne zestawy, porażka i łatwy run jeden', () => {
+    for (const seed of seeds.slice(0, 80)) {
+      const hard = rollRunRewardChoice(
+        state(starterUnlocks, {
+          rewardMult: 1.75,
+          gear: { pity: 0 },
+          legend: { fragments: {}, pity: 99 },
+        }),
+        new Rng(seed),
+      )!;
+      expect(hard).toMatchObject({ round: 1, rounds: 2 });
+      const [second] = hard.next!;
+      const items = [...hard.cards, ...second!].flatMap((card) =>
+        card.kind === 'weapon'
+          ? [card.weaponId]
+          : card.kind === 'module'
+            ? [card.moduleId]
+            : [],
+      );
+      expect(new Set(items).size).toBe(items.length);
+      expect(second!.some((card) => card.kind === 'legendFragment')).toBe(
+        false,
+      );
+    }
+    const single = [
+      state(starterUnlocks, { rewardMult: 1.6 }),
+      state(starterUnlocks, {
+        rewardMult: 2.5,
+        outcome: 'death',
+        roomsCleared: 7,
+      }),
+    ];
+    for (const entry of single)
+      expect(rollRunRewardChoice(entry, new Rng('x'))!.next).toBeUndefined();
+  });
+
+  it('po pierwszej karcie czeka drugi wybór, przetrwa zapis, a stara karta go nie odbierze', async () => {
+    const meta = new MetaManager({
+      ...createStarterMetaState(),
+      threat: { max: 5, selected: 5 },
+    });
+    meta.applyRun(summary('hard', { threatLevel: 5 }), 'hard:1');
+    const first = meta.pendingRewardChoice!;
+    expect(first).toMatchObject({ round: 1, rounds: 2 });
+    meta.claimRunRewardCard('hard:1', first.cards[0]!.id);
+    const store = createMemorySaveStore();
+    await saveMetaManager(store, meta);
+    const loaded = await loadMetaManagerStrict(store);
+    const second = loaded.pendingRewardChoice!;
+    expect(second).toMatchObject({ runId: 'hard:1', round: 2, rounds: 2 });
+    expect(second.cards).toEqual(first.next![0]);
+    expect(() =>
+      loaded.claimRunRewardCard('hard:1', first.cards[0]!.id),
+    ).toThrow();
+    loaded.claimRunRewardCard('hard:1', second.cards[0]!.id);
+    expect(loaded.pendingRewardChoice).toBeNull();
+    expect(loaded.claimRunRewardCard('hard:1', second.cards[0]!.id)).toBeNull();
+  });
 });

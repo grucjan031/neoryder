@@ -1,5 +1,16 @@
 {
   "title": "Binder",
+  "exchange": {
+    "title": "Trade for a fragment of {name} · {balance} NOX",
+    "give": "Give 1 fragment · {name} ({n})",
+    "confirm": "Confirm · −{cost} NOX",
+    "cancel": "Cancel",
+    "need": "You need {cost} NOX",
+    "failed": "Trade unavailable. Check pending rewards.",
+    "error": "Save failed. Check your storage.",
+    "success": "{from} −1 · {to} +1 · −{cost} NOX",
+    "none": "Only fragments from other unfinished sets can be traded."
+  },
   "series": "SERIES 01",
   "kinds": {
     "rifle": "Legendary rifle",

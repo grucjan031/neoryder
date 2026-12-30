@@ -220,19 +220,6 @@ body:has(.scene-menu) {
   background: var(--c-accent);
   color: var(--c-accent-ink);
 }
-.arena-status {
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 6px 12px;
-  background: #050505cc;
-  color: #f2f2f2;
-  font-size: 13px;
-  pointer-events: none;
-  white-space: nowrap;
-}
 body:has(.hud) .hint {
   left: 50%;
   right: auto;

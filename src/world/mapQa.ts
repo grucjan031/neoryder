@@ -123,7 +123,9 @@ export const modelFacingSchema = z
     /** Nośniki i pojemniki (stoły, blaty, półki, regały): inne modele mogą w nich stać. */
     overlapCarrierPatterns: patterns,
     /** Pary celowo złożonych modeli (fragmenty nazw, `*` = dowolny), bez zgłoszeń modelOverlap. */
-    overlapAllowedPairs: z.array(z.tuple([z.string().min(1), z.string().min(1)])),
+    overlapAllowedPairs: z.array(
+      z.tuple([z.string().min(1), z.string().min(1)]),
+    ),
     /** Modele, które same są skrzydłem, bramą lub obudową przejścia (nie przeszkody). */
     passageIgnorePatterns: patterns,
     /** Wymiary GLB modeli rozciąganych do bloku (staticBlocks STRETCH_MODELS). */
@@ -151,7 +153,6 @@ export const modelFacingSchema = z
     ),
   })
   .strict();
-export type ModelFacing = z.infer<typeof modelFacingSchema>;
 const facing = modelFacingSchema.parse(facingJson);
 const regex = (list: readonly string[]) =>
   list.length ? new RegExp(list.join('|')) : /(?!)/;
@@ -225,8 +226,7 @@ export interface QaMapData {
    * QA wycisza zgłoszenie o tej samej regule i ścieżce; powód jest obowiązkowy.
    */
   auditIgnore?:
-    | readonly { rule: string; path: string; reason: string }[]
-    | undefined;
+    readonly { rule: string; path: string; reason: string }[] | undefined;
 }
 
 interface Bounds {
@@ -1296,7 +1296,13 @@ function checkPassages(
     const blocked: [number, number, string, number][] = [];
     const seen = new Set<string>();
     let parapet = false;
-    for (const p of [corner(-reach, 0), corner(reach, 0), corner(0, -half), corner(0, half), corner(0, 0)])
+    for (const p of [
+      corner(-reach, 0),
+      corner(reach, 0),
+      corner(0, -half),
+      corner(0, half),
+      corner(0, 0),
+    ])
       for (const ob of at(p)) {
         if (seen.has(ob.path) || own.has(ob.path)) continue;
         seen.add(ob.path);

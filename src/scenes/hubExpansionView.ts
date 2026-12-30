@@ -105,6 +105,7 @@ export class HubExpansionView {
     this.flyers = flyers.map((def) => {
       const body = new Group();
       body.scale.setScalar(t.wingFlyerScale);
+      body.position.set(def.center.x, def.center.y, def.center.z);
       this.root.add(body);
       return { def, body };
     });

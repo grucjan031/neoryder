@@ -49,7 +49,7 @@ describe('HeldItem', () => {
   });
 
   it.each(['blade', 'gun'] as const)(
-    'swaps from %s for swapS and blocks both attacks until completion',
+    'swaps from %s for swapS without transferring a held attack',
     (start) => {
       const { hands, t, changed } = setup(start);
       const target = start === 'blade' ? 'gun' : 'blade';
@@ -78,7 +78,7 @@ describe('HeldItem', () => {
       expect(routed.bladeInput.lookDelta).toEqual(attack.lookDelta);
       expect(attack.held.has('attack')).toBe(true);
       expect(changed).not.toHaveBeenCalled();
-      routed = hands.step(t.hands.swapS / 2, attack, ready);
+      routed = hands.step(t.hands.swapS / 2, input(['attack']), ready);
       expect(routed.triggerHeld).toBe(false);
       expect(routed.bladeInput.pressed.has('attack')).toBe(false);
       expect(hands.view()).toEqual({
@@ -92,6 +92,25 @@ describe('HeldItem', () => {
         held: target,
         weapon: target === 'gun' ? 'rifle' : null,
       });
+    },
+  );
+
+  it.each(['gun', 'blade'] as const)(
+    'new click interrupts a swap from %s and attacks with the target on that tick',
+    (start) => {
+      const { hands, changed } = setup(start);
+      const click = input([], ['attack'], ['attack']);
+      hands.requestToggle();
+      hands.step(SIM_DT, input(), ready);
+      hands.step(0, click, ready);
+      expect(hands.view().swapping).toBe(true);
+      const { bladeInput, triggerHeld } = hands.step(SIM_DT, click, ready);
+      expect(triggerHeld).toBe(start === 'blade');
+      expect(bladeInput.pressed.has('attack')).toBe(start === 'gun');
+      expect(hands.view().swapping).toBe(false);
+      expect(hands.held).not.toBe(start);
+      hands.step(1, input(), ready);
+      expect(changed).toHaveBeenCalledTimes(1);
     },
   );
 

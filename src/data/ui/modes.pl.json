@@ -4,6 +4,7 @@
   "description": "Zajmij punkty A, B i C. Utrzymuj co najmniej dwa, aby wyczerpać posiłki Koalicji. Jedno życie — utrzymaj pozycję.",
   "start": "Rozpocznij Przejęcie",
   "soon": [],
+  "locked": "Dostępne wkrótce",
   "heist": {
     "title": "Kradzież rdzenia",
     "description": "Wykradnij rdzeń i utrzymaj ewakuację przez 3 s. Ruch z rdzeniem: 75%, bez sprintu i doskoku. Masz 3 życia. Upuszczony rdzeń odzyskaj.",

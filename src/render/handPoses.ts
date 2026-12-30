@@ -29,11 +29,29 @@ export const handNodes = [
 ] as const;
 const angle = z.number().finite();
 const vector = z.tuple([angle, angle, angle]);
+const keyframe = z.tuple([vector, vector]);
+const arc = z.tuple([keyframe, keyframe, keyframe]);
 export const bladeGrip = z
   .strictObject({
     socketPosition: vector,
     idlePosition: vector,
     idleRotation: vector,
+    twoHandPosition: vector,
+    twoHandRotation: vector,
+    twoHandBlockPosition: vector,
+    twoHandBlockRotation: vector,
+    twoHandSwings: z.strictObject({
+      '1': arc,
+      '2': arc,
+      '3': arc,
+      heavy: arc,
+      execution: arc,
+      riposte: arc,
+    }),
+    supportRollRad: angle,
+    twoHandDash: keyframe,
+    twoHandBroken: keyframe,
+    supportOffsetM: z.number().finite().positive(),
     offhandDropM: z.number().finite().nonnegative(),
   })
   .parse(bladeGripData);
@@ -49,6 +67,7 @@ export const handPosesSchema = z.strictObject({
     // Gesty spelli (src/data/hands/spellGestures.json).
     claw: poseSchema,
     point: poseSchema,
+    looseBlade: poseSchema,
     gripBlade: poseSchema,
     gripGun: poseSchema,
     gripGunFire: poseSchema,
@@ -57,6 +76,8 @@ export const handPosesSchema = z.strictObject({
     gripPistol: poseSchema,
     gripPistolFire: poseSchema,
     supportPistol: poseSchema,
+    bowDraw: poseSchema,
+    bowHandle: poseSchema,
     gripRifle: poseSchema,
     gripRifleFire: poseSchema,
     gripScatter: poseSchema,

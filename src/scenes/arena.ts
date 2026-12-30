@@ -1,6 +1,8 @@
 import type { PhotoHost } from '../core/photo';
 import { createPhotoHost } from '../physics/photoHost';
 import { executionCamera } from '../render/fppBlade';
+import { DeathSequence } from './deathSequence';
+import { continuePrompt } from '../ui/endPrompt';
 import {
   addBulletBlockers,
   blockGroups,
@@ -25,13 +27,9 @@ import type { PropKind } from '../world/propPhysics';
 import { PropRenderer, propTemplatesFromModel } from '../render/propRenderer';
 import { placeBlockModel } from './roomScene';
 import { FppViewModel } from '../render/fppViewModel';
-import {
-  queryBladeArc,
-  queryBladeSegment,
-  queryBladeSpin,
-} from '../combat/melee/bladeQueries';
+import { queryBladeSegment } from '../combat/melee/bladeQueries';
 import { FlyingBlade } from '../render/flyingBlade';
-import { BoxGeometry, Euler, Group, Mesh, Quaternion } from 'three';
+import { BoxGeometry, Group, Mesh } from 'three';
 import type { BufferGeometry, Scene as ThreeScene } from 'three';
 import type { World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
@@ -60,14 +58,9 @@ import type {
 } from '../core/endlessSave';
 import type { RunRewards, MetaState } from '../core/metaTypes';
 import { Stats, type StatModifier } from '../core/stats';
-import {
-  DamageSystem,
-  Health,
-  Hurtboxes,
-  struckHurtbox,
-} from '../combat/damage';
+import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { withBladeOverride } from '../combat/melee/bladeSchema';
-import type { HitShape } from '../combat/melee/bladeSchema';
+import { CombatQueries } from './combatQueries';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
@@ -107,12 +100,7 @@ import {
   enemyRegistry,
 } from '../enemies/registry';
 import type { Enemy } from '../enemies/types';
-import {
-  CollisionGroup,
-  initPhysics,
-  interactionGroups,
-  shotObstacles,
-} from '../physics';
+import { initPhysics } from '../physics';
 import {
   FpsCamera,
   adsFovScale,
@@ -349,10 +337,12 @@ export class Arena implements Scene {
   private dressing?: CityDressing;
   private readonly geometries = new Set<BufferGeometry>();
   private readonly off: (() => void)[] = [];
-  private readonly tmpEuler = new Euler(0, 0, 0, 'YXZ');
-  private readonly tmpQuat = new Quaternion();
+  private queries!: CombatQueries;
   private state: ArenaState = 'playing';
-  private deadS = 0;
+  private death?: DeathSequence;
+  private deathCause?: string;
+  private prompt?: HTMLElement;
+  private showEndlessSummary?: () => void;
   private god = false;
   private kills = 0;
   private hud?: Hud;
@@ -557,6 +547,13 @@ export class Arena implements Scene {
       loadSettings(),
       { ...staminaStatsSchema.parse(layout), damage: 1, attackSpeed: 1 },
     );
+    this.queries = new CombatQueries(
+      this.rapier,
+      this.world,
+      this.hurtboxes,
+      this.player,
+      ctx.tuning,
+    );
     this.registerPlayer();
     this.damageLog = new DamageLog(ctx.bus, {
       playerId,
@@ -569,7 +566,7 @@ export class Arena implements Scene {
     });
     this.props?.activate();
     if ((this.props?.bodyCount ?? 0) > 0)
-      this.player.enableDynamicPush(ctx.tuning.puzzle.pushMassKg);
+      this.player.enableDynamicPush(ctx.tuning.player.pushMassKg);
     this.hurtboxes.add(playerId, this.player.colliderHandle);
     this.entities.bindCollider(playerId, this.player.colliderHandle);
     this.previous = this.player.getState();
@@ -648,12 +645,15 @@ export class Arena implements Scene {
         hurtboxes: this.hurtboxes,
         statuses: this.statuses,
         getTarget: () =>
-          this.health.dead ? null : { id: playerId, ...this.player.getState() },
+          this.health.dead || this.blade?.concealed
+            ? null
+            : { id: playerId, ...this.player.getState() },
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
-          const player = this.health.dead
-            ? null
-            : { id: playerId, ...this.player.getState() };
+          const player =
+            this.health.dead || this.blade?.concealed
+              ? null
+              : { id: playerId, ...this.player.getState() };
           const drone = this.drone?.active;
           return this.squad.size > 0 || drone
             ? this.squad.targetFor(
@@ -679,7 +679,7 @@ export class Arena implements Scene {
       progress: (id) => this.allyProgress.get(id),
       statuses: this.statuses,
       energy: () => this.energy,
-      aim: () => this.aim(),
+      aim: () => this.queries.aim(),
       navigation: () => this.allyNavigation(),
       leader: () => {
         const state = this.player.getState();
@@ -734,7 +734,7 @@ export class Arena implements Scene {
         loadout: this.loadout,
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.infinite ? undefined : waves.waves.length,
-        deathScreen: !this.infinite,
+        deathScreen: false,
         damageLog: this.damageLog,
         waveCaption:
           this.id === 'freeplay'
@@ -796,7 +796,7 @@ export class Arena implements Scene {
       weapon: () => this.weapons?.[this.weaponSlot],
       held: () => this.heldItem?.held ?? this.loadout.startHeld ?? 'blade',
       aim: () => this.heldItem?.aim ?? 0,
-      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      castWall: (origin, dir, max) => this.queries.castWall(origin, dir, max),
     });
     this.createExecute();
     this.blade = new PlasmaBlade(
@@ -809,10 +809,12 @@ export class Arena implements Scene {
         targets: () => this.enemyIds(),
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
+        ambushRng: ctx.rng.fork('cisza'),
         tryExecute: () => this.execute.tryExecute(),
         perks: this.perks.blade,
         energy: this.energy.pool,
-        queryArc: (reach, width, shape) => this.queryArc(reach, width, shape),
+        queryArc: (reach, width, shape) =>
+          this.queries.queryArc(reach, width, shape),
         querySegment: (from, to, radius, dash, dir) =>
           queryBladeSegment(
             this.world,
@@ -827,9 +829,9 @@ export class Arena implements Scene {
         hurtboxPosition: (box) =>
           this.world.getCollider(box.colliderHandle)?.translation() ?? null,
         castWall: (origin, dir, max, ignore) =>
-          this.castWall(origin, dir, max, ignore),
+          this.queries.castWall(origin, dir, max, ignore),
         dashActive: () => this.player.getState().dashS > 0,
-        aim: () => this.aim(),
+        aim: () => this.queries.aim(),
         projectiles: this.projectiles,
         positionOf: (id) => this.enemy(id)?.current.position ?? null,
       },
@@ -849,7 +851,7 @@ export class Arena implements Scene {
     this.createEquipment();
     this.debris = new DebrisSystem({
       maxDebris: ctx.tuning.vfx.maxDebris,
-      walls: (pos, dir, dist) => this.castDebrisWall(pos, dir, dist),
+      walls: (pos, dir, dist) => this.queries.castDebrisWall(pos, dir, dist),
       tuning: ctx.tuning.vfx,
     });
     this.debrisView = new DebrisRenderer(this.debris);
@@ -896,6 +898,7 @@ export class Arena implements Scene {
     this.root.add(this.hitSparksView.root);
 
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      audio: ctx.audio,
       bladeDefinition: this.blade.definition,
       modelOf: weaponModelOf,
       tuning: ctx.tuning,
@@ -977,14 +980,15 @@ export class Arena implements Scene {
             minM,
             outOfView(
               {
-                ...this.aim(),
+                ...this.queries.aim(),
                 yaw: player.yaw,
                 pitch: player.pitch,
                 fovDeg: camera?.fov ?? ctx.tuning.camera.fov,
                 aspect: camera?.aspect ?? 1,
               },
               ctx.tuning.arena.waveSpawnSightHeightM,
-              (origin, dir, length) => this.castWall(origin, dir, length),
+              (origin, dir, length) =>
+                this.queries.castWall(origin, dir, length),
             ),
             rng,
           );
@@ -1008,8 +1012,8 @@ export class Arena implements Scene {
       ctx.rng.fork('waves'),
     );
     this.off.push(
-      ctx.bus.on('player_died', ({ id }) => {
-        if (id === playerId) this.onPlayerDied();
+      ctx.bus.on('player_died', ({ id, cause }) => {
+        if (id === playerId) this.onPlayerDied(cause);
       }),
       ctx.bus.on('enemy_killed', ({ killer }) => {
         if (killer === playerId) this.kills++;
@@ -1280,9 +1284,9 @@ export class Arena implements Scene {
         this.manager.forEach(collectEnemy);
         return enemies;
       },
-      aim: () => this.aim(),
+      aim: () => this.queries.aim(),
       perk: () => this.perks?.blade.execution() ?? null,
-      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      castWall: (origin, dir, max) => this.queries.castWall(origin, dir, max),
       addEnergy: (amount) => this.energy.add(amount),
       heal: (amount) => {
         this.health.heal(amount);
@@ -1354,7 +1358,7 @@ export class Arena implements Scene {
       statuses: this.statuses,
       energy: this.energy,
       projectiles: this.projectiles,
-      aim: () => this.aim(),
+      aim: () => this.queries.aim(),
       targets: () => {
         const list: { id: EntityId; position: Vec3; physical: true }[] = [];
         this.manager.forEach((e) => {
@@ -1371,7 +1375,7 @@ export class Arena implements Scene {
         });
         return list;
       },
-      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+      castWall: (origin, dir, max) => this.queries.castWall(origin, dir, max),
       world: this.powerWorld,
       kindOf: (id) => this.entities.kind(id),
       friends: () => this.squad?.standing() ?? [],
@@ -1400,7 +1404,7 @@ export class Arena implements Scene {
             applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
             recoverAimKick: (deg) => this.player.recoverAimKick(deg),
             castBeam: (origin, dir, rangeM) =>
-              this.castBeam(origin, dir, rangeM),
+              this.queries.castBeam(origin, dir, rangeM),
             gadget: {
               statuses: this.statuses,
               kindOf: (id) => this.entities.kind(id),
@@ -1449,126 +1453,6 @@ export class Arena implements Scene {
     });
   }
 
-  private castBeam(origin: Vec3, dir: Vec3, rangeM: number) {
-    const ray = new this.rapier.Ray(origin, dir);
-    const hit = this.world.castRayAndGetNormal(
-      ray,
-      rangeM,
-      true,
-      undefined,
-      interactionGroups(
-        CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | shotObstacles,
-      ),
-      undefined,
-      undefined,
-      (collider) => {
-        const box = this.hurtboxes.get(collider.handle);
-        return box
-          ? box.entity !== this.player.id
-          : !collider.isSensor() &&
-              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
-      },
-    );
-    const distance = hit?.timeOfImpact ?? rangeM;
-    const box = hit && struckHurtbox(this.world, this.hurtboxes, ray, hit);
-    return {
-      target: box?.entity ?? null,
-      ...(box?.headshot ? { headshot: true } : {}),
-      distance,
-      point: {
-        x: origin.x + dir.x * distance,
-        y: origin.y + dir.y * distance,
-        z: origin.z + dir.z * distance,
-      },
-    };
-  }
-
-  private aim(): { origin: Vec3; dir: Vec3 } {
-    const s = this.player.getState();
-    const t = this.ctx.tuning.player;
-    const cosP = Math.cos(s.pitch);
-    return {
-      origin: {
-        x: s.position.x,
-        y: s.position.y + s.height / 2 - (t.capsuleHeight - t.eyeHeight),
-        z: s.position.z,
-      },
-      dir: {
-        x: -Math.sin(s.yaw) * cosP,
-        y: Math.sin(s.pitch),
-        z: -Math.cos(s.yaw) * cosP,
-      },
-    };
-  }
-
-  private queryArc(reach: number, width: number, shape: HitShape = 'arc') {
-    const { origin, dir } = this.aim();
-    if (shape === 'spin')
-      return queryBladeSpin(this.world, this.hurtboxes, origin, reach);
-    const s = this.player.getState();
-    this.tmpEuler.set(s.pitch, s.yaw, 0, 'YXZ');
-    this.tmpQuat.setFromEuler(this.tmpEuler);
-    return queryBladeArc(
-      this.world,
-      this.hurtboxes,
-      {
-        x: origin.x + dir.x * reach * 0.5,
-        y: origin.y + dir.y * reach * 0.5,
-        z: origin.z + dir.z * reach * 0.5,
-      },
-      {
-        x: this.tmpQuat.x,
-        y: this.tmpQuat.y,
-        z: this.tmpQuat.z,
-        w: this.tmpQuat.w,
-      },
-      reach,
-      width,
-    );
-  }
-
-  private castDebrisWall(
-    origin: Vec3,
-    dir: Vec3,
-    max: number,
-  ): { distance: number; normal: Vec3 } | null {
-    const hit = this.world.castRayAndGetNormal(
-      new this.rapier.Ray(origin, dir),
-      max,
-      false,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-    );
-    return hit
-      ? {
-          distance: hit.timeOfImpact,
-          normal: { x: hit.normal.x, y: hit.normal.y, z: hit.normal.z },
-        }
-      : null;
-  }
-
-  private castWall(
-    origin: Vec3,
-    dir: Vec3,
-    max: number,
-    ignoreCollider?: number,
-  ): number | null {
-    const hit = this.world.castRay(
-      new this.rapier.Ray(origin, dir),
-      max,
-      true,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-      undefined,
-      undefined,
-      ignoreCollider === undefined
-        ? undefined
-        : (collider) => collider.handle !== ignoreCollider,
-    );
-    return hit ? hit.timeOfImpact : null;
-  }
-
   // ----------------------------------------------------------------- pętla
 
   step(dt: number, input: InputSnapshot): void {
@@ -1578,8 +1462,21 @@ export class Arena implements Scene {
     this.previous = this.player.getState();
     if (this.state === 'select' || this.state === 'intermission') return;
     if (this.state === 'dead') {
-      if (dt > 0) this.deadS += dt;
-      this.manager.step(dt);
+      if (!this.death) return;
+      const ready = this.death.ready;
+      this.death.step(dt);
+      if (ready && input.pressed.has('power2')) {
+        this.resetDeath();
+        if (this.attempt) this.showEndlessSummary?.();
+        else this.hud?.showDeath(this.deathCause);
+        if (typeof document !== 'undefined') document.exitPointerLock?.();
+      } else if (
+        this.death.ready &&
+        !this.prompt &&
+        typeof document !== 'undefined'
+      ) {
+        this.prompt = continuePrompt();
+      }
       return;
     }
     if (this.attempt) {
@@ -1610,6 +1507,7 @@ export class Arena implements Scene {
     // Przedmiot w ręce przed graczem: PPM z bronią to celowanie, które zmienia ruch i czułość.
     const bladeState = this.blade.view().state;
     const { bladeInput, triggerHeld } = this.heldItem.step(pdt, input, {
+      aimInScale: this.weapon.definition.aimInScale,
       bladeBusy: bladeState !== 'idle' && bladeState !== 'throwing',
       canAim:
         this.state === 'playing' &&
@@ -1632,6 +1530,15 @@ export class Arena implements Scene {
       (this.blade.executing && this.heldItem.view().swapping)
     )
       this.blade.interruptExecution();
+    if (this.blade.definition.concealment)
+      this.blade.stepConcealment(
+        dt,
+        !this.health.dead &&
+          this.heldItem.held === 'blade' &&
+          !this.heldItem.view().swapping,
+        (range, angle) =>
+          this.queries.seenBy(this.manager, range, angle, this.blade.concealed),
+      );
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     const reviving = this.squad.reviveCandidate() !== null;
@@ -1641,8 +1548,17 @@ export class Arena implements Scene {
       dt,
     );
     if (this.squad.size > 0)
-      this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
+      this.squad.aimCommand(
+        this.queries.aim(),
+        input.pressed.has('squadCommand'),
+      );
     if (!(dt > 0)) {
+      if (triggerHeld && input.pressed.has('attack'))
+        this.weapon.step(0, {
+          ...this.queries.aim(),
+          triggerHeld,
+          triggerPressed: true,
+        });
       this.manager.step(dt);
       return;
     }
@@ -1658,8 +1574,11 @@ export class Arena implements Scene {
     for (const weapon of this.weapons) {
       if (weapon === this.weapon && this.heldItem.held === 'gun')
         weapon.step(pdt, {
-          ...this.aim(),
+          ...this.queries.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          triggerPressed:
+            triggerHeld && !this.health.dead && input.pressed.has('attack'),
+          cancelDraw: this.health.dead || this.heldItem.view().swapping,
           ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&
@@ -1682,7 +1601,8 @@ export class Arena implements Scene {
     this.singularities.step(dt);
     this.shatter.step(dt);
     this.executeTarget = this.execute.targetId();
-    if (this.attempt && this.offers.length > 0) this.openEndlessIntermission();
+    if (!this.death && this.attempt && this.offers.length > 0)
+      this.openEndlessIntermission();
     this.syncMutatorNotice();
   }
 
@@ -1695,6 +1615,7 @@ export class Arena implements Scene {
         ? this.weapon.coolingPhase
         : undefined,
     );
+    this.hud?.setConcealed(this.blade.concealed);
     this.hud?.setExecuteHint(
       this.state === 'playing' &&
         this.heldItem.held === 'blade' &&
@@ -1796,23 +1717,22 @@ export class Arena implements Scene {
       frameDt,
       !cameraOverride && this.state === 'playing',
     );
+    const aim = this.heldItem.renderAim(alpha);
     const pose = this.fpsCamera.update(
       frameDt,
       this.previous,
       playerState,
       alpha,
-      this.heldItem.aim,
+      aim,
       adsFovScale(
         this.weapon.definition,
         this.ctx.tuning.camera.fov,
         this.ctx.tuning.player.aim.fovScale,
       ),
     );
-    this.scopeVignette.update(
-      this.heldItem.aim,
-      this.weapon.definition.aimMagnification,
-    );
-    this.hud?.setAim(this.heldItem.aim);
+    this.death?.render(pose, alpha, this.world);
+    this.scopeVignette.update(aim, this.weapon.definition.aimMagnification);
+    this.hud?.setAim(aim);
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
     let barrier = this.powers.barrier;
     for (const power of powers) {
@@ -1862,7 +1782,7 @@ export class Arena implements Scene {
       held: this.heldView(),
       horizontalSpeed: Math.hypot(velocity.x, velocity.z),
       visible: !cameraOverride && this.state === 'playing',
-      aim: this.heldItem.aim,
+      aim,
       holding: !!grab?.active,
     });
     this.beamView.advance(frameDt);
@@ -1881,7 +1801,14 @@ export class Arena implements Scene {
 
   // ----------------------------------------------------------------- śmierć i reset
 
-  private onPlayerDied(): void {
+  private resetDeath(): void {
+    this.death?.dispose();
+    this.death = undefined;
+    this.prompt?.remove();
+    this.prompt = undefined;
+  }
+
+  private onPlayerDied(cause?: string): void {
     if (this.state === 'dead') return;
     this.state = 'dead';
     this.heldItem.cancelAim();
@@ -1889,11 +1816,11 @@ export class Arena implements Scene {
     // Aktywne moce (Skupienie, Bariera) kończą się ze śmiercią, nie dopiero przy „Jeszcze raz”.
     this.powers.reset();
     this.weapon.cool(0);
-    this.deadS = 0;
+    this.deathCause = cause;
+    this.death = new DeathSequence(this.ctx, cause);
     this.director.stop();
     if (this.attempt) void this.finishEndless(this.attempt);
     else this.finishArena('death');
-    if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
 
   private openEndlessIntermission(): void {
@@ -1939,7 +1866,7 @@ export class Arena implements Scene {
       mutators: this.activeMutators.map((m) => m.id),
     };
     const show = (): void => {
-      if (this.disposed || this.attempt !== attempt) return;
+      if (this.disposed || this.attempt !== attempt || this.death) return;
       this.endlessScreens?.summary(
         score,
         attempt.settlement === 'saved'
@@ -1967,6 +1894,7 @@ export class Arena implements Scene {
         },
       );
     };
+    this.showEndlessSummary = show;
     if (attempt.practice) {
       attempt.settlement = 'practice';
       show();
@@ -2052,6 +1980,8 @@ export class Arena implements Scene {
    * pozycja gracza. Fale i AI dostają świeże strumienie Rng — ten sam seed = ten sam przebieg.
    */
   reset(): void {
+    this.resetDeath();
+    this.showEndlessSummary = undefined;
     this.startArenaRound();
     this.manager.despawnAll();
     this.squad.dismiss();
@@ -2466,7 +2396,7 @@ export class Arena implements Scene {
         const report =
           args.length === 1 ? demoDeathReport(Number(args[0])) : null;
         if (!report || !this.hud) return 'Użycie: death demo <1..5>';
-        this.hud.showDeath(report);
+        this.hud.showDeath(undefined, report);
         return `Raport: ${report.advice.rule}`;
       },
     );
@@ -2779,6 +2709,8 @@ export class Arena implements Scene {
         return this.weapon.heat.current;
       case 'loadout':
         return this.loadout.id;
+      case 'concealed':
+        return this.blade.concealed;
       case 'blade':
         return this.blade.definition.id;
       case 'heldItem':
@@ -2800,6 +2732,8 @@ export class Arena implements Scene {
         );
       case 'beam':
         return this.weapon.beam;
+      case 'continueReady':
+        return !!this.death?.ready;
       case 'dead':
         return this.state === 'dead';
       case 'state':
@@ -2845,6 +2779,7 @@ export class Arena implements Scene {
 
   dispose(): void {
     if (this.disposed) return;
+    this.resetDeath();
     this.disposed = true;
     this.saveBestiary();
     this.bestiary?.dispose();

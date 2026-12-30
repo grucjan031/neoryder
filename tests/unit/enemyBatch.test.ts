@@ -9,7 +9,7 @@ import { arenaSpawnPoints } from '../../src/world/arenaSpawns';
 
 it('zachowuje ścieżki BFS, remisy i kolejność sąsiadów po kompilacji do WASM', async () => {
   expect(await initEnemySim()).toBe(true);
-  const room = roomDefinitions.get('arenaPowerPlant')!;
+  const room = roomDefinitions.get('run6')!;
   const nav = new ArenaSurfaceNavigation(room);
   const graph = nav.batchGraph();
   const native = new SimGraph(graph.offsets, graph.edges);
@@ -60,7 +60,7 @@ it('zachowuje ścieżki BFS, remisy i kolejność sąsiadów po kompilacji do WA
 
 it('skraca zakręt w otwartym prostokącie i respektuje przerwę w powierzchni', async () => {
   await initEnemySim();
-  const room = structuredClone(roomDefinitions.get('arenaPowerPlant')!);
+  const room = structuredClone(roomDefinitions.get('run6')!);
   room.arena!.navigationCellM = 1;
   room.blocks = [
     {
@@ -107,8 +107,9 @@ it('skraca zakręt w otwartym prostokącie i respektuje przerwę w powierzchni',
 
 it('latający przy ścianie mija środek własnej komórki, do którego się nie zmieści', async () => {
   await initEnemySim();
-  const room = structuredClone(roomDefinitions.get('arenaPowerPlant')!);
+  const room = structuredClone(roomDefinitions.get('run6')!);
   room.arena!.navigationCellM = 0.5;
+  room.arena!.navigationClearanceM = 0.8;
   const floor = room.blocks.find((b) => b.walkable)!;
   room.blocks = [
     {

@@ -1,0 +1,93 @@
+.death-fade,
+.continue-prompt {
+  position: fixed;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--c-warm);
+}
+
+.death-fade {
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 0 5vw 8vh;
+  background: radial-gradient(ellipse at center, var(--c-bg), var(--ink) 70%);
+}
+
+.death-fade h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vmin, 5rem);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.death-fade h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  margin: 0.85rem auto;
+  border-bottom: 0.18rem solid var(--c-accent);
+}
+
+.death-fade p {
+  margin: 0;
+  font: 500 var(--fs-20) var(--font-body);
+  color: var(--c-text-muted);
+}
+
+.continue-prompt {
+  bottom: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: var(--fs-20);
+  font-weight: 700;
+}
+
+.continue-prompt strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-shadow:
+    0 2px 4px var(--ink),
+    0 0 1rem var(--ink);
+  color: var(--c-success);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.continue-prompt button {
+  font: inherit;
+  color: inherit;
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--c-accent-line);
+  border-left: 0.25rem solid var(--c-accent);
+  background: var(--tone), var(--c-panel);
+  box-shadow: 0 0.2rem 1rem var(--ink);
+  pointer-events: none;
+}
+
+[data-touch-controls] .continue-prompt button {
+  pointer-events: auto;
+  touch-action: none;
+  min-height: 44px;
+}
+
+.continue-prompt kbd {
+  font: inherit;
+  color: var(--c-accent-strong);
+}
+
+@media (max-height: 480px) {
+  .death-fade p {
+    font-size: 1rem;
+  }
+
+  .death-fade ~ .continue-prompt {
+    bottom: max(8%, var(--safe-bottom, 0px));
+  }
+}

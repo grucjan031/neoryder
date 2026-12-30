@@ -41,6 +41,7 @@ import { Stats } from '../../core/stats';
 import { tuning } from '../../core/tuning';
 import { adsMagnification } from '../../player/fpsCamera';
 import type { MetaManager } from '../../progression/meta';
+import { availableLegends } from '../../progression/legendarySchema';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import {
   isWorkshopOffer,
@@ -112,13 +113,6 @@ export const workshopText = z
         mistrzowski: z.string(),
       }),
     }),
-    extraction: z.object({
-      title: z.string(),
-      choose: z.string(),
-      claim: z.string(),
-      saved: z.string(),
-      retry: z.string(),
-    }),
     unlocks: z.object({
       title: z.string(),
       owned: z.string(),
@@ -184,7 +178,6 @@ export const workshopText = z
         module: z.string(),
         equipment: z.string(),
         unlocks: z.string(),
-        extraction: z.string(),
       }),
       listLabel: z.object({ weapon: z.string(), module: z.string() }),
       equip: z.string(),
@@ -229,6 +222,11 @@ export const workshopText = z
     }),
     arsenal: z.object({
       drop: z.string(),
+      fragments: z.object({
+        one: z.string(),
+        few: z.string(),
+        many: z.string(),
+      }),
       ratings: z.object({
         damage: z.string(),
         rate: z.string(),
@@ -278,6 +276,9 @@ export const workshopText = z
       rangeM: z.string(),
       chainCount: z.string(),
       chainFalloff: z.string(),
+      drawS: z.string(),
+      perfectS: z.string(),
+      perfectBonus: z.string(),
       explosionDamage: z.string(),
       radiusM: z.string(),
       clusterCount: z.string(),
@@ -341,7 +342,7 @@ export type MetaView = Pick<
 >;
 
 export type RowStatus =
-  'owned' | 'buyable' | 'drop' | 'achievement' | 'level' | 'data';
+  'owned' | 'buyable' | 'legend' | 'drop' | 'achievement' | 'level' | 'data';
 
 export interface UnlockRow {
   gen?: 1 | 2;
@@ -353,6 +354,7 @@ export interface UnlockRow {
   minLevel: number | undefined;
   /** Id i tytuł naszywki, której brakuje do zakupu (status `achievement`). */
   requires?: { id: string; title: string };
+  fragmentsLeft?: number;
   status: RowStatus;
 }
 
@@ -763,7 +765,7 @@ export function equipmentState(view: MetaView): EquipmentState {
       return {
         weaponId,
         weaponName: itemName('weapon', weaponId),
-        slots: MODULE_SLOTS.map((slot) => ({
+        slots: moduleSlotsFor(weaponId).map((slot) => ({
           slot,
           selected: selectedOf(slot),
           blocked: !selectedOf(slot) && used >= view.moduleSlotsPerWeapon,
@@ -779,6 +781,17 @@ export function equipmentState(view: MetaView): EquipmentState {
       };
     }),
   };
+}
+
+function moduleSlotsFor(weaponId: string): readonly ModuleSlot[] {
+  const def = weaponDefinitions.get(weaponId);
+  if (def?.fireMode !== 'lob' || !def.draw) return MODULE_SLOTS;
+  const compatible = [...moduleDefinitions.values()].filter((module) =>
+    moduleFitsWeapon(module, weaponId),
+  );
+  return MODULE_SLOTS.filter((slot) =>
+    compatible.some((module) => module.slot === slot),
+  );
 }
 
 export interface PreviewTarget {
@@ -853,7 +866,6 @@ export function nextModuleLoadout(
 // ------------------------------------------------------------------ sklep
 
 export type ShopTab = 'weapon' | 'module';
-export const SHOP_TABS: readonly ShopTab[] = ['weapon', 'module'];
 
 export const STAT_KEYS = [
   'damage',
@@ -862,6 +874,9 @@ export const STAT_KEYS = [
   'rangeM',
   'chainCount',
   'chainFalloff',
+  'drawS',
+  'perfectS',
+  'perfectBonus',
   'explosionDamage',
   'radiusM',
   'clusterCount',
@@ -900,6 +915,9 @@ const STAT_RULES: Record<
   rangeM: { better: 'higher', core: true, unit: 'm' },
   chainCount: { better: 'higher', core: true, unit: 'none' },
   chainFalloff: { better: 'lower', core: true, unit: 'pct' },
+  drawS: { better: 'lower', core: true, unit: 's' },
+  perfectS: { better: 'higher', core: true, unit: 's' },
+  perfectBonus: { better: 'higher', core: true, unit: 'pct' },
   explosionDamage: { better: 'higher', core: true, unit: 'none' },
   radiusM: { better: 'higher', core: true, unit: 'm' },
   clusterCount: { better: 'higher', core: true, unit: 'none' },
@@ -979,13 +997,16 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     pulseRadiusM: emp ? round(emp.radiusM) : null,
     coneDeg: emp ? round(emp.coneDeg) : null,
     jamS: emp ? round(emp.jam.durationS) : null,
+    drawS: lob?.draw ? round(lob.draw.durationS) : null,
+    perfectS: lob?.draw?.windowS ?? null,
+    perfectBonus: lob?.draw ? round((lob.draw.perfectScale - 1) * 100) : null,
     explosionDamage: lob?.explosionDamage ?? null,
     radiusM: lob?.radiusM ?? null,
     clusterCount: lob?.cluster?.count ?? null,
     clusterDamage: lob?.cluster?.damage ?? null,
     aimIn: round(aim.inS * (def.aimInScale ?? 1)),
     zoom: round(adsMagnification(def, tuning.camera.fov)),
-    heatCapacity: round(capacity),
+    heatCapacity: lob?.draw ? null : round(capacity),
   };
   if (def.fireMode === 'stun' || def.fireMode === 'emp')
     return {
@@ -1023,8 +1044,15 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
       pierce: null,
       ricochets: null,
     };
+  const rate = lob?.draw
+    ? 1 / (1 / def.fireRateHz + lob.draw.durationS)
+    : def.fireRateHz;
+  const cold = !!lob?.draw;
   const perShot =
     def.damage * (def.fireMode === 'spread' ? def.pellets : 1) +
+    (def.fireMode === 'projectile' && def.echo
+      ? def.damage * def.echo.damageScale
+      : 0) +
     (def.fireMode === 'lob'
       ? def.explosionDamage +
         (def.cluster ? def.cluster.count * def.cluster.damage : 0)
@@ -1032,8 +1060,8 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
   return {
     ...shared,
     damage: round(def.fireMode === 'lob' ? def.damage : perShot),
-    fireRate: round(def.fireRateHz),
-    dps: Math.round(perShot * def.fireRateHz),
+    fireRate: round(rate),
+    dps: Math.round(perShot * rate),
     hipSpread:
       def.fireMode === 'arc'
         ? null
@@ -1043,9 +1071,9 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
         ? null
         : round(def.spreadDeg * aim.spread * (def.aimSpreadScale ?? 1)),
     recoil: round((def.recoilScale ?? 1) * 100),
-    heatPerShot: round(def.heatPerShot),
+    heatPerShot: cold ? null : round(def.heatPerShot),
     heatPerS: null,
-    shots: Math.ceil(capacity / def.heatPerShot - 1e-9),
+    shots: cold ? null : Math.ceil(capacity / def.heatPerShot - 1e-9),
     projectileSpeed: def.fireMode === 'arc' ? null : round(def.projectileSpeed),
     pierce: def.fireMode === 'arc' ? null : def.pierceCount,
     ricochets: def.fireMode === 'arc' ? null : (def.ricochets ?? 0),
@@ -1243,9 +1271,24 @@ export interface ShopRow extends UnlockRow {
 
 /** Wiersze arsenału: ostrza, bronie główne i podręczne, w sekcji kolejność kategorii z danych. */
 function arsenalRows(view: MetaView): ShopRow[] {
-  const { loadout } = view.state;
+  const { loadout, unlocks, legendFragments } = view.state;
   const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
-  const rows = unlockRows(view)
+  const offers = unlockRows(view);
+  for (const legend of availableLegends()) {
+    if (unlocks.includes(legend.unlock)) continue;
+    const { kind } = splitId(legend.unlock);
+    offers.push({
+      id: legend.unlock,
+      kind,
+      name: legend.name,
+      status: 'legend',
+      fragmentsLeft:
+        legend.fragments - (legendFragments?.[legend.id]?.length ?? 0),
+      cost: { data: 0 },
+      minLevel: undefined,
+    });
+  }
+  const rows = offers
     .filter(
       (row) =>
         row.kind === 'blade' ||
@@ -1343,6 +1386,7 @@ export function shopRows(
 
 export type ShopAction = 'buy' | 'equip' | 'unequip';
 export type ShopBlock =
+  | 'legend'
   | 'drop'
   | 'achievement'
   | 'level'
@@ -1439,6 +1483,7 @@ export function shopCard(
   ).find((entry) => entry.id === itemId);
   if (!row) return null;
   const { loadout } = view.state;
+  const legend = availableLegends().find((entry) => entry.unlock === itemId);
   const purchase: ShopBlock | null =
     row.status === 'owned' || row.status === 'buyable' ? null : row.status;
   const action: ShopAction =
@@ -1446,7 +1491,7 @@ export function shopCard(
   if (kind === 'blade')
     return {
       row,
-      description: workshopText.bladeDescriptions[key] ?? '',
+      description: legend?.blurb ?? workshopText.bladeDescriptions[key] ?? '',
       weaponId: null,
       fits: [],
       action,
@@ -1481,7 +1526,7 @@ export function shopCard(
     }
     return {
       row,
-      description: workshopText.weaponDescriptions[key] ?? '',
+      description: legend?.blurb ?? workshopText.weaponDescriptions[key] ?? '',
       weaponId: key,
       fits: [],
       action,
@@ -1584,7 +1629,7 @@ export function shopPreview(
     tryOn: tryOn ? module.id : null,
     highlight: module && fits ? module.slot : null,
     slots: view.state.loadout.weapons.includes(base.weaponId)
-      ? MODULE_SLOTS.map((slot) => {
+      ? moduleSlotsFor(base.weaponId).map((slot) => {
           const moduleId =
             installed.find((id) => moduleDefinitions.get(id)?.slot === slot) ??
             null;

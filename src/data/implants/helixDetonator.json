@@ -1,17 +1,23 @@
 {
   "id": "helixDetonator",
   "name": "Detonator Helixy",
-  "description": "Twoje wybuchy spowalniają wrogów w zasięgu na 2 s.",
-  "rarity": "rare",
-  "tags": ["#wybuch"],
+  "description": "Twoje wybuchy spowalniają trafionych wrogów na 2 s.",
+  "rarity": "common",
+  "tags": ["#gun"],
   "modifiers": [],
+  "upgradesTo": "choirMetronome",
   "triggers": [
     {
-      "when": { "event": "explosion" },
+      "when": {
+        "event": "explosion"
+      },
       "effects": [
-        { "kind": "blast_status", "status": "slowed", "durationS": 2 }
+        {
+          "kind": "blast_status",
+          "status": "slowed",
+          "durationS": 2
+        }
       ]
     }
-  ],
-  "upgradesTo": "helixDetonatorPlus"
+  ]
 }

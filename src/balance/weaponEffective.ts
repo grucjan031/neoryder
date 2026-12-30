@@ -72,26 +72,31 @@ function fire(
   seed: string,
   compensation: number,
   shot: (
-    pellets: readonly { x: number; y: number }[],
+    pellets: readonly { x: number; y: number; damageScale: number }[],
     time: number,
     shots: number,
     locks: number,
   ) => boolean,
   limit = model.maxSeconds,
 ) {
+  let pulses = 0;
   let pitch = 0,
     yaw = 0,
     locks = 0,
     recovery: number;
-  const pellets: { x: number; y: number }[] = [];
+  const pellets: { x: number; y: number; damageScale: number }[] = [];
   const weapon = new Weapon(
     1,
     { rng: new Rng(seed), bus, tuning },
     stats,
     {
       projectiles: {
-        spawn: ({ dir }) => {
-          pellets.push({ x: dir.x / -dir.z, y: dir.y / -dir.z });
+        spawn: ({ dir, damage }) => {
+          pellets.push({
+            x: dir.x / -dir.z,
+            y: dir.y / -dir.z,
+            damageScale: damage / g.damage,
+          });
           return 1;
         },
       },
@@ -117,13 +122,15 @@ function fire(
     input.dir.x = Math.sin(yaw * rad) * Math.cos(pitch * rad);
     input.dir.y = Math.sin(pitch * rad);
     input.dir.z = -Math.cos(yaw * rad) * Math.cos(pitch * rad);
-    const before = weapon.shots;
+    const locked = weapon.overheated;
     recovery = 0;
     pellets.length = 0;
     weapon.step(SIM_DT, input);
-    if (weapon.shots !== before) {
-      if (weapon.overheated) locks++;
-      if (shot(pellets, tick * SIM_DT, weapon.shots, locks)) return locks;
+    if (pellets.length) {
+      // Strzelba liczy się jako jeden strzał, seria wielu pocisków jako osobne impulsy.
+      pulses += g.fireMode === 'spread' ? 1 : pellets.length;
+      if (weapon.overheated && !locked) locks++;
+      if (shot(pellets, tick * SIM_DT, pulses, locks)) return locks;
     } else if (pitch || yaw) {
       // Weapon zgłasza powrót tylko po puszczeniu. Gracz prowadzi też automat
       // między strzałami w tym samym tempie, bez podwójnego naliczania.
@@ -179,14 +186,15 @@ export function measure(
         model.seed + ':' + i,
         compensation,
         (pellets, time, shots, locks) => {
-          for (const { x, y } of pellets)
+          for (const { x, y, damageScale } of pellets)
             for (const { s, targets } of group) {
               const hit = zone(x * s.d, y * s.d, s.head);
               if (hit === 'miss') continue;
               for (const t of targets) {
                 if (t.kills === model.pack) continue;
                 t.hits++;
-                t.left -= t.loss * (hit === 'head' ? multiplier : 1);
+                t.left -=
+                  t.loss * damageScale * (hit === 'head' ? multiplier : 1);
                 if (t.left > 0) continue;
                 t.left = t.hp;
                 if (++t.kills === model.pack) {

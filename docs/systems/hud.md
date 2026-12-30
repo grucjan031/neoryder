@@ -130,7 +130,7 @@ walki, masek skanowania i filtrów na elementach zmienianych co klatkę.
   i nazwa. Odnowienie: zegarowe zaciemnienie, duża liczba sekund, przygaszona krawędź; koniec odnowienia błyska krawędzią. Brak energii: obrazek
   szary i znak energii w środku. Zagłuszenie: tabliczka „ZAGŁUSZONE”. Działający efekt (`power_active`): krawędź ubywa razem z czasem.
   Wstrzymane odnowienie Leczenia: kreskowane zaciemnienie. Pusty slot to sam obrys.
-- **Fala** (`.hud__wave`, góra, środek): dzielnica, „Fala n / N”, czerwony pasek pozostałych wrogów (`--p` = zostało / cała fala) i licznik
+- **Fala** (`.hud__wave`, góra, środek): „Fala n / N”, czerwony pasek pozostałych wrogów (`--p` = zostało / cała fala) i licznik
   z piktogramem. Baner fali: ciepła biel na ściętej płytce, „Fala czysta” cyan, 1,9 s. Toast synergii niżej, 1,8 s.
 - **Prawa góra:** ikona i liczba Kredytów, zmiana obok liczby; pod nimi implanty: płytki 2,1 rem z inicjałami i ramką rzadkości
   (`--c-rarity-*`), z podpowiedzią.
@@ -284,6 +284,12 @@ opóźnieniem 0,4 s (CSS `transition`). Przy HP ≤ 30% (i powyżej 0) panel zdr
 
 Przy gadżecie (kategoria `gadget`, np. paralizator) pasek ciepła jest ukryty (`heatBarVisible`): gadżet ma pierścień odnowienia zamiast ciepła. Trafienie w słaby punkt wroga dodaje do znacznika trafienia klasę `hud__hitmarker--weak` (zielony okrąg; głowa ma bursztynowy romb, i ma pierwszeństwo).
 
+Naładowany strzał `gunDeadeye` dodaje większy romb (`#critical`).
+Oba romby mogą wystąpić równocześnie. Zabójstwo zachowuje powiększony
+czerwony krzyż także przy trafieniu w głowę. Przez `weapons.hitPriorityS`
+(120 ms czasu gracza) kolejne zwykłe trafienie nie zastępuje ważniejszego
+znacznika, a zabójstwo ma pierwszeństwo przed trafieniem bez zabójstwa.
+
 Ciepło: `data-level` na `.hud__meter--heat` to `cool` (< 50%), `warm` (< 80%), `hot` (≥ 80%).
 Przy `overheated` pojawia się `.hud__overheat` i klasa `hud__meter--overheated`.
 
@@ -367,18 +373,12 @@ zdarzeniach, więc scena podaje opcję `totalWaves`; bez niej napis to „FALA 3
 
 ## Ekran śmierci i wybór buildu
 
-Dialog ma `role="dialog"` i etykietę „Zginąłeś”. Pełny ekran (tło radialne
-`#0a0d14d9`→`#0a0d14f2`, kolumna wyśrodkowana, odstęp 28 px): tytuł „ZGINĄŁEŚ”
-(44 px, `#e0262b`, rozstrzelenie 0,36 em, po bokach linie gradient czerwony), linia
-„Przyczyna: …” i linia „Wskazówka: …” (`defeatMessage(cause)` z `player_died.cause`,
-kolor `#c8d6e2`, maks. 42 rem; patrz `textClarity.md`), przyciski. Pokazanie przenosi fokus na
-„Jeszcze raz”. Kliknięcie, Enter lub R (przechwytywane na `window` w fazie przechwytywania)
-ukrywa dialog, przywraca poprzedni fokus
-i wywołuje opcjonalne `onRetry`. Przytrzymanie klawisza nie ponawia akcji. Gdy
-scena poda `onChangeBuild`, obok jest „Zmień zestaw” (ramka i tekst magenta; przyciski ze
-ściętymi narożnikami 10 px, 13 px, rozstrzelenie 0,2 em, tło `#0a0d14`, po najechaniu
-wypełnienie magentą); Enter i R nadal
-oznaczają „Jeszcze raz”. Enter na zogniskowanym „Zmień zestaw” oraz klawisze wpisywane
+Pierwsza warstwa po śmierci pokazuje powód porażki, a po blokadzie także
+podpowiedź dalszego przejścia (patrz [UI](ui.md)). W zwykłej arenie dopiero
+po potwierdzeniu `Hud.showDeath(cause)` otwiera dialog z przyczyną i wskazówką
+z `defeatMessage`. Fokus otrzymuje „Jeszcze raz”. Kliknięcie, Enter lub R
+uruchamia `onRetry`. Przytrzymanie klawisza nie ponawia akcji. Gdy scena poda
+`onChangeBuild`, obok jest „Zmień zestaw”. Enter na zogniskowanym „Zmień zestaw” oraz klawisze wpisywane
 w polu lub oknie modalnym (np. konsoli debug) nie są przechwytywane. Przyciski i karty ekranu wyboru buildu
 (`.build-select*`) używają tego samego języka: ciemne tło, cienkie linie, ścięte
 narożniki, cyan i magenta. Struktura DOM ekranu buildu jest w `src/ui/buildSelect.ts`.
@@ -390,6 +390,7 @@ this.hud = new Hud(ctx.bus, {
   playerId,
   loadout: this.loadout,
   totalWaves: waves.waves.length,
+  deathScreen: false,
   onRetry: () => this.reset(),
 });
 
@@ -481,7 +482,7 @@ Kontynuacja przechodzi do `?scene=run&continue=1`.
 warstwa 1 na dole, boss u góry, połączenia SVG za przyciskami. Węzły wyglądają
 jak stacje na planie metra: typ rozpoznajesz po kształcie znacznika i kolorze
 (walka — koło, elita — czerwony romb, sklep — bursztynowy kwadrat, odpoczynek —
-zielone koło z plusem, zagadka — fioletowe koło przerywane, boss — czerwony
+zielone koło z plusem, boss — czerwony
 sześciokąt) oraz po podpisie, a legenda używa tych samych znaczników. Bieżący
 węzeł ma wypełniony cyanowy znacznik, dostępne pulsują cyanowym pierścieniem
 z płynącą przerywaną krawędzią, droga z bieżącej pozycji do bossa jest
@@ -535,6 +536,17 @@ istnieje tylko w czasie otwarcia.
 
 ## Splasharty i porady ładowania
 
+Oba ekrany używają tych samych 57 plansz WebP 1600 × 900. [Przegląd ilustracji](../assets.md#splasharty-ekranów-ładowania)
+opisuje wybór kadrów. Tytuły i porady pozostają w interfejsie, dzięki czemu zmiana języka
+nie wymaga drugiego zestawu grafik.
+
+Opcjonalne `position: [x, y]` w `src/data/ui/splash.json` ustala `object-position` dla
+`object-fit: cover`. Obie wartości to procenty od 0 do 100, a domyślne ustawienie to
+`[50, 50]`. Na wąskim ekranie x decyduje, ile odciąć z lewej strony, a przy 21:9
+y decyduje, ile odciąć z góry. W pionie górne 20% ekranu zostaje na poradę,
+obraz zajmuje dolne 80% i łagodnie przechodzi w tło pod panelem. Przy kontroli
+nowych ilustracji sprawdź też koniec powiększenia do 104% (start 16 s, pokój 14 s).
+
 Nakładka startowa (`#boot-splash`; na czas wyświetlania `#app` jest `inert`; zdejmowana
 wygaszeniem 320 ms, a bez niego przy `fx=lite` i `prefers-reduced-motion`) i ładowanie pokoju
 w runie pokazują obraz pełnoekranowy, a w prawym górnym rogu (16 px od krawędzi, szer. `min(560px, 100% − 32px)`,
@@ -580,7 +592,7 @@ test jsdom `splash.test.ts` sprawdza rotację zegarem pozorowanym.
 
 ## Celownik broni
 
-HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Bursztynowy romb oznacza trafienie w głowę. Przy zabójstwie znacznik rośnie i odzywa się krótki ton.
+HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Przy zabójstwie znacznik rośnie. Krótki ton interfejsu sygnalizuje trafienie w głowę, słaby punkt lub krytyk z talentu.
 
 ## Raport po śmierci
 

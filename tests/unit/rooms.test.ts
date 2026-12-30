@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 // Mały pokój 24 × 24 m (dawny combatYard) jako stały fixture testów loadera: pokoje runu są większe.
 import yard from './fixtures/legacyYard.json';
-import pillars from '../../src/data/rooms/combatPillars.json';
+import corridor from '../../src/data/rooms/mechanismYard.json';
 import { loadRoom, roomSchema } from '../../src/world/roomSchema';
 import {
   loadLazyRoomDefinitions,
@@ -28,11 +28,11 @@ describe('pokoje F3: format, loader i układ', () => {
   });
 
   it('leniwy loader waliduje pokój dopiero przy dostępie i zapamiętuje wynik', () => {
-    const lazy = loadLazyRoomDefinitions([yard, { ...pillars, doors: [] }]);
+    const lazy = loadLazyRoomDefinitions([yard, { ...corridor, doors: [] }]);
     expect(lazy.size).toBe(2);
-    expect(lazy.has(pillars.id)).toBe(true);
+    expect(lazy.has(corridor.id)).toBe(true);
     expect(lazy.get(yard.id)).toBe(lazy.get(yard.id));
-    expect(() => lazy.get(pillars.id)).toThrow();
+    expect(() => lazy.get(corridor.id)).toThrow();
     expect(() => loadLazyRoomDefinitions([yard, yard])).toThrow('Powtórzone');
   });
 
@@ -41,7 +41,7 @@ describe('pokoje F3: format, loader i układ', () => {
     expect(roomDefinitions.size).toBeGreaterThanOrEqual(2);
     expect(loadRoom(yard)).toEqual(yard);
     expect(yard.blocks[0]?.size).toEqual({ x: 24, y: 1, z: 24 });
-    for (const id of [yard.id, pillars.id]) {
+    for (const id of [yard.id, corridor.id]) {
       const room = roomDefinitions.get(id)!;
       expect(room).toBeDefined();
       expect(loadRoom(room)).toEqual(room);
@@ -55,7 +55,7 @@ describe('pokoje F3: format, loader i układ', () => {
       for (const id of ids ?? []) {
         const room = roomDefinitions.get(id);
         expect(room, id).toBeDefined();
-        // Zwykły run losuje walkę i elitę spośród map run1 i run2 (typ combat).
+        // Elita nie ma własnych map: losuje je z puli zwykłych walk.
         expect(room!.type).toBe(type === 'elite' ? 'combat' : type);
       }
     const used = new Set<string>();
@@ -63,112 +63,21 @@ describe('pokoje F3: format, loader i układ', () => {
       for (const layer of generateSectorMap(kuroganeSector, seed).layers)
         for (const node of layer) used.add(node.type);
     expect(used.has('event')).toBe(true);
+    // Zdarzenie, sklep i odpoczynek to same ekrany, więc nie mają map.
     expect(pools.event).toBeUndefined();
-    for (const type of used) {
-      if (type === 'event') continue;
+    expect(pools.shop).toBeUndefined();
+    expect(pools.rest).toBeUndefined();
+    for (const id of pools.elite ?? []) expect(pools.combat).toContain(id);
+    for (const type of ['shop', 'rest', 'event']) used.delete(type);
+    for (const type of used)
       expect(pools[type as keyof typeof pools]?.length, type).toBeGreaterThan(
         0,
       );
-    }
     expect(used.has('boss')).toBe(true);
     for (const id of pools.boss ?? [])
       expect(roomDefinitions.get(id)!.doors.map((door) => door.role)).toEqual([
         'entry',
       ]);
-  });
-
-  it('wymaga poprawnego celu zagadki i spójnego wskazania bramki', () => {
-    const plate = roomDefinitions.get('puzzlePlate')!;
-    const laser = roomDefinitions.get('puzzleLaser')!;
-    expect(plate.puzzle?.kind).toBe('plate');
-    expect(laser.puzzle?.kind).toBe('laser');
-    expect(() => loadRoom({ ...plate, puzzle: undefined })).toThrow(
-      /definicji zagadki/,
-    );
-    expect(() => loadRoom({ ...plate, type: 'rest' })).toThrow(
-      /definicji zagadki/,
-    );
-    expect(() => loadRoom({ ...laser, hazards: [] })).toThrow(
-      /wskazania bramki/,
-    );
-    const { object, position, radiusM } = plate.puzzle as Extract<
-      NonNullable<typeof plate.puzzle>,
-      { kind: 'plate' }
-    >;
-    const off = { x: 500, y: object.position.y, z: 500 };
-    expect(() =>
-      loadRoom({
-        ...plate,
-        puzzle: {
-          kind: 'plate',
-          object: { ...object, position: off },
-          position,
-          radiusM,
-        },
-      }),
-    ).toThrow(/nad podłogą/);
-    expect(() =>
-      loadRoom({
-        ...plate,
-        puzzle: {
-          kind: 'plate',
-          object,
-          position: { ...position, y: position.y + 1 },
-          radiusM,
-        },
-      }),
-    ).toThrow(/Płyta naciskowa/);
-    expect(() =>
-      loadRoom({
-        ...plate,
-        puzzle: {
-          kind: 'plate',
-          object: {
-            ...object,
-            position: {
-              ...object.position,
-              x: plate.playerSpawn.x,
-              z: plate.playerSpawn.z,
-            },
-          },
-          position,
-          radiusM,
-        },
-      }),
-    ).toThrow(/punktu startu/);
-    const hazard = laser.hazards![0]!;
-    if (hazard.kind !== 'laser_gate') throw new Error('oczekiwano lasera');
-    expect(() =>
-      loadRoom({
-        ...laser,
-        hazards: [{ ...hazard, to: { ...hazard.from } }],
-      }),
-    ).toThrow(/różnych końcach/);
-  });
-
-  it('strefa osłony obejmuje start i przecina skończony odcinek lasera', () => {
-    const room = roomDefinitions.get('puzzleLaser')!;
-    const puzzle = room.puzzle!;
-    const beam = room.hazards![0]!;
-    if (beam.kind !== 'laser_gate') throw new Error('oczekiwano lasera');
-    const workArea = {
-      kind: 'box',
-      position: beam.from,
-      size: { x: 1, y: 1, z: 1 },
-    };
-    expect(() =>
-      loadRoom({ ...room, puzzle: { ...puzzle, workArea } }),
-    ).toThrow(/na starcie/);
-    expect(() =>
-      loadRoom({
-        ...room,
-        hazards: [{ ...beam, from: beam.to, to: { ...beam.to, x: 3.8 } }],
-      }),
-    ).toThrow(/odcinek wiązki/);
-    expect(
-      loadRoom({ ...room, puzzle: { ...puzzle, workArea: undefined } }).puzzle
-        ?.workArea,
-    ).toBeUndefined();
   });
 
   it('odrzuca punkt w filarze, osłonie i na krawędzi bloku', () => {
@@ -280,10 +189,10 @@ describe('pokoje F3: format, loader i układ', () => {
 
   it('odrzuca powtórzone id pokoi i waliduje każdy wpis loadera', () => {
     expect(() =>
-      loadRoomDefinitions([yard, { ...pillars, id: yard.id }]),
+      loadRoomDefinitions([yard, { ...corridor, id: yard.id }]),
     ).toThrow(/Powtórzone id pokoju: combatYard/);
     expect(() =>
-      loadRoomDefinitions([yard, { ...pillars, doors: [] }]),
+      loadRoomDefinitions([yard, { ...corridor, doors: [] }]),
     ).toThrow(/entry/);
     expect(loadRoomDefinitions([]).size).toBe(0);
   });

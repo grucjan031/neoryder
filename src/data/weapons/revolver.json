@@ -20,14 +20,15 @@
     "eyeReliefM": 0.39
   },
   "grip": {
-    "offset": [-0.0038, -0.006, 0.004],
+    "offset": [0.002, -0.006, -0.005],
     "pose": "gripPistol",
     "firePose": "gripPistolFire",
     "support": {
-      "offset": [-0.03, 0.065, 0],
-      "rotation": [0.9, 0.2, -1.1],
+      "offset": [-0.0198, 0.0327, -0.057],
+      "rotation": [-0.864, -0.079, -1.661],
       "pose": "supportPistol"
-    }
+    },
+    "rotation": [0, -0.63, 0]
   },
   "pierceCount": 2,
   "pierceFalloff": 0.3

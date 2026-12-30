@@ -62,7 +62,9 @@ test('angielski interfejs od menu przez odprawę do pauzy w misji', async ({
   await expect(mission).toBeVisible();
   await englishScreen(page, 'board');
   await shot('board');
-  await mission.click();
+  await page
+    .getByRole('button', { name: 'Start with briefing', exact: true })
+    .click();
   await expect(page.locator('[data-mission-briefing]')).toBeVisible();
   await englishScreen(page, 'briefing');
   await page

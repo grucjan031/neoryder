@@ -10,31 +10,18 @@ const files = import.meta.glob('../../src/data/implants/*.json', {
   eager: true,
   import: 'default',
 });
-const families = [
-  'nanoBloodstream',
-  'thermalFuse',
-  'recoilCapacitor',
-  'reactiveArmor',
-  'parrySpark',
-  'emberEdge',
-  'resonanceLoop',
-  'mirrorCoil',
-  'glassCore',
-  'overdriveHeart',
-];
 
-describe('Z4 — zawartość implantów', () => {
-  it('ładuje całą pulę i sprawdza komplet 20 wariantów oraz wszystkie łańcuchy', () => {
+describe('Implanty runu', () => {
+  it('20 ewolucji prowadzi do różnych kart wyższego poziomu bez cykli', () => {
     const definitions = loadImplantDefinitions(Object.values(files));
     expect(definitions.size).toBe(Object.keys(files).length);
-    for (const id of families) {
-      const base = definitions.get(id);
-      const upgrade = definitions.get(`${id}Plus`);
-      expect(base?.upgradesTo).toBe(`${id}Plus`);
-      expect(upgrade?.rarity).toBe(nextRarity(base!.rarity));
-      expect(upgrade?.upgradesTo).toBeUndefined();
-    }
+    const targets = new Set<string>();
     for (const def of definitions.values()) {
+      if (def.rarity === 'epic') expect(def.upgradesTo).toBeUndefined();
+      else {
+        expect(def.upgradesTo).toBeDefined();
+        targets.add(def.upgradesTo!);
+      }
       const visited = new Set<string>();
       let current = def;
       while (current.upgradesTo) {
@@ -54,31 +41,19 @@ describe('Z4 — zawartość implantów', () => {
           expect(trigger.cooldownS).toBeGreaterThan(0);
       }
     }
+    expect(targets.size).toBe(20);
   });
 
-  it('każdy przeklęty wariant ma rzeczywistą wadę dla gracza i jawny opis', () => {
-    const definitions = loadImplantDefinitions(Object.values(files));
-    const cursed = [...definitions.values()].filter((def) =>
-      def.tags.includes('#cursed'),
+  it('Szklany rdzeń ma opisany koszt zdrowia w zamian za przeskok obrażeń', () => {
+    const def = loadImplantDefinitions(Object.values(files)).get('glassCore')!;
+    const stats = new Stats({ maxHealth: 100 });
+    for (const modifier of def.modifiers)
+      stats.add({ ...modifier, source: def.id });
+    expect(stats.get('maxHealth')).toBe(80);
+    expect(def.description).toMatch(/20%.*70%/);
+    expect(def.triggers?.[0]?.effects).toContainEqual(
+      expect.objectContaining({ kind: 'chain_on_hit', damageMult: 0.7 }),
     );
-    expect(cursed).toHaveLength(4);
-    for (const def of cursed) {
-      expect(def.description).toMatch(/^Przeklęty:.*ale /);
-      const stats = new Stats({
-        damage: 1,
-        maxHealth: 100,
-        moveSpeed: 8,
-        energyRegen: 10,
-        damageTaken: 1,
-      });
-      for (const modifier of def.modifiers)
-        stats.add({ ...modifier, source: def.id });
-      expect(
-        stats.get('maxHealth') < 100 || stats.get('damageTaken') > 1,
-        def.id,
-      ).toBe(true);
-      expect(stats.get('damage') > 1 || stats.get('moveSpeed') > 8).toBe(true);
-    }
   });
 
   it('loader odrzuca nieznany status, a wyzwalacze implantów wymagają cooldownS i poprawnego celu', () => {

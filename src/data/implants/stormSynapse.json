@@ -1,12 +1,31 @@
 {
   "id": "stormSynapse",
-  "name": "Synapsa burzowa Mk I",
-  "description": "Regeneracja energii +3/s, szybkość ruchu +6%.",
+  "name": "Synapsa burzowa",
+  "description": "Po użyciu mocy doskok w ciągu 4 s razi pobliskich wrogów za 18 obrażeń.",
   "rarity": "common",
-  "tags": ["#power", "#elektrycznosc"],
-  "modifiers": [
-    { "stat": "energyRegen", "type": "flat", "value": 3 },
-    { "stat": "moveSpeed", "type": "percent", "value": 0.06 }
+  "tags": ["#power"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "dash_used",
+        "armedBy": {
+          "event": "power_used",
+          "windowS": 4
+        }
+      },
+      "effects": [
+        {
+          "kind": "explode",
+          "at": "user",
+          "damage": 18,
+          "radiusM": 4,
+          "knockback": 4,
+          "tags": ["#elektrycznosc"]
+        }
+      ],
+      "cooldownS": 2
+    }
   ],
-  "upgradesTo": "stormSynapseRare"
+  "upgradesTo": "phaseShell"
 }

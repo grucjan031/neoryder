@@ -1,7 +1,6 @@
 import {
   Box3,
   BoxGeometry,
-  Color,
   Group,
   Matrix4,
   Mesh,
@@ -18,7 +17,8 @@ import type { BladeView } from '../combat/melee/plasmaBlade';
 import { tuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
 import { clearBladeGlowState, setBladeGlowState } from './bladeGlowState';
-import { applyStyle, getMaterial } from './materials';
+import { applyStyle } from './materials';
+import { bladeGrip } from './handPoses';
 import { HandRig } from './handRig';
 import {
   BROKEN_POSE,
@@ -29,6 +29,11 @@ import {
   SPIN_POSE,
   SWINGS,
   THROW_POSE,
+  TWO_HAND_IDLE,
+  TWO_HAND_SWINGS,
+  TWO_HAND_BLOCK,
+  TWO_HAND_DASH,
+  TWO_HAND_BROKEN,
   followThrough,
   mirrorPose,
   mirrorSwing,
@@ -37,6 +42,7 @@ import {
 } from './bladePoses';
 import type { BladePose, Swing } from './bladePoses';
 import { executionPose, plungeGripOffsetM } from './executionPoses';
+import { bindIgnition, type FppEquip } from './fppEquip';
 import { FppBladeFx } from './fppBladeFx';
 import type { BladeFxItem } from './fppBladeFx';
 import { bladeSkins } from '../progression/cosmetics';
@@ -119,6 +125,7 @@ export class FppBlade {
     main: new Group(),
     off: new Group(),
   };
+  private readonly ignition = new Map<Hand, ReturnType<typeof bindIgnition>>();
   private readonly fx = new FppBladeFx();
   private readonly fxItems: BladeFxItem[] = [
     { key: 'main', model: null, visible: false, slashing: false },
@@ -135,7 +142,6 @@ export class FppBlade {
     v: new Vector3(),
     glowWorld: new Vector3(),
     glowView: new Vector3(),
-    glowColor: new Color(),
     s: new Vector3(1, 1, 1),
     mirror: new Vector3(-1, 1, 1),
     up: new Vector3(0, 1, 0),
@@ -154,13 +160,25 @@ export class FppBlade {
     glow: MeshBasicMaterial;
   };
 
+  private updateColors(): void {
+    const { element, mist } = this.def;
+    const skin = bladeSkins.get(this.skinId ?? '');
+    const glow = mist?.glow ?? element?.glow ?? skin?.glow;
+    this.fx.setColors(glow, skin?.core, element, mist);
+    const color = glow ?? tuning.render.player;
+    this.elementalGlow.color.set(color);
+    this.mainHand.setAccent(color);
+    this.offHand.setAccent(color);
+    for (const hand of this.extraHands) hand.setAccent(color);
+  }
+
   setFinish(skinId?: string): boolean {
     if ((skinId || undefined) === this.skinId) return false;
     this.skinId = skinId || undefined;
     for (const material of Object.values(this.finish ?? {})) material.dispose();
     this.finish = undefined;
     const skin = bladeSkins.get(skinId ?? '');
-    this.fx.setColors(skin?.glow, skin?.core, this.def.element);
+    this.updateColors();
     if (skin) {
       const surface = (color: string) =>
         new MeshStandardMaterial({
@@ -178,7 +196,10 @@ export class FppBlade {
     return true;
   }
 
-  constructor(def: BladeDefinition = plasmaBladeDefinition) {
+  constructor(
+    def: BladeDefinition = plasmaBladeDefinition,
+    private readonly extraHands: readonly HandRig[] = [],
+  ) {
     this.def = def;
     this.root.matrixAutoUpdate = false;
     for (const hand of [this.hands.main, this.hands.off]) {
@@ -223,8 +244,7 @@ export class FppBlade {
     fallback: boolean,
   ): void {
     this.def = def;
-    const skin = bladeSkins.get(this.skinId ?? '');
-    this.fx.setColors(skin?.glow, skin?.core, def.element);
+    this.updateColors();
     for (const hand of Object.values(this.hands)) {
       for (const child of hand.children.slice()) {
         this.disposeBuilt(child);
@@ -234,6 +254,11 @@ export class FppBlade {
     this.hands.main.add(this.build(scene, fallback));
     if (def.offhand) this.hands.off.add(this.build(scene, fallback));
     this.hands.off.visible = def.offhand;
+    this.ignition.clear();
+    for (const key of ['main', 'off'] as const) {
+      const model = this.hands[key].children[0];
+      if (model) this.ignition.set(key, bindIgnition(model));
+    }
   }
 
   /** Zwalnia tylko geometrię brył zastępczych (modele z cache są współdzielone). */
@@ -247,17 +272,16 @@ export class FppBlade {
   private build(scene: Object3D | null, fallback: boolean): Object3D {
     const def = this.def;
     const length = def.lengthScale;
-    if (def.element) this.elementalGlow.color.set(def.element.glow);
     if (!scene) {
       const group = new Group();
       group.userData.fallbackShape = true;
       const bar = (z: number) => {
         const blade = new Mesh(
           new BoxGeometry(0.03, 0.03, 1.1 * length),
-          this.finish?.glow ??
-            (def.element ? this.elementalGlow : getMaterial('player')),
+          this.elementalGlow,
         );
-        blade.position.z = z;
+        blade.geometry.translate(0, 0, z);
+        blade.name = z < 0 ? 'blade' : 'blade_back';
         return blade;
       };
       group.add(bar(-0.55 * length));
@@ -297,15 +321,29 @@ export class FppBlade {
     return model;
   }
 
+  private readonly support = new Matrix4();
+  private readonly lowerGrip = new Matrix4()
+    .makeRotationZ(bladeGrip.supportRollRad)
+    .setPosition(0, 0, bladeGrip.supportOffsetM);
+
+  private get twoHanded(): boolean {
+    return !this.def.offhand && !this.def.doubleEnded;
+  }
+
+  supportMatrix(): Matrix4 | null {
+    return this.twoHanded && this.hands.main.visible ? this.support : null;
+  }
+
   private poseFor(view: BladeView, hand: Hand): BladePose {
     const main = hand === 'main';
-    const idle = main ? POSE_IDLE : OFF_IDLE;
+    const idle = !main ? OFF_IDLE : this.twoHanded ? TWO_HAND_IDLE : POSE_IDLE;
     const t = tuning.hands.swing;
     if (view.flight !== null) {
       // Dłoń idzie za rzuconym ostrzem i wraca otwarta, gotowa je złapać.
       const reach = Math.max(0, 1 - view.flight.ageS / t.throwS);
       return main ? mixPose(idle, THROW_POSE, easeInOut(reach)) : idle;
     }
+    const swings = this.twoHanded ? TWO_HAND_SWINGS : SWINGS;
     const adapt = (p: BladePose): BladePose => (main ? p : mirrorPose(p));
     const e = view.execution;
     if (e?.style)
@@ -318,19 +356,20 @@ export class FppBlade {
         !main,
       );
     if (view.state === 'idle' && e)
-      return main ? this.swingPose(e, idle, SWINGS.execution!) : idle;
+      return main ? this.swingPose(e, idle, swings.execution!) : idle;
     const spin = this.def.heavyShape === 'spin';
     if (view.state === 'blocking') {
-      const block = adapt(POSE_BLOCK);
+      const block = this.twoHanded ? TWO_HAND_BLOCK : adapt(POSE_BLOCK);
       if (main) return block;
       return {
         pos: block.pos.clone().setY(block.pos.y - OFF_BLOCK_DROP_M),
         rot: block.rot,
       };
     }
+    if (view.state === 'dashCut' && this.twoHanded) return TWO_HAND_DASH;
     if (view.state === 'dashCut')
       return main || this.def.offhand ? adapt(DASH_POSE) : idle;
-    const heavy = main ? SWINGS.heavy! : mirrorSwing(SWINGS.heavy!);
+    const heavy = main ? swings.heavy! : mirrorSwing(swings.heavy!);
     if (view.state === 'charging') {
       const pose = mixPose(
         idle,
@@ -345,7 +384,9 @@ export class FppBlade {
       return pose;
     }
     if (view.state === 'heavy') {
-      if (!spin) return this.swingPose(view, idle, heavy);
+      // Puszczenie naładowanego ataku nie powtarza zamachu od spoczynku.
+      if (view.phase === 'windup') return spin ? adapt(SPIN_POSE) : heavy.start;
+      if (!spin) return this.swingPose(view, idle, heavy, true);
       const held = adapt(SPIN_POSE);
       return this.swingPose(view, idle, {
         start: held,
@@ -360,7 +401,7 @@ export class FppBlade {
         if (step && step.hand !== hand) return idle;
         key = step?.swing ?? '1';
       } else if (!main) return idle;
-      const cut = SWINGS[view.riposte ? 'riposte' : key] ?? SWINGS[1]!;
+      const cut = swings[view.riposte ? 'riposte' : key] ?? swings[1]!;
       // Lewe ostrze w bliźniaczych tnie lustrzanie do prawego.
       return this.swingPose(view, idle, main ? cut : mirrorSwing(cut));
     }
@@ -368,7 +409,7 @@ export class FppBlade {
     if (broken > 0)
       return mixPose(
         idle,
-        adapt(BROKEN_POSE),
+        this.twoHanded ? TWO_HAND_BROKEN : adapt(BROKEN_POSE),
         easeInOut(Math.min(1, broken * 2)),
       );
     return idle;
@@ -378,10 +419,15 @@ export class FppBlade {
     view: Pick<BladeView, 'phase' | 'phaseT'>,
     idle: BladePose,
     cut: Swing,
+    charged = false,
   ): BladePose {
     if (view.phase === 'windup')
       return mixPose(idle, cut.start, easeOut(view.phaseT));
-    if (view.phase === 'active') return swingAt(cut, easeOut(view.phaseT));
+    if (view.phase === 'active') {
+      // Ciężkie cięcie rozpędza się od zatrzymania, lekkie wchodzi z prędkością zamachu.
+      const u = view.phaseT;
+      return swingAt(cut, charged ? easeInOut(u) : u + u * u * (1 - u));
+    }
     // Najpierw rozpęd za cięciem, potem powrót do postawy.
     const { followT, followThroughFrac } = tuning.hands.swing;
     const past = followThrough(cut, followThroughFrac);
@@ -405,8 +451,8 @@ export class FppBlade {
       [
         view.state,
         view.stage,
-        view.phase,
-        view.execution?.phase,
+        // Fazy jednego cięcia mają wspólne krańcowe pozy. Ponowny blend zatrzymywał ruch.
+        !!view.execution,
         view.flight !== null,
       ].join();
     const executionS = view.execution?.timeS ?? 0;
@@ -505,6 +551,7 @@ export class FppBlade {
     view: BladeView,
     frameDt = 1 / 60,
     fxActive = true,
+    equip?: FppEquip,
   ): void {
     const fxDt =
       view.animationTimeS === undefined
@@ -532,11 +579,10 @@ export class FppBlade {
       v.z += this.doubleEndedForward(view);
       // Dłoń L ma własną geometrię i gniazdo; lustro dotyczy wyłącznie ostrza.
       m.compose(v, q, s).premultiply(cameraMatrix);
-      rig.setPose(
-        view.flight !== null ? 'open' : 'gripBlade',
-        view.flight !== null ? 'open' : 'gripBlade',
-        0,
-      );
+      const length = name === 'main' ? equip?.length : equip?.secondLength;
+      this.ignition.get(name)?.(length ?? 1);
+      if (view.flight !== null) rig.setPose('open', 'open', 0);
+      else rig.setPose('gripBlade', 'looseBlade', equip?.open ?? 0);
       if (
         name === 'off' &&
         view.execution?.style === 'plunge' &&
@@ -556,13 +602,17 @@ export class FppBlade {
       }
       hand.matrix.multiplyMatrices(cameraMatrix, m);
       hand.matrixWorldNeedsUpdate = true;
+      if (name === 'main' && this.twoHanded && hand.visible) {
+        this.support.multiplyMatrices(hand.matrix, this.lowerGrip);
+      }
       const item = this.fxItems[name === 'main' ? 0 : 1]!;
       item.model = hand.children[0] ?? null;
       item.visible = hand.visible && this.root.visible;
       item.slashing = this.slashing(view, name);
+      item.concealed = view.concealed;
     }
     this.root.matrixWorldNeedsUpdate = true;
-    if (!fxActive) {
+    if (!fxActive || equip?.length === 0) {
       this.fx.hide();
       clearBladeGlowState();
     } else {
@@ -571,11 +621,15 @@ export class FppBlade {
         Math.max(0, Math.min(fxDt, 0.1)),
         this.fxItems,
       );
-      this.updateGlowState(cameraMatrix, view);
+      this.updateGlowState(cameraMatrix, view, equip?.length ?? 1);
     }
   }
 
-  private updateGlowState(cameraMatrix: Matrix4, view: BladeView): void {
+  private updateGlowState(
+    cameraMatrix: Matrix4,
+    view: BladeView,
+    length: number,
+  ): void {
     if (view.flight !== null || !this.hands.main.visible) {
       clearBladeGlowState();
       return;
@@ -583,14 +637,10 @@ export class FppBlade {
     const t = this.tmp;
     // Punkt świecenia ok. 38 cm wzdłuż klingi od rękojeści: miękko obejmuje dłoń i pobliskie ściany.
     t.glowWorld
-      .set(0, 0, -0.38 * this.def.lengthScale)
+      .set(0, 0, -0.38 * this.def.lengthScale * length)
       .applyMatrix4(this.hands.main.matrix);
     t.camInv.copy(cameraMatrix).invert();
     t.glowView.copy(t.glowWorld).applyMatrix4(t.camInv);
-    const skin = bladeSkins.get(this.skinId ?? '');
-    t.glowColor.set(
-      skin?.glow ?? this.def.element?.glow ?? tuning.render.player,
-    );
     const boost =
       view.state === 'heavy' || view.state === 'light' || view.execution
         ? 1.25
@@ -600,7 +650,7 @@ export class FppBlade {
           : view.state === 'charging' || view.state === 'blocking'
             ? 1.15
             : 1;
-    setBladeGlowState(t.glowWorld, t.glowView, t.glowColor, boost);
+    setBladeGlowState(t.glowWorld, t.glowView, this.elementalGlow.color, boost);
   }
 
   dispose(): void {

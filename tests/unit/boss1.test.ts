@@ -17,11 +17,10 @@ describe('boss1 — Wnętrze symulacji', () => {
     expect(enemyDefinitions.get('paragon')?.kind).toBe('boss');
   });
 
-  it('runy losują bossa tylko z map bossX, bossRoom zostaje dla misji', () => {
+  it('runy losują bossa tylko z map bossX', () => {
     for (const sector of [kuroganeSector, bulwarSector])
       for (const id of sector.roomPools?.boss ?? [])
         expect(id).toMatch(/^boss\d+$/);
-    expect(roomDefinitions.get('bossRoom')?.type).toBe('boss');
   });
 
   it('punkty spawnu i start gracza leżą wewnątrz areny', () => {

@@ -17,7 +17,6 @@ import {
 } from './threatIndicator';
 import text from '../data/ui/hud.pl.json';
 import mechanismText from '../data/ui/mechanisms.pl.json';
-import { districtName } from './districtName';
 import { powerDefinitions } from '../combat/powers/registry';
 import {
   weaponCategoryOf,
@@ -46,7 +45,6 @@ export type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'> & {
 };
 
 interface HudOptions {
-  sectorId?: string;
   threats?: () => readonly ThreatSource[];
   threatOrigin?: () => Vec3;
   deathScreen?: boolean;
@@ -325,6 +323,8 @@ export class Hud {
   private deathReport: HTMLElement | null = null;
   private readonly respawnPanel = element('div', 'hud__death-report');
   private respawnPanelS = 0;
+  /** Raport z ostatniej śmierci; scena pokazuje ekran dopiero po upadku kamery. */
+  private lastReport: DeathReport | null = null;
   private readonly denial = createFlash('hud__denial');
   /** B-Z20: wskaźnik oznaczenia laserem Znacznika (obrażenia ×1,3), widoczny do końca statusu. */
   private readonly spottedTag = element('div', 'hud__spotted', text.spotted);
@@ -332,6 +332,7 @@ export class Hud {
   private readonly lowHealth = element('div', 'hud__lowhp');
   private readonly damageDir = createFlash('hud__dmgdir');
   private readonly hitMarker = createFlash('hud__hitmarker');
+  private hitPriorityS = 0;
   private readonly banner = createFlash('hud__banner');
   private readonly traitMessages: string[] = [];
   private readonly toast = createFlash('hud__toast');
@@ -339,6 +340,22 @@ export class Hud {
   private readonly crosshairTicks = element('div', 'hud__crosshair-ticks');
   private crosshair: HTMLElement | null = null;
   private aim = 0;
+  private bow = false;
+  private holdingBlade = false;
+
+  private updateCrosshair(): void {
+    if (this.crosshair)
+      this.crosshair.hidden =
+        this.aim >= 0.5 || (this.bow && !this.holdingBlade);
+  }
+  private readonly concealment = element(
+    'div',
+    'hud__concealed',
+    text.concealed,
+  );
+  setConcealed(active: boolean): void {
+    if (this.concealment.hidden === active) this.concealment.hidden = !active;
+  }
   private readonly executeHint = element(
     'div',
     'hud__execute-hint',
@@ -467,6 +484,7 @@ export class Hud {
 
     const crosshair = element('div', 'hud__crosshair');
     this.crosshair = crosshair;
+    this.concealment.hidden = true;
     this.executeHint.hidden = true;
     setInputHint(this.executeHint, text.execute);
     crosshair.setAttribute('aria-hidden', 'true');
@@ -506,12 +524,7 @@ export class Hud {
     this.waveFill.style.setProperty('--p', '1');
     const waveBar = element('span', 'hud__wave-bar');
     waveBar.append(this.waveFill);
-    this.wave.append(
-      element('span', 'hud__wave-place', districtName(opts.sectorId)),
-      this.waveLabel,
-      waveBar,
-      this.waveLeft,
-    );
+    this.wave.append(this.waveLabel, waveBar, this.waveLeft);
     this.death.hidden = true;
     this.death.setAttribute('role', 'dialog');
     this.death.setAttribute('aria-label', text.died);
@@ -539,6 +552,7 @@ export class Hud {
       vitals,
       arsenal,
       crosshair,
+      this.concealment,
       this.executeHint,
       this.hitMarker.node,
       this.denial.node,
@@ -607,12 +621,16 @@ export class Hud {
       }),
       bus.on('held_item_changed', ({ owner, held }) => {
         if (owner !== opts.playerId) return;
-        this.weapon.classList.toggle('hud__weapon--inactive', held === 'blade');
+        this.holdingBlade = held === 'blade';
+        this.updateCrosshair();
+        this.weapon.classList.toggle(
+          'hud__weapon--inactive',
+          this.holdingBlade,
+        );
       }),
       bus.on('weapon_switched', ({ owner, weapon, slot }) => {
         if (owner !== opts.playerId) return;
         this.showWeapon(weapon);
-        this.heat.node.hidden = !heatBarVisible(weaponCategoryOf(weapon));
         this.setActiveSlot(slot);
         this.gadget.classList.toggle(
           'hud__gadget--active',
@@ -734,17 +752,26 @@ export class Hud {
               this.damageDir.show();
             }
           } else if (source === opts.playerId) {
-            this.hitMarker.node.classList.toggle(
-              'hud__hitmarker--kill',
-              killed,
-            );
             const head = headshot === true && tags.includes('#gun');
-            this.hitMarker.node.classList.toggle('hud__hitmarker--head', head);
-            this.hitMarker.node.classList.toggle(
-              'hud__hitmarker--weak',
-              weakPoint === true && !head,
-            );
-            if (head && killed) playUiSound('headshot');
+            const critical = tags.includes('#critical');
+            const weak = weakPoint === true && !head;
+            const marker = this.hitMarker.node;
+            const classes = marker.classList;
+            // Śrut, przebicia i obrażenia okresowe potrafią nadejść w jednym kroku.
+            if (!marker.hidden && this.hitPriorityS > 0) {
+              const wasKill = classes.contains('hud__hitmarker--kill');
+              if (wasKill && !killed) return;
+              if (wasKill === killed && !head && !weak && !critical) return;
+            }
+            classes.toggle('hud__hitmarker--kill', killed);
+            classes.toggle('hud__hitmarker--head', head);
+            classes.toggle('hud__hitmarker--critical', critical);
+            classes.toggle('hud__hitmarker--weak', weak);
+            if (head || critical || weak) playUiSound('headshot');
+            this.hitPriorityS =
+              killed || head || critical || weak
+                ? tuning.weapons.hitPriorityS
+                : 0;
             this.hitMarker.show();
           }
         },
@@ -801,17 +828,18 @@ export class Hud {
         const report = opts.damageLog
           ? buildDeathReport(opts.damageLog, cause)
           : null;
+        this.lastReport = report;
         if (opts.deathScreen === false) {
           if (opts.respawnReport && report) this.showRespawnReport(report);
           return;
         }
-        if (this.death.hidden) this.showDeath(report, cause);
+        if (this.death.hidden) this.showDeath(cause);
       }),
     ];
   }
 
   /** Ekran śmierci; także podgląd z konsoli debug (`death demo`). */
-  showDeath(report: DeathReport | null, cause?: string): void {
+  showDeath(cause?: string, report = this.lastReport): void {
     if (this.death.hidden)
       this.previousFocus =
         document.activeElement instanceof HTMLElement
@@ -857,9 +885,6 @@ export class Hud {
       echo.casts,
     );
     this.showWeapon(loadout.weapons[0] ?? '');
-    this.heat.node.hidden = !heatBarVisible(
-      weaponCategoryOf(loadout.weapons[0] ?? ''),
-    );
     const gadgetId = gadgetOf(loadout.weapons, weaponCategoryOf);
     const gunIds = loadout.weapons.filter((id) => id !== gadgetId);
     this.slotCount = Math.min(gunIds.length, MAX_WEAPON_SLOTS);
@@ -953,7 +978,7 @@ export class Hud {
     if (k === this.aim) return;
     this.aim = k;
     this.crosshair.style.setProperty('--aim', String(k));
-    this.crosshair.hidden = k >= 0.5;
+    this.updateCrosshair();
   }
 
   setViewYaw(yaw: number): void {
@@ -979,6 +1004,7 @@ export class Hud {
       this.toast.node.style.color = '#fff1e4';
     }
     this.perkHud.step(dt);
+    this.hitPriorityS = Math.max(0, this.hitPriorityS - dt);
     for (const slot of this.powerSlots) {
       if (slot.active > 0) {
         slot.active = Math.max(0, slot.active - dt);
@@ -1065,6 +1091,9 @@ export class Hud {
 
   private showWeapon(id: string): void {
     const def = weaponDefinitions.get(id);
+    this.bow = def?.fireMode === 'lob' && !!def.draw;
+    this.updateCrosshair();
+    this.heat.node.hidden = this.bow || !heatBarVisible(weaponCategoryOf(id));
     const name = def?.name ?? text.empty;
     setText(this.weaponName, name);
     this.weaponArt.style.backgroundImage = def
@@ -1271,6 +1300,7 @@ export class Hud {
   }
 
   dispose(): void {
+    this.concealment.remove();
     this.executeHint.remove();
     if (this.disposed) return;
     this.disposed = true;

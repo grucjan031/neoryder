@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import {
+  continueRoom,
   LOAD_TIMEOUT,
   SIM_TIMEOUT,
   waitSimSteps,
@@ -20,6 +21,7 @@ test('run: kontynuacja po zapisie odtwarza stan mapy', async ({ page }) => {
     .poll(() => query('loading'), { timeout: LOAD_TIMEOUT })
     .toBe(false);
   await page.evaluate(() => window.__neoryder?.command('run clear'));
+  await continueRoom(page);
   await expect
     .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
     .toBe('reward');
@@ -72,11 +74,22 @@ test('run: wybór węzła, wejście do pokoju, run clear, wybór implantu i powr
   });
   expect(await query('doors')).toMatchObject({ exit: { open: false } });
   await page.evaluate(() => window.__neoryder?.command('run clear'));
+  await continueRoom(page);
   await expect
     .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
     .toBe('reward');
   // F3-11: ekran nagrody pokazuje 3 prawdziwe implanty; klawisz 1 wybiera pierwszy.
-  await expect(page.locator('.run-screen button')).toHaveCount(3);
+  const cards = page.locator('.run-screen__card');
+  await expect(cards).toHaveCount(3);
+  const names = page.locator('.run-screen__name');
+  const before = await names.allTextContents();
+  await page.locator('.run-screen__swap').nth(1).click();
+  const after = await names.allTextContents();
+  expect(after[0]).toBe(before[0]);
+  expect(after[2]).toBe(before[2]);
+  expect(before).not.toContain(after[1]);
+  await expect(page.locator('.run-screen__dice')).toContainText('1');
+  await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press('Digit1');
   await expect
     .poll(() => query('screen'), { timeout: LOAD_TIMEOUT })
@@ -93,6 +106,7 @@ test('run: wybór węzła, wejście do pokoju, run clear, wybór implantu i powr
     .poll(() => query('screen'), { timeout: LOAD_TIMEOUT })
     .toBe('room');
   await page.evaluate(() => window.__neoryder?.command('run clear'));
+  await continueRoom(page);
   await expect
     .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
     .toBe('reward');
@@ -145,6 +159,7 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
     }
     if (screen === 'room') {
       await command('run clear');
+      await continueRoom(page);
       await expect
         .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
         .toBe('reward');
@@ -161,6 +176,10 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
     await waitSimSteps(page, 75);
     await command('kill all');
   }
+  await expect(page.locator('.continue-prompt')).toContainText('Zwycięstwo', {
+    timeout: SIM_TIMEOUT,
+  });
+  await continueRoom(page);
   await expect.poll(() => query('screen')).toBe('summary');
   await expect(page.getByText('Zwycięstwo', { exact: true })).toBeVisible();
   expect(await query('runError')).toBeNull();
@@ -203,6 +222,7 @@ test('run: zakup implantu w sklepie za Kredyty', async ({ page }) => {
     if (screen === 'shop') break;
     if (screen === 'room') {
       await command('run clear');
+      await continueRoom(page);
       await expect
         .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
         .toBe('reward');
@@ -265,6 +285,17 @@ test('run: śmierć w pokoju prowadzi do podsumowania i menu', async ({
     contentType: 'image/png',
   });
   await page.evaluate(() => window.__neoryder?.command('hurt 9999'));
+  await expect(page.locator('.death-fade h1')).toHaveText('Nie żyjesz');
+  await expect(page.locator('.death-fade p')).toContainText('Przyczyna');
+  await expect(page.locator('.continue-prompt')).toBeVisible({
+    timeout: SIM_TIMEOUT,
+  });
+  expect(await query('screen')).toBe('room');
+  await testInfo.attach('death', {
+    body: await page.screenshot(),
+    contentType: 'image/png',
+  });
+  await continueRoom(page);
   await expect.poll(() => query('screen')).toBe('summary');
   await expect(page.getByText('Porażka', { exact: true })).toBeVisible();
   await claimRunReward(page);

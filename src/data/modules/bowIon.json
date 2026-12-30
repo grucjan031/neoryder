@@ -1,0 +1,31 @@
+{
+  "id": "bowIon",
+  "name": "Rdzeń jonowy",
+  "description": "Pełny naciąg nakłada przeciążenie na 3 s na cele w wybuchu. Promień −15%.",
+  "gen": 2,
+  "slot": "cell",
+  "visual": {
+    "shape": "coil",
+    "color": "amber"
+  },
+  "weaponIds": ["pulseBow"],
+  "tags": ["#bowIon"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "statuses",
+      "value": [
+        {
+          "id": "overload",
+          "durationS": 3,
+          "stacks": 1
+        }
+      ]
+    },
+    {
+      "op": "mul",
+      "path": "radiusM",
+      "value": 0.85
+    }
+  ]
+}

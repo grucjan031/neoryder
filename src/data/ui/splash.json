@@ -1,18 +1,21 @@
 [
   {
     "file": "splash-01-neo-ryd.webp",
+    "position": [36, 50],
     "scenes": ["menu"],
     "title": "Neo-Ryd",
     "act": 1
   },
   {
     "file": "splash-02-niecka.webp",
+    "position": [28, 45],
     "title": "Niecka",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-03-kamienna.webp",
+    "position": [45, 18],
     "scenes": ["hub"],
     "title": "Kamienna",
     "themes": ["hideout"],
@@ -20,23 +23,26 @@
   },
   {
     "file": "splash-04-rampa.webp",
+    "position": [28, 50],
     "scenes": ["tutorial"],
     "title": "Rampa",
     "act": 1
   },
   {
     "file": "splash-05-maszty.webp",
+    "position": [34, 12],
     "title": "Maszty",
     "act": 1
   },
   {
     "file": "splash-06-odlewnia.webp",
+    "position": [42, 12],
     "title": "Odlewnia",
-    "rooms": ["eliteFoundry"],
     "act": 1
   },
   {
     "file": "splash-07-ladunek.webp",
+    "position": [50, 36],
     "title": "Ładunek",
     "act": 1
   },
@@ -44,11 +50,11 @@
     "file": "splash-08-bulwar.webp",
     "title": "Bulwar",
     "themes": ["neonStreet"],
-    "rooms": ["alleyMarket"],
     "act": 2
   },
   {
     "file": "splash-09-kwarantanna.webp",
+    "position": [50, 12],
     "title": "Kwarantanna",
     "act": 2
   },
@@ -59,37 +65,44 @@
   },
   {
     "file": "splash-11-nadajnik.webp",
+    "position": [50, 24],
     "title": "Nadajnik",
     "act": 2
   },
   {
     "file": "splash-12-sala-monitorow.webp",
+    "position": [20, 50],
     "title": "Sala Monitorów",
     "act": 3
   },
   {
     "file": "splash-13-zaciemnienie.webp",
+    "position": [50, 30],
     "title": "Zaciemnienie",
     "themes": ["neonStreet"],
     "act": 3
   },
   {
     "file": "splash-14-chor.webp",
+    "position": [49, 12],
     "title": "Chór",
     "act": 3
   },
   {
     "file": "splash-15-pion.webp",
+    "position": [32, 24],
     "title": "Pion",
     "act": 3
   },
   {
     "file": "splash-16-szczyt-masztu.webp",
+    "position": [47, 34],
     "title": "Szczyt Masztu",
     "act": 3
   },
   {
     "file": "splash-17-epilog.webp",
+    "position": [45, 40],
     "scenes": ["hub"],
     "title": "Kryjówka",
     "themes": ["hideout"],
@@ -97,6 +110,7 @@
   },
   {
     "file": "splash-18-neoryder.webp",
+    "position": [53, 40],
     "scenes": ["menu"],
     "title": "Neoryder",
     "act": 1
@@ -108,40 +122,46 @@
   },
   {
     "file": "splash-20-przepompownia.webp",
+    "position": [39, 25],
     "title": "Przepompownia",
     "act": 1
   },
   {
     "file": "splash-21-port-hut.webp",
+    "position": [47, 50],
     "title": "Port w Hutach",
     "act": 1
   },
   {
     "file": "splash-22-ogrody-tarasu.webp",
+    "position": [50, 18],
     "title": "Ogrody Tarasu",
     "act": 2
   },
   {
     "file": "splash-23-ladowiska-korony.webp",
+    "position": [39, 42],
     "title": "Lądowiska Korony",
     "act": 3
   },
   {
     "file": "splash-24-bloki-bulwaru.webp",
+    "position": [19, 50],
     "title": "Bloki Bulwaru",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-25-budka-z-makaronem.webp",
+    "position": [45, 57],
     "scenes": ["hub"],
     "title": "Budka z makaronem",
     "themes": ["neonStreet"],
-    "rooms": ["noodleShop"],
     "act": 1
   },
   {
     "file": "splash-26-warsztat-miry.webp",
+    "position": [50, 23],
     "scenes": ["hub"],
     "title": "Warsztat Miry",
     "themes": ["hideout"],
@@ -149,6 +169,7 @@
   },
   {
     "file": "splash-27-kacik-bajta.webp",
+    "position": [32, 40],
     "scenes": ["hub"],
     "title": "Kącik Bajta",
     "themes": ["hideout"],
@@ -156,6 +177,7 @@
   },
   {
     "file": "splash-28-poligon.webp",
+    "position": [69, 40],
     "scenes": ["arena", "tutorial", "hub"],
     "title": "Poligon",
     "themes": ["hideout"],
@@ -163,51 +185,59 @@
   },
   {
     "file": "splash-29-patrol-dronow.webp",
+    "position": [55, 5],
     "title": "Patrol dronów",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-30-sciana-tarcz.webp",
+    "position": [50, 15],
     "scenes": ["arena"],
     "title": "Ściana tarcz",
     "act": 1
   },
   {
     "file": "splash-31-pojedynek.webp",
+    "position": [46, 32],
     "scenes": ["arena"],
     "title": "Pojedynek",
     "act": 1
   },
   {
     "file": "splash-32-rezonans.webp",
+    "position": [38, 50],
     "title": "Rezonans",
     "act": 1
   },
   {
     "file": "splash-33-fabryka-akordu.webp",
+    "position": [43, 42],
     "title": "Fabryka Akordu",
     "act": 2
   },
   {
     "file": "splash-34-zalany-tunel.webp",
+    "position": [47, 14],
     "title": "Zalany tunel",
-    "rooms": ["combatFloodedTunnel"],
     "act": 1
   },
   {
     "file": "splash-35-gabinet-w-koronie.webp",
+    "position": [20, 45],
     "title": "Gabinet w Koronie",
     "act": 3
   },
   {
     "file": "splash-36-zlomowisko.webp",
+    "position": [44, 15],
     "title": "Złomowisko",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-37-sciana-zaginionych.webp",
+    "position": [68, 38],
     "scenes": ["hub"],
     "title": "Ściana zaginionych",
     "themes": ["hideout"],
@@ -215,55 +245,64 @@
   },
   {
     "file": "splash-38-skok-po-dachach.webp",
+    "position": [52, 39],
     "title": "Skok po dachach",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-39-pralnia.webp",
+    "position": [54, 27],
     "title": "Pralnia",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-40-nielegalna-klinika.webp",
+    "position": [38, 25],
     "title": "Nielegalna klinika",
     "act": 1
   },
   {
     "file": "splash-41-kolejka-do-przychodni.webp",
+    "position": [46, 50],
     "title": "Kolejka do przychodni",
     "act": 2
   },
   {
     "file": "splash-42-dzieci-w-zaulku.webp",
+    "position": [45, 86],
     "title": "Dzieci w zaułku",
     "themes": ["neonStreet"],
     "act": 1
   },
   {
     "file": "splash-43-tama.webp",
+    "position": [20, 38],
     "title": "Tama",
     "act": 1
   },
   {
     "file": "splash-44-podstacja.webp",
+    "position": [52, 24],
     "title": "Podstacja",
-    "rooms": ["combatSubstation"],
     "act": 3
   },
   {
     "file": "splash-45-dworzec.webp",
+    "position": [50, 62],
     "title": "Dworzec",
     "act": 1
   },
   {
     "file": "splash-46-akordowiec.webp",
+    "position": [50, 10],
     "title": "Akordowiec",
     "act": 2
   },
   {
     "file": "splash-47-rozstrojony.webp",
+    "position": [31, 12],
     "title": "Rozstrojony",
     "act": 2
   },
@@ -274,11 +313,13 @@
   },
   {
     "file": "splash-49-magazyn-chlodniczy.webp",
+    "position": [39, 36],
     "title": "Magazyn chłodniczy",
     "act": 1
   },
   {
     "file": "splash-50-radio-iskry.webp",
+    "position": [63, 50],
     "scenes": ["hub"],
     "title": "Radio Iskry",
     "themes": ["hideout"],
@@ -286,37 +327,44 @@
   },
   {
     "file": "splash-51-pionowy-cmentarz.webp",
+    "position": [44, 41],
     "title": "Pionowy cmentarz",
     "act": 1
   },
   {
     "file": "splash-52-burza-nad-masztem.webp",
+    "position": [23, 37],
     "title": "Burza nad Masztem",
     "act": 1
   },
   {
     "file": "splash-53-snajper.webp",
+    "position": [49, 22],
     "title": "Snajper",
     "act": 1
   },
   {
     "file": "splash-54-kolej-nadziemna.webp",
+    "position": [38, 12],
     "title": "Kolej nadziemna",
     "act": 1
   },
   {
     "file": "splash-55-rezonantka.webp",
+    "position": [47, 68],
     "title": "Rezonantka",
     "act": 1
   },
   {
     "file": "splash-56-bar-hutnikow.webp",
+    "position": [16, 53],
     "scenes": ["hub"],
     "title": "Bar Hutników",
     "act": 1
   },
   {
     "file": "splash-57-przed-switem.webp",
+    "position": [23, 45],
     "scenes": ["menu"],
     "title": "Przed świtem",
     "act": 1

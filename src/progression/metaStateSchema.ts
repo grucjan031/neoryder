@@ -5,7 +5,7 @@ import { bestiaryTallySchema } from './bestiarySchema';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { hideoutStateSchema } from './hideout';
 import { coreSlotsSchema } from './coreDefinitions';
-import { moduleDefinitions, moduleLootSchema } from './moduleSchema';
+import { moduleDefinitions } from './moduleSchema';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { LEGEND_FRAGMENTS, legendaryDefinitions } from './legendarySchema';
 import {
@@ -55,6 +55,8 @@ export const metaRunRecordSchema = z.object({
 });
 
 const cardId = z.string().min(1);
+/** Stopnie jakości nagrody po runie (`runRewards.json` → `stages`). */
+export const REWARD_STAGES = 4;
 /** Karty nagrody po runie; nowy rodzaj karty = nowy wariant unii (i `RewardCard` w `metaTypes`). */
 export const rewardCardSchema = z.discriminatedUnion('kind', [
   z.object({ id: cardId, kind: z.literal('gear'), item: gearRollSchema }),
@@ -87,12 +89,15 @@ export const pendingRewardChoiceSchema = z
   .object({
     runId: z.string().min(1),
     cards: z.array(rewardCardSchema).min(1).max(6),
+    stage: z.number().int().min(1).max(REWARD_STAGES).optional(),
+    round: z.number().int().min(1).optional(),
+    rounds: z.number().int().min(1).optional(),
+    next: z.array(z.array(rewardCardSchema).min(1).max(6)).max(3).optional(),
   })
-  .refine(
-    (choice) =>
-      new Set(choice.cards.map((card) => card.id)).size === choice.cards.length,
-    'Powtórzone karty nagrody.',
-  );
+  .refine((choice) => {
+    const cards = [...choice.cards, ...(choice.next ?? []).flat()];
+    return new Set(cards.map((card) => card.id)).size === cards.length;
+  }, 'Powtórzone karty nagrody.');
 
 /** Braki uzupełniają się osobno, żeby jeden zły licznik nie kasował rekordów i nie oddawał nagród drugi raz. */
 const rematchRecord = z
@@ -147,6 +152,8 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
     hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
     bestiary: bestiaryTallySchema.optional(),
+    recentRooms: ids.optional().catch(undefined),
+    defeatedBosses: ids.optional().catch(undefined),
     hideout: hideoutStateSchema.optional().catch(undefined),
     campaign: z.object({
       completed: ids,
@@ -160,14 +167,6 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     unlocks: ids,
     // Uszkodzone poziomy spelli wracają do 1, reszta zapisu zostaje.
     powerLevels: powerLevelsSchema.optional().catch(undefined),
-    pendingExtractions: z
-      .array(
-        z.object({
-          runId: z.string().min(1),
-          moduleIds: moduleLootSchema,
-        }),
-      )
-      .default([]),
     // Uszkodzona nagroda po runie nie unieważnia reszty zapisu meta.
     pendingRewardChoice: pendingRewardChoiceSchema.nullable().catch(null),
     // Klaser: uszkodzone fragmenty nie unieważniają reszty zapisu meta.

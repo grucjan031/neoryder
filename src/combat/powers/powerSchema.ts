@@ -45,7 +45,6 @@ export const powerLevelSchema = z.object({
   /** Łącznie względem poziomu 1. */
   patches: z.array(powerLevelPatchSchema),
 });
-export type PowerLevelDefinition = z.infer<typeof powerLevelSchema>;
 
 const levelsSchema = z
   .array(powerLevelSchema)

@@ -116,7 +116,7 @@ export default function generate() {
   mechanisms(k);
   cladding(k);
   snapToWalls(k);
-  fitBodies(k, { decor: ['bw_freight_lift_frame'] });
+  fitBodies(k, { include: ['bw_stn_queue_post_set'], decor: ['bw_freight_lift_frame'] });
   k.finish({
     points: [
       ['A', 0, 0, 8],

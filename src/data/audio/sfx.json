@@ -2267,6 +2267,234 @@
         "shot_arc_3.mp3": 0.85
       }
     },
+    "bow_ready": {
+      "volume": 0.28,
+      "pitch": [1, 1],
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 820,
+            "freqEnd": 1650,
+            "durationS": 0.085,
+            "gain": 0.5
+          },
+          {
+            "wave": "triangle",
+            "freq": 1760,
+            "freqEnd": 1680,
+            "durationS": 0.13,
+            "gain": 0.15
+          }
+        ]
+      ]
+    },
+    "shot_loom": {
+      "volume": 0.47,
+      "pitch": [0.94, 1.06],
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 1820,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.53
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.09,
+            "gain": 0.47,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3900,
+              "freqEnd": 550,
+              "q": 2
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 340,
+            "freqEnd": 70,
+            "durationS": 0.17,
+            "gain": 0.7
+          }
+        ]
+      ]
+    },
+    "loom_link": {
+      "volume": 0.38,
+      "pitch": [0.99, 1.01],
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 480,
+            "freqEnd": 1550,
+            "durationS": 0.19,
+            "gain": 0.55
+          },
+          {
+            "wave": "triangle",
+            "freq": 1030,
+            "freqEnd": 550,
+            "durationS": 0.22,
+            "delayS": 0.07,
+            "gain": 0.2
+          }
+        ]
+      ]
+    },
+    "shot_kineticScatter": {
+      "volume": 0.58,
+      "pitch": [0.94, 1.04],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.17,
+            "gain": 0.88,
+            "filter": { "type": "lowpass", "freq": 5900, "freqEnd": 430 }
+          },
+          {
+            "wave": "triangle",
+            "freq": 280,
+            "freqEnd": 44,
+            "durationS": 0.23,
+            "gain": 0.8
+          },
+          {
+            "wave": "noise",
+            "delayS": 0.09,
+            "durationS": 0.14,
+            "gain": 0.29,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3300,
+              "freqEnd": 830,
+              "q": 4
+            }
+          },
+          {
+            "wave": "noise",
+            "delayS": 0.35,
+            "durationS": 0.052,
+            "gain": 0.39,
+            "filter": { "type": "highpass", "freq": 1700 }
+          },
+          {
+            "wave": "triangle",
+            "delayS": 0.36,
+            "freq": 530,
+            "freqEnd": 129,
+            "durationS": 0.057,
+            "gain": 0.33
+          }
+        ]
+      ]
+    },
+    "shot_parallax": {
+      "volume": 0.44,
+      "pitch": [0.98, 1.02],
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 870,
+            "freqEnd": 160,
+            "durationS": 0.13,
+            "gain": 0.8
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "gain": 0.54,
+            "filter": { "type": "lowpass", "freq": 4200, "freqEnd": 920 }
+          },
+          {
+            "wave": "sine",
+            "freq": 260,
+            "freqEnd": 1020,
+            "durationS": 0.32,
+            "gain": 0.16
+          }
+        ]
+      ]
+    },
+    "parallax_echo": {
+      "volume": 0.49,
+      "pitch": [0.98, 1.02],
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1150,
+            "freqEnd": 195,
+            "durationS": 0.24,
+            "gain": 0.53
+          },
+          {
+            "wave": "triangle",
+            "freq": 250,
+            "freqEnd": 65,
+            "durationS": 0.22,
+            "gain": 0.71
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.14,
+            "gain": 0.49,
+            "filter": {
+              "type": "bandpass",
+              "freq": 5200,
+              "freqEnd": 820,
+              "q": 2
+            }
+          }
+        ]
+      ]
+    },
+    "shot_pulseBow": {
+      "volume": 0.53,
+      "pitch": [0.96, 1.04],
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 1080,
+            "freqEnd": 80,
+            "durationS": 0.19,
+            "gain": 0.64
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.14,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 5200,
+              "freqEnd": 700,
+              "q": 2.5
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 200,
+            "freqEnd": 53,
+            "durationS": 0.28,
+            "gain": 0.73
+          },
+          {
+            "wave": "sine",
+            "freq": 1350,
+            "freqEnd": 390,
+            "delayS": 0.026,
+            "durationS": 0.27,
+            "gain": 0.13
+          }
+        ]
+      ]
+    },
     "shot_crossbow": {
       "volume": 0.4,
       "pitch": [0.93, 1.1],
@@ -12195,6 +12423,44 @@
         "weapon": "crossbow"
       },
       "sound": "shot_crossbow"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "pulseBow"
+      },
+      "sound": "shot_pulseBow"
+    },
+    {
+      "event": "weapon_fired",
+      "when": { "actorIsPlayer": true, "weapon": "kineticScatter" },
+      "sound": "shot_kineticScatter"
+    },
+    {
+      "event": "weapon_fired",
+      "when": { "actorIsPlayer": true, "weapon": "parallax" },
+      "sound": "shot_parallax"
+    },
+    {
+      "event": "weapon_fired",
+      "when": { "actorIsPlayer": true, "weapon": "loom" },
+      "sound": "shot_loom"
+    },
+    {
+      "event": "weapon_link",
+      "when": { "actorIsPlayer": true, "weapon": "loom" },
+      "sound": "loom_link"
+    },
+    {
+      "event": "weapon_echo",
+      "when": { "actorIsPlayer": true, "weapon": "parallax" },
+      "sound": "parallax_echo"
+    },
+    {
+      "event": "weapon_draw",
+      "when": { "actorIsPlayer": true },
+      "sound": "bow_ready"
     },
     {
       "event": "weapon_fired",

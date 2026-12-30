@@ -12,8 +12,10 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
   broń — spust trzymany przez cały czas przytrzymania LPM.
   Klik krótszy niż krok symulacji (`pressed` bez `held`) naciska spust na jeden krok.
 - R (`swap`): zamiana ostrze/broń. Trwa `tuning.hands.swapS` (0,24 s czasu
-  gracza). W zamianie oba ataki są zablokowane. Stan `held` zmienia się dopiero
-  po zakończeniu; wejście ataku wraca od następnego kroku.
+  gracza). Nowy klik LPM podczas trwającej zamiany kończy ją wcześniej.
+  W tym samym kroku z `dt > 0` atak trafia już do wybranego przedmiotu.
+  Klik równoczesny z rozpoczęciem zmiany i samo trzymanie przycisku jej
+  nie skracają. Wtedy spust wraca w kroku po zakończeniu zamiany.
 - Zamiana broń → ostrze rusza od razu (nie czeka na nic), a ostrze → broń
   startuje w pierwszym kroku z `dt > 0`, w którym ostrze nie jest zajęte. Zajęte
   = stan ostrza inny niż `idle` i `throwing` (`bladeBusy` podaje scena; Arena
@@ -36,8 +38,8 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
   na ostrze, ŚPM i śmierć; puszczenie wejścia przy pauzie/utracie fokusu kończy je w następnym
   kroku. Żeby blokować z bronią, przełącz na ostrze (R).
   Mechanika: wejściem celowania jest `aim` albo `block` (PPM). `aimT` rośnie liniowo
-  w czasie `aim.inS × aimInScale` (skala z definicji broni; Arena jej nie przekazuje,
-  RoomScene tak) i maleje w `aim.outS`; wartość widoczna dla reszty gry
+  w czasie `aim.inS × aimInScale` (skala z definicji broni na arenie, w pokoju
+  i w `weapons-test`) i maleje w `aim.outS`. Wartość widoczna dla reszty gry
   `aim = smoothstep(aimT)`. Celowanie trwa, gdy broń jest w ręku, nie trwa zamiana,
   wejście jest trzymane, brak zatrzasku i scena zezwala (`canAim`: stan `playing`,
   broń nieprzegrzana, `dashS <= 0`). Zatrzask (`aimLatch`) po przerwaniu celowania
@@ -47,6 +49,8 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
   (`1 + (aim.sensitivity × aimSensitivityScale − 1) × aim`), mnożnik `moveSpeed`
   (`1 + (aim.moveSpeed − 1) × aim`, `StatModifier` źródła `aim`) i render
   (poza broni między `POSE` a `AIM_POSE`, odrzut × `aim.recoil`).
+  Kamera, ręce, winieta i celownik dostają wspólną próbkę `renderAim(alpha)`
+  między poprzednim i obecnym krokiem. Symulacja korzysta z bieżącego `aim`.
 - Środkowy przycisk (`bladeThrow`) analogicznie natychmiast przywraca ostrze
   i przekazuje rzut. Zasady dostępności rzutu i bloku w samym ostrzu pozostają
   takie jak w module walki wręcz.
@@ -55,7 +59,7 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
 - 2/3 (`weapon2`, `weapon3`): broń główna i podręczna (albo druga główna z perkiem),
   rozkład slotów w [weapons.md](weapons.md#sloty-123-i-kategorie-broni). Scena wywołuje
   `selectWeapon` i `HeldItem.requestGun()`; pusty slot jest ignorowany.
-  Broń → inna broń zmienia model natychmiast, bez zamiany z ostrzem. Ponowny
+  Przy zmianie broni palnej slot działa od razu. Model zmienia się pod kadrem. Ponowny
   klawisz aktywnej broni jej nie chowa.
 
 `HeldItem.step` zwraca `bladeInput` i `triggerHeld`. Przy broni usuwa
@@ -120,12 +124,21 @@ spoczynku, gardy, ładowania, wszystkich cięć i kontry.
 - `socketPosition`: `[0, 0.039, -0.08544]` m względem roota dłoni — rękojeść
   jest o 3,2 mm bliżej wnętrza dłoni, między kciukiem a zgiętymi palcami.
   Blender zapisuje gniazdo w obu GLB; po zmianie tej wartości przebuduj modele.
-- `idlePosition`: `[0.24, -0.30, -0.40]` m w układzie kamery — o 4 cm niżej.
+- Dla kija i bliźniaczych ostrzy `idlePosition`: `[0.24, -0.30, -0.40]` m w układzie kamery — o 4 cm niżej.
 - `idleRotation`: `[0.923, -0.477, 1.09]` rad Euler **YXZ** — dawna poza
   `[0.9, -0.7, 0.8]` obrócona w układzie kamery o 0,16 rad wokół osi widzenia
   (czubek ku środkowi) i o 0,08 rad do przodu. Na ekranie ostrze pochyla się
   o kilka stopni ku środkowi kadru zamiast na zewnątrz; ręka nadal wchodzi z prawego
   dolnego rogu. Test `handRig.test.ts` mierzy to pochylenie w rzucie perspektywicznym.
+- `twoHandPosition` i `twoHandRotation` określają spoczynek pojedynczego ostrza,
+  a `twoHandBlockPosition` i `twoHandBlockRotation` gardę (metry, radiany YXZ).
+  Ostrze w spoczynku idzie ukośnie w górę po prawej stronie celownika.
+  Prawa dłoń leży przy emiterze, lewa 8,8 cm niżej (`supportOffsetM`).
+  Rozstaw i kąt (`supportRollRad`) pozostają stałe. Oba łokcie schodzą poniżej
+  nadgarstków. Kciuki zamykają chwyt z przeciwnych stron.
+- `twoHandSwings` zawiera początek, środek i koniec każdego cięcia jako pary
+  pozycji i obrotu YXZ. Obie dłonie poruszają się razem z rękojeścią.
+  Osobne pozy mają dash-cięcie i rozbicie gardy (`twoHandDash`, `twoHandBroken`).
 - `offhandDropM`: `0.02` m — lewy chwyt bliźniaczych jest lustrzany i niższy.
 
 Dane waliduje zod w `src/render/handPoses.ts`; `FppBlade` używa ich dla
@@ -180,7 +193,14 @@ lewa dłoń (`supportPistol`, palce zawinięte) obejmuje rękojeść z przodu i 
 na prawej dłoni, a przedramię schodzi skosem w lewy dół kadru (`grip.support` w
 `pistol.json` / `blaster.json`; blaster ma węzeł `support` 2 cm niżej, stąd wyższe `offset.y`).
 
-Wynik pomiaru (mm; ujemne = przenikanie; luz liczony na paliczkach środkowego,
+Limit zgięcia nadgarstków w tych chwytach i przy ostrzu wynosi 0,68 rad
+(`tuning.hands.arm.gripWristMaxRad`). Przy geście mocy przejście do ogólnego
+limitu przebiega wraz ze zmianą pozy. W chwycie pistoletowym palce lewej ręki
+otaczają prawą od przodu, wskazujący leży ponad małym palcem. Prawy kciuk
+obejmuje tył chwytu. Przy strzale zgina się tylko prawy palec wskazujący.
+Test `weaponGrip.test.ts` sprawdza położenia kości w układzie broni z biodra i przy celowaniu.
+
+Wynik pomiaru dla wcześniejszej kalibracji (mm; ujemne = przenikanie; luz liczony na paliczkach środkowego,
 serdecznego, małego i dystalnym wskazującego oraz `thumb_2/3`):
 
 | Broń           | prawa: min / maks. luz | wskazujący do spustu  | lewa: min / maks. luz |
@@ -277,7 +297,9 @@ Bronie dwuręczne (węzeł `support` przed chwytem: rifle, scatter, sniper_rifle
 
 ### Gest mocy i wolna lewa dłoń
 
-`FppOffhand` przy pojedynczym ostrzu trzyma lewą dłoń schowaną poniżej dolnej krawędzi kadru (niewidoczną); wjeżdża tylko na czas gestu mocy.
+Przy pojedynczym ostrzu (także żywiołowym) `FppOffhand` utrzymuje chwyt oburącz
+podczas cięć, gardy i inspekcji. Do gestu puszcza rękojeść i wraca do jej bieżącej pozycji.
+W locie ostrza i przy kiju lewa ręka jest widoczna tylko podczas gestu.
 `power_used` właściciela wyzwala gest `open`: szybkie wysunięcie dłoni,
 następnie wolniejszy powrót w czasie `castS` czasu klatki. Przy broni lewa
 dłoń płynnie opuszcza `support` i wraca do jego aktualnej transformacji.
@@ -291,26 +313,52 @@ spoczynkowa i kolor cyan. Nasłuch zdarzenia jest odpinany w `dispose()`.
 
 Pozy i łuki są w `src/render/bladePoses.ts`: poza to położenie rękojeści i kierunek klingi, a skręt dłoni
 wynika z położenia łokcia. Cięcie ma zamach, środek i koniec (łuk po krzywej), potem krótki rozpęd
-w tę samą stronę i powrót do postawy. Osobne ruchy mają: kontra (pchnięcie), dash-cięcie, rozbita
+w tę samą stronę i powrót do postawy. Fazy jednego cięcia przechodzą bez dodatkowego
+wygładzania. Ciężki atak po puszczeniu LPM utrzymuje zamach i rusza z zatrzymania. Osobne ruchy mają: kontra (pchnięcie), dash-cięcie, rozbita
 garda i rzut. Przy zmianie ruchu różnica między pozą z ekranu a nową wygasa w 0,04–0,16 s, więc nic
 nie przeskakuje. Po parowaniu klinga odskakuje na przemian w lewo i w prawo (mocniej po idealnym),
 cios na gardę cofa ją ku graczowi, a gotowa kontra rozjaśnia ostrze. Liczby: `tuning.hands.swing`.
 
+### Odrzut broni palnej
+
+Po strzale broń najpierw cofa się, lufa podnosi się z lekkim opóźnieniem,
+a powrót przechodzi nieznacznie przez punkt spoczynku. Tłumienie i amplitudy
+ustawia `tuning.weapons.viewRecoil`. W pełnym ADS znika podrzut kątowy.
+Ruch jest kosmetyczny i nie zmienia toru pocisku.
+
 ### Zamiana i kołysanie
 
-`FppMotion` jest krokowany raz na `render()` czasem klatki. Pierwsza połowa
-`swapT` opuszcza stary przedmiot z dłońmi i obraca go w dół (ease-in).
-Druga podnosi docelowy zestaw od dołu (ease-out). W połowie oba zestawy mają
-tę samą maksymalną transformację opadu; zmienia się widoczny przedmiot.
-Ta sama dodatkowa macierz kamery trafia do ostrza, broni i lewej dłoni.
+`FppEquip` zaczyna pierwsze dobycie w pierwszej widocznej klatce. Trwa ono
+0,78 s. Ograniczony ruch pomija dłuższe wejście i zmniejsza obrót oraz ruch na boki.
+Przy R pierwsza połowa `swapT` opuszcza przedmiot z dłońmi przez 0,12 s.
+W połowie zmienia się widoczny przedmiot. Druga połowa rozpoczyna dobycie.
+Końcówka animacji korzysta z czasu klatki i nie opóźnia ataku. Przy zmianie
+między broniami palnymi chowanie trwa 0,105 s. Jeśli model jeszcze się ładuje,
+czeka pod dolną krawędzią. Oba chwyty i model zmieniają się razem.
+
+Dobycie bojowe trwa 0,175–0,315 s zależnie od ciężaru kategorii. Z chowaniem
+całość zajmuje ok. 0,28–0,44 s. Strzał, napinanie łuku, celowanie, ruch ostrza
+i inspekcja przejmują pozę bez oczekiwania na koniec animacji. Wspólną macierz
+ruchu nakłada `FppMotion`. Położenie palców i podpory nadal wyznacza model.
+Zegar widoku nie trafia do replay. O przerwaniu zamiany przez LPM rozstrzyga
+`HeldItem.step` na podstawie zapisanego wejścia.
+
+Profile, położenie zamka w mm względem modelu i wymiary części zawiera
+`src/data/hands/equip.json`. Schemat zod i przebieg animacji są w
+`src/render/fppEquip.ts`. Czasy i amplitudy ustawia `tuning.hands.equip`.
+Przy dobyciu ostrza poza `looseBlade` utrzymuje kciuk na rękojeści,
+gdy pozostałe palce się domykają. Rzut nadal korzysta z otwartej dłoni.
+Test `fppEquip.test.ts` sprawdza gniazda oraz luz na osi rękojeści na siatkach GLB.
+Zapłon wykorzystuje próbkę `bladeReturn`, pierwsze dobycie broni `weaponSwitch`.
+Kolejne zmiany broni korzystają z dotychczasowych reguł audio.
 
 Sway reaguje na różnicę yaw/pitch kamery między klatkami, ze sprężynowym
 powrotem i ograniczeniem kąta. Bob ma amplitudę zależną od prędkości poziomej
 gracza, wygładzoną także po zatrzymaniu. Kod nie zmienia kamery ani symulacji;
 odrzut i gest mogą działać w hitstopie. `arena`, `RoomScene` (pokoje runu),
 `melee-test` i `weapons-test` używają wspólnego `FppViewModel`, który posiada
-`FppBlade`, `FppBlaster`, `FppOffhand` i `FppMotion`. Scena wywołuje jego
-`place()` raz na klatkę; sceny testowe przekazują stały rodzaj przedmiotu.
+`FppBlade`, `FppBlaster`, `FppOffhand`, `FppEquip` i `FppMotion`. Scena wywołuje jego
+`place()` raz na klatkę.
 RoomScene korzysta z tego samego gestu mocy, zamiany i kołysania co Arena.
 
 | Parametry `tuning.hands`                             | Znaczenie                                                                 |
@@ -336,8 +384,12 @@ LPM daje cięcie bez strzału. PPM podczas strzelania celuje (przybliżenie), be
 środkowy przycisk ma od razu rzucać ostrzem. Podczas lotu wciśnij 2, a następnie
 LPM — wybrana broń strzela. Po resecie wraca karabin w ręku.
 
-W ocenie feel zwróć uwagę na długość przerwy 0,24 s, tolerancję bufora 0,4 s
-po cięciu, natychmiastowy blok i czytelność zmiany modelu w połowie zamiany.
+Wciśnij R i od razu kliknij LPM. Cięcie powinno ruszyć jeszcze przed końcem
+zapłonu. Porównaj z przytrzymaniem LPM sprzed zmiany i sprawdź blok.
+W `?scene=weapons-test&debug=1&equipT=0.63` wpisz `weapon kineticScatter`,
+`weapon pulseBow` albo `weapon parallax`. W `?scene=melee-test&debug=1&blade=voltBlade&equipT=0.6`
+porównaj zapłon z `blade infernoBlade`. Parametr `equipT` (0–1) zatrzymuje
+dobycie bez odgłosu mechanizmu. Usuń go, by zobaczyć pełny ruch.
 Sprawdź też palce na chwycie i spuście, lewą dłoń na łożu karabinu oraz F/E:
 czy dłoń szybko wychodzi i spokojnie wraca bez przeskoku. R ma chować cały
 zestaw poza ekran. Przy rzucie ostrza dłoń pozostaje otwarta; `blade twinBlades`
@@ -348,4 +400,4 @@ i kołysanie bez utrudniania celowania. Szybkie sceny kontrolne:
 
 ## Gadżety (slot 4)
 
-Gadżety (`stunner`, `empPistol`) trzymane są jak pistolet (chwyt jednoręczny), kalibracja z `tools/blender/weapons_v2_calibration.json`. Klawisz 4 wyciąga gadżet jak broń palną (`weapon_switched` ze `slot` = indeks gadżetu w `loadout.weapons`); HUD oznacza go klasą `hud__gadget--active`.
+Gadżety (`stunner`, `empPistol`) trzymane są jak pistolet (chwyt oburącz), kalibracja z `tools/blender/weapons_v2_calibration.json`. Klawisz 4 wyciąga gadżet jak broń palną (`weapon_switched` ze `slot` = indeks gadżetu w `loadout.weapons`); HUD oznacza go klasą `hud__gadget--active`.

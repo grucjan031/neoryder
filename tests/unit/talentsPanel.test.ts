@@ -95,9 +95,9 @@ describe('createTalentsPanel', () => {
         (tree) => tree.dataset.tree,
       ),
     ).toEqual([...talentTrees.keys()]);
-    expect(document.querySelectorAll('.talents-path')).toHaveLength(9);
-    expect(document.querySelectorAll('.talents-node')).toHaveLength(45);
-    expect(document.querySelectorAll('.talents-link')).toHaveLength(36);
+    expect(document.querySelectorAll('.talents-path')).toHaveLength(10);
+    expect(document.querySelectorAll('.talents-node')).toHaveLength(47);
+    expect(document.querySelectorAll('.talents-link')).toHaveLength(37);
     expect(card('melPerfectParry').dataset.state).toBe('available');
     expect(card('melRiposte').dataset.state).toBe('locked');
     expect(visibleTree()).toBe('resonance');
@@ -309,4 +309,15 @@ describe('createTalentsPanel', () => {
     expect(free()).toBe('1');
     expect(save).toHaveBeenCalledTimes(2);
   });
+});
+
+it('Laboratorium pobiera 1 i 2 punkty za kolejne kostki i pozwala je odzyskać', () => {
+  const manager = managerWithPoints(3);
+  expect(() => manager.buyTalent('spareDieMaster')).toThrow();
+  manager.buyTalent('spareDie');
+  expect(manager.freePoints).toBe(2);
+  manager.buyTalent('spareDieMaster');
+  expect(manager.freePoints).toBe(0);
+  manager.resetTalents();
+  expect(manager.freePoints).toBe(3);
 });

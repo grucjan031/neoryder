@@ -62,7 +62,7 @@ export default function generate() {
   });
   fixtureFloatingLights(k.arena, { model: 'lab_ceiling_strip' });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  fitBodies(k.arena, undefined, (model) => model === 'off_office_chair');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

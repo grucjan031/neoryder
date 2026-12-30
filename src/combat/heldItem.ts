@@ -43,6 +43,7 @@ export class HeldItem {
   private readonly offWeapon: () => void;
   /** Postęp celowania 0–1 (liniowy; `aim` zwraca wygładzony). */
   private aimT = 0;
+  private previousAim = 0;
   private aimingNow = false;
   /** Po przełączeniu broni albo przerwaniu celowania PPM trzeba puścić i wcisnąć ponownie. */
   private aimLatch = false;
@@ -73,6 +74,10 @@ export class HeldItem {
     return t * t * (3 - 2 * t);
   }
 
+  renderAim(alpha: number): number {
+    return this.previousAim + (this.aim - this.previousAim) * alpha;
+  }
+
   /** Gracz trzyma celowanie w tym kroku (przyciski, broń w ręce, `canAim`). */
   get aiming(): boolean {
     return this.aimingNow;
@@ -80,7 +85,7 @@ export class HeldItem {
 
   /** Natychmiastowy koniec celowania (śmierć, reset); ponowne wymaga puszczenia PPM. */
   cancelAim(): void {
-    this.aimT = 0;
+    this.previousAim = this.aimT = 0;
     this.aimLatch = this.aimingNow || this.aimLatch;
     this.aimingNow = false;
   }
@@ -130,12 +135,13 @@ export class HeldItem {
     this.swapping = false;
     this.elapsedS = 0;
     this.requested = null;
-    this.aimT = 0;
+    this.previousAim = this.aimT = 0;
     this.aimingNow = false;
     this.aimLatch = false;
   }
 
   private stepAim(dt: number, wants: boolean, inScale = 1): void {
+    this.previousAim = this.aim;
     if (!wants && this.aimingNow) this.aimLatch = true;
     this.aimingNow = wants;
     if (!(dt > 0)) return;
@@ -174,6 +180,8 @@ export class HeldItem {
       this.stepAim(dt, false);
       return { bladeInput: input, triggerHeld: false };
     }
+    // Tylko nowy klik w już trwającej zamianie. Nie przenosimy serii trzymanej na starej broni.
+    const interrupt = dt > 0 && this.swapping && input.pressed.has('attack');
     if (input.pressed.has('swap')) this.requestToggle();
     if (dt > 0 && this.requested !== null) {
       if (this.current === 'gun' || (!ctx.bladeBusy && !needsBlade)) {
@@ -183,10 +191,13 @@ export class HeldItem {
         this.elapsedS = 0;
       }
     }
-    const swapStep = this.swapping;
+    const swapStep = this.swapping && !interrupt;
     if (dt > 0 && this.swapping) {
       this.elapsedS += dt;
-      if (this.elapsedS + Number.EPSILON * 16 >= this.tuning.hands.swapS) {
+      if (
+        interrupt ||
+        this.elapsedS + Number.EPSILON * 16 >= this.tuning.hands.swapS
+      ) {
         this.current = this.target;
         this.swapping = false;
         this.emit();

@@ -56,13 +56,6 @@
       "mistrzowski": "Mistrzowski"
     }
   },
-  "extraction": {
-    "title": "Wydobycie modułu",
-    "choose": "Wybierz jeden moduł z runu {seed}.",
-    "claim": "Wydobądź {name}",
-    "saved": "Moduł odblokowany. Możesz go zamontować w ekwipunku.",
-    "retry": "Ponów zapis wydobycia"
-  },
   "unlocks": {
     "title": "Pozostałe odblokowania",
     "owned": "Posiadane",
@@ -119,6 +112,7 @@
     "slotLimitHint": "Limit {n} dodatków na broń. Zdejmij inny, żeby zająć to gniazdo."
   },
   "bladeNames": {
+    "cisza": "Cisza",
     "voltBlade": "Ostrze elektryczne",
     "infernoBlade": "Ostrze inferno",
     "plasmaBlade": "Ostrze plazmowe",
@@ -139,8 +133,7 @@
       "weapon": "Arsenał",
       "module": "Dodatki",
       "equipment": "Wyposażenie",
-      "unlocks": "Odblokowania",
-      "extraction": "Wydobycie"
+      "unlocks": "Odblokowania"
     },
     "pickHint": "Wybierz pozycję z listy.",
     "priceFree": "bez opłaty",
@@ -204,6 +197,9 @@
     "rangeM": "Zasięg",
     "chainCount": "Przeskoki",
     "chainFalloff": "Spadek na przeskok",
+    "drawS": "Czas naciągu",
+    "perfectS": "Okno idealnego strzału",
+    "perfectBonus": "Premia idealnego strzału",
     "explosionDamage": "Obrażenia wybuchu",
     "radiusM": "Promień wybuchu",
     "clusterCount": "Kasety",
@@ -247,6 +243,10 @@
     "r90": "Jeden potężny strzał na czarną godzinę. Daleko słabnie.",
     "arcCaster": "Wyładowanie przeskakuje na pobliskich wrogów w polu widzenia.",
     "clusterLauncher": "Kaseta po trafieniu rozrzuca cztery ładunki obszarowe.",
+    "kineticScatter": "Pokonaj 5 m, by napełnić pięć ogniw. Salwa zużywa energię ruchu, zadaje do 120% więcej obrażeń i ma do 55% mniejszy rozrzut.",
+    "loom": "Traf dwa punkty oddalone o 1,25–14 m. Nić przez 9 s razi każdego wroga raz za 91 obrażeń. Rozstaw do trzech nici i zmień broń.",
+    "parallax": "Po pierwszym strzale zrób unik. Mocniejsze echo wystrzeli z nowej pozycji w zaznaczony punkt. Zmiana broni kasuje echo.",
+    "pulseBow": "Przytrzymaj LPM i puść, by posłać wybuchowy impuls. Biały błysk oznacza premię do obrażeń. Bez celownika i przegrzania.",
     "crossbow": "Bełt przebija do czterech celów i na krótko je ogłusza.",
     "emp": "Granat po łuku: wybuch obszarowy i przeciążenie elektroniki.",
     "sniper": "Jeden bardzo mocny strzał, który przebija kilka celów.",
@@ -255,6 +255,11 @@
     "empPistol": "Impuls EMP w stożku: zestrzeliwuje drony, zagłusza wieżyczki, piechocie nie szkodzi."
   },
   "arsenal": {
+    "fragments": {
+      "one": "Zbierz jeszcze {n} fragment do Klasera",
+      "few": "Zbierz jeszcze {n} fragmenty do Klasera",
+      "many": "Zbierz jeszcze {n} fragmentów do Klasera"
+    },
     "drop": "Tylko z nagrody po runie",
     "ratings": {
       "damage": "Obrażenia",

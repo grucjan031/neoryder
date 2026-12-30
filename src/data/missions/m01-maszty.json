@@ -12,13 +12,13 @@
     {
       "layer": 1,
       "type": "combat",
-      "roomId": "alleyUnderpassMission",
+      "roomId": "combatYard",
       "objectives": []
     },
     {
       "layer": 3,
       "type": "combat",
-      "roomId": "alleyCrossing",
+      "roomId": "combatYard",
       "objectives": ["mast-1"],
       "guards": [
         {
@@ -33,7 +33,7 @@
     {
       "layer": 5,
       "type": "combat",
-      "roomId": "alleyMarket",
+      "roomId": "combatYard",
       "objectives": ["mast-2", "helix"],
       "guards": [
         {
@@ -157,50 +157,6 @@
         "rest": 1,
         "shop": 1
       }
-    }
-  ],
-  "roomPools": [
-    {
-      "fromLayer": 2,
-      "toLayer": 2,
-      "type": "combat",
-      "rooms": ["alleyBackstreet", "combatCorridor"]
-    },
-    {
-      "fromLayer": 2,
-      "toLayer": 2,
-      "type": "shop",
-      "rooms": ["noodleShop", "shopRoom"]
-    },
-    {
-      "fromLayer": 4,
-      "toLayer": 4,
-      "type": "combat",
-      "rooms": ["combatFloodedTunnel", "combatYard"]
-    },
-    {
-      "fromLayer": 4,
-      "toLayer": 4,
-      "type": "rest",
-      "rooms": ["restRoom"]
-    },
-    {
-      "fromLayer": 6,
-      "toLayer": 6,
-      "type": "combat",
-      "rooms": ["combatPillars", "combatPlatforms"]
-    },
-    {
-      "fromLayer": 6,
-      "toLayer": 6,
-      "type": "rest",
-      "rooms": ["restRoom"]
-    },
-    {
-      "fromLayer": 6,
-      "toLayer": 6,
-      "type": "shop",
-      "rooms": ["shopRoom"]
     }
   ],
   "briefing": [

@@ -32,6 +32,9 @@ const LOOSE = new Set(
   res_drone_charging_dock res_foyer_console res_grand_piano_holo res_holo_globe_stand res_lounge_armchair
   res_luxury_sofa_l res_master_bed_king res_security_console run25_trap trm_agv_lift trm_sort_table
   vlt_scanner wh_conveyor_scanner wh_forklift wh_walker
+  run28_lifeboat run28_capstan run28_chip_tower tv_spotlight kz_cargo_bike kz_bike run28_boiler run30_sheets run32_rchair
+  run29_sentry run29_charger run29_horse_half run29_horse_mech run29_mascot run29_mascot_broken
+  run33_snowglobe kz_rowboat run33_ticketbot run33_head run33_sugar run33_gate run33_doorman
   run29_ticket run29_wagon run29_bumper_a run29_bumper_b run29_bumper_c run29_photo run29_tree run29_spook_car
   run29_control run29_striker run29_ghost run29_gondola_13 run29_horse_a run29_horse_b run29_horse_c
   run30_fountain run30_plunge run30_bucket run30_showers run30_lockers_open run30_turnstile run30_sauna_bench run30_stove run30_mangle run30_boiler
@@ -256,18 +259,63 @@ function asDecor(b) {
   };
 }
 
+/** Obrócony blok z put() ma lokalne wymiary modelu i środek przesunięty względem jego początku. */
+function matchesRotated(b, d) {
+  const yaw = b.rotation.y;
+  if (d.yaw !== yaw) return false;
+  const { min, max } = bounds[d.model];
+  const scale = d.scale ?? 1;
+  const mid = (i) => (min[i] + max[i]) * scale / 2;
+  const cos = Math.cos(yaw), sin = Math.sin(yaw);
+  const close = (a, v) => Math.abs(a - v) < 0.001;
+  return (
+    close(b.position.x, d.position.x + mid(0) * cos + mid(2) * sin) &&
+    close(b.position.z, d.position.z + mid(2) * cos - mid(0) * sin) &&
+    close(b.position.y, d.position.y + mid(1)) &&
+    ['x', 'y', 'z'].every((axis, i) => close(b.size[axis], (max[i] - min[i]) * scale))
+  );
+}
+
+/** Podział w osiach modelu zachowuje orientację i nie rozszerza narożników na przejścia. */
+function rotatedParts(b, d, cuts) {
+  const scale = d.scale ?? 1;
+  const key = d.model + ':' + scale;
+  if (!cuts.has(key)) {
+    const local = { model: d.model, scale, position: { x: 0, y: 0, z: 0 } };
+    const cloud = scale === 1 ? points(d.model) : worldPoints(local);
+    const cut = split(cloud, worldBox(local));
+    cuts.set(key, cut.fill <= TIGHT ? cut.boxes : []);
+  }
+  const parts = cuts.get(key);
+  if (!parts.length) return [b];
+  const cos = Math.cos(d.yaw), sin = Math.sin(d.yaw);
+  return parts.map((q) => {
+    const box = boxOf(b, q);
+    const x = (q[0] + q[1]) / 2, z = (q[4] + q[5]) / 2;
+    box.position = {
+      x: round(d.position.x + x * cos + z * sin),
+      y: round(d.position.y + (q[2] + q[3]) / 2),
+      z: round(d.position.z + z * cos - x * sin),
+    };
+    return box;
+  });
+}
+
 /**
- * Zmienia tylko niewidoczne, nieobrócone bloki o rzucie równym rzutowi modelu. `keep(decor)`: sztuki,
- * które zostają przy pełnej obwiedni (np. ruchome cele mechanizmów).
+ * Dopasowuje obwiednie modeli, także obrócone wokół osi Y. `keep(decor)`: sztuki,
+ * które zostają przy pełnej obwiedni (np. ruchome cele mechanizmów). Parametr extra
+ * pozwala dopasować także modele współdzielone, tylko na wybranej mapie.
  */
-export function fitBodies(arena, keep = () => false) {
+export function fitBodies(arena, keep = () => false, extra = () => false) {
+  const loose = (model) => LOOSE.has(model) || extra(model);
   arena.mapGeometry((blocks, decor) => {
-    const bodies = decor.filter((d) => LOOSE.has(d.model) && bounds[d.model] && !keep(d));
+    const bodies = decor.filter((d) => loose(d.model) && bounds[d.model] && !keep(d));
     const out = [], models = [];
+    const cuts = new Map();
     for (const b of blocks) {
       const p = b.position, s = b.size;
       const B = [p.x - s.x / 2, p.x + s.x / 2, p.y - s.y / 2, p.y + s.y / 2, p.z - s.z / 2, p.z + s.z / 2];
-      if (b.model && b.instance && LOOSE.has(b.model)) {
+      if (b.model && b.instance && loose(b.model)) {
         const own = asDecor(b);
         const parts = split(worldPoints(own), worldBox(own));
         if (parts.boxes.length && parts.fill <= TIGHT) {
@@ -277,7 +325,13 @@ export function fitBodies(arena, keep = () => false) {
           continue;
         }
       }
-      const plain = b.visible === false && b.walkable !== true && !b.model && !b.rotation;
+      const plain = b.visible === false && b.walkable !== true && !b.model;
+      if (plain && b.rotation) {
+        const match = !b.rotation.x && !b.rotation.z && bodies.find((d) => matchesRotated(b, d));
+        if (match) out.push(...rotatedParts(b, match, cuts));
+        else out.push(b);
+        continue;
+      }
       const hit = plain && bodies.find((d) => sameBox(B, worldBox(d), d));
       if (hit && skewed(hit)) {
         // Rzut skręconego modelu zamiast bryły nieskręconej: narożniki mebla też mają ciało.

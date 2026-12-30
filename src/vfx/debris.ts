@@ -199,12 +199,6 @@ export class DebrisSystem {
     }
   }
 
-  get activeFlashes(): number {
-    let n = 0;
-    for (const f of this.flashes) if (f.life > 0) n++;
-    return n;
-  }
-
   get activeCount(): number {
     return this.count;
   }

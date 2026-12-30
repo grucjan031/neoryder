@@ -6,7 +6,6 @@
   --map-boss: var(--c-enemy-text);
   --map-shop: var(--c-accent);
   --map-rest: var(--c-success);
-  --map-puzzle: var(--c-violet);
   --map-event: var(--c-neutral-info);
   font-variant-numeric: tabular-nums;
 }
@@ -97,9 +96,6 @@
 .run-screen .sector-map__node[data-type='rest'] {
   --node-color: var(--map-rest);
 }
-.run-screen .sector-map__node[data-type='puzzle'] {
-  --node-color: var(--map-puzzle);
-}
 .run-screen .sector-map__node[data-type='event'] {
   --node-color: var(--map-event);
 }
@@ -143,9 +139,6 @@
 }
 .sector-map__node[data-type='shop'] span {
   border-radius: 0.2rem;
-}
-.sector-map__node[data-type='puzzle'] span {
-  border-style: dashed;
 }
 .sector-map__node[data-type='boss'] span {
   isolation: isolate;
@@ -307,10 +300,6 @@
 }
 .sector-map__legend-item[data-type='rest'] b {
   color: var(--map-rest);
-}
-.sector-map__legend-item[data-type='puzzle'] b {
-  border-style: dashed;
-  color: var(--map-puzzle);
 }
 .sector-map > p.sector-map__keys {
   margin: var(--sp-2) 0 0;

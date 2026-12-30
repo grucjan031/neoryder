@@ -211,8 +211,8 @@ export function life(k, placer) {
     for (const x of [-5, 5])
       k.light(
         x,
-        TOP - 1.35,
-        s * 17.2,
+        TOP - 0.3,
+        s * 16.2,
         s > 0 ? COLOR.warm : COLOR.amber,
         11,
         8,

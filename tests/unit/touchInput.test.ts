@@ -9,7 +9,9 @@ import {
 import { SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
 import { touchPixelRatio } from '../../src/render/quality';
-import { inputGlyphLabel } from '../../src/ui/inputGlyphs';
+import { continuePrompt } from '../../src/ui/endPrompt';
+import { loadSettings } from '../../src/core/save';
+import { bindInputGlyphs, inputGlyphLabel } from '../../src/ui/inputGlyphs';
 import { stickVector, TouchControls } from '../../src/ui/touchControls';
 
 describe('wykrywanie telefonu', () => {
@@ -105,6 +107,37 @@ describe('sterowanie dotykowe', () => {
     input.dispose();
     document.body.replaceChildren();
     pause.mockClear();
+  });
+
+  it('Dalej reaguje na bind, pad i pojedyncze dotknięcie', () => {
+    const off = bindInputGlyphs(bus);
+    const settings = loadSettings();
+    const previous = settings.bindings;
+    try {
+      settings.bindings = { power2: 'KeyP' };
+      const prompt = continuePrompt();
+      expect(prompt.textContent).toBe('[P] Dalej');
+      bus.emit('input:deviceChanged', {
+        device: 'gamepad',
+        layout: 'playstation',
+      });
+      expect(prompt.textContent).toBe('[L1] Dalej');
+      bus.emit('input:deviceChanged', { device: 'touch', layout: 'generic' });
+      expect(prompt.textContent).toBe('[Użyj] Dalej');
+      const target = prompt.querySelector('kbd')!;
+      fire('pointerdown', target, 1, 400, 240);
+      expect(input.snapshot().pressed).toEqual(new Set(['power2']));
+      expect(input.snapshot().pressed.size).toBe(0);
+      fire('pointerup', target, 1, 400, 240);
+      expect(input.snapshot().released.has('power2')).toBe(true);
+    } finally {
+      settings.bindings = previous;
+      bus.emit('input:deviceChanged', {
+        device: 'keyboardMouse',
+        layout: 'generic',
+      });
+      off();
+    }
   });
 
   it('startuje jako dotyk i nie prosi o przechwycenie myszy', () => {

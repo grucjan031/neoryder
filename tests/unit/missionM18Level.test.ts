@@ -459,7 +459,7 @@ it('rozmieszcza cywilów pod wiatami, wygasza targ i mieści światła w budżec
     blackoutAtStart: true,
     staticBatching: true,
     theme: 'neonStreet',
-    weather: 'bulwarNightMarket',
+    weather: 'bulwarBackstreets',
   });
   const population = level.sections.map((s) => [
     s.id,

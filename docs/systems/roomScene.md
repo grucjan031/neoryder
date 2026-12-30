@@ -59,6 +59,15 @@ ani czasu po ukończeniu. Host przejmuje dalszy przepływ runu. `clear()` usuwa
 wrogów, statusy i pociski oraz kończy pokój bez czekania na kolejkę fal.
 Śmierć zatrzymuje fale i moce; `clear()` po śmierci nie otwiera drzwi i nie
 emituje ukończenia. Pokój nie oferuje restartu ani wyboru buildu.
+Po `reserveContinue()` druga moc jest zarezerwowana na wyjście. Winda, terminal,
+mechanizm i pomoc powalonemu sojusznikowi ustawiają `interactionBusy` w tym samym
+kroku, w którym obsługują wejście. Host wymaga wolnego klawisza przed i po kroku.
+Upadek FPP (`DeathSequence`) rusza po rzeczywistym `player_died`, po rozstrzygnięciu
+efektów ratujących życie. Kamera opada z przyspieszeniem do kontaktu kuli
+z geometrią świata Rapier. Promień to co najmniej `deathClearanceM`, powiększony
+w razie potrzeby o zapas na rogi bliskiej płaszczyzny kamery. Test pomija sensory. `reduceMotion`
+zostawia sam zanik, a wyłączenie `cameraTilt` usuwa obrót na bok.
+Odrodzenie lub zwolnienie pokoju usuwa nakładkę i przywraca brzmienie efektów.
 
 Pokoje shop/rest nie mają fal: host (`RunScene.openRoom`) przekazuje definicję fal
 bez fal (`waves: []`, `firstBreakS` 0, `maxAlive` 1) i zaraz po `init` woła
@@ -123,7 +132,7 @@ bossa celu `killBoss`.
 
 `?scene=room-test&room=combatYard&loadout=gunner&seed=room-check` tworzy syntetyczny
 run oraz stałe dwie fale z `src/data/waves/roomTest.json`. Punkty spawnu i limity
-bierze z wybranego pokoju. Drugi układ: `room=combatPillars`. Tylko scena testowa
+bierze z wybranego pokoju. Drugi układ: `room=mechanismYard`. Tylko scena testowa
 rejestruje `run clear` i usuwa tę komendę przy zwalnianiu sceny.
 
 W 30 sekund: poczekaj na falę 1, sprawdź ogień LPM i przełączanie R/PPM,
@@ -155,8 +164,9 @@ i jawny `options.node`. `linearMission` podaje definicję z pozycjami poziomu,
 kolejność celów i zapisane stany; blokuje automatyczne `completeRoom`.
 Host zarządza własnymi WaveDirector, checkpointami i bramami przez API opisane
 w `docs/api.md`. `staticCellSize` włącza komórki istniejącego batchera statyki.
-HUD nie pokazuje Kredytów runu ani nakładki śmierci. Standardowy konstruktor
-z RunState i wszystkie domyślne opcje zachowują dotychczasowe działanie.
+HUD nie pokazuje Kredytów runu ani dialogu powtórki. Run, misja i samouczek
+włączają upadek przez `hostedDeath`. Host może go odtworzyć przez `stepDeath(dt)`
+bez krokowania walki. Samodzielne sceny zachowują własną obsługę śmierci.
 
 ## Przygotowanie wrogów za ekranem ładowania
 

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { basename } from 'node:path';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import { describe, expect, it } from 'vitest';
@@ -41,8 +42,7 @@ describe('implantSchema i loadImplantDefinitions', () => {
   it('przyjmuje poprawną definicję implantu i wylicza kolejną rzadkość', () => {
     expect(nextRarity('common')).toBe('rare');
     expect(nextRarity('rare')).toBe('epic');
-    expect(nextRarity('epic')).toBe('legendary');
-    expect(nextRarity('legendary')).toBeNull();
+    expect(nextRarity('epic')).toBeNull();
 
     const parsed = loadImplant({
       id: 'overclock',
@@ -61,10 +61,10 @@ describe('implantSchema i loadImplantDefinitions', () => {
           cooldownS: 1.5,
         },
       ],
-      upgradesTo: 'overclockPlus',
+      upgradesTo: 'parrySpark',
     });
     expect(parsed.id).toBe('overclock');
-    expect(parsed.upgradesTo).toBe('overclockPlus');
+    expect(parsed.upgradesTo).toBe('parrySpark');
   });
 
   it('odrzuca nieznany stat, tag bez #, błędną rzadkość i błędny wyzwalacz', () => {
@@ -129,7 +129,7 @@ describe('implantSchema i loadImplantDefinitions', () => {
     ).toThrow(/chain_on_hit/);
   });
 
-  it('odrzuca upgradesTo o złej rzadkości, dla legendary, do samego siebie oraz powtórzone id', () => {
+  it('odrzuca upgradesTo o złej rzadkości, dla epic, do samego siebie oraz powtórzone id', () => {
     const base = {
       id: 'tier1',
       name: 'Stopień 1',
@@ -140,11 +140,11 @@ describe('implantSchema i loadImplantDefinitions', () => {
       ],
     };
 
-    // Legendary nie ma wyższej rzadkości
+    // Epic nie ma wyższej rzadkości
     expect(() =>
       loadImplant({
         ...base,
-        rarity: 'legendary',
+        rarity: 'epic',
         upgradesTo: 'anything',
       }),
     ).toThrow(/upgradesTo/);
@@ -157,12 +157,12 @@ describe('implantSchema i loadImplantDefinitions', () => {
       }),
     ).toThrow(/upgradesTo/);
 
-    // Pojedyncza walidacja względem załadowanych implantów: common -> epic (overclockPlus)
+    // Pojedyncza walidacja względem załadowanych implantów: common -> epic (parrySpark)
     expect(() =>
       loadImplant({
         ...base,
         rarity: 'common',
-        upgradesTo: 'overclockPlus',
+        upgradesTo: 'parrySpark',
       }),
     ).toThrow(/upgradesTo/);
 
@@ -210,6 +210,11 @@ describe('Pliki danych src/data/implants/*.json', () => {
     const entries = Object.entries(rawImplantFiles);
     expect(entries.length).toBeGreaterThanOrEqual(18);
     expect(implantDefinitions.size).toBe(entries.length);
+    expect(entries).toHaveLength(30);
+    for (const { id, triggers } of implantDefinitions.values()) {
+      expect(triggers?.length, id).toBeGreaterThan(0);
+      expect(existsSync(`public/assets/implants/${id}.webp`), id).toBe(true);
+    }
 
     for (const [path, raw] of entries) {
       const fileId = basename(path, '.json');
@@ -285,13 +290,27 @@ describe('ImplantSystem — Stats, zdrowie, unikalność, ulepszenia', () => {
       moveSpeed: 8,
       dashCooldown: 1,
     });
-    const system = new ImplantSystem([combatStats, moveStats]);
+    const system = new ImplantSystem([combatStats, moveStats], {
+      definitions: loadImplantDefinitions([
+        {
+          id: 'testServo',
+          name: 'Serwo',
+          rarity: 'rare',
+          tags: ['#melee'],
+          modifiers: [
+            { stat: 'attackSpeed', type: 'percent', value: 0.18 },
+            { stat: 'moveSpeed', type: 'percent', value: 0.08 },
+            { stat: 'dashCooldown', type: 'mult', value: 0.9 },
+          ],
+        },
+      ]),
+    });
 
-    expect(system.add('servoTendonsRare')).toBe(true);
-    expect(system.has('servoTendonsRare')).toBe(true);
-    expect(system.ids()).toEqual(['servoTendonsRare']);
+    expect(system.add('testServo')).toBe(true);
+    expect(system.has('testServo')).toBe(true);
+    expect(system.ids()).toEqual(['testServo']);
 
-    const source = implantSource('servoTendonsRare');
+    const source = implantSource('testServo');
     expect(combatStats.modifiers().every((m) => m.source === source)).toBe(
       true,
     );
@@ -309,13 +328,13 @@ describe('ImplantSystem — Stats, zdrowie, unikalność, ulepszenia', () => {
     });
     expect(moveStats.get('dashCooldown')).toBeCloseTo(0.45);
 
-    expect(system.remove('servoTendonsRare')).toBe(true);
-    expect(system.has('servoTendonsRare')).toBe(false);
+    expect(system.remove('testServo')).toBe(true);
+    expect(system.has('testServo')).toBe(false);
     expect(combatStats.modifiers()).toHaveLength(0);
     expect(combatStats.get('attackSpeed')).toBe(1);
     expect(moveStats.get('moveSpeed')).toBe(8);
     expect(moveStats.get('dashCooldown')).toBeCloseTo(0.5);
-    expect(system.remove('servoTendonsRare')).toBe(false);
+    expect(system.remove('testServo')).toBe(false);
   });
 
   it('kumuluje dwa implanty zgodnie z computeStat i odrzuca duplikaty', () => {
@@ -329,15 +348,40 @@ describe('ImplantSystem — Stats, zdrowie, unikalność, ulepszenia', () => {
     const acquired: GameEvents['implant_acquired'][] = [];
     bus.on('implant_acquired', (e) => acquired.push(e));
 
-    const system = new ImplantSystem([combatStats, moveStats], { bus });
+    const system = new ImplantSystem([combatStats, moveStats], {
+      bus,
+      definitions: loadImplantDefinitions([
+        {
+          id: 'testWeave',
+          name: 'Splot',
+          rarity: 'rare',
+          tags: ['#melee'],
+          modifiers: [
+            { stat: 'maxHealth', type: 'flat', value: 35 },
+            { stat: 'damage', type: 'percent', value: 0.1 },
+            { stat: 'damageTaken', type: 'mult', value: 0.92 },
+          ],
+        },
+        {
+          id: 'overclock',
+          name: 'Zegar',
+          rarity: 'rare',
+          tags: ['#melee', '#power', '#gun'],
+          modifiers: [
+            { stat: 'maxHealth', type: 'flat', value: 20 },
+            { stat: 'damage', type: 'percent', value: 0.15 },
+          ],
+        },
+      ]),
+    });
 
-    expect(system.add('subdermalWeaveRare', 'reward')).toBe(true);
+    expect(system.add('testWeave', 'reward')).toBe(true);
     expect(system.add('overclock', 'shop')).toBe(true);
     // Duplikat odrzucony
     expect(system.add('overclock', 'reward')).toBe(false);
 
     expect(acquired).toEqual([
-      { id: 'subdermalWeaveRare', rarity: 'rare', source: 'reward' },
+      { id: 'testWeave', rarity: 'rare', source: 'reward' },
       { id: 'overclock', rarity: 'rare', source: 'shop' },
     ]);
 
@@ -414,38 +458,22 @@ describe('ImplantSystem — Stats, zdrowie, unikalność, ulepszenia', () => {
       bus,
     });
 
-    // subdermalWeave (+20 HP, +6% dmg) -> subdermalWeaveRare (+35 HP, +10% dmg, 0.92 dmgTaken)
     system.add('subdermalWeave');
     expect(combatStats.get('maxHealth')).toBe(120);
-    expect(health.current).toBe(100); // 80 + 20
-
-    expect(system.canUpgrade('subdermalWeave')).toBe(true);
+    expect(health.current).toBe(100);
     expect(system.upgrade('subdermalWeave')).toBe(true);
-
-    expect(system.ids()).toEqual(['subdermalWeaveRare']);
-    expect(
-      combatStats
-        .modifiers()
-        .some((m) => m.source === 'implant:subdermalWeave'),
-    ).toBe(false);
-    expect(combatStats.get('maxHealth')).toBe(135);
-    // Różnica między +20 a +35 to +15 -> 100 + 15 = 115
-    expect(health.current).toBe(115);
+    expect(system.ids()).toEqual(['orbisArmor']);
+    expect(combatStats.get('maxHealth')).toBe(100);
+    expect(health.current).toBe(100);
     expect(acquired.at(-1)).toEqual({
-      id: 'subdermalWeaveRare',
+      id: 'orbisArmor',
       rarity: 'rare',
       source: 'upgrade',
     });
-
-    // Gdy docelowy implant z łańcucha jest już posiadany, ulepszenie jest zablokowane (unikalność)
-    system.add('subdermalWeaveEpic');
-    expect(system.canUpgrade('subdermalWeaveRare')).toBe(false);
-    expect(system.upgrade('subdermalWeaveRare')).toBe(false);
-
-    // Legendary nie ma upgradesTo
-    system.add('subdermalWeaveApex');
-    expect(system.canUpgrade('subdermalWeaveApex')).toBe(false);
-    expect(system.upgrade('subdermalWeaveApex')).toBe(false);
+    system.add('reactiveArmor');
+    expect(system.canUpgrade('orbisArmor')).toBe(false);
+    expect(system.upgrade('orbisArmor')).toBe(false);
+    expect(system.upgrade('reactiveArmor')).toBe(false);
   });
 
   it('set(ids) podmienia zestaw implantów, zwraca ich tagi i odrzuca nieznane id bez psucia stanu', () => {
@@ -459,12 +487,12 @@ describe('ImplantSystem — Stats, zdrowie, unikalność, ulepszenia', () => {
     ]);
     expect(system.ids()).toEqual(['cortexCapacitor', 'cryoVents']);
     expect(tags).toEqual(['#power', '#gun']);
-    expect(stats.get('maxEnergy')).toBe(120);
+    expect(system.triggers()).toHaveLength(2);
 
     expect(() => system.set(['missingImplant'])).toThrow(/Nieznany implant/);
     // Poprzedni stan pozostaje nienaruszony po błędzie walidacji
     expect(system.ids()).toEqual(['cortexCapacitor', 'cryoVents']);
-    expect(stats.get('maxEnergy')).toBe(120);
+    expect(system.triggers()).toHaveLength(2);
   });
 });
 
@@ -540,6 +568,13 @@ describe('RoomScene — integracja ImplantSystem i komendy implant <id>', () => 
       expect(commands.execute('implant nieznany')).toContain(
         'Podaj znany implant',
       );
+      for (const id of implantDefinitions.keys()) {
+        if (id === 'servoTendons' || id === 'subdermalWeave') continue;
+        expect(commands.execute(`implant ${id}`), id).toContain(
+          'Dodano implant',
+        );
+      }
+      expect(scene.query('implants')).toHaveLength(implantDefinitions.size);
     } finally {
       scene.dispose();
     }

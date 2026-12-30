@@ -46,6 +46,7 @@ export interface BladePerks {
 }
 
 export interface BladeDeps {
+  ambushRng?: import('../../core/rng').Rng;
   statuses?: StatusSystem;
   targets?(): readonly EntityId[];
   elementPosition?(id: EntityId): Vec3 | null;
@@ -90,6 +91,7 @@ export interface BladeDeps {
 
 /** Stan do animacji ostrza (render) i do testów. */
 export interface BladeView {
+  concealed?: boolean;
   element?: BladeDefinition['element'];
   elementArc?: BladeElement['arc'];
   ignition?: Vec3;
@@ -196,6 +198,41 @@ export class PlasmaBlade {
   private readonly offDash: () => void;
   private readonly offGuard: () => void;
   private state: BladeState = 'idle';
+  private unseenS = 0;
+  private ambush = 1;
+
+  get concealed(): boolean {
+    const config = this.def.concealment;
+    return !!config && this.unseenS >= config.delayS;
+  }
+
+  stepConcealment(
+    dt: number,
+    held: boolean,
+    seen: (rangeM: number, halfAngleDeg: number) => boolean,
+  ): void {
+    const c = this.def.concealment;
+    if (!c) return;
+    if (
+      !held ||
+      (this.state !== 'idle' && this.state !== 'blocking') ||
+      this.executionS !== null
+    ) {
+      this.unseenS = 0;
+      return;
+    }
+    const hidden = this.concealed;
+    if (
+      hidden
+        ? seen(c.revealM, c.revealHalfAngleDeg)
+        : seen(c.sightM, c.halfAngleDeg)
+    ) {
+      this.unseenS = 0;
+    } else if (!hidden) {
+      this.unseenS += dt;
+      if (c.delayS - this.unseenS < 1e-9) this.unseenS = c.delayS;
+    }
+  }
   private stage = 0;
   private phase: SwingPhase | null = null;
   private phaseS = 0;
@@ -299,6 +336,7 @@ export class PlasmaBlade {
     const recoveryS = Math.max(0, executeRecoveryS) * this.def.timeScale;
     return {
       animationTimeS: this.animationTimeS,
+      concealed: this.concealed,
       ...(this.element?.ignition ? { ignition: this.element.ignition } : {}),
       ...(this.element?.arc ? { elementArc: this.element.arc } : {}),
       ...(this.def.element ? { element: this.def.element } : {}),
@@ -596,6 +634,7 @@ export class PlasmaBlade {
         this.specialHits.clear();
         this.beginElement();
         this.dashUsed = true;
+        this.unseenS = 0;
         this.state = 'dashCut';
         this.bus.emit('melee_swing', { attacker: this.deps.owner, stage: 1 });
         this.applyDashCut();
@@ -688,12 +727,15 @@ export class PlasmaBlade {
     this.beginElement();
     this.flightDistance = 0;
     this.specialHits.clear();
+    this.unseenS = 0;
     this.state = 'throwing';
     this.bus.emit('blade_thrown', { owner: this.deps.owner });
   }
 
   /** Stan początkowy (nowy run): bez zamachu, bloku, buforów i blokady gardy. */
   reset(): void {
+    this.unseenS = 0;
+    this.ambush = 1;
     this.element = undefined;
     this.waveActive = false;
     this.waveCooldown = 0;
@@ -919,6 +961,7 @@ export class PlasmaBlade {
   private startLight(): void {
     this.interruptExecution();
     if (this.deps.tryExecute?.()) {
+      this.unseenS = 0;
       this.endSwing();
       this.clearAttack();
       this.executionS = 0;
@@ -956,6 +999,14 @@ export class PlasmaBlade {
   }
 
   private beginPhase(phase: SwingPhase): void {
+    if (phase === 'windup') {
+      const c = this.def.concealment;
+      this.ambush =
+        c && this.concealed && this.deps.ambushRng
+          ? this.deps.ambushRng.float(c.minMultiplier, c.maxMultiplier)
+          : 1;
+      this.unseenS = 0;
+    }
     this.phase = phase;
     this.phaseS = 0;
     this.phaseAttackSpeed = Math.max(
@@ -1123,13 +1174,14 @@ export class PlasmaBlade {
       );
       const dealt = hitbox.strike(box.entity, this.deps.damage, {
         ...hit?.extra,
-        multiplier: box.multiplier,
+        multiplier: box.multiplier * this.ambush,
         ...(box.headshot ? { headshot: true } : {}),
         point: spin ? (this.deps.hurtboxPosition?.(box) ?? point) : point,
         dir: hitDir,
         knockback: strike.knockback,
       });
       if (dealt > 0) {
+        this.ambush = 1;
         hit?.resolve(dealt);
         dealtAny = true;
         if (this.deps.damage.health(box.entity)?.dead) killed = true;
@@ -1211,6 +1263,12 @@ export class PlasmaBlade {
   }
 
   private onDamage(event: GameEvents['damage_dealt']): void {
+    if (
+      event.source === this.deps.owner &&
+      event.amount > 0 &&
+      (event.powerId || event.tags.includes('#power'))
+    )
+      this.unseenS = 0;
     if (event.target !== this.deps.owner || this.state !== 'blocking') return;
     // Blok nie działał (ciężki cios, status, zagrożenie) — bez kosztu energii i bez melee_blocked.
     const blocked = event.blocked ?? 0;

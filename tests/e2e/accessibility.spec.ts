@@ -51,7 +51,10 @@ test('Klawiatura od menu do misji i ustawień pauzy', async ({ page }) => {
   );
   await expect(page.locator('.hub-screen')).toBeVisible();
 
-  await activate(page, page.locator('[data-mission="m01-maszty"]'));
+  await activate(
+    page,
+    page.getByRole('button', { name: 'Rozpocznij od odprawy', exact: true }),
+  );
   await activate(
     page,
     page.getByRole('button', { name: 'Rozpocznij misję', exact: true }),
@@ -103,6 +106,11 @@ test('Na czas i powrót z podsumowania przez Escape', async ({ page }) => {
     .poll(() => query(page, 'meta'), { timeout: LOAD_TIMEOUT })
     .toBeTruthy();
   await command(page, 'hub open missions');
+  await expect(
+    page.locator('[data-mission="m02-punkt-kontrolny"]'),
+  ).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('[data-mission="m01-maszty"]')).toBeFocused();
   await activate(page, page.getByRole('button', { name: 'Na czas · Maszty' }));
   await expect(page.locator('[data-speedrun-clock]')).toBeVisible({
     timeout: LOAD_TIMEOUT,

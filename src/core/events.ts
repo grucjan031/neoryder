@@ -210,6 +210,15 @@ export interface GameEvents {
   slowmo: { timeScale: number; durationS: number };
   // F1 — bronie i pociski (#06)
   weapon_spread: { owner: EntityId; halfAngleDeg: number };
+  weapon_link: { owner: EntityId; weapon: string };
+  weapon_cycle: { weapon: string; owner: EntityId; progress: number };
+  weapon_echo: { weapon: string; owner: EntityId };
+  weapon_draw: {
+    weapon: string;
+    owner: EntityId;
+    progress: number;
+    perfect: boolean;
+  };
   weapon_fired: { weapon: string; owner: EntityId };
   heat_changed: {
     id: EntityId;
@@ -398,7 +407,6 @@ export interface GameEvents {
     layer: number;
   };
   room_cleared: { nodeId: string; type: NodeType; timeS: number };
-  puzzle_skipped: { nodeId: string };
   reward_offered: { nodeId: string; options: readonly string[] };
   implant_acquired: {
     id: string;
@@ -450,6 +458,7 @@ export interface GameEvents {
   /** Odebrana karta nagrody po runie (wybór 1 z 3). */
   reward_card_claimed: { runId: string; card: RewardCard };
   /** Komplet 16 fragmentów legendy: odblokowano legendarną broń (`unlock`). */
+  legend_exchanged: { from: string; to: string; cost: number };
   legend_completed: { legendId: string; unlock: string };
   loadout_changed: { loadout: LoadoutChoiceInput };
   threat_selected: { level: number };

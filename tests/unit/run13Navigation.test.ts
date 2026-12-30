@@ -21,7 +21,7 @@ it('z holu można dotrzeć do wyjścia i wszystkich posiłków, odległych o min
 it('portal holu oraz naprzemienne osłony mają drożne obejścia', () => {
   for (const [x, z] of [
     [0, 12],
-    [1.5, 2],
+    [1.5, 4],
     [-1.5, -10],
     [1.5, -24],
   ]) {

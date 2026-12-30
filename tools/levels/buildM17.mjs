@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 import { envelope, planOf } from './_envelope.mjs';
 import { roomKit } from './_rooms.mjs';
 
@@ -1146,7 +1147,7 @@ function missionData() {
       {
         layer: 4,
         type: 'combat',
-        roomId: 'combatCorridor',
+        roomId: 'combatYard',
         objectives: level.objectiveOrder,
         final: true,
       },
@@ -1222,6 +1223,121 @@ level.blocks.push(
 );
 for (const s of level.sections)
   if (rails.includes(s.id)) s.radio = 'firstStation';
+{
+  const F = finisher(level);
+  F.avoid(51.4, 8.8);
+  F.avoid(-1.2, 59.45, 1.6, -3);
+  const HUB = [
+    'met_switchgear',
+    'city_generator',
+    'trm_pallet_wrapped',
+    'city_dumpster',
+    'met_bench_station',
+  ];
+  const POWER = [
+    'fus_capacitor_bank',
+    'met_switchgear',
+    'trm_control_cabinet',
+    'met_power_turbine',
+    'fus_wall_pipe_manifold',
+  ];
+  F.hug(-9, 9, HUB, { lane: 4, space: 1.6 });
+  F.hug(41, 65, POWER, { space: 1.4 });
+  F.hug(
+    -11,
+    11,
+    [
+      'city_roof_hvac_unit',
+      'city_vending',
+      'met_market_crates',
+      'city_ac_unit',
+    ],
+    { y: 3, mid: -49, reach: 11, space: 1.6 },
+  );
+  F.hug(-12, 12, POWER, { y: -3, mid: 50, reach: 11, space: 1.2 });
+  F.scatter(
+    -11,
+    11,
+    -57,
+    -41,
+    [
+      [
+        ['met_booth_table', 0, 0, 0.2],
+        ['met_crate_seat', 1.6, 0.6, 0.9],
+      ],
+      [['roof_skylight', 0, 0, 0]],
+      [['met_market_crates', 0, 0, 0.3]],
+    ],
+    { y: 3, step: 7 },
+  );
+  F.scatter(
+    -12,
+    12,
+    41,
+    59,
+    [
+      [['fus_cryopump_unit', 0, 0, 0]],
+      [
+        ['trm_tool_cart', 0, 0, 0.6],
+        ['trm_crate_secure', 1.7, 0.4, 0],
+      ],
+    ],
+    { y: -3, step: 7 },
+  );
+  F.brighten(-10, 10, [-7, 7], { step: 9, near: 7 });
+  F.brighten(41, 65, [-7, 7], { step: 9, near: 7, indoor: '#ffe6c4' });
+  F.brighten(-11, 11, [-54, -45], { y: 3, step: 10, near: 7 });
+  F.brighten(-12, 12, [45, 55], {
+    y: -3,
+    step: 10,
+    near: 7,
+    indoor: '#ffe6c4',
+  });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    4,
+    64,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.hug(
+    -9,
+    64,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { axis: 'z', hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  // Przegrody i przyczółki w poprzek trasy były gołymi płytami.
+  F.faces(
+    -36,
+    66,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    [
+      'mtr_ad_helixa',
+      'blm_iskra_lives',
+      'mtr_ad_puls',
+      'mtr_ad_ramen',
+      'blm_no_gods',
+      'mtr_ad_nereida',
+    ],
+  );
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 files.set('levels/' + id, level);
 for (const [path, data] of files)
   writeFileSync(

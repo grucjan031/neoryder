@@ -1,5 +1,7 @@
 # ADR 0008 — Misje fabularne i postęp kampanii
 
+> **28.12.2026:** pokoje wymienione w przykładach (`alley*`) już nie istnieją; misje grają się na własnych poziomach.
+
 - **Status:** przyjęty 17 XI 2026 (decyzja właściciela D1: misje wchodzą do kodu od razu).
 - **Zakres pierwszej implementacji:** szkielet systemu + misja 01 „Maszty”. Kolejne: 03 „List przewozowy” (obrona), 06 „Odlewnia” (boss + dane + ewakuacja). Misje 02 i 04 warunkowo (plan, D2).
 - **Źródła treści:** `docs/fabula/misje.md`, `docs/fabula/misje/misja-NN-*.md`. Teksty z tych plików kopiujemy do danych gry; pliki w `docs/fabula` zostają nietknięte.
@@ -43,7 +45,15 @@ interface MissionDefinition {
 }
 interface DialogueLine {
   speaker:
-    'szron' | 'mira' | 'bajt' | 'tomasz' | 'ida' | 'wolan' | 'nadia' | 'tymon' | 'brandt';
+    | 'szron'
+    | 'mira'
+    | 'bajt'
+    | 'tomasz'
+    | 'ida'
+    | 'wolan'
+    | 'nadia'
+    | 'tymon'
+    | 'brandt';
   text: string;
 }
 type MissionObjective =
@@ -84,7 +94,9 @@ type MissionObjective =
   | { id: string; kind: 'killBoss'; label: string }; // M06
 type RadioTrigger =
   | 'runStart'
-  | 'boss:phase:2' | 'boss:phase:3' | 'boss:defeated'
+  | 'boss:phase:2'
+  | 'boss:phase:3'
+  | 'boss:defeated'
   | `enterNode:${number}`
   | `objective:${string}:started`
   | `objective:${string}:done`

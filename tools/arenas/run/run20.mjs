@@ -70,7 +70,8 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  const loose = ['blk_bunk', 'ab_candle_shrine', 'wh_workbench_weapons', 'pst_stove', 'pr_tipped_stool'];
+  fitBodies(k.arena, undefined, (model) => loose.includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

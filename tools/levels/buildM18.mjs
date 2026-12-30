@@ -9,6 +9,7 @@ import {
   groundDecals,
   LEVEL_ONLY,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const id = 'm18-strojenie';
 const v = (x, y, z) => ({ x, y, z });
@@ -27,7 +28,7 @@ const level = {
   name: 'Strojenie',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'bulwarNightMarket',
+  weather: 'bulwarBackstreets',
   weatherFloorY: -6,
   staticBatching: true,
   sightScreenBlocks: [],
@@ -1327,7 +1328,7 @@ files.set('missions/' + id, {
     {
       layer: 7,
       type: 'combat',
-      roomId: 'alleyMarket',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },
@@ -1381,6 +1382,82 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 130 } },
 });
+{
+  const F = finisher(level);
+  const STALLS = [
+    'city_vending',
+    'city_crates',
+    'met_market_crates',
+    'met_bench_station',
+    'city_trash_bags',
+    'city_dumpster',
+  ];
+  const RELAY = [
+    'met_switchgear',
+    'city_generator',
+    'trm_control_cabinet',
+    'trm_pallet_wrapped',
+  ];
+  F.hug(21, 43, STALLS, { lane: 2.6, space: 1.8 });
+  F.hug(45, 73, STALLS, { space: 1.8 });
+  F.hug(95, 121, RELAY, { space: 1.8 });
+  F.hug(147, 171, RELAY, { space: 1.8 });
+  const MARKET = [
+    [
+      ['met_booth_table', 0, 0, 0.2],
+      ['met_crate_seat', 1.6, 0.6, 0.9],
+    ],
+    [
+      ['met_market_crates', 0, 0, 0.3],
+      ['city_crates', 1.9, 0.2, -0.2],
+    ],
+    [['city_barrier', 0, 0, 0.1]],
+  ];
+  F.scatter(45, 73, -9, 9, MARKET, { step: 8, lane: 1.8 });
+  F.scatter(95, 121, -9, 9, MARKET, { step: 8, lane: 1.8 });
+  F.scatter(147, 171, -10, 10, MARKET, { step: 8, lane: 1.8 });
+  F.brighten(21, 171, [-6, 6], { step: 12, near: 8 });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    188,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.faces(
+    20,
+    172,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_helixa', 'mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_nereida'],
+  );
+  // Pomost był ciemny i goły.
+  for (const [x, s] of [
+    [126, 1],
+    [131, -1],
+    [137, 1],
+    [142, -1],
+  ])
+    F.post(x, s * 2.55, {
+      y: 3,
+      yaw: s > 0 ? 0 : Math.PI,
+      margin: 0.02,
+      intensity: 40,
+      range: 14,
+    });
+  F.gain(0, 190, 1.35);
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 files.set('levels/' + id, level);
 groundDecals(level);
 for (const [file, data] of files) {

@@ -38,7 +38,7 @@ Wejście w chód z aktywnego klipu spoczynkowego nie wygasza go (bez T-pozy).
 Boss hamuje do zasięgu ataku, nie do pozycji gracza. Limity przechyłu i skrętu tułowia są
 w `tuning.enemies.turnLeanRad` i `torsoAimLimitRad`, dostępne w panelu debug.
 
-Sprawdzenie w 30 sekund: `?scene=conquest&arena=arenaPowerPlant&seed=bench-ai&debug=1`.
+Sprawdzenie w 30 sekund: `?scene=room-test&room=run6&seed=bench-ai&debug=1`.
 Włącz `god` i użyj `tp 25 -25 180`. Obserwuj grupę między turbinami
 i pomostami, zwłaszcza mijanie się, obrót na narożniku i hamowanie przy celu.
 
@@ -1145,6 +1145,13 @@ po `enemyFlinchDurationS`. Po serii trafień (`enemyMotions.slump`) sylwetka gar
 odrzucie i prostuje się powoli; atak lub celowanie prostuje ją szybciej. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
 działa osobno przez `damage_dealt.knockback`.
 
+U lekkiej piechoty pierwszy odruch głowy i podążający ruch tułowia
+mają wspólną siłę zależną od obrażeń. Względem `enemyFlinchReferenceDamage`
+(25) skala rośnie od `flinchFloor` (42%) do 100%. Pełne wychylenie głowy
+wynosi 36° po 42 ms. Redukcja ruchu nadal osłabia pozę. Kolejne trafienia
+w serii korzystają ze sprężyn głowy, tułowia, barków i bioder zależnie
+od strefy. Reakcja widoku nie przesuwa pól trafienia.
+
 W `?scene=ai-test&debug=1` użyj `hit 10` dla flincha, `slam` dla podrzutu
 i uderzenia w filar, a `kill all` dla kierunkowego upadku i rozpadu.
 
@@ -1364,6 +1371,10 @@ Główny motyw: **każde trafienie podpala** (status `burning`).
 
 Ogień na podłodze (`pool`) liczy boss (`stepPools`): podpala co `bossPoolTickS`, gdy stopy gracza są niżej niż
 `bossPoolClearM` nad kałużą, więc skok go omija. Liczby w `tuning.enemies.bossPool*` i `bossJetHeightM`.
+
+## Klingi Kręgu Echa
+
+Kane, Twin i jego echo mają wspólny profil plazmy w `src/render/echoBlade.ts`. Czerwone ostrze tworzą dwa łuki połączone pod ostrym szpicem i pierścień nad rękojeścią. Kane zachowuje jedną klingę długości 1,15 m, Twin dwie po 0,75 m. Świetlny rdzeń, czerwona poświata i zewnętrzna otoczka podążają za gniazdami dłoni. Rzut Twin zachowuje czytelny obrys obracającego się krzyża. Weryfikacja w `?scene=room-test&room=boss5&debug=1` i `?scene=room-test&room=boss6&debug=1` z komendami `god`, `viewmodel off` oraz `boss pattern combo`.
 
 ## Wzorzec — Kane, zbuntowany Rezonant (boss5)
 

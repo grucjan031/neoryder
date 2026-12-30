@@ -11,6 +11,10 @@
     "full": "Stash full. Salvage for {n} NOX."
   },
   "kicker": "Post-run reward",
+  "stages": ["Common loot", "Good loot", "Great loot", "Top loot"],
+  "round": "Pick {n} of {total}",
+  "roundFirst": "a hard run earns two cards, a fresh set comes next",
+  "roundLast": "second card for a hard run",
   "title": "Pick one card",
   "hint": "The reward waits until you claim it. Pick a card or use keys 1, 2, 3 and Enter.",
   "rarity": {

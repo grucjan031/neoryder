@@ -2,7 +2,7 @@
 // Plik z prefiksem `_` nie jest generatorem; punkt wejścia to `build.mjs`.
 // Układ: X na wschód, +Z na południe, poziom główny y = 0. Wszystko deterministyczne (bez Math.random).
 import { readFileSync } from 'node:fs';
-import { footprint } from './_footprint.mjs';
+import { footprint, layers } from './_footprint.mjs';
 
 export const PI = Math.PI;
 export const Q = Math.PI / 2;
@@ -94,6 +94,18 @@ export function hangLamp(L, x, y, z, tone, top = y + 1.4, w = 0.9) {
       box(L, wx - 0.01, wx + 0.01, from, top, z - 0.01, z + 0.01, 'rubber');
     }
   }
+}
+
+/** Lampion na przewodzie: `y` = spód klosza, `top` = strop albo belka, na której wisi. */
+export function hangLantern(L, tone, x, y, z, top) {
+  decor(L, `kz_lantern_${tone}`, x, y, z);
+  cord(L, x, y + 0.93, z, top);
+}
+
+/** Cienki przewód albo linka w pionie od `y` do `top`. */
+export function cord(L, x, y, z, top) {
+  if (top - y > 0.04)
+    box(L, x - 0.012, x + 0.012, y, top, z - 0.012, z + 0.012, 'rubber');
 }
 
 /** Blok z zakresów osi (x0..x1, y0..y1, z0..z1). */
@@ -511,12 +523,26 @@ export function table(L, cx, cz) {
 
 /**
  * Mebel-model z niewidocznym koliderem pod obrysem (yaw = wielokrotność 90°). `h` = wysokość kolidera
- * (np. sam blat lub siedzisko 0,48 m), `solid: false` = bez kolizji, `inset` = zwężenie kolidera.
+ * (np. sam blat lub siedzisko 0,48 m), `solid: false` = bez kolizji, `inset` = zwężenie kolidera,
+ * `fit` = kolizja piętrami po bryle modelu, przy dowolnym `yaw` (meble z oparciem, nadstawką albo daszkiem).
  */
 export function furn(L, model, x, y, z, yaw = 0, opts = {}) {
-  const { h, scale = 1, solid = true, inset = 0, block, ...extra } = opts;
+  const { h, scale = 1, solid = true, inset = 0, fit, block, ...extra } = opts;
   decor(L, model, x, y, z, yaw, scale === 1 ? extra : { scale, ...extra });
   if (!solid) return;
+  if (fit)
+    return layers(model, scale, yaw, dims(model).h * scale).map((p) =>
+      collider(
+        L,
+        x + p.x0,
+        x + p.x1,
+        y + p.y0,
+        y + p.y1,
+        z + p.z0,
+        z + p.z1,
+        block,
+      ),
+    );
   // Modele ścienne mają punkt zaczepienia z tyłu, dlatego kolider idzie za środkiem AABB.
   const { min, max } = bounds[model];
   const [c, n] = [Math.round(Math.cos(yaw)), Math.round(Math.sin(yaw))];

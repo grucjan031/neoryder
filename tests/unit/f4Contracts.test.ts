@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { availableLegends } from '../../src/progression/legendarySchema';
 import { EventBus } from '../../src/core/events';
 import { moduleDefinitions } from '../../src/progression/moduleSchema';
 import { droneModules } from '../../src/allies/drone/droneSchema';
@@ -110,7 +111,9 @@ describe('dane meta F4 przechodzą schematy', () => {
           (weapon) => weapon.source !== 'drop' && weapon.source !== 'legendary',
         )
         .map((weapon) => `weapon:${weapon.id}`),
-      ...[...bladeDefinitions.keys()].map((id) => `blade:${id}`),
+      ...[...bladeDefinitions.keys()]
+        .map((id) => `blade:${id}`)
+        .filter((id) => !availableLegends().some((l) => l.unlock === id)),
       'drone:base',
       ...[...droneModules.keys()].map((id) => 'droneModule:' + id),
       ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),

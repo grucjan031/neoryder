@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
 
 const query = (page: Page, key: string) =>
@@ -37,7 +37,7 @@ test('Nadajnik — odblokowanie, start, ręczna naprawa i trwałe rozliczenie', 
   const choice = page.locator('[data-mission="m11-nadajnik"]');
   await expect(choice).toBeEnabled();
   const before = (await query(page, 'meta')) as { data: number };
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

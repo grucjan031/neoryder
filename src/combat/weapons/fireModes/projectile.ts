@@ -49,6 +49,9 @@ export function fireProjectile(
   extraPierce?: { targets: number; falloff: number } | null,
 ): void {
   const damageScale = boost?.damage ?? 1;
+  const tags = boost?.critical
+    ? [...definition.tags, '#critical']
+    : definition.tags;
   const pierces =
     definition.fireMode === 'pierce' || definition.pierceCount > 1;
   const count = definition.fireMode === 'spread' ? definition.pellets : 1;
@@ -56,13 +59,16 @@ export function fireProjectile(
     projectiles.spawn({
       ...aim,
       weaponId: definition.id,
+      ...(definition.fireMode === 'projectile' && definition.tripwire
+        ? { tripwire: definition.tripwire }
+        : {}),
       dir: spreadDirection(aim.dir, halfAngleDeg, rng),
       ...(definition.fireMode !== 'lob'
         ? { damageFalloff: definition.damageFalloff, headshotMultiplier }
         : {}),
       speed: definition.projectileSpeed,
       damage: definition.damage * damageScale,
-      tags: definition.tags,
+      tags,
       lifetimeS: definition.projectileLifetimeS,
       ...(definition.onKillSplit ||
       (definition.fireMode === 'lob' && definition.cluster)
@@ -75,14 +81,18 @@ export function fireProjectile(
       ...(definition.fireMode === 'lob'
         ? {
             gravity: definition.gravity,
+            ...(definition.draw
+              ? { visualScale: definition.draw.visualScale }
+              : {}),
             sticky: definition.sticky,
             explode: {
+              ...(definition.draw ? { wallsShield: true } : {}),
               cluster: definition.cluster,
               radiusM: definition.radiusM,
               damage:
                 definition.explosionDamage * damageScale +
                 (boost?.blast?.damage ?? 0),
-              tags: definition.tags,
+              tags,
               ...(definition.statuses ? { statuses: definition.statuses } : {}),
             },
           }

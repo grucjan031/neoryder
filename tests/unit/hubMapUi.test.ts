@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import hideoutData from '../../src/data/hub/hideout.json';
 import { afterEach, expect, it } from 'vitest';
-import { HubMap, wrapCaption } from '../../src/ui/hubMap';
+import {
+  freeCorner,
+  HubMap,
+  placeLabels,
+  wrapCaption,
+} from '../../src/ui/hubMap';
 import { loadHubLayout } from '../../src/world/hubSchema';
 
 const layout = loadHubLayout(hideoutData);
@@ -92,4 +97,19 @@ it('podpis strefy łamie się na słowa, a długie słowo maleje', () => {
   const long = wrapCaption('Serwerownia', 12);
   expect(long.lines).toEqual(['Serwerownia']);
   expect(long.font).toBeLessThan(2);
+});
+
+it('podpis stacji omija nazwę strefy, a lista spraw staje w wolnym rogu', () => {
+  const mark = { x: 50, y: 50, w: 16 };
+  const [free] = placeLabels([mark], 100);
+  // Nazwa strefy dokładnie tam, gdzie podpis stanąłby bez niej.
+  const caption = { x: free!.x, y: free!.y, w: 16, h: 3 };
+  const [label] = placeLabels([mark], 100, [caption]);
+  expect(label).not.toEqual(free);
+  // Skrzydło u góry po lewej, wysoka hala po prawej: wolny jest dół po lewej.
+  const corner = freeCorner([
+    { x: 0, y: 0, w: 0.5, h: 0.3 },
+    { x: 0.5, y: 0, w: 0.5, h: 0.5 },
+  ]);
+  expect(corner).toEqual({ x: 0, y: 0.5 });
 });

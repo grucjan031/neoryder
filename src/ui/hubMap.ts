@@ -74,18 +74,53 @@ interface Label {
   w: number;
 }
 
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * Największy wolny prostokąt planu sięgający prawego dolnego rogu (ułamki planu): miejsce na listę spraw.
+ * Po rozbudowie kryjówki strefy się przesuwają, więc nie da się wpisać go na stałe.
+ */
+export function freeCorner(zones: readonly Box[]): { x: number; y: number } {
+  let best = { x: 0.5, y: 1 };
+  for (const x of [0, ...zones.map((zone) => zone.x + zone.w)]) {
+    const y = Math.max(
+      0,
+      ...zones
+        .filter((zone) => zone.x + zone.w > x + 1e-6)
+        .map((zone) => zone.y + zone.h),
+    );
+    if ((1 - x) * (1 - y) > (1 - best.x) * (1 - best.y)) best = { x, y };
+  }
+  return best;
+}
+
 /** Najwięcej prób układania podpisów; przy zwykłym układzie wystarcza kilkanaście. */
 const LABEL_TRIES = 20000;
 
 /**
  * Podpisy stacji przy znacznikach: pierwszy układ, w którym żaden nie zasłania
- * innego podpisu ani cudzego znacznika. Gdy takiego nie ma, każdy bierze pierwsze wolne miejsce.
+ * innego podpisu, cudzego znacznika ani nazwy strefy (`captions`). Gdy takiego nie ma, nazwy stref
+ * schodzą na drugi plan, a w ostateczności każdy bierze pierwsze wolne miejsce.
  */
 export function placeLabels(
   marks: readonly { x: number; y: number; w: number }[],
   width: number,
+  captions: readonly Box[] = [],
 ): Label[] {
   const gap = MARK_R + 0.8;
+  const covered = (a: Label): number =>
+    captions.reduce(
+      (sum, b) =>
+        sum +
+        Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+          Math.max(0, Math.min(a.y + LABEL_H, b.y + b.h) - Math.max(a.y, b.y)),
+      0,
+    );
   const spotsOf = ({ x, y, w }: (typeof marks)[number]): Label[] => [
     { x: x - w / 2, y: y + gap, w },
     { x: x - w / 2, y: y - gap - LABEL_H, w },
@@ -95,7 +130,22 @@ export function placeLabels(
     { x: x + MARK_R - w, y: y + gap, w },
     { x: x - MARK_R, y: y - gap - LABEL_H, w },
     { x: x + MARK_R - w, y: y - gap - LABEL_H, w },
+    ...(captions.length
+      ? [
+          { x: x - w / 2, y: y + gap + LABEL_H, w },
+          { x: x - w / 2, y: y - gap - 2 * LABEL_H, w },
+          { x: x + gap, y: y + MARK_R, w },
+          { x: x - gap - w, y: y + MARK_R, w },
+          { x: x + gap, y: y - MARK_R - LABEL_H, w },
+          { x: x - gap - w, y: y - MARK_R - LABEL_H, w },
+        ]
+      : []),
   ];
+  const spots = marks.map((mark) =>
+    spotsOf(mark)
+      .map((spot) => ({ spot, cost: covered(spot) }))
+      .sort((a, b) => a.cost - b.cost),
+  );
   const free = (a: Label, own: number, placed: readonly Label[]): boolean =>
     a.x >= 0 &&
     a.x + a.w <= width &&
@@ -114,25 +164,31 @@ export function placeLabels(
         m.y + MARK_R <= a.y ||
         m.y - MARK_R >= a.y + LABEL_H,
     );
-  let tries = LABEL_TRIES;
-  const fit = (placed: readonly Label[]): readonly Label[] | null => {
+  let tries = 0;
+  const fit = (
+    limit: number,
+    placed: readonly Label[] = [],
+  ): readonly Label[] | null => {
     const own = placed.length;
-    const mark = marks[own];
-    if (!mark) return placed;
-    for (const spot of spotsOf(mark)) {
+    if (own === marks.length) return placed;
+    for (const { spot, cost } of spots[own]!) {
+      if (cost > limit) break;
       if (tries-- <= 0) return null;
       if (!free(spot, own, placed)) continue;
-      const done = fit([...placed, spot]);
+      const done = fit(limit, [...placed, spot]);
       if (done) return done;
     }
     return null;
   };
-  const full = fit([]);
-  if (full) return [...full];
+  for (const limit of [0, 1, 4, Infinity]) {
+    tries = LABEL_TRIES;
+    const full = fit(limit);
+    if (full) return [...full];
+  }
   const placed: Label[] = [];
-  marks.forEach((mark, own) => {
-    const spots = spotsOf(mark);
-    placed.push(spots.find((spot) => free(spot, own, placed)) ?? spots[0]!);
+  spots.forEach((list, own) => {
+    const spot = list.find((at) => free(at.spot, own, placed)) ?? list[0]!;
+    placed.push(spot.spot);
   });
   return placed;
 }
@@ -302,6 +358,10 @@ export class HubMap implements HubMapView {
       class: 'hub-map__svg',
       'aria-hidden': 'true',
     });
+    const captions: Box[] = [];
+    const corner = freeCorner(model.zones);
+    this.favorList.style.left = `${num(corner.x * 100 + 2)}%`;
+    this.favorList.style.top = `${num(corner.y * 100 + 3)}%`;
     for (const zone of model.zones) {
       const g = svgEl('g', {
         class: 'hub-map__zone',
@@ -332,6 +392,13 @@ export class HubMap implements HubMapView {
           label.style.fontSize = `${num(font)}px`;
           label.textContent = line;
           g.append(label);
+          const w = line.length * font * ZONE_CHAR;
+          captions.push({
+            x: zone.caption!.anchor === 'end' ? x - w : x,
+            y: zone.caption!.y * VIEW + i * font * 1.15,
+            w,
+            h: font,
+          });
         });
       }
       svg.append(g);
@@ -356,6 +423,7 @@ export class HubMap implements HubMapView {
         w: label.length * STATION_FONT * 0.74 + 2,
       })),
       sx,
+      captions,
     );
     for (const [i, station] of model.stations.entries()) {
       const g = svgEl('g', {

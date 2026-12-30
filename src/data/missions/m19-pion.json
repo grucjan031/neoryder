@@ -13,7 +13,7 @@
     {
       "layer": 7,
       "type": "combat",
-      "roomId": "combatPlatforms",
+      "roomId": "combatYard",
       "objectives": [
         "kod-1",
         "jazda-1",

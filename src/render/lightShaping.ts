@@ -77,6 +77,18 @@ if ( surfaceLight.z > 0.0 ) {
 }
 `;
 
+const pointInfo =
+  /vec3 lVector = pointLight\.position - geometryPosition;(?=\s+light\.direction)/;
+const pointCut = /* glsl */ `
+    if ( pointLight.distance > 0.0 && dot( lVector, lVector ) >= pointLight.distance * pointLight.distance ) {
+      light.direction = vec3( 0.0, 1.0, 0.0 );
+      light.color = vec3( 0.0 );
+      light.visible = false;
+      return;
+    }`;
+const direct =
+  /RE_Direct\( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight \);/g;
+
 const chunks = ShaderChunk as Record<string, string>;
 
 /** Wpina wzór w chunki Three.js; musi zajść przed kompilacją pierwszego programu. */
@@ -84,8 +96,21 @@ export function installLightShaping(): void {
   if (chunks.lights_pars_begin!.includes('surfaceLight')) return;
   if (!chunks.lights_pars_begin!.includes(falloff))
     throw new Error('Three.js zmienił tłumienie świateł: popraw lightShaping.');
+  if (
+    !pointInfo.test(chunks.lights_pars_begin!) ||
+    !chunks.lights_fragment_begin!.match(direct)
+  )
+    throw new Error('Three.js zmienił pętlę świateł: popraw lightShaping.');
   chunks.lights_pars_begin =
-    declaration + chunks.lights_pars_begin!.replace(falloff, softened);
+    declaration +
+    chunks
+      .lights_pars_begin!.replace(falloff, softened)
+      .replace(pointInfo, (line) => line + pointCut);
+  // Lampa poza zasięgiem albo zgaszona dodaje dokładnie zero, a Three.js i tak liczy dla niej połysk.
+  chunks.lights_fragment_begin = chunks.lights_fragment_begin!.replace(
+    direct,
+    (call) => `if ( directLight.visible ) { ${call} }`,
+  );
   chunks.lights_fragment_end += shaping;
   const { lambert, phong, toon, standard, physical } = ShaderLib;
   for (const shader of [lambert, phong, toon, standard, physical])

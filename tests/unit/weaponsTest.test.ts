@@ -92,6 +92,28 @@ it('podłącza wybrane rdzenie do ciężkiego ciosu, parowania i mocy na strzeln
   expect(charges).toEqual([0, 1, 2, 3, 0]);
 });
 
+it('poligon łączy rozrzut optyki z innymi dodatkami w obu kolejnościach', async () => {
+  const { scene, commands } = await setup(true);
+  commands.execute('weapon ar19');
+  const aiming: InputSnapshot = { ...input, held: new Set(['aim']) };
+  const spread = () => {
+    // Zmiana wyposażenia wymaga zwolnienia PPM przed ponownym wejściem w ADS.
+    scene.step(SIM_DT, input);
+    for (let i = 0; i < 30; i++) scene.step(SIM_DT, aiming);
+    return Number(scene.query('spread'));
+  };
+  const base = spread();
+  expect(base).toBeGreaterThan(0);
+  commands.execute('ads optic collimator');
+  expect(spread()).toBeCloseTo(base * 0.6, 8);
+  commands.execute('mod compensator');
+  expect(spread()).toBeCloseTo(base * 0.6 * 0.8, 8);
+  commands.execute('ads optic none');
+  expect(spread()).toBeCloseTo(base * 0.8, 8);
+  commands.execute('ads optic holo');
+  expect(spread()).toBeCloseTo(base * 0.45 * 0.8, 8);
+});
+
 it('test ADS optyki używa czasu wejścia, FOV lunety i płynnego wyjścia', async () => {
   const { scene, camera, commands, settings } = await setup(true);
   expect(commands.execute('ads optic scope')).toBe('Optyka: scope');
@@ -113,6 +135,15 @@ it('test ADS optyki używa czasu wejścia, FOV lunety i płynnego wyjścia', asy
   scene.render(1);
   expect(camera.fov).toBeGreaterThan(scoped);
   expect(camera.fov).toBeLessThan(settings.camera.fov);
+});
+
+it('krótki klik w zamrożonym kroku działa po wznowieniu także przez scenę', async () => {
+  const { scene } = await setup();
+  scene.step(0, { ...input, pressed: new Set(['attack']) });
+  scene.step(0, input);
+  expect(scene.query('shots')).toBe(0);
+  scene.step(SIM_DT, input);
+  expect(scene.query('shots')).toBe(1);
 });
 
 it('registers, loads scene data, switches on weapon1..3 pressed and retains heat per weapon', async () => {
@@ -159,6 +190,10 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
     arcCaster: 0,
     clusterLauncher: 0,
     crossbow: 0,
+    kineticScatter: 0,
+    loom: 0,
+    parallax: 0,
+    pulseBow: 0,
     emp: 0,
     stunner: 0,
     empPistol: 0,

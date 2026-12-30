@@ -192,6 +192,31 @@
           }
         }
       ]
+    },
+    {
+      "id": "implantLab",
+      "name": "Laboratorium",
+      "summary": "Wymieniaj pojedyncze karty implantów w runie",
+      "perks": [
+        {
+          "id": "spareDie",
+          "name": "Zapasowa kostka I",
+          "description": "Na początku runu dostajesz dodatkową kostkę (+{dice}) do wymiany jednej karty implantu.",
+          "cost": 1,
+          "params": {
+            "dice": 1
+          }
+        },
+        {
+          "id": "spareDieMaster",
+          "name": "Zapasowa kostka II",
+          "description": "Na początku runu dostajesz dodatkową kostkę (+{dice}) do wymiany jednej karty implantu.",
+          "cost": 2,
+          "params": {
+            "dice": 1
+          }
+        }
+      ]
     }
   ]
 }

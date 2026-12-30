@@ -60,7 +60,7 @@ export function buildHome(L) {
   furn(L, 'kz_home_kitchen', x - 2, y, back + 0.3, 0, { h: 0.9 });
   furn(L, 'kz_home_stove', x - 2.5, y, front - 0.32, PI, { h: 1.1 });
   furn(L, 'kz_home_lost', x + 0.15, y, back + 0.24, 0);
-  furn(L, 'kz_home_bunk', x + 1.45, y, front - 0.42, PI, { h: 0.45 });
+  furn(L, 'kz_home_bunk', x + 1.45, y, front - 0.42, PI, { fit: true });
   furn(L, 'kz_home_diorama', x + 4.2, y, back + 0.42, 0, { h: 0.85 });
   decor(L, 'kz_rug', x + 3.9, y + 0.005, z + 0.55, 0, { scale: 0.42 });
   decor(L, 'kz_plant', x + 6, y, front - 0.3, 0.8, { scale: 0.8 });

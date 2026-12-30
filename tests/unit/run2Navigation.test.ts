@@ -10,6 +10,20 @@ const L1 = 5.2;
 const L2 = 10.4;
 const surfaceNav = new ArenaSurfaceNavigation(room);
 
+it('run2: po otwarciu kraty droga do zapasów S-05 prowadzi między bramkami', () => {
+  const aisle = { x: 16.5, y: 0, z: 9 };
+  const stash = { x: 20.5, y: 0, z: 9 };
+  for (const [from, to] of [[aisle, stash], [stash, aisle]] as const) {
+    const path = nav.path(from, to);
+    expect(path.at(-1)).toEqual(to);
+    expect(path.some((p) => Math.abs(p.x - 18.82) < 0.3)).toBe(true);
+    for (const p of path) {
+      expect(Math.abs(p.z - aisle.z)).toBeLessThan(0.5);
+      expect(p.y).toBe(0);
+    }
+  }
+});
+
 // Każdy odcinek przecina grzebień schodów oraz granicę sąsiedniego pasażu/mostka.
 // Samo dojście ze startu nie wykrywa objazdu przez inne schody.
 const escalatorEnds = [
@@ -214,17 +228,17 @@ it('run2: kapsuła gracza mieści się na starcie i przy każdym spawnie', () =>
 });
 
 it('run2: na każdej kondygnacji osłony stoją gęsto (parter ≤ 8 m, L1 i L2 ≤ 10 m bez osłony)', () => {
-  // Fontanna jest dekoracją z ukrytymi bryłami ciała: osłoną jest jej niecka.
-  const basin = (b: (typeof room.blocks)[number]) =>
+  // Niecka fontanny i lady kiosków mają bryły ciała oddzielone od modelu.
+  const fittedCover = (b: (typeof room.blocks)[number]) =>
     room.decor!.some(
       (d) =>
-        d.model === 'mall_fountain' &&
+        (d.model === 'mall_fountain' || d.model === 'mall_kiosk') &&
         d.position.x === b.position.x &&
         d.position.z === b.position.z,
     );
   const covers = room.blocks.filter(
     (b) =>
-      (b.visible !== false || basin(b)) &&
+      (b.visible !== false || fittedCover(b)) &&
       !b.walkable &&
       b.size.y >= 0.8 &&
       b.size.y <= 3.9 &&

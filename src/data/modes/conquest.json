@@ -11,13 +11,5 @@
     "holdThreePerS": 3
   },
   "rewardRooms": 6,
-  "arenas": [
-    "arenaContainerPort",
-    "arenaOverpass",
-    "arenaRooftops",
-    "arenaPowerPlant",
-    "arenaConstructionSite",
-    "arenaRailYard",
-    "arenaFloodedDocks"
-  ]
+  "roomId": "combatRing"
 }

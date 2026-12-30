@@ -1,5 +1,5 @@
 // Ślady kampanii (`after`/`until`): rekwizyty i napisy po kolejnych misjach.
-import { C, PI, Q, Y } from './_kit.mjs';
+import { C, PI, Q, Y, dims } from './_kit.mjs';
 import { NOOK } from './_forge.mjs';
 import { BAR_FIRE } from './_rooms.mjs';
 import { BEDS, BED_Z } from './_clinic.mjs';
@@ -120,7 +120,20 @@ function lantern(layout, put) {
 
 export function applyCampaign(layout) {
   layout.neonTexts.push(
-    board('HUTY PRZEKREŚLONE', 3.39, 4.7, C.white, span(M[6]), { cross: true }),
+    // Kreda na wierszu odlewni.
+    text(
+      'HUTY PRZEKREŚLONE',
+      -23.8,
+      3.22,
+      -12.58,
+      3.6,
+      0,
+      C.white,
+      span(M[6]),
+      {
+        cross: true,
+      },
+    ),
     board('OBŁAWY · MAGAZYN 9', 1.9, 2.4, C.amber, span(M[2], M[6])),
     board('ŚLUZA → TRZY SKRZYDŁA', 1.9, 2.45, C.green, span(M[12], M[13])),
     board('ANTRESOLA · CISZEJ', 1.9, 2.6, C.white, span(M[13], M[15])),
@@ -142,7 +155,7 @@ export function applyCampaign(layout) {
     desk('CHÓR: 3 DNI', C.amber, span(M[16], M[17])),
     desk('BULWAR — ZACIEMNIENIE', C.green, span(M[17])),
     text('K-112', -12.3, 1.5, 20.96, 0.7, PI, C.violet, span(M[4], M[8])),
-    text('UMOWA TYMONA', -46.6, 1.9, -8.96, 1.25, 0, C.white, span(M[7], M[9])),
+    text('UMOWA TYMONA', -46.6, 1.9, -8.75, 1.25, 0, C.white, span(M[7], M[9])),
     text(
       'MAGAZYN · KLUCZ U SZRONA',
       // Tymon siedzi za roletą zbrojowni; klucz ma tylko kapitan.
@@ -182,11 +195,27 @@ export function applyCampaign(layout) {
       { scale: 1.3 },
     );
   lantern(layout, put);
-  put('kz_loot_crates', -19.4, 0, -12.4, span(M[3]), { yaw: 0.3 });
-  put('kz_holo_table', 5, 0, 21.3, span(M[16]), { yaw: PI });
-  put('kz_capacitor_bank', 5.4, 0, 20.4, span(M[17]));
-  put('kz_lamplighter_lamp', 4.7, 0, 21.4, span(M[17], M[20]));
-  put('kz_mira_table', -48.1, 0, -4.8, span(M[18]), { yaw: Q });
+  // Meble po misjach mają kolizję, więc są blokami; `yaw` to wielokrotność 90°.
+  const solids = [];
+  const stand = (model, x, z, gate, yaw = 0) => {
+    const { w, h, d } = dims(model);
+    const turned = Math.abs(Math.sin(yaw)) > 0.7;
+    const r = (n) => Math.round(n * 1000) / 1000;
+    solids.push({
+      size: { x: r(turned ? d : w), y: r(h), z: r(turned ? w : d) },
+      position: { x, y: r(h / 2), z },
+      model,
+      material: 'metal',
+      ...(yaw && { yaw: Math.round(yaw * 1e4) / 1e4 }),
+      ...gate,
+    });
+  };
+  stand('kz_loot_crates', -19.4, -12.4, span(M[3]));
+  stand('kz_holo_table', 5, 21.3, span(M[16]), PI);
+  stand('kz_capacitor_bank', 5.4, 20.4, span(M[17]));
+  // Latarnik postawił lampę na stole.
+  put('kz_lamplighter_lamp', 4.7, 1.05, 21.4, span(M[17], M[20]));
+  stand('kz_mira_table', -48.1, -4.8, span(M[18]), Q);
   put('kz_capacitor_cell', -35, 0, 7.9, span(M[19]));
   put('kz_bar_stool', -9.4, 0, -18.8, span(M[8], M[19]));
   // Prycze lecznicy: po drugiej dyżuruje Ida, po Kamertonie robi się ciasno.
@@ -199,7 +228,7 @@ export function applyCampaign(layout) {
   layout.panels.push({
     kind: 'screen',
     texture: 'screen_comms',
-    position: { x: -45.2, y: 2, z: -8.96 },
+    position: { x: -45.2, y: 2, z: -8.75 },
     size: { w: 0.9, h: 0.54 },
     yaw: 0,
     after: M[1],
@@ -222,10 +251,11 @@ export function applyCampaign(layout) {
     },
     cot(12.4),
     cot(11.1),
+    ...solids,
   ];
   const npc = (id) => layout.npcs.find((n) => n.id === id);
   npc('szron').campaignPositions = [
-    { after: M[6], position: { x: -21.4, z: -11.6 }, rotationDeg: 240 },
+    { after: M[6], position: { x: -21.4, z: -11.6 }, rotationDeg: 20 },
   ];
   npc('tomasz').until = M[14];
   // Beczka Tomasza gaśnie po M15 (zostaje migająca lampa) i płonie znowu w epilogu.

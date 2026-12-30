@@ -2,7 +2,6 @@ import type { EventBus } from '../core/events';
 import { Rng } from '../core/rng';
 import { applyBoons } from '../world/runEventSchema';
 import { Stats } from '../core/stats';
-import { tuning } from '../core/tuning';
 import playerData from '../data/scenes/roomPlayer.json';
 import type { RunManager } from '../world/run';
 import type { SectorDefinition } from '../world/sectorSchema';
@@ -13,8 +12,7 @@ import {
 } from './implants';
 import { resolveGear } from './gear';
 import { resolveTalents } from './talents';
-import { offerReward } from './rewards';
-import { moduleDefinitions } from './moduleSchema';
+import { drawImplants, offerReward } from './rewards';
 import { stockShop, type ShopItem } from './shop';
 import { upgradeOptions } from './rest';
 
@@ -32,7 +30,6 @@ export class RunEconomy {
       string,
       ImplantDefinition
     > = implantDefinitions,
-    private readonly isModuleUnlocked: (id: string) => boolean = () => false,
   ) {}
 
   private build() {
@@ -76,17 +73,62 @@ export class RunEconomy {
     if (this.run.screen !== 'reward') return [];
     if (this.rewardNode !== this.run.state.currentNodeId) {
       this.rewardNode = this.run.state.currentNodeId;
-      this.rewards = offerReward(
-        this.run.state,
-        this.run.currentNode!.type,
-        new Rng(this.run.state.seed),
-        this.sector,
-        this.definitions,
-        this.bus,
-        this.run.rarityUp,
-      );
+      const saved = this.run.state.implantOffer;
+      if (
+        saved &&
+        saved.nodeId === this.rewardNode &&
+        saved.options.every((id) => this.definitions.has(id))
+      ) {
+        this.rewards = [...saved.options];
+        this.bus.emit('reward_offered', {
+          nodeId: saved.nodeId,
+          options: [...this.rewards],
+        });
+      } else
+        this.rewards = offerReward(
+          this.run.state,
+          this.run.currentNode!.type,
+          new Rng(this.run.state.seed),
+          this.sector,
+          this.definitions,
+          this.bus,
+          this.run.rarityUp,
+        );
     }
     return [...this.rewards];
+  }
+  private replacement() {
+    if (this.run.screen !== 'reward') return;
+    const state = this.run.state;
+    if (!state.implantDice) return;
+    const options = this.offerReward();
+    if (!options.length) return;
+    const seen =
+      state.implantOffer?.nodeId === state.currentNodeId
+        ? state.implantOffer.seen
+        : options;
+    const [next] = drawImplants(
+      [...state.implants, ...seen],
+      this.run.currentNode!.type,
+      new Rng(state.seed).fork(`reroll:${state.currentNodeId}:${seen.length}`),
+      this.sector,
+      this.definitions,
+    );
+    return next ? { next, seen } : undefined;
+  }
+  canReroll(): boolean {
+    return !!this.replacement();
+  }
+  reroll(id: string): boolean {
+    const swap = this.replacement();
+    const index = this.rewards.indexOf(id);
+    if (!swap || index < 0) return false;
+    const options = [...this.rewards];
+    options[index] = swap.next;
+    if (!this.run.spendImplantDie(options, [...swap.seen, swap.next]))
+      return false;
+    this.rewards = options;
+    return true;
   }
   stockShop(): readonly ShopItem[] {
     if (this.run.screen !== 'shop') return [];
@@ -137,30 +179,13 @@ export class RunEconomy {
       this.run.active && this.definitions.has(id) && this.acquire(id, 'reward')
     );
   }
-  offerModules(): string[] {
-    if (this.run.screen !== 'reward' || this.run.currentNode?.type !== 'elite')
-      return [];
-    const state = this.run.state;
-    const pool = [...moduleDefinitions.keys()]
-      .sort()
-      .filter(
-        (id) => !state.foundModules?.includes(id) && !this.isModuleUnlocked(id),
-      );
-    return new Rng(state.seed)
-      .fork(`module:${state.currentNodeId}`)
-      .shuffle(pool)
-      .slice(0, Math.max(0, tuning.run.eliteModuleOfferSize));
-  }
-  chooseReward(id?: string, moduleId?: string): boolean {
+  chooseReward(id?: string): boolean {
     if (this.run.screen !== 'reward') return false;
-    if (moduleId !== undefined && !this.offerModules().includes(moduleId))
-      return false;
     const options = this.offerReward();
     if (!options.length)
-      this.run.addCredits(this.sector.economy?.puzzleCredits ?? 0);
+      this.run.addCredits(this.sector.economy?.emptyRewardCredits ?? 0);
     else if (!id || !options.includes(id) || !this.acquire(id, 'reward'))
       return false;
-    if (moduleId !== undefined) this.run.addFoundModule(moduleId);
     return this.run.completeReward();
   }
   buy(id: string): boolean {

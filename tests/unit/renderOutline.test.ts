@@ -25,6 +25,15 @@ import {
 import { getMaterial, syncMaterials } from '../../src/render/materials';
 import { applyLookPreset, LOOK_PRESETS } from '../../src/render/lookPresets';
 
+// Bez wygładzania krawędzi: testy liczą stałe przebiegi stylu (FXAA ma własny test).
+vi.mock('../../src/core/save', async (original) => {
+  const save = await original<typeof import('../../src/core/save')>();
+  return {
+    ...save,
+    loadSettings: () => ({ ...save.defaultSettings(), smoothEdges: false }),
+  };
+});
+
 const defaults = { ...tuning.render };
 afterEach(() => {
   Object.assign(tuning.render, defaults);

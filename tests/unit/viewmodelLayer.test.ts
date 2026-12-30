@@ -1,10 +1,13 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
   AmbientLight,
+  CustomBlending,
+  NormalBlending,
   Color,
   DepthTexture,
   Group,
   Mesh,
+  MeshBasicMaterial,
   PerspectiveCamera,
   Scene,
   Vector3,
@@ -161,4 +164,32 @@ it('FOV viewmodelu z tuningu obowiązuje tylko w przebiegu rąk, a 0 oznacza FOV
   } finally {
     tuning.camera.viewmodelFov = original;
   }
+});
+
+it('Cisza zmienia krycie tylko podczas rysowania koloru rąk i przywraca materiał po błędzie', () => {
+  const { renderer, gpu } = fixture();
+  const scene = new Scene();
+  const camera = new PerspectiveCamera();
+  const hand = new Mesh(undefined, new MeshBasicMaterial());
+  const root = new Group().add(hand);
+  scene.add(new Group().add(root));
+  cleanup.push(registerViewmodel(root, () => 0.75));
+  const m = hand.material;
+  const before = [m.blendSrc, m.blendDst, m.blendAlpha];
+  renderer.render
+    .mockImplementationOnce(() => expect(m.blending).toBe(NormalBlending))
+    .mockImplementationOnce(() => {
+      expect(m.blending).toBe(CustomBlending);
+      expect(m.blendAlpha).toBe(0.75);
+      throw new Error('test');
+    });
+  expect(() =>
+    renderWithViewmodel(gpu, scene, camera, undefined, undefined, true),
+  ).toThrow('test');
+  expect(m.blending).toBe(NormalBlending);
+  expect([m.blendSrc, m.blendDst, m.blendAlpha]).toEqual(before);
+  renderer.render.mockImplementation(() =>
+    expect(m.blending).toBe(NormalBlending),
+  );
+  renderWithViewmodel(gpu, scene, camera);
 });

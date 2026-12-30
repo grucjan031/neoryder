@@ -193,7 +193,7 @@ function decals(k) {
   }
 
   for (const [x, y, z, size, yaw] of [
-    [-19.2, Y_L0, 15.2, 0.95, 0.3],
+    [-19.2, Y_L0, 16.5, 0.95, 0.3],
     [-16.8, Y_L0, 7.2, 0.95, -0.4],
     [15.5, Y_L1, -21.2, 1.05, 0.2],
     [14.2, Y_L1, -15.6, 0.95, -0.5],
@@ -330,6 +330,7 @@ function lights(k) {
   light(-26, 9.25, -2.5, Y_L1, C.blue, 15, 14);
   light(14, 9.25, -2.5, Y_L1, C.warm, 16, 15);
   light(26, 9.25, -2.5, Y_L1, C.violet, 15, 14);
+  light(0, 8.9, -18.5, Y_L1, C.warm, 15, 13);
   light(-14.5, 8.9, -21, Y_L1, C.amber, 15, 13);
   light(-27, 9.3, -21, Y_L1, C.green, 14, 12);
   light(14.5, 8.9, -21, Y_L1, C.warm, 15, 13);
@@ -377,6 +378,8 @@ export function mechanisms(k) {
   const { x, z, dialScale, hangY } = PENDULUM;
   const top = 0.5 * dialScale;
   k.deco('run4_dial', x, Y_L0, z, 0, dialScale);
+  for (const side of [-1, 1])
+    box(k, x, top / 4 + 0.005, z + side * 2.45, 2.2, top / 2 - 0.01, 0.8, 'trim', { walkable: true });
   // Tarcza jest niskim podestem: wchodzą na nią i gracz, i wrogowie.
   // Bryły zaczynają się 1 cm nad posadzką, bo siatka walidatora 1 m uznaje niski stopień za ścianę.
   // Strzały zatrzymuje siatka tarczy.

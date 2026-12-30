@@ -22,7 +22,7 @@
     {
       "layer": 7,
       "type": "combat",
-      "roomId": "combatSubstation",
+      "roomId": "combatYard",
       "objectives": ["sluza", "transfer", "rdzen", "exit"],
       "final": true
     }

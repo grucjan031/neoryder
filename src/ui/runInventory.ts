@@ -66,7 +66,6 @@ const text = z
       common: z.string(),
       rare: z.string(),
       epic: z.string(),
-      legendary: z.string(),
     }),
   })
   .parse(textData);
@@ -204,17 +203,6 @@ export function buildRunInventoryView(
     gear: gearEntries(source.gear ?? []),
   };
 }
-
-export type RunInventoryState = Pick<
-  RunState,
-  | 'loadout'
-  | 'implants'
-  | 'credits'
-  | 'powerLevels'
-  | 'gear'
-  | 'boons'
-  | 'nextFight'
->;
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,

@@ -262,3 +262,16 @@ it('rozmowa czeka, aż uczestnicy się zejdą, a potem trzyma obu w miejscu', ()
   expect(chatter.holds('friend')).toBe(true);
   expect(chatter.holds('ktoś')).toBe(false);
 });
+
+it('rozmowa z innego piętra nie dociera przez strop', () => {
+  const { chatter, kid, friend, t } = setup();
+  kid.y = friend.y = -(t.chatterFloorM + 0.1);
+  chatter.step(0.1, player, false);
+  expect(chatter.line).toBeNull();
+  kid.y = friend.y = 0;
+  chatter.step(0.1, player, false);
+  expect(chatter.line?.conversation).toBe('hello');
+  // Zejście na inne piętro kończy słyszaną rozmowę.
+  chatter.step(0.1, { ...player, y: -(t.chatterFloorM + 0.1) }, false);
+  expect(chatter.line).toBeNull();
+});

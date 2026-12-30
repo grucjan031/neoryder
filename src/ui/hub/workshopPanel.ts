@@ -1,4 +1,5 @@
-import { format } from '../../core/i18n';
+import { MODULE_SLOTS } from '../../progression/moduleSchema';
+import { format, plural } from '../../core/i18n';
 import workshopCopy from '../../data/ui/workshop.pl.json';
 import { droneModules, droneBase } from '../../allies/drone/droneSchema';
 import { dronePreview } from '../../render/allyDroneView';
@@ -61,14 +62,7 @@ import type {
 } from './workshopState';
 
 type Category =
-  | ShopTab
-  | 'equipment'
-  | 'unlocks'
-  | 'extraction'
-  | 'builds'
-  | 'squad'
-  | 'drone'
-  | 'klaser';
+  ShopTab | 'equipment' | 'unlocks' | 'builds' | 'squad' | 'drone' | 'klaser';
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createPowerIcon } from '../powerIcon';
@@ -157,7 +151,6 @@ export const createWorkshopPanel: HubPanelFactory = (
   let buildSlot = 1;
   let disposed = false;
   let busy = false;
-  let extractionNeedsSave = false;
   let wantedPreview: string | undefined;
   let shownPreview = '';
   let fitting: { weapon: string; skin: string | null } | undefined;
@@ -165,9 +158,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     fitting?.weapon === weapon
       ? (fitting.skin ?? undefined)
       : ctx.manager.state.loadout.skins[weapon];
-  let tab: Category = ctx.manager.state.pendingExtractions.length
-    ? 'extraction'
-    : 'weapon';
+  let tab: Category = 'weapon';
   /** Wybrany przedmiot każdej zakładki (id odblokowania); brak = pozycja domyślna. */
   const selected: Partial<Record<ShopTab, string>> = {};
 
@@ -215,8 +206,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     try {
       change();
       await ctx.save();
-      status = okMessage ?? (extractionNeedsSave ? text.extraction.saved : '');
-      extractionNeedsSave = false;
+      status = okMessage ?? '';
       ok = true;
     } catch (error) {
       status = message(error);
@@ -231,6 +221,10 @@ export const createWorkshopPanel: HubPanelFactory = (
   /** Powód, dla którego przedmiotu nie da się kupić; `null` dla posiadanych i dostępnych. */
   const purchaseLabel = (row: UnlockRow): string | null => {
     switch (row.status) {
+      case 'legend': {
+        const n = row.fragmentsLeft!;
+        return format(plural(n, text.arsenal.fragments), { n });
+      }
       case 'drop':
         return text.arsenal.drop;
       case 'achievement':
@@ -285,44 +279,6 @@ export const createWorkshopPanel: HubPanelFactory = (
   const setChoice = (choice: LoadoutChoice): Promise<boolean> =>
     run(() => ctx.manager.setLoadout(choice));
 
-  const renderExtractions = (): HTMLElement => {
-    const offers = ctx.manager.state.pendingExtractions;
-    const section = el('section', 'workshop__section');
-    section.dataset.section = 'extraction';
-    section.append(el('h2', 'ui-heading', text.extraction.title));
-    for (const { runId, moduleIds } of offers) {
-      const seed = runId.slice(0, runId.lastIndexOf(':'));
-      section.append(
-        el('p', 'workshop__note', fill(text.extraction.choose, { seed })),
-      );
-      const list = el('div', 'workshop__stack');
-      for (const id of moduleIds) {
-        const button = uiButton({
-          label: fill(text.extraction.claim, { name: itemName('module', id) }),
-          variant: 'primary',
-          onClick: () =>
-            void run(() => {
-              ctx.manager.extractModule(runId, id);
-              extractionNeedsSave = true;
-            }),
-        });
-        button.disabled = busy;
-        button.dataset.key = `extract:${runId}:${id}`;
-        list.append(button);
-      }
-      section.append(list);
-    }
-    if (extractionNeedsSave && !busy) {
-      section.append(
-        uiButton({
-          label: text.extraction.retry,
-          onClick: () => void run(() => {}),
-        }),
-      );
-    }
-    return section;
-  };
-
   /** Stan zasobów: NOX i poziom (odczyt przy zakupach). */
   const renderStats = (): HTMLElement => {
     const { data } = ctx.manager.state;
@@ -352,9 +308,9 @@ export const createWorkshopPanel: HubPanelFactory = (
     if (reason !== null) {
       const state = el('span', 'workshop__state is-blocked', reason);
       if (row.status === 'level') state.classList.add('ui-lock');
-      if (row.status === 'achievement') {
+      if (row.status === 'achievement' || row.status === 'legend') {
         state.classList.add('is-locked');
-        state.dataset.lock = row.requires?.id ?? '';
+        state.dataset.lock = row.requires?.id ?? row.id;
         state.prepend(createLockIcon());
       }
       main.append(state);
@@ -364,7 +320,7 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   /** Wiersz listy odblokowań z własnym przyciskiem zakupu (moce, ostrza, sloty). */
   const renderRow = (row: UnlockRow, ownedLabel: string): HTMLLIElement => {
-    const item = el('li', 'workshop__row ui-list-item ui-list-item--no-icon');
+    const item = el('li', 'workshop__row ui-list-item');
     item.dataset.unlock = row.id;
     item.dataset.status = row.status;
     item.append(renderRowMain(row));
@@ -847,8 +803,8 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const blockedLabel = (card: ShopCard, block: ShopBlock): string => {
     switch (block) {
+      case 'legend':
       case 'drop':
-        return text.arsenal.drop;
       case 'achievement':
       case 'level':
       case 'data':
@@ -937,10 +893,8 @@ export const createWorkshopPanel: HubPanelFactory = (
     );
     node.append(head);
     const rifle = row.kind === 'weapon' ? rifleRatings(row.key) : undefined;
-    const dropOnly =
-      rifle?.definition.source === 'drop' && row.status !== 'owned';
     if (rifle) {
-      if (rifle.definition.role)
+      if (rifle.definition.role && rifle.definition.source !== 'legendary')
         node.append(el('p', 'workshop__card-text', rifle.definition.role));
       const peers = shopRows(ctx.manager, 'weapon')
         .map((entry) => rifleRatings(entry.key))
@@ -1031,8 +985,8 @@ export const createWorkshopPanel: HubPanelFactory = (
           : row.equipped
             ? text.shop.state.equipped
             : text.shop.state.owned;
-    if (dropOnly) {
-      state.textContent = text.arsenal.drop;
+    if (row.status === 'legend' || row.status === 'drop') {
+      state.textContent = purchaseLabel(row);
       foot.append(state);
       node.append(foot);
       return node;
@@ -1154,10 +1108,7 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   /** Przycisk przełączny (wybrane ostrze, broń, moc) w stylu wiersza listy. */
   const toggleButton = (name: string, order?: number | null): HTMLElement => {
-    const button = el(
-      'button',
-      'workshop__choice ui-list-item ui-list-item--no-icon ui-interactive',
-    );
+    const button = el('button', 'workshop__choice ui-list-item ui-interactive');
     button.type = 'button';
     button.append(el('span', 'ui-list-item__title', name));
     if (order !== null && order !== undefined)
@@ -1392,7 +1343,8 @@ export const createWorkshopPanel: HubPanelFactory = (
             : weapon.weaponName,
         ),
       );
-      weapon.slots.forEach((slot, index) => {
+      weapon.slots.forEach((slot) => {
+        const index = MODULE_SLOTS.indexOf(slot.slot);
         const label = el('div', 'workshop__module-slot');
         const slotTitle = el(
           'span',
@@ -1750,13 +1702,18 @@ export const createWorkshopPanel: HubPanelFactory = (
               n: have,
               total: legend.fragments,
             });
-      list.append(el('li', undefined, line));
+      const item = el('li', undefined, line);
+      if (legend.available)
+        item.append(el('p', 'workshop__legend-description', legend.blurb));
+      list.append(item);
     }
     const open = uiButton({
       label: hub.open,
       onClick: () =>
         openKlaser({
           state: () => ({ fragments: ctx.manager.state.legendFragments ?? {} }),
+          exchange: { manager: ctx.manager, save: (draft) => ctx.save(draft) },
+          onClose: () => refresh(),
         }),
     });
     open.dataset.testid = 'open-klaser';
@@ -1836,7 +1793,6 @@ export const createWorkshopPanel: HubPanelFactory = (
   }
 
   const tabDefs: { id: Category; label: string }[] = [
-    { id: 'extraction', label: text.shop.tabs.extraction },
     { id: 'weapon', label: text.shop.tabs.weapon },
     { id: 'module', label: text.shop.tabs.module },
     { id: 'equipment', label: text.shop.tabs.equipment },
@@ -1870,18 +1826,11 @@ export const createWorkshopPanel: HubPanelFactory = (
   const side = el('aside', 'workshop__side ui-scroll');
   root.append(nav, main, side);
 
-  const extractionPending = (): boolean =>
-    ctx.manager.state.pendingExtractions.length > 0 || extractionNeedsSave;
-
   function refresh(): void {
     if (disposed) return;
     const focusKey = (document.activeElement as HTMLElement | null)?.dataset
       ?.key;
     const hadFocus = root.contains(document.activeElement);
-    const pending = extractionPending();
-    const extractionTab = tabs.buttons.get('extraction');
-    if (extractionTab) extractionTab.hidden = !pending;
-    if (!pending && tab === 'extraction') tab = 'weapon';
     for (const [id, button] of tabs.buttons) {
       button.setAttribute('aria-selected', String(id === tab));
       button.tabIndex = id === tab ? 0 : -1;
@@ -1913,14 +1862,6 @@ export const createWorkshopPanel: HubPanelFactory = (
       renderEquipment(),
       renderUnlocks(),
     ];
-    if (pending) {
-      const extraction = renderExtractions();
-      extraction.classList.add('workshop__pane', 'ui-scroll');
-      extraction.hidden = tab !== 'extraction';
-      extraction.setAttribute('role', 'tabpanel');
-      extraction.id = 'workshop-pane-extraction';
-      panes.unshift(extraction);
-    }
     main.replaceChildren(...panes);
     root.dataset.tab = tab;
     side.hidden = tab === 'squad' || tab === 'drone' || tab === 'klaser';

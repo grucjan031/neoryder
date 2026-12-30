@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type { AllySnapshot } from '../../src/allies/ally';
 import type { SquadMemberState } from '../../src/allies/roster';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { continueRoom, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 /** Drużyna gracza poza misjami liniowymi: arena (sojusznicy walczą) i run (przez pokoje i odświeżenie). */
 const query = <T>(page: Page, name: string) =>
@@ -64,6 +64,13 @@ test('run z drużyną: dwa pokoje, stan w zapisie i po odświeżeniu', async ({
   // Szron pada, zanim pokój się skończy: do następnego pokoju przechodzi powalony.
   expect(await command(page, 'ally down szron')).toBe('Sojusznik powalony.');
   await command(page, 'run clear');
+  // Oddal się od powalonego Szrona, żeby E nie rozpoczęło pomocy.
+  await page.keyboard.down('KeyW');
+  await expect(page.locator('.continue-prompt')).toBeVisible({
+    timeout: SIM_TIMEOUT,
+  });
+  await page.keyboard.up('KeyW');
+  await continueRoom(page);
   await expect
     .poll(() => query(page, 'screen'), { timeout: SIM_TIMEOUT })
     .toBe('reward');
@@ -95,6 +102,13 @@ test('run z drużyną: dwa pokoje, stan w zapisie i po odświeżeniu', async ({
   expect(inSecond.map((a) => a.id).sort()).toEqual(['nadia', 'szron']);
   expect(inSecond.find((a) => a.id === 'szron')?.state).toBe('downed');
   await command(page, 'run clear');
+  // Oddal się od powalonego Szrona, żeby E nie rozpoczęło pomocy.
+  await page.keyboard.down('KeyW');
+  await expect(page.locator('.continue-prompt')).toBeVisible({
+    timeout: SIM_TIMEOUT,
+  });
+  await page.keyboard.up('KeyW');
+  await continueRoom(page);
   await expect
     .poll(() => query(page, 'screen'), { timeout: SIM_TIMEOUT })
     .toBe('reward');

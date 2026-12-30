@@ -796,10 +796,7 @@
   --kill-scale: 1.6;
   animation-duration: 0.45s;
 }
-.hud__hitmarker--kill .hud__hit-bar {
-  background: var(--hud-danger);
-  box-shadow: 0 0 8px #e0262b;
-}
+.hud__hitmarker--critical .hud__hit-bar,
 .hud__hitmarker--head .hud__hit-bar {
   background: #ffe3a2;
   box-shadow: 0 0 5px #f6a536;
@@ -822,6 +819,17 @@
   inset: -9px;
   border: 2px solid #b6ff5c;
   border-radius: 50%;
+}
+.hud__hitmarker--critical::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 2px solid #ffe3a2;
+  transform: rotate(45deg);
+}
+.hud__hitmarker--kill .hud__hit-bar {
+  background: var(--hud-danger);
+  box-shadow: 0 0 8px #e0262b;
 }
 @keyframes hud-hit-a {
   from {
@@ -968,10 +976,6 @@
   justify-items: center;
   gap: 0.3rem;
   min-width: 15rem;
-}
-.hud__wave-place {
-  color: var(--c-text-muted);
-  font-size: 0.85rem;
 }
 .hud__wave-label {
   font-size: 1.75rem;
@@ -1174,7 +1178,7 @@
   list-style: none;
 }
 .run-hud__implant {
-  --rarity: var(--c-rarity-common);
+  --rarity: #87e9aa;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -1190,13 +1194,10 @@
   cursor: help;
 }
 .run-hud__implant[data-rarity='rare'] {
-  --rarity: var(--c-rarity-rare);
+  --rarity: #c1a0ff;
 }
 .run-hud__implant[data-rarity='epic'] {
-  --rarity: var(--c-rarity-epic);
-}
-.run-hud__implant[data-rarity='legendary'] {
-  --rarity: var(--c-rarity-legendary);
+  --rarity: #ffc461;
 }
 .run-hud__implant--new {
   animation: run-hud-implant 0.5s ease-out;
@@ -1210,7 +1211,6 @@
 /* Pasek bossa (BossBar): nazwa i faza nad grubym paskiem; czerwień = zagrożenie (ADR 0006). */
 .run-hud__boss {
   --boss-hot: #ffd2c4;
-  --boss-glow: #ff4a1c;
   position: absolute;
   top: clamp(0.9rem, 2.2vh, 1.8rem);
   left: 50%;
@@ -1779,4 +1779,18 @@
   .run-hud__boss-line--show {
     animation: none;
   }
+}
+
+.hud__concealed {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--c-player, #76faff);
+  background: rgb(6 14 27 / 84%);
+  border-bottom: 1px solid currentColor;
+  padding: 0.25rem 0.75rem;
+  font: 700 0.85rem var(--font-display);
+  letter-spacing: 0.14em;
+  pointer-events: none;
 }

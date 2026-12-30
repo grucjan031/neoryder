@@ -60,7 +60,8 @@ it('osobne losowanie, litość, ograniczenia poziomów i ochrona legendy', () =>
     )
       count++;
   }
-  expect(levels.size).toBe(4);
+  // Najwyższy stopień kart odcina pospolity sprzęt.
+  expect([...levels].sort()).toEqual([2, 3, 4]);
   expect(count).toBeGreaterThan(590);
   expect(count).toBeLessThan(710);
 });

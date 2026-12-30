@@ -177,6 +177,7 @@ export class ExplosionRenderer {
           ring,
           fireShader,
           fire: false,
+          pulse: false,
           age: 0,
           radius: 0,
           order: -1,
@@ -213,6 +214,7 @@ export class ExplosionRenderer {
       slot.age = 0;
       slot.radius = radiusM;
       slot.order = this.sequence++;
+      slot.pulse = tags.includes('#pulse');
       slot.fire =
         !tags.includes('#power') &&
         !tags.includes('#elektrycznosc') &&
@@ -225,9 +227,11 @@ export class ExplosionRenderer {
       slot.mesh.material.color.copy(
         tags.includes('#power')
           ? this.powerColor
-          : tags.includes('#elektrycznosc')
-            ? ELECTRIC
-            : FIRE,
+          : slot.pulse
+            ? getMaterial('player').color
+            : tags.includes('#elektrycznosc')
+              ? ELECTRIC
+              : FIRE,
       );
       slot.mesh.visible = true;
       slot.core.position.copy(slot.mesh.position);
@@ -236,16 +240,20 @@ export class ExplosionRenderer {
         (options.floorY ?? 0) + tuning.vfx.explosionRingFloorOffsetM,
         point.z,
       );
-      slot.core.visible = slot.fire && this.settings.flashes;
-      slot.ring.visible = slot.fire;
+      slot.ring.material.color.copy(
+        slot.pulse ? getMaterial('player').color : FIRE,
+      );
+      slot.core.visible = (slot.fire || slot.pulse) && this.settings.flashes;
+      slot.ring.visible = slot.fire || slot.pulse;
       this.animate(slot);
-      if (!slot.fire) return;
+      if (!slot.fire && !slot.pulse) return;
       if (!getLiteFx())
         options.burstSparks?.(
           point,
           tuning.vfx.explosionSparkCount,
-          FIRE.getHex(),
+          slot.ring.material.color.getHex(),
         );
+      if (slot.pulse) return;
       const player = options.playerPosition?.();
       if (!player || !(radiusM > 0)) return;
       const distance = Math.hypot(
@@ -305,10 +313,12 @@ export class ExplosionRenderer {
       (1 - progress);
     slot.mesh.visible = progress < 1;
     slot.fireShader.fire.value = slot.fire ? 1 : 0;
-    if (!slot.fire) return;
-    slot.fireShader.burn.value = progress * 0.95;
-    slot.fireShader.time.value = slot.age + slot.order * 3.7;
-    slot.mesh.material.color.copy(FIRE).lerp(FIRE_END, progress);
+    if (!slot.fire && !slot.pulse) return;
+    if (slot.fire) {
+      slot.fireShader.burn.value = progress * 0.95;
+      slot.fireShader.time.value = slot.age + slot.order * 3.7;
+      slot.mesh.material.color.copy(FIRE).lerp(FIRE_END, progress);
+    }
     const flash = Math.min(1, slot.age / t.explosionFlashS);
     slot.core.visible = this.settings.flashes && flash < 1;
     slot.core.scale.setScalar(slot.radius * t.explosionFlashRadiusScale);

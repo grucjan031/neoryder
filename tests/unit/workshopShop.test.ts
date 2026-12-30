@@ -18,7 +18,6 @@ import {
   MODULE_SLOTS,
   moduleDefinitions,
   moduleFitsWeapon,
-  moduleLootSchema,
   moduleSchema,
 } from '../../src/progression/moduleSchema';
 import { moddedWeapon } from '../../src/progression/moddedWeapon';
@@ -278,6 +277,69 @@ describe('arkusze Łukomiotu i granatników', () => {
       'pierwszy cel',
     );
   });
+  it('pokazuje podstawową salwę Pędnika i sumę obu impulsów Paralaksy', () => {
+    expect(sheet('kineticScatter')).toMatchObject({
+      damage: 66,
+      dps: 92,
+      heatPerShot: 26,
+    });
+    expect(sheet('parallax')).toMatchObject({
+      damage: 83.2,
+      dps: 137,
+      heatPerShot: 19,
+    });
+    expect(unlockDefinitions.get('weapon:kineticScatter')).toMatchObject({
+      cost: { data: 245 },
+      minLevel: 4,
+    });
+    expect(unlockDefinitions.get('weapon:parallax')).toMatchObject({
+      cost: { data: 295 },
+      minLevel: 5,
+    });
+  });
+  it('łuk liczy czas naciągu, pomija ciepło i korzysta tylko z modułów łuku', () => {
+    expect(sheet('pulseBow')).toMatchObject({
+      damage: 60,
+      explosionDamage: 40,
+      drawS: 0.7,
+      perfectS: 0.22,
+      perfectBonus: 20,
+      dps: 91,
+      shots: null,
+      heatPerShot: null,
+      heatCapacity: null,
+    });
+    expect(unlockDefinitions.get('weapon:pulseBow')).toMatchObject({
+      cost: { data: 360 },
+      minLevel: 5,
+    });
+    const fits = [...moduleDefinitions.values()].filter((m) =>
+      moduleFitsWeapon(m, 'pulseBow'),
+    );
+    expect(fits.map((m) => m.id).sort()).toEqual([
+      'bowAnchor',
+      'bowIon',
+      'bowNova',
+      'bowReflex',
+    ]);
+    for (const mod of fits) expect(moduleFitsWeapon(mod, 'rifle')).toBe(false);
+    expect(
+      weaponSheet(moddedWeapon('pulseBow', ['bowAnchor', 'bowNova'])!),
+    ).toMatchObject({
+      perfectS: 0.13,
+      perfectBonus: 35,
+      damage: 45,
+      explosionDamage: 50,
+    });
+    const ion = moddedWeapon('pulseBow', ['bowReflex', 'bowIon'])!;
+    expect(weaponSheet(ion)).toMatchObject({
+      drawS: 0.56,
+      damage: 54,
+      dps: 98,
+    });
+    expect(ion).toMatchObject({ statuses: [{ id: 'overload', durationS: 3 }] });
+  });
+
   it('sumuje trafienie i wszystkie wybuchy kaset', () => {
     const lob = sheet('clusterLauncher');
     expect(lob).toMatchObject({
@@ -328,6 +390,28 @@ describe('zakupy w warsztacie', () => {
     expect(unlockDefinitions.get('weapon:beam')!.cost).toEqual({
       data: 280,
     });
+  });
+
+  it('kupiony łuk przyjmuje dwa moduły i pamięta je po wczytaniu', () => {
+    const manager = rich();
+    const before = manager.state.data;
+    for (const id of ['weapon:pulseBow', 'module:bowReflex', 'module:bowNova'])
+      manager.buyUnlock(id);
+    expect(manager.state.data).toBe(before - 360 - 165 - 205);
+    manager.setLoadout({
+      ...manager.state.loadout,
+      weapons: ['pulseBow'],
+      modules: { pulseBow: ['bowNova', 'bowReflex'] },
+    });
+    const restored = MetaManager.restore(structuredClone(manager.state));
+    expect(
+      shopPreview(restored, 'weapon:pulseBow')?.slots.map(
+        ({ slot, moduleId }) => [slot, moduleId],
+      ),
+    ).toEqual([
+      ['cell', 'bowNova'],
+      ['grip', 'bowReflex'],
+    ]);
   });
 
   it('dodatek kupuje się raz, a potem montuje w kilku broniach', () => {
@@ -399,29 +483,6 @@ describe('zakupy w warsztacie', () => {
       'pulseCell',
       'laser',
     ]);
-  });
-
-  it('wydobycie modułu z runu działa także dla nowych dodatków', () => {
-    expect(moduleLootSchema.safeParse(['holo', 'laser']).success).toBe(true);
-    expect(moduleLootSchema.safeParse(['holo', 'holo']).success).toBe(false);
-    const manager = new MetaManager({
-      ...createStarterMetaState(),
-      pendingExtractions: [{ runId: 'seed:1', moduleIds: ['holo', 'pierce'] }],
-    });
-    manager.extractModule('seed:1', 'holo');
-    expect(manager.isUnlocked('module:holo')).toBe(true);
-    expect(manager.isUnlocked('module:pierce')).toBe(false);
-    expect(manager.state.pendingExtractions).toEqual([]);
-    expect(manager.state.data).toBe(0);
-    // Kupiony dodatek znika z oczekujących ofert wydobycia.
-    const buyer = new MetaManager({
-      ...createStarterMetaState(),
-      pendingExtractions: [{ runId: 'seed:2', moduleIds: ['foregrip'] }],
-    });
-    buyer.debugAddData(500);
-    buyer.debugAddXp(1_000_000);
-    buyer.buyUnlock('module:foregrip');
-    expect(buyer.state.pendingExtractions).toEqual([]);
   });
 });
 
@@ -503,6 +564,7 @@ describe('stan sklepu', () => {
       'AUG-A9',
       'FAMAS-F3',
       'Halny',
+      'Pędnik',
       'M260',
       'PM-45 Szerszeń',
       'QBZ-195',
@@ -690,6 +752,46 @@ describe('panel sklepu', () => {
       panel.root.querySelector<T>(selector)!;
     return { panel, save, q };
   }
+
+  it.each([
+    ['halny', 0, '16 fragmentów'],
+    ['grawiton', 13, '3 fragmenty'],
+    ['halny', 15, '1 fragment'],
+  ] as const)(
+    'Klaser blokuje %s po zebraniu %i fragmentów',
+    (id, count, left) => {
+      const manager = rich();
+      manager.debugGiveLegendFragments(id, count);
+      const { q } = setup(manager);
+      const row = q('[data-unlock="weapon:' + id + '"]');
+      const message = 'Zbierz jeszcze ' + left + ' do Klasera';
+      expect(row.textContent).toContain(message);
+      expect(row.querySelector('.achv-lock')).not.toBeNull();
+      row.click();
+      expect(q('[data-card]').dataset.card).toBe('weapon:' + id);
+      expect(q('.workshop__card-state').textContent).toBe(message);
+      expect(q('[data-card] [data-action="card"]')).toBeNull();
+      expect(shopCard(manager, 'weapon:' + id)?.blocked).toBe('legend');
+      expect(q('[data-unlock="blade:cisza"]').dataset.status).toBe('legend');
+      q('[data-unlock="blade:cisza"]').click();
+      expect(q('[data-card]').textContent).toContain('Po 5 s');
+    },
+  );
+
+  it.each(['halny', 'grawiton'])(
+    'komplet odblokowuje jeden egzemplarz %s bez zakupu',
+    (id) => {
+      const manager = rich();
+      manager.debugGiveLegendFragments(id, 16);
+      const rows = shopRows(manager, 'weapon').filter((row) => row.key === id);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]?.status).toBe('owned');
+      expect(shopCard(manager, 'weapon:' + id)).toMatchObject({
+        action: 'equip',
+        blocked: null,
+      });
+    },
+  );
 
   it('zakładki Bronie i Dodatki przełączają listę, kartę i podgląd', () => {
     const { q } = setup(rich());

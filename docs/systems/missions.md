@@ -1,5 +1,9 @@
 # Misje fabularne
 
+## Wybór w kryjówce
+
+Karta na [tablicy misji](hub.md#tablica-misji) pokazuje ilustrację, tytuł, pierwsze zdanie `summary`, etykietę pierwszego obowiązkowego celu z `objectives`, wybrany poziom zagrożenia i nagrodę `rewards.firstClear.data`. Po ukończeniu podaje też procent zwykłej nagrody za powtórkę. Pełny opis jest w odprawie. Brak `level` oznacza „Wkrótce”, a niespełnione `requires` blokują odprawę i start, pozostawiając podgląd z nazwami wymaganych misji. Zlecenia pojawiają się po przyjęciu i korzystają z osobnej listy ukończeń.
+
 ## Bramka krzywej R28-M
 
 `npm run balance:missions` wylicza [werdykt dla 20 misji](../balance-misje.md#bramka-krzywej-r28)
@@ -185,8 +189,8 @@ Checkpointy: `start`, `po-maszcie-1`, `po-helixie`, `ewakuacja`. Wejście w stre
 zapisuje osobny rekord `mission` SaveStore (wersja zapisu 6): `attemptId`, `missionId`, `levelId`, `seed`, `checkpointId`, cele, ukończone spotkania, `elapsedS`, `completed`, wyposażenie, talenty, implanty (zawsze pusta lista) i `threatLevel`. Punkt zapisuje się, gdy gracz jest w jego strefie, a jego warunek `after` jest spełniony (kolejne punkty po bieżącym; sprawdzane co krok). Każdy ukończony cel jest dodatkowo
 zapisywany od razu, więc pozostaje także po śmierci przed następnym punktem.
 Śmierć po `tuning.level.respawnDelayS` (1,2 s) odradza w zapisanej pozycji i kierunku, z pełnymi zasobami, zeruje
-częściowe interakcje i odtwarza spotkania za checkpointem. Brak nakładki śmierci
-runu. Rzeczywista utrata fokusu nadal pauzuje symulację. `tuning.level` jest w GUI.
+częściowe interakcje i odtwarza spotkania za checkpointem. Podczas odradzania odtwarzany jest upadek kamery i zanik obrazu.
+Nie trzeba naciskać E. W próbie na czas po upadku pojawia się dotychczasowy wynik. Rzeczywista utrata fokusu nadal pauzuje symulację. `tuning.level` jest w GUI.
 
 Kryjówka czyta rekord i na tablicy oferuje „Kontynuuj misję”. Start zamraża
 wyposażenie warsztatu i talenty meta; obecny metazapis nie ma slotów implantów,
@@ -286,7 +290,7 @@ Opcjonalne `defend.waves: { atProgress: number; wave: string }[]` uruchamia posi
 
 M03: podłączenie 2 s, transfer 90 s, promień 6 m, fale przy 25/55/85%, radio w połowie i przy 90%. Brama po przeciwnej stronie od wejścia wymaga 2 s. Pierwsze ukończenie: 105 NOX. `campaign complete <id>` jest komendą debug: oznacza ukończenie bez nagród i debriefu, zapisuje kampanię. Od wersji liniowej M03 ma `level: m03-list-przewozowy` (mapa i przebieg: `docs/systems/levels.md`, sekcja „M03”); pola `typeWeights` i `roomPools` usunięto, `layers` i `fixedNodes` zostają, bo wymaga ich schemat misji (jak w M01). Fale transferu startują jako spotkania poziomu z `reinforcementFor: terminal:<indeks>`. Sprawdzenie: `?scene=mission&mission=m03-list-przewozowy&debug=1` po ukończeniu M01 i M02 (`campaign complete m01-maszty`, `campaign complete m02-punkt-kontrolny` w `?scene=run&debug=1`), `objective done terminal`, następnie `objective done exit`.
 
-M06 „Odlewnia” wymaga M05 i jest poziomem liniowym (`levels.md`, sekcja „M06 — Odlewnia”); wariant runowy został usunięty. Z pól runu zostały tylko te, których wymaga schemat: `layers: 7` i jeden węzeł finałowy (warstwa 7, `bossRoom`) z celami `brandt`, `server`, `exit`; `typeWeights`, `roomPools`, `enemies` i osłony węzłów zniknęły. Pozycje celów w danych misji są zastępowane przez `objectivePositions` poziomu. Pierwsze ukończenie: 180 NOX, splashAct 2. Kwestie zachowują tekst źródłowy, także odniesienia do pominiętych misji i opcjonalnych celów; odprawa ma trzy z nich, reszta pada w radiu. Radio `enterNode:3|6|7` wyzwalają odcinki poziomu (hala formowania, przedpokój, arena).
+M06 „Odlewnia” wymaga M05 i jest poziomem liniowym (`levels.md`, sekcja „M06 — Odlewnia”); wariant runowy został usunięty. Z pól runu zostały tylko te, których wymaga schemat: `layers: 7` i jeden węzeł finałowy (warstwa 7, `boss1`) z celami `brandt`, `server`, `exit`; `typeWeights`, `roomPools`, `enemies` i osłony węzłów zniknęły. Pozycje celów w danych misji są zastępowane przez `objectivePositions` poziomu. Pierwsze ukończenie: 180 NOX, splashAct 2. Kwestie zachowują tekst źródłowy, także odniesienia do pominiętych misji i opcjonalnych celów; odprawa ma trzy z nich, reszta pada w radiu. Radio `enterNode:3|6|7` wyzwalają odcinki poziomu (hala formowania, przedpokój, arena).
 
 Opcjonalne `interlude: { title, lines: DialogueLine[] }` wyświetla się przed odprawą M03 i M06: przerywnik zastępuje wydarzenia misji, których nie ma w grze; usuwamy go, gdy brakująca misja powstanie.
 
@@ -294,7 +298,7 @@ Opcjonalne `interlude: { title, lines: DialogueLine[] }` wyświetla się przed o
 
 Host przekazuje istniejące zdarzenia `boss_phase` do `boss:phase:2` i `boss:phase:3`, a śmierć swojego bossa do `boss:defeated`. Te wyzwalacze przerywają zaległe radio, żeby komunikaty faz i ostatnie słowa odpowiadały aktualnej walce. W misji host oznacza wtedy `killBoss` jako done i wywołuje wspólny rozpad pozostałych wrogów (DamageSystem, source null), bez naliczania zabójstw gracza i bez uruchamiania ciszy po zwycięstwie. `completeRoom` pozostaje zablokowane do wykonania wszystkich celów; dopiero winda kończy finał i uruchamia zwykłe rozliczenie oraz ciszę. Zwykły run i Przejęcie zachowują dotychczasową ścieżkę.
 
-Powyższy akapit opisuje pokój bossa w runie (`bossRoom`, `layout.bossEnemy`). W poziomie liniowym M06 boss jest wrogiem spotkania `bossFor`: fazy do radia przekazuje `MissionScene`, a `boss:defeated` i ukończenie `killBoss` następują z ukończeniem spotkania (szczegóły w `levels.md`).
+Powyższy akapit opisuje pokój bossa w runie (`layout.bossEnemy`). W poziomie liniowym M06 boss jest wrogiem spotkania `bossFor`: fazy do radia przekazuje `MissionScene`, a `boss:defeated` i ukończenie `killBoss` następują z ukończeniem spotkania (szczegóły w `levels.md`).
 
 Sprawdzenie M06: `?scene=mission&mission=m06-odlewnia&debug=1` po ukończeniu M05 (adres `?scene=run&mission=m06-odlewnia` przekierowuje do sceny `mission`); kroki w `levels.md`, sekcja „M06 — Odlewnia”. Cele opcjonalne i zegar dostrojenia pozostają poza zakresem; balans bossa jest niezmieniony.
 

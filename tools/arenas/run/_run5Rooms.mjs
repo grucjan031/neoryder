@@ -154,7 +154,7 @@ export function furnish(k, p) {
       z,
       turn * Q,
     );
-    roundCollider(k, x, 0, z, 2.4, 0.67);
+    roundCollider(k, x, 0, z, 2.4, 0.91);
   };
   // Cztery automaty: nadruki i obudowy mogą się scalić z materiałami statyki.
   const vending = (x, z) =>
@@ -253,9 +253,6 @@ export function furnish(k, p) {
     const robotX = x + (x < 0 ? -2.2 : 2.1);
     p.reserve(R(robotX - 0.8054, robotX + 0.8054, z - 1.2, z + 1.2));
     k.deco('bw_surgical_robot', robotX, 0, z, 3 * Q);
-    box(k, robotX + 0.32, 1.45, z, 0.96, 2.9, 0.96, 'metal', {
-      visible: false,
-    });
     for (const dz of [-1.9, 1.9]) prop('med_cart', x, z + dz);
     const tx = x - 1.25;
     detail(k, tx, 0.75, z, 0.6, 1.5, 0.6, 'plaster');
@@ -431,7 +428,7 @@ export function furnish(k, p) {
     // Płytka woda do brodzenia: niższa krawędź niż próg nawigacji, więc sadzawka nie jest azylem.
     roundCollider(k, 14 * s, 0, -23, 5.8, 0.18);
     // Strzały zatrzymuje siatka drzewa; walec jest tylko dla ciała.
-    roundCollider(k, 14 * s, 0.18, -23, 2.5, 7.64, { bullets: false });
+    roundCollider(k, 14 * s, 0.18, -23, 2.25, 7.64, { bullets: false });
     for (const [x, z] of [
       [6, -16],
       [21, -16],
@@ -459,7 +456,7 @@ export function furnish(k, p) {
       prop('waiting_seats', s * x, z, 2);
     box(k, s * 1.5, 2.05, -20, 0.4, 4.1, 0.4, 'metal');
     for (const x of [7, 16]) prop('waiting_seats', s * x, -9.1, 2, 4.4);
-    prop('waiting_seats', s * 6.5, -32.4, 2, 4.4);
+    prop('waiting_seats', s * 6.5, -31.6, 2, 4.4);
   }
   prop('reception_counter', -10, -11);
   vending(-13, -9.2);

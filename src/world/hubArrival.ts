@@ -63,6 +63,8 @@ export class HubArrival {
     private readonly texts: readonly NpcText[],
     npcs: readonly HubNpcDef[],
     spawn: Vec3,
+    /** Większa różnica wysokości to inne piętro: stamtąd nikt nie wita. */
+    floorM = Infinity,
   ) {
     let nearestDistance = Infinity;
     this.greeter = null;
@@ -72,6 +74,7 @@ export class HubArrival {
       this.eligible.add(npc.id);
       // Śpiący nie wita sam z siebie.
       if (npc.asleep) continue;
+      if (Math.abs((npc.position.y ?? 0) - spawn.y) > floorM) continue;
       const distance = Math.hypot(
         npc.position.x - spawn.x,
         (npc.position.y ?? 0) - spawn.y,

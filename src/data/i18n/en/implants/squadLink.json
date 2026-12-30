@@ -1,4 +1,4 @@
 {
   "name": "Squad Link",
-  "description": "Allies deal 15% more damage. Each ally kill grants you 4 energy. Requires a squad."
+  "description": "Allies deal 15% more damage and restore 4 energy per kill."
 }

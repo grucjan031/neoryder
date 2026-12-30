@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
 
 const query = (page: Page, key: string) =>
@@ -32,7 +32,7 @@ test('Kamerton — trzy konsole, Lind i ewakuacja', async ({ page }) => {
     data: number;
     stats: { kills: number };
   };
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

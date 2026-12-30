@@ -9,7 +9,6 @@ export const ACHIEVEMENT_CATEGORIES = [
   'misje',
   'progres',
 ] as const;
-export type AchievementCategory = (typeof ACHIEVEMENT_CATEGORIES)[number];
 
 /** Liczniki, które wolno liczyć w danych; źródła opisuje `docs/systems/achievements.md`. */
 export const ACHIEVEMENT_COUNTERS = [
@@ -35,13 +34,13 @@ export const ACHIEVEMENT_COUNTERS = [
   'kills_arcCaster',
   'kills_clusterLauncher',
   'kills_crossbow',
+  'kills_pulseBow',
   'ally_abilities',
   'ally_kills',
   'runs_ended',
   'speedrun_gold',
   'victories',
 ] as const;
-export type AchievementCounter = (typeof ACHIEVEMENT_COUNTERS)[number];
 
 /** Flagi, które tracker może ustawić ze zdarzeń w runie (reszta wynika z podsumowania albo z meta). */
 export const RUN_EVENT_FLAGS = [

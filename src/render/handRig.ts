@@ -180,6 +180,15 @@ function fallbackHand(side: 'R' | 'L'): Group {
 /** Oś przedramienia w układzie dłoni (jak w generatorze: łokieć w +Z). */
 const FOREARM = new Vector3(0, 0, 1);
 const IDENTITY = new Quaternion();
+const CLOSE_GRIPS = new Set<HandPose>([
+  'gripBlade',
+  'looseBlade',
+  'gripGun',
+  'gripGunFire',
+  'gripPistol',
+  'gripPistolFire',
+  'supportPistol',
+]);
 
 /** Sztywne przeguby; orientacje póz zawsze względem zapamiętanego spoczynku. */
 export class HandRig {
@@ -192,6 +201,7 @@ export class HandRig {
     (typeof handNodes)[number],
     { node: Object3D; rest: Quaternion }
   >();
+  private readonly accent = getMaterial('player').clone();
   private readonly glowMaterial = getMaterial('power').clone();
   private readonly glowGeometry = new SphereGeometry(GLOW_RADIUS_M, 8, 6);
   private readonly glow = new Mesh(this.glowGeometry, this.glowMaterial);
@@ -261,9 +271,13 @@ export class HandRig {
     this.fallback = fallback;
     this.joints.clear();
     this.root.add(model);
+    const player = getMaterial('player');
     model.traverse((node) => {
       // Granice skinu liczone z pozy spoczynkowej; po zgięciu palców bywają zbyt małe.
-      if (node instanceof Mesh) node.frustumCulled = false;
+      if (node instanceof Mesh) {
+        node.frustumCulled = false;
+        if (node.material === player) node.material = this.accent;
+      }
     });
     for (const name of handNodes) {
       const node = model.getObjectByName(name)!;
@@ -289,11 +303,25 @@ export class HandRig {
     this.from = from;
     this.to = to;
     this.mix = Math.max(0, Math.min(1, t));
+    // Kciuk zamyka się po przeciwnej stronie chwytu. Odbicie pozy wokół X
+    // zmienia znaki obrotu Y i Z, bez odbijania geometrii dłoni.
+    const fromSign =
+      this.side === 'L' &&
+      (from === 'gripBlade' || from === 'looseBlade' || from === 'bowHandle')
+        ? -1
+        : 1;
+    const toSign =
+      this.side === 'L' &&
+      (to === 'gripBlade' || to === 'looseBlade' || to === 'bowHandle')
+        ? -1
+        : 1;
     for (const [name, { node, rest }] of this.joints) {
       const anglesA = handPoses[from][name];
       const anglesB = handPoses[to][name];
-      this.a.copy(rest).multiply(newRotation(anglesA, this.e, this.b));
-      newRotation(anglesB, this.e, this.b).premultiply(rest);
+      this.a
+        .copy(rest)
+        .multiply(newRotation(anglesA, this.e, this.b, fromSign));
+      newRotation(anglesB, this.e, this.b, toSign).premultiply(rest);
       node.quaternion.copy(this.a).slerp(this.b, this.mix);
     }
   }
@@ -373,7 +401,11 @@ export class HandRig {
     axis.applyQuaternion(q.copy(hand).invert());
     bend.setFromUnitVectors(FOREARM, axis);
     const angle = 2 * Math.acos(Math.min(1, Math.abs(bend.w)));
-    if (angle > t.wristMaxRad) bend.slerp(IDENTITY, 1 - t.wristMaxRad / angle);
+    // Podczas gestu ograniczenie zmienia się razem z pozą palców.
+    const from = CLOSE_GRIPS.has(this.from) ? t.gripWristMaxRad : t.wristMaxRad;
+    const to = CLOSE_GRIPS.has(this.to) ? t.gripWristMaxRad : t.wristMaxRad;
+    const limit = Math.min(t.wristMaxRad, from + (to - from) * this.mix);
+    if (angle > limit) bend.slerp(IDENTITY, 1 - limit / angle);
     const joint = this.joints.get('wrist')!;
     // Korzeń obraca się z przedramieniem, a nadgarstek odkręca dłoń na miejsce.
     this.root.matrix.multiply(m.makeRotationFromQuaternion(bend));
@@ -394,9 +426,14 @@ export class HandRig {
       .premultiply(q.multiply(this.upper.parent));
   }
 
+  setAccent(color: string): void {
+    this.accent.color.set(color);
+    if (!this.glow.visible) this.setGlow(0);
+  }
+
   setGlow(amount: number, gain = 1): void {
     this.glowMaterial.color
-      .copy(getMaterial(amount > 0 ? 'power' : 'player').color)
+      .copy(amount > 0 ? getMaterial('power').color : this.accent.color)
       .multiplyScalar(1 + amount * gain);
     this.glow.visible = amount > 0;
   }
@@ -405,6 +442,7 @@ export class HandRig {
     this.disposed = true;
     this.releaseModel();
     this.glowGeometry.dispose();
+    this.accent.dispose();
     this.glowMaterial.dispose();
     this.root.removeFromParent();
   }
@@ -414,7 +452,13 @@ function newRotation(
   angles: readonly [number, number, number] | undefined,
   e: Euler,
   q: Quaternion,
+  sign: number,
 ): Quaternion {
-  e.set(angles?.[0] ?? 0, angles?.[1] ?? 0, angles?.[2] ?? 0, 'XYZ');
+  e.set(
+    angles?.[0] ?? 0,
+    sign * (angles?.[1] ?? 0),
+    sign * (angles?.[2] ?? 0),
+    'XYZ',
+  );
   return q.setFromEuler(e);
 }

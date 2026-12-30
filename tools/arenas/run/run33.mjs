@@ -87,8 +87,15 @@ export default function generate() {
     navigationMaxRiseM: 0.55,
     navigationHeadroomM: 2.2,
   });
-  bodyBlocks(k.arena, { mall_shutter_grille: false });
-  fitBodies(k.arena);
+  bodyBlocks(k.arena, { mall_shutter_grille: false, trm_shutter: true });
+  fitBodies(
+    k.arena,
+    undefined,
+    (model) =>
+      model === 'lux_scaffold' ||
+      model === 'off_office_chair' ||
+      model.startsWith('run33_tab_'),
+  );
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

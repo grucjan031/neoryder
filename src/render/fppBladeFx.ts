@@ -69,6 +69,8 @@ export function bladeEdges(model: Object3D): BladeEdge[] {
 
 /** Uniformy klingi wspólne dla wszystkich quadów (i wariantu maski bloomu). */
 interface BladeUniforms {
+  mistTime: { value: number };
+  mistDensity: { value: number };
   bladePhase: { value: number };
   bladeCore: { value: number };
   bladeInner: { value: number };
@@ -163,6 +165,129 @@ function plasmaBladeMaterial(
   return material;
 }
 
+const flameFragment = /* glsl */ `
+  float along = vBladeUv.y;
+  float side = vBladeUv.x - 0.5;
+  float phase = bladePhase * 6.2831853;
+  float taper = smoothstep(0.0, 0.10, along) * (1.0 - smoothstep(0.75, 1.0, along));
+  float r = abs(side) * 2.0;
+  // W miarę oddalania od krawędzi strugi zawijają się w stronę szpica.
+  float lane = along - r * 0.235 + sign(side) * 0.067;
+  float drift = sin(27.0 * lane - phase + 3.0 * r);
+  float flow = 55.0 * lane - phase + drift * 1.6 + 0.8 * sin(38.0 * along + side * 11.0 - phase);
+  float curl = 0.5 + 0.5 * sin(flow + 0.45 * sin(11.0 * r - phase));
+  float fine = sin(157.0 * lane - phase * 3.0 + drift);
+  float reach = 0.30 + 0.13 * sin(23.0 * along - phase + side * 4.0);
+  float rim = (0.39 + curl * curl * reach + fine * 0.055) * taper;
+  float heat = 1.0 - smoothstep(rim - 0.11, rim + 0.02, r);
+  float inner = 1.0 - smoothstep(0.33 * taper, 0.54 * taper + 0.001, r);
+  float filament = smoothstep(0.63, 1.0, fine) * heat * curl;
+  vec3 fire = mix(bladeOuterColor * vec3(1.0,0.52,0.17), bladeCoreColor, inner * 0.15 + filament * 0.60);
+  diffuseColor *= vec4(fire, heat * taper * (0.62 + 0.28 * inner));
+`;
+
+const mistHead = /* glsl */ `
+uniform float mistTime;
+uniform float mistDensity;
+float mistHash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(0.1031,0.1030,0.0973));
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float mistNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f*f*(3.0-2.0*f);
+  return mix(mix(mistHash(i),mistHash(i+vec2(1,0)),f.x),
+             mix(mistHash(i+vec2(0,1)),mistHash(i+vec2(1,1)),f.x), f.y);
+}
+`;
+
+// Dwa pasma szumu odkształcają się wzajemnie, tworząc jasne wiry na brzegu mgły.
+const mistFragment = /* glsl */ `
+  float side = vBladeUv.x * 2.0 - 1.0;
+  float along = vBladeUv.y;
+  float t = mistTime;
+  vec2 p = vec2(side * 1.75, along * 5.2 - t);
+  vec2 warp = vec2(mistNoise(p + vec2(0.0, t * 0.45)), mistNoise(p + vec2(5.2, 1.3)));
+  p += (warp - 0.5) * 1.65;
+  float body = mistNoise(p + vec2(t * 0.25, 0.0));
+  float detail = mistNoise(p * 2.6 - t * 0.35);
+  float veil = body * 0.67 + detail * 0.33;
+  float thread = sin(veil * 23.0 + warp.x * 5.0 + along * 9.0 - t);
+  float wisp = 1.0 - smoothstep(0.0, 0.095, abs(veil - 0.51));
+  float edge = smoothstep(0.0, 0.12, along) * (1.0 - smoothstep(0.78,1.0,along));
+  float falloff = 1.0 - smoothstep(0.18, 0.86 + 0.13 * warp.x, abs(side));
+  float density = (0.065 + veil * veil * 0.78 + 0.34 * wisp + 0.21 * smoothstep(0.45, 1.0, thread)) * edge * falloff;
+  vec3 fogTint = mix(bladeOuterColor,bladeCoreColor,0.06 + 0.47 * wisp);
+  diffuseColor *= vec4(fogTint, density * mistDensity);
+`;
+
+// Łuki mają wspólne końce przy elektrodach. Załamania są liniowe pomiędzy próbkami.
+const arcHead = /* glsl */ `
+float arcNoise(float p, float t) {
+  vec2 ends = floor(p) + vec2(0.0,1.0);
+  vec2 v = sin(ends * 139.7 + t) * 0.62 + sin(ends * 71.2 - 2.0 * t) * 0.38;
+  return mix(v.x,v.y,fract(p));
+}
+float bolt(float d, float width) {
+  float aa = max(fwidth(d),0.002);
+  return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+`;
+const arcFragment = /* glsl */ `
+  float y = vBladeUv.y;
+  float x = 2.0 * vBladeUv.x - 1.0;
+  float phase = bladePhase * 6.2831853;
+  float t = clamp((y-0.085)/0.82,0.0,1.0);
+  float mask = smoothstep(0.08,0.14,y)*(1.0-smoothstep(0.85,0.94,y));
+  float spark = 0.5 + 0.5 * sin(21.0*t - phase);
+  float wave = arcNoise(t*26.0,phase) + 0.37 * arcNoise(t*73.0,-phase);
+  float d = x - 0.17 * wave;
+  float core = bolt(d,0.019 + spark * 0.015);
+  float aura = exp(-abs(d)*8.0) + 0.49 * exp(-abs(x)*3.2);
+  for(int i=0;i<2;i++){
+    float s = i==0 ? -1.0 : 1.0;
+    float lift = abs(sin(12.56637*t));
+    float path = 0.29 + lift * (0.32 + 0.22 * arcNoise(36.0*t,phase+s) + 0.1 * arcNoise(84.0*t,-phase));
+    float delta = x - s*path;
+    float strength = 0.30 + 0.67 * (0.5 + 0.5*sin(25.0*t + s*2.7-phase));
+    core += strength * bolt(delta,0.017);
+    aura += strength * 0.74 * exp(-abs(delta)*24.0);
+    float fork = delta - s*lift*0.19*arcNoise(47.0*t,phase);
+    core += bolt(fork,0.009)*lift*strength*0.55;
+  }
+  diffuseColor *= vec4(bladeCoreColor*core + bladeOuterColor*aura,mask * (1.0-smoothstep(0.82,1.0,abs(x))));
+`;
+
+const edgeShaders = {
+  flame: { head: '', fragment: flameFragment },
+  mist: { head: mistHead, fragment: mistFragment },
+  arc: { head: arcHead, fragment: arcFragment },
+};
+function edgeMaterial(uniforms: BladeUniforms, kind: keyof typeof edgeShaders) {
+  const material = new MeshBasicMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    fog: false,
+    toneMapped: false,
+  });
+  material.name = 'fpp_' + kind + '_edge';
+  if (kind === 'arc') material.userData.bloom = true;
+  material.customProgramCacheKey = () => material.name;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', bladeVertexHead)
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvBladeUv = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', bladeFragmentHead + edgeShaders[kind].head)
+      .replace('#include <map_fragment>', edgeShaders[kind].fragment);
+  };
+  return material;
+}
+
 /** Quad klingi razem z dzieckiem-otoczką (widoczność obu flag, także dla testów i zrzutów). */
 function showQuad(mesh: Mesh, visible: boolean): void {
   mesh.visible = visible;
@@ -171,7 +296,8 @@ function showQuad(mesh: Mesh, visible: boolean): void {
 
 export interface FppBladeFxOptions {
   /** Ustawienia gracza (testy); domyślnie loadSettings() co klatkę. */
-  settings?: Pick<Settings, 'flashes'>;
+  settings?: Pick<Settings, 'flashes'> &
+    Partial<Pick<Settings, 'reduceMotion'>>;
   tuning?: Pick<Tuning, 'vfx'>;
 }
 
@@ -207,6 +333,7 @@ export interface BladeFxItem {
   visible: boolean;
   /** Aktywna faza cięcia: dopisuje próbki smugi. */
   slashing: boolean;
+  concealed?: boolean;
 }
 
 /**
@@ -218,6 +345,8 @@ export class FppBladeFx {
   private readonly trailRoot = new Group();
   private readonly quadGeometry = new PlaneGeometry(1, 1);
   private readonly bladeUniforms: BladeUniforms = {
+    mistTime: { value: 0 },
+    mistDensity: { value: 0 },
     bladePhase: { value: 0 },
     bladeCore: { value: 0.07 },
     bladeInner: { value: 0.3 },
@@ -236,6 +365,10 @@ export class FppBladeFx {
     this.bladeUniforms,
     false,
   );
+  private readonly edges: Partial<
+    Record<keyof typeof edgeShaders, MeshBasicMaterial>
+  > = {};
+  private hasMist = false;
   private readonly flareMaterial = fppGlowMaterial(
     '#7ff4ff',
     0.9,
@@ -257,7 +390,7 @@ export class FppBladeFx {
   private readonly flares: Mesh[] = [];
   private readonly trails = new Map<'main' | 'off', Trail>();
   private time = 0;
-  private readonly settings: Pick<Settings, 'flashes'> | undefined;
+  private readonly settings: FppBladeFxOptions['settings'];
   private readonly tuning: Pick<Tuning, 'vfx'>;
   private readonly tmp = {
     a: new Vector3(),
@@ -344,11 +477,17 @@ export class FppBladeFx {
     glow?: string,
     core?: string,
     element?: BladeDefinition['element'],
+    mist?: BladeDefinition['mist'],
   ): void {
     this.element = element;
-    glow ??= element?.glow;
-    core ??= element?.core;
-    if (element) {
+    this.hasMist = !!mist;
+    glow = mist?.glow ?? glow ?? element?.glow;
+    core = mist?.core ?? core ?? element?.core;
+    if (mist) {
+      this.trailBase.set(mist.glow);
+      this.trailTip.set(mist.core);
+      this.bladeUniforms.bladeBandTint.value.set(mist.core);
+    } else if (element) {
       this.trailBase.set(element.glow);
       this.trailTip.set(element.core);
       this.sparks.material.color.set(element.glow);
@@ -473,20 +612,22 @@ export class FppBladeFx {
     const settings = this.settings ?? loadSettings();
     const flashes = settings.flashes;
     this.sparks.visible = false;
-    const particles =
-      this.element &&
-      !getLiteFx() &&
-      !('reduceMotion' in settings && settings.reduceMotion);
+    const moving = !getLiteFx() && !settings.reduceMotion;
+    const particles = this.element && moving;
+    if (this.hasMist && moving)
+      this.bladeUniforms.mistTime.value += dt * this.tuning.vfx.bladeBandSpeed;
     // Bez błysków: szerokość stała (bez migotania), pasma tylko powoli dryfują.
-    const pulse = flashes
-      ? 1 +
-        GLOW_PULSE *
-          (Math.sin(this.time * 37) * 0.6 +
-            Math.sin(this.time * 91 + 1.3) * 0.4)
-      : 1;
+    const staticEdge = !!this.element && !moving;
+    const pulse =
+      flashes && !staticEdge && !this.hasMist
+        ? 1 +
+          GLOW_PULSE *
+            (Math.sin(this.time * 37) * 0.6 +
+              Math.sin(this.time * 91 + 1.3) * 0.4)
+        : 1;
     this.updateBlade(
-      dt,
-      flashes,
+      staticEdge ? 0 : dt,
+      flashes && !staticEdge,
       items.some((item) => item.visible && item.slashing),
     );
     for (const item of items) {
@@ -523,11 +664,31 @@ export class FppBladeFx {
         if (t.side.lengthSq() < 1e-8) t.side.set(1, 0, 0);
         t.side.normalize();
         t.normal.crossVectors(t.side, t.axis);
-        const width = GLOW_WIDTH_M * pulse;
+        const kind = this.hasMist
+          ? 'mist'
+          : edge.base.userData.arcEdge
+            ? 'arc'
+            : edge.base.userData.flameEdge
+              ? 'flame'
+              : null;
         const quad = this.quad(this.glows, glow++, false);
+        let width = GLOW_WIDTH_M * pulse;
+        if (kind) {
+          quad.material = this.edges[kind] ??= edgeMaterial(
+            this.bladeUniforms,
+            kind,
+          );
+          if (kind === 'mist') {
+            this.bladeUniforms.mistDensity.value = item.concealed ? 0.95 : 0.62;
+            width = GLOW_WIDTH_M * (item.concealed ? 3.6 : 2.9);
+          } else width = kind === 'arc' ? GLOW_WIDTH_M * 1.9 : width * 2;
+        } else quad.material = this.glowMaterial;
+        quad.children[0]!.visible = !kind;
         t.m.makeBasis(
           t.sx.copy(t.side).multiplyScalar(width),
-          t.ax.copy(t.axis).multiplyScalar(length + width * 0.5),
+          t.ax
+            .copy(t.axis)
+            .multiplyScalar(kind ? length : length + width * 0.5),
           t.normal,
         );
         t.m.setPosition(t.mid);
@@ -547,7 +708,8 @@ export class FppBladeFx {
         );
         t.m.setPosition(t.a);
         f.matrix.multiplyMatrices(t.inv, t.m);
-        if (particles && e === 0) this.updateSparks(t.a, t.b, t.inv);
+        if (particles && kind !== 'arc' && e === 0)
+          this.updateSparks(t.a, t.b, t.inv);
         if (item.slashing && e === 0) {
           const base = t.base.copy(t.a).lerp(t.b, TRAIL_INNER);
           base.applyMatrix4(t.camInv);
@@ -633,6 +795,7 @@ export class FppBladeFx {
     this.quadGeometry.dispose();
     this.glowMaterial.dispose();
     this.haloMaterial.dispose();
+    for (const material of Object.values(this.edges)) material.dispose();
     this.flareMaterial.dispose();
     this.coreMaterial.dispose();
     this.trailMaterial.dispose();

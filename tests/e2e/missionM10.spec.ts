@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 import definition from '../../src/data/missions/m10-archiwum.json' with { type: 'json' };
 
 // Panel debug lil-gui (dev) zasłania prawy dolny róg; ekrany stacji mają tam przyciski.
@@ -65,7 +65,7 @@ test('Archiwum: tablica, cichy pas i alarm, śluza, fale transferu, rdzeń, szyb
   await page.goto('/?scene=hub&debug=1&fx=lite');
   await openMissions(page);
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await expect(page.locator('[data-mission-briefing]')).toBeVisible();
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })

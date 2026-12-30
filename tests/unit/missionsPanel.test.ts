@@ -9,6 +9,12 @@ import type { HubPanel } from '../../src/ui/hub/hubPanel';
 import { missionDefinitions } from '../../src/world/missions';
 import text from '../../src/data/ui/missions.pl.json';
 
+import { HtmlHubScreens } from '../../src/ui/hubScreens';
+import {
+  PadNavigation,
+  bindKeyboardNavigation,
+} from '../../src/ui/padNavigation';
+
 const active: HubPanel[] = [];
 afterEach(() => {
   vi.restoreAllMocks();
@@ -35,19 +41,23 @@ function setup(max = 0, selected = 0, completed: string[] = []) {
 
 it('umieszcza akcję Na czas i odznakę rekordu w tym samym kafelku co misję', () => {
   const { manager, navigate, panel } = setup(0, 0, ['m01-maszty']);
-  const mission = panel.root.querySelector('[data-mission="m01-maszty"]')!;
+  const mission = panel.root.querySelector<HTMLButtonElement>(
+    '[data-mission="m01-maszty"]',
+  )!;
+  expect(panel.root.querySelector('[data-speedrun]')).toBeNull();
+  mission.click();
   const race = panel.root.querySelector<HTMLButtonElement>(
     '[data-speedrun="m01-maszty"]',
   )!;
-  const tile = mission.closest('.mission-tile')!;
+  const tile = panel.root.querySelector(
+    '.mission-card[data-selection="m01-maszty"]',
+  )!;
   expect(tile.contains(race)).toBe(true);
   expect(mission.contains(race)).toBe(false);
   expect(race.closest('[hidden]')).toBeNull();
   expect(
-    panel.root
-      .querySelector('[data-speedrun="m02-punkt-kontrolny"]')
-      ?.closest('[hidden]'),
-  ).not.toBeNull();
+    panel.root.querySelector('[data-speedrun="m02-punkt-kontrolny"]'),
+  ).toBeNull();
   expect(race.textContent).toBe('Na czas');
   manager.recordSpeedrun('m01-maszty', 73.2, '2026-01-01');
   panel.refresh();
@@ -101,7 +111,10 @@ it.each([0, 1, 2, 5, 12, 22, 123])(
     panel.root
       .querySelector<HTMLButtonElement>('[data-mission-briefing] > button')!
       .click();
-    expect(reward.hidden).toBe(true);
+    expect(reward.hidden).toBe(false);
+    expect(
+      panel.root.querySelector('.mission-card')?.getAttribute('data-selection'),
+    ).toBe('m01-maszty');
   },
 );
 
@@ -133,9 +146,18 @@ it('ukończona misja pokazuje odebraną nagrodę', () => {
   );
 });
 
-it('pokazuje kartę sektora Kurogane Arms i poziomy 0..ostatni z nazwami', () => {
+it('pokazuje kartę runu bez wyboru dzielnicy i poziomy 0..ostatni z nazwami', () => {
   const { panel, level } = setup();
-  expect(panel.root.textContent).toContain('Kurogane Arms');
+  panel.root
+    .querySelector<HTMLButtonElement>('[data-mission=regular]')!
+    .click();
+  expect(panel.root.querySelector('h2')!.textContent).toBe(
+    text.missions.sector.name,
+  );
+  expect(
+    panel.root.querySelector('.missions-panel__sector-text')?.textContent,
+  ).toBe(text.missions.sector.description);
+  expect(panel.root.textContent).not.toContain('Dzielnica');
   expect(panel.root.querySelectorAll('[data-level]')).toHaveLength(
     threatLevels.length,
   );
@@ -192,6 +214,9 @@ it('poziom 0 nie ma modyfikatorów, poziom zalecany (max) jest oznaczony', () =>
 
 it('Rozpocznij run nawiguje na run z ekwipunkiem meta i seedem z pola lub losowym', () => {
   const { panel, navigate } = setup();
+  panel.root
+    .querySelector<HTMLButtonElement>('[data-mission=regular]')!
+    .click();
   const start = panel.root.querySelector<HTMLButtonElement>(
     '[data-action=start-run]',
   )!;
@@ -204,35 +229,40 @@ it('Rozpocznij run nawiguje na run z ekwipunkiem meta i seedem z pola lub losowy
   expect(first.get('scene')).toBe('run');
   expect(first.get('loadout')).toBe('meta');
   expect(first.get('seed')).toBe('mój seed');
+  expect(first.has('randomSeed')).toBe(false);
   input.value = '';
   start.click();
   const second = new URLSearchParams(
     (navigate.mock.calls[1]![0] as string).slice(1),
   );
   expect(second.get('seed')).toMatch(/^[0-9a-f]+(-[0-9a-f]+){3}$/);
+  expect(second.get('randomSeed')).toBe('1');
 });
 
-it.each(['conquest', 'assault', 'heist'])(
-  'tryb %s przekazuje seed losowy lub wpisany',
+it.each(['freeplay', 'weekly', 'conquest', 'assault', 'heist'])(
+  'tryb %s jest zablokowany z napisem „Dostępne wkrótce”',
   (mode) => {
     const { panel, navigate } = setup();
-    panel.root.querySelector<HTMLButtonElement>(`[data-mode=${mode}]`)!.click();
+    const shortcut = panel.root.querySelector<HTMLButtonElement>(
+      `[data-mode=${mode}]`,
+    )!;
     const start = panel.root.querySelector<HTMLButtonElement>(
       '[data-action=start-run]',
     )!;
-    start.click();
-    const first = new URLSearchParams(
-      (navigate.mock.calls[0]![0] as string).slice(1),
+    expect(shortcut.hidden).toBe(false);
+    expect(shortcut.getAttribute('aria-disabled')).toBe('true');
+    shortcut.click();
+    panel.refresh();
+    const card = panel.root.querySelector<HTMLElement>('.mission-card')!;
+    expect(card.dataset.selection).toBe(mode);
+    expect(card.dataset.state).toBe('locked');
+    expect(card.querySelector('.mission-card__state')?.textContent).toBe(
+      'Dostępne wkrótce',
     );
-    expect(first.get('mode')).toBe(mode);
-    expect(first.get('seed')).toMatch(/^[0-9a-f]+(-[0-9a-f]+){3}$/);
-    panel.root.querySelector<HTMLInputElement>('input')!.value = 'port-review';
+    expect(start.getAttribute('aria-disabled')).toBe('true');
+    expect(start.textContent).toBe('Dostępne wkrótce');
     start.click();
-    expect(
-      new URLSearchParams((navigate.mock.calls[1]![0] as string).slice(1)).get(
-        'seed',
-      ),
-    ).toBe('port-review');
+    expect(navigate).not.toHaveBeenCalled();
   },
 );
 
@@ -292,48 +322,138 @@ it('odprawa misji ukrywa nagłówek Poziomu zagrożenia i listę, a Wstecz je pr
   expect(list.hidden).toBe(false);
 });
 
-it('karty są pogrupowane: Fabuła, Tryby, Run; typ i zagrożenie widać na karcie', () => {
-  const { panel } = setup(2, 2);
-  const groups = [
-    ...panel.root.querySelectorAll(
-      '.missions-panel__group:not([hidden]) > .missions-panel__group-title',
-    ),
-  ].map((node) => node.textContent);
-  expect(groups).toEqual(['Fabuła', 'Tryby', 'Run']);
-  const story = panel.root.querySelector<HTMLElement>(
-    '[data-mission="m01-maszty"]',
-  )!;
-  expect(story.textContent).toContain('Misja');
-  expect(story.textContent).toContain('Zagrożenie 2');
-  expect(story.textContent).toContain('Nagroda: +');
+it('zaczyna od najnowszej dostępnej misji i zachowuje wybór po odświeżeniu', () => {
+  const { panel } = setup(2, 2, ['m01-maszty']);
+  const root = panel.root;
+  expect(root.querySelectorAll('.mission-card')).toHaveLength(1);
+  const card = root.querySelector('.mission-card')!;
+  expect(card.getAttribute('data-selection')).toBe('m02-punkt-kontrolny');
+  expect(card.textContent).toContain('Misja 02');
+  expect(card.textContent).toContain('Otwórz rygiel pierwszej celi');
+  expect(card.textContent).toContain('Wybrany poziom: 2');
+  expect(card.textContent).toContain('Nagroda za pierwsze ukończenie');
+  expect(root.querySelector('.missions-panel__count')!.textContent).toContain(
+    '1 / 20',
+  );
+  panel.cycleTab!(-1);
+  panel.refresh();
+  expect(card.getAttribute('data-selection')).toBe('m01-maszty');
+  expect(card.getAttribute('data-state')).toBe('completed');
   expect(
-    panel.root.querySelector('[data-mode="heist"]')!.textContent,
-  ).toContain('Tryb areny');
+    root
+      .querySelector('[data-mission=m01-maszty]')
+      ?.getAttribute('aria-pressed'),
+  ).toBe('true');
 });
 
-it('zablokowana karta nie otwiera odprawy; dostępna zaznacza się i otwiera', () => {
-  Element.prototype.scrollIntoView = vi.fn();
-  const { panel } = setup();
-  const locked = panel.root.querySelector<HTMLButtonElement>(
-    '[data-mission="m03-list-przewozowy"]',
+it('pokazuje wymaganie blokady, uniemożliwia start i wraca z odprawy z zachowanym seedem', () => {
+  const { panel, navigate } = setup();
+  const { root } = panel;
+  const start = root.querySelector<HTMLButtonElement>(
+    '[data-action=start-run]',
   )!;
-  locked.click();
+  const seed = root.querySelector('input')!;
+  seed.value = 'ad';
+  const press = (target: HTMLElement, key: string) =>
+    target.dispatchEvent(
+      new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+    );
+  seed.focus();
+  press(seed, 'd');
+  press(seed, 'ArrowRight');
+  panel.cycleTab!(1);
+  expect(root.querySelector('h2')?.textContent).toBe('Maszty');
+  start.focus();
+  press(start, 'd');
+  expect(root.querySelector('.mission-card__state')?.textContent).toContain(
+    'Wymagane misje: Maszty',
+  );
+  expect(start.getAttribute('aria-disabled')).toBe('true');
+  start.click();
+  expect(navigate).not.toHaveBeenCalled();
   expect(
-    panel.root.querySelector<HTMLElement>('[data-mission-briefing]')!.hidden,
+    root.querySelector<HTMLElement>('[data-mission-briefing]')!.hidden,
   ).toBe(true);
-  const regular = panel.root.querySelector<HTMLElement>(
-    '[data-mission="regular"]',
+  press(root, 'ArrowLeft');
+  start.click();
+  expect(start.textContent).toBe('Rozpocznij misję');
+  press(root, 'd');
+  panel.cycleTab!(1);
+  root.querySelector<HTMLButtonElement>('[data-pad-back]')!.click();
+  expect(root.querySelector('h2')!.textContent).toBe('Maszty');
+  expect(document.activeElement).toBe(start);
+  expect(seed.value).toBe('ad');
+});
+
+it('kółko, strzałki i A/D przechodzą przez koniec listy bez uruchamiania scen', () => {
+  const { panel, navigate } = setup();
+  const { root } = panel;
+  const stage = root.querySelector<HTMLElement>('.missions-panel__stage')!;
+  const card = stage.querySelector<HTMLElement>('.mission-card')!;
+  stage.dispatchEvent(new WheelEvent('wheel', { deltaY: -100 }));
+  expect(card.dataset.selection).toBe('weekly');
+  stage.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+  );
+  expect(card.dataset.selection).toBe('m01-maszty');
+  stage.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'A', bubbles: true }),
+  );
+  expect(card.dataset.selection).toBe('weekly');
+  stage
+    .querySelectorAll('button.missions-panel__peek')[1]!
+    .dispatchEvent(new MouseEvent('click'));
+  expect(card.dataset.selection).toBe('m01-maszty');
+  expect(navigate).not.toHaveBeenCalled();
+});
+
+it('przesunięcie palcem działa tylko w poziomie, anulowany gest nie zmienia misji', () => {
+  const { panel } = setup();
+  const stage = panel.root.querySelector<HTMLElement>(
+    '.missions-panel__stage',
   )!;
-  expect(regular.getAttribute('aria-pressed')).toBe('true');
-  const open = panel.root.querySelector<HTMLButtonElement>(
-    '[data-mission="m01-maszty"]',
+  const swipe = (x: number, y: number, cancel = false) => {
+    const send = (type: string, clientX: number, clientY: number) =>
+      stage.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 1,
+          isPrimary: true,
+          pointerType: 'touch',
+          clientX,
+          clientY,
+        }),
+      );
+    send('pointerdown', 200, 100);
+    if (cancel) send('pointercancel', 100, 100);
+    send('pointerup', x, y);
+  };
+  swipe(100, 100, true);
+  swipe(120, 250);
+  swipe(195, 100);
+  expect(stage.querySelector('h2')?.textContent).toBe('Maszty');
+  swipe(100, 112);
+  expect(stage.querySelector('h2')?.textContent).toBe('Punkt kontrolny');
+  swipe(300, 112);
+  expect(stage.querySelector('h2')?.textContent).toBe('Maszty');
+});
+
+it('przełącznik na niskim ekranie pokazuje bieżący poziom i zwija ustawienia po zmianie karty', async () => {
+  const { panel, level } = setup(2);
+  const toggle = panel.root.querySelector<HTMLButtonElement>(
+    '.missions-panel__threat-toggle',
   )!;
-  open.click();
-  expect(open.getAttribute('aria-pressed')).toBe('true');
-  expect(regular.getAttribute('aria-pressed')).toBe('false');
-  expect(
-    panel.root.querySelector('[data-action=start-run]')!.textContent,
-  ).toContain('Rozpocznij misję');
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  const options = document.getElementById(
+    toggle.getAttribute('aria-controls')!,
+  );
+  expect(options?.contains(level(2))).toBe(true);
+  toggle.click();
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  level(2).click();
+  await Promise.resolve();
+  expect(toggle.textContent).toContain(threatLevels[2]!.name);
+  panel.cycleTab!(1);
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
 });
 
 it('kafelki zagrożenia są przyciskami z pełną nazwą dla czytników', () => {
@@ -343,4 +463,123 @@ it('kafelki zagrożenia są przyciskami z pełną nazwą dla czytników', () => 
   expect(
     panel.root.querySelector('.missions-panel__caption')!.textContent,
   ).toBe(`Wybrany poziom: 1 · ${threatLevels[1]!.name}`);
+});
+
+it('pad zmienia kartę krzyżakiem i bumperami, A otwiera odprawę, B wraca na kartę', () => {
+  const state = createStarterMetaState();
+  state.campaign.completed = ['m01-maszty'];
+  const screens = new HtmlHubScreens(document.body, {
+    host: {
+      manager: new MetaManager(state),
+      save: vi.fn(async () => {}),
+      navigate: vi.fn(),
+    },
+    panels: { missions: createMissionsPanel },
+  });
+  const unbind = bindKeyboardNavigation(document);
+  const close = vi.fn();
+  const pad = new PadNavigation();
+  const press = (button: number) => {
+    pad.update(
+      {
+        pad: {
+          id: 'Xbox',
+          buttons: [],
+          axes: [],
+          index: 0,
+          connected: true,
+          mapping: 'standard',
+          timestamp: 0,
+        },
+        layout: 'xbox',
+        buttons: new Set([button]),
+        pressed: new Set([button]),
+        move: { x: 0, y: 0 },
+        look: { x: 0, y: 0 },
+        active: true,
+      },
+      1 / 60,
+    );
+  };
+  try {
+    screens.show('missions', { close });
+    const card = document.querySelector<HTMLElement>('.mission-card')!;
+    expect(document.activeElement?.getAttribute('data-mission')).toBe(
+      'm02-punkt-kontrolny',
+    );
+    press(15);
+    expect(card.dataset.state).toBe('locked');
+    press(14);
+    expect(card.dataset.selection).toBe('m02-punkt-kontrolny');
+    expect(document.activeElement?.getAttribute('data-action')).toBe(
+      'start-run',
+    );
+    press(4);
+    expect(card.dataset.selection).toBe('m01-maszty');
+    press(5);
+    expect(card.dataset.selection).toBe('m02-punkt-kontrolny');
+    press(4);
+    expect(card.dataset.selection).toBe('m01-maszty');
+    press(0);
+    const briefing = card.querySelector<HTMLElement>(
+      '[data-mission-briefing]',
+    )!;
+    expect(briefing.hidden).toBe(false);
+    press(1);
+    expect(briefing.hidden).toBe(true);
+    expect(close).not.toHaveBeenCalled();
+    expect(document.activeElement?.getAttribute('data-action')).toBe(
+      'start-run',
+    );
+  } finally {
+    unbind();
+    screens.dispose();
+  }
+});
+
+it('dodaje przyjęte zlecenie bez zmiany wyboru ani licznika fabuły', () => {
+  const { panel, manager, navigate } = setup(0, 0, ['m03-list-przewozowy']);
+  const { root } = panel;
+  const marker = root.querySelector<HTMLButtonElement>(
+    '[data-mission=z01-lewy-prad]',
+  )!;
+  expect(marker.hidden).toBe(true);
+  manager.acceptContract('iga', new Set(manager.state.campaign.completed));
+  panel.refresh();
+  expect(marker.hidden).toBe(false);
+  expect(
+    root.querySelector('.mission-card')?.getAttribute('data-selection'),
+  ).toBe('m04-ladunek-klasy-k');
+  marker.click();
+  expect(root.querySelector('h2')?.textContent).toBe('Lewy prąd');
+  expect(root.querySelector('.missions-panel__count')!.textContent).toContain(
+    '1 / 20',
+  );
+  const start = root.querySelector<HTMLButtonElement>(
+    '[data-action=start-run]',
+  )!;
+  start.click();
+  start.click();
+  expect(new URLSearchParams(navigate.mock.calls[0]![0]).get('mission')).toBe(
+    'z01-lewy-prad',
+  );
+});
+
+it('po finale kampanii Freeplay i tydzień pozostają zablokowane', () => {
+  const { panel, navigate } = setup(0, 0, ['m20-cisza']);
+  const { root } = panel;
+  const start = root.querySelector<HTMLButtonElement>(
+    '[data-action=start-run]',
+  )!;
+  root.querySelector<HTMLInputElement>('input')!.value = ' test ';
+  root.querySelector<HTMLButtonElement>('[data-mode=freeplay]')!.click();
+  expect(navigate).not.toHaveBeenCalled();
+  start.click();
+  expect(navigate).not.toHaveBeenCalled();
+  root.querySelector<HTMLButtonElement>('[data-mode=weekly]')!.click();
+  expect(root.querySelector('.mission-card')?.textContent).toContain(
+    'Przetrwaj',
+  );
+  start.click();
+  expect(navigate).not.toHaveBeenCalled();
 });

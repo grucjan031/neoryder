@@ -554,7 +554,7 @@ function hall(k) {
       );
     for (let i = 2; i < 7; i++) {
       const h = CAT * (1 - (i + 1) / FLIGHT.run) - 0.35;
-      if (h > 0.2) box(k, x, h / 2, top + i + 0.5, 2.3, h, 1, 'metal', hidden);
+      if (h > 0.2) box(k, x, h / 2, top + i + 0.5, 2.3, h, 1, OLIVE, still);
     }
     for (const z of [-9.8, -3.6, 2.2])
       box(
@@ -604,13 +604,13 @@ function hall(k) {
     );
     for (const z of [5, 8]) k.deco('brk_lane', s * 4.2, 0, z, Q);
     box(k, s * 10.95, CAT - 0.12, -3.6, 0.1, 0.1, 12, 'neon_amber', still);
-    light(k, s * 10, 2.5, -3.6, COLOR.amber, 12, 9);
+    light(k, s * 10.77, CAT - 0.35, -3.6, COLOR.amber, 12, 9);
     // Sztandary nad pomostem.
     for (const z of [-9.6, -2.7])
       framed(k, 'brk_banner', 'hall', s < 0 ? 'w' : 'e', z, 6.2, 1.5, 3, OLIVE);
     framed(k, 'brk_banner', 'hall', 's', s * 6, 5.9, 1.7, 3.4, OLIVE);
-    framed(k, 'brk_poster_serve', 'hall', 's', s * 5.2, 2.2, 0.9, 1.35);
-    for (const z of [-6, 6]) {
+    framed(k, 'brk_poster_serve', 'hall', 's', s * 4.1, 2.7, 0.9, 1.35);
+    for (const z of [-6, s < 0 ? 9 : 6]) {
       k.deco('brk_highbay', s * 6.9, HALL, z);
       light(k, s * 6.9, 6.38, z, COLOR.warm, 20, 14);
     }
@@ -621,9 +621,13 @@ function hall(k) {
   box(k, 0, 2.9, -3.2, 7.2, 5.8, 3.4, 'metal', hidden);
   k.deco('brk_arming_gantry', 0, 0, -3.2, 0);
   for (const s of [-1, 1]) {
-    box(k, s * 4.4, 3.8, -3.2, 0.8, 7.6, 5.2, 'metal', hidden);
+    for (const z of [-5.46, -0.94])
+      box(k, s * 4.4, 3.8, z, 0.72, 7.6, 0.44, 'metal', hidden);
+    box(k, s * 4.4, 0.17, -3.2, 0.8, 0.34, 5.2, 'metal', hidden);
     box(k, s * 3.95, 0.02, -3.2, 0.1, 0.04, 5.2, 'neon_amber', still);
-    light(k, s * 3.4, 4.6, 0.2, s < 0 ? COLOR.amber : COLOR.warm, 24, 10);
+    box(k, s * 4.4, 4.6, -0.62, 0.62, 0.42, 0.3, DARK, overhead);
+    box(k, s * 4.4, 4.6, -0.45, 0.5, 0.3, 0.04, 'light_panel', overhead);
+    light(k, s * 4.4, 4.6, -0.2, s < 0 ? COLOR.amber : COLOR.warm, 24, 10);
   }
   for (const z of [-0.45, -5.95])
     for (const x of [-2, 2]) k.deco('brk_lane', x, 0, z, Q);
@@ -667,7 +671,7 @@ function hall(k) {
   for (const z of [-8, -4, 4, 8])
     box(k, 0, HALL - 0.3, z, 27.6, 0.6, 0.36, DARK, overhead);
   sign(k, 'brk_sign_hall', 'southCorridor', 'n', 0, 3.42, 1.7, 0.12);
-  sign(k, 'brk_sign_exit', 'hall', 'n', 0, 5.4, 3.6);
+  sign(k, 'brk_sign_exit', 'hall', 'n', 0, 7.15, 3.6);
 }
 
 function corridors(k) {
@@ -679,13 +683,13 @@ function corridors(k) {
       lamp(
         k,
         x,
-        z,
+        z + s * 0.3,
         s > 0 ? COLOR.warm : Math.abs(x) > 30 ? COLOR.blue : COLOR.warm,
         10,
         9,
       );
-    for (let x = -34; x <= 34; x += 4) k.deco('brk_duct', x, LOW, z + s * 1.3);
-    rig(k, 'x', z - s * 0.7, -34, 34);
+    for (let x = -34; x <= 34; x += 4) k.deco('brk_duct', x, LOW, z + s * 1.05);
+    rig(k, 'x', z - s * 0.9, -34, 34);
     const outer = s > 0 ? 's' : 'n',
       inner = s > 0 ? 'n' : 's';
     // Długie ściany: ekwipunek na hakach, rury z zaworami i murale zamiast gołego muru.
@@ -784,7 +788,7 @@ function corridors(k) {
     ['mess', 'e', 0.3],
     ['kitchen', 'e', -7],
   ])
-    sign(k, `brk_sign_${t}`, 'hall', side, z, 3.05, 1.6);
+    sign(k, `brk_sign_${t}`, 'hall', side, z, 3.05, 1.6, t === 'gym' ? 0.2 : 0);
 }
 
 /** Moduł sypialny: prycza, szafki po jej prawej i skrzynia w nogach. */
@@ -834,8 +838,6 @@ function southRooms(k, placer) {
   against(k, 'met_jukebox', 'dormA', 'e', 6.6);
   against(k, 'pst_arcade', 'dormA', 'e', 5.5);
   hang(k, 'brk_kit_wall', 'dormA', 'e', 9.4, 0.6);
-  k.deco('met_lantern_garland', -31.4, 2.35, 4.2, 0);
-  k.deco('met_lantern_garland', -19.4, 2.35, 7.6, 0);
   framed(k, 'brk_rules', 'dormA', 'e', 3.6, 2.2, 1.1, 1.1);
 
   [-34.8, -32.1, -29.4, -26.7, -24, -21.3, -18.6].forEach((x, i) =>
@@ -856,7 +858,7 @@ function southRooms(k, placer) {
     [-20.5, 21.4, COLOR.warm],
   ])
     lamp(k, x, z, c, 11, 10);
-  k.deco('met_lantern_garland', -30, 2.35, 24.3, 0);
+  k.deco('met_lantern_garland', -29, 2.35, 24.3, 0);
   k.deco('blk_rug_mat', -20.4, 0, 23, Q);
   put(k, 'brk_mess_table', -20.4, 0, 22.8, Q);
   for (const x of [-33.4, -29.4]) k.deco('blk_rug_mat', x, 0, 25.1, 0);
@@ -953,7 +955,7 @@ function southRooms(k, placer) {
   against(k, 'brk_watch_booth', 'guard', 'w', 24.2);
   against(k, 'brk_rifle_rack', 'guard', 'e', 26.4);
   against(k, 'brk_lockers', 'guard', 'e', 23.8);
-  hang(k, 'brk_kit_wall', 'guard', 'e', 21.2, 0.6);
+  hang(k, 'brk_kit_wall', 'guard', 'e', 21.98, 0.6);
   against(k, 'trm_pallet_wrapped', 'guard', 's', -4.9);
   against(k, 'wh_weapon_case_stack', 'guard', 's', 4.6);
   for (const s of [-1, 1])
@@ -993,7 +995,8 @@ function southRooms(k, placer) {
   ])
     lamp(k, x, z, c, 11, 9);
   for (const x of [-4.6, 4.6]) rig(k, 'z', x, 17, 29.6);
-  sign(k, 'brk_sign_garrison', 'guard', 'n', 0, 3.7, 2.8);
+  box(k, 0, 3.05, 20.5, 2.96, 0.8, 0.1, DARK, still);
+  poster(k, 'brk_sign_garrison', 0, 3.05, 20.56, 2.8, 0.7, 0);
 }
 
 function middleRooms(k) {
@@ -1023,8 +1026,6 @@ function middleRooms(k) {
     k.deco('brk_tube_low', x, LOW, z);
   for (const x of [-21.6, -19.2, -16.8])
     put(k, 'met_training_dummy', x, 0, -7.9, 0);
-  for (const s of [-1, 1])
-    k.deco('met_lantern_garland', -31, 2.4, -5.9 + s * 3.1, 0);
   rig(k, 'x', -9.6, -35, -15);
   rig(k, 'x', -1.5, -35, -15);
   framed(k, 'brk_banner', 'gym', 'e', -9, 2.5, 1.1, 2.2, OLIVE);
@@ -1053,12 +1054,7 @@ function middleRooms(k) {
     [31.6, 1.2, COLOR.warm],
   ])
     lamp(k, x, z, c, 11, 10);
-  for (const z of [3.4, 10.2])
-    for (const x of [20.6, 32])
-      if (x + 6 < 36 || z)
-        k.deco('met_lantern_garland', Math.min(x, 29.9), 2.35, z, 0);
   beams(k, 'mess', 'z', 3.6, 'mall_slat', 0.3);
-  framed(k, 'run18_mural_feast', 'mess', 'n', 17.4, 2.45, 3.6, 2.02);
 
   // Kuchnia.
   against(k, 'brk_range', 'kitchen', 'n', 17.2, 20.2, 29.2, 32.2);
@@ -1072,7 +1068,6 @@ function middleRooms(k) {
   put(k, 'trm_crate_secure', 23.4, 0, -9.2, 0);
   for (const x of [20.9, 29.3])
     k.deco('bw_targ_hanging_rack', x, 2.55, -6.7, 0);
-  against(k, 'kz_bottle_shelf', 'kitchen', 's', 26.4);
   for (const [x, c] of [
     [19.4, COLOR.warm],
     [25.1, COLOR.amber],
@@ -1088,12 +1083,16 @@ function northRooms(k, placer) {
   // Strzelnica: strzelcy po wschodniej stronie, tarcze i kulochwyt na zachodzie.
   for (let i = 0; i < 6; i++) {
     const z = -28.9 + i * 1.94;
-    put(k, 'brk_range_booth', -21.6, 0, z, Q);
+    k.deco('brk_range_booth', -21.6, 0, z, Q);
+    for (const side of [-1, 1])
+      box(k, -21.6, 1.15, z + side * 0.9, 1.1, 2.3, 0.1, DARK, hidden);
+    box(k, -21.8, 0.49, z, 0.6, 0.98, 1.7, DARK, hidden);
     for (const x of [-24.6, -28.6, -32.6])
       k.deco('brk_lane', x, 0, z + 0.97, 0);
-    k.deco(
+    put(
+      k,
       'brk_target',
-      [-33.4, -29.6, -33.4, -31.4, -27.8, -33.4][i],
+      [-29.8, -29.6, -33.4, -31.4, -27.8, -33.4][i],
       LOW,
       z,
       Q,
@@ -1113,9 +1112,8 @@ function northRooms(k, placer) {
       6.3,
       3.54,
       'mall_slat',
+      0.36,
     );
-  const at = k.decals.length;
-  for (const d of k.decals.slice(at - 2)) d.position.x += 0.31;
   for (const x of [-32.4, -27.4]) {
     against(k, x < -30 ? 'brk_facade_b' : 'brk_facade_a', 'range', 'n', x);
     against(k, x < -30 ? 'brk_facade_a' : 'brk_facade_b', 'range', 's', x);

@@ -411,7 +411,7 @@ export function glassFacade(
   const gaps = openings.map(([a, b]) => [a, b]);
   for (const [s0, s1] of spans(start, end, gaps)) {
     // Odsunięte od prostopadłych modułów, których profile wystają do 0,20 m.
-    const inset = axis === 'z' ? 0.21 : 0;
+    const inset = axis === 'z' ? 0.21 : s0 > start ? 0.006 : 0;
     for (let y = yBottom; yTop - y >= 4.779; y += 4.8) {
       const scale = Math.min(1, (yTop - y) / 4.8);
       const width = 4 * scale;

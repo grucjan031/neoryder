@@ -18,7 +18,7 @@
     "horizontalDeg": 0.35,
     "horizontalBias": 0.15,
     "firstShotScale": 1.6,
-    "recoverDegPerS": 11,
+    "recoverDegPerS": 9,
     "adsScale": 0.7
   },
   "spreadBloom": {
@@ -33,9 +33,9 @@
     "minScale": 0.8
   },
   "headshotMultiplier": 1.8,
-  "moveSpreadScale": 1.8,
+  "moveSpreadScale": 2,
   "aimInScale": 1.15,
-  "recoilScale": 1,
+  "recoilScale": 1.56,
   "tags": ["#gun", "#laser"],
   "model": "rifle_scarx",
   "previewPitch": 0.24,

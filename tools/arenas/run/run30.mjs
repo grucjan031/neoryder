@@ -89,12 +89,13 @@ export default function generate() {
   });
   bodyBlocks(k.arena, {
     mall_shutter_grille: false,
-    mall_storefront: true,
+    mall_storefront: [[-3, 3, 0, 4.6, 0, 0.32]],
     rail_snow_drift: false,
     rail_snow_drift_long: false,
     rail_snow_drift_patch: false,
   });
-  fitBodies(k.arena);
+  // Parawany mają ciągłe skrzydła. Podział na wąskie segmenty odcina dojście na siatce 1 m.
+  fitBodies(k.arena, (d) => d.model === 'run30_screen');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

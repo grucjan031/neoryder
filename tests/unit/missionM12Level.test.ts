@@ -30,7 +30,7 @@ it('waliduje punkty celów, sześć sekcji, obejście za laserami i suche pomost
     'komora-b',
     'lacznik',
   ]);
-  expect(level.weather).toBe('indoorIndustrial');
+  expect(level.weather).toBe('sluiceHall');
   for (const o of mission.objectives)
     expect(
       level.sections.some((s) =>
@@ -81,7 +81,7 @@ it('waliduje punkty celów, sześć sekcji, obejście za laserami i suche pomost
 it('spełnia budżety oprawy, bez zastrzeżeń audytu i z prześwitem nad światłami', () => {
   expect(level.blocks.length).toBeGreaterThanOrEqual(450);
   expect(level.lights!.length).toBeGreaterThanOrEqual(40);
-  expect(level.lights!.length).toBeLessThanOrEqual(50);
+  expect(level.lights!.length).toBeLessThanOrEqual(64);
   expect(level.decor!.length).toBeGreaterThanOrEqual(120);
   expect(level.decals!.length).toBeGreaterThanOrEqual(100);
   expect(level.signs!.length).toBeGreaterThanOrEqual(12);
@@ -151,6 +151,8 @@ it('spełnia budżety oprawy, bez zastrzeżeń audytu i z prześwitem nad świat
         '#8965ff': [16, p.x < 176 ? 16 : p.x < 236 ? 21 : 8],
         '#ffc078': [22, 8],
         '#83cb77': [12, 19],
+        // Lampy naw powrotnych: bez nich połowa mapy była czarna.
+        '#ffe6c4': [40, 17],
       };
       expect([intensity, range]).toEqual(
         accents[color as keyof typeof accents],

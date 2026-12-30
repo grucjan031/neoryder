@@ -36,6 +36,7 @@ test('karta fragmentu otwiera Klaser, fragment wpasowuje się i zapisuje w meta'
   await toHub(page, 6);
   await command(page, 'legend reset');
   await command(page, 'legend give grawiton 16');
+  await command(page, 'legend give cisza 16');
   await command(page, 'legend give halny 6');
   await command(page, 'reward legendary');
   const card = page.locator(
@@ -65,6 +66,7 @@ test('karta fragmentu otwiera Klaser, fragment wpasowuje się i zapisuje w meta'
   await expect.poll(() => phase(page), { timeout: 30000 }).toBe('open');
   await expect(page.getByTestId('klaser-counter')).toHaveText('7 / 16');
   await page.waitForTimeout(600);
+  await expect(page.locator('.klaser__trade')).toBeVisible();
   await shot(page, '06-siedem-z-szesnastu');
   const board = page.getByTestId('klaser-board');
   await expect(board.locator('[data-state=owned]')).toHaveCount(7);
@@ -79,9 +81,9 @@ test('karta fragmentu otwiera Klaser, fragment wpasowuje się i zapisuje w meta'
 
   await page.keyboard.press('ArrowRight');
   await expect(page.getByTestId('klaser-name')).toHaveText('Cisza');
-  await expect(page.getByTestId('klaser-soon')).toBeVisible();
+  await expect(page.getByTestId('klaser-counter')).toHaveText('16 / 16');
   await page.waitForTimeout(1500);
-  await shot(page, '07-cisza-wkrotce');
+  await shot(page, '07-cisza-komplet');
   await page.keyboard.press('ArrowRight');
   await expect(page.getByTestId('klaser-name')).toHaveText('Grawiton');
   await expect(page.getByTestId('klaser-counter')).toHaveText('16 / 16');
@@ -99,6 +101,7 @@ test('komplet 16/16 pokazuje pieczęć i odblokowuje Halnego', async ({
   await toHub(page, 3);
   await command(page, 'legend reset');
   await command(page, 'legend give grawiton 16');
+  await command(page, 'legend give cisza 16');
   await command(page, 'legend give halny 15');
   await command(page, 'reward legendary');
   await page
@@ -150,6 +153,8 @@ async function openWeaponsTest(page: Page): Promise<void> {
   await page
     .getByLabel('Scena NEORYDER')
     .click({ position: { x: 640, y: 360 } });
+  // Klik aktywacji musi zostać obsłużony przed wybraniem broni z jednym ładunkiem.
+  await waitSimSteps(page, 8);
 }
 
 async function pressFire(page: Page): Promise<void> {
@@ -197,4 +202,55 @@ test('Grawiton i Halny działają w scenie weapons-test', async ({ page }) => {
   await waitSimSteps(page, 6);
   await shot(page, '13-halny-strzal');
   expect(errors).toEqual([]);
+});
+
+test('wymiana fragmentu na Ciszę przetrwa ponowne otwarcie Klasera', async ({
+  page,
+}) => {
+  await toHub(page);
+  await command(page, 'legend reset');
+  await command(page, 'meta data 200');
+  await command(page, 'legend give halny 2');
+  await command(page, 'klaser cisza');
+  await expect(page.getByTestId('klaser')).toHaveAttribute(
+    'data-phase',
+    'open',
+  );
+  await page.locator('[data-from="halny"]').waitFor();
+  await page.getByTestId('klaser').evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((a) => a.finished));
+  });
+  await shot(page, 'cisza-wymiana');
+  await page.locator('[data-from="halny"]').click();
+  await page.getByTestId('klaser-confirm').click();
+  await expect(page.getByTestId('klaser-counter')).toHaveText('1 / 16');
+  await page.keyboard.press('Escape');
+  await toHub(page);
+  await command(page, 'klaser halny');
+  await expect(page.getByTestId('klaser-counter')).toHaveText('1 / 16');
+});
+
+test('Cisza ujawnia gracza po cięciu w pokoju bez wrogów', async ({ page }) => {
+  await page.goto(
+    '/?scene=room-test&debug=1&fx=lite&blade=cisza&viewmodel=wall',
+  );
+  await expect
+    .poll(() => query(page, 'blade'), { timeout: LOAD_TIMEOUT })
+    .toBe('cisza');
+  await expect
+    .poll(() => query(page, 'concealed'), { timeout: SIM_TIMEOUT })
+    .toBe(true);
+  await expect(page.locator('.hud__concealed')).toBeVisible();
+  await shot(page, 'cisza-ukrycie');
+  await page
+    .getByLabel('Scena NEORYDER')
+    .click({ position: { x: 640, y: 360 } });
+  await page.mouse.down();
+  try {
+    await expect
+      .poll(() => query(page, 'concealed'), { timeout: SIM_TIMEOUT })
+      .toBe(false);
+  } finally {
+    await page.mouse.up();
+  }
 });

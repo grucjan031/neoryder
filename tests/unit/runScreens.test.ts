@@ -185,6 +185,34 @@ it('obsługuje mysz, 1/2/3 i Enter, także dla czwartego węzła', () => {
   expect(selectNode).toHaveBeenCalledTimes(5);
 });
 
+it.each(['Digit1', 'Enter'])(
+  'klawisz %s otwierający odpoczynek z mapy nie wybiera w nim opcji',
+  (code) => {
+    const screens = new HtmlRunScreens();
+    active.add(screens);
+    const rest = vi.fn();
+    const actions = {
+      selectNode: () => screens.show({ ...view, screen: 'rest' }, actions),
+      next() {},
+      menu() {},
+      rest,
+    };
+    const press = () =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { code, cancelable: true }),
+      );
+    screens.show(view, actions);
+    press();
+    expect(rest).not.toHaveBeenCalled();
+    // Sterowanie gry oznacza klawisze jako obsłużone; ekran i tak ma na nie reagować.
+    const claim = (event: Event) => event.preventDefault();
+    window.addEventListener('keydown', claim, true);
+    press();
+    window.removeEventListener('keydown', claim, true);
+    expect(rest).toHaveBeenCalledOnce();
+  },
+);
+
 it('placeholder nagrody ma Dalej; pisanie w konsoli nie uruchamia ekranu', () => {
   const screens = new HtmlRunScreens();
   active.add(screens);
@@ -236,37 +264,6 @@ it('renders real rewards and keyboard selection forwards their ids', () => {
   ]);
   window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit2' }));
   expect(chooseReward).toHaveBeenCalledExactlyOnceWith('two');
-});
-
-it('przekazuje wybrany moduł za elitę razem z wybranym implantem', () => {
-  const screens = new HtmlRunScreens();
-  active.add(screens);
-  const chooseReward = vi.fn();
-  screens.show(
-    {
-      ...view,
-      screen: 'reward',
-      offers: [{ id: 'implant', label: 'Implant' }],
-      moduleOffers: ['pierce', 'incendiary'],
-    },
-    { selectNode() {}, next() {}, menu() {}, chooseReward },
-  );
-  // Moduł za elitę wybiera się własną listą (ui-select), nie natywnym select.
-  const trigger = document.querySelector<HTMLButtonElement>(
-    '.run-screen .ui-select__trigger',
-  )!;
-  expect(trigger.dataset.value).toBe('pierce');
-  trigger.click();
-  document
-    .querySelector<HTMLElement>('.ui-select__option[data-value="incendiary"]')!
-    .click();
-  expect(trigger.dataset.value).toBe('incendiary');
-  // Pole leży pod kartami: pierwszy przycisk ekranu to oferta, a Enter na liście jej nie wybiera.
-  expect(document.querySelector('.run-screen button')?.textContent).toContain(
-    'Implant',
-  );
-  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit1' }));
-  expect(chooseReward).toHaveBeenCalledExactlyOnceWith('implant', 'incendiary');
 });
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -390,9 +387,34 @@ it('shows rest upgrade preview and omits upgrades when none are available', () =
   );
   expect(
     document.querySelectorAll('.run-screen button')[1]!.textContent,
-  ).toContain('Rzadki');
+  ).toContain('Splot');
   window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit2' }));
   expect(rest).toHaveBeenCalledWith('upgrade', 'old');
+});
+
+it('odpoczynek pokazuje tracony efekt i odnowienie nowego implantu', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  screens.show(
+    {
+      ...view,
+      screen: 'rest',
+      offers: [
+        {
+          id: 'servoTendons',
+          label: 'Serwościęgna',
+          rarity: 'common',
+          nextRarity: 'rare',
+          evolution: 'Żarowa krawędź — Cięcie podpala cel na 2 s.',
+        },
+      ],
+    },
+    { selectNode() {}, next() {}, menu() {} },
+  );
+  const card = document.querySelector('.run-screen__card')!;
+  expect(card.textContent).toContain('Oddajesz: Serwościęgna');
+  expect(card.textContent).toContain('→ Splot · Żarowa krawędź');
+  expect(card.textContent).toContain('Odnowienie · 1,5 s');
 });
 
 it('shows all summary data and dispatches navigation actions', () => {
@@ -632,4 +654,49 @@ it('leczenie podaje liczbę punktów, a w sklepie przy pełnym zdrowiu jest wył
   );
   expect(heal().textContent).toContain('masz pełne zdrowie');
   expect(heal().disabled).toBe(true);
+});
+
+it('osobne przyciski wymiany nie zmieniają skrótów wyboru i działają przez Enter', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const reroll = vi.fn();
+  const chooseReward = vi.fn();
+  const actions = {
+    selectNode() {},
+    next() {},
+    menu() {},
+    reroll,
+    chooseReward,
+  };
+  const reward = {
+    ...view,
+    screen: 'reward' as const,
+    state: { ...view.state, implantDice: 2 },
+    canReroll: true,
+    offers: ['emberEdge', 'cryoVents', 'overclock'].map((id) => ({
+      id,
+      label: id,
+    })),
+  };
+  screens.show(reward, actions);
+  const swaps =
+    document.querySelectorAll<HTMLButtonElement>('.run-screen__swap');
+  expect(swaps.length).toBe(3);
+  expect(
+    document.querySelectorAll('.run-screen__detail--cooldown')[1]?.textContent,
+  ).toBe('Odnowienie · 4 s');
+  expect(document.querySelectorAll('.run-screen__art').length).toBe(3);
+  expect(document.querySelector('.run-screen__dice')?.textContent).toContain(
+    '2',
+  );
+  swaps[1]!.focus();
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
+  expect(reroll).toHaveBeenCalledExactlyOnceWith('cryoVents');
+  expect(chooseReward).not.toHaveBeenCalled();
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit3' }));
+  expect(chooseReward).toHaveBeenCalledExactlyOnceWith('overclock');
+  screens.show({ ...reward, canReroll: false }, actions);
+  expect(document.querySelectorAll('.run-screen__swap:disabled').length).toBe(
+    3,
+  );
 });

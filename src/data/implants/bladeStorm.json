@@ -1,0 +1,25 @@
+{
+  "id": "bladeStorm",
+  "name": "Nawałnica",
+  "description": "Cięcie przenosi połowę obrażeń na drugiego wroga w promieniu 6 m.",
+  "rarity": "epic",
+  "tags": ["#melee"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#melee"]
+      },
+      "effects": [
+        {
+          "kind": "chain_on_hit",
+          "jumpRangeM": 6,
+          "damageMult": 0.5,
+          "tags": ["#elektrycznosc"]
+        }
+      ],
+      "cooldownS": 0.5
+    }
+  ]
+}

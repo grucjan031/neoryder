@@ -1,4 +1,4 @@
 {
-  "name": "Cryogenic Heat Sink Mk I",
-  "description": "Heat capacity +15, cooling rate +12%."
+  "name": "Cold Vent",
+  "description": "Overheating slows enemies within 5 m for 3 s."
 }

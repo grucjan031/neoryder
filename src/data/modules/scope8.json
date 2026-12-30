@@ -22,12 +22,12 @@
       "value": 8
     },
     {
-      "op": "set",
+      "op": "mul",
       "path": "aimInScale",
       "value": 1.8
     },
     {
-      "op": "set",
+      "op": "mul",
       "path": "aimSpreadScale",
       "value": 0.15
     }

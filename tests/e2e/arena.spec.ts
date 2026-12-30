@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { continueRoom, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 test('arena: fale startują, zabicie fali przechodzi dalej, śmierć i powtórka', async ({
   page,
@@ -41,6 +41,7 @@ test('arena: fale startują, zabicie fali przechodzi dalej, śmierć i powtórka
   // Śmierć gracza: skok do najtrudniejszej fali, gracz stoi bez obrony.
   await page.evaluate(() => window.__neoryder?.command('wave 12'));
   await expect.poll(() => q('dead'), { timeout: 120_000 }).toBe(true);
+  await continueRoom(page);
   const retry = page.getByRole('button', { name: /Jeszcze raz/ });
   await expect(retry).toBeVisible({ timeout: SIM_TIMEOUT });
   await retry.click();

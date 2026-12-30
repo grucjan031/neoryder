@@ -43,7 +43,7 @@ function buildRoomR1(k, p) {
   box(k, -5.8, Y_L0 - 0.014, 25.4, 5.4, 0.04, 5.4, MAT_CARPET, {
     walkable: false,
   });
-  p.prop('lab_locker_bench', -5.6, 25.4, Y_L0, 0);
+  coffeeTable(k, p, -5.6, Y_L0, 25.4, 1.8, 0.9);
   p.prop('off_lounge_sofa', -5.6, 23.4, Y_L0, 0);
   p.prop('off_lounge_sofa', -5.6, 27.4, Y_L0, 2);
   p.prop('off_lounge_sofa', -8.2, 25.4, Y_L0, 1);
@@ -55,7 +55,7 @@ function buildRoomR1(k, p) {
   box(k, 5.6, Y_L0 - 0.014, 26.8, 5.4, 0.04, 4.8, MAT_CARPET, {
     walkable: false,
   });
-  p.prop('lab_locker_bench', 5.4, 26.8, Y_L0, 0);
+  coffeeTable(k, p, 5.4, Y_L0, 26.8, 1.8, 0.9);
   p.prop('off_lounge_sofa', 5.4, 24.85, Y_L0, 0);
   p.prop('off_lounge_sofa', 5.4, 28.75, Y_L0, 2);
   p.prop('off_lounge_sofa', 8.0, 27.3, Y_L0, -1);
@@ -353,18 +353,18 @@ function buildAtriumA0(k, p) {
   p.prop('off_office_planter', 3.2, 8.0, Y_L0, -1);
   waistDivider(k, p, -2.1, Y_L0, -7.2, 0.32, 2.0);
   waistDivider(k, p, 2.1, Y_L0, -7.2, 0.32, 2.0);
-  p.prop('off_office_planter', 2.4, -2.2, Y_L0, -1);
+  p.prop('off_office_planter', 3.3, -4.8, Y_L0, -1);
 
   // Wyspa Zieleni #1 (NW Atrium, między Klatką #1 a szybem windy): donica z sofami wokół i ławką.
-  p.prop('off_office_planter', -4.6, -12.8, Y_L0, 0);
-  p.prop('off_lounge_sofa', -4.6, -14.2, Y_L0, 2);
-  p.prop('off_lounge_sofa', -4.6, -11.4, Y_L0, 0);
-  p.prop('mall_bench', -4.6, -10.0, Y_L0, 0);
+  p.prop('off_office_planter', -4.98, -12.8, Y_L0, 0);
+  p.prop('off_lounge_sofa', -4.98, -14.2, Y_L0, 2);
+  p.prop('off_lounge_sofa', -4.98, -11.4, Y_L0, 0);
+  p.prop('mall_bench', -4.98, -10.0, Y_L0, 0);
 
   // Wyspa Zieleni #2 (NE Atrium, po wschodniej stronie szybu windy i herbu KA): donica z sofami wokół i ławką.
-  p.prop('off_office_planter', 4.6, -12.2, Y_L0, 0);
-  p.prop('off_lounge_sofa', 4.6, -13.6, Y_L0, 2);
-  p.prop('off_lounge_sofa', 4.6, -10.8, Y_L0, 0);
+  p.prop('off_office_planter', 4.98, -12.2, Y_L0, 0);
+  p.prop('off_lounge_sofa', 4.98, -13.6, Y_L0, 2);
+  p.prop('off_lounge_sofa', 4.98, -10.8, Y_L0, 0);
   p.prop('mall_bench', 4.6, -9.4, Y_L0, 0);
 
   // Wyspa Zieleni #3A (Wschodnie Atrium naprzeciw Klatki #1): donica z sofami wokół i ławką.
@@ -554,11 +554,9 @@ function buildRoomR5(k, p) {
 
 /** R6 — Kuchnia Korporacyjna i Strefa Socjalna „Sky Lounge” (L1 NW, X ∈ [-30, -10], Z ∈ [-24, -12], y = 4.80 m). */
 function buildRoomR6(k, p) {
-  // Dwa moduły Aneksu Kuchennego, ekspresy ciśnieniowe i automaty z napojami (poza spawnem (-20, 4.8, -18)).
-  p.prop('off_kitchenette_counter', -14.5, -22.8, Y_L1, 0);
-  p.prop('off_kitchenette_counter', -20.0, -22.8, Y_L1, 0);
-  p.prop('city_vending', -25.0, -23.0, Y_L1, 0);
-  p.prop('city_vending', -26.5, -23.0, Y_L1, 0);
+  // Dwa moduły aneksu przy pełnej ścianie i ekspresy ciśnieniowe (poza spawnem (-20, 4.8, -18)).
+  p.prop('off_kitchenette_counter', -14.8, -12.7, Y_L1, 2);
+  p.prop('off_kitchenette_counter', -25.0, -12.7, Y_L1, 2);
   p.prop('off_coffee_machine', -15.5, -18.0, Y_L1, 0);
   p.prop('off_coffee_machine', -15.5, -14.5, Y_L1, 2);
   p.prop('mall_trash_bin', -11.8, -22.8, Y_L1, 0);

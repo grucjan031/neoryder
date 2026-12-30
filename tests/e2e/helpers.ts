@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import type { MetaState } from '../../src/core/metaTypes';
 
 /** Limit dla warunków zależnych od symulacji: na wolnym GPU (CI, SwiftShader) gra zwalnia. */
@@ -8,6 +8,26 @@ export const SIM_TIMEOUT = process.env.CI ? 120_000 : 60_000;
 
 /** Ładowanie pokoju z modelami .glb na SwiftShaderze może trwać ponad 30 s. */
 export const LOAD_TIMEOUT = 90_000;
+
+export async function openMissionBriefing(
+  page: Page,
+  marker: Locator,
+): Promise<void> {
+  // Ponowny klik aktywnego znacznika otwiera odprawę z pominięciem przycisku.
+  if ((await marker.getAttribute('aria-pressed')) !== 'true')
+    await marker.click();
+  await expect(marker).toHaveAttribute('aria-pressed', 'true');
+  await page
+    .getByRole('button', { name: 'Rozpocznij od odprawy', exact: true })
+    .click();
+}
+
+export async function continueRoom(page: Page): Promise<void> {
+  const hint = page.locator('.continue-prompt');
+  await expect(hint).toBeVisible({ timeout: SIM_TIMEOUT });
+  await expect(hint).toContainText('[E] Dalej');
+  await page.keyboard.press('KeyE');
+}
 
 /**
  * Czeka, aż symulacja wykona `steps` kroków (SIM_DT = 1/60 s), zamiast czekać na czas ścienny.

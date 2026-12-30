@@ -5,7 +5,7 @@ import {
   loadPayloadTest,
   payloadTest,
 } from '../../src/world/prototypes';
-import { roomDefinitions } from '../../src/world/rooms';
+import { testRoomById } from '../../src/scenes/roomTest';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { enemyRegistry } from '../../src/enemies/registry';
 import { tuning } from '../../src/core/tuning';
@@ -17,7 +17,7 @@ const clone = <T>(value: T): T => structuredClone(value);
 describe('dane prototypów S4-03', () => {
   it('ładują się i odwołują do istniejących pokoi i wrogów', () => {
     for (const def of [escortTest, payloadTest]) {
-      const room = roomDefinitions.get(def.roomId);
+      const room = testRoomById(def.roomId);
       expect(room?.arena).toBeDefined();
       for (const wave of Object.values(def.waves))
         for (const w of wave.waves)
@@ -48,7 +48,7 @@ describe('dane prototypów S4-03', () => {
   });
 
   it('więzień ma drogę do ewakuacji, a punkty spawnu leżą w siatce nawigacji', () => {
-    const room = roomDefinitions.get(escortTest.roomId)!;
+    const room = testRoomById(escortTest.roomId)!;
     const nav = new ArenaNavigation(room);
     const path = nav.path(escortTest.prisoner, escortTest.evacuation);
     expect(path.length).toBeGreaterThan(10);
@@ -61,7 +61,7 @@ describe('dane prototypów S4-03', () => {
   });
 
   it('spawn wagonowych fal jest osiągalny i trasa mieści się w pokoju', () => {
-    const room = roomDefinitions.get(payloadTest.roomId)!;
+    const room = testRoomById(payloadTest.roomId)!;
     const nav = new ArenaNavigation(room);
     const walkable = (p: { x: number; z: number }): boolean =>
       nav.path({ ...p, y: 0 }, { ...p, y: 0 }).length > 0;

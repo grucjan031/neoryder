@@ -116,6 +116,13 @@ styl: `docs/adr/0006-neon-noir.md`.
   rozbudowy), `_ambience.mjs` (dźwięk i drobne zdarzenia).
   Po zmianie generatora: `node tools/hub/kamienna/build.mjs --check`, `node tools/levels/buildM15.mjs --level` (misja M15 toczy się
   w tej samej stacji), `npm run map:qa -- hideout`, testy `hub*` i `missionM15Level`.
+  Po zmianie geometrii porównaj `npm run map:qa -- hideout hideout-expanded m15`
+  i `node tools/maps/playerProbe.mjs hideout hideout-expanded m15`.
+  Południowa rampa biegnie od x = 11 na galerii do x = 19,7 na peronie.
+  Obie pary namiotów w Dolnej mają cztery przekroje zwężające się ku kalenicy
+  i zostawiają przejście dla wózka. Wariant z drugą parą sprawdzisz przez
+  `?scene=hub&debug=1&upgrades=all&strength=384`. Szczegóły w
+  [audycie Kamiennej](../maps/audyt-2026-12-29.md#run23run27-i-kamienna).
   Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Układ, zawartość pomieszczeń i kadry kontrolne: `docs/maps/hideout.md`.
   Format pokoju:
   `playerSpawn`, `blocks` (`material`, `model` `city_*`), pola oprawy z `dressingSchema` (`theme`, `signs`, `lights`,
@@ -287,7 +294,7 @@ Trzy rzeczy podstawowe: są od pierwszego wejścia, bez zakupów.
 - **Magazyn** (x −28…−15, z −23…−14; drzwi w północnej ścianie peronu 1, obok tablicy misji; `_store.mjs`): zbrojownia za kratą, regały z numerami zatok 1–4, żywność, woda w beczkach, części, ściana słoików, waga i biurko magazyniera. Pilnuje go Rygiel z karabinem; nocą obchodzi zatoki. Ekran „STAN ZAPASÓW” (`kind: 'stock'`, `hubStock(level)`) pokazuje wodę, żywność, amunicję, części i liczbę dni, na które wystarczą: od 6 dni na poziomie 1 do 90 na poziomie 10. To opis stanu stacji, nie waluta.
 - **Sypialnia** (x 6,4…22,4, z −23…−14; drzwi obok poligonu; `_dorm.mjs`): 8 piętrowych prycz z zasłonami, piecyk, fotel, kanapa, stół, umywalki, szafki, suszarnia i półka z książkami. Mieszkają tu Flanela, Pestka, Zmora, Kilof i Mgła; śpiący mają koc i chrapią (`snore`, źródło przy Kilofie, głośniej w nocy). Wolna prycza `dorm_free` działa jak `bunk_free` (drzemka do następnej pory), a na kanapie można usiąść (`seat_dorm`).
 - **Straż** (`_guards.mjs`): Rygiel (magazyn), Kordon (brama hali), Zawias (wrota Kuźni), Flara (narożnik antresoli) i Ćwiek (obchód peronu 1 z zajrzeniem do sypialni); na poziomach 3, 6 i 9 dochodzą Stempel, Huk i Jaskółka. Straż ma bursztynową opaskę na ramieniu: to nasi, nie wrogowie.
-- **Broń w dłoniach:** pole NPC `rifle` (`HUB_RIFLES`, te same modele co broń gracza, przemalowane bez czerwieni i cyanu). `HubRifle` (`src/scenes/hubRifle.ts`) ustawia karabin w układzie ciała, a ramiona dochodzą do chwytu i łoża przez `hubArms.ts`. Trzy ułożenia — postój, marsz, rozmowa — są w `tuning.hub.rifleCarry` i przechodzą płynnie (`rifleFadeRate`). `rifle` wyklucza siedzenie, leżenie i pisanie.
+- **Broń w dłoniach:** pole NPC `rifle` (`HUB_RIFLES`, te same modele co broń gracza, przemalowane bez czerwieni i cyanu). `HubRifle` (`src/scenes/hubRifle.ts`) ustawia karabin w układzie ciała, a ramiona dochodzą do chwytu i łoża przez `hubArms.ts`. Trzy ułożenia — postój, marsz, rozmowa — są w `tuning.hub.rifleCarry` i przechodzą płynnie (`rifleFadeRate`). Broń dłuższa od chwytu do wylotu lufy niż `longReachM` ma w rozmowie osobne ułożenie `talkLong` (skosem przed ciałem), żeby lufa nie wchodziła w rozmówcę ani w podłogę. `rifle` wyklucza siedzenie, leżenie i pisanie.
 - **Zagadywanie:** strażnik mijany pierwszy raz w czasie wizyty (`guardGreetM`) mówi kwestię `guard`; między zagadywaniem jest przerwa `guardGreetPauseS`.
 - **Sprawdzenie w 30 s:** `?scene=hub&debug=1`, potem `hub tp -26.6 -15 -35 0` (magazyn), `hub tp 18.6 -15.2 45 -4` (sypialnia), `hub tp -25 -3.9 90 0` (brama), `hub talk rygiel`. Testy: `hubGuards.test.ts`, `hubLayout.test.ts`.
 
@@ -390,8 +397,10 @@ kampanii (`after`) dochodzą po misjach.
   przy `dispose`; materiały skóry, butów, koszul, spodni i rekwizytów są wspólne (klucz: kolor).
 - **Siedziska:** dla siedzących `position` oznacza punkt na podłodze pod miednicą i środkiem siedziska.
   `seat.heightM` to wysokość jego górnej powierzchni nad tym punktem, a `seat.offset` to wektor od środka tej
-  powierzchni do korzenia modelu, w lokalnych osiach NPC. `npcRootPosition` obraca offset wraz z tułowiem,
-  zachowując miednicę nad nieruchomym stołkiem. Focus i kolider pozostają przy `position`.
+  powierzchni do korzenia modelu, w lokalnych osiach NPC. `npcRootPosition` uwzględnia `scale` oraz
+  `look.girth` w X/Z. Siedzący obraca kręgosłup, zachowując miednicę nad stołkiem i nieruchome stopy.
+  Stojący zaczyna skręt od kręgosłupa do `npcSeatedBodyMaxRad`, potem obraca całe ciało.
+  Focus i kolider pozostają przy `position`.
   Pomiar `node tools/hub/measureSeatedPose.mjs` odtwarza klipy `npc_anims.glb` na `npc_civilian.glb` (ten sam
   szkielet i skala co manekin wrogów; podeszwa liczona z `civ_boots`):
   miednica `DEF-hips` ma lokalne położenie `(0,002812; 0,543908; −0,333626) m`, podeszwa `−0,000613 m`.
@@ -450,6 +459,41 @@ położenie ramion. `look.colors` (`outer`, `shirt`, `pants`) wygrywa z `shade`.
 ma też jeden element widoczny z drugiego końca hali (naramiennik, peleryna, futro, spódnica), siatkę `<id>__garb` z
 `tools/blender/residents_garb.py`; nie znika na dystansie. Po zmianie `_looks.mjs`: `build.mjs`, potem `residents.py`.
 
+### Czynności mieszkańców i skinienie
+
+W [wieczornej kryjówce](http://127.0.0.1:5173/?scene=hub&debug=1&shift=evening) każda z tych osób ma własną pętlę zamiast ogólnych wstawek bezczynności.
+Wpisz polecenie w konsoli debug i obserwuj przez 12 s. Jeśli uczestnik właśnie mówi, poczekaj na koniec kwestii.
+Punkty obserwacji dotyczą układu wieczornego. Na innych zmianach rozstrzygają aktualna poza i zajęcie.
+
+| Postać | Czynność | Klip | Punkt obserwacji |
+| --- | --- | --- | --- |
+| Szron | Zatrzymuje patrol dłonią i wskazuje kierunek | `directPatrol` | `hub tp -23.41 -9.3 300 -12` |
+| Bajt | Sprawdza i dwukrotnie stuka w lewy nadgarstek | `checkWrist` | `hub tp 5.07 20.77 -75 -19` |
+| Bogna | Odmierza rozpiętość dłońmi, śledzi oba końce wzrokiem | `measureSpan` | `hub tp 9.23 -10.98 260 -12 5.5` |
+| Lena | Przykłada dłoń do ucha, daje znak drugą ręką | `monitorRadio` | `hub tp 9.57 17.98 15 -19` |
+| Teo | Odtwarza ruch hamowania przy pulpicie motorniczego | `pullBrake` | `hub tp -0.65 9.63 200 -19` |
+| Marek | Prezentuje towar i zaprasza do straganu | `pitchGoods` | `hub tp -10.55 8.33 200 -12` |
+| Kaja | Wyciąga dłonie do ognia i rozciera je | `warmHands` | `hub tp -15.44 -8.34 45 -19` |
+| Bruno | Rozciąga barki, unosi ręce i przechyla tułów | `stretchShoulders` | `hub tp -14.96 -8.34 315 -19` |
+| Łucja | Dwukrotnie otrzepuje rękawy | `shakeSleeves` | `hub tp 10.07 -10.32 80 -12 5.5` |
+| Wiesia | Osłania oczy dłonią i przeszukuje wzrokiem halę | `scanGallery` | `hub tp 23 -8.7 0 -12 5.5` |
+
+- `src/data/hub/npcActivities.json` przypisuje czynność do id. `npcActivitySchema` sprawdza typ pozy, czas pętli i rosnące klucze.
+  Każdy klucz to `[sekundy, [pochylenie, skręt, opuszczenie głowy, kierunek głowy], lewa, prawa]`.
+  Kąty są w stopniach. Dłoń to `null` dla pozy bazowej lub `[x, y, z, dx, dy, dz]` dla nadgarstka w cm
+  względem rzutu miednicy na podłogę i kierunku palców. +X prowadzi w lewo postaci, +Z do przodu.
+  `maxTurnRad` ogranicza obrót przy przeszkodach u Bruna i Marka.
+- `hubNpcActivity.ts` rozwiązuje ramiona przez `hubArms.ts` raz przy ładowaniu na kopii po dopasowaniu barków.
+  Pętla ma dziewięć ścieżek obrotu i domyka się na pierwszym kluczu. Korzysta z dotychczasowego miksera, fazy i tempa danej osoby,
+  bez dodatkowych siatek. Sen, leżenie, trasa, klawiatura, karabin i niezgodna poza wykluczają tę warstwę.
+  Mówienie przełącza na gestykulację. Przerwane przejście zachowuje wagi i fazę. Sprawdź `hub talk bruno` podczas rozciągania.
+- Na tym samym poziomie po złapaniu kontaktu wzrokowego w promieniu `npcNodRangeM` (2,8 m, tolerancja `npcNodConeRad` 0,65 rad)
+  wolny NPC kiwa głową raz przez `npcNodDurationS` (0,68 s, `npcNodRad` 0,21 rad). Ponowne skinienie wymaga
+  odejścia poza `npcTurnRangeM` lub zmiany piętra. Marsz, rozmowa i sterowane scenki mają pierwszeństwo.
+  `query('hubNpcHeads')` podaje `activity` i wagę `nod`. `query('npcs')` zachowuje nazwę bazowego klipu GLB.
+- `hubNpcActivities.test.ts` mierzy domknięcie, ruch kończyn i odstęp próbek głowy, łokci, dłoni i palców od bloków
+  także przy skręcie. `hubSeating.test.ts` odtwarza skalę sylwetki. Ręcznie sprawdź ubranie, palce i dekoracje bez koliderów.
+
 ### Skala, trasy i podsłuchane rozmowy
 
 - `scale` jest opcjonalne (0,55–1,15; domyślnie 1; Ola: 0,68, Staś: 0,6). Skaluje model, promień i wysokość
@@ -475,6 +519,9 @@ ma też jeden element widoczny z drugiego końca hali (naramiennik, peleryna, fu
   `npcAnimFadeS`; klipy stanów, także `PickUp_Table` i `Punch_*`, są zapętlone. Użycie miski uruchamia
   klip `Interact` Heli przy podaniu i odebraniu ramenu (patrz „Ujęcia interakcji”). Ekstraktor zeruje
   poziome translacje kości `root` w `Walk_Loop` i `Jog_Fwd_Loop`: przesunięcie pochodzi tylko z trasy.
+  Fazę tych dwóch klipów wyznacza przebyta droga interpolowana z kroku symulacji, z przesunięciem według id.
+  Pełny cykl to `npcWalkCycleM` (1,44 m) lub `npcJogCycleM` (5,5 m) razy skala modelu w osi Z.
+  Podczas sterowanej zabawy dzieci z kotem czas klipu prowadzi mikser.
 - Wstawki animacji (`NPC_IDLE_VARIETY`, `src/world/hubNpcs.ts`): NPC bez trasy, którzy nie mówią (dymek
   ani podsłuchana rozmowa), co `tuning.hub.npcIdleVarietyS` ([18, 45] s; pierwsza wstawka z losowym
   przesunięciem) grają przez `npcIdleVarietyLenS` ([3, 5] s) klip z puli bazowej (`Idle_Loop` →
@@ -504,6 +551,7 @@ ma też jeden element widoczny z drugiego końca hali (naramiennik, peleryna, fu
   start i przerywa aktywną rozmowę. Kwestia trwa `chatterLineBaseS + chatterLineCharS * text.length`,
   między kwestiami jest `chatterGapS`.
   Rozmowa czeka, aż wszyscy uczestnicy będą najwyżej `chatterSpreadM` (9 m) od siebie, a chodzący przystają do jej końca (`holds`).
+  Rozmowa i powitanie z innego piętra (różnica wysokości ponad `chatterFloorM`, 2,6 m) nie docierają do gracza: strop je tłumi.
   Wybór: najpierw rozmowy słyszane najrzadziej, przy remisie te o ostatniej misji (`until`), potem najbliższe — grupa przechodzi przez wszystkie tematy, zanim
   powtórzy pierwszy. Po ostatniej kwestii odnowienie tej rozmowy trwa `chatterCooldownS` (240 s), a inne rozmowy
   z tymi samymi NPC czekają `chatterGroupGapS` (25 s). Wyjście poza promień + `chatterExitMarginM` przerywa; powrót zaczyna od pierwszej kwestii.
@@ -846,14 +894,9 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
 `src/ui/hub/missionsPanel.ts` (+ `missionsPanel.css`), `createMissionsPanel`; teksty `src/data/ui/missions.pl.json`
 (sekcja `missions`), `missionDialogue.pl.json` i `modes.pl.json`. Kampania i tryby: [missions.md](missions.md), [modes.md](modes.md).
 
-- Karta sektora u góry: domyślnie „Kurogane Arms” (nazwa i krótki opis); po wyborze misji lub trybu pokazuje jego tytuł i opis.
-- Lista wyboru: opcjonalne „Kontynuuj misję · <tytuł>” (gdy istnieje zapis misji; → `?scene=mission&mission=<id>&continue=1`), przyciski misji kampanii
-  posortowane po `number`: „NN · Tytuł — stan” (obecnie 01 Maszty, 03 List przewozowy, 06 Odlewnia), gdzie stan to „Wkrótce” (misja bez `level`),
-  „Zablokowane · Wymagane misje: <id, …>” (nieukończone `requires`), „Ukończona” albo „Dostępna” (przyciski niedostępne są `disabled`),
-  „Zwykły run”, nagłówek „Tryby areny” i przyciski „Przejęcie”, „Szturm”, „Kradzież rdzenia” (lista „wkrótce” jest pusta).
-- Wybór misji pokazuje odprawę zamiast listy i poziomów: nagłówek „Odprawa · <tytuł>”, kwestie dialogu (`dialogueLines`), opcjonalna wstawka (`interlude`:
-  tytuł i kwestie), „Wróć do tablicy”; przycisk startu zmienia podpis na „Rozpocznij misję”. „Zwykły run” przywraca „Rozpocznij run”; tryby zmieniają podpis na
-  „Rozpocznij Przejęcie” / „Rozpocznij Szturm” / „Rozpocznij Kradzież rdzenia”.
+- Tablica zaczyna od dostępnej misji fabularnej o najwyższym `number` (wlicza ukończone). „Fabuła” wraca do tej pozycji. Odświeżenie stanu, w tym odczyt rekordów, zachowuje wybraną kartę. W karuzeli po fabule są przyjęte zlecenia, zwykły run i tryby. Pasek nad kartą daje też skróty do runu i trybów. Zapis misji dodaje „Kontynuuj misję · <tytuł>” → `?scene=mission&mission=<id>&continue=1`.
+- Znacznik wybiera kartę, ponowne użycie dostępnego znacznika lub „Rozpocznij od odprawy” otwiera `MissionDialogue` z opcjonalnym przerywnikiem. Odprawa ukrywa poziomy, pokazuje pełny opis oraz „Rozpocznij misję”. „Wróć do tablicy” i Esc/B przywracają kartę, seed i fokus przycisku. Ukończoną misję fabularną można też uruchomić „Na czas”. Przycisk mieści rekord i medal.
+- Karta „Run po mieście” pozwala wybrać skład drużyny, poziom zagrożenia i seed. Zestaw wrogów jest losowany dla każdej mapy. Karty pięciu trybów z `src/data/modes/locked.json` można obejrzeć w karuzeli. Karta i nieaktywny przycisk startu pokazują „Dostępne wkrótce” także po ukończeniu kampanii.
 - Poziomy zagrożenia 0..ostatni z `threat.json` (0 Rutyna, 1 Podwyższona czujność, 2 Alarm, 3 Wzmocniony patrol, 4 Obława, 5 Stan wyjątkowy, 6 Blokada
   dzielnicy, 7 Pełna mobilizacja, 8 Nocna czystka, 9 Zero tolerancji, 10 Totalna blokada) jako przyciski „Poziom N · nazwa” pod nagłówkiem „Poziom zagrożenia”.
   Poziomy `<= threat.max` są aktywne, wyższe
@@ -864,7 +907,7 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
   `budgetMult − 1`; poziom bez modyfikatorów: „Bez modyfikatorów wrogów”), „Nagrody +N%” (`rewardMult − 1`; przy 1: „Nagrody bez premii”) i „+K NOX za
   zwycięstwo” (`victoryData`, tylko gdy `> 0`).
 - Pole opcjonalnego seeda („Seed (opcjonalnie)”, placeholder „losowy”) i przycisk startu → `navigate('?' + params)`, gdzie `loadout=meta`,
-  `scene` = `mission` (wybrana misja ma `level`) albo `run`, `seed` = wpisany albo losowy (jeśli wybrano tryb areny i seed pusty — brak `seed`),
+  `scene` = `mission` (wybrana misja ma `level`) albo `run`, `seed` = wpisany albo losowy (zwykły run z pustym polem dostaje też `randomSeed=1`),
   `mission=<id>` dla misji, `mode=<id>` dla trybu; host dokleja `debug=1`. Losowy seed to 4 liczby hex z `crypto.getRandomValues` połączone `-`
   (to UI, nie symulacja). Run czyta wybrany poziom z meta (`RunScene`, `loadout=meta`).
 - Testy: `tests/unit/missionsPanel.test.ts`; e2e: `hub.spec.ts` (`meta threat 2` → wybór → run z `threatLevel` 2).
@@ -889,10 +932,6 @@ i tekst w ciepłej bieli. Przy pierwszym wejściu po runie z Danymi lub Rdzeniam
 w `lastRuns[].rewards` pasek pokazuje oba objaśnienia przez 6000 ms (stała UI).
 Flaga `neoryder.ui.currencyHint` w localStorage zapobiega powtórzeniu;
 przy niedostępnym storage działa flaga sesji. `dispose()` usuwa timer.
-
-Tablica misji ukrywa nagłówek „Poziom zagrożenia” po wyborze misji i przywraca
-go po „Wróć”. Nagłówek odprawy (`briefingHeading`) jest osobnym elementem.
-Regresję sprawdza `tests/unit/missionsPanel.test.ts`.
 
 ## Reakcje na powrót
 

@@ -65,8 +65,8 @@ const weaponFields = {
   grip: weaponGripSchema.optional(),
   /** Przyrządy mechaniczne w metrach w układzie modelu FPP. */
   ironSight: ironSightSchema.optional(),
-  aimInScale: z.number().finite().positive().optional(),
-  aimSpreadScale: z.number().finite().positive().optional(),
+  aimInScale: z.number().finite().positive().default(1).optional(),
+  aimSpreadScale: z.number().finite().positive().default(1).optional(),
   aimSensitivityScale: z.number().finite().positive().optional(),
   /** Odrzut broni w widoku FPP jako ułamek bazowego (kompensator, chwyt przedni). */
   recoilScale: z.number().finite().positive().optional(),
@@ -277,7 +277,28 @@ export const weaponSchema = z.discriminatedUnion('fireMode', [
     chainRadiusM: z.number().positive(),
     chainFalloff: z.number().min(0).max(1),
   }),
-  z.object({ ...projectileFields, fireMode: z.literal('projectile') }),
+  z.object({
+    ...projectileFields,
+    fireMode: z.literal('projectile'),
+    tripwire: z
+      .strictObject({
+        durationS: z.number().finite().positive(),
+        minSpanM: z.number().finite().positive(),
+        maxSpanM: z.number().finite().positive(),
+        damageScale: z.number().finite().positive(),
+        radiusM: z.number().finite().positive(),
+        offsetM: z.number().finite().positive(),
+      })
+      .refine((d) => d.minSpanM < d.maxSpanM && d.offsetM > d.radiusM)
+      .optional(),
+    echo: z
+      .object({
+        delayFraction: z.number().positive().lt(1),
+        damageScale: z.number().finite().positive(),
+      })
+      .strict()
+      .optional(),
+  }),
   z
     .object({
       ...weaponFields,
@@ -292,6 +313,17 @@ export const weaponSchema = z.discriminatedUnion('fireMode', [
   z.object({
     ...projectileFields,
     fireMode: z.literal('lob'),
+    draw: z
+      .strictObject({
+        durationS: z.number().positive(),
+        windowS: z.number().positive(),
+        perfectScale: z.number().gt(1),
+        minDamage: z.number().positive().max(1),
+        minSpeed: z.number().positive().max(1),
+        minRadius: z.number().positive().max(1),
+        visualScale: z.number().positive(),
+      })
+      .optional(),
     sticky: z.literal(true).optional(),
     cluster: z
       .strictObject({
@@ -326,6 +358,15 @@ export const weaponSchema = z.discriminatedUnion('fireMode', [
     ...projectileFields,
     fireMode: z.literal('spread'),
     pellets: z.number().int().min(2),
+    momentum: z
+      .object({
+        distanceM: z.number().finite().positive(),
+        maxSpeed: z.number().finite().positive(),
+        damageScale: z.number().finite().min(1),
+        spreadScale: z.number().positive().max(1),
+      })
+      .strict()
+      .optional(),
   }),
   z.object({
     ...projectileFields,
@@ -340,7 +381,21 @@ export function loadWeapon(data: unknown): WeaponDefinition {
   const result = weaponSchema.safeParse(data);
   if (!result.success)
     throw new Error(`Nieprawidłowe dane broni: ${result.error.message}`);
-  return result.data;
+  const def = result.data;
+  if (
+    def.fireMode === 'lob' &&
+    def.draw &&
+    (!def.noOverheat ||
+      def.ironSight ||
+      def.automatic ||
+      def.burst ||
+      def.singularity ||
+      def.sticky)
+  )
+    throw new Error(
+      'Naciąg wymaga pojedynczego impulsu bez ciepła i przyrządów.',
+    );
+  return def;
 }
 
 export function loadWeaponDefinitions(

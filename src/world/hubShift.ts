@@ -88,7 +88,6 @@ const shiftTextSchema = z
     conversations: npcTextsSchema.shape.conversations.unwrap(),
   })
   .strict();
-export type HubShiftText = z.infer<typeof shiftTextSchema>;
 
 const byId = <T extends { id: HubShift }>(list: readonly T[], what: string) => {
   const map = new Map(list.map((item) => [item.id, item]));

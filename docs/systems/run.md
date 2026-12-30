@@ -2,11 +2,11 @@
 
 Moduł `src/world/run.ts` odpowiada za czystą logikę stanu pętli runu (ADR 0005 pkt 4, 7, 9, 10) bez zależności od Three.js ani DOM.
 
-Na tablicy misji w kryjówce zwykły run ma wybór dzielnicy. Domyślnie gracz wyrusza do Kurogane. Ukończenie `m07-nocny-dyzur` w kampanii odblokowuje Bulwar Helixy Dynamics. Obie trasy mają osiem warstw. Ustawienie `lastDistrict` zapamiętuje wybór, a przy kontynuacji źródłem dzielnicy jest `sectorId` checkpointu. Starszy zapis bez identyfikatora wskazuje Kurogane. Misje, areny i wyzwanie dnia zachowują własne reguły startu.
+Run nie ma wyboru dzielnicy (usunięty 28.12.2026). Mapa sektora i ekonomia pochodzą z `kurogane.json`, a każda mapa walki i elity losuje jeden z dwóch zestawów wrogów: Kurogane albo Bulwar (`pickEnemySector(seed, nodeId)` w `src/world/sectors.ts`: pule, budżet fal, gwarancja elity). Zestaw zależy tylko od seeda i węzła, więc wczytanie runu daje tych samych wrogów. Misje, tryby i wyzwanie dnia mają stały zestaw. Stary zapis z `sectorId: bulwar` gra do końca z samym zestawem Bulwaru. Zapis bez identyfikatora wskazuje Kurogane.
 
-Na Bulwarze ochroniarze i sanitariusze Helixy wchodzą do fal przez jawne pule sektora. Wspólny planer dodaje do ostatniej fali każdej elity jednego Egzekutora. Boss `securityChief` i jego przywołania pochodzą z pokoju i faz bossa.
+W zestawie Bulwaru ochroniarze i sanitariusze Helixy wchodzą do fal przez jawne pule sektora. Wspólny planer dodaje do ostatniej fali każdej elity jednego Egzekutora. Boss `securityChief` i jego przywołania pochodzą z pokoju i faz bossa.
 
-Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=room-test&debug=1&room=` z identyfikatorem `combatClinic`, `combatMarketDeck` lub `eliteTerrace`. Podgląd tablicy: `?scene=hub&debug=1` i komenda `hub open missions`.
+Podgląd samego zestawu Bulwaru na wszystkich mapach runu: `?scene=run&sector=bulwar&debug=1`. Podgląd tablicy: `?scene=hub&debug=1` i komenda `hub open missions`.
 
 ## Odpowiedzialności
 
@@ -17,12 +17,11 @@ Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=roo
   - `restore(state)` waliduje stan, ustawia ekran `map`, uznaje wpisy `visited` poza zdarzeniami za wyczyszczone i emituje `run_started`. `restoreEnded(state, summary)` odtwarza zakończony run od razu na `summary`, bez ponownego `run_ended`.
   - `selectNode(id)` (tylko ekran `map`) dopuszcza węzeł warstwy 1 (gdy `currentNodeId === null`) albo węzeł z `next` bieżącego; w trybie (`modeId`) dopuszczony jest wyłącznie bieżący, jedyny węzeł (można go wybrać ponownie). Zapamiętuje migawkę stanu sprzed wejścia, zeruje licznik zarobku pokoju, dopisuje węzeł do `visited`, przechodzi do `event` dla zdarzeń lub `room` dla pozostałych węzłów, cele misji tego węzła zmieniają `pending` → `active`, emituje `node_selected { nodeId, type }`.
   - `resolveEvent(choiceId, economy)` przyjmuje dostępny wybór raz. Zapisuje skutki i id, emituje `run_event` i pozwala wrócić na mapę. [Zdarzenia](runEvents.md) nie zwiększają `roomsCleared`. Opcjonalne `events`, `boons` i `nextFight` nie wymagają migracji. Odczyt odrzuca nieznane id zdarzeń i skutków.
-  - `completeRoom(roomState?, puzzleOutcome?)` (tylko ekran `room`) zwraca `false`, gdy w misji któryś cel węzła nie jest `done`. Zapisuje opcjonalne `{ hp, energy }` z `RoomScene.exportState()` (obcięte do >= 0), zalicza przejście przez węzeł (pominięta zagadka nie liczy się do `roomsCleared`; pominięcie jest odrzucane w węźle z celami misji, w finale i w trybach) i wybiera ekran według poniższych reguł.
+  - `completeRoom(roomState?)` (tylko ekran `room`) zwraca `false`, gdy w misji któryś cel węzła nie jest `done`. Zapisuje opcjonalne `{ hp, energy }` z `RoomScene.exportState()` (obcięte do >= 0), zalicza przejście przez węzeł i wybiera ekran według poniższych reguł.
     - tryb (`modeId`) → `finish('victory')`;
     - misja i węzeł `fixed.final` → `finish('victory')`;
     - `combat` i `elite` przechodzą do `reward`. Elita przyznaje także `eliteBonusCredits`.
     - `shop` przechodzi do `shop`, a `rest` do `rest`.
-    - `puzzle` przechodzi do `reward` po rozwiązaniu i do `map` po pominięciu. Nagroda zagadki korzysta z `rewardWeights.puzzle` i ogólnych reguł wyboru implantu.
     - `boss` przechodzi do `reward` w misji bez finału. Poza misją wywołuje `finish('victory')`.
   - `returnToMap()` (aliasy `completeReward()`, `leaveShop()`, `leaveRest()` sprawdzają właściwy ekran) zamyka `reward | shop | rest` i wraca na `map`.
   - `updateObjectives(objectives, progress)` kopiuje stan celów z pokoju do `RunState` (tylko w misji i aktywnym runie).
@@ -44,11 +43,11 @@ Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=roo
   - Po przejściu na `summary` run jest nieaktywny: statystyki, Kredyty i implanty ignorują zdarzenia.
   - `serialize()` zwraca głęboką kopię `RunState` (z `roomCredits`, jeśli niepuste), a `restore(state)` waliduje ją schematem zod `runStateSchema` (m.in. unikalność implantów i talentów, obecność `currentNodeId` i `visited` w mapie).
 
-## Zapis runu (`RunSave`, wersja zapisu 6) — F3-06
+## Zapis runu (`RunSave`, wersja zapisu 16) — F3-06
 
-Moduł `src/core/save.ts` przechowuje `RunSave` z pełnym `run: RunState` (walidowany `runStateSchema` z `src/world/run.ts`); `SAVE_VERSION = 6` jest wspólna dla meta, runu i rekordu misji (ADR 0005 pkt 5):
+Moduł `src/core/save.ts` przechowuje `RunSave` z pełnym `run: RunState` (walidowany `runStateSchema` z `src/world/run.ts`); `SAVE_VERSION = 16` jest wspólna dla meta, runu i rekordu misji (ADR 0005 pkt 5):
 
-- **Struktura:** `{ saveVersion: 6, seed, startedAt (= startedAtMs), run: RunState, ended?: { runId, summary } }`. `runId` = `"<seed>:<startedAtMs>"`. Pole `ended` oznacza run zakończony, ale nierozliczony z meta; brak pola = run w toku. `SaveStore` (pamięć i IndexedDB): `saveRun`, `loadRun`, `clearRun`, a osobno rekord misji liniowej (`loadMission`, `saveMission`, `clearMission`; patrz `missions.md`).
+- **Struktura:** `{ saveVersion: 16, seed, startedAt (= startedAtMs), run: RunState, ended?: { runId, summary } }`. `runId` = `"<seed>:<startedAtMs>"`. Pole `ended` oznacza run zakończony, ale nierozliczony z meta; brak pola = run w toku. `SaveStore` (pamięć i IndexedDB): `saveRun`, `loadRun`, `clearRun`, a osobno rekord misji liniowej (`loadMission`, `saveMission`, `clearMission`; patrz `missions.md`).
 - **Migracje runu:** 1→2 szkielet v1 (tylko `seed` i `startedAt`) staje się brakiem runu (`loadRun()` zwraca `null` bez ostrzeżenia); 2→3 dopisuje `loadout` (kopia presetu z `loadoutId`, nieznany preset = zapis nieczytelny), `talents: []`, `threatLevel: 0`; 3→6 bez zmian danych. Migracje meta: 2→3 stan startowy meta, 3→4 `campaign { completed: [], pendingDebrief: null }`, 4→5 `achievements`, 5→6 bez zmian.
 - **Ochrona danych gracza:**
   - Zapis z przyszłej wersji (`saveVersion > SAVE_VERSION`) zwraca `null` z ostrzeżeniem i blokuje nadpisanie oraz skasowanie, pozostawiając dane nietknięte.
@@ -61,14 +60,14 @@ Testy jednostkowe: `tests/unit/run.test.ts`, `tests/unit/save.test.ts` (`npm tes
 # F3-11: nagrody i ekonomia
 
 Po `room_cleared` w pokojach `combat` i `elite` scena `RunScene` czeka
-`tuning.run.rewardDelayS` (domyślnie 1 s, dostępne w lil-gui), zanim kończy
-pokój i pokazuje wybór implantu. Odliczanie korzysta z czasu symulacji w `step`;
-w tym czasie pokój nadal jest krokowany i renderowany, gracz może się poruszać,
-a efekty śmierci wrogów dogrywają się. Ponowne `room_cleared` nie resetuje
-odliczania, a koniec runu je anuluje. Komenda `run clear` korzysta z tego samego
-opóźnienia. Sklep, odpoczynek i podsumowanie zachowują dotychczasowe przejścia.
-`tests/unit/runScene.test.ts` sprawdza zdarzenie i komendę, brak nagrody przed
-upływem sekundy oraz dalsze kroki pokoju.
+`tuning.run.rewardDelayS` (domyślnie 1 s czasu symulacji). W zwykłym runie
+pojawia się wtedy „[E] Dalej”. Gracz może spokojnie obejść mapę i zebrać łupy.
+Dopiero nowe naciśnięcie akcji `power2` poza lokalną interakcją kończy pokój
+i otwiera wybór implantu. Eksport zasobów następuje w chwili wyjścia.
+Drugie `room_cleared` nie resetuje odliczania, a śmierć anuluje wybór.
+Komenda `run clear` działa tak samo. Do tego czasu obowiązuje zwykły checkpoint
+pokoju. Po śmierci lub zwycięstwie wynik jest już utrwalany, a E otwiera
+podsumowanie. Szczegóły wyjątków opisuje [host runu](runScene.md).
 
 Logika bez DOM: `src/progression/rewards.ts`, `shop.ts`, `rest.ts` oraz
 `runEconomy.ts`. `RunEconomy` używa jawnego API `RunManager` i `ImplantSystem`;
@@ -77,16 +76,18 @@ obliczanie maksimum zdrowia i zmiany implantów przechodzą przez `Stats`.
 Po combat/elite gracz wybiera jeden z trzech różnych implantów. Posiadane id są
 wykluczone. Algorytm losowania (`drawImplants`), deterministyczny dla seeda:
 pula (implanty nieposiadane) jest sortowana rosnąco po id; dla każdej z (do) trzech
-pozycji: z rzadkości `common, rare, epic, legendary`, które mają jeszcze implant w puli
+pozycji: z rzadkości `common, rare, epic`, które mają jeszcze implant w puli
 i wagę > 0 w `rewardWeights[typ węzła]`, losowana jest rzadkość (`rng.next() * suma wag`,
 odejmowanie kolejnych wag w tej kolejności), następnie `rng.pick` z implantów tej
 rzadkości (w kolejności id), a wylosowany wypada z puli. Gdy żadna rzadkość nie jest
 dostępna, losowanie się kończy (mniej niż trzy oferty). Całkowicie pusta oferta daje
-Kredyty w wysokości `economy.puzzleCredits` zamiast implantu. Strumień:
+Kredyty w wysokości `economy.emptyRewardCredits` zamiast implantu. Strumień:
 `new Rng(seed).fork('reward:<nodeId>')`. Oferta jest losowana raz na węzeł i
 pamiętana w pamięci (po wczytaniu zapisu losowana ponownie z tym samym strumieniem, ale
 już względem aktualnie posiadanych implantów). Zdarzenie `reward_offered` jest emitowane
 raz dla danego ekranu nagrody.
+
+Po pierwszej wymianie checkpoint zachowuje `implantOffer` (węzeł, karty i historia pokazywanych id) oraz `implantDice`. Po ponownym przejściu tego pokoju wracają te same karty. Replay zapisuje `reroll(id)`, a strumień `reroll:<nodeId>:<liczba dotąd pokazanych>` wyklucza całą historię oraz posiadane implanty. Odebranie nagrody czyści ofertę. Początkowa pula to 2 plus poziom Zapasowej kostki. Migracja 15→16 zamienia dawne warianty na karty bazowe także w nierozliczonym wyniku, za kolizje przydziela wolne karty do wyczerpania katalogu. Migracja obejmuje też implanty punktu kontrolnego misji. Zapis meta przechodzi bez zmian.
 
 Sklep losuje trzy implanty tym samym algorytmem przez `new Rng(seed).fork('shop:<nodeId>')`
 i `rewardWeights.shop`. Ceny według rzadkości (`economy.shopPrices`), cena leczenia
@@ -104,11 +105,11 @@ pasywnego; zwiększenie maksimum przez implant zachowuje regułę dodania różn
 
 RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 4, Bulwar 4; liczą się zabójstwa gracza, sojuszników drużyny i drona sojuszniczego)
 oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30). `RunEconomy.maxHealth()` uwzględnia talenty, sprzęt EQ2 i implanty (spójnie z `RunManager.newRun`).
-Pusta pula implantów daje `puzzleCredits` = 60. Wszystkie wartości są w sekcji `economy`
-sektora. Tymczasowe ekrany pokazują rzeczywiste oferty i ceny, obsługują
-mysz, 1/2/3, Enter oraz Tab dla dalszych opcji. Docelowy styl pozostaje dla F3-14.
+Pusta pula implantów daje `emptyRewardCredits` = 60. Wszystkie wartości są w sekcji `economy`
+sektora. Ekran nagrody obsługuje mysz, dotyk i pad. Klawisze 1/2/3 wybierają
+karty, Tab przełącza między kartami i przyciskami wymiany, a Enter zatwierdza.
 
-Sprawdzenie ręczne: `?scene=run&debug=1&seed=economy`, `run clear`, wybór nagrody,
+Sprawdzenie ręczne: `?scene=run&debug=1&seed=economy`, `run clear`, E po sekundzie, wybór nagrody,
 `credits 500`, wejście do sklepu, zakup i leczenie, następnie odpoczynek i ulepszenie.
 `implant <id>` działa na mapie oraz w aktywnym pokoju; `credits <n>` działa w runie.
 

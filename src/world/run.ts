@@ -6,10 +6,11 @@ import {
   type EventResult,
 } from '../progression/runEvents';
 import { runEvents, type RunEvent } from './runEventSchema';
+import { tuning } from '../core/tuning';
+import { perkParams } from '../progression/talentSchema';
 import { dailyChallenge } from './dailyChallenge';
 import { resolveGear } from '../progression/gear';
 import type { PowerLevels } from '../combat/powers/powerSchema';
-import { moduleDefinitions } from '../progression/moduleSchema';
 import { allyDefinitions } from '../allies/allySchema';
 import { allyStats } from '../allies/progression';
 import type { MetaState } from '../core/metaTypes';
@@ -46,7 +47,6 @@ import { resolveTalents } from '../progression/talents';
 import type { Loadout } from '../progression/loadout';
 import type { PerkCounters } from '../progression/perks';
 import type { SectorDefinition } from './sectorSchema';
-import type { PuzzleOutcome } from './grabPuzzle';
 
 export const RUN_SCREENS = [
   'map',
@@ -91,6 +91,10 @@ export interface NewRunOptions {
   gear?: RunState['gear'];
   /** Poziomy spelli z kryjówki; domyślnie wszystkie 1. */
   powerLevels?: PowerLevels;
+  /** Kolejka map z poprzednich runów; domyślnie losowanie zależy tylko od seeda. */
+  recentRooms?: readonly string[];
+  /** Mapy pokonanych bossów; domyślnie boss losuje się z całej puli. */
+  defeatedBosses?: readonly string[];
   /** Poziom zagrożenia; domyślnie 0. */
   threatLevel?: number;
   /** Id członków drużyny gracza (już sprawdzone przez wołającego); domyślnie brak. */
@@ -370,6 +374,12 @@ export class RunManager {
           }
         : {}),
       seed,
+      ...(options.recentRooms?.length
+        ? { recentRooms: [...options.recentRooms] }
+        : {}),
+      ...(options.defeatedBosses?.length
+        ? { defeatedBosses: [...options.defeatedBosses] }
+        : {}),
       sectorId: this.sectorIdOverride ?? map.sectorId,
       loadoutId,
       loadout: structuredClone(loadout),
@@ -389,6 +399,12 @@ export class RunManager {
       credits: 0,
       ...(squad.length ? { squad } : {}),
       implants: [],
+      implantDice:
+        Math.max(0, Math.floor(tuning.run.implantDice)) +
+        (talents.includes('spareDie') ? perkParams('spareDie').dice : 0) +
+        (talents.includes('spareDieMaster')
+          ? perkParams('spareDieMaster').dice
+          : 0),
       stats: {
         kills: 0,
         headshotKills: 0,
@@ -441,6 +457,8 @@ export class RunManager {
     const node = this.nodeIndex.get(id);
     if (!node) return false;
 
+    if (this.currentState.implantOffer?.nodeId !== id)
+      delete this.currentState.implantOffer;
     this.beforeRoom = this.serialize();
     this.roomEarned = 0;
     this.currentState.currentNodeId = node.id;
@@ -468,14 +486,10 @@ export class RunManager {
    * - `combat` / `elite` → `reward` (dla elity nalicza też bonus Kredytów, jeśli skonfigurowano),
    * - `shop` → `shop`,
    * - `rest` → `rest`,
-   * - `puzzle` → `reward` po rozwiązaniu lub `map` po pominięciu,
    * - `boss` → `summary` (`finish('victory')`).
    * Opcjonalny `roomState` zapisuje zdrowie i energię na wyjściu z pokoju (bez leczenia pasywnego).
    */
-  completeRoom(
-    roomState?: RoomExportState,
-    puzzleOutcome: PuzzleOutcome = 'solved',
-  ): boolean {
+  completeRoom(roomState?: RoomExportState): boolean {
     if (
       !this.currentState ||
       this.currentScreen !== 'room' ||
@@ -484,15 +498,7 @@ export class RunManager {
       return false;
 
     const node = this.nodeIndex.get(this.currentState.currentNodeId);
-    if (
-      !node ||
-      (puzzleOutcome === 'skipped' &&
-        (node.type !== 'puzzle' ||
-          this.currentState.modeId ||
-          node.fixed?.final ||
-          node.fixed?.objectives.length))
-    )
-      return false;
+    if (!node) return false;
     if (
       this.currentState.missionId &&
       node.fixed?.objectives.some(
@@ -521,7 +527,7 @@ export class RunManager {
 
     if (node.type === 'combat' || node.type === 'elite')
       delete this.currentState.nextFight;
-    if (puzzleOutcome !== 'skipped') this.clearedNodes.add(node.id);
+    this.clearedNodes.add(node.id);
     this.maxLayerReached = Math.max(this.maxLayerReached, node.layer);
 
     if (this.currentState.modeId) {
@@ -546,9 +552,6 @@ export class RunManager {
       case 'rest':
         this.currentScreen = 'rest';
         break;
-      case 'puzzle':
-        this.currentScreen = puzzleOutcome === 'skipped' ? 'map' : 'reward';
-        break;
       case 'boss':
         if (this.currentState.missionId) this.currentScreen = 'reward';
         else this.finish('victory');
@@ -570,6 +573,7 @@ export class RunManager {
         !(this.currentScreen === 'event' && this.outcome))
     )
       return false;
+    if (this.currentScreen === 'reward') delete this.currentState.implantOffer;
     this.currentScreen = 'map';
     return true;
   }
@@ -639,6 +643,27 @@ export class RunManager {
     const index = this.currentState.implants.indexOf(id);
     if (index < 0) return false;
     this.currentState.implants.splice(index, 1);
+    return true;
+  }
+
+  spendImplantDie(
+    options: readonly string[],
+    seen: readonly string[],
+  ): boolean {
+    const state = this.currentState;
+    if (
+      !state ||
+      this.currentScreen !== 'reward' ||
+      !state.currentNodeId ||
+      !state.implantDice
+    )
+      return false;
+    state.implantDice--;
+    state.implantOffer = {
+      nodeId: state.currentNodeId,
+      options: [...options],
+      seen: [...seen],
+    };
     return true;
   }
 
@@ -808,15 +833,6 @@ export class RunManager {
     return true;
   }
 
-  addFoundModule(id: string): boolean {
-    if (!this.currentState || !this.active || !moduleDefinitions.has(id))
-      return false;
-    const found = (this.currentState.foundModules ??= []);
-    if (found.includes(id)) return false;
-    found.push(id);
-    return true;
-  }
-
   /** Zastępuje posiadany implant jego ulepszeniem (`upgradesTo`), pilnując unikalności. */
   upgradeImplant(fromId: string, toId: string): boolean {
     if (!this.isRunActive() || !this.currentState || !toId) return false;
@@ -894,9 +910,6 @@ export class RunManager {
       threatLevel: this.currentState.threatLevel,
       layerReached: this.computeLayerReached(),
       implants: [...this.currentState.implants],
-      ...(this.currentState.foundModules && {
-        foundModules: [...this.currentState.foundModules],
-      }),
       damage: { ...this.currentState.stats.damage },
     };
 
@@ -930,6 +943,8 @@ export class RunManager {
       ...structuredClone(this.beforeRoom),
       credits: state.credits,
       implants: state.implants,
+      implantDice: state.implantDice,
+      implantOffer: state.implantOffer,
       ...(this.currentScreen === 'shop'
         ? { hp: state.hp, ...(state.squad ? { squad: state.squad } : {}) }
         : {}),

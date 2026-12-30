@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import {
+  continueRoom,
   LOAD_TIMEOUT,
   SIM_TIMEOUT,
   waitSimSteps,
@@ -58,6 +59,7 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
     const { screen, room } = entered!;
     if (/^boss\d+$/.test(String(room))) break;
     if (screen === 'room') {
+      await continueRoom(page);
       await expect
         .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
         .toBe('reward');
@@ -74,6 +76,7 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
     await waitSimSteps(page, 75);
     await command('kill all');
   }
+  await continueRoom(page);
   await expect.poll(() => query('screen')).toBe('summary');
   await expect(page.getByText('Zwycięstwo', { exact: true })).toBeVisible();
   const state = (await query('runState')) as { visited: string[] };
@@ -106,6 +109,7 @@ test('bot: śmierć -> podsumowanie porażki -> Menu', async ({ page }) => {
     .poll(() => query('loading'), { timeout: LOAD_TIMEOUT })
     .toBe(false);
   await page.evaluate(() => window.__neoryder?.command('hurt 9999'));
+  await continueRoom(page);
   await expect.poll(() => query('screen')).toBe('summary');
   await expect(page.getByText('Porażka', { exact: true })).toBeVisible();
   await claimRunReward(page);

@@ -19,7 +19,7 @@ import {
   heistMode,
 } from '../../src/world/modes';
 import { heistForArena, modeForArena } from '../../src/world/modeSchema';
-import { roomDefinitions } from '../../src/world/rooms';
+import { combatRing } from './fixtures/modeRooms';
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -49,7 +49,7 @@ it('setText wpisuje tekst tylko przy zmianie', () => {
   expect(node.textContent).toBe('B');
 });
 
-const room = roomDefinitions.get('combatRing')!;
+const room = combatRing;
 const huds: Record<string, () => { update(): void; dispose(): void }> = {
   'ładunku i transmisji': () => {
     const hud = new PrototypeHud();

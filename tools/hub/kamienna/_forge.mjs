@@ -52,6 +52,7 @@ export function buildForge(L) {
   hero(L, 'kz_station_model', 'lab_briefing_holotable', -43.2, 5.6, PI, {
     h: 1.0,
   });
+  collider(L, -38.01, -36.79, 0.6, 1.22, 4.62, 5.61);
   // Szafki i półki wypełniają wnęki między stanowiskami.
   furn(L, 'kz_tool_wall', -46, 0.75, -8.62, 0);
   furn(L, 'kz_weapon_rack', -40.4, 0, -8.5, 0);
@@ -80,6 +81,8 @@ function gate(L) {
   try {
     dims('kz_blast_gate');
     decor(L, 'kz_blast_gate', FORGE.x1, 0, 0, -Q);
+    for (const z of [-4.75, 4.75])
+      collider(L, FORGE.x1 - 0.95, FORGE.x1, 0, 5, z - 0.7, z + 0.7);
   } catch {
     for (const s of [-1, 1])
       box(L, -34.6, -34, 0, 5, s > 0 ? 4 : -4.6, s > 0 ? 4.6 : -4, 'hivis');
@@ -180,7 +183,8 @@ function clutter(L) {
   }
   for (const z of [-3, 0, 3])
     for (const x of [-46.5, -42.5, -38.5])
-      decor(L, 'kz_cable_tray', x, 6.6, z, 0);
+      // Środek zostaje pusty: korytko przecinało napisy na zachodniej ścianie.
+      if (z) decor(L, 'kz_cable_tray', x, 6.6, z, 0);
   for (const [x, z] of [
     [-47, -4],
     [-39, 0],
@@ -206,7 +210,8 @@ function clutter(L) {
   furn(L, 'kz_medic_desk', -49.58, 0, 6.9, Q);
   // Fotel Wolan, co noc o kawałek bliżej warsztatu.
   furn(L, 'kz_armchair', -48.5, 0, 4.9, Q, { h: 0.445 });
-  furn(L, 'kz_cot', -39.9, 0, 8.5, 0, { solid: false });
+  collider(L, -48.95, -48.75, 0.445, 1.13, 4.37, 5.43);
+  furn(L, 'kz_cot', -39.9, 0, 8.5, 0, { h: 0.5 });
   galleries(L);
   // Miejsce Kuriera: pierwsza rzecz po prawej, kiedy się wraca. Dary na półce dokłada `_campaign.mjs`.
   decor(L, 'kz_kurier_nook', NOOK.x, 0, NOOK.z, Q);

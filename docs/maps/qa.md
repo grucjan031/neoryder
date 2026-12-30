@@ -35,7 +35,7 @@ Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapi
 
 `node tools/maps/playerProbe.mjs <id...> [--advanced] [--out katalog] [--trace x,y,z]` przechodzi mapę prawdziwym `PlayerController` w świecie fizyki pokoju (chód i skoki w 8 kierunkach; `--advanced` dodaje podwójny skok ze zrywem). Raport:
 
-Kryjówkę sprawdza się tak samo, id `hideout` (`tools/maps/hubRoom.ts`; wrogowie i ich trasy nic tam nie znaczą).
+Kryjówkę sprawdza się tak samo, id `hideout` (sama baza) i `hideout-expanded` (wszystkie rozbudowy i meble po kampanii; `tools/maps/hubRoom.ts`; wrogowie i ich trasy nic tam nie znaczą).
 
 Id misji (`m01`…`m20`) działają tak samo (`tools/maps/missionRoom.ts`); sonda startuje też ze wszystkich punktów kontrolnych. Szybki wariant `--stand` stawia gracza na osiach i przekątnych każdej posadzki i liczy przeloty przez podłogę (wymagane 0).
 

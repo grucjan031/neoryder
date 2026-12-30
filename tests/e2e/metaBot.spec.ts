@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import {
+  continueRoom,
   LOAD_TIMEOUT,
   SIM_TIMEOUT,
   waitSimSteps,
@@ -70,6 +71,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
 
   // Tablica misji: poziom zagrożenia 0 → run z ekwipunkiem meta.
   await command('hub open missions');
+  await page.locator('[data-mission=regular]').click();
   await expect(
     page.getByRole('heading', { name: 'Tablica misji' }),
   ).toBeVisible();
@@ -101,6 +103,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
     .toMatch(/^(room|shop|rest)$/);
   if ((await query('screen')) === 'room') {
     await command('run clear');
+    await continueRoom(page);
     await expect
       .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
       .toBe('reward');
@@ -216,6 +219,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
 
   // Kolejny run z tablicy misji niesie ekwipunek i talenty.
   await command('hub open missions');
+  await page.locator('[data-mission=regular]').click();
   await page.getByLabel('Seed (opcjonalnie)').fill('meta-bot-2');
   await page.getByRole('button', { name: 'Rozpocznij run' }).click();
   await expect

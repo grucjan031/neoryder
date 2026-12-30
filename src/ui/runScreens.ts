@@ -1,13 +1,13 @@
+import type { SectorDefinition } from '../world/sectorSchema';
 import { progression } from '../progression/progressionSchema';
+import { getLanguage } from '../core/i18n';
 import copy from '../data/ui/gameplay.pl.json';
 import { implantDefinitions } from '../progression/implants';
-import { moduleDefinitions } from '../progression/moduleSchema';
 import type { ApplyRunResult } from '../progression/meta';
 import type { MapNode, Rarity, RunState, RunSummary } from '../core/runTypes';
 import type { RunScreen } from '../world/run';
 import { z } from 'zod';
 import textData from '../data/ui/run.pl.json';
-import { districtName } from './districtName';
 import metaTextData from '../data/ui/meta.pl.json';
 import './runScreens.css';
 import { MapScreen } from './mapScreen';
@@ -18,12 +18,11 @@ import {
 } from './runEventScreen';
 import { createRunPanel } from './runPanel';
 import { createActionBar } from './components/actionBar';
-import { createSelect } from './components/controls';
 import { bindUiFeedback } from './components/feedback';
 import { uiConfirm } from './components/modal';
 import { playUiSound } from '../audio/uiSounds';
 import { el } from './components/dom';
-import { splashUrl } from './splash';
+import { splashPosition, splashUrl, type SplashArt } from './splash';
 import { getLiteFx } from '../render/fxMode';
 import { createLoadingTip } from './loadingTipView';
 import { createAchievementIcon } from './achievementIcons';
@@ -34,7 +33,7 @@ import { appendDeathReport } from './deathReport';
 import { challengeText } from './challengeText';
 import { showRunRewardChoice } from './runRewardChoice';
 import type { RewardChoiceHandle } from './runRewardChoice';
-import type { RewardCard } from '../core/metaTypes';
+import type { PendingRewardChoice, RewardCard } from '../core/metaTypes';
 
 const text = z
   .object({
@@ -53,7 +52,6 @@ const text = z
       elite: z.string(),
       shop: z.string(),
       rest: z.string(),
-      puzzle: z.string(),
       boss: z.string(),
     }),
     kickers: z.object({
@@ -72,9 +70,10 @@ const text = z
       confirm: z.string(),
       cancel: z.string(),
     }),
+    cooldown: z.string(),
+    dice: z.string(),
+    reroll: z.string(),
     noRewards: z.string(),
-    eliteModule: z.string(),
-    extractionAvailable: z.string(),
     placeholder: z.string(),
     next: z.string(),
     menu: z.string(),
@@ -116,7 +115,6 @@ const text = z
       common: z.string(),
       rare: z.string(),
       epic: z.string(),
-      legendary: z.string(),
     }),
     paths: z.object({
       melee: z.string(),
@@ -154,6 +152,8 @@ export interface RunScreenView {
   screen: RunScreen;
   state: RunState;
   nodes: readonly MapNode[];
+  /** Zestaw wrogów węzła do zapowiedzi elity; brak = sektor runu. */
+  enemySector?: (node: MapNode) => SectorDefinition;
   summary: RunSummary | null;
   dailyChallenge?: boolean;
   /** Przyczyna z run_ended; brak w starym zapisie daje uczciwy komunikat zastępczy. */
@@ -164,18 +164,17 @@ export interface RunScreenView {
   rewardError?: 'save' | 'apply' | null;
   /** Rozliczenie nagrody trwa (nagrody pokazujemy dopiero po potwierdzonym zapisie). */
   rewardPending?: boolean;
-  moduleOffers?: readonly string[];
   /** Czekający wybór nagrody po runie (podsumowanie pokazuje nakładkę z kartami). */
-  rewardChoice?: { runId: string; cards: readonly RewardCard[] };
-  extractionAvailable?: boolean;
+  rewardChoice?: PendingRewardChoice;
   /** Nagroda była już zapisana wcześniej, a jej kwot nie da się odtworzyć. */
   rewardAlreadySaved?: boolean;
   /** Wyjście z podsumowania czeka na zapis: przyciski nawigacji wyłączone. */
   leaving?: boolean;
   busy: boolean;
   /** Splashart tła ekranu ładowania pokoju (`busy`); brak = ekran jak dotąd. */
-  splash?: { file: string; title: string };
+  splash?: SplashArt;
   error: string | null;
+  canReroll?: boolean;
   offers?: readonly {
     id: string;
     label: string;
@@ -184,6 +183,7 @@ export interface RunScreenView {
     rarity?: Rarity;
     tags?: string[];
     nextRarity?: Rarity;
+    evolution?: string;
     synergies?: string[];
   }[];
   healPrice?: number;
@@ -196,13 +196,15 @@ export interface RunScreenActions {
   chooseEvent?(choiceId: string): void;
   selectNode(id: string): void;
   next(): void;
-  chooseReward?(id?: string, moduleId?: string): void;
+  chooseReward?(id?: string): void;
+  reroll?(id: string): void;
   buy?(id: string): void;
   rest?(choice: 'heal' | 'upgrade', id?: string): void;
   menu(): void;
   newRun?(): void;
   history?(): void;
   /** Odbiór karty nagrody po runie; odrzucenie (np. błąd zapisu) pozwala wybrać ponownie. */
+  exchange?: import('./runRewardChoice').RewardChoiceOptions['exchange'];
   claimRewardCard?(runId: string, cardId: string): Promise<void>;
   /** Powrót do kryjówki (`?scene=hub`); przycisk pokazywany tylko, gdy akcja jest podana. */
   hub?(): void;
@@ -229,7 +231,7 @@ export class HtmlRunScreens implements RunScreens {
   private splashFile: string | null = null;
   private tipKey: string | null = null;
   private tip: ReturnType<typeof createLoadingTip> | undefined;
-  private rewardChoice: { runId: string; handle: RewardChoiceHandle } | null =
+  private rewardChoice: { key: string; handle: RewardChoiceHandle } | null =
     null;
   private readonly map: MapScreen;
   private readonly onKey = (event: KeyboardEvent): void => {
@@ -259,6 +261,16 @@ export class HtmlRunScreens implements RunScreens {
       return;
     const index = ['Digit1', 'Digit2', 'Digit3'].indexOf(event.code);
     const focused = document.activeElement;
+    if (
+      this.root.dataset.screen === 'reward' &&
+      focused instanceof HTMLButtonElement &&
+      this.panel.contains(focused) &&
+      event.code === 'Enter'
+    ) {
+      event.preventDefault();
+      focused.click();
+      return;
+    }
     const button =
       index >= 0
         ? this.buttons[index]
@@ -292,20 +304,23 @@ export class HtmlRunScreens implements RunScreens {
       view.screen === 'summary' && actions.claimRewardCard
         ? view.rewardChoice
         : undefined;
-    if (this.rewardChoice && this.rewardChoice.runId !== choice?.runId) {
+    const key = choice && `${choice.runId}#${choice.round ?? 1}`;
+    if (this.rewardChoice && this.rewardChoice.key !== key) {
       this.rewardChoice.handle.dispose();
       this.rewardChoice = null;
     }
-    if (!choice || this.rewardChoice) return;
+    if (!choice || !key || this.rewardChoice) return;
     const claim = actions.claimRewardCard!;
     const handle = showRunRewardChoice({
-      cards: choice.cards,
+      exchange: actions.exchange,
+      ...choice,
       claim: async (card: RewardCard) => {
         await claim(choice.runId, card.id);
-        this.rewardChoice = null;
+        // Odświeżenie w trakcie zapisu mogło już pokazać drugi wybór tego runu.
+        if (this.rewardChoice?.key === key) this.rewardChoice = null;
       },
     });
-    this.rewardChoice = { runId: choice.runId, handle };
+    this.rewardChoice = { key, handle };
   }
 
   show(view: RunScreenView, actions: RunScreenActions): void {
@@ -339,7 +354,6 @@ export class HtmlRunScreens implements RunScreens {
         'p',
         'ui-kicker',
         fill(text.kickers[view.screen], {
-          sector: districtName(view.state.sectorId),
           n: view.event
             ? (view.state.map.layers
                 .flat()
@@ -367,7 +381,7 @@ export class HtmlRunScreens implements RunScreens {
     } else if (view.screen === 'map') {
       appendRunEffects(this.panel, view.state);
       this.panel.append(this.map.root);
-      this.map.show(view.state, actions.selectNode);
+      this.map.show(view.state, actions.selectNode, view.enemySector);
     } else if (view.screen === 'event' && view.event) {
       renderRunEvent(
         this.panel,
@@ -447,7 +461,6 @@ export class HtmlRunScreens implements RunScreens {
       }
       this.host = side;
       if (view.meta) this.metaRewards(view.meta, summary?.threatLevel ?? 0);
-      if (view.extractionAvailable) this.line(text.extractionAvailable);
       if (view.rewardError) {
         const box = this.group('run-screen__reward-error');
         box.setAttribute('role', 'alert');
@@ -520,37 +533,44 @@ export class HtmlRunScreens implements RunScreens {
         leaving.setAttribute('role', 'status');
       }
     } else if (view.screen === 'reward') {
-      let selection: { readonly value: string } | undefined;
-      let moduleField: HTMLElement | undefined;
-      if (view.moduleOffers?.length) {
-        const field = el('div', 'run-screen__field');
-        const label = el('span', undefined, text.eliteModule);
-        label.id = 'run-elite-module-label';
-        const picker = createSelect<string>({
-          label: text.eliteModule,
-          labelledBy: label.id,
-          value: view.moduleOffers[0]!,
-          options: view.moduleOffers.map((id) => ({
-            value: id,
-            label: moduleDefinitions.get(id)!.name,
-            description: moduleDefinitions.get(id)!.description,
-          })),
-          onChange: () => undefined,
-        });
-        picker.trigger.dataset.testid = 'elite-module';
-        field.append(label, picker.root);
-        // Pole pod kartami: pierwszy przycisk ekranu zostaje pierwszą ofertą (klawisze 1/2/3).
-        moduleField = field;
-        selection = picker;
-      }
       const choose = (id?: string) => {
-        if (selection) actions.chooseReward?.(id, selection.value);
-        else if (id !== undefined) actions.chooseReward?.(id);
+        if (id !== undefined) actions.chooseReward?.(id);
         else actions.chooseReward?.();
       };
       const cards = this.group('run-screen__offers');
-      for (const offer of view.offers ?? [])
-        this.offer(offer, () => choose(offer.id), cards);
+      if (view.offers?.length && actions.reroll) {
+        const counter = el(
+          'span',
+          'run-screen__dice',
+          fill(text.dice, { n: view.state.implantDice ?? 0 }),
+        );
+        counter.setAttribute('role', 'status');
+        head.append(counter);
+      }
+      for (const [index, offer] of (view.offers ?? []).entries()) {
+        const slot = el('div', 'run-screen__slot');
+        cards.append(slot);
+        const card = this.offer(offer, () => choose(offer.id), slot);
+        if (actions.reroll) {
+          const swap = el(
+            'button',
+            'ui-button ui-interactive run-screen__swap',
+            text.reroll,
+          );
+          swap.type = 'button';
+          swap.setAttribute('aria-label', text.reroll + ' · ' + offer.label);
+          swap.disabled = !view.canReroll;
+          bindUiFeedback(swap, 'confirm');
+          swap.addEventListener('click', () => {
+            actions.reroll?.(offer.id);
+            const replacement = this.buttons[index];
+            replacement?.classList.add('run-screen__card--new');
+            replacement?.focus();
+          });
+          slot.append(swap);
+        }
+        if (entering) card.classList.add('run-screen__card--new');
+      }
       if (!view.offers?.length) {
         cards.remove();
         this.line(text.noRewards);
@@ -561,7 +581,6 @@ export class HtmlRunScreens implements RunScreens {
           ),
         );
       }
-      if (moduleField) this.panel.append(moduleField);
       if (view.offers?.length) this.barHint();
     } else if (view.screen === 'shop') {
       const cards = this.group('run-screen__offers');
@@ -631,10 +650,7 @@ export class HtmlRunScreens implements RunScreens {
   }
 
   /** Dekoracyjne tło ekranu ładowania; błąd ładowania obrazu przywraca ekran bez tła. */
-  private showSplash(
-    splash: { file: string; title: string },
-    key: string,
-  ): void {
+  private showSplash(splash: SplashArt, key: string): void {
     if (this.splashFile === splash.file && this.tipKey === key) return;
     this.clearSplash();
     this.splashFile = splash.file;
@@ -652,6 +668,7 @@ export class HtmlRunScreens implements RunScreens {
       if (image.isConnected && this.splashFile === splash.file)
         this.clearSplash();
     });
+    image.style.objectPosition = splashPosition(splash);
     image.src = splashUrl(splash);
     const caption = document.createElement('span');
     caption.className = 'run-screen__splash-title';
@@ -842,6 +859,14 @@ export class HtmlRunScreens implements RunScreens {
     const button = this.button('', action, parent);
     button.classList.remove('ui-button', 'ui-button--secondary');
     button.classList.add('run-screen__card');
+    const implant = implantDefinitions.get(offer.id);
+    if (!upgrade && implant) {
+      const art = el('img', 'run-screen__art');
+      art.src = '/assets/implants/' + offer.id + '.webp';
+      art.alt = '';
+      art.draggable = false;
+      button.append(art);
+    }
     if (offer.rarity) {
       button.dataset.rarity = offer.rarity;
       const rarity = document.createElement('span');
@@ -860,6 +885,27 @@ export class HtmlRunScreens implements RunScreens {
     name.append(offer.label);
     button.append(name);
     if (offer.description) this.detail(button, offer.description, 'desc');
+    if (offer.nextRarity && upgrade) {
+      const next = this.detail(
+        button,
+        offer.evolution
+          ? `→ ${text.rarities[offer.nextRarity]} · ${offer.evolution}`
+          : `${text.nextRarity}: ${text.rarities[offer.nextRarity]}`,
+        'next',
+      );
+      next.dataset.rarity = offer.nextRarity;
+    }
+    const result =
+      upgrade && implant?.upgradesTo
+        ? implantDefinitions.get(implant.upgradesTo)
+        : implant;
+    const cooldown = result?.triggers?.[0]?.cooldownS;
+    if (cooldown)
+      this.detail(
+        button,
+        fill(text.cooldown, { n: cooldown.toLocaleString(getLanguage()) }),
+        'cooldown',
+      );
     const tagList = offer.tags ?? [];
     if (tagList.length > 0) {
       const tags = document.createElement('span');
@@ -886,14 +932,6 @@ export class HtmlRunScreens implements RunScreens {
         `${text.synergies}: ${offer.synergies.join(', ')}`,
         'synergy',
       );
-    if (offer.nextRarity && upgrade) {
-      const next = this.detail(
-        button,
-        `${text.nextRarity}: ${text.rarities[offer.nextRarity]}`,
-        'next',
-      );
-      next.dataset.rarity = offer.nextRarity;
-    }
     if (offer.price !== undefined)
       this.detail(
         button,

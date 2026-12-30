@@ -1,6 +1,8 @@
 // Generator poziomu M03 „List przewozowy”. Uruchom z katalogu repo:
 //   node <ten plik>
 import { writeFileSync, readFileSync } from 'node:fs';
+import { LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 import { envelope } from './_envelope.mjs';
 
 const r = (n) => Math.round(n * 1000) / 1000;
@@ -17,6 +19,8 @@ const level = {
   name: 'Huty — Magazyn 9',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'foundryRain',
+  staticBatching: true,
   ambience: [
     { kind: 'water', position: { x: 42, y: 0, z: -4 }, radiusM: 36 },
     { kind: 'wind', position: { x: 108, y: 2, z: 3 }, radiusM: 34 },
@@ -237,7 +241,12 @@ box(26.8, 27, 4.4, 5, -4, 4, 'hazard');
 hidden(28, 84, 0, 8, -14.3, -14);
 for (let x = 30; x <= 82; x += 4) prop('port_quay_edge', x, -2, -14.8, Math.PI);
 for (let x = 34; x <= 82; x += 8)
-  prop(x % 16 === 2 ? 'port_bollard_rope' : 'port_bollard', x, 0, -13.2);
+  prop(
+    x % 16 === 2 && x !== 34 ? 'port_bollard_rope' : 'port_bollard',
+    x,
+    0,
+    -13.2,
+  );
 // Zamknięta stołówka portowa (ciepła biel).
 box(29, 41, 0, 9, 14, 20, 'facade');
 sign('bar_mleczny', 35, 5.4, 13.85, 5, 2, Math.PI, WHITE);
@@ -635,10 +644,10 @@ level.encounters.push(
     zone: zone(40, 16),
     wave: 'm03Quay',
     spawnPoints: points([
-      [62, -8],
+      [58, -4],
       [63, 3],
-      [74, 10],
-      [77, -9],
+      [61, 6],
+      [65, 0],
     ]),
   },
   {
@@ -670,7 +679,7 @@ level.encounters.push(
   {
     id: 'pierwsza-zmiana',
     zone: { kind: 'sphere', position: v(TX, 1), radiusM: 9 },
-    wave: 'm03Quay',
+    wave: 'missionPatrol',
     spawnPoints: points([
       [TX - 6, -9.6],
       [TX, -10],
@@ -798,6 +807,168 @@ level.blocks.push(
     { from: 3, to: 16 },
   ),
 );
+{
+  const F = finisher(level);
+  F.repaint(
+    -2,
+    28,
+    { canal_stone_wall: 'run31_concrete' },
+    (b) => b.position.y > 0,
+  );
+  F.repaint(80, 230, { corrugated: 'run1_wall_sheet' }, (b) => b.size.y > 2.2);
+  F.repaint(26, 30, { overpass_concrete: 'concrete_raw_cast' });
+  const side = (s, face) => ({ axis: 'x', face: s * face, into: -s });
+  const QUAY = [
+    'trm_pallet_wrapped',
+    'port_bollard',
+    'city_crates',
+    'city_generator',
+    'trm_crate_long',
+    'trm_pallet_wrapped_b',
+    'city_dumpster',
+    'met_market_crates',
+  ];
+  const STORE = [
+    'wh_pallet_rack',
+    'trm_parcel_shelf',
+    'wh_pallet_rack',
+    'trm_pallet_wrapped',
+    'met_switchgear',
+    'wh_weapon_case_stack',
+  ];
+  const TUNNEL = [
+    'city_vending',
+    'met_bench_station',
+    'city_trash_bags',
+    'met_switchgear',
+    'city_crates',
+  ];
+  for (const [x, z] of [
+    [38, -11],
+    [50, 11],
+    [62, -12],
+    [75, 11],
+    [92, -9],
+    [100, 9],
+    [118, -9],
+    [126, 8],
+    [141, -10],
+    [150, 10],
+    [163, -11],
+    [170, 11],
+    [233, -10],
+    [241, 10],
+    [252, -12],
+  ])
+    F.post(x, z, { yaw: z < 0 ? 0 : Math.PI });
+  for (const s of [-1, 1]) {
+    F.row(side(s, 3.96), 2, 26, s < 0 ? TUNNEL : [...TUNNEL].reverse(), {
+      aisle: 2,
+      space: 1.6,
+    });
+    for (const face of [17.8, 15.2, 13.8, 11.9])
+      F.row(side(s, face), 31, 175, s < 0 ? QUAY : [...QUAY].reverse(), {
+        aisle: 2,
+        space: 2.6,
+      });
+    F.row(side(s, 15.7), 178, 224, s < 0 ? STORE : [...STORE].reverse(), {
+      aisle: 1.8,
+      space: 1.1,
+    });
+    F.row(side(s, 21.6), 228, 261, QUAY, { aisle: 2, space: 2.2 });
+  }
+  for (const [x, into] of [
+    [83.45, -1],
+    [84.55, 1],
+    [131.45, -1],
+    [132.55, 1],
+    [225.0, -1],
+    [177.05, 1],
+  ])
+    for (const s of [-1, 1])
+      F.row(
+        { axis: 'z', face: x, into },
+        s < 0 ? -14.6 : 4.6,
+        s < 0 ? -4.6 : 14.6,
+        [
+          'met_switchgear',
+          'city_vending',
+          'trm_parcel_shelf',
+          'trm_pallet_wrapped',
+        ],
+        { aisle: 1.8, space: 0.9 },
+      );
+  for (const [m, x, z, yaw] of [
+    ['trm_agv_loaded', 46, 3.5, 0.3],
+    ['port_bollard_rope', 57, 12, 0],
+    ['trm_crate_secure', 69, -6, 0.4],
+    ['city_barrier', 96, 4, 0.2],
+    ['city_barrier', 112, -5, -0.3],
+    ['trm_crate_bio', 147, 5, 0.5],
+    ['wh_forklift', 158, -7, 0.7],
+    ['trm_pallet_wrapped', 239, 3, 0.1],
+    ['wh_forklift', 249, 6, -0.6],
+  ])
+    F.drop(m, x, z, { yaw });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    280,
+    [
+      'brk_pipe_wall',
+      'blk_noticeboard',
+      'met_cable_bundle_wall',
+      'mtr_citylight',
+      'blk_cable_tray',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  // Przegrody i przyczółki w poprzek trasy były gołymi płytami.
+  F.faces(
+    28,
+    284,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    [
+      'mtr_ad_helixa',
+      'blm_iskra_lives',
+      'mtr_ad_puls',
+      'mtr_ad_ramen',
+      'blm_no_gods',
+      'mtr_ad_nereida',
+    ],
+  );
+  // Nabrzeże, plac celny i przedpole: ładunki między trasami zamiast pustego betonu.
+  const CARGO = [
+    [
+      ['trm_pallet_wrapped', 0, 0],
+      ['city_crates', 1.8, 0.4, 0.3],
+    ],
+    [
+      ['trm_crate_secure', 0, 0],
+      ['trm_tool_cart', 1.6, 0.6, 0.5],
+    ],
+    [['city_generator', 0, 0]],
+    [
+      ['trm_pallet_wrapped_b', 0, 0],
+      ['trm_parcel_shelf', 0, 1.8],
+    ],
+  ];
+  for (const [a, b] of [
+    [30, 82],
+    [86, 130],
+    [134, 174],
+    [228, 260],
+  ])
+    F.scatter(a, b, -16, 16, CARGO, { step: 9, lane: 2.2, margin: 1.7 });
+  F.gain(0, 284, 1.35);
+  F.heal();
+  console.log(F.count, F.skipped.join('; '));
+}
 writeFileSync(
   'src/data/levels/m03-list-przewozowy.json',
   JSON.stringify(level, null, 2) + '\n',
@@ -835,6 +1006,7 @@ for (const [id, groups] of Object.entries({
       },
     ],
   });
+  if (LEVEL_ONLY) continue;
   writeFileSync(
     `src/data/waves/${id}.json`,
     JSON.stringify(wave, null, 2) + '\n',

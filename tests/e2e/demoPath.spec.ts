@@ -106,7 +106,16 @@ async function startMission(
   statuses: Record<string, string>,
 ) {
   await board(page, statuses);
-  await page.locator(`[data-mission="${id}"]`).click();
+  const marker = page.locator(`[data-mission="${id}"]`);
+  if ((await marker.getAttribute('aria-pressed')) !== 'true')
+    await marker.click();
+  await expect(page.locator('.mission-card')).toHaveAttribute(
+    'data-selection',
+    id,
+  );
+  await page
+    .getByRole('button', { name: 'Rozpocznij od odprawy', exact: true })
+    .click();
   await expect(page.locator('[data-mission-briefing]')).toBeVisible();
   await page.locator('.missions-panel__seed input').fill('demo-rc');
   await page
@@ -488,7 +497,7 @@ async function settleAndReload(
 
 /**
  * Reguła z docs/systems/missions.md: pierwsze ukończenie = zwykłe nagrody runu
- * + firstClear, powtórka = same zwykłe nagrody. Naszywki rozliczane są osobno.
+ * + firstClear, powtórka = część zwykłej nagrody. Naszywki rozliczane są osobno.
  */
 function expectRewards(
   before: MetaState,
@@ -497,14 +506,14 @@ function expectRewards(
   kills: number,
 ) {
   const rules = progression.rewards;
-  const share = firstClear ? 1 : runRewards.missionRepeatMult;
   const run = after.lastRuns[0]!.rewards;
+  const multiplier = firstClear === null ? runRewards.missionRepeatMult : 1;
+  const ordinaryData = Math.round(
+    rules.dataVictory + kills * rules.dataPerKill,
+  );
   expect(run).toEqual({
-    xp: Math.round(rules.xpVictory * share),
-    data:
-      Math.round(
-        Math.round(rules.dataVictory + kills * rules.dataPerKill) * share,
-      ) + (firstClear?.data ?? 0),
+    xp: Math.round(rules.xpVictory * multiplier),
+    data: Math.round(ordinaryData * multiplier) + (firstClear?.data ?? 0),
   });
   const badges = achievements.filter(
     (badge) =>

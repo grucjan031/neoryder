@@ -176,6 +176,12 @@ afterEach(() => {
   for (const scene of active.splice(0)) scene.dispose();
 });
 
+function confirmDeath(scene: Arena): void {
+  for (let i = 0; i < Math.ceil(tuning.run.deathLockS / SIM_DT); i++)
+    scene.step(SIM_DT, idle);
+  scene.step(SIM_DT, { ...idle, pressed: new Set(['power2']) });
+}
+
 async function setupArena(
   mode: 'endless' | 'arena' | 'freeplay' | 'weekly' = 'endless',
   replayChoices?: ReplayChoices,
@@ -298,11 +304,13 @@ it('odtwarza ponowną próbę wybraną z podsumowania areny', async () => {
   await vi.waitFor(() =>
     expect(live.scene.query('endless')).toMatchObject({ settlement: 'saved' }),
   );
+  confirmDeath(live.scene);
   document.querySelector<HTMLButtonElement>('[data-action=retry]')!.click();
   expect(record).toHaveBeenCalledTimes(1);
   const choices = new ReplayChoices(() => {}, true);
   const playback = await setupArena('endless', choices);
   playback.die();
+  confirmDeath(playback.scene);
   expect(playback.scene.query('state')).toBe('dead');
   choices.play(choiceSchema.parse({ step: 1, ...record.mock.calls[0]![0] }));
   expect(playback.scene.query('state')).toBe('playing');
@@ -327,6 +335,7 @@ it('śmierć rozlicza próbę jeden raz, aktualizuje rekord i pozwala zagrać od
     data: 10,
     appliedRunIds: [expect.any(String)],
   });
+  confirmDeath(scene);
   document.querySelector<HTMLButtonElement>('[data-action=retry]')!.click();
   expect(scene.query('endless')).toMatchObject({
     wave: 0,
@@ -531,6 +540,7 @@ describe('Nieskończona strefa: poprawki przeglądu', () => {
     step();
     expect(document.querySelectorAll('.run-hud__implant')).toHaveLength(1);
     die();
+    confirmDeath(scene);
     document.querySelector<HTMLButtonElement>('[data-action=retry]')!.click();
     expect(scene.query('endless')).toMatchObject({ implants: [] });
     expect(document.querySelectorAll('.run-hud__implant')).toHaveLength(0);

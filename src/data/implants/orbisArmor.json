@@ -1,13 +1,17 @@
 {
   "id": "orbisArmor",
   "name": "Pancerz Orbis",
-  "description": "Po otrzymaniu obrażeń kolejne trafienia zadają o 30% mniej obrażeń przez 1,5 s. Odnowienie 6 s.",
+  "description": "Po trafieniu przez 1,5 s otrzymujesz o 30% mniej obrażeń.",
   "rarity": "rare",
-  "tags": ["#pancerz"],
+  "tags": ["#melee", "#gun"],
   "modifiers": [],
+  "upgradesTo": "reactiveArmor",
   "triggers": [
     {
-      "when": { "event": "damage_dealt", "targetIsUser": true },
+      "when": {
+        "event": "damage_dealt",
+        "targetIsUser": true
+      },
       "effects": [
         {
           "kind": "stat_modifier_timed",
@@ -19,6 +23,5 @@
       ],
       "cooldownS": 6
     }
-  ],
-  "upgradesTo": "orbisArmorPlus"
+  ]
 }

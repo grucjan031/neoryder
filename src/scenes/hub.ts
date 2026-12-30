@@ -186,6 +186,7 @@ import {
   npcHeight,
 } from '../world/hubNpcs';
 import type { NpcLine, NpcTexts } from '../world/hubNpcs';
+import { npcActivity } from '../world/hubNpcActivities';
 import { hubCrowd } from '../world/hubCrowd';
 import {
   HubStations,
@@ -216,7 +217,7 @@ import {
   hideoutUpgrades,
 } from '../progression/hideout';
 import hideoutText from '../data/ui/hideout.pl.json';
-import type { HideoutPayout } from '../progression/hideout';
+import type { HideoutPayout, HideoutState } from '../progression/hideout';
 import {
   applyExpansionTexts,
   applyHubExpansion,
@@ -342,6 +343,8 @@ export class HubScene implements Scene {
   private layout: ExpandedHubLayout;
   /** Żywe ekrany i drony, osobno dla każdego pomieszczenia. */
   private screenViews: { room: string | null; view: HubExpansionView }[] = [];
+  /** Stan sal z `?upgrades=` (debug): ekrany liczą dochód z tego, co widać, a nie z zapisu. */
+  private previewHideout: HideoutState | undefined;
   /** Rozliczenie z wejścia do kryjówki, pokazywane po odprawach. */
   private arrivalPayout: HideoutPayout | null = null;
   private hideoutNotice: { dispose(): void } | null = null;
@@ -569,7 +572,7 @@ export class HubScene implements Scene {
             store.endless?.loadBest(key) ?? Promise.resolve(null),
           freeplayBest: () =>
             store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
-          save: () => this.saveMeta(),
+          save: (draft) => this.saveMeta(draft),
           navigate: (url) =>
             this.go(new URLSearchParams(url.replace(/^\?/, ''))),
         },
@@ -1006,8 +1009,14 @@ export class HubScene implements Scene {
       this.fppView.root,
       this.lights,
     ]);
-    // Statyczne siatki mają własne pudełka, a zwierzęta chodzą między salami.
-    const skip = new Set(['static-world', 'hub-fauna', 'hub-train-dust']);
+    // Statyczne siatki mają własne pudełka, zwierzęta chodzą między salami, a ekrany i drony sal
+    // chowa `screenViews` według pokoju: dron jeszcze bez modelu i pozycji trafiał do hali i znikał na stałe.
+    const skip = new Set([
+      'static-world',
+      'hub-fauna',
+      'hub-train-dust',
+      'hub-expansion',
+    ]);
     const movers = [
       this.root.getObjectByName('hub-boats'),
       this.ferryView?.root,
@@ -1094,7 +1103,8 @@ export class HubScene implements Scene {
    * więc następny udany zabiera ze sobą zmiany po nieudanym.
    */
   private saveMeta(
-    write = () => saveMetaManager(this.metaStore!, this.meta),
+    draft: MetaManager = this.meta,
+    write = () => saveMetaManager(this.metaStore!, draft),
   ): Promise<void> {
     this.pendingSaves++;
     this.lastSave = write()
@@ -1225,6 +1235,7 @@ export class HubScene implements Scene {
         carry: 0,
         earned: this.meta.state.hideout?.earned ?? 0,
       };
+      this.previewHideout = state;
     }
     this.level = hideoutLevel(state);
     const strength = this.ctx.commands ? this.params.get('strength') : null;
@@ -1277,7 +1288,7 @@ export class HubScene implements Scene {
         flyers,
         this.ctx.tuning.hub,
         () => {
-          const { hideout } = this.meta.state;
+          const hideout = this.previewHideout ?? this.meta.state.hideout;
           return {
             earned: hideout?.earned ?? 0,
             perHour: hideoutIncome(hideout).play,
@@ -1304,9 +1315,13 @@ export class HubScene implements Scene {
     )
       return false;
     this.rewardChoice = showRunRewardChoice({
-      cards: pending.cards,
+      exchange: () => ({
+        manager: this.meta,
+        save: (draft) => saveMetaManager(this.metaStore!, draft),
+      }),
+      ...pending,
       claim: async (card) => {
-        await this.saveMeta(() =>
+        await this.saveMeta(this.meta, () =>
           claimRewardAndSave(
             this.metaStore!,
             this.meta,
@@ -1319,7 +1334,8 @@ export class HubScene implements Scene {
         this.metaBar?.refresh();
         this.screens.refresh?.();
         this.rewardChoice = null;
-        after?.();
+        // Trudny run: od razu drugi wybór, dopiero potem reszta wejścia do kryjówki.
+        if (!this.openRewardChoice(after)) after?.();
       },
     });
     return true;
@@ -1464,6 +1480,7 @@ export class HubScene implements Scene {
         npc,
         this.ctx.tuning.hub,
         this.ctx.rng.fork(`hub-npc-idle:${npc.id}`),
+        npcActivity(npc),
       );
       this.npcStates.push(state);
       this.npcById.set(npc.id, state);
@@ -1985,6 +2002,10 @@ export class HubScene implements Scene {
     if (!this.canOpenBook()) return false;
     const handle = openKlaser({
       state: () => ({ fragments: this.meta.state.legendFragments ?? {} }),
+      exchange: {
+        manager: this.meta,
+        save: (draft) => saveMetaManager(this.metaStore!, draft),
+      },
       onClose: () => {
         if (this.book === handle) this.book = null;
         // Zamknięcie Esc nie może od razu wywołać kolejnego E z tej samej klatki.
@@ -2478,6 +2499,7 @@ export class HubScene implements Scene {
           this.npcTexts.npcs,
           this.layout.npcs ?? [],
           this.layout.playerSpawn,
+          this.ctx.tuning.hub.chatterFloorM,
         )
       : null;
     this.arrivalElapsedS = 0;

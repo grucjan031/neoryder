@@ -1,5 +1,8 @@
 # Pogoda sterowana danymi
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 Profile `src/data/weather/<id>.json` waliduje `weatherSchema` (`src/render/weatherSchema.ts`,
 zod) w warstwie renderu; wszystkie pliki z katalogu ładuje `weatherDefinitions`
 (powtórzone `id` = błąd). Pokój wybiera profil opcjonalnym polem `weather`; brak pola

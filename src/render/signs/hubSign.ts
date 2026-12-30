@@ -900,8 +900,8 @@ class SignMaker {
         ] as const)
           for (const shape of ribbon(
             [
-              [-w / 2 + h * 0.2, (sign * -h) / 2 + dy],
-              [w / 2 - h * 0.35, (sign * h) / 2 + dy * 0.4],
+              [-w / 2 + h * 0.2, sign * -h * 0.22 + dy],
+              [w / 2 - h * 0.35, sign * h * 0.22 + dy * 0.4],
             ],
             h * 0.16 * k,
           ))

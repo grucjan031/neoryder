@@ -520,6 +520,9 @@ function pedestal(kind) {
     k.span(STONE, -0.36, 0.36, 0.12, 1, -0.36, 0.36);
     k.span(BRASS, -0.4, 0.4, 1, 1.05, -0.4, 0.4);
     k.span('glass_clear', -0.34, 0.34, 1.05, 1.65, -0.34, 0.34);
+    for (const x of [-0.34, 0.34])
+      for (const z of [-0.34, 0.34])
+        k.box(BRASS, x, 1.35, z, 0.025, 0.6, 0.025);
     k.span(BRASS, -0.36, 0.36, 1.65, 1.69, -0.36, 0.36);
     k.box('light_panel', 0, 1.64, 0, 0.4, 0.015, 0.4);
     if (kind === 'floppy') {

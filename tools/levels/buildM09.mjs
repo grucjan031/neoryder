@@ -7,6 +7,7 @@ import {
   LEVEL_ONLY,
   pile,
 } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const zone = (x, length, width = 36) => ({
@@ -21,6 +22,7 @@ const level = {
   name: 'Bulwar — pokaz Akordu',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'bulwarBackstreets',
   ambience: [
     { kind: 'wind', position: { x: 24, y: 2, z: 2 }, radiusM: 25 },
     { kind: 'radio', position: { x: 72, y: 2, z: -3 }, radiusM: 20 },
@@ -1063,6 +1065,100 @@ for (const [id, x, after] of [
     ...(after ? { after } : {}),
   });
 groundDecals(level);
+{
+  const F = finisher(level);
+  F.avoid(221.43, -11.63);
+  F.repaint(
+    191,
+    249,
+    { metal: 'run1_wall_sheet' },
+    (b) => b.size.y > 3 && Math.max(b.size.x, b.size.z) > 2,
+  );
+  const CHECK = [
+    'met_switchgear',
+    'city_vending',
+    'met_bench_station',
+    'trm_control_cabinet',
+    'city_crates',
+  ];
+  const SHOW = [
+    'city_vending',
+    'trm_crate_long',
+    'met_booth_table',
+    'wh_weapon_case_stack',
+    'city_generator',
+  ];
+  const DOCK = [
+    'wh_pallet_rack',
+    'trm_pallet_wrapped',
+    'trm_parcel_shelf',
+    'met_switchgear',
+    'trm_pallet_wrapped_b',
+    'trm_tool_cart',
+  ];
+  F.hug(3, 47, ['city_vending', 'met_bench_station', 'city_trash_bags'], {
+    lane: 2.4,
+    space: 2.6,
+  });
+  F.hug(49, 95, CHECK);
+  F.hug(97, 139, SHOW);
+  F.hug(141, 191, SHOW);
+  F.hug(193, 247, DOCK);
+  const PLAZA = [
+    [
+      ['met_booth_table', 0, 0, 0.2],
+      ['met_crate_seat', 1.6, 0.6, 0.9],
+    ],
+    [
+      ['city_barrier', 0, 0, 0.1],
+      ['city_barrier', 0.3, 1.5, 0],
+    ],
+    [
+      ['wh_weapon_case_stack', 0, 0, 0.2],
+      ['trm_crate_secure', 1.9, 0.3, -0.3],
+    ],
+    [
+      ['trm_crate_long', 0, 0, 0.1],
+      ['city_generator', 0.4, 2, 0],
+    ],
+  ];
+  F.scatter(98, 138, -13, 13, PLAZA, { step: 8.5, lane: 2 });
+  F.scatter(142, 190, -15, 15, PLAZA, { step: 9, lane: 2 });
+  F.scatter(
+    194,
+    246,
+    -11,
+    11,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['wh_forklift', 0, 0, 0.7]],
+      [['trm_agv_loaded', 0, 0, 0]],
+      [
+        ['trm_crate_long', 0, 0, 0.2],
+        ['trm_crate_bio', 0.4, 1.7, 0],
+      ],
+    ],
+    { step: 8.5, lane: 2 },
+  );
+  F.brighten(97, 247, [-9, 9], { step: 13, near: 9 });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    30,
+    246,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 writeFileSync(
   'src/data/levels/m09-brat.json',
   JSON.stringify(level, null, 2) + '\n',

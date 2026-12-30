@@ -3,7 +3,7 @@
     "map": "Mapa sektora",
     "event": "Zdarzenie",
     "room": "Pokój",
-    "reward": "Nagroda",
+    "reward": "Wybierz implant",
     "shop": "Sklep",
     "rest": "Odpoczynek",
     "summary": "Podsumowanie runu"
@@ -13,14 +13,13 @@
     "elite": "Elita",
     "shop": "Sklep",
     "rest": "Odpoczynek",
-    "puzzle": "Zagadka",
     "event": "Zdarzenie",
     "boss": "Boss"
   },
   "kickers": {
-    "map": "Sektor {sector} · mapa",
+    "map": "Run · mapa",
     "event": "Zdarzenie · warstwa {n}",
-    "room": "Sektor {sector} · węzeł",
+    "room": "Run · węzeł",
     "reward": "System · modyfikacja",
     "shop": "Czarny rynek · kontrakt",
     "rest": "Strefa buforowa · kalibracja",
@@ -36,9 +35,10 @@
     "confirm": "Kup",
     "cancel": "Anuluj"
   },
+  "cooldown": "Odnowienie · {n} s",
+  "dice": "Kostki wymiany · {n}",
+  "reroll": "Wymień kartę",
   "noRewards": "brak nagród",
-  "eliteModule": "Dodatkowy moduł za elitę",
-  "extractionAvailable": "W warsztacie kryjówki możesz wydobyć jeden moduł z tego runu.",
   "placeholder": "Ekran tymczasowy — przejdź dalej.",
   "next": "Dalej",
   "menu": "Menu",
@@ -58,7 +58,7 @@
   "heal": "Leczenie",
   "healAmount": "Leczenie: +{n} zdrowia",
   "healFull": "Leczenie: masz pełne zdrowie",
-  "upgrade": "Ulepszenie",
+  "upgrade": "Oddajesz",
   "map": {
     "legend": "Typy pokoi",
     "current": "Bieżący",
@@ -71,7 +71,6 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
-      "puzzle": "?",
       "event": "!",
       "boss": "⬟"
     }
@@ -127,10 +126,9 @@
   "nextRarity": "Następna rzadkość",
   "leave": "Wyjdź",
   "rarities": {
-    "common": "Pospolity",
-    "rare": "Rzadki",
-    "epic": "Epicki",
-    "legendary": "Legendarny"
+    "common": "Impuls",
+    "rare": "Splot",
+    "epic": "Osobliwość"
   },
   "tags": {
     "elektrycznosc": "Elektryczność",

@@ -1,5 +1,5 @@
 import { expect, test as base, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT } from './helpers';
+import { continueRoom, LOAD_TIMEOUT } from './helpers';
 
 const test = base.extend({
   // W tym środowisku wspólny Chromium potrafi zatrzymać ładowanie bundla
@@ -27,17 +27,15 @@ const query = (page: Page, name: string) =>
 const command = (page: Page, line: string) =>
   page.evaluate((value) => window.__neoryder?.command(value), line);
 
-async function enterRoom(page: Page, mode = '') {
-  await page.goto(
-    `/?scene=run&seed=reliability&debug=1&fx=lite${mode ? `&mode=${mode}` : ''}`,
-    { waitUntil: 'commit', timeout: 15_000 },
-  );
-  if (!mode) {
-    await expect
-      .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
-      .toBe('map');
-    await page.locator('.run-screen [data-node-id]').first().click();
-  }
+async function enterRoom(page: Page) {
+  await page.goto('/?scene=run&seed=reliability&debug=1&fx=lite', {
+    waitUntil: 'commit',
+    timeout: 15_000,
+  });
+  await expect
+    .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
+    .toBe('map');
+  await page.locator('.run-screen [data-node-id]').first().click();
   await expect
     .poll(() => query(page, 'loading'), { timeout: LOAD_TIMEOUT })
     .toBe(false);
@@ -51,7 +49,7 @@ test('walka: hidden przez 5 s nie zmienia zdrowia; powrót pozwala wznowić', as
 }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await enterRoom(page, 'heist');
+  await enterRoom(page);
   await expect
     .poll(() => query(page, 'enemies'), { timeout: 10_000 })
     .toBeGreaterThan(0);
@@ -99,27 +97,23 @@ test('walka: hidden przez 5 s nie zmienia zdrowia; powrót pozwala wznowić', as
   expect(errors).toEqual([]);
 });
 
-test('pauza 5 s zatrzymuje timer Kradzieży rdzenia', async ({ page }) => {
-  await enterRoom(page, 'heist');
+test('pauza 5 s zatrzymuje zegar runu', async ({ page }) => {
+  await enterRoom(page);
   await page.keyboard.press('KeyW');
   await expect
     .poll(() => query(page, 'audioState'), { timeout: 5000 })
     .toBe('running');
-  await expect
-    .poll(
-      async () =>
-        ((await query(page, 'heist')) as { elapsedS: number }).elapsedS,
-      { timeout: 5000 },
-    )
-    .toBeGreaterThan(0);
+  const elapsed = async () =>
+    ((await query(page, 'runState')) as { elapsedS: number }).elapsedS;
+  await expect.poll(elapsed, { timeout: 5000 }).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   await expect(page.locator('.pause-menu')).toBeVisible();
   await expect
     .poll(() => query(page, 'audioState'), { timeout: 5000 })
     .toBe('suspended');
-  const before = await query(page, 'heist');
+  const before = await elapsed();
   await page.waitForTimeout(5000);
-  expect(await query(page, 'heist')).toEqual(before);
+  expect(await elapsed()).toBe(before);
 });
 
 for (const damaged of [false, true]) {
@@ -173,6 +167,7 @@ test('F5 w runie zachowuje zapisane kredyty i implanty', async ({ page }) => {
   await enterRoom(page);
   await command(page, 'credits 123');
   await command(page, 'run clear');
+  await continueRoom(page);
   await expect
     .poll(() => query(page, 'screen'), { timeout: 10_000 })
     .toBe('reward');

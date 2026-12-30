@@ -307,9 +307,11 @@ it('otoczenie: elementy pojawiają się dopiero po misji', () => {
   expect(texts0(after6)).toContain('HUTY PRZEKREŚLONE');
   expect(texts0(after6)).not.toContain('NIECKA: MASZTY CISZA');
   const after3 = applyHubCampaign(layout, new Set([M3]));
-  expect(after3.decor?.filter((d) => d.model === 'kz_loot_crates').length).toBe(
-    1,
-  );
+  expect(base.campaignFurniture?.some((b) => b.after === M3)).toBe(false);
+  expect(
+    after3.campaignFurniture?.filter((b) => b.model === 'kz_loot_crates')
+      .length,
+  ).toBe(1);
 });
 
 it('Szron po M06 stoi przy tablicy, a układ nadal przechodzi walidację', () => {
@@ -320,7 +322,7 @@ it('Szron po M06 stoi przy tablicy, a układ nadal przechodzi walidację', () =>
     (n) => n.id === 'szron',
   )!;
   expect(after.position).not.toEqual(before.position);
-  expect(after.rotationDeg).toBe(240);
+  expect(after.rotationDeg).toBe(20);
   expect(() =>
     hubLayoutSchema.parse(applyHubCampaign(layout, new Set([M1, M3, M6]))),
   ).not.toThrow();
@@ -459,7 +461,9 @@ it('pokazuje plany, odliczanie i kwestie Bajta oraz Wolan po powrocie z Sali', (
     const hub = applyHubCampaign(layout, completed);
     expect(hub.neonTexts?.some((n) => n.text === 'CHÓR: 3 DNI')).toBe(cleared);
     expect(
-      hub.decor?.some((d) => d.after === M16 && d.model === 'kz_holo_table'),
+      hub.campaignFurniture?.some(
+        (b) => b.after === M16 && b.model === 'kz_holo_table',
+      ),
     ).toBe(cleared);
     for (const id of ['bajt', 'wolan']) {
       const lines = texts.npcs
@@ -494,7 +498,7 @@ it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
 it('powrót ze Strojenia dodaje stół z kubkami przy stole Miry i jej kwestię ze scenariusza', () => {
   const completed = new Set(['m17-przerwa-w-dostawie']);
   const table = () =>
-    applyHubCampaign(layout, completed).decor?.find(
+    applyHubCampaign(layout, completed).campaignFurniture?.find(
       (d) => d.model === 'kz_mira_table' && d.after === M18,
     );
   const miraLines = () =>
@@ -579,7 +583,9 @@ it('po M17 włącza szyld, akumulator i kwestie dyżurne Miry i Bajta', () => {
       cleared,
     );
     expect(
-      hub.decor?.some((d) => d.after === id && d.model === 'kz_capacitor_bank'),
+      hub.campaignFurniture?.some(
+        (b) => b.after === id && b.model === 'kz_capacitor_bank',
+      ),
     ).toBe(cleared);
     for (const name of ['mira', 'bajt']) {
       const line = texts.npcs

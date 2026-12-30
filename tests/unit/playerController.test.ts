@@ -91,6 +91,25 @@ async function setup(ledge = false, mouseSensitivity = 1) {
 }
 
 describe('kontroler FPP — prawdziwy Rapier', () => {
+  it('pomija asystę przy ruchu myszy i wyłączonej opcji pada lub dotyku', async () => {
+    const { player, tick } = await setup();
+    let queries = 0;
+    player.setAimTargets(() => {
+      queries++;
+      return [];
+    });
+    const gamepad = {
+      move: { x: 1, y: 0 },
+      look: { x: 0, y: 0 },
+      aimAssist: true,
+    };
+    tick({ ...input(), gamepad, lookDelta: { x: 1, y: 0 } });
+    tick({ ...input(), gamepad: { ...gamepad, aimAssist: false } });
+    expect(queries).toBe(0);
+    tick({ ...input(), gamepad });
+    expect(queries).toBe(1);
+  });
+
   it('powrót odrzutu nie przeciąga pitch po ręcznej kompensacji', async () => {
     const { player, tick } = await setup();
     player.applyAimKick(4, 1);
@@ -101,8 +120,26 @@ describe('kontroler FPP — prawdziwy Rapier', () => {
     tick(look, 0);
     player.recoverAimKick(8);
     expect(player.getState().pitch).toBeCloseTo(-rad);
-    expect(player.getState().yaw).toBeCloseTo(rad);
+    expect(player.getState().yaw).toBeCloseTo(0);
   });
+
+  it.each([-1, 1])(
+    'powrót po prostej uwzględnia ruch ręki w poziomie (%i)',
+    async (side) => {
+      const { player, tick } = await setup();
+      const rad = Math.PI / 180;
+      player.applyAimKick(4, side * 3);
+      player.recoverAimKick(2.5);
+      expect(player.getState().pitch / rad).toBeCloseTo(2);
+      expect(player.getState().yaw / rad).toBeCloseTo(side * 1.5);
+      const look = input();
+      look.lookDelta.x = (side * 2 * rad) / tuning.player.lookSensitivity;
+      tick(look, 0);
+      player.recoverAimKick(Infinity);
+      expect(player.getState().yaw / rad).toBeCloseTo(-side * 0.5);
+      expect(player.getState().pitch).toBeCloseTo(0);
+    },
+  );
   it('stosuje mnożnik czułości użytkownika oraz oba limity pitch', async () => {
     const s = await setup(false, 2);
     const snapshot = input();

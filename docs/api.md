@@ -329,23 +329,6 @@ HUD reaguje na `status_applied`/`status_expired` gracza.
 Sklep warsztatu: `moddedWeapon(weaponId, moduleIds)` (`src/progression/moddedWeapon.ts`) zwraca definicję
 broni po łatkach modułów (podgląd statystyk, odrzut FPP); `MODULE_SLOTS` ma też slot `grip`.
 
-### Łup z elity i wydobycie (zapis v7)
-
-`RunEconomy.offerModules()` zwraca id dodatkowych modułów na ekranie nagrody
-po elicie. `chooseReward(implantId?, moduleId?)` waliduje wybór z obu ofert
-i kończy nagrodę jednym przejściem na mapę. `RunState.foundModules` i
-`RunSummary.foundModules` zawierają wyłącznie id zdobyte w tym runie.
-Brak pola oznacza pusty łup. `RunManager.addFoundModule(id)` dodaje znany
-moduł raz do aktywnego runu.
-
-`MetaManager.applyRun(summary, runId)` zapisuje w `MetaState.pendingExtractions`
-ofertę `{ runId, moduleIds }` razem z pozostałymi nagrodami. Zwycięstwo
-udostępnia wszystkie znalezione i jeszcze zablokowane moduły. Po śmierci
-rozmiar puli ogranicza `tuning.run.deathModulePoolSize`. W warsztacie
-`MetaManager.extractModule(runId, moduleId)` zużywa ofertę danego runu
-i dodaje trwałe odblokowanie `module:<id>`. Hub zapisuje obie zmiany
-w jednej migawce meta. Wznowienie rozliczenia używa istniejącej oferty.
-
 Rozszerzenie S4c-A: `MODULE_SLOTS = ['muzzle', 'cell', 'optic']`, typ `ModuleSlot`.
 Moduł wymaga `slot` i `visual: { shape, color }` (kształt zgodny ze slotem).
 `modulePatches` sortuje moduły według `MODULE_SLOTS`. Limit wynosi 3, po jednym
@@ -399,7 +382,8 @@ Kod: `src/progression/runRewardCards.ts`, dane `src/data/meta/runRewards.json` (
 
 - `RewardCard` (`src/core/metaTypes.ts`) to unia po `kind`: `weapon { weaponId }`, `module { moduleId, fits }`, `xp { amount }`, `data { amount }`; każda ma unikalne `id` w wyborze. Nowy rodzaj (np. `legendFragment`) = nowy wariant + schemat w `rewardCardSchema` + gałąź w `rollRunRewardCards`, `claimRewardCard` i `rewardCardView` (kompilator pilnuje kompletności).
 - `rollRunRewardCards(state: { unlocks, outcome, rewardMult }, rng, config): RewardCard[]` — czysta, deterministyczna.
-- `MetaState.pendingRewardChoice?: { runId, cards } | null` (zapis v9). `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
+- `rewardStage(state, config): 1–4` i `rollRunRewardChoice(state, rng, config): { cards, stage, round?, rounds?, next? } | null` — cały wybór ze stopniem jakości; trudne zwycięstwo ma w `next` drugi zestaw (id kart z dopiskiem `#2`).
+- `MetaState.pendingRewardChoice?: { runId, cards, stage?, round?, rounds?, next? } | null` (zapis v9, stopnie i drugi wybór od v15). `claimRunRewardCard` po pierwszej karcie przesuwa kolejny zestaw z `next` do `cards`. `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
 - `MetaManager.claimRunRewardCard(runId, cardId): RewardCard | null` (idempotentne: brak wyboru tego runu = `null`), `debugRollRewardChoice()`.
 - Zdarzenie `reward_card_claimed { runId, card }`. Komendy debug: `reward roll`, `reward claim <n>`, `reward legendary`, `legend give|reset`, `klaser`. Zdarzenia Klasera: `legend_completed { legendId, unlock }`, `head_beam { owner, from, to[] }`, `singularity_opened/closed` (zob. `docs/systems/klaser.md`).
 - Bronie `source: "drop"` odrzuca `buyUnlock` („Ta broń wypada tylko z nagrody po runie.”).
@@ -968,6 +952,11 @@ camera_shake: { intensity: number; durationS: number; dir: Vec3 | null };  // in
 slowmo: { timeScale: number; durationS: number };
 
 // bronie i pociski (#06)
+// Naciąg 0–1, perfect podczas okna premii. Zero po puszczeniu lub przerwaniu.
+weapon_link: { owner: EntityId; weapon: string }; // drugi zaczep zamknął pułapkę
+weapon_cycle: { weapon: string; owner: EntityId; progress: number }; // 0..1, energia ruchu lub pozostała część zwłoki echa
+weapon_echo: { weapon: string; owner: EntityId }; // wtórny impuls, tylko FPP i dźwięk
+weapon_draw: { weapon: string; owner: EntityId; progress: number; perfect: boolean };
 weapon_fired: { weapon: string; owner: EntityId };
 heat_changed: { id: EntityId; current: number; max: number; overheated: boolean };
 projectile_spawned: { id: EntityId; owner: EntityId; team: Team };
@@ -1085,7 +1074,7 @@ interface BeamWeaponDefinition extends WeaponBase {
 // damage = obrażenia bezpośrednie; explosionDamage = obrażenia obszarowe; statuses przekazywane do wybuchu
 
 // src/combat/weapons/weapon.ts
-export interface WeaponInput { triggerHeld: boolean; origin: Vec3; dir: Vec3; coolingPressed?: boolean }
+export interface WeaponInput { triggerHeld: boolean; triggerPressed?: boolean; origin: Vec3; dir: Vec3; coolingPressed?: boolean }
 // coolingPressed pobieramy z input.pressed.has('coolWeapon') dla dobytej broni. Domyślny klawisz G.
 export type CoolingPhase = 'waiting' | 'window' | 'late' | 'penalty' | 'success';
 export interface WeaponDeps {
@@ -1414,6 +1403,7 @@ export interface HeldItemView { held: HeldKind; target: HeldKind; swapping: bool
 export class HeldItem {
   constructor(bus: EventBus, owner: EntityId, tuning: Tuning, start: HeldKind);
   get held(): HeldKind;
+  renderAim(alpha: number): number; // interpolacja ADS dla kamery, rąk i HUD
   view(): HeldItemView; // swapT 0..1, 1 = bez zamiany
   requestGun(): void;
   requestToggle(): void;
@@ -1435,8 +1425,10 @@ held_item_changed: { owner: EntityId; held: HeldKind; weapon: string | null };
 // Komenda areny: hold blade|gun — natychmiastowy reset samego stanu ręki.
 ```
 
-Arena rozdziela wejście przed PlasmaBlade.step i Weapon.step. W zamianie blokuje
-atak, blok i rzut ostrzem oraz spust; PPM (w zamianie) i środkowy przycisk przerywają zamianę,
+Arena rozdziela wejście przed PlasmaBlade.step i Weapon.step. Nowe naciśnięcie
+ataku podczas już trwającej zamiany (dt > 0) kończy ją i trafia w tym samym
+kroku do przedmiotu docelowego. Trzymanie spustu i klik w kroku rozpoczęcia
+nie skracają zamiany. PPM (w zamianie) i środkowy przycisk przerywają zamianę,
 przywracają ostrze i przekazują wejście w tym samym kroku. `bladeBusy` oznacza stan
 inny niż idle, z wyjątkiem throwing (lot nie blokuje zamiany). Żądanie
 ostrze → broń czeka na koniec ruchu ostrza i nie wygasa; do tego czasu `bladeInput` nie ma ataku. Klawisz 1 żąda ostrza (`HeldItem.requestBlade()`),
@@ -1552,7 +1544,7 @@ czasu dla blastera, liczone z bieżącym strojeniem.
 ### Wspólne typy runu — `src/core/runTypes.ts`
 
 ```ts
-export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'puzzle', 'boss'] as const;
+export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'boss'] as const;
 export type NodeType = (typeof NODE_TYPES)[number];
 
 export interface MapNode {
@@ -1568,7 +1560,7 @@ export interface SectorMap {
   layers: MapNode[][];
 }
 
-export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
+export const RARITIES = ['common', 'rare', 'epic'] as const;
 export type Rarity = (typeof RARITIES)[number];
 
 export type RunOutcome = 'victory' | 'death';
@@ -1582,6 +1574,8 @@ export interface RunDamageStats {
 
 export interface RunState {
   seed: string;
+  recentRooms?: string[];          // kolejka map z poprzednich runów, kopia z MetaState.recentRooms na start
+  defeatedBosses?: string[];       // mapy pokonanych bossów, kopia z MetaState.defeatedBosses na start
   sectorId: string;
   loadoutId: string;
   startedAtMs: number;
@@ -1632,7 +1626,6 @@ Scena `map-test` udostępnia tekst mapy przez komendę `map` i graf przez `query
 | `node_selected`    | `{ nodeId: string; type: NodeType }`                                      | `RunManager`    |
 | `room_entered`     | `{ nodeId: string; roomId: string; type: NodeType; layer: number }`       | `RoomScene`     |
 | `room_cleared`     | `{ nodeId: string; type: NodeType; timeS: number }`                       | `RoomScene`     |
-| `puzzle_skipped`   | `{ nodeId: string }`                                                     | `RoomScene`     |
 | `reward_offered`   | `{ nodeId: string; options: readonly string[] }`                          | rewards         |
 | `implant_acquired` | `{ id: string; rarity: Rarity; source: 'reward' \| 'shop' \| 'upgrade' }` | `ImplantSystem` |
 | `currency_changed` | `{ currency: 'credits'; amount: number; delta: number }`                  | `RunManager`    |
@@ -1653,7 +1646,6 @@ Scena `map-test` udostępnia tekst mapy przez komendę `map` i graf przez `query
 node_selected: { nodeId: string; type: NodeType };
 room_entered: { nodeId: string; roomId: string; type: NodeType; layer: number };
 room_cleared: { nodeId: string; type: NodeType; timeS: number };
-puzzle_skipped: { nodeId: string };
 reward_offered: { nodeId: string; options: readonly string[] };
 implant_acquired: { id: string; rarity: Rarity; source: 'reward' | 'shop' | 'upgrade' };
 currency_changed: { currency: 'credits'; amount: number; delta: number };
@@ -1714,7 +1706,7 @@ export type RoomDefinition = z.infer<typeof roomSchema>;
 export function loadRoom(data: unknown): RoomDefinition;
 // Pola: id, name, type (NodeType), playerSpawn, blocks (jak arena.json), spawnPoints ({ x, y?, z }[]; `y` = wysokość stóp na wyższej kondygnacji, patrz niżej),
 // doors ({ id, role: 'entry' | 'exit', position, size }[]), director?, maxAlive?, minSpawnDistance?,
-// threatMultiplier?, bossEnemy? (F3-17, tylko type 'boss'), props? ({ kind, position }[]), puzzle? (GrabPuzzleDefinition).
+// threatMultiplier?, bossEnemy? (F3-17, tylko type 'boss'), props? ({ kind, position }[]).
 // Wymaga drzwi 'entry'; pokoje o type !== 'boss' wymagają też drzwi 'exit'.
 
 // src/progression/implantSchema.ts
@@ -1776,31 +1768,17 @@ Pokój nie rejestruje komend `run`; scena `room-test` rejestruje własne `run cl
 `room_cleared` po ostatniej fali, najwyżej raz, z czasem symulacji pokoju.
 Kontekst pokoju dostarcza host (`rng.fork('room:<nodeId>')`, wspólny EventBus).
 
-F3-19: definicja `GrabPuzzleDefinition` z `src/world/roomSchema.ts` jest wymagana
-dla `type: 'puzzle'` i zawiera `object: { position, size, massKg }` (pozycja środka).
-Cel `kind: 'plate'` ma `position` na podłodze i `radiusM`. Cel `kind: 'laser'`
-wskazuje hazard `laser_gate` przez `laserId`. Laser musi mieć dwa różne końce.
-Oba warianty mogą określić `workArea: { kind: 'box', position, size }` (środek
-i pełne wymiary). Strefa obejmuje środek obiektu na starcie oraz środek skrzyni
-na płycie lub fragment odcinka lasera. Jeśli środek swobodnego obiektu opuści
-strefę przed zaliczeniem, obiekt wraca na wolne pole startowe. Osłona, która
-przecina wiązkę, nadal blokuje ją na całej jej długości. Podczas Chwytu powrót czeka
-na puszczenie ładunku. Zajęte pole startowe opóźnia powrót.
-`GrabPuzzle` w `src/world/grabPuzzle.ts` rejestruje obiekt w `GrabPhysics`,
-w `step(dt)` po kroku Rapiera sprawdza cel i udostępnia migawkę przez `view()`.
-`HazardSystem` przyjmuje opcjonalny callback `laserBlocked(id): boolean`,
-wspólny dla obrażeń i migawki renderu. `PlayerController.enableDynamicPush(massKg)`
-włącza impulsy Rapiera podczas chodzenia. Strojenie jest w `tuning.puzzle`.
+Zagadki (typ węzła `puzzle`) usunięto 28.12.2026. Stary zapis runu z takim węzłem wczytuje
+się jako `combat` (`mapNodeSchema`). `PlayerController.enableDynamicPush(massKg)` zostaje dla
+popychania skrzyń; limit masy to `tuning.player.pushMassKg`.
 
-Pokój zagadki działa bez fal. Rozwiązanie emituje `room_cleared`. Akcja
-`map` (domyślnie M) kończy pokój przez `puzzle_skipped`, a host zachowuje
-zdrowie i energię gracza. `query('puzzle')` i komenda `puzzle status` zwracają
-stan obiektu i celu. Scena `puzzle-test` domyślnie wyposaża gracza w Chwyt,
-obsługuje „Jeszcze raz” po śmierci oraz komendę `reset` (`RoomScene.reset()`,
-które przez `prepareEncounter` przywraca zagadkę). Pominięcie jest wyłączone
-w węźle z celami misji, w finale misji i w trybach (`modeId`);
-`RunManager.completeRoom(_, 'skipped')` zwraca tam `false`. Pominięty węzeł
-nie trafia do `roomsCleared`. Teksty HUD są walidowane zodem (`src/ui/puzzleText.ts`).
+Sklep i odpoczynek to same ekrany: `RunScene` nie wczytuje dla nich mapy.
+
+Zestaw wrogów mapy runu: `pickEnemySector(seed, nodeId): SectorDefinition` (`src/world/sectors.ts`).
+`MetaManager.addDefeatedBoss(roomId)` zapisuje bossa pokonanego w runie.
+
+Zablokowane tryby (`src/world/lockedModes.ts`, dane `src/data/modes/locked.json`):
+`isModeLocked(mode)` dla menu i `isLockedModeRequest(params)` dla adresu strony.
 
 ### Zarządca stanu runu (F3-05) — `src/world/run.ts`
 
@@ -1838,7 +1816,6 @@ export class RunManager {
   selectNode(id: string): boolean;
   completeRoom(
     roomState?: { hp?: number; energy?: number },
-    puzzleOutcome?: 'solved' | 'skipped',
   ): boolean;
   returnToMap(): boolean;
   completeReward(): boolean;
@@ -1909,15 +1886,25 @@ z walidowanych danych), `socketMatrix(name): Matrix4` względem root oraz `dispo
 Z macierzą kamery (w układzie rodzica dłoni) wywołuje `reach(camera)`: dłoń zostaje na miejscu,
 a przedramię i kość `upperarm` układają się do barku poza kadrem. `straighten()` cofa to zgięcie.
 Modele i ich geometrie należą do cache; rig zwalnia tylko własne materiały i bryłę zastępczą.
-`FppBlade` zawiera rig prawej dłoni i rig lewego ostrza bliźniaczego;
+`FppBlade` zawiera rig prawej dłoni i rig lewego ostrza bliźniaczego.
+Po `place` metoda `supportMatrix(): Matrix4 | null` zwraca macierz świata dla
+`socket_blade` lewej dłoni (tylko pojedyncze ostrze w ręku, ważna do kolejnej klatki).
 `FppBlaster` zawiera prawą dłoń i udostępnia `supportMatrix(): Matrix4 | null`
 w przestrzeni świata dla lewej dłoni (null przy braku węzła support).
+`FppBlaster.present(visible, holstering)` wyznacza moment podmiany modelu
+i chwytów. Ostatni opcjonalny argument `place` w `FppBlade` i `FppBlaster`
+przyjmuje bieżący stan `FppEquip`.
 `FppOffhand(bus, owner, tuning)` obsługuje lewą dłoń wolną/podpierającą,
-`place(cameraMatrix, frameDt, shown, twin, supportMatrix)` odczytuje wyłącznie
+`place(cameraMatrix, frameDt, shown, twin, supportMatrix, supportPose?, gripOpen?)` odczytuje wyłącznie
 stan renderu i zdarzenie `power_used` właściciela. Bliźniacze blokują gest mocy.
-`FppMotion.place(cameraMatrix, frameDt, horizontalSpeed, heldView?)` zwraca
-macierz kamery z opadem zamiany i kołysaniem; nie zmienia kamery ani symulacji.
-Sceny wywołują go raz na render, przekazując tę samą macierz przedmiotom i dłoniom.
+`FppMotion.place(cameraMatrix, frameDt, horizontalSpeed, equip?, sightAim?)` zwraca
+macierz kamery z ruchem dobycia i kołysaniem. `FppViewModel` krokowany raz na render
+przekazuje tę samą macierz przedmiotom i dłoniom. `FppEquip` odczytuje stan zamiany,
+nie zapisuje nic do symulacji ani replay. Opcjonalne `FppViewModelOptions.audio`
+przyjmuje `Pick<AudioSystem, 'play'>` z kontekstu sceny do udźwiękowienia zapłonu
+i pierwszego dobycia. Zmiany broni nadal korzystają z reguł zdarzeń audio.
+Sceny testowe z debugiem przekazują `equipPreview: true`, aby odczytać z URL
+`equipT` (0–1) i zatrzymać dobycie w wybranej klatce.
 
 ### Host runu (F3-07)
 
@@ -1949,6 +1936,14 @@ Query: `screen`, `runState`, `map`, `room` (id układu lub null), `runLog`,
 `loading`, `runError`, `saveError`, `savePending`; pozostałe zapytania są delegowane do pokoju.
 Przejścia po `room_cleared` / `run_ended` następują po zakończeniu stosu zdarzenia,
 bez zwalniania świata podczas kroku symulacji.
+W oczekiwaniu na gracza `RunScene.query('screen')` zwraca `room`. `query('continueReady')`
+w runie i na arenie zwraca true, kiedy nowe `pressed.has('power2')` może otworzyć kolejny ekran.
+`RunRoom.reserveContinue?()` rezerwuje drugi slot mocy na wyjście, a `interactionBusy?: boolean`
+oznacza pierwszeństwo interakcji lokalnej w bieżącym kroku.
+`RoomSceneOptions.hostedDeath` włącza upadek, gdy host obsługuje podsumowanie lub odrodzenie.
+`RoomScene.stepDeath(dt)` przesuwa samą animację przy zatrzymanym świecie, a `falling`
+informuje o trwającej blokadzie. `Hud.showDeath(cause?)` otwiera dialog powtórki areny.
+`AudioSystem.setMuffled(active)` przytłumia szynę efektów na czas upadku i przywraca ją po nim.
 
 ## Wspólny widok FPP
 
@@ -2207,6 +2202,11 @@ mutują wyłącznie serializowalny stan; kontekst zawiera gracza, aktywność ro
 `NpcRuntime` przechowuje bieżącą/poprzednią pozycję i kierunek; `step(dt, player, talking)`
 jest jedynym miejscem ruchu. `HubNpcs.render(alpha, dt, camera, speaker)` interpoluje widok,
 przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
+`NpcRuntime.activity` to opcjonalna czynność z `src/data/hub/npcActivities.json` dobrana po id i pozie.
+`HubNpcs` wypieka ją na szkielecie przy ładowaniu i zastępuje nią bazowy klip do czasu rozmowy.
+`NpcRuntime` przekazuje też `previousNod` i `nod` (waga skinienia 0–1) oraz
+`previousTravelM` i `travelM` (droga po podłodze od startu w metrach) do interpolacji widoku.
+`query('hubNpcHeads')` zwraca też `activity` (id odtwarzanej czynności lub null) i `nod`.
 `npcRadius`, `npcHeight`, `npcFocusBox` i `npcRootPosition` uwzględniają skalę;
 `npcFocusBox` przyjmuje opcjonalnie bieżącą pozycję NPC.
 
@@ -2235,6 +2235,9 @@ i kwestie `levelLines: { npc; level; lines }[]`: każdemu mieszkańcowi wpis z n
 - `HubNpcDef.rifle?: HubRifleId` (`HUB_RIFLES` w `hubSchema.ts`): karabin w dłoniach; wyklucza `seat`, `lying`, `bedRest` i `typing`.
   Element rozbudowy może podmienić broń polem `gear: Record<npcId, HubRifleId>` (tylko temu, kto już ma karabin).
 - `HubRifle` (`src/scenes/hubRifle.ts`) to nakładka renderu na animację NPC: bez wpływu na symulację i kolizje.
+- `open.shift: Record<id, Vec3>` w `expansion.json`: o ile po pierwszym zakupie przesuwa się rekwizyt (`props`), miejsce sprawy
+  (`favors.spots`) albo ślad (`favors.traces`, klucz = id sprawy), gdy brama odjeżdża na koniec skrzydła. Nieznane id przerywa ładowanie.
+- `new HubArrival(context, texts, npcs, spawn, floorM = Infinity)`: wita najbliższy z piętra gracza (`floorM` = `chatterFloorM`).
 - `hubStock(level): { water; food; ammo; parts; days }` (0–1 i liczba dni) zasila ekran `mode: 'stock'` w `HubExpansionView`.
 - `expansionNpcIds: ReadonlySet<string>`: mieszkańcy, którzy istnieją tylko po rozbudowie (ich wpisy w `events.pl.json` są poprawne bez nich w układzie).
 - Zdarzenia komentowane `HUB_EVENT_KINDS` mają też `built` (nowa sala) i `guard` (strażnik mijany pierwszy raz).
@@ -2469,14 +2472,15 @@ Query `playerPos` zwraca pozycję, `playerLook` → `{ yawDeg, pitchDeg }`.
 
 ### Ekrany ładowania: splasharty i porady
 
-`SplashHint.scene?: string` ma priorytet przed `room` i `theme`; `menu` oznacza
-ekran bez parametru sceny (pozostałe wartości z rejestru scen).
+`SplashEntry.position?: [number, number]` określa procenty CSS `object-position`
+(x, y od 0 do 100, domyślnie środek). Start i `RunScreenView.splash` używają
+tego samego kadru. `scenes`, `rooms` i `themes` są metadanymi ilustracji.
 `loadingTips.ts`: `loadTips(unknown)` zwraca walidowane porady z etykietami
 lub pustą listę, `getTips()` waliduje dane leniwie, `pickTip(key)` wybiera
 deterministycznie przez `hashSeed`. Wspólny dekoracyjny widok porad rotuje
 co `tuning.ui.loadingTipS`, a jego `dispose()` usuwa timer. Klucz startowy:
 scena + seed; klucz pokoju: run + seed + currentNodeId.
-`pickSplash(key, hint?, maxAct = 1, list?)` losuje tylko spośród `act <= maxAct`;
+`pickSplash(maxAct = 1, all?, random?)` losuje tylko spośród `act <= maxAct`;
 `unlockedSplashAct(victories)` zwraca akt 1–4 z `tuning.ui.splashActVictories`,
 a `readSplashAct(store?)` z `bootSplash.ts` czyta go z meta-zapisu (błąd = 1).
 
@@ -3326,8 +3330,14 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 
 ## Strzelanie B-Z1
 
+`WeaponInput.triggerPressed` przenosi nowy klik także między dwiema próbkami
+z wciśniętym spustem. Przekazuje go tylko aktywna broń. Dla strzałów
+dyskretnych jeden klik przetrwa hitstop. Zmiana broni usuwa żądanie.
+`ShotBoost.critical?: boolean` oznacza premię `gunDeadeye`. Trafienia tego
+strzału mają tag `#critical` w `damage_dealt`, bez zmiany mnożnika i strefy.
+
 `PlayerController.applyAimKick(pitchDeg, yawDeg)` obraca kierunek symulacji w stopniach.
-`recoverAimKick(deg)` cofa do podanego kąta nieskompensowanego odrzutu pionowego.
+`recoverAimKick(deg)` cofa do podanego kąta nieskompensowanego odrzutu obu osi po linii prostej.
 `PlayerController.weaponMovement` odczytuje stan ruchu, sprintu i lotu dla broni.
 `damage_dealt.distanceM?: number` przekazuje przebytą drogę pocisku lub dystans promienia przy trafieniu.
 `enemy_killed.headshot?: boolean` oznacza zabójcze trafienie w głowę. Licznik runu przyznaje premię właścicielowi zabójstwa z tagiem `#gun`.
@@ -3484,6 +3494,7 @@ Opis: [systems/combatBalance.md](systems/combatBalance.md), [systems/threat.md](
 ```ts
 // src/world/waves.ts
 WavesDefinition.overlapAlive?: number;                      // domyślnie 0
+WavesDefinition.emptyBreakCapS?: number;                    // tylko plan fal runu, po ostatnim zabiciu
 scaledCounts(groups, difficulty): number[]; scaledMaxAlive(maxAlive, difficulty): number;
 // wave_started.count obejmuje niedobitki poprzedniej fali
 
@@ -3613,6 +3624,56 @@ Zdarzenie `player_footstep: { id: EntityId; point: Vec3; speed: number }` wysył
 Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `club` i `clubCombat`. Pole pokoju `music?: RoomMusic` = `{ calm?, combat?, boss?, stealth?, clearZone?: { minX, maxX, minZ, maxZ, fadeM } }` ma pierwszeństwo przed paletą misji. `RoomScene` wysyła przy starcie `room_music: { music: RoomMusic | null; next: 'combat' | 'boss' }`. `MusicDirector.muffledAt(point)` (0–1) mówi, jak bardzo muzyka jest za ścianą, a `MusicSystem.setMuffled(amount)` ustawia filtr dolnoprzepustowy. `MusicDirectorOptions.onNext?(id)` zapowiada utwór do wczytania: walkę lub bossa podczas spokoju, spokój podczas walki.
 
 `src/data/audio/uiSamples.json`: nazwa dźwięku interfejsu → lista `{ file, gain }`; `UiSounds` losuje kolejno i ma zapas w przepisie.
+
+### Łuk impulsowy
+
+Dla definicji lob z polem `draw` wejście `WeaponInput.triggerHeld` napina cięciwę.
+Zwolnienie wyzwala impuls. `cancelDraw` przerywa naciąg bez strzału przy zmianie
+przedmiotu lub śmierci, podobnie jak `cool` i `reset`. `Weapon.drawProgress` zwraca
+ułamek napięcia do symulacji balansu. Widok FPP korzysta z `weapon_draw` i
+`weapon_fired`. Węzły GLB `limb_top`, `limb_bottom`, `string_top`, `string_bottom`
+i `nock` obsługują ruch ramion i chwyt cięciwy. HUD ukrywa celownik i ciepło.
+
+### Pędnik i Paralaksa
+
+Wariant `spread` z opcją `momentum` gromadzi energię za poziomy dystans pomiędzy próbkami `WeaponInput.origin`. Wariant `projectile` z opcją `echo` używa `WeaponDeps.castBeam` do zapisania punktu w świecie. Po części odstępu między strzałami nadaje drugi pocisk z aktualnego `origin` w stronę tego punktu. Tylko pierwszy impuls emituje `weapon_fired`, pobiera amunicję, ciepło i progi perków. Drugi emituje `weapon_echo`. FPP odczytuje `weapon_cycle` dla właściciela i bieżącej broni. Schowanie broni i reset kasują energię oraz oczekujący impuls.
+
+### Krosno
+
+`ProjectileSpec.tripwire` opisuje zaczep stawiany przy pierwszym trafieniu. `ProjectileSystem.tripwires` przechowuje aktywne odcinki i pojedyncze zaczepy dla renderera. `pendingPin(owner)` zwraca oczekiwanie na drugi zaczep. `Weapon` przekazuje ten stan przez `weapon_cycle`, a przy połączeniu `ProjectileSystem` emituje `weapon_link` do audio. Scena `weapons-test` udostępnia liczbę gotowych pułapek w `query('tripwires')`. Rozstawione odcinki pozostają aktywne po zmianie broni, `dispose()` systemu pocisków czyści wszystkie pułapki.
+
+## B3 — implanty
+
+- Opcjonalne `when.armedBy` z polami `event`, `tagsAny?`, `windowS?` przygotowuje jednorazowe wykonanie wyzwalacza przez SynergySystem. Sygnalizacja przez `synergy_triggered`.
+- `RunState.implantDice` przechowuje pozostałe wymiany, `implantOffer` zawiera nodeId, options i seen. `RunEconomy.reroll(id)` wymienia jedną kartę na ekranie reward przez `RunManager.spendImplantDie(options, seen)`. Akcja UI i replay `reroll(id)` używają id odrzucanej karty. Checkpoint zachowuje stan wymiany.
+- Dwa niezależne od ścieżek bojowych poziomy talentu kupowane za punkty talentów wpływają na początkową pulę kostek w RunManager.
+
+### Klaser i Cisza
+
+- `MetaManager.exchangeLegendFragment(from, to)` przenosi jeden fragment między legendami, pobiera koszt z konfiguracji nagród i zwraca indeks nowego fragmentu lub null. Klaser zapisuje meta po wymianie.
+- `PlasmaBlade.stepConcealment(dt, held, seen)` aktualizuje ukrycie w kroku symulacji. `seen(rangeM, halfAngleDeg)` sprawdza widoczność w scenie. Oba dostawcy celów AI pomijają gracza przy `blade.concealed`. `BladeDeps.ambushRng` to osobny strumień losowania ciosu z ukrycia. `Hud.setConcealed(active)` sygnalizuje ukrycie.
+
+- `MetaManager.saveLegendExchange(from, to, save)` przygotowuje kopię meta i po udanym zapisie przenosi zmianę na aktywny stan. `HubPanelContext.save(draft?)` przyjmuje opcjonalny stan do zapisu. Zdarzenie `legend_exchanged { from, to, cost }` odświeża saldo. `RewardChoiceOptions.exchange?` zwraca dostęp do aktualnego menedżera po odebraniu karty, również w podsumowaniu runu.
+
+### Ukrycie w widoku FPP
+
+Opcjonalne `BladeView.concealed` informuje o aktywnym ukryciu. `FppViewModel` korzysta z `concealment.opacity` definicji ostrza wyłącznie w przebiegu koloru rąk i trzymanej broni.
+
+### Klinga Inferno
+
+Model `inferno.glb` zachowuje gniazda `blade` i `blade_tip`. Flaga glTF `extras.flameEdge` na `blade` wybiera płomienie wokół fizycznej klingi zamiast standardowego rdzenia plazmowego. Bez flagi pozostaje dotychczasowy efekt.
+
+### Mgła wokół klingi
+
+Opcjonalne `BladeDefinition.mist` definiuje kolory `glow` i `core` dla klingi, poświaty oraz smugi. `BladeFxItem.concealed` zwiększa gęstość dymu tylko w ukryciu. Efekt nie zmienia widoczności dla AI.
+
+### Akcenty rąk FPP
+
+`HandRig.setAccent(color)` ustawia lokalny kolor świateł dłoni i karwasza. `FppBlade` przekazuje kolor wyposażonego ostrza także dodatkowym dłoniom przekazanym przez `FppViewModel`. Aktywny Rezonans tymczasowo zmienia kolor rdzenia dłoni.
+
+### Ostrza Volta i Kręgu Echa
+
+Model `volt.glb` używa gniazd `blade` i `blade_tip`. Flaga `extras.arcEdge` na `blade` włącza łuki między elektrodami. `attachEchoBlade` zakłada klingę Kręgu Echa na lokalnej osi +Y od 0 do 1. Widoki Kane’a i Twin odpowiadają za jej skalę, światło, smugi i zwalnianie zasobów.
 
 ## Pewny zapis (28 XII 2026)
 

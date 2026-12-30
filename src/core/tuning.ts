@@ -202,10 +202,10 @@ export const tuning = {
     navigationRepeatS: 0.12,
     aim: {
       rangeM: 32,
-      frictionRadiusDeg: 5,
-      friction: 0.55,
-      magnetismRadiusDeg: 3,
-      magnetism: 2.2,
+      frictionRadiusDeg: 4,
+      friction: 0.36,
+      magnetismRadiusDeg: 2.5,
+      magnetism: 1.8,
     },
     rumble: {
       heavyDamage: 30,
@@ -442,6 +442,7 @@ export const tuning = {
   },
   ui: {
     loadingTipS: 7,
+    missionBoard: { swipePx: 36, wheelPauseMs: 180 },
     /** Splasharty bez spoilerów: zwycięstwa (meta) potrzebne do aktu 1..4 (`unlockedSplashAct`). */
     splashActVictories: [0, 1, 3, 5],
     /** Nakładka startowa czeka na odczyt meta-zapisu najwyżej tyle (ms), potem zostaje przy akcie 1. */
@@ -505,6 +506,8 @@ export const tuning = {
       shadows: 0,
       /** Bok mapy cieni światła kluczowego w tekselach (0 = bez cieni). */
       keyShadowSize: 0,
+      /** Filtrowanie tekstur pod kątem (posadzki, długie ściany); czytane raz, przed wczytaniem tekstur. */
+      textureAnisotropy: 2,
     },
     medium: {
       pixelRatio: 1,
@@ -519,6 +522,7 @@ export const tuning = {
       heightFog: 1,
       shadows: 0,
       keyShadowSize: 1024,
+      textureAnisotropy: 4,
     },
     high: {
       pixelRatio: 0,
@@ -533,6 +537,7 @@ export const tuning = {
       heightFog: 1,
       shadows: 0,
       keyShadowSize: 2048,
+      textureAnisotropy: 8,
     },
   },
   /**
@@ -1021,7 +1026,7 @@ export const tuning = {
     holoGlitchS: 0.16,
     holoGlitchUv: 0.035,
     holoOpacity: 0.72,
-    holoProjectorOpacity: 0.06,
+    holoProjectorOpacity: 0.3,
     rainMax: 4000,
     rainWidthM: 28,
     rainHeightM: 14,
@@ -1148,6 +1153,7 @@ export const tuning = {
       forearmM: 0.27,
       upperarmM: 0.3,
       wristMaxRad: 1.1,
+      gripWristMaxRad: 0.68,
     },
     /** Ruch ostrza na ekranie (tylko render): przejścia między pozami, rozpęd, odrzuty po parowaniu i na gardzie. */
     swing: {
@@ -1168,6 +1174,33 @@ export const tuning = {
       guardKickRad: 0.16,
     },
     swapS: 0.24,
+    equip: {
+      introS: 0.78,
+      holsterS: 0.105,
+      // Czas uniesienia i hamowania zależy od bezwładności kategorii.
+      lightS: 0.175,
+      heavyS: 0.315,
+      liftEnd: 0.495,
+      lockStart: 0.41,
+      lockPeak: 0.63,
+      lockEnd: 0.78,
+      gripOpen: 0.34,
+      gripStart: 0.25,
+      gripEnd: 0.52,
+      igniteAt: 0.51,
+      extinguishAt: 0.7,
+      twinDelay: 0.08,
+      angleRad: 0.32,
+      sweepM: 0.055,
+      catchM: 0.033,
+      catchRad: 0.074,
+      strokeM: 0.033,
+      bowFoldRad: 0.94,
+      bowCheck: 0.13,
+      reduced: 0.32,
+      bladeLevel: 0.58,
+      gunLevel: 0.75,
+    },
     /** Render dłoni: metry, radiany i sekundy czasu klatki; bez wpływu na symulację. */
     swapDropM: 0.8,
     swapAngle: -0.8,
@@ -1233,6 +1266,13 @@ export const tuning = {
     bobStride: 2.4,
     landingDipPerSpeed: 0.012,
     landingDipMax: 0.16,
+    /** Upadek kamery i wygaszenie obrazu po śmierci. */
+    deathFallS: 0.72,
+    deathClearanceM: 0.18,
+    deathRollDeg: 68,
+    deathPitchDeg: -8,
+    deathFadeStartS: 0.42,
+    deathFadeS: 0.53,
     /** Przewrócenie gracza: wysokość oczu, przechył i tempo upadku oraz wstawania. */
     knockedEyeScale: 0.24,
     knockedRollDeg: 24,
@@ -1687,6 +1727,8 @@ export const tuning = {
   },
   /** Kontroler FPP (#02). Prędkości m/s, przyspieszenia m/s², czasy ms. */
   player: {
+    /** Najcięższy przedmiot (kg), który gracz przesuwa, wchodząc w niego. */
+    pushMassKg: 75,
     staminaRegenDelayS: 0.8,
     sprintStaminaPerS: 20,
     dashStaminaCost: 30,
@@ -2143,6 +2185,8 @@ export const tuning = {
     /** Silniki najbliższych dronów: zasięg, głośność, ile naraz. */
     droneHum: { gain: 1, radiusM: 26, max: 3 },
     masterGain: 0.7,
+    deathCutoffHz: 580,
+    deathFilterS: 0.16,
     refDistance: 4,
     maxPan: 0.8,
     ambienceMaxActive: 10,
@@ -2398,13 +2442,6 @@ export const tuning = {
     laserInvulnS: 0.6,
     laserRadiusM: 0.15,
   },
-  puzzle: {
-    confirmS: 0.2,
-    resultHoldS: 1.2,
-    plateClearanceM: 0.14,
-    pushMassKg: 75,
-    objectDamping: 3,
-  },
   weapons: {
     hitKnockbackPerDamage: 0.08,
     hitKnockbackMax: 2.5,
@@ -2422,11 +2459,52 @@ export const tuning = {
     crosshairPxPerDeg: 3,
     movingThresholdMps: 0.01,
     headshotTone: { fromHz: 1480, toHz: 2050, durationS: 0.075, gain: 0.7 },
-    /** Bufor spustu broni półautomatycznej: klik w ostatnich s odnowienia strzela po jego końcu. */
+    hitPriorityS: 0.12,
+    /** Bufor pojedynczego kliknięcia w końcówce odnowienia. */
     triggerBufferS: 0.15,
+    autoTriggerBufferS: 0.06,
+    autoBufferMinHz: 10,
     clusterDelayMinS: 0.3,
     clusterDelayMaxS: 0.6,
     maxProjectiles: 256,
+    /** Odrzut modelu FPP po strzale: cofnięcie, podrzut i tłumiony powrót. */
+    maxTripwires: 3,
+    wireView: {
+      radiusM: 0.012,
+      anchorM: 0.09,
+      rippleS: 0.28,
+      fadeS: 0.55,
+      shuttleM: 0.033,
+      shuttleS: 0.24,
+      spindleRad: 1.05,
+    },
+    cycleMotion: {
+      pumpDelayS: 0.065,
+      pumpBackS: 0.14,
+      pumpReturnS: 0.19,
+      strokeM: 0.05,
+      dipM: 0.019,
+      rollRad: 0.125,
+      gateStrokeM: 0.023,
+      gateOpenM: 0.008,
+      echoReturnS: 0.16,
+      echoKick: 0.64,
+    },
+    bowMotion: {
+      pullM: 0.235,
+      flexRad: 0.34,
+      returnS: 0.37,
+      snapS: 0.054,
+      oscillationRadS: 91,
+      damping: 23,
+      follow: 32,
+    },
+    viewRecoil: {
+      backM: 0.06,
+      pitchRad: 0.12,
+      damping: 14,
+      frequencyRadS: 18,
+    },
     /** Błysk wylotu w widoku FPP (render, czas rzeczywisty): czas trwania w s i promień w m. */
     muzzleFlashS: 0.06,
     muzzleFlashSize: 0.14,
@@ -2493,6 +2571,12 @@ export const tuning = {
     },
   },
   weaponModuleVisuals: {
+    bow: {
+      cellDiameterM: 0.038,
+      gripWidthM: 0.026,
+      gripHeightM: 0.043,
+      gripDepthM: 0.022,
+    },
     mount: {
       seatDepthM: 0.001,
       padWidth: 0.7,
@@ -3597,11 +3681,14 @@ export const tuning = {
   /** Pętla runu (F3): czasy przejść między ekranami i pokojami (s). */
   run: {
     traitCredits: 12,
-    eliteModuleOfferSize: 3,
-    deathModulePoolSize: 1,
+    emptyBreakCapS: 1.5,
     transitionS: 0.6,
     fadeS: 0.35,
     rewardDelayS: 1,
+    implantDice: 2,
+    deathLockS: 1,
+    /** Mapa z runu nie wraca przez tyle kolejnych losowań (kolejka w zapisie gracza). */
+    mapRepeatWindow: 15,
     /** Po tylu sekundach wiszące rozliczenie nagrody pokazuje błąd i pozwala ponowić (kolejka zapisów). */
     rewardSaveTimeoutS: 10,
   },
@@ -4097,6 +4184,13 @@ export const tuning = {
     npcWalkSpeedMS: 1.3,
     npcWalkTurnRadS: 3,
     npcAnimFadeS: 0.25,
+    /** Droga na pełny cykl, z ruchu palców w fazie podporu klipów GLB (skala 1). */
+    npcWalkCycleM: 1.44,
+    npcJogCycleM: 5.5,
+    npcNodRangeM: 2.8,
+    npcNodDurationS: 0.68,
+    npcNodRad: 0.21,
+    npcNodConeRad: 0.65,
     /** Odstęp [min, max] s między wstawkami animacji statycznych NPC i długość [min, max] s wstawki. */
     npcIdleVarietyS: [18, 45],
     npcIdleVarietyLenS: [3, 5],
@@ -4144,6 +4238,9 @@ export const tuning = {
       post: { grip: [-0.1, 1.17, 0.25], aim: [0.76, -0.46, 0.44] },
       march: { grip: [-0.12, 1.16, 0.25], aim: [0.82, -0.26, 0.42] },
       talk: { grip: [-0.12, 1.12, 0.24], aim: [0.58, -0.76, 0.32] },
+      /** Rozmowa z karabinem o lufie dłuższej niż `longReachM` od chwytu: skosem przed sobą, nie w nogę. */
+      talkLong: { grip: [-0.12, 1.14, 0.27], aim: [0.72, -0.4, 0.5] },
+      longReachM: 0.65,
     },
     rifleCant: 0.25,
     rifleFadeRate: 4,
@@ -4247,6 +4344,8 @@ export const tuning = {
     chatterRadiusM: 5,
     /** Rozmowa rusza dopiero, gdy żadna para uczestników nie stoi dalej od siebie (m). */
     chatterSpreadM: 9,
+    /** Rozmowy słychać tylko na swoim piętrze: największa różnica wysokości (m). */
+    chatterFloorM: 2.6,
     chatterLineBaseS: 1.8,
     chatterLineCharS: 0.045,
     chatterGapS: 0.45,

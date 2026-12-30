@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Box3, Matrix4, Mesh, PerspectiveCamera, Vector3 } from 'three';
+import { Matrix4, PerspectiveCamera, Vector3 } from 'three';
+import type { Bone, SkinnedMesh } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EventBus } from '../../src/core/events';
 import { tuning } from '../../src/core/tuning';
@@ -11,8 +12,8 @@ import { HandRig } from '../../src/render/handRig';
 afterEach(() => vi.restoreAllMocks());
 
 /**
- * Dłoń podpierająca broni dwuręcznych: przedramię ma wchodzić od dołu kadru
- * (łokieć poza dolną krawędzią albo w lewym dolnym rogu) i nie przecinać kadru w poprzek.
+ * Dłoń podpierająca broni dwuręcznych: ręka ma biec od barku spoza kadru (bez widocznego ucięcia),
+ * a przedramię nie może przecinać kadru w poprzek.
  */
 describe('przedramię dłoni podpierającej w kadrze', () => {
   const twoHanded = [
@@ -30,7 +31,7 @@ describe('przedramię dłoni podpierającej w kadrze', () => {
   ] as const;
 
   it.each(twoHanded)(
-    '%s: łokieć pod dolną krawędzią, wąski rzut rękawa',
+    '%s: ramię schodzi poza kadr, wąski rzut rękawa',
     async (id) => {
       vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(
         async (url) => {
@@ -57,31 +58,44 @@ describe('przedramię dłoni podpierającej w kadrze', () => {
           expect(support).not.toBeNull();
           // Jak FppOffhand: najpierw poza dłoni podpierającej, potem gniazdo w tej pozie.
           left.setPose(gun.supportPose, gun.supportPose, 0);
-          left.placeAt(support!, 'socket_support');
+          left.placeAt(support!, 'socket_support', camera.matrixWorld);
           left.root.updateMatrixWorld(true);
-          // Rękaw: sztywna siatka plate_bracer na kości forearm (narożniki jej bboxu).
-          const sleeve = left.root.getObjectByName('plate_bracer') as Mesh;
-          sleeve.geometry.computeBoundingBox();
-          const box = sleeve.geometry.boundingBox as Box3;
+          // Rękaw: wierzchołki skóry prowadzone głównie przez jedną kość.
+          const sleeve = left.root.getObjectByName(
+            'tactical_glove',
+          ) as SkinnedMesh;
+          const skin = (name: string): Vector3[] => {
+            const bone = sleeve.skeleton.bones.indexOf(
+              left.root.getObjectByName(name) as Bone,
+            );
+            const { position, skinIndex, skinWeight } =
+              sleeve.geometry.attributes;
+            const out: Vector3[] = [];
+            for (let i = 0; i < position!.count; i++)
+              for (const slot of ['getX', 'getY', 'getZ', 'getW'] as const)
+                if (skinIndex![slot](i) === bone && skinWeight![slot](i) > 0.6)
+                  out.push(
+                    sleeve
+                      .getVertexPosition(i, new Vector3())
+                      .applyMatrix4(sleeve.matrixWorld),
+                  );
+            expect(out.length, name).toBeGreaterThan(20);
+            return out;
+          };
+          const ndc = (p: Vector3) => p.clone().project(camera);
           const palm = left.root
             .getObjectByName('palm_center')!
             .getWorldPosition(new Vector3());
-          const corners: Vector3[] = [];
-          for (const x of [box.min.x, box.max.x])
-            for (const y of [box.min.y, box.max.y])
-              for (const z of [box.min.z, box.max.z])
-                corners.push(
-                  new Vector3(x, y, z).applyMatrix4(sleeve.matrixWorld),
-                );
-          const elbow = corners.reduce((a, b) =>
-            b.distanceTo(palm) > a.distanceTo(palm) ? b : a,
-          );
-          const ndc = (p: Vector3) => p.clone().project(camera);
-          const end = ndc(elbow);
-          const label = `${id} aim=${aim} łokieć NDC ${end.x.toFixed(2)}, ${end.y.toFixed(2)}`;
-          expect(end.y < -1 || (end.x < -0.6 && end.y < -0.7), label).toBe(
-            true,
-          );
+          // Ucięty koniec ramienia zawsze poza kadrem: za kamerą albo pod dolną krawędzią.
+          const cut = skin('upperarm')
+            .sort((a, b) => b.distanceTo(palm) - a.distanceTo(palm))
+            .slice(0, 12);
+          for (const p of cut)
+            expect(
+              p.z > -camera.near || ndc(p).y < -1,
+              `${id} aim=${aim} koniec ramienia w kadrze`,
+            ).toBe(true);
+          const corners = skin('forearm');
           const xs = corners
             .filter((p) => p.z < -0.01)
             .map((p) => Math.max(-1, Math.min(1, ndc(p).x)));

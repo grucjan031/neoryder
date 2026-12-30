@@ -1,13 +1,5 @@
 {
   "missions": {
-    "district": {
-      "label": "District",
-      "kurogane": "Kurogane",
-      "bulwar": "Bulwar",
-      "locked": "Complete Night Shift",
-      "title": "Bulwar · Helixa Dynamics",
-      "description": "Above Niecka, masked security patrols the night markets and Helixa’s free clinics. Fights are tougher here and victories earn more Credits."
-    },
     "firstClear": {
       "reward": "First clear: +{data} NOX",
       "claimed": "First-clear reward claimed. Replays pay {percent}% of the usual reward."
@@ -30,8 +22,8 @@
     "detailsLabel": "Selection details",
     "levelCaption": "Selected level: {level} · {name}",
     "sector": {
-      "name": "Kurogane Arms",
-      "description": "Fight through the streets, arms factories and guarded warehouses of Kurogane’s industrial district to reach the sector boss."
+      "name": "City Run",
+      "description": "Maps and enemies are drawn from all over the city. At the end waits a boss you have not beaten yet, or any of them once you have beaten them all."
     },
     "threat": {
       "heading": "Threat level",
@@ -49,7 +41,17 @@
       "label": "Seed (optional)",
       "placeholder": "random"
     },
-    "start": "Start run"
+    "start": "Start run",
+    "carousel": {
+      "previous": "Previous card",
+      "next": "Next card",
+      "goal": "First objective",
+      "change": "Change card",
+      "progress": "Missions completed: {done} of {total}",
+      "start": "Start",
+      "briefing": "Start with briefing",
+      "role": "carousel"
+    }
   },
   "bar": {
     "dataHelp": "NOX is an underground cryptocurrency the corporations can't trace. Earn it from rooms, enemies, elites and victories (more at higher threat levels). Spend it in the workshop, on spells from Seweryn and on hideout upgrades.",

@@ -486,7 +486,7 @@ describe('MetaManager talenty', () => {
     expect(meta.freePoints).toBe(28);
   });
 
-  it('każdą ścieżkę kupuje się po kolei: koszty 1, 1, 2, 2, 3', () => {
+  it('ścieżki walki i Laboratorium kupuje się po kolei według kosztów w danych', () => {
     for (const { path, node, previous } of talentIndex.values()) {
       if (!previous) continue;
       const meta = rich();
@@ -503,7 +503,9 @@ describe('MetaManager talenty', () => {
       expect(meta.freePoints).toBe(free - previous.cost - node.cost);
     }
     for (const { path } of talentIndex.values())
-      expect(path.perks.map(({ cost }) => cost)).toEqual([1, 1, 2, 2, 3]);
+      expect(path.perks.map(({ cost }) => cost)).toEqual(
+        path.id === 'implantLab' ? [1, 2] : [1, 1, 2, 2, 3],
+      );
   });
 
   it('29 punktów to trzy pełne ścieżki i dwa pierwsze perki, więcej się nie da', () => {

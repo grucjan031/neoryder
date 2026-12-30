@@ -205,7 +205,7 @@ export function furnish(k, p) {
   const rack = (x, h, z, t = 0) =>
     k.deco('bw_targ_hanging_rack', x, h - 1.6, z, t * Q);
   for (const x of [-6, 6]) {
-    p.prop('city_kiosk', x, 26);
+    box(k, x, 0.54, 24.5, 2.85, 1.08, 0.18, 'wood');
     box(k, x, 2.53, 25.5, 3.2, 0.14, 2.6, 'wood');
     for (const dx of [-1.45, 1.45]) {
       box(k, x + dx, 1.25, 24.5, 0.12, 2.5, 0.14, 'trim');
@@ -242,7 +242,7 @@ export function furnish(k, p) {
   for (const [x, zs] of [
     [14, [10, 18, 26, 31]],
     [20, [10, 14, 22, 30]],
-    [26, [10, 18, 25, 32]],
+    [26, [10, 18, 25, 31.2]],
   ])
     for (const [i, z] of zs.entries()) {
       prop('fish_table', x, z);
@@ -303,7 +303,6 @@ export function furnish(k, p) {
       // Szafy z szuflad nie zasłaniają przejścia do sceny (portal x=-10, z -6..-2).
       prop('drawer_wall', -20 + s * 9.52, [-10, 0, 3.4][i], 0, -s);
     }
-  for (const x of [-24, -16]) for (const z of [-9, 2]) rack(x, 4.8, z);
   for (const z of [-7, 0]) p.prop('bw_implant_showcase', -28, z);
   p.prop('bw_implant_showcase', -20, -3);
   // Kładka i galeria herbaciarni: skrzynie i siedziska przy balustradzie.
@@ -445,7 +444,12 @@ export function furnish(k, p) {
       box(k, x - 1.55, 3.8, z, 0.18, 7.6, 0.2, 'wood');
     }
   for (let z = -36; z <= -16; z += 4) {
-    for (const x of [-29.45, -4.55]) box(k, x, 3.8, z, 0.24, 7.6, 0.24, 'wood');
+    // Na antresoli belki opierają się na murze, poniżej słupy omijają rampę.
+    for (const x of [-29.65, -4.35]) {
+      if (x < -29 && z >= -28) continue;
+      const height = z <= -32 || x > -5 ? 3.92 : 7.6;
+      box(k, x, height / 2, z, 0.24, height, 0.24, 'wood');
+    }
     box(k, -17, 7.38, z, 25, 0.32, 0.22, 'wood', { ceiling: true });
   }
   // Lakierowane pudełko stoi na blacie; na jego pokrywce leży origami.

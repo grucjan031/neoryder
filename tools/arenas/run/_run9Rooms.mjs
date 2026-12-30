@@ -174,7 +174,7 @@ function islands(k) {
     [-15, 19.5],
     [-20, -2],
     [24, -11.2],
-    [8, -34.2],
+    [2, -35],
   ])
     place(
       'run9_planter',
@@ -357,7 +357,6 @@ export function furnish(k, p) {
     -1,
   );
   for (const z of [11, 15]) k.fx('steam', -28.9, 1.4, z, 0.65);
-  k.deco('city_trash_bags', -28, 0, 18.8);
   row(
     'locker_wall',
     [14, 20, 26].flatMap((x, i) =>
@@ -365,6 +364,12 @@ export function furnish(k, p) {
     ),
     0,
   );
+  // Na odwrocie wysp okładzina w kolorze stacji, z poziomą listwą.
+  for (const x of [14, 20, 26])
+    for (const z of x === 14 ? [11, 20] : [11, 20, 28]) {
+      box(k, x, 1.2, z - 0.32, 2.98, 2.36, 0.04, 'container_navy', { walkable: false });
+      box(k, x, 1.82, z - 0.35, 2.98, 0.08, 0.02, 'trim', { walkable: false });
+    }
   row(
     'luggage_cart',
     [13, 22].flatMap((x) => [8.3, 17, 25].map((z) => [x, z])),

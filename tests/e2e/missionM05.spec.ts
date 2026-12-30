@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 const ID = 'm05-adiutant';
 const query = (page: Page, name: string) =>
@@ -74,7 +74,7 @@ test('Adiutant: M04 → pościg solo, eskorta, karta, powrót → M06', async ({
   await openMissions(page);
   await expect(choice).toBeEnabled();
   await expect(foundry).toBeDisabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Odprawa · Adiutant',
   );

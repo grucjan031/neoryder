@@ -143,12 +143,6 @@ const modules = import.meta.glob('../data/modules/*.json', {
 });
 export const moduleDefinitions = loadModuleDefinitions(Object.values(modules));
 
-export const moduleLootSchema = z
-  .array(
-    z.string().refine((id) => moduleDefinitions.has(id), 'Nieznany moduł.'),
-  )
-  .refine((ids) => new Set(ids).size === ids.length, 'Powtórzony moduł.');
-
 export function moduleFitsWeapon(
   module: ModuleDefinition,
   weaponId: string,
@@ -156,6 +150,8 @@ export function moduleFitsWeapon(
   const weapon = weaponDefinitions.get(weaponId);
   return (
     weapon !== undefined &&
+    (!(weapon.fireMode === 'lob' && weapon.draw) ||
+      module.weaponIds?.includes(weaponId) === true) &&
     // Legendarny gadżet (Grawiton) nie przyjmuje dodatków ogólnych, tylko wskazane przez `weaponIds`.
     (weapon.source !== 'legendary' ||
       weapon.category !== 'gadget' ||

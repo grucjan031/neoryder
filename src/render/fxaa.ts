@@ -1,7 +1,7 @@
 import {
-  HalfFloatType,
   LinearFilter,
   ShaderMaterial,
+  SRGBColorSpace,
   Vector2,
   WebGLRenderTarget,
 } from 'three';
@@ -104,7 +104,8 @@ const fragmentShader = /* glsl */ `
 
 export class FxaaPass {
   private readonly target = new WebGLRenderTarget(1, 1, {
-    type: HalfFloatType,
+    // Obraz po kompozycji ma już zakres ekranu: 8 bitów sRGB to połowa przepustowości bufora 16-bitowego.
+    colorSpace: SRGBColorSpace,
     minFilter: LinearFilter,
     magFilter: LinearFilter,
     depthBuffer: false,

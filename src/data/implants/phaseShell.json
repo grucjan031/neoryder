@@ -1,0 +1,26 @@
+{
+  "id": "phaseShell",
+  "name": "Faza",
+  "description": "Użycie mocy unieruchamia pobliskich wrogów ogłuszeniem na 1 s.",
+  "rarity": "rare",
+  "tags": ["#power"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "power_used"
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "user",
+          "radiusM": 4,
+          "status": "stunned",
+          "durationS": 1
+        }
+      ],
+      "cooldownS": 5
+    }
+  ],
+  "upgradesTo": "aftershock"
+}

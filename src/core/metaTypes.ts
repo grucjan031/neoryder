@@ -100,6 +100,13 @@ export type RewardCardKind = RewardCard['kind'];
 export interface PendingRewardChoice {
   runId: string;
   cards: RewardCard[];
+  /** Stopień jakości kart 1–4: rośnie z etapem runu, zagrożeniem i elitami. */
+  stage?: number;
+  /** Który to wybór z ilu (trudny run daje dwa); brak = jedyny. */
+  round?: number;
+  rounds?: number;
+  /** Karty kolejnych wyborów tego runu. */
+  next?: RewardCard[][];
 }
 
 export interface MetaState {
@@ -125,6 +132,10 @@ export interface MetaState {
   hubRecords?: Record<string, number>;
   /** Bestiariusz: liczba zabójstw według wroga; 0 = tylko spotkany. */
   bestiary?: Record<string, number>;
+  /** Kolejka ostatnio granych map runów, najnowsza na końcu (`src/world/roomChain.ts`); brak = pusta. */
+  recentRooms?: string[];
+  /** Mapy bossów, na których gracz wygrał run (`boss1`–`boss6`); brak = żadna. */
+  defeatedBosses?: string[];
   /** Rozbudowa kryjówki (`src/progression/hideout.ts`); brak pola = nic nie kupiono. */
   hideout?: import('../progression/hideout').HideoutState;
   campaign: {
@@ -143,7 +154,6 @@ export interface MetaState {
   unlocks: string[];
   /** Poziomy spelli; brak wpisu posiadanej mocy = poziom 1. */
   powerLevels?: PowerLevels;
-  pendingExtractions: { runId: string; moduleIds: string[] }[];
   /** Nagroda po runie (wybór 1 z 3 kart) czekająca na odebranie; brak pola = nic nie czeka. */
   pendingRewardChoice?: PendingRewardChoice | null;
   /** Klaser legend: indeksy (0–15) zebranych fragmentów każdej legendy; brak pola = nic nie zebrano. */

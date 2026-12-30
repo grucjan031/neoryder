@@ -64,6 +64,92 @@ function setupWeapon(
   };
 }
 
+describe('Pędnik i Paralaksa', () => {
+  it('ładuje wyłącznie poziomy dystans i wydaje energię raz na salwę', () => {
+    const { weapon, spawn, bus } = setupWeapon('kineticScatter');
+    const cycle = vi.fn();
+    bus.on('weapon_cycle', cycle);
+    const move = (x: number, fire = false) =>
+      weapon.step(SIM_DT, {
+        ...input,
+        origin: { x, y: x ? 12 : 0, z: 0 },
+        triggerHeld: fire,
+      });
+    move(0);
+    move(100);
+    expect(cycle).not.toHaveBeenCalled();
+    for (let i = 1; i <= 20; i++) move(100 + i / 4);
+    expect(cycle).toHaveBeenLastCalledWith(
+      expect.objectContaining({ progress: 1 }),
+    );
+    move(105, true);
+    expect(weapon.halfAngleDeg).toBeCloseTo(2.7);
+    expect(spawn).toHaveBeenCalledTimes(6);
+    for (const [spec] of spawn.mock.calls)
+      expect(spec.damage).toBeCloseTo(24.2);
+    expect(cycle).toHaveBeenLastCalledWith(
+      expect.objectContaining({ progress: 0 }),
+    );
+    for (let i = 0; i < 50; i++) move(105);
+    move(105, true);
+    expect(weapon.halfAngleDeg).toBe(6);
+    expect(spawn.mock.lastCall![0].damage).toBe(11);
+  });
+
+  it('echo po uniku wraca do zapamiętanego punktu, mimo zmiany kierunku patrzenia', () => {
+    const bus = new EventBus();
+    const spawn = vi.fn<(spec: ProjectileSpec) => number>(() => 1);
+    const consume = vi.fn();
+    const fired = vi.fn();
+    const echo = vi.fn();
+    bus.on('weapon_fired', fired);
+    bus.on('weapon_echo', echo);
+    const point = { x: 0, y: 0, z: -4 };
+    const weapon = new Weapon(
+      1,
+      { bus, rng: new Rng('echo'), tuning },
+      new Stats({ heatCapacity: 100, coolingRate: 0 }),
+      {
+        projectiles: { spawn },
+        ammo: { available: () => true, consume },
+        castBeam: () => ({ target: 2, distance: 4, point }),
+      },
+      definition('parallax'),
+    );
+    weapon.step(SIM_DT, input);
+    point.x = 9;
+    const moved = {
+      ...input,
+      origin: { x: 3, y: 0, z: 0 },
+      dir: { x: 1, y: 0, z: 0 },
+    };
+    for (let i = 0; i < 22; i++) weapon.step(SIM_DT, moved);
+    expect(spawn).toHaveBeenCalledTimes(1);
+    weapon.step(SIM_DT, moved);
+    expect(spawn).toHaveBeenCalledTimes(2);
+    const pulse = spawn.mock.lastCall![0];
+    expect(pulse.origin).toEqual(moved.origin);
+    expect(pulse.dir.x).toBeCloseTo(-0.6);
+    expect(pulse.dir.z).toBeCloseTo(-0.8);
+    expect(pulse.damage).toBeCloseTo(51.2);
+    expect(consume).toHaveBeenCalledTimes(1);
+    expect(fired).toHaveBeenCalledTimes(1);
+    expect(echo).toHaveBeenCalledTimes(1);
+    expect(weapon.heat.current).toBe(19);
+  });
+
+  it.each(['cool', 'reset', 'swap'])('anuluje echo po %s', (mode) => {
+    const { weapon, spawn } = setupWeapon('parallax');
+    weapon.step(SIM_DT, input);
+    if (mode === 'cool') weapon.cool(0);
+    else if (mode === 'reset') weapon.reset();
+    else weapon.step(SIM_DT, { ...input, cancelDraw: true });
+    for (let i = 0; i < 40; i++)
+      weapon.step(SIM_DT, { ...input, triggerHeld: false });
+    expect(spawn).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('fire mode data', () => {
   it('loads all firearm JSON definitions and excludes the blade', () => {
     expect([...weaponDefinitions.keys()].sort()).toEqual([
@@ -81,9 +167,13 @@ describe('fire mode data', () => {
       'famasF3',
       'grawiton',
       'halny',
+      'kineticScatter',
+      'loom',
       'm260',
+      'parallax',
       'pistol',
       'pm45',
+      'pulseBow',
       'qbz195',
       'r90',
       'revolver',
@@ -129,6 +219,85 @@ describe('fire mode data', () => {
       })),
     ])
       expect(() => loadWeapon(raw)).toThrow('Nieprawidłowe dane broni');
+  });
+});
+
+describe('Łuk impulsowy', () => {
+  const loose = { ...input, triggerHeld: false };
+
+  it.each([
+    [1, 0.18 + 0.82 / (42 * 42)],
+    [21, 0.385],
+    [42, 1.2],
+    [55, 1.2],
+    [56, 1],
+    [600, 1],
+  ])(
+    'zwolnienie po %i krokach daje zależny od naciągu impuls',
+    (ticks, scale) => {
+      const { weapon, spawn, bus } = setupWeapon('pulseBow');
+      const draw = vi.fn();
+      bus.on('weapon_draw', draw);
+      for (let i = 0; i < ticks; i++) weapon.step(SIM_DT, input);
+      expect(spawn).not.toHaveBeenCalled();
+      const progress = Math.min(ticks / 42, 1);
+      expect(weapon.drawProgress).toBeCloseTo(progress);
+      expect(draw.mock.lastCall![0].perfect).toBe(scale > 1);
+      weapon.step(SIM_DT, loose);
+      weapon.step(SIM_DT, loose);
+      expect(spawn).toHaveBeenCalledTimes(1);
+      const pulse = spawn.mock.calls[0]![0];
+      expect(pulse.damage).toBeCloseTo(60 * scale);
+      expect(pulse.explode?.damage).toBeCloseTo(40 * scale);
+      expect(pulse.explode?.radiusM).toBeCloseTo(2.6 * (0.4 + 0.6 * progress));
+      expect(pulse.speed).toBeCloseTo(105 * (0.45 + 0.55 * progress));
+      expect(weapon.drawProgress).toBe(0);
+      expect(weapon.heat.current).toBe(0);
+      expect(weapon.shotHeat).toBe(0);
+      weapon.overheat();
+      expect(weapon.overheated).toBe(false);
+    },
+  );
+
+  it('rdzeń jonowy nakłada przeciążenie tylko po pełnym naciągu', () => {
+    const { weapon, spawn } = setupWeapon(
+      'pulseBow',
+      'ion',
+      moddedWeapon('pulseBow', ['bowIon'])!,
+    );
+    for (const seconds of [0.1, 0.7]) {
+      weapon.step(seconds, input);
+      weapon.step(SIM_DT, loose);
+      weapon.step(0.4, loose);
+    }
+    expect(spawn.mock.calls[0]![0].explode?.statuses).toBeUndefined();
+    expect(spawn.mock.calls[1]![0].explode?.statuses).toMatchObject([
+      { id: 'overload', durationS: 3 },
+    ]);
+  });
+
+  it('przerwanie, schowanie i reset nie zwalniają impulsu, a kolejny wymaga odnowienia', () => {
+    const { weapon, spawn } = setupWeapon('pulseBow');
+    for (const cancel of [
+      () => weapon.cool(SIM_DT),
+      () => weapon.reset(),
+      () => weapon.step(SIM_DT, { ...loose, cancelDraw: true }),
+    ]) {
+      weapon.step(0.7, input);
+      cancel();
+      weapon.step(SIM_DT, loose);
+      expect(weapon.drawProgress).toBe(0);
+      expect(spawn).not.toHaveBeenCalled();
+    }
+    for (let i = 0; i < 10; i++) {
+      weapon.step(0.7, input);
+      weapon.step(SIM_DT, loose);
+      weapon.step(SIM_DT, input);
+      weapon.step(SIM_DT, loose);
+      expect(spawn).toHaveBeenCalledTimes(i + 1);
+      expect(weapon.heat.current).toBe(0);
+      weapon.step(0.4, loose);
+    }
   });
 });
 
@@ -322,6 +491,83 @@ describe('Arsenał drugiej generacji w świecie Rapier', () => {
     return { ...env, weapon, first };
   }
 
+  function trapRange() {
+    const env = prepare('loom');
+    const { world, weapon, projectiles } = env;
+    function wall(x: number, z: number) {
+      world.createCollider(
+        rapier.ColliderDesc.cuboid(0.1, 2, 4)
+          .setTranslation(x, 0, z)
+          .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
+      );
+      world.step();
+    }
+    wall(-3, -2);
+    wall(3, -2);
+    function shoot(side: number, z = -2) {
+      weapon.step(SIM_DT, {
+        ...input,
+        origin: { x: side, y: 0, z },
+        dir: { x: side, y: 0, z: 0 },
+      });
+      for (let i = 0; i < 23; i++) {
+        weapon.step(SIM_DT, { ...input, triggerHeld: false });
+        projectiles.step(SIM_DT);
+      }
+    }
+    return { ...env, wall, shoot };
+  }
+
+  it('Krosno spina dwa punkty i razi raz na cel, także po zmianie broni', () => {
+    const { shoot, owner, projectiles, first, target, weapon, bus } =
+      trapRange();
+    const link = vi.fn();
+    bus.on('weapon_link', link);
+    shoot(-1);
+    expect(projectiles.pendingPin(owner)).toBe(true);
+    expect(first.health.current).toBe(1000);
+    shoot(1);
+    expect(projectiles.pendingPin(owner)).toBe(false);
+    expect(link).toHaveBeenCalledOnce();
+    expect(first.health.current).toBe(909);
+    weapon.cool(0);
+    const second = target(-2);
+    target(-2, 'enemy', second.id);
+    const friend = target(-2, 'player');
+    for (let i = 0; i < 120; i++) projectiles.step(SIM_DT);
+    expect(first.health.current).toBe(909);
+    expect(second.health.current).toBe(909);
+    expect(friend.health.current).toBe(1000);
+    for (let i = 0; i < 540; i++) projectiles.step(SIM_DT);
+    expect(projectiles.tripwires).toHaveLength(0);
+  });
+
+  it('Krosno nie przewodzi przez ściany, za krótka nić przenosi zaczep', () => {
+    const { wall, shoot, owner, projectiles, first } = trapRange();
+    shoot(-1);
+    shoot(-1, -2.5);
+    expect(projectiles.pendingPin(owner)).toBe(true);
+    expect(projectiles.tripwires[0]!.from.z).toBeCloseTo(-2.5, 1);
+    wall(0.72, -2);
+    shoot(1);
+    expect(projectiles.pendingPin(owner)).toBe(true);
+    expect(first.health.current).toBe(1000);
+    projectiles.dispose();
+    expect(projectiles.tripwires).toHaveLength(0);
+  });
+
+  it('Krosno zastępuje najstarszą nić czwartą parą', () => {
+    const { shoot, projectiles, weapon } = trapRange();
+    for (const z of [-4, -3, -2, -1]) {
+      weapon.vent('full');
+      shoot(-1, z);
+      shoot(1, z);
+    }
+    expect(projectiles.tripwires.map((w) => Math.round(w.from.z))).toEqual([
+      -3, -2, -1,
+    ]);
+  });
+
   it('łuk odwiedza tylko trzy kolejne cele, rozstrzyga remis po ID i zatrzymuje się na ścianie', () => {
     function run(wall: boolean) {
       const { weapon, first, target, world, bus } = prepare('arcCaster');
@@ -364,6 +610,28 @@ describe('Arsenał drugiej generacji w świecie Rapier', () => {
     bus.on('damage_dealt', hits);
     weapon.step(SIM_DT, input);
     expect(hits.mock.calls[1]![0].target).toBe(closerId.id);
+  });
+
+  it('impuls trafia bezpośrednio i eksploduje raz, osłona zatrzymuje falę', () => {
+    const { weapon, first, target, world, projectiles, bus } =
+      prepare('pulseBow');
+    const close = target(-3);
+    const covered = target(-4);
+    world.createCollider(
+      rapier.ColliderDesc.cuboid(2, 2, 0.03)
+        .setTranslation(0, 0, -3.5)
+        .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
+    );
+    world.step();
+    const events = vi.fn();
+    bus.on('explosion', events);
+    for (let i = 0; i < 42; i++) weapon.step(SIM_DT, input);
+    weapon.step(SIM_DT, { ...input, triggerHeld: false });
+    projectiles.step(0.05);
+    expect(events).toHaveBeenCalledTimes(1);
+    expect(first.health.current).toBeCloseTo(880);
+    expect(close.health.current).toBeCloseTo(952);
+    expect(covered.health.current).toBe(1000);
   });
 
   it('kaseta rozrzuca dokładną liczbę opóźnionych ładunków i chroni drużynę właściciela', () => {
@@ -419,7 +687,14 @@ describe('Arsenał drugiej generacji w świecie Rapier', () => {
       const h = setupProjectiles();
       const stats = new Stats({});
       const implants = new ImplantSystem(stats);
-      implants.add(plus ? 'helixDetonatorPlus' : 'helixDetonator');
+      implants.add('helixDetonator');
+      if (plus)
+        stats.add({
+          stat: 'explosionRadius',
+          type: 'percent',
+          value: 0.1,
+          source: 'test',
+        });
       h.damage.register(h.owner, new Health(() => 100), { stats });
       const edge = h.target(-4.7);
       const blasts = vi.fn();

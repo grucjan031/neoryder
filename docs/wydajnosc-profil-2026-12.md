@@ -243,3 +243,23 @@ a nie liczbą wywołań.
 - **Plakaty kryjówki** (`hubDecor.ts`): zrobione po scaleniu z interfejsem. Dekodują się poza wątkiem gry, a każdy plik wczytuje się raz (50 wczytań zamiast 110); obraz bez zmian.
 - **Mapowanie obiektów w Rapierze** po każdym kroku: ok. 0,3 ms na klatkę, ale wymaga ingerencji w bibliotekę.
 - **Tryb pomiarowy bez limitu klatek na zintegrowanej karcie** potrafi stanąć na 1–2,5 s w obu wersjach; z synchronizacją tego nie ma.
+
+## Trzecia runda: piksele i wygładzanie (28 XII 2026)
+
+Cel: lepszy obraz bez wydłużania klatki. Pomiar na zmianę nowy/stary w tej samej sesji, 1920 × 1080, jakość wysoka, zintegrowany Radeon.
+Obraz porównany w tej samej zatrzymanej klatce (run2, run30, dla świateł także kryjówka).
+
+| Zmiana                                                                                    | Pomiar                                          | Obraz                       |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------- |
+| Szukanie krawędzi tuszu liczone wektorowo, z wyjściem na gładkich płaszczyznach           | 16,2 → 10,1 ms (RTX 4070: 0,36 → 0,26 ms)       | różnica najwyżej 1/255      |
+| Lampy poza zasięgiem lub zgaszone nie liczą połysku (`lightShaping`)                      | kolor na run30 40,6 → 30,6 ms; na RTX bez zmian | identyczny                  |
+| Powieki i usta NPC w rozgrzewce                                                           | run30: kompilacja shadera w walce 1 → 0         | bez zmian                   |
+| Wygładzanie krawędzi (FXAA) domyślnie włączone, bufor 8-bitowy sRGB                       | koszt ok. 8–12 ms; na RTX 0,06 ms               | gładkie kontury i neony     |
+| Filtrowanie tekstur pod kątem 2/4/8× zależnie od jakości, także modele GLB (wcześniej 1×) | ok. 2–6 ms przebiegu koloru w jakości wysokiej  | ostrzejsze posadzki, ściany |
+
+Całość, baza kontra wynik: RTX 4070 bez zmian (run5 3,17 → 3,05 ms, run30 4,20 → 4,25 ms, w granicach rozrzutu). Radeon:
+zysk z pierwszych dwóch pozycji poszedł na wygładzanie i ostrość; różnica całości ginie w rozrzucie, bo ta sama wersja
+potrafi mieć kompozycję 29 albo 45 ms zależnie od sesji (przyczyny nie ustalono).
+
+Sprawdzone i odrzucone: `antialias: false` na płótnie (bez zysku), kafle tuszu 4 zamiast 8 px (bez różnicy), niższa
+anizotropia maski kałuż (bez różnicy).

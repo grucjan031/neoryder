@@ -1,9 +1,9 @@
 {
   "id": "parrySpark",
   "name": "Iskra parowania",
-  "description": "Parowanie przeciąża wrogów w promieniu 3 m na 3 s i przywraca 6 energii, co 3 s.",
-  "rarity": "rare",
-  "tags": ["#melee", "#power", "#elektrycznosc"],
+  "description": "Parowanie przeciąża pobliskich wrogów na 3 s i zwraca 6 energii.",
+  "rarity": "epic",
+  "tags": ["#melee"],
   "modifiers": [],
   "triggers": [
     {
@@ -25,6 +25,5 @@
       ],
       "cooldownS": 3
     }
-  ],
-  "upgradesTo": "parrySparkPlus"
+  ]
 }

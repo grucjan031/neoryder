@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 const id = 'm19-pion';
 const v = (x, y, z = 0) => ({ x, y, z });
 const box = (position, size) => ({ kind: 'box', position, size });
@@ -9,6 +11,7 @@ const level = {
   name: 'Pion',
   type: 'combat',
   theme: 'neonStreet',
+  weather: 'pionGale',
   staticBatching: true,
   ambience: [
     { kind: 'generator', position: { x: -8, y: 1, z: 0 }, radiusM: 23 },
@@ -205,9 +208,13 @@ for (const [i, [x, low, high, speedMS]] of lifts.entries()) {
       panel(v(dx, 41.1, -2.48), v(0.75, 0.35, 0.06), amber);
     }
     for (const dx of [11, 22]) {
-      block(v(dx, 41, 2.5), v(4, 2, 2));
-      for (let rib = -1.8; rib < 2; rib += 0.6)
-        block(v(dx + rib, 41, 1.45), v(0.1, 1.9, 0.12));
+      // Osłona 4×2×2 m ma teraz model centrali, bryła kolizji zostaje ta sama.
+      block(v(dx, 41, 2.5), v(4, 2, 2), 'metal', { visible: false });
+      level.decor.push({
+        model: 'city_roof_hvac_unit',
+        position: v(dx, 40, 2.5),
+        yaw: Math.PI,
+      });
     }
   } else if (n === 2) {
     floor(40, 75, 80);
@@ -471,7 +478,7 @@ for (const p of towers) {
   block(v(p.x, p.y - 15.5, p.z), v(3.5, 30, 3.5), 'quay_concrete');
   for (let h = p.y - 28; h < p.y - 3; h += 3)
     panel(v(p.x, h, p.z + 1.8), v(3.1, 0.35, 0.08), h % 2 ? blue : white);
-  panel(v(p.x + 1.8, p.y + 0.45, p.z + 1.8), v(0.32, 0.4, 0.32), '#ec312a', 0, {
+  panel(v(p.x + 1.8, p.y + 0.45, p.z + 1.8), v(0.32, 0.4, 0.32), '#ffae1a', 0, {
     beaconHz: 0.8,
   });
   panel(v(p.x, p.y - 2, p.z + 1.8), v(1.7, 0.25, 0.05), blue);
@@ -519,7 +526,7 @@ files.set('missions/' + id, {
     {
       layer: 7,
       type: 'combat',
-      roomId: 'combatPlatforms',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },
@@ -567,12 +574,148 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 150 } },
 });
+{
+  const F = finisher(level);
+  // Ten sam beton na każdej wysokości: szyb, pomosty i fundament dostają własne okładziny.
+  F.repaint(-30, -4, { quay_concrete: 'run31_concrete' });
+  const deck = (b) => b.size.y === 0.5 && b.size.x > 5;
+  F.repaint(-30, 5, { metal: 'run31_floor' }, deck);
+  F.repaint(5, 30, { metal: 'concrete_raw_cast' }, deck);
+  F.repaint(40, 75, { metal: 'fus_control_tile' }, deck);
+  F.repaint(85, 110, { metal: 'run31_floor' }, deck);
+  F.repaint(-7, 7, { quay_concrete: 'concrete_raw_cast' }, (b) => b.size.y > 9);
+  F.repaint(28, 42, { quay_concrete: 'run31_ivory' }, (b) => b.size.y > 9);
+  F.repaint(
+    73,
+    87,
+    { quay_concrete: 'fus_reactor_concrete' },
+    (b) => b.size.y > 9,
+  );
+  // Szczytowy blok, ekrany i słupy szybów stoją tuż przy trasie; granatowa blacha była tam gładką plamą.
+  F.repaint(100, 113, { quay_concrete: 'run32_panel' }, (b) => b.size.y === 8);
+  F.repaint(5, 110, { fus_shield_panel: 'run32_panel' });
+  F.repaint(
+    -7,
+    90,
+    { metal: 'run31_ivory' },
+    (b) => b.size.y > 30 && b.size.x < 1,
+  );
+  const DECKS = [
+    [
+      0,
+      -24,
+      -6,
+      9,
+      [
+        'met_switchgear',
+        'city_generator',
+        'trm_pallet_wrapped',
+        'trm_tool_cart',
+        'city_crates',
+      ],
+    ],
+    [
+      40,
+      6,
+      29,
+      3.75,
+      [
+        'trm_control_cabinet',
+        'city_ac_unit',
+        'trm_crate_secure',
+        'met_vent_unit',
+      ],
+    ],
+    [
+      80,
+      41,
+      74,
+      3.75,
+      [
+        'trm_crate_bio',
+        'fus_junction_box',
+        'trm_control_cabinet',
+        'trm_tool_cart',
+      ],
+    ],
+    [
+      130,
+      86,
+      108,
+      7.5,
+      [
+        'fus_capacitor_bank',
+        'lab_cryo_server_rack',
+        'met_switchgear',
+        'trm_crate_secure',
+      ],
+    ],
+  ];
+  for (const [y, x0, x1, face, items] of DECKS) {
+    for (let x = x0 + 2.5, i = 0; x < x1; x += 7, i++)
+      F.post(x, (i % 2 ? 1 : -1) * (face - 0.35), {
+        y,
+        yaw: i % 2 ? Math.PI : 0,
+        margin: 0.05,
+        color: y > 100 ? '#e4ecff' : '#ffd3a0',
+        intensity: 38,
+        range: 15,
+      });
+    for (const s of [-1, 1])
+      F.row(
+        { axis: 'x', face: s * face, into: -s },
+        x0,
+        x1,
+        s < 0 ? items : [...items].reverse(),
+        {
+          y,
+          aisle: 2,
+          space: 3.2,
+        },
+      );
+  }
+  // Szczytowy blok był gołą kostką.
+  F.faces(90, 110, [], ['mtr_ad_helixa', 'mtr_ad_nereida', 'mtr_ad_puls']);
+  for (const [y, x0, x1, z] of [
+    [40, 6, 29, 3],
+    [80, 41, 74, 3],
+    [130, 86, 108, 6.5],
+  ])
+    F.scatter(
+      x0,
+      x1,
+      -z,
+      z,
+      [
+        [
+          ['trm_pallet_wrapped', 0, 0],
+          ['city_crates', 1.8, 0.4, 0.3],
+        ],
+        [
+          ['city_ac_unit', 0, 0],
+          ['met_vent_unit', 1.7, 0],
+        ],
+        [
+          ['trm_crate_secure', 0, 0],
+          ['trm_tool_cart', 1.6, 0.6, 0.5],
+        ],
+        [['city_generator', 0, 0]],
+        [['met_rubble_pile', 0, 0]],
+      ],
+      { y, step: y > 100 ? 6 : 5.5, margin: 0.3, lane: 1.6 },
+    );
+  F.gain(-30, 110, 1.5);
+  F.heal();
+  console.log(F.count, F.skipped.join('; '));
+}
 files.set('levels/' + id, level);
-for (const [file, data] of files)
+for (const [file, data] of files) {
+  if (LEVEL_ONLY && !file.startsWith('levels/')) continue;
   writeFileSync(
     'src/data/' + file + '.json',
     await format(JSON.stringify(data), { parser: 'json' }),
   );
+}
 console.log(
   id,
   level.sections.length,

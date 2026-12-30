@@ -4,7 +4,7 @@ import { loadRoom } from '../../src/world/roomSchema';
 import { roomDefinitions } from '../../src/world/rooms';
 
 export function largeArena() {
-  const base = roomDefinitions.get('arenaOverpass')!;
+  const base = roomDefinitions.get('combatYard')!;
   const slab = (x: number, z: number, w: number, d: number, top: number) => ({
     position: { x, y: top - 0.5, z },
     size: { x: w, y: 1, z: d },

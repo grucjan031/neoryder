@@ -18,7 +18,7 @@
     "horizontalDeg": 0.55,
     "horizontalBias": 0.2,
     "firstShotScale": 1.4,
-    "recoverDegPerS": 10,
+    "recoverDegPerS": 8,
     "adsScale": 0.75
   },
   "spreadBloom": {
@@ -33,11 +33,11 @@
     "minScale": 0.75
   },
   "headshotMultiplier": 1.8,
-  "moveSpreadScale": 2,
+  "moveSpreadScale": 2.25,
   "coolingScale": 0.7,
   "overheatLockScale": 1.6,
   "aimInScale": 1.6,
-  "recoilScale": 1,
+  "recoilScale": 1.12,
   "tags": ["#gun", "#laser"],
   "model": "rifle_m260",
   "previewPitch": 0.24,

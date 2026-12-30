@@ -23,7 +23,7 @@
     {
       "layer": 8,
       "type": "combat",
-      "roomId": "combatCorridor",
+      "roomId": "combatYard",
       "objectives": [
         "skrzydlo-wsch",
         "skrzydlo-zach",

@@ -1,5 +1,75 @@
 # Bronie i pociski — F1 #06, F2-03
 
+## Audyt B5 — punkt wyjścia
+
+Pomiar w Node na b88f9183. Krok 1/60 s, seed `B5`, rzeczywiste `Weapon`, `HeldItem`
+i metody odrzutu kontrolera, pojemność 100, chłodzenie 45/s. Czasy od próbki
+wejścia do zdarzenia w symulacji nie obejmują opóźnień urządzenia i ekranu.
+
+- Gotowa broń strzela w pierwszym kroku (0–16,7 ms od kliknięcia). Dwa
+  jednokrokowe kliknięcia M417N w odstępie 50 ms dały jeden strzał.
+  Pistolet przy 100 ms też oddał jeden, choć do końca odnowienia zostało
+  dokładnie 150 ms. Podczas hitstopu krótki klik przepada.
+- M417N z biodra po jednym strzale podniósł kamerę o 0,715° i obrócił
+  o +0,04408°. Pion wrócił w 4 krokach, poziom pozostał nawet po 100.
+  Półkąt z biodra / przy oku wynosi 2° / 0,064°, dla PM 2,4° / 0,96°,
+  pistoletu 0,35° / 0,14°, snajperki 0° / 0°. Ostatnie trzy mają
+  odrzut modelu bez ruchu kamery. M417N przegrzał się po 30 strzałach,
+  PM po 19. Zamiast wymiany magazynka jest 90 kroków blokady.
+  Blaster ma dodatkowo aktywne chłodzenie G.
+- ADS osiąga 0,445 po 5 krokach i 1 po 11. FOV i ręce dostają 60 próbek/s
+  nawet przy szybszym renderze. Pad i dotyk mają opór do 55% w promieniu
+  5° i przyciąganie do 3° podczas ruchu, także przy próbie odejścia od celu.
+- Przegląd HUD i audio bez odsłuchu. Krzyż trafienia trwa 220 ms, zabójstwa
+  450 ms. Kolejna śrucina może od razu zastąpić ważniejszy sygnał.
+  `hitGun` i `kill` są odrębne, ton 1480–2050 Hz przez 75 ms wymaga
+  zabójstwa w głowę. Talent `gunDeadeye` nie oznacza krytyka w zdarzeniu.
+  Korpus i kończyny już reagują na kierunek i siłę względem 25 obrażeń,
+  lecz pierwszy izolowany strzał w głowę daje stałe 36° u lekkiej piechoty.
+- Run ma jedną rezerwę tempa. W obu sektorach po szybkim oczyszczeniu
+  fali przed następną może zostać pełne 2,5 s bez przeciwników.
+  Warto skrócić tylko tę ciszę, zachowując czas na walkę z niedobitkami.
+
+### Wyniki po zmianach
+
+| Próba | Przed | Po |
+| --- | --- | --- |
+| Klik gotowej broni | pierwszy krok | pierwszy krok |
+| Klik i zwolnienie w hitstopie | brak strzału | jeden w pierwszym dodatnim kroku |
+| M417N, dwa kliknięcia co 50 ms | 1 pocisk | 2 pociski w odstępie 6 kroków |
+| Pistolet, dwa kliknięcia co 100 ms | 1 pocisk | 2 pociski w odstępie 15 kroków |
+| M417N, pozostały pion / poziom po 4 krokach bez ognia | 0° / +0,04408° | 0° / 0° |
+| M417N, półkąt biodro / ADS, strzały do blokady | 2° / 0,064°, 30 | bez zmian |
+| ADS, symulacja / obraz w połowie między krokami 5 i 6 | 11 kroków / 0,583 | 11 kroków / 0,514 |
+| Pad i dotyk, maksymalny opór / promień przyciągania | 55% / 3° | 36% / 2,5° |
+| Izolowane trafienie w głowę za 12,5 / 25, bez redukcji ruchu | 36° / 36° | 18° / 36° |
+| Krytyk w korpus z talentu | zwykły krzyż | zewnętrzny romb i ton |
+| Ochrona sygnału zabójstwa przed zwykłym trafieniem | 0 ms | 120 ms czasu gracza |
+| Maksymalna pozostała przerwa po wybiciu fali runu | 2,5 s | 1,5 s |
+| Bot, zwycięstwa i mediana czasu zwycięstw | 7/8, 212,18 s | 7/8, 210,97 s |
+
+`generateBalance` zwrócił te same czasy dla 53 typów przeciwników w obu
+układach. Bramka na otwartej przestrzeni przeszła, informacyjna przy ścianie
+pozostała niezaliczona. W `weaponEffective.measure` dla 17 broni po 128 prób
+w 9 scenariuszach największa zmiana TTK wyniosła +0,00059% (M260).
+Obie serie bez naruszeń `violations`. Model sam kompensuje kierunek między
+strzałami. Test kontrolera sprawdza osobno powrót kamery po ruchu ręki.
+
+Bot `runFight` grał Strzelcem w Kurogane na normalnym poziomie, z zagrożeniem
+z zestawu, bez ekwipunku, dla poziomów 1 i 10, umiejętności `average` i
+`good`, seedów `walka1` i `walka2`. Przy buforowaniu wszystkich automatów
+wygrał 5/8. Dwie kontrolne próby średniego bota na poziomie 1 pokazały, że
+bufor wolnego Blastera szkodzi przy zmianie celu. Obie przegrał nawet przy
+starych przerwach i obie wygrał bez tego bufora przy krótszych przerwach.
+W końcowej serii zmieniły się rozstrzygnięcia dobrego bota na poziomie 10.
+Wygrał `walka1` zamiast zginąć na bossie, w `walka2` zginął na laserze
+w trzeciej warstwie zamiast wygrać. To mała próba kontrolna.
+
+W `?scene=weapons-test&debug=1&seed=B5` sprawdź szybki dwuklik pistoletem,
+potem `weapon rifle`, krótkie serie i zmianę kierunku w trakcie powrotu.
+Przytrzymaj PPM i puść w połowie wejścia. W `?scene=arena&loadout=gunner&debug=1`
+porównaj korpus, głowę i zabójstwo, również przy redukcji ruchu i wyciszeniu.
+
 ## Sloty 1/2/3 i kategorie broni
 
 Gracz ma trzy sloty pod klawiszami 1–3: **1 — walka wręcz** (ostrze, zawsze
@@ -13,7 +83,7 @@ zajęty), **2 — broń główna**, **3 — broń podręczna**. Każda broń ma 
 | `smg` — Pistolety maszynowe  | główna    | `smg`, `pm45`            |
 | `shotgun` — Strzelby         | główna    | `scatter`, `sg8`         |
 | `sniper` — Snajperki i kusze | główna    | `sniper`, `crossbow`     |
-| `energy` — Broń energetyczna | główna    | `beam`, `arcCaster`      |
+| `energy` — Broń energetyczna | główna    | `beam`, `arcCaster`, `pulseBow` |
 | `launcher` — Granatniki      | główna    | `emp`, `clusterLauncher` |
 | `pistol` — Pistolety         | podręczna | `blaster`, `pistol`      |
 | `revolver` — Rewolwery       | podręczna | `revolver`, `r90`        |
@@ -65,6 +135,36 @@ Dźwięki: `python tools/audio/categoryShots.py`.
 Sprawdzenie w 30 s: `?scene=weapons-test&debug=1`, potem `weapon sg8` / `pm45` / `r90`,
 `mod <id>` i `ads optic <id>`.
 
+## Łuk impulsowy
+
+`pulseBow` to główna broń energetyczna za 360 NOX od poziomu 5. Przytrzymanie LPM napina cięciwę.
+Po 0,7 s na 0,22 s pojawia się biały sygnał i słychać ton gotowości. Puszczenie LPM w tym
+oknie daje +20% obrażeń. Dłuższe trzymanie zachowuje pełny strzał bez premii. PPM przybliża
+obraz 1,3×. Nie ma krzyża HUD, przyrządów mechanicznych, optyki ani przegrzania.
+Zmiana przedmiotu i śmierć przerywają naciąg. Po strzale potrzeba 0,4 s do kolejnego naciągu.
+
+| Napięcie | Trafienie i wybuch | Promień | Prędkość |
+| --- | --- | --- | --- |
+| Dolna granica | 10,8 + 7,2 | 1,04 m | 47,25 m/s |
+| 50% | 23,1 + 15,4 | 1,82 m | 76,125 m/s |
+| Pełne | 60 + 40 | 2,6 m | 105 m/s |
+| Idealne | 72 + 48 | 2,6 m | 105 m/s |
+
+Obrażenia rosną z kwadratem postępu. Promień i prędkość rosną liniowo. Ściany zatrzymują falę.
+Pocisk korzysta z `lob.draw`, `#gun`, `#wybuch` oraz `#pulse`. Rozwój wspierają szybkość ataku,
+modyfikatory eksplozji oraz [dwa gniazda do wyboru stylu](weaponModules.md#łuk-impulsowy).
+Warsztat podaje 91 obrażeń/s dla pełnych trafień w korpus przy cyklu 1,1 s. Wypuszczanie na
+początku okna daje około 109 obrażeń/s. Kusza przebija linię celów bez oczekiwania na pierwszy
+strzał, a granatnik kasetowy obejmuje większy obszar. W [raporcie](../balance.md) bot
+wypuszcza impuls po osiągnięciu pełnego naciągu.
+
+### Próba w grze
+
+Otwórz `?scene=weapons-test&debug=1` i wpisz `weapon pulseBow` w konsoli. Porównaj krótki
+klik, zwolnienie przy białym sygnale i długie przytrzymanie. Sprawdź ruch lewej ręki na
+majdanie, prawą dłoń wracającą na cięciwę i drgania po strzale. Wpisz `mod bowNova` i
+`mod bowReflex`, aby trafić dwa manekiny. `mod none` przywraca wersję bazową.
+
 ## Arsenał drugiej generacji
 
 Łukomiot (`arcCaster`) oddaje cztery strzały na sekundę. Pierwszy cel wyznacza promień kamery do 16 m. Każdy z maksymalnie trzech przeskoków wybiera najbliższego żywego wroga do 6 m, z wolną linią do celu. Przy równej odległości pierwszeństwo ma niższe ID encji. Kolejne trafienia zadają 75% obrażeń poprzedniego, a każdy cel może otrzymać tylko jedno trafienie na strzał.
@@ -94,8 +194,8 @@ ani DOM, używa stałego kroku i przekazanego `EventBus` oraz `Rng`.
 W arenie [HeldItem](hands.md) wybiera przedmiot w ręku: LPM — atak/strzał,
 R — zamiana ostrze/broń. 1 dobywa ostrza, 2/3 wybierają slot broni i żądają jej dobycia;
 zmiana między broniami jest natychmiastowa. Ostrze → broń trwa `hands.swapS`,
-czeka na koniec ciosu, a w trakcie zamiany strzał jest
-zablokowany. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku
+czeka na koniec ciosu i pozwala zakończyć trwającą zmianę nowym kliknięciem
+LPM. Spust trafia wtedy do broni w tym samym kroku. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku
 PPM to celowanie (nie blok); środkowy przycisk (rzut) oraz PPM w trakcie zamiany
 natychmiast przywracają ostrze (szczegóły: [hands.md](hands.md)). Gunner oraz oba buildy strzeleckich
 hybryd zaczynają z bronią (`startHeld`). Przy `startHeld: "gun"` opcjonalne
@@ -154,17 +254,21 @@ Pola wspólne są oddzielone od pól pocisku, aby rozszerzyć unię w F2-04.
 | `pierce`     | Jeden pocisk, `pierceCount` (całkowite ≥ 1) różnych celów, `pierceFalloff` w zakresie 0..1.                                                   |
 
 Kod trybów jest w `src/combat/weapons/fireModes/`. Dla `automatic: false`
-strzał zachodzi tylko przy `triggerHeld: false → true`. Wciśnięcie podczas
-przegrzania przepada; trzymanie nie wywoła strzału po odblokowaniu.
-Bufor spustu: wciśnięcie w ostatnich `tuning.weapons.triggerBufferS` (0,15 s)
+strzał wymaga nowego kliknięcia (`triggerPressed` lub początek trzymania).
+Wciśnięcie podczas przegrzania przepada. Trzymanie nie wywoła strzału po odblokowaniu.
+Wciśnięcie w ostatnich `tuning.weapons.triggerBufferS` (0,15 s)
 odnowienia zostaje zapamiętane (najwyżej jeden strzał) i pada w pierwszym kroku
 symulacji, gdy broń jest gotowa. Wciśnięcie wcześniej przepada. Bufor kasuje się
-przy przegrzaniu, zmianie broni (`cool`) i `reset()`. Broń automatyczna go nie używa.
+przy przegrzaniu, zmianie broni (`cool`) i `reset()`. Automaty o bazowym
+tempie od `autoBufferMinHz` (10 Hz) mają osobne okno `autoTriggerBufferS`
+(60 ms). Ciągłe trzymanie nie dodaje strzału po zwolnieniu.
 Dla `automatic: true` trzymanie strzela z częstotliwością `fireRateHz`.
 Ciepło i `weapon_fired` naliczane są raz na strzał, również dla rozpraszacza.
 Tryby `beam` i `lob` opisuje sekcja F2-04.
 
-Kolejność kroku `Weapon.step(dt, input)` (`dt <= 0` nie robi nic): (1) chłodzenie
+Przy `dt <= 0` broń może zapamiętać jeden nowy klik do najbliższego dodatniego
+kroku, bez ruchu zegarów. Wiązka i naciąg nadal wymagają trzymania.
+Kolejność dodatniego kroku `Weapon.step(dt, input)` to (1) chłodzenie
 i odliczanie blokady oraz odnowienia (`advanceCooling`; ciepło zewnętrznie
 doprowadzone do maksimum też uruchamia blokadę); (2) dla `beam` osobna ścieżka;
 (3) zbocze spustu (`pressed`) i bufor; (4) strzał, jeśli spust/bufor, brak blokady
@@ -493,6 +597,14 @@ wybuchy od kolizji i czasu, promień, deduplikacja, właściciel, statusy i rend
 
 ## Modele broni i błysk wylotu
 
+Podczas [dobycia](hands.md#zamiana-i-kołysanie) karabiny i cięższe kategorie
+dłużej wyhamowują. W modelach ze scalonym korpusem `mountBolt` dodaje
+prowadnicę z ruchomym zamkiem na lewej ściance. Modele z własnymi ruchomymi
+częściami wykorzystują je bezpośrednio. W Pędniku podpora dłoni przesuwa się
+razem z pompą, w Paralaksie rozchodzą się osłony, a w Krośnie cofają się oba
+czółenka. Łuk rozkłada ramiona i lekko napina cięciwę z prawą dłonią na zaczepie.
+Próbny naciąg nie zmienia `Weapon.drawProgress` ani okna idealnego strzału.
+
 Opcjonalne pole `model` w danych broni (`weaponSchema.ts`) wskazuje plik
 `public/assets/models/<model>.glb` (blaster, pistol, rifle, scatter, sniper_rifle, beam,
 emp_launcher, revolver, smg, mag_crossbow). `FppBlaster` (`src/render/fppBlaster.ts`) ładuje model bieżącej broni przy
@@ -570,9 +682,35 @@ Dystans pocisku jest sumą odcinków promienia Rapier aż do kontaktu. Między s
 
 Półkąt = (spreadDeg + bloom × współczynnik ADS dla bloom) × współczynnik celowania × współczynnik ruchu. Chodzenie, sprint i lot mnożą rozrzut, a kara zanika liniowo przy dobyciu celownika. Każdy strzał dodaje perShotDeg do limitu maxDeg. Powrót zaczyna się po coolDelayS. M417N w spoczynku ma 2° z biodra i 0,064° w pełnym ADS.
 
-Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG broni. Po puszczeniu spustu wraca tylko nieskompensowany pion. W FAMAS jeden klik zleca całą serię, a przegrzanie ją kończy. coolingScale skaluje szybkość chłodzenia, overheatLockScale czas blokady.
+Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG broni. Po puszczeniu spustu lub przegrzaniu wraca nieskompensowana część obu osi. W FAMAS jeden klik zleca całą serię, a przegrzanie ją kończy. coolingScale skaluje szybkość chłodzenia, overheatLockScale czas blokady.
 
-Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` cofa nieskompensowany pion.
+Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` w `weapons-test` cofa nieskompensowany odrzut obu osi.
+
+### Różnice w prowadzeniu karabinów
+
+Tempo i obrażenia pozostały bez zmian. W stałym kroku 60 Hz automaty o podobnym
+tempie mogą mieć jednakowy odstęp między strzałami. AR-19 i AUG-A9 mają po pięć
+kroków między strzałami, a M417N, AK-94 i ACR-X po sześć. Różnicę czuć także
+przy wejściu w celowanie, w ruchu i po puszczeniu spustu.
+
+| Model | Ruch modelu FPP | Rozrzut w marszu × | Powrót po serii (°/s) | Rola w grze |
+| --- | ---: | ---: | ---: | --- |
+| M417N | 1 | 1,6 | 14 | Punkt odniesienia |
+| AR-19 | 0,72 | 1,12 | 21 | Szybka zmiana celu w ruchu |
+| AUG-A9 | 0,57 | 1,65 | 14 | Spokojny obraz podczas serii |
+| AK-94 | 1,34 | 1,95 | 11 | Wyraźne podbicie w prawo |
+| ACR-X | 0,94 | 1,55 | 18 | Krótka przerwa na ostygnięcie |
+| QBZ-195 | 0,88 | 1,3 | 17 | Szybka seria w ruchu |
+| FAMAS-F3 | 0,82 | 1,5 | 19 | Seria trzech strzałów |
+| M260 | 1,12 | 2,25 | 8 | Długi ogień po zatrzymaniu |
+| SCAR-X | 1,56 | 2 | 9 | Mocniejsze pojedyncze trafienia |
+| SVD-30 | 1,8 | 2,2 | 9 | Półautomat do celowania przez optykę |
+
+`recoilScale` steruje cofnięciem modelu. Ruch kamery i powrót po zwolnieniu
+spustu wynikają z `recoil`. Wpływ `moveSpreadScale` zanika w pełnym ADS.
+Halny zachowuje właściwości legendarne. Na `?scene=weapons-test&debug=1`
+porównaj `weapon ar19` i `weapon m260` podczas ruchu, dla każdego załóż
+`ads optic collimator`. Zwolnij PPM po zmianie wyposażenia i wyceluj ponownie.
 
 ## Slot 4 — gadżet (B-Z4)
 
@@ -592,3 +730,29 @@ Reakcje wrogów: `stunned` respektują wszyscy (strzelec, dron, medyk, boss); `j
 ## Legendarne bronie (Klaser)
 
 `source: "legendary"` — broń poza sklepem i dropem, zdobywana kompletem 16 fragmentów w Klaserze. Nowe pola: `noOverheat`, `piercesBlockers`, `headKillBeam` (pociski) i `singularity` (`lob`, Grawiton). Szczegóły: `docs/systems/klaser.md`.
+
+## Pędnik i Paralaksa
+
+### Pędnik (`kineticScatter`, poziom 4, 245 NOX)
+
+Każdy metr ruchu w poziomie napełnia jeden z pięciu pasków na tylnej płycie. Ładunek zostaje po zatrzymaniu. Przy pełnej energii obrażenia sześciu impulsów rosną z 66 do 145,2, a półkąt rozrzutu maleje z 6° do 2,7°. Zmiana jest liniowa. Salwa generuje 26 ciepła. Przy 1,4 salwy/s do pełnego ładowania między strzałami potrzeba średnio 7 m/s. Warto przeplatać uniki z krótkim celowaniem. Dławik dalej zwęża wiązkę. Raport `balance.md` mierzy strzelanie z miejsca.
+
+Samo skakanie i skoki współrzędnych ponad próg `momentum.maxSpeed` nie dodają energii. Dopiero udany strzał zużywa ładunek. Model cofa łoże wraz z lewą dłonią i wraca do pozycji wyjściowej. W pełnym przybliżeniu ręka dalej pracuje, a linia celowania pozostaje pozioma.
+
+### Paralaksa (`parallax`, poziom 5, 295 NOX)
+
+Pierwszy impuls zadaje 32 obrażenia. Po 63% odstępu między strzałami (bazowo około 0,38 s) drugi leci z aktualnego położenia w punkt wyznaczony przy naciśnięciu spustu. Zadaje 51,2 obrażeń. Liczy się miejsce w świecie, więc ruchomy przeciwnik może zejść z toru, a przeszkoda zatrzyma echo. Przeciw grupie można po strzale zejść w bok i ustawić drugiego wroga na drodze do zaznaczonego miejsca. W warsztacie obrażenia obejmują parę impulsów.
+
+Jedna para kosztuje 19 ciepła i jedno użycie amunicji. Echo dziedziczy mnożnik obrażeń, bez ponownego pobrania premii talentów ani drugiego wybuchu z perku. Obrót dysku i rozsunięcie pierścieni sygnalizują odstęp do echa. Zmiana broni, śmierć lub reset kasują oczekujące echo oraz energię Pędnika.
+
+### Kontrola w grze
+
+W `?scene=weapons-test&debug=1` użyj `weapon kineticScatter`. Przebiegnij pięć metrów, wyceluj i strzel. Sprawdź paski, skupienie salwy i powrót dłoni. Następnie wpisz `weapon parallax` i tuż po strzale w manekina wykonaj krok w bok. Sprawdź dwa trafienia, jeden koszt ciepła i przerwanie echa po zmianie broni. Warianty z optyką można sprawdzić przez `ads optic collimator` lub `ads optic holo`.
+
+### Krosno (`loom`, poziom 5, 330 NOX)
+
+Pierwsza igła zostawia świecący zaczep w miejscu uderzenia. Druga spina go z następnym punktem. Trafienie wroga także stawia zaczep, który pozostaje w miejscu po odejściu celu. Przy przeszkodzie lub odstępie poza zakresem 1,25–14 m nowy punkt staje się początkiem kolejnej pary. Każda igła kosztuje 17 ciepła i zadaje 28 obrażeń bezpośrednio. Wkład igieł w obrażenia pułapki uwzględnia modyfikatory obu strzałów. Jedna igła daje najwyżej jeden zaczep, także przy przebiciu i rykoszecie.
+
+Nić zadaje po 91 obrażeń każdemu przecinającemu ją wrogowi, raz na cel. Sojusznicy i gracz przechodzą bez obrażeń. Pułapka działa 9 s także po schowaniu broni. Czwarta aktywna nić zastępuje najstarszą. Niepołączony zaczep wygasa po 9 s. Warsztat i raport stacjonarny pokazują obrażenia bezpośrednie, bo skuteczność pułapki zależy od trasy przeciwników.
+
+W `?scene=weapons-test&debug=1` wpisz `weapon loom`. Strzel w podłogę, zrób kilka kroków w bok i ponów strzał. Zwróć uwagę na naprzemienną pracę bębnów, zmianę lampki i sygnał połączenia. Wybierz inny slot i sprawdź, czy nić nadal działa.

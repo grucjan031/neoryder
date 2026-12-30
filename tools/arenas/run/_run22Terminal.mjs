@@ -428,7 +428,7 @@ function hall(k) {
     );
   }
   k.deco('trm_shutter_open', EXIT_X, 0, -23.75, 0);
-  k.neon('res_bunker_exit', EXIT_X, 3.75, -23.7, 1.25, 0.3, 0, COLOR.green, 0);
+  decal(k, 'brk_sign_exit', EXIT_X, 3.75, -23.99, 2.4, 0.6);
   decal(k, 'trm_bay_numbers', EXIT_X, 5.6, -23.985, 2.4, 1.2, 0);
   light(k, EXIT_X, 3.6, -23.4, COLOR.green, 5, 7, 0);
   decal(k, 'trm_kurogane_stencil', -4, 9.4, -23.985, 7, 3.5, 0);
@@ -492,6 +492,11 @@ function yard(k) {
   decal(k, 'trm_we_deliver', 28.24, 3.9, -17, 8, 2, Q);
   decal(k, 'trm_kurogane_stencil', 31.76, 1.4, -6, 5, 2.5, -Q);
   decal(k, 'trm_bay_numbers', 31.76, 1.4, -20, 2.4, 1.2, -Q);
+  // Oznaczenia tras serwisowych pod torami suwnicy. Zachowujemy oba obejścia.
+  for (const [x, yaw] of [[24.215, Q], [35.985, -Q]])
+    decal(k, 'trm_hazard_sign', x, 1.65, -17, 2.8, 1.4, yaw);
+  decal(k, 'trm_biological', 28.24, 1.35, 4, 2.4, 1.2, Q);
+  decal(k, 'trm_top_secret', 31.76, 1.35, 5.7, 2.4, 1.2, -Q);
   k.deco('wh_overhead_crane', 30, 9.9, -10, Q, 0.74);
   for (const x of [24.45, 35.55])
     box(k, x, 9.85, -7, 0.5, 0.5, 34, 'metal', still);
@@ -521,7 +526,7 @@ function yard(k) {
     for (const z of [-22, -18, -14, -10, -6, -2, 2, 6])
       k.deco(`trm_led_bar_${c}`, x, 9.6, z, Q);
   // Ostrzegawcze światła obrotowe przy alejce.
-  for (const z of [-11, 1]) {
+  for (const z of [-7, 1]) {
     k.deco('met_signal_lamp', 35.7, 3.5, z, -Q);
     light(k, 35, 3.5, z, COLOR.amber, 4, 7, 0, {
       pattern: 'pulse',
@@ -557,7 +562,7 @@ function control(k) {
     decal(k, z === 13.2 ? 'trm_screen_manifest' : 'trm_screen_alert', -11.56, 1.55, z, 0.95, 0.6, Q);
   }
   wallDecal(k, 'control', 's', -3, 2.7, 'trm_kurogane_stencil', 3.2, 1.6);
-  wallSign(k, 'control', 's', -8.6, 3.05, 'stn_sign_bagaz', 1.7, COLOR.green);
+  wallDecal(k, 'control', 's', -8.6, 3.05, 'trm_screen_manifest', 1.7, 1.06);
   k.deco('trm_notice_board', -5, 1.2, 10.22, 0);
   decal(k, 'trm_manifest', -5.2, 1.65, 10.24, 0.36, 0.48, 0);
   for (const [x, z, m] of [
@@ -590,7 +595,18 @@ function control(k) {
 
 function storage(k) {
   for (const z of [13.6, 17.8])
-    for (const x of [10.5, 14.5, 18.5]) put(k, 'wh_pallet_rack', x, 0, z, 0);
+    for (const x of [10.5, 14.5, 18.5]) {
+      k.deco('wh_pallet_rack', x, 0, z);
+      // Lewa wnęka jest pusta aż do dolnej belki półki. Po prawej stoi paleta.
+      const body = { ...hidden, bullets: false };
+      for (const dx of [-1.92, 0, 1.92])
+        box(k, x + dx, 3, z, 0.14, 6, 1.17, 'metal', body);
+      box(k, x + 0.96, 0.445, z, 1.6, 0.89, 0.96, 'metal', body);
+      for (const y of [1.65, 3.65, 5.65])
+        box(k, x, y + 0.125, z, 3.9, 0.25, 1.14, 'metal', body);
+      box(k, x, 2.37, z, 3.48, 0.96, 0.92, 'metal', body);
+      box(k, x - 0.96, 4.17, z, 1.56, 0.56, 0.92, 'metal', body);
+    }
   against(k, 'storage', 's', 9, 'lab_prototype_weapon_rack');
   against(k, 'storage', 's', 12, 'lab_prototype_weapon_rack');
   against(k, 'storage', 's', 16, 'wh_workbench_weapons');
@@ -620,16 +636,7 @@ function storage(k) {
   for (const x of [12, 18]) k.deco('trm_led_bar_amber', x, STORE_H, 12, 0);
   light(k, 14, 7.0, 12, COLOR.amber, 4, 8);
   wallDecal(k, 'storage', 'w', 17, 4.2, 'trm_kurogane_stencil', 4, 2);
-  wallSign(
-    k,
-    'storage',
-    's',
-    15,
-    4.9,
-    'lab_prototype_armory',
-    3.2,
-    COLOR.amber,
-  );
+  wallDecal(k, 'storage', 's', 15, 4.9, 'trm_top_secret', 3.2, 1.6);
   worker(k, 'terminalWorker', 16, 21.6, -2.4);
 }
 
@@ -680,7 +687,7 @@ function checkpoint(k) {
   put(k, 'off_security_turnstile', -21.6, 0, 16.5, 0, 0.75);
   put(k, 'off_security_turnstile', -14.4, 0, 16.5, 0, 0.75);
   k.deco('bw_stn_scanner_arch', -18, 0, 16.5, 0);
-  k.neon('res_bunker_exit', -18, 3.45, 23.94, 1.25, 0.3, PI, COLOR.green, 0); // nad bryłą drzwi (wys. 3 m)
+  wallDecal(k, 'checkpoint', 's', -18, 3.92, 'trm_kurogane_stencil', 2, 1); // na nadprożu (od 3,4 m)
   for (const dx of [-0.7, 0.7])
     box(k, -18 + dx, 1.25, 16.5, 0.12, 2.5, 0.9, 'metal', hidden);
   against(k, 'checkpoint', 'e', 13, 'lab_security_desk');
@@ -691,28 +698,24 @@ function checkpoint(k) {
   put(k, 'off_office_chair', -14.4, 0, 12, 0.4);
   against(k, 'checkpoint', 'e', 21.6, 'lab_locker_bank');
   wallDecal(k, 'checkpoint', 'n', -18, 3.3, 'trm_kurogane_stencil', 3.6, 1.8);
-  // Kolejka do bramek, poczekalnia, bagaż podróżnych.
-  for (const x of [-20.6, -15.4])
-    put(k, 'bw_stn_queue_post_set', x, 0, 22.4, Q);
-  against(k, 'checkpoint', 'w', 16.0, 'bw_stn_waiting_seats'); // pod ścianą zachodnią, między monitorami a przejściem (z 19…21)
-  put(k, 'bw_stn_luggage_cart', -14.2, 0, 23.1, 0);
-  put(k, 'bw_stn_suitcase_pile', -13.8, 0, 19.0, 0.3);
-  put(k, 'bw_stn_info_totem', -15.8, 0, 23.6, PI);
+  // Kolejka do bramek i ładunek oczekujący na kontrolę.
+  for (const x of [-20.6, -15.4]) {
+    k.deco('bw_stn_queue_post_set', x, 0, 22.4, Q);
+    const body = { ...hidden, bullets: false };
+    for (const z of [21.45, 23.35]) {
+      box(k, x, 0.06, z, 0.36, 0.12, 0.36, 'metal', body);
+      box(k, x, 0.56, z, 0.1, 0.88, 0.1, 'metal', body);
+    }
+    box(k, x, 0.91, 22.4, 0.04, 0.14, 1.9, 'metal', body);
+  }
+  against(k, 'checkpoint', 'w', 16.85, 'bw_stn_waiting_seats'); // pod ścianą zachodnią, między monitorami a przejściem (z 19…21)
+  put(k, 'trm_crate_secure', -13.7, 0, 23.25, PI);
   put(k, 'mall_trash_bin', -22.9, 0, 10.8, 0);
   against(k, 'checkpoint', 'e', 16.3, 'met_station_clock', {
     y: 2.7,
     collide: false,
   });
-  wallSign(
-    k,
-    'checkpoint',
-    'e',
-    18.9,
-    3.1,
-    'stn_sign_kontrola',
-    2.0,
-    COLOR.blue,
-  );
+  wallDecal(k, 'checkpoint', 'e', 18.9, 3.1, 'trm_screen_manifest', 2, 1.25);
   for (const z of [13, 20]) k.deco('wh_ceiling_lamp', -18, LOW_H - 0.45, z, 0);
   light(k, -18, 3.3, 20, COLOR.warm, 6, 8);
   ceiling(k, 'checkpoint', [
@@ -756,16 +759,7 @@ function operators(k) {
   });
   put(k, 'mall_trash_bin', -23.1, 0, 9.3, PI);
   wallDecal(k, 'operators', 'n', -16.5, 1.8, 'trm_screen_alert', 1.6, 1.0);
-  wallSign(
-    k,
-    'operators',
-    'n',
-    -18.6,
-    3.2,
-    'fus_main_control_room',
-    2.0,
-    COLOR.green,
-  );
+  wallDecal(k, 'operators', 'n', -18.6, 3.2, 'mtr_sign_control', 2.8, 0.7);
   for (const z of [0, 6.5]) k.deco('wh_ceiling_lamp', -18, LOW_H - 0.45, z, 0);
   light(k, -18, 3.3, 6.5, COLOR.warm, 4, 7);
   ceiling(k, 'operators', [
@@ -784,13 +778,13 @@ function tech(k) {
   for (const x of [-22.6, -21.2, -19.8])
     against(k, 'tech', 'n', x, 'trm_control_cabinet');
   against(k, 'tech', 'w', -9, 'fus_wall_pipe_manifold', { collide: false });
-  box(k, -23.5, 1.8, -9, 0.6, 3.6, 4, 'metal', hidden);
+  box(k, -23.57, 1.8, -9, 0.42, 3.6, 3.2, 'metal', hidden);
   put(k, 'city_generator', -16, 0, -21.6, 0);
   // Szafy sieciowe przy ścianie, przodem do pomieszczenia (bez widocznych tyłów od drzwi).
   for (const x of [-23.2, -22])
     against(k, 'tech', 's', x, 'off_office_server_rack');
   for (const z of [-20, -16, -12, -8])
-    k.deco('met_pipe_run_ceiling', -18, LOW_H - 0.75, z, Q);
+    k.deco('met_pipe_run_ceiling', -15.8, LOW_H - 0.75, z, Q);
   // Dwa rzędy szaf serwerowych z korytkiem kablowym nad nimi.
   for (const x of [-20.4, -19.2, -18, -16.8]) {
     put(k, 'wh_server_rack', x, 0, -16.6, 0);
@@ -838,9 +832,11 @@ function workshop(k) {
   put(k, 'trm_agv_lift', -32, 0, -18, 0);
   put(k, 'trm_agv_lift', -32, 0, -10, 0);
   against(k, 'workshop', 'w', -21, 'res_garage_tool_wall', { collide: false });
-  box(k, -35.6, 1.1, -21, 0.4, 2.2, 3.4, 'metal', hidden);
   against(k, 'workshop', 'w', -14, 'res_garage_tool_wall', { collide: false });
-  box(k, -35.6, 1.1, -14, 0.4, 2.2, 3.4, 'metal', hidden);
+  for (const z of [-21, -14]) {
+    box(k, -35.755, 0.48, z, 0.45, 0.96, 3.4, 'metal', hidden);
+    box(k, -35.91, 1.58, z, 0.14, 1.24, 3.4, 'metal', hidden);
+  }
   against(k, 'workshop', 'n', -27, 'res_drone_charging_dock');
   against(k, 'workshop', 'n', -29, 'res_drone_charging_dock');
   put(k, 'trm_tool_cart', -29.6, 0, -16.8, 0.3);
@@ -874,7 +870,7 @@ function workshop(k) {
   put(k, 'brk_footlocker', -34.6, 0, -8.2, Q);
   put(k, 'ab_crate_broken', -27.2, 0, -20.6, 0.4);
   put(k, 'trm_agv_loaded', -28.4, 0, -11.6, 1.9);
-  k.deco('city_trash_bags', -25.2, 0, -22.6, 0.3);
+  k.deco('city_trash_bags', -25.6, 0, -23.1, 0.3);
   put(k, 'res_instrument_trolley', -34.2, 0, -16.8, 0);
   against(k, 'workshop', 'n', -31.2, 'fus_junction_box');
   wallSign(k, 'workshop', 'w', -17.5, 3.6, 'warsztat', 2.4, COLOR.amber);
@@ -886,17 +882,20 @@ function workshop(k) {
 
 function office(k) {
   // Gabinet kierownika transportu: biurko przodem do drzwi z warsztatu, kącik wypoczynkowy, regały i trofea. Akcent: fiolet.
-  put(k, 'off_executive_desk', -31, 0, 5, PI);
+  put(k, 'res_colonel_desk', -31, 0, 5, 0);
   put(k, 'off_office_chair', -31, 0, 6.6, PI);
-  decal(k, 'trm_manifest', -30.6, 0.9, 4.9, 0.3, 0.4, 0.2, 'floor', 1);
-  k.deco('res_table_lamp', -32.1, 0.89, 5.0, 0.4);
+  decal(k, 'trm_manifest', -31, 0.844, 5.27, 0.3, 0.4, 0.2, 'floor', 1);
+  k.deco('res_table_lamp', -32.17, 0.84, 4.82, 0.4);
   against(k, 'office', 's', -34, 'res_decor_shelf');
   against(k, 'office', 's', -26.9, 'res_bookshelf_wall');
   against(k, 'office', 'n', -30, 'mall_kurogane_display');
   against(k, 'office', 'w', -0.5, 'res_lounge_armchair');
   against(k, 'office', 'w', 2.2, 'res_lounge_armchair');
   put(k, 'res_side_table', -34.6, 0, 0.8, 0);
-  against(k, 'office', 'w', 4.4, 'res_arc_floor_lamp');
+  k.deco('res_arc_floor_lamp', -35.64, 0, 4.4, Q);
+  box(k, -35.64, 0.05, 4.98, 0.58, 0.1, 0.58, 'metal', hidden);
+  box(k, -35.64, 0.96, 4.98, 0.1, 1.72, 0.1, 'metal', hidden);
+  box(k, -35.64, 1.71, 3.8, 0.55, 0.36, 0.55, 'metal', hidden);
   against(k, 'office', 'w', 7.4, 'res_wall_art_triptych', {
     y: 1.0,
     collide: false,
@@ -909,7 +908,7 @@ function office(k) {
   put(k, 'blk_plant', -24.9, 0, -3.0, 0);
   against(k, 'office', 'e', 8.6, 'res_trophy_case_tall');
   wallDecal(k, 'office', 's', -26.5, 3.4, 'trm_kurogane_stencil', 2.4, 1.2);
-  wallSign(k, 'office', 'n', -30, 3.35, 'targ_sign_gabinet', 2.2, COLOR.violet);
+  wallDecal(k, 'office', 'n', -30, 3.65, 'trm_kurogane_stencil', 2.4, 1.2);
   against(k, 'office', 'n', -34.4, 'off_filing_cabinet');
   against(k, 'office', 'n', -26, 'off_filing_cabinet');
   put(k, 'off_office_chair', -32.0, 0, 3.42, 0.3);
@@ -970,7 +969,7 @@ function lockers(k) {
     'e',
     22.4,
     2.9,
-    'stn_sign_poczekalnia',
+    'run30_sign_szatnia',
     2.0,
     COLOR.amber,
   );

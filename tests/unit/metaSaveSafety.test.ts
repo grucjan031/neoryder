@@ -291,15 +291,6 @@ describe('uszkodzone pole nie zeruje profilu', () => {
   const cases: [string, (raw: MetaState) => void, (good: MetaState) => void][] =
     [
       [
-        'nieznany dodatek w ofercie po runie',
-        (m) =>
-          (m.pendingExtractions = [
-            { runId: 'x', moduleIds: ['wycofany', 'incendiary'] },
-          ]),
-        (g) =>
-          (g.pendingExtractions = [{ runId: 'x', moduleIds: ['incendiary'] }]),
-      ],
-      [
         'moduł drona usunięty z gry',
         (m) => (m.drone = { core: 'hunter', weapon: 'wycofany' }),
         (g) => (g.drone = null),

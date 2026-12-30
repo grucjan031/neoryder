@@ -97,45 +97,52 @@ const parse = async (name: string) => {
   );
 };
 
-it('obie dłonie trzymają broń w postoju, marszu i rozmowie, a lufa patrzy w dół', async () => {
-  const { scene } = await parse('npc_civilian.glb');
-  const { animations } = await parse('npc_anims.glb');
-  const materials = hubRifleMaterials();
-  const model = {
-    geometry: new BoxGeometry(0.05, 0.1, 0.8),
-    support: new Vector3(0, 0.012, -0.2),
-  };
-  const rifle = HubRifle.attach(scene, model, materials, tuning.hub)!;
-  expect(rifle).not.toBeNull();
-  const mixer = new AnimationMixer(scene);
-  const gun = scene.getObjectByName('hubRifle')!;
-  const at = (node: Object3D) => node.getWorldPosition(new Vector3());
-  for (const [clip, talking, moving] of [
-    ['Idle_Loop', false, false],
-    ['Walk_Loop', false, true],
-    ['Idle_Talking_Loop', true, false],
-  ] as const) {
-    mixer.stopAllAction();
-    mixer.clipAction(animations.find(({ name }) => name === clip)!).play();
-    for (let i = 0; i < 90; i++) {
-      mixer.update(1 / 30);
-      scene.updateMatrixWorld(true);
-      rifle.pose(1 / 30, talking, moving);
+it.each([
+  ['krótki', 0.535],
+  ['wyborowy', 0.9],
+])(
+  '%s karabin: obie dłonie na broni w postoju, marszu i rozmowie, a lufa patrzy w dół',
+  async (_, reach) => {
+    const { scene } = await parse('npc_civilian.glb');
+    const { animations } = await parse('npc_anims.glb');
+    const materials = hubRifleMaterials();
+    const model = {
+      geometry: new BoxGeometry(0.05, 0.1, 0.8),
+      support: new Vector3(0, 0.012, -0.2),
+      reach,
+    };
+    const rifle = HubRifle.attach(scene, model, materials, tuning.hub)!;
+    expect(rifle).not.toBeNull();
+    const mixer = new AnimationMixer(scene);
+    const gun = scene.getObjectByName('hubRifle')!;
+    const at = (node: Object3D) => node.getWorldPosition(new Vector3());
+    for (const [clip, talking, moving] of [
+      ['Idle_Loop', false, false],
+      ['Walk_Loop', false, true],
+      ['Idle_Talking_Loop', true, false],
+    ] as const) {
+      mixer.stopAllAction();
+      mixer.clipAction(animations.find(({ name }) => name === clip)!).play();
+      for (let i = 0; i < 90; i++) {
+        mixer.update(1 / 30);
+        scene.updateMatrixWorld(true);
+        rifle.pose(1 / 30, talking, moving);
+      }
+      const grip = new Vector3().setFromMatrixPosition(gun.matrixWorld);
+      const support = model.support.clone().applyMatrix4(gun.matrixWorld);
+      const right = at(scene.getObjectByName('DEF-handR')!);
+      const left = at(scene.getObjectByName('DEF-handL')!);
+      expect(right.distanceTo(grip), clip).toBeLessThan(0.16);
+      expect(left.distanceTo(support), clip).toBeLessThan(0.16);
+      const aim = new Vector3(0, 0, -1).applyQuaternion(
+        new Quaternion().setFromRotationMatrix(gun.matrixWorld),
+      );
+      expect(aim.y, clip).toBeLessThan(0.1);
     }
-    const grip = new Vector3().setFromMatrixPosition(gun.matrixWorld);
-    const support = model.support.clone().applyMatrix4(gun.matrixWorld);
-    const right = at(scene.getObjectByName('DEF-handR')!);
-    const left = at(scene.getObjectByName('DEF-handL')!);
-    expect(right.distanceTo(grip), clip).toBeLessThan(0.16);
-    expect(left.distanceTo(support), clip).toBeLessThan(0.16);
-    const aim = new Vector3(0, 0, -1).applyQuaternion(
-      new Quaternion().setFromRotationMatrix(gun.matrixWorld),
-    );
-    expect(aim.y, clip).toBeLessThan(0.1);
-  }
-  rifle.dispose();
-  expect(scene.getObjectByName('hubRifle')).toBeUndefined();
-  expect(scene.getObjectByName('hubGuardBand')).toBeUndefined();
-  for (const material of Object.values({ ...materials })) material.dispose();
-  model.geometry.dispose();
-});
+    rifle.dispose();
+    expect(scene.getObjectByName('hubRifle')).toBeUndefined();
+    expect(scene.getObjectByName('hubGuardBand')).toBeUndefined();
+    for (const material of Object.values({ ...materials })) material.dispose();
+    model.geometry.dispose();
+  },
+);

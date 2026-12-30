@@ -2,9 +2,9 @@ import { traitPreview } from './traitPreview';
 import { setInputHint } from './inputGlyphs';
 import { z } from 'zod';
 import { NODE_TYPES } from '../core/runTypes';
-import type { RunState } from '../core/runTypes';
+import type { MapNode, RunState } from '../core/runTypes';
+import type { SectorDefinition } from '../world/sectorSchema';
 import data from '../data/ui/run.pl.json';
-import { districtName } from './districtName';
 import './mapScreen.css';
 
 const text = z
@@ -55,7 +55,7 @@ export class MapScreen {
           : undefined;
     if (!button) return;
     event.preventDefault();
-    // Wybór węzła od razu otwiera następny ekran; ten sam klawisz nie może wybrać tam opcji.
+    // Klik może od razu otworzyć sklep albo odpoczynek; ten sam klawisz nie wybiera tam opcji.
     event.stopImmediatePropagation();
     button.click();
   };
@@ -67,7 +67,11 @@ export class MapScreen {
     window.addEventListener('keydown', this.onKey);
   }
 
-  show(state: RunState, onSelect: (id: string) => void): void {
+  show(
+    state: RunState,
+    onSelect: (id: string) => void,
+    enemySector?: (node: MapNode) => SectorDefinition,
+  ): void {
     this.root.hidden = false;
     this.root.replaceChildren();
     const nodes = state.map.layers.flat();
@@ -90,7 +94,7 @@ export class MapScreen {
     }
     const info = document.createElement('p');
     info.className = 'sector-map__info';
-    info.textContent = `${districtName(state.sectorId)} · ${text.map.seed}: ${state.seed}`;
+    info.textContent = `${text.map.seed}: ${state.seed}`;
     const graph = document.createElement('div');
     graph.className = 'sector-map__graph';
     const positions = new Map<string, { x: number; y: number }>();
@@ -170,7 +174,7 @@ export class MapScreen {
       symbol.textContent = text.map.symbols[node.type];
       const label = document.createElement('small');
       label.textContent = `${index >= 0 ? `${index + 1}. ` : ''}${text.types[node.type]}`;
-      const preview = traitPreview(state, node);
+      const preview = traitPreview(state, node, enemySector?.(node));
       if (preview.length) {
         const detail = preview
           .map((t) => t.name + ' — ' + t.description)

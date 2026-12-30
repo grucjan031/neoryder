@@ -11,6 +11,10 @@
     "full": "Pełny schowek. Zamiast przedmiotu otrzymasz {n} NOX."
   },
   "kicker": "Nagroda po runie",
+  "stages": ["Zwykły łup", "Dobry łup", "Świetny łup", "Najlepszy łup"],
+  "round": "Wybór {n} z {total}",
+  "roundFirst": "trudny run daje dwie karty, potem dostaniesz nowy zestaw",
+  "roundLast": "druga karta za trudny run",
   "title": "Wybierz jedną kartę",
   "hint": "Nagroda czeka, aż ją odbierzesz. Wskaż kartę albo użyj klawiszy 1, 2, 3 i Enter.",
   "rarity": {

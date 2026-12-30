@@ -154,6 +154,18 @@ describe('Hud', () => {
     vi.restoreAllMocks();
   });
 
+  it('łuk nie ma celownika ani ciepła, po zmianie broni wraca zwykły HUD', () => {
+    bus.emit('weapon_switched', { owner: 1, weapon: 'pulseBow', slot: 0 });
+    for (const aim of [0, 1, 0]) {
+      hud.setAim(aim);
+      expect(query('.hud__crosshair').hidden).toBe(true);
+      expect(query('.hud__meter--heat').hidden).toBe(true);
+    }
+    bus.emit('weapon_switched', { owner: 1, weapon: 'rifle', slot: 0 });
+    expect(query('.hud__crosshair').hidden).toBe(false);
+    expect(query('.hud__meter--heat').hidden).toBe(false);
+  });
+
   it('ukrywa celownik podczas ADS i przywraca go po opuszczeniu broni', () => {
     const crosshair = query('.hud__crosshair');
     hud.setAim(1);
@@ -603,6 +615,31 @@ describe('Hud', () => {
     expect(marker.hidden).toBe(true);
     hit(1, 5, 10, false);
     expect(marker.classList.contains('hud__hitmarker--kill')).toBe(false);
+  });
+
+  it('chroni krytyk i zabójstwo przed nadpisaniem przez kolejne trafienie salwy', () => {
+    const marker = query('.hud__hitmarker');
+    const hit = {
+      source: 1,
+      target: 2,
+      amount: 5,
+      tags: ['#gun'],
+      point: null,
+      dir: null,
+      knockback: 0,
+      killed: false,
+    };
+    bus.emit('damage_dealt', { ...hit, tags: ['#gun', '#critical'] });
+    bus.emit('damage_dealt', hit);
+    expect(marker.classList.contains('hud__hitmarker--critical')).toBe(true);
+    bus.emit('damage_dealt', { ...hit, headshot: true, killed: true });
+    bus.emit('damage_dealt', { ...hit, target: 3, weakPoint: true });
+    expect(marker.classList.contains('hud__hitmarker--head')).toBe(true);
+    expect(marker.classList.contains('hud__hitmarker--kill')).toBe(true);
+    hud.step(tuning.weapons.hitPriorityS);
+    bus.emit('damage_dealt', hit);
+    expect(marker.classList.contains('hud__hitmarker--kill')).toBe(false);
+    expect(marker.classList.contains('hud__hitmarker--head')).toBe(false);
   });
 
   it('celownik rozszerza się przy strzale gracza', () => {

@@ -81,22 +81,22 @@ it('przełączniki bloom i postFx omijają passy', () => {
   };
   tuning.render.bloom = 0;
   tuning.render.postFx = 0;
-  // kolor + normalne + kompozycja
-  expect(calls()).toBe(3);
+  // kolor + normalne + kompozycja + wygładzanie krawędzi
+  expect(calls()).toBe(4);
   tuning.render.bloom = 1;
   // + maska + cztery przebiegi rozmycia
-  expect(calls()).toBe(8);
+  expect(calls()).toBe(9);
   tuning.render.bloomStrength = 0;
-  expect(calls()).toBe(3);
+  expect(calls()).toBe(4);
   tuning.render.bloomStrength = defaults.bloomStrength;
   tuning.render.bloom = 0;
   tuning.render.postFx = 1;
   // bez impulsu winieta jest w kompozycji, bez dodatkowego passu
-  expect(calls()).toBe(3);
-  pipeline.fxState.hit(1);
   expect(calls()).toBe(4);
+  pipeline.fxState.hit(1);
+  expect(calls()).toBe(5);
   tuning.render.postFx = 0;
-  expect(calls()).toBe(3);
+  expect(calls()).toBe(4);
   pipeline.dispose();
 });
 
@@ -196,10 +196,10 @@ it('dispose zwalnia cele i materiały bloomu oraz kompozycji i odpina zdarzenia'
   const targets = vi.spyOn(WebGLRenderTarget.prototype, 'dispose');
   const materials = vi.spyOn(ShaderMaterial.prototype, 'dispose');
   pipeline.dispose();
-  // kolor, normalne, krawędzie tuszu, tusz bez kropek, dwa cele kafli, maska, dwa rozmycia, wejście passu impulsów
-  expect(targets).toHaveBeenCalledTimes(10);
-  // tło nieba, kompozycja, krawędzie tuszu, tusz bez kropek, dwa przebiegi kafli, rozmycie, pass impulsów
-  expect(materials).toHaveBeenCalledTimes(8);
+  // kolor, normalne, krawędzie tuszu, tusz bez kropek, dwa cele kafli, maska, dwa rozmycia, wejście passu impulsów, wejście wygładzania
+  expect(targets).toHaveBeenCalledTimes(11);
+  // tło nieba, kompozycja, krawędzie tuszu, tusz bez kropek, dwa przebiegi kafli, rozmycie, pass impulsów, wygładzanie
+  expect(materials).toHaveBeenCalledTimes(9);
   pipeline.fxState.reset();
   bus.emit('entity_spawned', { id: 1, kind: 'player' });
   bus.emit('health_changed', { id: 1, current: 100, max: 100 });

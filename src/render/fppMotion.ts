@@ -1,5 +1,6 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import type { HeldItemView, HeldKind } from '../combat/heldItem';
+import type { FppEquip } from './fppEquip';
 import { tuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
 
@@ -33,7 +34,7 @@ export class FppMotion {
     camera: Matrix4,
     frameDt: number,
     horizontalSpeed: number,
-    held?: HeldItemView,
+    equip?: FppEquip,
     sightAim = 0,
   ): Matrix4 {
     const dt = Math.min(MAX_FRAME_S, Math.max(0, frameDt));
@@ -69,28 +70,19 @@ export class FppMotion {
     const bob =
       h.bobAmount *
       Math.min(1, this.speed / Math.max(h.bobSpeed, Number.EPSILON));
-    let lower = 0;
-    if (held?.swapping) {
-      const t = Math.max(0, Math.min(1, held.swapT));
-      lower = (t < 0.5 ? t * 2 : (1 - t) * 2) ** 2;
-    }
     const aim = Math.max(0, Math.min(1, sightAim));
     const { swayScale, bobScale } = this.t.player.aim;
     const sway = 1 - aim * (1 - swayScale);
     const stepBob = bob * (1 - aim * (1 - bobScale));
     this.position.set(
       Math.sin(this.phase) * stepBob,
-      Math.cos(this.phase * 2) * stepBob - lower * h.swapDropM,
+      Math.cos(this.phase * 2) * stepBob,
       0,
     );
-    this.e.set(
-      this.pitch * sway + lower * h.swapAngle,
-      this.yaw * sway,
-      0,
-      'YXZ',
-    );
+    this.e.set(this.pitch * sway, this.yaw * sway, 0, 'YXZ');
     this.q.setFromEuler(this.e);
     this.local.compose(this.position, this.q, this.scale);
+    if (equip) this.local.multiply(equip.matrix);
     return this.result.multiplyMatrices(camera, this.local);
   }
 }

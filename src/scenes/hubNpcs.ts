@@ -69,6 +69,7 @@ import type { ResidentFace } from './hubResidents';
 import type { ConcertSong } from '../audio/concertSong';
 import { HubMusician } from './hubMusician';
 import { HubTypist } from './hubTypist';
+import { bakeNpcActivity } from './hubNpcActivity';
 import { clusterGeometry, crowdGun } from './hubCrowdBody';
 import { HubRifle, hubRifleMaterials, loadHubRifle } from './hubRifle';
 import type { HubRifleMaterials, HubRifleModel } from './hubRifle';
@@ -238,7 +239,15 @@ interface NpcView {
   state: NpcRuntime;
   actions: Map<string, AnimationAction>;
   action?: AnimationAction;
-  animation?: NpcAnimation;
+  animation?: string;
+  activity?: string;
+  stride?: { action: AnimationAction; phase: number; jog: boolean };
+  resumeWeight: number;
+  resumeTime: number;
+  twist: number;
+  spine?: Object3D;
+  /** Przywracamy pozę sprzed korekt także dla stałych kluczy, które mikser pomija. */
+  corrections: { bone: Object3D; rotation: Quaternion }[];
   animDt: number;
   animFrames: number;
   visible: boolean;
@@ -407,6 +416,10 @@ export class HubNpcs {
         root,
         state,
         actions: new Map(),
+        resumeWeight: 0,
+        resumeTime: 0,
+        twist: 0,
+        corrections: [],
         animDt: 0,
         pitch: 0,
         garments: [],
@@ -693,6 +706,16 @@ export class HubNpcs {
         };
       }
       shapeSkeleton(instance, physique);
+      const { activity } = view.state;
+      const neutral =
+        activity &&
+        moves.find(
+          (clip) =>
+            clip.name === (activity.seated ? 'Sitting_Idle_Loop' : 'Idle_Loop'),
+        );
+      const baked =
+        activity && neutral && bakeNpcActivity(instance, neutral, activity);
+      view.activity = baked?.name;
       view.root.add(instance);
       if (first) this.sleepOffscreen(view, first.skeleton);
       view.head = instance.getObjectByName('DEF-head');
@@ -708,6 +731,16 @@ export class HubNpcs {
       view.chest = instance.getObjectByName('DEF-spine003');
       if (view.head && !face) this.dress(view, view.head);
       view.neck = instance.getObjectByName('DEF-neck');
+      if (
+        !view.def.route &&
+        !view.def.lying &&
+        !view.def.bedRest &&
+        !view.def.asleep
+      )
+        view.spine = instance.getObjectByName('DEF-spine001');
+      for (const bone of [view.spine, view.neck, view.head])
+        if (bone)
+          view.corrections.push({ bone, rotation: bone.quaternion.clone() });
       if (view.def.typing)
         view.typist = HubTypist.attach(view.root, hash(view.def.id), t);
       const rifle = view.def.rifle && this.rifles.get(view.def.rifle);
@@ -739,14 +772,23 @@ export class HubNpcs {
           view.glints.push(node);
       });
       const mixer = new AnimationMixer(instance);
-      for (const clip of moves) {
+      const phase = hash(view.def.id);
+      const rate = 0.92 + hash(`${view.def.id}!`) * 0.16;
+      for (const clip of baked ? [...moves, baked] : moves) {
         const action = mixer.clipAction(clip);
         action.setLoop(LoopRepeat, Infinity);
-        action.time = hash(view.def.id) * clip.duration;
-        action.setEffectiveTimeScale(0.92 + hash(`${view.def.id}!`) * 0.16);
+        action.time = phase * clip.duration;
+        action.setEffectiveTimeScale(rate);
+        if (
+          view.def.route &&
+          clip.name === (view.def.route.moveAnimation ?? 'Walk_Loop') &&
+          (clip.name === 'Walk_Loop' || clip.name === 'Jog_Fwd_Loop')
+        ) {
+          view.stride = { action, phase, jog: clip.name === 'Jog_Fwd_Loop' };
+        }
         view.actions.set(clip.name, action);
       }
-      view.animation = view.state.animation(false);
+      view.animation = view.activity ?? view.state.animation(false);
       view.action = view.actions.get(view.animation);
       view.action?.play();
       view.mixer = mixer;
@@ -1102,11 +1144,26 @@ export class HubNpcs {
       this.position.z =
         state.previousPosition.z +
         (state.position.z - state.previousPosition.z) * alpha;
-      view.root.rotation.y = yaw;
-      npcRootPosition(view.def, yaw, this.position, this.rootPosition);
+      // Na stołku i przy niewielkim skręcie stojącego pracuje kręgosłup, nie podeszwy.
+      if (view.spine)
+        view.twist = MathUtils.clamp(
+          wrapAngle(yaw - state.baseYaw),
+          -t.npcSeatedBodyMaxRad,
+          t.npcSeatedBodyMaxRad,
+        );
+      view.root.rotation.y = yaw - view.twist;
+      npcRootPosition(
+        view.def,
+        view.root.rotation.y,
+        this.position,
+        this.rootPosition,
+      );
       view.root.position.copy(this.rootPosition);
-      const animation = state.animation(speaker === view.def.id);
       view.speaking = speaker === view.def.id;
+      const animation =
+        view.activity && !view.speaking && !state.controlled
+          ? view.activity
+          : state.animation(view.speaking);
       if (serving) {
         if (gesture === null && view.mixer) {
           // Klip skończony: akcja zostaje w `view.action`, by crossfade wrócił do animacji bazowej.
@@ -1123,8 +1180,7 @@ export class HubNpcs {
       if (!this.serving || view.def.id !== soup.npc) {
         const action = view.actions.get(animation);
         if (action && animation !== view.animation) {
-          action.reset().setEffectiveWeight(1).play();
-          view.action?.crossFadeTo(action, t.npcAnimFadeS, false);
+          this.transition(view, action);
           view.action = action;
           view.animation = animation;
         }
@@ -1154,6 +1210,21 @@ export class HubNpcs {
       if (view.face && view.detailed)
         animateFace(view.face, this.time, speaker === view.def.id, t);
     }
+  }
+
+  /** Przerwane przenikanie startuje z faktycznych wag. Nie zerujemy fazy po rozmowie. */
+  private transition(view: NpcView, action: AnimationAction): void {
+    const fade = this.tuning.hub.npcAnimFadeS;
+    view.resumeWeight = action.isScheduled() ? action.getEffectiveWeight() : 0;
+    view.resumeTime = view.mixer!.time;
+    for (const other of view.actions.values()) {
+      if (other === action || !other.isScheduled() || !other.enabled) continue;
+      other.setEffectiveWeight(other.getEffectiveWeight());
+      if (other !== view.action) other.fadeOut(fade);
+    }
+    action.enabled = true;
+    action.setEffectiveWeight(1).play();
+    view.action?.crossFadeTo(action, fade, false);
   }
 
   /** Pełna twarz i detale stroju tylko z bliska; margines zapobiega migotaniu na granicy. */
@@ -1221,7 +1292,37 @@ export class HubNpcs {
     const state = view.state;
     const alpha = this.alpha;
     const dt = view.animDt;
+    for (const { bone, rotation } of view.corrections)
+      bone.quaternion.copy(rotation);
+    if (view.resumeWeight > 0 && view.action) {
+      const u = Math.min(
+        1,
+        (view.mixer!.time + dt - view.resumeTime) /
+          this.tuning.hub.npcAnimFadeS,
+      );
+      view.action.setEffectiveWeight(MathUtils.lerp(view.resumeWeight, 1, u));
+      if (u >= 1) view.resumeWeight = 0;
+    }
+    const stride = view.stride;
+    if (stride && view.action === stride.action) {
+      const t = this.tuning.hub;
+      const cycle =
+        (stride.jog ? t.npcJogCycleM : t.npcWalkCycleM) * view.root.scale.z;
+      const travel = MathUtils.lerp(
+        state.previousTravelM,
+        state.travelM,
+        alpha,
+      );
+      const action = stride.action;
+      action.paused = !state.controlled;
+      if (!state.controlled)
+        action.time =
+          ((stride.phase + travel / cycle) % 1) * action.getClip().duration;
+    }
     view.mixer!.update(dt);
+    for (const { bone, rotation } of view.corrections)
+      rotation.copy(bone.quaternion);
+    if (view.twist) view.spine?.rotateY(view.twist);
     view.animDt = 0;
     view.animFrames = 0;
     view.posed = true;
@@ -1295,10 +1396,14 @@ export class HubNpcs {
         ) * MathUtils.smoothstep(aligned, 0.45, 0.85);
     }
     view.pitch = MathUtils.damp(view.pitch, target, t.npcPitchRate, dt);
-    if (Math.abs(view.pitch) < 0.002 || forward <= 0.05) return;
+    const pitch =
+      view.pitch -
+      MathUtils.lerp(view.state.previousNod, view.state.nod, this.alpha) *
+        t.npcNodRad;
+    if (Math.abs(pitch) < 0.002 || forward <= 0.05) return;
     pitchAxis.set(-facing.z, 0, facing.x).normalize();
-    if (neck) turnBone(neck, pitchAxis, view.pitch * NECK_SHARE);
-    turnBone(head, pitchAxis, view.pitch * (neck ? 1 - NECK_SHARE : 1));
+    if (neck) turnBone(neck, pitchAxis, pitch * NECK_SHARE);
+    turnBone(head, pitchAxis, pitch * (neck ? 1 - NECK_SHARE : 1));
   }
 
   /** Liczba NPC aktualnie w kadrze (debug). */
@@ -1307,9 +1412,11 @@ export class HubNpcs {
   }
 
   /** Pozycje głów i kierunek tułowia (debug, portrety `tools/screens/hideoutPortraits.mjs`). */
-  heads(): { id: string; yaw: number; head: number[] }[] {
-    return this.views.map(({ def, state, head }) => ({
+  heads() {
+    return this.views.map(({ def, state, head, activity, animation }) => ({
       id: def.id,
+      activity: activity && activity === animation ? activity : null,
+      nod: state.nod,
       yaw: state.look.bodyYaw,
       head: head?.getWorldPosition(new Vector3()).toArray() ?? [],
     }));

@@ -8,7 +8,7 @@ const CLEARANCE = 0.45;
 
 /** Płaska podłoga 16 x 16 (komórki 1 m) i opcjonalna ściana 1 x 1 w komórce (0, 1). */
 function flatRoom(wall: boolean, floorX = 16) {
-  const room = structuredClone(roomDefinitions.get('arenaPowerPlant')!);
+  const room = structuredClone(roomDefinitions.get('run6')!);
   room.arena!.navigationCellM = 1;
   room.arena!.navigationClearanceM = CLEARANCE;
   const floor = {

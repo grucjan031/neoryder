@@ -136,15 +136,6 @@
   padding: 0;
   list-style: none;
 }
-.workshop__note {
-  margin: 0 0 var(--sp-3);
-  color: var(--c-text-muted);
-}
-.workshop__stack {
-  display: grid;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-4);
-}
 
 /* Wiersze listy */
 .workshop__row {
@@ -211,7 +202,11 @@
   min-height: 1.7rem;
 }
 /* Niedostępne jeszcze przedmioty: sylwetka zamiast pełnego koloru. */
-.workshop__tile:is([data-status='level'], [data-status='achievement'])
+.workshop__tile:is(
+    [data-status='level'],
+    [data-status='achievement'],
+    [data-status='legend']
+  )
   > .workshop__thumb {
   filter: grayscale(1) brightness(0.45);
 }
@@ -778,4 +773,11 @@
   .workshop__drone > * {
     width: 100%;
   }
+}
+
+.workshop__legend-description {
+  margin: var(--sp-1) 0 var(--sp-3);
+  font: 400 var(--fs-14)/1.45 var(--font-body);
+  color: var(--c-text-muted);
+  max-width: 65ch;
 }

@@ -1,12 +1,30 @@
 {
   "id": "corePrimer",
-  "name": "Starter rdzenia",
-  "description": "Obrażenia +8%, maks. zdrowie +10.",
+  "name": "Zapłon",
+  "description": "Pierwszy strzał po doskoku podpala cel na 3 s.",
   "rarity": "common",
-  "tags": ["#melee", "#power", "#gun"],
-  "modifiers": [
-    { "stat": "damage", "type": "percent", "value": 0.08 },
-    { "stat": "maxHealth", "type": "flat", "value": 10 }
+  "tags": ["#gun"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#gun"],
+        "armedBy": {
+          "event": "dash_used"
+        }
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "target",
+          "radiusM": 0,
+          "status": "burning",
+          "durationS": 3
+        }
+      ],
+      "cooldownS": 1
+    }
   ],
-  "upgradesTo": "overclock"
+  "upgradesTo": "fracture"
 }

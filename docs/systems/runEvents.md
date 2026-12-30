@@ -13,7 +13,7 @@ Ilustracje leżą w `public/assets/ui/events/<id>.webp` (4:5, 880×1100, styl ko
 ## Skutki
 
 - Zdrowie mieści się między 1 a maksimum. Zmiany maksimum dodają przyrost lub przycinają bieżące HP. Modyfikatory `boon:<id>` działają raz na obu instancjach Stats gracza.
-- Implant pochodzi z nieposiadanych sztuk żądanej rzadkości lub kolejno niższych. Pusta pula daje `economy.puzzleCredits`. Losowa strata chroni legendarny implant, jeśli jest inny. Ulepszenie korzysta z tych samych par co odpoczynek.
+- Implant pochodzi z nieposiadanych sztuk żądanej rzadkości lub kolejno niższych. Pusta pula daje `economy.emptyRewardCredits`. Losowa strata chroni epicki implant, jeśli jest inny. Ulepszenie korzysta z tych samych par co odpoczynek.
 - Kolejne `nextFight` mnożą budżety i kredyty za zabójstwa. Wystarczy jedna premia do rzadkości. Najbliższa walka lub elita zużywa efekt. Kopia sektora pozwala zwiększyć liczbę fal przy dużym budżecie. Każda oferta awansuje o jeden stopień, jeśli jest wolny implant.
 
 ## Przepływ i próba w 30 sekund

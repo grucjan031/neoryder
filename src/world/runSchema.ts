@@ -2,7 +2,6 @@ import { runGearSchema } from '../progression/gearSchema';
 import { runEvents, runBoons } from './runEventSchema';
 import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
-import { moduleLootSchema } from '../progression/moduleSchema';
 import { echoChargeSchema } from '../progression/coreDefinitions';
 import { perkCountersSchema } from '../progression/perks/counters';
 import { difficultyIdSchema, type DifficultyId } from './difficulty';
@@ -24,7 +23,11 @@ export const mapNodeSchema: z.ZodType<MapNode> = z.object({
   id: z.string().min(1),
   layer: z.number().int().min(1),
   index: z.number().int().nonnegative(),
-  type: z.enum(NODE_TYPES),
+  // Runy zapisane przed usunięciem zagadek: węzeł staje się zwykłą walką.
+  type: z.preprocess(
+    (type) => (type === 'puzzle' ? 'combat' : type),
+    z.enum(NODE_TYPES),
+  ),
   next: z.array(z.string().min(1)),
   fixed: z
     .object({
@@ -86,6 +89,8 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
       .record(z.string(), z.number().finite().min(0).max(1))
       .optional(),
     seed: z.string(),
+    recentRooms: z.array(z.string().min(1)).optional().catch(undefined),
+    defeatedBosses: z.array(z.string().min(1)).optional().catch(undefined),
     sectorId: z.string().min(1).default('kurogane'),
     loadoutId: z.string().min(1),
     loadout: savedLoadoutSchema,
@@ -108,11 +113,24 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
     echoCharge: echoChargeSchema,
     perkCounters: perkCountersSchema.optional(),
     credits: z.number().finite().nonnegative(),
-    foundModules: moduleLootSchema.optional(),
     roomCredits: z
       .record(z.string(), z.number().int().nonnegative())
       .optional(),
     squad: squadStateSchema.optional(),
+    implantDice: z.int().nonnegative().optional(),
+    implantOffer: z
+      .object({
+        nodeId: z.string().min(1),
+        options: z.array(z.string().min(1)).min(1).max(3),
+        seen: z.array(z.string().min(1)),
+      })
+      .refine(
+        ({ options, seen }) =>
+          new Set(options).size === options.length &&
+          new Set(seen).size === seen.length &&
+          options.every((id) => seen.includes(id)),
+      )
+      .optional(),
     implants: z
       .array(z.string().min(1))
       .refine(
@@ -131,6 +149,16 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
     for (const layer of state.map.layers)
       for (const node of layer) validIds.add(node.id);
 
+    if (
+      state.implantOffer &&
+      (!validIds.has(state.implantOffer.nodeId) ||
+        state.implantOffer.options.some((id) => state.implants.includes(id)))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['implantOffer'],
+        message: 'Niepoprawna oferta implantów',
+      });
     if (state.currentNodeId !== null && !validIds.has(state.currentNodeId))
       ctx.addIssue({
         code: 'custom',

@@ -89,7 +89,7 @@ describe('sloty modułów S4c', () => {
       'aimSpreadScale',
       'aimSensitivityScale',
     ] as const) {
-      expect(base[field]).toBeUndefined();
+      expect(base[field]).toBe(field === 'aimSensitivityScale' ? undefined : 1);
       for (const value of [0, -1, Infinity, NaN])
         expect(
           weaponSchema.safeParse({ ...base, [field]: value }).success,

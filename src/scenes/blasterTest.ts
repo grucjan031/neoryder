@@ -284,7 +284,11 @@ export class BlasterTest implements Scene {
   step(dt: number, input: InputSnapshot): void {
     this.previous = this.player.getState();
     this.player.step(dt, input);
-    if (!(dt > 0)) return;
+    if (!(dt > 0)) {
+      if (input.pressed.has('attack'))
+        this.blaster.step(0, { ...this.aim(), triggerPressed: true });
+      return;
+    }
     this.damage.step(dt);
     for (const dummy of this.dummies) {
       if (dummy.respawnS === undefined) continue;
@@ -307,7 +311,11 @@ export class BlasterTest implements Scene {
     const shots = this.blaster.shots;
     this.blaster.step(dt, {
       ...this.aim(),
-      triggerHeld: input.held.has('attack') || this.queuedShots > 0,
+      triggerHeld:
+        input.held.has('attack') ||
+        input.pressed.has('attack') ||
+        this.queuedShots > 0,
+      triggerPressed: input.pressed.has('attack'),
       coolingPressed: input.pressed.has('coolWeapon'),
     });
     if (this.blaster.shots > shots && this.queuedShots > 0) this.queuedShots--;

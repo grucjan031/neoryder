@@ -192,33 +192,6 @@ describe('podsumowanie i ekrany runu', () => {
     expect(css).not.toMatch(/--c-enemy|--hud-danger|#ff6b6f|#e0262b/);
   });
 
-  it('klawisze 1/2/3 nie działają, gdy fokus jest na liście modułu elity', () => {
-    const screens = new HtmlRunScreens();
-    cleanups.push(() => screens.dispose());
-    const chooseReward = vi.fn();
-    screens.show(
-      {
-        ...view,
-        screen: 'reward',
-        offers: [{ id: 'i', label: 'Implant' }],
-        moduleOffers: ['pierce', 'incendiary'],
-      },
-      { selectNode() {}, next() {}, menu() {}, chooseReward },
-    );
-    const trigger = document.querySelector<HTMLButtonElement>(
-      '.ui-select__trigger',
-    )!;
-    trigger.focus();
-    trigger.dispatchEvent(
-      new KeyboardEvent('keydown', {
-        code: 'Digit1',
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
-    expect(chooseReward).not.toHaveBeenCalled();
-  });
-
   it('pad: D-pad przechodzi po kartach nagrody, A wybiera, wskazówka ma glify', () => {
     const screens = new HtmlRunScreens();
     cleanups.push(() => screens.dispose());
@@ -450,7 +423,6 @@ describe('tokeny i HUD trybów (kontrola źródeł)', () => {
     'heistUi',
     'conquestUi',
     'prototypeHud',
-    'puzzleHud',
     'squadHud',
     'missionUi',
   ])('%s: bez monospace i bez drobnego tekstu, kolory z tokenów', (name) => {

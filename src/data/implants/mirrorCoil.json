@@ -1,10 +1,11 @@
 {
   "id": "mirrorCoil",
-  "name": "Cewka zwierciadlana",
-  "description": "Odbicie pocisku usuwa 12 ciepła broni i przywraca 5 energii, co sekundę.",
-  "rarity": "rare",
-  "tags": ["#gun", "#power", "#elektrycznosc"],
+  "name": "Zwierciadło",
+  "description": "Odbicie pocisku chłodzi broń o 12 i zwraca 5 energii.",
+  "rarity": "common",
+  "tags": ["#melee", "#gun"],
   "modifiers": [],
+  "upgradesTo": "overclock",
   "triggers": [
     {
       "when": {
@@ -22,6 +23,5 @@
       ],
       "cooldownS": 1
     }
-  ],
-  "upgradesTo": "mirrorCoilPlus"
+  ]
 }

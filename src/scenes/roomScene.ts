@@ -1,6 +1,7 @@
 import type { PhotoHost } from '../core/photo';
 import { createPhotoHost } from '../physics/photoHost';
 import { executionCamera } from '../render/fppBlade';
+import { DeathSequence } from './deathSequence';
 import { GearSystem } from '../progression/gear';
 import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
@@ -102,13 +103,9 @@ import { MetroSystem } from '../world/metro';
 import { MetroView } from '../render/metroView';
 import { isElevatorPortalDecor } from '../world/elevatorSchema';
 import { HazardView } from '../render/hazardView';
-import { GrabPuzzle } from '../world/grabPuzzle';
 import { GrabPhysics } from '../physics/grabPhysics';
 import { GrabPower } from '../combat/powers/grab';
 import { GrabRenderer } from '../render/grabRenderer';
-import { GrabPuzzleView } from '../render/grabPuzzleView';
-import { PuzzleHud } from '../ui/puzzleHud';
-import { puzzleText } from '../ui/puzzleText';
 import { CityDressing } from '../render/city/dressing';
 import { bindModelVoice } from '../render/city/modelVoice';
 import { cloneCityModel, loadDecor } from '../render/cityModels';
@@ -122,24 +119,23 @@ import {
 import { poolStaticMeshes } from '../render/staticPool';
 import { wallTrim } from '../world/wallTrim';
 import { FppViewModel } from '../render/fppViewModel';
-import {
-  queryBladeArc,
-  queryBladeSegment,
-  queryBladeSpin,
-} from '../combat/melee/bladeQueries';
+import { queryBladeSegment } from '../combat/melee/bladeQueries';
 import { FlyingBlade } from '../render/flyingBlade';
 import {
   BoxGeometry,
-  Euler,
   Group,
   InstancedMesh,
   Matrix4,
   Mesh,
-  Quaternion,
   Vector3,
   Material,
 } from 'three';
-import type { BufferGeometry, Object3D, Scene as ThreeScene } from 'three';
+import type {
+  BufferGeometry,
+  Euler,
+  Object3D,
+  Scene as ThreeScene,
+} from 'three';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
@@ -152,13 +148,8 @@ import type { Vec3 } from '../core/math';
 import { loadSettings } from '../core/save';
 import { Stats, type StatModifier } from '../core/stats';
 import { applyBoons } from '../world/runEventSchema';
-import {
-  DamageSystem,
-  Health,
-  Hurtboxes,
-  struckHurtbox,
-} from '../combat/damage';
-import type { HitShape } from '../combat/melee/bladeSchema';
+import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
+import { CombatQueries } from './combatQueries';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
@@ -180,7 +171,7 @@ import {
 import { ProjectileSystem } from '../combat/weapons/projectiles';
 import playerData from '../data/scenes/roomPlayer.json';
 import type { RunState, MapNode } from '../core/runTypes';
-import type { GrabPuzzleDefinition, RoomDefinition } from '../world/roomSchema';
+import type { RoomDefinition } from '../world/roomSchema';
 import type { WavesDefinition, WaveDirectorDeps } from '../world/waves';
 import {
   implantDefinitions,
@@ -207,12 +198,7 @@ import {
   enemyRegistry,
 } from '../enemies/registry';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
-import {
-  CollisionGroup,
-  initPhysics,
-  interactionGroups,
-  shotObstacles,
-} from '../physics';
+import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
 import {
   FpsCamera,
   adsFovScale,
@@ -324,12 +310,12 @@ export interface RoomSceneOptions {
   missionSignal?: (trigger: string) => void;
   /** Host sam rozpoczyna kolejne ćwiczenia; standardowy pokój nadal startuje fale. */
   manualEncounter?: boolean;
+  /** Host zamyka pokój lub odradza gracza po upadku. */
+  hostedDeath?: boolean;
   hideCredits?: boolean;
   loadModels?: boolean;
   /** Wrogowie spoza fal pokoju (spotkania misji), których modele ma objąć rozgrzewka. */
   expectedEnemies?: readonly string[];
-  /** Ekran śmierci ma przycisk „Jeszcze raz” (sceny testowe zagadki; w runie śmierć kończy bieg). */
-  retry?: boolean;
   implantDefinitions?: ReadonlyMap<string, ImplantDefinition>;
   /** Łatki definicji ekwipunku (ADR 0007 pkt 5), np. z talentów; domyślnie brak. */
   patches?: readonly DefinitionPatch[];
@@ -435,11 +421,14 @@ export class RoomScene implements Scene {
   private simulationBossHp = NaN;
   private readonly geometries = new Set<BufferGeometry>();
   private readonly off: (() => void)[] = [];
-  private readonly tmpEuler = new Euler(0, 0, 0, 'YXZ');
-  private readonly tmpQuat = new Quaternion();
+  private queries!: CombatQueries;
   private state: 'playing' | 'dead' = 'playing';
   private elapsedS = 0;
   private cleared = false;
+  private death?: DeathSequence;
+  private continueReserved = false;
+  interactionBusy = false;
+
   protected disposed = false;
   private initDone = false;
   private readonly node: MapNode;
@@ -510,11 +499,7 @@ export class RoomScene implements Scene {
   private pendingScatter: DecorDef[] = [];
   private scatterView?: ScatterRenderer;
   private hazardView!: HazardView;
-  private puzzle?: GrabPuzzle;
-  private puzzleGrab?: GrabPhysics;
-  private puzzleView?: GrabPuzzleView;
   private grabBeam?: GrabRenderer;
-  private puzzleHud?: PuzzleHud;
   protected squad!: AllySquad;
   private readonly allyProgress: SceneAllyProgress;
   private civilians?: CivilianPopulation;
@@ -837,6 +822,13 @@ export class RoomScene implements Scene {
       playerDefaults,
       this.platformFloors,
     );
+    this.queries = new CombatQueries(
+      this.rapier,
+      this.world,
+      this.hurtboxes,
+      this.player,
+      ctx.tuning,
+    );
     this.footing = new Footing(this.layout, ctx.tuning);
     ctx.audio?.setFloors(this.layout.blocks);
     ctx.bus.emit('room_music', {
@@ -973,7 +965,7 @@ export class RoomScene implements Scene {
         getTarget: () =>
           this.passiveEncounter
             ? null
-            : this.health.dead
+            : this.health.dead || this.blade?.concealed
               ? null
               : { id: playerId, ...this.player.getState() },
         ...this.options.chorus,
@@ -981,9 +973,10 @@ export class RoomScene implements Scene {
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
           if (this.passiveEncounter) return null;
-          const player = this.health.dead
-            ? null
-            : { id: playerId, ...this.player.getState() };
+          const player =
+            this.health.dead || this.blade?.concealed
+              ? null
+              : { id: playerId, ...this.player.getState() };
           return this.enemyTarget(enemy, player);
         },
       },
@@ -1125,7 +1118,6 @@ export class RoomScene implements Scene {
         body?.centerY ?? 0,
       );
     };
-    if (this.layout.puzzle) this.initPuzzle(this.layout.puzzle);
     const collectHazardTargets = (): readonly HazardTarget[] => {
       const state = this.player.getState();
       const radius = ctx.tuning.player.capsuleRadius;
@@ -1200,7 +1192,6 @@ export class RoomScene implements Scene {
       playerId,
       hazards: this.layout.hazards ?? [],
       tuning: ctx.tuning.hazards,
-      laserBlocked: (id) => this.puzzle?.blocksLaser(id) ?? false,
       disabled: (id) => this.mechanisms?.hazardDisabled(id) ?? false,
       targets: collectHazardTargets,
     });
@@ -1209,7 +1200,6 @@ export class RoomScene implements Scene {
 
     if (typeof document !== 'undefined')
       this.hud = new Hud(ctx.bus, {
-        sectorId: 'sectorId' in this.run ? this.run.sectorId : undefined,
         playerId,
         damageLog: this.damageLog,
         threats: () => {
@@ -1221,13 +1211,10 @@ export class RoomScene implements Scene {
         loadout: this.hudLoadout(),
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.waves.waves.length,
+        deathScreen: !this.options.hostedDeath && !this.options.linearMission,
         ...(this.options.linearMission
-          ? { deathScreen: false, showWaves: false, respawnReport: true }
+          ? { showWaves: false, respawnReport: true }
           : {
-              ...(this.puzzle ? { showWaves: false } : {}),
-              ...(this.puzzle && this.options.retry
-                ? { onRetry: () => this.retryPuzzle() }
-                : {}),
               run: {
                 credits: this.run.credits,
                 implants: this.run.implants,
@@ -1280,10 +1267,12 @@ export class RoomScene implements Scene {
         targets: () => this.enemyIds(),
         stats: this.playerStats,
         attackSpeed: () => this.playerStats.get('attackSpeed'),
+        ambushRng: ctx.rng.fork('cisza'),
         tryExecute: () => this.execute.tryExecute(),
         perks: this.perks.blade,
         energy: this.energy.pool,
-        queryArc: (reach, width, shape) => this.queryArc(reach, width, shape),
+        queryArc: (reach, width, shape) =>
+          this.queries.queryArc(reach, width, shape),
         querySegment: (from, to, radius, dash, dir) =>
           queryBladeSegment(
             this.world,
@@ -1320,7 +1309,7 @@ export class RoomScene implements Scene {
     this.createEquipment();
     this.debris = new DebrisSystem({
       maxDebris: ctx.tuning.vfx.maxDebris,
-      walls: (pos, dir, dist) => this.castDebrisWall(pos, dir, dist),
+      walls: (pos, dir, dist) => this.queries.castDebrisWall(pos, dir, dist),
       tuning: ctx.tuning.vfx,
     });
     this.debrisView = new DebrisRenderer(this.debris);
@@ -1369,6 +1358,7 @@ export class RoomScene implements Scene {
     this.root.add(this.hitSparksView.root);
 
     this.fppView = new FppViewModel(ctx.bus, playerId, {
+      audio: ctx.audio,
       skinOf: (id) => this.run.loadout.skins?.[id],
       modulesOf: (id) => this.run.loadout.modules?.[id] ?? [],
       bladeDefinition: this.blade.definition,
@@ -1459,8 +1449,8 @@ export class RoomScene implements Scene {
           if (!this.waitingForBlast) this.completeRoom();
         }
       }),
-      ctx.bus.on('player_died', ({ id }) => {
-        if (id === playerId) this.onPlayerDied();
+      ctx.bus.on('player_died', ({ id, cause }) => {
+        if (id === playerId) this.onPlayerDied(cause);
       }),
       ctx.bus.on('melee_parried', ({ defender }) => {
         if (defender === playerId) this.meleeParries++;
@@ -1654,7 +1644,7 @@ export class RoomScene implements Scene {
       });
       this.root.add(this.bossFx.root);
       this.spawnBoss(this.layout.bossEnemy);
-    } else if (!this.conquest && !this.assault && !this.heist && !this.puzzle)
+    } else if (!this.conquest && !this.assault && !this.heist)
       this.director.start();
     if (this.manualEncounter) this.director.stop();
     if (this.health.dead) this.onPlayerDied();
@@ -1673,48 +1663,6 @@ export class RoomScene implements Scene {
   }
 
   // ----------------------------------------------------------------- budowa
-
-  private initPuzzle(definition: GrabPuzzleDefinition): void {
-    this.puzzleGrab = new GrabPhysics(this.world, this.entities, () => []);
-    this.puzzle = new GrabPuzzle(definition, {
-      world: this.world,
-      entities: this.entities,
-      grab: this.puzzleGrab,
-      hazards: this.layout.hazards ?? [],
-      tuning: this.ctx.tuning.puzzle,
-    });
-    this.player.enableDynamicPush(this.ctx.tuning.puzzle.pushMassKg);
-    this.puzzleView = new GrabPuzzleView(definition);
-    this.root.add(this.puzzleView.root);
-    const withGrab = this.resolved.powers.some(
-      (power) => power.kind === 'grab',
-    );
-    if (typeof document !== 'undefined')
-      this.puzzleHud = new PuzzleHud(
-        definition.kind,
-        withGrab,
-        this.puzzleSkippable(),
-      );
-  }
-
-  /** Pominięcie zagadki jest wyłączone w węzłach z celami misji (nie zablokuje pokoju). */
-  private puzzleSkippable(): boolean {
-    return !this.node.fixed?.objectives.length && !this.run.modeId;
-  }
-
-  /** Ponowna próba zagadki (śmierć, komenda reset). */
-  private retryPuzzle(): void {
-    if (!this.puzzle) return;
-    this.prepareEncounter({
-      invulnerable: this.god,
-      passive: false,
-      position: this.spawnPosition(),
-    });
-  }
-
-  reset(): void {
-    this.retryPuzzle();
-  }
 
   /** Listwy, gzymsy i słupki ścian (`wallTrim`): tylko obraz, scalane z blokami pokoju. */
   private addWallTrim(blocks: Group): void {
@@ -2414,11 +2362,9 @@ export class RoomScene implements Scene {
       world: this.powerWorld,
       kindOf: (id) => this.entities.kind(id),
       friends: () => this.squad?.standing() ?? [],
-      grab:
-        this.puzzleGrab ??
-        new GrabPhysics(this.world, this.entities, () =>
-          this.manager.grabTargets(),
-        ),
+      grab: new GrabPhysics(this.world, this.entities, () =>
+        this.manager.grabTargets(),
+      ),
     });
     this.weaponSlot = startWeaponIndex(this.loadout);
     sceneCores(this.ctx).bind(this.blade, this.powers);
@@ -2443,7 +2389,8 @@ export class RoomScene implements Scene {
         ownerPosition: () => this.player.getState().position,
         applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
         recoverAimKick: (deg) => this.player.recoverAimKick(deg),
-        castBeam: (origin, dir, rangeM) => this.castBeam(origin, dir, rangeM),
+        castBeam: (origin, dir, rangeM) =>
+          this.queries.castBeam(origin, dir, rangeM),
         gadget: {
           statuses: this.statuses,
           kindOf: (id) => this.entities.kind(id),
@@ -2534,103 +2481,8 @@ export class RoomScene implements Scene {
     });
   }
 
-  private castBeam(origin: Vec3, dir: Vec3, rangeM: number) {
-    const ray = new this.rapier.Ray(origin, dir);
-    const hit = this.world.castRayAndGetNormal(
-      ray,
-      rangeM,
-      true,
-      undefined,
-      interactionGroups(
-        CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | shotObstacles,
-      ),
-      undefined,
-      undefined,
-      (collider) => {
-        const box = this.hurtboxes.get(collider.handle);
-        return box
-          ? box.entity !== this.player.id
-          : !collider.isSensor() &&
-              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
-      },
-    );
-    const distance = hit?.timeOfImpact ?? rangeM;
-    const box = hit && struckHurtbox(this.world, this.hurtboxes, ray, hit);
-    return {
-      target: box?.entity ?? null,
-      ...(box?.headshot ? { headshot: true } : {}),
-      distance,
-      point: {
-        x: origin.x + dir.x * distance,
-        y: origin.y + dir.y * distance,
-        z: origin.z + dir.z * distance,
-      },
-    };
-  }
-
-  private aim(): { origin: Vec3; dir: Vec3 } {
-    const s = this.player.getState();
-    const t = this.ctx.tuning.player;
-    const cosP = Math.cos(s.pitch);
-    return {
-      origin: {
-        x: s.position.x,
-        y: s.position.y + s.height / 2 - (t.capsuleHeight - t.eyeHeight),
-        z: s.position.z,
-      },
-      dir: {
-        x: -Math.sin(s.yaw) * cosP,
-        y: Math.sin(s.pitch),
-        z: -Math.cos(s.yaw) * cosP,
-      },
-    };
-  }
-
-  private queryArc(reach: number, width: number, shape: HitShape = 'arc') {
-    const { origin, dir } = this.aim();
-    if (shape === 'spin')
-      return queryBladeSpin(this.world, this.hurtboxes, origin, reach);
-    const s = this.player.getState();
-    this.tmpEuler.set(s.pitch, s.yaw, 0, 'YXZ');
-    this.tmpQuat.setFromEuler(this.tmpEuler);
-    return queryBladeArc(
-      this.world,
-      this.hurtboxes,
-      {
-        x: origin.x + dir.x * reach * 0.5,
-        y: origin.y + dir.y * reach * 0.5,
-        z: origin.z + dir.z * reach * 0.5,
-      },
-      {
-        x: this.tmpQuat.x,
-        y: this.tmpQuat.y,
-        z: this.tmpQuat.z,
-        w: this.tmpQuat.w,
-      },
-      reach,
-      width,
-    );
-  }
-
-  private castDebrisWall(
-    origin: Vec3,
-    dir: Vec3,
-    max: number,
-  ): { distance: number; normal: Vec3 } | null {
-    const hit = this.world.castRayAndGetNormal(
-      new this.rapier.Ray(origin, dir),
-      max,
-      false,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-    );
-    return hit
-      ? {
-          distance: hit.timeOfImpact,
-          normal: { x: hit.normal.x, y: hit.normal.y, z: hit.normal.z },
-        }
-      : null;
+  private aim() {
+    return this.queries.aim();
   }
 
   private castWall(
@@ -2638,20 +2490,8 @@ export class RoomScene implements Scene {
     dir: Vec3,
     max: number,
     ignoreCollider?: number,
-  ): number | null {
-    const hit = this.world.castRay(
-      new this.rapier.Ray(origin, dir),
-      max,
-      true,
-      undefined,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-      undefined,
-      undefined,
-      ignoreCollider === undefined
-        ? undefined
-        : (collider) => collider.handle !== ignoreCollider,
-    );
-    return hit ? hit.timeOfImpact : null;
+  ) {
+    return this.queries.castWall(origin, dir, max, ignoreCollider);
   }
 
   // ----------------------------------------------------------------- pętla
@@ -2665,27 +2505,15 @@ export class RoomScene implements Scene {
     );
     this.previous = this.player.getState();
     if (this.state === 'dead') {
+      this.stepDeath(dt);
       this.civilians?.step(dt, null);
       const arena = this.assault ?? this.heist;
-      if (arena) {
-        if (arena.stepRespawn(dt)) this.respawnAssault();
-        return;
-      }
-      this.manager.step(dt);
+      if (arena?.stepRespawn(dt)) this.respawnAssault();
+      else if (!arena && !this.death) this.manager.step(dt);
       return;
     }
-    if (this.puzzle || (this.props?.bodyCount ?? 0) > 0)
-      this.player.enableDynamicPush(this.ctx.tuning.puzzle.pushMassKg);
-    if (
-      input.pressed.has('map') &&
-      this.puzzleSkippable() &&
-      this.puzzle?.finish('skipped')
-    ) {
-      this.cleared = true;
-      this.openExit();
-      this.ctx.bus.emit('puzzle_skipped', { nodeId: this.node.id });
-      return;
-    }
+    if ((this.props?.bodyCount ?? 0) > 0)
+      this.player.enableDynamicPush(this.ctx.tuning.player.pushMassKg);
     if (dt > 0 && !this.cleared) this.elapsedS += dt;
     // F2-06: gracz, ostrze, moce, broń i energia w czasie gracza (Skupienie), reszta w czasie świata.
     const pdt = this.ctx.feel?.playerDt(dt) ?? dt;
@@ -2761,6 +2589,15 @@ export class RoomScene implements Scene {
       (this.blade.executing && this.heldItem.view().swapping)
     )
       this.blade.interruptExecution();
+    if (this.blade.definition.concealment)
+      this.blade.stepConcealment(
+        dt,
+        !this.health.dead &&
+          this.heldItem.held === 'blade' &&
+          !this.heldItem.view().swapping,
+        (range, angle) =>
+          this.queries.seenBy(this.manager, range, angle, this.blade.concealed),
+      );
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));
@@ -2783,9 +2620,10 @@ export class RoomScene implements Scene {
       !usingTerminal &&
       !this.focusedButton &&
       this.squad.reviveCandidate() !== null;
+    this.interactionBusy = usingTerminal || reviving || !!this.focusedButton;
     this.powers.step(
       pdt,
-      usingTerminal || reviving || this.focusedButton
+      this.interactionBusy || this.continueReserved
         ? withoutAction(input, 'power2')
         : input,
       dt,
@@ -2793,6 +2631,12 @@ export class RoomScene implements Scene {
     if (this.squad.size > 0)
       this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
     if (!(dt > 0)) {
+      if (triggerHeld && input.pressed.has('attack'))
+        this.weapon.step(0, {
+          ...this.aim(),
+          triggerHeld,
+          triggerPressed: true,
+        });
       this.manager.step(dt);
       return;
     }
@@ -2921,6 +2765,9 @@ export class RoomScene implements Scene {
         weapon.step(pdt, {
           ...this.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          triggerPressed:
+            triggerHeld && !this.health.dead && input.pressed.has('attack'),
+          cancelDraw: this.health.dead || this.heldItem.view().swapping,
           ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&
@@ -2999,7 +2846,6 @@ export class RoomScene implements Scene {
         dashS: p.dashS,
       });
     }
-    if (this.puzzle?.step(dt)) this.completeRoom();
     this.projectiles.step(dt);
     this.singularities.step(dt);
     this.executeTarget = this.execute.targetId();
@@ -3135,6 +2981,7 @@ export class RoomScene implements Scene {
         ? this.weapon.coolingPhase
         : undefined,
     );
+    this.hud?.setConcealed(this.blade.concealed);
     this.hud?.setExecuteHint(
       this.state === 'playing' &&
         this.heldItem.held === 'blade' &&
@@ -3159,11 +3006,6 @@ export class RoomScene implements Scene {
     this.hazardView.update(this.hazards.state(), alpha);
     this.propView?.render(alpha);
     this.scatterView?.render(alpha);
-    if (this.puzzle) {
-      const state = this.puzzle.view();
-      this.puzzleView?.render(state, alpha);
-      this.puzzleHud?.update(state.outcome);
-    }
     this.missionView?.update();
     this.conquestView?.update();
     this.assaultView?.update();
@@ -3268,23 +3110,22 @@ export class RoomScene implements Scene {
       frameDt,
       !cameraOverride && this.state === 'playing',
     );
+    const aim = this.heldItem.renderAim(alpha);
     const pose = this.fpsCamera.update(
       frameDt,
       this.previous,
       playerState,
       alpha,
-      this.heldItem.aim,
+      aim,
       adsFovScale(
         this.weapon.definition,
         this.ctx.tuning.camera.fov,
         this.ctx.tuning.player.aim.fovScale,
       ),
     );
-    this.scopeVignette.update(
-      this.heldItem.aim,
-      this.weapon.definition.aimMagnification,
-    );
-    this.hud?.setAim(this.heldItem.aim);
+    this.death?.render(pose, alpha, this.world);
+    this.scopeVignette.update(aim, this.weapon.definition.aimMagnification);
+    this.hud?.setAim(aim);
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
     let barrier = this.powers.barrier;
     for (const power of powers) {
@@ -3321,7 +3162,7 @@ export class RoomScene implements Scene {
       held: this.heldView(),
       horizontalSpeed: Math.hypot(velocity.x, velocity.z),
       visible: !cameraOverride && this.state === 'playing',
-      aim: this.heldItem.aim,
+      aim,
       holding: !!grab?.active,
     });
     this.beamView.advance(frameDt);
@@ -3431,7 +3272,24 @@ export class RoomScene implements Scene {
       });
   }
 
-  private onPlayerDied(): void {
+  reserveContinue(): void {
+    this.continueReserved = true;
+  }
+
+  stepDeath(dt: number): void {
+    this.death?.step(dt);
+  }
+
+  get falling(): boolean {
+    return !!this.death && !this.death.ready;
+  }
+
+  private resetDeath(): void {
+    this.death?.dispose();
+    this.death = undefined;
+  }
+
+  private onPlayerDied(cause?: string): void {
     if (this.state === 'dead') return;
     this.assault?.died();
     this.heist?.died(this.player.getState().position);
@@ -3444,18 +3302,15 @@ export class RoomScene implements Scene {
     this.weapon.cool(0);
     this.director.stop();
     if (this.assault || this.heist) this.hud?.setLoadout(this.hudLoadout());
-    if (
-      !this.assault &&
-      !this.heist &&
-      !this.options.linearMission &&
-      typeof document !== 'undefined'
-    )
-      document.exitPointerLock?.();
+    if (this.options.hostedDeath)
+      this.death = new DeathSequence(this.ctx, cause);
+    else if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
 
   private respawnAssault(): void {
     const arena = this.assault ?? this.heist;
     if (!arena || arena.outcome) return;
+    this.resetDeath();
     this.statuses.reset();
     this.singularities?.dispose();
     this.projectiles.dispose();
@@ -3844,6 +3699,7 @@ export class RoomScene implements Scene {
     position?: Vec3;
     held?: 'blade' | 'gun';
   }): void {
+    this.resetDeath();
     this.director.stop();
     this.perks.reset();
     this.powers.reset();
@@ -3855,8 +3711,6 @@ export class RoomScene implements Scene {
     this.blade.reset();
     for (const weapon of this.weapons) weapon.reset();
     this.cleared = false;
-    this.puzzle?.reset();
-    this.puzzleHud?.update(null);
     for (const door of this.doors.values()) {
       door.collider.setEnabled(true);
       door.view.setOpen(false, true);
@@ -3941,7 +3795,6 @@ export class RoomScene implements Scene {
     this.statuses.reset();
     this.singularities?.dispose();
     this.projectiles.dispose();
-    this.puzzle?.finish('solved');
     this.completeRoom();
   }
 
@@ -3951,7 +3804,6 @@ export class RoomScene implements Scene {
     if (this.assault && this.assault.outcome !== 'victory') return;
     if (this.heist && this.heist.outcome !== 'victory') return;
     if (this.node.fixed?.objectives.length && !this.mission?.complete) return;
-    if (this.puzzle && this.puzzle.view().outcome !== 'solved') return;
     if (this.cleared || this.state === 'dead' || this.disposed) return;
     this.cleared = true;
     this.openExit();
@@ -4069,10 +3921,6 @@ export class RoomScene implements Scene {
         this.faunaReviewTimeS = time;
         return `Czas fauny: ${time} s`;
       });
-    if (this.puzzle)
-      register('puzzle status', puzzleText.debugStatus, () =>
-        JSON.stringify(this.query('puzzle')),
-      );
     if (this.mechanisms)
       register(
         'mechanism',
@@ -4621,8 +4469,6 @@ export class RoomScene implements Scene {
           bodies: this.props?.bodyCount ?? 0,
           awake: this.props?.awakeCount ?? 0,
         };
-      case 'puzzle':
-        return this.puzzle?.view();
       case 'wave':
         return this.director.wave;
       case 'phase':
@@ -4716,6 +4562,8 @@ export class RoomScene implements Scene {
         return this.loadout.id;
       case 'resolvedLoadout':
         return structuredClone(this.resolved);
+      case 'concealed':
+        return this.blade.concealed;
       case 'blade':
         return this.blade.definition.id;
       case 'heldItem':
@@ -4782,6 +4630,7 @@ export class RoomScene implements Scene {
   }
 
   dispose(): void {
+    this.resetDeath();
     this.broadcastView?.dispose();
     this.aquariumView?.dispose();
     this.faunaView?.dispose();
@@ -4831,10 +4680,7 @@ export class RoomScene implements Scene {
     this.synergies?.dispose();
     this.perks?.dispose();
     this.powers?.reset();
-    this.puzzle?.dispose();
-    this.puzzleView?.dispose();
     this.grabBeam?.dispose();
-    this.puzzleHud?.dispose();
     this.beamView?.dispose();
     this.stunView?.dispose();
     this.empView?.dispose();

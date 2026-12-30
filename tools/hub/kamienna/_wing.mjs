@@ -14,6 +14,7 @@ import {
   fx,
   glow,
   hangLamp,
+  hangLantern,
   light,
   neonText,
   panel,
@@ -225,7 +226,7 @@ function piece(when, fill) {
 
 /** Stanowisko hakera: biurko, trzy żywe monitory i stołek. */
 function hackerDesk(L, b, u, d, a, seed) {
-  b.furn(L, 'kz_hacker_desk', u, d, a);
+  b.furn(L, 'kz_hacker_desk', u, d, a, { fit: true });
   const c = Math.cos(a),
     s = Math.sin(a);
   // Punkt w osiach biurka (x w prawo, z do siedzącego) → osie sali.
@@ -242,7 +243,7 @@ function hackerDesk(L, b, u, d, a, seed) {
     b.screen(L, mode, su, y, sd, w, h, a, tint, { seed: seed * 3 + i + 1 });
   }
   const [cu, cd] = on(0, 0.88);
-  b.furn(L, 'kz_bar_stool', cu, cd, a, { h: 0.48 });
+  b.furn(L, 'kz_bar_stool', cu, cd, a + PI, { h: 0.48 });
   b.decor(L, 'kz_snacks', ...on(0.75, 0.75), 0.4, { y: 0.01 });
   b.sound(L, 'keys', u, 1, d);
   return [cu, cd];
@@ -306,15 +307,15 @@ function hackers(b) {
         }),
       });
       b.furn(L, 'kz_server_core', 2.28, 0.92, 0, { scale: 0.54 });
-      b.screen(L, 'network', 3.0, 3.1, 3.7, 3.4, 1.7, -Q, C.blue, {
+      b.screen(L, 'network', 3.0, 2.58, 3.7, 2.8, 1.4, -Q, C.blue, {
         frame: true,
         seed: 21,
       });
-      b.screen(L, 'breach', -3.0, 3.1, 3.7, 2.6, 1.4, Q, C.amber, {
+      b.screen(L, 'breach', -3.0, 2.58, 3.7, 2.6, 1.4, Q, C.amber, {
         frame: true,
         seed: 22,
       });
-      b.decor(L, 'kz_net_nest', 0, 3.6, 0, { y: 3.9 });
+      b.decor(L, 'kz_net_nest', 0, 1.7, 0, { y: 4.2 });
       b.light(L, 1.9, 2.4, 3.2, C.violet, 8, 5);
     }),
   ];
@@ -324,18 +325,7 @@ function radio(b) {
   const when = (min) => ({ facility: 'radio', min });
   return [
     piece(when(1), (L) => {
-      b.furn(L, 'kz_radio_booth', 0, 1.5, 0, { h: 0.06 });
-      const p = [-1.75, 1.75, 0.16, 0.9].map(round);
-      const [q0, q1] = [b.at(p[0], p[2]), b.at(p[1], p[3])];
-      collider(
-        L,
-        Math.min(q0.x, q1.x),
-        Math.max(q0.x, q1.x),
-        0.12,
-        2.6,
-        Math.min(q0.z, q1.z),
-        Math.max(q0.z, q1.z),
-      );
+      b.furn(L, 'kz_radio_booth', 0, 1.5, 0, { fit: true });
       b.furn(L, 'kz_bar_stool', 0, 3.15, 0, { h: 0.48 });
       b.npc(L, 'tuba', 0, 3.15, 180, {
         animation: 'Sitting_Talking_Loop',
@@ -363,6 +353,8 @@ function radio(b) {
     }),
     piece(when(2), (L) => {
       b.furn(L, 'kz_radio_rack', 2.65, 3.7, -Q);
+      // Drugi stelaż zamyka kąt za kabiną: bez niego gracz mógł tam wpaść i nie wyjść.
+      b.furn(L, 'kz_radio_rack', 2.65, 1.6, -Q);
       b.npc(L, 'korba', 1.4, 3.7, 90, {
         animation: 'Interact',
         accent: 'amber',
@@ -376,17 +368,14 @@ function radio(b) {
           colors: { outer: '#39424c', shirt: '#7a6236', pants: '#262a30' },
         },
       });
-      b.screen(L, 'wave', 3.0, 3.25, 3.7, 2.6, 1, -Q, C.amber, {
+      b.screen(L, 'wave', 3.0, 2.79, 3.7, 2.6, 1, -Q, C.amber, {
         frame: true,
         seed: 30,
       });
       b.light(L, 1.9, 2.4, 4.2, C.white, 6, 5);
     }),
     piece(when(3), (L) => {
-      b.furn(L, 'kz_dish', 2.3, 5.1, 0.6, { solid: false });
-      const p = b.at(2.3, 5.1);
-      collider(L, p.x - 0.55, p.x + 0.55, 0, 2.6, p.z - 0.5, p.z + 0.5);
-      b.furn(L, 'kz_booth_sofa', -2.6, 3.3, Q, { h: 0.45 });
+      b.furn(L, 'kz_booth_sofa', -2.6, 3.3, Q, { fit: true });
       b.npc(L, 'balbina', -2.48, 3.75, 90, {
         animation: 'Sitting_Idle_Loop',
         seat: SEAT,
@@ -403,7 +392,7 @@ function radio(b) {
       });
       b.neon(L, 'GŁOS KAMIENNEJ', 0, 3.85, 0.06, 4.2, 0.6, 0, C.violet);
       b.poster(L, 'met_iskra_nie_gasniemy', -3.13, 2.2, 3.3, 1.2, 1.6, Q);
-      b.decor(L, 'kz_floor_lamp', -2.75, 1.5, 0);
+      b.furn(L, 'kz_floor_lamp', -2.75, 1.5, 0, { inset: 0.1 });
       b.light(L, -2, 2, 3.4, C.violet, 8, 5);
     }),
   ];
@@ -450,14 +439,15 @@ function miners(b) {
       b.light(L, -1.7, 2.3, 4.4, C.blue, 7, 5);
     }),
     piece(when(3), (L) => {
-      b.furn(L, 'kz_server_core', 0.55, 3.15, 0, { scale: 0.82 });
-      b.sound(L, 'generator', 0.55, 1.6, 3.15, 0.2);
-      b.furn(L, 'kz_capacitor_bank', 2.8, 3.1, -Q);
+      // Z boku: na środku zasłaniał ekran wydobycia.
+      b.furn(L, 'kz_server_core', 1.4, 3.3, 0, { scale: 0.7, fit: true });
+      b.sound(L, 'generator', 1.4, 1.6, 3.3, 0.2);
+      b.furn(L, 'kz_capacitor_bank', 2.8, 3.3, -Q);
       b.furn(L, 'kz_capacitor_bank', 2.8, 1.75, -Q);
       b.decor(L, 'kz_cable_span', 0.5, 3.1, 0, { y: 3.7, scale: 0.72 });
       b.fx(L, 'sparks', 2.6, 1.1, 3.1, 0.4);
-      b.glow(L, 'radial', 0.55, 1.6, 4.5, 3.4, 3.4, 0, C.green, 0.3);
-      b.light(L, 0.6, 3.4, 4.6, C.green, 10, 6);
+      b.glow(L, 'radial', 1.4, 1.5, 4.5, 3, 3, 0, C.green, 0.3);
+      b.light(L, 1.2, 3.2, 4.6, C.green, 10, 6);
     }),
   ];
 }
@@ -516,7 +506,10 @@ function drones(b) {
           colors: { outer: '#36507a', shirt: '#c7c2b4', pants: '#262a30' },
         },
       });
-      b.decor(L, 'kz_tool_wall', -2.88, 3.2, Q, { y: 0.9 });
+      b.furn(L, 'kz_tool_wall', -2.88, 3.2, Q, { y: 0.9 });
+      // Kąt między regałem a warsztatem byłby pułapką: dało się tam wskoczyć, ale nie wyjść.
+      b.furn(L, 'kz_barrels', 2.75, 0.75, 0);
+      b.furn(L, 'kz_loot_crates', 2.75, 1.5, 0, { scale: 0.9 });
       b.fx(L, 'sparks', 2.6, 1.1, 2.9, 0.5);
       b.light(L, 1.9, 2.4, 4, C.blue, 8, 5);
     }),
@@ -524,8 +517,9 @@ function drones(b) {
       b.decor(L, 'pr_drone', -1.7, 3.2, 0.5, { y: 1.12, scale: 0.55 });
       b.furn(L, 'res_drone_charging_dock', -2.68, 5.2, Q, { scale: 0.7 });
       flyer(L, -0.4, 5.9, 2.4, 3.8, 0.42, 2.1);
-      flyer(L, 0.4, 8, 3.2, 4.5, 0.34, 4.2);
-      b.screen(L, 'cargo', 3.0, 3.2, 2.9, 2.2, 1.2, -Q, C.white, {
+      // Nad korytarzem, pod girlandami i lampami, między belkami obu rzędów sal.
+      flyer(L, 0.4, 9, 1.8, 3.35, 0.34, 4.2);
+      b.screen(L, 'cargo', 3.0, 2.6, 2.7, 2.2, 1.2, -Q, C.white, {
         frame: true,
         seed: 51,
       });
@@ -556,7 +550,7 @@ function smugglers(b) {
         },
       });
       b.sign(L, 'PRZEMYTNICY', 3, C.amber);
-      b.screen(L, 'cargo', 3.0, 3.2, 3.5, 2.2, 1.2, -Q, C.amber, {
+      b.screen(L, 'cargo', 3.0, 2.7, 3.5, 2.2, 1.14, -Q, C.amber, {
         frame: true,
         seed: 60,
       });
@@ -564,9 +558,9 @@ function smugglers(b) {
       b.lamp(L, 0, 4.1, 3.6, 'amber');
     }),
     piece(when(2), (L) => {
-      b.furn(L, 'kz_cargo_bike', -0.35, 5.35, 0);
+      b.furn(L, 'kz_cargo_bike', -0.95, 5.75, 0, { h: 1.1, inset: 0.05 });
       b.sound(L, 'wind', -2.8, 2, 5.6, 0.14);
-      b.furn(L, 'kz_barrels', 2.5, 5.4, 0);
+      b.furn(L, 'kz_barrels', 2.55, 5.3, 0);
       b.npc(L, 'trop', 1.75, 3.1, 90, {
         animation: 'PickUp_Table',
         accent: 'white',
@@ -586,7 +580,10 @@ function smugglers(b) {
       b.furn(L, 'kz_container_ochre', 0, 1.3, 0);
       b.furn(L, 'kz_container_navy', 0, 1.3, 0, { y: 2.59 });
       b.furn(L, 'kz_loot_crates', -2.35, 4.8, 0.3, { y: 0.4, scale: 0.8 });
-      b.decor(L, 'kz_lantern_amber', 1.4, 2.7, 0, { y: 2.65 });
+      {
+        const p = b.at(1.4, 2.7);
+        hangLantern(L, 'amber', p.x, 2.65, p.z, HEIGHT);
+      }
       b.glow(L, 'soft', 0, 2.7, 2.56, 5.4, 4.4, 0, C.amber, 0.22);
       b.light(L, -1.8, 2.6, 4, C.amber, 9, 6);
     }),
@@ -655,7 +652,7 @@ function intel(b) {
           colors: { outer: '#3f3f4a', shirt: '#6b4a7a', pants: '#24262e' },
         }),
       });
-      b.screen(L, 'secret', 3.0, 3.1, 3.7, 3, 1.6, -Q, C.violet, {
+      b.screen(L, 'secret', 3.0, 2.58, 3.7, 2.7, 1.4, -Q, C.violet, {
         frame: true,
         seed: 71,
       });
@@ -724,9 +721,9 @@ function shell(L) {
   wallX(L, r.x0 - 0.4, r.x1, r.z1, r.z1 + 0.4, 0, HEIGHT, DARK);
   wallZ(L, r.z0, r.z1, r.x0 - 0.4, r.x0, 0, HEIGHT, DARK);
   slab(L, r, HEIGHT, HEIGHT + 0.3, DARK, up);
-  // Mur Kuźni z otworem po podniesionej bramie.
+  // Mur Kuźni z otworem po podniesionej bramie; nadproże ostrzegawcze zamyka otwór od dołu.
   wallZ(L, FORGE.z0, FORGE.z1, FORGE.x0 - 0.4, FORGE.x0, 0, 8, DARK, [
-    { a: -GATE.half, b: GATE.half, top: GATE.top },
+    { a: -GATE.half, b: GATE.half, top: GATE.top + 0.25 },
   ]);
   for (const s of [-1, 1])
     box(
@@ -766,7 +763,7 @@ function shell(L) {
     box(L, r.x0, r.x1, 4.2, 4.36, s * AISLE - 0.12, s * AISLE + 0.12, 'rust');
     for (const x of [-68.6, -62, -55.4]) {
       decor(L, 'kz_cable_tray', x, 5.3, s * 5.2, 0);
-      decor(L, 'kz_pipe_run', x, 5.4, s * 7.6, 0);
+      decor(L, 'kz_pipe_run', x, HEIGHT - 0.69, s * 7.6, 0);
     }
   }
   for (const x of [-65.2, -58.6, -52.6])
@@ -785,10 +782,11 @@ function shell(L) {
   box(L, r.x0, r.x0 + 0.13, 5.13, 6.32, -3.28, 3.28, 'metal');
   for (const s of [-1, 1]) {
     decor(L, 'kz_floor_cables', -61.5, 0.01, s * 2.45, 0, { scale: 0.95 });
-    furn(L, 'kz_bench', -56.9, 0, s * 2.35, s < 0 ? 0 : PI, { solid: false });
+    furn(L, 'kz_bench', -56.9, 0, s * 2.35, s < 0 ? 0 : PI, { fit: true });
   }
-  for (const x of [-66.8, -60.2, -53.6])
-    hangLamp(L, x, 4.4, 0, 'amber', HEIGHT, 1.6);
+  // Wysoko pod stropem: niżej zasłaniałyby tablicę łupu na końcu korytarza.
+  for (const x of [-63.5, -60.2, -53.6])
+    hangLamp(L, x, 5, 0, 'amber', HEIGHT, 1.6);
   for (const x of [-64.4, -55.8])
     light(L, x, 3.9, 0, C.amber, 14, 9, { visibleFrom: SEEN });
   neonText(L, 'SKRZYDŁO ZACHODNIE', -50.52, 5.35, 0, 4.4, 0.5, -Q, C.amber);
@@ -838,6 +836,20 @@ export function buildWing(base) {
       pick(base.decor, (d) => d.model === 'kz_gate_shutter', 'roleta bramy'),
     ],
   };
+  // Brama odjeżdża na koniec skrzydła, a z nią to, co przy niej: nasłuch i ślady „Pukania”.
+  const gone =
+    WING.x0 +
+    0.28 -
+    pick(base.decor, (d) => d.model === 'kz_gate_shutter', 'roleta bramy').x;
+  const beside = { x: round(gone), y: 0, z: 0 };
+  // Dzwonek między roletą a słupem.
+  const bell = { ...beside, z: 0.27 };
+  const shift = {
+    look_gate: beside,
+    termos: beside,
+    dzwonek: bell,
+    pukanie: bell,
+  };
   const slots = [
     ['hackers', hackers, 0, false],
     ['radio', radio, 0, true],
@@ -850,6 +862,7 @@ export function buildWing(base) {
     layoutId: base.id,
     open: {
       remove,
+      shift,
       playerSpawn: { x: -68.2, y: 0, z: 0 },
       playerSpawnYawDeg: -90,
     },
@@ -884,13 +897,14 @@ export function buildWing(base) {
       piece({ level: 3 }, (L) => {
         for (const x of PARTITIONS)
           for (const z of [-3.6, 3.6]) {
-            decor(L, 'kz_lantern_amber', x, 3.4, z);
+            hangLantern(L, 'amber', x, 3.4, z, HEIGHT);
             light(L, x, 4.1, z, C.amber, 5, 5, { visibleFrom: SEEN });
           }
       }),
       piece({ level: 4 }, (L) => {
-        for (const x of [-66.6, -60.2, -53.8])
-          decor(L, 'kz_garland', x, 4.35, 0, 0, { scale: 0.9 });
+        // W poprzek korytarza, od belki do belki, pod samym stropem.
+        for (const x of [-65, -58.4, -55.4])
+          decor(L, 'kz_garland', x, 5.05, 0, Q, { scale: 0.84 });
       }),
       piece({ level: 5 }, (L) => {
         for (const s of [-1, 1])
@@ -922,10 +936,11 @@ export function buildWing(base) {
             'poster',
             'kz_banner_iskra',
             WING.x0 + 0.02,
-            5,
+            // Między ekranem sali a korytkiem kabli.
+            4.3,
             s * 5.4,
-            1.65,
-            2.2,
+            1.05,
+            1.4,
             Q,
           );
       }),
@@ -936,8 +951,9 @@ export function buildWing(base) {
       piece({ level: 9 }, (L) => {
         for (const x of PARTITIONS)
           for (const s of [-1, 1]) {
-            decor(L, 'kz_lantern_violet', x, 3.4, s * 5.2);
-            decor(L, 'kz_lantern_green', x, 3.4, s * 6.8);
+            // Pod korytkiem kabli i pod rurą: tam mają się czego trzymać.
+            hangLantern(L, 'violet', x, 3.4, s * 5.2, HEIGHT);
+            hangLantern(L, 'green', x, 3.4, s * 6.8, HEIGHT);
           }
         for (const x of [-68.2, -52])
           light(L, x, 3.2, 0, C.violet, 9, 7, { visibleFrom: SEEN });
@@ -955,7 +971,7 @@ export function buildWing(base) {
           C.violet,
         );
         for (const s of [-1, 1])
-          glow(L, 'soft', -49.95, 6.6, s * 3.4, 3, 3, Q, C.violet, 0.35);
+          glow(L, 'radial', -49.985, 5.5, s * 3.7, 3.6, 3.9, Q, C.violet, 0.24);
       }),
       // Poziomy widać też w części wspólnej: magazyn, sypialnia i straż.
       ...[STORE_STAGES, DORM_STAGES, GUARD_STAGES].flatMap((stages) =>

@@ -37,6 +37,10 @@ const text = z
     kicker: z.string(),
     title: z.string(),
     hint: z.string(),
+    stages: z.array(z.string()).length(4),
+    round: z.string(),
+    roundFirst: z.string(),
+    roundLast: z.string(),
     rarity: z.object({
       weapon: z.string(),
       module: z.string(),
@@ -192,7 +196,15 @@ export function rewardCardView(card: RewardCard): RewardCardView {
 }
 
 export interface RewardChoiceOptions {
+  exchange?: () => NonNullable<
+    import('./klaser/klaser').KlaserOptions['exchange']
+  >;
   cards: readonly RewardCard[];
+  /** Stopień jakości 1–4 (nagłówek i liczba kresek). */
+  stage?: number;
+  /** Który to wybór z ilu; przy jednym nic nie pokazuje. */
+  round?: number;
+  rounds?: number;
   /** Odbiera kartę (zapis meta); odrzucenie pokazuje błąd i pozwala wybrać ponownie. */
   claim(card: RewardCard): Promise<void>;
   parent?: HTMLElement;
@@ -219,7 +231,30 @@ export function showRunRewardChoice(
   const title = el('h2', 'ui-title reward-choice__title', text.title);
   title.id = 'reward-choice-title';
   root.setAttribute('aria-labelledby', title.id);
-  head.append(el('p', 'ui-kicker', text.kicker), title);
+  const stage = options.stage;
+  const kicker = el('p', 'ui-kicker', text.kicker);
+  if (stage) {
+    root.dataset.stage = String(stage);
+    const pips = el('span', 'reward-choice__pips');
+    pips.setAttribute('aria-hidden', 'true');
+    for (let i = 1; i <= text.stages.length; i += 1)
+      pips.append(
+        el('i', i <= stage ? 'reward-choice__pip--on' : 'reward-choice__pip'),
+      );
+    kicker.append(` · ${text.stages[stage - 1]} `, pips);
+  }
+  head.append(kicker, title);
+  const round = options.round ?? 1;
+  const rounds = options.rounds ?? 1;
+  if (rounds > 1) {
+    const badge = el(
+      'p',
+      'reward-choice__round',
+      `${format(text.round, { n: round, total: rounds })} · ${round < rounds ? text.roundFirst : text.roundLast}`,
+    );
+    badge.dataset.testid = 'reward-round';
+    head.append(badge);
+  }
   const hint = el('p', 'reward-choice__hint', text.hint);
   const grid = el('div', 'reward-choice__grid');
   const status = el('p', 'reward-choice__status');
@@ -270,11 +305,17 @@ export function showRunRewardChoice(
     status.textContent = format(text.claimed, { name: view.name });
     handle.dispose();
     // Fragment legendy otwiera Klaser: stan z potwierdzonego zapisu, nowy fragment wlatuje na miejsce.
-    if (card.kind === 'legendFragment')
+    if (card.kind === 'legendFragment') {
+      const exchange = options.exchange?.();
       openKlaser({
-        state: () => loadKlaserStateFromSave(),
+        state: () =>
+          exchange
+            ? { fragments: exchange.manager.state.legendFragments ?? {} }
+            : loadKlaserStateFromSave(),
+        exchange,
         focus: { legendId: card.legendId, newIndex: card.index },
       });
+    }
   };
 
   options.cards.forEach((card, index) => {
@@ -340,6 +381,8 @@ export function showRunRewardChoice(
 
   const onKey = (event: KeyboardEvent): void => {
     if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    // Klaser otwarty po pierwszej karcie leży nad drugim wyborem i sam obsługuje klawisze.
+    if (document.querySelector('dialog[open].klaser')) return;
     const index = ['Digit1', 'Digit2', 'Digit3'].indexOf(event.code);
     if (index >= 0 && buttons[index]) {
       event.preventDefault();

@@ -478,7 +478,10 @@ export async function runFight(
     metaStore: store,
     navigate: () => {},
     createRoom: (layout, run, waves) =>
-      (entered = new RoomScene(layout, run, waves, { loadModels: false })),
+      (entered = new RoomScene(layout, run, waves, {
+        loadModels: false,
+        hostedDeath: true,
+      })),
   });
   const fighter = new Fighter(
     fighterSkills[config.skill],
@@ -545,13 +548,11 @@ export async function runFight(
                 : 4
               : type === 'event'
                 ? 1.5
-                : type === 'puzzle'
-                  ? 5
-                  : type === 'elite'
-                    ? config.skill === 'good' && config.level >= 10 && !hurt
-                      ? 1
-                      : 4
-                    : 2;
+                : type === 'elite'
+                  ? config.skill === 'good' && config.level >= 10 && !hurt
+                    ? 1
+                    : 4
+                  : 2;
         const next = [...nodes].sort(
           (a, b) => value(a.type) - value(b.type) || (a.id < b.id ? -1 : 1),
         )[0];
@@ -574,10 +575,22 @@ export async function runFight(
         continue;
       }
       if (screen === 'reward') {
-        screens.actions.chooseReward!(
-          pickImplant(config.path, screens.view.offers ?? []),
-          screens.view.moduleOffers?.[0],
-        );
+        const offers = screens.view.offers ?? [];
+        const wanted = fighterKits.paths[config.path].tags;
+        if (
+          screens.view.canReroll &&
+          screens.actions.reroll &&
+          offers[0] &&
+          !offers.some(({ id }) =>
+            implantDefinitions
+              .get(id)
+              ?.tags.some((tag) => wanted.includes(tag)),
+          )
+        ) {
+          screens.actions.reroll(offers[0].id);
+          continue;
+        }
+        screens.actions.chooseReward!(pickImplant(config.path, offers));
         if (scene.query('screen') === 'reward') screens.actions.next();
         continue;
       }
@@ -609,27 +622,20 @@ export async function runFight(
       result.layer = Math.max(result.layer, node.layer);
       const room = entered!;
       const fight = FIGHT.has(node.type);
-      if (node.type === 'puzzle') {
-        scene.step(SIM_DT, {
-          ...input,
-          held: new Set(['map']),
-          pressed: new Set(['map']),
-        });
-        for (let i = 0; i < 600 && scene.query('screen') === 'room'; i++) {
-          scene.step(SIM_DT, { ...input, held: new Set(), pressed: new Set() });
-          await Promise.resolve();
-        }
-        if (scene.query('screen') === 'room')
-          throw new Error(`Zagadka ${room['layout'].id} nie daje się pominąć.`);
-        continue;
-      }
       fighter.enterRoom();
       const meter = fight ? new RoomMeter(room, bus, node, fighter) : null;
       let outcome: RoomResult['outcome'] = 'timeout';
       let seconds = 0;
       while (seconds < ROOM_LIMIT_S) {
         const view = readRoom(room);
-        if (!config.idle) input = fighter.next(view, SIM_DT);
+        if (scene.query('continueReady')) {
+          input = {
+            held: new Set(['power2']),
+            pressed: new Set(['power2']),
+            released: new Set(),
+            lookDelta: { x: 0, y: 0 },
+          };
+        } else if (!config.idle) input = fighter.next(view, SIM_DT);
         onStep?.(room, fighter, view, seconds);
         feel.update(SIM_DT);
         loop.advance(SIM_DT * 1000 + 1e-7);
@@ -683,7 +689,7 @@ function pickImplant(
   offers: readonly { id: string }[],
 ): string | undefined {
   const wanted = fighterKits.paths[path].tags;
-  const rank = ['common', 'rare', 'epic', 'legendary'];
+  const rank = ['common', 'rare', 'epic'];
   const score = (id: string): number => {
     const def = implantDefinitions.get(id);
     if (!def) return -1;

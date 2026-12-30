@@ -110,3 +110,20 @@ it('karta ekwipunku pokazuje ikonę przedmiotu w kolorze poziomu i nazwę zestaw
   expect(card.querySelector('.reward-card__glyph')).toBeNull();
   expect(card.textContent).toContain('Zestaw Kieł Kurogane');
 });
+
+it('trudny run: nagłówek pokazuje stopień łupu i numer wyboru', () => {
+  handle = showRunRewardChoice({
+    cards,
+    stage: 3,
+    round: 1,
+    rounds: 2,
+    claim: async () => {},
+  });
+  expect(document.querySelector('.ui-kicker')?.textContent).toContain(
+    'Świetny łup',
+  );
+  expect(document.querySelectorAll('.reward-choice__pip--on')).toHaveLength(3);
+  expect(
+    document.querySelector('[data-testid=reward-round]')?.textContent,
+  ).toContain('Wybór 1 z 2');
+});

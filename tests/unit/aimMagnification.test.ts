@@ -104,12 +104,24 @@ describe('zestaw optyki 1×, 1×, 2,5×, 4×, 8×', () => {
   it.each(rows)(
     '%s: powiększenie, wejście i rozrzut',
     (id, zoom, inScale, spread) => {
-      const weapon = moddedWeapon('svd30', [id])!;
-      expect(weapon.aimMagnification).toBe(zoom);
-      expect(weapon.aimFovScale).toBeUndefined();
-      expect(weapon.aimInScale).toBe(inScale);
-      expect(weapon.aimSpreadScale).toBe(spread);
-      expect(weaponSchema.safeParse(weapon).success).toBe(true);
+      const optic = moduleDefinitions.get(id)!;
+      const hosts = [...weaponDefinitions.values()].filter((base) =>
+        moduleFitsWeapon(optic, base.id),
+      );
+      expect(hosts.length).toBeGreaterThan(0);
+      for (const base of hosts) {
+        const weapon = moddedWeapon(base.id, [id])!;
+        expect(weapon.aimMagnification).toBe(zoom);
+        expect(weapon.aimInScale).toBeCloseTo(
+          (base.aimInScale ?? 1) * inScale,
+          8,
+        );
+        expect(weapon.aimSpreadScale).toBeCloseTo(
+          (base.aimSpreadScale ?? 1) * spread,
+          8,
+        );
+        expect(weaponSchema.safeParse(weapon).success).toBe(true);
+      }
     },
   );
 

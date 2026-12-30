@@ -4,9 +4,11 @@
   "kind": "blade",
   "unlock": "blade:cisza",
   "fragments": 16,
-  "grid": [4, 4],
+  "grid": [
+    4,
+    4
+  ],
   "splash": "assets/legendary/cisza.webp",
   "pieceSeed": 2603,
-  "blurb": "Ostrze, które tnie bez echa. Dash bez odnowienia i trzy żywioły w jednym cięciu.",
-  "available": false
+  "blurb": "Po 5 s poza wzrokiem wrogów z dobytą Ciszą znikasz. Atak, zadanie obrażeń mocą, schowanie ostrza lub wejście wprost przed wroga na 2,5 m zdradza cię. Pierwsze cięcie z ukrycia zadaje jednemu celowi ×3–×5 obrażeń."
 }

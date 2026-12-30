@@ -273,6 +273,6 @@ describe('komplet perków w prawdziwej walce', () => {
 it('każda zakładka osobno uruchamia się w scenie prób', async () => {
   for (const tree of talentTrees.keys()) {
     const r = await rig([tree as unknown as PerkId]);
-    expect(r.scene.query('talents')).toHaveLength(15);
+    expect(r.scene.query('talents')).toHaveLength(tree === 'gunner' ? 17 : 15);
   }
 });

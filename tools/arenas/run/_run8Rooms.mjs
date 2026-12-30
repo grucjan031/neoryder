@@ -368,7 +368,7 @@ function buildRoomR4(k, p) {
   p.prop('res_instrument_trolley', -24.8, -13.0, Y_L0, 1);
   p.prop('lab_cryo_server_rack', -36.9, -8.5, Y_L0, 1);
   p.prop('fus_diagnostic_console', -28.0, -4.4, Y_L0, 0);
-  p.prop('lab_mainframe_console', -25.2, -2.0, Y_L0, 2);
+  p.prop('lab_mainframe_console', -25.2, -1.67, Y_L0, 2);
   p.prop('lab_chem_fume_hood', -34.2, -0.95, Y_L0, 2);
 
   // Instalacje ścienne, rurociągi i terminale w Laboratorium R4 (w tym na ścianie NE widocznej w ujęciu 06-corner-nw!):
@@ -465,7 +465,7 @@ function buildRoomR6(k, p) {
 
   // Bogata aparatura energetyczna, kriopompy, bank kondensatorów, agregat, konsole i palety wypełniające Halę Turbin
   // (w tym zachodni i południowo-zachodni kadr 07-corner-se wokół spawnu #9 (26, 0, 15)!):
-  p.prop('fus_pulse_transformer', 24.3, 20.7, Y_L0, 2);
+  p.prop('fus_pulse_transformer', 24.08, 20.7, Y_L0, 2);
   p.prop('city_generator', 28.0, 17.6, Y_L0, 2);
   p.prop('fus_cryopump_unit', 24.6, 11.2, Y_L0, 1);
   p.prop('fus_cryopump_unit', 34.5, -1.8, Y_L0, 0);

@@ -13,4 +13,4 @@ Panele stacji (`hub/`): `hubPanel.ts` (kontrakt, opcjonalne `actions` i `cycleTa
 
 ## Run i tryby (U3)
 
-Ekrany runu: `runScreens.ts/css` + `runPanel.ts` (ramka `ui-panel` z przewijaną treścią), `mapScreen`, `buildSelect`, `runInventory`, `endlessScreens`, `challengeHistory`. HUD trybów i misji: `modeHud.css` (wspólne tokeny `--font-hud`, `--hud-surface`) oraz `assaultUi`, `heistUi`, `conquestUi`, `prototypeHud`, `puzzleHud`, `missionUi`, `squadHud`. Opis: `docs/systems/ui.md`.
+Ekrany runu: `runScreens.ts/css` + `runPanel.ts` (ramka `ui-panel` z przewijaną treścią), `mapScreen`, `buildSelect`, `runInventory`, `endlessScreens`, `challengeHistory`. HUD trybów i misji: `modeHud.css` (wspólne tokeny `--font-hud`, `--hud-surface`) oraz `assaultUi`, `heistUi`, `conquestUi`, `prototypeHud`, `missionUi`, `squadHud`. Opis: `docs/systems/ui.md`.

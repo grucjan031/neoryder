@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { Group, Matrix4, Mesh } from 'three';
+import { Group, Matrix4, Mesh, MeshBasicMaterial } from 'three';
+import { bladeDefinitions } from '../../src/combat/melee/bladeSchema';
 import { FppBladeFx } from '../../src/render/fppBladeFx';
 import type { BladeFxItem } from '../../src/render/fppBladeFx';
 
@@ -67,3 +68,76 @@ it('nie zapisuje próbek smugi za kamerą', () => {
   expect(trail.count).toBe(0);
   fx.dispose();
 });
+
+it.each([
+  ['infernoBlade', 'flameEdge', 'fpp_flame_edge'],
+  ['voltBlade', 'arcEdge', 'fpp_arc_edge'],
+])(
+  '%s ma własny efekt, po zmianie broni wraca zwykły rdzeń',
+  (id, flag, effect) => {
+    const fx = new FppBladeFx();
+    const camera = new Matrix4();
+    const model = bladeModel();
+    model.getObjectByName('blade')!.userData[flag] = true;
+    const item: BladeFxItem = {
+      key: 'main',
+      model,
+      visible: true,
+      slashing: false,
+    };
+    const names = () =>
+      visibleMeshes(fx).map((m) =>
+        m.material instanceof MeshBasicMaterial ? m.material.name : '',
+      );
+    fx.setColors(undefined, undefined, bladeDefinitions.get(id)!.element);
+    fx.update(camera, 1 / 60, [item]);
+    expect(names()).toContain(effect);
+    expect(names()).not.toContain('fpp_plasma_blade_halo');
+    item.model = bladeModel();
+    fx.setColors();
+    fx.update(camera, 1 / 60, [item]);
+    expect(names()).not.toContain(effect);
+    expect(names()).toContain('fpp_plasma_blade');
+    expect(names()).toContain('fpp_plasma_blade_halo');
+    fx.dispose();
+  },
+);
+
+it.each([true, false])(
+  'mgła Ciszy gęstnieje w ukryciu i respektuje redukcję ruchu (%s)',
+  (reduceMotion) => {
+    const fx = new FppBladeFx({ settings: { flashes: true, reduceMotion } });
+    const camera = new Matrix4();
+    const mist = bladeDefinitions.get('cisza')!.mist!;
+    fx.setColors(undefined, undefined, undefined, mist);
+    const item: BladeFxItem = {
+      key: 'main',
+      model: bladeModel(),
+      visible: true,
+      slashing: false,
+    };
+    const { bladeUniforms: u } = fx as unknown as {
+      bladeUniforms: {
+        mistDensity: { value: number };
+        mistTime: { value: number };
+        bladeOuterColor: { value: { getHexString(): string } };
+      };
+    };
+    fx.update(camera, 1 / 60, [item]);
+    const materialNames = () =>
+      visibleMeshes(fx).map((m) =>
+        m.material instanceof MeshBasicMaterial ? m.material.name : '',
+      );
+    expect(materialNames()).toContain('fpp_mist_edge');
+    expect(u.bladeOuterColor.value.getHexString()).toBe(mist.glow.slice(1));
+    const idle = u.mistDensity.value;
+    item.concealed = true;
+    fx.update(camera, 1 / 60, [item]);
+    expect(u.mistDensity.value).toBeGreaterThan(idle);
+    expect(u.mistTime.value > 0).toBe(!reduceMotion);
+    fx.setColors();
+    fx.update(camera, 1 / 60, [item]);
+    expect(materialNames()).not.toContain('fpp_mist_edge');
+    fx.dispose();
+  },
+);

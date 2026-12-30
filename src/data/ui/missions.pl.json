@@ -1,13 +1,5 @@
 {
   "missions": {
-    "district": {
-      "label": "Dzielnica",
-      "kurogane": "Kurogane",
-      "bulwar": "Bulwar",
-      "locked": "Ukończ misję Nocny dyżur",
-      "title": "Bulwar · Helixa Dynamics",
-      "description": "Na estakadach nad Niecką ochroniarze w sterylnych maskach patrolują nocne targi i bezpłatne przychodnie Helixy. Walki są tu trudniejsze, ale za zwycięstwo dostajesz więcej Kredytów."
-    },
     "firstClear": {
       "reward": "Nagroda za pierwsze ukończenie: +{data} NOX",
       "claimed": "Nagroda za pierwsze ukończenie odebrana. Powtórka daje {percent}% zwykłej nagrody."
@@ -30,8 +22,8 @@
     "detailsLabel": "Szczegóły wyboru",
     "levelCaption": "Wybrany poziom: {level} · {name}",
     "sector": {
-      "name": "Kurogane Arms",
-      "description": "Dzielnica fabryk broni korporacji Kurogane: nocne uliczki, zakłady i strzeżone magazyny. Przebij się przez kolejne warstwy sektora aż do szefa."
+      "name": "Run po mieście",
+      "description": "Mapy i wrogowie losują się z całego miasta. Na końcu czeka boss, którego jeszcze nie masz na koncie, a gdy pokonasz wszystkich, dowolny z nich."
     },
     "threat": {
       "heading": "Poziom zagrożenia",
@@ -49,7 +41,17 @@
       "label": "Seed (opcjonalnie)",
       "placeholder": "losowy"
     },
-    "start": "Rozpocznij run"
+    "start": "Rozpocznij run",
+    "carousel": {
+      "previous": "Poprzednia karta",
+      "next": "Następna karta",
+      "goal": "Pierwszy cel",
+      "change": "Zmień kartę",
+      "progress": "Ukończone misje: {done} z {total}",
+      "start": "Rozpocznij",
+      "briefing": "Rozpocznij od odprawy",
+      "role": "karuzela"
+    }
   },
   "bar": {
     "dataHelp": "NOX to podziemna kryptowaluta, której korporacje nie potrafią namierzyć. Zarabiasz ją za pokoje, wrogów, elity i zwycięstwo (więcej na wyższym Poziomie zagrożenia). Wydajesz ją w Warsztacie, u Seweryna na spelle i na rozbudowę kryjówki.",

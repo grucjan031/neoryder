@@ -1,0 +1,27 @@
+{
+  "id": "aftershock",
+  "name": "Wstrząs wtórny",
+  "description": "Trafienie mocą wywołuje wybuch za 20 obrażeń, który rozrzuca wrogów.",
+  "rarity": "epic",
+  "tags": ["#power"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#power"]
+      },
+      "effects": [
+        {
+          "kind": "explode",
+          "at": "target",
+          "damage": 20,
+          "radiusM": 3.5,
+          "knockback": 12,
+          "tags": ["#elektrycznosc"]
+        }
+      ],
+      "cooldownS": 3
+    }
+  ]
+}

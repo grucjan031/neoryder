@@ -252,6 +252,17 @@ przyciemnia obraz wokół okularu (`src/render/scopeVignette.ts`, nakładka DOM 
 | Luneta 4× (`scope`)          | 4×           | ×1,4          | ×0,25         | projectile, beam                      | 220 NOX, poz. 5 |
 | Luneta snajperska (`scope8`) | 8×           | ×1,8          | ×0,15         | tylko `weaponIds`: SVD-30 i snajperka | 240 NOX, poz. 6 |
 
+Każda optyka mnoży własne `aimInScale` i `aimSpreadScale` broni przez wartości z tabeli.
+Brak skali w danych oznacza 1. Przykładowo kolimator zachowuje różnicę w czasie
+celowania AR-19 i M260 (odpowiednio 0,48 i 0,96 bazowego czasu). Na M417N
+mnożnik rozrzutu maleje z 0,08 do 0,048. Na poligonie `ads optic` i `mod`
+przeliczają razem definicję dla symulacji i podglądu, z limitem trzech dodatków.
+
+Kolimator ma zaokrągloną ramkę z zielonym punktem. Holo ma ścięte narożniki,
+niski emiter i cztery bursztynowe łuki wokół punktu. Pryzmat ma owalny tunel.
+Szyba i otwór obudowy korzystają z jednego profilu, a skala znaku jest jednakowa
+w obu osiach. Wysokość montażu uwzględnia wolne pole wokół znaku.
+
 Luneta ma tubę z obiektywem rosnącym z powiększeniem (`visual.magnification`), pierścienie
 montażowe na szynie i siatkę (pierścień z kreskami) w bursztynie. Statystyka „Przybliżenie w celowaniu”
 w warsztacie pokazuje realne powiększenie (`adsMagnification`): 1×, 2,5×, 4×, 8×; broń z własnym
@@ -272,6 +283,23 @@ energia = energy (arc, beam), granatnik = launcher, pistolet = pistol, rewolwer 
 | stabilizator (`angled`) | tak     | tak | tak      | tak       | —       | —         | — (absurd) | — (absurd) |
 | laser                   | tak     | tak | tak      | —         | —       | —         | tak        | tak        |
 
+## Łuk impulsowy
+
+Łuk przyjmuje wyłącznie moduły wskazujące `pulseBow` w `weaponIds`. W warsztacie dostępne są
+dwa gniazda, po jednej opcji z każdej pary. Wszystkie cztery moduły wymagają poziomu 5.
+
+| Moduł | Gniazdo | NOX | Efekt |
+| --- | --- | ---: | --- |
+| Serwa refleksowe `bowReflex` | chwyt | 165 | Naciąg 0,56 s, obrażenia bezpośrednie −10%. |
+| Kotwica fazowa `bowAnchor` | chwyt | 190 | Okno 0,13 s, premia +35% zamiast +20%. |
+| Fala wtórna `bowNova` | ogniwo | 205 | Promień +35%, obrażenia wybuchu +25%, bezpośrednie −25%. |
+| Rdzeń jonowy `bowIon` | ogniwo | 225 | Przy pełnym naciągu wybuch nakłada przeciążenie na 3 s. Promień −15%. |
+
+Serwa i fala sprawdzają się na grupach. Kotwica i rdzeń nagradzają rytmiczne trafienia w silny cel.
+Trzy ładunki przeciążenia powodują ogłuszenie i wyładowanie zgodnie z definicją statusu `overload`.
+
 ## Dodatki gadżetów (B-Z4)
 
 Moduły z `weaponKinds: ["stun"]` (Paralizator) i `["emp"]` (ER-7) pasują tylko do gadżetów; moduły bez `weaponKinds` nie pasują do kategorii `gadget` (`moduleFitsWeapon`). Łatki używają pól `chargeCooldownS`, `damage`, `stun.durationS`, `rangeM`, `chain.*`, `radiusM`, `coneDeg`, `jam.*` (`set`/`add`/`append`). Sloty: kondensator i Przeciążenie cewki dzielą `cell`, Wzmacniacz pola i Szybkie ładowanie dzielą `cell`. Ceny 140–240 NOX w `unlocks.json`; broń: `stunner` 220 NOX (poziom 3), `empPistol` 260 NOX (poziom 4).
+
+Krosno ma dolne gniazdo chwytu stabilizującego. Stabilizator wpływa na odrzut, rozrzut i odstęp między igłami. Długość, czas działania oraz limit nici pozostają bez zmian. Wyrzutnie z trybem `lob` nadal nie przyjmują stabilizatora.

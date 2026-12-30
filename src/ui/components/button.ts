@@ -39,16 +39,3 @@ export function uiButton(options: ButtonOptions): HTMLButtonElement {
   bindUiFeedback(node, options.sound ?? 'confirm');
   return node;
 }
-
-export function setButtonDescription(
-  node: HTMLButtonElement,
-  description: string,
-): void {
-  let desc = node.querySelector('.ui-button__desc');
-  if (!desc) {
-    desc = el('span', 'ui-button__desc');
-    node.querySelector('.ui-button__body')?.append(desc);
-  }
-  desc.textContent = description;
-  node.setAttribute('aria-description', description);
-}

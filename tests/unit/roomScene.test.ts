@@ -290,7 +290,7 @@ it('przenosi HP 37, odejmuje obrażenia, eksportuje energię i nie leczy między
   expect(resources).toEqual({ hp: 25, energy: 13 });
   expect(run).toEqual(original);
   dispose(scene);
-  const next = await setup({ ...run, ...resources }, bus, 'combatPillars');
+  const next = await setup({ ...run, ...resources }, bus, 'mechanismYard');
   expect(next.scene.exportState()).toEqual(resources);
   for (let i = 0; i < 30; i++) next.scene.step(SIM_DT, idle);
   expect(next.scene.query('playerHp')).toBe(25);
@@ -392,7 +392,7 @@ it('sześć pokoi na wspólnym busie usuwa wszystkie handlery i zwalnia osobne �
   bus.on('health_changed', external);
   const baseline = handlerCount(bus);
   for (const room of Array.from({ length: 6 }, (_, i) =>
-    i % 2 === 0 ? 'combatYard' : 'combatPillars',
+    i % 2 === 0 ? 'combatYard' : 'mechanismYard',
   )) {
     const { scene, commands, three } = await setup(
       runState({ loadoutId: 'resonance' }),
@@ -717,4 +717,34 @@ it('zwykła fala rusza w pierwszym kroku spawnu z punktem w kadrze i zachowuje t
   expect(scene.query('spawnLog')).toMatchObject([inView]);
   untilFighting(scene);
   expect(scene.query('spawnLog')).toMatchObject([inView, inView]);
+});
+
+it('Cisza ukrywa gracza za plecami wroga, z przodu zdradza go tylko z bliska', async () => {
+  const run = runState();
+  run.loadout = { ...run.loadout, blade: 'cisza', startHeld: 'blade' };
+  const { scene } = await setup(run, new EventBus(), 'combatYard', {
+    manualEncounter: true,
+  });
+  scene.prepareEncounter({ invulnerable: true, passive: false, held: 'blade' });
+  scene['manager'].frozen = true;
+  const { x, z } = scene.playerSnapshot().position;
+  const id = scene.spawnEncounterEnemy(
+    'assaulter',
+    { x, y: 0, z: z - 2 },
+    [],
+    1,
+    undefined,
+    { yaw: Math.PI },
+  );
+  expect(id).not.toBeNull();
+  const enemy = scene['enemy'](id!)!;
+  for (let i = 0; i < 299; i++) scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(false);
+  scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(true);
+  enemy.current.yaw = 0;
+  scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(false);
+  for (let i = 0; i < 305; i++) scene.step(SIM_DT, idle);
+  expect(scene.query('concealed')).toBe(false);
 });

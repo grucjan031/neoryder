@@ -3,7 +3,7 @@
     "map": "Sector map",
     "event": "Event",
     "room": "Room",
-    "reward": "Reward",
+    "reward": "Choose an implant",
     "shop": "Shop",
     "rest": "Rest",
     "summary": "Run summary"
@@ -13,14 +13,13 @@
     "elite": "Elite",
     "shop": "Shop",
     "rest": "Rest",
-    "puzzle": "Puzzle",
     "event": "Event",
     "boss": "Boss"
   },
   "kickers": {
-    "map": "Sector {sector} · map",
+    "map": "Run · map",
     "event": "Event · layer {n}",
-    "room": "Sector {sector} · node",
+    "room": "Run · node",
     "reward": "System · modification",
     "shop": "Black market · contract",
     "rest": "Buffer zone · calibration",
@@ -36,9 +35,10 @@
     "confirm": "Buy",
     "cancel": "Cancel"
   },
+  "cooldown": "Cooldown · {n} s",
+  "dice": "Swap dice · {n}",
+  "reroll": "Swap card",
   "noRewards": "No rewards",
-  "eliteModule": "Bonus module for defeating an elite",
-  "extractionAvailable": "Extract one module from this run at the hideout workshop.",
   "placeholder": "Temporary screen. Continue to proceed.",
   "next": "Continue",
   "menu": "Menu",
@@ -58,7 +58,7 @@
   "heal": "Healing",
   "healAmount": "Heal: +{n} health",
   "healFull": "Heal: you are at full health",
-  "upgrade": "Upgrade",
+  "upgrade": "Give up",
   "map": {
     "legend": "Room types",
     "current": "Current",
@@ -71,7 +71,6 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
-      "puzzle": "?",
       "event": "!",
       "boss": "⬟"
     }
@@ -127,10 +126,9 @@
   "nextRarity": "Next rarity",
   "leave": "Exit",
   "rarities": {
-    "common": "Common",
-    "rare": "Rare",
-    "epic": "Epic",
-    "legendary": "Legendary"
+    "common": "Pulse",
+    "rare": "Weave",
+    "epic": "Singularity"
   },
   "tags": {
     "elektrycznosc": "Electricity",

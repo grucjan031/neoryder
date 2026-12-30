@@ -75,6 +75,13 @@ for (const [id, giver, offer, gate, goals, reaction] of [
       });
     }
     await card.click();
+    await expect(page.locator('.mission-card')).toHaveAttribute(
+      'data-selection',
+      id,
+    );
+    await page
+      .getByRole('button', { name: 'Rozpocznij od odprawy', exact: true })
+      .click();
     await page
       .getByRole('button', { name: 'Rozpocznij misję', exact: true })
       .click();

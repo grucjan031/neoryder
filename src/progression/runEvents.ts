@@ -128,13 +128,14 @@ function applyEffect(
           return { ...effect, rarity, implantId };
         }
       }
-      const amount = economy.sector.economy?.puzzleCredits ?? 0;
+      const amount = economy.sector.economy?.emptyRewardCredits ?? 0;
       run.addCredits(amount);
       return { kind: 'credits', amount };
     }
     case 'loseImplant': {
+      const best = RARITIES.at(-1);
       const ordinary = implants.filter(
-        (id) => definitions.get(id)?.rarity !== 'legendary',
+        (id) => definitions.get(id)?.rarity !== best,
       );
       const implantId = rng.pick(ordinary.length ? ordinary : implants);
       return economy.loseImplant(implantId)

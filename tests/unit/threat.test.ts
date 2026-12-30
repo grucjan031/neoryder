@@ -230,6 +230,7 @@ describe('budżet zagrożenia', () => {
     expect(plan.waves.map((wave) => wave.groups[0]!.count)).toEqual([3, 9]);
     expect(plan.firstBreakS).toBe(1);
     expect(plan.breakS).toBe(3);
+    expect(plan.emptyBreakCapS).toBe(tuning.run.emptyBreakCapS);
     expect(plan.waves.every((wave) => wave.spawnIntervalS === 0.2)).toBe(true);
     expect(plan.maxAlive).toBe(tuning.arena.maxEnemies);
     expect(plan.spawnPoints).toEqual(room.spawnPoints);

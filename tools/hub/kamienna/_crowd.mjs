@@ -69,7 +69,7 @@ const ring = (s, x, z, r, list, o = {}) =>
 /** Ławka przy stole: miejsca wzdłuż X, twarzą do blatu. */
 const bench = (x, z, side, seats) =>
   seats.forEach(([dx, s, clip]) =>
-    one(s, clip, x + dx, z + side * 0.78, side > 0 ? 180 : 0, {
+    one(s, clip, x + dx, z + side * 0.89, side > 0 ? 180 : 0, {
       prop: clip === 'eat' ? 'bowl' : undefined,
     }),
   );
@@ -77,7 +77,7 @@ const bench = (x, z, side, seats) =>
 function kitchen() {
   zone('kitchen', () => {
     one(2, 'work', -53.4, 11.55, 180, { pool: 'medic' });
-    one(3, 'work', -51.2, 11.55, 180, { pool: 'work' });
+    one(3, 'work', -50.2, 11.55, 180, { pool: 'work' });
   });
   zone('queue', () => {
     one(1, 'idle', -54.4, 14.2, 180, { prop: 'bowl', clip: 'read' });
@@ -93,13 +93,13 @@ function kitchen() {
   });
   zone('mess', () => {
     bench(-53.7, 17.6, -1, [
-      [-0.95, 1, 'eat'],
-      [-0.05, 1, 'sitTalk'],
-      [0.9, 3, 'eat'],
+      [-1, 1, 'eat'],
+      [0, 1, 'sitTalk'],
+      [1, 3, 'eat'],
     ]);
     bench(-53.7, 17.6, 1, [
-      [-0.8, 1, 'sitTalk'],
-      [0.2, 2, 'eat'],
+      [-1, 1, 'sitTalk'],
+      [0, 2, 'eat'],
       [1, 4, 'sit'],
     ]);
     bench(-53.7, 20.1, -1, [
@@ -107,13 +107,13 @@ function kitchen() {
       [0.8, 4, 'eat'],
     ]);
     bench(-53.7, 20.1, 1, [
-      [-0.3, 2, 'eat'],
-      [0.75, 3, 'sitTalk'],
-      [-1.1, 5, 'sit'],
+      [0, 2, 'eat'],
+      [1, 3, 'sitTalk'],
+      [-1, 5, 'sit'],
     ]);
     bench(-57.6, 16.4, 1, [
-      [-0.9, 3, 'eat'],
-      [0.1, 3, 'sitTalk'],
+      [-1, 3, 'eat'],
+      [0, 3, 'sitTalk'],
       [1, 5, 'eat'],
     ]);
     bench(-57.6, 16.4, -1, [
@@ -156,7 +156,7 @@ function memorial() {
   zone('fallen', () => {
     one(1, 'atEase', -36.9, 21.6, 90);
     one(2, 'idle', -37.5, 22.7, 82, { pool: 'medic' });
-    one(4, 'crouch', -36.3, 22.4, 95);
+    one(4, 'crouch', -36.75, 22.3, 95);
   });
 }
 
@@ -172,7 +172,7 @@ function loading() {
     one(2, 'work', -55.75, 35.2, -90, { pool: 'work' });
     one(3, 'talk', -55.6, 45.6, -70, { pool: 'work' });
     one(3, 'atEase', -55.7, 46.9, -120, { pool: 'armed' });
-    one(4, 'kneel', -55.7, 50.4, -90, { pool: 'work' });
+    one(4, 'kneel', -55.3, 50.4, -90, { pool: 'work' });
   });
   // Odprawa oddziału na środku hali, przed wyjściem na akcję.
   zone('briefing', () => {

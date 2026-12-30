@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { ColliderDesc, Ray } from '@dimforge/rapier3d-compat';
-import { PerspectiveCamera, Scene as ThreeScene } from 'three';
+import { Object3D, PerspectiveCamera, Scene as ThreeScene } from 'three';
 import {
   DamageSystem,
   Hurtboxes,
@@ -17,6 +17,7 @@ import { Rng } from '../../src/core/rng';
 import { Stats } from '../../src/core/stats';
 import { tuning } from '../../src/core/tuning';
 import { createEnemy } from '../../src/enemies/registry';
+import { EnemyFlinch } from '../../src/enemies/enemyFlinch';
 import { hitboxPoint, sampleHitboxPose } from '../../src/enemies/hitboxRig';
 import { knockdownClipFrame } from '../../src/enemies/enemyKnockdown';
 import { Boss } from '../../src/enemies/boss';
@@ -110,6 +111,35 @@ function combat(kind = 'assaulter') {
   cleanup.push(() => enemy.dispose());
   return { ...f, enemy, step, hit, wall };
 }
+
+it('siła trafienia w głowę skaluje szarpnięcie i respektuje redukcję ruchu', () => {
+  const { bus, enemy, playerId } = combat();
+  const peak = (amount: number, reduced = false) => {
+    const flinch = new EnemyFlinch(enemy.id, bus, enemy);
+    const head = new Object3D();
+    bus.emit('damage_dealt', {
+      amount,
+      headshot: true,
+      source: playerId,
+      target: enemy.id,
+      tags: ['#gun'],
+      point: null,
+      dir: east,
+      knockback: 0,
+      killed: false,
+    });
+    flinch.sample(tuning.enemies.enemyMotions.headshot.peakS, 0, reduced);
+    flinch.applyRig(undefined, head, undefined, undefined);
+    const angle = 2 * Math.acos(head.quaternion.w);
+    flinch.dispose();
+    return angle;
+  };
+  const strong = peak(25);
+  expect(strong).toBeGreaterThan(0);
+  expect(peak(12.5)).toBeCloseTo(strong / 2);
+  expect(peak(60)).toBeCloseTo(strong);
+  expect(peak(25, true)).toBeLessThan(strong);
+});
 
 it.each([
   ['assaulter', 'torso'],

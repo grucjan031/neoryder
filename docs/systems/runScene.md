@@ -7,9 +7,7 @@ Host składa `RunManager`, pokoje i ekrany; logika stanu pozostaje w
 ## Parametry startu
 
 - `seed` (domyślnie `String(ctx.rng.getState())`), `loadout` (preset, domyślnie `classic`, albo `meta` = ekwipunek, talenty i Poziom zagrożenia z kryjówki, `loadoutId: 'custom'`), `continue=1` (wznowienie), `mission=<id>`, `mode=<conquest|assault|heist>`, `arena=<id>` (tylko debug).
-- Tryb areny wybiera także `scene=conquest` i `scene=weatherTest` (oba → `conquest`). `mode` i `mission` razem to błąd; misja z niespełnionym `requires` (nieukończone w `campaign.completed`) to błąd „Misja jest zablokowana".
-- Arena Przejęcia: `selectArena(conquestMode, ?seed, ?arena, debug)`. Bez `seed` w URL pierwsza arena listy, z `seed` `new Rng(seed).fork('conquest-arena').pick(arenas)`, z `arena` w debug wymuszona (id spoza listy = błąd). Wynik trafia do `MapNode.fixed.roomId`. Wywołanie wykonuje się też dla `assault` i `heist`, ale tylko `conquest` używa wyniku (a `?arena=` poza listą Przejęcia w debug rzuci błąd także dla nich).
-- Tryb areny (`modeId` w stanie): host sam wybiera jedyny węzeł mapy zaraz po starcie i czeka na załadowanie pokoju.
+- Tryby areny pozostają zablokowane do czasu dodania nowych map (patrz [tryby](modes.md)). Reguły trybów poniżej dotyczą hosta testowanego z wstrzykniętymi układami. `mode` i `mission` razem to błąd. Misja z niespełnionym `requires` jest zablokowana.
 - Nowy run przy zostawionym, nierozliczonym zapisie (`ended`) najpierw rozlicza tamten (jego podsumowanie); jeśli odczyt zapisu się nie uda, nowy run jest wstrzymany (błąd), żeby nie nadpisać nagrody.
 
 ## Przepływ
@@ -17,51 +15,48 @@ Host składa `RunManager`, pokoje i ekrany; logika stanu pozostaje w
 - Start generuje mapę sektora Kurogane Arms (dla `mission` `generateMissionMap`, dla trybu mapę jednowęzłową). `run_started` emituje wyłącznie
   `RunManager`; `main.ts` pomija własną emisję dla sceny `run`.
 - [Zdarzenie](runEvents.md) otwiera ekran tekstowy bez pokoju i splasha. Po wyborze host od razu kolejkuje pełny zapis jak na mapie i pokazuje wynik. Wyjątkiem jest wyzwanie z własnymi zasadami zapisu. Następna walka lub elita korzysta z kopii sektora przygotowanej przez `eventSector`.
-- Wybór pozostałych typów dostępnego węzła (mysz, 1/2/3, Enter; Tab pozwala wybrać czwarty)
+- Wybór dostępnego węzła walki, elity lub bossa (mysz, 1/2/3, Enter; Tab pozwala wybrać czwarty)
   tworzy nowy `RoomScene` i świat Rapier. Host przekazuje kopię `RunState`,
   ten sam EventBus i `new Rng(seed).fork('room:<nodeId>')` (to jest `ctx.rng` pokoju:
   z niego pokój losuje m.in. spawny trybów i typ wroga).
 - **Wybór układu pokoju (`chooseRoom`), deterministycznie:** węzeł `fixed` bierze pokój
   `fixed.roomId` bez losowania. Inaczej pula kandydatów to: wpis `roomPools` misji pasujący
   do typu i zakresu warstw, a bez niego `sector.roomPools[typ]`, a bez niej wszystkie pokoje tego typu.
-  Odrzucane są pokoje z `arena.exclusive` oraz (poza misją) o id kończącym się na `Mission`;
-  jeśli nic nie zostanie, zapasem są pokoje `combat` po tych samych filtrach. Kandydaci są
-  sortowani rosnąco po id, wybór to `new Rng(seed).fork('room-layout:<nodeId>').pick(...)`.
-- **Fale:** `planWaves(layout, sektor, węzeł, new Rng(seed), threatLevel)` (osobny `Rng(seed)`, planner sam robi swój fork pokoju; patrz `threat.md`). Boss bez `bossEnemy` jest planowany jak `combat`. W misji z polem `enemies` host klonuje sektor, zeruje `threat.unlockLayer` i zawęża pule wrogów `combat`/`elite` do `mission.enemies`.
-- `combat` i `elite`: `room_cleared` → odliczanie `tuning.run.rewardDelayS` → eksport HP/energii
+  Host odrzuca pokoje z `arena.exclusive`. Dla finału preferuje bossów spoza `defeatedBosses`,
+  a po pokonaniu wszystkich losuje z całej puli. Jeśli brakuje układów, zapasem są pokoje walki.
+  `pickRoomChain` dostaje kandydatów posortowanych po id i ścieżkę bez sklepu i odpoczynku.
+  Wpisany ręcznie seed pomija kolejkę ostatnich map i historię bossów (patrz [pokoje](rooms.md)).
+- **Fale:** `planWaves(layout, sektor, węzeł, new Rng(seed), threatLevel)` (osobny `Rng(seed)`, planner sam robi swój fork pokoju; patrz `threat.md`). Boss bez `bossEnemy` jest planowany jak `combat`. W zwykłym runie `pickEnemySector` losuje zestaw wrogów dla każdej mapy. W misji z polem `enemies` host klonuje sektor, zeruje `threat.unlockLayer` i zawęża pule wrogów `combat`/`elite` do `mission.enemies`.
+- `combat` i `elite`: `room_cleared` → odliczanie `tuning.run.rewardDelayS` → E → eksport HP/energii
   → zniszczenie pokoju → nagroda → Dalej → mapa. Brak pasywnego leczenia. Na ekranie nagrody „Dalej"
-  jest zablokowane, dopóki są oferty; przy pustej puli daje Kredyty (`economy.puzzleCredits`).
-- `shop` i `rest`: gracz wchodzi do małego pokoju fizycznego (`shopRoom`,
-  `restRoom`, bez punktów spawnu). Pokój nie ma fal (host przekazuje puste
-  `WavesDefinition`), po inicjalizacji jest czyszczony bez kroku walki, co
-  otwiera exit i od razu otwiera nakładkę sklepu/odpoczynku. Wyjdź zamyka
-  nakładkę, niszczy pokój i wraca na mapę.
-- `puzzle`: po wczytaniu gracz przejmuje sterowanie w pokoju bez fal.
-  `room_cleared` albo `puzzle_skipped` pokazuje przez `tuning.puzzle.resultHoldS`
-  stan w HUD zagadki (otwarte drzwi), potem pokój jest niszczony: po rozwiązaniu
-  następuje ekran wyboru implantu, po pominięciu powrót na mapę bez nagrody.
-  Oba przejścia eksportują HP i energię.
-- Puste `WavesDefinition` (`firstBreakS = breakS = 0`, `minSpawnDistance = 0`, bez fal) dostają też pokoje trybów i boss z `bossEnemy`. Wartość `maxAlive` to limit trybu, `layout.maxAlive ?? 1` dla bossa i 1 dla sklepu, odpoczynku lub zagadki.
-- `boss`: układ z `bossEnemy` (`bossRoom`) dostaje puste `WavesDefinition` jak sklep
+  jest zablokowane, dopóki są oferty; przy pustej puli daje Kredyty (`economy.emptyRewardCredits`).
+- `shop` i `rest`: po wybraniu węzła od razu otwiera się ekran sklepu lub odpoczynku.
+  Żadna mapa się nie wczytuje, HP i energia zostają z poprzedniego pokoju. Wyjdź wraca na mapę.
+- Puste `WavesDefinition` (`firstBreakS = breakS = 0`, `minSpawnDistance = 0`, bez fal) dostają też pokoje trybów i boss z `bossEnemy`. Wartość `maxAlive` to limit trybu, `layout.maxAlive ?? 1` dla bossa.
+- `boss`: układ z `bossEnemy` dostaje puste `WavesDefinition`
   (host nie woła `planWaves`), `RoomScene` w trybie bossa pomija `WaveDirector` i
   tuż po wejściu tworzy bossa w punkcie `props[kind=bossSpawn]` (domyślnie środek).
   `room_cleared` pada wyłącznie po śmierci bossa (sługi giną razem z nim i nie
   liczą się), potem `RunManager.completeRoom` kończy run zwycięstwem, bez nagrody
   (w misji boss prowadzi do ekranu nagrody, a zwycięstwo daje dopiero węzeł `final`).
-  Po zwycięstwie (poza `fx=lite`) host trzyma pokój na ekranie `tuning.vfx.bossVictoryHoldS`
-  (1,8 s): pokój krokuje dalej z pustym wejściem, `query('screen')` wciąż zwraca `room`,
-  potem pokazuje podsumowanie. Przy porażce podsumowanie jest od razu.
+  Po zwycięstwie nad finałowym bossem, również w `fx=lite`, host przez
+  `tuning.vfx.bossVictoryHoldS` (1,8 s) odtwarza rozpad z pustym wejściem.
+  Potem można chodzić bez ryzyka śmierci. „Zwycięstwo” i „[E] Dalej” pozostają
+  do potwierdzenia. W misjach i trybach przejścia po sukcesie pozostają automatyczne.
   Układ boss bez `bossEnemy` zachowuje dawne zachowanie (fale combat).
   Śmierć gracza działa jak w innych pokojach. Komendy `boss phase` i
   `boss pattern` są przekazywane do pokoju; `query('boss')` zwraca
   `{ id, phase, hp, shield, minions }` lub `null`. Podgląd bez przechodzenia mapy:
-  `?scene=room-test&room=bossRoom`, `kill all` powtarzany co ok. 1,1 s.
+  `?scene=room-test&room=boss1`, `kill all` powtarzany co ok. 1,1 s.
 - `player_died` kończy run przez `RunManager` (wyjątek: `assault` i `heist`, patrz niżej);
-  host rozlicza run (zapis z `ended`, meta, usunięcie zapisu), niszczy pokój
-  i pokazuje podsumowanie z przyciskami (nowy run, kryjówka, menu `/`).
+  host od razu rozlicza run (zapis z `ended`, meta, usunięcie zapisu).
+  Pokój zostaje do nowego naciśnięcia E po `tuning.run.deathLockS` (1 s).
+  Dopiero wtedy gracz widzi podsumowanie i wybiera nagrodę.
+  Po śmierci i po zwycięstwie do chwili potwierdzenia `query('screen')` zwraca `room`.
+  Komenda diagnostyczna końca poza walką i wznowienie `ended` prowadzą wprost do podsumowania.
 - **Tryby `assault` i `heist`:** `RunManager` ignoruje ich `player_died` (życia prowadzi tryb w pokoju).
   Co klatkę host pyta `room.query(modeId)`; gdy `outcome === 'death'`, ustawia `hp = 0` i woła
-  `finish('death')` (bez `cause`). Zwycięstwo pochodzi z `room_cleared` → `completeRoom` → `finish('victory')`.
+  `finish('death', cause)` (przyczyna tylko po śmierci gracza). Zwycięstwo pochodzi z `room_cleared` → `completeRoom` → `finish('victory')`.
   Przejęcie (`conquest`) kończy się zwykłym `player_died` → `finish('death', cause)`.
 
 Obsługa zakończenia pokoju/runu jest odroczona do końca kroku lub mikrozadania.
@@ -112,12 +107,13 @@ co klatkę i przed `completeRoom`; `MissionRadio` dostaje sygnał `runStart` tyl
   rejestru definicji; dodaje implant na mapie, a następny pokój nakłada go
   przez istniejące API RoomScene. Zmiana implantów podczas walki wymaga F3-09.
 - `query`: `screen`, `runState`, `map`, `room` (id układu), `runLog`,
-  `loading`, `runError`, `saveError`, `savePending` (zapis w toku), `rewardError`, `mission`, `victoryHold`, `meta`, `achievements`, `runAchievements`, `level`. Pozostałe nazwy trafiają do pokoju.
+  `loading`, `runError`, `saveError`, `savePending` (zapis w toku), `rewardError`, `mission`, `victoryHold`, `continueReady`, `meta`, `achievements`, `runAchievements`, `level`. Pozostałe nazwy trafiają do pokoju.
 
 Weryfikacja w 30 sekund: otwórz powyższy URL, wybierz pierwszy węzeł,
-wykonaj `run clear`, po sekundzie wybierz nagrodę, naciśnij Enter. Sprawdź dostępne
-węzły kolejnej warstwy i brak zmiany HP. W walce zwróć uwagę na zachowanie
-kamery i brak przypadkowego ataku po powrocie z nakładki.
+wykonaj `run clear`, po sekundzie przejdź kilka kroków, naciśnij E i wybierz nagrodę.
+Sprawdź dostępne węzły kolejnej warstwy i brak zmiany HP. W kolejnym pokoju
+wykonaj `hurt 9999` i sprawdź blokadę E podczas upadku, położenie kamery
+nad podłożem i powód śmierci.
 
 `tests/unit/runScene.test.ts`: przepływ z atrapami, zapis mapy, wznowienie,
 śmierć, trzy rzeczywiste pokoje (`loadModels: false`) bez wycieku handlerów

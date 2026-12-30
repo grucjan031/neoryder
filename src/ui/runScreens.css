@@ -161,12 +161,12 @@
 /* Karty implantów (nagroda, sklep, kalibracja). */
 .run-screen__offers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: var(--sp-4);
   margin: var(--sp-3) 0 var(--sp-2);
 }
 .run-screen .run-screen__card {
-  --rarity: var(--c-rarity-common);
+  --rarity: #87e9aa;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -197,13 +197,10 @@
   animation-delay: calc(var(--i, 0) * 50ms);
 }
 .run-screen .run-screen__card[data-rarity='rare'] {
-  --rarity: var(--c-rarity-rare);
+  --rarity: #c1a0ff;
 }
 .run-screen .run-screen__card[data-rarity='epic'] {
-  --rarity: var(--c-rarity-epic);
-}
-.run-screen .run-screen__card[data-rarity='legendary'] {
-  --rarity: var(--c-rarity-legendary);
+  --rarity: #ffc461;
 }
 .run-screen button.run-screen__card[data-key]::after {
   top: var(--sp-3);
@@ -235,24 +232,6 @@
   border-radius: 0;
   transform: rotate(45deg);
 }
-[data-rarity='legendary'] > .run-screen__rarity::before,
-[data-rarity='legendary'] .run-inventory__rarity::before {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 0;
-  clip-path: polygon(
-    50% 0,
-    61% 35%,
-    98% 35%,
-    68% 57%,
-    79% 91%,
-    50% 70%,
-    21% 91%,
-    32% 57%,
-    2% 35%,
-    39% 35%
-  );
-}
 .run-screen__name {
   display: block;
   padding-right: var(--sp-6);
@@ -274,8 +253,7 @@
   flex: 1;
   color: var(--c-text);
 }
-.run-screen__tags,
-.run-inventory__tags {
+.run-screen__tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-1) var(--sp-2);
@@ -321,13 +299,10 @@
   font-weight: 600;
 }
 .run-screen__detail--next[data-rarity='rare'] {
-  color: var(--c-rarity-rare);
+  color: #c1a0ff;
 }
 .run-screen__detail--next[data-rarity='epic'] {
-  color: var(--c-rarity-epic);
-}
-.run-screen__detail--next[data-rarity='legendary'] {
-  color: var(--c-rarity-legendary);
+  color: #ffc461;
 }
 .run-screen__detail--price {
   align-self: flex-start;
@@ -645,15 +620,6 @@
   width: 1.1rem;
   height: 1.1rem;
 }
-.run-screen__field {
-  display: grid;
-  gap: var(--sp-1);
-  margin: 0 0 var(--sp-3);
-  color: var(--c-text-muted);
-}
-.run-screen__field .ui-select {
-  max-width: 24rem;
-}
 
 @media (max-width: 760px) {
   .run-screen__scroll {
@@ -842,16 +808,13 @@
   overflow-wrap: anywhere;
 }
 .run-inventory__item[data-rarity='common'] {
-  --rarity: var(--c-rarity-common);
+  --rarity: #87e9aa;
 }
 .run-inventory__item[data-rarity='rare'] {
-  --rarity: var(--c-rarity-rare);
+  --rarity: #c1a0ff;
 }
 .run-inventory__item[data-rarity='epic'] {
-  --rarity: var(--c-rarity-epic);
-}
-.run-inventory__item[data-rarity='legendary'] {
-  --rarity: var(--c-rarity-legendary);
+  --rarity: #ffc461;
 }
 .run-inventory__name {
   display: flex;
@@ -945,4 +908,104 @@
   .run-inventory__column {
     overflow: visible;
   }
+}
+
+/* Oferta implantów. Karta i wymiana są oddzielnymi celami nawigacji pada. */
+.run-screen__slot {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.run-screen__art {
+  width: calc(100% + 2 * var(--sp-4));
+  height: clamp(8rem, 31dvh, 23rem);
+  margin: calc(0.4rem - var(--sp-4)) calc(-1 * var(--sp-4)) 0;
+  object-fit: cover;
+  mask-image: linear-gradient(black 74%, transparent);
+}
+.run-screen[data-screen='shop'] .run-screen__art {
+  height: clamp(6rem, 20dvh, 14rem);
+}
+.run-screen__dice {
+  font: 700 var(--fs-14) / 1.2 var(--font-display);
+  color: var(--c-warm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.run-screen .run-screen__card:has(.run-screen__art) {
+  position: relative;
+  border-color: color-mix(in srgb, var(--rarity) 48%, transparent);
+  box-shadow: inset 0 0 2.5rem color-mix(in srgb, var(--rarity) 7%, transparent);
+  transition:
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.run-screen .run-screen__card:is(:focus-visible, :hover):not(:disabled) {
+  border-color: var(--rarity);
+  box-shadow:
+    inset 0 0 0 2px var(--rarity),
+    inset 0 0 4rem color-mix(in srgb, var(--rarity) 18%, transparent);
+}
+.run-screen .run-screen__panel button.run-screen__swap {
+  width: 100%;
+  min-height: 2.8rem;
+  margin: 0;
+  touch-action: manipulation;
+}
+@keyframes implant-reveal {
+  from {
+    opacity: 0;
+    transform: perspective(55rem) rotateY(-65deg) translateY(1.2rem);
+  }
+  65% {
+    filter: brightness(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-screen .run-screen__card--new {
+    animation: implant-reveal 0.48s var(--ease) backwards;
+  }
+  .run-screen--enter .run-screen__card--new {
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+@media (max-width: 51rem) {
+  .run-screen[data-screen='reward'] .run-screen__offers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .run-screen__art {
+    height: 9rem;
+  }
+  .run-screen[data-screen='reward'] .run-screen__head {
+    flex-wrap: wrap;
+  }
+}
+
+:root[data-reduce-motion='true'] .run-screen .run-screen__card--new {
+  animation: none;
+}
+
+.run-screen__art:is(
+  [src$='/nightfall.webp'],
+  [src$='/squadLink.webp'],
+  [src$='/stormSynapse.webp'],
+  [src$='/cortexCapacitor.webp']
+) {
+  object-position: center 18%;
+}
+.run-screen__art:is(
+  [src$='/corePrimer.webp'],
+  [src$='/nanoBloodstream.webp'],
+  [src$='/cryoVents.webp'],
+  [src$='/parrySpark.webp'],
+  [src$='/aftershock.webp'],
+  [src$='/firingLine.webp'],
+  [src$='/glassCore.webp']
+) {
+  object-position: center 87%;
 }

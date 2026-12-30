@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
+import { LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 const id = 'm12-sluza';
 const v = (x, y = 0, z = 0) => ({ x, y, z });
 const box = (x, length, width, z = 0) => ({
@@ -97,7 +99,8 @@ const level = {
   name: 'Śluza',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'indoorIndustrial',
+  weather: 'sluiceHall',
+  staticBatching: true,
   ambience: [
     { kind: 'water', position: { x: 12, y: 1, z: -3 }, radiusM: 27 },
     { kind: 'drip', position: { x: 146, y: 2, z: -1 }, radiusM: 22 },
@@ -478,17 +481,30 @@ for (const [x, z] of [
   [161, 45],
 ])
   block(x, 4, z, 0.4, 8, 74);
+/** Maszyny w nawach: kolizja jak dotąd, widok z modeli. */
+const NAVE = [
+  ['fus_plasma_test_chamber', 0],
+  ['fus_pulse_transformer', 0],
+  ['fus_diagnostic_console', 0],
+  ['fus_cryopump_unit', Math.PI],
+  ['lab_chem_fume_hood', Math.PI],
+];
+let machines = 0;
+function machine(x, z) {
+  block(x, 1, z, 2.5, 2, 1.4, 'metal', { visible: false, bullets: false });
+  const [model, yaw] = NAVE[machines++ % NAVE.length];
+  prop(model, x, 0, z, yaw);
+}
 for (let i = 0; i < 4; i++)
   for (let z = 12; z < 88; z += 7) {
     const x = 122 + i * 15;
     block(x + 1.5, 7.8, z, 15, 0.4, 0.35, 'trim');
     block(x - 0.6, 7.4, z, 1.3, 0.36, 0.38, 'light_panel');
     prop('city_vent_grate', x - 3.8, 0, z + 2.5, 0, 0.9);
-    block(x + 4.5, 1, z, 2.5, 2, 1.4, 'machine');
-    block(x + 4.5, 2.1, z, 2.7, 0.2, 1.6, 'roof_hvac_metal');
+    machine(x + 4.5, z);
     prop('res_floor_drain_grate', x, 0, z);
     decal('floor_arrow', x + 2, 0, z, 1, 1);
-    if (z === 33 || z === 68) light(x, 5.8, z);
+    if ((z - 12) % 14 === 0) light(x, 5.8, z, '#ffe6c4', 40, 17);
   }
 // Komora B: niższa galeria dozowania, most poprzeczny i górna kładka pomp.
 stairs(177, -6, 2.4);
@@ -532,8 +548,13 @@ for (const x of [211, 225]) {
   block(x, 2.38, 10.9, 0.7, 4.76, 0.8, 'metal');
 }
 for (const x of [222, 228, 234]) decal('floor_arrow', x, 0, -1.7, 1.2, 1.8);
-for (const x of [181, 189, 198, 207, 215, 224, 231])
-  block(x, 0.64, 3.3, 2, 1.28, 0.9, 'machine');
+for (const x of [181, 189, 198, 207, 215, 224, 231]) {
+  block(x, 0.64, 3.3, 2, 1.28, 0.9, 'metal', {
+    visible: false,
+    bullets: false,
+  });
+  prop('fus_junction_box', x, 0, 3.3, 0, 1.2);
+}
 for (const o of objectives.filter((o) => o.kind === 'interact')) {
   const { x, y, z } = o.position;
   if (y > 0) block(x, y / 2, z - 1.45, 0.78, y, 0.45, 'roof_hvac_metal');
@@ -660,7 +681,7 @@ encounter(
   [['gunner', 2]],
   [
     [82, -3],
-    [98, -3],
+    [94, -3],
   ],
   2.4,
 );
@@ -689,6 +710,10 @@ encounter(
   ],
   5,
 );
+Object.assign(level.encounters.at(-1), {
+  deployment: { turret: [v(211, 5, 9), v(225, 5, 9), v(225, 5, 10.9)] },
+  mounted: ['turret'],
+});
 const source = readFileSync('docs/fabula/misje/misja-12-sluza.md', 'utf8')
   .split('## Dialogi')[1]
   .split('## Nagrody')[0];
@@ -721,7 +746,7 @@ files.set('missions/' + id, {
     {
       layer: 6,
       type: 'combat',
-      roomId: 'combatCorridor',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },
@@ -787,8 +812,112 @@ files.set('missions/' + id, {
   ],
   rewards: { firstClear: { data: 105 } },
 });
+{
+  // Okładziny zależne od odcinka: bez nich całe ujęcie to jeden czarny beton.
+  const repaint = (x0, x1, map) => {
+    for (const b of level.blocks)
+      if (b.position.x >= x0 && b.position.x <= x1 && map[b.material])
+        b.material = map[b.material];
+  };
+  const HALL = {
+    lab_bunker_concrete: 'concrete_raw_cast',
+    concrete: 'run31_floor',
+  };
+  repaint(0, 24, { lab_bunker_concrete: 'run31_concrete' });
+  repaint(24.1, 67.9, { ...HALL, tiles_wall: 'fus_control_tile' });
+  repaint(68, 115.8, {
+    lab_bunker_concrete: 'run31_ivory',
+    tiles_wall: 'run32_panel',
+    concrete: 'med_resin_floor',
+  });
+  repaint(115.8, 176.4, { ...HALL, concrete: 'run31_concrete' });
+  for (const b of level.blocks)
+    if (b.position.z > 40 && b.size.y === 8 && b.material === 'metal')
+      b.material = 'concrete_raw_cast';
+  repaint(176.5, 236, {
+    lab_bunker_concrete: 'fus_reactor_concrete',
+    tiles_wall: 'fus_control_tile',
+    concrete: 'run31_floor',
+  });
+  repaint(236.1, 261, { lab_bunker_concrete: 'run31_ivory' });
+  const F = finisher(level);
+  const wallAt = (side, r) => ({ axis: 'x', face: side * r, into: -side });
+  const PUMPS = [
+    'fus_wall_pipe_manifold',
+    'fus_capacitor_bank',
+    'run8_wall_coolant',
+    'fus_suit_locker_bank',
+    'run8_wall_console',
+    'fus_wall_power_busbar',
+  ];
+  const LABS = [
+    'lab_locker_bank',
+    'lab_centrifuge_bench',
+    'lab_hazmat_suit_rack',
+    'lab_cryo_server_rack',
+    'lab_classified_cabinet',
+    'lab_chem_fume_hood',
+  ];
+  for (const side of [-1, 1]) {
+    F.row(wallAt(side, 8.72), 25, 67, side < 0 ? PUMPS : [...PUMPS].reverse());
+    F.row(wallAt(side, 7.72), 70, 113, side < 0 ? LABS : [...LABS].reverse());
+    F.row(wallAt(side, 11.72), 178, 234, [
+      ...(side < 0 ? PUMPS : [...PUMPS].reverse()),
+      'met_server_rack_row',
+    ]);
+    F.row(wallAt(side, 3.72), 238, 256, ['lab_locker_bench', 'met_vent_unit']);
+    F.mounts(wallAt(side, 8.72), 28, 66, ['wh_wall_terminal'], {
+      y: 1.5,
+      step: 9,
+    });
+  }
+  F.row(wallAt(-1, 7.72), 118, 174, [...PUMPS, 'met_radio_rack']);
+  // Nawy powrotne: każda ma własne przeznaczenie, żeby gracz wiedział, w której jest.
+  const naves = [
+    [
+      131,
+      -1,
+      ['brk_uniform_shelf', 'met_canteen_table', 'brk_lockers', 'brk_sinks'],
+    ],
+    [146, -1, ['wh_server_rack', 'met_server_rack_row', 'dol_transmitter']],
+    [
+      161,
+      -1,
+      [
+        'trm_parcel_shelf',
+        'trm_pallet_wrapped',
+        'trm_parcel_shelf_b',
+        'trm_crate_secure',
+      ],
+    ],
+    [
+      176,
+      -1,
+      ['fus_wall_pipe_manifold', 'fus_wall_power_busbar', 'run8_wall_coils'],
+    ],
+  ];
+  for (const [x, into, items] of naves)
+    F.row({ axis: 'z', face: x - 0.22, into }, 13, 86, items, {
+      aisle: 1.3,
+      space: 1.4,
+    });
+  F.faces(
+    24,
+    260,
+    [
+      'brk_pipe_wall',
+      'met_cable_bundle_wall',
+      'blk_noticeboard',
+      'blk_cable_tray',
+    ],
+    ['mtr_ad_helixa', 'mtr_ad_puls', 'mtr_ad_ramen', 'mtr_ad_nereida'],
+  );
+  F.heal();
+  console.log(F.count, F.skipped.join('; '));
+}
 files.set('levels/' + id, level);
 for (const [path, data] of files) {
+  if (LEVEL_ONLY && !path.startsWith('levels/')) continue;
   const file = 'src/data/' + path + '.json';
   const json = await format(JSON.stringify(data), { parser: 'json' });
   if (

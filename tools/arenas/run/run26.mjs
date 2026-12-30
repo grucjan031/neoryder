@@ -59,7 +59,7 @@ export default function generate() {
     }),
   );
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  fitBodies(k.arena, undefined, (model) => model === 'pr_console');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

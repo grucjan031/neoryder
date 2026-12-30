@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { boundsOf, dresser, groundDecals, LEVEL_ONLY } from './_dress.mjs';
+import { finisher } from './_finish.mjs';
 import { envelope } from './_envelope.mjs';
 import { bare, flush, module, roomKit } from './_rooms.mjs';
 
@@ -18,7 +19,7 @@ const level = {
   name: 'Sala Monitorów Orbis',
   type: 'combat',
   theme: 'neonStreet',
-  weather: 'bulwarNightMarket',
+  weather: 'bulwarBackstreets',
   ambience: [
     { kind: 'hum', position: { x: 43, y: 2, z: 1 }, radiusM: 20 },
     { kind: 'generator', position: { x: 103, y: 11, z: -2 }, radiusM: 18 },
@@ -1607,7 +1608,7 @@ function missionData() {
       {
         layer: 7,
         type: 'combat',
-        roomId: 'combatWarehouse',
+        roomId: 'combatYard',
         objectives: level.objectiveOrder,
         final: true,
       },
@@ -1680,6 +1681,99 @@ function missionData() {
   );
 }
 groundDecals(level);
+{
+  const F = finisher(level);
+  const DOCK = [
+    'trm_pallet_wrapped',
+    'wh_pallet_rack',
+    'met_switchgear',
+    'trm_tool_cart',
+    'trm_crate_long',
+    'city_vending',
+  ];
+  const ORBIS = [
+    'lab_cryo_server_rack',
+    'run8_wall_console',
+    'trm_control_cabinet',
+    'run25_wall_lab',
+    'fus_telemetry_screen_wall',
+  ];
+  F.hug(
+    2,
+    29,
+    [
+      'city_dumpster',
+      'met_switchgear',
+      'city_crates',
+      'city_generator',
+      'city_trash_bags',
+    ],
+    { space: 2 },
+  );
+  F.hug(56, 82, DOCK, { space: 1.4 });
+  F.hug(134, 152, ORBIS, { y: 10.08, space: 1.4 });
+  F.hug(154, 166, ORBIS, { y: 10.08, lane: 4, space: 1.2 });
+  F.scatter(
+    57,
+    82,
+    -11,
+    11,
+    [
+      [
+        ['trm_pallet_wrapped', 0, 0, 0.1],
+        ['trm_pallet_wrapped_b', 1.8, 0.2, -0.1],
+      ],
+      [['trm_agv_loaded', 0, 0, 0]],
+      [['trm_crate_long', 0, 0, 0.2]],
+    ],
+    { step: 8, lane: 1.8 },
+  );
+  // Sąsiednie odcinki tej samej ściany dostają różne okładziny.
+  F.repaint(
+    55,
+    83,
+    { concrete_raw_cast: 'run1_wall_sheet' },
+    (b) => b.size.y > 2.5,
+  );
+  F.repaint(
+    133,
+    168,
+    { concrete_raw_cast: 'run32_panel' },
+    (b) => b.size.y > 2.5,
+  );
+  F.brighten(3, 82, [-6, 6], { step: 12, near: 8 });
+  F.brighten(134, 167, [-7, 7], {
+    y: 10.08,
+    step: 9,
+    near: 7,
+    indoor: '#ffe6c4',
+  });
+  // Gładkie ściany w kadrze: rury, tablice i gabloty.
+  F.hug(
+    3,
+    82,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.hug(
+    134,
+    165,
+    [
+      'mtr_citylight',
+      'blk_noticeboard',
+      'brk_pipe_wall',
+      'off_whiteboard_wall',
+    ],
+    { y: 10.08, hang: 1, lane: 1.2, reach: 24, space: 4 },
+  );
+  F.heal();
+  console.log(F.count, F.skipped.join('; '), level.lights.length);
+}
 files.set('levels/' + id, level);
 for (const [file, data] of files) {
   const path = 'src/data/' + file + '.json',

@@ -1,3 +1,4 @@
+import { ReplayChoices, choiceSchema } from '../../src/core/replayChoices';
 import { describe, expect, it, vi } from 'vitest';
 import { EventBus } from '../../src/core/events';
 import { Rng } from '../../src/core/rng';
@@ -6,7 +7,10 @@ import {
   type NodeType,
   type RunState,
 } from '../../src/core/runTypes';
-import { loadImplantDefinitions } from '../../src/progression/implants';
+import {
+  implantDefinitions,
+  loadImplantDefinitions,
+} from '../../src/progression/implants';
 import { offerReward } from '../../src/progression/rewards';
 import { RunEconomy } from '../../src/progression/runEconomy';
 import { stockShop } from '../../src/progression/shop';
@@ -21,7 +25,9 @@ const definitions = loadImplantDefinitions(
       rarity,
       tags: ['#melee'],
       modifiers: [],
-      ...(index < 3 ? { upgradesTo: `${RARITIES[index + 1]}${i}` } : {}),
+      ...(index < RARITIES.length - 1
+        ? { upgradesTo: `${RARITIES[index + 1]}${i}` }
+        : {}),
     })),
   ),
 );
@@ -48,36 +54,6 @@ function setup(
   return { run, economy, bus };
 }
 describe('run economy', () => {
-  it('elita oferuje osobny moduł razem z implantem, a zapis zachowuje tylko wybrany łup', () => {
-    expect(setup('combat').economy.offerModules()).toEqual([]);
-    const { run, bus } = setup('elite');
-    const economy = new RunEconomy(
-      run,
-      bus,
-      kuroganeSector,
-      definitions,
-      (id) => id === 'scope',
-    );
-    run.addFoundModule('ricochet');
-    const modules = economy.offerModules();
-    expect(modules.length).toBeGreaterThan(1);
-    expect(new Set(modules).size).toBe(modules.length);
-    expect(modules).not.toContain('scope');
-    expect(modules).not.toContain('ricochet');
-    expect(economy.offerModules()).toEqual(modules);
-    const implant = economy.offerReward()[0]!;
-    const chosen = modules[1]!;
-    expect(economy.chooseReward(implant, 'scope')).toBe(false);
-    expect(economy.chooseReward('invalid', chosen)).toBe(false);
-    expect(run.state.implants).toEqual([]);
-    expect(run.state.foundModules).toEqual(['ricochet']);
-    expect(economy.chooseReward(implant, chosen)).toBe(true);
-    expect(economy.chooseReward(implant, modules[0])).toBe(false);
-    run.restore(run.checkpoint());
-    expect(run.state.implants).toEqual([implant]);
-    expect(run.finish('death').foundModules).toEqual(['ricochet', chosen]);
-  });
-
   it('offers deterministic unique unowned implants without consuming the parent RNG', () => {
     const { run, economy, bus } = setup();
     const event = vi.fn();
@@ -133,14 +109,14 @@ describe('run economy', () => {
         (sum, rarity, i) => sum + (i * (weights[rarity] ?? 0)) / total,
         0,
       );
-      expect(score).toBe(type === 'combat' ? 0.35 : 1.15);
+      expect(score).toBe(type === 'combat' ? 0.35 : 1.1);
     },
   );
   it('falls back safely to credits on an exhausted pool, once', () => {
     const { run, economy } = setup('combat', new Map());
     expect(economy.offerReward()).toEqual([]);
     expect(economy.chooseReward()).toBe(true);
-    expect(run.state.credits).toBe(kuroganeSector.economy!.puzzleCredits);
+    expect(run.state.credits).toBe(kuroganeSector.economy!.emptyRewardCredits);
     expect(economy.chooseReward()).toBe(false);
   });
   it('shop prices, purchases, stock, healing cap and event are enforced', () => {
@@ -180,11 +156,11 @@ describe('run economy', () => {
     const event = vi.fn();
     bus.on('rest_used', event);
     run.addImplant('common0');
-    run.addImplant('legendary0');
+    run.addImplant('epic0');
     expect(economy.upgradeOptions()).toEqual(['common0']);
-    expect(economy.rest('upgrade', 'legendary0')).toBe(false);
+    expect(economy.rest('upgrade', 'epic0')).toBe(false);
     expect(economy.rest('upgrade', 'common0')).toBe(true);
-    expect(run.state.implants).toEqual(['rare0', 'legendary0']);
+    expect(run.state.implants).toEqual(['rare0', 'epic0']);
     expect(run.state.hp).toBe(37);
     expect(economy.rest('heal')).toBe(false);
     expect(event).toHaveBeenCalledOnce();
@@ -207,21 +183,6 @@ describe('run economy', () => {
     expect(elite.run.creditKill(3)).toBe(
       3 * kuroganeSector.economy!.creditsPerThreat,
     );
-  });
-
-  it('oferuje implant za zagadkę, a przy pustej puli przyznaje kredyty', () => {
-    const { run, economy } = setup('puzzle');
-    const [implant] = economy.offerReward();
-    expect(implant).toBeDefined();
-    expect(economy.chooseReward(implant)).toBe(true);
-    expect(run.state.implants).toEqual([implant]);
-    expect(run.state.credits).toBe(0);
-
-    const empty = setup('puzzle', new Map());
-    expect(empty.economy.offerReward()).toEqual([]);
-    expect(empty.economy.chooseReward()).toBe(true);
-    expect(empty.economy.chooseReward()).toBe(false);
-    expect(empty.run.state.credits).toBe(kuroganeSector.economy!.puzzleCredits);
   });
 });
 
@@ -274,5 +235,67 @@ it('odpoczynek i sklep liczą maksimum razem z ekwipunkiem i nie odbierają zdro
       true,
     );
     expect(run.state.hp).toBeCloseTo(107, 5);
+  }
+});
+
+it('wymienia tylko wskazaną kartę, pamięta historię przez checkpoint i odtwarza replay', () => {
+  const { run, economy } = setup('combat', implantDefinitions);
+  const original = economy.offerReward();
+  expect(run.state.implantDice).toBe(2);
+  expect(economy.reroll('missing')).toBe(false);
+  const replay = setup('combat', implantDefinitions);
+  const playback = new ReplayChoices(() => {}, true);
+  playback.bind('reroll', (id) => {
+    expect(replay.economy.reroll(id)).toBe(true);
+  });
+  const recorder = new ReplayChoices(
+    (action) => playback.play(choiceSchema.parse({ step: 1, ...action })),
+    false,
+  );
+  const swap = recorder.bind('reroll', (id) => {
+    expect(economy.reroll(id)).toBe(true);
+  });
+  swap(original[1]!);
+  const after = economy.offerReward();
+  expect(after[0]).toBe(original[0]);
+  expect(after[2]).toBe(original[2]);
+  expect(original).not.toContain(after[1]);
+  expect(replay.economy.offerReward()).toEqual(after);
+  expect(run.state.implantDice).toBe(1);
+  const bus = new EventBus();
+  const resumed = new RunManager(bus, { sector: kuroganeSector });
+  resumed.restore(run.checkpoint());
+  resumed.selectNode('node');
+  resumed.completeRoom({ hp: 37 });
+  const restored = new RunEconomy(resumed, bus, kuroganeSector);
+  expect(restored.offerReward()).toEqual(after);
+  expect(restored.reroll(after[1]!)).toBe(true);
+  swap(after[1]!);
+  expect(restored.offerReward()).toEqual(economy.offerReward());
+  expect(replay.economy.offerReward()).toEqual(economy.offerReward());
+  expect(new Set([...original, ...after, ...restored.offerReward()]).size).toBe(
+    5,
+  );
+  expect(resumed.state.implantDice).toBe(0);
+  expect(restored.reroll(after[0]!)).toBe(false);
+  expect(restored.chooseReward(after[0])).toBe(true);
+  expect(resumed.state.implantOffer).toBeUndefined();
+  expect(resumed.state.implantDice).toBe(0);
+});
+
+it('nie pobiera kostki przy wyczerpaniu puli ani w sklepie', () => {
+  for (const type of ['combat', 'shop'] as const) {
+    const { run, economy } = setup(type, new Map([...definitions].slice(0, 3)));
+    expect(economy.canReroll()).toBe(false);
+    expect(economy.reroll('common0')).toBe(false);
+    expect(run.state.implantDice).toBe(2);
+  }
+});
+
+it('przyznaje kostkę za każdy poziom Laboratorium tylko przy starcie', () => {
+  const { run } = setup();
+  for (const talents of [['spareDie'], ['spareDie', 'spareDieMaster']]) {
+    run.newRun('dice', 'classic', { talents });
+    expect(run.state.implantDice).toBe(2 + talents.length);
   }
 });

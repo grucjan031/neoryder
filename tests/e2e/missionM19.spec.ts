@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  openMissionBriefing,
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+} from './helpers';
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
 
 test('Pion — od kodów Masztu przez hamulec Idy do odprawy na peronie', async ({
@@ -32,7 +37,7 @@ test('Pion — od kodów Masztu przez hamulec Idy do odprawy na peronie', async 
   await command('hub open missions');
   const choice = page.locator('[data-mission="m19-pion"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();
