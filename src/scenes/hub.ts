@@ -172,6 +172,7 @@ import {
   npcHeight,
 } from '../world/hubNpcs';
 import type { NpcLine, NpcTexts } from '../world/hubNpcs';
+import { npcActivity } from '../world/hubNpcActivities';
 import { hubCrowd } from '../world/hubCrowd';
 import {
   HubStations,
@@ -1389,6 +1390,7 @@ export class HubScene implements Scene {
         npc,
         this.ctx.tuning.hub,
         this.ctx.rng.fork(`hub-npc-idle:${npc.id}`),
+        npcActivity(npc),
       );
       this.npcStates.push(state);
       this.npcById.set(npc.id, state);

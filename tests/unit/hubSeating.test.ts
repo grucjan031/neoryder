@@ -52,6 +52,9 @@ it('w całym klipie miednica spoczywa ±0,08 m nad siedziskiem, obie stopy na po
     );
     expect(support, `siedzisko ${npc.id}`).toBeDefined();
     const { scene } = await load('npc_civilian.glb');
+    const scale = npc.scale ?? 1;
+    const width = scale * (npc.look?.girth ?? 1);
+    scene.scale.set(width, scale, width);
     const clip = library.animations.find(({ name }) => name === npc.animation)!;
     const mixer = new AnimationMixer(scene);
     mixer.clipAction(clip).play();

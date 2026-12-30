@@ -390,8 +390,10 @@ kampanii (`after`) dochodzą po misjach.
   przy `dispose`; materiały skóry, butów, koszul, spodni i rekwizytów są wspólne (klucz: kolor).
 - **Siedziska:** dla siedzących `position` oznacza punkt na podłodze pod miednicą i środkiem siedziska.
   `seat.heightM` to wysokość jego górnej powierzchni nad tym punktem, a `seat.offset` to wektor od środka tej
-  powierzchni do korzenia modelu, w lokalnych osiach NPC. `npcRootPosition` obraca offset wraz z tułowiem,
-  zachowując miednicę nad nieruchomym stołkiem. Focus i kolider pozostają przy `position`.
+  powierzchni do korzenia modelu, w lokalnych osiach NPC. `npcRootPosition` uwzględnia `scale` oraz
+  `look.girth` w X/Z. Siedzący obraca kręgosłup, zachowując miednicę nad stołkiem i nieruchome stopy.
+  Stojący zaczyna skręt od kręgosłupa do `npcSeatedBodyMaxRad`, potem obraca całe ciało.
+  Focus i kolider pozostają przy `position`.
   Pomiar `node tools/hub/measureSeatedPose.mjs` odtwarza klipy `npc_anims.glb` na `npc_civilian.glb` (ten sam
   szkielet i skala co manekin wrogów; podeszwa liczona z `civ_boots`):
   miednica `DEF-hips` ma lokalne położenie `(0,002812; 0,543908; −0,333626) m`, podeszwa `−0,000613 m`.
@@ -450,6 +452,41 @@ położenie ramion. `look.colors` (`outer`, `shirt`, `pants`) wygrywa z `shade`.
 ma też jeden element widoczny z drugiego końca hali (naramiennik, peleryna, futro, spódnica), siatkę `<id>__garb` z
 `tools/blender/residents_garb.py`; nie znika na dystansie. Po zmianie `_looks.mjs`: `build.mjs`, potem `residents.py`.
 
+### Czynności mieszkańców i skinienie
+
+W [wieczornej kryjówce](http://127.0.0.1:5173/?scene=hub&debug=1&shift=evening) każda z tych osób ma własną pętlę zamiast ogólnych wstawek bezczynności.
+Wpisz polecenie w konsoli debug i obserwuj przez 12 s. Jeśli uczestnik właśnie mówi, poczekaj na koniec kwestii.
+Punkty obserwacji dotyczą układu wieczornego. Na innych zmianach rozstrzygają aktualna poza i zajęcie.
+
+| Postać | Czynność | Klip | Punkt obserwacji |
+| --- | --- | --- | --- |
+| Szron | Zatrzymuje patrol dłonią i wskazuje kierunek | `directPatrol` | `hub tp -23.41 -9.3 300 -12` |
+| Bajt | Sprawdza i dwukrotnie stuka w lewy nadgarstek | `checkWrist` | `hub tp 5.07 20.77 -75 -19` |
+| Bogna | Odmierza rozpiętość dłońmi, śledzi oba końce wzrokiem | `measureSpan` | `hub tp 9.23 -10.98 260 -12 5.5` |
+| Lena | Przykłada dłoń do ucha, daje znak drugą ręką | `monitorRadio` | `hub tp 9.57 17.98 15 -19` |
+| Teo | Odtwarza ruch hamowania przy pulpicie motorniczego | `pullBrake` | `hub tp -0.65 9.63 200 -19` |
+| Marek | Prezentuje towar i zaprasza do straganu | `pitchGoods` | `hub tp -10.55 8.33 200 -12` |
+| Kaja | Wyciąga dłonie do ognia i rozciera je | `warmHands` | `hub tp -15.44 -8.34 45 -19` |
+| Bruno | Rozciąga barki, unosi ręce i przechyla tułów | `stretchShoulders` | `hub tp -14.96 -8.34 315 -19` |
+| Łucja | Dwukrotnie otrzepuje rękawy | `shakeSleeves` | `hub tp 10.07 -10.32 80 -12 5.5` |
+| Wiesia | Osłania oczy dłonią i przeszukuje wzrokiem halę | `scanGallery` | `hub tp 23 -8.7 0 -12 5.5` |
+
+- `src/data/hub/npcActivities.json` przypisuje czynność do id. `npcActivitySchema` sprawdza typ pozy, czas pętli i rosnące klucze.
+  Każdy klucz to `[sekundy, [pochylenie, skręt, opuszczenie głowy, kierunek głowy], lewa, prawa]`.
+  Kąty są w stopniach. Dłoń to `null` dla pozy bazowej lub `[x, y, z, dx, dy, dz]` dla nadgarstka w cm
+  względem rzutu miednicy na podłogę i kierunku palców. +X prowadzi w lewo postaci, +Z do przodu.
+  `maxTurnRad` ogranicza obrót przy przeszkodach u Bruna i Marka.
+- `hubNpcActivity.ts` rozwiązuje ramiona przez `hubArms.ts` raz przy ładowaniu na kopii po dopasowaniu barków.
+  Pętla ma dziewięć ścieżek obrotu i domyka się na pierwszym kluczu. Korzysta z dotychczasowego miksera, fazy i tempa danej osoby,
+  bez dodatkowych siatek. Sen, leżenie, trasa, klawiatura, karabin i niezgodna poza wykluczają tę warstwę.
+  Mówienie przełącza na gestykulację. Przerwane przejście zachowuje wagi i fazę. Sprawdź `hub talk bruno` podczas rozciągania.
+- Na tym samym poziomie po złapaniu kontaktu wzrokowego w promieniu `npcNodRangeM` (2,8 m, tolerancja `npcNodConeRad` 0,65 rad)
+  wolny NPC kiwa głową raz przez `npcNodDurationS` (0,68 s, `npcNodRad` 0,21 rad). Ponowne skinienie wymaga
+  odejścia poza `npcTurnRangeM` lub zmiany piętra. Marsz, rozmowa i sterowane scenki mają pierwszeństwo.
+  `query('hubNpcHeads')` podaje `activity` i wagę `nod`. `query('npcs')` zachowuje nazwę bazowego klipu GLB.
+- `hubNpcActivities.test.ts` mierzy domknięcie, ruch kończyn i odstęp próbek głowy, łokci, dłoni i palców od bloków
+  także przy skręcie. `hubSeating.test.ts` odtwarza skalę sylwetki. Ręcznie sprawdź ubranie, palce i dekoracje bez koliderów.
+
 ### Skala, trasy i podsłuchane rozmowy
 
 - `scale` jest opcjonalne (0,55–1,15; domyślnie 1; Ola: 0,68, Staś: 0,6). Skaluje model, promień i wysokość
@@ -475,6 +512,9 @@ ma też jeden element widoczny z drugiego końca hali (naramiennik, peleryna, fu
   `npcAnimFadeS`; klipy stanów, także `PickUp_Table` i `Punch_*`, są zapętlone. Użycie miski uruchamia
   klip `Interact` Heli przy podaniu i odebraniu ramenu (patrz „Ujęcia interakcji”). Ekstraktor zeruje
   poziome translacje kości `root` w `Walk_Loop` i `Jog_Fwd_Loop`: przesunięcie pochodzi tylko z trasy.
+  Fazę tych dwóch klipów wyznacza przebyta droga interpolowana z kroku symulacji, z przesunięciem według id.
+  Pełny cykl to `npcWalkCycleM` (1,44 m) lub `npcJogCycleM` (5,5 m) razy skala modelu w osi Z.
+  Podczas sterowanej zabawy dzieci z kotem czas klipu prowadzi mikser.
 - Wstawki animacji (`NPC_IDLE_VARIETY`, `src/world/hubNpcs.ts`): NPC bez trasy, którzy nie mówią (dymek
   ani podsłuchana rozmowa), co `tuning.hub.npcIdleVarietyS` ([18, 45] s; pierwsza wstawka z losowym
   przesunięciem) grają przez `npcIdleVarietyLenS` ([3, 5] s) klip z puli bazowej (`Idle_Loop` →

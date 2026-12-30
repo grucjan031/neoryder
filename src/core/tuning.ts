@@ -4128,6 +4128,13 @@ export const tuning = {
     npcWalkSpeedMS: 1.3,
     npcWalkTurnRadS: 3,
     npcAnimFadeS: 0.25,
+    /** Droga na pełny cykl, z ruchu palców w fazie podporu klipów GLB (skala 1). */
+    npcWalkCycleM: 1.44,
+    npcJogCycleM: 5.5,
+    npcNodRangeM: 2.8,
+    npcNodDurationS: 0.68,
+    npcNodRad: 0.21,
+    npcNodConeRad: 0.65,
     /** Odstęp [min, max] s między wstawkami animacji statycznych NPC i długość [min, max] s wstawki. */
     npcIdleVarietyS: [18, 45],
     npcIdleVarietyLenS: [3, 5],

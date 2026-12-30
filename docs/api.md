@@ -2218,6 +2218,11 @@ mutują wyłącznie serializowalny stan; kontekst zawiera gracza, aktywność ro
 `NpcRuntime` przechowuje bieżącą/poprzednią pozycję i kierunek; `step(dt, player, talking)`
 jest jedynym miejscem ruchu. `HubNpcs.render(alpha, dt, camera, speaker)` interpoluje widok,
 przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
+`NpcRuntime.activity` to opcjonalna czynność z `src/data/hub/npcActivities.json` dobrana po id i pozie.
+`HubNpcs` wypieka ją na szkielecie przy ładowaniu i zastępuje nią bazowy klip do czasu rozmowy.
+`NpcRuntime` przekazuje też `previousNod` i `nod` (waga skinienia 0–1) oraz
+`previousTravelM` i `travelM` (droga po podłodze od startu w metrach) do interpolacji widoku.
+`query('hubNpcHeads')` zwraca też `activity` (id odtwarzanej czynności lub null) i `nod`.
 `npcRadius`, `npcHeight`, `npcFocusBox` i `npcRootPosition` uwzględniają skalę;
 `npcFocusBox` przyjmuje opcjonalnie bieżącą pozycję NPC.
 

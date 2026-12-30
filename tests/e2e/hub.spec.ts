@@ -1,4 +1,5 @@
 import hideout from '../../src/data/hub/hideout.json' with { type: 'json' };
+import activities from '../../src/data/hub/npcActivities.json' with { type: 'json' };
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
@@ -331,6 +332,31 @@ for (const station of hideout.stations) {
     expect(errors).toEqual([]);
   });
 }
+
+test('hub: wieczorne czynności mieszkańców ustępują rozmowie', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await openHub(page, '&shift=evening');
+  const playing = async () =>
+    Object.fromEntries(
+      (
+        (await query(page, 'hubNpcHeads')) as {
+          id: string;
+          activity: string | null;
+        }[]
+      ).map(({ id, activity }) => [id, activity]),
+    );
+  const expected = Object.fromEntries(
+    Object.entries(activities).map(([id, action]) => [id, action.id]),
+  );
+  await expect.poll(playing, { timeout: SIM_TIMEOUT }).toMatchObject(expected);
+  await command(page, 'hub talk szron');
+  await expect
+    .poll(playing, { timeout: SIM_TIMEOUT })
+    .toMatchObject({ ...expected, szron: null });
+  expect(errors).toEqual([]);
+});
 
 test('hub: NPC (pięć kluczowych postaci i mieszkańcy), spojrzenie pokazuje „Porozmawiaj” z imieniem, E daje kolejne kwestie i dymek znika po odejściu', async ({
   page,
