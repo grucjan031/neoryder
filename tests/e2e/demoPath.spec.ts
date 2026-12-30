@@ -3,6 +3,7 @@ import type { MetaState } from '../../src/core/metaTypes';
 import m01Level from '../../src/data/levels/m01-maszty.json' with { type: 'json' };
 import achievements from '../../src/data/meta/achievements.json' with { type: 'json' };
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
+import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 import m01 from '../../src/data/missions/m01-maszty.json' with { type: 'json' };
 import m02 from '../../src/data/missions/m02-punkt-kontrolny.json' with { type: 'json' };
 import m03 from '../../src/data/missions/m03-list-przewozowy.json' with { type: 'json' };
@@ -496,12 +497,14 @@ function expectRewards(
   kills: number,
 ) {
   const rules = progression.rewards;
+  const share = firstClear ? 1 : runRewards.missionRepeatMult;
   const run = after.lastRuns[0]!.rewards;
   expect(run).toEqual({
-    xp: rules.xpVictory,
+    xp: Math.round(rules.xpVictory * share),
     data:
-      Math.round(rules.dataVictory + kills * rules.dataPerKill) +
-      (firstClear?.data ?? 0),
+      Math.round(
+        Math.round(rules.dataVictory + kills * rules.dataPerKill) * share,
+      ) + (firstClear?.data ?? 0),
   });
   const badges = achievements.filter(
     (badge) =>
