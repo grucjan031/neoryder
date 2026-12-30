@@ -59,13 +59,7 @@ export function life(k, { apartments, put, decal }) {
   k.deco('blk_mat', -14, 0, 7.4);
   k.deco('blk_papers', -13.3, 0, 6.6, 0.4);
 
-  // Wyjście: mural, rzeczy wystawione przy przeprowadzce i kuchenka z butlą.
-  decal(k, 'run21_mural_courtyard', 12.215, 1.42, -5, 1.5, 2.66, Q);
-  box(k, 12.24, 2.8, -5, 0.05, 0.05, 1.6, 'neon_green', overhead);
-  k.light(12.65, 2.6, -5, COLOR.green, 5, 4.6, {
-    floorY: 0,
-    groundGlow: false,
-  });
+  // Wyjście: sprzęt z przeprowadzki i butle ekipy remontowej.
   put(k, 'blk_armchair', -15.2, 0, 7.1, Q);
   put(k, 'blk_plant', 15.45, 0, -7.85, 0);
   k.deco('blk_bags', 15.2, 0, -6.6, 0.5);
@@ -73,10 +67,8 @@ export function life(k, { apartments, put, decal }) {
 
   // Końce korytarza i klatki: murale sąsiadów na dotąd gołych ścianach, każdy z własną lampką.
   for (const [texture, x, z, w, h, yaw, tone] of [
-    ['met_mural_market', -15.785, 0, 2.5, 1.25, Q, COLOR.amber],
     ['run2_mural_koi', 15.785, 0, 2.4, 1.35, -Q, COLOR.warm],
-    ['run20_mural_fox', 15.785, -4.4, 2.7, 1.52, -Q, COLOR.warm],
-    ['met_mural_exodus', -15.785, 3.4, 2.6, 1.3, Q, COLOR.warm],
+    ['run20_mural_fox', -15.785, 3.4, 2.6, 1.46, Q, COLOR.warm],
   ]) {
     decal(k, texture, x, 1.75, z, w, h, yaw);
     const n = Math.sign(x);
@@ -91,7 +83,7 @@ export function life(k, { apartments, put, decal }) {
       'light_panel',
       overhead,
     );
-    k.light(x - n * 0.9, 2.3, z, tone, 5, 5, { floorY: 0, groundGlow: false });
+    k.light(x - n * 0.37, 2.35, z, tone, 5, 5, { floorY: 0, groundGlow: false });
   }
 
   k.arena.roomMeta({
@@ -103,9 +95,9 @@ export function life(k, { apartments, put, decal }) {
         triggers: [
           {
             kind: 'target',
-            position: vec(15.4, 0.57, -5),
-            size: vec(1.2, 1.13, 0.68),
-            model: 'pst_stove',
+            position: vec(15.4, 0.825, -5),
+            size: vec(1.3, 1.65, 0.63),
+            model: 'brk_gas_rack',
             yaw: -Q,
           },
         ],

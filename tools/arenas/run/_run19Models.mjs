@@ -817,7 +817,7 @@ function plinth() {
   const m = mesh();
   const n = 120;
   const r0 = 31.7,
-    r1 = 33.4;
+    r1 = 33.05;
   // Punkty w świetle śluzy dosunięte do jej boku, więc cokół kończy się równo na ścianie.
   const end = GATE.halfWidth + 0.08;
   const p = (a, r, y) => {
@@ -852,6 +852,11 @@ function plinth() {
     strip(WHITE, r0, 0.7, r0, 1);
     strip(WHITE, r0, 1, r0 + 0.25, 1);
     strip('bio_moss', r0 + 0.25, 0.96, r1, 0.96);
+    strip(FRAME, r1, 0.96, r1, -0.5);
+    // Przeszklenie oddziela rabatę od alejki przy wewnętrznej krawędzi cokołu.
+    strip('glass_clear', r0, 1, r0, 3.2);
+    strip(FRAME, r0, 3.2, r0, 3.25);
+    strip(FRAME, r0, 3.25, r0 + 0.08, 3.25);
   }
   return m.into(k).finish();
 }
@@ -870,10 +875,10 @@ function ground() {
     for (let i = 0; i < n; i++)
       m.quad(
         'bio_moss',
-        p(i, r * 5.55),
-        p(i, (r + 1) * 5.55),
-        p(i + 1, (r + 1) * 5.55),
-        p(i + 1, r * 5.55),
+        p(i, r * 5.5),
+        p(i, (r + 1) * 5.5),
+        p(i + 1, (r + 1) * 5.5),
+        p(i + 1, r * 5.5),
         false,
       );
   return m.into(k).finish();

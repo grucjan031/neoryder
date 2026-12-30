@@ -1,7 +1,7 @@
 import { box, cellZ, floors, panel } from './_run14Kit.mjs';
 
 export function dress(k) {
-  panel(k, 'pr_identity', 0, 7.15, 23.24, 15, 3.8, 2);
+  panel(k, 'pr_identity', 0, 7.55, 23.24, 11.6, 2.94, 2);
   panel(k, 'pr_rules', -8, 2.4, 23.26, 3.6, 2.3, 2);
   panel(k, 'pr_exit', 0, 3.9, -23.25, 4.2, 1.1);
   panel(k, 'pr_rules', 8, 2.4, -23.26, 3.6, 2.3);
@@ -21,7 +21,7 @@ export function dress(k) {
   for (const s of [-1,1]) {
     k.light(0,8.3,s*3.9,'#ffd397',26,9,{floorY:4.8,groundGlow:false});
     for (const z of [-7.1,10.9]) {
-      k.light(s*7,12.3,z,'#fff1d6',70,24,{floorY:0,groundGlow:false});
+      k.light(s*7,14.05,z,'#fff1d6',70,24,{floorY:0,groundGlow:false});
     }
     for (const z of [-13,-5,5,13]) k.decal('pr_floor_lane',s*4.05,0.008,z,1.2,4.6,s>0?0:Math.PI,'floor',0.92);
   }

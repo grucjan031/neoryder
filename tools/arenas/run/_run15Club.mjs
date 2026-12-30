@@ -30,6 +30,13 @@ function hit(k, x, y, z, w, h, d) {
   box(k, x, y + h / 2, z, w, h, d, 'metal', solidHidden);
 }
 
+function cocktailTable(k, x, y, z) {
+  k.deco('dc_cocktail_table', x, y, z);
+  hit(k, x, y, z, 0.54, 0.04, 0.54);
+  hit(k, x, y + 0.04, z, 0.1, 1.02, 0.1);
+  hit(k, x, y + 1.06, z, 0.76, 0.04, 0.76);
+}
+
 export function shell(k) {
   // Posadzki: foyer (dywan), sala (granit), zaplecze (guma), parkiet podniesiony o 6 cm.
   deck(k, R(-20, 20, 17, 26), 0, 'dc_foyer_carpet', 0.45);
@@ -352,8 +359,7 @@ function danceFloor(k) {
     [6.5, 11.5],
     [-12.6, 12.8],
   ]) {
-    k.deco('dc_cocktail_table', x, 0, z);
-    hit(k, x, 0, z, 0.8, 1.1, 0.8);
+    cocktailTable(k, x, 0, z);
   }
 }
 
@@ -401,14 +407,17 @@ function stage(k) {
     k.deco('dc_line_array', s * 8.4, 7.9, -10.2, -s * 0.25);
   }
   k.deco('dc_dj_arch', 0, STAGE_Y, -15.98);
-  hit(k, 0, STAGE_Y, -15.75, 10.2, 3.4, 0.5);
+  hit(k, 0, STAGE_Y, -15.93, 5.1, 4.4, 0.1);
+  for (const side of [-1, 1])
+    for (const [x, depth] of [[2.85, 0.26], [3.5, 0.43], [4.15, 0.6], [4.8, 0.77]])
+      hit(k, side * x, STAGE_Y, -15.98 + depth / 2, 0.65, 3.4, depth);
   k.neon(
     'dc_sign_club',
     0,
-    STAGE_Y + 2.5,
-    -15.8,
-    4.8,
-    2.4,
+    STAGE_Y + 2.1,
+    -15.72,
+    4.2,
+    2.1,
     0,
     COLOR.warm,
     0.05,
@@ -589,8 +598,7 @@ function vip(k) {
       [2.88, 'neon_amber'],
     ])
       box(k, 19.67, VIP_Y + h, mid, 0.05, 0.05, 7.6, mat, { walkable: false });
-    k.deco('dc_cocktail_table', 14.4, VIP_Y, mid - 2.9);
-    hit(k, 14.4, VIP_Y, mid - 2.9, 0.8, 1.1, 0.8);
+    cocktailTable(k, 14.4, VIP_Y, mid - 2.9);
     // Strop loży z fioletową linią.
     box(
       k,
@@ -616,14 +624,16 @@ function vip(k) {
     );
     // Kanapa U (otwarta do szyby) i stolik.
     k.deco('dc_sofa_u', 18.3, VIP_Y, mid, -Q);
-    // Siedzisko do wysokości oparcia: ciaśniejsza bryła robiła na kanapie azyl niedostępny dla wrogów.
-    hit(k, 18.75, VIP_Y, mid, 1.5, 0.96, 3.2);
-    hit(k, 17.6, VIP_Y, mid - 1.25, 1.0, 0.7, 0.7);
-    hit(k, 17.6, VIP_Y, mid + 1.25, 1.0, 0.7, 0.7);
-    k.deco('dc_lounge_table', 16.6, VIP_Y, mid, Q);
-    hit(k, 16.6, VIP_Y, mid, 0.72, 0.43, 1.3);
+    hit(k, 19.15, VIP_Y, mid, 0.7, 0.48, 3.2);
+    hit(k, 19.42, VIP_Y + 0.48, mid, 0.16, 0.48, 3.2);
+    for (const side of [-1, 1]) {
+      hit(k, 17.95, VIP_Y, mid + side * 1.25, 1.7, 0.48, 0.7);
+      hit(k, 18.1, VIP_Y + 0.48, mid + side * 1.52, 2, 0.45, 0.16);
+    }
+    k.deco('dc_lounge_table', 16.6, VIP_Y, mid - 1.25, Q);
+    hit(k, 16.6, VIP_Y, mid - 1.25, 0.72, 0.43, 1.3);
     k.deco('dc_vip_lamp', 16.6, VIP_Y + roomH, mid);
-    k.deco('dc_champagne', 16.6, VIP_Y + 0.425, mid - 0.32, Q);
+    k.deco('dc_champagne', 16.6, VIP_Y + 0.425, mid - 1.57, Q);
     // Liny przy wejściu.
     for (const s of [-1, 1])
       k.deco('dc_velvet_rope', 11.6, 0, mid + s * 1.9, Q);
@@ -678,15 +688,15 @@ function vip(k) {
   // Loża środkowa: prywatny bar naprzeciw akwarium.
   k.deco('dc_back_bar', 16.6, VIP_Y, 3.09, Math.PI);
   hit(k, 16.6, VIP_Y, 3.09, 4, 3.3, 0.52);
-  box(k, 16.2, VIP_Y + 0.52, 1.95, 2.8, 1.04, 0.5, 'dc_black_lacquer');
-  box(k, 16.2, VIP_Y + 1.07, 1.95, 3, 0.06, 0.66, 'res_nero_marble', {
+  box(k, 15.65, VIP_Y + 0.52, 2.46, 2.2, 1.04, 0.5, 'dc_black_lacquer');
+  box(k, 15.65, VIP_Y + 1.07, 2.46, 2.4, 0.06, 0.66, 'res_nero_marble', {
     walkable: false,
   });
-  box(k, 16.2, VIP_Y + 0.12, 1.69, 2.8, 0.04, 0.02, 'neon_amber', {
+  box(k, 15.65, VIP_Y + 0.12, 2.2, 2.2, 0.04, 0.02, 'neon_amber', {
     walkable: false,
   });
-  k.deco('dc_bar_clutter', 16.6, VIP_Y + 1.1, 1.95);
-  for (const x of [15.3, 16.2, 17.1]) k.deco('dc_bar_stool', x, VIP_Y, 1.35);
+  k.deco('dc_bar_clutter', 15.55, VIP_Y + 1.1, 2.46);
+  for (const x of [15.2, 16.1]) k.deco('dc_bar_stool', x, VIP_Y, 1.83);
   k.light(16.2, VIP_Y + 2.3, 1.5, COLOR.warm, 13, 5.5, {
     floorY: VIP_Y,
     groundGlow: false,
@@ -827,7 +837,7 @@ function backstage(k) {
   box(k, -12.2, 0.9, -19.85, 3.4, 0.08, 0.36, 'res_nero_marble', {
     walkable: false,
   });
-  k.neon('dc_sign_wc', -15.5, 3.15, -19.32, 2.4, 1.2, 0, COLOR.warm, 0.1);
+  k.neon('dc_sign_wc', -18.15, 2.45, -19.32, 2.4, 1.2, 0, COLOR.warm, 0.1);
   k.light(-15, 2.8, -22.2, COLOR.warm, 26, 9, {
     floorY: 0,
     flicker: { pattern: 'buzz', strength: 0.25 },
@@ -870,12 +880,12 @@ function backstage(k) {
   hit(k, 19.4, 0, -22.9, 1.08, 1.65, 2.4);
   k.deco('brk_uniform_shelf', 11.6, 0, -19.95, Math.PI);
   hit(k, 11.6, 0, -19.95, 2.4, 2.1, 0.58);
-  // Zaplecze baru i sprzętu: alkohol i kartony pod ścianą, warsztat techniczny, zapas nagłośnienia.
-  k.deco('dc_bottle_shelf', 15.1, 0, -25.76);
-  hit(k, 15.1, 0, -25.76, 4, 2.43, 0.42);
+  // Zaplecze baru i sprzętu: zapasy i kartony pod ścianą, warsztat techniczny, zapas nagłośnienia.
+  k.deco('trm_parcel_shelf_b', 15.1, 0, -25.64);
+  hit(k, 15.1, 0, -25.64, 2.42, 2.2, 0.6);
   k.deco('trm_parcel_shelf', 10.48, 0, -22, Q);
   hit(k, 10.48, 0, -22, 0.6, 2.2, 2.42);
-  k.deco('kz_tool_wall', 18, 1.35, -19.89, Math.PI, 0.9);
+  k.deco('kz_tool_wall', 18.87, 1.35, -19.89, Math.PI, 0.62);
   k.deco('brk_fridge', 17.05, 0, -20.1, Math.PI);
   hit(k, 17.05, 0, -20.1, 1.4, 2.1, 0.86);
   k.deco('dc_speaker', 10.75, 0, -25.4, 0.6);
@@ -947,7 +957,7 @@ function eggs(k) {
     'dc_ee_counter_lines',
     16.6,
     VIP_Y + 0.428,
-    vip2 + 0.2,
+    vip2 - 1.05,
     0.55,
     0.55,
     0.3,
@@ -1059,7 +1069,7 @@ export const shots = [
   view('vip-srodek', 14.2, VIP_Y, -1.2, 18, 1, -1, 12, 72),
   view('z-gory-sceny', 0, STAGE_Y, -13.8, 0, 1.5, 6, 12, 84),
   view('zaplecze', 14.5, 0, -14.5, 0, 1.6, -24, 12, 80),
-  view('eg-kreski', 15.2, VIP_Y, -0.9, 16.6, VIP_Y + 0.43, -0.6, 12, 55),
+  view('eg-kreski', 15.2, VIP_Y, -0.9, 16.6, VIP_Y + 0.43, -2.05, 12, 55),
   view('eg-lista', -3.6, 0, 22.4, -4.4, 1.25, 21.5, 12, 55),
   view('eg-serwetka', -13.6, 0, 3.6, -14.75, 1.19, 3.3, 12, 55),
 ];

@@ -82,7 +82,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  fitBodies(k.arena, undefined, (model) => model === 'met_washbasins');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

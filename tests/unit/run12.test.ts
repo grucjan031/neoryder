@@ -70,7 +70,7 @@ it('pięć stanowisk ma odrębne stroje, parametry naukowca i osiągalne kryjów
     { id: 'tvAnchor', x: -3, z: -15.8 },
     { id: 'tvCamera', x: -8.5, z: -3.8 },
     { id: 'tvDirector', x: 13.2, z: -2 },
-    { id: 'tvTechnician', x: 15.7, z: -13.6 },
+    { id: 'tvTechnician', x: 13, z: -16.8 },
     { id: 'tvAssistant', x: 12.5, z: 13.9 },
   ];
   const looks = new Set<string>();

@@ -85,7 +85,7 @@ export function furnish(k) {
         }
         if (pose === 'exercise') {
           position.x = s * 19.45;
-          position.z = z - 2.16;
+          position.z = z - 1.7;
         }
         if (dead) {
           position.x = s * 20.95;
@@ -146,7 +146,15 @@ export function furnish(k) {
     [5.8, -8],
   ]) {
     k.deco('pr_mess_table', x, 0, z);
-    box(k, x, 0.5, z, 4, 1, 2.7, 'metal', { visible: false, walkable: false });
+    const body = { visible: false, walkable: true, bullets: false };
+    // Podnóżek po zewnętrznej stronie daje drogę na blat także ścigającym.
+    // Powierzchnie dochodzą do sąsiednich węzłów siatki co 0,5 m.
+    box(k, x, 0.14, z + Math.sign(z) * 1.7, 2.5, 0.28, 0.64, 'tread_plate', { walkable: true });
+    box(k, x, 0.82, z, 3.8, 0.2, 1.52, 'metal', body);
+    for (const side of [-1, 1]) {
+      box(k, x, 0.51, z + side * 1.12, 3.8, 0.14, 0.64, 'metal', body);
+      box(k, x + side * 1.35, 0.4, z, 0.14, 0.8, 0.26, 'metal', { ...body, walkable: false });
+    }
   }
   // Full-height and waist-high cover on every combat level.
   for (const y of floors)

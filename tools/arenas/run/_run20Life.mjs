@@ -43,7 +43,7 @@ const STORIES = {
       ['blk_dining_chair', 3.4, 9.1, Math.PI],
     ],
     keep: [[6, 8, 7.6, 10.4]],
-    light: [6.4, 9, 'fire', 9],
+    light: [7.05, 9, 'fire', 9],
   },
   // Zbieracz neonów: stare szyldy z ulicy i warsztat.
   's3:0': {
@@ -52,11 +52,15 @@ const STORIES = {
       ['pst_neon_moon', 'w', 9],
       ['wh_workbench_weapons', 'e', 9.4],
     ],
-    light: [14.4, 6.4, 'violet', 12],
+    light: [15.38, 6.4, 'violet', 12],
   },
   // Parking wózków.
   's4:0': {
-    wall: [4.9, 5.7, 6.5, 7.3, 8.1].map((z) => ['ab_shopping_cart', 'w', z]),
+    wall: [4.85, 5.63, 7.7].map((z) => ['ab_shopping_cart', 'w', z]),
+    free: [
+      ['ab_shopping_cart', 17.45, 6.58, Q],
+      ['ab_shopping_cart', 18.4, 8.6, Math.PI],
+    ],
   },
   // Pralnia sąsiedzka.
   'n2:1': {
@@ -97,8 +101,8 @@ const STORIES = {
   'n6:2': {
     wall: [
       ['blk_bunk', 'w', -10],
-      ['blk_toy_chest', 'w', -7.6],
-      ['blk_kids_table', 'w', -5.6],
+      ['blk_toy_chest', 'w', -8.1],
+      ['blk_kids_table', 'w', -6.75],
     ],
   },
 };

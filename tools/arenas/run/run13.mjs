@@ -37,7 +37,7 @@ function mechanisms() {
       mode: 'repeat',
       cooldownS: 20,
       triggers: [
-        at('valve', -1.35, 1.72, 2.61, 0),
+        at('valve', -1.35, 1.72, 4.61, 0),
         at('valve', -1.6, 1.72, -24.61, Math.PI),
       ],
       effects: [

@@ -37,8 +37,8 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, y, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
   k.hazards.push(
-    { id: 'armory-ammo', kind: 'explosive_barrel', position: { x: -19.85, y: 0, z: -29.39 } },
-    { id: 'range-ammo', kind: 'explosive_barrel', position: { x: 3.35, y: 0, z: -29.39 } },
+    { id: 'range-ammo', kind: 'explosive_barrel', position: { x: -19.85, y: 0, z: -29.39 } },
+    { id: 'vestibule-ammo', kind: 'explosive_barrel', position: { x: 3.35, y: 0, z: -29.39 } },
     { id: 'laundry-arc', kind: 'electric_field', position: { x: 33.75, y: 1, z: 17.85 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.4 } },
   );
   snapToWalls(k);
@@ -67,7 +67,9 @@ export default function generate() {
   });
   fixtureFloatingLights(k.arena, { model: 'wh_ceiling_lamp' });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  const loose = ['brk_treadmill', 'brk_shower', 'met_weapon_bench', 'met_market_crates',
+    'brk_facade_a', 'brk_facade_b', 'bw_targ_noodle_cart', 'off_office_chair'];
+  fitBodies(k.arena, undefined, (model) => loose.includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

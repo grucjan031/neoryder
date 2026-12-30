@@ -213,7 +213,7 @@ export default function generate() {
     ['tvAnchor', -3, -15.8, 0],
     ['tvCamera', -8.5, -3.8, Math.PI],
     ['tvDirector', 13.2, -2, -Math.PI / 2],
-    ['tvTechnician', 15.7, -13.6, -2.5],
+    ['tvTechnician', 13, -16.8, -2.5],
     ['tvAssistant', 12.5, 13.9, -1.9],
   ])
     k.civilians.push({ id, position: vec(x, 0, z), yaw });
@@ -266,6 +266,7 @@ export default function generate() {
     },
   );
   fitBodies(k, {
+    include: ['bw_stn_queue_post_set', 'res_security_console', 'off_office_chair'],
     decor: ['res_cctv_monitor_wall', 'tv_anchor_desk', 'tv_crane'],
   });
   k.finish({

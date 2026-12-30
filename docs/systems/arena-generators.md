@@ -237,6 +237,30 @@ wyposażenia. Po zmianie geometrii sprawdź dojścia do mechanizmów oraz trasy
 z punktu startu na obie strony przeszkód. [Audyt run1–run11](../maps/audyt-2026-12-29.md#run1run11)
 opisuje przypadki do odtworzenia w grze.
 
+### Kolizje i wyposażenie run12–run22
+
+Studio run12 korzysta z `_fitBodies.mjs`. Przy stole prezenterskim kolizje
+pochodzą z modelu dekoracji. Trybuna i rusztowanie mają osobne podpory.
+Na run14–run22 `_bodyFit.mjs` po `bodyBlocks` rozpoznaje także obrócone
+obwiednie. Trzeci argument `fitBodies` włącza dodatkowe modele tylko w danej
+lokacji. Przy otwartych wnękach sprawdź wynik w przekroju. Regał run22 ma
+na dole puste lewe pole i paletę z prawej. Bryły słupów, półek i ładunku
+powstają w generatorze terminala, bo automatyczny podział wypełniał wnękę.
+
+W klubie, metrze, krypcie i pustostanie wyposażenie rozmieszczają funkcje
+poszczególnych map. Dodatkowy przebieg `finishRun` zastawiał m.in. drzwi wagonów
+i tor regału archiwistki. Przy zmianach sprawdź również dojście wrogów
+do kanap w lożach i po podnóżkach na stoły więzienne. W oceanarium dolny
+pas za meduzami zasłania punkt posiłków. Przenosząc szafę filtra, przesuń
+też zawór i źródło światła.
+
+Testy regresji są w `tests/unit/mapAuditA3.test.ts`, a punkty kontrolne
+do obejrzenia w `tests/e2e/mapWalk.spec.ts`. W trybie debug otwórz np.
+`?scene=map-walk&map=run18&debug=1` i wpisz `tp 3.5 -10.3 0 -5 3.6`,
+żeby obejrzeć dźwignię suwnicy na pomoście.
+[Audyt run12–run22](../maps/audyt-2026-12-29.md#run12run22) zawiera
+werdykty i wyniki sondy.
+
 `checkArena(arena, metadata, { profile: 'run' })` (CLI wybiera go sam dla generatorów z
 `run/`) zastępuje progi dużych aren (240–450 m, 40 000 m², ≥16 spawnów). Profil dużych
 aren jest bez zmian. Progi (`RUN_PROFILE` w `lib/check.mjs`):

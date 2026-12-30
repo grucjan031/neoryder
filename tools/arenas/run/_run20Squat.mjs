@@ -144,11 +144,13 @@ const odd = (yaw) => Math.abs(Math.sin(yaw)) > 0.5;
 /** Model z kolizją z jego obwiedni. */
 function put(k, model, x, y, z, yaw = 0) {
   const { min, max } = BOUNDS[model];
+  // Drzwiczki komody leżą płasko na ziemi przed korpusem.
+  const front = model === 'pst_cabinet' ? 0.32 : max[2];
   const cx = (min[0] + max[0]) / 2,
-    cz = (min[2] + max[2]) / 2;
+    cz = (min[2] + front) / 2;
   const w = max[0] - min[0],
     h = max[1] - min[1],
-    d = max[2] - min[2];
+    d = front - min[2];
   const cos = Math.cos(yaw),
     sin = Math.sin(yaw);
   k.deco(model, x, y, z, yaw);
@@ -526,6 +528,8 @@ function scatter(
         if (hits(keepOut(room, lv), x, z, 1, 1)) continue;
         k.deco(r() < 0.5 ? 'pst_window' : 'pst_window_b', x, y + 1, z, yaw);
         covered.push([side, c, 1]);
+        const [rx, rz] = axis === 'x' ? [1, 0.45] : [0.45, 1];
+        blocked.push([x - rx, x + rx, z - rz, z + rz]);
         if (i === 0) k.deco('pst_radiator', x, y, z, yaw);
         // Neon z ulicy sączy się przez deski: jeden akcent na pokój, barwy na przemian.
         if (accent) continue;
@@ -569,7 +573,7 @@ function scatter(
     'ab_cardboard_scatter',
     'city_trash_bags',
     'pst_door_leaf',
-    'gol_debris_b',
+    'ab_cardboard_scatter',
     'pst_debris_pile',
     'pr_tipped_stool',
     'blk_chair_fallen',
@@ -904,12 +908,12 @@ function rooms(k) {
   scatter(k, 'n4', 2, 23, {
     big: 2,
     small: 4,
-    taken: [shrine(k, 1.6, Y[2], -11, 0)],
+    taken: [shrine(k, 1.6, Y[2], -11, 0), [0, 3, -12, -8.5]],
   });
   scatter(k, 'n5', 2, 24, {
     big: 1,
     small: 3,
-    taken: [squatter(k, 'slump', 15.2, Y[2], -11.2, PI)],
+    taken: [squatter(k, 'slump', 15.2, Y[2], -11.2, PI), [8, 11, -12, -9]],
   });
   scatter(k, 'n6', 2, 25, { big: 3, small: 3 });
   for (const room of ['n2', 's1']) wallpaper(k, room, 2);
@@ -1027,7 +1031,7 @@ function roomLamps(k) {
         );
       // Dziura w stropie zajmuje środek: żarówka wisi przy ścianie, żeby pokój za rampą nie był czarny.
       if (!spot) {
-        const x = [x0 + 0.9, x1 - 0.9].find(
+        const x = [x0 + 0.72, x1 - 0.72].find(
           (v) => !hits(gaps, v, cz, 0.5, 0.5),
         );
         if (x !== undefined) hangBulb(k, x, lv, cz, LIGHT.warm, 7, 8);

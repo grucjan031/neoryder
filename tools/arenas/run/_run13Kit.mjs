@@ -114,23 +114,7 @@ function doorWall(k, z, halfWidth, height, facing) {
       box(k, s * x, 0.46, z + facing * 0.32, 0.065, 0.48, 0.06, 'neon_amber');
     }
   }
-  // Futurystyczne dwuskrzydłowe drzwi śluzy wejściowej z bursztynową listwą rygla i czytnikiem.
   if (facing < 0) {
-    const leaf = z + 1.39;
-    for (const s of [-1, 1]) {
-      box(k, s * 0.99, 1.5, leaf - 0.52, 1.94, 2.96, 0.06, 'container_navy');
-      box(k, s * 0.99, 2.22, leaf - 0.56, 1.62, 0.98, 0.045, 'lab_cleanroom_wall');
-      box(k, s * 0.99, 0.68, leaf - 0.56, 1.62, 0.98, 0.045, 'tread_plate');
-      box(k, s * 0.99, 1.46, leaf - 0.57, 1.76, 0.22, 0.05, 'machine');
-      // Bursztynowe listwy ryglowania i centralna szczelina śluzy
-      box(k, s * 0.98, 1.46, leaf - 0.602, 1.68, 0.055, 0.025, 'neon_amber');
-      box(k, s * 0.07, 1.5, leaf - 0.602, 0.055, 2.78, 0.03, 'neon_amber');
-      box(k, s * 1.84, 1.5, leaf - 0.59, 0.06, 2.78, 0.03, 'hivis');
-      // Wizjer statusu i rygle mechaniczne
-      box(k, s * 1.12, 2.28, leaf - 0.595, 0.58, 0.16, 0.025, 'light_panel');
-      box(k, s * 0.42, 2.02, leaf - 0.595, 0.24, 0.09, 0.03, 'hivis');
-      box(k, s * 0.42, 0.92, leaf - 0.595, 0.24, 0.09, 0.03, 'hivis');
-    }
     // Terminal kontroli dostępu przy prawym ościeżu śluzy
     box(k, -2.68, 1.26, z - 0.34, 0.28, 0.52, 0.14, 'machine');
     box(k, -2.68, 1.34, z - 0.42, 0.18, 0.2, 0.03, 'light_panel');

@@ -414,8 +414,8 @@ export function dress(k) {
     [-3.68, -28, 4],
     [3.68, -36, 5],
   ]) {
-    box(k, x, 0.75, z, 0.22, 1.5, 1.35, 'res_nero_marble');
-    panel(k, row, x - Math.sign(x) * 0.15, 1.3, z, 1.3, 0.65, x < 0 ? 1 : -1);
+    box(k, x, 0.84, z, 0.22, 1.68, 1.54, 'res_nero_marble');
+    panel(k, row, x - Math.sign(x) * 0.231, 1.3, z, 1.3, 0.65, x < 0 ? 1 : -1);
   }
 
   // Oświetlenie punktowe (8 źródeł przy oprawach): zasięgi dobrane tak, by nie dawać białych plam na szkle akwariów.
@@ -424,15 +424,15 @@ export function dress(k) {
   k.light(7.8, 1.5, 30.3, '#fff1d6', 9, 5.5, { groundGlow: false, floorY: 0 });
   k.light(0, 3.1, 35.0, '#ffae1a', 13, 5.4, { groundGlow: false, floorY: 0 });
   k.light(0, 6.4, 12.7, '#fff1d6', 14, 2.5, { groundGlow: false, floorY: 0 });
-  k.light(-1.6, 1.36, 2.87, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
+  k.light(-1.35, 1.36, 4.87, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
   k.light(1.6, 1.36, -9.13, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
   k.light(-1.6, 1.36, -23.13, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
 
   // Mural przekroju oceanu nad tablicą wycieczki.
-  box(k, -10, 5.35, 35.74, 9.2, 4.7, 0.1, 'hivis');
+  box(k, -10, 5.35, 35.64, 9.2, 4.7, 0.1, 'hivis');
   k.decals.push({
     texture: 'oc_mural_depth',
-    position: vec(-10, 5.35, 35.68),
+    position: vec(-10, 5.35, 35.58),
     size: { w: 9, h: 4.5 },
     surface: 'wall',
     yaw: Math.PI,
@@ -441,11 +441,11 @@ export function dress(k) {
 
   // Trzy odkrycia narracyjne: odwołana wycieczka, darczyńca i niepokorny rekin nr 19.
   for (const [x,y,w] of [[-8.2,2.1,3.3],[9,3.85,2.9]])
-    box(k, x, y, 35.74, w, 1.28, 0.12, 'metal');
-  panel(k, 0, -8.2, 2.1, 35.56, 3.4, 1.2, 2, 'oc_secrets');
-  panel(k, 1, 9.0, 3.85, 35.56, 2.8, 1.2, 2, 'oc_secrets');
-  panel(k, 2, -3.29, 1.58, -36, 2.0, 0.9, 1, 'oc_secrets');
-  box(k, -3.66, 0.8, -36, 0.5, 1.6, 2.2, 'res_nero_marble');
+    box(k, x, y, 35.64, w, 1.28, 0.12, 'metal');
+  panel(k, 0, -8.2, 2.1, 35.459, 3.4, 1.2, 2, 'oc_secrets');
+  panel(k, 1, 9.0, 3.85, 35.459, 2.8, 1.2, 2, 'oc_secrets');
+  panel(k, 2, -3.179, 1.58, -36, 2.0, 0.9, 1, 'oc_secrets');
+  box(k, -3.54, 1.04, -36, 0.48, 2.08, 2.24, 'res_nero_marble');
 }
 
 function view(name, x, z, tx, ty, tz, timeS = 12, fov = 90) {
