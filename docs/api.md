@@ -3629,6 +3629,10 @@ repairMetaState(raw: unknown): MetaState | null; // src/progression/metaRepair.t
 
 `saveMetaManager` odrzuca (`SaveRefusedError`), gdy profil w bazie zmienił się od ostatniego odczytu lub zapisu tej karty. `updatedAt` rośnie ściśle i służy jako numer wersji.
 
+## Bestiariusz
+
+`EnemyManager.spawn` emituje na końcu `enemy_spawned { id: EntityId; enemyId: string }` (`entity_spawned.kind` to tylko archetyp). `BestiaryTracker(bus, { active? })` (`progression/bestiary.ts`): `tally`, `empty`, `restore()`, `drain()`, `dispose()`; liczy spotkania (0) i zabójstwa gracza oraz sojuszników. `RunAchievementProgress.bestiary?` i `MissionSave.bestiary?` przenoszą przyrosty. Meta: `bestiary?: Record<string, number>`, `MetaManager.addBestiary(tally)`; dla debug `debugSetBestiary`, `debugResetBestiary`.
+
 ## Duch „Na czas”
 
 `SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.

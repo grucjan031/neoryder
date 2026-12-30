@@ -109,6 +109,8 @@ export interface GameEvents {
   run_started: { seed: string };
   scene_loaded: { sceneId: string };
   entity_spawned: { id: EntityId; kind: string };
+  /** Wróg z `EnemyManager`: `enemyId` to wariant z danych (`entity_spawned.kind` to tylko archetyp). */
+  enemy_spawned: { id: EntityId; enemyId: string };
   entity_despawned: { id: EntityId };
   damage_dealt: {
     distanceM?: number;

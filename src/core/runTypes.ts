@@ -94,6 +94,8 @@ export interface RunState {
 
 /** Przyrosty liczników i spełnione flagi osiągnięć z jednego runu (S4b-01). */
 export interface RunAchievementProgress {
+  /** Spotkania i zabójstwa do bestiariusza z tego runu (zbiera je ten sam tracker). */
+  bestiary?: Record<string, number>;
   counters: Record<string, number>;
   /** Id osiągnięć-flag spełnionych w runie. */
   flags: string[];

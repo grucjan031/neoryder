@@ -146,7 +146,8 @@ import { SynergySystem } from '../progression/synergies';
 import { ImplantSystem, type ImplantDefinition } from '../progression/implants';
 import { MetaManager } from '../progression/meta';
 import { currentWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
-import { updateMetaManager } from '../progression/metaSave';
+import { nextStamp, updateMetaManager } from '../progression/metaSave';
+import { addTally, BestiaryTracker } from '../progression/bestiary';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
@@ -376,6 +377,8 @@ export class Arena implements Scene {
   private readonly allyProgress = new SceneAllyProgress();
   private roundId = '';
   private roundPractice = false;
+  private bestiary?: BestiaryTracker;
+  private bestiarySave: Promise<unknown> = Promise.resolve();
   private readonly pendingRounds = new Map<string, () => Promise<void>>();
   private allyNav: AllyNavigation | null | undefined;
   private scaledWaves: { scale: number; def: WavesDefinition } = {
@@ -997,12 +1000,16 @@ export class Arena implements Scene {
       ctx.bus.on('wave_cleared', ({ wave }) => {
         this.perks.blade.waveCleared(wave);
         this.squad.restore();
+        this.saveBestiary();
         if (!this.infinite && wave === this.director.totalWaves)
           this.finishArena('victory');
       }),
     );
     this.joinSquad();
     this.startArenaRound();
+    this.bestiary = new BestiaryTracker(ctx.bus, {
+      active: () => !this.roundPractice && !this.attempt?.practice,
+    });
     this.registerCommands(playerId);
     this.emitHealth();
     this.heldItem.reset(this.loadout.startHeld);
@@ -1993,7 +2000,7 @@ export class Arena implements Scene {
                 attempt.rewards = result.rewards;
               }
               updated = meta.state.allies;
-              const stamp = Date.now();
+              const stamp = nextStamp(Date.now(), saved);
               return {
                 saveVersion: SAVE_VERSION,
                 createdAt: saved?.createdAt ?? stamp,
@@ -2008,6 +2015,7 @@ export class Arena implements Scene {
       const best = result.board[0]!;
       this.best = { wave: best.wave, elapsedS: best.elapsedS };
       attempt.settlement = 'saved';
+      this.saveBestiary();
       if (!this.disposed)
         this.buildSelect?.setBriefing(
           `${this.briefing} ${endlessRecordLabel(this.best)}`,
@@ -2141,7 +2149,27 @@ export class Arena implements Scene {
     this.roundId = `arena:${this.ctx.rng.getState()}:${this.ctx.attemptStartedAt ?? Date.now()}:${++this.attemptNumber}`;
   }
 
+  /** Dopisuje do meta spotkania i zabójstwa zebrane od ostatniego zapisu. */
+  beforeLeave(): Promise<unknown> {
+    this.saveBestiary();
+    return this.bestiarySave;
+  }
+
+  private saveBestiary(): void {
+    if (!this.bestiary || this.bestiary.empty) return;
+    const tally = this.bestiary.drain();
+    this.bestiarySave = updateMetaManager(this.metaStore, (meta) => {
+      meta.addBestiary(tally);
+      return true;
+    }).catch((error: unknown) => {
+      // Przyrosty wracają do licznika i pójdą z następnym zapisem.
+      this.bestiary?.restore(addTally(tally, this.bestiary.tally));
+      console.warn('Nie udało się zapisać bestiariusza.', error);
+    });
+  }
+
   private finishArena(outcome: 'victory' | 'death'): void {
+    this.saveBestiary();
     if (!this.roundId || this.roundPractice || !this.squad.size) return;
     const id = this.roundId;
     const allies = this.squad
@@ -2739,6 +2767,8 @@ export class Arena implements Scene {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.saveBestiary();
+    this.bestiary?.dispose();
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
     this.minimap?.dispose();

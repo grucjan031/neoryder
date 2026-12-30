@@ -327,6 +327,11 @@ describe('uszkodzone pole nie zeruje profilu', () => {
         () => {},
       ],
       [
+        'jeden licznik bestiariusza',
+        (m) => (m.bestiary = { gunner: 4, hunter: null } as never),
+        (g) => (g.bestiary = { gunner: 4 }),
+      ],
+      [
         'brak statystyk',
         (m) => Reflect.deleteProperty(m, 'stats'),
         (g) => (g.stats = createStarterMetaState().stats),

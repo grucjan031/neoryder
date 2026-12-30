@@ -1,0 +1,21 @@
+{
+  "families": [
+    { "id": "attackers", "label": "Napastnicy" },
+    { "id": "heavies", "label": "Ciężcy" },
+    { "id": "shooters", "label": "Strzelcy" },
+    { "id": "support", "label": "Wsparcie" },
+    { "id": "machines", "label": "Maszyny" },
+    { "id": "specials", "label": "Specjalni i Okazy" },
+    { "id": "bosses", "label": "Bossowie" }
+  ],
+  "factions": [
+    { "id": "kurogane", "label": "Kurogane Arms" },
+    { "id": "helix", "label": "Helixa Dynamics" },
+    { "id": "orbis", "label": "Orbis Grid" },
+    { "id": "boulevard", "label": "Bulwar" },
+    { "id": "choir", "label": "Chór" },
+    { "id": "specimens", "label": "Okazy" },
+    { "id": "simulation", "label": "Symulacja" },
+    { "id": "rogues", "label": "Zbuntowani Rezonanci" }
+  ]
+}

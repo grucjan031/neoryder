@@ -1,0 +1,73 @@
+{
+  "title": "Bestiary",
+  "hint": "An album of enemies: models, behaviour and how to fight them",
+  "loadError": "Could not load the bestiary. Refresh the page.",
+  "paths": { "menu": "Main menu", "hub": "Hideout · Trophy wall" },
+  "progress": "Discovered {done}/{total}",
+  "familyCount": "{done}/{total}",
+  "unknown": "???",
+  "unknownLine": "You have not met this enemy yet. It will appear in the album once it crosses your path.",
+  "new": "New",
+  "close": "Back",
+  "family": "Family",
+  "pick": "Pick an enemy",
+  "states": {
+    "unknown": "Unknown",
+    "met": "Encountered",
+    "identified": "Identified",
+    "studied": "Studied"
+  },
+  "ranks": { "normal": "", "elite": "Elite", "boss": "Boss" },
+  "next": {
+    "met": "Defeated: {kills}. To counter and weaknesses: {left}.",
+    "identified": "Defeated: {kills}. To full study: {left}.",
+    "studied": "Defeated: {kills}. Entry complete."
+  },
+  "sections": {
+    "line": "Behaviour",
+    "counter": "How to fight",
+    "weak": "Weaknesses",
+    "resist": "Resistances",
+    "lore": "Iskra notes",
+    "numbers": "Measurements"
+  },
+  "locked": {
+    "counter": "Counter and weaknesses after defeating: {target}.",
+    "lore": "Notes and measurements after defeating: {target}."
+  },
+  "none": "None",
+  "numbers": {
+    "health": "Health",
+    "damage": "Damage",
+    "speed": "Speed",
+    "speedValue": "{value} m/s"
+  },
+  "traits": {
+    "head": "Head",
+    "body": "Body and legs",
+    "melee": "Blade",
+    "ranged": "Firearms",
+    "back": "Back pack",
+    "radiators": "Back radiators",
+    "shield": "Front shield",
+    "deflect": "Deflects bullets",
+    "knockback": "Barely staggers",
+    "noGrab": "Cannot be grabbed",
+    "grab": "Can be grabbed",
+    "emp": "EMP"
+  },
+  "preview": {
+    "label": "Enemy model: {name}",
+    "unknownLabel": "Silhouette of an unknown enemy",
+    "scale": "Beside it: a 1.8 m human",
+    "rotate": "Rotate with the mouse or right stick",
+    "unavailable": "3D preview is not available in this browser."
+  },
+  "tabs": {
+    "label": "Trophy wall",
+    "trophies": "Trophies",
+    "bestiary": "Bestiary"
+  },
+  "summary": "Every enemy you meet goes into the album. Defeat it to learn the counter, the weaknesses and the Iskra notes.",
+  "open": "Open the album"
+}

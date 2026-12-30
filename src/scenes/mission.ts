@@ -83,6 +83,7 @@ import {
   type MissionSave,
   type SaveStore,
 } from '../core/save';
+import { settled } from '../core/settled';
 import { levelForMission, levelWaves } from '../world/levels';
 import { insideLevelZone, LevelRuntime } from '../world/levelRuntime';
 import type { LevelDefinition } from '../world/levelSchema';
@@ -116,6 +117,7 @@ import {
   updateMetaManager,
   saveMetaManager,
 } from '../progression/metaSave';
+import { addTally, BestiaryTracker } from '../progression/bestiary';
 import {
   MissionCoreHud,
   MissionRadio,
@@ -931,6 +933,7 @@ export class MissionScene implements Scene {
   private runtime!: LevelRuntime;
   private snapshot!: MissionSave & { kills: number };
   private room?: RoomScene;
+  private bestiary?: BestiaryTracker;
   private payloadRoom?: PayloadMissionRoom;
   private uplinkRoom?: UplinkMissionRoom;
   private terminal?: ReturnType<typeof terminalMessage>;
@@ -1149,6 +1152,9 @@ export class MissionScene implements Scene {
       threatLevel: this.snapshot.threatLevel,
     };
     this.restoreCountdown();
+    // Przed pokojem: jego pierwsi wrogowie mają już być spotkani.
+    this.bestiary = new BestiaryTracker(ctx.bus);
+    this.bestiary.restore(this.snapshot.bestiary);
     const switches = definition.objectives.filter(
       (o) => o.kind === 'interact' && o.disablesHazards?.length,
     );
@@ -2131,8 +2137,14 @@ export class MissionScene implements Scene {
       this.snapshot.objectives = { ...this.objectives() };
     if (this.ready && this.room)
       this.snapshot.squad = this.room.exportState().squad;
+    this.snapshotBestiary();
     const save = structuredClone(this.snapshot);
     this.enqueue(() => this.store.saveMission!(save));
+  }
+
+  private snapshotBestiary(): void {
+    if (this.bestiary && !this.bestiary.empty)
+      this.snapshot.bestiary = this.bestiary.tally;
   }
 
   private enqueue(write: () => Promise<void>): void {
@@ -3037,6 +3049,7 @@ export class MissionScene implements Scene {
     if (this.timed) {
       if (this.state === 'failed') return;
       this.state = 'failed';
+      this.saveTimedBestiary();
       this.showTimedSummary({
         s: this.snapshot.elapsedS,
         medal: null,
@@ -3053,17 +3066,26 @@ export class MissionScene implements Scene {
     this.finishPending = false;
     if (this.room) this.snapshot.squad = this.room.exportState().squad;
     this.snapshot.failed = true;
+    this.snapshotBestiary();
     const save = structuredClone(this.snapshot);
     const allies = save.squad?.map(({ id, kills }) => ({
       id,
       kills: kills ?? 0,
     }));
     this.enqueue(async () => {
-      if (allies?.length) {
+      if (allies?.length || save.bestiary) {
         await this.store.saveMission!(save);
-        await updateMetaManager(this.store, (meta) =>
-          meta.applyAllyOutcome(allies, 'death', save.attemptId),
-        );
+        await updateMetaManager(this.store, (meta) => {
+          const paid =
+            !!allies?.length &&
+            meta.applyAllyOutcome(allies, 'death', save.attemptId);
+          // Osobny znacznik: porażka nie zużywa `attemptId`, którym rozlicza się ukończenie.
+          const counted =
+            !!save.bestiary &&
+            meta.applyAllyOutcome([], 'death', `${save.attemptId}:bestiary`);
+          if (counted) meta.addBestiary(save.bestiary);
+          return paid || counted;
+        });
       }
       await this.store.clearMission!();
     });
@@ -3086,6 +3108,36 @@ export class MissionScene implements Scene {
     });
   }
 
+  /** Nieudana próba „Na czas” nie ma innego zapisu, który zabrałby ze sobą pokonanych. */
+  private saveTimedBestiary(): void {
+    if (!this.bestiary || this.bestiary.empty) return;
+    const tally = this.bestiary.drain();
+    this.enqueue(async () => {
+      try {
+        await updateMetaManager(this.store, (meta) => {
+          meta.addBestiary(tally);
+          return true;
+        });
+      } catch (error) {
+        this.bestiary?.restore(addTally(tally, this.bestiary.tally));
+        throw error;
+      }
+    });
+  }
+
+  async beforeLeave(): Promise<void> {
+    await this.saving;
+    if (this.timed && this.state === 'failed') this.saveTimedBestiary();
+    await this.saving;
+  }
+
+  private leaveTimed(url: string): void {
+    void settled(
+      this.beforeLeave(),
+      this.ctx.tuning.run.rewardSaveTimeoutS,
+    ).then(() => this.navigate(url));
+  }
+
   private showTimedSummary(
     result: Parameters<typeof showRaceSummary>[1],
   ): void {
@@ -3096,7 +3148,7 @@ export class MissionScene implements Scene {
       { ...result, splits },
       {
         retry: () =>
-          this.navigate(
+          this.leaveTimed(
             `?${new URLSearchParams({
               scene: 'mission',
               mission: this.definition.id,
@@ -3104,7 +3156,7 @@ export class MissionScene implements Scene {
               seed: this.snapshot.seed,
             })}`,
           ),
-        back: () => this.navigate('?scene=hub'),
+        back: () => this.leaveTimed('?scene=hub'),
       },
     );
   }
@@ -3124,6 +3176,7 @@ export class MissionScene implements Scene {
             this.snapshot.elapsedS,
             date,
           );
+          meta.addBestiary(this.bestiary?.tally);
           return true;
         });
       } catch (error) {
@@ -3171,6 +3224,13 @@ export class MissionScene implements Scene {
         threatLevel: this.snapshot.threatLevel,
         implants: this.snapshot.implants,
         damage: { melee: 0, power: 0, gun: 0, other: 0 },
+        ...(this.snapshot.bestiary && {
+          achievements: {
+            counters: {},
+            flags: [],
+            bestiary: this.snapshot.bestiary,
+          },
+        }),
       };
       const result = meta.applyRun(summary, this.snapshot.attemptId);
       const claimed = result.applied
@@ -3886,6 +3946,7 @@ export class MissionScene implements Scene {
     for (const entry of this.active.values()) entry.dispose();
     this.active.clear();
     if (this.level?.ambience) this.ctx.audio?.setAmbience(null);
+    this.bestiary?.dispose();
     this.room?.dispose();
     this.radio?.dispose();
     this.hintPanel?.dispose();

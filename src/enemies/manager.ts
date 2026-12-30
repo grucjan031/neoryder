@@ -407,6 +407,7 @@ export class EnemyManager {
     this.enemies.push(enemy);
     if (options.traits) this.traits.spawn(enemy, options.traits);
     this.director?.squad?.spawn(enemy);
+    this.ctx.bus.emit('enemy_spawned', { id: enemy.id, enemyId: id });
     return enemy;
   }
   step(dt: number, navigation?: ArenaNavigation): void {

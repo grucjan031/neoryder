@@ -1,0 +1,5 @@
+{
+  "identified": { "normal": 3, "elite": 1, "boss": 1 },
+  "studied": { "normal": 15, "elite": 3, "boss": 3 },
+  "countsWithoutKiller": ["swarmNest"]
+}

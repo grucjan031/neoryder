@@ -5,6 +5,8 @@ import { MetaManager } from '../progression/meta';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import data from '../data/ui/run.pl.json';
 import { BuildSelect } from './buildSelect';
+import bestiaryText from '../data/ui/bestiary.pl.json';
+import type { BestiaryScreen } from './bestiary/bestiaryScreen';
 import { SettingsScreen } from './settingsScreen';
 import { getSplashes, splashUrl } from './splash';
 import settingsText from '../data/ui/settings.pl.json';
@@ -80,6 +82,7 @@ export class MainMenu {
   private disposed = false;
   private settings: SettingsScreen | null = null;
   private removeModesLayer: (() => void) | null = null;
+  private bestiary: BestiaryScreen | null = null;
 
   constructor(options: MainMenuOptions) {
     const t = text.mainMenu;
@@ -161,6 +164,32 @@ export class MainMenu {
       'secondary',
       t.settingsHint,
     );
+    // Album czyta stan meta przy każdym otwarciu: run mógł coś dopisać. Kod albumu (three, rejestr
+    // wrogów) wczytuje się dopiero tutaj, żeby nie opóźniać startu menu.
+    const openBestiary = async (): Promise<void> => {
+      const [save, code] = await Promise.allSettled([
+        saveStore.loadMeta(),
+        import('./bestiary/bestiaryScreen'),
+      ]);
+      if (this.disposed || this.bestiary) return;
+      if (save.status === 'rejected' || code.status === 'rejected') {
+        status.textContent =
+          save.status === 'rejected' ? t.saveError : bestiaryText.loadError;
+        return;
+      }
+      this.bestiary = new code.value.BestiaryScreen({
+        tally: save.value?.meta.bestiary,
+        path: bestiaryText.paths.menu,
+        onClose: () => (this.bestiary = null),
+      });
+    };
+    const bestiaryButton = button(
+      bestiaryText.title,
+      () => void openBestiary(),
+      'secondary',
+      bestiaryText.hint,
+    );
+    bestiaryButton.dataset.bestiary = '';
     const tutorial = button(
       tutorialText.title,
       () => navigate(`?${query('tutorial')}`),
@@ -197,6 +226,7 @@ export class MainMenu {
       primary,
       status,
       modesButton,
+      bestiaryButton,
       settingsButton,
       tutorial,
       mapTests,
@@ -420,6 +450,7 @@ export class MainMenu {
       });
     this.ready = Promise.all([runReady, metaReady]).then(() => {});
     hub.focus();
+    if (debug && options.params?.get('bestiary') === '1') void openBestiary();
   }
 
   dispose(): void {
@@ -428,6 +459,7 @@ export class MainMenu {
     this.removeModesLayer = null;
     this.builds?.dispose();
     this.settings?.dispose();
+    this.bestiary?.close();
     this.root.remove();
   }
 }

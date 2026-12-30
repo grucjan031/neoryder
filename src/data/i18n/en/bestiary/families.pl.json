@@ -1,0 +1,21 @@
+{
+  "families": [
+    { "id": "attackers", "label": "Attackers" },
+    { "id": "heavies", "label": "Heavies" },
+    { "id": "shooters", "label": "Shooters" },
+    { "id": "support", "label": "Support" },
+    { "id": "machines", "label": "Machines" },
+    { "id": "specials", "label": "Specialists and Specimens" },
+    { "id": "bosses", "label": "Bosses" }
+  ],
+  "factions": [
+    { "id": "kurogane", "label": "Kurogane Arms" },
+    { "id": "helix", "label": "Helixa Dynamics" },
+    { "id": "orbis", "label": "Orbis Grid" },
+    { "id": "boulevard", "label": "The Boulevard" },
+    { "id": "choir", "label": "The Choir" },
+    { "id": "specimens", "label": "Specimens" },
+    { "id": "simulation", "label": "Simulation" },
+    { "id": "rogues", "label": "Rogue Resonants" }
+  ]
+}

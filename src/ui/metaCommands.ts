@@ -3,6 +3,7 @@ import { registerAllyProgressCommands } from '../allies/sceneProgress';
 import type { MetaManager } from '../progression/meta';
 import { saveMetaManager } from '../progression/metaSave';
 import { powerShop } from '../progression/powerShop';
+import { bestiaryContent, bestiaryRules } from '../progression/bestiary';
 import { openKlaser } from './klaser/klaser';
 import rewardChoiceText from '../data/ui/runRewardChoice.pl.json';
 
@@ -275,6 +276,23 @@ export function registerMetaCommands(
     });
     return 'Klaser otwarty.';
   });
+  register(
+    'bestiary',
+    'bestiary all|reset|<id> <liczba> — odsłoń lub wyczyść bestiariusz',
+    ([target = '', ...rest]) => {
+      const known = bestiaryContent.entries;
+      const kills = amount(rest);
+      if (target === 'reset') manager.debugResetBestiary();
+      else if (target === 'all') {
+        const most = Math.max(...Object.values(bestiaryRules.studied));
+        for (const { id } of known) manager.debugSetBestiary(id, most);
+      } else if (known.some((entry) => entry.id === target) && kills !== null)
+        manager.debugSetBestiary(target, kills);
+      else return 'Użycie: bestiary all|reset|<id wroga> <liczba ≥ 0>';
+      persist();
+      return `Bestiariusz: ${Object.keys(manager.state.bestiary ?? {}).length}/${known.length}`;
+    },
+  );
   register('meta reset', 'meta reset — stan startowy meta', () => {
     manager.debugReset();
     persist();

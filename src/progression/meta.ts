@@ -44,6 +44,8 @@ import {
   mergeProgress,
   summaryProgress,
 } from './achievements';
+import { addTally } from './bestiary';
+import type { BestiaryTally } from './bestiary';
 import {
   ACHIEVEMENT_COUNTERS,
   MAX_RUN_COUNTER,
@@ -951,6 +953,7 @@ export class MetaManager {
     // Postęp z podsumowania liczy tu `MetaManager`; tracker dostarcza tylko przyrosty ze zdarzeń
     // (tylko znane liczniki i flagi zdarzeniowe, ograniczone wartości).
     const tracked = summary.achievements;
+    this.addBestiary(tracked?.bestiary);
     const achievements = this.addAchievementProgress(
       mergeProgress(summaryProgress(summary), {
         counters: tracked?.counters ?? {},
@@ -1111,6 +1114,22 @@ export class MetaManager {
   setHubRecord(id: string, score: number): void {
     const records = (this.current.hubRecords ??= {});
     records[id] = Math.max(records[id] ?? 0, score);
+  }
+
+  /** Dolicza spotkania i zabójstwa do bestiariusza. */
+  addBestiary(tally: BestiaryTally | undefined): void {
+    if (tally && Object.keys(tally).length > 0)
+      addTally((this.current.bestiary ??= {}), tally);
+  }
+
+  /** Ustawia licznik jednego wroga (konsola debug). */
+  debugSetBestiary(id: string, kills: number): void {
+    (this.current.bestiary ??= {})[id] = kills;
+  }
+
+  /** Zeruje bestiariusz (konsola debug). */
+  debugResetBestiary(): void {
+    delete this.current.bestiary;
   }
 
   /** Kupuje następny stopień placówki kryjówki. */

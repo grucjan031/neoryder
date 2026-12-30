@@ -58,6 +58,7 @@ it('bez debug menu nie pokazuje Nowy run (presety), seeda ani wyboru buildu', as
     'Kryjówka',
     'Kontynuuj run',
     'Tryby',
+    'Bestiariusz',
     'Ustawienia',
     'Samouczek',
     'Testy map',

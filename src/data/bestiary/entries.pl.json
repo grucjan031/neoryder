@@ -1,0 +1,570 @@
+{
+  "entries": [
+    {
+      "id": "assaulter",
+      "family": "attackers",
+      "faction": "kurogane",
+      "line": "Biegnie prosto na ciebie i tnie pałką elektryczną po krótkim zamachu.",
+      "counter": "Uskocz poza zasięg albo sparuj cios, a potem od razu odpowiedz ostrzem.",
+      "lore": "Najtańsza pozycja w budżecie ochrony Kurogane Arms. Rekrutują ich tysiącami i szkolą przez dwa tygodnie."
+    },
+    {
+      "id": "hunter",
+      "family": "attackers",
+      "faction": "kurogane",
+      "line": "Szybki tropiciel, który nie gubi śladu i zawsze zachodzi z boku.",
+      "counter": "Nie uciekaj: obróć się do niego, sparuj szybki cios i dobij, zanim odskoczy.",
+      "lore": "Czujnik na grzbiecie zapamiętuje zapach, ciepło i chód celu. Kurogane wypuszcza ich za tymi, którzy zniknęli z rejestrów."
+    },
+    {
+      "id": "rozstrojony",
+      "name": "Rozstrojony",
+      "family": "attackers",
+      "faction": "choir",
+      "line": "Człowiek po nieudanym strojeniu, który rzuca się na ciebie szybciej niż zwykły żołnierz.",
+      "counter": "Cofnij się o krok, poczekaj na zamach i sparuj albo uskocz.",
+      "lore": "Chór szukał w nich Rezonansu i nie znalazł. Zostały im drżące ręce, biała półmaska i jedna myśl powtarzana w kółko."
+    },
+    {
+      "id": "bomber",
+      "name": "Kamikadze",
+      "family": "attackers",
+      "faction": "boulevard",
+      "line": "Podbiega z ładunkiem i po krótkim sygnale wysadza się w promieniu 3 m.",
+      "counter": "Zabij go z daleka, zanim zacznie sygnalizować; w trakcie sygnału uciekaj, bo wybuch nastąpi także po jego śmierci.",
+      "lore": "Na Bulwarze dług można spłacić na wiele sposobów. Ten jest ostatni."
+    },
+    {
+      "id": "leaper",
+      "name": "Skoczek",
+      "family": "attackers",
+      "faction": "kurogane",
+      "line": "Skacze z kilku metrów w miejsce, w którym stałeś w chwili wybicia.",
+      "counter": "Zrób unik w bok, gdy odbije się od ziemi, i uderz, zanim dojdzie do siebie.",
+      "lore": "Siłowniki w kolanach Kurogane testowało na ochotnikach. Ochotników szybko zabrakło."
+    },
+    {
+      "id": "bladeDancer",
+      "name": "Ostrzarz",
+      "family": "attackers",
+      "faction": "kurogane",
+      "line": "Tnie dwoma ostrzami szybko i często, ale każdy cios jest słaby.",
+      "counter": "Paruj po kolei: zamach jest krótki, a udane parowanie otwiera drogę do kontry.",
+      "lore": "Kiedyś tancerze z klubów Dzielnicy Neonów. Kurogane kupiło ich kontrakty razem z odruchami."
+    },
+    {
+      "id": "chainer",
+      "name": "Łańcuchowiec",
+      "family": "attackers",
+      "faction": "boulevard",
+      "line": "Z kilku metrów zarzuca hak i przyciąga cię pod cios.",
+      "counter": "Zejdź z linii haka albo zadaj mu obrażenia w trakcie zamachu, żeby przerwać rzut.",
+      "lore": "Hak zabrał z doków razem z wyciągarką. Twierdzi, że ludzi ładuje się łatwiej niż skrzynie."
+    },
+    {
+      "id": "shade",
+      "name": "Cień",
+      "family": "attackers",
+      "faction": "choir",
+      "line": "Niemal niewidzialny, ujawnia się dopiero, gdy atakuje albo dostaje.",
+      "counter": "Wypatruj drgającego powietrza i zarysu, tnij w chwili zamachu.",
+      "lore": "Chór mówi, że Cienie wyciszyły się tak głęboko, że nawet światło ich nie słyszy. Technicy mówią o wojskowym płaszczu maskującym."
+    },
+    {
+      "id": "monk",
+      "name": "Mnich Chóru",
+      "family": "attackers",
+      "faction": "choir",
+      "line": "Uskakuje w bok, gdy w niego celujesz albo strzelasz, i skraca dystans.",
+      "counter": "Sprowokuj unik jednym strzałem i dopiero potem uderz serią albo dopadnij go ostrzem z bliska.",
+      "lore": "Mnisi ćwiczą latami, żeby wyczuwać zamiar strzału. Twierdzą, że to Rezonans, choć żaden z nich nim nie włada."
+    },
+    {
+      "id": "tunnelRat",
+      "name": "Szczur tunelowy",
+      "family": "attackers",
+      "faction": "boulevard",
+      "line": "Zakopuje się i po krótkim ostrzeżeniu wynurza kilka metrów od ciebie.",
+      "counter": "Gdy zobaczysz poruszoną ziemię, odwróć się w tamtą stronę i celuj nisko.",
+      "lore": "Mieszkają w starych kanałach technicznych i znają je lepiej niż mapy miasta. Na powierzchnię wychodzą tylko po łup."
+    },
+    {
+      "id": "executor",
+      "family": "heavies",
+      "faction": "kurogane",
+      "line": "Wielki siepacz, który odbija lekkie cięcia i bije ciosami, których nie da się zablokować.",
+      "counter": "Unikaj ciężkiego ciosu (bursztynowa zapowiedź), a potem uderz ciężko albo strzelaj.",
+      "lore": "Wysyłają go tam, gdzie Kurogane nie chce zostawiać świadków. Raport po jego wizycie ma zwykle jedno zdanie."
+    },
+    {
+      "id": "shielder",
+      "family": "heavies",
+      "faction": "kurogane",
+      "line": "Idzie za dużą tarczą, która zatrzymuje pociski i cięcia z przodu.",
+      "counter": "Naładuj ciężki cios, żeby opuścić tarczę, albo zajdź go z boku.",
+      "lore": "Tarcze pochodzą z tłumienia zamieszek na Bulwarze. Kurogane nigdy nie przemalowało na nich rys."
+    },
+    {
+      "id": "chimera",
+      "family": "heavies",
+      "faction": "specimens",
+      "line": "Kroczy powoli, po czym nagle rusza sprintem i bije łapami.",
+      "counter": "Uskocz przed zamachem, a gdy straci orientację i zacznie się rozglądać, kontratakuj.",
+      "lore": "Wyszła z kriokokonu w laboratorium, którego oficjalnie nie ma. Czasem rzuca się także na swoich strażników."
+    },
+    {
+      "id": "ram",
+      "name": "Taran",
+      "family": "heavies",
+      "faction": "boulevard",
+      "line": "Po zapowiedzi szarżuje po prostej i nie potrafi skręcić.",
+      "counter": "Uskocz w bok; jeśli wpadnie na ścianę, stoi ogłuszony i możesz bić bez obaw.",
+      "lore": "Były zawodnik nielegalnych walk z metalową płytą wszytą w czaszkę. Przegrywał tylko ze ścianami."
+    },
+    {
+      "id": "crusher",
+      "name": "Miażdżyciel",
+      "family": "heavies",
+      "faction": "kurogane",
+      "line": "Uderza młotem o ziemię i posyła falę, która rani i spowalnia w promieniu 5 m.",
+      "counter": "Przeskocz falę, gdy tylko ją zobaczysz, albo trzymaj się poza jej zasięgiem.",
+      "lore": "Młot to przerobiony kafar z placu budowy siedziby Kurogane. Nikt nie pytał, co robi na służbie."
+    },
+    {
+      "id": "carapace",
+      "name": "Pancernik",
+      "family": "heavies",
+      "faction": "helix",
+      "line": "Kryje przód pod skorupą i szeroką tarczą, która zatrzymuje pociski i lekkie cięcia.",
+      "counter": "Zajdź go od tyłu i bij w świecący plecak albo przebij tarczę ciężkim ciosem.",
+      "lore": "Skorupa to prototyp Helixy do pracy w skażonych halach. Filtry z niej usunięto, płyty zostały."
+    },
+    {
+      "id": "colossus",
+      "name": "Kolos",
+      "family": "heavies",
+      "faction": "orbis",
+      "line": "Olbrzym, który z dystansu rzuca ciężkimi skrzyniami wybuchającymi przy upadku.",
+      "counter": "Zejdź z miejsca upadku albo zestrzel skrzynię w locie; z bliska obchodź go i celuj w głowę.",
+      "lore": "Orbis Grid zatrudnia go oficjalnie jako operatora przeładunku. W papierach nie ma słowa o tym, co i na kogo przeładowuje."
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "family": "heavies",
+      "faction": "orbis",
+      "line": "Stawia przed sobą barierę energetyczną i strzela zza niej.",
+      "counter": "Zajdź go z boku i zniszcz emiter na plecach, a bariera zgaśnie.",
+      "lore": "Ruchomy punkt kontrolny Orbis Grid. Gdzie stanie, tam kończy się ulica."
+    },
+    {
+      "id": "gunner",
+      "family": "shooters",
+      "faction": "kurogane",
+      "line": "Strzela krótkimi seriami ze średniego dystansu i szuka osłon.",
+      "counter": "Przerwij linię ostrzału osłoną albo odbij pociski ostrzem i podejdź w przerwie.",
+      "lore": "Karabin wydaje mu Kurogane Arms, a jego koszt potrąca z pensji. Dlatego strzela oszczędnie."
+    },
+    {
+      "id": "helixGuard",
+      "family": "shooters",
+      "faction": "helix",
+      "line": "Elitarny ochroniarz z grubym pancerzem, który słabo znosi cięcia.",
+      "counter": "Skróć dystans za osłonami i tnij ostrzem: wręcz boli go wyraźnie bardziej niż kule.",
+      "lore": "Helixa płaci trzy razy więcej niż Kurogane i kupuje za to lojalność, która kończy się razem z kontraktem."
+    },
+    {
+      "id": "sniper",
+      "family": "shooters",
+      "faction": "orbis",
+      "line": "Znaczy cię laserem, po chwili zamraża linię i oddaje bardzo mocny strzał.",
+      "counter": "Zejdź z linii po jej zamrożeniu albo sparuj; sam blok nie zmniejszy obrażeń.",
+      "lore": "Orbis Grid widzi każde okno w mieście. Snajper dostaje tylko numer i piętro."
+    },
+    {
+      "id": "grenadier",
+      "name": "Granatnik",
+      "family": "shooters",
+      "faction": "boulevard",
+      "line": "Lobuje granaty, które wybuchają po chwili i ranią wszystkich w pobliżu.",
+      "counter": "Wyjdź z czerwonego kręgu albo zestrzel granat, najlepiej gdy leci nad jego kolegami.",
+      "lore": "Granaty składa sam na zapleczu warsztatu przy Bulwarze. Brakuje mu dwóch palców i twierdzi, że to norma."
+    },
+    {
+      "id": "heavyGunner",
+      "name": "Ciężki karabin",
+      "family": "shooters",
+      "faction": "kurogane",
+      "line": "Powolny strzelec z wielolufowym karabinem i bardzo długimi seriami.",
+      "counter": "Schowaj się na czas serii i zajdź go z boku w przerwie, bo obraca się ociężale.",
+      "lore": "Magazynek na plecach waży tyle co człowiek. Kurogane liczy, że nikt nie zdąży dobiec."
+    },
+    {
+      "id": "shotgunner",
+      "name": "Strzelba",
+      "family": "shooters",
+      "faction": "boulevard",
+      "line": "Podchodzi blisko i sypie szerokim rozrzutem.",
+      "counter": "Trzymaj go na dystans i atakuj, gdy przeładowuje; z daleka jego śrut niewiele robi.",
+      "lore": "Pilnuje bram gangów za udział w utargu. Nie celuje, bo nie musi."
+    },
+    {
+      "id": "flamer",
+      "name": "Miotacz",
+      "family": "shooters",
+      "faction": "kurogane",
+      "line": "Zieje stożkiem ognia na kilka metrów i podpala.",
+      "counter": "Trzymaj się dalej niż 7 m albo wyjdź z boku stożka i ukarz go w przerwie.",
+      "lore": "Kurogane nazywa to czyszczeniem stanowisk. Po czyszczeniu nie zostaje ani stanowisko, ani dane."
+    },
+    {
+      "id": "mortarman",
+      "name": "Moździerzowiec",
+      "family": "shooters",
+      "faction": "orbis",
+      "line": "Ostrzeliwuje z daleka, także zza murów, zaznaczając miejsce upadku.",
+      "counter": "Opuść zaznaczony krąg i podejdź blisko: z bliska moździerz jest bezużyteczny.",
+      "lore": "Strzela według współrzędnych z sieci Orbis Grid i nigdy nie ogląda celu. Śpi podobno spokojnie."
+    },
+    {
+      "id": "spotter",
+      "name": "Znacznik",
+      "family": "shooters",
+      "faction": "orbis",
+      "line": "Sam nie strzela, ale laserem oznacza cię, a wtedy dostajesz większe obrażenia.",
+      "counter": "Zabij go pierwszego albo przerwij linię wzroku, zanim laser się zablokuje.",
+      "lore": "Sprzedaje Orbis Grid oczy na godziny. Jeden dobrze oznaczony cel to premia za cały tydzień."
+    },
+    {
+      "id": "rocketeer",
+      "name": "Rakietnik",
+      "family": "shooters",
+      "faction": "boulevard",
+      "line": "Odpala wolne rakiety, które skręcają za tobą.",
+      "counter": "Zestrzel rakietę albo zrób ostry zwrot; najlepiej przyprowadź ją w jego własnych ludzi.",
+      "lore": "Kupił wyrzutnię z demobilu razem ze skrzynką wadliwych głowic. Którymi strzela, sam nie wie."
+    },
+    {
+      "id": "pistolero",
+      "name": "Pistolero",
+      "family": "shooters",
+      "faction": "choir",
+      "line": "Ruchliwy strzelec z dwoma pistoletami, który sypie pociskami na przemian.",
+      "counter": "Ma mało zdrowia: odbij kilka pocisków albo dopadnij go jednym zrywem.",
+      "lore": "Uważa strzelaninę za pieśń na dwa głosy. Chór przyjął go, bo trzyma rytm."
+    },
+    {
+      "id": "minelayer",
+      "name": "Minerka",
+      "family": "shooters",
+      "faction": "boulevard",
+      "line": "Strzela i rozkłada miny na twojej drodze.",
+      "counter": "Patrz pod nogi i zestrzeliwuj miny; wybuch rani także ją i jej kolegów.",
+      "lore": "Kiedyś rozbierała niewypały dla dzielnicy. Teraz robi to samo w drugą stronę."
+    },
+    {
+      "id": "helixMedic",
+      "nameKey": "medic",
+      "family": "support",
+      "faction": "helix",
+      "line": "Leczy wrogów wiązką i rzuca trującą mgłę.",
+      "counter": "Zabij go pierwszego; mocne trafienie przerywa leczenie, a z mgły trzeba wyjść.",
+      "lore": "Przysięgę lekarską zastąpiła mu klauzula o poufności. Leczy tylko tych, którzy figurują w polisie Helixy."
+    },
+    {
+      "id": "poisoner",
+      "name": "Truciciel",
+      "family": "support",
+      "faction": "helix",
+      "line": "Rzuca pojemniki, które zostawiają chmurę trucizny.",
+      "counter": "Nie walcz w chmurze: wyjdź z niej i dopadnij go, bo z bliska prawie nie ma czym się bronić.",
+      "lore": "Testuje dla Helixy środki, których nie wolno testować. Notuje wyniki nawet w trakcie strzelaniny."
+    },
+    {
+      "id": "warden",
+      "name": "Osłaniacz",
+      "family": "support",
+      "faction": "orbis",
+      "line": "Otacza najbliższego sojusznika energetyczną tarczą.",
+      "counter": "Zabij Osłaniacza, zamiast przebijać się przez bańkę.",
+      "lore": "Ubezpiecza mienie Orbis Grid. W jego umowie ludzie liczą się jako mienie."
+    },
+    {
+      "id": "signaler",
+      "name": "Sygnalista",
+      "family": "support",
+      "faction": "kurogane",
+      "line": "Jego aura przyspiesza wrogów i skraca przerwy między ich atakami.",
+      "counter": "Zabij go jako pierwszego, zanim cała grupa dopadnie cię naraz.",
+      "lore": "Nadaje rozkazy prosto do implantów w karkach. Kto je ma, nie może nie posłuchać."
+    },
+    {
+      "id": "caller",
+      "name": "Wzywacz",
+      "family": "support",
+      "faction": "orbis",
+      "line": "Regularnie przyzywa drony bojowe.",
+      "counter": "Dopadnij go szybko, inaczej drony będą wracać bez końca.",
+      "lore": "Ma abonament na wsparcie powietrzne Orbis Grid. Płaci za każdego zestrzelonego drona, więc bardzo tego nie lubi."
+    },
+    {
+      "id": "engineer",
+      "name": "Inżynier",
+      "family": "support",
+      "faction": "boulevard",
+      "line": "Rozstawia wieżyczki na polu walki.",
+      "counter": "Uderz go mocno w trakcie montażu, żeby go przerwać, i zabij, zanim postawi kolejną.",
+      "lore": "Składa wieżyczki z części kradzionych Orbis Grid. Gwarancji nie udziela nikomu."
+    },
+    {
+      "id": "jammer",
+      "name": "Zagłuszacz",
+      "family": "support",
+      "faction": "orbis",
+      "line": "Otacza się strefą, w której nie działają twoje moce.",
+      "counter": "Wyjdź poza kopułę albo walcz w niej bronią i ostrzem, aż go zabijesz.",
+      "lore": "Orbis Grid zbudował zagłuszacze na długo przed tym, jak przyznał, że Rezonanci istnieją. O tym drugim nadal milczy."
+    },
+    {
+      "id": "turret",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Jeździ, zatrzymuje się, celuje i strzela serią; nie da się jej odrzucić ani chwycić.",
+      "counter": "Zejdź za osłonę na czas serii i zajdź ją z boku.",
+      "lore": "Miejski model do pilnowania parkingów. Oprogramowanie podmienione, mandaty teraz wystawia ołowiem."
+    },
+    {
+      "id": "drone",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Lata wokół ciebie i strzela seriami.",
+      "counter": "Zestrzel go, odbij pociski albo ściągnij go Chwytem.",
+      "lore": "W mieście lata ich więcej niż ptaków. Ludzie przestali podnosić głowy."
+    },
+    {
+      "id": "hacker",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Dron, który po wycelowaniu wiązki na chwilę wyłącza twoje moce.",
+      "counter": "Trafienie w trakcie celowania przerywa wiązkę, a ściana ją zatrzymuje.",
+      "lore": "Orbis Grid nazywa go serwisantem zdalnym. Serwis polega na wyłączeniu klienta."
+    },
+    {
+      "id": "swarmNest",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Chmara maleńkich dronów, z których naraz atakują najwyżej dwa.",
+      "counter": "Użyj broni z rozrzutem, mocy obszarowej albo EMP, które strąca kule na ziemię.",
+      "lore": "Każda kula ma procesor słabszy niż zegarek. Razem potrafią zapamiętać twarz."
+    },
+    {
+      "id": "bombDrone",
+      "name": "Dron bombowy",
+      "family": "machines",
+      "faction": "boulevard",
+      "line": "Nurkuje na ciebie i wybucha.",
+      "counter": "Zestrzel go, zanim zacznie pikować, albo odskocz z miejsca uderzenia.",
+      "lore": "Ktoś przywiązał ładunek do drona dostawczego. Aplikacja nadal pyta o ocenę przesyłki."
+    },
+    {
+      "id": "spider",
+      "name": "Pająk",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Przeskakuje między pozycjami i strzela; korpus i nogi ma mocno opancerzone.",
+      "counter": "Celuj w świecący odwłok, to jego słaby punkt.",
+      "lore": "Serwisował rurociągi, dopóki Orbis Grid nie dopisał mu uzbrojenia. Nadal wciska się w każdą szczelinę."
+    },
+    {
+      "id": "sentinelMech",
+      "name": "Mech-strażnik",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Ciężka maszyna z karabinem i wyrzutnią rakiet.",
+      "counter": "Zniszcz obie chłodnice na plecach: przegrzeje się, uklęknie i weźmie większe obrażenia.",
+      "lore": "Chluba katalogu Orbis Grid. W cenniku stoi obok cena akcji jednej średniej firmy."
+    },
+    {
+      "id": "shieldDrone",
+      "name": "Dron-tarcza",
+      "family": "machines",
+      "faction": "orbis",
+      "line": "Zawisa przed sojusznikiem i łapie jego kosztem twoje pociski.",
+      "counter": "Obejdź go z boku, zestrzel albo wyłącz EMP.",
+      "lore": "Tańszy niż kamizelka dla pracownika i łatwiejszy do wymiany. Orbis Grid liczy obie pozycje."
+    },
+    {
+      "id": "laserTurret",
+      "nameKey": "beamTurret",
+      "family": "machines",
+      "faction": "helix",
+      "line": "Omiata halę ciągłą wiązką na wysokości mniej więcej metra.",
+      "counter": "Kucnij albo prześlizgnij się pod wiązką i zniszcz wieżyczkę.",
+      "lore": "Zabezpieczenie magazynów próbek. Helixa woli stracić intruza niż fiolkę."
+    },
+    {
+      "id": "blinker",
+      "name": "Mignięcie",
+      "family": "specials",
+      "faction": "choir",
+      "line": "Znika i pojawia się za twoimi plecami, po czym tnie.",
+      "counter": "Słuchaj dźwięku z tyłu, obróć się natychmiast i sparuj.",
+      "lore": "Chór mówi o przeskoku przez Rezonans. Kurogane bardzo chciałoby wiedzieć, jak on to naprawdę robi."
+    },
+    {
+      "id": "illusionist",
+      "name": "Iluzjonista",
+      "family": "specials",
+      "faction": "choir",
+      "line": "Tworzy kopie, które strzelają razem z nim, ale nie zadają obrażeń.",
+      "counter": "Szukaj cienia pod nogami: rzuca go tylko prawdziwy.",
+      "lore": "Zarabiał sztuczkami na placu targowym. Chór dał mu lepsze lustra i gorszych widzów."
+    },
+    {
+      "id": "netter",
+      "name": "Łapacz",
+      "family": "specials",
+      "faction": "boulevard",
+      "line": "Strzela siecią, która na chwilę przykuwa cię do ziemi.",
+      "counter": "Uskocz w bok, gdy celuje; jeśli sieć cię złapie, tnij ostrzem, żeby ją rozerwać.",
+      "lore": "Łowi ludzi na zamówienie i płacą mu od żywej sztuki. Bardzo dba o sieci."
+    },
+    {
+      "id": "absorber",
+      "name": "Pochłaniacz",
+      "family": "specials",
+      "faction": "helix",
+      "line": "Wchłania twoje pociski, a potem oddaje je jako wybuch wokół siebie.",
+      "counter": "Nie strzelaj w niego: podejdź i tnij ostrzem, a gdy już nabrał energii, odsuń się.",
+      "lore": "Zbiornik na jego plecach to nieudany projekt magazynowania Rezonansu. Helixa nie zamknęła tematu, tylko zmieniła mu nazwę."
+    },
+    {
+      "id": "broodMother",
+      "name": "Matka roju",
+      "family": "specials",
+      "faction": "specimens",
+      "line": "Powolny okaz, z którego po śmierci wysypują się trzy pełzacze.",
+      "counter": "Zabij ją z miejsca na odwrót i miej gotowy szeroki cios albo moc obszarową.",
+      "lore": "W dokumentach figuruje jako inkubator. Nikt z personelu nie zgłosił się do jego nakarmienia."
+    },
+    {
+      "id": "crawler",
+      "name": "Pełzacz",
+      "family": "specials",
+      "faction": "specimens",
+      "line": "Niski i bardzo szybki, gryzie słabo, ale trudno w niego trafić.",
+      "counter": "Tnij szerokim łukiem albo strzelaj nisko, ma bardzo mało zdrowia.",
+      "lore": "To, co zostaje, gdy klonowanie przerwie się w połowie. Kurogane nazywa to odpadem."
+    },
+    {
+      "id": "securityChief",
+      "family": "bosses",
+      "faction": "kurogane",
+      "line": "Szef ochrony: uderza o ziemię, strzela salwami, wzywa ludzi i stawia tarczę.",
+      "counter": "Wyjdź z kręgu uderzenia, odbijaj salwy, a tarczę łam mocą albo odbitymi pociskami.",
+      "lore": "Dwadzieścia lat bez jednego włamania, o którym zarząd by się dowiedział. Resztę załatwiał osobiście."
+    },
+    {
+      "id": "orbisDirector",
+      "family": "bosses",
+      "faction": "orbis",
+      "line": "Strzela salwami, tnie halę laserem, wzywa drony i zakłóca sieć.",
+      "counter": "Niską linię przeskocz, pod wysoką prześlizgnij się, a jego pocisk odbij, żeby otworzyć sobie kontrę.",
+      "lore": "Zarządza prądem i łącznością połowy miasta. Uważa, że to czyni z niego jego właściciela."
+    },
+    {
+      "id": "orbisStrikeLead",
+      "family": "bosses",
+      "faction": "orbis",
+      "line": "Dowodzi oddziałem uderzeniowym: salwy z karabinu i zakłócenia pod nogami.",
+      "counter": "Odbijaj salwy ostrzem i wychodź z kręgu zakłócenia, zanim uderzy impuls.",
+      "lore": "Sprząta po błędach, których Orbis Grid oficjalnie nie popełnia. Jego oddział nie ma nazwy ani akt."
+    },
+    {
+      "id": "paragon",
+      "family": "bosses",
+      "faction": "simulation",
+      "line": "Strażnik symulacji: salwy, uderzenia, linie lasera, teleport i tarcza.",
+      "counter": "Odbijaj salwy, skacz nad niską linią, ślizgaj się pod wysoką, a tarczę łam mocą albo odbitym pociskiem.",
+      "lore": "Nikt nie przyznaje się do napisania go. Uczy się od każdego, kto z nim przegrał."
+    },
+    {
+      "id": "scrapMech",
+      "family": "bosses",
+      "faction": "kurogane",
+      "line": "Stary mech z ciężkimi działami, tupnięciem i rojem robotów.",
+      "counter": "Odbijaj ciężkie pociski, odsuwaj się od nóg i bij, gdy się zacina.",
+      "lore": "Wycofany ze służby i porzucony na złomowisku. Nikt nie pamiętał, żeby wyłączyć mu rozkazy."
+    },
+    {
+      "id": "goliat",
+      "family": "bosses",
+      "faction": "specimens",
+      "line": "Olbrzymi mutant: zamachy, szarża, skok, fala i ognista kula.",
+      "counter": "Zwab szarżę w filar, przeskocz falę i uciekaj z pola skoku.",
+      "lore": "Obiekt zero: pierwsza próba stworzenia rezonanta, która przeżyła. Kurogane do dziś nie wie, czy to sukces."
+    },
+    {
+      "id": "infernex",
+      "family": "bosses",
+      "faction": "specimens",
+      "line": "Ognisty wirus w pancernej skorupie; każde jego trafienie podpala.",
+      "counter": "Chowaj się za wysokimi kolumnami przed strumieniem i szarżą, a kałuże ognia przeskakuj.",
+      "lore": "Hodowany jako broń, która sama po sobie sprząta. Sprzątać zaczął od laboratorium."
+    },
+    {
+      "id": "lind",
+      "family": "bosses",
+      "faction": "helix",
+      "line": "Uczona, która odpycha, chwyta telekinezą i kryje się za barierą.",
+      "counter": "Barierę łam ciężkim ciosem, mocą albo EMP, a chwyt przerywaj unikiem w bok lub mocnym trafieniem.",
+      "lore": "Kierowała programem strojenia w Helixie. Na ostatnim obiekcie z listy przetestowała siebie."
+    },
+    {
+      "id": "kane",
+      "family": "bosses",
+      "faction": "rogues",
+      "line": "Zbuntowany Rezonant: serie cięć, doskoki, znikanie i błyskawice.",
+      "counter": "Paruj zwykłe cięcia, ostatniemu w serii uskocz, a przed błyskawicą chowaj się za skałą.",
+      "lore": "Czytał księgi, które Krąg Echa uważa za spalone. Wierzy, że Rezonans należy tylko do jednego."
+    },
+    {
+      "id": "twin",
+      "family": "bosses",
+      "faction": "rogues",
+      "line": "Walczy dwoma ostrzami, rzuca nimi i potrafi rozdzielić się na dwóch.",
+      "counter": "Zabij połowę, zanim do niego wróci, bo inaczej odzyska zdrowie; rzucone ostrza odbijaj.",
+      "lore": "Rezonans pękł w nim na dwoje i żadna połowa nie chce ustąpić. Po której stronie stoi, zależy od tego, którą zapytasz."
+    }
+  ],
+  "hidden": [
+    {
+      "id": "engineerTurret",
+      "reason": "Wieżyczka stawiana przez Inżyniera: część jego wpisu."
+    },
+    {
+      "id": "illusionistDecoy",
+      "reason": "Kopia Iluzjonisty: nie jest osobnym wrogiem."
+    },
+    {
+      "id": "infernexSpore",
+      "reason": "Zarodnik bossa INFERNEX: pocisk w postaci drona."
+    },
+    {
+      "id": "kamikazeDrone",
+      "reason": "Dron z roju mecha na złomowisku: sługa bossa."
+    },
+    {
+      "id": "scrapBot",
+      "reason": "Robot wzywany przez mecha na złomowisku: sługa bossa."
+    },
+    {
+      "id": "swarmling",
+      "reason": "Pojedyncza kula roju: liczy się całe gniazdo."
+    },
+    {
+      "id": "twin_echo",
+      "reason": "Druga połowa bossa TWIN: część jego wpisu."
+    }
+  ]
+}

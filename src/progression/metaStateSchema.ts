@@ -1,6 +1,7 @@
 import { gearRollSchema, gearStateSchema } from './gearSchema';
 import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
+import { bestiaryTallySchema } from './bestiarySchema';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { hideoutStateSchema } from './hideout';
 import { coreSlotsSchema } from './coreDefinitions';
@@ -134,6 +135,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     // Uszkodzone sprawy kryjówki nie unieważniają reszty zapisu meta.
     hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
     hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
+    bestiary: bestiaryTallySchema.optional(),
     hideout: hideoutStateSchema.optional().catch(undefined),
     campaign: z.object({
       completed: ids,
