@@ -67,13 +67,13 @@ const run: RunSave = {
   run: createSampleRunState('test-seed'),
 };
 let databaseId = 0;
-it('zapis v14 bez cech zachowuje stan i odtwarza historię komunikatów', async () => {
+it('zapis bez cech zachowuje stan i odtwarza historię komunikatów', async () => {
   const store = createMemorySaveStore();
   const legacy = structuredClone(run);
   const node = legacy.run.map.layers.flat().find((n) => n.type === 'elite')!;
   legacy.run.visited.push(node.id);
   legacy.run.currentNodeId = node.id;
-  expect(legacy.saveVersion).toBe(14);
+  expect(legacy.saveVersion).toBe(16);
   await store.saveRun(legacy);
   const loaded = await store.loadRun();
   expect(loaded).toEqual(legacy);

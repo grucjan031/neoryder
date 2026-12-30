@@ -31,7 +31,7 @@ it('odtwarza zapis sprzed zdarzeń bez migracji i dopisywania pól', async () =>
   run.returnToMap();
   const snapshot = run.serialize();
   const legacy = {
-    saveVersion: 14,
+    saveVersion: 16,
     seed: snapshot.seed,
     startedAt: snapshot.startedAtMs,
     run: snapshot,

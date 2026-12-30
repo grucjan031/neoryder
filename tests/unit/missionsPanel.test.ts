@@ -391,7 +391,7 @@ it('kółko, strzałki i A/D przechodzą przez koniec listy bez uruchamiania sce
   const stage = root.querySelector<HTMLElement>('.missions-panel__stage')!;
   const card = stage.querySelector<HTMLElement>('.mission-card')!;
   stage.dispatchEvent(new WheelEvent('wheel', { deltaY: -100 }));
-  expect(card.dataset.selection).toBe('weekly');
+  expect(card.dataset.selection).toBe('rematch');
   stage.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
   );
@@ -399,7 +399,7 @@ it('kółko, strzałki i A/D przechodzą przez koniec listy bez uruchamiania sce
   stage.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'A', bubbles: true }),
   );
-  expect(card.dataset.selection).toBe('weekly');
+  expect(card.dataset.selection).toBe('rematch');
   stage
     .querySelectorAll('button.missions-panel__peek')[1]!
     .dispatchEvent(new MouseEvent('click'));

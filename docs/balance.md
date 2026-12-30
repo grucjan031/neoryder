@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-29. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-30. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -1100,6 +1100,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | tunnelRat      |   0.017 |   1560.000 |             1.017 |           127.869 |
 | Pistolet (pistol)                        | turret         |   0.517 |    135.484 |             4.767 |            73.427 |
 | Pistolet (pistol)                        | warden         |   0.267 |    168.750 |             2.267 |            99.265 |
+| PM-45 Szerszeń (pm45)                    | absorber       |   0.950 |     67.368 |             7.950 |            40.252 |
+| PM-45 Szerszeń (pm45)                    | assaulter      |   0.817 |     73.469 |             7.283 |            41.190 |
+| PM-45 Szerszeń (pm45)                    | bastion        |   0.950 |     73.684 |             7.950 |            44.025 |
+| PM-45 Szerszeń (pm45)                    | bladeDancer    |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | blinker        |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | bombDrone      |   0.283 |     70.588 |             1.883 |            53.097 |
+| PM-45 Szerszeń (pm45)                    | bomber         |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | broodMother    |   1.083 |     73.846 |             9.983 |            40.067 |
+| PM-45 Szerszeń (pm45)                    | caller         |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | carapace       |   1.750 |     68.571 |            16.050 |            37.383 |
+| PM-45 Szerszeń (pm45)                    | chainer        |   0.817 |     75.918 |             7.283 |            42.563 |
+| PM-45 Szerszeń (pm45)                    | chimera        |   4.583 |     48.000 |            28.850 |            38.128 |
+| PM-45 Szerszeń (pm45)                    | colossus       |   1.217 |     73.973 |            10.650 |            42.254 |
+| PM-45 Szerszeń (pm45)                    | crawler        |   0.150 |    120.000 |             1.217 |            73.973 |
+| PM-45 Szerszeń (pm45)                    | crusher        |   1.217 |     69.863 |            10.650 |            39.906 |
+| PM-45 Szerszeń (pm45)                    | drone          |   0.150 |    120.000 |             1.217 |            73.973 |
+| PM-45 Szerszeń (pm45)                    | engineer       |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | engineerTurret |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | executor       |   4.583 |     48.000 |            28.850 |            38.128 |
+| PM-45 Szerszeń (pm45)                    | flamer         |   0.817 |     73.469 |             7.283 |            41.190 |
+| PM-45 Szerszeń (pm45)                    | grenadier      |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | gunner         |   0.550 |     81.818 |             4.583 |            49.091 |
+| PM-45 Szerszeń (pm45)                    | hacker         |   0.283 |     84.706 |             1.883 |            63.717 |
+| PM-45 Szerszeń (pm45)                    | heavyGunner    |   1.083 |     73.846 |             9.983 |            40.067 |
+| PM-45 Szerszeń (pm45)                    | helixGuard     |   0.950 |     68.421 |             7.950 |            40.881 |
+| PM-45 Szerszeń (pm45)                    | helixMedic     |   0.417 |     76.800 |             2.550 |            62.745 |
+| PM-45 Szerszeń (pm45)                    | hunter         |   0.683 |     70.244 |             5.250 |            45.714 |
+| PM-45 Szerszeń (pm45)                    | illusionist    |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | jammer         |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | laserTurret    |   1.083 |     73.846 |             9.983 |            40.067 |
+| PM-45 Szerszeń (pm45)                    | leaper         |   0.550 |     80.000 |             4.583 |            48.000 |
+| PM-45 Szerszeń (pm45)                    | minelayer      |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | monk           |   0.683 |     67.317 |             5.250 |            43.810 |
+| PM-45 Szerszeń (pm45)                    | mortarman      |   0.683 |     73.171 |             5.250 |            47.619 |
+| PM-45 Szerszeń (pm45)                    | netter         |   0.683 |     70.244 |             5.250 |            45.714 |
+| PM-45 Szerszeń (pm45)                    | pistolero      |   0.417 |     72.000 |             2.550 |            58.824 |
+| PM-45 Szerszeń (pm45)                    | poisoner       |   0.417 |     76.800 |             2.550 |            62.745 |
+| PM-45 Szerszeń (pm45)                    | ram            |   1.483 |     67.416 |            13.350 |            37.453 |
+| PM-45 Szerszeń (pm45)                    | rocketeer      |   0.950 |     73.684 |             7.950 |            44.025 |
+| PM-45 Szerszeń (pm45)                    | rozstrojony    |   0.550 |     81.818 |             4.583 |            49.091 |
+| PM-45 Szerszeń (pm45)                    | sentinelMech   |   4.583 |     49.091 |            28.850 |            38.995 |
+| PM-45 Szerszeń (pm45)                    | shade          |   0.683 |     73.171 |             5.250 |            47.619 |
+| PM-45 Szerszeń (pm45)                    | shieldDrone    |   0.417 |     72.000 |             2.550 |            58.824 |
+| PM-45 Szerszeń (pm45)                    | shielder       |   1.217 |     73.973 |            10.650 |            42.254 |
+| PM-45 Szerszeń (pm45)                    | shotgunner     |   0.683 |     76.098 |             5.250 |            49.524 |
+| PM-45 Szerszeń (pm45)                    | signaler       |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | sniper         |   0.417 |     84.000 |             2.550 |            68.627 |
+| PM-45 Szerszeń (pm45)                    | spider         |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | spotter        |   0.550 |     69.091 |             4.583 |            41.455 |
+| PM-45 Szerszeń (pm45)                    | swarmNest      |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | tunnelRat      |   0.283 |     91.765 |             1.883 |            69.027 |
+| PM-45 Szerszeń (pm45)                    | turret         |   0.950 |     73.684 |             7.950 |            44.025 |
+| PM-45 Szerszeń (pm45)                    | warden         |   0.550 |     81.818 |             4.583 |            49.091 |
 | Łuk impulsowy (pulseBow)                 | absorber       |   0.717 |     89.302 |             5.117 |            62.541 |
 | Łuk impulsowy (pulseBow)                 | assaulter      |   0.717 |     83.721 |             5.117 |            58.632 |
 | Łuk impulsowy (pulseBow)                 | bastion        |   0.717 |     97.674 |             5.117 |            68.404 |
@@ -2553,6 +2606,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  29.767 |     70.549 | 1 (0.000) → 2 (8.017) → 3 (19.767)   |
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | goliat          |  52.317 |     36.317 | 1 (0.000) → 2 (16.317) → 3 (34.783)  |
+| PM-45 Szerszeń (pm45)                    | infernex        |  57.983 |     36.217 | 1 (0.000) → 2 (17.383) → 3 (37.217)  |
+| PM-45 Szerszeń (pm45)                    | kane            |  61.083 |     32.742 | 1 (0.000) → 2 (19.417) → 3 (40.317)  |
+| PM-45 Szerszeń (pm45)                    | lind            | 108.283 |     31.399 | 1 (0.000) → 2 (46.117) → 3 (84.150)  |
+| PM-45 Szerszeń (pm45)                    | orbisDirector   |  20.217 |     35.614 | 1 (0.000) → 2 (4.983) → 3 (13.350)   |
+| PM-45 Szerszeń (pm45)                    | orbisStrikeLead |  16.983 |     40.334 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | paragon         |  52.583 |     30.428 | 1 (0.000) → 2 (13.750) → 3 (31.017)  |
+| PM-45 Szerszeń (pm45)                    | scrapMech       |  46.783 |     40.613 | 1 (0.000) → 2 (16.717) → 3 (32.083)  |
+| PM-45 Szerszeń (pm45)                    | securityChief   |  25.483 |     35.317 | 1 (0.000) → 2 (7.283) → 3 (16.983)   |
+| PM-45 Szerszeń (pm45)                    | twin            |  61.883 |     33.935 | 1 (0.000) → 2 (19.683) → 3 (40.183)  |
+| PM-45 Szerszeń (pm45)                    | twin_echo       |  11.183 |     42.921 | 1 (0.000)                            |
 | Łuk impulsowy (pulseBow)                 | goliat          |  19.417 |     97.854 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
 | Łuk impulsowy (pulseBow)                 | infernex        |  19.417 |    108.155 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
 | Łuk impulsowy (pulseBow)                 | kane            |  20.517 |     97.482 | 1 (0.000) → 2 (7.317) → 3 (13.917)   |
@@ -2938,6 +3002,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  29.767 |     70.549 | 1 (0.000) → 2 (8.017) → 3 (19.767)   |
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | goliat          |  52.317 |     36.317 | 1 (0.000) → 2 (16.317) → 3 (34.783)  |
+| PM-45 Szerszeń (pm45)                    | infernex        |  57.983 |     36.217 | 1 (0.000) → 2 (17.383) → 3 (37.217)  |
+| PM-45 Szerszeń (pm45)                    | kane            |  61.083 |     32.742 | 1 (0.000) → 2 (19.417) → 3 (40.317)  |
+| PM-45 Szerszeń (pm45)                    | lind            | 108.283 |     31.399 | 1 (0.000) → 2 (46.117) → 3 (84.150)  |
+| PM-45 Szerszeń (pm45)                    | orbisDirector   |  20.217 |     35.614 | 1 (0.000) → 2 (4.983) → 3 (13.350)   |
+| PM-45 Szerszeń (pm45)                    | orbisStrikeLead |  16.983 |     40.334 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | paragon         |  52.583 |     30.428 | 1 (0.000) → 2 (13.750) → 3 (31.017)  |
+| PM-45 Szerszeń (pm45)                    | scrapMech       |  46.783 |     40.613 | 1 (0.000) → 2 (16.717) → 3 (32.083)  |
+| PM-45 Szerszeń (pm45)                    | securityChief   |  25.483 |     35.317 | 1 (0.000) → 2 (7.283) → 3 (16.983)   |
+| PM-45 Szerszeń (pm45)                    | twin            |  61.883 |     33.935 | 1 (0.000) → 2 (19.683) → 3 (40.183)  |
+| PM-45 Szerszeń (pm45)                    | twin_echo       |  11.183 |     42.921 | 1 (0.000)                            |
 | Łuk impulsowy (pulseBow)                 | goliat          |  19.417 |     97.854 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
 | Łuk impulsowy (pulseBow)                 | infernex        |  19.417 |    108.155 | 1 (0.000) → 2 (6.217) → 3 (12.817)   |
 | Łuk impulsowy (pulseBow)                 | kane            |  20.517 |     97.482 | 1 (0.000) → 2 (7.317) → 3 (13.917)   |

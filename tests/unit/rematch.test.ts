@@ -175,7 +175,7 @@ describe('rewanże: odblokowania, nagroda i zapis', () => {
   });
 
   it('stary zapis bez pola wczytuje się bez zmian, zepsute pole nie blokuje reszty', () => {
-    expect(SAVE_VERSION).toBe(14);
+    expect(SAVE_VERSION).toBe(16);
     const old = createStarterMetaState();
     old.data = 77;
     const restored = MetaManager.restore(old).state;

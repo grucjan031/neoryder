@@ -6,13 +6,13 @@ Raport generuje `npm run balance:economy`. Wszystkie czasy oznaczają godziny ak
 
 | Profil      | 1. karabin | 6 karabinów |  Dron | Pełny zestaw drona |   50% |  100% |
 | ----------- | ---------: | ----------: | ----: | -----------------: | ----: | ----: |
-| Strzelec    |       0,13 |        2,35 |  5,20 |               5,60 |  8,97 | 38,90 |
-| Kolekcjoner |       0,13 |        4,12 | 15,58 |              16,45 |  7,72 | 38,36 |
-| Ostrze/Moc  |      23,52 |       26,74 | 32,67 |              33,37 | 13,71 | 37,65 |
+| Strzelec    |       0,13 |        2,35 |  5,20 |               5,60 |  9,29 | 39,44 |
+| Kolekcjoner |       0,13 |        4,12 | 16,45 |              17,24 |  8,11 | 39,09 |
+| Ostrze/Moc  |      23,52 |       26,74 | 33,37 |              34,17 | 15,58 | 38,36 |
 
-Katalog obejmuje 132 pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
+Katalog obejmuje 135 pozycji: warsztat (w tym skórki i rdzenie mocy) oraz u mentora trzy poziomy każdego z 17 spelli. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
 
-**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 41,63 h ma 130/132 pozycji i 2678 NOX. Brakuje core:feedbackLoop, core:homingMirror. Potrzeba osiągnięć za zwycięstwo z przewagą mocy i za parowania. Sama korekta cen nie wystarczy.
+**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 41,63 h ma 133/135 pozycji i 2128 NOX. Brakuje core:feedbackLoop, core:homingMirror. Potrzeba osiągnięć za zwycięstwo z przewagą mocy i za parowania. Sama korekta cen nie wystarczy.
 
 ## Dochód i ograniczenia
 
@@ -20,9 +20,9 @@ Dochód brutto na godzinę obejmuje cały horyzont. Wydatki i zapas przy 100% po
 
 | Profil      |  Czas |  NOX/h | Wydano NOX | Zapas przy 100% | Brak NOX |
 | ----------- | ----: | -----: | ---------: | --------------: | -------: |
-| Strzelec    | 41,63 | 738,19 |      28672 |             192 |      179 |
-| Kolekcjoner | 41,63 | 726,95 |      27872 |             161 |      177 |
-| Ostrze/Moc  | 41,63 | 717,53 |      26912 |             243 |      175 |
+| Strzelec    | 41,63 | 738,19 |      29222 |              27 |      181 |
+| Kolekcjoner | 41,63 | 726,95 |      28422 |              90 |      180 |
+| Ostrze/Moc  | 41,63 | 717,53 |      27462 |             231 |      177 |
 
 Po 100% saldo rośnie bez kolejnych zakupów w tym katalogu. Inne wydatki, np. na sojuszników, są poza modelem.
 
@@ -34,14 +34,14 @@ Komórki podają NOX i liczbę posiadanych pozycji po ostatniej sesji zakończon
 | ------- | ---------: | ----------: | ---------: |
 | 1       |    73 (11) |     53 (13) |   105 (11) |
 | 2       |    90 (20) |     29 (24) |   131 (20) |
-| 5       |   235 (40) |     67 (48) |    76 (40) |
-| 8       |    78 (60) |     46 (67) |   179 (56) |
-| 10      |    88 (70) |      5 (73) |   253 (59) |
-| 15      |     3 (87) |    148 (85) |   126 (67) |
-| 20      |  139 (100) |   251 (101) |   239 (74) |
-| 25      |  312 (111) |   254 (112) |    78 (88) |
-| 30      |  180 (120) |   192 (121) |   49 (108) |
-| Koniec  | 2058 (132) |  2390 (132) | 2958 (132) |
+| 5       |   235 (40) |     77 (48) |    76 (40) |
+| 8       |    78 (60) |     96 (67) |   179 (56) |
+| 10      |    88 (70) |    115 (73) |   253 (59) |
+| 15      |   113 (87) |    158 (86) |   126 (67) |
+| 20      |  184 (101) |   221 (102) |   239 (74) |
+| 25      |  152 (113) |    94 (114) |    78 (88) |
+| 30      |   90 (122) |   422 (122) |  144 (108) |
+| Koniec  | 1508 (135) |  1840 (135) | 2408 (135) |
 
 ### Udział źródeł dochodu
 
