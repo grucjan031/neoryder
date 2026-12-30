@@ -171,6 +171,7 @@ export const planWaves: RoomPlanner['planWaves'] = (
     id: `room:${node.id}`,
     firstBreakS: pacing.firstBreakS,
     breakS: pacing.breakS,
+    emptyBreakCapS: tuning.run.emptyBreakCapS,
     overlapAlive:
       pacing.overlapAlive + threatLevelDef(threatLevel).overlapAlive,
     maxAlive: Math.min(

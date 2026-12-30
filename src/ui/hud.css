@@ -796,10 +796,7 @@
   --kill-scale: 1.6;
   animation-duration: 0.45s;
 }
-.hud__hitmarker--kill .hud__hit-bar {
-  background: var(--hud-danger);
-  box-shadow: 0 0 8px #e0262b;
-}
+.hud__hitmarker--critical .hud__hit-bar,
 .hud__hitmarker--head .hud__hit-bar {
   background: #ffe3a2;
   box-shadow: 0 0 5px #f6a536;
@@ -822,6 +819,17 @@
   inset: -9px;
   border: 2px solid #b6ff5c;
   border-radius: 50%;
+}
+.hud__hitmarker--critical::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 2px solid #ffe3a2;
+  transform: rotate(45deg);
+}
+.hud__hitmarker--kill .hud__hit-bar {
+  background: var(--hud-danger);
+  box-shadow: 0 0 8px #e0262b;
 }
 @keyframes hud-hit-a {
   from {

@@ -178,10 +178,10 @@ export const tuning = {
     navigationRepeatS: 0.12,
     aim: {
       rangeM: 32,
-      frictionRadiusDeg: 5,
-      friction: 0.55,
-      magnetismRadiusDeg: 3,
-      magnetism: 2.2,
+      frictionRadiusDeg: 4,
+      friction: 0.36,
+      magnetismRadiusDeg: 2.5,
+      magnetism: 1.8,
     },
     rumble: {
       heavyDamage: 30,
@@ -2415,8 +2415,11 @@ export const tuning = {
     crosshairPxPerDeg: 3,
     movingThresholdMps: 0.01,
     headshotTone: { fromHz: 1480, toHz: 2050, durationS: 0.075, gain: 0.7 },
-    /** Bufor spustu broni półautomatycznej: klik w ostatnich s odnowienia strzela po jego końcu. */
+    hitPriorityS: 0.12,
+    /** Bufor pojedynczego kliknięcia w końcówce odnowienia. */
     triggerBufferS: 0.15,
+    autoTriggerBufferS: 0.06,
+    autoBufferMinHz: 10,
     clusterDelayMinS: 0.3,
     clusterDelayMaxS: 0.6,
     maxProjectiles: 256,
@@ -3622,6 +3625,7 @@ export const tuning = {
   },
   /** Pętla runu (F3): czasy przejść między ekranami i pokojami (s). */
   run: {
+    emptyBreakCapS: 1.5,
     transitionS: 0.6,
     fadeS: 0.35,
     rewardDelayS: 1,

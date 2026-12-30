@@ -295,6 +295,7 @@ export class Hud {
   private readonly lowHealth = element('div', 'hud__lowhp');
   private readonly damageDir = createFlash('hud__dmgdir');
   private readonly hitMarker = createFlash('hud__hitmarker');
+  private hitPriorityS = 0;
   private readonly banner = createFlash('hud__banner');
   private readonly toast = createFlash('hud__toast');
   private readonly blade = element('div', 'hud__blade', text.bladeInFlight);
@@ -705,17 +706,26 @@ export class Hud {
               this.damageDir.show();
             }
           } else if (source === opts.playerId) {
-            this.hitMarker.node.classList.toggle(
-              'hud__hitmarker--kill',
-              killed,
-            );
             const head = headshot === true && tags.includes('#gun');
-            this.hitMarker.node.classList.toggle('hud__hitmarker--head', head);
-            this.hitMarker.node.classList.toggle(
-              'hud__hitmarker--weak',
-              weakPoint === true && !head,
-            );
-            if (head && killed) playUiSound('headshot');
+            const critical = tags.includes('#critical');
+            const weak = weakPoint === true && !head;
+            const marker = this.hitMarker.node;
+            const classes = marker.classList;
+            // Śrut, przebicia i obrażenia okresowe potrafią nadejść w jednym kroku.
+            if (!marker.hidden && this.hitPriorityS > 0) {
+              const wasKill = classes.contains('hud__hitmarker--kill');
+              if (wasKill && !killed) return;
+              if (wasKill === killed && !head && !weak && !critical) return;
+            }
+            classes.toggle('hud__hitmarker--kill', killed);
+            classes.toggle('hud__hitmarker--head', head);
+            classes.toggle('hud__hitmarker--critical', critical);
+            classes.toggle('hud__hitmarker--weak', weak);
+            if (head || critical || weak) playUiSound('headshot');
+            this.hitPriorityS =
+              killed || head || critical || weak
+                ? tuning.weapons.hitPriorityS
+                : 0;
             this.hitMarker.show();
           }
         },
@@ -931,6 +941,7 @@ export class Hud {
     this.refreshFlashes();
     if (!(dt > 0)) return;
     this.perkHud.step(dt);
+    this.hitPriorityS = Math.max(0, this.hitPriorityS - dt);
     for (const slot of this.powerSlots) {
       if (slot.active > 0) {
         slot.active = Math.max(0, slot.active - dt);

@@ -38,8 +38,8 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
   na ostrze, ŚPM i śmierć; puszczenie wejścia przy pauzie/utracie fokusu kończy je w następnym
   kroku. Żeby blokować z bronią, przełącz na ostrze (R).
   Mechanika: wejściem celowania jest `aim` albo `block` (PPM). `aimT` rośnie liniowo
-  w czasie `aim.inS × aimInScale` (skala z definicji broni; Arena jej nie przekazuje,
-  RoomScene tak) i maleje w `aim.outS`; wartość widoczna dla reszty gry
+  w czasie `aim.inS × aimInScale` (skala z definicji broni na arenie, w pokoju
+  i w `weapons-test`) i maleje w `aim.outS`. Wartość widoczna dla reszty gry
   `aim = smoothstep(aimT)`. Celowanie trwa, gdy broń jest w ręku, nie trwa zamiana,
   wejście jest trzymane, brak zatrzasku i scena zezwala (`canAim`: stan `playing`,
   broń nieprzegrzana, `dashS <= 0`). Zatrzask (`aimLatch`) po przerwaniu celowania
@@ -49,6 +49,8 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
   (`1 + (aim.sensitivity × aimSensitivityScale − 1) × aim`), mnożnik `moveSpeed`
   (`1 + (aim.moveSpeed − 1) × aim`, `StatModifier` źródła `aim`) i render
   (poza broni między `POSE` a `AIM_POSE`, odrzut × `aim.recoil`).
+  Kamera, ręce, winieta i celownik dostają wspólną próbkę `renderAim(alpha)`
+  między poprzednim i obecnym krokiem. Symulacja korzysta z bieżącego `aim`.
 - Środkowy przycisk (`bladeThrow`) analogicznie natychmiast przywraca ostrze
   i przekazuje rzut. Zasady dostępności rzutu i bloku w samym ostrzu pozostają
   takie jak w module walki wręcz.

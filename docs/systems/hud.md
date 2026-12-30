@@ -284,6 +284,12 @@ opóźnieniem 0,4 s (CSS `transition`). Przy HP ≤ 30% (i powyżej 0) panel zdr
 
 Przy gadżecie (kategoria `gadget`, np. paralizator) pasek ciepła jest ukryty (`heatBarVisible`): gadżet ma pierścień odnowienia zamiast ciepła. Trafienie w słaby punkt wroga dodaje do znacznika trafienia klasę `hud__hitmarker--weak` (zielony okrąg; głowa ma bursztynowy romb, i ma pierwszeństwo).
 
+Naładowany strzał `gunDeadeye` dodaje większy romb (`#critical`).
+Oba romby mogą wystąpić równocześnie. Zabójstwo zachowuje powiększony
+czerwony krzyż także przy trafieniu w głowę. Przez `weapons.hitPriorityS`
+(120 ms czasu gracza) kolejne zwykłe trafienie nie zastępuje ważniejszego
+znacznika, a zabójstwo ma pierwszeństwo przed trafieniem bez zabójstwa.
+
 Ciepło: `data-level` na `.hud__meter--heat` to `cool` (< 50%), `warm` (< 80%), `hot` (≥ 80%).
 Przy `overheated` pojawia się `.hud__overheat` i klasa `hud__meter--overheated`.
 
@@ -575,4 +581,4 @@ test jsdom `splash.test.ts` sprawdza rotację zegarem pozorowanym.
 
 ## Celownik broni
 
-HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Bursztynowy romb oznacza trafienie w głowę. Przy zabójstwie znacznik rośnie i odzywa się krótki ton.
+HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Przy zabójstwie znacznik rośnie. Krótki ton interfejsu sygnalizuje trafienie w głowę, słaby punkt lub krytyk z talentu.

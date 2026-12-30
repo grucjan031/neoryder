@@ -42,6 +42,23 @@ function hands(start: HeldKind) {
 const ready = { bladeBusy: false };
 
 describe('celowanie (PPM zależnie od przedmiotu w ręce)', () => {
+  it('interpoluje wejście i odwrócenie ADS bez zmiany rozrzutu symulacji', () => {
+    const { item } = hands('gun');
+    item.step(SIM_DT, input(['aim']), ready);
+    const first = item.aim;
+    item.step(SIM_DT, input(['aim']), ready);
+    const second = item.aim;
+    expect(item.renderAim(0.5)).toBeCloseTo((first + second) / 2);
+    expect(item.aim).toBe(second);
+    item.step(SIM_DT, input(), ready);
+    expect(item.renderAim(0)).toBe(second);
+    expect(item.renderAim(1)).toBeCloseTo(item.aim);
+    expect(item.renderAim(0.5)).toBeLessThan(second);
+    expect(item.renderAim(0.5)).toBeGreaterThan(item.aim);
+    item.cancelAim();
+    expect(item.renderAim(0)).toBe(0);
+  });
+
   it('z ostrzem PPM to blok jak dotąd (akcja trafia do ostrza, bez celowania)', () => {
     const { item } = hands('blade');
     const block = input(['block']);

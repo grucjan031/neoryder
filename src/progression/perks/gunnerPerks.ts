@@ -38,6 +38,7 @@ export class GunnerPerks implements WeaponPerks {
     if (!deadeye && !spark) return null;
     return {
       damage: 1 + (deadeye?.damage ?? 0),
+      critical: !!deadeye,
       blast: spark ? { damage: spark.damage, radiusM: spark.radiusM } : null,
     };
   }

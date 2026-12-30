@@ -125,6 +125,13 @@ gdzie `s = lookSensitivity * Settings.mouseSensitivity * (1 + (aim.sensitivity *
 Domyślna `mouseSensitivity` z `loadSettings()` wynosi 1 i jest mnożnikiem. Pitch jest
 ograniczony do ±`maxPitchDeg`.
 
+Kontroler pamięta faktyczny odrzut po ograniczeniu pionu. Ręczna korekta
+zużywa go niezależnie w obu osiach. Pozostały wektor wraca po prostej
+z prędkością broni. Pomoc w celowaniu działa przy włączonej opcji dla
+pada i dotyku, wyłącznie do widocznych celów do 32 m. W `gamepad.aim`
+opór maleje od 36% do zera przy 4°, a przyciąganie podczas ruchu zanika
+przy 2,5°. Ruch od celu lub jednoczesny obrót myszą pomija pomoc.
+
 **Celowanie (`setAim(aim, sensitivityScale)`):** `aim` obcięte do 0..1. Dodaje
 modyfikator `moveSpeed` typu `mult` o wartości `1 + (aim.moveSpeed - 1) * aim`
 (źródło `aim`), blokuje sprint. Parametry `tuning.player.aim`: `inS` 0,18 s,

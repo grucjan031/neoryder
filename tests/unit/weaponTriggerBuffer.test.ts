@@ -32,8 +32,48 @@ function advance(weapon: Weapon, cooldownS: number, leftS: number): void {
   for (let i = 0; i < steps; i++) weapon.step(SIM_DT, released);
 }
 
-describe('bufor spustu broni półautomatycznej', () => {
+describe('bufor spustu', () => {
   const cooldownS = 1 / 4; // pistol.json: fireRateHz 4
+
+  it('pistolet rozpoznaje drugi klik bez pustej próbki dokładnie na granicy bufora', () => {
+    const { weapon, spawn } = make('pistol');
+    for (let i = 0; i <= 6; i++)
+      weapon.step(SIM_DT, { ...held, triggerPressed: i === 0 || i === 6 });
+    for (let i = 7; i < 15; i++) weapon.step(SIM_DT, released);
+    expect(spawn).toHaveBeenCalledTimes(1);
+    weapon.step(SIM_DT, released);
+    expect(spawn).toHaveBeenCalledTimes(2);
+  });
+
+  it('krótki klik w hitstopie trafia w pierwszy krok i nie powtarza się', () => {
+    const { weapon, spawn } = make('pistol');
+    weapon.step(0, { ...held, triggerPressed: true });
+    weapon.step(0, released);
+    expect(spawn).not.toHaveBeenCalled();
+    weapon.step(SIM_DT, released);
+    expect(spawn).toHaveBeenCalledTimes(1);
+    weapon.step(0, { ...held, triggerPressed: true });
+    weapon.cool(0);
+    for (let i = 0; i < 30; i++) weapon.step(SIM_DT, released);
+    expect(spawn).toHaveBeenCalledTimes(1);
+  });
+
+  it('automat pamięta tylko jeden nowy klik i nie skraca odstępu między pociskami', () => {
+    const { weapon, spawn } = make('rifle');
+    for (let i = 0; i < 6; i++) {
+      const click = i === 0 || i === 3 || i === 5;
+      weapon.step(SIM_DT, {
+        ...base,
+        triggerHeld: click,
+        triggerPressed: click,
+      });
+    }
+    expect(spawn).toHaveBeenCalledTimes(1);
+    weapon.step(SIM_DT, released);
+    expect(spawn).toHaveBeenCalledTimes(2);
+    for (let i = 0; i < 30; i++) weapon.step(SIM_DT, released);
+    expect(spawn).toHaveBeenCalledTimes(2);
+  });
 
   it('klik w oknie przed końcem odnowienia strzela zaraz po nim', () => {
     const { weapon, spawn } = make('pistol');
@@ -89,5 +129,12 @@ describe('bufor spustu broni półautomatycznej', () => {
     expect(count).toBeGreaterThan(2);
     for (let i = 0; i < 60; i++) weapon.step(SIM_DT, released);
     expect(spawn).toHaveBeenCalledTimes(count);
+  });
+
+  it('wolny automat po krótkim kliknięciu w odnowieniu nie strzela po puszczeniu', () => {
+    const { weapon, spawn } = make('blaster');
+    weapon.step(SIM_DT, held);
+    for (let i = 1; i < 30; i++) weapon.step(SIM_DT, i === 9 ? held : released);
+    expect(spawn).toHaveBeenCalledTimes(1);
   });
 });

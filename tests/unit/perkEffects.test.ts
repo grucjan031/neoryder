@@ -369,6 +369,8 @@ describe('Strzelec: Snajper', () => {
     const charged = await shot(chargeS + 0.6, 'gunDeadeye');
     expect(quick.dealt).toBeCloseTo(plain.dealt);
     expect(charged.dealt / plain.dealt).toBeCloseTo(1 + damage);
+    expect(charged.r.hits[0]!.tags).toContain('#critical');
+    expect(quick.r.hits[0]!.tags).not.toContain('#critical');
     expect(charged.r.perks.weapon.armed.critical).toBe(false);
   });
 

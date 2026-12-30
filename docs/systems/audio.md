@@ -187,8 +187,10 @@ Uwagi:
 
 - `kill` nadal może towarzyszyć zniszczeniu beczki (`damage_dealt.killed` na neutralnym celu); rozpoznawanie
   neutralnych celów nie jest zmieniane.
-- Nie ma osobnego faktu trafienia krytycznego ani osobnego rodzaju zapowiedzi snajpera — używane są
-  zabójstwo i `aim`.
+- HUD odtwarza krótki ton `headshot` także przy nieśmiertelnym trafieniu
+  z broni w głowę, w słaby punkt lub z premią `#critical`. Obowiązują poziomy
+  dźwięku interfejsu i ograniczenie powtórzeń do jednego na 75 ms.
+  Zapowiedź snajpera korzysta z `aim`.
 - Dla `spatial: true` pierwszeństwo ma `enemy_telegraph.point`. Gdy go brakuje,
   `AudioSystemOptions.locate?: (id: EntityId) => Vec3 | null` dostarcza pozycję do audio
   i napisu. Gra używa `threatPosition(bus, id)`. Bez funkcji lub przy wyniku `null`

@@ -35,6 +35,8 @@ export function assistAim(
     offset = { x: dx, y: dy };
   }
   if (!offset) return look;
+  // Cel wychodzi spod celownika z woli gracza. Nie hamuj zmiany celu.
+  if (look.x * offset.x + look.y * offset.y > 0) return look;
   const falloff = (radius: number) =>
     radius > 0 ? Math.max(0, 1 - closest / radius) : 0;
   const friction =

@@ -1,5 +1,75 @@
 # Bronie i pociski — F1 #06, F2-03
 
+## Audyt B5 — punkt wyjścia
+
+Pomiar w Node na b88f9183. Krok 1/60 s, seed `B5`, rzeczywiste `Weapon`, `HeldItem`
+i metody odrzutu kontrolera, pojemność 100, chłodzenie 45/s. Czasy od próbki
+wejścia do zdarzenia w symulacji nie obejmują opóźnień urządzenia i ekranu.
+
+- Gotowa broń strzela w pierwszym kroku (0–16,7 ms od kliknięcia). Dwa
+  jednokrokowe kliknięcia M417N w odstępie 50 ms dały jeden strzał.
+  Pistolet przy 100 ms też oddał jeden, choć do końca odnowienia zostało
+  dokładnie 150 ms. Podczas hitstopu krótki klik przepada.
+- M417N z biodra po jednym strzale podniósł kamerę o 0,715° i obrócił
+  o +0,04408°. Pion wrócił w 4 krokach, poziom pozostał nawet po 100.
+  Półkąt z biodra / przy oku wynosi 2° / 0,064°, dla PM 2,4° / 0,96°,
+  pistoletu 0,35° / 0,14°, snajperki 0° / 0°. Ostatnie trzy mają
+  odrzut modelu bez ruchu kamery. M417N przegrzał się po 30 strzałach,
+  PM po 19. Zamiast wymiany magazynka jest 90 kroków blokady.
+  Blaster ma dodatkowo aktywne chłodzenie G.
+- ADS osiąga 0,445 po 5 krokach i 1 po 11. FOV i ręce dostają 60 próbek/s
+  nawet przy szybszym renderze. Pad i dotyk mają opór do 55% w promieniu
+  5° i przyciąganie do 3° podczas ruchu, także przy próbie odejścia od celu.
+- Przegląd HUD i audio bez odsłuchu. Krzyż trafienia trwa 220 ms, zabójstwa
+  450 ms. Kolejna śrucina może od razu zastąpić ważniejszy sygnał.
+  `hitGun` i `kill` są odrębne, ton 1480–2050 Hz przez 75 ms wymaga
+  zabójstwa w głowę. Talent `gunDeadeye` nie oznacza krytyka w zdarzeniu.
+  Korpus i kończyny już reagują na kierunek i siłę względem 25 obrażeń,
+  lecz pierwszy izolowany strzał w głowę daje stałe 36° u lekkiej piechoty.
+- Run ma jedną rezerwę tempa. W obu sektorach po szybkim oczyszczeniu
+  fali przed następną może zostać pełne 2,5 s bez przeciwników.
+  Warto skrócić tylko tę ciszę, zachowując czas na walkę z niedobitkami.
+
+### Wyniki po zmianach
+
+| Próba | Przed | Po |
+| --- | --- | --- |
+| Klik gotowej broni | pierwszy krok | pierwszy krok |
+| Klik i zwolnienie w hitstopie | brak strzału | jeden w pierwszym dodatnim kroku |
+| M417N, dwa kliknięcia co 50 ms | 1 pocisk | 2 pociski w odstępie 6 kroków |
+| Pistolet, dwa kliknięcia co 100 ms | 1 pocisk | 2 pociski w odstępie 15 kroków |
+| M417N, pozostały pion / poziom po 4 krokach bez ognia | 0° / +0,04408° | 0° / 0° |
+| M417N, półkąt biodro / ADS, strzały do blokady | 2° / 0,064°, 30 | bez zmian |
+| ADS, symulacja / obraz w połowie między krokami 5 i 6 | 11 kroków / 0,583 | 11 kroków / 0,514 |
+| Pad i dotyk, maksymalny opór / promień przyciągania | 55% / 3° | 36% / 2,5° |
+| Izolowane trafienie w głowę za 12,5 / 25, bez redukcji ruchu | 36° / 36° | 18° / 36° |
+| Krytyk w korpus z talentu | zwykły krzyż | zewnętrzny romb i ton |
+| Ochrona sygnału zabójstwa przed zwykłym trafieniem | 0 ms | 120 ms czasu gracza |
+| Maksymalna pozostała przerwa po wybiciu fali runu | 2,5 s | 1,5 s |
+| Bot, zwycięstwa i mediana czasu zwycięstw | 7/8, 212,18 s | 7/8, 210,97 s |
+
+`generateBalance` zwrócił te same czasy dla 53 typów przeciwników w obu
+układach. Bramka na otwartej przestrzeni przeszła, informacyjna przy ścianie
+pozostała niezaliczona. W `weaponEffective.measure` dla 17 broni po 128 prób
+w 9 scenariuszach największa zmiana TTK wyniosła +0,00059% (M260).
+Obie serie bez naruszeń `violations`. Model sam kompensuje kierunek między
+strzałami. Test kontrolera sprawdza osobno powrót kamery po ruchu ręki.
+
+Bot `runFight` grał Strzelcem w Kurogane na normalnym poziomie, z zagrożeniem
+z zestawu, bez ekwipunku, dla poziomów 1 i 10, umiejętności `average` i
+`good`, seedów `walka1` i `walka2`. Przy buforowaniu wszystkich automatów
+wygrał 5/8. Dwie kontrolne próby średniego bota na poziomie 1 pokazały, że
+bufor wolnego Blastera szkodzi przy zmianie celu. Obie przegrał nawet przy
+starych przerwach i obie wygrał bez tego bufora przy krótszych przerwach.
+W końcowej serii zmieniły się rozstrzygnięcia dobrego bota na poziomie 10.
+Wygrał `walka1` zamiast zginąć na bossie, w `walka2` zginął na laserze
+w trzeciej warstwie zamiast wygrać. To mała próba kontrolna.
+
+W `?scene=weapons-test&debug=1&seed=B5` sprawdź szybki dwuklik pistoletem,
+potem `weapon rifle`, krótkie serie i zmianę kierunku w trakcie powrotu.
+Przytrzymaj PPM i puść w połowie wejścia. W `?scene=arena&loadout=gunner&debug=1`
+porównaj korpus, głowę i zabójstwo, również przy redukcji ruchu i wyciszeniu.
+
 ## Sloty 1/2/3 i kategorie broni
 
 Gracz ma trzy sloty pod klawiszami 1–3: **1 — walka wręcz** (ostrze, zawsze
@@ -156,17 +226,21 @@ Pola wspólne są oddzielone od pól pocisku, aby rozszerzyć unię w F2-04.
 | `pierce`     | Jeden pocisk, `pierceCount` (całkowite ≥ 1) różnych celów, `pierceFalloff` w zakresie 0..1.                                                   |
 
 Kod trybów jest w `src/combat/weapons/fireModes/`. Dla `automatic: false`
-strzał zachodzi tylko przy `triggerHeld: false → true`. Wciśnięcie podczas
-przegrzania przepada; trzymanie nie wywoła strzału po odblokowaniu.
-Bufor spustu: wciśnięcie w ostatnich `tuning.weapons.triggerBufferS` (0,15 s)
+strzał wymaga nowego kliknięcia (`triggerPressed` lub początek trzymania).
+Wciśnięcie podczas przegrzania przepada. Trzymanie nie wywoła strzału po odblokowaniu.
+Wciśnięcie w ostatnich `tuning.weapons.triggerBufferS` (0,15 s)
 odnowienia zostaje zapamiętane (najwyżej jeden strzał) i pada w pierwszym kroku
 symulacji, gdy broń jest gotowa. Wciśnięcie wcześniej przepada. Bufor kasuje się
-przy przegrzaniu, zmianie broni (`cool`) i `reset()`. Broń automatyczna go nie używa.
+przy przegrzaniu, zmianie broni (`cool`) i `reset()`. Automaty o bazowym
+tempie od `autoBufferMinHz` (10 Hz) mają osobne okno `autoTriggerBufferS`
+(60 ms). Ciągłe trzymanie nie dodaje strzału po zwolnieniu.
 Dla `automatic: true` trzymanie strzela z częstotliwością `fireRateHz`.
 Ciepło i `weapon_fired` naliczane są raz na strzał, również dla rozpraszacza.
 Tryby `beam` i `lob` opisuje sekcja F2-04.
 
-Kolejność kroku `Weapon.step(dt, input)` (`dt <= 0` nie robi nic): (1) chłodzenie
+Przy `dt <= 0` broń może zapamiętać jeden nowy klik do najbliższego dodatniego
+kroku, bez ruchu zegarów. Wiązka i naciąg nadal wymagają trzymania.
+Kolejność dodatniego kroku `Weapon.step(dt, input)` to (1) chłodzenie
 i odliczanie blokady oraz odnowienia (`advanceCooling`; ciepło zewnętrznie
 doprowadzone do maksimum też uruchamia blokadę); (2) dla `beam` osobna ścieżka;
 (3) zbocze spustu (`pressed`) i bufor; (4) strzał, jeśli spust/bufor, brak blokady
@@ -580,9 +654,9 @@ Dystans pocisku jest sumą odcinków promienia Rapier aż do kontaktu. Między s
 
 Półkąt = (spreadDeg + bloom × współczynnik ADS dla bloom) × współczynnik celowania × współczynnik ruchu. Chodzenie, sprint i lot mnożą rozrzut, a kara zanika liniowo przy dobyciu celownika. Każdy strzał dodaje perShotDeg do limitu maxDeg. Powrót zaczyna się po coolDelayS. M417N w spoczynku ma 2° z biodra i 0,064° w pełnym ADS.
 
-Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG broni. Po puszczeniu spustu wraca tylko nieskompensowany pion. W FAMAS jeden klik zleca całą serię, a przegrzanie ją kończy. coolingScale skaluje szybkość chłodzenia, overheatLockScale czas blokady.
+Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG broni. Po puszczeniu spustu lub przegrzaniu wraca nieskompensowana część obu osi. W FAMAS jeden klik zleca całą serię, a przegrzanie ją kończy. coolingScale skaluje szybkość chłodzenia, overheatLockScale czas blokady.
 
-Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` cofa nieskompensowany pion.
+Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` w `weapons-test` cofa nieskompensowany odrzut obu osi.
 
 ### Różnice w prowadzeniu karabinów
 

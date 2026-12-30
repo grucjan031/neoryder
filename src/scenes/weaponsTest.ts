@@ -704,7 +704,15 @@ export class WeaponsTest implements Scene {
   step(dt: number, input: InputSnapshot): void {
     this.previous = this.player.getState();
     this.player.step(dt, input);
-    if (!(dt > 0)) return;
+    if (!(dt > 0)) {
+      if (
+        this.aimPreview.held === 'gun' &&
+        !this.aimPreview.view().swapping &&
+        input.pressed.has('attack')
+      )
+        this.weapon.step(0, { ...this.aim(), triggerPressed: true });
+      return;
+    }
     if (input.pressed.has('inspect')) this.fppView.inspect();
     for (const [index, action] of (
       ['weapon1', 'weapon2', 'weapon3', 'weapon4'] as const
@@ -754,6 +762,7 @@ export class WeaponsTest implements Scene {
         aim: this.aimPreview.aim,
         ...aim,
         triggerHeld,
+        triggerPressed: triggerHeld && input.pressed.has('attack'),
         cancelDraw:
           this.aimPreview.view().swapping || this.aimPreview.held !== 'gun',
         ...this.player.weaponMovement,
@@ -812,6 +821,7 @@ export class WeaponsTest implements Scene {
   }
 
   render(alpha: number, frameDt = 0): void {
+    const aim = this.aimPreview.renderAim(alpha);
     const current = this.player.getState();
     const p = this.previous;
     const camera = this.ctx.camera;
@@ -840,7 +850,7 @@ export class WeaponsTest implements Scene {
             fov,
             this.ctx.tuning.player.aim.fovScale,
           ),
-        this.aimPreview.aim,
+        aim,
       );
       if (camera.fov !== aimFov) {
         camera.fov = aimFov;
@@ -862,7 +872,7 @@ export class WeaponsTest implements Scene {
         held: this.aimPreview.view(),
         blade: this.blade.view(),
         horizontalSpeed: Math.hypot(current.velocity.x, current.velocity.z),
-        aim: this.aimPreview.aim,
+        aim,
       });
     }
     this.beamRenderer.advance(frameDt);

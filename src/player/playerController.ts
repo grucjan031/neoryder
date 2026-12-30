@@ -82,6 +82,7 @@ export class PlayerController {
   }
 
   private kickRad = 0;
+  private kickYawRad = 0;
   private readonly offKnock: () => void;
   private knockImmuneS = 0;
 
@@ -136,13 +137,18 @@ export class PlayerController {
       Math.max(-limit, before + pitchDeg * rad),
     );
     this.kickRad += this.state.pitch - before;
+    this.kickYawRad += yawDeg * rad;
     this.state.yaw += yawDeg * rad;
   }
 
   recoverAimKick(deg: number): void {
-    const amount = Math.min(this.kickRad, (deg * Math.PI) / 180);
-    this.state.pitch -= amount;
-    this.kickRad -= amount;
+    const remaining = Math.hypot(this.kickRad, this.kickYawRad);
+    if (!remaining || deg <= 0) return;
+    const fraction = Math.min(1, (deg * Math.PI) / 180 / remaining);
+    this.state.pitch -= this.kickRad * fraction;
+    this.state.yaw -= this.kickYawRad * fraction;
+    this.kickRad *= 1 - fraction;
+    this.kickYawRad *= 1 - fraction;
   }
 
   private sprintExhausted = false;
@@ -241,6 +247,7 @@ export class PlayerController {
 
   teleport(position: Vec3): void {
     this.kickRad = 0;
+    this.kickYawRad = 0;
     this.body.setTranslation(position, true);
     this.body.setNextKinematicTranslation(position);
     this.world.propagateModifiedBodyPositionsToColliders();
@@ -533,7 +540,11 @@ export class PlayerController {
         y: s.position.y + s.height / 2 - (t.capsuleHeight - t.eyeHeight),
       };
       const result =
-        aimAssist && this.aimTargets && (move.x || move.y || look.x || look.y)
+        aimAssist &&
+        !dx &&
+        !dy &&
+        this.aimTargets &&
+        (move.x || move.y || look.x || look.y)
           ? assistAim(
               look,
               Boolean(move.x || move.y),
@@ -559,6 +570,9 @@ export class PlayerController {
       dy += result.y * aimScale * SIM_DT;
     }
     this.kickRad = Math.max(0, this.kickRad - Math.max(0, dy));
+    if (dx * this.kickYawRad > 0)
+      this.kickYawRad -=
+        Math.sign(dx) * Math.min(Math.abs(dx), Math.abs(this.kickYawRad));
     s.yaw -= dx;
     const pitchLimit = (t.maxPitchDeg * Math.PI) / 180;
     s.pitch = Math.max(-pitchLimit, Math.min(pitchLimit, s.pitch - dy));

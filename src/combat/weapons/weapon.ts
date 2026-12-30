@@ -18,6 +18,7 @@ import type { WeaponDefinition } from './weaponSchema';
 
 export interface WeaponInput {
   triggerHeld: boolean;
+  triggerPressed?: boolean;
   cancelDraw?: boolean;
   coolingPressed?: boolean;
   origin: Vec3;
@@ -37,6 +38,7 @@ export type CoolingPhase =
 
 /** Premie jednego strzału z perków talentów. */
 export interface ShotBoost {
+  critical?: boolean;
   /** Mnożnik obrażeń. */
   damage: number;
   /** Wybuch w miejscu trafienia. */
@@ -115,10 +117,12 @@ export class Weapon {
   private lastHeat = 0;
   private shotCount = 0;
   private triggerHeld = false;
+  private pressedDuringStop = false;
   private drawTime = 0;
   private cycle = 0;
   private lastOrigin?: Vec3;
   private echo?: {
+    critical?: boolean;
     point: Vec3;
     durationS: number;
     leftS: number;
@@ -126,7 +130,7 @@ export class Weapon {
   };
   private perfect = false;
 
-  /** Zapamiętany klik broni półautomatycznej wciśnięty tuż przed końcem odnowienia. */
+  /** Jeden klik w końcówce odnowienia. */
   private bufferedShot = false;
   private beamTickS = 0;
   private lastCharge = 0;
@@ -269,6 +273,7 @@ export class Weapon {
     const entering = !this.overheated;
     this.lockS =
       config.overheatLockS * (this.definition.overheatLockScale ?? 1);
+    this.bufferedShot = this.pressedDuringStop = false;
     this.burstLeft = 0;
     this.windowInS =
       this.definition.activeCooling?.windowStartS ??
@@ -337,10 +342,6 @@ export class Weapon {
 
   private stepCycle(dt: number, input: WeaponInput): void {
     const def = this.definition;
-    if (input.cancelDraw) {
-      this.cancelCycle();
-      return;
-    }
     const { origin } = input;
     if (def.fireMode === 'spread' && def.momentum) {
       if (this.lastOrigin) {
@@ -375,7 +376,7 @@ export class Weapon {
       1,
       0,
       def.headshotMultiplier ?? this.ctx.tuning.weapons.headshotMultiplier,
-      { damage: echo.damage, blast: null },
+      { damage: echo.damage, critical: echo.critical, blast: null },
     );
     this.ctx.bus.emit('weapon_echo', { weapon: def.id, owner: this.owner });
   }
@@ -394,6 +395,7 @@ export class Weapon {
     this.chargeSpent = false;
     this.coolingEventS = 0;
     this.lastHeat = 0;
+    this.pressedDuringStop = false;
     this.triggerHeld = false;
     if (this.drawTime) this.setDraw(0);
     this.bufferedShot = false;
@@ -442,6 +444,7 @@ export class Weapon {
     this.publishedAngle = undefined;
     this.burstLeft = 0;
     this.firstShot = true;
+    this.pressedDuringStop = false;
     this.triggerHeld = false;
     if (this.drawTime) this.setDraw(0);
     this.bufferedShot = false;
@@ -540,7 +543,21 @@ export class Weapon {
   }
 
   step(dt: number, input: WeaponInput): void {
-    if (!(dt > 0)) return;
+    if (input.cancelDraw) {
+      this.cool(dt);
+      return;
+    }
+    if (!(dt > 0)) {
+      if (input.triggerPressed && !this.overheated)
+        this.pressedDuringStop = true;
+      return;
+    }
+    const pressed =
+      this.pressedDuringStop ||
+      input.triggerPressed ||
+      (input.triggerHeld && !this.triggerHeld);
+    this.pressedDuringStop = false;
+    this.triggerHeld = input.triggerHeld;
     this.advanceCooling(dt, true, input.coolingPressed);
     if (this.definition.fireMode === 'beam') {
       this.publishSpread(0);
@@ -549,7 +566,7 @@ export class Weapon {
     }
     if (isSingularityWeapon(this.definition)) {
       this.publishSpread(0);
-      this.stepSingularity(input, this.definition);
+      this.stepSingularity(input, this.definition, pressed);
       return;
     }
     if (
@@ -557,7 +574,7 @@ export class Weapon {
       this.definition.fireMode === 'emp'
     ) {
       this.publishSpread(0);
-      this.stepGadget(input, this.definition);
+      this.stepGadget(input, this.definition, pressed);
       return;
     }
     const aim = Math.min(1, Math.max(0, input.aim ?? 0));
@@ -574,14 +591,11 @@ export class Weapon {
     const echo = def.fireMode === 'projectile' ? def.echo : undefined;
     if (def.fireMode === 'projectile' && def.tripwire)
       this.setCycle(this.deps.projectiles.pendingPin?.(this.owner) ? 1 : 0);
-    if (momentum || echo) {
-      this.stepCycle(dt, input);
-      if (input.cancelDraw) return;
-    }
+    if (momentum || echo) this.stepCycle(dt, input);
     const recoil = projectile?.recoil;
     const bloom = projectile?.spreadBloom;
     const burst = !def.automatic ? def.burst : undefined;
-    if (!input.triggerHeld && !this.burstLeft) {
+    if ((!input.triggerHeld || this.overheated) && !this.burstLeft) {
       this.firstShot = true;
       if (recoil) this.deps.recoverAimKick?.(recoil.recoverDegPerS * dt);
     }
@@ -601,11 +615,7 @@ export class Weapon {
     let shot = def;
     const drawing = def.fireMode === 'lob' && def.draw;
     if (def.fireMode === 'lob' && drawing) {
-      if (
-        input.cancelDraw ||
-        this.cooldownS > 0 ||
-        this.deps.ammo?.available() === false
-      ) {
+      if (this.cooldownS > 0 || this.deps.ammo?.available() === false) {
         this.setDraw(0);
         return;
       }
@@ -635,20 +645,25 @@ export class Weapon {
       };
       this.setDraw(0);
     }
-    const pressed = input.triggerHeld && !this.triggerHeld;
-    this.triggerHeld = input.triggerHeld;
+    const config = this.ctx.tuning.weapons;
+    const bufferS = def.automatic
+      ? def.fireRateHz >= config.autoBufferMinHz
+        ? config.autoTriggerBufferS
+        : 0
+      : config.triggerBufferS;
     if (this.overheated) this.bufferedShot = false;
     else if (
       pressed &&
-      !this.definition.automatic &&
+      !drawing &&
       this.burstLeft === 0 &&
       this.cooldownS > 0 &&
-      this.cooldownS <= this.ctx.tuning.weapons.triggerBufferS
+      this.cooldownS <= bufferS + Number.EPSILON * 16
     )
       this.bufferedShot = true;
     const wantsShot =
       drawing ||
-      (input.triggerHeld && (this.definition.automatic || pressed)) ||
+      pressed ||
+      (input.triggerHeld && def.automatic) ||
       this.bufferedShot ||
       this.burstLeft > 0;
     if (!wantsShot || this.overheated || this.cooldownS > 0) return;
@@ -670,7 +685,7 @@ export class Weapon {
     }
     if (shot.fireMode === 'arc') {
       const points = fireArc(
-        shot,
+        boost?.critical ? { ...shot, tags: [...shot.tags, '#critical'] } : shot,
         input,
         this.owner,
         this.deps,
@@ -724,6 +739,7 @@ export class Weapon {
         durationS,
         leftS: durationS,
         damage: echo.damageScale * (boost?.damage ?? 1),
+        critical: boost?.critical,
       };
       this.setCycle(1);
     }
@@ -741,9 +757,8 @@ export class Weapon {
   private stepGadget(
     input: WeaponInput,
     def: Extract<WeaponDefinition, { fireMode: 'stun' | 'emp' }>,
+    pressed: boolean,
   ): void {
-    const pressed = input.triggerHeld && !this.triggerHeld;
-    this.triggerHeld = input.triggerHeld;
     if (
       pressed &&
       this.cooldownS > 0 &&
@@ -782,9 +797,11 @@ export class Weapon {
   }
 
   /** Grawiton: jeden rzut na mapę (klik); w misjach fabularnych ładunek wraca po `chargeCooldownS`. */
-  private stepSingularity(input: WeaponInput, def: SingularityWeapon): void {
-    const pressed = input.triggerHeld && !this.triggerHeld;
-    this.triggerHeld = input.triggerHeld;
+  private stepSingularity(
+    input: WeaponInput,
+    def: SingularityWeapon,
+    pressed: boolean,
+  ): void {
     if (!pressed || this.cooldownS > 0 || this.chargeSpent) return;
     this.deps.singularity!.launch(def, {
       origin: { ...input.origin },
@@ -841,7 +858,7 @@ export class Weapon {
           amount: tick * (hit.headshot ? weapons.headshotMultiplier : 1),
           weaponId: def.id,
           distanceM: hit.distance,
-          tags: def.tags,
+          tags: boost?.critical ? [...def.tags, '#critical'] : def.tags,
           point: hit.point,
           dir: input.dir,
           ...(hit.headshot ? { headshot: true } : {}),

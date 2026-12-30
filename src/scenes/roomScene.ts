@@ -2639,6 +2639,12 @@ export class RoomScene implements Scene {
     if (this.squad.size > 0)
       this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
     if (!(dt > 0)) {
+      if (triggerHeld && input.pressed.has('attack'))
+        this.weapon.step(0, {
+          ...this.aim(),
+          triggerHeld,
+          triggerPressed: true,
+        });
       this.manager.step(dt);
       return;
     }
@@ -2766,6 +2772,8 @@ export class RoomScene implements Scene {
         weapon.step(pdt, {
           ...this.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          triggerPressed:
+            triggerHeld && !this.health.dead && input.pressed.has('attack'),
           cancelDraw: this.health.dead || this.heldItem.view().swapping,
           ...this.player.weaponMovement,
           coolingPressed:
@@ -3105,12 +3113,13 @@ export class RoomScene implements Scene {
       frameDt,
       !cameraOverride && this.state === 'playing',
     );
+    const aim = this.heldItem.renderAim(alpha);
     const pose = this.fpsCamera.update(
       frameDt,
       this.previous,
       playerState,
       alpha,
-      this.heldItem.aim,
+      aim,
       adsFovScale(
         this.weapon.definition,
         this.ctx.tuning.camera.fov,
@@ -3118,11 +3127,8 @@ export class RoomScene implements Scene {
       ),
     );
     this.death?.render(pose, alpha, this.world);
-    this.scopeVignette.update(
-      this.heldItem.aim,
-      this.weapon.definition.aimMagnification,
-    );
-    this.hud?.setAim(this.heldItem.aim);
+    this.scopeVignette.update(aim, this.weapon.definition.aimMagnification);
+    this.hud?.setAim(aim);
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
     let barrier = this.powers.barrier;
     for (const power of powers) {
@@ -3156,7 +3162,7 @@ export class RoomScene implements Scene {
       held: this.heldView(),
       horizontalSpeed: Math.hypot(velocity.x, velocity.z),
       visible: !cameraOverride && this.state === 'playing',
-      aim: this.heldItem.aim,
+      aim,
       holding: !!grab?.active,
     });
     this.beamView.advance(frameDt);

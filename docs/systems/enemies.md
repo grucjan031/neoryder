@@ -1145,6 +1145,13 @@ po `enemyFlinchDurationS`. Po serii trafień (`enemyMotions.slump`) sylwetka gar
 odrzucie i prostuje się powoli; atak lub celowanie prostuje ją szybciej. Tik statusu nie wyzwala reakcji. Mikroodrzut broni
 działa osobno przez `damage_dealt.knockback`.
 
+U lekkiej piechoty pierwszy odruch głowy i podążający ruch tułowia
+mają wspólną siłę zależną od obrażeń. Względem `enemyFlinchReferenceDamage`
+(25) skala rośnie od `flinchFloor` (42%) do 100%. Pełne wychylenie głowy
+wynosi 36° po 42 ms. Redukcja ruchu nadal osłabia pozę. Kolejne trafienia
+w serii korzystają ze sprężyn głowy, tułowia, barków i bioder zależnie
+od strefy. Reakcja widoku nie przesuwa pól trafienia.
+
 W `?scene=ai-test&debug=1` użyj `hit 10` dla flincha, `slam` dla podrzutu
 i uderzenia w filar, a `kill all` dla kierunkowego upadku i rozpadu.
 

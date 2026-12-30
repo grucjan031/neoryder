@@ -1074,7 +1074,7 @@ interface BeamWeaponDefinition extends WeaponBase {
 // damage = obrażenia bezpośrednie; explosionDamage = obrażenia obszarowe; statuses przekazywane do wybuchu
 
 // src/combat/weapons/weapon.ts
-export interface WeaponInput { triggerHeld: boolean; origin: Vec3; dir: Vec3; coolingPressed?: boolean }
+export interface WeaponInput { triggerHeld: boolean; triggerPressed?: boolean; origin: Vec3; dir: Vec3; coolingPressed?: boolean }
 // coolingPressed pobieramy z input.pressed.has('coolWeapon') dla dobytej broni. Domyślny klawisz G.
 export type CoolingPhase = 'waiting' | 'window' | 'late' | 'penalty' | 'success';
 export interface WeaponDeps {
@@ -1403,6 +1403,7 @@ export interface HeldItemView { held: HeldKind; target: HeldKind; swapping: bool
 export class HeldItem {
   constructor(bus: EventBus, owner: EntityId, tuning: Tuning, start: HeldKind);
   get held(): HeldKind;
+  renderAim(alpha: number): number; // interpolacja ADS dla kamery, rąk i HUD
   view(): HeldItemView; // swapT 0..1, 1 = bez zamiany
   requestGun(): void;
   requestToggle(): void;
@@ -3339,8 +3340,14 @@ Rodzaj `mirror` to krzywe zwierciadła: `panes[]` podaje pionowe tafle (środek,
 
 ## Strzelanie B-Z1
 
+`WeaponInput.triggerPressed` przenosi nowy klik także między dwiema próbkami
+z wciśniętym spustem. Przekazuje go tylko aktywna broń. Dla strzałów
+dyskretnych jeden klik przetrwa hitstop. Zmiana broni usuwa żądanie.
+`ShotBoost.critical?: boolean` oznacza premię `gunDeadeye`. Trafienia tego
+strzału mają tag `#critical` w `damage_dealt`, bez zmiany mnożnika i strefy.
+
 `PlayerController.applyAimKick(pitchDeg, yawDeg)` obraca kierunek symulacji w stopniach.
-`recoverAimKick(deg)` cofa do podanego kąta nieskompensowanego odrzutu pionowego.
+`recoverAimKick(deg)` cofa do podanego kąta nieskompensowanego odrzutu obu osi po linii prostej.
 `PlayerController.weaponMovement` odczytuje stan ruchu, sprintu i lotu dla broni.
 `damage_dealt.distanceM?: number` przekazuje przebytą drogę pocisku lub dystans promienia przy trafieniu.
 `enemy_killed.headshot?: boolean` oznacza zabójcze trafienie w głowę. Licznik runu przyznaje premię właścicielowi zabójstwa z tagiem `#gun`.
@@ -3497,6 +3504,7 @@ Opis: [systems/combatBalance.md](systems/combatBalance.md), [systems/threat.md](
 ```ts
 // src/world/waves.ts
 WavesDefinition.overlapAlive?: number;                      // domyślnie 0
+WavesDefinition.emptyBreakCapS?: number;                    // tylko plan fal runu, po ostatnim zabiciu
 scaledCounts(groups, difficulty): number[]; scaledMaxAlive(maxAlive, difficulty): number;
 // wave_started.count obejmuje niedobitki poprzedniej fali
 

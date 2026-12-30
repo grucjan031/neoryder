@@ -285,6 +285,10 @@ it('spowalnia ruch kamery i przyciąga podczas ruchu wyłącznie do widocznego c
   const moving = assistAim(look, true, 0, 0, origin, target, t, () => true);
   expect(stationary.x).toBeLessThan(look.x);
   expect(moving.x).toBeGreaterThan(stationary.x);
+  const away = { x: -0.1, y: 0 };
+  expect(assistAim(away, true, 0, 0, origin, target, t, () => true)).toEqual(
+    away,
+  );
   expect(assistAim(look, true, 0, 0, origin, target, t, () => false)).toEqual(
     look,
   );

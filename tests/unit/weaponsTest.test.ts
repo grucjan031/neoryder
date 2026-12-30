@@ -137,6 +137,15 @@ it('test ADS optyki używa czasu wejścia, FOV lunety i płynnego wyjścia', asy
   expect(camera.fov).toBeLessThan(settings.camera.fov);
 });
 
+it('krótki klik w zamrożonym kroku działa po wznowieniu także przez scenę', async () => {
+  const { scene } = await setup();
+  scene.step(0, { ...input, pressed: new Set(['attack']) });
+  scene.step(0, input);
+  expect(scene.query('shots')).toBe(0);
+  scene.step(SIM_DT, input);
+  expect(scene.query('shots')).toBe(1);
+});
+
 it('registers, loads scene data, switches on weapon1..3 pressed and retains heat per weapon', async () => {
   expect((await scenes['weapons-test']?.())?.().id).toBe('weapons-test');
   const { scene, commands } = await setup();

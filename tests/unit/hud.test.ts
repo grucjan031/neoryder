@@ -617,6 +617,31 @@ describe('Hud', () => {
     expect(marker.classList.contains('hud__hitmarker--kill')).toBe(false);
   });
 
+  it('chroni krytyk i zabójstwo przed nadpisaniem przez kolejne trafienie salwy', () => {
+    const marker = query('.hud__hitmarker');
+    const hit = {
+      source: 1,
+      target: 2,
+      amount: 5,
+      tags: ['#gun'],
+      point: null,
+      dir: null,
+      knockback: 0,
+      killed: false,
+    };
+    bus.emit('damage_dealt', { ...hit, tags: ['#gun', '#critical'] });
+    bus.emit('damage_dealt', hit);
+    expect(marker.classList.contains('hud__hitmarker--critical')).toBe(true);
+    bus.emit('damage_dealt', { ...hit, headshot: true, killed: true });
+    bus.emit('damage_dealt', { ...hit, target: 3, weakPoint: true });
+    expect(marker.classList.contains('hud__hitmarker--head')).toBe(true);
+    expect(marker.classList.contains('hud__hitmarker--kill')).toBe(true);
+    hud.step(tuning.weapons.hitPriorityS);
+    bus.emit('damage_dealt', hit);
+    expect(marker.classList.contains('hud__hitmarker--kill')).toBe(false);
+    expect(marker.classList.contains('hud__hitmarker--head')).toBe(false);
+  });
+
   it('celownik rozszerza się przy strzale gracza', () => {
     const ticks = query('.hud__crosshair-ticks');
     bus.emit('weapon_fired', { weapon: 'rifle', owner: 2 });
