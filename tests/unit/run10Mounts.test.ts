@@ -6,6 +6,7 @@ import { tuning } from '../../src/core/tuning';
 import mapModelBounds from '../../src/data/render/mapModelBounds.json';
 import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
 import { roomDefinitions } from '../../src/world/rooms';
+import { coverBounds } from './runCoverBounds';
 const room = roomDefinitions.get('run10')!;
 const blocks = room.blocks.filter((b) => b.visible !== false);
 type Point = { x: number; y: number; z: number };
@@ -170,7 +171,7 @@ it('mocuje cały decal ścienny do widocznej ściany lub płyty opartej na konst
           if (
             b.model !== 'wh_hall_column' ||
             b.rotation ||
-            gap(plate.position, b) > 0.1
+            gap(plate.position, coverBounds(b)) > 0.1
           )
             return false;
           // Półka słupa jest węższa od AABB. Sprawdź kontakt z siatką GLB w pasie mocowania.

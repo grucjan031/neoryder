@@ -221,7 +221,9 @@ function flat(c, model, x, z, yaw = 0, y = 0) {
 
 /** Sprawdza obrócone obrysy po ustawieniu wszystkich przeszkód i płyt posadzki. */
 export function mountFlatDecor(c) {
-  const solids = c.all.map((b) =>
+  // Po mapGeometry lista c.all ma jeszcze pozycje sprzed przesunięcia osłon.
+  const { blocks, decor } = c.k.arena.toRoom();
+  const solids = blocks.map((b) =>
     new Box3()
       .setFromCenterAndSize(new Vector3(), new Vector3().copy(b.size))
       .applyMatrix4(
@@ -231,7 +233,7 @@ export function mountFlatDecor(c) {
       )
       .translate(new Vector3().copy(b.position)),
   );
-  const slabs = c.all.flatMap((b, i) =>
+  const slabs = blocks.flatMap((b, i) =>
     b.walkable && !b.rotation ? [solids[i]] : [],
   );
   const decorBounds = (model, x, y, z, yaw, scale = 1) => {
@@ -245,11 +247,9 @@ export function mountFlatDecor(c) {
       .applyMatrix4(new Matrix4().makeRotationY(yaw))
       .translate(new Vector3(x, y, z));
   };
-  const placed = c.k.arena
-    .toRoom()
-    .decor.map(({ model, position: { x, y, z }, yaw, scale }) =>
-      decorBounds(model, x, y, z, yaw, scale),
-    );
+  const placed = decor.map(({ model, position: { x, y, z }, yaw, scale }) =>
+    decorBounds(model, x, y, z, yaw, scale),
+  );
   for (const { model, x, y, z, yaw } of c.flatDecor) {
     const bounds = decorBounds(model, x, y, z, yaw);
     for (const [dx, dz] of [
@@ -477,10 +477,21 @@ export function h2(c) {
       b.position.z === -15,
   ).walkable = true;
   // Blacha wyznacza ciąg od rampy do stanowiska; od wschodu bez poręczy, żeby wrogowie weszli na cały regał.
-  deck(k, R(-16.3, -13.7, -17.48, -12.5), 1.62, 'corrugated', 0.06);
+  deck(k, R(-17.8, -13.7, -17.48, -12.5), 1.62, 'corrugated', 0.06);
   // Zachodnia poręcz odcina skok na sąsiednie leżące regały.
-  railing(k, 'z', -16.3, -17.48, -12.5, 1.62);
-  railing(k, 'x', -17.48, -16.3, -13.7, 1.62, {
+  railing(k, 'z', -17.8, -17.48, -12.5, 1.62);
+  // Zamknięcie narożnika i lewego boku rampy. Bez tej poręczy można
+  // zejść na skrzynię i przejść po grzbietach kolejnych regałów.
+  railing(k, 'x', -12.5, -17.8, -16.3, 1.62, { skipStart: true });
+  const rampRun = 12.5 - 6.6;
+  const slope = Math.atan2(1.62, rampRun);
+  for (const height of [0.55, 1.05])
+    box(k, -16.3, 0.81 + height, -9.55, 0.06, 0.06, Math.hypot(1.62, rampRun), 'trim', {
+      rotation: vec(slope, 0, 0),
+    });
+  for (const t of [0, 1 / 3, 2 / 3])
+    box(k, -16.3, 1.62 * t + 0.54, -6.6 - rampRun * t, 0.08, 1.08, 0.08, 'metal');
+  railing(k, 'x', -17.48, -17.8, -13.7, 1.62, {
     skipStart: true,
     skipEnd: true,
   });
@@ -682,7 +693,7 @@ export function h4(c) {
       const x1 = x + 9.52;
       box(k, (x0 + x1) / 2, 2.75, z, x1 - x0, 0.04, 0.04, 'trim');
       for (const f of [0.2, 0.5, 0.8]) {
-        box(k, x0 + (x1 - x0) * f, 2.49, z, 0.5, 0.48, 0.03, 'fabric');
+        box(k, x0 + (x1 - x0) * f, 2.45 + f * 0.12, z, 0.5, 0.56 - f * 0.24, 0.03, f < 0.5 ? 'fabric' : 'rubber');
       }
     }
   scatter(c, R(-11, 11, -5, 11.5), 'ab_crate_broken', 3);
@@ -772,12 +783,12 @@ export function h5(c) {
   });
   // Wyposażenie biura (poziom 4,2).
   for (const [m, x, z, t] of [
-    ['off_executive_desk', -26.5, -40.6, 2],
+    ['off_executive_desk', -26.75, -40.95, 2],
     ['off_office_chair', -26.8, -39.2, 1],
     ['off_filing_cabinet', -28.8, -37.3, 1],
     ['off_filing_cabinet', -22.6, -41.2, 0],
     ['off_filing_cabinet', -20.9, -41.2, 0],
-    ['wh_server_rack', -28.75, -39.6, 1],
+    ['wh_server_rack', -28.75, -40.86, 1],
     ['ab_crate_broken', -22.2, -36.2, 0],
     ['city_trash_bags', -28.9, -35.2, 0],
   ])
@@ -824,24 +835,24 @@ export function catwalk(c) {
   stairsSolid(k, { x: -29, z: -9.6, dz: -1, width: 2, top: 4.2, guards: [-1] });
   reserve(c, -30, -28, -16, -9.5);
   railing(k, 'z', -28, -26.9, -16, 4.2);
-  // Południowy odcinek: z = −1,9 … 0 i zejście na południe.
-  deck(k, R(-30, -28, -1.9, 0), 4.2, 'scaffold_planks', 0.25);
-  stairsSolid(k, { x: -29, z: 6.4, dz: -1, width: 2, top: 4.2, guards: [-1] });
-  reserve(c, -30, -28, 0, 6.5);
-  railing(k, 'z', -28, -1.9, 0, 4.2);
+  // Południowy odcinek: z = −1,9 … 1,5 i zejście na południe.
+  deck(k, R(-30, -28, -1.9, 1.5), 4.2, 'scaffold_planks', 0.25);
+  stairsSolid(k, { x: -29, z: 7.9, dz: -1, width: 2, top: 4.2, guards: [-1] });
+  reserve(c, -30, -28, 0, 8.1);
+  railing(k, 'z', -28, -1.9, 1.5, 4.2);
   railing(k, 'x', -1.9, -30, -28, 4.2, { skipEnd: true });
   // Zawalony środek leży na posadzce.
-  must(c, 'ab_catwalk_collapsed', -28.02, -6.6, { turn: 0 });
+  must(c, 'ab_catwalk_collapsed', -28.02, -5.65, { turn: 0 });
   // Deski na wraku i zsunięty podest: na stos wejdzie też wróg, więc nie jest bezpieczną półką.
-  deck(k, R(-29.36, -26.68, -8.6, -3.73), 1.885, 'scaffold_planks', 0.04);
+  deck(k, R(-29.36, -26.68, -7.65, -2.78), 1.885, 'scaffold_planks', 0.04);
   k.p.ramp({
-    from: vec(-28.2, 0, -0.35),
-    to: vec(-28.2, 1.885, -3.73),
+    from: vec(-28.2, 0, 0.3),
+    to: vec(-28.2, 1.885, -2.78),
     width: 1.8,
     material: 'scaffold_planks',
     thickness: 0.1,
   });
-  reserve(c, -29.1, -27.3, -3.73, -0.35);
+  reserve(c, -29.1, -27.3, -2.78, 0.6);
 }
 
 // ---------------------------------------------------------------- H6
@@ -927,6 +938,7 @@ export function h6(c) {
     ['ab_rack_low_toppled', 3.4, -29, 1],
   ])
     put(c, m, x, z, { turn: t });
+  c.keep.push(R(11, 17, -41, -38.8));
   scatter(c, R(0.5, 29, -41, -25), 'ab_crate_broken', 5);
   scatter(c, R(0.5, 29, -41, -25), 'city_crates', 3);
   scatter(c, R(0.5, 29, -41, -25), 'met_rubble_pile', 3);
@@ -1109,6 +1121,11 @@ export function furnish(c) {
   h6(c);
   fillBare(c);
   fillHoles(c);
+  // Linia wzroku od bramy do H2 i luka na zachodnim przedpolu rampy.
+  c.p.prop('met_switchgear', -1.65, 24.7, 0, 0);
+  c.p.prop('met_switchgear', 5.15, 24.5, 0, 0);
+  c.p.prop('met_switchgear', 8.45, 23.8, 0, 0);
+  c.p.prop('city_crates', -13.1, 34.5, 0, 0);
   void Q;
   void HOLES;
   void FX;

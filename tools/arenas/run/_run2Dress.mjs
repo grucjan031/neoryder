@@ -190,7 +190,7 @@ function groundFloor(k, p) {
       ...ghost,
       rotation: vec(0, (turn * PI) / 4, 0),
     });
-  box(k, 0, 1.5, 0, 2.9, 1.1, 2.9, 'metal', ghost);
+  box(k, 0, 1.5, 0, 2.45, 1.1, 2.45, 'metal', ghost);
   p.prop('mall_bench', 0, -5.2);
   p.prop('mall_bench', 0, 5.2);
   p.prop('mall_bench', 5.2, 0, 0, 1);
@@ -457,9 +457,8 @@ function hazards(k, p) {
 function gates(k) {
   prop(k, 'mall_entrance_doors', 0, 31.44);
   box(k, 0, 3.3, 31.44, 4.8, 0.6, 0.32, 'trim');
-  k.neon('bar_24h', -2.35, 2.5, 27.6, 1.8, 0.9, Q, C.amber, 0.2);
-  k.neon('sake', 2.35, 2.6, 28.4, 1.6, 0.8, -Q, C.violet, 0.2);
-  k.neon('hotel', -2.35, 1.6, 29, 1.4, 0.7, Q, C.green, 0.3);
+  k.neon('mall_opening', -2.35, 2.25, 28.1, 2, 1, Q, C.amber, 0.2);
+  k.neon('mall_new_collection', 2.35, 2.25, 28.1, 2, 1, -Q, C.violet, 0.2);
   k.light(0, 3.0, 27.6, C.violet, 14, 7, { floorY: 0, groundGlow: false });
   // Wnętrze przedsionka za szybą: świecące listwy pod szyldami na bocznych ścianach i dodatkowe światło,
   // żeby szklane drzwi nie wyglądały jak czarna płyta.
@@ -879,8 +878,8 @@ function signage(k) {
   }
   // Oznaczenia klatek schodowych (zielone strzałki), na ścianie przy wejściach.
   // Wyżej niż spód biegu na lane 15, żeby bryła schodów nie zasłaniała strzałki od strony atrium.
-  k.neon('arrow', -17.9, 4.9, -21.5, 1.8, 0.8, Q, C.green, 0);
-  k.neon('arrow', 17.9, 4.9, -21.5, 1.8, 0.8, -Q, C.green, 0);
+  k.neon('arrow', -17.9, 4.55, -21.5, 1.8, 0.8, Q, C.green, 0);
+  k.neon('arrow', 17.9, 4.55, -21.5, 1.8, 0.8, -Q, C.green, 0);
 }
 
 /** Spawny: 6 na parterze, 5 na L1, 5 na L2 (z wysokością kondygnacji). */

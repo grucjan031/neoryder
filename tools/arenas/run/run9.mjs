@@ -1,4 +1,3 @@
-import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { fitBodies } from './_fitBodies.mjs';
@@ -117,7 +116,7 @@ export default function generate() {
   mechanisms(k);
   cladding(k);
   snapToWalls(k);
-  fitBodies(k, { decor: ['bw_freight_lift_frame'] });
+  fitBodies(k, { include: ['bw_stn_queue_post_set'], decor: ['bw_freight_lift_frame'] });
   k.finish({
     points: [
       ['A', 0, 0, 8],
@@ -136,7 +135,6 @@ export default function generate() {
     navigationMaxRiseM: 0.55,
     navigationHeadroomM: 2.2,
   });
-  finishRun(k.arena, 'run9');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

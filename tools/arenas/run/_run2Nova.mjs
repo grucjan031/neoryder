@@ -112,7 +112,7 @@ function murals(k) {
     [-1, 2, 'run2_mural_dancer'],
     [1, 2, 'run2_mural_koi'],
   ])
-    mural(k, texture, s2 * 18, LEVELS[level] + 3.5, 0, 3.4, -s2 * Q, WIDE);
+    mural(k, texture, s2 * 18, LEVELS[level] + 3.65, 0, 2.8, -s2 * Q, WIDE);
   // Boki biegów schodów na parterze.
   for (const s3 of [-1, 1])
     mural(

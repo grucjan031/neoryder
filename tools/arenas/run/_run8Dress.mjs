@@ -272,15 +272,15 @@ function decalsAndEasterEggs(k) {
   for (let i = 0; i < 8; i++) {
     if (i % 4 === 2) continue; // tu stoją słupki reaktora
     const a = (i * PI) / 4;
-    const r = 10.7;
+    const r = i % 4 === 0 ? 9.95 : 10.7;
     mark(
       k,
       'fus_floor_magnetic_hazard',
       Math.round(r * Math.sin(a) * 100) / 100,
       Y_L0 + 0.012,
       Math.round(r * Math.cos(a) * 100) / 100,
-      1.8,
-      1.8,
+      1.15,
+      1.15,
       a,
       '#ffffff',
       0.92,
@@ -378,7 +378,7 @@ function decalsAndEasterEggs(k) {
     'fus_ee_run5_run6_coalition',
     -11.77,
     Y_L0 + 1.6,
-    23.45,
+    23.08,
     1.3,
     0.675,
     Q,
@@ -395,7 +395,7 @@ function decalsAndEasterEggs(k) {
     'fus_ee_run5_run6_coalition',
     -37.77,
     Y_L0 + 1.55,
-    6.0,
+    5.65,
     1.3,
     0.62,
     Q,
@@ -472,7 +472,7 @@ function decalsAndEasterEggs(k) {
   mark(
     k,
     'fus_director_resonance_board',
-    17.8,
+    18.9,
     Y_G1 + 2.68,
     -35.77,
     2.0,
@@ -491,7 +491,7 @@ function decalsAndEasterEggs(k) {
     'label_tritium_cask',
     -21.77,
     Y_G1 + 1.55,
-    -28.8,
+    -29.3,
     1.15,
     0.21,
     Q,
@@ -726,7 +726,7 @@ export function panelling(k) {
   const names = (...ids) => ids.map((n) => `run8_wall_${n}`);
   // Tylko tam, gdzie przed ścianą jest pomost, a nie pustka hali.
   const onG1 = (r) =>
-    r.z1 < 5.9 || (r.z0 > 16 && Math.min(Math.abs(r.x0), Math.abs(r.x1)) > 16);
+    r.z1 < 5.9;
   const onG2 = (r) => r.z1 < 5.9;
   for (const [id, y, modules, pitch = 3.02, accept] of [
     ['R1', Y_L0, names('suits', 'tiles')],
@@ -735,7 +735,7 @@ export function panelling(k) {
     ['R2', Y_G2, names('tiles', 'coils'), 6.4, onG2],
     ['R3', Y_G1, names('console', 'suits')],
     ['R4', Y_L0, names('coils', 'suits')],
-    ['R5', Y_L0, names('coolant', 'suits')],
+    ['R5', Y_L0, names('coolant', 'tiles')],
     ['R6', Y_L0, names('coolant', 'console')],
     ['R7', Y_L0, names('coils', 'console')],
     ['R8', Y_G1, names('tiles', 'console')],

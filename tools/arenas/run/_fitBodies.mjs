@@ -15,6 +15,14 @@ const CORE_MIN = 0.1;
  */
 const FIXED_SIZE = /^(city|mall|bw)_/;
 
+// Modele współdzielone z innymi mapami. Dopasowanie włączamy tylko w sprawdzonych układach.
+const OPTIONAL = new Set([
+  'bw_stn_queue_post_set',
+  'off_office_chair',
+  'off_office_planter',
+  'res_security_console',
+]);
+
 const round = (v) => Math.round(v * 1e4) / 1e4;
 
 /** Największe pudełko o środku w osi modelu, które mieści się w jednej z brył stojących na ziemi. */
@@ -63,13 +71,29 @@ function bodies(shape, x, y, z, yaw, scale = 1) {
  * Bloki z modelem z `_bodyShapes.json` dostają bryły według siatki, a dekoracje z listy `decor` – własne bryły.
  * Wołać tuż przed `k.finish()`, po `snapToWalls`. `skip`: modele, które mają zostać przy pudełku.
  */
-export function fitBodies(k, { skip = [], decor = [] } = {}) {
+export function fitBodies(
+  k,
+  {
+    skip = [],
+    only,
+    include = [],
+    decor = [],
+    includeDecor = () => false,
+  } = {},
+) {
   const added = [];
   k.arena.mapGeometry((all, props) => {
     const own = [];
     const blocks = all.filter((b) => {
       const shape = SHAPES[b.model];
-      if (!shape || skip.includes(b.model) || b.rotation?.x || b.rotation?.z)
+      if (
+        !shape ||
+        (OPTIONAL.has(b.model) && !include.includes(b.model)) ||
+        (only && !only.includes(b.model)) ||
+        skip.includes(b.model) ||
+        b.rotation?.x ||
+        b.rotation?.z
+      )
         return true;
       const bottom = b.position.y - b.size.y / 2;
       added.push(
@@ -100,7 +124,7 @@ export function fitBodies(k, { skip = [], decor = [] } = {}) {
       return true;
     });
     for (const d of [...props, ...(k.decor ?? [])])
-      if (decor.includes(d.model)) {
+      if (decor.includes(d.model) || includeDecor(d)) {
         const shape = SHAPES[d.model];
         if (!shape) throw new Error(`Brak kształtu ciała: ${d.model}`);
         const p = d.position;

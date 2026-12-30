@@ -263,6 +263,15 @@ function commonClassSignage(k, c) {
   // Podwieszony semafor numeru sali w korytarzu.
   box(k, 2.85, 4.13, z + 4.88, 0.045, 1.34, 0.045, 'hivis');
   panel(k, 'ak_tablice', index, 10, 2.85, 3.52, z + 4.96, 1.96, 0.49);
+  k.decals.push({
+    texture: 'ak_tablice',
+    textureBand: [index / 10, (index + 1) / 10],
+    surface: 'wall',
+    position: vec(2.85, 3.52, z + 4.79),
+    size: { w: 1.96, h: 0.49 },
+    yaw: PI,
+    opacity: 1,
+  });
   // Afisz stypendialny przy oknie na ścianie północnej.
   // W salach 04 i 05 stoi pod nim wysoki mebel, więc afisz wisi wyżej.
   const above = index >= 3;
@@ -392,7 +401,7 @@ function furnishSala01(k, c) {
 
   // Tablica główna + osobny duży ekran „Licznik wdzięczności” + wystawa prac.
   panel(k, 'ak_lekcje', 0, 8, 9.6, 2.68, z - 5.74, 5.4, 2.04);
-  panel(k, 'ak_lekcje', 6, 8, 14.1, 2.58, z - 5.72, 3.1, 1.18);
+  panel(k, 'ak_lekcje', 6, 8, 13.58, 2.58, z - 5.72, 2.24, 0.86);
   panel(k, 'ak_wystawa', 0, 5, 5.75, 2.52, z - 5.74, 2.05, 1.44);
   panel(k, 'ak_wystawa', 0, 5, 4.28, 2.15, z - 2.6, 2.6, 1.82, 1);
   gratitudeShelves(k, z - 4.85, 0.95);
@@ -402,7 +411,7 @@ function furnishSala01(k, c) {
   prop(k, 'off_executive_desk', 7.6, z - 4.35, 0, 0);
   prop(k, 'off_office_chair', 7.6, z - 5.4, 0, 0);
   prop(k, 'res_bonsai_pedestal', 13.6, z - 4.45, 0, 0); // poza światłem drzwi (x 15…17,4)
-  prop(k, 'res_foyer_console', 16.85, z - 3.4, 0, -1);
+  prop(k, 'res_foyer_console', 17.37, z - 3.4, 0, -1);
 
   // SKRZYNKA NA „PODZIĘKOWANIA” na osi sali przed tablicą (X = 11.3, Z = 10.55) — wyższa i wyeksponowana w alejce!
   const bx = 11.3,
@@ -501,7 +510,7 @@ function furnishSala02(k, c) {
     box(k, 4.82, 2.90, z + dz, 0.05, 0.04, 2.9, 'neon_violet');
   }
   prop(k, 'lab_classified_cabinet', 14.9, z - 5.35, 0, 0);
-  prop(k, 'res_trophy_case_tall', 16.95, z - 3.4, 0, -1);
+  prop(k, 'res_trophy_case_tall', 17.22, z - 3.4, 0, -1);
   prop(k, 'off_filing_cabinet', 8.75, z + 5.4, 0, 2);
   prop(k, 'off_filing_cabinet', 14.2, z + 5.4, 0, 2);
   panel(k, 'ak_wystawa', 1, 5, 11.2, 2.25, z + 5.68, 2.8, 1.96, 2);
@@ -544,7 +553,7 @@ function furnishSala03(k, c) {
   box(k, 13.6, 0.18, z - 4.35, 1.65, 0.36, 1.65, 'ak_marble');
   box(k, 13.6, 0.37, z - 4.35, 1.72, 0.035, 1.72, 'hivis');
   prop(k, 'res_holo_globe_stand', 13.6, z - 4.35, 0.38, 0);
-  prop(k, 'res_foyer_console', 16.9, z - 1.2, 0, -1);
+  prop(k, 'res_foyer_console', 17.37, z - 1.2, 0, -1);
 
   // DUŻY PODŚWIETLANY STÓŁ-MAPA MIASTA POŚRODKU (X = 11.4, Z = -10.0).
   const tx = 11.4,
@@ -767,9 +776,9 @@ function furnishSala05(k, c) {
   commonClassSignage(k, c);
   correctionWallDisplays(k, z);
 
-  // Chłodna, surowa tablica z celownikiem oraz ściana monitorów CCTV.
+  // Chłodna, surowa tablica z celownikiem oraz ekran nadzoru Akademii.
   panel(k, 'ak_lekcje', 4, 8, 11.4, 2.68, z - 5.74, 5.6, 2.12, 0, 'metal');
-  prop(k, 'res_cctv_monitor_wall', 15.6, z - 5.45, 0, 0);
+  panel(k, 'ak_wystawa', 3, 5, 15.95, 1.94, z - 5.72, 2.92, 2.04, 0, 'metal');
   panel(k, 'ak_wystawa', 4, 5, 11.6, 2.25, z + 5.68, 2.8, 1.96, 2, 'metal');
 
   // JEDNO KRZESŁO NA ŚRODKU POD KAMERAMI / MONITORINGIEM (X = 11.4, Z = -35.2) — pełna pustka wokół niego!
@@ -917,8 +926,8 @@ export function furnish(k) {
     deskItems(k, s * 11.3, 0.555, 32.7, s > 0 ? 1 : 2);
     backpack(k, s * 9.3, 33.5, s > 0 ? 0 : 3);
 
-    prop(k, 'res_trophy_case_tall', s * 11.2, 20.82);
-    prop(k, 'mall_kurogane_display', s * 14.2, 20.86);
+    prop(k, 'res_trophy_case_tall', s * 10.85, 20.82);
+    prop(k, 'mall_kurogane_display', s * 13.88, 20.86);
     prop(k, 'bw_stn_info_totem', s * 8.4, 38.2, 0, 2);
 
     // Filary w kształcie rozchylonej księgi z marmuru Nero, orzecha i mosiądzu.
@@ -949,7 +958,7 @@ export function furnish(k) {
 
   // Biblioteka na tyłach Auli + EASTER EGG eg-aula (ukryty bilet na okaziciela na Bulwar Północny!).
   prop(k, 'res_bookshelf_wall', -10.85, 39.4, 0, 2);
-  prop(k, 'res_bookshelf_wall', -14.15, 39.4, 0, 2);
+  prop(k, 'res_bookshelf_wall', -13.95, 39.4, 0, 2);
   prop(k, 'res_bookshelf_wall', 10.4, 39.4, 0, 2);
   prop(k, 'res_bookshelf_wall', 15.2, 39.4, 0, 2);
   // Centralna wnęka czytelnicza we wschodniej biblioteczce (X = 12.8, Z = 39.35) z lampką i biletem eg-aula.
@@ -969,9 +978,11 @@ export function furnish(k) {
   for (const z of [14, 2, -22, -34]) {
     prop(k, 'res_winter_garden_planter', -3.18, z, 0, 1);
   }
+  for (const z of [8, -4, -15, -28])
+    box(k, z === -15 ? -3.82 : -3.76, 2.85, z, z === -15 ? 0.07 : 0.12, 3.9, 3.24, 'ak_walnut');
   for (const z of [8, -4, -28]) {
-    prop(k, 'bw_stn_locker_wall', -3.48, z, 0, 1);
-    box(k, -3.48, 2.44, z, 0.64, 0.06, 3.06, 'hivis');
+    prop(k, 'bw_stn_locker_wall', -3.38, z, 0, 1);
+    box(k, -3.38, 2.44, z, 0.64, 0.06, 3.06, 'hivis');
   }
   // Na Z = -15.0 w miejscu szafek stoi otwarta szafka nr 19 ze schowkiem z kontrabandą (eg-korytarz)!
   contrabandLocker(k, -15.0);

@@ -388,7 +388,7 @@ export function shell(k) {
     [34.5, floor],
     [-38.5, stone],
   ]) {
-    const halfWidth = z < 0 ? 2.5 : 2;
+    const halfWidth = z < 0 ? 2.5 : 2.015;
     deck(k, R(-halfWidth, halfWidth, z - 0.5, z + 0.5), 0, mat, 1);
     const s = Math.sign(z);
     box(k, 0, 1.8, z + s * 0.65, 2 * halfWidth + 0.52, 3.6, 0.3, panel);
@@ -432,16 +432,17 @@ function rail(k, p, axis, at, a, b) {
 // Zabudowany spód rampy: płyta chodzenia i niechodząca bryła zakopana w posadzce.
 function closedRamp(k, from, to, width, material = 'tread_plate') {
   const run = Math.hypot(to.x - from.x, to.z - from.z);
-  const cosine = run / Math.hypot(run, to.y - from.y);
   const ramp = k.p.ramp({ from, to, width, material });
-  const support = k.p.ramp({
-    from: { ...from, y: from.y - 0.4 },
-    to: { ...to, y: to.y - 0.4 },
-    width,
-    material: 'res_dark_walnut',
-    thickness: Math.max(from.y, to.y) / cosine,
-  });
-  for (const block of support.blocks) block.walkable = false;
+  // Pionowe podpory mieszczą się pod płytą, również na końcu biegu.
+  const count = Math.ceil(run / 0.8);
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count;
+    const h = from.y + (to.y - from.y) * i / count - 0.07;
+    if (h <= 0) continue;
+    box(k, from.x + (to.x - from.x) * t, h / 2, from.z + (to.z - from.z) * t,
+      from.x === to.x ? width - 0.02 : run / count, h,
+      from.z === to.z ? width - 0.02 : run / count, 'res_dark_walnut', { walkable: false });
+  }
   return ramp;
 }
 // Skośna barierka wzdłuż rampy: poręcz, listwa, drążek i słupki.
@@ -515,12 +516,6 @@ export function cladding(k) {
     [-21.6, -20.3],
   ]) {
     k.deco('run5_bench', x, 0, z, x);
-    for (const [w, d, h] of [
-      [2.7, 1.9, 0.45],
-      [1.9, 2.7, 0.45],
-      [0.36, 0.36, 1.9],
-    ])
-      box(k, x, h / 2, z, w, h, d, 'metal', { visible: false });
   }
   wallArt(k, 'run5_mural', 0, 7.35, -37.78, 4.5, 3, 0);
   const seen = reserveWallPrints(k, obstacles(k));
@@ -574,7 +569,7 @@ export function cladding(k) {
         pitch: 4,
         limit,
         seen,
-        reach: 0.15,
+        reach: 0.85,
       },
     );
   }

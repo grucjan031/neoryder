@@ -62,6 +62,7 @@ export const shots = [
 ];
 /** Donice pod ścianami tam, gdzie zostało wolne miejsce z dala od przejść. */
 export function greenery(k, p, rooms) {
+  const obstaclesAtFloor = obstacles(k).blocks.filter((b) => b.y0 < 1.4 && b.y1 > 0.2);
   let n = 0;
   for (const [i, [, , r]] of rooms.slice(0, 7).entries()) {
     let left = [2, 3, 2, 3, 3, 3, 3][i];
@@ -76,6 +77,8 @@ export function greenery(k, p, rooms) {
         .filter(
           ([x, z]) =>
             p.free(x, z, 0, 1.75) &&
+            !obstaclesAtFloor.some((b) => b.x0 < x + 1.2 && b.x1 > x - 1.2 &&
+              b.z0 < z + 1.2 && b.z1 > z - 1.2) &&
             portals.every(([px, pz]) => Math.hypot(px - x, pz - z) > 4) &&
             [...k.hideSpots, ...k.civilians.map((c) => c.position)].every(
               (h) => Math.hypot(h.x - x, h.z - z) > 2.2,
@@ -93,7 +96,7 @@ export function greenery(k, p, rooms) {
       p.reserve({ minX: x - 1.2, maxX: x + 1.2, minZ: z - 1.2, maxZ: z + 1.2 });
       k.deco(n++ % 2 ? 'run5_planter_b' : 'run5_planter_a', x, 0, z, n);
       for (let j = 0; j < 4; j++)
-        box(k, x, 0.33, z, 2.2, 0.66, 0.92, 'metal', {
+        box(k, x, 0.455, z, 2.2, 0.91, 0.92, 'metal', {
           rotation: vec(0, (j * Q) / 2, 0),
           visible: false,
         });
@@ -107,15 +110,9 @@ export function greenery(k, p, rooms) {
 export function floorCover(k, p, rooms) {
   // [promień rezerwacji, bryły kolizji [w, h, d, przesunięcie z]]
   const kinds = {
-    run5_island: [
-      1.2,
-      [
-        [2.1, 1.05, 2.1, 0],
-        [1.3, 2.1, 1.3, 0],
-      ],
-    ],
+    run5_island: [1.2, []],
     run5_gurney: [1.2, [[1.05, 1.05, 2.2, 0]]],
-    run5_curtain: [1.5, [[3, 2.1, 0.62, 0.1]]],
+    run5_curtain: [1.5, []],
   };
   const wants = [
     ['run5_gurney'],
@@ -594,7 +591,6 @@ export function city(k) {
       });
     };
     ad(i, top - 3);
-    if (i === 3) ad(6, 4);
     if (i !== 2) ad((i + 3) % 7, [-15, 5, 0, 13, 0.8, 5.5][i]);
   });
   box(k, 0, -12.55, -52, 96, 1.1, 5.4, 'metal');

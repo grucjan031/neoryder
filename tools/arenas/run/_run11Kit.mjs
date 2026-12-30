@@ -315,8 +315,11 @@ function classInteriorWalls(k, c) {
   box(k, 11, 0.44, z + 5.83, 13.6, 0.88, 0.09, dadoMat);
   box(k, 11, 0.9, z + 5.81, 13.6, 0.04, 0.11, trimMat);
   for (const gx of [7.2, 14.8]) {
-    box(k, gx, 2.35, z + 5.84, 3.2, 2.3, 0.05, displayMat);
-    box(k, gx, 3.52, z + 5.82, 3.28, 0.045, 0.07, trimMat);
+    const byDoor = gx > 11 && index >= 1 && index <= 3;
+    const center = byDoor ? 14 : gx;
+    const width = byDoor ? 1.6 : 3.2;
+    box(k, center, 2.35, z + 5.84, width, 2.3, 0.05, displayMat);
+    box(k, center, 3.52, z + 5.82, width + 0.08, 0.045, 0.07, trimMat);
   }
   // W salach 02, 03 i 05 środek ściany zajmuje wystawa.
   if (index === 0 || index === 3)

@@ -140,7 +140,7 @@ function crates(k, p) {
     // Piwnica B1..B3
     [-19.3, Y_BASEMENT, -6.0],
     [19.3, Y_BASEMENT, -6.0],
-    [-23.0, Y_BASEMENT, -13.5],
+    [-21.4, Y_BASEMENT, -11.1],
   ];
   for (const [x, y, z] of small) {
     p.reserve(R(x - 0.25, x + 0.25, z - 0.25, z + 0.25), y);
@@ -881,7 +881,7 @@ function lights(k) {
     });
   }
   for (const x of [-12, -7.5, 7.5, 12])
-    strip(x, Y_CATWALK - 0.4, -2.2, C.warm, 7, 8, {
+    strip(x, Y_CATWALK - 0.4, -2.2, C.warm, 12, 9, {
       floorY: Y_BASEMENT,
       groundGlow: false,
     });
@@ -980,12 +980,12 @@ function lights(k) {
     1.3,
   );
   strip(
-    29,
+    29.8,
     Y_B23_CEIL,
     -12.1,
     C.warm,
-    7,
-    7,
+    16,
+    10,
     {
       floorY: Y_BASEMENT,
       groundGlow: false,
@@ -1054,7 +1054,7 @@ export function mechanisms() {
       cooldownS: 22,
       triggers: [
         at('valve', -19.8, Y_BASEMENT + 1.3, -18, Q),
-        at('valve', -28.2, Y_BASEMENT + 1.3, -25.8, 0),
+        at('valve', -26, Y_BASEMENT + 1.3, -25.78, 0),
       ],
       effects: [
         {
@@ -1141,7 +1141,7 @@ function deadEnds(k) {
       PI,
       C.amber,
     );
-    deco(k, 'wh_wall_terminal', sx * 6.5, Y_BASEMENT + 1.2, -0.22, PI);
+    deco(k, 'blk_control_panel', sx * 6.5, Y_BASEMENT + 1.2, -0.22, PI);
   }
   // Serwerownia B3: ściana południowa (Z = -10) i szyld nad wejściem.
   deco(k, 'city_door', 29.0, Y_BASEMENT, -10.22, PI);
@@ -1171,11 +1171,9 @@ function rampFoot(k) {
   const still = { walkable: false };
   box(k, 17.8, y + 0.7, -43.77, 4.1, 1.4, 0.06, 'machine', still);
   box(k, 17.8, y + 1.43, -43.76, 4.1, 0.07, 0.1, 'hivis', still);
-  box(k, 19.77, y + 0.7, -42.9, 0.06, 1.4, 1.7, 'machine', still);
-  box(k, 19.76, y + 1.43, -42.9, 0.1, 0.07, 1.7, 'hivis', still);
   deco(k, 'brk_pipe_wall', 17.8, y + 2.7, -43.8, 0);
   wallPanel(k, 'kz_hose_reel', 16.6, y + 0.9, -43.74, 0);
-  deco(k, 'wh_wall_terminal', 18.2, y + 1.05, -43.74, 0);
+  deco(k, 'blk_control_panel', 18.2, y + 1.05, -43.74, 0);
   deco(k, 'fus_junction_box', 19.2, y, -43.3, 0, 0.7);
   box(k, 19.2, y + 0.4, -43.3, 1.1, 0.8, 0.6, 'metal', {
     visible: false,

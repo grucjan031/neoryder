@@ -218,6 +218,25 @@ są większe niż stare pokoje 16–40 m i mają odrębne motywy. Powstają z ge
 `docs/arenas/run/<id>.svg`. Ręcznie pisanego JSON-u pokoju runu się nie zostawia.
 Projekt i motywy 17 pokoi: `briefs/areny.md` (partie A, B, C).
 
+### Kolizje i wyposażenie run1–run11
+
+W tych generatorach `_fitBodies.mjs` stosuje lokalne bryły z `_bodyShapes.json`.
+Kształty odtwarza `python tools/arenas/run/bakeBodyShapes.py <model> …`.
+Środek i obrót bryły wynikają z pozycji, skali i kąta modelu. Po osadzeniu
+rekwizytów przy ścianach wywołaj `fitBodies(k, opcje)`. Opcja `only` ogranicza
+listę bloków, a `include` włącza wybrane modele współdzielone z innymi mapami.
+Dekoracje wybiera lista `decor` lub funkcja `includeDecor`, np. tylko we wnętrzu
+otwieranego sklepu S-05 na run2. Nie dodawaj ponownie brył tego samego mebla.
+Ukryte bryły zatrzymują ciało. Trafienia pocisków sprawdza siatka modelu.
+Widoczny blok może mieć rozmiar samego rdzenia, dlatego w testach mocowania
+i pokrycia osłonami używaj wymiarów modelu.
+
+Na run1 automat uzupełnia światło, na run10 koryguje blask ognisk.
+Regały, balustrady, witryny i szafki dworca run9 nie są nośnikami dodatkowego
+wyposażenia. Po zmianie geometrii sprawdź dojścia do mechanizmów oraz trasy
+z punktu startu na obie strony przeszkód. [Audyt run1–run11](../maps/audyt-2026-12-29.md#run1run11)
+opisuje przypadki do odtworzenia w grze.
+
 `checkArena(arena, metadata, { profile: 'run' })` (CLI wybiera go sam dla generatorów z
 `run/`) zastępuje progi dużych aren (240–450 m, 40 000 m², ≥16 spawnów). Profil dużych
 aren jest bez zmian. Progi (`RUN_PROFILE` w `lib/check.mjs`):

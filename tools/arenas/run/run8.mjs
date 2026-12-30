@@ -438,10 +438,10 @@ function rails(k) {
   catwalkRailing(k, 'x', 5.91, 18.18, 21.8, Y_G1);
 
   // Barierki spoczników południowych G1-SW i G1-SE (y = +4.80 m, poza wejściami z Ramp #1/#2 i na Rampy #5/#6).
-  catwalkRailing(k, 'z', -16.09, 16.0, 18.2, Y_G1);
-  catwalkRailing(k, 'x', 16.09, -18.8, -16.18, Y_G1);
-  catwalkRailing(k, 'z', 16.09, 16.0, 18.2, Y_G1);
-  catwalkRailing(k, 'x', 16.09, 16.18, 18.8, Y_G1);
+  catwalkRailing(k, 'z', -16.09, 16.0, 18.46, Y_G1);
+  catwalkRailing(k, 'x', 16.09, -19.06, -16.18, Y_G1);
+  catwalkRailing(k, 'z', 16.09, 16.0, 18.46, Y_G1);
+  catwalkRailing(k, 'x', 16.09, 16.18, 19.06, Y_G1);
 
   // 2. Poziom Galerii 2 (G2, y = +9.60 m):
   // Pełna osłona na odcinku barierki zasłania północny spawn od śluzy wejściowej.
@@ -528,7 +528,7 @@ export default function generate() {
   mechanisms(k);
   panelling(k);
   snapToWalls(k);
-  fitBodies(k, { decor: ['fus_telemetry_screen_wall', 'city_pipe_run'] });
+  fitBodies(k, { include: ['off_office_chair', 'res_security_console'], decor: ['fus_telemetry_screen_wall', 'city_pipe_run', 'res_cctv_monitor_wall', 'mall_security_fixture'] });
   k.finish({
     points: [
       ['A', 0, Y_L0, 14],

@@ -15,6 +15,23 @@ MODEL_SLABS = {'run5_bench': [0.05, 0.6, 1.8]}
 # Leżący regał: między skrajnymi półkami bryła pełna (w otwarte od góry kieszenie gracz by wpadał i nie wyszedł),
 # a wystające końce to trzy kratownice wzdłuż regału.
 MANUAL = {
+    # Stelaż przy podłodze i zakrzywiona tkanina powyżej kółek.
+    'run5_curtain': [[-1.6, 0, -0.4, 1.6, 0.3, -0.16],
+                     [-1.6, 0.3, -0.31, -1.02, 2.11, 0.065],
+                     [-1.02, 0.3, -0.01, -0.62, 2.11, 0.32],
+                     [-0.62, 0.3, 0.12, 0.64, 2.11, 0.47],
+                     [0.64, 0.3, -0.07, 1.08, 2.11, 0.27],
+                     [1.08, 0.3, -0.38, 1.6, 2.11, -0.04]],
+    # Rozdziel ladę, słupki i daszek. Wspólna warstwa 1,2–1,95 m skleja szyld z ladą.
+    'mall_kiosk': [[-1.73, 0, -1.21, 1.73, 0.94, 1.21],
+                   [-1.56, 0.94, -1.04, 1.56, 1.35, 1.04],
+                   [-1.56, 1.35, -0.06, 1.56, 2.2, 0.06],
+                   [-1.56, 1.8, -1.08, 1.56, 2.2, 1.13],
+                   [-1.8, 2.2, -1.3, 1.8, 2.4, 1.3]],
+    # Ładunek i ramy. Szczeliny między półkami są za niskie na kapsułę.
+    'wh_pallet_rack': [[-1.965, 0, -0.4, 1.965, 6, 0.4]] + [
+        [round(x - 0.045, 3), 0, -0.572, round(x + 0.045, 3), 6, 0.572] for x in (-1.92, 0, 1.92)
+    ] + [[-2, y, -0.585, 2, round(y + 0.15, 3), 0.595] for y in (0.12, 1.47, 2.82, 4.17, 5.52)],
     'ab_rack_tall_toppled': [[-2.85, 0, -2.495, 3.6, 1.62, 2.495]] + [
         [x0, 0, z0, x1, 1.62, z1]
         for x0, x1 in ((-4.0, -2.85), (3.6, 4.0))
@@ -167,6 +184,13 @@ def bake(model):
             if x1 - x0 < 0.08 or z1 - z0 < 0.08:
                 x0, x1, z0, z1 = x0 - 0.04, x1 + 0.04, z0 - 0.04, z1 + 0.04
             boxes.append([round(float(v), 3) for v in (x0, low, z0, x1, part[:, 1].max(), z1)])
+    if model == 'res_grand_piano_holo':
+        # Wklęsłość prawego boku skrzydła, według przekrojów siatki co 20 cm.
+        boxes = [b for b in boxes if b[1] != 0.6]
+        boxes.extend([[-1.1, 0.6, -1.2, 0.46, 1.2, 0.895],
+                      [0.46, 0.6, -1, 0.72, 1.2, 0.895],
+                      [0.72, 0.6, -0.8, 0.91, 1.2, 0.895],
+                      [0.91, 0.6, -0.55, 1.1, 1.2, 0.895]])
     return boxes
 
 
