@@ -2483,14 +2483,15 @@ Query `playerPos` zwraca pozycję, `playerLook` → `{ yawDeg, pitchDeg }`.
 
 ### Ekrany ładowania: splasharty i porady
 
-`SplashHint.scene?: string` ma priorytet przed `room` i `theme`; `menu` oznacza
-ekran bez parametru sceny (pozostałe wartości z rejestru scen).
+`SplashEntry.position?: [number, number]` określa procenty CSS `object-position`
+(x, y od 0 do 100, domyślnie środek). Start i `RunScreenView.splash` używają
+tego samego kadru. `scenes`, `rooms` i `themes` są metadanymi ilustracji.
 `loadingTips.ts`: `loadTips(unknown)` zwraca walidowane porady z etykietami
 lub pustą listę, `getTips()` waliduje dane leniwie, `pickTip(key)` wybiera
 deterministycznie przez `hashSeed`. Wspólny dekoracyjny widok porad rotuje
 co `tuning.ui.loadingTipS`, a jego `dispose()` usuwa timer. Klucz startowy:
 scena + seed; klucz pokoju: run + seed + currentNodeId.
-`pickSplash(key, hint?, maxAct = 1, list?)` losuje tylko spośród `act <= maxAct`;
+`pickSplash(maxAct = 1, all?, random?)` losuje tylko spośród `act <= maxAct`;
 `unlockedSplashAct(victories)` zwraca akt 1–4 z `tuning.ui.splashActVictories`,
 a `readSplashAct(store?)` z `bootSplash.ts` czyta go z meta-zapisu (błąd = 1).
 

@@ -34,6 +34,21 @@
 .loading-tip p {
   margin: var(--sp-1) 0 0;
 }
+@media (orientation: portrait) {
+  /* Na telefonie porada rozciąga się nad całym kadrem. */
+  #boot-splash .boot-splash__img,
+  .run-screen__splash .run-screen__splash-img {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    height: 80%;
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+  #boot-splash .loading-copy {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
 .run-screen--splash .run-screen__loading::after {
   content: '';
   display: block;

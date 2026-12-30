@@ -39,7 +39,7 @@ import { pathToNode, pickRoomChain, rememberRoom } from '../world/roomChain';
 import { loadoutDefinitions } from '../progression/loadout';
 import { createRunSavePort } from '../ui/runSave';
 import { HtmlRunScreens } from '../ui/runScreens';
-import { pickSplash, unlockedSplashAct } from '../ui/splash';
+import { pickSplash, unlockedSplashAct, type SplashArt } from '../ui/splash';
 import type { RunScreens } from '../ui/runScreens';
 import { CommandRegistry } from '../ui/debugCommands';
 import { preserveLiteFx } from '../render/fxMode';
@@ -1186,7 +1186,7 @@ export class RunScene implements Scene {
    * Losowy splashart ekranu ładowania pokoju spośród odblokowanych aktów.
    * W `fx=lite` (testy) bez obrazu.
    */
-  private loadingSplash(): { file: string; title: string } | undefined {
+  private loadingSplash(): SplashArt | undefined {
     if (
       getLiteFx() ||
       this.manager.screen !== 'room' ||
@@ -1201,7 +1201,7 @@ export class RunScene implements Scene {
           : this.meta.state.stats.victories,
       ),
     );
-    return entry ? { file: entry.file, title: entry.title } : undefined;
+    return entry ?? undefined;
   }
 
   private async openRoom(): Promise<void> {

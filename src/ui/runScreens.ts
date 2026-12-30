@@ -17,7 +17,7 @@ import { bindUiFeedback } from './components/feedback';
 import { uiConfirm } from './components/modal';
 import { playUiSound } from '../audio/uiSounds';
 import { el } from './components/dom';
-import { splashUrl } from './splash';
+import { splashPosition, splashUrl, type SplashArt } from './splash';
 import { getLiteFx } from '../render/fxMode';
 import { createLoadingTip } from './loadingTipView';
 import { createAchievementIcon } from './achievementIcons';
@@ -161,7 +161,7 @@ export interface RunScreenView {
   leaving?: boolean;
   busy: boolean;
   /** Splashart tła ekranu ładowania pokoju (`busy`); brak = ekran jak dotąd. */
-  splash?: { file: string; title: string };
+  splash?: SplashArt;
   error: string | null;
   canReroll?: boolean;
   offers?: readonly {
@@ -617,10 +617,7 @@ export class HtmlRunScreens implements RunScreens {
   }
 
   /** Dekoracyjne tło ekranu ładowania; błąd ładowania obrazu przywraca ekran bez tła. */
-  private showSplash(
-    splash: { file: string; title: string },
-    key: string,
-  ): void {
+  private showSplash(splash: SplashArt, key: string): void {
     if (this.splashFile === splash.file && this.tipKey === key) return;
     this.clearSplash();
     this.splashFile = splash.file;
@@ -638,6 +635,7 @@ export class HtmlRunScreens implements RunScreens {
       if (image.isConnected && this.splashFile === splash.file)
         this.clearSplash();
     });
+    image.style.objectPosition = splashPosition(splash);
     image.src = splashUrl(splash);
     const caption = document.createElement('span');
     caption.className = 'run-screen__splash-title';

@@ -536,6 +536,17 @@ istnieje tylko w czasie otwarcia.
 
 ## Splasharty i porady ładowania
 
+Oba ekrany używają tych samych 57 plansz WebP 1600 × 900. [Przegląd ilustracji](../assets.md#splasharty-ekranów-ładowania)
+opisuje wybór kadrów. Tytuły i porady pozostają w interfejsie, dzięki czemu zmiana języka
+nie wymaga drugiego zestawu grafik.
+
+Opcjonalne `position: [x, y]` w `src/data/ui/splash.json` ustala `object-position` dla
+`object-fit: cover`. Obie wartości to procenty od 0 do 100, a domyślne ustawienie to
+`[50, 50]`. Na wąskim ekranie x decyduje, ile odciąć z lewej strony, a przy 21:9
+y decyduje, ile odciąć z góry. W pionie górne 20% ekranu zostaje na poradę,
+obraz zajmuje dolne 80% i łagodnie przechodzi w tło pod panelem. Przy kontroli
+nowych ilustracji sprawdź też koniec powiększenia do 104% (start 16 s, pokój 14 s).
+
 Nakładka startowa (`#boot-splash`; na czas wyświetlania `#app` jest `inert`; zdejmowana
 wygaszeniem 320 ms, a bez niego przy `fx=lite` i `prefers-reduced-motion`) i ładowanie pokoju
 w runie pokazują obraz pełnoekranowy, a w prawym górnym rogu (16 px od krawędzi, szer. `min(560px, 100% − 32px)`,

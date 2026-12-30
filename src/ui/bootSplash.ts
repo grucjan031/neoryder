@@ -3,7 +3,12 @@ import type { SaveStore } from '../core/save';
 import { tuning } from '../core/tuning';
 import { loadMetaManager } from '../progression/metaSave';
 import { getLiteFx } from '../render/fxMode';
-import { pickSplash, splashUrl, unlockedSplashAct } from './splash';
+import {
+  pickSplash,
+  splashPosition,
+  splashUrl,
+  unlockedSplashAct,
+} from './splash';
 import type { SplashAct } from './splash';
 import { createLoadingTip } from './loadingTipView';
 import { motionReduced } from './theme/applySettings';
@@ -80,6 +85,7 @@ export function showBootSplash(
         tip?.dispose();
         root.classList.remove('boot-splash--art');
       });
+      image.style.objectPosition = splashPosition(entry);
       image.src = splashUrl(entry);
       const caption = document.createElement('span');
       caption.className = 'boot-splash__caption';

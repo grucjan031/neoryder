@@ -14,6 +14,7 @@ import {
   getSplashes,
   loadSplashes,
   pickSplash,
+  splashPosition,
   unlockedSplashAct,
 } from '../../src/ui/splash';
 import type { SplashAct } from '../../src/ui/splash';
@@ -177,6 +178,33 @@ it('lista splasharów odpowiada plikom w public/assets/splash i mieści się w b
     expect(existsSync(path), entry.file).toBe(true);
     expect(statSync(path).size, entry.file).toBeLessThanOrEqual(300 * 1024);
   }
+});
+
+it('kadr to para procentów, a brak współrzędnych oznacza środek', () => {
+  const entry = { file: 'a.webp', title: 'A', act: 1 };
+  expect(splashPosition(entry)).toBe('50% 50%');
+  for (const position of [[-1, 50], [50, 101], [0], [1, 2, 3], ['20', 30]]) {
+    expect(() => loadSplashes([{ ...entry, position }])).toThrow();
+  }
+  const [edge] = loadSplashes([{ ...entry, position: [0, 100] }]);
+  expect(splashPosition(edge!)).toBe('0% 100%');
+});
+
+it('start i ładowanie pokoju zachowują kadr wybranej planszy', () => {
+  vi.useFakeTimers();
+  const root = mountBoot();
+  const boot = showBootSplash(new URLSearchParams(), 'hub');
+  const image = root.querySelector('img')!;
+  const entry = getSplashes().find(({ file }) => image.src.endsWith(file))!;
+  expect(image.style.objectPosition).toBe(splashPosition(entry));
+  boot.dismiss();
+  const screens = new HtmlRunScreens();
+  screens.show({ ...busyView, splash: entry }, actions);
+  const room = document.querySelector<HTMLImageElement>(
+    '.run-screen__splash-img',
+  )!;
+  expect(room.style.objectPosition).toBe(image.style.objectPosition);
+  screens.dispose();
 });
 
 it('rooms[] i themes[] wskazują istniejące pokoje i motywy', () => {
