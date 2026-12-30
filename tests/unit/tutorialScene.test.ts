@@ -111,7 +111,8 @@ it('zwykłe przejście do finału i jego restart zachowują pozycję i kamerę',
   expect(scene.query('playerPos')).toEqual(position);
   expect(scene.query('playerLook')).toEqual(look);
   commands.execute('hurt 1000');
-  scene.step(0, idle);
+  for (let i = 0; i < Math.ceil(tuning.run.deathLockS / SIM_DT); i++)
+    scene.step(SIM_DT, idle);
   expect(scene.query('tutorialStep')).toBe(10);
   expect(scene.query('playerPos')).toEqual(position);
   expect(scene.query('playerLook')).toEqual(look);
@@ -230,6 +231,9 @@ it('finał odbiera HP, śmierć odnawia zasoby i restartuje falę trzech wrogów
   commands.execute('hurt 1000');
   expect(scene.query('dead')).toBe(true);
   scene.step(SIM_DT, idle);
+  expect(scene.query('dead')).toBe(true);
+  for (let i = 0; i < Math.ceil(tuning.run.deathLockS / SIM_DT); i++)
+    scene.step(SIM_DT, idle);
   expect(scene.query('tutorialStep')).toBe(10);
   expect(scene.query('playerHp')).toBe(100);
   expect(scene.query('dead')).toBe(false);

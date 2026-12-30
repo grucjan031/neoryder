@@ -1,5 +1,5 @@
 import { expect, test as base, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT } from './helpers';
+import { continueRoom, LOAD_TIMEOUT } from './helpers';
 
 const test = base.extend({
   // W tym środowisku wspólny Chromium potrafi zatrzymać ładowanie bundla
@@ -173,6 +173,7 @@ test('F5 w runie zachowuje zapisane kredyty i implanty', async ({ page }) => {
   await enterRoom(page);
   await command(page, 'credits 123');
   await command(page, 'run clear');
+  await continueRoom(page);
   await expect
     .poll(() => query(page, 'screen'), { timeout: 10_000 })
     .toBe('reward');

@@ -1,3 +1,4 @@
+import { DeathSequence } from './deathSequence';
 import { GearSystem } from '../progression/gear';
 import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers, bodyOnlyBlocks } from '../world/bulletBlockers';
@@ -303,6 +304,8 @@ export interface RoomSceneOptions {
   missionSignal?: (trigger: string) => void;
   /** Host sam rozpoczyna kolejne ćwiczenia; standardowy pokój nadal startuje fale. */
   manualEncounter?: boolean;
+  /** Host zamyka pokój lub odradza gracza po upadku. */
+  hostedDeath?: boolean;
   hideCredits?: boolean;
   loadModels?: boolean;
   /** Wrogowie spoza fal pokoju (spotkania misji), których modele ma objąć rozgrzewka. */
@@ -416,6 +419,10 @@ export class RoomScene implements Scene {
   private state: 'playing' | 'dead' = 'playing';
   private elapsedS = 0;
   private cleared = false;
+  private death?: DeathSequence;
+  private continueReserved = false;
+  interactionBusy = false;
+
   protected disposed = false;
   private initDone = false;
   private readonly node: MapNode;
@@ -1189,8 +1196,9 @@ export class RoomScene implements Scene {
         loadout: this.hudLoadout(),
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.waves.waves.length,
+        deathScreen: !this.options.hostedDeath && !this.options.linearMission,
         ...(this.options.linearMission
-          ? { deathScreen: false, showWaves: false }
+          ? { showWaves: false }
           : {
               ...(this.puzzle ? { showWaves: false } : {}),
               ...(this.puzzle && this.options.retry
@@ -1422,8 +1430,8 @@ export class RoomScene implements Scene {
         this.squad.restore();
         if (wave === this.director.totalWaves) this.completeRoom();
       }),
-      ctx.bus.on('player_died', ({ id }) => {
-        if (id === playerId) this.onPlayerDied();
+      ctx.bus.on('player_died', ({ id, cause }) => {
+        if (id === playerId) this.onPlayerDied(cause);
       }),
       ctx.bus.on('melee_parried', ({ defender }) => {
         if (defender === playerId) this.meleeParries++;
@@ -2512,13 +2520,11 @@ export class RoomScene implements Scene {
     );
     this.previous = this.player.getState();
     if (this.state === 'dead') {
+      this.stepDeath(dt);
       this.civilians?.step(dt, null);
       const arena = this.assault ?? this.heist;
-      if (arena) {
-        if (arena.stepRespawn(dt)) this.respawnAssault();
-        return;
-      }
-      this.manager.step(dt);
+      if (arena?.stepRespawn(dt)) this.respawnAssault();
+      else if (!arena && !this.death) this.manager.step(dt);
       return;
     }
     if (this.puzzle || (this.props?.bodyCount ?? 0) > 0)
@@ -2622,9 +2628,10 @@ export class RoomScene implements Scene {
       !usingTerminal &&
       !this.focusedButton &&
       this.squad.reviveCandidate() !== null;
+    this.interactionBusy = usingTerminal || reviving || !!this.focusedButton;
     this.powers.step(
       pdt,
-      usingTerminal || reviving || this.focusedButton
+      this.interactionBusy || this.continueReserved
         ? withoutAction(input, 'power2')
         : input,
       dt,
@@ -3110,6 +3117,7 @@ export class RoomScene implements Scene {
         this.ctx.tuning.player.aim.fovScale,
       ),
     );
+    this.death?.render(pose, alpha, this.world);
     this.scopeVignette.update(
       this.heldItem.aim,
       this.weapon.definition.aimMagnification,
@@ -3258,7 +3266,24 @@ export class RoomScene implements Scene {
       });
   }
 
-  private onPlayerDied(): void {
+  reserveContinue(): void {
+    this.continueReserved = true;
+  }
+
+  stepDeath(dt: number): void {
+    this.death?.step(dt);
+  }
+
+  get falling(): boolean {
+    return !!this.death && !this.death.ready;
+  }
+
+  private resetDeath(): void {
+    this.death?.dispose();
+    this.death = undefined;
+  }
+
+  private onPlayerDied(cause?: string): void {
     if (this.state === 'dead') return;
     this.assault?.died();
     this.heist?.died(this.player.getState().position);
@@ -3271,18 +3296,15 @@ export class RoomScene implements Scene {
     this.weapon.cool(0);
     this.director.stop();
     if (this.assault || this.heist) this.hud?.setLoadout(this.hudLoadout());
-    if (
-      !this.assault &&
-      !this.heist &&
-      !this.options.linearMission &&
-      typeof document !== 'undefined'
-    )
-      document.exitPointerLock?.();
+    if (this.options.hostedDeath)
+      this.death = new DeathSequence(this.ctx, cause);
+    else if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
 
   private respawnAssault(): void {
     const arena = this.assault ?? this.heist;
     if (!arena || arena.outcome) return;
+    this.resetDeath();
     this.statuses.reset();
     this.singularities?.dispose();
     this.projectiles.dispose();
@@ -3660,6 +3682,7 @@ export class RoomScene implements Scene {
     position?: Vec3;
     held?: 'blade' | 'gun';
   }): void {
+    this.resetDeath();
     this.director.stop();
     this.perks.reset();
     this.powers.reset();
@@ -4575,6 +4598,7 @@ export class RoomScene implements Scene {
   }
 
   dispose(): void {
+    this.resetDeath();
     this.broadcastView?.dispose();
     this.aquariumView?.dispose();
     this.faunaView?.dispose();

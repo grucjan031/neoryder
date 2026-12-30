@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, claimRunReward } from './helpers';
+import { continueRoom, LOAD_TIMEOUT, claimRunReward } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
 test.beforeEach(async ({ page }) => {
@@ -80,6 +80,7 @@ for (const outcome of ['victory', 'death'] as const) {
         )
         .toBe(true);
     }
+    if (outcome === 'death') await continueRoom(page);
     await expect
       .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
       .toBe('summary');

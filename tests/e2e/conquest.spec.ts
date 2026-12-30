@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, claimRunReward } from './helpers';
+import { continueRoom, LOAD_TIMEOUT, claimRunReward } from './helpers';
 import conquest from '../../src/data/modes/conquest.json' with { type: 'json' };
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
@@ -61,6 +61,7 @@ for (const outcome of ['victory', 'death'] as const) {
         { timeout: LOAD_TIMEOUT },
       )
       .toBe(true);
+    if (outcome === 'death') await continueRoom(page);
     await expect
       .poll(() => page.evaluate(() => window.__neoryder?.query('screen')), {
         timeout: LOAD_TIMEOUT,

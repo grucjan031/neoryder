@@ -514,6 +514,7 @@ Globalny czas przejścia między stanami to `fadeS` (1,8 s).
   - Obrażenia z udziałem gracza (`damage_dealt`, gracz jako `source` lub `target`) i `enemy_killed`
     przedłużają walkę o 4 s (histereza).
   - `boss_spawned` → boss (priorytet) do `entity_despawned`/`enemy_killed` bossa, potem walka jeszcze 4 s.
+  - Podczas upadku po śmierci `AudioSystem.setMuffled(true)` włącza filtr dolnoprzepustowy na szynie efektów. `tuning.audio.deathFilterS` określa czas zejścia do `deathCutoffHz`. Po odrodzeniu, potwierdzeniu lub wyjściu ze sceny sygnał wraca do zwykłego toru.
   - `player_died` i `run_ended` → calm do następnej sceny lub nowego gracza (`entity_spawned` gracza zdejmuje
     wyciszenie).
   - `hub_prop_used` z `kind: jukebox` → utwór szafy z pola `track` (walc, indeks 3, dopiero po sprawie „Czwarta przegródka”) i natychmiastowe przeliczenie.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { EventBus } from '../../src/core/events';
 import { tuning } from '../../src/core/tuning';
 import { AudioSystem, spatialize } from '../../src/audio/audioSystem';
@@ -106,6 +106,32 @@ function fakeContext() {
 }
 
 const def = loadSfx(sfxData);
+
+it('upadek przytłumia efekty do ponownego wejścia do gry, także przed odblokowaniem audio', () => {
+  const { ctx } = fakeContext();
+  const filter = ctx.createBiquadFilter();
+  const ramp = vi.spyOn(filter.frequency, 'exponentialRampToValueAtTime');
+  const disconnect = vi.spyOn(filter, 'disconnect');
+  const create = vi.spyOn(ctx, 'createBiquadFilter').mockReturnValue(filter);
+  const audio = new AudioSystem(new EventBus(), def, {
+    createContext: () => ctx,
+    tuning,
+    masterVolume: () => 1,
+    loadSample: null,
+  });
+  audio.setMuffled(true);
+  audio.getContext();
+  audio.setMuffled(true);
+  expect(create).toHaveBeenCalledOnce();
+  expect(ramp).toHaveBeenCalledWith(
+    tuning.audio.deathCutoffHz,
+    ctx.currentTime + tuning.audio.deathFilterS,
+  );
+  audio.setMuffled(false);
+  audio.setMuffled(false);
+  expect(disconnect).toHaveBeenCalledOnce();
+  audio.dispose();
+});
 
 it('hak bez punktu gra wyłącznie swój sygnał po stronie wskazanej przez locate', () => {
   const bus = new EventBus();

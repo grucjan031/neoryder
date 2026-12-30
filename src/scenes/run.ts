@@ -1,3 +1,4 @@
+import { continuePrompt } from '../ui/endPrompt';
 import { ZodError } from 'zod';
 import { modeIdSchema, selectArena } from '../world/modeSchema';
 import { modeDefinitions, modeSources } from '../world/modes';
@@ -94,6 +95,8 @@ export interface RunRoom extends Scene {
   missionState?(): Pick<RunState, 'objectives' | 'objectiveProgress'>;
   /** Cisza po zwycięstwie: pokój tylko „dogrywa” oprawę, gracz nie może już zginąć. */
   enterVictoryHold?(): void;
+  reserveContinue?(): void;
+  readonly interactionBusy?: boolean;
   exportState(): Pick<
     RunState,
     'hp' | 'energy' | 'echoCharge' | 'perkCounters'
@@ -180,10 +183,13 @@ export class RunScene implements Scene {
   private rewardSaveTimer: ReturnType<typeof setTimeout> | null = null;
   private immediateRewardSave = false;
   private pending: 'clear' | 'skipPuzzle' | 'end' | null = null;
-  private rewardDelayRemainingS: number | null = null;
-  private delayedTransition: 'clear' | 'skipPuzzle' = 'clear';
-  /** Cisza po zwycięstwie: pokój bossa zostaje na ekranie, zanim pojawi się podsumowanie. */
-  private victoryHoldRemainingS: number | null = null;
+  private wait: {
+    kind: 'clear' | 'skipPuzzle' | 'victory' | 'death';
+    remainingS: number;
+    manual: boolean;
+  } | null = null;
+  private prompt?: HTMLElement;
+  private playerDied = false;
   private disposed = false;
   private runError: string | null = null;
   private saveError: string | null = null;
@@ -239,6 +245,14 @@ export class RunScene implements Scene {
       this.inventory = new RunInventoryMenu(ctx, () =>
         buildRunInventoryView(this.manager.state),
       );
+    // Przed RunManager: player_died może synchronicznie wyemitować run_ended.
+    this.off.push(
+      ctx.bus.on('player_died', ({ id, cause }) => {
+        if (id !== this.playerId) return;
+        this.playerDied = true;
+        this.defeatCause = cause;
+      }),
+    );
     this.manager = new RunManager(ctx.bus, {
       now:
         ctx.attemptStartedAt === undefined
@@ -266,8 +280,10 @@ export class RunScene implements Scene {
     );
     this.off.push(
       ctx.bus.on('entity_spawned', ({ id, kind }) => {
-        if (kind === 'player') this.playerId = id;
-        else if (kind === 'allyDrone' || kind.startsWith('ally:'))
+        if (kind === 'player') {
+          this.playerId = id;
+          this.playerDied = false;
+        } else if (kind === 'allyDrone' || kind.startsWith('ally:'))
           this.friendlyIds.add(id);
         else if (enemyDefinitions.has(kind)) this.enemyKinds.set(id, kind);
       }),
@@ -293,15 +309,22 @@ export class RunScene implements Scene {
           this.manager.screen !== 'room'
         )
           return;
-        if (this.rewardDelayRemainingS !== null || this.pending) return;
+        if (this.wait || this.pending) return;
         this.log.push({ event: 'room_cleared', nodeId });
         const type = this.manager.currentNode?.type;
-        this.delayedTransition = 'clear';
-        if (type === 'combat' || type === 'elite')
-          this.rewardDelayRemainingS = this.ctx.tuning.run.rewardDelayS;
-        else if (type === 'puzzle')
-          this.rewardDelayRemainingS = this.ctx.tuning.puzzle.resultHoldS;
-        else this.schedule('clear');
+        if (type === 'combat' || type === 'elite' || type === 'puzzle') {
+          const manual =
+            !this.manager.state.missionId && !this.manager.state.modeId;
+          this.wait = {
+            kind: 'clear',
+            manual,
+            remainingS:
+              type === 'puzzle'
+                ? this.ctx.tuning.puzzle.resultHoldS
+                : this.ctx.tuning.run.rewardDelayS,
+          };
+          if (manual) this.room?.reserveContinue?.();
+        } else this.schedule('clear');
       }),
       ctx.bus.on('puzzle_skipped', ({ nodeId }) => {
         if (
@@ -309,12 +332,15 @@ export class RunScene implements Scene {
           this.manager.currentNode?.type !== 'puzzle' ||
           this.manager.screen !== 'room' ||
           this.pending ||
-          this.rewardDelayRemainingS !== null
+          this.wait
         )
           return;
         this.log.push({ event: 'puzzle_skipped', nodeId });
-        this.delayedTransition = 'skipPuzzle';
-        this.rewardDelayRemainingS = this.ctx.tuning.puzzle.resultHoldS;
+        this.wait = {
+          kind: 'skipPuzzle',
+          manual: false,
+          remainingS: this.ctx.tuning.puzzle.resultHoldS,
+        };
       }),
       ctx.bus.on('reward_offered', ({ nodeId, options }) =>
         this.log.push({
@@ -333,14 +359,25 @@ export class RunScene implements Scene {
         this.cancelRewardSave();
         this.defeatCause = outcome === 'death' ? cause : undefined;
         this.log.push({ event: 'run_ended', outcome });
-        // Opóźniamy tylko pokazanie ekranu (w fx=lite bez opóźnienia).
-        const holdS =
-          outcome === 'victory' && this.roomReady && !getLiteFx()
-            ? this.ctx.tuning.vfx.bossVictoryHoldS
-            : 0;
-        if (holdS > 0) {
-          this.victoryHoldRemainingS = holdS;
-          this.room?.enterVictoryHold?.();
+        this.pending = null;
+        this.wait = null;
+        this.prompt?.remove();
+        this.prompt = undefined;
+        if (this.roomReady && outcome === 'death' && this.playerDied) {
+          this.wait = {
+            kind: 'death',
+            manual: true,
+            remainingS: this.ctx.tuning.run.deathLockS,
+          };
+        } else if (this.roomReady && outcome === 'victory') {
+          const manual = !summary.modeId && !summary.missionId;
+          const remainingS =
+            !manual && getLiteFx() ? 0 : this.ctx.tuning.vfx.bossVictoryHoldS;
+          if (manual || remainingS > 0) {
+            this.wait = { kind: 'victory', manual, remainingS };
+            this.room?.enterVictoryHold?.();
+            if (manual) this.room?.reserveContinue?.();
+          } else this.schedule('end');
         } else this.schedule('end');
         // Rozliczenie po ustawieniu ciszy/przejścia: jego odświeżenie nie pokaże podsumowania za wcześnie.
         // Przyrosty osiągnięć dochodzą do podsumowania przed zapisem `ended`, więc przeżywają odświeżenie.
@@ -746,8 +783,7 @@ export class RunScene implements Scene {
 
   /** Odświeżenie ekranu; podsumowanie po ciszy zwycięstwa pokaże flushTransitions. */
   private refresh(): void {
-    if (this.victoryHoldRemainingS === null && this.pending === null)
-      this.show();
+    if (!this.wait && this.pending === null) this.show();
   }
 
   /** Wyjście z podsumowania czeka na kolejkę zapisów (przyciski w stanie zapisywania). */
@@ -766,7 +802,7 @@ export class RunScene implements Scene {
   }
 
   private show(): void {
-    if (this.disposed) return;
+    if (this.disposed || this.ending) return;
     // Drugi argument to dawny moduł za elitę: zostaje w formacie powtórek, gra go pomija.
     const pickReward = replayChoice(
       this.ctx.replayChoices,
@@ -1223,6 +1259,7 @@ export class RunScene implements Scene {
     const room =
       this.options.createRoom?.(layout, state, waves) ??
       new RoomScene(layout, state, waves, {
+        hostedDeath: true,
         allyProgress: this.meta.state.allies,
         implantDefinitions: this.options.implantDefinitions,
         missionSignal: (trigger) => this.missionRadio?.signal(trigger),
@@ -1276,7 +1313,6 @@ export class RunScene implements Scene {
   }
 
   private schedule(transition: NonNullable<RunScene['pending']>): void {
-    if (transition === 'end') this.rewardDelayRemainingS = null;
     if (this.pending !== 'end') this.pending = transition;
     queueMicrotask(() => this.flushTransitions());
   }
@@ -1304,7 +1340,7 @@ export class RunScene implements Scene {
       this.show();
       return;
     }
-    if (this.victoryHoldRemainingS !== null) return;
+    if (this.ending) return;
     this.disposeRoom();
     if (this.manager.screen === 'reward') {
       this.economy.offerReward();
@@ -1316,6 +1352,9 @@ export class RunScene implements Scene {
 
   private disposeRoom(): void {
     if (!this.room || !this.roomReady) return;
+    this.prompt?.remove();
+    this.prompt = undefined;
+    this.wait = null;
     this.room.dispose();
     this.room = null;
     this.roomId = null;
@@ -1335,37 +1374,60 @@ export class RunScene implements Scene {
       );
   }
 
+  private get ending(): boolean {
+    return this.wait?.kind === 'death' || this.wait?.kind === 'victory';
+  }
+
+  private get continueReady(): boolean {
+    return (
+      !!this.wait?.manual &&
+      this.wait.remainingS === 0 &&
+      (this.wait.kind === 'death' || !this.room?.interactionBusy)
+    );
+  }
+
   step(dt: number, input: InputSnapshot): void {
     if (this.disposed) return;
     this.manager.step(dt);
     this.missionRadio?.step(dt);
     if (this.roomReady && this.manager.screen === 'room' && !this.pending)
       this.inventory?.step(input);
-    const waitingForReward = this.rewardDelayRemainingS !== null;
-    const holding = this.victoryHoldRemainingS !== null;
-    // W ciszy pokój krokuje dalej (rozpad, odłamki, spowolnienie), ale bez wejścia gracza.
+    const wait = this.wait;
+    // Nie przenoś naciśnięcia, które właśnie zakończyło interakcję albo walkę.
+    const ready = this.continueReady;
     if (
       this.roomReady &&
-      (this.manager.screen === 'room' || holding) &&
+      (this.manager.screen === 'room' || this.ending) &&
       !this.pending
-    )
-      this.room?.step(dt, holding ? IDLE_INPUT : input);
-    if (this.victoryHoldRemainingS !== null) {
-      this.victoryHoldRemainingS = Math.max(0, this.victoryHoldRemainingS - dt);
-      if (this.victoryHoldRemainingS === 0) {
-        this.victoryHoldRemainingS = null;
-        this.schedule('end');
-      }
-    }
-    if (
-      this.roomReady &&
-      waitingForReward &&
-      this.rewardDelayRemainingS !== null
     ) {
-      this.rewardDelayRemainingS = Math.max(0, this.rewardDelayRemainingS - dt);
-      if (this.rewardDelayRemainingS === 0) {
-        this.rewardDelayRemainingS = null;
-        this.schedule(this.delayedTransition);
+      this.room?.step(
+        dt,
+        wait?.kind === 'death' ||
+          (wait?.kind === 'victory' && wait.remainingS > 0)
+          ? IDLE_INPUT
+          : input,
+      );
+    }
+    if (wait && wait === this.wait && this.roomReady) {
+      wait.remainingS = Math.max(0, wait.remainingS - dt);
+      if (
+        wait.remainingS === 0 &&
+        (!wait.manual ||
+          (ready && this.continueReady && input.pressed.has('power2')))
+      ) {
+        this.wait = null;
+        this.schedule(
+          wait.kind === 'death' || wait.kind === 'victory' ? 'end' : wait.kind,
+        );
+      } else if (
+        this.continueReady &&
+        !this.prompt &&
+        typeof document !== 'undefined'
+      ) {
+        this.prompt = continuePrompt(wait.kind === 'victory');
+      } else if (!this.continueReady && this.prompt) {
+        this.prompt.remove();
+        this.prompt = undefined;
       }
     }
     if (
@@ -1378,18 +1440,20 @@ export class RunScene implements Scene {
         } | null
       )?.outcome === 'death'
     ) {
+      // Porażka przez utratę rdzenia po wcześniejszym odrodzeniu nie jest śmiercią gracza.
+      this.playerDied = this.room?.query?.('dead') === true;
       this.manager.setHp(0);
-      this.manager.finish('death');
+      this.manager.finish(
+        'death',
+        this.playerDied ? this.defeatCause : undefined,
+      );
     }
     this.syncMission();
     this.flushTransitions();
   }
 
   render(alpha: number, frameDt?: number): void {
-    if (
-      this.roomReady &&
-      (this.manager.screen === 'room' || this.victoryHoldRemainingS !== null)
-    )
+    if (this.roomReady && (this.manager.screen === 'room' || this.ending))
       this.room?.render(alpha, frameDt);
   }
 
@@ -1426,11 +1490,11 @@ export class RunScene implements Scene {
           : null;
       case 'screen':
         // Wynik jest już zapisany, ale podsumowanie pojawi się dopiero po ciszy.
-        return this.victoryHoldRemainingS !== null
-          ? 'room'
-          : this.manager.screen;
+        return this.ending ? 'room' : this.manager.screen;
+      case 'continueReady':
+        return this.continueReady;
       case 'victoryHold':
-        return this.victoryHoldRemainingS;
+        return this.wait?.kind === 'victory' ? this.wait.remainingS : null;
       case 'runState':
         return this.manager.serialize();
       case 'map':

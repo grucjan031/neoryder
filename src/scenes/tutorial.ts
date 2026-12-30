@@ -92,6 +92,7 @@ export class Tutorial implements Scene {
     this.room = new RoomScene(range, run, config.waves, {
       loadModels: this.loadModels,
       manualEncounter: true,
+      hostedDeath: true,
     });
     try {
       await this.room.init(ctx, three);
@@ -256,8 +257,9 @@ export class Tutorial implements Scene {
 
   step(dt: number, input: InputSnapshot): void {
     if (!this.room || this.disposed || this.machine.finished) return;
-    if (dt > 0) this.stepTurret(dt);
+    if (dt > 0 && !this.room.falling) this.stepTurret(dt);
     this.room.step(dt, input);
+    if (this.room.falling) return;
     const player = this.room.playerSnapshot();
     this.machine.position(
       { ...player.position, y: player.position.y - player.height / 2 },

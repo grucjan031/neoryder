@@ -1,3 +1,5 @@
+import { DeathSequence } from './deathSequence';
+import { continuePrompt } from '../ui/endPrompt';
 import {
   addBulletBlockers,
   blockGroups,
@@ -331,7 +333,10 @@ export class Arena implements Scene {
   private readonly off: (() => void)[] = [];
   private queries!: CombatQueries;
   private state: ArenaState = 'playing';
-  private deadS = 0;
+  private death?: DeathSequence;
+  private deathCause?: string;
+  private prompt?: HTMLElement;
+  private showEndlessSummary?: () => void;
   private god = false;
   private kills = 0;
   private hud?: Hud;
@@ -705,7 +710,7 @@ export class Arena implements Scene {
         loadout: this.loadout,
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.infinite ? undefined : waves.waves.length,
-        deathScreen: !this.infinite,
+        deathScreen: false,
         waveCaption:
           this.id === 'freeplay'
             ? (wave) =>
@@ -981,8 +986,8 @@ export class Arena implements Scene {
       ctx.rng.fork('waves'),
     );
     this.off.push(
-      ctx.bus.on('player_died', ({ id }) => {
-        if (id === playerId) this.onPlayerDied();
+      ctx.bus.on('player_died', ({ id, cause }) => {
+        if (id === playerId) this.onPlayerDied(cause);
       }),
       ctx.bus.on('enemy_killed', ({ killer }) => {
         if (killer === playerId) this.kills++;
@@ -1420,8 +1425,21 @@ export class Arena implements Scene {
     this.previous = this.player.getState();
     if (this.state === 'select' || this.state === 'intermission') return;
     if (this.state === 'dead') {
-      if (dt > 0) this.deadS += dt;
-      this.manager.step(dt);
+      if (!this.death) return;
+      const ready = this.death.ready;
+      this.death.step(dt);
+      if (ready && input.pressed.has('power2')) {
+        this.resetDeath();
+        if (this.attempt) this.showEndlessSummary?.();
+        else this.hud?.showDeath(this.deathCause);
+        if (typeof document !== 'undefined') document.exitPointerLock?.();
+      } else if (
+        this.death.ready &&
+        !this.prompt &&
+        typeof document !== 'undefined'
+      ) {
+        this.prompt = continuePrompt();
+      }
       return;
     }
     if (this.attempt) {
@@ -1519,7 +1537,8 @@ export class Arena implements Scene {
     this.singularities.step(dt);
     this.shatter.step(dt);
     this.executeTarget = this.execute.targetId();
-    if (this.attempt && this.offers.length > 0) this.openEndlessIntermission();
+    if (!this.death && this.attempt && this.offers.length > 0)
+      this.openEndlessIntermission();
   }
 
   render(alpha: number, frameDt = 1 / 60, cameraOverride?: CameraPose): void {
@@ -1644,6 +1663,7 @@ export class Arena implements Scene {
         this.ctx.tuning.player.aim.fovScale,
       ),
     );
+    this.death?.render(pose, alpha, this.world);
     this.scopeVignette.update(
       this.heldItem.aim,
       this.weapon.definition.aimMagnification,
@@ -1714,7 +1734,14 @@ export class Arena implements Scene {
 
   // ----------------------------------------------------------------- śmierć i reset
 
-  private onPlayerDied(): void {
+  private resetDeath(): void {
+    this.death?.dispose();
+    this.death = undefined;
+    this.prompt?.remove();
+    this.prompt = undefined;
+  }
+
+  private onPlayerDied(cause?: string): void {
     if (this.state === 'dead') return;
     this.state = 'dead';
     this.heldItem.cancelAim();
@@ -1722,11 +1749,11 @@ export class Arena implements Scene {
     // Aktywne moce (Skupienie, Bariera) kończą się ze śmiercią, nie dopiero przy „Jeszcze raz”.
     this.powers.reset();
     this.weapon.cool(0);
-    this.deadS = 0;
+    this.deathCause = cause;
+    this.death = new DeathSequence(this.ctx, cause);
     this.director.stop();
     if (this.attempt) void this.finishEndless(this.attempt);
     else this.finishArena('death');
-    if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
 
   private openEndlessIntermission(): void {
@@ -1772,7 +1799,7 @@ export class Arena implements Scene {
       mutators: this.activeMutators.map((m) => m.id),
     };
     const show = (): void => {
-      if (this.disposed || this.attempt !== attempt) return;
+      if (this.disposed || this.attempt !== attempt || this.death) return;
       this.endlessScreens?.summary(
         score,
         attempt.settlement === 'saved'
@@ -1800,6 +1827,7 @@ export class Arena implements Scene {
         },
       );
     };
+    this.showEndlessSummary = show;
     if (attempt.practice) {
       attempt.settlement = 'practice';
       show();
@@ -1884,6 +1912,8 @@ export class Arena implements Scene {
    * pozycja gracza. Fale i AI dostają świeże strumienie Rng — ten sam seed = ten sam przebieg.
    */
   reset(): void {
+    this.resetDeath();
+    this.showEndlessSummary = undefined;
     this.startArenaRound();
     this.manager.despawnAll();
     this.squad.dismiss();
@@ -2553,6 +2583,8 @@ export class Arena implements Scene {
         );
       case 'beam':
         return this.weapon.beam;
+      case 'continueReady':
+        return !!this.death?.ready;
       case 'dead':
         return this.state === 'dead';
       case 'state':
@@ -2598,6 +2630,7 @@ export class Arena implements Scene {
 
   dispose(): void {
     if (this.disposed) return;
+    this.resetDeath();
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();

@@ -104,6 +104,8 @@ interface EventFacts {
 export class AudioSystem {
   private ctx: AudioBackend | null = null;
   private master: GainNode | null = null;
+  private deathFilter?: BiquadFilterNode;
+  private muffled = false;
   private noise: AudioBuffer | null = null;
   private readonly rng: Rng;
   private readonly voices: Voice[] = [];
@@ -347,7 +349,30 @@ export class AudioSystem {
     };
   }
 
-  /** Odtwarza dźwięk po nazwie; point = źródło w świecie (panorama, odległość). */
+  /** Filtr na wspólnej szynie obejmuje także efekty uruchomione przed śmiercią. */
+  setMuffled(active: boolean): void {
+    this.muffled = active;
+    const { ctx, master } = this;
+    if (!ctx || !master || !!this.deathFilter === active) return;
+    master.disconnect();
+    if (active) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(ctx.sampleRate / 2, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(
+        this.opts.tuning.audio.deathCutoffHz,
+        ctx.currentTime + this.opts.tuning.audio.deathFilterS,
+      );
+      master.connect(filter);
+      filter.connect(ctx.destination);
+      this.deathFilter = filter;
+    } else {
+      this.deathFilter?.disconnect();
+      this.deathFilter = undefined;
+      master.connect(ctx.destination);
+    }
+  }
+
   updateVolume(): void {
     if (!this.master || !this.ctx) return;
     this.master.gain.setValueAtTime(
@@ -733,6 +758,7 @@ export class AudioSystem {
     this.ctx = ctx;
     this.master = ctx.createGain();
     this.master.connect(ctx.destination);
+    if (this.muffled) this.setMuffled(true);
     this.noise = createNoiseBuffer(ctx, () => this.rng.next());
     this.loops = new LoopLibrary(
       ctx,

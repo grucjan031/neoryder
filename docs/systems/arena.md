@@ -81,7 +81,12 @@ Algorytm i determinizm (`src/world/waves.ts`):
 
 ## Śmierć i powtórka
 
-`player_died` → stan `dead`, `WaveDirector.stop()`, aktywne moce zresetowane, mysz zwolniona, HUD pokazuje „Zginąłeś” i „Jeszcze raz” (klik / Enter / R) → `reset()`: wrogowie, pociski, odłamki i statusy usunięte, ekwipunek i ostrze od nowa, zdrowie, energia i wytrzymałość pełne, gracz na starcie, licznik zabójstw 0, fale od 1 z nowym strumieniem `ctx.rng.fork('waves')`. W stanie `dead` wrogowie nadal krokują (`manager.step`), reszta symulacji stoi; w stanie `select` nic nie krokuje.
+Po `player_died` arena zatrzymuje walkę i fale, resetuje moce i uruchamia
+wspólny upadek FPP. Po `tuning.run.deathLockS` nowe naciśnięcie E zwalnia
+mysz i pokazuje dialog powtórki lub tabelę wyników strefy. Zapis wyniku
+zaczyna się już przy śmierci. „Jeszcze raz” (klik, Enter lub R) zeruje walkę,
+wyposażenie i zasoby wracają do stanu początkowego, fale ruszają od pierwszej
+z nowym strumieniem `ctx.rng.fork('waves')`.
 
 ## Arena wyzwań z mutatorem (F6)
 

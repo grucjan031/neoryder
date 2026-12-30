@@ -91,9 +91,15 @@ it('śmierć od Egzekutora przechodzi przez RunScene do prawdziwego ekranu podsu
     await scene.whenReady();
     const executor = entities.create('executor', 'enemy');
     damage.deal(player, { source: executor, amount: 10, tags: ['#melee'] });
-    scene.step(SIM_DT, {
+    scene.step(tuning.run.deathLockS, {
       held: new Set(),
       pressed: new Set(),
+      released: new Set(),
+      lookDelta: { x: 0, y: 0 },
+    });
+    scene.step(SIM_DT, {
+      held: new Set(),
+      pressed: new Set(['power2']),
       released: new Set(),
       lookDelta: { x: 0, y: 0 },
     });

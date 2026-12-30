@@ -1247,6 +1247,7 @@ export class MissionScene implements Scene {
         allyProgress: meta.state.allies,
         savedAllies: this.snapshot.squad,
         manualEncounter: true,
+        hostedDeath: true,
         loadModels: this.options.loadModels ?? true,
         ...(!this.options.peaceful && {
           expectedEnemies: this.level.encounters.flatMap((encounter) =>
@@ -1633,7 +1634,11 @@ export class MissionScene implements Scene {
       }),
       ctx.bus.on('player_died', ({ id }) => {
         if (id !== this.room?.playerId || this.state !== 'playing') return;
-        if (this.timed) return this.failPayload(copy.trialFailed);
+        if (this.timed) {
+          this.failureMessage = copy.trialFailed;
+          this.state = 'respawning';
+          return;
+        }
         if (this.countdown?.running && this.snapshot.countdown?.running) {
           this.snapshot.countdown.remainingS = Math.min(
             this.snapshot.countdown.remainingS,
@@ -2580,6 +2585,8 @@ export class MissionScene implements Scene {
     this.radio?.step(dt);
     this.updateHints(dt);
     if (this.state === 'respawning') {
+      this.room?.stepDeath(dt);
+      if (this.timed && this.room?.falling) return;
       if (this.timed)
         return this.failPayload(this.failureMessage ?? copy.objectiveFailed);
       this.deathTimer -= dt;

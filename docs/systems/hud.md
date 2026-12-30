@@ -367,18 +367,12 @@ zdarzeniach, więc scena podaje opcję `totalWaves`; bez niej napis to „FALA 3
 
 ## Ekran śmierci i wybór buildu
 
-Dialog ma `role="dialog"` i etykietę „Zginąłeś”. Pełny ekran (tło radialne
-`#0a0d14d9`→`#0a0d14f2`, kolumna wyśrodkowana, odstęp 28 px): tytuł „ZGINĄŁEŚ”
-(44 px, `#e0262b`, rozstrzelenie 0,36 em, po bokach linie gradient czerwony), linia
-„Przyczyna: …” i linia „Wskazówka: …” (`defeatMessage(cause)` z `player_died.cause`,
-kolor `#c8d6e2`, maks. 42 rem; patrz `textClarity.md`), przyciski. Pokazanie przenosi fokus na
-„Jeszcze raz”. Kliknięcie, Enter lub R (przechwytywane na `window` w fazie przechwytywania)
-ukrywa dialog, przywraca poprzedni fokus
-i wywołuje opcjonalne `onRetry`. Przytrzymanie klawisza nie ponawia akcji. Gdy
-scena poda `onChangeBuild`, obok jest „Zmień zestaw” (ramka i tekst magenta; przyciski ze
-ściętymi narożnikami 10 px, 13 px, rozstrzelenie 0,2 em, tło `#0a0d14`, po najechaniu
-wypełnienie magentą); Enter i R nadal
-oznaczają „Jeszcze raz”. Enter na zogniskowanym „Zmień zestaw” oraz klawisze wpisywane
+Pierwsza warstwa po śmierci pokazuje powód porażki, a po blokadzie także
+podpowiedź dalszego przejścia (patrz [UI](ui.md)). W zwykłej arenie dopiero
+po potwierdzeniu `Hud.showDeath(cause)` otwiera dialog z przyczyną i wskazówką
+z `defeatMessage`. Fokus otrzymuje „Jeszcze raz”. Kliknięcie, Enter lub R
+uruchamia `onRetry`. Przytrzymanie klawisza nie ponawia akcji. Gdy scena poda
+`onChangeBuild`, obok jest „Zmień zestaw”. Enter na zogniskowanym „Zmień zestaw” oraz klawisze wpisywane
 w polu lub oknie modalnym (np. konsoli debug) nie są przechwytywane. Przyciski i karty ekranu wyboru buildu
 (`.build-select*`) używają tego samego języka: ciemne tło, cienkie linie, ścięte
 narożniki, cyan i magenta. Struktura DOM ekranu buildu jest w `src/ui/buildSelect.ts`.
@@ -390,6 +384,7 @@ this.hud = new Hud(ctx.bus, {
   playerId,
   loadout: this.loadout,
   totalWaves: waves.waves.length,
+  deathScreen: false,
   onRetry: () => this.reset(),
 });
 

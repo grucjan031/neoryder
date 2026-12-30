@@ -777,17 +777,21 @@ export class Hud {
           !this.death.hidden
         )
           return;
-        this.previousFocus =
-          document.activeElement instanceof HTMLElement
-            ? document.activeElement
-            : null;
-        const message = defeatMessage(cause);
-        this.deathCause.textContent = message.cause;
-        this.deathTip.textContent = message.tip;
-        this.death.hidden = false;
-        this.retryButton.focus();
+        this.showDeath(cause);
       }),
     ];
+  }
+
+  showDeath(cause?: string): void {
+    this.previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const message = defeatMessage(cause);
+    this.deathCause.textContent = message.cause;
+    this.deathTip.textContent = message.tip;
+    this.death.hidden = false;
+    this.retryButton.focus();
   }
 
   clearImplants(): void {

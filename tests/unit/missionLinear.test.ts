@@ -104,6 +104,8 @@ it('Na czas sumuje kroki symulacji i kończy próbę po śmierci, zachowując pu
   });
   bus.emit('player_died', { id: playerId });
   steps(scene, 10);
+  expect(scene.query('screen')).toBe('respawning');
+  steps(scene, Math.ceil(tuning.run.deathLockS / SIM_DT));
   expect(scene.query('screen')).toBe('failed');
   expect(await store.loadMission!()).toEqual(checkpoint);
 });

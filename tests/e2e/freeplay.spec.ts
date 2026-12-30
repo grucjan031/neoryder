@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT } from './helpers';
+import { continueRoom, LOAD_TIMEOUT } from './helpers';
 import darkness from '../../src/data/mutators/darkness.json' with { type: 'json' };
 import fast from '../../src/data/mutators/fast-enemies.json' with { type: 'json' };
 import ammo from '../../src/data/mutators/limited-ammo.json' with { type: 'json' };
@@ -66,6 +66,7 @@ for (const [profile, title] of [
     await page.goto(`/?scene=${profile}&debug=1&seed=r11&fx=lite`);
     await page.locator('[data-loadout=blade]').click({ timeout: LOAD_TIMEOUT });
     await command(page, 'timescale 4');
+    await continueRoom(page);
     await expect(
       page.locator('.endless-board [aria-current=true]'),
     ).toBeVisible({

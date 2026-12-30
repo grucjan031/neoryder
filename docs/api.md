@@ -1951,6 +1951,14 @@ Query: `screen`, `runState`, `map`, `room` (id układu lub null), `runLog`,
 `loading`, `runError`, `saveError`, `savePending`; pozostałe zapytania są delegowane do pokoju.
 Przejścia po `room_cleared` / `run_ended` następują po zakończeniu stosu zdarzenia,
 bez zwalniania świata podczas kroku symulacji.
+W oczekiwaniu na gracza `RunScene.query('screen')` zwraca `room`. `query('continueReady')`
+w runie i na arenie zwraca true, kiedy nowe `pressed.has('power2')` może otworzyć kolejny ekran.
+`RunRoom.reserveContinue?()` rezerwuje drugi slot mocy na wyjście, a `interactionBusy?: boolean`
+oznacza pierwszeństwo interakcji lokalnej w bieżącym kroku.
+`RoomSceneOptions.hostedDeath` włącza upadek, gdy host obsługuje podsumowanie lub odrodzenie.
+`RoomScene.stepDeath(dt)` przesuwa samą animację przy zatrzymanym świecie, a `falling`
+informuje o trwającej blokadzie. `Hud.showDeath(cause?)` otwiera dialog powtórki areny.
+`AudioSystem.setMuffled(active)` przytłumia szynę efektów na czas upadku i przywraca ją po nim.
 
 ## Wspólny widok FPP
 

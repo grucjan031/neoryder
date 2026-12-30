@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import {
   SAVE_VERSION,
+  defaultSettings,
   createIndexedDbSaveStore,
   createMemorySaveStore,
 } from '../../src/core/save';
@@ -10,6 +11,12 @@ import { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../../src/core/context';
 import { EventBus } from '../../src/core/events';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
+import {
+  ReplayPlayer,
+  ReplayRecorder,
+  replaySchema,
+  replaySettingsSchema,
+} from '../../src/core/replay';
 import { Rng } from '../../src/core/rng';
 import type { RunState } from '../../src/core/runTypes';
 import { tuning } from '../../src/core/tuning';
@@ -105,6 +112,7 @@ class FakeRoom implements RunRoom {
   disposed = false;
   off: (() => void)[] = [];
   insideStep = false;
+  interactionBusy = false;
   clearOnStep = false;
   steps = 0;
   initGate?: Promise<void>;
@@ -164,15 +172,21 @@ class FakeRoom implements RunRoom {
   }
 }
 
+function confirmExit(scene: RunScene): void {
+  scene.step(SIM_DT, { ...idle, pressed: new Set(['power2']) });
+}
+
 function advanceRewardDelay(scene: RunScene): void {
   for (let i = 0; i < Math.ceil(tuning.run.rewardDelayS / SIM_DT); i++)
     scene.step(SIM_DT, idle);
+  if (scene.query('continueReady')) confirmExit(scene);
 }
 
 /** Cisza po zwycięstwie nad bossem: pokój zostaje na ekranie, zanim pojawi się podsumowanie. */
 function advanceVictoryHold(scene: RunScene): void {
   for (let i = 0; i <= Math.ceil(tuning.vfx.bossVictoryHoldS / SIM_DT); i++)
     scene.step(SIM_DT, idle);
+  if (scene.query('continueReady')) confirmExit(scene);
 }
 
 function handlerCount(bus: EventBus): number {
@@ -281,6 +295,10 @@ it.each(['solved', 'skipped'] as const)(
     expect(scene.query('screen')).toBe('room');
     for (let i = 0; i < Math.ceil(tuning.puzzle.resultHoldS / SIM_DT) + 1; i++)
       scene.step(SIM_DT, idle);
+    if (outcome === 'solved') {
+      expect(scene.query('continueReady')).toBe(true);
+      confirmExit(scene);
+    }
     await scene.whenReady();
     expect(room.disposed).toBe(true);
     if (outcome === 'solved') {
@@ -441,6 +459,53 @@ it('prowadzi mapa → pokój → nagroda → mapa, zapisuje tylko mapę i przeno
   expect(scene.query('runError')).toBeNull();
 });
 
+it('replay zachowuje czas zbierania i krok potwierdzenia po walce', async () => {
+  async function cleared() {
+    const { scene, screens, rooms } = await setup();
+    screens.actions.selectNode(screens.view.nodes[0]!.id);
+    await scene.whenReady();
+    rooms[0]!.clear();
+    return scene;
+  }
+  const live = await cleared();
+  const recorder = new ReplayRecorder({
+    startedAt: 0,
+    debug: true,
+    buildInfo: { version: 'test', build: 'test' },
+    scene: 'run',
+    seed: 'test1',
+    missionId: null,
+    mode: null,
+    difficulty: 'normal',
+    params: {},
+    settings: replaySettingsSchema.parse(defaultSettings()),
+    meta: null,
+    mission: null,
+    run: null,
+  });
+  const steps = Math.ceil(tuning.run.rewardDelayS / SIM_DT) + 30;
+  for (let i = 1; i <= steps; i++) {
+    const frame = {
+      ...idle,
+      pressed: new Set<'power2'>(i === steps ? ['power2'] : []),
+    };
+    recorder.capture(i, frame, SIM_DT);
+    live.step(SIM_DT, frame);
+  }
+  expect(live.query('screen')).toBe('reward');
+  const player = new ReplayPlayer(
+    replaySchema.parse(JSON.parse(JSON.stringify(recorder.file))),
+  );
+  const replay = await cleared();
+  for (let i = 1; i <= steps; i++) {
+    expect(replay.query('screen')).toBe('room');
+    const frame = player.next()!;
+    replay.step(player.dt, frame);
+  }
+  expect(replay.query('screen')).toBe('reward');
+  expect(replay.query('replayChecksum')).toBe(live.query('replayChecksum'));
+});
+
 it('wznowienie zachowuje węzeł, pełną mapę i stan ostatniego zapisu', async () => {
   const save = new MemorySave();
   const first = await setup({ save });
@@ -479,12 +544,50 @@ it('player_died kończy run i usuwa zapis; komendy przetrwają zmianę pokoju', 
   expect(ended.mock.calls[0]?.[0]).toMatchObject({ outcome: 'death' });
   expect(save.clears).toBe(1);
   expect(save.state).toBeNull();
+  confirmExit(scene);
+  for (let i = 0; i < Math.ceil(tuning.run.deathLockS / SIM_DT); i++)
+    scene.step(SIM_DT, { ...idle, held: new Set(['power2']) });
+  expect(scene.query('screen')).toBe('room');
+  expect(scene.query('continueReady')).toBe(true);
+  confirmExit(scene);
   expect(scene.query('screen')).toBe('summary');
   expect(rooms[0]!.disposed).toBe(true);
   expect(commands.execute('hurt 1')).toBe('Run zakończony.');
   commands.execute('run end win');
   await scene.whenReady();
   expect(ended).toHaveBeenCalledOnce();
+});
+
+it('po wyczyszczeniu można chodzić, a śmierć zastępuje wyjście i ponownie blokuje E', async () => {
+  const { scene, screens, commands } = await setup({
+    createRoom: (layout, run, waves) =>
+      new RoomScene(layout, run, waves, {
+        loadModels: false,
+        hostedDeath: true,
+      }),
+  });
+  screens.actions.selectNode(screens.view.nodes[0]!.id);
+  await scene.whenReady();
+  commands.execute('run clear');
+  for (let i = 0; i <= tuning.run.rewardDelayS / SIM_DT; i++)
+    scene.step(SIM_DT, idle);
+  const before = scene.query('playerPos');
+  for (let i = 0; i < 30; i++)
+    scene.step(SIM_DT, { ...idle, held: new Set(['moveForward']) });
+  expect(scene.query('playerPos')).not.toEqual(before);
+  expect(scene.query('continueReady')).toBe(true);
+  commands.execute('hurt 9999');
+  expect(scene.query('continueReady')).toBe(false);
+  confirmExit(scene);
+  expect(scene.query('screen')).toBe('room');
+  for (let i = 0; i <= tuning.run.deathLockS / SIM_DT; i++)
+    scene.step(SIM_DT, idle);
+  confirmExit(scene);
+  expect(scene.query('screen')).toBe('summary');
+  expect(screens.view.summary?.outcome).toBe('death');
+  expect(scene.query('runLog')).not.toContainEqual(
+    expect.objectContaining({ event: 'reward_offered' }),
+  );
 });
 
 it('trzy prawdziwe pokoje nie zostawiają subskrypcji, zwalniają światy i naliczają Kredyty', async () => {
@@ -766,7 +869,10 @@ async function bossRun() {
     params: new URLSearchParams('continue=1'),
     createRoom: (layout, run, waves) => {
       expect(waves.waves).toHaveLength(0);
-      const room = new RoomScene(layout, run, waves, { loadModels: false });
+      const room = new RoomScene(layout, run, waves, {
+        loadModels: false,
+        hostedDeath: true,
+      });
       rooms.push(room);
       return room;
     },
@@ -823,6 +929,12 @@ it('węzeł boss: śmierć gracza kończy run porażką jak w innych pokojach', 
   await scene.whenReady();
   commands.execute('hurt 1000');
   await scene.whenReady();
+  const pos = scene.query('playerPos');
+  for (let i = 0; i < Math.ceil(tuning.run.deathLockS / SIM_DT); i++)
+    scene.step(SIM_DT, { ...idle, held: new Set(['moveForward']) });
+  expect(scene.query('playerPos')).toEqual(pos);
+  expect(scene.query('continueReady')).toBe(true);
+  confirmExit(scene);
   expect(scene.query('screen')).toBe('summary');
   expect(screens.view.summary?.outcome).toBe('death');
   expect(scene.query('runLog')).toEqual([
@@ -852,7 +964,17 @@ it.each(['event', 'command'] as const)(
     expect(screens.hidden).toBe(true);
     expect(room.steps).toBe(steps + before);
     expect(room.disposed).toBe(false);
+    confirmExit(scene);
+    expect(scene.query('continueReady')).toBe(true);
+    room.interactionBusy = true;
+    confirmExit(scene);
+    expect(scene.query('screen')).toBe('room');
+    expect(scene.query('continueReady')).toBe(false);
+    room.energy = 33;
+    room.interactionBusy = false;
     scene.step(SIM_DT, idle);
+    confirmExit(scene);
+    expect(screens.view.state.energy).toBe(33);
     expect(scene.query('screen')).toBe('reward');
     expect(screens.view.screen).toBe('reward');
     expect(screens.hidden).toBe(false);
@@ -926,14 +1048,19 @@ it('cisza po zwycięstwie: pocisk w locie i obrażenia nie zabijają gracza (bez
   });
 });
 
-it('fx=lite pomija ciszę po zwycięstwie', async () => {
+it('fx=lite też czeka na E po zwycięstwie', async () => {
   configureFx(new URLSearchParams('debug=1&fx=lite'));
   try {
     const { scene, screens, commands } = await bossToLastPhase();
     commands.execute('kill all');
     for (let i = 0; i < 3; i++) scene.step(SIM_DT, idle);
     await scene.whenReady();
-    expect(scene.query('victoryHold')).toBeNull();
+    expect(scene.query('victoryHold')).toBeGreaterThan(0);
+    for (let i = 0; i < (2 * tuning.vfx.bossVictoryHoldS) / SIM_DT; i++)
+      scene.step(SIM_DT, idle);
+    expect(scene.query('screen')).toBe('room');
+    expect(scene.query('continueReady')).toBe(true);
+    confirmExit(scene);
     expect(scene.query('screen')).toBe('summary');
     expect(screens.view.summary?.outcome).toBe('victory');
   } finally {

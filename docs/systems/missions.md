@@ -185,8 +185,8 @@ Checkpointy: `start`, `po-maszcie-1`, `po-helixie`, `ewakuacja`. Wejście w stre
 zapisuje osobny rekord `mission` SaveStore (wersja zapisu 6): `attemptId`, `missionId`, `levelId`, `seed`, `checkpointId`, cele, ukończone spotkania, `elapsedS`, `completed`, wyposażenie, talenty, implanty (zawsze pusta lista) i `threatLevel`. Punkt zapisuje się, gdy gracz jest w jego strefie, a jego warunek `after` jest spełniony (kolejne punkty po bieżącym; sprawdzane co krok). Każdy ukończony cel jest dodatkowo
 zapisywany od razu, więc pozostaje także po śmierci przed następnym punktem.
 Śmierć po `tuning.level.respawnDelayS` (1,2 s) odradza w zapisanej pozycji i kierunku, z pełnymi zasobami, zeruje
-częściowe interakcje i odtwarza spotkania za checkpointem. Brak nakładki śmierci
-runu. Rzeczywista utrata fokusu nadal pauzuje symulację. `tuning.level` jest w GUI.
+częściowe interakcje i odtwarza spotkania za checkpointem. Podczas odradzania odtwarzany jest upadek kamery i zanik obrazu.
+Nie trzeba naciskać E. W próbie na czas po upadku pojawia się dotychczasowy wynik. Rzeczywista utrata fokusu nadal pauzuje symulację. `tuning.level` jest w GUI.
 
 Kryjówka czyta rekord i na tablicy oferuje „Kontynuuj misję”. Start zamraża
 wyposażenie warsztatu i talenty meta; obecny metazapis nie ma slotów implantów,

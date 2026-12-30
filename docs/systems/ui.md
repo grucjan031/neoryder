@@ -78,6 +78,14 @@ Drobne poprawki U1 w tym etapie: minimalny rozmiar rem 13 px (zamiast 12), pauza
 
 ## Run i tryby (U3)
 
+Po wyczyszczeniu mapy pod celownikiem pojawia się „[E] Dalej”. Po finale
+towarzyszy mu zielony napis „Zwycięstwo”. Po śmierci wygaszenie odsłania
+„Nie żyjesz” i przyczynę z `defeatMessage`. Podpowiedź w `endPrompt.ts`
+korzysta z `setInputHint` i bieżącego przypisania `power2` na klawiaturze lub padzie.
+Na telefonie ma własny obszar dotykowy `data-touch-action`. W czasie blokady
+lub lokalnej interakcji podpowiedź znika. Teksty pochodzą ze słowników
+`hud`, `defeat` i `run` w obu językach.
+
 Zrzuty kontrolne: `briefs/ui-shots-u3/` (1920×1080 i 1366×768, skrypt `shots.mjs`).
 
 - **Panel ekranów runu** (`runPanel.ts`): `run-screen__panel` to ramka `ui-panel` (ścięty róg) z przewijaną treścią `run-screen__scroll ui-scroll`; przewija się tylko treść. Nagłówek `run-screen__head`: ścieżka (`ui-kicker`, teksty w `run.pl.json` → `kickers`), tytuł (`ui-title`) i odczyt Zdrowie (cyan = gracz) / Kredyty (bursztyn). Przyciski to `ui-button ui-interactive`, karty ofert `run-screen__card ui-interactive` (hover = fokus: bursztynowa obwódka, jaśniejsze tło, pasek z lewej); kolor rzadkości to pasek u góry karty plus znacznik z kształtem (kółko, kwadrat, romb, gwiazdka) i nazwa rzadkości. Klawisze 1/2/3 mają plakietki, pod kartami jest pasek podpowiedzi (`createActionBar`, tylko do odczytu, glify zależne od urządzenia).

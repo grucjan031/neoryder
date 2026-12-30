@@ -141,6 +141,18 @@ it('„Zmień build” po śmierci i komenda build wracają do ekranu na czystej
   expect(scene.query('enemies')).toBeGreaterThan(0);
   bus.emit('player_died', { id: player(), cause: 'executor' });
   expect(scene.query('state')).toBe('dead');
+  expect(document.querySelector('.death-fade')?.textContent).toContain(
+    'Egzekutor',
+  );
+  expect(document.querySelector('.hud__death')?.hasAttribute('hidden')).toBe(
+    true,
+  );
+  run(Math.ceil(tuning.run.deathLockS / SIM_DT));
+  expect(document.querySelector('.continue-prompt')?.textContent).toContain(
+    '[E] Dalej',
+  );
+  run(1, { ...idle, pressed: new Set(['power2']) });
+  expect(document.querySelector('.death-fade')).toBeNull();
   expect(document.querySelector('.hud__death')?.textContent).toContain(
     'Bursztynowa zapowiedź = cios przebija blok. Uskocz.',
   );

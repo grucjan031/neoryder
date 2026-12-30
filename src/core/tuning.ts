@@ -1241,6 +1241,13 @@ export const tuning = {
     bobStride: 2.4,
     landingDipPerSpeed: 0.012,
     landingDipMax: 0.16,
+    /** Upadek kamery i wygaszenie obrazu po śmierci. */
+    deathFallS: 0.72,
+    deathClearanceM: 0.18,
+    deathRollDeg: 68,
+    deathPitchDeg: -8,
+    deathFadeStartS: 0.42,
+    deathFadeS: 0.53,
     /** Przewrócenie gracza: wysokość oczu, przechył i tempo upadku oraz wstawania. */
     knockedEyeScale: 0.24,
     knockedRollDeg: 24,
@@ -2137,6 +2144,8 @@ export const tuning = {
     /** Silniki najbliższych dronów: zasięg, głośność, ile naraz. */
     droneHum: { gain: 1, radiusM: 26, max: 3 },
     masterGain: 0.7,
+    deathCutoffHz: 580,
+    deathFilterS: 0.16,
     refDistance: 4,
     maxPan: 0.8,
     ambienceMaxActive: 10,
@@ -3615,6 +3624,7 @@ export const tuning = {
     transitionS: 0.6,
     fadeS: 0.35,
     rewardDelayS: 1,
+    deathLockS: 1,
     /** Mapa z runu nie wraca przez tyle kolejnych losowań (kolejka w zapisie gracza). */
     mapRepeatWindow: 15,
     /** Po tylu sekundach wiszące rozliczenie nagrody pokazuje błąd i pozwala ponowić (kolejka zapisów). */

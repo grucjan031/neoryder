@@ -442,7 +442,10 @@ export async function runFight(
     metaStore: store,
     navigate: () => {},
     createRoom: (layout, run, waves) =>
-      (entered = new RoomScene(layout, run, waves, { loadModels: false })),
+      (entered = new RoomScene(layout, run, waves, {
+        loadModels: false,
+        hostedDeath: true,
+      })),
   });
   const fighter = new Fighter(
     fighterSkills[config.skill],
@@ -576,7 +579,14 @@ export async function runFight(
       let seconds = 0;
       while (seconds < ROOM_LIMIT_S) {
         const view = readRoom(room);
-        if (!config.idle) input = fighter.next(view, SIM_DT);
+        if (scene.query('continueReady')) {
+          input = {
+            held: new Set(['power2']),
+            pressed: new Set(['power2']),
+            released: new Set(),
+            lookDelta: { x: 0, y: 0 },
+          };
+        } else if (!config.idle) input = fighter.next(view, SIM_DT);
         onStep?.(room, fighter, view, seconds);
         feel.update(SIM_DT);
         loop.advance(SIM_DT * 1000 + 1e-7);

@@ -60,14 +60,14 @@ Testy jednostkowe: `tests/unit/run.test.ts`, `tests/unit/save.test.ts` (`npm tes
 # F3-11: nagrody i ekonomia
 
 Po `room_cleared` w pokojach `combat` i `elite` scena `RunScene` czeka
-`tuning.run.rewardDelayS` (domyślnie 1 s, dostępne w lil-gui), zanim kończy
-pokój i pokazuje wybór implantu. Odliczanie korzysta z czasu symulacji w `step`;
-w tym czasie pokój nadal jest krokowany i renderowany, gracz może się poruszać,
-a efekty śmierci wrogów dogrywają się. Ponowne `room_cleared` nie resetuje
-odliczania, a koniec runu je anuluje. Komenda `run clear` korzysta z tego samego
-opóźnienia. Sklep, odpoczynek i podsumowanie zachowują dotychczasowe przejścia.
-`tests/unit/runScene.test.ts` sprawdza zdarzenie i komendę, brak nagrody przed
-upływem sekundy oraz dalsze kroki pokoju.
+`tuning.run.rewardDelayS` (domyślnie 1 s czasu symulacji). W zwykłym runie
+pojawia się wtedy „[E] Dalej”. Gracz może spokojnie obejść mapę i zebrać łupy.
+Dopiero nowe naciśnięcie akcji `power2` poza lokalną interakcją kończy pokój
+i otwiera wybór implantu. Eksport zasobów następuje w chwili wyjścia.
+Drugie `room_cleared` nie resetuje odliczania, a śmierć anuluje wybór.
+Komenda `run clear` działa tak samo. Do tego czasu obowiązuje zwykły checkpoint
+pokoju. Po śmierci lub zwycięstwie wynik jest już utrwalany, a E otwiera
+podsumowanie. Szczegóły wyjątków opisuje [host runu](runScene.md).
 
 Logika bez DOM: `src/progression/rewards.ts`, `shop.ts`, `rest.ts` oraz
 `runEconomy.ts`. `RunEconomy` używa jawnego API `RunManager` i `ImplantSystem`;

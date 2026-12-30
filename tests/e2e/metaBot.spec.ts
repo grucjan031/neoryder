@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import {
+  continueRoom,
   LOAD_TIMEOUT,
   SIM_TIMEOUT,
   waitSimSteps,
@@ -101,6 +102,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
     .toMatch(/^(room|shop|rest)$/);
   if ((await query('screen')) === 'room') {
     await command('run clear');
+    await continueRoom(page);
     await expect
       .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
       .toBe('reward');

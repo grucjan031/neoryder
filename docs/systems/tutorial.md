@@ -17,7 +17,7 @@ systemu pocisków. `startEncounterWave` uruchamia istniejący WaveDirector.
 ponieważ Z10 nie dopuszcza edycji `docs/api.md`.
 
 Przejścia i restarty wykonujemy po ticku, poza stosami zdarzeń obrażeń.
-Kroki 1–9 mają `damageTaken × 0` (pole kroku `invulnerable`, domyślnie `true`); krok 10 resetuje walkę po śmierci, odnawiając
+Kroki 1–9 mają `damageTaken × 0` (pole kroku `invulnerable`, domyślnie `true`); krok 10 po upadku kamery i wygaszeniu obrazu automatycznie resetuje walkę bez E, odnawiając
 HP, energię, broń i trzyosobową falę. Ukończenie ustawia
 `localStorage['neoryder.tutorialDone']='1'`. „Kryjówka” w menu zawsze prowadzi
 bezpośrednio do `hub`, także podczas odczytu zapisu. Nie ma dialogu pierwszego
