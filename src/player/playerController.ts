@@ -151,6 +151,8 @@ export class PlayerController {
     this.kickYawRad *= 1 - fraction;
   }
 
+  /** Prędkość pionowa platformy, z której gracz się wybił lub zeszedł (m/s); 0 na zwykłym podłożu. */
+  private platformVy = 0;
   private sprintExhausted = false;
   private jumpDenialNotified = false;
   private readonly body: RigidBody;
@@ -253,6 +255,7 @@ export class PlayerController {
   teleport(position: Vec3): void {
     this.kickRad = 0;
     this.kickYawRad = 0;
+    this.platformVy = 0;
     this.body.setTranslation(position, true);
     this.body.setNextKinematicTranslation(position);
     this.world.propagateModifiedBodyPositionsToColliders();
@@ -438,6 +441,7 @@ export class PlayerController {
       s.velocity.y <= 0 &&
       (!!platform || guarded.floor || this.controller.computedGrounded());
     if (s.grounded) {
+      this.platformVy = s.platformDy / dt;
       s.velocity.y = 0;
       s.coyoteMs = t.coyoteTimeMs;
       s.airJumpsUsed = 0;
@@ -457,9 +461,13 @@ export class PlayerController {
     } else {
       if (s.sliding) this.endSlide();
       if (s.velocity.y > 0 && movement.y < s.velocity.y * dt) {
-        // Kontakt z sufitem kasuje wznoszenie, ale nie odświeża skoków.
+        // Kontakt z sufitem kasuje wznoszenie, ale nie odświeża skoków. Lekko pochylona ściana albo
+        // przechylona skrzynia to nie sufit: postać ześlizguje się po nich dalej w górę.
         for (let i = 0; i < this.controller.numComputedCollisions(); i++) {
-          if ((this.controller.computedCollision(i)?.normal1.y ?? 0) < 0) {
+          if (
+            (this.controller.computedCollision(i)?.normal1.y ?? 0) <
+            -t.ceilingNormalMinY
+          ) {
             s.velocity.y = 0;
             break;
           }
@@ -676,7 +684,8 @@ export class PlayerController {
     const s = this.state;
     const t = this.ctx.tuning.player;
     if (s.grounded) return 1;
-    const vy = s.velocity.y;
+    // Krzywa skoku liczy się względem platformy, z której gracz wyskoczył.
+    const vy = s.velocity.y - this.platformVy;
     if (Math.abs(vy) < t.apexSpeedThreshold) return t.apexGravityMult;
     if (vy < 0) return t.fallGravityMult;
     return input.held.has('jump') ? 1 : t.jumpCutGravityMult;
@@ -707,7 +716,8 @@ export class PlayerController {
       if (
         blocked &&
         t.wallVelocityProjection > 0 &&
-        Math.abs(normal.y) < t.wallNormalMaxY
+        Math.abs(normal.y) < t.wallNormalMaxY &&
+        !this.isStepEdge(normal, movement)
       ) {
         const length = Math.hypot(normal.x, normal.z);
         if (length < 1e-6) continue;
@@ -720,6 +730,32 @@ export class PlayerController {
         }
       }
     }
+  }
+
+  /**
+   * Krawędź progu, na który autostep zaraz wejdzie: styk od dołu kapsuły (`normal.y > 0`), a na
+   * wysokości `stepHeight` nad stopami droga jest wolna. Bez tego ślizg w stopień gubił cały pęd.
+   */
+  private isStepEdge(normal: Vec3, movement: Vec3): boolean {
+    const s = this.state;
+    const t = this.ctx.tuning.player;
+    const length = Math.hypot(normal.x, normal.z);
+    if (!s.grounded || normal.y <= 1e-3 || length < 1e-6) return false;
+    return !this.world.castRay(
+      new Ray(
+        {
+          x: s.position.x + movement.x,
+          y: s.position.y - s.height / 2 + t.stepHeight,
+          z: s.position.z + movement.z,
+        },
+        { x: -normal.x / length, y: 0, z: -normal.z / length },
+      ),
+      t.capsuleRadius + 2 * t.controllerOffset,
+      true,
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.Player, CollisionGroup.World),
+      this.collider,
+    );
   }
 
   /** Normalna podłoża pod stopami (promień w dół); kontakty kontrolera nie raportują stoku przy snap-to-ground. */
@@ -929,9 +965,12 @@ export class PlayerController {
       return;
     }
     if (s.sliding) this.endSlide(); // slide-jump: pęd poziomy zostaje
-    s.velocity.y = double
-      ? this.ctx.tuning.player.doubleJumpVelocity
-      : this.ctx.tuning.player.jumpVelocity;
+    // Wybicie jest względne: na jadącej windzie skok ma tę samą wysokość co na postoju.
+    s.velocity.y =
+      this.platformVy +
+      (double
+        ? this.ctx.tuning.player.doubleJumpVelocity
+        : this.ctx.tuning.player.jumpVelocity);
     s.grounded = false;
     s.coyoteMs = 0;
     s.jumpBufferMs = 0;

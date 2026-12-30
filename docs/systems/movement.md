@@ -97,11 +97,18 @@ kasuje coyote. Po wygaśnięciu okna pozostają skoki w powietrzu do limitu
 Baza wynosi 0: podwójny skok odblokowuje perk Lekki krok (`melLightStep`) za 1 punkt.
 Lądowanie resetuje licznik. `player-test` ma bazę `extraJumps: 1` w danych,
 pokoje runu i arena mają 0.
-Kontakt z sufitem kasuje wznoszenie (normalna zderzenia skierowana w dół),
-bez odświeżania skoków. Skok jest blokowany podczas dashu (bufor czeka, do
+Kontakt z sufitem kasuje wznoszenie (normalna zderzenia skierowana w dół mocniej niż
+`ceilingNormalMinY`), bez odświeżania skoków. Przechylona skrzynia lub lekko pochylona
+ściana skoku nie ucina. Skok jest blokowany podczas dashu (bufor czeka, do
 `jumpBufferMs`). Skok w trakcie slide kończy slide i zachowuje pęd poziomy.
 Odmowa skoku w powietrzu (brak wytrzymałości) nie kasuje bufora: próba powtarza
 się co krok do końca bufora, ale `stamina_denied` leci raz na naciśnięcie.
+
+**Skok na jadącej platformie** (winda, platforma mechanizmu) liczy się względem jej
+podłogi: do prędkości wybicia (zwykłej, podwójnej i z okna coyote) dodawana jest prędkość
+pionowa platformy, na której gracz stał w ostatnim kroku na ziemi, i tak samo liczona jest
+krzywa skoku. Wysokość nad platformą jest więc ta sama co na postoju. Prędkość kasuje
+lądowanie na zwykłym podłożu i `teleport`; na nieruchomej posadzce nic się nie zmienia.
 
 `pressed jump` zapisuje żądanie na `jumpBufferMs`. Dostępny skok jest wykonywany
 od razu; gdy podwójny został wykorzystany, żądanie czeka na lądowanie. Jeśli bufor
@@ -306,6 +313,7 @@ odporność `knockedImmuneS`. Kamera opada i przechyla się według `camera.knoc
 - **Pęd w locie** (`airPreserveMomentum = 1`): gdy `!grounded`, prędkość pozioma > prędkość docelowa i wejście ruchu nie jest przeciwne do kierunku lotu (iloczyn skalarny ≥ 0), `airAccel` tylko **obraca** wektor prędkości (air-strafing), a moduł spada wyłącznie o `airDrag` (`max(target, v·e^(−airDrag·dt))`). Bez wejścia pęd też nie jest hamowany (w locie nie ma tarcia). Wejście przeciwne do lotu hamuje jak dawniej (`airAccel`). Prędkości bazowe (`walkSpeed`, `sprintSpeed`) bez zmian.
 - **Stok w ślizgu**: w `stepSlide` promień w dół spod stóp (`updateGroundNormal`; kontakty kontrolera nie raportują stoku przy snap-to-ground) daje normalną podłoża. Poziomy składnik normalnej wskazuje w dół stoku, więc `v += |g|·slideSlopeAccelScale·(nx, nz)·dt` (zjazd przyspiesza, podjazd hamuje); prędkość nadal ≤ `slideMaxSpeed`. Gdy napęd zgadza się z kierunkiem ruchu i nachylenie (sin) ≥ `slideDownhillMinSlope`, limit czasu ślizgu to `slideDownhillMaxS` zamiast `slideMaxS`; czas spędzony na stoku nie liczy się do `slideMaxS` po wyjściu na płaskie (łącznie ≤ `slideDownhillMaxS`); koniec przy `slideEndSpeed` zostaje. Bez wejścia w locie nadmiar pędu także podlega `airDrag`.
 - **Ściana**: po `computeColliderMovement`, gdy gracz w ślizgu lub w powietrzu (na ziemi poza ślizgiem wejście i tak ustawia prędkość) został faktycznie zablokowany (ruch poziomy < 90% zamierzonego, bez ruchu w górę — autostep nie jest ścianą), składowa prędkości poziomej skierowana w ścianę (`|normal.y| < 0,3`) jest usuwana. Czołowe uderzenie w ślizgu zeruje prędkość i kończy ślizg (`slideEndSpeed`).
+- **Próg przed autostepem**: styk dolną częścią kapsuły (`normal.y > 0`) nie jest ścianą, gdy gracz stoi na ziemi, a promień w stronę przeszkody na wysokości `stepHeight` nad stopami niczego nie trafia. Ślizg w krawężnik lub schody do `stepHeight` zachowuje więc pęd. Wyższy próg, ściana i nisko wiszący nawis zatrzymują jak dotąd.
 - **Krzywa skoku**: w powietrzu grawitacja × `apexGravityMult` przy `|vy| < apexSpeedThreshold`, × `fallGravityMult` przy opadaniu, × `jumpCutGravityMult` w górę bez trzymanego `jump`. Domyślnie aktywny jest tylko zawis w szczycie (0,8; +2 cm wysokości); opadanie i cięcie skoku zostają 1, bo skracałyby zasięg skoków i zmieniały projekt poziomów (do decyzji projektowej).
 - **Bufor slide** (`slideBufferMs`): `crouch` wciśnięty w powietrzu żyje do `slideBufferMs`; w kroku lądowania, jeśli nie wykonuje się zbuforowany skok, prędkość pozioma ≥ `slideMinSpeed`, brak dashu i noszenia ładunku, startuje slide. Puszczenie `crouch` kasuje bufor; na ziemi bufor nie istnieje (zachowanie bez zmian).
 - **Bufor dash** (`dashBufferMs`): `dash` wciśnięty, gdy do końca odnowienia zostało ≤ `dashBufferMs`, odpala się w kroku, w którym odnowienie dochodzi do 0. Wcześniejsze wciśnięcia przepadają jak dotąd.
