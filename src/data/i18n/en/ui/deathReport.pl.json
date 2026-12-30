@@ -1,0 +1,336 @@
+{
+  "rules": {
+    "burst": {
+      "tip": "A burst from several sources: find cover and stay out of the open."
+    },
+    "behind": {
+      "tip": "Most damage came from behind: keep looking around, dash and put a wall at your back."
+    },
+    "environment": {
+      "tip": "The ground or damage over time hurt you: leave the zone before you fight on."
+    }
+  },
+  "enemies": {
+    "absorber": {
+      "name": "Absorber",
+      "tip": "It soaks up shots and returns them as a blast: cut it with your blade or hold fire."
+    },
+    "assaulter": {
+      "name": "Assault trooper",
+      "tip": "Stop it with gunfire on the way in, or parry the blow."
+    },
+    "bastion": {
+      "name": "Bastion",
+      "tip": "Its barrier shields the gunners: destroy the emitter on its back."
+    },
+    "bladeDancer": {
+      "name": "Blade dancer",
+      "tip": "Parry its three-cut chain, the window is generous."
+    },
+    "blinker": {
+      "name": "Blinker",
+      "tip": "It teleports behind you: listen for the cue and turn."
+    },
+    "bombDrone": {
+      "name": "Bomb drone",
+      "tip": "Shoot it down before it reaches you and detonates."
+    },
+    "bomber": {
+      "name": "Suicide bomber",
+      "tip": "Kill it at range, or dash aside before it blows."
+    },
+    "broodMother": {
+      "name": "Brood mother",
+      "tip": "It bursts into Crawlers on death: have spread or area damage ready."
+    },
+    "caller": {
+      "name": "Caller",
+      "tip": "Kill it before it calls in drones."
+    },
+    "carapace": {
+      "name": "Carapace",
+      "tip": "Its front shrugs off everything: get behind and hit the glowing pack."
+    },
+    "chainer": {
+      "name": "Chainer",
+      "tip": "Step off the hook line, or interrupt it with a shot."
+    },
+    "chimera": {
+      "name": "Chimera",
+      "tip": "Read the wind-up and dodge the claws; strike when it looks around."
+    },
+    "colossus": {
+      "name": "Colossus",
+      "tip": "Take cover when it throws; aim for the head."
+    },
+    "crawler": {
+      "name": "Crawler",
+      "tip": "Aim low, or cut it down as it closes in."
+    },
+    "crusher": {
+      "name": "Crusher",
+      "tip": "Jump over the shockwave after the hammer strike."
+    },
+    "drone": {
+      "name": "Drone",
+      "tip": "Look up: shoot it down or use EMP."
+    },
+    "engineer": {
+      "name": "Engineer",
+      "tip": "Kill it before it finishes deploying the turret."
+    },
+    "engineerTurret": {
+      "name": "Engineer turret",
+      "tip": "Break line of fire with cover and destroy the turret."
+    },
+    "executor": {
+      "name": "Executor",
+      "tip": "An amber tell means the blow breaks your block: dodge."
+    },
+    "flamer": {
+      "name": "Flamer",
+      "tip": "Keep your distance, the flame cone is short."
+    },
+    "goliat": {
+      "name": "GOLIATH",
+      "tip": "Dodge the charge and telegraphed blows, strike in the recovery."
+    },
+    "grenadier": {
+      "name": "Grenadier",
+      "tip": "Change cover after a throw; you can shoot the grenade."
+    },
+    "gunner": {
+      "name": "Gunner",
+      "tip": "Break line of fire with cover, or flank it."
+    },
+    "hacker": {
+      "name": "Hacker",
+      "tip": "Interrupt its aim before it jams your powers."
+    },
+    "heavyGunner": {
+      "name": "Heavy gunner",
+      "tip": "It turns slowly: wait out the burst behind cover, then flank."
+    },
+    "helixGuard": {
+      "name": "Helixa guard",
+      "tip": "It is tough at range: close in and use your blade."
+    },
+    "helixMedic": {
+      "name": "Helixa medic",
+      "tip": "Step sideways out of the cloud and kill it first."
+    },
+    "hunter": {
+      "name": "Hunter",
+      "tip": "It flanks you: turn around and move away from walls."
+    },
+    "illusionist": {
+      "name": "Illusionist",
+      "tip": "The real one casts a shadow, holograms do not: shoot that one."
+    },
+    "illusionistDecoy": {
+      "name": "Illusionist decoy",
+      "tip": "Find the one with a shadow: that is the real enemy."
+    },
+    "infernex": {
+      "name": "INFERNEX",
+      "tip": "Do not linger in burning pools and jump over the waves."
+    },
+    "infernexSpore": {
+      "name": "INFERNEX spore",
+      "tip": "Shoot the spores before they reach you."
+    },
+    "jammer": {
+      "name": "Jammer",
+      "tip": "Powers fail inside its field: use a weapon or kill it from range."
+    },
+    "kamikazeDrone": {
+      "name": "Kamikaze drone",
+      "tip": "Shoot it in flight, or dash aside just before impact."
+    },
+    "kane": {
+      "name": "KANE",
+      "tip": "Read the combo, parry or dash; turn right away after a blink."
+    },
+    "laserTurret": {
+      "name": "Laser turret",
+      "tip": "Crouch or slide under the beam and destroy the lens."
+    },
+    "leaper": {
+      "name": "Leaper",
+      "tip": "Dash aside the moment it takes off."
+    },
+    "lind": {
+      "name": "Dr Agata Lind",
+      "tip": "Go around the barrier and stay out of the push line."
+    },
+    "minelayer": {
+      "name": "Minelayer",
+      "tip": "Watch your step and shoot the mines."
+    },
+    "monk": {
+      "name": "Choir monk",
+      "tip": "Bait the dodge with one shot, then fire a burst."
+    },
+    "mortarman": {
+      "name": "Mortarman",
+      "tip": "Leave the ground marker, cover will not stop the shell."
+    },
+    "netter": {
+      "name": "Netter",
+      "tip": "Dash as it throws the net, or cut it with your blade."
+    },
+    "orbisDirector": {
+      "name": "Orbis Grid Systems Director",
+      "tip": "Watch the grid and laser tells, move before they fire."
+    },
+    "orbisStrikeLead": {
+      "name": "Orbis commander",
+      "tip": "The hack grid shows on the floor: step off it and find cover."
+    },
+    "paragon": {
+      "name": "Paragon",
+      "tip": "Dodge the telegraphed strikes, attack when the shield drops."
+    },
+    "pistolero": {
+      "name": "Pistolero",
+      "tip": "It shoots while strafing: lead your aim or close the gap."
+    },
+    "poisoner": {
+      "name": "Poisoner",
+      "tip": "Step out of the fog and do not fight inside the cloud."
+    },
+    "ram": {
+      "name": "Ram",
+      "tip": "Dash aside from the charge; hitting a wall stuns it."
+    },
+    "rocketeer": {
+      "name": "Rocketeer",
+      "tip": "Shoot the rocket down or put cover in its path."
+    },
+    "rozstrojony": {
+      "name": "Untuned",
+      "tip": "Shoot when it suddenly stops."
+    },
+    "scrapBot": {
+      "name": "Scrap bot",
+      "tip": "Clear the bots with spread fire before they surround you."
+    },
+    "scrapMech": {
+      "name": "Old war mech",
+      "tip": "Take cover from volleys; when it stalls, hit hard."
+    },
+    "securityChief": {
+      "name": "Kurogane Arms Security Director",
+      "tip": "Back off from the slam and fire once the shield drops."
+    },
+    "sentinelMech": {
+      "name": "Sentinel mech",
+      "tip": "Take cover from the salvo and aim for the radiators."
+    },
+    "shade": {
+      "name": "Shade",
+      "tip": "Listen for steps and shoot as it appears to strike."
+    },
+    "shieldDrone": {
+      "name": "Shield drone",
+      "tip": "Shoot it down or flank whoever it protects."
+    },
+    "shielder": {
+      "name": "Shield bearer",
+      "tip": "Flank it, or break the shield with a heavy blow."
+    },
+    "shotgunner": {
+      "name": "Shotgunner",
+      "tip": "Keep your distance, the spread and knockback hurt up close."
+    },
+    "signaler": {
+      "name": "Signaler",
+      "tip": "It speeds up nearby enemies: kill it first."
+    },
+    "sniper": {
+      "name": "Sniper",
+      "tip": "When you see the laser, step off the line or take cover."
+    },
+    "spider": {
+      "name": "Spider",
+      "tip": "Shoot as it lands after jumping between cover."
+    },
+    "spotter": {
+      "name": "Spotter",
+      "tip": "It marks you and boosts enemy fire: kill it first."
+    },
+    "swarmNest": {
+      "name": "Mini-drone swarm",
+      "tip": "Use EMP or a spread weapon."
+    },
+    "swarmling": {
+      "name": "Mini-drones",
+      "tip": "Use EMP or a spread weapon before they surround you."
+    },
+    "tunnelRat": {
+      "name": "Tunnel rat",
+      "tip": "Watch the hatches and cut it down up close."
+    },
+    "turret": {
+      "name": "Turret",
+      "tip": "Attack from the side or cover, never in front of the barrel."
+    },
+    "twin": {
+      "name": "TWIN",
+      "tip": "After the split, track both halves and keep an exit open."
+    },
+    "twin_echo": {
+      "name": "TWIN — half",
+      "tip": "Do not get caught between them: keep both halves in front of you."
+    },
+    "warden": {
+      "name": "Warden",
+      "tip": "Kill it and the shield on its ally vanishes."
+    }
+  },
+  "sources": {
+    "fall": "Fall",
+    "explosion": "Environmental blast",
+    "eliteBlast": "Elite blast",
+    "laserHazard": "Environmental laser",
+    "electricHazard": "Electrified floor",
+    "toxicHazard": "Contaminated ground",
+    "hazard": "Environmental hazard",
+    "burning": "Fire",
+    "overload": "Overload discharge",
+    "bleeding": "Bleeding",
+    "self": "Self-inflicted",
+    "unknown": "Unknown source",
+    "other": "Other"
+  },
+  "attacks": {
+    "melee": "melee",
+    "shot": "gunshot",
+    "power": "energy",
+    "explosion": "blast",
+    "fire": "fire",
+    "electric": "electricity",
+    "laser": "laser",
+    "toxic": "contamination",
+    "bleed": "bleeding",
+    "fall": "fall",
+    "other": "hit"
+  },
+  "directions": {
+    "front": "Front",
+    "back": "Back",
+    "left": "Left",
+    "right": "Right"
+  },
+  "ui": {
+    "title": "Last {n} s",
+    "total": "Damage: {n}",
+    "sources": "Damage dealt by",
+    "directions": "Direction",
+    "you": "You",
+    "health": "Health",
+    "lastHit": "Final blow",
+    "advice": "Tip",
+    "burst": "Most in 1 s: {n}"
+  }
+}

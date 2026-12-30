@@ -30,6 +30,7 @@ import { createAchievementIcon } from './achievementIcons';
 import { achievementText, fill, rewardLabel } from './achievementText';
 import { achievementDefinitions } from '../progression/achievementsSchema';
 import { defeatMessage } from './runHud';
+import { appendDeathReport } from './deathReport';
 import { challengeText } from './challengeText';
 import { showRunRewardChoice } from './runRewardChoice';
 import type { RewardChoiceHandle } from './runRewardChoice';
@@ -396,6 +397,7 @@ export class HtmlRunScreens implements RunScreens {
           const message = defeatMessage(view.cause);
           this.line(message.cause).className = 'run-screen__cause';
           this.line(message.tip).className = 'run-screen__tip';
+          appendDeathReport(this.host, view.cause);
         }
         const stats = document.createElement('div');
         stats.className = 'run-screen__stats';

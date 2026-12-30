@@ -154,6 +154,7 @@ import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { BuildSelect } from '../ui/buildSelect';
 import { Hud } from '../ui/hud';
+import { DamageLog, demoDeathReport } from '../combat/damage/damageLog';
 import { Minimap } from '../ui/minimap';
 import { addSummonMarks, addUnitMarks } from '../ui/minimapMarks';
 import {
@@ -352,6 +353,7 @@ export class Arena implements Scene {
   private god = false;
   private kills = 0;
   private hud?: Hud;
+  private damageLog?: DamageLog;
   private minimap?: Minimap;
   private minimapAlpha = 1;
   private debris!: DebrisSystem;
@@ -550,6 +552,15 @@ export class Arena implements Scene {
       { ...staminaStatsSchema.parse(layout), damage: 1, attackSpeed: 1 },
     );
     this.registerPlayer();
+    this.damageLog = new DamageLog(ctx.bus, {
+      playerId,
+      yaw: () => this.player.getState().yaw,
+      health: this.health,
+      locate: (id) =>
+        id === playerId
+          ? this.player.getState().position
+          : (this.enemy(id)?.current.position ?? null),
+    });
     this.props?.activate();
     if ((this.props?.bodyCount ?? 0) > 0)
       this.player.enableDynamicPush(ctx.tuning.puzzle.pushMassKg);
@@ -718,6 +729,7 @@ export class Arena implements Scene {
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.infinite ? undefined : waves.waves.length,
         deathScreen: !this.infinite,
+        damageLog: this.damageLog,
         waveCaption:
           this.id === 'freeplay'
             ? (wave) =>
@@ -1632,6 +1644,7 @@ export class Arena implements Scene {
     this.synergies.step(pdt);
     this.perks.step(pdt);
     this.damage.step(dt);
+    this.damageLog?.step(dt);
     this.statuses.step(dt);
     this.execute.step(dt);
     this.projectileView.capturePrevious();
@@ -2067,6 +2080,7 @@ export class Arena implements Scene {
     this.hud?.setLoadout(this.loadout);
     this.explosionView.render(this.ctx.tuning.vfx.explosionDurationS);
     this.health.reset();
+    this.damageLog?.reset();
     this.registerPlayer();
     this.perks.reset();
     this.energy.set(this.energy.max);
@@ -2397,6 +2411,17 @@ export class Arena implements Scene {
         return 'Uzycie: look <yawDeg> [pitchDeg]';
       return `Kamera: ${yaw}, ${pitch}`;
     });
+    register(
+      'death demo',
+      'death demo <1..5> — podgląd raportu po śmierci dla każdej rady',
+      (args) => {
+        const report =
+          args.length === 1 ? demoDeathReport(Number(args[0])) : null;
+        if (!report || !this.hud) return 'Użycie: death demo <1..5>';
+        this.hud.showDeath(report);
+        return `Raport: ${report.advice.rule}`;
+      },
+    );
     register('execute', 'execute ready — gotowi do wykończenia', (args) =>
       args.length === 1 && args[0] === 'ready'
         ? JSON.stringify(this.execute.readyIds())
@@ -2771,6 +2796,7 @@ export class Arena implements Scene {
     this.bestiary?.dispose();
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.damageLog?.dispose();
     this.minimap?.dispose();
     this.inventory?.dispose();
     this.buildSelect?.dispose();

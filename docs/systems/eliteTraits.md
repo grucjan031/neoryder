@@ -16,7 +16,7 @@ Ustawienia `eliteTraits` w sektorze włączają cechy. Na mapie opis i znak doty
 | Sygnał alarmowy | Przy połowie zdrowia wzywa dwóch szturmowców raz na walkę. Zabij lub ogłusz w ciągu 1,2 s. |
 | Dowódca | W promieniu 9 m sojusznicy otrzymują 25% mniej obrażeń. Linie pokazują chronionych. |
 
-Premia za zabicie przez gracza lub sojusznika wynosi 12 kredytów za cechę. Posiłki alarmu zajmują miejsca w fali i nie dają kredytów. Zakończenie pokoju czeka na ostatni wybuch.
+Premia za zabicie przez gracza lub sojusznika wynosi 12 kredytów za cechę. Posiłki alarmu zajmują miejsca w fali i nie dają kredytów. Zakończenie pokoju czeka na ostatni wybuch. Trafienie gracza tym wybuchem ma znacznik `#eliteBlast`, dzięki któremu raport śmierci pisze „Wybuch elity”, a nie „Zagrożenie otoczenia”.
 
 Zapis v14 zachowuje dotychczasową strukturę. Po wznowieniu gry lista pokazanych komunikatów wynika z planu odwiedzonych węzłów i seeda. Ręczne spawny z konsoli nie należą do historii mapy.
 

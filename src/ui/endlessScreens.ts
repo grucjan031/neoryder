@@ -16,6 +16,7 @@ import { el } from './components/dom';
 import { bindUiFeedback } from './components/feedback';
 import { createRunPanel } from './runPanel';
 import './runScreens.css';
+import { appendDeathReport } from './deathReport';
 
 export function endlessRecordLabel(best: EndlessScore | null): string {
   return best
@@ -215,6 +216,7 @@ export class EndlessScreens {
     if (score.threatTier !== null)
       stats.append(el('span', undefined, threatLabel(score.threatTier)));
     this.panel.append(stats);
+    appendDeathReport(this.panel);
     if (result.status === 'saved' && result.result) {
       const { rank } = result.result;
       const place = el('div', 'endless-place', rankLabel(rank));

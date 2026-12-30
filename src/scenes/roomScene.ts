@@ -252,6 +252,7 @@ import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { Hud } from '../ui/hud';
+import { DamageLog } from '../combat/damage/damageLog';
 import type { HudLoadout } from '../ui/hud';
 import { Minimap, type AddMark } from '../ui/minimap';
 import { addSummonMarks, addUnitMarks, openGoals } from '../ui/minimapMarks';
@@ -460,6 +461,7 @@ export class RoomScene implements Scene {
   /** Sparowane ciosy wręcz gracza (zapytanie debug `meleeParries`, e2e). */
   private meleeParries = 0;
   private hud?: Hud;
+  private damageLog?: DamageLog;
   private minimap?: Minimap;
   private minimapAlpha = 1;
   private debris!: DebrisSystem;
@@ -845,6 +847,15 @@ export class RoomScene implements Scene {
     this.applyTalents();
     this.health.set(this.run.hp);
     this.registerPlayer();
+    this.damageLog = new DamageLog(ctx.bus, {
+      playerId,
+      yaw: () => this.player.getState().yaw,
+      health: this.health,
+      locate: (id) =>
+        id === playerId
+          ? this.player.getState().position
+          : (this.enemy(id)?.current.position ?? null),
+    });
     this.props?.activate();
     await this.buildScatter(this.pendingScatter);
     if (this.disposed) return;
@@ -1195,6 +1206,7 @@ export class RoomScene implements Scene {
       this.hud = new Hud(ctx.bus, {
         sectorId: 'sectorId' in this.run ? this.run.sectorId : undefined,
         playerId,
+        damageLog: this.damageLog,
         threats: () => {
           const sources: Enemy[] = [];
           this.manager.forEach((enemy) => sources.push(enemy));
@@ -1205,7 +1217,7 @@ export class RoomScene implements Scene {
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.waves.waves.length,
         ...(this.options.linearMission
-          ? { deathScreen: false, showWaves: false }
+          ? { deathScreen: false, showWaves: false, respawnReport: true }
           : {
               ...(this.puzzle ? { showWaves: false } : {}),
               ...(this.puzzle && this.options.retry
@@ -2461,6 +2473,7 @@ export class RoomScene implements Scene {
   protected keepAlive(minimum: number): void {
     if (this.health.current >= minimum) return;
     this.health.reset();
+    this.damageLog?.reset();
     this.emitHealth();
   }
 
@@ -2782,6 +2795,7 @@ export class RoomScene implements Scene {
     this.synergies.step(pdt);
     this.perks.step(pdt);
     this.damage.step(dt);
+    this.damageLog?.step(dt);
     this.hazards.step(dt);
     if (this.risers) {
       const occupants = [this.player.getState().position];
@@ -3445,6 +3459,7 @@ export class RoomScene implements Scene {
     for (const weapon of this.weapons) weapon.reset();
     this.selectWeapon(startWeaponIndex(this.loadout));
     this.health.reset();
+    this.damageLog?.reset();
     this.registerPlayer();
     this.hud?.setLoadout(this.hudLoadout());
     this.energy.set(this.energy.max);
@@ -3848,6 +3863,7 @@ export class RoomScene implements Scene {
         source: 'debug:god',
       });
     this.health.reset();
+    this.damageLog?.reset();
     this.hud?.setLoadout(this.hudLoadout());
     this.energy.set(this.energy.max);
     this.player.stamina.set(this.player.stamina.max);
@@ -4793,6 +4809,7 @@ export class RoomScene implements Scene {
     this.props?.dispose();
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.damageLog?.dispose();
     this.minimap?.dispose();
     this.synergies?.dispose();
     this.perks?.dispose();

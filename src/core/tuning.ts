@@ -2347,6 +2347,17 @@ export const tuning = {
     playerInvulnMs: 250,
     respawnS: 1.5,
   },
+  /** Raport po śmierci (`src/combat/damage/damageLog.ts`). */
+  damageLog: {
+    /** Ile sekund czasu symulacji przed śmiercią obejmuje raport. */
+    windowS: 8,
+    /** Pojemność bufora wpisów; odczytywana przy tworzeniu dziennika. */
+    capacity: 256,
+    /** Kolejne tiki z tego samego źródła w tym odstępie łączą się w jeden wpis. */
+    mergeS: 0.1,
+    /** Jak długo po odrodzeniu w misji zostaje panel raportu. */
+    respawnPanelS: 7,
+  },
   hazards: {
     flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,

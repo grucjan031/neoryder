@@ -3633,6 +3633,10 @@ repairMetaState(raw: unknown): MetaState | null; // src/progression/metaRepair.t
 
 `EnemyManager.spawn` emituje na końcu `enemy_spawned { id: EntityId; enemyId: string }` (`entity_spawned.kind` to tylko archetyp). `BestiaryTracker(bus, { active? })` (`progression/bestiary.ts`): `tally`, `empty`, `restore()`, `drain()`, `dispose()`; liczy spotkania (0) i zabójstwa gracza oraz sojuszników. `RunAchievementProgress.bestiary?` i `MissionSave.bestiary?` przenoszą przyrosty. Meta: `bestiary?: Record<string, number>`, `MetaManager.addBestiary(tally)`; dla debug `debugSetBestiary`, `debugResetBestiary`.
 
+## Raport śmierci
+
+Zdarzenie `enemy_ordnance { id, owner }`: ładunek (granat, rakieta, mina) należy do wroga `owner`. `combat/damage/damageLog`: `new DamageLog(bus, { playerId, yaw, health, locate? })`, `step(dt)`, `reset()`, `dispose()`; `buildDeathReport(log, cause?)`, `latestDeathReport(cause?)`. `locate(id)` podaje pozycję wroga: z niej liczy się kierunek ataku, który sam go nie ma (lasery, fale, ciosy bossów).
+
 ## Duch „Na czas”
 
 `SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.

@@ -519,7 +519,7 @@ class PionRoom extends MissionRoom {
       this.damage.deal(this.playerId, {
         source: null,
         amount: t.fallDamage,
-        tags: ['#hazard', '#status'],
+        tags: ['#hazard', '#status', '#fall'],
       });
       if (typeof document !== 'undefined')
         document

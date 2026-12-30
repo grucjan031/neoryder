@@ -260,6 +260,7 @@ export class OrdnanceSystem {
     },
   ): OrdnanceItem {
     const id = this.deps.entities.create('ordnance', 'enemy');
+    this.ctx.bus.emit('enemy_ordnance', { id, owner });
     const { hp, ...fields } = init;
     const shootable = hp !== undefined;
     const item: OrdnanceItem = {

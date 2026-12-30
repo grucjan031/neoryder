@@ -29,6 +29,12 @@ import type { Action } from '../core/input';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { PerkHud } from './perkHud';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
+import {
+  buildDeathReport,
+  type DamageLog,
+  type DeathReport,
+} from '../combat/damage/damageLog';
+import { createDeathReport } from './deathReport';
 import type { Loadout } from '../progression/loadout';
 import { synergyDefinitions } from '../progression/synergies';
 import { echo } from '../progression/coreDefinitions';
@@ -57,6 +63,10 @@ interface HudOptions {
   waveCaption?(wave: number): string;
   /** Stan runu do odtworzenia Kredytów i implantów w nowym pokoju. */
   run?: RunHudSeed;
+  /** Dziennik obrażeń gracza; bez niego ekran śmierci pokazuje tylko przyczynę. */
+  damageLog?: DamageLog;
+  /** Misja z samoczynnym odrodzeniem (bez ekranu śmierci): raport w bocznym panelu. */
+  respawnReport?: boolean;
 }
 
 /** Na telefonie element HUD-u jest zarazem przyciskiem akcji (`TouchControls`). */
@@ -287,6 +297,9 @@ export class Hud {
   private readonly death = element('section', 'hud__death');
   private readonly deathCause = element('p', 'hud__death-cause');
   private readonly deathTip = element('p', 'hud__death-tip');
+  private deathReport: HTMLElement | null = null;
+  private readonly respawnPanel = element('div', 'hud__death-report');
+  private respawnPanelS = 0;
   private readonly denial = createFlash('hud__denial');
   /** B-Z20: wskaźnik oznaczenia laserem Znacznika (obrażenia ×1,3), widoczny do końca statusu. */
   private readonly spottedTag = element('div', 'hud__spotted', text.spotted);
@@ -488,6 +501,8 @@ export class Hud {
       this.deathTip,
       actions,
     );
+    this.respawnPanel.hidden = true;
+    this.respawnPanel.setAttribute('role', 'status');
     this.runHud = new RunHud(bus, opts.run);
     this.perkHud = new PerkHud(bus, opts.playerId);
     this.root.append(
@@ -507,6 +522,7 @@ export class Hud {
       this.wave,
       this.banner.node,
       this.toast.node,
+      this.respawnPanel,
       this.death,
     );
     (opts.root ?? document.body).append(this.root);
@@ -766,23 +782,42 @@ export class Hud {
       }),
       bus.on('player_died', ({ id, cause }) => {
         if (id === opts.playerId) this.setJammed(false);
-        if (
-          id !== opts.playerId ||
-          opts.deathScreen === false ||
-          !this.death.hidden
-        )
+        if (id !== opts.playerId) return;
+        const report = opts.damageLog
+          ? buildDeathReport(opts.damageLog, cause)
+          : null;
+        if (opts.deathScreen === false) {
+          if (opts.respawnReport && report) this.showRespawnReport(report);
           return;
-        this.previousFocus =
-          document.activeElement instanceof HTMLElement
-            ? document.activeElement
-            : null;
-        const message = defeatMessage(cause);
-        this.deathCause.textContent = message.cause;
-        this.deathTip.textContent = message.tip;
-        this.death.hidden = false;
-        this.retryButton.focus();
+        }
+        if (this.death.hidden) this.showDeath(report, cause);
       }),
     ];
+  }
+
+  /** Ekran śmierci; także podgląd z konsoli debug (`death demo`). */
+  showDeath(report: DeathReport | null, cause?: string): void {
+    if (this.death.hidden)
+      this.previousFocus =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    const message = defeatMessage(cause);
+    this.deathCause.textContent = message.cause;
+    this.deathTip.textContent = message.tip;
+    this.deathReport?.remove();
+    this.deathReport = report ? createDeathReport(report) : null;
+    this.deathCause.hidden = !!report;
+    this.deathTip.hidden = !!report;
+    if (this.deathReport) this.deathTip.after(this.deathReport);
+    this.death.hidden = false;
+    this.retryButton.focus();
+  }
+
+  private showRespawnReport(report: DeathReport): void {
+    this.respawnPanel.replaceChildren(createDeathReport(report));
+    this.respawnPanel.hidden = false;
+    this.respawnPanelS = tuning.damageLog.respawnPanelS;
   }
 
   clearImplants(): void {
@@ -920,6 +955,10 @@ export class Hud {
     if (this.disposed) return;
     this.refreshFlashes();
     if (!(dt > 0)) return;
+    if (this.respawnPanelS > 0) {
+      this.respawnPanelS -= dt;
+      if (this.respawnPanelS <= 0) this.respawnPanel.hidden = true;
+    }
     if (this.traitMessages.length && this.toast.node.hidden) {
       this.toast.node.style.color = '#fff1e4';
       setText(this.toast.node, this.traitMessages.shift()!);

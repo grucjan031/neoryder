@@ -112,6 +112,8 @@ export interface GameEvents {
   /** Wróg z `EnemyManager`: `enemyId` to wariant z danych (`entity_spawned.kind` to tylko archetyp). */
   enemy_spawned: { id: EntityId; enemyId: string };
   entity_despawned: { id: EntityId };
+  /** Ładunek `id` (granat, rakieta, mina) należy do wroga `owner`. */
+  enemy_ordnance: { id: EntityId; owner: EntityId };
   damage_dealt: {
     distanceM?: number;
     powerId?: string;

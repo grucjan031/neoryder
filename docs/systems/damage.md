@@ -134,3 +134,36 @@ Dla trafienia z `tagMultipliers: { '#drone': 3 }` cel oznaczony jako `#drone` ot
 
 Cel w drużynie `player` może przy rejestracji podać `deathEvent: 'none'`. Śmiertelne trafienie nadal wysyła `damage_dealt` z flagą `killed` oraz `health_changed` z zerowym HP. Mechanika naprawy może na tej podstawie rozpocząć odliczanie. Dla gracza obowiązuje domyślny tryb rejestracji, w którym śmierć wysyła także `player_died`. Piesi sojusznicy korzystają z drużyny `neutral`.
 Profil źródła w `DamageTargetOptions.tagMultipliers` obejmuje jego pociski. Jawna mapa w `DamageInfo.tagMultipliers` ma pierwszeństwo. Łowca korzysta z profilu źródła także przy trafieniu w inny cel niż pierwotnie namierzony.
+
+## Dziennik obrażeń i raport po śmierci
+
+`src/combat/damage/damageLog.ts` to czysta logika. `DamageLog` słucha `damage_dealt` z graczem
+jako celem i `health_changed` gracza (leczenie). Wpisy trafiają do bufora o stałej pojemności
+(`tuning.damageLog.capacity`), a tiki z tego samego źródła w odstępie krótszym niż `mergeS`
+łączą się, więc w walce bufor nie alokuje. Wpis ma czas symulacji (`step(dt)`), zdrowie faktycznie
+zabrane, źródło, rodzaj ataku z tagów, kierunek względem widoku z chwili trafienia i zdrowie
+przed oraz po.
+
+- Rodzaj wroga to `id` z danych. Dziennik zapamiętuje go ze zdarzeń `enemy_spawned` i
+  `enemy_ordnance` (granaty, rakiety, miny), dzięki czemu zna go także po śmierci wroga.
+- Obrażenia bez wroga mają własne nazwy: upadek (`#fall`), wybuch, laser, prąd w podłożu,
+  skażone podłoże, pożar, wyładowanie, krwawienie.
+- Ćwiartki kierunków mają po 90°; granica 45° liczy się jako przód, 135° jako tył. Atak bez `dir`
+  (lasery, fale, ciosy bossów) dostaje kierunek z położenia wroga (`locate`). Podłoże i efekty w
+  czasie nie mają kierunku; gdy nie zna go żaden cios, rozetka się nie pokazuje.
+- Śmierć, po której zdrowie wraca powyżej zera, oraz reset sceny czyszczą dziennik. Zapis runu
+  nie zawiera dziennika.
+
+`buildDeathReport(log, cause)` obejmuje `tuning.damageLog.windowS` sekund przed ostatnim ciosem i
+zwraca sumę, do 4 źródeł i „inne” (udziały sumują się do 100), ostatni cios, udział kierunków w
+całych obrażeniach, przebieg zdrowia, największą utratę w czasie krótszym niż sekunda i radę.
+Reguły i progi są w `src/data/ui/deathReport.pl.json`, sprawdzane po kolei:
+
+1. `burst`: ponad 60% maksymalnego zdrowia w niecałą sekundę od co najmniej dwóch napastników;
+2. `behind`: co najmniej połowa obrażeń z tyłu;
+3. `source`: co najmniej połowa od jednego rodzaju wroga (rada z pola `enemies.<id>.tip`);
+4. `environment`: co najmniej 40% z podłoża lub efektów w czasie (bez wybuchów);
+5. `default`: rada dla wroga, który zadał ostatni cios (`enemies.<id>.tip`); gdy to nie wróg, rada z `defeat.pl.json` dla przyczyny śmierci.
+
+Nowy wróg w `src/data/enemies` wymaga wpisu `enemies.<id>` z nazwą i radą (pilnuje tego test).
+Podgląd: `?scene=arena&debug=1`, komenda `death demo <1..5>`.

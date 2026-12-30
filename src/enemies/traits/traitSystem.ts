@@ -195,7 +195,8 @@ class ActiveTrait {
           this.deps.damage.deal(player.id, {
             source: null,
             amount: e.playerDamage,
-            tags: ['#hazard'],
+            // Drugi znacznik czyta tylko raport śmierci: to wybuch elity, nie podłoże.
+            tags: ['#hazard', '#eliteBlast'],
           });
         for (const a of all)
           if (
